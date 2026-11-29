@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk 1.5 · Functies op maat | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Functies uit voorwaarden, optimaliseringsproblemen, regressie. Hoofdstuk 1.5 van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 1.5 · LEERGEBIED 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 1.5 · LEERGEBIED 1 · DECEMBER · JANUARI</p>
+            <h1>Functies op maat</h1>
+            <p class="b-hero-lead">Een glijbaan moet boven en onder horizontaal beginnen en eindigen, een brug moet een rivier in een sierlijke boog overspannen, een doos van weinig karton moet zo veel mogelijk bevatten.
+                Nu draai je de vraag om: in plaats van een gegeven functie te onderzoeken, <b>bouw</b> je de passende functie uit voorwaarden,
+                zoek je het <b>optimum</b>, en vind je bij meetwaarden met <b>regressie</b> het beste model.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">1 LAB</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/8-0.75*x^2+4"]' data-labels='["glijbaan"]' data-lat="[2.2]" data-x="-0.5,4.6" data-y="-0.6,4.8" data-pts="[[0,4],[4,0],[2,2]]" data-xl="x in m" data-yl="y in m" data-h="240" data-aria="Profiel van een glijbaan, boven en onder horizontaal, met een buigpunt in het midden"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>eigenschappen van een grafiek vertalen in <b>voorwaarden</b> en veeltermfuncties bepalen met een stelsel vergelijkingen</li>
+                <li>zonder hulpmiddelen tot drie onbekenden, met het CAS ook meer</li>
+                <li><b>optimaliseringsproblemen</b> oplossen met doelfunctie, nevenvoorwaarde en domein</li>
+                <li>functievoorschriften bepalen met <b>regressie</b> en beoordelen hoe goed een model is</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">Bepaal $f'(2)$ voor $f(x) = x^3$.</p><div class="b-sol"><p>$3 \cdot 4 = 12$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Los op: $a + b = 2$, $2a + b = 3$. Hoe groot is $a$?</p><div class="b-sol"><p>Aftrekken: $a = 1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Wat geldt in een maximum van een differentieerbare functie?</p><div class="b-mc"><button>$f(x) = 0$</button><button>$f'(x) = 0$</button><button>$f''(x) = 0$</button></div><div class="b-sol"><p>Horizontale raaklijn.</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="cm²"><p class="b-q-text">Welke oppervlakte heeft een vierkant met omtrek 20 cm?</p><div class="b-sol"><p>Zijde 5 cm, oppervlakte 25 cm²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DE PERFECTE GLIJBAAN</div>
+            <div class="b-text"><p>Een glijbaan begint 4 m hoog en eindigt 4 m verder op de grond; boven en onder moet hij horizontaal lopen, zodat je zonder schok in- en uitglijdt.</p>
+                <ul><li>Is een parabool genoeg? Hoeveel voorwaarden heb je, hoeveel onbekenden heb je nodig?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE GROOTSTE DOOS</div>
+            <div class="b-text"><p>Uit een stuk karton van 12 cm × 12 cm knip je in de hoeken vierkanten weg en vouw je de randen omhoog.</p>
+                <ul><li>Maak dozen met een randhoogte van 1, 2, 3, 4 cm en bereken de inhoud. Welke is het grootst?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">MEETWAARDEN MET EEN TREND</div>
+            <div class="b-text"><p>Een kop koffie koelt af. Je meet elke 5 minuten de temperatuur.</p>
+                <ul><li>Welk type functie past: lineair, kwadratisch, exponentieel? Waaraan zie je dat?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESSIELIJN</span><span class="b-lab-what">de beste lijn door meetpunten (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Functies uit voorwaarden" data-toc-k="1" data-toc-short="1 Voorwaarden">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Veeltermfuncties uit voorwaarden</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een parabool heeft maar drie onbekenden, maar de glijbaan levert vier voorwaarden: $f(0) = 4$, $f'(0) = 0$, $f(4) = 0$, $f'(4) = 0$.
+                Je hebt dus een functie van de derde graad nodig: $f(x) = ax^3 + bx^2 + cx + d$. De eerste twee voorwaarden geven meteen $d = 4$ en $c = 0$.
+                Uit de andere twee: $64a + 16b + 4 = 0$ en $48a + 8b = 0$, dus $b = -6a$, $-32a + 4 = 0$: $a = \tfrac{1}{8}$, $b = -\tfrac{3}{4}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · FUNCTIES UIT VOORWAARDEN</div>
+                <div class="b-text">
+                    <p>Een veeltermfunctie van de graad $n$ heeft $n + 1$ coëfficiënten; je hebt $n + 1$ onafhankelijke voorwaarden nodig.</p>
+                    <p>Punt $P(x_0, y_0)$: $f(x_0) = y_0$ · extreem bij $x_0$: $f'(x_0) = 0$ · buigpunt bij $x_0$: $f''(x_0) = 0$ · helling $m$ bij $x_0$: $f'(x_0) = m$ · de grafiek raakt de $x$-as: $f(x_0) = 0$ en $f'(x_0) = 0$.</p>
+                    <p><b>Symmetrie scheelt onbekenden:</b> puntsymmetrisch in de oorsprong: alleen oneven machten; symmetrisch in de $y$-as: alleen even machten.</p>
+                    <p>Het stelsel lineaire vergelijkingen dat ontstaat, los je op met de methode van Gauss-Jordan (hoofdstuk 2), vanaf vier onbekenden met het CAS. Tot slot: controleer alle voorwaarden.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Zonder knik:</b> twee stukken kromme gaan zonder knik in elkaar over als functiewaarde en helling op de naad gelijk zijn.</p>
+            <p class="b-note"><b>Te weinig voorwaarden</b> geven een hele familie van functies, te veel die elkaar tegenspreken geven er geen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · FUNCTIE UIT VOORWAARDEN</div>
+        <p class="b-help" style="margin:0 0 12px">Kies het soort voorwaarden en versleep de punten. Het onderdeel stelt het stelsel vergelijkingen op en laat de oplossing zien.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · DRIE PUNTEN</div>
+            <div class="b-text"><p>Een parabool gaat door $(1, 2)$, $(-1, 6)$ en $(2, 3)$.</p></div>
+            <div class="b-sol"><p>$a + b + c = 2$, $a - b + c = 6$, $4a + 2b + c = 3$. Eerste min tweede: $2b = -4$, $b = -2$.</p>
+                <p>$a + c = 4$ en $4a + c = 7$: $a = 1$, $c = 3$. <span class="b-res">$f(x) = x^2 - 2x + 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · MET SYMMETRIE</div>
+            <div class="b-text"><p>Een functie van de derde graad is puntsymmetrisch in de oorsprong en heeft het maximum $H(1, 2)$.</p></div>
+            <div class="b-sol"><p>Aanzet $f(x) = ax^3 + cx$: $f(1) = a + c = 2$, $f'(1) = 3a + c = 0$.</p>
+                <p>$2a = -2$: <span class="b-res">$f(x) = -x^3 + 3x$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Vertaal in vergelijkingen voor $f(x) = ax^3 + bx^2 + cx + d$: a) De grafiek gaat door de oorsprong. b) Bij $x = 2$ ligt een extreem. c) $B(1, 3)$ is een buigpunt.</p></div>
+            <div class="b-sol"><p>a) $d = 0$ &nbsp; b) $12a + 4b + c = 0$ &nbsp; c) $a + b + c + d = 3$ en $6a + 2b = 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal de parabool door $(0, 3)$, $(1, 0)$ en $(3, 0)$ en de parabool met top $T(2, 1)$ door $(0, 5)$.</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 3$ en $(x - 2)^2 + 1 = x^2 - 4x + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een brugboog heeft een overspanning van 40 m en is in het midden 10 m hoog. Bepaal een passende parabool. Hoe hoog is de boog 5 m van het voetpunt?</p></div>
+            <div class="b-sol"><p>$f(x) = -\tfrac{1}{40}x^2 + 10$ met $x \in [-20, 20]$. Bij $x = 15$: $f(15) = 4{,}375$ m.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een functie van de derde graad heeft de nulpunten 0, 1 en 2 en gaat door $(3, 6)$. Bepaal haar met een aanzet in lineaire factoren.</p></div>
+            <div class="b-sol"><p>$f(x) = a \cdot x(x - 1)(x - 2)$ met $6a = 6$: $f(x) = x(x - 1)(x - 2)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een functie van de vierde graad is symmetrisch in de $y$-as, heeft bij $x = 1$ een minimum met $f(1) = 0$ en snijdt de $y$-as bij 1. Bepaal haar en controleer de voorwaarden met het CAS.</p></div>
+            <div class="b-sol"><p>Aanzet $ax^4 + cx^2 + e$: $e = 1$, $a + c + 1 = 0$, $4a + 2c = 0$, dus $c = -2a$, $-a + 1 = 0$: $f(x) = x^4 - 2x^2 + 1 = (x^2 - 1)^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,125" data-ph="a ="><p class="b-q-text">Wat is de coëfficiënt $a$ van de glijbaanfunctie?</p><div class="b-sol"><p>$a = \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="aantal"><p class="b-q-text">Hoeveel voorwaarden heeft een functie van de derde graad nodig?</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Welke voorwaarde hoort bij „buigpunt bij $x = 0$”?</p><div class="b-mc"><button>$f(0) = 0$</button><button>$f'(0) = 0$</button><button>$f''(0) = 0$</button></div><div class="b-sol"><p>Nodige voorwaarde voor een buigpunt.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Optimaliseringsproblemen" data-toc-k="2" data-toc-short="2 Optimum">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Optimaliseringsproblemen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De doos uit het karton van 12 cm met randhoogte $x$ heeft de inhoud $V(x) = x(12 - 2x)^2$. Zinvol is $0 < x < 6$.
+                Uit $V'(x) = (12 - 2x)(12 - 6x) = 0$ volgt op het domein $x = 2$. Aan de rand is $V = 0$, dus $x = 2$ geeft het maximum:
+                $V(2) = 2 \cdot 8^2 = 128$ cm³.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · STAPPENPLAN VOOR OPTIMALISERINGSPROBLEMEN</div>
+                <div class="b-text">
+                    <p>1. Schets, variabelen benoemen. 2. <b>Doelfunctie</b>: de grootheid die maximaal of minimaal moet worden.</p>
+                    <p>3. <b>Nevenvoorwaarde</b>: verbindt de variabelen, zodat de doelfunctie nog maar van één variabele afhangt.</p>
+                    <p>4. <b>Domein</b> uit de context. 5. Extreem met $f' = 0$ en de voldoende voorwaarde, <b>randwaarden</b> vergelijken.</p>
+                    <p>6. Antwoord: alle gevraagde grootheden met eenheden.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Typische uitkomsten:</b> bij een vaste omtrek heeft het vierkant de grootste oppervlakte, bij een vaste som van de ribben de kubus de grootste inhoud. Symmetrische oplossingen zijn vaak optimaal.</p>
+            <p class="b-note"><b>Met het CAS</b> kun je de doelfunctie plotten en het maximum aflezen. Verklaren moet je het toch.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · OPTIMALISEREN</div>
+        <p class="b-help" style="margin:0 0 12px">Doos, blik of hek: verschuif de variabele en kijk naar de doelfunctie. Waar ligt het optimum, en wat zegt $f' = 0$?</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · HEK LANGS DE MUUR</div>
+            <div class="b-text"><p>Met 40 m hek moet langs een muur een rechthoekig bloembed worden omheind (drie zijden hek). Hoe groot wordt het hoogstens?</p></div>
+            <div class="b-sol"><p>Nevenvoorwaarde $x + 2y = 40$, doelfunctie $A(y) = (40 - 2y)\,y$ voor $0 < y < 20$.</p>
+                <p>$A'(y) = 40 - 4y = 0 \Rightarrow y = 10$, $x = 20$: <span class="b-res">$A = 200$ m²</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · RECHTHOEK ONDER EEN PARABOOL</div>
+            <div class="b-text"><p>Onder $f(x) = 9 - x^2$ ligt een rechthoek met hoekpunten $(\pm u, 0)$ en $(\pm u, f(u))$. Wanneer is die het grootst?</p></div>
+            <div class="b-sol"><p>$A(u) = 2u(9 - u^2) = 18u - 2u^3$, $A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt{3}$.</p>
+                <p><span class="b-res">$A = 12\sqrt{3} \approx 20{,}8$</span> oppervlakte-eenheden; $A''(u) = -12u < 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Twee positieve getallen hebben samen 10. Hoe groot is hun product hoogstens? Twee getallen verschillen 8: hoe klein kan hun product worden?</p></div>
+            <div class="b-sol"><p>25 (bij 5 en 5); $-16$ (bij $-4$ en $4$)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een winst wordt beschreven door $G(x) = -2x^2 + 120x - 1000$. Bij welke hoeveelheid is ze het grootst?</p></div>
+            <div class="b-sol"><p>$G'(x) = -4x + 120 = 0$: 30 stuks, $G(30) = 800$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Van een strook blik van 30 cm breed wordt een dakgoot met een rechthoekige doorsnede gebogen. Hoe hoog moeten de randen zijn om zo veel mogelijk water af te voeren?</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - 2x)$, maximum bij $x = 7{,}5$ cm, $A = 112{,}5$ cm².</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een balk met een vierkant grondvlak heeft een som van de ribben van 48 cm. Bepaal de grootste inhoud.</p></div>
+            <div class="b-sol"><p>$8a + 4h = 48$, $V(a) = a^2(12 - 2a)$, $V'(a) = 24a - 6a^2 = 0$: $a = 4$, $h = 4$, $V = 64$ cm³.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een blik moet 1 liter bevatten. Bij welke straal heb je het minste blik nodig? Toon aan dat hoogte en diameter dan gelijk zijn.</p></div>
+            <div class="b-hint"><p>$h = \dfrac{1000}{\pi r^2}$, $O(r) = 2\pi r^2 + \dfrac{2000}{r}$.</p></div>
+            <div class="b-sol"><p>$O'(r) = 4\pi r - \dfrac{2000}{r^2} = 0 \Rightarrow r^3 = \dfrac{500}{\pi}$, $r \approx 5{,}42$ cm. Dan $h = \dfrac{1000}{\pi r^2} = 2r$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="128" data-ph="cm³"><p class="b-q-text">Grootste inhoud van de doos uit het karton van 12 cm?</p><div class="b-sol"><p>128 cm³</p></div></div>
+        <div class="b-q" data-ans="200" data-ph="m²"><p class="b-q-text">Grootste oppervlakte van het bloembed met 40 m hek langs de muur?</p><div class="b-sol"><p>200 m²</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Waarom controleer je de randwaarden?</p><div class="b-mc"><button>omdat daar $f' = 0$ is</button><button>omdat het globale extreem aan de rand kan liggen</button><button>omdat de doelfunctie daar niet gedefinieerd is</button></div><div class="b-sol"><p>$f' = 0$ vindt alleen lokale extremen binnen het domein.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Regressie" data-toc-k="3" data-toc-short="3 Regressie">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">MET HET CAS · 4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Functievoorschriften met regressie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Echte meetwaarden liggen nooit precies op een kromme. In plaats van een functie te forceren die door alle punten gaat, zoek je een functie van een gekozen type
+                die <b>alles bij elkaar het best</b> past. Het CAS doet dat met de <b>kleinste-kwadratenmethode</b>: het kiest de parameters zo dat de som van de gekwadrateerde afwijkingen
+                (residuen) zo klein mogelijk wordt. Het type functie moet je wel zelf kiezen en verklaren.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · REGRESSIE</div>
+                <div class="b-text">
+                    <p><b>Type kiezen:</b> gelijke verschillen → lineair · gelijke verschillen van de verschillen → kwadratisch · gelijke quotiënten → exponentieel · periodiek → sinus · nadering van een grenswaarde → begrensde groei.</p>
+                    <p><b>Residu:</b> meetwaarde min modelwaarde. De regressie maakt de som van de gekwadrateerde residuen minimaal.</p>
+                    <p><b>Determinatiecoëfficiënt</b> $r^2$ tussen 0 en 1: hoe dichter bij 1, hoe beter het model de gegevens beschrijft.</p>
+                    <p><b>Grenzen:</b> een model geldt alleen in het gebied van de gegevens; voorspellingen ver daarbuiten (extrapolatie) zijn riskant.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Overfitting:</b> door 5 punten gaat altijd een functie van de vierde graad. Die volgt echter elke meetschommeling en slingert daartussen wild heen en weer. Een goed model laat de trend zien.</p>
+            <p class="b-note"><b>Met het CAS:</b> meetwaarden in twee lijsten invoeren, regressietype kiezen, vergelijking en $r^2$ aflezen, model samen met de punten tekenen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · REGRESSIE</div>
+        <p class="b-help" style="margin:0 0 12px">Kies lineaire, kwadratische of exponentiële regressie en versleep de meetpunten. Hoe veranderen de vergelijking en de kwaliteit?</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · HET TYPE HERKENNEN</div>
+            <div class="b-text"><p>Een populatie is 200, 240, 288 in opeenvolgende jaren. Welk model past?</p></div>
+            <div class="b-sol"><p>$\dfrac{240}{200} = \dfrac{288}{240} = 1{,}2$: gelijke quotiënten, dus exponentieel.</p>
+                <p><span class="b-res">$N(t) = 200 \cdot 1{,}2^t$</span>, 20% groei per jaar.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · AFKOELING</div>
+            <div class="b-text"><p>Koffie in een kamer van 20 °C: welk type model past, en waarom is een zuiver $a \cdot e^{-kt}$ fout?</p></div>
+            <div class="b-sol"><p>De temperatuur nadert 20 °C, niet 0 °C. Dus $T(t) = 20 + a \cdot e^{-kt}$.</p>
+                <p><span class="b-res">Regressie met de waarden $T - 20$</span> en daarna weer 20 optellen.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Welke functie past precies? a) $(1, 3)$, $(2, 5)$, $(3, 7)$ &nbsp; b) $(0, 2)$, $(1, 6)$, $(2, 18)$ &nbsp; c) $(0, 1)$, $(1, 2)$, $(2, 5)$, $(3, 10)$</p></div>
+            <div class="b-sol"><p>a) $y = 2x + 1$ &nbsp; b) $y = 2 \cdot 3^x$ &nbsp; c) $y = x^2 + 1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een regressie geeft $y = 1{,}5x + 2$ met $r^2 = 0{,}98$. Wat voorspelt het model voor $x = 10$? Wat betekent $r^2$?</p></div>
+            <div class="b-sol"><p>17; de gegevens liggen heel dicht bij de lijn.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een vervalproces wordt beschreven door $N(t) = 100 \cdot 0{,}5^{\frac{t}{8}}$ ($t$ in dagen). Bepaal de halveringstijd en $N(24)$.</p></div>
+            <div class="b-sol"><p>8 dagen; $N(24) = 100 \cdot 0{,}5^3 = 12{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een kind groeit van 2 tot 10 jaar bijna lineair met 6 cm per jaar. Waarom is het model onbruikbaar voor de lengte op 40-jarige leeftijd?</p></div>
+            <div class="b-sol"><p>Extrapolatie: de groei houdt op. Het lineaire model voorspelt meer dan 2,5 m.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Meetwaarden: $t$ in min: 0, 5, 10, 15, 20; $T$ in °C: 85, 62, 46, 36, 29. Bepaal met het CAS een model $T(t) = 20 + a \cdot e^{-kt}$ en schat wanneer de koffie 25 °C is.</p></div>
+            <div class="b-hint"><p>Exponentiële regressie met de waarden $T - 20$: 65, 42, 26, 16, 9.</p></div>
+            <div class="b-sol"><p>Ongeveer $T(t) \approx 20 + 65e^{-0{,}1t}$. $65e^{-0{,}1t} = 5$ geeft $t \approx 26$ minuten.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="48" data-ph="y ="><p class="b-q-text">Welke waarde geeft $y = 3 \cdot 2^x$ voor $x = 4$?</p><div class="b-sol"><p>48</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="%"><p class="b-q-text">Met hoeveel procent per jaar groeit de populatie 200, 240, 288?</p><div class="b-sol"><p>20%</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Wat is een residu?</p><div class="b-mc"><button>meetwaarde min modelwaarde</button><button>de beginwaarde van het model</button><button>de richtingscoëfficiënt van de regressielijn</button></div><div class="b-sol"><p>De afwijking in één punt.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = ax^2 + bx + c$ voldoet aan $f(0) = 2$, $f'(0) = 3$ en $f(1) = 4$. Bepaal $f$.</p></div>
+            <div class="b-sol"><p>$c = 2$, $b = 3$, $a + 5 = 4$: $f(x) = -x^2 + 3x + 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.4:</b> toon aan dat de glijbaanfunctie $f(x) = \tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$ bij $x = 2$ haar steilste punt heeft. Hoe steil is de glijbaan daar?</p></div>
+            <div class="b-sol"><p>$f''(x) = \tfrac{3}{4}x - \tfrac{3}{2} = 0$ bij $x = 2$; $f'(2) = 1{,}5 - 3 = -1{,}5$: verval 150%, ongeveer 56°.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij een prijs van $p(x) = 100 - 2x$ euro per stuk worden $x$ stuks verkocht. Bij welke hoeveelheid is de opbrengst het grootst?</p></div>
+            <div class="b-sol"><p>$R(x) = x(100 - 2x)$, maximum bij $x = 25$, $R = 1250$ euro.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Twee wegen, $y = 0$ voor $x \leq 0$ en $y = x - 4$ voor $x \geq 4$, moeten tussen $x = 0$ en $x = 4$ zonder knik verbonden worden door een parabool. Bepaal die.</p></div>
+            <div class="b-sol"><p>$f(0) = 0$, $f'(0) = 0$, $f(4) = 0$, $f'(4) = 1$: vier voorwaarden, een parabool is niet genoeg. Met $ax^3 + bx^2$: $64a + 16b = 0$, $48a + 8b = 1$: $a = \tfrac{1}{16}$, $b = -\tfrac{1}{4}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Gauss vindt een planeet terug" data-toc-k="X" data-toc-short="Ceres">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">STERRENKUNDE EN GESCHIEDENIS</span></div>
+    <h2>Gauss vindt een planeet terug</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Op 1 januari 1801 ontdekte de astronoom Giuseppe Piazzi in Palermo een nieuw hemellichaam, de dwergplaneet Ceres. Hij kon haar ongeveer 40 dagen volgen,
+                daarna verdween Ceres in het licht van de zon. Uit de paar onnauwkeurige waarnemingen berekende de 24-jarige Carl Friedrich Gauss de baan zo nauwkeurig
+                dat Ceres eind 1801 bijna precies daar werd teruggevonden waar hij het had voorspeld.</p>
+            <p>Een van zijn gereedschappen was de <b>kleinste-kwadratenmethode</b>: de baan zo kiezen dat de som van de gekwadrateerde afwijkingen van de metingen minimaal wordt.
+                Als eerste gepubliceerd werd ze echter in 1805 door Adrien-Marie Legendre in Parijs. Gauss beschreef haar in 1809 en schreef dat hij haar al sinds 1795 gebruikte. Daaruit ontstond een prioriteitsstrijd.
+                Elke regressie in het CAS berust nog steeds op dit idee.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> A.-M. Legendre, „Nouvelles méthodes pour la détermination des orbites des comètes”, Parijs 1805, bijlage. C. F. Gauss, „Theoria motus corporum coelestium”, Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>VOORWAARDEN</h4><p>Punt → $f$, extreem → $f' = 0$, buigpunt → $f'' = 0$; graad $n$ vraagt $n + 1$ voorwaarden.</p></div>
+        <div><p>Glijbaan: $\tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>SYMMETRIE</h4><p>Puntsymmetrisch: alleen oneven machten; symmetrisch in de $y$-as: alleen even.</p></div>
+        <div><p>$H(1, 2)$: $-x^3 + 3x$</p></div></div>
+    <div class="b-rueck"><div><h4>OPTIMALISERINGSPROBLEMEN</h4><p>Doelfunctie, nevenvoorwaarde, domein, $f' = 0$, randen.</p></div>
+        <div><p>Doos: $x = 2$, $V = 128$ cm³</p></div></div>
+    <div class="b-rueck"><div><h4>REGRESSIE</h4><p>Type met reden kiezen, kleinste kwadraten, $r^2$ verklaren.</p></div>
+        <div><p>200, 240, 288: $200 \cdot 1{,}2^t$</p></div></div>
+    <div class="b-rueck"><div><h4>GRENZEN</h4><p>Modellen gelden alleen in het gebied van de gegevens; geen overfitting.</p></div>
+        <div><p>Groei van een kind</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="-2" data-ph="b ="><p class="b-q-text">Parabool door $(1, 2)$, $(-1, 6)$, $(2, 3)$: hoe groot is $b$?</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+            <div class="b-q" data-ans="81" data-ph="cm²"><p class="b-q-text">Grootste oppervlakte van een rechthoek met omtrek 36 cm?</p><div class="b-sol"><p>Vierkant met zijde 9 cm</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Welke aanzet past bij „puntsymmetrisch, derde graad”?</p><div class="b-mc"><button>$ax^3 + bx^2$</button><button>$ax^3 + d$</button><button>$ax^3 + cx$</button></div><div class="b-sol"><p>Alleen oneven machten.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="5,42" data-tol="0.01" data-ph="cm"><p class="b-q-text">Straal van het blik van 1 liter met het minste blik (twee decimalen)?</p><div class="b-sol"><p>$\sqrt[3]{\tfrac{500}{\pi}} \approx 5{,}42$</p></div></div>
+            <div class="b-q" data-ans="12,5" data-tol="0.01" data-ph="N(24)"><p class="b-q-text">$N(t) = 100 \cdot 0{,}5^{t/8}$: hoe groot is $N(24)$?</p><div class="b-sol"><p>12,5</p></div></div>
+            <div class="b-q" data-ans="1250" data-ph="euro"><p class="b-q-text">Grootste opbrengst bij $p(x) = 100 - 2x$?</p><div class="b-sol"><p>€ 1250</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FUNCTIES UIT VOORWAARDEN</span><span class="b-lab-what">Voorwaarden vertalen, stelsels vergelijkingen, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OPTIMALISERINGSPROBLEMEN</span><span class="b-lab-what">Doelfunctie en nevenvoorwaarde, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESSIE</span><span class="b-lab-what">Type model, kwaliteit, grenzen, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PROEFWERK 11/I</span><span class="b-lab-what">Differentiaalrekening en matrices gemengd, 20 opgaven (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · leergebied 1, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+</body>
+</html>
