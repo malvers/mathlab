@@ -393,7 +393,10 @@
            weekday, so every name stays centred whether its day has one or not; in the day list it stands before "Heute" */
         .brief { color: var(--text); cursor: pointer; }
         .brief svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-        .brief:hover { color: var(--lambda); }
+        /* the hover colour only where there is a real hover: on a touch screen a :hover rule makes Chrome's touch
+           adjustment treat the sunrise as its own target and pull a finger on the day name to it - the briefing opened
+           instead of the new all-day entry (Doc, 29.11.2026: "ja, reparieren") */
+        @media (hover: hover) { .brief:hover { color: var(--lambda); } }
         .wk-dayname .dn { position: relative; }
         .wk-dayname .brief { position: absolute; right: 100%; top: 50%; width: 16px; height: 16px; margin: -9px 3px 0 0; }
         .wk-dayname .brief::after { content: ''; position: absolute; inset: -5px -2px -5px -5px; }   /* a larger target, unseen */
@@ -403,6 +406,7 @@
         @container (max-width: 79px) or ((min-width: 124px) and (max-width: 164px)) {
             .wk-dayname .dn { white-space: nowrap; }
             .wk-dayname .brief { position: relative; right: auto; top: auto; display: inline-block; width: 15px; height: 15px; margin: 0 1px 0 0; vertical-align: -3px; }
+            .wk-dayname .brief::after { right: 0; }   /* the unseen target stops at the sunrise, the name stays the name's */
         }
         .day-head .brief { flex: none; width: 28px; height: 28px; margin: 0 -9px 0 -5px; padding: 5px; border: 0; border-radius: 6px; background: transparent; }
         .day-head .brief:focus-visible { outline: 2px solid var(--lambda); outline-offset: -2px; }
