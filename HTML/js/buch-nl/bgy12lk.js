@@ -24,9 +24,9 @@ window.BuchNL && BuchNL.add('bgy12lk', {
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book nl-4 mathe12lk-nl:
-        // verteilungsfunktion: "$X$ = Anzahl Wappen bei drei Münzwürfen. Oben die …, unten die …"
+        // verteilungsfunktion (the money rule of stochastik has already put the euro sign in front): "$X$ = Anzahl Wappen bei drei Münzwürfen. Oben die …, unten die …"
         ['Anzahl Wappen bei drei Münzwürfen', 'aantal keer kop bij drie worpen met een munt'], ['Augenzahl eines Würfels', 'aantal ogen van een dobbelsteen'],
-        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', 'winst in euro (uitbetaling min € 2 inzet)'],
+        ['Gewinn in € (Auszahlung minus € 2 Einsatz)', 'winst in euro (uitbetaling min € 2 inzet)'],
         ['. Oben die Wahrscheinlichkeitsfunktion', '. Boven de kansfunctie'], [', unten die Verteilungsfunktion', ', onder de cumulatieve verdelingsfunctie'],
     ],
     rule: [
