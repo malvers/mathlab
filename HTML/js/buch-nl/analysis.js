@@ -90,6 +90,9 @@ window.BuchNL && BuchNL.add('analysis', {
         'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'Sleep het punt P. De schuifregelaar beweegt Q over de kromme; onder groeit en krimpt de afstand d(x).',
         'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Kromme, punt P en het punt Q op de kromme met hun afstand',
         'Abstandsfunktion d(x) mit ihrem Minimum': 'Afstandsfunctie d(x) met haar minimum',
+        // geradenschar (lb8-2): Geradenschar = familie van lijnen, Büschel = lijnenwaaier
+        'Büschel': 'Waaier', 'Parallelen': 'Evenwijdige lijnen', 'Gerade und Parabel': 'Lijn en parabool', 'Geradenschar': 'Familie van lijnen',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Familie van lijnen met de gemarkeerde lijn voor de gekozen parameter',
         // book nl-9 mathegy11-nl:
     },
     phrase: [
@@ -213,6 +216,13 @@ window.BuchNL && BuchNL.add('analysis', {
         ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'Het kortste lijnstuk (groen) staat loodrecht op de raaklijn: hoek $\\approx '],
         ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Daarom heet het punt ook het voetpunt van de loodlijn.'],
         ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Het minimum ligt aan de rand van het gebied; daar hoeft het lijnstuk niet loodrecht op de raaklijn te staan.'],
+        // geradenschar
+        ['Alle Geraden gehen durch $(2, 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
+            'Alle lijnen gaan door $(2, 1)$: voor $x = 2$ valt $a$ weg. De parameter is de richtingscoëfficiënt, maar er ontbreekt een lijn: de verticale $x = 2$.'],
+        ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', 'De richtingscoëfficiënt is altijd $0{,}5$: de lijnen zijn evenwijdig en hebben geen gemeenschappelijk punt. De parameter verschuift ze.'],
+        ['Schnitt mit $y = x^2 + 2$: $x^2 - ', 'Snijden met $y = x^2 + 2$: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$, discriminant $a^2 - 4 = '],
+        ['zwei Schnittpunkte.', 'twee snijpunten.'], ['kein gemeinsamer Punkt.', 'geen gemeenschappelijk punt.'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'precies één punt, de lijn <b>raakt</b> de parabool in $x = '], ['$. Das passiert für $a = \\pm 2$.', '$. Dat gebeurt voor $a = \\pm 2$.'],
         // book nl-9 mathegy11-nl:
     ],
     rule: [
