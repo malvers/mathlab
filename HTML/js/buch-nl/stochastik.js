@@ -59,6 +59,17 @@ window.BuchNL && BuchNL.add('stochastik', {
         'Genau $k$ Treffer:': 'Precies $k$ successen:', 'Anzahl der Treffer': 'Aantal successen', 'Baumdiagramm einer Bernoulli-Kette': 'Kansboom van een Bernoulli-experiment',
         'Anzahl der Versuche $n$': 'Aantal herhalingen $n$', 'Was wird berechnet?': 'Wat wordt er berekend?', 'Histogramm der Binomialverteilung': 'Histogram van de binomiale verdeling',
         // book nl-3 mathe13-nl:
+        // stichprobe (lb4-1): Grundgesamtheit = populatie, Stichprobe = steekproef, Umfang = omvang, relative Häufigkeit = relatieve frequentie
+        'Anteil in der Grundgesamtheit $p$': 'Aandeel in de populatie $p$', 'Stichprobenumfang $n$': 'Steekproefomvang $n$',
+        'Stichproben ziehen:': 'Steekproeven trekken:', 'Noch keine Stichprobe gezogen.': 'Nog geen steekproef getrokken.',
+        'Verteilung der relativen Häufigkeiten vieler Stichproben': 'Verdeling van de relatieve frequenties van veel steekproeven',
+        // signifikanztest (lb4-2): Signifikanztest = significantietoets, Nullhypothese = nulhypothese, Signifikanzniveau = significantieniveau,
+        // Ablehnungsbereich = kritiek gebied (letter K, German A with a bar), Fehler 1./2. Art = fout van de eerste / tweede soort
+        'Nullhypothese $p_0$': 'Nulhypothese $p_0$', 'Test:': 'Toets:', 'Art des Tests': 'Soort toets',
+        'linksseitig': 'linkszijdig', 'rechtsseitig': 'rechtszijdig', 'zweiseitig': 'tweezijdig',
+        'Signifikanzniveau $\\alpha$:': 'Significantieniveau $\\alpha$:', 'Signifikanzniveau': 'Significantieniveau',
+        'Beobachtete Trefferzahl $k$': 'Waargenomen aantal successen $k$',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'Binomiale verdeling onder de nulhypothese met kritiek gebied',
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
@@ -104,6 +115,19 @@ window.BuchNL && BuchNL.add('stochastik', {
         ['$X$ ist binomialverteilt mit $n = ', '$X$ is binomiaal verdeeld met $n = '],
         ['Erwartungswert $\\mu', 'Verwachtingswaarde $\\mu'], [' · Standardabweichung $\\sigma', ' · Standaardafwijking $\\sigma'],
         // book nl-3 mathe13-nl:
+        // stichprobe
+        [' Stichproben vom Umfang ', ' steekproeven met omvang '], [' Stichprobe vom Umfang ', ' steekproef met omvang '],
+        [' · letzte: $h = ', ' · laatste: $h = '], ['$ (gold)', '$ (goud)'], ['Mittelwert der $h$: $', 'Gemiddelde van de $h$: $'],
+        ['$ · Standardabweichung der $h$: $', '$ · standaardafwijking van de $h$: $'], ['Theorie: $', 'Theorie: $'],
+        ['$. Viermal so großes $n$ halbiert die Streuung.', '$. Een vier keer zo grote $n$ halveert de spreiding.'],
+        // signifikanztest
+        [' Fehler 2. Art zeigen: wahres $p$ =', ' Fout van de tweede soort tonen: ware $p$ ='], ['$ gegen $H_1\\colon ', '$ tegen $H_1\\colon '],
+        ['Ablehnungsbereich (rot): $\\overline{A} = ', 'Kritiek gebied (rood): $K = '],
+        ['$ · tatsächliche Irrtumswahrscheinlichkeit $\\approx ', '$ · werkelijke kans op een fout van de eerste soort $\\approx '], ['Beobachtet $k = ', 'Waargenomen $k = '],
+        ['<b>$H_0$ wird abgelehnt.</b> Das Ergebnis ist signifikant.', '<b>$H_0$ wordt verworpen.</b> Het resultaat is significant.'],
+        ['<b>$H_0$ wird nicht abgelehnt.</b> Das beweist aber nicht, dass $H_0$ stimmt.', '<b>$H_0$ wordt niet verworpen.</b> Dat bewijst echter niet dat $H_0$ klopt.'],
+        ['Ist in Wahrheit $p = ', 'Is in werkelijkheid $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (violet), dan wordt $H_0$ met kans $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ ten onrechte aangenomen (fout van de tweede soort).'],
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
