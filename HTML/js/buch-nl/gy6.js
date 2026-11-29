@@ -70,6 +70,25 @@ window.BuchNL && BuchNL.add('gy6', {
         'Passt.': 'Past.', 'Passt nicht.': 'Past niet.',
         'Probe: Einsetzen ergibt eine wahre Aussage.': 'Controle: invullen geeft een ware bewering.',
         'Die linke Seite ist zu klein.': 'Het linkerlid is te klein.', 'Die linke Seite ist zu groß.': 'Het linkerlid is te groot.',
+        // pfeile6: Dutch names for the pupils (Lena → Lotte; Max and Tom are Dutch names too), meerduidig / eenduidig / één-op-één
+        'Schüler → Vorname': 'Leerling → voornaam', 'Vorname → Schüler': 'Voornaam → leerling', 'Schüler → Sitzplatz': 'Leerling → zitplaats',
+        'Zahl → Teiler': 'Getal → delers', 'Zahl → Doppeltes': 'Getal → dubbele', 'Zahl → Rest bei : 3': 'Getal → rest bij : 3',
+        'Lena Berg': 'Lotte Bos', 'Tom Klein': 'Tom de Jong', 'Lena Roth': 'Lotte de Wit', 'Max Vogel': 'Max Visser', 'Lena': 'Lotte',
+        'Zuordnung': 'Verband', 'Platz 1': 'Plaats 1', 'Platz 2': 'Plaats 2', 'Platz 3': 'Plaats 3', 'Platz 4': 'Plaats 4',
+        'Welche Art von Zuordnung ist das?': 'Welke soort verband is dit?',
+        'mehrdeutig': 'meerduidig', 'eindeutig': 'eenduidig', 'eineindeutig': 'één-op-één',
+        'Richtig:': 'Goed:', 'Nicht ganz.': 'Niet helemaal.',
+        // zufall6 (the die and the coin side "Zahl" are rules below: "Würfel" is also the cube, "Zahl" also a number; kop/munt)
+        'Münze': 'Munt', 'Glücksrad': 'Rad van fortuin', 'Versuch': 'Poging', 'Kopf': 'Kop', 'Rot': 'Rood', 'Blau': 'Blauw',
+        '1-mal': '1 keer', '10-mal': '10 keer', '100-mal': '100 keer', 'Löschen': 'Wissen',
+        'Säulendiagramm der relativen Häufigkeiten': 'Staafdiagram van de relatieve frequenties',
+        'absolut': 'absoluut', 'relativ': 'relatief', 'in %': 'in %',
+        // darstellung6
+        'Kerze': 'Kaars', 'Temperatur': 'Temperatuur', 'Fahrradverleih': 'Fietsverhuur', 'Zeile wählen': 'Rij kiezen',
+        'Zeit in h': 'Tijd in uur', 'Höhe in cm': 'Hoogte in cm', 'Uhrzeit': 'Tijdstip', 'Temperatur in °C': 'Temperatuur in °C',
+        'Leihzeit in h': 'Huurtijd in uur', 'Preis in €': 'Prijs in €',
+        'Wortform:': 'In woorden:', 'Tabelle:': 'Tabel:', 'Gleichung:': 'Formule:',
+        'Keine. Die Temperatur kann man nur messen, nicht ausrechnen.': 'Geen. De temperatuur kun je alleen meten, niet uitrekenen.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -98,6 +117,30 @@ window.BuchNL && BuchNL.add('gy6', {
         ['Fertig. Ohne Ausklammern: $', 'Klaar. Zonder buiten haakjes halen: $'], ['$, mehr Arbeit.', '$, meer werk.'],
         // probieren6: "$x = 2$: $… = …$, und $… < …$"
         [', und $', ', en $'], ['Es passen: ', 'Passend: '], ['Bisher passt keiner.', 'Tot nu toe past er geen.'],
+        // pfeile6: the labels inside the picture's aria label, the reasons
+        ['Pfeildarstellung: ', 'Pijlendiagram: '],
+        ['Schüler → Vorname', 'leerling → voornaam'], ['Vorname → Schüler', 'voornaam → leerling'], ['Schüler → Sitzplatz', 'leerling → zitplaats'],
+        ['Zahl → Teiler', 'getal → delers'], ['Zahl → Doppeltes', 'getal → dubbele'], ['Zahl → Rest bei : 3', 'getal → rest bij deling door 3'],
+        ['Von jedem Element links geht genau ein Pfeil aus, und rechts kommt bei jedem genau ein Pfeil an. Auch rückwärts ist die Zuordnung eindeutig.',
+            'Van elk element links vertrekt precies één pijl, en rechts komt bij elk element precies één pijl aan. Ook terug is het verband eenduidig.'],
+        ['Von jedem Element links geht genau ein Pfeil aus. ', 'Van elk element links vertrekt precies één pijl. '],
+        ['<b>mehrdeutig:</b> von einem Element gehen mehrere Pfeile aus. <b>eindeutig:</b> von jedem genau einer. <b>eineindeutig:</b> eindeutig, und auch rückwärts eindeutig.',
+            '<b>meerduidig:</b> van een element vertrekken meerdere pijlen. <b>eenduidig:</b> van elk element precies één. <b>één-op-één:</b> eenduidig, en ook terug eenduidig.'],
+        // zufall6
+        ['Relative Häufigkeit = absolute Häufigkeit : Anzahl der Versuche. Die gestrichelte Linie zeigt die Chance',
+            'Relatieve frequentie = absolute frequentie : aantal pogingen. De stippellijn laat de kans zien'],
+        [' (Rot ist das halbe Rad, Blau ein Drittel, Grün ein Sechstel)', ' (rood is het halve rad, blauw een derde, groen een zesde)'],
+        ['. Je mehr Versuche, desto näher kommen die Säulen meistens heran.', '. Hoe meer pogingen, hoe dichter de staven er meestal bij komen.'],
+        // darstellung6
+        ['Eine Kerze ist 20 cm hoch. Jede Stunde brennt sie 2,5 cm herunter.', 'Een kaars is 20 cm hoog. Elk uur brandt hij 2,5 cm op.'],
+        ['An einem Herbsttag wird alle zwei Stunden die Temperatur gemessen.', 'Op een herfstdag wordt elke twee uur de temperatuur gemeten.'],
+        ['Ein Fahrrad kostet 3 € pro Stunde Leihzeit.', 'Een fiets huren kost € 3 per uur.'],
+        ['Diagramm: ', 'Diagram: '], ['Gewählt: ', 'Gekozen: '],
+        ['Die Kerze brennt gleichmäßig, auch zwischen den vollen Stunden. Darum darf man die Punkte mit einer Linie verbinden.',
+            'De kaars brandt gelijkmatig op, ook tussen de hele uren. Daarom mag je de punten met een lijn verbinden.'],
+        ['Die gestrichelte Linie verbindet nur die Messpunkte. Was dazwischen geschah, weiß man nicht genau.',
+            'De stippellijn verbindt alleen de meetpunten. Wat er tussendoor gebeurde, weet je niet precies.'],
+        ['Abgerechnet wird nur nach ganzen Stunden, darum gibt es nur einzelne Punkte.', 'Je betaalt alleen voor hele uren, daarom zijn er alleen losse punten.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -116,5 +159,17 @@ window.BuchNL && BuchNL.add('gy6', {
         [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist\./g, (m, r, x) =>
             'Gezocht zijn alle getallen waarvoor het linkerlid ' + (r === 'kleiner' ? 'kleiner' : 'groter') + ' is dan ' + x + '.'],
         [/Geprüft: (\d+) von (\d+) Werten\. /g, (m, a, b) => (a === '1' ? 'Gecontroleerd: 1 van de ' : 'Gecontroleerd: ' + a + ' van de ') + b + ' waarden. '],
+        // pfeile6: the type and the reasons, with the Dutch name of Lena
+        [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)\. /g, (m, k) => 'Het verband is ' +
+            ({ 'mehrdeutig': 'meerduidig', 'eindeutig, aber nicht eineindeutig': 'eenduidig, maar niet één-op-één', 'eineindeutig': 'één-op-één' })[k] + '. '],
+        [/Von „([^“]+)“ gehen (\d+) Pfeile aus\./g, (m, x, n) => 'Van „' + ({ 'Lena': 'Lotte' }[x] || x) + '” vertrekken ' + n + ' pijlen.'],
+        [/Bei „([^“]+)“ kommen aber (\d+) Pfeile an, rückwärts ist die Zuordnung also nicht eindeutig\./g, (m, x, n) =>
+            'Maar bij „' + ({ 'Lena': 'Lotte' }[x] || x) + '” komen ' + n + ' pijlen aan, terug is het verband dus niet eenduidig.'],
+        // zufall6: the die (the cube of other books has the same word), the coin side "Zahl" (munt), the number of trials
+        [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(<\/button><button type="button" data-v="rad">)/g, '$1Dobbelsteen$2'],
+        [/(<td>|<text class="d-num"[^>]*>)Zahl(<\/)/g, '$1Munt$2'],
+        [/>(\d+) Versuche</g, (m, n) => '>' + n + (n === '1' ? ' poging' : ' pogingen') + '<'],
+        // darstellung6: "Gewählt: Uhrzeit 12 → Temperatur 14."
+        [/Gewählt: Uhrzeit /g, 'Gewählt: tijdstip '], [/ → Temperatur /g, ' → temperatuur '],
     ]
 });

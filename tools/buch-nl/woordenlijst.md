@@ -310,3 +310,7 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
   ausklammern = buiten haakjes halen; Umkehraufgabe = omgekeerde bewerking, Probe = controle, linke Seite = linkerlid,
   Ungleichung = ongelijkheid, Sachaufgabe = verhaalsom, Lösungsplan = oplosplan, Überschlag = schatting,
   Hauptnenner = kleinste gemeenschappelijke noemer.
+- Zuordnung = verband, Pfeildarstellung = pijlendiagram, mehrdeutig / eindeutig / eineindeutig = meerduidig / eenduidig /
+  één-op-één; Wortform = in woorden, Gleichung (of a relation) = formule; absolute / relative Häufigkeit = absolute /
+  relatieve frequentie, Zufallsversuch = kansexperiment, Chance = kans ("1 op 6"), Kopf/Zahl = kop/munt, Glücksrad = rad
+  van fortuin, Säulendiagramm = staafdiagram, Strichliste = turven; points $A(1, 2)$ (German $A(1|2)$).
