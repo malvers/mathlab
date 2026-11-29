@@ -19,6 +19,9 @@ window.BuchNL && BuchNL.add('gy12', {
         'Rechtecke links': 'Rechthoeken links', 'Rechtecke rechts': 'Rechthoeken rechts', 'Rechtecke Mitte': 'Rechthoeken midden', 'Trapeze': 'Trapezia',
         'Verfahren': 'Methode', 'Anzahl der Streifen $n$': 'Aantal stroken $n$', 'Streifen unter einem Funktionsgraphen': 'Stroken onder een grafiek',
         'Näherung': 'Benadering', 'Fehler': 'Fout',
+        // schaetzen (lb6): Stichprobe = steekproef, Sollwert = streefwaarde, Anlage = machine
+        'Neue Stichprobe': 'Nieuwe steekproef', '+1000 Stichproben': '+1000 steekproeven', 'Anzahl': 'Aantal', 'Sollwert': 'Streefwaarde',
+        'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Vulhoeveelheden van de steekproef als stippendiagram met het gemiddelde en de streefwaarde',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
@@ -30,6 +33,12 @@ window.BuchNL && BuchNL.add('gy12', {
         [' mit $n = ', ' met $n = '], ['$ · genauer Wert $', '$ · precieze waarde $'], [' (ohne Stammfunktion, nur numerisch)', ' (zonder primitieve, alleen numeriek)'],
         ['Hier ist das Verfahren schon exakt.', 'Hier is de methode al exact.'], ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'Twee keer zo veel stroken: de fout wordt ongeveer een factor $'],
         ['$ kleiner.', '$ kleiner.'],
+        // schaetzen
+        [' Werte)', ' waarden)'], ['Stichprobe: ', 'Steekproef: '], ['Im Mittel über ', 'Gemiddeld over '], [' Stichproben: $', ' steekproeven: $'], ['(wahr: ', '(echt: '],
+        ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$s^2$ met $\\tfrac{1}{n-1}$: $'], ['$, mit $\\tfrac1n$: $', '$, met $\\tfrac1n$: $'],
+        ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', 'Delen door $n$ ligt gemiddeld een factor $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ te laag.'],
+        ['Die Anlage füllt im Mittel $\\mu = ', 'De machine vult gemiddeld $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml met de standaardafwijking $\\sigma = '],
+        ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml af. Dat weet de controleur echter niet: ze schat beide uit de steekproef.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
