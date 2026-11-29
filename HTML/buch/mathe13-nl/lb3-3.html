@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 13 · Hoofdstuk 3.3 · Oppervlakten | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Tussen grafiek en x-as, tussen twee grafieken. Hoofdstuk 3.3 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 13: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 3.3 · LEERGEBIED 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 3.3 · LEERGEBIED 3 · EIND SEPTEMBER · OKTOBER</p>
+            <h1>Oppervlakten</h1>
+            <p class="b-hero-lead">Een integraal kan 0 zijn, hoewel de grafiek een groot gebied insluit. Onder de $x$-as telt de oppervlakte namelijk negatief.
+                Wie een echte <b>oppervlakte</b> zoekt, moet bij de nulpunten opsplitsen. En wie de oppervlakte <b>tussen twee krommen</b> zoekt, heeft hun snijpunten nodig.
+                Met deze twee ideeën bereken je oppervlakten die je met formules uit de meetkunde nooit zou krijgen.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">MET EN ZONDER CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-(x^2)+4","x+2"]' data-labels='["f","g"]' data-lat="[1.6,-3]" data-pts="[[-2,0],[1,3]]" data-x="-3.5,2.5" data-y="-2,5" data-h="240" data-aria="Oppervlakte tussen parabool en lijn"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>oppervlakten tussen grafiek en $x$-as berekenen, ook <b>onder</b> de as</li>
+                <li><b>bij de nulpunten opsplitsen</b> en absolute waarden optellen</li>
+                <li>oppervlakten <b>tussen twee grafieken</b> berekenen met de verschilfunctie en de snijpunten</li>
+                <li>toepassingsopgaven met CAS oplossen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">De vergelijking $x^2 - 4 = 0$ heeft twee oplossingen. Geef de positieve.</p><div class="b-sol"><p>$x = \pm 2$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">Bij welke $x > 0$ snijden $y = x^2$ en $y = x$ elkaar?</p><div class="b-sol"><p>$x^2 = x \Rightarrow x(x - 1) = 0$, dus $x = 1$ (en $x = 0$)</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^2 (x^3 - 4x)\,\mathrm{d}x$.</p><div class="b-sol"><p>$\Big[\tfrac14 x^4 - 2x^2\Big]_0^2 = 4 - 8 = -4$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="absolute waarde"><p class="b-q-text">Hoe groot is $|-4|$?</p><div class="b-sol"><p>4</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">NUL EN TOCH NIET NIETS</div>
+            <div class="b-text"><p>Bereken $\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$ en teken de grafiek.</p>
+                <ul><li>De integraal is 0. Is de ingesloten oppervlakte ook 0?</li><li>Hoe krijg je de echte oppervlakte?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">HET BLAD</div>
+            <div class="b-text"><p>De grafieken van $y = x^2$ en $y = \sqrt{x}$ sluiten tussen 0 en 1 een bladvormig gebied in.</p>
+                <ul><li>Schat de oppervlakte met hokjes.</li><li>Hoe zou je haar met twee integralen kunnen berekenen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">DE TUNNEL</div>
+            <div class="b-text"><p>De doorsnede van een tunnel wordt beschreven door $f(x) = -0{,}25x^2 + 4$ (in m) boven de grond.</p>
+                <ul><li>Hoe breed en hoe hoog is de tunnel?</li><li>Hoeveel vierkante meter is zijn doorsnede?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Grafiek en x-as" data-toc-k="1" data-toc-short="1 x-as">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Oppervlakte tussen grafiek en $x$-as</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x = 0$. Tussen $-1$ en $1$ ligt de grafiek echter onder de as, tussen $1$ en $2$ erboven. De twee deeloppervlakten heffen elkaar precies op.</p></div></div>
+            <div class="b-text"><p>Apart berekend: $\int_{-1}^{1} (x^2 - 1)\,\mathrm{d}x = -\tfrac43$ en $\int_{1}^{2} (x^2 - 1)\,\mathrm{d}x = \tfrac43$. De oppervlakte is $\tfrac43 + \tfrac43 = \tfrac83$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · OPPERVLAKTE MET DE x-AS</div>
+                <div class="b-text">
+                    <p><b>1.</b> Bepaal de nulpunten van $f$ in het interval $[a, b]$.</p>
+                    <p><b>2.</b> Integreer apart tussen naburige nulpunten (en de grenzen).</p>
+                    <p><b>3.</b> Tel de <b>absolute waarden</b> van de deelintegralen op: $A = \left|\int_a^{x_1} f\,\mathrm{d}x\right| + \left|\int_{x_1}^{b} f\,\mathrm{d}x\right| + \ldots$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Symmetrie helpt:</b> bij puntsymmetrische grafieken zijn de deeloppervlakten links en rechts even groot, bij grafieken die symmetrisch zijn in de $y$-as ook.</p>
+            <p class="b-note"><b>Zonder grenzen:</b> „de oppervlakte die de grafiek met de $x$-as insluit” betekent de oppervlakte tussen de nulpunten.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · INTEGRAAL EN OPPERVLAKTE</div>
+        <p class="b-help" style="margin:0 0 12px">Versleep de grenzen over een nulpunt heen en vergelijk de integraal met de oppervlakte.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · TWEE GELIJKE DELEN</div>
+            <div class="b-text"><p>Welke oppervlakte sluit $f(x) = x^3 - 4x$ met de $x$-as in?</p></div>
+            <div class="b-sol"><p>Nulpunten $-2$, $0$, $2$. $\int_0^2 (x^3 - 4x)\,\mathrm{d}x = -4$, uit de symmetrie volgt $\int_{-2}^0 = 4$. <span class="b-res">$A = 4 + 4 = 8$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · DE TUNNEL</div>
+            <div class="b-text"><p>Hoe groot is de doorsnede van de tunnel $f(x) = -0{,}25x^2 + 4$?</p></div>
+            <div class="b-sol"><p>Nulpunten $\pm 4$: 8 m breed, 4 m hoog. $A = \int_{-4}^{4} (-0{,}25x^2 + 4)\,\mathrm{d}x = \Big[-\tfrac{1}{12}x^3 + 4x\Big]_{-4}^{4} = \tfrac{32}{3} + \tfrac{32}{3} \approx 21{,}3$ m².</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bereken de oppervlakte tussen de grafiek en de $x$-as: a) $f(x) = -x^2 + 4$ &nbsp; b) $f(x) = x^2 - 4$</p></div>
+            <div class="b-sol"><p>a) $\int_{-2}^{2} (-x^2 + 4)\,\mathrm{d}x = \tfrac{32}{3} \approx 10{,}67$ &nbsp; b) spiegelbeeld, dezelfde oppervlakte $\tfrac{32}{3}$ (de integraal is $-\tfrac{32}{3}$).</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bereken de oppervlakte die $f(x) = \sin x$ op het interval $[0, 2\pi]$ met de $x$-as insluit.</p></div>
+            <div class="b-sol"><p>Nulpunt bij $\pi$: $\int_0^{\pi} \sin x\,\mathrm{d}x = 2$, $\int_{\pi}^{2\pi} \sin x\,\mathrm{d}x = -2$. $A = 4$ (de integraal is 0).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bereken de oppervlakte die $f(x) = x^3 - x$ met de $x$-as insluit.</p></div>
+            <div class="b-sol"><p>Nulpunten $-1$, $0$, $1$. $\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$, symmetrisch: $A = 2 \cdot \tfrac14 = \tfrac12$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Voor welke $a > 0$ sluit $f(x) = -x^2 + a^2$ met de $x$-as de oppervlakte 36 in?</p></div>
+            <div class="b-sol"><p>$A = \int_{-a}^{a} (a^2 - x^2)\,\mathrm{d}x = 2a^3 - \tfrac23 a^3 = \tfrac43 a^3 = 36 \Rightarrow a^3 = 27 \Rightarrow a = 3$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $f(x) = x^2 - 1$ en de $x$-as op het interval $[-1, 2]$?</p><div class="b-sol"><p>$\tfrac43 + \tfrac43 = \tfrac83$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="A ="><p class="b-q-text">Oppervlakte onder $\sin x$ op het interval $[0, 2\pi]$ (met absolute waarden)?</p><div class="b-sol"><p>$2 + 2 = 4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Tussen twee grafieken" data-toc-k="2" data-toc-short="2 Twee grafieken">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Oppervlakte tussen twee grafieken</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De parabool $f(x) = -x^2 + 4$ en de lijn $g(x) = x + 2$ snijden elkaar bij $x = -2$ en $x = 1$. Daartussen ligt de parabool boven.</p></div></div>
+            <div class="b-text"><p>De oppervlakte daartussen is „oppervlakte onder $f$ min oppervlakte onder $g$”, dus de integraal van de <b>verschilfunctie</b> $d(x) = f(x) - g(x) = -x^2 - x + 2$.
+                Daarbij maakt het niet uit of de grafieken boven of onder de $x$-as liggen.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · OPPERVLAKTE TUSSEN TWEE GRAFIEKEN</div>
+                <div class="b-text">
+                    <p><b>1.</b> Bepaal de snijpunten uit $f(x) = g(x)$.</p>
+                    <p><b>2.</b> Bereken tussen naburige snijpunten $\int (f(x) - g(x))\,\mathrm{d}x$.</p>
+                    <p><b>3.</b> Tel de absolute waarden op: $A = \sum \left|\int_{x_i}^{x_{i+1}} (f(x) - g(x))\,\mathrm{d}x\right|$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Wie ligt boven?</b> Met absolute waarden maakt dat niet uit. Zonder absolute waarden moet je boven min onder rekenen.</p>
+            <p class="b-note"><b>CAS:</b> snijpunten met de vergelijkingsoplosser, de integralen met de integraalfunctie.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · OPPERVLAKTE TUSSEN TWEE GRAFIEKEN</div>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · PARABOOL EN LIJN</div>
+            <div class="b-text"><p>Bereken de oppervlakte tussen $f(x) = -x^2 + 4$ en $g(x) = x + 2$.</p></div>
+            <div class="b-sol"><p>$\int_{-2}^{1} (-x^2 - x + 2)\,\mathrm{d}x = \Big[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\Big]_{-2}^{1} = \tfrac76 - \left(-\tfrac{10}{3}\right) = $ <span class="b-res">$\tfrac92 = 4{,}5$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · DRIE SNIJPUNTEN</div>
+            <div class="b-text"><p>Bereken de oppervlakte tussen $f(x) = x^3$ en $g(x) = x^2 + 2x$.</p></div>
+            <div class="b-sol"><p>$d(x) = x^3 - x^2 - 2x = x(x + 1)(x - 2)$, snijpunten bij $-1$, $0$, $2$.
+                $\int_{-1}^{0} d\,\mathrm{d}x = \tfrac{5}{12}$, $\int_0^2 d\,\mathrm{d}x = -\tfrac83$. <span class="b-res">$A = \tfrac{5}{12} + \tfrac83 = \tfrac{37}{12} \approx 3{,}08$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bereken de oppervlakte tussen $f(x) = x$ en $g(x) = x^2$.</p></div>
+            <div class="b-sol"><p>Snijpunten bij 0 en 1: $\int_0^1 (x - x^2)\,\mathrm{d}x = \tfrac12 - \tfrac13 = \tfrac16$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bereken de oppervlakte tussen $f(x) = 2x$ en $g(x) = x^2$.</p></div>
+            <div class="b-sol"><p>Snijpunten bij 0 en 2: $\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Los de verkenning „Het blad” op: bereken de oppervlakte tussen $y = x^2$ en $y = \sqrt{x}$.</p></div>
+            <div class="b-sol"><p>$\int_0^1 (\sqrt{x} - x^2)\,\mathrm{d}x = \tfrac23 - \tfrac13 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bereken de oppervlakte tussen $\sin x$ en $\cos x$ van $x = \tfrac{\pi}{4}$ tot $x = \tfrac{5\pi}{4}$ (daartussen ligt $\sin x$ boven).</p></div>
+            <div class="b-sol"><p>$\Big[-\cos x - \sin x\Big]_{\pi/4}^{5\pi/4} = \sqrt2 - (-\sqrt2) = 2\sqrt2 \approx 2{,}83$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Een logo bestaat uit het gebied tussen $f(x) = -\tfrac12 x^2 + 2$ en $g(x) = \tfrac12 x^2 - 2$ (in cm). Hoeveel cm² verf heb je nodig?</p></div>
+            <div class="b-sol"><p>Snijpunten bij $\pm 2$. $\int_{-2}^{2} (4 - x^2)\,\mathrm{d}x = \tfrac{32}{3} \approx 10{,}7$ cm²</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1/6" data-tol="0.0005" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $y = x$ en $y = x^2$?</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $f(x) = -x^2 + 4$ en $g(x) = x + 2$?</p><div class="b-sol"><p>$\tfrac92$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bereken de oppervlakte tussen $f(x) = x^2 - 2x$ en de $x$-as.</p></div>
+            <div class="b-sol"><p>Nulpunten 0 en 2, $\int_0^2 (x^2 - 2x)\,\mathrm{d}x = \tfrac83 - 4 = -\tfrac43$, $A = \tfrac43$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>De raaklijn aan $f(x) = x^2$ in het punt $(1, 1)$, de grafiek van $f$ en de $y$-as begrenzen een gebied. Bereken de oppervlakte ervan.</p></div>
+            <div class="b-sol"><p>Raaklijn $t(x) = 2x - 1$. $\int_0^1 (x^2 - 2x + 1)\,\mathrm{d}x = \tfrac13 - 1 + 1 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Verbinden met klas 12:</b> bepaal de lijn door de toppen van $f(x) = x^3 - 3x$ en de oppervlakte die ze tussen de extreme waarden met de grafiek insluit.</p></div>
+            <div class="b-sol"><p>Maximum $H(-1, 2)$, minimum $L(1, -2)$, lijn $g(x) = -2x$. $d(x) = x^3 - x$, snijpunten bij $-1$, $0$, $1$, $A = 2 \cdot \tfrac14 = \tfrac12$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Voor welke $k > 0$ halveert de lijn $y = k$ de oppervlakte tussen $f(x) = -x^2 + 4$ en de $x$-as? (Met CAS.)</p></div>
+            <div class="b-sol"><p>De oppervlakte boven $y = k$: $\tfrac43 (4 - k)^{3/2}$ (paraboolsegment), die moet $\tfrac{16}{3}$ zijn: $(4 - k)^{3/2} = 4 \Rightarrow k = 4 - 4^{2/3} \approx 1{,}48$.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Archimedes en de parabool" data-toc-k="X" data-toc-short="Archimedes">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">INTEGREREN, 2200 JAAR GELEDEN</span></div>
+    <h2>Archimedes en het paraboolsegment</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>In de derde eeuw voor Christus berekende Archimedes van Syracuse de oppervlakte van een paraboolsegment, helemaal zonder primitieven. Hij vulde het gebied met steeds kleinere driehoeken
+                en bewees dat het segment precies $\tfrac43$ van de grootste ingeschreven driehoek is.</p>
+            <p>Controleer het: de oppervlakte tussen $y = x^2$ en $y = 1$ is $\int_{-1}^{1} (1 - x^2)\,\mathrm{d}x = \tfrac43$. De grootste driehoek daarin heeft de hoekpunten $(-1, 1)$, $(1, 1)$ en $(0, 0)$,
+                zijn oppervlakte is 1. De verhouding is precies $\tfrac43$, zoals Archimedes meer dan 2000 jaar geleden bewees.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Archimedes: De kwadratuur van de parabool (Tetragonismos), 3e eeuw v.Chr.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>MET DE x-AS</h4><p>Bij de nulpunten opsplitsen, absolute waarden optellen.</p></div>
+        <div><p>$x^2 - 1$ op $[-1, 2]$: integraal 0, oppervlakte $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>TUSSEN TWEE GRAFIEKEN</h4><p>$A = \sum \left|\int (f - g)\,\mathrm{d}x\right|$ tussen de snijpunten.</p></div>
+        <div><p>Parabool en lijn: $\tfrac92$</p></div></div>
+    <div class="b-rueck"><div><h4>SYMMETRIE</h4><p>Gelijke deeloppervlakten maar één keer berekenen.</p></div>
+        <div><p>$x^3 - 4x$: $2 \cdot 4 = 8$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1</div>
+            <div class="b-q" data-ans="32/3" data-tol="0.002" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $f(x) = -x^2 + 4$ en de $x$-as?</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $f(x) = x^3 - 4x$ en de $x$-as?</p><div class="b-sol"><p>8</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $f(x) = x^3 - x$ en de $x$-as?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2</div>
+            <div class="b-q" data-ans="4/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $f(x) = 2x$ en $g(x) = x^2$?</p><div class="b-sol"><p>$\tfrac43$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">Oppervlakte tussen $y = x^2$ en $y = \sqrt{x}$?</p><div class="b-sol"><p>$\tfrac13$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\int_a^b f(x)\,\mathrm{d}x = 0$. Wat volgt daaruit?</p>
+                <div class="b-mc"><button>De oppervlakte is 0.</button><button>Deeloppervlakten boven en onder de as zijn even groot, of $f$ is 0.</button><button>$f$ heeft geen nulpunt.</button></div>
+                <div class="b-sol"><p>Positieve en negatieve delen heffen elkaar op.</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INTEGRAALREACTOR</span><span class="b-lab-what">Oppervlakten onder krommen (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 13 · leergebied 3, volgens het leerplan wiskunde van het Berufliches Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-nl/integral.js"></script>
+</body>
+</html>

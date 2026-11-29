@@ -31,7 +31,7 @@ window.BuchNL && BuchNL.add('integral', {
         'Änderungsrate mit Fläche': 'Veranderingssnelheid met oppervlakte', 'Rekonstruierter Bestand': 'Gereconstrueerde hoeveelheid', 'Zeit $t$': 'Tijd $t$',
         // integral, zwischenflaeche (lb3-2, lb3-3): bestimmtes Integral = bepaalde integraal, Grenzen = grenzen, Schnittstelle = x-coördinaat van een snijpunt
         'Bestimmtes Integral zwischen zwei Grenzen': 'Bepaalde integraal tussen twee grenzen',
-        'Parabel und Gerade': 'Parabool en lijn', 'Kubik und Parabel': 'Derdegraads en parabool', 'Sinus und Kosinus': 'Sinus en cosinus', 'Funktionen': 'Functies',
+        'Parabel und Gerade': 'Parabool en lijn', 'Kubik und Parabel': 'Derdegraadsfunctie en parabool', 'Sinus und Kosinus': 'Sinus en cosinus', 'Funktionen': 'Functies',
         'Fläche zwischen zwei Graphen': 'Oppervlakte tussen twee grafieken', 'Zu wenige Schnittstellen im Bild.': 'Te weinig snijpunten in beeld.',
         // book nl-7 mathefos12-nl:
     },
