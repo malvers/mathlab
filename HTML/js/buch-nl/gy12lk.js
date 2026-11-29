@@ -21,6 +21,11 @@ window.BuchNL && BuchNL.add('gy12lk', {
         'Gerade mit Normaleneinheitsvektor, ein Punkt P und sein Lot auf die Gerade': 'Lijn met normaaleenheidsvector, een punt P en zijn loodlijn op de lijn',
         'P liegt auf der Geraden.': 'P ligt op de lijn.', 'Positiv: P liegt auf der Seite, in die $\\vec n_0$ zeigt.': 'Positief: P ligt aan de kant waar $\\vec n_0$ naartoe wijst.',
         'Negativ: P liegt auf der anderen Seite.': 'Negatief: P ligt aan de andere kant.',
+        // rotation (lb3-4): Rotationskörper = omwentelingslichaam, Kreisscheibe = schijf
+        'Welcher Körper?': 'Welk lichaam?', 'Kreisscheiben $n$': 'Schijven $n$', 'aus': 'uit', 'Ziehen zum Drehen': 'Sleep om te draaien',
+        'Rotationskörper im räumlichen Koordinatensystem, durch Ziehen drehbar': 'Omwentelingslichaam in een assenstelsel in de ruimte, te draaien door te slepen',
+        'Schalte Kreisscheiben zu: Jede Scheibe hat das Volumen $\\pi \\, r^2 \\, \\Delta x$ mit $r = f(x)$.':
+            'Zet schijven aan: elke schijf heeft de inhoud $\\pi \\, r^2 \\, \\Delta x$ met $r = f(x)$.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -30,9 +35,16 @@ window.BuchNL && BuchNL.add('gy12lk', {
         ['Abstand $d(P, g) \\approx ', 'Afstand $d(P, g) \\approx '],
         ['$. P liegt auf der Geraden.', '$. P ligt op de lijn.'], ['$. Positiv: P liegt auf der Seite, in die $\\vec n_0$ zeigt.', '$. Positief: P ligt aan de kant waar $\\vec n_0$ naartoe wijst.'],
         ['$. Negativ: P liegt auf der anderen Seite.', '$. Negatief: P ligt aan de andere kant.'],
+        // rotation
+        ['$, Abweichung $', '$, afwijking $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-5 mathe13lk-nl:
+        // rotation: "$f(x) = …$ auf $[-2;\ 2]$ dreht sich um die $x$-Achse: " (the interval with ";\ ", which the engine rule does not read)
+        [/\$ auf \$\[([^;\]$]*);\\ ([^\]$]*)\]\$ dreht sich um die \$x\$-Achse: /g,
+            (m, a, b) => '$ op $[' + a + (/\{,\}/.test(a + b) ? '; ' : ', ') + b + ']$ wentelt om de $x$-as: '],
+        // rotation: "Summe der 12 Kreisscheiben (Radius in der Mitte jedes Streifens): "
+        [/Summe der (\d+) Kreisscheiben \(Radius in der Mitte jedes Streifens\): /g, 'Som van de $1 schijven (straal in het midden van elke strook): '],
     ]
 });
