@@ -144,4 +144,35 @@ Terms the book adds go here.
 
 ## mathefos12-nl (FOS 12, block nl-7)
 
-Terms the book adds go here.
+Festgelegt von Freudenthal (nl-7, 29.11.2026). Schreibweisen wie in BGY 11/12; „Fachoberschule“ und „Fachhochschulreife“ (FHR)
+bleiben deutsch und werden auf der Startseite einmal erklärt (FHR-Prüfung = FHR-examen). Inproduct `\vec{a} \cdot \vec{b}` (deutsch
+`\circ`, Widgets per Regel von nl-2), Punkte im Raum `P(1, 2, 3)`, mit Dezimalkomma `M(2,5; 0; 5)`, Mengen `\{-3, 3\}`, offene
+Intervalle `\langle 0, 2]`, `\langle \leftarrow, 1 \rangle`. Hochpunkt/Tiefpunkt/Wendepunkt = `H`/`L`/`B` wie in BGY 12. Die Namen der
+Geraden und Ebenen bleiben `g`, `h`, `E` (wie die Widgets sie zeichnen); in der Wirtschaft bleiben `K`, `E`, `G` (Widget `gewinn`),
+die Seite nennt sie einmal (kosten, opbrengst, winst). GeoGebra-Befehle englisch (`Derivative`, `Solve`, `If`, `FitPoly`, `FitExp`).
+
+| Deutsch | Nederlands |
+|---|---|
+| Parametergleichung (Gerade/Ebene) · Stützpunkt · Richtungsvektor · Spannvektoren | vectorvoorstelling · steunpunt · richtingsvector · richtingsvectoren (van het vlak) |
+| Punktprobe · Spurpunkte (Gerade / Ebene) | puntproef · snijpunten met de coördinaatvlakken / met de assen |
+| identisch · (echt) parallel · schneidend · windschief | samenvallend · evenwijdig (niet samenvallend) · snijdend · kruisend |
+| Schnittwinkel · Durchstoßpunkt | hoek (tussen lijnen, lijn en vlak) · snijpunt |
+| Vektorprodukt · Normalenvektor · Koordinatengleichung | uitproduct · normaalvector · vergelijking van het vlak |
+| Lotgerade · Lotfußpunkt · Spiegelpunkt · Abstand | loodlijn · voetpunt van de loodlijn · spiegelpunt · afstand |
+| Grundfläche · Mantel · Oberfläche · Volumen | grondvlak `G` · mantel `M` · totale oppervlakte `O` · inhoud `V` |
+| Zahlenfolge · konvergent · divergent · Nullfolge | rij · convergent · divergent · rij met limiet 0 |
+| Differenzenquotient · h-Methode | differentiequotiënt · h-methode |
+| Vielfachheit · einfach/doppelt/dreifach | multipliciteit · enkelvoudig/dubbel/drievoudig |
+| Funktionenschar · Ortskurve der Extrempunkte | familie van functies · kromme van de toppen |
+| Gehege (Widget optimieren) | ren |
+| Stammfunktion · unbestimmtes/bestimmtes Integral · Integrationskonstante | primitieve · onbepaalde/bepaalde integraal · integratieconstante |
+| Hauptsatz · Unter-/Obersumme · orientierter Flächeninhalt | hoofdstelling van de integraalrekening · ondersom/bovensom · georiënteerde oppervlakte |
+| gebrochenrationale Funktion · Polstelle · hebbare Lücke · Leitkoeffizient | gebroken functie · pool · perforatie (gat) · kopcoëfficiënt |
+| Polynomdivision · schiefe Asymptote · Quotientenregel | staartdeling · scheve asymptoot · quotiëntregel |
+| Eulersche Zahl · natürlicher Logarithmus · Exponentenvergleich | het getal e van Euler · natuurlijke logaritme `ln` · exponenten vergelijken |
+| begrenztes Wachstum · Schranke | begrensde groei · grens `G` |
+| abschnittsweise definiert · knickfrei · Übergangsstelle | in stukken gedefinieerd · zonder knik · overgangspunt |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Grenzkosten | break-evenpunt · winstgrens · maximale winst · marginale kosten |
+| Bestimmtheitsmaß · interpolieren · extrapolieren | determinatiecoëfficiënt `R²` · interpoleren · extrapoleren |
+| Zentralprojektion · Fluchtpunkt · Bildebene | centrale projectie · verdwijnpunt `V` · beeldvlak |
+| Klausur · Wahlbereich · Prüfung | proefwerk · keuzegebied · examen |
