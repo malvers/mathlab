@@ -290,4 +290,18 @@ Terms the book adds go here.
 
 ## mathegy6-nl (GY 6, block nl-10)
 
-Terms the book adds go here.
+Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasium" stays German (start page).
+
+- **Notation (geometrie nl0, for all GY 5-9 / OS 5-10 books):** × for the product in the widgets (`\cdot` → `\times`),
+  in the pages too; ":" for division stays (Dutch primary school writes it the same way); percent without a space (`30%`).
+- Bruch = breuk, Zähler = teller, Nenner = noemer, erweitern = teller en noemer met hetzelfde getal vermenigvuldigen
+  ("de noemer 10 maken"), kürzen = vereenvoudigen, gekürzter Bruch = vereenvoudigde breuk, gleichnamig = gelijknamig,
+  Stammbruch = stambreuk, Kehrwert = omgekeerde.
+- Dezimalzahl = kommagetal (once: "decimaal getal"), endlich = eindig, periodisch = repeterend, Periode = periode,
+  Periodenstrich = periodestreep (the bar stays: $0{,}\overline{3}$).
+- Menge = verzameling, Element = element ($\in$, $\notin$), Teilmenge = deelverzameling ($\subset$), Mengendiagramm =
+  Venndiagram, Teiler = deler, Vielfaches = veelvoud, Teilermenge = delerverzameling.
+- natürliche Zahlen $\mathbb{N}$ (with 0, as in Dutch schools) = natuurlijke getallen; gebrochene Zahlen $\mathbb{Q}^+$ =
+  gebroken getallen (kept as the German set: the non-negative fractions).
+- Lernbereich = leergebied, Wahlbereich = keuzedeel (k: 'K'), Taschenrechner = rekenmachine, sign TR = RM.
+- Elfmeter = strafschop; names: Lea → Lotte, Max → Thijs, Ina → Noor.

@@ -21,6 +21,10 @@ window.BuchNL && BuchNL.add('geometrie', {
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // Dutch lower-secondary notation in the formulas the widgets write (Doc: always the local conventions), on every page
+        // that loads this module (the Gymnasium 5-9 and Oberschule editions): × for the product, as in Dutch primary school
+        // and the brugklas; a phrase key that contains a product must therefore be written with \times
+        [/\\cdot(?![a-zA-Z])/g, '\\times'],
         // book nl-10 mathegy6-nl:
     ]
 });
