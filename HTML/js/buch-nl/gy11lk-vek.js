@@ -14,13 +14,16 @@ window.BuchNL && BuchNL.add('gy11lk-vek', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
         // book nl-5 mathe13lk-nl:
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
         // book nl-5 mathe13lk-nl:
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-5 mathe13lk-nl:
+        // book nl-22 mathegy11lk-nl:
     ]
 });

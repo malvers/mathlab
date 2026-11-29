@@ -23,6 +23,7 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         // galton (lb1-3): Galtonbrett = bord van Galton, Nagelreihen = rijen spijkers, Fach = vakje, Kugel = knikker
         'Nagelreihen $n$': 'Rijen spijkers $n$', 'nach rechts mit $p$': 'naar rechts met $p$', 'Leeren': 'Leegmaken',
         'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Relatieve frequenties van de vakjes vergeleken met de binomiale verdeling',
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -41,6 +42,7 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
             'Laat knikkers vallen: elke knikker raakt $n$ spijkers en springt telkens met kans $p$ naar rechts.'],
         ['Galtonbrett mit ', 'Bord van Galton met '], [' Nagelreihen', ' rijen spijkers'],
         [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' knikkers. Staven: relatieve frequentie per vakje, punten: $P(X = k)$ voor $X \\sim B('],
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -65,5 +67,6 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         // galton: the board in the aria label and the count of balls
         [/Galtonbrett mit (\d+) Nagelreihen/g, (m, n) => 'Bord van Galton met ' + n + (n === '1' ? ' rij' : ' rijen') + ' spijkers'],
         [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$/g, (m, k) => k + (k === '1' ? ' knikker' : ' knikkers') + '. Staven: relatieve frequentie per vakje, punten: $'],
+        // book nl-22 mathegy11lk-nl:
     ]
 });

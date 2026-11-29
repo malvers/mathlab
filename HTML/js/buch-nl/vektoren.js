@@ -61,6 +61,7 @@ window.BuchNL && BuchNL.add('vektoren', {
         'Gerade – Gerade': 'Lijn – lijn', 'Gerade – Ebene': 'Lijn – vlak', 'Ebene – Ebene': 'Vlak – vlak', 'stumpfe Vektoren': 'stompe vectoren',
         'schräg': 'schuin', 'Dach und Boden': 'Dak en grond', 'Welcher Winkel?': 'Welke hoek?',
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -157,6 +158,7 @@ window.BuchNL && BuchNL.add('vektoren', {
         ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', 'Wit: de snijlijn $s$ met de richtingsvector $\\vec{n}_1 \\times \\vec{n}_2 = '],
         ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$. De hoek wordt loodrecht daarop gemeten, tussen de twee gekleurde lijnen in de vlakken.'],
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -172,5 +174,6 @@ window.BuchNL && BuchNL.add('vektoren', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ]
 });

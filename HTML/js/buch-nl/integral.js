@@ -41,6 +41,7 @@ window.BuchNL && BuchNL.add('integral', {
         'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
             'Boven: primitieven F + C (de gekozen licht). Sleep het punt. Onder: f. De helling van F in het punt is precies de functiewaarde f(x₀).',
         // book nl-8 mathegy12-nl:
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs integral/*)
@@ -66,6 +67,7 @@ window.BuchNL && BuchNL.add('integral', {
         // the rule /^Zu (?=\S)/ of js/buch-nl.js (the headers "Zu Solita …") has already turned "Zu wenige" into "Over wenige"
         ['Over wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
         // book nl-8 mathegy12-nl:
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -75,5 +77,6 @@ window.BuchNL && BuchNL.add('integral', {
         // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
+        // book nl-22 mathegy11lk-nl:
     ]
 });

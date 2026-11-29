@@ -101,6 +101,7 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -199,6 +200,7 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -248,5 +250,6 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ]
 });

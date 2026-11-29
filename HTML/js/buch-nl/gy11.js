@@ -30,6 +30,7 @@ window.BuchNL && BuchNL.add('gy11', {
         'Newton-Verfahren: Tangenten führen zur Nullstelle': 'Methode van Newton: raaklijnen leiden naar het nulpunt',
         'Nächster Schritt': 'Volgende stap',
         'Die Folge läuft weg: anderer Startwert.': 'De rij loopt weg: kies een andere startwaarde.',
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -51,6 +52,7 @@ window.BuchNL && BuchNL.add('gy11', {
         ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ is $f'(x) = 0$: de raaklijn is horizontaal, de methode stopt."],
         ['$. Iteration: $x_{n+1}', '$. Iteratie: $x_{n+1}'],
         ['$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.', '$. De startwaarde verschuif je met het witte punt op de $x$-as.'],
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -63,5 +65,6 @@ window.BuchNL && BuchNL.add('gy11', {
         [/Typen: \$\((\d),(\d)\) \\cdot \((\d),(\d)\) = \((\d),(\d)\)\$ · Klick auf ein Feld des Ergebnisses\./g, 'Formaten: $($1,$2) \\cdot ($3,$4) = ($5,$6)$ · Klik op een vakje van de uitkomst.'],
         [/Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g, 'Rij $1 van $$$2$$ maal kolom $3 van $$$4$$: '],
         [/\$([AB]) \\cdot ([AB])\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, '$$$1 \\cdot $2$$ heeft het formaat $($3,$4)$, is dus iets heel anders.'],
+        // book nl-22 mathegy11lk-nl:
     ]
 });

@@ -108,6 +108,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // ganzrational (lb2-3): Vielfachheit = multipliciteit, Linearfaktor = lineaire factor
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -203,6 +204,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // ganzrational
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -251,5 +253,6 @@ window.BuchNL && BuchNL.add('funktionen', {
             dreifach: 'drievoudig', vierfach: 'viervoudig', 'fünffach': 'vijfvoudig', sechsfach: 'zesvoudig', siebenfach: 'zevenvoudig', achtfach: 'achtvoudig', neunfach: 'negenvoudig' })[k] + ' → '],
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ]
 });

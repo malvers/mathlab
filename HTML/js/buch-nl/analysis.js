@@ -94,6 +94,7 @@ window.BuchNL && BuchNL.add('analysis', {
         'Büschel': 'Waaier', 'Parallelen': 'Evenwijdige lijnen', 'Gerade und Parabel': 'Lijn en parabool', 'Geradenschar': 'Familie van lijnen',
         'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Familie van lijnen met de gemarkeerde lijn voor de gekozen parameter',
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -224,6 +225,7 @@ window.BuchNL && BuchNL.add('analysis', {
         ['zwei Schnittpunkte.', 'twee snijpunten.'], ['kein gemeinsamer Punkt.', 'geen gemeenschappelijk punt.'],
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'precies één punt, de lijn <b>raakt</b> de parabool in $x = '], ['$. Das passiert für $a = \\pm 2$.', '$. Dat gebeurt voor $a = \\pm 2$.'],
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -256,5 +258,6 @@ window.BuchNL && BuchNL.add('analysis', {
         [/\$D = (\\mathbb\{R\} \\setminus \\\{)([^}]*)(\\\})/g, (m, a, b, c) => '$D_f = ' + a + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + c],
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-22 mathegy11lk-nl:
     ]
 });
