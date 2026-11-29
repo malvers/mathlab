@@ -13,11 +13,23 @@
 window.BuchNL && BuchNL.add('gy12lk', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
+        // the solids of rotation (BODIES of rotation) and the improper integrals (UFN of uneigentlich)
+        'Kegel': 'Kegel', 'Kugel': 'Bol', 'Paraboloid': 'Paraboloïde', 'Fass': 'Ton', '1/√x bei 0': '1/√x bij 0',
         // book nl-5 mathe13lk-nl:
+        // hesse2d (wp1-1): Hessesche Normalform = normaalvorm van Hesse, Normaleneinheitsvektor = normaaleenheidsvector, Lot = loodlijn
+        'Richtung des Normalenvektors': 'Richting van de normaalvector',
+        'Gerade mit Normaleneinheitsvektor, ein Punkt P und sein Lot auf die Gerade': 'Lijn met normaaleenheidsvector, een punt P en zijn loodlijn op de lijn',
+        'P liegt auf der Geraden.': 'P ligt op de lijn.', 'Positiv: P liegt auf der Seite, in die $\\vec n_0$ zeigt.': 'Positief: P ligt aan de kant waar $\\vec n_0$ naartoe wijst.',
+        'Negativ: P liegt auf der anderen Seite.': 'Negatief: P ligt aan de andere kant.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
         // book nl-5 mathe13lk-nl:
+        // hesse2d
+        ['Hessesche Normalform: $', 'Normaalvorm van Hesse: $'], ['mit $|\\vec n_0| = 1$.', 'met $|\\vec n_0| = 1$.'], ['Punkt einsetzen: $', 'Punt invullen: $'],
+        ['Abstand $d(P, g) \\approx ', 'Afstand $d(P, g) \\approx '],
+        ['$. P liegt auf der Geraden.', '$. P ligt op de lijn.'], ['$. Positiv: P liegt auf der Seite, in die $\\vec n_0$ zeigt.', '$. Positief: P ligt aan de kant waar $\\vec n_0$ naartoe wijst.'],
+        ['$. Negativ: P liegt auf der anderen Seite.', '$. Negatief: P ligt aan de andere kant.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
