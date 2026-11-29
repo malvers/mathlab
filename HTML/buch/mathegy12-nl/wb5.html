@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 12 · Hoofdstuk W · Numeriek integreren | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Geschiedenis van de integraalrekening, rechthoek- en trapeziummethode, nauwkeurigheid. Hoofdstuk W van het interactieve leerboek Wiskunde · Gymnasium 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">KEUZEGEBIED 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">KEUZEGEBIED 5 · OKTOBER · NOVEMBER</p>
+            <h1>Numeriek integreren</h1>
+            <p class="b-hero-lead">De klokkromme $\mathrm{e}^{-x^2}$ is een van de belangrijkste functies van de statistiek, maar ze heeft geen primitieve die je kunt opschrijven.
+                Ook meetwaarden uit een experiment komen zonder functievoorschrift. Dan helpt alleen <b>rekenen met stroken</b>: je leert de <b>rechthoekmethode</b> en de
+                <b>trapeziummethode</b> kennen, beoordeelt hun nauwkeurigheid en volgt de weg die de integraalrekening van Archimedes tot Riemann heeft afgelegd.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">2 WIDGETS</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-(x^2))"]' data-labels='["f"]' data-lat="[1.3]" data-x="-2.4,2.4" data-y="-0.25,1.25" data-pts="[[0,1]]" data-h="240" data-aria="De klokkromme e tot de macht min x kwadraat"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>mijlpalen uit de <b>geschiedenis van de integraalrekening</b>: Archimedes, Kepler, Newton en Leibniz, Riemann</li>
+                <li>integralen met de <b>rechthoekmethode</b> benaderen: linker, rechter en middelste steunpunten</li>
+                <li>de <b>trapeziummethode</b> afleiden en toepassen, ook op meetwaarden</li>
+                <li>de <b>nauwkeurigheid</b> beoordelen: de fout bij verdubbeling van het aantal stroken, integralen zonder primitieve</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="8" data-ph="oppervlakte"><p class="b-q-text">Een trapezium heeft de evenwijdige zijden $3$ en $5$ en de hoogte $2$. Hoe groot is de oppervlakte?</p><div class="b-sol"><p>$\tfrac{3 + 5}{2} \cdot 2$</p></div></div>
+            <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^2 x^2\,\mathrm{d}x$.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+            <div class="b-q" data-ans="1,25" data-ph="midden"><p class="b-q-text">Waar ligt het midden van het interval $[1; 1{,}5]$?</p><div class="b-sol"><p>$\tfrac{1 + 1{,}5}{2}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Voor een stijgende $f$ is de som met rechter rechthoeken …</p><div class="b-mc"><button>te klein.</button><button>te groot.</button><button>exact.</button></div><div class="b-sol"><p>Rechts ligt de grootste waarde.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ZOALS ARCHIMEDES</div>
+            <div class="b-text"><p>De boog $y = 4 - x^2$ over $[-2, 2]$ sluit met de as een paraboolsegment in. Leg de driehoek $(-2, 0)$, $(2, 0)$, $(0, 4)$ erin.</p>
+                <ul><li>Hoe groot is de driehoek, hoe groot het segment (met de hoofdstelling)? Welke factor krijg je?</li><li>Archimedes vond deze factor zonder integraal. Hoe zou hij te werk zijn gegaan?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">IN DE SPREADSHEET</div>
+            <div class="b-text"><p>Maak in een spreadsheet een kolom met $x = 0;\ 0{,}2;\ 0{,}4;\ \ldots;\ 2$ en daarnaast $f(x) = x^2$.</p>
+                <ul><li>Bereken met een somformule de sommen van de stroken met linker en met rechter rechthoeken.</li><li>Halveer de stapgrootte. Hoe verandert de afstand tot de exacte waarde $\tfrac83$?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">SCHUIN IN PLAATS VAN TRAP</div>
+            <div class="b-text"><p>Verbind de punten van de grafiek van $x^2$ bij $x = 0, 1, 2$ met lijnstukken in plaats van met traptreden.</p>
+                <ul><li>Welke figuren ontstaan onder de lijnstukken? Bereken hun oppervlakte.</li><li>Ligt de uitkomst boven of onder $\tfrac83$? Waarom?</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INTEGRALEN</span><span class="b-lab-what">Oppervlakten onder krommen (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Geschiedenis en rechthoekmethode" data-toc-k="1" data-toc-short="1 Rechthoeken">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Uit de geschiedenis en de rechthoekmethode</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Lang voordat er primitieven waren, berekenden wiskundigen gebieden met kromme randen met figuren die ze kenden. Archimedes vulde in de 3e eeuw v.Chr.
+                een paraboolsegment met steeds kleinere driehoeken en vond: het is $\tfrac43$ keer zo groot als de grootste driehoek erin. Tegenwoordig neem je rechthoeken, en een computer rekent er duizenden in seconden uit.</p></div></div>
+            <div class="b-text"><p>Je verdeelt $[a, b]$ in $n$ even brede stroken met breedte $h = \tfrac{b - a}{n}$ en de steunpunten $x_0 = a$, $x_1 = a + h$, …, $x_n = b$.
+                Boven elke strook staat een rechthoek. Zijn hoogte is de functiewaarde aan de linkerrand, aan de rechterrand of in het midden van de strook.
+                Hoe meer stroken, hoe nauwkeuriger. De middelpuntsregel is meestal veel nauwkeuriger dan de andere twee, omdat te veel en te weinig in de strook elkaar bijna compenseren.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · RECHTHOEKMETHODE</div>
+                <div class="b-text">
+                    <p>Met $h = \tfrac{b - a}{n}$ en $x_i = a + i \cdot h$:</p>
+                    <p><b>links:</b> $L_n = h \cdot \big(f(x_0) + f(x_1) + \ldots + f(x_{n-1})\big)$ · <b>rechts:</b> $R_n = h \cdot \big(f(x_1) + \ldots + f(x_n)\big)$</p>
+                    <p><b>Middelpuntsregel:</b> $M_n = h \cdot \Big(f\big(x_0 + \tfrac h2\big) + f\big(x_1 + \tfrac h2\big) + \ldots + f\big(x_{n-1} + \tfrac h2\big)\Big)$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tijdlijn:</b> Archimedes, 3e eeuw v.Chr. · Kepler, vatenregel 1615 · Leibniz schrijft in 1675 voor het eerst $\int$ · Riemann verheldert in de 19e eeuw wat een integraal is.</p>
+            <p class="b-note"><b>Spreadsheet:</b> kolom A de steunpunten, kolom B de functiewaarden, dan $h$ maal de som van de passende cellen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · RECHTHOEKEN EN TRAPEZIA</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een functie en een methode en verhoog het aantal stroken. Hoe snel nadert de som de exacte waarde?</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · DRIE REGELS VERGELEKEN</div>
+            <div class="b-text"><p>Benader $\int_0^2 x^2\,\mathrm{d}x = \tfrac83 \approx 2{,}667$ met vier stroken.</p></div>
+            <div class="b-sol"><p>$h = 0{,}5$: $L_4 = 0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$, $R_4 = 0{,}5 \cdot (0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$.</p>
+                <p>$M_4 = 0{,}5 \cdot (0{,}0625 + 0{,}5625 + 1{,}5625 + 3{,}0625) = 2{,}625$: <span class="b-res">fout $-0{,}92$, $+1{,}08$, maar $-0{,}04$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · MEETWAARDEN IN PLAATS VAN EEN VOORSCHRIFT</div>
+            <div class="b-text"><p>Een fietser leest elke $10$ s de snelheidsmeter af: $4$; $6$; $7$; $7$; $5$ m/s bij $t = 0;\ 10;\ \ldots;\ 40$ s. Schat de afgelegde weg.</p></div>
+            <div class="b-sol"><p>Links: $10 \cdot (4 + 6 + 7 + 7) = 240$ m. Rechts: $10 \cdot (6 + 7 + 7 + 5) = 250$ m.</p>
+                <p><span class="b-res">Tussen $240$ en $250$ m.</span> Voor de middelpuntsregel ontbreken de waarden in het midden; wat dan helpt, laat paragraaf 2 zien.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $L_2$ en $R_2$ voor $\int_0^2 x\,\mathrm{d}x$ en vergelijk met de exacte waarde.</p></div>
+            <div class="b-sol"><p>$h = 1$: $L_2 = 0 + 1 = 1$, $R_2 = 1 + 2 = 3$, exact $2$ (driehoek), precies in het midden.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $M_4$ voor $\int_0^1 x^2\,\mathrm{d}x$ en de fout.</p></div>
+            <div class="b-sol"><p>Middens $0{,}125$; $0{,}375$; $0{,}625$; $0{,}875$: $M_4 = 0{,}25 \cdot 1{,}3125 = 0{,}328125$. Fout $-0{,}0052$ ten opzichte van $\tfrac13$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $L_4$ en $R_4$ voor $\int_1^2 \tfrac1x\,\mathrm{d}x = \ln 2 \approx 0{,}6931$. Welke som is te groot? Waarom?</p></div>
+            <div class="b-sol"><p>$L_4 \approx 0{,}7595$, $R_4 \approx 0{,}6345$. $\tfrac1x$ daalt: links ligt de grootste waarde in de strook, dus is $L_4$ te groot.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Laat voor een stijgende functie zien: $L_n \le \int_a^b f(x)\,\mathrm{d}x \le R_n$ en $R_n - L_n = h \cdot \big(f(b) - f(a)\big)$.</p></div>
+            <div class="b-sol"><p>In beide sommen komen $f(x_1)$ tot en met $f(x_{n-1})$ voor. Er blijft $R_n - L_n = h \cdot (f(x_n) - f(x_0))$. Stijgend: linker rechthoeken liggen onder, rechter boven de grafiek.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor $\int_0^1 x^2\,\mathrm{d}x$ geldt $\tfrac13 - L_n = \dfrac{3n - 1}{6n^2}$. Hoeveel stroken heb je minstens nodig zodat de fout van $L_n$ kleiner is dan $0{,}01$?</p></div>
+            <div class="b-sol"><p>$n = 49$: $0{,}01013$; $n = 50$: $0{,}00993$. <span class="b-res">Minstens $50$ stroken.</span> De fout daalt maar ongeveer als $\tfrac{1}{2n}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1,75" data-ph="L₄ ="><p class="b-q-text">$L_4$ voor $\int_0^2 x^2\,\mathrm{d}x$?</p><div class="b-sol"><p>$0{,}5 \cdot 3{,}5$</p></div></div>
+        <div class="b-q" data-ans="0,328" data-tol="0.001" data-ph="M₄ ≈"><p class="b-q-text">$M_4$ voor $\int_0^1 x^2\,\mathrm{d}x$, op drie decimalen?</p><div class="b-sol"><p>$0{,}328125$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Welke rechthoekregel is meestal het nauwkeurigst?</p><div class="b-mc"><button>links</button><button>rechts</button><button>midden</button></div><div class="b-sol"><p>Te veel en te weinig compenseren elkaar bijna.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Trapeziummethode en nauwkeurigheid" data-toc-k="2" data-toc-short="2 Trapezia">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De trapeziummethode en de nauwkeurigheid</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Verbind je naburige punten van de grafiek met lijnstukken, dan ontstaan in plaats van rechthoeken <b>trapezia</b>. Elk heeft de oppervlakte $h \cdot \tfrac{f(x_{i}) + f(x_{i+1})}{2}$.
+                Tel je ze op, dan telt elke binnenste functiewaarde helemaal mee, want hij hoort bij twee trapezia. De twee randwaarden tellen maar half.</p></div></div>
+            <div class="b-text"><p>De trapeziumsom is precies het gemiddelde van de linker en de rechter rechthoeksom. Ze heeft alleen de waarden in de steunpunten nodig; dat past perfect bij meetreeksen.
+                Hoe nauwkeurig is ze? Verdubbel je het aantal stroken, dan daalt de fout bij de trapezium- en de middelpuntsmethode ongeveer tot een <b>kwart</b>,
+                bij de rechthoeken links en rechts maar tot de <b>helft</b>. Is de grafiek linksgekromd (convex), dan liggen de koorden erboven: de trapezia zijn dan te groot.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · TRAPEZIUMMETHODE</div>
+                <div class="b-text">
+                    <p>$$T_n = h \cdot \Big(\tfrac12 f(x_0) + f(x_1) + \ldots + f(x_{n-1}) + \tfrac12 f(x_n)\Big) = \frac{L_n + R_n}{2}$$</p>
+                    <p><b>Fout bij verdubbeling van $n$:</b> rechthoek links en rechts ongeveer gehalveerd, middelpunt en trapezium ongeveer gedeeld door vier.</p>
+                    <p><b>Kromming:</b> linksgekromd: $T_n$ te groot, $M_n$ te klein · rechtsgekromd: omgekeerd.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Zonder primitieve:</b> $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x \approx 0{,}746824$ kun je alleen numeriek berekenen. De klokkromme zit in de normale verdeling, die je in hoofdstuk 6 leert kennen.</p>
+            <p class="b-note"><b>Een truc:</b> omdat de fout bij verdubbeling ongeveer door vier gaat, levert $T_{2n} + \tfrac13 (T_{2n} - T_n)$ een nog veel betere waarde.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · VIER METHODEN, ÉÉN FOUT</div>
+        <p class="b-help" style="margin:0 0 12px">De tabel toont de benadering voor $n$, $2n$ en $4n$ stroken en de fout. Vergelijk met welke factor de fout bij verdubbeling krimpt. Bij $\mathrm{e}^{-x^2}$ is er geen exacte waarde uit een primitieve.</p>
+        <div data-widget="summen" data-mode="verfahren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · VERDUBBELEN</div>
+            <div class="b-text"><p>Bereken $T_4$ en $T_8$ voor $\int_0^2 x^2\,\mathrm{d}x$ en vergelijk de fouten.</p></div>
+            <div class="b-sol"><p>$T_4 = \tfrac{1{,}75 + 3{,}75}{2} = 2{,}75$, fout $+0{,}0833$. $T_8 = 2{,}6875$, fout $+0{,}0208$.</p>
+                <p><span class="b-res">De fout is tot een kwart gekrompen.</span> Beide waarden zijn te groot; $x^2$ is linksgekromd.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · DE KLOKKROMME</div>
+            <div class="b-text"><p>Benader $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ met de trapeziummethode en vier stroken.</p></div>
+            <div class="b-sol"><p>Waarden bij $0;\ 0{,}25;\ 0{,}5;\ 0{,}75;\ 1$: $1$; $0{,}9394$; $0{,}7788$; $0{,}5698$; $0{,}3679$.</p>
+                <p>$T_4 = 0{,}25 \cdot (0{,}5 + 0{,}9394 + 0{,}7788 + 0{,}5698 + 0{,}1839) \approx$ <span class="b-res">$0{,}7430$</span>, maar $0{,}004$ onder de exacte waarde.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Schat de afgelegde weg van de fietser uit voorbeeld 2 met de trapeziummethode.</p></div>
+            <div class="b-sol"><p>$10 \cdot (2 + 6 + 7 + 7 + 2{,}5) = 245$ m, precies het gemiddelde van $240$ en $250$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $T_2$ voor $\int_0^2 x^3\,\mathrm{d}x$ en de fout.</p></div>
+            <div class="b-sol"><p>$h = 1$: $T_2 = \tfrac12 \cdot 0 + 1 + \tfrac12 \cdot 8 = 5$, exact $4$: fout $+1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $T_4$ voor $\int_1^2 \tfrac1x\,\mathrm{d}x$ met de uitkomsten van opgave 3, en de fout ten opzichte van $\ln 2$.</p></div>
+            <div class="b-sol"><p>$T_4 = \tfrac{0{,}7595 + 0{,}6345}{2} \approx 0{,}6970$, fout $\approx +0{,}0039$; $\tfrac1x$ is linksgekromd.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Laat met een schets zien: bij een rechtsgekromde grafiek levert de trapeziummethode te kleine waarden.</p></div>
+            <div class="b-sol"><p>Rechtsgekromd betekent: de koorde tussen twee punten loopt onder de grafiek. Elk trapezium is kleiner dan de strook onder de kromme.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ is $T_4 \approx 0{,}742984$ en $T_8 \approx 0{,}745866$. Schat met $T_8 + \tfrac13 (T_8 - T_4)$ een betere waarde en vergelijk met $0{,}746824$.</p></div>
+            <div class="b-sol"><p>$0{,}745866 + \tfrac13 \cdot 0{,}002882 \approx 0{,}746826$. <span class="b-res">Nog maar $0{,}000002$ ernaast</span>, met dezelfde functiewaarden.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="245" data-ph="meter"><p class="b-q-text">Fietser, trapeziummethode: hoeveel meter?</p><div class="b-sol"><p>Gemiddelde van $240$ en $250$</p></div></div>
+        <div class="b-q" data-ans="2,75" data-ph="T₄ ="><p class="b-q-text">$T_4$ voor $\int_0^2 x^2\,\mathrm{d}x$?</p><div class="b-sol"><p>$\tfrac{L_4 + R_4}{2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Verdubbel je $n$, dan wordt de fout van de trapeziummethode ongeveer …</p><div class="b-mc"><button>gedeeld door vier.</button><button>gehalveerd.</button><button>verdubbeld.</button></div><div class="b-sol"><p>Voorbeeld 3</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $M_2$ en $T_2$ voor $\int_0^\pi \sin x\,\mathrm{d}x = 2$. Welke methode ligt dichterbij?</p></div>
+            <div class="b-sol"><p>$h = \tfrac{\pi}{2}$: $M_2 = \tfrac{\pi}{2} \cdot (\sin\tfrac{\pi}{4} + \sin\tfrac{3\pi}{4}) \approx 2{,}221$, $T_2 = \tfrac{\pi}{2} \cdot 1 \approx 1{,}571$. Het midden ligt dichterbij.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met paragraaf 1:</b> laat door herleiden zien dat $T_n = \tfrac12 (L_n + R_n)$.</p></div>
+            <div class="b-sol"><p>$L_n + R_n = h \cdot \big(f(x_0) + 2f(x_1) + \ldots + 2f(x_{n-1}) + f(x_n)\big)$. Halveren levert precies de trapeziumformule.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Beschrijf hoe je in een spreadsheet $T_{10}$ voor $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ berekent: welke kolommen, welke formule?</p></div>
+            <div class="b-sol"><p>Kolom A: $0;\ 0{,}1;\ \ldots;\ 1$. Kolom B: $=\mathrm{EXP}(-(A2^2))$. Dan $T_{10} = 0{,}1 \cdot \big(\tfrac12 B_2 + B_3 + \ldots + B_{11} + \tfrac12 B_{12}\big)$, dus $0{,}1 \cdot (\mathrm{SOM}(B2{:}B12) - \tfrac12 (B2 + B12))$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De <b>vatenregel van Kepler</b> benadert met maar drie waarden: $\int_a^b f(x)\,\mathrm{d}x \approx \tfrac{b - a}{6} \big(f(a) + 4f(m) + f(b)\big)$ met het midden $m$. Controleer hem met $\int_0^2 x^3\,\mathrm{d}x$ en met $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\tfrac26 (0 + 4 + 8) = 4$, precies goed. Voor $\mathrm{e}^{-x^2}$: $\tfrac16 (1 + 4\mathrm{e}^{-0{,}25} + \mathrm{e}^{-1}) \approx 0{,}74718$, maar $0{,}0004$ ernaast. De regel is exact voor alle veeltermen tot en met graad $3$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Kepler en de wijnvaten" data-toc-k="X" data-toc-short="Kepler">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Kepler en de wijnvaten</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Johannes Kepler (1571–1630) is vooral bekend als astronoom. In 1613 trouwde hij voor de tweede keer. Bij het bruiloftsfeest viel hem op hoe de wijn in het vat
+                werd gemeten: een staaf werd schuin door het spongat geschoven, en uit de natte lengte leidde men het volume af, hoe het vat ook gewelfd was.</p>
+            <p>Dat liet hem niet los. Hij onderzocht de volumes van lichamen die door draaiing ontstaan, en verdeelde ze daarvoor, net als Archimedes, in oneindig veel
+                dunne schijven. In 1615 verscheen in Linz zijn boek <i>Nova stereometria doliorum vinariorum</i>, een „nieuwe inhoudsberekening van wijnvaten”.
+                Naar hem heet de benadering uit opgave 14: de <b>vatenregel van Kepler</b>. Die neemt de doorsnede onder, boven en vier keer die in het midden.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> MacTutor History of Mathematics, University of St Andrews: biografie „Johannes Kepler”.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>STROKEN</h4><p>$h = \tfrac{b - a}{n}$, steunpunten $x_i = a + i \cdot h$</p></div>
+        <div><p>$[0, 2]$, $n = 4$: $h = 0{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>RECHTHOEKEN</h4><p>Hoogte links, rechts of in het midden; midden meestal het nauwkeurigst</p></div>
+        <div><p>$\int_0^2 x^2$: $L_4 = 1{,}75$, $R_4 = 3{,}75$, $M_4 = 2{,}625$</p></div></div>
+    <div class="b-rueck"><div><h4>TRAPEZIA</h4><p>$T_n = \tfrac{L_n + R_n}{2}$, randwaarden half</p></div>
+        <div><p>Fietser: $245$ m</p></div></div>
+    <div class="b-rueck"><div><h4>NAUWKEURIGHEID</h4><p>$n$ verdubbelen: rechthoek links en rechts $\tfrac12$, midden en trapezium $\tfrac14$</p></div>
+        <div><p>$T_4 = 2{,}75$, $T_8 = 2{,}6875$ voor $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>ZONDER PRIMITIEVE</h4><p>numeriek rekenen</p></div>
+        <div><p>$\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x \approx 0{,}7468$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="3" data-ph="R₂ ="><p class="b-q-text">$R_2$ voor $\int_0^2 x\,\mathrm{d}x$?</p><div class="b-sol"><p>$1 \cdot (1 + 2)$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="T₂ ="><p class="b-q-text">$T_2$ voor $\int_0^2 x^3\,\mathrm{d}x$?</p><div class="b-sol"><p>$\tfrac12 \cdot 0 + 1 + \tfrac12 \cdot 8$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2$ is linksgekromd. De trapeziummethode levert dan …</p><div class="b-mc"><button>te kleine waarden.</button><button>te grote waarden.</button><button>exacte waarden.</button></div><div class="b-sol"><p>De koorden liggen boven de grafiek.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,743" data-tol="0.001" data-ph="T₄ ≈"><p class="b-q-text">$T_4$ voor $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$, op drie decimalen?</p><div class="b-sol"><p>$0{,}742984$</p></div></div>
+            <div class="b-q" data-ans="50" data-ph="n ="><p class="b-q-text">Minimaal aantal stroken zodat $L_n$ voor $\int_0^1 x^2\,\mathrm{d}x$ minder dan $0{,}01$ ernaast ligt?</p><div class="b-sol"><p>$\tfrac{3n - 1}{6n^2} < 0{,}01$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="waarde"><p class="b-q-text">Vatenregel van Kepler voor $\int_0^2 x^3\,\mathrm{d}x$?</p><div class="b-sol"><p>$\tfrac26 (0 + 4 + 8)$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-rechteckverfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">RECHTHOEKMETHODE</span><span class="b-lab-what">Geschiedenis, rechthoeken links, rechts en in het midden (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-trapezverfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TRAPEZIUMMETHODE</span><span class="b-lab-what">Trapezia, nauwkeurigheid, integralen zonder primitieve (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 12, Grundkurs · keuzegebied 5, volgens het leerplan wiskunde van het Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-nl/numerik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-nl/gy12.js"></script>
+</body>
+</html>
