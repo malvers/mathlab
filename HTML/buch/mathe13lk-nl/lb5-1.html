@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 13 LK · Hoofdstuk 5.1 · Populatie en steekproef | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Schatten en toetsen, steekproefgemiddelde en steekproefvariantie. Hoofdstuk 5.1 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 13 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 5.1 · LEERGEBIED 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 5.1 · LEERGEBIED 5 · DECEMBER</p>
+            <h1>Populatie en steekproef</h1>
+            <p class="b-hero-lead">Niemand vraagt alle kiesgerechtigden voordat hij een prognose geeft. Niemand maakt elk pak open om de vulling te controleren. Je neemt een <b>steekproef</b>
+                en trekt daaruit conclusies over het geheel. Hoe goed dat lukt, hangt ervan af hoe de steekproef getrokken wordt en hoe groot ze is.
+                Hier begint de <b>toetsende statistiek</b>: schatten en toetsen met kansen.</p>
+            <div class="b-chips"><span class="b-chip">5 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">VAN DE STEEKPROEF NAAR HET GEHEEL</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.4" data-lo="6" data-hi="10"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>populatie</b> en <b>steekproef</b> onderscheiden en steekproeven op representativiteit controleren</li>
+                <li><b>schattingsproblemen</b> en <b>toetsingsproblemen</b> aan de hand van voorbeelden uit elkaar houden</li>
+                <li><b>steekproefgemiddelde</b> en <b>steekproefvariantie</b> berekenen</li>
+                <li>begrijpen hoe sterk steekproefresultaten <b>schommelen</b> en hoe de omvang dat verandert</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="20" data-ph="μ ="><p class="b-q-text">$X$ is binomiaal verdeeld met $n = 50$ en $p = 0{,}4$. Hoe groot is $\mu$?</p><div class="b-sol"><p>$50 \cdot 0{,}4 = 20$</p></div></div>
+            <div class="b-q" data-ans="0,42" data-tol="0.0001" data-ph="aandeel"><p class="b-q-text">420 van de 1000 ondervraagden zijn het ermee eens. Hoe groot is het aandeel als kommagetal?</p><div class="b-sol"><p>0,42</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="gemiddelde"><p class="b-q-text">Gemiddelde van 2, 3, 5, 6?</p><div class="b-sol"><p>$\tfrac{16}{4} = 4$</p></div></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">DE SCHOOLENQUÊTE</div>
+            <div class="b-text"><p>Jullie willen weten hoeveel leerlingen van jullie school met de fiets komen.</p>
+                <ul><li>Is het genoeg om je eigen klas te vragen? Of iedereen die 's ochtends bij de fietsenstalling staat?</li><li>Hoe zouden jullie een goede steekproef trekken?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">TIEN PAKKEN</div>
+            <div class="b-text"><p>Tien pakken van 500 g wegen 498, 502, 500, 497, 503, 501, 499, 500, 504, 496 g.</p>
+                <ul><li>Hoe groot is het gemiddelde gewicht? Hoe sterk spreiden de waarden?</li><li>Zouden jullie de vulmachine vertrouwen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">SCHATTEN OF BESLISSEN?</div>
+            <div class="b-text"><p>a) Hoeveel procent van de kiezers stemt op partij X? b) Is de dobbelsteen vervalst? c) Werkt het nieuwe medicijn beter?</p>
+                <ul><li>Welke vraag vraagt om een getal, welke om een ja-nee-beslissing?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Populatie, steekproef, schatten" data-toc-k="1" data-toc-short="1 Steekproef">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Populatie, steekproef, schatten en toetsen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij een enquête onder 1000 aselect gekozen kiesgerechtigden zeggen er 420 dat ze op partij X stemmen. Hoeveel procent is het in de hele bevolking?</p></div></div>
+            <div class="b-text"><p>De beste schatting is het steekproefaandeel $h = 0{,}42$. Maar een andere steekproef had een iets ander resultaat gegeven.
+                Hoe sterk zulke resultaten schommelen, kun je berekenen. Bij $n = 1000$ is de typische afwijking $\sqrt{\tfrac{0{,}42 \cdot 0{,}58}{1000}} \approx 0{,}016$, dus ongeveer 1,6 procentpunt.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · BASISBEGRIPPEN</div>
+                <div class="b-text">
+                    <p>De <b>populatie</b> is de verzameling van alle objecten waarover je iets wilt weten. Een <b>steekproef</b> is een selectie daaruit, haar omvang is $n$.</p>
+                    <p>Een steekproef is <b>representatief</b> als ze de populatie goed weergeeft. Het veiligst is een <b>aselecte</b> keuze, waarbij elk element dezelfde kans heeft.</p>
+                    <p><b>Schattingsprobleem:</b> een onbekende waarde (bijvoorbeeld een aandeel $p$) uit de steekproef bepalen. <b>Toetsingsprobleem:</b> een vermoeden over $p$ met de steekproef controleren en een beslissing nemen.</p>
+                    <p>De steekproefaandelen spreiden rond $p$ met de standaardafwijking $\sqrt{\tfrac{p(1-p)}{n}}$.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Vertekening:</b> wie alleen vrijwilligers ondervraagt of alleen op één tijdstip, bereikt bepaalde groepen niet. Een grote omvang helpt daar niet tegen.</p>
+            <p class="b-note"><b>Wortel-n:</b> vier keer zoveel ondervraagden halveren de spreiding, precies zoals bij de binomiale verdeling in klas 12.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · VEEL STEEKPROEVEN UIT ÉÉN POPULATIE</div>
+        <p class="b-help" style="margin:0 0 12px">Stel $p$ en $n$ in en trek veel steekproeven. Elke steekproef geeft een aandeel $h$. Kijk hoe breed de verdeling van de $h$ is, en vergroot dan $n$.</p>
+        <div data-widget="stichprobe"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · REPRESENTATIEF?</div>
+            <div class="b-text"><p>Een krant wil weten wat de stad van het nieuwe fietspad vindt en laat de lezers online stemmen. 2400 stemmen, 70% ertegen. Zegt dat iets?</p></div>
+            <div class="b-sol"><p>Nee. Alleen mensen die de krant lezen en zich aangesproken voelen antwoorden, vaak vooral mensen die boos zijn. De steekproef is <b>niet aselect</b>, ondanks haar omvang.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · HOE GROOT MOET n ZIJN?</div>
+            <div class="b-text"><p>Hoe groot is de typische schommeling van een steekproefaandeel bij $p = 0{,}5$ voor $n = 100$ en $n = 400$?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{100}} = 0{,}05$ en $\sqrt{\tfrac{0{,}25}{400}} = 0{,}025$. <span class="b-res">Vier keer de omvang, de helft van de spreiding.</span></p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Geef populatie en steekproef: a) in een fabriek worden elk uur 20 schroeven gemeten. b) Voor de verkiezingen worden 1200 kiesgerechtigden gebeld.</p></div>
+            <div class="b-sol"><p>a) alle schroeven van de productie / de 20 gemeten schroeven &nbsp; b) alle kiesgerechtigden / de 1200 ondervraagden</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Schattings- of toetsingsprobleem? a) Is de dobbelsteen zuiver? b) Hoe groot is het aandeel defecte onderdelen? c) Helpt de nieuwe meststof?</p></div>
+            <div class="b-sol"><p>a) toets &nbsp; b) schatting &nbsp; c) toets</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bij een enquête onder 1000 personen noemt 42% partij X. Geef een gebied waarin het ware aandeel met grote zekerheid ligt (twee keer de standaardafwijking).</p></div>
+            <div class="b-sol"><p>$0{,}42 \pm 2 \cdot 0{,}016 = [0{,}389;\, 0{,}451]$, dus ongeveer 39% tot 45%.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Hoeveel personen moet je ondervragen zodat de standaardafwijking van het aandeel bij $p = 0{,}5$ hoogstens 1 procentpunt is?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{n}} \le 0{,}01 \Rightarrow n \ge 2500$.</p></div>
+        </div>
+        </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,05" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">Typische schommeling van het aandeel bij $p = 0{,}5$ en $n = 100$?</p><div class="b-sol"><p>$0{,}05$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Een online stemming met 10.000 deelnemers is …</p>
+            <div class="b-mc"><button>zeker representatief, omdat ze groot is</button><button>meestal niet representatief, omdat de deelnemers zichzelf selecteren</button><button>altijd nauwkeuriger dan een aselecte steekproef</button></div>
+            <div class="b-sol"><p>Zelfselectie vertekent, hoe groot ook.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Steekproefgemiddelde en -variantie" data-toc-k="2" data-toc-short="2 Gemiddelde">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Steekproefgemiddelde en steekproefvariantie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De tien pakken wegen gemiddeld precies 500 g. Maar een machine die afwisselend 480 g en 520 g afvult, zou hetzelfde gemiddelde hebben. Hoe meet je de spreiding?</p></div></div>
+            <div class="b-text"><p>Net als bij toevalsvariabelen in klas 12: via de gekwadrateerde afwijkingen van het gemiddelde. Bij steekproeven deel je daarbij door $n - 1$ in plaats van door $n$,
+                omdat het gemiddelde zelf uit de gegevens geschat is.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · STEEKPROEFKENGETALLEN</div>
+                <div class="b-text">
+                    <p><b>Steekproefgemiddelde:</b> $\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$</p>
+                    <p><b>Steekproefvariantie:</b> $s^2 = \dfrac{1}{n - 1} \left((x_1 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2\right)$ &nbsp; · &nbsp; <b>standaardafwijking</b> $s = \sqrt{s^2}$</p>
+                    <p>$\bar{x}$ en $s$ schatten het gemiddelde $\mu$ en de standaardafwijking $\sigma$ van de populatie.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Rekenmachine:</b> veel rekenmachines tonen beide waarden, $s_{n-1}$ (steekproef) en $\sigma_n$ (delen door $n$). Voor steekproeven neem je $s_{n-1}$.</p>
+            <p class="b-note"><b>Spreadsheet:</b> <code>GEMIDDELDE(…)</code>, <code>VAR.S(…)</code> en <code>STDEV.S(…)</code> rekenen met $n - 1$, <code>VAR.P</code> met $n$.</p>
+        </aside>
+        </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GEMIDDELDE EN VARIANTIE SCHATTEN</div>
+        <p class="b-help" style="margin:0 0 12px">Een machine vult flessen. Trek steekproeven en vergelijk $\bar x$ met de streefwaarde. Met „+1000” zie je dat $s^2$ met $\tfrac{1}{n-1}$ gemiddeld de echte variantie treft, maar met $\tfrac1n$ te klein uitvalt.</p>
+        <div data-widget="schaetzen"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TIEN PAKKEN</div>
+            <div class="b-text"><p>Bereken $\bar{x}$ en $s$ voor 498, 502, 500, 497, 503, 501, 499, 500, 504, 496 g.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ g. Afwijkingen $-2, 2, 0, -3, 3, 1, -1, 0, 4, -4$, kwadratensom 60.
+                $s^2 = \tfrac{60}{9} \approx 6{,}67$, <span class="b-res">$s \approx 2{,}58$ g</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · TWEE MACHINES</div>
+            <div class="b-text"><p>Machine B levert 480, 520, 490, 510, 500 g. Vergelijk met voorbeeld 3.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ g, kwadratensom $400 + 400 + 100 + 100 + 0 = 1000$, $s^2 = 250$, $s \approx 15{,}8$ g. Hetzelfde gemiddelde, maar B spreidt zes keer zo sterk.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bereken $\bar{x}$ en $s$ voor de meetwaarden 12, 15, 11, 14, 13.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 13$, kwadratensom $1 + 4 + 4 + 1 + 0 = 10$, $s^2 = 2{,}5$, $s \approx 1{,}58$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bij 40 worpen met een dobbelsteen was het gemiddelde aantal ogen 3,9. Is dat voor een zuivere dobbelsteen ongewoon? (Eén worp heeft $\sigma \approx 1{,}71$, het gemiddelde van 40 worpen $\tfrac{1{,}71}{\sqrt{40}}$.)</p></div>
+            <div class="b-sol"><p>Standaardafwijking van het gemiddelde $\approx 0{,}27$. $3{,}9$ ligt $0{,}4$ boven $3{,}5$, dus ongeveer 1,5 standaardafwijking: opvallend, maar niet ongewoon genoeg voor een vermoeden.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Waarom deel je bij $s^2$ door $n - 1$? Denk aan een steekproef met maar één waarde.</p></div>
+            <div class="b-sol"><p>Met $n = 1$ is $\bar{x} = x_1$ en elke afwijking 0. Deel je door $n$, dan kwam er variantie 0 uit, alsof er geen spreiding was. Met $n - 1 = 0$ is $s^2$ helemaal niet gedefinieerd:
+                uit één enkele waarde kun je niets over spreiding zeggen. In het algemeen compenseert $n - 1$ dat $\bar{x}$ dichter bij de gegevens ligt dan de ware $\mu$.</p></div>
+        </div>
+        </div>
+
+    <h3>VOOR DE LEISTUNGSKURS · BEWIJZEN</h3>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Toon aan: de afwijkingen van het steekproefgemiddelde heffen elkaar altijd op, $\sum\limits_{i=1}^{n} (x_i - \bar{x}) = 0$. Waarom kun je de spreiding daarom niet gewoon als gemiddelde afwijking meten?</p></div>
+            <div class="b-sol"><p>$\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$. Positieve en negatieve afwijkingen vallen tegen elkaar weg, daarom kwadrateer je ze (of neem je absolute waarden).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bewijs de <b>verschuivingsformule</b> $\sum\limits_{i=1}^{n} (x_i - \bar{x})^2 = \sum\limits_{i=1}^{n} x_i^2 - n\,\bar{x}^2$ en bereken daarmee $s^2$ voor 12, 15, 11, 14, 13 nog een keer.</p></div>
+            <div class="b-hint"><p>Werk het kwadraat onder het somteken uit en gebruik dan $\sum x_i = n\bar{x}$.</p></div>
+            <div class="b-sol"><p>$\sum (x_i^2 - 2\bar{x}x_i + \bar{x}^2) = \sum x_i^2 - 2\bar{x} \cdot n\bar{x} + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2$. $\square$</p>
+                <p>$\sum x_i^2 = 144 + 225 + 121 + 196 + 169 = 855$, $n\bar{x}^2 = 5 \cdot 169 = 845$: kwadratensom 10, <span class="b-res">$s^2 = \tfrac{10}{4} = 2{,}5$</span> zoals hierboven.</p></div>
+        </div>
+        </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="13" data-ph="x̄ ="><p class="b-q-text">Gemiddelde van 12, 15, 11, 14, 13?</p><div class="b-sol"><p>13</p></div></div>
+        <div class="b-q" data-ans="2,5" data-tol="0.0001" data-ph="s² ="><p class="b-q-text">Steekproefvariantie van de waarden 12, 15, 11, 14, 13?</p><div class="b-sol"><p>$\tfrac{10}{4} = 2{,}5$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Een school wil weten hoe tevreden de leerlingen over de kantine zijn. Beschrijf een goede en een slechte manier om de steekproef te trekken.</p></div>
+            <div class="b-sol"><p>Goed: aselect kiezen uit de leerlingenlijst, in alle leerjaren. Slecht: alleen de leerlingen ondervragen die 's middags in de kantine zitten; wie ontevreden is, eet misschien ergens anders.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Verbinden met klas 12:</b> het aandeel linkshandigen is ongeveer 10%. In een steekproef van 50 personen: hoeveel verwacht je er, en hoe groot is $\sigma$? Hoe groot is de kans op 10 of meer?</p></div>
+            <div class="b-sol"><p>$\mu = 5$, $\sigma = \sqrt{4{,}5} \approx 2{,}12$. $P(X \ge 10) \approx 0{,}025$: zeldzaam, maar mogelijk.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>Open opgave:</b> van 500 gecontroleerde onderdelen uit een dagproductie van 20 000 stuks zijn er 12 defect. Schat het aantal defecte onderdelen en geef aan hoe nauwkeurig die schatting is. Hoeveel onderdelen zou je moeten controleren zodat de extrapolatie nog maar ongeveer 50 onderdelen schommelt?</p></div>
+            <div class="b-hint"><p>De extrapolatie is $N \cdot h$, haar spreiding $N \cdot \sqrt{\tfrac{h(1-h)}{n}}$.</p></div>
+            <div class="b-sol"><p>$h = 0{,}024$: ongeveer 480 onderdelen, spreiding $20\,000 \cdot \sqrt{\tfrac{0{,}024 \cdot 0{,}976}{500}} \approx 137$ onderdelen.</p>
+                <p>$20\,000 \cdot \sqrt{\tfrac{0{,}0234}{n}} \le 50$ geeft $n \ge 0{,}0234 \cdot 400^2 \approx 3750$. <span class="b-res">Ongeveer 3 750 onderdelen controleren.</span> Bij zo’n groot deel van de dagproductie loont dat alleen als fouten duur zijn.</p></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: de grootste peiling die er ooit naast zat" data-toc-k="X" data-toc-short="1936">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GROOTTE VERVANGT GEEN ASELECTE KEUZE</span></div>
+    <h2>De verkiezing van 1936</h2>
+    <div class="b-row">
+                <div class="b-text">
+            <p>Voor de Amerikaanse presidentsverkiezing van 1936 verstuurde het tijdschrift Literary Digest ongeveer tien miljoen vragenlijsten; er kwamen er meer dan twee miljoen terug. De voorspelling:
+                uitdager Alf Landon wint ruim van president Franklin D. Roosevelt. In werkelijkheid won Roosevelt met een grote voorsprong.</p>
+            <p>De adressen kwamen onder meer uit telefoonboeken en autoregistraties, toen vooral van welgestelde mensen. En vooral wie ontevreden was met de regering, antwoordde.
+                De jonge opiniepeiler George Gallup zat met een veel kleinere, maar zorgvuldiger gekozen steekproef goed en werd daarmee beroemd.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Peverill Squire: Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly 52 (1), 1988.</p></aside>
+        </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>POPULATIE EN STEEKPROEF</h4><p>Aselect gekozen, zodat ze representatief is.</p></div>
+        <div><p>Literary Digest 1936: groot, maar vertekend</p></div></div>
+    <div class="b-rueck"><div><h4>SCHATTEN EN TOETSEN</h4><p>Schatten: een getal. Toetsen: een beslissing over een vermoeden.</p></div>
+        <div><p>Verkiezingsprognose · zuivere dobbelsteen?</p></div></div>
+    <div class="b-rueck"><div><h4>SPREIDING VAN HET AANDEEL</h4><p>$\sqrt{\tfrac{p(1-p)}{n}}$, vier keer zo grote $n$ halveert haar.</p></div>
+        <div><p>$n = 1000$, $p = 0{,}42$: 1,6 procentpunt</p></div></div>
+    <div class="b-rueck"><div><h4>KENGETALLEN</h4><p>$\bar{x}$ en $s^2 = \tfrac{1}{n-1} \sum (x_i - \bar{x})^2$</p></div>
+        <div><p>Pakken: $\bar{x} = 500$ g, $s \approx 2{,}58$ g</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1</div>
+            <div class="b-q" data-ans="2500" data-ph="n ="><p class="b-q-text">Hoe groot moet $n$ bij $p = 0{,}5$ minstens zijn, zodat de spreiding van het aandeel hoogstens 0,01 is?</p><div class="b-sol"><p>2500</p></div></div>
+            <div class="b-q" data-ans="500" data-ph="x̄ ="><p class="b-q-text">Gemiddelde van 480, 520, 490, 510, 500?</p><div class="b-sol"><p>500</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2</div>
+            <div class="b-q" data-ans="250" data-ph="s² ="><p class="b-q-text">Steekproefvariantie van 480, 520, 490, 510, 500?</p><div class="b-sol"><p>$\tfrac{1000}{4} = 250$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">„Is de nieuwe leermethode beter?” is …</p>
+                <div class="b-mc"><button>een toetsingsprobleem</button><button>een schattingsprobleem</button><button>helemaal geen statistisch probleem</button></div>
+                <div class="b-sol"><p>Er wordt een vermoeden gecontroleerd.</p></div></div>
+        </div>
+        </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 13, Leistungskurs · leergebied 5, volgens het Saksische leerplan wiskunde van het Berufliches Gymnasium (2026).</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-nl/gy12.js"></script>
+</body>
+</html>

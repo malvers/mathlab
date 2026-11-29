@@ -14,11 +14,22 @@ window.BuchNL && BuchNL.add('gy12', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
+        // schaetzen (lb5-1): Stichprobenmittel = steekproefgemiddelde, Stichprobenvarianz = steekproefvariantie, Sollwert = streefwaarde
+        'Stichprobenumfang $n$': 'Steekproefomvang $n$', 'Neue Stichprobe': 'Nieuwe steekproef', '+1000 Stichproben': '+1000 steekproeven', 'Anzahl': 'Aantal',
+        'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Vulhoeveelheden van de steekproef als stippendiagram met hun gemiddelde en de streefwaarde',
+        'Sollwert': 'Streefwaarde',
         // book nl-8 mathegy12-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
+        // schaetzen
+        [' Werte)', ' waarden)'], ['Stichprobe: ', 'Steekproef: '], ['Im Mittel über ', 'Gemiddeld over '], [' Stichproben: $\\bar{x} \\approx ', ' steekproeven: $\\bar{x} \\approx '],
+        ['$ (wahr: ', '$ (echt: '], ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$s^2$ met $\\tfrac{1}{n-1}$: $'], ['$, mit $\\tfrac1n$: $', '$, met $\\tfrac1n$: $'],
+        ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', 'Delen door $n$ ligt gemiddeld een factor $\\tfrac{n-1}{n} = '],
+        ['$ zu tief.', '$ te laag.'], ['Die Anlage füllt im Mittel $\\mu = ', 'De machine vult gemiddeld $\\mu = '],
+        ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml af met de standaardafwijking $\\sigma = '],
+        ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml. Maar dat weet de controleur niet: zij schat allebei uit de steekproef.'],
         // book nl-8 mathegy12-nl:
     ],
     rule: [
