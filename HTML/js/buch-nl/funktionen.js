@@ -102,6 +102,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // lage: the example buttons (seg labels, not seen by check.mjs)
         'schneidend': 'snijdend', 'orthogonal': 'loodrecht', 'parallel': 'evenwijdig', 'identisch': 'samenvallend',
         'Funktionenschar': 'Familie van functies',
+        'Vielfachheit': 'Multipliciteit', 'einfach': 'enkelvoudig', 'doppelt': 'dubbel', 'dreifach': 'drievoudig', 'vierfach': 'viervoudig',
         // book nl-7 mathefos12-nl:
     },
     phrase: [
@@ -191,6 +192,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         ['Für $x \\to +\\infty$ geht $f(x) \\to ', 'Voor $x \\to +\\infty$ gaat $f(x) \\to '],
         ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$, voor $x \\to -\\infty$ gaat $f(x) \\to '],
         ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Alleen de term met de hoogste macht beslist: $'],
+        // ganzrational: the multiplicity in the list (KIND)
+        ['$: einfach → ', '$: enkelvoudig → '], ['$: doppelt → ', '$: dubbel → '], ['$: dreifach → ', '$: drievoudig → '], ['$: vierfach → ', '$: viervoudig → '], ['$: fünffach → ', '$: vijfvoudig → '], ['$: sechsfach → ', '$: zesvoudig → '],
         // book nl-7 mathefos12-nl:
     ],
     rule: [
