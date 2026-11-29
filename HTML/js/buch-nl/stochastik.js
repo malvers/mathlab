@@ -84,6 +84,8 @@ window.BuchNL && BuchNL.add('stochastik', {
         '$n$ (Zeile)': '$n$ (rij)',
         '$k$ (Stelle)': '$k$ (plaats)',
         'Pascalsches Dreieck bis zur Zeile 10': 'Driehoek van Pascal tot en met rij 10',
+        // venn: the two buttons of the event choice (seg labels, not seen by check.mjs)
+        '$A$ bearbeiten': '$A$ bewerken', '$B$ bearbeiten': '$B$ bewerken',
         // book nl-7 mathefos12-nl:
     },
     phrase: [
