@@ -761,10 +761,25 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .cv-sub { font-family: var(--display); font-weight: 500; font-size: 3cqw; letter-spacing: .3em; padding-left: .3em; }
 .cv-year { font-family: var(--display); font-weight: 700; font-size: 5.6cqw; letter-spacing: .25em; padding-left: .25em; margin-top: 4cqh; }
 /* under the year the name from the link (?fuer=meine%20Cutie -> "Cutie"; Doc, 25.11.2026: "schreib unter 2026 noch Cutie"),
-   in the title's script and foil; Doc's own copy (no link) keeps its cover as it was. Padding for the swashes, as .cv-title */
-.cv-for { margin-top: 11cqh; /* well below the year ("Cutie weiter runter") */
-  font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400; font-size: 9cqw; line-height: 1.15; letter-spacing: 0; padding: .06em .3em .16em; }
-.cv-for:empty { display: none; }
+   in the title's script and foil; without a name in the link the reader writes it in there (coverName). Padding for the
+   swashes, as .cv-title */
+.cv-reader { display: none; position: relative; margin-top: 11cqh; /* well below the year ("Cutie weiter runter") */ align-items: center; justify-content: center; }
+.cv-reader.on { display: flex; }
+.cv-for { display: inline-block; font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400; font-size: 9cqw; line-height: 1.15; letter-spacing: 0; padding: .06em .3em .16em; }
+/* no name in the link: "Dein Name" dimmed, a slim brass caret pulsing before it (after the name while it is typed), the
+   field itself invisible over the line (coverName) */
+.cv-reader.ph .cv-for { opacity: .5; }
+.cv-caret { display: none; flex: none; width: .55cqw; height: 6.4cqw; border-radius: .3cqw;
+  background: linear-gradient(90deg, #4a3208, #a87c2c 30%, #f2dc95 50%, #9a7024 72%, #3e2906);
+  box-shadow: 0 .15cqw .35cqw rgba(0, 0, 0, .55); }
+.cv-caret.pre { margin-right: -2.1cqw; }
+.cv-caret.post { margin-left: -1.7cqw; }
+.cv-reader.ph .cv-caret.pre, .cv-reader.typing:not(.ph) .cv-caret.post { display: block; animation: cv-caret 1.05s ease-in-out infinite; }
+@keyframes cv-caret { 0%, 100% { opacity: 1; } 50% { opacity: .12; } }
+.cv-type { position: absolute; left: -4cqw; top: -1cqw; width: calc(100% + 8cqw); height: calc(100% + 2cqw); margin: 0; padding: 0; border: 0;
+  font-size: 16px; opacity: 0; caret-color: transparent; background: none; cursor: text; }
+.cv-reader.typable { min-width: 44cqw; }
+.cv-reader:not(.typable) .cv-type { display: none; }
 /* more room between the heart and "Grateful" (Doc, 25.11.2026: "das Herz höher") - as a margin, so the block stays centred */
 .cv-icon { width: 15cqw; height: auto; filter: drop-shadow(0 .25cqw .1cqw rgba(0, 0, 0, .55)); margin-bottom: 8cqh; }
 /* heart and name breathe together on the cover: a slow pulse with a golden glow (Doc, 25.11.2026: "lass das Herz und
@@ -798,7 +813,7 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .cv-in.sym-stern .cv-heart, .cv-in.sym-stern .cv-love { display: none; }
 .cv-in.sym-stern .cv-star { display: inline; }
 .cv-in.has-for.sym-stern .cv-icon { animation-name: cv-glow; }
-@media (prefers-reduced-motion: reduce) { .cv-icon, .cv-for, .cv-in.has-for .cv-love { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cv-icon, .cv-for, .cv-in.has-for .cv-love, .cv-caret { animation: none !important; } }
 .cv-slogan { position: absolute; left: 0; right: 3cqw; bottom: 13cqh; text-align: center; font-family: var(--display); font-weight: 500; font-size: 2.6cqw; letter-spacing: .25em; }
 .cv-name { position: absolute; left: 0; right: 3cqw; bottom: 8.5cqh; text-align: center; font-family: var(--hand); font-size: 5cqw; }
 
@@ -1149,22 +1164,6 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .spruch .seal .em-hi { fill: url(#sealSheen); }   /* a soft sheen, no streak: the curved one read as a mouth */
 .spruch .seal .star, .spruch .seal.stern .heart { display: none; }
 .spruch .seal.stern .star { display: inline; }
-/* no name in the link: "Dein Name" in a dimmer gold with a brass caret that pulses where the name is typed (Doc, 29.11.2026:
-   "Macht die Version, wo kein Name im Link steht, so, dass man da unten seinen Namen eintippen kann. Da steht dann ‚Dein
-   Name' und der Cursor blinkt an der Stelle. Bitte einen schönen Messing-Cursor.") - the field itself is invisible, laid over
-   the lower half of the seal; clickable only while the card shows */
-.spruch .seal.ph .nm.nl { opacity: .55; }
-.spruch .seal.ph .sh.nl { opacity: .3; }
-.spruch .seal .caret { display: none; }
-.spruch .seal .caret rect { fill: url(#sealBrass); stroke: #4a3208; stroke-width: .18; }
-.spruch .seal.ph .caret, .spruch .seal.typing .caret { display: inline; animation: seal-caret 1.05s ease-in-out infinite; }
-@keyframes seal-caret { 0%, 100% { opacity: 1; } 50% { opacity: .12; } }
-@media (prefers-reduced-motion: reduce) { .spruch .seal .caret { animation: none !important; } }
-.spruch .seal-in { position: absolute; left: 50%; top: -.2cqw; width: 4.6cqw; height: 2.1cqw; margin: 0; padding: 0; border: 0; transform: translateX(-50%) rotate(9deg);
-  font-size: 16px; opacity: 0; caret-color: transparent; background: none; cursor: text; pointer-events: none; display: none; }
-.spruch .seal-in.on { display: block; }
-.stage.show-card:not(.note-open) .spruch .seal-in.on { pointer-events: auto; }
-.stage.review .spruch .seal-in { display: none; }
 .spruch .k { display: block; font-family: var(--display); font-weight: 700; font-size: 1cqw; letter-spacing: .3em; color: var(--ochre); margin-bottom: .6cqw; }
 .spruch .s { display: block; font-size: 1.55cqw; line-height: 1.32; font-weight: 600; color: var(--ink); }
 .spruch .s em, .spr-page .s em, .gdw em { font-style: normal; color: var(--ypsi-ink); font-weight: 700; }
@@ -1710,7 +1709,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div id="flipHost"></div>
       <!-- the flap closure of the closed book: a click folds it open to the right, then the cover turns -->
       <div class="clasp" id="clasp"><button class="clasp-flip" id="claspBtn" aria-label="Buch öffnen"><span class="clasp-wob"><span class="f front"></span><span class="f back"></span></span></button></div>
-      <div class="spruch" id="spruchCard">
+      <div class="spruch" id="spruchCard" aria-hidden="true">
         <!-- the seal's face: the emblem, the ring of beads and the reader's name under the emblem (sealName fills it; the wax is .spruch::before) -->
         <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
@@ -1718,7 +1717,6 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
             <linearGradient id="sealGold" gradientUnits="userSpaceOnUse" x1="22" y1="62" x2="78" y2="86"><stop offset="0" stop-color="#f6e2a2"/><stop offset=".5" stop-color="#dcb862"/><stop offset="1" stop-color="#b98a3a"/></linearGradient>
             <clipPath id="sealStar"><path d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z"/></clipPath>
             <radialGradient id="sealSheen"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
-            <linearGradient id="sealBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6a6"/><stop offset=".45" stop-color="#c9a046"/><stop offset="1" stop-color="#6f4c12"/></linearGradient>
             <path id="sealArc" d=""/>
             <path id="sealTop" d=""/>
           </defs>
@@ -1727,15 +1725,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
           <!-- a six-pointed gilt star (a man's book, Doc's own): its arms bevelled, lit from the top left like the heart -->
           <g class="star"><path class="em-sh" d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z" transform="translate(.93 1.28)"/><path class="em" d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z" stroke-width=".93"/><g clip-path="url(#sealStar)"><path d="M50 50L54.76 41.75L64.29 41.75Z" fill="#fff1c4" opacity=".26"/><path d="M50 50L64.29 41.75L59.53 50Z" fill="#3a2406" opacity=".31"/><path d="M50 50L64.29 58.25L54.76 58.25Z" fill="#3a2406" opacity=".27"/><path d="M50 50L54.76 58.25L50 66.5Z" fill="#3a2406" opacity=".31"/><path d="M50 50L45.24 58.25L35.71 58.25Z" fill="#3a2406" opacity=".27"/><path d="M50 50L35.71 58.25L40.47 50Z" fill="#fff1c4" opacity=".29"/><path d="M50 50L35.71 41.75L45.24 41.75Z" fill="#fff1c4" opacity=".26"/><path d="M50 50L45.24 41.75L50 33.5Z" fill="#fff1c4" opacity=".29"/></g><path class="em-ln" d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z" stroke-width=".93" stroke-linejoin="round"/></g>
           <path class="beads" d="M50 24.5A25.5 25.5 0 1 1 50 75.5A25.5 25.5 0 1 1 50 24.5"/>
-          <text class="sh nl" transform="translate(.4 .55)"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
-          <text class="nm nl"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
-          <!-- the brass caret where the name is typed (sealName places it) -->
-          <g class="caret"><rect x="-.65" y="-6" width="1.3" height="7" rx=".5"/></g>
+          <text class="sh" transform="translate(.4 .55)"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
+          <text class="nm"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
           <text class="sh" transform="translate(.4 .55)"><textPath href="#sealTop" text-anchor="middle"></textPath></text>
           <text class="nm"><textPath href="#sealTop" text-anchor="middle"></textPath></text>
         </svg>
-        <!-- no name in the link: the reader types it here, on the seal (invisible field over the name; sealInput) -->
-        <input class="seal-in" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Dein Name im Siegel">
         <span class="k">GEDANKE DES TAGES</span>
         <span class="s"></span>
         <span class="w"></span>
@@ -1773,7 +1767,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div class="cv-title foil">Grateful</div>
       <div class="cv-sub foil">DAS 3-MINUTEN-TAGEBUCH</div>
       <div class="cv-year foil">2026</div></div>
-      <div class="cv-for foil"></div>
+      <!-- the reader's name: from the link, or written in here when the link has none ("Dein Name", a brass caret; coverName) -->
+      <div class="cv-reader"><span class="cv-caret pre" aria-hidden="true"></span><span class="cv-for foil"></span><span class="cv-caret post" aria-hidden="true"></span><input class="cv-type" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Dein Name"></div>
     </div>
   </div>
 </template>
@@ -2775,12 +2770,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       el.querySelector('.t').textContent = 'für' + (m ? ' ' + m[1].toLowerCase() : '');
       el.querySelector('.n').textContent = m ? m[2] : FUER;
     });
-    /* the cover carries the name alone under the year ("meine Cutie" -> "Cutie") */
-    if (FUER) root.querySelectorAll('.cv-for').forEach(el => {
-      const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER);
-      el.textContent = m ? m[2] : FUER;
-      el.closest('.cv-in').classList.add('has-for');   /* with a name the heart glows from gold to red (.cv-love) */
-    });
+    /* the cover carries the name alone under the year ("meine Cutie" -> "Cutie"), or the one written in there (coverName) */
+    root.querySelectorAll('.cv-reader').forEach(coverName);
     if (SYMBOL) root.querySelectorAll('.cv-in').forEach(el => el.classList.add('sym-' + SYMBOL));   /* the heart in gold and red, or the star */
     root.querySelectorAll('.scale').forEach(sc => {
       if (!sc.firstChild) sc.innerHTML = Array.from({ length: 10 }, (_, i) => '<button data-v="' + (i + 1) + '" aria-label="' + (i + 1) + ' von 10">' + (i + 1) + '</button>').join('');
@@ -3273,6 +3264,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
           cv.querySelectorAll('[stroke="url(#' + id + ')"]').forEach(s => s.setAttribute('stroke', 'url(#' + id + '-nx)'));
         });
         cv.querySelectorAll('.cv-year').forEach(el => { el.textContent = String(nxt); });
+        cv.querySelectorAll('.cv-type').forEach(el => el.remove());   /* the name is written in on the real cover only */
         book.appendChild(cv);
       }
       if (link) {
@@ -3891,17 +3883,13 @@ ${edge}
      both upright on the ring of beads, which parts for them ("das Herz so rund in die Rundung mit sehr kleinen Buchstaben
      den jeweiligen Namen reinschreiben. Also bei mir Doc, bei Cutie Cutie, bei Michael Michael." - "bitte unter das Herz" -
      "über den Stern oben schreiben wir noch V·S·B" - "auch über dem Herz"), in the seal's face (Cinzel, see .spruch .seal).
-     The name as on the cover (?fuer=meine%20Cutie -> Cutie; ?fuer=Doc says Doc); with no name in the link the reader types it
-     on the seal ("Dein Name" with a brass caret; sealInput) and this device keeps it - Doc's own book included. A long name
-     first gets smaller, then runs further round the ring, and only past that it is cut short (…).
+     The name as on the cover (?fuer=meine%20Cutie -> Cutie; ?fuer=Doc says Doc), or the one written on the cover when the
+     link has none (coverName); no name - V·S·B and the emblem alone. A long name first gets smaller, then runs further round
+     the ring, and only past that it is cut short (…).
      The emblem: a six-pointed star for a man's name and Doc's own book, the heart for a woman's or a name that tells
      neither ("Wenn der Name männlich ist, nach allem Dafürhalten, dann machen wir den Stern, und bei weiblich machen wir das
-     Herz." - "macht bei mir einen Stern" - for a typed name live, as it is typed); ?siegel=herz|stern decides where the name
-     cannot. The cover's ?symbol= stays the cover's own. ---------- */
-  const SEAL_KEY = 'tagebuch-siegel-name';         /* the name typed on the seal, per device */
-  const FUER_LINK = (() => { try { return !!(new URLSearchParams(location.search).get('fuer') || '').trim(); } catch (e) { return false; } })();
-  let sealTyped = (() => { try { return (localStorage.getItem(SEAL_KEY) || '').trim().slice(0, 20); } catch (e) { return ''; } })();
-  let sealEditing = false;
+     Herz." - "macht bei mir einen Stern" - for a name written on the cover live, as it is typed); ?siegel=herz|stern decides
+     where the name cannot. The cover's ?symbol= stays the cover's own. ---------- */
   const SIEGEL = (() => { let v = ''; try { v = (new URLSearchParams(location.search).get('siegel') || '').trim().toLowerCase(); } catch (e) { } return /^(herz|stern)$/.test(v) ? v : ''; })();
   /* common German and international first names (lower case, no accents); a name in neither list goes by its ending */
   const NAMES_M = new Set(('aaron achim adam adolf adrian ahmad ahmed ahmet alban albert albrecht alexander alfons alfred ali alois andi andre ' +
@@ -3964,16 +3952,11 @@ ${edge}
   function sealName() {
     const svg = document.querySelector('#spruchCard .seal');
     if (!svg) return;
-    const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER), input = document.querySelector('#spruchCard .seal-in');
-    /* a name in the link wins (his own: Doc); without one, the typed name - while typing, the field's text */
-    const typed = (sealEditing && input ? input.value : sealTyped).replace(/\s+/g, ' ').trim();
+    /* a name in the link wins (his own: Doc); without one, the name written on the cover - while it is typed, as it stands */
+    const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER), typed = readerTyped();
     let name = FUER_LINK ? (m ? m[2] : FUER).trim() || 'Doc' : typed;
-    const who = FUER_LINK ? FUER || 'Doc' : typed, ph = !FUER_LINK && !name;
+    const who = FUER_LINK ? FUER || 'Doc' : typed;
     svg.classList.toggle('stern', (SIEGEL || (nameGender(who) === 'm' ? 'stern' : 'herz')) === 'stern');
-    svg.classList.toggle('ph', ph);
-    svg.classList.toggle('typing', sealEditing);
-    if (input) input.classList.toggle('on', !FUER_LINK);
-    if (ph) name = 'Dein Name';
     const motto = 'V·S·B';                         /* over every emblem: Vita somnium breve */
     const R = 25.5;                                /* the ring of beads (viewBox 0 0 100 100, centre 50 50) */
     const A = 5.4, A_TOP = 4.3, FMIN = .7, LS = .1;   /* tallest letters of the name / the motto in viewBox units, smallest size, spacing (em) */
@@ -4001,6 +3984,8 @@ ${edge}
     const Ft = A_TOP / asc(motto), rt = R - A_TOP / 2, halfT = wide(motto, Ft) / 2 / rt, g = GAP / R;
     svg.querySelector('#sealTop').setAttribute('d', 'M' + pt(rt, rad(-175)) + 'A' + rt.toFixed(2) + ' ' + rt.toFixed(2) + ' 0 1 1 ' + pt(rt, rad(175)));
     lines.sealTop = [motto, Ft, mid(rt, Ft)];
+    /* no name: the motto alone, the beads round the rest */
+    if (!name) { beads.setAttribute('d', arc(halfT + g, 2 * Math.PI - halfT - g)); fill(); return; }
     /* the name under the emblem: upright along the bottom (the path runs counter-clockwise), its letters centred on the ring */
     let F = A / asc(name);
     const rb = R + A / 2, room = deg => rb * rad(deg);
@@ -4014,34 +3999,54 @@ ${edge}
     fill();
     /* the beads fill the ring on both sides, between the motto and the name */
     beads.setAttribute('d', arc(halfT + g, Math.PI - half - g) + arc(Math.PI + half + g, 2 * Math.PI - halfT - g));
-    /* the caret: before "Dein Name", else after the last letter - across the baseline, upright to the letters (they point in) */
-    const ca = ph ? Math.PI + half + 1.5 / rb : Math.PI - half - 1.5 / rb, cr = svg.querySelector('.caret rect');
-    svg.querySelector('.caret').setAttribute('transform', 'translate(' + pt(rb, ca) + ') rotate(' + (ca * 180 / Math.PI + 180).toFixed(1) + ')');
-    cr.setAttribute('y', (-(A + 1)).toFixed(2));
-    cr.setAttribute('height', (A + 1.9).toFixed(2));
   }
-  /* typing the name on the seal (no name in the link): a click or tap on the seal's lower half, or Tab, focuses the invisible
-     field; every key shows at once on the ring (emblem included), Enter or leaving confirms and keeps it on this device,
-     Escape keeps the old one */
-  (function sealInput() {
-    const input = document.querySelector('#spruchCard .seal-in');
-    if (!input) return;
-    let before = '';
-    input.addEventListener('focus', () => { before = sealTyped; input.value = sealTyped; sealEditing = true; sealName(); });
-    input.addEventListener('input', () => sealName());
-    input.addEventListener('keydown', e => {
-      if (e.key !== 'Enter' && e.key !== 'Escape') return;
-      e.preventDefault(); e.stopPropagation();   /* not the book's keys: Escape there closes a sheet */
-      if (e.key === 'Escape') input.value = before;
-      input.blur();
-    });
-    input.addEventListener('blur', () => {
-      sealEditing = false;
-      sealTyped = input.value.replace(/\s+/g, ' ').trim().slice(0, 20);
-      try { if (sealTyped) localStorage.setItem(SEAL_KEY, sealTyped); else localStorage.removeItem(SEAL_KEY); } catch (e) { }
-      sealName();
-    });
-  })();
+  /* ---------- the reader's name when the link has none (Doc, 29.11.2026: "Macht die Version, wo kein Name im Link steht, so,
+     dass man da unten seinen Namen eintippen kann. Da steht dann ‚Dein Name' und der Cursor blinkt an der Stelle. Bitte einen
+     schönen Messing-Cursor." - "‚Dein Name' auf das Cover, wo normalerweise der Name steht, nicht in das Siegel rein."): the
+     cover shows "Dein Name" in its script and foil, dimmed, with a brass caret before it. A click or tap there (or Tab) puts
+     the keys into an invisible field over it - every key shows at once on the cover and in the seal, the emblem included;
+     Enter or leaving keeps the name on this device, Escape keeps the old one. Kept, it counts like a ?fuer= name for the
+     cover and the seal; a name in the link always wins and cannot be changed here. Doc's own book (no ?fuer=) too: until
+     its name is written in, the seal has no name and the heart ---------- */
+  const NAME_KEY = 'tagebuch-siegel-name';
+  const FUER_LINK = (() => { try { return !!(new URLSearchParams(location.search).get('fuer') || '').trim(); } catch (e) { return false; } })();
+  let typedName = (() => { try { return (localStorage.getItem(NAME_KEY) || '').replace(/\s+/g, ' ').trim().slice(0, 20); } catch (e) { return ''; } })();
+  let typingIn = null, typedBefore = '';
+  const readerTyped = () => FUER_LINK ? '' : (typingIn ? typingIn.value : typedName).replace(/\s+/g, ' ').trim();
+  /* one cover's name line (the book's cover, its copies while a page turns, next year's cover on the last page - that one
+     without the field) */
+  function coverName(box) {
+    const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER), typable = !FUER_LINK && !!box.querySelector('.cv-type');
+    const name = FUER ? (m ? m[2] : FUER) : readerTyped(), ph = typable && !name;
+    box.querySelector('.cv-for').textContent = ph ? 'Dein Name' : name;
+    box.classList.toggle('on', !!name || typable);
+    box.classList.toggle('typable', typable);
+    box.classList.toggle('ph', ph);
+    box.classList.toggle('typing', !!typingIn && box.contains(typingIn));
+    const cin = box.closest('.cv-in');
+    if (cin) cin.classList.toggle('has-for', !!name);   /* with a name the heart glows from gold to red (.cv-love) */
+  }
+  function readerName() { document.querySelectorAll('.cv-reader').forEach(coverName); sealName(); }
+  document.addEventListener('focusin', e => {
+    const i = e.target.closest && e.target.closest('.cv-type');
+    if (!i || FUER_LINK) return;
+    typedBefore = typedName; i.value = typedName; typingIn = i; readerName();
+  });
+  document.addEventListener('input', e => { if (typingIn && e.target === typingIn) readerName(); });
+  /* Enter and Escape belong to the field here, not to the book (Escape there closes a sheet): caught before its handler */
+  document.addEventListener('keydown', e => {
+    if (!typingIn || e.target !== typingIn || (e.key !== 'Enter' && e.key !== 'Escape')) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === 'Escape') typingIn.value = typedBefore;
+    typingIn.blur();
+  }, true);
+  document.addEventListener('focusout', e => {
+    if (!typingIn || e.target !== typingIn) return;
+    typedName = typingIn.value.replace(/\s+/g, ' ').trim().slice(0, 20);
+    typingIn = null;
+    try { if (typedName) localStorage.setItem(NAME_KEY, typedName); else localStorage.removeItem(NAME_KEY); } catch (err) { }
+    readerName();
+  });
   /* load the seal's face, then letter the seal (again) */
   function sealFont() {
     const svg = document.querySelector('#spruchCard .seal');
