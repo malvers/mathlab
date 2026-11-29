@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk 2 · Matrices | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Matrixnotatie, vermenigvuldigen, methode van Gauss-Jordan, rotaties. Hoofdstuk 2 van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 2 · LEERGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 2 · LEERGEBIED 2 · NOVEMBER · DECEMBER</p>
+            <h1>Matrices</h1>
+            <p class="b-hero-lead">Een stelsel vergelijkingen met drie onbekenden met de hand oplossen gaat makkelijk mis. Schrijf je alleen de getallen in een rechthoekig schema, een <b>matrix</b>,
+                dan wordt het een methode die elke computer kan uitvoeren: de <b>methode van Gauss-Jordan</b>. Maar matrices kunnen meer: je kunt ze vermenigvuldigen, er figuren mee draaien
+                en materiaalstromen in een fabriek volgen. En je hebt ze meteen in het volgende hoofdstuk nodig om functies op maat te maken.</p>
+            <div class="b-chips"><span class="b-chip">6 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">1 LAB</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["(5-x)/2","3*x-1"]' data-labels='["x + 2y = 5","3x − y = 1"]' data-lat="[-2.5,2.1]" data-x="-3.5,4" data-y="-2,5" data-pts="[[1,2]]" data-h="240" data-aria="Twee lijnen die elkaar snijden in het oplossingspunt (1, 2) van het stelsel"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>stelsels lineaire vergelijkingen in <b>matrixnotatie</b> $A \cdot \vec{x} = \vec{b}$ schrijven</li>
+                <li>het <b>formaat</b> van een matrix geven en <b>passende matrices</b> vermenigvuldigen</li>
+                <li>met voorbeelden laten zien dat de <b>commutatieve eigenschap</b> voor matrices niet geldt</li>
+                <li>stelsels oplossen met de <b>methode van Gauss-Jordan</b> en zien of er oplossingen zijn</li>
+                <li>een eerste blik werpen op <b>rotaties</b> en <b>productieketens</b> met matrices</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Los op: $x + y = 5$, $x - y = 1$. Hoe groot is $x$?</p><div class="b-sol"><p>Optellen: $2x = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">En hoe groot is $y$?</p><div class="b-sol"><p>$y = 5 - 3 = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Wat betekent de oplossing van twee lineaire vergelijkingen met twee onbekenden meetkundig?</p><div class="b-mc"><button>het snijpunt van twee lijnen</button><button>de helling van een lijn</button><button>de afstand tussen twee punten</button></div><div class="b-sol"><p>Elke vergelijking is een lijn.</p></div></div>
+            <div class="b-q" data-ans="11" data-ph="getal"><p class="b-q-text">Bereken $1 \cdot 3 + 2 \cdot 4$.</p><div class="b-sol"><p>11</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DE MUESLIFABRIEK</div>
+            <div class="b-text"><p>Een bedrijf mengt twee soorten muesli. Voor een pak „Sport” heeft het 2 kg havervlokken en 1 kg noten nodig, voor „Fruit” 1 kg havervlokken en 3 kg noten.</p>
+                <ul><li>Hoeveel haver en noten zijn er nodig voor 10 pakken Sport en 20 pakken Fruit?</li><li>Hoe kun je dat uitrekenen als „tabel maal kolom”?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ALLEEN DE GETALLEN TELLEN</div>
+            <div class="b-text"><p>Gegeven is $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$.</p>
+                <ul><li>Los het stelsel op. Schrijf bij elke stap alleen nog de getallen op. Wat verandert er, wat blijft gelijk?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">STELSELS IN HET LAB</div>
+            <div class="b-text"><p>Probeer in het lab uit wanneer twee vergelijkingen één, geen of oneindig veel oplossingen hebben.</p></div>
+            <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">STELSELS VERGELIJKINGEN</span><span class="b-lab-what">Oplossen en oplosbaarheid (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Matrices en hun vermenigvuldiging" data-toc-k="1" data-toc-short="1 Product">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Matrices en hun vermenigvuldiging</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Voor 10 pakken Sport en 20 pakken Fruit heeft de mueslifabriek $2 \cdot 10 + 1 \cdot 20 = 40$ kg haver en $1 \cdot 10 + 3 \cdot 20 = 70$ kg noten nodig.
+                Elke rij van de tabel met benodigdheden wordt „vermenigvuldigd” met de kolom van de aantallen:
+                $$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 10 \\ 20 \end{pmatrix} = \begin{pmatrix} 40 \\ 70 \end{pmatrix}$$
+                Zo kun je elk stelsel lineaire vergelijkingen schrijven: $2x + y = 40$, $x + 3y = 70$ is $A \cdot \vec{x} = \vec{b}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · MATRICES</div>
+                <div class="b-text">
+                    <p>Een <b>matrix</b> van <b>formaat</b> $(m,n)$ heeft $m$ rijen en $n$ kolommen; $a_{ij}$ staat in rij $i$, kolom $j$.</p>
+                    <p>Een stelsel lineaire vergelijkingen schrijf je als $A \cdot \vec{x} = \vec{b}$ met de <b>coëfficiëntenmatrix</b> $A$; de <b>uitgebreide coëfficiëntenmatrix</b> is $(A \mid \vec{b})$.</p>
+                    <p><b>Product:</b> $A \cdot B$ bestaat alleen als $A$ evenveel kolommen heeft als $B$ rijen (passende matrices). $(m,n) \cdot (n,k)$ geeft $(m,k)$.
+                        Het element $c_{ij}$ is „rij $i$ van $A$ maal kolom $j$ van $B$”.</p>
+                    <p>In het algemeen geldt $A \cdot B \neq B \cdot A$. De <b>eenheidsmatrix</b> $I$ voldoet aan $I \cdot \vec{x} = \vec{x}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Rij maal kolom:</b> met je linkerwijsvinger langs de rij, met je rechter langs de kolom naar beneden, paren vermenigvuldigen en optellen.</p>
+            <p class="b-note"><b>Ontbrekende variabele:</b> in $2x - z = 1$ ontbreekt $y$; in de matrix staat daar een 0.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · RIJ MAAL KOLOM</div>
+        <p class="b-help" style="margin:0 0 12px">Klik op een vakje van de uitkomst: rij en kolom lichten op, eronder staat de berekening. Vergelijk $A \cdot B$ met $B \cdot A$ en probeer verschillende formaten.</p>
+        <div data-widget="matrixprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · MATRIX MAAL VECTOR</div>
+            <div class="b-text"><p>Bereken $\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$2 \cdot 1 + 0 \cdot 2 + 1 \cdot 3 = 5$; $1 \cdot 1 + 3 \cdot 2 + (-1) \cdot 3 = 4$.</p>
+                <p><span class="b-res">$\begin{pmatrix} 5 \\ 4 \end{pmatrix}$</span>, formaat $(2,3) \cdot (3,1) = (2,1)$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · NIET COMMUTATIEF</div>
+            <div class="b-text"><p>$A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$. Bereken $A \cdot B$ en $B \cdot A$.</p></div>
+            <div class="b-sol"><p>$A \cdot B = \begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix}$, $B \cdot A = \begin{pmatrix} 1 & 2 \\ 3 & 7 \end{pmatrix}$.</p>
+                <p><span class="b-res">$A \cdot B \neq B \cdot A$</span>: één tegenvoorbeeld weerlegt de commutatieve eigenschap.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Schrijf in matrixnotatie: a) $x + 2y = 5$, $3x - y = 1$ &nbsp; b) $x + y + z = 6$, $2x - z = 1$, $y + 3z = 4$</p></div>
+            <div class="b-sol"><p>a) $\begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \vec{x} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} 1 & 1 & 1 \\ 2 & 0 & -1 \\ 0 & 1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 6 \\ 1 \\ 4 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Welk formaat heeft het product, of bestaat het niet? a) $(2,3) \cdot (3,4)$ &nbsp; b) $(3,2) \cdot (3,2)$ &nbsp; c) $(1,3) \cdot (3,1)$</p></div>
+            <div class="b-sol"><p>a) $(2,4)$ &nbsp; b) bestaat niet &nbsp; c) $(1,1)$, één enkel getal</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $A^2 = A \cdot A$ voor $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ en vermoed $A^n$.</p></div>
+            <div class="b-sol"><p>$A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$; vermoedelijk $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Controleer of $(1, 2, -1)$ een oplossing is van het stelsel $\begin{pmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$1 + 2 - 1 = 2$ en $2 - 2 - 3 = -3$: ja.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Zoek twee $(2,2)$-matrices $A$ en $B$, allebei ongelijk aan de nulmatrix, met $A \cdot B = 0$. Wat betekent dat vergeleken met rekenen met getallen?</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$. Bij matrices volgt uit $A \cdot B = 0$ niet dat $A = 0$ of $B = 0$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="70" data-ph="kg noten"><p class="b-q-text">Hoeveel kg noten heeft de mueslifabriek nodig voor 10 Sport en 20 Fruit?</p><div class="b-sol"><p>$1 \cdot 10 + 3 \cdot 20 = 70$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="c₂₂ ="><p class="b-q-text">Wat is het element rechtsonder van $B \cdot A$ in voorbeeld 2?</p><div class="b-sol"><p>$3 \cdot 2 + 1 \cdot 1 = 7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Welk formaat heeft $(2,3) \cdot (3,2)$?</p><div class="b-mc"><button>$(3,3)$</button><button>$(2,2)$</button><button>bestaat niet</button></div><div class="b-sol"><p>De buitenste getallen: $(2,2)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Gauss-Jordan, rotaties, productieketens" data-toc-k="2" data-toc-short="2 Gauss-Jordan">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De methode van Gauss-Jordan en toepassingen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij het oplossen van $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ veranderen alleen de getallen. Met de uitgebreide coëfficiëntenmatrix:
+                $$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array}\right)$$
+                Links staat aan het eind de eenheidsmatrix, rechts de oplossing $x = 1$, $y = 2$, $z = 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · METHODE VAN GAUSS-JORDAN</div>
+                <div class="b-text">
+                    <p><b>Toegestane rijoperaties:</b> twee rijen verwisselen · een rij vermenigvuldigen met een getal ongelijk aan 0 · een veelvoud van een rij bij een andere rij optellen.</p>
+                    <p><b>Gauss:</b> onder de diagonaal nullen maken (trapvorm). <b>Jordan:</b> ook erboven nullen maken en de diagonaal op 1 brengen (eenheidsmatrix links).</p>
+                    <p><b>Oplosbaarheid:</b> rij $(0 \; 0 \; 0 \mid c)$ met $c \neq 0$: geen oplossing · rij $(0 \; 0 \; 0 \mid 0)$ en verder geen tegenspraak: oneindig veel oplossingen · eenheidsmatrix bereikbaar: precies één.</p>
+                    <p><b>Rotatiematrix</b> om de oorsprong: $D = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}$, beeldpunt $P' = D \cdot P$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Zonder hulpmiddelen</b> los je stelsels op met maximaal drie onbekenden en eenvoudige getallen. Met het CAS geeft de opdracht voor de gereduceerde trapvorm (rref) direct de eindmatrix.</p>
+            <p class="b-note"><b>Controle:</b> vul de oplossing in alle oorspronkelijke vergelijkingen in. Zo vallen rekenfouten onderweg op.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GAUSS-JORDAN STAP VOOR STAP</div>
+        <p class="b-help" style="margin:0 0 12px">Voer zelf rijoperaties uit of laat je de volgende stap zien, tot links de eenheidsmatrix staat.</p>
+        <div data-widget="gauss"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TOEGANGSPRIJZEN</div>
+            <div class="b-text"><p>2 volwassenen en 3 kinderen betalen € 31, 1 volwassene en 2 kinderen € 18. Wat kosten de kaartjes?</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cc|c} 2 & 3 & 31 \\ 1 & 2 & 18 \end{array}\right)$; $R_1 - 2R_2$: $(0 \; -1 \mid -5)$, dus $K = 5$.</p>
+                <p>Dan $V = 18 - 10 = 8$: <span class="b-res">volwassenen € 8, kinderen € 5</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · ROTATIE OVER 90°</div>
+            <div class="b-text"><p>Draai $Q(2, 1)$ met $D = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ om de oorsprong.</p></div>
+            <div class="b-sol"><p>$D \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \cdot 2 - 1 \cdot 1 \\ 1 \cdot 2 + 0 \cdot 1 \end{pmatrix}$</p>
+                <p><span class="b-res">$Q'(-1, 2)$</span>: een kwartslag tegen de wijzers van de klok in ($\cos 90° = 0$, $\sin 90° = 1$).</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DRAAIEN MET EEN MATRIX</div>
+        <p class="b-help" style="margin:0 0 12px">Stel de draaihoek in. De figuur wordt met $D(\varphi)$ om de oorsprong gedraaid; voor het punt $P(3, 1)$ staat de berekening eronder.</p>
+        <div data-widget="drehmatrix"></div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Los op met de methode van Gauss-Jordan: a) $2x + 3y = 12$, $4x - y = 10$ &nbsp; b) $x + y + z = 6$, $y + z = 5$, $z = 3$</p></div>
+            <div class="b-sol"><p>a) $x = 3$, $y = 2$ &nbsp; b) $x = 1$, $y = 2$, $z = 3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hoeveel oplossingen heeft het stelsel? a) $x + y = 2$, $2x + 2y = 4$ &nbsp; b) $x + y = 2$, $2x + 2y = 5$ &nbsp; c) eindmatrix met de rij $(0 \; 0 \; 0 \mid 5)$</p></div>
+            <div class="b-sol"><p>a) oneindig veel &nbsp; b) geen &nbsp; c) geen</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Drie getallen hebben samen 14. Het eerste is twee keer zo groot als het tweede, het derde is 2 groter dan het tweede. Stel het stelsel op als matrix en los het op.</p></div>
+            <div class="b-sol"><p>$x - 2y = 0$, $-y + z = 2$, $x + y + z = 14$: $x = 6$, $y = 3$, $z = 5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>De mueslifabriek heeft 40 kg haver en 70 kg noten. Hoeveel pakken van elke soort kan ze maken als alles opgaat?</p></div>
+            <div class="b-sol"><p>$2x + y = 40$, $x + 3y = 70$: 10 pakken Sport en 20 pakken Fruit. Dat is het omgekeerde van paragraaf 1.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Toon aan: twee keer over 90° draaien is hetzelfde als één keer over 180°. Bereken daarvoor $D_{90°} \cdot D_{90°}$.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = D_{180°}$: elk punt wordt in de oorsprong gespiegeld.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="5" data-ph="euro"><p class="b-q-text">Wat kost in voorbeeld 3 een kinderkaartje?</p><div class="b-sol"><p>€ 5</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="z ="><p class="b-q-text">Los op: $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$. Hoe groot is $z$?</p><div class="b-sol"><p>$z = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Wat betekent de rij $(0 \; 0 \; 0 \mid 5)$?</p><div class="b-mc"><button>geen oplossing</button><button>oneindig veel oplossingen</button><button>$z = 5$</button></div><div class="b-sol"><p>$0 = 5$ is een tegenspraak.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $2 \cdot \begin{pmatrix} 1 & -1 \\ 0 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & -1 \\ -1 & 8 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.5:</b> een parabool $y = ax^2 + bx + c$ gaat door $(0, 1)$, $(1, 2)$ en $(2, 5)$. Stel het stelsel op en los het op.</p></div>
+            <div class="b-sol"><p>$c = 1$, $a + b + c = 2$, $4a + 2b + c = 5$: $a = 1$, $b = 0$, $c = 1$, dus $y = x^2 + 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Het CAS laat de eindmatrix $\left(\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\ 0 & 1 & -1 & 1 \end{array}\right)$ zien. Geef de oplossingsverzameling.</p></div>
+            <div class="b-sol"><p>$z$ vrij: $x = 3 - 2z$, $y = 1 + z$, dus oneindig veel oplossingen $(3 - 2t, 1 + t, t)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een bedrijf maakt uit grondstoffen $R_1$, $R_2$ tussenproducten $T_1$, $T_2$ en daaruit een eindproduct. Voor $T_1$ zijn 2 $R_1$ en 1 $R_2$ nodig, voor $T_2$ 1 $R_1$ en 2 $R_2$; een eindproduct heeft 3 $T_1$ en 1 $T_2$ nodig. Hoeveel grondstoffen vraagt één eindproduct?</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}$: 7 eenheden $R_1$ en 5 eenheden $R_2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Rekenstaafjes in het oude China" data-toc-k="X" data-toc-short="Fangcheng">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Rekenstaafjes in het oude China</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De methode die we naar Gauss noemen, is veel ouder dan Gauss. In de Chinese klassieker „Negen hoofdstukken over de rekenkunst” (Jiuzhang suanshu) heet het achtste hoofdstuk
+                „Fangcheng”, rechthoekige opstelling. Het bevat 18 opgaven over stelsels lineaire vergelijkingen. De rekenaars legden de coëfficiënten met bamboestaafjes in kolommen op een rekenbord
+                en trokken veelvouden van kolommen van elkaar af tot er een trapvorm ontstond: in de kern de eliminatiemethode.</p>
+            <p>Het woord „matrix” (Latijn voor baarmoeder, „waarin iets ontstaat”) werd pas in 1850 ingevoerd door de Engelse wiskundige James Joseph Sylvester.
+                Zijn vriend Arthur Cayley onderzocht kort daarna hoe je met matrices rekent en liet zien dat hun vermenigvuldiging niet commutatief is.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> de datering van de „Negen hoofdstukken” is onzeker; de oudste bewaarde versie is het commentaar van Liu Hui uit het jaar 263. R. Hart, „The Chinese Roots of Linear Algebra”, Johns Hopkins University Press 2011. Over Sylvester: MacTutor History of Mathematics, St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>MATRIXNOTATIE</h4><p>$A \cdot \vec{x} = \vec{b}$, uitgebreide matrix $(A \mid \vec{b})$.</p></div>
+        <div><p>$2x + y = 40$, $x + 3y = 70$</p></div></div>
+    <div class="b-rueck"><div><h4>PRODUCT</h4><p>Rij maal kolom; $(m,n) \cdot (n,k) = (m,k)$.</p></div>
+        <div><p>$(2,3) \cdot (3,1) = (2,1)$</p></div></div>
+    <div class="b-rueck"><div><h4>NIET COMMUTATIEF</h4><p>In het algemeen $A \cdot B \neq B \cdot A$.</p></div>
+        <div><p>Voorbeeld 2</p></div></div>
+    <div class="b-rueck"><div><h4>GAUSS-JORDAN</h4><p>Rijoperaties tot de eenheidsmatrix; rij met een tegenspraak: geen oplossing.</p></div>
+        <div><p>$(1, 2, 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>TOEPASSINGEN</h4><p>Rotatiematrix $D(\varphi)$, behoefte via tussenproducten (productieketen).</p></div>
+        <div><p>$D_{90°}$: $(2, 1) \to (-1, 2)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="7" data-ph="element"><p class="b-q-text">Bereken het bovenste element van $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix}$.</p><div class="b-sol"><p>$1 + 6 = 7$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Los op: $2x + 3y = 12$, $4x - y = 10$. Hoe groot is $x$?</p><div class="b-sol"><p>$x = 3$, $y = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Welke bewerking is niet toegestaan?</p><div class="b-mc"><button>rijen verwisselen</button><button>een veelvoud van een rij optellen</button><button>een rij met 0 vermenigvuldigen</button></div><div class="b-sol"><p>Daarbij gaat een vergelijking verloren.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="20" data-ph="pakken"><p class="b-q-text">40 kg haver, 70 kg noten: hoeveel pakken Fruit?</p><div class="b-sol"><p>20</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="R₁"><p class="b-q-text">Hoeveel eenheden $R_1$ vraagt één eindproduct in de opgave over de productieketen?</p><div class="b-sol"><p>7</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="x′ ="><p class="b-q-text">$(2, 1)$ wordt over 90° gedraaid. Wat is de $x$-coördinaat van het beeldpunt?</p><div class="b-sol"><p>$(-1, 2)$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-matrizen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MATRICES</span><span class="b-lab-what">Notatie, formaat, vermenigvuldigen, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-gauss-jordan.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">METHODE VAN GAUSS-JORDAN</span><span class="b-lab-what">Oplossen en oplosbaarheid, 20 opgaven (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · leergebied 2, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-lgs.js"></script>
+<script src="../../js/buch-nl/lgs.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-nl/gy11.js"></script>
+</body>
+</html>
