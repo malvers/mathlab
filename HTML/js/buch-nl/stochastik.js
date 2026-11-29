@@ -71,6 +71,7 @@ window.BuchNL && BuchNL.add('stochastik', {
         'Beobachtete Trefferzahl $k$': 'Waargenomen aantal successen $k$',
         'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'Binomiale verdeling onder de nulhypothese met kritiek gebied',
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // venn
         'Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.':
@@ -98,6 +99,8 @@ window.BuchNL && BuchNL.add('stochastik', {
         // venn: the two buttons of the event choice (seg labels, not seen by check.mjs)
         '$A$ bearbeiten': '$A$ bewerken', '$B$ bearbeiten': '$B$ bewerken',
         // book nl-7 mathefos12-nl:
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -154,6 +157,7 @@ window.BuchNL && BuchNL.add('stochastik', {
         ['Ist in Wahrheit $p = ', 'Is in werkelijkheid $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (violet), dan wordt $H_0$ met kans $\\beta \\approx '],
         ['$ fälschlich beibehalten (Fehler 2. Art).', '$ ten onrechte aangenomen (fout van de tweede soort).'],
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // venn: disjunct events
         [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ en $B$ zijn <b>disjunct</b> ($A \\cap B = \\emptyset$), er wordt niets dubbel geteld.'],
@@ -193,6 +197,8 @@ window.BuchNL && BuchNL.add('stochastik', {
         ['Die Mitte der Zeile: $', 'Het midden van de rij: $'],
         ['}$ ist hier sein eigenes Spiegelbild.', '}$ is hier zijn eigen spiegelbeeld.'],
         // book nl-7 mathefos12-nl:
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -228,6 +234,7 @@ window.BuchNL && BuchNL.add('stochastik', {
             .replace(/(<text x="10" y="20">)([TN]+)(<\/text>)/g, (x, a, k, b) => a + k.replace(/[TN]/g, l => (l === 'T' ? 'S' : 'M')) + b)],
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // urne: the examples with their numbers (singular for 1)
         [/ein Zahlenschloss mit (\d+) Rädern zu je (\d+) Ziffern/g, (m, k, n) => 'een cijferslot met ' + k + (k === '1' ? ' wieltje' : ' wieltjes') + ' van elk ' + n + ' cijfers'],
@@ -239,5 +246,7 @@ window.BuchNL && BuchNL.add('stochastik', {
         // pascal: "$, denn $2$ auswählen heißt $3$ weglassen."
         [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$, want $' + k + '$ kiezen betekent $' + r + '$ weglaten.'],
         // book nl-7 mathefos12-nl:
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ]
 });

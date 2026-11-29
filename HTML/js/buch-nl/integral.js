@@ -33,12 +33,14 @@ window.BuchNL && BuchNL.add('integral', {
         'Bestimmtes Integral zwischen zwei Grenzen': 'Bepaalde integraal tussen twee grenzen',
         'Parabel und Gerade': 'Parabool en lijn', 'Kubik und Parabel': 'Derdegraadsfunctie en parabool', 'Sinus und Kosinus': 'Sinus en cosinus', 'Funktionen': 'Functies',
         'Fläche zwischen zwei Graphen': 'Oppervlakte tussen twee grafieken', 'Zu wenige Schnittstellen im Bild.': 'Te weinig snijpunten in beeld.',
+        // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
         // stammfunktion, integral, zwischenflaeche (lb3): Stammfunktion = primitieve, bestimmtes Integral = bepaalde integraal,
         // Schnittstellen = snijpunten (x-waarden), Teilstücke = deelstukken; also the helpers these widgets need (Brouwer, nl-3, may
         // write the same strings: the merge keeps one copy)
         'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
             'Boven: primitieven F + C (de gekozen licht). Sleep het punt. Onder: f. De helling van F in het punt is precies de functiewaarde f(x₀).',
+        // book nl-8 mathegy12-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs integral/*)
@@ -55,6 +57,7 @@ window.BuchNL && BuchNL.add('integral', {
         [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Let op: $a > b$ keert het teken om.'],
         // zwischenflaeche
         ['$ · Schnittstellen: ', '$ · snijpunten bij $x =$ '],
+        // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
         // stammfunktion
         // integral
@@ -62,12 +65,15 @@ window.BuchNL && BuchNL.add('integral', {
         ['Zu wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
         // the rule /^Zu (?=\S)/ of js/buch-nl.js (the headers "Zu Solita …") has already turned "Zu wenige" into "Over wenige"
         ['Over wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
+        // book nl-8 mathegy12-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-3 mathe13-nl:
         // zwischenflaeche: a list of intersections with a decimal comma ("0,785, 3,927") is separated by semicolons, as in P(1,5; 2)
         [/(Schnittstellen: [^<]*)/g, m => (/\{,\}/.test(m) ? m.replace(/\$, \$/g, '$; $') : m)],
+        // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
+        // book nl-8 mathegy12-nl:
     ]
 });

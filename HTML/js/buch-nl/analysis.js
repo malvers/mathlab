@@ -56,6 +56,7 @@ window.BuchNL && BuchNL.add('analysis', {
         'Parameter $a$': 'Parameter $a$', 'Verkaufspreis $p$ (€ pro Stück)': 'Verkoopprijs $p$ (euro per stuk)', 'x in Stück': 'x in stuks',
         'Kosten, Erlös und Gewinn': 'Kosten, opbrengst en winst',
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
         // titelbildfos12 (start page)
@@ -78,6 +79,8 @@ window.BuchNL && BuchNL.add('analysis', {
         // gewinn (wb3): Kosten K, Erlös E, Gewinn G stay as the letters the widget draws (the page names them once); Gewinnschwelle =
         // break-evenpunt, Gewinngrenze = winstgrens, Gewinnmaximum = maximale winst, Stück = stuks
         'Bei diesem Preis wird nie Gewinn gemacht.': 'Bij deze prijs wordt nooit winst gemaakt.', 'Kein positives Gewinnmaximum.': 'Geen positieve maximale winst.',
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -160,6 +163,7 @@ window.BuchNL && BuchNL.add('analysis', {
         ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Maximale winst: $G\'(x) = 0$ bij $x \\approx '], ['Kein positives Gewinnmaximum.', 'Geen positieve maximale winst.'],
         ['$ €.', '$ euro.'],
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
         // efunktion (the engine has already turned the point (0 \mid 1) into (0, 1))
@@ -189,6 +193,8 @@ window.BuchNL && BuchNL.add('analysis', {
         ['$ mit Vorzeichenwechsel', '$ met tekenwisseling'], ['$ ohne Vorzeichenwechsel', '$ zonder tekenwisseling'], [' (senkrechte Asymptote)', ' (verticale asymptoot)'],
         // gewinn
         // gewinn: money after a formula is "euro" ($G \\approx 440$ €.)
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -200,6 +206,7 @@ window.BuchNL && BuchNL.add('analysis', {
         [/^T$/, 'L'], [/^W$/, 'B'],
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
         // efunktion, ganzrational, bruchfunktion: "Für $x \to -\infty$ geht $f(x) \to …" (a bare piece "Für $" would reach other widgets)
@@ -218,5 +225,7 @@ window.BuchNL && BuchNL.add('analysis', {
         [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' met gaten.' : ' met een gat.'],
         [/Nullstellen: keine(?![a-zäöüß])/g, 'Nulpunten: geen'], [/Polstellen: keine(?![a-zäöüß])/g, 'polen: geen'],
         [/\$D = (\\mathbb\{R\} \\setminus \\\{)([^}]*)(\\\})/g, (m, a, b, c) => '$D_f = ' + a + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + c],
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ]
 });

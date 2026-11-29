@@ -74,6 +74,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-2 mathe12-nl:
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // funktion
         'Kurve': 'Kromme',
@@ -105,6 +106,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         'Vielfachheit': 'Multipliciteit', 'einfach': 'enkelvoudig', 'doppelt': 'dubbel', 'dreifach': 'drievoudig', 'vierfach': 'viervoudig',
         // book nl-7 mathefos12-nl:
         // ganzrational (lb2-3): Vielfachheit = multipliciteit, Linearfaktor = lineaire factor
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     },
     phrase: [
         // nl0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -161,6 +164,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-2 mathe12-nl:
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // funktion: the Dutch domain D_f and range B_f
         ['$ · Bei $x = ', '$ · Bij $x = '],
@@ -197,6 +201,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         ['$: einfach → ', '$: enkelvoudig → '], ['$: doppelt → ', '$: dubbel → '], ['$: dreifach → ', '$: drievoudig → '], ['$: vierfach → ', '$: viervoudig → '], ['$: fünffach → ', '$: vijfvoudig → '], ['$: sechsfach → ', '$: zesvoudig → '],
         // book nl-7 mathefos12-nl:
         // ganzrational
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -235,6 +241,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-2 mathe12-nl:
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // funktion: "die Kurve <b>2-mal</b>"
         [/<b>(\d+)-mal<\/b>/g, '<b>$1 keer</b>'],
@@ -242,5 +249,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         // ganzrational: the multiplicity in the list "$x = 1$: doppelt → …"
         [/\$: (einfach|doppelt|dreifach|vierfach|fünffach|sechsfach|siebenfach|achtfach|neunfach) → /g, (m, k) => '$: ' + ({ einfach: 'enkelvoudig', doppelt: 'dubbel',
             dreifach: 'drievoudig', vierfach: 'viervoudig', 'fünffach': 'vijfvoudig', sechsfach: 'zesvoudig', siebenfach: 'zevenvoudig', achtfach: 'achtvoudig', neunfach: 'negenvoudig' })[k] + ' → '],
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ]
 });

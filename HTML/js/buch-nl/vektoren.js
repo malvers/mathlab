@@ -38,6 +38,7 @@ window.BuchNL && BuchNL.add('vektoren', {
         'Pyramide': 'Piramide', 'Prisma (schief möglich)': 'Prisma (ook scheef)', 'Körper': 'Ruimtefiguur', 'Grundkante $a$': 'Ribbe van het grondvlak $a$',
         'Höhe $h$': 'Hoogte $h$', 'Verschiebung der Spitze in $x$': 'Verschuiving van de top in $x$',
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
         // gerade3d, geradenlage, ebene3d (lb1-2, lb1-3): Gerade = lijn, Ebene = vlak, Richtungsvektor = richtingsvector, Stützpunkt =
         // steunpunt, Normalenvektor = normaalvector, Spurpunkte = snijpunten met de coördinaatvlakken / met de assen; two lines:
@@ -55,6 +56,8 @@ window.BuchNL && BuchNL.add('vektoren', {
         'Abstand des Auges $a$': 'Afstand van het oog $a$', 'Fluchtlinien zeigen': 'Vluchtlijnen tonen', 'Horizont': 'Horizon',
         'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'Sleep het verdwijnpunt V. Het ligt op de horizon, op ooghoogte.',
         'Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt': 'Centrale projectie van een balk en een rij palen met verdwijnpunt',
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -109,6 +112,7 @@ window.BuchNL && BuchNL.add('vektoren', {
         ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · Verschuif je de top horizontaal, dan blijft de inhoud gelijk, de manteloppervlakte niet.'],
         ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$, verschuiving van het bovenvlak $\\vec{w} = '],
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
         // gerade3d (the point rules have already written the points with commas)
         // ebene3d
@@ -133,6 +137,8 @@ window.BuchNL && BuchNL.add('vektoren', {
         ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{',
             'Een paal op diepte $z$ verschijnt met de factor $\\dfrac{a}{a + z}$: bij $z = 8$ dus $\\dfrac{'],
         ['$ so hoch wie vorn.', '$ zo hoog als vooraan.'],
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -144,6 +150,9 @@ window.BuchNL && BuchNL.add('vektoren', {
         [/ \\circ /g, ' \\cdot '],
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
         // book nl-7 mathefos12-nl:
+        // book nl-8 mathegy12-nl:
+        // book nl-9 mathegy11-nl:
     ]
 });

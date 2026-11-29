@@ -17,6 +17,8 @@ window.BuchNL && BuchNL.add('gy11', {
         // kettenregel (lb2-4): Kettenregel = kettingregel, äußere / innere Funktion = buitenste / binnenste functie
         'Äußere Funktion u(z)': 'Buitenste functie u(z)', 'Innere Funktion v(x)': 'Binnenste functie v(x)',
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Samengestelde functie met de raaklijn in een verschuifbaar punt',
+        // book nl-5 mathe13lk-nl:
+        // book nl-9 mathegy11-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -26,9 +28,13 @@ window.BuchNL && BuchNL.add('gy11', {
         ['An der Stelle $x_0 = ', 'In het punt $x_0 = '], ['$ ist $v(x_0) = ', '$ is $v(x_0) = '],
         ['$: Dort ist $f$ nicht definiert oder nicht differenzierbar. Zieh den Punkt weiter.', '$: daar is $f$ niet gedefinieerd of niet differentieerbaar. Versleep het punt verder.'],
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Controle met het differentiequotiënt ($h = 0{,}0001$): $'],
+        // book nl-5 mathe13lk-nl:
+        // book nl-9 mathegy11-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-4 mathe12lk-nl:
+        // book nl-5 mathe13lk-nl:
+        // book nl-9 mathegy11-nl:
     ]
 });

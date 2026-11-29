@@ -39,6 +39,7 @@ window.BuchNL && BuchNL.add('gy11lk', {
             'Strand en water: de weg van de strandwacht van A via het punt P aan de waterlijn naar de zwemmer B',
         'Die Zeit T in Abhängigkeit vom Punkt x, an dem sie ins Wasser geht': 'De tijd T als functie van het punt x waar ze het water in gaat',
         'Sand': 'Zand', 'Wasser': 'Water',
+        // book nl-5 mathe13lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -76,6 +77,7 @@ window.BuchNL && BuchNL.add('gy11lk', {
         ['Winkel zum Lot: im Sand $\\alpha = ', 'Hoeken met de normaal: in het zand $\\alpha = '], ['$, im Wasser $\\beta = ', '$, in het water $\\beta = '],
         ['$. Im Optimum ist $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: ', '$. In het optimum is $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: '],
         ['$, das Brechungsgesetz.', '$, de brekingswet van Snellius.'],
+        // book nl-5 mathe13lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -84,5 +86,6 @@ window.BuchNL && BuchNL.add('gy11lk', {
         [/ ab, das sind ([^ <]+) pro Einheit von \$h\$/g, ' af, dat is $1 per eenheid van $h$'],
         // randextrema: the German interval with a thin space and a space after the semicolon → [0, 6], [0{,}5; 6]
         [/\[([-−]?\d+(?:\{,\}\d+)?);\\, ([-−]?\d+(?:\{,\}\d+)?)\](?=\$\. Kandidaten)/g, (m, x, y) => '[' + x + (/\{,\}/.test(x + y) ? '; ' : ', ') + y + ']'],
+        // book nl-5 mathe13lk-nl:
     ]
 });

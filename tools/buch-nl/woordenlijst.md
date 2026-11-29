@@ -275,3 +275,19 @@ die Seite nennt sie einmal (kosten, opbrengst, winst). GeoGebra-Befehle englisch
 | Bestimmtheitsmaß · interpolieren · extrapolieren | determinatiecoëfficiënt `R²` · interpoleren · extrapoleren |
 | Zentralprojektion · Fluchtpunkt · Bildebene | centrale projectie · verdwijnpunt `V` · beeldvlak |
 | Klausur · Wahlbereich · Prüfung | proefwerk · keuzegebied · examen |
+
+## mathe13lk-nl (BGY 13 Leistungskurs, block nl-5)
+
+Terms the book adds go here.
+
+## mathegy12-nl (GY 12, block nl-8)
+
+Terms the book adds go here.
+
+## mathegy11-nl (GY 11, block nl-9)
+
+Terms the book adds go here.
+
+## mathegy6-nl (GY 6, block nl-10)
+
+Terms the book adds go here.
