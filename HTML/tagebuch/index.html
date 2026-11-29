@@ -488,6 +488,91 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
    weg"): the side edges end with the page */
 .edge.b { display: none; }
 .edge.l, .edge.r { bottom: 0; clip-path: none; }
+/* no seam at any zoom (Doc, 29.11.2026: "In manchen Zoom-Stufen sieht man da so einen blauen Streifen"): the flip library
+   sizes the pages from the book's rounded offsetWidth / offsetHeight, so at fractional zoom levels and pixel ratios they stop
+   up to half a pixel short of the edges - and even where both meet exactly, two anti-aliased borders sharing one device
+   pixel let the board shine through. So the side edges no longer end where the pages begin: they run on underneath them
+   (--eu; the pages lie above), and whatever shows between the two is paper, never the blue board. 4 px = two line pairs,
+   so the paper lines keep their order. */
+.bookwrap { --eu: 4px; }
+.edge.l { width: calc(var(--el) + var(--eu)); }
+.edge.r { width: calc(var(--er) + var(--eu)); }
+/* Goldschnitt (Doc, 29.11.2026: "dass wir die Seiten auf dem Rücken Gold machen ... eine dünne goldene Linie ist und dann
+   erst so ein bisschen das Papier beginnt"): the outer side of the page block is gilt - a fine band of gold leaf right at the
+   edge, its sheen running light and dark down the height like the cover's foil, a touch darker outside, lighter where the
+   paper begins; inside it the paper lines as before. At most --gilt-max wide and never more than about 60 % of the block, so
+   a thin block keeps some paper. Modern gets a quieter, paler and narrower gold, Nacht a slightly deeper one. Settings:
+   Schnitt Gold (default) or Papier (stage.cut-paper: the plain paper lines above). */
+.bookwrap { --gilt: linear-gradient(180deg, #9a7628, #f3d98a 14%, #c39a42 30%, #f7e3a0 47%, #b48a36 63%, #ecd084 80%, #8f6c22);
+  --gilt-shade: rgba(70, 45, 5, .3); --gilt-max: .26cqw; }
+.stage.sch-nacht .bookwrap { --gilt: linear-gradient(180deg, #84652a, #dcc07a 14%, #a98436 30%, #e4cb8a 47%, #9a7630 63%, #d6ba72 80%, #7a5c1e); }
+.stage.sch-modern .bookwrap { --gilt: linear-gradient(180deg, #b39c68, #dacb9c 25%, #c4ae7c 50%, #d8c794 75%, #b09862);
+  --gilt-shade: rgba(60, 50, 30, .16); --gilt-max: .18cqw; }
+.stage:not(.cut-paper) .edge.l { --gw: max(1px, min(var(--gilt-max), calc(var(--el) * .62)));
+  background:
+    linear-gradient(90deg, var(--gilt-shade), rgba(255, 244, 205, .2) 75%, transparent) 0 0 / var(--gw) 100% no-repeat,
+    var(--gilt) 0 0 / var(--gw) 100% no-repeat,
+    repeating-linear-gradient(90deg, #c9bb9b 0 1px, #efe5cd 1px 2px); }
+.stage:not(.cut-paper) .edge.r { --gw: max(1px, min(var(--gilt-max), calc(var(--er) * .62)));
+  background:
+    linear-gradient(270deg, var(--gilt-shade), rgba(255, 244, 205, .2) 75%, transparent) 100% 0 / var(--gw) 100% no-repeat,
+    var(--gilt) 100% 0 / var(--gw) 100% no-repeat,
+    repeating-linear-gradient(90deg, #efe5cd 0 1px, #c9bb9b 1px 2px); }
+/* D = the closed book turned to the side (Doc, 29.11.2026: "für die Ansicht, dass es zur Seite dreht ... D. Für drehen" ...
+   "so 45, 50 Grad nach rechts drehen, wenn es zugeklappt ist"): the closed book swings 48 degrees round its upright axis,
+   its fore-edge coming forward, and moves to the middle of the desk - the gilt edge shows as a band beside the cover, between
+   the edges of the two boards, the flap's strap across it. D, Esc, any other key or a click turn it back (script: setTurn).
+   .turn3d puts the book into 3D for the turn and the way back, and only then - the open book stays flat as ever; .turning
+   animates (not the step into 3D itself); .turned is the turn. --bk = the book's thickness, --bt = a board's; the back board
+   (.boards) goes back to its place behind the pages. The closed book spans 49.7 % ... 102.1 % of the wrapper: its middle is
+   at 75.9 %. --tp (script) = the perspective, 1.6 times the wrapper's width. */
+.bookwrap { --bk: 4.6cqw; --bt: .45cqw; --fore-bd: #1f3157; }
+.stage.sch-nacht .bookwrap { --fore-bd: #0c1426; }
+.stage.sch-modern .bookwrap { --fore-bd: #2b2f37; }
+.fore { display: none; }
+.stage.turn3d .bookwrap { transform-style: preserve-3d; transform-origin: 75.9% 50%;
+  transform: translateX(0) perspective(var(--tp, 1600px)) rotateY(0deg); }
+.stage.turning .bookwrap { transition: transform .8s cubic-bezier(.35, .05, .2, 1); }
+.stage.turned .bookwrap { transform: translateX(-29%) perspective(var(--tp, 1600px)) rotateY(-48deg); }
+.stage.turning .boards { transition: opacity .35s, transform .8s cubic-bezier(.35, .05, .2, 1); }
+.stage.turned .boards { transform: translateZ(calc(var(--bt) - var(--bk))); }
+/* the fore-edge: a face standing upright at the boards' outer edge, going back from the cover as deep as the book is thick;
+   seen from the middle of the turn it faces away, so it shows only as the book turns (backface hidden) */
+.stage.turn3d .fore { display: block; position: absolute; z-index: 1; pointer-events: none; top: -1.1cqw; bottom: -1.5cqw;
+  left: calc(100% + 1cqw + var(--bm)); width: var(--bk); transform-origin: 0 50%; transform: rotateY(90deg);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: .25cqw;
+  background:
+    /* the edges of the two boards, front and back, lit a little from the front */
+    linear-gradient(90deg, rgba(255, 255, 255, .1), transparent var(--bt), transparent calc(100% - var(--bt)), rgba(0, 0, 0, .25)),
+    linear-gradient(90deg, var(--fore-bd) var(--bt), transparent var(--bt) calc(100% - var(--bt)), var(--fore-bd) calc(100% - var(--bt))),
+    /* between them, above and below the page block, the shade inside the book */
+    linear-gradient(90deg, rgba(3, 5, 10, .75), rgba(10, 14, 24, .85)); }
+/* the page block's fore-edge between the boards: gold leaf with its sheen down the height and the faint lines of the pages,
+   darker where the boards shade it; Papier: the plain paper lines */
+.stage.turn3d .fore::before { content: ''; position: absolute; left: var(--bt); right: var(--bt); top: 1.1cqw; bottom: 1.5cqw;
+  background:
+    linear-gradient(90deg, rgba(40, 25, 0, .45), transparent 16%, transparent 84%, rgba(40, 25, 0, .4)),
+    repeating-linear-gradient(90deg, rgba(110, 75, 15, .14) 0 1px, transparent 1px 2.5px),
+    linear-gradient(180deg, #8a6a22, #e9ca78 10%, #f8e6a8 22%, #c29a45 38%, #edd38a 55%, #b0883a 72%, #f2db94 86%, #8f6c22); }
+.stage.turn3d.sch-nacht .fore::before { filter: brightness(.82); }
+.stage.turn3d.sch-modern .fore::before { background:
+    linear-gradient(90deg, rgba(20, 20, 20, .35), transparent 16%, transparent 84%, rgba(20, 20, 20, .3)),
+    repeating-linear-gradient(90deg, rgba(80, 70, 50, .1) 0 1px, transparent 1px 2.5px),
+    linear-gradient(180deg, #b39c68, #dacb9c 25%, #c4ae7c 50%, #d8c794 75%, #b09862); }
+.stage.turn3d.cut-paper .fore::before { filter: none; background:
+    linear-gradient(90deg, rgba(40, 30, 10, .35), transparent 16%, transparent 84%, rgba(40, 30, 10, .3)),
+    repeating-linear-gradient(90deg, #c9bb9b 0 1px, #efe5cd 1px 2px); }
+/* the flap's strap round the fore-edge, at the flap's height (the flap's middle is .25 cqw above the book's, the face starts
+   1.1 cqw above the book): the flap's leather, lying on the boards' edges; on the flat book its wrap (.clasp::after) */
+.stage.turn3d .fore::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - .45cqw - 4cqw); height: 8cqw;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 -0.12'/></filter><rect width='100%25' height='100%25' filter='url(%23l)'/></svg>"),
+    #1a2846;
+  box-shadow: 0 .15cqw .35cqw rgba(0, 0, 0, .5); }
+.stage.turn3d.sch-nacht .fore::after { filter: brightness(.55); }
+.stage.turned .clasp::after { opacity: 0; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .stage.turning .bookwrap, .stage.turning .boards { transition: none; } }
 /* the bookmark ribbon lies IN the open spread: one smooth satin red from the very top of the spine down the gutter,
    gently onto the right page, the tail hangs out below and is a little darker where it bends over the page edge.
    It never fades: pages turn over the gutter, and when the book closes the board covers it the moment it passes
@@ -1249,6 +1334,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 /* the settings page with more air between its parts (Doc, 24.11.2026: "den y noch ein bisschen Luft geben") */
 .p-set1 .in.toc .lbl { margin: 3.6cqh 0 1.5cqh; }
 .p-set1 .setp .set-note { margin-top: 4.6cqh; }
+/* the phone's single page: a little less air, so the Schnitt row (Doc, 29.11.2026) fits above the page number */
+.stage.portrait .p-set1 .in.toc .lbl { margin: 2.6cqh 0 1.1cqh; }
+.stage.portrait .p-set1 .setp .set-note { margin-top: 2.8cqh; }
 .in.toc .toc-book { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4cqw; }
 .in.toc .toc-book button { display: flex; align-items: baseline; gap: 1cqw; width: 100%; border: 0; background: none; padding: .45cqh 0; cursor: pointer; text-align: left; color: var(--ink);
   font: calc(var(--u) * 2.6) / 1.3 var(--read); }
@@ -1700,6 +1788,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <div class="bookwrap" id="bookwrap" style="--el: 0.9cqw; --er: 0.35cqw;">
       <div class="boards"></div>
       <div class="edge l"></div><div class="edge r"></div><div class="edge b"></div>
+      <!-- the fore-edge of the closed book, seen only when it is turned to the side (key D) -->
+      <div class="fore" aria-hidden="true"></div>
       <div class="headband"></div>
       <div class="ribbon"></div>
       <!-- the five day tabs: filled from the entries (bright = written, dots = morning / evening, raised = the open day) -->
@@ -1853,6 +1943,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       </div>
     <div class="lbl">Aussehen</div>
     <div class="seg" data-set="scheme"><button data-v="klassisch">Klassisch</button><button data-v="modern">Modern</button><button data-v="nacht">Nacht</button></div>
+    <!-- the page block's edges: gilt or plain paper (Doc, 29.11.2026) -->
+    <div class="lbl">Schnitt</div>
+    <div class="seg" data-set="schnitt"><button data-v="gold">Gold</button><button data-v="papier">Papier</button></div>
     <!-- the reader's birthday: that day the book celebrates (Doc, 24.11.2026) - kept in this browser, or given in the link
          (?geb=27.05&fest=blueten), never in the code -->
     <div class="lbl">Dein Geburtstag</div>
@@ -1878,6 +1971,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
           <!-- the letter keys in alphabetical order (Doc, 26.11.2026: "Kann man die bitte alle in alphabetische Reihenfolge
                bringen?"), the arrows above, the page number last -->
           <div><dt><kbd>C</kbd></dt><dd>Dein Jahr in Worten</dd></div>
+          <div><dt><kbd>D</kbd></dt><dd>Buch zur Seite drehen (Goldschnitt)</dd></div>
           <div><dt><kbd>E</kbd></dt><dd>Einstellungen</dd></div>
           <div><dt><kbd>Esc</kbd></dt><dd>Bild schließen</dd></div>
           <div><dt><kbd>F</kbd></dt><dd>Vollbild</dd></div>
@@ -3389,11 +3483,19 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       setTimeout(() => { pf.turnToPage(to); idx = to; updateStage(); stage.classList.remove('fading'); setTimeout(growAll, 30); }, 170);
     }
   }
+  /* D: the closed book turned to the side (setTurn); turnAfter = turn as soon as the closing book has landed on its cover */
+  let turned = false, turnAfter = false, turnT = 0, turnEat = 0;
   function updateStage() {
     const last = SEQ[mode].length - 1;
     const moving = target !== null && (state === 'flipping' || state === 'user_fold');
     stage.classList.toggle('closed-front', mode === 'desk' && (idx === 0 || (moving && target === 0)));
     stage.classList.toggle('closed-back', mode === 'desk' && (idx >= last || (moving && target >= last)));
+    /* turned (D): back at once when anything moves or opens the book; after D on an open book, the turn once it is closed */
+    if (turned && (mode !== 'desk' || idx !== 0 || state !== 'read')) setTurn(false);
+    if (turnAfter && state === 'read' && chain === null) {
+      turnAfter = false;
+      if (mode === 'desk' && idx === 0) setTimeout(() => { if (mode === 'desk' && idx === 0 && state === 'read') setTurn(true); }, 250);
+    }
     const here = SEQ[mode][idx] || {};
     const onDay = DAYPAGE.has(here.kind);
     /* the page the book was left on: kept each time it comes to rest - jumps (Shift/Ctrl + arrow, letters, contents) too, which
@@ -3629,6 +3731,31 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     if (idx === 0) { openClasp(); return; }
     if (pf && state === 'read' && $('#clasp').classList.contains('open')) go(0);
   });
+  /* D (Doc, 29.11.2026): the closed book turns to the side and shows its gilt edge (CSS .turn3d / .turning / .turned). Into 3D
+     first, flat as before, then the turn; on the way back the 3D goes once the book is flat again. */
+  function setTurn(on) {
+    turnAfter = false;
+    if (on === turned) return;
+    turned = on;
+    const wrap = $('#bookwrap');
+    clearTimeout(turnT);
+    if (on) {
+      wrap.style.setProperty('--tp', Math.round(wrap.offsetWidth * 1.6) + 'px');
+      stage.classList.add('turn3d');
+      void wrap.offsetWidth;   /* the flat 3D start is laid out before the turn begins */
+      stage.classList.add('turning', 'turned');
+    } else {
+      stage.classList.remove('turned');
+      turnT = setTimeout(() => { if (!turned) stage.classList.remove('turn3d', 'turning'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850);
+    }
+  }
+  /* while turned, a click or a tap anywhere turns it back - and does nothing else (no flap, no page, no corner: the flip
+     library does not even see the pointer move); the click that follows a tap is swallowed too */
+  ['pointerdown', 'mousedown', 'mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'click'].forEach(t => window.addEventListener(t, e => {
+    if (!turned && performance.now() > turnEat) return;
+    e.stopImmediatePropagation();
+    if (turned && (e.type === 'click' || e.type === 'touchstart')) { setTurn(false); turnEat = performance.now() + 600; }
+  }, { capture: true }));
   /* the five day tabs: the five days up to the open day (or up to today, when a week, a month or the front is open) */
   /* The day tabs: the open day always sits in the middle, two days before and two after it. Turning to another day slides the
      strip (Doc, 23.11.2026: "alle nach links shiften, der eine fadet aus, ein neuer fadet ein"): a strip of nine tabs, five of
@@ -4248,6 +4375,7 @@ ${edge}
   document.addEventListener('keydown', e => {
     /* Escape in a field: out of it (which stops its running clock, see focusout); elsewhere it closes a sheet or the picture */
     if (e.key === 'Escape') {
+      if (turned) { setTurn(false); return; }
       const a = document.activeElement;
       const open = $$('.pg.show-back').filter(g => g.offsetParent);
       if (open.length) { open.forEach(g => turnNote(g, false)); return; }
@@ -4255,6 +4383,8 @@ ${edge}
       closeTop(); return;
     }
     if (e.target.closest && e.target.closest('textarea, input, select, [contenteditable]')) return;
+    /* the book turned to the side (D): any key turns it back first, and only that (Cmd / Ctrl combinations stay the browser's) */
+    if (turned && !e.metaKey && !e.ctrlKey && !/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) { e.preventDefault(); setTurn(false); return; }
     /* F = full screen (free: the book uses digits, Enter, the arrows and Escape; Cmd/Ctrl+F stays the browser's search) */
     /* Shift + a month's initial: that month's view - J January -> June -> July, M March -> May, A April -> August, pressed
        again. Shift, not Cmd/Ctrl: Cmd+J/F/M/A/S/O/N/D (Ctrl on Windows) are the browser's own - downloads, find, minimise,
@@ -4308,6 +4438,14 @@ ${edge}
       e.preventDefault();
       const k = (SEQ[mode][idx] || {}).kind;
       goPage(k === 'set1' || k === 'set2' ? 'morgen@' + (regDay || TODAY) : 'set1');
+      return;
+    }
+    /* D = turn the closed book to the side, to look at its gilt edge (Doc, 29.11.2026: "D. Für drehen" ... "wenn es zugeklappt
+       ist"); an open book closes first (like S) and turns once the cover has landed. Shift + D is December (above). */
+    if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault();
+      if (mode !== 'desk') return;
+      if (idx === 0) setTurn(true); else { goPage('cover'); turnAfter = true; }
       return;
     }
     /* W week, M month view, C year in words (the cloud), R back cover, S close the book - pressed there again, back to the
@@ -6105,7 +6243,8 @@ ${edge}
   /* settings: kept per browser only (localStorage may be blocked - then the defaults stay) */
   const SET_KEY = 'tagebuch-einstellungen';
   /* night is the default look (Doc, 24.11.2026: "mache Nacht den Default-Modus, der ist cool"); a choice made here stays */
-  const settings = { hand: 'hand', script: '1', scheme: 'nacht', geb: '', fest: 'funken' };
+  /* schnitt: the page block's edges gilt (default) or plain paper (Doc, 29.11.2026) */
+  const settings = { hand: 'hand', script: '1', scheme: 'nacht', geb: '', fest: 'funken', schnitt: 'gold' };
   try { Object.assign(settings, JSON.parse(localStorage.getItem(SET_KEY) || '{}')); } catch (e) { }
   /* ?geb=27.05&fest=blueten: the birthday and its celebration for a book given by link (like ?fuer=), not stored */
   try { const q = new URLSearchParams(location.search), g = /^(\d\d)\.(\d\d)$/.exec(q.get('geb') || ''); if (g) settings.geb = g[1] + '.' + g[2]; if (/^(funken|blueten)$/.test(q.get('fest') || '')) settings.fest = q.get('fest'); } catch (e) { }
@@ -6114,6 +6253,7 @@ ${edge}
     stage.classList.toggle('typed', settings.hand === 'typed');
     ['1', '2', '3'].forEach(n => document.documentElement.classList.toggle('sf-' + n, settings.script === n));
     ['modern', 'nacht'].forEach(s => stage.classList.toggle('sch-' + s, settings.scheme === s));
+    stage.classList.toggle('cut-paper', settings.schnitt === 'papier');
     skyRun();
     markSegs(document);
     const [gd, gm] = (settings.geb || '.').split('.');
