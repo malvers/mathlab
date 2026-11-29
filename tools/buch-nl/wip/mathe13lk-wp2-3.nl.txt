@@ -196,3 +196,63 @@ Je vindt hem zonder machten via het stelsel $P \cdot \vec{v} = \vec{v}$ met de e
 <div class="b-box-title">INTERACTIEF · DRIE LEVERANCIERS</div>
 @@189
 <p class="b-help" style="margin:0 0 12px">Klantenstroom tussen drie energieleveranciers: ga 10 stappen en meer. Kijk hoe de kolommen van $P^n$ gelijk worden en hoe de grafieken zich op de evenwichtsvector instellen.</p>
+@@190
+<div data-widget="uebergang" data-mode="kunden"></div>
+@@194
+<div class="b-box-title">VOORBEELD 5 · DE EVENWICHTSVECTOR</div>
+@@195
+<div class="b-text"><p>Bepaal de evenwichtsvector en de limietmatrix voor $P = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$.</p></div>
+@@196
+<div class="b-sol"><p>$(P - E) \cdot \vec{v} = \vec{0}$: $-0{,}1 v_1 + 0{,}2 v_2 = 0$, dus $v_1 = 2 v_2$. Met $v_1 + v_2 = 1$: $v_2 = \tfrac13$, $v_1 = \tfrac23$.</p>
+@@197
+<p><span class="b-res">$\vec{v} = \begin{pmatrix} \tfrac23 \\ \tfrac13 \end{pmatrix}$, $G = \begin{pmatrix} \tfrac23 & \tfrac23 \\ \tfrac13 & \tfrac13 \end{pmatrix}$</span>. Op lange termijn: $G \cdot \begin{pmatrix} 600 \\ 400 \end{pmatrix} \approx \begin{pmatrix} 667 \\ 333 \end{pmatrix}$.</p></div>
+@@200
+<div class="b-box-title">VOORBEELD 6 · MACHTEN MET CAS</div>
+@@201
+<div class="b-text"><p>Bereken $P^5$ en $P^{20}$ en vergelijk met $G$.</p></div>
+@@202
+<div class="b-sol"><p>$P^5 \approx \begin{pmatrix} 0{,}723 & 0{,}555 \\ 0{,}277 & 0{,}445 \end{pmatrix}$, $P^{20} \approx \begin{pmatrix} 0{,}667 & 0{,}666 \\ 0{,}333 & 0{,}334 \end{pmatrix}$.</p>
+@@203
+<p>Na 20 jaar zijn de kolommen praktisch gelijk, <span class="b-res">$P^{20} \approx G$</span>.</p></div>
+@@208
+<div class="b-task" data-lvl="1"><div class="b-task-q"><p>Controleer of $P = \begin{pmatrix} 0{,}8 & 0{,}1 & 0{,}2 \\ 0{,}1 & 0{,}7 & 0{,}2 \\ 0{,}1 & 0{,}2 & 0{,}6 \end{pmatrix}$ stochastisch is, en interpreteer de kolom van leverancier C.</p></div>
+@@209
+<div class="b-sol"><p>Kolomsommen: $0{,}8 + 0{,}1 + 0{,}1 = 1$, $0{,}1 + 0{,}7 + 0{,}2 = 1$, $0{,}2 + 0{,}2 + 0{,}6 = 1$ ✓ Van de klanten van C stapt jaarlijks 20 % over naar A, 20 % naar B, 60 % blijft.</p></div></div>
+@@210
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de evenwichtsvector van deze matrix zonder CAS en vergelijk met de widget.</p></div>
+@@211
+<div class="b-hint"><p>Twee rijen van $(P - E)\,\vec{v} = \vec{0}$ en de somvoorwaarde zijn genoeg; de derde rij volgt uit de andere.</p></div>
+@@212
+<div class="b-sol"><p>$-0{,}2 v_1 + 0{,}1 v_2 + 0{,}2 v_3 = 0$, $0{,}1 v_1 - 0{,}3 v_2 + 0{,}2 v_3 = 0$, $v_1 + v_2 + v_3 = 1$. Oplossing: <span class="b-res">$\vec{v} = \begin{pmatrix} \tfrac{8}{19} \\ \tfrac{6}{19} \\ \tfrac{5}{19} \end{pmatrix} \approx \begin{pmatrix} 0{,}421 \\ 0{,}316 \\ 0{,}263 \end{pmatrix}$</span>.</p></div></div>
+@@213
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij 10 000 klanten: hoeveel heeft leverancier A op lange termijn? Maakt het uit of in het begin iedereen bij C zat?</p></div>
+@@214
+<div class="b-sol"><p>$10\,000 \cdot \tfrac{8}{19} \approx 4211$. Nee: de limietmatrix heeft allemaal gelijke kolommen, dus leidt elke start met 10 000 klanten tot dezelfde verdeling.</p></div></div>
+@@215
+<div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Bewijs:</b> is $P$ stochastisch (alle kolomsommen 1), dan heeft $P \cdot \vec{x}$ dezelfde som van de componenten als $\vec{x}$. Waarom is dat zinvol voor klantenstromen, maar niet voor het kevermodel?</p></div>
+@@216
+<div class="b-sol"><p>$\sum_i (P\vec{x})_i = \sum_i \sum_j p_{ij} x_j = \sum_j x_j \sum_i p_{ij} = \sum_j x_j \cdot 1$. $\square$</p>
+@@217
+<p>Klanten stappen alleen over, ze verdwijnen niet. Kevers sterven en leggen eieren: de kolomsommen van de kevermatrix zijn $a$, $b$ en $f$, niet 1, en het totaal verandert.</p></div></div>
+@@221
+<div class="b-q" data-ans="634" data-ph="klanten"><p class="b-q-text">Gemeentelijk bedrijf: start 600 en 400. Hoeveel klanten heeft het gemeentelijke bedrijf na twee jaar?</p><div class="b-sol"><p>$0{,}9 \cdot 620 + 0{,}2 \cdot 380$</p></div></div>
+@@222
+<div class="b-q" data-ans="1/3" data-tol="0.005" data-ph="v₂ ="><p class="b-q-text">Tweede component van de evenwichtsvector van $\begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$?</p><div class="b-sol"><p>$v_1 = 2v_2$, $v_1 + v_2 = 1$</p></div></div>
+@@223
+<div class="b-q" data-mc="2"><p class="b-q-text">De kolommen van de limietmatrix zijn …</p><div class="b-mc"><button>de kolommen van $P$.</button><button>eenheidsvectoren.</button><button>allemaal gelijk aan de evenwichtsvector.</button></div><div class="b-sol"><p>Elke start leidt tot dezelfde verdeling.</p></div></div>
+@@230
+<div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een huurauto wordt in Dresden of Leipzig ingeleverd. Van de in Dresden gehuurde auto's komt 70 % terug naar Dresden, van de in Leipzig gehuurde 60 % naar Leipzig. Stel $P$ op en bepaal de verdeling van de auto's op lange termijn.</p></div>
+@@231
+<div class="b-sol"><p>$P = \begin{pmatrix} 0{,}7 & 0{,}4 \\ 0{,}3 & 0{,}6 \end{pmatrix}$. $-0{,}3 v_1 + 0{,}4 v_2 = 0$, $v_1 + v_2 = 1$: $\vec{v} = \begin{pmatrix} \tfrac47 \\ \tfrac37 \end{pmatrix}$, dus ruim 57 % in Dresden.</p></div></div>
+@@232
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk W2.1:</b> waarom heeft de vergelijking $(P - E)\,\vec{v} = \vec{0}$ bij een stochastische matrix altijd oneindig veel oplossingen, zodat je de somvoorwaarde nodig hebt?</p></div>
+@@233
+<div class="b-sol"><p>De kolomsommen van $P - E$ zijn allemaal $1 - 1 = 0$: de som van alle rijen is de nulrij, één rij hangt van de andere af. $P - E$ is niet inverteerbaar, en met $\vec{v}$ is elk veelvoud $r\vec{v}$ een oplossing.</p></div></div>
+@@234
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met leerjaar 12:</b> een kansspel heeft twee toestanden „in het spel” en „afgevallen”. In het spel blijf je elke ronde met kans 0,8, afgevallen blijf je. Stel $P$ op. Met welke kans ben je na 5 rondes nog in het spel? Wat is de limietmatrix?</p></div>
+@@235
+<div class="b-sol"><p>$P = \begin{pmatrix} 0{,}8 & 0 \\ 0{,}2 & 1 \end{pmatrix}$. Na 5 rondes: $0{,}8^5 \approx 0{,}328$. $P^n \to G = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix}$: op lange termijn valt iedereen af, „afgevallen” is een absorberende toestand.</p></div></div>
+@@236
+<div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Open opgave:</b> bedenk een $2 \times 2$-overgangsmatrix waarvan de machten <b>geen</b> limietmatrix hebben. Wat gebeurt er dan met een verdeling?</p></div>
+@@237
+<div class="b-sol"><p>Bijvoorbeeld $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$: iedereen stapt elk jaar over. $P^2 = E$, de machten springen tussen $P$ en $E$. Een verdeling $\begin{pmatrix} 600 \\ 400 \end{pmatrix}$ springt eeuwig tussen $\begin{pmatrix} 400 \\ 600 \end{pmatrix}$ en zichzelf. Alleen $\begin{pmatrix} 500 \\ 500 \end{pmatrix}$ blijft vast, de evenwichtsvector $\begin{pmatrix} 0{,}5 \\ 0{,}5 \end{pmatrix}$ bestaat dus toch.</p></div></div>
