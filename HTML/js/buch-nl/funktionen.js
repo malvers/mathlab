@@ -101,6 +101,7 @@ window.BuchNL && BuchNL.add('funktionen', {
         'fünffach': 'vijfvoudig', 'sechsfach': 'zesvoudig', 'siebenfach': 'zevenvoudig', 'achtfach': 'achtvoudig', 'neunfach': 'negenvoudig',
         // lage: the example buttons (seg labels, not seen by check.mjs)
         'schneidend': 'snijdend', 'orthogonal': 'loodrecht', 'parallel': 'evenwijdig', 'identisch': 'samenvallend',
+        'Funktionenschar': 'Familie van functies',
         // book nl-7 mathefos12-nl:
     },
     phrase: [
