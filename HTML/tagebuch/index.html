@@ -4330,9 +4330,13 @@ ${edge}
      for every sound that waits; never in the beamer's copy of a deck (silent anyway). show(owner[, at[, label]]): at(rect
      of the book) gives the disc's centre, the middle of the book (the birthday's ring) by default; label is the plate's
      words, "Musik abspielen" by default (Doc, 29.11.2026: "Könnte man bei Happy Birthday auch Happy Birthday schreiben? ...
-     Sonst lassen wir da Musik abspielen."); hide(owner) only hides its own, hide() any. ---------- */
+     Sonst lassen wir da Musik abspielen."); hide(owner) only hides its own, hide() any.
+     show(owner, at, label, act) with an action of its own is the play control of the day's music (Doc, 29.11.2026: "Ich bin
+     auf den 1. Januar gegangen. Da gibt es auch Musik. Aber da stand kein Play-Button."): it shows whether or not sound is
+     allowed, also in the beamer's copy (a press there is mirrored like one on the drawings), a press runs act and leaves a
+     day's scene running (the music's own, like the drawings: festLeave), and consent alone does not take it away. ---------- */
   const playKey = (() => {
-    let el = null, who = '', at = null;
+    let el = null, who = '', at = null, todo = null;
     /* dark brass: the rim (a bevel lit from the upper left, darker below), a groove, the domed face of spun brass with a
        soft highlight, the play sign cut in (dark, with a bright lip below where the cut catches the light) */
     const RINGS = Array.from({ length: 14 }, (_, i) => '<circle cx="50" cy="50" r="' + (5 + i * 2.5) + '" stroke="' + (i % 2 ? '#000' : '#fff')
@@ -4362,7 +4366,7 @@ ${edge}
       el.innerHTML = '<span class="pk-disc">' + SVG + '</span><span class="pk-plate">' + NOTE + '<span></span></span>';
       /* the press is a click like any other (the capture listeners below and festLeave act on it); here only the audio is
          woken inside the gesture, which some browsers (Safari) want */
-      el.addEventListener('click', () => { if (festAc && festAc.state === 'suspended') festAc.resume(); hide(); });
+      el.addEventListener('click', () => { const f = todo; if (festAc && festAc.state === 'suspended') festAc.resume(); hide(); if (f) f(); });
       document.body.appendChild(el);
       window.addEventListener('resize', place);
     }
@@ -4371,10 +4375,11 @@ ${edge}
       const b = $('#bookwrap').getBoundingClientRect(), p = at ? at(b) : [b.left + b.width / 2, b.top + b.height / 2];
       el.style.left = Math.round(p[0]) + 'px'; el.style.top = Math.round(p[1]) + 'px';
     }
-    function show(owner, where, label) {
-      if (festReplica() || festMayPlay()) return;
+    function show(owner, where, label, act) {
+      if (!act && (festReplica() || festMayPlay())) return;
       if (!el) make();
-      who = owner; at = where || null; label = label || 'Musik abspielen';
+      who = owner; at = where || null; label = label || 'Musik abspielen'; todo = act || null;
+      el.classList.toggle('pk-own', !!act);
       el.querySelector('.pk-plate > span').textContent = label;
       el.title = label; el.setAttribute('aria-label', label);
       /* placed now and again once the pages are laid out: on arrival the book may still be building */
@@ -4383,7 +4388,7 @@ ${edge}
     }
     function hide(owner) {
       if (!who || (owner && owner !== who)) return;
-      who = ''; el.classList.remove('on');
+      who = ''; todo = null; el.classList.remove('on');
     }
     /* any click or key that gives the browser its consent ends the wait - the shows start their sound on it themselves; a
        suspended audio context is woken inside that gesture. Not modifier keys and Cmd/Ctrl shortcuts (a screenshot with Cmd
@@ -4392,7 +4397,7 @@ ${edge}
       if (t === 'keydown' && (e.metaKey || e.ctrlKey || /^(Shift|Meta|Alt|Control|CapsLock|Fn|OS)$/.test(e.key || ''))) return;
       if (!festMayPlay()) return;
       if (festAc && festAc.state === 'suspended') festAc.resume();
-      hide();
+      if (!todo) hide();   /* a play control (act) stays: consent does not play the music */
     }, true));
     return { show, hide };
   })();
@@ -4452,7 +4457,7 @@ ${edge}
        25.11.2026: "ich kann keinen SS machen da JEDER Click genommen wird (so cmd shift 4)") */
     if (e.type === 'keydown' && (e.metaKey || e.ctrlKey || /^(Shift|Meta|Alt|Control|CapsLock|Fn|OS)$/.test(e.key || ''))) return;
     festSeenInput = true;
-    if (e.target && e.target.closest && e.target.closest('.wo')) return;   /* the oratorio's label: its own buttons */
+    if (e.target && e.target.closest && e.target.closest('.wo, .pk-own')) return;   /* the oratorio's label, the music's brass button: their own buttons */
     /* a click, or Enter / Space on the brass play button (playKey): a press that can be for the sound */
     const press = e.type === 'pointerdown' || !!(e.target && e.target.closest && e.target.closest('.pk'));
     if (sunOn && !sunEnd && matchWait && press) return;   /* Oct 31's first click is for the sound (matchWait) */
@@ -5778,6 +5783,7 @@ ${edge}
     if (woYT && woReady) {
       if (woVid !== v || woYT.getPlayerState() === 0) { woVid = v; woYT.loadVideoById(woCue(v)); } else woYT.playVideo();
       if (festReplica()) woYT.mute();
+      woUnblock();
       return;
     }
     if (woYT) return;   /* still loading: it plays as soon as it is ready */
@@ -5793,6 +5799,7 @@ ${edge}
             if (festReplica()) woYT.mute();
             if (!woSpec || !woBox.classList.contains('on')) { woYT.pauseVideo(); return; }   /* paused or the page turned meanwhile */
             if (woVid !== woSpec.v) { woVid = woSpec.v; woYT.loadVideoById(woCue(woVid)); } else woYT.playVideo();
+            woUnblock();
           },
           onStateChange: e => {
             /* the ring goes as it plays - or as it stops anywhere else (cued, paused, ended), so a blocked start shows the play button */
@@ -5800,6 +5807,15 @@ ${edge}
             woGold(e.data === 1);
             if (e.data === 1) { if (festReplica()) woYT.mute(); woNoCaptions(); } } } });
     });
+  }
+  /* a start the browser blocks leaves the player unstarted, and the gold ring turned for ever over a hidden player (the piece
+     that opens by itself on a page nobody has clicked yet - Oct 31; Safari, where the press does not reach a player made
+     after it): a few seconds after the call to play, a player still loading is shown, so YouTube's own big play button is
+     there to press (nothing of ours lies over the video) */
+  let woUnblockT = 0;
+  function woUnblock() {
+    clearTimeout(woUnblockT);
+    woUnblockT = setTimeout(() => { if (woBox && woBox.classList.contains('on')) woBox.classList.remove('loading'); }, 3500);
   }
   /* subtitles off: the captions module loads with playing, so it is unloaded then (and its track cleared) */
   function woNoCaptions() {
@@ -5841,6 +5857,7 @@ ${edge}
   function woShow(key, day) {
     if (key === woK && day === woDay) { if (key) woPlaceArt(); return; }
     clearTimeout(woAutoT);
+    playKey.hide('wo');
     woStageEnd(); woHide();
     woK = key; woDay = day || ''; woSpec = key ? WO_DAYS[key] : null;
     if (!key) { if (woArt) woArt.forEach(a => a.classList.remove('on')); return; }
@@ -5851,6 +5868,12 @@ ${edge}
     /* placed once the pages are laid out: on arrival the book may still be building */
     woPlaceArt(); requestAnimationFrame(() => requestAnimationFrame(() => { if (woK) woPlaceArt(); })); setTimeout(() => { if (woK) woPlaceArt(); }, 400);
     if (woSpec.show === 'buehne' && day !== birthDay()) woStageStart(woDay);
+    /* the brass play button (playKey) in the middle of the book says that there is music to play - the drawings alone did
+       not (Doc, 29.11.2026: "Da gibt es auch Musik. Aber da stand kein Play-Button."); a press plays the piece like the
+       drawings do, inside the press (the gesture the sound needs). Until the piece has played once on this visit to the day
+       (woOpen takes it away); not where the piece opens by itself (auto) or the theatre's curtain asks for the click (show),
+       not on the reader's birthday (its show keeps the stage) */
+    if (!woSpec.auto && !woSpec.show && day !== birthDay()) playKey.show('wo', null, null, () => { clearTimeout(woAutoT); woOpen(); });
     /* a piece that opens by itself (auto: seconds after the day's scene began, or after arriving on a day without one) - the
        API loads meanwhile. Sound needs the browser's consent: after any click or key on the page it plays at once; on a
        book that opened on this day by itself the player shows its play button instead (a click there leaves the scene) */
