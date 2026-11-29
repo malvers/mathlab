@@ -28,6 +28,9 @@ window.BuchNL && BuchNL.add('gy12lk', {
             'Zet schijven aan: elke schijf heeft de inhoud $\\pi \\, r^2 \\, \\Delta x$ met $r = f(x)$.',
         // abstand3d (lb7-2): Lotfußpunkt = voetpunt van de loodlijn; the presets of mode gg are words of vektoren.js
         'Das 3D-Modul fehlt.': 'De 3D-module ontbreekt.', 'Beispiel 3': 'Voorbeeld 3', 'Ursprungsgerade': 'Lijn door de oorsprong', 'P auf g': 'P op g',
+        // integralfunktion (lb3-2): Integralfunktion = integraalfunctie, untere Grenze = ondergrens, Hauptsatz = hoofdstelling
+        'Welche Funktion?': 'Welke functie?', 'untere Grenze $a$': 'ondergrens $a$', 'Graph von f mit der Fläche von a bis x': 'Grafiek van f met de oppervlakte van a tot x',
+        'Graph der Integralfunktion mit Tangente': 'Grafiek van de integraalfunctie met raaklijn',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -46,6 +49,10 @@ window.BuchNL && BuchNL.add('gy12lk', {
         [', sie sind identisch.', ', ze vallen samen.'], ['$ steht auf beiden Geraden senkrecht, $', '$ staat loodrecht op beide lijnen, $'],
         ['. Abstand $0$: Die Geraden <b>schneiden</b> sich in $S(', '. Afstand $0$: de lijnen <b>snijden</b> elkaar in $S('],
         ['. <b>Windschief</b>; das kürzeste Verbindungsstück (pink) verbindet $F(', '. <b>Kruisend</b>; het kortste verbindingslijnstuk (roze) verbindt $F('], [')$ und $G(', ')$ en $G('],
+        // integralfunktion
+        [' (x links von a: das Integral zählt rückwärts)', ' (x links van a: de integraal telt terug)'], ['An der Stelle $x = ', 'Bij $x = '],
+        ['Die pinke Tangente an $I$ hat die Steigung $', 'De roze raaklijn aan $I$ heeft helling $'], ['$, und das ist genau $f(', '$, en dat is precies $f('],
+        [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$. Dat is de hoofdstelling: $I_a\'(x) = f(x)$.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
