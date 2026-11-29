@@ -138,6 +138,31 @@ Terms the book adds (Integral, Stammfunktion, Hypothesentest, Gerade/Ebene im Ra
 
 Terms the book adds go here.
 
+Set by Stieltjes (nl-4, 29.11.2026). The chapters the LK shares with BGY 12 keep the words and notation of mathe12-nl
+(`P(A \mid B)`, `\vec{a} \cdot \vec{b}`, `P(1, 2, 3)`, maximum `H`, minimum `L`, buigpunt `B`, zwaartepunt `Z`). "Leistungskurs"
+and "Grundkurs" stay German, explained once on the start page (verdiepte niveau / basisniveau, roughly wiskunde B / A).
+Open intervals with angle brackets `\langle 0, 2\pi \rangle`, `\langle 0, m]`.
+
+| Deutsch | Nederlands |
+|---|---|
+| Satz von der totalen Wahrscheinlichkeit · Satz von Bayes · Zerlegung | wet van de totale kans · regel van Bayes · partitie |
+| natürliche Häufigkeiten · umgekehrter Baum | natuurlijke frequenties · omgekeerde kansboom |
+| Verteilungsfunktion · Wahrscheinlichkeitsfunktion · Treppenfunktion · Sprunghöhe | cumulatieve verdelingsfunctie · kansfunctie · trapfunctie · spronghoogte |
+| Verschiebungssatz $V(X) = E(X^2) - \mu^2$ | verschuivingsregel |
+| Summensymbol · binomischer Lehrsatz | somteken · binomium van Newton |
+| Galtonbrett · Nagelreihe · Fach | bord van Galton · rij spijkers · vakje |
+| Unstetigkeitsstelle · Sprungstelle · hebbare Unstetigkeit | discontinuïteit · sprong · ophefbare discontinuïteit |
+| abschnittsweise definierte Funktion · Nahtstelle | functie met een splitsing · naad (overgangspunt) |
+| Zwischenwertsatz · links-/rechtsseitiger Grenzwert | tussenwaardestelling · linker-/rechterlimiet |
+| lineare Approximation · Ausschnitt (im Widget) · differenzierbar | lineaire benadering · venster · differentieerbaar |
+| Umkehrfunktion · Logarithmengesetze | inverse functie · rekenregels voor logaritmen |
+| Verkettung · äußere / innere Funktion · lineare Verkettung | samengestelde functie · buitenste / binnenste functie · lineaire binnenfunctie |
+| Ausklammern · Quotientenregel | buiten haakjes halen · quotiëntregel |
+| lokales / globales Extremum · Fallunterscheidung | lokaal / globaal extreem · gevalsonderscheiding |
+| Methode der kleinsten Quadrate · Bestimmtheitsmaß r² · Extrapolation | kleinste-kwadratenmethode · determinatiecoëfficiënt r² · extrapolatie |
+| Rettungsschwimmerin · Lot · Brechungsgesetz | strandwacht · normaal · brekingswet (van Snellius) |
+| Seitenhalbierende · dreiseitige Pyramide | zwaartelijn · driezijdige piramide |
+
 ## mathefos11-nl (FOS 11, block nl-6)
 
 Terms the book adds go here.
