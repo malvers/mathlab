@@ -55,6 +55,13 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-7 mathefos12-nl:
         // titelbildfos12 (start page)
         'Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt': 'Omslag: exponentiële kromme met maximum, buigraaklijn en rechthoeken eronder, een hyperbool met asymptoten en een parallellogram in de ruimte met zijn uitproduct',
+        // efunktion (lb2-1, lb4-2): the three views, the slider of the interest (also the word in the sentence below it, by a rule)
+        'Welche Basis?': 'Welk grondtal?', 'Zinseszins': 'Samengestelde interest', 'Was wird gezeigt?': 'Wat wordt er getoond?', 'a = e setzen': 'a = e kiezen',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'Exponentiële functies en het getal e van Euler',
+        'im Exponenten $b$': 'In de exponent $b$', 'Verschiebung $c$': 'Verschuiving $c$', 'Verzinsung': 'Rente bijschrijven',
+        'jährlich': 'jaarlijks', 'halbjährlich': 'halfjaarlijks', 'vierteljährlich': 'per kwartaal', 'monatlich': 'maandelijks',
+        'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut',
+        'Faktor $a$': 'Factor $a$',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -126,6 +133,17 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
+        // efunktion (the engine has already turned the point (0 \mid 1) into (0, 1))
+        [' · Steigung in $(0, 1)$: $', ' · helling in $(0, 1)$: $'],
+        ['<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f\'(x) = f(x)$: Die Graphen von $f$ und $f\'$ liegen aufeinander.',
+            '<b>Raak!</b> Bij $a = \\mathrm{e} \\approx 2{,}71828$ is de helling precies $1$ en $f\'(x) = f(x)$: de grafieken van $f$ en $f\'$ vallen samen.'],
+        ['Die Ableitung ist $f\'(x) = ', 'De afgeleide is $f\'(x) = '],
+        [' \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?', ' \\cdot f(x)$, een veelvoud van $f$. Voor welk grondtal is de factor precies $1$?'],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · Met $a = 0$ of $b = 0$ is $f$ constant.'],
+        ['Schnittpunkt mit der $y$-Achse: $', 'Snijpunt met de $y$-as: $'], [' · Nullstelle: ', ' · nulpunt: '],
+        ['$: waagerechte Asymptote $y = ', '$: horizontale asymptoot $y = '],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
+            'Hoe vaker de rente wordt bijgeschreven, hoe dichter het tegoed bij $\\mathrm{e} = 2{,}718281\\ldots$ komt, maar nooit erboven: $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -139,5 +157,16 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
+        // efunktion, ganzrational, bruchfunktion: "Für $x \to -\infty$ geht $f(x) \to …" (a bare piece "Für $" would reach other widgets)
+        [/(^|\. |>)Für \$(x \\to [+-]\\infty)\$ geht \$f\(x\) \\to /g, (m, a, b) => a + 'Voor $' + b + '$ gaat $f(x) \\to '],
+        // efunktion: "keine, denn e^{bx} > 0 kann nicht $q$ sein" and "f ist überall streng monoton steigend, weil f'(x) immer positiv ist."
+        [/keine, denn \$\\mathrm\{e\}\^\{bx\} > 0\$ kann nicht \$([^$]+)\$ sein/g, (m, q) => 'geen, want $\\mathrm{e}^{bx} > 0$ kan niet $' + q + '$ zijn'],
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ is overal strikt ' + (a === 'steigend' ? 'stijgend' : 'dalend') + ', omdat $f\'(x)$ altijd ' + (b === 'positiv' ? 'positief' : 'negatief') + ' is.'],
+        // efunktion (zins): "Ein Euro, 100 % Zinsen im Jahr, monatlich verzinst: 12-mal 100 %/12, also (…) ≈ 2,613035 €" - the money after a formula is "euro"
+        [/Ein Euro, 100(?:\s|&nbsp;)?% Zinsen im Jahr, (\S+) verzinst: ([\d.]+)-mal \$\\tfrac\{100(?:\\,)?\\%\}\{(\d+)\}\$, also \$(.*?)\$\s?€/g,
+            (m, t, n, d, e) => 'Eén euro, 100% rente per jaar, ' + ({ 'jährlich': 'jaarlijks', 'halbjährlich': 'halfjaarlijks', 'vierteljährlich': 'per kwartaal',
+                'monatlich': 'maandelijks', 'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut' }[t] || t) +
+                ' bijgeschreven: ' + n + ' keer $\\tfrac{100\\%}{' + d + '}$, dus $' + e + '$ euro'],
     ]
 });
