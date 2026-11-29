@@ -2220,7 +2220,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <div class="svgbox cl"><svg viewBox="0 0 500 185" aria-label="Wörter der Woche, gemalt (Beispiel)"><use href="#draw-cloud-mini"/></svg></div>
     <div class="lbl gl">Gedanke der Woche 48 · ab Montag</div>
     <div class="gdw"><div class="photo"><img src="https://pub-3679488924b04b6e9118c6684b8c23e1.r2.dev/73.webp" onerror="this.onerror=null; this.src='../svp/gdw/73.webp'" alt="Gedanke der Woche Nr. 73"><span class="pc"></span></div>
-      <p>Wissen ist ein <em>Schatz</em>, der seinem Besitzer überallhin folgt.<span class="src">Sprichwort aus China</span><span class="nt">Dasselbe Blatt sehen ab Montag deine Klassen.</span></p></div>
+      <p>Wissen ist ein <em>Schatz</em>, der seinem Besitzer überallhin folgt.<span class="src">Sprichwort aus China</span></p></div>
     <div class="ft r"><span class="pn">328</span><span>Woche 47 · Bilanz</span></div>
   </div></div>
 </template>
@@ -3405,7 +3405,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         if (svgs[1]) svgs[1].innerHTML = words.length > 2 ? paintCloud(words, 500, MINI_H, { seed: dayNo(k), cx: 250, cy: 94, ax: 2.4, step: 0.8, m: 6, top: 4, bottom: 4, gutter: false, fsMax: 50, fsMin: 18, washes: 2, deco: false })
           : '<text x="250" y="96" font-family="Caveat" font-size="24" fill="#8a7b62" text-anchor="middle">' + (k > TODAY ? 'Diese Woche schreibst du noch.' : 'Diese Woche gibt es noch keine Wörter.') + '</text>';
         const nextMon = addDays(k, 1), th = weekThought(nextMon);
-        if (lbls[2]) lbls[2].textContent = 'Gedanke der Woche ' + isoWeek(nextMon) + ' · ab Montag';
+        if (lbls[2]) lbls[2].textContent = 'Gedanke der Woche ' + isoWeek(nextMon) + ' · ab Montag, ' + nextMon.slice(8, 10) + '.' + nextMon.slice(5, 7) + '.';
         const g = d.querySelector('.gdw');
         if (g && th) {
           const img = g.querySelector('img');
@@ -3416,7 +3416,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
           else img.src = GDW_BASE + th.bild + '.webp'; if (!th.card) img.onerror = function () { this.onerror = null; this.src = '../svp/gdw/' + th.bild + '.webp'; };
           img.alt = 'Gedanke der Woche';
           const p = g.querySelector('p');
-          p.innerHTML = (th.html || '<span class="nt">Das Blatt ohne Worte – das Bild spricht.</span>') + (th.by ? '<span class="src">' + esc(th.by) + '</span>' : '') + (th.own ? '<span class="nt">Dasselbe Blatt sehen ab Montag deine Klassen.</span>' : '');
+          p.innerHTML = (th.html || '<span class="nt">Das Blatt ohne Worte – das Bild spricht.</span>') + (th.by ? '<span class="src">' + esc(th.by) + '</span>' : '');
         } else if (g) g.style.display = 'none';
         setText(d, '.ft span:last-child', 'Woche ' + wk + ' · Bilanz');
       }
