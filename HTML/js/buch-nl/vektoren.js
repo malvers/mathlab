@@ -28,6 +28,15 @@ window.BuchNL && BuchNL.add('vektoren', {
         'spitzer Winkel': 'scherpe hoek', 'orthogonal': 'loodrecht', 'stumpfer Winkel': 'stompe hoek', 'parallel': 'evenwijdig',
         'Parallelogramm': 'Parallellogram', 'Rechteck': 'Rechthoek', 'Raute': 'Ruit', 'Quadrat': 'Vierkant', 'Trapez': 'Trapezium',
         // book nl-3 mathe13-nl:
+        // gerade3d, ebene3d, geradenlage (wp1-1, wp1-2): Gerade = lijn, Ebene = vlak, Parametergleichung = vectorvoorstelling, Stützvektor =
+        // steunvector, Richtungsvektor = richtingsvector, Normalenvektor = normaalvector, Vektorprodukt = uitproduct, Koordinatenform =
+        // vergelijking van het vlak, Spurpunkte = snijpunten met de coördinaatvlakken / met de assen; two lines: identisch = samenvallend,
+        // schneidend = snijdend, windschief = kruisend, parallel = evenwijdig (nl-2)
+        'Parameter $t$': 'Parameter $t$', 'Ebene und Normalenvektor': 'Vlak en normaalvector', 'Liegt der Punkt in E?': 'Ligt het punt in E?',
+        'Gerade schneidet Ebene': 'Lijn snijdt vlak', 'identisch': 'samenvallend', 'schneidend': 'snijdend', 'windschief': 'kruisend',
+        // pyramide (wp1-3): Grundfläche G = grondvlak G, Mantel M = manteloppervlakte M, Oberfläche O = totale oppervlakte O, Volumen V = inhoud V, Spitze = top
+        'Pyramide': 'Piramide', 'Prisma (schief möglich)': 'Prisma (ook scheef)', 'Körper': 'Ruimtefiguur', 'Grundkante $a$': 'Ribbe van het grondvlak $a$',
+        'Höhe $h$': 'Hoogte $h$', 'Verschiebung der Spitze in $x$': 'Verschuiving van de top in $x$',
         // book nl-4 mathe12lk-nl:
         // book nl-7 mathefos12-nl:
     },
@@ -54,6 +63,35 @@ window.BuchNL && BuchNL.add('vektoren', {
         ['$: rechter Winkel bei $A$', '$: rechte hoek bij $A$'], ['$: benachbarte Seiten gleich lang', '$: aanliggende zijden even lang'],
         ['$: Diagonalen senkrecht zueinander', '$: diagonalen loodrecht op elkaar'], ['$ABCD$ ist ', '$ABCD$ is '],
         // book nl-3 mathe13-nl:
+        // gerade3d (the point rules of js/buch-nl.js have already written the points with commas)
+        ['Der Richtungsvektor darf nicht der Nullvektor sein.', 'De richtingsvector mag niet de nulvector zijn.'],
+        ['Punktprobe für $Q(', 'Puntcontrole voor $Q('], ['Alle Zeilen liefern $t = ', 'Alle rijen geven $t = '], ['$, also <b>$Q \\in g$</b>.', '$, dus <b>$Q \\in g$</b>.'],
+        ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', 'De rijen geven verschillende waarden voor $t$, dus <b>$Q \\notin g$</b>.'],
+        ['Spurpunkte: keine', 'Snijpunten met de coördinaatvlakken: geen'], ['Spurpunkte: ', 'Snijpunten met de coördinaatvlakken: '],
+        // ebene3d (u ∘ v is already u · v by the rule of nl-2); the plane keeps the German letter E (wp1-1 … wp1-3)
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ en $\\vec{v}$ zijn evenwijdig, ze spannen geen vlak op.'],
+        ['Normalenvektor $\\vec{n}', 'Normaalvector $\\vec{n}'], ['$ · Koordinatenform: $', '$ · vergelijking van het vlak: $'],
+        ['Spurpunkte mit den Achsen: ', 'Snijpunten met de assen: '], ['Punktprobe: $', 'Puntcontrole: $'],
+        ['$: <b>$Q$ liegt in $E$</b>.', '$: <b>$Q$ ligt in $E$</b>.'], ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$: <b>$Q$ ligt niet in $E$</b>. Afstand $\\approx '],
+        ['$: Die Gerade ist parallel zur Ebene ', '$: de lijn is evenwijdig aan het vlak '], ['und liegt in ihr.', 'en ligt erin.'], ['und schneidet sie nicht.', 'en snijdt het niet.'],
+        ['Einsetzen von $g$ in $E$: $t = ', 'Invullen van $g$ in $E$: $t = '], ['$, Schnittpunkt $S(', '$, snijpunt $S('], ['$ · Schnittwinkel: $', '$ · hoek: $'],
+        // geradenlage
+        ['Richtungsvektoren dürfen nicht der Nullvektor sein.', 'Richtingsvectoren mogen niet de nulvector zijn.'],
+        ['Die Richtungsvektoren sind parallel ($\\vec{v} = ', 'De richtingsvectoren zijn evenwijdig ($\\vec{v} = '],
+        ['Der Stützpunkt $Q$ liegt auf $g$: <b>identisch</b>.', 'Het steunpunt $Q$ ligt op $g$: <b>samenvallend</b>.'],
+        ['Der Stützpunkt $Q$ liegt nicht auf $g$: <b>echt parallel</b>.', 'Het steunpunt $Q$ ligt niet op $g$: <b>evenwijdig en niet samenvallend</b>.'],
+        ['Nicht parallel. Gleichsetzen ergibt $t = ', 'Niet evenwijdig. Gelijkstellen geeft $t = '], ['$: <b>schneidend</b> im Punkt $S(', '$: <b>snijdend</b> in het punt $S('],
+        ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
+            'Niet evenwijdig en het stelsel heeft geen oplossing: <b>kruisend</b>. Kortste afstand (rood gestippeld) $\\approx '],
+        // pyramide
+        ['Grundfläche $G = ', 'Grondvlak $G = '], ['$, Spitze $S(', '$, top $S('], ['$, Höhe $h = ', '$, hoogte $h = '], ['$ (rot)', '$ (rood)'],
+        ['Volumen $V = ', 'Inhoud $V = '],
+        ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · manteloppervlakte (4 driehoeken, elk $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx '],
+        [' · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', ' · manteloppervlakte (4 parallellogrammen, elk $|\\vec{a} \\times \\vec{w}|$) $\\approx '],
+        ['$ (Prinzip von Cavalieri: auch schief)', '$ (principe van Cavalieri: ook scheef)'],
+        ['Oberfläche $O = ', 'Totale oppervlakte $O = '],
+        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · Verschuif je de top horizontaal, dan blijft de inhoud gelijk, de manteloppervlakte niet.'],
+        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$, verschuiving van het bovenvlak $\\vec{w} = '],
         // book nl-4 mathe12lk-nl:
         // book nl-7 mathefos12-nl:
     ],
