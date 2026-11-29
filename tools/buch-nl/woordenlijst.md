@@ -305,3 +305,8 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
   gebroken getallen (kept as the German set: the non-negative fractions).
 - Lernbereich = leergebied, Wahlbereich = keuzedeel (k: 'K'), Taschenrechner = rekenmachine, sign TR = RM.
 - Elfmeter = strafschop; names: Lea → Lotte, Max → Thijs, Ina → Noor.
+- Vorrangregeln = volgorde van de bewerkingen ("keer en gedeeld door vóór plus en min"), Klammern = haakjes;
+  Kommutativ-/Assoziativ-/Distributivgesetz = wissel-/schakel-/verdeeleigenschap (verwisselen, schakelen, verdelen),
+  ausklammern = buiten haakjes halen; Umkehraufgabe = omgekeerde bewerking, Probe = controle, linke Seite = linkerlid,
+  Ungleichung = ongelijkheid, Sachaufgabe = verhaalsom, Lösungsplan = oplosplan, Überschlag = schatting,
+  Hauptnenner = kleinste gemeenschappelijke noemer.

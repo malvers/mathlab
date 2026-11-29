@@ -56,6 +56,20 @@ window.BuchNL && BuchNL.add('gy6', {
         'Wie oft passt der zweite Bruch in den ersten?': 'Hoe vaak past de tweede breuk in de eerste?',
         'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'Teller keer teller, noemer keer noemer. Vooraf vereenvoudigen scheelt werk.',
         'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Je deelt door een breuk door te vermenigvuldigen met het omgekeerde.',
+        // vorrang6: the five sums and the steps (a step after "Nu:" starts in lower case; "Jetzt:" and the steps with a formula are phrases)
+        'Punkt vor Strich': '× en : vóór + en −', 'Klammern zuerst': 'Eerst haakjes', 'Mit Komma': 'Met komma',
+        'Von links nach rechts': 'Van links naar rechts', 'Rechenvorteil': 'Handig rekenen', 'Aufgabe': 'Som',
+        'Nächster Schritt': 'Volgende stap', 'Von vorn': 'Opnieuw', 'Fertig.': 'Klaar.',
+        'Fertig. Mit der Klammer kommt etwas anderes heraus als ohne.': 'Klaar. Met de haakjes komt er iets anders uit dan zonder.',
+        'Fertig. Wer von links rechnet, erhält falsch $6$.': 'Klaar. Wie gewoon van links naar rechts rekent, krijgt ten onrechte $6$.',
+        'Jetzt die Strichrechnung.': 'de plussom.',
+        'Distributivgesetz: $\\tfrac25$ ausklammern.': 'verdeeleigenschap: $\\tfrac25$ buiten de haakjes halen.',
+        // probieren6
+        'Einsetzen': 'Invullen', 'Alle Werte prüfen': 'Alle waarden controleren',
+        'Zahlenstrahl: grün erfüllt, rot nicht': 'Getallenlijn: groen voldoet, rood niet',
+        'Passt.': 'Past.', 'Passt nicht.': 'Past niet.',
+        'Probe: Einsetzen ergibt eine wahre Aussage.': 'Controle: invullen geeft een ware bewering.',
+        'Die linke Seite ist zu klein.': 'Het linkerlid is te klein.', 'Die linke Seite ist zu groß.': 'Het linkerlid is te groot.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -77,6 +91,13 @@ window.BuchNL && BuchNL.add('gy6', {
         ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
             '$: hoe vaak past niets in iets? Op die vraag is geen antwoord. Door $0$ deel je nooit.'],
         ['$ passt $', '$ past $'], ['$-mal in $', '$ keer in $'],
+        // vorrang6 (after the rule × for the product)
+        ['<b>Jetzt:</b> ', '<b>Nu:</b> '], ['Punktrechnung zuerst: $', 'eerst de keersom: $'], ['Hauptnenner 4: $', 'gelijknamig maken met noemer 4: $'],
+        ['Die Klammer zuerst: $', 'eerst de haakjes: $'], ['Punkt vor Strich: $', 'keer gaat vóór min: $'],
+        ['Zwei Punktrechnungen: die linke zuerst. $', 'twee keer- of deelsommen: de linker eerst. $'],
+        ['Fertig. Ohne Ausklammern: $', 'Klaar. Zonder buiten haakjes halen: $'], ['$, mehr Arbeit.', '$, meer werk.'],
+        // probieren6: "$x = 2$: $… = …$, und $… < …$"
+        [', und $', ', en $'], ['Es passen: ', 'Passend: '], ['Bisher passt keiner.', 'Tot nu toe past er geen.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -91,5 +112,9 @@ window.BuchNL && BuchNL.add('gy6', {
         // bruchop6: "Erst gleichnamig machen, dann die Zähler addieren. Der Nenner bleibt."
         [/Erst gleichnamig machen, dann die Zähler (addieren|subtrahieren)\. Der Nenner bleibt\./g,
             (m, v) => 'Eerst gelijknamig maken, dan de tellers ' + (v === 'addieren' ? 'optellen' : 'aftrekken') + '. De noemer blijft.'],
+        // probieren6: the inequalities and the count of the values tried
+        [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist\./g, (m, r, x) =>
+            'Gezocht zijn alle getallen waarvoor het linkerlid ' + (r === 'kleiner' ? 'kleiner' : 'groter') + ' is dan ' + x + '.'],
+        [/Geprüft: (\d+) von (\d+) Werten\. /g, (m, a, b) => (a === '1' ? 'Gecontroleerd: 1 van de ' : 'Gecontroleerd: ' + a + ' van de ') + b + ' waarden. '],
     ]
 });
