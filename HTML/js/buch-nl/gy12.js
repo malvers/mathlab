@@ -15,11 +15,21 @@ window.BuchNL && BuchNL.add('gy12', {
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
         // book nl-8 mathegy12-nl:
+        // summen (lb5-2, wb5): Streifen = strook, Untersumme/Obersumme = ondersom/bovensom, Rechteck-/Trapezverfahren = rechthoek-/trapeziummethode
+        'Rechtecke links': 'Rechthoeken links', 'Rechtecke rechts': 'Rechthoeken rechts', 'Rechtecke Mitte': 'Rechthoeken midden', 'Trapeze': 'Trapezia',
+        'Verfahren': 'Methode', 'Anzahl der Streifen $n$': 'Aantal stroken $n$', 'Streifen unter einem Funktionsgraphen': 'Stroken onder een grafiek',
+        'Näherung': 'Benadering', 'Fehler': 'Fout',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
         // book nl-8 mathegy12-nl:
+        // summen
+        ['$ · Unterschied $', '$ · verschil $'], ['Dazwischen liegt immer $', 'Daartussen ligt altijd $'],
+        ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.', '$. Hoe meer stroken, hoe dichter $U_n$ en $O_n$ bij elkaar komen; hun gemeenschappelijke limiet is de integraal.'],
+        [' mit $n = ', ' met $n = '], ['$ · genauer Wert $', '$ · precieze waarde $'], [' (ohne Stammfunktion, nur numerisch)', ' (zonder primitieve, alleen numeriek)'],
+        ['Hier ist das Verfahren schon exakt.', 'Hier is de methode al exact.'], ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'Twee keer zo veel stroken: de fout wordt ongeveer een factor $'],
+        ['$ kleiner.', '$ kleiner.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
