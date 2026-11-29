@@ -38,7 +38,7 @@ window.BUCH = {
           sub: 'Gozinto-grafen, productie in meerdere stappen, kostprijsberekening, input-outputanalyse', when: 'Januari · februari', ustd: 9 },
         { file: 'wp2-3.html', lb: 'Keuzegebied 2', k: 'W2.3', title: 'Populatiemodellen',
           sub: 'Overgangsmatrices, machten van matrices, limietmatrix en evenwichtsvector, cyclische ontwikkeling', when: 'Februari', ustd: 8 },
-        { file: 'lb7-1.html', lb: 'Leergebied 7', k: '7.1', title: 'Vierdegraadsvergelijkingen en families van functies',
+        { file: 'lb7-1.html', lb: 'Leergebied 7', k: '7.1', title: 'Bikwadratische vergelijkingen en families van functies',
           sub: 'Substitutie, families, parameter en aantal oplossingen, toppenkrommen', when: 'Februari · maart', ustd: 8 },
         { file: 'lb7-2.html', lb: 'Leergebied 7', k: '7.2', title: 'Parameters en extreme waarden in ruimte en economie',
           sub: 'Stelsels met een parameter, rotatiematrices, kortste afstanden, kosten, opbrengst en winst', when: 'Maart', ustd: 7 },

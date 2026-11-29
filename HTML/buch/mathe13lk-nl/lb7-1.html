@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 13 LK · Hoofdstuk 7.1 · Vierdegraadsvergelijkingen en families van functies | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Substitutie, families, parameter en aantal oplossingen, toppenkrommen. Hoofdstuk 7.1 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 13 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 7.1 · LEERGEBIED 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 7.1 · LEERGEBIED 7 · FEBRUARI · MAART</p>
+            <h1>Bikwadratische vergelijkingen en families van functies</h1>
+            <p class="b-hero-lead">$x^4 - 5x^2 + 4 = 0$ ziet eruit als een vergelijking van de vierde graad, maar is een vermomde kwadratische vergelijking. Met een truc, de <b>substitutie</b>, los je haar op zonder CAS.
+                Daarna zit er een <b>parameter</b> in de functie: een hele familie van grafieken, waarvan de toppen over een <b>toppenkromme</b> wandelen.
+                En tot slot dé vraag van de Leistungskurs: voor welke waarden van de parameter zijn er geen, één, twee of oneindig veel oplossingen?</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">GEVALSONDERSCHEIDINGEN</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^4-5*x^2+4"]' data-labels='["f"]' data-lat="[2.3]" data-x="-3,3" data-y="-3,6" data-pts="[[-2,0],[-1,0],[1,0],[2,0]]" data-h="240" data-aria="De grafiek van x tot de vierde min 5 x kwadraat plus 4 met vier nulpunten bij min 2, min 1, 1 en 2"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>bikwadratische vergelijkingen</b> oplossen met substitutie en het aantal oplossingen verklaren</li>
+                <li><b>families van functies</b> onderzoeken: gemeenschappelijke punten, extremen en buigpunten afhankelijk van de parameter, <b>toppenkrommen</b></li>
+                <li>vergelijkingen en problemen met parameters oplossen en het <b>aantal oplossingen</b> volledig beschrijven met gevalsonderscheidingen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="4" data-ph="z ="><p class="b-q-text">$z^2 - 5z + 4 = 0$. Hoe groot is de grootste oplossing?</p><div class="b-sol"><p>$(z - 1)(z - 4) = 0$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Hoeveel oplossingen heeft $x^2 = -3$?</p><div class="b-mc"><button>twee</button><button>één</button><button>geen</button></div><div class="b-sol"><p>Kwadraten zijn nooit negatief.</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^2 - 6x + 9 = 0$?</p><div class="b-sol"><p>$(x - 3)^2 = 0$</p></div></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">VERMOMD KWADRATISCH</div>
+            <div class="b-text"><p>In $x^4 - 5x^2 + 4 = 0$ komen alleen $x^4 = (x^2)^2$ en $x^2$ voor.</p>
+                <ul><li>Noem $x^2$ gewoon $z$. Welke vergelijking ontstaat? Los haar op.</li><li>Hoe kom je van de oplossingen voor $z$ terug naar $x$? Hoeveel $x$ zijn er?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">WANDELENDE TOPPEN</div>
+            <div class="b-text"><p>Teken de parabolen $f_a(x) = -x^2 + ax$ voor $a = -2$, 0, 2 en 4 in één assenstelsel.</p>
+                <ul><li>Welk punt hebben ze allemaal gemeen?</li><li>Op welke kromme liggen de toppen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HOEVEEL SNIJPUNTEN?</div>
+            <div class="b-text"><p>De standaardparabool $y = x^2$ en de lijnen $y = 2x + a$.</p>
+                <ul><li>Probeer $a = 3$, $a = 0$, $a = -1$, $a = -2$. Hoeveel snijpunten zijn er telkens?</li><li>Bij welke $a$ verandert het aantal? Wat is er op die plek bijzonder?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 3</span></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Bikwadratische vergelijkingen" data-toc-k="1" data-toc-short="1 Bikwadratisch">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Bikwadratische vergelijkingen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Vul je in $x^4 - 5x^2 + 4 = 0$ voor $x^2$ de nieuwe variabele $z$ in, dan ontstaat $z^2 - 5z + 4 = 0$ met de oplossingen $z = 1$ en $z = 4$.
+                Terug: $x^2 = 1$ geeft $x = \pm 1$, $x^2 = 4$ geeft $x = \pm 2$. Vier oplossingen, zonder formule voor vergelijkingen van de vierde graad.</p></div></div>
+            <div class="b-text"><p>Vergelijkingen van de vorm $ax^4 + bx^2 + c = 0$ heten <b>bikwadratisch</b>. De <b>substitutie</b> $z = x^2$ maakt er een kwadratische vergelijking van.
+                Bij het <b>terugsubstitueren</b> beslist het teken van elke oplossing $z$: een positieve geeft twee oplossingen $x$, nul geeft er één, een negatieve geen.
+                Daarom kan een bikwadratische vergelijking nul tot vier oplossingen hebben. De oplossingen liggen symmetrisch rond 0, want met $x$ is ook $-x$ een oplossing.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · SUBSTITUTIE</div>
+                <div class="b-text">
+                    <p>$ax^4 + bx^2 + c = 0$ &nbsp; met $z = x^2$: &nbsp; los $az^2 + bz + c = 0$ op.</p>
+                    <p><b>Terugsubstitueren:</b> $z &gt; 0 \Rightarrow x = \pm\sqrt z$ · $z = 0 \Rightarrow x = 0$ · $z &lt; 0 \Rightarrow$ geen oplossing.</p>
+                    <p>Hetzelfde idee helpt bij $x^6 + px^3 + q = 0$ met $z = x^3$, en overal waar een uitdrukking en haar kwadraat voorkomen.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Grafiek:</b> $f(x) = ax^4 + bx^2 + c$ is symmetrisch in de $y$-as. De nulpunten komen daarom altijd in paren $\pm x_0$, behalve misschien 0.</p>
+            <p class="b-note"><b>Let op:</b> vergeet niet terug te substitueren. $z = 4$ is geen oplossing van $x^4 - 5x^2 + 4 = 0$.</p>
+        </aside>
+        </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · VAN z NAAR x</div>
+        <p class="b-help" style="margin:0 0 12px">Links de parabool in $z$, rechts de grafiek in $x$. Verschuif $p$ en $q$: elk positief nulpunt links geeft twee nulpunten rechts, een negatief geen. Vind je instellingen met precies één en met precies drie oplossingen?</p>
+        <div data-widget="biquadratisch"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · TWEE OPLOSSINGEN</div>
+            <div class="b-text"><p>Los $x^4 + x^2 - 12 = 0$ op.</p></div>
+            <div class="b-sol"><p>$z^2 + z - 12 = 0$: $z = 3$ of $z = -4$. Alleen $z = 3 &gt; 0$ geeft oplossingen.</p>
+                <p><span class="b-res">$x = \pm\sqrt3 \approx \pm 1{,}73$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · NULPUNTEN EN EXTREMEN</div>
+            <div class="b-text"><p>Bepaal de nulpunten en de extremen van $f(x) = \tfrac14 x^4 - 2x^2 + 3$.</p></div>
+            <div class="b-sol"><p>Maal 4: $x^4 - 8x^2 + 12 = 0$, $z = 2$ of $z = 6$: <span class="b-res">$x = \pm\sqrt2$, $x = \pm\sqrt6$</span>.</p>
+                <p>$f'(x) = x^3 - 4x = x(x^2 - 4)$: maximum $(0, 3)$, minima $(\pm 2, -1)$.</p></div>
+        </div>
+        </div>
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Los op: a) $x^4 - 10x^2 + 9 = 0$ &nbsp; b) $x^4 - 3x^2 - 4 = 0$ &nbsp; c) $x^4 - 4x^2 = 0$</p></div>
+            <div class="b-sol"><p>a) $z = 1$, $z = 9$: $x = \pm 1$, $\pm 3$ &nbsp; b) $z = 4$, $z = -1$: $x = \pm 2$ &nbsp; c) buiten haakjes halen of $z = 0$, $z = 4$: $x = 0$, $\pm 2$, drie oplossingen</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>In welke punten snijden de grafieken van $f(x) = x^4$ en $g(x) = 3x^2 + 4$ elkaar?</p></div>
+            <div class="b-sol"><p>$x^4 - 3x^2 - 4 = 0$: $x = \pm 2$ (uit opgave 1b). Snijpunten $(-2, 16)$ en $(2, 16)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Los $x^6 - 9x^3 + 8 = 0$ op met een geschikte substitutie. Waarom zijn er hier maar twee oplossingen, hoewel beide $z$ positief zijn?</p></div>
+            <div class="b-sol"><p>$z = x^3$: $z^2 - 9z + 8 = 0$, $z = 1$ of $z = 8$. $x^3 = 1$ en $x^3 = 8$ hebben elk precies één reële oplossing: $x = 1$, $x = 2$. De derdemachtswortel is eenduidig, anders dan de vierkantswortel.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de oppervlakte die de grafiek van $f(x) = 4 - \tfrac14 x^4$ met de $x$-as insluit.</p></div>
+            <div class="b-sol"><p>$x^4 = 16$, dus $x = \pm 2$. $A = \int_{-2}^{2} \left(4 - \tfrac14 x^4\right)\mathrm{d}x = \left[4x - \tfrac{1}{20} x^5\right]_{-2}^{2} = 2\,(8 - 1{,}6) = 12{,}8$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Onderzoek hoeveel oplossingen $x^4 - 2ax^2 + a^2 - 1 = 0$ heeft, afhankelijk van $a$. Geef alle gevallen.</p></div>
+            <div class="b-hint"><p>De vergelijking in $z$ kun je ontbinden: $(z - a)^2 = 1$.</p></div>
+            <div class="b-sol"><p>$z = a + 1$ of $z = a - 1$.</p>
+                <p>$a &gt; 1$: beide positief, <b>vier</b> oplossingen $\pm\sqrt{a + 1}$, $\pm\sqrt{a - 1}$ · $a = 1$: $z = 2$, $z = 0$, <b>drie</b> oplossingen · $-1 &lt; a &lt; 1$: alleen $a + 1 &gt; 0$, <b>twee</b> oplossingen · $a = -1$: $z = 0$, <b>één</b> oplossing $x = 0$ · $a &lt; -1$: <b>geen</b> oplossing.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="4" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^4 - 5x^2 + 4 = 0$?</p><div class="b-sol"><p>$\pm 1$, $\pm 2$</p></div></div>
+        <div class="b-q" data-ans="1,732" data-tol="0.002" data-ph="x ="><p class="b-q-text">Grootste oplossing van $x^4 + x^2 - 12 = 0$ in drie decimalen?</p><div class="b-sol"><p>$\sqrt3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^4 - 2ax^2 + a^2 - 1 = 0$ voor $a = 1$?</p><div class="b-sol"><p>$z = 0$ en $z = 2$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Families van functies en toppenkrommen" data-toc-k="2" data-toc-short="2 Families">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Families van functies en toppenkrommen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Voor elke waarde van $a$ is $f_a(x) = -x^2 + ax$ een andere parabool. Ze gaan allemaal door de oorsprong, want $f_a(0) = 0$. Hun toppen liggen in
+                $\left(\tfrac a2, \tfrac{a^2}{4}\right)$. Stel je $x = \tfrac a2$, dus $a = 2x$, dan wordt $y = \tfrac{a^2}{4} = x^2$: alle toppen liggen op de standaardparabool.</p></div></div>
+            <div class="b-text"><p>Zo’n familie heet een <b>familie van functies</b>, $a$ is de <b>parameter</b>. Je onderzoekt haar als één functie, alleen loopt $a$ mee als vast, maar onbekend getal.
+                Vaak heb je gevalsonderscheidingen nodig: voor sommige $a$ zijn er extremen, voor andere niet. De kromme waarop alle extremen (of buigpunten) liggen, heet de <b>toppenkromme</b>.
+                Een CAS met schuifregelaar helpt bij het ontdekken, de verklaring komt uit de berekening.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · FAMILIES VAN FUNCTIES</div>
+                <div class="b-text">
+                    <p><b>Gemeenschappelijke punten:</b> los $f_a(x) = f_b(x)$ op voor $a \neq b$; de oplossingen hangen niet van de parameter af.</p>
+                    <p><b>Bijzondere punten:</b> differentieer naar $x$ en behandel $a$ als een getal; onderscheid gevallen voor $a$.</p>
+                    <p><b>Toppenkromme:</b> punt $\big(x(a), y(a)\big)$; los de vergelijking $x = x(a)$ op naar $a$ en vul in bij $y(a)$.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Schrijfwijze:</b> $f_a$ is een functie van $x$; de index $a$ zegt welk lid van de familie bedoeld is. $f_a'$ is de afgeleide naar $x$.</p>
+            <p class="b-note"><b>Parameter bepalen:</b> schrijf de voorwaarde op (punt, helling, oppervlakte) en los op naar $a$, zoals bij het opstellen van functies in klas 12.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · EEN FAMILIE EN HAAR TOPPENKROMME</div>
+        <p class="b-help" style="margin:0 0 12px">Verschuif de parameter $a$. Grijs de overige leden van de familie, violet de toppenkromme van alle extremen.</p>
+        <div data-widget="schar"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · EEN FAMILIE VAN DERDEGRAADSFUNCTIES</div>
+            <div class="b-text"><p>Onderzoek $f_a(x) = x^3 - 3ax^2$ voor $a > 0$ op extremen en buigpunten. Op welke kromme liggen de buigpunten?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x(x - 2a)$: maximum $(0, 0)$, minimum $(2a, -4a^3)$. $f_a''(x) = 6x - 6a = 0$: buigpunt $(a, -2a^3)$.</p>
+                <p>$x = a$ invullen: <span class="b-res">kromme van de buigpunten $y = -2x^3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · PARAMETER UIT EEN OPPERVLAKTE</div>
+            <div class="b-text"><p>De grafiek van $f_t(x) = tx - x^2$ met $t > 0$ sluit met de $x$-as een gebied in. Voor welke $t$ is de oppervlakte 36?</p></div>
+            <div class="b-sol"><p>Nulpunten 0 en $t$: $\int_0^t (tx - x^2)\,\mathrm{d}x = \tfrac{t^3}{2} - \tfrac{t^3}{3} = \tfrac{t^3}{6}$.</p>
+                <p>$\tfrac{t^3}{6} = 36$: <span class="b-res">$t = 6$</span></p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal de top van $f_a(x) = x^2 - 2ax$ en de toppenkromme van alle toppen.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 2x - 2a = 0$: top $(a, -a^2)$. Toppenkromme $y = -x^2$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Welke punten hebben alle grafieken van $f_a(x) = a\,x\,(x - 2)$ met $a \neq 0$ gemeen?</p></div>
+            <div class="b-sol"><p>$(a - b)\,x\,(x - 2) = 0$: $(0, 0)$ en $(2, 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hoeveel nulpunten heeft $f_a(x) = x^3 - ax$, afhankelijk van $a$? Waar liggen voor $a > 0$ de extremen?</p></div>
+            <div class="b-sol"><p>$x(x^2 - a) = 0$: voor $a > 0$ drie (0, $\pm\sqrt a$), voor $a \le 0$ één. Extremen: $3x^2 = a$, $x = \pm\sqrt{\tfrac a3}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal voor $f_a(x) = \mathrm{e}^x - ax$ met $a > 0$ het minimum en zijn toppenkromme. Voor welke $a$ ligt het minimum op de $x$-as?</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^x = a$: $L(\ln a, a - a\ln a)$. Met $a = \mathrm{e}^x$: toppenkromme $y = \mathrm{e}^x (1 - x)$. Op de as: $a(1 - \ln a) = 0$, <span class="b-res">$a = \mathrm{e}$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Gegeven is $f_a(x) = x^2 - ax$ met $a > 0$. a) Voor welke $a$ ligt het minimum bij $x = 3$? b) Voor welke $a$ sluit de grafiek met de $x$-as de oppervlakte 36 in? Wat valt op?</p></div>
+            <div class="b-sol"><p>a) $2x - a = 0$ bij $x = 3$: $a = 6$. b) Nulpunten 0 en $a$, oppervlakte $\tfrac{a^3}{6} = 36$: $a = 6$. Het is hetzelfde lid van de familie, en het is het spiegelbeeld van $f_6$ uit voorbeeld 4 in de $x$-as.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">Toppenkromme van de toppen van $x^2 - 2ax$: welke $y$-waarde heeft ze bij $x = 2$?</p><div class="b-sol"><p>$y = -x^2$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="t ="><p class="b-q-text">Voor welke $t > 0$ sluit $tx - x^2$ met de as de oppervlakte 36 in?</p><div class="b-sol"><p>$t^3 = 216$</p></div></div>
+        <div class="b-q" data-ans="2,72" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">Voor welke $a$ ligt het minimum van $\mathrm{e}^x - ax$ op de $x$-as?</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Parameter en aantal oplossingen" data-toc-k="3" data-toc-short="3 Aantal oplossingen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Parameter en aantal oplossingen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^2 = 2x + a$ leidt tot $x^2 - 2x - a = 0$ met de discriminant $D = 4 + 4a$. Voor $a &gt; -1$ snijdt de lijn de parabool twee keer, voor $a = -1$ raakt ze haar (raaklijn), voor $a &lt; -1$ helemaal niet.</p></div></div>
+            <div class="b-text"><p>Een probleem met een parameter is pas opgelost als voor <b>elke</b> waarde van de parameter duidelijk is wat er gebeurt. De parameterwaarden waarbij het aantal oplossingen verandert, zijn de <b>kritieke waarden</b>.
+                Ze ontstaan waar iets nul wordt: een discriminant, een hoogste coëfficiënt, een noemer, een helling. Tussen twee kritieke waarden blijft de situatie hetzelfde.
+                Belangrijk is ook of een voorwaarde <b>nodig</b> of <b>voldoende</b> is: $f'(x) = 0$ is nodig voor een extreem, maar niet voldoende.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · GEVALSONDERSCHEIDING</div>
+                <div class="b-text">
+                    <p>1. Stel de vergelijking op en herleid haar zo ver mogelijk algemeen. &nbsp; 2. Zoek <b>kritieke waarden</b>: waar wordt door nul gedeeld, waar wordt een coëfficiënt of de discriminant nul?</p>
+                    <p>3. Onderzoek elke kritieke waarde en elk gebied ertussen <b>apart</b>. &nbsp; 4. Geef het resultaat als volledig overzicht, er mag geen geval ontbreken.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Meest gemaakte fout:</b> delen door een uitdrukking met een parameter, zonder het geval „uitdrukking gelijk aan nul” apart te behandelen.</p>
+            <p class="b-note"><b>Met de CAS:</b> een schuifregelaar voor de parameter laat zien waar er iets verandert. Verklaren moet je het toch met de berekening.</p>
+        </aside>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · HET VERGETEN GEVAL</div>
+            <div class="b-text"><p>Hoeveel oplossingen heeft $ax^2 + 2x + 1 = 0$, afhankelijk van $a$?</p></div>
+            <div class="b-sol"><p>$a = 0$: geen kwadratische vergelijking, maar $2x + 1 = 0$, precies één oplossing $x = -\tfrac12$.</p>
+                <p>$a \neq 0$: discriminant $D = 4 - 4a$. <span class="b-res">$a &lt; 1$, $a \neq 0$: twee · $a = 1$: één ($x = -1$) · $a &gt; 1$: geen</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · LIJN EN e-MACHT</div>
+            <div class="b-text"><p>Hoeveel snijpunten hebben $f(x) = \mathrm{e}^x$ en de lijn door de oorsprong $g_a(x) = ax$?</p></div>
+            <div class="b-sol"><p>Raken: $\mathrm{e}^x = ax$ en $\mathrm{e}^x = a$ tegelijk, dus $x = 1$, $a = \mathrm{e}$. $h(x) = \mathrm{e}^x - ax$ heeft voor $a &gt; 0$ het minimum $a(1 - \ln a)$ bij $x = \ln a$.</p>
+                <p><span class="b-res">$a &lt; 0$: één · $0 \le a &lt; \mathrm{e}$: geen · $a = \mathrm{e}$: één (raaklijn) · $a &gt; \mathrm{e}$: twee</span>.</p></div>
+        </div>
+        </div>
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hoeveel nulpunten heeft $f_a(x) = x^3 - 3x + a$, afhankelijk van $a$?</p></div>
+            <div class="b-hint"><p>De extremen liggen bij $x = -1$ en $x = 1$. Wanneer liggen maximum en minimum aan verschillende kanten van de $x$-as?</p></div>
+            <div class="b-sol"><p>$f_a(-1) = 2 + a$ (maximum), $f_a(1) = a - 2$ (minimum). <span class="b-res">$-2 &lt; a &lt; 2$: drie · $a = \pm 2$: twee (één dubbel) · $|a| &gt; 2$: één</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voor welke $a$ heeft $\dfrac{x + a}{x - 1} = 2$ precies één oplossing? Let op het domein.</p></div>
+            <div class="b-sol"><p>$x + a = 2x - 2$, dus $x = a + 2$. Dat mag alleen als $x \neq 1$, dus $a \neq -1$. <span class="b-res">Precies één oplossing voor $a \neq -1$, geen voor $a = -1$.</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Open opgave:</b> bedenk een vergelijking met een parameter $a$ die voor $a = 1$ precies drie oplossingen heeft, voor $a &gt; 1$ vier en voor $a &lt; 1$ hoogstens twee. Verklaar.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld de vergelijking uit opgave 5: $x^4 - 2ax^2 + a^2 - 1 = 0$. Voor $a = 1$ is $z = 0$ een oplossing (geeft $x = 0$) en $z = 2$ (geeft $\pm\sqrt2$). Andere voorbeelden zijn goed als de gevalsonderscheiding klopt.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">Voor welke $a$ is $y = 2x + a$ een raaklijn aan $y = x^2$?</p><div class="b-sol"><p>Discriminant $D = 4 + 4a = 0$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $ax^2 + 2x + 1 = 0$ voor $a = 0$?</p><div class="b-sol"><p>$2x + 1 = 0$</p></div></div>
+        <div class="b-q" data-ans="2,718" data-tol="0.002" data-ph="a ≈"><p class="b-q-text">Voor welke $a$ raakt $y = ax$ de grafiek van $\mathrm{e}^x$?</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal nulpunten, extremen en buigpunten van $f(x) = x^4 - 2x^2$.</p></div>
+            <div class="b-sol"><p>Nulpunten 0 en $\pm\sqrt2$. $f'(x) = 4x(x^2 - 1)$: maximum $(0, 0)$, minima $(\pm 1, -1)$. $f''(x) = 12x^2 - 4 = 0$: buigpunten bij $x = \pm\tfrac{1}{\sqrt3}$ met $y = -\tfrac59$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 3.3:</b> voor welke $a &gt; 0$ sluit $f_a(x) = x^4 - a^2 x^2$ met de $x$-as tussen de buitenste nulpunten een gebied met oppervlakte $\tfrac{16}{15}$ in?</p></div>
+            <div class="b-sol"><p>Nulpunten 0, $\pm a$, tussen $-a$ en $a$ onder de as. $\int_0^a (a^2x^2 - x^4)\,\mathrm{d}x = \tfrac{a^5}{3} - \tfrac{a^5}{5} = \tfrac{2a^5}{15}$, beide helften: $\tfrac{4a^5}{15} = \tfrac{16}{15}$, dus $a^5 = 4$, <span class="b-res">$a = \sqrt[5]{4} \approx 1{,}32$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 5.2:</b> het kritieke gebied van een toets hangt af van het significantieniveau $\alpha$, zoals een oplossing van de parameter. Leg uit waarom een kleinere $\alpha$ het kritieke gebied nooit groter maakt.</p></div>
+            <div class="b-sol"><p>Bij een rechtszijdige toets is $K = \{k, \ldots, n\}$ met de kleinste $k$ waarvoor $P(X \ge k) \le \alpha$. Wordt $\alpha$ kleiner, dan voldoen minder $k$ aan die voorwaarde, de kleinst mogelijke $k$ wordt groter of blijft gelijk.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Gegeven is de familie $f_a(x) = x^4 - ax^2$ met $a &gt; 0$. Bepaal de minima en hun toppenkromme. Voor welke $a$ liggen de minima op de lijn $y = -4$?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 4x^3 - 2ax = 0$: $x = 0$ of $x = \pm\sqrt{\tfrac a2}$. Minima $\left(\pm\sqrt{\tfrac a2}, -\tfrac{a^2}{4}\right)$. Met $a = 2x^2$: <span class="b-res">toppenkromme $y = -x^4$</span>. $-\tfrac{a^2}{4} = -4$: $a = 4$.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: een parabool uit louter lijnen" data-toc-k="X" data-toc-short="Draadfiguur">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">WISKUNDE OM VAN TE STAAN TE KIJKEN</span></div>
+    <h2>Een parabool uit louter lijnen</h2>
+    <div class="b-row">
+                <div class="b-text">
+            <p>Span je draden tussen de twee benen van een rechte hoek, het eerste punt op het ene been met het laatste op het andere, het tweede met het voorlaatste enzovoort,
+                dan ontstaat er een gebogen kromme, hoewel elke draad recht is. De kromme wordt door de draden alleen geraakt: ze is de <b>omhullende</b> van de familie van lijnen.</p>
+            <p>Voor een eenvoudige familie van lijnen kun je dat narekenen: de lijnen $y = ax - \tfrac{a^2}{4}$ raken allemaal de standaardparabool, elk in een ander punt. Ook de kromme van de draadfiguur
+                is een parabool. Benen op de assen, draden van $(k, 0)$ naar $(0, c - k)$: de omhullende heeft de vergelijking $\sqrt x + \sqrt y = \sqrt c$, en kwadrateer je twee keer,
+                dan ontstaat de vergelijking van een parabool die scheef ten opzichte van de assen ligt.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Om na te rekenen:</b> $\sqrt x + \sqrt y = \sqrt c$ twee keer kwadrateren geeft $(x - y)^2 - 2c(x + y) + c^2 = 0$, een parabool met symmetrieas $y = x$.</p></aside>
+        </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>SUBSTITUTIE</h4><p>$z = x^2$; terug: $z &gt; 0$ twee, $z = 0$ één, $z &lt; 0$ geen oplossing</p></div>
+        <div><p>$x^4 - 5x^2 + 4 = 0$: $\pm 1$, $\pm 2$</p></div></div>
+    <div class="b-rueck"><div><h4>FAMILIE VAN FUNCTIES</h4><p>parameter behandelen als een getal; gemeenschappelijke punten, extremen, gevallen</p></div>
+        <div><p>$x^3 - 3ax^2$: buigpunt $(a, -2a^3)$</p></div></div>
+    <div class="b-rueck"><div><h4>TOPPENKROMME</h4><p>$x(a)$ oplossen naar $a$, invullen bij $y(a)$</p></div>
+        <div><p>$-x^2 + ax$: toppen op $y = x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>AANTAL OPLOSSINGEN</h4><p>kritieke waarden zoeken, elk geval apart, volledig overzicht</p></div>
+        <div><p>$ax^2 + 2x + 1 = 0$: geval $a = 0$ niet vergeten</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Grootste oplossing van $x^4 - 10x^2 + 9 = 0$?</p><div class="b-sol"><p>$z = 9$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^4 - 3x^2 - 4 = 0$?</p><div class="b-sol"><p>$z = 4$ en $z = -1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f_a(x) = x^3 - 3x + a$ heeft precies drie nulpunten voor …</p><div class="b-mc"><button>$a &gt; 2$</button><button>$-2 &lt; a &lt; 2$</button><button>$a = \pm 2$</button></div><div class="b-sol"><p>Maximum en minimum aan verschillende kanten van de as</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="12,8" data-tol="0.01" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte tussen $4 - \tfrac14 x^4$ en de $x$-as?</p><div class="b-sol"><p>$2\,(8 - 1{,}6)$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="a ="><p class="b-q-text">Voor welke $a$ liggen de minima van $x^4 - ax^2$ op $y = -4$?</p><div class="b-sol"><p>$\tfrac{a^2}{4} = 4$</p></div></div>
+            <div class="b-q" data-ans="1,32" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">Voor welke $a &gt; 0$ heeft het gebied van $x^4 - a^2x^2$ de oppervlakte $\tfrac{16}{15}$?</p><div class="b-sol"><p>$a^5 = 4$</p></div></div>
+        </div>
+        </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-scharen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FAMILIES</span><span class="b-lab-what">Families van functies en toppenkrommen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-schar.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ABITUR-TRAINING</span><span class="b-lab-what">Familie van functies (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-analysis-lk.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ABITUR-TRAINING LK</span><span class="b-lab-what">Analyse in de Leistungskurs (in het Duits)</span></span></a>
+        </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 13, Leistungskurs · leergebied 7, volgens het Saksische leerplan wiskunde van het Berufliches Gymnasium (2026).</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-nl/bgy13lk.js"></script>
+</body>
+</html>
