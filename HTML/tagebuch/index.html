@@ -2231,28 +2231,43 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* ---------- Doc's thanks sentences: table grateful, one row per entry (several a day are possible) ---------- */
   const auth = window.svpAuth;
   const entries = {};                      /* day -> [{ id, text }] */
+  const Q_ENTRIES = 'grateful?select=id,day,text&day=gte.' + YEAR + '-01-01&day=lte.' + YEAR + '-12-31&order=day.asc,id.asc';
   async function loadEntries() {
-    const res = await auth.api('grateful?select=id,day,text&day=gte.' + YEAR + '-01-01&day=lte.' + YEAR + '-12-31&order=day.asc,id.asc');
+    const res = await auth.api(Q_ENTRIES);
     if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'Kein Zugriff mit diesem Konto' : 'HTTP ' + res.status);
-    (await res.json()).forEach(r => { (entries[r.day] = entries[r.day] || []).push({ id: r.id, text: r.text }); });
-    Object.keys(entries).forEach(d => { vals['m1@' + d] = entries[d].map(e => e.text).join('\n'); done.add('m1@' + d); });
+    takeEntries(await res.json());
   }
   /* writing the thanks sentence back: a day with no entry gets one, a day with exactly one changes it; a day with several
-     stays read-only in the book (edit those on /grateful/). An emptied field never deletes anything. */
-  const m1T = {};
-  function queueM1(day) { clearTimeout(m1T[day]); m1T[day] = setTimeout(() => storeM1(day), 1200); }
+     stays read-only in the book (edit those on /grateful/). An emptied field never deletes anything.
+     The day's rows are read again right before writing (a tab left open must not add a second row next to one written
+     elsewhere meanwhile, nor overwrite newer text - see "a tab left open stays current"); one save per day at a time. */
+  const m1T = {}, m1Run = {};
+  function queueM1(day) { clearTimeout(m1T[day]); m1T[day] = setTimeout(() => { m1Run[day] = (m1Run[day] || Promise.resolve()).then(() => storeM1(day)); }, 1200); }
   async function storeM1(day) {
-    const text = (vals['m1@' + day] || '').trim(), list = entries[day] || [];
-    if (!text || list.length > 1 || (list.length === 1 && list[0].text === text)) return;
+    const k = 'm1@' + day, mark = touched.get(k);
+    if (!(vals[k] || '').trim()) return;
+    saving++;
     try {
-      const res = list.length === 1
-        ? await auth.api('grateful?id=eq.' + list[0].id, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ text }) })
-        : await auth.api('grateful', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify([{ day, text }]) });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const rows = await res.json();
-      if (rows.length) entries[day] = [{ id: rows[0].id, text: rows[0].text }];
-      markSaved(day);
-    } catch (e) { toast('Nicht gespeichert: ' + e.message); }
+      const r0 = await auth.api('grateful?select=id,day,text&day=eq.' + day + '&order=id.asc');
+      if (!r0.ok) throw new Error('HTTP ' + r0.status);
+      const list = (await r0.json()).map(r => ({ id: r.id, text: r.text }));
+      if (list.length) entries[day] = list; else delete entries[day];
+      markMulti(day);
+      if (list.length > 1) { toast('Nicht gespeichert: an diesem Tag stehen inzwischen mehrere Einträge – die bearbeitest du in Grateful.'); return; }
+      const cloud = list.length ? list[0].text : '', mine = (vals[k] || '').trim(), text = resolve(k, cloud, mine);
+      if (text !== mine) putVal(k, text);   /* changed there and here: both texts, shown at once */
+      if (text !== cloud) {
+        const res = list.length === 1
+          ? await auth.api('grateful?id=eq.' + list[0].id, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ text }) })
+          : await auth.api('grateful', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify([{ day, text }]) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (rows.length) entries[day] = [{ id: rows[0].id, text: rows[0].text }];
+        markSaved(day);
+      }
+      seen[k] = text;
+      if (touched.get(k) === mark) touched.delete(k);
+    } catch (e) { toast('Nicht gespeichert: ' + e.message); } finally { saving--; saveNo++; }
   }
   function markSaved(day) {
     $$('.p-morgen[data-day="' + day + '"] .ft span:last-child').forEach(s => { s.textContent = 'Morgen · gespeichert ✎'; });
@@ -2260,7 +2275,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
   function afterChange(k) {
     const at = k.indexOf('@');
-    if (k.startsWith('m1@')) queueM1(k.slice(at + 1)); else { saveLocal(); markDirty(k); }
+    if (k.startsWith('m1@')) { touch(k); queueM1(k.slice(at + 1)); } else { saveLocal(); markDirty(k); }
     if (/^[me][123]@/.test(k)) renderRegSoon();
     if (/^n[12]@/.test(k)) $$('.quill[data-note="' + k + '"]').forEach(b => b.classList.toggle('has', !!String(vals[k] || '').trim()));
   }
@@ -2422,49 +2437,185 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     return null;
   }
   const refOf = key => { const [kind, r] = key.split(':'); return kind === 'woche' ? 'W' + r : r; };
-  function rowData(key) {
-    const kind = key.split(':')[0], ref = refOf(key), data = {};
-    SLOTS[kind].forEach(s => { if (vals[s + '@' + ref]) data[s] = vals[s + '@' + ref]; });
-    const dn = SLOTS[kind].filter(s => done.has(s + '@' + ref));
-    if (dn.length) data.done = dn;
-    if (kind === 'tag' && local.habits[ref]) data.habits = HABITS.map((_, n) => !!local.habits[ref][n]);
-    if (kind === 'monat' && local.months[ref]) data.werte = local.months[ref].map(v => v || 0);
-    return data;
+  /* one page row from the server, merged into this tab: its texts, clock ticks, habits and month values.
+     save false (reading again): a touched field stays as it is here, every other field that is not focused takes the
+     server's value. save true (right before writing): touched fields are merged with the server's (resolve), and the row to
+     store comes back - the server's row (keys the page does not know stay) with this tab's fields on top. */
+  function takeRow(key, cloud, save) {
+    const kind = key.split(':')[0], ref = refOf(key), out = Object.assign({}, cloud);
+    if (!SLOTS[kind]) return out;
+    const dn = Array.isArray(cloud.done) ? cloud.done : [], keep = [];
+    SLOTS[kind].forEach(s => {
+      const k = s + '@' + ref, c = typeof cloud[s] === 'string' ? cloud[s] : '', mine = touched.has(k);
+      let v = c, d = dn.includes(s);
+      if (mine) { if (!save) return; v = resolve(k, c, vals[k] || ''); d = done.has(k); }
+      if (mine || !busyKey(k)) { putVal(k, v); putDone(k, d); if (!mine) seen[k] = c; }
+      if (v) out[s] = v; else delete out[s];
+      if (d) keep.push(s);
+    });
+    if (keep.length) out.done = keep; else delete out.done;
+    /* the habits of a day, the month's values: item by item, what this tab changed since it read the server wins */
+    const arr = kind === 'tag' ? 'habits' : kind === 'monat' ? 'werte' : '', xk = 'x@' + ref;
+    if (!arr) return out;
+    const store = kind === 'tag' ? local.habits : local.months, c = Array.isArray(cloud[arr]) ? cloud[arr] : null;
+    let v = c;
+    if (touched.has(xk)) {
+      if (!save) return out;
+      const was = seen[xk] || [], mine = store[ref] || [], len = kind === 'tag' ? HABITS.length : Math.max(mine.length, c ? c.length : 0);
+      if (store[ref]) v = Array.from({ length: len }, (_, i) => (mine[i] || 0) !== (was[i] || 0) ? mine[i] : (c || [])[i]);
+    } else seen[xk] = c ? c.slice() : [];
+    if (JSON.stringify(store[ref] || null) !== JSON.stringify(v)) {
+      if (v) store[ref] = v.slice(); else delete store[ref];
+      changes++;
+      if (kind === 'tag') $$('.hb[data-h$="@' + ref + '"]').forEach(b => b.classList.toggle('on', !!(store[ref] || [])[+b.dataset.h.split('@')[0]]));
+      else { $$('.scale[data-m="' + ref + '"]').forEach(markScale); repaintMonths(); }
+    }
+    if (v) out[arr] = kind === 'tag' ? HABITS.map((_, n) => !!v[n]) : v.map(x => x || 0); else delete out[arr];
+    return out;
   }
-  function applyRow(key, data) {
-    const kind = key.split(':')[0], ref = refOf(key);
-    if (!SLOTS[kind] || !data) return;
-    SLOTS[kind].forEach(s => { if (typeof data[s] === 'string') vals[s + '@' + ref] = data[s]; });
-    (data.done || []).forEach(s => done.add(s + '@' + ref));
-    if (kind === 'tag' && Array.isArray(data.habits)) local.habits[ref] = data.habits.slice();
-    if (kind === 'monat' && Array.isArray(data.werte)) local.months[ref] = data.werte.slice();
-  }
+  const Q_BOOK = 'grateful_buch?select=key,data&key=like.*' + YEAR + '-*';
   async function loadBook() {
     try {
-      const res = await auth.api('grateful_buch?select=key,data&key=like.*' + YEAR + '-*');
+      const res = await auth.api(Q_BOOK);
       if (!res.ok) return;                                       /* no table yet: this browser only */
       const rows = await res.json();
       remote = true;
       const there = new Set(rows.map(r => r.key));
-      rows.forEach(r => applyRow(r.key, r.data));
-      /* first contact: what only this browser knew goes up once */
-      Object.keys(local.vals || {}).concat(Object.keys(local.habits || {}).map(d => 'x@' + d), Object.keys(local.months || {}).map(m => 'x@' + m))
-        .map(pageKeyOf).filter(k => k && !there.has(k)).forEach(k => dirty.add(k));
+      rows.forEach(r => takeRow(r.key, r.data || {}, false));
+      /* first contact: what only this browser knew goes up once (as changed here, so that the save keeps it) */
+      const up = new Set(Object.keys(local.vals || {}).concat(Object.keys(local.habits || {}).map(d => 'x@' + d), Object.keys(local.months || {}).map(m => 'x@' + m))
+        .map(pageKeyOf).filter(k => k && !there.has(k)));
+      Object.keys(local.vals || {}).forEach(k => { if (up.has(pageKeyOf(k))) touch(k); });
+      up.forEach(k => { const r = refOf(k); if (local.habits[r] || local.months[r]) touch('x@' + r); dirty.add(k); });
       if (dirty.size) pushSoon();
     } catch (e) { }
   }
-  function markDirty(k) { if (!remote) return; const key = pageKeyOf(k); if (key) { dirty.add(key); pushSoon(); } }
+  function markDirty(k) { touch(k); if (!remote) return; const key = pageKeyOf(k); if (key) { dirty.add(key); pushSoon(); } }
   function pushSoon() { clearTimeout(pushT); pushT = setTimeout(pushDirty, 1500); }
+  let pushing = false;
   async function pushDirty() {
     if (!remote || !dirty.size) return;
+    if (pushing) { pushSoon(); return; }                         /* one save at a time */
     const keys = [...dirty]; dirty.clear();
+    pushing = true; saving++;
     try {
+      /* the rows as the server has them now: the upsert is built on them, never on what this tab read earlier */
+      const r0 = await auth.api('grateful_buch?select=key,data&key=in.(' + encodeURIComponent(keys.map(k => '"' + k + '"').join(',')) + ')');
+      if (!r0.ok) throw new Error('HTTP ' + r0.status);
+      const cloud = {};
+      (await r0.json()).forEach(r => { cloud[r.key] = r.data || {}; });
+      const marks = new Map(touched), rows = keys.map(key => ({ key, data: takeRow(key, cloud[key] || {}, true) }));
+      saveLocal(); renderRegSoon();
       const res = await auth.api('grateful_buch?on_conflict=user_id,key', {
         method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify(keys.map(key => ({ key, data: rowData(key) })))
+        body: JSON.stringify(rows)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      /* stored: that is the server's value now; the mark goes where nothing was typed since */
+      rows.forEach(({ key, data }) => {
+        const ref = refOf(key);
+        SLOTS[key.split(':')[0]].map(s => [s + '@' + ref, data[s] || '']).concat([['x@' + ref, (data.habits || data.werte || []).slice()]]).forEach(([k, v]) => {
+          if (!marks.has(k)) return;
+          seen[k] = v;
+          if (touched.get(k) === marks.get(k)) touched.delete(k);
+        });
+      });
     } catch (e) { keys.forEach(k => dirty.add(k)); toast('Nicht gespeichert, ich versuche es gleich noch einmal (' + e.message + ').'); setTimeout(pushSoon, 8000); }
+    finally { pushing = false; saving--; saveNo++; }
+  }
+
+  /* ---------- a tab left open stays current (Doc, 29.11.2026: "ja") ----------
+     The book read Doc's rows once, when it opened: a tab left open overnight (or from before the 05:00 briefing wrote the
+     day's suggestions) knew nothing newer, and typing there wrote its old state back over the new one. Now:
+     1. seen[k] is the server's value of field k as this tab last read or wrote it; touched marks a field changed here since
+        its last save (with a running number, so that an edit made while a save is on its way keeps its mark).
+     2. Coming back to the tab (visible, focus), every few minutes while it is visible and on a new day the book reads its
+        rows again: every field that is neither touched nor focused takes the server's value.
+     3. Every save reads its rows again first and merges field by field: a touched field keeps this tab's text - unless the
+        server's text changed meanwhile as well, then both texts are kept; every other field keeps the server's value.
+     So a stale tab never writes over newer text, and a day never gets a second thanks row. */
+  const seen = {}, touched = new Map(), READ_EVERY = 3 * 60e3;
+  let touchNo = 0, changes = 0, saving = 0, saveNo = 0, reading = false, readAt = 0, readT = 0, dataDay = '';
+  function touch(k) { touched.set(k, ++touchNo); }
+  /* the field being typed in (or dictated into) right now */
+  const busyKey = k => { const a = document.activeElement; return !!(a && a.dataset && a.dataset.k === k) || !!(ear && ear.active && earKey === k); };
+  /* changed here and on the server: keep both texts (what this tab added goes after the server's text) */
+  function bothTexts(cloud, mine, was) {
+    if (!cloud || mine.includes(cloud)) return mine;
+    if (!mine || cloud.includes(mine)) return cloud;
+    if (was && mine.startsWith(was)) return cloud + mine.slice(was.length);
+    return cloud + '\n' + mine;
+  }
+  /* the value of field k against the server's c: untouched - the server's; touched - this tab's (mine), or both texts
+     when the server's changed as well since this tab read it */
+  function resolve(k, c, mine) {
+    if (!touched.has(k)) return c;
+    return c === mine || c === (seen[k] || '') ? mine : bothTexts(c, mine, seen[k] || '');
+  }
+  /* a value from the server (or a merge) into every copy of its field; a focused field keeps its caret, counted from the end */
+  function putVal(k, v) {
+    if ((vals[k] || '') === v) return;
+    vals[k] = v; changes++;
+    const a = document.activeElement, f = a && a.dataset && a.dataset.k === k ? a : null, tail = f ? f.value.length - f.selectionEnd : 0;
+    syncField(k, null);
+    if (f) { const p = Math.max(0, f.value.length - tail); f.setSelectionRange(p, p); }
+    if (/^n[12]@/.test(k)) $$('.quill[data-note="' + k + '"]').forEach(b => b.classList.toggle('has', !!v.trim()));
+  }
+  function putDone(k, on) {
+    if (done.has(k) === on) return;
+    if (on) done.add(k); else done.delete(k);
+    changes++;
+    paintRing(k, on ? 1 : 0, on ? 0 : 30);
+  }
+  /* a day with several thanks rows is read-only in the book (as when its page is made, see personalise) */
+  function markMulti(d) {
+    const multi = !!(entries[d] && entries[d].length > 1);
+    $$('textarea[data-k="m1@' + d + '"]').forEach(t => {
+      if (t.readOnly === multi) return;
+      t.readOnly = multi; t.classList.toggle('multi', multi);
+      if (multi) t.title = 'Mehrere Einträge an diesem Tag – bearbeiten in Grateful'; else t.removeAttribute('title');
+    });
+  }
+  /* the year's thanks rows from the server: the entries of every day, and m1 where it is neither touched nor focused */
+  function takeEntries(rows) {
+    const by = {};
+    rows.forEach(r => { (by[r.day] = by[r.day] || []).push({ id: r.id, text: r.text }); });
+    new Set(Object.keys(entries).concat(Object.keys(by))).forEach(d => {
+      const list = by[d] || [], k = 'm1@' + d, c = list.map(e => e.text).join('\n'), multi = !!(entries[d] && entries[d].length > 1);
+      if (list.length) entries[d] = list; else delete entries[d];
+      if (multi !== list.length > 1) markMulti(d);
+      if (touched.has(k) || busyKey(k)) return;
+      seen[k] = c;
+      putVal(k, c); putDone(k, !!list.length);
+    });
+  }
+  /* read the year again; when a save went out meanwhile, what was read may be older - then once more a moment later */
+  async function readAgain() {
+    if (reading || !auth.hasSession()) return;
+    if (saving) { readSoon(3000); return; }
+    reading = true; readAt = Date.now(); dataDay = iso(new Date());
+    const no = saveNo, before = changes;
+    try {
+      const [rg, rb] = await Promise.all([auth.api(Q_ENTRIES), remote ? auth.api(Q_BOOK) : null]);
+      if (!rg.ok || (rb && !rb.ok)) return;
+      const g = await rg.json(), b = rb ? await rb.json() : [];
+      if (no !== saveNo || saving) { readSoon(3000); return; }
+      takeEntries(g);
+      b.forEach(r => takeRow(r.key, r.data || {}, false));
+      if (changes !== before) { saveLocal(); renderRegSoon(); }
+    } catch (e) { } finally { reading = false; }   /* offline: the book goes on with what it has */
+  }
+  function readSoon(ms) { clearTimeout(readT); readT = setTimeout(readAgain, ms); }
+  /* from start, once the rows are read: back at the tab (visible or focus, at most every 15 s), every 3 minutes while it
+     is visible, and at once on a new calendar day */
+  function watchServer() {
+    if (readAt) return;
+    readAt = Date.now(); dataDay = iso(new Date());
+    const newDay = () => iso(new Date()) !== dataDay;
+    const back = () => { if (!document.hidden && (newDay() || Date.now() - readAt > 15e3)) readSoon(60); };
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('focus', back);
+    setInterval(() => { if (!document.hidden && (newDay() || Date.now() - readAt > READ_EVERY)) readAgain(); }, 30e3);
   }
 
   /* ---------- words for the painted clouds, from the real entries ---------- */
@@ -5777,6 +5928,7 @@ ${edge}
     $('#gate').hidden = true;
     try { await loadEntries(); } catch (e) { toast('Einträge nicht geladen: ' + e.message); }
     await loadBook();
+    watchServer();   /* from now on newer rows come in (back at the tab, every few minutes, a new day) */
     await loadSayings();
     await Promise.race([fontsReady, new Promise(res => setTimeout(res, 2500))]);
     paintAll();
