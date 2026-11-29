@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde FOS 12 · Hoofdstuk 2.2 · De afgeleide | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Differentiaalquotiënt, differentieerregels, kettingregel, raaklijn en normaal. Hoofdstuk 2.2 van het interactieve leerboek Wiskunde · Fachoberschule 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 2.2 · LEERGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 2.2 · LEERGEBIED 2 · NOVEMBER · DECEMBER</p>
+            <h1>De afgeleide</h1>
+            <p class="b-hero-lead">Hoe steil is een kromme op precies één plek? De <b>afgeleide</b> beantwoordt dat voor elke plek tegelijk. Je leert haar te begrijpen als limiet,
+                met een paar <b>regels</b> snel uit te rekenen en daarmee <b>raaklijnen</b> en <b>normalen</b> op te stellen. Aan het eind kun je elke veeltermfunctie differentiëren,
+                machten met negatieve en gebroken exponenten ook, en samengestelde functies zoals $(2x + 1)^3$.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">TRAINER</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+2*x+1","x+1.5","-x+3.5"]' data-labels='["f","raaklijn","normaal"]' data-lat="[3.7,3.3,-0.6]" data-x="-1,5" data-y="-1,4.6" data-pts="[[1,2.5]]" data-equal data-h="240" data-aria="Parabool met raaklijn en normaal in het punt (1; 2,5)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>het <b>differentiaalquotiënt</b> als limiet berekenen en de <b>afgeleide functie</b> uitleggen</li>
+                <li>differentiëren met de <b>machtsregel, de regel van de constante factor en de somregel</b>, ook hogere afgeleiden</li>
+                <li>samengestelde functies $(ax + b)^n$ differentiëren met de <b>kettingregel</b></li>
+                <li><b>raaklijn</b> en <b>normaal</b> opstellen, de hoek met de $x$-as berekenen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="2" data-ph="getal"><p class="b-q-text">Welk getal staat voor $xh$ als je bij $(x + h)^2$ de haakjes wegwerkt?</p><div class="b-sol"><p>$x^2 + 2xh + h^2$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="exponent"><p class="b-q-text">$x^5 \cdot x^2 = x^{?}$</p><div class="b-sol"><p>Exponenten optellen: 7</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="graden"><p class="b-q-text">Een lijn heeft richtingscoëfficiënt 1. Hoe groot is haar hellingshoek?</p><div class="b-sol"><p>$\tan \alpha = 1$: $45^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="exponent"><p class="b-q-text">$\sqrt{x} = x^{?}$</p><div class="b-sol"><p>$x^{1/2}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HELLING PUNT VOOR PUNT</div>
+            <div class="b-text"><p>Teken de standaardparabool $y = x^2$ groot op ruitjespapier.</p>
+                <ul><li>Leg bij $x = -2, -1, 0, 1, 2$ een liniaal als raaklijn aan en lees de helling af.</li><li>Zet de hellingen in een tabel. Welke formule zit erachter?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EEN PATROON IN DE MACHTEN</div>
+            <div class="b-text"><p>Reken met de h-methode uit hoofdstuk 2.1 de helling van $x^2$, $x^3$ en $x^4$ uit op een willekeurige plek $x$.</p>
+                <ul><li>Tip: $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$.</li><li>Stel een vermoeden op voor $x^n$.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE SKISCHANS</div>
+            <div class="b-text"><p>De schanstafel moet zo gebouwd zijn dat de springers precies in de richting van de kromme afspringen.</p>
+                <ul><li>Wat betekent „in de richting van de kromme” wiskundig?</li><li>Welke lijn staat in het afsprongpunt loodrecht op de kromme?</li></ul></div>
+            <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DIFFERENTIAAL-LAB</span><span class="b-lab-what">Afgeleiden zien en voelen (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Differentiaalquotiënt en afgeleide functie" data-toc-k="1" data-toc-short="1 Afgeleide">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Differentiaalquotiënt en afgeleide functie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Voor $f(x) = x^2$ is het differentiequotiënt op een willekeurige plek $x_0$: $\dfrac{(x_0 + h)^2 - x_0^2}{h} = \dfrac{2x_0 h + h^2}{h} = 2x_0 + h$.
+                Voor $h \to 0$ blijft $2x_0$ over. In 1 is de helling dus 2, in $-2$ is ze $-4$. De helling op elke plek levert een nieuwe functie: $f'(x) = 2x$.</p></div></div>
+            <div class="b-text"><p>De limiet van het differentiequotiënt heet het <b>differentiaalquotiënt</b> of de <b>afgeleide</b> in $x_0$. Bestaat die, dan heet $f$ daar <b>differentieerbaar</b>.
+                Ken je aan elke plek haar afgeleide toe, dan krijg je de <b>afgeleide functie</b> $f'$. Haar grafiek laat zien waar $f$ stijgt ($f' > 0$), daalt ($f' < 0$) en horizontaal loopt ($f' = 0$).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DE AFGELEIDE</div>
+                <div class="b-text">
+                    <p>$$f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p><b>Meetkundig:</b> de helling van de raaklijn aan de grafiek in het punt $P(x_0, f(x_0))$ · <b>als verandering:</b> de momentane verandering</p>
+                    <p><b>Afgeleide functie</b> $f'\colon x \mapsto f'(x)$. Notaties: $f'(x)$, $y'$, $\tfrac{\mathrm{d}y}{\mathrm{d}x}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Niet overal differentieerbaar:</b> $f(x) = |x|$ heeft in 0 een knik. Van links is de helling $-1$, van rechts $+1$, een limiet is er niet.</p>
+            <p class="b-note"><b>Met GeoGebra:</b> punt op de grafiek, raaklijn, helling als punt $(x, m)$ met spoor. Zo ontstaat de grafiek van $f'$ punt voor punt, zoals in het interactieve onderdeel.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE GRAFIEK VAN DE AFGELEIDE ONTSTAAT</div>
+        <p class="b-help" style="margin:0 0 12px">Sleep het punt $P$ langzaam over de bovenste grafiek. Elke helling van de raaklijn wordt onderaan een punt. Welke functie teken je?</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · H-METHODE BIJ X³</div>
+            <div class="b-text"><p>Bereken $f'(1)$ voor $f(x) = x^3$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^3 - 1}{h} = \dfrac{3h + 3h^2 + h^3}{h} = 3 + 3h + h^2$</p>
+                <p>Voor $h \to 0$: <span class="b-res">$f'(1) = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · H-METHODE BIJ 1/X</div>
+            <div class="b-text"><p>Bereken $f'(2)$ voor $f(x) = \tfrac1x$.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)\,h} = \dfrac{-1}{2(2 + h)}$</p>
+                <p>Voor $h \to 0$: <span class="b-res">$f'(2) = -\tfrac14$</span>. De hyperbool daalt daar.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken met de h-methode de afgeleide van $f(x) = 3x^2$ in $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$\dfrac{3(1 + h)^2 - 3}{h} = 6 + 3h \to 6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Laat zien: voor $f(x) = 4x + 1$ is het differentiequotiënt altijd 4. Wat betekent dat?</p></div>
+            <div class="b-sol"><p>$\tfrac{4(x_0 + h) + 1 - 4x_0 - 1}{h} = 4$. Een lijn heeft overal dezelfde helling, $f'(x) = 4$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal voor $f(x) = x^2 - 4x$ de afgeleide in een willekeurige $x_0$. Waar heeft de grafiek een horizontale raaklijn?</p></div>
+            <div class="b-sol"><p>$\dfrac{(x_0 + h)^2 - 4(x_0 + h) - x_0^2 + 4x_0}{h} = 2x_0 + h - 4 \to 2x_0 - 4$. Horizontaal bij $x_0 = 2$, de top.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een derdegraadsfunctie met positieve kopcoëfficiënt heeft een maximum bij $x = -1$ en een minimum bij $x = 3$. Schets de grafiek van $f'$.</p></div>
+            <div class="b-sol"><p>$f'$ is een dalparabool met nulpunten $-1$ en $3$: positief links van $-1$, negatief ertussen, positief rechts van $3$, top bij $x = 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bereken $f'(4)$ voor $f(x) = \sqrt{x}$ met de h-methode.</p></div>
+            <div class="b-hint"><p>Vermenigvuldig teller en noemer van $\dfrac{\sqrt{4 + h} - 2}{h}$ met $\sqrt{4 + h} + 2$ (bijzonder product $(a - b)(a + b) = a^2 - b^2$).</p></div>
+            <div class="b-sol"><p>$\dfrac{(4 + h) - 4}{h\left(\sqrt{4 + h} + 2\right)} = \dfrac{1}{\sqrt{4 + h} + 2} \to$ <span class="b-res">$\tfrac14$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="10" data-ph="f′(5) ="><p class="b-q-text">$f(x) = x^2$: hoe groot is $f'(5)$?</p><div class="b-sol"><p>$2 \cdot 5$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="f′(1) ="><p class="b-q-text">$f(x) = 3x^2$: hoe groot is $f'(1)$?</p><div class="b-sol"><p>$6 + 3h \to 6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x_0)$ is meetkundig …</p><div class="b-mc"><button>de helling van een koorde.</button><button>de helling van de raaklijn in $P$.</button><button>de functiewaarde in $x_0$.</button></div><div class="b-sol"><p>Limiet van de hellingen van de koorden.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Differentieerregels" data-toc-k="2" data-toc-short="2 Regels">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Differentieerregels en hogere afgeleiden</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Met de h-methode: $(x^2)' = 2x$, $(x^3)' = 3x^2$, want $\dfrac{(x + h)^3 - x^3}{h} = 3x^2 + 3xh + h^2 \to 3x^2$, en net zo $(x^4)' = 4x^3$.
+                De exponent gaat als factor naar voren en wordt 1 kleiner. Dat is de <b>machtsregel</b>, en daarmee heb je de h-methode niet meer nodig.</p></div></div>
+            <div class="b-text"><p>Samen met drie eenvoudige regels kun je nu elke veeltermfunctie term voor term differentiëren. Differentieer je de afgeleide nog een keer,
+                dan krijg je de <b>tweede afgeleide</b> $f''$. Die beschrijft hoe de helling verandert, en wordt in hoofdstuk 2.3 belangrijk voor de kromming en voor buigpunten.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DIFFERENTIEERREGELS</div>
+                <div class="b-text">
+                    <p><b>Constante:</b> $(c)' = 0$ · <b>machtsregel:</b> $(x^n)' = n \cdot x^{n - 1}$, ook voor negatieve en gebroken $n$</p>
+                    <p><b>Constante factor:</b> $(c \cdot f)' = c \cdot f'$ · <b>somregel:</b> $(f + g)' = f' + g'$</p>
+                    <p><b>Hogere afgeleiden:</b> $f'' = (f')'$, $f''' = (f'')'$ enzovoort</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Herschrijven:</b> $\tfrac{1}{x^2} = x^{-2}$, $\sqrt{x} = x^{1/2}$. Dan geldt $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$ en $(\sqrt{x})' = \tfrac{1}{2\sqrt{x}}$.</p>
+            <p class="b-note"><b>In de natuurkunde:</b> afstand $s(t)$, snelheid $v(t) = s'(t)$, versnelling $a(t) = s''(t)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DIFFERENTIEERTRAINER</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een soort opgave en typ de afgeleide in, bijvoorbeeld <code>3x^2-4</code> of <code>-2/x^3</code>. De trainer controleert op veel plekken of je formule klopt.</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · DRIE KEER DIFFERENTIËREN</div>
+            <div class="b-text"><p>Bepaal $f'$, $f''$ en $f'''$ voor $f(x) = 2x^4 - 3x^2 + 5x - 7$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$, &nbsp; $f''(x) = 24x^2 - 6$, &nbsp; $f'''(x) = 48x$</p>
+                <p>De constante $-7$ verdwijnt bij de eerste keer differentiëren, de term $5x$ bij de tweede.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · EERST HERSCHRIJVEN</div>
+            <div class="b-text"><p>Differentieer $f(x) = \dfrac{4}{x^2} + 3\sqrt{x}$.</p></div>
+            <div class="b-sol"><p>$f(x) = 4x^{-2} + 3x^{1/2}$, dus $f'(x) = -8x^{-3} + \tfrac32 x^{-1/2}$.</p>
+                <p><span class="b-res">$f'(x) = -\dfrac{8}{x^3} + \dfrac{3}{2\sqrt{x}}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Differentieer: a) $x^7$ &nbsp; b) $5x^3$ &nbsp; c) $-x^4 + 2x$ &nbsp; d) $12$</p></div>
+            <div class="b-sol"><p>a) $7x^6$ &nbsp; b) $15x^2$ &nbsp; c) $-4x^3 + 2$ &nbsp; d) $0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal $f'$ en $f''$ voor $f(x) = x^3 - 6x^2 + 9x$. Bereken $f'(1)$ en $f'(3)$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x + 9$, $f''(x) = 6x - 12$, $f'(1) = f'(3) = 0$: twee horizontale raaklijnen.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Differentieer: a) $\dfrac{1}{x^3}$ &nbsp; b) $6\sqrt{x}$ &nbsp; c) $\dfrac{x^2 + 1}{x}$</p></div>
+            <div class="b-hint"><p>Bij c) eerst door $x$ delen: $x + \tfrac1x$.</p></div>
+            <div class="b-sol"><p>a) $-\dfrac{3}{x^4}$ &nbsp; b) $\dfrac{3}{\sqrt{x}}$ &nbsp; c) $1 - \dfrac{1}{x^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een voorwerp beweegt volgens $s(t) = 2t^3 - 3t^2$ (in m, $t$ in s). Bepaal de snelheid en de versnelling na 2 seconden.</p></div>
+            <div class="b-sol"><p>$v(t) = 6t^2 - 6t$, $v(2) = 12$ m/s · $a(t) = 12t - 6$, $a(2) = 18$ m/s²</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>In welke punten heeft de grafiek van $f(x) = x^3 - 3x$ helling 9?</p></div>
+            <div class="b-sol"><p>$3x^2 - 3 = 9$, dus $x^2 = 4$: <span class="b-res">$(2, 2)$ en $(-2, -2)$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="5" data-ph="getal"><p class="b-q-text">$f(x) = x^5$: hoe groot is $f'(1)$?</p><div class="b-sol"><p>$5x^4$ in 1</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="f′(0) ="><p class="b-q-text">$f(x) = 2x^4 - 3x^2 + 5x - 7$: hoe groot is $f'(0)$?</p><div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$</p></div></div>
+        <div class="b-q" data-ans="18" data-ph="f″(1) ="><p class="b-q-text">Voor dezelfde functie: hoe groot is $f''(1)$?</p><div class="b-sol"><p>$24 - 6$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Kettingregel, raaklijn, normaal" data-toc-k="3" data-toc-short="3 Raaklijn">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Kettingregel, raaklijn en normaal</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij $f(x) = (2x + 1)^3$ zou je de haakjes kunnen wegwerken: $8x^3 + 12x^2 + 6x + 1$, gedifferentieerd $24x^2 + 24x + 6 = 6(2x + 1)^2$.
+                Sneller: differentieer de haakjes alsof ze één variabele zijn, $3(2x + 1)^2$, en vermenigvuldig met de afgeleide van wat tussen de haakjes staat, 2. Dat is de <b>kettingregel</b>.</p></div></div>
+            <div class="b-text"><p>Ken je de helling, dan kun je de <b>raaklijn</b> in een punt opstellen: de lijn door $P$ met helling $f'(x_0)$.
+                De <b>normaal</b> gaat ook door $P$ en staat loodrecht op de raaklijn. Uit klas 11 weet je: loodrechte lijnen hebben hellingen met $m_1 \cdot m_2 = -1$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · KETTINGREGEL, RAAKLIJN, NORMAAL</div>
+                <div class="b-text">
+                    <p><b>Kettingregel:</b> $\left[(ax + b)^n\right]' = n \cdot (ax + b)^{n - 1} \cdot a$, algemeen „afgeleide van de buitenste functie keer afgeleide van de binnenste functie”</p>
+                    <p><b>Raaklijn</b> in $P(x_0, f(x_0))$: $t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$</p>
+                    <p><b>Normaal:</b> $n(x) = -\dfrac{1}{f'(x_0)} \cdot (x - x_0) + f(x_0)$ voor $f'(x_0) \neq 0$</p>
+                    <p><b>Hoek met de $x$-as</b> in een nulpunt $x_0$: $\tan \alpha = |f'(x_0)|$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Grafiek van f en f′:</b> $f$ stijgt waar $f' > 0$. Horizontale raaklijnen van $f$ zijn nulpunten van $f'$. De steilste plek van $f$ is een top van $f'$.</p>
+            <p class="b-note"><b>Is $f'(x_0) = 0$,</b> dan is de raaklijn horizontaal en de normaal de verticale lijn $x = x_0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · RAAKLIJN EN NORMAAL</div>
+        <p class="b-help" style="margin:0 0 12px">Sleep het punt over de grafiek. Eronder staan de vergelijkingen van de raaklijn en de normaal. Wanneer wordt de normaal verticaal?</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · KETTINGREGEL</div>
+            <div class="b-text"><p>Differentieer $f(x) = (3x - 2)^4$ en bereken $f'(1)$.</p></div>
+            <div class="b-sol"><p>Buiten $4(\ldots)^3$, binnen 3: <span class="b-res">$f'(x) = 12(3x - 2)^3$</span>.</p>
+                <p>$f'(1) = 12 \cdot 1^3 = 12$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · RAAKLIJN, NORMAAL, HOEK</div>
+            <div class="b-text"><p>$f(x) = 0{,}5x^2 - x$ heeft bij $x_0 = 2$ een nulpunt. Stel de raaklijn en de normaal op en bereken de hoek met de $x$-as.</p></div>
+            <div class="b-sol"><p>$f'(x) = x - 1$, $f'(2) = 1$: raaklijn $y = x - 2$, normaal $y = -x + 2$.</p>
+                <p>$\tan \alpha = 1$: <span class="b-res">$\alpha = 45^\circ$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Differentieer: a) $(2x + 5)^3$ &nbsp; b) $(1 - x)^4$ &nbsp; c) $\sqrt{4x + 1}$</p></div>
+            <div class="b-sol"><p>a) $6(2x + 5)^2$ &nbsp; b) $-4(1 - x)^3$ &nbsp; c) $\tfrac12 (4x + 1)^{-1/2} \cdot 4 = \dfrac{2}{\sqrt{4x + 1}}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Stel de raaklijn aan $f(x) = x^3$ op in het punt met $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f(1) = 1$, $f'(1) = 3$: $t(x) = 3(x - 1) + 1 = 3x - 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Stel de normaal aan $f(x) = x^2$ bij $x_0 = 1$ op. Waar snijdt ze de parabool een tweede keer?</p></div>
+            <div class="b-sol"><p>Helling $-\tfrac12$: $n(x) = -0{,}5x + 1{,}5$. $x^2 = -0{,}5x + 1{,}5$ geeft $2x^2 + x - 3 = 0$: $x = 1$ of $x = -1{,}5$, dus $(-1{,}5; 2{,}25)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Onder welke hoek snijdt de grafiek van $f(x) = x^2 - 4$ de $x$-as?</p></div>
+            <div class="b-sol"><p>Nulpunten $\pm 2$, $|f'(\pm 2)| = 4$: $\alpha = \tan^{-1} 4 \approx 76{,}0^\circ$, in beide punten.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Vanuit het punt $Q(0, -4)$ worden raaklijnen aan de standaardparabool getekend. In welke punten raken ze, en wat zijn hun vergelijkingen?</p></div>
+            <div class="b-hint"><p>Stel de raaklijn op in het onbekende punt $(a, a^2)$ en vul $Q$ in.</p></div>
+            <div class="b-sol"><p>$t(x) = 2a(x - a) + a^2 = 2ax - a^2$. Door $Q$: $-a^2 = -4$, $a = \pm 2$.
+                <span class="b-res">Raakpunten $(2, 4)$ en $(-2, 4)$</span>, raaklijnen $y = 4x - 4$ en $y = -4x - 4$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="6" data-ph="f′(0) ="><p class="b-q-text">$f(x) = (2x + 1)^3$: hoe groot is $f'(0)$?</p><div class="b-sol"><p>$6(2x + 1)^2$ in 0</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="m ="><p class="b-q-text">Welke helling heeft de normaal aan $f(x) = x^2$ bij $x_0 = 1$?</p><div class="b-sol"><p>$-\tfrac{1}{2}$</p></div></div>
+        <div class="b-q" data-ans="45" data-tol="0.5" data-ph="graden"><p class="b-q-text">Onder welke hoek snijdt $f(x) = 0{,}5x^2 - x$ de $x$-as bij $x = 2$?</p><div class="b-sol"><p>$\tan \alpha = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal $f'$ en $f''$ voor $f(x) = x^5 - 2x^3 + x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 5x^4 - 6x^2 + 1$, $f''(x) = 20x^3 - 12x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 2.1:</b> een auto remt volgens $s(t) = 20t - 2t^2$ (in m, $t$ in s). Hoe snel reed hij aan het begin? Wanneer staat hij stil, en hoe lang is de remweg?</p></div>
+            <div class="b-sol"><p>$v(t) = 20 - 4t$: aan het begin 20 m/s = 72 km/h. $v(t) = 0$ bij $t = 5$ s, remweg $s(5) = 50$ m.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>De grafiek van $f'$ is een dalparabool met nulpunten $-1$ en $2$. Waar heeft $f$ een maximum, waar een minimum?</p></div>
+            <div class="b-sol"><p>Bij $-1$ wisselt $f'$ van $+$ naar $-$: maximum. Bij $2$ van $-$ naar $+$: minimum.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor welke $a$ raakt de lijn $y = 2x - 1$ de grafiek van $f(x) = ax^2$? Geef het raakpunt.</p></div>
+            <div class="b-hint"><p>Raken betekent: dezelfde functiewaarde <b>en</b> dezelfde helling in hetzelfde punt.</p></div>
+            <div class="b-sol"><p>$2ax_0 = 2$ en $ax_0^2 = 2x_0 - 1$. Uit de eerste $ax_0 = 1$, ingevuld $x_0 = 2x_0 - 1$, dus $x_0 = 1$ en <span class="b-res">$a = 1$</span>, raakpunt $(1, 1)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Newton tegen Leibniz" data-toc-k="X" data-toc-short="Newton–Leibniz">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Newton tegen Leibniz</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton ontwikkelde zijn „fluxierekening” al in 1665 en 1666, maar publiceerde die lange tijd niet. Gottfried Wilhelm Leibniz kwam onafhankelijk op dezelfde ideeën
+                en drukte ze als eerste: in oktober 1684 in het Leipziger tijdschrift „Acta Eruditorum”, onder de titel „Nova methodus pro maximis et minimis”, een nieuwe methode voor maxima en minima.</p>
+            <p>Daaruit ontstond een van de bitterste ruzies uit de geschiedenis van de wetenschap. In 1712 riep een rapport van de Royal Society Newton uit tot uitvinder, en Newton had zelf aan dat rapport meegeschreven.
+                Tegenwoordig geldt: beiden hebben de differentiaalrekening onafhankelijk van elkaar uitgevonden. De notatie waarmee wij rekenen, $\tfrac{\mathrm{d}y}{\mathrm{d}x}$ en $\int$, komt van Leibniz.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> G. W. Leibniz, „Nova methodus pro maximis et minimis”, Acta Eruditorum, oktober 1684, p. 467–473; Royal Society, „Commercium epistolicum”, Londen 1712.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>DIFFERENTIAALQUOTIËNT</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$, helling van de raaklijn</p></div>
+        <div><p>$x^2$: $2x_0 + h \to 2x_0$</p></div></div>
+    <div class="b-rueck"><div><h4>MACHTSREGEL</h4><p>$(x^n)' = n\,x^{n-1}$, ook voor $x^{-2}$ en $x^{1/2}$</p></div>
+        <div><p>$\left(\tfrac{4}{x^2}\right)' = -\tfrac{8}{x^3}$</p></div></div>
+    <div class="b-rueck"><div><h4>FACTOR EN SOM</h4><p>Term voor term differentiëren, factoren blijven staan.</p></div>
+        <div><p>$(2x^4 - 3x^2)' = 8x^3 - 6x$</p></div></div>
+    <div class="b-rueck"><div><h4>KETTINGREGEL</h4><p>Afgeleide van de buitenste keer afgeleide van de binnenste functie</p></div>
+        <div><p>$\left[(3x - 2)^4\right]' = 12(3x - 2)^3$</p></div></div>
+    <div class="b-rueck"><div><h4>RAAKLIJN EN NORMAAL</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$, normaal met $-\tfrac{1}{f'(x_0)}$</p></div>
+        <div><p>$0{,}5x^2 - x$ bij 2: $y = x - 2$, $y = -x + 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="32" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^4$: hoe groot is $f'(2)$?</p><div class="b-sol"><p>$4 \cdot 2^3 = 32$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="m ="><p class="b-q-text">Welke helling heeft de raaklijn aan $f(x) = x^2 + 3x$ bij $x_0 = 1$?</p><div class="b-sol"><p>$f'(x) = 2x + 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\left[(2x + 1)^3\right]' = \ldots$</p><div class="b-mc"><button>$3(2x + 1)^2$</button><button>$6(2x + 1)^2$</button><button>$6x + 3$</button></div><div class="b-sol"><p>Vergeet de afgeleide 2 van de binnenste functie niet.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="76" data-tol="0.1" data-ph="graden"><p class="b-q-text">Hoek van $f(x) = x^2 - 4$ met de $x$-as, op hele graden?</p><div class="b-sol"><p>$\tan^{-1} 4 \approx 75{,}96^\circ$</p></div></div>
+            <div class="b-q" data-ans="50" data-ph="m"><p class="b-q-text">$s(t) = 20t - 2t^2$: hoe lang is de remweg?</p><div class="b-sol"><p>Stilstand bij $t = 5$, $s(5) = 50$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">Raaklijnen vanuit $Q(0, -4)$ aan $y = x^2$: wat is de positieve $x$-coördinaat van een raakpunt?</p><div class="b-sol"><p>$a^2 = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-differenzialquotient.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DIFFERENTIAALQUOTIËNT</span><span class="b-lab-what">Koorde, raaklijn, afgeleide functie (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DIFFERENTIEERREGELS</span><span class="b-lab-what">Machtsregel, constante factor, somregel (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-kettenregel-tangente.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KETTINGREGEL EN RAAKLIJN</span><span class="b-lab-what">Raaklijn, normaal, hoek (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Fachoberschule klas 12 · leergebied 2, volgens het leerplan wiskunde van de Fachoberschule in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+</body>
+</html>

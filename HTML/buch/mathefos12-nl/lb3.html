@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde FOS 12 · Hoofdstuk 3 · Integraalrekening | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Primitieven, bepaalde integraal, hoofdstelling, oppervlakte tussen grafieken. Hoofdstuk 3 van het interactieve leerboek Wiskunde · Fachoberschule 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 3 · LEERGEBIED 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 3 · LEERGEBIED 3 · FEBRUARI · MAART</p>
+            <h1>Integraalrekening</h1>
+            <p class="b-hero-lead">Uit de snelheid de afstand, uit de toevoersnelheid de hoeveelheid water, uit een kromme de oppervlakte eronder: de <b>integraalrekening</b> loopt de weg van de afgeleide terug.
+                Je leert <b>primitieven</b> te bepalen, oppervlakten te benaderen met rechthoeken en ze met de <b>hoofdstelling</b> exact te berekenen, ook tussen twee grafieken.</p>
+            <div class="b-chips"><span class="b-chip">10 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">4 INTERACTIEVE ONDERDELEN</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["4-x^2"]' data-labels='["f"]' data-lat="[1.4]" data-x="-3,3" data-y="-1,4.8" data-pts="[[-2,0],[2,0],[0,4]]" data-h="240" data-aria="Parabolische boog boven de x-as met zijn nulpunten en de top"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>primitieven</b> bepalen en de onbepaalde integraal berekenen met de integratieregels</li>
+                <li>oppervlakten benaderen met <b>sommen van rechthoeken</b> en de <b>bepaalde integraal</b> uitleggen</li>
+                <li>de <b>hoofdstelling van de integraalrekening</b> toepassen</li>
+                <li><b>oppervlakten</b> tussen grafiek en $x$-as en tussen twee grafieken berekenen, ook met een onbekende grens</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^3$: hoe groot is $f'(2)$?</p><div class="b-sol"><p>$3 \cdot 2^2 = 12$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="oppervlakte"><p class="b-q-text">Een driehoek heeft basis 4 en hoogte 3. Hoe groot is zijn oppervlakte?</p><div class="b-sol"><p>$\tfrac12 \cdot 4 \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Wat is het positieve nulpunt van $x^2 - 4$?</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Welke functie heeft de afgeleide $2x$?</p><div class="b-mc"><button>$x^2$</button><button>$x^2 + 5$</button><button>allebei</button></div><div class="b-sol"><p>De constante verdwijnt bij het differentiëren.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ACHTERUIT DIFFERENTIËREN</div>
+            <div class="b-text"><p>Zoek functies waarvan de afgeleide $3x^2$, $2x$, $5$ en $x$ is.</p>
+                <ul><li>Vinden jullie er telkens meer dan één? Hoe verschillen ze?</li><li>Welke regel voor $x^n$ zit erachter?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">WATER IN DE TANK</div>
+            <div class="b-text"><p>In een tank stroomt tien minuten lang 2 liter per minuut. Dan wordt er omgebouwd: de toevoer begint bij 0 en stijgt gelijkmatig tot 5 liter per minuut na tien minuten.</p>
+                <ul><li>Teken beide toevoersnelheden tegen de tijd. Hoeveel water stroomt er telkens bij?</li><li>Welke oppervlakte in het diagram hoort bij de hoeveelheid water?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HOKJES TELLEN</div>
+            <div class="b-text"><p>Teken de boog hierboven, $f(x) = 4 - x^2$, op ruitjespapier met 1 cm per eenheid.</p>
+                <ul><li>Schat de oppervlakte tussen boog en $x$-as door hokjes te tellen.</li><li>Vergelijk met de driehoek door de drie gemarkeerde punten. Welke factor vind je?</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INTEGRALEN</span><span class="b-lab-what">Oppervlakten onder krommen (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Primitieven" data-toc-k="1" data-toc-short="1 Primitieve">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Primitieve en onbepaalde integraal</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Welke functie heeft de afgeleide $2x$? $F(x) = x^2$, maar ook $x^2 + 1$ en $x^2 - 7$. Bij het differentiëren verdwijnt elke constante, bij het terugrekenen ken je haar niet.
+                Alle oplossingen hebben de vorm $x^2 + C$, hun grafieken zijn ten opzichte van elkaar omhoog en omlaag verschoven.</p></div></div>
+            <div class="b-text"><p>Een functie $F$ met $F' = f$ heet een <b>primitieve</b> van $f$. Je vindt haar door de differentieerregels achteruit toe te passen: exponent 1 hoger maken, delen door de nieuwe exponent.
+                De verzameling van alle primitieven schrijf je als <b>onbepaalde integraal</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · PRIMITIEVEN</div>
+                <div class="b-text">
+                    <p>$F$ is een primitieve van $f$ als $F'(x) = f(x)$. Alle primitieven: $F(x) + C$ met de <b>integratieconstante</b> $C$.</p>
+                    <p><b>Onbepaalde integraal:</b> $\displaystyle\int f(x)\,\mathrm{d}x = F(x) + C$</p>
+                    <p><b>Basisintegraal:</b> $\displaystyle\int x^n\,\mathrm{d}x = \frac{x^{n+1}}{n+1} + C$ voor $n \neq -1$ · <b>constante factor en somregel</b> zoals bij het differentiëren</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Controle:</b> differentieer de primitieve, dan moet $f$ eruit komen. Dat gaat altijd snel.</p>
+            <p class="b-note"><b>Ook negatieve exponenten:</b> $\int \tfrac{1}{x^2}\,\mathrm{d}x = \int x^{-2}\,\mathrm{d}x = \tfrac{x^{-1}}{-1} + C = -\tfrac1x + C$. Alleen bij $\tfrac1x$ zelf werkt dit niet.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · F EN ZIJN PRIMITIEVEN</div>
+        <p class="b-help" style="margin:0 0 12px">Boven een primitieve $F$ met verschuifbare constante $C$ en haar raaklijn, onder $f$. De helling van $F$ op elke plek is daar de waarde van $f$, hoe groot $C$ ook is.</p>
+        <div data-widget="stammfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · TERM VOOR TERM</div>
+            <div class="b-text"><p>Bereken $\displaystyle\int \left(6x^2 - 4x + 3\right)\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$6 \cdot \tfrac{x^3}{3} - 4 \cdot \tfrac{x^2}{2} + 3x + C$</p>
+                <p><span class="b-res">$2x^3 - 2x^2 + 3x + C$</span>. Controle: $(2x^3 - 2x^2 + 3x)' = 6x^2 - 4x + 3$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · DOOR EEN PUNT</div>
+            <div class="b-text"><p>Bepaal de primitieve van $f(x) = x^2 - 1$ waarvan de grafiek door $P(3, 5)$ gaat.</p></div>
+            <div class="b-sol"><p>$F(x) = \tfrac13 x^3 - x + C$, $F(3) = 9 - 3 + C = 5$, dus $C = -1$.</p>
+                <p><span class="b-res">$F(x) = \tfrac13 x^3 - x - 1$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int x^4\,\mathrm{d}x$ &nbsp; b) $\int 3\,\mathrm{d}x$ &nbsp; c) $\int (2x + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac15 x^5 + C$ &nbsp; b) $3x + C$ &nbsp; c) $x^2 + x + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int (x^3 - 6x)\,\mathrm{d}x$ &nbsp; b) $\int \tfrac{1}{x^2}\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac14 x^4 - 3x^2 + C$ &nbsp; b) $-\tfrac1x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Controleer door te differentiëren: is $F(x) = \tfrac13 (x - 1)^3$ een primitieve van $f(x) = x^2 - 2x + 1$?</p></div>
+            <div class="b-sol"><p>Kettingregel: $F'(x) = (x - 1)^2 = x^2 - 2x + 1$ ✔, ja.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de primitieve van $f(x) = 2x - 4$ waarvan de grafiek door $(1, 0)$ gaat.</p></div>
+            <div class="b-sol"><p>$F(x) = x^2 - 4x + C$, $F(1) = -3 + C = 0$: $F(x) = x^2 - 4x + 3$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een voorwerp start op plaats 0 en heeft de snelheid $v(t) = 2t + 1$ (in m/s). Bepaal zijn plaats $s(t)$. Hoe ver komt het in 5 seconden?</p></div>
+            <div class="b-hint"><p>De plaats is een primitieve van de snelheid, want $s'(t) = v(t)$.</p></div>
+            <div class="b-sol"><p>$s(t) = t^2 + t + C$ met $s(0) = 0$: $s(t) = t^2 + t$. Na 5 s: <span class="b-res">30 m</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3" data-ph="F(1) ="><p class="b-q-text">De primitieve $F$ van $3x^2$ gaat door $(0, 2)$. Hoe groot is $F(1)$?</p><div class="b-sol"><p>$F(x) = x^3 + 2$</p></div></div>
+        <div class="b-q" data-ans="0,2" data-ph="factor"><p class="b-q-text">$\int x^4\,\mathrm{d}x = k \cdot x^5 + C$. Hoe groot is $k$?</p><div class="b-sol"><p>$\tfrac15$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Geldt $F'(x) = f(x)$, dan is $F$ …</p><div class="b-mc"><button>de afgeleide van $f$.</button><button>een primitieve van $f$.</button><button>de integratieconstante.</button></div><div class="b-sol"><p>Definitie van de primitieve</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Bepaalde integraal en hoofdstelling" data-toc-k="2" data-toc-short="2 Hoofdstelling">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De bepaalde integraal en de hoofdstelling</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Stijgt de toevoer gelijkmatig volgens $r(t) = 0{,}5t$ (in l/min), dan stromen er in tien minuten zoveel liter bij als de driehoek onder de grafiek groot is: $\tfrac12 \cdot 10 \cdot 5 = 25$.
+                Opvallend: $R(t) = 0{,}25t^2$ is een primitieve van $r$, en $R(10) - R(0) = 25$. De oppervlakte volgt uit de primitieve.</p></div></div>
+            <div class="b-text"><p>Bij kromme grafieken benader je de oppervlakte met smalle rechthoeken: de <b>ondersom</b> ligt eronder, de <b>bovensom</b> erboven. Hoe smaller de stroken,
+                hoe dichter beide bij dezelfde limiet komen, de <b>bepaalde integraal</b>. De <b>hoofdstelling</b> zegt hoe je die zonder stroken berekent.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · HOOFDSTELLING VAN DE INTEGRAALREKENING</div>
+                <div class="b-text">
+                    <p>$$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$ voor elke primitieve $F$ van een continue functie $f$</p>
+                    <p>De integraal is een <b>georiënteerde oppervlakte</b>: oppervlakten boven de $x$-as tellen positief, eronder negatief.</p>
+                    <p>$\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b + \int_b^c = \int_a^c$ · $\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Het teken:</b> Leibniz schreef $\int$ als uitgerekte S van „summa”, som. $\mathrm{d}x$ herinnert aan de breedte van de oneindig smalle stroken.</p>
+            <p class="b-note"><b>Op de GR:</b> laat de integraal uitrekenen met de integraalopdracht (fnInt). De constante $C$ valt bij $F(b) - F(a)$ altijd weg.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · STROKEN ONDER DE KROMME</div>
+        <p class="b-help" style="margin:0 0 12px">Verhoog het aantal stroken en wissel tussen rechthoeken links, in het midden en trapezia. Hoe snel nadert de som de exacte waarde?</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · ONDERSOM, BOVENSOM, HOOFDSTELLING</div>
+            <div class="b-text"><p>Benader $\int_0^2 x^2\,\mathrm{d}x$ met vier stroken van breedte 0,5 en bereken de exacte waarde.</p></div>
+            <div class="b-sol"><p>Ondersom $0{,}5(0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$, bovensom $0{,}5(0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$.</p>
+                <p>Exact: $\left[\tfrac13 x^3\right]_0^2 = \tfrac83$, <span class="b-res">ongeveer 2,67</span>, ertussen.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · ALS OPPERVLAKTEN ELKAAR OPHEFFEN</div>
+            <div class="b-text"><p>Bereken $\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$ en leg de uitkomst uit.</p></div>
+            <div class="b-sol"><p>$\left[\tfrac13 x^3 - x\right]_{-1}^{2} = \tfrac23 - \tfrac23 = 0$</p>
+                <p>Onder de as ligt op $[-1, 1]$ een stuk van grootte $\tfrac43$, erboven op $[1, 2]$ ook $\tfrac43$. <span class="b-res">Ze heffen elkaar op.</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int_1^3 2x\,\mathrm{d}x$ &nbsp; b) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $9 - 1 = 8$ &nbsp; b) $\left[x^3 + x\right]_0^1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $\int_0^4 (4 - x)\,\mathrm{d}x$ en controleer met de oppervlakte van een driehoek.</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 8$, driehoek $\tfrac12 \cdot 4 \cdot 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de ondersom en de bovensom van $f(x) = x$ op $[0, 1]$ met vier stroken en vergelijk met de integraal.</p></div>
+            <div class="b-sol"><p>Ondersom 0,375, bovensom 0,625, integraal $\tfrac12$ precies in het midden.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Leg zonder te rekenen uit dat $\int_{-2}^{2} x^3\,\mathrm{d}x = 0$.</p></div>
+            <div class="b-sol"><p>De grafiek is puntsymmetrisch in de oorsprong: het stuk onder de as links is even groot als het stuk erboven rechts.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>In een tank stroomt water met de snelheid $r(t) = -0{,}5t^2 + 3t$ (in l/min). Hoeveel stroomt er in de eerste 6 minuten bij? Wat gebeurt er daarna tot $t = 8$?</p></div>
+            <div class="b-sol"><p>$\int_0^6 r(t)\,\mathrm{d}t = \left[-\tfrac16 t^3 + 1{,}5t^2\right]_0^6 = 18$ l. Vanaf $t = 6$ is $r < 0$: er stroomt water weg, tot $t = 8$ ongeveer 7,3 l.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^2 x^2\,\mathrm{d}x$.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="waarde"><p class="b-q-text">Bereken $\int_1^3 2x\,\mathrm{d}x$.</p><div class="b-sol"><p>$9 - 1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$\int_{-1}^{2}(x^2 - 1)\,\mathrm{d}x = 0$ betekent …</p><div class="b-mc"><button>Er is geen oppervlakte.</button><button>De oppervlakten boven en onder de as zijn even groot.</button><button>De berekening is fout.</button></div><div class="b-sol"><p>Georiënteerde oppervlakte</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Oppervlakten berekenen" data-toc-k="3" data-toc-short="3 Oppervlakten">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Oppervlakten tussen grafiek en as en tussen twee grafieken</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De integraal van $x^2 - 1$ over $[-1, 2]$ is 0, de oppervlakte tussen grafiek en as is echter $\tfrac43 + \tfrac43 = \tfrac83$.
+                Wie oppervlakten wil berekenen, moet bij de <b>nulpunten</b> splitsen en de delen met hun absolute waarde optellen.</p></div></div>
+            <div class="b-text"><p>Tussen twee grafieken reken je met de verschilfunctie $f - g$. Haar nulpunten zijn de snijpunten van de grafieken, die vormen de grenzen.
+                Is een oppervlakte gegeven en een grens gezocht, dan wordt de hoofdstelling een vergelijking voor de grens.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · OPPERVLAKTE BEREKENEN</div>
+                <div class="b-text">
+                    <p><b>Grafiek en $x$-as:</b> bepaal de nulpunten in het interval, integreer over elk deelstuk apart, tel de <b>absolute waarden</b> op.</p>
+                    <p><b>Tussen twee grafieken:</b> snijpunten $x_1 < x_2$ uit $f(x) = g(x)$, dan $A = \left|\displaystyle\int_{x_1}^{x_2} \big(f(x) - g(x)\big)\,\mathrm{d}x\right|$. Bij meer snijpunten per stuk.</p>
+                    <p><b>Grens gezocht:</b> los $F(b) - F(a) = A$ op naar $b$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Eerst een schets:</b> een ruwe grafiek laat zien welke delen boven en welke onder de as liggen en welke grafiek bovenaan ligt.</p>
+            <p class="b-note"><b>Op de GR:</b> integreer de absolute waarde meteen mee, $\int |f(x) - g(x)|\,\mathrm{d}x$, dan hoef je niet te splitsen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GEORIËNTEERDE OPPERVLAKTE</div>
+        <p class="b-help" style="margin:0 0 12px">Sleep de grenzen $a$ en $b$. Gele stukken liggen boven de as en tellen positief, rode eronder en tellen negatief. Vergelijk integraal en oppervlakte.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · OPPERVLAKTE TUSSEN TWEE GRAFIEKEN</div>
+        <p class="b-help" style="margin:0 0 12px">Het interactieve onderdeel bepaalt de snijpunten en integreert de verschilfunctie van snijpunt tot snijpunt.</p>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · ONDER DE AS</div>
+            <div class="b-text"><p>Bereken de oppervlakte tussen de grafiek van $f(x) = x^2 - 4$ en de $x$-as.</p></div>
+            <div class="b-sol"><p>Nulpunten $\pm 2$: $\left[\tfrac13 x^3 - 4x\right]_{-2}^{2} = -\tfrac{32}{3}$, de oppervlakte ligt helemaal onder de as.</p>
+                <p><span class="b-res">$A = \tfrac{32}{3} \approx 10{,}67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · PARABOOL EN LIJN</div>
+            <div class="b-text"><p>Bereken de oppervlakte tussen $f(x) = -x^2 + 4$ en $g(x) = x + 2$.</p></div>
+            <div class="b-sol"><p>$-x^2 + 4 = x + 2$: $x^2 + x - 2 = 0$, dus $x_1 = -2$, $x_2 = 1$.</p>
+                <p>$\int_{-2}^{1} \left(-x^2 - x + 2\right)\mathrm{d}x = \left[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\right]_{-2}^{1} = \tfrac76 + \tfrac{10}{3}$: <span class="b-res">$A = 4{,}5$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken de oppervlakte onder $f(x) = x^2 + 1$ boven $[0, 3]$.</p></div>
+            <div class="b-sol"><p>$\left[\tfrac13 x^3 + x\right]_0^3 = 9 + 3 = 12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken de oppervlakte tussen $f(x) = 3x - x^2$ en de $x$-as.</p></div>
+            <div class="b-sol"><p>Nulpunten 0 en 3: $\left[1{,}5x^2 - \tfrac13 x^3\right]_0^3 = 13{,}5 - 9 = 4{,}5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de oppervlakte tussen $f(x) = x^3 - x$ en de $x$-as op $[-1, 1]$. Waarom is de integraal over $[-1, 1]$ nul?</p></div>
+            <div class="b-sol"><p>Splitsen bij 0: $\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$, links ook $\tfrac14$ boven de as. Oppervlakte $\tfrac12$, integraal 0 door de puntsymmetrie.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de oppervlakte tussen $f(x) = x^2$ en $g(x) = 2x$.</p></div>
+            <div class="b-sol"><p>Snijpunten 0 en 2: $\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>a) Voor welke $b > 0$ is $\int_0^b x^2\,\mathrm{d}x = 9$? &nbsp; b) De verticale lijn $x = k$ moet de oppervlakte onder $f(x) = x^2$ boven $[0, 3]$ halveren. Bepaal $k$.</p></div>
+            <div class="b-sol"><p>a) $\tfrac{b^3}{3} = 9$: $b = 3$. &nbsp; b) Totale oppervlakte 9, dus $\tfrac{k^3}{3} = 4{,}5$: <span class="b-res">$k = \sqrt[3]{13{,}5} \approx 2{,}38$</span>. Niet 1,5, omdat de kromme rechts hoger ligt.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="10,67" data-tol="0.01" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte tussen $x^2 - 4$ en de $x$-as, in twee decimalen?</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte tussen $3x - x^2$ en de $x$-as?</p><div class="b-sol"><p>$13{,}5 - 9$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">Voor welke $b > 0$ geldt $\int_0^b x^2\,\mathrm{d}x = 9$?</p><div class="b-sol"><p>$b^3 = 27$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $\int_1^2 \left(4x^3 - 2x\right)\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\left[x^4 - x^2\right]_1^2 = 12 - 0 = 12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 2.2:</b> de auto remt met $v(t) = 20 - 4t$ (in m/s) tot stilstand. Bereken de remweg als integraal en vergelijk met de uitkomst uit hoofdstuk 2.2.</p></div>
+            <div class="b-sol"><p>Stilstand bij $t = 5$: $\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ m, hetzelfde als daar.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Leg uit: voor een stijgende functie is de som met linker rechthoeken altijd te klein. Wat geldt voor een dalende?</p></div>
+            <div class="b-sol"><p>Stijgend: de linkerrand van elke strook is de kleinste waarde erin, de rechthoek blijft onder de grafiek. Dalend: omgekeerd, de linker rechthoeken zijn te groot.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De raaklijn aan $f(x) = -x^2 + 4$ in het punt $(1, 3)$, de grafiek van $f$ en de $y$-as sluiten een vlakdeel in. Bereken de oppervlakte.</p></div>
+            <div class="b-sol"><p>Raaklijn $y = -2x + 5$. Ze ligt boven de parabool: $\int_0^1 \left(-2x + 5 + x^2 - 4\right)\mathrm{d}x = \int_0^1 (x - 1)^2\,\mathrm{d}x = \tfrac13$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Archimedes" data-toc-k="X" data-toc-short="Archimedes">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Archimedes en de parabolische boog</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Al in de 3e eeuw v.Chr. berekende Archimedes de oppervlakte onder een parabolische boog, helemaal zonder integraal. Hij legde er een driehoek in, dan in de twee open stukken twee kleinere driehoeken
+                die samen maar een kwart zo groot zijn, dan vier nog kleinere, enzovoort. De som $1 + \tfrac14 + \tfrac{1}{16} + \ldots$ is $\tfrac43$.</p>
+            <p>Zijn uitkomst: een parabolisch segment is $\tfrac43$ keer zo groot als de driehoek met dezelfde basis en hoogte. Voor de boog $4 - x^2$ hierboven: driehoek $\tfrac12 \cdot 4 \cdot 4 = 8$,
+                segment $\tfrac43 \cdot 8 = \tfrac{32}{3}$. Met de hoofdstelling: $\int_{-2}^{2}(4 - x^2)\,\mathrm{d}x = \tfrac{32}{3}$. Tweeduizend jaar liggen tussen de twee berekeningen.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Archimedes, „De kwadratuur van de parabool”, stelling 24. Toelichting: MacTutor History of Mathematics, „Archimedes: Quadrature of the parabola”, University of St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>PRIMITIEVE</h4><p>$F' = f$, alle primitieven $F + C$</p></div>
+        <div><p>$\int (6x^2 - 4x + 3)\,\mathrm{d}x = 2x^3 - 2x^2 + 3x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>BASISINTEGRAAL</h4><p>$\int x^n\,\mathrm{d}x = \tfrac{x^{n+1}}{n+1} + C$, $n \neq -1$</p></div>
+        <div><p>$\int x^{-2}\,\mathrm{d}x = -\tfrac1x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>HOOFDSTELLING</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$, georiënteerd</p></div>
+        <div><p>$\int_0^2 x^2\,\mathrm{d}x = \tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>OPPERVLAKTE MET DE AS</h4><p>Splitsen bij de nulpunten, absolute waarden optellen.</p></div>
+        <div><p>$x^2 - 1$ op $[-1, 2]$: integraal 0, oppervlakte $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>TUSSEN TWEE GRAFIEKEN</h4><p>$\left|\int_{x_1}^{x_2} (f - g)\,\mathrm{d}x\right|$ tussen de snijpunten</p></div>
+        <div><p>$-x^2 + 4$ en $x + 2$: $A = 4{,}5$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="9" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^3 2x\,\mathrm{d}x$.</p><div class="b-sol"><p>$\left[x^2\right]_0^3 = 9$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="F(0) ="><p class="b-q-text">$F$ is de primitieve van $2x - 4$ door $(1, 0)$. Hoe groot is $F(0)$?</p><div class="b-sol"><p>$F(x) = x^2 - 4x + 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$\int_{-2}^{2} x^3\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$0$</button><button>$8$</button><button>$4$</button></div><div class="b-sol"><p>Puntsymmetrie</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="4,5" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte tussen $-x^2 + 4$ en $x + 2$?</p><div class="b-sol"><p>Grenzen $-2$ en $1$</p></div></div>
+            <div class="b-q" data-ans="2,38" data-tol="0.01" data-ph="k ="><p class="b-q-text">Bij welke $k$ halveert $x = k$ de oppervlakte onder $x^2$ boven $[0, 3]$, in twee decimalen?</p><div class="b-sol"><p>$k^3 = 13{,}5$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="liter"><p class="b-q-text">Toevoersnelheid $-0{,}5t^2 + 3t$: hoeveel liter stroomt er in de eerste 6 minuten bij?</p><div class="b-sol"><p>$-36 + 54$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-stammfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PRIMITIEVE</span><span class="b-lab-what">Onbepaalde integraal, integratieregels (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HOOFDSTELLING</span><span class="b-lab-what">Boven- en ondersom, bepaalde integraal (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-flaechen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OPPERVLAKTEN</span><span class="b-lab-what">Grafiek en as, twee grafieken, grenzen (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Fachoberschule klas 12 · leergebied 3, volgens het leerplan wiskunde van de Fachoberschule in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-nl/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-nl/numerik.js"></script>
+</body>
+</html>

@@ -58,6 +58,28 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
+        // titelbildfos12 (start page)
+        'Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt': 'Omslag: exponentiële kromme met maximum, buigraaklijn en rechthoeken eronder, een hyperbool met asymptoten en een parallellogram in de ruimte met zijn uitproduct',
+        // efunktion (lb2-1, lb4-2): the three views, the slider of the interest (also the word in the sentence below it, by a rule)
+        'Welche Basis?': 'Welk grondtal?', 'Zinseszins': 'Samengestelde interest', 'Was wird gezeigt?': 'Wat wordt er getoond?', 'a = e setzen': 'a = e kiezen',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'Exponentiële functies en het getal e van Euler',
+        'im Exponenten $b$': 'In de exponent $b$', 'Verschiebung $c$': 'Verschuiving $c$', 'Verzinsung': 'Rente bijschrijven',
+        'jährlich': 'jaarlijks', 'halbjährlich': 'halfjaarlijks', 'vierteljährlich': 'per kwartaal', 'monatlich': 'maandelijks',
+        'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut',
+        'Faktor $a$': 'Factor $a$',
+        // schar (lb2-4): Funktionenschar = familie van functies, Ortskurve der Extrempunkte = kromme van de toppen
+        'Funktionenschar': 'Familie van functies', 'Ortskurve der Extrempunkte zeigen': 'Kromme van de toppen tonen',
+        'Funktionenschar mit Ortskurve': 'Familie van functies met de kromme van de toppen',
+        // bruchfunktion (lb4-1): Polstelle = pool, (hebbare) Lücke = perforatie (gat), Zählergrad = graad van de teller, Leitkoeffizient =
+        // kopcoëfficiënt, Polynomdivision = staartdeling, schiefe Asymptote = scheve asymptoot
+        'Polstelle': 'Pool', 'Lücke': 'Perforatie', 'ohne Vorzeichenwechsel': 'Zonder tekenwisseling', 'schiefe Asymptote': 'Scheve asymptoot',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Grafiek van een gebroken functie met polen, perforaties en asymptoten',
+        'Beispiele:': 'Voorbeelden:', 'Zähler:': 'Teller:', 'Nenner:': 'Noemer:', 'Grad des Zählers': 'Graad van de teller', 'Grad des Nenners': 'Graad van de noemer',
+        'Grad 0': 'Graad 0', 'Grad 1': 'Graad 1', 'Grad 2': 'Graad 2', 'Faktor $k$': 'Factor $k$',
+        // gewinn (wb3): Kosten K, Erlös E, Gewinn G stay as the letters the widget draws (the page names them once); Gewinnschwelle =
+        // break-evenpunt, Gewinngrenze = winstgrens, Gewinnmaximum = maximale winst, Stück = stuks
+        'Verkaufspreis $p$ (€ pro Stück)': 'Verkoopprijs $p$ (€ per stuk)', 'x in Stück': 'x in stuks', 'Kosten, Erlös und Gewinn': 'Kosten, opbrengst en winst',
+        'Bei diesem Preis wird nie Gewinn gemacht.': 'Bij deze prijs wordt nooit winst gemaakt.', 'Kein positives Gewinnmaximum.': 'Geen positieve maximale winst.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -142,6 +164,39 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
+        // efunktion (the engine has already turned the point (0 \mid 1) into (0, 1))
+        [' · Steigung in $(0, 1)$: $', ' · helling in $(0, 1)$: $'],
+        ['<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f\'(x) = f(x)$: Die Graphen von $f$ und $f\'$ liegen aufeinander.',
+            '<b>Raak!</b> Bij $a = \\mathrm{e} \\approx 2{,}71828$ is de helling precies $1$ en $f\'(x) = f(x)$: de grafieken van $f$ en $f\'$ vallen samen.'],
+        ['Die Ableitung ist $f\'(x) = ', 'De afgeleide is $f\'(x) = '],
+        [' \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?', ' \\cdot f(x)$, een veelvoud van $f$. Voor welk grondtal is de factor precies $1$?'],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · Met $a = 0$ of $b = 0$ is $f$ constant.'],
+        ['Schnittpunkt mit der $y$-Achse: $', 'Snijpunt met de $y$-as: $'], [' · Nullstelle: ', ' · nulpunt: '],
+        ['$: waagerechte Asymptote $y = ', '$: horizontale asymptoot $y = '],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
+            'Hoe vaker de rente wordt bijgeschreven, hoe dichter het tegoed bij $\\mathrm{e} = 2{,}718281\\ldots$ komt, maar nooit erboven: $'],
+        // schar
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            'Voor $a \\le 0$ zijn er geen toppen: $f_a\'(x) = 3x^2 - a$ heeft dan geen nulpunt met tekenwisseling.'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Elke parabool van de familie gaat door de oorsprong, want $f_a(0) = 0$ voor alle $a$.'],
+        ['Hochpunkt $(', 'Maximum $('], ['Tiefpunkt $(', 'Minimum $('], ['Ortskurve aller Extrempunkte (violett): $', 'Kromme van alle toppen (paars): $'],
+        // bruchfunktion
+        ['Nullstelle des Zählers $', 'Nulpunt van de teller $'], ['Nullstelle des Nenners $', 'Nulpunt van de noemer $'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: ', 'Na het vereenvoudigen staat er geen $x$ meer in de noemer: '],
+        ['eine waagerechte Gerade', 'een horizontale lijn'], ['eine Gerade', 'een lijn'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Graad van de teller kleiner dan die van de noemer: horizontale asymptoot $y = 0$, de $x$-as.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Graden van teller en noemer gelijk: horizontale asymptoot $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (quotiënt van de kopcoëfficiënten).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Graad van de teller 1 groter: een staartdeling geeft $f(x) = '],
+        ['$, schiefe Asymptote $y = ', '$, scheve asymptoot $y = '], ['Kürzen: $f(x) = ', 'Vereenvoudigen: $f(x) = '], ['$ für $x \\neq ', '$ voor $x \\neq '],
+        ['$ · hebbare Lücken', '$ · perforaties'], ['$ · hebbare Lücke', '$ · perforatie'], ['Nullstellen: $x = ', 'Nulpunten: $x = '], [' · Polstellen: ', ' · polen: '],
+        ['$ mit Vorzeichenwechsel', '$ met tekenwisseling'], ['$ ohne Vorzeichenwechsel', '$ zonder tekenwisseling'], [' (senkrechte Asymptote)', ' (verticale asymptoot)'],
+        // gewinn
+        ['Gewinnschwelle bei $x \\approx ', 'Break-evenpunt bij $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$, winstgrens bij $x \\approx '], ['$ Stück.', '$ stuks.'],
+        ['Gewinn ab $x \\approx ', 'Winst vanaf $x \\approx '], ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Maximale winst: $G\'(x) = 0$ bij $x \\approx '],
+        ['$ Stück, $G \\approx ', '$ stuks, $G \\approx '],
+        // gewinn: money after a formula is "euro" ($G \\approx 440$ €.)
+        ['$ €.', '$ euro.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -155,5 +210,21 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
+        // efunktion, ganzrational, bruchfunktion: "Für $x \to -\infty$ geht $f(x) \to …" (a bare piece "Für $" would reach other widgets)
+        [/(^|\. |>)Für \$(x \\to [+-]\\infty)\$ geht \$f\(x\) \\to /g, (m, a, b) => a + 'Voor $' + b + '$ gaat $f(x) \\to '],
+        // efunktion: "keine, denn e^{bx} > 0 kann nicht $q$ sein" and "f ist überall streng monoton steigend, weil f'(x) immer positiv ist."
+        [/keine, denn \$\\mathrm\{e\}\^\{bx\} > 0\$ kann nicht \$([^$]+)\$ sein/g, (m, q) => 'geen, want $\\mathrm{e}^{bx} > 0$ kan niet $' + q + '$ zijn'],
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ is overal strikt ' + (a === 'steigend' ? 'stijgend' : 'dalend') + ', omdat $f\'(x)$ altijd ' + (b === 'positiv' ? 'positief' : 'negatief') + ' is.'],
+        // efunktion (zins): "Ein Euro, 100 % Zinsen im Jahr, monatlich verzinst: 12-mal 100 %/12, also (…) ≈ 2,613035 €" - the money after a formula is "euro"
+        [/Ein Euro, 100(?:\s|&nbsp;)?% Zinsen im Jahr, (\S+) verzinst: ([\d.]+)-mal \$\\tfrac\{100(?:\\,)?\\%\}\{(\d+)\}\$, also \$(.*?)\$\s?€/g,
+            (m, t, n, d, e) => 'Eén euro, 100% rente per jaar, ' + ({ 'jährlich': 'jaarlijks', 'halbjährlich': 'halfjaarlijks', 'vierteljährlich': 'per kwartaal',
+                'monatlich': 'maandelijks', 'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut' }[t] || t) +
+                ' bijgeschreven: ' + n + ' keer $\\tfrac{100\\%}{' + d + '}$, dus $' + e + '$ euro'],
+        // bruchfunktion: "… mit einem Loch.", "Nullstellen: keine", "Polstellen: keine"; the domain "D = R \ {1; -2}" → "D_f = R \ {1, -2}"
+        // (a semicolon stays as soon as a number has a decimal comma, like the points)
+        [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' met gaten.' : ' met een gat.'],
+        [/Nullstellen: keine(?![a-zäöüß])/g, 'Nulpunten: geen'], [/Polstellen: keine(?![a-zäöüß])/g, 'polen: geen'],
+        [/\$D = (\\mathbb\{R\} \\setminus \\\{)([^}]*)(\\\})/g, (m, a, b, c) => '$D_f = ' + a + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + c],
     ]
 });
