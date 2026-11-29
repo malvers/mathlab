@@ -102,6 +102,30 @@ window.BuchNL && BuchNL.add('gy6', {
         '5 kg Äpfel kosten 12,50 €.': '5 kg appels kost € 12,50.', '3 Pumpen brauchen 8 Stunden.': '3 pompen doen er 8 uur over.',
         '8 Hefte kosten 6,40 €.': '8 schriften kosten € 6,40.', 'Für 8 Kaninchen reicht das Futter 15 Tage.': 'Voor 8 konijnen is het voer 15 dagen genoeg.',
         'Schritt 1: Schreib auf, was du weißt.': 'Stap 1: schrijf op wat je weet.', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': 'Stap 3: reken door naar de gevraagde hoeveelheid.',
+        // winkelsumme6
+        'Dreieck': 'Driehoek', 'Beweisfigur': 'Bewijsfiguur', 'Ansicht': 'Weergave',
+        'Dreieck mit seinen Innenwinkeln': 'Driehoek met zijn hoeken',
+        'Dreieck mit seinen Innenwinkeln und der Parallelen durch C': 'Driehoek met zijn hoeken en de evenwijdige lijn door C',
+        'Zieh an den Ecken. Die Winkel ändern sich, ihre Summe bleibt. Die Werte sind auf ganze Grad gerundet.':
+            'Sleep aan de hoekpunten. De hoeken veranderen, hun som blijft. De waarden zijn afgerond op hele graden.',
+        // konstruktion6: the Dutch congruence cases ZZZ, ZHZ, HZH (Z zijde, H hoek); ZzH = two sides and the angle opposite the larger one (German SsW)
+        'sss': 'ZZZ', 'sws': 'ZHZ', 'wsw': 'HZH', 'SsW': 'ZzH', 'www': 'HHH', 'Gegeben': 'Gegeven',
+        'Seite $a$': 'Zijde $a$', 'Seite $b$': 'Zijde $b$', 'Seite $c$': 'Zijde $c$',
+        'Winkel $\\alpha$': 'Hoek $\\alpha$', 'Winkel $\\beta$': 'Hoek $\\beta$', 'Seite $a$ gegenüber $\\alpha$': 'Zijde $a$ tegenover $\\alpha$',
+        'Genau ein Dreieck.': 'Precies één driehoek.', 'Kein Dreieck.': 'Geen driehoek.', 'Zwei Dreiecke.': 'Twee driehoeken.',
+        'Unendlich viele Dreiecke.': 'Oneindig veel driehoeken.',
+        'Die Kreise um $A$ mit $r = b$ und um $B$ mit $r = a$ schneiden sich oberhalb von $c$ in genau einem Punkt.':
+            'De cirkels om $A$ met $r = b$ en om $B$ met $r = a$ snijden elkaar boven $c$ in precies één punt.',
+        'Auf dem Schenkel von $\\alpha$ trägt man $b$ ab. Der Endpunkt ist $C$.': 'Op het been van $\\alpha$ pas je $b$ af. Het eindpunt is $C$.',
+        'Der Kreis um $B$ schneidet den Schenkel zweimal. Die Angaben legen das Dreieck nicht fest.':
+            'De cirkel om $B$ snijdt het been twee keer. De gegevens leggen de driehoek niet vast.',
+        'Die gegenüberliegende Seite $a$ ist die größere: $a \\geq c$.': 'De zijde $a$ die tegenover de hoek ligt, is de grootste: $a \\geq c$.',
+        'Der Kreis berührt den Schenkel nur.': 'De cirkel raakt het been alleen.',
+        'Der Kreis um $B$ erreicht den Schenkel nicht.': 'De cirkel om $B$ bereikt het been niet.',
+        'Alle haben dieselbe Form, aber verschiedene Größen. Drei Winkel legen kein Dreieck fest.':
+            'Ze hebben allemaal dezelfde vorm, maar verschillende groottes. Drie hoeken leggen geen driehoek vast.',
+        'Den dritten Winkel kennt man ohnehin: $\\gamma = 180^\\circ - \\alpha - \\beta$. Es fehlt eine Länge.':
+            'De derde hoek ken je toch al: $\\gamma = 180^\\circ - \\alpha - \\beta$. Er ontbreekt een lengte.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -169,6 +193,24 @@ window.BuchNL && BuchNL.add('gy6', {
         ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', 'recht evenredig: aan beide kanten reken je met hetzelfde getal.'],
         ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
             'omgekeerd evenredig: rechts reken je omgekeerd. Van „: 4” links wordt „× 4” rechts.'],
+        // winkelsumme6
+        ['Die gestrichelte Linie ist parallel zu $\\overline{AB}$. $\\alpha\'$ und $\\alpha$ sind Wechselwinkel an Parallelen, also gleich groß. Ebenso $\\beta\'$ und $\\beta$. ',
+            'De stippellijn is evenwijdig aan $\\overline{AB}$. $\\alpha\'$ en $\\alpha$ zijn Z-hoeken bij evenwijdige lijnen, dus even groot. Net zo $\\beta\'$ en $\\beta$. '],
+        ['Zusammen mit $\\gamma$ bilden $\\alpha\'$ und $\\beta\'$ einen gestreckten Winkel: $180^\\circ$.', 'Samen met $\\gamma$ vormen $\\alpha\'$ en $\\beta\'$ een gestrekte hoek: $180^\\circ$.'],
+        // konstruktion6: the criteria, the sentences with a computed number
+        ['<b>Kongruenzsatz sss:</b> Wenn zwei Dreiecke in allen drei Seiten übereinstimmen, dann sind sie kongruent.',
+            '<b>Congruentiegeval ZZZ:</b> als twee driehoeken gelijk zijn in alle drie de zijden, dan zijn ze congruent.'],
+        ['<b>Kongruenzsatz sws:</b> Wenn zwei Dreiecke in zwei Seiten und dem eingeschlossenen Winkel übereinstimmen, dann sind sie kongruent.',
+            '<b>Congruentiegeval ZHZ:</b> als twee driehoeken gelijk zijn in twee zijden en de ingesloten hoek, dan zijn ze congruent.'],
+        ['<b>Kongruenzsatz wsw:</b> Wenn zwei Dreiecke in einer Seite und den beiden anliegenden Winkeln übereinstimmen, dann sind sie kongruent.',
+            '<b>Congruentiegeval HZH:</b> als twee driehoeken gelijk zijn in een zijde en de twee aanliggende hoeken, dan zijn ze congruent.'],
+        ['<b>Kongruenzsatz SsW:</b> Wenn zwei Dreiecke in zwei Seiten und dem Winkel übereinstimmen, der der <b>größeren</b> Seite gegenüberliegt, dann sind sie kongruent.',
+            '<b>Congruentiegeval ZzH:</b> als twee driehoeken gelijk zijn in twee zijden en de hoek die tegenover de <b>grootste</b> van die zijden ligt, dan zijn ze congruent.'],
+        ['Die freien Schenkel der Winkel schneiden sich in $C$. ', 'De vrije benen van de hoeken snijden elkaar in $C$. '],
+        ['. Für $\\gamma$ bleibt nichts übrig, die Schenkel laufen auseinander.', '. Voor $\\gamma$ blijft niets over, de benen lopen uit elkaar.'],
+        ['$\\alpha + \\beta$ ist schon $', '$\\alpha + \\beta$ is al $'],
+        ['Die Kreise berühren sich nur auf der längsten Seite.', 'De cirkels raken elkaar alleen op de langste zijde.'],
+        ['Die Kreise treffen sich nicht.', 'De cirkels snijden elkaar niet.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -205,5 +247,8 @@ window.BuchNL && BuchNL.add('gy6', {
         [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' +
             ({ 'Pumpen': ['pomp', 'pompen'], 'Hefte': ['schrift', 'schriften'], 'Kaninchen': ['konijn', 'konijnen'], 'Tage': ['dag', 'dagen'] })[u][n === '1' ? 0 : 1] + '<'],
         [/(↓ )· (?=\d)/g, '$1× '],
+        // konstruktion6: the sentence with the two lengths, the picture's aria label
+        [/Die beiden kürzeren Seiten sind zusammen ([\d,]+) cm lang, die längste ([\d,]+) cm\. /g, 'De twee kortste zijden zijn samen $1 cm lang, de langste $2 cm. '],
+        [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => 'Constructie uit ' + ({ sss: 'ZZZ', sws: 'ZHZ', wsw: 'HZH', SsW: 'ZzH', www: 'HHH' })[k]],
     ]
 });

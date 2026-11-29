@@ -314,3 +314,13 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
   één-op-één; Wortform = in woorden, Gleichung (of a relation) = formule; absolute / relative Häufigkeit = absolute /
   relatieve frequentie, Zufallsversuch = kansexperiment, Chance = kans ("1 op 6"), Kopf/Zahl = kop/munt, Glücksrad = rad
   van fortuin, Säulendiagramm = staafdiagram, Strichliste = turven; points $A(1, 2)$ (German $A(1|2)$).
+- direkt / indirekt proportional = recht / omgekeerd evenredig, Quotienten-/Produktgleichheit = gelijke quotiënten /
+  gelijke producten, Proportionalitätsfaktor = evenredigheidsconstante, Ursprung = oorsprong, Dreisatz = rekenen via 1
+  (verhoudingstabel, "regel van drie"), Grundgebühr = instaptarief (taxi) / vast bedrag; money "€ 7,50" (sign in front,
+  also in the widget cells: gy6 nl0 rule).
+- Innenwinkelsatz = stelling over de hoekensom (van een driehoek), Wechselwinkel = Z-hoeken, Nebenwinkel = nevenhoeken,
+  gestreckter Winkel = gestrekte hoek, Außenwinkel = buitenhoek, Definition/Satz = definitie/stelling, Wenn-dann-Form =
+  als-dan-vorm, Voraussetzung/Behauptung = gegeven/bewering, Schenkel = been, Geodreieck = geodriehoek, Planfigur = schets,
+  Konstruktionsbeschreibung = constructiebeschrijving, DGS = dynamische meetkundesoftware.
+- Congruence cases (Doc to confirm): sss = ZZZ, sws = ZHZ, wsw = HZH (Dutch standard), SsW = **ZzH** (capital Z = the larger
+  side, opposite the angle; Dutch books only have ZZR for the right angle), www = HHH, ssW = zZH.
