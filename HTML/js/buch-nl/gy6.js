@@ -89,6 +89,19 @@ window.BuchNL && BuchNL.add('gy6', {
         'Leihzeit in h': 'Huurtijd in uur', 'Preis in €': 'Prijs in €',
         'Wortform:': 'In woorden:', 'Tabelle:': 'Tabel:', 'Gleichung:': 'Formule:',
         'Keine. Die Temperatur kann man nur messen, nicht ausrechnen.': 'Geen. De temperatuur kun je alleen meten, niet uitrekenen.',
+        // proportional6
+        'direkt proportional': 'recht evenredig', 'indirekt proportional': 'omgekeerd evenredig', 'keins von beiden': 'geen van beide',
+        'Äpfel': 'Appels', 'Kuchen': 'Taart', 'Taxi': 'Taxi', 'Beispiel': 'Voorbeeld',
+        'Masse in kg': 'Massa in kg', 'Personen': 'Personen', 'Stück pro Person': 'Stukken per persoon', 'Strecke in km': 'Afstand in km',
+        // dreisatz6 (the amounts with their unit, "4 Pumpen", and the arrows "↓ · 5" are rules below)
+        'Pumpen': 'Pompen', 'Hefte': 'Schriften', 'Futter': 'Voer', 'Antwort:': 'Antwoord:',
+        '3 kg Äpfel kosten 7,50 €. Wie viel kosten 5 kg?': '3 kg appels kost € 7,50. Hoeveel kost 5 kg?',
+        '4 Pumpen leeren ein Becken in 6 Stunden. Wie lange brauchen 3 Pumpen?': '4 pompen pompen een bassin in 6 uur leeg. Hoe lang doen 3 pompen erover?',
+        '5 Hefte kosten 4 €. Wie viel kosten 8 Hefte?': '5 schriften kosten € 4. Hoeveel kosten 8 schriften?',
+        'Ein Futtervorrat reicht für 12 Kaninchen 10 Tage. Wie lange reicht er für 8 Kaninchen?': 'Een voorraad voer is genoeg voor 12 konijnen voor 10 dagen. Hoe lang is hij genoeg voor 8 konijnen?',
+        '5 kg Äpfel kosten 12,50 €.': '5 kg appels kost € 12,50.', '3 Pumpen brauchen 8 Stunden.': '3 pompen doen er 8 uur over.',
+        '8 Hefte kosten 6,40 €.': '8 schriften kosten € 6,40.', 'Für 8 Kaninchen reicht das Futter 15 Tage.': 'Voor 8 konijnen is het voer 15 dagen genoeg.',
+        'Schritt 1: Schreib auf, was du weißt.': 'Stap 1: schrijf op wat je weet.', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': 'Stap 3: reken door naar de gevraagde hoeveelheid.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -141,9 +154,26 @@ window.BuchNL && BuchNL.add('gy6', {
         ['Die gestrichelte Linie verbindet nur die Messpunkte. Was dazwischen geschah, weiß man nicht genau.',
             'De stippellijn verbindt alleen de meetpunten. Wat er tussendoor gebeurde, weet je niet precies.'],
         ['Abgerechnet wird nur nach ganzen Stunden, darum gibt es nur einzelne Punkte.', 'Je betaalt alleen voor hele uren, daarom zijn er alleen losse punten.'],
+        // proportional6 (after the rule × for the product)
+        ['Graph der Zuordnung ', 'Grafiek van het verband '],
+        ['Äpfel: 1 kg kostet 2,50 €', 'Appels: 1 kg kost € 2,50'], ['24 Stück Kuchen werden gerecht verteilt', '24 stukken taart worden eerlijk verdeeld'],
+        ['Taxi: 3 € Grundgebühr und 2 € pro km', 'Taxi: € 3 instaptarief en € 2 per km'], ['. Zieh den gelben Punkt.', '. Sleep het gele punt.'],
+        ['Der Quotient $y : x$ ist immer $2{,}5$: <b>direkt proportional</b>. Der Graph ist eine Gerade durch den Ursprung.',
+            'Het quotiënt $y : x$ is steeds $2{,}5$: <b>recht evenredig</b>. De grafiek is een rechte lijn door de oorsprong.'],
+        ['Das Produkt $x \\times y$ ist immer $24$: <b>indirekt proportional</b>. Doppelt so viele Personen, halb so viel Kuchen.',
+            'Het product $x \\times y$ is steeds $24$: <b>omgekeerd evenredig</b>. Twee keer zoveel personen, half zoveel taart.'],
+        ['Je mehr Kilometer, desto teurer. Aber der Quotient ändert sich: <b>nicht proportional</b>. Die Gerade geht nicht durch den Ursprung.',
+            'Hoe meer kilometers, hoe duurder. Maar het quotiënt verandert: <b>niet evenredig</b>. De lijn gaat niet door de oorsprong.'],
+        // dreisatz6
+        ['Schritt 2: Rechne auf eins zurück. ', 'Stap 2: reken terug naar 1. '],
+        ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', 'recht evenredig: aan beide kanten reken je met hetzelfde getal.'],
+        ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
+            'omgekeerd evenredig: rechts reken je omgekeerd. Van „: 4” links wordt „× 4” rechts.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // money with the euro sign in front, as Dutch schools write it ("7,50 €" in a table cell → "€ 7,50")
+        [/>(\d+(?:,\d\d)?) €</g, '>€ $1<'],
         // book nl-10 mathegy6-nl:
         // bruchbild6: the picture's name and the sentence for zero parts
         [/Bild des Bruches (\d+) durch (\d+)/g, 'Afbeelding van de breuk $1/$2'],
@@ -171,5 +201,9 @@ window.BuchNL && BuchNL.add('gy6', {
         [/>(\d+) Versuche</g, (m, n) => '>' + n + (n === '1' ? ' poging' : ' pogingen') + '<'],
         // darstellung6: "Gewählt: Uhrzeit 12 → Temperatur 14."
         [/Gewählt: Uhrzeit /g, 'Gewählt: tijdstip '], [/ → Temperatur /g, ' → temperatuur '],
+        // dreisatz6: "4 Pumpen" → "4 pompen", "1 Kaninchen" → "1 konijn"; the arrows "↓ · 5" → "↓ × 5"
+        [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' +
+            ({ 'Pumpen': ['pomp', 'pompen'], 'Hefte': ['schrift', 'schriften'], 'Kaninchen': ['konijn', 'konijnen'], 'Tage': ['dag', 'dagen'] })[u][n === '1' ? 0 : 1] + '<'],
+        [/(↓ )· (?=\d)/g, '$1× '],
     ]
 });
