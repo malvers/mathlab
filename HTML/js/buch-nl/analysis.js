@@ -85,6 +85,11 @@ window.BuchNL && BuchNL.add('analysis', {
             'Omslag: een oppervlakte onder een kromme met trapezia, een histogram met rood kritiek gebied, een lijn door een vlak met de snijhoek en de normaalvector',
         // integrieren (lb5-1): the kinds and the input
         'Lineare Verkettung': 'Lineaire samenstelling', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'bijv. x^3/3 - 2x of -cos(2x)/2',
+        // abstandmin (lb8-1): Abstandsfunktion = afstandsfunctie, Lotfußpunkt = voetpunt van de loodlijn
+        'Gerade': 'Lijn', 'Wurzelkurve': 'Wortelkromme', 'Kurve:': 'Kromme:', '$x$-Koordinate von $Q$': '$x$-coördinaat van $Q$',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'Sleep het punt P. De schuifregelaar beweegt Q over de kromme; onder groeit en krimpt de afstand d(x).',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Kromme, punt P en het punt Q op de kromme met hun afstand',
+        'Abstandsfunktion d(x) mit ihrem Minimum': 'Afstandsfunctie d(x) met haar minimum',
         // book nl-9 mathegy11-nl:
     },
     phrase: [
@@ -202,6 +207,12 @@ window.BuchNL && BuchNL.add('analysis', {
         // integrieren (lb5-1): Stammfunktion = primitieve
         ['Bestimme eine Stammfunktion: $f(x) = ', 'Bepaal een primitieve: $f(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Nog niet. Differentieer je oplossing ter controle. Tip: '],
+        // abstandmin
+        ['Jetzt: $x = ', 'Nu: $x = '], ['$ · am kleinsten bei $x \\approx ', '$ · het kleinst bij $x \\approx '],
+        ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ ligt op de kromme; de afstand is $0$.'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'Het kortste lijnstuk (groen) staat loodrecht op de raaklijn: hoek $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Daarom heet het punt ook het voetpunt van de loodlijn.'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Het minimum ligt aan de rand van het gebied; daar hoeft het lijnstuk niet loodrecht op de raaklijn te staan.'],
         // book nl-9 mathegy11-nl:
     ],
     rule: [
