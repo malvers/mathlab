@@ -40,6 +40,22 @@ window.BuchNL && BuchNL.add('gy6', {
         '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$ ligt tussen 4 en 5.',
         '$\\mathbb{N}$: die natürlichen Zahlen $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: die gebrochenen Zahlen, also alle Zahlen, die man als Bruch $\\tfrac{p}{q}$ schreiben kann.<br>Jede natürliche Zahl ist auch eine gebrochene Zahl: $\\mathbb{N} \\subset \\mathbb{Q}^+$.':
             '$\\mathbb{N}$: de natuurlijke getallen $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: de gebroken getallen, dus alle getallen die je als breuk $\\tfrac{p}{q}$ kunt schrijven.<br>Elk natuurlijk getal is ook een gebroken getal: $\\mathbb{N} \\subset \\mathbb{Q}^+$.',
+        // bruchop6: the four operations ("gedeeld door" as Dutch pupils read ":")
+        'plus': 'plus', 'minus': 'min', 'mal': 'keer', 'durch': 'gedeeld door', 'Rechenart': 'Bewerking',
+        'Zähler 1': 'Teller 1', 'Nenner 1': 'Noemer 1', 'Zähler 2': 'Teller 2', 'Nenner 2': 'Noemer 2',
+        'erster Zähler kleiner': 'eerste teller kleiner', 'erster Zähler größer': 'eerste teller groter',
+        'erster Nenner kleiner': 'eerste noemer kleiner', 'erster Nenner größer': 'eerste noemer groter',
+        'zweiter Zähler kleiner': 'tweede teller kleiner', 'zweiter Zähler größer': 'tweede teller groter',
+        'zweiter Nenner kleiner': 'tweede noemer kleiner', 'zweiter Nenner größer': 'tweede noemer groter',
+        'Das Ergebnis wäre kleiner als null.': 'De uitkomst zou kleiner zijn dan nul.',
+        'Für das Bild sind die Zahlen zu groß.': 'De getallen zijn te groot voor de afbeelding.',
+        'Das Bild zeigt nur Brüche bis 1.': 'De afbeelding laat alleen breuken tot 1 zien.',
+        'Mal null ist null.': 'Keer nul is nul.', 'Durch null kann man nicht teilen.': 'Door nul kun je niet delen.',
+        '1. Bruch': '1e breuk', '2. Bruch': '2e breuk', 'Ergebnis': 'Uitkomst', 'Grün': 'Groen',
+        'Streifenbild der Rechnung': 'De som in stroken', 'Rechteckbild: ein Teil von einem Teil': 'Rechthoek: een deel van een deel',
+        'Wie oft passt der zweite Bruch in den ersten?': 'Hoe vaak past de tweede breuk in de eerste?',
+        'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'Teller keer teller, noemer keer noemer. Vooraf vereenvoudigen scheelt werk.',
+        'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Je deelt door een breuk door te vermenigvuldigen met het omgekeerde.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -53,6 +69,14 @@ window.BuchNL && BuchNL.add('gy6', {
         ['$. Auf 10, 100, 1000 … kann man nicht erweitern: Die Dezimalzahl ist <b>periodisch</b>.', '$. De noemer 10, 100, 1000 … maken lukt niet: het kommagetal is <b>repeterend</b>.'],
         // mengen6: "$5 \\in \\mathbb{Q}^+$ und $5 \\in \\mathbb{N}$", "…, aber $x \\notin \\mathbb{N}$"
         ['$ und $', '$ en $'], [', aber $', ', maar $'],
+        // bruchop6
+        ['$: Bei den gebrochenen Zahlen geht diese Subtraktion nicht. Negative Zahlen lernst du in Klasse 7 kennen.',
+            '$: bij de gebroken getallen lukt deze aftreksom niet. Negatieve getallen leer je in klas 7 kennen.'],
+        ['Hauptnenner: $', 'Kleinste gemeenschappelijke noemer: $'], ['$ (das kleinste gemeinsame Vielfache von $', '$ (het kleinste gemeenschappelijke veelvoud van $'],
+        ['$ von $', '$ van $'], ['$ Kästchen. Das ist $', '$ hokjes. Dat is $'],
+        ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
+            '$: hoe vaak past niets in iets? Op die vraag is geen antwoord. Door $0$ deel je nooit.'],
+        ['$ passt $', '$ past $'], ['$-mal in $', '$ keer in $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -64,5 +88,8 @@ window.BuchNL && BuchNL.add('gy6', {
         [/Zahl (\d+) von (\d+): Wohin gehört <b>/g, 'Getal $1 van $2: waar hoort <b>'],
         [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig\./g, 'Alle getallen zijn ingedeeld, $1 van de $2 meteen bij de eerste poging goed.'],
         [/Alle Zahlen sind einsortiert\./g, 'Alle getallen zijn ingedeeld.'],
+        // bruchop6: "Erst gleichnamig machen, dann die Zähler addieren. Der Nenner bleibt."
+        [/Erst gleichnamig machen, dann die Zähler (addieren|subtrahieren)\. Der Nenner bleibt\./g,
+            (m, v) => 'Eerst gelijknamig maken, dan de tellers ' + (v === 'addieren' ? 'optellen' : 'aftrekken') + '. De noemer blijft.'],
     ]
 });
