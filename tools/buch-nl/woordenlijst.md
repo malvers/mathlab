@@ -282,7 +282,23 @@ Terms the book adds go here.
 
 ## mathegy12-nl (GY 12, block nl-8)
 
-Terms the book adds go here.
+Festgelegt von Zernike (nl-8, 29.11.2026). Schreibweisen wie in BGY 13 (nl-3) und FOS 12 (nl-7): Punkte und Vektoren `(1, 2, 3)`,
+mit Dezimalkomma `(0,75; 1,5; 1,5)`, Mengen `\{10, \ldots, 50\}`, Prozent ohne Abstand. Das Skalarprodukt bleibt `\circ` wie im
+deutschen Buch (die Seite sagt es in einer Notiz), Vektorprodukt `\times`. Labs bleiben deutsch („in het Duits“).
+
+| Deutsch | Nederlands |
+|---|---|
+| Grundintegral · lineare Verkettung · Integrationskonstante | basisintegraal · lineaire samenstelling · integratieconstante |
+| Ober- / Untersumme · Streifen · orientierter Flächeninhalt · rekonstruierter Bestand | bovensom / ondersom · strook · georiënteerde oppervlakte · gereconstrueerde hoeveelheid |
+| Hauptsatz der Differential- und Integralrechnung · Integralfunktion | hoofdstelling van de integraalrekening · integraalfunctie |
+| Rechteck- / Trapez- / Mittelpunktsverfahren · Stützstelle · Keplersche Fassregel | rechthoek- / trapezium- / middelpuntsmethode · steunpunt · vatenregel van Kepler |
+| Stichprobenmittel · Stichprobenvarianz · Hochrechnung · Grundgesamtheit | steekproefgemiddelde · steekproefvariantie · extrapolatie · populatie |
+| ein- / zweiseitiger Test · rechts- / linksseitig · Fehler 1. / 2. Art | een- / tweezijdige toets · rechts- / linkszijdig · fout van de 1e / 2e soort |
+| Skalarprodukt · Vektorprodukt · Normalenform · Koordinatenform · Spurpunkte (Ebene) · Spurdreieck | inproduct · uitproduct · normaalvorm · vergelijking van het vlak · snijpunten met de assen · sporendriehoek |
+| Schnittwinkel · Steigungswinkel · Innenwinkel · Schnittgerade | snijhoek · hellingshoek · binnenhoek · snijlijn |
+| Lotgerade · Lotfußpunkt · Abstandsformel · Hessesche Normalform | loodlijn · voetpunt van de loodlijn · afstandsformule · normaalvorm van Hesse |
+| Abstandsfunktion · Spiegelpunkt · Spiegelebene | afstandsfunctie · spiegelpunt · spiegelvlak |
+| Funktionenschar · Ortskurve · Geradenschar · Geradenbüschel · Parallelenschar · Hüllkurve | familie van functies · toppenkromme · familie van lijnen · lijnenwaaier · familie van evenwijdige lijnen · omhullende |
 
 ## mathegy11-nl (GY 11, block nl-9)
 
