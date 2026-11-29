@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 12 LK · Hoofdstuk 2.4 · Productregel en kettingregel | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Producten en samengestelde functies differentiëren, wortels en e-functies. Hoofdstuk 2.4 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 12 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 2.4 · LEERGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 2.4 · LEERGEBIED 2 · FEBRUARI</p>
+            <h1>Productregel en kettingregel</h1>
+            <p class="b-hero-lead">Een medicijn komt in het bloed en wordt weer afgebroken: $c(t) = 10t \cdot \mathrm{e}^{-0{,}5t}$. Thee koelt af: $T(t) = 20 + 60\,\mathrm{e}^{-0{,}1t}$.
+                Zulke functies zijn <b>producten</b> en <b>samengestelde functies</b> van de basisfuncties uit hoofdstuk 2.3. Met twee nieuwe regels differentieer je ze zonder hulpmiddelen,
+                en in de Leistungskurs <b>bewijs</b> je waarom de regels kloppen.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">BEWIJZEN</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["10*x*exp(-0.5*x)","10*exp(-0.5*x)*(1-0.5*x)"]' data-labels='["c","c′"]' data-lat="[5.2,1.2]" data-pts="[[2,7.358]]" data-x="-0.5,12" data-y="-3,9" data-xl="t" data-h="240" data-aria="Concentratiekromme van een medicijn met haar afgeleide; de afgeleide is nul bij het maximum na 2 uur"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>producten zoals $x^2 \cdot \mathrm{e}^x$ of $(3x - 1) \cdot \sin x$ differentiëren met de <b>productregel</b> en de regel <b>bewijzen</b></li>
+                <li>samengestelde functies zoals $\mathrm{e}^{2x - 5}$, $\ln(3x - 5)$ of $\sqrt[3]{x^2 - 1}$ differentiëren met de <b>kettingregel</b></li>
+                <li>beide regels combineren, afgeleiden vereenvoudigen door <b>buiten haakjes te halen</b> en nulpunten van $f'$ vinden</li>
+                <li>veranderingssnelheden bij groei, afname en trillingen berekenen en interpreteren</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="12" data-ph="f'(2) ="><p class="b-q-text">$f(x) = x^3$. Hoe groot is $f'(2)$?</p><div class="b-sol"><p>$3 \cdot 2^2 = 12$ (hoofdstuk 2.3)</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Hoe schrijf je $\sqrt{x}$ als macht?</p><div class="b-mc"><button>$x^2$</button><button>$x^{1/2}$</button><button>$x^{-2}$</button></div><div class="b-sol"><p>$\sqrt{x} = x^{\frac12}$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="getal"><p class="b-q-text">Hoe groot is de afgeleide van $\mathrm{e}^x$ in het punt 0?</p><div class="b-sol"><p>$\mathrm{e}^0 = 1$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="getal"><p class="b-q-text">Hoe groot is de afgeleide van $\ln x$ in het punt 2?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">IS DE AFGELEIDE VAN EEN PRODUCT HET PRODUCT VAN DE AFGELEIDEN?</div>
+            <div class="b-text"><p>Controleer bij $f(x) = x \cdot x^2 = x^3$: wat geeft „afgeleide maal afgeleide”, en wat is juist?</p>
+                <ul><li>Een rechthoek heeft de zijden $u$ en $v$. Beide groeien een klein beetje. Met welke delen groeit de oppervlakte?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EERST BINNEN, DAN BUITEN</div>
+            <div class="b-text"><p>$f(x) = (3x + 1)^2$.</p>
+                <ul><li>Differentieer, één keer na het haakjes wegwerken en één keer „op gevoel”. Waar komt de factor 3 vandaan?</li><li>Wat gebeurt er bij $(3x + 1)^{20}$, waar haakjes wegwerken geen pret meer is?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">WANNEER WERKT HET MEDICIJN HET STERKST?</div>
+            <div class="b-text"><p>De concentratie van een werkzame stof in het bloed is $c(t) = 10t \cdot \mathrm{e}^{-0{,}5t}$ (in mg/l, $t$ in uren).</p>
+                <ul><li>Bereken $c(1)$, $c(2)$, $c(3)$ en $c(6)$. Wanneer is de concentratie ongeveer het grootst?</li><li>Wat zou er voor de afgeleide in dat punt moeten gelden?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 3</span></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="De productregel" data-toc-k="1" data-toc-short="1 Product">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>De productregel</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>„Afgeleide maal afgeleide” geeft voor $x \cdot x^2$ de formule $1 \cdot 2x = 2x$, maar juist is $3x^2$. Bij de rechthoek groeit de oppervlakte met twee stroken,
+                $u \cdot \Delta v$ en $v \cdot \Delta u$, en een piepklein hoekje. Het hoekje verdwijnt bij de limiet, de stroken leveren $u v' + u' v$: voor $x \cdot x^2$ precies $x \cdot 2x + 1 \cdot x^2 = 3x^2$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · PRODUCTREGEL</div>
+            <div class="b-text">
+                    <p>Zijn $u$ en $v$ differentieerbaar, dan is ook $f = u \cdot v$ differentieerbaar, en $$(u \cdot v)' = u' \cdot v + u \cdot v'.$$</p>
+                    <p><b>Bewijs:</b> $\dfrac{u(x + h)v(x + h) - u(x)v(x)}{h} = \dfrac{u(x + h) - u(x)}{h} \cdot v(x + h) + u(x) \cdot \dfrac{v(x + h) - v(x)}{h}$.
+                        Omdat $v$ differentieerbaar en dus continu is, gaat $v(x + h) \to v(x)$, en de uitdrukking gaat naar $u'v + uv'$.</p>
+                    <p>De afgeleide van een product is <b>niet</b> het product van de afgeleiden.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Truc in het bewijs:</b> je trekt $u(x) v(x + h)$ een keer af en telt het weer op. Deze vorm van nul maakt van één uitdrukking twee differentiequotiënten.</p>
+            <p class="b-note"><b>Zonder hulpmiddelen</b> vraagt het leerplan eenvoudige producten van de basisfuncties, bijvoorbeeld $x \cdot \mathrm{e}^x$ en $(3x - 1) \cdot \sin x$. Ingewikkeldere formules differentieer je met CAS.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE PRODUCTREGEL ALS RECHTHOEK</div>
+        <p class="b-help" style="margin:0 0 12px">Maak $h$ kleiner. Het rode hoekje $\Delta u \cdot \Delta v$ krimpt veel sneller dan de twee stroken.</p>
+        <div data-widget="produktregel"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · PRODUCT MET eˣ</div>
+            <div class="b-text"><p>Differentieer $f(x) = x^2 \mathrm{e}^x$ en bepaal de punten met een horizontale raaklijn.</p></div>
+            <div class="b-sol"><p>$u = x^2$, $v = \mathrm{e}^x$: $f'(x) = 2x \cdot \mathrm{e}^x + x^2 \cdot \mathrm{e}^x$.</p>
+                <p><span class="b-res">$f'(x) = (x^2 + 2x)\,\mathrm{e}^x$</span>. Buiten haakjes halen loont: $f'(x) = 0 \iff x = 0$ of $x = -2$, want $\mathrm{e}^x$ is nooit 0.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · PRODUCT MET ln x</div>
+            <div class="b-text"><p>Differentieer $g(x) = x \ln x$ en bepaal waar de grafiek een horizontale raaklijn heeft.</p></div>
+            <div class="b-sol"><p>$g'(x) = 1 \cdot \ln x + x \cdot \tfrac1x = \ln x + 1$.</p>
+                <p>$\ln x + 1 = 0 \iff x = \mathrm{e}^{-1}$: <span class="b-res">horizontale raaklijn bij $x = \tfrac1{\mathrm{e}} \approx 0{,}368$</span>.</p></div>
+        </div>
+        </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · RAAKLIJN EN NORMAAL</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een functie en versleep het punt: raaklijn en normaal met hun vergelijkingen.</p>
+        <div data-widget="tangente"></div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Differentieer met de productregel: a) $x \cdot \mathrm{e}^x$ &nbsp; b) $(3x - 1) \cdot \sin x$ &nbsp; c) $x^3 \sin x$ &nbsp; d) $\mathrm{e}^x \cos x$</p></div>
+            <div class="b-sol"><p>a) $(1 + x)\,\mathrm{e}^x$ &nbsp; b) $3\sin x + (3x - 1)\cos x$ &nbsp; c) $3x^2 \sin x + x^3 \cos x$ &nbsp; d) $\mathrm{e}^x(\cos x - \sin x)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Differentieer: a) $\sqrt{x}\,\ln x$ &nbsp; b) $x^2 \ln x$ &nbsp; c) $(x + 2)\,\mathrm{e}^x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac{\ln x}{2\sqrt{x}} + \tfrac{1}{\sqrt{x}} = \tfrac{\ln x + 2}{2\sqrt{x}}$ &nbsp; b) $2x \ln x + x$ &nbsp; c) $(x + 3)\,\mathrm{e}^x$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bepaal de raaklijn aan $f(x) = x\,\mathrm{e}^x$ in de oorsprong. In welk punt heeft de grafiek een horizontale raaklijn? Geef het punt.</p></div>
+            <div class="b-sol"><p>$f'(x) = (1 + x)\,\mathrm{e}^x$, $f'(0) = 1$: raaklijn $y = x$. Horizontaal bij $x = -1$, in het punt $\left(-1, -\tfrac1{\mathrm{e}}\right) \approx (-1; -0{,}368)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>In welke punten heeft $f(x) = (x^2 - 3)\,\mathrm{e}^x$ een horizontale raaklijn?</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x\,\mathrm{e}^x + (x^2 - 3)\,\mathrm{e}^x = (x^2 + 2x - 3)\,\mathrm{e}^x = (x - 1)(x + 3)\,\mathrm{e}^x$. Nul bij $x = 1$ en $x = -3$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$f(x) = x\,\mathrm{e}^x$. Bepaal $f'$, $f''$ en $f'''$. Formuleer een vermoeden voor de $n$-de afgeleide en onderbouw het met de productregel: als het voor $n$ geldt, geldt het ook voor $n + 1$.</p></div>
+            <div class="b-sol"><p>$f' = (x + 1)\mathrm{e}^x$, $f'' = (x + 2)\mathrm{e}^x$, $f''' = (x + 3)\mathrm{e}^x$. Vermoeden: $f^{(n)}(x) = (x + n)\mathrm{e}^x$.
+                Geldt het voor $n$, dan is $f^{(n+1)}(x) = 1 \cdot \mathrm{e}^x + (x + n)\mathrm{e}^x = (x + n + 1)\mathrm{e}^x$.</p></div>
+        </div>
+        </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0" data-ph="f'(0) ="><p class="b-q-text">$f(x) = x^2 \mathrm{e}^x$. Bereken $f'(0)$.</p><div class="b-sol"><p>$(0 + 0)\,\mathrm{e}^0 = 0$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="g'(e) ="><p class="b-q-text">$g(x) = x \ln x$. Bereken $g'(\mathrm{e})$.</p><div class="b-sol"><p>$\ln \mathrm{e} + 1 = 2$</p></div></div>
+        <div class="b-q" data-ans="-3,1416" data-tol="0.001" data-ph="f'(π) ="><p class="b-q-text">$f(x) = x \sin x$. Bereken $f'(\pi)$ in vier decimalen.</p><div class="b-sol"><p>$f'(x) = \sin x + x\cos x$, $f'(\pi) = 0 + \pi \cdot (-1) = -\pi \approx -3{,}1416$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="De kettingregel" data-toc-k="2" data-toc-short="2 Ketting">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">5 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De kettingregel</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(3x + 1)^2 = 9x^2 + 6x + 1$ heeft de afgeleide $18x + 6 = 2(3x + 1) \cdot 3$. De buitenste functie „kwadraat” levert $2(3x + 1)$,
+                en omdat de binnenste functie $3x + 1$ drie keer zo snel groeit als $x$, komt de factor 3 erbij. Voor $(3x + 1)^{20}$ krijg je zonder rekenwerk $20(3x + 1)^{19} \cdot 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · KETTINGREGEL</div>
+            <div class="b-text">
+                    <p>Is $f(x) = u(v(x))$ met een differentieerbare binnenste functie $v$ en een differentieerbare buitenste functie $u$, dan geldt $$f'(x) = u'(v(x)) \cdot v'(x),$$ „afgeleide van de buitenste maal afgeleide van de binnenste functie”.</p>
+                    <p><b>Lineaire binnenfunctie:</b> $\left(g(ax + b)\right)' = a \cdot g'(ax + b)$, bijvoorbeeld $\left(\mathrm{e}^{2x - 5}\right)' = 2\mathrm{e}^{2x - 5}$ en $\left(\ln(3x - 5)\right)' = \tfrac{3}{3x - 5}$.</p>
+                    <p><b>Wortels</b> schrijf je als macht en differentieer je dan met de kettingregel: $\sqrt{v(x)} = v(x)^{\frac12}$ heeft de afgeleide $\dfrac{v'(x)}{2\sqrt{v(x)}}$.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>In de notatie van Leibniz</b> lijkt de regel op breukrekenen: $\tfrac{\mathrm{d}u}{\mathrm{d}x} = \tfrac{\mathrm{d}u}{\mathrm{d}v} \cdot \tfrac{\mathrm{d}v}{\mathrm{d}x}$. Een bewijs is dat niet, wel een goed ezelsbruggetje.</p>
+            <p class="b-note"><b>Veelgemaakte fout:</b> de afgeleide van de binnenste functie vergeten. $\left(\sin(2x)\right)' = 2\cos(2x)$, niet $\cos(2x)$.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · BUITENSTE MAAL BINNENSTE AFGELEIDE</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een buitenste en een binnenste functie. De raaklijn in het versleepte punt heeft precies de helling $u'(v(x)) \cdot v'(x)$.</p>
+        <div data-widget="kettenregel"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · DRIE VOORBEELDEN UIT HET LEERPLAN</div>
+            <div class="b-text"><p>Differentieer: a) $f(x) = \mathrm{e}^{2x - 5}$ &nbsp; b) $g(x) = \ln(3x - 5)$ &nbsp; c) $k(x) = \sqrt[3]{x^2 - 1}$</p></div>
+            <div class="b-sol"><p>a) afgeleide van de binnenste functie 2: $f'(x) = 2\mathrm{e}^{2x - 5}$ &nbsp; b) $g'(x) = \tfrac{1}{3x - 5} \cdot 3 = \tfrac{3}{3x - 5}$ voor $x > \tfrac53$</p>
+                <p>c) $k(x) = (x^2 - 1)^{\frac13}$: <span class="b-res">$k'(x) = \tfrac13 (x^2 - 1)^{-\frac23} \cdot 2x = \dfrac{2x}{3\sqrt[3]{(x^2 - 1)^2}}$</span> voor $x^2 \neq 1$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · aˣ MET DE KETTINGREGEL</div>
+            <div class="b-text"><p>Differentieer $a^x$ ($a > 0$) met de kettingregel door $a = \mathrm{e}^{\ln a}$ te schrijven.</p></div>
+            <div class="b-sol"><p>$a^x = \left(\mathrm{e}^{\ln a}\right)^x = \mathrm{e}^{x \ln a}$, binnenste functie $x \ln a$ met afgeleide $\ln a$.</p>
+                <p><span class="b-res">$\left(a^x\right)' = \mathrm{e}^{x \ln a} \cdot \ln a = \ln a \cdot a^x$</span>. Voor $a = 2$: $(2^x)' \approx 0{,}693 \cdot 2^x$.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Differentieer: a) $\mathrm{e}^{3x}$ &nbsp; b) $\sin(2x + 1)$ &nbsp; c) $\sqrt{4x + 1}$ &nbsp; d) $(1 - x)^7$ &nbsp; e) $\ln(x^2 + 1)$</p></div>
+            <div class="b-sol"><p>a) $3\mathrm{e}^{3x}$ &nbsp; b) $2\cos(2x + 1)$ &nbsp; c) $\tfrac{2}{\sqrt{4x + 1}}$ &nbsp; d) $-7(1 - x)^6$ &nbsp; e) $\tfrac{2x}{x^2 + 1}$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Differentieer: a) $(x^2 + 1)^5$ &nbsp; b) $\mathrm{e}^{-x^2}$ &nbsp; c) $\cos(\pi x)$ &nbsp; d) $\sqrt{9 - x^2}$</p></div>
+            <div class="b-sol"><p>a) $10x(x^2 + 1)^4$ &nbsp; b) $-2x\,\mathrm{e}^{-x^2}$ &nbsp; c) $-\pi\sin(\pi x)$ &nbsp; d) $-\tfrac{x}{\sqrt{9 - x^2}}$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bepaal de raaklijn aan $f(x) = \mathrm{e}^{-x^2}$ in $x = 1$.</p></div>
+            <div class="b-sol"><p>$f(1) = \mathrm{e}^{-1}$, $f'(x) = -2x\,\mathrm{e}^{-x^2}$, $f'(1) = -2\mathrm{e}^{-1}$. $t(x) = \mathrm{e}^{-1} - 2\mathrm{e}^{-1}(x - 1) = \tfrac{3 - 2x}{\mathrm{e}} \approx 1{,}104 - 0{,}736x$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Thee koelt af volgens $T(t) = 20 + 60\,\mathrm{e}^{-0{,}1t}$ ($T$ in °C, $t$ in minuten). Hoe snel koelt hij in het begin af, hoe snel na 10 minuten? Interpreteer het teken.</p></div>
+            <div class="b-sol"><p>$T'(t) = 60 \cdot (-0{,}1)\,\mathrm{e}^{-0{,}1t} = -6\,\mathrm{e}^{-0{,}1t}$. $T'(0) = -6$ °C/min, $T'(10) = -6\,\mathrm{e}^{-1} \approx -2{,}2$ °C/min.
+                Negatief, omdat de temperatuur daalt; het afkoelen gaat langzamer naarmate de thee dichter bij de kamertemperatuur komt.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bewijs de kettingregel voor een lineaire binnenste functie: $\left(g(ax + b)\right)' = a \cdot g'(ax + b)$ voor $a \neq 0$.</p></div>
+            <div class="b-hint"><p>Vermenigvuldig teller en noemer van het differentiequotiënt met $a$ en stel $k = ah$.</p></div>
+            <div class="b-sol"><p>$\dfrac{g(a(x + h) + b) - g(ax + b)}{h} = a \cdot \dfrac{g(ax + b + ah) - g(ax + b)}{ah} = a \cdot \dfrac{g(z + k) - g(z)}{k}$ met $z = ax + b$ en $k = ah$.</p>
+                <p>Voor $h \to 0$ gaat ook $k \to 0$, en de breuk gaat naar $g'(z) = g'(ax + b)$.</p></div>
+        </div>
+        </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3" data-ph="f'(0) ="><p class="b-q-text">$f(x) = \mathrm{e}^{3x}$. Bereken $f'(0)$.</p><div class="b-sol"><p>$3\mathrm{e}^0 = 3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="g'(2) ="><p class="b-q-text">$g(x) = \ln(3x - 5)$. Bereken $g'(2)$.</p><div class="b-sol"><p>$\tfrac{3}{6 - 5} = 3$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Wat is $\left(\sin(2x)\right)'$?</p><div class="b-mc"><button>$\cos(2x)$</button><button>$2\cos(2x)$</button><button>$2\cos x$</button></div><div class="b-sol"><p>Vergeet de afgeleide 2 van de binnenste functie niet.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Beide regels samen" data-toc-k="3" data-toc-short="3 Samen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Productregel en kettingregel samen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De concentratie $c(t) = 10t \cdot \mathrm{e}^{-0{,}5t}$ is een product, en de tweede factor is een samengestelde functie.
+                Je hebt dus beide regels nodig: buiten de productregel, binnen voor $\mathrm{e}^{-0{,}5t}$ de kettingregel.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · ZO PAK JE HET AAN</div>
+            <div class="b-text">
+                    <ol>
+                        <li><b>Structuur herkennen:</b> is de formule eerst een som, een product of een samengestelde functie? Werk van buiten naar binnen.</li>
+                        <li><b>Differentiëren:</b> productregel voor het product, daarbinnen voor elke samengestelde factor de kettingregel.</li>
+                        <li><b>Vereenvoudigen:</b> gemeenschappelijke factoren zoals $\mathrm{e}^{-0{,}5t}$ buiten haakjes halen. Omdat $\mathrm{e}^{z} > 0$ voor elke $z$ geldt, is $f'(x) = 0$ precies als de rest nul is (een product is nul als een factor nul is).</li>
+                    </ol>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Controle met CAS:</b> laat de afgeleide uitrekenen en vergelijk die met de jouwe, het liefst in twee of drie ingevulde punten. Verschillende vormen van een formule kunnen dezelfde functie zijn.</p>
+            <p class="b-note"><b>Bateman-functie:</b> krommen van de vorm $a\,t\,\mathrm{e}^{-bt}$ beschrijven in de farmacologie ruwweg hoe een werkzame stof eerst wordt opgenomen en daarna afgebroken.</p>
+        </aside>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · DE HOOGSTE CONCENTRATIE</div>
+            <div class="b-text"><p>Wanneer bereikt $c(t) = 10t \cdot \mathrm{e}^{-0{,}5t}$ haar grootste waarde, en hoe groot is die?</p></div>
+            <div class="b-sol"><p>$c'(t) = 10\,\mathrm{e}^{-0{,}5t} + 10t \cdot (-0{,}5)\,\mathrm{e}^{-0{,}5t} = 10\,\mathrm{e}^{-0{,}5t}\,(1 - 0{,}5t)$.</p>
+                <p>$c'(t) = 0 \iff t = 2$. Daarvoor is $c' > 0$, daarna $c' < 0$. <span class="b-res">Na 2 uur is $c(2) = 20\,\mathrm{e}^{-1} \approx 7{,}36$ mg/l het grootst.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · EEN BEWIJS DOOR TE DIFFERENTIËREN</div>
+            <div class="b-text"><p>Laat met de kettingregel zien dat $f(x) = \sin^2 x + \cos^2 x$ constant is, en bepaal de constante.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2\sin x \cdot \cos x + 2\cos x \cdot (-\sin x) = 0$ voor alle $x$. Een functie met afgeleide 0 is constant.</p>
+                <p>$f(0) = 0 + 1 = 1$, dus <span class="b-res">$\sin^2 x + \cos^2 x = 1$</span> voor alle $x$, de „goniometrische Pythagoras”.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Differentieer en vereenvoudig door buiten haakjes te halen: a) $x^2 \mathrm{e}^{-x}$ &nbsp; b) $x\sqrt{2x + 1}$ &nbsp; c) $\mathrm{e}^{2x}\sin(3x)$</p></div>
+            <div class="b-sol"><p>a) $(2x - x^2)\,\mathrm{e}^{-x}$ &nbsp; b) $\sqrt{2x + 1} + \tfrac{x}{\sqrt{2x + 1}} = \tfrac{3x + 1}{\sqrt{2x + 1}}$ &nbsp; c) $\mathrm{e}^{2x}\left(2\sin(3x) + 3\cos(3x)\right)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bij een ander medicijn geldt $c(t) = 8t \cdot \mathrm{e}^{-0{,}25t}$. Wanneer is de concentratie het grootst, en hoe groot is ze dan?</p></div>
+            <div class="b-sol"><p>$c'(t) = 8\,\mathrm{e}^{-0{,}25t}(1 - 0{,}25t) = 0 \iff t = 4$. $c(4) = 32\,\mathrm{e}^{-1} \approx 11{,}8$ mg/l na 4 uur.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bepaal alle punten waarin $f(x) = \mathrm{e}^{x}\sin x$ op het interval $[0, 2\pi]$ een horizontale raaklijn heeft.</p></div>
+            <div class="b-sol"><p>$f'(x) = \mathrm{e}^x(\sin x + \cos x) = 0 \iff \sin x = -\cos x$: $x = \tfrac{3\pi}{4}$ en $x = \tfrac{7\pi}{4}$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Verbinden met natuurkunde:</b> een veer trilt volgens $s(t) = 2\sin(3t)$. Bepaal $v(t) = s'(t)$ en $a(t) = v'(t)$ en laat zien dat $a(t) = -9\,s(t)$ geldt.</p></div>
+            <div class="b-sol"><p>$v(t) = 6\cos(3t)$, $a(t) = -18\sin(3t) = -9 \cdot 2\sin(3t) = -9\,s(t)$. De versnelling is tegengesteld aan de uitwijking en evenredig met haar: een harmonische trilling.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Leid de quotiëntregel af door $\tfrac{u}{v} = u \cdot v^{-1}$ te schrijven en de productregel en de kettingregel toe te passen. Zonder hulpmiddelen vraagt het leerplan haar niet, maar de afleiding laat zien hoeveel er in de twee regels zit.</p></div>
+            <div class="b-sol"><p>$\left(u \cdot v^{-1}\right)' = u' v^{-1} + u \cdot (-1)v^{-2} \cdot v' = \tfrac{u'}{v} - \tfrac{uv'}{v^2} = \dfrac{u'v - uv'}{v^2}$</p></div>
+        </div>
+        </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">$c(t) = 10t \cdot \mathrm{e}^{-0{,}5t}$. Na hoeveel uur is $c$ het grootst?</p><div class="b-sol"><p>$1 - 0{,}5t = 0$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f'(0) ="><p class="b-q-text">$f(x) = x\,\mathrm{e}^{2x}$. Bereken $f'(0)$.</p><div class="b-sol"><p>$f'(x) = (1 + 2x)\,\mathrm{e}^{2x}$, dus 1</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="getal"><p class="b-q-text">Hoe groot is de afgeleide van $\sin^2 x$ in het punt $\tfrac{\pi}{4}$?</p><div class="b-sol"><p>$2\sin\tfrac{\pi}{4}\cos\tfrac{\pi}{4} = 2 \cdot \tfrac12 = 1$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Differentieer zonder hulpmiddelen: a) $\tfrac{x^3}{3} - 4\sqrt{x}$ &nbsp; b) $x\,\mathrm{e}^{2x}$ &nbsp; c) $\ln(5x)$ &nbsp; d) $\sin^2 x$</p></div>
+            <div class="b-sol"><p>a) $x^2 - \tfrac{2}{\sqrt{x}}$ &nbsp; b) $(1 + 2x)\,\mathrm{e}^{2x}$ &nbsp; c) $\tfrac{5}{5x} = \tfrac1x$ &nbsp; d) $2\sin x \cos x$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Differentieer $f(x) = (2x - 1)^4$ op twee manieren: met de kettingregel en met de productregel voor $(2x - 1)^2 \cdot (2x - 1)^2$. Vergelijk.</p></div>
+            <div class="b-sol"><p>Kettingregel: $4(2x - 1)^3 \cdot 2 = 8(2x - 1)^3$. Productregel met $u = v = (2x - 1)^2$ en $u' = v' = 2(2x - 1) \cdot 2 = 4(2x - 1)$:
+                $f' = u'v + uv' = 2 \cdot 4(2x - 1) \cdot (2x - 1)^2 = 8(2x - 1)^3$. Beide manieren geven dezelfde uitkomst.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Voor welke $k$ heeft $f(x) = \mathrm{e}^{kx}$ in het punt 0 helling 3? Geef daar de raaklijn.</p></div>
+            <div class="b-sol"><p>$f'(x) = k\,\mathrm{e}^{kx}$, $f'(0) = k = 3$. Raaklijn $y = 3x + 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Laat zien dat voor elke differentieerbare functie $g$ geldt: $\left(\mathrm{e}^{g(x)}\right)' = g'(x) \cdot \mathrm{e}^{g(x)}$. Bepaal daarmee de punten in $[0, 2\pi]$ waarin $f(x) = \mathrm{e}^{\sin x}$ een horizontale raaklijn heeft.</p></div>
+            <div class="b-sol"><p>Kettingregel met de buitenste functie $\mathrm{e}^z$, waarvan de afgeleide weer $\mathrm{e}^z$ is. $f'(x) = \cos x \cdot \mathrm{e}^{\sin x} = 0 \iff \cos x = 0$: $x = \tfrac{\pi}{2}$ en $x = \tfrac{3\pi}{2}$.</p></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: de nieuwe methode van Leibniz" data-toc-k="X" data-toc-short="Leibniz">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>De „nieuwe methode” van Leibniz uit 1684</h2>
+    <div class="b-row">
+            <div class="b-text">
+            <p>In oktober 1684 verscheen in het Leipziger tijdschrift „Acta Eruditorum” een artikel van maar zeven bladzijden van Gottfried Wilhelm Leibniz, met de omslachtige titel
+                „Nova methodus pro maximis et minimis …”, een nieuwe methode voor maxima en minima. Het was de eerste gedrukte uiteenzetting van de differentiaalrekening.</p>
+            <p>Leibniz schreef daarin regels op die jij in dit hoofdstuk hebt geleerd: voor een product geldt $\mathrm{d}(xv) = x\,\mathrm{d}v + v\,\mathrm{d}x$, en daarnaast regels voor quotiënten en machten.
+                Zijn notatie met $\mathrm{d}x$ en $\mathrm{d}y$ gebruiken we nog steeds, ook omdat ze de kettingregel bijna vanzelf verklaart.</p>
+            <p>Het artikel was zo beknopt dat bijna niemand het begreep. Pas de broers Jakob en Johann Bernoulli werkten de methode uit en maakten haar in heel Europa bekend.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> G. W. Leibniz: „Nova methodus pro maximis et minimis, itemque tangentibus …”, Acta Eruditorum, Leipzig, oktober 1684, p. 467–473.</p></aside>
+        </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>PRODUCTREGEL</h4><p>$(uv)' = u'v + uv'$, bewezen met het differentiequotiënt.</p></div>
+        <div><p>$(x^2 \mathrm{e}^x)' = (x^2 + 2x)\,\mathrm{e}^x$</p></div></div>
+    <div class="b-rueck"><div><h4>KETTINGREGEL</h4><p>$\left(u(v(x))\right)' = u'(v(x)) \cdot v'(x)$: afgeleide buiten maal afgeleide binnen.</p></div>
+        <div><p>$\left(\ln(3x - 5)\right)' = \tfrac{3}{3x - 5}$ · $\left(\sqrt[3]{x^2 - 1}\right)' = \tfrac{2x}{3\sqrt[3]{(x^2 - 1)^2}}$</p></div></div>
+    <div class="b-rueck"><div><h4>LINEAIRE BINNENFUNCTIE</h4><p>$\left(g(ax + b)\right)' = a \cdot g'(ax + b)$</p></div>
+        <div><p>$\left(\mathrm{e}^{-0{,}1t}\right)' = -0{,}1\,\mathrm{e}^{-0{,}1t}$</p></div></div>
+    <div class="b-rueck"><div><h4>BUITEN HAAKJES HALEN</h4><p>Haal de gemeenschappelijke factor $\mathrm{e}^{\ldots}$ buiten haakjes, die is nooit 0: $f'(x) = 0$ alleen als de rest 0 is.</p></div>
+        <div><p>$c'(t) = 10\,\mathrm{e}^{-0{,}5t}(1 - 0{,}5t)$: maximum bij $t = 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="1" data-ph="f'(0) ="><p class="b-q-text">$f(x) = x\,\mathrm{e}^x$. Bereken $f'(0)$.</p><div class="b-sol"><p>$(1 + 0)\,\mathrm{e}^0 = 1$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="getal"><p class="b-q-text">Hoe groot is de afgeleide van $\sin(2x)$ in het punt 0?</p><div class="b-sol"><p>$2\cos 0 = 2$</p></div></div>
+            <div class="b-q" data-ans="2/3" data-tol="0.001" data-ph="f'(2) ="><p class="b-q-text">$f(x) = \sqrt{4x + 1}$. Bereken $f'(2)$.</p><div class="b-sol"><p>$f'(x) = \tfrac{2}{\sqrt{4x + 1}}$, $f'(2) = \tfrac23$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,368" data-tol="0.001" data-ph="x ="><p class="b-q-text">Waar heeft $x \ln x$ een horizontale raaklijn (drie decimalen)?</p><div class="b-sol"><p>$x = \mathrm{e}^{-1} \approx 0{,}368$</p></div></div>
+            <div class="b-q" data-ans="-0,736" data-tol="0.001" data-ph="m ="><p class="b-q-text">Welke helling heeft $\mathrm{e}^{-x^2}$ in het punt 1 (drie decimalen)?</p><div class="b-sol"><p>$-2\mathrm{e}^{-1} \approx -0{,}736$</p></div></div>
+            <div class="b-q" data-ans="7,358" data-tol="0.002" data-ph="mg/l"><p class="b-q-text">Hoe groot is de hoogste concentratie van $c(t) = 10t \cdot \mathrm{e}^{-0{,}5t}$ (drie decimalen)?</p><div class="b-sol"><p>$c(2) = 20\,\mathrm{e}^{-1} \approx 7{,}358$</p></div></div>
+        </div>
+        </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-e-ln-sin-produktregel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">eˣ, ln x, sin x, PRODUCTREGEL</span><span class="b-lab-what">20 opgaven met uitwerkingen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DIFFERENTIEERREGELS</span><span class="b-lab-what">20 opgaven met uitwerkingen (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DIFFERENTIAALLAB</span><span class="b-lab-what">Functies en hun afgeleiden</span></span></a>
+        </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 12, Leistungskurs · leergebied 2, volgens het Saksische leerplan wiskunde van het Berufliches Gymnasium (2026).</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-nl/gy11.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-nl/gy11lk.js"></script>
+</body>
+</html>
