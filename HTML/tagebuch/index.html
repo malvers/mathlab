@@ -279,6 +279,40 @@ textarea.hand.multi { cursor: default; }
 /* the birthday celebration above the book (z-index under the sheets) */
 .fest { position: absolute; left: 0; top: 0; z-index: 12; pointer-events: none; opacity: 0; transition: opacity .6s; }
 .fest.on { opacity: 1; }
+/* the brass play button (script: playKey): while the browser keeps a show's sound back, a round button of dark, aged brass
+   lies over the show - a bevelled rim lit from the upper left and darker below, a domed face of spun brass, the play sign
+   engraved - with a small brass plate under it saying what it does; its glow breathes and a soft ring goes out from it
+   (Doc, 29.11.2026: "Muss natürlich der Play-Button aus Messing sein, ne? ... Dunkles Messing."). Left/top are the disc's
+   centre; it fades in a moment after the show begins and goes as soon as sound is allowed */
+.pk { --pk-d: clamp(60px, 5.2vw, 78px); position: fixed; z-index: 46; display: flex; flex-direction: column; align-items: center; gap: 9px;
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  opacity: 0; visibility: hidden; transform: translate(-50%, calc(var(--pk-d) / -2)) scale(.86);
+  transition: opacity .4s, transform .4s ease-in, visibility 0s .4s; }
+.pk.on { opacity: 1; visibility: visible; transform: translate(-50%, calc(var(--pk-d) / -2));
+  transition: opacity .7s .5s, transform .7s .5s cubic-bezier(.2, .9, .3, 1.25), visibility 0s; }
+.pk-disc { position: relative; display: block; width: var(--pk-d); height: var(--pk-d); border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .45), 0 7px 16px rgba(0, 0, 0, .38); transition: transform .15s, filter .2s; }
+.pk-disc svg { position: relative; display: block; width: 100%; height: 100%; }
+/* the pulse: a warm glow round the rim that breathes, and a thin ring going out from it */
+.pk-disc::before, .pk-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.pk-disc::before { animation: pk-glow 2.6s ease-in-out infinite; }
+.pk-disc::after { border: 2px solid rgba(232, 192, 112, .7); opacity: 0; animation: pk-ring 2.6s ease-out infinite; }
+@keyframes pk-glow { 0%, 100% { box-shadow: 0 0 8px 1px rgba(255, 190, 90, .3); } 50% { box-shadow: 0 0 24px 7px rgba(255, 196, 96, .7); } }
+@keyframes pk-ring { 0% { transform: scale(1); opacity: .75; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+.pk:hover .pk-disc, .pk:focus-visible .pk-disc { filter: brightness(1.14) saturate(1.08); }
+.pk:active .pk-disc { transform: scale(.94); filter: brightness(.95); }
+.pk:focus-visible { outline: none; }
+.pk:focus-visible .pk-disc { box-shadow: 0 0 0 3px rgba(245, 194, 66, .85), 0 7px 16px rgba(0, 0, 0, .38); }
+/* the plate: dark brass, brushed, a bevelled edge; the lettering cut into it (bright where the cut catches the light) */
+.pk-plate { display: flex; align-items: center; gap: .55em; white-space: nowrap; padding: .62em 1.05em .6em 1.25em; border-radius: 4px;
+  font: 700 11px / 1 Orbitron, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #f1dca0;
+  text-shadow: 0 -1px 0 rgba(22, 13, 2, .75), 0 1px 0 rgba(255, 226, 160, .14);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, rgba(0, 0, 0, .05) 1px 2px, rgba(255, 255, 255, 0) 2px 3px, rgba(0, 0, 0, .04) 3px 5px),
+    linear-gradient(180deg, #a27c3b 0%, #7c5b25 20%, #5f4518 52%, #6e501f 80%, #3c2a0b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 168, .45), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 0 0 1px rgba(32, 21, 5, .8), 0 2px 5px rgba(0, 0, 0, .45); }
+.pk-plate svg { width: auto; height: 1.25em; margin-top: -.1em; fill: currentColor; filter: drop-shadow(0 -1px 0 rgba(22, 13, 2, .75)); }
+@media (max-width: 700px) { .pk-plate { font-size: 10.5px; } }
+@media (prefers-reduced-motion: reduce) { .pk, .pk.on { transition: opacity .3s; } .pk-disc::before { animation: none; box-shadow: 0 0 16px 4px rgba(255, 196, 96, .5); } .pk-disc::after { animation: none; } }
 /* music on the book's days (script: wo) - the Christmas Oratorio in Advent and at Christmas, Mozart's Requiem on the Sunday of
    the dead: a portrait and an icon in pencil on the pages (they play and pause), and while it plays YouTube's player in a
    baroque frame over the book - the frame round the video, nothing over it */
@@ -4134,10 +4168,90 @@ ${edge}
      mirrored clicks as the clicks they stand for, so both copies restart and send the sparklers off together */
   const festReplica = () => { try { return window.top !== window && window.top.__deckReplica === true; } catch (e) { return false; } };
   let festSeenInput = false;
+  /* ---------- the brass play button (Doc, 29.11.2026: "dann müssen wir aber irgendwie das auch kenntlich machen, dass man da
+     einen Play-Button hat. Kommt da keiner auf die Idee, auf die Seite zu klicken, oder?" ... "Muss natürlich der Play-Button
+     aus Messing sein, ne? Das ist irgendwie cool aussieht. Dunkles Messing."): whenever a show wants to make a sound and the
+     browser keeps it back (nobody has clicked or typed on the page yet: festMayPlay), a round button of dark brass lies in
+     the middle of the show with a small plate under it (CSS .pk). Pressing it is the first click the sound waits for: it
+     gives the browser its consent, the show's own first-click path starts the sound (festLeave for the birthday's song, the
+     click of matchWait for Oct 31's crackle) - so a click anywhere else on the page still does the same - and it fades. It
+     goes as soon as sound is allowed, with its show, or when YouTube's player opens (that has its own button). One button
+     for every sound that waits; never in the beamer's copy of a deck (silent anyway). show(owner, label[, at]): at(rect of
+     the book) gives the disc's centre, the middle of the book (the birthday's ring) by default; hide(owner) only hides its
+     own, hide() any. ---------- */
+  const playKey = (() => {
+    let el = null, who = '', at = null;
+    /* dark brass: the rim (a bevel lit from the upper left, darker below), a groove, the domed face of spun brass with a
+       soft highlight, the play sign cut in (dark, with a bright lip below where the cut catches the light) */
+    const RINGS = Array.from({ length: 14 }, (_, i) => '<circle cx="50" cy="50" r="' + (5 + i * 2.5) + '" stroke="' + (i % 2 ? '#000' : '#fff')
+      + '" stroke-opacity="' + (i % 2 ? .07 : .045) + '"/>').join('');
+    const TRI = 'M41.5 32.5 L41.5 67.5 L70 50 Z';
+    const SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs>'
+      + '<radialGradient id="pkRim" cx="32%" cy="24%" r="85%"><stop offset="0" stop-color="#dcb970"/><stop offset=".3" stop-color="#a07a3a"/><stop offset=".66" stop-color="#654718"/><stop offset="1" stop-color="#2e1f08"/></radialGradient>'
+      + '<linearGradient id="pkBev" x1=".15" y1=".1" x2=".85" y2=".9"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".75"/><stop offset=".45" stop-color="#ffe9b0" stop-opacity="0"/><stop offset=".6" stop-color="#140c02" stop-opacity="0"/><stop offset="1" stop-color="#140c02" stop-opacity=".6"/></linearGradient>'
+      + '<radialGradient id="pkFace" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#b48a45"/><stop offset=".38" stop-color="#86642a"/><stop offset=".78" stop-color="#5a3f16"/><stop offset="1" stop-color="#433010"/></radialGradient>'
+      + '<radialGradient id="pkHi" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3cf" stop-opacity=".42"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="pkCut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1105"/><stop offset="1" stop-color="#3a280c"/></linearGradient></defs>'
+      + '<circle cx="50" cy="50" r="49" fill="url(#pkRim)"/>'
+      + '<circle cx="50" cy="50" r="46.6" fill="none" stroke="url(#pkBev)" stroke-width="3.4"/>'
+      + '<circle cx="50" cy="50" r="48.6" fill="none" stroke="#1c1204" stroke-opacity=".6" stroke-width=".9"/>'
+      + '<circle cx="50" cy="50" r="41.4" fill="#221706"/>'
+      + '<circle cx="50" cy="50" r="40.4" fill="url(#pkFace)"/>'
+      + '<g fill="none" stroke-width=".8">' + RINGS + '</g>'
+      + '<ellipse cx="38" cy="31" rx="21" ry="12" transform="rotate(-32 38 31)" fill="url(#pkHi)"/>'
+      + '<circle cx="50" cy="50" r="40.4" fill="none" stroke="#f0d592" stroke-opacity=".28" stroke-width=".9" transform="translate(.5 .7)"/>'
+      + '<path d="' + TRI + '" fill="#f2d890" fill-opacity=".5" stroke="#f2d890" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round" transform="translate(.9 1.3)"/>'
+      + '<path d="' + TRI + '" fill="url(#pkCut)" stroke="url(#pkCut)" stroke-width="3" stroke-linejoin="round"/></svg>';
+    /* a small eighth note in front of the plate's words (drawn: Orbitron has no music glyphs) */
+    const NOTE = '<svg viewBox="0 0 12 16" aria-hidden="true"><ellipse cx="3.7" cy="12.6" rx="3" ry="2.15" transform="rotate(-22 3.7 12.6)"/>'
+      + '<rect x="5.55" y="1" width="1.35" height="11.7"/><path d="M6.9 1 C7.4 3.3 10.7 4.3 10.7 7.5 C10.7 8.7 10.2 9.7 9.6 10.3 C10.2 8.2 9.2 6.2 6.9 5.5 Z"/></svg>';
+    function make() {
+      el = document.createElement('button'); el.type = 'button'; el.className = 'pk';
+      el.innerHTML = '<span class="pk-disc">' + SVG + '</span><span class="pk-plate">' + NOTE + '<span></span></span>';
+      /* the press is a click like any other (the capture listeners below and festLeave act on it); here only the audio is
+         woken inside the gesture, which some browsers (Safari) want */
+      el.addEventListener('click', () => { if (festAc && festAc.state === 'suspended') festAc.resume(); hide(); });
+      document.body.appendChild(el);
+      window.addEventListener('resize', place);
+    }
+    function place() {
+      if (!el || !who) return;
+      const b = $('#bookwrap').getBoundingClientRect(), p = at ? at(b) : [b.left + b.width / 2, b.top + b.height / 2];
+      el.style.left = Math.round(p[0]) + 'px'; el.style.top = Math.round(p[1]) + 'px';
+    }
+    function show(owner, label, where) {
+      if (festReplica() || festMayPlay()) return;
+      if (!el) make();
+      who = owner; at = where || null;
+      el.querySelector('.pk-plate > span').textContent = label;
+      el.title = label; el.setAttribute('aria-label', label);
+      /* placed now and again once the pages are laid out: on arrival the book may still be building */
+      place(); requestAnimationFrame(() => requestAnimationFrame(place)); setTimeout(place, 400);
+      el.classList.add('on');
+    }
+    function hide(owner) {
+      if (!who || (owner && owner !== who)) return;
+      who = ''; el.classList.remove('on');
+    }
+    /* any click or key that gives the browser its consent ends the wait - the shows start their sound on it themselves; a
+       suspended audio context is woken inside that gesture. Not modifier keys and Cmd/Ctrl shortcuts (a screenshot with Cmd
+       Shift 4 keeps the button in the picture), as festLeave */
+    ['click', 'keydown'].forEach(t => document.addEventListener(t, e => {
+      if (t === 'keydown' && (e.metaKey || e.ctrlKey || /^(Shift|Meta|Alt|Control|CapsLock|Fn|OS)$/.test(e.key || ''))) return;
+      if (!festMayPlay()) return;
+      if (festAc && festAc.state === 'suspended') festAc.resume();
+      hide();
+    }, true));
+    return { show, hide };
+  })();
+  /* the birthday's song waits for the first press (the brass button or anywhere on the page): set when the show began while
+     the browser kept sound back (the beamer's copy: before any mirrored click), so both copies count that press alike */
+  let festWait = false;
   function festSongStart() {
     festSongOn = true; festSongBlocked = false;
     if (!(festReplica() ? festSeenInput : festMayPlay())) { festSongOn = false; festSongBlocked = true; return; }   /* waits for the first click (festLeave) */
     if (festReplica()) return;   /* the beamer's copy: silent */
+    playKey.hide('fest');   /* the song plays (the browser's consent came some other way): nothing left to press */
     const go = () => { if (festSongOn && !festPlay(FEST_SONG, .06)) festSongOn = false; };
     const k = festTracks[FEST_SONG.src];
     if (k && k.buf) go(); else { const p = festLoad(FEST_SONG); if (p) p.then(go); else festSongOn = false; }
@@ -4185,24 +4299,33 @@ ${edge}
     /* modifier keys and Cmd/Ctrl shortcuts leave the show running - a screenshot with Cmd Shift 4, copying (Doc,
        25.11.2026: "ich kann keinen SS machen da JEDER Click genommen wird (so cmd shift 4)") */
     if (e.type === 'keydown' && (e.metaKey || e.ctrlKey || /^(Shift|Meta|Alt|Control|CapsLock|Fn|OS)$/.test(e.key || ''))) return;
-    const seen = festSeenInput;
     festSeenInput = true;
     if (e.target && e.target.closest && e.target.closest('.wo')) return;   /* the oratorio's label: its own buttons */
-    if (sunOn && !sunEnd && matchWait && e.type === 'pointerdown') return;   /* Oct 31's first click is for the sound (matchWait) */
+    /* a click, or Enter / Space on the brass play button (playKey): a press that can be for the sound */
+    const press = e.type === 'pointerdown' || !!(e.target && e.target.closest && e.target.closest('.pk'));
+    if (sunOn && !sunEnd && matchWait && press) return;   /* Oct 31's first click is for the sound (matchWait) */
     if (sunOn) { if (!sunEnd) sunEnd = performance.now(); return; }   /* the Sunday surprise: gone at once (sunDraw) */
     if (!festRaf || festLeaveT >= 0 || settings.fest === 'blueten' || !festEmit.length) return;
     if (e.type === 'keydown' && (/^x$/i.test(e.key || '') || festKeys().includes((e.key || '').toLowerCase()))) return;   /* those start it */
-    /* the book opened on the birthday by itself, and the browser kept the song back until the first click: that click starts
-       the show once more, now with the song; the next one sends them off */
-    if (e.type === 'pointerdown' && festSongBlocked && (!festReplica() || !seen)) { festSongBlocked = false; festStart(); return; }
+    /* the book opened on the birthday by itself, and the browser kept the song back: the first press - on the brass button
+       (playKey) or anywhere on the page - is for the song, not the goodbye. Before the song's cue the dance simply goes on
+       and the song comes on cue; once the cue has passed in silence the show starts once more, now with the song. The next
+       press sends them off */
+    if (press && festWait) {
+      festWait = false; playKey.hide('fest');
+      if (festSongBlocked) { festSongBlocked = false; festStart(); return; }
+      if (!festSongOn) return;
+    }
     festLeaveT = (performance.now() - festT0) / 1000;
+    festWait = false; playKey.hide('fest');
     festFade(FEST_SONG, 1.2);
     if (festMayPlay() && !festReplica()) festPlay(FEST_BYE, FEST_BYE.delay);
   }
   document.addEventListener('pointerdown', e => { festLastDown = performance.now(); festLeave(e); }, true);
   /* a click that came without its pointerdown (the deck replaying the presenter's clicks in the beamer's copy) counts as one */
   let festLastDown = -1e9;
-  document.addEventListener('click', e => { if (performance.now() - festLastDown > 800) festLeave({ type: 'pointerdown' }); }, true);
+  /* (not the brass play button's: Enter or Space there clicks it without a pointerdown, and the key has done its part) */
+  document.addEventListener('click', e => { if (performance.now() - festLastDown > 800 && !(e.target && e.target.closest && e.target.closest('.pk'))) festLeave({ type: 'pointerdown' }); }, true);
   document.addEventListener('keydown', festLeave, true);
   function festStart() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4211,6 +4334,10 @@ ${edge}
     festEmit = []; festMeasured = false;   /* the places follow on the first frame (festMeasure) */
     festGlints = []; festLeaveT = -1; festLeaveFrom = []; festSongStop(); festSongBlocked = false;
     if (settings.fest !== 'blueten') { festLoad(FEST_SONG); festLoad(FEST_BYE); }
+    /* nobody has clicked or typed yet, so the browser will keep the song back: the brass button says that a press plays it */
+    festWait = settings.fest !== 'blueten' && !(festReplica() ? festSeenInput : festMayPlay());
+    playKey.hide();
+    if (festWait) playKey.show('fest', 'Musik abspielen');
     fest.classList.add('on');
     cancelAnimationFrame(festRaf); festRaf = requestAnimationFrame(festDraw);
   }
@@ -4365,7 +4492,7 @@ ${edge}
       c.globalCompositeOperation = 'source-over';
     }
     if (live || festParts.length || festGlints.length) festRaf = requestAnimationFrame(festDraw);
-    else { festRaf = 0; fest.classList.remove('on'); c.clearRect(0, 0, W, H); }
+    else { festRaf = 0; festWait = false; playKey.hide('fest'); fest.classList.remove('on'); c.clearRect(0, 0, W, H); }
   }
 
   /* ---------- the Sunday surprise (Doc, 25.11.2026: "Grateful jeden Tag eine Überraschung animiert" ... "mach erstmal nur
@@ -4504,7 +4631,7 @@ ${edge}
      allows sound (after a click or a key on the page) */
   const MATCH_HIT = 2.03;
   let matchSnd = null, matchWait = false;
-  function matchStop() { matchWait = false; if (matchSnd) { matchSnd.stop(); matchSnd = null; } }
+  function matchStop() { matchWait = false; playKey.hide('match'); if (matchSnd) { matchSnd.stop(); matchSnd = null; } }
   function matchSound(sceneT0) {
     if (!window.AudioContext || festReplica() || !festMayPlay()) return null;
     const ac = festAc = festAc || new AudioContext(); ac.resume();
@@ -4544,15 +4671,20 @@ ${edge}
   }
   document.addEventListener('visibilitychange', () => { if (matchSnd) matchSnd.level(document.hidden ? 0 : 1); });
   /* on the click (not its pointerdown: a touch grants sound only as it lifts) */
-  document.addEventListener('click', () => { if (matchWait && sunOn && !sunEnd) { matchWait = false; matchSnd = matchSound(sunT0); } }, true);
+  /* the brass button (playKey) is such a click too */
+  document.addEventListener('click', () => { if (matchWait && sunOn && !sunEnd) { matchWait = false; playKey.hide('match'); matchSnd = matchSound(sunT0); } }, true);
   /* the clock starts at once; until the module is there the canvas stays empty, so every copy shows the same moment */
   function sonderSetup(day, now) {
     const B = sonderBox(), tok = ++sonderTok;
     sunScene = () => { }; sunDim = false; sunT0 = now; sunVeil = true;   /* a special day's scene darkens the page */
     matchStop();
     /* the book opened on Oct 31 by itself: no sound yet - the first click brings the crackle and leaves the matches burning
-       (festLeave), as the birthday's song waits for it */
-    if (sonderKey(day) === 'streichhoelzer') { matchSnd = matchSound(now); matchWait = !matchSnd && !festReplica() && !!window.AudioContext; }
+       (festLeave), as the birthday's song waits for it - and the brass button (playKey) shows that a press brings the sound */
+    if (sonderKey(day) === 'streichhoelzer') {
+      matchSnd = matchSound(now); matchWait = !matchSnd && !festReplica() && !!window.AudioContext;
+      /* low in the middle, between the two sticks: the heads and their flame meet in the middle of the book */
+      if (matchWait) playKey.show('match', 'Ton einschalten', b => [b.left + b.width / 2, b.top + b.height * .67]);
+    }
     if (sonderScene) { sonderScene.destroy(); sonderScene = null; }
     sonderLoad().then(m => {
       if (tok !== sonderTok || !sunOn || sunArgs !== day) return;
@@ -5145,6 +5277,7 @@ ${edge}
     c.setTransform(festDpr, 0, 0, festDpr, 0, 0);
     c.clearRect(0, 0, W, H);
     if (matchSnd && A < 1) matchSnd.level(A);
+    if (sunEnd) playKey.hide('match');   /* the scene goes (a key, a page turn): its button with it */
     if (A <= 0) { matchStop(); document.body.classList.remove('fest-veil'); sunOn = 0; sunScene = null; sunDim = false; stage.classList.remove('sun-candles'); fest.classList.remove('on'); return; }
     c.save(); c.globalAlpha = A; sunScene(c, t, A); c.restore();
     festRaf = requestAnimationFrame(sunDraw);
@@ -5487,6 +5620,7 @@ ${edge}
     const [vw, vh] = woPlace(), v = woSpec.v;
     [woBox, woDim, woPlate, woClose].forEach(e => e.classList.toggle('slow', !!slow));   /* opened by itself: it fades in slowly */
     if (matchSnd) matchSnd.duck(true);   /* the matches' crackle under the song */
+    playKey.hide();   /* YouTube's player brings its own play button */
     woBox.classList.add('on', 'loading'); woPlate.classList.add('on'); woClose.classList.add('on');
     if (!woSpec.show) woDim.classList.add('on');   /* the theatre brings its own light */
     if (woYT && woReady) {
