@@ -11,7 +11,7 @@ APP="/Applications/DocBar.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-swiftc -O -o "$APP/Contents/MacOS/DocBar" main.swift docbarclient.swift -framework Cocoa
+swiftc -O -o "$APP/Contents/MacOS/DocBar" main.swift docbarclient.swift desktoptidy.swift -framework Cocoa
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -28,6 +28,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>Dr. Michael R. Alvers</string>
+  <key>NSAppleEventsUsageDescription</key><string>Beim „Aufräumen“ fragt DocBar den Finder nach den Schreibtisch-Symbolen und legt sie an die Unterkante – nur die Positionen, keine Datei wird verschoben.</string>
 </dict>
 </plist>
 PLIST

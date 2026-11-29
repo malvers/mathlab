@@ -82,6 +82,7 @@ final class PanelController: NSViewController {
     var onLaunch: ((DocBarMenu) -> Void)?
     var onQuit: (() -> Void)?
     var onUsage: (() -> Void)?
+    var onTidy: (() -> Void)?
 
     private let stack = NSStackView()
     /// Sections the user folded away; remembered between openings.
@@ -302,6 +303,10 @@ final class PanelController: NSViewController {
         }
 
         plan.append((separator(), 9))
+        // DocBar's own desktop job, right under DocPhoto: icons to the bottom edge (DesktopTidy).
+        plan.append((plainRow("Aufräumen", color: .labelColor,
+                              indent: Style.inset + 30, check: false) { [weak self] in self?.onTidy?() },
+                     Style.rowHeight))
         plan.append((plainRow("DocBar beenden", color: .labelColor,
                               indent: Style.inset + 30, check: false) { [weak self] in self?.onQuit?() },
                      Style.rowHeight))
@@ -543,11 +548,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.onQuit = { NSApp.terminate(nil) }
         panel.onRelayout = { [weak self] in self?.rebuildPanel() }
         panel.onUsage = { [weak self] in self?.refreshUsage() }
+        panel.onTidy = { [weak self] in
+            self?.popover.performClose(nil)
+            self?.tidyDesktop()
+        }
 
         // Lets the panel be opened without the mouse — handy for a hotkey later.
         DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("de.docalvers.docbar.open"), object: nil, queue: .main
         ) { [weak self] _ in self?.toggle() }
+        // "Aufräumen" without the mouse, the same way.
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("de.docalvers.docbar.tidy"), object: nil, queue: .main
+        ) { [weak self] _ in self?.tidyDesktop() }
 
         launchCompanionTools()
         refreshIcon(loadApps())
@@ -576,6 +589,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let cfg = NSWorkspace.OpenConfiguration()
             cfg.activates = false
             NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: app.launchPath), configuration: cfg)
+        }
+    }
+
+    /// "Aufräumen": desktop icons to the bottom edge of the main display (DesktopTidy), off the main thread -
+    /// the first run waits for Doc to let DocBar control Finder. Silent when it works, an alert when not.
+    private var tidyBusy = false
+    private func tidyDesktop() {
+        guard !tidyBusy else { return }
+        tidyBusy = true
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let error = DesktopTidy.run()
+            DispatchQueue.main.async {
+                self?.tidyBusy = false
+                guard let error = error else { return }
+                NSLog("DocBar tidy failed: %@", error)
+                let alert = NSAlert()
+                alert.messageText = "Aufräumen ging nicht"
+                alert.informativeText = error + (error.contains("-1743")
+                    ? "\n\nDocBar darf den Finder nicht steuern: Systemeinstellungen › Datenschutz & Sicherheit › Automation › DocBar › Finder einschalten."
+                    : "")
+                NSApp.activate(ignoringOtherApps: true)
+                alert.runModal()
+            }
         }
     }
 
