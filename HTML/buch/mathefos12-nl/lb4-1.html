@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde FOS 12 · Hoofdstuk 4.1 · Gebroken functies | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Polen en perforaties, asymptoten, quotiëntregel, volledig onderzoek. Hoofdstuk 4.1 van het interactieve leerboek Wiskunde · Fachoberschule 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 4.1 · LEERGEBIED 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 4.1 · LEERGEBIED 4 · MAART</p>
+            <h1>Gebroken functies</h1>
+            <p class="b-hero-lead">De huur per persoon in een studentenhuis, de beeldafstand van een lens, de werksnelheid van een enzym: waar door een grootheid wordt gedeeld, ontstaan <b>breuken met $x$ in de noemer</b>.
+                Hun grafieken hebben <b>polen</b>, waar ze naar oneindig schieten, en <b>asymptoten</b>, waar ze zich tegenaan vlijen. Je leert ze te onderzoeken
+                en te differentiëren met de <b>quotiëntregel</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">BIOLOGIE</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["10*x/(2+x)","10"]' data-labels='["v",""]' data-lat="[14]" data-x="-0.5,20" data-y="-0.5,11.5" data-pts="[[2,5]]" data-xl="S" data-yl="v" data-h="240" data-aria="Verzadigingskromme van een enzym, die de horizontale asymptoot v = 10 nadert"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>het <b>domein</b> bepalen en <b>polen</b> onderscheiden van <b>perforaties</b></li>
+                <li>het <b>gedrag op oneindig</b> onderzoeken en <b>verticale</b> en <b>horizontale asymptoten</b> geven</li>
+                <li>differentiëren met de <b>productregel</b> en de <b>quotiëntregel</b></li>
+                <li>gebroken functies <b>volledig onderzoeken</b>, hun bereik bepalen en oppervlakten berekenen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Voor welke $x$ is $\tfrac{1}{x - 3}$ niet gedefinieerd?</p><div class="b-sol"><p>De noemer wordt nul.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="waarde"><p class="b-q-text">Vereenvoudig $\tfrac{x^2 - 1}{x - 1}$ en vul $x = 4$ in.</p><div class="b-sol"><p>$x + 1 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="g ="><p class="b-q-text">Waar gaat $\tfrac{3x^2 + 1}{x^2 + 2}$ naartoe voor $x \to \infty$?</p><div class="b-sol"><p>Delen door $x^2$: 3</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Wat is de afgeleide van $x^2 \cdot x^3$?</p><div class="b-mc"><button>$6x^3$</button><button>$5x^4$</button><button>$x^5$</button></div><div class="b-sol"><p>Eerst samennemen: $(x^5)' = 5x^4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DE HUUR IN HET STUDENTENHUIS</div>
+            <div class="b-text"><p>Een woning kost € 600 per maand, de huur wordt gelijk verdeeld over $x$ personen.</p>
+                <ul><li>Stel de functie op voor de huur per persoon en teken haar voor $x = 1$ tot en met 10.</li><li>Wat gebeurt er bij heel veel personen? En wat als je $x$ naar 0 laat gaan, puur rekenkundig?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET VERZADIGDE ENZYM</div>
+            <div class="b-text"><p>Een enzym zet bij de substraathoeveelheid $S$ per seconde $v(S) = \dfrac{10S}{2 + S}$ moleculen om; dat is de grafiek hierboven.</p>
+                <ul><li>Bereken $v$ voor $S = 1$, 2, 10 en 100. Wat valt op?</li><li>Is er een maximale snelheid? Waarom wordt die nooit bereikt?</li></ul></div>
+            <span class="b-pair">→ Excursie</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EEN BREUK DIFFERENTIËREN</div>
+            <div class="b-text"><p>Gezocht is de afgeleide van $f(x) = \dfrac{x}{x + 1}$.</p>
+                <ul><li>Laat zien dat $f(x) = 1 - \dfrac{1}{x + 1}$, en differentieer zo.</li><li>Is teller en noemer differentiëren en delen een goed plan? Probeer het.</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MACHTEN-LAB</span><span class="b-lab-what">Ook negatieve exponenten (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Polen, perforaties, asymptoten" data-toc-k="1" data-toc-short="1 Asymptoten">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Waar de functie niet bestaat: polen en asymptoten</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De huur per persoon is $k(x) = \tfrac{600}{x}$. Hoe meer personen, hoe dichter ze bij 0 komt, zonder 0 te bereiken: de $x$-as is een <b>horizontale asymptoot</b>.
+                Voor $x \to 0$ groeit $k(x)$ boven elke grens uit. Bij $x = 0$ is $k$ niet gedefinieerd, de grafiek vlijt zich tegen de $y$-as: een <b>verticale asymptoot</b>.</p></div></div>
+            <div class="b-text"><p>Een <b>gebroken functie</b> is een quotiënt van twee veeltermfuncties, $f(x) = \tfrac{T(x)}{N(x)}$. Waar de noemer nul wordt, is ze niet gedefinieerd.
+                Is daar ook de teller nul, dan kun je vaak vereenvoudigen, en blijft er alleen een gat in de grafiek over. Anders heeft de grafiek daar een pool.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · POLEN, PERFORATIES, ASYMPTOTEN</div>
+                <div class="b-text">
+                    <p><b>Niet gedefinieerd:</b> in de nulpunten van de noemer. Eerst teller en noemer <b>ontbinden in factoren</b> en vereenvoudigen.</p>
+                    <p>Blijft de factor in de noemer staan: <b>pool</b> met verticale asymptoot, oneven multipliciteit met, even zonder tekenwisseling. Valt hij weg: <b>perforatie</b> (gat).</p>
+                    <p><b>Horizontale asymptoot:</b> graad van de teller kleiner dan die van de noemer: $y = 0$ · graden gelijk: $y = \tfrac{a}{b}$ met de kopcoëfficiënten $a$ en $b$ · graad van de teller groter: geen horizontale asymptoot</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Nulpunten</b> zijn de nulpunten van de teller die niet tegelijk plekken zijn waar de functie niet bestaat.</p>
+            <p class="b-note"><b>Vooruitblik:</b> is de graad van de teller 1 groter, dan nadert de grafiek een schuine lijn. Het interactieve onderdeel laat die zien met een staartdeling.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · TELLER EN NOEMER</div>
+        <p class="b-help" style="margin:0 0 12px">Bouw de functie uit lineaire factoren. Schuif een nulpunt van de teller precies op een nulpunt van de noemer en kijk hoe de pool een gat wordt.</p>
+        <div data-widget="bruchfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · POOL EN ASYMPTOOT</div>
+            <div class="b-text"><p>Onderzoek van $f(x) = \dfrac{2x + 1}{x - 1}$ het domein, de nulpunten, de polen en de asymptoten.</p></div>
+            <div class="b-sol"><p>$D_f = \mathbb{R} \setminus \{1\}$, nulpunt $x = -0{,}5$. Bij $x = 1$ is de teller 3: pool met tekenwisseling, asymptoot $x = 1$.</p>
+                <p>Graden gelijk: <span class="b-res">horizontale asymptoot $y = 2$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · PERFORATIE EN POOL</div>
+            <div class="b-text"><p>Onderzoek $f(x) = \dfrac{x^2 - x - 2}{x^2 - 4}$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(x - 2)(x + 1)}{(x - 2)(x + 2)} = \dfrac{x + 1}{x + 2}$ voor $x \neq 2$. Perforatie bij $x = 2$: <span class="b-res">gat $(2; 0{,}75)$</span>.</p>
+                <p>Pool $x = -2$ met tekenwisseling, nulpunt $x = -1$, asymptoot $y = 1$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal het domein en de polen: a) $\dfrac{3}{x + 4}$ &nbsp; b) $\dfrac{x}{x^2 - 9}$ &nbsp; c) $\dfrac{5}{x^2 + 1}$</p></div>
+            <div class="b-sol"><p>a) $\mathbb{R} \setminus \{-4\}$, pool bij $-4$ &nbsp; b) $\mathbb{R} \setminus \{-3, 3\}$, twee polen &nbsp; c) $D_f = \mathbb{R}$, geen pool</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef de horizontale asymptoot: a) $\dfrac{4x - 1}{2x + 3}$ &nbsp; b) $\dfrac{x + 1}{x^2 + 1}$ &nbsp; c) $\dfrac{3x^2}{x^2 - 1}$</p></div>
+            <div class="b-sol"><p>a) $y = 2$ &nbsp; b) $y = 0$ &nbsp; c) $y = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Onderzoek $f(x) = \dfrac{x^2 + 2x}{x^2 - 4}$ op perforaties, polen, nulpunten en asymptoten.</p></div>
+            <div class="b-sol"><p>$\dfrac{x(x + 2)}{(x - 2)(x + 2)} = \dfrac{x}{x - 2}$: gat $(-2; 0{,}5)$, pool bij 2, nulpunt 0, asymptoot $y = 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Vergelijk het gedrag van $f(x) = \dfrac{1}{x - 2}$ en $g(x) = \dfrac{1}{(x - 2)^2}$ in de buurt van $x = 2$.</p></div>
+            <div class="b-sol"><p>$f$: links $-\infty$, rechts $+\infty$, met tekenwisseling. $g$: aan beide kanten $+\infty$, zonder tekenwisseling, omdat de noemer een kwadraat is.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Geef een gebroken functie met een pool met tekenwisseling bij 3, het nulpunt $-1$ en de horizontale asymptoot $y = 2$.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld <span class="b-res">$f(x) = \dfrac{2(x + 1)}{x - 3}$</span>: kopcoëfficiënten 2 en 1.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">Waar heeft $\dfrac{2x + 1}{x - 1}$ haar pool?</p><div class="b-sol"><p>$x = 1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">Welke horizontale asymptoot heeft $\dfrac{4x - 1}{2x + 3}$?</p><div class="b-sol"><p>$\tfrac42$</p></div></div>
+        <div class="b-q" data-ans="0,75" data-ph="y ="><p class="b-q-text">Op welke hoogte ligt het gat van $\dfrac{x^2 - x - 2}{x^2 - 4}$ bij $x = 2$?</p><div class="b-sol"><p>$\tfrac{2 + 1}{2 + 2}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Productregel en quotiëntregel" data-toc-k="2" data-toc-short="2 Quotiëntregel">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Productregel en quotiëntregel</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(x^2 \cdot x^3)' = (x^5)' = 5x^4$. Factor voor factor gedifferentieerd zou $2x \cdot 3x^2 = 6x^3$ eruit komen, en dat is fout. Goed is:
+                $2x \cdot x^3 + x^2 \cdot 3x^2 = 5x^4$. Elke factor wordt één keer gedifferentieerd, terwijl de andere blijft staan. Dat is de <b>productregel</b>.</p></div></div>
+            <div class="b-text"><p>Een breuk $\tfrac{u}{v}$ kun je schrijven als product $u \cdot v^{-1}$. Productregel en kettingregel geven dan
+                $u' \cdot v^{-1} + u \cdot (-1) v^{-2} \cdot v' = \dfrac{u'v - uv'}{v^2}$, de <b>quotiëntregel</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · PRODUCTREGEL EN QUOTIËNTREGEL</div>
+                <div class="b-text">
+                    <p><b>Productregel:</b> $(u \cdot v)' = u' \cdot v + u \cdot v'$</p>
+                    <p><b>Quotiëntregel:</b> $\left(\dfrac{u}{v}\right)' = \dfrac{u' \cdot v - u \cdot v'}{v^2}$ voor $v \neq 0$</p>
+                    <p>De noemer $v^2$ <b>niet uitwerken</b>, alleen de teller vereenvoudigen. Het teken van $f'$ hangt dan alleen van de teller af.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Ezelsbruggetje:</b> „noemer keer afgeleide teller min teller keer afgeleide noemer, gedeeld door noemer in het kwadraat”.</p>
+            <p class="b-note"><b>Kortere weg:</b> staat in de teller alleen een getal, dan is $\left(\tfrac{c}{v}\right)' = -\tfrac{c \cdot v'}{v^2}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DIFFERENTIEERTRAINER</div>
+        <p class="b-help" style="margin:0 0 12px">Kies „Producten” of „Wortels en breuken”. Breuken typ je met haakjes, bijvoorbeeld <code>-3/(x-1)^2</code>.</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · ALTIJD DALEND</div>
+            <div class="b-text"><p>Differentieer $f(x) = \dfrac{2x + 1}{x - 1}$ en beschrijf het stijgen en dalen.</p></div>
+            <div class="b-sol"><p>$f'(x) = \dfrac{2(x - 1) - (2x + 1) \cdot 1}{(x - 1)^2} = \dfrac{-3}{(x - 1)^2}$</p>
+                <p>Altijd negatief: <span class="b-res">$f$ daalt op $\langle \leftarrow, 1 \rangle$ en op $\langle 1, \rightarrow \rangle$</span>, geen toppen.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · TELLER VEREENVOUDIGEN</div>
+            <div class="b-text"><p>Differentieer $f(x) = \dfrac{4x}{x^2 + 1}$.</p></div>
+            <div class="b-sol"><p>$u = 4x$, $v = x^2 + 1$: $f'(x) = \dfrac{4(x^2 + 1) - 4x \cdot 2x}{(x^2 + 1)^2}$</p>
+                <p><span class="b-res">$f'(x) = \dfrac{4 - 4x^2}{(x^2 + 1)^2}$</span>, nul bij $x = \pm 1$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Differentieer met de productregel: a) $x^2 (x + 3)$ &nbsp; b) $(2x - 1)(x^2 + 1)$</p></div>
+            <div class="b-sol"><p>a) $2x(x + 3) + x^2 = 3x^2 + 6x$ &nbsp; b) $2(x^2 + 1) + (2x - 1) \cdot 2x = 6x^2 - 2x + 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Differentieer met de quotiëntregel: a) $\dfrac{1}{x + 2}$ &nbsp; b) $\dfrac{x}{x + 1}$</p></div>
+            <div class="b-sol"><p>a) $-\dfrac{1}{(x + 2)^2}$ &nbsp; b) $\dfrac{(x + 1) - x}{(x + 1)^2} = \dfrac{1}{(x + 1)^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Differentieer $f(x) = \dfrac{x^2 + 1}{x - 2}$.</p></div>
+            <div class="b-sol"><p>$\dfrac{2x(x - 2) - (x^2 + 1)}{(x - 2)^2} = \dfrac{x^2 - 4x - 1}{(x - 2)^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Stel de raaklijn op aan $f(x) = \dfrac{4}{x^2 + 1}$ bij $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f(1) = 2$, $f'(x) = -\dfrac{8x}{(x^2 + 1)^2}$, $f'(1) = -2$: $t(x) = -2x + 4$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Onderzoek $f(x) = \dfrac{x^2}{x^2 - 4}$ op stijgen, dalen en toppen.</p></div>
+            <div class="b-sol"><p>$f'(x) = \dfrac{2x(x^2 - 4) - x^2 \cdot 2x}{(x^2 - 4)^2} = \dfrac{-8x}{(x^2 - 4)^2}$. Stijgend voor $x < 0$, dalend voor $x > 0$ (telkens zonder $\pm 2$): <span class="b-res">$H(0, 0)$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="-3" data-ph="f′(0) ="><p class="b-q-text">$f(x) = \dfrac{2x + 1}{x - 1}$: hoe groot is $f'(0)$?</p><div class="b-sol"><p>$\tfrac{-3}{1}$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f′(0) ="><p class="b-q-text">$f(x) = \dfrac{x}{x + 1}$: hoe groot is $f'(0)$?</p><div class="b-sol"><p>$\tfrac{1}{(0 + 1)^2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$\left(\dfrac{u}{v}\right)' = \ldots$</p><div class="b-mc"><button>$\dfrac{u'v - uv'}{v^2}$</button><button>$\dfrac{u'v + uv'}{v^2}$</button><button>$\dfrac{u'}{v'}$</button></div><div class="b-sol"><p>Quotiëntregel</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Volledig onderzoek" data-toc-k="3" data-toc-short="3 Onderzoek">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Toppen, bereik en oppervlakten</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \tfrac{4x}{x^2 + 1}$ heeft geen pool, want $x^2 + 1$ is nooit nul. Uit $f'(x) = \tfrac{4 - 4x^2}{(x^2 + 1)^2}$ volgen het maximum $H(1, 2)$ en het minimum $L(-1, -2)$.
+                Voor $x \to \pm\infty$ gaat $f(x) \to 0$. Groter dan 2 en kleiner dan $-2$ wordt $f$ dus nooit: het <b>bereik</b> is $[-2, 2]$.</p></div></div>
+            <div class="b-text"><p>Het volledige onderzoek gaat zoals bij veeltermfuncties, met twee aanvullingen: perforaties en polen komen meteen aan het begin, asymptoten vervangen het eenvoudige gedrag op oneindig.
+                De tweede afgeleide wordt vaak lang; dan helpen de GR en de toppen van de grafiek van $f'$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · ONDERZOEK VAN GEBROKEN FUNCTIES</div>
+                <div class="b-text">
+                    <p>1. Domein, perforaties en polen · 2. Symmetrie: $f(-x) = f(x)$ of $f(-x) = -f(x)$ · 3. Nulpunten en snijpunt met de $y$-as</p>
+                    <p>4. Asymptoten en gedrag bij de polen · 5. Toppen met de quotiëntregel · 6. Buigpunten, vaak met de GR</p>
+                    <p>7. <b>Bereik</b> uit extreme waarden, asymptoten en polen · 8. Grafiek · <b>oppervlakten:</b> primitieve, anders met de GR</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Let op bij de polen:</b> stijgen en dalen gelden alleen op intervallen zonder pool. $-\tfrac{3}{(x - 1)^2}$ daalt links en rechts van 1, maar niet „overal”.</p>
+            <p class="b-note"><b>Oppervlakten tot in het oneindige:</b> ook een onbegrensd vlakdeel kan een eindige oppervlakte hebben, zie opgave 14.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">AFBEELDING · EEN FUNCTIE ZONDER POOL</div>
+        <p class="b-help" style="margin:0 0 12px">$f(x) = \tfrac{4x}{x^2 + 1}$ met maximum, minimum en de drie buigpunten. De grafiek blijft in de strook tussen $y = -2$ en $y = 2$.</p>
+        <div data-widget="graph" data-fns='["4*x/(x^2+1)"]' data-labels='["f"]' data-lat="[4.2]" data-x="-6,6" data-y="-2.6,2.6" data-pts="[[1,2],[-1,-2],[0,0],[1.7321,1.7321],[-1.7321,-1.7321]]" data-h="260" data-aria="Puntsymmetrische grafiek met maximum, minimum en drie buigpunten, die de x-as nadert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · VOLLEDIG ONDERZOCHT</div>
+            <div class="b-text"><p>Onderzoek $f(x) = \dfrac{4x}{x^2 + 1}$ volledig. Er geldt $f''(x) = \dfrac{8x(x^2 - 3)}{(x^2 + 1)^3}$.</p></div>
+            <div class="b-sol"><p>$D_f = \mathbb{R}$, geen polen. $f(-x) = -f(x)$: puntsymmetrisch. Nulpunt 0, asymptoot $y = 0$. $H(1, 2)$, $L(-1, -2)$.</p>
+                <p>$f''(x) = 0$ bij $0$ en $\pm\sqrt3$: <span class="b-res">$B(0, 0)$, $B(\pm\sqrt3, \pm\sqrt3)$</span>. Bereik $[-2, 2]$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · OPPERVLAKTE MET DE MACHTSREGEL</div>
+            <div class="b-text"><p>Bereken de oppervlakte onder $f(x) = \dfrac{x^2 + 4}{x^2}$ boven $[1, 4]$.</p></div>
+            <div class="b-sol"><p>Splitsen: $f(x) = 1 + 4x^{-2}$, primitieve $F(x) = x - \tfrac4x$.</p>
+                <p>$F(4) - F(1) = 3 - (-3)$: <span class="b-res">$A = 6$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Onderzoek de symmetrie: a) $f(x) = \dfrac{x}{x^2 - 1}$ &nbsp; b) $g(x) = \dfrac{1}{x^2 + 2}$</p></div>
+            <div class="b-sol"><p>a) $f(-x) = -f(x)$: puntsymmetrisch &nbsp; b) $g(-x) = g(x)$: symmetrisch in de $y$-as</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef het bereik van $f(x) = \dfrac{2}{x^2 + 1}$.</p></div>
+            <div class="b-sol"><p>Grootste waarde $f(0) = 2$, voor $x \to \pm\infty$ naar 0, maar nooit 0: $B_f = \langle 0, 2]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de toppen en asymptoten van $f(x) = \dfrac{x^2 + 1}{x} = x + \dfrac1x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 1 - \tfrac{1}{x^2} = 0$: $L(1, 2)$, $H(-1, -2)$. Verticale asymptoot $x = 0$, scheve asymptoot $y = x$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de oppervlakte onder $f(x) = \dfrac{2}{x^2}$ boven $[1, 4]$ en boven $[1, b]$. Wat gebeurt er voor $b \to \infty$?</p></div>
+            <div class="b-sol"><p>$\left[-\tfrac2x\right]_1^4 = 1{,}5$ en $2 - \tfrac2b$. Voor $b \to \infty$: $2$. Het onbegrensde vlakdeel heeft de eindige oppervlakte 2.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Onderzoek $f(x) = \dfrac{x^2}{x^2 - 4}$ volledig en geef het bereik. De tweede afgeleide is $f''(x) = \dfrac{8(3x^2 + 4)}{(x^2 - 4)^3}$.</p></div>
+            <div class="b-sol"><p>$D_f = \mathbb{R} \setminus \{-2, 2\}$, symmetrisch in de $y$-as, dubbel nulpunt 0, polen $\pm 2$ met tekenwisseling, asymptoot $y = 1$. $H(0, 0)$, geen buigpunten, want $3x^2 + 4 > 0$.
+                Voor $|x| < 2$ is $f(x) \le 0$, voor $|x| > 2$ is $f(x) > 1$: <span class="b-res">$B_f = \langle \leftarrow, 0] \cup \langle 1, \rightarrow \rangle$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">Wat is de $y$-coördinaat van het maximum van $\dfrac{4x}{x^2 + 1}$?</p><div class="b-sol"><p>$f(1) = 2$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte onder $1 + \tfrac{4}{x^2}$ boven $[1, 4]$?</p><div class="b-sol"><p>$\left[x - \tfrac4x\right]_1^4$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="waarde"><p class="b-q-text">Wat is de grootste waarde van $\dfrac{2}{x^2 + 1}$?</p><div class="b-sol"><p>bij $x = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal het domein, het nulpunt en de asymptoten van $f(x) = \dfrac{3x - 6}{x + 1}$.</p></div>
+            <div class="b-sol"><p>$D_f = \mathbb{R} \setminus \{-1\}$, nulpunt 2, pool $-1$ met asymptoot $x = -1$, horizontale asymptoot $y = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 2.1:</b> in hoofdstuk 2.1 was $\lim\limits_{x \to 2} \tfrac{x^2 - 4}{x - 2} = 4$. Beschrijf de grafiek van $f(x) = \tfrac{x^2 - 4}{x - 2}$ met de begrippen uit dit hoofdstuk.</p></div>
+            <div class="b-sol"><p>Perforatie bij 2: de grafiek is de lijn $y = x + 2$ met een gat in $(2, 4)$. Geen pool, geen horizontale asymptoot.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een bolle lens met brandpuntsafstand 5 cm geeft bij de voorwerpsafstand $g$ de beeldafstand $b(g) = \dfrac{5g}{g - 5}$ (in cm). Bereken $b(10)$ en $b(15)$.
+            Leg de pool en de asymptoot natuurkundig uit.</p></div>
+            <div class="b-sol"><p>$b(10) = 10$, $b(15) = 7{,}5$. Staat het voorwerp in het brandpunt ($g = 5$), dan ontstaat er geen beeld meer: pool. Voor heel ver weg gelegen voorwerpen ligt het beeld in het brandpunt: $b \to 5$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor het enzym geldt $v(S) = \dfrac{10S}{2 + S}$. Bij welke substraathoeveelheid bereikt het 90% van de maximale snelheid? Hoe steil stijgt $v$ aan het begin?</p></div>
+            <div class="b-sol"><p>$\tfrac{10S}{2 + S} = 9$: $S = 18$. $v'(S) = \tfrac{20}{(2 + S)^2}$, dus $v'(0) = 5$. Voor 90% heb je negen keer zoveel substraat nodig als voor 50%.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Michaelis en Menten" data-toc-k="X" data-toc-short="Enzymen">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">BIOCHEMIE</span></div>
+    <h2>Michaelis, Menten en het verzadigde enzym</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>In 1913 onderzochten de Berlijnse arts Leonor Michaelis en de Canadese arts Maud Menten hoe snel het enzym invertase suiker splitst. Hun uitkomst staat tot vandaag in elk biochemieboek:
+                $v(S) = \dfrac{V_{\max} \cdot S}{K_m + S}$. Dat is een gebroken functie met de horizontale asymptoot $v = V_{\max}$.</p>
+            <p>De constante $K_m$ is precies de substraathoeveelheid waarbij het enzym half zo snel werkt als maximaal mogelijk: $v(K_m) = \tfrac12 V_{\max}$. In de grafiek hierboven is $V_{\max} = 10$ en $K_m = 2$.
+                Meer substraat helpt steeds minder, het enzym is op een gegeven moment „verzadigd”.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> L. Michaelis, M. L. Menten, „Die Kinetik der Invertinwirkung”, Biochemische Zeitschrift 49 (1913), p. 333–369; Engelse vertaling van K. A. Johnson en R. S. Goody, Biochemistry 50 (2011).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>NIET GEDEFINIEERD</h4><p>Nulpunten van de noemer. Ontbinden en vereenvoudigen: pool of gat.</p></div>
+        <div><p>$\tfrac{(x - 2)(x + 1)}{(x - 2)(x + 2)}$: gat bij 2, pool bij $-2$</p></div></div>
+    <div class="b-rueck"><div><h4>POLEN</h4><p>Oneven multipliciteit met, even zonder tekenwisseling</p></div>
+        <div><p>$\tfrac{1}{x - 2}$ en $\tfrac{1}{(x - 2)^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>ASYMPTOTEN</h4><p>Graad van de teller kleiner: $y = 0$ · gelijk: quotiënt van de kopcoëfficiënten</p></div>
+        <div><p>$\tfrac{2x + 1}{x - 1}$: $x = 1$ en $y = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>QUOTIËNTREGEL</h4><p>$\left(\tfrac{u}{v}\right)' = \tfrac{u'v - uv'}{v^2}$, productregel $(uv)' = u'v + uv'$</p></div>
+        <div><p>$\left(\tfrac{4x}{x^2 + 1}\right)' = \tfrac{4 - 4x^2}{(x^2 + 1)^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>BEREIK</h4><p>Aflezen uit extreme waarden, asymptoten en polen.</p></div>
+        <div><p>$\tfrac{4x}{x^2 + 1}$: $[-2, 2]$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">Waar heeft $\dfrac{3}{x + 4}$ haar pool?</p><div class="b-sol"><p>$x = -4$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">Welke horizontale asymptoot heeft $\dfrac{3x^2}{x^2 - 1}$?</p><div class="b-sol"><p>$y = 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = \dfrac{1}{(x - 2)^2}$ heeft bij $x = 2$ …</p><div class="b-mc"><button>een pool met tekenwisseling.</button><button>een pool zonder tekenwisseling.</button><button>een perforatie.</button></div><div class="b-sol"><p>Dubbele factor in de noemer</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="7,5" data-ph="cm"><p class="b-q-text">Lens $b(g) = \tfrac{5g}{g - 5}$: hoe groot is de beeldafstand bij $g = 15$ cm?</p><div class="b-sol"><p>$\tfrac{75}{10}$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="S ="><p class="b-q-text">$v(S) = \tfrac{10S}{2 + S}$: bij welke $S$ is $v = 9$?</p><div class="b-sol"><p>$10S = 18 + 9S$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">Wat is de $y$-coördinaat van het minimum van $x + \tfrac1x$ voor $x > 0$?</p><div class="b-sol"><p>$L(1, 2)$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-gebrochenrational1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GEBROKEN FUNCTIES I</span><span class="b-lab-what">Polen, perforaties, asymptoten (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-gebrochenrational2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GEBROKEN FUNCTIES II</span><span class="b-lab-what">Quotiëntregel, stijgen en dalen, symmetrie (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-gebrochenrational3.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GEBROKEN FUNCTIES III</span><span class="b-lab-what">Toppen, bereik, oppervlakten (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Fachoberschule klas 12 · leergebied 4, volgens het leerplan wiskunde van de Fachoberschule in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+</body>
+</html>

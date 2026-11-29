@@ -65,6 +65,12 @@ window.BuchNL && BuchNL.add('analysis', {
         // schar (lb2-4): Funktionenschar = familie van functies, Ortskurve der Extrempunkte = kromme van de toppen
         'Funktionenschar': 'Familie van functies', 'Ortskurve der Extrempunkte zeigen': 'Kromme van de toppen tonen',
         'Funktionenschar mit Ortskurve': 'Familie van functies met de kromme van de toppen',
+        // bruchfunktion (lb4-1): Polstelle = pool, (hebbare) Lücke = perforatie (gat), Zählergrad = graad van de teller, Leitkoeffizient =
+        // kopcoëfficiënt, Polynomdivision = staartdeling, schiefe Asymptote = scheve asymptoot
+        'Polstelle': 'Pool', 'Lücke': 'Perforatie', 'ohne Vorzeichenwechsel': 'Zonder tekenwisseling', 'schiefe Asymptote': 'Scheve asymptoot',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Grafiek van een gebroken functie met polen, perforaties en asymptoten',
+        'Beispiele:': 'Voorbeelden:', 'Zähler:': 'Teller:', 'Nenner:': 'Noemer:', 'Grad des Zählers': 'Graad van de teller', 'Grad des Nenners': 'Graad van de noemer',
+        'Grad 0': 'Graad 0', 'Grad 1': 'Graad 1', 'Grad 2': 'Graad 2', 'Faktor $k$': 'Factor $k$',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -152,6 +158,17 @@ window.BuchNL && BuchNL.add('analysis', {
             'Voor $a \\le 0$ zijn er geen toppen: $f_a\'(x) = 3x^2 - a$ heeft dan geen nulpunt met tekenwisseling.'],
         ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Elke parabool van de familie gaat door de oorsprong, want $f_a(0) = 0$ voor alle $a$.'],
         ['Hochpunkt $(', 'Maximum $('], ['Tiefpunkt $(', 'Minimum $('], ['Ortskurve aller Extrempunkte (violett): $', 'Kromme van alle toppen (paars): $'],
+        // bruchfunktion
+        ['Nullstelle des Zählers $', 'Nulpunt van de teller $'], ['Nullstelle des Nenners $', 'Nulpunt van de noemer $'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: ', 'Na het vereenvoudigen staat er geen $x$ meer in de noemer: '],
+        ['eine waagerechte Gerade', 'een horizontale lijn'], ['eine Gerade', 'een lijn'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Graad van de teller kleiner dan die van de noemer: horizontale asymptoot $y = 0$, de $x$-as.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Graden van teller en noemer gelijk: horizontale asymptoot $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (quotiënt van de kopcoëfficiënten).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Graad van de teller 1 groter: een staartdeling geeft $f(x) = '],
+        ['$, schiefe Asymptote $y = ', '$, scheve asymptoot $y = '], ['Kürzen: $f(x) = ', 'Vereenvoudigen: $f(x) = '], ['$ für $x \\neq ', '$ voor $x \\neq '],
+        ['$ · hebbare Lücken', '$ · perforaties'], ['$ · hebbare Lücke', '$ · perforatie'], ['Nullstellen: $x = ', 'Nulpunten: $x = '], [' · Polstellen: ', ' · polen: '],
+        ['$ mit Vorzeichenwechsel', '$ met tekenwisseling'], ['$ ohne Vorzeichenwechsel', '$ zonder tekenwisseling'], [' (senkrechte Asymptote)', ' (verticale asymptoot)'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -176,5 +193,10 @@ window.BuchNL && BuchNL.add('analysis', {
             (m, t, n, d, e) => 'Eén euro, 100% rente per jaar, ' + ({ 'jährlich': 'jaarlijks', 'halbjährlich': 'halfjaarlijks', 'vierteljährlich': 'per kwartaal',
                 'monatlich': 'maandelijks', 'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut' }[t] || t) +
                 ' bijgeschreven: ' + n + ' keer $\\tfrac{100\\%}{' + d + '}$, dus $' + e + '$ euro'],
+        // bruchfunktion: "… mit einem Loch.", "Nullstellen: keine", "Polstellen: keine"; the domain "D = R \ {1; -2}" → "D_f = R \ {1, -2}"
+        // (a semicolon stays as soon as a number has a decimal comma, like the points)
+        [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' met gaten.' : ' met een gat.'],
+        [/Nullstellen: keine(?![a-zäöüß])/g, 'Nulpunten: geen'], [/Polstellen: keine(?![a-zäöüß])/g, 'polen: geen'],
+        [/\$D = (\\mathbb\{R\} \\setminus \\\{)([^}]*)(\\\})/g, (m, a, b, c) => '$D_f = ' + a + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + c],
     ]
 });
