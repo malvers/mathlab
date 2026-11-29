@@ -4,10 +4,11 @@
 // order they stand in now; when a row is full, the next one starts above it. Icons in the upper half
 // (the right-hand column under the menu bar) stay exactly where they are.
 // Only positions change: no file is moved, renamed or deleted.
+// When the Dock sits at the bottom of the main display, the row goes right above it instead, labels
+// whole; DocBar watches the Dock and moves the row along when it comes or goes (Doc, 29.11.2026).
 
-import CoreGraphics
+import AppKit
 import CoreServices
-import Foundation
 
 enum DesktopTidy {
     struct Icon {
@@ -21,6 +22,9 @@ enum DesktopTidy {
     static let stepX = 78
     static let stepY = 92
     static let edgeX = 43
+    /// A hidden Dock still keeps a sliver of a few points at the bottom of visibleFrame; below this it
+    /// counts as no Dock.
+    static let minDockInset = 20
 
     /// Space from an icon's centre (Finder's "desktop position") down to the screen edge, so the
     /// one-line label below it stays whole, descenders included. Measured at icon size 60 and
@@ -29,10 +33,23 @@ enum DesktopTidy {
         iconSize / 2 + 2 * textSize + 2
     }
 
+    /// Points the Dock takes from the bottom of the main display; 0 when it is not there - on another
+    /// display, at the left or right, or hidden. Main thread only (NSScreen).
+    static func dockInset() -> Int {
+        let main = CGMainDisplayID()
+        guard let screen = NSScreen.screens.first(where: {
+            ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == main
+        }) else { return 0 }
+        let inset = Int((screen.visibleFrame.minY - screen.frame.minY).rounded())
+        return inset >= minDockInset ? inset : 0
+    }
+
     /// The new place of every icon that moves. Pure, so it can be checked without a Finder.
     /// `width`/`height` are the main display's size in points; Finder's desktop coordinates
-    /// start at its top-left corner and grow downwards.
-    static func layout(_ icons: [Icon], width: Int, height: Int, iconSize: Int, textSize: Int) -> [Icon] {
+    /// start at its top-left corner and grow downwards. `bottomInset` is the Dock's height when it
+    /// sits at the bottom of that display (dockInset), so the row goes right above it.
+    static func layout(_ icons: [Icon], width: Int, height: Int, iconSize: Int, textSize: Int,
+                       bottomInset: Int = 0) -> [Icon] {
         // Only the lower half of the main display; other displays and the upper half stay as they are.
         let lower = icons.filter { $0.x >= 0 && $0.x < width && $0.y >= height / 2 && $0.y < height }
         guard !lower.isEmpty else { return [] }
@@ -51,7 +68,7 @@ enum DesktopTidy {
 
         let rightX = width - edgeX
         let perRow = max(1, (rightX - edgeX) / stepX + 1)
-        let bottomY = height - bottomReserve(iconSize: iconSize, textSize: textSize)
+        let bottomY = height - bottomInset - bottomReserve(iconSize: iconSize, textSize: textSize)
 
         // Filled from the end: the last icons make the full bottom row, the first ones the row above,
         // both right-aligned, so the order still reads left to right, top to bottom.
@@ -65,16 +82,18 @@ enum DesktopTidy {
         return moved
     }
 
-    /// Reads the desktop, lays it out and writes the new positions back through Finder.
-    /// Blocks for a moment (two osascript runs) - call it off the main thread.
+    /// Reads the desktop, lays it out above `bottomInset` (dockInset, taken on the main thread) and
+    /// writes the new positions back through Finder. Blocks for a moment (two osascript runs) - call it
+    /// off the main thread. `mayAsk` false: when Doc has not yet let DocBar control Finder, give up
+    /// quietly instead of asking (the automatic runs ask once, not on every Dock move).
     /// Returns nil on success, otherwise a message for Doc.
-    static func run() -> String? {
+    static func run(bottomInset: Int = 0, mayAsk: Bool = true) -> String? {
         // The display with the menu bar; its top-left corner is Finder's (0, 0). NSScreen.main would
         // be the display with the key window, which moves around with the focus.
         let screen = CGDisplayBounds(CGMainDisplayID())
         let width = Int(screen.width), height = Int(screen.height)
 
-        if let refused = askToControlFinder() { return refused }
+        if let refused = askToControlFinder(ask: mayAsk) { return refused }
 
         let read = """
             tell application "Finder"
@@ -104,7 +123,8 @@ enum DesktopTidy {
             return Icon(name: fields.joined(separator: "\t"), x: x, y: y)
         }
 
-        let moved = layout(icons, width: width, height: height, iconSize: iconSize, textSize: textSize)
+        let moved = layout(icons, width: width, height: height, iconSize: iconSize, textSize: textSize,
+                           bottomInset: bottomInset)
         guard !moved.isEmpty else { return nil }
 
         let write = "tell application \"Finder\"\n"
@@ -119,18 +139,21 @@ enum DesktopTidy {
     /// waits for his answer however long it takes instead of running into an Apple event timeout.
     /// Measured 29.11.2026: while that dialog is open, Finder answers no Apple events at all - other
     /// scripts that talk to Finder time out (-1712) until Doc clicks; Finder's own windows keep working.
+    /// `ask` false only checks: no dialog, -1744 while Doc has not answered yet.
     /// Returns nil when allowed, otherwise a message.
-    private static func askToControlFinder() -> String? {
+    private static func askToControlFinder(ask: Bool) -> String? {
         var target = AEAddressDesc()
         let finder = "com.apple.finder"
         let made = finder.withCString { AECreateDesc(typeApplicationBundleID, $0, strlen($0), &target) }
         guard made == noErr else { return nil }   // cannot ask: let osascript try and report
         defer { AEDisposeDesc(&target) }
-        switch AEDeterminePermissionToAutomateTarget(&target, typeWildCard, typeWildCard, true) {
+        switch AEDeterminePermissionToAutomateTarget(&target, typeWildCard, typeWildCard, ask) {
         case noErr, OSStatus(procNotFound):
             return nil
         case OSStatus(errAEEventNotPermitted):
             return "DocBar darf den Finder nicht steuern (-1743)."
+        case OSStatus(errAEEventWouldRequireUserConsent):
+            return "DocBar darf den Finder noch nicht steuern (-1744)."
         case let status:
             return "Finder-Freigabe nicht klar (\(status))."
         }
