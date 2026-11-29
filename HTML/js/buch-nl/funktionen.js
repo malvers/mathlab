@@ -105,9 +105,6 @@ window.BuchNL && BuchNL.add('funktionen', {
         'Vielfachheit': 'Multipliciteit', 'einfach': 'enkelvoudig', 'doppelt': 'dubbel', 'dreifach': 'drievoudig', 'vierfach': 'viervoudig',
         // book nl-7 mathefos12-nl:
         // ganzrational (lb2-3): Vielfachheit = multipliciteit, Linearfaktor = lineaire factor
-        'Vielfachheit': 'Multipliciteit', 'Vielfachheit größer': 'multipliciteit groter', 'Vielfachheit kleiner': 'multipliciteit kleiner',
-        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': 'Sleep de nulpunten over de $x$-as. Multipliciteit 0 haalt de lineaire factor weg.',
-        'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'Veeltermfunctie met verschuifbare nulpunten',
     },
     phrase: [
         // nl0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -200,13 +197,6 @@ window.BuchNL && BuchNL.add('funktionen', {
         ['$: einfach → ', '$: enkelvoudig → '], ['$: doppelt → ', '$: dubbel → '], ['$: dreifach → ', '$: drievoudig → '], ['$: vierfach → ', '$: viervoudig → '], ['$: fünffach → ', '$: vijfvoudig → '], ['$: sechsfach → ', '$: zesvoudig → '],
         // book nl-7 mathefos12-nl:
         // ganzrational
-        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'tekenwisseling, de grafiek <b>snijdt</b> de $x$-as'],
-        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'tekenwisseling, de grafiek snijdt de $x$-as <b>vlak</b> (zadelpunt)'],
-        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'geen tekenwisseling, de grafiek <b>raakt</b> de $x$-as'],
-        ['$ · Grad $', '$ · graad $'],
-        ['Für $x \\to +\\infty$ geht $f(x) \\to ', 'Voor $x \\to +\\infty$ gaat $f(x) \\to '],
-        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$, voor $x \\to -\\infty$ gaat $f(x) \\to '],
-        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Alleen de term met de hoogste macht beslist: $'],
     ],
     rule: [
         // nl0: notation of the module, for every book

@@ -37,12 +37,8 @@ window.BuchNL && BuchNL.add('integral', {
         // stammfunktion, integral, zwischenflaeche (lb3): Stammfunktion = primitieve, bestimmtes Integral = bepaalde integraal,
         // Schnittstellen = snijpunten (x-waarden), Teilstücke = deelstukken; also the helpers these widgets need (Brouwer, nl-3, may
         // write the same strings: the merge keeps one copy)
-        'Konstante $C$': 'Constante $C$', 'Schar von Stammfunktionen': 'Familie van primitieven', 'Die Funktion f': 'De functie f',
         'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
             'Boven: primitieven F + C (de gekozen licht). Sleep het punt. Onder: f. De helling van F in het punt is precies de functiewaarde f(x₀).',
-        'Bestimmtes Integral zwischen zwei Grenzen': 'Bepaalde integraal tussen twee grenzen',
-        'Parabel und Gerade': 'Parabool en lijn', 'Kubik und Parabel': 'Derdegraadsfunctie en parabool', 'Sinus und Kosinus': 'Sinus en cosinus',
-        'Funktionen': 'Functies', 'Fläche zwischen zwei Graphen': 'Oppervlakte tussen twee grafieken',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs integral/*)
@@ -61,15 +57,9 @@ window.BuchNL && BuchNL.add('integral', {
         ['$ · Schnittstellen: ', '$ · snijpunten bij $x =$ '],
         // book nl-7 mathefos12-nl:
         // stammfunktion
-        ['$ · Stammfunktionen $F(x) = ', '$ · primitieven $F(x) = '], [' + C$, denn $F\'(x) = f(x)$.', ' + C$, want $F\'(x) = f(x)$.'],
-        ['Bei $x_0 = ', 'Bij $x_0 = '], ['$: Steigung von $F$ $= f(', '$: helling van $F$ $= f('], ['$, egal welches $C$.', '$, welke $C$ ook.'],
         // integral
-        ['Teilstücke zwischen den Nullstellen: ', 'Deelstukken tussen de nulpunten: '],
-        ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Oppervlakte tussen grafiek en $x$-as: $A \\approx '],
-        [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · De integraal is kleiner, omdat oppervlakten onder de as (rood) negatief tellen.'],
-        [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Let op: $a > b$ keert het teken om.'],
         // zwischenflaeche
-        ['$ · Schnittstellen: ', '$ · snijpunten: '], ['Zu wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
+        ['Zu wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
         // the rule /^Zu (?=\S)/ of js/buch-nl.js (the headers "Zu Solita …") has already turned "Zu wenige" into "Over wenige"
         ['Over wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
     ],

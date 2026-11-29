@@ -253,7 +253,7 @@ die Seite nennt sie einmal (kosten, opbrengst, winst). GeoGebra-Befehle englisch
 | Deutsch | Nederlands |
 |---|---|
 | Parametergleichung (Gerade/Ebene) · Stützpunkt · Richtungsvektor · Spannvektoren | vectorvoorstelling · steunpunt · richtingsvector · richtingsvectoren (van het vlak) |
-| Punktprobe · Spurpunkte (Gerade / Ebene) | puntproef · snijpunten met de coördinaatvlakken / met de assen |
+| Punktprobe · Spurpunkte (Gerade / Ebene) | puntcontrole · snijpunten met de coördinaatvlakken / met de assen |
 | identisch · (echt) parallel · schneidend · windschief | samenvallend · evenwijdig (niet samenvallend) · snijdend · kruisend |
 | Schnittwinkel · Durchstoßpunkt | hoek (tussen lijnen, lijn en vlak) · snijpunt |
 | Vektorprodukt · Normalenvektor · Koordinatengleichung | uitproduct · normaalvector · vergelijking van het vlak |
@@ -271,7 +271,7 @@ die Seite nennt sie einmal (kosten, opbrengst, winst). GeoGebra-Befehle englisch
 | Eulersche Zahl · natürlicher Logarithmus · Exponentenvergleich | het getal e van Euler · natuurlijke logaritme `ln` · exponenten vergelijken |
 | begrenztes Wachstum · Schranke | begrensde groei · grens `G` |
 | abschnittsweise definiert · knickfrei · Übergangsstelle | in stukken gedefinieerd · zonder knik · overgangspunt |
-| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Grenzkosten | break-evenpunt · winstgrens · maximale winst · marginale kosten |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Grenzkosten | winstdrempel (break-evenpunt) · winstgrens · maximale winst · marginale kosten |
 | Bestimmtheitsmaß · interpolieren · extrapolieren | determinatiecoëfficiënt `R²` · interpoleren · extrapoleren |
 | Zentralprojektion · Fluchtpunkt · Bildebene | centrale projectie · verdwijnpunt `V` · beeldvlak |
 | Klausur · Wahlbereich · Prüfung | proefwerk · keuzegebied · examen |

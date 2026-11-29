@@ -68,8 +68,7 @@ window.BuchNL && BuchNL.add('analysis', {
         'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut',
         'Faktor $a$': 'Factor $a$',
         // schar (lb2-4): Funktionenschar = familie van functies, Ortskurve der Extrempunkte = kromme van de toppen
-        'Funktionenschar': 'Familie van functies', 'Ortskurve der Extrempunkte zeigen': 'Kromme van de toppen tonen',
-        'Funktionenschar mit Ortskurve': 'Familie van functies met de kromme van de toppen',
+        'Ortskurve der Extrempunkte zeigen': 'Kromme van de toppen tonen',
         // bruchfunktion (lb4-1): Polstelle = pool, (hebbare) Lücke = perforatie (gat), Zählergrad = graad van de teller, Leitkoeffizient =
         // kopcoëfficiënt, Polynomdivision = staartdeling, schiefe Asymptote = scheve asymptoot
         'Polstelle': 'Pool', 'Lücke': 'Perforatie', 'ohne Vorzeichenwechsel': 'Zonder tekenwisseling', 'schiefe Asymptote': 'Scheve asymptoot',
@@ -78,7 +77,6 @@ window.BuchNL && BuchNL.add('analysis', {
         'Grad 0': 'Graad 0', 'Grad 1': 'Graad 1', 'Grad 2': 'Graad 2', 'Faktor $k$': 'Factor $k$',
         // gewinn (wb3): Kosten K, Erlös E, Gewinn G stay as the letters the widget draws (the page names them once); Gewinnschwelle =
         // break-evenpunt, Gewinngrenze = winstgrens, Gewinnmaximum = maximale winst, Stück = stuks
-        'Verkaufspreis $p$ (€ pro Stück)': 'Verkoopprijs $p$ (€ per stuk)', 'x in Stück': 'x in stuks', 'Kosten, Erlös und Gewinn': 'Kosten, opbrengst en winst',
         'Bei diesem Preis wird nie Gewinn gemacht.': 'Bij deze prijs wordt nooit winst gemaakt.', 'Kein positives Gewinnmaximum.': 'Geen positieve maximale winst.',
     },
     phrase: [
@@ -178,8 +176,6 @@ window.BuchNL && BuchNL.add('analysis', {
         // schar
         ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
             'Voor $a \\le 0$ zijn er geen toppen: $f_a\'(x) = 3x^2 - a$ heeft dan geen nulpunt met tekenwisseling.'],
-        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Elke parabool van de familie gaat door de oorsprong, want $f_a(0) = 0$ voor alle $a$.'],
-        ['Hochpunkt $(', 'Maximum $('], ['Tiefpunkt $(', 'Minimum $('], ['Ortskurve aller Extrempunkte (violett): $', 'Kromme van alle toppen (paars): $'],
         // bruchfunktion
         ['Nullstelle des Zählers $', 'Nulpunt van de teller $'], ['Nullstelle des Nenners $', 'Nulpunt van de noemer $'],
         ['Nach dem Kürzen steht kein $x$ mehr im Nenner: ', 'Na het vereenvoudigen staat er geen $x$ meer in de noemer: '],
@@ -192,11 +188,7 @@ window.BuchNL && BuchNL.add('analysis', {
         ['$ · hebbare Lücken', '$ · perforaties'], ['$ · hebbare Lücke', '$ · perforatie'], ['Nullstellen: $x = ', 'Nulpunten: $x = '], [' · Polstellen: ', ' · polen: '],
         ['$ mit Vorzeichenwechsel', '$ met tekenwisseling'], ['$ ohne Vorzeichenwechsel', '$ zonder tekenwisseling'], [' (senkrechte Asymptote)', ' (verticale asymptoot)'],
         // gewinn
-        ['Gewinnschwelle bei $x \\approx ', 'Break-evenpunt bij $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$, winstgrens bij $x \\approx '], ['$ Stück.', '$ stuks.'],
-        ['Gewinn ab $x \\approx ', 'Winst vanaf $x \\approx '], ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Maximale winst: $G\'(x) = 0$ bij $x \\approx '],
-        ['$ Stück, $G \\approx ', '$ stuks, $G \\approx '],
         // gewinn: money after a formula is "euro" ($G \\approx 440$ €.)
-        ['$ €.', '$ euro.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
