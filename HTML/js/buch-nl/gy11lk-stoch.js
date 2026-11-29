@@ -13,14 +13,45 @@
 window.BuchNL && BuchNL.add('gy11lk-stoch', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
+        // the three examples of umkehrbaum (PRESETS)
+        'Schnelltest': 'Sneltest', 'Spamfilter': 'Spamfilter', 'Zwei Maschinen': 'Twee machines', 'Spam': 'spam',
         // book nl-4 mathe12lk-nl:
+        // umkehrbaum (lb1-1): the tree and the inverted tree (kansboom, omgekeerde kansboom)
+        'von 10 000': 'van 10.000', 'Baumdiagramm: erst A, dann B': 'Kansboom: eerst A, dan B',
+        'Umgekehrtes Baumdiagramm: erst B, dann A': 'Omgekeerde kansboom: eerst B, dan A',
+        'Dieses Bild braucht js/buch-stochastik.js.': 'Deze afbeelding heeft js/buch-stochastik.js nodig.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
+        // the pieces of the example names that the legend rule below translates as a whole (so check.mjs sees them, too)
+        ['kein Spam', 'geen spam'], ['enthält „Gratis“', 'bevat „gratis”'], ['ohne „Gratis“', 'zonder „gratis”'], ['Maschine 1', 'machine 1'],
+        ['Maschine 2', 'machine 2'], ['in Ordnung', 'in orde'],
         // book nl-4 mathe12lk-nl:
+        // umkehrbaum
+        ['Der erste Baum liefert Zähler und Nenner, der umgekehrte Baum zeigt das Ergebnis an seinem oberen Ast hinter $B$.',
+            'De eerste kansboom levert teller en noemer, de omgekeerde kansboom laat de uitkomst zien op zijn bovenste tak achter $B$.'],
+        ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$: onder de voorwaarde $B$ valt er niets uit te rekenen.'],
+        ['In Zahlen: Von ', 'In aantallen: van de '], [' Fällen mit „', ' gevallen met „'], ['“ sind ', '” zijn er '],
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // umkehrbaum: the sliders P_A(B), P_{not A}(B) are P(B | A), P(B | not A) in Dutch schools (P_B(A) has its rule in stochastik)
+        [/\$P_A\(B\)\$/g, '$P(B \\mid A)$'], [/\$P_\{\\overline\{A\}\}\(B\)\$/g, '$P(B \\mid \\overline{A})$'],
         // book nl-4 mathe12lk-nl:
+        // umkehrbaum: the legend "$A$: krank, $\overline{A}$: gesund, $B$: positiv, $\overline{B}$: negativ." with the names of the three examples
+        [/\$A\$: (.+?), \$\\overline\{A\}\$: (.+?), \$B\$: (.+?), \$\\overline\{B\}\$: (.+?)\.$/, (m, a, na, b, nb) => {
+            const T = { 'krank': 'ziek', 'gesund': 'gezond', 'positiv': 'positief', 'negativ': 'negatief', 'Spam': 'spam', 'kein Spam': 'geen spam',
+                'enthält „Gratis“': 'bevat „gratis”', 'ohne „Gratis“': 'zonder „gratis”', 'Maschine 1': 'machine 1', 'Maschine 2': 'machine 2',
+                'defekt': 'defect', 'in Ordnung': 'in orde' }, t = x => T[x] || x;
+            return '$A$: ' + t(a) + ', $\\overline{A}$: ' + t(na) + ', $B$: ' + t(b) + ', $\\overline{B}$: ' + t(nb) + '.';
+        }],
+        // umkehrbaum: "In Zahlen: Von 680 Fällen mit „positiv“ sind 190 „krank“." - a Dutch sentence for each of the three examples
+        [/In Zahlen: Von (\d[\d .]*?) Fällen mit „(.+?)“ sind (\d[\d .]*?) „(.+?)“\./g, (m, all, b, hit, a) => {
+            const T = { 'positiv': ['gevallen met een positieve test', 'ziek'],
+                'enthält „Gratis“': ['e-mails met „gratis”', 'spam'],
+                'defekt': ['defecte onderdelen', 'van machine 1'] }[b];
+            return T ? 'In aantallen: van de ' + all + ' ' + T[0] + ' ' + (T[1] === 'van machine 1' ? (hit === '1' ? 'komt er ' : 'komen er ') : (hit === '1' ? 'is er ' : 'zijn er ')) + hit + ' ' + T[1] + '.'
+                : 'In aantallen: van de ' + all + ' gevallen met „' + b + '” zijn er ' + hit + ' „' + a + '”.';
+        }],
     ]
 });

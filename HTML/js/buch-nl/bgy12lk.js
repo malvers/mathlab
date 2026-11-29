@@ -14,10 +14,20 @@ window.BuchNL && BuchNL.add('bgy12lk', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book nl-4 mathe12lk-nl:
+        // titelbildbgy12lk: the cover of the start page (BGY 12 Leistungskurs)
+        'Titelbild: eine Verteilungsfunktion als Treppe über ihren Stäben, eine Kurve mit der Tangente, die sie im Berührpunkt ersetzt, und eine dreiseitige Pyramide mit ihrem Schwerpunkt':
+            'Omslagafbeelding: een cumulatieve verdelingsfunctie als trap boven haar staven, een kromme met de raaklijn die haar in het raakpunt vervangt, en een driezijdige piramide met haar zwaartepunt',
+        // verteilungsfunktion (lb1-2): Verteilungsfunktion = cumulatieve verdelingsfunctie, Wahrscheinlichkeitsfunktion = kansfunctie
+        'Gesuchte Wahrscheinlichkeit': 'Gevraagde kans', 'Wahrscheinlichkeitsfunktion als Stabdiagramm': 'Kansfunctie als staafdiagram',
+        'Verteilungsfunktion als Treppenfunktion': 'Cumulatieve verdelingsfunctie als trapfunctie',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book nl-4 mathe12lk-nl:
+        // verteilungsfunktion: "$X$ = Anzahl Wappen bei drei Münzwürfen. Oben die …, unten die …"
+        ['Anzahl Wappen bei drei Münzwürfen', 'aantal keer kop bij drie worpen met een munt'], ['Augenzahl eines Würfels', 'aantal ogen van een dobbelsteen'],
+        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', 'winst in euro (uitbetaling min € 2 inzet)'],
+        ['. Oben die Wahrscheinlichkeitsfunktion', '. Boven de kansfunctie'], [', unten die Verteilungsfunktion', ', onder de cumulatieve verdelingsfunctie'],
     ],
     rule: [
         // nl0: notation of the module, for every book
