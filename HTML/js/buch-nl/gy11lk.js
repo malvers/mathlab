@@ -22,7 +22,7 @@ window.BuchNL && BuchNL.add('gy11lk', {
         'Kakao': 'Cacao', 'Zucker': 'Suiker', 'Milch': 'Melk', 'Zartbitter': 'Puur', 'Vollmilch': 'Melkchocolade', 'Classic': 'Classic', 'Mix': 'Mix',
         // book nl-4 mathe12lk-nl:
         // stetigkeit (lb2-1): stetig = continu, Sprungstelle = sprong, hebbare Unstetigkeit = ophefbare discontinuïteit
-        'Abschnittsweise definierte Funktion mit Übergangsstelle': 'Functie met een splitsing en een overgangspunt',
+        'Abschnittsweise definierte Funktion mit Übergangsstelle': 'Gesplitste functie met een overgangspunt',
         // linapprox (lb2-2): lineare Approximation = lineaire benadering, Ausschnitt = venster
         'Ausschnitt: halbe Breite $r$': 'Venster: halve breedte $r$',
         'Funktionsgraph und Tangente in einem Ausschnitt, der sich verkleinern lässt': 'Grafiek van de functie en raaklijn in een venster dat je kleiner kunt maken',

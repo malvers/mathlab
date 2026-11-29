@@ -152,7 +152,7 @@ Open intervals with angle brackets `\langle 0, 2\pi \rangle`, `\langle 0, m]`.
 | Summensymbol · binomischer Lehrsatz | somteken · binomium van Newton |
 | Galtonbrett · Nagelreihe · Fach | bord van Galton · rij spijkers · vakje |
 | Unstetigkeitsstelle · Sprungstelle · hebbare Unstetigkeit | discontinuïteit · sprong · ophefbare discontinuïteit |
-| abschnittsweise definierte Funktion · Nahtstelle | functie met een splitsing · naad (overgangspunt) |
+| abschnittsweise definierte Funktion · Nahtstelle | gesplitste functie (functie met een gesplitst voorschrift) · naad (overgangspunt) |
 | Zwischenwertsatz · links-/rechtsseitiger Grenzwert | tussenwaardestelling · linker-/rechterlimiet |
 | lineare Approximation · Ausschnitt (im Widget) · differenzierbar | lineaire benadering · venster · differentieerbaar |
 | Umkehrfunktion · Logarithmengesetze | inverse functie · rekenregels voor logaritmen |
