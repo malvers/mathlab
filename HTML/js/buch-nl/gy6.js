@@ -136,6 +136,18 @@ window.BuchNL && BuchNL.add('gy6', {
         'Zerlegen und verschieben': 'Knippen en verschuiven',
         // kreisdiagramm6: the survey "hoe kom je naar school?"
         'zu Fuß': 'lopend', 'Fahrrad': 'fiets', 'Bus oder Bahn': 'bus of trein', 'Anteil': 'Deel', 'Winkel': 'Hoek', 'zusammen': 'samen',
+        // vierecke6 ("gleichschenkliges" / "Trapez" in two lines keep the Dutch order "gelijkbenig trapezium"; the sentence is a rule below)
+        'Quadrat': 'Vierkant', 'Rechteck': 'Rechthoek', 'Raute': 'Ruit', 'Viereck': 'Vierhoek', 'gleichschenkliges': 'gelijkbenig',
+        'gleichschenkliges Trapez': 'Gelijkbenig trapezium', 'Haus der Vierecke': 'Huis van de vierhoeken',
+        'parallele Seiten': 'evenwijdige zijden', 'gleich lange Seiten': 'even lange zijden', 'rechte Winkel': 'rechte hoeken', 'Symmetrieachsen': 'symmetrieassen',
+        'Diagonalen halbieren sich': 'diagonalen delen elkaar middendoor', 'Diagonalen senkrecht': 'diagonalen loodrecht', 'Diagonalen gleich lang': 'diagonalen even lang',
+        '2 Paare': '2 paar', '1 Paar': '1 paar', 'alle vier': 'alle vier', 'je zwei gegenüber': 'de overstaande, telkens twee', 'keine nötig': 'niet nodig',
+        'keins nötig': 'niet nodig', 'die beiden Schenkel': 'de twee opstaande zijden', 'je zwei benachbarte': 'de aangrenzende, telkens twee',
+        'nur eine die andere': 'alleen de ene de andere', 'mindestens 1': 'minstens 1', 'ja': 'ja', 'nein': 'nee',
+        'Das <b>Viereck</b> steht ganz unten: Es braucht nur vier Ecken und vier Seiten, sonst nichts.':
+            'De <b>vierhoek</b> staat helemaal onderaan: hij heeft alleen vier hoekpunten en vier zijden nodig, verder niets.',
+        'Tipp auf ein Viereck im Haus. Was weiter unten steht, ist allgemeiner, was weiter oben steht, hat mehr Eigenschaften.':
+            'Tik op een vierhoek in het huis. Wat lager staat, is algemener, wat hoger staat, heeft meer eigenschappen.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -262,6 +274,14 @@ window.BuchNL && BuchNL.add('gy6', {
         // money with the euro sign in front, as Dutch schools write it ("7,50 €" in a table cell → "€ 7,50")
         [/>(\d+(?:,\d\d)?) €</g, '>€ $1<'],
         // book nl-10 mathegy6-nl:
+        // vierecke6: "Jedes <b>Quadrat</b> ist auch ein Rechteck, eine Raute, …" - Dutch "elk" (het-words) / "elke" (de-words), always "een"
+        [/Jede[s]? <b>([^<]+)<\/b> ist auch ([^<]+)\.<\/p>/g, (m, s, list) => {
+            const N = { 'Quadrat': ['vierkant', 'Elk'], 'Rechteck': ['rechthoek', 'Elke'], 'Raute': ['ruit', 'Elke'], 'Parallelogramm': ['parallellogram', 'Elk'],
+                'gleichschenkliges Trapez': ['gelijkbenig trapezium', 'Elk'], 'gleichschenklige Trapez': ['gelijkbenig trapezium', 'Elk'],
+                'Drachenviereck': ['vlieger', 'Elke'], 'Trapez': ['trapezium', 'Elk'], 'Viereck': ['vierhoek', 'Elke'] };
+            const L = list.split(', ').map(x => { const k = x.replace(/^eine?s? /, ''); return N[k] ? 'een ' + N[k][0] : x; });
+            return (N[s] ? N[s][1] : 'Elk') + ' <b>' + (N[s] ? N[s][0] : s) + '</b> is ook ' + (L.length > 1 ? L.slice(0, -1).join(', ') + ' en ' + L[L.length - 1] : L[0]) + '.</p>';
+        }],
         // kreisdiagramm6: the two table heads that are not plain words
         [/<th>Anzahl<\/th>/g, '<th>Aantal</th>'], [/<th>Prozent<\/th>/g, '<th>Procent</th>'],
         // bruchbild6: the picture's name and the sentence for zero parts
