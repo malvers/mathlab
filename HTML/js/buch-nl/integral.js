@@ -14,13 +14,16 @@ window.BuchNL && BuchNL.add('integral', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs integral/*)
         // book nl-3 mathe13-nl:
+        // book nl-7 mathefos12-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs integral/*)
         // book nl-3 mathe13-nl:
+        // book nl-7 mathefos12-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-3 mathe13-nl:
+        // book nl-7 mathefos12-nl:
     ]
 });

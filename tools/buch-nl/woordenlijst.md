@@ -133,3 +133,15 @@ Normale = helling `m` (wie die Widgets `m_t`, `m_n`), eine Gerade bleibt `y = ax
 ## mathe13-nl (BGY 13, block nl-3)
 
 Terms the book adds (Integral, Stammfunktion, Hypothesentest, Gerade/Ebene im Raum …) go here.
+
+## mathe12lk-nl (BGY 12 Leistungskurs, block nl-4)
+
+Terms the book adds go here.
+
+## mathefos11-nl (FOS 11, block nl-6)
+
+Terms the book adds go here.
+
+## mathefos12-nl (FOS 12, block nl-7)
+
+Terms the book adds go here.

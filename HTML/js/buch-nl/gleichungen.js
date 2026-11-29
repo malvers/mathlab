@@ -18,6 +18,7 @@ window.BuchNL && BuchNL.add('gleichungen', {
         'Länge $a$': 'Lengte $a$', 'Länge $b$': 'Lengte $b$', 'Quadrat mit Seitenlänge a + b': 'Vierkant met zijde a + b',
         'Zylinder': 'Cilinder', 'Kegel': 'Kegel', 'Kugel': 'Bol', 'Körper': 'Ruimtefiguur', 'Radius $r$ in cm': 'Straal $r$ in cm',
         'Höhe $h$ in cm': 'Hoogte $h$ in cm', 'Skizze des Körpers': 'Schets van de ruimtefiguur',
+        // book nl-6 mathefos11-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
@@ -36,10 +37,12 @@ window.BuchNL && BuchNL.add('gleichungen', {
         // binom, koerper
         ['Der häufigste Fehler: ', 'De meest gemaakte fout: '], ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. In het plaatje ontbreken dan de twee blauwe rechthoeken, hier '],
         ['Mantellinie $s = ', 'Apothema $s = '],
+        // book nl-6 mathefos11-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         [/\$L = (?=\\mathbb\{R\}|\\\{)/g, '$V = '],
         // book nl-1 mathe11-nl:
+        // book nl-6 mathefos11-nl:
     ]
 });

@@ -28,6 +28,8 @@ window.BuchNL && BuchNL.add('vektoren', {
         'spitzer Winkel': 'scherpe hoek', 'orthogonal': 'loodrecht', 'stumpfer Winkel': 'stompe hoek', 'parallel': 'evenwijdig',
         'Parallelogramm': 'Parallellogram', 'Rechteck': 'Rechthoek', 'Raute': 'Ruit', 'Quadrat': 'Vierkant', 'Trapez': 'Trapezium',
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-7 mathefos12-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -52,6 +54,8 @@ window.BuchNL && BuchNL.add('vektoren', {
         ['$: rechter Winkel bei $A$', '$: rechte hoek bij $A$'], ['$: benachbarte Seiten gleich lang', '$: aanliggende zijden even lang'],
         ['$: Diagonalen senkrecht zueinander', '$: diagonalen loodrecht op elkaar'], ['$ABCD$ ist ', '$ABCD$ is '],
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-7 mathefos12-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -62,5 +66,7 @@ window.BuchNL && BuchNL.add('vektoren', {
         // space before and stay
         [/ \\circ /g, ' \\cdot '],
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-7 mathefos12-nl:
     ]
 });

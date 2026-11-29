@@ -59,6 +59,9 @@ window.BuchNL && BuchNL.add('stochastik', {
         'Genau $k$ Treffer:': 'Precies $k$ successen:', 'Anzahl der Treffer': 'Aantal successen', 'Baumdiagramm einer Bernoulli-Kette': 'Kansboom van een Bernoulli-experiment',
         'Anzahl der Versuche $n$': 'Aantal herhalingen $n$', 'Was wird berechnet?': 'Wat wordt er berekend?', 'Histogramm der Binomialverteilung': 'Histogram van de binomiale verdeling',
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-6 mathefos11-nl:
+        // book nl-7 mathefos12-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -101,6 +104,9 @@ window.BuchNL && BuchNL.add('stochastik', {
         ['$X$ ist binomialverteilt mit $n = ', '$X$ is binomiaal verdeeld met $n = '],
         ['Erwartungswert $\\mu', 'Verwachtingswaarde $\\mu'], [' · Standardabweichung $\\sigma', ' · Standaardafwijking $\\sigma'],
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-6 mathefos11-nl:
+        // book nl-7 mathefos12-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -135,5 +141,8 @@ window.BuchNL && BuchNL.add('stochastik', {
             .replace(/(font-weight:700">)([TN])(<\/text>)/g, (x, a, l, b) => a + (l === 'T' ? 'S' : 'M') + b)
             .replace(/(<text x="10" y="20">)([TN]+)(<\/text>)/g, (x, a, k, b) => a + k.replace(/[TN]/g, l => (l === 'T' ? 'S' : 'M')) + b)],
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-6 mathefos11-nl:
+        // book nl-7 mathefos12-nl:
     ]
 });

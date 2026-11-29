@@ -73,6 +73,9 @@ window.BuchNL && BuchNL.add('funktionen', {
         'Graph, zu dem der Term gesucht ist': 'Grafiek waarbij de formule wordt gezocht', 'Nächster Graph': 'Volgende grafiek',
         // book nl-2 mathe12-nl:
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-6 mathefos11-nl:
+        // book nl-7 mathefos12-nl:
     },
     phrase: [
         // nl0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -128,6 +131,9 @@ window.BuchNL && BuchNL.add('funktionen', {
         [': stauchen in $x$-Richtung', ': vermenigvuldigen in de $x$-richting'], [': verschieben in $x$-Richtung', ': verschuiven in de $x$-richting'],
         // book nl-2 mathe12-nl:
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-6 mathefos11-nl:
+        // book nl-7 mathefos12-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -165,5 +171,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         [/^(\d+) richtig$/, (m, n) => n + ' goed'],
         // book nl-2 mathe12-nl:
         // book nl-3 mathe13-nl:
+        // book nl-4 mathe12lk-nl:
+        // book nl-6 mathefos11-nl:
+        // book nl-7 mathefos12-nl:
     ]
 });
