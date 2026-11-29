@@ -791,9 +791,11 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 /* the symbol on the cover comes from the link (Doc, 25.11.2026: "eigentlich nur den Mund aus dem Herz rausnehmen. Und in den
    Link oben verpacken, was da steht ... ein Stern oder ein Herz. Bei Liebe ist es ein Herz."): ?symbol=herz - the heart
    without its smile, in gold and in red; ?symbol=stern - a gold star that glows gold only, the red belongs to the heart;
-   a name in the link alone means herz. Doc's own copy (no link) keeps the smiling heart */
+   a name in the link alone means herz. The smile is gone from Doc's own copy too, so a link without a name shows no mouth
+   either (Doc, 29.11.2026: "Wenn man den Link so abschickt, ist da noch der Mund im Herz, das möchte ich nicht." - "Ja,
+   genau, das Cover.") */
 .cv-star { display: none; }
-.cv-in.sym-herz .cv-mouth, .cv-in.sym-stern .cv-heart, .cv-in.sym-stern .cv-mouth, .cv-in.sym-stern .cv-love { display: none; }
+.cv-in.sym-stern .cv-heart, .cv-in.sym-stern .cv-love { display: none; }
 .cv-in.sym-stern .cv-star { display: inline; }
 .cv-in.has-for.sym-stern .cv-icon { animation-name: cv-glow; }
 @media (prefers-reduced-motion: reduce) { .cv-icon, .cv-for, .cv-in.has-for .cv-love { animation: none; } }
@@ -1106,10 +1108,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   background: radial-gradient(circle at 34% 28%, #fffbe2 0, #f7dc8a 18%, #d9ad4c 48%, #a6762a 78%, #6e4812 100%);
   box-shadow: 0 calc(var(--u) * .12) calc(var(--u) * .3) rgba(70, 45, 10, .45), inset 0 calc(var(--u) * -.15) calc(var(--u) * .25) rgba(90, 55, 10, .35); }
 
-/* the saying: a card taped across the fold (spread) or its own page (phone); card and seal a little lower, the seal 5 % bigger
-   (Doc, 29.11.2026: "das Siegel kann durchaus ein Tick größer sein, vielleicht 5 %. Und das ganze Siegel und Gedanke des Tages
-   ein Stück nach unten. Ganz kleines Stück.") - fitCard keeps the card's bottom where it was */
-.spruch { position: absolute; z-index: 5; left: 50%; top: 4.05cqw; width: 37cqw; transform: translateX(-50%) rotate(-1.3deg); padding: 2.6cqw 2.5cqw 1.6cqw; text-align: center;
+/* the saying: a card taped across the fold (spread) or its own page (phone); the seal 5 % bigger (Doc, 29.11.2026: "das
+   Siegel kann durchaus ein Tick größer sein, vielleicht 5 %."), card and seal where they were (moved down the same morning
+   and back: "alles ist irgendwie doch weiter runtergerückt. Das hatten wir ... schon hochgerückt.") */
+.spruch { position: absolute; z-index: 5; left: 50%; top: 3.6cqw; width: 37cqw; transform: translateX(-50%) rotate(-1.3deg); padding: 2.6cqw 2.5cqw 1.6cqw; text-align: center;
   /* on handmade paper like the weekly thought (Doc, 24.11.2026: "auch Gedanke des Tages irgendwie Büttenpapier"); the shadow
      follows the torn edge. --card-paper is the day's own sheet (paintCardPaper: fibres, relief, a seasonal pastel tint);
      the plain deckled sheet only until it is drawn */
@@ -1144,9 +1146,25 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .spruch .seal .em-sh { fill: #22030a; opacity: .6; }
 .spruch .seal .em { fill: url(#sealEmblem); stroke: #5e400e; }
 .spruch .seal .em-ln { fill: none; stroke: #5e400e; }
-.spruch .seal .em-hi { fill: none; stroke: #fbefc4; stroke-linecap: round; opacity: .45; }
+.spruch .seal .em-hi { fill: url(#sealSheen); }   /* a soft sheen, no streak: the curved one read as a mouth */
 .spruch .seal .star, .spruch .seal.stern .heart { display: none; }
 .spruch .seal.stern .star { display: inline; }
+/* no name in the link: "Dein Name" in a dimmer gold with a brass caret that pulses where the name is typed (Doc, 29.11.2026:
+   "Macht die Version, wo kein Name im Link steht, so, dass man da unten seinen Namen eintippen kann. Da steht dann ‚Dein
+   Name' und der Cursor blinkt an der Stelle. Bitte einen schönen Messing-Cursor.") - the field itself is invisible, laid over
+   the lower half of the seal; clickable only while the card shows */
+.spruch .seal.ph .nm.nl { opacity: .55; }
+.spruch .seal.ph .sh.nl { opacity: .3; }
+.spruch .seal .caret { display: none; }
+.spruch .seal .caret rect { fill: url(#sealBrass); stroke: #4a3208; stroke-width: .18; }
+.spruch .seal.ph .caret, .spruch .seal.typing .caret { display: inline; animation: seal-caret 1.05s ease-in-out infinite; }
+@keyframes seal-caret { 0%, 100% { opacity: 1; } 50% { opacity: .12; } }
+@media (prefers-reduced-motion: reduce) { .spruch .seal .caret { animation: none !important; } }
+.spruch .seal-in { position: absolute; left: 50%; top: -.2cqw; width: 4.6cqw; height: 2.1cqw; margin: 0; padding: 0; border: 0; transform: translateX(-50%) rotate(9deg);
+  font-size: 16px; opacity: 0; caret-color: transparent; background: none; cursor: text; pointer-events: none; display: none; }
+.spruch .seal-in.on { display: block; }
+.stage.show-card:not(.note-open) .spruch .seal-in.on { pointer-events: auto; }
+.stage.review .spruch .seal-in { display: none; }
 .spruch .k { display: block; font-family: var(--display); font-weight: 700; font-size: 1cqw; letter-spacing: .3em; color: var(--ochre); margin-bottom: .6cqw; }
 .spruch .s { display: block; font-size: 1.55cqw; line-height: 1.32; font-weight: 600; color: var(--ink); }
 .spruch .s em, .spr-page .s em, .gdw em { font-style: normal; color: var(--ypsi-ink); font-weight: 700; }
@@ -1692,26 +1710,32 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div id="flipHost"></div>
       <!-- the flap closure of the closed book: a click folds it open to the right, then the cover turns -->
       <div class="clasp" id="clasp"><button class="clasp-flip" id="claspBtn" aria-label="Buch öffnen"><span class="clasp-wob"><span class="f front"></span><span class="f back"></span></span></button></div>
-      <div class="spruch" id="spruchCard" aria-hidden="true">
+      <div class="spruch" id="spruchCard">
         <!-- the seal's face: the emblem, the ring of beads and the reader's name under the emblem (sealName fills it; the wax is .spruch::before) -->
         <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
             <linearGradient id="sealEmblem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd48e"/><stop offset=".35" stop-color="#c99f45"/><stop offset=".7" stop-color="#9a7024"/><stop offset="1" stop-color="#664610"/></linearGradient>
             <linearGradient id="sealGold" gradientUnits="userSpaceOnUse" x1="22" y1="62" x2="78" y2="86"><stop offset="0" stop-color="#f6e2a2"/><stop offset=".5" stop-color="#dcb862"/><stop offset="1" stop-color="#b98a3a"/></linearGradient>
             <clipPath id="sealStar"><path d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z"/></clipPath>
+            <radialGradient id="sealSheen"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sealBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6a6"/><stop offset=".45" stop-color="#c9a046"/><stop offset="1" stop-color="#6f4c12"/></linearGradient>
             <path id="sealArc" d=""/>
             <path id="sealTop" d=""/>
           </defs>
           <!-- the gilt heart (a woman's book) -->
-          <g class="heart" transform="translate(31.5 34) scale(.58)"><path class="em-sh" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" transform="translate(1.6 2.2)"/><path class="em" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" stroke-width="1.6"/><path class="em-hi" d="M14 14 C16 9 21 7.5 25 9" stroke-width="2.4"/></g>
+          <g class="heart" transform="translate(31.5 34) scale(.58)"><path class="em-sh" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" transform="translate(1.6 2.2)"/><path class="em" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" stroke-width="1.6"/><ellipse class="em-hi" cx="21" cy="15" rx="10" ry="6.5" transform="rotate(-28 21 15)"/></g>
           <!-- a six-pointed gilt star (a man's book, Doc's own): its arms bevelled, lit from the top left like the heart -->
           <g class="star"><path class="em-sh" d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z" transform="translate(.93 1.28)"/><path class="em" d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z" stroke-width=".93"/><g clip-path="url(#sealStar)"><path d="M50 50L54.76 41.75L64.29 41.75Z" fill="#fff1c4" opacity=".26"/><path d="M50 50L64.29 41.75L59.53 50Z" fill="#3a2406" opacity=".31"/><path d="M50 50L64.29 58.25L54.76 58.25Z" fill="#3a2406" opacity=".27"/><path d="M50 50L54.76 58.25L50 66.5Z" fill="#3a2406" opacity=".31"/><path d="M50 50L45.24 58.25L35.71 58.25Z" fill="#3a2406" opacity=".27"/><path d="M50 50L35.71 58.25L40.47 50Z" fill="#fff1c4" opacity=".29"/><path d="M50 50L35.71 41.75L45.24 41.75Z" fill="#fff1c4" opacity=".26"/><path d="M50 50L45.24 41.75L50 33.5Z" fill="#fff1c4" opacity=".29"/></g><path class="em-ln" d="M49.20 34.89Q50.00 33.50 50.80 34.89L54.76 41.75L62.69 41.75Q64.29 41.75 63.49 43.14L59.53 50.00L63.49 56.86Q64.29 58.25 62.69 58.25L54.76 58.25L50.80 65.11Q50.00 66.50 49.20 65.11L45.24 58.25L37.31 58.25Q35.71 58.25 36.51 56.86L40.47 50.00L36.51 43.14Q35.71 41.75 37.31 41.75L45.24 41.75Z" stroke-width=".93" stroke-linejoin="round"/></g>
           <path class="beads" d="M50 24.5A25.5 25.5 0 1 1 50 75.5A25.5 25.5 0 1 1 50 24.5"/>
-          <text class="sh" transform="translate(.4 .55)"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
-          <text class="nm"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
+          <text class="sh nl" transform="translate(.4 .55)"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
+          <text class="nm nl"><textPath href="#sealArc" text-anchor="middle"></textPath></text>
+          <!-- the brass caret where the name is typed (sealName places it) -->
+          <g class="caret"><rect x="-.65" y="-6" width="1.3" height="7" rx=".5"/></g>
           <text class="sh" transform="translate(.4 .55)"><textPath href="#sealTop" text-anchor="middle"></textPath></text>
           <text class="nm"><textPath href="#sealTop" text-anchor="middle"></textPath></text>
         </svg>
+        <!-- no name in the link: the reader types it here, on the seal (invisible field over the name; sealInput) -->
+        <input class="seal-in" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Dein Name im Siegel">
         <span class="k">GEDANKE DES TAGES</span>
         <span class="s"></span>
         <span class="w"></span>
@@ -1741,13 +1765,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <div class="cv-in"><div class="cv-main">
       <svg class="cv-icon" viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a22"/><stop offset=".35" stop-color="#f6dc85"/><stop offset=".6" stop-color="#b8913a"/><stop offset="1" stop-color="#f1d27a"/></linearGradient></defs>
         <path class="cv-heart" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" fill="none" stroke="url(#gold)" stroke-width="3.2"/>
-        <path class="cv-mouth" d="M18 30 C22 34 26 36 32 36 C38 36 42 34 46 30" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
         <!-- ?symbol=stern: a five-pointed star with slightly rounded tips, the heart's foil and stroke (.sym-stern) -->
         <path class="cv-star" d="M31.17 5.07 Q32 2.5 32.83 5.07 L38.29 21.85 L55.93 21.85 Q58.63 21.85 56.45 23.43 L42.17 33.81 L47.62 50.58 Q48.46 53.15 46.27 51.57 L32 41.2 L17.73 51.57 Q15.54 53.15 16.38 50.58 L21.83 33.81 L7.55 23.43 Q5.37 21.85 8.07 21.85 L25.71 21.85 Z" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linejoin="round"/>
         <!-- the same heart in red over the gold one: with a name on the cover it glows from gold to red and back (.cv-love) -->
         <g class="cv-love"><linearGradient id="love" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a140e"/><stop offset=".35" stop-color="#e2533e"/><stop offset=".6" stop-color="#b02418"/><stop offset="1" stop-color="#d8412f"/></linearGradient>
-        <path class="cv-heart" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" fill="none" stroke="url(#love)" stroke-width="3.2"/>
-        <path class="cv-mouth" d="M18 30 C22 34 26 36 32 36 C38 36 42 34 46 30" fill="none" stroke="url(#love)" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+        <path class="cv-heart" d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" fill="none" stroke="url(#love)" stroke-width="3.2"/></g></svg>
       <div class="cv-title foil">Grateful</div>
       <div class="cv-sub foil">DAS 3-MINUTEN-TAGEBUCH</div>
       <div class="cv-year foil">2026</div></div>
@@ -2737,11 +2759,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* ?fuer=... personalises the Ex Libris ("für meine Cutie", "für mein Schatz", "für Anna"). The name only travels in the link, never in the code. */
   let FUER = '';
   try { FUER = (new URLSearchParams(location.search).get('fuer') || '').trim().slice(0, 40); } catch (e) { }
-  /* the owner's own name opens his personal days (OWN) but leaves the book his own: no name on the cover or the plate, his
-     smiling heart (Doc, 26.11.2026: "bleiben") */
+  /* the owner's own name opens his personal days (OWN) but leaves the book his own: no name on the cover or the plate
+     (Doc, 26.11.2026: "bleiben") */
   if (FUER && nameKey(FUER) === 'vdnktfqk1m') FUER = '';
   /* ?symbol=herz|stern picks the cover's symbol, only from the link (Doc, 25.11.2026: "da könnte stehen ein Stern oder ein
-     Herz. Bei Liebe ist es ein Herz.") - a name without a symbol means herz, no link keeps Doc's smiling heart */
+     Herz. Bei Liebe ist es ein Herz.") - a name without a symbol means herz, no link keeps Doc's gold heart */
   let SYMBOL = '';
   try { SYMBOL = (new URLSearchParams(location.search).get('symbol') || '').trim().toLowerCase(); } catch (e) { }
   if (SYMBOL !== 'herz' && SYMBOL !== 'stern') SYMBOL = FUER ? 'herz' : '';
@@ -2759,7 +2781,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       el.textContent = m ? m[2] : FUER;
       el.closest('.cv-in').classList.add('has-for');   /* with a name the heart glows from gold to red (.cv-love) */
     });
-    if (SYMBOL) root.querySelectorAll('.cv-in').forEach(el => el.classList.add('sym-' + SYMBOL));   /* heart without smile or star */
+    if (SYMBOL) root.querySelectorAll('.cv-in').forEach(el => el.classList.add('sym-' + SYMBOL));   /* the heart in gold and red, or the star */
     root.querySelectorAll('.scale').forEach(sc => {
       if (!sc.firstChild) sc.innerHTML = Array.from({ length: 10 }, (_, i) => '<button data-v="' + (i + 1) + '" aria-label="' + (i + 1) + ' von 10">' + (i + 1) + '</button>').join('');
       markScale(sc);
@@ -3707,7 +3729,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     if (mode === 'desk' && cw) {
       const pb = parseFloat(getComputedStyle(card).paddingBottom) || 0;
       for (const c of ['long', 'longer']) {
-        if (w.offsetTop + w.offsetHeight + pb <= 15.95 * cw) break;   /* the card ends where it did before it moved down */
+        if (w.offsetTop + w.offsetHeight + pb <= 16.4 * cw) break;
         card.classList.add(c);
       }
     }
@@ -3869,14 +3891,17 @@ ${edge}
      both upright on the ring of beads, which parts for them ("das Herz so rund in die Rundung mit sehr kleinen Buchstaben
      den jeweiligen Namen reinschreiben. Also bei mir Doc, bei Cutie Cutie, bei Michael Michael." - "bitte unter das Herz" -
      "über den Stern oben schreiben wir noch V·S·B" - "auch über dem Herz"), in the seal's face (Cinzel, see .spruch .seal).
-     The name as on the cover (?fuer=meine%20Cutie -> Cutie); Doc's own book (no name in the link, or his own) says Doc; no
-     name and not opened with a session - V·S·B alone. A long name first gets smaller, then runs further round the ring, and
-     only past that it is cut short (…).
+     The name as on the cover (?fuer=meine%20Cutie -> Cutie; ?fuer=Doc says Doc); with no name in the link the reader types it
+     on the seal ("Dein Name" with a brass caret; sealInput) and this device keeps it - Doc's own book included. A long name
+     first gets smaller, then runs further round the ring, and only past that it is cut short (…).
      The emblem: a six-pointed star for a man's name and Doc's own book, the heart for a woman's or a name that tells
      neither ("Wenn der Name männlich ist, nach allem Dafürhalten, dann machen wir den Stern, und bei weiblich machen wir das
-     Herz." - "macht bei mir einen Stern"); ?siegel=herz|stern decides where the name cannot. The cover's ?symbol= stays
-     the cover's own. ---------- */
-  let signedIn = false;                            /* the book was opened with a session (start), even if it expires later */
+     Herz." - "macht bei mir einen Stern" - for a typed name live, as it is typed); ?siegel=herz|stern decides where the name
+     cannot. The cover's ?symbol= stays the cover's own. ---------- */
+  const SEAL_KEY = 'tagebuch-siegel-name';         /* the name typed on the seal, per device */
+  const FUER_LINK = (() => { try { return !!(new URLSearchParams(location.search).get('fuer') || '').trim(); } catch (e) { return false; } })();
+  let sealTyped = (() => { try { return (localStorage.getItem(SEAL_KEY) || '').trim().slice(0, 20); } catch (e) { return ''; } })();
+  let sealEditing = false;
   const SIEGEL = (() => { let v = ''; try { v = (new URLSearchParams(location.search).get('siegel') || '').trim().toLowerCase(); } catch (e) { } return /^(herz|stern)$/.test(v) ? v : ''; })();
   /* common German and international first names (lower case, no accents); a name in neither list goes by its ending */
   const NAMES_M = new Set(('aaron achim adam adolf adrian ahmad ahmed ahmet alban albert albrecht alexander alfons alfred ali alois andi andre ' +
@@ -3939,11 +3964,16 @@ ${edge}
   function sealName() {
     const svg = document.querySelector('#spruchCard .seal');
     if (!svg) return;
-    const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER);
-    let name = (m ? m[2] : FUER).trim() || (signedIn ? 'Doc' : '');
-    /* the emblem: Doc's own book (FUER empty) gets the star too */
-    const own = !FUER && signedIn, stern = (SIEGEL || (own || nameGender(FUER) === 'm' ? 'stern' : 'herz')) === 'stern';
-    svg.classList.toggle('stern', stern);
+    const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER), input = document.querySelector('#spruchCard .seal-in');
+    /* a name in the link wins (his own: Doc); without one, the typed name - while typing, the field's text */
+    const typed = (sealEditing && input ? input.value : sealTyped).replace(/\s+/g, ' ').trim();
+    let name = FUER_LINK ? (m ? m[2] : FUER).trim() || 'Doc' : typed;
+    const who = FUER_LINK ? FUER || 'Doc' : typed, ph = !FUER_LINK && !name;
+    svg.classList.toggle('stern', (SIEGEL || (nameGender(who) === 'm' ? 'stern' : 'herz')) === 'stern');
+    svg.classList.toggle('ph', ph);
+    svg.classList.toggle('typing', sealEditing);
+    if (input) input.classList.toggle('on', !FUER_LINK);
+    if (ph) name = 'Dein Name';
     const motto = 'V·S·B';                         /* over every emblem: Vita somnium breve */
     const R = 25.5;                                /* the ring of beads (viewBox 0 0 100 100, centre 50 50) */
     const A = 5.4, A_TOP = 4.3, FMIN = .7, LS = .1;   /* tallest letters of the name / the motto in viewBox units, smallest size, spacing (em) */
@@ -3971,8 +4001,6 @@ ${edge}
     const Ft = A_TOP / asc(motto), rt = R - A_TOP / 2, halfT = wide(motto, Ft) / 2 / rt, g = GAP / R;
     svg.querySelector('#sealTop').setAttribute('d', 'M' + pt(rt, rad(-175)) + 'A' + rt.toFixed(2) + ' ' + rt.toFixed(2) + ' 0 1 1 ' + pt(rt, rad(175)));
     lines.sealTop = [motto, Ft, mid(rt, Ft)];
-    /* no name (not opened with a session): the motto alone, the beads round the rest */
-    if (!name) { beads.setAttribute('d', arc(halfT + g, 2 * Math.PI - halfT - g)); fill(); return; }
     /* the name under the emblem: upright along the bottom (the path runs counter-clockwise), its letters centred on the ring */
     let F = A / asc(name);
     const rb = R + A / 2, room = deg => rb * rad(deg);
@@ -3986,7 +4014,34 @@ ${edge}
     fill();
     /* the beads fill the ring on both sides, between the motto and the name */
     beads.setAttribute('d', arc(halfT + g, Math.PI - half - g) + arc(Math.PI + half + g, 2 * Math.PI - halfT - g));
+    /* the caret: before "Dein Name", else after the last letter - across the baseline, upright to the letters (they point in) */
+    const ca = ph ? Math.PI + half + 1.5 / rb : Math.PI - half - 1.5 / rb, cr = svg.querySelector('.caret rect');
+    svg.querySelector('.caret').setAttribute('transform', 'translate(' + pt(rb, ca) + ') rotate(' + (ca * 180 / Math.PI + 180).toFixed(1) + ')');
+    cr.setAttribute('y', (-(A + 1)).toFixed(2));
+    cr.setAttribute('height', (A + 1.9).toFixed(2));
   }
+  /* typing the name on the seal (no name in the link): a click or tap on the seal's lower half, or Tab, focuses the invisible
+     field; every key shows at once on the ring (emblem included), Enter or leaving confirms and keeps it on this device,
+     Escape keeps the old one */
+  (function sealInput() {
+    const input = document.querySelector('#spruchCard .seal-in');
+    if (!input) return;
+    let before = '';
+    input.addEventListener('focus', () => { before = sealTyped; input.value = sealTyped; sealEditing = true; sealName(); });
+    input.addEventListener('input', () => sealName());
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== 'Escape') return;
+      e.preventDefault(); e.stopPropagation();   /* not the book's keys: Escape there closes a sheet */
+      if (e.key === 'Escape') input.value = before;
+      input.blur();
+    });
+    input.addEventListener('blur', () => {
+      sealEditing = false;
+      sealTyped = input.value.replace(/\s+/g, ' ').trim().slice(0, 20);
+      try { if (sealTyped) localStorage.setItem(SEAL_KEY, sealTyped); else localStorage.removeItem(SEAL_KEY); } catch (e) { }
+      sealName();
+    });
+  })();
   /* load the seal's face, then letter the seal (again) */
   function sealFont() {
     const svg = document.querySelector('#spruchCard .seal');
@@ -6099,7 +6154,6 @@ ${edge}
     : Promise.resolve();
   /* start: sign in (Doc's account), read the year's entries and the sayings, then open the book at today */
   async function start() {
-    signedIn = !!(auth && auth.hasSession());
     $('#gate').hidden = true;
     try { await loadEntries(); } catch (e) { toast('Einträge nicht geladen: ' + e.message); }
     await loadBook();
