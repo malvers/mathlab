@@ -26,6 +26,10 @@ window.BuchNL && BuchNL.add('gy11', {
         // drehmatrix (lb2): Drehmatrix = rotatiematrix
         'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Een figuur wordt met een rotatiematrix om de oorsprong gedraaid',
         'Drehwinkel $\\varphi$': 'Draaihoek $\\varphi$',
+        // newton (wb2): Newton-Verfahren = methode van Newton, Startwert = startwaarde
+        'Newton-Verfahren: Tangenten führen zur Nullstelle': 'Methode van Newton: raaklijnen leiden naar het nulpunt',
+        'Nächster Schritt': 'Volgende stap',
+        'Die Folge läuft weg: anderer Startwert.': 'De rij loopt weg: kies een andere startwaarde.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -42,6 +46,11 @@ window.BuchNL && BuchNL.add('gy11', {
         ['Andersherum: ', 'Andersom: '], [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' De commutatieve eigenschap geldt voor matrices in het algemeen niet.'],
         // drehmatrix
         ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Er wordt gedraaid om de oorsprong, tegen de wijzers van de klok in.'],
+        // newton
+        ['Bei $x_{', 'Bij $x_{'],
+        ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ is $f'(x) = 0$: de raaklijn is horizontaal, de methode stopt."],
+        ['$. Iteration: $x_{n+1}', '$. Iteratie: $x_{n+1}'],
+        ['$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.', '$. De startwaarde verschuif je met het witte punt op de $x$-as.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
