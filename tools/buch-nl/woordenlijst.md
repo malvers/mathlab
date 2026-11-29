@@ -197,7 +197,49 @@ Open intervals with angle brackets `\langle 0, 2\pi \rangle`, `\langle 0, m]`.
 
 ## mathefos11-nl (FOS 11, block nl-6)
 
-Terms the book adds go here.
+Festgelegt von Korteweg (nl-6, 29.11.2026). Schreibweisen wie in BGY 11; „Fachoberschule“ und „Fachhochschulreife“ bleiben
+deutsch und werden einmal auf der Startseite erklärt (vergleichbar mit havo-Diplom und hogeschool). Mengen mit Kommas
+`\{1, 2, 3\}`, Paare `(2, 5)`, Lösungsmengen von Ungleichungen auch als Intervall `V = \langle -4, \rightarrow \rangle`.
+Quadratische Gleichungen nur mit der abc-formule (`D = b^2 - 4ac`), Vieta als som en product für `x^2 + bx + c = 0`.
+Geld in den Widgets der finanz-Module: `€ 1.234,56` (Regel in nl0 von `js/buch-nl/finanz.js`), hinter einer Formel „euro“.
+Münze K/M (kop/munt), Sportarten V/H (voetbal/hockey), Bauteile g/d (goed/defect), Erfolg S/M wie in BGY 12.
+
+| Deutsch | Nederlands |
+|---|---|
+| Zahlenbereich · natürliche, ganze, rationale, reelle Zahlen | getalverzameling · natuurlijke, gehele, rationale, reële getallen |
+| abbrechend · periodisch · irrational | eindig · repeterend · irrationaal |
+| Betrag | absolute waarde (bei komplexen Zahlen: modulus) |
+| Formel umstellen · Struktur eines Terms | formule omwerken, … vrijmaken · structuur van een formule |
+| Prozentwert · Grundwert · Prozentpunkt · Mehrwertsteuer | deel · geheel · procentpunt · btw |
+| Potenzgesetze · Zehnerpotenz | rekenregels voor machten · macht van tien |
+| Anstieg · Achsenabschnitt · Steigungswinkel · Punkt-Steigungs-Form | richtingscoëfficiënt · startgetal · hellingshoek · lijn door een punt met gegeven richtingscoëfficiënt |
+| Fixkosten · variable Kosten | vaste kosten · variabele kosten |
+| Grundmenge · Scheinlösung · Bruchgleichung · Hauptnenner | grondverzameling · schijnoplossing · gebroken vergelijking · gemeenschappelijke noemer |
+| Gleichsetzungs-, Einsetzungs-, Additionsverfahren | gelijkstellen · substitutiemethode · eliminatiemethode |
+| Lagebeziehung · identisch · schneidend · Geradenschar | onderlinge ligging · samenvallend · snijdend · familie van lijnen |
+| allgemeine Form · Linearfaktorform · Nullproduktsatz | standaardvorm · productvorm · product nul |
+| Funktionenschar · Fallunterscheidung · Ortskurve | familie van functies · gevalsonderscheiding · toppenkromme |
+| ganzrationale Funktion · Leitkoeffizient · Absolutglied · Vielfachheit | veeltermfunctie · kopcoëfficiënt · constante term · multipliciteit |
+| Substitution · Vorzeichenwechsel | substitutie · tekenwisseling |
+| Ergebnis · Ergebnismenge · Ereignis · Ereignismenge | uitkomst · uitkomstenruimte · gebeurtenis · verzameling van alle gebeurtenissen |
+| sicheres / unmögliches Ereignis · unvereinbar | zekere / onmogelijke gebeurtenis · disjunct |
+| Gesetz der großen Zahlen · Additionssatz | wet van de grote aantallen · somregel |
+| Multiplikationsregel · stochastisch unabhängig | productregel · onafhankelijk |
+| 1. / 2. Pfadregel · Pfad | productregel / somregel · route |
+| natürliche Häufigkeiten | natuurlijke frequenties |
+| allgemeines Zählprinzip · Permutation · Variation · Kombination | vermenigvuldigingsregel · permutatie · rangschikking · combinatie |
+| Urnenmodell · Grundfall | vaasmodel · basisgeval |
+| Bernoulli-Kette · Treffer · Niete | herhaald Bernoulli-experiment · succes · mislukking |
+| Zinseszins · einfache Verzinsung · Aufzinsungsfaktor · Barwert | samengestelde interest · enkelvoudige interest · groeifactor · contante waarde |
+| Zinssatz · Laufzeit · Startkapital · Endkapital | rentepercentage · looptijd · beginkapitaal · eindkapitaal |
+| Sparplan · Ratentilgung · Annuitätentilgung · Annuität | spaarplan · lineaire aflossing · annuïteitenaflossing · annuïteit |
+| Kredit · Restschuld · Tilgung · Rate · Tilgungsplan | lening · restschuld · aflossing · termijnbedrag · aflossingsschema |
+| Faustregel 72 · Dispozins · Skonto | vuistregel van 72 · rente bij roodstand · korting bij contante betaling |
+| komplexe Zahl · imaginäre Einheit · Realteil · Imaginärteil · konjugiert | complex getal · imaginaire eenheid · reële deel · imaginaire deel · geconjugeerde |
+| Gaußsche Zahlenebene | complexe vlak |
+| Schaltalgebra · Konjunktion · Disjunktion · Negation · Wahrheitstafel | schakelalgebra · conjunctie · disjunctie · negatie · waarheidstabel |
+| Reihen- / Parallelschaltung · Wechselschaltung · Öffner | serie- / parallelschakeling · hotelschakeling · verbreekcontact |
+| Halbaddierer · Volladdierer · Übertrag | halve opteller · volledige opteller · overdracht |
 
 ## mathefos12-nl (FOS 12, block nl-7)
 

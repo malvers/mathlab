@@ -72,6 +72,31 @@ window.BuchNL && BuchNL.add('stochastik', {
         'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'Binomiale verdeling onder de nulhypothese met kritiek gebied',
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
+        // venn
+        'Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.':
+            'Een rad van fortuin heeft 12 even grote vakken: $\\Omega = \\{1, 2, \\ldots, 12\\}$. Kies een voorbeeld of stel $A$ en $B$ zelf samen: kies een gebeurtenis en tik dan getallen aan.',
+        'Vorlage': 'Voorbeeld',
+        'Ereignis bearbeiten': 'Gebeurtenis bewerken',
+        'Verknüpfung:': 'Bewerking:',
+        'Verknüpfung': 'Bewerking',
+        'Mengendiagramm der Ereignisse A und B': 'Venndiagram van de gebeurtenissen A en B',
+        'Die Zahlen, die in beiden Ereignissen liegen.': 'De getallen die in beide gebeurtenissen liggen.',
+        // urne
+        'Kugeln $n$': 'Knikkers $n$',
+        'Ziehungen $k$': 'Trekkingen $k$',
+        'n kleiner': 'n kleiner', 'n größer': 'n groter', 'k kleiner': 'k kleiner', 'k größer': 'k groter',
+        'mit Reihenfolge': 'met volgorde',
+        'ohne Reihenfolge': 'zonder volgorde',
+        'Reihenfolge': 'Volgorde',
+        'Zurücklegen': 'Terugleggen',
+        'Einmal ziehen': 'Eén keer trekken',
+        'URNE': 'VAAS',
+        // pascal
+        '$n$ (Zeile)': '$n$ (rij)',
+        '$k$ (Stelle)': '$k$ (plaats)',
+        'Pascalsches Dreieck bis zur Zeile 10': 'Driehoek van Pascal tot en met rij 10',
+        // venn: the two buttons of the event choice (seg labels, not seen by check.mjs)
+        '$A$ bearbeiten': '$A$ bewerken', '$B$ bearbeiten': '$B$ bewerken',
         // book nl-7 mathefos12-nl:
     },
     phrase: [
@@ -130,6 +155,43 @@ window.BuchNL && BuchNL.add('stochastik', {
         ['$ fälschlich beibehalten (Fehler 2. Art).', '$ ten onrechte aangenomen (fout van de tweede soort).'],
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
+        // venn: disjunct events
+        [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ en $B$ zijn <b>disjunct</b> ($A \\cap B = \\emptyset$), er wordt niets dubbel geteld.'],
+        ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$: de gebeurtenissen zijn <b>disjunct</b>, ze kunnen niet samen optreden.'],
+        ['Regel von de Morgan: $', 'Regel van De Morgan: $'],
+        ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. Kies de andere kant en vergelijk: het is dezelfde verzameling.'],
+        // urne (the examples as a whole are rules below; the pieces for tools/buch-en/check.mjs)
+        ['Variation mit Wiederholung', 'Rangschikking met herhaling'],
+        ['Permutation (alle Kugeln, mit Reihenfolge)', 'Permutatie (alle knikkers, met volgorde)'],
+        ['Variation ohne Wiederholung', 'Rangschikking zonder herhaling'],
+        ['Kombination ohne Wiederholung', 'Combinatie zonder herhaling'],
+        ['Kombination mit Wiederholung', 'Combinatie met herhaling'],
+        ['</b> · Beispiel: ', '</b> · voorbeeld: '],
+        ['Anzahl der Möglichkeiten: ', 'Aantal mogelijkheden: '],
+        ['Gezogen: <b>', 'Getrokken: <b>'],
+        ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', 'Uitkomsten als rijtjes $(\\ldots)$: de volgorde telt.'],
+        ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', 'Uitkomsten als verzamelingen $\\{\\ldots\\}$: de volgorde telt niet.'],
+        [' Genau dafür gibt es die Formel.', ' Precies daarvoor is er de formule.'],
+        ['ein Zahlenschloss mit ', 'een cijferslot met '],
+        [' Rädern zu je ', ' wieltjes van elk '],
+        [' Ziffern', ' cijfers'],
+        [' Personen stellen sich in eine Reihe', ' personen gaan in een rij staan'],
+        ['ein Siegerpodest: ', 'een podium: '],
+        [' Startern auf die Plätze 1 bis ', ' deelnemers op de plaatsen 1 tot en met '],
+        ['Lotto: ', 'Lotto: '],
+        [' Zahlen, die Reihenfolge der Ziehung zählt nicht', ' getallen, de volgorde van de trekking telt niet'],
+        [' Kugeln Eis aus ', ' bolletjes ijs uit '],
+        [' Sorten, eine Sorte darf mehrfach vorkommen', ' smaken, een smaak mag vaker voorkomen'],
+        [' Möglichkeiten sind zu viele zum Auflisten.', ' mogelijkheden zijn te veel om op te sommen.'],
+        // pascal
+        [': So viele Möglichkeiten gibt es, $', ': zoveel mogelijkheden zijn er om $'],
+        ['$ aus $', '$ uit $'],
+        ['$ auszuwählen.', '$ te kiezen.'],
+        ['Summenregel (grün umrandet): $', 'Somregel (groen omrand): $'],
+        ['$ auswählen heißt $', '$ kiezen betekent $'],
+        ['Pascalsches Dreieck bis zur Zeile ', 'Driehoek van Pascal tot en met rij '],
+        ['Die Mitte der Zeile: $', 'Het midden van de rij: $'],
+        ['}$ ist hier sein eigenes Spiegelbild.', '}$ is hier zijn eigen spiegelbeeld.'],
         // book nl-7 mathefos12-nl:
     ],
     rule: [
@@ -167,6 +229,15 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
+        // urne: the examples with their numbers (singular for 1)
+        [/ein Zahlenschloss mit (\d+) Rädern zu je (\d+) Ziffern/g, (m, k, n) => 'een cijferslot met ' + k + (k === '1' ? ' wieltje' : ' wieltjes') + ' van elk ' + n + ' cijfers'],
+        [/(\d+) Personen stellen sich in eine Reihe/g, (m, n) => n + (n === '1' ? ' persoon gaat' : ' personen gaan') + ' in een rij staan'],
+        [/ein Siegerpodest: (\d+) von (\d+) Startern auf die Plätze 1 bis (\d+)/g, (m, k, n, p) => 'een podium: ' + k + ' van ' + n + ' deelnemers ' + (p === '1' ? 'op plaats 1' : 'op de plaatsen 1 tot en met ' + p)],
+        [/Lotto: (\d+) aus (\d+) Zahlen, die Reihenfolge der Ziehung zählt nicht/g, 'Lotto: $1 uit $2 getallen, de volgorde van de trekking telt niet'],
+        [/(\d+) Kugeln Eis aus (\d+) Sorten, eine Sorte darf mehrfach vorkommen/g, (m, k, n) => k + (k === '1' ? ' bolletje' : ' bolletjes') + ' ijs uit ' + n + ' smaken, een smaak mag vaker voorkomen'],
+        [/(\d{1,3}(?:\.\d{3})*) Möglichkeiten sind zu viele zum Auflisten\./g, '$1 mogelijkheden zijn te veel om op te sommen.'],
+        // pascal: "$, denn $2$ auswählen heißt $3$ weglassen."
+        [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$, want $' + k + '$ kiezen betekent $' + r + '$ weglaten.'],
         // book nl-7 mathefos12-nl:
     ]
 });

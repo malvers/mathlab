@@ -75,6 +75,34 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
+        // funktion
+        'Kurve': 'Kromme',
+        'Zieh den türkisen Punkt unten: Die senkrechte Gerade wandert mit. Wie oft trifft sie die Kurve?': 'Sleep het turquoise punt onderaan: de verticale lijn beweegt mee. Hoe vaak snijdt ze de kromme?',
+        'Kurve mit verschiebbarer senkrechter Gerade': 'Kromme met een verschuifbare verticale lijn',
+        'Ist die Kurve der Graph einer Funktion?': 'Is de kromme de grafiek van een functie?',
+        'keine Funktion': 'geen functie',
+        'Richtig.': 'Goed.',
+        'Nicht ganz.': 'Niet helemaal.',
+        'Entscheide mit den Knöpfen. Danach siehst du Definitions- und Wertebereich.': 'Beslis met de knoppen. Daarna zie je het domein en het bereik.',
+        // lage: the Dutch line y = ax + b (richtingscoëfficiënt a, startgetal b)
+        '$g$: Anstieg $m_1$': '$g$: richtingscoëfficiënt $a_1$',
+        '$g$: Achsenabschnitt $n_1$': '$g$: startgetal $b_1$',
+        '$h$: Anstieg $m_2$': '$h$: richtingscoëfficiënt $a_2$',
+        '$h$: Achsenabschnitt $n_2$': '$h$: startgetal $b_2$',
+        'Zwei Geraden und ihre Lage zueinander': 'Twee lijnen en hun onderlinge ligging',
+        // parabelschar
+        'Parameter': 'Parameter',
+        'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'Familie van parabolen met één gemarkeerd lid',
+        // ganzrational
+        'Faktor $a$': 'Factor $a$',
+        'Vielfachheit größer': 'multipliciteit groter', 'Vielfachheit kleiner': 'multipliciteit kleiner',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': 'Sleep de nulpunten over de $x$-as. Multipliciteit 0 haalt de lineaire factor weg.',
+        'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'Veeltermfunctie met verschuifbare nulpunten',
+        'fünffach': 'vijfvoudig', 'sechsfach': 'zesvoudig', 'siebenfach': 'zevenvoudig', 'achtfach': 'achtvoudig', 'neunfach': 'negenvoudig',
+        // lage: the example buttons (seg labels, not seen by check.mjs)
+        'schneidend': 'snijdend', 'orthogonal': 'loodrecht', 'parallel': 'evenwijdig', 'identisch': 'samenvallend',
+        'Funktionenschar': 'Familie van functies',
+        'Vielfachheit': 'Multipliciteit', 'einfach': 'enkelvoudig', 'doppelt': 'dubbel', 'dreifach': 'drievoudig', 'vierfach': 'viervoudig',
         // book nl-7 mathefos12-nl:
     },
     phrase: [
@@ -133,6 +161,39 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
+        // funktion: the Dutch domain D_f and range B_f
+        ['$ · Bei $x = ', '$ · Bij $x = '],
+        ['$ trifft die Senkrechte die Kurve <b>', '$ snijdt de verticale lijn de kromme <b>'],
+        ['gar nicht', 'helemaal niet'],
+        ['genau einmal', 'precies één keer'],
+        ['Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion. ', 'Elke verticale lijn snijdt de kromme hoogstens één keer: een functie. '],
+        ['<span class="b-res">$D = ', '<span class="b-res">$D_f = '],
+        ["$, $W = ", "$, $B_f = "],
+        // lage: m → a, n → b
+        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.', 'Gelijke richtingscoëfficiënt en gelijk startgetal: <b>samenvallend</b>. Elk punt is gemeenschappelijk.'],
+        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.', 'Gelijke richtingscoëfficiënt $a_1 = a_2$, verschillende startgetallen: <b>evenwijdig</b>. Er is geen snijpunt.'],
+        ['$m_1 \\cdot m_2 = ', '$a_1 \\cdot a_2 = '],
+        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$: de lijnen staan <b>loodrecht</b> op elkaar.'],
+        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', 'Verschillende richtingscoëfficiënten: de lijnen <b>snijden</b> elkaar.'],
+        ['$ ergibt $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = ', '$ geeft $x = \\dfrac{b_2 - b_1}{a_1 - a_2} = '],
+        ['Gleichsetzen: $', 'Gelijkstellen: $'],
+        ['$, also ', '$, dus '],
+        [' · Schnittwinkel $', ' · snijhoek $'],
+        ['parallel zur $x$-Achse', 'evenwijdig aan de $x$-as'],
+        // parabelschar: the top T(p, q)
+        ['Nullstellen: $', 'Nulpunten: $'],
+        [' · Scheitel $(', ' · top $T('],
+        ['$ · keine Nullstelle', '$ · geen nulpunt'],
+        // ganzrational
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'tekenwisseling, de grafiek <b>snijdt</b> de $x$-as'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'tekenwisseling, de grafiek snijdt de $x$-as <b>vlak</b> (zadelpunt)'],
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'geen tekenwisseling, de grafiek <b>raakt</b> de $x$-as'],
+        ['$ · Grad $', '$ · graad $'],
+        ['Für $x \\to +\\infty$ geht $f(x) \\to ', 'Voor $x \\to +\\infty$ gaat $f(x) \\to '],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$, voor $x \\to -\\infty$ gaat $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Alleen de term met de hoogste macht beslist: $'],
+        // ganzrational: the multiplicity in the list (KIND)
+        ['$: einfach → ', '$: enkelvoudig → '], ['$: doppelt → ', '$: dubbel → '], ['$: dreifach → ', '$: drievoudig → '], ['$: vierfach → ', '$: viervoudig → '], ['$: fünffach → ', '$: vijfvoudig → '], ['$: sechsfach → ', '$: zesvoudig → '],
         // book nl-7 mathefos12-nl:
     ],
     rule: [
@@ -173,6 +234,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
+        // funktion: "die Kurve <b>2-mal</b>"
+        [/<b>(\d+)-mal<\/b>/g, '<b>$1 keer</b>'],
         // book nl-7 mathefos12-nl:
     ]
 });
