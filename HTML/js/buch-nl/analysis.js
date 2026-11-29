@@ -62,6 +62,9 @@ window.BuchNL && BuchNL.add('analysis', {
         'jährlich': 'jaarlijks', 'halbjährlich': 'halfjaarlijks', 'vierteljährlich': 'per kwartaal', 'monatlich': 'maandelijks',
         'wöchentlich': 'wekelijks', 'täglich': 'dagelijks', 'stündlich': 'elk uur', 'minütlich': 'elke minuut',
         'Faktor $a$': 'Factor $a$',
+        // schar (lb2-4): Funktionenschar = familie van functies, Ortskurve der Extrempunkte = kromme van de toppen
+        'Funktionenschar': 'Familie van functies', 'Ortskurve der Extrempunkte zeigen': 'Kromme van de toppen tonen',
+        'Funktionenschar mit Ortskurve': 'Familie van functies met de kromme van de toppen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -144,6 +147,11 @@ window.BuchNL && BuchNL.add('analysis', {
         ['$: waagerechte Asymptote $y = ', '$: horizontale asymptoot $y = '],
         ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
             'Hoe vaker de rente wordt bijgeschreven, hoe dichter het tegoed bij $\\mathrm{e} = 2{,}718281\\ldots$ komt, maar nooit erboven: $'],
+        // schar
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            'Voor $a \\le 0$ zijn er geen toppen: $f_a\'(x) = 3x^2 - a$ heeft dan geen nulpunt met tekenwisseling.'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Elke parabool van de familie gaat door de oorsprong, want $f_a(0) = 0$ voor alle $a$.'],
+        ['Hochpunkt $(', 'Maximum $('], ['Tiefpunkt $(', 'Minimum $('], ['Ortskurve aller Extrempunkte (violett): $', 'Kromme van alle toppen (paars): $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
