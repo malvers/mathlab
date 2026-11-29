@@ -4176,9 +4176,10 @@ ${edge}
      gives the browser its consent, the show's own first-click path starts the sound (festLeave for the birthday's song, the
      click of matchWait for Oct 31's crackle) - so a click anywhere else on the page still does the same - and it fades. It
      goes as soon as sound is allowed, with its show, or when YouTube's player opens (that has its own button). One button
-     for every sound that waits; never in the beamer's copy of a deck (silent anyway). show(owner, label[, at]): at(rect of
-     the book) gives the disc's centre, the middle of the book (the birthday's ring) by default; hide(owner) only hides its
-     own, hide() any. ---------- */
+     for every sound that waits; never in the beamer's copy of a deck (silent anyway). show(owner[, at[, label]]): at(rect
+     of the book) gives the disc's centre, the middle of the book (the birthday's ring) by default; label is the plate's
+     words, "Musik abspielen" by default (Doc, 29.11.2026: "Könnte man bei Happy Birthday auch Happy Birthday schreiben? ...
+     Sonst lassen wir da Musik abspielen."); hide(owner) only hides its own, hide() any. ---------- */
   const playKey = (() => {
     let el = null, who = '', at = null;
     /* dark brass: the rim (a bevel lit from the upper left, darker below), a groove, the domed face of spun brass with a
@@ -4219,10 +4220,10 @@ ${edge}
       const b = $('#bookwrap').getBoundingClientRect(), p = at ? at(b) : [b.left + b.width / 2, b.top + b.height / 2];
       el.style.left = Math.round(p[0]) + 'px'; el.style.top = Math.round(p[1]) + 'px';
     }
-    function show(owner, label, where) {
+    function show(owner, where, label) {
       if (festReplica() || festMayPlay()) return;
       if (!el) make();
-      who = owner; at = where || null;
+      who = owner; at = where || null; label = label || 'Musik abspielen';
       el.querySelector('.pk-plate > span').textContent = label;
       el.title = label; el.setAttribute('aria-label', label);
       /* placed now and again once the pages are laid out: on arrival the book may still be building */
@@ -4337,7 +4338,7 @@ ${edge}
     /* nobody has clicked or typed yet, so the browser will keep the song back: the brass button says that a press plays it */
     festWait = settings.fest !== 'blueten' && !(festReplica() ? festSeenInput : festMayPlay());
     playKey.hide();
-    if (festWait) playKey.show('fest', 'Musik abspielen');
+    if (festWait) playKey.show('fest', null, 'Happy Birthday');
     fest.classList.add('on');
     cancelAnimationFrame(festRaf); festRaf = requestAnimationFrame(festDraw);
   }
@@ -4683,7 +4684,7 @@ ${edge}
     if (sonderKey(day) === 'streichhoelzer') {
       matchSnd = matchSound(now); matchWait = !matchSnd && !festReplica() && !!window.AudioContext;
       /* low in the middle, between the two sticks: the heads and their flame meet in the middle of the book */
-      if (matchWait) playKey.show('match', 'Ton einschalten', b => [b.left + b.width / 2, b.top + b.height * .67]);
+      if (matchWait) playKey.show('match', b => [b.left + b.width / 2, b.top + b.height * .67]);
     }
     if (sonderScene) { sonderScene.destroy(); sonderScene = null; }
     sonderLoad().then(m => {
