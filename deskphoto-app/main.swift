@@ -696,14 +696,18 @@ final class PhotoView: NSView {
         switch mode {
         case .move:
             // shift: only sideways, the height stays exactly (Doc, 15.11.2026: "wenn ich das Bild bewege und Shift
-            // gedrückt habe, soll es bitte in Y gleich bleiben")
+            // gedrückt habe, soll es bitte in Y gleich bleiben"); shift + option: only up and down, x stays exactly
+            // (Doc, 29.11.2026: "wenn ich Shift Option drücke, soll bitte x konstant bleiben"). Read at every step of
+            // the drag, so pressing or letting go of a key mid-drag switches at the next mouse move.
             // The grabbed print snaps to the prints that stay; the others of the selection follow it by the same distance.
             guard let win = window else { break }
-            let dx = now.x - startMouse.x, dy = mods.contains(.shift) ? 0 : now.y - startMouse.y
+            let keepX = mods.contains(.shift) && mods.contains(.option)
+            let keepY = mods.contains(.shift) && !keepX
+            let dx = keepX ? 0 : now.x - startMouse.x, dy = keepY ? 0 : now.y - startMouse.y
             let moving = group.map { $0.item }
             let snap = Snap.move(NSRect(origin: NSPoint(x: startOrigin.x + dx, y: startOrigin.y + dy), size: win.frame.size)
                                     .insetBy(dx: shadowPad, dy: shadowPad),
-                                 among: item?.owner?.photoRects(except: moving) ?? [], x: true, y: !mods.contains(.shift))
+                                 among: item?.owner?.photoRects(except: moving) ?? [], x: !keepX, y: !keepY)
             for g in group {
                 g.item.window.setFrameOrigin(NSPoint(x: g.origin.x + dx + snap.dx, y: g.origin.y + dy + snap.dy))
             }
