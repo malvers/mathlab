@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 12 LK · Hoofdstuk 2.7 · Functies uit voorwaarden en regressie | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Functies opstellen uit voorwaarden, regressiemodellen met hulpmiddelen. Hoofdstuk 2.7 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 12 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 2.7 · LEERGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 2.7 · LEERGEBIED 2 · APRIL</p>
+            <h1>Functies uit voorwaarden en regressie</h1>
+            <p class="b-hero-lead">Een weg moet zonder knik overgaan in een andere: welke functie beschrijft het verbindingsstuk? Gemeten remwegen spreiden: welke kromme past het best?
+                In het eerste geval ken je <b>exacte voorwaarden</b> en bouw je daaruit een functie, in het tweede heb je <b>gegevens</b> en laat je CAS de beste functie van een gekozen soort zoeken.
+                Allebei betekent het: wiskunde beschrijft de wereld met functies.</p>
+            <div class="b-chips"><span class="b-chip">9 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">MODELLEREN</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x&lt;0?0:(x&gt;4?2:-0.0625*x^3+0.375*x^2)"]' data-labels='["verbindingsstuk"]' data-lat="[4.6]" data-pts="[[0,0],[4,2]]" data-x="-2,6.5" data-y="-1,3" data-h="240" data-aria="Een verbindingsstuk zonder knik tussen twee horizontale wegen"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>eigenschappen van een grafiek vertalen in <b>vergelijkingen</b> en functies bepalen uit voorwaarden (<b>functies opstellen uit voorwaarden</b>), ook met $\mathrm{e}$-functies</li>
+                <li>de stelsels <b>vergelijkingen</b> die daarbij ontstaan oplossen, ook met digitale hulpmiddelen</li>
+                <li>bij meetwaarden met CAS een <b>regressiefunctie</b> bepalen, de soort onderbouwd kiezen en voorspellingen kritisch beoordelen</li>
+                <li>de <b>kleinste-kwadratenmethode</b> begrijpen als optimaliseringsprobleem</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Los het stelsel $x + y = 5$, $x - y = -1$ op. Hoe groot is $x$?</p><div class="b-sol"><p>Optellen: $2x = 4$, $x = 2$ (en $y = 3$)</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="getal"><p class="b-q-text">$f(x) = ax^2 + bx + c$ met $a = 1$, $b = 2$, $c = 2$. Hoe groot is $f(1)$?</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Bij welke $x$ heeft $f(x) = -x^2 + 6x$ haar maximum?</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="cm²"><p class="b-q-text">Een rechthoek is 6 cm lang en half zo breed als lang. Hoe groot is de oppervlakte?</p><div class="b-sol"><p>$6 \cdot 3 = 18$ cm²</p></div></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">HET ONTBREKENDE STUK</div>
+            <div class="b-text"><p>Twee rechte wegen eindigen verspringend: de ene in $(0, 0)$ in de richting van de $x$-as, de andere in $(4, 2)$, ook horizontaal.</p>
+                <ul><li>Schets een verbindingsstuk zonder knik. Aan welke voorwaarden moet het voldoen?</li><li>Hoeveel voorwaarden zijn dat? Welk soort functie past erbij?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span>
+        </div>
+        <div class="b-box b-erk"><div class="b-box-title">HOE VER REMT DE AUTO?</div>
+            <div class="b-text"><p>Gemeten remwegen: 30 km/h: 9,5 m, 50 km/h: 24 m, 70 km/h: 50 m, 90 km/h: 80 m, 110 km/h: 122 m, 130 km/h: 168 m.</p>
+                <ul><li>Zet de waarden uit. Welke soort functie past?</li><li>Wat voorspellen jullie voor 150 km/h? Hoe zeker zijn jullie?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Functies uit voorwaarden" data-toc-k="1" data-toc-short="1 Voorwaarden">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">6 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Een functie opstellen uit voorwaarden</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Gezocht is een parabool door de punten $(0, 1)$, $(1, 0)$ en $(3, 4)$. Aanzet: $f(x) = ax^2 + bx + c$ met drie onbekende getallen.</p></div></div>
+            <div class="b-text"><p>Elk punt levert een vergelijking: $f(0) = 1 \Rightarrow c = 1$; $f(1) = 0 \Rightarrow a + b + c = 0$; $f(3) = 4 \Rightarrow 9a + 3b + c = 4$.
+                Het stelsel vergelijkingen (methode van Gauss uit klas 11) geeft $a = 1$, $b = -2$, $c = 1$, dus $f(x) = x^2 - 2x + 1 = (x - 1)^2$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · VOORWAARDEN IN VERGELIJKINGEN</div>
+            <div class="b-text">
+                    <p>Een veeltermfunctie van graad $n$ heeft $n + 1$ coëfficiënten. Je hebt daarvoor $n + 1$ voorwaarden nodig.</p>
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th>Eigenschap</th><th>Vergelijking</th></tr>
+                        <tr><td>punt $P(x_0, y_0)$ ligt op de grafiek</td><td>$f(x_0) = y_0$</td></tr>
+                        <tr><td>top (horizontale raaklijn) bij $x_0$</td><td>$f'(x_0) = 0$</td></tr>
+                        <tr><td>buigpunt bij $x_0$</td><td>$f''(x_0) = 0$</td></tr>
+                        <tr><td>helling $m$ (raaklijn) bij $x_0$</td><td>$f'(x_0) = m$</td></tr>
+                        <tr><td>symmetrisch in de $y$-as / puntsymmetrisch</td><td>alleen even / oneven exponenten in de aanzet</td></tr></table></div>
+                    <p>Werkwijze: aanzet met $f$, $f'$, $f''$ · voorwaarden vertalen · stelsel oplossen · <b>controle</b> of aan alle voorwaarden is voldaan.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Een maximum geeft twee voorwaarden:</b> $H(2, 4)$ betekent $f(2) = 4$ <b>en</b> $f'(2) = 0$.</p>
+            <p class="b-note"><b>Digitale hulpmiddelen:</b> vanaf vier onbekenden loont de GR (functie voor stelsels of matrices).</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · FUNCTIE UIT VOORWAARDEN</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een set voorwaarden en sleep de punten. Het stelsel vergelijkingen en de oplossing passen zich meteen aan.</p>
+        <div data-widget="steckbrief"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · MAXIMUM EN MINIMUM</div>
+            <div class="b-text"><p>Een derdegraadsfunctie gaat door de oorsprong, heeft het maximum $H(1, 2)$ en bij $x = 3$ een top. Bepaal $f$.</p></div>
+            <div class="b-sol"><p>$f(0) = 0 \Rightarrow d = 0$ · $f(1) = 2$: $a + b + c = 2$ · $f'(1) = 0$: $3a + 2b + c = 0$ · $f'(3) = 0$: $27a + 6b + c = 0$.</p>
+                <p>Oplossing: $a = 0{,}5$, $b = -3$, $c = 4{,}5$. <span class="b-res">$f(x) = 0{,}5x^3 - 3x^2 + 4{,}5x$</span>. Controle: $f'(x) = 1{,}5(x - 1)(x - 3)$, $f''(1) = -3 < 0$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · MET SYMMETRIE</div>
+            <div class="b-text"><p>Een vierdegraadsfunctie die symmetrisch is in de $y$-as, snijdt de $y$-as in 2 en heeft in $(1, 0)$ een minimum.</p></div>
+            <div class="b-sol"><p>Aanzet $f(x) = ax^4 + bx^2 + c$. $c = 2$, $f(1) = a + b + 2 = 0$, $f'(1) = 4a + 2b = 0$. Dus $b = -2a$, $a = 2$, $b = -4$.
+                <span class="b-res">$f(x) = 2x^4 - 4x^2 + 2 = 2(x^2 - 1)^2$</span></p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Vertaal in vergelijkingen: de grafiek van een derdegraadsfunctie heeft het buigpunt $B(1, 3)$ en snijdt de $y$-as in $-1$.</p></div>
+            <div class="b-sol"><p>$f(1) = 3$, $f''(1) = 0$, $f(0) = -1$. Dat zijn drie voorwaarden, voor graad 3 ontbreekt er nog één.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bepaal de parabool door $(0, 3)$, $(1, 2)$ en $(2, 3)$.</p></div>
+            <div class="b-sol"><p>$c = 3$, $a + b = -1$, $4a + 2b = 0$: $a = 1$, $b = -2$. $f(x) = x^2 - 2x + 3$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Werk de verkenning „Het ontbrekende stuk” uit: bepaal een derdegraadsfunctie met $f(0) = 0$, $f'(0) = 0$, $f(4) = 2$, $f'(4) = 0$.</p></div>
+            <div class="b-sol"><p>$d = 0$, $c = 0$; $64a + 16b = 2$, $48a + 8b = 0$ ⇒ $b = -6a$, $64a - 96a = 2$, $a = -\tfrac{1}{16}$, $b = \tfrac38$.
+                <span class="b-res">$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</span>, het buigpunt ligt precies in het midden bij $(2, 1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Een puntsymmetrische derdegraadsfunctie heeft in $(1, -2)$ een minimum. Bepaal de functie.</p></div>
+            <div class="b-sol"><p>Aanzet $f(x) = ax^3 + cx$. $a + c = -2$, $3a + c = 0$: $a = 1$, $c = -3$. $f(x) = x^3 - 3x$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Een brug moet als parabolische boog over een 40 m brede rivier gaan, in het midden 8 m hoog. Stel een vergelijking op als de oorsprong in het midden op het water ligt. Hoe steil loopt de boog bij de oever op?</p></div>
+            <div class="b-sol"><p>Symmetrisch: $f(x) = ax^2 + 8$, $f(20) = 0 \Rightarrow a = -0{,}02$. $f'(x) = -0{,}04x$, $f'(-20) = 0{,}8$: helling 80%, hoek $\arctan 0{,}8 \approx 38{,}7°$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Niet elke opgave met voorwaarden leidt tot een veeltermfunctie. Een populatie groeit volgens $f(x) = a \cdot \mathrm{e}^{bx}$. Ze is in het begin 3 en na 2 jaar 12 (in duizendtallen).
+                Bepaal $a$ en $b$. Na hoeveel jaar groeit ze met 10 000 per jaar?</p></div>
+            <div class="b-hint"><p>Het stelsel vergelijkingen is niet lineair. Deel de twee vergelijkingen op elkaar.</p></div>
+            <div class="b-sol"><p>$f(0) = a = 3$. $f(2) = 3\,\mathrm{e}^{2b} = 12 \iff \mathrm{e}^{2b} = 4 \iff b = \ln 2 \approx 0{,}693$. Dus $f(x) = 3\,\mathrm{e}^{x \ln 2} = 3 \cdot 2^x$.</p>
+                <p>$f'(x) = 3 \ln 2 \cdot 2^x = 10 \iff 2^x = \tfrac{10}{3\ln 2} \approx 4{,}81 \iff x \approx 2{,}27$. <span class="b-res">Na ruim 2,2 jaar.</span></p></div>
+        </div>
+        </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="4" data-ph="aantal"><p class="b-q-text">Hoeveel voorwaarden heb je nodig voor een derdegraadsfunctie?</p><div class="b-sol"><p>Vier coëfficiënten $a, b, c, d$.</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="aantal"><p class="b-q-text">Hoeveel vergelijkingen levert „maximum $H(2, 5)$”?</p><div class="b-sol"><p>$f(2) = 5$ en $f'(2) = 0$</p></div></div>
+        <div class="b-q" data-ans="-0,02" data-tol="0.0001" data-ph="a ="><p class="b-q-text">$f(x) = ax^2 + 8$ moet door $(20, 0)$ gaan. Hoe groot is $a$?</p><div class="b-sol"><p>$400a = -8$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Regressie" data-toc-k="2" data-toc-short="2 Regressie">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Regressie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De remwegen liggen niet precies op een kromme, meetwaarden spreiden altijd. Gezocht is de functie van een gekozen soort die <b>als geheel</b> het best past.
+                CAS neemt daarvoor de functie waarbij de som van de kwadraten van de verticale afwijkingen het kleinst is: de <b>kleinste-kwadratenmethode</b>.
+                Waarom juist kwadraten? Omdat positieve en negatieve afwijkingen elkaar dan niet opheffen en je met de afgeleide het minimum vindt (voorbeeld 4).</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · REGRESSIE</div>
+            <div class="b-text">
+                    <p>Bij <b>regressie</b> bepaalt CAS bij meetpunten $(x_i, y_i)$ de functie van een gegeven soort waarvoor $\sum (y_i - f(x_i))^2$ minimaal is.</p>
+                    <p>De <b>soort</b> kies je onderbouwd: uit de context (bijvoorbeeld $s \sim v^2$ bij de remweg) en uit het beeld van de punten, niet alleen op grond van het kengetal.</p>
+                    <p>De <b>determinatiecoëfficiënt</b> $r^2$ ligt tussen 0 en 1. Dicht bij 1 betekent: de punten liggen dicht bij de kromme. Het bewijst niet dat het model juist is.</p>
+                    <p>Voorspellingen buiten de meetwaarden (<b>extrapolatie</b>) zijn onzeker, des te meer naarmate je verder weg gaat.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>In CAS:</b> <code>LinReg</code>, <code>QuadReg</code>, <code>CubicReg</code>, <code>ExpReg</code>, <code>PowerReg</code>. De waarden staan in twee lijsten.</p>
+            <p class="b-note"><b>Kritisch blijven:</b> een veelterm van hoge graad gaat door bijna elk punt, $r^2 \approx 1$, en voorspelt toch onzin.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE BESTE KROMME</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een meetreeks en een soort model. Vergelijk $r^2$ en de voorspelling. Je kunt de punten verschuiven.</p>
+        <div data-widget="regression"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · LINEAIR OF KWADRATISCH?</div>
+            <div class="b-text"><p>Onderzoek de remwegen uit de verkenning met lineaire en kwadratische regressie. Wat is de betere voorspelling voor 150 km/h?</p></div>
+            <div class="b-sol"><p>Lineair: $y \approx 1{,}595x - 52{,}0$ met $r^2 \approx 0{,}968$, voorspelling 187 m. Kwadratisch: $y \approx 0{,}00989x^2 + 0{,}0129x - 0{,}27$ met $r^2 \approx 0{,}9997$, voorspelling 224 m.</p>
+                <p>Ook 0,968 klinkt goed, maar de punten liggen eerst boven, dan onder, dan weer boven de lijn: ze buigen. Natuurkundig groeit de bewegingsenergie met $v^2$.
+                    <span class="b-res">Het kwadratische model is onderbouwd, ongeveer 224 m.</span> Een lijn voorspelde bij 30 km/h zelfs een negatieve remweg.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · WAAROM DE KLEINSTE KWADRATEN?</div>
+            <div class="b-text"><p>Gezocht is de lijn door de oorsprong $y = mx$ die het best past bij de punten $(1, 2)$, $(2, 3)$, $(3, 7)$. Leid de formule voor $m$ af.</p></div>
+            <div class="b-sol"><p>$S(m) = \sum (y_i - m x_i)^2$. Volgens de kettingregel: $S'(m) = -2 \sum x_i (y_i - m x_i) = 0 \iff m = \dfrac{\sum x_i y_i}{\sum x_i^2}$. Omdat $S''(m) = 2 \sum x_i^2 > 0$, is dat een minimum.</p>
+                <p>Hier: <span class="b-res">$m = \dfrac{2 + 6 + 21}{1 + 4 + 9} = \dfrac{29}{14} \approx 2{,}07$</span>. Regressie is dus een optimaliseringsprobleem.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Welke soort functie past? Onderbouw met de context. a) een kaars brandt op &nbsp; b) een remweg &nbsp; c) hete thee koelt af tot kamertemperatuur &nbsp; d) een lening met een vaste rente</p></div>
+            <div class="b-sol"><p>a) lineair, evenveel was per uur &nbsp; b) kwadratisch, $s \sim v^2$ &nbsp; c) exponentieel voor het temperatuurverschil, dat per minuut met dezelfde factor afneemt &nbsp; d) exponentieel, groei met een vaste factor</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal met CAS de regressielijn bij $(1; 2{,}1)$, $(2; 3{,}9)$, $(3; 6{,}2)$, $(4; 7{,}8)$ en $r^2$. Wat voorspelt die voor $x = 10$?</p></div>
+            <div class="b-sol"><p>$y = 1{,}94x + 0{,}15$, $r^2 \approx 0{,}996$. Voor $x = 10$: 19,55, met voorzichtigheid, want 10 ligt ver buiten de meetwaarden.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Wereldbevolking (mld.): 1950: 2,5; 1970: 3,7; 1990: 5,32; 2010: 6,99; 2020: 7,84 en de tussenliggende jaren in het interactieve onderdeel. Bepaal met $x$ = jaren sinds 1950 een exponentiële en een lineaire regressie.
+                Vergelijk hun voorspellingen voor 2050 met de prognose van de Verenigde Naties van ongeveer 9,7 mld.</p></div>
+            <div class="b-sol"><p>Exponentieel (met alle acht waarden): $y \approx 2{,}61 \cdot 1{,}0167^x$, voor 2050 ongeveer 13,7 mld. Lineair: $y \approx 0{,}078x + 2{,}27$, voor 2050 ongeveer 10,1 mld.
+                Het groeipercentage daalt al tientallen jaren, de exponentiële functie overschat sterk. Geen van de krommen kent de oorzaken van de ontwikkeling.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij de remwegen past ook een parabool door de oorsprong $y = ax^2$. Bepaal $a$ met de formule uit voorbeeld 4, aangepast aan $y = a \cdot x^2$, en vergelijk de voorspelling voor 150 km/h.</p></div>
+            <div class="b-sol"><p>Met $u_i = x_i^2$ is dat een lijn door de oorsprong in $u$: $a = \tfrac{\sum x_i^2 y_i}{\sum x_i^4} \approx 0{,}00998$. Voorspelling $0{,}00998 \cdot 150^2 \approx 225$ m, bijna gelijk aan de volledige kwadratische regressie.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Welke constante $c$ past in de zin van de kleinste kwadraten het best bij meetwaarden $y_1, \ldots, y_n$? Bewijs het met de afgeleide van $S(c) = \sum (y_i - c)^2$.</p></div>
+            <div class="b-sol"><p>$S'(c) = -2 \sum (y_i - c) = -2\left(\sum y_i - nc\right) = 0 \iff c = \tfrac1n \sum y_i = \bar{y}$, en $S''(c) = 2n > 0$. Het gemiddelde is de beste constante.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="2,214" data-tol="0.001" data-ph="m ="><p class="b-q-text">Bepaal $m$ van de beste lijn door de oorsprong bij $(1, 2)$, $(2, 4)$, $(3, 7)$ (drie decimalen).</p><div class="b-sol"><p>$\tfrac{2 + 8 + 21}{14} = \tfrac{31}{14} \approx 2{,}214$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="c ="><p class="b-q-text">Welke constante past in de zin van de kleinste kwadraten het best bij de waarden 3, 5 en 10?</p><div class="b-sol"><p>Het gemiddelde: 6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Een regressie geeft $r^2 = 0{,}99$. Wat volgt daaruit?</p><div class="b-mc"><button>Het model is zeker juist.</button><button>De punten liggen dicht bij de kromme.</button><button>Voorspellingen ver daarbuiten zijn betrouwbaar.</button></div><div class="b-sol"><p>Alleen dat de punten dicht bij de kromme liggen. Over het model en over extrapolatie zegt $r^2$ niets.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bepaal de tweedegraadsfunctie met top $T(2, -1)$ die door $(0, 3)$ gaat.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 - 1$, $f(0) = 4a - 1 = 3 \Rightarrow a = 1$. $f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Een functie van de derde graad is puntsymmetrisch in de oorsprong, heeft bij $x = 1$ een top en gaat door $(2, 4)$. Bepaal haar en geef de soort extreem bij $x = 1$.</p></div>
+            <div class="b-sol"><p>$f(x) = ax^3 + cx$: $3a + c = 0$, $8a + 2c = 4$, dus $2a = 4$, $a = 2$, $c = -6$: $f(x) = 2x^3 - 6x$. $f''(1) = 12 > 0$: minimum $L(1, -4)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Verbinden met klas 11:</b> stel het stelsel vergelijkingen voor een functie van de derde graad door $(0, 1)$, $(1, 0)$, $(-1, 4)$ en $(2, 7)$ op als matrix en los het op met de methode van Gauss of met CAS.</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cccc|c} 0 & 0 & 0 & 1 & 1 \\ 1 & 1 & 1 & 1 & 0 \\ -1 & 1 & -1 & 1 & 4 \\ 8 & 4 & 2 & 1 & 7 \end{array}\right)$ voor $(a, b, c, d)$. Oplossing $f(x) = x^3 + x^2 - 3x + 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bij een opgave met een functie van de vierde graad noemt iemand maar vier voorwaarden. Leg uit dat er dan oneindig veel oplossingen zijn, en hoe een symmetrie het aantal onbekenden kan verkleinen.</p></div>
+            <div class="b-sol"><p>Vijf coëfficiënten, maar maar vier vergelijkingen: één coëfficiënt blijft vrij te kiezen, het stelsel heeft een familie van oplossingen. Is de grafiek symmetrisch in de $y$-as, dan vallen $b$ en $d$ weg ($f(x) = ax^4 + cx^2 + e$), en dan zijn drie voorwaarden genoeg.</p></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Gauss vindt Ceres" data-toc-k="X" data-toc-short="Ceres">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Hoe Gauss een verloren planeet terugvond</h2>
+    <div class="b-row">
+            <div class="b-text">
+            <p>Op 1 januari 1801 ontdekte Giuseppe Piazzi in Palermo een zwak lichtpuntje dat tussen de sterren bewoog: Ceres, tegenwoordig ingedeeld als dwergplaneet.
+                Hij kon haar maar een paar weken waarnemen, toen verdween ze in het licht van de zon. Uit zo weinig meetwaarden haar baan berekenen, leek onmogelijk.</p>
+            <p>De 24-jarige Carl Friedrich Gauss uit Braunschweig probeerde het met een nieuw idee: hij zocht de baan waarbij de som van de kwadraten van de afwijkingen van alle metingen
+                <b>het kleinst</b> is. Op grond van zijn voorspelling vonden Franz Xaver von Zach en Heinrich Olbers Ceres rond de jaarwisseling 1801/1802 terug, bijna precies op de berekende plaats.</p>
+            <p>De <b>kleinste-kwadratenmethode</b> zit tot op vandaag in elke regressie van je CAS.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Carl Friedrich Gauß: „Theoria motus corporum coelestium in sectionibus conicis solem ambientium”, Hamburg 1809.</p></aside>
+        </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>FUNCTIE UIT VOORWAARDEN</h4><p>Graad $n$: $n + 1$ voorwaarden. Punt → $f(x_0) = y_0$, top → $f'(x_0) = 0$, buigpunt → $f''(x_0) = 0$.</p></div>
+        <div><p>Ontbrekend stuk: $f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>CONTROLE</h4><p>Alle voorwaarden nagaan, ook het soort top.</p></div>
+        <div><p>$f''(1) = -3 < 0$: echt een maximum</p></div></div>
+    <div class="b-rueck"><div><h4>REGRESSIE</h4><p>Soort onderbouwd kiezen, CAS minimaliseert $\sum (y_i - f(x_i))^2$. $r^2$ dicht bij 1: punten dicht bij de kromme, geen bewijs voor het model.</p></div>
+        <div><p>Remweg: kwadratisch, ongeveer 224 m bij 150 km/h</p></div></div>
+    <div class="b-rueck"><div><h4>KLEINSTE KWADRATEN</h4><p>Een optimaliseringsprobleem: $S'(m) = 0$ geeft de beste lijn door de oorsprong $m = \tfrac{\sum x_i y_i}{\sum x_i^2}$.</p></div>
+        <div><p>Beste constante: het gemiddelde</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="3" data-ph="aantal"><p class="b-q-text">Hoeveel voorwaarden heb je nodig voor een parabool?</p><div class="b-sol"><p>$a$, $b$, $c$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Een parabool $f(x) = ax^2 + bx + c$ gaat door $(0, 0)$, $(1, 1)$ en $(2, 4)$. Hoe groot is $a$?</p><div class="b-sol"><p>Het is de standaardparabool: $a = 1$, $b = c = 0$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="c ="><p class="b-q-text">Welke constante past in de zin van de kleinste kwadraten het best bij de meetwaarden 2, 4 en 9?</p><div class="b-sol"><p>Het gemiddelde $\tfrac{15}{3} = 5$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="1,571" data-tol="0.001" data-ph="m ="><p class="b-q-text">Bepaal $m$ van de beste lijn door de oorsprong bij $(1, 1)$, $(2, 3)$, $(3, 5)$ (drie decimalen).</p><div class="b-sol"><p>$\tfrac{1 + 6 + 15}{1 + 4 + 9} = \tfrac{22}{14} \approx 1{,}571$</p></div></div>
+            <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="b ="><p class="b-q-text">$f(x) = a \cdot \mathrm{e}^{bx}$ gaat door $(0, 5)$ en $(1, 10)$. Hoe groot is $b$ (drie decimalen)?</p><div class="b-sol"><p>$a = 5$, $\mathrm{e}^b = 2$, $b = \ln 2 \approx 0{,}693$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Een regressie geeft $r^2 = 0{,}99$. Wat volgt daaruit?</p><div class="b-mc"><button>Het model is zeker juist.</button><button>De punten liggen dicht bij de kromme.</button><button>Voorspellingen ver daarbuiten zijn betrouwbaar.</button></div><div class="b-sol"><p>Alleen dat de punten dicht bij de kromme liggen.</p></div></div>
+        </div>
+        </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FUNCTIES UIT VOORWAARDEN</span><span class="b-lab-what">Functies opstellen uit voorwaarden (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESSIE</span><span class="b-lab-what">Modellen bij meetwaarden (in het Duits)</span></span></a>
+        </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 12, Leistungskurs · leergebied 2, volgens het Saksische leerplan wiskunde van het Berufliches Gymnasium (2026).</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+</body>
+</html>
