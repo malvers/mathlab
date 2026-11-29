@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde FOS 11 · Hoofdstuk E · Complexe getallen en schakelalgebra | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Keuzegebied 1 en 3 als excursies: het complexe vlak, waarheidstabellen, schakelingen. Hoofdstuk E van het interactieve leerboek Wiskunde · Fachoberschule 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">VOORUITBLIK</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">VOORUITBLIK · KEUZEGEBIED 1 EN 3 · JUNI</p>
+            <h1>Complexe getallen en schakelalgebra</h1>
+            <p class="b-hero-lead">Twee uitstapjes voor het eind van het schooljaar. Het eerste breidt de getallen nog één keer uit: opeens heeft $x^2 = -1$ een oplossing, en getallen worden pijlen in een vlak.
+                Het tweede leidt naar de logica waarmee elke smartphone en elke computer rekent: schakelaars die alleen <b>aan</b> of <b>uit</b> kennen, en regels die je uit de
+                kansrekening al kent.</p>
+            <div class="b-chips"><span class="b-chip">EXCURSIES</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">3 LABS</span><span class="b-chip">INFORMATICA</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["sqrt(4-x^2)","-sqrt(4-x^2)"]' data-labels='["",""]' data-x="-3.5,3.5" data-y="-2.4,2.4" data-pts="[[2,0],[0,2],[-2,0],[0,-2],[1.4142,1.4142]]" data-xl="Re" data-yl="Im" data-h="240" data-equal data-aria="Complexe vlak: alle complexe getallen met modulus 2 liggen op een cirkel"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DEZE VOORUITBLIK</div>
+            <div class="b-text"><ul>
+                <li>begrijpen waarom de getalverzamelingen tot de <b>complexe getallen</b> zijn uitgebreid</li>
+                <li>rekenen met de imaginaire eenheid $\mathrm{i}$ en complexe getallen weergeven in het <b>complexe vlak</b></li>
+                <li>uitspraken en schakelingen beschrijven met <b>EN</b>, <b>OF</b> en <b>NIET</b> en waarheidstabellen opstellen</li>
+                <li>schakelformules vereenvoudigen met rekenregels</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Hoeveel reële oplossingen heeft $x^2 + 4 = 0$?</p><div class="b-mc"><button>twee</button><button>één</button><button>geen</button></div><div class="b-sol"><p>Een kwadraat is nooit negatief.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Getal"><p class="b-q-text">Hoe lang is het lijnstuk van $(0, 0)$ naar $(3, 4)$?</p><div class="b-sol"><p>Pythagoras: $\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Wat is $\overline{A \cup B}$ volgens De Morgan?</p><div class="b-mc"><button>$\overline{A} \cup \overline{B}$</button><button>$\overline{A} \cap \overline{B}$</button><button>$A \cap B$</button></div><div class="b-sol"><p>„Noch $A$ noch $B$”, hoofdstuk 2.1</p></div></div>
+            <div class="b-q" data-ans="0,81" data-ph="kommagetal"><p class="b-q-text">Twee onderdelen in serie werken elk met 0,9. Hoe groot is de kans dat de serie werkt?</p><div class="b-sol"><p>$0{,}9^2$, hoofdstuk 2.2</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">TIEN IN TWEE DELEN</div>
+            <div class="b-text"><p>Verdeel het getal 10 zo in twee termen dat hun product 40 is.</p>
+                <ul><li>Stel een kwadratische vergelijking op en los haar op. Wat gebeurt er?</li><li>Reken toch verder met $5 + \sqrt{-15}$ en $5 - \sqrt{-15}$, alsof er niets aan de hand is. Kloppen som en product?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET TRAPPENHUIS</div>
+            <div class="b-text"><p>Onder en boven aan een trap zit elk een lichtschakelaar. Met elke schakelaar moet je het licht aan en uit kunnen doen, hoe de andere ook staat.</p>
+                <ul><li>Teken een schakeling die dat kan. Hoeveel draden heb je nodig tussen de schakelaars?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">1 + 1 IN DE COMPUTER</div>
+            <div class="b-text"><p>Een computer kent alleen 0 en 1. In het tweetallig stelsel is $1 + 1 = 10$.</p>
+                <ul><li>Welk cijfer staat bij het optellen van twee binaire getallen van één cijfer achteraan, welk schuift als overdracht naar voren? Maak een tabel.</li></ul></div>
+            <a class="b-lab" data-lab="binaer" href="../../binaer.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BINAIRE GETALLEN</span><span class="b-lab-what">Een telraam voor het tweetallig stelsel</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Complexe getallen" data-toc-k="1" data-toc-short="1 Complex">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">KEUZEGEBIED 1 · EXCURSIE</span></div>
+    <h2><span class="b-no">1</span>Complexe getallen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Tien in twee delen met product 40: $x(10 - x) = 40$ leidt tot $x^2 - 10x + 40 = 0$ en $x = 5 \pm \sqrt{-15}$. Geen reëel getal.
+                Reken je toch verder, dan is de som $10$ en het product $25 - (-15) = 40$. De „onmogelijke” getallen gehoorzamen aan de rekenregels.</p></div></div>
+            <div class="b-text"><p>Net als in hoofdstuk 1.1 wordt een getalverzameling uitgebreid omdat een berekening in de oude niet lukt. Je bedenkt een getal $\mathrm{i}$ met $\mathrm{i}^2 = -1$.
+                Daarmee wordt elke kwadratische vergelijking oplosbaar. Sinds Carl Friedrich Gauss geef je zulke getallen weer als punten in een vlak.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · COMPLEXE GETALLEN</div>
+                <div class="b-text">
+                    <p>De <b>imaginaire eenheid</b> $\mathrm{i}$ is vastgelegd door $\mathrm{i}^2 = -1$.</p>
+                    <p>Een <b>complex getal</b> is $z = a + b\,\mathrm{i}$ met het <b>reële deel</b> $a$ en het <b>imaginaire deel</b> $b$. Alle complexe getallen vormen $\mathbb{C}$, en $\mathbb{R} \subset \mathbb{C}$.</p>
+                    <p><b>Rekenen</b> zoals met formules, dan $\mathrm{i}^2 = -1$ vervangen: $(a + b\mathrm{i})(c + d\mathrm{i}) = (ac - bd) + (ad + bc)\,\mathrm{i}$.</p>
+                    <p><b>Complexe vlak:</b> $z = a + b\mathrm{i}$ is het punt $(a, b)$. <b>Modulus</b> $|z| = \sqrt{a^2 + b^2}$, <b>geconjugeerde</b> $\overline{z} = a - b\mathrm{i}$, $\;z \cdot \overline{z} = a^2 + b^2$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Machten van i:</b> $\mathrm{i}^1 = \mathrm{i}$, $\mathrm{i}^2 = -1$, $\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$, daarna herhaalt het zich.</p>
+            <p class="b-note"><b>In de techniek</b> rekenen elektrotechnici met complexe getallen om wisselstromen te beschrijven. Daar heet de imaginaire eenheid vaak $\mathrm{j}$.</p>
+            <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">IMAGINARY NUMBERS</span><span class="b-lab-what">Het complexe vlak om aan te raken</span></span></a>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · REKENEN IN HET COMPLEXE VLAK</div>
+        <p class="b-help" style="margin:0 0 12px">Sleep $z_1$ en $z_2$. Optellen betekent pijlen achter elkaar zetten. Bij vermenigvuldigen worden de lengtes vermenigvuldigd en de hoeken opgeteld.</p>
+        <div data-widget="komplex"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · OPTELLEN EN VERMENIGVULDIGEN</div>
+            <div class="b-text"><p>Bereken $(3 + 2\mathrm{i}) + (1 - 4\mathrm{i})$ en $(3 + 2\mathrm{i}) \cdot (1 - 4\mathrm{i})$.</p></div>
+            <div class="b-sol"><p>Som: $4 - 2\mathrm{i}$.</p>
+                <p>Product: $3 - 12\mathrm{i} + 2\mathrm{i} - 8\mathrm{i}^2 = 3 - 10\mathrm{i} + 8 = $ <span class="b-res">$11 - 10\mathrm{i}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · EEN KWADRATISCHE VERGELIJKING</div>
+            <div class="b-text"><p>Los $x^2 + 2x + 5 = 0$ op in $\mathbb{C}$.</p></div>
+            <div class="b-sol"><p>$D = 4 - 20 = -16$, dus $x = \tfrac{-2 \pm \sqrt{-16}}{2} = \tfrac{-2 \pm 4\mathrm{i}}{2} = $ <span class="b-res">$-1 \pm 2\mathrm{i}$</span>.</p>
+                <p>Controle: $(-1 + 2\mathrm{i})^2 + 2(-1 + 2\mathrm{i}) + 5 = (-3 - 4\mathrm{i}) + (-2 + 4\mathrm{i}) + 5 = 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $(2 + \mathrm{i}) + (3 - 5\mathrm{i})$ &nbsp; b) $(4 - 2\mathrm{i}) - (1 + 3\mathrm{i})$ &nbsp; c) $\mathrm{i}^3$ &nbsp; d) $\mathrm{i}^4$</p></div>
+            <div class="b-sol"><p>a) $5 - 4\mathrm{i}$ &nbsp; b) $3 - 5\mathrm{i}$ &nbsp; c) $-\mathrm{i}$ &nbsp; d) $1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken de modulus: a) $|3 + 4\mathrm{i}|$ &nbsp; b) $|-5\mathrm{i}|$ &nbsp; c) $|1 + \mathrm{i}|$</p></div>
+            <div class="b-sol"><p>a) $5$ &nbsp; b) $5$ &nbsp; c) $\sqrt2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken: a) $(2 + 3\mathrm{i})(2 - 3\mathrm{i})$ &nbsp; b) $(1 + \mathrm{i})^2$</p></div>
+            <div class="b-sol"><p>a) $4 - 9\mathrm{i}^2 = 13$, een reëel getal, want $z \cdot \overline{z} = |z|^2$ &nbsp; b) $1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Los op in $\mathbb{C}$: $x^2 - 4x + 13 = 0$.</p></div>
+            <div class="b-sol"><p>$D = 16 - 52 = -36$, $x = \tfrac{4 \pm 6\mathrm{i}}{2} = 2 \pm 3\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Vermenigvuldig $z = 1 + \mathrm{i}$ vier keer na elkaar met $\mathrm{i}$ en teken de uitkomsten. Wat doet vermenigvuldigen met $\mathrm{i}$ in het complexe vlak?</p></div>
+            <div class="b-sol"><p>$1 + \mathrm{i} \to -1 + \mathrm{i} \to -1 - \mathrm{i} \to 1 - \mathrm{i} \to 1 + \mathrm{i}$. Elke keer een draaiing over $90^\circ$ tegen de klok in om de oorsprong.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="-1" data-ph="Getal"><p class="b-q-text">Hoeveel is $\mathrm{i}^2$?</p><div class="b-sol"><p>$-1$, zo is $\mathrm{i}$ vastgelegd.</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="Getal"><p class="b-q-text">Hoe groot is $|3 + 4\mathrm{i}|$?</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+        <div class="b-q" data-ans="13" data-ph="Getal"><p class="b-q-text">Bereken $(2 + 3\mathrm{i})(2 - 3\mathrm{i})$.</p><div class="b-sol"><p>$4 + 9$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Schakelalgebra" data-toc-k="2" data-toc-short="2 Schakelen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">KEUZEGEBIED 3 · EXCURSIE</span></div>
+    <h2><span class="b-no">2</span>Schakelalgebra</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Twee schakelaars achter elkaar: alleen licht als <b>beide</b> gesloten zijn. Twee schakelaars naast elkaar: licht als <b>minstens één</b> gesloten is.
+                Dat zijn precies de woorden „en” en „of”. Met 1 voor „gesloten, er loopt stroom” en 0 voor „open” wordt elke schakeling een rekenformule.</p></div></div>
+            <div class="b-text"><p>Dit rekenen met maar twee waarden heet <b>schakelalgebra</b> of booleaanse algebra. De regels lijken op die voor gebeurtenissen:
+                van $\cup$ wordt $\vee$, van $\cap$ wordt $\wedge$, van de complementaire gebeurtenis de negatie.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · EN, OF, NIET</div>
+                <div class="b-text">
+                    <p><b>Conjunctie</b> $a \wedge b$ (EN, <b>serieschakeling</b>): alleen $1$ als $a = 1$ en $b = 1$.</p>
+                    <p><b>Disjunctie</b> $a \vee b$ (OF, <b>parallelschakeling</b>): $1$ als minstens één $1$ is.</p>
+                    <p><b>Negatie</b> $\overline{a}$ (NIET): keert de waarde om. Als schakelaar een verbreekcontact, dat bij bediening de stroomkring onderbreekt.</p>
+                    <p><b>Regels:</b> $a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$ · $a \vee \overline{a} = 1$ · $a \wedge \overline{a} = 0$ · De Morgan: $\overline{a \vee b} = \overline{a} \wedge \overline{b}$, $\overline{a \wedge b} = \overline{a} \vee \overline{b}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Waarheidstabel:</b> bij $n$ schakelaars zijn er $2^n$ standen, dus $2^n$ rijen. De vermenigvuldigingsregel uit hoofdstuk 2.3.</p>
+            <a class="b-lab" data-lab="einsundeins" href="../../einsundeinsgleichzwei.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">1 + 1 = 2</span><span class="b-lab-what">Van programma tot volledige opteller</span></span></a>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DRIE SCHAKELINGEN</div>
+        <p class="b-help" style="margin:0 0 12px">Tik op de schakelaars of de knoppen. De rij van de waarheidstabel die nu geldt, is gemarkeerd. De hotelschakeling is het trappenhuis uit de verkenningen.</p>
+        <div data-widget="schaltung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · EEN WAARHEIDSTABEL</div>
+            <div class="b-text"><p>Stel de waarheidstabel op voor $(a \wedge b) \vee \overline{a}$.</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>$a$</th><th>$b$</th><th>$a \wedge b$</th><th>$\overline{a}$</th><th>uitkomst</th></tr>
+                <tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="b-hot">1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="b-hot">1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td class="b-hot">1</td></tr></table></div>
+                <p>Dezelfde waarden heeft <span class="b-res">$\overline{a} \vee b$</span>: alleen $0$ als $a = 1$ en $b = 0$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · VEREENVOUDIGEN</div>
+            <div class="b-text"><p>Vereenvoudig $(a \wedge b) \vee (a \wedge \overline{b})$. Wat betekent dat voor de schakeling?</p></div>
+            <div class="b-sol"><p>Distributieve eigenschap terug: $a \wedge (b \vee \overline{b}) = a \wedge 1 = $ <span class="b-res">$a$</span>.</p>
+                <p>De schakeling met twee takken en vier contacten kan vervangen worden door één enkele schakelaar $a$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Stel de waarheidstabel op voor $a \vee \overline{b}$.</p></div>
+            <div class="b-sol"><p>$a, b = 0, 0$: 1 · $0, 1$: 0 · $1, 0$: 1 · $1, 1$: 1</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>EN of OF? a) Een alarminstallatie gaat af als de deur of een raam wordt geopend. b) Een koffiezetapparaat werkt als er water in het reservoir zit en de schakelaar is ingedrukt.</p></div>
+            <div class="b-sol"><p>a) OF, parallelschakeling &nbsp; b) EN, serieschakeling</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Controleer de regel van De Morgan $\overline{a \wedge b} = \overline{a} \vee \overline{b}$ met een waarheidstabel.</p></div>
+            <div class="b-sol"><p>Beide kanten geven voor $00, 01, 10, 11$ de waarden $1, 1, 1, 0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Vereenvoudig $(a \vee b) \wedge (a \vee \overline{b})$.</p></div>
+            <div class="b-sol"><p>$a \vee (b \wedge \overline{b}) = a \vee 0 = a$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een lamp moet branden als minstens twee van de drie schakelaars $a$, $b$, $c$ aan staan. Geef een schakelformule en stel de waarheidstabel op.</p></div>
+            <div class="b-sol"><p>$(a \wedge b) \vee (a \wedge c) \vee (b \wedge c)$. Van de 8 rijen geven er precies 4 een 1: $011$, $101$, $110$, $111$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Een serieschakeling van twee schakelaars komt overeen met …</p><div class="b-mc"><button>EN</button><button>OF</button><button>NIET</button></div><div class="b-sol"><p>Alleen stroom als beide gesloten zijn.</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="0 of 1"><p class="b-q-text">Welke waarde heeft $a \vee \overline{a}$, hoe $a$ ook staat?</p><div class="b-sol"><p>Altijd $1$.</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="aantal"><p class="b-q-text">In hoeveel rijen van de waarheidstabel voor „minstens twee van de drie” staat een 1?</p><div class="b-sol"><p>4</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $(1 + 2\mathrm{i}) + (3 - \mathrm{i})$ en $(1 + 2\mathrm{i}) \cdot (3 - \mathrm{i})$.</p></div>
+            <div class="b-sol"><p>$4 + \mathrm{i}$ en $3 - \mathrm{i} + 6\mathrm{i} - 2\mathrm{i}^2 = 5 + 5\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.5:</b> los $x^2 + 9 = 0$ op in $\mathbb{C}$. Wat zegt de discriminant, en hoe hangt dat samen met de grafiek van $y = x^2 + 9$?</p></div>
+            <div class="b-sol"><p>$x = \pm 3\mathrm{i}$. De discriminant is negatief, de parabool snijdt de $x$-as niet. De oplossingen liggen niet op de reële as.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 2.1:</b> vertaal $A \cup B$, $A \cap B$, $\overline{A}$ en de regels van De Morgan naar de taal van de schakelalgebra.</p></div>
+            <div class="b-sol"><p>$a \vee b$, $a \wedge b$, $\overline{a}$, $\overline{a \vee b} = \overline{a} \wedge \overline{b}$, $\overline{a \wedge b} = \overline{a} \vee \overline{b}$. Dezelfde structuur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een <b>halve opteller</b> telt twee binaire cijfers $a$ en $b$ op. Het somcijfer is $s = (a \wedge \overline{b}) \vee (\overline{a} \wedge b)$, de overdracht $c = a \wedge b$. Stel de tabel op en controleer $1 + 1 = 10$.</p></div>
+            <div class="b-sol"><p>$00$: $s = 0$, $c = 0$ · $01$ en $10$: $s = 1$, $c = 0$ · $11$: $s = 0$, $c = 1$. Bij $1 + 1$ staat dus overdracht 1 en som 0, binair $10$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: van Boole tot Shannon" data-toc-k="X" data-toc-short="Boole">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS VAN DE INFORMATICA</span></div>
+    <h2>Van Boole tot Shannon</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>In 1854 publiceerde de Engelse wiskundige George Boole een boek waarin hij het logisch denken in rekenregels vatte: uitspraken hebben maar twee waarden,
+                en „en”, „of”, „niet” worden rekentekens. Meer dan tachtig jaar lang gold dat als speelgoed voor filosofen.</p>
+            <p>In 1937 liet de student Claude Shannon in zijn masterscriptie zien dat de algebra van Boole precies beschrijft hoe relais en schakelaars bedraad zijn. Daarmee kon je
+                schakelingen uitrekenen en vereenvoudigen voordat je ze bouwt. Elke processor bestaat tegenwoordig uit miljarden van zulke schakelaars, als transistors.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> George Boole, „An Investigation of the Laws of Thought” (Londen 1854). · Claude E. Shannon, „A Symbolic Analysis of Relay and Switching Circuits”, masterscriptie aan het MIT 1937, gedrukt in de Transactions of the AIEE 57 (1938).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>IMAGINAIRE EENHEID</h4><p>$\mathrm{i}^2 = -1$. Complex getal $a + b\mathrm{i}$, $\mathbb{R} \subset \mathbb{C}$.</p></div>
+        <div><p>$x^2 + 2x + 5 = 0$: $x = -1 \pm 2\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>REKENEN</h4><p>Zoals met formules, $\mathrm{i}^2$ vervangen door $-1$.</p></div>
+        <div><p>$(3 + 2\mathrm{i})(1 - 4\mathrm{i}) = 11 - 10\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>COMPLEXE VLAK</h4><p>$a + b\mathrm{i}$ is het punt $(a, b)$, modulus $\sqrt{a^2 + b^2}$. Keer $\mathrm{i}$: draaiing over $90^\circ$.</p></div>
+        <div><p>$|3 + 4\mathrm{i}| = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>EN, OF, NIET</h4><p>Serie $= a \wedge b$, parallel $= a \vee b$, verbreekcontact $= \overline{a}$. Waarheidstabel met $2^n$ rijen.</p></div>
+        <div><p>Trappenhuis: $(a \wedge b) \vee (\overline{a} \wedge \overline{b})$</p></div></div>
+    <div class="b-rueck"><div><h4>VEREENVOUDIGEN</h4><p>Distributieve eigenschap, $a \vee \overline{a} = 1$, $a \wedge \overline{a} = 0$, De Morgan.</p></div>
+        <div><p>$(a \wedge b) \vee (a \wedge \overline{b}) = a$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="7" data-ph="reëel deel"><p class="b-q-text">Welk reëel deel heeft $(2 + \mathrm{i})(3 - \mathrm{i})$?</p><div class="b-sol"><p>$6 - 2\mathrm{i} + 3\mathrm{i} + 1 = 7 + \mathrm{i}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Welke oplossingen heeft $x^2 + 4 = 0$ in $\mathbb{C}$?</p><div class="b-mc"><button>$\pm 2$</button><button>$\pm 2\mathrm{i}$</button><button>geen</button></div><div class="b-sol"><p>$(2\mathrm{i})^2 = -4$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="0 of 1"><p class="b-q-text">Welke waarde heeft $a \wedge \overline{a}$?</p><div class="b-sol"><p>Altijd $0$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="13" data-ph="Getal"><p class="b-q-text">Hoe groot is $|5 + 12\mathrm{i}|$?</p><div class="b-sol"><p>$\sqrt{25 + 144} = 13$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$(a \wedge b) \vee (a \wedge \overline{b})$ is gelijk aan …</p><div class="b-mc"><button>$a$</button><button>$b$</button><button>$a \vee b$</button></div><div class="b-sol"><p>$a \wedge 1 = a$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="aantal"><p class="b-q-text">In hoeveel rijen van de tabel van de halve opteller is het somcijfer $s = 1$?</p><div class="b-sol"><p>Bij $01$ en $10$.</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-komplexe-zahlen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">COMPLEXE GETALLEN</span><span class="b-lab-what">Imaginaire eenheid, complexe vlak (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-schaltalgebra.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SCHAKELALGEBRA</span><span class="b-lab-what">Waarheidstabellen en schakelingen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-vertiefung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VERDIEPING</span><span class="b-lab-what">Gemengde oefeningen over het hele jaar (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-ausblick-klasse12.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VOORUITBLIK KLAS 12</span><span class="b-lab-what">Vectoren en veranderingen (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="neuroaddierer" href="../../neuroaddierer.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DE GELEERDE OPTELLER</span><span class="b-lab-what">Een netwerk leert de volledige opteller</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Fachoberschule klas 11 · Keuzegebieden 1 en 3 volgens het leerplan wiskunde van de Fachoberschule in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-zahlen.js"></script>
+<script src="../../js/buch-nl/zahlen.js"></script>
+</body>
+</html>
