@@ -329,3 +329,9 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
   Winkelhalbierende = bissectrice, Höhe = hoogtelijn, Seitenhalbierende = zwaartelijn; points (Doc to confirm):
   Umkreismittelpunkt U → **M** (middelpunt omgeschreven cirkel), Inkreismittelpunkt I, Höhenschnittpunkt H (hoogtepunt),
   Schwerpunkt S → **Z** (zwaartepunt), in the text and through a linien6 rule in the widget; Euler-Gerade = rechte van Euler.
+- lb4 (prisma6): Prisma/Prismen = prisma/prisma's, Grundfläche/Deckfläche = grondvlak/bovenvlak, Mantel(fläche) =
+  mantel(oppervlak), Seitenfläche = zijvlak, Kante = ribbe, Ecke = hoekpunt, Querschnitt = doorsnede, Schrägbild
+  (Kavalierperspektive) = scheve projectie (cavalièreperspectief), Körpernetz/Netz = (ruimte)uitslag, Oberflächeninhalt =
+  oppervlakte (totale oppervlakte), Volumen = inhoud/volume, gerades Prisma = recht prisma, zusammengesetzter Körper =
+  samengestelde ruimtefiguur, Quader = balk, Würfel = kubus, Bienenwabe = honingraat, Verpackungsmüll = verpakkingsafval,
+  Pappe = karton, Messbecher = maatbeker.
