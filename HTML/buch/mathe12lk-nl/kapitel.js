@@ -18,7 +18,7 @@ window.BUCH = {
         { file: 'lb1-3.html', lb: 'Leergebied 1', k: '1.3', title: 'De binomiale verdeling',
           sub: 'Bernoulli-experimenten, somteken, gezochte n en p, kengetallen', when: 'Oktober · november', ustd: 20 },
         { file: 'lb2-1.html', lb: 'Leergebied 2', k: '2.1', title: 'Limieten en continuïteit',
-          sub: 'Gedrag op oneindig, limiet in een punt, plaatsen waar een functie niet continu is', when: 'November · december', ustd: 10 },
+          sub: 'Gedrag op oneindig, limiet in een punt, discontinuïteiten', when: 'November · december', ustd: 10 },
         { file: 'lb2-2.html', lb: 'Leergebied 2', k: '2.2', title: 'De afgeleide',
           sub: 'Veranderingen, differentiaalquotiënt, lineaire benadering', when: 'December · januari', ustd: 12 },
         { file: 'lb2-3.html', lb: 'Leergebied 2', k: '2.3', title: 'Differentieerregels',
