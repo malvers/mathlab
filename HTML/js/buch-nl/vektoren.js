@@ -30,6 +30,26 @@ window.BuchNL && BuchNL.add('vektoren', {
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
         // book nl-7 mathefos12-nl:
+        // gerade3d, geradenlage, ebene3d (lb1-2, lb1-3): Gerade = lijn, Ebene = vlak, Richtungsvektor = richtingsvector, Stützpunkt =
+        // steunpunt, Normalenvektor = normaalvector, Spurpunkte = snijpunten met de coördinaatvlakken / met de assen; two lines:
+        // identisch = samenvallend, (echt) parallel = evenwijdig, schneidend = snijdend, windschief = kruisend; the names g, h, E stay
+        // as the widgets draw them
+        'Parameter $t$': 'Parameter $t$', 'Ebene und Normalenvektor': 'Vlak en normaalvector', 'Liegt der Punkt in E?': 'Ligt het punt in E?',
+        'Gerade schneidet Ebene': 'Lijn snijdt vlak', 'identisch': 'samenvallend', 'schneidend': 'snijdend', 'windschief': 'kruisend',
+        // pyramide (lb1-4): Grundfläche G = grondvlak, Mantel = mantel, Oberfläche O = totale oppervlakte, Spitze = top, Volumen = inhoud
+        'Pyramide': 'Piramide', 'Prisma (schief möglich)': 'Prisma (ook scheef)', 'Körper': 'Ruimtefiguur', 'Grundkante $a$': 'Grondribbe $a$',
+        'Höhe $h$': 'Hoogte $h$', 'Verschiebung der Spitze in $x$': 'Verschuiving van de top in $x$',
+        // kreuzprodukt (lb1-3): Vektorprodukt = uitproduct, Flächeneinheiten = oppervlakte-eenheden
+        'zwei Vektoren': 'twee vectoren', 'Dachfläche': 'Dakvlak', 'in der x-y-Ebene': 'in het x-y-vlak', 'Dreieck': 'Driehoek', 'Welche Fläche?': 'Welke oppervlakte?',
+        // lot3d (lb1-4, fhr): Lotfußpunkt = voetpunt van de loodlijn, Lotgerade = loodlijn, Spiegelpunkt = spiegelpunt
+        'Punkt über E': 'Punt boven E', 'Ursprung': 'Oorsprong', 'Punkt unter E': 'Punt onder E', 'Punkt in E': 'Punt in E',
+        'Spiegelpunkt P′ zeigen': 'Spiegelpunt P′ tonen', 'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': 'Constante $d$ in $\\vec{n} \\cdot \\vec{x} = d$',
+        'Der Normalenvektor darf nicht der Nullvektor sein.': 'De normaalvector mag niet de nulvector zijn.',
+        '$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.': '$t = 0$: het punt $P$ ligt zelf in het vlak, zijn afstand is $0$.',
+        // zentralprojektion (wb3): Zentralprojektion = centrale projectie, Fluchtpunkt = verdwijnpunt (V), Bildebene = beeldvlak
+        'Abstand des Auges $a$': 'Afstand van het oog $a$', 'Fluchtlinien zeigen': 'Vluchtlijnen tonen', 'Horizont': 'Horizon',
+        'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'Sleep het verdwijnpunt V. Het ligt op de horizon, op ooghoogte.',
+        'Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt': 'Centrale projectie van een balk en een rij palen met verdwijnpunt',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -56,6 +76,50 @@ window.BuchNL && BuchNL.add('vektoren', {
         // book nl-3 mathe13-nl:
         // book nl-4 mathe12lk-nl:
         // book nl-7 mathefos12-nl:
+        // gerade3d (the point rules have already written the points with commas)
+        ['Der Richtungsvektor darf nicht der Nullvektor sein.', 'De richtingsvector mag niet de nulvector zijn.'],
+        ['Punktprobe für $Q(', 'Puntproef voor $Q('], ['Alle Zeilen liefern $t = ', 'Alle rijen geven $t = '], ['$, also <b>$Q \\in g$</b>.', '$, dus <b>$Q \\in g$</b>.'],
+        ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', 'De rijen geven verschillende waarden voor $t$, dus <b>$Q \\notin g$</b>.'],
+        ['Spurpunkte: keine', 'Snijpunten met de coördinaatvlakken: geen'], ['Spurpunkte: ', 'Snijpunten met de coördinaatvlakken: '],
+        // ebene3d
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ en $\\vec{v}$ zijn evenwijdig, ze bepalen geen vlak.'],
+        ['Normalenvektor $\\vec{n}', 'Normaalvector $\\vec{n}'], ['$ · Koordinatenform: $', '$ · vergelijking: $'],
+        ['Spurpunkte mit den Achsen: ', 'Snijpunten met de assen: '], ['Punktprobe: $', 'Puntproef: $'],
+        ['$: <b>$Q$ liegt in $E$</b>.', '$: <b>$Q$ ligt in $E$</b>.'], ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$: <b>$Q$ ligt niet in $E$</b>. Afstand $\\approx '],
+        ['$: Die Gerade ist parallel zur Ebene ', '$: de lijn is evenwijdig met het vlak '], ['und liegt in ihr.', 'en ligt erin.'], ['und schneidet sie nicht.', 'en snijdt het niet.'],
+        ['Einsetzen von $g$ in $E$: $t = ', '$g$ invullen in $E$: $t = '], ['$, Schnittpunkt $S(', '$, snijpunt $S('], ['$ · Schnittwinkel: $', '$ · hoek: $'],
+        // geradenlage
+        ['Richtungsvektoren dürfen nicht der Nullvektor sein.', 'Richtingsvectoren mogen niet de nulvector zijn.'],
+        ['Die Richtungsvektoren sind parallel ($\\vec{v} = ', 'De richtingsvectoren zijn evenwijdig ($\\vec{v} = '],
+        ['Der Stützpunkt $Q$ liegt auf $g$: <b>identisch</b>.', 'Het steunpunt $Q$ ligt op $g$: <b>samenvallend</b>.'],
+        ['Der Stützpunkt $Q$ liegt nicht auf $g$: <b>echt parallel</b>.', 'Het steunpunt $Q$ ligt niet op $g$: <b>evenwijdig</b>, niet samenvallend.'],
+        ['Nicht parallel. Gleichsetzen ergibt $t = ', 'Niet evenwijdig. Gelijkstellen geeft $t = '], ['$: <b>schneidend</b> im Punkt $S(', '$: <b>snijdend</b> in het punt $S('],
+        ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
+            'Niet evenwijdig en het stelsel heeft geen oplossing: <b>kruisend</b>. Kortste afstand (rood gestippeld) $\\approx '],
+        // pyramide
+        ['Grundfläche $G = ', 'Grondvlak $G = '], ['$, Spitze $S(', '$, top $S('], ['$, Höhe $h = ', '$, hoogte $h = '], ['$ (rot)', '$ (rood)'], ['Volumen $V = ', 'Inhoud $V = '],
+        ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · mantel (4 driehoeken, elk $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx '],
+        [' · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', ' · mantel (4 parallellogrammen, elk $|\\vec{a} \\times \\vec{w}|$) $\\approx '],
+        ['$ (Prinzip von Cavalieri: auch schief)', '$ (principe van Cavalieri: ook scheef)'], ['Oberfläche $O = ', 'Totale oppervlakte $O = '],
+        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · Verschuif je de top horizontaal, dan blijft de inhoud gelijk, de mantel niet.'],
+        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$, verschuiving van het bovenvlak $\\vec{w} = '],
+        // kreuzprodukt
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.',
+            '$\\vec{u}$ en $\\vec{v}$ zijn evenwijdig: het uitproduct is de nulvector, ze spannen geen vlakdeel op.'],
+        ['Probe: $(\\vec{u}', 'Controle: $(\\vec{u}'], ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: het uitproduct staat loodrecht op beide vectoren'],
+        [' (im Bild verkürzt gezeichnet)', ' (in de figuur verkort getekend)'],
+        ['Parallelogramm: $A = ', 'Parallellogram: $A = '], ['Dreieck: $A = ', 'Driehoek: $A = '], [' Flächeneinheiten', ' oppervlakte-eenheden'],
+        // lot3d
+        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · loodlijn $l\\colon \\vec{x} = '], ['$ in $E$ einsetzen: $', '$ invullen in $E$: $'], ['$, also $t = ', '$, dus $t = '],
+        ['$ · Lotfußpunkt $F(', '$ · voetpunt van de loodlijn $F('], ['Abstand: $', 'Afstand: $'], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · zonder voetpunt: $\\dfrac{|'],
+        ['Spiegelpunkt: $t$ verdoppeln, $', 'Spiegelpunt: $t$ verdubbelen, $'], ['$, also $P\'(', '$, dus $P\'('],
+        // zentralprojektion
+        ['Fluchtpunkt $V(', 'Verdwijnpunt $V('], [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · beeldvlak voor de balk, oog op afstand $a = '], ['$ davor', '$ ervoor'],
+        ['Alle Kanten, die in die Tiefe laufen, treffen sich in $V$. Kanten parallel zur Bildebene bleiben parallel und behalten ihr Verhältnis.',
+            'Alle ribben die de diepte in lopen, komen samen in $V$. Ribben evenwijdig aan het beeldvlak blijven evenwijdig en houden hun verhouding.'],
+        ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{',
+            'Een paal op diepte $z$ verschijnt met de factor $\\dfrac{a}{a + z}$: bij $z = 8$ dus $\\dfrac{'],
+        ['$ so hoch wie vorn.', '$ zo hoog als vooraan.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
