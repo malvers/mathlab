@@ -56,3 +56,47 @@ kolom betekent „van”, rij betekent „naar”. De <b>overgangsgraaf</b> toon
 <p>$\vec{x}_{n+1} = U \cdot \vec{x}_n$ &nbsp; en dus &nbsp; $\vec{x}_n = U^n \cdot \vec{x}_0$. Het element $u_{ij}$ is het deel (of het aantal) waarmee toestand $j$ aan toestand $i$ bijdraagt.</p>
 @@60
 <p><b>Terug:</b> is $U$ inverteerbaar, dan geldt $\vec{x}_{n-1} = U^{-1} \cdot \vec{x}_n$.</p>
+@@61
+<p><b>Kevermodel:</b> $U = \begin{pmatrix} 0 & 0 & f \\ a & 0 & 0 \\ 0 & b & 0 \end{pmatrix}$ met de overlevingsfracties $a$ (ei → larve), $b$ (larve → kever) en het aantal $f$ eieren per kever.</p>
+@@66
+<p class="b-note"><b>Leslie-matrix:</b> populatiematrices van dit type onderzocht de Britse ecoloog Patrick Leslie in 1945. Bron: P. H. Leslie, On the use of matrices in certain population mathematics, Biometrika 33 (1945).</p>
+@@67
+<p class="b-note"><b>Met CAS</b> bereken je $U^{10}$ direct als macht, zonder tien keer te vermenigvuldigen.</p>
+@@71
+<div class="b-box-title">INTERACTIEF · KEVERS EN KLANTEN</div>
+@@72
+<p class="b-help" style="margin:0 0 12px">Ga stap voor stap en bekijk de drie grafieken. Verander het aantal $f$ eieren per kever: bij welke $f$ herhaalt alles zich, wanneer groeit de populatie, wanneer sterft ze uit? De klantenstroom komt in leereenheid 3.</p>
+@@73
+<div data-widget="uebergang" data-mode="kaefer"></div>
+@@77
+<div class="b-box-title">VOORBEELD 1 · DRIE STAPPEN</div>
+@@78
+<div class="b-text"><p>Bereken $\vec{x}_1$, $\vec{x}_2$, $\vec{x}_3$ voor $U = \begin{pmatrix} 0 & 0 & 8 \\ 0{,}25 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{pmatrix}$ en $\vec{x}_0 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$.</p></div>
+@@79
+<div class="b-sol"><p>$\vec{x}_1 = \begin{pmatrix} 400 \\ 200 \\ 100 \end{pmatrix}$, $\vec{x}_2 = \begin{pmatrix} 800 \\ 100 \\ 100 \end{pmatrix}$, $\vec{x}_3 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$.</p>
+@@80
+<p><span class="b-res">Na drie stappen is alles weer zoals in het begin.</span></p></div>
+@@83
+<div class="b-box-title">VOORBEELD 2 · MACHTEN</div>
+@@84
+<div class="b-text"><p>Bereken $U^2$ en $U^3$. Verklaar daarmee voorbeeld 1.</p></div>
+@@85
+<div class="b-sol"><p>$U^2 = \begin{pmatrix} 0 & 4 & 0 \\ 0 & 0 & 2 \\ 0{,}125 & 0 & 0 \end{pmatrix}$, $U^3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = E$.</p>
+@@86
+<p>$\vec{x}_3 = U^3 \cdot \vec{x}_0 = E \cdot \vec{x}_0 = \vec{x}_0$. <span class="b-res">Voor elke startvector herhaalt de ontwikkeling zich met periode 3.</span></p></div>
+@@91
+<div class="b-task" data-lvl="1"><div class="b-task-q"><p>Teken de overgangsgraaf bij $U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$ en interpreteer de drie getallen.</p></div>
+@@92
+<div class="b-sol"><p>Ei → larve 0,5 (de helft van de eieren overleeft), larve → kever 0,4 (40 % van de larven wordt kever), kever → ei 6 (elke kever legt 6 eieren).</p></div></div>
+@@93
+<div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken voor deze matrix $\vec{x}_1$ en $\vec{x}_2$ met $\vec{x}_0 = \begin{pmatrix} 600 \\ 100 \\ 50 \end{pmatrix}$.</p></div>
+@@94
+<div class="b-sol"><p>$\vec{x}_1 = \begin{pmatrix} 300 \\ 300 \\ 40 \end{pmatrix}$, $\vec{x}_2 = \begin{pmatrix} 240 \\ 150 \\ 120 \end{pmatrix}$</p></div></div>
+@@95
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p>In het kevermodel met $f = 8$ (voorbeeld 1) telt men vandaag 400 eieren, 200 larven en 100 kevers. Hoe zag de populatie er één stap eerder uit? Leg uit waarom hier $U^{-1} = U^2$ geldt.</p></div>
+@@96
+<div class="b-sol"><p>Uit $U^3 = E$ volgt $U \cdot U^2 = E$, dus $U^{-1} = U^2$. $\vec{x}_{-1} = U^2 \cdot \begin{pmatrix} 400 \\ 200 \\ 100 \end{pmatrix} = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$, precies $\vec{x}_0$ uit voorbeeld 1.</p></div></div>
+@@97
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een diersoort heeft drie leeftijdsklassen: jongen, eenjarigen, volwassen dieren. 50 % van de jongen wordt eenjarige, 70 % van de eenjarigen wordt volwassen, van de volwassen dieren overleeft elk jaar 80 % en blijft volwassen. Eenjarigen krijgen gemiddeld 1, volwassen dieren 2 jongen. Stel $U$ op.</p></div>
+@@98
+<div class="b-sol"><p>Kolommen „van” jong, eenjarig, volwassen; rijen „naar”: $U = \begin{pmatrix} 0 & 1 & 2 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}7 & 0{,}8 \end{pmatrix}$. De 0,8 op de diagonaal: volwassen dieren blijven volwassen.</p></div></div>
