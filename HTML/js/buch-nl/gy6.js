@@ -126,6 +126,10 @@ window.BuchNL && BuchNL.add('gy6', {
             'Ze hebben allemaal dezelfde vorm, maar verschillende groottes. Drie hoeken leggen geen driehoek vast.',
         'Den dritten Winkel kennt man ohnehin: $\\gamma = 180^\\circ - \\alpha - \\beta$. Es fehlt eine Länge.':
             'De derde hoek ken je toch al: $\\gamma = 180^\\circ - \\alpha - \\beta$. Er ontbreekt een lengte.',
+        // seitenwinkel6
+        'Dreieck aus drei Stäben': 'Driehoek van drie stokjes', 'Die Stäbe ergeben kein Dreieck': 'De stokjes vormen geen driehoek',
+        // linien6 (Dutch letters: M for the centre of the circumscribed circle, Z for the centroid; rules below)
+        'Mittelsenkrechten': 'Middelloodlijnen', 'Winkelhalbierende': 'Bissectrices', 'Höhen': 'Hoogtelijnen', 'Seitenhalbierende': 'Zwaartelijnen', 'Linien': 'Lijnen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -211,6 +215,30 @@ window.BuchNL && BuchNL.add('gy6', {
         ['$\\alpha + \\beta$ ist schon $', '$\\alpha + \\beta$ is al $'],
         ['Die Kreise berühren sich nur auf der längsten Seite.', 'De cirkels raken elkaar alleen op de langste zijde.'],
         ['Die Kreise treffen sich nicht.', 'De cirkels snijden elkaar niet.'],
+        // seitenwinkel6
+        ['Alle Seiten gleich lang: alle Winkel $60^\\circ$. ', 'Alle zijden even lang: alle hoeken $60^\\circ$. '],
+        ['Zwei Seiten sind gleich lang: Das Dreieck ist gleichschenklig, und die Basiswinkel sind gleich groß.',
+            'Twee zijden zijn even lang: de driehoek is gelijkbenig, en de basishoeken zijn even groot.'],
+        ['Die beiden kürzeren Stäbe sind zusammen genau so lang wie der längste: Sie liegen flach auf ihm. Das ist kein Dreieck.',
+            'De twee kortste stokjes zijn samen precies even lang als het langste: ze liggen plat op hem. Dat is geen driehoek.'],
+        ['Die beiden kürzeren Stäbe reichen nicht bis zueinander, egal wie man sie dreht.', 'De twee kortste stokjes komen niet bij elkaar, hoe je ze ook draait.'],
+        [' <b>Dreiecksungleichung:</b> Zwei Seiten zusammen müssen immer länger sein als die dritte.', ' <b>Driehoeksongelijkheid:</b> twee zijden samen moeten altijd langer zijn dan de derde.'],
+        // linien6: the aria label and the explanations (M and Z as in Dutch schools)
+        ['Dreieck mit seinen Mittelsenkrechten', 'Driehoek met zijn middelloodlijnen'], ['Dreieck mit seinen Winkelhalbierende', 'Driehoek met zijn bissectrices'],
+        ['Dreieck mit seinen Höhen', 'Driehoek met zijn hoogtelijnen'], ['Dreieck mit seinen Seitenhalbierende', 'Driehoek met zijn zwaartelijnen'],
+        ['Jeder Punkt der Mittelsenkrechten ist von den beiden Ecken gleich weit entfernt. Ihr Schnittpunkt $U$ ist von <b>allen drei Ecken</b> gleich weit entfernt: der Mittelpunkt des Umkreises.',
+            'Elk punt van een middelloodlijn ligt even ver van de twee hoekpunten. Hun snijpunt $M$ ligt even ver van <b>alle drie de hoekpunten</b>: het middelpunt van de omgeschreven cirkel.'],
+        [' Bei einem stumpfwinkligen Dreieck liegt $U$ außerhalb.', ' Bij een stomphoekige driehoek ligt $M$ buiten de driehoek.'],
+        [' Beim rechtwinkligen Dreieck liegt $U$ genau auf der längsten Seite.', ' Bij een rechthoekige driehoek ligt $M$ precies op de langste zijde.'],
+        [' Bei einem spitzwinkligen Dreieck liegt $U$ innen.', ' Bij een scherphoekige driehoek ligt $M$ binnen de driehoek.'],
+        ['Jeder Punkt einer Winkelhalbierenden ist von den beiden Schenkeln gleich weit entfernt. Ihr Schnittpunkt $I$ ist von <b>allen drei Seiten</b> gleich weit entfernt: der Mittelpunkt des Inkreises. Er liegt immer innen.',
+            'Elk punt van een bissectrice ligt even ver van de twee benen. Hun snijpunt $I$ ligt even ver van <b>alle drie de zijden</b>: het middelpunt van de ingeschreven cirkel. Het ligt altijd binnen de driehoek.'],
+        ['Eine Höhe ist das Lot von einer Ecke auf die gegenüberliegende Seite. Die drei Höhen schneiden sich in einem Punkt $H$.',
+            'Een hoogtelijn is de loodlijn uit een hoekpunt op de overstaande zijde. De drie hoogtelijnen snijden elkaar in één punt $H$.'],
+        [' Beim stumpfwinkligen Dreieck liegt $H$ außerhalb: Man muss die Seiten verlängern (gestrichelt).', ' Bij een stomphoekige driehoek ligt $H$ buiten de driehoek: je moet de zijden verlengen (stippellijn).'],
+        [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' Bij een rechthoekige driehoek is $H$ het hoekpunt met de rechte hoek.'],
+        ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
+            'Een zwaartelijn verbindt een hoekpunt met het midden van de overstaande zijde. Hun snijpunt $Z$ is het zwaartepunt: een driehoek van karton kun je daar op een naaldpunt laten balanceren.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -250,5 +278,13 @@ window.BuchNL && BuchNL.add('gy6', {
         // konstruktion6: the sentence with the two lengths, the picture's aria label
         [/Die beiden kürzeren Seiten sind zusammen ([\d,]+) cm lang, die längste ([\d,]+) cm\. /g, 'De twee kortste zijden zijn samen $1 cm lang, de langste $2 cm. '],
         [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => 'Constructie uit ' + ({ sss: 'ZZZ', sws: 'ZHZ', wsw: 'HZH', SsW: 'ZzH', www: 'HHH' })[k]],
+        // linien6: the Dutch letters of the points (M centre of the circumscribed circle, Z centroid), the line under the buttons
+        [/(r="5.5" fill="#F5C242"\/><text class="g-pt"[^>]*>)([US])(<\/text>)/g, (m, a, p, b) => a + (p === 'U' ? 'M' : 'Z') + b],
+        [/ · Schnittpunkt \$([UIHS])\$: (Umkreismittelpunkt|Inkreismittelpunkt|Höhenschnittpunkt|Schwerpunkt)/g, (m, p, w) => ' · snijpunt $' +
+            ({ U: 'M', I: 'I', H: 'H', S: 'Z' })[p] + '$: ' + ({ 'Umkreismittelpunkt': 'middelpunt omgeschreven cirkel', 'Inkreismittelpunkt': 'middelpunt ingeschreven cirkel',
+                'Höhenschnittpunkt': 'hoogtepunt', 'Schwerpunkt': 'zwaartepunt' })[w]],
+        // seitenwinkel6: the largest angle lies opposite the longest side
+        [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
+            (m, s1, w, s2) => 'Tegenover de <span class="g-lam">langste zijde $' + s1 + '$</span> ligt de <span class="g-lam">grootste hoek $' + w + '$</span>, tegenover de <span class="g-cy">kortste zijde $' + s2 + '$</span> de kleinste. '],
     ]
 });

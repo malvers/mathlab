@@ -324,3 +324,8 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
   Konstruktionsbeschreibung = constructiebeschrijving, DGS = dynamische meetkundesoftware.
 - Congruence cases (Doc to confirm): sss = ZZZ, sws = ZHZ, wsw = HZH (Dutch standard), SsW = **ZzH** (capital Z = the larger
   side, opposite the angle; Dutch books only have ZZR for the right angle), www = HHH, ssW = zZH.
+- gleichschenklig = gelijkbenig (Schenkel = benen, Basis = basis, Basiswinkel = basishoeken), Dreiecksungleichung =
+  driehoeksongelijkheid, Seiten-Winkel-Beziehung = verband tussen zijden en hoeken; Mittelsenkrechte = middelloodlijn,
+  Winkelhalbierende = bissectrice, Höhe = hoogtelijn, Seitenhalbierende = zwaartelijn; points (Doc to confirm):
+  Umkreismittelpunkt U → **M** (middelpunt omgeschreven cirkel), Inkreismittelpunkt I, Höhenschnittpunkt H (hoogtepunt),
+  Schwerpunkt S → **Z** (zwaartepunt), in the text and through a linien6 rule in the widget; Euler-Gerade = rechte van Euler.
