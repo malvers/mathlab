@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk W · Numerieke methoden | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Vergelijkingen grafisch oplossen, bisectiemethode, methode van Newton. Hoofdstuk W van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">KEUZEDEEL 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">KEUZEDEEL 2 · JANUARI · FEBRUARI</p>
+            <h1>Numerieke methoden</h1>
+            <p class="b-hero-lead">De vergelijking $e^x = 3 - x$ ziet er onschuldig uit, maar geen enkele herleiding leidt tot $x = \ldots$. Zulke vergelijkingen zijn in techniek en natuurwetenschap de regel.
+                Een rekenmachine lost ze toch op, en wel met <b>benaderingsmethoden</b>: hij halveert intervallen (<b>bisectiemethode</b>) of volgt raaklijnen (<b>methode van Newton</b>),
+                tot de oplossing in alle gewenste decimalen klopt. Je leert hoe dat werkt, wanneer het misgaat en welke methode wanneer past.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">CAS</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(x)","3-x"]' data-labels='["eˣ","3 − x"]' data-lat="[1.35,-1.3]" data-x="-1.5,2.5" data-y="-0.5,5" data-pts="[[0.7921,2.2079]]" data-h="240" data-aria="De grafieken van e tot de macht x en 3 min x snijden elkaar bij ongeveer x is 0,79"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>vergelijkingen <b>grafisch</b> oplossen en oplossingen verklaren als $x$-coördinaten van snijpunten</li>
+                <li>de <b>bisectiemethode</b> toepassen en haar nauwkeurigheid schatten</li>
+                <li>de <b>methode van Newton</b> afleiden, toepassen en herkennen wanneer ze faalt</li>
+                <li>de geschiktheid van algebraïsche, grafische en numerieke methoden <b>beoordelen</b></li>
+                <li>lijsten en recursies in het CAS gebruiken</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="-2" data-ph="h(0) ="><p class="b-q-text">Bereken $h(0)$ voor $h(x) = e^x + x - 3$.</p><div class="b-sol"><p>$1 + 0 - 3 = -2$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="midden"><p class="b-q-text">Waar ligt het midden van het interval $[1, 2]$?</p><div class="b-sol"><p>1,5</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="f′(3) ="><p class="b-q-text">Bereken $f'(3)$ voor $f(x) = x^2 - 2$.</p><div class="b-sol"><p>$f'(x) = 2x$, dus 6</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Waar snijdt de lijn $y = 4x - 2$ de $x$-as?</p><div class="b-mc"><button>bij $x = 0{,}5$</button><button>bij $x = -2$</button><button>bij $x = 2$</button></div><div class="b-sol"><p>$4x - 2 = 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">GETALLEN RADEN</div>
+            <div class="b-text"><p>De een denkt aan een getal tussen 1 en 1000, de ander mag alleen vragen: „Is het groter dan …?”</p>
+                <ul><li>Met welke strategie heb je de minste vragen nodig? Hoeveel zijn het er hoogstens?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HOEVEEL OPLOSSINGEN?</div>
+            <div class="b-text"><p>Teken $x^2$ en $2^x$ in één assenstelsel, ook voor negatieve $x$.</p>
+                <ul><li>Hoeveel oplossingen heeft $x^2 = 2^x$? Welke kun je raden?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">RAAKLIJNEN ALS WEGWIJZERS</div>
+            <div class="b-text"><p>Teken de raaklijn aan $f(x) = x^2 - 2$ in het punt $(2, 2)$.</p>
+                <ul><li>Waar snijdt die de $x$-as? Herhaal dat vanaf daar. Welk getal nader je?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Grafisch oplossen en bisectie" data-toc-k="1" data-toc-short="1 Bisectie">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Vergelijkingen grafisch oplossen, bisectie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij het getallen raden halveert elke slimme vraag het gebied: 1000, 500, 250, … Na 10 vragen blijft er maar één getal over, want $2^{10} = 1024$.
+                Zo vind je ook de oplossing van $e^x = 3 - x$: schrijf haar als nulpunt van $h(x) = e^x + x - 3$. Er geldt $h(0) = -2 < 0$ en $h(1) = e - 2 \approx 0{,}72 > 0$.
+                De continue grafiek moet daartussen de $x$-as snijden. Halveren: $h(0{,}5) \approx -0{,}85$, dus het nulpunt ligt in $[0{,}5; 1]$, enzovoort.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · GRAFISCH OPLOSSEN EN BISECTIE</div>
+                <div class="b-text">
+                    <p><b>Grafisch:</b> de oplossingen van $f(x) = g(x)$ zijn de $x$-coördinaten van de snijpunten van de grafieken. De schets laat het aantal en de globale ligging zien.</p>
+                    <p><b>Tekenwisseling:</b> is $h$ continu op $[a, b]$ en $h(a) \cdot h(b) < 0$, dan heeft $h$ op $\langle a, b \rangle$ minstens één nulpunt.</p>
+                    <p><b>Bisectie:</b> midden $m = \tfrac{a + b}{2}$ berekenen; het deelinterval met tekenwisseling houden; herhalen. Na $n$ stappen is het interval $\tfrac{b - a}{2^n}$ lang.</p>
+                    <p>Bisectie werkt altijd als er een tekenwisseling is, maar is langzaam: ongeveer drie stappen per decimaal.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Blinde vlek:</b> bij een dubbel nulpunt zoals bij $(x - 1)^2$ is er geen tekenwisseling. De bisectie vindt het niet.</p>
+            <p class="b-note"><b>Met het CAS:</b> een tabel met een kleine stapgrootte (lijst van waarden) laat een tekenwisseling meteen zien. Tussen 1,6 en 1,7 springt bijvoorbeeld $x^3 - 2x - 1$ van min naar plus.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · INTERVALHALVERING</div>
+        <p class="b-help" style="margin:0 0 12px">Halveer het interval stap voor stap. De tabel laat zien hoe snel de breedte krimpt.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · TWEE STAPPEN</div>
+            <div class="b-text"><p>Halveer twee keer voor $h(x) = x^3 + x - 1$ op $[0, 1]$.</p></div>
+            <div class="b-sol"><p>$h(0) = -1$, $h(1) = 1$. $h(0{,}5) = -0{,}375$: verder met $[0{,}5; 1]$.</p>
+                <p>$h(0{,}75) \approx 0{,}17$: <span class="b-res">nulpunt in $[0{,}5; 0{,}75]$</span>, in werkelijkheid bij ongeveer 0,682.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · HOEVEEL STAPPEN?</div>
+            <div class="b-text"><p>Een startinterval heeft lengte 1. Hoeveel stappen heb je nodig voor een nauwkeurigheid van 0,001?</p></div>
+            <div class="b-sol"><p>Gezocht: $\tfrac{1}{2^n} < 0{,}001$, dus $2^n > 1000$.</p>
+                <p>$2^9 = 512$, $2^{10} = 1024$: <span class="b-res">10 stappen</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Los grafisch op: a) $x^2 = x + 2$ &nbsp; b) $x^2 = 2^x$ &nbsp; c) $\ln x = 2 - x$ (op één decimaal)</p></div>
+            <div class="b-sol"><p>a) $-1$ en $2$ &nbsp; b) $2$, $4$ en ongeveer $-0{,}77$ &nbsp; c) ongeveer $1{,}6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>In welk interval van lengte 1 ligt een oplossing? a) $\cos x = x$ &nbsp; b) $\ln x = 2 - x$ &nbsp; c) $x^3 - 2x - 1 = 0$ (positieve oplossing)</p></div>
+            <div class="b-sol"><p>a) $[0, 1]$ &nbsp; b) $[1, 2]$ &nbsp; c) $[1, 2]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voer drie bisectiestappen uit voor $h(x) = e^x + x - 3$ op $[0, 1]$. Geef het eindinterval.</p></div>
+            <div class="b-sol"><p>$h(0{,}5) < 0$ → $[0{,}5; 1]$; $h(0{,}75) \approx -0{,}13$ → $[0{,}75; 1]$; $h(0{,}875) \approx 0{,}27$ → $[0{,}75; 0{,}875]$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hoeveel bisectiestappen heb je nodig om een interval van lengte 1 kleiner te maken dan 0,01? En kleiner dan $10^{-6}$?</p></div>
+            <div class="b-sol"><p>7 stappen ($2^7 = 128$); 20 stappen ($2^{20} \approx 1{,}05$ miljoen).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Verklaar waarom de bisectie bij $h(x) = \dfrac{1}{x}$ op $[-1, 1]$ een uitkomst „vindt”, hoewel $h$ geen nulpunt heeft.</p></div>
+            <div class="b-sol"><p>$h(-1) < 0 < h(1)$, maar $h$ is bij 0 niet continu (pool). Aan de voorwaarde „continu” is niet voldaan; de methode loopt naar de pool toe.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,125" data-ph="lengte"><p class="b-q-text">$[2, 3]$ wordt drie keer gehalveerd. Hoe lang is het interval dan?</p><div class="b-sol"><p>$\tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^2 = 2^x$?</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Wat heeft de bisectie bij de start nodig?</p><div class="b-mc"><button>de afgeleide</button><button>een continue functie met tekenwisseling</button><button>een startwaarde dicht bij de oplossing</button></div><div class="b-sol"><p>$h(a) \cdot h(b) < 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="De methode van Newton" data-toc-k="2" data-toc-short="2 Newton">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De methode van Newton</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De raaklijn aan $f(x) = x^2 - 2$ in $(2, 2)$ heeft helling 4: $y = 4x - 6$. Ze snijdt de $x$-as bij $1{,}5$.
+                De raaklijn in $(1{,}5; 0{,}25)$ snijdt bij $1{,}4167$, de volgende bij $1{,}41422$. Na drie stappen kloppen vijf decimalen van $\sqrt{2} \approx 1{,}414\,21$.
+                Het idee: dicht bij het raakpunt is de raaklijn een goede benadering van de grafiek, en haar nulpunt is makkelijk te berekenen.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · METHODE VAN NEWTON</div>
+                <div class="b-text">
+                    <p>Uitgaande van een startwaarde $x_0$: $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$</p>
+                    <p><b>Afleiding:</b> raaklijn $y = f(x_n) + f'(x_n)(x - x_n)$, nulpunt: $y = 0$ oplossen naar $x$.</p>
+                    <p><b>Voordeel:</b> in de buurt van een enkelvoudig nulpunt verdubbelt het aantal goede decimalen ongeveer bij elke stap.</p>
+                    <p><b>Grenzen:</b> $f$ moet differentieerbaar zijn, bij $f'(x_n) = 0$ stopt de methode, een ongunstige startwaarde leidt naar een ander nulpunt, in een cyclus of weg. Stoppen als $|x_{n+1} - x_n| < \varepsilon$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Heron:</b> voor $f(x) = x^2 - a$ wordt de methode van Newton de eeuwenoude regel $x_{n+1} = \tfrac{1}{2}\left(x_n + \tfrac{a}{x_n}\right)$ om wortels te trekken.</p>
+            <p class="b-note"><b>In het CAS:</b> definieer de rij recursief, bijvoorbeeld $x_{n+1} = x_n - \dfrac{x_n^2 - 2}{2x_n}$ met $x_0 = 1$, en laat de lijst van termen zien.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · METHODE VAN NEWTON</div>
+        <p class="b-help" style="margin:0 0 12px">Verschuif de startwaarde op de $x$-as en ga stap voor stap. Probeer bij $x^3 - 2x + 2$ de startwaarde 0: wat gebeurt er?</p>
+        <div data-widget="newton"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TWEE STAPPEN</div>
+            <div class="b-text"><p>Newton voor $f(x) = x^3 - x - 1$ met $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 1$. $x_1 = 1 - \dfrac{-1}{2} = 1{,}5$.</p>
+                <p>$x_2 = 1{,}5 - \dfrac{0{,}875}{5{,}75} \approx 1{,}348$; <span class="b-res">de oplossing is ongeveer 1,3247</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · EEN CYCLUS</div>
+            <div class="b-text"><p>Newton voor $f(x) = x^3 - 2x + 2$ met $x_0 = 0$.</p></div>
+            <div class="b-sol"><p>$x_1 = 0 - \dfrac{2}{-2} = 1$, $x_2 = 1 - \dfrac{1}{1} = 0$, $x_3 = 1$, …</p>
+                <p><span class="b-res">De rij springt eindeloos tussen 0 en 1</span>. Met $x_0 = -2$ lukt het: nulpunt bij ongeveer $-1{,}77$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken twee stappen van Newton: a) $f(x) = x^2 - 2$, $x_0 = 1$ &nbsp; b) $f(x) = e^x + x - 3$, $x_0 = 1$</p></div>
+            <div class="b-sol"><p>a) $1{,}5$; $1{,}4167$ &nbsp; b) $0{,}807$; $0{,}7921$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken met Heron één stap voor $\sqrt{10}$ vanaf $x_0 = 3$ en vergelijk met de rekenmachine.</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{2}\left(3 + \tfrac{10}{3}\right) = \tfrac{19}{6} \approx 3{,}1667$; $\sqrt{10} \approx 3{,}1623$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Los $\cos x = x$ op met Newton vanaf $x_0 = 1$, op vier decimalen. Hoeveel bisectiestappen zou je vanaf $[0, 1]$ nodig hebben voor dezelfde nauwkeurigheid?</p></div>
+            <div class="b-sol"><p>$0{,}7504$; $0{,}7391$; $0{,}7391$: oplossing $0{,}7391$ na drie stappen. Bisectie: ongeveer 14 stappen.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Waarom faalt Newton bij $f(x) = x^2 - 4x + 5$, welke startwaarde je ook kiest? Verklaar ook grafisch.</p></div>
+            <div class="b-sol"><p>$f(x) = (x - 2)^2 + 1 > 0$: er is geen nulpunt. De rij springt doelloos heen en weer; bij $x_n = 2$ is zelfs $f'(x_n) = 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Beoordeel de drie wegen voor $x^3 + x - 1 = 0$: algebraïsch, grafisch, numeriek. Wat levert welke weg op?</p></div>
+            <div class="b-sol"><p>Algebraïsch bestaat er wel een formule, maar die is ingewikkeld; grafisch: één oplossing bij ongeveer 0,7; numeriek (Newton vanaf 1): 0,75; 0,686; 0,6823 — willekeurig nauwkeurig.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1,5" data-ph="x₁ ="><p class="b-q-text">Newton voor $x^2 - 2$ vanaf $x_0 = 1$: hoe groot is $x_1$?</p><div class="b-sol"><p>1,5</p></div></div>
+        <div class="b-q" data-ans="0,75" data-tol="0.001" data-ph="x₁ ="><p class="b-q-text">Newton voor $\cos x - x$ vanaf $x_0 = 1$: $x_1$ op twee decimalen?</p><div class="b-sol"><p>0,75</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Wanneer stopt de methode van Newton zeker?</p><div class="b-mc"><button>als $f(x_n) > 0$</button><button>na vijf stappen</button><button>als $f'(x_n) = 0$</button></div><div class="b-sol"><p>Horizontale raaklijn zonder nulpunt.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Schrijf als nulpuntprobleem en geef een startinterval: a) $e^x = 3 - x$ &nbsp; b) $\ln x = 2 - x$ &nbsp; c) $\cos x = x$</p></div>
+            <div class="b-sol"><p>a) $e^x + x - 3$, $[0, 1]$ &nbsp; b) $\ln x + x - 2$, $[1, 2]$ &nbsp; c) $\cos x - x$, $[0, 1]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.4:</b> de $x$-coördinaten van de toppen van $f(x) = x^4 - 3x^2 + x$ zijn nulpunten van $f'(x) = 4x^3 - 6x + 1$. Bepaal ze met Newton op drie decimalen.</p></div>
+            <div class="b-sol"><p>Startwaarden uit de schets, bijv. $-1{,}3$; $0{,}2$; $1{,}1$: nulpunten ongeveer $-1{,}301$; $0{,}170$; $1{,}131$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Toon aan: ligt $x_n$ precies op een nulpunt, dan is $x_{n+1} = x_n$. Wat betekent dat voor de methode?</p></div>
+            <div class="b-sol"><p>$f(x_n) = 0$, dus er wordt niets afgetrokken. Het nulpunt is een dekpunt: de rij blijft daar staan.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor $f(x) = \sqrt[3]{x}$ springt de methode van Newton bij elke startwaarde $x_0 \neq 0$ weg. Bereken $x_1$ algemeen en verklaar.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac{1}{3}x^{-\frac{2}{3}}$, $x_1 = x_0 - \dfrac{x_0^{1/3}}{\frac{1}{3}x_0^{-2/3}} = x_0 - 3x_0 = -2x_0$. De afstand tot het nulpunt verdubbelt bij elke stap.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Wie bedacht de methode van Newton?" data-toc-k="X" data-toc-short="Newton">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Wie bedacht de methode van Newton?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton beschreef in 1669 in zijn verhandeling „De analysi” een benaderingsmethode voor vergelijkingen; gedrukt werd die pas in 1711. Voor het eerst openbaar werd zijn methode in 1685 in het algebraleerboek van John Wallis.
+                Newton rekende echter anders dan wij: hij herschreef de vergelijking bij elke stap opnieuw en gebruikte geen afgeleiden.</p>
+            <p>Joseph Raphson maakte er in 1690 een formule van die je steeds opnieuw kunt toepassen, en Thomas Simpson beschreef de methode in 1740 met behulp van de fluxies,
+                dus de afgeleide, zoals wij haar nu kennen. De wetenschapshistoricus Nick Kollerstrom noemde de toeschrijving aan Newton daarom „een hardnekkige mythe”.
+                En het idee voor vierkantswortels is nog veel ouder: Heron van Alexandrië rekende al in de 1e eeuw zo.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> N. Kollerstrom, „Thomas Simpson and ‘Newton’s method of approximation’: an enduring myth”, British Journal for the History of Science 25 (1992), p. 347–354.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>GRAFISCH</h4><p>Oplossingen = $x$-coördinaten van snijpunten; de schets laat aantal en ligging zien.</p></div>
+        <div><p>$x^2 = 2^x$: drie oplossingen</p></div></div>
+    <div class="b-rueck"><div><h4>TEKENWISSELING</h4><p>Continu en $h(a) \cdot h(b) < 0$: nulpunt daartussen.</p></div>
+        <div><p>$e^x + x - 3$ op $[0, 1]$</p></div></div>
+    <div class="b-rueck"><div><h4>BISECTIE</h4><p>Halveren; lengte na $n$ stappen $\tfrac{b - a}{2^n}$.</p></div>
+        <div><p>10 stappen: korter dan 0,001</p></div></div>
+    <div class="b-rueck"><div><h4>NEWTON</h4><p>$x_{n+1} = x_n - \tfrac{f(x_n)}{f'(x_n)}$; snel, maar afhankelijk van de startwaarde.</p></div>
+        <div><p>$\sqrt{2}$: 1; 1,5; 1,4167; 1,41422</p></div></div>
+    <div class="b-rueck"><div><h4>BEOORDELEN</h4><p>Algebraïsch exact, grafisch overzicht, numeriek willekeurig nauwkeurig.</p></div>
+        <div><p>Cyclus bij $x^3 - 2x + 2$ vanaf 0</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="7" data-ph="stappen"><p class="b-q-text">Hoeveel bisectiestappen maken een interval van lengte 1 korter dan 0,01?</p><div class="b-sol"><p>$2^7 = 128$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="x₁ ="><p class="b-q-text">Newton voor $x^3 - x - 1$ vanaf $x_0 = 1$: $x_1$?</p><div class="b-sol"><p>1,5</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Welke voorwaarde heeft Newton nodig, maar de bisectie niet?</p><div class="b-mc"><button>differentieerbaarheid</button><button>continuïteit</button><button>een tekenwisseling</button></div><div class="b-sol"><p>De formule bevat $f'$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,792" data-tol="0.001" data-ph="x ="><p class="b-q-text">Los $e^x = 3 - x$ op in drie decimalen.</p><div class="b-sol"><p>0,792</p></div></div>
+            <div class="b-q" data-ans="0,739" data-tol="0.001" data-ph="x ="><p class="b-q-text">Los $\cos x = x$ op in drie decimalen.</p><div class="b-sol"><p>0,739</p></div></div>
+            <div class="b-q" data-ans="1,325" data-tol="0.001" data-ph="x ="><p class="b-q-text">Los $x^3 - x - 1 = 0$ op in drie decimalen.</p><div class="b-sol"><p>1,325</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-bisektion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BISECTIE</span><span class="b-lab-what">grafisch oplossen, intervallen halveren, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-newton-verfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">METHODE VAN NEWTON</span><span class="b-lab-what">Raaklijnen, convergentie, falen, 20 opgaven (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · keuzedeel 2, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-nl/numerik.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-nl/gy11.js"></script>
+</body>
+</html>

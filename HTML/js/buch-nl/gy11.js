@@ -19,6 +19,17 @@ window.BuchNL && BuchNL.add('gy11', {
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Samengestelde functie met de raaklijn in een verschuifbaar punt',
         // book nl-5 mathe13lk-nl:
         // book nl-9 mathegy11-nl:
+        'Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung': 'Omslagafbeelding: koorden die een raaklijn naderen, raaklijnen van de methode van Newton op weg naar een nulpunt, een vlak dat door een lijn wordt doorboord, en de staven van een binomiale verdeling',
+        // matrixprodukt (lb2): Typ (2,3) = formaat (2,3), verkettet = passend, Kommutativgesetz = commutatieve eigenschap
+        'Typen der Matrizen': 'Formaten van de matrices', 'Reihenfolge': 'Volgorde', 'Neue Zahlen': 'Nieuwe getallen', 'nicht definiert': 'bestaat niet',
+        'hier zufällig dasselbe': 'hier toevallig hetzelfde', 'andere Zahlen': 'andere getallen',
+        // drehmatrix (lb2): Drehmatrix = rotatiematrix
+        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Een figuur wordt met een rotatiematrix om de oorsprong gedraaid',
+        'Drehwinkel $\\varphi$': 'Draaihoek $\\varphi$',
+        // newton (wb2): Newton-Verfahren = methode van Newton, Startwert = startwaarde
+        'Newton-Verfahren: Tangenten führen zur Nullstelle': 'Methode van Newton: raaklijnen leiden naar het nulpunt',
+        'Nächster Schritt': 'Volgende stap',
+        'Die Folge läuft weg: anderer Startwert.': 'De rij loopt weg: kies een andere startwaarde.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -30,11 +41,27 @@ window.BuchNL && BuchNL.add('gy11', {
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Controle met het differentiequotiënt ($h = 0{,}0001$): $'],
         // book nl-5 mathe13lk-nl:
         // book nl-9 mathegy11-nl:
+        // matrixprodukt
+        ['$ ist nicht definiert.', '$ bestaat niet.'], ['$ ergibt hier zufällig dasselbe.', '$ geeft hier toevallig hetzelfde.'], ['$ ergibt andere Zahlen.', '$ geeft andere getallen.'],
+        ['Andersherum: ', 'Andersom: '], [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' De commutatieve eigenschap geldt voor matrices in het algemeen niet.'],
+        // drehmatrix
+        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Er wordt gedraaid om de oorsprong, tegen de wijzers van de klok in.'],
+        // newton
+        ['Bei $x_{', 'Bij $x_{'],
+        ["}$ ist $f'(x) = 0$: Die Tangente ist waagerecht, das Verfahren bricht ab.", "}$ is $f'(x) = 0$: de raaklijn is horizontaal, de methode stopt."],
+        ['$. Iteration: $x_{n+1}', '$. Iteratie: $x_{n+1}'],
+        ['$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.', '$. De startwaarde verschuif je met het witte punt op de $x$-as.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-4 mathe12lk-nl:
         // book nl-5 mathe13lk-nl:
         // book nl-9 mathegy11-nl:
+        // matrixprodukt: whole sentences of this widget only (Typ = formaat, the type stays "(2,3)"; never a bare digit pattern)
+        [/\$([AB])\$ hat den Typ \$\((\d),(\d)\)\$, \$([AB])\$ den Typ \$\((\d),(\d)\)\$\. ([AB]) hat (\d) Spalten, ([AB]) aber (\d) Zeilen: Die Matrizen sind in dieser Reihenfolge nicht verkettet, das Produkt gibt es nicht\./g,
+        (m, p, a, b, q, c, d, p2, s, q2, z) => '$' + p + '$ heeft het formaat $(' + a + ',' + b + ')$ en $' + q + '$ het formaat $(' + c + ',' + d + ')$. ' + p2 + ' heeft ' + s + (s === '1' ? ' kolom' : ' kolommen') + ', maar ' + q2 + ' heeft ' + z + (z === '1' ? ' rij' : ' rijen') + ': in deze volgorde passen de matrices niet bij elkaar, het product bestaat niet.'],
+        [/Typen: \$\((\d),(\d)\) \\cdot \((\d),(\d)\) = \((\d),(\d)\)\$ · Klick auf ein Feld des Ergebnisses\./g, 'Formaten: $($1,$2) \\cdot ($3,$4) = ($5,$6)$ · Klik op een vakje van de uitkomst.'],
+        [/Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g, 'Rij $1 van $$$2$$ maal kolom $3 van $$$4$$: '],
+        [/\$([AB]) \\cdot ([AB])\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, '$$$1 \\cdot $2$$ heeft het formaat $($3,$4)$, is dus iets heel anders.'],
     ]
 });

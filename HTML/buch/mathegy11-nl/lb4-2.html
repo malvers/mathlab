@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk 4.2 · De binomiale verdeling | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Herhaalde Bernoulli-experimenten, binomiaalcoëfficiënt, cumulatieve kansen, verwachtingswaarde en spreiding. Hoofdstuk 4.2 van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 4.2 · LEERGEBIED 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 4.2 · LEERGEBIED 4 · MEI · JUNI</p>
+            <h1>De binomiale verdeling</h1>
+            <p class="b-hero-lead">Hoeveel van de 100 gloeilampen zijn kapot? Hoeveel goede antwoorden haal je met gokken? Hoeveel van de 20 zaadjes ontkiemen? Steeds wordt een experiment met twee uitkomsten
+                meermaals onafhankelijk herhaald, een <b>herhaald Bernoulli-experiment</b>. Het aantal successen is <b>binomiaal verdeeld</b>. Je leert de kansen daarvan te berekenen,
+                met „hoogstens” en „minstens” om te gaan en met verwachtingswaarde en standaardafwijking te zeggen wat gebruikelijk is.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">2 LABS</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>Bernoulli-experimenten</b> en <b>herhaalde Bernoulli-experimenten</b> herkennen</li>
+                <li>met <b>faculteit</b> en <b>binomiaalcoëfficiënt</b> routes tellen en de formule voor de kans op precies $k$ successen afleiden</li>
+                <li>kansen op <b>precies</b> $k$ en <b>cumulatieve kansen</b> berekenen, ook met het somteken</li>
+                <li><b>verwachtingswaarde</b>, <b>variantie</b> en <b>standaardafwijking</b> berekenen en in het histogram verklaren</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="0,125" data-ph="getal"><p class="b-q-text">Bereken $0{,}5^3$.</p><div class="b-sol"><p>0,125</p></div></div>
+            <div class="b-q" data-ans="3/8" data-ph="breuk"><p class="b-q-text">Drie keer een munt opgooien: hoe groot is de kans op precies twee keer kop?</p><div class="b-sol"><p>Drie routes met elk $\tfrac{1}{8}$.</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="getal"><p class="b-q-text">$P(X \leq 2) = 0{,}5$. Hoe groot is $P(X \geq 3)$?</p><div class="b-sol"><p>Complementaire gebeurtenis: 0,5</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Wat is de verwachtingswaarde bij één keer dobbelen?</p><div class="b-mc"><button>3</button><button>6</button><button>3,5</button></div><div class="b-sol"><p>$\tfrac{1 + 2 + \ldots + 6}{6} = 3{,}5$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DE GOKTOETS</div>
+            <div class="b-text"><p>Een toets heeft 5 vragen met elk 4 antwoorden, waarvan er precies één goed is. Iemand kruist alleen willekeurig aan.</p>
+                <ul><li>Hoeveel routes zijn er? Hoeveel leiden tot precies 2 goede antwoorden? Hoe groot is die kans?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET BORD VAN GALTON</div>
+            <div class="b-text"><p>Knikkers vallen door een reeks rijen spijkers en springen bij elke spijker naar links of naar rechts.</p>
+                <ul><li>In welke vakjes komen de meeste knikkers terecht? Waarom?</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BORD VAN GALTON</span><span class="b-lab-what">Knikkers, spijkers en de klokvorm (in het Duits)</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">WAT IS GEBRUIKELIJK?</div>
+            <div class="b-text"><p>Je gooit 60 keer met een dobbelsteen en telt de zessen.</p>
+                <ul><li>Hoeveel verwacht je er? Verzamel de uitkomsten van de hele klas: hoe sterk lopen ze uiteen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Herhaalde Bernoulli-experimenten en binomiaalcoëfficiënt" data-toc-k="1" data-toc-short="1 Bernoulli">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Herhaalde Bernoulli-experimenten en de binomiaalcoëfficiënt</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij de goktoets is elke vraag een experiment met twee uitkomsten: goed (succes, $p = \tfrac{1}{4}$) of fout. Een route met precies 2 successen, bijvoorbeeld „goed, goed, fout, fout, fout”,
+                heeft de kans $\left(\tfrac{1}{4}\right)^2 \cdot \left(\tfrac{3}{4}\right)^3$. Elke route met 2 successen heeft dezelfde kans; het gaat alleen om het aantal routes:
+                je kiest uit 5 vragen de 2 goede vragen, dat kan op $\binom{5}{2} = 10$ manieren. Dus $P = 10 \cdot \tfrac{1}{16} \cdot \tfrac{27}{64} \approx 0{,}264$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · HERHAALD BERNOULLI-EXPERIMENT EN BINOMIAALCOËFFICIËNT</div>
+                <div class="b-text">
+                    <p>Een <b>Bernoulli-experiment</b> heeft precies twee uitkomsten, succes met kans $p$ en mislukking met kans $1 - p$. Een <b>herhaald Bernoulli-experiment van lengte $n$</b> is de $n$-voudige onafhankelijke herhaling met dezelfde $p$.</p>
+                    <p><b>Faculteit:</b> $n! = 1 \cdot 2 \cdot \ldots \cdot n$, $0! = 1$. <b>Binomiaalcoëfficiënt</b> („$n$ boven $k$”): $\dbinom{n}{k} = \dfrac{n!}{k! \cdot (n - k)!}$ telt de routes met precies $k$ successen.</p>
+                    <p><b>Formule van Bernoulli:</b> voor het aantal successen $X$ geldt $$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}$$</p>
+                    <p>$X$ heet <b>binomiaal verdeeld</b> met de parameters $n$ en $p$; je schrijft ook $B_{n;\,p}(k)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Symmetrie:</b> $\binom{n}{k} = \binom{n}{n - k}$, want 2 successen kiezen is hetzelfde als 3 mislukkingen kiezen.</p>
+            <p class="b-note"><b>Geen herhaald Bernoulli-experiment:</b> trekken zonder terugleggen uit een kleine vaas, want $p$ verandert. Bij grote aantallen (leveringen, bevolking) reken je toch bij benadering binomiaal.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE KANSBOOM VAN EEN HERHAALD BERNOULLI-EXPERIMENT</div>
+        <p class="b-help" style="margin:0 0 12px">Kies $n$ en $k$: alle routes met precies $k$ successen lichten op. Hun aantal is de binomiaalcoëfficiënt.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · TWEE ZESSEN</div>
+            <div class="b-text"><p>Er wordt drie keer met een dobbelsteen gegooid. Hoe groot is de kans op precies twee zessen?</p></div>
+            <div class="b-sol"><p>$n = 3$, $p = \tfrac{1}{6}$, $k = 2$: $\binom{3}{2} \cdot \left(\tfrac{1}{6}\right)^2 \cdot \tfrac{5}{6} = 3 \cdot \tfrac{5}{216}$.</p>
+                <p><span class="b-res">$\tfrac{15}{216} = \tfrac{5}{72} \approx 0{,}069$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · BINOMIAALCOËFFICIËNTEN</div>
+            <div class="b-text"><p>Bereken $\binom{10}{3}$ en $\binom{20}{18}$.</p></div>
+            <div class="b-sol"><p>$\binom{10}{3} = \dfrac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120$.</p>
+                <p><span class="b-res">$\binom{20}{18} = \binom{20}{2} = \dfrac{20 \cdot 19}{2} = 190$</span>.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE DRIEHOEK VAN PASCAL</div>
+        <p class="b-help" style="margin:0 0 12px">Elk getal is de som van de twee getallen erboven. Zo ontstaan alle binomiaalcoëfficiënten.</p>
+        <div data-widget="pascal"></div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $5!$ &nbsp; b) $\binom{5}{2}$ &nbsp; c) $\binom{6}{2}$ &nbsp; d) $\binom{7}{3}$ &nbsp; e) $\binom{n}{0}$ en $\binom{n}{n}$</p></div>
+            <div class="b-sol"><p>a) 120 &nbsp; b) 10 &nbsp; c) 15 &nbsp; d) 35 &nbsp; e) beide 1</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Herhaald Bernoulli-experiment of niet? a) 10 zaadjes zaaien, ontkiemt of niet &nbsp; b) drie keer zonder terugleggen uit 3 rode en 2 blauwe knikkers &nbsp; c) 20 keer dobbelen, zes of niet</p></div>
+            <div class="b-sol"><p>a) ja (bij benadering onafhankelijk) &nbsp; b) nee &nbsp; c) ja, $n = 20$, $p = \tfrac{1}{6}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij de goktoets (5 vragen, $p = \tfrac{1}{4}$): hoe groot is de kans op alles fout, precies één goed, alles goed?</p></div>
+            <div class="b-sol"><p>$\left(\tfrac{3}{4}\right)^5 \approx 0{,}237$; $5 \cdot \tfrac{1}{4} \cdot \left(\tfrac{3}{4}\right)^4 \approx 0{,}396$; $\left(\tfrac{1}{4}\right)^5 \approx 0{,}001$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Uit 7 personen wordt een commissie van 3 gekozen. Hoeveel mogelijkheden zijn er? Hoeveel als Sanne er zeker bij is?</p></div>
+            <div class="b-sol"><p>$\binom{7}{3} = 35$; met Sanne: de andere 2 uit 6, dus $\binom{6}{2} = 15$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Leid de formule van Bernoulli af voor $n = 4$, $k = 2$: schrijf alle routes met precies twee successen op en verklaar de factor en de machten.</p></div>
+            <div class="b-sol"><p>SSMM, SMSM, SMMS, MSSM, MSMS, MMSS: 6 routes $= \binom{4}{2}$, elk met $p^2(1 - p)^2$. Dus $P(X = 2) = 6p^2(1 - p)^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="10" data-ph="aantal"><p class="b-q-text">Hoeveel routes met precies 2 successen heeft een herhaald experiment van lengte 5?</p><div class="b-sol"><p>$\binom{5}{2} = 10$</p></div></div>
+        <div class="b-q" data-ans="5/72" data-ph="breuk"><p class="b-q-text">Hoe groot is bij drie worpen de kans op precies twee zessen?</p><div class="b-sol"><p>$\tfrac{5}{72}$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Welke waarde heeft $0!$?</p><div class="b-mc"><button>0</button><button>1</button><button>niet gedefinieerd</button></div><div class="b-sol"><p>Afspraak: $0! = 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Kansen op precies k en cumulatieve kansen" data-toc-k="2" data-toc-short="2 cumulatief">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">MET HET CAS · 4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Kansen op precies $k$ en cumulatieve kansen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Van 10 zaadjes met kiemkans 0,9 ontkiemen ze allemaal met kans $0{,}9^{10} \approx 0{,}349$, precies 9 met kans $10 \cdot 0{,}9^9 \cdot 0{,}1 \approx 0{,}387$.
+                Een tuinder vraagt eerder: hoe groot is de kans dat er <b>minstens</b> 8 ontkiemen? Daarvoor tel je de kansen op:
+                $P(X \geq 8) = P(X = 8) + P(X = 9) + P(X = 10) \approx 0{,}194 + 0{,}387 + 0{,}349 = 0{,}930$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · CUMULATIEVE KANSEN</div>
+                <div class="b-text">
+                    <p><b>Cumulatief:</b> $P(X \leq k) = \displaystyle\sum_{i=0}^{k} \binom{n}{i} p^i (1 - p)^{n - i}$</p>
+                    <p>„hoogstens $k$”: $X \leq k$ · „minder dan $k$”: $X \leq k - 1$ · „minstens $k$”: $X \geq k$, berekend als $1 - P(X \leq k - 1)$ · „meer dan $k$”: $X \geq k + 1$</p>
+                    <p>„tussen $a$ en $b$” (grenzen inbegrepen): $P(a \leq X \leq b) = P(X \leq b) - P(X \leq a - 1)$</p>
+                    <p>Het <b>histogram</b> laat boven elke $k$ een staaf zien met hoogte $P(X = k)$; voor $p = 0{,}5$ is het symmetrisch, voor kleine $p$ scheef naar rechts (piek links).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Meest gemaakte fout:</b> $P(X \geq 3) = 1 - P(X \leq 3)$ is fout, want de 3 hoort bij „minstens 3”. Goed: $1 - P(X \leq 2)$.</p>
+            <p class="b-note"><b>Met het CAS:</b> er zijn aparte opdrachten voor $P(X = k)$ (binomPdf) en $P(X \leq k)$ (binomCdf). Eerst vertalen, dan intypen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · BINOMIALE VERDELING</div>
+        <p class="b-help" style="margin:0 0 12px">Stel $n$ en $p$ in en markeer gebieden: $P(X = k)$, $P(X \leq k)$, $P(X \geq k)$ of $P(a \leq X \leq b)$. Ook $\mu$ en $\sigma$ worden getoond.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · MINSTENS DRIE GOED</div>
+            <div class="b-text"><p>Goktoets met 5 vragen ($p = \tfrac{1}{4}$): hoe groot is de kans om te slagen met minstens 3 goede antwoorden?</p></div>
+            <div class="b-sol"><p>$P(X \geq 3) = \binom{5}{3}\tfrac{9}{1024} + \binom{5}{4}\tfrac{3}{1024} + \tfrac{1}{1024} = \tfrac{90 + 15 + 1}{1024}$.</p>
+                <p><span class="b-res">$\tfrac{106}{1024} \approx 0{,}104$</span>: gokken loont niet.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · HOOGSTENS ÉÉN</div>
+            <div class="b-text"><p>20% van de mensen is linkshandig. Hoe groot is de kans dat er in een groep van 10 hoogstens één linkshandig is?</p></div>
+            <div class="b-sol"><p>$P(X \leq 1) = 0{,}8^{10} + 10 \cdot 0{,}2 \cdot 0{,}8^9 \approx 0{,}107 + 0{,}268$.</p>
+                <p><span class="b-res">$\approx 0{,}376$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ is binomiaal verdeeld met $n = 5$, $p = 0{,}2$. Bereken $P(X = 0)$, $P(X = 1)$, $P(X \leq 1)$ en $P(X \geq 1)$.</p></div>
+            <div class="b-sol"><p>0,32768; 0,4096; 0,73728; 0,67232</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Vertaal voor $n = 10$: a) meer dan 3 &nbsp; b) minder dan 3 &nbsp; c) minstens 2, maar hoogstens 5</p></div>
+            <div class="b-sol"><p>a) $1 - P(X \leq 3)$ &nbsp; b) $P(X \leq 2)$ &nbsp; c) $P(X \leq 5) - P(X \leq 1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$n = 10$, $p = 0{,}5$. Bereken $P(X = 5)$ en $P(X \geq 9)$. Waarom is $P(X = 4) = P(X = 6)$?</p></div>
+            <div class="b-sol"><p>$\tfrac{252}{1024} \approx 0{,}246$; $\tfrac{11}{1024} \approx 0{,}011$; symmetrie bij $p = 0{,}5$ en $\binom{10}{4} = \binom{10}{6}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>5% van de onderdelen van een grote levering is kapot. Er worden er 20 gecontroleerd. Bepaal met het CAS: hoogstens één kapot, minstens twee kapot.</p></div>
+            <div class="b-sol"><p>$P(X \leq 1) \approx 0{,}736$; $P(X \geq 2) \approx 0{,}264$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Duurzame ontwikkeling: zaaigoed ontkiemt met 90% kans. Hoeveel zaadjes moet je minstens zaaien om met minstens 99% kans minstens 20 kiemplantjes te krijgen? Probeer het met het CAS.</p></div>
+            <div class="b-sol"><p>Voor $n = 26$ is $P(X \geq 20) \approx 0{,}988$, voor $n = 27$ ongeveer $0{,}996$: minstens 27 zaadjes.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,104" data-tol="0.001" data-ph="kans"><p class="b-q-text">Goktoets: $P(X \geq 3)$ op drie decimalen?</p><div class="b-sol"><p>0,104</p></div></div>
+        <div class="b-q" data-ans="0,387" data-tol="0.001" data-ph="kans"><p class="b-q-text">10 zaadjes, $p = 0{,}9$: $P(X = 9)$?</p><div class="b-sol"><p>$0{,}9^9 \approx 0{,}387$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Hoe bereken je „minstens 3”?</p><div class="b-mc"><button>$1 - P(X \leq 3)$</button><button>$1 - P(X \leq 2)$</button><button>$P(X \leq 3)$</button></div><div class="b-sol"><p>Complementaire gebeurtenis „hoogstens 2”.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Verwachtingswaarde en spreiding" data-toc-k="3" data-toc-short="3 E en σ">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Verwachtingswaarde, variantie en standaardafwijking</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij 60 worpen verwacht je $60 \cdot \tfrac{1}{6} = 10$ zessen. In de klas komen echter ook 7, 12 of 14 voor. Hoe sterk de uitkomsten gewoonlijk van de verwachtingswaarde afwijken,
+                meet de <b>standaardafwijking</b>. Voor binomiaal verdeelde toevalsvariabelen zijn er eenvoudige formules, hier $\sigma = \sqrt{60 \cdot \tfrac{1}{6} \cdot \tfrac{5}{6}} \approx 2{,}9$:
+                uitkomsten tussen ongeveer 7 en 13 zijn heel normaal.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · KENGETALLEN VAN DE BINOMIALE VERDELING</div>
+                <div class="b-text">
+                    <p><b>Verwachtingswaarde:</b> $E(X) = \mu = n \cdot p$ · <b>variantie:</b> $V(X) = n \cdot p \cdot (1 - p)$ · <b>standaardafwijking:</b> $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$</p>
+                    <p>$E(X)$ is het gemiddelde op de lange duur, niet de zekere uitkomst. $\sigma$ meet de spreiding rond $E(X)$ en heeft dezelfde eenheid als $X$.</p>
+                    <p>In het histogram ligt de hoogste staaf dicht bij $\mu$; hoe groter $\sigma$, hoe breder de verdeling. Bij vaste $n$ is de spreiding bij $p = 0{,}5$ het grootst.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Groeiende n:</b> maak je $n$ vier keer zo groot, dan wordt $\mu$ vier keer zo groot, maar $\sigma$ alleen twee keer. Vergeleken met de verwachtingswaarde wordt de spreiding kleiner: dat is de wet van de grote aantallen.</p>
+            <p class="b-note"><b>Omgekeerd:</b> uit $E(X) = 6$ en $V(X) = 4{,}2$ volgt $1 - p = 0{,}7$, dus $p = 0{,}3$ en $n = 20$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · VERWACHTINGSWAARDE EN SPREIDING</div>
+        <p class="b-help" style="margin:0 0 12px">Een toevalsvariabele met staafdiagram, $E(X)$, $V(X)$ en $\sigma$. Laat haar duizend keer lopen: het gemiddelde van de uitkomsten nadert $E(X)$.</p>
+        <div data-widget="zufallsgroesse"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · KWALITEITSCONTROLE</div>
+            <div class="b-text"><p>2% van de onderdelen is defect. Hoeveel defecte verwacht je onder 1000? Hoe groot is $\sigma$?</p></div>
+            <div class="b-sol"><p>$\mu = 1000 \cdot 0{,}02 = 20$.</p>
+                <p><span class="b-res">$\sigma = \sqrt{1000 \cdot 0{,}02 \cdot 0{,}98} = \sqrt{19{,}6} \approx 4{,}43$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · σ-OMGEVING</div>
+            <div class="b-text"><p>Een munt wordt 100 keer opgegooid. In welk gebied ligt het aantal keer kop gewoonlijk?</p></div>
+            <div class="b-sol"><p>$\mu = 50$, $\sigma = \sqrt{25} = 5$.</p>
+                <p><span class="b-res">$[\mu - \sigma, \mu + \sigma] = [45, 55]$</span>; daar ligt ongeveer twee derde van alle uitkomsten.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal $\mu$, $V(X)$ en $\sigma$: a) $n = 50$, $p = 0{,}2$ &nbsp; b) $n = 400$, $p = 0{,}5$ &nbsp; c) 20 gegokte vragen met 4 antwoorden</p></div>
+            <div class="b-sol"><p>a) 10; 8; $\approx 2{,}83$ &nbsp; b) 200; 100; 10 &nbsp; c) 5; 3,75; $\approx 1{,}94$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Wat betekent $E(X) = 10$ bij 60 worpen? Is precies 10 de meest waarschijnlijke uitkomst, en hoe groot is die kans?</p></div>
+            <div class="b-sol"><p>Gemiddeld over veel series 10 zessen. Ja, 10 is het waarschijnlijkst, maar $P(X = 10) \approx 0{,}137$ is klein.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een binomiaal verdeelde toevalsvariabele heeft $n = 40$ en $E(X) = 12$. Bepaal $p$ en $\sigma$.</p></div>
+            <div class="b-sol"><p>$p = 0{,}3$, $\sigma = \sqrt{40 \cdot 0{,}3 \cdot 0{,}7} = \sqrt{8{,}4} \approx 2{,}90$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij een verkiezing heeft een partij 30% steun. In een peiling worden 500 personen ondervraagd. In welk gebied ligt het aantal aanhangers gewoonlijk ($\mu \pm \sigma$)?</p></div>
+            <div class="b-sol"><p>$\mu = 150$, $\sigma = \sqrt{105} \approx 10{,}2$: ongeveer 140 tot 160, dus 28% tot 32%.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Toon aan: bij vaste $n$ is $V(X) = n \cdot p(1 - p)$ bij $p = 0{,}5$ het grootst. Gebruik de afgeleide uit leergebied 1.</p></div>
+            <div class="b-sol"><p>$v(p) = n(p - p^2)$, $v'(p) = n(1 - 2p) = 0 \Rightarrow p = 0{,}5$, $v''(p) = -2n < 0$: maximum.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="20" data-ph="μ"><p class="b-q-text">Verwacht aantal defecte onder 1000 bij 2%?</p><div class="b-sol"><p>20</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="σ"><p class="b-q-text">$\sigma$ bij 100 keer een munt opgooien?</p><div class="b-sol"><p>5</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$n$ wordt vier keer zo groot. Wat gebeurt er met $\sigma$?</p><div class="b-mc"><button>Die verdubbelt.</button><button>Die wordt vier keer zo groot.</button><button>Die blijft gelijk.</button></div><div class="b-sol"><p>$\sqrt{4} = 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Er wordt zes keer met een dobbelsteen gegooid. Hoe groot is de kans op precies één zes? Waarom is de uitkomst gelijk aan $\left(\tfrac{5}{6}\right)^5$?</p></div>
+            <div class="b-sol"><p>$6 \cdot \tfrac{1}{6} \cdot \left(\tfrac{5}{6}\right)^5 = \left(\tfrac{5}{6}\right)^5 \approx 0{,}402$: de factor 6 valt weg tegen $\tfrac{1}{6}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 4.1:</b> los „minstens één zes bij vier worpen” één keer op met de complementaire gebeurtenis en één keer als $P(X \geq 1)$ van een binomiale verdeling.</p></div>
+            <div class="b-sol"><p>Beide: $1 - \left(\tfrac{5}{6}\right)^4 = 1 - P(X = 0) \approx 0{,}518$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een luchtvaartmaatschappij verkoopt 105 tickets voor 100 plaatsen, omdat gemiddeld 5% van de passagiers niet komt opdagen. Hoe groot is de kans dat de vlucht overboekt is? Bepaal $P(X \geq 101)$ voor $n = 105$, $p = 0{,}95$ met het CAS.</p></div>
+            <div class="b-sol"><p>Ongeveer 0,39: zonder reserve is de vlucht in bijna 4 van de 10 gevallen overboekt.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bepaal voor $n = 10$, $p = 0{,}3$ de kans dat $X$ in de $\sigma$-omgeving van $\mu$ ligt. Vergelijk met „ongeveer twee derde”.</p></div>
+            <div class="b-sol"><p>$\mu = 3$, $\sigma \approx 1{,}45$: gebied $[1{,}55; 4{,}45]$, dus $X \in \{2, 3, 4\}$. $P \approx 0{,}233 + 0{,}267 + 0{,}200 = 0{,}700$, ruim twee derde.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: De gouden stelling van Bernoulli" data-toc-k="X" data-toc-short="Bernoulli">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>De gouden stelling van Bernoulli</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De wiskundige Jakob Bernoulli uit Bazel werkte ongeveer twintig jaar aan de vraag hoe je uit waarnemingen iets over kansen kunt concluderen.
+                Zijn hoofdwerk „Ars Conjectandi”, de kunst van het vermoeden, verscheen pas in 1713, acht jaar na zijn dood, uitgegeven door zijn neef Nikolaus.
+                Daarin staat niet alleen de formule voor herhaalde Bernoulli-experimenten, maar ook zijn „gouden stelling”: de eerste wet van de grote aantallen.
+                Hoe vaker je een experiment herhaalt, hoe zekerder de relatieve frequentie dicht bij de kans ligt.</p>
+            <p>Zichtbaar wordt dat op het <b>bord van Galton</b>. Francis Galton liet het in 1873 bouwen: knikkers springen bij elke rij spijkers willekeurig naar links of naar rechts, een herhaald Bernoulli-experiment met $p = 0{,}5$.
+                Het aantal wegen naar een vakje is een binomiaalcoëfficiënt, en de knikkers vormen een klokvorm. Galton beschreef het apparaat in 1889 in zijn boek „Natural Inheritance”.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> J. Bernoulli, „Ars Conjectandi”, Bazel 1713, deel IV. F. Galton, „Natural Inheritance”, Londen: Macmillan 1889, p. 63–70.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>HERHAALD BERNOULLI-EXPERIMENT</h4><p>$n$ onafhankelijke herhalingen, twee uitkomsten, dezelfde $p$.</p></div>
+        <div><p>Goktoets: $n = 5$, $p = \tfrac{1}{4}$</p></div></div>
+    <div class="b-rueck"><div><h4>BINOMIAALCOËFFICIËNT</h4><p>$\binom{n}{k} = \tfrac{n!}{k!(n - k)!}$ telt de routes met $k$ successen.</p></div>
+        <div><p>$\binom{5}{2} = 10$</p></div></div>
+    <div class="b-rueck"><div><h4>FORMULE VAN BERNOULLI</h4><p>$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$</p></div>
+        <div><p>twee zessen in drie worpen: $\tfrac{5}{72}$</p></div></div>
+    <div class="b-rueck"><div><h4>CUMULATIEF</h4><p>„minstens $k$” = $1 - P(X \leq k - 1)$.</p></div>
+        <div><p>Goktoets $X \geq 3$: 0,104</p></div></div>
+    <div class="b-rueck"><div><h4>KENGETALLEN</h4><p>$\mu = np$, $\sigma = \sqrt{np(1 - p)}$</p></div>
+        <div><p>100 keer een munt: $50 \pm 5$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="56" data-ph="getal"><p class="b-q-text">Bereken $\binom{8}{3}$.</p><div class="b-sol"><p>56</p></div></div>
+            <div class="b-q" data-ans="0,3456" data-tol="0.0001" data-ph="kans"><p class="b-q-text">$n = 5$, $p = 0{,}4$: $P(X = 2)$?</p><div class="b-sol"><p>$10 \cdot 0{,}16 \cdot 0{,}216 = 0{,}3456$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="μ"><p class="b-q-text">$n = 5$, $p = 0{,}4$: verwachtingswaarde?</p><div class="b-sol"><p>2</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,376" data-tol="0.001" data-ph="kans"><p class="b-q-text">Linkshandigen (20%), groep van 10: hoogstens één?</p><div class="b-sol"><p>0,376</p></div></div>
+            <div class="b-q" data-ans="4,43" data-tol="0.01" data-ph="σ"><p class="b-q-text">$\sigma$ voor $n = 1000$, $p = 0{,}02$?</p><div class="b-sol"><p>4,43</p></div></div>
+            <div class="b-q" data-ans="27" data-ph="zaadjes"><p class="b-q-text">Hoeveel zaadjes heb je nodig voor 99% zekerheid op minstens 20 kiemplantjes ($p = 0{,}9$)?</p><div class="b-sol"><p>27</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-bernoulli.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HERHAALDE BERNOULLI-EXPERIMENTEN</span><span class="b-lab-what">Faculteit, binomiaalcoëfficiënt, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-binomialverteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KANS OP PRECIES K</span><span class="b-lab-what">$P(X = k)$ en histogrammen, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-kumuliert.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CUMULATIEVE KANSEN</span><span class="b-lab-what">hoogstens, minstens, tussen, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-erwartungswert-sigma.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VERWACHTINGSWAARDE EN σ</span><span class="b-lab-what">Kengetallen verklaren, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PROEFWERK 11/II</span><span class="b-lab-what">Vectoren, lijnen, vlakken en binomiale verdeling, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BINOMIAALLAB</span><span class="b-lab-what">Binomiaalcoëfficiënten onderzoeken (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · leergebied 4, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+</body>
+</html>

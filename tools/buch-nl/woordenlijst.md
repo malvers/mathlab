@@ -302,7 +302,24 @@ deutschen Buch (die Seite sagt es in einer Notiz), Vektorprodukt `\times`. Labs 
 
 ## mathegy11-nl (GY 11, block nl-9)
 
-Terms the book adds go here.
+Festgelegt von Schouten (nl-9, 29.11.2026). Schreibweisen wie in BGY 12 (mathe12-nl); „Gymnasium“, „Grundkurs“,
+„Leistungskurs“ bleiben deutsch (Startseite). Tangente als `y = f'(x_0)(x - x_0) + f(x_0)` statt `t(x) = …`; Vektoren mit
+ganzen Koordinaten als Zeile `(3, -2, 2)`, mit Dezimalkomma `(6; 8; 0,5)`; Hochpunkt `H`, Tiefpunkt `L`, Wendepunkt `B`.
+
+| Deutsch | Nederlands |
+|---|---|
+| Grenzwertsätze · Unstetigkeitsstelle · Sprungstelle | rekenregels voor limieten · discontinuïteit · sprong |
+| Sättigungsgrenze | verzadigingswaarde |
+| Typ einer Matrix (m,n) · verkettete Matrizen · Einheitsmatrix | formaat `(m,n)` · passende matrices · eenheidsmatrix `I` |
+| Gauß-Jordan-Verfahren · Zeilenumformung · Drehmatrix · Verflechtung | methode van Gauss-Jordan · rijoperatie · rotatiematrix · productieketen |
+| Kommutativgesetz | commutatieve eigenschap |
+| Funktionen nach Maß · Regression · Residuum · Bestimmtheitsmaß r² · Überanpassung | functies op maat · regressie · residu · determinatiecoëfficiënt `r²` · overfitting |
+| Wahlbereich | keuzedeel |
+| Näherungsverfahren · Bisektion · Newton-Verfahren · Startwert · Vorzeichenwechsel · Fixpunkt | benaderingsmethode · bisectiemethode · methode van Newton · startwaarde · tekenwisseling · dekpunt |
+| Koordinatenebene · Schrägbild · Teilungspunkt · Vektorkette · kollinear · komplanar | coördinaatvlak · ruimtelijke tekening · deelpunt · vectorketen · collineair · complanair |
+| Koordinatenform (parameterfreie Form) · Durchstoßpunkt · Spurdreieck | vergelijking van het vlak (zonder parameter) · snijpunt · spoordriehoek |
+| Bernoulli-Kette · Treffer/Niete (T/N) · Pfad | herhaald Bernoulli-experiment · succes/mislukking (S/M) · route |
+| Klausur | proefwerk |
 
 ## mathegy6-nl (GY 6, block nl-10)
 

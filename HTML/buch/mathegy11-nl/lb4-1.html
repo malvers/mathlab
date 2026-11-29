@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk 4.1 · Kansexperimenten in meerdere stappen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Vaasmodel, productregel en somregel, kruistabel, stochastische onafhankelijkheid, simulatie. Hoofdstuk 4.1 van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 4.1 · LEERGEBIED 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 4.1 · LEERGEBIED 4 · APRIL · MEI</p>
+            <h1>Kansexperimenten in meerdere stappen</h1>
+            <p class="b-hero-lead">Twee keer trekken, drie keer dobbelen, een enquête met twee vragen: veel kansexperimenten verlopen in stappen. Met de <b>kansboom</b> en de
+                <b>productregel en somregel</b> houd je het overzicht, met de <b>kruistabel</b> orden je twee kenmerken, en met de <b>stochastische onafhankelijkheid</b> zoek je uit
+                of twee gebeurtenissen iets met elkaar te maken hebben. En waar rekenen lastig is, helpt <b>simulatie</b>.</p>
+            <div class="b-chips"><span class="b-chip">6 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">SIMULATIE</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>kansexperimenten in meerdere stappen beschrijven met het <b>vaasmodel</b>, met en zonder terugleggen</li>
+                <li>kansen berekenen met een <b>kansboom</b> en de <b>productregel en somregel</b>, en schatten met de complementaire gebeurtenis</li>
+                <li>kansexperimenten <b>simuleren</b></li>
+                <li><b>kruistabellen</b> opstellen en lezen</li>
+                <li>gebeurtenissen controleren op <b>stochastische onafhankelijkheid</b> en verschillende oplossingswegen bespreken</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="1/6" data-ph="breuk"><p class="b-q-text">Hoe groot is de kans op een zes bij het dobbelen?</p><div class="b-sol"><p>$\tfrac{1}{6}$</p></div></div>
+            <div class="b-q" data-ans="0,6" data-ph="getal"><p class="b-q-text">In een vaas zitten 3 rode en 2 blauwe knikkers. Hoe groot is de kans op rood?</p><div class="b-sol"><p>$\tfrac{3}{5} = 0{,}6$</p></div></div>
+            <div class="b-q" data-ans="0,3" data-ph="getal"><p class="b-q-text">$P(A) = 0{,}7$. Hoe groot is $P(\overline{A})$?</p><div class="b-sol"><p>0,3</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Wat is $\tfrac{3}{5} \cdot \tfrac{1}{2}$?</p><div class="b-mc"><button>$\tfrac{4}{7}$</button><button>$\tfrac{3}{10}$</button><button>$\tfrac{3}{7}$</button></div><div class="b-sol"><p>Teller maal teller, noemer maal noemer.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">MET OF ZONDER TERUGLEGGEN?</div>
+            <div class="b-text"><p>In een vaas zitten 3 rode en 2 blauwe knikkers. Je trekt twee keer.</p>
+                <ul><li>Doe het 50 keer met terugleggen en 50 keer zonder. Hoe vaak krijg je twee rode knikkers? Verklaar het verschil.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">SPORT EN MUZIEK</div>
+            <div class="b-text"><p>Vraag in je groep: wie sport regelmatig, wie maakt muziek?</p>
+                <ul><li>Zet de antwoorden in een tabel met vier vakjes. Maken sporters minder vaak muziek dan de anderen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DOBBELEN IN HET LAB</div>
+            <div class="b-text"><p>Laat de computer duizend keer dobbelen en kijk naar de relatieve frequentie.</p></div>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DOBBELSPEL</span><span class="b-lab-what">Toeval en frequentie (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Vaasmodel en kansboom" data-toc-k="1" data-toc-short="1 Kansboom">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Vaasmodel, kansboom, productregel en somregel</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Met terugleggen is de kans op rood bij elke trekking $\tfrac{3}{5}$, dus op twee keer rood $\tfrac{3}{5} \cdot \tfrac{3}{5} = \tfrac{9}{25} = 0{,}36$.
+                Zonder terugleggen zitten er na de eerste rode knikker nog maar 2 rode tussen 4 knikkers: $\tfrac{3}{5} \cdot \tfrac{2}{4} = \tfrac{3}{10} = 0{,}3$.
+                In de kansboom staat bij elke tak de kans van die stap, en een weg door de boom heet een <b>route</b>.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · PRODUCTREGEL EN SOMREGEL</div>
+                <div class="b-text">
+                    <p><b>Productregel:</b> de kans op een route is het product van de kansen langs die route.</p>
+                    <p><b>Somregel:</b> de kans op een gebeurtenis is de som van de kansen van haar routes.</p>
+                    <p><b>Vaasmodel:</b> met terugleggen blijven de kansen gelijk, zonder terugleggen veranderen ze van stap tot stap.</p>
+                    <p><b>Complementaire gebeurtenis:</b> $P(\text{minstens één keer}) = 1 - P(\text{geen enkele keer})$, vaak de kortste weg.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Controle:</b> de som van alle routekansen is 1, net als de som van de takken bij elke splitsing.</p>
+            <p class="b-note"><b>Simulatie:</b> met toevalscijfers 0 tot en met 9 simuleer je $p = 0{,}3$ door 0, 1, 2 als succes te tellen. Veel herhalingen schatten de kans.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · KANSBOOMWERKPLAATS</div>
+        <p class="b-help" style="margin:0 0 12px">Stel de vaas in, kies met of zonder terugleggen en klik op de eindpunten van routes om een gebeurtenis samen te stellen.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · PRECIES ÉÉN RODE</div>
+            <div class="b-text"><p>Twee keer zonder terugleggen uit 3 rode en 2 blauwe knikkers. Hoe groot is de kans op precies één rode knikker?</p></div>
+            <div class="b-sol"><p>Twee routes: rood–blauw $\tfrac{3}{5} \cdot \tfrac{2}{4}$ en blauw–rood $\tfrac{2}{5} \cdot \tfrac{3}{4}$.</p>
+                <p>$\tfrac{6}{20} + \tfrac{6}{20} =$ <span class="b-res">$\tfrac{3}{5}$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · MINSTENS ÉÉN ZES</div>
+            <div class="b-text"><p>Er wordt vier keer met een dobbelsteen gegooid. Hoe groot is de kans op minstens één zes?</p></div>
+            <div class="b-sol"><p>Complementaire gebeurtenis „geen zes”: $\left(\tfrac{5}{6}\right)^4 \approx 0{,}482$.</p>
+                <p><span class="b-res">$1 - 0{,}482 \approx 0{,}518$</span>: iets meer dan de helft.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Vaas met 3 rode, 2 blauwe knikkers. Bereken bij twee keer trekken: a) met terugleggen twee verschillende kleuren &nbsp; b) met terugleggen minstens één blauwe &nbsp; c) bij drie keer trekken zonder terugleggen drie keer rood</p></div>
+            <div class="b-sol"><p>a) $\tfrac{12}{25}$ &nbsp; b) $\tfrac{16}{25}$ &nbsp; c) $\tfrac{3}{5} \cdot \tfrac{2}{4} \cdot \tfrac{1}{3} = \tfrac{1}{10}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Twee dobbelstenen: hoe groot is de kans op som 7, hoe groot op dubbel (twee keer hetzelfde aantal ogen)?</p></div>
+            <div class="b-sol"><p>Beide $\tfrac{6}{36} = \tfrac{1}{6}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>60% van de leerlingen van een grote school komt met de bus. Er worden er twee willekeurig gekozen. Hoe groot is de kans dat er precies één met de bus komt? Waarom mag je hier rekenen alsof er wordt teruggelegd?</p></div>
+            <div class="b-sol"><p>$2 \cdot 0{,}6 \cdot 0{,}4 = 0{,}48$. Bij veel personen verandert één keuze het aandeel nauwelijks.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hoe vaak moet je minstens gooien om met minstens 90% kans ten minste één zes te krijgen? Probeer het met het CAS.</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac{5}{6}\right)^n \geq 0{,}9$: $n = 13$ (bij $n = 12$ maar ongeveer 0,888).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Ontwerp een simulatie met toevalscijfers voor: „Een rad van fortuin geeft met 30% kans rood; hoe groot is de kans op minstens twee keer rood bij 5 keer draaien?” Voer 20 herhalingen uit en vergelijk met de berekening $1 - 0{,}7^5 - 5 \cdot 0{,}3 \cdot 0{,}7^4 \approx 0{,}47$.</p></div>
+            <div class="b-sol"><p>Telkens vijf cijfers, succes bij 0, 1, 2; tel hoe vaak minstens twee successen voorkomen. Bij 20 herhalingen schommelt de uitkomst duidelijk rond 0,47.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,3" data-ph="kans"><p class="b-q-text">Twee keer zonder terugleggen uit 3 rode en 2 blauwe: $P(\text{twee rode})$?</p><div class="b-sol"><p>$\tfrac{3}{10}$</p></div></div>
+        <div class="b-q" data-ans="7/8" data-ph="breuk"><p class="b-q-text">Drie keer een munt opgooien: $P(\text{minstens één keer kop})$?</p><div class="b-sol"><p>$1 - \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Wat zegt de productregel?</p><div class="b-mc"><button>Langs een route vermenigvuldigen.</button><button>Langs een route optellen.</button><button>Alle routes vermenigvuldigen.</button></div><div class="b-sol"><p>Productregel.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Kruistabel en onafhankelijkheid" data-toc-k="2" data-toc-short="2 Onafhankelijk">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Kruistabel en stochastische onafhankelijkheid</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Van 100 ondervraagden sporten er 60 ($S$), 40 maken muziek ($M$), 30 doen allebei. In de kruistabel staan de vier combinaties en aan de rand de totalen.
+                Als sport en muziek onafhankelijk van elkaar waren, zou van de 60 sporters 40%, dus 24, muziek maken. Het zijn er echter 30.
+                De twee kenmerken hangen in deze groep dus samen: $P(S \cap M) = 0{,}3 \neq 0{,}6 \cdot 0{,}4 = 0{,}24$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · KRUISTABEL EN ONAFHANKELIJKHEID</div>
+                <div class="b-text">
+                    <p>De <b>kruistabel</b> bevat $P(A \cap B)$, $P(A \cap \overline{B})$, $P(\overline{A} \cap B)$, $P(\overline{A} \cap \overline{B})$; de rij- en kolomtotalen geven $P(A)$, $P(\overline{A})$, $P(B)$, $P(\overline{B})$, het eindtotaal is 1.</p>
+                    <p>$A$ en $B$ heten <b>(stochastisch) onafhankelijk</b> als $P(A \cap B) = P(A) \cdot P(B)$ geldt, anders <b>afhankelijk</b>. Dan zijn ook $\overline{A}$ en $B$ enzovoort onafhankelijk.</p>
+                    <p>Aanschouwelijk: het aandeel van $B$ is in de groep $A$ even groot als in de groep $\overline{A}$.</p>
+                    <p><b>Disjunct</b> ($A \cap B = \emptyset$) is iets anders: met positieve kansen zijn disjuncte gebeurtenissen zelfs afhankelijk.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Boom ↔ tabel:</b> $P(A \cap B)$ is in de boom het product langs de route $A$, dan $B$; in de tabel staat het direct in het vakje.</p>
+            <p class="b-note"><b>Afhankelijk betekent niet oorzakelijk:</b> een samenhang in de gegevens zegt niet wat de oorzaak is. Misschien hebben sporters 's middags gewoon meer tijd.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · ONAFHANKELIJK OF NIET?</div>
+        <p class="b-help" style="margin:0 0 12px">Stel $P(A)$, $P(B)$ en $P(A \cap B)$ in. De kruistabel en het eenheidsvierkant laten zien wanneer de gebeurtenissen onafhankelijk zijn.</p>
+        <div data-widget="unabhaengig"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TABEL AANVULLEN</div>
+            <div class="b-text"><p>$P(A) = 0{,}4$, $P(B) = 0{,}5$, $P(A \cap B) = 0{,}2$. Vul de tabel aan en controleer op onafhankelijkheid.</p></div>
+            <div class="b-sol"><p>$P(A \cap \overline{B}) = 0{,}2$, $P(\overline{A} \cap B) = 0{,}3$, $P(\overline{A} \cap \overline{B}) = 0{,}3$.</p>
+                <p>$0{,}4 \cdot 0{,}5 = 0{,}2 = P(A \cap B)$: <span class="b-res">onafhankelijk</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · REKENEN MET ONAFHANKELIJKHEID</div>
+            <div class="b-text"><p>$A$ en $B$ zijn onafhankelijk met $P(A) = 0{,}3$ en $P(B) = 0{,}5$. Bepaal $P(A \cap B)$, $P(A \cup B)$ en $P(\overline{A} \cap \overline{B})$.</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = 0{,}15$, $P(A \cup B) = 0{,}3 + 0{,}5 - 0{,}15 = 0{,}65$.</p>
+                <p><span class="b-res">$P(\overline{A} \cap \overline{B}) = 0{,}7 \cdot 0{,}5 = 0{,}35$</span> $= 1 - 0{,}65$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">TRAINING · KRUISTABELLEN AANVULLEN</div>
+        <p class="b-help" style="margin:0 0 12px">Vul de ontbrekende vakjes in. Als je wilt, krijg je een nieuwe tabel.</p>
+        <div data-widget="vierfeld-trainer"></div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Van 200 personen dragen er 80 een bril, 120 zijn vrouw, 50 vrouwen dragen een bril. Stel de kruistabel op met absolute aantallen.</p></div>
+            <div class="b-sol"><p>Vrouw/bril 50, vrouw/geen 70, man/bril 30, man/geen 50; totalen 120, 80, 80, 120, 200.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Zijn „vrouw” en „bril” in deze groep onafhankelijk? Vergelijk de aandelen brildragers bij vrouwen en mannen.</p></div>
+            <div class="b-sol"><p>Vrouwen $\tfrac{50}{120} \approx 41{,}7\%$, mannen $\tfrac{30}{80} = 37{,}5\%$; $0{,}6 \cdot 0{,}4 = 0{,}24 \neq 0{,}25$: licht afhankelijk.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Twee dobbelstenen: $A$ „eerste dobbelsteen toont 6”, $B$ „som is 7”. Zijn $A$ en $B$ onafhankelijk?</p></div>
+            <div class="b-sol"><p>$P(A) = \tfrac{1}{6}$, $P(B) = \tfrac{1}{6}$, $P(A \cap B) = P(\{(6,1)\}) = \tfrac{1}{36}$: onafhankelijk, hoewel je dat niet zou vermoeden.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$A$ en $B$ zijn disjunct met $P(A) = 0{,}3$ en $P(B) = 0{,}4$. Bepaal $P(A \cup B)$ en toon aan dat ze afhankelijk zijn.</p></div>
+            <div class="b-sol"><p>$P(A \cup B) = 0{,}7$; $P(A \cap B) = 0 \neq 0{,}12$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Los voorbeeld 4 op twee manieren op: met de somregel voor $A \cup B$ en met de complementaire gebeurtenis. Bespreek welke weg sneller is.</p></div>
+            <div class="b-sol"><p>Somregel: $0{,}3 + 0{,}5 - 0{,}15 = 0{,}65$. Complement: $1 - 0{,}7 \cdot 0{,}5 = 0{,}65$. Bij onafhankelijke gebeurtenissen is de tweede weg vaak korter.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,24" data-ph="product"><p class="b-q-text">Sport 60%, muziek 40%: welk aandeel „allebei” zou je bij onafhankelijkheid verwachten?</p><div class="b-sol"><p>0,24</p></div></div>
+        <div class="b-q" data-ans="0,65" data-ph="P(A ∪ B)"><p class="b-q-text">Onafhankelijk, $P(A) = 0{,}3$, $P(B) = 0{,}5$: $P(A \cup B)$?</p><div class="b-sol"><p>0,65</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$A$, $B$ disjunct met positieve kansen. Wat geldt?</p><div class="b-mc"><button>onafhankelijk</button><button>afhankelijk</button><button>Dat valt niet te zeggen.</button></div><div class="b-sol"><p>$0 \neq P(A) \cdot P(B)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een rad van fortuin geeft met kans $\tfrac{1}{4}$ rood, anders groen. Er wordt twee keer gedraaid. Geef alle routes met hun kansen.</p></div>
+            <div class="b-sol"><p>RR $\tfrac{1}{16}$, RG $\tfrac{3}{16}$, GR $\tfrac{3}{16}$, GG $\tfrac{9}{16}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 10:</b> de toevalsvariabele $X$ telt de rode knikkers bij twee keer trekken met terugleggen uit 3 rode en 2 blauwe. Geef de kansverdeling en $E(X)$.</p></div>
+            <div class="b-sol"><p>$P(X = 0) = 0{,}16$, $P(X = 1) = 0{,}48$, $P(X = 2) = 0{,}36$; $E(X) = 0{,}48 + 0{,}72 = 1{,}2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Er wordt tien keer met een dobbelsteen gegooid. Schat eerst, bereken dan: hoe groot is de kans op minstens één zes?</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac{5}{6}\right)^{10} \approx 0{,}84$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Duurzame ontwikkeling: in een stad gaat 30% op de fiets naar het werk. Bij de mensen onder de 30 is dat 45%, en zij vormen 20% van de werkenden. Maak een kruistabel en controleer of leeftijd en fietsen onafhankelijk zijn.</p></div>
+            <div class="b-sol"><p>Jong en fiets: $0{,}2 \cdot 0{,}45 = 0{,}09$; jong zonder fiets 0,11; ouder met fiets $0{,}3 - 0{,}09 = 0{,}21$; ouder zonder fiets 0,59. $0{,}2 \cdot 0{,}3 = 0{,}06 \neq 0{,}09$: afhankelijk.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: De weddenschap van de Chevalier de Méré" data-toc-k="X" data-toc-short="de Méré">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>De weddenschap van de Chevalier de Méré</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De Franse schrijver en gokker Antoine Gombaud, bijgenaamd Chevalier de Méré, kende een goede weddenschap: bij vier worpen met één dobbelsteen komt minstens één zes.
+                Hij dacht dat een tweede weddenschap net zo goed was: bij 24 worpen met twee dobbelstenen komt minstens één keer dubbel zes. De redenering: $\tfrac{4}{6} = \tfrac{24}{36}$.
+                Maar op den duur verloor hij daarmee.</p>
+            <p>In 1654 legde hij zijn vragen voor aan Blaise Pascal, die er brieven over wisselde met Pierre de Fermat. Deze briefwisseling geldt als het begin van de kansrekening.
+                Met de complementaire gebeurtenis is het eenvoudig: $1 - \left(\tfrac{5}{6}\right)^4 \approx 51{,}8\%$, maar $1 - \left(\tfrac{35}{36}\right)^{24} \approx 49{,}1\%$. De eerste weddenschap is gunstig, de tweede net ongunstig.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> D. R. Bellhouse, C. Genest, „Antoine Gombaud, Chevalier de Méré”, Statistical Science 39 (2024), nummer 3. De briefwisseling tussen Pascal en Fermat dateert uit 1654.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>VAASMODEL</h4><p>Met terugleggen gelijkblijvend, zonder terugleggen veranderlijk.</p></div>
+        <div><p>Twee keer rood: $\tfrac{9}{25}$ respectievelijk $\tfrac{3}{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>PRODUCTREGEL EN SOMREGEL</h4><p>Langs een route vermenigvuldigen, routes optellen.</p></div>
+        <div><p>Precies één rode: $\tfrac{3}{5}$</p></div></div>
+    <div class="b-rueck"><div><h4>COMPLEMENTAIRE GEBEURTENIS</h4><p>„Minstens één keer” = 1 − „geen enkele keer”.</p></div>
+        <div><p>$1 - \left(\tfrac{5}{6}\right)^4 \approx 0{,}518$</p></div></div>
+    <div class="b-rueck"><div><h4>KRUISTABEL</h4><p>Vier vakjes, randtotalen, eindtotaal 1.</p></div>
+        <div><p>Sport/muziek: 0,3 · 0,3 · 0,1 · 0,3</p></div></div>
+    <div class="b-rueck"><div><h4>ONAFHANKELIJKHEID</h4><p>$P(A \cap B) = P(A) \cdot P(B)$; disjunct is iets anders.</p></div>
+        <div><p>$0{,}4 \cdot 0{,}5 = 0{,}2$: onafhankelijk</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="16/25" data-ph="breuk"><p class="b-q-text">Twee keer met terugleggen uit 3 rode, 2 blauwe: minstens één blauwe?</p><div class="b-sol"><p>$1 - \tfrac{9}{25}$</p></div></div>
+            <div class="b-q" data-ans="0,15" data-ph="P(A ∩ B)"><p class="b-q-text">Onafhankelijk, $P(A) = 0{,}3$, $P(B) = 0{,}5$: $P(A \cap B)$?</p><div class="b-sol"><p>0,15</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Welke simulatie past bij $p = 0{,}3$ met toevalscijfers?</p><div class="b-mc"><button>cijfer 3 is succes</button><button>cijfers 0 tot en met 3 zijn succes</button><button>cijfers 0, 1, 2 zijn succes</button></div><div class="b-sol"><p>3 van de 10 cijfers.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="13" data-ph="worpen"><p class="b-q-text">Minimaal aantal worpen voor minstens 90% kans op een zes?</p><div class="b-sol"><p>13</p></div></div>
+            <div class="b-q" data-ans="49,1" data-tol="0.1" data-ph="%"><p class="b-q-text">De tweede weddenschap van de Méré: $1 - \left(\tfrac{35}{36}\right)^{24}$ in procenten (op één decimaal)?</p><div class="b-sol"><p>49,1%</p></div></div>
+            <div class="b-q" data-ans="1,2" data-ph="E(X)"><p class="b-q-text">Verwacht aantal rode knikkers bij twee keer met terugleggen (3 rood, 2 blauw)?</p><div class="b-sol"><p>1,2</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-mehrstufig.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KANSEXPERIMENTEN IN MEERDERE STAPPEN</span><span class="b-lab-what">Vaas, kansboom, productregel en somregel, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-vierfeldertafel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KRUISTABEL</span><span class="b-lab-what">Tabellen en onafhankelijkheid, 20 opgaven (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · leergebied 4, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+</body>
+</html>
