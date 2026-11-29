@@ -100,3 +100,47 @@ kolom betekent „van”, rij betekent „naar”. De <b>overgangsgraaf</b> toon
 <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een diersoort heeft drie leeftijdsklassen: jongen, eenjarigen, volwassen dieren. 50 % van de jongen wordt eenjarige, 70 % van de eenjarigen wordt volwassen, van de volwassen dieren overleeft elk jaar 80 % en blijft volwassen. Eenjarigen krijgen gemiddeld 1, volwassen dieren 2 jongen. Stel $U$ op.</p></div>
 @@98
 <div class="b-sol"><p>Kolommen „van” jong, eenjarig, volwassen; rijen „naar”: $U = \begin{pmatrix} 0 & 1 & 2 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}7 & 0{,}8 \end{pmatrix}$. De 0,8 op de diagonaal: volwassen dieren blijven volwassen.</p></div></div>
+@@99
+<div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bereken met CAS voor het model uit de vorige opgave en $\vec{x}_0 = \begin{pmatrix} 100 \\ 50 \\ 50 \end{pmatrix}$ de waarden $\vec{x}_{10}$ en $\vec{x}_{11}$. Met welke factor groeit de populatie uiteindelijk per jaar? Vergelijk de aandelen van de leeftijdsklassen.</p></div>
+@@100
+<div class="b-sol"><p>$\vec{x}_{10} \approx \begin{pmatrix} 2066 \\ 771 \\ 999 \end{pmatrix}$, $\vec{x}_{11} \approx \begin{pmatrix} 2769 \\ 1033 \\ 1339 \end{pmatrix}$ (afgerond). Elke klasse en het totaal groeien van jaar tot jaar met dezelfde factor,
+@@101
+<span class="b-res">ongeveer 1,34</span>. De aandelen blijven bijna gelijk: ongeveer 54 % jongen, 20 % eenjarigen, 26 % volwassen dieren. Anders dan bij de kever is er geen cyclus, omdat de volwassen dieren meerdere jaren leven.</p></div></div>
+@@105
+<div class="b-q" data-ans="100" data-ph="kevers"><p class="b-q-text">Kevermodel uit voorbeeld 1: hoeveel kevers zijn er na één stap?</p><div class="b-sol"><p>$0{,}5 \cdot 200$</p></div></div>
+@@106
+<div class="b-q" data-ans="4" data-ph="element"><p class="b-q-text">Welk element staat in $U^2$ in rij 1, kolom 2?</p><div class="b-sol"><p>$8 \cdot 0{,}5$: uit één larve worden na twee stappen 4 eieren.</p></div></div>
+@@107
+<div class="b-q" data-mc="1"><p class="b-q-text">Het element $u_{21}$ van een overgangsmatrix beschrijft de overgang …</p><div class="b-mc"><button>van toestand 2 naar toestand 1</button><button>van toestand 1 naar toestand 2</button><button>van toestand 2 naar zichzelf</button></div><div class="b-sol"><p>kolom = van, rij = naar</p></div></div>
+@@111
+<section class="b-sec" id="le2" data-kind="le" data-toc="Cycli, groei, uitsterven" data-toc-k="2" data-toc-short="2 Cycli">
+@@113
+<h2><span class="b-no">2</span>Cycli, groei en uitsterven</h2>
+@@116
+<div class="b-box b-einstieg"><div class="b-text"><p>Eén ei wordt in het kevermodel na drie stappen weer $a \cdot b \cdot f$ eieren: eerst larve met fractie $a$, dan kever met fractie $b$, dan $f$ eieren. Bij $a = 0{,}25$, $b = 0{,}5$, $f = 8$ is dat precies 1.</p></div></div>
+@@117
+<div class="b-text"><p>Hetzelfde geldt voor elke klasse. Daarom is $U^3 = a\,b\,f \cdot E$: na drie stappen is elke klasse met de factor $q = a\,b\,f$ vermenigvuldigd. Of de populatie overleeft, hangt alleen van deze factor af.
+@@118
+Tussen de veelvouden van 3 schommelen de aantallen, omdat de klassen na elkaar aan de beurt zijn.</p></div>
+@@120
+<div class="b-box-title">ONTHOUD · GEDRAG OP LANGE TERMIJN IN HET KEVERMODEL</div>
+@@122
+<p>$U^3 = q \cdot E$ met $q = a \cdot b \cdot f$, dus $\vec{x}_{3k} = q^k \cdot \vec{x}_0$.</p>
+@@123
+<p>$q = 1$: <b>cyclisch</b> met periode 3 · $q &gt; 1$: <b>groei</b> · $q &lt; 1$: <b>uitsterven</b> op lange termijn.</p>
+@@124
+<p>In het algemeen lees je het gedrag op lange termijn af uit de machten $U^n$, voor grote $n$ met CAS.</p>
+@@129
+<p class="b-note"><b>Stabiel gehouden:</b> wil men een populatie bij $q &gt; 1$ constant houden, dan moet men in elke cyclus een vast deel wegnemen, bijvoorbeeld door plaagbestrijding.</p>
+@@134
+<div class="b-box-title">VOORBEELD 3 · TIEN EIEREN PER KEVER</div>
+@@135
+<div class="b-text"><p>Hoe ontwikkelt de populatie uit voorbeeld 1 zich als elke kever 10 eieren legt?</p></div>
+@@136
+<div class="b-sol"><p>$q = 0{,}25 \cdot 0{,}5 \cdot 10 = 1{,}25$, dus $U^3 = 1{,}25 \cdot E$ en $\vec{x}_3 = 1{,}25 \cdot \vec{x}_0 = \begin{pmatrix} 1000 \\ 250 \\ 62{,}5 \end{pmatrix}$.</p>
+@@137
+<p><span class="b-res">Elke drie stappen groeit elke klasse met 25 %.</span></p></div>
+@@140
+<div class="b-box-title">VOORBEELD 4 · HOEVEEL EIEREN MOETEN HET ZIJN?</div>
+@@141
+<div class="b-text"><p>Door een gewasbeschermingsmiddel overleeft nog maar 20 % van de larven. Hoeveel eieren moet een kever leggen zodat de populatie niet uitsterft?</p></div>
