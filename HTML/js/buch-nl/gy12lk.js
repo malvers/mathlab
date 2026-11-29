@@ -26,6 +26,8 @@ window.BuchNL && BuchNL.add('gy12lk', {
         'Rotationskörper im räumlichen Koordinatensystem, durch Ziehen drehbar': 'Omwentelingslichaam in een assenstelsel in de ruimte, te draaien door te slepen',
         'Schalte Kreisscheiben zu: Jede Scheibe hat das Volumen $\\pi \\, r^2 \\, \\Delta x$ mit $r = f(x)$.':
             'Zet schijven aan: elke schijf heeft de inhoud $\\pi \\, r^2 \\, \\Delta x$ met $r = f(x)$.',
+        // abstand3d (lb7-2): Lotfußpunkt = voetpunt van de loodlijn; the presets of mode gg are words of vektoren.js
+        'Das 3D-Modul fehlt.': 'De 3D-module ontbreekt.', 'Beispiel 3': 'Voorbeeld 3', 'Ursprungsgerade': 'Lijn door de oorsprong', 'P auf g': 'P op g',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -37,6 +39,13 @@ window.BuchNL && BuchNL.add('gy12lk', {
         ['$. Negativ: P liegt auf der anderen Seite.', '$. Negatief: P ligt aan de andere kant.'],
         // rotation
         ['$, Abweichung $', '$, afwijking $'],
+        // abstand3d
+        ['Lotfußpunkt: $', 'Voetpunt van de loodlijn: $'], ['$ gibt $t = ', '$ geeft $t = '], ['Kontrolle mit dem Vektorprodukt: $', 'Controle met het uitproduct: $'],
+        ['. $P$ liegt auf $g$.', '. $P$ ligt op $g$.'],
+        ['$: Die Geraden sind parallel. Dann ist ihr Abstand der Abstand des Punktes $Q$ von $g$: $d ', '$: de lijnen zijn evenwijdig. Dan is hun afstand de afstand van het punt $Q$ tot $g$: $d '],
+        [', sie sind identisch.', ', ze vallen samen.'], ['$ steht auf beiden Geraden senkrecht, $', '$ staat loodrecht op beide lijnen, $'],
+        ['. Abstand $0$: Die Geraden <b>schneiden</b> sich in $S(', '. Afstand $0$: de lijnen <b>snijden</b> elkaar in $S('],
+        ['. <b>Windschief</b>; das kürzeste Verbindungsstück (pink) verbindet $F(', '. <b>Kruisend</b>; het kortste verbindingslijnstuk (roze) verbindt $F('], [')$ und $G(', ')$ en $G('],
     ],
     rule: [
         // nl0: notation of the module, for every book

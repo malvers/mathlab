@@ -18,6 +18,9 @@ window.BuchNL && BuchNL.add('gy11', {
         'Äußere Funktion u(z)': 'Buitenste functie u(z)', 'Innere Funktion v(x)': 'Binnenste functie v(x)',
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Samengestelde functie met de raaklijn in een verschuifbaar punt',
         // book nl-5 mathe13lk-nl:
+        // drehmatrix (lb7-2): Drehmatrix = rotatiematrix
+        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Een figuur wordt met een rotatiematrix om de oorsprong gedraaid',
+        'Drehwinkel $\\varphi$': 'Draaihoek $\\varphi$',
         // book nl-9 mathegy11-nl:
     },
     phrase: [
@@ -29,6 +32,8 @@ window.BuchNL && BuchNL.add('gy11', {
         ['$: Dort ist $f$ nicht definiert oder nicht differenzierbar. Zieh den Punkt weiter.', '$: daar is $f$ niet gedefinieerd of niet differentieerbaar. Versleep het punt verder.'],
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Controle met het differentiequotiënt ($h = 0{,}0001$): $'],
         // book nl-5 mathe13lk-nl:
+        // drehmatrix
+        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Er wordt om de oorsprong gedraaid, tegen de wijzers van de klok in.'],
         // book nl-9 mathegy11-nl:
     ],
     rule: [
