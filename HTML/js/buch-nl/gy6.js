@@ -130,10 +130,27 @@ window.BuchNL && BuchNL.add('gy6', {
         'Dreieck aus drei Stäben': 'Driehoek van drie stokjes', 'Die Stäbe ergeben kein Dreieck': 'De stokjes vormen geen driehoek',
         // linien6 (Dutch letters: M for the centre of the circumscribed circle, Z for the centroid; rules below)
         'Mittelsenkrechten': 'Middelloodlijnen', 'Winkelhalbierende': 'Bissectrices', 'Höhen': 'Hoogtelijnen', 'Seitenhalbierende': 'Zwaartelijnen', 'Linien': 'Lijnen',
+        // flaeche6: vlieger for the German Drachenviereck, basis for the Grundseite
+        'Parallelogramm': 'Parallellogram', 'Trapez': 'Trapezium', 'Drachenviereck': 'Vlieger', 'Figur': 'Figuur',
+        'Grundseite $g$': 'Basis $g$', 'Höhe $h$': 'Hoogte $h$', 'Seite $a$': 'Zijde $a$', 'Seite $c$': 'Zijde $c$', 'Diagonale $e$': 'Diagonaal $e$', 'Diagonale $f$': 'Diagonaal $f$',
+        'Zerlegen und verschieben': 'Knippen en verschuiven',
+        // kreisdiagramm6: the survey "hoe kom je naar school?"
+        'zu Fuß': 'lopend', 'Fahrrad': 'fiets', 'Bus oder Bahn': 'bus of trein', 'Anteil': 'Deel', 'Winkel': 'Hoek', 'zusammen': 'samen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book nl-10 mathegy6-nl:
+        // flaeche6: the picture's name and the four explanations
+        [': zerlegen und verschieben', ': knippen en verschuiven'],
+        ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.', 'De afgeknipte driehoek schuift naar rechts. Het parallellogram wordt een rechthoek met dezelfde basis en dezelfde hoogte.'],
+        ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.', 'Een kopie van de driehoek draait om het midden van een zijde. Samen vormen ze een parallellogram. De driehoek is daar de helft van.'],
+        ['Eine Kopie des Trapezes dreht sich um die Mitte eines Schenkels. Zusammen ergeben beide ein Parallelogramm mit der Grundseite $a + c$.', 'Een kopie van het trapezium draait om het midden van een opstaande zijde. Samen vormen ze een parallellogram met de basis $a + c$.'],
+        ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.', 'De vier driehoeken in de vlieger klappen naar buiten. Samen met de vlieger vullen ze de rechthoek uit de twee diagonalen: de vlieger is precies de helft.'],
+        // kreisdiagramm6: picture, table head, survey and the angle sentence
+        ['Kreisdiagramm: Wie kommst du zur Schule?', 'Cirkeldiagram: hoe kom je naar school?'],
+        ['Umfrage in einer Klasse: Wie kommst du zur Schule?', 'Enquête in een klas: hoe kom je naar school?'],
+        ['Winkel = Anteil · 360°. ', 'Hoek = deel × 360°. '],
+        ['Eine Person entspricht hier $', 'Eén persoon komt hier overeen met $'],
         // bruchbild6 (after the rules: × for the product)
         ['Bruch: $', 'Breuk: $'], ['Dezimalzahl: $', 'Kommagetal: $'], ['Prozent: $', 'Procent: $'],
         ['Der gekürzte Nenner ', 'De vereenvoudigde noemer '],
@@ -245,6 +262,8 @@ window.BuchNL && BuchNL.add('gy6', {
         // money with the euro sign in front, as Dutch schools write it ("7,50 €" in a table cell → "€ 7,50")
         [/>(\d+(?:,\d\d)?) €</g, '>€ $1<'],
         // book nl-10 mathegy6-nl:
+        // kreisdiagramm6: the two table heads that are not plain words
+        [/<th>Anzahl<\/th>/g, '<th>Aantal</th>'], [/<th>Prozent<\/th>/g, '<th>Procent</th>'],
         // bruchbild6: the picture's name and the sentence for zero parts
         [/Bild des Bruches (\d+) durch (\d+)/g, 'Afbeelding van de breuk $1/$2'],
         [/Null Teile von (\d+) sind nichts: \$0\$\./g, 'Nul stukken van $1 is niets: $$0$$.'],
