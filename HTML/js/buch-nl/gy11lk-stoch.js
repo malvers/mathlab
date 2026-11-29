@@ -20,6 +20,9 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         'von 10 000': 'van 10.000', 'Baumdiagramm: erst A, dann B': 'Kansboom: eerst A, dan B',
         'Umgekehrtes Baumdiagramm: erst B, dann A': 'Omgekeerde kansboom: eerst B, dan A',
         'Dieses Bild braucht js/buch-stochastik.js.': 'Deze afbeelding heeft js/buch-stochastik.js nodig.',
+        // galton (lb1-3): Galtonbrett = bord van Galton, Nagelreihen = rijen spijkers, Fach = vakje, Kugel = knikker
+        'Nagelreihen $n$': 'Rijen spijkers $n$', 'nach rechts mit $p$': 'naar rechts met $p$', 'Leeren': 'Leegmaken',
+        'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Relatieve frequenties van de vakjes vergeleken met de binomiale verdeling',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -32,6 +35,12 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
             'De eerste kansboom levert teller en noemer, de omgekeerde kansboom laat de uitkomst zien op zijn bovenste tak achter $B$.'],
         ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$: onder de voorwaarde $B$ valt er niets uit te rekenen.'],
         ['In Zahlen: Von ', 'In aantallen: van de '], [' Fällen mit „', ' gevallen met „'], ['“ sind ', '” zijn er '],
+        // galton
+        ['$ für $X \\sim B(', '$ voor $X \\sim B('], ['Mittleres Fach $', 'Gemiddelde vakje $'], ['$, Erwartungswert $n \\cdot p = ', '$, verwachtingswaarde $n \\cdot p = '],
+        ['Lass Kugeln fallen: Jede trifft $n$ Nägel und springt jedes Mal mit $p$ nach rechts.',
+            'Laat knikkers vallen: elke knikker raakt $n$ spijkers en springt telkens met kans $p$ naar rechts.'],
+        ['Galtonbrett mit ', 'Bord van Galton met '], [' Nagelreihen', ' rijen spijkers'],
+        [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' knikkers. Staven: relatieve frequentie per vakje, punten: $P(X = k)$ voor $X \\sim B('],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -53,5 +62,8 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
             return T ? 'In aantallen: van de ' + all + ' ' + T[0] + ' ' + (T[1] === 'van machine 1' ? (hit === '1' ? 'komt er ' : 'komen er ') : (hit === '1' ? 'is er ' : 'zijn er ')) + hit + ' ' + T[1] + '.'
                 : 'In aantallen: van de ' + all + ' gevallen met „' + b + '” zijn er ' + hit + ' „' + a + '”.';
         }],
+        // galton: the board in the aria label and the count of balls
+        [/Galtonbrett mit (\d+) Nagelreihen/g, (m, n) => 'Bord van Galton met ' + n + (n === '1' ? ' rij' : ' rijen') + ' spijkers'],
+        [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$/g, (m, k) => k + (k === '1' ? ' knikker' : ' knikkers') + '. Staven: relatieve frequentie per vakje, punten: $'],
     ]
 });
