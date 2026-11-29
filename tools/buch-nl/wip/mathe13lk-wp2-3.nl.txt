@@ -144,3 +144,55 @@ Tussen de veelvouden van 3 schommelen de aantallen, omdat de klassen na elkaar a
 <div class="b-box-title">VOORBEELD 4 · HOEVEEL EIEREN MOETEN HET ZIJN?</div>
 @@141
 <div class="b-text"><p>Door een gewasbeschermingsmiddel overleeft nog maar 20 % van de larven. Hoeveel eieren moet een kever leggen zodat de populatie niet uitsterft?</p></div>
+@@142
+<div class="b-sol"><p>$q = 0{,}25 \cdot 0{,}2 \cdot f \ge 1 \iff f \ge 20$. <span class="b-res">Minstens 20 eieren per kever.</span></p></div>
+@@147
+<div class="b-task" data-lvl="1"><div class="b-task-q"><p>Beslis voor $U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$ of de populatie groeit, cyclisch is of uitsterft.</p></div>
+@@148
+<div class="b-sol"><p>$q = 0{,}5 \cdot 0{,}4 \cdot 6 = 1{,}2 &gt; 1$: groei, elke drie stappen met 20 %.</p></div></div>
+@@149
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken voor $f = 8$ en $\vec{x}_0 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$ het aantal kevers na 100 stappen.</p></div>
+@@150
+<div class="b-sol"><p>$100 = 3 \cdot 33 + 1$, dus $\vec{x}_{100} = U \cdot \vec{x}_0 = \vec{x}_1$: 100 kevers.</p></div></div>
+@@151
+<div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voor welke $b$ is het model met $a = 0{,}2$ en $f = 25$ cyclisch? Geef dan $U^2$ en $U^{-1}$.</p></div>
+@@152
+<div class="b-sol"><p>$0{,}2 \cdot b \cdot 25 = 1 \Rightarrow b = 0{,}2$. $U^2 = \begin{pmatrix} 0 & 5 & 0 \\ 0 & 0 & 5 \\ 0{,}04 & 0 & 0 \end{pmatrix} = U^{-1}$.</p></div></div>
+@@153
+<div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Bewijs</b> $U^3 = a\,b\,f \cdot E$ voor $U = \begin{pmatrix} 0 & 0 & f \\ a & 0 & 0 \\ 0 & b & 0 \end{pmatrix}$ door eerst $U^2$ algemeen te berekenen. Wat volgt voor $U^{3k+1}$?</p></div>
+@@154
+<div class="b-sol"><p>$U^2 = \begin{pmatrix} 0 & bf & 0 \\ 0 & 0 & af \\ ab & 0 & 0 \end{pmatrix}$, $U^3 = U \cdot U^2 = \begin{pmatrix} abf & 0 & 0 \\ 0 & abf & 0 \\ 0 & 0 & abf \end{pmatrix}$. $\square$ Hieruit volgt $U^{3k+1} = (abf)^k \cdot U$.</p></div></div>
+@@158
+<div class="b-q" data-ans="1,25" data-tol="0.0001" data-ph="q ="><p class="b-q-text">$a = 0{,}25$, $b = 0{,}5$, $f = 10$: hoe groot is $q$?</p><div class="b-sol"><p>$0{,}25 \cdot 0{,}5 \cdot 10$</p></div></div>
+@@159
+<div class="b-q" data-ans="20" data-ph="f ="><p class="b-q-text">$a = 0{,}25$, $b = 0{,}2$: minimaal aantal eieren per kever zodat de populatie niet uitsterft?</p><div class="b-sol"><p>$0{,}05 f \ge 1$</p></div></div>
+@@163
+<section class="b-sec" id="le3" data-kind="le" data-toc="Limietmatrix en evenwichtsvector" data-toc-k="3" data-toc-short="3 Evenwichtsvector">
+@@165
+<h2><span class="b-no">3</span>Limietmatrix en evenwichtsvector</h2>
+@@168
+<div class="b-box b-einstieg"><div class="b-text"><p>Gemeentelijk energiebedrijf $S$ en concurrent $K$: $P = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$, start $\begin{pmatrix} 600 \\ 400 \end{pmatrix}$.
+@@169
+Na één jaar $\begin{pmatrix} 620 \\ 380 \end{pmatrix}$, na twee $\begin{pmatrix} 634 \\ 366 \end{pmatrix}$. Het gemeentelijke bedrijf wint, maar steeds langzamer. Waar leidt dat naartoe?</p></div></div>
+@@170
+<div class="b-text"><p>Bij verhuisbewegingen gaat niemand verloren en komt niemand erbij: elke kolom van $P$ heeft som 1. Zulke matrices heten <b>stochastisch</b>. Hun machten $P^n$ naderen vaak een
+@@171
+<b>limietmatrix</b> $G$ waarvan alle kolommen gelijk zijn. Deze kolomvector is de <b>evenwichtsvector</b> $\vec{v}$: een verdeling die door $P$ niet meer verandert.
+@@172
+Je vindt hem zonder machten via het stelsel $P \cdot \vec{v} = \vec{v}$ met de extra voorwaarde dat de aandelen samen 1 zijn.</p></div>
+@@174
+<div class="b-box-title">ONTHOUD · LIMIETMATRIX EN EVENWICHTSVECTOR</div>
+@@176
+<p><b>Evenwichtsvector:</b> $P \cdot \vec{v} = \vec{v} \iff (P - E) \cdot \vec{v} = \vec{0}$, met daarbij $v_1 + v_2 + \ldots = 1$ voor een verdeling in aandelen.</p>
+@@177
+<p><b>Limietmatrix:</b> $G = \lim\limits_{n \to \infty} P^n$, alle kolommen zijn $\vec{v}$. Dan geldt voor elke start $\vec{x}_0$: $\vec{x}_n \to G \cdot \vec{x}_0 = (\text{totaal}) \cdot \vec{v}$.</p>
+@@178
+<p>Op lange termijn hangt de verdeling dus niet van het begin af, alleen het totaal blijft behouden.</p>
+@@183
+<p class="b-note"><b>Niet altijd:</b> bij het cyclische kevermodel is er geen limietmatrix, de machten springen steeds heen en weer tussen $U$, $U^2$ en $E$.</p>
+@@184
+<p class="b-note"><b>Met CAS:</b> $P^{50}$ uitrekenen en op drie decimalen afronden. De kolommen zijn dan praktisch de evenwichtsvector.</p>
+@@188
+<div class="b-box-title">INTERACTIEF · DRIE LEVERANCIERS</div>
+@@189
+<p class="b-help" style="margin:0 0 12px">Klantenstroom tussen drie energieleveranciers: ga 10 stappen en meer. Kijk hoe de kolommen van $P^n$ gelijk worden en hoe de grafieken zich op de evenwichtsvector instellen.</p>
