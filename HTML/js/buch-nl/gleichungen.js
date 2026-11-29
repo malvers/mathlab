@@ -25,6 +25,7 @@ window.BuchNL && BuchNL.add('gleichungen', {
         '$c$ (rechte Seite)': '$c$ (rechterkant)',
         'Zahlenstrahl mit der Lösungsmenge': 'Getallenlijn met de oplossingsverzameling',
         'wahr': 'waar', 'falsch': 'onwaar',
+        'Probe': 'Controle',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gleichungen/*)

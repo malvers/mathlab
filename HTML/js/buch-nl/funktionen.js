@@ -99,6 +99,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': 'Sleep de nulpunten over de $x$-as. Multipliciteit 0 haalt de lineaire factor weg.',
         'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'Veeltermfunctie met verschuifbare nulpunten',
         'fünffach': 'vijfvoudig', 'sechsfach': 'zesvoudig', 'siebenfach': 'zevenvoudig', 'achtfach': 'achtvoudig', 'neunfach': 'negenvoudig',
+        // lage: the example buttons (seg labels, not seen by check.mjs)
+        'schneidend': 'snijdend', 'orthogonal': 'loodrecht', 'parallel': 'evenwijdig', 'identisch': 'samenvallend',
         // book nl-7 mathefos12-nl:
     },
     phrase: [
