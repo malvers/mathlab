@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk 1.2 · Veranderingen en de afgeleide | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Koorde en raaklijn, differentiequotiënt en differentiaalquotiënt, afgeleide functie. Hoofdstuk 1.2 van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 1.2 · LEERGEBIED 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 1.2 · LEERGEBIED 1 · SEPTEMBER</p>
+            <h1>Veranderingen en de afgeleide</h1>
+            <p class="b-hero-lead">Hoe snel valt een steen precies twee seconden nadat je hem loslaat? Hoe sterk stijgt de temperatuur om 14 uur? Met een stopwatch meet je altijd
+                alleen gemiddelden over een tijdsinterval. Laat je dat interval naar nul gaan, dan wordt de gemiddelde verandering de <b>momentane verandering</b> en de koorde de <b>raaklijn</b>.
+                Dit idee van Newton en Leibniz heet de <b>afgeleide</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">2 LABS</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*x^2","20*x-15","20*x-20"]' data-labels='["s(t)","koorde","raaklijn"]' data-lat="[3.6,0.9,3.3]" data-x="0,4" data-y="0,80" data-pts="[[1,5],[3,45],[2,20]]" data-xl="t in s" data-yl="s in m" data-h="240" data-aria="Afstand-tijdkromme van een vallende steen met een koorde en een raaklijn"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>het <b>differentiequotiënt</b> verklaren als helling van de koorde en als gemiddelde verandering</li>
+                <li>het <b>differentiaalquotiënt</b> begrijpen als helling van de raaklijn en als momentane verandering</li>
+                <li>afgeleiden berekenen met de limiet $h \to 0$</li>
+                <li>de <b>afgeleide functie</b> van $f(x) = x^2$ volgens de definitie bepalen</li>
+                <li>bij een grafiek de grafiek van de afgeleide schetsen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="3" data-ph="rc ="><p class="b-q-text">Wat is de richtingscoëfficiënt van de lijn door $(1, 2)$ en $(4, 11)$?</p><div class="b-sol"><p>$a = \dfrac{11 - 2}{4 - 1} = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Wat is $(x + h)^2$?</p><div class="b-mc"><button>$x^2 + h^2$</button><button>$x^2 + xh + h^2$</button><button>$x^2 + 2xh + h^2$</button></div><div class="b-sol"><p>Het bijzondere product $(a + b)^2 = a^2 + 2ab + b^2$.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{h \to 0} (4 + h)$.</p><div class="b-sol"><p>4</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="km/h"><p class="b-q-text">Een trein rijdt 90 km in 1,5 uur. Wat is zijn gemiddelde snelheid?</p><div class="b-sol"><p>60 km/h</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DE VALLENDE STEEN</div>
+            <div class="b-text"><p>Een steen valt volgens $s(t) = 5t^2$ ($s$ in m, $t$ in s).</p>
+                <ul><li>Bereken de gemiddelde snelheid tussen $t = 2$ en $t = 3$, dan $2{,}1$, dan $2{,}01$.</li><li>Welke snelheid heeft de steen precies bij $t = 2$?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE HELLING VAN DE PARABOOL</div>
+            <div class="b-text"><p>Leg met een liniaal raaklijnen aan de standaardparabool $y = x^2$ bij $x = -2$, $-1$, $0$, $1$, $2$ en meet hun hellingen.</p>
+                <ul><li>Zet de hellingen uit tegen $x$. Welk patroon zie je?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HELLING IN HET LANDSCHAP</div>
+            <div class="b-text"><p>Een verkeersbord geeft „12% helling” aan.</p>
+                <ul><li>Wat betekent dat als helling? Is de weg overal even steil?</li></ul></div>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HELLING</span><span class="b-lab-what">Hellingsdriehoek en helling (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Van koorde naar raaklijn" data-toc-k="1" data-toc-short="1 Raaklijn">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Van koorde naar raaklijn</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Tussen $t = 2$ en $t = 3$ groeit de valweg van de steen van 20 m tot 45 m, dus gemiddeld $\dfrac{45 - 20}{1} = 25$ m/s.
+                Tussen 2 en 2,1 is dat $\dfrac{22{,}05 - 20}{0{,}1} = 20{,}5$ m/s, tussen 2 en 2,01 al $20{,}05$ m/s. Algemeen, met het tijdsinterval $h$:
+                $\dfrac{5(2 + h)^2 - 20}{h} = \dfrac{20h + 5h^2}{h} = 20 + 5h$. Voor $h \to 0$ blijft de <b>momentane snelheid</b> 20 m/s over.</p></div></div>
+            <div class="b-text"><p>Meetkundig is elk gemiddelde de helling van een <b>koorde</b> door twee punten van de grafiek. Komt het tweede punt steeds dichterbij, dan draait de koorde naar de <b>raaklijn</b>.
+                Haar helling is de momentane verandering.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DIFFERENTIEQUOTIËNT EN DIFFERENTIAALQUOTIËNT</div>
+                <div class="b-text">
+                    <p><b>Differentiequotiënt</b> (gemiddelde verandering, helling van de koorde): $\dfrac{f(x_0 + h) - f(x_0)}{h}$, op $[a, b]$ ook $\dfrac{f(b) - f(a)}{b - a}$.</p>
+                    <p><b>Differentiaalquotiënt</b> (momentane verandering, helling van de raaklijn): $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p>Bestaat deze limiet, dan heet $f$ in het punt $x_0$ <b>differentieerbaar</b>, en $f'(x_0)$ is de <b>afgeleide</b> van $f$ in het punt $x_0$.</p>
+                    <p>De <b>raaklijn</b> in het punt $P(x_0, f(x_0))$ heeft de vergelijking $y = f'(x_0)\,(x - x_0) + f(x_0)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Eenheden:</b> de verandering heeft de eenheid „$y$-eenheid per $x$-eenheid”: m/s, °C/h, euro per stuk.</p>
+            <p class="b-note"><b>Notaties:</b> $f'(x_0)$ volgens Lagrange, $\dfrac{dy}{dx}$ volgens Leibniz, $\dot{s}$ volgens Newton, vooral in de natuurkunde voor afgeleiden naar de tijd.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE KOORDE WORDT EEN RAAKLIJN</div>
+        <p class="b-help" style="margin:0 0 12px">Schuif het punt $Q$ naar $P$ toe. Het differentiequotiënt nadert de helling van de raaklijn.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · MET DE h-METHODE</div>
+            <div class="b-text"><p>Bepaal de afgeleide van $f(x) = x^3$ in het punt $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$(1 + h)^3 = 1 + 3h + 3h^2 + h^3$, dus $\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.</p>
+                <p>Voor $h \to 0$: <span class="b-res">$f'(1) = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · VERGELIJKING VAN DE RAAKLIJN</div>
+            <div class="b-text"><p>Bepaal de raaklijn aan $f(x) = x^2$ in het punt $P(1, 1)$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^2 - 1}{h} = 2 + h \to 2$, dus $f'(1) = 2$.</p>
+                <p>$y = 2(x - 1) + 1$: <span class="b-res">$y = 2x - 1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal de gemiddelde verandering: a) $f(x) = x^2$ op $[1, 3]$ &nbsp; b) $f(x) = x^3$ op $[0, 2]$ &nbsp; c) $f(x) = \sqrt{x}$ op $[1, 4]$ &nbsp; d) $f(x) = \dfrac{1}{x}$ op $[1, 2]$</p></div>
+            <div class="b-sol"><p>a) 4 &nbsp; b) 4 &nbsp; c) $\dfrac{1}{3}$ &nbsp; d) $-\dfrac{1}{2}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Om 6 uur geeft de thermometer 12 °C aan, om 10 uur 20 °C. Bepaal de gemiddelde verandering met eenheid. Wat zegt die over de temperatuur om 8 uur?</p></div>
+            <div class="b-sol"><p>2 °C per uur. Over 8 uur zegt ze niets zekers; alleen bij een gelijkmatige stijging zou het 16 °C zijn.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal met de h-methode de momentane verandering van $f(x) = x^2$ bij $x_0 = -2$ en van $g(x) = 3x + 1$ bij $x_0 = 5$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(-2 + h)^2 - 4}{h} = -4 + h \to -4$. Bij $g$ is het differentiequotiënt altijd 3, dus $g'(5) = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een bal vliegt volgens $h(t) = 20t - 5t^2$ ($h$ in m, $t$ in s). Hoe snel stijgt hij bij $t = 1$? Wanneer is hij het hoogst?</p></div>
+            <div class="b-hint"><p>In het hoogste punt is de momentane snelheid nul.</p></div>
+            <div class="b-sol"><p>$\dfrac{h(1 + k) - h(1)}{k} = 10 - 5k \to 10$ m/s. Algemeen is de afgeleide $20 - 10t$, nul bij $t = 2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Toon aan: bij de parabool $f(x) = x^2$ is de koorde door de punten met $x = a$ en $x = b$ evenwijdig aan de raaklijn in het punt met $x = \dfrac{a + b}{2}$.</p></div>
+            <div class="b-sol"><p>Helling van de koorde $\dfrac{b^2 - a^2}{b - a} = a + b$. Helling van de raaklijn in het midden: $2 \cdot \dfrac{a + b}{2} = a + b$. Gelijk, dus evenwijdig.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="20" data-ph="m/s"><p class="b-q-text">Gemiddelde snelheid van de steen $s(t) = 5t^2$ tussen $t = 1$ en $t = 3$?</p><div class="b-sol"><p>$\dfrac{45 - 5}{2} = 20$ m/s</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="helling"><p class="b-q-text">Het differentiequotiënt van $f(x) = x^2$ bij $x_0 = 3$ is $6 + h$. Hoe groot is $f'(3)$?</p><div class="b-sol"><p>6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Wat geeft het differentiaalquotiënt meetkundig aan?</p><div class="b-mc"><button>de helling van een koorde</button><button>de helling van de raaklijn</button><button>de functiewaarde</button></div><div class="b-sol"><p>De limiet van de hellingen van de koorden.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="De afgeleide functie" data-toc-k="2" data-toc-short="2 f′">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De afgeleide functie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De raaklijnen aan de standaardparabool hebben bij $x = -2$, $-1$, $0$, $1$, $2$ de hellingen $-4$, $-2$, $0$, $2$, $4$. Het patroon: helling $= 2x$.
+                Je kunt het voor elke $x$ in één keer bewijzen:
+                $\dfrac{(x + h)^2 - x^2}{h} = \dfrac{2xh + h^2}{h} = 2x + h \to 2x$.</p></div></div>
+            <div class="b-text"><p>Koppel je aan elke $x$ de helling $f'(x)$, dan ontstaat een nieuwe functie, de <b>afgeleide functie</b> $f'$. Haar grafiek laat in één oogopslag zien
+                waar $f$ stijgt ($f' > 0$), waar $f$ daalt ($f' < 0$) en waar de raaklijn horizontaal is ($f' = 0$).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · AFGELEIDE FUNCTIE</div>
+                <div class="b-text">
+                    <p>De functie $f': x \mapsto f'(x)$ heet de <b>afgeleide functie</b> (kort: afgeleide) van $f$. Het bepalen van de afgeleide heet <b>differentiëren</b>.</p>
+                    <p>Volgens de definitie: $(x^2)' = 2x$ · $(x^3)' = 3x^2$ · $(ax + b)' = a$ · $(c)' = 0$ · $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p>
+                    <p><b>Grafiek van $f'$ schetsen:</b> maxima en minima van $f$ → nulpunten van $f'$. Stijgt $f$, dan ligt $f'$ boven de $x$-as; daalt $f$, eronder.</p>
+                    <p>In een <b>knik</b> (bijv. $|x|$ bij 0) is $f$ niet differentieerbaar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Verschuiven verandert niets:</b> $x^2$ en $x^2 + 5$ hebben dezelfde afgeleide $2x$, want omhoog verschuiven verandert geen helling.</p>
+            <p class="b-note"><b>Omgekeerd gedacht:</b> welke functie heeft de afgeleide $4x^3$? Bijvoorbeeld $x^4$. Dit omkeren van het differentiëren komt terug in hoofdstuk 1.3 en in klas 12.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE GRAFIEK VAN DE AFGELEIDE ONTSTAAT</div>
+        <p class="b-help" style="margin:0 0 12px">Trek het punt over de grafiek van $f$. Zijn helling wordt punt voor punt als grafiek van $f'$ getekend.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · VOLGENS DE DEFINITIE</div>
+            <div class="b-text"><p>Bepaal de afgeleide functie van $f(x) = \dfrac{1}{x}$.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac{1}{x}}{h} = \dfrac{x - (x + h)}{h \cdot x(x + h)} = -\dfrac{1}{x(x + h)}$.</p>
+                <p>Voor $h \to 0$: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>, negatief op beide takken.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · DE GRAFIEK VAN f′ SCHETSEN</div>
+            <div class="b-text"><p>$f$ is een functie van de derde graad met een maximum bij $x = -1$ en een minimum bij $x = 1$. Schets $f'$.</p></div>
+            <div class="b-sol"><p>Nulpunten van $f'$ bij $-1$ en $1$. Daartussen daalt $f$: $f' < 0$. Daarbuiten stijgt $f$: $f' > 0$.</p>
+                <p><span class="b-res">$f'$ is een dalparabool</span> met de nulpunten $-1$ en $1$, bijvoorbeeld $f'(x) = 3x^2 - 3$ bij $f(x) = x^3 - 3x$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal met $f'(x) = 2x$: a) de helling van de standaardparabool bij $x = 3$ &nbsp; b) het punt met helling 4 &nbsp; c) het punt waar de raaklijn evenwijdig is aan $y = -6x + 1$.</p></div>
+            <div class="b-sol"><p>a) 6 &nbsp; b) $x = 2$, punt $(2, 4)$ &nbsp; c) $2x = -6$, dus $x = -3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal de raaklijn aan $f(x) = x^2$ bij $x_0 = -1$.</p></div>
+            <div class="b-sol"><p>$f(-1) = 1$, $f'(-1) = -2$: $y = -2(x + 1) + 1 = -2x - 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Differentieer $f(x) = x^3$ volgens de definitie. Het differentiequotiënt is $3x^2 + 3xh + h^2$.</p></div>
+            <div class="b-sol"><p>Voor $h \to 0$ vallen $3xh$ en $h^2$ weg: $f'(x) = 3x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>De grafiek van $f'$ is de horizontale lijn $y = 3$. Wat weet je over $f$? En als $f'$ een stijgende lijn door $(2, 0)$ is?</p></div>
+            <div class="b-sol"><p>$f$ is een lijn met richtingscoëfficiënt 3. In het tweede geval is $f$ een dalparabool met de top bij $x = 2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Verklaar met de linker- en rechterlimiet van het differentiequotiënt dat $f(x) = |x|$ in het punt 0 niet differentieerbaar is.</p></div>
+            <div class="b-sol"><p>$\dfrac{|h|}{h} = 1$ voor $h > 0$ en $-1$ voor $h < 0$. Linker- en rechterlimiet zijn verschillend, er is geen raaklijn.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="6" data-ph="helling"><p class="b-q-text">Hoe groot is de helling van $f(x) = x^2$ bij $x = 3$?</p><div class="b-sol"><p>$f'(3) = 6$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">In welk punt heeft $f(x) = x^2$ de helling $-6$?</p><div class="b-sol"><p>$2x = -6$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f$ heeft bij $x_0$ een maximum. Wat geldt voor $f'$?</p><div class="b-mc"><button>nulpunt met wisseling van plus naar min</button><button>nulpunt met wisseling van min naar plus</button><button>maximum</button></div><div class="b-sol"><p>Eerst stijgt $f$, dan daalt $f$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>De kosten van een productie zijn $K(x) = 0{,}5x^2 + 10$ (in euro). Hoe sterk stijgen ze gemiddeld tussen 10 en 20 stuks? Hoe sterk precies bij 10 stuks?</p></div>
+            <div class="b-sol"><p>$\dfrac{210 - 60}{10} = 15$ euro per stuk. Momentaan: $K'(x) = x$, dus 10 euro per stuk.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.1:</b> leg uit waarom je het differentiaalquotiënt niet gewoon kunt berekenen door $h = 0$ in te vullen.</p></div>
+            <div class="b-sol"><p>Voor $h = 0$ ontstaat $\dfrac{0}{0}$. Je moet eerst vereenvoudigen (wegdelen) en dan de limiet nemen, precies zoals bij de gaten in hoofdstuk 1.1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een auto rijdt een uur met een gemiddelde snelheid van 80 km/h. Wat is zeker, wat niet?</p></div>
+            <div class="b-sol"><p>Zeker: 80 km in een uur. Niet zeker: de snelheid op een bepaald moment. Op een gegeven moment geeft de snelheidsmeter wel precies 80 km/h aan, als de auto niet springt.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De gemiddelde verandering van $f$ op $[a, b]$ is 0. Volgt daaruit dat $f$ daar constant is? Geef een tegenvoorbeeld.</p></div>
+            <div class="b-sol"><p>Nee. $f(x) = x^2$ op $[-1, 1]$: $f(-1) = f(1)$, maar $f$ daalt en stijgt daartussen.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Newton tegen Leibniz" data-toc-k="X" data-toc-short="Newton–Leibniz">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Newton tegen Leibniz</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton ontwikkelde zijn „fluxierekening” al in 1665 en 1666 in Cambridge en schreef haar rond 1671 uitvoerig op, maar publiceerde haar niet.
+                Gottfried Wilhelm Leibniz vond zijn eigen weg en publiceerde die in oktober 1684 in het Leipziger tijdschrift „Acta Eruditorum” onder de titel „Nova Methodus pro Maximis et Minimis”,
+                een nieuwe methode voor maxima en minima.</p>
+            <p>Daaruit ontstond een van de bitterste prioriteitsstrijden uit de geschiedenis van de wetenschap. Tegenwoordig is men het eens: Newton was er eerst, Leibniz vond zijn methode onafhankelijk en publiceerde als eerste.
+                Vooral de notatie van Leibniz heeft het gewonnen: $\dfrac{dy}{dx}$ voor de afgeleide en het teken $\int$ voor de integraal.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> G. W. Leibniz, „Nova Methodus pro Maximis et Minimis”, Acta Eruditorum, oktober 1684, p. 467–473. Newtons verhandeling over fluxies van 1671 verscheen pas na zijn dood, in het Engels in 1736 in de vertaling van John Colson.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>GEMIDDELDE VERANDERING</h4><p>Differentiequotiënt, helling van de koorde.</p></div>
+        <div><p>$x^2$ op $[1, 3]$: $\dfrac{9 - 1}{2} = 4$</p></div></div>
+    <div class="b-rueck"><div><h4>MOMENTANE VERANDERING</h4><p>Differentiaalquotiënt $f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$, helling van de raaklijn.</p></div>
+        <div><p>$5t^2$ bij $t = 2$: $20 + 5h \to 20$</p></div></div>
+    <div class="b-rueck"><div><h4>RAAKLIJN</h4><p>$y = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>$x^2$ bij 1: $y = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>AFGELEIDE FUNCTIE</h4><p>Aan elke $x$ de helling koppelen.</p></div>
+        <div><p>$(x^2)' = 2x$, $(x^3)' = 3x^2$, $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>GRAFIEK VAN f′</h4><p>Extremen van $f$ → nulpunten van $f'$; $f$ stijgt ↔ $f' > 0$.</p></div>
+        <div><p>Derdegraads met H en L → parabool</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="5" data-ph="verandering"><p class="b-q-text">Gemiddelde verandering van $f(x) = x^2 + 1$ op $[1, 4]$?</p><div class="b-sol"><p>$\dfrac{17 - 2}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="f′(1) ="><p class="b-q-text">Bepaal $f'(1)$ voor $f(x) = x^3$.</p><div class="b-sol"><p>$3 + 3h + h^2 \to 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Welke lijn raakt $y = x^2$ in $(1, 1)$?</p><div class="b-mc"><button>$y = x$</button><button>$y = 2x + 1$</button><button>$y = 2x - 1$</button></div><div class="b-sol"><p>Helling 2 door $(1, 1)$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="10" data-ph="m/s"><p class="b-q-text">Hoe snel stijgt de bal $h(t) = 20t - 5t^2$ bij $t = 1$?</p><div class="b-sol"><p>10 m/s</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="euro per stuk"><p class="b-q-text">Gemiddelde kostenverandering van $K(x) = 0{,}5x^2 + 10$ tussen 10 en 20 stuks?</p><div class="b-sol"><p>15</p></div></div>
+            <div class="b-q" data-ans="-0,25" data-ph="f′(2) ="><p class="b-q-text">Bepaal $f'(2)$ voor $f(x) = \dfrac{1}{x}$.</p><div class="b-sol"><p>$-\dfrac{1}{4}$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VERANDERINGEN</span><span class="b-lab-what">Koorde, raaklijn, h-methode, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ableitungsfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DE AFGELEIDE FUNCTIE</span><span class="b-lab-what">Afgeleide volgens de definitie, grafiek van f′, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DIFFERENTIAALLAB</span><span class="b-lab-what">Afgeleiden onderzoeken (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · leergebied 1, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+</body>
+</html>
