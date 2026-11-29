@@ -810,11 +810,16 @@ final class PhotoView: NSView {
     override func rightMouseDown(with event: NSEvent) { item.map { $0.owner?.showMenu(for: $0, at: event) } }
 
     /// ⌘Z takes back the last change - a drag, a corner, the arrow keys or a menu command (AppDelegate.undo).
+    /// ⌘A selects every print on the desk (Doc, 29.11.2026: "wenn einer selektiert ist und ich sage Command A, sollen
+    /// bitte alle selektiert werden") - then a drag, the arrow keys, the corners and the right-click menu act on all.
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         let m = event.modifierFlags.intersection([.command, .shift, .option, .control])
-        if m == .command, event.charactersIgnoringModifiers?.lowercased() == "z", let owner = item?.owner {
-            owner.undo()
-            return true
+        if m == .command, let owner = item?.owner {
+            switch event.charactersIgnoringModifiers?.lowercased() {
+            case "z": owner.undo(); return true
+            case "a": owner.selectAll(); return true
+            default: break
+            }
         }
         return super.performKeyEquivalent(with: event)
     }
@@ -1673,6 +1678,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func clearSelection() {
         endCrop()
         for item in items { item.select(false) }
+    }
+
+    /// Every print that can be seen selected (⌘A); hidden ones stay out, as in selectedItems().
+    func selectAll() {
+        endCrop()
+        for item in items { item.select(item.window.isVisible) }
     }
 
     /// The selected prints that can be seen, in their order on the desk.
