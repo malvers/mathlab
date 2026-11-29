@@ -19,6 +19,12 @@ window.BuchNL && BuchNL.add('gleichungen', {
         'Zylinder': 'Cilinder', 'Kegel': 'Kegel', 'Kugel': 'Bol', 'Körper': 'Ruimtefiguur', 'Radius $r$ in cm': 'Straal $r$ in cm',
         'Höhe $h$ in cm': 'Hoogte $h$ in cm', 'Skizze des Körpers': 'Schets van de ruimtefiguur',
         // book nl-6 mathefos11-nl:
+        // ungleichung
+        'Relationszeichen': 'Ongelijkheidsteken',
+        '$a$ (Zahl vor dem $x$)': '$a$ (getal voor de $x$)',
+        '$c$ (rechte Seite)': '$c$ (rechterkant)',
+        'Zahlenstrahl mit der Lösungsmenge': 'Getallenlijn met de oplossingsverzameling',
+        'wahr': 'waar', 'falsch': 'onwaar',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
@@ -38,6 +44,15 @@ window.BuchNL && BuchNL.add('gleichungen', {
         ['Der häufigste Fehler: ', 'De meest gemaakte fout: '], ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. In het plaatje ontbreken dan de twee blauwe rechthoeken, hier '],
         ['Mantellinie $s = ', 'Apothema $s = '],
         // book nl-6 mathefos11-nl:
+        // ungleichung
+        ['heißt $', 'betekent $'],
+        ['Das stimmt für jede Zahl: ', 'Dat klopt voor elk getal: '],
+        ['Das stimmt für keine Zahl: ', 'Dat klopt voor geen enkel getal: '],
+        ['durch eine negative Zahl: Das Zeichen dreht sich um!', 'door een negatief getal: het teken klapt om!'],
+        ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', 'Sleep de <b>controle</b> over de getallenlijn. $x = '],
+        ['$ ist ', '$ is '],
+        [': Die Zahl gehört zur Lösungsmenge.', ': het getal hoort bij de oplossingsverzameling.'],
+        [': Die Zahl gehört nicht dazu.', ': het getal hoort er niet bij.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
