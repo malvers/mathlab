@@ -278,7 +278,21 @@ die Seite nennt sie einmal (kosten, opbrengst, winst). GeoGebra-Befehle englisch
 
 ## mathe13lk-nl (BGY 13 Leistungskurs, block nl-5)
 
-Terms the book adds go here.
+Lorentz, 29.11.2026. Reuses the terms of mathe13-nl and mathe12lk-nl (puntcontrole, winstdrempel, kritiek gebied K …).
+Notation as there: points `P(1, 2, 3)` / `M(3; 0; 3,5)`, intervals `[0, 4]`, sets `K = \{0, \ldots, 9\}`, inner product
+`\vec{a} \cdot \vec{b}`, percent `5\%`, identity matrix `I` (`D_0 = I`). Wahlpflicht = keuzegebied, Lernbereich = leergebied.
+
+| Deutsch | Nederlands |
+|---|---|
+| Hessesche Normalform (HNF) · Normaleneinheitsvektor · Abstand mit Vorzeichen | normaalvorm van Hesse · normaaleenheidsvector · afstand met teken |
+| Ebenenbüschel · Aufpunkt (Ebene der Gerade) | waaier van vlakken · steunpunt |
+| Schnittgerade · Spurgerade · Schnittwinkel · Satteldach · First | snijlijn · snijlijn met een coördinaatvlak · snijhoek · zadeldak · nok |
+| Rotationskörper · Kreisscheibe · Kegelstumpf · Mantellinie · Hohlkörper | omwentelingslichaam · schijf · afgeknotte kegel · beschrijvende lijn · hol lichaam |
+| Drehmatrix · Drehwinkel · gegen den Uhrzeigersinn · längentreu | rotatiematrix · draaihoek · tegen de wijzers van de klok in · lengtebehoudend |
+| Verschiebungssatz · Hochrechnung · Sollwert · Abfüllanlage | verschuivingsformule · extrapolatie · streefwaarde · afvulinstallatie |
+| statistische Sicherheit · rechts-/linksseitig · kritischer Wert | betrouwbaarheid · rechts-/linkszijdig · kritieke waarde |
+| Preisuntergrenze · Cournotscher Punkt · Grenzerlös · Monopol | ondergrens voor de prijs · punt van Cournot · marginale opbrengst · monopolie |
+| Landwirtschaft · Dienstleistung (Leontief) · Eier, Larven, Käfer | landbouw · dienstverlening · eieren, larven, kevers |
 
 ## mathegy12-nl (GY 12, block nl-8)
 
