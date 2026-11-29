@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 13 · Hoofdstuk 4.2 · Significantietoetsen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Hypothesen, kritiek gebied, fout van de 1e en 2e soort. Hoofdstuk 4.2 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 13: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 4.2 · LEERGEBIED 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 4.2 · LEERGEBIED 4 · NOVEMBER · DECEMBER</p>
+            <h1>Significantietoetsen</h1>
+            <p class="b-hero-lead">Een munt geeft in 50 worpen 33 keer kop. Is hij vervalst, of was het toeval? Een medicijn geneest in een onderzoek 72 van de 100 zieken, het oude maar 60%.
+                Werkt het echt beter? Een <b>significantietoets</b> neemt zulke beslissingen volgens een vaste regel en vertelt je precies hoe vaak je je daarbij vergist.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">BESLISSEN BIJ ONZEKERHEID</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="50" data-p="0.5" data-lo="32" data-hi="50" data-step="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>nulhypothese</b> en <b>alternatieve hypothese</b> formuleren, toetsingsgrootheid en <b>significantieniveau</b> vastleggen</li>
+                <li><b>kritiek gebied</b> en <b>grenswaarde</b> bepalen en een <b>beslissingsregel</b> opstellen</li>
+                <li><b>eenzijdige</b> en <b>tweezijdige</b> toetsen uitvoeren, ook met CAS</li>
+                <li><b>fouten van de eerste en de tweede soort</b> onderscheiden en uitleggen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="25" data-ph="μ ="><p class="b-q-text">Verwachtingswaarde van het aantal keer kop bij 50 worpen met een zuivere munt?</p><div class="b-sol"><p>25</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$P(X \ge 32)$ is gelijk aan …</p>
+                <div class="b-mc"><button>$1 - P(X \le 32)$</button><button>$P(X \le 31)$</button><button>$1 - P(X \le 31)$</button></div>
+                <div class="b-sol"><p>De complementaire gebeurtenis van „minstens 32” is „hoogstens 31”.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="procent"><p class="b-q-text">Hoeveel procent is 0,05?</p><div class="b-sol"><p>5%</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">VANAF WANNEER VERVALST?</div>
+            <div class="b-text"><p>Een munt wordt 50 keer opgegooid. Jullie willen beslissen of hij kop bevoordeelt.</p>
+                <ul><li>Vanaf hoeveel keer kop zouden jullie „vervalst” zeggen? Spreek een getal af.</li><li>Hoe vaak zouden jullie daarmee een zuivere munt ten onrechte beschuldigen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">TWEE MANIEREN OM JE TE VERGISSEN</div>
+            <div class="b-text"><p>Een coronatest, een rookmelder, een rechtbank: ze kunnen zich allemaal op twee verschillende manieren vergissen.</p>
+                <ul><li>Beschrijf beide fouten bij elk voorbeeld. Welke is telkens het ergst?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">DE ZUIVERE DOBBELSTEEN</div>
+            <div class="b-text"><p>Met een dobbelsteen wordt 120 keer gegooid; de zes valt 28 keer.</p>
+                <ul><li>Hoeveel zessen verwachten jullie? Is 28 verdacht?</li><li>Zou ook 8 verdacht zijn?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Eenzijdige toetsen" data-toc-k="1" data-toc-short="1 Eenzijdig">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Hypothesen, kritiek gebied, beslissingsregel</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>We nemen eerst aan dat de munt zuiver is: $p = 0{,}5$. Onder die aanname is $X$, het aantal keer kop bij 50 worpen, binomiaal verdeeld met $n = 50$ en $p = 0{,}5$.
+                Heel grote waarden zijn dan zeldzaam: $P(X \ge 32) \approx 0{,}032$, $P(X \ge 31) \approx 0{,}059$.</p></div></div>
+            <div class="b-text"><p>We spreken af: als er 32 keer of vaker kop valt, geloven we niet meer in een zuivere munt. Een zuivere munt zouden we daarmee maar in ongeveer 3,2% van de gevallen ten onrechte verdenken.
+                Die grens leg je vast <b>voordat</b> je gooit.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · SIGNIFICANTIETOETS</div>
+                <div class="b-text">
+                    <p><b>Nulhypothese</b> $H_0\colon p = p_0$ (de bestaande situatie), <b>alternatieve hypothese</b> $H_1$, bijvoorbeeld $p > p_0$ (rechtszijdig) of $p < p_0$ (linkszijdig).</p>
+                    <p><b>Toetsingsgrootheid</b> $X$: het aantal successen in de steekproef, onder $H_0$ binomiaal verdeeld met $n$ en $p_0$. <b>Significantieniveau</b> $\alpha$, meestal 5%.</p>
+                    <p><b>Kritiek gebied</b> $K$: de extreme waarden die onder $H_0$ samen hoogstens de kans $\alpha$ hebben. Rechtszijdig $K = \{k, \ldots, n\}$ met de kleinste $k$
+                        waarvoor $P(X \ge k) \le \alpha$. $k$ heet de <b>grenswaarde</b>.</p>
+                    <p><b>Beslissingsregel:</b> ligt het resultaat in $K$, dan wordt $H_0$ verworpen: het resultaat is <b>significant</b>. Anders wordt $H_0$ niet verworpen.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Wat je wilt aantonen, hoort in $H_1$.</b> Alleen het verwerpen van $H_0$ is namelijk een sterke uitspraak met een bekende kans op een vergissing.</p>
+            <p class="b-note"><b>Niet verworpen</b> betekent niet bewezen. Het betekent alleen: de gegevens zijn niet genoeg om $H_0$ te weerleggen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE SIGNIFICANTIETOETS</div>
+        <p class="b-help" style="margin:0 0 12px">Stel $n$, $p_0$, de soort toets en $\alpha$ in. Rood is het kritieke gebied. Verschuif het waargenomen aantal successen $k$ en lees de beslissing af.</p>
+        <div data-widget="signifikanztest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · HET NIEUWE MEDICIJN</div>
+            <div class="b-text"><p>Een oud medicijn geneest 60%. De fabrikant van een nieuw medicijn beweert dat het beter werkt. In een onderzoek met 100 zieken genezen er 72. Toets met $\alpha = 5\%$.</p></div>
+            <div class="b-sol"><p>$H_0\colon p = 0{,}6$, $H_1\colon p > 0{,}6$, $X$ binomiaal verdeeld met $n = 100$ en $p = 0{,}6$. $P(X \ge 69) \approx 0{,}040 \le 0{,}05$, maar $P(X \ge 68) \approx 0{,}062$. Dus $K = \{69, \ldots, 100\}$.</p>
+                <p>72 ligt in het kritieke gebied: <span class="b-res">$H_0$ wordt verworpen.</span> De betere werking is significant bij een significantieniveau van 5%.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · LINKSZIJDIG</div>
+            <div class="b-text"><p>Een partij beweert 40% steun te hebben. Een tegenstander vermoedt minder en ondervraagt 200 personen. Bepaal het kritieke gebied voor $\alpha = 5\%$.</p></div>
+            <div class="b-sol"><p>$H_0\colon p = 0{,}4$, $H_1\colon p < 0{,}4$. Gezocht is de grootste $k$ met $P(X \le k) \le 0{,}05$: $P(X \le 68) \approx 0{,}047$.
+                <span class="b-res">$K = \{0, \ldots, 68\}$</span>. Pas bij 68 of minder voorstanders is het vermoeden aangetoond.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Formuleer $H_0$ en $H_1$: a) een leverancier garandeert hoogstens 10% afkeur, de koper twijfelt. b) Een leraar vermoedt dat meer dan de helft van de klas het huiswerk overschrijft.</p></div>
+            <div class="b-sol"><p>a) $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$ &nbsp; b) $H_0\colon p = 0{,}5$, $H_1\colon p > 0{,}5$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bij opgave 1 a): de koper controleert 50 onderdelen. Bepaal met het interactieve onderdeel het kritieke gebied voor $\alpha = 5\%$. Hoe beslist hij bij 7 defecte onderdelen?</p></div>
+            <div class="b-sol"><p>$K = \{10, \ldots, 50\}$ ($P(X \ge 10) \approx 0{,}025$, $P(X \ge 9) > 0{,}05$). Bij 7 wordt $H_0$ niet verworpen.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Hoe verandert het kritieke gebied bij de munttoets ($n = 50$, rechtszijdig) als je $\alpha = 1\%$ kiest in plaats van $5\%$? Wat betekent dat voor de beslissing bij 33 keer kop?</p></div>
+            <div class="b-sol"><p>$K = \{34, \ldots, 50\}$ in plaats van $\{32, \ldots\}$. Bij 33 keer kop: significant bij 5%, maar niet bij 1%.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Waarom moet je $\alpha$ en het kritieke gebied vastleggen <b>voordat</b> je de gegevens kent?</p></div>
+            <div class="b-sol"><p>Anders kun je de grens zo leggen dat het gewenste resultaat eruit komt. De opgegeven kans op een vergissing klopt dan niet meer.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="32" data-ph="k ="><p class="b-q-text">Munttoets $n = 50$, $p_0 = 0{,}5$, rechtszijdig, $\alpha = 5\%$: kleinste waarde van het kritieke gebied?</p><div class="b-sol"><p>32</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Het resultaat ligt niet in het kritieke gebied. Dan …</p>
+            <div class="b-mc"><button>is $H_0$ bewezen</button><button>wordt $H_0$ niet verworpen</button><button>is $H_1$ bewezen</button></div>
+            <div class="b-sol"><p>De gegevens zijn niet genoeg om $H_0$ te weerleggen.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Tweezijdige toetsen, fouten van de 1e en 2e soort" data-toc-k="2" data-toc-short="2 Fouten">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Tweezijdige toetsen, fouten van de eerste en de tweede soort</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Is een dobbelsteen zuiver? Verdacht zouden <b>te veel</b> en <b>te weinig</b> zessen zijn. Dus verdeel je $\alpha$ over beide kanten, elk $\tfrac{\alpha}{2}$.</p></div></div>
+            <div class="b-text"><p>Elke beslissing kan fout zijn. Verwerp je $H_0$ terwijl ze klopt, dan is dat een <b>fout van de eerste soort</b>. De kans daarop is hoogstens $\alpha$.
+                Houd je $H_0$ aan terwijl in werkelijkheid een andere $p$ geldt, dan is dat een <b>fout van de tweede soort</b>. De kans $\beta$ daarop hangt af van de ware $p$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · TWEEZIJDIG, FOUTEN VAN DE 1E EN 2E SOORT</div>
+                <div class="b-text">
+                    <p><b>Tweezijdige toets</b> $H_0\colon p = p_0$ tegen $H_1\colon p \neq p_0$: $K = \{0, \ldots, l\} \cup \{r, \ldots, n\}$ met de grootste $l$ waarvoor $P(X \le l) \le \tfrac{\alpha}{2}$, en de kleinste $r$ waarvoor $P(X \ge r) \le \tfrac{\alpha}{2}$.</p>
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th></th><th>$H_0$ is waar</th><th>$H_1$ is waar</th></tr>
+                        <tr><th>$H_0$ verworpen</th><td><b>fout van de 1e soort</b> (hoogstens $\alpha$)</td><td>juist</td></tr>
+                        <tr><th>$H_0$ niet verworpen</th><td>juist</td><td><b>fout van de 2e soort</b> ($\beta$)</td></tr></table></div>
+                    <p>Een kleinere $\alpha$ maakt de fout van de eerste soort zeldzamer, maar de fout van de tweede soort vaker. Beide worden alleen kleiner door een grotere steekproefomvang.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>In de rechtbank:</b> $H_0$ = onschuldig. Fout van de eerste soort: een onschuldige veroordelen. Fout van de tweede soort: een schuldige vrijspreken. De eerste houdt men bewust klein.</p>
+            <p class="b-note"><b>In het interactieve onderdeel:</b> vink „Fout van de tweede soort tonen” aan en kies een ware $p$. Violet is dan de ware verdeling.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · DE DOBBELSTEEN, TWEEZIJDIG</div>
+            <div class="b-text"><p>Met een dobbelsteen wordt 120 keer gegooid. Toets $H_0\colon p = \tfrac16$ (zes) tegen $H_1\colon p \neq \tfrac16$ met $\alpha = 5\%$.</p></div>
+            <div class="b-sol"><p>Aan elke kant $2{,}5\%$: $P(X \le 11) \approx 0{,}014$, $P(X \ge 29) \approx 0{,}022$. <span class="b-res">$K = \{0, \ldots, 11\} \cup \{29, \ldots, 120\}$.</span>
+                28 zessen zijn dus nog niet significant, 8 zessen wel.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · FOUT VAN DE TWEEDE SOORT</div>
+            <div class="b-text"><p>Bij de medicijntoets (voorbeeld 1) geneest het nieuwe middel in werkelijkheid 70%. Hoe groot is de kans dat de toets dat over het hoofd ziet?</p></div>
+            <div class="b-sol"><p>Fout van de tweede soort: $H_0$ wordt niet verworpen, dus $X \le 68$, terwijl $p = 0{,}7$. $\beta = P(X \le 68) \approx 0{,}367$.
+                <span class="b-res">In meer dan één op de drie gevallen</span> zou de verbetering onopgemerkt blijven. Bij $p = 0{,}75$ zou dat nog maar ongeveer 7% zijn.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Beschrijf in de context de fout van de eerste en van de tweede soort bij de medicijntoets.</p></div>
+            <div class="b-sol"><p>Eerste soort: je denkt dat het nieuwe middel beter is, terwijl het niet beter is. Tweede soort: je denkt dat het niet beter is, terwijl het wel beter is.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Een munt wordt 20 keer opgegooid. Bepaal met het interactieve onderdeel het kritieke gebied voor een tweezijdige toets met $\alpha = 5\%$.</p></div>
+            <div class="b-sol"><p>$K = \{0, \ldots, 5\} \cup \{15, \ldots, 20\}$, aan elke kant $\approx 2{,}1\%$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bij de partij uit voorbeeld 2 is de ware steun 35%. Hoe groot is de kans dat de tegenstander haar vermoeden toch niet kan aantonen?</p></div>
+            <div class="b-sol"><p>$\beta = P(X \ge 69)$ met $p = 0{,}35$, $n = 200$: $\approx 0{,}585$. De toets is te zwak voor zulke kleine verschillen; je zou meer ondervraagden nodig hebben.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Probeer in het interactieve onderdeel: hoe verandert $\beta$ bij de medicijntoets (ware $p = 0{,}7$) als je $n$ van 100 naar 200 verhoogt? Verklaar.</p></div>
+            <div class="b-sol"><p>$\beta$ daalt duidelijk (tot ongeveer 0,1). Met meer gegevens worden de verdelingen relatief smaller en overlappen ze minder; de toets maakt beter onderscheid.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$H_0$ is waar, maar wordt verworpen. Dat is …</p>
+            <div class="b-mc"><button>een fout van de eerste soort</button><button>een fout van de tweede soort</button><button>een juiste beslissing</button></div>
+            <div class="b-sol"><p>Fout van de eerste soort, met kans hoogstens $\alpha$.</p></div></div>
+        <div class="b-q" data-ans="29" data-ph="r ="><p class="b-q-text">Dobbelsteentoets uit voorbeeld 3: kleinste waarde van het rechter kritieke gebied?</p><div class="b-sol"><p>29</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Een bedrijf beweert dat 20% van zijn loten wint. Jij vermoedt meer nieten, dus minder dan 20% prijzen. Formuleer de hypothesen.</p></div>
+            <div class="b-sol"><p>$H_0\colon p = 0{,}2$, $H_1\colon p < 0{,}2$ (linkszijdig).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Een munt geeft in 10 worpen 9 keer kop. Toets rechtszijdig met $\alpha = 5\%$.</p></div>
+            <div class="b-sol"><p>$P(X \ge 9) = \tfrac{11}{1024} \approx 0{,}011$, $P(X \ge 8) \approx 0{,}055$. $K = \{9, 10\}$: $H_0$ wordt verworpen.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.1 van klas 12:</b> leg uit waarom „het resultaat is significant, dus $H_0$ is met 95% zekerheid onjuist” een onjuiste uitspraak is.</p></div>
+            <div class="b-sol"><p>$\alpha$ is $P(\text{verwerpen} \mid H_0)$, een voorwaardelijke kans onder de voorwaarde dat $H_0$ geldt. De uitspraak verwisselt die met $P(H_0 \text{ onjuist} \mid \text{verwerpen})$,
+                net als bij de positieve sneltest $P(T^+ \mid Z)$ en $P(Z \mid T^+)$.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: de dame die thee proeft" data-toc-k="X" data-toc-short="Thee">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">DE BEROEMDSTE TOETS VAN DE STATISTIEK</span></div>
+    <h2>De dame die thee proeft</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De Engelse statisticus Ronald A. Fisher vertelt in zijn boek over het opzetten van experimenten over een dame die beweerde aan de smaak te herkennen
+                of eerst de melk of eerst de thee in het kopje was geschonken.</p>
+            <p>Fisher zette de toets zo op: acht kopjes, vier van elke soort, in willekeurige volgorde. De dame moet de vier kopjes „melk eerst” aanwijzen. Gokt ze alleen, dan zijn er
+                $\binom84 = 70$ even waarschijnlijke keuzes, en heeft ze alle vier goed met een kans van maar $\tfrac{1}{70} \approx 1{,}4\%$.
+                Lukt haar dat, dan verwerp je de nulhypothese „ze gokt alleen”. Fisher maakte daarvan het basispatroon van elke significantietoets.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Ronald A. Fisher: The Design of Experiments. Oliver and Boyd, Edinburgh 1935, hoofdstuk 2.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>HYPOTHESEN</h4><p>$H_0\colon p = p_0$; wat je wilt aantonen, staat in $H_1$.</p></div>
+        <div><p>Medicijn: $H_1\colon p > 0{,}6$</p></div></div>
+    <div class="b-rueck"><div><h4>KRITIEK GEBIED</h4><p>Extreme waarden met kans hoogstens $\alpha$ onder $H_0$.</p></div>
+        <div><p>Munt $n = 50$: $\{32, \ldots, 50\}$</p></div></div>
+    <div class="b-rueck"><div><h4>TWEEZIJDIG</h4><p>$\tfrac{\alpha}{2}$ aan elke kant.</p></div>
+        <div><p>Dobbelsteen $n = 120$: $\{0, \ldots, 11\} \cup \{29, \ldots, 120\}$</p></div></div>
+    <div class="b-rueck"><div><h4>FOUTEN VAN DE 1E EN 2E SOORT</h4><p>1e soort: $H_0$ ten onrechte verworpen ($\le \alpha$). 2e soort: $H_0$ ten onrechte aangenomen ($\beta$).</p></div>
+        <div><p>Medicijn, ware $p = 0{,}7$: $\beta \approx 0{,}37$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1</div>
+            <div class="b-q" data-ans="69" data-ph="k ="><p class="b-q-text">Medicijntoets $n = 100$, $p_0 = 0{,}6$, rechtszijdig, $\alpha = 5\%$: grenswaarde?</p><div class="b-sol"><p>69</p></div></div>
+            <div class="b-q" data-ans="68" data-ph="k ="><p class="b-q-text">Partijtoets $n = 200$, $p_0 = 0{,}4$, linkszijdig, $\alpha = 5\%$: grootste waarde van het kritieke gebied?</p><div class="b-sol"><p>68</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$H_1$ is waar, maar $H_0$ wordt niet verworpen. Dat is …</p>
+                <div class="b-mc"><button>een fout van de eerste soort</button><button>een fout van de tweede soort</button><button>juist</button></div>
+                <div class="b-sol"><p>Fout van de tweede soort</p></div></div>
+            <div class="b-q" data-ans="1/70" data-tol="0.0005" data-ph="P ="><p class="b-q-text">Hoe groot is de kans dat de theedame door te gokken alle vier de juiste kopjes kiest?</p><div class="b-sol"><p>$\tfrac{1}{70}$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BORD VAN GALTON</span><span class="b-lab-what">De binomiale verdeling achter elke toets</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 13 · leergebied 4, volgens het leerplan wiskunde van het Berufliches Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+</body>
+</html>
