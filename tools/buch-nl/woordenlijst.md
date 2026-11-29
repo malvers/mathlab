@@ -132,7 +132,39 @@ Normale = helling `m` (wie die Widgets `m_t`, `m_n`), eine Gerade bleibt `y = ax
 
 ## mathe13-nl (BGY 13, block nl-3)
 
-Terms the book adds (Integral, Stammfunktion, Hypothesentest, Gerade/Ebene im Raum …) go here.
+Festgelegt von Brouwer (nl-3, 29.11.2026). Schreibweisen wie in BGY 11/12; neu: Ablehnungsbereich = kritiek gebied mit dem
+Buchstaben `K` (deutsch `\overline{A}`, das Widget `signifikanztest` per Phrase), `X \sim B(n;\, p)` wird ausgeschrieben
+(„binomiaal verdeeld met n = … en p = …“), Skalarprodukt `\cdot` (nl-2), Vektorprodukt `\times`. Geraden behalten `g`, `h`
+mit Parameter `t`, `s`, Ebenen `E` (deutsche Buchstaben, wie die Widgets sie zeichnen); ökonomische Funktionen behalten
+`K`, `E`, `G` (Leinwand-Beschriftung des Widgets `gewinn`), auf der Seite benannt als kosten, opbrengst, winst.
+
+| Deutsch | Nederlands |
+|---|---|
+| Stammfunktion · unbestimmtes / bestimmtes Integral | primitieve functie (primitieve) · onbepaalde / bepaalde integraal |
+| Integrationsregeln · integrieren (ohne Grenzen) | integratieregels · primitiveren |
+| Hauptsatz der Differenzial- und Integralrechnung | hoofdstelling van de integraalrekening |
+| Bestand · rekonstruierter Bestand · Änderungsrate · Zuflussrate | hoeveelheid · gereconstrueerde hoeveelheid · veranderingssnelheid · instroomsnelheid |
+| Intervalladditivität · Linearität · Flächenfunktion | intervallen samenvoegen · lineariteit · oppervlaktefunctie |
+| Flächeninhalt · Differenzfunktion · Schnittstelle | oppervlakte · verschilfunctie · snijpunt (x-coördinaat van een snijpunt) |
+| Rechteck- / Trapezmethode · Streifen · Stützstelle · Mittelwert einer Funktion | rechthoek- / trapeziummethode · strook · steunpunt · gemiddelde van een functie |
+| Keplersche Fassregel | vatenregel van Kepler |
+| Grundgesamtheit · Stichprobe · Umfang · repräsentativ · zufällig | populatie · steekproef · omvang · representatief · aselect |
+| Schätz- / Testproblem · Stichprobenmittel · Stichprobenvarianz | schattings- / toetsingsprobleem · steekproefgemiddelde · steekproefvariantie |
+| Signifikanztest · Nullhypothese · Gegenhypothese · Testgröße | significantietoets · nulhypothese · alternatieve hypothese · toetsingsgrootheid |
+| Signifikanzniveau · Ablehnungsbereich · kritischer Wert · Entscheidungsregel | significantieniveau · kritiek gebied `K` · grenswaarde · beslissingsregel |
+| links- / rechts- / zweiseitig · signifikant · verwerfen | linkszijdig / rechtszijdig / tweezijdig · significant · verwerpen |
+| Fehler 1. / 2. Art | fout van de eerste / tweede soort |
+| Parametergleichung / Parameterform · Stützvektor · Richtungsvektor · Spannvektor | vectorvoorstelling · steunvector · richtingsvector · richtingsvector (van een vlak) |
+| Punktprobe · Spurpunkte (Gerade / Ebene) | puntcontrole · snijpunten met de coördinaatvlakken / met de assen |
+| Normalenvektor · Vektorprodukt (Kreuzprodukt) · Komponente | normaalvector · uitproduct · kental |
+| Koordinatengleichung · Achsenabschnittsform | vergelijking van het vlak · assenvergelijking |
+| Lagebeziehung · identisch · parallel · schneidend · windschief | onderlinge ligging · samenvallend · evenwijdig · snijdend · kruisend |
+| Schnittwinkel · Grundfläche G · Mantel · Oberfläche O · Volumen V · Spitze | hoek · grondvlak G · manteloppervlakte · (totale) oppervlakte O · inhoud V · top |
+| Pyramidenstumpf · Grundkante | afgeknotte piramide · ribbe van het grondvlak |
+| Funktionenschar · Ortskurve | familie van functies · toppenkromme |
+| Kosten · Erlös · Gewinn · Fixkosten · Grenzkosten · Stückkosten | kosten · opbrengst · winst · vaste kosten · marginale kosten · kosten per stuk |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Betriebsoptimum | winstdrempel (break-evenpunt) · winstgrens · maximale winst · bedrijfsoptimum |
+| Abiturvorbereitung · Gebiet · Operatoren | Abiturvoorbereiding · gebied · opdrachtwoorden |
 
 ## mathe12lk-nl (BGY 12 Leistungskurs, block nl-4)
 
