@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 · Hoofdstuk 1.1 · Limieten en continuïteit | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Gedrag op oneindig, limiet in een punt, rekenregels voor limieten, continuïteit. Hoofdstuk 1.1 van het interactieve leerboek Wiskunde · Gymnasium 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 1.1 · LEERGEBIED 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 1.1 · LEERGEBIED 1 · AUGUSTUS · SEPTEMBER</p>
+            <h1>Limieten en continuïteit</h1>
+            <p class="b-hero-lead">Hete thee koelt af, maar nooit tot onder kamertemperatuur. Een medicijn verdwijnt beetje bij beetje uit het bloed. Een bacteriekweek groeit
+                tot er geen ruimte meer is. Zulke processen naderen een <b>limiet</b>. Je leert limieten van functies te bepalen, op oneindig en in een punt,
+                en wat het betekent dat een functie <b>continu</b> is. Dat is het fundament van de hele differentiaalrekening.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">1 LAB</span><span class="b-chip">GESCHIEDENIS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["20+70*exp(-0.1*x)"]' data-labels='["T(t)"]' data-lat="[6]" data-x="0,60" data-y="0,100" data-hl="20" data-pts="[[0,90]]" data-xl="t in min" data-yl="T in °C" data-h="240" data-aria="Afkoelingskromme van thee die de kamertemperatuur van 20 graden nadert"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>het <b>gedrag op oneindig</b> van veeltermfuncties, gebroken functies en exponentiële functies bepalen</li>
+                <li><b>horizontale asymptoten</b> geven en in de context verklaren</li>
+                <li><b>linker- en rechterlimieten</b> in een punt berekenen, ook in punten die niet tot het domein horen</li>
+                <li>de <b>rekenregels voor limieten</b> toepassen</li>
+                <li>beslissen of een functie in een punt <b>continu</b> is, en discontinuïteiten herkennen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="0,001" data-ph="getal"><p class="b-q-text">Schrijf $\dfrac{1}{1000}$ als kommagetal.</p><div class="b-sol"><p>0,001</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Hoe schrijf je $x^2 - 9$ als product?</p><div class="b-mc"><button>$(x - 3)^2$</button><button>$(x - 3)(x + 3)$</button><button>$(x - 9)(x + 1)$</button></div><div class="b-sol"><p>Het bijzondere product $a^2 - b^2 = (a - b)(a + b)$.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="getal"><p class="b-q-text">Welk getal nadert de rij $a_n = 20 + \dfrac{70}{n}$ voor grote $n$?</p><div class="b-sol"><p>20, want $\dfrac{70}{n}$ wordt willekeurig klein.</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Wat geldt voor $2^{-x}$ als $x$ steeds groter wordt?</p><div class="b-mc"><button>Het wordt willekeurig klein, maar blijft positief.</button><button>Het wordt negatief.</button><button>Het groeit onbegrensd.</button></div><div class="b-sol"><p>$2^{-x} = \dfrac{1}{2^x}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HOE KOUD WORDT DE THEE?</div>
+            <div class="b-text"><p>Thee is 90 °C, de kamer 20 °C. Een model voor de temperatuur na $t$ minuten is $T(t) = 20 + 70 \cdot e^{-0{,}1t}$.</p>
+                <ul><li>Bereken $T(10)$, $T(30)$, $T(60)$ en $T(120)$. Wat valt je op?</li><li>Wordt de thee ooit precies 20 °C? Wordt hij kouder?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET GAT IN DE GRAFIEK</div>
+            <div class="b-text"><p>Gegeven is $f(x) = \dfrac{x^2 - 4}{x - 2}$.</p>
+                <ul><li>Maak een tabel voor $x = 1{,}9$; $1{,}99$; $1{,}999$ en $x = 2{,}1$; $2{,}01$; $2{,}001$.</li><li>Wat gebeurt er bij $x = 2$? Teken de grafiek.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">WIE GROEIT HET SNELST?</div>
+            <div class="b-text"><p>Vergelijk $x^3$, $x^{10}$ en $2^x$ voor $x = 10$, $50$, $100$.</p>
+                <ul><li>Wie wint op de lange duur? Wie ligt in het begin voor?</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MACHTEN</span><span class="b-lab-what">Machtsfuncties en hun verloop (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Gedrag op oneindig" data-toc-k="1" data-toc-short="1 Oneindig">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Gedrag op oneindig</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Na 10 minuten is de thee $T(10) \approx 45{,}8$ °C, na 30 minuten $23{,}5$ °C, na een uur $20{,}2$ °C.
+                De term $70 \cdot e^{-0{,}1t}$ wordt steeds kleiner, maar blijft positief. De temperatuur komt dus willekeurig dicht bij 20, zonder die te bereiken.
+                Je schrijft $\lim\limits_{t \to \infty} T(t) = 20$ en noemt de lijn $T = 20$ een <b>horizontale asymptoot</b>.</p></div></div>
+            <div class="b-text"><p>Voor het gedrag van een functie voor zeer grote (of zeer kleine) $x$ telt alleen wat „aan het eind wint”.
+                Bij veeltermfuncties is dat de term met de hoogste macht, bij breuken de vergelijking van de graden van teller en noemer,
+                en een exponentiële functie wint van elke macht.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LIMIETEN VOOR x → ±∞</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to \infty} f(x) = g$ betekent: de functiewaarden komen willekeurig dicht bij het getal $g$, als $x$ maar groot genoeg is. Dan is $y = g$ een <b>horizontale asymptoot</b>.</p>
+                    <p><b>Veeltermfunctie:</b> de term met de hoogste macht beslist: $f(x) \to \pm\infty$. Voorbeeld: $-2x^4 + x \to -\infty$ voor $x \to \pm\infty$.</p>
+                    <p><b>Gebroken functie</b> $\dfrac{a_n x^n + \ldots}{b_m x^m + \ldots}$: graad van de teller kleiner: limiet 0 · gelijke graad: limiet $\dfrac{a_n}{b_m}$ · graad van de teller groter: geen eindige limiet.</p>
+                    <p><b>Exponentieel:</b> $e^{-x} \to 0$ voor $x \to \infty$; $e^x$ groeit sneller dan elke macht, daarom $x^n e^{-x} \to 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Rekentruc:</b> deel bij breuken teller en noemer door de hoogste macht van de noemer: $\dfrac{2x^2 - 5}{x^2 + 1} = \dfrac{2 - \frac{5}{x^2}}{1 + \frac{1}{x^2}} \to \dfrac{2}{1}$.</p>
+            <p class="b-note"><b>Geen limiet:</b> $\sin x$ schommelt altijd tussen −1 en 1 en nadert dus geen vast getal. Ook „$\to \infty$” is geen limiet in strikte zin, alleen een manier van zeggen.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE LIMIET OP HET SPOOR</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een functie en de richting „$x \to \infty$”. Met de schuifregelaar ga je stap voor stap verder naar buiten: de tabel laat zien hoe de functiewaarden de limiet naderen.</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · GEBROKEN FUNCTIE</div>
+            <div class="b-text"><p>Bepaal $\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$ en de horizontale asymptoot.</p></div>
+            <div class="b-sol"><p>Deel door $x$: $\dfrac{6 + \frac{1}{x}}{2 - \frac{3}{x}} \to \dfrac{6}{2} = 3$.</p>
+                <p><span class="b-res">Limiet 3, asymptoot $y = 3$</span>, voor $x \to -\infty$ net zo.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · BEGRENSDE GROEI</div>
+            <div class="b-text"><p>Een populatie groeit volgens $N(t) = \dfrac{500}{1 + 9e^{-0{,}5t}}$. Welke waarde nadert ze? Hoe groot is ze aan het begin?</p></div>
+            <div class="b-sol"><p>$e^{-0{,}5t} \to 0$, dus de noemer nadert 1: <span class="b-res">$N(t) \to 500$</span>.</p>
+                <p>Aan het begin: $N(0) = \dfrac{500}{10} = 50$. De populatie groeit van 50 tot bijna 500; de grens 500 heet de <b>verzadigingswaarde</b>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal de limiet voor $x \to \infty$: a) $\dfrac{3x + 1}{x}$ &nbsp; b) $\dfrac{4x}{x^2 + 1}$ &nbsp; c) $\dfrac{2x^2 - 5}{x^2 + 1}$ &nbsp; d) $5 - 2e^{-x}$</p></div>
+            <div class="b-sol"><p>a) 3 &nbsp; b) 0 &nbsp; c) 2 &nbsp; d) 5</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hoe gedragen de functies zich voor $x \to \infty$ en $x \to -\infty$? a) $x^3 - 100x^2$ &nbsp; b) $-2x^4 + x$ &nbsp; c) $e^x$</p></div>
+            <div class="b-sol"><p>a) $+\infty$ respectievelijk $-\infty$ &nbsp; b) beide keren $-\infty$ &nbsp; c) $+\infty$ respectievelijk limiet 0</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Geef alle horizontale asymptoten: a) $f(x) = 2 + \dfrac{1}{x^2}$ &nbsp; b) $g(x) = \dfrac{x}{x + 1}$ &nbsp; c) $h(x) = \dfrac{x^2}{x + 1}$</p></div>
+            <div class="b-hint"><p>Bij c) is de graad van de teller groter dan de graad van de noemer.</p></div>
+            <div class="b-sol"><p>a) $y = 2$ &nbsp; b) $y = 1$ &nbsp; c) geen, $|h(x)|$ groeit onbegrensd</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>De concentratie van een werkzame stof in het bloed is $c(t) = \dfrac{8t}{t^2 + 4}$ (in mg/l, $t$ in uren). Wat geldt op de lange duur? Hoe groot is ze na 2 uur?</p></div>
+            <div class="b-sol"><p>$c(t) \to 0$, de stof wordt afgebroken. $c(2) = \dfrac{16}{8} = 2$ mg/l.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Geef een gebroken functie waarvan de grafiek voor $x \to \pm\infty$ de asymptoot $y = -3$ heeft en die bij $x = 0$ de waarde 1 aanneemt.</p></div>
+            <div class="b-hint"><p>Aanzet $f(x) = \dfrac{-3x^2 + b}{x^2 + 1}$.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld $f(x) = \dfrac{-3x^2 + 1}{x^2 + 1}$: kopcoëfficiënten $\dfrac{-3}{1}$, en $f(0) = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$.</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{x \to \infty} x \cdot e^{-x}$.</p><div class="b-sol"><p>0: de exponentiële functie wint.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Welke functie heeft voor $x \to \infty$ de limiet 500?</p><div class="b-mc"><button>$500 \cdot e^{0{,}1x}$</button><button>$500x$</button><button>$\dfrac{500}{1 + 9e^{-x}}$</button></div><div class="b-sol"><p>De noemer nadert 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Limiet in een punt, continuïteit" data-toc-k="2" data-toc-short="2 Continuïteit">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Limiet in een punt en continuïteit</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \dfrac{x^2 - 4}{x - 2}$ is bij $x = 2$ niet gedefinieerd, want daar staat $\dfrac{0}{0}$. De tabel laat echter zien:
+                van links ($1{,}9$; $1{,}99$; $1{,}999$) en van rechts ($2{,}1$; $2{,}01$; $2{,}001$) komen de functiewaarden willekeurig dicht bij 4.
+                De reden: voor $x \neq 2$ is $\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$. De grafiek is de lijn $y = x + 2$ met een <b>gat</b> (perforatie) in $(2, 4)$.</p></div></div>
+            <div class="b-text"><p>Bij de limiet in een punt $x_0$ gaat het niet om $f(x_0)$, maar alleen om de waarden in de buurt.
+                Je nadert van links en van rechts. Zijn beide limieten gelijk en passen ze bij de functiewaarde, dan is de functie daar <b>continu</b>:
+                aanschouwelijk kun je de grafiek op die plek tekenen zonder je pen van het papier te halen.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LIMIET IN EEN PUNT, CONTINUÏTEIT</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to x_0} f(x) = g$, als de linkerlimiet en de rechterlimiet bestaan en allebei gelijk zijn aan $g$.</p>
+                    <p><b>Rekenregels voor limieten:</b> bestaan $\lim f = a$ en $\lim g = b$, dan geldt $\lim (f \pm g) = a \pm b$, $\lim (f \cdot g) = a \cdot b$ en $\lim \dfrac{f}{g} = \dfrac{a}{b}$ voor $b \neq 0$.</p>
+                    <p>$f$ heet in het punt $x_0$ <b>continu</b>, als $f(x_0)$ gedefinieerd is en $\lim\limits_{x \to x_0} f(x) = f(x_0)$ geldt.</p>
+                    <p><b>Discontinuïteiten:</b> sprongen (linker- en rechterlimiet verschillend), polen (de waarden groeien onbegrensd), gaten (limiet bestaat, maar is niet gelijk aan de functiewaarde, of $f(x_0)$ is niet gedefinieerd).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Vuistregel:</b> veeltermfuncties, $e^x$, $\sin x$ en $\sqrt{x}$ (voor $x \geq 0$) zijn overal continu. Daar mag je voor de limiet gewoon invullen.</p>
+            <p class="b-note"><b>Een knik mag:</b> $|x|$ heeft bij 0 een knik, maar is continu. Continu betekent niet glad.</p>
+            <p class="b-note"><b>Met het CAS:</b> limit(f(x), x, 2) geeft de limiet; met de toevoeging voor „van links” of „van rechts” ook linker- en rechterlimieten.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GATEN, POLEN EN SPRONGEN</div>
+        <p class="b-help" style="margin:0 0 12px">Kies $\dfrac{x^2 - 1}{x - 1}$ of $\dfrac{2x + 1}{x - 1}$ en nader het punt 1. Waar is er een limiet, waar niet?</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · VEREENVOUDIGEN</div>
+            <div class="b-text"><p>Bepaal $\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$.</p></div>
+            <div class="b-sol"><p>Invullen geeft $\dfrac{0}{0}$. Ontbinden in factoren: $x^3 + 1 = (x + 1)(x^2 - x + 1)$.</p>
+                <p>Voor $x \neq -1$ blijft $x^2 - x + 1$ over, dus <span class="b-res">limiet $(-1)^2 + 1 + 1 = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · CONTINU MAKEN</div>
+            <div class="b-text"><p>$f(x) = x + a$ voor $x < 1$ en $f(x) = 2x$ voor $x \geq 1$. Voor welke $a$ is $f$ in het punt 1 continu?</p></div>
+            <div class="b-sol"><p>Rechts en in het punt zelf: $f(1) = 2$. Links: $\lim\limits_{x \to 1^-} (x + a) = 1 + a$.</p>
+                <p>Continu als $1 + a = 2$: <span class="b-res">$a = 1$</span>. Voor elke andere $a$ maakt de grafiek een sprong.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bepaal: a) $\lim\limits_{x \to 2} (x^2 + 1)$ &nbsp; b) $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$ &nbsp; c) $\lim\limits_{x \to 0} \dfrac{x^2 + 2x}{x}$ &nbsp; d) $\lim\limits_{x \to 4} \sqrt{x}$</p></div>
+            <div class="b-sol"><p>a) 5 &nbsp; b) 6 &nbsp; c) 2 &nbsp; d) 2</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Er geldt $\lim\limits_{x \to x_0} f(x) = 3$ en $\lim\limits_{x \to x_0} g(x) = -2$. Bepaal de limiet van a) $f \cdot g$ &nbsp; b) $2f - g$ &nbsp; c) $\dfrac{f}{g}$.</p></div>
+            <div class="b-sol"><p>a) −6 &nbsp; b) 8 &nbsp; c) $-\dfrac{3}{2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Onderzoek $f(x) = \dfrac{1}{x}$ en $g(x) = \dfrac{1}{(x - 3)^2}$ in de punten die niet tot hun domein horen: hoe gedragen de waarden zich van links en van rechts?</p></div>
+            <div class="b-sol"><p>$f$: links $\to -\infty$, rechts $\to +\infty$ (pool met tekenwisseling). $g$: van beide kanten $\to +\infty$ (pool zonder tekenwisseling).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een parkeergarage kost € 2 voor elk begonnen uur. Schets de functie parkeerduur → prijs voor de eerste vier uur. Waar is ze discontinu?</p></div>
+            <div class="b-sol"><p>Trapfunctie: € 2 tot en met 1 uur, dan € 4 enzovoort. Sprongen bij 1, 2 en 3 uur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bepaal $\lim\limits_{h \to 0} \dfrac{(2 + h)^2 - 4}{h}$. Wat betekent de uitkomst voor de grafiek van $y = x^2$ in het punt 2?</p></div>
+            <div class="b-hint"><p>Haakjes wegwerken en door $h$ delen.</p></div>
+            <div class="b-sol"><p>$\dfrac{4h + h^2}{h} = 4 + h \to 4$. Dat is de helling van de raaklijn aan de standaardparabool in het punt $(2, 4)$: precies daarover gaat hoofdstuk 1.2.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="4" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{x \to 2} \dfrac{x^2 - 4}{x - 2}$.</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Voor welke $a$ is $f(x) = x + a$ ($x < 1$), $f(x) = 2x$ ($x \geq 1$) continu?</p><div class="b-sol"><p>$a = 1$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Welke functie is bij $x = 0$ discontinu?</p><div class="b-mc"><button>$f(x) = 1$ voor $x < 0$, $f(x) = 2$ voor $x \geq 0$</button><button>$f(x) = |x|$</button><button>$f(x) = e^x$</button></div><div class="b-sol"><p>De sprongfunctie heeft een verschillende linker- en rechterlimiet.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef de punten buiten het domein, de verticale en de horizontale asymptoten van $f(x) = \dfrac{2x + 1}{x - 1}$.</p></div>
+            <div class="b-sol"><p>Niet gedefinieerd bij $x = 1$, daar een pool, verticale asymptoot $x = 1$, horizontale asymptoot $y = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 10:</b> de rij $a_n = \dfrac{n + 1}{n}$ hoort bij de functie $f(x) = \dfrac{x + 1}{x}$. Bepaal de limiet van de rij en verklaar die met de functie.</p></div>
+            <div class="b-sol"><p>$a_n = 1 + \dfrac{1}{n} \to 1$; net zo $f(x) \to 1$ voor $x \to \infty$. Rijen zijn functies op de natuurlijke getallen.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>De tabel voor $\dfrac{\sin x}{x}$ bij $x = 0{,}1$; $0{,}01$; $0{,}001$ geeft ongeveer $0{,}9983$; $0{,}99998$; $0{,}9999998$. Wat vermoed je voor $x \to 0$? Is de functie bij 0 continu?</p></div>
+            <div class="b-sol"><p>Limiet 1. Bij 0 is ze niet gedefinieerd, dus daar niet continu; stel je $f(0) = 1$, dan wordt ze continu (op te heffen gat).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Thee koelt af volgens $T(t) = 20 + 70e^{-0{,}1t}$. Na hoeveel tijd is hij nog maar 1 °C warmer dan de kamer? Los op met de logaritme uit klas 10.</p></div>
+            <div class="b-sol"><p>$70e^{-0{,}1t} = 1 \Rightarrow t = \dfrac{\ln 70}{0{,}1} \approx 42{,}5$ minuten.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Achilles en de schildpad" data-toc-k="X" data-toc-short="Achilles">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">FILOSOFIE EN GESCHIEDENIS</span></div>
+    <h2>Achilles en de schildpad</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De Griekse filosoof Zeno van Elea beweerde rond 450 v.Chr.: de snelle Achilles kan een langzame loper met voorsprong nooit inhalen.
+                Want als Achilles het startpunt van de ander bereikt, is die al een stukje verder; bereikt hij dat punt, dan is de ander weer een stukje verder, enzovoort, oneindig vaak.</p>
+            <p>Met limieten is het raadsel opgelost. Achilles loopt 10 m/s, de schildpad 1 m/s, haar voorsprong is 100 m. De deelstukken zijn 100 m, 10 m, 1 m, 0,1 m, …
+                Hun som is $100 + 10 + 1 + 0{,}1 + \ldots = 111{,}1\ldots = \dfrac{1000}{9}$ m, dus eindig. Na $\dfrac{100}{9} \approx 11{,}1$ seconden heeft Achilles de schildpad ingehaald.
+                Oneindig veel stappen kunnen samen een eindige afstand en een eindige tijd opleveren.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> de geschriften van Zeno zijn verloren gegaan. Zijn argument is overgeleverd door Aristoteles in de „Physica”, boek VI, hoofdstuk 9 (239b). Daar gaat het alleen over een langzamere loper; de schildpad kwam pas in latere navertellingen.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>OP ONEINDIG</h4><p>Veeltermfunctie: de hoogste macht beslist. Breuk: graden vergelijken. $e^x$ wint van elke macht.</p></div>
+        <div><p>$\dfrac{2x^2 - 5}{x^2 + 1} \to 2$ · $x e^{-x} \to 0$</p></div></div>
+    <div class="b-rueck"><div><h4>ASYMPTOTEN</h4><p>Horizontaal: $y = g$ bij limiet $g$. Verticaal: $x = x_0$ bij een pool.</p></div>
+        <div><p>$\dfrac{2x + 1}{x - 1}$: $y = 2$ en $x = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>LIMIET IN EEN PUNT</h4><p>Van links en van rechts naderen; bij $\tfrac{0}{0}$ eerst vereenvoudigen.</p></div>
+        <div><p>$\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$</p></div></div>
+    <div class="b-rueck"><div><h4>REKENREGELS VOOR LIMIETEN</h4><p>Som, product en quotiënt (noemer niet 0) van de limieten.</p></div>
+        <div><p>$f \to 3$, $g \to -2$: $f \cdot g \to -6$</p></div></div>
+    <div class="b-rueck"><div><h4>CONTINUÏTEIT</h4><p>$\lim\limits_{x \to x_0} f(x) = f(x_0)$. Discontinu: sprong, pool, gat.</p></div>
+        <div><p>Parkeertarief: sprongen bij elk vol uur</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="2" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{x \to \infty} \dfrac{4x^2 - x}{2x^2 + 3}$.</p><div class="b-sol"><p>2</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{x \to 5} \dfrac{x^2 - 25}{x - 5}$.</p><div class="b-sol"><p>$x + 5 \to 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Hoe gedraagt $f(x) = x^3$ zich voor $x \to -\infty$?</p><div class="b-mc"><button>$f(x) \to \infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>Oneven exponent: het teken blijft.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="20" data-ph="°C"><p class="b-q-text">Welke temperatuur nadert $T(t) = 20 + 70e^{-0{,}1t}$?</p><div class="b-sol"><p>20 °C</p></div></div>
+            <div class="b-q" data-ans="42,5" data-tol="0.1" data-ph="minuten"><p class="b-q-text">Wanneer is $T(t) = 21$? (op één decimaal)</p><div class="b-sol"><p>$t = 10 \ln 70 \approx 42{,}5$ min</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="limiet"><p class="b-q-text">Bepaal $\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$.</p><div class="b-sol"><p>3</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-grenzwerte-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LIMIETEN OP ONEINDIG</span><span class="b-lab-what">Asymptoten en gedrag op lange termijn, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-grenzwert-stetigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LIMIET EN CONTINUÏTEIT</span><span class="b-lab-what">Rekenregels, gaten, sprongen, 20 opgaven (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Grundkurs · leergebied 1, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+</body>
+</html>

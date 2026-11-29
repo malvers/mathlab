@@ -19,6 +19,7 @@ window.BuchNL && BuchNL.add('gy11', {
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Samengestelde functie met de raaklijn in een verschuifbaar punt',
         // book nl-5 mathe13lk-nl:
         // book nl-9 mathegy11-nl:
+        'Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung': 'Omslagafbeelding: koorden die een raaklijn naderen, raaklijnen van de methode van Newton op weg naar een nulpunt, een vlak dat door een lijn wordt doorboord, en de staven van een binomiale verdeling',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11/*)
