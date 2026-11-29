@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 12 · Hoofdstuk 5.1 · Primitieven en integreren | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Terugdifferentiëren, basisintegralen, integratieregels, lineaire samenstellingen, CAS. Hoofdstuk 5.1 van het interactieve leerboek Wiskunde · Gymnasium 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 5.1 · LEERGEBIED 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 5.1 · LEERGEBIED 5 · AUGUSTUS · SEPTEMBER</p>
+            <h1>Primitieven en integreren</h1>
+            <p class="b-hero-lead">Vorig schooljaar heb je bij elke functie de afgeleide bepaald. Nu gaat het achteruit: welke functie heeft <b>deze</b> afgeleide?
+                Zo wordt uit de snelheid de plaats, uit een instroomsnelheid de hoeveelheid water. Je leert de <b>basisintegralen</b> en de regels waarmee je sommen,
+                veelvouden en lineaire samenstellingen integreert, met de hand en met het CAS.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">3 WIDGETS</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/3-x+1.2","x^3/3-x","x^3/3-x-1.2"]' data-labels='["F₁","F₂","F₃"]' data-lat="[1.9,1.9,1.9]" data-x="-2.6,2.6" data-y="-2.6,2.8" data-h="240" data-aria="Drie primitieven van dezelfde functie, ten opzichte van elkaar omhoog en omlaag verschoven"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>primitieven</b> vinden, controleren door te differentiëren en de <b>onbepaalde integraal</b> opschrijven</li>
+                <li>de <b>basisintegralen</b> van machten met rationale exponenten, van $\mathrm{e}^x$, $\tfrac1x$, $\sin x$ en $\cos x$</li>
+                <li>met de <b>factorregel en somregel</b> samengestelde functies integreren</li>
+                <li><b>lineaire samenstellingen</b> zoals $\mathrm{e}^{2x+1}$ integreren en uitkomsten van het <b>CAS</b> interpreteren</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="4" data-ph="f′(1) ="><p class="b-q-text">$f(x) = x^4$: hoe groot is $f'(1)$?</p><div class="b-sol"><p>$f'(x) = 4x^3$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="exponent"><p class="b-q-text">$\sqrt{x}$ als macht geschreven is $x^r$. Hoe groot is $r$?</p><div class="b-sol"><p>$\sqrt{x} = x^{\frac12}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="factor"><p class="b-q-text">$\left(\mathrm{e}^{3x}\right)' = k \cdot \mathrm{e}^{3x}$. Hoe groot is $k$?</p><div class="b-sol"><p>Kettingregel: afgeleide van de binnenste functie $3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Wat is de afgeleide van $\sin x$?</p><div class="b-mc"><button>$-\cos x$</button><button>$\cos x$</button><button>$-\sin x$</button></div><div class="b-sol"><p>$(\sin x)' = \cos x$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ACHTERUIT DIFFERENTIËREN</div>
+            <div class="b-text"><p>Zoek bij elke functie een functie waarvan zij de afgeleide is: $3x^2$, $2x$, $7$, $\cos x$, $\mathrm{e}^x$.</p>
+                <ul><li>Vinden jullie steeds meer dan één oplossing? Hoe verschillen jullie oplossingen?</li><li>Hoe gaat het met $x^5$ of met $x^{10}$? Formuleer een regel.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">VAN SNELHEIDSMETER NAAR AFSTAND</div>
+            <div class="b-text"><p>Een fietser vertrekt bij het plaatsnaambord en rijdt steeds sneller: na $t$ seconden geeft de snelheidsmeter $v(t) = 0{,}5t$ meter per seconde aan.</p>
+                <ul><li>Hoe ver is hij na $4$ seconden gekomen? Teken $v$ en zoek in het diagram naar de afstand.</li><li>Welke functie $s(t)$ heeft de afgeleide $0{,}5t$ en $s(0) = 0$?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE KETTINGREGEL TE SLIM AF</div>
+            <div class="b-text"><p>Gezocht is een functie met de afgeleide $\mathrm{e}^{2x}$.</p>
+                <ul><li>Differentieer $\mathrm{e}^{2x}$. Wat is er te veel?</li><li>Repareer je aanpak. Probeer hetzelfde met $\cos(3x)$ en met $(2x + 1)^3$.</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INTEGRALEN</span><span class="b-lab-what">Oppervlakten onder krommen (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Primitieve en onbepaalde integraal" data-toc-k="1" data-toc-short="1 Primitieve">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Primitieve functie en onbepaalde integraal</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Welke functie heeft de afgeleide $2x$? $x^2$, maar ook $x^2 + 1$ en $x^2 - 7$: bij het differentiëren valt elke constante weg,
+                bij het terugrekenen ken je haar niet. Alle oplossingen hebben de vorm $x^2 + C$. Hun grafieken zijn ten opzichte van elkaar omhoog en omlaag verschoven; op elke plaats hebben ze dezelfde helling.</p></div></div>
+            <div class="b-text"><p>Een functie $F$ met $F'(x) = f(x)$ heet een <b>primitieve</b> van $f$. Integreren is dus het omgekeerde van differentiëren.
+                Heb je één primitieve gevonden, dan ken je ze meteen allemaal: twee primitieven van dezelfde functie verschillen alleen een constante.
+                Het geheel van alle primitieven heet de <b>onbepaalde integraal</b>.</p>
+                <p>Of een primitieve klopt, controleer je altijd op dezelfde manier: <b>differentiëren</b>. Komt er $f$ uit, dan is ze goed.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · PRIMITIEVE EN ONBEPAALDE INTEGRAAL</div>
+                <div class="b-text">
+                    <p>$F$ is een <b>primitieve</b> van $f$ als $F'(x) = f(x)$ voor alle $x$.</p>
+                    <p>Met $F$ is ook elke functie $F + C$ een primitieve, en op een interval zijn er geen andere. $C$ heet de <b>integratieconstante</b>.</p>
+                    <p><b>Onbepaalde integraal:</b> $\displaystyle\int f(x)\,\mathrm{d}x = F(x) + C$ &nbsp; Spreek uit: „integraal van $f(x)$ naar $\mathrm{d}x$”.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>De notatie</b> komt van Leibniz: de $\int$ is een uitgerekte S van „summa” (som). Waarom, zie je in hoofdstuk 5.2.</p>
+            <p class="b-note"><b>Hellingen aflezen:</b> waar $f$ positief is, stijgt elke primitieve $F$; waar $f$ van teken wisselt, heeft $F$ een extreem.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · F EN ZIJN PRIMITIEVEN</div>
+        <p class="b-help" style="margin:0 0 12px">Boven een primitieve $F$ met verschuifbare constante $C$ en haar raaklijn, onder $f$. De helling van $F$ op elke plek is daar de waarde van $f$, hoe groot $C$ ook is.</p>
+        <div data-widget="stammfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · CONTROLEREN DOOR TE DIFFERENTIËREN</div>
+            <div class="b-text"><p>Is $F(x) = x^3 - 2x + 5$ een primitieve van $f(x) = 3x^2 - 2$? En $G(x) = x^3 - x^2$?</p></div>
+            <div class="b-sol"><p>$F'(x) = 3x^2 - 2 = f(x)$ ✔ De $5$ valt bij het differentiëren weg.</p>
+                <p>$G'(x) = 3x^2 - 2x \neq f(x)$: <span class="b-res">$F$ wel, $G$ niet</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · DOOR EEN PUNT</div>
+            <div class="b-text"><p>Bepaal de primitieve van $f(x) = 2x + 3$ waarvan de grafiek door $P(1, 6)$ gaat.</p></div>
+            <div class="b-sol"><p>Alle primitieven: $F(x) = x^2 + 3x + C$. Puntcontrole: $F(1) = 1 + 3 + C = 6$, dus $C = 2$.</p>
+                <p><span class="b-res">$F(x) = x^2 + 3x + 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Controleer door te differentiëren of $F$ een primitieve van $f$ is: a) $F(x) = x^4 + 1$, $f(x) = 4x^3$ &nbsp; b) $F(x) = -\cos x$, $f(x) = \sin x$ &nbsp; c) $F(x) = x^2 - 3$, $f(x) = x^2$</p></div>
+            <div class="b-sol"><p>a) ja &nbsp; b) ja, $(-\cos x)' = \sin x$ &nbsp; c) nee, $F'(x) = 2x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef drie verschillende primitieven van $f(x) = 2x$ en schets hun grafieken in één assenstelsel.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld $x^2$, $x^2 + 1$, $x^2 - 5$: drie standaardparabolen, verticaal ten opzichte van elkaar verschoven.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de primitieve van $f(x) = 6x^2 - 4$ waarvan de grafiek door $P(1, 3)$ gaat.</p></div>
+            <div class="b-sol"><p>$F(x) = 2x^3 - 4x + C$, $F(1) = -2 + C = 3$: <span class="b-res">$F(x) = 2x^3 - 4x + 5$</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$F$ is een primitieve van $f(x) = x^2 - 4$. Op welke plaatsen heeft $F$ een extreem? Van welke soort?</p></div>
+            <div class="b-hint"><p>$F' = f$: extremen van $F$ liggen bij nulpunten van $f$ met tekenwisseling.</p></div>
+            <div class="b-sol"><p>$f(x) = 0$ bij $x = \pm 2$. Bij $-2$ wisselt $f$ van $+$ naar $-$: maximum van $F$. Bij $2$ van $-$ naar $+$: minimum.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een lift gaat met de snelheid $v(t) = 4t$ (in m/s) vanaf $10$ m hoogte omhoog, zolang $t \le 2$. Bepaal zijn hoogte $s(t)$. Hoe hoog is hij na $2$ seconden?</p></div>
+            <div class="b-hint"><p>De hoogte is een primitieve van de snelheid: $s'(t) = v(t)$.</p></div>
+            <div class="b-sol"><p>$s(t) = 2t^2 + C$ met $s(0) = 10$: $s(t) = 2t^2 + 10$. Na $2$ s: <span class="b-res">$18$ m</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="8" data-ph="F(2) ="><p class="b-q-text">De primitieve $F$ van $f(x) = 2x$ gaat door $(1, 5)$. Hoe groot is $F(2)$?</p><div class="b-sol"><p>$F(x) = x^2 + 4$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="factor"><p class="b-q-text">$\int x^3\,\mathrm{d}x = k \cdot x^4 + C$. Hoe groot is $k$?</p><div class="b-sol"><p>$\tfrac14$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Twee primitieven van dezelfde functie …</p><div class="b-mc"><button>zijn altijd gelijk.</button><button>verschillen een factor.</button><button>verschillen een constante.</button></div><div class="b-sol"><p>$F$ en $F + C$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Integreren zonder hulpmiddelen" data-toc-k="2" data-toc-short="2 Basisintegralen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Basisintegralen en integratieregels</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij het differentiëren van $x^n$ daalt de exponent met $1$ en schuift hij als factor naar voren. Achteruit betekent dat: exponent met $1$ <b>verhogen</b>
+                en door de <b>nieuwe</b> exponent <b>delen</b>. Controle voor $x^4$: $\left(\tfrac{x^5}{5}\right)' = \tfrac{5x^4}{5} = x^4$ ✔</p></div></div>
+            <div class="b-text"><p>De regel geldt voor elke exponent behalve $-1$, dus ook voor wortels en breuken, als je ze eerst als macht schrijft: $\sqrt{x} = x^{\frac12}$, $\tfrac{1}{x^2} = x^{-2}$.
+                Bij $r = -1$ zou er een nul in de noemer staan. Dat gat vult de logaritme: $(\ln x)' = \tfrac1x$.</p>
+                <p>Net als bij het differentiëren mag je <b>term voor term</b> integreren, en een constante <b>factor</b> blijft gewoon staan.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · BASISINTEGRALEN EN REGELS</div>
+                <div class="b-text">
+                    <p><b>Machtsregel:</b> $\displaystyle\int x^r\,\mathrm{d}x = \frac{x^{r+1}}{r+1} + C$ voor elk rationaal getal $r \neq -1$</p>
+                    <p>$\displaystyle\int \frac1x\,\mathrm{d}x = \ln|x| + C$ · $\displaystyle\int \mathrm{e}^x\,\mathrm{d}x = \mathrm{e}^x + C$ · $\displaystyle\int \sin x\,\mathrm{d}x = -\cos x + C$ · $\displaystyle\int \cos x\,\mathrm{d}x = \sin x + C$</p>
+                    <p><b>Factorregel:</b> $\int k \cdot f(x)\,\mathrm{d}x = k \cdot \int f(x)\,\mathrm{d}x$ · <b>Somregel:</b> $\int \big(f(x) + g(x)\big)\,\mathrm{d}x = \int f(x)\,\mathrm{d}x + \int g(x)\,\mathrm{d}x$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Waarom $|x|$?</b> Voor $x < 0$ is $\ln x$ niet gedefinieerd, maar $\left(\ln(-x)\right)' = \tfrac{-1}{-x} = \tfrac1x$. De absolute waarde dekt beide kanten af.</p>
+            <p class="b-note"><b>Let op:</b> voor producten bestaat geen zo eenvoudige regel. $\int x \cdot x\,\mathrm{d}x$ is niet $\tfrac{x^2}{2} \cdot \tfrac{x^2}{2}$: eerst haakjes wegwerken, $\int x^2\,\mathrm{d}x = \tfrac{x^3}{3} + C$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · INTEGREERTRAINER</div>
+        <p class="b-help" style="margin:0 0 12px">Typ een primitieve in, bijvoorbeeld <code>x^4/4 - 3x</code>, <code>2/3 x^(3/2)</code> of <code>-cos(x)</code>. Het boek controleert of die alleen een constante verschilt van een juiste oplossing; een „+ C” mag je erachter zetten.</p>
+        <div data-widget="integrieren" data-kinds="potenz summe wurzel exsin mix"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · WORTELS EN BREUKEN</div>
+            <div class="b-text"><p>Bereken $\displaystyle\int \left(4x^3 - 3\sqrt{x} + \frac{2}{x^2}\right)\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>Als machten: $4x^3 - 3x^{\frac12} + 2x^{-2}$. Term voor term: $4 \cdot \tfrac{x^4}{4} - 3 \cdot \tfrac{x^{3/2}}{3/2} + 2 \cdot \tfrac{x^{-1}}{-1}$.</p>
+                <p><span class="b-res">$x^4 - 2x^{\frac32} - \dfrac{2}{x} + C$</span>. Controle: $\left(-2x^{\frac32}\right)' = -3x^{\frac12}$ ✔, $\left(-2x^{-1}\right)' = 2x^{-2}$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · E-MACHT, LOGARITME, SINUS</div>
+            <div class="b-text"><p>Bereken $\displaystyle\int \left(2\mathrm{e}^x - 3\sin x + \frac1x\right)\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$2\mathrm{e}^x - 3 \cdot (-\cos x) + \ln|x|$, dus</p>
+                <p><span class="b-res">$2\mathrm{e}^x + 3\cos x + \ln|x| + C$</span>. Controle: $(3\cos x)' = -3\sin x$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int (x^3 + 2x)\,\mathrm{d}x$ &nbsp; b) $\int 5\,\mathrm{d}x$ &nbsp; c) $\int (6x^2 - 4x + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac14 x^4 + x^2 + C$ &nbsp; b) $5x + C$ &nbsp; c) $2x^3 - 2x^2 + x + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int \sqrt{x}\,\mathrm{d}x$ &nbsp; b) $\int \tfrac{1}{x^3}\,\mathrm{d}x$ &nbsp; c) $\int 3\cos x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac23 x^{\frac32} + C$ &nbsp; b) $-\dfrac{1}{2x^2} + C$ &nbsp; c) $3\sin x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $\displaystyle\int \frac{x^2 + 1}{x}\,\mathrm{d}x$ voor $x > 0$.</p></div>
+            <div class="b-hint"><p>Splits de breuk eerst in twee termen.</p></div>
+            <div class="b-sol"><p>$\int \left(x + \tfrac1x\right)\mathrm{d}x = \tfrac12 x^2 + \ln x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $\int (x + 2)^2\,\mathrm{d}x$ na het wegwerken van de haakjes. Sanne schrijft in plaats daarvan $\tfrac13 (x + 2)^3 + C$. Heeft ze gelijk?</p></div>
+            <div class="b-sol"><p>$\int (x^2 + 4x + 4)\,\mathrm{d}x = \tfrac13 x^3 + 2x^2 + 4x + C$. Sannes oplossing is ook goed: $\tfrac13 (x + 2)^3 = \tfrac13 x^3 + 2x^2 + 4x + \tfrac83$, ze verschilt alleen de constante $\tfrac83$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bepaal de functie $f$ met $f''(x) = 6x$, $f'(0) = -3$ en $f(0) = 2$. Wat valt je op aan $f(1)$?</p></div>
+            <div class="b-hint"><p>Twee keer integreren, na elke stap de constante met de voorwaarde bepalen.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 + C_1 = 3x^2 - 3$, $f(x) = x^3 - 3x + C_2 = x^3 - 3x + 2$. $f(1) = 0$ en $f'(1) = 0$: <span class="b-res">$x = 1$ is een dubbel nulpunt</span>, $f(x) = (x - 1)^2 (x + 2)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="2/3" data-tol="0.005" data-ph="factor"><p class="b-q-text">$\int \sqrt{x}\,\mathrm{d}x = k \cdot x^{\frac32} + C$. Hoe groot is $k$?</p><div class="b-sol"><p>Delen door $\tfrac32$: $\tfrac23$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="F(e) ="><p class="b-q-text">$F$ is de primitieve van $\tfrac1x$ met $F(1) = 0$. Hoe groot is $F(\mathrm{e})$?</p><div class="b-sol"><p>$F(x) = \ln x$, $\ln \mathrm{e} = 1$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$\int \sin x\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$-\cos x + C$</button><button>$\cos x + C$</button><button>$-\sin x + C$</button></div><div class="b-sol"><p>Controle: $(-\cos x)' = \sin x$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Lineaire samenstelling en CAS" data-toc-k="3" data-toc-short="3 Samenstelling, CAS">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Lineaire samenstellingen en integreren met het CAS</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Eerste poging voor $\int \mathrm{e}^{2x}\,\mathrm{d}x$: $\mathrm{e}^{2x}$. De controle levert met de kettingregel $2\mathrm{e}^{2x}$ op, twee keer zo veel als gewenst.
+                Dus halveren: $\left(\tfrac12 \mathrm{e}^{2x}\right)' = \mathrm{e}^{2x}$ ✔ De afgeleide $2$ van de binnenste functie wordt door de factor $\tfrac12$ weer opgeheven.</p></div></div>
+            <div class="b-text"><p>Dat werkt altijd als de binnenste functie <b>lineair</b> is, dus $ax + b$: je integreert de buitenste functie en deelt door $a$.
+                Bij andere binnenste functies lukt de truc niet, want dan is de afgeleide van de binnenste functie geen constante.</p>
+                <p>Een <b>CAS</b> integreert ook lastige termen. Het laat wel meestal de $+ C$ weg en herleidt soms anders dan jij. Twee verschillende uitkomsten
+                kunnen toch allebei goed zijn, als ze alleen een constante verschillen. Dat controleer je met de afgeleide of met het verschil.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LINEAIRE SAMENSTELLING</div>
+                <div class="b-text">
+                    <p>Is $F$ een primitieve van $f$ en $a \neq 0$, dan geldt $$\int f(ax + b)\,\mathrm{d}x = \frac1a\,F(ax + b) + C$$</p>
+                    <p>$\displaystyle\int \mathrm{e}^{ax+b}\,\mathrm{d}x = \frac1a\,\mathrm{e}^{ax+b} + C$ · $\displaystyle\int \sin(ax + b)\,\mathrm{d}x = -\frac1a \cos(ax + b) + C$ · $\displaystyle\int (ax + b)^n\,\mathrm{d}x = \frac{(ax + b)^{n+1}}{a\,(n + 1)} + C$ voor $n \neq -1$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Op het CAS:</b> roep de opdracht voor de onbepaalde integraal aan, voer term en variabele in. Bevestig de uitkomst altijd door te differentiëren; dat kan het CAS ook.</p>
+            <p class="b-note"><b>Grenzen:</b> voor $\mathrm{e}^{-x^2}$ bestaat geen primitieve uit de bekende functies. Ook een CAS vindt er geen; het kan alleen numeriek rekenen, zie keuzegebied W.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · LINEAIRE SAMENSTELLINGEN</div>
+        <p class="b-help" style="margin:0 0 12px">Hier komen alleen binnenste functies van de vorm $ax + b$. Schrijf bijvoorbeeld <code>e^(3x-1)/3</code>, <code>-cos(2x+1)/2</code> of <code>(2x+1)^4/8</code>.</p>
+        <div data-widget="integrieren" data-kinds="linear"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · DE BINNENSTE AFGELEIDE COMPENSEREN</div>
+            <div class="b-text"><p>Bereken a) $\int \mathrm{e}^{3x - 1}\,\mathrm{d}x$ &nbsp; b) $\int (2x - 5)^4\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>a) $a = 3$: <span class="b-res">$\tfrac13 \mathrm{e}^{3x-1} + C$</span></p>
+                <p>b) $a = 2$, $n = 4$: <span class="b-res">$\dfrac{(2x - 5)^5}{10} + C$</span>. Controle: $\tfrac{5 (2x-5)^4 \cdot 2}{10} = (2x - 5)^4$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · HET CAS REKENT ANDERS</div>
+            <div class="b-text"><p>Voor $\int \sin(2x)\,\mathrm{d}x$ geeft een CAS $\sin^2 x$. Met de hand krijg je $-\tfrac12 \cos(2x)$. Wie heeft gelijk?</p></div>
+            <div class="b-sol"><p>Allebei. Met $\cos(2x) = 1 - 2\sin^2 x$ is $-\tfrac12 \cos(2x) = \sin^2 x - \tfrac12$.</p>
+                <p><span class="b-res">De uitkomsten verschillen de constante $\tfrac12$.</span> Controle: $(\sin^2 x)' = 2\sin x \cos x = \sin(2x)$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int \mathrm{e}^{2x}\,\mathrm{d}x$ &nbsp; b) $\int \cos(3x)\,\mathrm{d}x$ &nbsp; c) $\int (x + 1)^5\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac12 \mathrm{e}^{2x} + C$ &nbsp; b) $\tfrac13 \sin(3x) + C$ &nbsp; c) $\tfrac16 (x + 1)^6 + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int \mathrm{e}^{-x}\,\mathrm{d}x$ &nbsp; b) $\int \sin(\pi x)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $-\mathrm{e}^{-x} + C$ &nbsp; b) $-\tfrac{1}{\pi} \cos(\pi x) + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $\displaystyle\int \frac{1}{2x + 1}\,\mathrm{d}x$ voor $x > -\tfrac12$.</p></div>
+            <div class="b-sol"><p>Buitenste functie $\tfrac1u$ met $\ln|u|$, binnenste afgeleide $2$: $\tfrac12 \ln(2x + 1) + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken $\int \sqrt{4x + 1}\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\sqrt{u} = u^{\frac12}$ heeft de primitieve $\tfrac23 u^{\frac32}$, delen door $4$: $\tfrac16 (4x + 1)^{\frac32} + C$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een CAS geeft voor $\int (x - 1)^2\,\mathrm{d}x$ de uitkomst $\tfrac13 x^3 - x^2 + x$, Thijs heeft $\tfrac13 (x - 1)^3$. Laat zien dat beide goed zijn, en bepaal de constante die ze verschillen. Waarom vergist Thijs zich daarentegen met $\int \mathrm{e}^{x^2}\,\mathrm{d}x = \dfrac{\mathrm{e}^{x^2}}{2x} + C$?</p></div>
+            <div class="b-sol"><p>$\tfrac13 (x - 1)^3 = \tfrac13 x^3 - x^2 + x - \tfrac13$: verschil $\tfrac13$. Bij $\mathrm{e}^{x^2}$ is de binnenste functie niet lineair. De controle met de quotiëntregel levert niet $\mathrm{e}^{x^2}$ op, maar $\mathrm{e}^{x^2} - \dfrac{\mathrm{e}^{x^2}}{2x^2}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,25" data-ph="factor"><p class="b-q-text">$\int \mathrm{e}^{4x}\,\mathrm{d}x = k \cdot \mathrm{e}^{4x} + C$. Hoe groot is $k$?</p><div class="b-sol"><p>$\tfrac14$</p></div></div>
+        <div class="b-q" data-ans="0,5" data-ph="factor"><p class="b-q-text">$\int \cos(2x)\,\mathrm{d}x = k \cdot \sin(2x) + C$. Hoe groot is $k$?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Welke functie is een primitieve van $(2x + 1)^3$?</p><div class="b-mc"><button>$\tfrac18 (2x + 1)^4$</button><button>$\tfrac14 (2x + 1)^4$</button><button>$6 (2x + 1)^2$</button></div><div class="b-sol"><p>Delen door $4$ en door $2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $\displaystyle\int \left(3x^2 - \frac2x + \mathrm{e}^x\right)\mathrm{d}x$ voor $x > 0$.</p></div>
+            <div class="b-sol"><p>$x^3 - 2\ln x + \mathrm{e}^x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 11:</b> $F$ is een primitieve van $f(x) = x^2 - 2x - 3$. Bepaal de extremen en de buigpunten van $F$ zonder $F$ op te stellen.</p></div>
+            <div class="b-sol"><p>$f(x) = (x - 3)(x + 1)$. Bij $x = -1$ wisselt $f$ van $+$ naar $-$: maximum van $F$; bij $x = 3$ minimum. Buigpunt van $F$: extreem van $f$, $f'(x) = 2x - 2 = 0$, dus $x = 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Welke van de functies $F_1(x) = \sin^2 x$, $F_2(x) = -\cos^2 x$, $F_3(x) = \tfrac12 \sin^2 x$ zijn primitieven van $f(x) = \sin(2x)$? Licht toe.</p></div>
+            <div class="b-sol"><p>$F_1' = 2\sin x \cos x = \sin(2x)$ ✔, $F_2' = 2\cos x \sin x = \sin(2x)$ ✔, $F_3' = \sin x \cos x = \tfrac12 \sin(2x)$ ✘. $F_1$ en $F_2$ verschillen $1$, want $\sin^2 x + \cos^2 x = 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een trein trekt vanuit stilstand op met de constante versnelling $a(t) = 0{,}5$ m/s². Bepaal $v(t)$ en $s(t)$ met $v(0) = 0$ en $s(0) = 0$. Wanneer heeft hij $1$ km afgelegd, en hoe snel rijdt hij dan?</p></div>
+            <div class="b-sol"><p>$v(t) = 0{,}5t$, $s(t) = 0{,}25t^2$. $0{,}25t^2 = 1000$: $t \approx 63{,}2$ s, dan $v \approx 31{,}6$ m/s, <span class="b-res">ongeveer $114$ km/h</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Newton en Leibniz" data-toc-k="X" data-toc-short="Newton, Leibniz">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Newton, Leibniz en de strijd om de eerste plaats</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De differentiaal- en integraalrekening zijn door twee mannen onafhankelijk van elkaar uitgevonden. Isaac Newton in Engeland noemde zijn methode „fluxies”.
+                Hij schreef ze in 1671 op, maar ze werd pas in 1736 gedrukt, lang na zijn dood. Gottfried Wilhelm Leibniz, in 1646 geboren in Leipzig, schreef op
+                21 november 1675 in een aantekening voor het eerst $\int f(x)\,\mathrm{d}x$. In 1684 publiceerde hij de differentiaalrekening in het Leipziger tijdschrift
+                <i>Acta Eruditorum</i>; in 1686 verscheen daar ook zijn integraalteken.</p>
+            <p>Later verweten Newtons aanhangers Leibniz dat hij had overgeschreven. De Royal Society in Londen stelde een commissie in, waarvan het rapport begin 1713 Newton gelijk gaf.
+                Geschreven had het, zonder zijn naam, Newton zelf: hij was sinds 1703 voorzitter van het genootschap. Tegenwoordig gelden beiden als uitvinders. Doorgezet heeft zich echter
+                de notatie van Leibniz: de $\int$ en de $\mathrm{d}x$ die je in dit hoofdstuk gebruikt.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> MacTutor History of Mathematics, University of St Andrews: biografieën „Gottfried Wilhelm von Leibniz” en „Isaac Newton”.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>PRIMITIEVE</h4><p>$F' = f$; alle primitieven: $F + C$</p></div>
+        <div><p>$\int (2x + 3)\,\mathrm{d}x = x^2 + 3x + C$, controle door te differentiëren</p></div></div>
+    <div class="b-rueck"><div><h4>MACHTSREGEL</h4><p>$\int x^r\,\mathrm{d}x = \tfrac{x^{r+1}}{r+1} + C$, $r \neq -1$</p></div>
+        <div><p>$\int \sqrt{x}\,\mathrm{d}x = \tfrac23 x^{\frac32} + C$, $\int x^{-2}\,\mathrm{d}x = -\tfrac1x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>BASISINTEGRALEN</h4><p>$\tfrac1x \to \ln|x|$, $\mathrm{e}^x \to \mathrm{e}^x$, $\sin x \to -\cos x$, $\cos x \to \sin x$</p></div>
+        <div><p>$\int \left(2\mathrm{e}^x - 3\sin x\right)\mathrm{d}x = 2\mathrm{e}^x + 3\cos x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>LINEAIRE SAMENSTELLING</h4><p>$\int f(ax + b)\,\mathrm{d}x = \tfrac1a F(ax + b) + C$</p></div>
+        <div><p>$\int \mathrm{e}^{3x-1}\,\mathrm{d}x = \tfrac13 \mathrm{e}^{3x-1} + C$</p></div></div>
+    <div class="b-rueck"><div><h4>CAS</h4><p>Uitkomsten mogen een constante verschillen.</p></div>
+        <div><p>$\sin^2 x$ en $-\tfrac12 \cos(2x)$: verschil $\tfrac12$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="5" data-ph="C ="><p class="b-q-text">$F(x) = 2x^3 - 4x + C$ moet door $(1, 3)$ gaan. Hoe groot is $C$?</p><div class="b-sol"><p>$-2 + C = 3$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="factor"><p class="b-q-text">$\int \tfrac{2}{x^2}\,\mathrm{d}x = \tfrac{k}{x} + C$. Hoe groot is $k$?</p><div class="b-sol"><p>$2 \cdot \tfrac{x^{-1}}{-1}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\int \cos x\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$-\sin x + C$</button><button>$\sin x + C$</button><button>$\cos x + C$</button></div><div class="b-sol"><p>$(\sin x)' = \cos x$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,1" data-ph="factor"><p class="b-q-text">$\int (2x - 5)^4\,\mathrm{d}x = k \cdot (2x - 5)^5 + C$. Hoe groot is $k$?</p><div class="b-sol"><p>$\tfrac{1}{2 \cdot 5}$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="constante"><p class="b-q-text">Welke constante verschillen $\sin^2 x$ en $-\tfrac12 \cos(2x)$?</p><div class="b-sol"><p>$\cos(2x) = 1 - 2\sin^2 x$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="meter"><p class="b-q-text">$v(t) = 4t$, start op $10$ m hoogte: hoe hoog is de lift na $2$ s?</p><div class="b-sol"><p>$s(t) = 2t^2 + 10$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-auftakt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INTRODUCTIE</span><span class="b-lab-what">Differentiaalrekening uit klas 11 herhalen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-stammfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PRIMITIEVE</span><span class="b-lab-what">Primitieven vinden en controleren (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-grundintegrale.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BASISINTEGRALEN</span><span class="b-lab-what">Integreren zonder hulpmiddelen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-integrieren-cas.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MET HULPMIDDELEN</span><span class="b-lab-what">Lineaire samenstellingen en CAS (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 12, Grundkurs · leergebied 5, volgens het leerplan wiskunde van het Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-nl/analysis.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-nl/integral.js"></script>
+</body>
+</html>

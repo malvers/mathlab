@@ -80,6 +80,11 @@ window.BuchNL && BuchNL.add('analysis', {
         // break-evenpunt, Gewinngrenze = winstgrens, Gewinnmaximum = maximale winst, Stück = stuks
         'Bei diesem Preis wird nie Gewinn gemacht.': 'Bij deze prijs wordt nooit winst gemaakt.', 'Kein positives Gewinnmaximum.': 'Geen positieve maximale winst.',
         // book nl-8 mathegy12-nl:
+        // the cover of the start page (GY 12)
+        'Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor':
+            'Omslag: een oppervlakte onder een kromme met trapezia, een histogram met rood kritiek gebied, een lijn door een vlak met de snijhoek en de normaalvector',
+        // integrieren (lb5-1): the kinds and the input
+        'Lineare Verkettung': 'Lineaire samenstelling', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'bijv. x^3/3 - 2x of -cos(2x)/2',
         // book nl-9 mathegy11-nl:
     },
     phrase: [
@@ -194,6 +199,9 @@ window.BuchNL && BuchNL.add('analysis', {
         // gewinn
         // gewinn: money after a formula is "euro" ($G \\approx 440$ €.)
         // book nl-8 mathegy12-nl:
+        // integrieren (lb5-1): Stammfunktion = primitieve
+        ['Bestimme eine Stammfunktion: $f(x) = ', 'Bepaal een primitieve: $f(x) = '],
+        ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Nog niet. Differentieer je oplossing ter controle. Tip: '],
         // book nl-9 mathegy11-nl:
     ],
     rule: [
