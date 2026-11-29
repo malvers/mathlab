@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde FOS 11 · Hoofdstuk W · Financiële wiskunde | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Samengestelde interest, spaarplannen, lineaire aflossing en annuïteiten. Hoofdstuk W van het interactieve leerboek Wiskunde · Fachoberschule 11: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK W · KEUZEGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK W · KEUZEGEBIED 2 · MEI</p>
+            <h1>Financiële wiskunde</h1>
+            <p class="b-hero-lead">Sparen, lenen, afbetalen: iedereen sluit ooit een spaarrekening af, een telefoonabonnement met afbetaling of een lening.
+                In dit hoofdstuk zie je waarom <b>samengestelde interest</b> zo krachtig is, hoe een <b>spaarplan</b> groeit en hoe een <b>lening</b> jaar na jaar wordt afgelost.
+                Daarna kun je aanbiedingen vergelijken voordat je tekent.</p>
+            <div class="b-chips"><span class="b-chip">6 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">SPREADSHEET</span><span class="b-chip">ECONOMIE</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5000*1.03^x","5000*(1+0.03*x)"]' data-labels='["samengestelde interest","enkelvoudige interest"]' data-lat="[24, 30]" data-x="-1.5,40" data-y="-500,17500" data-pts="[[20,9030.56],[20,8000]]" data-xl="jaren" data-yl="euro" data-h="240" data-aria="Kapitaal met samengestelde en met enkelvoudige interest over 40 jaar"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>rente berekenen voor jaren en dagen, <b>samengestelde interest</b> beschrijven met de groeifactor $q$</li>
+                <li>eindkapitaal, <b>contante waarde</b>, rentepercentage en looptijd bepalen</li>
+                <li>regelmatige betalingen berekenen: <b>spaarplan</b>, <b>lineaire aflossing</b> en <b>annuïteitenaflossing</b></li>
+                <li>een <b>aflossingsschema</b> opstellen met een spreadsheet en aanbiedingen vergelijken</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="1,03" data-ph="factor"><p class="b-q-text">Met welke factor vermenigvuldig je bij een toename van 3%?</p><div class="b-sol"><p>$1 + \tfrac{3}{100} = 1{,}03$</p></div></div>
+            <div class="b-q" data-ans="1,21" data-ph="Getal"><p class="b-q-text">Bereken $1{,}1^2$.</p><div class="b-sol"><p>$1{,}21$</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="euro"><p class="b-q-text">Hoeveel is 1,5% van € 3000?</p><div class="b-sol"><p>$3000 \cdot 0{,}015 = 45$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Getal"><p class="b-q-text">Bereken $4^{\frac12}$.</p><div class="b-sol"><p>$\sqrt4 = 2$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HET CADEAU VAN OMA</div>
+            <div class="b-text"><p>Bij de geboorte zet oma € 5000 vast tegen 3% rente. Het geld wordt uitbetaald op je twintigste.</p>
+                <ul><li>Hoeveel is het dan als de rente elk jaar wordt opgenomen? Hoeveel als er ook rente over de rente komt?</li><li>Hoe lang duurt het tot het geld verdubbeld is?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ELKE MAAND € 100</div>
+            <div class="b-text"><p>Iemand spaart van zijn leerlingenloon elk jaar € 1200 en zet dat vast tegen 3%.</p>
+                <ul><li>Schat: hoeveel is er na 10 jaar? Meer of minder dan € 13.000?</li><li>Maak een tabel: jaar, kapitaal aan het begin, rente, inleg, kapitaal aan het eind.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TWEE LENINGEN</div>
+            <div class="b-text"><p>Voor € 10.000 tegen 6% rente en een looptijd van 5 jaar zijn er twee modellen: elk jaar € 2000 aflossing plus rente, of elk jaar hetzelfde termijnbedrag.</p>
+                <ul><li>Bij welk model betaal je in totaal minder rente? Welk is aan het begin makkelijker te betalen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Renteberekening en samengestelde interest" data-toc-k="1" data-toc-short="1 Rente">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Renteberekening en samengestelde interest</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Het cadeau van oma: wordt de rente elk jaar opgenomen, dan levert het jaarlijks € 150 op, na 20 jaar dus € 3000 rente, samen € 8000.
+                Blijft de rente staan, dan wordt er elk jaar met $1{,}03$ vermenigvuldigd: $5000 \cdot 1{,}03^{20} \approx 9030{,}56$ euro. Meer dan € 1000 extra, alleen omdat rente weer rente oplevert.</p></div></div>
+            <div class="b-text"><p>Samengestelde interest is groei met een constante <b>factor</b>. De berekeningen met procenten en machten uit hoofdstuk 1.1 zijn alles wat je daarvoor nodig hebt.
+                Voor looptijden korter dan een jaar rekenen Duitse banken vaak met 30 dagen per maand en 360 dagen per jaar.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · RENTE EN SAMENGESTELDE INTEREST</div>
+                <div class="b-text">
+                    <p><b>Rente per jaar:</b> $Z = K \cdot \tfrac{p}{100}$ · <b>rente per dag:</b> $Z = K \cdot \tfrac{p}{100} \cdot \tfrac{t}{360}$ ($t$ dagen)</p>
+                    <p><b>Samengestelde interest:</b> $K_n = K_0 \cdot q^n$ met de <b>groeifactor</b> $q = 1 + \tfrac{p}{100}$</p>
+                    <p><b>Contante waarde</b> (terugrekenen): $K_0 = \dfrac{K_n}{q^n}$ · <b>rentepercentage</b> uit $q = \sqrt[n]{\dfrac{K_n}{K_0}}$ · <b>looptijd</b> met de GR (tabel) of $n = \dfrac{\log\left(\frac{K_n}{K_0}\right)}{\log q}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Vuistregel van 72:</b> bij $p\%$ rente verdubbelt een kapitaal in ongeveer $72 : p$ jaar.</p>
+            <p class="b-note"><b>Verband met economie en recht:</b> banken moeten het effectieve jaarlijkse rentepercentage opgeven. Daar zitten alle kosten in en het maakt aanbiedingen vergelijkbaar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · SAMENGESTELDE OF ENKELVOUDIGE INTEREST</div>
+        <p class="b-help" style="margin:0 0 12px">Stel beginkapitaal, rentepercentage en looptijd in. Het verschil tussen de gele en de turquoise staven is de rente over de rente.</p>
+        <div data-widget="zins"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · EINDKAPITAAL</div>
+            <div class="b-text"><p>€ 5000 wordt 20 jaar vastgezet tegen 3%. Bereken het eindkapitaal met en zonder samengestelde interest.</p></div>
+            <div class="b-sol"><p>Met samengestelde interest: $K_{20} = 5000 \cdot 1{,}03^{20} \approx$ <span class="b-res">$9030{,}56$ euro</span>.</p>
+                <p>Zonder: $5000 + 20 \cdot 150 = 8000$ euro.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · RENTEPERCENTAGE EN LOOPTIJD</div>
+            <div class="b-text"><p>a) Welk rentepercentage verdubbelt een kapitaal in 12 jaar? b) Hoe lang duurt de verdubbeling bij 4%?</p></div>
+            <div class="b-sol"><p>a) $q^{12} = 2 \Rightarrow q = \sqrt[12]{2} \approx 1{,}0595$, dus <span class="b-res">ongeveer 5,95%</span>.</p>
+                <p>b) $1{,}04^n = 2$: de tabel van de GR laat $1{,}04^{17} \approx 1{,}95$ en $1{,}04^{18} \approx 2{,}03$ zien. Na <span class="b-res">18 jaar</span> is het verdubbeld ($n \approx 17{,}7$).</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>€ 2400 wordt vastgezet tegen 2,5%. Hoeveel rente is er het eerste jaar? Hoe groot is het kapitaal na 5 jaar met samengestelde interest?</p></div>
+            <div class="b-sol"><p>$Z = 60$ euro · $K_5 = 2400 \cdot 1{,}025^5 \approx 2715{,}38$ euro</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hoeveel rente levert € 3000 tegen 4% op in 90 dagen?</p></div>
+            <div class="b-sol"><p>$3000 \cdot 0{,}04 \cdot \tfrac{90}{360} = 30$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hoeveel moet je nu vastzetten tegen 3,5% om over 10 jaar € 10.000 te hebben?</p></div>
+            <div class="b-sol"><p>$K_0 = \dfrac{10\,000}{1{,}035^{10}} \approx 7089{,}19$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een kapitaal groeit in 8 jaar van € 4000 naar € 5000. Tegen welk rentepercentage stond het vast?</p></div>
+            <div class="b-sol"><p>$q = \sqrt[8]{1{,}25} \approx 1{,}0283$, dus ongeveer 2,83%.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bank A betaalt 3% per jaar. Bank B betaalt elke maand 0,25%, de rente wordt maandelijks bijgeschreven en levert zelf ook rente op. Welke aanbieding is beter?</p></div>
+            <div class="b-sol"><p>B: $1{,}0025^{12} \approx 1{,}0304$, dus effectief 3,04% per jaar. <span class="b-res">B is iets beter.</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="9030,56" data-tol="0.01" data-ph="euro"><p class="b-q-text">Tot welk bedrag groeit € 5000 in 20 jaar bij 3% samengestelde interest?</p><div class="b-sol"><p>$5000 \cdot 1{,}03^{20}$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="euro"><p class="b-q-text">Hoeveel rente levert € 3000 tegen 4% op in 90 dagen?</p><div class="b-sol"><p>€ 30</p></div></div>
+        <div class="b-q" data-ans="7089,19" data-tol="0.01" data-ph="euro"><p class="b-q-text">Welk bedrag groeit bij 3,5% in 10 jaar tot € 10.000?</p><div class="b-sol"><p>$\tfrac{10\,000}{1{,}035^{10}}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Spaarplannen en aflossing" data-toc-k="2" data-toc-short="2 Aflossing">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Spaarplannen, lineaire aflossing en annuïteiten</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij het spaarplan uit de verkenning levert de eerste inleg 9 jaar rente op, de tweede 8 jaar, enzovoort, de laatste helemaal niet.
+                Samen: $1200 \cdot (1{,}03^9 + 1{,}03^8 + \ldots + 1{,}03 + 1)$. Deze som heeft een korte formule: $1200 \cdot \tfrac{1{,}03^{10} - 1}{0{,}03} \approx 13\,756{,}66$ euro.</p></div></div>
+            <div class="b-text"><p>Bij een lening gaat het omgekeerd: elk termijnbedrag bestaat uit <b>rente</b> over de restschuld en een <b>aflossing</b> die de restschuld kleiner maakt.
+                Bij lineaire aflossing is de aflossing elk jaar gelijk, bij annuïteitenaflossing het hele termijnbedrag.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · REGELMATIGE BETALINGEN</div>
+                <div class="b-text">
+                    <p><b>Spaarplan</b> (inleg $R$ aan het eind van elk jaar): $K_n = R \cdot \dfrac{q^n - 1}{q - 1}$</p>
+                    <p><b>Lineaire aflossing:</b> gelijke aflossing $T = \tfrac{S_0}{n}$, de rente over de restschuld daalt, dus daalt ook het termijnbedrag.</p>
+                    <p><b>Annuïteitenaflossing:</b> gelijk termijnbedrag (annuïteit) $A = S_0 \cdot \dfrac{q^n \cdot (q - 1)}{q^n - 1}$. Het rentedeel daalt, het aflossingsdeel groeit.</p>
+                    <p>Een <b>aflossingsschema</b> geeft per jaar restschuld, rente, aflossing en termijnbedrag.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Totale kosten</b> van een lening: de som van alle termijnbedragen min het geleende bedrag, dus de som van de rente.</p>
+            <p class="b-note"><b>Kopen op afbetaling:</b> „Maar € 105 per maand” klinkt voordelig. Vergelijk altijd de som van alle termijnen met de contante prijs.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · AFLOSSINGSSCHEMA EN SPAARPLAN</div>
+        <p class="b-help" style="margin:0 0 12px">Kies het model en stel de waarden in. Het schema rekent jaar na jaar, de staven laten zien hoe elke betaling is opgebouwd.</p>
+        <div data-widget="tilgung"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">MET EEN SPREADSHEET · AFLOSSINGSSCHEMA</div>
+        <div class="b-text"><p>Lening in <code>B1</code>, rentepercentage in <code>B2</code> (als kommagetal), annuïteit in <code>B3</code>. Vanaf rij 6: jaar in kolom A, restschuld aan het begin in B (<code>B6 = B1</code>),
+            rente <code>C6 = B6*$B$2</code>, aflossing <code>D6 = $B$3-C6</code>, restschuld aan het eind <code>E6 = B6-D6</code>. In de volgende rij <code>B7 = E6</code> en alles naar beneden doortrekken.</p>
+            <p>De annuïteit zelf: <code class="b-codeline">=B1*(1+B2)^5*B2/((1+B2)^5-1)</code></p></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · HET SPAARPLAN</div>
+            <div class="b-text"><p>Aan het eind van elk jaar € 1200 tegen 3%, 10 jaar lang. Hoe hoog is het eindkapitaal, hoeveel daarvan is rente?</p></div>
+            <div class="b-sol"><p>$K_{10} = 1200 \cdot \dfrac{1{,}03^{10} - 1}{0{,}03} \approx 13\,756{,}66$ euro.</p>
+                <p>Ingelegd is € 12.000, dus <span class="b-res">ongeveer € 1756,66 rente</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · TWEE LENINGMODELLEN</div>
+            <div class="b-text"><p>€ 10.000 tegen 6% in 5 jaar: vergelijk lineaire aflossing en annuïteitenaflossing.</p></div>
+            <div class="b-sol"><p>Lineair: aflossing € 2000, rente € 600, 480, 360, 240, 120, samen € 1800. Eerste termijn € 2600.</p>
+                <p>Annuïteit: $A = 10\,000 \cdot \tfrac{1{,}06^5 \cdot 0{,}06}{1{,}06^5 - 1} \approx 2373{,}96$ euro, rente samen $\approx 1869{,}82$ euro. <span class="b-res">Gelijkmatiger, maar iets duurder.</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een lening van € 6000 wordt in 3 jaar lineair afgelost bij 5%. Stel het aflossingsschema op.</p></div>
+            <div class="b-sol"><p>Aflossing € 2000 per jaar. Rente € 300, 200, 100. Termijnen € 2300, 2200, 2100.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Iemand spaart 5 jaar lang aan het eind van elk jaar € 500 tegen 2%. Hoe hoog is het eindkapitaal?</p></div>
+            <div class="b-sol"><p>$500 \cdot \tfrac{1{,}02^5 - 1}{0{,}02} \approx 2602{,}02$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de annuïteit voor € 20.000 tegen 4% bij een looptijd van 10 jaar. Hoeveel rente betaal je in totaal?</p></div>
+            <div class="b-sol"><p>$A \approx 2465{,}82$ euro. Rente: $10 \cdot 2465{,}82 - 20\,000 = 4658{,}20$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een televisie kost € 1200. Bij contante betaling krijg je 3% korting, anders 12 maandtermijnen van € 105. Vergelijk.</p></div>
+            <div class="b-sol"><p>Contant: $1200 \cdot 0{,}97 = 1164$ euro. Termijnen: $12 \cdot 105 = 1260$ euro. Kopen op afbetaling kost € 96 meer.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hoe hoog is bij de annuïteitenlening uit voorbeeld 4 de restschuld na 2 jaar? Reken het na met het widget of een spreadsheet.</p></div>
+            <div class="b-sol"><p>Jaar 1: rente € 600, aflossing € 1773,96, rest € 8226,04. Jaar 2: rente € 493,56, aflossing € 1880,40, <span class="b-res">rest € 6345,64</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="13756,66" data-tol="0.01" data-ph="euro"><p class="b-q-text">Eindkapitaal van een spaarplan: 10 jaar elk € 1200 aan het eind van het jaar tegen 3%?</p><div class="b-sol"><p>$\approx 13\,756{,}66$ euro</p></div></div>
+        <div class="b-q" data-ans="2373,96" data-tol="0.01" data-ph="euro"><p class="b-q-text">Hoe hoog is de annuïteit voor € 10.000 tegen 6% bij 5 jaar?</p><div class="b-sol"><p>$\approx 2373{,}96$ euro</p></div></div>
+        <div class="b-q" data-ans="1800" data-ph="euro"><p class="b-q-text">Hoeveel rente kost de lineaire aflossing van € 10.000 tegen 6% in 5 jaar in totaal?</p><div class="b-sol"><p>$600 + 480 + 360 + 240 + 120$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Tot welk bedrag groeit € 1000 in 2 jaar bij 5% samengestelde interest?</p></div>
+            <div class="b-sol"><p>$1000 \cdot 1{,}05^2 = 1102{,}50$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.1:</b> controleer de vuistregel van 72 voor 6%. Hoe nauwkeurig is hij?</p></div>
+            <div class="b-sol"><p>Vuistregel: $72 : 6 = 12$ jaar. Exact: $1{,}06^{12} \approx 2{,}012$, dus bijna 12 jaar ($n \approx 11{,}9$). Heel nauwkeurig.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.2:</b> laat zien dat het kapitaal bij enkelvoudige interest een lineaire functie van de tijd is. Wat zijn de richtingscoëfficiënt en het startgetal?</p></div>
+            <div class="b-sol"><p>$K(n) = K_0 + K_0 \cdot \tfrac{p}{100} \cdot n$: richtingscoëfficiënt $K_0 \cdot \tfrac{p}{100}$ (rente per jaar), startgetal $K_0$. Bij samengestelde interest is $K_0 \cdot q^n$ niet lineair.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een betaalrekening staat 30 dagen lang € 1500 rood. De rente bij roodstand is 12% per jaar. Wat kost dat?</p></div>
+            <div class="b-sol"><p>$1500 \cdot 0{,}12 \cdot \tfrac{30}{360} = 15$ euro. Over een heel jaar zou het € 180 zijn.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: rente op elk moment" data-toc-k="X" data-toc-short="Getal e">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">EEN BEROEMD GETAL</span></div>
+    <h2>Rente op elk moment</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Jakob Bernoulli stelde zich een vreemde vraag: een bank betaalt 100% rente per jaar. Van € 1 wordt € 2. Wat gebeurt er als ze in plaats daarvan elk half jaar 50% betaalt?
+                Dan is het $1{,}5^2 = 2{,}25$ euro. Maandelijks $\tfrac{1}{12}$: $\left(1 + \tfrac{1}{12}\right)^{12} \approx 2{,}613$ euro. Dagelijks: $\left(1 + \tfrac{1}{365}\right)^{365} \approx 2{,}715$ euro.</p>
+            <p>Hoe vaker de rente wordt bijgeschreven, hoe meer, maar niet onbeperkt veel: de bedragen naderen een vast getal, $e = 2{,}71828\ldots$, het <b>getal van Euler</b>.
+                Je komt het tegen in klas 12 en overal waar iets continu groeit of afneemt.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Jakob Bernoulli, „Quaestiones nonnullae de usuris, cum solutione problematis de sorte alearum”, Acta Eruditorum, Leipzig 1690.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>RENTE</h4><p>$Z = K \cdot \tfrac{p}{100}$, voor $t$ dagen keer $\tfrac{t}{360}$.</p></div>
+        <div><p>€ 3000 tegen 4% voor 90 dagen: € 30</p></div></div>
+    <div class="b-rueck"><div><h4>SAMENGESTELDE INTEREST</h4><p>$K_n = K_0 \cdot q^n$, $q = 1 + \tfrac{p}{100}$. Contante waarde $\tfrac{K_n}{q^n}$, rentepercentage uit $\sqrt[n]{\tfrac{K_n}{K_0}}$.</p></div>
+        <div><p>$5000 \cdot 1{,}03^{20} \approx 9030{,}56$</p></div></div>
+    <div class="b-rueck"><div><h4>SPAARPLAN</h4><p>$K_n = R \cdot \tfrac{q^n - 1}{q - 1}$</p></div>
+        <div><p>10 × € 1200 tegen 3%: € 13.756,66</p></div></div>
+    <div class="b-rueck"><div><h4>LINEAIRE AFLOSSING</h4><p>Gelijke aflossing $\tfrac{S_0}{n}$, dalende termijnbedragen.</p></div>
+        <div><p>€ 10.000, 6%, 5 jaar: € 1800 rente</p></div></div>
+    <div class="b-rueck"><div><h4>ANNUÏTEIT</h4><p>Gelijk termijnbedrag $A = S_0 \cdot \tfrac{q^n (q - 1)}{q^n - 1}$, rentedeel daalt, aflossing groeit.</p></div>
+        <div><p>€ 10.000, 6%, 5 jaar: $A \approx 2373{,}96$ euro</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="1102,5" data-ph="euro"><p class="b-q-text">Tot welk bedrag groeit € 1000 in 2 jaar bij 5% samengestelde interest?</p><div class="b-sol"><p>$1000 \cdot 1{,}1025$</p></div></div>
+            <div class="b-q" data-ans="2000" data-ph="euro"><p class="b-q-text">Hoe hoog is de jaarlijkse aflossing bij lineaire aflossing van € 10.000 in 5 jaar?</p><div class="b-sol"><p>$\tfrac{10\,000}{5}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Bij annuïteitenaflossing blijft elk jaar gelijk …</p><div class="b-mc"><button>de aflossing</button><button>de rente</button><button>het termijnbedrag</button></div><div class="b-sol"><p>De annuïteit is het gelijkblijvende termijnbedrag.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="2,83" data-tol="0.01" data-ph="procent"><p class="b-q-text">€ 4000 groeit in 8 jaar tot € 5000. Welk rentepercentage (twee decimalen)?</p><div class="b-sol"><p>$\sqrt[8]{1{,}25} \approx 1{,}0283$</p></div></div>
+            <div class="b-q" data-ans="2465,82" data-tol="0.01" data-ph="euro"><p class="b-q-text">Annuïteit voor € 20.000 tegen 4% in 10 jaar?</p><div class="b-sol"><p>$\approx 2465{,}82$ euro</p></div></div>
+            <div class="b-q" data-ans="3,04" data-tol="0.01" data-ph="procent"><p class="b-q-text">0,25% rente per maand, maandelijks bijgeschreven: effectief jaarlijks rentepercentage (twee decimalen)?</p><div class="b-sol"><p>$1{,}0025^{12} \approx 1{,}0304$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-finanzmathematik1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">RENTEBEREKENING</span><span class="b-lab-what">Rente, samengestelde interest, looptijd (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-finanzmathematik2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TERMIJNEN EN AFLOSSING</span><span class="b-lab-what">Spaarplan, aflossingsschema, aanbiedingen (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Fachoberschule klas 11 · Keuzegebied 2 volgens het leerplan wiskunde van de Fachoberschule in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-finanz.js"></script>
+<script src="../../js/buch-nl/finanz.js"></script>
+</body>
+</html>
