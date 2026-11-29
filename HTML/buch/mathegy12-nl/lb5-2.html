@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 12 · Hoofdstuk 5.2 · De bepaalde integraal | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Hoeveelheid uit veranderingssnelheden, boven- en ondersommen, eigenschappen, hoofdstelling, integraalfunctie. Hoofdstuk 5.2 van het interactieve leerboek Wiskunde · Gymnasium 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 5.2 · LEERGEBIED 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 5.2 · LEERGEBIED 5 · SEPTEMBER</p>
+            <h1>De bepaalde integraal</h1>
+            <p class="b-hero-lead">Een watermeter kent alleen de doorstroomsnelheid, een snelheidsmeter alleen de snelheid. Hoeveel water er in de tank zit en hoe ver de auto heeft gereden,
+                zit in de <b>oppervlakte onder de grafiek</b> van de snelheid. Je benadert die oppervlakte met stroken, leert de <b>bepaalde integraal</b> kennen als hun limiet
+                en berekent hem met de <b>hoofdstelling van de integraalrekening</b>, helemaal zonder stroken.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">3 WIDGETS</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+3*x"]' data-labels='["r"]' data-lat="[7.2]" data-x="-0.5,9" data-y="-8,5.5" data-pts="[[0,0],[6,0]]" data-h="240" data-aria="Instroomsnelheid van een watertank: eerst positief, vanaf zes minuten negatief"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>uit een <b>veranderingssnelheid</b> de hoeveelheid reconstrueren en de uitkomst als oppervlakte interpreteren</li>
+                <li>oppervlakten met <b>boven- en ondersommen</b> benaderen en de bepaalde integraal als limiet begrijpen</li>
+                <li>met de <b>georiënteerde oppervlakte</b> en de eigenschappen van de integraal rekenen</li>
+                <li>de <b>hoofdstelling</b> toepassen en de <b>integraalfunctie</b> als primitieve herkennen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="9" data-ph="oppervlakte"><p class="b-q-text">Een trapezium heeft de evenwijdige zijden $2$ en $4$ en de hoogte $3$. Hoe groot is de oppervlakte?</p><div class="b-sol"><p>$\tfrac{2 + 4}{2} \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="waarde"><p class="b-q-text">$F(x) = x^3$: hoe groot is $F(2) - F(1)$?</p><div class="b-sol"><p>$8 - 1$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="liter"><p class="b-q-text">Er stroomt $8$ minuten lang $3$ liter per minuut in. Hoeveel liter is dat?</p><div class="b-sol"><p>$3 \cdot 8$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Welke primitieve heeft $f(x) = 2x - 2$?</p><div class="b-mc"><button>$2$</button><button>$x^2$</button><button>$x^2 - 2x$</button></div><div class="b-sol"><p>Controle door te differentiëren</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">WATER IN DE TANK</div>
+            <div class="b-text"><p>In een tank stroomt tien minuten lang $2$ liter per minuut. Na de verbouwing begint de instroom bij $0$ en stijgt gelijkmatig tot $5$ liter per minuut na tien minuten.</p>
+                <ul><li>Teken beide instroomsnelheden tegen de tijd. Hoeveel water stroomt er telkens in?</li><li>Welke oppervlakte in het diagram hoort bij de hoeveelheid water? Waarom?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">VOORUIT EN ACHTERUIT</div>
+            <div class="b-text"><p>Een auto rijdt $20$ s lang met $10$ m/s, dan $30$ s met $20$ m/s. Daarna rijdt hij $10$ s lang met $2$ m/s achteruit, dus met $v = -2$ m/s.</p>
+                <ul><li>Teken het $v$-$t$-diagram. Hoe ver is de auto aan het eind van de start verwijderd?</li><li>Hoe kun je oppervlakten onder de tijdas zinvol meetellen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TE KLEIN EN TE GROOT</div>
+            <div class="b-text"><p>Teken $f(x) = x^2$ op $[0, 2]$ en verdeel het interval in vier even brede stroken.</p>
+                <ul><li>Zet in elke strook een rechthoek met de kleinste en een met de grootste functiewaarde. Bereken beide sommen.</li><li>Hoe veranderen de sommen bij acht stroken? Waar ligt de oppervlakte?</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INTEGRALEN</span><span class="b-lab-what">Oppervlakten onder krommen (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Hoeveelheid uit veranderingssnelheden" data-toc-k="1" data-toc-short="1 Hoeveelheid">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Hoeveelheid uit veranderingssnelheden, boven- en ondersommen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Stroomt er $8$ minuten lang $3$ liter per minuut in, dan komt er $3 \cdot 8 = 24$ liter bij: precies de oppervlakte van de rechthoek onder de grafiek van de snelheid.
+                Verandert de snelheid, dan verdeel je de tijd in korte stukjes waarin ze bijna constant is. Elk stukje levert een smalle rechthoek, en samen
+                geven ze bijna de oppervlakte onder de grafiek.</p></div></div>
+            <div class="b-text"><p>Dat geldt voor elke veranderingssnelheid: uit de snelheid krijg je de afgelegde weg, uit het vermogen de energie, uit de instroomsnelheid de hoeveelheid water.
+                Is de snelheid negatief, dan neemt de hoeveelheid af. Stukken oppervlakte <b>onder</b> de as tellen daarom <b>negatief</b>: je spreekt van de <b>georiënteerde oppervlakte</b>.</p>
+                <p>Om de oppervlakte in te sluiten neem je in elke strook de kleinste functiewaarde (<b>ondersom</b> $U_n$) en de grootste (<b>bovensom</b> $O_n$).
+                De oppervlakte ligt daartussen. Worden de stroken steeds smaller, dan naderen beide sommen dezelfde limiet, de <b>bepaalde integraal</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DE BEPAALDE INTEGRAAL</div>
+                <div class="b-text">
+                    <p>Hebben onder- en bovensom van $f$ op $[a, b]$ voor $n \to \infty$ dezelfde limiet, dan heet die de <b>bepaalde integraal</b>: $$\int_a^b f(x)\,\mathrm{d}x = \lim_{n \to \infty} U_n = \lim_{n \to \infty} O_n$$</p>
+                    <p>Het is een <b>georiënteerde oppervlakte</b>: delen boven de $x$-as tellen positief, eronder negatief.</p>
+                    <p><b>Gereconstrueerde hoeveelheid:</b> is $r$ de veranderingssnelheid van $B$, dan geldt $\displaystyle B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Eenheden:</b> snelheid maal tijd. Liter per minuut maal minuten geeft liter, meter per seconde maal seconden geeft meter.</p>
+            <p class="b-note"><b>Namen:</b> $a$ en $b$ heten de onder- en bovengrens (<b>integratiegrenzen</b>), $f$ heet de <b>integrand</b>.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · UIT DE SNELHEID DE HOEVEELHEID</div>
+        <p class="b-help" style="margin:0 0 12px">Boven de snelheid, onder de hoeveelheid. Schuif de tijd verder: de oppervlakte onder de snelheid tot dat tijdstip is precies de verandering van de hoeveelheid. Waar de snelheid negatief wordt, daalt de hoeveelheid.</p>
+        <div data-widget="bestand"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · ONDERSOM EN BOVENSOM</div>
+        <p class="b-help" style="margin:0 0 12px">Groen de ondersom, rood daarboven het overschot van de bovensom. Verhoog het aantal stroken en kijk hoe de rode rest verdwijnt.</p>
+        <div data-widget="summen" data-mode="ou"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · TE KLEIN EN TE GROOT</div>
+            <div class="b-text"><p>Sluit $\int_0^2 x^2\,\mathrm{d}x$ in met vier stroken van breedte $0{,}5$.</p></div>
+            <div class="b-sol"><p>$x^2$ stijgt op $[0, 2]$: de kleinste waarde ligt in elke strook links, de grootste rechts.</p>
+                <p>$U_4 = 0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$, $O_4 = 0{,}5 \cdot (0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$: <span class="b-res">$1{,}75 \le \int_0^2 x^2\,\mathrm{d}x \le 3{,}75$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · WATERSTAND</div>
+            <div class="b-text"><p>Een tank bevat $20$ l. Vier minuten lang stroomt er $2$ l/min in, daarna daalt de snelheid gelijkmatig volgens $r(t) = 6 - t$ tot $t = 8$. Hoeveel water zit er na $4$, $6$ en $8$ minuten in de tank?</p></div>
+            <div class="b-sol"><p>Tot $t = 4$: rechthoek $2 \cdot 4 = 8$, dus $28$ l. Van $4$ tot $6$: driehoek $\tfrac12 \cdot 2 \cdot 2 = 2$, dus $30$ l.</p>
+                <p>Van $6$ tot $8$ is $r < 0$: driehoek onder de as, $-2$. <span class="b-res">$28$ l, $30$ l, $28$ l</span>; het meeste water zit er bij $t = 6$ in de tank.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een auto rijdt $10$ s lang met $15$ m/s en dan $20$ s met $25$ m/s. Teken het $v$-$t$-diagram en bepaal de afgelegde weg.</p></div>
+            <div class="b-sol"><p>Twee rechthoeken: $150 + 500 = 650$ m</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>De instroom van een bassin groeit gelijkmatig volgens $r(t) = 0{,}5t$ (in l/min). Hoeveel water stroomt er in de eerste $10$ minuten in?</p></div>
+            <div class="b-sol"><p>Driehoek: $\tfrac12 \cdot 10 \cdot 5 = 25$ l</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de onder- en bovensom van $f(x) = x$ op $[0, 1]$ met vier stroken. Waar ligt de integraal?</p></div>
+            <div class="b-sol"><p>$U_4 = 0{,}25 \cdot (0 + 0{,}25 + 0{,}5 + 0{,}75) = 0{,}375$, $O_4 = 0{,}625$. De integraal $\tfrac12$ (driehoek) ligt precies in het midden.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een openluchtzwembad gaat om 9 uur open. Tot 12 uur komen er per uur $200$ bezoekers meer binnen dan er weggaan. Van 12 tot 15 uur houden komen en gaan elkaar in evenwicht, van 15 tot 19 uur gaan er per uur $150$ bezoekers meer weg dan er komen. Hoeveel bezoekers zijn er om 12, 15 en 19 uur in het bad?</p></div>
+            <div class="b-sol"><p>$600$, $600$, $600 - 4 \cdot 150 = 0$: om 19 uur is het bad leeg.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor $f(x) = x^2$ op $[0, 1]$ met $n$ stroken geldt $U_n = \dfrac{(n - 1)\,n\,(2n - 1)}{6n^3}$ en $O_n = \dfrac{n\,(n + 1)\,(2n + 1)}{6n^3}$. Bereken $U_{10}$ en $O_{10}$ en bepaal de gemeenschappelijke limiet.</p></div>
+            <div class="b-hint"><p>Deel voor de limiet teller en noemer door $n^3$.</p></div>
+            <div class="b-sol"><p>$U_{10} = \tfrac{9 \cdot 10 \cdot 19}{6000} = 0{,}285$, $O_{10} = \tfrac{10 \cdot 11 \cdot 21}{6000} = 0{,}385$. Voor $n \to \infty$ naderen beide $\tfrac{2}{6} = \tfrac13$: <span class="b-res">$\int_0^1 x^2\,\mathrm{d}x = \tfrac13$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,375" data-ph="U₄ ="><p class="b-q-text">Ondersom van $f(x) = x$ op $[0, 1]$ met vier stroken?</p><div class="b-sol"><p>$0{,}25 \cdot 1{,}5$</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="liter"><p class="b-q-text">Instroom $r(t) = 0{,}5t$ l/min: hoeveel liter stroomt er in $10$ minuten in?</p><div class="b-sol"><p>Oppervlakte van de driehoek</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">De veranderingssnelheid van een hoeveelheid is negatief. Dan …</p><div class="b-mc"><button>is de hoeveelheid negatief.</button><button>neemt de hoeveelheid af.</button><button>is de integraal nul.</button></div><div class="b-sol"><p>Georiënteerde oppervlakte onder de as</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Eigenschappen en hoofdstelling" data-toc-k="2" data-toc-short="2 Hoofdstelling">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Eigenschappen van de integraal en de hoofdstelling</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij de instroom $r(t) = 0{,}5t$ kwam er in tien minuten $25$ liter bij. $R(t) = 0{,}25t^2$ is een primitieve van $r$, en $R(10) - R(0) = 25$.
+                Toeval? Nee: de oppervlakte onder een grafiek kun je altijd uit een primitieve aflezen.</p></div></div>
+            <div class="b-text"><p>De reden zit in de <b>integraalfunctie</b> $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, de oppervlakte van $a$ tot de variabele grens $x$.
+                Schuif je $x$ een klein stukje $h$ verder, dan komt er een smalle strook bij, bijna een rechthoek met oppervlakte $f(x) \cdot h$.
+                De oppervlakte groeit dus met de snelheid $f(x)$: $I_a'(x) = f(x)$. De integraalfunctie is een <b>primitieve</b>, en elke andere verschilt er alleen een constante van.
+                Bij $F(b) - F(a)$ valt die constante weg.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · HOOFDSTELLING VAN DE INTEGRAALREKENING</div>
+                <div class="b-text">
+                    <p>Is $F$ een willekeurige primitieve van de continue functie $f$, dan geldt $$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$</p>
+                    <p><b>Integraalfunctie:</b> $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ is een primitieve van $f$ met $I_a(a) = 0$.</p>
+                    <p><b>Eigenschappen:</b> $\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b f + \int_b^c f = \int_a^c f$ · $\int_b^a f = -\int_a^b f$ · $\int_a^b (k f + g) = k\int_a^b f + \int_a^b g$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Twee kanten van dezelfde medaille:</b> differentiëren en integreren heffen elkaar op. Dat maakt de hoofdstelling zo krachtig: in plaats van stroken op te tellen, zoek je een primitieve.</p>
+            <p class="b-note"><b>Op het CAS</b> voer je integrand, variabele en beide grenzen in. De integratievariabele mag heten zoals ze wil: $\int_0^2 t^2\,\mathrm{d}t = \int_0^2 x^2\,\mathrm{d}x$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GEORIËNTEERDE OPPERVLAKTE TUSSEN DE GRENZEN</div>
+        <p class="b-help" style="margin:0 0 12px">Sleep de grenzen $a$ en $b$. Gele stukken liggen boven de as en tellen positief, rode eronder en tellen negatief. Vergelijk de integraal met de som van de stukken oppervlakte.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · MET DE HOOFDSTELLING</div>
+            <div class="b-text"><p>Bereken $\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>Primitieve $F(x) = \tfrac13 x^3 - x^2 + 2x$: $F(3) = 9 - 9 + 6 = 6$, $F(1) = \tfrac13 - 1 + 2 = \tfrac43$.</p>
+                <p><span class="b-res">$6 - \tfrac43 = \tfrac{14}{3} \approx 4{,}67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · EEN INTEGRAALFUNCTIE</div>
+            <div class="b-text"><p>Bepaal $I_0(x) = \int_0^x (2t - 2)\,\mathrm{d}t$. Waar is $I_0(x) = 0$, en wat betekent dat?</p></div>
+            <div class="b-sol"><p>$I_0(x) = \left[t^2 - 2t\right]_0^x = x^2 - 2x$, controle $I_0'(x) = 2x - 2$ ✔. Nul bij $x = 0$ en $x = 2$.</p>
+                <p><span class="b-res">Bij $x = 2$ heffen het stuk onder de as ($[0, 1]$) en het stuk erboven ($[1, 2]$) elkaar op.</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken: a) $\int_1^3 2x\,\mathrm{d}x$ &nbsp; b) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$ &nbsp; c) $\int_0^\pi \sin x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $9 - 1 = 8$ &nbsp; b) $[x^3 + x]_0^1 = 2$ &nbsp; c) $[-\cos x]_0^\pi = 1 + 1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $\int_0^4 (4 - x)\,\mathrm{d}x$ en controleer de uitkomst met de oppervlakte van een driehoek.</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 16 - 8 = 8$, driehoek $\tfrac12 \cdot 4 \cdot 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Er geldt $\int_0^2 f(x)\,\mathrm{d}x = 3$ en $\int_2^5 f(x)\,\mathrm{d}x = -1$. Bepaal a) $\int_0^5 f(x)\,\mathrm{d}x$ &nbsp; b) $\int_5^0 f(x)\,\mathrm{d}x$ &nbsp; c) $\int_0^2 3f(x)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $2$ (intervallen optellen) &nbsp; b) $-2$ (grenzen verwisseld) &nbsp; c) $9$ (factorregel)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>In een tank met $20$ l stroomt water met de snelheid $r(t) = -0{,}5t^2 + 3t$ (in l/min). Hoeveel water zit er na $6$ en na $9$ minuten in de tank? Wanneer is hij het volst?</p></div>
+            <div class="b-sol"><p>$R(t) = -\tfrac16 t^3 + 1{,}5t^2$: $R(6) = 18$, $R(9) = 0$. Dus $38$ l en weer $20$ l. Het volst bij $t = 6$; daar wisselt $r$ van teken.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Gegeven is $I_0(x) = \int_0^x (t^2 - 4)\,\mathrm{d}t$ voor $x \ge 0$. Bepaal $I_0$, zijn extreem en zijn positieve nulpunt. Interpreteer het nulpunt als balans van oppervlakten.</p></div>
+            <div class="b-sol"><p>$I_0(x) = \tfrac13 x^3 - 4x$. $I_0' = x^2 - 4 = 0$: minimum bij $x = 2$. $\tfrac13 x^3 = 4x$ geeft <span class="b-res">$x = \sqrt{12} \approx 3{,}46$</span>: tot daar is het stuk boven de as ($[2, \sqrt{12}]$) even groot als het stuk eronder ($[0, 2]$).</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^2 x^2\,\mathrm{d}x$.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="14/3" data-tol="0.01" data-ph="waarde"><p class="b-q-text">Bereken $\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$.</p><div class="b-sol"><p>$6 - \tfrac43$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Voor de integraalfunctie $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ geldt altijd …</p><div class="b-mc"><button>$I_a(a) = 0$</button><button>$I_a(0) = 0$</button><button>$I_a' = 0$</button></div><div class="b-sol"><p>Van $a$ tot $a$ is er geen oppervlakte.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Laat zonder berekening zien dat $\int_{-1}^{1} (x^3 + x)\,\mathrm{d}x = 0$.</p></div>
+            <div class="b-sol"><p>De grafiek is puntsymmetrisch in de oorsprong: het stuk onder de as links is even groot als het stuk erboven rechts.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met natuurkunde:</b> een auto remt met $v(t) = 20 - 4t$ (in m/s) tot stilstand. Hoe lang is de remweg?</p></div>
+            <div class="b-sol"><p>Stilstand bij $t = 5$: $\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ m</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Licht toe: voor een stijgende functie is de ondersom de som met de linker rechthoeken. Wat geldt voor een dalende functie?</p></div>
+            <div class="b-sol"><p>Stijgend: de linkerrand van elke strook heeft de kleinste waarde. Dalend: daar ligt de grootste waarde; de linker rechthoeken vormen de bovensom.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor welke $b > 0$ geldt $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$? Leg uit waarom er twee oplossingen zijn.</p></div>
+            <div class="b-sol"><p>$6b - b^2 = 8$, dus $b^2 - 6b + 8 = 0$: <span class="b-res">$b = 2$ of $b = 4$</span>. Vanaf $x = 3$ is de integrand negatief: tussen $3$ en $4$ komt er een stuk onder de as bij, dat precies het stuk tussen $2$ en $3$ opheft.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Bernhard Riemann" data-toc-k="X" data-toc-short="Riemann">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Bernhard Riemann en de stroken</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Newton en Leibniz konden met integralen rekenen, maar wat een integraal precies is, bleef lang onduidelijk. Voor welke functies naderen de sommen van stroken
+                echt een vaste waarde? Die vraag beantwoordde Bernhard Riemann (17 september 1826 – 20 juli 1866) in zijn habilitatieschrift in Göttingen.
+                Dat ging eigenlijk over de vraag wanneer een functie als goniometrische reeks te schrijven is. Terloops legde hij vast wat we nu
+                de <b>Riemann-integraal</b> noemen, en gaf hij voorwaarden waaronder een functie integreerbaar is.</p>
+            <p>Boven- en ondersommen, zoals je ze in dit hoofdstuk gebruikt, heten te zijner ere ook <b>Riemann-sommen</b>. Beroemd werd Riemann ook door zijn
+                habilitatievoordracht van 1854 over de grondslagen van de meetkunde. Zijn ideeën over de meetkunde van gekromde ruimten hebben de moderne theoretische natuurkunde
+                diep beïnvloed. Riemann werd maar 39 jaar oud.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> MacTutor History of Mathematics, University of St Andrews: biografie „Georg Friedrich Bernhard Riemann”.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>HOEVEELHEID</h4><p>$B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$</p></div>
+        <div><p>Tank: $20$ l, $r(t) = 6 - t$ vanaf $t = 4$: hoogste stand $30$ l bij $t = 6$</p></div></div>
+    <div class="b-rueck"><div><h4>ONDER- EN BOVENSOM</h4><p>$U_n \le \int_a^b f(x)\,\mathrm{d}x \le O_n$, gemeenschappelijke limiet</p></div>
+        <div><p>$x^2$ op $[0, 2]$, $n = 4$: $1{,}75$ en $3{,}75$</p></div></div>
+    <div class="b-rueck"><div><h4>GEORIËNTEERD</h4><p>Onder de as telt negatief.</p></div>
+        <div><p>$\int_0^4 (6 - 2x)\,\mathrm{d}x = 8 = \int_0^2 (6 - 2x)\,\mathrm{d}x$</p></div></div>
+    <div class="b-rueck"><div><h4>HOOFDSTELLING</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$</p></div>
+        <div><p>$\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x = \tfrac{14}{3}$</p></div></div>
+    <div class="b-rueck"><div><h4>INTEGRAALFUNCTIE</h4><p>$I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, $I_a' = f$, $I_a(a) = 0$</p></div>
+        <div><p>$\int_0^x (2t - 2)\,\mathrm{d}t = x^2 - 2x$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="9" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^3 2x\,\mathrm{d}x$.</p><div class="b-sol"><p>$\left[x^2\right]_0^3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="waarde"><p class="b-q-text">$\int_0^2 f = 3$, $\int_2^5 f = -1$: hoe groot is $\int_0^5 f(x)\,\mathrm{d}x$?</p><div class="b-sol"><p>$3 + (-1)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Voor een stijgende $f$ is de som met linker rechthoeken …</p><div class="b-mc"><button>de bovensom.</button><button>de ondersom.</button><button>precies de integraal.</button></div><div class="b-sol"><p>Links ligt de kleinste waarde.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="38" data-ph="liter"><p class="b-q-text">Tank met $20$ l, snelheid $-0{,}5t^2 + 3t$: hoeveel liter zit erin na $6$ minuten?</p><div class="b-sol"><p>$20 + 18$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="b ="><p class="b-q-text">Kleinste $b > 0$ met $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$?</p><div class="b-sol"><p>$b^2 - 6b + 8 = 0$</p></div></div>
+            <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="x ≈"><p class="b-q-text">Positief nulpunt van $\int_0^x (t^2 - 4)\,\mathrm{d}t$, op twee decimalen?</p><div class="b-sol"><p>$x = \sqrt{12}$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-bestand.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HOEVEELHEID</span><span class="b-lab-what">Gereconstrueerde hoeveelheid, boven- en ondersommen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HOOFDSTELLING</span><span class="b-lab-what">Eigenschappen, hoofdstelling, integraalfunctie (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 12, Grundkurs · leergebied 5, volgens het leerplan wiskunde van het Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-nl/integral.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-nl/gy12.js"></script>
+</body>
+</html>

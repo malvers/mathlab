@@ -15,11 +15,30 @@ window.BuchNL && BuchNL.add('gy12', {
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
         // book nl-8 mathegy12-nl:
+        // summen (lb5-2, wb5): Streifen = strook, Untersumme/Obersumme = ondersom/bovensom, Rechteck-/Trapezverfahren = rechthoek-/trapeziummethode
+        'Rechtecke links': 'Rechthoeken links', 'Rechtecke rechts': 'Rechthoeken rechts', 'Rechtecke Mitte': 'Rechthoeken midden', 'Trapeze': 'Trapezia',
+        'Verfahren': 'Methode', 'Anzahl der Streifen $n$': 'Aantal stroken $n$', 'Streifen unter einem Funktionsgraphen': 'Stroken onder een grafiek',
+        'Näherung': 'Benadering', 'Fehler': 'Fout',
+        // schaetzen (lb6): Stichprobe = steekproef, Sollwert = streefwaarde, Anlage = machine
+        'Neue Stichprobe': 'Nieuwe steekproef', '+1000 Stichproben': '+1000 steekproeven', 'Anzahl': 'Aantal', 'Sollwert': 'Streefwaarde',
+        'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Vulhoeveelheden van de steekproef als stippendiagram met het gemiddelde en de streefwaarde',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
         // book nl-8 mathegy12-nl:
+        // summen
+        ['$ · Unterschied $', '$ · verschil $'], ['Dazwischen liegt immer $', 'Daartussen ligt altijd $'],
+        ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.', '$. Hoe meer stroken, hoe dichter $U_n$ en $O_n$ bij elkaar komen; hun gemeenschappelijke limiet is de integraal.'],
+        [' mit $n = ', ' met $n = '], ['$ · genauer Wert $', '$ · precieze waarde $'], [' (ohne Stammfunktion, nur numerisch)', ' (zonder primitieve, alleen numeriek)'],
+        ['Hier ist das Verfahren schon exakt.', 'Hier is de methode al exact.'], ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'Twee keer zo veel stroken: de fout wordt ongeveer een factor $'],
+        ['$ kleiner.', '$ kleiner.'],
+        // schaetzen
+        [' Werte)', ' waarden)'], ['Stichprobe: ', 'Steekproef: '], ['Im Mittel über ', 'Gemiddeld over '], [' Stichproben: $', ' steekproeven: $'], ['(wahr: ', '(echt: '],
+        ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$s^2$ met $\\tfrac{1}{n-1}$: $'], ['$, mit $\\tfrac1n$: $', '$, met $\\tfrac1n$: $'],
+        ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', 'Delen door $n$ ligt gemiddeld een factor $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ te laag.'],
+        ['Die Anlage füllt im Mittel $\\mu = ', 'De machine vult gemiddeld $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml met de standaardafwijking $\\sigma = '],
+        ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml af. Dat weet de controleur echter niet: ze schat beide uit de steekproef.'],
     ],
     rule: [
         // nl0: notation of the module, for every book

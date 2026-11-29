@@ -57,6 +57,9 @@ window.BuchNL && BuchNL.add('vektoren', {
         'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'Sleep het verdwijnpunt V. Het ligt op de horizon, op ooghoogte.',
         'Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt': 'Centrale projectie van een balk en een rij palen met verdwijnpunt',
         // book nl-8 mathegy12-nl:
+        // winkel3d (lb7-2): Schnittwinkel = snijhoek, Gerade = lijn, Ebene = vlak, Normalenvektor = normaalvector
+        'Gerade – Gerade': 'Lijn – lijn', 'Gerade – Ebene': 'Lijn – vlak', 'Ebene – Ebene': 'Vlak – vlak', 'stumpfe Vektoren': 'stompe vectoren',
+        'schräg': 'schuin', 'Dach und Boden': 'Dak en grond', 'Welcher Winkel?': 'Welke hoek?',
         // book nl-9 mathegy11-nl:
     },
     phrase: [
@@ -138,6 +141,21 @@ window.BuchNL && BuchNL.add('vektoren', {
             'Een paal op diepte $z$ verschijnt met de factor $\\dfrac{a}{a + z}$: bij $z = 8$ dus $\\dfrac{'],
         ['$ so hoch wie vorn.', '$ zo hoog als vooraan.'],
         // book nl-8 mathegy12-nl:
+        // winkel3d
+        ['Der Nullvektor hat keine Richtung, er liefert keinen Winkel.', 'De nulvector heeft geen richting; hij levert geen hoek.'],
+        ['Die Richtungsvektoren sind parallel: Die Geraden sind parallel oder identisch, sie schneiden sich nicht unter einem Winkel.', 'De richtingsvectoren zijn evenwijdig: de lijnen zijn evenwijdig of vallen samen; ze snijden elkaar niet onder een hoek.'],
+        ['Die Vektoren selbst schließen $', 'De vectoren zelf sluiten $'], ['$ ein, also einen stumpfen Winkel. Die Geraden bilden den spitzen Nebenwinkel $180^\\circ - ', '$ in, dus een stompe hoek. De lijnen vormen de scherpe nevenhoek $180^\\circ - '],
+        ['$; dafür steht der Betrag im Zähler.', '$; daarvoor staat de absolute waarde in de teller.'],
+        ['Das Skalarprodukt ist $0$: Die Geraden schneiden sich senkrecht.', 'Het inproduct is $0$: de lijnen snijden elkaar loodrecht.'],
+        ['Das Skalarprodukt ist positiv, der Winkel zwischen den Vektoren ist schon spitz.', 'Het inproduct is positief; de hoek tussen de vectoren is al scherp.'],
+        ['Winkel zwischen $\\vec{u}$ und dem Normalenvektor: $\\cos\\alpha = ', 'Hoek tussen $\\vec{u}$ en de normaalvector: $\\cos\\alpha = '],
+        ['Der Winkel zur Ebene ergänzt ihn zu $90^\\circ$: $\\sin\\varphi', 'De hoek met het vlak vult hem aan tot $90^\\circ$: $\\sin\\varphi'],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$.', '. Het inproduct is $0$: $g$ is evenwijdig aan $E$ of ligt in $E$.'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$.', '. $\\vec{u}$ is een veelvoud van $\\vec{n}$: $g$ staat loodrecht op $E$.'],
+        ['. Gelb gestrichelt: die Projektion von $g$ in die Ebene.', '. Geel gestippeld: de projectie van $g$ op het vlak.'],
+        ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', 'De normaalvectoren zijn evenwijdig: de vlakken zijn evenwijdig of vallen samen.'],
+        ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', 'Wit: de snijlijn $s$ met de richtingsvector $\\vec{n}_1 \\times \\vec{n}_2 = '],
+        ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$. De hoek wordt loodrecht daarop gemeten, tussen de twee gekleurde lijnen in de vlakken.'],
         // book nl-9 mathegy11-nl:
     ],
     rule: [

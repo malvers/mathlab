@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 12 · Hoofdstuk 6 · Toetsende statistiek | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Steekproeven, aandelen schatten, gemiddelde en variantie, een- en tweezijdige significantietoetsen. Hoofdstuk 6 van het interactieve leerboek Wiskunde · Gymnasium 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 6 · LEERGEBIED 6</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 6 · LEERGEBIED 6 · NOVEMBER</p>
+            <h1>Toetsende statistiek</h1>
+            <p class="b-hero-lead">Op de verkiezingsavond staat om 18 uur een prognose vast, terwijl er nog geen stem geteld is: ze berust op een enquête onder een paar duizend kiezers. Een bakker zou te veel te kleine broodjes bakken,
+                een munt zou vals zijn. In dit hoofdstuk redeneer je van een <b>steekproef</b> naar het geheel: je <b>schat</b> aandelen, gemiddelden en varianties en
+                beslist met <b>significantietoetsen</b> of een uitkomst nog toeval is of al een bewijs.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">4 WIDGETS</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*exp(-((x-5)^2)/2)/2.5066"]' data-labels='["P"]' data-lat="[7.4]" data-x="0,10" data-y="-0.2,2.4" data-pts="[[5,1.995]]" data-h="240" data-aria="Klokvormige verdeling van het aantal successen rond de verwachtingswaarde"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>basisproblemen</b> van de toetsende statistiek: van de steekproef naar de populatie redeneren</li>
+                <li>aandelen, het <b>steekproefgemiddelde</b> en de <b>steekproefvariantie</b> berekenen en extrapoleren</li>
+                <li><b>eenzijdige significantietoetsen</b> voor binomiaal verdeelde toevalsvariabelen opstellen en uitvoeren</li>
+                <li><b>tweezijdige toetsen</b> uitvoeren en interpreteren wat „significant” betekent en wat niet</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="10" data-ph="E(X) ="><p class="b-q-text">$X$ is binomiaal verdeeld met $n = 50$ en $p = 0{,}2$. Hoe groot is $E(X)$?</p><div class="b-sol"><p>$n \cdot p$</p></div></div>
+            <div class="b-q" data-ans="0,125" data-ph="P ="><p class="b-q-text">Een eerlijke munt wordt drie keer gegooid. Hoe groot is $P(\text{drie keer munt})$?</p><div class="b-sol"><p>$0{,}5^3$</p></div></div>
+            <div class="b-q" data-ans="0,7" data-ph="P ="><p class="b-q-text">Er geldt $P(X \le 4) = 0{,}3$. Hoe groot is $P(X \ge 5)$?</p><div class="b-sol"><p>Complementaire gebeurtenis</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Het gemiddelde van $2$, $4$ en $9$ is …</p><div class="b-mc"><button>$4$</button><button>$5$</button><button>$15$</button></div><div class="b-sol"><p>$\tfrac{15}{3}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HOEVEEL RODE?</div>
+            <div class="b-text"><p>In een ondoorzichtige zak zitten veel rode en blauwe knikkers. Elke groep trekt $20$ knikkers met terugleggen en noteert het aantal rode.</p>
+                <ul><li>Schat het aandeel rode knikkers. Vergelijk de schattingen van de groepen.</li><li>Hoe zouden jullie nauwkeuriger kunnen schatten?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">IS HIJ VALS?</div>
+            <div class="b-text"><p>Een speler gooit $60$ keer met een dobbelsteen en krijgt $16$ zessen. Verwacht had je $10$.</p>
+                <ul><li>Simuleer met dobbelstenen of op de computer hoe vaak een eerlijke dobbelsteen in $60$ worpen minstens $16$ zessen geeft.</li><li>Vanaf hoeveel zessen zouden jullie de dobbelsteen verdenken? Spreek een regel af voordat je gooit.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TE VAAK OF TE ZELDEN</div>
+            <div class="b-text"><p>Een munt wordt $100$ keer gegooid. Jullie willen controleren of hij eerlijk is, zonder te weten naar welke kant hij vals zou kunnen zijn.</p>
+                <ul><li>Welke uitkomsten zouden jullie verdacht vinden? Is er een grens naar beneden en een naar boven?</li><li>Bekijk de verdeling op het bord van Galton.</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON BOARD</span><span class="b-lab-what">Spijkerbord met histogram: de klokkromme ontstaat live (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Parameters schatten" data-toc-k="1" data-toc-short="1 Schatten">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Basisproblemen en parameters schatten</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Van $1200$ willekeurig gekozen kiesgerechtigden willen er $444$ op partij A stemmen, dat is $37\%$. Of het bij de verkiezing precies $37\%$ wordt, weet niemand:
+                een andere steekproef had een iets andere uitkomst gegeven. De toetsende statistiek vraagt wat je op grond van de steekproef toch met zekerheid kunt zeggen.</p></div></div>
+            <div class="b-text"><p>De <b>populatie</b> zijn alle kiesgerechtigden, de <b>steekproef</b> is het willekeurig ondervraagde deel. Onbekende kengetallen van de populatie
+                (haar <b>parameters</b>) schat je met de overeenkomstige kengetallen van de steekproef: het aandeel $p$ met de relatieve frequentie $h$, het gemiddelde $\mu$
+                met het <b>steekproefgemiddelde</b> $\bar x$, de variantie $\sigma^2$ met de <b>steekproefvariantie</b> $s^2$. Om $s^2$ gemiddeld goed te laten schatten, deel je door $n - 1$.</p>
+                <p>Schattingen schommelen van steekproef tot steekproef. Bij aandelen spreidt $h$ ongeveer met $\sqrt{\tfrac{p(1 - p)}{n}}$: voor de <b>halve</b> spreiding heb je een <b>vier keer zo grote</b> steekproef nodig.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · SCHATTEN UIT EEN STEEKPROEF</div>
+                <div class="b-text">
+                    <p><b>Aandeel:</b> $p \approx h = \tfrac{k}{n}$ ($k$ successen onder $n$) · <b>Extrapolatie:</b> aantal in de populatie $\approx N \cdot h$</p>
+                    <p><b>Steekproefgemiddelde:</b> $\bar x = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$ · <b>Steekproefvariantie:</b> $s^2 = \dfrac{1}{n - 1} \sum\limits_{i=1}^{n} (x_i - \bar x)^2$, $s = \sqrt{s^2}$</p>
+                    <p>De steekproef moet <b>aselect</b> getrokken zijn, anders schat ze systematisch verkeerd.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Waarom $n - 1$?</b> De waarden spreiden rond hun eigen gemiddelde $\bar x$ altijd iets minder dan rond het echte gemiddelde $\mu$. De factor $\tfrac{1}{n-1}$ compenseert dat. De widget laat het zien met duizend steekproeven.</p>
+            <p class="b-note"><b>Op de verkiezingsavond</b> extrapoleren de instituten uit de eerste getelde stembureaus. Dat die bureaus goed gekozen zijn, is daarbij het eigenlijke kunststuk.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GEMIDDELDE EN VARIANTIE SCHATTEN</div>
+        <p class="b-help" style="margin:0 0 12px">Een machine vult flessen. Trek steekproeven en vergelijk $\bar x$ met de streefwaarde. Met „+1000” zie je dat $s^2$ met $\tfrac{1}{n-1}$ gemiddeld de echte variantie treft, maar met $\tfrac1n$ te klein uitvalt.</p>
+        <div data-widget="schaetzen"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · AANDELEN SCHOMMELEN</div>
+        <p class="b-help" style="margin:0 0 12px">Veel steekproeven uit dezelfde populatie: de relatieve frequenties spreiden rond het echte aandeel $p$. Maak $n$ vier keer zo groot en kijk naar de breedte.</p>
+        <div data-widget="stichprobe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · VULHOEVEELHEDEN</div>
+            <div class="b-text"><p>Vijf flessen bevatten $498$, $503$, $501$, $497$ en $501$ ml. Schat het gemiddelde en de standaardafwijking van de vulling.</p></div>
+            <div class="b-sol"><p>$\bar x = \tfrac{2500}{5} = 500$ ml. Afwijkingen $-2$; $3$; $1$; $-3$; $1$, kwadraten $4 + 9 + 1 + 9 + 1 = 24$.</p>
+                <p>$s^2 = \tfrac{24}{4} = 6$: <span class="b-res">$s \approx 2{,}45$ ml</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · EXTRAPOLATIE</div>
+            <div class="b-text"><p>Van $500$ gecontroleerde onderdelen zijn er $12$ defect. Hoeveel defecte onderdelen zijn er te verwachten in een dagproductie van $20\,000$ stuks?</p></div>
+            <div class="b-sol"><p>$h = \tfrac{12}{500} = 0{,}024$, dus $20\,000 \cdot 0{,}024 = 480$.</p>
+                <p><span class="b-res">Ongeveer $480$ onderdelen.</span> De schatting spreidt met ongeveer $\sqrt{\tfrac{0{,}024 \cdot 0{,}976}{500}} \approx 0{,}007$, dus met zo'n $140$ onderdelen.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $\bar x$, $s^2$ en $s$ voor de steekproef $3$; $7$; $5$; $9$; $6$.</p></div>
+            <div class="b-sol"><p>$\bar x = 6$; afwijkingen $-3$; $1$; $-1$; $3$; $0$, kwadratensom $20$: $s^2 = \tfrac{20}{4} = 5$, $s \approx 2{,}24$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Van $1200$ ondervraagden willen er $444$ op partij A stemmen. Schat het aandeel en extrapoleer naar $60\,000$ kiesgerechtigden.</p></div>
+            <div class="b-sol"><p>$h = 0{,}37$; ongeveer $22\,200$ stemmen.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voor een enquête over de tevredenheid met bus en trein worden alleen mensen bij een bushalte ondervraagd. Waarom is dat geen goede steekproef?</p></div>
+            <div class="b-sol"><p>De steekproef is niet aselect: bij de halte staan bijna alleen mensen die met de bus gaan. Wie het aanbod zo slecht vindt dat hij de auto neemt, wordt nauwelijks ondervraagd.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken voor de waarden $1$ en $3$ de variantie één keer met de factor $\tfrac1n$ en één keer met $\tfrac{1}{n-1}$. Welke schatting is bedoeld voor een steekproef?</p></div>
+            <div class="b-sol"><p>$\bar x = 2$, kwadratensom $2$: met $\tfrac1n$ krijg je $1$, met $\tfrac{1}{n-1}$ krijg je $2$. Voor steekproeven neem je $\tfrac{1}{n-1}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hoe groot moet een enquête minstens zijn zodat de spreiding $\sqrt{\tfrac{p(1-p)}{n}}$ van het geschatte aandeel bij $p \approx 0{,}5$ hoogstens één procentpunt is?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{n}} \le 0{,}01$, dus $\tfrac{0{,}25}{n} \le 0{,}0001$: <span class="b-res">$n \ge 2500$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="6" data-ph="s² ="><p class="b-q-text">Steekproefvariantie van $498$; $503$; $501$; $497$; $501$?</p><div class="b-sol"><p>$\tfrac{24}{4}$</p></div></div>
+        <div class="b-q" data-ans="480" data-ph="aantal"><p class="b-q-text">$12$ van $500$ defect: extrapolatie naar $20\,000$ stuks?</p><div class="b-sol"><p>$20\,000 \cdot 0{,}024$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Hoe verandert de spreiding van een geschat aandeel als je $n$ vier keer zo groot maakt?</p><div class="b-mc"><button>Ze wordt een kwart.</button><button>Ze blijft gelijk.</button><button>Ze halveert.</button></div><div class="b-sol"><p>$\sqrt{4} = 2$ in de noemer</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Eenzijdige significantietoetsen" data-toc-k="2" data-toc-short="2 Eenzijdig">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Eenzijdige significantietoetsen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een bakker zegt: hoogstens $10\%$ van mijn broodjes is te klein. Een klant vermoedt meer en weegt $50$ broodjes.
+                Zelfs als de bakker gelijk heeft, kunnen er toevallig meer dan $5$ te kleine bij zitten. Vanaf hoeveel mag ze hem tegenspreken zonder zich te vaak te vergissen?
+                De regel daarvoor moet ze vastleggen <b>voordat</b> ze weegt.</p></div></div>
+            <div class="b-text"><p>Je toetst de <b>nulhypothese</b> $H_0\colon p = 0{,}1$ tegen het vermoeden $H_1\colon p > 0{,}1$. De <b>toetsingsgrootheid</b> $X$ telt de te kleine broodjes.
+                Klopt $H_0$, dan is $X$ binomiaal verdeeld met $n = 50$ en $p = 0{,}1$. Grote waarden van $X$ pleiten tegen $H_0$: het <b>kritieke gebied</b> ligt rechts.
+                Je kiest het zo dat het bij een ware $H_0$ hoogstens met kans $\alpha$, het <b>significantieniveau</b>, getroffen wordt.</p>
+                <p>Een toets kan zich op twee manieren vergissen: $H_0$ wordt verworpen terwijl ze klopt (<b>fout van de 1e soort</b>, hoogstens $\alpha$), of $H_0$ wordt aangenomen terwijl ze onjuist is (<b>fout van de 2e soort</b>).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · EENZIJDIGE SIGNIFICANTIETOETS</div>
+                <div class="b-text">
+                    <p>1. $H_0\colon p = p_0$ en de richting vastleggen. 2. Toetsingsgrootheid $X$, onder $H_0$ binomiaal verdeeld met $n$ en $p_0$. 3. Significantieniveau $\alpha$ kiezen.</p>
+                    <p>4. <b>Rechtszijdig:</b> $K = \{k, \ldots, n\}$ met de kleinste $k$ waarvoor $P(X \ge k) \le \alpha$. <b>Linkszijdig:</b> $K = \{0, \ldots, k\}$ met de grootste $k$ waarvoor $P(X \le k) \le \alpha$. $k$ heet de <b>grenswaarde</b>.</p>
+                    <p>5. <b>Beslissingsregel:</b> ligt de uitkomst van de steekproef in $K$, dan wordt $H_0$ verworpen, anders niet.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Niet verworpen betekent niet bewezen:</b> ligt de uitkomst niet in $K$, dan zijn de gegevens alleen niet genoeg om $H_0$ te weerleggen.</p>
+            <p class="b-note"><b>Op de GR:</b> veel apparaten kennen alleen $P(X \le k)$. Dan is $P(X \ge k) = 1 - P(X \le k - 1)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE SIGNIFICANTIETOETS</div>
+        <p class="b-help" style="margin:0 0 12px">Stel $n$, $p_0$, de richting en $\alpha$ in. Rood is het kritieke gebied. Zet de fout van de 2e soort aan en verander de echte $p$: hoe vaak ziet de toets over het hoofd dat $H_0$ onjuist is?</p>
+        <div data-widget="signifikanztest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · RECHTSZIJDIG: DE BAKKER</div>
+            <div class="b-text"><p>$n = 50$, $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$, $\alpha = 5\%$. Er geldt $P(X \ge 9) \approx 0{,}058$ en $P(X \ge 10) \approx 0{,}025$. De klant vindt $9$ te kleine broodjes.</p></div>
+            <div class="b-sol"><p>$k = 9$ is te klein ($0{,}058 > 0{,}05$), $k = 10$ past: <span class="b-res">$K = \{10, \ldots, 50\}$</span>.</p>
+                <p>$9$ ligt niet in $K$: $H_0$ wordt niet verworpen. De gegevens zijn niet genoeg om de bakker tegen te spreken.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · LINKSZIJDIG: HET ZAAIGOED</div>
+            <div class="b-text"><p>Een handelaar belooft dat minstens $90\%$ van de zaden kiemt. Een tuinier zaait $100$ zaden. $H_0\colon p = 0{,}9$, $H_1\colon p < 0{,}9$, $\alpha = 5\%$, met $P(X \le 84) \approx 0{,}040$ en $P(X \le 85) \approx 0{,}073$.</p></div>
+            <div class="b-sol"><p>Het kritieke gebied ligt links: de grootste $k$ met $P(X \le k) \le 0{,}05$ is $84$.</p>
+                <p><span class="b-res">$K = \{0, \ldots, 84\}$</span>: kiemen er hoogstens $84$ zaden, dan spreekt de tuinier de handelaar tegen.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef $H_0$, $H_1$ en de soort toets. a) Een nieuw medicijn moet beter werken dan het oude met een genezingspercentage van $70\%$. b) Een leverancier garandeert hoogstens $3\%$ defecte onderdelen, de koper twijfelt. c) Een partij beweert minstens $30\%$ steun te hebben.</p></div>
+            <div class="b-sol"><p>a) $H_0\colon p = 0{,}7$, $H_1\colon p > 0{,}7$, rechtszijdig &nbsp; b) $H_0\colon p = 0{,}03$, $H_1\colon p > 0{,}03$, rechtszijdig &nbsp; c) $H_0\colon p = 0{,}3$, $H_1\colon p < 0{,}3$, linkszijdig</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een munt wordt $30$ keer gegooid. Rechtszijdig wordt getoetst of hij te vaak munt geeft: $H_0\colon p = 0{,}5$, $\alpha = 5\%$. Er geldt $P(X \ge 19) \approx 0{,}100$ en $P(X \ge 20) \approx 0{,}049$. Bepaal $K$.</p></div>
+            <div class="b-sol"><p>$K = \{20, \ldots, 30\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij de bakkertoets ($K = \{10, \ldots, 50\}$) is in werkelijkheid $20\%$ van de broodjes te klein. Met welke kans merkt de klant dat niet? Er geldt $P(X \le 9) \approx 0{,}444$ voor $n = 50$, $p = 0{,}2$.</p></div>
+            <div class="b-sol"><p>Fout van de 2e soort: de uitkomst ligt niet in $K$, dus $P(X \le 9) \approx 44\%$. Bijna elke tweede controle ziet de slechte bakker over het hoofd.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij de zaaigoedtoets kiemen a) $86$ zaden, b) $83$ zaden. Formuleer telkens de beslissing in woorden.</p></div>
+            <div class="b-sol"><p>a) $86 \notin K$: de bewering van de handelaar wordt niet verworpen. b) $83 \in K$: op niveau $5\%$ pleit de uitkomst significant tegen een kiempercentage van $90\%$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De klant weegt nu $100$ broodjes. Voor $n = 100$, $p = 0{,}1$ geldt $P(X \ge 15) \approx 0{,}073$ en $P(X \ge 16) \approx 0{,}040$; voor $p = 0{,}2$ is $P(X \le 15) \approx 0{,}129$. Bepaal $K$ en de fout van de 2e soort bij $p = 0{,}2$. Wat levert de grotere steekproef op?</p></div>
+            <div class="b-sol"><p>$K = \{16, \ldots, 100\}$, fout van de 2e soort $\approx 13\%$ in plaats van $44\%$. <span class="b-res">Meer gegevens maken de toets scherper</span>, bij dezelfde $\alpha$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="10" data-ph="k ="><p class="b-q-text">Grenswaarde bij de bakkertoets ($n = 50$, $\alpha = 5\%$)?</p><div class="b-sol"><p>$P(X \ge 10) \approx 0{,}025$</p></div></div>
+        <div class="b-q" data-ans="84" data-ph="k ="><p class="b-q-text">Grootste getal in het kritieke gebied van de zaaigoedtoets?</p><div class="b-sol"><p>$P(X \le 84) \approx 0{,}040$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Een fout van de 1e soort betekent …</p><div class="b-mc"><button>$H_0$ wordt aangenomen terwijl ze onjuist is.</button><button>$H_0$ wordt verworpen terwijl ze klopt.</button><button>Je hebt verkeerd gerekend.</button></div><div class="b-sol"><p>De kans daarop is hoogstens $\alpha$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Tweezijdige toetsen" data-toc-k="3" data-toc-short="3 Tweezijdig">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Tweezijdige toetsen en statistische zekerheid</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Is een munt eerlijk? Verdacht is <b>te vaak</b> munt, maar net zo goed <b>te weinig</b>. Het kritieke gebied bestaat daarom uit twee delen,
+                een links en een rechts. Om de toets in totaal hoogstens met $\alpha$ te laten vergissen, krijgt elke kant hoogstens $\tfrac{\alpha}{2}$.</p></div></div>
+            <div class="b-text"><p>Wordt $H_0$ verworpen, dan zeg je: de uitkomst is <b>significant</b> op niveau $\alpha$. Dat betekent alleen: als $H_0$ waar was, zou zo'n extreme uitkomst zelden voorkomen.
+                Het betekent <b>niet</b> dat $H_0$ met kans $1 - \alpha$ onjuist is, en ook niet dat het verschil groot of belangrijk is.
+                Hoe goed een toets een onjuiste hypothese herkent, hangt af van de echte $p$ en van de steekproefomvang.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · TWEEZIJDIGE TOETS</div>
+                <div class="b-text">
+                    <p>$H_0\colon p = p_0$, $H_1\colon p \neq p_0$. Kritiek gebied $K = \{0, \ldots, k_l\} \cup \{k_r, \ldots, n\}$ met</p>
+                    <p>de grootste $k_l$ waarvoor $P(X \le k_l) \le \tfrac{\alpha}{2}$, en de kleinste $k_r$ waarvoor $P(X \ge k_r) \le \tfrac{\alpha}{2}$.</p>
+                    <p><b>Significant</b> betekent: bij een ware $H_0$ zou de uitkomst hoogstens met kans $\alpha$ in $K$ terechtgekomen zijn.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>De richting telt:</b> wie vooraf weet in welke richting hij zoekt, toetst eenzijdig en herkent afwijkingen in die richting makkelijker.</p>
+            <p class="b-note"><b>Met het CAS:</b> roep de tabel van de cumulatieve binomiale verdeling op en lees de grenzen $k_l$ en $k_r$ af; de widget hieronder rekent hetzelfde.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · CUMULATIEVE BINOMIALE VERDELING</div>
+        <p class="b-help" style="margin:0 0 12px">Stel $n = 100$ en $p = 0{,}5$ in en kies $P(X \le k)$. Zoek de grootste $k$ waarvoor de kans hoogstens $0{,}025$ is.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · IS DE MUNT EERLIJK?</div>
+            <div class="b-text"><p>$n = 100$, $H_0\colon p = 0{,}5$, $H_1\colon p \neq 0{,}5$, $\alpha = 5\%$. Er geldt $P(X \le 39) \approx 0{,}018$ en $P(X \le 40) \approx 0{,}028$.</p></div>
+            <div class="b-sol"><p>Links: $k_l = 39$. Wegens de symmetrie is rechts $k_r = 61$.</p>
+                <p><span class="b-res">$K = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$</span>. De fout van de 1e soort is zelfs maar $2 \cdot 0{,}0176 \approx 3{,}5\%$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · ALS DE MUNT VALS IS</div>
+            <div class="b-text"><p>In werkelijkheid geeft de munt met $p = 0{,}6$ munt. Hoe waarschijnlijk is het dat de toets dat niet herkent?</p></div>
+            <div class="b-sol"><p>Fout van de 2e soort: $P(40 \le X \le 60)$ bij $p = 0{,}6$ $\approx 0{,}54$.</p>
+                <p><span class="b-res">In meer dan de helft van de gevallen blijft de munt onontdekt.</span> Bij $p = 0{,}7$ is het nog maar ongeveer $2\%$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Leg uit waarom je de eerlijkheid van een munt tweezijdig toetst, maar de werkzaamheid van een nieuw medicijn eenzijdig.</p></div>
+            <div class="b-sol"><p>Bij de munt zijn afwijkingen naar beide kanten verdacht. Bij het medicijn is alleen interessant of het beter is.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$n = 50$, $H_0\colon p = 0{,}5$, tweezijdig, $\alpha = 5\%$. Er geldt $P(X \le 17) \approx 0{,}016$ en $P(X \le 18) \approx 0{,}033$. Bepaal $K$.</p></div>
+            <div class="b-sol"><p>$k_l = 17$, symmetrisch $k_r = 33$: $K = \{0, \ldots, 17\} \cup \{33, \ldots, 50\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een dobbelsteen wordt $120$ keer gegooid en tweezijdig getoetst op de kans op een zes, $\alpha = 5\%$. Er geldt $P(X \le 11) \approx 0{,}014$, $P(X \le 12) \approx 0{,}028$, $P(X \ge 28) \approx 0{,}037$, $P(X \ge 29) \approx 0{,}022$. Bepaal $K$. Hoe beslis je bij $27$ zessen?</p></div>
+            <div class="b-sol"><p>$K = \{0, \ldots, 11\} \cup \{29, \ldots, 120\}$. $27 \notin K$: $H_0$ wordt niet verworpen.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Juist of onjuist? a) De uitkomst is significant, dus is $H_0$ met $95\%$ kans onjuist. b) Wordt $H_0$ niet verworpen, dan is ze bewezen. c) Een kleinere $\alpha$ maakt de fout van de 2e soort groter.</p></div>
+            <div class="b-sol"><p>a) onjuist: $\alpha$ beschrijft het gedrag van de toets bij een ware $H_0$, geen kans voor $H_0$. b) onjuist. c) juist, het kritieke gebied wordt kleiner.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een munt heeft in werkelijkheid $p = 0{,}55$. Bij de tweezijdige toets met $\alpha = 5\%$ is de fout van de 2e soort voor $n = 100$ ongeveer $0{,}86$ en voor $n = 400$ ongeveer $0{,}52$. Interpreteer de getallen. Wat volgt daaruit voor het plannen van een toets?</p></div>
+            <div class="b-sol"><p>Kleine afwijkingen blijven bij $100$ worpen bijna altijd onontdekt, zelfs bij $400$ in elk tweede geval. <span class="b-res">Wie kleine verschillen wil vinden, heeft zeer grote steekproeven nodig</span>; dat moet je vóór de toets plannen.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="61" data-ph="k_r ="><p class="b-q-text">Munt, $n = 100$, tweezijdig, $\alpha = 5\%$: vanaf welk getal wordt rechts verworpen?</p><div class="b-sol"><p>Symmetrisch tegenover $39$</p></div></div>
+        <div class="b-q" data-ans="0,025" data-ph="per kant"><p class="b-q-text">Welke kans mag bij $\alpha = 5\%$ elke kant van een tweezijdige toets hoogstens hebben?</p><div class="b-sol"><p>$\tfrac{\alpha}{2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Een grotere steekproefomvang …</p><div class="b-mc"><button>verkleint bij dezelfde $\alpha$ de fout van de 2e soort.</button><button>vergroot de fout van de 1e soort.</button><button>verandert niets.</button></div><div class="b-sol"><p>Opgave 15</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een dobbelsteentoets met $60$ worpen heeft $K = \{16, \ldots, 60\}$. Hoeveel zessen verwacht je bij een eerlijke dobbelsteen? Hoe beslis je bij $14$ en bij $18$ zessen?</p></div>
+            <div class="b-sol"><p>Verwacht $10$. Bij $14$ niet verwerpen, bij $18$ verwerpen: de dobbelsteen geeft significant te vaak een zes.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 11:</b> bereken met de formule van Bernoulli $P(X \ge 9)$ voor $n = 10$ en $p = 0{,}5$. Zou je bij $9$ van de $10$ keer munt een munt voor vals houden ($\alpha = 5\%$, rechtszijdig)?</p></div>
+            <div class="b-sol"><p>$P(X = 9) + P(X = 10) = \tfrac{10 + 1}{1024} \approx 0{,}011 \le 0{,}05$: ja, op niveau $5\%$ significant.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Leg uit waarom je het kritieke gebied moet vastleggen <b>voordat</b> je de steekproef trekt.</p></div>
+            <div class="b-sol"><p>Wie de grens pas na de uitkomst vastlegt, kan haar zo leggen dat het gewenste oordeel eruit komt. Dan geldt de uitspraak over de fout van de 1e soort niet meer.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een partij had tot nu toe $40\%$. Na een schandaal worden $200$ personen ondervraagd. Plan een toets waarmee de partij op $\alpha = 5\%$ kan controleren of haar aandeel gedaald is. Het CAS geeft voor $n = 200$, $p = 0{,}4$: $P(X \le 68) \approx 0{,}048$ en $P(X \le 69) \approx 0{,}064$.</p></div>
+            <div class="b-sol"><p>Linkszijdig, $H_0\colon p = 0{,}4$, $H_1\colon p < 0{,}4$, $K = \{0, \ldots, 68\}$. Willen hoogstens $68$ van de $200$ ondervraagden op de partij stemmen, dan is de daling significant.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: de dame en de thee" data-toc-k="X" data-toc-short="Theetoets">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>De dame die de thee proefde</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De statisticus Ronald A. Fisher beschreef in 1935 in zijn boek <i>The Design of Experiments</i> een beroemd experiment: een dame beweert dat ze proeft
+                of eerst de melk of eerst de thee in het kopje is geschonken. Je zet acht kopjes klaar, vier van elke soort, in willekeurige volgorde. Ze moet de vier kopjes met eerst melk aanwijzen.</p>
+            <p>Gokt ze alleen, dan zijn er $\binom{8}{4} = 70$ even waarschijnlijke keuzes, en maar één is helemaal goed: kans $\tfrac{1}{70} \approx 1{,}4\%$. Een foutloze uitkomst is dus significant op niveau $5\%$.
+                Met maar één fout zou dat al niet meer zo zijn: minstens zo goed gok je met kans $\tfrac{17}{70} \approx 24\%$. De dame zou overigens echt bestaan hebben:
+                de botanica Muriel Bristol herkende volgens een later verslag alle acht kopjes goed.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> R. A. Fisher, <i>The Design of Experiments</i>, 1935, hoofdstuk 2. Het verslag over Muriel Bristol is van H. Fairfield Smith, weergegeven in D. Salsburg, <i>The Lady Tasting Tea</i>, 2001.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>SCHATTEN</h4><p>$p \approx h$, $\mu \approx \bar x$, $\sigma^2 \approx s^2 = \tfrac{1}{n-1} \sum (x_i - \bar x)^2$</p></div>
+        <div><p>Vulhoeveelheden: $\bar x = 500$ ml, $s^2 = 6$</p></div></div>
+    <div class="b-rueck"><div><h4>HYPOTHESEN</h4><p>$H_0\colon p = p_0$; $H_1$ geeft de richting aan.</p></div>
+        <div><p>Bakker: $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$</p></div></div>
+    <div class="b-rueck"><div><h4>EENZIJDIG</h4><p>$K$ rechts of links met $P(X \in K) \le \alpha$</p></div>
+        <div><p>$n = 50$: $K = \{10, \ldots, 50\}$</p></div></div>
+    <div class="b-rueck"><div><h4>TWEEZIJDIG</h4><p>aan elke kant hoogstens $\tfrac{\alpha}{2}$</p></div>
+        <div><p>Munt, $n = 100$: $K = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$</p></div></div>
+    <div class="b-rueck"><div><h4>FOUTEN</h4><p>1e soort: $H_0$ ten onrechte verworpen, hoogstens $\alpha$; 2e soort: $H_0$ ten onrechte aangenomen</p></div>
+        <div><p>Munt met $p = 0{,}6$: fout van de 2e soort $\approx 54\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="5" data-ph="s² ="><p class="b-q-text">Steekproefvariantie van $3$; $7$; $5$; $9$; $6$?</p><div class="b-sol"><p>$\tfrac{20}{4}$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="k ="><p class="b-q-text">$n = 30$, $H_0\colon p = 0{,}5$, rechtszijdig, $\alpha = 5\%$, $P(X \ge 20) \approx 0{,}049$, $P(X \ge 19) \approx 0{,}100$: grenswaarde?</p><div class="b-sol"><p>Kleinste $k$ met $P(X \ge k) \le 0{,}05$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">„$H_0$ wordt niet verworpen” betekent …</p><div class="b-mc"><button>$H_0$ is bewezen.</button><button>$H_0$ is onjuist.</button><button>De gegevens zijn niet genoeg tegen $H_0$.</button></div><div class="b-sol"><p>Geen bewijs</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="2500" data-ph="n ≥"><p class="b-q-text">Minimale omvang zodat de spreiding van een aandeel rond $0{,}5$ hoogstens $0{,}01$ is?</p><div class="b-sol"><p>$\tfrac{0{,}25}{n} \le 0{,}0001$</p></div></div>
+            <div class="b-q" data-ans="0,54" data-tol="0.01" data-ph="β ≈"><p class="b-q-text">Munttoets, $n = 100$, $K = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$: fout van de 2e soort bij $p = 0{,}6$?</p><div class="b-sol"><p>$P(40 \le X \le 60)$</p></div></div>
+            <div class="b-q" data-ans="1/70" data-tol="0.001" data-ph="P ="><p class="b-q-text">Theetoets: kans om door gokken alle acht kopjes goed in te delen?</p><div class="b-sol"><p>$\binom84 = 70$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-schaetzen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SCHATTEN</span><span class="b-lab-what">Steekproeven, extrapolatie, gemiddelde en variantie (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-signifikanztest.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">EENZIJDIGE TOETSEN</span><span class="b-lab-what">Hypothesen, kritiek gebied, beslissing (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-zweiseitige-tests.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TWEEZIJDIGE TOETSEN</span><span class="b-lab-what">Twee kanten, fouten, betekenis van „significant” (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-klausur1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PROEFWERK 12/I</span><span class="b-lab-what">Oefenproefwerk bij leergebied 5, keuzegebied 5 en leergebied 6 (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 12, Grundkurs · leergebied 6, volgens het leerplan wiskunde van het Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-nl/gy12.js"></script>
+</body>
+</html>

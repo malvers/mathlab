@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 12 · Hoofdstuk 7.1 · Inproduct, uitproduct en normaalvorm | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Hoek en projectie, loodrechte vector en oppervlakte, normaalvorm en vergelijking. Hoofdstuk 7.1 van het interactieve leerboek Wiskunde · Gymnasium 12: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 7.1 · LEERGEBIED 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 7.1 · LEERGEBIED 7 · DECEMBER</p>
+            <h1>Inproduct, uitproduct en normaalvorm</h1>
+            <p class="b-hero-lead">Twee manieren om vectoren te vermenigvuldigen, en allebei hebben ze een aanschouwelijke betekenis: het <b>inproduct</b> meet hoe sterk twee richtingen overeenkomen,
+                en levert zo elke hoek. Het <b>uitproduct</b> bouwt een vector die op allebei loodrecht staat, en zijn lengte is een oppervlakte.
+                Met deze <b>normaalvector</b> beschrijf je vlakken kort en elegant met de <b>normaalvorm en de vergelijking van het vlak</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">3 WIDGETS</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>het <b>inproduct</b> berekenen en daarmee hoeken, loodrechte stand en projecties bepalen</li>
+                <li>het <b>uitproduct</b> berekenen en interpreteren als loodrechte vector en als oppervlakte</li>
+                <li>de <b>normaalvector</b> van een vlak bepalen en de <b>normaalvorm en de vergelijking van het vlak</b> opstellen</li>
+                <li>de <b>snijpunten met de assen</b> berekenen en de ligging van een vlak in het assenstelsel beschrijven</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="3" data-ph="lengte"><p class="b-q-text">Hoe lang is de vector $\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$?</p><div class="b-sol"><p>$\sqrt{4 + 1 + 4}$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="cos ="><p class="b-q-text">Hoe groot is $\cos 60^\circ$?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="d ="><p class="b-q-text">Ligt $P(1, 2, 4)$ in $x + y + z = d$? Voor welke $d$?</p><div class="b-sol"><p>$1 + 2 + 4$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Een vlak door drie punten schrijf je in vectorvoorstelling op met …</p><div class="b-mc"><button>één steunvector en één richtingsvector.</button><button>één steunvector en twee richtingsvectoren.</button><button>drie normaalvectoren.</button></div><div class="b-sol"><p>Klas 11</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">SCHUIN TREKKEN</div>
+            <div class="b-text"><p>Een slee wordt getrokken met een touw dat schuin omhoog wijst. In de natuurkunde geldt voor de arbeid $W = F \cdot s \cdot \cos\varphi$.</p>
+                <ul><li>Waarom telt maar een deel van de kracht? Teken de ontbinding van de kracht.</li><li>Bereken voor $\vec a = (3, 4, 0)$ en $\vec b = (2, 0, 0)$ de som $a_1 b_1 + a_2 b_2 + a_3 b_3$ en vergelijk met $|\vec a| \cdot |\vec b| \cdot \cos\varphi$.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">LOODRECHT OP TWEE</div>
+            <div class="b-text"><p>Gezocht is een vector $\vec n$ die op $\vec u = (1, 0, 1)$ en op $\vec v = (0, 1, 1)$ loodrecht staat.</p>
+                <ul><li>Stel twee vergelijkingen op voor de kentallen van $\vec n$. Hoeveel oplossingen zijn er?</li><li>Houd twee pennen vast als $\vec u$ en $\vec v$ en een derde loodrecht daarop. Waar wijst hij heen?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TAFEL EN POOT</div>
+            <div class="b-text"><p>Een tafelpoot staat loodrecht op het tafelblad. Elke vector die in het blad ligt, staat loodrecht op de poot.</p>
+                <ul><li>Is één punt van het blad samen met de richting van de poot dus genoeg om het blad te beschrijven?</li><li>Formuleer met het inproduct een voorwaarde voor alle punten $X$ van het blad.</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VECTOREN</span><span class="b-lab-what">Vectorrekening in 11 hoofdstukken (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Inproduct en uitproduct" data-toc-k="1" data-toc-short="1 Producten">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Inproduct en uitproduct</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Trek je een slee met de kracht $\vec F$ langs de weg $\vec s$, dan verricht alleen het deel van de kracht in de richting van de weg arbeid: $W = |\vec F| \cdot |\vec s| \cdot \cos\varphi$.
+                Verrassend: hetzelfde levert de eenvoudige berekening $F_1 s_1 + F_2 s_2 + F_3 s_3$. Deze som heet het <b>inproduct</b>; de uitkomst is een getal.</p></div></div>
+            <div class="b-text"><p>Omdat $\vec a \circ \vec b = |\vec a| \cdot |\vec b| \cdot \cos\varphi$ geldt, levert het inproduct de <b>hoek</b> tussen twee vectoren. Is het $0$, dan staan ze <b>loodrecht</b> op elkaar.
+                Deel je door $|\vec a|$, dan krijg je de lengte van de <b>projectie</b> van $\vec b$ op de richting van $\vec a$.</p>
+                <p>Het <b>uitproduct</b> $\vec a \times \vec b$ is daarentegen een vector. Die staat loodrecht op $\vec a$ en op $\vec b$, en zijn lengte is de oppervlakte van het parallellogram
+                dat $\vec a$ en $\vec b$ opspannen. Verwissel je de factoren, dan keert zijn richting om. Evenwijdige vectoren hebben het uitproduct $\vec 0$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · INPRODUCT EN UITPRODUCT</div>
+                <div class="b-text">
+                    <p><b>Inproduct:</b> $\vec a \circ \vec b = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec a| \cdot |\vec b| \cdot \cos\varphi$, dus $\cos\varphi = \dfrac{\vec a \circ \vec b}{|\vec a| \cdot |\vec b|}$</p>
+                    <p><b>Uitproduct:</b> $\vec a \times \vec b = \begin{pmatrix} a_2 b_3 - a_3 b_2 \\ a_3 b_1 - a_1 b_3 \\ a_1 b_2 - a_2 b_1 \end{pmatrix}$ staat loodrecht op $\vec a$ en $\vec b$</p>
+                    <p>$|\vec a \times \vec b| = |\vec a| \cdot |\vec b| \cdot \sin\varphi$ = oppervlakte van het parallellogram; de driehoek heeft de helft.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Notatie:</b> in dit boek staat $\vec a \circ \vec b$ voor het inproduct. Veel Nederlandse boeken en de online training schrijven $\vec a \cdot \vec b$; bedoeld wordt hetzelfde.</p>
+            <p class="b-note"><b>Ezelsbruggetje uitproduct:</b> de eerste regel gebruikt de kentallen 2 en 3, de tweede 3 en 1, de derde 1 en 2, steeds „kruiselings”. Controle: de uitkomst in-product met $\vec a$ moet $0$ geven.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · INPRODUCT EN HOEK</div>
+        <p class="b-help" style="margin:0 0 12px">Voer twee vectoren in of neem een voorbeeld. De widget berekent het inproduct, toont de hoek als boog en de projectie van $\vec b$ op $\vec a$. Slepen draait het assenstelsel.</p>
+        <div data-widget="skalarprodukt"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HET UITPRODUCT</div>
+        <p class="b-help" style="margin:0 0 12px">Het uitproduct staat loodrecht op het parallellogram, zijn lengte is de oppervlakte daarvan. Probeer ook evenwijdige vectoren uit.</p>
+        <div data-widget="kreuzprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · HOEK EN PROJECTIE</div>
+            <div class="b-text"><p>Bereken de hoek tussen $\vec a = (1, 2, 2)$ en $\vec b = (2, -1, 2)$ en de lengte van de projectie van $\vec b$ op $\vec a$.</p></div>
+            <div class="b-sol"><p>$\vec a \circ \vec b = 2 - 2 + 4 = 4$, $|\vec a| = |\vec b| = 3$: $\cos\varphi = \tfrac49$, $\varphi \approx 63{,}6^\circ$.</p>
+                <p>Projectie: <span class="b-res">$\dfrac{\vec a \circ \vec b}{|\vec a|} = \tfrac43$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · DRIEHOEK IN DE RUIMTE</div>
+            <div class="b-text"><p>Bereken de oppervlakte van de driehoek $A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 3)$.</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AC} = (-1, 2, 0) \times (-1, 0, 3) = (6, 3, 2)$, lengte $\sqrt{36 + 9 + 4} = 7$.</p>
+                <p><span class="b-res">$A = \tfrac72 = 3{,}5$</span>. Controle: $(6, 3, 2) \circ (-1, 2, 0) = 0$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>a) Bereken $(3, -1, 2) \circ (1, 4, 0)$. &nbsp; b) Welke hoek sluiten $(1, 0, 0)$ en $(1, 1, 0)$ in? &nbsp; c) Er geldt $|\vec a| = 3$, $|\vec b| = 4$, $\varphi = 60^\circ$. Bereken $\vec a \circ \vec b$.</p></div>
+            <div class="b-sol"><p>a) $3 - 4 + 0 = -1$, de hoek is stomp &nbsp; b) $\cos\varphi = \tfrac{1}{\sqrt2}$, $45^\circ$ &nbsp; c) $3 \cdot 4 \cdot \tfrac12 = 6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $(1, 2, 3) \times (4, 5, 6)$ en controleer dat de uitkomst loodrecht staat op beide factoren.</p></div>
+            <div class="b-sol"><p>$(-3, 6, -3)$. $(-3, 6, -3) \circ (1, 2, 3) = -3 + 12 - 9 = 0$ ✔, $\circ\,(4, 5, 6) = -12 + 30 - 18 = 0$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Het parallellogram $ABCD$ heeft $A(1, 0, 2)$, $B(3, 1, 2)$ en $D(1, 2, 4)$. Bepaal $C$ en de oppervlakte.</p></div>
+            <div class="b-sol"><p>$\vec{OC} = \vec{OB} + \vec{AD}$: $C(3, 3, 4)$. $\vec{AB} \times \vec{AD} = (2, 1, 0) \times (0, 2, 2) = (2, -4, 4)$, lengte $6$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een kracht $\vec F = (10, 0, 5)$ N verplaatst een voorwerp over $\vec s = (4, 3, 0)$ m. Bereken de arbeid $W = \vec F \circ \vec s$ en de hoek tussen kracht en weg.</p></div>
+            <div class="b-sol"><p>$W = 40$ J. $|\vec F| = \sqrt{125} \approx 11{,}18$, $|\vec s| = 5$: $\cos\varphi \approx 0{,}716$, <span class="b-res">$\varphi \approx 44{,}3^\circ$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Laat met $\vec a = (1, 2, 2)$ en $\vec b = (2, -1, 2)$ zien: $|\vec a \times \vec b|^2 + (\vec a \circ \vec b)^2 = |\vec a|^2 \cdot |\vec b|^2$. Leg de formule algemeen uit met $\sin^2\varphi + \cos^2\varphi = 1$.</p></div>
+            <div class="b-sol"><p>$\vec a \times \vec b = (6, 2, -5)$, kwadraat $65$; $(\vec a \circ \vec b)^2 = 16$; $65 + 16 = 81 = 9 \cdot 9$ ✔ Algemeen: $|\vec a|^2|\vec b|^2 \sin^2\varphi + |\vec a|^2|\vec b|^2 \cos^2\varphi = |\vec a|^2|\vec b|^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="90" data-ph="graden"><p class="b-q-text">Welke hoek sluiten $(2, 1, 2)$ en $(1, 2, -2)$ in?</p><div class="b-sol"><p>Inproduct $0$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte van de driehoek $O$, $(4, 0, 0)$, $(1, 3, 0)$?</p><div class="b-sol"><p>$\tfrac12 |(0, 0, 12)|$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">De vector $\vec a \times \vec b$ …</p><div class="b-mc"><button>staat loodrecht op $\vec a$ en $\vec b$.</button><button>is een getal.</button><button>is evenwijdig aan $\vec a$.</button></div><div class="b-sol"><p>Daarom is hij een normaalvector.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Normaalvector en vergelijking van het vlak" data-toc-k="2" data-toc-short="2 Normaalvorm">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Loodrechte stand, normaalvector en vergelijking van het vlak</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een vlak ligt vast door een punt $P$ en een richting $\vec n$ die er loodrecht op staat, zoals een tafelblad door een punt en de tafelpoot.
+                Een punt $X$ ligt precies dan in het vlak als de verbindingsvector $\vec{PX}$ loodrecht op $\vec n$ staat: $(\vec x - \vec p) \circ \vec n = 0$.</p></div></div>
+            <div class="b-text"><p>Werk je de <b>normaalvorm</b> uit, dan ontstaat de <b>vergelijking van het vlak</b> $ax + by + cz = d$. De coëfficiënten vormen een normaalvector $(a, b, c)$,
+                het rechterlid is $d = \vec n \circ \vec p$. Ken je drie punten, dan levert het uitproduct van twee richtingsvectoren de normaalvector.
+                De <b>snijpunten met de assen</b> vind je door twee coördinaten nul te stellen en de derde uit te rekenen.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · NORMAALVORM EN VERGELIJKING VAN HET VLAK</div>
+                <div class="b-text">
+                    <p><b>Voorwaarde voor loodrechte stand:</b> $\vec a \perp \vec b \iff \vec a \circ \vec b = 0$ (voor $\vec a, \vec b \neq \vec 0$)</p>
+                    <p><b>Normaalvorm:</b> $E\colon (\vec x - \vec p) \circ \vec n = 0$ · <b>Vergelijking:</b> $E\colon n_1 x + n_2 y + n_3 z = d$ met $d = \vec n \circ \vec p$</p>
+                    <p><b>Normaalvector uit de vectorvoorstelling:</b> $\vec n = \vec u \times \vec v$ voor de richtingsvectoren $\vec u$, $\vec v$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Assenvergelijking:</b> heeft $E$ de snijpunten met de assen $(a, 0, 0)$, $(0, b, 0)$, $(0, 0, c)$, dan geldt $\tfrac xa + \tfrac yb + \tfrac zc = 1$.</p>
+            <p class="b-note"><b>Ligging van vlakken:</b> zijn de normaalvectoren veelvouden van elkaar, dan zijn de vlakken evenwijdig of samenvallend. Is hun inproduct $0$, dan staan de vlakken loodrecht op elkaar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · VAN VECTORVOORSTELLING NAAR VERGELIJKING</div>
+        <p class="b-help" style="margin:0 0 12px">Voer steun- en richtingsvectoren in: de widget maakt de normaalvector met het uitproduct, stelt de vergelijking van het vlak op en tekent de sporendriehoek.</p>
+        <div data-widget="ebene3d" data-mode="ebene"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · DOOR DRIE PUNTEN</div>
+            <div class="b-text"><p>Stel een vergelijking op van het vlak door $A(1, 1, 0)$, $B(3, 1, 1)$, $C(1, 4, 2)$ en bepaal de snijpunten met de assen.</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AC} = (2, 0, 1) \times (0, 3, 2) = (-3, -4, 6)$, maal $-1$: $\vec n = (3, 4, -6)$, $d = \vec n \circ \vec a = 7$.</p>
+                <p><span class="b-res">$3x + 4y - 6z = 7$</span>, snijpunten met de assen $(\tfrac73, 0, 0)$, $(0, \tfrac74, 0)$, $(0, 0, -\tfrac76)$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · UIT DE NORMAALVORM</div>
+            <div class="b-text"><p>Herleid $E\colon \left(\vec x - (2, -1, 3)\right) \circ (1, 2, -2) = 0$ tot de vergelijking van het vlak.</p></div>
+            <div class="b-sol"><p>$d = (1, 2, -2) \circ (2, -1, 3) = 2 - 2 - 6 = -6$.</p>
+                <p><span class="b-res">$x + 2y - 2z = -6$</span>. Controle met $P$: $2 - 2 - 6 = -6$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef een normaalvector van $E\colon 2x - y + 3z = 5$. Is $(4, -2, 6)$ er ook een? En $(2, 1, 3)$?</p></div>
+            <div class="b-sol"><p>$(2, -1, 3)$; $(4, -2, 6)$ ja (veelvoud), $(2, 1, 3)$ nee.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Stel de vergelijking op van het vlak door $A(1, 2, 0)$ met de normaalvector $(2, 1, -1)$.</p></div>
+            <div class="b-sol"><p>$d = 2 + 2 + 0 = 4$: $2x + y - z = 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de snijpunten van $2x + 3y + 6z = 12$ met de assen, schets de sporendriehoek en bereken de oppervlakte ervan met het uitproduct.</p></div>
+            <div class="b-sol"><p>$(6, 0, 0)$, $(0, 4, 0)$, $(0, 0, 2)$. $(-6, 4, 0) \times (-6, 0, 2) = (8, 12, 24)$, lengte $28$: oppervlakte $14$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voor welke $t$ staat $(t, 2, 1)$ loodrecht op $(3, -1, 4)$?</p></div>
+            <div class="b-sol"><p>$3t - 2 + 4 = 0$: $t = -\tfrac23$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bepaal de vergelijking van het vlak door $A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 3)$. Laat zien dat je het ook als $\tfrac x1 + \tfrac y2 + \tfrac z3 = 1$ kunt schrijven.</p></div>
+            <div class="b-sol"><p>Met voorbeeld 2: $\vec n = (6, 3, 2)$, $d = 6$: $6x + 3y + 2z = 6$. Delen door $6$: $x + \tfrac y2 + \tfrac z3 = 1$; de noemers zijn de afsnijdingen op de assen.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="4" data-ph="d ="><p class="b-q-text">Vlak door $(1, 2, 0)$ met $\vec n = (2, 1, -1)$: hoe groot is $d$ in $2x + y - z = d$?</p><div class="b-sol"><p>$\vec n \circ \vec p$</p></div></div>
+        <div class="b-q" data-ans="-2/3" data-tol="0.005" data-ph="t ="><p class="b-q-text">Voor welke $t$ is $(t, 2, 1) \perp (3, -1, 4)$?</p><div class="b-sol"><p>$3t + 2 = 0$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Welke vector is een normaalvector van $x + y + z = 3$?</p><div class="b-mc"><button>$(1, -1, 0)$</button><button>$(3, 0, 0)$</button><button>$(2, 2, 2)$</button></div><div class="b-sol"><p>Veelvoud van $(1, 1, 1)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Is de driehoek $A(0, 0, 0)$, $B(2, 0, 0)$, $C(1, 1, \sqrt2)$ gelijkzijdig? Bereken ook de hoek bij $A$.</p></div>
+            <div class="b-sol"><p>Alle zijden hebben lengte $2$: ja. $\cos\alpha = \tfrac{\vec{AB} \circ \vec{AC}}{4} = \tfrac24$, $\alpha = 60^\circ$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 11:</b> hoe ligt $g\colon \vec x = (1, 0, 0) + t(1, 1, 0)$ ten opzichte van $E\colon x - y + z = 1$? Gebruik het inproduct van richtingsvector en normaalvector.</p></div>
+            <div class="b-sol"><p>$(1, 1, 0) \circ (1, -1, 1) = 0$: $g$ is evenwijdig aan $E$ of ligt erin. Puntcontrole met $(1, 0, 0)$: $1 = 1$ ✔, dus $g$ ligt in $E$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Welke hoek maakt de lichaamsdiagonaal van een kubus met een ribbe die uit hetzelfde hoekpunt vertrekt?</p></div>
+            <div class="b-sol"><p>$(1, 1, 1)$ en $(1, 0, 0)$: $\cos\varphi = \tfrac{1}{\sqrt3}$, $\varphi \approx 54{,}7^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bewijs met het inproduct: de diagonalen van een ruit staan loodrecht op elkaar.</p></div>
+            <div class="b-hint"><p>De ruit wordt opgespannen door $\vec a$ en $\vec b$ met $|\vec a| = |\vec b|$; de diagonalen zijn $\vec a + \vec b$ en $\vec a - \vec b$.</p></div>
+            <div class="b-sol"><p>$(\vec a + \vec b) \circ (\vec a - \vec b) = \vec a \circ \vec a - \vec b \circ \vec b = |\vec a|^2 - |\vec b|^2 = 0$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Hamilton en de brug" data-toc-k="X" data-toc-short="Hamilton">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Een formule in steen</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De Ierse wiskundige William Rowan Hamilton (1805–1865) zocht jarenlang naar een manier om met punten in de ruimte te rekenen zoals met complexe getallen in het vlak.
+                Op maandag 16 oktober 1843 liep hij met zijn vrouw langs het Royal Canal in Dublin naar een vergadering van de Royal Irish Academy. Toen kwam de oplossing.
+                Hij kraste haar in de steen van de Broome Bridge: $i^2 = j^2 = k^2 = ijk = -1$.</p>
+            <p>Hamilton noemde de nieuwe getallen <b>quaternionen</b>. Vermenigvuldig je twee quaternionen die alleen uit de delen met $i$, $j$ en $k$ bestaan, dan zit in de uitkomst allebei
+                wat je in dit hoofdstuk hebt geleerd: het getaldeel is het tegengestelde van het <b>inproduct</b>, de rest is het <b>uitproduct</b> van de twee vectoren.
+                Tegenwoordig sturen quaternionen de draaiingen in computerspellen en in de ruimtevaart.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> MacTutor History of Mathematics, University of St Andrews: biografie „William Rowan Hamilton”.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>INPRODUCT</h4><p>$\vec a \circ \vec b = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec a| |\vec b| \cos\varphi$</p></div>
+        <div><p>$(1, 2, 2) \circ (2, -1, 2) = 4$, $\varphi \approx 63{,}6^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>LOODRECHT</h4><p>$\vec a \circ \vec b = 0$</p></div>
+        <div><p>$(t, 2, 1) \perp (3, -1, 4)$ voor $t = -\tfrac23$</p></div></div>
+    <div class="b-rueck"><div><h4>UITPRODUCT</h4><p>loodrecht op beide, lengte = oppervlakte van het parallellogram</p></div>
+        <div><p>Driehoek $A$, $B$, $C$ uit voorbeeld 2: $3{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>NORMAALVORM</h4><p>$(\vec x - \vec p) \circ \vec n = 0$</p></div>
+        <div><p>$P(2, -1, 3)$, $\vec n = (1, 2, -2)$: $x + 2y - 2z = -6$</p></div></div>
+    <div class="b-rueck"><div><h4>VERGELIJKING VAN HET VLAK</h4><p>$n_1 x + n_2 y + n_3 z = d$, $\vec n = \vec u \times \vec v$</p></div>
+        <div><p>door $A$, $B$, $C$ uit voorbeeld 3: $3x + 4y - 6z = 7$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="-1" data-ph="waarde"><p class="b-q-text">$(3, -1, 2) \circ (1, 4, 0) = $?</p><div class="b-sol"><p>$3 - 4 + 0$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="lengte"><p class="b-q-text">Hoe lang is $(-1, 2, 0) \times (-1, 0, 3)$?</p><div class="b-sol"><p>$|(6, 3, 2)|$</p></div></div>
+            <div class="b-q" data-ans="-6" data-ph="d ="><p class="b-q-text">$P(2, -1, 3)$, $\vec n = (1, 2, -2)$: hoe groot is $d$?</p><div class="b-sol"><p>$2 - 2 - 6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="44,3" data-tol="0.05" data-ph="graden"><p class="b-q-text">Hoek tussen $\vec F = (10, 0, 5)$ en $\vec s = (4, 3, 0)$, op één decimaal?</p><div class="b-sol"><p>$\cos\varphi = \tfrac{40}{\sqrt{125} \cdot 5}$</p></div></div>
+            <div class="b-q" data-ans="14" data-ph="oppervlakte"><p class="b-q-text">Oppervlakte van de sporendriehoek van $2x + 3y + 6z = 12$?</p><div class="b-sol"><p>$\tfrac12 \cdot 28$</p></div></div>
+            <div class="b-q" data-ans="7/3" data-tol="0.005" data-ph="x ="><p class="b-q-text">Snijpunt van $3x + 4y - 6z = 7$ met de $x$-as: $x = $?</p><div class="b-sol"><p>$3x = 7$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-skalar-vektorprodukt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INPRODUCT EN UITPRODUCT</span><span class="b-lab-what">Hoek, projectie, oppervlakten (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-normalenvektor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">NORMAALVECTOR</span><span class="b-lab-what">Normaalvorm en vergelijking van het vlak, snijpunten met de assen (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-jahresausklang.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PUZZELS IN DE RUIMTE</span><span class="b-lab-what">Kubus, diagonalen, tetraëder, kortste wegen (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 12, Grundkurs · leergebied 7, volgens het leerplan wiskunde van het Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-nl/vektoren.js"></script>
+</body>
+</html>
