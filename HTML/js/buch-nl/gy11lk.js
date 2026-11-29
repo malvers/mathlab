@@ -41,6 +41,7 @@ window.BuchNL && BuchNL.add('gy11lk', {
         'Sand': 'Zand', 'Wasser': 'Water',
         // book nl-5 mathe13lk-nl:
         // book nl-22 mathegy11lk-nl:
+        'Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz': 'Omslagafbeelding: een kromme met raaklijn, de epsilon-deltastrook rond een punt en een dekpuntiteratie als spinnenwebdiagram',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
