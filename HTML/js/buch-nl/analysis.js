@@ -50,6 +50,11 @@ window.BuchNL && BuchNL.add('analysis', {
         'Schachtel': 'Doos', 'Dose': 'Blik', 'Problem': 'Probleem', 'Zielfunktion': 'Doelfunctie',
         'Lösung mit der Ableitung': 'Oplossing met de afgeleide',
         // book nl-3 mathe13-nl:
+        // schar, gewinn (lb6): Funktionenschar = familie van functies, Ortskurve = toppenkromme, Erlös = opbrengst, Gewinn = winst,
+        // Gewinnschwelle = winstdrempel, Gewinngrenze = winstgrens; the letters K, E, G stay (canvas labels, named on the page)
+        'Funktionenschar': 'Familie van functies', 'Funktionenschar mit Ortskurve': 'Familie van functies met de toppenkromme',
+        'Parameter $a$': 'Parameter $a$', 'Verkaufspreis $p$ (€ pro Stück)': 'Verkoopprijs $p$ (euro per stuk)', 'x in Stück': 'x in stuks',
+        'Kosten, Erlös und Gewinn': 'Kosten, opbrengst en winst',
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
@@ -121,6 +126,19 @@ window.BuchNL && BuchNL.add('analysis', {
         [' Dann ist $h = ', ' Dan is $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '\\,\\text{cm} = 2r$: het beste blik is even hoog als breed.'],
         [' Die Seite parallel zur Mauer ist dann $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.', ' De zijde evenwijdig aan de muur is dan $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.'],
         // book nl-3 mathe13-nl:
+        // schar (the point rules have already written the extremes as (x, y))
+        [' Ortskurve der Extrempunkte zeigen', ' Toppenkromme tonen'],
+        ['Hochpunkt $(', 'maximum $('], ['Tiefpunkt $(', 'minimum $('],
+        ['Ortskurve aller Extrempunkte (violett): $', 'Toppenkromme van alle toppen (violet): $'],
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            'Voor $a \\le 0$ zijn er geen toppen: $f_a\'(x) = 3x^2 - a$ heeft dan geen nulpunt met tekenwisseling.'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Elke parabool van de familie gaat door de oorsprong, want $f_a(0) = 0$ voor alle $a$.'],
+        // gewinn
+        ['Gewinnschwelle bei $x \\approx ', 'Winstdrempel bij $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$, winstgrens bij $x \\approx '],
+        ['$ Stück, $G \\approx ', '$ stuks, $G \\approx '], ['$ Stück.', '$ stuks.'], ['Gewinn ab $x \\approx ', 'Winst vanaf $x \\approx '],
+        ['Bei diesem Preis wird nie Gewinn gemacht.', 'Bij deze prijs wordt nooit winst gemaakt.'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Maximale winst: $G\'(x) = 0$ bij $x \\approx '], ['Kein positives Gewinnmaximum.', 'Geen positieve maximale winst.'],
+        ['$ €.', '$ euro.'],
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
