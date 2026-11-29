@@ -53,6 +53,8 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-4 mathe12lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
+        // titelbildfos12 (start page)
+        'Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt': 'Omslag: exponentiële kromme met maximum, buigraaklijn en rechthoeken eronder, een hyperbool met asymptoten en een parallellogram in de ruimte met zijn uitproduct',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
