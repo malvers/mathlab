@@ -1439,15 +1439,20 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .stage.portrait .in.toc .toc-year { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; min-height: 0; overflow-y: auto; align-content: start; scrollbar-width: none; }
 .stage.portrait .in.toc .toc-year::-webkit-scrollbar { display: none; }
 
-/* introduction: Orbitron kicker, a script heading, Arial for the reading text, the book's script for the quote */
-.intro .ik { font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 2); letter-spacing: .3em; text-transform: uppercase; color: var(--ochre); }
-.intro .ih { margin: 1.2cqh 0 1.8cqh; font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400; font-size: calc(var(--u) * 7.6); line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--ink); }
+/* introduction: Orbitron kicker, a script heading, Arial for the reading text, the book's script for the quote.
+   The head with air (Doc, 30.11.2026: "Das sieht oben ziemlich geklatscht aus. Da kann man schon noch ein bisschen mehr Platz
+   lassen"): the kicker a little further down from the page's top edge, more room between kicker and heading, and a visible
+   space between the script's words - Great Vibes sets them almost touching ("DieInspiration"); the contents and settings
+   headings get the same word space. Then once more (Doc: "Das müsste alles ein Stück nach Süden gerückt werden. Die
+   Überschriften sind immer noch geklatscht."): the whole page content starts lower */
+.intro .ik { margin-top: 4.2cqh; font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 2); letter-spacing: .3em; text-transform: uppercase; color: var(--ochre); }
+.intro .ih { margin: 2.6cqh 0 2.2cqh; font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400; font-size: calc(var(--u) * 7.6); line-height: 1.05; letter-spacing: 0; word-spacing: .24em; text-transform: none; color: var(--ink); }
+.in.toc .ih { word-spacing: .24em; }
 .intro .ib { flex: 1; min-height: 0; overflow: hidden; }
 .intro .ib p, .intro .ib li { font-size: calc(var(--u) * 2.75); line-height: 1.5; color: var(--print); }
 .intro .ib p + p { margin-top: 1.2cqh; }
 .intro .ib b { color: var(--ink); }
-/* a second heading inside the body (page I: "Die Inspiration", then "Warum dieses Buch wirkt") gets more air above than below;
-   a book title in the text never breaks at its hyphens */
+/* a second heading inside the body gets more air above than below; a book title in the text never breaks at its hyphens */
 .intro .ib .ih { margin-top: 2.6cqh; }
 .intro .ib .ti { white-space: nowrap; }
 .intro .ib p.iq { margin-top: 2.6cqh; padding: 0 3cqw; text-align: center; font-family: var(--script); font-size: calc(var(--u) * 3.2 * var(--sk)); line-height: 1.2; color: var(--ink); }
@@ -1459,7 +1464,27 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .intro .ip { gap: 1.3cqh; margin-bottom: 1.2cqh; }
 .intro .ip dt { font-size: calc(var(--u) * 1.85); padding-left: 0; }
 .intro .ip dd { font-size: calc(var(--u) * 2.6 * var(--sk)); line-height: 1.18; }
+/* the gold vignette of the imprint as an end mark (page I under the thanks, page VI under Cicero) */
+.intro .vign { display: block; flex: none; width: 40cqw; margin: 3.4cqh auto 0; }
+/* page VI "Mit auf den Weg": Cicero's line in the middle of the free space, the vignette under it, the note on help set off at
+   the page's foot; its phone number is one unit that never breaks (and dials on the phone), underlined in faint gold only */
+.intro .ib.mo { display: flex; flex-direction: column; }
+.intro .mo-q { margin: auto 0; padding: 0 3cqw; text-align: center; }
+.intro .mo-q blockquote { margin: 0; font-family: var(--script); font-size: calc(var(--u) * 3.9 * var(--sk)); line-height: 1.22; color: var(--ink); }
+.intro .ib .mo-q .mo-la { margin-top: 2.2cqh; font-size: calc(var(--u) * 2.15); line-height: 1.45; font-style: italic; color: var(--print-soft); }
+.intro .mo-q figcaption { margin-top: 2.2cqh; font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.75); letter-spacing: .2em; text-transform: uppercase; color: var(--ochre); }
+.intro .ib.mo .vign { margin: 2.6cqh auto 0; }
+.intro .ib p.isrc.care { margin-top: auto; padding-top: 3cqh; }
+.intro a.tel { white-space: nowrap; color: inherit; text-decoration: underline; text-decoration-color: rgba(176, 122, 20, .5); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 @media (max-width: 700px) { .intro .ib { overflow-y: auto; scrollbar-width: none; } .intro .ib::-webkit-scrollbar { display: none; } }
+/* the phone's page is short: the head moves down less, the script heading is a little smaller so the long ones ("Warum dieses
+   Buch wirkt", "So benutzt du dieses Buch") stay on one line with the word space, and the reading text sits a touch closer -
+   so every page of the introduction fits without scrolling (390 x 844) */
+.stage.portrait .intro .ik { margin-top: 2.2cqh; }
+.stage.portrait .intro .ih { margin: 2cqh 0 1.8cqh; font-size: calc(var(--u) * 6.9); }
+.stage.portrait .intro .ib p, .stage.portrait .intro .ib li { line-height: 1.44; }
+.stage.portrait .intro .ib p + p { margin-top: .9cqh; }
+.stage.portrait .intro .ib p.isrc { margin-top: 1.4cqh; }
 
 /* monthly check: six questions on a 1-10 scale - the circles up to your value fill in green, the value itself is a full green dot */
 .mqs { display: grid; gap: 2.4cqh; margin: 3.4cqh 0 1.6cqh; }   /* pulled apart (Doc) */
@@ -2014,18 +2039,21 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   </div></div>
 </template>
 
+<!-- the introduction, six pages (desk: three spreads). Page I is the inspiration on a page of its own (Doc, 30.11.2026:
+     "Da steht jetzt bei der Inspiration ein Satz. Das ist ein bisschen wenig. Bitte ein bisschen mehr schreiben.") - it no
+     longer fits above the why on the phone, so the why has page II again, with its two sentences back. The desk opens spreads
+     only and every day's morning must stay a left page, so a page added here needs a second one: page VI, "Mit auf den Weg",
+     takes the note on help from "So benutzt du dieses Buch" (Doc: "ein bisschen absetzen") - which also ends that page's
+     overflow on the phone - and gives the year a line of Cicero to start with -->
 <template id="tpl-intro1">
   <div class="pg paper"><div class="in intro">
     <div class="ik">Einführung · I</div>
-    <!-- where the idea comes from, above the why (Doc, 30.11.2026: "eine große Überschrift drüber machen: Die Inspiration");
-         two sentences of the why gave way, so the page still fits on the phone ("Klar, be creative") -->
     <h4 class="ih">Die Inspiration</h4>
     <div class="ib">
-      <p>Die Idee zu diesem Buch stammt aus dem <span class="ti">„6-Minuten-Tagebuch“</span> von Dominik Spenst.</p>
-      <h4 class="ih">Warum dieses Buch wirkt</h4>
-      <p>Unser Gehirn ist ein hervorragender Alarmgeber. Was schiefgeht, bleibt hängen, was gelingt, rauscht vorbei. Die Psychologie nennt das den <b>Negativitätseffekt</b>: Schlechtes wiegt in unserer Wahrnehmung schwerer als Gutes. Im Alltag führt es dazu, dass ein Tag mit neun guten Momenten und einem Ärgernis abends als „anstrengend“ abgelegt wird.</p>
-      <p>Dieses Buch dreht den Spieß um. Es lenkt deine Aufmerksamkeit zweimal am Tag auf das, was da ist und was gelingt. Wer jeden Tag nach Gutem sucht, findet mit der Zeit mehr davon. Nicht weil die Welt sich ändert, sondern weil der Blick sich schärft.</p>
-      <p class="iq">Drei Minuten am Tag reichen: anderthalb am Morgen, anderthalb am Abend. Entscheidend ist nicht die Länge, sondern dass du es tust.</p>
+      <p>Die Idee zu diesem Buch stammt aus dem <span class="ti">„6-Minuten-Tagebuch“</span> von Dominik Spenst. Sein Gedanke ist so einfach wie wirksam: drei Minuten am Morgen für Dankbarkeit und einen guten Vorsatz, drei Minuten am Abend für den Rückblick auf den Tag, dazu Fragen für jede Woche und einmal im Monat ein ehrlicher Blick auf dich selbst.</p>
+      <p>Dieses Buch übernimmt den Rhythmus von Morgen und Abend und verdichtet ihn auf drei Minuten am Tag. Dazu kommt, was ein Buch auf dem Bildschirm möglich macht: Du kannst sprechen statt schreiben, aus deinen eigenen Worten wächst jede Woche eine Wortwolke, und sonntags wartet eine kleine Überraschung.</p>
+      <p class="iq">Für diesen Anstoß sagt dieses Buch von Herzen Danke.</p>
+      <svg class="vign" viewBox="0 0 240 40" aria-hidden="true"><g fill="none" stroke="#b07a14" stroke-width="1.1" stroke-linecap="round"><path d="M120 31 C108 23 104 17 106 13 C108 8 116 8 120 14 C124 8 132 8 134 13 C136 17 132 23 120 31 Z" fill="#b07a14" fill-opacity=".14"/><path d="M100 20 C88 20 80 12 68 13 C58 14 56 26 66 26 C73 26 73 18 67 18"/><path d="M140 20 C152 20 160 12 172 13 C182 14 184 26 174 26 C167 26 167 18 173 18"/><path d="M56 20 H16 M184 20 H224"/></g><circle cx="11" cy="20" r="1.6" fill="#b07a14"/><circle cx="229" cy="20" r="1.6" fill="#b07a14"/></svg>
     </div>
     <div class="ft"><span class="pn">I</span><span>Einführung</span></div>
   </div></div>
@@ -2034,6 +2062,19 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 <template id="tpl-intro2">
   <div class="pg paper"><div class="in intro">
     <div class="ik">Einführung · II</div>
+    <h4 class="ih">Warum dieses Buch wirkt</h4>
+    <div class="ib">
+      <p>Unser Gehirn ist ein hervorragender Alarmgeber. Was schiefgeht, bleibt hängen, was gelingt, rauscht vorbei. Die Psychologie nennt das den <b>Negativitätseffekt</b>: Schlechtes wiegt in unserer Wahrnehmung schwerer als Gutes. Für unsere Vorfahren war das überlebenswichtig. Im Alltag führt es dazu, dass ein Tag mit neun guten Momenten und einem Ärgernis abends als „anstrengend“ abgelegt wird.</p>
+      <p>Dieses Buch dreht den Spieß um. Es lenkt deine Aufmerksamkeit zweimal am Tag auf das, was da ist und was gelingt. Nicht, um Probleme schönzureden, sondern um das Bild zu vervollständigen. Wer jeden Tag nach Gutem sucht, findet mit der Zeit mehr davon. Nicht weil die Welt sich ändert, sondern weil der Blick sich schärft.</p>
+      <p class="iq">Drei Minuten am Tag reichen: anderthalb am Morgen, anderthalb am Abend. Entscheidend ist nicht die Länge, sondern dass du es tust.</p>
+    </div>
+    <div class="ft r"><span class="pn">II</span><span>Einführung</span></div>
+  </div></div>
+</template>
+
+<template id="tpl-intro3">
+  <div class="pg paper"><div class="in intro">
+    <div class="ik">Einführung · III</div>
     <h4 class="ih">Positive Verstärkung</h4>
     <div class="ib">
       <p>In der Lernpsychologie gehört sie zu den stärksten Prinzipien: Ein Verhalten, auf das etwas Angenehmes folgt, zeigen wir öfter. Am besten wirkt sie, wenn die Belohnung <b>klein</b> ist, <b>sofort</b> kommt und <b>zuverlässig</b>. Genau so ist dieses Buch gebaut:</p>
@@ -2046,13 +2087,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <p>So entsteht ein Kreislauf: Aufmerksamkeit, gutes Gefühl, Wiederholung, Gewohnheit.</p>
       <p class="iq">Du trainierst nicht, glücklich zu sein. Du trainierst, das Gute zu bemerken.</p>
     </div>
-    <div class="ft r"><span class="pn">II</span><span>Einführung</span></div>
+    <div class="ft"><span class="pn">III</span><span>Einführung</span></div>
   </div></div>
 </template>
 
-<template id="tpl-intro3">
+<template id="tpl-intro4">
   <div class="pg paper"><div class="in intro">
-    <div class="ik">Einführung · III</div>
+    <div class="ik">Einführung · IV</div>
     <h4 class="ih">Was die Forschung sagt</h4>
     <div class="ib">
       <p>Dankbarkeit aufzuschreiben gehört zu den am besten untersuchten Übungen der Positiven Psychologie.</p>
@@ -2061,13 +2102,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <p>Und wie lange dauert es, bis so etwas zur Gewohnheit wird? <b>Phillippa Lally</b> und ihr Team (2010) fanden im Mittel 66 Tage, je nach Mensch und Verhalten zwischen 18 und 254. Ein ausgelassener Tag änderte daran kaum etwas.</p>
       <p class="isrc">Emmons &amp; McCullough, J. Pers. Soc. Psychol. 84 (2003) · Seligman u. a., American Psychologist 60 (2005) · Lally u. a., Eur. J. Soc. Psychol. 40 (2010)</p>
     </div>
-    <div class="ft"><span class="pn">III</span><span>Einführung</span></div>
+    <div class="ft r"><span class="pn">IV</span><span>Einführung</span></div>
   </div></div>
 </template>
 
-<template id="tpl-intro4">
+<template id="tpl-intro5">
   <div class="pg paper"><div class="in intro">
-    <div class="ik">Einführung · IV</div>
+    <div class="ik">Einführung · V</div>
     <h4 class="ih">So benutzt du dieses Buch</h4>
     <div class="ib">
       <dl class="tp-plan ip">
@@ -2082,9 +2123,27 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         <li><b>Kurz statt perfekt.</b> Dreißig Sekunden, keine Schönschrift.</li>
         <li><b>Weitermachen statt nachholen.</b> Ein leerer Tag ist kein Bruch.</li>
       </ol>
-      <p class="isrc">Dieses Buch ersetzt keine Therapie. Wenn es dir über längere Zeit schlecht geht, sprich mit jemandem, zum Beispiel mit der TelefonSeelsorge, kostenfrei und rund um die Uhr: +49 800 111 0 111.</p>
     </div>
-    <div class="ft r"><span class="pn">IV</span><span>Einführung</span></div>
+    <div class="ft"><span class="pn">V</span><span>Einführung</span></div>
+  </div></div>
+</template>
+
+<template id="tpl-intro6">
+  <div class="pg paper"><div class="in intro">
+    <div class="ik">Einführung · VI</div>
+    <h4 class="ih">Mit auf den Weg</h4>
+    <div class="ib mo">
+      <figure class="mo-q">
+        <blockquote>Die Dankbarkeit ist nicht nur die größte aller Tugenden, sondern auch die Mutter aller übrigen.</blockquote>
+        <p class="mo-la" lang="la">… una virtus non solum maxima sed etiam mater virtutum omnium reliquarum.</p>
+        <figcaption>Marcus Tullius Cicero · <span class="ti">Pro Plancio, 54 v. Chr.</span></figcaption>
+      </figure>
+      <svg class="vign" viewBox="0 0 240 40" aria-hidden="true"><g fill="none" stroke="#b07a14" stroke-width="1.1" stroke-linecap="round"><path d="M120 31 C108 23 104 17 106 13 C108 8 116 8 120 14 C124 8 132 8 134 13 C136 17 132 23 120 31 Z" fill="#b07a14" fill-opacity=".14"/><path d="M100 20 C88 20 80 12 68 13 C58 14 56 26 66 26 C73 26 73 18 67 18"/><path d="M140 20 C152 20 160 12 172 13 C182 14 184 26 174 26 C167 26 167 18 173 18"/><path d="M56 20 H16 M184 20 H224"/></g><circle cx="11" cy="20" r="1.6" fill="#b07a14"/><circle cx="229" cy="20" r="1.6" fill="#b07a14"/></svg>
+      <!-- the note on help, set off at the foot of the page (Doc, 30.11.2026: "Der Satz ist okay, ein bisschen absetzen, aber
+           bitte die Telefonnummer nicht auf 2 Zeilen") - the number is one unit and can be called from the phone -->
+      <p class="isrc care">Dieses Buch ersetzt keine Therapie. Wenn es dir über längere Zeit schlecht geht, sprich mit jemandem, zum Beispiel mit der TelefonSeelsorge, kostenfrei und rund um die Uhr: <a class="tel" href="tel:+498001110111">+49 800 111 0 111</a>.</p>
+    </div>
+    <div class="ft r"><span class="pn">VI</span><span>Einführung</span></div>
   </div></div>
 </template>
 
@@ -3365,7 +3424,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   function buildSeq(m) {
     const seq = [], add = (kind, key) => seq.push({ kind, key: key || '' });
     add('cover'); add('endpaper');
-    add('title'); add('toc1'); add('toc2'); add('set1'); add('set2'); ['intro1', 'intro2', 'intro3', 'intro4'].forEach(k => add(k));
+    add('title'); add('toc1'); add('toc2'); add('set1'); add('set2'); ['intro1', 'intro2', 'intro3', 'intro4', 'intro5', 'intro6'].forEach(k => add(k));
     DAYS.forEach((d, i) => {
       add('morgen', d); if (m === 'phone') add('spruch', d); add('abend', d);
       const dt = dateOf(d), next = DAYS[i + 1];
@@ -4369,7 +4428,7 @@ ${edge}
   function renderTocPages() {
     const short = d => WD2[dateOf(d).getDay()] + ' ' + dateOf(d).getDate() + '.' + (dateOf(d).getMonth() + 1) + '.';
     const sun = sundayOf(TODAY), mon = TODAY.slice(0, 7);
-    const book = [['Einband', 'cover', ''], ['Titelseite', 'title', ''], ['Einstellungen', 'set1', ''], ['Einführung', 'intro1', 'I–IV'], ['Heute', 'morgen@' + TODAY, short(TODAY)],
+    const book = [['Einband', 'cover', ''], ['Titelseite', 'title', ''], ['Einstellungen', 'set1', ''], ['Einführung', 'intro1', 'I–VI'], ['Heute', 'morgen@' + TODAY, short(TODAY)],
       ['Diese Woche', 'wocheL@' + sun, 'Woche ' + isoWeek(sun)], ['Monatsblick', 'monatL@' + mon, MONTHS[+mon.slice(5) - 1]],
       ['Mein Jahr in Worten', mode === 'desk' ? 'wolkeL' : 'wolkeP', String(YEAR)], ['Notizen', 'lines1', ''], ['Impressum', 'imp', ''], ['Rückseite', 'back', '']].filter(e => at(e[1]) >= 0);
     const bookHtml = book.map(([l, pg, info]) => '<button data-page="' + pg + '"><span>' + l + '</span><i></i><em>' + info + '</em></button>').join('');
