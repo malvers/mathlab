@@ -3602,15 +3602,37 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      blue board must not stay behind on the empty half while the last page swings over. */
   let target = null, chain = null, ribTimer = 0, claspHold = false;
   const ribbon = (under, hidden) => { stage.classList.toggle('rib-under', under); stage.classList.toggle('rib-hidden', hidden); };
-  const stepTarget = back => {
+  const stepFrom = (i, back) => {
     const last = SEQ[mode].length - 1;
-    if (mode === 'phone') return back ? Math.max(0, idx - 1) : Math.min(last, idx + 1);
-    return back ? Math.max(0, idx - (idx <= 1 ? 1 : 2)) : Math.min(last, idx + (idx === 0 ? 1 : 2));
+    if (mode === 'phone') return back ? Math.max(0, i - 1) : Math.min(last, i + 1);
+    return back ? Math.max(0, i - (i <= 1 ? 1 : 2)) : Math.min(last, i + (i === 0 ? 1 : 2));
   };
+  const stepTarget = back => stepFrom(idx, back);
+  /* Arrow keys pressed while a page is still turning are kept, not dropped (Doc, 30.11.2026: "Könnte man dafür sorgen, dass
+     Klicks von den Pfeiltasten auch ankommen, wenn es noch am Blättern ist?"): a count, -> +1, <- -1 (opposite presses cancel
+     out), at most 10 either way. Once the book is at rest (changeState 'read', no second step of a jump pending, no fade) the
+     count is worked off: one or two steps turn one after the other as usual, more go to the page they add up to in one turn,
+     so the book does not keep turning long after the keys. The beamer's copy of a deck gets the same keys and counts alike. */
+  let keyQueue = 0, goAt = 0;
+  /* busy: turning, between the two steps of a jump, fading, opening the clasp - or a turn was just asked for and the library
+     has not reported it yet */
+  const turnBusy = () => !pf || state !== 'read' || chain !== null || claspHold || stage.classList.contains('fading') || performance.now() - goAt < 160;
+  function queueKey(dir) { keyQueue = Math.max(-10, Math.min(10, keyQueue + dir)); }
+  function drainKeys() {
+    if (!keyQueue) return;
+    if (turnBusy()) { setTimeout(drainKeys, 60); return; }
+    const dir = Math.sign(keyQueue), steps = Math.abs(keyQueue) <= 2 ? 1 : Math.abs(keyQueue);
+    let t = idx;
+    for (let n = steps; n > 0; n--) t = stepFrom(t, dir < 0);
+    if (t === idx) { keyQueue = 0; return; }   /* at the first or last page: the rest of the count goes */
+    keyQueue = steps === 1 ? keyQueue - dir : 0;
+    if (dir > 0 && idx === 0 && t === 1) openClasp(); else go(t);
+  }
   /* turn to page t. The cover is a hard board: the library's direct jump from or to the closed book slides a soft page
      over it and lays two pages on top of each other. So the board always turns on its own, the rest follows in a second step. */
   function go(t) {
     if (!pf || t === idx) { chain = null; return; }
+    goAt = performance.now();
     fillNear(t);
     /* the same for the back board (key R): to it and away from it in two steps, via the spread before it */
     const last = SEQ[mode].length - 1, pre = last - (mode === 'desk' ? 2 : 1);
@@ -3630,7 +3652,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       const to = chain !== null ? chain : t;
       chain = null; target = null;
       stage.classList.add('fading');
-      setTimeout(() => { pf.turnToPage(to); idx = to; updateStage(); stage.classList.remove('fading'); setTimeout(growAll, 30); }, 170);
+      setTimeout(() => { pf.turnToPage(to); idx = to; updateStage(); stage.classList.remove('fading'); setTimeout(growAll, 30); if (keyQueue) setTimeout(drainKeys, 40); }, 170);
     }
   }
   /* D: the closed book turned to the side (setTurn); turnAfter = turn as soon as the closing book has landed on its cover */
@@ -3814,6 +3836,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
   function build() {
     mode = PHONE.matches ? 'phone' : 'desk';
+    keyQueue = 0;
     if (pf) { try { pf.destroy(); } catch (e) { } pf = null; }
     host.innerHTML = '';
     stage.classList.toggle('portrait', mode === 'phone');
@@ -3860,6 +3883,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         target = null;
         /* second step of a jump across the cover (see go) */
         if (chain !== null) setTimeout(() => { if (state === 'read' && chain !== null) go(chain); }, 40);
+        /* arrow keys pressed meanwhile (see queueKey) */
+        else if (keyQueue) setTimeout(drainKeys, 40);
       }
       updateStage();
     });
@@ -4602,6 +4627,9 @@ ${edge}
       return;
     }
     if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); toggleFs(); return; }
+    /* a plain arrow while the page is still turning: counted, worked off once the book is at rest (queueKey) */
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && !REVIEW
+      && $('#veil').hidden && pf && turnBusy()) { e.preventDefault(); queueKey(e.key === 'ArrowRight' ? 1 : -1); return; }
     if (!$('#veil').hidden || !pf || state !== 'read') return;
     const r = stage.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;   /* only while the book is on screen */
