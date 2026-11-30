@@ -19,6 +19,10 @@ import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.net.Uri;
@@ -26,6 +30,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.Settings;
@@ -69,6 +74,8 @@ import org.vosk.LogLevel;
 import org.vosk.Model;
 import org.vosk.android.StorageService;
 
+import java.time.Instant;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -155,7 +162,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // LAMBDA = lambda as text (Hell: the svp blue), the fills take theirs from pal
     private Palette pal;
     private int LAMBDA, UPSILON, PHI, TEXT, MUTED, CARD, BG;
-    private static final int ASK_MIC = 1, ASK_BT = 2, ASK_STEPS = 3;
+    private static final int ASK_MIC = 1, ASK_BT = 2, ASK_STEPS = 3, ASK_ACTIVITY = 4;
     // the paired Omron's address and the first day whose readings count (only on this phone, never synced)
     private static final String OMRON_ADDRESS = "omronAddress", OMRON_SINCE = "omronSince", OMRON_KEY = "omronKey",
             OMRON_CLOCK = "omronClockSet", OMRON_CLOCK_OFFSET = "omronClockOffset", OMRON_CLOCK_NEEDED = "omronClockNeeded";
@@ -193,8 +200,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private KeywordListener listener;
     private String earProblem;
     private boolean resumed, askedMic, askedBt, asking;
-    // the step tile on the stopwatch tab (Steps, Health Connect): a list row's shape, read on start and resume
+    // the step tile on the stopwatch tab (Steps, Health Connect): a list row's shape, read on start and resume; while
+    // the tab is on screen it counts along with the phone's step sensors and reads Health Connect again once a minute
+    // (LiveSteps) - nothing of it in the background
     private Row stepsRow;
+    private final LiveSteps stepsLive = new LiveSteps(ZoneId.systemDefault());
+    private static final long STEPS_REREAD_MS = 60_000, STEPS_REREAD_MIN_MS = 10_000;
+    private SensorManager sensors;
+    private boolean stepsLiveOn, stepSensorsOn;
+    private long stepsWeekMean, stepsReadAt;
     private long runStart;          // wall clock of the start, 0 = not running
     private LastRun last = LastRun.NONE;   // the last stopped run, shown until the next start or a reset
     private long lastChange;
@@ -418,6 +432,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         updateBp();
         refresh();
         refreshSteps();   // read again whenever DocFit comes to the front - never in the background
+        updateStepsLive();
         if (tab == TAB_HIST) refreshHist();
         if (fastWeb != null) fastWeb.onResume();
         applyFastingChrome();   // the phone may have been turned while another app was in front
@@ -433,6 +448,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         resumed = false;
         sync.foreground(false);
         if (listener != null) listener.stop();
+        stopStepsLive();   // the step sensors only while DocFit is in front
         scale.stop();
         if (!bp.isPairing()) bp.stop();   // Android's "Koppeln?" question pauses DocFit - the pairing goes on
         refresh();
@@ -756,6 +772,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             earProblem = "Ohne Mikrofon nur mit den Knöpfen";
         }
         if (req == ASK_STEPS) refreshSteps();
+        if (req == ASK_ACTIVITY) paintSteps();
+        updateStepsLive();
         listenIfAllowed();
         updateScale();
         updateBp();
@@ -2026,6 +2044,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         ui.removeCallbacks(hideUndo);
         if (which == TAB_WATCH) listenIfAllowed();
         else if (listener != null) listener.stop();   // scale and fasting tab: voice control off
+        updateStepsLive();   // the step tile counts along only while it is on screen
         updateScale();
         updateBp();
         refresh();
@@ -4125,11 +4144,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             showSteps("Schritte freigeben", "tippen – Health Connect fragt", "–", goal);
             return;
         }
-        Steps.read(this, getMainExecutor(), new Steps.Callback() {
+        stepsReadAt = System.currentTimeMillis();
+        Steps.read(this, getMainExecutor(), true, new Steps.Callback() {
             @Override
-            public void onSteps(long today, long weekMean) {
-                showSteps("Schritte heute", "Ø 7 Tage " + Steps.number(weekMean), Steps.number(today), goal);
-                stepsRow.value.setTextColor(today >= Steps.GOAL ? PHI : LAMBDA);
+            public void onSteps(long today, Instant at, Instant until, long weekMean) {
+                stepsWeekMean = weekMean;
+                stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
+                paintSteps();
             }
 
             @Override
@@ -4137,6 +4158,140 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 showSteps("Schritte", why, "–", goal);
             }
         });
+    }
+
+    /**
+     * The tile from LiveSteps: Health Connect's sum plus what the step sensors counted since, the goal and the week's
+     * mean - and, while Android's "Körperliche Aktivitäten" is not granted, a short "tippen = live" behind the mean.
+     */
+    private void paintSteps() {
+        if (stepsRow == null) return;
+        long n = stepsLive.shown(System.currentTimeMillis());
+        if (n < 0) return;   // Health Connect has not answered yet
+        String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "");
+        showSteps("Schritte heute", line, Steps.number(n), "Ziel " + Steps.number(Steps.GOAL));
+        stepsRow.value.setTextColor(n >= Steps.GOAL ? PHI : LAMBDA);
+    }
+
+    /** Health Connect's sum anew, without the week and quietly: a failure leaves the tile as it is. */
+    private void rereadSteps() {
+        stepsReadAt = System.currentTimeMillis();
+        Steps.read(this, getMainExecutor(), false, new Steps.Callback() {
+            @Override
+            public void onSteps(long today, Instant at, Instant until, long weekMean) {
+                stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
+                paintSteps();
+            }
+
+            @Override
+            public void onStepsFailed(String why) {
+                // the next minute tries again; the sensors count on meanwhile
+            }
+        });
+    }
+
+    /** Once a minute while the tile is on screen: Health Connect again - after midnight with the week's mean. */
+    private final Runnable stepsTick = new Runnable() {
+        @Override
+        public void run() {
+            if (!stepsLiveOn) return;
+            long now = System.currentTimeMillis();
+            if (now - stepsReadAt >= STEPS_REREAD_MIN_MS) {   // not right after a read (resume, tap)
+                if (stepsLive.hasDay(now)) rereadSteps();
+                else refreshSteps();   // a new day: the week's mean moves on too
+            }
+            ui.removeCallbacks(this);
+            ui.postDelayed(this, STEPS_REREAD_MS);
+        }
+    };
+
+    /**
+     * The tile counts along only while DocFit is in front with the stopwatch tab, Health Connect's permission granted:
+     * Health Connect once a minute, the step sensors with Android's "Körperliche Aktivitäten" - else off.
+     */
+    private void updateStepsLive() {
+        if (!resumed || tab != TAB_WATCH || stepsRow == null || !Steps.allowed(this)) {
+            stopStepsLive();
+            return;
+        }
+        if (!stepsLiveOn) {
+            stepsLiveOn = true;
+            ui.post(stepsTick);   // on a tab change reads at once, on resume refreshSteps has just read
+        }
+        if (!stepSensorsOn && stepSensorAllowed()) {
+            Sensor counter = stepSensor(Sensor.TYPE_STEP_COUNTER);
+            if (counter == null) return;
+            // no batching (latency 0): the counter reports within seconds, the detector each step at once
+            try {
+                stepSensorsOn = sensors.registerListener(stepListener, counter, SensorManager.SENSOR_DELAY_NORMAL, 0);
+                Sensor detector = stepSensor(Sensor.TYPE_STEP_DETECTOR);
+                if (stepSensorsOn && detector != null) {
+                    sensors.registerListener(stepListener, detector, SensorManager.SENSOR_DELAY_NORMAL, 0);
+                }
+            } catch (SecurityException e) {
+                stepSensorsOn = false;   // the permission was taken back meanwhile
+            }
+        }
+    }
+
+    private void stopStepsLive() {
+        stepsLiveOn = false;
+        ui.removeCallbacks(stepsTick);
+        if (stepSensorsOn) sensors.unregisterListener(stepListener);
+        stepSensorsOn = false;
+        stepsLive.sensorsOff();
+    }
+
+    private final SensorEventListener stepListener = new SensorEventListener() {
+        @Override
+        public void onSensorChanged(SensorEvent e) {
+            // the event's time (elapsed realtime) on the wall clock - the counter's is the moment of its last step
+            long now = System.currentTimeMillis();
+            long at = now - (SystemClock.elapsedRealtimeNanos() - e.timestamp) / 1_000_000L;
+            if (at > now || at < now - LiveSteps.KEEP_MS) at = now;
+            if (e.sensor.getType() == Sensor.TYPE_STEP_COUNTER) stepsLive.counter(at, e.values[0]);
+            else stepsLive.step();
+            paintSteps();
+        }
+
+        @Override
+        public void onAccuracyChanged(Sensor sensor, int accuracy) {
+        }
+    };
+
+    private Sensor stepSensor(int type) {
+        if (sensors == null) sensors = getSystemService(SensorManager.class);
+        return sensors == null ? null : sensors.getDefaultSensor(type);
+    }
+
+    private boolean stepSensorAllowed() {
+        return checkSelfPermission(Manifest.permission.ACTIVITY_RECOGNITION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** The phone has a step counter, Health Connect is granted, only "Körperliche Aktivitäten" is missing. */
+    private boolean stepSensorMissing() {
+        return Steps.allowed(this) && !stepSensorAllowed() && stepSensor(Sensor.TYPE_STEP_COUNTER) != null;
+    }
+
+    /**
+     * Asks Android for "Körperliche Aktivitäten" (the step sensors) - after two "no"s Android no longer asks, then
+     * DocFit's page in the settings (Berechtigungen › Körperliche Aktivitäten).
+     */
+    private void askActivity() {
+        if (asking) return;
+        if (prefs.getBoolean("activityAsked", false)
+                && !shouldShowRequestPermissionRationale(Manifest.permission.ACTIVITY_RECOGNITION)) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", getPackageName(), null)));
+                return;
+            } catch (ActivityNotFoundException e) {
+                // no settings app: ask once more below
+            }
+        }
+        prefs.edit().putBoolean("activityAsked", true).apply();
+        asking = true;
+        requestPermissions(new String[]{Manifest.permission.ACTIVITY_RECOGNITION}, ASK_ACTIVITY);
     }
 
     private void showSteps(String title, String line, String value, String under) {
@@ -4148,14 +4303,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * A tap on the step tile: with the permission it reads again; without, the first time Android's Health Connect
-     * dialog (Doc answers it himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog
-     * only once.
+     * A tap on the step tile: with the permission it reads again - or, while it says "tippen = live", asks for the step
+     * sensors; without, the first time Android's Health Connect dialog (Doc answers it himself), after a "no" Health
+     * Connect's own page for DocFit - Android shows the dialog only once.
      */
     private void onStepsTapped() {
         if (!Steps.supported()) return;
         if (Steps.allowed(this)) {
-            refreshSteps();
+            if (stepSensorMissing()) askActivity();
+            else refreshSteps();
             return;
         }
         if (prefs.getBoolean("stepsAsked", false)) {

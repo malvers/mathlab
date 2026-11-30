@@ -6,6 +6,8 @@ import android.health.connect.AggregateRecordsRequest;
 import android.health.connect.AggregateRecordsResponse;
 import android.health.connect.HealthConnectException;
 import android.health.connect.HealthConnectManager;
+import android.health.connect.ReadRecordsRequestUsingFilters;
+import android.health.connect.ReadRecordsResponse;
 import android.health.connect.TimeInstantRangeFilter;
 import android.health.connect.datatypes.StepsRecord;
 import android.os.Build;
@@ -16,10 +18,12 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Locale;
 import java.util.concurrent.Executor;
+import java.util.function.Consumer;
 
 /**
  * The steps of the day from Health Connect (Doc, 30.11.2026: a step tile in DocFit). Read only while DocFit is open
- * (start and resume), never in the background; nothing leaves the phone - the steps are not synced, not uploaded.
+ * (start and resume, and once a minute while the stopwatch tab is on screen - LiveSteps adds the phone's step sensor in
+ * between), never in the background; nothing leaves the phone - the steps are not synced, not uploaded.
  *
  * Health Connect is part of Android from 14 on (API 34) with a Java API of its own (android.health.connect), so DocFit
  * reads it directly: the Jetpack library (androidx.health.connect:connect-client 1.1.0) wraps the same calls in Kotlin
@@ -34,10 +38,16 @@ final class Steps {
     /** the goal under the number until it can be set (8 000 a day, Doc's tile order 30.11.2026) */
     static final int GOAL = 8000;
     static final int WEEK_DAYS = 7;
+    /** the newest records asked for to see up to when Health Connect has the steps */
+    private static final int NEWEST = 10;
 
     interface Callback {
-        /** today's steps and the mean of the seven days before (both 0 where Health Connect has nothing) */
-        void onSteps(long today, long weekMean);
+        /**
+         * Today's steps from midnight to {@code at} (0 where Health Connect has nothing), the end of Health Connect's
+         * newest step record of today ({@code until}: midnight when there is none - up to there its sum is complete),
+         * and the mean of the seven days before (0 where Health Connect has nothing, -1 when not asked for).
+         */
+        void onSteps(long today, Instant at, Instant until, long weekMean);
 
         void onStepsFailed(String why);
     }
@@ -75,10 +85,10 @@ final class Steps {
     }
 
     /**
-     * Reads today and the week, answers on {@code main} (the UI thread). Call only with the permission granted and on
-     * Android 14 or later.
+     * Reads today - and the week with {@code week} -, answers on {@code main} (the UI thread). Call only with the
+     * permission granted and on Android 14 or later.
      */
-    static void read(Context c, Executor main, Callback cb) {
+    static void read(Context c, Executor main, boolean week, Callback cb) {
         if (!supported()) {
             cb.onStepsFailed("Schritte erst ab Android 14");
             return;
@@ -91,14 +101,52 @@ final class Steps {
         Instant now = Instant.now();
         ZoneId zone = ZoneId.systemDefault();
         Instant today = midnight(now, zone);
+        // the sum first, then up to when the records reach: a record written in between makes the tile lag a moment,
+        // the other way round its steps would count twice (in the sum and again by the step sensor)
         sum(hc, main, today, now, (dayTotal, dayError) -> {
             if (dayError != null) {
                 cb.onStepsFailed(dayError);
                 return;
             }
-            sum(hc, main, daysBefore(now, zone, WEEK_DAYS), today, (weekTotal, weekError) ->
-                    cb.onSteps(dayTotal, weekError != null ? 0 : mean(weekTotal, WEEK_DAYS)));
+            until(hc, main, today, now, until -> {
+                if (!week) {
+                    cb.onSteps(dayTotal, now, until, -1);
+                    return;
+                }
+                sum(hc, main, daysBefore(now, zone, WEEK_DAYS), today, (weekTotal, weekError) ->
+                        cb.onSteps(dayTotal, now, until, weekError != null ? 0 : mean(weekTotal, WEEK_DAYS)));
+            });
         });
+    }
+
+    /**
+     * Up to when Health Connect has steps of today: the latest end among its newest records (by start), at most
+     * {@code to}; {@code from} when there is none. Should the read fail, {@code to} - the sum then counts as complete,
+     * the tile lags rather than counting a step twice.
+     */
+    private static void until(HealthConnectManager hc, Executor main, Instant from, Instant to, Consumer<Instant> then) {
+        ReadRecordsRequestUsingFilters<StepsRecord> request = new ReadRecordsRequestUsingFilters.Builder<>(StepsRecord.class)
+                .setTimeRangeFilter(new TimeInstantRangeFilter.Builder().setStartTime(from).setEndTime(to).build())
+                .setAscending(false)
+                .setPageSize(NEWEST)
+                .build();
+        try {
+            hc.readRecords(request, main, new OutcomeReceiver<ReadRecordsResponse<StepsRecord>, HealthConnectException>() {
+                @Override
+                public void onResult(ReadRecordsResponse<StepsRecord> r) {
+                    Instant end = from;
+                    for (StepsRecord s : r.getRecords()) if (s.getEndTime().isAfter(end)) end = s.getEndTime();
+                    then.accept(end.isAfter(to) ? to : end);
+                }
+
+                @Override
+                public void onError(HealthConnectException e) {
+                    then.accept(to);
+                }
+            });
+        } catch (RuntimeException e) {   // e.g. the permission was taken back meanwhile
+            then.accept(to);
+        }
     }
 
     private interface Sum {

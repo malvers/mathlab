@@ -13,7 +13,8 @@ import android.widget.TextView;
  */
 public class StepsInfoActivity extends Activity {
     static final String TEXT = "DocFit liest aus Health Connect nur die Schritte: die Summe von heute und die der "
-            + "sieben Tage davor, und nur, solange DocFit offen ist.\n\n"
+            + "sieben Tage davor, und nur, solange DocFit offen ist. Solange die Stoppuhr zu sehen ist, zählt DocFit "
+            + "mit dem Schrittsensor dieses Phones live mit (Freigabe „Körperliche Aktivitäten“).\n\n"
             + "Die Schritte bleiben auf diesem Phone. DocFit lädt sie nirgends hoch, speichert sie nicht in der "
             + "Web-Ablage und gibt sie an niemanden weiter.\n\n"
             + "Die Freigabe lässt sich jederzeit in Health Connect zurücknehmen (Einstellungen › Health Connect › "
