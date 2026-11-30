@@ -403,7 +403,11 @@
     /* ---------- linear systems step by step ---------- */
     W('lgs8', function (box) {
         const V = ['x', 'y'];
-        let S, steps = [], shown = 0, method = 'ein';
+        // ?verfahren=gleich|ein|add opens the box with that method and scrolls the page to it - a deck embeds this
+        // page once per method (Doc, 30.11.2026: "an die richtige Stelle scrollen ... den richtigen Abschnitt aufmachen")
+        const ask = ({ gleich: 'gleich', gleichsetzen: 'gleich', ein: 'ein', einsetzen: 'ein', add: 'add', addieren: 'add' })[
+            new URLSearchParams(location.search).get('verfahren') || ''];
+        let S, steps = [], shown = 0, method = ask || 'ein';
         const nz = (lo, hi) => { let v = 0; while (!v) v = rint(lo, hi); return v; };
         function fresh() {
             for (let i = 0; i < 400; i++) {
@@ -495,6 +499,14 @@
         if (B.printing()) { S = { I: [2, 1, 7], II: [1, -3, -7], sol: [2, 3] }; build(); shown = steps.length; }
         else { fresh(); build(); }
         render();
+        if (ask && !B.printing()) {
+            // only this window scrolls (scrollIntoView would move a deck around its frame too); once more after
+            // fonts and formulas have settled, which shifts the page
+            const frame = box.closest('.b-box') || box, top = document.querySelector('header.b-top');   // the sticky bar
+            const go = () => window.scrollTo(0, frame.getBoundingClientRect().top + window.scrollY - (top ? top.offsetHeight : 0) - 12);
+            if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+            setTimeout(go, 600);
+        }
     });
 
     /* ---------- central dilation ---------- */
