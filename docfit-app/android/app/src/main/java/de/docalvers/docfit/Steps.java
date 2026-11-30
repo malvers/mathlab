@@ -14,16 +14,21 @@ import android.os.Build;
 import android.os.OutcomeReceiver;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 /**
- * The steps of the day from Health Connect (Doc, 30.11.2026: a step tile in DocFit). Read only while DocFit is open
- * (start and resume, and once a minute while the stopwatch tab is on screen - LiveSteps adds the phone's step sensor in
- * between), never in the background; nothing leaves the phone - the steps are not synced, not uploaded.
+ * The steps of the day from Health Connect (Doc, 30.11.2026: a step tile in DocFit), and since the same day the sums
+ * of the days before for the "Schritte" tab (readDays, kept in StepDays). Read only while DocFit is open (start and
+ * resume, and once a minute while the step tile or the "Schritte" tab is on screen - LiveSteps adds the phone's step
+ * sensor in between), never in the background; nothing leaves the phone - the steps are not synced, not uploaded.
  *
  * Health Connect is part of Android from 14 on (API 34) with a Java API of its own (android.health.connect), so DocFit
  * reads it directly: the Jetpack library (androidx.health.connect:connect-client 1.1.0) wraps the same calls in Kotlin
@@ -74,9 +79,22 @@ final class Steps {
         return ZonedDateTime.ofInstant(now, zone).toLocalDate().minusDays(days).atStartOfDay(zone).toInstant();
     }
 
+    /**
+     * The stretch of one calendar day: from its local midnight to the next one ({@code [0]} start, {@code [1]} end) -
+     * 23 hours on the day summer time begins, 25 on the day it ends. A day of the list of the "Schritte" tab.
+     */
+    static Instant[] day(LocalDate date, ZoneId zone) {
+        return new Instant[]{date.atStartOfDay(zone).toInstant(), date.plusDays(1).atStartOfDay(zone).toInstant()};
+    }
+
     /** The mean per day, rounded. */
     static long mean(long total, int days) {
         return days <= 0 ? 0 : Math.round(total / (double) days);
+    }
+
+    /** How much of the goal {@code n} steps are, in whole percent, cut (7.990 is 99 %, not yet 100 %). */
+    static int ofGoal(long n) {
+        return n <= 0 ? 0 : (int) Math.min(100, n * 100 / GOAL);
     }
 
     /** "7.432", "12.345" - German grouping, as everywhere in DocFit. */
@@ -117,6 +135,34 @@ final class Steps {
                         cb.onSteps(dayTotal, now, until, weekError != null ? 0 : mean(weekTotal, WEEK_DAYS)));
             });
         });
+    }
+
+    /** The answer of {@link #readDays}: the days Health Connect answered for, each with its sum. */
+    interface DaysCallback {
+        void onDays(Map<LocalDate, Long> steps);
+    }
+
+    /**
+     * Health Connect's sum for each of {@code days} (finished calendar days, StepDays.toRead), from local midnight to
+     * local midnight ({@link #day}); answers once on {@code main} when all are in. A day whose read fails is left out
+     * (e.g. older than Health Connect lets DocFit read) - StepDays keeps what it has for it. Call only with the
+     * permission granted and on Android 14 or later.
+     */
+    static void readDays(Context c, Executor main, List<LocalDate> days, ZoneId zone, DaysCallback cb) {
+        Map<LocalDate, Long> out = new HashMap<>();
+        HealthConnectManager hc = supported() ? c.getSystemService(HealthConnectManager.class) : null;
+        if (hc == null || days.isEmpty()) {
+            main.execute(() -> cb.onDays(out));
+            return;
+        }
+        int[] left = {days.size()};
+        for (LocalDate d : days) {
+            Instant[] span = day(d, zone);
+            sum(hc, main, span[0], span[1], (total, error) -> {
+                if (error == null) out.put(d, total);
+                if (--left[0] == 0) cb.onDays(out);
+            });
+        }
     }
 
     /**

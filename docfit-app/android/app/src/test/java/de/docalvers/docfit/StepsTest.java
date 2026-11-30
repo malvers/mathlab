@@ -50,6 +50,15 @@ public class StepsTest {
     }
 
     @Test
+    public void partOfTheGoalIsCutNotRounded() {
+        assertEquals(0, Steps.ofGoal(0));
+        assertEquals(50, Steps.ofGoal(4000));
+        assertEquals(99, Steps.ofGoal(7990));   // not yet reached: never "100 %"
+        assertEquals(100, Steps.ofGoal(8000));
+        assertEquals(100, Steps.ofGoal(12345));
+    }
+
+    @Test
     public void meanPerDayIsRounded() {
         assertEquals(0, Steps.mean(0, 7));
         assertEquals(1000, Steps.mean(7000, 7));

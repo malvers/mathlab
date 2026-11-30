@@ -91,8 +91,9 @@ final class HistoryChart extends View {
         invalidate();
     }
 
+    /** "80,0", "8.000" - German decimal comma and grouping (the steps reach five digits). */
     private String number(double v) {
-        return String.format(Locale.GERMANY, "%." + decimals + "f", v);
+        return String.format(Locale.GERMANY, "%,." + decimals + "f", v);
     }
 
     private static String date(long t) {
@@ -155,7 +156,11 @@ final class HistoryChart extends View {
             t0 = Math.min(t0, p.time);
             t1 = Math.max(t1, p.time);
         }
+        // the dots: 3.5 dp, smaller where the points stand closer than about three dots (a point every day, as the
+        // steps have, over three months or more) - else they would merge into a band
+        int most = Math.max(points.size(), second == null ? 0 : second.size());
         float r = 3.5f * d;
+        if (most > 1) r = Math.max(1.5f * d, Math.min(r, 0.35f * w / (most - 1)));
         if (second != null) series(c, second, line2, dot2, t0, t1, lo, hi, left, top, w, h, r);
         float[] last = series(c, points, line, dot, t0, t1, lo, hi, left, top, w, h, r);
         c.drawCircle(last[0], last[1], r + 2 * d, ring);   // the newest

@@ -12,11 +12,12 @@ import android.widget.TextView;
  * Android 14 and later, the intent filter for the Health Connect app before). Plain text in the scheme's colours.
  */
 public class StepsInfoActivity extends Activity {
-    static final String TEXT = "DocFit liest aus Health Connect nur die Schritte: die Summe von heute und die der "
-            + "sieben Tage davor, und nur, solange DocFit offen ist. Solange die Stoppuhr zu sehen ist, zählt DocFit "
-            + "mit dem Schrittsensor dieses Phones live mit (Freigabe „Körperliche Aktivitäten“).\n\n"
-            + "Die Schritte bleiben auf diesem Phone. DocFit lädt sie nirgends hoch, speichert sie nicht in der "
-            + "Web-Ablage und gibt sie an niemanden weiter.\n\n"
+    static final String TEXT = "DocFit liest aus Health Connect nur die Schritte: die Summe je Kalendertag, für heute "
+            + "und die Tage davor (bis 30 Tage zurück), und nur, solange DocFit offen ist. Solange die Stoppuhr oder "
+            + "der Reiter „Schritte“ zu sehen ist, zählt DocFit mit dem Schrittsensor dieses Phones live mit "
+            + "(Freigabe „Körperliche Aktivitäten“).\n\n"
+            + "Die Tageswerte speichert DocFit auf diesem Phone, für die Liste und den Verlauf. DocFit lädt sie "
+            + "nirgends hoch, speichert sie nicht in der Web-Ablage und gibt sie an niemanden weiter.\n\n"
             + "Die Freigabe lässt sich jederzeit in Health Connect zurücknehmen (Einstellungen › Health Connect › "
             + "App-Berechtigungen › DocFit).";
 

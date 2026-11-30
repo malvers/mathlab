@@ -8,8 +8,9 @@ import java.util.Locale;
  * The data of the "Verlauf" tab (Doc, 26.11.2026: "ein Tab mit den Verlaufsdaten ... für die laufenden Werte" - next to
  * the fasting view): the chosen stretch of time (4 weeks, 3 months, 1 year, everything) and one series per value -
  * the blood pressure (systolic, diastolic), the pulse, the fasting blood glucose, the stopwatch times per exercise and
- * the repetitions per set of the counted exercises, per move (Doc, 26.11.2026); the scale values come from History.series. All series oldest first, as HistoryChart draws them. Pure Java, tested in
- * TrendsTest.
+ * the repetitions per set of the counted exercises, per move (Doc, 26.11.2026), and the steps per day with the mean of
+ * the seven days before (Doc, 30.11.2026); the scale values come from History.series. All series oldest first, as
+ * HistoryChart draws them. Pure Java, tested in TrendsTest.
  */
 final class Trends {
     static final String[] RANGE_WORDS = {"4 Wochen", "3 Monate", "1 Jahr", "Alles"};
@@ -101,6 +102,65 @@ final class Trends {
     static List<History.Point> reps(List<Entries.Entry> sets) {
         List<History.Point> out = new ArrayList<>();
         for (Entries.Entry e : sets) out.add(new History.Point(e.start, e.reps));
+        return out;
+    }
+
+    /**
+     * The steps per day as points, oldest first (Doc, 30.11.2026: the step counter "mit in die Statistik"): each day
+     * at its local midnight, so the chart's dates are the days. {@code today} >= 0 replaces today's stored value - the
+     * number the tile and the tab show (Health Connect's sum plus the step sensors); a day not stored gets no point.
+     */
+    static List<History.Point> steps(List<StepDays.Day> oldestFirst, java.time.LocalDate todayDate, long today,
+                                     java.time.ZoneId zone) {
+        List<History.Point> out = new ArrayList<>();
+        boolean hadToday = false;
+        for (StepDays.Day d : oldestFirst) {
+            long n = d.steps;
+            if (d.date.equals(todayDate)) {
+                hadToday = true;
+                if (today >= 0) n = Math.max(n, today);
+            }
+            out.add(new History.Point(d.date.atStartOfDay(zone).toInstant().toEpochMilli(), n));
+        }
+        if (!hadToday && today >= 0) {
+            out.add(new History.Point(todayDate.atStartOfDay(zone).toInstant().toEpochMilli(), today));
+        }
+        return out;
+    }
+
+    /**
+     * The mean of the seven days before each day ("Ø 7 Tage", as on the step tile: the day itself is not in it, so
+     * today's unfinished count does not pull it down), oldest first - only where all seven days are stored; a gap in
+     * the days gives no point rather than a mean of fewer days.
+     */
+    static List<History.Point> stepMeans(List<StepDays.Day> oldestFirst, java.time.LocalDate todayDate,
+                                         java.time.ZoneId zone) {
+        java.util.Map<java.time.LocalDate, Long> by = new java.util.HashMap<>();
+        for (StepDays.Day d : oldestFirst) by.put(d.date, d.steps);
+        List<java.time.LocalDate> dates = new ArrayList<>();
+        for (StepDays.Day d : oldestFirst) dates.add(d.date);
+        if (!by.containsKey(todayDate)) dates.add(todayDate);   // today has a mean already from the days before
+        List<History.Point> out = new ArrayList<>();
+        for (java.time.LocalDate day : dates) {
+            long total = 0;
+            boolean all = true;
+            for (int i = 1; i <= Steps.WEEK_DAYS && all; i++) {
+                Long n = by.get(day.minusDays(i));
+                if (n == null) all = false;
+                else total += n;
+            }
+            if (all) {
+                out.add(new History.Point(day.atStartOfDay(zone).toInstant().toEpochMilli(),
+                        Steps.mean(total, Steps.WEEK_DAYS)));
+            }
+        }
+        return out;
+    }
+
+    /** The goal line of the steps card: "Ziel 8.000". */
+    static List<History.Goal> stepGoal() {
+        List<History.Goal> out = new ArrayList<>();
+        out.add(new History.Goal(Steps.GOAL, "Ziel " + Steps.number(Steps.GOAL)));
         return out;
     }
 

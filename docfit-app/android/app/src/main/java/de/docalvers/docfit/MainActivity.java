@@ -75,6 +75,7 @@ import org.vosk.Model;
 import org.vosk.android.StorageService;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -137,8 +138,13 @@ import java.util.function.IntConsumer;
  *   Essen (2 h) / sonstige), a note; always shown in both units (his meter says mmol/L, he thinks in mg/dL). Fasting and
  *   two hours after a meal are coloured by their limits. Per person like the scale; long press deletes (Glucoses).
  * - "Verlauf" (Doc, 26.11.2026): the course of the running values - Gewicht, Körperfett, Bauch, Blutdruck (Sys/Dia),
- *   Puls, Blutzucker nüchtern, the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per
- *   person (Trends, HistoryChart). In the stopwatch's ZEITEN a tap selects a time; the exercise chips then move it to
+ *   Puls, Blutzucker nüchtern, for Doc the steps per day (with the mean of the seven days before and the goal line)
+ *   and the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per person (Trends,
+ *   HistoryChart).
+ * - "Schritte" (Doc, 30.11.2026, the footprints next to the stopwatch: "eine extra Rubrik oben ... für
+ *   Schrittzähler. Dass wir die sozusagen pro Tag sammeln"): today's steps big, counting along like the step tile on
+ *   the stopwatch tab (LiveSteps), goal and the mean of the seven days before, a card asking for a missing permission,
+ *   and one row per day - Health Connect's sum per calendar day, kept on the phone (StepDays), not synced. In the stopwatch's ZEITEN a tap selects a time; the exercise chips then move it to
  *   another exercise, with "Rückgängig" (Doc, 26.11.2026).
  * - Fastenmodus (Doc, 21.11.2026): in the fasting view "Fasten starten" (planned 5 / 7 days / own, start now or
  *   earlier), a running fast shows a slim banner on top ("Fasten · Tag 3 von 5 · 62 h", "Beenden"). A fast is a time
@@ -171,7 +177,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // 30 days (drift)
     private static final long OMRON_CLOCK_EVERY_MS = 30L * 24 * 3_600_000L;
     // TAB_FAST is the fasting view, opened from the settings (no tab of its own since 20.11.2026)
-    private static final int TAB_WATCH = 0, TAB_SCALE = 1, TAB_FAST = 2, TAB_BP = 3, TAB_GLU = 4, TAB_HIST = 5;
+    private static final int TAB_WATCH = 0, TAB_SCALE = 1, TAB_FAST = 2, TAB_BP = 3, TAB_GLU = 4, TAB_HIST = 5,
+            TAB_STEPS = 6;
     private static final String FASTING_PAGE = "file:///android_asset/fasting/index.html";
     private static final long DEBOUNCE_MS = 1500;   // one word must not start and at once stop again
     private static final long UNDO_MS = 5000;
@@ -209,6 +216,20 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private SensorManager sensors;
     private boolean stepsLiveOn, stepSensorsOn;
     private long stepsWeekMean, stepsReadAt;
+    // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (the tile's
+    // number, LiveSteps), the request for a missing permission, and the list of days (StepDays, kept on the phone)
+    private View stepsPage, stepsAsk;
+    private TextView stepsAskTitle, stepsAskText, stepsLine, stepsDaysEmpty;
+    private Button stepsAskBtn;
+    private DigitsView stepsBig;
+    private StepsAdapter stepsAdapter;
+    private StepDays stepDays = new StepDays();
+    private final List<StepDays.Day> stepRows = new ArrayList<>();
+    // the number shown for today (-1 before Health Connect's first answer), a failed read's reason, a read of the days
+    // under way
+    private long stepsShown = -1;
+    private String stepsProblem;
+    private boolean stepDaysReading;
     private long runStart;          // wall clock of the start, 0 = not running
     private LastRun last = LastRun.NONE;   // the last stopped run, shown until the next start or a reset
     private long lastChange;
@@ -279,7 +300,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // remembered, so the scale's repeats of it (the resistance comes a moment later) are not stored either
     private Weighings.Weighing pendingWeigh, rejectedWeigh;
     private AlertDialog askDialog;
-    private ImageView tabWatch, tabScale, tabBp, tabGlu, tabHist;
+    private ImageView tabWatch, tabSteps, tabScale, tabBp, tabGlu, tabHist;
     private TextView scaleState, resWhen, resNote, scaleEmpty;
     // the tab the fasting view was opened from - Back at the page's start returns there
     private int backTab = TAB_WATCH;
@@ -377,6 +398,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         glucoses = gluLists[person];
         fasts = fastLists[person];
         renameExerciseKeys();
+        stepDays = StepDays.parse(prefs.getString(StepDays.KEY, null));
         kind = Entries.kindOrDefault(prefs.getString("kind", null));
         scale = new ScaleLink(this, this);
         bp = new BpLink(this, this);
@@ -400,7 +422,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         setContentView(build());
         int savedTab = prefs.getInt("tab", TAB_WATCH);
         showTab(savedTab == TAB_SCALE || savedTab == TAB_FAST || savedTab == TAB_BP
-                || savedTab == TAB_GLU || savedTab == TAB_HIST ? savedTab : TAB_WATCH);
+                || savedTab == TAB_GLU || savedTab == TAB_HIST || savedTab == TAB_STEPS ? savedTab : TAB_WATCH);
         refresh();
         if (runStart != 0) ui.post(tick);
         try {
@@ -433,6 +455,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         refresh();
         refreshSteps();   // read again whenever DocFit comes to the front - never in the background
         updateStepsLive();
+        if (tab == TAB_STEPS) ui.post(this::askStepsOnce);
         if (tab == TAB_HIST) refreshHist();
         if (fastWeb != null) fastWeb.onResume();
         applyFastingChrome();   // the phone may have been turned while another app was in front
@@ -773,6 +796,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         if (req == ASK_STEPS) refreshSteps();
         if (req == ASK_ACTIVITY) paintSteps();
+        paintStepsAsk();
         updateStepsLive();
         listenIfAllowed();
         updateScale();
@@ -2029,6 +2053,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         gluPage.setVisibility(which == TAB_GLU ? View.VISIBLE : View.GONE);
         histPage.setVisibility(which == TAB_HIST ? View.VISIBLE : View.GONE);
         if (which == TAB_HIST) refreshHist();
+        stepsPage.setVisibility(which == TAB_STEPS ? View.VISIBLE : View.GONE);
+        if (which == TAB_STEPS) {
+            paintStepsAsk();
+            relistStepDays();
+            ui.post(this::askStepsOnce);
+        }
         fastPage.setVisibility(which == TAB_FAST ? View.VISIBLE : View.GONE);
         if (which == TAB_FAST) {
             openFasting();
@@ -2036,6 +2066,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         allowTurn();
         paintTab(tabWatch, which == TAB_WATCH);   // in the fasting view none is lit
+        paintTab(tabSteps, which == TAB_STEPS);
         paintTab(tabScale, which == TAB_SCALE);
         paintTab(tabBp, which == TAB_BP);
         paintTab(tabGlu, which == TAB_GLU);
@@ -2044,7 +2075,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         ui.removeCallbacks(hideUndo);
         if (which == TAB_WATCH) listenIfAllowed();
         else if (listener != null) listener.stop();   // scale and fasting tab: voice control off
-        updateStepsLive();   // the step tile counts along only while it is on screen
+        updateStepsLive();   // the step tile and the "Schritte" tab count along only while on screen
         updateScale();
         updateBp();
         refresh();
@@ -2060,7 +2091,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // no title row any more (Doc, 21.11.2026: the header with "DocFit" and the gear took far too much room), and the
-        // tabs are icons: stopwatch, scale, heart, drop and the gear - five cells of exactly the same width, TAB_HEIGHT high
+        // tabs are icons: stopwatch, footprints (Schritte, 30.11.2026), scale, heart, drop, chart and the gear - cells of
+        // exactly the same width, TAB_HEIGHT high
         // ("das Zahnrad rechts sieht komisch aus"); the shown tab sits on lambda orange (paintTab)
         // while the shown person fasts: a slim banner on top, "Fasten · Tag 3 von 5 · 62 h" and "Beenden", and under it
         // the hint card when a value is low (refreshFast)
@@ -2100,13 +2132,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         tabs.setBackground(round(CARD, 14));
         tabs.setPadding(dp(3), dp(3), dp(3), dp(3));
         tabWatch = tabIcon(R.drawable.ic_tab_timer, "Stoppuhr", v -> showTab(TAB_WATCH));
+        tabSteps = tabIcon(R.drawable.ic_tab_steps, "Schritte", v -> showTab(TAB_STEPS));
         tabScale = tabIcon(R.drawable.ic_tab_scale, "Waage", v -> showTab(TAB_SCALE));
         tabBp = tabIcon(R.drawable.ic_tab_heart, "Blutdruck", v -> showTab(TAB_BP));
         tabGlu = tabIcon(R.drawable.ic_tab_drop, "Blutzucker", v -> showTab(TAB_GLU));
         tabHist = tabIcon(R.drawable.ic_tab_chart, "Verlauf", v -> showTab(TAB_HIST));
         ImageView gear = tabIcon(R.drawable.ic_tab_settings, "Einstellungen", v -> openSettings());
         paintTab(gear, false);   // the gear opens a dialog, it is never "the shown tab"
-        for (ImageView t : new ImageView[]{tabWatch, tabScale, tabBp, tabGlu, tabHist, gear}) {
+        for (ImageView t : new ImageView[]{tabWatch, tabSteps, tabScale, tabBp, tabGlu, tabHist, gear}) {
             tabs.addView(t, new LinearLayout.LayoutParams(0, dp(TAB_HEIGHT), 1f));
         }
         col.addView(tabs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -2122,6 +2155,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         pages.addView(gluPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         histPage = buildHistPage();
         pages.addView(histPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        stepsPage = buildStepsPage();
+        pages.addView(stepsPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         fastPage = new FrameLayout(this);
         fastPage.setBackgroundColor(BG);
         LinearLayout fastCol = new LinearLayout(this);
@@ -3021,6 +3056,19 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         List<History.Point> fasting = Trends.since(Trends.fastingGlucose(glu), from);
         histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"));
 
+        // the steps per day with the mean of the seven days before and the goal line (Doc, 30.11.2026: "mit in die
+        // Statistik natürlich aufnehmen") - the phone's steps are Doc's, like the stopwatch
+        if (person == 0 && Steps.supported() && (Steps.allowed(this) || stepDays.size() > 0)) {
+            ZoneId zone = ZoneId.systemDefault();
+            LocalDate today = LocalDate.now(zone);
+            List<StepDays.Day> days = stepDays.oldestFirst();
+            List<History.Point> pts = Trends.since(Trends.steps(days, today, stepsToday(), zone), from);
+            List<History.Point> means = Trends.since(Trends.stepMeans(days, today, zone), from);
+            histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
+                    pts.isEmpty() ? "–" : Steps.number(Math.round(pts.get(pts.size() - 1).value)),
+                    new String[]{"Tage", "Ø 7 Tage"});
+        }
+
         if (person == 0) {   // the stopwatch is Doc's
             List<Entries.Entry> runs = new ArrayList<>();
             for (int i = 0; i < entries.size(); i++) runs.add(entries.get(i));
@@ -3045,6 +3093,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /** One card: title and newest value on top, then the course (or a line that there is none in this stretch). */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
                           List<History.Goal> goals, int decimals, String now) {
+        histCard(title, pts, second, scale, goals, decimals, now, new String[]{"Sys", "Dia"});
+    }
+
+    /** ... with the words of the legend under a chart of two series ({@code words}: first line, second line). */
+    private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
+                          List<History.Goal> goals, int decimals, String now, String[] words) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(CARD, 12));
@@ -3073,7 +3127,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             cp.topMargin = dp(6);
             card.addView(chart, cp);
             if (second != null) {   // which line is which: under the chart, in the lines' colours
-                SpannableString key = new SpannableString("●  Sys      ●  Dia");
+                SpannableString key = new SpannableString("●  " + words[0] + "      ●  " + words[1]);
                 key.setSpan(new ForegroundColorSpan(LAMBDA), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 int dia = key.toString().lastIndexOf('●');
                 key.setSpan(new ForegroundColorSpan(PHI), dia, dia + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -4138,10 +4192,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String goal = "Ziel " + Steps.number(Steps.GOAL);
         if (!Steps.supported()) {
             showSteps("Schritte", "erst ab Android 14", "–", "");
+            paintStepsHead();
             return;
         }
         if (!Steps.allowed(this)) {
             showSteps("Schritte freigeben", "tippen – Health Connect fragt", "–", goal);
+            paintStepsHead();
+            paintStepsAsk();
             return;
         }
         stepsReadAt = System.currentTimeMillis();
@@ -4149,15 +4206,21 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             @Override
             public void onSteps(long today, Instant at, Instant until, long weekMean) {
                 stepsWeekMean = weekMean;
+                stepsProblem = null;
                 stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
+                keepToday(today, at);
                 paintSteps();
+                readStepDays();   // and the days before, for the list of the "Schritte" tab
             }
 
             @Override
             public void onStepsFailed(String why) {
+                stepsProblem = why;
                 showSteps("Schritte", why, "–", goal);
+                paintStepsHead();
             }
         });
+        paintStepsAsk();
     }
 
     /**
@@ -4168,9 +4231,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (stepsRow == null) return;
         long n = stepsLive.shown(System.currentTimeMillis());
         if (n < 0) return;   // Health Connect has not answered yet
+        stepsShown = n;
         String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "");
         showSteps("Schritte heute", line, Steps.number(n), "Ziel " + Steps.number(Steps.GOAL));
         stepsRow.value.setTextColor(n >= Steps.GOAL ? PHI : LAMBDA);
+        paintStepsHead();
+        // today's row of the tab's list counts along with the big number
+        if (tab == TAB_STEPS && stepsAdapter != null) {
+            if (!stepRows.isEmpty() && stepRows.get(0).date.equals(LocalDate.now())) stepsAdapter.notifyItemChanged(0);
+            else relistStepDays();
+        }
     }
 
     /** Health Connect's sum anew, without the week and quietly: a failure leaves the tile as it is. */
@@ -4180,6 +4250,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             @Override
             public void onSteps(long today, Instant at, Instant until, long weekMean) {
                 stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
+                keepToday(today, at);
                 paintSteps();
             }
 
@@ -4190,7 +4261,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         });
     }
 
-    /** Once a minute while the tile is on screen: Health Connect again - after midnight with the week's mean. */
+    /**
+     * Once a minute while the tile or the "Schritte" tab is on screen: Health Connect again - after midnight with the
+     * week's mean (and the finished day into the list).
+     */
     private final Runnable stepsTick = new Runnable() {
         @Override
         public void run() {
@@ -4206,11 +4280,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     };
 
     /**
-     * The tile counts along only while DocFit is in front with the stopwatch tab, Health Connect's permission granted:
-     * Health Connect once a minute, the step sensors with Android's "Körperliche Aktivitäten" - else off.
+     * The tile counts along only while DocFit is in front with the stopwatch tab or the "Schritte" tab (one LiveSteps
+     * for both), Health Connect's permission granted: Health Connect once a minute, the step sensors with Android's
+     * "Körperliche Aktivitäten" - else off.
      */
     private void updateStepsLive() {
-        if (!resumed || tab != TAB_WATCH || stepsRow == null || !Steps.allowed(this)) {
+        if (!resumed || (tab != TAB_WATCH && tab != TAB_STEPS) || stepsRow == null || !Steps.allowed(this)) {
             stopStepsLive();
             return;
         }
@@ -4314,6 +4389,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             else refreshSteps();
             return;
         }
+        askHealthConnect();
+    }
+
+    /**
+     * Health Connect's permission for the steps: the first time Android's Health Connect dialog (Doc answers it
+     * himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog only once.
+     */
+    private void askHealthConnect() {
+        if (asking) return;
         if (prefs.getBoolean("stepsAsked", false)) {
             try {
                 startActivity(new Intent(android.health.connect.HealthConnectManager.ACTION_MANAGE_HEALTH_PERMISSIONS)
@@ -4326,6 +4410,239 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         prefs.edit().putBoolean("stepsAsked", true).apply();
         asking = true;
         requestPermissions(new String[]{Steps.PERMISSION}, ASK_STEPS);
+    }
+
+    // ---------- the "Schritte" tab ----------
+
+    /**
+     * The "Schritte" tab (Doc, 30.11.2026: "Mach bitte eine extra Rubrik oben ... Mach da ein extra für Schrittzähler.
+     * Dass wir die sozusagen pro Tag sammeln, wie in den anderen Karten"): while a permission is missing a card that
+     * asks for it in plain words with a big button (the small "· tippen = live" on the tile was overlooked, so Android
+     * never asked); today's steps big - the tile's number, counting along with the same LiveSteps -, the goal and the
+     * mean of the seven days before under it; then one row per day, newest first, in the list rows' shape (StepDays).
+     * The step tile on the stopwatch tab stays as it is.
+     */
+    private View buildStepsPage() {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+
+        // the request: a card with a lambda-orange frame, what is missing and why, and one button
+        LinearLayout ask = new LinearLayout(this);
+        ask.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable askBg = round(CARD, 12);
+        askBg.setStroke(dp(2), LAMBDA);
+        ask.setBackground(askBg);
+        ask.setPadding(dp(14), dp(12), dp(14), dp(14));
+        stepsAskTitle = text("", 15, LAMBDA, true);
+        ask.addView(stepsAskTitle);
+        stepsAskText = text("", 14, TEXT, false);
+        stepsAskText.setLineSpacing(0, 1.15f);
+        stepsAskText.setPadding(0, dp(6), 0, 0);
+        ask.addView(stepsAskText);
+        stepsAskBtn = button("", pal.chipOn);
+        stepsAskBtn.setTextColor(pal.chipOnInk);
+        stepsAskBtn.setMaxLines(2);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        stepsAskBtn.setMinHeight(dp(52));
+        ask.addView(stepsAskBtn, lp);
+        ask.setVisibility(View.GONE);
+        stepsAsk = ask;
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        page.addView(ask, lp);
+
+        // today: the label, the number big (phi green from the goal on, lambda orange below), goal and mean
+        TextView label = text("SCHRITTE HEUTE", 13, MUTED, true);
+        label.setLetterSpacing(0.12f);
+        label.setGravity(Gravity.CENTER);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(20);
+        page.addView(label, lp);
+        stepsBig = new DigitsView(this, orbitron, 64, LAMBDA);   // drawn smaller by itself where 12.345 would not fit
+        stepsBig.setText("–");
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(6);
+        page.addView(stepsBig, lp);
+        stepsLine = text("", 14, MUTED, false);
+        stepsLine.setGravity(Gravity.CENTER);
+        stepsLine.setMaxLines(2);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(4);
+        page.addView(stepsLine, lp);
+        stepsBig.setOnClickListener(v -> onStepsTapped());   // like the tile: read again (or ask)
+
+        page.addView(sectionHead("TAGE", null, null), headParams());
+
+        // the days: no swipe to delete - Health Connect would bring a recent day back at the next read anyway
+        stepsAdapter = new StepsAdapter();
+        RecyclerView rv = new RecyclerView(this);
+        rv.setLayoutManager(new LinearLayoutManager(this));
+        rv.setAdapter(stepsAdapter);
+        rv.setPadding(0, 0, 0, dp(64));
+        rv.setClipToPadding(false);
+        stepsDaysEmpty = emptyText("Noch keine Tage gesammelt.");
+        page.addView(listBox(rv, stepsDaysEmpty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        relistStepDays();
+        paintStepsHead();
+        paintStepsAsk();
+        return page;
+    }
+
+    /** The big number of the "Schritte" tab and the line under it, from what the tile knows. */
+    private void paintStepsHead() {
+        if (stepsBig == null) return;
+        String goal = "Ziel " + Steps.number(Steps.GOAL);
+        if (!Steps.supported()) {
+            stepsBig.setText("–");
+            stepsBig.setTextColor(MUTED);
+            stepsLine.setText("Schritte erst ab Android 14");
+            return;
+        }
+        if (!Steps.allowed(this)) {
+            stepsBig.setText("–");
+            stepsBig.setTextColor(MUTED);
+            stepsLine.setText(goal);
+            return;
+        }
+        long n = stepsShown >= 0 ? stepsShown : stepDays.get(LocalDate.now());
+        stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
+        stepsBig.setTextColor(n >= Steps.GOAL ? PHI : n >= 0 ? LAMBDA : MUTED);
+        stepsLine.setText(stepsProblem != null ? stepsProblem
+                : goal + " · Ø 7 Tage " + Steps.number(stepsWeekMean));
+    }
+
+    /**
+     * The request card: shown while Health Connect's permission for the steps is missing, or - with it - Android's
+     * "Körperliche Aktivitäten" (the step sensors, counting live); gone when both are there.
+     */
+    private void paintStepsAsk() {
+        if (stepsAsk == null) return;
+        if (Steps.supported() && !Steps.allowed(this)) {
+            stepsAskTitle.setText("Schritte freigeben");
+            stepsAskText.setText("DocFit liest die Schritte aus Health Connect. Dafür braucht es dort die Freigabe "
+                    + "„Schritte“ – die Schritte bleiben auf diesem Phone.");
+            stepsAskBtn.setText("Health Connect freigeben");
+            stepsAskBtn.setOnClickListener(v -> askHealthConnect());
+            stepsAsk.setVisibility(View.VISIBLE);
+        } else if (stepSensorMissing()) {
+            stepsAskTitle.setText("Live mitzählen freigeben");
+            stepsAskText.setText("Damit die Zahl beim Gehen sofort mitläuft, braucht DocFit Androids Freigabe "
+                    + "„Körperliche Aktivitäten“. Ohne sie kommen die Schritte erst mit Health Connect, bis zu einer "
+                    + "Minute später.");
+            stepsAskBtn.setText("Körperliche Aktivitäten freigeben");
+            stepsAskBtn.setOnClickListener(v -> askActivity());
+            stepsAsk.setVisibility(View.VISIBLE);
+        } else {
+            stepsAsk.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * The first time the "Schritte" tab opens with a permission missing, Android's own question comes at once - only
+     * while Android would still show it (not after its "no"s); the card stays for later.
+     */
+    private void askStepsOnce() {
+        if (!resumed || asking || tab != TAB_STEPS || prefs.getBoolean("stepsTabAsked", false)) return;
+        if (Steps.supported() && !Steps.allowed(this)) {
+            if (prefs.getBoolean("stepsAsked", false)) return;   // Health Connect asks only once
+            prefs.edit().putBoolean("stepsTabAsked", true).apply();
+            askHealthConnect();
+        } else if (stepSensorMissing()) {
+            if (prefs.getBoolean("activityAsked", false)
+                    && !shouldShowRequestPermissionRationale(Manifest.permission.ACTIVITY_RECOGNITION)) return;
+            prefs.edit().putBoolean("stepsTabAsked", true).apply();
+            askActivity();
+        }
+    }
+
+    /** Health Connect's answer for today goes into the list of days (the running day: replaced by every read). */
+    private void keepToday(long today, Instant at) {
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate day = StepDays.dayOf(at.toEpochMilli(), zone);
+        if (stepDays.put(day, today, LocalDate.now(zone))) saveStepDays();
+    }
+
+    /**
+     * The finished days from Health Connect (StepDays.toRead: once a day 30 days back, else the two days before) -
+     * after the tile's read, while DocFit is open, never in the background.
+     */
+    private void readStepDays() {
+        if (stepDaysReading || !Steps.allowed(this)) return;
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate today = LocalDate.now(zone);
+        String lastFull = prefs.getString("stepDaysFull", null);
+        List<LocalDate> days = StepDays.toRead(today, lastFull);
+        boolean full = StepDays.isFull(today, lastFull);
+        stepDaysReading = true;
+        Steps.readDays(this, getMainExecutor(), days, zone, read -> {
+            stepDaysReading = false;
+            boolean changed = false;
+            for (java.util.Map.Entry<LocalDate, Long> e : read.entrySet()) {
+                changed |= stepDays.put(e.getKey(), e.getValue(), today);
+            }
+            if (full && !read.isEmpty()) prefs.edit().putString("stepDaysFull", today.toString()).apply();
+            if (changed) {
+                saveStepDays();
+                relistStepDays();
+                if (tab == TAB_HIST) refreshHist();
+            }
+        });
+    }
+
+    private void saveStepDays() {
+        prefs.edit().putString(StepDays.KEY, stepDays.format()).apply();
+    }
+
+    /** The rows of the tab's list anew: the stored days, newest first, today on top as soon as it is known. */
+    private void relistStepDays() {
+        if (stepsAdapter == null) return;
+        stepRows.clear();
+        stepRows.addAll(stepDays.newestFirst());
+        LocalDate today = LocalDate.now();
+        if (stepsShown >= 0 && (stepRows.isEmpty() || !stepRows.get(0).date.equals(today))) {
+            stepRows.add(0, new StepDays.Day(today, stepsShown));
+        }
+        stepsAdapter.notifyDataSetChanged();
+        if (stepsDaysEmpty != null) stepsDaysEmpty.setVisibility(stepRows.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    /** Today's number as shown (Health Connect's sum plus the step sensors), else the stored one; -1 when unknown. */
+    private long stepsToday() {
+        return Math.max(stepsShown, stepDays.get(LocalDate.now()));
+    }
+
+    /**
+     * One day of the "Schritte" tab: the date (today "· heute"), under it "Ziel erreicht" in phi green or how much of
+     * the goal it reached, on the right the steps - phi green from the goal on, lambda orange below, as on the tile.
+     */
+    private final class StepsAdapter extends RecyclerView.Adapter<Row> {
+        @NonNull
+        @Override
+        public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+            Row r = newRow("00.000");
+            r.sub.setVisibility(View.VISIBLE);
+            return r;
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull Row r, int i) {
+            StepDays.Day d = stepRows.get(i);
+            boolean today = d.date.equals(LocalDate.now());
+            long n = today ? Math.max(d.steps, stepsShown) : d.steps;
+            long at = d.date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+            r.day.setText(Times.day(at) + (today ? " · heute" : ""));
+            boolean reached = n >= Steps.GOAL;
+            r.sub.setText(reached ? "Ziel erreicht" : Steps.ofGoal(n) + " % vom Ziel");
+            r.sub.setTextColor(reached ? PHI : MUTED);
+            r.value.setText(Steps.number(n));
+            r.value.setTextColor(reached ? PHI : LAMBDA);
+        }
+
+        @Override
+        public int getItemCount() {
+            return stepRows.size();
+        }
     }
 
     /** A tap on a row with a note shows the whole note - in the row it may stand shortened at the end of its line. */

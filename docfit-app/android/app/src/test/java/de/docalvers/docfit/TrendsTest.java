@@ -93,6 +93,80 @@ public class TrendsTest {
         assertEquals("12 × 5 kg", Entries.setText(curls.get(curls.size() - 1)));
     }
 
+    private static final java.time.ZoneId BERLIN = java.time.ZoneId.of("Europe/Berlin");
+    private static final java.time.LocalDate D = java.time.LocalDate.of(2026, 11, 30);
+
+    /** made-up steps for the {@code n} days up to and with {@code last}, oldest first: 1000, 2000, ... */
+    private static List<StepDays.Day> days(java.time.LocalDate last, int n) {
+        List<StepDays.Day> out = new ArrayList<>();
+        for (int i = n - 1; i >= 0; i--) out.add(new StepDays.Day(last.minusDays(i), (n - i) * 1000L));
+        return out;
+    }
+
+    private static long midnight(java.time.LocalDate d) {
+        return d.atStartOfDay(BERLIN).toInstant().toEpochMilli();
+    }
+
+    @Test
+    public void stepsPerDayAtLocalMidnightWithTodayAsShown() {
+        List<StepDays.Day> stored = days(D, 3);   // 28.11. 1000, 29.11. 2000, 30.11. 3000 (stored by the last read)
+        List<History.Point> pts = Trends.steps(stored, D, 3456, BERLIN);
+        assertEquals(3, pts.size());
+        assertEquals(midnight(D.minusDays(2)), pts.get(0).time);
+        assertEquals(1000, pts.get(0).value, 0);
+        assertEquals(3456, pts.get(2).value, 0);   // today as the tile shows it, with the step sensors
+        // the tile not yet known (-1): the stored value; never lower than stored
+        assertEquals(3000, Trends.steps(stored, D, -1, BERLIN).get(2).value, 0);
+        assertEquals(3000, Trends.steps(stored, D, 2500, BERLIN).get(2).value, 0);
+        // today not stored yet but shown: a point of its own at the end
+        List<History.Point> noToday = Trends.steps(days(D.minusDays(1), 2), D, 800, BERLIN);
+        assertEquals(3, noToday.size());
+        assertEquals(midnight(D), noToday.get(2).time);
+        assertEquals(800, noToday.get(2).value, 0);
+        // a day over the change to winter time keeps its own date (midnight, not 24 h steps)
+        java.time.LocalDate change = java.time.LocalDate.of(2026, 10, 26);
+        List<History.Point> autumn = Trends.steps(days(change, 2), change, -1, BERLIN);
+        assertEquals(25 * 3_600_000L, autumn.get(1).time - autumn.get(0).time);
+    }
+
+    @Test
+    public void meanOfTheSevenDaysBeforeOnlyWhereAllSevenAreStored() {
+        List<StepDays.Day> stored = days(D, 9);   // 22.11. 1000 ... 30.11. 9000
+        List<History.Point> m = Trends.stepMeans(stored, D, BERLIN);
+        // 29.11.: 22.-28.11. = 1000..7000 -> 4000; 30.11.: 23.-29.11. = 2000..8000 -> 5000 (today itself not in it)
+        assertEquals(2, m.size());
+        assertEquals(midnight(D.minusDays(1)), m.get(0).time);
+        assertEquals(4000, m.get(0).value, 0);
+        assertEquals(midnight(D), m.get(1).time);
+        assertEquals(5000, m.get(1).value, 0);
+        // today not stored yet: it still has its mean from the seven days before (as on the tile)
+        List<History.Point> before = Trends.stepMeans(days(D.minusDays(1), 7), D, BERLIN);
+        assertEquals(1, before.size());
+        assertEquals(midnight(D), before.get(0).time);
+        assertEquals(4000, before.get(0).value, 0);
+        // a gap in the week: no mean rather than one of fewer days
+        List<StepDays.Day> gap = days(D, 9);
+        gap.remove(4);   // 26.11. missing
+        assertEquals(0, Trends.stepMeans(gap, D, BERLIN).size());
+        // rounded like the tile: 1001 + 2000 + ... + 7000 = 28001, / 7 = 4000.14 -> 4000
+        List<StepDays.Day> odd = days(D.minusDays(1), 7);
+        odd.set(0, new StepDays.Day(odd.get(0).date, 1001));
+        assertEquals(4000, Trends.stepMeans(odd, D, BERLIN).get(0).value, 0);
+    }
+
+    @Test
+    public void stepGoalLine() {
+        List<History.Goal> g = Trends.stepGoal();
+        assertEquals(1, g.size());
+        assertEquals(Steps.GOAL, g.get(0).value, 0);
+        assertEquals("Ziel 8.000", g.get(0).label);
+        // the steps in a stretch of time like every other series
+        List<History.Point> pts = Trends.steps(days(D, 40), D, -1, BERLIN);
+        long now = D.atTime(12, 0).atZone(BERLIN).toInstant().toEpochMilli();
+        // 4 weeks back from noon on 30.11. is noon on 02.11.: the midnights of 03.11. to 30.11., 28 days
+        assertEquals(28, Trends.since(pts, Trends.from(0, now)).size());
+    }
+
     @Test
     public void newestValueAsText() {
         List<History.Point> pts = new ArrayList<>();
