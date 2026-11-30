@@ -875,17 +875,85 @@
         /* "Als Nächstes": the pill says "Erinnerung" with its bell, solid red in every scheme */
         .hero .pill.rem-pill { display: inline-flex; align-items: center; gap: 6px; background: rgb(var(--c-red)); border-color: rgb(var(--c-red)); color: var(--ink-light); }
         .hero .pill.rem-pill svg { width: 14px; height: 14px; fill: currentColor; }
-        /* the week: a round red marker at its time (a fixed small height, never a block of time) */
-        .wk-ev.cr { border-radius: 999px; padding-left: 7px; padding-right: 8px; display: flex; align-items: center; gap: 3px; }
+        /* the week: a round red pill at its time - a fixed height in pixels at every zoom (REM_PX), never a block of time.
+           Pills that would touch at the zoom at hand are ONE pill (Doc, 30.11.2026: "Da überlappen sich viele und sind
+           nebeneinander. Das ist ein Overkill ... dass man da eine hat und klar ist, dass da mehrere drin sind – mit einem
+           Haken nach unten"): the bell, the earliest time, how many (a white badge) and a chevron; a tap opens the list
+           (#remPop). Where a pill meets an appointment or a lesson it moves into a slim rail on the right edge of the day
+           (.rail, --rail by the column's width) and the appointments of that stretch share the rest - nothing covers
+           anything and a reminder never stands between two appointments ("auch wenn die Erinnerungen so zwischendrin
+           irgendwo stehen"); a pill on its own keeps the whole width with its time and title (.free) */
+        .wk-col { container: wkcol / inline-size; }
+        .wk-col > * { --rail: 58px; }
+        .wk-ev.cr { display: flex; align-items: center; gap: 3px; padding: 0 7px; border-radius: 999px; font-size: 12px; line-height: 1; white-space: nowrap; text-align: left; }
         .wk-ev.cr svg { width: 11px; height: 11px; fill: currentColor; flex: none; }
-        .wk-ev.cr .rem-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .wk-ev.cr small { display: inline; margin-right: 3px; }
-        /* the month: a round red chip with the bell; on the phone a red diamond instead of a dot */
+        .wk-ev.cr .rem-t { display: inline; flex: none; margin-right: 1px; font: 500 11px/1 Orbitron, sans-serif; opacity: .92; }
+        .wk-ev.cr .rem-x { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .wk-ev.grp .rem-x { margin-left: 2px; opacity: .92; }
+        .rem-n {
+            flex: none; display: inline-block; min-width: 15px; height: 14px; padding: 0 4px; border-radius: 999px; box-sizing: border-box;
+            background: var(--ink-light); color: rgb(var(--c-red)); font: 700 10px/14px Orbitron, sans-serif; text-align: center; font-variant-numeric: tabular-nums;
+        }
+        .wk-ev.cr .rem-v { width: 14px; height: 14px; margin: 0 -3px 0 auto; transition: transform .15s ease; }
+        .wk-ev.cr[aria-expanded="true"] .rem-v { transform: rotate(180deg); }
+        .wk-ev.grp:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; z-index: 3; }
+        .wk-ev.grp[aria-expanded="true"] { z-index: 3; box-shadow: 0 0 0 2px var(--text); }
+        .wk-ev.cr.rail { justify-content: center; gap: 2px; padding: 0 4px; }
+        .wk-ev.cr.rail .rem-x, .wk-ev.cr.rail.grp .rem-t { display: none; }
+        .wk-ev.cr.rail .rem-v { margin: 0 -3px 0 0; }
+        /* a middle column (a tablet, a narrow window): the rail holds the bell and the number */
+        @container wkcol (max-width: 149px) {
+            .wk-col > * { --rail: 36px; }
+            .wk-ev.cr.rail .rem-t, .wk-ev.cr.rail .rem-v { display: none; }
+        }
+        /* the phone held upright: the bell alone, a group's pill the bell and its number; in the rail only the number */
+        @container wkcol (max-width: 71px) {
+            .wk-col > * { --rail: 18px; }
+            .wk-ev.cr { justify-content: center; gap: 2px; padding: 0 2px; }
+            .wk-ev.cr .rem-t, .wk-ev.cr .rem-x, .wk-ev.cr .rem-v, .wk-ev.cr.rail.grp svg { display: none; }
+            .wk-ev.cr.rail { padding: 0; }
+            .wk-ev.cr.rail .rem-n { min-width: 0; padding: 0; background: none; color: inherit; font-size: 11px; }
+        }
+        /* the open group: its reminders with time and title under the pill, over the hours (placeRemPop) */
+        .rem-pop {
+            position: fixed; z-index: 9; left: 0; top: 0; width: max-content; min-width: 210px; max-width: min(340px, calc(100vw - 16px));
+            overflow-y: auto; overscroll-behavior: contain; padding: 8px 6px 6px; border-radius: 12px;
+            background: var(--card); color: var(--text); border: 1px solid var(--line); box-shadow: 0 12px 40px var(--shadow);
+            font: 14px/1.35 Arial, Helvetica, sans-serif;
+        }
+        .rem-pop-head {
+            display: flex; align-items: center; gap: 6px; margin: 0 8px 4px; font: 700 11px/1.3 Orbitron, sans-serif;
+            letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+        }
+        .rem-pop-head svg { width: 13px; height: 13px; fill: rgb(var(--c-red)); flex: none; }
+        .rem-pop button {
+            display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 36px; padding: 8px 10px; border: 0; border-radius: 0;
+            background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+        }
+        .rem-pop button + button { border-top: 1px solid var(--line); }
+        .rem-pop button:hover, .rem-pop button:focus-visible { background: rgba(var(--tint), .1); outline: none; }
+        .rem-pop button b { flex: none; font: 700 12px/1.35 Orbitron, sans-serif; font-variant-numeric: tabular-nums; }
+        .rem-pop button span { min-width: 0; overflow-wrap: anywhere; }
+        .rem-pop button.past { opacity: .55; }
+        @media (pointer: coarse) { .rem-pop button { min-height: 44px; align-items: center; } }
+        /* the day lists (Tag, the month's chosen day): reminders close together share one red card, a line each */
+        ul.evs li.rem-grp { cursor: default; }
+        ul.evs li.rem-grp:hover { background: none; }
+        ul.evs li.rem-grp .ev-body .rem-tag { margin-bottom: 4px; }
+        .rem-line { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; cursor: pointer; font: 600 17px/1.3 Raleway, sans-serif; overflow-wrap: anywhere; }
+        .rem-line + .rem-line { border-top: 1px solid rgba(255, 255, 255, .22); }
+        .rem-line small { flex: none; font: 500 12px/1.3 Orbitron, sans-serif; opacity: .9; font-variant-numeric: tabular-nums; }
+        .rem-line span { min-width: 0; }
+        .rem-line:hover span { text-decoration: underline; text-underline-offset: 3px; }
+        .rem-line.past { opacity: .6; }
+        /* the month: a round red chip with the bell (a day's reminders as one chip with their number); on the phone a red
+           diamond instead of a dot */
         .chip.cr { border-radius: 999px; }
         .chip.cr svg { width: 10px; height: 10px; fill: currentColor; vertical-align: -1px; margin-right: 3px; }
+        .chip.cr .rem-n { height: 13px; margin-right: 4px; font-size: 9px; line-height: 13px; vertical-align: 0; }
         @media (max-width: 640px) {
             .mo-cell .chip.cr { border-radius: 1px; transform: rotate(45deg) scale(.9); }
-            .mo-cell .chip svg { display: none; }
+            .mo-cell .chip svg, .mo-cell .chip .rem-n { display: none; }
         }
         /* search hits: the red bar, and the word as a small red badge */
         .sr-meta .rem-tag { padding: 1px 6px; border-radius: 999px; background: rgb(var(--c-red)); color: var(--ink-light); vertical-align: 1px; }
@@ -1321,6 +1389,8 @@
     <div id="printWeek"></div>
     <!-- the hover preview of an entry (filled and placed by showPreview; only with a real pointer) -->
     <div class="pv" id="preview" role="tooltip" hidden></div>
+    <!-- an open group of reminders in the week (toggleRemPop) -->
+    <div class="rem-pop" id="remPop" role="dialog" aria-label="Erinnerungen" hidden></div>
 
     <script>
         (() => {
@@ -1384,10 +1454,14 @@
             const ICON_ADD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
             // Material Icons (Apache 2.0): "notifications" - a reminder
             const ICON_BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>';
+            // Material Icons (Apache 2.0): "expand_more" - a group of reminders opens downwards
+            const ICON_CHEV = '<svg class="rem-v" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>';
             /* reminders (calendar_event.reminder, 20261122_calendar_reminder.sql): a point in time, not busy time - drawn red
                with a bell and the word "Erinnerung", with its start time only. ends_at keeps a short slot (REM_SLOT) just
-               for the reminder watcher's dialog; the week draws it REM_H minutes high whatever it says */
-            const REM_SLOT = 15 * 60000, REM_H = 24;
+               for the reminder watcher's dialog; the week draws a pill REM_PX high whatever it says, at every zoom, and
+               makes one pill of those that would come closer than REM_JOIN pixels (renderWeek); the day lists put the
+               ones within REM_LIST_JOIN of the first into one card */
+            const REM_SLOT = 15 * 60000, REM_PX = 20, REM_JOIN = 8, REM_LIST_JOIN = 45 * 60000;
             const isRem = ev => !!(ev && ev.reminder && !ev.lesson && !ev.holiday);
             const REM_TAG = `<span class="rem-tag">${ICON_BELL}Erinnerung</span>`;
             // "Erinnerung: Bögen drucken" under the word "Erinnerung" reads twice - the display drops the prefix
@@ -1804,6 +1878,29 @@
             };
 
             let shownOcc = new Map();   // key -> occurrence, for taps on rows
+            /* reminders close together (Doc, 30.11.2026: "Das ist ein Overkill"): one red card with the number, a line per
+               reminder with its time - a tap on a line opens that one */
+            const remGroupRow = (list, now) => {
+                const past = list.every(o => o.end <= now);
+                return `<li class="cr rem-grp${past ? ' past' : ''}" data-keys="${esc(list.map(o => o.key).join(' '))}">` +
+                    `<div class="t"><b>${K.hhmm(list[0].start)}</b><small>${ICON_BELL}</small></div>` +
+                    `<div class="ev-body"><span class="rem-tag">${ICON_BELL}${list.length} Erinnerungen</span>` +
+                    list.map(o => `<div class="rem-line${!past && o.end <= now ? ' past' : ''}" data-key="${esc(o.key)}"><small>${K.hhmm(o.start)}</small>` +
+                        `<span>${esc(remTitle(o.ev.title))}${srcMark(o.ev)}</span></div>`).join('') + '</div></li>';
+            };
+            /* a day's rows: reminders that follow each other in the list within REM_LIST_JOIN of the first share a card */
+            function dayRows(occs, now) {
+                const rows = [];
+                for (let i = 0; i < occs.length; i++) {
+                    let j = i + 1;
+                    if (isRem(occs[i].ev) && !occs[i].ev.all_day) {
+                        while (j < occs.length && isRem(occs[j].ev) && !occs[j].ev.all_day && occs[j].start - occs[i].start <= REM_LIST_JOIN) j++;
+                    }
+                    rows.push(j - i > 1 ? remGroupRow(occs.slice(i, j), now) : evRow(occs[i], now));
+                    i = j - 1;
+                }
+                return rows.join('');
+            }
             function dayBox(day, occs, now, addBtn) {
                 const rel = relDay(day);
                 const isToday = K.sameDay(day, now);
@@ -1812,7 +1909,7 @@
                     (briefDay(day, now) ? `<button type="button" class="brief" data-brief="${K.ymd(day)}" title="Briefing ${esc(longDay(day))}" aria-label="Briefing ${esc(longDay(day))}">${ICON_BRIEF}</button>` : '') +
                     `<h2 class="pill">${esc(rel || dayLabel(day))}</h2>${rel ? `<span class="sub">${esc(longDay(day))}</span>` : ''}` +
                     (addBtn ? `<button class="add" type="button" data-add="${K.ymd(day)}" aria-label="Termin an diesem Tag">${ICON_ADD}</button>` : '') +
-                    `</div><ul class="evs">${occs.map(o => evRow(o, now)).join('')}</ul></section>`;
+                    `</div><ul class="evs">${dayRows(occs, now)}</ul></section>`;
             }
 
             function renderAgenda(now) {
@@ -1878,21 +1975,43 @@
                     vis.map(d => `<div class="${K.sameDay(d, now) ? 'today' : ''}${isHoliday(d) ? ' holiday' : ''}"></div>`).join('') + '</div>' +
                     `<div class="wk-body"><div class="wk-grid" data-h0="${h0}"><div class="wk-hours"><div class="wk-zoom"><div class="wk-zoom-in"><button type="button" class="icon wk-zoom-btn" data-fit="1" title="Einpassen (F)" aria-label="Einpassen (F)" aria-keyshortcuts="F"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">F</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="1" title="Stunden größer" aria-label="Stunden größer"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">+</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="-1" title="Stunden kleiner" aria-label="Stunden kleiner"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">&minus;</span></button></div></div>` + [...Array(H)].map((_, i) => `<div><span>${String(h0 + i).padStart(2, '0')}</span>${i === H - 1 ? `<span class="end">${h0 + H}</span>` : ''}</div>`).join('') + '</div>';
                 let lo = Infinity, hi = -Infinity;   // the earliest start / latest end drawn, minutes after 0:00
+                // a reminder's pill is REM_PX high at every zoom: in minutes at the hour height fitWeek will set (another
+                // one draws the week again, fitWeek), and those closer than REM_JOIN pixels to a group's pill join it
+                wkLaidHour = clampHour(wkFitted * wkZoom);
+                const remMin = REM_PX / wkLaidHour * 60, joinMin = (REM_PX + REM_JOIN) / wkLaidHour * 60;
                 html += vis.map(d => {
                     const dEnd = K.addDays(d, 1);
-                    const here = timed.filter(o => o.start < dEnd && o.end > d).map(o => {
+                    const all = timed.filter(o => o.start < dEnd && o.end > d && (!isRem(o.ev) || o.start >= d)).map(o => {
                         const s = Math.max(+o.start, +d), e = Math.min(+o.end, +dEnd);
                         const sm = (new Date(s).getHours() - h0) * 60 + new Date(s).getMinutes();
                         const em = e === +dEnd ? (24 - h0) * 60 : (new Date(e).getHours() - h0) * 60 + new Date(e).getMinutes();
-                        return { o, sm, em: isRem(o.ev) ? sm + REM_H : Math.max(em, sm + 20) };   // a reminder: a small marker, not a span of time
+                        return { o, sm, em: Math.max(em, sm + 20) };
                     }).sort((a, b) => a.sm - b.sm || b.em - a.em);
-                    for (const x of here) { lo = Math.min(lo, x.sm); hi = Math.max(hi, x.em); }   // for F (fitWkRange)
-                    // side by side when they overlap: each one gets the first free lane of its cluster
+                    const here = all.filter(x => !isRem(x.o.ev));
+                    // the reminders: a moment each, not busy time - those whose pills would touch become one group, drawn
+                    // at the first one's time (Doc, 30.11.2026: "dass man da eine hat und klar ist, dass da mehrere drin sind")
+                    const groups = [];
+                    for (const x of all) {
+                        if (!isRem(x.o.ev)) continue;
+                        const sm = Math.min(x.sm, H * 60 - remMin);   // late in the evening the pill still ends by 24:00
+                        const g = groups[groups.length - 1];
+                        if (g && sm < g.sm + joinMin) g.list.push(x.o);
+                        else groups.push({ sm, em: sm + remMin, list: [x.o], rail: false });
+                    }
+                    for (const x of here.concat(groups)) { lo = Math.min(lo, x.sm); hi = Math.max(hi, x.em); }   // for F (fitWkRange)
+                    // side by side when they overlap: each one gets the first free lane of its cluster; a cluster that meets
+                    // a reminder's pill leaves the rail on the right free for it (the pill moves there, .rail)
                     const lanesEnd = [];
-                    let cluster = [], clusterEnd = -1;
-                    const flush = () => { for (const x of cluster) x.lanes = lanesEnd.length; cluster = []; lanesEnd.length = 0; };
+                    let cluster = [], clusterStart = 0, clusterEnd = -1;
+                    const flush = () => {
+                        if (!cluster.length) return;
+                        const met = groups.filter(g => g.sm < clusterEnd && g.em > clusterStart);
+                        for (const g of met) g.rail = true;
+                        for (const x of cluster) { x.lanes = lanesEnd.length; x.rail = met.length > 0; }
+                        cluster = []; lanesEnd.length = 0;
+                    };
                     for (const x of here) {
-                        if (x.sm >= clusterEnd) flush();
+                        if (x.sm >= clusterEnd) { flush(); clusterStart = x.sm; }
                         let lane = lanesEnd.findIndex(end => end <= x.sm);
                         if (lane < 0) { lane = lanesEnd.length; lanesEnd.push(0); }
                         lanesEnd[lane] = x.em;
@@ -1905,12 +2024,25 @@
                     for (const x of here) {
                         shownOcc.set(x.o.key, x.o);
                         const top = `calc(var(--hour) * ${x.sm / 60})`, height = `calc(var(--hour) * ${(x.em - x.sm) / 60} - 2px)`;
-                        const left = (x.lane / x.lanes * 100).toFixed(2), width = (100 / x.lanes).toFixed(2);
+                        const room = x.rail ? '(100% - var(--rail))' : '100%';   // the width the lanes share
+                        const left = `calc(${room} * ${(x.lane / x.lanes).toFixed(4)} + 1px)`, width = `calc(${room} * ${(1 / x.lanes).toFixed(4)} - 2px)`;
                         // no title tooltip: with a real pointer the hover preview shows all of it (showPreview)
-                        const rem = isRem(x.o.ev);
-                        col += `<div class="wk-ev c${colorOf(x.o.ev)}${x.o.end <= now ? ' past' : ''}${isOff(x.o) ? ' off' : ''}${x.em - x.sm <= 30 ? ' short' : ''}" data-key="${esc(x.o.key)}" style="top:${top};height:${height};left:calc(${left}% + 1px);width:calc(${width}% - 2px)"${rem ? ' aria-label="Erinnerung ' + esc(K.hhmm(x.o.start) + ' ' + x.o.ev.title) + '"' : ''}>` +
-                            (rem ? `${ICON_BELL}<span class="rem-txt"><small>${K.hhmm(x.o.start)}</small>${esc(remTitle(x.o.ev.title))}</span></div>`
-                                : `<small>${K.hhmm(x.o.start)}–${K.hhmm(x.o.end)}${srcMark(x.o.ev)}</small>${esc(x.o.ev.title)}</div>`);
+                        col += `<div class="wk-ev c${colorOf(x.o.ev)}${x.o.end <= now ? ' past' : ''}${isOff(x.o) ? ' off' : ''}${x.em - x.sm <= 30 ? ' short' : ''}" data-key="${esc(x.o.key)}" style="top:${top};height:${height};left:${left};width:${width}">` +
+                            `<small>${K.hhmm(x.o.start)}–${K.hhmm(x.o.end)}${srcMark(x.o.ev)}</small>${esc(x.o.ev.title)}</div>`;
+                    }
+                    for (const g of groups) {
+                        const o0 = g.list[0], when = K.hhmm(o0.start);
+                        g.list.forEach(o => shownOcc.set(o.key, o));
+                        const pos = `top:calc(var(--hour) * ${g.sm / 60});height:${REM_PX - 2}px;` +
+                            (g.rail ? 'left:calc(100% - var(--rail) + 1px);width:calc(var(--rail) - 2px)' : 'left:1px;width:calc(100% - 2px)');
+                        const cls = `wk-ev cr ${g.rail ? 'rail' : 'free'}${g.list.every(o => o.end <= now) ? ' past' : ''}`;
+                        col += g.list.length === 1
+                            ? `<div class="${cls}${isOff(o0) ? ' off' : ''}" data-key="${esc(o0.key)}" style="${pos}" aria-label="Erinnerung ${esc(when + ' ' + o0.ev.title)}">` +
+                                `${ICON_BELL}<small class="rem-t">${when}</small><span class="rem-x">${esc(remTitle(o0.ev.title))}</span></div>`
+                            : `<button type="button" class="${cls} grp" data-grp="${esc(K.ymd(d) + '|' + o0.key)}" data-keys="${esc(g.list.map(o => o.key).join(' '))}" style="${pos}" ` +
+                                `aria-haspopup="dialog" aria-expanded="false" aria-controls="remPop" aria-label="${g.list.length} Erinnerungen ab ${when}">` +
+                                `${ICON_BELL}<small class="rem-t">${when}</small><b class="rem-n">${g.list.length}</b>` +
+                                `<span class="rem-x">${esc(g.list.map(o => remTitle(o.ev.title)).join(' · '))}</span>${ICON_CHEV}</button>`;
                     }
                     if (K.sameDay(d, now)) {
                         const nm = (now.getHours() - h0) * 60 + now.getMinutes();
@@ -1940,6 +2072,8 @@
             try { const z = parseFloat(localStorage.getItem(WK_ZOOM_KEY)); if (z >= WK_ZOOM_MIN && z <= WK_ZOOM_MAX) wkZoom = z; } catch (e) { }
             const clampHour = h => Math.min(WK_HOUR_MAX, Math.max(WK_HOUR_MIN, Math.round(h)));
             let wkFitted = 44;   // the hour the screen would need without zoom
+            let wkLaidHour = 0;  // the hour height renderWeek grouped the reminders for (their pills have a fixed height)
+            let wkRelaying = false;
             function setWkZoom(dir) {
                 const z = Math.min(WK_ZOOM_MAX, Math.max(WK_ZOOM_MIN, wkZoom * (dir > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP)));
                 if (clampHour(wkFitted * z) === clampHour(wkFitted * wkZoom)) return;
@@ -1980,6 +2114,13 @@
                 wkFitted = Math.max(WK_HOUR_MIN, Math.floor((room + st - WK_LABEL - padB) / (WK_TO - WK_FROM)));
                 wkRoom = room;
                 const hour = clampHour(wkFitted * wkZoom);
+                // the reminders were grouped for another hour height (a zoom, F, the first draw, a new window): draw the
+                // week again - that draw lays them out for this one and comes back here with nothing left to change
+                if (hour !== wkLaidHour && !wkRelaying) {
+                    wkRelaying = true;
+                    try { render(); } finally { wkRelaying = false; }
+                    return;
+                }
                 // dim + / - once its next step would not change the hour any more (F always works)
                 $('wk').querySelectorAll('.wk-zoom-btn[data-zoom]').forEach(b => {
                     const z = wkZoom * (Number(b.dataset.zoom) > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP);
@@ -1999,7 +2140,70 @@
                     for (const sp of labels) { const y = sp.parentElement.offsetTop + sp.offsetTop; sp.classList.toggle('under', y < t + zoomH && y + sp.offsetHeight > t); }
                 };
                 under();
-                box.onscroll = () => { wkTop = (box.scrollTop + WK_LABEL) / hour; low(); under(); };
+                box.onscroll = () => { wkTop = (box.scrollTop + WK_LABEL) / hour; low(); under(); placeRemPop(); };
+                placeRemPop();
+            }
+
+            /* ---------- an open group of reminders (the week's pill with the chevron) ----------
+               Its reminders with time and title right under the pill (above it where the window has no room below), over
+               the hours and inside the window; a tap on one opens it like a single pill. A tap beside it, Escape, another
+               week or view closes it; it follows the pill while the hours scroll and stays through the half-minute redraws */
+            let remPopGrp = null;      // data-grp of the open group's pill, null = closed
+            let remPopSwallow = 0;     // when a press in the hours closed it: that tap's click starts no new appointment there
+            const remPill = () => (remPopGrp && [...$('wk').querySelectorAll('[data-grp]')].find(b => b.dataset.grp === remPopGrp)) || null;
+            function toggleRemPop(pill, byKey) {
+                if (remPopGrp === pill.dataset.grp) { closeRemPop(byKey); return; }
+                closeRemPop();
+                hidePreview();
+                remPopGrp = pill.dataset.grp;
+                $('remPop').hidden = false;
+                syncRemPop();
+                if (byKey) { const b = $('remPop').querySelector('button'); if (b) b.focus({ preventScroll: true }); }
+            }
+            function closeRemPop(focusBack) {
+                if (!remPopGrp) return;
+                const pill = remPill();
+                remPopGrp = null;
+                $('remPop').hidden = true;
+                $('remPop').innerHTML = '';
+                if (pill) {
+                    pill.setAttribute('aria-expanded', 'false');
+                    if (focusBack) pill.focus({ preventScroll: true });
+                }
+            }
+            /* after a draw: the open group's new pill and its list again (only if it changed, so a focused line keeps its
+               focus), closed when the group is gone */
+            function syncRemPop() {
+                if (!remPopGrp) return;
+                const pill = view === 'week' && !$('vWeek').hidden ? remPill() : null;
+                const occs = pill ? pill.dataset.keys.split(' ').map(k => shownOcc.get(k)).filter(Boolean) : [];
+                if (!occs.length) { closeRemPop(); return; }
+                pill.setAttribute('aria-expanded', 'true');
+                const now = new Date();
+                const html = `<p class="rem-pop-head">${ICON_BELL}<span>${occs.length} Erinnerungen · ${esc(dayLabel(occs[0].start))}</span></p>` +
+                    occs.map(o => `<button type="button"${o.end <= now ? ' class="past"' : ''} data-key="${esc(o.key)}"><b>${K.hhmm(o.start)}</b><span>${esc(remTitle(o.ev.title))}</span></button>`).join('');
+                if ($('remPop').innerHTML !== html) $('remPop').innerHTML = html;
+                placeRemPop();
+            }
+            function placeRemPop() {
+                const pop = $('remPop');
+                if (!remPopGrp || pop.hidden) return;
+                const pill = remPill(), box = pill && pill.closest('.wk-body');
+                if (!box) { closeRemPop(); return; }
+                const r = pill.getBoundingClientRect(), b = box.getBoundingClientRect();
+                if (r.bottom <= b.top + 2 || r.top >= b.bottom - 2) { closeRemPop(); return; }   // scrolled out of the hour box
+                const G = 8, GAP = 4, vw = document.documentElement.clientWidth;
+                const vv = window.visualViewport, vh = vv ? vv.offsetTop + vv.height : innerHeight;
+                pop.style.maxHeight = '';
+                const w = pop.offsetWidth, full = pop.offsetHeight;
+                const below = vh - G - r.bottom - GAP, above = r.top - GAP - G;
+                const down = full <= below || below >= above;
+                const h = Math.min(full, Math.max(80, down ? below : above));
+                if (h < full) pop.style.maxHeight = h + 'px';
+                // under a pill in the rail (the right edge of its day) the list hangs to the left, else it starts at the pill
+                const x = Math.min(Math.max(pill.classList.contains('rail') ? r.right - w : r.left, G), vw - w - G);
+                const y = down ? r.bottom + GAP : r.top - GAP - h;
+                pop.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
             }
 
             /* ---------- Monat ---------- */
@@ -2020,14 +2224,20 @@
                     const school = lessonOccs(d, K.addDays(d, 1)).some(o => !isOff(o));   // one quiet mark for the lessons
                     const cls = (d.getMonth() !== first.getMonth() ? ' out' : '') + (K.sameDay(d, now) ? ' today' : '') + (K.sameDay(d, selDay) ? ' sel' : '') + (isHoliday(d) ? ' holiday' : '');
                     const nApp = here.filter(o => !o.ev.holiday).length;   // the holiday is named, not counted as an appointment
-                    here.slice(0, 3).forEach(o => shownOcc.set(o.key, o));   // for the hover preview (the chips take no taps)
+                    // the day's reminders as ONE chip with their number where there are several (Doc, 30.11.2026: "Overkill"),
+                    // in the place of the first one
+                    const rems = here.filter(o => isRem(o.ev) && !o.ev.all_day);
+                    const slots = rems.length > 1 ? here.filter(o => !rems.includes(o) || o === rems[0]) : here;
+                    slots.slice(0, 3).forEach(o => shownOcc.set(o.key, o));   // for the hover preview (the chips take no taps)
                     html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(K.holidayOf(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
                         `<span class="n">${d.getDate()}</span><span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
-                        here.slice(0, 3).map(o => isRem(o.ev)
+                        slots.slice(0, 3).map(o => rems.length > 1 && o === rems[0]
+                            ? `<span class="chip cr" data-keys="${esc(rems.map(r => r.key).join(' '))}">${ICON_BELL}<b class="rem-n">${rems.length}</b>Erinnerungen</span>`
+                            : isRem(o.ev)
                             ? `<span class="chip cr" data-key="${esc(o.key)}">${ICON_BELL}${esc(K.hhmm(o.start) + ' ' + remTitle(o.ev.title))}</span>`
                             : `<span class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc((o.ev.all_day ? '' : K.hhmm(o.start) + ' ') + o.ev.title)}</span>`).join('') +
-                        (here.length > 3 ? `<span class="plus">+${here.length - 3}</span>` : '') +
+                        (slots.length > 3 ? `<span class="plus">+${slots.length - 3}</span>` : '') +
                         (school ? `<span class="chip cl">${LESSON_WORD}</span>` : '') + '</span></button>';
                 }
                 $('mo').style.setProperty('--wk-days', String(cols.length));
@@ -2228,6 +2438,7 @@
                 renderShare();
                 markHit(false);
                 refreshPreview();
+                syncRemPop();
             }
             /* the C / D buttons: two independent switches, the old checkmarks' rule - never both off */
             const cKey = () => (GUEST ? 'me' : 'other'), dKey = () => (GUEST ? 'other' : 'me');   // Cutie is the guest, Doc the owner
@@ -2745,8 +2956,10 @@
             function markHit(scroll) {
                 if (!jumpHit) return;
                 if (Date.now() > jumpHit.until) { jumpHit = null; return; }
-                document.querySelectorAll('.hit').forEach(el => { if (el.dataset.key !== jumpHit.key) el.classList.remove('hit'); });   // an earlier jump's
+                // the entry itself, or the group of reminders it is drawn in (data-keys: the week's pill, the month's chip)
                 const els = [...$('main').querySelectorAll('[data-key]')].filter(el => el.dataset.key === jumpHit.key);
+                if (!els.length) els.push(...[...$('main').querySelectorAll('[data-keys]')].filter(el => el.dataset.keys.split(' ').includes(jumpHit.key)));
+                document.querySelectorAll('.hit').forEach(el => { if (!els.includes(el)) el.classList.remove('hit'); });   // an earlier jump's
                 els.forEach(el => el.classList.add('hit'));
                 clearTimeout(jumpTimer);
                 jumpTimer = setTimeout(() => document.querySelectorAll('.hit').forEach(el => el.classList.remove('hit')), jumpHit.until - Date.now());
@@ -3565,6 +3778,34 @@
                     if (el && el.matches(':focus-visible') && shownOcc.has(el.dataset.key)) { pvX = pvY = -1; showPreview(el, false); }
                 });
                 $('main').addEventListener('focusout', () => { if (pvKey && pvX < 0) hidePreview(); });
+                // the open group of reminders: a line opens that reminder; a press beside the list closes it (on its own pill
+                // the click toggles it), and when that press was in the hours its click starts nothing there; Escape closes
+                $('remPop').addEventListener('click', e => {
+                    const b = e.target.closest('[data-key]'), occ = b && shownOcc.get(b.dataset.key);
+                    if (!b) return;   // the heading: stays open
+                    closeRemPop();
+                    if (occ) openOcc(occ);
+                });
+                document.addEventListener('pointerdown', e => {
+                    remPopSwallow = 0;
+                    if (!remPopGrp || !e.target.closest) return;
+                    const pill = e.target.closest('[data-grp]');
+                    if (e.target.closest('#remPop') || (pill && pill === remPill())) return;
+                    remPopSwallow = !pill && e.target.closest('.wk-body') ? Date.now() : 0;
+                    closeRemPop();
+                }, true);
+                document.addEventListener('click', e => {
+                    if (!remPopSwallow || Date.now() - remPopSwallow > 1500) return;
+                    remPopSwallow = 0;
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, true);
+                document.addEventListener('keydown', e => {
+                    if (e.key !== 'Escape' || !remPopGrp) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    closeRemPop(true);
+                }, true);
                 // taps in the views: an appointment opens it, a "+" or an empty place in the week starts a new one there
                 $('main').addEventListener('click', e => {
                     if (e.target.closest('a.svp-pill')) return;   // the lesson's SVP: the link opens, not the row's info box
@@ -3575,6 +3816,8 @@
                     const zm = e.target.closest('[data-zoom]');
                     if (zm) { setWkZoom(Number(zm.dataset.zoom)); return; }
                     if (e.target.closest('[data-fit]')) { fitWkRange(); return; }
+                    const grp = e.target.closest('[data-grp]');   // a group of reminders: its list (e.detail 0 = Enter / Space)
+                    if (grp) { toggleRemPop(grp, e.detail === 0); return; }
                     const add = e.target.closest('[data-add]');
                     // a day name or date at the top of the week: a new all-day entry that day (Doc, 27.11.2026: "Wenn ich im
                     // Kalender oben auf den Tag klicke, beziehungsweise das Datum, dann soll bitte sofort ganztägig gesetzt sein")
