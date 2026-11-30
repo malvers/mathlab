@@ -918,6 +918,8 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .exlibris .t:empty { display: none; }
 .exlibris.fuer .t { font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400; font-size: 6.4cqw; letter-spacing: 0; line-height: 1; text-transform: none; }
 .exlibris.fuer .n { font-size: 9cqw; line-height: 1.05; margin-top: 1.2cqw; overflow-wrap: anywhere; }
+/* the owner's plate: the name written on the cover instead of Doc's (plateName) - a long one wraps inside the plate too */
+.exlibris.own .n { line-height: 1.05; overflow-wrap: anywhere; }
 /* a finer plate (Doc, 24.11.2026: "ein schöneres Schild, das sieht so aufklebermäßig aus"): set into the board instead of stuck
    on - level, no sticker shadow; a dark recess and a gold-foil line pressed into the leather round it, laid paper inside with a
    printed double gold rule and a small ornament under the name, like an old bookplate */
@@ -2872,6 +2874,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       el.querySelector('.t').textContent = 'für' + (m ? ' ' + m[1].toLowerCase() : '');
       el.querySelector('.n').textContent = m ? m[2] : FUER;
     });
+    root.querySelectorAll('.exlibris').forEach(plateName);   /* no name in the link: the one written on the cover */
     /* the cover carries the name alone under the year ("meine Cutie" -> "Cutie"), or the one written in there (coverName) */
     root.querySelectorAll('.cv-reader').forEach(coverName);
     if (SYMBOL) root.querySelectorAll('.cv-in').forEach(el => el.classList.add('sym-' + SYMBOL));   /* the heart in gold and red, or the star */
@@ -4201,7 +4204,19 @@ ${edge}
     const cin = box.closest('.cv-in');
     if (cin) cin.classList.toggle('has-for', !!name);   /* with a name the heart glows from gold to red (.cv-love) */
   }
-  function readerName() { document.querySelectorAll('.cv-reader').forEach(coverName); sealName(); }
+  /* the plate inside the front board (Doc, 30.11.2026: "Wenn jemand auf der ersten Seite seinen eigenen Namen eingibt, darf
+     natürlich drinnen im Exlibris dann nicht mehr Doc stehen, sondern eben der Name."): without a name in the link it is the
+     owner's plate - the name written on the cover alone, as it stands while typed; none written in, it stays Doc's own copy
+     with the name it is printed with (data-doc). A link keeps its plate ("für …", fillPage; his own name: Doc's) */
+  function plateName(el) {
+    const n = el.querySelector('.n');
+    if (FUER_LINK || !n) return;
+    if (n.dataset.doc === undefined) n.dataset.doc = n.textContent;
+    const typed = readerTyped();
+    n.textContent = typed || n.dataset.doc;
+    el.classList.toggle('own', !!typed);
+  }
+  function readerName() { document.querySelectorAll('.cv-reader').forEach(coverName); document.querySelectorAll('.exlibris').forEach(plateName); sealName(); }
   document.addEventListener('focusin', e => {
     const i = e.target.closest && e.target.closest('.cv-type');
     if (!i || FUER_LINK) return;
