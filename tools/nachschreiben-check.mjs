@@ -68,6 +68,7 @@ const dm = iso => { const d = dayOf(iso); return WD[d.getDay()] + ' ' + pad(d.ge
 const at = (day, time) => new Date(day + 'T' + (time || '00:00') + ':00');
 const addDays = (iso, n) => { const d = dayOf(iso); d.setDate(d.getDate() + n); return ymd(d); };
 const expand = p => (p || '').replace(/^~(?=\/|$)/, HOME);
+const localNow = () => { const d = new Date(); return ymd(d) + 'T' + hm(d); };      // Berlin wall clock, like the file's times
 
 /* ---------- arguments ---------- */
 
@@ -535,13 +536,13 @@ function setStep(file, o) {
     const t = (data.termine || []).find(x => x.id === id);
     let target, old;
     if (c && step === 'entscheidung') {
-        old = c.entscheidung; c.entscheidung = { ...(c.entscheidung || {}), status, ...(o.text ? { text: o.text } : {}), zeit: o.zeit || new Date().toISOString().slice(0, 16) }; target = c.entscheidung;
+        old = c.entscheidung; c.entscheidung = { ...(c.entscheidung || {}), status, ...(o.text ? { text: o.text } : {}), zeit: o.zeit || localNow() }; target = c.entscheidung;
     } else if (c) {
         if (!STEPS.includes(step)) throw new Error('unbekannter Schritt ' + step + ' (' + STEPS.join(', ') + ')');
         if (!STATUS.includes(status)) throw new Error('Status ' + STATUS.join(' | '));
         if (status === 'erledigt' && !o.beleg) throw new Error('erledigt nur mit --beleg (sonst unbelegt)');
         c.schritte = c.schritte || {}; old = c.schritte[step];
-        c.schritte[step] = { status, ...(o.zeit || status === 'erledigt' ? { zeit: o.zeit || new Date().toISOString().slice(0, 16) } : {}), ...(o.wer ? { wer: o.wer } : {}), ...(o.beleg ? { beleg: o.beleg } : {}), ...(o.detail ? { detail: o.detail } : {}) };
+        c.schritte[step] = { status, ...(o.zeit || status === 'erledigt' ? { zeit: o.zeit || localNow() } : {}), ...(o.wer ? { wer: o.wer } : {}), ...(o.beleg ? { beleg: o.beleg } : {}), ...(o.detail ? { detail: o.detail } : {}) };
         target = c.schritte[step];
     } else if (t) {
         const a = (t.aufgaben || []).find(x => x.id === step);
@@ -550,10 +551,10 @@ function setStep(file, o) {
         if (status === 'erledigt' && !o.beleg) throw new Error('erledigt nur mit --beleg (sonst unbelegt)');
         old = { ...a };
         Object.assign(a, { status }, o.beleg ? { beleg: o.beleg } : {}, o.wer ? { wer: o.wer } : {}, o.detail ? { detail: o.detail } : {},
-            status === 'erledigt' ? { erledigt_um: o.zeit || new Date().toISOString().slice(0, 16) } : {});
+            status === 'erledigt' ? { erledigt_um: o.zeit || localNow() } : {});
         target = a;
     } else throw new Error('kein Fall/Termin ' + id);
-    data.stand = new Date().toISOString().slice(0, 16);
+    data.stand = localNow();
     const dir = path.dirname(file);
     fs.writeFileSync(path.join(dir, 'faelle.vorher.json'), raw);         // one step back, always
     fs.writeFileSync(file + '.tmp', JSON.stringify(data, null, 2) + '\n');
