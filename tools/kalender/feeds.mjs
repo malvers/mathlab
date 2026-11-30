@@ -11,7 +11,8 @@
 //   (calendar_feed_remove, which reaches nothing but rows with that prefix: Doc's own entries are never touched).
 // Google / Outlook stay the source: the calendar shows these rows read-only, with a small G / O.
 // Reminders: the calendar's default (60 and 15 minutes; all-day 18:00 the day before).
-// Private (never shown to the guest): every make-up date ("nachschreib" in the title) and "Erinnerung …" entry.
+// Private (never shown to the guest): every make-up date ("nachschreib" in the title) and "Erinnerung …" entry
+// (same title test as eintragen.mjs, also behind a bell or dash: "🔔 Erinnerung").
 // SQL: supabase/migrations/20261107_calendar_feeds.sql (+ 20261107_calendar_write.sql for calendar_add).
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -135,7 +136,7 @@ function toRow(ev, prefix) {
     // make-up dates and "Erinnerung …" entries are Doc's alone - never shown to the guest (Doc, 30.11.2026: "alle
     // Termine für Nachschreiben auf mich setzen", "auch meine Erinnerungen soll sie nicht sehen"); a row sent without
     // the key keeps whatever it had, so only these carry it
-    if (/nachschreib/i.test(title) || /^\s*erinner/i.test(title)) row.private = true;
+    if (/nachschreib/i.test(title) || /^[^\p{L}\p{N}]*erinner/iu.test(title)) row.private = true;
     return row;
 }
 

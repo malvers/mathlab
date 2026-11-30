@@ -38,7 +38,8 @@
 // never with --fuer-gast / --gemeinsam. "reminder": false makes a replaced reminder an appointment again; without the
 // key a replaced entry stays what it was.
 // "private": true keeps an entry from the guest for good (supabase/migrations/20261126_calendar_add_private.sql);
-// make-up dates ("nachschreib" in source_uid or title) and "Erinnerung …" titles get it by themselves (Doc, 30.11.2026).
+// reminders ("reminder": true / --erinnerung), make-up dates ("nachschreib" in source_uid or title) and "Erinnerung …"
+// titles get it by themselves, appointment or reminder alike (Doc, 30.11.2026); only an explicit "private": false wins.
 //
 // Access: like the reminder watcher (waechter.mjs) this has no login. It calls calendar_add / calendar_remove
 // (supabase/migrations/20261107_calendar_write.sql) with the random token that lives only in the Mac's keychain
@@ -133,8 +134,10 @@ function parseTime(value, what, allDay) {
 
 /* ---------- events ---------- */
 
-/* make-up dates and nudges are Doc's alone (see the end of normalize) */
-const isPrivateKind = ev => /nachschreib/i.test((ev.source_uid || '') + ' ' + ev.title) || /^\s*erinner/i.test(ev.title);
+/* make-up dates and nudges are Doc's alone (see the end of normalize). A title "Erinnerung …" counts even behind a
+   bell, a dash or a quote ("🔔 Erinnerung", "– Erinnerung"); feeds.mjs uses the same test for Google / Outlook rows. */
+const NUDGE_TITLE = /^[^\p{L}\p{N}]*erinner/iu;
+const isPrivateKind = ev => ev.reminder === true || /nachschreib/i.test((ev.source_uid || '') + ' ' + ev.title) || NUDGE_TITLE.test(ev.title);
 
 /* one entry of a file (table fields) -> the object that goes to calendar_add, times as ISO with offset */
 function normalize(ev, i) {
@@ -204,9 +207,11 @@ function normalize(ev, i) {
     // Doc's own nudges and make-up dates never reach the guest: private unless "private" is given (false wins).
     // Make-up dates: every one, his own supervision included (Doc, 26.11.2026, and 30.11.2026: "alle Termine für
     // Nachschreiben auf mich setzen") - "nachschreib" in the source_uid or the title.
-    // Nudges written as appointments ("Erinnerung: …"): only for Doc (30.11.2026: "auch meine Erinnerungen soll sie
-    // nicht sehen") - a real reminder ("reminder": true) never reaches the guest anyway. The guest's entries stay hers.
-    if (out.private === undefined && !out.reminder && !out.shared && !out.together && isPrivateKind(out)) out.private = true;
+    // Nudges (30.11.2026: "auch meine Erinnerungen soll sie nicht sehen"): every reminder ("reminder": true) and every
+    // "Erinnerung …" title, whatever its kind. A reminder is hidden from the guest by calendar_shared_rows already, but
+    // the flag keeps it hidden should it ever become an appointment again (the 30.11. reminders 463/464 arrived without
+    // it because reminders were left out here). The guest's entries (shared / together) stay hers.
+    if (out.private === undefined && !out.shared && !out.together && isPrivateKind(out)) out.private = true;
     return out;
 }
 
