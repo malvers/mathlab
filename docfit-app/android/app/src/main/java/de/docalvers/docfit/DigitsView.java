@@ -36,6 +36,7 @@ final class DigitsView extends View {
     private int fitRoom = -1;
     private float fitPx, fitShift;      // size, and how far the cells start left of the ink
     private boolean fitLogged;
+    private boolean tight;              // as high as the ink needs, not the font's whole line (the list rows)
 
     DigitsView(Context context, Typeface face, float sp, int color) {
         super(context);
@@ -48,10 +49,38 @@ final class DigitsView extends View {
         if (s == null) s = "";
         if (s.equals(text)) return;
         float before = widthAt(size);
+        int high = tight ? tightHeight() : 0;
         text = s;
         setContentDescription(s);
-        if (widthAt(size) != before) requestLayout();   // only matters for wrap_content
+        // only matters for wrap_content
+        if (widthAt(size) != before || (tight && tightHeight() != high)) requestLayout();
         invalidate();
+    }
+
+    /**
+     * As high as the ink of the text needs instead of the font's whole line (Orbitron's line is 1.25 em, its digits
+     * 0.72 em): the digits plus 15 % of their height above and below - the air the stopwatch's fit mode leaves too.
+     * For the rows of the lists (Doc, 30.11.2026: "die Kacheln flacher"), so a small second value fits right under
+     * the number. A text reaching beyond the digits ("mg/dL") keeps room for its ink, at most the whole line.
+     */
+    void setTight(boolean on) {
+        if (tight == on) return;
+        tight = on;
+        requestLayout();
+        invalidate();
+    }
+
+    /** The tight height in px: the text's ink measured from the digits' middle (where onDraw centres it), plus air. */
+    private int tightHeight() {
+        paint.setTextSize(size);
+        paint.getTextBounds("0", 0, 1, digitBox);
+        float mid = digitBox.exactCenterY(), half = digitBox.height() / 2f;
+        for (int i = 0; i < text.length(); i++) {
+            paint.getTextBounds(text, i, i + 1, glyph);
+            if (!glyph.isEmpty()) half = Math.max(half, Math.max(mid - glyph.top, glyph.bottom - mid));
+        }
+        Paint.FontMetrics fm = paint.getFontMetrics();
+        return (int) Math.ceil(Math.min(2 * half + 0.3f * digitBox.height(), fm.descent - fm.ascent));
     }
 
     void setTextColor(int color) {
@@ -176,7 +205,8 @@ final class DigitsView extends View {
         }
         int w = (int) Math.ceil(widthAt(size)) + getPaddingLeft() + getPaddingRight();
         Paint.FontMetrics fm = paint.getFontMetrics();
-        int h = (int) Math.ceil(fm.descent - fm.ascent) + getPaddingTop() + getPaddingBottom();
+        int line = tight ? tightHeight() : (int) Math.ceil(fm.descent - fm.ascent);
+        int h = line + getPaddingTop() + getPaddingBottom();
         setMeasuredDimension(resolveSize(w, widthSpec), resolveSize(h, heightSpec));
     }
 

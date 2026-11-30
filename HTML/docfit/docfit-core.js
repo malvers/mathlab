@@ -385,6 +385,8 @@
         },
         /** both units, always: "5,6 mmol/L · 101 mg/dL" */
         both: mgdl => fmt(mgdl / MG_PER_MMOL, 1) + ' mmol/L · ' + mgdl + ' mg/dL',
+        /** the mmol/L alone: "5,6 mmol/L" (small under the mg/dL in the list) */
+        mmol: mgdl => fmt(mgdl / MG_PER_MMOL, 1) + ' mmol/L',
         /** by context only: fasting 100 / 126, two hours after a meal 140 / 200 mg/dL; the others have no limits */
         category(mgdl, context) {
             if (context === 'fasting') return mgdl < 100 ? 'NORMAL' : mgdl < 126 ? 'RAISED' : 'HIGH';

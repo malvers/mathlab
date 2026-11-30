@@ -4012,26 +4012,35 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private static final class Row extends RecyclerView.ViewHolder {
         final TextView day, sub, extra;
         final DigitsView value;
+        /** only in a list row (newRow): the small second value right under the big one (pulse, mmol/L), else null */
+        final TextView under;
         /** only in a weigh-in row (newScaleRow): the fitness score behind the date and the edit pencil, else null */
         final TextView score;
         final ImageView edit;
 
-        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value) {
-            this(v, day, sub, extra, value, null, null);
+        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value, TextView under) {
+            this(v, day, sub, extra, value, under, null, null);
         }
 
-        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value, TextView score, ImageView edit) {
+        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value, TextView under, TextView score,
+            ImageView edit) {
             super(v);
             this.day = day;
             this.sub = sub;
             this.extra = extra;
             this.value = value;
+            this.under = under;
             this.score = score;
             this.edit = edit;
         }
     }
 
-    /** One row of either list: day and time (and the body values) on the left, the big value on the right. */
+    /**
+     * One row of the lists of times, blood pressure and glucose - flat (Doc, 30.11.2026: "die Kacheln flacher ... den
+     * Puls mit rüber unter die Zahlen"): on the left the day with the time in one line ({@link #when}) and under it
+     * what else belongs to the reading, a note only when there is one; on the right the big value, as high as its
+     * digits need, and a second value small right under it. Every line without text is gone, not left empty.
+     */
     private Row newRow() {
         LinearLayout v = new LinearLayout(this);
         v.setOrientation(LinearLayout.HORIZONTAL);
@@ -4039,7 +4048,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         v.setBackground(round(CARD, 12));
         // the rows use the width: date flush left, value flush right (Doc, 20.11.2026: "Das kann durchaus noch ein
         // bisschen nach links und rechts")
-        v.setPadding(dp(12), dp(10), dp(12), dp(10));
+        v.setPadding(dp(12), dp(8), dp(12), dp(8));
         RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
         v.setLayoutParams(lp);
@@ -4048,16 +4057,38 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         TextView day = text("", 15, TEXT, false);
         TextView sub = text("", 13, MUTED, false);
         TextView extra = text("", 12, MUTED, false);
+        sub.setVisibility(View.GONE);
         extra.setVisibility(View.GONE);
         left.addView(day);
         left.addView(sub);
         left.addView(extra);
         v.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout right = new LinearLayout(this);
+        right.setOrientation(LinearLayout.VERTICAL);
+        right.setGravity(Gravity.END);
+        right.setPadding(dp(10), 0, 0, 0);
         DigitsView value = new DigitsView(this, orbitron, 22, LAMBDA);   // the times stand digit under digit
         value.setGravity(Gravity.END);
-        value.setPadding(dp(10), 0, 0, 0);
-        v.addView(value);
-        return new Row(v, day, sub, extra, value);
+        value.setTight(true);
+        right.addView(value, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView under = text("", 12, MUTED, false);
+        under.setGravity(Gravity.END);
+        under.setMaxLines(1);
+        under.setVisibility(View.GONE);
+        right.addView(under, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        v.addView(right);
+        return new Row(v, day, sub, extra, value, under);
+    }
+
+    /** The first line of a list row: "Mo 30.11.2026 · 06:01". */
+    private static String when(long t) {
+        return Times.day(t) + " · " + Times.clock(t);
+    }
+
+    /** Shows {@code s} in {@code t}, or takes the line away when there is nothing to say. */
+    private static void line(TextView t, CharSequence s) {
+        t.setText(s);
+        t.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE);
     }
 
     private final class WatchAdapter extends RecyclerView.Adapter<Row> {
@@ -4075,16 +4106,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             GradientDrawable bg = round(CARD, 12);
             if (e.start == pickedRun) bg.setStroke(dp(2), LAMBDA);   // the selected time
             r.itemView.setBackground(bg);
-            r.day.setText(Times.day(e.start));
-            // the exercise stands in the list's head, so a row no longer repeats it (one list per exercise)
+            // the day with the start (or, for a set, the moment it was entered); the exercise stands in the list's
+            // head, so a row no longer repeats it (one list per exercise)
+            r.day.setText(when(e.start));
             if (e.isCounted()) {
-                // a set: its move and the weight in front of the time it was entered, "12 ×" right
-                r.sub.setText((e.move.isEmpty() ? "" : e.move + " · ") + (e.kg > 0 ? Entries.kgText(e.kg) + " · " : "")
-                        + Times.clock(e.start) + " Uhr");
+                // a set: its move and the weight under the day, "12 ×" right
+                line(r.sub, (e.move.isEmpty() ? "" : e.move) + (e.kg > 0 ? (e.move.isEmpty() ? "" : " · ") + Entries.kgText(e.kg) : ""));
                 r.value.setText(e.reps + " ×");
                 return;
             }
-            r.sub.setText("Start " + Times.clock(e.start) + " Uhr");
+            line(r.sub, null);
             r.value.setText(Times.duration(e.duration));
         }
 
@@ -4111,9 +4142,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             Glucoses.Reading g = glucoses.get(i);
             Glucoses.Category c = Glucoses.category(g.mgdl, g.context);
             int k = Glucoses.contextIndex(g.context);
-            r.day.setText(Times.day(g.time));
-            // time, context, where it came from, and - where there are limits - the reading in its colour
-            String head = Times.clock(g.time) + " Uhr · " + (k >= 0 ? Glucoses.CONTEXT_WORDS[k] : "") + " · Hand";
+            r.day.setText(when(g.time));
+            // the context and - where there are limits - the reading in its colour; where it came from only when that
+            // tells something (every value is typed in so far, "Hand" in each row only took room - 30.11.2026)
+            String head = (k >= 0 ? Glucoses.CONTEXT_WORDS[k] : "") + (Glucoses.HAND.equals(g.source) ? "" : " · Messgerät");
             String word = c == Glucoses.Category.NORMAL ? "normal" : c == Glucoses.Category.RAISED ? "erhöht"
                     : c == Glucoses.Category.HIGH ? "hoch" : "";
             SpannableString sp = new SpannableString(word.isEmpty() ? head : head + " · " + word);
@@ -4121,12 +4153,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 sp.setSpan(new ForegroundColorSpan(gluColor(c)), sp.length() - word.length(), sp.length(),
                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
-            r.sub.setText(sp);
-            // always both units (Doc: the meter says mmol/L, he thinks in mg/dL)
-            r.extra.setText(Glucoses.both(g.mgdl) + (g.note.isEmpty() ? "" : " · " + g.note));
-            r.extra.setVisibility(View.VISIBLE);
+            line(r.sub, sp);
+            line(r.extra, g.note);
+            // always both units (Doc: the meter says mmol/L, he thinks in mg/dL): mmol/L small under the mg/dL
             r.value.setText(g.mgdl + " mg/dL");
             r.value.setTextColor(gluColor(c));
+            line(r.under, Glucoses.mmol(g.mgdl));
         }
 
         @Override
@@ -4151,18 +4183,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         public void onBindViewHolder(@NonNull Row r, int i) {
             Pressures.Reading b = pressures.get(i);
             Pressures.Category c = Pressures.category(b.sys, b.dia);
-            r.day.setText(Times.day(b.time));
-            // time, where it came from, and the category in its colour
-            String source = Pressures.OMRON.equals(b.source) ? "Omron" : "Hand";
-            String head = Times.clock(b.time) + " Uhr · " + source + " · ";
+            r.day.setText(when(b.time));
+            // where it came from and the category in its colour; the pulse small under the numbers (Doc, 30.11.2026)
+            String head = (Pressures.OMRON.equals(b.source) ? "Omron" : "Hand") + " · ";
             SpannableString sp = new SpannableString(head + c.word);
             sp.setSpan(new ForegroundColorSpan(bpColor(c)), head.length(), sp.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            r.sub.setText(sp);
-            String extra = (b.pulse > 0 ? "Puls " + b.pulse : "") + (b.note.isEmpty() ? "" : (b.pulse > 0 ? " · " : "") + b.note);
-            r.extra.setText(extra);
-            r.extra.setVisibility(extra.isEmpty() ? View.GONE : View.VISIBLE);
+            line(r.sub, sp);
+            line(r.extra, b.note);
             r.value.setText(b.sys + "/" + b.dia);
             r.value.setTextColor(bpColor(c));
+            line(r.under, b.pulse > 0 ? "Puls " + b.pulse : null);
         }
 
         @Override
@@ -4223,7 +4253,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         value.setPadding(dp(10), 0, 0, 0);
         body.addView(value);
         v.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return new Row(v, day, sub, extra, value, score, edit);
+        return new Row(v, day, sub, extra, value, null, score, edit);
     }
 
     private final class ScaleAdapter extends RecyclerView.Adapter<Row> {

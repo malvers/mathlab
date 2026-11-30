@@ -127,7 +127,11 @@
         .row .when { flex: 1; min-width: 0; }
         .row .when b { display: block; font-weight: 700; }
         .row .when span { font-size: 13px; color: var(--muted); }
-        .row .num { font-weight: 700; font-size: 16px; white-space: nowrap; }
+        /* flat rows (Doc, 30.11.2026: "die Kacheln flacher ... den Puls mit rüber unter die Zahlen"): the day with the
+           time in one line, a note only when there is one, a second value small right under the big one */
+        .row .when .note { display: block; font-size: 12px; }
+        .row .num { font-weight: 700; font-size: 16px; white-space: nowrap; text-align: right; }
+        .row .num small { display: block; font-family: var(--read); font-size: 12px; font-weight: 400; color: var(--muted); }
         .row .x { background: none; border: 0; color: var(--muted); padding: 6px; border-radius: 8px; }
         .row .x svg { width: 18px; height: 18px; fill: currentColor; display: block; }
         .row.tap { cursor: pointer; }

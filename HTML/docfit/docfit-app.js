@@ -167,15 +167,12 @@
         for (const r of list) {
             const li = document.createElement('li');
             li.className = 'row';
-            // the exercise stands in the head, so a row no longer repeats it; a counted set (Bells, Legs) as on the
-            // phone: its move and weight before the time, "12 ×" right
+            // the day with the start in one line; the exercise stands in the head, so a row no longer repeats it; a
+            // counted set (Bells, Legs) as on the phone: its move and weight under the day, "12 ×" right
             const set = C.Sets.isSet(r);
-            const start = 'Start ' + C.Times.clock(r.started_at) + ' Uhr';
-            const sub = set
-                ? (r.move ? esc(r.move) + ' · ' : '') + (r.weight_kg > 0 ? C.Sets.kg(r.weight_kg) + ' · ' : '') + C.Times.clock(r.started_at) + ' Uhr'
-                : start;
+            const sub = set ? [r.move ? esc(r.move) : '', r.weight_kg > 0 ? C.Sets.kg(r.weight_kg) : ''].filter(Boolean).join(' · ') : '';
             const num = set ? r.reps + ' ×' : C.Times.duration(r.duration_ms);
-            li.innerHTML = `<div class="when"><b>${C.Times.day(r.started_at)}</b><span>${sub}</span></div>`
+            li.innerHTML = `<div class="when"><b>${C.Times.day(r.started_at)} · ${C.Times.clock(r.started_at)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`
                 + `<div class="num">${num}</div>`
                 + `<button type="button" class="x" aria-label="Löschen">${X}</button>`;
             li.querySelector('.x').onclick = () => {
@@ -466,10 +463,12 @@
             const ci = C.Pressures.categoryIndex(r.sys, r.dia);
             const li = document.createElement('li');
             li.className = 'row';
-            const extra = [r.pulse ? 'Puls ' + r.pulse : '', r.source === 'omron' ? 'Omron' : 'von Hand', r.note || ''].filter(Boolean).join(' · ');
+            // where it came from and the category in its colour, a note on its own line; the pulse small under the
+            // numbers (Doc, 30.11.2026), as on the phone
             li.innerHTML = `<div class="when"><b>${C.Times.day(r.measured_at)} · ${C.Times.clock(r.measured_at)}</b>`
-                + `<span><span class="bp-cat" style="color:${bpColor(ci)}">${esc(C.CATEGORIES[ci])}</span> · ${esc(extra)}</span></div>`
-                + `<div class="num" style="color:${bpColor(ci)}">${r.sys}/${r.dia}</div>`
+                + `<span>${r.source === 'omron' ? 'Omron' : 'von Hand'} · <span class="bp-cat" style="color:${bpColor(ci)}">${esc(C.CATEGORIES[ci])}</span></span>`
+                + (r.note ? `<span class="note">${esc(r.note)}</span>` : '') + `</div>`
+                + `<div class="num" style="color:${bpColor(ci)}">${r.sys}/${r.dia}${r.pulse ? `<small>Puls ${r.pulse}</small>` : ''}</div>`
                 + `<button type="button" class="x" aria-label="Löschen">${X}</button>`;
             li.querySelector('.x').onclick = () => {
                 const gone = D.remove('bp', r.measured_at);
@@ -521,14 +520,16 @@
         box.innerHTML = list.length ? '' : '<li class="empty">Noch keine Messung.</li>';
         for (const r of list) {
             const G = C.Glucose, c = G.category(r.mg_dl, r.context), k = G.contextIndex(r.context), w = G.word(c);
-            // time, context, where it came from and - where there are limits - the reading in its colour; both units
-            const head = C.Times.clock(r.measured_at) + ' Uhr · ' + (k >= 0 ? G.CONTEXT_WORDS[k] : '') + ' · ' + (r.source === 'hand' ? 'Hand' : 'Messgerät');
+            // the day with the time, the context and - where there are limits - the reading in its colour; where it
+            // came from only when that tells something (every value is typed in so far); both units, the mmol/L
+            // small under the mg/dL; a note on its own line
+            const head = (k >= 0 ? G.CONTEXT_WORDS[k] : '') + (r.source === 'hand' ? '' : ' · Messgerät');
             const li = document.createElement('li');
             li.className = 'row';
-            li.innerHTML = `<div class="when"><b>${C.Times.day(r.measured_at)}</b>`
+            li.innerHTML = `<div class="when"><b>${C.Times.day(r.measured_at)} · ${C.Times.clock(r.measured_at)}</b>`
                 + `<span>${esc(head)}${w ? ` · <span class="bp-cat" style="color:${gluColor(c)}">${w}</span>` : ''}</span>`
-                + `<span style="display:block">${esc(G.both(r.mg_dl) + (r.note ? ' · ' + r.note : ''))}</span></div>`
-                + `<div class="num" style="color:${gluColor(c)}">${r.mg_dl} mg/dL</div>`
+                + (r.note ? `<span class="note">${esc(r.note)}</span>` : '') + `</div>`
+                + `<div class="num" style="color:${gluColor(c)}">${r.mg_dl} mg/dL<small>${G.mmol(r.mg_dl)}</small></div>`
                 + `<button type="button" class="x" aria-label="Löschen">${X}</button>`;
             li.querySelector('.x').onclick = () => {
                 const gone = D.remove('glucose', r.measured_at);
