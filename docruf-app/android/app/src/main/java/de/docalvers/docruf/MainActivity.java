@@ -108,6 +108,8 @@ public class MainActivity extends Activity {
     private String said = "";    // sentences already finished in this answer
     private String heard = "";   // the sentence he is speaking right now
     private final Runnable backToIdle = this::idle;
+    private static final long TIDY_MS = 1500;
+    private final Runnable tidy = () -> CallGroup.tidy(this);
     private final Runnable quiet = () -> {
         Log.d(RufService.TAG, "ear quiet mode=" + mode);
         if (!mode.equals("listening")) return;
@@ -795,6 +797,9 @@ public class MainActivity extends Activity {
         visible = true;
         tick.post(refresh);
         tick.post(sing);
+        // a call tapped in the shade is gone by now (or a moment later): the block's summary follows it
+        CallGroup.tidy(this);
+        tick.postDelayed(tidy, TIDY_MS);
         Ansage.listener = () -> face(true);
         if (Ansage.speaking == 0) {
             faceOn = false;
@@ -810,6 +815,7 @@ public class MainActivity extends Activity {
         visible = false;
         tick.removeCallbacks(refresh);
         tick.removeCallbacks(sing);
+        tick.removeCallbacks(tidy);
         Ansage.listener = null;
         if (mode.equals("listening")) {
             // screen off or another app in front: stop listening, nothing half-heard goes out

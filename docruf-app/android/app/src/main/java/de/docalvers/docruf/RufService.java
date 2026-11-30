@@ -297,8 +297,10 @@ public class RufService extends Service {
         // sentence under it (Doc, 07.11.2026); otherwise a message from her, with her face, and on a dark phone her
         // call screen
         boolean inApp = MainActivity.visible && (speak || still);
-        if (!inApp) nm.notify(id.hashCode(), callNote(id, time, title, text, still));
-        else if (still) buzz(this);   // no banner, so no channel to buzz: the same pattern by hand
+        if (!inApp) {
+            nm.notify(id.hashCode(), callNote(id, time, title, text, still));
+            CallGroup.update(this, id, null);   // one block in the shade, one sun in the status bar (since 1.4.4)
+        } else if (still) buzz(this);   // no banner, so no channel to buzz: the same pattern by hand
         if (still) Ansage.get(this).show(text);   // before the receipt: the screen needs no network
         // a receipt promises that Doc notices the call, otherwise the Mac falls back to its speakers
         if ((inApp || nm.areNotificationsEnabled() || speak) && receipt(topic, id)) Rufe.acked(this, id);
@@ -331,6 +333,7 @@ public class RufService extends Service {
      * and a full-screen intent: on a locked or dark phone DocCall itself comes up like an incoming call
      * ("Denk an den Film Her", Doc, 07.11.2026). With the phone in use Android shows the banner instead.
      * A silent call goes to its own channel without sound; its call screen shows her sentence without a voice.
+     * Since 1.4.4 every call joins one group (CallGroup), so unread calls stack into one block with one icon.
      */
     private Notification callNote(String id, long time, String title, String text, boolean still) {
         Notification.Builder b = new Notification.Builder(this, still ? CH_STILL : CH_CALL)
@@ -343,6 +346,7 @@ public class RufService extends Service {
                 .setContentIntent(openApp(this))
                 .addAction(Sprechen.action(this, id, id.hashCode()))
                 .addAction(Antwort.action(this, id, id.hashCode()));
+        CallGroup.join(this, b, id);
         // a silent call brings up the call screen too: her portrait and the whole sentence, without a sound
         // (Doc, 17.11.2026: "ja, aber auch unter dem Bild von Solita")
         b.setFullScreenIntent(PendingIntent.getActivity(this, id.hashCode() + 2,

@@ -59,6 +59,31 @@ high-performance lock is deprecated since Android 14 and the low-latency one wor
 the app in front, so neither helps a dark phone - and both cost battery.
 The price is battery: the CPU never sleeps while the line runs.
 
+## One block in the shade (since 1.4.4, 30.11.2026)
+
+Doc, 30.11.2026: "oben in der Leiste sind dann oft drei, vier Sonnen ... Bitte zu einem Block zusammenfassen, das
+machen andere ja auch so." Every call still is a notification of its own - its own sound or buzz (by mode), its
+call screen, its "Sprechen"/"Antworten" for exactly that call, the receipt - but all calls share one Android
+notification group (`CallGroup`), held together by a summary ("4 Rufe von Solita", the newest five as lines
+"HH:mm  text"). The status bar shows the summary's one sun, the shade one block that opens up into the calls; a
+lone call looks as before.
+
+Why a group and not one notification updated in place: Android launches a full-screen intent only for a newly
+posted notification, never for an update, so a second unread call on a dark phone would have lost its call
+screen; and the buttons of one shared notification could only answer the newest call.
+
+The summary never alerts (silent channel, `GROUP_ALERT_CHILDREN`, only-alert-once) and hides the sentences on the
+lock screen (public version: only the count). Android keeps a summary whose calls are gone standing on its own,
+so it follows them: a call swiped away sends its delete intent to `CallGroup`, a call tapped away is noticed when
+DocSol comes to the front (`MainActivity.onResume`, again 1.5 s later); swiping the block removes every call.
+Opening the app does not clear unread calls - that is still one tap or swipe per call, or one for the block.
+
+On a phone in use a call shows as a heads-up banner that stays (it carries the call screen's full-screen intent),
+and Android keeps a banner out of its group while it shows; it joins the block once the banner goes (swiped up,
+shade opened, screen off). Tested 30.11.2026 06:19 with three silent calls over DocFit: all three receipts in
+time, then one group (summary + 3 calls) in SystemUI's shade list, one DocSol icon in the status bar's icon list,
+and one swipe on the block removed all three and the summary.
+
 ## The screen (since 1.3, 07.11.2026)
 
 Lean, on Doc's word: only "DocCall", centred; one round button a little above the middle
