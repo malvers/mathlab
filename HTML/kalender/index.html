@@ -457,9 +457,10 @@
         /* hour zoom: + over - pinned to the top of the visible box inside the hour column, as wide as the labels (Doc,
            26.11.2026); zero height in the flow, so the hours stay put. Drawn like the labels - outline and glyph in their
            colour, no ground of their own (Doc, 27.11.2026: "Das muss so sein wie die Zahlen unten, also nur die Outlines"):
-           a label scrolling beneath them steps aside instead (fitWeek: .under) */
+           a label scrolling beneath them steps aside instead (fitWeek: .under). Over the + an F of the same kind: fit the
+           week's entries into the box (fitWkRange; Doc, 30.11.2026: "über das Plus noch ein F machen für Fit") */
         .wk-hours > div.wk-zoom { position: sticky; top: 0; z-index: 3; height: 0; overflow: visible; }
-        .wk-zoom-in { position: absolute; top: 0; left: 0; right: 0; height: 36px; padding: 2px 6px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+        .wk-zoom-in { position: absolute; top: 0; left: 0; right: 0; height: 54px; padding: 2px 6px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
         .wk-hours span.under { visibility: hidden; }
         /* as wide as the hour labels in ANY font: the label's typography and an invisible "08" size the button; the rim is an inset
            shadow (a border would add width); the +/- glyph is centred on top */
@@ -467,6 +468,7 @@
             font: 500 10px Orbitron, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: normal; color: var(--muted); }
         .wk-zoom-btn .sizer { visibility: hidden; position: static; }   /* .wk-hours span would pin it */
         .wk-zoom-btn .glyph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; line-height: 1; }
+        .wk-zoom-btn[data-fit] .glyph { font-size: 10px; }   /* a letter: the size of the hour labels, + and - are thin signs */
         button.icon.wk-zoom-btn::after { content: ''; position: absolute; inset: -1px -6px -1px -12px; }   /* a larger target, unseen */
         button.icon.wk-zoom-btn:hover:not(:disabled), button.icon.wk-zoom-btn:focus-visible { outline: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
         .wk-col:last-child { border-right: 1px solid var(--line); }
@@ -1874,7 +1876,8 @@
                 }
                 html += WK_SEP + '<div class="wk-frame"><div class="wk-lines" aria-hidden="true"><div></div>' +
                     vis.map(d => `<div class="${K.sameDay(d, now) ? 'today' : ''}${isHoliday(d) ? ' holiday' : ''}"></div>`).join('') + '</div>' +
-                    `<div class="wk-body"><div class="wk-grid" data-h0="${h0}"><div class="wk-hours"><div class="wk-zoom"><div class="wk-zoom-in"><button type="button" class="icon wk-zoom-btn" data-zoom="1" title="Stunden größer" aria-label="Stunden größer"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">+</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="-1" title="Stunden kleiner" aria-label="Stunden kleiner"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">&minus;</span></button></div></div>` + [...Array(H)].map((_, i) => `<div><span>${String(h0 + i).padStart(2, '0')}</span>${i === H - 1 ? `<span class="end">${h0 + H}</span>` : ''}</div>`).join('') + '</div>';
+                    `<div class="wk-body"><div class="wk-grid" data-h0="${h0}"><div class="wk-hours"><div class="wk-zoom"><div class="wk-zoom-in"><button type="button" class="icon wk-zoom-btn" data-fit="1" title="Einpassen (F)" aria-label="Einpassen (F)" aria-keyshortcuts="F"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">F</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="1" title="Stunden größer" aria-label="Stunden größer"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">+</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="-1" title="Stunden kleiner" aria-label="Stunden kleiner"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">&minus;</span></button></div></div>` + [...Array(H)].map((_, i) => `<div><span>${String(h0 + i).padStart(2, '0')}</span>${i === H - 1 ? `<span class="end">${h0 + H}</span>` : ''}</div>`).join('') + '</div>';
+                let lo = Infinity, hi = -Infinity;   // the earliest start / latest end drawn, minutes after 0:00
                 html += vis.map(d => {
                     const dEnd = K.addDays(d, 1);
                     const here = timed.filter(o => o.start < dEnd && o.end > d).map(o => {
@@ -1883,6 +1886,7 @@
                         const em = e === +dEnd ? (24 - h0) * 60 : (new Date(e).getHours() - h0) * 60 + new Date(e).getMinutes();
                         return { o, sm, em: isRem(o.ev) ? sm + REM_H : Math.max(em, sm + 20) };   // a reminder: a small marker, not a span of time
                     }).sort((a, b) => a.sm - b.sm || b.em - a.em);
+                    for (const x of here) { lo = Math.min(lo, x.sm); hi = Math.max(hi, x.em); }   // for F (fitWkRange)
                     // side by side when they overlap: each one gets the first free lane of its cluster
                     const lanesEnd = [];
                     let cluster = [], clusterEnd = -1;
@@ -1914,6 +1918,7 @@
                     }
                     return col + '</div>';
                 }).join('') + '</div></div></div>';
+                wkRange = lo < hi ? { from: lo, to: hi } : null;
                 $('wk').style.setProperty('--wk-days', String(vis.length));
                 $('wk').innerHTML = html;
                 fitWeek();
@@ -1942,6 +1947,28 @@
                 try { localStorage.setItem(WK_ZOOM_KEY, String(z)); } catch (e) { }
                 fitWeek();   // wkTop stays, so the hour at the top of the box stays too
             }
+            /* F (over + and -, and the F key): zoom and scroll so the week's timed entries of the days shown - appointments,
+               lessons, reminders - fit the box from the earliest start to the latest end, half an hour of air either side,
+               without scrolling (Doc, 30.11.2026: "über das Plus noch ein F machen für Fit"). All-day entries do not count;
+               an empty week shows 7 to 18. At least WK_FIT_MIN hours, so one short entry does not blow the hours up (and
+               the box keeps its 4-hour floor without growing). The zoom stays in its limits and is kept like + / -; where
+               even the smallest hour cannot hold it all, the earliest start is at the top */
+            const WK_FIT_PAD = 0.5, WK_FIT_MIN = 4, WK_FIT_EMPTY = [7, 18];
+            let wkRange = null;   // { from, to }: minutes after 0:00 of the earliest start / latest end renderWeek drew, null = none
+            let wkRoom = 0;       // the height of the hour box (fitWeek)
+            function fitWkRange() {
+                if (!$('wk').querySelector('.wk-body') || $('vWeek').hidden) return;
+                fitWeek();   // wkRoom and wkFitted as the page lies now (the header may have settled since the last draw)
+                let a = wkRange ? wkRange.from / 60 - WK_FIT_PAD : WK_FIT_EMPTY[0];
+                let b = wkRange ? wkRange.to / 60 + WK_FIT_PAD : WK_FIT_EMPTY[1];
+                a = Math.max(0, Math.floor(a * 4) / 4); b = Math.min(24, Math.ceil(b * 4) / 4);   // out to the quarter hour
+                if (b - a < WK_FIT_MIN) { a = Math.max(0, Math.min(24 - WK_FIT_MIN, (a + b - WK_FIT_MIN) / 2)); b = a + WK_FIT_MIN; }
+                const hour = Math.floor((wkRoom - WK_LABEL) / (b - a));   // a's line sits WK_LABEL under the top
+                wkZoom = Math.min(WK_ZOOM_MAX, Math.max(WK_ZOOM_MIN, hour / wkFitted));
+                try { localStorage.setItem(WK_ZOOM_KEY, String(wkZoom)); } catch (e) { }
+                wkTop = a;
+                fitWeek();
+            }
             let wkTop = WK_FROM;   // the hour whose line sits WK_LABEL below the top of the box
             function fitWeek() {
                 const box = $('wk').querySelector('.wk-body');
@@ -1951,9 +1978,10 @@
                 // a status line coming and going in the header changes the box, not the size of the hours
                 const st = $('status').offsetHeight + (parseFloat(getComputedStyle($('status')).marginTop) || 0);
                 wkFitted = Math.max(WK_HOUR_MIN, Math.floor((room + st - WK_LABEL - padB) / (WK_TO - WK_FROM)));
+                wkRoom = room;
                 const hour = clampHour(wkFitted * wkZoom);
-                // dim a button once its next step would not change the hour any more
-                $('wk').querySelectorAll('.wk-zoom-btn').forEach(b => {
+                // dim + / - once its next step would not change the hour any more (F always works)
+                $('wk').querySelectorAll('.wk-zoom-btn[data-zoom]').forEach(b => {
                     const z = wkZoom * (Number(b.dataset.zoom) > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP);
                     b.disabled = z > WK_ZOOM_MAX * 1.0001 || z < WK_ZOOM_MIN / 1.0001 || clampHour(wkFitted * z) === hour;
                 });
@@ -3546,6 +3574,7 @@
                     if (stp) { step(Number(stp.dataset.step)); return; }
                     const zm = e.target.closest('[data-zoom]');
                     if (zm) { setWkZoom(Number(zm.dataset.zoom)); return; }
+                    if (e.target.closest('[data-fit]')) { fitWkRange(); return; }
                     const add = e.target.closest('[data-add]');
                     // a day name or date at the top of the week: a new all-day entry that day (Doc, 27.11.2026: "Wenn ich im
                     // Kalender oben auf den Tag klicke, beziehungsweise das Datum, dann soll bitte sofort ganztägig gesetzt sein")
@@ -3652,6 +3681,16 @@
                     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
                     e.preventDefault();
                     if (v !== view) setView(v);
+                });
+                // F fits the week's entries into the hour box, like the F over + and - (Doc, 30.11.2026) - only in the week,
+                // never while typing, not with a dialog open, not with Cmd / Ctrl / Alt (Cmd-F / Ctrl-F is the search)
+                document.addEventListener('keydown', e => {
+                    if ((e.key || '').toLowerCase() !== 'f' || e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.defaultPrevented) return;
+                    if (view !== 'week' || $('main').hidden || !$('ed').hidden || !$('dlg').hidden || !$('settings').hidden || !$('qrDlg').hidden || !$('searchPop').hidden) return;
+                    const t = e.target;
+                    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+                    e.preventDefault();
+                    fitWkRange();
                 });
                 // "/" and Cmd-F / Ctrl-F open the search (Doc, 22.11.2026) - "/" never while typing, a second Cmd-F in the
                 // search field is the browser's own find again
