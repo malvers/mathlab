@@ -42,6 +42,23 @@ later. Without a receipt nothing plays on the Mac either, the log only gets a li
 answer to a silent call carries the tag too, so the Mithörer's receipt only buzzes as well.
 A phone still on 1.3 ignores the tag and speaks the call, so `still` needs 1.4 on the Pixel.
 
+## Never asleep (since 1.4.3, 27.11.2026)
+
+Doc, 27.11.2026: "Tiefschlaf ist nie". Untouched and off the charger the Pixel fell into deep Doze, the CPU slept
+and the blocking read stalled: calls of 20:57 and 20:59 waited on ntfy.sh until the screen woke at 21:02. Now
+
+1. a partial wake lock (`docruf:leitung`) keeps the CPU on for as long as the line runs (Android honours it in
+   Doze because DocCall is on the battery whitelist); it goes only with the service,
+2. a watchdog cuts a line without any sign of life for more than 100 s (ntfy.sh sends a keepalive every 45 s), and
+   the loop reconnects at once with `since=`, so no call is lost; each cut leaves one log line
+   `watchdog: no line for … s, reconnecting` (tag DocRuf),
+3. an alarm every 15 minutes (allowed while idle, inexact) starts the service again should Android kill it.
+
+No Wi-Fi lock: Wi-Fi power save only holds packets until the next beacon, it does not drop the line; the
+high-performance lock is deprecated since Android 14 and the low-latency one works only with the screen on and
+the app in front, so neither helps a dark phone - and both cost battery.
+The price is battery: the CPU never sleeps while the line runs.
+
 ## The screen (since 1.3, 07.11.2026)
 
 Lean, on Doc's word: only "DocCall", centred; one round button a little above the middle
