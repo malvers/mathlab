@@ -37,6 +37,8 @@
 // slot (only for the watcher's dialog), without --remind Solita calls at the moment itself ([0]). Doc's own only -
 // never with --fuer-gast / --gemeinsam. "reminder": false makes a replaced reminder an appointment again; without the
 // key a replaced entry stays what it was.
+// "private": true keeps an entry from the guest for good (supabase/migrations/20261126_calendar_add_private.sql);
+// make-up dates ("nachschreib" in source_uid or title) and "Erinnerung …" titles get it by themselves (Doc, 30.11.2026).
 //
 // Access: like the reminder watcher (waechter.mjs) this has no login. It calls calendar_add / calendar_remove
 // (supabase/migrations/20261107_calendar_write.sql) with the random token that lives only in the Mac's keychain
@@ -131,6 +133,9 @@ function parseTime(value, what, allDay) {
 
 /* ---------- events ---------- */
 
+/* make-up dates and nudges are Doc's alone (see the end of normalize) */
+const isPrivateKind = ev => /nachschreib/i.test((ev.source_uid || '') + ' ' + ev.title) || /^\s*erinner/i.test(ev.title);
+
 /* one entry of a file (table fields) -> the object that goes to calendar_add, times as ISO with offset */
 function normalize(ev, i) {
     const what = 'Termin ' + (i + 1);
@@ -196,10 +201,12 @@ function normalize(ev, i) {
         if (ev.private && (ev.shared || ev.together)) fail(what + ': private (nie für die geteilte Person) geht nicht mit shared/together');
         out.private = ev.private;
     }
-    // make-up dates (source_uid nachschreiben-*) are Doc's info only, the guest never needs them (Doc, 26.11.2026) -
-    // private unless Doc supervises himself; reminders and the guest's entries are left alone; "private": false wins
-    if (out.private === undefined && /^nachschreiben-/.test(out.source_uid || '') && !out.reminder && !out.shared && !out.together
-        && !/aufsicht\s+(dr\.\s*)?(alvers|mra)\b|meine aufsicht|nachschreibe-aufsicht/i.test(out.title + ' ' + (out.notes || ''))) out.private = true;
+    // Doc's own nudges and make-up dates never reach the guest: private unless "private" is given (false wins).
+    // Make-up dates: every one, his own supervision included (Doc, 26.11.2026, and 30.11.2026: "alle Termine für
+    // Nachschreiben auf mich setzen") - "nachschreib" in the source_uid or the title.
+    // Nudges written as appointments ("Erinnerung: …"): only for Doc (30.11.2026: "auch meine Erinnerungen soll sie
+    // nicht sehen") - a real reminder ("reminder": true) never reaches the guest anyway. The guest's entries stay hers.
+    if (out.private === undefined && !out.reminder && !out.shared && !out.together && isPrivateKind(out)) out.private = true;
     return out;
 }
 

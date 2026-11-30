@@ -11,6 +11,7 @@
 //   (calendar_feed_remove, which reaches nothing but rows with that prefix: Doc's own entries are never touched).
 // Google / Outlook stay the source: the calendar shows these rows read-only, with a small G / O.
 // Reminders: the calendar's default (60 and 15 minutes; all-day 18:00 the day before).
+// Private (never shown to the guest): every make-up date ("nachschreib" in the title) and "Erinnerung …" entry.
 // SQL: supabase/migrations/20261107_calendar_feeds.sql (+ 20261107_calendar_write.sql for calendar_add).
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -125,12 +126,17 @@ function toRow(ev, prefix) {
     }
     const raw = ev.source_uid || 'h:' + sha1(title + '|' + ev.starts_at);   // no UID: title + start identify it
     const uid = (prefix + raw).length <= 300 ? prefix + raw : prefix + 'sha1:' + sha1(raw);
-    return {
+    const row = {
         title, starts_at: iso(ev.starts_at), ends_at: ev.ends_at ? iso(ev.ends_at) : null, all_day: !!ev.all_day,
         location: textTo(ev.location, 500), notes: textTo(notes, 10000), rrule,
         exdates: [...new Set((ev.exdates || []).map(iso))].sort(),
         remind: [...new Set(ev.remind || [])].sort((a, b) => b - a), color: 2, source_uid: uid
     };
+    // make-up dates and "Erinnerung …" entries are Doc's alone - never shown to the guest (Doc, 30.11.2026: "alle
+    // Termine für Nachschreiben auf mich setzen", "auch meine Erinnerungen soll sie nicht sehen"); a row sent without
+    // the key keeps whatever it had, so only these carry it
+    if (/nachschreib/i.test(title) || /^\s*erinner/i.test(title)) row.private = true;
+    return row;
 }
 
 /* Appointments Doc does not want mirrored although they stay in Google / Outlook (Doc, 08.11.2026: the IBB invite
