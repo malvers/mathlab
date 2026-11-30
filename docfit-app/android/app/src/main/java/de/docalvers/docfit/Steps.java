@@ -97,6 +97,37 @@ final class Steps {
         return n <= 0 ? 0 : (int) Math.min(100, n * 100 / GOAL);
     }
 
+    /**
+     * The walking step length per height (Doc, 30.11.2026: "auch die Strecke mitgerechnet" - from his height in the
+     * profile): the pedometers' usual rule of thumb, step length = 0.415 x
+     * height for men, 0.413 x height for women (the default of step counters and fitness trackers - Fitbit takes it
+     * from height and sex too). No primary study gives these two numbers; they fit what gait studies measure at the
+     * preferred walking speed (step length about 0.41-0.45 of the height, e.g. Samson et al. 2001, Aging Clin Exp Res
+     * 13:16-21, doi 10.1007/BF03351489). Without a sex in the profile the mean of both.
+     */
+    static final double STEP_PER_HEIGHT_MEN = 0.415, STEP_PER_HEIGHT_WOMEN = 0.413;
+
+    /**
+     * The step length in metres from the profile (height and sex, entered under the gear › Profil, only on the
+     * phone); 0 without a height - then DocFit shows no distance rather than guessing one.
+     */
+    static double stepLength(Profile p) {
+        if (p == null || !p.hasHeight()) return 0;
+        double f = p.sex == Profile.MALE ? STEP_PER_HEIGHT_MEN : p.sex == Profile.FEMALE ? STEP_PER_HEIGHT_WOMEN
+                : (STEP_PER_HEIGHT_MEN + STEP_PER_HEIGHT_WOMEN) / 2;
+        return p.heightCm * f / 100.0;
+    }
+
+    /** The distance of {@code steps} steps of {@code stepM} metres, in km. */
+    static double km(long steps, double stepM) {
+        return steps <= 0 || stepM <= 0 ? 0 : steps * stepM / 1000.0;
+    }
+
+    /** "≈ 5,3 km" - one decimal, German comma; "" without a step length (no height in the profile). */
+    static String kmText(long steps, double stepM) {
+        return stepM <= 0 ? "" : String.format(Locale.GERMANY, "≈ %.1f km", km(steps, stepM));
+    }
+
     /** "7.432", "12.345" - German grouping, as everywhere in DocFit. */
     static String number(long n) {
         return String.format(Locale.GERMANY, "%,d", n);

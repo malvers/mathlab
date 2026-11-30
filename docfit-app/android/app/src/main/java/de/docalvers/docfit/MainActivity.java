@@ -219,7 +219,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (the tile's
     // number, LiveSteps), the request for a missing permission, and the list of days (StepDays, kept on the phone)
     private View stepsPage, stepsAsk;
-    private TextView stepsAskTitle, stepsAskText, stepsLine, stepsDaysEmpty;
+    private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsDaysEmpty;
     private Button stepsAskBtn;
     private DigitsView stepsBig;
     private StepsAdapter stepsAdapter;
@@ -1764,6 +1764,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             d.dismiss();
             scaleAdapter.notifyDataSetChanged();
             refreshScale();
+            paintSteps();   // the height gives the step length: the distances follow
+            paintStepsHead();
+            relistStepDays();
         });
     }
 
@@ -2056,6 +2059,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsPage.setVisibility(which == TAB_STEPS ? View.VISIBLE : View.GONE);
         if (which == TAB_STEPS) {
             paintStepsAsk();
+            paintStepsHead();   // the profile's height may have changed meanwhile (the distance)
             relistStepDays();
             ui.post(this::askStepsOnce);
         }
@@ -3065,7 +3069,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             List<History.Point> pts = Trends.since(Trends.steps(days, today, stepsToday(), zone), from);
             List<History.Point> means = Trends.since(Trends.stepMeans(days, today, zone), from);
             histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
-                    pts.isEmpty() ? "–" : Steps.number(Math.round(pts.get(pts.size() - 1).value)),
+                    pts.isEmpty() ? "–" : stepsHead(Math.round(pts.get(pts.size() - 1).value)),
                     new String[]{"Tage", "Ø 7 Tage"});
         }
 
@@ -4233,7 +4237,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         long n = stepsLive.shown(System.currentTimeMillis());
         if (n < 0) return;   // Health Connect has not answered yet
         stepsShown = n;
-        String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "");
+        // the distance quietly at the end (Doc, 30.11.2026: "auch die Strecke mitgerechnet"), after a "tippen = live"
+        String km = Steps.kmText(n, stepLength());
+        String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "")
+                + (km.isEmpty() ? "" : " · " + km);
         showSteps("Schritte heute", line, Steps.number(n), "Ziel " + Steps.number(Steps.GOAL));
         stepsRow.value.setTextColor(pal.stepInk(n));   // red over orange to green at the goal (Palette.stepInk)
         paintStepsHead();
@@ -4465,6 +4472,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(6);
         page.addView(stepsBig, lp);
+        // the distance under it, from the step length of the profile ("≈ 5,3 km"); gone without a height
+        stepsKm = text("", 16, TEXT, false);
+        stepsKm.setGravity(Gravity.CENTER);
+        stepsKm.setMaxLines(1);
+        stepsKm.setVisibility(View.GONE);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(2);
+        page.addView(stepsKm, lp);
         stepsLine = text("", 14, MUTED, false);
         stepsLine.setGravity(Gravity.CENTER);
         stepsLine.setMaxLines(2);
@@ -4494,6 +4509,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private void paintStepsHead() {
         if (stepsBig == null) return;
         String goal = "Ziel " + Steps.number(Steps.GOAL);
+        stepsKm.setVisibility(View.GONE);
         if (!Steps.supported()) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
@@ -4507,6 +4523,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             return;
         }
         long n = stepsShown >= 0 ? stepsShown : stepDays.get(LocalDate.now());
+        String km = n >= 0 ? Steps.kmText(n, stepLength()) : "";
+        stepsKm.setText(km);
+        stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsLine.setText(stepsProblem != null ? stepsProblem
@@ -4608,6 +4627,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (stepsDaysEmpty != null) stepsDaysEmpty.setVisibility(stepRows.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
+    /** The head of the steps card in "Verlauf": the newest day's steps and, with a height in the profile, its km. */
+    private String stepsHead(long n) {
+        String km = Steps.kmText(n, stepLength());
+        return Steps.number(n) + (km.isEmpty() ? "" : " · " + km);
+    }
+
+    /** The step length in metres from Doc's profile (the phone's steps are his); 0 without a height - no distance. */
+    private double stepLength() {
+        return Steps.stepLength(profiles[0]);
+    }
+
     /** Today's number as shown (Health Connect's sum plus the step sensors), else the stored one; -1 when unknown. */
     private long stepsToday() {
         return Math.max(stepsShown, stepDays.get(LocalDate.now()));
@@ -4615,7 +4645,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * One day of the "Schritte" tab: the date (today "· heute"), under it "Ziel erreicht" in phi green or how much of
-     * the goal it reached, on the right the steps - from red over orange to green at the goal, as on the tile.
+     * the goal it reached, on the right the steps - from red over orange to green at the goal, as on the tile - and
+     * small under them the distance ("≈ 5,3 km", from the profile's height; none without it).
      */
     private final class StepsAdapter extends RecyclerView.Adapter<Row> {
         @NonNull
@@ -4638,6 +4669,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             r.sub.setTextColor(reached ? PHI : MUTED);
             r.value.setText(Steps.number(n));
             r.value.setTextColor(pal.stepInk(n));
+            // the day's distance small under the steps - for the whole list or not at all (no height in the profile)
+            String km = Steps.kmText(n, stepLength());
+            r.under.setText(km);
+            r.under.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
         }
 
         @Override

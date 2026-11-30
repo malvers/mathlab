@@ -50,6 +50,34 @@ public class StepsTest {
     }
 
     @Test
+    public void stepLengthFromHeightAndSex() {
+        // made-up profiles (Testmann 180 cm, a woman of 165 cm) - nobody's real height
+        assertEquals(0.747, Steps.stepLength(new Profile(180, 1990, Profile.MALE)), 1e-9);      // 0.415 x 1.80 m
+        assertEquals(0.68145, Steps.stepLength(new Profile(165, 1990, Profile.FEMALE)), 1e-9);  // 0.413 x 1.65 m
+        assertEquals(0.414 * 1.80, Steps.stepLength(new Profile(180, 1990, Profile.UNSET)), 1e-9);  // no sex: the mean
+    }
+
+    @Test
+    public void noHeightNoDistance() {
+        assertEquals(0, Steps.stepLength(null), 0);
+        assertEquals(0, Steps.stepLength(new Profile(0, 1990, Profile.MALE)), 0);    // not entered
+        assertEquals(0, Steps.stepLength(new Profile(90, 1990, Profile.MALE)), 0);   // outside 100-250 cm
+        assertEquals("", Steps.kmText(8000, 0));                                     // no guess, nothing shown
+        assertEquals(0, Steps.km(8000, 0), 0);
+    }
+
+    @Test
+    public void kilometresWithOneDecimalAndAGermanComma() {
+        double step = Steps.stepLength(new Profile(180, 1990, Profile.MALE));
+        assertEquals(7.47, Steps.km(10000, step), 1e-9);
+        assertEquals("≈ 7,5 km", Steps.kmText(10000, step));
+        assertEquals("≈ 0,0 km", Steps.kmText(0, step));
+        assertEquals("≈ 0,1 km", Steps.kmText(100, step));     // 74.7 m
+        assertEquals("≈ 12,3 km", Steps.kmText(16466, step));  // 12.300 km
+        assertEquals(0, Steps.km(-5, step), 0);
+    }
+
+    @Test
     public void partOfTheGoalIsCutNotRounded() {
         assertEquals(0, Steps.ofGoal(0));
         assertEquals(50, Steps.ofGoal(4000));
