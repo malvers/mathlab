@@ -972,7 +972,7 @@
                 wirePts(i, pos, r);               /* Doc: points by hand */
             });
             wireMeta(i, pos);                     /* date and mark, see META_PAGE */
-            wireMeld(i);                          /* "Stimmt was nicht?" */
+            wireMeld(i);                          /* "Problem" */
             const addBtn = $('more-' + i);
             if (addBtn) addBtn.addEventListener('click', () => {
                 const next = Math.min(3, fieldCount(i) + 1);
@@ -1177,7 +1177,7 @@
                 failed.add(i + '-' + j);
                 lastTried[i + '-' + j] = text;
                 el.classList.add('unsaved');
-                setStatus(meldOk ? 'Ändern geht nur in den ersten zehn Minuten — bitte an der Karte „Stimmt was nicht?“ melden.'
+                setStatus(meldOk ? 'Ändern geht nur in den ersten zehn Minuten — bitte an der Karte auf „Problem“ klicken.'
                     : 'Ändern geht nur in den ersten zehn Minuten — bitte Herrn Alvers ansprechen.', true);
                 return;
             }
@@ -2614,7 +2614,7 @@
         if (!editing) render();
     }
 
-    /* ---------- "Stimmt was nicht?" ------------------------------------
+    /* ---------- "Problem" (until 30.11.2026 "Stimmt was nicht?") -------
        Pupils can change their own entry for ten minutes only; after that
        they came to Doc and said that "everything" was wrong (Doc, 28.10.2026).
        Now every card carries a button for it: name, what should happen, a
@@ -2653,7 +2653,7 @@
         const e = list.find((x) => x.id === i);
         return e && rowTaken(i) && ohneTitel(e) ? 'titel' : null;
     }
-    /* Lucide "flag" (ISC) - also the sign on the card's "Stimmt was nicht?" button (meldBtn) */
+    /* Lucide "flag" (ISC) - also the sign on the card's "Problem" button (meldBtn) */
     const FLAG_D = 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7';
     const FLAG_SVG = '<svg class="vt-frage-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
         '<path d="' + FLAG_D + '" fill="none" stroke="currentColor"' +
@@ -2723,9 +2723,11 @@
         return t ? 'Fundus · ' + t.title : 'Nr. ' + idx + ' (keine Karte)';
     }
 
-    /* The button at the end of a card's Bewerten line. Pupils see "Stimmt was
-       nicht?" and, once somebody has asked, "Gemeldet"; Doc sees how many
-       requests are open for this card. */
+    /* The button at the end of a card's Bewerten line. Pupils see "Problem"
+       and, once somebody has asked, "Gemeldet"; Doc sees how many requests are
+       open for this card ("2 offen"). Short words, so the button fits into the
+       Bewerten line instead of wrapping under it (Doc, 30.11.2026: "Stimmt was
+       nicht? -> Problem (Button schmaler, so dass auf eine Zeile)"). */
     /* A sibling of the Abgabe button beside it (Doc, 27.11.2026: "höher als Abgabe
        und es stimmt auch im Design nicht"): the same .badge, a drawn sign of the
        same size (.mat-upload-svg) in front of the word - the flag of the hint
@@ -2741,17 +2743,17 @@
         if (!meldOk) return '';
         const n = meldOffen(i).length;
         if (logged() && n) {
-            return meldBtn(i, ' hot', 'Offene Meldungen zu diesem Vortrag ansehen', false,
-                n + (n === 1 ? ' Meldung' : ' Meldungen'));
+            /* the flag in front already says what is open - "2 offen" keeps the width of "Problem" */
+            return meldBtn(i, ' hot', 'Offene Meldungen zu diesem Vortrag ansehen', false, n + ' offen');
         }
         const k = frageOf(i);
         if (k && !n) {
-            /* the card is asking - the button answers, in the red of the hint */
-            return meldBtn(i, ' hot', esc(FRAGEN[k][1]), false, k === 'titel' ? 'Thema melden' : 'Jetzt melden');
+            /* the card is asking - the button answers, in the red of the hint; the hint above says what */
+            return meldBtn(i, ' hot', esc(FRAGEN[k][1]), false, 'Melden');
         }
         return meldBtn(i, n ? ' sent' : '',
-            n ? 'Für diesen Vortrag ist schon etwas gemeldet — weitere Meldung schicken' : 'Austragen, Thema wechseln, Wunschthema: hier an Herrn Alvers melden',
-            !!n, n ? 'Gemeldet' : 'Stimmt was nicht?');
+            n ? 'Für diesen Vortrag ist schon etwas gemeldet — weitere Meldung schicken' : 'Problem melden: austragen, Thema wechseln, Wunschthema – geht an Herrn Alvers',
+            !!n, n ? 'Gemeldet' : 'Problem');
     }
 
     function wireMeld(i) {
@@ -2858,7 +2860,7 @@
         let wahl = art || '';
         const ov = overlay(
             '<form class="svp-gate-card vt-dlg-card" id="vt-meld-form" autocomplete="off">' +
-                '<div class="svp-gate-title" id="vt-dlg-title">' + esc(head || 'Stimmt was nicht?') + '</div>' +
+                '<div class="svp-gate-title" id="vt-dlg-title">' + esc(head || 'Problem melden') + '</div>' +
                 '<div class="svp-gate-sub">' + esc(idx == null ? 'Allgemein — kein bestimmter Vortrag' : meldOrt(idx)) + '</div>' +
                 '<label class="vt-dlg-lbl" for="vt-meld-name">Dein Name</label>' +
                 '<input type="text" id="vt-meld-name" maxlength="60" spellcheck="false" autocomplete="off">' +
@@ -3077,7 +3079,7 @@
         'angemeldet und entsperrt: links die aus Coach- und Team-Bogen errechnete, hinter dem Pfeil das Feld ' +
         'f&uuml;r die <b>Endnote</b> von Hand &mdash; Feld leeren stellt die errechnete wieder her. ' +
         'Den eigenen Eintrag &auml;ndern kann man nur in den ersten zehn Minuten. Danach &mdash; austragen, Thema ' +
-        'wechseln, Wunschthema, Name falsch &mdash; an der Karte auf <b>Stimmt was nicht?</b> klicken: die Meldung ' +
+        'wechseln, Wunschthema, Name falsch &mdash; an der Karte auf <b>Problem</b> klicken: die Meldung ' +
         'geht verschl&uuml;sselt an Doc Alvers, die Karte zeigt dann &bdquo;Gemeldet&ldquo;.';
 
     /* What this page is called in prose. On a data-groups page the real name
@@ -3147,8 +3149,8 @@
         /* btn-key wird von updateKeyBtn beschriftet und ein- oder ausgeblendet */
         menu.item({ id: 'btn-key', className: 'secondary', hidden: true, text: '' });
         menu.item({ id: 'btn-reset', className: 'secondary', text: 'Namen zurücksetzen' });
-        menu.item({ id: 'btn-meld-new', className: 'secondary', hidden: true, text: 'Stimmt was nicht?',
-            title: 'Etwas melden, das keinen bestimmten Vortrag betrifft' });
+        menu.item({ id: 'btn-meld-new', className: 'secondary', hidden: true, text: 'Problem melden',
+            title: 'Ein Problem melden, das keinen bestimmten Vortrag betrifft' });
         menu.item({ id: 'btn-meld-list', className: 'secondary', hidden: true, text: 'Meldungen & Prüfung',
             title: 'Meldungen der Schüler und automatische Prüfung der Liste' });
         bar.querySelector('.vt-actions').appendChild(menu.el);

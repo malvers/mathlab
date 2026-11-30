@@ -215,7 +215,7 @@
     white-space: nowrap;
 }
 
-/* Coach, Team and "Stimmt was nicht?" in the form of the Abgabe button beside
+/* Coach, Team and "Problem" in the form of the Abgabe button beside
    them (Doc, 27.11.2026: "Coach und Team auch wie Abgabe"): height, corner,
    Orbitron size, letter spacing and padding come from the same .badge
    (svp-table.css), the weight from .badge.mat-upload (svp-untis.css), no
@@ -272,8 +272,8 @@
     cursor: default;
 }
 
-/* "Stimmt was nicht?" at the end of the Bewerten line (vortraege.js meldHtml,
-   Doc 28.10.2026): pupils ask for a change there instead of in Teams. Green
+/* "Problem" (until 30.11.2026 "Stimmt was nicht?") at the end of the Bewerten line (vortraege.js
+   meldHtml, Doc 28.10.2026): pupils ask for a change there instead of in Teams. Green
    once something is reported for the card, Upsilon red for Doc while requests
    are open. */
 /* A .badge.vt-grade like Coach/Team (Doc, 27.11.2026: "höher als Abgabe und es
@@ -282,11 +282,13 @@
 .badge.vt-meld {
     gap: 6px;
     margin: 0 0 0 8px;
-    /* every variant ("Stimmt was nicht?", "Gemeldet", "2 Meldungen", "Jetzt melden") as wide as the
-       widest, so the button cannot wrap in one card and stay in line in the next (Doc, 26.11.2026:
-       "alles x bündig") */
+    /* every variant ("Problem", "Gemeldet", "2 offen", "Melden") as wide as the widest, so the button
+       cannot wrap in one card and stay in line in the next (Doc, 26.11.2026: "alles x bündig").
+       9.4em = "Gemeldet" with its sign, about 90 px - was 14.8em (142 px) for "Stimmt was nicht?",
+       which pushed the button under the Bewerten line (Doc, 30.11.2026: "Button schmaler, so dass
+       auf eine Zeile") */
     box-sizing: border-box;
-    min-width: 14.8em;
+    min-width: 9.4em;
 }
 .vt-meld.sent { color: var(--phi); border-color: rgba(121, 158, 49, 0.6); }
 .vt-meld.hot,
