@@ -4224,8 +4224,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * The tile from LiveSteps: Health Connect's sum plus what the step sensors counted since, the goal and the week's
-     * mean - and, while Android's "Körperliche Aktivitäten" is not granted, a short "tippen = live" behind the mean.
+     * The tile from LiveSteps: Health Connect's sum plus what the step sensors counted since (its ink from red over
+     * orange to green at the goal, Doc 30.11.2026), the goal and the week's mean - and, while Android's "Körperliche
+     * Aktivitäten" is not granted, a short "tippen = live" behind the mean.
      */
     private void paintSteps() {
         if (stepsRow == null) return;
@@ -4234,7 +4235,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsShown = n;
         String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "");
         showSteps("Schritte heute", line, Steps.number(n), "Ziel " + Steps.number(Steps.GOAL));
-        stepsRow.value.setTextColor(n >= Steps.GOAL ? PHI : LAMBDA);
+        stepsRow.value.setTextColor(pal.stepInk(n));   // red over orange to green at the goal (Palette.stepInk)
         paintStepsHead();
         // today's row of the tab's list counts along with the big number
         if (tab == TAB_STEPS && stepsAdapter != null) {
@@ -4452,7 +4453,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp.topMargin = dp(12);
         page.addView(ask, lp);
 
-        // today: the label, the number big (phi green from the goal on, lambda orange below), goal and mean
+        // today: the label, the number big (red over orange to green at the goal, Palette.stepInk), goal and mean
         TextView label = text("SCHRITTE HEUTE", 13, MUTED, true);
         label.setLetterSpacing(0.12f);
         label.setGravity(Gravity.CENTER);
@@ -4507,7 +4508,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         long n = stepsShown >= 0 ? stepsShown : stepDays.get(LocalDate.now());
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
-        stepsBig.setTextColor(n >= Steps.GOAL ? PHI : n >= 0 ? LAMBDA : MUTED);
+        stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsLine.setText(stepsProblem != null ? stepsProblem
                 : goal + " · Ø 7 Tage " + Steps.number(stepsWeekMean));
     }
@@ -4614,7 +4615,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * One day of the "Schritte" tab: the date (today "· heute"), under it "Ziel erreicht" in phi green or how much of
-     * the goal it reached, on the right the steps - phi green from the goal on, lambda orange below, as on the tile.
+     * the goal it reached, on the right the steps - from red over orange to green at the goal, as on the tile.
      */
     private final class StepsAdapter extends RecyclerView.Adapter<Row> {
         @NonNull
@@ -4636,7 +4637,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             r.sub.setText(reached ? "Ziel erreicht" : Steps.ofGoal(n) + " % vom Ziel");
             r.sub.setTextColor(reached ? PHI : MUTED);
             r.value.setText(Steps.number(n));
-            r.value.setTextColor(reached ? PHI : LAMBDA);
+            r.value.setTextColor(pal.stepInk(n));
         }
 
         @Override
