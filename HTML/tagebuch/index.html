@@ -3761,23 +3761,54 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     const ui = book.getUI && book.getUI();
     if (ui) ui.swipeDistance = 1e9;
   }
-  /* the page the book was left on, per browser (localStorage may be blocked - then it opens at today as before). Stored by
-     name ("morgen@2026-11-24", "wocheL@2026-11-22", "notes"), so it survives new pages and a switch between desk and phone;
-     a page only one of the two has falls back to its twin. */
-  const LAST_KEY = 'tagebuch-seite';
+  /* the page the book was left on (Doc, 24.11.2026: "Persistiere mal bitte die Seite, auf der man das Buch verlassen hat";
+     30.11.2026: "Bitte unbedingt für einen Reload merken, auf welcher Seite ich gerade war. Wenn ich Römisch I sehen will und
+     mache einen Reload, komme ich immer woanders hin"). Stored by name ("morgen@2026-11-24", "wocheL@2026-11-22", "intro1"),
+     so it survives new pages and a switch between desk and phone; a page only one of the two has falls back to its twin.
+     Kept each time the book comes to rest, in three places - read on opening in this order:
+     1. the address: a page named there (?tag=, ?seite=, ?sonntag=, ?sondertag=) wins as before, but it now follows the book
+        as it turns (replaceState, no history entries) - a reload of such a link used to jump back to the page the link
+        named, which was the "woanders";
+     2. this tab (sessionStorage): a reload, also the local live reload, opens the page this tab was on, whatever another tab
+        or window of the book did meanwhile;
+     3. this browser (localStorage), if the book was left there today: a new tab the same day opens where the book was left,
+        a new day opens at today.
+     Storage may be blocked - then it opens at today as before. The address stays clean when it named no page. */
+  const LAST_KEY = 'tagebuch-seite', LAST_DAY = 'tagebuch-seite-tag';
+  const PAGE_PARAMS = ['tag', 'seite', 'sonntag', 'sondertag'];
+  /* ?seite= words for pages without a key (the rest is written as its name: ?seite=intro1, ?seite=wocheL@2026-11-22) */
+  const SEITE_WORD = { cover: 'cover', endpaper: 'innen', set1: 'einstellungen', set2: 'bedienung' };
+  const pageName = p => p ? p.kind + (p.key ? '@' + p.key : '') : '';
+  let urlPage = '';   /* the page the address names, kept in step with the book (build, keepPage); '' = no page there */
   function keepPage() {
-    const p = SEQ[mode][idx]; if (!p) return;
-    try { localStorage.setItem(LAST_KEY, p.kind + (p.key ? '@' + p.key : '')); } catch (e) { }
+    const name = pageName(SEQ[mode][idx]); if (!name) return;
+    try { sessionStorage.setItem(LAST_KEY, name); } catch (e) { }
+    try { localStorage.setItem(LAST_KEY, name); localStorage.setItem(LAST_DAY, iso(new Date())); } catch (e) { }
+    if (urlPage && name !== urlPage && !REVIEW) {
+      urlPage = name;
+      try {
+        const q = new URLSearchParams(location.search), [kind, key] = name.split('@');
+        PAGE_PARAMS.forEach(p => q.delete(p));
+        if (kind === 'morgen') q.set('tag', key); else q.set('seite', SEITE_WORD[kind] || name);
+        /* a book of another year (it came from ?tag=2027-...) stays that year */
+        if (!q.has('jahr') && YEAR !== Math.max(2026, new Date().getFullYear())) q.set('jahr', String(YEAR));
+        history.replaceState(history.state, '', location.pathname + '?' + q.toString().replace(/%40/g, '@') + location.hash);
+      } catch (e) { }
+    }
   }
-  function lastPage() {
-    let name = '';
-    try { name = localStorage.getItem(LAST_KEY) || ''; } catch (e) { }
-    if (!name) return -1;
+  /* a page by its name, or its twin on this kind of screen; -1 if the book has neither */
+  function findPage(name) {
     const twin = { wolkeL: 'wolkeP', wolkeR: 'wolkeP', wolkeP: 'wolkeL', lines2: 'lines1', endpaper2: 'next', finis: 'next', imp2: 'imp', set2: 'set1', notes: 'next' };
     const [kind, key] = name.split('@');
     const tries = [name, twin[kind] || '', kind === 'spruch' ? 'morgen@' + key : '', kind === 'abend' || kind === 'morgen' ? (mode === 'desk' ? 'morgen@' : kind + '@') + key : ''];
     for (const n of tries) { if (n && at(n) >= 0) return at(n); }
     return -1;
+  }
+  function lastPage() {
+    let name = '';
+    try { name = sessionStorage.getItem(LAST_KEY) || ''; } catch (e) { }
+    if (!name) try { if (localStorage.getItem(LAST_DAY) === iso(new Date())) name = localStorage.getItem(LAST_KEY) || ''; } catch (e) { }
+    return name ? findPage(name) : -1;
   }
   function build() {
     mode = PHONE.matches ? 'phone' : 'desk';
@@ -3795,8 +3826,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     try { q = new URLSearchParams(location.search); } catch (e) { }
     const tag = q && q.get('tag'), seite = q && q.get('seite');
     let start = at('morgen@' + (tag && DAYS.includes(tag) ? tag : TODAY));
-    /* no page in the address: the page the book was left on in this browser (Doc, 24.11.2026: "Persistiere mal bitte die
-       Seite, auf der man das Buch verlassen hat") */
+    /* no page in the address: the page this tab was on, else where the book was left today (lastPage, see keepPage) */
     if (!tag && !seite && !REVIEW) { const last = lastPage(); if (last >= 0) start = last; }
     /* ?spruch=45: day 45, also after a switch desk <-> phone (the phone opens that day's page of the thought) */
     if (REVIEW) start = at((mode === 'phone' ? 'spruch@' : 'morgen@') + DAYS[reviewDay - 1]);
@@ -3810,7 +3840,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     /* ?seite=einstellungen | bedienung: the settings, or the page with the keys (on the desk both are one spread) */
     if (seite === 'einstellungen') start = at('set1');
     if (seite === 'bedienung') start = at('set2');
+    /* any other page by its name, as the book writes it into the address while it turns (?seite=intro1, ?seite=abend@2026-11-23) */
+    if (seite && !['cover', 'innen', 'woche', 'monat', 'wolke', 'einstellungen', 'bedienung'].includes(seite) && findPage(seite) >= 0) start = findPage(seite);
     start = Math.max(0, start);
+    /* the address named a page: from now on it names the page that is open (keepPage) */
+    urlPage = !REVIEW && q && PAGE_PARAMS.some(p => q.has(p)) ? pageName(SEQ[mode][start]) : '';
     fillNear(start);
     pf = new St.PageFlip(root, mode === 'desk'
       ? { width: 500, height: 700, size: 'stretch', minWidth: 150, maxWidth: 1000, minHeight: 200, maxHeight: 2000, usePortrait: false,
