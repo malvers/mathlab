@@ -1195,6 +1195,20 @@ textarea.hand:focus { background-color: rgba(245, 194, 66, .07); }
 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * var(--sk) * .94); }
 html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * var(--sk) * .86); }
 .ft .pn:hover { color: var(--ochre); }
+/* the habit of the day on the morning page (FOCUS): an Orbitron kicker, the habit in the book's script with a short gold line
+   under it, the idea in small italics. On the desk it stands in the room above the first question beside the quill, clear
+   of the card on the fold (no height of its own, so the writing lines keep theirs); on the phone, where the card has a page
+   of its own, it takes its place in the flow */
+.p-morgen .cardgap { position: relative; }
+.fx { display: flex; flex-direction: column; align-items: flex-start; gap: .35cqh; box-sizing: border-box; padding-left: calc(var(--u) * 7.4); }
+.stage:not(.portrait) .p-morgen .fx { position: absolute; left: 0; top: calc(var(--u) * 1.2); width: 63%; }
+.fx-k { font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.7); letter-spacing: .24em; text-transform: uppercase; color: var(--ochre); }
+.fx-w { font-family: var(--script); font-weight: 400; font-size: calc(var(--u) * 3.5 * var(--sk)); line-height: 1.05; color: #2a2620; }
+.fx-w::after { content: ''; display: block; width: 62%; height: max(1px, calc(var(--u) * .16)); margin-top: .2cqh; background: linear-gradient(90deg, #c9a24e, rgba(201, 162, 78, 0)); }
+.fx-t { font-family: var(--read); font-style: italic; font-size: calc(var(--u) * 2.15); line-height: 1.3; color: var(--print-soft); }
+.stage.portrait .p-morgen .cardgap { height: auto; padding: 2.2cqh 0 .6cqh; }
+/* the evening's one tick names the habit in gold */
+.hb .hb-w { color: #9a6f1c; }
 /* the habits of the day: printed like the questions (the book's black script - the blue hand is the writer's own, Doc),
    each with a small gold-rimmed cup to tick */
 .habits { display: flex; align-items: center; gap: 2.6cqw; flex-wrap: wrap; }
@@ -2197,7 +2211,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <button class="quill" data-note="n1" aria-label="Rückseite: Notiz zum Morgen" title="Rückseite: Notiz zum Morgen"><svg viewBox="0 0 40 64" aria-hidden="true"><g class="fe"><use href="#quill-feather"/><path d="M18.7 36.2 C18.9 34.4 19.6 33.6 20.2 34.4 C20.6 32.6 21.4 32 22.1 32.2 C22.8 32.6 23 33.8 22.8 34.6 C23.6 33.8 24.6 34.4 24.2 36.4 Z" class="crown"/><path d="M19.9 36 L23.1 36 L22.6 52.5 L20.4 52.5 Z" class="stem"/><path d="M20.1 40 h2.8 M20.2 44 h2.6 M20.3 48 h2.4" class="band"/></g><path d="M11.2 57.6 v2.2 a10.3 3.2 0 0 0 20.6 0 v-2.2 Z" class="base"/><ellipse cx="21.5" cy="57.6" rx="10.3" ry="3.2" class="base-top"/><path d="M19.6 52.2 h3.8 v4.8 a1.9 .7 0 0 1 -3.8 0 Z" class="socket"/><circle cx="21.5" cy="52.4" r="1.9" class="ball"/></svg></button>
       <div class="mt">3 Gedanken · je 30 Sekunden</div>
     </div>
-    <div class="cardgap"></div>
+    <!-- the habit of the day, up here where it is seen (Doc, 30.11.2026: "Man kommt irgendwie doch nicht bis da runter und
+         füllt die aus"); habit and idea from FOCUS (personalise) -->
+    <div class="cardgap"><div class="fx"><span class="fx-k">Heute achte bitte auf</span><span class="fx-w">Liebe</span><span class="fx-t">Sag einem Menschen, was du an ihm schätzt.</span></div></div>
     <div class="q"><button class="ring" data-k="m1" aria-label="30-Sekunden-Uhr"></button><div>
       <p class="q-t"><span class="tx">Heute früh sage ich Danke für&nbsp;…</span><span class="tag"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 52 C14 40 4 30 4 18 C4 9 11 3 19 3 C25 3 29 6 32 11 C35 6 39 3 45 3 C53 3 60 9 60 18 C60 30 50 40 32 52 Z" fill="none" stroke="url(#g-foil-ring)" stroke-width="5"/></svg>GRATEFUL</span></p>
       <div class="fld"><textarea class="hand" data-k="m1" rows="3" style="--rows: 3" aria-label="Heute früh sage ich Danke für"></textarea><button class="mic" aria-label="Diktat"></button></div></div></div>
@@ -2207,9 +2223,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <div class="q"><button class="ring" data-k="m3" aria-label="30-Sekunden-Uhr"></button><div>
       <p class="q-t"><span class="tx">Mit dieser Haltung gehe ich in den Tag:</span></p>
       <div class="fld"><textarea class="hand" data-k="m3" rows="3" style="--rows: 3" placeholder="tippen oder sprechen" aria-label="Mit dieser Haltung gehe ich in den Tag"></textarea><button class="mic" aria-label="Diktat"></button></div></div></div>
-    <!-- love, friendship, mindfulness on the morning page instead of the word "Morgen" (Doc, 24.11.2026) -->
-    <div class="ft"><span class="pn">326</span><span class="habits">
-      <button class="hb" data-h="4"><i></i>Liebe</button><button class="hb" data-h="5"><i></i>Freundschaft</button><button class="hb" data-h="3"><i></i>Achtsamkeit</button></span></div>
+    <!-- the word "Morgen" again: the habits moved to the top as the habit of the day (until 30.11.2026 love, friendship,
+         mindfulness stood here) -->
+    <div class="ft"><span class="pn">326</span><span>Morgen</span></div>
   </div>
     <!-- the back of this page: turned over by the quill, written only here (Doc, 24.11.2026: "dass die Seite umblättert und
          man vermeintlich auf die Rückseite schreibt") -->
@@ -2254,10 +2270,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <div class="q"><button class="ring" data-k="e3" aria-label="30-Sekunden-Uhr"></button><div>
       <p class="q-t"><span class="tx">Was nehme ich mit, was lasse ich hier&nbsp;…</span></p>
       <div class="fld"><textarea class="hand" data-k="e3" rows="3" style="--rows: 3"aria-label="Was nehme ich aus heute mit"></textarea><button class="mic" aria-label="Diktat"></button></div></div></div>
-    <!-- six things to keep in mind, no "HEUTE" any more (Doc, 24.11.2026: "nimm das Heute raus und mach noch 3 andere Sachen,
-         die man sich vornimmt - Achtsamkeit, Liebe, Freundschaft") -->
+    <!-- one tick: the habit of the day the morning page named (Doc, 30.11.2026); until then six habits, three here and three on
+         the morning page (24.11.2026) -->
     <div class="ft r"><span class="pn">326</span><span class="habits">
-      <button class="hb" data-h="0"><i></i>Bewegung</button><button class="hb on" data-h="1"><i></i>Lesen</button><button class="hb" data-h="2"><i></i>schlafen</button></span></div>
+      <button class="hb" data-h="4"><i></i><span>Heute auf <span class="hb-w">Liebe</span> geachtet</span></button></span></div>
   </div>
     <!-- the back of this page: turned over by the quill, written only here (Doc, 24.11.2026: "dass die Seite umblättert und
          man vermeintlich auf die Rückseite schreibt") -->
@@ -3268,9 +3284,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       '<g filter="url(#f-pencil)">' + deco + '</g>' + small;
   }
 
-  /* rows: [name, ticks of Mo-So, day page that ticks it ('morgen' | 'abend')]; days: the seven dates, null where a circle
-     leads nowhere (future, other year) */
-  function paintHabits(rows, days) {
+  /* rows: [name, ticks of Mo-So, day page that ticks it ('morgen' | 'abend'), habit index]; days: the seven dates, null where a
+     circle leads nowhere (future, other year); focus: the habit of each of the seven days (FOCUS, -1 outside the year) - its
+     circle is drawn in ink, the other five pale; a tick is gold either way (the six-habit days before 30.11.2026 keep theirs) */
+  function paintHabits(rows, days, focus) {
     const D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
     const x0 = 196, dx = 43, r = mulberry32(77);
     let s = '<g filter="url(#f-wc)">' + stain(x0 + 6 * dx, 100, 22, 78, '245,194,66', r, 10) + '</g>';
@@ -3278,20 +3295,24 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     let marks = '';
     /* six habits since 24.11.2026: the rows closer and the names smaller, so they still fit the box */
     const many = rows.length > 3, y0 = many ? 44 : 62, dy = many ? 22.5 : 46, fs = many ? 21 : 27, cr = many ? 19 : 27;
-    rows.forEach(([name, v], ri) => {
+    let pale = '';
+    rows.forEach(([name, v, , hn], ri) => {
       const y = y0 + ri * dy;
       s += '<text x="6" y="' + (y + (many ? 6 : 8)) + '" font-family="Caveat" font-weight="600" font-size="' + fs + '" fill="' + INK.ink + '">' + esc(name) + '</text>';
       if (window.rough) {
         const gen = rough.generator();
         v.forEach((on, i) => {
-          const cx = x0 + i * dx;
-          marks += roughPaths(gen.circle(cx, y, cr, on
+          const cx = x0 + i * dx, mine = !focus || focus[i] === hn;
+          const ring = roughPaths(gen.circle(cx, y, cr, on
             /* done in gold, like the gold balls of the day pages (Doc, 24.11.2026: "kein grünes Check, sondern ... golden") */
             ? { stroke: '#9a6f1c', strokeWidth: 1.3, roughness: 1.3, fill: 'rgba(214,166,58,.9)', fillStyle: 'hachure', hachureGap: 3.2, fillWeight: 1.2, seed: 100 + ri * 10 + i }
-            : { stroke: INK.lead, strokeWidth: 1, roughness: 1.1, seed: 100 + ri * 10 + i }));
+            : focus && mine ? { stroke: INK.ink, strokeWidth: 1.7, roughness: 1.1, seed: 100 + ri * 10 + i }
+              : { stroke: INK.lead, strokeWidth: 1, roughness: 1.1, seed: 100 + ri * 10 + i }));
+          if (on || mine) marks += ring; else pale += ring;
         });
       }
     });
+    if (pale) marks = '<g opacity=".28">' + pale + '</g>' + marks;
     /* where each habit is ticked (Doc, 29.11.2026, on this page: "wie geht das?" - "das muss klarer werden"): the sun or the
        moon of the day pages' heads beside each group of rows, and every circle of a past day or today turns the book to
        that day's morning or evening page (click handler at goPage). The hit circles lie on top, invisible until hovered. */
@@ -3309,10 +3330,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
           ' Q' + p(bx, m, bx, m + k) + ' L' + p(bx, b - k) + ' Q' + p(bx, b, bx - k, b), { stroke: INK.lead, strokeWidth: 1, roughness: .5, seed: 170 + ri }));
       }
     });
-    if (days) rows.forEach(([name, , part], ri) => {
+    if (days) rows.forEach(([name, , part, hn], ri) => {
       if (!part) return;
       days.forEach((dd, i) => {
-        if (!dd) return;
+        if (!dd || (focus && focus[i] !== hn)) return;   /* only the day's habit leads to its page, where it is ticked */
         hits += '<circle class="wk-go" data-go="' + part + '@' + dd + '" cx="' + (x0 + i * dx) + '" cy="' + f1(y0 + ri * dy) + '" r="' + f1(Math.min(dx, dy) / 2) + '">' +
           '<title>' + esc(name) + ' · ' + D[i] + ' ' + +dd.slice(8) + '.' + +dd.slice(5, 7) + '. – ' + (part === 'morgen' ? 'zur Morgenseite' : 'zur Abendseite') + '</title></circle>';
       });
@@ -3522,9 +3543,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         const t = d.querySelector('textarea[data-k^="m1@"]');
         if (t && entries[k] && entries[k].length > 1) { t.readOnly = true; t.title = 'Mehrere Einträge an diesem Tag – bearbeiten in Grateful'; t.classList.add('multi'); }
       }
-      /* the habit ticks: three on the morning page, three on the evening page */
-      const hab = local.habits[k] || [];
-      d.querySelectorAll('.hb').forEach(b => { const n = +b.dataset.h; b.dataset.h = n + '@' + k; b.classList.toggle('on', !!hab[n]); });
+      /* the habit of the day (FOCUS): named at the top of the morning page with its idea, ticked once on the evening page */
+      const hab = local.habits[k] || [], f = focusOf(k);
+      if (f >= 0) { setText(d, '.fx-w', FOCUS_WORD[f]); setText(d, '.fx-t', FOCUS.tip[k]); }
+      d.querySelectorAll('.hb').forEach(b => {
+        const n = f >= 0 ? f : +b.dataset.h; b.dataset.h = n + '@' + k; b.classList.toggle('on', !!hab[n]);
+        setText(b, '.hb-w', FOCUS_WORD[n]);
+      });
       if (k > TODAY) d.classList.add('future');
     } else if (spec.kind === 'spruch') {
       fillThoughtPage(d, k);
@@ -3542,10 +3567,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         if (lbls[0]) lbls[0].textContent = 'Gewohnheiten · Woche ' + wk;
         const svgs = d.querySelectorAll('.svgbox svg');
         const wdays = Array.from({ length: 7 }, (_, j) => addDays(k, j - 6));
-        if (svgs[0]) svgs[0].innerHTML = paintHabits(HABIT_ORDER.map(n => [HABITS[n], wdays.map(dd => dd.startsWith(YEAR + '-') && (local.habits[dd] || [])[n] ? 1 : 0), HABIT_PAGE[n]]),
-          wdays.map(dd => dd.startsWith(YEAR + '-') && dd <= TODAY ? dd : null));
-        /* the line under the heading says where the ticks are made; the tap only where a circle leads somewhere */
-        setText(d, '.wk-how', 'Abhaken auf den Tagesseiten' + (wdays[0] <= TODAY ? ' – jeder Kreis führt dich hin.' : ', morgens und abends.'));
+        if (svgs[0]) svgs[0].innerHTML = paintHabits(HABIT_ORDER.map(n => [FOCUS_WORD[n], wdays.map(dd => dd.startsWith(YEAR + '-') && (local.habits[dd] || [])[n] ? 1 : 0), HABIT_PAGE[n], n]),
+          wdays.map(dd => dd.startsWith(YEAR + '-') && dd <= TODAY ? dd : null), wdays.map(focusOf));
+        /* the line under the heading says how the week works; the tap only where a circle leads somewhere */
+        setText(d, '.wk-how', 'Jeden Tag eine im Blick, abends abgehakt' + (wdays[0] <= TODAY ? ' – ihr Kreis führt dich hin.' : '.'));
         const words = wordCounts(days).slice(0, 12);
         /* fewer words grow larger (up to 1.4x with three or four), and the phone's taller box takes larger ones too */
         const mh = MINI_H[mode] || MINI_H.desk, fz = Math.min(1.4, 1 + (12 - words.length) * 0.05) * Math.sqrt(mh / MINI_H.desk);
@@ -3586,11 +3611,61 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     }
   }
   const GDW_BASE = 'https://pub-3679488924b04b6e9118c6684b8c23e1.r2.dev/';
-  /* the indices stay (stored ticks); the order on the pages and in the week chart: HABIT_ORDER (Doc, 24.11.2026) */
+  /* the indices stay (stored ticks); the order in the week chart: HABIT_ORDER (Doc, 24.11.2026) */
   const HABITS = ['Bewegung', 'Lesen', 'schlafen', 'Achtsamkeit', 'Liebe', 'Freundschaft'];
   const HABIT_ORDER = [0, 1, 2, 4, 5, 3];
-  /* the day page each habit is ticked on (tpl-morgen: 4, 5, 3 - tpl-abend: 0, 1, 2) */
-  const HABIT_PAGE = ['abend', 'abend', 'abend', 'morgen', 'morgen', 'morgen'];
+  /* the day page each habit is ticked on: since 30.11.2026 the day's one habit on the evening page (until then 4, 5, 3 on the
+     morning page and 0, 1, 2 on the evening page - those ticks stay in local.habits and show on the week page) */
+  const HABIT_PAGE = ['abend', 'abend', 'abend', 'abend', 'abend', 'abend'];
+  /* ---------- the habit of the day (Doc, 30.11.2026: "Ich würde fast vorschlagen, dass wir die random vorgeben: heute achte
+     bitte auf Liebe, heute achte bitte auf Bewegung usw. Man kommt irgendwie doch nicht bis da runter und füllt die aus.")
+     Every day of the year gets ONE of the six habits, the same on every device and in the beamer's copy: the year runs in
+     blocks of six days, each block a shuffled order of all six (seeded by year and block), so each habit comes once in six
+     days and never two days in a row - across the blocks too. A few days have their habit fixed (FOCUS_DAYS). The morning
+     page shows it at the top with a small idea (FOCUS_TIPS, one after the other through the year, so an idea comes back only
+     when the others have had their turn), the evening page has its one tick. Stored as before: local.habits[day][n], n =
+     the habit's index (HABITS). */
+  const FOCUS_WORD = ['Bewegung', 'Lesen', 'Schlaf', 'Achtsamkeit', 'Liebe', 'Freundschaft'];
+  /* Valentine's Day, World Book Day, the International Day of Friendship, World Mental Health Day */
+  const FOCUS_DAYS = { '02-14': 4, '04-23': 1, '07-30': 5, '10-10': 3 };
+  const FOCUS_TIPS = [
+    ['Nimm heute die Treppe statt des Aufzugs.', 'Zehn Minuten draußen gehen, ohne Ziel.', 'Steh jede Stunde einmal auf und streck dich.',
+      'Geh einen Weg zu Fuß, den du sonst fährst.', 'Tanz zu einem Lied, das du magst.', 'Lauf eine Runde, so langsam du willst.'],
+    ['Zehn Seiten in einem Buch, nicht auf dem Bildschirm.', 'Lies ein Gedicht, langsam und zweimal.', 'Nimm das Buch zur Hand, das schon lange wartet.',
+      'Lies vor dem Einschlafen, statt zu scrollen.', 'Schreib dir einen Satz ab, der dich berührt.', 'Lies jemandem etwas vor.'],
+    ['Leg das Smartphone eine Stunde vor dem Schlafen weg.', 'Geh heute eine halbe Stunde früher ins Bett.', 'Lüfte kurz, bevor du schlafen gehst.',
+      'Nach dem Mittag kein Kaffee mehr.', 'Lass den Abend ruhig ausklingen, ohne Nachrichten.', 'Gönn dir am Nachmittag zehn Minuten Pause.'],
+    ['Iss eine Mahlzeit ohne Bildschirm.', 'Drei tiefe Atemzüge, bevor du etwas Neues beginnst.', 'Lausche einmal: Welche fünf Geräusche hörst du?',
+      'Trink deinen Kaffee oder Tee ganz bewusst.', 'Frag dich einmal am Tag: Wie geht es mir gerade?', 'Geh ein Stück langsamer als sonst.'],
+    ['Sag einem Menschen, was du an ihm schätzt.', 'Eine Umarmung, die etwas länger dauert.', 'Sei heute freundlich zu dir selbst.',
+      'Schreib jemandem eine liebe Nachricht, einfach so.', 'Hör heute jemandem ganz zu.', 'Mach jemandem eine kleine Freude.'],
+    ['Melde dich bei jemandem, von dem du lange nichts gehört hast.', 'Frag einen Freund, wie es ihm wirklich geht.', 'Verabrede dich, und sei es nur auf einen Spaziergang.',
+      'Erzähl jemandem von einem schönen gemeinsamen Moment.', 'Bedank dich bei jemandem für seine Freundschaft.', 'Schick jemandem etwas, das dich an ihn erinnert hat.']
+  ];
+  const FOCUS = (() => {
+    const of = {}, tip = {}, count = [0, 0, 0, 0, 0, 0], fixed = d => (d && FOCUS_DAYS[d.slice(5)] !== undefined ? FOCUS_DAYS[d.slice(5)] : -1);
+    let prev = -1;
+    for (let b = 0; b * 6 < DAYS.length; b++) {
+      const block = DAYS.slice(b * 6, b * 6 + 6), fx = block.map(fixed), next = fixed(DAYS[b * 6 + 6]), n = block.length;
+      const ok = p => p[0] !== prev && p[n - 1] !== next && fx.every((f, i) => f < 0 || p[i] === f);
+      const rnd = mulberry32(YEAR * 7919 + b * 104729);
+      let perm = null;
+      for (let k = 0; k < 400 && !perm; k++) {
+        const p = [0, 1, 2, 3, 4, 5];
+        for (let i = 5; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+        if (ok(p)) perm = p;
+      }
+      /* never needed with these few fixed days, but a block always gets an order: the fixed days first, then the rest */
+      if (!perm) { perm = [0, 1, 2, 3, 4, 5]; fx.forEach((f, i) => { if (f >= 0) { const j = perm.indexOf(f); [perm[i], perm[j]] = [perm[j], perm[i]]; } }); }
+      block.forEach((d, i) => {
+        const h = perm[i], list = FOCUS_TIPS[h];
+        of[d] = h; tip[d] = list[(count[h] + YEAR) % list.length]; count[h]++;
+      });
+      prev = perm[n - 1];
+    }
+    return { of, tip };
+  })();
+  const focusOf = d => (FOCUS.of[d] === undefined ? -1 : FOCUS.of[d]);
 
 
   /* ---------- the flip book ---------- */
