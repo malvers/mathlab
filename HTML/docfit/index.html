@@ -122,16 +122,29 @@
         .head { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 8px; gap: 8px; }
         .head h2 { margin: 0; font-size: 13px; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
         .link { background: none; border: 1px solid var(--line); color: var(--accent); border-radius: 10px; padding: 6px 12px; font-size: 12px; }
-        ol.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+        /* one column never wider than the page: a row's one-line texts are cut with "…", never push it wider */
+        ol.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
         .row { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 10px 12px; }
         .row .when { flex: 1; min-width: 0; }
         .row .when b { display: block; font-weight: 700; }
         .row .when span { font-size: 13px; color: var(--muted); }
         /* flat rows (Doc, 30.11.2026: "die Kacheln flacher ... den Puls mit rüber unter die Zahlen"): the day with the
-           time in one line, a note only when there is one, a second value small right under the big one */
-        .row .when .note { display: block; font-size: 12px; }
-        .row .num { font-weight: 700; font-size: 16px; white-space: nowrap; text-align: right; }
+           time in one line, under it what belongs to the reading (a note at its end), a second value small right under
+           the big one. Every line stays one line and every list keeps the same room for its values, so all rows of a
+           list are equally high, whatever the value ("wenn die Zahl dreistellig ist ... unterschiedlich hoch. Geht nie.") */
+        .row .when b, .row .when > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .row .num { font-weight: 700; font-size: 16px; white-space: nowrap; text-align: right; min-width: var(--num-w, auto); }
         .row .num small { display: block; font-family: var(--read); font-size: 12px; font-weight: 400; color: var(--muted); }
+        #readings { --num-w: 7ch; }     /* "000/000" */
+        #glucoses { --num-w: 8.5ch; }   /* "000 mg/dL" */
+        #weighings { --num-w: 7.7ch; }  /* "000,00 kg" */
+        #runs { --num-w: 5ch; }         /* "00:00" */
+        /* a weigh-in row has two buttons: pencil over cross, so the day with its time keeps its room at 412 px */
+        #weighings .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 10px; }
+        #weighings .row .when { grid-column: 1; grid-row: 1 / span 2; }
+        #weighings .row .num { grid-column: 2; grid-row: 1 / span 2; }
+        #weighings .row .pen { grid-column: 3; grid-row: 1; padding: 2px 6px; }
+        #weighings .row .del { grid-column: 3; grid-row: 2; padding: 2px 6px; }
         .row .x { background: none; border: 0; color: var(--muted); padding: 6px; border-radius: 8px; }
         .row .x svg { width: 18px; height: 18px; fill: currentColor; display: block; }
         .row.tap { cursor: pointer; }

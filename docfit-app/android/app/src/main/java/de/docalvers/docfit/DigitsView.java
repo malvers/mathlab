@@ -37,6 +37,7 @@ final class DigitsView extends View {
     private float fitPx, fitShift;      // size, and how far the cells start left of the ink
     private boolean fitLogged;
     private boolean tight;              // as high as the ink needs, not the font's whole line (the list rows)
+    private String reserve;             // at least as wide as this text (every row of a list alike), null = own width
 
     DigitsView(Context context, Typeface face, float sp, int color) {
         super(context);
@@ -68,6 +69,17 @@ final class DigitsView extends View {
         tight = on;
         requestLayout();
         invalidate();
+    }
+
+    /**
+     * At least as wide as {@code widest} ("000/000", "000 mg/dL"): every row of a list keeps the same room for its
+     * value, so a three-digit value takes nothing from the lines beside it (Doc, 30.11.2026: "wenn die Zahl
+     * dreistellig ist ... dann sind die Kacheln unterschiedlich hoch. Geht nie."). Null: as wide as the text.
+     */
+    void setReserve(String widest) {
+        if (java.util.Objects.equals(reserve, widest)) return;
+        reserve = widest;
+        requestLayout();
     }
 
     /** The tight height in px: the text's ink measured from the digits' middle (where onDraw centres it), plus air. */
@@ -187,9 +199,14 @@ final class DigitsView extends View {
 
     /** Sets the paint to px and returns the width of the text in cells. */
     private float widthAt(float px) {
+        return widthOf(text, px);
+    }
+
+    /** Sets the paint to px and returns the width of {@code s} in cells. */
+    private float widthOf(String s, float px) {
         paint.setTextSize(px);
         float digit = digitCell(), separator = separatorCell(), w = 0;
-        for (int i = 0; i < text.length(); i++) w += advance(text, i, digit, separator);
+        for (int i = 0; i < s.length(); i++) w += advance(s, i, digit, separator);
         return w;
     }
 
@@ -203,7 +220,8 @@ final class DigitsView extends View {
             setMeasuredDimension(width, resolveSize(h, heightSpec));
             return;
         }
-        int w = (int) Math.ceil(widthAt(size)) + getPaddingLeft() + getPaddingRight();
+        float inCells = reserve == null ? widthAt(size) : Math.max(widthOf(reserve, size), widthAt(size));
+        int w = (int) Math.ceil(inCells) + getPaddingLeft() + getPaddingRight();
         Paint.FontMetrics fm = paint.getFontMetrics();
         int line = tight ? tightHeight() : (int) Math.ceil(fm.descent - fm.ascent);
         int h = line + getPaddingTop() + getPaddingBottom();

@@ -172,7 +172,8 @@
             const set = C.Sets.isSet(r);
             const sub = set ? [r.move ? esc(r.move) : '', r.weight_kg > 0 ? C.Sets.kg(r.weight_kg) : ''].filter(Boolean).join(' · ') : '';
             const num = set ? r.reps + ' ×' : C.Times.duration(r.duration_ms);
-            li.innerHTML = `<div class="when"><b>${C.Times.day(r.started_at)} · ${C.Times.clock(r.started_at)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`
+            // a set keeps its second line even when empty, so every row of a list of sets is as high as the others
+            li.innerHTML = `<div class="when"><b>${C.Times.day(r.started_at)} · ${C.Times.clock(r.started_at)}</b>${set ? `<span>${sub || '&nbsp;'}</span>` : ''}</div>`
                 + `<div class="num">${num}</div>`
                 + `<button type="button" class="x" aria-label="Löschen">${X}</button>`;
             li.querySelector('.x').onclick = () => {
@@ -306,7 +307,8 @@
             const w = asW(r);
             const bc = C.body(w, p);
             const fat = !C.isMeasured(w.ohm) ? 'nur Gewicht' : bc.fatImplausible ? 'Fett unplausibel' : 'Fett ' + C.Times.one(bc.fatPercent, '%');
-            const girth = [w.waistMm ? 'Bauch ' + C.Girths.cm(w.waistMm) : '', w.hipMm ? 'Hüfte ' + C.Girths.cm(w.hipMm) : ''].filter(Boolean).join(' · ');
+            // fat and waist, as on the phone - the hip stands in its tile once the row is tapped
+            const girth = w.waistMm ? 'Bauch ' + C.Girths.cm(w.waistMm) : '';
             const li = document.createElement('li');
             li.className = 'row tap' + (pickedWeigh && r.measured_at === pickedWeigh ? ' picked' : '');
             li.innerHTML = `<div class="when"><b>${C.Times.day(w.time)} · ${C.Times.clock(w.time)}</b><span>${esc(fat)}${girth ? ' · ' + esc(girth) : ''}</span></div>`
@@ -463,12 +465,12 @@
             const ci = C.Pressures.categoryIndex(r.sys, r.dia);
             const li = document.createElement('li');
             li.className = 'row';
-            // where it came from and the category in its colour, a note on its own line; the pulse small under the
-            // numbers (Doc, 30.11.2026), as on the phone
+            // the category in its colour first (a narrow window cuts the end of the line, never the category), where
+            // it came from, a note at the end (whole on hover); the pulse small under the numbers (Doc, 30.11.2026), as
+            // on the phone - its line stays when empty: every row alike
             li.innerHTML = `<div class="when"><b>${C.Times.day(r.measured_at)} · ${C.Times.clock(r.measured_at)}</b>`
-                + `<span>${r.source === 'omron' ? 'Omron' : 'von Hand'} · <span class="bp-cat" style="color:${bpColor(ci)}">${esc(C.CATEGORIES[ci])}</span></span>`
-                + (r.note ? `<span class="note">${esc(r.note)}</span>` : '') + `</div>`
-                + `<div class="num" style="color:${bpColor(ci)}">${r.sys}/${r.dia}${r.pulse ? `<small>Puls ${r.pulse}</small>` : ''}</div>`
+                + `<span${r.note ? ` title="${esc(r.note)}"` : ''}><span class="bp-cat" style="color:${bpColor(ci)}">${esc(C.CATEGORIES[ci])}</span> · ${r.source === 'omron' ? 'Omron' : 'von Hand'}${r.note ? ' · ' + esc(r.note) : ''}</span></div>`
+                + `<div class="num" style="color:${bpColor(ci)}">${r.sys}/${r.dia}<small>${r.pulse ? 'Puls ' + r.pulse : '&nbsp;'}</small></div>`
                 + `<button type="button" class="x" aria-label="Löschen">${X}</button>`;
             li.querySelector('.x').onclick = () => {
                 const gone = D.remove('bp', r.measured_at);
@@ -520,15 +522,14 @@
         box.innerHTML = list.length ? '' : '<li class="empty">Noch keine Messung.</li>';
         for (const r of list) {
             const G = C.Glucose, c = G.category(r.mg_dl, r.context), k = G.contextIndex(r.context), w = G.word(c);
-            // the day with the time, the context and - where there are limits - the reading in its colour; where it
-            // came from only when that tells something (every value is typed in so far); both units, the mmol/L
-            // small under the mg/dL; a note on its own line
+            // the day with the time; where there are limits the reading's word in its colour first, then the context;
+            // where it came from only when that tells something (every value is typed in so far); a note at the end
+            // (whole on hover); both units, the mmol/L small under the mg/dL
             const head = (k >= 0 ? G.CONTEXT_WORDS[k] : '') + (r.source === 'hand' ? '' : ' · Messgerät');
             const li = document.createElement('li');
             li.className = 'row';
             li.innerHTML = `<div class="when"><b>${C.Times.day(r.measured_at)} · ${C.Times.clock(r.measured_at)}</b>`
-                + `<span>${esc(head)}${w ? ` · <span class="bp-cat" style="color:${gluColor(c)}">${w}</span>` : ''}</span>`
-                + (r.note ? `<span class="note">${esc(r.note)}</span>` : '') + `</div>`
+                + `<span${r.note ? ` title="${esc(r.note)}"` : ''}>${w ? `<span class="bp-cat" style="color:${gluColor(c)}">${w}</span> · ` : ''}${esc(head)}${r.note ? ' · ' + esc(r.note) : ''}</span></div>`
                 + `<div class="num" style="color:${gluColor(c)}">${r.mg_dl} mg/dL<small>${G.mmol(r.mg_dl)}</small></div>`
                 + `<button type="button" class="x" aria-label="Löschen">${X}</button>`;
             li.querySelector('.x').onclick = () => {

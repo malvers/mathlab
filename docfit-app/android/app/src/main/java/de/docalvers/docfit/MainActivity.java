@@ -13,6 +13,8 @@ import android.content.res.Configuration;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -38,6 +40,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.method.DigitsKeyListener;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.TouchDelegate;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -54,6 +57,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -4010,7 +4014,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     private static final class Row extends RecyclerView.ViewHolder {
-        final TextView day, sub, extra;
+        final TextView day, sub;
         final DigitsView value;
         /** only in a list row (newRow): the small second value right under the big one (pulse, mmol/L), else null */
         final TextView under;
@@ -4018,16 +4022,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         final TextView score;
         final ImageView edit;
 
-        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value, TextView under) {
-            this(v, day, sub, extra, value, under, null, null);
+        Row(View v, TextView day, TextView sub, DigitsView value, TextView under) {
+            this(v, day, sub, value, under, null, null);
         }
 
-        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value, TextView under, TextView score,
-            ImageView edit) {
+        Row(View v, TextView day, TextView sub, DigitsView value, TextView under, TextView score, ImageView edit) {
             super(v);
             this.day = day;
             this.sub = sub;
-            this.extra = extra;
             this.value = value;
             this.under = under;
             this.score = score;
@@ -4038,10 +4040,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * One row of the lists of times, blood pressure and glucose - flat (Doc, 30.11.2026: "die Kacheln flacher ... den
      * Puls mit rüber unter die Zahlen"): on the left the day with the time in one line ({@link #when}) and under it
-     * what else belongs to the reading, a note only when there is one; on the right the big value, as high as its
-     * digits need, and a second value small right under it. Every line without text is gone, not left empty.
+     * what else belongs to the reading (a note at its end); on the right the big value, as high as its digits need,
+     * in the room of {@code widest}, and a second value small right under it. Every line stays one line (oneLine), so
+     * all rows of a list are equally high ("Geht nie", Doc, 30.11.2026, about rows of different heights). The adapter
+     * shows or hides the second line and the small value for its whole list, never row by row.
      */
-    private Row newRow() {
+    private Row newRow(String widest) {
         LinearLayout v = new LinearLayout(this);
         v.setOrientation(LinearLayout.HORIZONTAL);
         v.setGravity(Gravity.CENTER_VERTICAL);
@@ -4054,14 +4058,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         v.setLayoutParams(lp);
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
-        TextView day = text("", 15, TEXT, false);
-        TextView sub = text("", 13, MUTED, false);
-        TextView extra = text("", 12, MUTED, false);
+        TextView day = oneLine(15, TEXT);
+        TextView sub = oneLine(13, MUTED);
         sub.setVisibility(View.GONE);
-        extra.setVisibility(View.GONE);
         left.addView(day);
         left.addView(sub);
-        left.addView(extra);
         v.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout right = new LinearLayout(this);
         right.setOrientation(LinearLayout.VERTICAL);
@@ -4070,14 +4071,41 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         DigitsView value = new DigitsView(this, orbitron, 22, LAMBDA);   // the times stand digit under digit
         value.setGravity(Gravity.END);
         value.setTight(true);
+        value.setReserve(widest);
         right.addView(value, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView under = text("", 12, MUTED, false);
+        TextView under = oneLine(12, MUTED);
         under.setGravity(Gravity.END);
-        under.setMaxLines(1);
         under.setVisibility(View.GONE);
-        right.addView(under, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        right.addView(under, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         v.addView(right);
-        return new Row(v, day, sub, extra, value, under);
+        return new Row(v, day, sub, value, under);
+    }
+
+    /**
+     * A line of a list row that never wraps: one line, at most 2 sp smaller before it is cut with "…",
+     * and always as high as at its own size - a shrunk line must not make its row lower than the others.
+     */
+    private TextView oneLine(int sp, int color) {
+        TextView t = text("", sp, color, false);
+        t.setMaxLines(1);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        Paint.FontMetricsInt fm = t.getPaint().getFontMetricsInt();
+        t.setMinHeight(fm.bottom - fm.top);
+        t.setAutoSizeTextTypeUniformWithConfiguration(sp - 2, sp, 1, TypedValue.COMPLEX_UNIT_SP);
+        return t;
+    }
+
+    /** A tap on a row with a note shows the whole note - in the row it may stand shortened at the end of its line. */
+    private void showNote(String note) {
+        if (note != null && !note.isEmpty()) Toast.makeText(this, note, Toast.LENGTH_LONG).show();
+    }
+
+    /** "head · note", with the note muted like the line - for the end of a row's second line. */
+    private static CharSequence withNote(CharSequence head, String note) {
+        if (note == null || note.isEmpty()) return head;
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(head);
+        b.append(" · ").append(note);
+        return b;
     }
 
     /** The first line of a list row: "Mo 30.11.2026 · 06:01". */
@@ -4085,17 +4113,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         return Times.day(t) + " · " + Times.clock(t);
     }
 
-    /** Shows {@code s} in {@code t}, or takes the line away when there is nothing to say. */
-    private static void line(TextView t, CharSequence s) {
-        t.setText(s);
-        t.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE);
-    }
-
     private final class WatchAdapter extends RecyclerView.Adapter<Row> {
         @NonNull
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            Row r = newRow();
+            Row r = newRow(null);   // the room for the value follows the row (bound to times or to sets)
             r.itemView.setOnClickListener(v -> pickRun(r.getBindingAdapterPosition()));
             return r;
         }
@@ -4110,12 +4132,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             // head, so a row no longer repeats it (one list per exercise)
             r.day.setText(when(e.start));
             if (e.isCounted()) {
-                // a set: its move and the weight under the day, "12 ×" right
-                line(r.sub, (e.move.isEmpty() ? "" : e.move) + (e.kg > 0 ? (e.move.isEmpty() ? "" : " · ") + Entries.kgText(e.kg) : ""));
+                // a set: its move and the weight under the day, "12 ×" right; the line stays even when empty, so every
+                // row of the list of sets is as high as the others
+                r.sub.setText((e.move.isEmpty() ? "" : e.move) + (e.kg > 0 ? (e.move.isEmpty() ? "" : " · ") + Entries.kgText(e.kg) : ""));
+                r.sub.setVisibility(View.VISIBLE);
+                r.value.setReserve("00 ×");
                 r.value.setText(e.reps + " ×");
                 return;
             }
-            line(r.sub, null);
+            r.sub.setVisibility(View.GONE);   // a time: one line, the day with the start
+            r.value.setReserve("00:00");
             r.value.setText(Times.duration(e.duration));
         }
 
@@ -4129,10 +4155,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @NonNull
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            Row r = newRow();
+            Row r = newRow("000 mg/dL");
+            r.sub.setVisibility(View.VISIBLE);
+            r.under.setVisibility(View.VISIBLE);
             r.itemView.setOnLongClickListener(v -> {   // long press deletes, with "Rückgängig"
                 deleteGlucose(r.getBindingAdapterPosition());
                 return true;
+            });
+            r.itemView.setOnClickListener(v -> {
+                int at = r.getBindingAdapterPosition();
+                if (at >= 0 && at < glucoses.size()) showNote(glucoses.get(at).note);
             });
             return r;
         }
@@ -4153,12 +4185,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 sp.setSpan(new ForegroundColorSpan(gluColor(c)), sp.length() - word.length(), sp.length(),
                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
-            line(r.sub, sp);
-            line(r.extra, g.note);
+            r.sub.setText(withNote(sp, g.note));
             // always both units (Doc: the meter says mmol/L, he thinks in mg/dL): mmol/L small under the mg/dL
             r.value.setText(g.mgdl + " mg/dL");
             r.value.setTextColor(gluColor(c));
-            line(r.under, Glucoses.mmol(g.mgdl));
+            r.under.setText(Glucoses.mmol(g.mgdl));
         }
 
         @Override
@@ -4171,10 +4202,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @NonNull
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            Row r = newRow();
+            Row r = newRow("000/000");
+            r.sub.setVisibility(View.VISIBLE);
+            r.under.setVisibility(View.VISIBLE);
             r.itemView.setOnLongClickListener(v -> {   // long press deletes too, with "Rückgängig"
                 deletePressure(r.getBindingAdapterPosition());
                 return true;
+            });
+            r.itemView.setOnClickListener(v -> {
+                int at = r.getBindingAdapterPosition();
+                if (at >= 0 && at < pressures.size()) showNote(pressures.get(at).note);
             });
             return r;
         }
@@ -4188,11 +4225,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             String head = (Pressures.OMRON.equals(b.source) ? "Omron" : "Hand") + " · ";
             SpannableString sp = new SpannableString(head + c.word);
             sp.setSpan(new ForegroundColorSpan(bpColor(c)), head.length(), sp.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            line(r.sub, sp);
-            line(r.extra, b.note);
+            r.sub.setText(withNote(sp, b.note));   // the Omron's note ("Bewegung beim Messen") at the line's end
             r.value.setText(b.sys + "/" + b.dia);
             r.value.setTextColor(bpColor(c));
-            line(r.under, b.pulse > 0 ? "Puls " + b.pulse : null);
+            r.under.setText(b.pulse > 0 ? "Puls " + b.pulse : "");   // empty, not gone: every row alike
         }
 
         @Override
@@ -4202,58 +4238,57 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * One weigh-in of MESSUNGEN (Doc, 23.11.2026: "oben rechts in der Zeile, wo der Tag und das Datum steht, rechts
-     * eine Taste 'Edit' ... Und hinter das Datum die jeweilige Note, also '7 fit', in der entsprechenden Farbe"): on top
-     * the day, its score and at the right end the edit pencil (24 dp in a 48 dp touch target, its right edge on the
-     * weight's); below the time and the body values on the left, the weight on the right. The same card, padding and
-     * texts as newRow.
+     * One weigh-in of MESSUNGEN, flat like the other lists (Doc, 30.11.2026: "auch die Kacheln für das Gewicht flacher
+     * machen"): on top the day with the time, the score behind it ("7 fit" in its colour, Doc, 23.11.2026) and at the
+     * right end the edit pencil (24 dp, its touch target 48 dp around it, its right edge on the weight's); below fat
+     * and waist on the left, the weight on the right in the room of "000,00 kg" - every line one line, so every row
+     * is as high as the others. Water, muscle and hip stand in the tiles above, a tap on the row shows them there.
      */
     private Row newScaleRow() {
         LinearLayout v = new LinearLayout(this);
         v.setOrientation(LinearLayout.VERTICAL);
         v.setBackground(round(CARD, 12));
-        v.setPadding(dp(12), 0, dp(12), dp(10));   // no top padding: the 48 dp pencil row gives the air above the day
-        v.setClipToPadding(false);                 // the pencil's touch target reaches into the right padding
+        v.setPadding(dp(12), dp(8), dp(12), dp(8));
         RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
         v.setLayoutParams(lp);
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView day = text("", 15, TEXT, false);
-        TextView score = text("", 15, TEXT, false);
+        TextView day = oneLine(15, TEXT);
+        TextView score = oneLine(15, TEXT);
         score.setTypeface(score.getTypeface(), Typeface.BOLD);
-        score.setPadding(dp(10), 0, 0, 0);
-        score.setMaxLines(1);
-        score.setEllipsize(TextUtils.TruncateAt.END);
-        top.addView(day);
+        score.setPadding(dp(10), 0, dp(8), 0);
+        top.addView(day, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         top.addView(score, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ImageView edit = new ImageView(this);
         edit.setImageResource(R.drawable.ic_edit);
         edit.setColorFilter(pal.iconIdle);
-        edit.setPadding(dp(12), dp(12), dp(12), dp(12));
         edit.setContentDescription("Bauch und Hüfte eintragen");
-        top.addView(edit, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.rightMargin = -dp(12);   // the 48 dp target ends at the card's edge, the 24 dp pencil above the weight's end
-        v.addView(top, tp);
+        top.addView(edit, new LinearLayout.LayoutParams(dp(24), dp(24)));
+        v.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.HORIZONTAL);
         body.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout left = new LinearLayout(this);
-        left.setOrientation(LinearLayout.VERTICAL);
-        TextView sub = text("", 13, MUTED, false);
-        TextView extra = text("", 12, MUTED, false);
-        extra.setVisibility(View.GONE);
-        left.addView(sub);
-        left.addView(extra);
-        body.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        DigitsView value = new DigitsView(this, orbitron, 22, LAMBDA);
+        TextView sub = oneLine(13, MUTED);
+        body.addView(sub, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        DigitsView value = new DigitsView(this, orbitron, 20, LAMBDA);
         value.setGravity(Gravity.END);
         value.setPadding(dp(10), 0, 0, 0);
+        value.setTight(true);
+        value.setReserve("000,00 kg");
         body.addView(value);
         v.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return new Row(v, day, sub, extra, value, null, score, edit);
+        // the pencil stays easy to hit although its line is only as high as the text: 48 dp around the 24 dp icon
+        v.addOnLayoutChangeListener((x, l, t, r, b, ol, ot, or, ob) -> {
+            Rect hit = new Rect();
+            edit.getHitRect(hit);
+            hit.offset(top.getLeft(), top.getTop());
+            int grow = (dp(48) - dp(24)) / 2;
+            hit.inset(-grow, -grow);
+            v.setTouchDelegate(new TouchDelegate(hit, edit));
+        });
+        return new Row(v, day, sub, value, null, score, edit);
     }
 
     private final class ScaleAdapter extends RecyclerView.Adapter<Row> {
@@ -4261,7 +4296,6 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
             Row r = newScaleRow();
-            r.value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
             // a tap shows this weigh-in in the card, a long press enters its waist and hip (Doc, 23.11.2026: "Das müssen
             // wir auf langes Klicken machen - wenn es nur klickt, würde ich gerne oben die Werte sehen"), and so does
             // the pencil ("Long Press identisch"); the row answers with a ripple, its background is set in
@@ -4286,22 +4320,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             int ink = (MUTED & 0x00FFFFFF) | 0x40000000;
             r.itemView.setBackground(new RippleDrawable(ColorStateList.valueOf(ink), bgRow, null));
             BodyComposition bc = BodyComposition.of(w, profile);
-            r.day.setText(Times.day(w.time));
+            r.day.setText(when(w.time));
             // the score behind the date in its colour, nothing without one (no fat, implausible, profile incomplete)
             int fit = FitnessScore.of(w, profile).score;
             r.score.setText(FitnessScore.label(fit));
             r.score.setTextColor(pal.scoreInk(fit));
-            r.sub.setText(Times.clock(w.time) + " Uhr");
+            // fat and waist - the values with a goal; water, muscle and hip in the tiles once the row is tapped
             List<String> parts = new ArrayList<>();
             if (!Double.isNaN(bc.fatPercent)) parts.add("Fett " + Times.one(bc.fatPercent, "%"));
-            if (!Double.isNaN(bc.waterPercent)) parts.add("Wasser " + Times.one(bc.waterPercent, "%"));
-            if (!Double.isNaN(bc.muscleKg)) parts.add("Muskel " + Times.one(bc.muscleKg, "kg"));
-            if (parts.isEmpty() && !w.hasResistance()) parts.add("nur Gewicht");
+            else if (!w.hasResistance()) parts.add("nur Gewicht");
             if (w.hasWaist()) parts.add("Bauch " + Girths.cm(w.waistMm));
-            if (w.hasHip()) parts.add("Hüfte " + Girths.cm(w.hipMm));
-            String extra = String.join(" · ", parts);
-            r.extra.setText(extra);
-            r.extra.setVisibility(extra.isEmpty() ? View.GONE : View.VISIBLE);
+            r.sub.setText(String.join(" · ", parts));   // the line stays even when empty: every row alike
             r.value.setText(Times.kg(w.kg()));
         }
 
