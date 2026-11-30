@@ -155,7 +155,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // LAMBDA = lambda as text (Hell: the svp blue), the fills take theirs from pal
     private Palette pal;
     private int LAMBDA, UPSILON, PHI, TEXT, MUTED, CARD, BG;
-    private static final int ASK_MIC = 1, ASK_BT = 2;
+    private static final int ASK_MIC = 1, ASK_BT = 2, ASK_STEPS = 3;
     // the paired Omron's address and the first day whose readings count (only on this phone, never synced)
     private static final String OMRON_ADDRESS = "omronAddress", OMRON_SINCE = "omronSince", OMRON_KEY = "omronKey",
             OMRON_CLOCK = "omronClockSet", OMRON_CLOCK_OFFSET = "omronClockOffset", OMRON_CLOCK_NEEDED = "omronClockNeeded";
@@ -193,6 +193,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private KeywordListener listener;
     private String earProblem;
     private boolean resumed, askedMic, askedBt, asking;
+    // the step tile on the stopwatch tab (Steps, Health Connect): a list row's shape, read on start and resume
+    private Row stepsRow;
     private long runStart;          // wall clock of the start, 0 = not running
     private LastRun last = LastRun.NONE;   // the last stopped run, shown until the next start or a reset
     private long lastChange;
@@ -415,6 +417,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         updateScale();
         updateBp();
         refresh();
+        refreshSteps();   // read again whenever DocFit comes to the front - never in the background
         if (tab == TAB_HIST) refreshHist();
         if (fastWeb != null) fastWeb.onResume();
         applyFastingChrome();   // the phone may have been turned while another app was in front
@@ -752,6 +755,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (req == ASK_MIC && (results.length == 0 || results[0] != PackageManager.PERMISSION_GRANTED)) {
             earProblem = "Ohne Mikrofon nur mit den Knöpfen";
         }
+        if (req == ASK_STEPS) refreshSteps();
         listenIfAllowed();
         updateScale();
         updateBp();
@@ -2403,6 +2407,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp.topMargin = dp(32);
         page.addView(row, lp);
         watchButtons = row;
+
+        // the step tile (Doc, 30.11.2026): today's steps big, the goal small under them, the mean of the seven days
+        // before beside - a list row's shape and height (newRow), so it never wraps, not even at 12.345
+        stepsRow = newRow("00.000");
+        stepsRow.sub.setVisibility(View.VISIBLE);
+        stepsRow.under.setVisibility(View.VISIBLE);
+        stepsRow.itemView.setOnClickListener(v -> onStepsTapped());
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(20);
+        page.addView(stepsRow.itemView, lp);
+        refreshSteps();
 
         // the head names the list: one per exercise, "ZEITEN · PLANKS", "SÄTZE · DUMBBELLS" (rebuildRows)
         LinearLayout head = (LinearLayout) sectionHead("ZEITEN", null, null);
@@ -4093,6 +4108,68 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         t.setMinHeight(fm.bottom - fm.top);
         t.setAutoSizeTextTypeUniformWithConfiguration(sp - 2, sp, 1, TypedValue.COMPLEX_UNIT_SP);
         return t;
+    }
+
+    /**
+     * The step tile anew: without Health Connect's permission it asks for a tap ("Schritte freigeben"), with it today's
+     * steps (phi green from the goal on), the goal and the week's mean. Nothing of it leaves the phone.
+     */
+    private void refreshSteps() {
+        if (stepsRow == null) return;
+        String goal = "Ziel " + Steps.number(Steps.GOAL);
+        if (!Steps.supported()) {
+            showSteps("Schritte", "erst ab Android 14", "–", "");
+            return;
+        }
+        if (!Steps.allowed(this)) {
+            showSteps("Schritte freigeben", "tippen – Health Connect fragt", "–", goal);
+            return;
+        }
+        Steps.read(this, getMainExecutor(), new Steps.Callback() {
+            @Override
+            public void onSteps(long today, long weekMean) {
+                showSteps("Schritte heute", "Ø 7 Tage " + Steps.number(weekMean), Steps.number(today), goal);
+                stepsRow.value.setTextColor(today >= Steps.GOAL ? PHI : LAMBDA);
+            }
+
+            @Override
+            public void onStepsFailed(String why) {
+                showSteps("Schritte", why, "–", goal);
+            }
+        });
+    }
+
+    private void showSteps(String title, String line, String value, String under) {
+        stepsRow.day.setText(title);
+        stepsRow.sub.setText(line);
+        stepsRow.value.setText(value);
+        stepsRow.value.setTextColor(LAMBDA);
+        stepsRow.under.setText(under);
+    }
+
+    /**
+     * A tap on the step tile: with the permission it reads again; without, the first time Android's Health Connect
+     * dialog (Doc answers it himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog
+     * only once.
+     */
+    private void onStepsTapped() {
+        if (!Steps.supported()) return;
+        if (Steps.allowed(this)) {
+            refreshSteps();
+            return;
+        }
+        if (prefs.getBoolean("stepsAsked", false)) {
+            try {
+                startActivity(new Intent(android.health.connect.HealthConnectManager.ACTION_MANAGE_HEALTH_PERMISSIONS)
+                        .putExtra(Intent.EXTRA_PACKAGE_NAME, getPackageName()));
+                return;
+            } catch (ActivityNotFoundException e) {
+                // no such page on this phone: ask once more below
+            }
+        }
+        prefs.edit().putBoolean("stepsAsked", true).apply();
+        asking = true;
+        requestPermissions(new String[]{Steps.PERMISSION}, ASK_STEPS);
     }
 
     /** A tap on a row with a note shows the whole note - in the row it may stand shortened at the end of its line. */

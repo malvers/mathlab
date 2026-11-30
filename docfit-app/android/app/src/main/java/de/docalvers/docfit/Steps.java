@@ -1,0 +1,130 @@
+package de.docalvers.docfit;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.health.connect.AggregateRecordsRequest;
+import android.health.connect.AggregateRecordsResponse;
+import android.health.connect.HealthConnectException;
+import android.health.connect.HealthConnectManager;
+import android.health.connect.TimeInstantRangeFilter;
+import android.health.connect.datatypes.StepsRecord;
+import android.os.Build;
+import android.os.OutcomeReceiver;
+
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.Locale;
+import java.util.concurrent.Executor;
+
+/**
+ * The steps of the day from Health Connect (Doc, 30.11.2026: a step tile in DocFit). Read only while DocFit is open
+ * (start and resume), never in the background; nothing leaves the phone - the steps are not synced, not uploaded.
+ *
+ * Health Connect is part of Android from 14 on (API 34) with a Java API of its own (android.health.connect), so DocFit
+ * reads it directly: the Jetpack library (androidx.health.connect:connect-client 1.1.0) wraps the same calls in Kotlin
+ * coroutines and needs compileSdk 36 with AGP 8.9 - neither fits this plain Java app. Below Android 14 the tile says so.
+ *
+ * The day's value is Health Connect's own sum (StepsRecord.STEPS_COUNT_TOTAL, which takes one source per stretch of
+ * time instead of adding phone and watch twice) from local midnight to now; the week is the same sum over the seven
+ * days before today, divided by seven.
+ */
+final class Steps {
+    static final String PERMISSION = "android.permission.health.READ_STEPS";
+    /** the goal under the number until it can be set (8 000 a day, Doc's tile order 30.11.2026) */
+    static final int GOAL = 8000;
+    static final int WEEK_DAYS = 7;
+
+    interface Callback {
+        /** today's steps and the mean of the seven days before (both 0 where Health Connect has nothing) */
+        void onSteps(long today, long weekMean);
+
+        void onStepsFailed(String why);
+    }
+
+    private Steps() {
+    }
+
+    /** Whether this Android has Health Connect built in (14 and later). */
+    static boolean supported() {
+        return Build.VERSION.SDK_INT >= 34;
+    }
+
+    static boolean allowed(Context c) {
+        return supported() && c.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** Local midnight of the day {@code now} falls in. */
+    static Instant midnight(Instant now, ZoneId zone) {
+        return ZonedDateTime.ofInstant(now, zone).toLocalDate().atStartOfDay(zone).toInstant();
+    }
+
+    /** Local midnight {@code days} days before the midnight of {@code now} (a day of a clock change has 23 or 25 h). */
+    static Instant daysBefore(Instant now, ZoneId zone, int days) {
+        return ZonedDateTime.ofInstant(now, zone).toLocalDate().minusDays(days).atStartOfDay(zone).toInstant();
+    }
+
+    /** The mean per day, rounded. */
+    static long mean(long total, int days) {
+        return days <= 0 ? 0 : Math.round(total / (double) days);
+    }
+
+    /** "7.432", "12.345" - German grouping, as everywhere in DocFit. */
+    static String number(long n) {
+        return String.format(Locale.GERMANY, "%,d", n);
+    }
+
+    /**
+     * Reads today and the week, answers on {@code main} (the UI thread). Call only with the permission granted and on
+     * Android 14 or later.
+     */
+    static void read(Context c, Executor main, Callback cb) {
+        if (!supported()) {
+            cb.onStepsFailed("Schritte erst ab Android 14");
+            return;
+        }
+        HealthConnectManager hc = c.getSystemService(HealthConnectManager.class);
+        if (hc == null) {
+            cb.onStepsFailed("Health Connect fehlt");
+            return;
+        }
+        Instant now = Instant.now();
+        ZoneId zone = ZoneId.systemDefault();
+        Instant today = midnight(now, zone);
+        sum(hc, main, today, now, (dayTotal, dayError) -> {
+            if (dayError != null) {
+                cb.onStepsFailed(dayError);
+                return;
+            }
+            sum(hc, main, daysBefore(now, zone, WEEK_DAYS), today, (weekTotal, weekError) ->
+                    cb.onSteps(dayTotal, weekError != null ? 0 : mean(weekTotal, WEEK_DAYS)));
+        });
+    }
+
+    private interface Sum {
+        void done(long total, String error);
+    }
+
+    private static void sum(HealthConnectManager hc, Executor main, Instant from, Instant to, Sum then) {
+        AggregateRecordsRequest<Long> request = new AggregateRecordsRequest.Builder<Long>(
+                new TimeInstantRangeFilter.Builder().setStartTime(from).setEndTime(to).build())
+                .addAggregationType(StepsRecord.STEPS_COUNT_TOTAL)
+                .build();
+        try {
+            hc.aggregate(request, main, new OutcomeReceiver<AggregateRecordsResponse<Long>, HealthConnectException>() {
+                @Override
+                public void onResult(AggregateRecordsResponse<Long> r) {
+                    Long n = r.get(StepsRecord.STEPS_COUNT_TOTAL);
+                    then.done(n == null ? 0 : n, null);
+                }
+
+                @Override
+                public void onError(HealthConnectException e) {
+                    then.done(0, "Health Connect: " + e.getMessage());
+                }
+            });
+        } catch (RuntimeException e) {   // e.g. the permission was taken back meanwhile
+            then.done(0, "Health Connect: " + e.getMessage());
+        }
+    }
+}
