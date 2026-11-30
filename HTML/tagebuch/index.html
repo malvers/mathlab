@@ -1300,10 +1300,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .svgbox { width: 100%; }
 .svgbox svg { display: block; width: 100%; height: auto; }
 /* the week's habits: a line in the book's hand under the heading says where they are ticked (Doc, 29.11.2026, on this page:
-   "wie geht das?"); the circles of past days and today lead to that page - a soft gold glow under the pointer */
+   "wie geht das?"); the circles of past days and today lead to that page - a soft gold glow under the pointer. The room for
+   that line: the chart's empty top strip (its viewBox starts at y 8) */
 .wk-how { font-family: var(--hand); font-weight: 500; font-size: calc(var(--u) * 2.9); line-height: 1.15; color: var(--print-soft); margin: -.4cqh 0 .2cqh; }
-/* the room for that line on the spread: the chart's empty top strip (viewBox from y 8) and a slightly smaller word cloud */
-.stage:not(.portrait) .p-wocheR .svgbox.cl { width: 70%; }
 .svgbox .wk-go { cursor: pointer; fill: rgb(214, 166, 58); fill-opacity: 0; transition: fill-opacity .2s; }
 .svgbox .wk-go:hover { fill-opacity: .28; }
 /* weekly thought: the sheet as a real print glued in with four album corners (navy leather with a gold edge, like the cover),
@@ -1330,8 +1329,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .gdw p .src { display: block; margin-top: 2cqh; font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.9); letter-spacing: .2em; text-transform: uppercase; color: var(--ochre); line-height: 1.4; }
 .gdw p .src::before { content: ''; display: block; width: 10cqw; height: 1px; margin-bottom: 1.2cqh; background: linear-gradient(90deg, var(--ochre), transparent); }
 .gdw p .nt { display: block; margin-top: .6cqh; font-family: var(--read); font-size: calc(var(--u) * 2.2); font-style: italic; color: var(--print-soft); line-height: 1.35; }
-/* the week's word cloud a little smaller, so the weekly thought gets the room */
-.svgbox.cl { width: 76%; margin: 0 auto; }
+/* the week's word cloud across the page's full width, its words larger and centred (Doc, 30.11.2026: "Die Wortwolke ... bitte
+   auch größer. Ist genug Platz."); the box is flat (MINI_W x MINI_H), so the weekly thought keeps its room */
+.svgbox.cl { width: 100%; margin: 0 auto; }
 
 /* contents pages: the book's parts with dotted leaders, the year as twelve small months in three columns */
 .in.toc .ih { margin: .4cqh 0 1cqh; font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400; font-size: calc(var(--u) * 9); line-height: 1; color: var(--ink); }
@@ -2227,7 +2227,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <p class="wk-how">Abhaken auf den Tagesseiten – jeder Kreis führt dich hin.</p>
     <div class="svgbox"><svg viewBox="0 8 500 167" aria-label="Gewohnheiten der Woche, von Hand abgehakt"><use href="#draw-habits"/></svg></div>
     <div class="lbl">Die Woche in Worten</div>
-    <div class="svgbox cl"><svg viewBox="0 0 500 185" aria-label="Wörter der Woche, gemalt (Beispiel)"><use href="#draw-cloud-mini"/></svg></div>
+    <div class="svgbox cl"><svg viewBox="0 0 800 216" aria-label="Wörter der Woche, gemalt (Beispiel)"><use href="#draw-cloud-mini"/></svg></div>
     <div class="lbl gl">Gedanke der Woche 48 · ab Montag</div>
     <div class="gdw"><div class="photo"><img src="https://pub-3679488924b04b6e9118c6684b8c23e1.r2.dev/73.webp" onerror="this.onerror=null; this.src='../svp/gdw/73.webp'" alt="Gedanke der Woche Nr. 73"><span class="pc"></span></div>
       <p>Wissen ist ein <em>Schatz</em>, der seinem Besitzer überallhin folgt.<span class="src">Sprichwort aus China</span></p></div>
@@ -3063,7 +3063,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     ['Geduld', 6], ['Hilfe', 6], ['Sterne', 6], ['Kochen', 5], ['Lernen', 5], ['Stille', 5], ['Elbe', 5], ['Klasse', 4],
     ['Briefe', 4], ['Schnee', 4], ['Kuchen', 3], ['Erfolg', 3], ['Wolken', 3], ['Pause', 3]
   ];
-  const MINI_H = 185;
+  /* the week's cloud box: flat on the spread (the weekly thought below needs its height), taller on the phone, which has room */
+  const MINI_W = 800, MINI_H = { desk: 216, phone: 290 };
   const MINI = [['Musik', 9], ['Klausur', 7], ['Adventsmarkt', 6], ['Kollegin', 5], ['Sonne', 5], ['Ruhe', 4], ['Tee', 3], ['Lachen', 3], ['Spaziergang', 3], ['Schlaf', 2], ['Bücher', 2]];
   const INK = { phi: '#55801c', ochre: '#b07a14', ink: '#1f3d7a', lead: '#555b66', red: '#a3301f' };
   const WASH = ['245,194,66', '121,158,49', '90,150,210', '210,110,80', '245,194,66'];
@@ -3110,35 +3111,45 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
 
   function paintCloud(words, W, H, o) {
-    const r = mulberry32(o.seed);
+    let r, placed, items;
     const sorted = words.slice().sort((a, b) => b[1] - a[1]);
     const max = sorted[0][1], min = sorted[sorted.length - 1][1], n = sorted.length;
-    const placed = (o.reserve || []).map(q => q.slice());
-    const items = [];
     const gl = W / 2 - W * 0.035, gr = W / 2 + W * 0.035;
     const hits = q => placed.some(p => q[0] < p[0] + p[2] && q[0] + q[2] > p[0] && q[1] < p[1] + p[3] && q[1] + q[3] > p[1]);
-    sorted.forEach(([w, c], i) => {
-      const t = Math.sqrt((c - min) / Math.max(1, max - min)), rank = i / n;
-      const brush = rank < 0.3, fs = o.fsMin + (o.fsMax - o.fsMin) * t;
-      const ff = brush ? '"Caveat Brush"' : 'Caveat', fw = brush ? 400 : (rank < 0.62 ? 600 : 500);
-      mctx.font = fw + ' ' + fs + 'px ' + ff;
-      mctx.textBaseline = 'middle';
-      const m = mctx.measureText(w);
-      const tw = m.width, asc = m.actualBoundingBoxAscent || fs * 0.42, desc = m.actualBoundingBoxDescent || fs * 0.3;
-      const pad = Math.max(2, fs * 0.08), phase = r() * Math.PI * 2;
-      for (let a = 0; a < 700; a += 0.11) {
-        const rr = a * o.step;
-        const x = o.cx + Math.cos(a + phase) * rr * o.ax, y = o.cy + Math.sin(a + phase) * rr;
-        const q = [x - tw / 2 - pad, y - asc - pad, tw + 2 * pad, asc + desc + 2 * pad];
-        if (q[0] < o.m || q[1] < o.top || q[0] + q[2] > W - o.m || q[1] + q[3] > H - o.bottom) continue;
-        if (o.gutter && q[0] < gr && q[0] + q[2] > gl) continue;
-        if (hits(q)) continue;
-        placed.push(q);
-        const col = rank < 0.1 ? INK.phi : rank < 0.3 ? INK.ochre : rank < 0.62 ? INK.ink : INK.lead;
-        items.push({ w, x, y, fs, ff, fw, col, rot: (r() - 0.5) * 7, tw, asc, desc, rank, kind: brush ? 'brush' : rank < 0.62 ? 'ink' : 'lead' });
-        break;
-      }
-    });
+    /* o.fit: when a word finds no room, the whole cloud is laid out again a little smaller, until every word has its place */
+    for (let sc = 1; ; sc *= 0.92) {
+      r = mulberry32(o.seed); placed = (o.reserve || []).map(q => q.slice()); items = [];
+      sorted.forEach(([w, c], i) => {
+        const t = Math.sqrt((c - min) / Math.max(1, max - min)), rank = i / n;
+        const brush = rank < 0.3, fs = (o.fsMin + (o.fsMax - o.fsMin) * t) * sc;
+        const ff = brush ? '"Caveat Brush"' : 'Caveat', fw = brush ? 400 : (rank < 0.62 ? 600 : 500);
+        mctx.font = fw + ' ' + fs + 'px ' + ff;
+        mctx.textBaseline = 'middle';
+        const m = mctx.measureText(w);
+        const tw = m.width, asc = m.actualBoundingBoxAscent || fs * 0.42, desc = m.actualBoundingBoxDescent || fs * 0.3;
+        const pad = Math.max(2, fs * 0.08), phase = r() * Math.PI * 2;
+        for (let a = 0; a < 700; a += 0.11) {
+          const rr = a * o.step;
+          const x = o.cx + Math.cos(a + phase) * rr * o.ax, y = o.cy + Math.sin(a + phase) * rr;
+          const q = [x - tw / 2 - pad, y - asc - pad, tw + 2 * pad, asc + desc + 2 * pad];
+          if (q[0] < o.m || q[1] < o.top || q[0] + q[2] > W - o.m || q[1] + q[3] > H - o.bottom) continue;
+          if (o.gutter && q[0] < gr && q[0] + q[2] > gl) continue;
+          if (hits(q)) continue;
+          placed.push(q);
+          const col = rank < 0.1 ? INK.phi : rank < 0.3 ? INK.ochre : rank < 0.62 ? INK.ink : INK.lead;
+          items.push({ w, x, y, fs, ff, fw, col, rot: (r() - 0.5) * 7, tw, asc, desc, rank, kind: brush ? 'brush' : rank < 0.62 ? 'ink' : 'lead' });
+          break;
+        }
+      });
+      if (!o.fit || items.length === n || sc < 0.5) break;
+    }
+    /* o.center: the finished cloud moved into the middle of its box (the spiral leaves it off-centre, most with few words) */
+    if (o.center && items.length) {
+      const x0 = Math.min(...items.map(it => it.x - it.tw / 2)), x1 = Math.max(...items.map(it => it.x + it.tw / 2));
+      const y0 = Math.min(...items.map(it => it.y - it.asc)), y1 = Math.max(...items.map(it => it.y + it.desc));
+      const dx = W / 2 - (x0 + x1) / 2, dy = (o.top + H - o.bottom) / 2 - (y0 + y1) / 2;
+      items.forEach(it => { it.x += dx; it.y += dy; });
+    }
     let wash = '', ink = '', brushS = '', lead = '', deco = '';
     items.slice(0, o.washes).forEach((it, i) => { wash += stain(it.x, it.y, it.tw * 0.62 + 18, (it.asc + it.desc) * 0.95 + 14, WASH[i % WASH.length], r, 12); });
     items.forEach(it => {
@@ -3467,8 +3478,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         /* the line under the heading says where the ticks are made; the tap only where a circle leads somewhere */
         setText(d, '.wk-how', 'Abhaken auf den Tagesseiten' + (wdays[0] <= TODAY ? ' – jeder Kreis führt dich hin.' : ', morgens und abends.'));
         const words = wordCounts(days).slice(0, 12);
-        if (svgs[1]) svgs[1].innerHTML = words.length > 2 ? paintCloud(words, 500, MINI_H, { seed: dayNo(k), cx: 250, cy: 94, ax: 2.4, step: 0.8, m: 6, top: 4, bottom: 4, gutter: false, fsMax: 50, fsMin: 18, washes: 2, deco: false })
-          : '<text x="250" y="96" font-family="Caveat" font-size="24" fill="#8a7b62" text-anchor="middle">' + (k > TODAY ? 'Diese Woche schreibst du noch.' : 'Diese Woche gibt es noch keine Wörter.') + '</text>';
+        /* fewer words grow larger (up to 1.4x with three or four), and the phone's taller box takes larger ones too */
+        const mh = MINI_H[mode] || MINI_H.desk, fz = Math.min(1.4, 1 + (12 - words.length) * 0.05) * Math.sqrt(mh / MINI_H.desk);
+        if (svgs[1]) svgs[1].setAttribute('viewBox', '0 0 ' + MINI_W + ' ' + mh);
+        if (svgs[1]) svgs[1].innerHTML = words.length > 2 ? paintCloud(words, MINI_W, mh, { seed: dayNo(k), cx: MINI_W / 2, cy: mh / 2, ax: 3.2, step: 0.8, m: 6, top: 4, bottom: 4, gutter: false, fsMax: 78 * fz, fsMin: 30 * fz, washes: 2, deco: false, center: true, fit: true })
+          : '<text x="' + MINI_W / 2 + '" y="' + (mh / 2 + 2) + '" font-family="Caveat" font-size="28" fill="#8a7b62" text-anchor="middle">' + (k > TODAY ? 'Diese Woche schreibst du noch.' : 'Diese Woche gibt es noch keine Wörter.') + '</text>';
         const nextMon = addDays(k, 1), th = weekThought(nextMon);
         if (lbls[2]) lbls[2].textContent = 'Gedanke der Woche ' + isoWeek(nextMon) + ' · ab Montag, ' + nextMon.slice(8, 10) + '.' + nextMon.slice(5, 7) + '.';
         const g = d.querySelector('.gdw');
