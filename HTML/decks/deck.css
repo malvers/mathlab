@@ -270,6 +270,14 @@ p.col.l1{font-size:17px;color:var(--formel);margin-top:10px;padding-left:20px}  
 p.col.l1::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px}
 .card.left p.col.l1::before{background:var(--ink)}
 .card.right p.col.l1::before{background:var(--green)}
+/* two ways to one task side by side, the long one left and the short one right - the task stands in the .body above
+   (Doc, 30.11.2026, mathe11-lgs-verfahren "Wann glänzt ...?": "an 3 Beispielen ... dass jedes Verfahren seine
+   Daseinsberechtigung hat"). <div class="colgrid wege">; a task of two lines puts it lower (style="--wege-top:226px"),
+   --wege-cols shares the width out otherwise. A line breaks only in its words, never inside a formula */
+.colgrid.wege{top:var(--wege-top,190px);height:calc(494px - var(--wege-top,190px));grid-template-columns:var(--wege-cols,448px 344px)}
+.colgrid.wege .card{padding:16px 20px 12px}
+.colgrid.wege p.col.l1{font-size:16px;margin-top:8px}
+.colgrid.wege .katex{white-space:nowrap}
 
 /* --- title -------------------------------------------------------------- */
 /* night: code flows through dark stone and pours down a cliff (Doc, 18.09.2026: "HG Folien first page"). Live from
