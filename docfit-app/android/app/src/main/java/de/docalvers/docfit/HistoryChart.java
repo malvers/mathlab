@@ -2,7 +2,6 @@ package de.docalvers.docfit;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Typeface;
@@ -15,7 +14,7 @@ import java.util.Locale;
 
 /**
  * The course of a value in its detail sheet (Doc, 20.11.2026: "natürlich der Verlauf ... so wie beim Fasten"): the
- * zones of its scale as faint bands behind (φ green, λ orange, Υ red, as in the tiles), dashed goal lines with their
+ * zones of its scale as faint bands behind (φ green, λ orange, Υ red, as in the tiles), solid goal lines with their
  * labels (the waist), the points joined by a line over time, the newest one ringed, the dates of the first and the
  * last weigh-in below and a few values at the left. Drawn on a Canvas in Orbitron and the scheme's colours - no
  * library, no WebView. History works out the data.
@@ -56,10 +55,11 @@ final class HistoryChart extends View {
         label.setColor(mutedColor);
         label.setTypeface(face);
         label.setTextSize(sp);
+        // the goal lines solid, never dashed (Doc, 25.11.2026: "Ich mag dashed generell nicht so sehr"): thinner than the
+        // data lines (1 dp against 2) and in the muted ink, yet far stronger than the faint grid (20 % of it)
         goal.setStyle(Paint.Style.STROKE);
-        goal.setStrokeWidth(1.5f * d);
-        goal.setColor(textColor);
-        goal.setPathEffect(new DashPathEffect(new float[]{6 * d, 4 * d}, 0));
+        goal.setStrokeWidth(Math.max(1, d));
+        goal.setColor((mutedColor & 0x00FFFFFF) | 0xCC000000);
         goalText.setColor(textColor);
         goalText.setTypeface(face);
         goalText.setTextSize(sp);
