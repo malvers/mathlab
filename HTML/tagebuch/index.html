@@ -3030,6 +3030,29 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .mic, input')) e.stopPropagation(); };
   document.addEventListener('mousedown', keepEvent, true);
   document.addEventListener('touchstart', keepEvent, { capture: true, passive: true });
+  /* A press anywhere outside the writing leaves the field, as Escape does (Doc, 30.11.2026: "Wenn ich irgendwo hinklicke,
+     nicht in die Schreibfelder, soll der Fokus auch weggehen vom Schreiben. Der geht bis jetzt nur weg, wenn ich Escape
+     drücke."). The browser would do that itself, but the flip library cancels the mousedown on the pages (see keepEvent) and
+     with it the change of focus. Pointer events, so a finger counts too: a mouse leaves on the press, like any page; a finger
+     only on the release of a tap, so a swipe that turns the page is left alone (no keyboard closing under the finger in the
+     middle of the stroke) - nothing is prevented or stopped there. The fields, a field's microphone and clock keep the focus;
+     the microphone and the clock do not take it on a press either (they are buttons). Saving runs on every keystroke
+     already (input -> afterChange), so leaving is just the blur, the same as Escape's. */
+  const WRITING = 'textarea, input, select, [contenteditable]:not([contenteditable="false"])';
+  const KEEP_FOCUS = WRITING + ', .fld, .mic, .ring';
+  const leaveField = () => { const a = document.activeElement; if (a && a.matches && a.matches(WRITING)) a.blur(); };
+  let leaveTap = null;
+  document.addEventListener('pointerdown', e => {
+    leaveTap = null;
+    if (!e.isPrimary || (e.target.closest && e.target.closest(KEEP_FOCUS))) return;
+    if (e.pointerType === 'mouse') leaveField(); else leaveTap = { x: e.clientX, y: e.clientY };
+  }, { capture: true, passive: true });
+  document.addEventListener('pointerup', e => {
+    const t = leaveTap; leaveTap = null;
+    if (t && e.isPrimary && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 12) leaveField();
+  }, { capture: true, passive: true });
+  document.addEventListener('pointercancel', () => { leaveTap = null; }, { capture: true, passive: true });
+  document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.mic, .ring')) e.preventDefault(); }, true);
 
   /* ---------- painted word cloud ---------- */
   const WORDS = [
