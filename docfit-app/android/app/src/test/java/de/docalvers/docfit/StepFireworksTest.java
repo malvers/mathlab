@@ -97,6 +97,27 @@ public class StepFireworksTest {
     }
 
     @Test
+    public void aFreshStartOnTheTabWellPastTheMarkFiresWithTheFirstAnswer() {
+        // Doc's case of 01.12.2026: DocFit newly installed, opens on the "Schritte" tab, about 12.000 steps, never
+        // celebrated - the number glitters (past the goal) and the fireworks go off with Health Connect's first answer
+        assertTrue(Steps.reached(12_345));
+        StepFireworks f = new StepFireworks(Steps.FIREWORKS, null);
+        assertEquals(NONE, f.opened(DAY));                // onResume: no number yet
+        assertEquals(TAB, f.shown(12_345, DAY, TAB));
+        assertEquals("2026-12-01", f.stored());
+        assertEquals(NONE, f.shown(12_350, DAY, TAB));
+    }
+
+    @Test
+    public void anAnswerBeforeTheTabIsOnScreenFiresWithTheNext() {
+        StepFireworks f = fresh();
+        assertEquals(NONE, f.opened(DAY));
+        assertEquals(NONE, f.shown(12_345, DAY, NONE));   // the tab not on screen at that moment
+        assertFalse(f.doneOn(DAY));
+        assertEquals(TAB, f.shown(12_346, DAY, TAB));     // the next number on the tab
+    }
+
+    @Test
     public void yesterdaysNumberIsNotTodays() {
         StepFireworks f = fresh();
         f.shown(12_000, DAY, TILE);                       // yesterday evening, already celebrated or not

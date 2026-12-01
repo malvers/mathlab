@@ -4316,9 +4316,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         return StepFireworks.NONE;
     }
 
-    /** Shown and at least partly inside the window (the stopwatch's list may have pushed the tile out). */
+    /**
+     * Shown and at least partly inside the window (the stopwatch's list may have pushed the tile out). Not laid out
+     * yet counts as on screen: on a fresh start Health Connect may answer before the first frame, and the fireworks
+     * wait for the layout anyway (fireworksAround) - else they would wait for the next step or minute.
+     */
     private static boolean onScreen(View v) {
-        return v != null && v.isShown() && v.getGlobalVisibleRect(new Rect());
+        if (v == null || !v.isShown()) return false;
+        return !v.isLaidOut() || v.getGlobalVisibleRect(new Rect());
     }
 
     /**
