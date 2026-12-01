@@ -588,7 +588,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         usageTimer.tolerance = 10
         watchDock()
+        dockKeeper.start()
     }
+
+    /// Keeps the Dock on the LG while it is connected (DockKeeper); with the Dock staying put, the desktop row stays too.
+    private let dockKeeper = DockKeeper()
 
     /// A tool that asks to be kept alive (keepAlive in its menu file) but no longer runs did not quit on purpose - a
     /// tool that quits says so in its file first - so it crashed or was killed: start it again, in the background, at
@@ -656,7 +660,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var handledInset: Int?
     private var sampledInset = -1
     private var sampledAt = Date()
-    /// The watcher asks Doc about Finder only once per launch (each rebuild is a new signature and asks again).
+    /// The watcher asks Doc about Finder only once per launch (signed with a real certificate, a rebuild keeps the answer).
     private var autoAsked = false
 
     /// One cheap look per second (NSScreen only, no AppleScript) plus every screen change; Finder is only
