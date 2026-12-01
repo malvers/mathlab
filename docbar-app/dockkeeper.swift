@@ -11,6 +11,12 @@ import Cocoa
 /// Tools like DockAnchor swallow those mouse events in an event tap instead, which needs Accessibility; a global
 /// mouse monitor plus a cursor warp needs no approval at all. Without the anchor display, or with the Dock on a
 /// side, nothing is watched and everything behaves as before. The Dock can still move *to* the anchor display.
+///
+/// Fetching (Doc, 01.12.2026: "Wenn ich den LG anstecke, sollte die Dock-Bar von Mac auf dem LG kommen, kommt nie"):
+/// macOS leaves the Dock where it is when a display arrives. When the LG appears - plugged in, or already there when
+/// DocBar starts - and the Dock sits on another display, DocBar waits until the LG has settled and the mouse is
+/// still, pushes the pointer against the LG's bottom edge for a moment the way a hand would, and puts it back.
+/// Posting those moves needs Accessibility, asked for once; without it nothing is fetched, as before.
 final class DockKeeper {
     /// The display the Dock belongs to, matched against NSScreen.localizedName.
     static let anchorName = "LG ULTRAWIDE"
@@ -35,7 +41,25 @@ final class DockKeeper {
     private var lastSetBack = Date.distantPast
     private var streak = 0
 
+    /// Fetching: the LG must have been there this long, then the mouse untouched this long (given up after
+    /// `stillWait`); the push itself lasts about 0.75 s, and a second one follows only if the first did not work.
+    static let settle: TimeInterval = 2
+    static let stillFor: TimeInterval = 0.5
+    static let stillWait: TimeInterval = 30
+    static let askedKey = "dockFetchAskedAccessibility"
+    private var anchorPresent = false
+    /// Bumped by every new fetch request and when the LG leaves, so an older pending fetch gives up.
+    private var fetchGeneration = 0
+    /// While DocBar pushes the pointer itself, the edge guard stays out of the way.
+    private var fetching = false
+
     func start() {
+        // Fetching posts mouse moves, which needs Accessibility: ask once, never again on later starts.
+        if !AXIsProcessTrusted(), !UserDefaults.standard.bool(forKey: Self.askedKey) {
+            UserDefaults.standard.set(true, forKey: Self.askedKey)
+            let prompt = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
+            _ = AXIsProcessTrustedWithOptions([prompt: true] as CFDictionary)
+        }
         NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in self?.refresh() }
@@ -49,6 +73,11 @@ final class DockKeeper {
     func refresh() {
         let screens = NSScreen.screens
         let anchor = screens.first { $0.localizedName.contains(Self.anchorName) }
+        let present = anchor != nil && screens.count > 1
+        if present != anchorPresent {
+            anchorPresent = present
+            if present { fetchDock(after: Self.settle) } else { fetchGeneration += 1 }
+        }
         let newZones: [CGRect]
         if let anchor = anchor, screens.count > 1, Self.dockAtBottom() {
             let anchorBounds = CGDisplayBounds(Self.displayID(anchor))
@@ -94,7 +123,7 @@ final class DockKeeper {
     }
 
     private func pointerMoved(_ event: NSEvent) {
-        guard !zones.isEmpty, let p = CGEvent(source: nil)?.location else { return }
+        guard !zones.isEmpty, !fetching, let p = CGEvent(source: nil)?.location else { return }
         // Downward speed in points per move (CG deltas grow downwards); the zone reaches up by `aheadMoves` such moves.
         let down = max(0, event.cgEvent?.getDoubleValueField(.mouseEventDeltaY) ?? 0)
         let ahead = min(down * Self.aheadMoves, Self.maxAhead)
@@ -125,6 +154,93 @@ final class DockKeeper {
         CGWarpMouseCursorPosition(CGPoint(x: p.x, y: y))
         // Re-associating right away avoids the short freeze of the pointer that can follow a warp.
         CGAssociateMouseAndMouseCursorPosition(1)
+    }
+
+    // MARK: fetching the Dock to the LG
+
+    /// Fetches the Dock to the LG after `delay` once the mouse is still; also the debug trigger
+    /// (de.docalvers.docbar.fetchdock). Does nothing when the Dock is there already.
+    func fetchDock(after delay: TimeInterval) {
+        fetchGeneration += 1
+        let generation = fetchGeneration
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            self?.fetchWhenStill(generation, since: Date(), attempt: 1)
+        }
+    }
+
+    private func fetchWhenStill(_ generation: Int, since: Date, attempt: Int) {
+        guard generation == fetchGeneration, !fetching,
+              let anchor = NSScreen.screens.first(where: { $0.localizedName.contains(Self.anchorName) }),
+              NSScreen.screens.count > 1, Self.dockAtBottom(), !Self.dockHides() else { return }
+        guard !Self.dockIsOn(anchor) else { return }
+        guard AXIsProcessTrusted() else { return NSLog("DocBar dock fetch skipped: no Accessibility") }
+        guard Self.mouseIdle() >= Self.stillFor else {
+            guard Date().timeIntervalSince(since) < Self.stillWait else { return NSLog("DocBar dock fetch: mouse never still") }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+                self?.fetchWhenStill(generation, since: since, attempt: attempt)
+            }
+            return
+        }
+        let bounds = CGDisplayBounds(Self.displayID(anchor))
+        fetching = true
+        DispatchQueue.global(qos: .userInteractive).async {
+            Self.pushAgainstBottom(of: bounds)
+            // The Dock slides over in about half a second; then look whether it arrived.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+                guard let self = self else { return }
+                self.fetching = false
+                // Look the LG up afresh: the Dock moving changes the screens, and NSScreen objects may be new.
+                let lg = NSScreen.screens.first { $0.localizedName.contains(Self.anchorName) }
+                if let lg = lg, Self.dockIsOn(lg) {
+                    NSLog("DocBar dock fetched to the LG (attempt %d)", attempt)
+                } else if attempt < 2 {
+                    self.fetchWhenStill(generation, since: Date(), attempt: attempt + 1)
+                } else {
+                    NSLog("DocBar dock fetch failed twice")
+                }
+            }
+        }
+    }
+
+    /// Moves the pointer from 60 pt above the bottom edge down to it and keeps pushing (about 0.75 s in all; in the
+    /// tests 1 s at the edge moved the Dock every time), then puts the pointer back where it was.
+    private static func pushAgainstBottom(of b: CGRect) {
+        guard let saved = CGEvent(source: nil)?.location else { return }
+        let source = CGEventSource(stateID: .hidSystemState)
+        func move(to p: CGPoint, dy: Int64) {
+            guard let e = CGEvent(mouseEventSource: source, mouseType: .mouseMoved,
+                                  mouseCursorPosition: p, mouseButton: .left) else { return }
+            e.setIntegerValueField(.mouseEventDeltaY, value: dy)
+            e.post(tap: .cghidEventTap)
+        }
+        var p = CGPoint(x: b.midX, y: b.maxY - 60)
+        CGWarpMouseCursorPosition(p)
+        move(to: p, dy: 0)
+        for step in 0..<90 {
+            let dy: CGFloat = step < 10 ? 6 : 3   // 10 moves to reach the edge, then 80 pushing against it
+            p.y = min(p.y + dy, b.maxY - 1)
+            move(to: p, dy: Int64(dy))
+            usleep(8_000)
+        }
+        CGWarpMouseCursorPosition(saved)
+        move(to: saved, dy: 0)
+    }
+
+    /// Seconds since the last mouse move, click or scroll.
+    private static func mouseIdle() -> TimeInterval {
+        let kinds: [CGEventType] = [.mouseMoved, .leftMouseDown, .rightMouseDown, .leftMouseDragged, .scrollWheel]
+        return kinds.map { CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: $0) }.min() ?? 0
+    }
+
+    /// The Dock sits on this display when it takes room off its bottom (the same test as DesktopTidy.dockInset).
+    private static func dockIsOn(_ screen: NSScreen) -> Bool {
+        screen.visibleFrame.minY - screen.frame.minY >= CGFloat(DesktopTidy.minDockInset)
+    }
+
+    /// A hiding Dock takes no room anywhere, so where it sits cannot be told: then nothing is fetched.
+    private static func dockHides() -> Bool {
+        CFPreferencesAppSynchronize("com.apple.dock" as CFString)
+        return CFPreferencesGetAppBooleanValue("autohide" as CFString, "com.apple.dock" as CFString, nil)
     }
 
     private static func dockAtBottom() -> Bool {

@@ -573,6 +573,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("de.docalvers.docbar.tidy"), object: nil, queue: .main
         ) { [weak self] _ in self?.tidyDesktop() }
+        // Fetching the Dock to the LG without plugging it in again (test / debug trigger).
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("de.docalvers.docbar.fetchdock"), object: nil, queue: .main
+        ) { [weak self] _ in self?.dockKeeper.fetchDock(after: 0.3) }
 
         launchCompanionTools()
         refreshIcon(loadApps())
