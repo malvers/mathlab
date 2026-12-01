@@ -135,19 +135,21 @@
     const terminKey = t => [t.date, t.title || '', t.who || ''].join('|');
 
     /* One own appointment (Coaching etc.) as a tile, placed like a lesson by layoutColumns.
-       { date, startTime, endTime, title, who, da } - stundenplan.html has the full name in who,
-       the public meinplan.html only what the publisher lets out (first names). Look: .tt-termin.
+       { date, startTime, endTime, title, who, slot, da } - stundenplan.html has the full name in who;
+       the public meinplan.html gets no name at all, a person's appointment comes as slot: true
+       (tools/webuntis.js publishPlan, Doc, 01.12.2026) and keeps the look of a slot. Look: .tt-termin.
        The title is a pill; where the page keeps "war da" ticks (da true/false, stundenplan.html)
        it is a button, φ-filled once ticked (Doc, 02.11.2026). */
     function terminTile(it, y, scale) {
         const t = it.l, a = toMin(t.startTime), b = toMin(t.endTime);
+        const person = !!(t.who || t.slot);    // a person's slot, named or anonymous - not a block (IA)
         const el = document.createElement('div');
-        el.className = 'tt-lesson tt-termin' + (t.who ? '' : ' tt-block') + (it.back ? ' back' : '');
+        el.className = 'tt-lesson tt-termin' + (person ? '' : ' tt-block') + (it.back ? ' back' : '');
         el.style.top = y(a) + 'px';
         el.style.height = Math.max(16, (b - a) * scale - 3) + 'px';
         /* a slot on a backdrop keeps clear of its edges, left and right (Doc, 02.11.2026: "rechts mehr
            Luft"), and every person's slot is that narrow, on a backdrop or not ("außerhalb auch so schmal") */
-        const inset = it.over || t.who ? 10 : 0;
+        const inset = it.over || person ? 10 : 0;
         el.style.left = 'calc(' + (it.col * 100 / it.of) + '% + ' + (3 + inset) + 'px)';
         el.style.width = 'calc(' + (100 / it.of) + '% - ' + (6 + 2 * inset) + 'px)';
         const part = (cls, text, tag) => {
@@ -158,8 +160,8 @@
             return s;
         };
         // a block (IA) says when it ends too - a person's slot is always 15 min and short of room (Doc, 02.11.2026)
-        part('tt-termin-time', hhmm(t.startTime) + (t.who ? '' : '–' + hhmm(t.endTime)));
-        const who =part('tt-termin-who', t.who ? '' : t.title || 'Termin');
+        part('tt-termin-time', hhmm(t.startTime) + (person ? '' : '–' + hhmm(t.endTime)));
+        const who =part('tt-termin-who', person ? '' : t.title || 'Termin');
         if (t.who) {
             // first name and surname apart: short of room the first name gives way, the surname stays
             const cut = t.who.trim().lastIndexOf(' ');
@@ -173,7 +175,7 @@
             if (cut > 0) name('tt-fn', t.who.trim().slice(0, cut));
             name('tt-ln', t.who.trim().slice(cut + 1));
         }
-        if (t.who && t.title) {
+        if (person && t.title) {
             const tick = typeof t.da === 'boolean';
             const pill = part('tt-termin-what', t.title, tick ? 'button' : 'span');
             if (tick) {
