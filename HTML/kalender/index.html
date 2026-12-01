@@ -617,6 +617,9 @@
         .dlg-btns a { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; text-decoration: none; }
         .dlg-btns a svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
         .dlg-btns .wide { flex-basis: 100%; }
+        /* a button never narrower than its label (a lesson's "Stoffverteilungsplan", "Stundenplan"): the row shares out
+           while the labels fit, a narrow phone stacks the buttons instead of cutting a word */
+        .dlg-btns .fit { min-width: max-content; }
         .dlg-btns button.yes, .dlg-btns a.yes { background: var(--lambda); color: var(--on-lambda); border: 0; }
         .dlg-btns button.danger { background: rgb(var(--c-red)); color: var(--ink-light); border: 0; }
         .dlg-btns button.left { flex: 0 0 auto; margin-right: auto; }
@@ -1468,6 +1471,8 @@
             const remTitle = t => String(t || '').replace(/^\s*Erinnerung\s*[:–-]\s*/i, '') || String(t || '');
             // Material Icons (Apache 2.0): "menu_book" - the lesson's Stoffverteilungsplan
             const ICON_PLAN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>';
+            // Material Icons (Apache 2.0): "calendar_view_week" - Doc's timetable (meinplan.html, K.timetablePath)
+            const ICON_WEEK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM8 18H4V6h4v12zm6 0h-4V6h4v12zm6 0h-4V6h4v12z"/></svg>';
 
             /* The Stoffverteilungsplan lives on docalvers.de (and on localhost while testing); the phone app on
                doc-kalender.pages.dev has no copy of it, so from there the links and the map go to docalvers.de.
@@ -2684,7 +2689,8 @@
             /* a tapped occurrence: an appointment opens the editor; a lesson or a mirrored Google / Outlook appointment
                only says what it is - Untis, Google or Outlook owns it, and the next mirror would undo a change here */
             /* guest mode: the guest's own entries open the editor (while writing is on); Doc's appointments and the "Schule"
-               blocks only say what and when - the database already left out what is not to be seen */
+               blocks only say what and when - the database already left out what is not to be seen. No "Stundenplan"
+               button here: meinplan.html (K.timetablePath) shows classes, rooms and first names, more than the share lets out */
             function guestOcc(occ) {
                 const ev = occ.ev;
                 if (ev.kind === 'own' && guestCanWrite()) { openEditor({ occ }); return; }
@@ -2725,11 +2731,14 @@
                 else if (l.code === 'irregular') lines.push('Geändert (Vertretung oder Verlegung).');
                 if (l.note) lines.push(...(/^coaching/i.test(l.subject) ? ['', ...l.note.split(' · ')] : [l.note]));
                 lines.push('', 'Aus dem Stundenplan (Untis).');
-                // a lesson with a plan: its Stoffverteilungsplan at this week, first and focused (Enter opens it)
-                const plan = svpUrl(l);
+                // a lesson with a plan: its Stoffverteilungsplan at this week, first and focused (Enter opens it), and next
+                // to it Doc's timetable at this week (Doc, 01.12.2026: "click in Schule ... Goto"); without a plan
+                // (coaching, IA) the timetable leads
+                const plan = svpUrl(l), week = SVP_ORIGIN + K.timetablePath(occ.start);
                 ask(lines.join('\n'), plan
-                    ? [{ label: 'Stoffverteilungsplan', href: plan, icon: ICON_PLAN, cls: 'yes wide' }, { label: 'OK', value: null }]
-                    : [{ label: 'OK', value: null, cls: 'yes' }]);
+                    ? [{ label: 'Stoffverteilungsplan', href: plan, icon: ICON_PLAN, cls: 'yes fit' },
+                        { label: 'Stundenplan', href: week, icon: ICON_WEEK, cls: 'fit' }, { label: 'OK', value: null, cls: 'wide' }]
+                    : [{ label: 'Stundenplan', href: week, icon: ICON_WEEK, cls: 'yes fit' }, { label: 'OK', value: null }]);
             }
 
             function setView(v) {

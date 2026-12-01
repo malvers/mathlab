@@ -577,6 +577,17 @@
         return hit.page + '?kw=' + isoWeek(new Date(y, m - 1, d)) + (g ? '&g=' + encodeURIComponent(String(g).replace(/[^A-Za-z0-9-]+/g, '_')) : '');
     }
 
+    /* Doc's timetable at the week of a day, as a path from the site's root (Doc, 01.12.2026: "click in Schule im
+       Kalender ... Goto. Nicht Foto"): meinplan.html, the page stundenplan.html publishes his own lessons to (table
+       svp_public_plan, read without a login) - it opens on every device, while stundenplan.html wants the SVP
+       passphrase and its week files (plandaten/) live on Doc's Mac only. ?w= is the week's Monday as YYYYMMDD; a week
+       not published there falls back to the running one. It shows classes, rooms and the coaching's first names, so
+       it is for Doc's own view only, never the guest's. */
+    function timetablePath(d) {
+        const mon = addDays(startOfDay(d), -((d.getDay() + 6) % 7));
+        return '/svp/meinplan.html?w=' + ymd(mon).replace(/-/g, '');
+    }
+
     /* the subject as Solita says it */
     function subjectSpoken(s) {
         const t = String(s || '').trim();
@@ -645,7 +656,7 @@
         parseRule, occurrences, expand, remindOf, reminders,
         parseIcs, unzipIcs, parseQuick,
         spokenSentence, spokenTime, spokenIn,
-        lessonBlocks, coachingBlocks, terminBlocks, lessonTitle, lessonSentence, subjectSpoken, svpPlanPath,
+        lessonBlocks, coachingBlocks, terminBlocks, lessonTitle, lessonSentence, subjectSpoken, svpPlanPath, timetablePath,
         easterSunday, holidaysSN, holidayOf
     };
 });
