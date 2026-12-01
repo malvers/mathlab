@@ -8,8 +8,12 @@ import org.junit.Test;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class StepsTest {
     private static final ZoneId BERLIN = ZoneId.of("Europe/Berlin");
@@ -75,6 +79,92 @@ public class StepsTest {
         assertEquals("≈ 0,1 km", Steps.kmText(100, step));     // 74.7 m
         assertEquals("≈ 12,3 km", Steps.kmText(16466, step));  // 12.300 km
         assertEquals(0, Steps.km(-5, step), 0);
+    }
+
+    // ---------- the walking's kcal (net, ACSM's horizontal term) - every body here is made up ----------
+
+    /** a made-up step length (Testmann, 180 cm, 0.747 m) and a made-up body of 70 kg - nobody's real values */
+    private static final double STEP = 0.747, KG = 70.0;
+
+    @Test
+    public void halfAKilocaloriePerKiloAndKilometre() {
+        // 0.1 mL O2 per kg and metre x 5 kcal per litre O2 = 0.5 kcal per kg and km
+        assertEquals(0.5, Steps.KCAL_PER_KG_KM, 1e-12);
+        assertEquals(35.0, Steps.kcal(Math.round(1000 / STEP), STEP, KG), 0.05);   // 1 km at 70 kg = 35 kcal
+    }
+
+    @Test
+    public void kcalOfADay() {
+        assertEquals(261.45, Steps.kcal(10000, STEP, KG), 1e-9);   // 7.47 km x 70 kg x 0.5
+        assertEquals("≈ 261 kcal", Steps.kcalText(10000, STEP, KG));
+        assertEquals("≈ 261 kcal (Gehen)", Steps.kcalLabelled(10000, STEP, KG));
+        assertEquals("≈ 224 kcal", Steps.kcalText(10000, STEP, 60.0));   // a lighter body burns less: 224.1
+        assertEquals("≈ 1.307 kcal", Steps.kcalText(50000, STEP, KG));    // German grouping (1307.25)
+        assertEquals("", Steps.kcalHint(STEP, KG));                         // nothing missing
+    }
+
+    @Test
+    public void zeroStepsZeroKcal() {
+        assertEquals(0, Steps.kcal(0, STEP, KG), 0);
+        assertEquals("≈ 0 kcal", Steps.kcalText(0, STEP, KG));   // shown like "≈ 0,0 km", not hidden
+        assertEquals(0, Steps.kcal(-5, STEP, KG), 0);
+        assertEquals("≈ 0 kcal", Steps.kcalText(14, STEP, KG));   // 0.37 kcal rounds to 0
+        assertEquals("≈ 1 kcal", Steps.kcalText(20, STEP, KG));   // 0.52 kcal
+    }
+
+    @Test
+    public void noWeightNoKcalButAHint() {
+        assertEquals(0, Steps.kcal(10000, STEP, 0), 0);
+        assertEquals("", Steps.kcalText(10000, STEP, 0));
+        assertEquals("", Steps.kcalLabelled(10000, STEP, 0));
+        assertEquals("", Steps.kcalText(10000, STEP, -1));
+        assertTrue(Steps.kcalHint(STEP, 0).contains("Gewicht fehlt"));
+        assertTrue(Steps.kcalHint(0, 0).contains("Gewicht fehlt"));   // both missing: the weight first
+    }
+
+    @Test
+    public void noHeightNoKcalButAHint() {
+        assertEquals(0, Steps.kcal(10000, 0, KG), 0);
+        assertEquals("", Steps.kcalText(10000, 0, KG));
+        assertTrue(Steps.kcalHint(0, KG).contains("Größe fehlt"));
+    }
+
+    /** a made-up weigh-in on day d of November 2026 at h:min in Berlin, of {@code centiKg} x 10 g */
+    private static Weighings.Weighing weighIn(int d, int h, int min, int centiKg) {
+        return new Weighings.Weighing(ZonedDateTime.of(2026, 11, d, h, min, 0, 0, BERLIN).toInstant().toEpochMilli(),
+                centiKg, 0);
+    }
+
+    @Test
+    public void eachDayTakesTheWeightOfItsTime() {
+        List<Weighings.Weighing> newestFirst = Arrays.asList(
+                weighIn(30, 18, 0, 6850), weighIn(25, 7, 0, 6900), weighIn(20, 7, 0, 7000));
+        assertEquals(68.5, Steps.weightOn(newestFirst, LocalDate.of(2026, 11, 30), BERLIN), 1e-9);
+        assertEquals(68.5, Steps.weightOn(newestFirst, LocalDate.of(2026, 12, 1), BERLIN), 1e-9);   // today: newest
+        assertEquals(69.0, Steps.weightOn(newestFirst, LocalDate.of(2026, 11, 27), BERLIN), 1e-9);
+        assertEquals(69.0, Steps.weightOn(newestFirst, LocalDate.of(2026, 11, 25), BERLIN), 1e-9);  // its own day
+        assertEquals(70.0, Steps.weightOn(newestFirst, LocalDate.of(2026, 11, 19), BERLIN), 1e-9);  // before all: the first
+        // the order of the list does not matter
+        List<Weighings.Weighing> mixed = Arrays.asList(newestFirst.get(1), newestFirst.get(2), newestFirst.get(0));
+        assertEquals(69.0, Steps.weightOn(mixed, LocalDate.of(2026, 11, 27), BERLIN), 1e-9);
+    }
+
+    @Test
+    public void theDayEndsAtLocalMidnight() {
+        List<Weighings.Weighing> late = Arrays.asList(weighIn(26, 0, 10, 6800), weighIn(25, 23, 30, 6900),
+                weighIn(20, 7, 0, 7000));
+        assertEquals(69.0, Steps.weightOn(late, LocalDate.of(2026, 11, 25), BERLIN), 1e-9);   // 23:30 still counts
+        assertEquals(68.0, Steps.weightOn(late, LocalDate.of(2026, 11, 26), BERLIN), 1e-9);   // 00:10 the next day
+    }
+
+    @Test
+    public void noWeighInNoWeight() {
+        assertEquals(0, Steps.weightOn(null, LocalDate.of(2026, 12, 1), BERLIN), 0);
+        assertEquals(0, Steps.weightOn(new ArrayList<>(), LocalDate.of(2026, 12, 1), BERLIN), 0);
+        assertEquals(0, Steps.weightOn(Arrays.asList(weighIn(30, 7, 0, 0)), LocalDate.of(2026, 12, 1), BERLIN), 0);
+        // a weigh-in without a weight is passed over, the one before it counts
+        assertEquals(70.0, Steps.weightOn(Arrays.asList(weighIn(30, 7, 0, 0), weighIn(20, 7, 0, 7000)),
+                LocalDate.of(2026, 12, 1), BERLIN), 1e-9);
     }
 
     @Test

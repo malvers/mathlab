@@ -128,6 +128,72 @@ final class Steps {
         return stepM <= 0 ? "" : String.format(Locale.GERMANY, "≈ %.1f km", km(steps, stepM));
     }
 
+    /**
+     * The calories of the steps (Doc, 01.12.2026: "Kannst du noch die Kalorien mit ausrechnen?") - NET kcal, only what
+     * the walking burns on top of resting, from the horizontal term of ACSM's walking equation (ACSM's Guidelines for
+     * Exercise Testing and Prescription, metabolic equations: VO2 = 0.1 x speed + 1.8 x speed x grade + 3.5, in
+     * mL O2/kg/min with the speed in m/min). Its first term, 0.1 mL O2 per kg and metre, is the cost of the distance
+     * itself; with ACSM's 5 kcal per litre of O2 that is 0.1 x 1000 / 1000 x 5 = 0.5 kcal per kg and km - the familiar
+     * "net about 0.5 kcal/kg/km" of walking on the level. Checked against measurement: ACSM's equation predicted the
+     * cost of walking 1600 m within about 4 % (Hall et al. 2004, Med Sci Sports Exerc 36:2128-2134, doi
+     * 10.1249/01.mss.0000147584.87788.0e).
+     *
+     * Net, not gross: the resting term (+3.5 = 1 MET) runs per minute and needs the walking time, which a day's sum of
+     * steps does not have - and it is burned anyway, walking or not. So these kcal are NOT comparable with the day
+     * totals of Google Fit or Health Connect, which include the basal metabolic rate. Limits of the estimate: the
+     * equation holds for 50-100 m/min (3-6 km/h, everyday walking); hills and stairs (the grade term) and brisk walking
+     * above that cost more, so it rather underestimates.
+     */
+    static final double O2_ML_PER_KG_M = 0.1, KCAL_PER_L_O2 = 5.0;
+    static final double KCAL_PER_KG_KM = O2_ML_PER_KG_M * KCAL_PER_L_O2;   // = 0.5
+
+    /** The net kcal of {@code steps} steps of {@code stepM} metres for a body of {@code kg}; 0 when one is missing. */
+    static double kcal(long steps, double stepM, double kg) {
+        return kg <= 0 ? 0 : KCAL_PER_KG_KM * kg * km(steps, stepM);
+    }
+
+    /**
+     * "≈ 261 kcal", whole kcal with German grouping ("≈ 1.307 kcal"); "" without a step length (no height in the
+     * profile) or without a weight (no weigh-in yet) - DocFit shows no kcal rather than guessing a body.
+     */
+    static String kcalText(long steps, double stepM, double kg) {
+        return stepM <= 0 || kg <= 0 ? "" : "≈ " + number(Math.round(kcal(steps, stepM, kg))) + " kcal";
+    }
+
+    /** The label where there is room: "≈ 261 kcal (Gehen)" - the walking's own kcal, not the day's total. */
+    static String kcalLabelled(long steps, double stepM, double kg) {
+        String k = kcalText(steps, stepM, kg);
+        return k.isEmpty() ? "" : k + " (Gehen)";
+    }
+
+    /**
+     * What is missing for the kcal, said instead of a made-up number: the weight first (no weigh-in yet), then the
+     * height (the step length); "" when both are there.
+     */
+    static String kcalHint(double stepM, double kg) {
+        if (kg <= 0) return "kcal (Gehen): Gewicht fehlt – einmal auf die Waage";
+        if (stepM <= 0) return "kcal (Gehen): Größe fehlt – Zahnrad › Profil";
+        return "";
+    }
+
+    /**
+     * The weight for the kcal of {@code day}: the newest weigh-in made before that day ended (today: simply the newest
+     * one), so an old day keeps the weight of its time; for a day before the first weigh-in the first one. 0 without
+     * any weigh-in. The list's order does not matter. The weights come from the phone's list, never from the code.
+     */
+    static double weightOn(List<Weighings.Weighing> weighings, LocalDate day, ZoneId zone) {
+        if (weighings == null || day == null) return 0;
+        long end = day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli();
+        Weighings.Weighing before = null, first = null;
+        for (Weighings.Weighing w : weighings) {
+            if (w == null || w.centiKg <= 0) continue;
+            if (w.time < end && (before == null || w.time > before.time)) before = w;
+            if (first == null || w.time < first.time) first = w;
+        }
+        Weighings.Weighing pick = before != null ? before : first;
+        return pick == null ? 0 : pick.kg();
+    }
+
     /** "7.432", "12.345" - German grouping, as everywhere in DocFit. */
     static String number(long n) {
         return String.format(Locale.GERMANY, "%,d", n);

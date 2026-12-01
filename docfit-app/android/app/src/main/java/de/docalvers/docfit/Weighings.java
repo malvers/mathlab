@@ -272,6 +272,11 @@ final class Weighings {
         return list.get(i);
     }
 
+    /** All weigh-ins as stored (newest first), read-only - e.g. the weight for the kcal of the steps. */
+    List<Weighing> all() {
+        return java.util.Collections.unmodifiableList(list);
+    }
+
     void insert(int i, Weighing w) {
         list.add(Math.max(0, Math.min(i, list.size())), w);
         save();

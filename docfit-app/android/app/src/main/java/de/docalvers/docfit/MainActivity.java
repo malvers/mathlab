@@ -219,7 +219,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (the tile's
     // number, LiveSteps), the request for a missing permission, and the list of days (StepDays, kept on the phone)
     private View stepsPage, stepsAsk;
-    private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsDaysEmpty;
+    private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsKcal, stepsDaysEmpty;
     private Button stepsAskBtn;
     private DigitsView stepsBig;
     private StepsAdapter stepsAdapter;
@@ -3068,9 +3068,18 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             List<StepDays.Day> days = stepDays.oldestFirst();
             List<History.Point> pts = Trends.since(Trends.steps(days, today, stepsToday(), zone), from);
             List<History.Point> means = Trends.since(Trends.stepMeans(days, today, zone), from);
+            // under the head the newest day's walking kcal, at the weight of that day (or what is missing for them)
+            String kcal = "";
+            if (!pts.isEmpty()) {
+                History.Point last = pts.get(pts.size() - 1);
+                LocalDate day = Instant.ofEpochMilli(last.time).atZone(zone).toLocalDate();
+                double kg = stepKg(day);
+                kcal = Steps.kcalLabelled(Math.round(last.value), stepLength(), kg);
+                if (kcal.isEmpty()) kcal = Steps.kcalHint(stepLength(), kg);
+            }
             histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
                     pts.isEmpty() ? "–" : stepsHead(Math.round(pts.get(pts.size() - 1).value)),
-                    new String[]{"Tage", "Ø 7 Tage"});
+                    kcal, new String[]{"Tage", "Ø 7 Tage"});
         }
 
         if (person == 0) {   // the stopwatch is Doc's
@@ -3103,6 +3112,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /** ... with the words of the legend under a chart of two series ({@code words}: first line, second line). */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
                           List<History.Goal> goals, int decimals, String now, String[] words) {
+        histCard(title, pts, second, scale, goals, decimals, now, null, words);
+    }
+
+    /**
+     * ... and a small muted line right under the head's value ({@code nowUnder}, e.g. the steps' "≈ 261 kcal (Gehen)"
+     * where the head is full); none when null or empty.
+     */
+    private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
+                          List<History.Goal> goals, int decimals, String now, String nowUnder, String[] words) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(CARD, 12));
@@ -3118,6 +3136,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         v.setPadding(dp(8), 0, 0, 0);
         head.addView(v);
         card.addView(head);
+        if (nowUnder != null && !nowUnder.isEmpty()) {
+            TextView u = text(nowUnder, 12, MUTED, false);
+            u.setGravity(Gravity.END);
+            u.setMaxLines(1);
+            u.setEllipsize(TextUtils.TruncateAt.END);
+            card.addView(u, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         if (pts.isEmpty()) {
             TextView none = text("Keine Werte in diesem Zeitraum.", 13, MUTED, false);
             none.setPadding(0, dp(6), 0, dp(2));
@@ -4242,6 +4267,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "")
                 + (km.isEmpty() ? "" : " · " + km);
         showSteps("Schritte heute", line, Steps.number(n), "Ziel " + Steps.number(Steps.GOAL));
+        // the walking's kcal muted behind the title (Doc, 01.12.2026: "die Kalorien mit ausrechnen") - the second
+        // line is full with the mean and the km; nothing without a weight or a height (the tab says what is missing)
+        String kcal = Steps.kcalText(n, stepLength(), stepKg(LocalDate.now()));
+        if (!kcal.isEmpty()) stepsRow.day.setText(muteTail("Schritte heute", " · " + kcal));
         stepsRow.value.setTextColor(pal.stepInk(n));   // red over orange to green at the goal (Palette.stepInk)
         paintStepsHead();
         // today's row of the tab's list counts along with the big number
@@ -4480,6 +4509,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(2);
         page.addView(stepsKm, lp);
+        // the walking's kcal under the distance ("≈ 261 kcal (Gehen)", Steps.kcal), or what is missing for them
+        stepsKcal = text("", 16, TEXT, false);
+        stepsKcal.setGravity(Gravity.CENTER);
+        stepsKcal.setMaxLines(2);
+        stepsKcal.setVisibility(View.GONE);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(2);
+        page.addView(stepsKcal, lp);
         stepsLine = text("", 14, MUTED, false);
         stepsLine.setGravity(Gravity.CENTER);
         stepsLine.setMaxLines(2);
@@ -4510,6 +4547,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (stepsBig == null) return;
         String goal = "Ziel " + Steps.number(Steps.GOAL);
         stepsKm.setVisibility(View.GONE);
+        stepsKcal.setVisibility(View.GONE);
         if (!Steps.supported()) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
@@ -4526,6 +4564,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String km = n >= 0 ? Steps.kmText(n, stepLength()) : "";
         stepsKm.setText(km);
         stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
+        if (n >= 0) {   // the kcal, or - without a weight or a height - a muted word on what is missing
+            double kg = stepKg(LocalDate.now());
+            String kcal = Steps.kcalLabelled(n, stepLength(), kg);
+            boolean hint = kcal.isEmpty();
+            stepsKcal.setText(hint ? Steps.kcalHint(stepLength(), kg) : kcal);
+            stepsKcal.setTextColor(hint ? MUTED : TEXT);
+            stepsKcal.setTextSize(TypedValue.COMPLEX_UNIT_SP, hint ? 14 : 16);
+            stepsKcal.setVisibility(stepsKcal.getText().length() == 0 ? View.GONE : View.VISIBLE);
+        }
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsLine.setText(stepsProblem != null ? stepsProblem
@@ -4627,7 +4674,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (stepsDaysEmpty != null) stepsDaysEmpty.setVisibility(stepRows.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    /** The head of the steps card in "Verlauf": the newest day's steps and, with a height in the profile, its km. */
+    /**
+     * The head of the steps card in "Verlauf": the newest day's steps and, with a height in the profile, its km (its
+     * kcal go in the small line under it - the head has no room for them).
+     */
     private String stepsHead(long n) {
         String km = Steps.kmText(n, stepLength());
         return Steps.number(n) + (km.isEmpty() ? "" : " · " + km);
@@ -4638,6 +4688,18 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         return Steps.stepLength(profiles[0]);
     }
 
+    /** Doc's weight on {@code day} for the kcal of his steps, from his weigh-ins (Steps.weightOn); 0 without any. */
+    private double stepKg(LocalDate day) {
+        return lists[0] == null ? 0 : Steps.weightOn(lists[0].all(), day, ZoneId.systemDefault());
+    }
+
+    /** "head tail" with the tail in the muted ink - a quiet extra at the end of a line. */
+    private CharSequence muteTail(String head, String tail) {
+        SpannableString s = new SpannableString(head + tail);
+        s.setSpan(new ForegroundColorSpan(MUTED), head.length(), s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
+    }
+
     /** Today's number as shown (Health Connect's sum plus the step sensors), else the stored one; -1 when unknown. */
     private long stepsToday() {
         return Math.max(stepsShown, stepDays.get(LocalDate.now()));
@@ -4646,7 +4708,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * One day of the "Schritte" tab: the date (today "· heute"), under it "Ziel erreicht" in phi green or how much of
      * the goal it reached, on the right the steps - from red over orange to green at the goal, as on the tile - and
-     * small under them the distance ("≈ 5,3 km", from the profile's height; none without it).
+     * small under them the distance ("≈ 5,3 km", from the profile's height; none without it) and the walking's kcal
+     * ("≈ 261 kcal", net, Steps.kcal; none without a weigh-in).
      */
     private final class StepsAdapter extends RecyclerView.Adapter<Row> {
         @NonNull
@@ -4669,9 +4732,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             r.sub.setTextColor(reached ? PHI : MUTED);
             r.value.setText(Steps.number(n));
             r.value.setTextColor(pal.stepInk(n));
-            // the day's distance small under the steps - for the whole list or not at all (no height in the profile)
+            // the day's distance and its walking kcal small under the steps ("≈ 7,5 km · ≈ 261 kcal") - the km for the
+            // whole list or not at all (no height in the profile), the kcal only with a weigh-in (the weight of that day)
             String km = Steps.kmText(n, stepLength());
-            r.under.setText(km);
+            String kcal = Steps.kcalText(n, stepLength(), stepKg(d.date));
+            r.under.setText(km.isEmpty() || kcal.isEmpty() ? km : km + " · " + kcal);
             r.under.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
         }
 
