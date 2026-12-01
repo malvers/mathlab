@@ -230,6 +230,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private long stepsShown = -1;
     private String stepsProblem;
     private boolean stepDaysReading;
+    // the small fireworks from 10,000 steps on (Doc, 01.12.2026: "Bei 10.000 soll es dann noch kleine
+    // Mini-Feuerwerke geben"): one view over all pages, gone while nothing plays; StepFireworks says when (once a day)
+    private FireworksView fireworks;
+    private StepFireworks stepParty = new StepFireworks(Steps.FIREWORKS, null);
+    private FrameLayout pagesBox;
+    private View fireworksWaiting;   // the target waiting for its layout before the fireworks play (null = none)
     private long runStart;          // wall clock of the start, 0 = not running
     private LastRun last = LastRun.NONE;   // the last stopped run, shown until the next start or a reset
     private long lastChange;
@@ -399,6 +405,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         fasts = fastLists[person];
         renameExerciseKeys();
         stepDays = StepDays.parse(prefs.getString(StepDays.KEY, null));
+        stepParty = new StepFireworks(Steps.FIREWORKS, prefs.getString(StepFireworks.KEY, null));
         kind = Entries.kindOrDefault(prefs.getString("kind", null));
         scale = new ScaleLink(this, this);
         bp = new BpLink(this, this);
@@ -456,6 +463,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         refreshSteps();   // read again whenever DocFit comes to the front - never in the background
         updateStepsLive();
         if (tab == TAB_STEPS) ui.post(this::askStepsOnce);
+        if (tab == TAB_STEPS) celebrate(stepParty.opened(LocalDate.now()));   // 10,000 reached: once a day
         if (tab == TAB_HIST) refreshHist();
         if (fastWeb != null) fastWeb.onResume();
         applyFastingChrome();   // the phone may have been turned while another app was in front
@@ -472,6 +480,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         sync.foreground(false);
         if (listener != null) listener.stop();
         stopStepsLive();   // the step sensors only while DocFit is in front
+        stopFireworks();
         scale.stop();
         if (!bp.isPairing()) bp.stop();   // Android's "Koppeln?" question pauses DocFit - the pairing goes on
         refresh();
@@ -2043,6 +2052,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     private void showTab(int which) {
         if (which == TAB_FAST && tab != TAB_FAST) backTab = tab;
+        if (which != tab) stopFireworks();   // the fireworks belong to the page they went off on
         if (which != TAB_WATCH && pickedRun != 0) {
             pickedRun = 0;
             if (adapter != null) adapter.notifyDataSetChanged();
@@ -2062,6 +2072,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             paintStepsHead();   // the profile's height may have changed meanwhile (the distance)
             relistStepDays();
             ui.post(this::askStepsOnce);
+            if (resumed) celebrate(stepParty.opened(LocalDate.now()));   // 10,000 reached: once a day (onResume too)
         }
         fastPage.setVisibility(which == TAB_FAST ? View.VISIBLE : View.GONE);
         if (which == TAB_FAST) {
@@ -2173,6 +2184,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         fastCol.addView(fastWebBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         fastPage.addView(fastCol, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         pages.addView(fastPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // the fireworks on top of every page - never clickable, gone while nothing plays
+        fireworks = new FireworksView(this);
+        pages.addView(fireworks, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        pagesBox = pages;
         col.addView(pages, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         // "Gelöscht … Rückgängig", for a few seconds after a swipe
@@ -4221,11 +4236,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String goal = "Ziel " + Steps.number(Steps.GOAL);
         if (!Steps.supported()) {
             showSteps("Schritte", "erst ab Android 14", "–", "");
+            stepsRow.value.setGlitter(null);
             paintStepsHead();
             return;
         }
         if (!Steps.allowed(this)) {
             showSteps("Schritte freigeben", "tippen – Health Connect fragt", "–", goal);
+            stepsRow.value.setGlitter(null);
             paintStepsHead();
             paintStepsAsk();
             return;
@@ -4246,6 +4263,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             public void onStepsFailed(String why) {
                 stepsProblem = why;
                 showSteps("Schritte", why, "–", goal);
+                stepsRow.value.setGlitter(null);
                 paintStepsHead();
             }
         });
@@ -4272,12 +4290,75 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String kcal = Steps.kcalText(n, stepLength(), stepKg(LocalDate.now()));
         if (!kcal.isEmpty()) stepsRow.day.setText(muteTail("Schritte heute", " · " + kcal));
         stepsRow.value.setTextColor(pal.stepInk(n));   // red over orange to green at the goal (Palette.stepInk)
+        // from the goal on the number glitters in gold (Doc, 01.12.2026: "über 8000 Schritte ... soll die Zahl glitzern")
+        stepsRow.value.setGlitter(Steps.reached(n) ? pal.glitter : null);
         paintStepsHead();
         // today's row of the tab's list counts along with the big number
         if (tab == TAB_STEPS && stepsAdapter != null) {
             if (!stepRows.isEmpty() && stepRows.get(0).date.equals(LocalDate.now())) stepsAdapter.notifyItemChanged(0);
             else relistStepDays();
         }
+        // over 10,000 while the steps are on screen: the small fireworks (once a day, StepFireworks)
+        celebrate(stepParty.shown(n, LocalDate.now(), stepsOnScreen()));
+    }
+
+    /** The fireworks gone at once, also one still waiting for its layout. */
+    private void stopFireworks() {
+        fireworksWaiting = null;
+        if (fireworks != null) fireworks.stop();
+    }
+
+    /** What of the steps is on screen now: the "Schritte" tab's number, the step tile, or nothing (StepFireworks). */
+    private int stepsOnScreen() {
+        if (!resumed) return StepFireworks.NONE;
+        if (tab == TAB_STEPS && onScreen(stepsBig)) return StepFireworks.TAB;
+        if (tab == TAB_WATCH && onScreen(stepsRow.itemView)) return StepFireworks.TILE;
+        return StepFireworks.NONE;
+    }
+
+    /** Shown and at least partly inside the window (the stopwatch's list may have pushed the tile out). */
+    private static boolean onScreen(View v) {
+        return v != null && v.isShown() && v.getGlobalVisibleRect(new Rect());
+    }
+
+    /**
+     * The small fireworks where StepFireworks said (Doc, 01.12.2026: "Bei 10.000 ... kleine Mini-Feuerwerke"): around
+     * the big number of the "Schritte" tab or around the step tile, about 2.5 s, once - and the day is kept, so they
+     * come again only tomorrow.
+     */
+    private void celebrate(int where) {
+        if (where == StepFireworks.NONE) return;
+        prefs.edit().putString(StepFireworks.KEY, stepParty.stored()).apply();
+        if (where == StepFireworks.TAB) fireworksAround(stepsBig, 34);   // up over the label, down over km and kcal
+        else fireworksAround(stepsRow.itemView, 14);
+    }
+
+    /**
+     * Plays the fireworks with their bursts in the box of {@code target}, {@code growDp} higher and lower - as soon as
+     * the target is laid out (a tab that has just been opened is measured only before its next frame).
+     */
+    private void fireworksAround(View target, int growDp) {
+        if (fireworks == null || pagesBox == null || target == null) return;
+        if (!target.isLaidOut() || target.isLayoutRequested()) {
+            fireworksWaiting = target;
+            target.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    target.getViewTreeObserver().removeOnPreDrawListener(this);
+                    // not when the tab was left or DocFit went to the background meanwhile
+                    if (fireworksWaiting == target && target.isLaidOut()) fireworksAround(target, growDp);
+                    return true;
+                }
+            });
+            return;
+        }
+        fireworksWaiting = null;
+        int[] at = new int[2], box = new int[2];
+        target.getLocationInWindow(at);
+        pagesBox.getLocationInWindow(box);
+        float left = at[0] - box[0], top = at[1] - box[1];
+        fireworks.play(left, top - dp(growDp), left + target.getWidth(), top + target.getHeight() + dp(growDp),
+                pal.sparks);
     }
 
     /** Health Connect's sum anew, without the week and quietly: a failure leaves the tile as it is. */
@@ -4551,12 +4632,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (!Steps.supported()) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
+            stepsBig.setGlitter(null);
             stepsLine.setText("Schritte erst ab Android 14");
             return;
         }
         if (!Steps.allowed(this)) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
+            stepsBig.setGlitter(null);
             stepsLine.setText(goal);
             return;
         }
@@ -4575,6 +4658,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
+        stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
         stepsLine.setText(stepsProblem != null ? stepsProblem
                 : goal + " · Ø 7 Tage " + Steps.number(stepsWeekMean));
     }
@@ -4693,6 +4777,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         return lists[0] == null ? 0 : Steps.weightOn(lists[0].all(), day, ZoneId.systemDefault());
     }
 
+    /** "✦ text" with the star in the glitter's gold (Palette glitter) - a day of the list that reached the goal. */
+    private CharSequence goldStar(String text) {
+        SpannableString s = new SpannableString("✦ " + text);
+        s.setSpan(new ForegroundColorSpan(pal.glitter[0]), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
+    }
+
     /** "head tail" with the tail in the muted ink - a quiet extra at the end of a line. */
     private CharSequence muteTail(String head, String tail) {
         SpannableString s = new SpannableString(head + tail);
@@ -4727,8 +4818,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             long n = today ? Math.max(d.steps, stepsShown) : d.steps;
             long at = d.date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
             r.day.setText(Times.day(at) + (today ? " · heute" : ""));
-            boolean reached = n >= Steps.GOAL;
-            r.sub.setText(reached ? "Ziel erreicht" : Steps.ofGoal(n) + " % vom Ziel");
+            boolean reached = Steps.reached(n);
+            // a reached day: a small gold star before "Ziel erreicht" - the quiet echo of the glitter, no animation
+            r.sub.setText(reached ? goldStar("Ziel erreicht") : Steps.ofGoal(n) + " % vom Ziel");
             r.sub.setTextColor(reached ? PHI : MUTED);
             r.value.setText(Steps.number(n));
             r.value.setTextColor(pal.stepInk(n));

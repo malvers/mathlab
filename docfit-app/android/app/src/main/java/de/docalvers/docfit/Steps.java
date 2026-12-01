@@ -42,6 +42,11 @@ final class Steps {
     static final String PERMISSION = "android.permission.health.READ_STEPS";
     /** the goal under the number until it can be set (8 000 a day, Doc's tile order 30.11.2026) */
     static final int GOAL = 8000;
+    /**
+     * from here on small fireworks, once a day (Doc, 01.12.2026: "Bei 10.000 soll es dann noch kleine Mini-Feuerwerke
+     * geben") - StepFireworks says when, Fireworks how
+     */
+    static final int FIREWORKS = 10_000;
     static final int WEEK_DAYS = 7;
     /** the newest records asked for to see up to when Health Connect has the steps */
     private static final int NEWEST = 10;
@@ -90,6 +95,11 @@ final class Steps {
     /** The mean per day, rounded. */
     static long mean(long total, int days) {
         return days <= 0 ? 0 : Math.round(total / (double) days);
+    }
+
+    /** Whether {@code n} steps reach the day's goal (8.000 counts) - the one place for "Ziel erreicht". */
+    static boolean reached(long n) {
+        return n >= GOAL;
     }
 
     /** How much of the goal {@code n} steps are, in whole percent, cut (7.990 is 99 %, not yet 100 %). */

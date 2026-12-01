@@ -1,10 +1,16 @@
 package de.docalvers.docfit;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
+import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.os.SystemClock;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -21,7 +27,7 @@ import android.view.View;
  * setTextSize, setGravity (horizontal). setFitWidth makes the drawn digits exactly as wide as the view (the stopwatch,
  * Doc, 20.11.2026: "Die Stoppuhr kann so breit wie die Buttons", then "noch nicht so breit ... von links Start bis
  * rechts Reset"): measured on the ink of the glyphs, not on their cells - a digit's cell has side bearings, so "00:00"
- * in cells is 3 % wider than its ink.
+ * in cells is 3 % wider than its ink. setGlitter lets a step count from the goal on glitter in gold (Glitter).
  */
 final class DigitsView extends View {
     private static final float SEP_EM = 0.35f;   // separator cell in em, as CyberClock.digits (--cc-sw)
@@ -38,6 +44,14 @@ final class DigitsView extends View {
     private boolean fitLogged;
     private boolean tight;              // as high as the ink needs, not the font's whole line (the list rows)
     private String reserve;             // at least as wide as this text (every row of a list alike), null = own width
+    // the glitter (Glitter): {gold, shine, star} of the scheme, null = off; when it began, the gloss and the star
+    private int[] gold;
+    private long goldStart;
+    private LinearGradient goldBand;
+    private float goldBandW;
+    private final Matrix goldMatrix = new Matrix();
+    private final Path star = new Path();
+    private final Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     DigitsView(Context context, Typeface face, float sp, int color) {
         super(context);
@@ -93,6 +107,22 @@ final class DigitsView extends View {
         }
         Paint.FontMetrics fm = paint.getFontMetrics();
         return (int) Math.ceil(Math.min(2 * half + 0.3f * digitBox.height(), fm.descent - fm.ascent));
+    }
+
+    /**
+     * The glitter of a step count from the goal on (Doc, 01.12.2026: "alles, was über 8000 Schritte ist, dann soll die
+     * Zahl glitzern"): the number in gold ({@code colors[0]}), a gloss of {@code colors[1]} wandering across it and
+     * small stars of {@code colors[2]} glinting - Glitter's calm cycle, beginning with a gloss right away. With
+     * Android's "Animationen entfernen" only the calm gold. Frames are asked for only while the view is drawn: off
+     * screen, on another tab or with DocFit in the background it costs nothing. Null: off, the text colour again.
+     */
+    void setGlitter(int[] colors) {
+        int[] g = colors == null || colors.length < 3 ? null : colors;
+        if (java.util.Arrays.equals(g, gold)) return;
+        gold = g == null ? null : g.clone();
+        goldBand = null;
+        goldStart = SystemClock.uptimeMillis();
+        invalidate();
     }
 
     void setTextColor(int color) {
@@ -249,6 +279,15 @@ final class DigitsView extends View {
         paint.getTextBounds("0", 0, 1, digitBox);
         float y = top + high / 2f - digitBox.exactCenterY();
         if (fitTo != null && !fitLogged) logInk(x);
+        int ink = paint.getColor();
+        boolean moving = gold != null && ValueAnimator.areAnimatorsEnabled();
+        long t = SystemClock.uptimeMillis() - goldStart;
+        float from = x, to = x;
+        for (int i = 0; i < text.length(); i++) to += advance(text, i, digit, separator);
+        if (gold != null) {
+            paint.setColor(gold[0]);
+            if (moving) shine(from, to, y, Glitter.band(t));
+        }
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
             float a = advance(text, i, digit, separator);
@@ -260,6 +299,53 @@ final class DigitsView extends View {
                 canvas.drawText(text, i, i + 1, x, y, paint);
             }
             x += a;
+        }
+        paint.setShader(null);
+        paint.setColor(ink);
+        if (moving) {
+            stars(canvas, from, to, y, t);
+            long sleep = Glitter.nextFrame(t);
+            if (sleep == 0) postInvalidateOnAnimation();
+            else postInvalidateDelayed(sleep);   // resting in plain gold: no frames until the next gloss
+        }
+    }
+
+    /**
+     * The gloss on the paint: a slanted band of the shine colour, gold on either side, {@code at} of the way across
+     * the text from {@code from} to {@code to} (Glitter.band; -1 = resting, plain gold).
+     */
+    private void shine(float from, float to, float baseline, float at) {
+        if (at < 0 || to <= from) return;
+        float bw = Math.max(1, (to - from) * 0.45f);
+        if (goldBand == null || bw != goldBandW) {
+            // leaning like "/": the band's top stands further right than its foot
+            goldBand = new LinearGradient(0, 0, bw, 0.35f * bw, new int[]{gold[0], gold[1], gold[0]},
+                    new float[]{0, 0.5f, 1}, Shader.TileMode.CLAMP);
+            goldBandW = bw;
+        }
+        goldMatrix.setTranslate(from - 1.6f * bw + at * (to - from + 1.6f * bw), baseline);
+        goldBand.setLocalMatrix(goldMatrix);
+        paint.setShader(goldBand);
+    }
+
+    /** The glinting stars over the digits (Glitter.starSize / starX / starY): four-pointed, growing and fading. */
+    private void stars(Canvas c, float from, float to, float baseline, long t) {
+        float top = baseline + digitBox.top, high = digitBox.height();
+        float r0 = Math.max(0.16f * high, 3 * getResources().getDisplayMetrics().density);
+        starPaint.setColor(gold[2]);
+        for (int i = 0; i < Glitter.STARS; i++) {
+            float s = Glitter.starSize(t, i);
+            if (s <= 0) continue;
+            float cx = from + Glitter.starX(t, i) * (to - from), cy = top + Glitter.starY(t, i) * high, r = r0 * s;
+            star.rewind();
+            star.moveTo(cx, cy - r);
+            star.quadTo(cx, cy, cx + r, cy);
+            star.quadTo(cx, cy, cx, cy + r);
+            star.quadTo(cx, cy, cx - r, cy);
+            star.quadTo(cx, cy, cx, cy - r);
+            star.close();
+            starPaint.setAlpha(Math.round(255 * s));
+            c.drawPath(star, starPaint);
         }
     }
 

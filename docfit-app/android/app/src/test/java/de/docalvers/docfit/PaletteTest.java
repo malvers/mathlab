@@ -118,6 +118,34 @@ public class PaletteTest {
         }
     }
 
+    // ---- the glitter from 8.000 and the fireworks from 10.000 steps on (Doc, 01.12.2026) ----
+
+    @Test
+    public void theGlitterIsGoldAndReadableInEveryScheme() {
+        for (String k : Palette.KEYS) {
+            Palette p = Palette.of(k);
+            assertEquals(k, 3, p.glitter.length);
+            // the gold of the number is also the calm colour without animations: readable on card and page
+            assertTrue(k + " gold", contrast(p.glitter[0], p.card) >= 4.5);
+            assertTrue(k + " gold on the page", contrast(p.glitter[0], p.bg) >= 4.5);
+            for (int c : p.glitter) assertEquals(k, 0xFF, c >>> 24);   // opaque
+        }
+        assertEquals(0xFFF5C242, Palette.of("dark").glitter[0]);   // Doc's lambda gold
+        assertEquals(0xFF946600, Palette.of("light").glitter[0]);  // the dark gold that reads on white
+    }
+
+    @Test
+    public void everyBurstOfTheFireworksShowsOnCardAndPage() {
+        for (String k : Palette.KEYS) {
+            Palette p = Palette.of(k);
+            assertTrue(k, p.sparks.length >= 3);
+            for (int c : p.sparks) {
+                assertTrue(k + " spark", contrast(c, p.card) >= 3);
+                assertTrue(k + " spark on the page", contrast(c, p.bg) >= 3);
+            }
+        }
+    }
+
     // ---- the ink of a step count: red over orange to green at the goal (Doc, 30.11.2026) ----
 
     @Test

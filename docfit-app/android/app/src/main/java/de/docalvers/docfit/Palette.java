@@ -73,6 +73,20 @@ final class Palette {
      * 21.11.2026: the inactive icons "ein bisschen heller")
      */
     final int iconIdle;
+    /**
+     * the small fireworks at 10,000 steps (Doc, 01.12.2026: "kleine Mini-Feuerwerke"), one colour per burst in turn:
+     * the scheme's readable orange, green and red of the score (scoreInk), the stopwatch's cyan and the near white of
+     * 00:00 (anthracite on Hell) - each one readable on card and page, so no burst vanishes on a light ground
+     */
+    final int[] sparks;
+    /**
+     * the glitter of a step count from the goal on (Doc, 01.12.2026: "über 8000 Schritte ... soll die Zahl glitzern"),
+     * {gold, shine, star} for DigitsView.setGlitter: on Blau and Grau the number in Doc's lambda gold (#F5C242), a
+     * pale gold gloss (#FFF3CF) and warm white stars (#FFFBEA); on Hell, where light gold would vanish on white, the
+     * number in the readable dark gold of the score (#946600), Doc's gold as the gloss and a deeper gold for the stars
+     * (#B07A00). The gold alone is also the calm colour when Android's animations are switched off.
+     */
+    final int[] glitter;
 
     private Palette(String key, boolean light, int bg, int card, int text, int muted, int accent, int phi,
                     int onPhi, int onUpsilon, int chipOn, int chipOnInk) {
@@ -100,6 +114,8 @@ final class Palette {
         this.scoreInkMid = light ? 0xFF946600 : ORANGE;
         this.scoreInkHigh = light ? 0xFF56731E : 0xFF7FA534;
         this.iconIdle = over(text, 0.45f, muted);
+        this.sparks = new int[]{scoreInkMid, scoreInkHigh, scoreInkLow, runInk, idleInk};
+        this.glitter = light ? new int[]{0xFF946600, ORANGE, 0xFFB07A00} : new int[]{ORANGE, 0xFFFFF3CF, 0xFFFFFBEA};
     }
 
     static Palette of(String key) {
