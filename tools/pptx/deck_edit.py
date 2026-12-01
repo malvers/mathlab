@@ -151,7 +151,7 @@ class _Source(HTMLParser):
         elif tag == "span" and cls == ["tex"]:
             self.out.append("$" + (dict(attrs).get("data-tex") or "") + "$")
             self.stack.append("tex")
-        elif tag == "span" and len(cls) == 1 and re.fullmatch(r"[cfmz][1-9]", cls[0]):   # colour, face, marker, size
+        elif tag == "span" and len(cls) == 1 and re.fullmatch(r"[cfmz][1-9]|g[1-3]", cls[0]):   # colour, face, marker, size, the cells of an aligned equation (deck.css .gleich)
             self.out.append("<%s>" % cls[0])
             self.stack.append("</%s>" % cls[0])
         elif tag == "img" and cls == ["emo"]:          # a picture of HTML/svp/emo (deck_markup._EMO), no end tag

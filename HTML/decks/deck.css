@@ -279,6 +279,36 @@ p.col.l1::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:
 .colgrid.wege p.col.l1{font-size:16px;margin-top:8px}
 .colgrid.wege .katex{white-space:nowrap}
 
+/* --- equations one under another ------------------------------------------------------------------------------------
+   Their = signs in one column (Doc, 01.12.2026, mathe11-lgs-verfahren: "kann man bei allen Folien die
+   Gleichheitszeichen, wenn das geht, untereinander schreiben"). A box of class "gleich" - a .body, a card, a group of a
+   figure's words - lays its lines on one grid. A line split into <g1> (the label: I:, I + II:, x = 4 in I:), <g2> (the
+   left side) and <g3> (the = with the right side and what follows, written ${}= ...$ so the = keeps its space) is a row
+   of it: the labels left in their column, the left sides flush right, every = at the start of the third column. Each
+   line keeps its click, square, triangle and box; one still hidden already holds its room, so nothing moves when it
+   comes. A line without <g2> stays as it was, across the whole width - its length is none of the columns' business,
+   the last, flexible column takes it */
+.gleich{display:grid;grid-template-columns:max-content max-content max-content minmax(0,1fr);align-content:start}
+.gleich > *{grid-column:1/-1}
+.gleich > :has(> .g2){grid-column:1/4;display:grid;grid-template-columns:subgrid;align-items:baseline}
+.gleich .g1{grid-column:1;padding-right:.3em}
+.gleich .g2{grid-column:2;justify-self:end}
+.gleich .g3{grid-column:3;justify-self:start}
+/* the box of the current line ends with its own words, not with the longest line of the grid (Doc, 06.10.2026: "nur den
+   Text Rahmen") - its right edge follows the line's last cell; without anchor positioning it spans the grid */
+.gleich > :has(> .g2){anchor-scope:--gleich-ende}
+.gleich .g3{anchor-name:--gleich-ende}
+@media screen{html:not(.deck-edit) :not(.ov-thumb) > .slide .gleich > p.line.step.now:has(> .g2)::after{
+  right:calc(anchor(--gleich-ende right) - 14px)}}
+/* the square of such a line leaves the grid and sits on the middle of the line, where the triangle of its click goes */
+.gleich > p.line:has(> .g2)::before{position:absolute;left:0;top:calc(50% - 3.5px);margin:0}
+.gleich > p.line.l1:has(> .g2)::before,.gleich > p.line.l2:has(> .g2)::before{top:calc(50% - 3px)}
+/* a group of a figure's words (mathe11_lgs_verfahren_svg.py _gleich): placed like one word, its lines in its flow, each
+   as high as a single word (1.28em), so a margin on top keeps every line where it stood as a word of its own */
+.pic .gleich{position:absolute}
+.pic .gleich > .fl{position:relative;height:1.28em}
+.pic .gleich.mitte{transform:translateX(-50%)}   /* left is the middle of a card: the lines centred as one block */
+
 /* --- title -------------------------------------------------------------- */
 /* night: code flows through dark stone and pours down a cliff (Doc, 18.09.2026: "HG Folien first page"). Live from
    deck-flow.js in the beamer window; everywhere else the still picture it renders (presenter, overview, offline,
@@ -452,6 +482,12 @@ a.side-credit:hover{color:var(--red);text-decoration:underline}
 /* a letter KaTeX has no font for, drawn as SVG in front of the formula: its box is the glyph's in em (font units / 1000,
    in the style of the svg) at KaTeX's size (1.21em), on the formula's baseline and in its ink */
 .hero-formel .initiale{font-size:1.21em;fill:var(--formel)}
+/* one formula alone, big in the middle of the slide (Doc, 01.12.2026, mathe11-lgs-verfahren: "Mach nach Folie 48 eine
+   Folie mit dieser Gleichung groß in die Mitte"): <section class="slide content formel"> with one bullet line in its
+   .body and no heading - no square in front of it, its click brings the dark red box and the triangle as on any line */
+.slide.formel .body{top:0;height:504px;display:flex;align-items:center;justify-content:center}
+.slide.formel p.line.l0{margin:0;font-size:48px}
+.slide.formel p.line::before{background:none}
 /* Apple's emoji (iamcal img-apple-160) as the quantities of a formula, the operators from KaTeX in between (Doc,
    03.10.2026: "für Glück oben ein Herz und für Zeit unten eine Uhr ... dahinter auch mal Uhr"); a fraction stacks two
    over a bar in the ink of the formulas, its bar where KaTeX puts one. What Solita reads is the wrapper's data-tex. */
