@@ -76,7 +76,7 @@
         //   plaques (centres on 0.878, radius 0.105, outer edge 0.983) - each with its own white triangle straight
         //   outside its centre, from under the plaque to the SCALE circle at 1.015, where the ticks start - ticks -
         //   hour numbers - rim of the disc at 1.25 (the widget's round edge). A plaque that would touch its neighbour
-        //   (Karachi 5:00 / Bombay 5:30) moves inwards on its own radial line (layoutPlaques).
+        //   (a half-hour zone beside a full hour) moves inwards on its own radial line (layoutPlaques).
         const DIAL = {
             plaqueR: 0.878, diskR: 0.105,     // = (0.9 - 0.022) and the plaque radius, as before
             plaqueAir: 0.012,                 // least gap between two plaques
@@ -180,7 +180,7 @@
 
         // URL-Parameter: ?city=Leipzig benennt Dresden um.
         // Zusätzlich beliebig viele weitere Overrides per Stadtname als Schlüssel:
-        //   ?Tokio=Osaka&NewYork=Boston&Bombay=Mumbai
+        //   ?Tokio=Osaka&NewYork=Boston&Dhaka=Chittagong
         try {
             const params = new URLSearchParams(window.location.search);
             const norm = s => (s || '').toLowerCase().replace(/[\s\n]+/g, '');
@@ -206,10 +206,12 @@
         // UTC (no fixed +1 h any more - that made Dresden read CEST all year, 21.11.2026).
         // Doc's rule for the ring (21.11.2026: "Die Dreiecke sind an der falschen Stelle von den Kreisen. Es fehlen
         // Dreiecke."): EVERY plaque stands exactly on its local time and has its OWN triangle straight outside its centre,
-        // pointing at its hour - no plaque is pushed sideways, no leader runs along the ring. Cities that show the same
-        // local time share one plaque with both names (Sydney / Port Vila, Samoa / Wellington across the date line); a
-        // plaque that would touch its neighbour (Karachi 5:00 / Bombay 5:30) moves inwards on its own radial line, a
-        // short radial stroke joins it to its triangle.
+        // pointing at its hour - no plaque is pushed sideways, no leader runs along the ring. Doc 02.12.2026 ("das sind
+        // Lücken"): every full hour carries exactly ONE city, none sits on a half hour. Cities that show the same local
+        // time no longer share a plaque: the first one wins (the visitor's own city, then the list, then the stand-ins
+        // marked `spare` in world-cities.js), the others wait until their hour is free again (c.onDial). A plaque that
+        // would still touch its neighbour (a half-hour zone such as India's 5:30) moves inwards on its own radial line,
+        // a short radial stroke joins it to its triangle.
         const _tzFormats = new Map();
         function tzOffsetMinutes(tz, date) {                     // UTC offset of `tz` at `date`, in minutes (CET → 60)
             let f = _tzFormats.get(tz);
@@ -252,17 +254,19 @@
             const t = time.getTime();
             if (Math.abs(t - _zonesAt) < 60000) return;       // offsets change only at a DST switch: once a minute is plenty
             _zonesAt = t;
-            const byClock = new Map();                         // same local clock time → one plaque (also across the date line)
-            cities.forEach(c => {
+            const byClock = new Map();                         // local clock time → its one plaque (also across the date line)
+            const rank = c => c.highlight ? 0 : c.spare ? 2 : 1;   // visitor's own city, then the list, then the stand-ins
+            const order = cities.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(e => e[0]);
+            order.forEach(c => {
                 try { c.zoneLon = tzOffsetMinutes(c.tz, time) / 4; } catch (_) { c.zoneLon = c.lon; }   // min/60·15 = min/4
                 c.dst = getDSTLabel(c.tz, time);                 // ☀/❄ on the plaque for the dial's date, cached instead of per frame
                 const key = ((Math.round(c.zoneLon * 4) % 1440) + 1440) % 1440;
-                if (!byClock.has(key)) byClock.set(key, { lon: c.zoneLon, cities: [] });
-                byClock.get(key).cities.push(c);
+                c.onDial = !byClock.has(key);                    // first city with this time takes the plaque, the others wait
+                if (c.onDial) byClock.set(key, { lon: c.zoneLon, cities: [c] });
             });
             const list = [...byClock.values()].sort((a, b) => ((a.lon % 360) + 360) % 360 - ((b.lon % 360) + 360) % 360);
             dialPlaques = layoutPlaques(list);
-            const zones = cities.map(c => c.zoneLon).sort((a, b) => a - b);
+            const zones = cities.filter(c => c.onDial).map(c => c.zoneLon).sort((a, b) => a - b);
             const late = zones[zones.length - 1], early = zones[0];   // the date line runs between them
             dateLineLon = late + (((early - late) % 360) + 360) % 360 / 2;
         }
@@ -1765,7 +1769,12 @@
                 });
             });
             if (dialDrawn.length !== dialPlaques.length) bad.push(`${dialDrawn.length} triangles for ${dialPlaques.length} plaques`);
-            if (dialPlaques.reduce((n, g) => n + g.cities.length, 0) !== cities.length) bad.push('a city has no plaque');
+            cities.forEach(c => {                             // a city off the dial waits only while its hour is taken
+                if (!c.onDial && !dialPlaques.some(g => Math.abs(wrap(g.lon - c.zoneLon)) < 1e-6)) bad.push(c.name + ' has no plaque');
+            });
+            for (let h = -11; h <= 12; h++)                    // Doc 02.12.2026: every full hour has its city
+                if (!dialPlaques.some(g => Math.abs(wrap(g.lon - h * 15)) < 1e-6)) bad.push('no city at UTC' + (h < 0 ? h : '+' + h));
+            dialPlaques.forEach(g => { if (Math.abs(wrap(g.lon - Math.round(g.lon / 15) * 15)) > 1e-6) bad.push('off the full hour: ' + g.cities[0].name); });
             for (let i = 0; i < dialDrawn.length; i++) for (let j = i + 1; j < dialDrawn.length; j++) {
                 const A = dialDrawn[i], B = dialDrawn[j];
                 const dd = Math.sqrt(A.orbit ** 2 + B.orbit ** 2 - 2 * A.orbit * B.orbit * Math.cos((A.angle - B.angle) * Math.PI / 180));
