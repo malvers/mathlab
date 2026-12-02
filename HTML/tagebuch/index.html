@@ -3683,7 +3683,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       if (!part || (ri > 0 && rows[ri - 1][2] === part)) return;
       let n = 1; while (rows[ri + n] && rows[ri + n][2] === part) n++;
       const yc = y0 + (ri + (n - 1) / 2) * dy, h = many ? 30 : 40, w = part === 'morgen' ? h * 276.5 / 287.7 : h * 94.8 / 121.2;
-      icons += '<image href="img/' + (part === 'morgen' ? 'sonne' : 'mond') + '-holzschnitt.svg" x="' + f1(x0 - dx - w / 2) + '" y="' + f1(yc - h / 2) + '" width="' + f1(w) + '" height="' + f1(h) + '"/>';
+      /* whole file names, so tools/tagebuch_pages.py finds them for the app's mirror */
+      icons += '<image href="' + (part === 'morgen' ? 'img/sonne-holzschnitt.svg' : 'img/mond-holzschnitt.svg') + '" x="' + f1(x0 - dx - w / 2) + '" y="' + f1(yc - h / 2) + '" width="' + f1(w) + '" height="' + f1(h) + '"/>';
       /* a pencilled brace in front of it, so the icon reads as the group's, not as one row's */
       if (n > 1 && window.rough) {
         const bx = x0 - dx - w / 2 - 12, a = y0 + ri * dy - fs * 0.42, b = y0 + (ri + n - 1) * dy + fs * 0.42, m = (a + b) / 2, k = 5;
