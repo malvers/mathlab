@@ -17,7 +17,23 @@
 //      appointment on the Desktop; stale DocCal phrases ("Bogen fehlt", "noch zu erstellen") are flagged
 //   R6 sheet check: every sheet starts on a front page, carries the pupil's name (Doc, 30.11.2026: make-up sheets only
 //      with the name, no codes), a different version than the original where both are known
-//   R7/R8 overdue steps, and after the appointment: "Bögen zurück?"
+//   R7/R8 overdue steps, and after the appointment: "Bögen zurück?" (waits while a planned "Bögen zurückholen" is still
+//      ahead); after the appointment the tasks that led up to it are not checked any more
+//
+// What counts (Doc, 02.12.2026: "das muss stimmen" - no false alarms):
+//   - a case is CLOSED when "geschrieben" is erledigt or entfällt, or "termin" entfällt: no appointment, deadline or
+//     decision alarms any more, not under "OHNE TERMIN"; the overview lists it as done
+//   - an appointment without active cases (moved / done) gets one line "keine Fälle (verlegt/erledigt)" and no other
+//     check (place, print file, cover sheet, DocCal)
+//   - "frist_verlaengert": {"bis": "YYYY-MM-DD", "beleg": "…"} on a case or an appointment: a date up to "bis" keeps the
+//     deadline - a note under HINWEISE instead of red; without a "beleg" it does not count
+//   - a case without "termin" but with "termin_plan" {datum, schule, fest} has that date; once it is past and
+//     "geschrieben" is not proven: "geschrieben? (kein Beleg)"
+//   - proposals for cases without an appointment: school from the class (FOG/FOW/FOS = FO, BGY = BGY, 9a = OS), only
+//     dates of that school's SVP list within the deadline, none a text of the case list calls full ("08.12. voll",
+//     "Blatt voll", "keine Kapazität", or "voll": true on an appointment); OS has no list - no date proposed
+//   - several appointments may share one print file (one package): sheets of the other appointments are no "sheet
+//     without case"; DocCal texts of tasks already done are history and not checked
 //
 //   node tools/nachschreiben-check.mjs                  full report, pupils as initials ("FOG25-1 A. K.")
 //   node tools/nachschreiben-check.mjs --namen          the same with full names (Doc's terminal / agent windows only)
@@ -57,6 +73,7 @@ const STEP_LABEL = {
     gedruckt: 'gedruckt', abgelegt: 'abgelegt/übergeben', geschrieben: 'geschrieben', korrigiert: 'korrigiert', note: 'Note eingetragen'
 };
 const STATUS = ['erledigt', 'offen', 'unbelegt', 'entfällt'];
+const DONE = ['erledigt', 'entfällt'];
 const MARK = { erledigt: '✓', offen: '·', unbelegt: '?', 'entfällt': '–' };
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
@@ -69,6 +86,35 @@ const at = (day, time) => new Date(day + 'T' + (time || '00:00') + ':00');
 const addDays = (iso, n) => { const d = dayOf(iso); d.setDate(d.getDate() + n); return ymd(d); };
 const expand = p => (p || '').replace(/^~(?=\/|$)/, HOME);
 const localNow = () => { const d = new Date(); return ymd(d) + 'T' + hm(d); };      // Berlin wall clock, like the file's times
+const isoDay = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+
+/* ---------- the state of a case ---------- */
+
+const stepStatus = (c, s) => ((c.schritte || {})[s] || {}).status;
+const dropped = c => !!c.entfaellt || stepStatus(c, 'termin') === 'entfällt' || stepStatus(c, 'geschrieben') === 'entfällt';
+const written = c => stepStatus(c, 'geschrieben') === 'erledigt';
+const closed = c => dropped(c) || written(c);                      // nothing left to schedule
+const graded = c => DONE.includes(stepStatus(c, 'note'));
+const isBackTask = a => a.id === 'zurueck' || /zurück/i.test(a.was || '');
+/* school from the class first (Doc, 02.12.2026), the case's own "schule" only if the class says nothing */
+function schoolOf(c) {
+    const k = String(c.klasse || '').toUpperCase();
+    if (/^BGY/.test(k)) return 'BGY';
+    if (/^FO[A-Z]|^FS/.test(k)) return 'FO';
+    if (/^\d+[A-Z]$/.test(k)) return 'OS';
+    return c.schule || '';
+}
+/* a written deadline extension of the case or of its appointment - only with a proof */
+function extensionOf(c, t) {
+    const e = (c && c.frist_verlaengert) || (t && t.frist_verlaengert) || null;
+    if (!e) return null;
+    return { bis: e.bis, beleg: String(e.beleg || '').trim(), valid: isoDay(e.bis) && !!String(e.beleg || '').trim() };
+}
+/* the deadline that holds: the case's, or a later one from a valid extension */
+function deadlineOf(c, t) {
+    const e = extensionOf(c, t);
+    return e && e.valid && (!c.frist || e.bis > c.frist) ? e.bis : c.frist;
+}
 
 /* ---------- arguments ---------- */
 
@@ -158,9 +204,42 @@ const spanText = s => s.site + ' ' + hm(s.start) + '–' + hm(s.end);
 /* ---------- official make-up dates (SVP lists) ---------- */
 
 function officialDates(school) {
-    const file = school === 'FO' ? 'nachschreiben-fo.json' : 'nachschreiben.json';
+    const file = { FO: 'nachschreiben-fo.json', BGY: 'nachschreiben.json' }[school];
+    if (!file) throw new Error('keine Nachschreibliste für ' + (school || '?'));
     const d = JSON.parse(fs.readFileSync(path.join(PLAN_DIR, file), 'utf8'));
     return (d.zeilen || []).filter(z => z.d && (!z.art || z.art === 'termin')).map(z => z.d).sort();
+}
+
+/* dates the case list itself calls full: "voll": true on an appointment, "Blatt voll" in its school-list task, or
+   "08.12. voll" / "03.12. keine Kapazität" in an appointment's or a case's texts. Only these are left out of the
+   proposals - a date nobody wrote about stays in (the school lists themselves say nothing about seats). */
+function fullDates(data) {
+    const out = new Map();                                              // 'FO|2026-12-08' -> true
+    const put = (school, iso) => { if (school && isoDay(iso)) out.set(school + '|' + iso, true); };
+    const near = (d, m, y, ref) => {                                    // "08.12." -> the year closest to ref
+        const cands = [ref.slice(0, 4) - 1, +ref.slice(0, 4), +ref.slice(0, 4) + 1].map(yy => (y ? (String(y).length === 2 ? '20' + y : y) : yy) + '-' + pad(m) + '-' + pad(d));
+        return cands.sort((a, b) => Math.abs(dayOf(a) - dayOf(ref)) - Math.abs(dayOf(b) - dayOf(ref)))[0];
+    };
+    const scan = (school, text, ref) => {
+        const rx = /(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2}(?!\d))?\s*(?:voll|ausgebucht|keine Kapazität)(?![\p{L}])/gu;
+        let m;
+        while ((m = rx.exec(String(text || '')))) put(school, near(+m[1], +m[2], m[3], ref));
+    };
+    for (const t of data.termine || []) {
+        if (t.voll === true) put(t.schule, t.datum);
+        scan(t.schule, t.hinweis, t.datum);
+        for (const a of t.aufgaben || []) {
+            const txt = [a.detail, a.beleg].filter(Boolean).join(' ');
+            scan(t.schule, txt, t.datum);
+            if ((a.id === 'schulliste' || /Nachschreibliste|Schulliste/i.test(a.was || '')) && /\b(?:Blatt|Liste)\s+(?:ist\s+)?voll(?![\p{L}])/u.test(txt)) put(t.schule, t.datum);
+        }
+    }
+    for (const c of data.faelle || []) {
+        const ref = c.original || data.stand || ymd(new Date());
+        const ts = (c.schritte || {}).termin || {};
+        for (const txt of [(c.entscheidung || {}).text, ts.detail, ts.beleg, c.frist_hinweis]) scan(schoolOf(c), txt, String(ref).slice(0, 10));
+    }
+    return out;
 }
 
 /* ---------- the print PDF ---------- */
@@ -250,20 +329,31 @@ const STALE = /Bogen fehlt|Bögen fehlen|fehlt noch|noch zu erstellen|noch nicht
 
 async function check(data, now, opts) {
     const today = ymd(now), tomorrow = addDays(today, 1);
-    const F = { red: [], yellow: [], info: [], today: [], tomorrow: [], doc: [], wait: [], counts: [], noTermin: [] };
+    const F = { red: [], yellow: [], info: [], today: [], tomorrow: [], doc: [], wait: [], counts: [], noTermin: [], hinweis: [] };
     const names = !!opts.namen;
+    const W = c => who(c, names);
     const termine = data.termine || [];
     const faelle = data.faelle || [];
+    const termById = new Map(termine.map(t => [t.id, t]));
     const byTermin = id => faelle.filter(c => c.termin === id);
-    const active = c => !(c.schritte && c.schritte.termin && c.schritte.termin.status === 'entfällt') && !c.entfaellt;
+    const tEndOf = t => at(t.datum, t.ende || t.zeit);
+    const labelOf = t => t.schule + ' ' + dm(t.datum) + ' ' + (t.zeit || '') + ' ' + (t.ort || '');
+    // the cases an appointment still has to serve: not dropped; before it, also not already written somewhere else
+    const activeOn = (t, past) => byTermin(t.id).filter(c => !dropped(c) && (past || !written(c)));
+    const full = fullDates(data);
 
     // timetable span for all appointments (+ a week of slack on both sides)
     const dates = termine.map(t => t.datum).concat(today).sort();
     let pres = [], presErr = null;
     try { pres = spans(presence(addDays(today, -1), addDays(dates[dates.length - 1], 8))); } catch (e) { presErr = e.message; F.red.push('Stundenplan nicht lesbar (' + e.message + ') – Ort-Plan nicht geprüft'); }
 
-    // DocCal texts
-    const ids = termine.flatMap(t => [].concat(t.doccal && t.doccal.pruefen || [], (t.aufgaben || []).map(a => a.doccal).filter(Boolean)));
+    // DocCal texts: only for appointments still ahead that have cases, and not for tasks already done (history)
+    const calIds = t => {
+        const doneTask = new Set((t.aufgaben || []).filter(a => a.doccal && DONE.includes(a.status)).map(a => Number(a.doccal)));
+        return [...new Set([].concat(t.doccal && t.doccal.pruefen || [], (t.aufgaben || []).map(a => a.doccal).filter(Boolean)).map(Number))]
+            .filter(id => !doneTask.has(id));
+    };
+    const ids = termine.filter(t => now <= tEndOf(t) && activeOn(t, false).length).flatMap(calIds);
     let cal = { rows: new Map(), how: '' };
     try { cal = await docCal(ids); } catch (e) { F.yellow.push('DocCal nicht lesbar (' + e.message + ') – Texte nicht geprüft'); }
 
@@ -273,72 +363,97 @@ async function check(data, now, opts) {
     if (!dl.error && dl.status === 0) desk = dl.stdout.split('\n').filter(Boolean);
     else F.yellow.push('Desktop nicht lesbar – Druckdateien nicht geprüft');
 
+    const pdfCache = new Map();
+    const pdfOf = file => {
+        if (!pdfCache.has(file)) { try { pdfCache.set(file, { pdf: readPdf(file) }); } catch (e) { pdfCache.set(file, { err: e.message }); } }
+        return pdfCache.get(file);
+    };
+    const pdfReported = new Set();          // a shared print file's own findings are named once
+
     for (const t of termine) {
-        const tStart = at(t.datum, t.zeit), tEnd = at(t.datum, t.ende || t.zeit);
-        const label = t.schule + ' ' + dm(t.datum) + ' ' + (t.zeit || '') + ' ' + (t.ort || '');
-        const cases = byTermin(t.id).filter(active);
-        const named = cases.filter(c => !c.reserve);
+        const tStart = at(t.datum, t.zeit), tEnd = tEndOf(t);
+        const label = labelOf(t);
         const past = now > tEnd;
+        const cases = activeOn(t, past);
+        const named = cases.filter(c => !c.reserve);
+        const tasks = t.aufgaben || [];
+
+        // a case already written elsewhere that still sits on a coming appointment
+        if (!past) for (const c of byTermin(t.id).filter(c => written(c) && !dropped(c)))
+            F.yellow.push(label + ': ' + W(c) + ' ist schon geschrieben, steht aber noch auf diesem Termin – in der Fall-Liste umstellen');
+
+        // R0: no active case (all moved or done) - one line, nothing else to check
+        if (!cases.length) {
+            const open = tasks.filter(a => !DONE.includes(a.status)).map(a => a.was);
+            F.counts.push({ label, ok: !open.length, text: 'keine Fälle (verlegt/erledigt)' + (open.length ? ' – noch offen: ' + open.join(', ') + ' (entfällt?)' : '') });
+            continue;
+        }
 
         // R2: the date is in the SVP list
         try {
             if (!officialDates(t.schule).includes(t.datum)) F.red.push(label + ': Datum steht NICHT in der SVP-Nachschreibliste ' + t.schule);
         } catch (e) { F.yellow.push(label + ': SVP-Nachschreibliste nicht lesbar'); }
 
-        // R2: deadline per case
+        // R2: deadline per case - a written extension (frist_verlaengert on the case or the appointment) keeps it
+        const extended = new Map();
         for (const c of cases) {
-            if (c.frist && t.datum > c.frist) F.red.push(label + ': ' + who(c, names) + ' – Termin nach der Frist ' + dm(c.frist));
+            if (written(c) || !c.frist || t.datum <= c.frist) continue;
+            const e = extensionOf(c, t);
+            if (e && e.valid && t.datum <= e.bis) {
+                const k = e.bis + '|' + e.beleg;
+                if (!extended.has(k)) extended.set(k, { e, list: [] });
+                extended.get(k).list.push(c);
+            } else F.red.push(label + ': ' + W(c) + ' – Termin nach der Frist ' + dm(c.frist) +
+                (e && e.valid ? ' (auch nach der Verlängerung bis ' + dm(e.bis) + ')' : e ? ' (Fristverlängerung ohne Beleg oder Datum zählt nicht)' : ''));
         }
+        for (const g of extended.values())
+            F.hinweis.push(label + ': Frist verlängert bis ' + dm(g.e.bis) + ' – ' + (opts.briefing ? g.e.beleg.split(/:\s*„/)[0] : g.e.beleg) + ' · gilt für ' + g.list.map(c => W(c) + ' (Frist ' + dm(c.frist) + ')').join(', '));
 
-        // R3: Doc's decisions
-        for (const c of cases) {
-            const e = c.entscheidung || {};
-            if (e.status === 'offen') F.doc.push(who(c, names) + ' (' + t.schule + ' ' + dm(t.datum) + '): ' + (e.frage || 'Entscheidung offen'));
-            if (e.status === 'bedingt' && e.warte_bis) {
-                const done = c.schritte && c.schritte.entschuldigt && ['erledigt', 'entfällt'].includes(c.schritte.entschuldigt.status);
-                if (!done) {
-                    if (today > e.warte_bis) F.red.push(who(c, names) + ': Frist für Attest/Entschuldigung (' + dm(e.warte_bis) + ') vorbei – jetzt gilt: ' + (e.text || ''));
-                    else (e.warte_bis === today ? F.today : e.warte_bis === tomorrow ? F.tomorrow : F.wait)
-                        .push('wartet auf Attest/Entschuldigung bis ' + dm(e.warte_bis) + ': ' + who(c, names) + (e.text ? ' – ' + e.text.replace(/^Doc \d\d\.\d\d\.:\s*/, '') : ''));
-                }
-            }
-        }
-
-        // unproven steps before the appointment (aggregated) and overdue ones
+        // unproven steps (aggregated); a graded case has nothing left to clear up, a written one only the excuse
         const unb = {};
         for (const c of cases) {
+            if (graded(c)) continue;
             for (const s of STEPS) {
                 const st = (c.schritte || {})[s];
-                if (!st) continue;
-                if (st.status === 'unbelegt') (unb[s] = unb[s] || []).push(who(c, names));
-                if (st.faellig && st.status === 'offen' && now > new Date(st.faellig) && !(s === 'entschuldigt' && c.entscheidung && c.entscheidung.status === 'bedingt'))
-                    F.red.push(who(c, names) + ': ' + STEP_LABEL[s] + ' überfällig (fällig ' + dm(st.faellig) + ')');
-            }
-            if (past) {
-                const g = (c.schritte || {}).geschrieben || {};
-                if (g.status !== 'erledigt' && g.status !== 'entfällt') F.red.push(label + ': ' + who(c, names) + ' – geschrieben? Bogen zurück? (kein Beleg)');
+                if (!st || st.status !== 'unbelegt') continue;
+                if (written(c) && STEPS.indexOf(s) < STEPS.indexOf('geschrieben') && s !== 'entschuldigt') continue;
+                (unb[s] = unb[s] || []).push(W(c));
             }
         }
         for (const [s, list] of Object.entries(unb)) {
             if (s === 'geschrieben' && !past) { list.forEach(w => F.yellow.push(label + ': ' + w + ' – angeblich schon geschrieben, unbelegt')); continue; }
+            if (s === 'geschrieben') continue;          // after the appointment R8 below asks for it
             F.yellow.push(label + ': ' + STEP_LABEL[s] + ' unbelegt bei ' + list.length + ' von ' + cases.length + (s === 'entschuldigt' ? ' (vor der Note klären)' : '') + (names || list.length <= 4 ? ': ' + list.join(', ') : ''));
         }
 
-        // tasks: overdue, today, tomorrow, R1 place
+        // R8: after the appointment - written? While a planned "Bögen zurückholen" is still ahead, that is where it shows.
+        const allWritten = cases.every(written);
+        if (past) {
+            const back = tasks.find(a => isBackTask(a) && !DONE.includes(a.status));
+            const ahead = back && back.tag && (back.tag > today || (back.tag === today && (!back.zeit || now <= at(back.tag, back.zeit))));
+            const open = cases.filter(c => !written(c)).map(W);
+            if (open.length && ahead) F.wait.push(label + ': ' + open.join(', ') + ' – geschrieben? Die Bögen kommen ' + dm(back.tag) + ' zurück (' + back.was + '), dann nachsehen');
+            else if (open.length) F.red.push(label + ': ' + open.join(', ') + ' – geschrieben? Bogen zurück? (kein Beleg)' + (back && back.tag ? ' · ' + back.was + ' war für ' + dm(back.tag) + ' geplant' : ''));
+        }
+
+        // tasks: overdue, today, tomorrow, R1 place. After the appointment only "zurück" counts, and not even that
+        // once every sheet is proven back.
         const daySpans = (d, site) => pres.filter(s => s.day === d && s.site === site);
-        for (const a of t.aufgaben || []) {
+        for (const a of tasks) {
+            if (past && (!isBackTask(a) || allWritten)) continue;
             const due = a.tag ? at(a.tag, a.zeit || '23:59') : a.faellig ? new Date(a.faellig) : null;
-            const open = !['erledigt', 'entfällt'].includes(a.status);
+            const open = !DONE.includes(a.status);
             const what = a.was + (a.an ? ' an ' + a.an : '') + (a.wo ? ' (' + a.wo + ')' : '');
-            if (open && due && now > due && (!a.tag || a.tag < today || (a.tag === today && a.zeit && now > due)))
+            // (after the appointment an overdue "zurück" is part of the R8 line above)
+            if (!past && open && due && now > due && (!a.tag || a.tag < today || (a.tag === today && a.zeit && now > due)))
                 F.red.push(label + ': ' + what + ' überfällig (' + (a.tag ? dm(a.tag) + (a.zeit ? ' ' + a.zeit : '') : dm(a.faellig)) + ')' + (a.status === 'unbelegt' ? ' – unbelegt' + (a.detail ? ': ' + a.detail : '') : ''));
-            else if (open && a.status === 'unbelegt') F.yellow.push(label + ': ' + what + ' unbelegt' + (a.detail ? ' – ' + a.detail : ''));
+            else if (!past && open && a.status === 'unbelegt') F.yellow.push(label + ': ' + what + ' unbelegt' + (a.detail ? ' – ' + a.detail : ''));
             const dayKey = a.tag || (a.faellig ? a.faellig.slice(0, 10) : null);
             if (open && dayKey === today) F.today.push((a.zeit ? a.zeit + ' ' : '') + what + ' – für ' + label + (a.detail ? ' · ' + a.detail : ''));
             if (open && dayKey === tomorrow) F.tomorrow.push((a.zeit ? a.zeit + ' ' : '') + what + ' – für ' + label + (a.detail ? ' · ' + a.detail : ''));
 
-            // R1: is Doc where the task needs him?
-            if (presErr || !a.tag || !a.standort || !open) continue;
+            // R1: is Doc where the task needs him? (a day already gone is the overdue line's business)
+            if (presErr || !a.tag || a.tag < today || !a.standort || !open) continue;
             const need = a.was === 'drucken' ? 'KES' : a.standort;
             if (a.was === 'drucken' && a.standort !== 'KES') F.red.push(label + ': drucken ist für ' + a.standort + ' geplant – gedruckt wird nur in KES');
             const sp = daySpans(a.tag, need);
@@ -348,124 +463,225 @@ async function check(data, now, opts) {
                 F.red.push(label + ': ' + a.was + ' ' + dm(a.tag) + ' um ' + a.zeit + ' geplant, aber dann bist du nicht in ' + need + ' (dort: ' + sp.map(spanText).join(', ') + ')');
             } else if (['ablegen', 'übergeben'].includes(a.was) && (a.tag > t.datum || (a.tag === t.datum && sp[0].start >= tStart))) {
                 F.red.push(label + ': ' + a.was + ' erst ' + dm(a.tag) + ' – zu spät für den Termin');
-            } else if (/zurück/.test(a.was) && a.tag < t.datum) {
+            } else if (isBackTask(a) && a.tag < t.datum) {
                 F.red.push(label + ': ' + a.was + ' vor dem Termin geplant');
             } else {
                 F.info.push(label + ': ' + a.was + ' ' + dm(a.tag) + ' – Ort ok (' + spanText(sp[0]) + ')');
             }
         }
-        // R1: the latest possible days, computed backwards from the appointment
-        if (!presErr && !past) {
+
+        // R1: the latest possible days, computed backwards from the appointment - only while the sheets are not there yet
+        const carry = tasks.filter(a => a.was === 'ablegen' || a.was === 'übergeben');
+        const delivered = carry.length > 0 && carry.every(a => DONE.includes(a.status));
+        const druck = tasks.find(a => a.was === 'drucken');
+        let lastKesDay = null;
+        if (!presErr && !past && !delivered) {
             const site = t.standort;
             const before = pres.filter(s => s.site === site && s.start < tStart && s.end > now);
             const lastAt = before[before.length - 1];
-            const plan = (t.aufgaben || []).find(a => a.was === 'ablegen' || a.was === 'übergeben');
-            const druck = (t.aufgaben || []).find(a => a.was === 'drucken');
+            const plan = carry.find(a => !DONE.includes(a.status));
             if (!lastAt) F.red.push(label + ': bis zum Termin bist du laut Stundenplan nicht mehr in ' + site + ' – Bögen kommen nicht hin. Erst jetzt: Bitte an Sekretariat/Aufsicht (nur mit deinem Wort)');
             else {
                 const kes = pres.filter(s => s.site === 'KES' && s.start <= lastAt.end && s.end > now && s.day <= lastAt.day);
                 const lastKes = kes[kes.length - 1];
-                if (!lastKes && druck && druck.status !== 'erledigt') F.red.push(label + ': vor dem letzten ' + site + '-Tag (' + dm(lastAt.day) + ') bist du nicht mehr in KES – Druck nicht möglich');
+                if (lastKes) lastKesDay = lastKes.day;
+                if (!lastKes && druck && !DONE.includes(druck.status)) F.red.push(label + ': vor dem letzten ' + site + '-Tag (' + dm(lastAt.day) + ') bist du nicht mehr in KES – Druck nicht möglich');
                 if (plan && plan.tag && plan.tag < lastAt.day) F.info.push(label + ': ' + plan.was + ' ginge auch noch ' + dm(lastAt.day) + ' (' + spanText(lastAt) + ')');
-                if (druck && druck.tag && lastKes && druck.tag > lastKes.day) F.red.push(label + ': drucken ' + dm(druck.tag) + ' ist nach dem letzten passenden KES-Tag ' + dm(lastKes.day));
+                if (druck && druck.tag && !DONE.includes(druck.status) && lastKes && druck.tag > lastKes.day) F.red.push(label + ': drucken ' + dm(druck.tag) + ' ist nach dem letzten passenden KES-Tag ' + dm(lastKes.day));
             }
         }
 
         // the appointment itself today / tomorrow
         const tl = (t.zeit || '') + ' Nachschreiben ' + t.schule + ' ' + (t.ort || '') + ' · Aufsicht: ' + (t.aufsicht || '?') + (t.doc_dabei ? '' : ' (du bist nicht dabei)') +
-            ' · ' + named.length + (named.length === 1 ? ' Fall' : ' Fälle') + (names || named.length <= 4 ? ': ' + named.map(c => who(c, names) + ' ' + (c.leistung || '')).join(', ') : '');
+            ' · ' + named.length + (named.length === 1 ? ' Fall' : ' Fälle') + (names || named.length <= 4 ? ': ' + named.map(c => W(c) + ' ' + (c.leistung || '')).join(', ') : '');
         if (t.datum === today) F.today.push(tl);
         if (t.datum === tomorrow) F.tomorrow.push(tl);
 
+        // after the appointment the print file is history: one line on how it went
+        if (past) {
+            const n = cases.filter(written).length;
+            F.counts.push({ label, ok: n === cases.length, text: 'vorbei · ' + n + ' von ' + cases.length + ' geschrieben (belegt)' });
+            continue;
+        }
+
         // R5/R6: the print file
         const file = expand(t.druckdatei);
+        const printed = tasks.some(a => ['drucken', 'ablegen', 'übergeben'].includes(a.was) && a.status === 'erledigt') &&
+            !tasks.some(a => a.was === 'drucken' && !DONE.includes(a.status));
         let pdf = null;
-        if (!t.druckdatei) { if (!past) F.red.push(label + ': keine Druckdatei hinterlegt'); }
-        else if (!fs.existsSync(file)) { if (!past) F.red.push(label + ': Druckdatei fehlt: ' + t.druckdatei); }
-        else {
-            try { pdf = readPdf(file); } catch (e) { F.red.push(label + ': Druckdatei nicht lesbar (' + e.message + ')'); }
+        if (!t.druckdatei || !fs.existsSync(file)) {
+            const msg = !t.druckdatei ? 'keine Druckdatei hinterlegt' : 'Druckdatei fehlt: ' + t.druckdatei;
+            if (printed) F.yellow.push(label + ': ' + msg + ' – schon gedruckt, Abgleich der Bögen nicht möglich');
+            else {
+                // red once the sheets are due within two days, before that yellow with the day they are due
+                const due = tasks.filter(a => ['drucken', 'ablegen', 'übergeben'].includes(a.was) && !DONE.includes(a.status) && a.tag).map(a => a.tag)
+                    .concat(lastKesDay ? [lastKesDay] : [], [t.datum]).sort()[0];
+                (due <= addDays(today, 2) ? F.red : F.yellow).push(label + ': ' + msg + ' – Bögen müssen bis ' + dm(due) + ' fertig sein');
+            }
+        } else {
+            const r = pdfOf(file);
+            if (r.err) F.red.push(label + ': Druckdatei nicht lesbar (' + r.err + ')'); else pdf = r.pdf;
         }
         if (pdf) {
+            // one package for several appointments: the other appointments' cases belong into it as well
+            const sharers = termine.filter(x => x !== t && x.druckdatei && expand(x.druckdatei) === file && now <= tEndOf(x));
+            const pkgNamed = named.concat(...sharers.map(x => activeOn(x, false).filter(c => !c.reserve)));
+            const first = !pdfReported.has(file);
+            pdfReported.add(file);
             const nm = pdf.sheets.filter(s => s.name), rs = pdf.sheets.filter(s => !s.name);
-            const want = new Map(named.map(c => [norm(c.name), c]));
+            const want = new Map(pkgNamed.map(c => [norm(c.name), c]));
             const got = new Set(nm.map(s => norm(s.name)));
+            const bad = [];
             const missing = named.filter(c => !got.has(norm(c.name)));
-            const extra = nm.filter(s => !want.has(norm(s.name)));
-            const odd = pdf.sheets.filter(s => s.page % 2 === 0);
-            const coded = pdf.sheets.filter(s => s.code);
-            const wantRes = t.reserven || 0;
-            let ok = true;
-            if (missing.length) { ok = false; F.red.push(label + ': Bogen fehlt im Druck-PDF für ' + missing.map(c => who(c, names)).join(', ')); }
-            if (extra.length) { ok = false; F.red.push(label + ': Bogen im Druck-PDF ohne Fall: ' + extra.map(s => (names ? s.name : s.name.split(/\s+/).map(w => w[0] + '.').join(' ')) + ' (S. ' + s.page + ')').join(', ')); }
-            if (rs.length !== wantRes) { ok = false; F.red.push(label + ': ' + rs.length + ' Reservebögen im PDF, erwartet ' + wantRes); }
-            if (odd.length) { ok = false; F.red.push(label + ': Bogen beginnt auf einer Rückseite (S. ' + odd.map(s => s.page).join(', ') + ') – zweiseitig falsch'); }
-            if (coded.length) { ok = false; F.red.push(label + ': ' + coded.length + ' Bogen mit Code-Feld – Nachschreibbögen tragen nur den Namen (Doc 30.11.)'); }
-            for (const s of nm) {
-                const c = want.get(norm(s.name));
-                if (c && s.klasse && c.klasse && !norm(s.klasse).includes(norm(c.klasse))) { ok = false; F.red.push(label + ': ' + who(c, names) + ' – Klasse im Kopf „' + s.klasse + '“'); }
-            }
-            for (const c of cases) if (c.original_fassung && c.fassung && norm(c.fassung).startsWith(norm(c.original_fassung))) { ok = false; F.red.push(label + ': ' + who(c, names) + ' bekäme dieselbe Fassung wie im Original'); }
-            if (t.deckblatt) {
-                const cv = pdf.cover;
-                if (!cv) { ok = false; F.red.push(label + ': Deckblatt fehlt oder ohne „Gesamt:“-Zeile'); }
-                else {
-                    if (cv.personen !== named.length || cv.boegen !== pdf.sheets.length || cv.reserven !== rs.length) {
-                        ok = false; F.red.push(label + ': Deckblatt sagt ' + cv.personen + ' Personen / ' + cv.boegen + ' Bögen / ' + cv.reserven + ' Reserven, richtig: ' + named.length + ' / ' + pdf.sheets.length + ' / ' + rs.length);
+            if (missing.length) bad.push('Bogen fehlt für ' + missing.map(W).join(', '));
+            if (first) {
+                const extra = nm.filter(s => !want.has(norm(s.name)));
+                const odd = pdf.sheets.filter(s => s.page % 2 === 0);
+                const coded = pdf.sheets.filter(s => s.code);
+                const wantRes = t.reserven || 0;
+                if (extra.length) bad.push('Bogen ohne Fall: ' + extra.map(s => (names ? s.name : s.name.split(/\s+/).map(w => w[0] + '.').join(' ')) + ' (S. ' + s.page + ')').join(', '));
+                if (rs.length !== wantRes) bad.push(rs.length + ' Reservebögen, erwartet ' + wantRes);
+                if (odd.length) bad.push('Bogen beginnt auf einer Rückseite (S. ' + odd.map(s => s.page).join(', ') + ') – zweiseitig falsch');
+                if (coded.length) bad.push(coded.length + ' Bogen mit Code-Feld – Nachschreibbögen tragen nur den Namen (Doc 30.11.)');
+                if (t.deckblatt) {
+                    const cv = pdf.cover;
+                    if (!cv) bad.push('Deckblatt fehlt oder ohne „Gesamt:“-Zeile');
+                    else {
+                        if (cv.personen !== pkgNamed.length || cv.boegen !== pdf.sheets.length || cv.reserven !== rs.length)
+                            bad.push('Deckblatt sagt ' + cv.personen + ' Personen / ' + cv.boegen + ' Bögen / ' + cv.reserven + ' Reserven, richtig: ' + pkgNamed.length + ' / ' + pdf.sheets.length + ' / ' + rs.length);
+                        const absent = pkgNamed.filter(c => !norm(cv.text).includes(norm(c.name)));
+                        if (absent.length) bad.push('Deckblatt nennt nicht ' + absent.map(W).join(', '));
                     }
-                    const absent = named.filter(c => !norm(cv.text).includes(norm(c.name)));
-                    if (absent.length) { ok = false; F.red.push(label + ': Deckblatt nennt nicht ' + absent.map(c => who(c, names)).join(', ')); }
                 }
             }
-            F.counts.push({ label, ok, text: named.length + (named.length === 1 ? ' Fall' : ' Fälle') + ' = ' + nm.length + ' Namensbögen' + (rs.length ? ' + ' + rs.length + ' Reserve' : '') +
-                (pdf.cover ? ' = Deckblatt (' + pdf.cover.personen + '/' + pdf.cover.boegen + '/' + pdf.cover.reserven + ')' : '') + ' · ' + pdf.pages + ' S. = ' + Math.ceil(pdf.pages / 2) + ' Blatt' });
+            for (const s of nm) {
+                const c = named.find(x => norm(x.name) === norm(s.name));
+                if (c && s.klasse && c.klasse && !norm(s.klasse).includes(norm(c.klasse))) bad.push(W(c) + ' – Klasse im Kopf „' + s.klasse + '“');
+            }
+            for (const c of cases) if (c.original_fassung && c.fassung && norm(c.fassung).startsWith(norm(c.original_fassung))) bad.push(W(c) + ' bekäme dieselbe Fassung wie im Original');
+            // all findings of one print file in one red line
+            if (bad.length) F.red.push(label + ': Druck-PDF passt nicht – ' + bad.join('; '));
+            const count = { label, ok: !bad.length, text: named.length + (named.length === 1 ? ' Fall' : ' Fälle') +
+                (pkgNamed.length > named.length ? ' (Paket mit ' + sharers.filter(x => activeOn(x, false).length).map(x => x.schule + ' ' + dm(x.datum)).join(', ') + ': ' + pkgNamed.length + ' Personen)' : '') +
+                ' = ' + nm.length + ' Namensbögen' + (rs.length ? ' + ' + rs.length + ' Reserve' : '') +
+                (pdf.cover ? ' = Deckblatt (' + pdf.cover.personen + '/' + pdf.cover.boegen + '/' + pdf.cover.reserven + ')' : '') + ' · ' + pdf.pages + ' S. = ' + Math.ceil(pdf.pages / 2) + ' Blatt' };
+            F.counts.push(count);
 
             // R5: DocCal texts tell the same numbers, name everybody, nothing stale
-            const idsT = [].concat(t.doccal && t.doccal.pruefen || [], (t.aufgaben || []).map(a => a.doccal).filter(Boolean));
-            const bad = [];
-            for (const id of [...new Set(idsT)]) {
+            const idsT = calIds(t);
+            const calBad = [];
+            for (const id of idsT) {
                 const ev = cal.rows.get(Number(id));
-                if (!ev) { if (cal.rows.size) bad.push('DocCal ' + id + ' nicht gefunden'); continue; }
+                if (!ev) { if (cal.rows.size) calBad.push('DocCal ' + id + ' nicht gefunden'); continue; }
                 const txt = (ev.title || '') + '\n' + (ev.notes || '');
-                if (STALE.test(txt)) bad.push('DocCal ' + id + ': veralteter Text „' + txt.match(STALE)[0] + '“');
+                if (STALE.test(txt)) calBad.push('DocCal ' + id + ': veralteter Text „' + txt.match(STALE)[0] + '“');
                 for (const cl of claims(txt)) {
                     const expect = cl.kind === 'personen' ? named.length : cl.kind === 'boegen' ? pdf.sheets.length : cl.kind === 'seiten' ? pdf.pages
                         : cl.kind === 'blatt' ? Math.ceil(pdf.pages / 2)
                             : cl.kind === 'klasse' ? named.filter(c => cl.klasse.split('/').some(k => norm(c.klasse) === norm(k))).length : null;
-                    if (expect !== null && cl.n !== expect) bad.push('DocCal ' + id + ': „' + cl.snip + '“ – richtig wäre ' + expect);
+                    if (expect !== null && cl.n !== expect) calBad.push('DocCal ' + id + ': „' + cl.snip + '“ – richtig wäre ' + expect);
                 }
-                const a = (t.aufgaben || []).find(x => Number(x.doccal) === Number(id));
-                if (a && a.tag && ev.starts_at && ymd(new Date(ev.starts_at)) !== a.tag) bad.push('DocCal ' + id + ' steht am ' + dm(ymd(new Date(ev.starts_at))) + ', Aufgabe „' + a.was + '“ ist für ' + dm(a.tag) + ' geplant');
+                const a = tasks.find(x => Number(x.doccal) === Number(id));
+                if (a && a.tag && ev.starts_at && ymd(new Date(ev.starts_at)) !== a.tag) calBad.push('DocCal ' + id + ' steht am ' + dm(ymd(new Date(ev.starts_at))) + ', Aufgabe „' + a.was + '“ ist für ' + dm(a.tag) + ' geplant');
             }
             const main = cal.rows.get(Number(t.doccal && t.doccal.termin));
             if (main) {
                 const txt = norm((main.title || '') + ' ' + (main.notes || ''));
                 const absent = named.filter(c => !txt.includes(norm(String(c.name).split(/\s+/)[0])));
-                if (absent.length) bad.push('DocCal ' + main.id + ' nennt nicht: ' + absent.map(c => who(c, names)).join(', '));
+                if (absent.length) calBad.push('DocCal ' + main.id + ' nennt nicht: ' + absent.map(W).join(', '));
             }
-            if (bad.length) { bad.forEach(b => F.red.push(label + ': ' + b)); F.counts[F.counts.length - 1].ok = false; }
-            else if (cal.rows.size) F.counts[F.counts.length - 1].text += ' = DocCal (' + cal.how + ')';
+            if (calBad.length) { calBad.forEach(b => F.red.push(label + ': ' + b)); count.ok = false; }
+            else if (idsT.length && cal.rows.size) count.text += ' = DocCal (' + cal.how + ')';
         }
 
-        // R5: exactly one print file for this appointment on the Desktop
-        if (desk && t.druckdatei && !past) {
+        // R5: exactly one print file for this appointment on the Desktop - while it still has to be printed
+        if (desk && t.druckdatei && !printed) {
             const tok = t.schule === 'FO' ? /(^|[-_ ])fo([-_ ]|$)/i : /(^|[-_ ])bgy([-_ ]|$)/i;
             const mine = path.basename(file);
-            const others = desk.filter(n => /nachschreib/i.test(n) && tok.test(n) && n !== mine);
-            if (others.length) F.red.push(label + ': weitere Nachschreib-Datei(en) auf dem Desktop: ' + others.join(', ') + ' – genau eine Druckdatei je Termin');
+            const owner = new Map(termine.filter(x => x !== t && x.druckdatei).map(x => [path.basename(expand(x.druckdatei)), x]));
+            for (const n of desk.filter(n => /nachschreib/i.test(n) && tok.test(n) && n !== mine)) {
+                const o = owner.get(n);
+                if (!o) F.red.push(label + ': weitere Nachschreib-Datei auf dem Desktop: ' + n + ' – genau eine Druckdatei je Termin');
+                else if (now > tEndOf(o)) F.yellow.push(label + ': alte Druckdatei von ' + labelOf(o).trim() + ' liegt noch auf dem Desktop (' + n + ') – in den Papierkorb, damit nichts verwechselt wird');
+                // else: it is the print file of another appointment still ahead
+            }
             if (!desk.includes(mine)) F.red.push(label + ': Druckdatei liegt nicht lose auf dem Desktop');
         }
     }
 
-    // cases without an appointment (R2)
-    for (const c of faelle.filter(c => !c.termin && active(c))) {
-        let next = [];
-        try { next = officialDates(c.schule || 'BGY').filter(d => d >= today && (!c.frist || d <= c.frist)).slice(0, 4); } catch (e) { /* list missing */ }
-        const line = who(c, names) + ' ' + (c.leistung || '') + ': kein Termin · Frist ' + (c.frist ? dm(c.frist) : '?') +
-            (c.frist_hinweis ? ' (' + c.frist_hinweis + ')' : '') + (next.length ? ' · mögliche ' + (c.schule || 'BGY') + '-Termine: ' + next.map(dm).join(', ') : ' · KEIN Termin mehr vor der Frist');
-        F.noTermin.push(line);
-        if (c.frist && today > c.frist) F.red.push(who(c, names) + ': Frist ' + dm(c.frist) + ' ohne Termin verstrichen');
-        if (c.entscheidung && c.entscheidung.status === 'offen') F.doc.push(who(c, names) + ': ' + (c.entscheidung.frage || 'Entscheidung offen'));
+    // per case: references, Doc's decisions (R3), overdue steps, notes that contradict the appointment
+    for (const c of faelle) {
+        const t = c.termin ? termById.get(c.termin) : null;
+        if (c.termin && !t) F.red.push(W(c) + ': Termin „' + c.termin + '“ gibt es in der Fall-Liste nicht');
+        const e = c.entscheidung || {};
+        const where = t ? ' (' + t.schule + ' ' + dm(t.datum) + ')' : '';
+        if (closed(c)) {
+            if (e.status === 'offen' || e.status === 'bedingt')
+                F.yellow.push(W(c) + where + ': Fall ist ' + (written(c) ? 'geschrieben' : 'entfallen') + ', die Entscheidung steht aber noch auf „' + e.status + '“ – veraltet?');
+            continue;
+        }
+        if (e.status === 'offen') F.doc.push(W(c) + where + ': ' + (e.frage || 'Entscheidung offen'));
+        if (e.status === 'bedingt' && e.warte_bis) {
+            const done = DONE.includes(stepStatus(c, 'entschuldigt'));
+            if (!done) {
+                if (today > e.warte_bis) F.red.push(W(c) + ': Frist für Attest/Entschuldigung (' + dm(e.warte_bis) + ') vorbei – jetzt gilt: ' + (e.text || ''));
+                else (e.warte_bis === today ? F.today : e.warte_bis === tomorrow ? F.tomorrow : F.wait)
+                    .push('wartet auf Attest/Entschuldigung bis ' + dm(e.warte_bis) + ': ' + W(c) + (e.text ? ' – ' + e.text.replace(/^Doc \d\d\.\d\d\.:\s*/, '') : ''));
+            }
+        }
+        for (const s of STEPS) {
+            const st = (c.schritte || {})[s];
+            if (st && st.faellig && st.status === 'offen' && now > new Date(st.faellig) && !(s === 'entschuldigt' && e.status === 'bedingt'))
+                F.red.push(W(c) + ': ' + STEP_LABEL[s] + ' überfällig (fällig ' + dm(st.faellig) + ')');
+        }
+        // the appointment step names another day than the case's appointment (a move written only into a note)
+        if (t) {
+            const ts = (c.schritte || {}).termin || {};
+            const txt = [ts.detail, ts.beleg].filter(Boolean).join(' ');
+            if (ts.status !== 'erledigt' && /NICHT\s+eingetragen/i.test(txt)) F.yellow.push(W(c) + ': laut Notiz NICHT auf der Schulliste eingetragen, steht aber auf ' + labelOf(t).trim());
+            // only dates after the note was written can be an appointment ("Teams 02.12.2026 06:17" is when it happened)
+            const since = String(ts.zeit || c.original || '').slice(0, 10);
+            const ahead = [...new Set([...txt.matchAll(/(\d{1,2})\.(\d{1,2})\.(\d{4})/g)].map(m => m[3] + '-' + pad(m[2]) + '-' + pad(m[1])))].filter(d => d > since);
+            if (ahead.length && !ahead.includes(t.datum))
+                F.yellow.push(W(c) + ': Termin-Notiz nennt ' + ahead.map(dm).join(', ') + ', die Fall-Liste hat ' + labelOf(t).trim() + ' – in der Fall-Liste umstellen');
+        }
     }
+
+    // cases without an appointment (R2) - closed ones are done and stay out
+    const plans = new Map();
+    for (const c of faelle.filter(c => !c.termin && !closed(c))) {
+        const school = schoolOf(c);
+        const limit = deadlineOf(c, null);
+        const ext = extensionOf(c, null);
+        const tp = c.termin_plan && isoDay(c.termin_plan.datum) ? c.termin_plan : null;
+        if (tp) {
+            // a date known outside the appointments (OS Fridays, older dates)
+            const pl = (tp.schule || school) + ' ' + dm(tp.datum) + (tp.fest ? '' : ' (geplant, nicht bestätigt)');
+            if (limit && tp.datum > limit) F.red.push(pl + ': ' + W(c) + ' – Termin nach der Frist ' + dm(limit));
+            if (tp.datum < today) {
+                if (!plans.has(pl)) plans.set(pl, []);
+                plans.get(pl).push(W(c) + ' (Frist ' + (limit ? dm(limit) : '?') + ')');
+            } else if (stepStatus(c, 'geschrieben') === 'unbelegt') F.yellow.push(pl + ': ' + W(c) + ' – angeblich schon geschrieben, unbelegt');
+            continue;
+        }
+        let line = W(c) + ' ' + (c.leistung || '') + ': kein Termin · Frist ' + (limit ? dm(limit) : '?') +
+            (ext && ext.valid && limit !== c.frist ? ' (verlängert, eigentlich ' + dm(c.frist) + ')' : '') + (c.frist_hinweis ? ' (' + c.frist_hinweis + ')' : '');
+        if (school === 'OS') line += ' · Oberschule: keine Schulliste, Termin selbst festlegen (freitags 14:15, wenn die Klasse da ist)';
+        else if (school === 'FO' || school === 'BGY') {
+            let list = null;
+            try { list = officialDates(school); } catch (e) { /* list missing: no proposal rather than a wrong one */ }
+            if (list) {
+                const cand = list.filter(d => d >= today && (!limit || d <= limit));
+                const isFull = d => full.has(school + '|' + d);
+                const free = cand.filter(d => !isFull(d)).slice(0, 4), gone = cand.filter(isFull);
+                line += (free.length ? ' · mögliche ' + school + '-Termine: ' + free.map(dm).join(', ') : ' · KEIN ' + (gone.length ? 'freier ' : '') + school + '-Termin mehr vor der Frist') +
+                    (gone.length ? ' (voll: ' + gone.map(dm).join(', ') + ')' : '');
+            }
+        }
+        F.noTermin.push(line);
+        if (limit && today > limit) F.red.push(W(c) + ': Frist ' + dm(limit) + ' ohne Termin verstrichen');
+    }
+    for (const [pl, list] of plans) F.red.push(pl + ': ' + list.join(', ') + ' – geschrieben? (kein Beleg)');
 
     // day lists in time order: entries with a leading HH:MM first, by time
     const byTime = (a, b) => (/^\d\d:\d\d/.test(a) ? a.slice(0, 5) : '99') .localeCompare(/^\d\d:\d\d/.test(b) ? b.slice(0, 5) : '99');
@@ -485,11 +701,15 @@ function caseLine(c, t, names) {
         return ((c.schritte || {})[s] || {}).status || 'offen';
     };
     const marks = STEPS.map(s => MARK[st(s)] || '·').join('');
-    const firstOpen = STEPS.find(s => !['erledigt', 'entfällt'].includes(st(s)));
+    // a written case only has correcting and grading left; a dropped one nothing
+    const rest = dropped(c) ? [] : written(c) ? ['korrigiert', 'note'] : STEPS;
+    const firstOpen = rest.find(s => !DONE.includes(st(s)));
     const e = c.entscheidung || {};
-    const tail = e.status === 'offen' ? ' ← DOC ENTSCHEIDET' : e.status === 'bedingt' ? ' ← bedingt bis ' + dm(e.warte_bis) : '';
-    return '  ' + c.id + ' ' + who(c, names).padEnd(names ? 26 : 14) + ' [' + marks + '] ' + (c.leistung || '') + (c.reserve ? ' (Reserve)' : '') +
-        (firstOpen ? ' · nächster: ' + STEP_LABEL[firstOpen] + (st(firstOpen) === 'unbelegt' ? ' (unbelegt)' : '') : ' · fertig') + tail;
+    const tail = closed(c) ? '' : e.status === 'offen' ? ' ← DOC ENTSCHEIDET' : e.status === 'bedingt' ? ' ← bedingt bis ' + dm(e.warte_bis) : '';
+    const g = (c.schritte || {}).geschrieben || {};
+    const state = dropped(c) ? ' · entfällt' : firstOpen ? ' · nächster: ' + STEP_LABEL[firstOpen] + (st(firstOpen) === 'unbelegt' ? ' (unbelegt)' : '')
+        : ' · erledigt' + (isoDay(String(g.zeit || '').slice(0, 10)) ? ' (geschrieben ' + dm(g.zeit) + ')' : '');
+    return '  ' + c.id + ' ' + who(c, names).padEnd(names ? 26 : 14) + ' [' + marks + '] ' + (c.leistung || '') + (c.reserve ? ' (Reserve)' : '') + state + tail;
 }
 
 function report(data, F, now, opts) {
@@ -504,6 +724,7 @@ function report(data, F, now, opts) {
     block('WARTET:', F.wait);
     block('ROT:', F.red);
     block('GELB:', F.yellow);
+    block('HINWEISE:', F.hinweis);
     block('OHNE TERMIN:', F.noTermin);
     if (F.counts.length) { out.push(''); out.push('ABGLEICH:'); F.counts.forEach(c => out.push('- ' + (c.ok ? '✓ ' : '✗ ') + c.label + ': ' + c.text)); }
     if (!opts.briefing) {
@@ -511,11 +732,14 @@ function report(data, F, now, opts) {
         out.push('');
         out.push('FÄLLE (Schritte: erkannt · Entschuldigung · Termin · informiert · Bogen · gedruckt · abgelegt · geschrieben · korrigiert · Note;  ✓ erledigt  · offen  ? unbelegt  – entfällt)');
         for (const t of data.termine || []) {
-            out.push(t.schule + ' ' + dm(t.datum) + ' ' + (t.zeit || '') + ' ' + (t.ort || '') + ':');
-            (data.faelle || []).filter(c => c.termin === t.id).forEach(c => out.push(caseLine(c, t, names)));
+            const mine = (data.faelle || []).filter(c => c.termin === t.id);
+            out.push(t.schule + ' ' + dm(t.datum) + ' ' + (t.zeit || '') + ' ' + (t.ort || '') + ':' + (mine.some(c => !dropped(c)) ? '' : ' keine Fälle (verlegt/erledigt)'));
+            mine.forEach(c => out.push(caseLine(c, t, names)));
         }
-        const free = (data.faelle || []).filter(c => !c.termin);
-        if (free.length) { out.push('ohne Termin:'); free.forEach(c => out.push(caseLine(c, null, names))); }
+        const free = (data.faelle || []).filter(c => !c.termin && !closed(c));
+        const doneFree = (data.faelle || []).filter(c => !c.termin && closed(c));
+        if (free.length) { out.push('ohne Termin:'); free.forEach(c => out.push(caseLine(c, null, names) + (c.termin_plan && c.termin_plan.datum ? ' · Plan ' + dm(c.termin_plan.datum) : ''))); }
+        if (doneFree.length) { out.push('erledigt (ohne Termin-Eintrag):'); doneFree.forEach(c => out.push(caseLine(c, null, names))); }
     } else {
         const place = F.info.filter(l => /Ort ok/.test(l));
         if (place.length) { out.push(''); out.push('ORT-PLAN (aus deinem Stundenplan):'); place.forEach(l => out.push('- ' + l)); }
