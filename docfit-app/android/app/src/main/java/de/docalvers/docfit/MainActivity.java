@@ -142,8 +142,8 @@ import java.util.function.IntConsumer;
  *   and the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per person (Trends,
  *   HistoryChart).
  * - "Schritte" (Doc, 30.11.2026, the footprints next to the stopwatch: "eine extra Rubrik oben ... für
- *   Schrittzähler. Dass wir die sozusagen pro Tag sammeln"): today's steps big, counting along like the step tile on
- *   the stopwatch tab (LiveSteps), goal and the mean of the seven days before, a card asking for a missing permission,
+ *   Schrittzähler. Dass wir die sozusagen pro Tag sammeln"): today's steps big, counting along live (LiveSteps), goal
+ *   and the mean of the seven days before, a card asking for a missing permission,
  *   and one row per day - Health Connect's sum per calendar day, kept on the phone (StepDays), not synced. In the stopwatch's ZEITEN a tap selects a time; the exercise chips then move it to
  *   another exercise, with "Rückgängig" (Doc, 26.11.2026).
  * - Fastenmodus (Doc, 21.11.2026): in the fasting view "Fasten starten" (planned 5 / 7 days / own, start now or
@@ -207,17 +207,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private KeywordListener listener;
     private String earProblem;
     private boolean resumed, askedMic, askedBt, asking;
-    // the step tile on the stopwatch tab (Steps, Health Connect): a list row's shape, read on start and resume; while
-    // the tab is on screen it counts along with the phone's step sensors and reads Health Connect again once a minute
-    // (LiveSteps) - nothing of it in the background
-    private Row stepsRow;
+    // today's steps (Steps, Health Connect): read on start and resume; while the "Schritte" tab is on screen they count
+    // along with the phone's step sensors and Health Connect is read again once a minute (LiveSteps) - nothing of it in
+    // the background. No step tile on the stopwatch tab any more (Doc, 02.12.2026: "die Schrittzähler bei der
+    // Stoppuhr rausnimmt. Wir haben ja jetzt dafür eine eigene Rubrik.")
     private final LiveSteps stepsLive = new LiveSteps(ZoneId.systemDefault());
     private static final long STEPS_REREAD_MS = 60_000, STEPS_REREAD_MIN_MS = 10_000;
     private SensorManager sensors;
     private boolean stepsLiveOn, stepSensorsOn;
     private long stepsWeekMean, stepsReadAt;
-    // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (the tile's
-    // number, LiveSteps), the request for a missing permission, and the list of days (StepDays, kept on the phone)
+    // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (LiveSteps),
+    // the request for a missing permission, and the list of days (StepDays, kept on the phone)
     private View stepsPage, stepsAsk;
     private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsKcal, stepsDaysEmpty;
     private Button stepsAskBtn;
@@ -2090,7 +2090,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         ui.removeCallbacks(hideUndo);
         if (which == TAB_WATCH) listenIfAllowed();
         else if (listener != null) listener.stop();   // scale and fasting tab: voice control off
-        updateStepsLive();   // the step tile and the "Schritte" tab count along only while on screen
+        updateStepsLive();   // the "Schritte" tab counts along only while on screen
         updateScale();
         updateBp();
         refresh();
@@ -2480,17 +2480,6 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp.topMargin = dp(32);
         page.addView(row, lp);
         watchButtons = row;
-
-        // the step tile (Doc, 30.11.2026): today's steps big, the goal small under them, the mean of the seven days
-        // before beside - a list row's shape and height (newRow), so it never wraps, not even at 12.345
-        stepsRow = newRow("00.000");
-        stepsRow.sub.setVisibility(View.VISIBLE);
-        stepsRow.under.setVisibility(View.VISIBLE);
-        stepsRow.itemView.setOnClickListener(v -> onStepsTapped());
-        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(20);
-        page.addView(stepsRow.itemView, lp);
-        refreshSteps();
 
         // the head names the list: one per exercise, "ZEITEN · PLANKS", "SÄTZE · DUMBBELLS" (rebuildRows)
         LinearLayout head = (LinearLayout) sectionHead("ZEITEN", null, null);
@@ -4228,21 +4217,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * The step tile anew: without Health Connect's permission it asks for a tap ("Schritte freigeben"), with it today's
-     * steps (phi green from the goal on), the goal and the week's mean. Nothing of it leaves the phone.
+     * Today's steps anew for the "Schritte" tab: without Health Connect's permission the tab asks for it, with it
+     * today's steps, the week's mean and the days before. Nothing of it leaves the phone.
      */
     private void refreshSteps() {
-        if (stepsRow == null) return;
-        String goal = "Ziel " + Steps.number(Steps.GOAL);
+        if (stepsBig == null) return;
         if (!Steps.supported()) {
-            showSteps("Schritte", "erst ab Android 14", "–", "");
-            stepsRow.value.setGlitter(null);
             paintStepsHead();
             return;
         }
         if (!Steps.allowed(this)) {
-            showSteps("Schritte freigeben", "tippen – Health Connect fragt", "–", goal);
-            stepsRow.value.setGlitter(null);
             paintStepsHead();
             paintStepsAsk();
             return;
@@ -4262,8 +4246,6 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             @Override
             public void onStepsFailed(String why) {
                 stepsProblem = why;
-                showSteps("Schritte", why, "–", goal);
-                stepsRow.value.setGlitter(null);
                 paintStepsHead();
             }
         });
@@ -4271,27 +4253,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * The tile from LiveSteps: Health Connect's sum plus what the step sensors counted since (its ink from red over
-     * orange to green at the goal, Doc 30.11.2026), the goal and the week's mean - and, while Android's "Körperliche
-     * Aktivitäten" is not granted, a short "tippen = live" behind the mean.
+     * Today's number from LiveSteps: Health Connect's sum plus what the step sensors counted since - into the
+     * "Schritte" tab (its big number and today's row of the list) and the fireworks.
      */
     private void paintSteps() {
-        if (stepsRow == null) return;
+        if (stepsBig == null) return;
         long n = stepsLive.shown(System.currentTimeMillis());
         if (n < 0) return;   // Health Connect has not answered yet
         stepsShown = n;
-        // the distance quietly at the end (Doc, 30.11.2026: "auch die Strecke mitgerechnet"), after a "tippen = live"
-        String km = Steps.kmText(n, stepLength());
-        String line = "Ø 7 Tage " + Steps.number(stepsWeekMean) + (stepSensorMissing() ? " · tippen = live" : "")
-                + (km.isEmpty() ? "" : " · " + km);
-        showSteps("Schritte heute", line, Steps.number(n), "Ziel " + Steps.number(Steps.GOAL));
-        // the walking's kcal muted behind the title (Doc, 01.12.2026: "die Kalorien mit ausrechnen") - the second
-        // line is full with the mean and the km; nothing without a weight or a height (the tab says what is missing)
-        String kcal = Steps.kcalText(n, stepLength(), stepKg(LocalDate.now()));
-        if (!kcal.isEmpty()) stepsRow.day.setText(muteTail("Schritte heute", " · " + kcal));
-        stepsRow.value.setTextColor(pal.stepInk(n));   // red over orange to green at the goal (Palette.stepInk)
-        // from the goal on the number glitters in gold (Doc, 01.12.2026: "über 8000 Schritte ... soll die Zahl glitzern")
-        stepsRow.value.setGlitter(Steps.reached(n) ? pal.glitter : null);
         paintStepsHead();
         // today's row of the tab's list counts along with the big number
         if (tab == TAB_STEPS && stepsAdapter != null) {
@@ -4308,18 +4277,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (fireworks != null) fireworks.stop();
     }
 
-    /** What of the steps is on screen now: the "Schritte" tab's number, the step tile, or nothing (StepFireworks). */
+    /** What of the steps is on screen now: the "Schritte" tab's number or nothing (StepFireworks). */
     private int stepsOnScreen() {
         if (!resumed) return StepFireworks.NONE;
         if (tab == TAB_STEPS && onScreen(stepsBig)) return StepFireworks.TAB;
-        if (tab == TAB_WATCH && onScreen(stepsRow.itemView)) return StepFireworks.TILE;
         return StepFireworks.NONE;
     }
 
     /**
-     * Shown and at least partly inside the window (the stopwatch's list may have pushed the tile out). Not laid out
-     * yet counts as on screen: on a fresh start Health Connect may answer before the first frame, and the fireworks
-     * wait for the layout anyway (fireworksAround) - else they would wait for the next step or minute.
+     * Shown and at least partly inside the window. Not laid out yet counts as on screen: on a fresh start Health
+     * Connect may answer before the first frame, and the fireworks wait for the layout anyway (fireworksAround) - else
+     * they would wait for the next step or minute.
      */
     private static boolean onScreen(View v) {
         if (v == null || !v.isShown()) return false;
@@ -4328,14 +4296,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * The small fireworks where StepFireworks said (Doc, 01.12.2026: "Bei 10.000 ... kleine Mini-Feuerwerke"): around
-     * the big number of the "Schritte" tab or around the step tile, about 2.5 s, once - and the day is kept, so they
-     * come again only tomorrow.
+     * the big number of the "Schritte" tab, about 2.5 s, once - and the day is kept, so they come again only tomorrow.
      */
     private void celebrate(int where) {
         if (where == StepFireworks.NONE) return;
         prefs.edit().putString(StepFireworks.KEY, stepParty.stored()).apply();
-        if (where == StepFireworks.TAB) fireworksAround(stepsBig, 34);   // up over the label, down over km and kcal
-        else fireworksAround(stepsRow.itemView, 14);
+        fireworksAround(stepsBig, 34);   // up over the label, down over km and kcal
     }
 
     /**
@@ -4366,7 +4332,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 pal.sparks);
     }
 
-    /** Health Connect's sum anew, without the week and quietly: a failure leaves the tile as it is. */
+    /** Health Connect's sum anew, without the week and quietly: a failure leaves the number as it is. */
     private void rereadSteps() {
         stepsReadAt = System.currentTimeMillis();
         Steps.read(this, getMainExecutor(), false, new Steps.Callback() {
@@ -4385,7 +4351,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * Once a minute while the tile or the "Schritte" tab is on screen: Health Connect again - after midnight with the
+     * Once a minute while the "Schritte" tab is on screen: Health Connect again - after midnight with the
      * week's mean (and the finished day into the list).
      */
     private final Runnable stepsTick = new Runnable() {
@@ -4403,12 +4369,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     };
 
     /**
-     * The tile counts along only while DocFit is in front with the stopwatch tab or the "Schritte" tab (one LiveSteps
-     * for both), Health Connect's permission granted: Health Connect once a minute, the step sensors with Android's
-     * "Körperliche Aktivitäten" - else off.
+     * The steps count along only while DocFit is in front with the "Schritte" tab (no longer on the stopwatch tab,
+     * Doc 02.12.2026), Health Connect's permission granted: Health Connect once a minute, the step sensors with
+     * Android's "Körperliche Aktivitäten" - else off.
      */
     private void updateStepsLive() {
-        if (!resumed || (tab != TAB_WATCH && tab != TAB_STEPS) || stepsRow == null || !Steps.allowed(this)) {
+        if (!resumed || tab != TAB_STEPS || stepsBig == null || !Steps.allowed(this)) {
             stopStepsLive();
             return;
         }
@@ -4492,18 +4458,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         requestPermissions(new String[]{Manifest.permission.ACTIVITY_RECOGNITION}, ASK_ACTIVITY);
     }
 
-    private void showSteps(String title, String line, String value, String under) {
-        stepsRow.day.setText(title);
-        stepsRow.sub.setText(line);
-        stepsRow.value.setText(value);
-        stepsRow.value.setTextColor(LAMBDA);
-        stepsRow.under.setText(under);
-    }
-
     /**
-     * A tap on the step tile: with the permission it reads again - or, while it says "tippen = live", asks for the step
-     * sensors; without, the first time Android's Health Connect dialog (Doc answers it himself), after a "no" Health
-     * Connect's own page for DocFit - Android shows the dialog only once.
+     * A tap on the big number of the "Schritte" tab: with the permission it reads again - or, while the step sensors
+     * are not granted, asks for them; without, the first time Android's Health Connect dialog (Doc answers it
+     * himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog only once.
      */
     private void onStepsTapped() {
         if (!Steps.supported()) return;
@@ -4540,10 +4498,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * The "Schritte" tab (Doc, 30.11.2026: "Mach bitte eine extra Rubrik oben ... Mach da ein extra für Schrittzähler.
      * Dass wir die sozusagen pro Tag sammeln, wie in den anderen Karten"): while a permission is missing a card that
-     * asks for it in plain words with a big button (the small "· tippen = live" on the tile was overlooked, so Android
-     * never asked); today's steps big - the tile's number, counting along with the same LiveSteps -, the goal and the
-     * mean of the seven days before under it; then one row per day, newest first, in the list rows' shape (StepDays).
-     * The step tile on the stopwatch tab stays as it is.
+     * asks for it in plain words with a big button (the small "· tippen = live" on the former step tile was overlooked,
+     * so Android never asked); today's steps big - counting along with LiveSteps -, the goal and the mean of the seven
+     * days before under it; then one row per day, newest first, in the list rows' shape (StepDays). The step tile on
+     * the stopwatch tab is gone (Doc, 02.12.2026: "Wir haben ja jetzt dafür eine eigene Rubrik.").
      */
     private View buildStepsPage() {
         LinearLayout page = new LinearLayout(this);
@@ -4609,7 +4567,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(4);
         page.addView(stepsLine, lp);
-        stepsBig.setOnClickListener(v -> onStepsTapped());   // like the tile: read again (or ask)
+        stepsBig.setOnClickListener(v -> onStepsTapped());   // read again (or ask)
 
         page.addView(sectionHead("TAGE", null, null), headParams());
 
@@ -4628,7 +4586,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         return page;
     }
 
-    /** The big number of the "Schritte" tab and the line under it, from what the tile knows. */
+    /** The big number of the "Schritte" tab and the line under it, from LiveSteps (or the kept day). */
     private void paintStepsHead() {
         if (stepsBig == null) return;
         String goal = "Ziel " + Steps.number(Steps.GOAL);
@@ -4664,8 +4622,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
+        // the mean of the seven days before, steps per day (Doc, 02.12.2026: "Ne, macht er Tagesdurchschnitt");
+        // two lines at most, never cut (stepsLine)
         stepsLine.setText(stepsProblem != null ? stepsProblem
-                : goal + " · Ø 7 Tage " + Steps.number(stepsWeekMean));
+                : goal + " · Tagesdurchschnitt " + Steps.number(stepsWeekMean));
     }
 
     /**
@@ -4721,7 +4681,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * The finished days from Health Connect (StepDays.toRead: once a day 30 days back, else the two days before) -
-     * after the tile's read, while DocFit is open, never in the background.
+     * after today's read, while DocFit is open, never in the background.
      */
     private void readStepDays() {
         if (stepDaysReading || !Steps.allowed(this)) return;
@@ -4803,7 +4763,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * One day of the "Schritte" tab: the date (today "· heute"), under it "Ziel erreicht" in phi green or how much of
-     * the goal it reached, on the right the steps - from red over orange to green at the goal, as on the tile - and
+     * the goal it reached, on the right the steps - from red over orange to green at the goal, as the big number - and
      * small under them the distance ("≈ 5,3 km", from the profile's height; none without it) and the walking's kcal
      * ("≈ 261 kcal", net, Steps.kcal; none without a weigh-in).
      */
