@@ -19,7 +19,7 @@
      Pinyon Script / Great Vibes / Petit Formal Script = the three calligraphic candidates for the printed questions (?schrift=1|2|3),
      Cinzel = the inscription round the wax seal (one weight) -->
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=IM+Fell+English&family=Caveat:wght@400;500;600;700&family=Caveat+Brush&family=Pinyon+Script&family=Great+Vibes&family=Petit+Formal+Script&family=Cinzel:wght@600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="../resources/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <!-- Central colour tokens (navy / grey / light schemes) shared with the svp pages -->
 <link rel="stylesheet" href="../svp/svp-tokens.css">
 <script>
@@ -199,6 +199,10 @@ textarea.hand.multi { cursor: default; }
 .setp .seg button .sample { line-height: 1.2; margin-top: calc(var(--u) * .3); }
 .setp .lbl span { font-family: var(--read); font-weight: 400; font-size: calc(var(--u) * 2); letter-spacing: 0; text-transform: none; color: var(--print-soft); }
 .setp .set-note { margin: 3cqh 0 0; font-size: calc(var(--u) * 2.1); line-height: 1.45; font-style: italic; color: var(--print-soft); }
+/* guest mode: the way to the account at the end of the settings note, as quiet as the note */
+.set-login { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-style: normal; color: var(--print-soft);
+  text-decoration: underline; text-decoration-color: rgba(176, 122, 20, .5); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.set-login:hover { color: var(--ink); }
 .toc-gear.on { transform: rotate(90deg); }
 .toc-gear.on:hover { transform: rotate(60deg); }
 .keys { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * .3) 0; margin: 0; }   /* rows closer: 20 keys now */
@@ -1221,11 +1225,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .hb { display: inline-flex; align-items: center; gap: 1.1cqw; border: 0; background: none; padding: 0; cursor: pointer;
   font-family: var(--script); font-weight: 400; font-size: calc(var(--u) * 2.75 * var(--sk)); line-height: 1; color: #2a2620; }
 /* habit cups: a fine double gold rim with a slightly sunk paper inside, ticked with the same calligraphic tick as the clocks */
-.hb i { position: relative; width: calc(var(--u) * 2.9); height: calc(var(--u) * 2.9); border-radius: 50%; display: inline-block; flex: none;
+.hb i, .jr-box i, .jr-cups i { position: relative; width: calc(var(--u) * 2.9); height: calc(var(--u) * 2.9); border-radius: 50%; display: inline-block; flex: none;
   border: max(1px, calc(var(--u) * .18)) solid #b8913a; background: radial-gradient(circle at 40% 35%, #fffaf0, #efe3c6);
   box-shadow: 0 0 0 max(.5px, calc(var(--u) * .1)) rgba(255, 250, 235, .9), 0 0 0 max(1px, calc(var(--u) * .22)) rgba(184, 145, 58, .45), inset 0 calc(var(--u) * .12) calc(var(--u) * .25) rgba(90, 65, 20, .28); }
 /* done: a gold ball lies in the cup instead of a green tick (Doc, 24.11.2026: "einen goldenen, als wäre da eine goldene Kugel drüber") */
-.hb.on i::before { content: ''; position: absolute; inset: 8%; border-radius: 50%;
+.hb.on i::before, .jr-it.done .jr-box i::before, .jr-cups i.on::before { content: ''; position: absolute; inset: 8%; border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #fffbe2 0, #f7dc8a 18%, #d9ad4c 48%, #a6762a 78%, #6e4812 100%);
   box-shadow: 0 calc(var(--u) * .12) calc(var(--u) * .3) rgba(70, 45, 10, .45), inset 0 calc(var(--u) * -.15) calc(var(--u) * .25) rgba(90, 55, 10, .35); }
 
@@ -1498,6 +1502,66 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .intro .ib p.isrc.care { margin-top: auto; padding-top: 3cqh; }
 .intro a.tel { white-space: nowrap; color: inherit; text-decoration: underline; text-decoration-color: rgba(176, 122, 20, .5); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 @media (max-width: 700px) { .intro .ib { overflow-y: auto; scrollbar-width: none; } .intro .ib::-webkit-scrollbar { display: none; } }
+
+/* "Mein Jahr" (Doc, 02.12.2026) in the book's own style (Doc, the same day: "nee, der look ist furchtbar. So wie der restliche
+   Stil des Buches"). Left: only the label "Mein Jahr auf einen Blick" (Doc: "nur das Jahr auf einen Blick, 2027 gold,
+   subtitle weg", then "nur das Mein jahr oben weg"), the year in the book's script in gold foil with the short gold line of the habit of the day,
+   and one gold-rimmed habit cup per resolution - a gold ball
+   lies in it for each one done. Right: the printed question, then the list on the thin blue writing lines in the writer's
+   blue hand (Druckschrift: the reading face, as in every field), every line with the habit cup to tick. */
+.jahr { --jr-pitch: calc(var(--u) * 6.6); }
+@supports (width: round(1.5px, 1px)) { .jahr { --jr-pitch: round(nearest, calc(var(--u) * 6.6), 1px); } }
+/* the label over the left page: centred, half again as big as the labels (the letter spacing given back on the left,
+   so the words sit truly in the middle) */
+.lbl.jr-top { text-align: center; font-size: calc(var(--u) * 3.2); letter-spacing: .24em; text-indent: .24em; }
+/* the phone: a little smaller and closer, so it stays on one line */
+.stage.portrait .lbl.jr-top, .portrait-page .lbl.jr-top { font-size: calc(var(--u) * 2.6); letter-spacing: .16em; text-indent: .16em; }
+/* the faint sky behind the left page (#jr-sky): the whole page, under the writing, never in the way of a click */
+.jr-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+/* the year, the line and the cups in the middle of the room under the head, a little above its centre */
+.jr-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 7cqh; }
+.jr-year { font-family: var(--script); font-weight: 400; font-size: calc(var(--u) * 13 * var(--sk)); line-height: 1.15; text-align: center;
+  /* in gold foil like the stamp on the morning page (Doc, 02.12.2026: "2027 gold"); padding, because the foil only fills the
+     box and the swashes overshoot it */
+  padding: .04em .3em .14em; background: var(--foil-paper); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 .06cqw 0 rgba(255, 250, 235, .85)) drop-shadow(0 -.05cqw 0 rgba(90, 60, 10, .3)); }
+.jr-year::after { content: ''; display: block; width: 46%; height: max(1px, calc(var(--u) * .2)); margin: .4cqh auto 0;
+  background: linear-gradient(90deg, rgba(201, 162, 78, 0), #c9a24e, rgba(201, 162, 78, 0)); }
+.jr-meter { margin-top: 5cqh; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; }
+.jr-meter[hidden] { display: none; }
+.jr-cups { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1.3); max-width: 84%; }
+.jr-meter b { font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.8); letter-spacing: .22em; text-transform: uppercase; color: var(--ochre); }
+.jr-q { margin: .4cqh 0 .6cqh; }
+/* the writing lines as in the fields (one thin hairline per line, scrolling with a long list); a line that wraps takes whole
+   lines - its text has the line's pitch as line height, so the next one still starts on a line */
+.jr-list { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; scrollbar-width: none;
+  background: linear-gradient(180deg, transparent calc(100% - 1px), rgba(60, 95, 150, .18) 0) 0 0 / 100% var(--jr-pitch) repeat-y local; }
+.jr-list::-webkit-scrollbar { display: none; }
+.jr-it { display: flex; align-items: flex-start; gap: calc(var(--u) * 1.4); min-height: var(--jr-pitch); margin: 0; }
+.jr-box, .jr-plus { flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 4.6); height: var(--jr-pitch);
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+.jr-box { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.jr-box i { width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); }
+.jr-box:focus-visible { outline: none; }
+.jr-box:focus-visible i { outline: max(1.5px, calc(var(--u) * .25)) solid var(--ochre); outline-offset: 2px; }
+.jr-box:hover i { border-color: #8f6a1e; }
+/* ticked: the gold ball drops into its cup */
+.jr-it.pop .jr-box i::before { animation: jr-drop .45s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes jr-drop { 0% { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .jr-it.pop .jr-box i::before { animation: none; } }
+.jr-tx { flex: 1; min-width: 0; min-height: var(--jr-pitch); margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  outline: none; box-shadow: none; resize: none; overflow: hidden; field-sizing: content;
+  font: 500 calc(var(--u) * 5.5) / var(--jr-pitch) var(--hand); color: var(--pen); caret-color: var(--ypsi-ink); text-shadow: 0 0 .5px rgba(28, 58, 140, .35); }
+.stage.typed .jr-tx, .static-typed .jr-tx { font: 400 calc(var(--u) * 3.3) / var(--jr-pitch) var(--read); color: var(--ink); text-shadow: none; }
+.jr-tx::placeholder { color: rgba(109, 98, 80, .55); font-family: var(--read); font-weight: 400; font-size: calc(var(--u) * 2.6); font-style: italic; text-shadow: none; }
+.jr-at { flex: none; font: italic calc(var(--u) * 2.2) / var(--jr-pitch) var(--read); color: var(--print-soft); white-space: nowrap; }
+.jr-plus { color: #b8913a; opacity: .75; }
+.jr-plus svg { display: block; width: 62%; height: 62%; }
+.jr-new:focus-within .jr-plus { opacity: 1; }
+/* the phone: a writing field never below 16 px, or Android zooms into it */
+.stage.portrait .jr-tx, .portrait-page .jr-tx { font-size: max(16px, calc(var(--u) * 5.5)); }
+.stage.portrait.typed .jr-tx, .static-typed .portrait-page .jr-tx { font-size: max(16px, calc(var(--u) * 3.3)); }
+.stage.portrait .jr-tx::placeholder { font-size: calc(var(--u) * 2.3); }
 /* the phone's page is short: the head moves down less, the script heading is a little smaller so the long ones ("Warum dieses
    Buch wirkt", "So benutzt du dieses Buch") stay on one line with the word space, and the reading text sits a touch closer -
    so every page of the introduction fits without scrolling (390 x 844) */
@@ -1829,6 +1893,12 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.12" result="ga"/>
       <feComposite in="d" in2="ga" operator="in"/>
     </filter>
+    <!-- "Mein Jahr", left page (Doc, 02.12.2026: "mach auf mein Jahr links noch Planeten und so im HG ... dezent"): a faint sky
+         engraved in gold - the orbits round the year (the year is one turn of the earth round the sun, the sun only a warm glow
+         behind it), Venus, the earth with its moon, Mars, Jupiter, Saturn, a few stars and sparkles, the Plough,
+         a comet with its tail away from the sun. Solid lines only. -->
+    <radialGradient id="jr-g-sun"><stop offset="0" stop-color="rgb(245,194,66)" stop-opacity=".22"/><stop offset="1" stop-color="rgb(245,194,66)" stop-opacity="0"/></radialGradient><linearGradient id="jr-g-tail" gradientUnits="userSpaceOnUse" x1="418" y1="512" x2="465.3" y2="574"><stop offset="0" stop-color="#b07a14" stop-opacity=".9"/><stop offset="1" stop-color="#b07a14" stop-opacity="0"/></linearGradient>
+    <symbol id="jr-sky" viewBox="0 0 500 700"><ellipse cx="250" cy="292" rx="150" ry="95" fill="url(#jr-g-sun)"/><g fill="none" stroke="#b8913a" stroke-width=".7" opacity=".55" transform="rotate(-14 250 292)"><ellipse cx="250" cy="292" rx="95" ry="34.2"/><ellipse cx="250" cy="292" rx="135" ry="48.6"/><ellipse cx="250" cy="292" rx="182" ry="65.5"/><ellipse cx="250" cy="292" rx="230" ry="82.8"/><ellipse cx="250" cy="292" rx="288" ry="103.7"/><ellipse cx="250" cy="292" rx="350" ry="126"/></g><g><circle cx="119" cy="324.7" r="3.3" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".6"/><circle cx="128.8" cy="269" r="9" fill="none" stroke="#b8913a" stroke-width=".5" opacity=".7"/><circle cx="128.8" cy="269" r="3.9" fill="#3c5f96" stroke="#2c4a86" stroke-width=".5"/><path d="M126.2 268.6q2.4 -1.2 4.6 .4" fill="none" stroke="rgb(121,158,49)" stroke-width="1.2" stroke-linecap="round"/><circle cx="135.2" cy="262.6" r="1.2" fill="#b8913a"/><circle cx="449.4" cy="210.3" r="2.9" fill="rgb(176,36,24)" opacity=".85"/><g transform="translate(110.3 414.4)"><circle r="8.2" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".6"/><path d="M-7.6 -2.6h15.2M-8.1 1.2h16.2M-6.4 4.6h12.8" stroke="#c9822c" stroke-width="1.3" opacity=".75"/><ellipse cx="2.6" cy="2.4" rx="1.8" ry="1.1" fill="rgb(176,36,24)" opacity=".6"/></g><g transform="translate(393.4 143.8) rotate(-18)"><path d="M-14 0a14 4.2 0 0 1 28 0" fill="none" stroke="#b07a14" stroke-width="1.1"/><circle r="6" fill="#e2bd5c" stroke="#b07a14" stroke-width=".6"/><path d="M-14 0a14 4.2 0 0 0 28 0" fill="none" stroke="#b07a14" stroke-width="1.1"/></g></g><g fill="#b8913a"><circle cx="60.4" cy="368.4" r="0.6" opacity="0.6"/><circle cx="325.1" cy="565.5" r="1.4" opacity="0.8"/><circle cx="445.7" cy="200.1" r="0.7" opacity="0.6"/><circle cx="176.3" cy="197.4" r="0.8" opacity="0.6"/><circle cx="340.4" cy="136" r="1.4" opacity="0.8"/><circle cx="173.3" cy="130.1" r="1.4" opacity="0.8"/><circle cx="423" cy="345.2" r="0.7" opacity="0.6"/><circle cx="83.8" cy="616.9" r="0.8" opacity="0.6"/><circle cx="464" cy="328.8" r="1" opacity="0.7"/><circle cx="87.4" cy="564.8" r="0.8" opacity="0.6"/><circle cx="450.5" cy="562.9" r="1.2" opacity="0.8"/><circle cx="415.8" cy="551.8" r="0.7" opacity="0.6"/><circle cx="424.4" cy="127.1" r="1" opacity="0.7"/><circle cx="133" cy="148.9" r="1" opacity="0.7"/><circle cx="93.8" cy="442.7" r="0.6" opacity="0.6"/><circle cx="396.7" cy="457.3" r="1.4" opacity="0.8"/><circle cx="64.2" cy="443.3" r="1.2" opacity="0.8"/><circle cx="291.3" cy="162.6" r="0.7" opacity="0.6"/><circle cx="171.1" cy="98.3" r="0.6" opacity="0.6"/><circle cx="10.6" cy="291" r="0.8" opacity="0.6"/><circle cx="405.7" cy="367.5" r="1" opacity="0.7"/><circle cx="231.2" cy="630.8" r="0.8" opacity="0.6"/><circle cx="124.3" cy="105.2" r="1.4" opacity="0.8"/><circle cx="387.7" cy="672.4" r="1.4" opacity="0.8"/><circle cx="182.9" cy="486.4" r="0.7" opacity="0.6"/><circle cx="54.8" cy="144.5" r="1" opacity="0.7"/><circle cx="215.4" cy="490.7" r="1" opacity="0.7"/><circle cx="366.5" cy="171.2" r="0.8" opacity="0.6"/><circle cx="466.5" cy="235" r="1.2" opacity="0.8"/><circle cx="263.7" cy="596.2" r="1.2" opacity="0.8"/><circle cx="411.8" cy="606.2" r="0.7" opacity="0.6"/><circle cx="132.7" cy="606.1" r="0.7" opacity="0.6"/><circle cx="415.2" cy="151.6" r="0.8" opacity="0.6"/><circle cx="207.4" cy="99.1" r="0.6" opacity="0.6"/><circle cx="158.2" cy="613.4" r="1.2" opacity="0.8"/><circle cx="451.5" cy="408.5" r="0.8" opacity="0.6"/><circle cx="323.5" cy="177.6" r="1.2" opacity="0.8"/><circle cx="90.4" cy="688.9" r="0.8" opacity="0.6"/><circle cx="422.6" cy="318.2" r="0.7" opacity="0.6"/><circle cx="346.9" cy="199.1" r="1.2" opacity="0.8"/><circle cx="221.3" cy="517" r="0.8" opacity="0.6"/><circle cx="101.2" cy="200.7" r="1.2" opacity="0.8"/><circle cx="78.5" cy="519.3" r="0.7" opacity="0.6"/><circle cx="266.4" cy="125.6" r="1" opacity="0.7"/><circle cx="241.6" cy="478.9" r="0.6" opacity="0.6"/><circle cx="110.5" cy="652.1" r="1.4" opacity="0.8"/></g><g fill="#b07a14"><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(62 150) scale(0.75)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(472 300) scale(0.6)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(40 452) scale(0.5)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(300 520) scale(0.8)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(330 640) scale(0.55)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(150 618) scale(0.45)"/></g><path d="M210 540L207 568L170 578L165 552ZM165 552L135 548L107 544L80 556" fill="none" stroke="#b8913a" stroke-width=".55" opacity=".7"/><g fill="#b07a14"><circle cx="210" cy="540" r="1.7"/><circle cx="207" cy="568" r="1.5"/><circle cx="170" cy="578" r="1.4"/><circle cx="165" cy="552" r="1.2"/><circle cx="135" cy="548" r="1.6"/><circle cx="107" cy="544" r="1.6"/><circle cx="80" cy="556" r="1.5"/></g><path d="M418 512L460.3 560M418 512L465.3 574M418 512L449.9 560.4" fill="none" stroke="url(#jr-g-tail)" stroke-width="1.1" stroke-linecap="round"/><circle cx="418" cy="512" r="2.4" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".5"/></symbol>
   </defs>
   <g id="draw-cloud-spread"></g>
   <g id="draw-cloud-portrait"></g>
@@ -1949,6 +2019,33 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   </div></div>
 </template>
 
+<!-- "Mein Jahr": the year's resolutions, one spread right before 1 January (Doc, 02.12.2026: "ins Tagebuch ganz vorne
+     einbauen, mein Jahr 2027, wo man sich sozusagen sein Jahr ein bisschen vornehmen kann", then "So wie der restliche Stil
+     des Buches" and "bring mein Jahr vor den 1. Januar"). Left the head like the week's, the year in script and a cup per
+     resolution; right the list - every line can be ticked, edited, emptied (= gone). The entries live in Doc's account
+     (grateful_buch, key jahr:<year>), a guest's in their browser, never in this file. -->
+<template id="tpl-jahrL">
+  <div class="pg paper"><svg class="jr-sky" viewBox="0 0 500 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#jr-sky"/></svg><div class="in jahr">
+    <!-- only the label, at the height of "Vorhaben" opposite (Doc, 02.12.2026: "nur das Mein jahr oben weg"), centred and
+         bigger ("zentriert und größer") -->
+    <div class="lbl jr-top">Mein Jahr auf einen Blick</div>
+    <div class="jr-mid">
+      <div class="jr-year" data-plan-year>2027</div>
+      <div class="jr-meter" data-plan-meter hidden><span class="jr-cups"></span><b></b></div>
+    </div>
+    <div class="ft"><span class="pn"></span><span>Mein Jahr</span></div>
+  </div></div>
+</template>
+
+<template id="tpl-jahrR">
+  <div class="pg paper"><div class="in jahr">
+    <div class="lbl">Vorhaben</div>
+    <p class="q-t jr-q"><span class="tx">Das nehme ich mir vor&nbsp;…</span></p>
+    <ul class="jr-list" data-plan-list></ul>
+    <div class="ft r"><span class="pn"></span><span>Mein Jahr</span></div>
+  </div></div>
+</template>
+
 <template id="tpl-toc1">
   <div class="pg paper"><div class="in toc">
     <h4 class="ih">Inhalt</h4>
@@ -2010,7 +2107,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <div class="lbl">Dein Geburtstag</div>
     <div class="geb"><select data-geb="d" aria-label="Tag"><option value="">Tag</option><option value="01">1.</option><option value="02">2.</option><option value="03">3.</option><option value="04">4.</option><option value="05">5.</option><option value="06">6.</option><option value="07">7.</option><option value="08">8.</option><option value="09">9.</option><option value="10">10.</option><option value="11">11.</option><option value="12">12.</option><option value="13">13.</option><option value="14">14.</option><option value="15">15.</option><option value="16">16.</option><option value="17">17.</option><option value="18">18.</option><option value="19">19.</option><option value="20">20.</option><option value="21">21.</option><option value="22">22.</option><option value="23">23.</option><option value="24">24.</option><option value="25">25.</option><option value="26">26.</option><option value="27">27.</option><option value="28">28.</option><option value="29">29.</option><option value="30">30.</option><option value="31">31.</option></select><select data-geb="m" aria-label="Monat"><option value="">Monat</option><option value="01">Januar</option><option value="02">Februar</option><option value="03">März</option><option value="04">April</option><option value="05">Mai</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">August</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Dezember</option></select></div>
     <div class="seg" data-set="fest"><button data-v="funken">Wunderkerzen</button><button data-v="blueten">Blütenregen</button></div>
-    <p class="set-note">Die Einstellungen merkt sich nur dieser Browser. Dein Dank-Satz steht in deinem Grateful-Konto; <span data-where>der Rest des Buchs vorerst nur in diesem Browser, bis die neue Tabelle angelegt ist.</span></p>
+    <p class="set-note" data-gast="Alles, was du schreibst, und die Einstellungen merkt sich nur dieser Browser auf diesem Gerät. Nichts davon wird hochgeladen.">Die Einstellungen merkt sich nur dieser Browser. Dein Dank-Satz steht in deinem Grateful-Konto; <span data-where>der Rest des Buchs vorerst nur in diesem Browser, bis die neue Tabelle angelegt ist.</span></p>
     <div class="ft"><span class="pn"></span><span>Einstellungen</span></div>
   </div></div>
 </template>
@@ -2036,6 +2133,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
           <div><dt><kbd>F</kbd></dt><dd>Vollbild</dd></div>
           <div><dt><kbd>H</kbd></dt><dd>heute</dd></div>
           <div><dt><kbd>I</kbd></dt><dd>Inhalt</dd></div>
+          <div><dt><kbd>J</kbd></dt><dd>Mein Jahr</dd></div>
           <div><dt><kbd>⇧</kbd><kbd>J</kbd></dt><dd>⇧ + Anfangsbuchstabe (J: Januar, Juni, Juli)</dd></div>
           <div><dt><kbd>M</kbd></dt><dd>Monatsblick</dd></div>
           <div><dt><kbd>N</kbd></dt><dd>Notizen</dd></div>
@@ -2365,7 +2463,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         einem KI-Modell von Anthropic PBC, San Francisco –
         <a href="https://www.anthropic.com/claude" target="_blank" rel="noopener">anthropic.com/claude</a>.
         Idee, Auswahl und letzte Entscheidung: Dr. Michael R. Alvers.</p>
-      <p>Deine Einträge liegen in deinem Konto; die Einstellungen merkt sich nur dieser Browser. Nur an den Tagen mit Musik (Advent, Weihnachten, Totensonntag und die anderen Festtage des Buchs) und erst, wenn du auf das Porträt oder das Bild daneben bzw. an Weihnachten auf den Vorhang klickst, lädt ein YouTube-Player (über youtube-nocookie.com); erst dann gehen Daten an YouTube (Google), vorher keine einzige Anfrage.</p>
+      <p><span data-gast="Deine Einträge bleiben in diesem Browser">Deine Einträge liegen in deinem Konto</span>; die Einstellungen merkt sich nur dieser Browser. Nur an den Tagen mit Musik (Advent, Weihnachten, Totensonntag und die anderen Festtage des Buchs) und erst, wenn du auf das Porträt oder das Bild daneben bzw. an Weihnachten auf den Vorhang klickst, lädt ein YouTube-Player (über youtube-nocookie.com); erst dann gehen Daten an YouTube (Google), vorher keine einzige Anfrage.</p>
       </div>
       <div class="imp-b">
       <p>Bilder: Arnold Böcklin, „Vita somnium breve“ (1888, Kunstmuseum Basel) und die Porträts der Persönlichkeiten, gemeinfrei,
@@ -2427,9 +2525,43 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     } catch (e) { }
     return Math.max(2026, new Date().getFullYear());
   })();
+  /* the year of "Mein Jahr" (the resolutions before 1 January): the book's own year - only the first book, begun in the last weeks
+     of 2026, already looks at 2027 (Doc, 02.12.2026: "mein Jahr 2027"); the 2027 book shows the same list from 1 January */
+  const PLAN_YEAR = Math.max(YEAR, 2027);
+  /* ---------- guest mode (Doc, 02.12.2026: "ja, Gastmodus bauen lassen bitte") ----------
+     A book given by link (?fuer=Anna&geb=27.05&symbol=stern&tag=...) opens for someone without Doc's account: empty, with
+     their own name in the seal, everything else as in Doc's book. What a guest writes stays in their own browser
+     (localStorage, keys tagebuch-gast-...); nothing is read from or written to Doc's tables, no request goes there at all.
+     Doc's own way is unchanged: with his session the book is his. A browser that has opened the book with the account
+     (ACCOUNT_MARK, or Doc's local keys from before this mode) still shows the sign-in card when the session has lapsed, so a
+     lost login never lets him write into a guest book by mistake. ?gast=1 shows the guest's view anywhere, Doc's signed-in
+     browser too, with its own guest storage - to see what a recipient sees. */
+  const ACCOUNT_MARK = 'tagebuch-konto';
+  const GUEST_FORCED = (() => { try { return new URLSearchParams(location.search).get('gast') === '1'; } catch (e) { return false; } })();
+  const GUEST = GUEST_FORCED || (() => {
+    try { if (window.svpAuth && window.svpAuth.hasSession()) return false; } catch (e) { }
+    try {
+      if (localStorage.getItem(ACCOUNT_MARK) === '1') return false;
+      for (let i = 0; i < localStorage.length; i++) if (/^tagebuch-(jahr-)?\d{4}$/.test(localStorage.key(i) || '')) return false;
+    } catch (e) { }
+    return true;
+  })();
+  /* this browser's keys for what is written: a guest's are their own, never Doc's */
+  const ownKey = k => GUEST ? k.replace(/^tagebuch-/, 'tagebuch-gast-') : k;
+  /* the few lines that speak of Doc's account say where a guest's entries are instead (data-gast in the templates) */
+  if (GUEST) document.querySelectorAll('template').forEach(t => {
+    t.content.querySelectorAll('[data-gast]').forEach(e => { e.textContent = e.dataset.gast; });
+    /* the settings note ends with the way to the account, for a device that has not signed in yet (not in the ?gast=1 look) */
+    if (!GUEST_FORCED) t.content.querySelectorAll('.set-note[data-gast]').forEach(e => {
+      const b = document.createElement('button');
+      b.className = 'set-login'; b.dataset.login = ''; b.textContent = 'Mit Konto anmelden';
+      e.append(' ', b);
+    });
+  });
   /* the year printed on the cover, the title page and the year's curve: from YEAR, in the page templates before any page is made */
   document.querySelectorAll('template').forEach(t => {
     t.content.querySelectorAll('.cv-year, .t2.yr').forEach(e => { e.textContent = String(YEAR); });
+    t.content.querySelectorAll('[data-plan-year]').forEach(e => { e.textContent = String(PLAN_YEAR); });
     t.content.querySelectorAll('.lbl').forEach(e => { e.textContent = e.textContent.replace(/· 2026$/, '· ' + YEAR); });
     t.content.querySelectorAll('svg[aria-label*="2026"]').forEach(e => e.setAttribute('aria-label', e.getAttribute('aria-label').replace('2026', YEAR)));
   });
@@ -2464,7 +2596,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      Doc's table grateful (like on /grateful/). Everything else - morning 2-3, evening, habits, week, month - is kept in this
      browser for now (localStorage), until the table grateful_tag exists (supabase/migrations/20261123_grateful_tag.sql). */
   const vals = {}, done = new Set();
-  const LOCAL_KEY = 'tagebuch-' + YEAR;
+  const LOCAL_KEY = ownKey('tagebuch-' + YEAR);
   const local = { vals: {}, done: [], habits: {}, months: {} };
   try { Object.assign(local, JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}')); } catch (e) { }
   Object.assign(vals, local.vals || {});
@@ -2474,8 +2606,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     clearTimeout(localT);
     localT = setTimeout(() => {
       local.vals = {};
-      Object.keys(vals).forEach(k => { if (!/^m1@/.test(k) && vals[k]) local.vals[k] = vals[k]; });
-      local.done = [...done].filter(k => !/^m1@/.test(k));
+      /* m1 lives in Doc's table grateful - a guest has no table, so in guest mode it stays here with the rest */
+      Object.keys(vals).forEach(k => { if ((GUEST || !/^m1@/.test(k)) && vals[k]) local.vals[k] = vals[k]; });
+      local.done = [...done].filter(k => GUEST || !/^m1@/.test(k));
       try { localStorage.setItem(LOCAL_KEY, JSON.stringify(local)); } catch (e) { }
     }, 400);
   }
@@ -2530,9 +2663,16 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
   function afterChange(k) {
     const at = k.indexOf('@');
-    if (k.startsWith('m1@')) { touch(k); queueM1(k.slice(at + 1)); } else { saveLocal(); markDirty(k); }
+    if (GUEST) { saveLocal(); if (k.startsWith('m1@')) guestEntry(k.slice(at + 1)); }
+    else if (k.startsWith('m1@')) { touch(k); queueM1(k.slice(at + 1)); } else { saveLocal(); markDirty(k); }
     if (/^[me][123]@/.test(k)) renderRegSoon();
     if (/^n[12]@/.test(k)) $$('.quill[data-note="' + k + '"]').forEach(b => b.classList.toggle('has', !!String(vals[k] || '').trim()));
+  }
+
+  /* a guest's thanks sentence counts as the day's entry (register, the year in green, the word clouds), as Doc's rows do */
+  function guestEntry(d) {
+    const t = String(vals['m1@' + d] || '').trim();
+    if (t) entries[d] = [{ id: 0, text: t }]; else delete entries[d];
   }
 
   /* ---------- sayings: the weekly thoughts (gdw.json, Doc's sheets) and the wisdoms of the world (gdw-weisheiten.json) ---------- */
@@ -2779,6 +2919,213 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     finally { pushing = false; saving--; saveNo++; }
   }
 
+  /* ---------- "Mein Jahr": the year's resolutions, the spread before 1 January (Doc, 02.12.2026) ----------
+     One row in Doc's account: grateful_buch, key jahr:<year>, data { items: [{ id, t, done, at }] } - t the line, done ticked,
+     at the day it was ticked (supabase/migrations/20261202_grateful_buch_jahr.sql allows that key). Until the account answers
+     (no session, offline at the start) the list stays in this browser and goes up the first time it does.
+     Every change is an operation (add, text, done, del), kept until it is stored: a save reads the row as the server has it
+     now, replays the waiting operations on it and writes it back, and reading again (back at the tab, every few minutes)
+     puts them on top of what it read - so a tab left open never writes an old list over a newer one, and lines added in
+     two places are both kept. */
+  const PLAN_KEY = 'jahr:' + PLAN_YEAR, PLAN_LOCAL = ownKey('tagebuch-jahr-' + PLAN_YEAR);
+  let plan = [], planOps = [], planRemote = false, planBusy = false, planT = 0;
+  const planTyping = {};
+  const planId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const planItems = data => (data && Array.isArray(data.items) ? data.items : []).filter(x => x && typeof x.id === 'string' && typeof x.t === 'string');
+  const planClean = v => String(v || '').replace(/\s+/g, ' ').trim();
+  function planApply(items, ops) {
+    const out = items.map(x => Object.assign({}, x));
+    ops.forEach(o => {
+      const i = out.findIndex(x => x.id === o.id);
+      if (o.op === 'add') { if (i < 0) out.push({ id: o.id, t: o.t, done: false }); return; }
+      if (i < 0) return;
+      if (o.op === 'del') out.splice(i, 1);
+      else if (o.op === 'text') out[i].t = o.t;
+      else if (o.op === 'done') { out[i].done = o.v; if (o.v) out[i].at = o.at; else delete out[i].at; }
+    });
+    return out;
+  }
+  /* this browser's copy: read (no argument), write (a list) or drop (null) - storage may be blocked */
+  function planLocal(items) {
+    if (items === undefined) { try { return planItems(JSON.parse(localStorage.getItem(PLAN_LOCAL) || '{}')); } catch (e) { return []; } }
+    try { if (items) localStorage.setItem(PLAN_LOCAL, JSON.stringify({ items })); else localStorage.removeItem(PLAN_LOCAL); } catch (e) { }
+  }
+  async function planRow() {
+    const res = await auth.api('grateful_buch?select=key,data&key=eq.' + encodeURIComponent(PLAN_KEY));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rows = await res.json();
+    return rows.length ? rows[0].data || {} : null;
+  }
+  async function loadPlan() {
+    const mine = planLocal();
+    plan = mine;
+    if (GUEST) { paintPlan(document); return; }   /* a guest's list stays in this browser (savePlan: planRemote stays false) */
+    try {
+      const data = await planRow(), items = planItems(data), ids = new Set(items.map(x => x.id));
+      planRemote = true;
+      /* lines only this browser knew (written without the account, or a save that never arrived) go up once */
+      mine.filter(x => !ids.has(x.id)).forEach(x => {
+        planOps.push({ op: 'add', id: x.id, t: x.t });
+        if (x.done) planOps.push({ op: 'done', id: x.id, v: true, at: x.at || iso(new Date()) });
+      });
+      plan = planApply(items, planOps);
+      if (planOps.length) planSoon(50);
+    } catch (e) { }
+    paintPlan(document);
+  }
+  async function refreshPlan() {
+    if (!planRemote || planBusy) return;
+    try {
+      const data = await planRow();
+      if (planBusy) return;
+      plan = planApply(planItems(data), planOps);
+      paintPlan(document);
+    } catch (e) { }
+  }
+  function planDo(o) {
+    planOps.push(o);
+    plan = planApply(plan, [o]);
+    paintPlan(document);
+    planSoon(o.op === 'text' ? 700 : 250);
+  }
+  function planSoon(ms) { clearTimeout(planT); planT = setTimeout(savePlan, ms); }
+  async function savePlan() {
+    if (!planOps.length) return;
+    if (planBusy) { planSoon(400); return; }
+    const ops = planOps.slice();
+    planBusy = true; saving++;
+    try {
+      if (planRemote) {
+        const data = Object.assign({}, (await planRow()) || {});
+        data.items = planApply(planItems(data), ops);
+        const res = await auth.api('grateful_buch?on_conflict=user_id,key', {
+          method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify([{ key: PLAN_KEY, data }])
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        planOps = planOps.slice(ops.length);
+        plan = planApply(data.items, planOps);
+        planLocal(null);
+      } else {
+        planOps = planOps.slice(ops.length);
+        planLocal(plan);
+      }
+      paintPlan(document);
+    } catch (e) {
+      planLocal(plan);   /* kept here meanwhile, so a reload loses nothing */
+      toast('Nicht gespeichert, ich versuche es gleich noch einmal (' + e.message + ').');
+      planSoon(8000);
+    } finally { planBusy = false; saving--; saveNo++; }
+  }
+  /* a line's tick: the habit cup of the evening page (gold rim, a gold ball in it when done - see .hb i) */
+  const JR_BOX = '<i></i>';
+  const JR_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5 12H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  /* the line itself: a textarea of one row that grows by whole rules as the text wraps (field-sizing, else growLine);
+     Enter never makes a new paragraph, it stores the line */
+  const jrField = (label, ph) => '<textarea class="jr-tx" rows="1" maxlength="140" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="' + label + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></textarea>';
+  const JR_GROW = !(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+  const jrSeen = JR_GROW && window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => e.target.querySelectorAll('.jr-tx').forEach(growLine))) : null;
+  function growLine(t) { if (!JR_GROW || !t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+  function planLine(id) {
+    const li = document.createElement('li');
+    li.className = 'jr-it'; li.dataset.id = id;
+    li.innerHTML = '<button class="jr-box" type="button">' + JR_BOX + '</button>' + jrField('Vorhaben') + '<span class="jr-at"></span>';
+    return li;
+  }
+  function planNewLine() {
+    const li = document.createElement('li');
+    li.className = 'jr-it jr-new';
+    li.innerHTML = '<span class="jr-plus">' + JR_PLUS + '</span>' + jrField('Neues Vorhaben', 'Neues Vorhaben …');
+    return li;
+  }
+  function fillLine(li, it) {
+    const b = li.querySelector('.jr-box'), t = li.querySelector('.jr-tx'), at = li.querySelector('.jr-at');
+    const day = it.done && /^\d{4}-\d{2}-\d{2}$/.test(it.at || '') ? it.at : '';
+    li.classList.toggle('done', !!it.done);
+    b.setAttribute('aria-pressed', String(!!it.done));
+    b.setAttribute('aria-label', it.done ? 'Abgehakt, wieder lösen' : 'Abhaken');
+    if (t !== document.activeElement && t.value !== it.t) { t.value = it.t; growLine(t); }
+    at.textContent = day ? dateOf(day).getDate() + '.' + (dateOf(day).getMonth() + 1) + '.' : '';
+    if (day) at.title = 'abgehakt am ' + longDate(day); else at.removeAttribute('title');
+  }
+  /* every copy of the list follows the data; lines are matched by id and moved only where the order changed, so the line
+     being typed in keeps its caret (and stays until it is left, even when another tab deleted it meanwhile) */
+  function paintPlan(root) {
+    const a = document.activeElement;
+    root.querySelectorAll('[data-plan-list]').forEach(ul => {
+      const have = new Map([...ul.querySelectorAll('li[data-id]')].map(li => [li.dataset.id, li]));
+      const want = plan.map(it => {
+        let li = have.get(it.id);
+        if (li) have.delete(it.id); else li = planLine(it.id);
+        fillLine(li, it);
+        return li;
+      });
+      have.forEach(li => { if (a && li.contains(a)) want.push(li); else li.remove(); });
+      want.push(ul.querySelector('.jr-new') || planNewLine());
+      let ref = ul.firstChild;
+      want.forEach(li => { if (li === ref) ref = ref.nextSibling; else ul.insertBefore(li, ref); });
+      if (jrSeen && !ul.dataset.seen) { ul.dataset.seen = '1'; jrSeen.observe(ul); }
+    });
+    const n = plan.length, k = plan.filter(x => x.done).length;
+    root.querySelectorAll('[data-plan-meter]').forEach(m => {
+      m.hidden = !n;
+      m.querySelector('b').textContent = k + ' von ' + n + ' geschafft';
+      m.querySelector('.jr-cups').innerHTML = plan.map(x => x.done ? '<i class="on"></i>' : '<i></i>').join('');
+    });
+  }
+  const planLineOf = el => el && el.closest ? el.closest('.jr-it') : null;
+  /* a line's text: stored a moment after the last key, at once when it is left; left empty, the line is gone */
+  function planText(id, v, leaving) {
+    clearTimeout(planTyping[id]);
+    const t = planClean(v), it = plan.find(x => x.id === id);
+    if (!it) return;
+    if (!t) { if (leaving) planDo({ op: 'del', id }); return; }
+    if (t !== it.t) planDo({ op: 'text', id, t });
+  }
+  function planAdd(input) {
+    const t = planClean(input.value);
+    $$('.jr-new .jr-tx').forEach(o => { o.value = ''; });
+    if (t) planDo({ op: 'add', id: planId(), t });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.jr-box'); if (!b) return;
+    const li = planLineOf(b), it = li && plan.find(x => x.id === li.dataset.id); if (!it) return;
+    const on = !it.done;
+    planDo({ op: 'done', id: it.id, v: on, at: iso(new Date()) });
+    if (on) $$('.jr-it[data-id="' + it.id + '"]').forEach(x => {
+      x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop');
+      setTimeout(() => x.classList.remove('pop'), 900);
+    });
+  });
+  document.addEventListener('input', e => {
+    const t = e.target; if (!t.matches || !t.matches('.jr-tx')) return;
+    growLine(t);
+    const li = planLineOf(t), id = li && li.dataset.id; if (!id) return;
+    $$('.jr-it[data-id="' + id + '"] .jr-tx').forEach(o => { if (o !== t) { o.value = t.value; growLine(o); } });
+    clearTimeout(planTyping[id]);
+    planTyping[id] = setTimeout(() => planText(id, t.value, false), 900);
+  });
+  document.addEventListener('change', e => {
+    const t = e.target; if (!t.matches || !t.matches('.jr-tx')) return;
+    const li = planLineOf(t); if (!li) return;
+    if (li.dataset.id) planText(li.dataset.id, t.value, true); else planAdd(t);
+  });
+  /* Enter: a new line is added and its field stays open for the next one, a line being edited is left; Escape: back to the
+     stored text and out (before the book's own keys, which would close a sheet) */
+  document.addEventListener('keydown', e => {
+    const t = e.target; if (!t.matches || !t.matches('.jr-tx') || e.isComposing) return;
+    const li = planLineOf(t);
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (li && !li.dataset.id) planAdd(t); else t.blur();
+    } else if (e.key === 'Escape') {
+      e.stopPropagation();
+      const it = li && plan.find(x => x.id === li.dataset.id);
+      if (li && li.dataset.id) clearTimeout(planTyping[li.dataset.id]);
+      t.value = it ? it.t : '';
+      t.blur();
+    }
+  }, true);
+
   /* ---------- a tab left open stays current (Doc, 29.11.2026: "ja") ----------
      The book read Doc's rows once, when it opened: a tab left open overnight (or from before the 05:00 briefing wrote the
      day's suggestions) knew nothing newer, and typing there wrote its old state back over the new one. Now:
@@ -2846,7 +3193,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
   /* read the year again; when a save went out meanwhile, what was read may be older - then once more a moment later */
   async function readAgain() {
-    if (reading || !auth.hasSession()) return;
+    if (GUEST || reading || !auth.hasSession()) return;
     if (saving) { readSoon(3000); return; }
     reading = true; readAt = Date.now(); dataDay = iso(new Date());
     const no = saveNo, before = changes;
@@ -2857,6 +3204,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       if (no !== saveNo || saving) { readSoon(3000); return; }
       takeEntries(g);
       b.forEach(r => takeRow(r.key, r.data || {}, false));
+      refreshPlan();
       if (changes !== before) { saveLocal(); renderRegSoon(); }
     } catch (e) { } finally { reading = false; }   /* offline: the book goes on with what it has */
   }
@@ -2976,6 +3324,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       markScale(sc);
     });
     root.querySelectorAll('[data-cmp]').forEach(fillCmp);
+    if (root.querySelector('[data-plan-list], [data-plan-meter]')) paintPlan(root);
     root.querySelectorAll('.ring').forEach(r => { if (!r.firstChild) r.innerHTML = RING; });
     root.querySelectorAll('.mic').forEach(m => { if (!m.firstChild) m.innerHTML = MIC; });
     root.querySelectorAll('textarea[data-k]').forEach(t => { t.value = vals[t.dataset.k] || ''; });
@@ -3448,6 +3797,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      get their content only near the open spread (fillNear). */
   const HARD = new Set(['cover', 'endpaper', 'endpaper2', 'back']);
   const LAZY = new Set(['morgen', 'spruch', 'abend', 'wocheL', 'wocheR', 'monatL', 'monatR']);
+  /* "Mein Jahr" (jahrL | jahrR) is the spread right before 1 January, after the introduction (Doc, 02.12.2026: "bring mein
+     Jahr vor den 1. Januar"): two pages, so every morning stays a left page */
   /* the pages of one day: morning, (phone: the thought of the day), evening */
   const DAYPAGE = new Set(['morgen', 'spruch', 'abend']);
   /* Phone (24.11.2026): the inside of the front board with the plate (?seite=innen&fuer=…) is a page of its own too, and the
@@ -3456,6 +3807,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     const seq = [], add = (kind, key) => seq.push({ kind, key: key || '' });
     add('cover'); add('endpaper');
     add('title'); add('toc1'); add('toc2'); add('set1'); add('set2'); ['intro1', 'intro2', 'intro3', 'intro4', 'intro5', 'intro6'].forEach(k => add(k));
+    add('jahrL'); add('jahrR');
     DAYS.forEach((d, i) => {
       add('morgen', d); if (m === 'phone') add('spruch', d); add('abend', d);
       const dt = dateOf(d), next = DAYS[i + 1];
@@ -3884,7 +4236,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   const LAST_KEY = 'tagebuch-seite', LAST_DAY = 'tagebuch-seite-tag';
   const PAGE_PARAMS = ['tag', 'seite', 'sonntag', 'sondertag'];
   /* ?seite= words for pages without a key (the rest is written as its name: ?seite=intro1, ?seite=wocheL@2026-11-22) */
-  const SEITE_WORD = { cover: 'cover', endpaper: 'innen', set1: 'einstellungen', set2: 'bedienung' };
+  const SEITE_WORD = { cover: 'cover', endpaper: 'innen', jahrL: 'jahr', set1: 'einstellungen', set2: 'bedienung' };
   const pageName = p => p ? p.kind + (p.key ? '@' + p.key : '') : '';
   let urlPage = '';   /* the page the address names, kept in step with the book (build, keepPage); '' = no page there */
   function keepPage() {
@@ -3929,7 +4281,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     host.appendChild(root);
     const pages = pagesEl = SEQ[mode].map(makePage);
     if (!window.St || !St.PageFlip) { fallback(root, pages); return; }
-    /* ?tag=2026-03-14 opens that day, ?seite=cover|woche|monat|wolke|einstellungen|bedienung a part of the book; otherwise today */
+    /* ?tag=2026-03-14 opens that day, ?seite=cover|woche|monat|wolke|einstellungen|bedienung|jahr a part of the book; otherwise today */
     let q = null;
     try { q = new URLSearchParams(location.search); } catch (e) { }
     const tag = q && q.get('tag'), seite = q && q.get('seite');
@@ -3948,8 +4300,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     /* ?seite=einstellungen | bedienung: the settings, or the page with the keys (on the desk both are one spread) */
     if (seite === 'einstellungen') start = at('set1');
     if (seite === 'bedienung') start = at('set2');
+    if (seite === 'jahr') start = at('jahrL');   /* "Mein Jahr", the resolutions */
     /* any other page by its name, as the book writes it into the address while it turns (?seite=intro1, ?seite=abend@2026-11-23) */
-    if (seite && !['cover', 'innen', 'woche', 'monat', 'wolke', 'einstellungen', 'bedienung'].includes(seite) && findPage(seite) >= 0) start = findPage(seite);
+    if (seite && !['cover', 'innen', 'woche', 'monat', 'wolke', 'einstellungen', 'bedienung', 'jahr'].includes(seite) && findPage(seite) >= 0) start = findPage(seite);
     start = Math.max(0, start);
     /* the address named a page: from now on it names the page that is open (keepPage) */
     urlPage = !REVIEW && q && PAGE_PARAMS.some(p => q.has(p)) ? pageName(SEQ[mode][start]) : '';
@@ -4434,7 +4787,7 @@ ${edge}
      Enter or leaving keeps the name on this device, Escape keeps the old one. Kept, it counts like a ?fuer= name for the
      cover and the seal; a name in the link always wins and cannot be changed here. Doc's own book (no ?fuer=) too: until
      its name is written in, the seal has no name and the heart ---------- */
-  const NAME_KEY = 'tagebuch-siegel-name';
+  const NAME_KEY = ownKey('tagebuch-siegel-name');
   const FUER_LINK = (() => { try { return !!(new URLSearchParams(location.search).get('fuer') || '').trim(); } catch (e) { return false; } })();
   let typedName = (() => { try { return (localStorage.getItem(NAME_KEY) || '').replace(/\s+/g, ' ').trim().slice(0, 20); } catch (e) { return ''; } })();
   let typingIn = null, typedBefore = '';
@@ -4573,7 +4926,7 @@ ${edge}
   function renderTocPages() {
     const short = d => WD2[dateOf(d).getDay()] + ' ' + dateOf(d).getDate() + '.' + (dateOf(d).getMonth() + 1) + '.';
     const sun = sundayOf(TODAY), mon = TODAY.slice(0, 7);
-    const book = [['Einband', 'cover', ''], ['Titelseite', 'title', ''], ['Einstellungen', 'set1', ''], ['Einführung', 'intro1', 'I–VI'], ['Heute', 'morgen@' + TODAY, short(TODAY)],
+    const book = [['Einband', 'cover', ''], ['Titelseite', 'title', ''], ['Einstellungen', 'set1', ''], ['Einführung', 'intro1', 'I–VI'], ['Mein Jahr', 'jahrL', String(PLAN_YEAR)], ['Heute', 'morgen@' + TODAY, short(TODAY)],
       ['Diese Woche', 'wocheL@' + sun, 'Woche ' + isoWeek(sun)], ['Monatsblick', 'monatL@' + mon, MONTHS[+mon.slice(5) - 1]],
       ['Mein Jahr in Worten', mode === 'desk' ? 'wolkeL' : 'wolkeP', String(YEAR)], ['Notizen', 'lines1', ''], ['Impressum', 'imp', ''], ['Rückseite', 'back', '']].filter(e => at(e[1]) >= 0);
     const bookHtml = book.map(([l, pg, info]) => '<button data-page="' + pg + '"><span>' + l + '</span><i></i><em>' + info + '</em></button>').join('');
@@ -4770,7 +5123,8 @@ ${edge}
       c: () => mode === 'desk' ? 'wolkeL' : 'wolkeP', r: () => 'back', s: () => 'cover',
       h: () => 'morgen@' + TODAY /* H = today (Doc, 25.11.2026: "eine Pille für H wie heute") */,
       p: () => 'imp' /* P = the imprint, on its own page, the book's last page beside it (Doc, 24.11.2026 / 25.11.2026 / 27.11.2026) */,
-      n: () => 'lines1' /* N = the notes page (Doc, 24.11.2026) */ })[e.key.toLowerCase()];
+      n: () => 'lines1' /* N = the notes page (Doc, 24.11.2026) */,
+      j: () => 'jahrL' /* J = "Mein Jahr", the resolutions before 1 January (Shift + J stays the months) */ })[e.key.toLowerCase()];
     if (jump) {
       e.preventDefault();
       const name = jump(), t = at(name);
@@ -4821,7 +5175,8 @@ ${edge}
     swipe = null;
     const el = e.target;
     if (!pf || e.touches.length !== 1 || !el.closest || !el.closest('#bookwrap') || el.closest('.reg, a') || !$('#veil').hidden) return;
-    if (el.closest('textarea') && el.closest('textarea') === document.activeElement) return;
+    const fld = el.closest('textarea, input');
+    if (fld && fld === document.activeElement) return;
     swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
   }, { capture: true, passive: true });
   window.addEventListener('touchend', e => {
@@ -6638,9 +6993,14 @@ ${edge}
   /* start: sign in (Doc's account), read the year's entries and the sayings, then open the book at today */
   async function start() {
     $('#gate').hidden = true;
-    try { await loadEntries(); } catch (e) { toast('Einträge nicht geladen: ' + e.message); }
-    await loadBook();
-    watchServer();   /* from now on newer rows come in (back at the tab, every few minutes, a new day) */
+    loadPlan();   /* "Mein Jahr": its own row, painted when it comes (the pages paint it as they are made) */
+    if (GUEST) Object.keys(vals).forEach(k => { if (k.startsWith('m1@')) guestEntry(k.slice(3)); });   /* all from this browser */
+    else {
+      try { localStorage.setItem(ACCOUNT_MARK, '1'); } catch (e) { }   /* this browser is Doc's: a lapsed login shows the card */
+      try { await loadEntries(); } catch (e) { toast('Einträge nicht geladen: ' + e.message); }
+      await loadBook();
+      watchServer();   /* from now on newer rows come in (back at the tab, every few minutes, a new day) */
+    }
     await loadSayings();
     await Promise.race([fontsReady, new Promise(res => setTimeout(res, 2500))]);
     sealName(); sealFont();   /* again once the seal's face is there, if it came late */
@@ -6651,7 +7011,12 @@ ${edge}
     if (REVIEW) toast((matchMedia('(pointer: coarse)').matches ? 'Sprüche durchblättern: zur Seite wischen' : 'Sprüche durchblättern mit ← und →') + '  ·  Tag ' + reviewDay + ' von ' + DAYS.length);
   }
   $('#loginBtn').addEventListener('click', () => auth.loginDialog(start, 'Anmelden für dein Tagebuch'));
-  if (auth && auth.hasSession()) start(); else $('#gate').hidden = false;
+  /* in a guest book (settings page): signing in reloads the book as Doc's - the guest's pages stay under their own keys */
+  document.addEventListener('click', e => {
+    if (!(e.target.closest && e.target.closest('[data-login]')) || !auth) return;
+    auth.loginDialog(() => { try { localStorage.setItem(ACCOUNT_MARK, '1'); } catch (err) { } location.reload(); }, 'Anmelden für dein Tagebuch');
+  });
+  if (GUEST || (auth && auth.hasSession())) start(); else $('#gate').hidden = false;
 })();
 </script>
 </body>
