@@ -13,8 +13,9 @@
 //   R2 every case has an appointment from the SVP make-up lists (plandaten/nachschreiben*.json) before its deadline
 //      (4 weeks, Ordnungssammlung)
 //   R3 open decisions of Doc's block the case and are named every morning
-//   R5 count check: cases = named sheets in the print PDF = cover sheet = DocCal texts, and exactly one print file per
-//      appointment on the Desktop; stale DocCal phrases ("Bogen fehlt", "noch zu erstellen") are flagged
+//   R5 count check: cases = named sheets in the print PDF(s) = cover sheet = DocCal texts, and no other make-up print
+//      file on the Desktop; stale DocCal phrases ("Bogen fehlt", "noch zu erstellen", "Entfällt" on an open task)
+//      are flagged
 //   R6 sheet check: every sheet starts on a front page, carries the pupil's name (Doc, 30.11.2026: make-up sheets only
 //      with the name, no codes), a different version than the original where both are known
 //   R7/R8 overdue steps, and after the appointment: "Bögen zurück?" (waits while a planned "Bögen zurückholen" is still
@@ -34,6 +35,16 @@
 //     "Blatt voll", "keine Kapazität", or "voll": true on an appointment); OS has no list - no date proposed
 //   - several appointments may share one print file (one package): sheets of the other appointments are no "sheet
 //     without case"; DocCal texts of tasks already done are history and not checked
+//   - "druckdatei" may be one path or a list (a package made of an older file plus a new one). A file may hold
+//     several covers ("Nachschreiben FO" ... "Termin: <Tag>, TT.MM.JJJJ" ... "Gesamt: N Personen · M Bögen (davon R
+//     Reserven)"); an appointment uses the sheets behind the cover with ITS date, and a file without a cover for
+//     that date as a whole. Its cover must name every case and count exactly its sheets; an older package cover
+//     that still lists the cases of another appointment of the same package is a note, not an error
+//   - a sheet of a closed case (written elsewhere, dropped) still in a package: "Bogen liegt noch im Paket, wird
+//     nicht gebraucht" (yellow); a sheet whose version ("Gruppe X" in its subtitle) is not the case's "fassung" while
+//     a right one is there: yellow as well (replaced); the only sheet in the wrong version: red
+//   - a task meant for some cases only names them ("Bögen F12/F13 ablegen", or "faelle": ["F12", "F13"]); the case
+//     overview takes such a task for gedruckt / abgelegt instead of the general one
 //
 //   node tools/nachschreiben-check.mjs                  full report, pupils as initials ("FOG25-1 A. K.")
 //   node tools/nachschreiben-check.mjs --namen          the same with full names (Doc's terminal / agent windows only)
@@ -96,6 +107,14 @@ const written = c => stepStatus(c, 'geschrieben') === 'erledigt';
 const closed = c => dropped(c) || written(c);                      // nothing left to schedule
 const graded = c => DONE.includes(stepStatus(c, 'note'));
 const isBackTask = a => a.id === 'zurueck' || /zurück/i.test(a.was || '');
+const isPrintTask = a => a.was === 'drucken';
+const isCarryTask = a => /(?<!\p{L})(?:ablegen|übergeben)(?!\p{L})/iu.test(a.was || '');
+/* the cases a task is meant for: "faelle": [...] or case ids in its text ("Bögen F12/F13 ablegen"); [] = all */
+const taskCases = a => Array.isArray(a.faelle) ? a.faelle : (String(a.was || '').match(/\b[FBO]\d{2}\b/g) || []);
+/* the print files of an appointment: "druckdatei" is one path or a list */
+const filesOf = t => [].concat(t.druckdatei || []).filter(Boolean).map(expand);
+/* the version a case's sheet must have ("Gruppe F (Ersatz, …)" -> "Gruppe F") */
+const groupOf = s => (String(s || '').match(/^\s*(Gruppe [A-Z])\b/) || [])[1] || null;
 /* school from the class first (Doc, 02.12.2026), the case's own "schule" only if the class says nothing */
 function schoolOf(c) {
     const k = String(c.klasse || '').toUpperCase();
@@ -251,8 +270,9 @@ function readPdf(file) {
     if (r.error || r.status !== 0) throw new Error('pdftotext: ' + (r.error ? r.error.message : r.stderr.trim().slice(0, 120)));
     const pages = r.stdout.split('\f');
     if (pages.length && !pages[pages.length - 1].trim()) pages.pop();
-    const sheets = [];
-    let cover = null;
+    // covers: a page that is no sheet and has the "Gesamt:" line (old files: page 1 with "Gesamt:"); every sheet
+    // remembers the cover in front of it (-1: none)
+    const sheets = [], covers = [];
     pages.forEach((p, i) => {
         const lines = p.split('\n').filter(l => l.trim());
         const first = (lines[0] || '').trim();
@@ -264,14 +284,16 @@ function readPdf(file) {
             if (m1) { raw = m1[1]; klasse = m1[2]; } else if (m2) { raw = m2[1]; klasse = m2[2]; }
             if (/^_+$/.test(raw) || /^Erreichte/.test(raw)) raw = '';
             const code = lines.slice(0, 16).some(l => /^\s*Code:/.test(l));
-            sheets.push({ page: i + 1, name: raw, klasse, code });
-        }
-        if (i === 0 && /Gesamt:/.test(p)) {
+            const g = lines.slice(0, 20).join('\n').match(/·\s*(Gruppe [A-Z])\s*$/m);
+            sheets.push({ page: i + 1, name: raw, klasse, code, gruppe: g ? g[1] : null, cover: covers.length - 1 });
+        } else if (/Gesamt:\s*\d+\s*Personen/.test(p) || (i === 0 && /Gesamt:/.test(p))) {
             const g = p.match(/Gesamt:\s*(\d+)\s*Personen\s*·\s*(\d+)\s*Bögen\s*\(davon\s*(\d+)\s*Reserve/);
-            cover = { text: p, personen: g ? +g[1] : null, boegen: g ? +g[2] : null, reserven: g ? +g[3] : null };
+            const d = p.match(/Termin:\s*(?:\p{L}+,?\s*)?(\d{1,2})\.(\d{1,2})\.(\d{4})/u);
+            covers.push({ idx: covers.length, page: i + 1, text: p, datum: d ? d[3] + '-' + pad(d[2]) + '-' + pad(d[1]) : null,
+                personen: g ? +g[1] : null, boegen: g ? +g[2] : null, reserven: g ? +g[3] : null });
         }
     });
-    return { pages: pages.length, sheets, cover };
+    return { pages: pages.length, sheets, covers };
 }
 
 /* ---------- DocCal texts ---------- */
@@ -341,6 +363,15 @@ async function check(data, now, opts) {
     // the cases an appointment still has to serve: not dropped; before it, also not already written somewhere else
     const activeOn = (t, past) => byTermin(t.id).filter(c => !dropped(c) && (past || !written(c)));
     const full = fullDates(data);
+    // print files: which appointments use a file, and whether a "drucken" of one of them is done
+    const users = new Map();
+    for (const x of termine) for (const f of filesOf(x)) { if (!users.has(f)) users.set(f, []); users.get(f).push(x); }
+    const filePrinted = f => (users.get(f) || []).some(x => (x.aufgaben || []).some(a => isPrintTask(a) && a.status === 'erledigt'));
+    const casesByName = new Map();
+    for (const c of faelle) if (c.name) { const k = norm(c.name); if (!casesByName.has(k)) casesByName.set(k, []); casesByName.get(k).push(c); }
+    const short = f => path.basename(f);
+    const ini = n => n.split(/\s+/).map(w => w[0] + '.').join(' ');
+    const sheetNoted = new Set();           // a sheet's own finding (not needed / without case) is named once
 
     // timetable span for all appointments (+ a week of slack on both sides)
     const dates = termine.map(t => t.datum).concat(today).sort();
@@ -377,6 +408,7 @@ async function check(data, now, opts) {
         const cases = activeOn(t, past);
         const named = cases.filter(c => !c.reserve);
         const tasks = t.aufgaben || [];
+        const files = filesOf(t);
 
         // a case already written elsewhere that still sits on a coming appointment
         if (!past) for (const c of byTermin(t.id).filter(c => written(c) && !dropped(c)))
@@ -461,7 +493,7 @@ async function check(data, now, opts) {
                 F.red.push(label + ': ' + a.was + ' am ' + dm(a.tag) + ' geplant, aber laut Stundenplan bist du dann nicht in ' + need);
             } else if (a.zeit && !sp.some(x => at(a.tag, a.zeit) >= new Date(+x.start - 3600000) && at(a.tag, a.zeit) <= new Date(+x.end + 1800000))) {
                 F.red.push(label + ': ' + a.was + ' ' + dm(a.tag) + ' um ' + a.zeit + ' geplant, aber dann bist du nicht in ' + need + ' (dort: ' + sp.map(spanText).join(', ') + ')');
-            } else if (['ablegen', 'übergeben'].includes(a.was) && (a.tag > t.datum || (a.tag === t.datum && sp[0].start >= tStart))) {
+            } else if (isCarryTask(a) && (a.tag > t.datum || (a.tag === t.datum && sp[0].start >= tStart))) {
                 F.red.push(label + ': ' + a.was + ' erst ' + dm(a.tag) + ' – zu spät für den Termin');
             } else if (isBackTask(a) && a.tag < t.datum) {
                 F.red.push(label + ': ' + a.was + ' vor dem Termin geplant');
@@ -471,9 +503,17 @@ async function check(data, now, opts) {
         }
 
         // R1: the latest possible days, computed backwards from the appointment - only while the sheets are not there yet
-        const carry = tasks.filter(a => a.was === 'ablegen' || a.was === 'übergeben');
+        const carry = tasks.filter(isCarryTask);
         const delivered = carry.length > 0 && carry.every(a => DONE.includes(a.status));
-        const druck = tasks.find(a => a.was === 'drucken');
+        // the print task: this appointment's own, or the open one of another appointment that prints a shared file
+        // this appointment still needs
+        let druck = tasks.find(isPrintTask), druckFor = null;
+        if (!druck) for (const f of files.filter(f => !filePrinted(f))) {
+            for (const x of (users.get(f) || []).filter(x => x !== t)) {
+                const a = (x.aufgaben || []).find(a => isPrintTask(a) && !DONE.includes(a.status));
+                if (a && !druck) { druck = a; druckFor = x; }
+            }
+        }
         let lastKesDay = null;
         if (!presErr && !past && !delivered) {
             const site = t.standort;
@@ -487,7 +527,8 @@ async function check(data, now, opts) {
                 if (lastKes) lastKesDay = lastKes.day;
                 if (!lastKes && druck && !DONE.includes(druck.status)) F.red.push(label + ': vor dem letzten ' + site + '-Tag (' + dm(lastAt.day) + ') bist du nicht mehr in KES – Druck nicht möglich');
                 if (plan && plan.tag && plan.tag < lastAt.day) F.info.push(label + ': ' + plan.was + ' ginge auch noch ' + dm(lastAt.day) + ' (' + spanText(lastAt) + ')');
-                if (druck && druck.tag && !DONE.includes(druck.status) && lastKes && druck.tag > lastKes.day) F.red.push(label + ': drucken ' + dm(druck.tag) + ' ist nach dem letzten passenden KES-Tag ' + dm(lastKes.day));
+                if (druck && druck.tag && !DONE.includes(druck.status) && lastKes && druck.tag > lastKes.day) F.red.push(label + ': drucken ' + dm(druck.tag) +
+                    (druckFor ? ' (gemeinsame Druckdatei mit ' + labelOf(druckFor).trim() + ')' : '') + ' ist nach dem letzten passenden KES-Tag ' + dm(lastKes.day));
             }
         }
 
@@ -504,70 +545,130 @@ async function check(data, now, opts) {
             continue;
         }
 
-        // R5/R6: the print file
-        const file = expand(t.druckdatei);
-        const printed = tasks.some(a => ['drucken', 'ablegen', 'übergeben'].includes(a.was) && a.status === 'erledigt') &&
-            !tasks.some(a => a.was === 'drucken' && !DONE.includes(a.status));
-        let pdf = null;
-        if (!t.druckdatei || !fs.existsSync(file)) {
-            const msg = !t.druckdatei ? 'keine Druckdatei hinterlegt' : 'Druckdatei fehlt: ' + t.druckdatei;
-            if (printed) F.yellow.push(label + ': ' + msg + ' – schon gedruckt, Abgleich der Bögen nicht möglich');
-            else {
-                // red once the sheets are due within two days, before that yellow with the day they are due
-                const due = tasks.filter(a => ['drucken', 'ablegen', 'übergeben'].includes(a.was) && !DONE.includes(a.status) && a.tag).map(a => a.tag)
-                    .concat(lastKesDay ? [lastKesDay] : [], [t.datum]).sort()[0];
-                (due <= addDays(today, 2) ? F.red : F.yellow).push(label + ': ' + msg + ' – Bögen müssen bis ' + dm(due) + ' fertig sein');
-            }
-        } else {
-            const r = pdfOf(file);
-            if (r.err) F.red.push(label + ': Druckdatei nicht lesbar (' + r.err + ')'); else pdf = r.pdf;
+        // R5/R6: the print file(s) - "druckdatei" is one path or a list (one package made of several files)
+        const legacyPrinted = tasks.some(a => (isPrintTask(a) || isCarryTask(a)) && a.status === 'erledigt') &&
+            !tasks.some(a => isPrintTask(a) && !DONE.includes(a.status));
+        const printedF = f => filePrinted(f) || (files.length === 1 && legacyPrinted);
+        const printed = files.length ? files.every(printedF) : legacyPrinted;
+        // red once the sheets are due within two days, before that yellow with the day they are due
+        const dueOf = f => tasks.concat(f ? (users.get(f) || []).filter(x => x !== t).flatMap(x => (x.aufgaben || []).filter(isPrintTask)) : [])
+            .filter(a => (isPrintTask(a) || isCarryTask(a)) && !DONE.includes(a.status) && a.tag).map(a => a.tag)
+            .concat(lastKesDay ? [lastKesDay] : [], [t.datum]).sort()[0];
+        const pdfs = [];
+        if (!files.length) {
+            if (printed) F.yellow.push(label + ': keine Druckdatei hinterlegt – schon gedruckt, Abgleich der Bögen nicht möglich');
+            else { const due = dueOf(null); (due <= addDays(today, 2) ? F.red : F.yellow).push(label + ': keine Druckdatei hinterlegt – Bögen müssen bis ' + dm(due) + ' fertig sein'); }
         }
-        if (pdf) {
-            // one package for several appointments: the other appointments' cases belong into it as well
-            const sharers = termine.filter(x => x !== t && x.druckdatei && expand(x.druckdatei) === file && now <= tEndOf(x));
-            const pkgNamed = named.concat(...sharers.map(x => activeOn(x, false).filter(c => !c.reserve)));
-            const first = !pdfReported.has(file);
-            pdfReported.add(file);
-            const nm = pdf.sheets.filter(s => s.name), rs = pdf.sheets.filter(s => !s.name);
-            const want = new Map(pkgNamed.map(c => [norm(c.name), c]));
-            const got = new Set(nm.map(s => norm(s.name)));
+        for (const f of files) {
+            if (!fs.existsSync(f)) {
+                const msg = 'Druckdatei fehlt: ' + f.replace(HOME, '~');
+                if (printedF(f)) F.yellow.push(label + ': ' + msg + ' – schon gedruckt, Abgleich der Bögen nicht möglich');
+                else { const due = dueOf(f); (due <= addDays(today, 2) ? F.red : F.yellow).push(label + ': ' + msg + ' – Bögen müssen bis ' + dm(due) + ' fertig sein'); }
+                continue;
+            }
+            const r = pdfOf(f);
+            if (r.err) F.red.push(label + ': Druckdatei nicht lesbar (' + short(f) + ': ' + r.err + ')'); else pdfs.push({ file: f, pdf: r.pdf });
+        }
+        if (pdfs.length) {
             const bad = [];
-            const missing = named.filter(c => !got.has(norm(c.name)));
-            if (missing.length) bad.push('Bogen fehlt für ' + missing.map(W).join(', '));
-            if (first) {
-                const extra = nm.filter(s => !want.has(norm(s.name)));
+            const where = f => pdfs.length > 1 ? ' ' + short(f) : '';
+            // per file, once: sheets on a back page, code fields, a cover no appointment of this file is dated on
+            for (const { file, pdf } of pdfs) {
+                if (pdfReported.has(file)) continue;
+                pdfReported.add(file);
                 const odd = pdf.sheets.filter(s => s.page % 2 === 0);
                 const coded = pdf.sheets.filter(s => s.code);
-                const wantRes = t.reserven || 0;
-                if (extra.length) bad.push('Bogen ohne Fall: ' + extra.map(s => (names ? s.name : s.name.split(/\s+/).map(w => w[0] + '.').join(' ')) + ' (S. ' + s.page + ')').join(', '));
-                if (rs.length !== wantRes) bad.push(rs.length + ' Reservebögen, erwartet ' + wantRes);
-                if (odd.length) bad.push('Bogen beginnt auf einer Rückseite (S. ' + odd.map(s => s.page).join(', ') + ') – zweiseitig falsch');
-                if (coded.length) bad.push(coded.length + ' Bogen mit Code-Feld – Nachschreibbögen tragen nur den Namen (Doc 30.11.)');
-                if (t.deckblatt) {
-                    const cv = pdf.cover;
-                    if (!cv) bad.push('Deckblatt fehlt oder ohne „Gesamt:“-Zeile');
-                    else {
-                        if (cv.personen !== pkgNamed.length || cv.boegen !== pdf.sheets.length || cv.reserven !== rs.length)
-                            bad.push('Deckblatt sagt ' + cv.personen + ' Personen / ' + cv.boegen + ' Bögen / ' + cv.reserven + ' Reserven, richtig: ' + pkgNamed.length + ' / ' + pdf.sheets.length + ' / ' + rs.length);
-                        const absent = pkgNamed.filter(c => !norm(cv.text).includes(norm(c.name)));
-                        if (absent.length) bad.push('Deckblatt nennt nicht ' + absent.map(W).join(', '));
+                if (odd.length) bad.push('Bogen beginnt auf einer Rückseite (S. ' + odd.map(s => s.page).join(', ') + where(file) + ') – zweiseitig falsch');
+                if (coded.length) bad.push(coded.length + ' Bogen mit Code-Feld' + where(file) + ' – Nachschreibbögen tragen nur den Namen (Doc 30.11.)');
+                const dates = new Set((users.get(file) || []).map(x => x.datum));
+                const stray = pdf.covers.filter(cv => cv.datum && !dates.has(cv.datum));
+                if (stray.length) bad.push('Deckblatt ' + stray.map(cv => dm(cv.datum) + ' (S. ' + cv.page + where(file) + ')').join(', ') + ' gehört zu keinem Termin, der diese Datei nutzt');
+            }
+            // the sheets this appointment uses: in each file those behind the cover with its date; a file without such
+            // a cover counts as a whole (an older package that serves this appointment as well)
+            const set = [], myCovers = [];
+            for (const { file, pdf } of pdfs) {
+                const own = pdf.covers.filter(cv => cv.datum === t.datum || (!cv.datum && pdf.covers.length === 1));
+                own.forEach(cv => myCovers.push({ file, pdf, cv }));
+                const idx = new Set(own.map(cv => cv.idx));
+                for (const s of pdf.sheets) if (!own.length || idx.has(s.cover)) set.push({ file, s });
+            }
+            // every named sheet: this appointment's (right or wrong version), another appointment's of the same file,
+            // already used there, not needed (closed case), or without a case
+            const byName = new Map(named.map(c => [norm(c.name), c]));
+            const mine = [], wrong = [], other = [];
+            for (const x of set.filter(x => x.s.name)) {
+                const c = byName.get(norm(x.s.name));
+                if (c) { (groupOf(c.fassung) && x.s.gruppe && groupOf(c.fassung) !== x.s.gruppe ? wrong : mine).push({ ...x, c }); continue; }
+                const all = casesByName.get(norm(x.s.name)) || [];
+                const onFile = all.find(o => o.termin && o.termin !== t.id && termById.has(o.termin) && filesOf(termById.get(o.termin)).includes(x.file));
+                if (onFile && !closed(onFile)) other.push({ ...x, c: onFile, why: 'fremd', at: termById.get(onFile.termin) });
+                else if (onFile && written(onFile) && now > tEndOf(termById.get(onFile.termin))) other.push({ ...x, c: onFile, why: 'benutzt' });
+                else if (all.some(closed)) other.push({ ...x, c: all.find(closed), why: 'unnoetig' });
+                else other.push({ ...x, c: all[0] || null, why: 'ohne' });
+            }
+            const rs = set.filter(x => !x.s.name);
+            const pg = x => 'S. ' + x.s.page + where(x.file);
+            const once = (x, fn) => { const k = x.file + '|' + x.s.page; if (!sheetNoted.has(k)) { sheetNoted.add(k); fn(); } };
+            const sheetsOf = c => mine.filter(x => x.c === c);
+            const missing = named.filter(c => !sheetsOf(c).length && !wrong.some(x => x.c === c));
+            if (missing.length) bad.push('Bogen fehlt für ' + missing.map(W).join(', '));
+            for (const c of named.filter(c => sheetsOf(c).length > 1)) bad.push('zwei Bögen für ' + W(c) + ' (' + sheetsOf(c).map(pg).join(', ') + ')');
+            for (const x of wrong) {
+                if (sheetsOf(x.c).length) once(x, () => F.yellow.push(label + ': Bogen von ' + W(x.c) + ' in ' + x.s.gruppe + ' (' + pg(x) + ') liegt noch im Paket, wird nicht gebraucht – Ersatz ' +
+                    groupOf(x.c.fassung) + ' ist da (' + sheetsOf(x.c).map(pg).join(', ') + '); nicht verwenden, zurück an dich'));
+                else bad.push(W(x.c) + ': Bogen in ' + x.s.gruppe + ' (' + pg(x) + '), die Fall-Liste sagt ' + groupOf(x.c.fassung));
+            }
+            for (const x of other) {
+                if (x.why === 'unnoetig') once(x, () => F.yellow.push(label + ': Bogen von ' + W(x.c) + ' (' + pg(x) + ') liegt noch im Paket, wird nicht gebraucht (' + (written(x.c) ? 'schon geschrieben' : 'entfällt') + ')'));
+                else if (x.why === 'ohne') once(x, () => bad.push('Bogen ohne Fall: ' + (x.c ? W(x.c) + ' steht auf ' +
+                    (termById.has(x.c.termin) ? labelOf(termById.get(x.c.termin)).trim() + ', dort ist diese Datei nicht hinterlegt' : 'keinem Termin') : (names ? x.s.name : ini(x.s.name))) + ' (' + pg(x) + ')'));
+            }
+            if (rs.length !== (t.reserven || 0)) bad.push(rs.length + ' Reservebögen, erwartet ' + (t.reserven || 0));
+            for (const x of mine) if (x.s.klasse && x.c.klasse && !norm(x.s.klasse).includes(norm(x.c.klasse))) bad.push(W(x.c) + ' – Klasse im Kopf „' + x.s.klasse + '“');
+            for (const c of cases) if (c.original_fassung && c.fassung && norm(c.fassung).startsWith(norm(c.original_fassung))) bad.push(W(c) + ' bekäme dieselbe Fassung wie im Original');
+
+            // the cover with this appointment's date: names every case, counts exactly its sheets
+            let coverTxt = '';
+            if (t.deckblatt) {
+                if (!myCovers.length) {
+                    const all = pdfs.flatMap(p => p.pdf.covers);
+                    bad.push(all.length ? 'kein Deckblatt für ' + dm(t.datum) + ' (in der Datei: ' + all.map(cv => cv.datum ? dm(cv.datum) : 'ohne Datum').join(', ') + ')' : 'Deckblatt fehlt oder ohne „Gesamt:“-Zeile');
+                } else if (myCovers.length > 1) {
+                    bad.push(myCovers.length + ' Deckblätter für ' + dm(t.datum) + ' (' + myCovers.map(m => 'S. ' + m.cv.page + where(m.file)).join(', ') + ')');
+                } else {
+                    const { file, pdf, cv } = myCovers[0];
+                    const want = [named.length, mine.length + rs.length, rs.length], says = [cv.personen, cv.boegen, cv.reserven];
+                    coverTxt = ' = Deckblatt (' + says.join('/') + ')';
+                    const absent = named.filter(c => !norm(cv.text).includes(norm(c.name)));
+                    if (absent.length) bad.push('Deckblatt nennt nicht ' + absent.map(W).join(', '));
+                    if (says.join('/') !== want.join('/')) {
+                        // an older package cover: it fits the paper behind it, and every other sheet behind it belongs to
+                        // another appointment of the same package or is not needed - a note for this appointment
+                        const behind = pdf.sheets.filter(s => s.cover === cv.idx);
+                        const paper = [behind.filter(s => s.name).length, behind.length, behind.filter(s => !s.name).length];
+                        const extra = other.concat(wrong).filter(x => x.file === file && x.s.cover === cv.idx);
+                        if (paper.join('/') === says.join('/') && !extra.some(x => x.why === 'ohne') && !absent.length) {
+                            const by = new Map();
+                            for (const x of extra) { const k = x.why === 'fremd' ? 'für ' + dm(x.at.datum) : x.why === 'benutzt' ? 'schon benutzt' : 'nicht gebraucht'; by.set(k, (by.get(k) || 0) + 1); }
+                            F.yellow.push(label + ': Deckblatt im Paket (' + short(file) + ' S. ' + cv.page + ') nennt ' + cv.personen + ' Personen, an diesem Termin ' +
+                                (named.length === 1 ? 'schreibt 1' : 'schreiben ' + named.length) + ' – die übrigen Bögen: ' + [...by].map(([k, n]) => n + ' ' + k).join(', '));
+                        } else bad.push('Deckblatt sagt ' + cv.personen + ' Personen / ' + cv.boegen + ' Bögen / ' + cv.reserven + ' Reserven, richtig: ' + want.join(' / '));
                     }
                 }
             }
-            for (const s of nm) {
-                const c = named.find(x => norm(x.name) === norm(s.name));
-                if (c && s.klasse && c.klasse && !norm(s.klasse).includes(norm(c.klasse))) bad.push(W(c) + ' – Klasse im Kopf „' + s.klasse + '“');
-            }
-            for (const c of cases) if (c.original_fassung && c.fassung && norm(c.fassung).startsWith(norm(c.original_fassung))) bad.push(W(c) + ' bekäme dieselbe Fassung wie im Original');
-            // all findings of one print file in one red line
+            // all findings of this appointment's print files in one red line
             if (bad.length) F.red.push(label + ': Druck-PDF passt nicht – ' + bad.join('; '));
-            const count = { label, ok: !bad.length, text: named.length + (named.length === 1 ? ' Fall' : ' Fälle') +
-                (pkgNamed.length > named.length ? ' (Paket mit ' + sharers.filter(x => activeOn(x, false).length).map(x => x.schule + ' ' + dm(x.datum)).join(', ') + ': ' + pkgNamed.length + ' Personen)' : '') +
-                ' = ' + nm.length + ' Namensbögen' + (rs.length ? ' + ' + rs.length + ' Reserve' : '') +
-                (pdf.cover ? ' = Deckblatt (' + pdf.cover.personen + '/' + pdf.cover.boegen + '/' + pdf.cover.reserven + ')' : '') + ' · ' + pdf.pages + ' S. = ' + Math.ceil(pdf.pages / 2) + ' Blatt' };
+            const extraN = other.filter(x => x.why !== 'benutzt').length + wrong.length;
+            const count = { label, ok: !bad.length, text: named.length + (named.length === 1 ? ' Fall' : ' Fälle') + ' = ' + mine.length + ' Namensbögen' +
+                (rs.length ? ' + ' + rs.length + ' Reserve' : '') + coverTxt +
+                (extraN ? ' (im Paket außerdem ' + extraN + (extraN === 1 ? ' Bogen' : ' Bögen') + ' anderer Termine / nicht gebraucht)' : '') +
+                ' · ' + pdfs.map(p => (pdfs.length > 1 ? short(p.file) + ' ' : '') + p.pdf.pages + ' S. = ' + Math.ceil(p.pdf.pages / 2) + ' Blatt').join(' + ') };
             F.counts.push(count);
 
             // R5: DocCal texts tell the same numbers, name everybody, nothing stale
+            const pagesAll = pdfs.map(p => p.pdf.pages);
+            const uniq = a => [...new Set(a)];
             const idsT = calIds(t);
             const calBad = [];
             for (const id of idsT) {
@@ -576,12 +677,15 @@ async function check(data, now, opts) {
                 const txt = (ev.title || '') + '\n' + (ev.notes || '');
                 if (STALE.test(txt)) calBad.push('DocCal ' + id + ': veralteter Text „' + txt.match(STALE)[0] + '“');
                 for (const cl of claims(txt)) {
-                    const expect = cl.kind === 'personen' ? named.length : cl.kind === 'boegen' ? pdf.sheets.length : cl.kind === 'seiten' ? pdf.pages
-                        : cl.kind === 'blatt' ? Math.ceil(pdf.pages / 2)
-                            : cl.kind === 'klasse' ? named.filter(c => cl.klasse.split('/').some(k => norm(c.klasse) === norm(k))).length : null;
-                    if (expect !== null && cl.n !== expect) calBad.push('DocCal ' + id + ': „' + cl.snip + '“ – richtig wäre ' + expect);
+                    // a page / sheet count may be one file's or the whole package's
+                    const expect = cl.kind === 'personen' ? [named.length] : cl.kind === 'boegen' ? uniq([mine.length + rs.length, set.length])
+                        : cl.kind === 'seiten' ? uniq(pagesAll.concat(pagesAll.reduce((a, n) => a + n, 0)))
+                            : cl.kind === 'blatt' ? uniq(pagesAll.map(n => Math.ceil(n / 2)).concat(pagesAll.reduce((a, n) => a + Math.ceil(n / 2), 0)))
+                                : cl.kind === 'klasse' ? [named.filter(c => cl.klasse.split('/').some(k => norm(c.klasse) === norm(k))).length] : null;
+                    if (expect && !expect.includes(cl.n)) calBad.push('DocCal ' + id + ': „' + cl.snip + '“ – richtig wäre ' + expect.join(' oder '));
                 }
                 const a = tasks.find(x => Number(x.doccal) === Number(id));
+                if (a && !DONE.includes(a.status) && /^\s*Entfällt/i.test(ev.title || '')) calBad.push('DocCal ' + id + ' sagt „Entfällt“, die Aufgabe „' + a.was + '“ ist aber offen');
                 if (a && a.tag && ev.starts_at && ymd(new Date(ev.starts_at)) !== a.tag) calBad.push('DocCal ' + id + ' steht am ' + dm(ymd(new Date(ev.starts_at))) + ', Aufgabe „' + a.was + '“ ist für ' + dm(a.tag) + ' geplant');
             }
             const main = cal.rows.get(Number(t.doccal && t.doccal.termin));
@@ -594,18 +698,19 @@ async function check(data, now, opts) {
             else if (idsT.length && cal.rows.size) count.text += ' = DocCal (' + cal.how + ')';
         }
 
-        // R5: exactly one print file for this appointment on the Desktop - while it still has to be printed
-        if (desk && t.druckdatei && !printed) {
+        // R5: no other make-up print file on the Desktop while this appointment still has something to print
+        if (desk && files.length && !printed) {
             const tok = t.schule === 'FO' ? /(^|[-_ ])fo([-_ ]|$)/i : /(^|[-_ ])bgy([-_ ]|$)/i;
-            const mine = path.basename(file);
-            const owner = new Map(termine.filter(x => x !== t && x.druckdatei).map(x => [path.basename(expand(x.druckdatei)), x]));
-            for (const n of desk.filter(n => /nachschreib/i.test(n) && tok.test(n) && n !== mine)) {
-                const o = owner.get(n);
-                if (!o) F.red.push(label + ': weitere Nachschreib-Datei auf dem Desktop: ' + n + ' – genau eine Druckdatei je Termin');
-                else if (now > tEndOf(o)) F.yellow.push(label + ': alte Druckdatei von ' + labelOf(o).trim() + ' liegt noch auf dem Desktop (' + n + ') – in den Papierkorb, damit nichts verwechselt wird');
+            const mineN = new Set(files.map(short));
+            const ownerOf = new Map();
+            for (const [f, xs] of users) for (const x of xs) if (x !== t) { const b = short(f); if (!ownerOf.has(b)) ownerOf.set(b, []); ownerOf.get(b).push(x); }
+            for (const n of desk.filter(n => /nachschreib/i.test(n) && tok.test(n) && !mineN.has(n))) {
+                const os_ = ownerOf.get(n) || [];
+                if (!os_.length) F.red.push(label + ': weitere Nachschreib-Datei auf dem Desktop: ' + n + ' – genau eine Druckdatei je Termin');
+                else if (os_.every(o => now > tEndOf(o))) F.yellow.push(label + ': alte Druckdatei von ' + os_.map(o => labelOf(o).trim()).join(', ') + ' liegt noch auf dem Desktop (' + n + ') – in den Papierkorb, damit nichts verwechselt wird');
                 // else: it is the print file of another appointment still ahead
             }
-            if (!desk.includes(mine)) F.red.push(label + ': Druckdatei liegt nicht lose auf dem Desktop');
+            for (const f of files.filter(f => !printedF(f))) if (!desk.includes(short(f))) F.red.push(label + ': Druckdatei liegt nicht lose auf dem Desktop' + (files.length > 1 ? ' (' + short(f) + ')' : ''));
         }
     }
 
@@ -695,8 +800,13 @@ async function check(data, now, opts) {
 function caseLine(c, t, names) {
     const st = s => {
         if (s === 'gedruckt' || s === 'abgelegt') {
-            const a = (t && t.aufgaben || []).find(x => s === 'gedruckt' ? x.was === 'drucken' : (x.was === 'ablegen' || x.was === 'übergeben'));
-            return a ? a.status : ((c.schritte || {})[s] || {}).status || 'offen';
+            // a task that names this case wins over the general ones; several: open while one is open
+            const list = (t && t.aufgaben || []).filter(s === 'gedruckt' ? isPrintTask : isCarryTask);
+            const spec = list.filter(x => taskCases(x).includes(c.id));
+            const use = spec.length ? spec : list.filter(x => !taskCases(x).length);
+            if (!use.length) return ((c.schritte || {})[s] || {}).status || 'offen';
+            const open = use.find(x => !DONE.includes(x.status));
+            return open ? open.status : use.every(x => x.status === 'entfällt') ? 'entfällt' : 'erledigt';
         }
         return ((c.schritte || {})[s] || {}).status || 'offen';
     };
