@@ -269,8 +269,8 @@
         }
         /* Ergebnis column: points per code, asked from the server by code only.
            Red is lighter on the dark theme - the palette red drowns in navy. */
-        .lt-listcard { --lt-red: rgb(235, 120, 105); }
-        html.svp-light .lt-listcard { --lt-red: var(--ypsilon); }
+        .lt-listcard, .lt-qpop { --lt-red: rgb(235, 120, 105); }
+        html.svp-light .lt-listcard, html.svp-light .lt-qpop { --lt-red: var(--ypsilon); }
         .lt-tab td.result { font-family: Orbitron, system-ui, sans-serif; letter-spacing: 0.05em; white-space: nowrap; color: var(--phi); }
         .lt-tab td.result.low { color: var(--lt-red); }
         .lt-tab td.result.none { color: var(--muted); }
@@ -614,6 +614,47 @@
         .lt-q { font-family: Orbitron, system-ui, sans-serif; font-size: 0.72rem; min-width: 30px; padding: 4px 0; text-align: center; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
         .lt-q.ok { color: var(--phi); border-color: var(--phi); background: rgba(121, 158, 49, 0.12); }
         .lt-q.bad { color: var(--lt-red); border-color: var(--lt-red); background: rgba(176, 36, 24, 0.12); }
+        /* the question behind a tile: mouse over it, tap it, or Tab + Enter (Doc, 02.12.2026: "Wenn man hier drauf geht
+           mit der Maus ... sollte man die Frage sehen, also als Multiple Choice und die Antwort der Schülerin, des
+           Schülers und die richtige"). One box for the page (qpShow), body text in Arial, the right option green,
+           a wrong pick red - the colours of the tiles. */
+        .lt-q[data-qi] { cursor: pointer; }
+        .lt-q[data-qi]:focus { outline: none; }
+        .lt-q[data-qi]:hover, .lt-q[data-qi]:focus-visible, .lt-q.on { outline: 2px solid var(--lambda); outline-offset: 1px; }
+        .lt-qpop { position: fixed; z-index: 60; left: 8px; top: 8px; box-sizing: border-box; width: min(460px, calc(100vw - 16px));
+            max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px 12px;
+            border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text);
+            box-shadow: 0 6px 24px var(--shadow); font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; line-height: 1.4; }
+        .lt-qpop[hidden] { display: none; }
+        .lt-qpop .qp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .lt-qpop .qp-n { font-family: Orbitron, system-ui, sans-serif; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); }
+        .lt-qpop .qp-state { font-family: Orbitron, system-ui, sans-serif; font-size: 0.6rem; letter-spacing: 0.06em; padding: 1px 8px;
+            border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
+        .lt-qpop .qp-state.ok { color: var(--phi); }
+        .lt-qpop .qp-state.bad { color: var(--lt-red); }
+        .lt-qpop .qp-state.none { color: var(--muted); }
+        /* the x only on a box opened by click or tap - a hover box goes with the mouse */
+        .lt-qpop .qp-x { margin-left: auto; padding: 0 6px; font: inherit; font-size: 1.2rem; line-height: 1; color: var(--muted);
+            background: none; border: 0; cursor: pointer; }
+        .lt-qpop .qp-x:hover { color: var(--text); }
+        .lt-qpop:not(.pinned) .qp-x { display: none; }
+        .lt-qpop .qp-q { font-weight: 700; margin: 0 0 8px; overflow-wrap: anywhere; }
+        /* the drawings of the test pages are navy on white - they keep their white ground here */
+        .lt-qpop .qp-fig { margin: 0 0 8px; padding: 6px; background: #fff; border-radius: 6px; }
+        .lt-qpop .qp-fig svg { display: block; max-width: 100%; height: auto; max-height: 180px; margin: 0 auto; }
+        .lt-qpop .qp-fig figcaption { margin-top: 4px; font-size: 0.78rem; text-align: center; color: rgb(14, 36, 78); }
+        .lt-qpop .qp-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+        .lt-qpop .qp-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 8px;
+            padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; }
+        .lt-qpop .qp-l { font-family: Orbitron, system-ui, sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+        .lt-qpop .qp-t { overflow-wrap: anywhere; }
+        .lt-qpop .qp-tag { font-family: Orbitron, system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.06em; white-space: nowrap; }
+        .lt-qpop .qp-opt.right, .lt-qpop .qp-opt.wrong { padding: 4px 7px; border-width: 2px; }
+        .lt-qpop .qp-opt.right { border-color: var(--phi); background: rgba(121, 158, 49, 0.16); }
+        .lt-qpop .qp-opt.wrong { border-color: var(--lt-red); background: rgba(176, 36, 24, 0.16); }
+        .lt-qpop .qp-opt.right .qp-l, .lt-qpop .qp-opt.right .qp-tag { color: var(--phi); }
+        .lt-qpop .qp-opt.wrong .qp-l, .lt-qpop .qp-opt.wrong .qp-tag { color: var(--lt-red); }
+        .lt-qpop .qp-none { margin-top: 6px; font-size: 0.82rem; color: var(--lt-red); }
         /* Teil B of a Klassenarbeit: the paper points, typed in per pupil (column "Teil B", tile detail) */
         .lt-tab td.teilb { white-space: nowrap; }
         .lt-tab td.teilb input, .lt-bfield input { width: 3.4em; padding: 3px 4px; font-family: Orbitron, system-ui, sans-serif; font-size: 0.85rem;
@@ -762,6 +803,7 @@
             .lt-scroll[hidden] { display: block !important; }
             .lt-mc { display: none !important; }
             .lt-detail { display: none !important; }
+            .lt-qpop { display: none !important; }
             .lt-bsaved { display: none !important; }
         }
     </style>
@@ -3040,7 +3082,7 @@
             }
 
             /* Click on a row: that pupil's answers as green/red tiles, the
-               question itself in the tooltip. Click again closes. */
+               question with its options in a box on each tile (qpShow). Click again closes. */
             elTable.addEventListener('click', function (ev) {
                 const tr = ev.target.closest('tr[data-code]');
                 if (tr) pick(tr);
@@ -3070,20 +3112,23 @@
                     const who = (e.name ? esc(shownName(e)) : LOCKED) + ' \u00b7 ' + codeHtml(code);
                     detailWho = who;
                     elDetail.dataset.code = code;
+                    qpHide(true);
+                    qpCtx = res ? { meta: meta, res: res } : null;
                     if (!res) {
                         elDetail.innerHTML = '<div class="d-head">' + detailHead(who, res, meta, code) + '</div>';
                     } else {
                         let tiles = '';
                         meta.questions.forEach(function (q, i) {
-                            const a = res.answers && res.answers[i] != null ? res.answers[i] : -1;
+                            const a = qpAnswer(res, i);
                             const cls = a === q.solution ? 'ok' : (a < 0 ? '' : 'bad');
-                            const tip = 'Frage ' + (i + 1) + ' \u00b7 ' +
-                                (a >= 0 ? 'gew\u00e4hlt ' + 'ABCD'.charAt(a) : 'keine Antwort') +
-                                ' \u00b7 richtig ' + 'ABCD'.charAt(q.solution) + ' \u00b7 ' + q.q;
-                            tiles += '<span class="lt-q ' + cls + '" title="' + esc(tip) + '">' + (i + 1) + '</span>';
+                            /* no title: the box shows question, options, pick and solution */
+                            const lab = 'Frage ' + (i + 1) + ': ' + (cls === 'ok' ? 'richtig' : cls ? 'falsch' : 'keine Antwort');
+                            tiles += '<span class="lt-q ' + cls + '" data-qi="' + i + '" tabindex="0" role="button" aria-label="' +
+                                lab + '">' + (i + 1) + '</span>';
                         });
                         elDetail.innerHTML = '<div class="d-head">' + detailHead(who, res, meta, code) +
                             '</div><div class="lt-qgrid">' + tiles + '</div>';
+                        qpKatex(meta);
                     }
                     if (meta.partB) elDetail.insertBefore(partBField(code, meta), elDetail.firstChild.nextSibling);
                     const ab = document.createElement('div');
@@ -3098,6 +3143,227 @@
                     elDetail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 });
             }
+
+            /* The question behind a tile of the detail (Doc, 02.12.2026: "Wenn man hier drauf geht mit der Maus ...
+               sollte man die Frage sehen, also als Multiple Choice und die Antwort der Schülerin, des Schülers und
+               die richtige"): the mouse over a tile shows it, a click or a tap keeps it open (x, Esc or a click
+               elsewhere closes), Tab + Enter work as well. Filled from the test page's own QUIZ (quizMeta) and this
+               pupil's answers (quiz_result) - Mission Control only, the test page never gets any of it. The box
+               stands below the row of tiles (above it when there is no room), never over them, so the mouse can run
+               along the tiles and each one shows its question. */
+            let qpCtx = null;        /* { meta, res } of the pupil in the detail */
+            let qpTile = null;       /* the tile the box belongs to */
+            let qpPinned = false;    /* opened by click, tap or Enter */
+            let qpShowT = 0, qpHideT = 0, qpKatexLoading = false, qpQuiet = false;
+            const elQPop = document.createElement('div');
+            elQPop.className = 'lt-qpop';
+            elQPop.id = 'ltQPop';
+            elQPop.setAttribute('role', 'tooltip');
+            elQPop.hidden = true;
+            document.body.appendChild(elQPop);
+
+            function qpAnswer(res, i) {
+                const a = res && res.answers ? res.answers[i] : null;
+                return a == null ? -1 : Number(a);
+            }
+            function qpEl(tag, cls, text) {
+                const el = document.createElement(tag);
+                if (cls) el.className = cls;
+                if (text != null) el.textContent = text;
+                return el;
+            }
+            /* $...$ as on the test page (quiz-engine.js renderMath): text stays text, formulas go to KaTeX,
+               \$ is a plain dollar sign */
+            function qpMath(el, src) {
+                const ESC = '\u0000';
+                el.textContent = '';
+                String(src == null ? '' : src).replace(/\\\$/g, ESC).split(/\$([^$]+)\$/).forEach(function (part, idx) {
+                    if (!part) return;
+                    const text = part.split(ESC).join('$');
+                    if (idx % 2 === 0 || !window.katex) { el.appendChild(document.createTextNode(text)); return; }
+                    const span = document.createElement('span');
+                    try { katex.render(text, span, { throwOnError: false }); } catch (e) { span.textContent = text; }
+                    el.appendChild(span);
+                });
+            }
+            /* KaTeX only for a test with formulas, the same build the test pages load */
+            function qpKatex(meta) {
+                if (window.katex || qpKatexLoading) return;
+                const formula = /\$[^$]+\$/;
+                const any = (meta.questions || []).some(function (q) {
+                    return [q.q, q.figcap].concat(q.opts || []).some(function (s) {
+                        return formula.test(String(s == null ? '' : s).replace(/\\\$/g, ''));
+                    });
+                });
+                if (!any) return;
+                qpKatexLoading = true;
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';
+                document.head.appendChild(css);
+                const js = document.createElement('script');
+                js.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
+                js.onload = function () { if (!elQPop.hidden && qpTile) { qpFill(qpTile); qpPlace(); } };
+                js.onerror = function () { qpKatexLoading = false; js.remove(); };
+                document.head.appendChild(js);
+            }
+            function qpFill(tile) {
+                const i = Number(tile.dataset.qi);
+                const q = qpCtx && qpCtx.meta.questions[i];
+                if (!q) return false;
+                const a = qpAnswer(qpCtx.res, i);
+                const ok = a === q.solution;
+                elQPop.textContent = '';
+                const head = qpEl('div', 'qp-head');
+                head.appendChild(qpEl('span', 'qp-n', 'FRAGE ' + (i + 1) + ' / ' + qpCtx.meta.questions.length));
+                head.appendChild(qpEl('span', 'qp-state ' + (ok ? 'ok' : a < 0 ? 'none' : 'bad'),
+                    ok ? 'richtig' : a < 0 ? 'keine Antwort' : 'falsch'));
+                const x = qpEl('button', 'qp-x', '×');
+                x.type = 'button';
+                x.setAttribute('aria-label', 'Schließen');
+                x.addEventListener('click', function () {
+                    const t = qpTile;
+                    qpHide(true);
+                    /* back to its tile, without opening the box again there */
+                    qpQuiet = true;
+                    if (t) t.focus();
+                    qpQuiet = false;
+                });
+                head.appendChild(x);
+                elQPop.appendChild(head);
+                const qt = qpEl('div', 'qp-q');
+                qpMath(qt, q.q);
+                elQPop.appendChild(qt);
+                if (q.fig) {
+                    /* an inline SVG from the test page's own generator (tools/aufgaben/svgfig.py), as quiz-engine.js shows it */
+                    const fig = qpEl('figure', 'qp-fig');
+                    fig.innerHTML = q.fig;
+                    if (q.figcap) {
+                        const cap = qpEl('figcaption');
+                        qpMath(cap, q.figcap);
+                        fig.appendChild(cap);
+                    }
+                    elQPop.appendChild(fig);
+                }
+                const ol = qpEl('ol', 'qp-opts');
+                (q.opts || []).forEach(function (opt, oi) {
+                    const right = oi === q.solution, picked = oi === a;
+                    const li = qpEl('li', 'qp-opt' + (right ? ' right' : picked ? ' wrong' : ''));
+                    li.appendChild(qpEl('span', 'qp-l', String.fromCharCode(65 + oi)));
+                    const t = qpEl('span', 'qp-t');
+                    qpMath(t, opt);
+                    li.appendChild(t);
+                    li.appendChild(qpEl('span', 'qp-tag', right && picked ? 'gewählt · richtig' : right ? 'richtig' : picked ? 'gewählt' : ''));
+                    ol.appendChild(li);
+                });
+                elQPop.appendChild(ol);
+                if (a < 0) elQPop.appendChild(qpEl('div', 'qp-none', 'Keine Antwort gegeben.'));
+                return true;
+            }
+            /* below the row of tiles, else above it, else on the side with more room (then it scrolls);
+               across: centred on the tile, kept inside the window - 390 px included */
+            function qpPlace() {
+                if (!qpTile || !qpTile.isConnected || elDetail.hidden) { qpHide(true); return; }
+                const m = 8, gap = 8;
+                const t = qpTile.getBoundingClientRect();
+                const row = (qpTile.closest('.lt-qgrid') || qpTile).getBoundingClientRect();
+                const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+                elQPop.style.maxHeight = '';
+                const w = elQPop.offsetWidth, h = elQPop.offsetHeight;
+                const below = vh - row.bottom - gap - m, above = row.top - gap - m;
+                let top;
+                if (h <= below) top = row.bottom + gap;
+                else if (h <= above) top = row.top - gap - h;
+                else {
+                    let room = Math.max(below, above);
+                    if (room < 160) { room = vh - 2 * m; top = m; }   /* no room beside the tiles: over them */
+                    else top = below >= above ? row.bottom + gap : m;
+                    elQPop.style.maxHeight = room + 'px';
+                }
+                elQPop.style.left = Math.round(Math.max(m, Math.min(t.left + t.width / 2 - w / 2, vw - w - m))) + 'px';
+                elQPop.style.top = Math.round(top) + 'px';
+            }
+            function qpShow(tile, pin) {
+                clearTimeout(qpShowT);
+                clearTimeout(qpHideT);
+                if (qpTile && qpTile !== tile) { qpTile.classList.remove('on'); qpTile.removeAttribute('aria-describedby'); }
+                if (!qpFill(tile)) { qpHide(true); return; }
+                qpTile = tile;
+                qpPinned = !!pin;
+                tile.classList.add('on');
+                tile.setAttribute('aria-describedby', 'ltQPop');
+                elQPop.classList.toggle('pinned', qpPinned);
+                elQPop.scrollTop = 0;
+                elQPop.hidden = false;
+                qpPlace();
+            }
+            function qpHide(now) {
+                clearTimeout(qpShowT);
+                clearTimeout(qpHideT);
+                const go = function () {
+                    elQPop.hidden = true;
+                    qpPinned = false;
+                    if (qpTile) { qpTile.classList.remove('on'); qpTile.removeAttribute('aria-describedby'); }
+                    qpTile = null;
+                };
+                if (now) go(); else qpHideT = setTimeout(go, 150);
+            }
+            /* the mouse: a short pause before the first box, then it follows from tile to tile at once */
+            elDetail.addEventListener('pointerover', function (ev) {
+                if (ev.pointerType !== 'mouse' || qpPinned) return;
+                const tile = ev.target.closest('.lt-q[data-qi]');
+                if (!tile) return;
+                clearTimeout(qpHideT);
+                if (tile === qpTile) return;
+                clearTimeout(qpShowT);
+                if (!elQPop.hidden) qpShow(tile, false);
+                else qpShowT = setTimeout(function () { qpShow(tile, false); }, 120);
+            });
+            elDetail.addEventListener('pointerout', function (ev) {
+                if (ev.pointerType !== 'mouse' || qpPinned) return;
+                const tile = ev.target.closest('.lt-q[data-qi]');
+                if (!tile || (ev.relatedTarget && tile.contains(ev.relatedTarget))) return;
+                clearTimeout(qpShowT);
+                if (!elQPop.hidden) qpHide(false);
+            });
+            /* into the box with the mouse (to scroll a long one): it stays */
+            elQPop.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') clearTimeout(qpHideT); });
+            elQPop.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse' && !qpPinned) qpHide(false); });
+            /* click or tap: keep it open; the same tile again closes */
+            elDetail.addEventListener('click', function (ev) {
+                const tile = ev.target.closest('.lt-q[data-qi]');
+                if (!tile) return;
+                if (qpPinned && qpTile === tile) qpHide(true);
+                else qpShow(tile, true);
+            });
+            elDetail.addEventListener('keydown', function (ev) {
+                const tile = ev.target.closest('.lt-q[data-qi]');
+                if (!tile || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+                ev.preventDefault();
+                tile.click();
+            });
+            /* Tab onto a tile shows its box, Tab away hides it (a mouse click focuses too - that is the click above) */
+            elDetail.addEventListener('focusin', function (ev) {
+                const tile = ev.target.closest('.lt-q[data-qi]');
+                if (tile && !qpPinned && !qpQuiet && tile.matches(':focus-visible')) qpShow(tile, false);
+            });
+            elDetail.addEventListener('focusout', function (ev) {
+                if (!qpPinned && qpTile && ev.target === qpTile && !qpTile.matches(':hover')) qpHide(false);
+            });
+            document.addEventListener('pointerdown', function (ev) {
+                if (elQPop.hidden || elQPop.contains(ev.target) || ev.target.closest('.lt-q[data-qi]')) return;
+                qpHide(true);
+            });
+            document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !elQPop.hidden) qpHide(true); });
+            /* the page scrolls under the fixed box: it moves along (a scroll inside the box leaves it alone) */
+            window.addEventListener('scroll', function (ev) {
+                if (!elQPop.hidden && !elQPop.contains(ev.target)) qpPlace();
+            }, { passive: true, capture: true });
+            window.addEventListener('resize', function () { if (!elQPop.hidden) qpPlace(); });
+            /* the detail redrawn or closed (another pupil, another test, a click on the same row): the box goes */
+            new MutationObserver(function () {
+                if (!elQPop.hidden && (!qpTile || !qpTile.isConnected || elDetail.hidden)) qpHide(true);
+            }).observe(elDetail, { childList: true, attributes: true, attributeFilter: ['hidden'] });
 
             function qrSvg(text) {
                 if (typeof qrcode === 'undefined') return '<span style="font-size:0.6rem">QR fehlt</span>';
