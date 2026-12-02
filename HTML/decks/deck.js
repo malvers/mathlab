@@ -968,6 +968,53 @@ const hoverTail = (function () {
   addEventListener('keydown', e => { if (cur && /^(Arrow|Page|Home|End|Esc)/.test(e.key)) to(null); }, true);
   return { apply: m => { const el = slides[m.si] && slides[m.si].querySelector('.hover-tail'); if (el) show(el, m.f); } };   // beamer
 })();
+// A text cut into its tokens: the mouse on a token shows what the model really gets, as in the token lab - the piece in its
+// colour, a leading space as a faint dot, its number under it (Doc, 01.12.2026, ai-wasserzeichen "Der süße Brei": "wenn man
+// über den Text geht mit der Maus, soll man bitte das echte Token sehen. So wie in der Folie danach. Mit dem Hash").
+// <p ... data-tok="9960" data-tok-sp="1" style="--tok-bg:...;--tok-rim:...">Es</p>: the number, the leading space, the
+// colour; with data-ab="k" only from click k on (the click that colours the tokens). Any element, any deck. Hovered on the
+// presenter's slide it shows on the beamer too. Only a real mouse, and never while editing.
+const hoverTok = (function () {
+  let cur = null;
+  function show(el) {
+    document.querySelectorAll('.tok-tip').forEach(b => b.remove());
+    const sl = el && el.closest('.slide');
+    if (!sl) return;
+    const k = sl.getBoundingClientRect().width / sl.offsetWidth || 1;   // the slide is scaled: back to its 960 x 540
+    const r = el.getBoundingClientRect(), s = sl.getBoundingClientRect(), cs = getComputedStyle(el);
+    const tip = document.createElement('div'), piece = document.createElement('b'), no = document.createElement('small');
+    tip.className = 'tok-tip';
+    if (el.dataset.tokSp) { const sp = document.createElement('i'); sp.textContent = '·'; piece.appendChild(sp); }
+    piece.appendChild(document.createTextNode(el.textContent));
+    ['--tok-bg', '--tok-rim'].forEach(v => { const c = cs.getPropertyValue(v).trim(); if (c) piece.style.setProperty(v, c); });
+    no.textContent = '#' + (+el.dataset.tok).toLocaleString('de-DE');
+    tip.append(piece, no);
+    tip.style.left = ((r.left + r.width / 2 - s.left) / k) + 'px';
+    tip.style.top = ((r.top - s.top) / k - 6) + 'px';
+    sl.appendChild(tip);
+  }
+  function on(t) {
+    return !document.documentElement.classList.contains('deck-edit') && (!t.hasAttribute('data-ab') || t.classList.contains('ab-da'))
+      && !t.closest('.ov-thumb') && (!PRESENTER || !!t.closest('.slide.live'));
+  }
+  function to(t) {
+    if (t === cur) return;
+    cur = t;
+    show(t);
+    if (PRESENTER) {
+      const sl = t && t.closest('.slide');
+      link.send({ t: 'tok', si: si, n: sl ? [...sl.querySelectorAll('[data-tok]')].indexOf(t) : -1 });
+    }
+  }
+  addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || !e.target.closest) return;
+    const t = e.target.closest('[data-tok]');
+    to(t && on(t) ? t : null);
+  }, true);
+  document.documentElement.addEventListener('pointerleave', () => to(null));
+  addEventListener('keydown', e => { if (cur && /^(Arrow|Page|Home|End|Esc)/.test(e.key)) to(null); }, true);
+  return { apply: m => show(m && m.n >= 0 && slides[m.si] ? slides[m.si].querySelectorAll('[data-tok]')[m.n] : null) };   // beamer
+})();
 // On a tablet a finger steps through the slide as the arrow keys do: a tap on, a swipe to the left on, to the right back.
 // The mouse click stays out (30.10.2026) - only touch and pen (Doc, 31.10.2026: "wie man auf dem Pad die Animation
 // überhaupt ausführen kann. Denn dadurch, dass jetzt der Mausklick weg ist"). Never while editing, drawing or remote
@@ -2930,6 +2977,7 @@ const link = (function () {
     else if (m.t === 'tail') hoverTail.apply(m);                               // the presenter's mouse on a strip
     else if (m.t === 'jubel') feuerwerk(0.12, 0.12, 0.88, 0.5);                // the class cheered: the firework
     else if (m.t === 'zoom') hoverZoom.apply(m);                               // a picture under the presenter's mouse
+    else if (m.t === 'tok') hoverTok.apply(m);                                 // a token under the presenter's mouse
     else if (m.t === 'ev') mirror.replay(m);
     else if (m.t === 'lab-sf') labSf(m);                                     // Solita's box in a module, from the presenter
     else if (m.t === 'lab-fresh') mirror.fresh(m.si);                         // the presenter's labs of that slide are new
@@ -3038,7 +3086,8 @@ const link = (function () {
   function catchUp(m) {                              // beamer: as if it had followed all along
     hoverZoom.apply({});                             // what the presenter's mouse showed back then is long gone
     hoverTail.apply({ si: si, f: null });
-    apply(m, true);                                  // painted even on the same slide: the ink written meanwhile shows
+    hoverTok.apply(null);
+    apply(m, true);                                 // painted even on the same slide: the ink written meanwhile shows
     popApply(m);
     if (m.at) laser.show({ x: +m.at.x, y: +m.at.y });
     laser.mirrorOn(!!m.lz);

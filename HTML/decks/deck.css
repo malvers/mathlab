@@ -112,7 +112,7 @@ svg.pfeil path{fill:currentColor}
 .pop::-webkit-scrollbar-track{background:transparent;margin:14px 0}
 @supports (-moz-appearance:none){.pop{scrollbar-width:thin;scrollbar-color:#7E8FB5 transparent}}
 .pop[hidden]{display:none}
-.p-frame > .slide.live .hover-tail,.p-frame > .slide.live [data-pop],.p-frame > .slide.live [data-zoom],.p-frame > .slide.live .pop,.p-frame > .slide.live .pop *{pointer-events:auto}   /* the presenter's current slide takes the pointer here too */
+.p-frame > .slide.live .hover-tail,.p-frame > .slide.live [data-pop],.p-frame > .slide.live [data-zoom],.p-frame > .slide.live [data-tok],.p-frame > .slide.live .pop,.p-frame > .slide.live .pop *{pointer-events:auto}   /* the presenter's current slide takes the pointer here too */
 [data-zoom]{cursor:zoom-in}
 .hover-tail{position:absolute;cursor:crosshair}   /* a strip over a chart: the box says how rare the spot under the mouse is (deck.js) */
 .hover-tail::before{content:"";position:absolute;left:6px;top:0;width:11px;height:16px;transform:rotate(45deg);opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20'%3E%3Crect x='1' y='1' width='12' height='18' rx='6' fill='%23fff' fill-opacity='.75' stroke='%236E7E9F' stroke-width='1.2'/%3E%3Cpath d='M1 8h12M7 1v7' fill='none' stroke='%236E7E9F' stroke-width='1'/%3E%3Crect x='6' y='3.4' width='2' height='3' rx='1' fill='%236E7E9F'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}   /* a mini mouse: something happens here under the mouse */
@@ -120,6 +120,20 @@ svg.pfeil path{fill:currentColor}
   background:#fff;border:1.2px solid var(--muted);border-radius:8px;font-size:10.5px;line-height:1.25;color:var(--body);pointer-events:none}
 .hover-tail-box[hidden]{display:none}
 .hover-tail-box::after{content:"";position:absolute;left:50%;top:100%;height:46px;border-left:.8px solid var(--muted)}
+/* a token of a cut text under the mouse (deck.js hoverTok, data-tok): the piece as a chip of the token lab - its light
+   ground and full-colour rim, a leading space as a faint dot - and its number under it in the lab's mono type */
+.tok-tip{position:absolute;z-index:26;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;
+  margin:0;padding:6px 8px 4px;background:#fff;border:1.2px solid var(--muted);border-radius:8px;box-shadow:0 4px 14px rgba(14,36,78,.18);pointer-events:none}
+.tok-tip b{display:block;padding:2px 9px;border:1.5px solid var(--tok-rim,var(--muted));border-radius:7px;background:var(--tok-bg,#EEF2F8);
+  font:400 24px/1.2 var(--deck-schrift);color:var(--stroke);white-space:pre}
+.tok-tip b i{font-style:normal;color:rgba(14,36,78,.55)}
+.tok-tip small{font:12px/15px "IBM Plex Mono",Menlo,monospace;color:rgba(14,36,78,.55)}
+/* a token as a chip inside running text (a popup's list of real tokens, Doc 01.12.2026: "Wo ist 1-11?") - the same
+   chip as in .tok-tip, small, with its number beside it; a leading space shows as a pale dot, as in the Token-Lab */
+.tok-chip{display:inline-block;padding:0 7px;margin:2px 1px;border:1.5px solid var(--tok-rim,#9AA9C4);border-radius:6px;
+  background:var(--tok-bg,#EEF2F8);font-weight:600;line-height:1.45;color:var(--stroke);white-space:pre}
+.tok-chip i{font-style:normal;color:rgba(14,36,78,.55)}
+.tok-id{font:12px "IBM Plex Mono",Menlo,monospace;color:rgba(14,36,78,.55);margin:0 9px 0 3px;white-space:nowrap}
 .zoom-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:28;pointer-events:auto;border-radius:var(--pic-radius);box-shadow:0 14px 44px rgba(14,36,78,.45)}   /* the picture big in the middle while the mouse is on it or on the big one (deck.js) */
 .pic .fl.pop-mark{display:flex;color:transparent}
 .pop-list{margin:10px 0 0 1.2em;padding:0;font-size:15px;line-height:1.45}
