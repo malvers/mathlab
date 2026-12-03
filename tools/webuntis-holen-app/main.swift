@@ -37,6 +37,12 @@
 // without a word. webuntis.js now ends a crash with 3 (and retries its reads), and everything
 // the run prints goes, with a time stamp, to ~/Library/Logs/webuntis-app.log - before, nothing
 // was left to tell what the window had shown.
+//
+// Since 03.12.2026 a fourth line checks the talk lists: "tools/vortrag-abgleich.js --line" ->
+// "VORTRÄGE: ..." says, Lerngruppe by Lerngruppe, who has no talk slot or two, compared with the class
+// lists in klassenlisten/ (Doc, 03.12.2026: nine FO pupils without a slot, found six weeks before the
+// grade stop - "Da muessen wir in Zukunft deutlichst peinlicher darauf achten"). Read-only, nothing to
+// press; it never fails the run - a broken check says so in its own red line.
 
 import AppKit
 
@@ -88,6 +94,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let verdict = NSTextField(labelWithString: "")
     let book = NSTextField(labelWithString: "")
     let exams = NSTextField(labelWithString: "")
+    let talks = NSTextField(labelWithString: "")
     let ok = NSButton(title: "OK", target: nil, action: nil)
     let fill = NSButton(title: "Eintragen", target: nil, action: nil)
     var summary: [String] = []
@@ -131,8 +138,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         exams.font = NSFont.boldSystemFont(ofSize: 13)
         v.addSubview(exams)
 
+        // fourth verdict: does every pupil have exactly one talk slot?
+        talks.font = NSFont.boldSystemFont(ofSize: 13)
+        v.addSubview(talks)
+
         // every label wraps instead of truncating - the window makes room for it
-        for f in [title, status, verdict, book, exams] {
+        for f in [title, status, verdict, book, exams, talks] {
             f.usesSingleLineMode = false
             f.cell?.wraps = true
             f.cell?.isScrollable = false
@@ -168,10 +179,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // so the dialog grows downwards instead of jumping around under the pointer.
     func relayout() {
         let tH = height(title), sH = height(status), vH = height(verdict), bH = height(book), eH = height(exams)
+        let rH = height(talks)
         var total: CGFloat = 16 + tH + 12 + 20 + 10 + sH
         if vH > 0 { total += 12 + vH }
         if bH > 0 { total += 8 + bH }
         if eH > 0 { total += 8 + eH }
+        if rH > 0 { total += 8 + rH }
         total += 16 + 28 + 14
 
         var fr = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: WIN, height: total))
@@ -188,6 +201,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if vH > 0 { y -= 12 + vH; verdict.frame = NSRect(x: PAD, y: y, width: COL, height: vH) }
         if bH > 0 { y -= 8 + bH; book.frame = NSRect(x: PAD, y: y, width: COL, height: bH) }
         if eH > 0 { y -= 8 + eH; exams.frame = NSRect(x: PAD, y: y, width: COL, height: eH) }
+        if rH > 0 { y -= 8 + rH; talks.frame = NSRect(x: PAD, y: y, width: COL, height: rH) }
         y -= 16 + 28
         ok.frame = NSRect(x: WIN - PAD - 70, y: y, width: 70, height: 28)
         fill.frame = NSRect(x: WIN - PAD - 70 - 10 - 115, y: y, width: 115, height: 28)
@@ -201,7 +215,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         launch("cd \"\(REPO)\" && \"\(NODE)\" tools/webuntis.js year && \"\(NODE)\" tools/webuntis.js names"
             + " && { \"\(NODE)\" tools/plan-diff.mjs --save --line; test $? -le 1; }"
             + " && { \"\(NODE)\" tools/webuntis.js plan --offen --dry --line; test $? -le 1; }"
-            + " && { \"\(NODE)\" tools/webuntis.js pruefungen --line; test $? -le 1; }")
+            + " && { \"\(NODE)\" tools/webuntis.js pruefungen --line; test $? -le 1; }"
+            + " && { \"\(NODE)\" tools/vortrag-abgleich.js --line; true; }")
     }
 
     // One way to run a phase (fetch or Eintragen): bash -lc, output streamed into consume().
@@ -262,6 +277,10 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 showExams(line)
                 continue
             }
+            if line.hasPrefix("VORTRÄGE:") {
+                showTalks(line)
+                continue
+            }
             if line.contains("Stunden") || line.contains("Namen") { summary.append(line) }
             show(line)
         }
@@ -318,6 +337,15 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         relayout()
     }
 
+    // Fourth line, the talk slots: green only when every group is complete, red for a gap, an entry to check
+    // or a check that failed. Nothing to press - a slot is changed on the talk page, after Doc's yes.
+    func showTalks(_ line: String) {
+        talks.stringValue = broken(line)
+        talks.toolTip = line
+        talks.textColor = line.contains("vollständig") ? docGreen : docRed
+        relayout()
+    }
+
     func finish(code: Int32) {
         bar.isIndeterminate = false; bar.stopAnimation(nil)
         // Safety net (16.11.2026): no KLASSENBUCH line means the classbook was NOT checked - or,
@@ -345,6 +373,10 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 : code == 0 ? "Fehlgeschlagen (keine Klassenbuch-Antwort)" : "Fehlgeschlagen (Code \(code))"
             title.textColor = docRed
             status.textColor = docRed
+        }
+        // a fetch that got through but brought no VORTRÄGE line did not check the talks - say so, never stay quiet
+        if !writing && code == 0 && sawBook && talks.stringValue.isEmpty {
+            showTalks("VORTRÄGE: nicht geprüft – der Abgleich hat nichts gemeldet")
         }
         appLog("ENDE \(writing ? "eintragen" : "holen"): Code \(code) · \(title.stringValue)")
         ok.isHidden = false
