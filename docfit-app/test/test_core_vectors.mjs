@@ -1,6 +1,7 @@
 // The web's DocFit core (HTML/docfit/docfit-core.js) against the app's shared test values (core-vectors.json, written
 // by CoreVectorsTest.java from made-up people): every body value, fitness score, tile zone, girth ratio, stopwatch
-// text, blood-pressure category, blood-glucose reading and fasting day / banner / hint must come out the same as on the phone.
+// text, blood-pressure category, blood-glucose reading, fasting day / banner / hint and the charts' dates, readout days
+// and summaries must come out the same as on the phone.
 //     node docfit-app/test/test_core_vectors.mjs
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -98,6 +99,18 @@ for (const [i, c] of V.fasts.entries()) {
         { day: C.Fasting.dayOf(f, c.now), hours: C.Fasting.hours(f, c.now), banner: C.Fasting.banner(f, c.now) });
 }
 for (const [i, c] of V.fastSafety.entries()) same('fastSafety[' + i + ']', c.level, C.Fasting.safety(c.sys, c.glu));
+
+const H = C.History;
+for (const [i, c] of V.ticks.entries()) same('ticks[' + i + ']', c.out, H.ticks(c.from, c.to, c.perDay, 30, 26, 12));
+for (const [i, c] of V.tipDays.entries()) same('tipDays[' + i + ']', c.out, H.tipDay(c.t, c.now, c.clock));
+for (const [i, c] of V.summaries.entries()) {
+    const sum = H.summary(c.in.map((v, k) => ({ time: k, value: v })));
+    same('summaries[' + i + ']', c, {
+        in: c.in, min: sum.min, max: sum.max, mean: sum.mean, change: sum.change,
+        signedOne: H.signed(sum.change, v => C.fmt(v, 1)), signedWhole: H.signed(sum.change, v => C.fmt(v, 0)),
+        signedClock: H.signed(sum.change, C.Trends.clock)
+    });
+}
 
 console.log(`${checks} Vergleiche, ${fails} Abweichungen`);
 process.exit(fails ? 1 : 0);

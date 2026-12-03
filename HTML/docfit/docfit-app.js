@@ -391,7 +391,7 @@
             + (s ? `<p>${esc(s.note)}</p>` : k === 'hip' ? '<p>Die Hüfte hat keinen eigenen Grenzwert – sie zählt für Bauch/Hüfte.</p>' : '')
             // the app's sheet: its axis around the values, the waist's goal lines, drawn in the dialog's own width
             + bands + chart(pts.map(q => ({ time: q.t, value: q.v })), s, {
-                goals: C.History.goals(k, p), decimals: C.History.decimals(k),
+                goals: C.History.goals(k, p), decimals: C.History.decimals(k), unit: s && s.unit ? s.unit : k === 'hip' ? 'cm' : '',
                 width: Math.min(520, document.documentElement.clientWidth - 32) - 40
             })
             + (pts.length < 2 ? '<p>Verlauf erscheint ab der zweiten Messung.</p>' : '')
@@ -402,10 +402,14 @@
      * The course of a value as a small SVG line chart, drawn like the app's HistoryChart (the detail sheets and the
      * Verlauf tab alike): the zones of its scale as faint bands - only where they fall into the axis -, three values on
      * the axis, goal lines with their labels at the right (solid: Doc does not like dashes), the points joined over
-     * time, the newest one ringed, the first and the last date below. Points { time, value }, oldest first.
-     * opt: goals [{ value, label }], second (a second series in phi green under the first, e.g. the diastolic),
-     * decimals (of the axis values, as History.decimals), width / height (the drawn size in px, so text and dots are
-     * not stretched; 480 x 170 without).
+     * time, the newest one ringed, below as many dates as fit without touching (History.ticks - Doc, 02.12.2026: "ein
+     * paar mehr Daten unten") and, from two points on, a row with lowest, highest, mean and change of the stretch.
+     * It answers the pointer (chartPick below): every point carries its readout - day, value, change from the one
+     * before. Points { time, value, label? }, oldest first.
+     * opt: goals [{ value, label }], second (a second series in phi green under the first, e.g. the diastolic - the
+     * readout and the row write both as "128/82"), decimals (of the axis values, as History.decimals), fmt (how a value
+     * is written without its unit; decimals without), unit ("kg", "mmHg"; none without), width / height (the drawn size
+     * in px, so text and dots are not stretched; 480 x 170 without).
      */
     function chart(pts, s, opt) {
         if (!pts.length) return '';
@@ -444,11 +448,177 @@
         g += series(pts, 'var(--accent)');
         const newest = pts[pts.length - 1];
         g += `<circle cx="${f(x(newest.time))}" cy="${f(y(newest.value))}" r="${r + 2}" fill="none" stroke="var(--text)" stroke-width="2"/>`;
-        const day = t => C.Times.day(t).slice(3);
-        g += t1 === t0 ? `<text x="${f(L + w / 2)}" y="${H - 3}" text-anchor="middle">${day(t0)}</text>`
-            : `<text x="${f(L)}" y="${H - 3}">${day(t0)}</text><text x="${f(R)}" y="${H - 3}" text-anchor="end">${day(t1)}</text>`;
-        return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px" role="img" aria-label="Verlauf">${g}</svg>`;
+        // the dates below: as many as fit, each centred under its moment and kept inside the chart
+        const perDay = t1 === t0 ? 0 : (w - 2 * r) / ((t1 - t0) / C.Trends.DAY_MS);
+        const from = t1 === t0 ? t0 : t0 - r / perDay * C.Trends.DAY_MS;
+        const monthW = Math.max(...C.History.MONTHS.map(m => textWidth(m + ' 2027')));
+        for (const tk of C.History.ticks(from, t1, perDay, textWidth('00.00.'), monthW, 12)) {
+            const half = textWidth(tk.text) / 2, cx = Math.max(half + 1, Math.min(W - half - 1, x(tk.time)));
+            g += `<text x="${f(cx)}" y="${H - 3}" text-anchor="middle">${tk.text}</text>`;
+        }
+
+        // what the pointer reads at each point: its day, its value (both series: "128/82"), the change from the one before
+        const fv = o.fmt || num, unit = o.unit ? ' ' + o.unit : '', now = Date.now();
+        const at2 = new Map((second || []).map(q => [q.time, q]));
+        const pair = (a, b) => (b == null ? a : a + '/' + b);
+        const signed = d => C.History.signed(d, fv);
+        const read = pts.map((q, i) => {
+            const q2 = at2.get(q.time), prev = pts[i - 1], next = pts[i + 1], p2 = prev && at2.get(prev.time);
+            const crowded = (prev && C.History.sameDay(prev.time, q.time)) || (next && C.History.sameDay(next.time, q.time));
+            return {
+                x: +f(x(q.time)), y: +f(y(q.value)), y2: q2 ? +f(y(q2.value)) : null,
+                d: C.History.tipDay(q.time, now, !!crowded),
+                v: q.label || pair(fv(q.value), q2 ? fv(q2.value) : null) + unit,
+                c: prev ? pair(signed(q.value - prev.value), q2 && p2 ? signed(q2.value - p2.value) : null) + unit + ' seit '
+                    + (C.History.sameDay(prev.time, q.time) ? C.Times.clock(prev.time) : C.History.dayText(prev.time)) : ''
+            };
+        });
+        g += '<g class="chart-hover" visibility="hidden"><line stroke="var(--text)" stroke-opacity=".45" stroke-width="1"/>'
+            + '<circle class="h2" r="5.5" fill="var(--phi)" stroke="var(--card)" stroke-width="2"/>'
+            + '<circle class="h1" r="5.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/></g>';
+
+        // the row under it: lowest, highest, mean and change of the stretch (both series side by side)
+        let row = '';
+        if (pts.length > 1) {
+            const a = C.History.summary(pts), b = C.History.summary(second);
+            const cell = (k, v) => `<div><span class="label">${k}</span><b>${esc(v)}</b></div>`;
+            row = '<div class="cstats">' + cell('Min', pair(fv(a.min), b && fv(b.min))) + cell('Max', pair(fv(a.max), b && fv(b.max)))
+                + cell('Ø', pair(fv(a.mean), b && fv(b.mean))) + cell('Änderung', pair(signed(a.change), b && signed(b.change))) + '</div>';
+        }
+        return `<div class="chart-box" data-chart="${esc(JSON.stringify({ w: W, h: H, t: T, b: B, p: read }))}">`
+            + `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px" tabindex="0" role="img" `
+            + `aria-label="Verlauf – mit den Pfeiltasten eine Messung wählen">${g}</svg><div class="chart-tip" hidden></div>${row}</div>`;
     }
+
+    /** the width of a text in the charts' 10px Arial (their dates), measured once per text */
+    const textWidth = (() => {
+        const seen = new Map();
+        let ctx = null;
+        return t => {
+            if (!seen.has(t)) {
+                ctx = ctx || document.createElement('canvas').getContext('2d');
+                ctx.font = '10px Arial, Helvetica, sans-serif';
+                seen.set(t, ctx.measureText(t).width);
+            }
+            return seen.get(t);
+        };
+    })();
+
+    // ---- the charts answer the pointer (Doc, 02.12.2026: "mach die Grafiken hover, interaktiv") --------------------
+
+    /**
+     * One set of listeners for every chart (they are drawn anew with each render): the pointer - a mouse moving, a
+     * finger tapping or wiping across - snaps to the nearest measurement in time. A thin vertical line, the point
+     * lifted (both series), a small readout beside it with the day, the value and the change from the measurement
+     * before, always inside the chart; the card's big number shows the picked value meanwhile and springs back after.
+     * A mouse lets go when it leaves the chart, a finger's pick stays until the next touch elsewhere (wiping up or down
+     * scrolls the page and lets go). Keys on a focused chart: ← → to the neighbours, Pos1 / Ende, Esc.
+     */
+    let picked = null;   // { box, i, touch }
+    const chartOf = el => (el && el.closest ? el.closest('.chart-box') : null);
+    const chartData = box => box._d || (box._d = JSON.parse(box.dataset.chart));
+    function nearestPoint(box, clientX) {
+        const d = chartData(box), rect = box.querySelector('svg').getBoundingClientRect();
+        const at = (clientX - rect.left) * d.w / rect.width;
+        let best = 0;
+        d.p.forEach((q, i) => { if (Math.abs(q.x - at) < Math.abs(d.p[best].x - at)) best = i; });
+        return best;
+    }
+    function chartPick(box, i, touch) {
+        if (picked && picked.box !== box) chartLetGo();
+        const d = chartData(box), q = d.p[i], svg = box.querySelector('svg'), hov = svg.querySelector('.chart-hover');
+        const line = hov.querySelector('line'), h1 = hov.querySelector('.h1'), h2 = hov.querySelector('.h2');
+        line.setAttribute('x1', q.x); line.setAttribute('x2', q.x); line.setAttribute('y1', d.t); line.setAttribute('y2', d.b);
+        h1.setAttribute('cx', q.x); h1.setAttribute('cy', q.y);
+        h2.setAttribute('visibility', q.y2 == null ? 'hidden' : 'inherit');
+        if (q.y2 != null) { h2.setAttribute('cx', q.x); h2.setAttribute('cy', q.y2); }
+        hov.setAttribute('visibility', 'visible');
+
+        const tip = box.querySelector('.chart-tip');
+        tip.replaceChildren();
+        for (const [tag, cls, text] of [['span', 'd', q.d], ['b', '', q.v], ['span', 'c', q.c]]) {
+            if (!text) continue;
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            el.textContent = text;
+            tip.appendChild(el);
+        }
+        tip.hidden = false;
+        // where the point stands in the box; the readout beside it (a finger: above it, out from under the finger)
+        const br = box.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+        const sx = sr.width / d.w, sy = sr.height / d.h, ox = sr.left - br.left, oy = sr.top - br.top;
+        const px = ox + q.x * sx, py = oy + Math.min(q.y, q.y2 == null ? q.y : q.y2) * sy;
+        const tw = tip.offsetWidth, th = tip.offsetHeight, bw = box.clientWidth;
+        const top0 = oy, top1 = oy + sr.height - th;
+        let left, top;
+        if (touch && py - th - 18 >= top0) {
+            left = px - tw / 2;
+            top = py - th - 18;
+        } else {
+            const gap = touch ? 26 : 14;
+            left = px + gap + tw <= bw ? px + gap : px - gap - tw;
+            top = py - th / 2;
+        }
+        tip.style.left = Math.max(0, Math.min(bw - tw, left)) + 'px';
+        tip.style.top = Math.max(top0, Math.min(top1, top)) + 'px';
+
+        const head = chartHead(box);
+        if (head) {
+            if (head.dataset.was == null) head.dataset.was = head.textContent;
+            head.textContent = q.v;
+            head.classList.add('picked');
+        }
+        picked = { box, i, touch };
+    }
+    function chartLetGo() {
+        if (!picked) return;
+        const box = picked.box;
+        picked = null;
+        const hov = box.querySelector('.chart-hover'), tip = box.querySelector('.chart-tip');
+        if (hov) hov.setAttribute('visibility', 'hidden');
+        if (tip) tip.hidden = true;
+        const head = chartHead(box);
+        if (head && head.dataset.was != null) {
+            head.textContent = head.dataset.was;
+            delete head.dataset.was;
+            head.classList.remove('picked');
+        }
+    }
+    /** the big number of the card a chart stands in (Verlauf), if any */
+    function chartHead(box) {
+        const host = box.closest('[data-chart-host]');
+        return host ? host.querySelector('[data-chart-head]') : null;
+    }
+    document.addEventListener('pointerdown', e => {
+        const box = chartOf(e.target);
+        if (box && e.target.closest('svg')) chartPick(box, nearestPoint(box, e.clientX), e.pointerType !== 'mouse');
+        else if (picked && picked.touch) chartLetGo();
+    });
+    document.addEventListener('pointermove', e => {
+        const box = chartOf(e.target);
+        if (box && e.target.closest('svg')) {
+            if (e.pointerType === 'mouse' || (picked && picked.box === box)) {
+                const i = nearestPoint(box, e.clientX);
+                if (!picked || picked.box !== box || picked.i !== i) chartPick(box, i, e.pointerType !== 'mouse');
+            }
+        } else if (picked && !picked.touch && e.pointerType === 'mouse') chartLetGo();
+    });
+    document.addEventListener('pointerout', e => {
+        if (picked && !picked.touch && e.pointerType === 'mouse' && !chartOf(e.relatedTarget)) chartLetGo();
+    });
+    // the page took over the finger (wiping up or down scrolls): let go
+    document.addEventListener('pointercancel', () => { if (picked && picked.touch) chartLetGo(); });
+    document.addEventListener('keydown', e => {
+        const box = chartOf(e.target);
+        if (!box || e.target.tagName.toLowerCase() !== 'svg') return;
+        const n = chartData(box).p.length, cur = picked && picked.box === box ? picked.i : n;
+        const to = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: n - 1 }[e.key];
+        if (e.key === 'Escape') { chartLetGo(); return; }
+        if (to == null) return;
+        e.preventDefault();
+        chartPick(box, Math.max(0, Math.min(n - 1, to)), false);
+    });
+    document.addEventListener('focusout', e => { if (picked && !picked.touch && chartOf(e.target) === picked.box) chartLetGo(); });
 
     // ---- Blutdruck ------------------------------------------------------------------------------------------------
 
@@ -823,35 +993,35 @@
         const from = T.from(histRange, Date.now());
         const cards = [];
         const card = (title, ever, c) => {
-            if (ever.length) cards.push(Object.assign({ title, scale: null, goals: [], second: null, decimals: 0 }, c));
+            if (ever.length) cards.push(Object.assign({ title, scale: null, goals: [], second: null, decimals: 0, unit: '', fmt: null }, c));
         };
         const weigh = weighList().map(asW);   // newest first
         for (const [k, title] of [['weight', 'Gewicht'], ['fat', 'Körperfett'], ['waist', 'Bauch']]) {
             const ever = H.series(weigh, k, p), pts = T.since(ever, from), dec = H.decimals(k);
             card(title, ever, {
-                pts, now: T.latest(pts, dec, H.unit(k)), decimals: dec, goals: H.goals(k, p),
+                pts, now: T.latest(pts, dec, H.unit(k)), decimals: dec, goals: H.goals(k, p), unit: H.unit(k),
                 scale: weigh.length ? H.scale(weigh[0], k, p) : null   // the zones of the newest weigh-in
             });
         }
         const bp = D.list('bp', r => r.person === person);
         const sysEver = T.pressure(bp, T.SYS), sys = T.since(sysEver, from), dia = T.since(T.pressure(bp, T.DIA), from);
         card('Blutdruck', sysEver, {
-            pts: sys, second: dia, legend: true,
+            pts: sys, second: dia, legend: true, unit: 'mmHg',
             now: sys.length ? Math.round(sys[sys.length - 1].value) + '/' + Math.round(dia[dia.length - 1].value) + ' mmHg' : '–'
         });
         const pulseEver = T.pressure(bp, T.PULSE), pulse = T.since(pulseEver, from);
-        card('Puls', pulseEver, { pts: pulse, now: T.latest(pulse, 0, '/min') });
+        card('Puls', pulseEver, { pts: pulse, now: T.latest(pulse, 0, '/min'), unit: '/min' });
         const gluEver = T.fastingGlucose(D.list('glucose', r => r.person === person)), glu = T.since(gluEver, from);
-        card('Blutzucker nüchtern', gluEver, { pts: glu, now: T.latest(glu, 0, 'mg/dL') });
+        card('Blutzucker nüchtern', gluEver, { pts: glu, now: T.latest(glu, 0, 'mg/dL'), unit: 'mg/dL' });
         if (person === 0) {
             const runs = D.list('run');
             for (const k of C.KINDS) {
                 const ever = T.runs(runs, k), pts = T.since(ever, from);
-                card(k + ' · Sekunden', ever, { pts, now: pts.length ? T.clock(pts[pts.length - 1].value) : '–' });
+                card(k + ' · Sekunden', ever, { pts, now: pts.length ? T.clock(pts[pts.length - 1].value) : '–', fmt: T.clock });
                 // a counted exercise: the repetitions per set, one card per move, the newest set on top ("12 × 5 kg")
                 for (const m of T.setMoves(runs, k)) {
                     const sets = T.sets(runs, k, m), shown = T.setsSince(sets, from);
-                    card(m || k, sets, { pts: T.reps(shown), now: shown.length ? C.Sets.text(shown[shown.length - 1]) : '–' });
+                    card(m || k, sets, { pts: T.reps(shown), now: shown.length ? C.Sets.text(shown[shown.length - 1]) : '–', unit: 'Wdh.' });
                 }
             }
         }
@@ -863,13 +1033,15 @@
         for (const c of cards) {
             const el = document.createElement('div');
             el.className = 'card hcard';
-            el.innerHTML = `<div class="hcard-head"><span class="label">${esc(c.title)}</span><span class="hcard-v">${esc(c.now)}</span></div>`
+            el.dataset.chartHost = '';   // its big number shows the point a finger or the mouse picks in the chart
+            el.innerHTML = `<div class="hcard-head"><span class="label">${esc(c.title)}</span><span class="hcard-v" data-chart-head>${esc(c.now)}</span></div>`
                 + (c.pts.length ? '<div class="hcard-chart"></div>' : '<p class="hcard-none">Keine Werte in diesem Zeitraum.</p>')
                 + (c.pts.length && c.legend
                     ? '<div class="lg"><span><i style="background:var(--accent)"></i>Sys</span><span><i style="background:var(--phi)"></i>Dia</span></div>' : '');
             host.appendChild(el);
             const slot = el.querySelector('.hcard-chart');
-            if (slot) slot.innerHTML = chart(c.pts, c.scale, { goals: c.goals, second: c.second, decimals: c.decimals, width: slot.clientWidth, height: 150 });
+            if (slot) slot.innerHTML = chart(c.pts, c.scale, { goals: c.goals, second: c.second, decimals: c.decimals, fmt: c.fmt,
+                unit: c.unit, width: slot.clientWidth, height: 150 });
         }
         host.style.minHeight = '';
     }

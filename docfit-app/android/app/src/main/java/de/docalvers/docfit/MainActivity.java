@@ -3020,6 +3020,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.addView(ranges, lp);
 
         ScrollView scroll = new ScrollView(this);
+        // the page scrolled (started outside a chart): a chart's readout lets go, as on the web
+        scroll.setOnScrollChangeListener((sv, x, y, ox, oy) -> HistoryChart.letGoAll());
         histCards = new LinearLayout(this);
         histCards.setOrientation(LinearLayout.VERTICAL);
         histCards.setPadding(0, 0, 0, dp(64));
@@ -3046,7 +3048,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             int dec = History.decimals(k);
             String unit = History.unit(k);
             histCard(TileInfo.of(k).title, pts, null, newest == null ? null : History.scale(newest, k, profile),
-                    History.goals(k, profile), dec, Trends.latest(pts, dec, unit));
+                    History.goals(k, profile), dec, Trends.latest(pts, dec, unit), null, unit);
         }
 
         List<Pressures.Reading> bp = new ArrayList<>();
@@ -3055,14 +3057,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         List<History.Point> dia = Trends.since(Trends.pressure(bp, Trends.DIA), from);
         String bpNow = sys.isEmpty() ? "–" : Math.round(sys.get(sys.size() - 1).value) + "/"
                 + Math.round(dia.get(dia.size() - 1).value) + " mmHg";
-        histCard("Blutdruck", sys, dia, null, new ArrayList<>(), 0, bpNow);
+        histCard("Blutdruck", sys, dia, null, new ArrayList<>(), 0, bpNow, null, "mmHg");
         List<History.Point> pulse = Trends.since(Trends.pressure(bp, Trends.PULSE), from);
-        histCard("Puls", pulse, null, null, new ArrayList<>(), 0, Trends.latest(pulse, 0, "/min"));
+        histCard("Puls", pulse, null, null, new ArrayList<>(), 0, Trends.latest(pulse, 0, "/min"), null, "/min");
 
         List<Glucoses.Reading> glu = new ArrayList<>();
         for (int i = 0; i < glucoses.size(); i++) glu.add(glucoses.get(i));
         List<History.Point> fasting = Trends.since(Trends.fastingGlucose(glu), from);
-        histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"));
+        histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"),
+                null, "mg/dL");
 
         // the steps per day with the mean of the seven days before and the goal line (Doc, 30.11.2026: "mit in die
         // Statistik natürlich aufnehmen") - the phone's steps are Doc's, like the stopwatch
@@ -3083,7 +3086,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             }
             histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
                     pts.isEmpty() ? "–" : stepsHead(Math.round(pts.get(pts.size() - 1).value)),
-                    kcal, new String[]{"Tage", "Ø 7 Tage"});
+                    kcal, new String[]{"Tage", "Ø 7 Tage"}, v -> Steps.number(Math.round(v)), "", false);
         }
 
         if (person == 0) {   // the stopwatch is Doc's
@@ -3094,37 +3097,37 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 if (!ever.isEmpty()) {   // an exercise never timed gets no card yet
                     List<History.Point> pts = Trends.since(ever, from);
                     histCard(k + " · Sekunden", pts, null, null, new ArrayList<>(), 0,
-                            pts.isEmpty() ? "–" : Trends.clock(pts.get(pts.size() - 1).value));
+                            pts.isEmpty() ? "–" : Trends.clock(pts.get(pts.size() - 1).value), Trends::clock, "");
                 }
                 // a counted exercise: the repetitions per set, one card per move (Bells: Curls, Lateral Raises),
                 // the newest set with its weight on top ("12 × 5 kg"); a move without a set gets no card yet
                 for (String m : Trends.setMoves(runs, k)) {
                     List<Entries.Entry> sets = Trends.setsSince(Trends.sets(runs, k, m), from);
                     histCard(m.isEmpty() ? k : m, Trends.reps(sets), null, null, new ArrayList<>(), 0,
-                            sets.isEmpty() ? "–" : Entries.setText(sets.get(sets.size() - 1)));
+                            sets.isEmpty() ? "–" : Entries.setText(sets.get(sets.size() - 1)), null, "Wdh.");
                 }
             }
         }
     }
 
-    /** One card: title and newest value on top, then the course (or a line that there is none in this stretch). */
+    /**
+     * One card: title and newest value on top, then the course (or a line that there is none in this stretch); the
+     * chart's readout and its row write the values with {@code fmt} (null: with {@code decimals}) and {@code unit}.
+     */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
-                          List<History.Goal> goals, int decimals, String now) {
-        histCard(title, pts, second, scale, goals, decimals, now, new String[]{"Sys", "Dia"});
-    }
-
-    /** ... with the words of the legend under a chart of two series ({@code words}: first line, second line). */
-    private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
-                          List<History.Goal> goals, int decimals, String now, String[] words) {
-        histCard(title, pts, second, scale, goals, decimals, now, null, words);
+                          List<History.Goal> goals, int decimals, String now, History.Format fmt, String unit) {
+        histCard(title, pts, second, scale, goals, decimals, now, null, new String[]{"Sys", "Dia"}, fmt, unit, true);
     }
 
     /**
-     * ... and a small muted line right under the head's value ({@code nowUnder}, e.g. the steps' "≈ 261 kcal (Gehen)"
-     * where the head is full); none when null or empty.
+     * ... with a small muted line right under the head's value ({@code nowUnder}, e.g. the steps' "≈ 261 kcal (Gehen)"
+     * where the head is full; none when null or empty), the words of the legend under a chart of two series
+     * ({@code words}: first line, second line) and whether the two are one reading ({@code pair}: systolic and
+     * diastolic, "128/82") or two things (the steps and their mean: the readout names the second by its word).
      */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
-                          List<History.Goal> goals, int decimals, String now, String nowUnder, String[] words) {
+                          List<History.Goal> goals, int decimals, String now, String nowUnder, String[] words,
+                          History.Format fmt, String unit, boolean pair) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(CARD, 12));
@@ -3155,8 +3158,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
                     pal.scoreHigh, pal.scoreMid, pal.scoreLow);
             chart.setData(pts, scale, goals, decimals);
-            if (second != null) chart.setSecond(second, PHI);
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(150));
+            if (second != null) chart.setSecond(second, PHI, pair ? null : words[1]);
+            chart.setFormat(fmt, unit);
+            chart.setTipColor(BG);
+            // the big number shows the point a finger picks, in lambda, and springs back after (Doc, 02.12.2026)
+            chart.setOnPick(picked -> {
+                v.setText(picked == null ? now : picked);
+                v.setTextColor(picked == null ? TEXT : LAMBDA);
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(150) + chart.statsHeight());
             cp.topMargin = dp(6);
             card.addView(chart, cp);
             if (second != null) {   // which line is which: under the chart, in the lines' colours
@@ -3985,7 +3996,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
                     pal.scoreHigh, pal.scoreMid, pal.scoreLow);
             chart.setData(points, scale, History.goals(key, profile), dec);
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(170));
+            chart.setFormat(null, unit);
+            chart.setTipColor(BG);
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(170) + chart.statsHeight());
             cp.topMargin = dp(6);
             box.addView(chart, cp);
             if (points.size() == 1) box.addView(text(TileInfo.FEW, 12, MUTED, false), sectionParams(2));
@@ -4024,6 +4038,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         box.addView(text(FitnessScore.DISCLAIMER, 12, MUTED, false), sectionParams(4));
 
         ScrollView scroll = new ScrollView(this);
+        scroll.setOnScrollChangeListener((sv, x, y, ox, oy) -> HistoryChart.letGoAll());
         scroll.addView(box);
         AlertDialog.Builder b = dialog(info.title).setView(scroll).setNegativeButton("Schließen", null);
         if (TileInfo.typedIn(key)) {

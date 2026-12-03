@@ -551,8 +551,74 @@
         decimals: k => (k === 'whtr' || k === 'whr' ? 2 : 1),
         unit: k => ({ weight: 'kg', muscle: 'kg', fat: '%', water: '%', waist: 'cm', hip: 'cm' }[k] || ''),
         /** the smallest y stretch: a ratio 0.05, one decimal 2 units, whole numbers 4 */
-        minSpan: d => (d >= 2 ? 0.05 : d === 1 ? 2 : 4)
+        minSpan: d => (d >= 2 ? 0.05 : d === 1 ? 2 : 4),
+        MONTHS: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        /**
+         * the dates under the time axis (Doc, 02.12.2026: "ein paar mehr Daten unten"), as many as fit without touching:
+         * from .. to the moments at the ends, pxPerDay px a day, dayLabel the width of "00.00.", monthLabel that of the
+         * widest month with its year ("Mär 2027"), gap the least room between two labels. Up to a few weeks a date
+         * ("30.11.") every 1, 2, 3, 4, 5, 7 or 14 days, counted back from `to` at its time of day (the newest point has
+         * its date under it); longer the months on their first every 1, 2, 3 or 6 months, the first one and every
+         * January with the year ("Nov 2025", "Jan 2026", "Mär"), from 12 months on the years alone; a single moment its
+         * date alone. [{ time, text }], oldest first (History.ticks, local time zone)
+         */
+        ticks(from, to, pxPerDay, dayLabel, monthLabel, gap) {
+            if (!(to > from)) return [{ time: to, text: History.dayText(to) }];
+            for (const step of DAY_STEPS) {
+                if (step * pxPerDay < dayLabel + gap) continue;
+                const a = new Date(to), out = [];
+                for (let k = 0; ; k++) {
+                    const t = new Date(a.getFullYear(), a.getMonth(), a.getDate() - k * step, a.getHours(), a.getMinutes(),
+                        a.getSeconds(), a.getMilliseconds()).getTime();
+                    if (t < from) break;
+                    out.unshift({ time: t, text: History.dayText(t) });
+                }
+                return out;
+            }
+            let m = MONTH_STEPS[MONTH_STEPS.length - 1];
+            for (const st of MONTH_STEPS) if (st * 28 * pxPerDay >= monthLabel + gap) { m = st; break; }
+            const f = new Date(from), out = [];
+            let d = new Date(f.getFullYear(), f.getMonth(), 1);
+            if (d.getTime() < from) d = new Date(f.getFullYear(), f.getMonth() + 1, 1);
+            for (; d.getTime() <= to; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+                if ((d.getFullYear() * 12 + d.getMonth()) % m !== 0) continue;
+                const month = History.MONTHS[d.getMonth()], year = String(d.getFullYear());
+                out.push({ time: d.getTime(), text: m >= 12 ? year : d.getMonth() === 0 || !out.length ? month + ' ' + year : month });
+            }
+            return out;
+        },
+        /** "30.11." */
+        dayText(t) {
+            const d = new Date(t);
+            return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.';
+        },
+        /** the day in the readout: "Mo 30.11.", another year than now's "Mo 30.11.2025", with clock " · 07:12" */
+        tipDay(t, now, clock) {
+            const d = new Date(t);
+            let s = DAYS[d.getDay()] + ' ' + History.dayText(t);
+            if (d.getFullYear() !== new Date(now).getFullYear()) s += d.getFullYear();
+            if (clock) s += ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+            return s;
+        },
+        sameDay(a, b) {
+            const x = new Date(a), y = new Date(b);
+            return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate();
+        },
+        /** { min, max, mean, change (last minus first) } of the points; null without any */
+        summary(oldestFirst) {
+            if (!oldestFirst || !oldestFirst.length) return null;
+            let lo = Number.MAX_VALUE, hi = -Number.MAX_VALUE, sum = 0;
+            for (const p of oldestFirst) { lo = Math.min(lo, p.value); hi = Math.max(hi, p.value); sum += p.value; }
+            return { min: lo, max: hi, mean: sum / oldestFirst.length, change: oldestFirst[oldestFirst.length - 1].value - oldestFirst[0].value };
+        },
+        /** a change with its sign, the amount written by f: "+0,3", "−0,3" (a real minus), "±0,0" where it rounds to nothing */
+        signed(delta, f) {
+            const amount = f(Math.abs(delta));
+            if (amount === f(0)) return '±' + amount;
+            return (delta > 0 ? '+' : '\u2212') + amount;
+        }
     };
+    const DAY_STEPS = [1, 2, 3, 4, 5, 7, 14], MONTH_STEPS = [1, 2, 3, 6, 12, 24, 60];
 
     // ---- Trends (Trends.java: the data of the "Verlauf" tab) -------------------------------------------------------
 
@@ -621,7 +687,8 @@
         },
         setsSince: (oldestFirst, from) => oldestFirst.filter(r => r.started_at >= from),
         /** the repetitions of sets as points, in their order */
-        reps: sets => sets.map(r => ({ time: r.started_at, value: r.reps })),
+        /** the repetitions of sets as points, a set with a weight named as such for the readout ("12 × 5 kg") */
+        reps: sets => sets.map(r => ({ time: r.started_at, value: r.reps, label: r.weight_kg > 0 ? Sets.text(r) : null })),
         /** the newest value as shown in a card's head ("80,0 kg"); "–" without any */
         latest(oldestFirst, decimals, unit) {
             if (!oldestFirst.length) return '–';

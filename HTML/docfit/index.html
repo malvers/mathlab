@@ -258,6 +258,21 @@
         .chart text { font: 10px var(--read); fill: var(--muted); }
         /* a goal line's label (the waist) on a rim of the card colour, so it reads over zones and lines */
         .chart .goal { fill: var(--text); stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
+        /* the charts answer the pointer (Doc, 02.12.2026): a wipe up or down still scrolls the page, sideways it reads */
+        .chart-box { position: relative; }
+        .chart-box .chart { touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; outline: none; }
+        .chart-box .chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        /* the readout beside the picked point: the day, the value strong, the change from the measurement before */
+        .chart-tip { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; white-space: nowrap; line-height: 1.3;
+                     background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px;
+                     box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+        .chart-tip .d, .chart-tip .c { display: block; font-size: 11.5px; color: var(--muted); }
+        .chart-tip b { display: block; font: 700 14px var(--display); margin: 1px 0; }
+        .hcard-v.picked { color: var(--accent); }
+        /* the row under a chart: lowest, highest, mean, change of the stretch */
+        .cstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 8px; text-align: center; }
+        .cstats .label { display: block; font-size: 9.5px; letter-spacing: .06em; }
+        .cstats b { display: block; font: 700 13px var(--display); white-space: nowrap; margin-top: 2px; }
 
         /* Verlauf: the stretches of time on one line, each chip as wide as its word (the app's range chips) */
         .chips.ranges { flex-wrap: nowrap; gap: 6px; }

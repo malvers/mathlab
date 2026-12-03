@@ -98,10 +98,13 @@ final class Trends {
         return out;
     }
 
-    /** The repetitions of sets as points, in their order. */
+    /**
+     * The repetitions of sets as points, in their order - a set with a weight named as such for the readout
+     * ("12 × 5 kg"); without one the readout writes the bare repetitions.
+     */
     static List<History.Point> reps(List<Entries.Entry> sets) {
         List<History.Point> out = new ArrayList<>();
-        for (Entries.Entry e : sets) out.add(new History.Point(e.start, e.reps));
+        for (Entries.Entry e : sets) out.add(new History.Point(e.start, e.reps, e.kg > 0 ? Entries.setText(e) : null));
         return out;
     }
 
