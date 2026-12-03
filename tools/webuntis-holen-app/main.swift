@@ -43,6 +43,12 @@
 // lists in klassenlisten/ (Doc, 03.12.2026: nine FO pupils without a slot, found six weeks before the
 // grade stop - "Da muessen wir in Zukunft deutlichst peinlicher darauf achten"). Read-only, nothing to
 // press; it never fails the run - a broken check says so in its own red line.
+//
+// Since 03.12.2026 a fifth line checks the returns: "tools/rueckgabe-abgleich.js --line" -> "RÜCKGABE: ..." says
+// which tests still lack the corrected version + model solution for every graded pupil (send log of tk.py senden
+// against the WebUntis exams and class lists; BGySO § 16: back within three weeks). Doc, 03.12.2026, after a pupil
+// said she never got anything back: "Das darf auch nie wieder passieren." Green only for "alles zurückgegeben".
+// Read-only, nothing to press; like VORTRÄGE it never fails the run.
 
 import AppKit
 
@@ -95,6 +101,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let book = NSTextField(labelWithString: "")
     let exams = NSTextField(labelWithString: "")
     let talks = NSTextField(labelWithString: "")
+    let returns = NSTextField(labelWithString: "")
     let ok = NSButton(title: "OK", target: nil, action: nil)
     let fill = NSButton(title: "Eintragen", target: nil, action: nil)
     var summary: [String] = []
@@ -142,8 +149,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         talks.font = NSFont.boldSystemFont(ofSize: 13)
         v.addSubview(talks)
 
+        // fifth verdict: has every graded pupil got the corrected test back?
+        returns.font = NSFont.boldSystemFont(ofSize: 13)
+        v.addSubview(returns)
+
         // every label wraps instead of truncating - the window makes room for it
-        for f in [title, status, verdict, book, exams, talks] {
+        for f in [title, status, verdict, book, exams, talks, returns] {
             f.usesSingleLineMode = false
             f.cell?.wraps = true
             f.cell?.isScrollable = false
@@ -179,12 +190,13 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // so the dialog grows downwards instead of jumping around under the pointer.
     func relayout() {
         let tH = height(title), sH = height(status), vH = height(verdict), bH = height(book), eH = height(exams)
-        let rH = height(talks)
+        let rH = height(talks), gH = height(returns)
         var total: CGFloat = 16 + tH + 12 + 20 + 10 + sH
         if vH > 0 { total += 12 + vH }
         if bH > 0 { total += 8 + bH }
         if eH > 0 { total += 8 + eH }
         if rH > 0 { total += 8 + rH }
+        if gH > 0 { total += 8 + gH }
         total += 16 + 28 + 14
 
         var fr = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: WIN, height: total))
@@ -202,6 +214,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if bH > 0 { y -= 8 + bH; book.frame = NSRect(x: PAD, y: y, width: COL, height: bH) }
         if eH > 0 { y -= 8 + eH; exams.frame = NSRect(x: PAD, y: y, width: COL, height: eH) }
         if rH > 0 { y -= 8 + rH; talks.frame = NSRect(x: PAD, y: y, width: COL, height: rH) }
+        if gH > 0 { y -= 8 + gH; returns.frame = NSRect(x: PAD, y: y, width: COL, height: gH) }
         y -= 16 + 28
         ok.frame = NSRect(x: WIN - PAD - 70, y: y, width: 70, height: 28)
         fill.frame = NSRect(x: WIN - PAD - 70 - 10 - 115, y: y, width: 115, height: 28)
@@ -216,7 +229,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
             + " && { \"\(NODE)\" tools/plan-diff.mjs --save --line; test $? -le 1; }"
             + " && { \"\(NODE)\" tools/webuntis.js plan --offen --dry --line; test $? -le 1; }"
             + " && { \"\(NODE)\" tools/webuntis.js pruefungen --line; test $? -le 1; }"
-            + " && { \"\(NODE)\" tools/vortrag-abgleich.js --line; true; }")
+            + " && { \"\(NODE)\" tools/vortrag-abgleich.js --line; true; }"
+            + " && { \"\(NODE)\" tools/rueckgabe-abgleich.js --line; true; }")
     }
 
     // One way to run a phase (fetch or Eintragen): bash -lc, output streamed into consume().
@@ -279,6 +293,10 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             if line.hasPrefix("VORTRÄGE:") {
                 showTalks(line)
+                continue
+            }
+            if line.hasPrefix("RÜCKGABE:") {
+                showReturns(line)
                 continue
             }
             if line.contains("Stunden") || line.contains("Namen") { summary.append(line) }
@@ -346,6 +364,15 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         relayout()
     }
 
+    // Fifth line, the returns: green only when every graded pupil has the corrected test + model solution, red for
+    // anything open or a check that failed. Nothing to press - sending is tk.py senden, after Doc's yes.
+    func showReturns(_ line: String) {
+        returns.stringValue = broken(line)
+        returns.toolTip = line
+        returns.textColor = line.contains("alles zurückgegeben") ? docGreen : docRed
+        relayout()
+    }
+
     func finish(code: Int32) {
         bar.isIndeterminate = false; bar.stopAnimation(nil)
         // Safety net (16.11.2026): no KLASSENBUCH line means the classbook was NOT checked - or,
@@ -377,6 +404,9 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // a fetch that got through but brought no VORTRÄGE line did not check the talks - say so, never stay quiet
         if !writing && code == 0 && sawBook && talks.stringValue.isEmpty {
             showTalks("VORTRÄGE: nicht geprüft – der Abgleich hat nichts gemeldet")
+        }
+        if !writing && code == 0 && sawBook && returns.stringValue.isEmpty {
+            showReturns("RÜCKGABE: nicht geprüft – der Abgleich hat nichts gemeldet")
         }
         appLog("ENDE \(writing ? "eintragen" : "holen"): Code \(code) · \(title.stringValue)")
         ok.isHidden = false

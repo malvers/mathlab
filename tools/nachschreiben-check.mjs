@@ -56,6 +56,8 @@
 //   node tools/nachschreiben-check.mjs setze <FALL|TERMIN> <schritt|aufgabe|entscheidung> <status>
 //        [--beleg "…"] [--wer NAME] [--zeit 2026-12-01T07:40] [--detail "…"] [--text "…"]
 //                                                       change ONE step; the old value goes into verlauf.jsonl
+//                                                       (optional step "rueckgabe" after the grade: sheet + model
+//                                                       solution back, shown only when set - tools/rueckgabe-abgleich.js)
 //   --faelle PATH                                       another case file (tests)
 //
 // DocCal texts are read with the Supabase Management API (token ~/.supabase/access-token, outside every repo) - read
@@ -83,6 +85,10 @@ const STEP_LABEL = {
     erkannt: 'erkannt', entschuldigt: 'Entschuldigung', termin: 'Termin', informiert: 'informiert', bogen: 'Bogen gebaut',
     gedruckt: 'gedruckt', abgelegt: 'abgelegt/übergeben', geschrieben: 'geschrieben', korrigiert: 'korrigiert', note: 'Note eingetragen'
 };
+// optional step after the grade (Doc, 03.12.2026): the corrected sheet + model solution back to the pupil. Only shown when
+// set; tools/rueckgabe-abgleich.js counts it as proof next to the send log of tk.py senden (paper handed back in person)
+const EXTRA_STEPS = ['rueckgabe'];
+STEP_LABEL.rueckgabe = 'Rückgabe';
 const STATUS = ['erledigt', 'offen', 'unbelegt', 'entfällt'];
 const DONE = ['erledigt', 'entfällt'];
 const MARK = { erledigt: '✓', offen: '·', unbelegt: '?', 'entfällt': '–' };
@@ -819,7 +825,8 @@ function caseLine(c, t, names) {
     const g = (c.schritte || {}).geschrieben || {};
     const state = dropped(c) ? ' · entfällt' : firstOpen ? ' · nächster: ' + STEP_LABEL[firstOpen] + (st(firstOpen) === 'unbelegt' ? ' (unbelegt)' : '')
         : ' · erledigt' + (isoDay(String(g.zeit || '').slice(0, 10)) ? ' (geschrieben ' + dm(g.zeit) + ')' : '');
-    return '  ' + c.id + ' ' + who(c, names).padEnd(names ? 26 : 14) + ' [' + marks + '] ' + (c.leistung || '') + (c.reserve ? ' (Reserve)' : '') + state + tail;
+    const back = (c.schritte || {}).rueckgabe ? ' · Rückgabe ' + (MARK[st('rueckgabe')] || '·') : '';
+    return '  ' + c.id + ' ' + who(c, names).padEnd(names ? 26 : 14) + ' [' + marks + '] ' + (c.leistung || '') + (c.reserve ? ' (Reserve)' : '') + state + back + tail;
 }
 
 function report(data, F, now, opts) {
@@ -872,7 +879,7 @@ function setStep(file, o) {
     if (c && step === 'entscheidung') {
         old = c.entscheidung; c.entscheidung = { ...(c.entscheidung || {}), status, ...(o.text ? { text: o.text } : {}), zeit: o.zeit || localNow() }; target = c.entscheidung;
     } else if (c) {
-        if (!STEPS.includes(step)) throw new Error('unbekannter Schritt ' + step + ' (' + STEPS.join(', ') + ')');
+        if (!STEPS.includes(step) && !EXTRA_STEPS.includes(step)) throw new Error('unbekannter Schritt ' + step + ' (' + STEPS.concat(EXTRA_STEPS).join(', ') + ')');
         if (!STATUS.includes(status)) throw new Error('Status ' + STATUS.join(' | '));
         if (status === 'erledigt' && !o.beleg) throw new Error('erledigt nur mit --beleg (sonst unbelegt)');
         c.schritte = c.schritte || {}; old = c.schritte[step];
