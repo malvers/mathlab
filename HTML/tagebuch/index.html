@@ -949,6 +949,31 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
   outline: max(1px, .1cqw) solid rgba(176, 122, 20, .45); outline-offset: .45cqw; }
 .exlibris::after { content: none; }   /* the ornaments are background layers of the plate now */
 .exlibris .t, .exlibris .n { position: relative; }
+/* the owner's plate (no name in the link): the name is written in on its line - a field in the blue hand, centred, the
+   fine gold line under it, a brass caret; "Dein Name" pale until something is written. Under it the birthday. */
+.exlibris.typable .n { display: none; }
+.xl-type { position: relative; display: block; width: 100%; margin: 1cqw 0 0; padding: 0 0 .5cqw; border: 0; border-radius: 0; outline: none; box-shadow: none;
+  font-family: var(--hand); font-size: 8.5cqw; line-height: 1.05; color: var(--pen); text-align: center; caret-color: #a87c2c;
+  background: linear-gradient(90deg, rgba(176, 122, 20, 0), rgba(176, 122, 20, .6) 22%, rgba(176, 122, 20, .6) 78%, rgba(176, 122, 20, 0)) center bottom / 72% max(1px, .14cqw) no-repeat; }
+.xl-type::placeholder { color: var(--pen); opacity: .32; }
+.xl-geb { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 1.4cqw; margin-top: 2.6cqw;
+  font-family: var(--display); font-weight: 700; font-size: 1.7cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--ochre); }
+.xl-geb .geb { display: flex; gap: .8cqw; }
+.xl-geb select { appearance: none; -webkit-appearance: none; margin: 0; padding: 0 .6cqw .2cqw; border: 0; border-radius: 0; cursor: pointer;
+  font-family: var(--hand); font-weight: 500; font-size: 4.2cqw; letter-spacing: 0; text-transform: none; color: var(--pen); text-align: center;
+  background: linear-gradient(90deg, rgba(176, 122, 20, .55), rgba(176, 122, 20, .55)) center bottom / 100% max(1px, .12cqw) no-repeat; }
+.xl-geb select:focus-visible { outline: max(1px, .15cqw) solid var(--ochre); outline-offset: .3cqw; }
+/* "Tag" and "Monat" pale like "Dein Name" until a day or a month is chosen, then the full blue hand; the open list keeps
+   the full blue (Doc, 02.12.2026: "Tag und Monat auch heller") */
+.xl-geb select:has(option[value=""]:checked) { color: color-mix(in srgb, var(--pen) 32%, transparent); }
+.xl-geb select option { color: var(--pen); }
+/* no lines under the name and the birthday, and more air between the ornaments and what is written in
+   (Doc, 02.12.2026: "unterstriche Name etc weg", "die Zierelemente weiter Luft y") */
+.xl-type, .xl-geb select { background: none; }
+.exlibris { padding-top: 9cqw; padding-bottom: 9.4cqw; }
+/* the phone: never below 16 px in a field, or Android zooms in */
+.stage.portrait .xl-type, .portrait-page .xl-type, .stage.portrait .xl-geb select { font-size: max(16px, 8.5cqw); }
+.stage.portrait .xl-geb select { font-size: max(16px, 4.2cqw); }
 
 /* page interior */
 .in { position: absolute; inset: 6.5cqh 8cqw 4.6cqh; display: flex; flex-direction: column; }
@@ -1994,8 +2019,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div class="cv-title foil">Grateful</div>
       <div class="cv-sub foil">DAS 3-MINUTEN-TAGEBUCH</div>
       <div class="cv-year foil">2026</div></div>
-      <!-- the reader's name: from the link, or written in here when the link has none ("Dein Name", a brass caret; coverName) -->
-      <div class="cv-reader"><span class="cv-caret pre" aria-hidden="true"></span><span class="cv-for foil"></span><span class="cv-caret post" aria-hidden="true"></span><input class="cv-type" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Dein Name"></div>
+      <!-- the reader's name: from the link, or the one written on the plate inside the front board (coverName); it is not
+           written in on the cover any more (Doc, 02.12.2026: "das Nameseditieren auf dem Cover nehmen wir raus") -->
+      <div class="cv-reader"><span class="cv-caret pre" aria-hidden="true"></span><span class="cv-for foil"></span><span class="cv-caret post" aria-hidden="true"></span></div>
     </div>
   </div>
 </template>
@@ -3477,7 +3503,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     }
   });
   /* StPageFlip prevents mousedown on everything except a/button - let fields and controls keep their events */
-  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .mic, input')) e.stopPropagation(); };
+  /* select too: without it the flip library ate the press on the birthday's "Tag" and "Monat" and the list opened only now
+     and then (Doc, 02.12.2026: "Tag Monat lassen sich nicht doll clicken") */
+  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .mic, input, select')) e.stopPropagation(); };
   document.addEventListener('mousedown', keepEvent, true);
   document.addEventListener('touchstart', keepEvent, { capture: true, passive: true });
   /* A press anywhere outside the writing leaves the field, as Escape does (Doc, 30.11.2026: "Wenn ich irgendwo hinklicke,
@@ -4826,10 +4854,30 @@ ${edge}
     n.textContent = typed;
     el.classList.toggle('own', !!typed);
     el.classList.toggle('blank', !typed);
+    /* the name and the birthday are written in here, on the plate, not on the cover (Doc, 02.12.2026: "das Nameseditieren
+       auf dem Cover nehmen wir raus und bauen es im Inneren ...auch Geburtstag"): the line of the plate is a field in the
+       writer's blue hand ("Dein Name" until something is written, a brass caret), under it the birthday's two selects -
+       the same as on the settings page (data-geb: kept in this browser, every copy follows). A link with a name keeps its
+       plate as it is ("für …"). */
+    let inp = el.querySelector('.xl-type');
+    if (!inp) {
+      el.classList.add('typable');
+      n.insertAdjacentHTML('afterend', '<input class="xl-type" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Dein Name" aria-label="Dein Name">');
+      inp = el.querySelector('.xl-type');
+      const src = document.getElementById('tpl-set1'), geb = src && src.content.querySelector('.geb');
+      if (geb) {
+        const box = document.createElement('div');
+        box.className = 'xl-geb';   /* just "Tag" and "Monat", no "Geburtstag" before them (Doc, 02.12.2026) */
+        const g = geb.cloneNode(true), [gd, gm] = (settings.geb || '.').split('.');
+        g.querySelector('[data-geb="d"]').value = gd || ''; g.querySelector('[data-geb="m"]').value = gm || '';
+        box.appendChild(g); el.appendChild(box);
+      }
+    }
+    if (inp !== document.activeElement) inp.value = typedName;
   }
   function readerName() { document.querySelectorAll('.cv-reader').forEach(coverName); document.querySelectorAll('.exlibris').forEach(plateName); sealName(); }
   document.addEventListener('focusin', e => {
-    const i = e.target.closest && e.target.closest('.cv-type');
+    const i = e.target.closest && e.target.closest('.cv-type, .xl-type');
     if (!i || FUER_LINK) return;
     typedBefore = typedName; i.value = typedName; typingIn = i; readerName();
   });
@@ -6958,14 +7006,13 @@ ${edge}
     stage.classList.toggle('cut-paper', settings.schnitt === 'papier');
     skyRun();
     markSegs(document);
-    const [gd, gm] = (settings.geb || '.').split('.');
-    $$('select[data-geb="d"]').forEach(x => { x.value = gd || ''; });
-    $$('select[data-geb="m"]').forEach(x => { x.value = gm || ''; });
   }
   /* the birthday selects (on the settings page and its copies): both set -> stored, the year plan and the card follow */
   document.addEventListener('change', e => {
     const x = e.target.closest && e.target.closest('select[data-geb]'); if (!x) return;
     const box = x.closest('.geb'), d = box.querySelector('[data-geb="d"]').value, m = box.querySelector('[data-geb="m"]').value;
+    /* one of the two chosen only: wait for the other - storing '' now would reset the one just chosen (applySettings) */
+    if (!d !== !m) return;
     settings.geb = d && m ? d + '.' + m : '';
     try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (err) { }
     PLAN = null; if (cardDay) setCard(cardDay);
@@ -6974,6 +7021,10 @@ ${edge}
   /* the choices on the settings page (and its copies while a page turns) */
   function markSegs(root) {
     root.querySelectorAll('.seg[data-set]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', settings[seg.dataset.set] === b.dataset.v)));
+    /* the birthday's selects too: a settings page made later (the pages are made as they are reached) shows the stored day */
+    const [gd, gm] = (settings.geb || '.').split('.');
+    root.querySelectorAll('select[data-geb="d"]').forEach(x => { x.value = gd || ''; });
+    root.querySelectorAll('select[data-geb="m"]').forEach(x => { x.value = gm || ''; });
   }
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.seg[data-set] button'); if (!b) return;
