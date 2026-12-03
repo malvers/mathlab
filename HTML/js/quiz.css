@@ -250,6 +250,63 @@
   .sc-pts { margin-top: 6px; font-size: 0.95rem; }
   .sc-count { margin-top: 6px; font-size: 0.85rem; color: rgba(14, 36, 78, 0.6); }
   .sc-wait { margin-top: 12px; line-height: 1.45; color: rgba(14, 36, 78, 0.7); }
+  /* ... and since 03.12.2026 the corrected sheet (quiz-engine.js sheetStart): the box in the result card waits for
+     the end of the test (orange) or points down to the open sheet (green) */
+  .sealed-sheet { margin-top: 20px; padding: 14px 16px 16px; border-radius: 12px; text-align: center;
+    background: rgba(245, 194, 66, 0.16); border: 1px solid rgba(245, 194, 66, 0.85); }
+  .sealed-sheet.open { background: rgba(121, 158, 49, 0.1); border-color: rgba(121, 158, 49, 0.6); }
+  .ss-title { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: clamp(0.95rem, 4.2vw, 1.15rem); line-height: 1.3; }
+  .ss-text { margin-top: 8px; line-height: 1.45; }
+  .ss-text a { color: var(--blue); font-weight: bold; }
+  .ss-ok { color: var(--green-dark); }
+  .ss-bad { color: var(--red); }
+  .ss-print { margin-top: 12px; font-size: 0.9rem; padding: 11px 24px; }
+  /* the sheet itself: one card per question, as in the test */
+  .sheet-head { text-align: center; border-top: 4px solid var(--green); }
+  .sheet-title { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem);
+    letter-spacing: 0.06em; text-transform: uppercase; }
+  .sheet-sum { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 600; margin-top: 8px; }
+  .sheet-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 10px; font-size: 0.92rem; }
+  .sheet-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+  .sheet-legend .lg-ok { background: rgba(121, 158, 49, 0.25); border: 2px solid var(--green); }
+  .sheet-legend .lg-bad { background: rgba(176, 36, 24, 0.12); border: 2px solid var(--red); }
+  .sheet-partb { margin-top: 10px; line-height: 1.45; color: rgba(14, 36, 78, 0.8); }
+  .sheet-print { margin-top: 14px; font-size: 0.9rem; padding: 11px 24px; }
+  .sheet-hint { margin-top: 6px; font-size: 0.8rem; color: rgba(14, 36, 78, 0.6); }
+  .sheet-q { border-left: 5px solid var(--green); }
+  .sheet-q.sheet-wrong { border-left-color: var(--red); }
+  .sheet-qhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sheet-qhead .qnum { margin-bottom: 0; }
+  .sheet-state { font-weight: bold; font-size: 0.85rem; padding: 2px 10px; border-radius: 999px; color: #fff; background: var(--green-dark); }
+  .sheet-q.sheet-wrong .sheet-state { background: var(--red); }
+  .sheet-opt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 0; background: var(--bg); border: 2px solid var(--blue-soft);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.98rem; color: rgba(14, 36, 78, 0.78); }
+  .sheet-opt .letter { flex: 0 0 auto; }
+  .sheet-otext { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+  .sheet-opt.key { border-color: var(--green); background: rgba(121, 158, 49, 0.18); color: var(--blue); }
+  .sheet-opt.wrong { border-color: var(--red); background: rgba(176, 36, 24, 0.1); color: var(--blue); }
+  .sheet-tag { flex: 0 0 auto; margin-left: auto; padding-left: 10px; font-weight: bold; font-size: 0.85rem; white-space: nowrap; }
+  .sheet-opt.key .sheet-tag { color: var(--green-dark); }
+  .sheet-opt.wrong .sheet-tag { color: var(--red); }
+  .sheet-steps { margin-top: 4px; }
+  /* the print view: only the own result and the sheet, light, no shadows, no buttons, no class figures */
+  @media print {
+    @page { margin: 12mm; }
+    html, body.quiz-sealed { background: #fff; }
+    body.quiz-sealed { padding: 0; color: var(--blue); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.quiz-sealed .wrap { max-width: none; }
+    body.quiz-sealed .qbar, body.quiz-sealed .coderow, body.quiz-sealed .backrow, body.quiz-sealed #submitBox,
+    body.quiz-sealed #quiz, body.quiz-sealed .guard, body.quiz-sealed .sealed-class, body.quiz-sealed .sealed-retry,
+    body.quiz-sealed .sealed-sheet, body.quiz-sealed .sheet-print, body.quiz-sealed .sheet-hint { display: none !important; }
+    body.quiz-sealed .card { box-shadow: none; border-color: rgba(14, 36, 78, 0.22); break-inside: avoid; page-break-inside: avoid; }
+    body.quiz-sealed .sheet-q { border-left-color: var(--green); }
+    body.quiz-sealed .sheet-q.sheet-wrong { border-left-color: var(--red); }
+    body.quiz-sealed .sheet-head, body.quiz-sealed #result.sealed { border-top-color: var(--green); }
+    body.quiz-sealed #result.sealed { padding: 14px 14px 12px; }
+    body.quiz-sealed .sg-mark { font-size: 2.2rem; }
+    /* the orange question numbers are too pale on paper */
+    body.quiz-sealed .sheet-q .qnum { color: rgb(140, 95, 0); }
+  }
   .score { font-family: 'Orbitron', sans-serif; font-size: 2rem; margin: 6px 0 14px; }
   .avg { font-size: 0.95rem; margin-top: 4px; }
   .avg b { color: var(--green-dark); }

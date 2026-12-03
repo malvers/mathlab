@@ -17,6 +17,10 @@
        solutions: 'always',         // optional: readable without submitting; 'none' = no panel
        revealAfterSubmit: false,    // optional: right/wrong + solutions after "Abgeben"? Default: no
                                     //   for graded tests, yes for exercise sheets (see SEALED_PAGE)
+       loesung: 'nach-nachschreiben', // optional, sealed tests: when the corrected sheet follows "Abgegeben ✓" -
+                                    //   default: from loesungAb on, 'nach-ende', 'sofort', 'keine' (see sheetStart)
+       loesungAb: '2026-12-16',     // optional: after the last make-up of this test and of every test sharing
+                                    //   questions with it (tools/quiz_shared.mjs lists them)
        gradeScale: [[95, 1], ...],  // optional
        questions: [ { q, opts, steps, solution }, ... ]
      };
@@ -242,7 +246,8 @@
        - everything else - the weekly "Fragen" quizzes, an entry test taken anonymously - reveals as before.
      Since 02.12.2026 "Abgegeben ✓" also shows the pupil's own overall result and, under it, the overall figures of
      the class - still nothing per question (Doc: "dass bei Abgabe die Gesamtnote gesehen wird. Nicht die einzelnen
-     Ergebnisse der Fragen. Und drunter soll die Klassenstatistik erscheinen."), see showSealedResult. */
+     Ergebnisse der Fragen. Und drunter soll die Klassenstatistik erscheinen."), see showSealedResult. Since
+     03.12.2026 the corrected sheet follows - by default only once every make-up is over (loesungAb), see sheetStart. */
   const REVEAL_CFG = typeof CFG.revealAfterSubmit === 'boolean' ? CFG.revealAfterSubmit : null;
   const PRACTICE = FREE_SOLUTIONS || CFG.submit === false;
   const SEALED_PAGE = REVEAL_CFG !== null ? !REVEAL_CFG
@@ -594,8 +599,12 @@
     if (box) box.style.display = 'none';
     const resEl = document.getElementById('result');
     resEl.className = 'card sealed';
+    /* the print view of the corrected sheet hangs on this class (quiz.css @media print) */
+    document.body.classList.add('quiz-sealed');
     resEl.innerHTML = '<h2></h2><div class="sealed-who"></div><p class="sealed-text"></p>' +
-      '<div class="sealed-grade" hidden></div><div class="sealed-class" hidden></div>' +
+      '<div class="sealed-grade" hidden></div>' +
+      '<div class="sealed-sheet" hidden aria-live="polite"></div>' +
+      '<div class="sealed-class" hidden></div>' +
       '<button type="button" class="btn sealed-retry" hidden>Nochmal senden</button>';
     resEl.querySelector('.sealed-retry').addEventListener('click', function () { sendSealed(score); });
     sealedScore = score;
@@ -655,7 +664,8 @@
   /* After "Abgegeben ✓" (Doc, 02.12.2026: "dass bei Abgabe die Gesamtnote gesehen wird. Nicht die einzelnen
      Ergebnisse der Fragen. Und drunter soll die Klassenstatistik erscheinen."): the own overall result - mark and
      points, as Mission Control grades it - and under it the class's overall figures: Notenspiegel, average, number
-     of submissions. Nothing per question, no right/wrong, no correct option, no solution - the seal stays.
+     of submissions. Nothing per question, no right/wrong, no correct option, no solution - the seal stays; those come
+     with the corrected sheet (sheetStart, 03.12.2026), by default only after the last make-up (loesungAb).
        - QUIZ.noGrades: points only, the class average in points;
        - a paper Teil B: only the points of Teil A, no mark (the mark of A + B is Mission Control's, once B is in);
          a bonus Teil B (QUIZ.partBBonus): the mark of Teil A, as Mission Control gives it at once, marked "nur Teil A".
@@ -674,6 +684,7 @@
       '<div class="sg-note"></div>';
     box.hidden = false;
     ownResult(sealedScore).then(paintOwnResult);
+    sheetStart();
     classStats();
   }
 
@@ -807,6 +818,292 @@
         (PART_B_BONUS ? ' · nur Teil A, ohne den Bonus aus Teil B' : '') + '</div>';
     }
     body.innerHTML = html + '<div class="sc-count">' + count + '</div>';
+  }
+
+  /* --- The corrected sheet (Doc, 03.12.2026: "wenn die den Test online schreiben und unten auf Abgeben drücken ...
+     Dass die sofort den jeweiligen Bogen aufgemacht kriegen mit grünen Musterlösung und rot, was die gemacht haben."
+     - in BGY26 nobody had got a corrected version after the Info-KA). After "Abgegeben ✓" a sealed test gives the
+     pupil her own sheet back: every question with her answer - right green, wrong red, the right option green beside
+     it as the model solution - its drawing, its steps; "Als PDF speichern" prints it light (quiz.css @media print).
+     Against copying it waits until nobody can still write these questions - not only this group: the same questions
+     come back in other groups, classes and make-up versions (03.12.2026: KA KI BGY26 group B shares 12 of 20 with group
+     F, the FO make-up of 10.12.; group A is the sheet of the FOS25-2 make-up of 15.12.). The test page says when:
+       QUIZ.loesung = 'nach-nachschreiben' (default): from QUIZ.loesungAb on ('YYYY-MM-DD' or 'YYYY-MM-DDTHH:MM', time in
+         Dresden) - set it to after the last make-up of this test and of every test sharing questions with it. Without
+         a date the sheet stays shut: "Die Lösung erscheint, sobald alle Nachschreib-Termine vorbei sind.";
+       QUIZ.loesung = 'nach-ende': once Mission Control ends the test for everybody (svp/leistungstest.html "Lösungen":
+         by hand, or by itself after the WebUntis lesson once nobody is still writing) - for a test whose questions
+         come back nowhere, no make-up version either;
+       QUIZ.loesung = 'sofort': right after "Abgegeben ✓", same condition;
+       QUIZ.loesung = 'keine': no sheet - a page with its own review (wasserzeichen-minitest).
+     Shared questions overrule 'nach-ende' and 'sofort': js/quiz-shared.json (tools/quiz_shared.mjs, run after every new
+     test or make-up version) lists every graded test that shares questions with another one, with the date "ab" - the
+     latest loesungAb of the group, none if one of them has none. Such a test always waits for that date (and its own,
+     whichever is later). Without the list (not loaded) nothing opens; without the file only a loesungAb of the page.
+     The clock is the server's (the Date of its answer), so a phone set forward opens nothing. The page asks every 15 s
+     and opens the sheet without a reload. The end of the test (nach-ende) is the abort of the reserved slip code ENDE
+     (rpc quiz_abort, Doc's session only), read with the public key through rpc quiz_control - the switch Mission
+     Control ends a pupil's test with, no new table or function on the server; no slip ever gets that code.
+     Shown is what the server stored: the answers of the first submission under the slip code (rpc quiz_result), the
+     ones kept in this browser only without a code or a server answer. Nothing new reaches the browser: questions and
+     key are in the page anyway, which grades itself - the seal is the screen, and before the release it shows nothing
+     per question. Nothing here touches the score, the mark or the submission. */
+  const LOESUNG_MODES = ['nach-nachschreiben', 'nach-ende', 'sofort', 'keine'];
+  /* ?test&loesung=sofort previews the sheet in the demo pool, whose solution panels are open anyway - only there */
+  const LOESUNG_PREVIEW = TEST_MODE && LOESUNG_MODES.indexOf(PARAMS.get('loesung')) >= 0;
+  const LOESUNG = LOESUNG_PREVIEW ? PARAMS.get('loesung')
+                : LOESUNG_MODES.indexOf(CFG.loesung) >= 0 ? CFG.loesung : 'nach-nachschreiben';
+  const AB_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
+  const LOESUNG_AB = typeof CFG.loesungAb === 'string' && AB_RE.test(CFG.loesungAb) ? CFG.loesungAb : null;
+  /* next to this script, wherever the page lies */
+  const SHARED_URL = (function () {
+    try { return new URL('quiz-shared.json', document.currentScript.src).href; } catch (e) { return 'js/quiz-shared.json'; }
+  })();
+  const END_CODE = 'ENDE';
+  const END_EVERY = 15000;
+  let sheetOpen = false;
+  let endTimer = null;
+  let gate = null;          /* { date: wait for a date?, ab: the date or null } once the list of shared tests is in */
+  let noteShown = '';
+
+  function sheetStart() {
+    const note = document.querySelector('#result .sealed-sheet');
+    if (!note || LOESUNG === 'keine' || !QUESTIONS.length) return;
+    if (LOESUNG !== 'sofort') paintSheetNote(LOESUNG === 'nach-ende' ? 'ende' : 'nachschreiben');
+    sheetTick();
+    endTimer = setInterval(function () { if (!document.hidden) sheetTick(); }, END_EVERY);
+    /* back on the page (phone unlocked, tab again): ask at once, not at the next beat */
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !sheetOpen) sheetTick(); });
+  }
+
+  function laterAb(a, b) {
+    if (!a || !b) return a || b;
+    const k = function (x) { return x.length === 10 ? x + 'T00:00' : x; };
+    return k(a) >= k(b) ? a : b;
+  }
+  /* what this test waits for: the list of shared tests decides whether a date is needed and which */
+  function loadGate() {
+    if (LOESUNG_PREVIEW) return Promise.resolve({ date: LOESUNG === 'nach-nachschreiben', ab: LOESUNG_AB });
+    return fetch(SHARED_URL, { cache: 'no-store' }).then(function (res) {
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (list) {
+      /* no list at all: nobody knows what is shared - only a date of the page itself opens the sheet */
+      if (!list || !list.tests) return { date: true, ab: LOESUNG_AB };
+      const e = list.tests[CFG.id];
+      if (e) return { date: true, ab: e.ab && AB_RE.test(e.ab) ? laterAb(e.ab, LOESUNG_AB) : null };
+      return { date: LOESUNG === 'nach-nachschreiben', ab: LOESUNG_AB };
+    });
+  }
+
+  /* the server's clock as a time in Dresden, "YYYY-MM-DDTHH:MM" - comparable with loesungAb */
+  function dresdenStamp(d) {
+    const p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute;
+  }
+  function abReached(ab, now) {
+    if (!ab || !now || isNaN(now.getTime())) return false;
+    return dresdenStamp(now) >= (ab.length === 10 ? ab + 'T00:00' : ab);
+  }
+
+  function sheetTick() {
+    if (sheetOpen) return;
+    (gate ? Promise.resolve(gate) : loadGate()).then(function (g) {
+      gate = g;
+      if (!gate.date && LOESUNG === 'sofort') { openSheet(); return null; }
+      paintSheetNote(gate.date ? 'nachschreiben' : 'ende');
+      /* one question gives both: the end of the test (ENDE) and the server's clock (its Date) */
+      return fetch(DB_URL + '/rest/v1/rpc/quiz_control', {
+        method: 'POST',
+        headers: {
+          apikey: DB_KEY,
+          Authorization: 'Bearer ' + DB_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ p_quiz: QUIZ_ID, p_codes: [END_CODE] })
+      }).then(function (res) {
+        const now = res.headers.get('Date') ? new Date(res.headers.get('Date')) : null;
+        return (res.ok ? res.json() : Promise.resolve(null)).then(function (rows) {
+          const r = Array.isArray(rows) ? rows.filter(function (x) { return x && x.code === END_CODE; })[0] : null;
+          const due = gate.date ? abReached(gate.ab, now) : !!(r && r.aborted === true);
+          if (due) openSheet();
+        });
+      });
+    }).catch(function () { /* the next beat: the list or the server */ });
+  }
+
+  function openSheet() {
+    if (sheetOpen) return;
+    sheetOpen = true;
+    clearInterval(endTimer);
+    storedAnswers().then(paintSheet);
+  }
+
+  /* the submission as the server keeps it (one per slip code, the first); the local answers are the very ones sent */
+  function storedAnswers() {
+    const local = answers.slice();
+    if (TEST_MODE || !CODE_RE.test(code)) return Promise.resolve(local);
+    return fetch(DB_URL + '/rest/v1/rpc/quiz_result', {
+      method: 'POST',
+      headers: {
+        apikey: DB_KEY,
+        Authorization: 'Bearer ' + DB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_quiz: QUIZ_ID, p_code: code })
+    }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (rows) {
+      const r = Array.isArray(rows) ? rows[0] : null;
+      if (!r || !Array.isArray(r.answers) || r.answers.length !== QUESTIONS.length) return local;
+      return r.answers.map(function (a) { return a === null || a === undefined ? -1 : Number(a); });
+    }).catch(function () { return local; });
+  }
+
+  const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  /* "Mittwoch, 16.12.2026" (+ ", 14:00 Uhr") - the date with its weekday, as everywhere for Doc */
+  function abText(ab) {
+    const y = +ab.slice(0, 4), m = +ab.slice(5, 7), d = +ab.slice(8, 10);
+    return WEEKDAYS[new Date(y, m - 1, d).getDay()] + ', ' + ab.slice(8, 10) + '.' + ab.slice(5, 7) + '.' + y +
+      (ab.length > 10 ? ', ' + ab.slice(11) + ' Uhr' : '');
+  }
+
+  /* the box in the result card: waiting ('nachschreiben' | 'ende'), or pointing down to the open sheet ('open') */
+  function paintSheetNote(state) {
+    const note = document.querySelector('#result .sealed-sheet');
+    if (!note) return;
+    const ab = state === 'nachschreiben' && gate ? gate.ab : null;
+    const key = state + '|' + (ab || '');
+    if (noteShown === key) return;
+    noteShown = key;
+    note.hidden = false;
+    note.classList.toggle('open', state === 'open');
+    note.innerHTML = state === 'open'
+      ? '<div class="ss-title">Dein korrigierter Bogen</div>' +
+        '<p class="ss-text">Steht <a href="#sheet">unten</a>: <b class="ss-ok">grün</b> = richtig und die Musterlösung, ' +
+          '<b class="ss-bad">rot</b> = deine falsche Antwort.</p>' +
+        '<button type="button" class="btn ss-print">Als PDF speichern</button>'
+      : state === 'nachschreiben'
+      ? '<div class="ss-title">Die Lösung erscheint, sobald alle Nachschreib-Termine vorbei sind.</div>' +
+        '<p class="ss-text">' + (ab ? 'Ab <b class="ss-ab"></b> klappt hier dein korrigierter Bogen mit der Musterlösung auf. '
+          : 'Dann klappt hier dein korrigierter Bogen mit der Musterlösung auf. ') +
+          'Ruf die Seite dann wieder auf.</p>'
+      : '<div class="ss-title">Die Lösung erscheint nach Testende.</div>' +
+        '<p class="ss-text">Dann klappt hier dein korrigierter Bogen mit der Musterlösung auf – von selbst. ' +
+          'Lass die Seite offen oder ruf sie später wieder auf.</p>';
+    const abEl = note.querySelector('.ss-ab');
+    if (abEl) abEl.textContent = abText(ab);
+    const btn = note.querySelector('.ss-print');
+    if (btn) btn.addEventListener('click', printSheet);
+  }
+
+  function printSheet() { window.print(); }
+
+  function paintSheet(ans) {
+    const resEl = document.getElementById('result');
+    let box = document.getElementById('sheet');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'sheet';
+      resEl.parentNode.insertBefore(box, resEl.nextSibling);
+    }
+    let right = 0;
+    QUESTIONS.forEach(function (item, qi) { if (ans[qi] === item.solution) right++; });
+    box.textContent = '';
+    const head = document.createElement('div');
+    head.className = 'card sheet-head';
+    head.innerHTML =
+      '<div class="sheet-title">Dein Bogen · korrigiert</div>' +
+      '<div class="sheet-sum"></div>' +
+      '<div class="sheet-legend">' +
+        '<span><i class="lg-ok"></i>richtig · Musterlösung</span>' +
+        '<span><i class="lg-bad"></i>deine falsche Antwort</span>' +
+      '</div>' +
+      (PART_B ? '<p class="sheet-partb">Das ist Teil A (online). Teil B auf Papier bekommst du von deiner Lehrkraft zurück.</p>' : '') +
+      '<button type="button" class="btn sheet-print">Als PDF speichern</button>' +
+      '<p class="sheet-hint">Öffnet die Druckansicht – dort „Als PDF sichern“ wählen.</p>';
+    head.querySelector('.sheet-sum').textContent = right + ' von ' + QUESTIONS.length + ' richtig';
+    head.querySelector('.sheet-print').addEventListener('click', printSheet);
+    box.appendChild(head);
+    QUESTIONS.forEach(function (item, qi) { box.appendChild(sheetCard(item, qi, ans[qi])); });
+    paintSheetNote('open');
+  }
+
+  function sheetEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  /* One question of the sheet: the pupil's option red when wrong, the right option green, the rest plain. */
+  function sheetCard(item, qi, a) {
+    const ok = a === item.solution;
+    const none = !(a >= 0 && a < item.opts.length);
+    const card = sheetEl('div', 'card sheet-q ' + (ok ? 'sheet-right' : 'sheet-wrong'));
+    const head = sheetEl('div', 'sheet-qhead');
+    head.appendChild(sheetEl('span', 'qnum', 'FRAGE ' + (qi + 1) + ' / ' + QUESTIONS.length));
+    head.appendChild(sheetEl('span', 'sheet-state', ok ? 'richtig ✓' : none ? 'keine Antwort ✗' : 'falsch ✗'));
+    card.appendChild(head);
+    const qt = sheetEl('div', 'qtext');
+    renderMath(qt, item.q);
+    card.appendChild(qt);
+    addFigure(card, item);
+    ownIds(card, 'sheet' + qi + '-');
+    item.opts.forEach(function (opt, oi) {
+      const mine = oi === a;
+      const key = oi === item.solution;
+      const row = sheetEl('div', 'sheet-opt' + (key ? ' key' : mine ? ' wrong' : ''));
+      row.appendChild(sheetEl('span', 'letter', LETTERS[oi]));
+      const txt = sheetEl('span', 'sheet-otext');
+      renderMath(txt, opt);
+      row.appendChild(txt);
+      if (mine || key) {
+        row.appendChild(sheetEl('span', 'sheet-tag',
+          mine && key ? 'deine Antwort ✓' : mine ? 'deine Antwort ✗' : 'richtige Antwort'));
+      }
+      card.appendChild(row);
+    });
+    if (!NO_SOLUTIONS && item.steps && item.steps.length) {
+      const sol = sheetEl('div', 'solution sheet-steps');
+      sol.appendChild(sheetEl('div', 'soltitle', 'LÖSUNGSWEG'));
+      const ol = sheetEl('ol');
+      item.steps.forEach(function (step) {
+        const li = sheetEl('li');
+        renderMath(li, step);
+        ol.appendChild(li);
+      });
+      sol.appendChild(ol);
+      card.appendChild(sol);
+    }
+    return card;
+  }
+
+  /* The drawing is in the page twice now - its test card is only hidden. Its ids (arrow heads, clip paths of
+     svgfig.py) would point into the hidden copy, where browsers draw neither, so the sheet's copy gets its own. */
+  function ownIds(root, prefix) {
+    const map = {};
+    root.querySelectorAll('svg [id]').forEach(function (el) {
+      map[el.id] = prefix + el.id;
+      el.id = prefix + el.id;
+    });
+    if (!Object.keys(map).length) return;
+    root.querySelectorAll('svg *').forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (at) {
+        let v = at.value;
+        if (v.indexOf('#') < 0) return;
+        v = v.replace(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/g, function (m, id) {
+          return map[id] ? 'url(#' + map[id] + ')' : m;
+        });
+        if ((at.name === 'href' || at.name === 'xlink:href') && v.charAt(0) === '#' && map[v.slice(1)]) v = '#' + map[v.slice(1)];
+        if (v === at.value) return;
+        if (at.namespaceURI) el.setAttributeNS(at.namespaceURI, at.name, v);
+        else el.setAttribute(at.name, v);
+      });
+    });
   }
 
   /* Bar color ramp: palette red (0%) -> orange (50%) -> green (100%). */

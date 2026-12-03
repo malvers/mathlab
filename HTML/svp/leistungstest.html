@@ -300,7 +300,11 @@
         .lt-mc-codes[hidden] { display: none; }
         .lt-mc-codes.on { color: var(--phi); border-color: var(--phi); }
         .lt-mc-codes.err { color: var(--lt-red); border-color: var(--lt-red); cursor: pointer; }
-        #ltMcUntis, #ltMcNach { cursor: pointer; }
+        #ltMcUntis, #ltMcNach, #ltMcSol { cursor: pointer; }
+        /* "Lösungen": the pupils' corrected sheets, locked until the test is over (quiz-engine.js sheetStart) */
+        #ltMcSol.armed, #ltMcSol.alarm { color: rgb(245, 194, 66); border-color: rgb(245, 194, 66); }
+        html.svp-light #ltMcSol.armed, html.svp-light #ltMcSol.alarm { color: rgb(140, 95, 0); border-color: rgb(140, 95, 0); }
+        #ltMcSol.info { cursor: help; }
         #ltMcNach.alarm { color: rgb(245, 194, 66); border-color: rgb(245, 194, 66); }
         html.svp-light #ltMcNach.alarm { color: rgb(140, 95, 0); border-color: rgb(140, 95, 0); }
         #ltMcUntis.alarm { color: rgb(245, 194, 66); border-color: rgb(245, 194, 66); }
@@ -922,6 +926,7 @@
                 <h3>Am Ende</h3>
                 <ol start="12">
                     <li>Punkte und Noten stehen nach jeder Abgabe von selbst in der Kachel. „Ergebnisse abrufen“ lädt nur alles neu.</li>
+                    <li><b>Korrigierter Bogen:</b> Nach der Abgabe sehen die Kinder ihre Note. Bogen mit Musterlösung erst, wenn alle Nachschreib-Termine vorbei sind: ab dem Datum <code>loesungAb</code> der Testseite („Bogen ab …“ oben; „Datum fehlt“ = bleibt zu). Kommen die Fragen in keinem anderen Test vor und steht in der Testseite <code>loesung: 'nach-ende'</code>, gibt „Lösungen“ oben nach der Stunde von selbst frei, sobald niemand mehr schreibt; von Hand: anklicken, zweiter Klick bestätigt, lässt sich zurücknehmen.</li>
                     <li><b>Klassenarbeit mit Teil B (Papier):</b> Die Note steht erst da, wenn Teil B eingetragen ist (ist Teil B nur Bonus, steht sie sofort da, B kommt obendrauf). „Liste“ wählen, die Punkte in die Spalte „Teil B“ tippen (Enter springt weiter), dann „Liste als CSV sichern“.</li>
                     <li><b>Geht es schief:</b> Ruhe bewahren, abbrechen. Die Gruppe schreibt den Test dann später noch einmal.</li>
                 </ol>
@@ -945,6 +950,7 @@
                 <button type="button" class="lt-mc-codes" id="ltMcCodes" hidden></button>
                 <button type="button" class="lt-mc-codes" id="ltMcUntis" hidden title="Anwesenheit aus WebUntis neu holen"></button>
                 <button type="button" class="lt-mc-codes" id="ltMcNach" hidden title="Zur Liste der Nachschreiber unter den Kacheln"></button>
+                <button type="button" class="lt-mc-codes" id="ltMcSol" hidden></button>
                 <span class="lt-mc-chips" id="ltMcChips"></span>
                 <span class="lt-mc-reset">
                     <span class="ab-msg" id="ltMcResetMsg"></span>
@@ -1069,11 +1075,13 @@
             const BANNED = ['AFD', 'AH', 'HH', 'HJ', 'KZ', 'NS', 'NSU', 'NPD', 'SA', 'SS', 'SD', 'KKK',
                             '18', '88', '28', 'ACAB', 'FCK', 'FUCK', 'KACK', 'HURE', 'WTF', 'NAZI', 'ISIS'];
             function codeBanned(c) { return BANNED.some(function (b) { return c.indexOf(b) >= 0; }); }
+            /* ENDE is no pupil's code: its abort tells the test pages the test is over for everybody ("Lösungen", solSet) */
+            const END_CODE = 'ENDE';
             function makeCode() {
                 for (;;) {
                     let s = '';
                     for (let i = 0; i < 4; i++) s += ALPHABET[rnd(ALPHABET.length)];
-                    if (!codeBanned(s)) return s;
+                    if (!codeBanned(s) && s !== END_CODE) return s;
                 }
             }
 
@@ -1354,7 +1362,11 @@
                                     gradeRule: f.contentWindow.quizGradeRule || '',
                                     /* QUIZ.noGrades: a test without grades, e.g. the staff-meeting quiz (Doc, 12.11.2026:
                                        "nimm HIER Noten -> Fux raus") - no grade on tile, list, detail, no FuxNoten */
-                                    noGrades: q.noGrades === true })));
+                                    noGrades: q.noGrades === true,
+                                    /* QUIZ.loesung / loesungAb: when the pupils see their corrected sheet
+                                       (quiz-engine.js sheetStart) - 'nach-ende' waits for "Lösungen" here */
+                                    loesung: ['nach-nachschreiben', 'nach-ende', 'sofort', 'keine'].indexOf(q.loesung) >= 0 ? q.loesung : 'nach-nachschreiben',
+                                    loesungAb: typeof q.loesungAb === 'string' ? q.loesungAb : '' })));
                             } catch (e) { no(e); }
                             f.remove();
                         };
@@ -2619,6 +2631,7 @@
                         });
                         if (fresh) fillResults(false);
                         fillLive(pool, codes, meta);
+                        fillSol(pool, codes, meta);
                         paintSummary(codes, true);
                         paintUntisCount();
                         paintNach();
@@ -2648,6 +2661,183 @@
                         codes.forEach(function (c) { paintTile(c); });
                     }).catch(function () { /* the next beat */ });
             }
+            /* --- "Lösungen" (Doc, 03.12.2026: after "Abgeben" the pupils get "den jeweiligen Bogen ... mit grünen
+               Musterlösung und rot, was die gemacht haben") ---------------------------------------------------------
+               A test page waits with the corrected sheet until nobody can still write its questions (quiz-engine.js
+               sheetStart). By default, and always when its questions come back in another test (js/quiz-shared.json,
+               tools/quiz_shared.mjs), that is a date - QUIZ.loesungAb, after the last make-up: the chip only says it
+               ("Bogen ab ..." or "Datum fehlt"). A test with QUIZ.loesung 'nach-ende' and no shared questions waits
+               for the end of the test for everybody: the reserved code END_CODE of the pool is aborted - the very switch "Test abbrechen" flips for one
+               pupil (rpc quiz_abort, Doc's session only), read back with the public key (rpc quiz_control). No table
+               and no function more on the server; the pages ask every 15 s and open the sheet without a reload.
+               It happens by itself once the WebUntis lesson is over (lessonOver), somebody has handed in and nobody is
+               still in the test (running, away or offline) - else by hand: first click arms, the second releases;
+               taking it back works the same way (the sheets already open stay open on the pupils' screens). */
+            let solState = null;       /* { pool, ended } as the server said it last */
+            let solArmed = 0;          /* the timeout of an armed button */
+            let solAuto = '';          /* the pool the automatic release was sent for - once only */
+            let solCtx = null;         /* { pool, codes, meta } of the last beat */
+            const elSol = document.getElementById('ltMcSol');
+            function fillSol(pool, codes, meta) {
+                solCtx = { pool: pool, codes: codes, meta: meta };
+                const url = testUrl();
+                solShared().then(function (list) {
+                    if (testUrl() !== url) return;
+                    solCtx.gate = solGate(meta, list);
+                    if (solCtx.gate.date || meta.loesung !== 'nach-ende') { paintSol(); return; }
+                    fillSolEnd(pool, url);
+                });
+            }
+            /* the list of tests sharing questions, once per page (js/quiz-shared.json); unreadable: every test waits for a date */
+            let solList = null;
+            function solShared() {
+                if (!solList) {
+                    solList = fetch(new URL('../js/quiz-shared.json', location.href).href, { cache: 'no-store' })
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .catch(function () { solList = null; return null; });
+                }
+                return solList;
+            }
+            /* as quiz-engine.js loadGate: { date: waits for a date?, ab, shared: tests it shares questions with } */
+            function solGate(meta, list) {
+                const ok = function (x) { return typeof x === 'string' && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(x) ? x : ''; };
+                const own = ok(meta.loesungAb);
+                if (meta.loesung === 'keine') return { none: true };
+                if (!list || !list.tests) return { date: true, ab: own, shared: [] };
+                const e = list.tests[meta.id];
+                if (e) {
+                    const k = function (x) { return x.length === 10 ? x + 'T00:00' : x; };
+                    const ab = ok(e.ab) ? (own && k(own) > k(e.ab) ? own : e.ab) : '';
+                    return { date: true, ab: ab, shared: Object.keys(e.teilt || {}) };
+                }
+                return { date: meta.loesung === 'nach-nachschreiben', ab: own, shared: [] };
+            }
+            function fillSolEnd(pool, url) {
+                fetch(svpAuth.DB_URL + '/rest/v1/rpc/quiz_control', {
+                    method: 'POST',
+                    headers: { apikey: svpAuth.DB_KEY, Authorization: 'Bearer ' + svpAuth.DB_KEY,
+                               'Content-Type': 'application/json' },
+                    body: JSON.stringify({ p_quiz: pool, p_codes: [END_CODE] })
+                }).then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                }).then(function (rows) {
+                    if (testUrl() !== url) return;
+                    const row = (rows || []).filter(function (x) { return x && x.code === END_CODE; })[0];
+                    solState = { pool: pool, ended: !!(row && row.aborted) };
+                    paintSol();
+                    solAutoRelease();
+                }).catch(function () {
+                    if (testUrl() !== url) return;
+                    solState = null;
+                    paintSol();
+                });
+            }
+            /* who is still writing: started, neither handed in nor ended - also away or offline (wifi gone, phone asleep) */
+            function solOpenCodes(codes) {
+                return codes.filter(function (c) {
+                    const k = statusOf(control[c] || null).key;
+                    return k === 'run' || k === 'away' || k === 'off';
+                });
+            }
+            function solLessonOver() {
+                return !!(untis && untisGroup === groupKey() && lessonOver());
+            }
+            function paintSol() {
+                const g = solCtx && solCtx.gate;
+                if (!g || g.none || (!g.date && solCtx.meta.loesung === 'sofort')) { elSol.hidden = true; return; }
+                elSol.hidden = false;
+                if (g.date) {
+                    /* the date decides - nothing to click here */
+                    const two = function (n) { return String(n).padStart(2, '0'); };
+                    const d = new Date();
+                    const now = d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + 'T' + two(d.getHours()) + ':' + two(d.getMinutes());
+                    const reached = !!g.ab && now >= (g.ab.length === 10 ? g.ab + 'T00:00' : g.ab);
+                    elSol.className = 'lt-mc-codes info' + (g.ab ? (reached ? ' on' : '') : ' alarm');
+                    elSol.textContent = g.ab ? 'Bogen ' + (reached ? 'frei seit ' : 'ab ') + g.ab.slice(8, 10) + '.' + g.ab.slice(5, 7) + '.' +
+                        (g.ab.length > 10 ? ' ' + g.ab.slice(11) : '') : 'Bogen gesperrt · Datum fehlt';
+                    elSol.title = 'Korrigierter Bogen mit Musterlösung für die Kinder: erst wenn alle Nachschreib-Termine vorbei sind. ' +
+                        (g.shared.length ? 'Gleiche Fragen in: ' + g.shared.join(', ') + '. ' : '') +
+                        (g.ab ? 'Datum aus QUIZ.loesungAb' + (g.shared.length ? ' (das späteste der Gruppe)' : '') + '.'
+                              : 'Dafür in der Testseite QUIZ.loesungAb setzen' + (g.shared.length ? ' (in jeder Testseite der Gruppe)' : '') +
+                                ', dann node tools/quiz_shared.mjs.');
+                    return;
+                }
+                if (solArmed) return;   /* keep "Nochmal klicken" until it times out */
+                if (!solState || solState.pool !== solCtx.pool) {
+                    elSol.className = 'lt-mc-codes err';
+                    elSol.textContent = 'Lösungen · ?';
+                    elSol.title = 'Server gerade nicht erreichbar';
+                    return;
+                }
+                if (solState.ended) {
+                    elSol.className = 'lt-mc-codes on';
+                    elSol.textContent = 'Lösungen frei \u2713';
+                    elSol.title = 'Jedes Kind sieht nach der Abgabe seinen korrigierten Bogen mit Musterlösung. Klick: zurücknehmen';
+                    return;
+                }
+                const open = solOpenCodes(solCtx.codes);
+                const L = untis && untisGroup === groupKey() ? untis.lesson : null;
+                const hm = function (t) { t = String(t).padStart(4, '0'); return t.slice(0, 2) + ':' + t.slice(2); };
+                elSol.className = 'lt-mc-codes';
+                elSol.textContent = 'Lösungen gesperrt' + (open.length && solLessonOver() ? ' \u00b7 ' + open.length + ' schreib' + (open.length === 1 ? 't' : 'en') + ' noch' : '');
+                elSol.title = 'Die Kinder sehen nach der Abgabe nur ihre Note und „Die Lösung erscheint nach Testende“. ' +
+                    (L && L.end ? 'Frei von selbst nach ' + hm(L.end) + ' Uhr (WebUntis), sobald niemand mehr schreibt. ' : '') +
+                    'Klick: jetzt freigeben';
+            }
+            function solAutoRelease() {
+                if (!solCtx || !solCtx.gate || solCtx.gate.date || solCtx.meta.loesung !== 'nach-ende') return;
+                if (!solState || solState.pool !== solCtx.pool || solState.ended || solAuto === solCtx.pool) return;
+                if (!window.svpAuth || !svpAuth.hasSession() || !solLessonOver()) return;
+                const codes = solCtx.codes;
+                const done = codes.filter(function (c) { return control[c] && control[c].submitted; }).length;
+                if (!done || solOpenCodes(codes).length) return;
+                solAuto = solCtx.pool;
+                solSet(true);
+            }
+            function solSet(on) {
+                const url = testUrl();
+                if (!url || !window.svpAuth) return;
+                if (!svpAuth.hasSession()) {
+                    svpAuth.loginDialog(function () { solSet(on); }, on ? 'Lösungen freigeben' : 'Lösungen zurücknehmen');
+                    return;
+                }
+                quizMeta(url).then(function (meta) {
+                    return svpAuth.api('rpc/quiz_abort', {
+                        method: 'POST',
+                        body: JSON.stringify({ p_quiz: poolOf(meta, url), p_code: END_CODE, p_on: on })
+                    });
+                }).then(function (r) {
+                    if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'nur mit Docs Konto' : 'HTTP ' + r.status);
+                    fillControl();
+                }).catch(function (e) {
+                    elSol.className = 'lt-mc-codes err';
+                    elSol.textContent = 'Lösungen · ging nicht';
+                    elSol.title = (svpAuth.whoami() || 'nicht angemeldet') + ': ' + e.message;
+                });
+            }
+            elSol.addEventListener('click', function () {
+                if (solCtx && solCtx.gate && solCtx.gate.date) return;   /* a date decides, see the tooltip */
+                if (!solState || !solCtx || solState.pool !== solCtx.pool) { fillControl(); return; }
+                const on = !solState.ended;
+                if (!solArmed) {
+                    const open = solCtx ? solOpenCodes(solCtx.codes).length : 0;
+                    solArmed = window.setTimeout(function () { solArmed = 0; paintSol(); }, 4000);
+                    elSol.className = 'lt-mc-codes armed';
+                    elSol.textContent = on
+                        ? (open ? open + ' schreib' + (open === 1 ? 't' : 'en') + ' noch! ' : '') + 'Freigeben? Nochmal klicken'
+                        : 'Zurücknehmen? Nochmal klicken';
+                    return;
+                }
+                window.clearTimeout(solArmed);
+                solArmed = 0;
+                /* taken back by hand: no automatic release again for this pool while the page is open */
+                if (!on && solCtx) solAuto = solCtx.pool;
+                elSol.className = 'lt-mc-codes';
+                elSol.textContent = on ? 'Lösungen werden freigegeben …' : 'Lösungen werden gesperrt …';
+                solSet(on);
+            });
+
             function mmss(secs) {
                 return Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
             }
@@ -3023,7 +3213,8 @@
                     const pool = poolOf(meta, url);
                     return svpAuth.api('rpc/quiz_reset', {
                         method: 'POST',
-                        body: JSON.stringify({ p_quiz: pool, p_codes: codes })
+                        /* END_CODE too: a fresh run starts with the sheets locked again */
+                        body: JSON.stringify({ p_quiz: pool, p_codes: codes.concat([END_CODE]) })
                     }).then(function (r) {
                         if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? 'nur mit Docs Konto' : 'HTTP ' + r.status);
                         codes.forEach(function (c) { delete results[pool + '|' + c]; });

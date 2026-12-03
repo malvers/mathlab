@@ -9,7 +9,11 @@
 // codes ADA2 ...), the database answered here (control rows, results), WebUntis answered here (/__untis/abwesend never
 // reaches serve.py), the encryption and the login replaced by stand-ins. The clock is set per phase of a lesson
 // 09:50-10:35: before the start, some started, half started with a first submission, one left the test, after the bell.
-// Each phase checks what the tiles, the triangle, the Nachschreiben box and the "Freigeben" button show.
+// Each phase checks what the tiles, the triangle, the Nachschreiben box and the "Freigeben" button show - and since
+// 03.12.2026 the chip "Lösungen" (the pupils' corrected sheets). The lesson runs with the test as if it had
+// loesung: 'nach-ende' and no shared questions: locked mid-lesson and while somebody still writes after the bell,
+// released by itself once all have handed in after the bell, by hand taken back and released again. At the end the
+// real page once more: it shares its questions with 9b and has no loesungAb - "Bogen gesperrt · Datum fehlt".
 // Exit code 1 when a check fails.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -49,14 +53,19 @@ const PHASES = [
     { name: 'einer verlässt den Test', time: '10:25',
       rows: [done('Ada'), away('Alan', DAY + 'T10:24:10+01:00'), done('Emmy'), run('Marie', 15)], subs: { Ada: 18, Emmy: 14 },
       expect: { alarm: [], nach: true, must: ['Lise'], clear: [], freigeben: 'Alan' } },
+    { name: 'Stunde vorbei, eine schreibt noch', time: '10:37',
+      rows: [done('Ada'), done('Alan'), done('Emmy'), run('Marie', 18)], subs: { Ada: 18, Alan: 12, Emmy: 14 },
+      expect: { alarm: ['Kurt'], nach: true, must: ['Lise'], clear: ['Kurt', 'Marie'], freigeben: null, sol: 'noch' } },
     { name: 'Stunde vorbei', time: '10:40',
       rows: [done('Ada'), done('Alan'), done('Emmy'), done('Marie')], subs: { Ada: 18, Alan: 12, Emmy: 14, Marie: 17 },
-      expect: { alarm: ['Kurt'], nach: true, must: ['Lise'], clear: ['Kurt'], freigeben: null } },
+      expect: { alarm: ['Kurt'], nach: true, must: ['Lise'], clear: ['Kurt'], freigeben: null, sol: 'frei' } },
 ];
 
 let phase = PHASES[0];
 const MAILED = {};          // "<pool>|<code>" -> { kind, at }, the server's stamps of the re-sit mail
 const mailCalls = [];       // what the page asked for: drafts, stamps, take-backs
+let ended = false;          // the reserved code ENDE aborted = "Lösungen frei" (quiz-engine.js sheetStart)
+const endCalls = [];        // quiz_abort calls for ENDE: true = release, false = take back
 const hm = t => Number(t.replace(':', ''));
 const json = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
 
@@ -79,12 +88,32 @@ await page.route(/\/svp\/svp-crypto\.js/, r => r.fulfill({ contentType: 'applica
         open: async b => decodeURIComponent(escape(atob(String(b).slice(5)))),
         unlock: async () => true, lock() {}, passDialog(fn) { if (fn) fn(); } };` }));
 await page.route(/\/__live\//, r => r.fulfill({ contentType: 'application/javascript', body: '' }));
+// the lesson's test as a 'nach-ende' test without shared questions (the real page comes back at the very end)
+const TEST_RE = /\/infotest9-leistungstest-9a\.html/;
+const SHARED_RE = /\/js\/quiz-shared\.json/;
+const asEndTest = async r => {
+    const res = await r.fetch();
+    const body = (await res.text()).replace('"requireCode": true,', '"requireCode": true,\n  "loesung": "nach-ende",');
+    return r.fulfill({ response: res, body });
+};
+const noShared = r => r.fulfill({ contentType: 'application/json', body: '{"tests":{}}' });
+await page.route(TEST_RE, asEndTest);
+await page.route(SHARED_RE, noShared);
 // the database
 await page.route(/supabase\.co\//, async r => {
     const u = r.request().url();
     let body = {};
     try { body = JSON.parse(r.request().postData() || '{}'); } catch (e) { /* GET */ }
-    if (u.includes('/rpc/quiz_control')) return json(r, phase.rows.filter(x => (body.p_codes || []).includes(x.code)));
+    if (u.includes('/rpc/quiz_control')) {
+        const rows = phase.rows.filter(x => (body.p_codes || []).includes(x.code));
+        if ((body.p_codes || []).includes('ENDE') && ended) rows.push({ code: 'ENDE', started: false, seen_secs: null, answered: 0,
+            total: 0, aborted: true, leaves: 0, away_secs: 0, away_since: null, submitted: false });
+        return json(r, rows);
+    }
+    if (u.includes('/rpc/quiz_abort')) {
+        if (body.p_code === 'ENDE') { ended = !!body.p_on; endCalls.push(!!body.p_on); }
+        return json(r, null);
+    }
     if (u.includes('/rpc/quiz_result')) {
         const kid = KIDS.find(k => k[2] === body.p_code);
         const score = kid && phase.subs[kid[0]];
@@ -172,6 +201,14 @@ for (const ph of PHASES) {
         check(JSON.stringify(must) === JSON.stringify(ph.expect.must), 'muss nachschreiben: ' + ph.expect.must.join(', ') + ' (ist: ' + (must.join(', ') || 'niemand') + ')');
         check(JSON.stringify(clear) === JSON.stringify(ph.expect.clear), 'klären: ' + (ph.expect.clear.join(', ') || 'niemand') + ' (ist: ' + (clear.join(', ') || 'niemand') + ')');
     }
+    const sol = await page.evaluate(() => { const b = document.getElementById('ltMcSol'); return b && !b.hidden ? b.textContent : null; });
+    const solWant = ph.expect.sol || 'gesperrt';
+    const solOk = solWant === 'frei' ? /^Lösungen frei/.test(sol || '')
+        : solWant === 'noch' ? /^Lösungen gesperrt · 1 schreibt noch/.test(sol || '')
+        : sol === 'Lösungen gesperrt';
+    check(solOk, '„Lösungen“: ' + solWant + ' (ist: ' + sol + ')');
+    check(endCalls.length === (solWant === 'frei' ? 1 : 0) && (solWant !== 'frei' || endCalls[0] === true),
+        solWant === 'frei' ? 'von selbst freigegeben, genau einmal' : 'nichts freigegeben (Aufrufe: ' + JSON.stringify(endCalls) + ')');
     if (ph.expect.freigeben) {
         await page.click('.lt-tile[data-code="' + code(ph.expect.freigeben) + '"]');
         await page.waitForTimeout(1500);
@@ -186,6 +223,23 @@ for (const ph of PHASES) {
     }
     if (SHOTS) await page.screenshot({ path: join(SHOT_DIR, ph.time.replace(':', '') + '.png'), fullPage: true });
 }
+
+// "Lösungen" by hand: first click arms, the second takes back; no automatic release after that; the same to release
+console.log('10:42  Lösungen von Hand');
+const solText = () => page.evaluate(() => document.getElementById('ltMcSol').textContent);
+await page.click('#ltMcSol');
+check(/Zurücknehmen\? Nochmal klicken/.test(await solText()), 'erster Klick fragt nach (ist: ' + await solText() + ')');
+check(endCalls.length === 1, 'nach dem ersten Klick noch nichts geschickt');
+await page.click('#ltMcSol');
+await page.waitForTimeout(6500);
+check(endCalls.length === 2 && endCalls[1] === false && await solText() === 'Lösungen gesperrt', 'zurückgenommen (ist: ' + await solText() + ', ' + JSON.stringify(endCalls) + ')');
+await page.waitForTimeout(5500);
+check(endCalls.length === 2, 'nach dem Zurücknehmen keine automatische Freigabe mehr (' + JSON.stringify(endCalls) + ')');
+await page.click('#ltMcSol');
+check(/Freigeben\? Nochmal klicken/.test(await solText()), 'erster Klick: „Freigeben? Nochmal klicken“ (ist: ' + await solText() + ')');
+await page.click('#ltMcSol');
+await page.waitForTimeout(6500);
+check(endCalls.length === 3 && endCalls[2] === true && /^Lösungen frei/.test(await solText()), 'von Hand freigegeben (ist: ' + await solText() + ')');
 
 // after the bell: the re-sit mail (Doc, 06.11.2026: "wir müssen uns irgendwie merken, dass ich die E-Mail
 // für das Nachschreiben geschickt habe") - draft for "muss", "Abgeschickt", the stamp everywhere, take it back
@@ -266,6 +320,20 @@ await page.waitForTimeout(1500);
 d = await dlg();
 check(mailCalls.some(c => c.fn === 'unset' && c.codes.join() === code('Lise')) && d.chipMail.length === 0, 'zurückgenommen: kein ✉ mehr');
 if (SHOTS) await page.screenshot({ path: join(SHOT_DIR, '1045-mail.png'), fullPage: true });
+
+// the real test page: shares its 20 questions with 9b, no loesungAb - the sheet waits for a date, nothing to release
+console.log('10:50  echte Testseite: gleiche Fragen wie 9b, kein loesungAb');
+await page.unroute(TEST_RE, asEndTest);
+await page.unroute(SHARED_RE, noShared);
+await page.reload({ waitUntil: 'domcontentloaded' });
+await page.waitForSelector('.lt-tile', { state: 'attached', timeout: 30000 });
+await page.waitForTimeout(7000);
+const real = await page.evaluate(() => { const b = document.getElementById('ltMcSol'); return { text: b && !b.hidden ? b.textContent : null, title: b ? b.title : '' }; });
+check(real.text === 'Bogen gesperrt · Datum fehlt' && /infotest9-lt1-b/.test(real.title), '„Bogen gesperrt · Datum fehlt“, Tooltip nennt 9b (ist: ' + real.text + ')');
+const callsBefore = endCalls.length;
+await page.click('#ltMcSol');
+await page.waitForTimeout(6000);
+check(endCalls.length === callsBefore, 'Klick gibt nichts frei, keine automatische Freigabe (' + JSON.stringify(endCalls) + ')');
 
 check(errors.length === 0, 'keine Skriptfehler' + (errors.length ? ': ' + errors.join(' | ') : ''));
 await browser.close();
