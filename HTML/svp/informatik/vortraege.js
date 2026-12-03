@@ -878,12 +878,32 @@
             '</span>';
     }
 
+    /* The cards in calendar order (Doc, 03.12.2026: "die Talks da mal bitte alle
+       in Kalenderreihenfolge bringen") - for the EYE only. `list` stays the plan
+       of places: the date still hangs on the place (dateOf), the number on the
+       card is still the real place, and nothing about the order is saved. Same
+       date: place order; no date: at the end, in place order. While editing the
+       cards stand in place order, because dragging and "Nach oben / unten" move
+       a card between places, not between dates. */
+    const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+    function shownOrder() {
+        const rows = list.map((t, pos) => ({ t: t, pos: pos, iso: dateOf(pos) }));
+        if (editing) return rows;
+        return rows.sort((a, b) => {
+            const da = ISO_DAY.test(a.iso || ''), db = ISO_DAY.test(b.iso || '');
+            if (da !== db) return da ? -1 : 1;
+            if (da && a.iso !== b.iso) return a.iso < b.iso ? -1 : 1;
+            return a.pos - b.pos;
+        });
+    }
+
     function render() {
         const box = $('list');
         const draft = grabDrafts();
-        /* `i` is the topic's ID (its place in the database), `pos` its place on
-           the screen - the two part company as soon as a card is moved. */
-        box.innerHTML = list.map((t, pos) => {
+        /* `i` is the topic's ID (its place in the database), `pos` its place in
+           the plan (the number on the card) - the two part company as soon as a
+           card is moved. The screen shows them in calendar order (shownOrder). */
+        box.innerHTML = shownOrder().map(({ t, pos }) => {
             const i = t.id;
             const lb = LB_LABEL[t.lb] || LB_LABEL[Object.keys(LB_LABEL)[0]];
             const taken = rowTaken(i);
@@ -1322,7 +1342,8 @@
 
     window.vtToggleEdit = function () {
         if (editing) { saveTopics(); setEditing(false); render(); }
-        else setEditing(true);
+        /* redrawn, so the cards stand in place order for dragging (shownOrder) */
+        else { setEditing(true); render(); }
     };
 
     /* topics back to the built-in list (names untouched) */
@@ -3063,6 +3084,8 @@
     const HINT = 'Klick auf <b>&#9998; Bearbeiten</b> macht Thema und Leitfrage editierbar &mdash; gespeichert wird beim Klick auf ' +
         '&bdquo;Fertig&ldquo;, in der Cloud (nur angemeldet). Themen und <b>Reihenfolge</b> gelten je Lerngruppe &mdash; ' +
         'jede Gruppe hat ihre eigene Liste; die Reihenfolge ist der Vortragsplan, das Datum h&auml;ngt am Platz. ' +
+        /* shownOrder: calendar order on screen, place order while editing */
+        'Angezeigt werden die Karten nach <b>Datum</b>, die Nummer bleibt der Platz; im Bearbeiten-Modus stehen sie nach Platz. ' +
         '<b>+ Vortrag hinzuf&uuml;gen</b> unter der Liste h&auml;ngt jederzeit ein weiteres Thema an &mdash; auch ohne Bearbeiten-Modus. ' +
         'Im Bearbeiten-Modus ist die <b>Nummer der Anfasser</b>: damit l&auml;sst sich die Reihenfolge ziehen. Die ' +
         '<b>rechte Maustaste</b> auf einer Karte dupliziert ein Thema, schiebt es eine Position h&ouml;her oder ' +
