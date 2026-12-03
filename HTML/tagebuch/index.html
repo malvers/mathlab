@@ -651,10 +651,10 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 #reg .reg-in.anim button { transition: opacity .6s ease, transform .5s ease, box-shadow .5s ease, filter .5s ease, color .5s ease; }
 #reg button { width: var(--tw); flex: none; isolation: isolate; }
 /* the day tabs stand in front too (on the inside of the back cover its board covered them): they end at the page top;
-   the open day is taller instead of lifted, so no gap opens under it */
+   the open day only turns gold, as tall as the others (Doc, 02.12.2026: "nicht herausheben") */
 #reg { z-index: 3; height: 33px; }
 #reg button { height: 33px; transition: height .5s ease, opacity .6s ease, filter .5s ease, color .5s ease; }
-#reg button.sel { height: 40px; transform: none; }
+#reg button.sel { transform: none; }
 #reg button:hover { transform: none; }
 /* colours (Doc, 23.11.2026): the open day in gold, every other day quietly in the background (written or not - the dots tell) */
 #reg button:not(.sel) { filter: saturate(.55) brightness(.68); }
@@ -668,6 +668,13 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 #reg button.sel i b { border-color: #233a63; }
 #reg button.sel i b.on { background: #233a63; border-color: #233a63; }
 #reg button.out { opacity: 0; pointer-events: none; }
+/* while a tab on the left is the selected one (#reg.away, see markTabs): the open day only tinted gold, its writing in the
+   gold of the other tabs, no glow */
+#reg.away button.sel { color: #f3dc9b; text-shadow: 0 1px 0 rgba(0, 0, 0, .75); box-shadow: 0 -1px 3px rgba(0, 0, 0, .45); }
+#reg.away button.sel::after { opacity: .4; }
+#reg.away button.sel::before { border-color: rgba(246, 220, 133, .7); }
+#reg.away button.sel i b { border-color: #f3dc9b; }
+#reg.away button.sel i b.on { background: radial-gradient(circle at 35% 30%, #fbe7a1, #c99a35 60%, #7a5814); border-color: #b4862a; }
 #reg button.void { visibility: hidden; }
 .stage.portrait #reg { --tw: 14cqw; }
 /* the contents tab on the left of the page block, same leather and gold */
@@ -680,6 +687,20 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .reg.l button { padding-top: 6px; }
 .reg.l svg { width: 18px; height: 11px; margin-top: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .7)); }
 .stage.portrait .reg.l { left: 3%; right: auto; }
+/* the longer words get a tab as wide as they need (never narrower than "Inhalt"); on the phone there is room for "Inhalt" only */
+.reg.l button.wide { width: auto; min-width: clamp(48px, 6.9cqw, 69px); padding-left: 10px; padding-right: 10px; }
+.stage.portrait .reg.l button[data-go] { display: none; }
+/* selected (its pages are open): gold like the open day's tab, navy writing, no lift - the tabs on the left end at the page */
+/* slow, a little past the turn (Doc: "zu schnell fade"): about two thirds gold when the page lands */
+.reg.l button { --tab-fade: 1.6s cubic-bezier(.45, 0, .55, 1); isolation: isolate; transition: color var(--tab-fade), text-shadow var(--tab-fade), box-shadow var(--tab-fade), filter .2s; }
+.reg.l button::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 8px 8px 0 0; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, #fcebab, #ecc766 45%, #c99a35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -6px 10px rgba(120, 80, 10, .18);
+  transition: opacity var(--tab-fade); }
+.reg.l button.sel { transform: none; color: #233a63; text-shadow: 0 1px 0 rgba(255, 246, 220, .55); box-shadow: 0 -1px 3px rgba(0, 0, 0, .45), 0 -3px 12px rgba(245, 194, 66, .4); }
+.reg.l button.sel::after { opacity: 1; }
+.reg.l button.sel::before { border-color: rgba(110, 79, 16, .5); }
+.reg.l button.sel svg { filter: none; }
+.reg.l button.sel span { opacity: 1; }
 /* the tabs never grow with a bigger book, but shrink with a smaller one (Doc, 24.11.2026: "Reiter nicht vergrößern aber
    verkleinern wenn"): every size is min(its px at a 1000 px book, the same in cqw of the book) - at 1000 px and more they stay
    72 x 33 px, below that they scale with the book. Not on touch screens and phones: there they keep their thumb size. */
@@ -693,10 +714,10 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
   #reg { --tw: min(72px, 7.2cqw); --tg: min(6px, .6cqw); width: calc(var(--tw) * 5 + 4 * var(--tg)); height: min(33px, 3.3cqw); }
   #reg .reg-in { gap: var(--tg); transform: translateX(calc(var(--k, -2) * (var(--tw) + var(--tg)))); }
   #reg button { height: min(33px, 3.3cqw); }
-  #reg button.sel { height: min(40px, 4cqw); }
   .reg.l { top: calc(-1 * min(31px, 3.1cqw)); }
   .reg.l button { width: min(69px, 6.9cqw); height: min(31px, 3.1cqw); }
   .reg.l svg { width: min(18px, 1.8cqw); height: min(11px, 1.1cqw); }
+  .reg.l button.wide { width: auto; min-width: min(69px, 6.9cqw); padding-left: min(10px, 1cqw); padding-right: min(10px, 1cqw); }
 }
 /* the flap closure of the closed book (Doc, 24.11.2026: "rechts eine Lasche, die leicht wabert - on click klappt die Lasche
    nach rechts, Buch öffnet"): a leather flap from the back board, wrapped round the fore-edge, lying on the front cover with
@@ -1554,14 +1575,16 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   background: linear-gradient(90deg, rgba(201, 162, 78, 0), #c9a24e, rgba(201, 162, 78, 0)); }
 .jr-meter { margin-top: 5cqh; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; }
 .jr-meter[hidden] { display: none; }
-.jr-cups { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1.3); max-width: 84%; }
+/* five cups to a row at most (Doc, 02.12.2026: "5 pro Zeile?!"); the block stays centred, a shorter last row starts at
+   its left edge ("lass die nächste Zeile linksbündig kommen") */
+.jr-cups { --cup: calc(var(--u) * 2.9); --cgap: calc(var(--u) * 1.3); display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--cgap);
+  max-width: calc(5 * var(--cup) + 4 * var(--cgap) + 1px); }
+.jr-cups i { width: var(--cup); height: var(--cup); }
 .jr-meter b { font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.8); letter-spacing: .22em; text-transform: uppercase; color: var(--ochre); }
 .jr-q { margin: .4cqh 0 .6cqh; }
-/* the right page: "Vorhaben" as big as the label opposite, the question and the list further down (Doc, 02.12.2026:
+/* the right page: its label like the one opposite (.jr-top), the question and the list further down (Doc, 02.12.2026:
    "Vorhaben so groß wie links und den Rest weiter runter") */
-.lbl.jr-top2 { font-size: calc(var(--u) * 3.2); letter-spacing: .24em; }
-.stage.portrait .lbl.jr-top2, .portrait-page .lbl.jr-top2 { font-size: calc(var(--u) * 2.6); letter-spacing: .16em; }
-.lbl.jr-top2 + .jr-q { margin-top: 4.5cqh; }
+.lbl.jr-top + .jr-q { margin-top: 4.5cqh; }
 /* the writing lines as in the fields (one thin hairline per line, scrolling with a long list); a line that wraps takes whole
    lines - its text has the line's pitch as line height, so the next one still starts on a line */
 .jr-list { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; scrollbar-width: none;
@@ -1588,6 +1611,20 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .jr-plus { color: #b8913a; opacity: .75; }
 .jr-plus svg { display: block; width: 62%; height: 62%; }
 .jr-new:focus-within .jr-plus { opacity: 1; }
+/* the grip at the end of a line (dragged up or down to move it): faint until the line is pointed at, a little clearer on
+   touch screens; while a line is moved it lifts off the page on a sheet of paper and the others make room */
+.jr-grip { flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 3.2); height: var(--jr-pitch);
+  margin-right: calc(var(--u) * -.8); color: var(--ochre); opacity: .28; cursor: grab; touch-action: none; transition: opacity .2s;
+  -webkit-tap-highlight-color: transparent; }
+.jr-grip svg { display: block; width: 44%; height: auto; }
+.jr-it:hover .jr-grip { opacity: .85; }
+@media (hover: none) { .jr-grip { opacity: .5; } }
+.jr-list.sorting { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.jr-list.sorting .jr-it { transition: transform .18s ease; }
+.jr-list.sorting .jr-it.lift { position: relative; z-index: 2; transition: none; border-radius: calc(var(--u) * .8);
+  background: rgba(244, 236, 216, .96); box-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 1.6) rgba(40, 25, 10, .22); }
+.jr-list.sorting .jr-it.lift .jr-grip { opacity: 1; cursor: grabbing; }
+.jr-list.settle .jr-it { transition: none !important; }
 /* the phone: a writing field never below 16 px, or Android zooms into it */
 .stage.portrait .jr-tx, .portrait-page .jr-tx { font-size: max(16px, calc(var(--u) * 5.5)); }
 .stage.portrait.typed .jr-tx, .static-typed .portrait-page .jr-tx { font-size: max(16px, calc(var(--u) * 3.3)); }
@@ -1827,10 +1864,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 @media (pointer: coarse), (max-width: 700px), (max-height: 500px) {
   .stage.fs-able .fs-btn { display: block; }
   .stage.fs-able .toast { max-width: calc(100% - 128px); }
-  /* the tabs: 42 px high, the open day 48 (desktop 33 / 40) - same leather and gold, the writing a little lower */
+  /* the tabs: 42 px high (desktop 33), the open day as well - same leather and gold, the writing a little lower */
   .reg, .reg.l { top: -42px; }
   #reg, #reg button, .reg.l button { height: 42px; }
-  #reg button.sel { height: 48px; }
   .reg button { padding-top: 9px; }
   /* the gear on the contents page: big enough for a thumb */
   .toc-gear { width: max(44px, calc(var(--u) * 7.5)); height: max(44px, calc(var(--u) * 7.5)); }
@@ -1929,13 +1965,17 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     <!-- "Mein Jahr", left page (Doc, 02.12.2026: "mach auf mein Jahr links noch Planeten und so im HG ... dezent"): a faint sky
          engraved in gold - the orbits round the year (the year is one turn of the earth round the sun, the sun only a warm glow
          behind it), Venus, the earth with its moon, Mars, Jupiter, Saturn, a few stars and sparkles, the Plough,
-         a comet with its tail away from the sun. Solid lines only. -->
+         a comet with its tail away from the sun. Solid lines only. The planets go slowly round their orbits, the moon round
+         the earth ("die Planeten sollen sich leicht bewegen"); with reduced motion they stand still (see jr-sky in the script). -->
     <radialGradient id="jr-g-sun"><stop offset="0" stop-color="rgb(245,194,66)" stop-opacity=".22"/><stop offset="1" stop-color="rgb(245,194,66)" stop-opacity="0"/></radialGradient><linearGradient id="jr-g-tail" gradientUnits="userSpaceOnUse" x1="418" y1="512" x2="465.3" y2="574"><stop offset="0" stop-color="#b07a14" stop-opacity=".9"/><stop offset="1" stop-color="#b07a14" stop-opacity="0"/></linearGradient>
-    <symbol id="jr-sky" viewBox="0 0 500 700"><ellipse cx="250" cy="292" rx="150" ry="95" fill="url(#jr-g-sun)"/><g fill="none" stroke="#b8913a" stroke-width=".7" opacity=".55" transform="rotate(-14 250 292)"><ellipse cx="250" cy="292" rx="95" ry="34.2"/><ellipse cx="250" cy="292" rx="135" ry="48.6"/><ellipse cx="250" cy="292" rx="182" ry="65.5"/><ellipse cx="250" cy="292" rx="230" ry="82.8"/><ellipse cx="250" cy="292" rx="288" ry="103.7"/><ellipse cx="250" cy="292" rx="350" ry="126"/></g><g><circle cx="119" cy="324.7" r="3.3" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".6"/><circle cx="128.8" cy="269" r="9" fill="none" stroke="#b8913a" stroke-width=".5" opacity=".7"/><circle cx="128.8" cy="269" r="3.9" fill="#3c5f96" stroke="#2c4a86" stroke-width=".5"/><path d="M126.2 268.6q2.4 -1.2 4.6 .4" fill="none" stroke="rgb(121,158,49)" stroke-width="1.2" stroke-linecap="round"/><circle cx="135.2" cy="262.6" r="1.2" fill="#b8913a"/><circle cx="449.4" cy="210.3" r="2.9" fill="rgb(176,36,24)" opacity=".85"/><g transform="translate(110.3 414.4)"><circle r="8.2" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".6"/><path d="M-7.6 -2.6h15.2M-8.1 1.2h16.2M-6.4 4.6h12.8" stroke="#c9822c" stroke-width="1.3" opacity=".75"/><ellipse cx="2.6" cy="2.4" rx="1.8" ry="1.1" fill="rgb(176,36,24)" opacity=".6"/></g><g transform="translate(393.4 143.8) rotate(-18)"><path d="M-14 0a14 4.2 0 0 1 28 0" fill="none" stroke="#b07a14" stroke-width="1.1"/><circle r="6" fill="#e2bd5c" stroke="#b07a14" stroke-width=".6"/><path d="M-14 0a14 4.2 0 0 0 28 0" fill="none" stroke="#b07a14" stroke-width="1.1"/></g></g><g fill="#b8913a"><circle cx="60.4" cy="368.4" r="0.6" opacity="0.6"/><circle cx="325.1" cy="565.5" r="1.4" opacity="0.8"/><circle cx="445.7" cy="200.1" r="0.7" opacity="0.6"/><circle cx="176.3" cy="197.4" r="0.8" opacity="0.6"/><circle cx="340.4" cy="136" r="1.4" opacity="0.8"/><circle cx="173.3" cy="130.1" r="1.4" opacity="0.8"/><circle cx="423" cy="345.2" r="0.7" opacity="0.6"/><circle cx="83.8" cy="616.9" r="0.8" opacity="0.6"/><circle cx="464" cy="328.8" r="1" opacity="0.7"/><circle cx="87.4" cy="564.8" r="0.8" opacity="0.6"/><circle cx="450.5" cy="562.9" r="1.2" opacity="0.8"/><circle cx="415.8" cy="551.8" r="0.7" opacity="0.6"/><circle cx="424.4" cy="127.1" r="1" opacity="0.7"/><circle cx="133" cy="148.9" r="1" opacity="0.7"/><circle cx="93.8" cy="442.7" r="0.6" opacity="0.6"/><circle cx="396.7" cy="457.3" r="1.4" opacity="0.8"/><circle cx="64.2" cy="443.3" r="1.2" opacity="0.8"/><circle cx="291.3" cy="162.6" r="0.7" opacity="0.6"/><circle cx="171.1" cy="98.3" r="0.6" opacity="0.6"/><circle cx="10.6" cy="291" r="0.8" opacity="0.6"/><circle cx="405.7" cy="367.5" r="1" opacity="0.7"/><circle cx="231.2" cy="630.8" r="0.8" opacity="0.6"/><circle cx="124.3" cy="105.2" r="1.4" opacity="0.8"/><circle cx="387.7" cy="672.4" r="1.4" opacity="0.8"/><circle cx="182.9" cy="486.4" r="0.7" opacity="0.6"/><circle cx="54.8" cy="144.5" r="1" opacity="0.7"/><circle cx="215.4" cy="490.7" r="1" opacity="0.7"/><circle cx="366.5" cy="171.2" r="0.8" opacity="0.6"/><circle cx="466.5" cy="235" r="1.2" opacity="0.8"/><circle cx="263.7" cy="596.2" r="1.2" opacity="0.8"/><circle cx="411.8" cy="606.2" r="0.7" opacity="0.6"/><circle cx="132.7" cy="606.1" r="0.7" opacity="0.6"/><circle cx="415.2" cy="151.6" r="0.8" opacity="0.6"/><circle cx="207.4" cy="99.1" r="0.6" opacity="0.6"/><circle cx="158.2" cy="613.4" r="1.2" opacity="0.8"/><circle cx="451.5" cy="408.5" r="0.8" opacity="0.6"/><circle cx="323.5" cy="177.6" r="1.2" opacity="0.8"/><circle cx="90.4" cy="688.9" r="0.8" opacity="0.6"/><circle cx="422.6" cy="318.2" r="0.7" opacity="0.6"/><circle cx="346.9" cy="199.1" r="1.2" opacity="0.8"/><circle cx="221.3" cy="517" r="0.8" opacity="0.6"/><circle cx="101.2" cy="200.7" r="1.2" opacity="0.8"/><circle cx="78.5" cy="519.3" r="0.7" opacity="0.6"/><circle cx="266.4" cy="125.6" r="1" opacity="0.7"/><circle cx="241.6" cy="478.9" r="0.6" opacity="0.6"/><circle cx="110.5" cy="652.1" r="1.4" opacity="0.8"/></g><g fill="#b07a14"><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(62 150) scale(0.75)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(472 300) scale(0.6)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(40 452) scale(0.5)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(300 520) scale(0.8)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(330 640) scale(0.55)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(150 618) scale(0.45)"/></g><path d="M210 540L207 568L170 578L165 552ZM165 552L135 548L107 544L80 556" fill="none" stroke="#b8913a" stroke-width=".55" opacity=".7"/><g fill="#b07a14"><circle cx="210" cy="540" r="1.7"/><circle cx="207" cy="568" r="1.5"/><circle cx="170" cy="578" r="1.4"/><circle cx="165" cy="552" r="1.2"/><circle cx="135" cy="548" r="1.6"/><circle cx="107" cy="544" r="1.6"/><circle cx="80" cy="556" r="1.5"/></g><path d="M418 512L460.3 560M418 512L465.3 574M418 512L449.9 560.4" fill="none" stroke="url(#jr-g-tail)" stroke-width="1.1" stroke-linecap="round"/><circle cx="418" cy="512" r="2.4" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".5"/></symbol>
+    <symbol id="jr-sky" viewBox="0 0 500 700"><ellipse cx="250" cy="292" rx="150" ry="95" fill="url(#jr-g-sun)"/><g fill="none" stroke="#b8913a" stroke-width=".7" opacity=".55" transform="rotate(-14 250 292)"><ellipse cx="250" cy="292" rx="95" ry="34.2"/><ellipse cx="250" cy="292" rx="135" ry="48.6"/><ellipse cx="250" cy="292" rx="182" ry="65.5"/><ellipse cx="250" cy="292" rx="230" ry="82.8"/><ellipse cx="250" cy="292" rx="288" ry="103.7"/><ellipse cx="250" cy="292" rx="350" ry="126"/></g><g><g><animateMotion dur="120s" begin="-60s" repeatCount="indefinite" path="M381 259.3A135 48.6 -14 1 0 119 324.7A135 48.6 -14 1 0 381 259.3"/><circle r="3.3" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".6"/></g><g><animateMotion dur="180s" begin="-69.8s" repeatCount="indefinite" path="M426.6 248A182 65.5 -14 1 0 73.4 336A182 65.5 -14 1 0 426.6 248"/><circle r="9" fill="none" stroke="#b8913a" stroke-width=".5" opacity=".7"/><circle r="3.9" fill="#3c5f96" stroke="#2c4a86" stroke-width=".5"/><path d="M-2.6 -.4q2.4 -1.2 4.6 .4" fill="none" stroke="rgb(121,158,49)" stroke-width="1.2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="14s" repeatCount="indefinite"/><circle cx="6.4" cy="-6.4" r="1.2" fill="#b8913a"/></g></g><g><animateMotion dur="300s" begin="-10.5s" repeatCount="indefinite" path="M473.2 236.4A230 82.8 -14 1 0 26.8 347.6A230 82.8 -14 1 0 473.2 236.4"/><circle r="2.9" fill="rgb(176,36,24)" opacity=".85"/></g><g><animateMotion dur="600s" begin="-373.1s" repeatCount="indefinite" path="M529.4 222.3A288 103.7 -14 1 0 -29.4 361.7A288 103.7 -14 1 0 529.4 222.3"/><circle r="8.2" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".6"/><path d="M-7.6 -2.6h15.2M-8.1 1.2h16.2M-6.4 4.6h12.8" stroke="#c9822c" stroke-width="1.3" opacity=".75"/><ellipse cx="2.6" cy="2.4" rx="1.8" ry="1.1" fill="rgb(176,36,24)" opacity=".6"/></g><g><animateMotion dur="900s" begin="-124.7s" repeatCount="indefinite" path="M589.6 207.3A350 126 -14 1 0 -89.6 376.7A350 126 -14 1 0 589.6 207.3"/><g transform="rotate(-18)"><path d="M-14 0a14 4.2 0 0 1 28 0" fill="none" stroke="#b07a14" stroke-width="1.1"/><circle r="6" fill="#e2bd5c" stroke="#b07a14" stroke-width=".6"/><path d="M-14 0a14 4.2 0 0 0 28 0" fill="none" stroke="#b07a14" stroke-width="1.1"/></g></g></g><g fill="#b8913a"><circle cx="60.4" cy="368.4" r="0.6" opacity="0.6"/><circle cx="325.1" cy="565.5" r="1.4" opacity="0.8"/><circle cx="445.7" cy="200.1" r="0.7" opacity="0.6"/><circle cx="176.3" cy="197.4" r="0.8" opacity="0.6"/><circle cx="340.4" cy="136" r="1.4" opacity="0.8"/><circle cx="173.3" cy="130.1" r="1.4" opacity="0.8"/><circle cx="423" cy="345.2" r="0.7" opacity="0.6"/><circle cx="83.8" cy="616.9" r="0.8" opacity="0.6"/><circle cx="464" cy="328.8" r="1" opacity="0.7"/><circle cx="87.4" cy="564.8" r="0.8" opacity="0.6"/><circle cx="450.5" cy="562.9" r="1.2" opacity="0.8"/><circle cx="415.8" cy="551.8" r="0.7" opacity="0.6"/><circle cx="424.4" cy="127.1" r="1" opacity="0.7"/><circle cx="133" cy="148.9" r="1" opacity="0.7"/><circle cx="93.8" cy="442.7" r="0.6" opacity="0.6"/><circle cx="396.7" cy="457.3" r="1.4" opacity="0.8"/><circle cx="64.2" cy="443.3" r="1.2" opacity="0.8"/><circle cx="291.3" cy="162.6" r="0.7" opacity="0.6"/><circle cx="171.1" cy="98.3" r="0.6" opacity="0.6"/><circle cx="10.6" cy="291" r="0.8" opacity="0.6"/><circle cx="405.7" cy="367.5" r="1" opacity="0.7"/><circle cx="231.2" cy="630.8" r="0.8" opacity="0.6"/><circle cx="124.3" cy="105.2" r="1.4" opacity="0.8"/><circle cx="387.7" cy="672.4" r="1.4" opacity="0.8"/><circle cx="182.9" cy="486.4" r="0.7" opacity="0.6"/><circle cx="54.8" cy="144.5" r="1" opacity="0.7"/><circle cx="215.4" cy="490.7" r="1" opacity="0.7"/><circle cx="366.5" cy="171.2" r="0.8" opacity="0.6"/><circle cx="466.5" cy="235" r="1.2" opacity="0.8"/><circle cx="263.7" cy="596.2" r="1.2" opacity="0.8"/><circle cx="411.8" cy="606.2" r="0.7" opacity="0.6"/><circle cx="132.7" cy="606.1" r="0.7" opacity="0.6"/><circle cx="415.2" cy="151.6" r="0.8" opacity="0.6"/><circle cx="207.4" cy="99.1" r="0.6" opacity="0.6"/><circle cx="158.2" cy="613.4" r="1.2" opacity="0.8"/><circle cx="451.5" cy="408.5" r="0.8" opacity="0.6"/><circle cx="323.5" cy="177.6" r="1.2" opacity="0.8"/><circle cx="90.4" cy="688.9" r="0.8" opacity="0.6"/><circle cx="422.6" cy="318.2" r="0.7" opacity="0.6"/><circle cx="346.9" cy="199.1" r="1.2" opacity="0.8"/><circle cx="221.3" cy="517" r="0.8" opacity="0.6"/><circle cx="101.2" cy="200.7" r="1.2" opacity="0.8"/><circle cx="78.5" cy="519.3" r="0.7" opacity="0.6"/><circle cx="266.4" cy="125.6" r="1" opacity="0.7"/><circle cx="241.6" cy="478.9" r="0.6" opacity="0.6"/><circle cx="110.5" cy="652.1" r="1.4" opacity="0.8"/></g><g fill="#b07a14"><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(62 150) scale(0.75)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(472 300) scale(0.6)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(40 452) scale(0.5)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(300 520) scale(0.8)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(330 640) scale(0.55)"/><path d="M0-7C.9-1.2 1.2-.9 7 0C1.2.9.9 1.2 0 7C-.9 1.2-1.2.9-7 0C-1.2-.9-.9-1.2 0-7Z" transform="translate(150 618) scale(0.45)"/></g><path d="M209.3 540L210.7 569.5L169.7 584.3L152.7 566ZM152.7 566L122.2 571.8L98.7 577.5L80 608.4" fill="none" stroke="#b8913a" stroke-width=".55" opacity=".7"/><g fill="#b07a14"><circle cx="209.3" cy="540" r="1.8"/><circle cx="210.7" cy="569.5" r="1.5"/><circle cx="169.7" cy="584.3" r="1.5"/><circle cx="152.7" cy="566" r="1.1"/><circle cx="122.2" cy="571.8" r="1.8"/><circle cx="98.7" cy="577.5" r="1.6"/><circle cx="80" cy="608.4" r="1.7"/></g><path d="M418 512L460.3 560M418 512L465.3 574M418 512L449.9 560.4" fill="none" stroke="url(#jr-g-tail)" stroke-width="1.1" stroke-linecap="round"/><circle cx="418" cy="512" r="2.4" fill="rgb(245,194,66)" stroke="#b07a14" stroke-width=".5"/></symbol>
   </defs>
   <g id="draw-cloud-spread"></g>
   <g id="draw-cloud-portrait"></g>
   <g id="draw-cloud-mini"></g>
+  <!-- the habit cup and its gold ball for the week's line (paintHabits), the same as the cups of the day pages (.hb i) -->
+  <radialGradient id="g-cup" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe3c6"/></radialGradient>
+  <radialGradient id="g-ball" cx=".34" cy=".28" r=".75"><stop offset="0" stop-color="#fffbe2"/><stop offset=".18" stop-color="#f7dc8a"/><stop offset=".48" stop-color="#d9ad4c"/><stop offset=".78" stop-color="#a6762a"/><stop offset="1" stop-color="#6e4812"/></radialGradient>
   <g id="draw-habits"></g>
   <g id="draw-trend"></g>
 </svg>
@@ -1957,7 +1997,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <!-- the five day tabs: filled from the entries (bright = written, dots = morning / evening, raised = the open day) -->
       <div class="reg" id="reg" aria-label="Die letzten fünf Tage"></div>
       <!-- the left register tab: contents - all 365 days and the parts of the book -->
-      <div class="reg l" id="regToc"><button class="has" id="tocBtn" aria-label="Inhalt öffnen"><span>Inhalt</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h11"/></svg></button></div>
+      <!-- the tabs on the left: the contents, then the settings, the introduction and "Mein Jahr" (Doc, 02.12.2026: "mach da auch
+           Einstellungen und Einführung und 2027"); pressed on their own pages they turn back to the open day -->
+      <div class="reg l" id="regToc"><button class="has" id="tocBtn" data-back="toc1 toc2" aria-label="Inhalt öffnen"><span>Inhalt</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h11"/></svg></button><button class="has wide" data-go="set1" data-back="set1 set2" aria-label="Einstellungen öffnen"><span>Einstellungen</span><svg viewBox="0 0 20 14" aria-hidden="true"><circle cx="10" cy="7" r="3.7"/><circle cx="10" cy="7" r="1.1"/><path d="M13.4 8.4L15.2 9.1M11.4 10.4L12.1 12.2M8.6 10.4L7.9 12.2M6.6 8.4L4.8 9.1M6.6 5.6L4.8 4.9M8.6 3.6L7.9 1.8M11.4 3.6L12.1 1.8M13.4 5.6L15.2 4.9"/></svg></button><button class="has wide" data-go="intro1" data-back="intro1 intro2 intro3 intro4 intro5 intro6" aria-label="Einführung öffnen"><span>Einführung</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5 3.2C5 2.2 8 2.3 10 3.7C12 2.3 15 2.2 17.5 3.2V11.6C15 10.7 12 10.8 10 12.2C8 10.8 5 10.7 2.5 11.6Z M10 3.7V12.2"/></svg></button><button class="has" id="jahrBtn" data-go="jahrL" data-back="jahrL jahrR" aria-label="Mein Jahr öffnen"><span>2027</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M10.0 1.5L11.5 5.4L15.6 5.6L12.4 8.2L13.5 12.2L10.0 9.9L6.5 12.2L7.6 8.2L4.4 5.6L8.5 5.4Z"/></svg></button></div>
       <div id="flipHost"></div>
       <!-- the flap closure of the closed book: a click folds it open to the right, then the cover turns -->
       <div class="clasp" id="clasp"><button class="clasp-flip" id="claspBtn" aria-label="Buch öffnen"><span class="clasp-wob"><span class="f front"></span><span class="f back"></span></span></button></div>
@@ -2073,7 +2115,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 
 <template id="tpl-jahrR">
   <div class="pg paper"><div class="in jahr">
-    <div class="lbl jr-top2">Vorhaben</div>
+    <!-- "Meine Vorhaben", centred and as big as the label opposite (Doc, 02.12.2026: "Meine Vorhaben und zentriert") -->
+    <div class="lbl jr-top">Meine Vorhaben</div>
     <p class="q-t jr-q"><span class="tx">Das nehme ich mir vor&nbsp;…</span></p>
     <ul class="jr-list" data-plan-list></ul>
     <div class="ft r"><span class="pn"></span><span>Mein Jahr</span></div>
@@ -2447,7 +2490,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   <div class="pg paper"><div class="in">
     <div class="lbl">Gewohnheiten · Woche 47</div>
     <p class="wk-how">Abhaken auf den Tagesseiten – jeder Kreis führt dich hin.</p>
-    <div class="svgbox"><svg viewBox="0 8 500 167" aria-label="Gewohnheiten der Woche, von Hand abgehakt"><use href="#draw-habits"/></svg></div>
+    <div class="svgbox"><svg viewBox="0 8 500 167" aria-label="Die Gewohnheit jedes Tages dieser Woche, abgehakt am Abend"><use href="#draw-habits"/></svg></div>
     <div class="lbl">Die Woche in Worten</div>
     <div class="svgbox cl"><svg viewBox="0 0 800 216" aria-label="Wörter der Woche, gemalt (Beispiel)"><use href="#draw-cloud-mini"/></svg></div>
     <div class="lbl gl">Gedanke der Woche 48 · ab Montag</div>
@@ -2957,7 +3000,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      One row in Doc's account: grateful_buch, key jahr:<year>, data { items: [{ id, t, done, at }] } - t the line, done ticked,
      at the day it was ticked (supabase/migrations/20261202_grateful_buch_jahr.sql allows that key). Until the account answers
      (no session, offline at the start) the list stays in this browser and goes up the first time it does.
-     Every change is an operation (add, text, done, del), kept until it is stored: a save reads the row as the server has it
+     Every change is an operation (add, text, done, del, move), kept until it is stored: a save reads the row as the server has it
      now, replays the waiting operations on it and writes it back, and reading again (back at the tab, every few minutes)
      puts them on top of what it read - so a tab left open never writes an old list over a newer one, and lines added in
      two places are both kept. */
@@ -2974,6 +3017,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       if (o.op === 'add') { if (i < 0) out.push({ id: o.id, t: o.t, done: false }); return; }
       if (i < 0) return;
       if (o.op === 'del') out.splice(i, 1);
+      else if (o.op === 'move') {
+        /* behind the line it was put after ('' = first); that line gone meanwhile: at the place it was put (i) */
+        const [it] = out.splice(i, 1);
+        let j = o.after ? out.findIndex(x => x.id === o.after) + 1 : 0;
+        if (o.after && !j) j = Math.min(o.i || 0, out.length);
+        out.splice(j, 0, it);
+      }
       else if (o.op === 'text') out[i].t = o.t;
       else if (o.op === 'done') { out[i].done = o.v; if (o.v) out[i].at = o.at; else delete out[i].at; }
     });
@@ -3052,6 +3102,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
   /* a line's tick: the habit cup of the evening page (gold rim, a gold ball in it when done - see .hb i) */
   const JR_BOX = '<i></i>';
+  /* the grip to move a line: six small dots, in the ochre of the labels */
+  const JR_GRIP = '<svg viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2.6" cy="3" r="1.3"/><circle cx="7.4" cy="3" r="1.3"/>'
+    + '<circle cx="2.6" cy="8" r="1.3"/><circle cx="7.4" cy="8" r="1.3"/><circle cx="2.6" cy="13" r="1.3"/><circle cx="7.4" cy="13" r="1.3"/></g></svg>';
   const JR_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5 12H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   /* the line itself: a textarea of one row that grows by whole rules as the text wraps (field-sizing, else growLine);
      Enter never makes a new paragraph, it stores the line */
@@ -3062,7 +3115,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   function planLine(id) {
     const li = document.createElement('li');
     li.className = 'jr-it'; li.dataset.id = id;
-    li.innerHTML = '<button class="jr-box" type="button">' + JR_BOX + '</button>' + jrField('Vorhaben') + '<span class="jr-at"></span>';
+    li.innerHTML = '<button class="jr-box" type="button">' + JR_BOX + '</button>' + jrField('Vorhaben') + '<span class="jr-at"></span>'
+      + '<span class="jr-grip" title="Ziehen zum Verschieben (im Text: ⌥ ↑ / ↓)">' + JR_GRIP + '</span>';
     return li;
   }
   function planNewLine() {
@@ -3107,6 +3161,50 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     });
   }
   const planLineOf = el => el && el.closest ? el.closest('.jr-it') : null;
+  /* ---------- reordering (Doc, 02.12.2026: "mach die Entries verschiebbar y") ----------
+     A line is dragged up or down by its grip at the right end - mouse, finger or pen (pointer events; the book's keepEvent
+     keeps the press from the page flip). The other lines make room as it passes, and on release it lands there: one 'move'
+     operation (after = the line it now follows, '' = first; i = its place, in case that line is gone meanwhile), stored like
+     every other change. In a line's field Alt + ↑ / ↓ moves it by one, for the keyboard. */
+  function planMove(id, to) {
+    const others = plan.filter(x => x.id !== id);
+    if (!plan.some(x => x.id === id) || to < 0 || to > others.length) return;
+    planDo({ op: 'move', id, after: to ? others[to - 1].id : '', i: to });
+  }
+  let jrDrag = null;
+  document.addEventListener('pointerdown', e => {
+    const g = e.target.closest && e.target.closest('.jr-grip');
+    if (!g || jrDrag || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const li = g.closest('.jr-it[data-id]'), ul = li && li.parentElement; if (!li) return;
+    e.preventDefault();
+    const rows = [...ul.querySelectorAll('.jr-it[data-id]')], from = rows.indexOf(li);
+    const tops = rows.map(r => r.offsetTop), hs = rows.map(r => r.offsetHeight), last = rows.length - 1;
+    jrDrag = { g, li, ul, rows, from, to: from, y0: e.clientY, h: hs[from],
+      mids: rows.map((r, k) => tops[k] + hs[k] / 2), min: tops[0] - tops[from], max: tops[last] + hs[last] - tops[from] - hs[from] };
+    try { g.setPointerCapture(e.pointerId); } catch (err) { }
+    ul.classList.add('sorting'); li.classList.add('lift');
+  });
+  document.addEventListener('pointermove', e => {
+    const d = jrDrag; if (!d || !e.isPrimary) return;
+    const dy = Math.max(d.min, Math.min(d.max, e.clientY - d.y0)), mid = d.mids[d.from] + dy;
+    d.to = d.mids.filter((m, k) => k !== d.from && m < mid).length;
+    d.li.style.transform = 'translateY(' + dy + 'px)';
+    d.rows.forEach((r, k) => {
+      if (k === d.from) return;
+      const shift = d.from < d.to && k > d.from && k <= d.to ? -d.h : d.to < d.from && k >= d.to && k < d.from ? d.h : 0;
+      r.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+    });
+  });
+  function jrDrop(e) {
+    const d = jrDrag; if (!d || (e && !e.isPrimary)) return;
+    jrDrag = null;
+    d.ul.classList.add('settle'); d.ul.classList.remove('sorting'); d.li.classList.remove('lift');
+    d.rows.forEach(r => { r.style.transform = ''; });
+    if (e && e.type === 'pointerup' && d.to !== d.from) planMove(d.li.dataset.id, d.to);
+    requestAnimationFrame(() => requestAnimationFrame(() => d.ul.classList.remove('settle')));
+  }
+  document.addEventListener('pointerup', jrDrop);
+  document.addEventListener('pointercancel', jrDrop);
   /* a line's text: stored a moment after the last key, at once when it is left; left empty, the line is gone */
   function planText(id, v, leaving) {
     clearTimeout(planTyping[id]);
@@ -3148,6 +3246,17 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   document.addEventListener('keydown', e => {
     const t = e.target; if (!t.matches || !t.matches('.jr-tx') || e.isComposing) return;
     const li = planLineOf(t);
+    if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && li && li.dataset.id) {
+      e.preventDefault(); e.stopPropagation();
+      const id = li.dataset.id, k = plan.findIndex(x => x.id === id), at = t.selectionStart;
+      if (k < 0) return;
+      planText(id, t.value, false);   /* what was typed goes along */
+      planMove(id, k + (e.key === 'ArrowUp' ? -1 : 1));
+      /* the line may have been taken out of the page and put back: the caret stays where it was */
+      const nt = document.querySelector('.jr-it[data-id="' + id + '"] .jr-tx');
+      if (nt && document.activeElement !== nt) { nt.focus({ preventScroll: true }); nt.setSelectionRange(at, at); }
+      return;
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       if (li && !li.dataset.id) planAdd(t); else t.blur();
@@ -3505,7 +3614,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* StPageFlip prevents mousedown on everything except a/button - let fields and controls keep their events */
   /* select too: without it the flip library ate the press on the birthday's "Tag" and "Monat" and the list opened only now
      and then (Doc, 02.12.2026: "Tag Monat lassen sich nicht doll clicken") */
-  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .mic, input, select')) e.stopPropagation(); };
+  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .mic, input, select, .jr-grip')) e.stopPropagation(); };
   document.addEventListener('mousedown', keepEvent, true);
   document.addEventListener('touchstart', keepEvent, { capture: true, passive: true });
   /* A press anywhere outside the writing leaves the field, as Escape does (Doc, 30.11.2026: "Wenn ich irgendwo hinklicke,
@@ -3677,62 +3786,33 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       '<g filter="url(#f-pencil)">' + deco + '</g>' + small;
   }
 
-  /* rows: [name, ticks of Mo-So, day page that ticks it ('morgen' | 'abend'), habit index]; days: the seven dates, null where a
-     circle leads nowhere (future, other year); focus: the habit of each of the seven days (FOCUS, -1 outside the year) - its
-     circle is drawn in ink, the other five pale; a tick is gold either way (the six-habit days before 30.11.2026 keep theirs) */
-  function paintHabits(rows, days, focus) {
-    const D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-    const x0 = 196, dx = 43, r = mulberry32(77);
-    let s = '<g filter="url(#f-wc)">' + stain(x0 + 6 * dx, 100, 22, 78, '245,194,66', r, 10) + '</g>';
-    s += D.map((d, i) => '<text x="' + (x0 + i * dx) + '" y="22" font-family="Arial" font-size="15" fill="#6d6250" text-anchor="middle">' + d + '</text>').join('');
-    let marks = '';
-    /* six habits since 24.11.2026: the rows closer and the names smaller, so they still fit the box */
-    const many = rows.length > 3, y0 = many ? 44 : 62, dy = many ? 22.5 : 46, fs = many ? 21 : 27, cr = many ? 19 : 27;
-    let pale = '';
-    rows.forEach(([name, v, , hn], ri) => {
-      const y = y0 + ri * dy;
-      s += '<text x="6" y="' + (y + (many ? 6 : 8)) + '" font-family="Caveat" font-weight="600" font-size="' + fs + '" fill="' + INK.ink + '">' + esc(name) + '</text>';
-      if (window.rough) {
-        const gen = rough.generator();
-        v.forEach((on, i) => {
-          const cx = x0 + i * dx, mine = !focus || focus[i] === hn;
-          const ring = roughPaths(gen.circle(cx, y, cr, on
-            /* done in gold, like the gold balls of the day pages (Doc, 24.11.2026: "kein grünes Check, sondern ... golden") */
-            ? { stroke: '#9a6f1c', strokeWidth: 1.3, roughness: 1.3, fill: 'rgba(214,166,58,.9)', fillStyle: 'hachure', hachureGap: 3.2, fillWeight: 1.2, seed: 100 + ri * 10 + i }
-            : focus && mine ? { stroke: INK.ink, strokeWidth: 1.7, roughness: 1.1, seed: 100 + ri * 10 + i }
-              : { stroke: INK.lead, strokeWidth: 1, roughness: 1.1, seed: 100 + ri * 10 + i }));
-          if (on || mine) marks += ring; else pale += ring;
-        });
-      }
+  /* the week's habits on its Sunday spread, one line of the seven days (Doc, 02.12.2026, on the old chart of six habits by
+     seven days: "das passt nicht mehr so recht oder? Anders?" - "ja, bau das"): since 30.11.2026 every day has one habit
+     (FOCUS), so under each weekday stands that day's habit in the writer's blue hand, under it the gold-rimmed habit cup of
+     the evening page with a gold ball when it was ticked, and below how many of the seven were. A cup of a past day or today
+     turns the book to that evening (click handler at goPage); a day still to come stands pale, without a link.
+     days: the seven dates; focus: the habit of each (-1 outside the year); ticked: 1 where it was ticked; link: the date
+     where the cup leads somewhere, else null */
+  const cupCtx = document.createElement('canvas').getContext('2d');
+  function paintHabits(days, focus, ticked, link) {
+    const D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], X = i => 36 + i * 71.3, r = mulberry32(77);
+    let s = '<g filter="url(#f-wc)">' + stain(X(6), 90, 24, 70, '245,194,66', r, 10) + '</g>', hits = '';
+    cupCtx.font = '600 21px Caveat';
+    days.forEach((dd, i) => {
+      const x = X(i), f = focus[i], word = f >= 0 ? FOCUS_WORD[f] : '–', later = !link[i];
+      s += '<text x="' + x + '" y="30" font-family="Arial" font-size="15" fill="#6d6250" text-anchor="middle">' + D[i] + '</text>';
+      /* a long word keeps to its column (Freundschaft beside Achtsamkeit) */
+      const fit = cupCtx.measureText(word).width > 66 ? ' textLength="66" lengthAdjust="spacingAndGlyphs"' : '';
+      s += '<text x="' + x + '" y="74" font-family="Caveat" font-weight="600" font-size="21" fill="' + INK.ink + '" text-anchor="middle"' + fit + (later ? ' opacity=".45"' : '') + '>' + esc(word) + '</text>';
+      s += '<g' + (later ? ' opacity=".55"' : '') + '><circle cx="' + x + '" cy="110" r="11.8" fill="none" stroke="rgba(184,145,58,.45)" stroke-width=".8"/>'
+        + '<circle cx="' + x + '" cy="110" r="10" fill="url(#g-cup)" stroke="#b8913a" stroke-width="1.3"/>'
+        + (ticked[i] ? '<circle cx="' + x + '" cy="110.4" r="8.1" fill="url(#g-ball)"/>' : '') + '</g>';
+      if (link[i]) hits += '<circle class="wk-go" data-go="abend@' + dd + '" cx="' + x + '" cy="110" r="17"><title>' + esc(word) + ' · ' + D[i] + ' '
+        + +dd.slice(8) + '.' + +dd.slice(5, 7) + '. – zur Abendseite</title></circle>';
     });
-    if (pale) marks = '<g opacity=".28">' + pale + '</g>' + marks;
-    /* where each habit is ticked (Doc, 29.11.2026, on this page: "wie geht das?" - "das muss klarer werden"): the sun or the
-       moon of the day pages' heads beside each group of rows, and every circle of a past day or today turns the book to
-       that day's morning or evening page (click handler at goPage). The hit circles lie on top, invisible until hovered. */
-    let icons = '', hits = '';
-    rows.forEach(([, , part], ri) => {
-      if (!part || (ri > 0 && rows[ri - 1][2] === part)) return;
-      let n = 1; while (rows[ri + n] && rows[ri + n][2] === part) n++;
-      const yc = y0 + (ri + (n - 1) / 2) * dy, h = many ? 30 : 40, w = part === 'morgen' ? h * 276.5 / 287.7 : h * 94.8 / 121.2;
-      /* whole file names, so tools/tagebuch_pages.py finds them for the app's mirror */
-      icons += '<image href="' + (part === 'morgen' ? 'img/sonne-holzschnitt.svg' : 'img/mond-holzschnitt.svg') + '" x="' + f1(x0 - dx - w / 2) + '" y="' + f1(yc - h / 2) + '" width="' + f1(w) + '" height="' + f1(h) + '"/>';
-      /* a pencilled brace in front of it, so the icon reads as the group's, not as one row's */
-      if (n > 1 && window.rough) {
-        const bx = x0 - dx - w / 2 - 12, a = y0 + ri * dy - fs * 0.42, b = y0 + (ri + n - 1) * dy + fs * 0.42, m = (a + b) / 2, k = 5;
-        const p = (...v) => v.map(f1).join(' ');
-        marks += roughPaths(rough.generator().path('M' + p(bx - k, a) + ' Q' + p(bx, a, bx, a + k) + ' L' + p(bx, m - k) + ' Q' + p(bx, m, bx + k, m) +
-          ' Q' + p(bx, m, bx, m + k) + ' L' + p(bx, b - k) + ' Q' + p(bx, b, bx - k, b), { stroke: INK.lead, strokeWidth: 1, roughness: .5, seed: 170 + ri }));
-      }
-    });
-    if (days) rows.forEach(([name, , part, hn], ri) => {
-      if (!part) return;
-      days.forEach((dd, i) => {
-        if (!dd || (focus && focus[i] !== hn)) return;   /* only the day's habit leads to its page, where it is ticked */
-        hits += '<circle class="wk-go" data-go="' + part + '@' + dd + '" cx="' + (x0 + i * dx) + '" cy="' + f1(y0 + ri * dy) + '" r="' + f1(Math.min(dx, dy) / 2) + '">' +
-          '<title>' + esc(name) + ' · ' + D[i] + ' ' + +dd.slice(8) + '.' + +dd.slice(5, 7) + '. – ' + (part === 'morgen' ? 'zur Morgenseite' : 'zur Abendseite') + '</title></circle>';
-      });
-    });
-    return s + icons + '<g filter="url(#f-pencil)">' + marks + '</g>' + hits;
+    const n = ticked.filter(Boolean).length;
+    s += '<text x="250" y="156" font-family="Orbitron" font-weight="700" font-size="10.5" letter-spacing="2.6" fill="' + INK.ochre + '" text-anchor="middle">' + n + ' VON 7 GESCHAFFT</text>';
+    return s + hits;
   }
 
   function paintAll() {
@@ -3964,8 +4044,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         if (lbls[0]) lbls[0].textContent = 'Gewohnheiten · Woche ' + wk;
         const svgs = d.querySelectorAll('.svgbox svg');
         const wdays = Array.from({ length: 7 }, (_, j) => addDays(k, j - 6));
-        if (svgs[0]) svgs[0].innerHTML = paintHabits(HABIT_ORDER.map(n => [FOCUS_WORD[n], wdays.map(dd => dd.startsWith(YEAR + '-') && (local.habits[dd] || [])[n] ? 1 : 0), HABIT_PAGE[n], n]),
-          wdays.map(dd => dd.startsWith(YEAR + '-') && dd <= TODAY ? dd : null), wdays.map(focusOf));
+        const wfocus = wdays.map(focusOf);
+        if (svgs[0]) svgs[0].innerHTML = paintHabits(wdays, wfocus,
+          wdays.map((dd, j) => wfocus[j] >= 0 && dd.startsWith(YEAR + '-') && (local.habits[dd] || [])[wfocus[j]] ? 1 : 0),
+          wdays.map((dd, j) => wfocus[j] >= 0 && dd.startsWith(YEAR + '-') && dd <= TODAY ? dd : null));
         /* the line under the heading says how the week works; the tap only where a circle leads somewhere */
         setText(d, '.wk-how', 'Jeden Tag eine im Blick, abends abgehakt' + (wdays[0] <= TODAY ? ' – ihr Kreis führt dich hin.' : '.'));
         const words = wordCounts(days).slice(0, 12);
@@ -4117,6 +4199,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     /* the day tabs slide together with the turning page, whatever started the turn (tab, contents, arrow keys) */
     const dest = SEQ[mode][chain !== null ? chain : t];
     if (dest && DAYPAGE.has(dest.kind) && dest.key !== regDay) { regDay = dest.key; renderReg(); }
+    markTabs(chain !== null ? chain : t);   /* the tabs on the left: the gold goes to the destination as the turn starts */
     if (t === stepTarget(false)) pf.flipNext(); else if (t === stepTarget(true)) pf.flipPrev(); else pf.flip(t);
     /* the phone turns back with the page curl now (gentleCorners); should the library still refuse a turn back there,
        a short fade takes its place */
@@ -4129,7 +4212,21 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
   /* D: the closed book turned to the side (setTurn); turnAfter = turn as soon as the closing book has landed on its cover */
   let turned = false, turnAfter = false, turnT = 0, turnEat = 0;
+  /* the tab on the left whose pages are open shines gold, like the open day's tab (Doc, 02.12.2026: "wenn selektiert gold");
+     on the desk both pages of the spread count (the cover alone, then pairs). While a page turns, the tab of the page it
+     turns to: the gold fades in (and the old one out) during the turn, not after it ("das Gold während des Blätterns
+     einfaden" - CSS: as long as the turn) */
+  function markTabs(to) {
+    const moving = target !== null && (state === 'flipping' || state === 'user_fold');
+    const seq = SEQ[mode] || [], at = to !== undefined ? to : moving ? (chain !== null ? chain : target) : idx, ks = [(seq[at] || {}).kind];
+    if (mode === 'desk' && at > 0) ks.push((seq[at % 2 ? at + 1 : at - 1] || {}).kind);
+    $$('#regToc button').forEach(b => b.classList.toggle('sel', ks.some(k => b.dataset.back.split(' ').includes(k))));
+    /* one tab is the selected one: while a tab on the left shines, the day on the right is only tinted (Doc, 02.12.2026:
+       "wenn 2027 rechts zwar gelblich aber nicht als wäre selektiert") */
+    const reg = $('#reg'); if (reg) reg.classList.toggle('away', !!$('#regToc button.sel'));
+  }
   function updateStage() {
+    markTabs();
     const last = SEQ[mode].length - 1;
     const moving = target !== null && (state === 'flipping' || state === 'user_fold');
     stage.classList.toggle('closed-front', mode === 'desk' && (idx === 0 || (moving && target === 0)));
@@ -5000,6 +5097,16 @@ ${edge}
     renderTocPages();
     goPage('toc1');
   });
+  /* the other tabs on the left: the settings, the introduction, "Mein Jahr" (its year from PLAN_YEAR); pressed on one of
+     their own pages they turn back to the open day, like the contents tab */
+  $('#jahrBtn span').textContent = String(PLAN_YEAR);
+  /* the planets of "Mein Jahr" stand still for someone who asked the system for less motion (SMIL knows no media query) */
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const sky = document.getElementById('jr-sky'); if (sky && sky.ownerSVGElement) sky.ownerSVGElement.pauseAnimations(); } } catch (e) { }
+  $$('#regToc [data-go]').forEach(b => b.addEventListener('click', () => {
+    const here = (SEQ[mode][idx] || {}).kind;
+    if (b.dataset.back.split(' ').includes(here)) { goPage('morgen@' + (regDay || TODAY)); return; }
+    goPage(b.dataset.go);
+  }));
   /* the settings are pages now (tpl-set1 / tpl-set2): the gear in the contents turns to them, the turned gear there back */
   const openSettings = () => goPage('set1');
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-gear-back]')) { renderTocPages(); goPage('toc1'); } });
