@@ -13,7 +13,9 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class StepsTest {
     private static final ZoneId BERLIN = ZoneId.of("Europe/Berlin");
@@ -182,6 +184,46 @@ public class StepsTest {
         assertEquals(1000, Steps.mean(7000, 7));
         assertEquals(1429, Steps.mean(10000, 7));   // 1428.57
         assertEquals(0, Steps.mean(500, 0));
+    }
+
+    @Test
+    public void theMeanPerDayCountsOnlyTheDaysWithSteps() {
+        // made-up days (Doc, 02.12.2026: "der Tagesdurchschnitt wohl falsch berechnet"): the phone counted on three of
+        // the days before 02.12. - the mean is theirs, 6.000, not 18.000 / 7 = 2.571 as at first
+        LocalDate today = LocalDate.of(2026, 12, 2);
+        Map<LocalDate, Long> stored = new HashMap<>();
+        stored.put(today.minusDays(1), 4000L);
+        stored.put(today.minusDays(2), 6000L);
+        stored.put(today.minusDays(3), 8000L);
+        assertEquals(6000, Steps.weekMean(stored, today));
+        // today is in it as it stands so far - the mean of the days the list shows (Doc, 02.12.2026: "das stimmt doch
+        // nie" on a mean of only the days before): 2000+4000+6000+8000 = 20000 / 4; the seventh day back is not
+        stored.put(today, 2000L);
+        stored.put(today.minusDays(7), 30000L);
+        assertEquals(5000, Steps.weekMean(stored, today));
+        // a stored 0 (Health Connect gave nothing for the day) is no day with steps either
+        stored.put(today.minusDays(4), 0L);
+        assertEquals(5000, Steps.weekMean(stored, today));
+        // all seven days: the plain mean, rounded - 2000+4000+6000+8000+5000+7000+3001 = 35001 / 7 = 5000.14
+        stored.put(today.minusDays(4), 5000L);
+        stored.put(today.minusDays(5), 7000L);
+        stored.put(today.minusDays(6), 3001L);
+        assertEquals(5000, Steps.weekMean(stored, today));
+        // the next day the window moves on: 03.12. (nothing yet) is left out, 26.11. (3001) drops out -
+        // 7000+5000+8000+6000+4000+2000 = 32000 / 6 = 5333.33
+        assertEquals(5333, Steps.weekMean(stored, today.plusDays(1)));
+        // no day with steps in the week: -1, the tab then shows only the goal
+        assertEquals(-1, Steps.weekMean(new HashMap<>(), today));
+        Map<LocalDate, Long> old = new HashMap<>();
+        old.put(today.minusDays(7), 5000L);
+        assertEquals(-1, Steps.weekMean(old, today));
+        // StepDays hands its days to the same calculation: (4000+6000+8000+2500) / 4 = 5125
+        StepDays kept = new StepDays();
+        kept.put(today.minusDays(1), 4000, today);
+        kept.put(today.minusDays(2), 6000, today);
+        kept.put(today.minusDays(3), 8000, today);
+        kept.put(today, 2500, today);
+        assertEquals(5125, kept.weekMean(today));
     }
 
     @Test

@@ -35,8 +35,8 @@ import java.util.function.Consumer;
  * coroutines and needs compileSdk 36 with AGP 8.9 - neither fits this plain Java app. Below Android 14 the tile says so.
  *
  * The day's value is Health Connect's own sum (StepsRecord.STEPS_COUNT_TOTAL, which takes one source per stretch of
- * time instead of adding phone and watch twice) from local midnight to now; the week is the same sum over the seven
- * days before today, divided by seven.
+ * time instead of adding phone and watch twice) from local midnight to now; the mean per day comes from the stored
+ * days of the list ({@link #weekMean}), not from a sum of the week divided by seven.
  */
 final class Steps {
     static final String PERMISSION = "android.permission.health.READ_STEPS";
@@ -53,11 +53,11 @@ final class Steps {
 
     interface Callback {
         /**
-         * Today's steps from midnight to {@code at} (0 where Health Connect has nothing), the end of Health Connect's
-         * newest step record of today ({@code until}: midnight when there is none - up to there its sum is complete),
-         * and the mean of the seven days before (0 where Health Connect has nothing, -1 when not asked for).
+         * Today's steps from midnight to {@code at} (0 where Health Connect has nothing) and the end of Health
+         * Connect's newest step record of today ({@code until}: midnight when there is none - up to there its sum is
+         * complete). The mean per day is {@link #weekMean}, from the stored days.
          */
-        void onSteps(long today, Instant at, Instant until, long weekMean);
+        void onSteps(long today, Instant at, Instant until);
 
         void onStepsFailed(String why);
     }
@@ -95,6 +95,28 @@ final class Steps {
     /** The mean per day, rounded. */
     static long mean(long total, int days) {
         return days <= 0 ? 0 : Math.round(total / (double) days);
+    }
+
+    /**
+     * The steps per day of the {@link #WEEK_DAYS} days up to and with {@code day}, from the stored days (StepDays, the
+     * numbers of the list of the "Schritte" tab) - the one place for "Tagesdurchschnitt" on the tab and "Ø 7 Tage" in
+     * Verlauf (Doc, 02.12.2026: "der Tagesdurchschnitt wohl falsch berechnet"). Only days with steps count: a day
+     * without a value (not stored, or 0 - before the phone counted, or not given by Health Connect) is left out
+     * instead of counting as 0, so it does not pull the mean down. {@code day} itself is in it, today too, as it stands
+     * so far - the mean of the days the list shows (Doc, 02.12.2026, on a mean of only the days before: "das stimmt
+     * doch nie"). Example (made up): 2.000 today, 4.000, 6.000 and 8.000 on three days before, nothing on the other
+     * three: 5.000, not 20.000 / 7 = 2.857. -1 when none of the seven days has steps.
+     */
+    static long weekMean(Map<LocalDate, Long> stored, LocalDate day) {
+        long total = 0;
+        int n = 0;
+        for (int i = 0; i < WEEK_DAYS; i++) {
+            Long s = stored.get(day.minusDays(i));
+            if (s == null || s <= 0) continue;
+            total += s;
+            n++;
+        }
+        return n == 0 ? -1 : mean(total, n);
     }
 
     /** Whether {@code n} steps reach the day's goal (8.000 counts) - the one place for "Ziel erreicht". */
@@ -210,10 +232,10 @@ final class Steps {
     }
 
     /**
-     * Reads today - and the week with {@code week} -, answers on {@code main} (the UI thread). Call only with the
-     * permission granted and on Android 14 or later.
+     * Reads today, answers on {@code main} (the UI thread). Call only with the permission granted and on Android 14
+     * or later.
      */
-    static void read(Context c, Executor main, boolean week, Callback cb) {
+    static void read(Context c, Executor main, Callback cb) {
         if (!supported()) {
             cb.onStepsFailed("Schritte erst ab Android 14");
             return;
@@ -233,14 +255,7 @@ final class Steps {
                 cb.onStepsFailed(dayError);
                 return;
             }
-            until(hc, main, today, now, until -> {
-                if (!week) {
-                    cb.onSteps(dayTotal, now, until, -1);
-                    return;
-                }
-                sum(hc, main, daysBefore(now, zone, WEEK_DAYS), today, (weekTotal, weekError) ->
-                        cb.onSteps(dayTotal, now, until, weekError != null ? 0 : mean(weekTotal, WEEK_DAYS)));
-            });
+            until(hc, main, today, now, until -> cb.onSteps(dayTotal, now, until));
         });
     }
 

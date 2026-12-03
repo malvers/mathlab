@@ -104,6 +104,11 @@ final class StepDays {
         return days.size();
     }
 
+    /** The mean per day of the seven days up to and with {@code day} that have steps (Steps.weekMean); -1 without any. */
+    long weekMean(LocalDate day) {
+        return Steps.weekMean(days, day);
+    }
+
     /** All days, newest first - the list of the "Schritte" tab. */
     List<Day> newestFirst() {
         List<Day> out = new ArrayList<>();

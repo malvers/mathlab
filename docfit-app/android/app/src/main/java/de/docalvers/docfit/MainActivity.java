@@ -215,7 +215,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private static final long STEPS_REREAD_MS = 60_000, STEPS_REREAD_MIN_MS = 10_000;
     private SensorManager sensors;
     private boolean stepsLiveOn, stepSensorsOn;
-    private long stepsWeekMean, stepsReadAt;
+    private long stepsReadAt;
     // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (LiveSteps),
     // the request for a missing permission, and the list of days (StepDays, kept on the phone)
     private View stepsPage, stepsAsk;
@@ -4218,7 +4218,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * Today's steps anew for the "Schritte" tab: without Health Connect's permission the tab asks for it, with it
-     * today's steps, the week's mean and the days before. Nothing of it leaves the phone.
+     * today's steps and the days before (the mean per day comes from them, Steps.weekMean). Nothing of it leaves the
+     * phone.
      */
     private void refreshSteps() {
         if (stepsBig == null) return;
@@ -4232,10 +4233,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             return;
         }
         stepsReadAt = System.currentTimeMillis();
-        Steps.read(this, getMainExecutor(), true, new Steps.Callback() {
+        Steps.read(this, getMainExecutor(), new Steps.Callback() {
             @Override
-            public void onSteps(long today, Instant at, Instant until, long weekMean) {
-                stepsWeekMean = weekMean;
+            public void onSteps(long today, Instant at, Instant until) {
                 stepsProblem = null;
                 stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
                 keepToday(today, at);
@@ -4332,12 +4332,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 pal.sparks);
     }
 
-    /** Health Connect's sum anew, without the week and quietly: a failure leaves the number as it is. */
+    /** Health Connect's sum anew, without the days before and quietly: a failure leaves the number as it is. */
     private void rereadSteps() {
         stepsReadAt = System.currentTimeMillis();
-        Steps.read(this, getMainExecutor(), false, new Steps.Callback() {
+        Steps.read(this, getMainExecutor(), new Steps.Callback() {
             @Override
-            public void onSteps(long today, Instant at, Instant until, long weekMean) {
+            public void onSteps(long today, Instant at, Instant until) {
                 stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
                 keepToday(today, at);
                 paintSteps();
@@ -4351,8 +4351,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * Once a minute while the "Schritte" tab is on screen: Health Connect again - after midnight with the
-     * week's mean (and the finished day into the list).
+     * Once a minute while the "Schritte" tab is on screen: Health Connect again - after midnight with the days
+     * before (the finished day into the list, the mean per day moves on with it).
      */
     private final Runnable stepsTick = new Runnable() {
         @Override
@@ -4361,7 +4361,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             long now = System.currentTimeMillis();
             if (now - stepsReadAt >= STEPS_REREAD_MIN_MS) {   // not right after a read (resume, tap)
                 if (stepsLive.hasDay(now)) rereadSteps();
-                else refreshSteps();   // a new day: the week's mean moves on too
+                else refreshSteps();   // a new day: the days before and their mean move on too
             }
             ui.removeCallbacks(this);
             ui.postDelayed(this, STEPS_REREAD_MS);
@@ -4622,10 +4622,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
-        // the mean of the seven days before, steps per day (Doc, 02.12.2026: "Ne, macht er Tagesdurchschnitt");
-        // two lines at most, never cut (stepsLine)
+        // the mean per day of the last seven days, today with them (Doc, 02.12.2026: "Ne, macht er
+        // Tagesdurchschnitt"), from the days of the list and only those with steps (Steps.weekMean); none yet: only
+        // the goal. Two lines at most, never cut (stepsLine)
+        long mean = stepDays.weekMean(LocalDate.now());
         stepsLine.setText(stepsProblem != null ? stepsProblem
-                : goal + " · Tagesdurchschnitt " + Steps.number(stepsWeekMean));
+                : mean < 0 ? goal : goal + " · Tagesdurchschnitt " + Steps.number(mean));
     }
 
     /**
@@ -4701,6 +4703,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             if (changed) {
                 saveStepDays();
                 relistStepDays();
+                paintStepsHead();   // the mean per day comes from these days
                 if (tab == TAB_HIST) refreshHist();
             }
         });

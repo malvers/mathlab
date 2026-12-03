@@ -129,9 +129,9 @@ final class Trends {
     }
 
     /**
-     * The mean of the seven days before each day ("Ø 7 Tage", as on the step tile: the day itself is not in it, so
-     * today's unfinished count does not pull it down), oldest first - only where all seven days are stored; a gap in
-     * the days gives no point rather than a mean of fewer days.
+     * The mean of the seven days up to and with each day ("Ø 7 Tage", the same number as "Tagesdurchschnitt" on the
+     * "Schritte" tab: Steps.weekMean - days without steps are left out instead of counting as 0), oldest first; a day
+     * whose seven days have no steps at all gets no point.
      */
     static List<History.Point> stepMeans(List<StepDays.Day> oldestFirst, java.time.LocalDate todayDate,
                                          java.time.ZoneId zone) {
@@ -139,20 +139,11 @@ final class Trends {
         for (StepDays.Day d : oldestFirst) by.put(d.date, d.steps);
         List<java.time.LocalDate> dates = new ArrayList<>();
         for (StepDays.Day d : oldestFirst) dates.add(d.date);
-        if (!by.containsKey(todayDate)) dates.add(todayDate);   // today has a mean already from the days before
+        if (!by.containsKey(todayDate)) dates.add(todayDate);   // today not stored yet: its mean from the days before
         List<History.Point> out = new ArrayList<>();
         for (java.time.LocalDate day : dates) {
-            long total = 0;
-            boolean all = true;
-            for (int i = 1; i <= Steps.WEEK_DAYS && all; i++) {
-                Long n = by.get(day.minusDays(i));
-                if (n == null) all = false;
-                else total += n;
-            }
-            if (all) {
-                out.add(new History.Point(day.atStartOfDay(zone).toInstant().toEpochMilli(),
-                        Steps.mean(total, Steps.WEEK_DAYS)));
-            }
+            long mean = Steps.weekMean(by, day);
+            if (mean >= 0) out.add(new History.Point(day.atStartOfDay(zone).toInstant().toEpochMilli(), mean));
         }
         return out;
     }
