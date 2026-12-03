@@ -533,6 +533,7 @@
 
         let i = 0, takes = {}, rec = null, stream = null, laeuft = false, uhrAb = 0, uhrTakt = null;
         let klang = null, falscherServer = false, nachgesprochen = [];                 // keep the Audio alive: a bare new Audio().play() can be collected mid-play
+        let sprecherName = '';                                                         // '' = Doc; a second speaker's name, from the server
         const $ = id => document.getElementById(id);
 
         /* Live reload must not pull the page out from under a running take - the recording would be
@@ -645,7 +646,7 @@
             // "the longest take" would silently have made it the clone's reference
             const refT = takes[REFERENZ], refS = SAETZE.find(x => x.id === REFERENZ);
             const ref = (refT && !taugtNicht(refS, refT)) ? (refT.sekunden || 0) : 0;
-            const okEinw = takes['einwilligung'] && !taugtNicht(SAETZE[0], takes['einwilligung']);
+            const okEinw = takes['einwilligung'] && !taugtNicht(SAETZE.find(x => x.id === 'einwilligung'), takes['einwilligung']);
 
             $('minuten').textContent = ref ? ref.toFixed(1).replace('.', ',') : '0';
             $('einheit').textContent = ' s Referenz';
@@ -658,7 +659,8 @@
             else if (ref > G_MAX) { u.textContent = 'länger als ' + G_MAX + ' s — wird beim Hochladen gekürzt'; u.className = 'fehlt'; }
             else { u.textContent = 'passt'; u.className = 'genug'; }
 
-            $('stand').textContent = (okEinw ? 'Einwilligung liegt vor' : 'Einwilligung fehlt noch')
+            $('stand').textContent = (sprecherName ? sprecherName + ' · ' : '')
+                + (okEinw ? 'Einwilligung liegt vor' : 'Einwilligung fehlt noch')
                 + ' · Google nimmt ' + G_MIN + '–' + G_MAX + ' s'
                 + (alleZeigen ? ' · ' + LISTE.filter(x => takes[x.id]).length + ' von ' + LISTE.length + ' Texten' : '');
 
@@ -1069,6 +1071,18 @@
             }
             takes = d.takes || {};
             nachgesprochen = d.nachgesprochen || [];
+            /* A second speaker (python3 tools/stimmklon.py --speaker NAME) brings her own script from
+               her own folder, and Doc's comparisons and spectra are his alone - they go out of sight.
+               Doc's server sends no texts, and then nothing here changes. */
+            if (Array.isArray(d.texte) && d.texte.length) {
+                const test = SAETZE.filter(s => s.id === 'selbsttest');
+                SAETZE.splice(0, SAETZE.length, ...d.texte, ...test);
+                NUR.splice(0, NUR.length, ...d.texte.map(s => s.id));
+                sprecherName = d.sprecher || '';
+                if (d.einleitung) document.querySelector('.bahn > .hinweis').textContent = d.einleitung;
+                document.querySelectorAll('.vgl, .alle-zeile, #tab-bar .tab-btn:not([data-tab="rec"])')
+                    .forEach(el => { el.style.display = 'none'; });
+            }
             // (the folder used to be shown here; Doc wanted the line out - it lives in the handoff)
             // Start at the reference story when it is recorded: that is the demo (original, clone, comparison).
             // Otherwise at the first line that is missing or truncated, so a resumed session picks up there.
