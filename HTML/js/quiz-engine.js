@@ -239,7 +239,10 @@
        - a graded test is sealed: its own grade key (QUIZ.gradeScale), a paper part (QUIZ.partB), QUIZ.requireCode,
          or a class run (?klasse - only the tests of Mission Control carry one);
        - so is a submission under a Zettel-Code: the page then calls itself "Leistungstest" (tagContext);
-       - everything else - the weekly "Fragen" quizzes, an entry test taken anonymously - reveals as before. */
+       - everything else - the weekly "Fragen" quizzes, an entry test taken anonymously - reveals as before.
+     Since 02.12.2026 "Abgegeben ✓" also shows the pupil's own overall result and, under it, the overall figures of
+     the class - still nothing per question (Doc: "dass bei Abgabe die Gesamtnote gesehen wird. Nicht die einzelnen
+     Ergebnisse der Fragen. Und drunter soll die Klassenstatistik erscheinen."), see showSealedResult. */
   const REVEAL_CFG = typeof CFG.revealAfterSubmit === 'boolean' ? CFG.revealAfterSubmit : null;
   const PRACTICE = FREE_SOLUTIONS || CFG.submit === false;
   const SEALED_PAGE = REVEAL_CFG !== null ? !REVEAL_CFG
@@ -262,6 +265,13 @@
      scale takes the rounded percent. */
   function markOf(score, total) {
     return BY_UNITS ? unitsMark(score, total) : gradeFor(Math.round(score / total * 100));
+  }
+  /* The mark on the pupil's sealed result screen - the grade Mission Control gives (svp/leistungstest.html gradeOf):
+     the same as markOf, except a bonus Teil B, which Mission Control grades from Teil A with its own half-up percent
+     (gradeAB / pctHalfUp; differs from Math.round only where float error bites, e.g. 23/40 = 57.5 %). */
+  function pupilMark(score, total) {
+    if (PART_B_BONUS && !BY_UNITS) return gradeFor(Math.floor(score * 100 / total + 0.5 + 1e-9));
+    return markOf(score, total);
   }
 
   const QUESTIONS = CFG.questions || [];
@@ -585,8 +595,10 @@
     const resEl = document.getElementById('result');
     resEl.className = 'card sealed';
     resEl.innerHTML = '<h2></h2><div class="sealed-who"></div><p class="sealed-text"></p>' +
+      '<div class="sealed-grade" hidden></div><div class="sealed-class" hidden></div>' +
       '<button type="button" class="btn sealed-retry" hidden>Nochmal senden</button>';
     resEl.querySelector('.sealed-retry').addEventListener('click', function () { sendSealed(score); });
+    sealedScore = score;
     resEl.style.display = 'block';
     let doneBefore = false;
     try { doneBefore = !TEST_MODE && localStorage.getItem(DONE_KEY) === '1'; } catch (e) { /* no storage */ }
@@ -619,7 +631,7 @@
     const resEl = document.getElementById('result');
     const TEXT = {
       sending: ['Wird abgegeben …', 'Einen Moment – gleich steht hier „Abgegeben ✓“.'],
-      done: ['Abgegeben ✓', 'Deine Antworten sind angekommen. Dein Ergebnis bekommst du von deiner Lehrkraft.'],
+      done: ['Abgegeben ✓', 'Deine Antworten sind angekommen.'],
       error: ['Noch nicht abgegeben', 'Deine Antworten sind noch nicht angekommen. Prüfe die Internetverbindung ' +
         'und tippe auf „Nochmal senden“ – klappt es nicht, melde dich bei deiner Lehrkraft.'],
       aborted: ['Test beendet', 'Deine Lehrkraft hat deinen Test beendet. Er wird nicht gewertet.']
@@ -636,6 +648,165 @@
     }
     resEl.querySelector('.sealed-who').textContent = who.join(' · ');
     resEl.querySelector('.sealed-retry').hidden = state !== 'error';
+    /* only once the server has it: a grade before that could be probed offline, answers changed after a reload */
+    if (state === 'done') showSealedResult();
+  }
+
+  /* After "Abgegeben ✓" (Doc, 02.12.2026: "dass bei Abgabe die Gesamtnote gesehen wird. Nicht die einzelnen
+     Ergebnisse der Fragen. Und drunter soll die Klassenstatistik erscheinen."): the own overall result - mark and
+     points, as Mission Control grades it - and under it the class's overall figures: Notenspiegel, average, number
+     of submissions. Nothing per question, no right/wrong, no correct option, no solution - the seal stays.
+       - QUIZ.noGrades: points only, the class average in points;
+       - a paper Teil B: only the points of Teil A, no mark (the mark of A + B is Mission Control's, once B is in);
+         a bonus Teil B (QUIZ.partBBonus): the mark of Teil A, as Mission Control gives it at once, marked "nur Teil A".
+     With a Zettel-Code the points come from the server (rpc quiz_result: the first submission under that code), so
+     a second run of the same code on another device shows the stored result, never a new one to probe answers with. */
+  let sealedScore = 0;
+  let sealedShown = false;
+  let ownMark = null;        /* the own mark, for its column in the class's Notenspiegel */
+  let classSubs = null;      /* the last class figures that came in */
+  function showSealedResult() {
+    if (sealedShown) return;
+    sealedShown = true;
+    const box = document.querySelector('#result .sealed-grade');
+    if (!box) return;
+    box.innerHTML = '<div class="sg-label"></div><div class="sg-mark">…</div><div class="sg-pts"></div>' +
+      '<div class="sg-note"></div>';
+    box.hidden = false;
+    ownResult(sealedScore).then(paintOwnResult);
+    classStats();
+  }
+
+  function ownResult(score) {
+    const local = { score: score, total: QUESTIONS.length };
+    if (TEST_MODE || !CODE_RE.test(code)) return Promise.resolve(local);
+    const ask = fetch(DB_URL + '/rest/v1/rpc/quiz_result', {
+      method: 'POST',
+      headers: {
+        apikey: DB_KEY,
+        Authorization: 'Bearer ' + DB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_quiz: QUIZ_ID, p_code: code })
+    }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (rows) {
+      const r = Array.isArray(rows) ? rows[0] : null;
+      return r && r.total > 0 && r.score >= 0 && r.score <= r.total ? { score: r.score, total: r.total } : local;
+    }).catch(function () { return local; });
+    /* a server that does not answer must not keep the grade back */
+    const late = new Promise(function (ok) { setTimeout(function () { ok(local); }, 6000); });
+    return Promise.race([ask, late]);
+  }
+
+  function paintOwnResult(r) {
+    const box = document.querySelector('#result .sealed-grade');
+    if (!box) return;
+    const pct = Math.round(r.score / r.total * 100);
+    const pts = r.score + ' / ' + r.total + ' Punkte';
+    let label, big, line, note = '', col;
+    if (NO_GRADES) {
+      label = 'Deine Punkte';
+      big = r.score + ' / ' + r.total;
+      line = pct + ' %';
+      col = barColor(pct);
+    } else if (PART_B && !PART_B_BONUS) {
+      label = 'Deine Punkte in Teil A';
+      big = r.score + ' / ' + r.total;
+      line = '';
+      note = 'Die Note gibt es zusammen mit Teil B (Papier).';
+      col = barColor(pct);
+    } else {
+      const m = pupilMark(r.score, r.total);
+      ownMark = String(m);
+      col = chipColor(r.score, r.total, pupilMark);
+      label = NP ? 'Deine Notenpunkte' : 'Deine Note';
+      big = NP ? m + ' NP' : String(m);
+      line = (NP ? 'Note ' + (NP_ZENSUR[m] || '') + ' · ' : '') + pts;
+      if (PART_B_BONUS) {
+        label += ' · nur Teil A';
+        note = 'Das ist die Note aus Teil A. Der Bonus aus Teil B (Papier) kommt noch dazu.';
+      }
+    }
+    box.querySelector('.sg-label').textContent = label;
+    const markEl = box.querySelector('.sg-mark');
+    markEl.textContent = big;
+    markEl.style.background = col;
+    markEl.style.color = textOn(col);
+    box.querySelector('.sg-pts').textContent = line;
+    box.querySelector('.sg-note').textContent = note;
+    if (classSubs) paintClassStats(classSubs);
+  }
+
+  /* The class's figures come from the submissions of this pool - score and total only, the very columns the
+     dashboard reads (quiz_submissions is readable for them, never for code or answers). Fetched again every 20 s
+     while the page is in view, for two hours at most, so the first ones to hand in see the class fill up. */
+  const CLASS_EVERY = 20000;
+  const CLASS_FOR = 2 * 3600 * 1000;
+  function classStats() {
+    const el = document.querySelector('#result .sealed-class');
+    if (!el) return;
+    const graded = !NO_GRADES && !(PART_B && !PART_B_BONUS);
+    el.innerHTML =
+      '<div class="classhead">' +
+        '<div class="ch-big">Die ganze Klasse</div>' +
+        '<div class="ch-mid">Ab hier: alle Abgaben – nicht dein Ergebnis!</div>' +
+        '<div class="ch-small">' + (graded
+          ? 'Notenspiegel: wie viele aus der Klasse welche Note haben. Dein eigenes Ergebnis steht oben.'
+          : 'Der Durchschnitt aller Abgaben. Dein eigenes Ergebnis steht oben.') + '</div>' +
+      '</div>' +
+      '<div class="sc-body"><p class="sc-wait">Klassenstatistik wird geladen …</p></div>';
+    el.hidden = false;
+    const since = Date.now();
+    loadClassStats();
+    const timer = setInterval(function () {
+      if (Date.now() - since > CLASS_FOR) { clearInterval(timer); return; }
+      if (!document.hidden) loadClassStats();
+    }, CLASS_EVERY);
+  }
+
+  function loadClassStats() {
+    fetch(DB_URL + '/rest/v1/quiz_submissions?quiz=eq.' + encodeURIComponent(QUIZ_ID) + '&select=score,total', {
+      headers: { apikey: DB_KEY, Authorization: 'Bearer ' + DB_KEY }
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) throw new Error('no rows');
+      paintClassStats(rows.filter(function (s) {
+        return s && s.total > 0 && s.score >= 0 && s.score <= s.total;
+      }));
+    }).catch(function () {
+      /* keep figures already shown; without any: say they will come */
+      if (!classSubs) paintClassStats(null);
+    });
+  }
+
+  function paintClassStats(subs) {
+    const body = document.querySelector('#result .sealed-class .sc-body');
+    if (!body) return;
+    if (!subs || !subs.length) {
+      body.innerHTML = '<p class="sc-wait">Klassenstatistik folgt – sie erscheint hier, sobald sie geladen ist.</p>';
+      return;
+    }
+    classSubs = subs;
+    const T = QUESTIONS.length;
+    const n = subs.length;
+    const oneDec = function (x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); };
+    const avgPts = subs.reduce(function (a, s) { return a + s.score; }, 0) / n;
+    const now = new Date();
+    const count = n + (n === 1 ? ' Abgabe' : ' Abgaben') + ' bisher · Stand ' +
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' Uhr';
+    let html;
+    if (NO_GRADES || (PART_B && !PART_B_BONUS)) {
+      html = '<div class="sc-avg">Ø <b>' + oneDec(avgPts) + ' / ' + T + '</b> Punkte' +
+        (PART_B ? ' in Teil A' : '') + ' <span>(' + Math.round(avgPts / T * 100) + ' %)</span></div>';
+    } else {
+      html = gradeMirrorHtml(subs, pupilMark, ownMark) +
+        '<div class="sc-pts">Ø ' + oneDec(avgPts) + ' / ' + T + ' Punkte' +
+        (PART_B_BONUS ? ' · nur Teil A, ohne den Bonus aus Teil B' : '') + '</div>';
+    }
+    body.innerHTML = html + '<div class="sc-count">' + count + '</div>';
   }
 
   /* Bar color ramp: palette red (0%) -> orange (50%) -> green (100%). */
@@ -975,11 +1146,13 @@
      the colour of its mark's bar in the Notenspiegel - the lowest score that
      still earns the mark - so a chip and its column match. With Teil B on paper
      there is no mark yet: plain percent. */
-  function chipColor(score, total) {
+  /* mark: the rule of the marks, markOf unless given (the pupil's screen passes pupilMark) */
+  function chipColor(score, total, mark) {
     if ((PART_B && !PART_B_BONUS) || !total) return barColor(total ? score / total * 100 : 0);
-    const m = String(markOf(score, total));
+    const markFn = mark || markOf;
+    const m = String(markFn(score, total));
     let p = score;
-    while (p > 0 && String(markOf(p - 1, total)) === m) p--;
+    while (p > 0 && String(markFn(p - 1, total)) === m) p--;
     return barColor(p / total * 100);
   }
   /* Text on a filled chip: navy or white, whichever stands out more against
@@ -1019,6 +1192,12 @@
     if (hint && NP) hint.textContent = 'Anzahl je Notenpunkte, darunter Zensur und Punkte dafür';
     if (hint && PART_B_BONUS) hint.textContent = (NP ? 'Anzahl je Notenpunkte' : 'Anzahl je Note') +
       ' aus Teil A, darunter die Punkte dafür · Teil B (Bonus) noch nicht enthalten';
+    el.innerHTML = gradeMirrorHtml(subs, markOf);
+  }
+
+  /* The Notenspiegel itself, one HTML string - for the dashboard (markOf) and for the pupil's sealed result screen
+     (pupilMark, paintClassStats). own: the pupil's own mark - its column is marked there; the dashboard has none. */
+  function gradeMirrorHtml(subs, mark, own) {
     const steps = [];
     GRADE_SCALE.forEach(function (st) { if (steps.indexOf(String(st[1])) < 0) steps.push(String(st[1])); });
     const floor = NP ? '00' : '6';
@@ -1027,7 +1206,7 @@
     const T = QUESTIONS.length;
     const range = {};
     for (let p = 0; p <= T; p++) {
-      const m = String(markOf(p, T));
+      const m = String(mark(p, T));
       if (!range[m]) range[m] = [p, p];
       range[m][1] = p;
     }
@@ -1036,7 +1215,7 @@
     let sum = 0;
     let noteSum = 0;
     subs.forEach(function (s) {
-      const m = String(markOf(s.score, s.total));
+      const m = String(mark(s.score, s.total));
       if (!(m in count)) { count[m] = 0; steps.push(m); }
       count[m]++;
       sum += Number(m);
@@ -1049,7 +1228,8 @@
       const n = count[m];
       const h = n ? Math.max(6, Math.round(n / max * 100)) : 0;
       const col = barColor(r ? r[0] / T * 100 : 0);
-      html += '<div class="gm-col">' +
+      const mine = own !== undefined && own !== null && String(own) === m;
+      html += '<div class="gm-col' + (mine ? ' own" title="deine Note' : '') + '">' +
         '<div class="gm-n' + (n ? '' : ' zero') + '">' + n + '</div>' +
         '<div class="gm-bar"><i style="height:' + h + '%;background:' + col + '"></i></div>' +
         '<div class="gm-g">' + m + '</div>' +
@@ -1060,7 +1240,7 @@
     html += '</div>';
     const oneDec = function (x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); };
     const avg = oneDec(sum / subs.length);
-    el.innerHTML = html + '<div class="avg gm-avg">Ø ' +
+    return html + '<div class="avg gm-avg">Ø ' +
       (NP ? '<b>' + avg + ' NP</b> – Note <b>' + oneDec(noteSum / subs.length) + '</b>'
           : 'Note <b>' + avg + '</b>') + '</div>';
   }
