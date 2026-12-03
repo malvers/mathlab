@@ -647,6 +647,56 @@ html.svp-light .vt-date input { color-scheme: light; }
 
 .vt-name input::placeholder { color: var(--muted); }
 
+/* ---------- the class list (svp-namensliste.js combo): the name field is a search, the box under it the choice.
+   Doc, 03.12.2026: "nicht mehr selber eintippen, von uns eine Auswahlbox". The box hangs under the field and lies
+   over the cards below; a name that already has a place is greyed out with its place beside it. ---------- */
+.vt-name { position: relative; }
+
+.svp-nl-box {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    width: max(100%, 260px);
+    max-height: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 60;
+    box-sizing: border-box;
+    padding: 4px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 10px 26px var(--shadow);
+    text-align: left;
+}
+
+.svp-nl-opt {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.svp-nl-opt.on { background: color-mix(in srgb, var(--phi) 24%, transparent); }
+.svp-nl-opt.cur .svp-nl-n { color: var(--phi); }
+.svp-nl-opt.off { opacity: 0.45; cursor: default; }
+.svp-nl-why { flex: none; font-size: 0.75rem; color: var(--muted); }
+.svp-nl-clear { color: var(--ypsilon); border-bottom: 1px solid var(--row-line); border-radius: 7px 7px 0 0; }
+.svp-nl-clear.on { background: color-mix(in srgb, var(--ypsilon) 18%, transparent); }
+
+/* typed text that is the start of no name: no box, a red edge instead */
+.vt-name input.svp-nl-nomatch {
+    border-color: var(--ypsilon);
+    box-shadow: 0 0 0 3px rgba(176, 36, 24, 0.16);
+}
+
 .vt-name input:focus {
     border-color: var(--phi);
     box-shadow: 0 0 0 3px rgba(121, 158, 49, 0.18);
@@ -731,6 +781,30 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
 }
 
 .vt-status.bad { color: var(--ypsilon); }
+
+/* how to sign up from the class list - or why it does not work right now (no class link yet: orange) */
+.vt-nl-note {
+    flex: 1 1 100%;
+    order: 4;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+.vt-nl-note[hidden] { display: none; }
+.vt-nl-note.bad { color: var(--lambda); }
+
+/* Doc's class-link dialog: the QR code on white, so a phone camera reads it off the beamer */
+.vt-nl-qr {
+    width: min(240px, 70vw);
+    margin: 4px auto 14px;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 10px;
+}
+.vt-nl-qr:empty { display: none; }
+.vt-nl-qr svg { display: block; width: 100%; height: auto; }
 
 /* the same message at the bottom of the window while the status line is scrolled away
    (vortraege.js toast) - a card's save never goes unseen */
@@ -858,6 +932,10 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
         overflow-wrap: anywhere;
     }
     .vt-time { grid-column: 2; grid-row: 2; }
+
+    /* the box as wide as the field, a little lower: the keyboard takes the lower half */
+    .svp-nl-box { left: 0; right: 0; width: auto; max-height: 42vh; }
+    .svp-nl-opt { padding: 10px 10px; }
 }
 
 /* Too narrow even for "16 min Rede · 8 min Fragen" in the title's column: one under the other,
@@ -870,7 +948,7 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
 @media print {
     .vt-actions, .vt-hint, .vt-confirm, .vt-switch, .vt-more, .vt-more-box, .vt-status,
     .vt-menu, .vt-grade, .vt-grade-lbl, .vt-grades, .vt-add, .vt-fundus, .vt-date.empty,
-    .vt-up, .vt-meld-btn, .vt-dlg, .vt-frage, .vt-toast { display: none !important; }
+    .vt-up, .vt-meld-btn, .vt-dlg, .vt-frage, .vt-toast, .vt-nl-note, .svp-nl-box { display: none !important; }
 
     .vt-row {
         break-inside: avoid;

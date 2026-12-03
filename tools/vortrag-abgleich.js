@@ -218,16 +218,24 @@ function splitField(name) {
  * rules:   parseAliases() output (filtered to the group or not - inScope is applied here)
  * key:     the group key, e.g. "FOG25-2_FOW25-2"
  */
-function matchGroup(entries, pupils, rules, key) {
-    const mine = (rules || []).filter(r => !r.bad && inScope(r.scope, key));
+// the pupils a "Gruppe: - Name" line takes out of this group (one sure hit per line, else none)
+function skippedPupils(pupils, rules, key) {
     const skipped = new Set();
-    for (const r of mine.filter(r => r.skip)) {
+    for (const r of (rules || []).filter(r => !r.bad && r.skip && inScope(r.scope, key))) {
         const hits = pupils.filter(p => fitPupil(r.skip, p) === 2);
         if (hits.length === 1) skipped.add(hits[0]);
     }
+    return skipped;
+}
+
+function matchGroup(entries, pupils, rules, key) {
+    const mine = (rules || []).filter(r => !r.bad && inScope(r.scope, key));
+    const skipped = skippedPupils(pupils, rules, key);
     const slots = new Map(pupils.map(p => [p, []]));
     const unbekannt = [], pruefen = [], open = [];
     for (const e of entries) {
+        // picked from the class list on the page (svp-namensliste.js): the pupil is known, no guessing
+        if (e.pupil && slots.has(e.pupil)) { slots.get(e.pupil).push({ ...e, sure: true }); continue; }
         for (const part of splitField(e.name)) {
             // the name as typed, split at hyphens and kept together - the better fit counts
             const a = applyAliases(tokens(part), mine);
@@ -319,7 +327,10 @@ function findGroups(V) {
         if (!def || (grouped.has(plan) && !attr('groups'))) continue;
         const add = (klasse, label) => {
             const id = plan + '/' + klasse;
-            if (!out.has(id)) out.set(id, { plan, klasse, label, classes: label.split(/\s*[+,]\s*/).filter(Boolean), def });
+            // page + query: where the group's list is shown (tools/vortrag-namensliste.js builds the class link from it)
+            const page = path.relative(path.join(REPO, 'HTML'), file).split(path.sep).join('/');
+            const query = attr('groups') ? '?g=' + encodeURIComponent(klasse) : '';
+            if (!out.has(id)) out.set(id, { plan, klasse, label, classes: label.split(/\s*[+,]\s*/).filter(Boolean), def, page, query });
         };
         if (attr('groups')) {
             const planPage = '/' + path.relative(path.join(REPO, 'HTML'), path.join(path.dirname(file), attr('groups').replace(/\.untis\.json$/, '.html')));
@@ -388,6 +399,22 @@ async function readSvp(groups, V, all) {
     return { orphans };
 }
 
+// A slot filled from the class list on the page holds "#" + an id, not a name (svp-namensliste.js). The salt in
+// klassenlisten/vortrag-namensliste.json (this Mac only) turns the id back into the pupil; an id that fits nobody
+// (the list changed, or no salt here) stays as it is and is reported as unknown.
+function resolveIds(g, pupils) {
+    if (!g.entries.some(e => /^#[a-z2-7]{10}$/.test(e.name))) return;
+    const NL = require('./vortrag-namensliste.js');
+    const s = NL.loadState().gruppen[g.plan + '/' + g.klasse];
+    const byId = new Map(s && s.salt ? pupils.map(p => [NL.idFor(s.salt, p), p]) : []);
+    for (const e of g.entries) {
+        if (!/^#[a-z2-7]{10}$/.test(e.name)) continue;
+        const p = byId.get(e.name.slice(1));
+        if (p) { e.pupil = p; e.name = `${p.vor} ${p.nach}`; }
+        else e.name = `${e.name} (Namensliste, ${s ? 'nicht in der Klassenliste' : 'kein Schlüssel auf diesem Mac'})`;
+    }
+}
+
 // ---------- output ----------
 
 function nameFmt(pupils, full) {
@@ -445,6 +472,7 @@ async function check(args) {
         if (!g.entries.length && missing.length) { results.push({ g, skip: 'noch keine Einträge, keine Klassenliste' }); continue; }
         if (missing.length) { results.push({ g, skip: `Klassenliste fehlt: ${missing.map(c => c.toLowerCase() + '.csv').join(', ')}`, open: true }); continue; }
         const pupils = g.classes.flatMap(c => parseClassList(fs.readFileSync(path.join(LISTS, c.toLowerCase() + '.csv'), 'utf8'), c));
+        resolveIds(g, pupils);
         const res = matchGroup(g.entries, pupils, rules, groupKey(g.classes.join('_')));
         const nm = nameFmt(pupils, full);
         const d = describe(res, nm);
@@ -513,4 +541,5 @@ async function main() {
 
 if (require.main === module) main();
 
-module.exports = { norm, tokens, cologne, fitPupil, makePupil, parseClassList, parseAliases, matchGroup, groupKey, describe, nameFmt };
+module.exports = { norm, tokens, cologne, fitPupil, makePupil, parseClassList, parseAliases, matchGroup, groupKey, describe, nameFmt,
+    skippedPupils, inScope, loadPlans, findGroups, resolveIds, LISTS, ALIAS_FILE };
