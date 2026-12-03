@@ -74,8 +74,12 @@
            Fahrplan - login only (LOGIN_ONLY), like Schuljahr */
         /* Doc, 09.11.2026: "die Nachschreibetermine für die einzelnen Schulen getrennt" - one page, the
            query picks the school, both in the sub-menu MRA > Nachschreiben (BGY / FO) */
-        ['nachschreiben.html', 'BGY', 'b-grey', 'Nachschreibetermine BGY - Termine und Aufsicht'],
-        ['nachschreiben.html?s=fo', 'FO', 'b-grey', 'Nachschreibetermine FO - Termine der Fachoberschule'],
+        /* Doc, 02.12.2026: "wer wann wo nachschreiben muss", all of his courses, green = written, red = not yet -
+           first in MRA > Nachschreiben; the two school lists beside it are named "Termine BGY / FO" since then.
+           The names come only from Doc's Mac (serve.py /__nachschreiber/), so on docalvers.de the page just says so. */
+        ['nachschreiber.html', 'Meine Nachschreiber', 'b-grey', 'Meine Nachschreiber - wer wann wo nachschreibt'],
+        ['nachschreiben.html', 'Termine BGY', 'b-grey', 'Nachschreibetermine BGY - Termine und Aufsicht'],
+        ['nachschreiben.html?s=fo', 'Termine FO', 'b-grey', 'Nachschreibetermine FO - Termine der Fachoberschule'],
         /* Doc, 29.10.2026: the school's plans of all Klassenarbeiten and Klausuren (Excel + Word per year group
            in Teams) as one SVP page with the rule of BGySO § 17 (4), in MRA after Nachschreiben - login only */
         ['klassenarbeiten.html', 'Klassenarbeiten', 'b-grey', 'Klassenarbeiten BGY - alle Jahrgänge, Regel § 17 BGySO'],
@@ -118,7 +122,7 @@
     /* Pages whose content only Doc's account may read (Supabase, RLS on his uid): logged out
        they leave the nav altogether - pill, menu entry, gear panel and link card - so the
        class never meets a page that only asks for a password. */
-    const LOGIN_ONLY = new Set(['schuljahr.html', 'nachschreiben.html', 'nachschreiben.html?s=fo', 'klassenarbeiten.html', 'telefonliste.html']);
+    const LOGIN_ONLY = new Set(['schuljahr.html', 'nachschreiber.html', 'nachschreiben.html', 'nachschreiben.html?s=fo', 'klassenarbeiten.html', 'telefonliste.html']);
     if (!hasSession()) {
         for (let i = LINKS.length - 1; i >= 0; i--) if (LOGIN_ONLY.has(LINKS[i][0])) LINKS.splice(i, 1);
     }
@@ -164,7 +168,7 @@
     // Header wie alles sonst") - it opens in place, below this nav band.
     const NEW_TAB = new Set(['../aehm.html', 'notes.html', 'fahrplan.html', '../buch/meldungen.html', 'schuljahr.html', 'konzepte.html', 'operatoren.html',
         'punktetabelle.html', 'punktetabelle.html?s=osgy', 'bewertungen.html', 'notenvergabe-fos.html',
-        'notenvergabe-osgy.html', '../fokus.html', 'nachschreiben.html', 'nachschreiben.html?s=fo', 'klassenarbeiten.html', 'telefonliste.html']);
+        'notenvergabe-osgy.html', '../fokus.html', 'nachschreiber.html', 'nachschreiben.html', 'nachschreiben.html?s=fo', 'klassenarbeiten.html', 'telefonliste.html']);
 
     // The pill row only carries Home, Notizen and one dropdown per Schulart —
     // everything else lives inside those. [pill label, [[caption|null, hrefs]],
@@ -204,9 +208,10 @@
                top, so the menu gets shorter - the demo class used to close the menu below a divider. */
             /* Doc, 10.10.2026: "mach MRA nur sichtbar, wenn ich eingeloggt bin" - login: the sub-menu alone goes
                (not LOGIN_ONLY: the pages and their cards stay as they were); "mach Meld. als ersten eintrag" */
-            /* a sub-menu may hold another one: MRA > Nachschreiben > BGY / FO (Doc, 09.11.2026) */
+            /* a sub-menu may hold another one: MRA > Nachschreiben > BGY / FO (Doc, 09.11.2026), since 02.12.2026 with
+               "Meine Nachschreiber" first */
             [null, [{ sub: 'MRA', login: true, hrefs: ['../buch/meldungen.html', '../aehm.html', 'notes.html', 'fahrplan.html',
-                                                          { sub: 'Nachschreiben', hrefs: ['nachschreiben.html', 'nachschreiben.html?s=fo'] },
+                                                          { sub: 'Nachschreiben', hrefs: ['nachschreiber.html', 'nachschreiben.html', 'nachschreiben.html?s=fo'] },
                                                           'klassenarbeiten.html', 'telefonliste.html', '../vote.html?host', 'genii.html'] },
                     'schuljahr.html', 'mathe/uebung.html', 'konzepte.html', 'operatoren.html',
                     { sub: 'Noten', hrefs: ['punktetabelle.html', 'punktetabelle.html?s=osgy',

@@ -16,6 +16,8 @@ school data from ~/Documents/mitschrift, so it exists only here, never on docalv
 and a POST to /__mitschrift/papierkorb hides one section of it, never deleting anything.
 DocCal's sunrise button opens Doc's morning briefing of a day from /__briefing/YYYY-MM-DD (~/Documents/briefing, read
 only, never online): this Mac and Doc's own devices through Tailscale Serve, nobody else.
+"Meine Nachschreiber" (svp/nachschreiber.html) reads the private make-up case list (~/Documents/nachschreiben) from
+/__nachschreiber/ (tools/nachschreiber_seite.py, read only) - the same two callers only.
 
     python3 serve.py            # http://localhost:8765, serves the HTML/ folder
     python3 serve.py 8080       # other port
@@ -499,6 +501,30 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def nachschreiber_api(self):
+        """"Meine Nachschreiber" (svp/nachschreiber.html, Doc 02.12.2026): who still has to write a missed test, and
+        when and where. The names come from the private case list ~/Documents/nachschreiben/faelle.json through
+        tools/nachschreiber_seite.py (reloaded per call, read only) - so, like DocMitschrift, only for pages of this
+        server and, to read, Doc's own devices through Tailscale Serve. The custom header keeps every other web page
+        out: it cannot send one without a CORS preflight, and this server never answers one."""
+        if not ((self.local_caller() or self.tailnet_owner()) and self.headers.get('X-Nachschreiber') == '1'):
+            return self.send_error(403, 'local pages only')
+        try:
+            if TOOLS not in sys.path:
+                sys.path.insert(0, TOOLS)
+            import nachschreiber_seite
+            status, ctype, body = importlib.reload(nachschreiber_seite).handle(self.path)
+        except Exception as err:
+            status, ctype = 500, 'application/json; charset=utf-8'
+            body = json.dumps({'ok': False, 'error': 'serve.py: %s: %s' % (type(err).__name__, err)}).encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def local_caller(self):
         """Only our own pages may write here (audit 27.09.2026).
 
@@ -690,6 +716,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.mitschrift_api()
         if self.path.startswith('/__briefing/'):
             return self.briefing_page()
+        if self.path.startswith('/__nachschreiber/'):
+            return self.nachschreiber_api()
         self.path = local_icon(self.path) or self.path   # served as usual, just the red file
         path = self.translate_path(self.path)
         if os.path.isdir(path):
