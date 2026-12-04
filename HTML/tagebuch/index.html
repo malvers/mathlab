@@ -1646,6 +1646,24 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .spruch .seal .em-hi { fill: url(#sealSheen); }   /* a soft sheen, no streak: the curved one read as a mouth */
 .spruch .seal .star, .spruch .seal.stern .heart { display: none; }
 .spruch .seal.stern .star { display: inline; }
+/* the seal comes out of the page under the pointer (Doc, 04.12.2026: "auf hover zoom in -> Siegel out"): wax and face twice
+   their size about their middle, a little less askew, lifted off with a deeper, softer shadow, above everything - its letters
+   readable. On a touch screen a tap does the same and a second tap or one elsewhere puts it back (.seal-up, sealTap). Only the
+   seal takes the pointer, the card stays out of the way; with reduced motion it just grows a little, without moving */
+.stage.show-card:not(.note-open) .spruch .seal { pointer-events: auto; cursor: zoom-in; }
+.spruch::before, .spruch .seal { transition: transform .25s cubic-bezier(.2, .7, .3, 1.15), filter .25s ease; }
+.spruch.seal-up { z-index: 60; }
+.spruch.seal-up::before, .spruch.seal-up .seal { transform: translateX(-50%) rotate(3deg) scale(2); }
+.spruch.seal-up::before { filter: drop-shadow(0 .9cqw 1.2cqw rgba(45, 8, 4, .42)) drop-shadow(0 .25cqw .3cqw rgba(45, 8, 4, .38)); }
+@media (hover: hover) {
+  .spruch:has(.seal:hover) { z-index: 60; }
+  .spruch:has(.seal:hover)::before, .spruch:has(.seal:hover) .seal { transform: translateX(-50%) rotate(3deg) scale(2); }
+  .spruch:has(.seal:hover)::before { filter: drop-shadow(0 .9cqw 1.2cqw rgba(45, 8, 4, .42)) drop-shadow(0 .25cqw .3cqw rgba(45, 8, 4, .38)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spruch::before, .spruch .seal { transition: none; }
+  .spruch.seal-up::before, .spruch.seal-up .seal, .spruch:has(.seal:hover)::before, .spruch:has(.seal:hover) .seal { transform: translateX(-50%) rotate(9deg) scale(1.3); }
+}
 .spruch .k { display: block; font-family: var(--display); font-weight: 700; font-size: 1cqw; letter-spacing: .3em; color: var(--ochre); margin-bottom: .6cqw; }
 .spruch .s { display: block; font-size: 1.55cqw; line-height: 1.32; font-weight: 600; color: var(--ink); }
 .spruch .s em, .spr-page .s em, .gdw em { font-style: normal; color: var(--ypsi-ink); font-weight: 700; }
@@ -5016,6 +5034,14 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     }
     paintCardPaper();
   }
+  /* the seal out of the page on a touch screen (the mouse has :hover, CSS .seal-up): a tap lifts it, a second tap or one
+     anywhere else lays it back */
+  (function sealTap() {
+    const card = $('#spruchCard'), seal = card && card.querySelector('.seal');
+    if (!seal) return;
+    seal.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') card.classList.toggle('seal-up'); });
+    document.addEventListener('pointerdown', e => { if (card.classList.contains('seal-up') && !seal.contains(e.target)) card.classList.remove('seal-up'); }, true);
+  })();
 
   /* ---------- the card's paper: a real sheet of handmade paper whose tint follows the seasons ----------
      Doc, 28.11.2026: "das Papier so etwas realistischer ... nicht ganz so glatt, und dass die Farben in extrem
