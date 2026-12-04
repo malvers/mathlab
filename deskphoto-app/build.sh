@@ -9,7 +9,7 @@ APP="/Applications/DeskPhoto.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-swiftc -O -o "$APP/Contents/MacOS/DeskPhoto" main.swift ../docbar-app/docbarclient.swift -framework Cocoa -framework ServiceManagement
+swiftc -O -o "$APP/Contents/MacOS/DeskPhoto" main.swift showrule.swift ../docbar-app/docbarclient.swift -framework Cocoa -framework ServiceManagement
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>

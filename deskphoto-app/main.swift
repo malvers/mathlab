@@ -9,6 +9,11 @@
 // without the LG - laptop alone, beamer, board - none shows anywhere and the camera is not asked for (15.11.2026).
 // Since 20.11.2026 only while he sits close, too: DocHere's "near" (its threshold is DocHere's user default nearCm).
 // Since 22.11.2026 a photo can be cropped like in PowerPoint: right click → "Zuschneiden" shows black crop marks.
+// Since 03.12.2026 a photo can be pinned (right click → "Anpinnen"): it belongs to the screen it lies on - typically
+// the MacBook's own display - stays there on every Space and never wanders to another screen; while that screen is
+// gone or mirrored it hides and comes back to its place with it. All other rules above still hold for it.
+// Since 04.12.2026 the MacBook alone (no LG) shows exactly the prints pinned to its own display, still only while
+// DocHere sees Doc close; the rest stay hidden at their places and come back with the LG (showrule.swift).
 
 import Cocoa
 import ServiceManagement
@@ -32,6 +37,84 @@ struct PhotoRec: Codable {
     var width: Double        // width of the image itself (of its cropped part, when cropped)
     var angle: Double        // radians, counter-clockwise
     var crop: CropRect? = nil   // nil: the whole picture; older photos.json files have no such key
+    var pin: PinRec? = nil      // nil: not pinned, the print lives on the LG as before; older files have no such key
+}
+
+/// A print pinned to one screen (Doc, 03.12.2026: "wenn Pin steht, wird das an diesem Bildschirm gepinnt und taucht
+/// nirgendwo anders auf"). The screen is known by its display UUID - the built-in one also simply as "the built-in",
+/// an external one also by maker, model and serial - never by its place in the arrangement. The print's middle is kept
+/// relative to that screen's bottom-left corner, so it stays put whatever the other screens do.
+struct PinRec: Codable, Equatable {
+    var display: String      // CGDisplayCreateUUIDFromDisplayID of the screen
+    var builtin: Bool        // the Mac's own display
+    var vendor: UInt32
+    var model: UInt32
+    var serial: UInt32
+    var name: String         // the screen's name as macOS shows it; only to read photos.json by eye
+    var dx: Double           // the print's middle, from the screen's bottom-left corner, in points
+    var dy: Double
+}
+
+// MARK: - Screens a print can be pinned to
+
+enum PinScreens {
+    /// Display UUIDs by display id, cleared whenever the screens change (AppDelegate.screensChanged).
+    private static var uuids: [CGDirectDisplayID: String] = [:]
+    static func forget() { uuids = [:] }
+
+    static func displayID(_ s: NSScreen) -> CGDirectDisplayID? {
+        (s.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber).map { CGDirectDisplayID($0.uint32Value) }
+    }
+
+    static func uuid(_ id: CGDirectDisplayID) -> String? {
+        if let u = uuids[id] { return u }
+        guard let ref = CGDisplayCreateUUIDFromDisplayID(id)?.takeRetainedValue() else { return nil }
+        let u = CFUUIDCreateString(nil, ref) as String
+        uuids[id] = u
+        return u
+    }
+
+    /// The screen under `centre`, or the one most of `box` lies on (screen coordinates).
+    static func screen(at centre: NSPoint, box: NSRect) -> NSScreen? {
+        NSScreen.screens.first { $0.frame.contains(centre) } ?? NSScreen.screens.max { a, b in
+            let ia = a.frame.intersection(box), ib = b.frame.intersection(box)
+            return ia.width * ia.height < ib.width * ib.height
+        }
+    }
+
+    /// A pin to the screen `s`, the print's middle at `centre` (screen coordinates).
+    static func pin(to s: NSScreen, centre: NSPoint) -> PinRec? {
+        guard let id = displayID(s), let u = uuid(id) else { return nil }
+        return PinRec(display: u, builtin: CGDisplayIsBuiltin(id) != 0, vendor: CGDisplayVendorNumber(id),
+                      model: CGDisplayModelNumber(id), serial: CGDisplaySerialNumber(id), name: s.localizedName,
+                      dx: Double(centre.x - s.frame.minX), dy: Double(centre.y - s.frame.minY))
+    }
+
+    /// The screen a pinned print belongs on, while it is connected and shows only its own picture. nil: not connected
+    /// (unplugged, the lid closed) or mirrored - a beamer showing the same picture would show the print too.
+    static func screen(for pin: PinRec) -> NSScreen? {
+        let all = NSScreen.screens.compactMap { s in displayID(s).map { (screen: s, id: $0) } }
+        let found = all.first { uuid($0.id) == pin.display }
+            ?? (pin.builtin ? all.first { CGDisplayIsBuiltin($0.id) != 0 }
+                            : all.first { CGDisplayIsBuiltin($0.id) == 0 && CGDisplayVendorNumber($0.id) == pin.vendor
+                                          && CGDisplayModelNumber($0.id) == pin.model
+                                          && CGDisplaySerialNumber($0.id) == pin.serial })
+        guard let f = found, CGDisplayIsInMirrorSet(f.id) == 0 else { return nil }
+        return f.screen
+    }
+
+    /// The moves along one axis that keep the span lo...hi inside flo...fhi; a span wider than that keeps its middle in.
+    static func range(_ lo: CGFloat, _ hi: CGFloat, within flo: CGFloat, _ fhi: CGFloat) -> (CGFloat, CGFloat) {
+        if hi - lo > fhi - flo { let mid = (lo + hi) / 2; return (flo - mid, fhi - mid) }
+        return (flo - lo, fhi - hi)
+    }
+
+    /// How far `r` has to move to lie inside `frame` (zero when it does).
+    static func fit(_ r: NSRect, in frame: NSRect) -> NSPoint {
+        let x = range(r.minX, r.maxX, within: frame.minX, frame.maxX)
+        let y = range(r.minY, r.maxY, within: frame.minY, frame.maxY)
+        return NSPoint(x: min(max(0, x.0), x.1), y: min(max(0, y.0), y.1))
+    }
 }
 
 final class Store {
@@ -708,10 +791,13 @@ final class PhotoView: NSView {
             let snap = Snap.move(NSRect(origin: NSPoint(x: startOrigin.x + dx, y: startOrigin.y + dy), size: win.frame.size)
                                     .insetBy(dx: shadowPad, dy: shadowPad),
                                  among: item?.owner?.photoRects(except: moving) ?? [], x: !keepX, y: !keepY)
+            // a pinned print goes only as far as the edge of its own screen (Doc, 03.12.2026)
+            let wanted = NSPoint(x: dx + snap.dx, y: dy + snap.dy)
+            let d = item?.owner?.pinnedLimit(group, wanted) ?? wanted
             for g in group {
-                g.item.window.setFrameOrigin(NSPoint(x: g.origin.x + dx + snap.dx, y: g.origin.y + dy + snap.dy))
+                g.item.window.setFrameOrigin(NSPoint(x: g.origin.x + d.x, y: g.origin.y + d.y))
             }
-            Guides.shared.show(snap.guides)
+            Guides.shared.show(d == wanted ? snap.guides : [])
             item?.owner?.refreshGroupFrame()
         case .transform where groupScaling && !mods.contains(.option):
             // several selected: all of them scale as one group (AppDelegate.groupScale); option still turns this one
@@ -852,10 +938,11 @@ final class PhotoView: NSView {
         default: return
         }
         item.owner?.beginChange()
-        for it in item.owner?.selectedItems() ?? [item] {
-            let o = it.window.frame.origin
-            it.window.setFrameOrigin(NSPoint(x: o.x + d.x, y: o.y + d.y))
-            it.commit()
+        let moving = (item.owner?.selectedItems() ?? [item]).map { (item: $0, origin: $0.window.frame.origin) }
+        d = item.owner?.pinnedLimit(moving, d) ?? d          // a pinned print stays on its own screen
+        for m in moving {
+            m.item.window.setFrameOrigin(NSPoint(x: m.origin.x + d.x, y: m.origin.y + d.y))
+            m.item.commit()
         }
         item.owner?.endChange()
     }
@@ -948,7 +1035,8 @@ final class PhotoItem {
 
         let winW = boxW + 2 * shadowPad
         let winH = boxH + 2 * shadowPad
-        let c = centre ?? stand ?? NSPoint(x: rec.centerX + Double(shift.x), y: rec.centerY + Double(shift.y))   // a stand-in place stays while it lasts
+        let c = centre ?? stand ?? pinnedCentre    // a stand-in place stays while it lasts; a pinned print sits on its screen
+            ?? NSPoint(x: rec.centerX + Double(shift.x), y: rec.centerY + Double(shift.y))
         window.setFrame(NSRect(x: Double(c.x) - winW / 2, y: Double(c.y) - winH / 2,
                                width: winW, height: winH), display: true)
 
@@ -1036,10 +1124,73 @@ final class PhotoItem {
 
     func openOriginal() { NSWorkspace.shared.open(URL(fileURLWithPath: rec.path)) }
 
+    // MARK: pinned to one screen (Doc, 03.12.2026), see PinRec
+
+    var isPinned: Bool { rec.pin != nil }
+
+    /// The screen a pinned print belongs on, while it is there and not mirrored; nil for an unpinned print.
+    var pinScreen: NSScreen? { rec.pin.flatMap(PinScreens.screen(for:)) }
+
+    /// What the print is tied to: nothing (it lives on the LG), the Mac's own display or another screen.
+    var tie: PrintTie { rec.pin.map { $0.builtin ? .pinnedToMac : .pinnedElsewhere } ?? .loose }
+
+    /// Whether the print may show with (`lg`) or without the LG: a loose one only on the LG, a pinned one only while
+    /// its own screen is there - without the LG only one pinned to the Mac's own display (ShowRule, Doc 04.12.2026).
+    func canShow(lg: Bool) -> Bool { ShowRule.canShow(tie, ownScreen: pinScreen != nil, lg: lg) }
+
+    /// A pinned print's middle on the screen, from its pin; nil when it is not pinned or its screen is not there.
+    private var pinnedCentre: NSPoint? {
+        guard let p = rec.pin, let s = PinScreens.screen(for: p) else { return nil }
+        return NSPoint(x: Double(s.frame.minX) + p.dx, y: Double(s.frame.minY) + p.dy)
+    }
+
+    /// Pins the print to the screen it lies on now, or lets it go; commit() records and saves. Let go, it is an
+    /// ordinary print again, its place where it lies now. False when no screen could be found to pin it to.
+    @discardableResult
+    func setPinned(_ on: Bool) -> Bool {
+        guard on else { rec.pin = nil; commit(); return true }
+        let f = window.frame, c = NSPoint(x: f.midX, y: f.midY)
+        guard let s = PinScreens.screen(at: c, box: outline), let p = PinScreens.pin(to: s, centre: c) else { return false }
+        rec.pin = p
+        stand = nil
+        commit()
+        return true
+    }
+
+    /// Moves the print back onto `frame` when part of it has gone over the edge.
+    private func keepInside(_ frame: NSRect) {
+        let d = PinScreens.fit(outline, in: frame)
+        if d.x != 0 || d.y != 0 { move(by: d) }
+    }
+
+    /// Puts a pinned print at its place on its own screen (moved back inside, should that screen have become smaller;
+    /// the record stays). While its screen is not there it stays where it is, hidden (AppDelegate.applyVisibility), and
+    /// never goes onto another screen. `shift`: the LG's, nil without the LG (the last one stays).
+    func placePinned(shift: NSPoint?) {
+        if let shift = shift { self.shift = shift }
+        stand = nil
+        guard let s = pinScreen else { return }
+        apply()
+        keepInside(s.frame)
+    }
+
     /// Writes the live window position back into the record and saves. On a stand-in place only a real move by
     /// hand counts as a new place; resizing or turning it there keeps its own place for when the monitor is back.
+    /// A pinned print is first kept on its own screen and records its place relative to that screen.
     func commit() {
         owner?.refreshGroupFrame()
+        if let p = rec.pin {
+            if let s = PinScreens.screen(for: p) {
+                keepInside(s.frame)
+                let f = window.frame
+                rec.pin?.dx = Double(f.midX - s.frame.minX)
+                rec.pin?.dy = Double(f.midY - s.frame.minY)
+                rec.centerX = Double(f.midX) - Double(shift.x)    // kept up to date too, for older builds and letting go
+                rec.centerY = Double(f.midY) - Double(shift.y)
+            }
+            owner?.save()
+            return
+        }
         let f = window.frame
         if let s = stand, abs(Double(f.midX - s.x)) < 1, abs(Double(f.midY - s.y)) < 1 {
             owner?.save()                                     // size/angle changed, the place stays its own
@@ -1098,6 +1249,7 @@ final class PhotoItem {
         rec.width = old.width
         rec.angle = old.angle
         rec.crop = old.crop
+        rec.pin = old.pin
         stand = nil
         apply()
     }
@@ -1133,13 +1285,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///     defaults write de.docalvers.deskphoto hideDelay -float 2
     private var hideDelay: Double { max(0, UserDefaults.standard.double(forKey: "hideDelay")) }
     private var lastAnswer = Date.distantPast    // DocHere's heartbeat: no answer for 15 s counts as not Doc
-    private var visible: Bool { shown && present && home != nil }
+
+    /// The print shows now: "Fotos zeigen" on, Doc at the Mac, and a screen it may show on (ShowRule): a loose print
+    /// only with the LG, a pinned one on its own screen - without the LG only one pinned to the Mac's own display.
+    private func shows(_ item: PhotoItem) -> Bool { shown && present && item.canShow(lg: home != nil) }
+
+    /// Something can show somewhere: the LG is there, or a print pinned to the Mac's own display has its screen
+    /// (04.12.2026). Only then is DocHere's camera asked for; without either, as before, no camera at all.
+    private var deskThere: Bool {
+        ShowRule.anyCanShow(lg: home != nil, prints: items.map { (tie: $0.tie, ownScreen: $0.pinScreen != nil) })
+    }
 
     /// The one screen the photos live on (15.11.2026, Doc: "dass die nur gezeigt werden, wenn der LG dran ist, nicht auf
     /// dem Mac selbst"): his LG UltraWide, recognised by maker and model as the monitor reports them (EDID vendor 0x1e6d,
     /// model 0x77e9), never by its place or its port - he plugs it into either. Without it - on the road, in a classroom
     /// with a beamer or the Promethean board, the MacBook alone - no photo shows anywhere, and DocHere's camera is not
-    /// asked for. Another monitor: `defaults write de.docalvers.deskphoto homeDisplay <vendor hex>:<model hex>`.
+    /// asked for - except the prints pinned to the Mac's own display (04.12.2026, ShowRule).
+    /// Another monitor: `defaults write de.docalvers.deskphoto homeDisplay <vendor hex>:<model hex>`.
     private var home: NSScreen?
     private static func findHome() -> NSScreen? {
         let parts = (UserDefaults.standard.string(forKey: "homeDisplay") ?? "1e6d:77e9").split(separator: ":")
@@ -1173,7 +1335,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if let item = PhotoItem(rec: rec, owner: self, visible: false) { items.append(item) }
         }
         save()   // drops records whose file has gone
-        placeAll()   // every print to its place on the LG; without the LG they stay hidden
+        placeAll()   // every print to its place on the LG, a pinned one on its own screen; the rest hidden without the LG
         publishMenu()
 
         // A click anywhere but on a print clears the selection: the global monitor sees clicks that go to other apps
@@ -1235,17 +1397,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func request() {
         DistributedNotificationCenter.default().postNotificationName(
             Notification.Name("de.docalvers.dochere.watch"), object: "de.docalvers.deskphoto",
-            userInfo: ["on": shown && home != nil ? "1" : "0"], deliverImmediately: true)
+            userInfo: ["on": shown && deskThere ? "1" : "0"], deliverImmediately: true)
     }
 
     private func heartbeat() {
-        if shown && home != nil { request() }
+        if shown && deskThere { request() }
+        else if present { absent(); request() }     // nothing can show any more (the last pin let go): camera off
         if present && Date().timeIntervalSince(lastAnswer) > 15 { absent() }   // DocHere silent: hide
     }
 
     private func answered(_ answer: String, near: Bool) {
         lastAnswer = Date()
-        guard shown, home != nil else { return }        // without the LG nothing shows, whatever the camera says
+        guard shown, deskThere else { return }          // nothing can show anywhere, whatever the camera says
         let here = answer == "doc" && near
         if here { misses = 0; missSince = nil } else { misses += 1; if missSince == nil { missSince = Date() } }
         let gone = answer == "away" || (missSince.map { Date().timeIntervalSince($0) >= hideDelay } ?? false)
@@ -1261,8 +1424,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func applyVisibility() {
-        if !visible { endCrop() }
-        items.forEach { $0.setVisible(visible) }
+        if let c = cropItem, !shows(c) { endCrop() }
+        items.forEach { $0.setVisible(shows($0)) }      // a pinned print only on its own screen
         refreshGroupFrame()
         publishMenu()
     }
@@ -1278,10 +1441,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let n = self.items.count
         let fotos = n == 1 ? "1 Foto" : "\(n) Fotos"
+        let mac = home == nil ? self.items.filter { $0.canShow(lg: false) }.count : 0   // pinned to the MacBook, LG gone
         let status = n == 0 ? "kein Foto abgelegt"
                    : !shown ? "\(fotos) ausgeblendet"
-                   : home == nil ? "\(fotos) – nur am LG-Monitor"
-                   : present ? "\(fotos) auf dem Schreibtisch" : "\(fotos) – nur sichtbar, wenn du da bist"
+                   : home == nil && mac == 0 ? "\(fotos) – nur am LG-Monitor"
+                   : !present ? "\(fotos) – nur sichtbar, wenn du da bist"
+                   : home == nil ? "\(mac) angepinnt am MacBook, \(n - mac) nur am LG"
+                   : "\(fotos) auf dem Schreibtisch"
         bar.publish(status: status, items: items)
     }
 
@@ -1317,7 +1483,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                width: width,
                                angle: 0)     // straight, like the widgets beside it
             // A photo added while the desk is hidden stays hidden too: hiding is for privacy.
-            if let item = PhotoItem(rec: rec, owner: self, visible: visible) { items.append(item) }
+            if let item = PhotoItem(rec: rec, owner: self, visible: false) {
+                items.append(item)
+                if shows(item) { item.setVisible(true) }
+            }
         }
         save()
         publishMenu()
@@ -1332,7 +1501,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// screen under the mouse. Several pictures from one dialog line up one after another.
     private func newSpot(width w: Double, height h: Double) -> NSPoint {
         let gap = 24.0
-        if let last = items.last {
+        if let last = items.last(where: { !$0.isPinned }) {     // not beside a print pinned to another screen
             // The window is the photo plus shadowPad on every side.
             let f = last.window.frame.insetBy(dx: shadowPad, dy: shadowPad)
             let vis = (NSScreen.screens.first { $0.frame.contains(NSPoint(x: f.midX, y: f.midY)) }
@@ -1444,6 +1613,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alignItem.submenu = align
             menu.addItem(alignItem)
         }
+        // pinned to the screen it lies on (Doc, 03.12.2026); ticked when every target is pinned, a dash when some are
+        let pinned = targets.filter { $0.isPinned }
+        let pinItem = entry(several ? "Anpinnen (\(n) Fotos)" : "Anpinnen", #selector(menuPin(_:)))
+        pinItem.state = pinned.count == n ? .on : pinned.isEmpty ? .off : .mixed
+        if let p = item.rec.pin { pinItem.toolTip = "Angepinnt an: \(p.name)" }
+        menu.addItem(pinItem)
         menu.addItem(.separator())
         menu.addItem(entry("Original öffnen", #selector(menuOpen(_:))))
         menu.addItem(entry(several ? "\(n) Fotos vom Schreibtisch nehmen" : "Vom Schreibtisch nehmen", #selector(menuRemove(_:))))
@@ -1468,6 +1643,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func menuResetCrop(_ sender: NSMenuItem) { change { menuClicked?.resetCrop() } }
+
+    /// Pins every target to the screen it lies on - or, when all of them are pinned already, lets them go. One step for ⌘Z.
+    @objc func menuPin(_ sender: NSMenuItem) {
+        let on = !menuTargets.allSatisfy { $0.isPinned }
+        change {
+            for it in menuTargets where it.isPinned != on {
+                if !it.setPinned(on) { NSSound.beep() }
+            }
+        }
+        applyVisibility()       // without the LG a print let go is a loose one again and hides until the LG is back
+    }
 
     // MARK: cropping (Doc, 22.11.2026: "wie bei PowerPoint dann so Crop-Ecken"); see PhotoView.cropping
 
@@ -1572,7 +1758,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let moved = before.contains { b in
             guard let n = now[b.id] else { return false }
             return abs(n.centerX - b.centerX) > 0.01 || abs(n.centerY - b.centerY) > 0.01
-                || abs(n.width - b.width) > 0.01 || abs(n.angle - b.angle) > 0.0001 || n.crop != b.crop
+                || abs(n.width - b.width) > 0.01 || abs(n.angle - b.angle) > 0.0001 || n.crop != b.crop || n.pin != b.pin
         }
         guard moved else { return }
         undoStack.append(before)
@@ -1597,6 +1783,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         for item in items {
             if let old = before.first(where: { $0.id == item.rec.id }) { item.restore(old) }
         }
+        // a pin taken back or brought back can show or hide a print whose screen is not there
+        for item in items where item.window.isVisible != shows(item) { item.setVisible(shows(item)) }
         save()
         refreshGroupFrame()
     }
@@ -1650,25 +1838,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// A monitor came or went: with the LG there every print goes to its own place on it; without it they all stay
     /// hidden - never on the laptop, a beamer or the board - and DocHere's camera is let go. No restart needed.
+    /// A pinned print goes back to its own screen, or hides while that screen is gone or mirrored (03.12.2026).
+    /// Since 04.12.2026 the prints pinned to the Mac's own display stay on it without the LG, and so do DocHere's camera
+    /// and "Doc is here" - they do not flicker when the LG is unplugged. No record changes with the screens.
     @objc private func screensChanged() {
-        let had = home != nil
+        PinScreens.forget()
         home = AppDelegate.findHome()
         placeAll()
-        if had != (home != nil) {
-            if home == nil { present = false; misses = 2 }
-            request()
-        }
+        if !deskThere { present = false; misses = 2 }    // nothing can show anywhere: no camera, so no "Doc is here"
+        request()
         applyVisibility()
     }
 
     private func placeAll() {
-        guard let h = home else { return }               // nothing shows anywhere else
-        let o = homeOrigin
-        let shift = NSPoint(x: h.frame.minX - o.x, y: h.frame.minY - o.y)
+        let shift = home.map { h -> NSPoint in
+            let o = homeOrigin
+            return NSPoint(x: h.frame.minX - o.x, y: h.frame.minY - o.y)
+        }
         var away = 0
         for item in items {
-            if item.place(home: h, shift: shift, nudge: away) { away += 1 }
+            if item.isPinned { item.placePinned(shift: shift); continue }    // its own screen, never the LG instead
+            guard let h = home, let s = shift else { continue }             // a loose print only on the LG
+            if item.place(home: h, shift: s, nudge: away) { away += 1 }
         }
+    }
+
+    /// A move by `d` of prints that start at their `origin`, cut short so that every pinned one among them stays on
+    /// its own screen (Doc, 03.12.2026: a pinned print is dragged only within its screen). Unpinned prints alone move
+    /// freely, as before.
+    func pinnedLimit(_ moving: [(item: PhotoItem, origin: NSPoint)], _ d: NSPoint) -> NSPoint {
+        var lo = NSPoint(x: -CGFloat.infinity, y: -CGFloat.infinity), hi = NSPoint(x: CGFloat.infinity, y: CGFloat.infinity)
+        for m in moving {
+            guard let s = m.item.pinScreen?.frame else { continue }
+            let r = NSRect(origin: m.origin, size: m.item.window.frame.size).insetBy(dx: shadowPad, dy: shadowPad)
+            let x = PinScreens.range(r.minX, r.maxX, within: s.minX, s.maxX)
+            let y = PinScreens.range(r.minY, r.maxY, within: s.minY, s.maxY)
+            lo = NSPoint(x: max(lo.x, x.0), y: max(lo.y, y.0))
+            hi = NSPoint(x: min(hi.x, x.1), y: min(hi.y, y.1))
+        }
+        func clamp(_ v: CGFloat, _ l: CGFloat, _ h: CGFloat) -> CGFloat { l <= h ? min(max(v, l), h) : 0 }
+        return NSPoint(x: clamp(d.x, lo.x, hi.x), y: clamp(d.y, lo.y, hi.y))
     }
 
     // MARK: selection (see PhotoView.mouseDown)
