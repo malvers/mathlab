@@ -1673,6 +1673,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .spruch.long .s { font-size: 1.4cqw; }
 .spruch.longer .s { font-size: 1.27cqw; line-height: 1.28; }
 .spruch.long .w, .spruch.longer .w { font-size: .98cqw; }
+/* still too tall as .longer (a verse of six lines): fitCard shrinks it further in small steps (--fit 0..1: letters, line
+   height, the gaps), at that floor it widens the card (--wide 0..1) - it never reaches the first question (Doc, 04.12.2026:
+   "Der darf da nicht drüber rausmalen"). The top padding stays: the seal hangs into it. */
+.spruch.fit { width: calc(40cqw + var(--wide, 0) * 4cqw); padding-bottom: calc(1.6cqw - var(--fit, 0) * .45cqw); }
+.spruch.fit .k { margin-bottom: calc(.6cqw - var(--fit, 0) * .25cqw); }
+.spruch.fit .s { font-size: calc(1.27cqw - var(--fit, 0) * .15cqw); line-height: calc(1.28 - var(--fit, 0) * .06); }
+.spruch.fit .w { margin-top: calc(.6cqw - var(--fit, 0) * .2cqw); }
 /* the source: a quiet tooltip on the author line. Going through the sayings (?spruch=…) it stands on the card, with the day
    and the number of the saying underneath (Doc, 24.11.2026) */
 .stage.show-card .spruch .w[title] { pointer-events: auto; cursor: help; }
@@ -4481,23 +4488,30 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     }
   }
   const GDW_BASE = 'https://pub-3679488924b04b6e9118c6684b8c23e1.r2.dev/';
-  /* the indices stay (stored ticks); the order in the week chart: HABIT_ORDER (Doc, 24.11.2026) */
-  const HABITS = ['Bewegung', 'Lesen', 'schlafen', 'Achtsamkeit', 'Liebe', 'Freundschaft'];
-  const HABIT_ORDER = [0, 1, 2, 4, 5, 3];
+  /* the indices stay (stored ticks); the order in the week chart: HABIT_ORDER (Doc, 24.11.2026). 6-11 were added on
+     04.12.2026 (Doc: "ja, gute Vorschläge" - "push und go loslegen"), appended so that no stored tick changes its habit */
+  const HABITS = ['Bewegung', 'Lesen', 'schlafen', 'Achtsamkeit', 'Liebe', 'Freundschaft', 'Natur', 'Musik', 'Kreativität', 'Freude', 'Familie', 'Freundlichkeit'];
+  const HABIT_ORDER = [0, 1, 2, 4, 5, 3, 6, 7, 8, 9, 10, 11];
   /* the day page each habit is ticked on: since 30.11.2026 the day's one habit on the evening page (until then 4, 5, 3 on the
      morning page and 0, 1, 2 on the evening page - those ticks stay in local.habits and show on the week page) */
-  const HABIT_PAGE = ['abend', 'abend', 'abend', 'abend', 'abend', 'abend'];
+  const HABIT_PAGE = HABITS.map(() => 'abend');
   /* ---------- the habit of the day (Doc, 30.11.2026: "Ich würde fast vorschlagen, dass wir die random vorgeben: heute achte
      bitte auf Liebe, heute achte bitte auf Bewegung usw. Man kommt irgendwie doch nicht bis da runter und füllt die aus.")
-     Every day of the year gets ONE of the six habits, the same on every device and in the beamer's copy: the year runs in
-     blocks of six days, each block a shuffled order of all six (seeded by year and block), so each habit comes once in six
-     days and never two days in a row - across the blocks too. A few days have their habit fixed (FOCUS_DAYS). The morning
-     page shows it at the top with a small idea (FOCUS_TIPS, one after the other through the year, so an idea comes back only
-     when the others have had their turn), the evening page has its one tick. Stored as before: local.habits[day][n], n =
-     the habit's index (HABITS). */
-  const FOCUS_WORD = ['Bewegung', 'Lesen', 'Schlaf', 'Achtsamkeit', 'Liebe', 'Freundschaft'];
-  /* Valentine's Day, World Book Day, the International Day of Friendship, World Mental Health Day */
-  const FOCUS_DAYS = { '02-14': 4, '04-23': 1, '07-30': 5, '10-10': 3 };
+     Every day of the year gets ONE of the twelve habits, the same on every device and in the beamer's copy: the year runs in
+     blocks of twelve days, each block a shuffled order of all twelve (seeded by year and block), so each habit comes once in
+     twelve days and never two days in a row - across the blocks too. A few days have their habit fixed (FOCUS_DAYS). The
+     morning page shows it at the top with a small idea (FOCUS_TIPS, one after the other through the year, so an idea comes
+     back only when the others have had their turn), the evening page has its one tick. Stored as before:
+     local.habits[day][n], n = the habit's index (HABITS).
+     Until 04.12.2026 there were six habits in blocks of six: the 2026 book keeps exactly those days (each lived day keeps its
+     habit, its idea and its tick) and runs in blocks of twelve from FOCUS_TWELVE on; every other year has twelve from
+     1 January, and a book after 2026 does not open with the habit the year before closed with. */
+  const FOCUS_WORD = ['Bewegung', 'Lesen', 'Schlaf', 'Achtsamkeit', 'Liebe', 'Freundschaft', 'Natur', 'Musik', 'Kreativität', 'Freude', 'Familie', 'Freundlichkeit'];
+  /* Valentine's Day, the International Day of Happiness, World Creativity and Innovation Day, Earth Day, World Book Day, the
+     International Day of Families, the Fête de la Musique, the International Day of Friendship, World Mental Health Day,
+     World Kindness Day */
+  const FOCUS_DAYS = { '02-14': 4, '03-20': 9, '04-21': 8, '04-22': 6, '04-23': 1, '05-15': 10, '06-21': 7, '07-30': 5, '10-10': 3, '11-13': 11 };
+  const FOCUS_TWELVE = '2026-12-05';
   const FOCUS_TIPS = [
     ['Nimm heute die Treppe statt des Aufzugs.', 'Zehn Minuten draußen gehen, ohne Ziel.', 'Steh jede Stunde einmal auf und streck dich.',
       'Geh einen Weg zu Fuß, den du sonst fährst.', 'Tanz zu einem Lied, das du magst.', 'Lauf eine Runde, so langsam du willst.'],
@@ -4510,31 +4524,69 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     ['Sag einem Menschen, was du an ihm schätzt.', 'Eine Umarmung, die etwas länger dauert.', 'Sei heute freundlich zu dir selbst.',
       'Schreib jemandem eine liebe Nachricht, einfach so.', 'Hör heute jemandem ganz zu.', 'Mach jemandem eine kleine Freude.'],
     ['Melde dich bei jemandem, von dem du lange nichts gehört hast.', 'Frag einen Freund, wie es ihm wirklich geht.', 'Verabrede dich, und sei es nur auf einen Spaziergang.',
-      'Erzähl jemandem von einem schönen gemeinsamen Moment.', 'Bedank dich bei jemandem für seine Freundschaft.', 'Schick jemandem etwas, das dich an ihn erinnert hat.']
+      'Erzähl jemandem von einem schönen gemeinsamen Moment.', 'Bedank dich bei jemandem für seine Freundschaft.', 'Schick jemandem etwas, das dich an ihn erinnert hat.'],
+    ['Bleib heute bei einem Baum stehen und schau ihn dir genau an.', 'Spür das Wetter einmal ganz bewusst auf deiner Haut.', 'Nimm heute den Weg, auf dem es grüner ist.',
+      'Gieß eine Pflanze und schau, was an ihr neu ist.', 'Such heute Abend den Mond am Himmel.', 'Nimm von draußen ein Blatt oder einen Stein mit nach Hause.'],
+    ['Hör ein Lied mit geschlossenen Augen, nur das Lied.', 'Sing heute laut mit, wenn dein Lieblingslied läuft.', 'Hör ein Stück, das du seit Jahren nicht gehört hast.',
+      'Lass dir von jemandem ein Lied empfehlen.', 'Summ beim Kochen oder unter der Dusche eine Melodie.', 'Hör heute einmal Musik, die du sonst nie wählen würdest.'],
+    ['Kritzle fünf Minuten auf ein leeres Blatt, ganz ohne Plan.', 'Schreib ein kleines Gedicht, vier Zeilen genügen.', 'Fotografier etwas Alltägliches so, dass es schön wird.',
+      'Mach etwas Gewohntes heute einmal ganz anders.', 'Bau, bastle oder flick etwas mit deinen Händen.', 'Denk dir zu einem fremden Gesicht eine kleine Geschichte aus.'],
+    ['Iss heute etwas, das du als Kind geliebt hast.', 'Erlaub dir heute eine kleine Albernheit.', 'Plan etwas Schönes, auf das du dich freuen kannst.',
+      'Schau dir ein Foto an, das dich zum Lächeln bringt.', 'Such dir heute einen Grund, richtig zu lachen.', 'Genieß etwas Kleines, ganz ohne schlechtes Gewissen.'],
+    ['Frag jemanden aus deiner Familie nach einer alten Geschichte.', 'Blätter in alten Familienfotos und erzähl jemandem davon.', 'Schreib jemandem aus deiner Familie eine Karte, ganz altmodisch.',
+      'Koch ein Rezept nach, das in deiner Familie weitergegeben wird.', 'Erzähl jemandem, was du von deinen Großeltern gelernt hast.', 'Spiel heute etwas mit deinen Liebsten, ein Kartenspiel genügt.'],
+    ['Lass heute jemandem an der Kasse den Vortritt.', 'Heb Müll auf, der nicht deiner ist.', 'Sag Danke zu jemandem, dem selten jemand dankt.',
+      'Gib etwas weiter, das du nicht mehr brauchst.', 'Trag jemandem etwas Schweres ein Stück weit.', 'Halte heute jemandem die Tür auf und lächle dabei.']
   ];
-  const FOCUS = (() => {
-    const of = {}, tip = {}, count = [0, 0, 0, 0, 0, 0], fixed = d => (d && FOCUS_DAYS[d.slice(5)] !== undefined ? FOCUS_DAYS[d.slice(5)] : -1);
-    let prev = -1;
-    for (let b = 0; b * 6 < DAYS.length; b++) {
-      const block = DAYS.slice(b * 6, b * 6 + 6), fx = block.map(fixed), next = fixed(DAYS[b * 6 + 6]), n = block.length;
-      const ok = p => p[0] !== prev && p[n - 1] !== next && fx.every((f, i) => f < 0 || p[i] === f);
-      const rnd = mulberry32(YEAR * 7919 + b * 104729);
-      let perm = null;
-      for (let k = 0; k < 400 && !perm; k++) {
-        const p = [0, 1, 2, 3, 4, 5];
-        for (let i = 5; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
-        if (ok(p)) perm = p;
+  /* the habit and idea of every day of book year y: { of, tip, last } (last: the habit of 31 December) */
+  const focusYear = (() => {
+    const memo = {}, fixed = d => (d && FOCUS_DAYS[d.slice(5)] !== undefined ? FOCUS_DAYS[d.slice(5)] : -1);
+    const daysOf = y => { const a = []; for (let d = new Date(y, 0, 1); d.getFullYear() === y; d.setDate(d.getDate() + 1)) a.push(iso(d)); return a; };
+    return function run(y) {
+      if (memo[y]) return memo[y];
+      const days = y === YEAR ? DAYS : daysOf(y), of = {}, tip = {}, count = HABITS.map(() => 0);
+      const take = (d, h) => { const list = FOCUS_TIPS[h]; of[d] = h; tip[d] = list[(count[h] + y) % list.length]; count[h]++; };
+      let prev = y > 2026 ? run(y - 1).last : -1, i = 0, b = 0;
+      /* 2026 up to 04.12.: the blocks of six exactly as they were, with only the fixed days of the six (the days up to the
+         switch are taken from them, the rest of the block after it is dropped) */
+      if (y === 2026) {
+        const six = d => { const f = fixed(d); return f < 6 ? f : -1; };
+        for (; i < days.length && days[i] < FOCUS_TWELVE; b++) {
+          const block = days.slice(b * 6, b * 6 + 6), fx = block.map(six), next = six(days[b * 6 + 6]), n = block.length;
+          const ok = p => p[0] !== prev && p[n - 1] !== next && fx.every((f, j) => f < 0 || p[j] === f);
+          const rnd = mulberry32(y * 7919 + b * 104729);
+          let perm = null;
+          for (let k = 0; k < 400 && !perm; k++) {
+            const p = [0, 1, 2, 3, 4, 5];
+            for (let j = 5; j > 0; j--) { const r = Math.floor(rnd() * (j + 1)); [p[j], p[r]] = [p[r], p[j]]; }
+            if (ok(p)) perm = p;
+          }
+          if (!perm) { perm = [0, 1, 2, 3, 4, 5]; fx.forEach((f, j) => { if (f >= 0) { const m = perm.indexOf(f); [perm[j], perm[m]] = [perm[m], perm[j]]; } }); }
+          block.forEach((d, j) => { if (d < FOCUS_TWELVE) { take(d, perm[j]); prev = perm[j]; i++; } });
+        }
       }
-      /* never needed with these few fixed days, but a block always gets an order: the fixed days first, then the rest */
-      if (!perm) { perm = [0, 1, 2, 3, 4, 5]; fx.forEach((f, i) => { if (f >= 0) { const j = perm.indexOf(f); [perm[i], perm[j]] = [perm[j], perm[i]]; } }); }
-      block.forEach((d, i) => {
-        const h = perm[i], list = FOCUS_TIPS[h];
-        of[d] = h; tip[d] = list[(count[h] + YEAR) % list.length]; count[h]++;
-      });
-      prev = perm[n - 1];
-    }
-    return { of, tip };
+      /* blocks of twelve: the fixed days keep their habit, the others are shuffled into the free days, until the block's first
+         day is not yesterday's habit and its last day not the fixed habit of the next block's first day */
+      const all = HABITS.map((_, h) => h);
+      for (; i < days.length; b++) {
+        const block = days.slice(i, i + 12), n = block.length, fx = block.map(fixed), next = fixed(days[i + 12]);
+        const free = all.filter(h => !fx.includes(h)), fill = q => fx.map(f => (f >= 0 ? f : q.shift()));
+        const rnd = mulberry32(y * 7919 + b * 104729);
+        let perm = null;
+        for (let k = 0; k < 400 && !perm; k++) {
+          const q = free.slice();
+          for (let j = q.length - 1; j > 0; j--) { const r = Math.floor(rnd() * (j + 1)); [q[j], q[r]] = [q[r], q[j]]; }
+          const p = fill(q);
+          if (p[0] !== prev && p[n - 1] !== next) perm = p;
+        }
+        if (!perm) perm = fill(free.slice());
+        block.forEach((d, j) => take(d, perm[j]));
+        prev = perm[n - 1]; i += n;
+      }
+      return (memo[y] = { of, tip, last: prev });
+    };
   })();
+  const FOCUS = focusYear(YEAR);
   const focusOf = d => (FOCUS.of[d] === undefined ? -1 : FOCUS.of[d]);
 
 
@@ -5021,15 +5073,32 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }
 
   /* long sayings: the card grows a little wider and its letters a little smaller until it ends above the first question,
-     so the questions stay readable. Measured on the desk only (the phone shows the card only with ?spruch=, in its own size). */
+     so the questions stay readable. Measured on the desk only (the phone shows the card only with ?spruch=, in its own size).
+     Steps: .long, .longer (the card's height against 16.4cqw, as before), then - only while the card's lowest corner (it is
+     turned by -1.3deg) is less than CARD_AIR px above the first question line - .fit in ten small steps, at last a wider card.
+     Before 04.12.2026 the fit stopped at .longer, and a verse of six lines (Ringelnatz, "Die Ameisen") reached into the questions. */
   function fitCard() {
+    const Q_LINE = 21.55;   /* the first question line of a day spread, in cqw of the book from its top (same at desk sizes 1024-2560 px; follows .cardgap) */
+    const CARD_AIR = 7;     /* px the card keeps above that line: 6 at least, plus 1 for the whole-pixel offset values */
     const card = $('#spruchCard'), w = card.querySelector('.w'), cw = $('#bookwrap').clientWidth / 100;
-    card.classList.remove('long', 'longer');
+    card.classList.remove('long', 'longer', 'fit');
+    card.style.removeProperty('--fit'); card.style.removeProperty('--wide');
     if (mode === 'desk' && cw) {
       const pb = parseFloat(getComputedStyle(card).paddingBottom) || 0;
+      /* the lowest point of the turned card, from the book's top (offsetTop/-Height: the box before its turn) */
+      const low = () => {
+        const m = new DOMMatrix(getComputedStyle(card).transform), hh = card.offsetHeight / 2;
+        return card.offsetTop + hh + hh * Math.abs(m.a) + card.offsetWidth / 2 * Math.abs(m.b);
+      };
+      const over = () => low() > Q_LINE * cw - CARD_AIR;
       for (const c of ['long', 'longer']) {
-        if (w.offsetTop + w.offsetHeight + pb <= 16.4 * cw) break;
+        if (w.offsetTop + w.offsetHeight + pb <= 16.4 * cw && !over()) break;
         card.classList.add(c);
+      }
+      if (over()) {
+        card.classList.add('fit');
+        for (let i = 1; i <= 10 && over(); i++) card.style.setProperty('--fit', String(i / 10));
+        for (let i = 1; i <= 4 && over(); i++) card.style.setProperty('--wide', String(i / 4));
       }
     }
     paintCardPaper();
