@@ -15,11 +15,18 @@
    einer Stelle und dann ist die überall so"). The Tafel deck reads the same files (tafel.html, VORSPANN). The stub keeps
    its place and its own classes (skip), so moving and hiding it stay the deck's business; its text is edited in the file.
    Synchronous on purpose: everything below takes the slides as they stand, and deck-edit.js and the others share its
-   globals - a fill that came later would find the deck already counted. */
+   globals - a fill that came later would find the deck already counted.
+   A file under privat/ (HTML/decks/privat/, gitignored) holds private slides that exist on Doc's Mac only (Doc,
+   04.12.2026: "Ins Deck aber nicht ins repo"): away from localhost it is never even asked for, and wherever it is
+   missing its stub simply goes - no "Folie fehlt", no gap, the deck looks as it does without it.
+   tools/pptx/deck_edit.py never publishes such a file. */
 (function () {
   const files = {};
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   document.querySelectorAll('section.slide[data-aus]').forEach(function (stub) {
     const ref = stub.getAttribute('data-aus').split('#'), file = ref[0], nr = +ref[1] || 1;
+    const privat = /^(\.\/)?privat\//.test(file);
+    if (privat && !LOCAL) { stub.remove(); return; }
     if (!(file in files)) {
       files[file] = [];
       try {
@@ -35,6 +42,7 @@
       } catch (e) { /* the stub says so below */ }
     }
     const src = files[file][nr - 1], own = [...stub.classList];
+    if (!src && privat) { stub.remove(); return; }
     // Solita's words for this place stay the deck's (see SOLITA below), the shared file's own words give way to them
     const say = stub.querySelector(':scope > script.say');
     if (say) say.remove();
