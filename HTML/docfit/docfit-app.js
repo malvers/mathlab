@@ -4,7 +4,8 @@
  * tiles, range bars and fitness score, the weigh-ins with waist and hip), Blutdruck (typed-in readings with the ESH
  * category), Blutzucker (typed-in values, mg/dL and mmol/L side by side, with their context), the fasting mode (a
  * banner while a fast runs, a card per fast with the day's weight, fasting glucose and blood pressure, the weight
- * against earlier fasts), Verlauf (the course of the running values over 4 weeks to everything, as on the phone), and
+ * against earlier fasts), Verlauf (the course of the running values over 4 weeks to everything, as on the phone - with
+ * the phone's steps per day since 04.12.2026), and
  * the gear: Fasten, colour scheme, people, profile, method, account.
  * Numbers and readings come from docfit-core.js (the app's formulas, checked against the app's test values), the data
  * from docfit-data.js (the same private tables the phone syncs to). Voice control and the scale over Web Bluetooth are
@@ -399,17 +400,45 @@
     }
 
     /**
+     * The charts' background, to compare side by side (Doc, 03.12.2026, on the grey-green and grey-blue areas of the
+     * Verlauf cards: "Irgendwie gefällt mir der Hintergrund nie"), chosen by the address: ?bg=1 no area of its own -
+     * the card with fine grid lines; ?bg=2 the same grid, the zones only as a thin rail at the left edge; ?bg=3 the
+     * same grid on one calm panel (--plot), no zone colours; ?bg=0 the zones as faint bands, as before.
+     * Without the parameter 3 - Doc's choice (04.12.2026: "HG 3"); the others stay reachable by the address.
+     * Only the drawing changes - values, axis, readout and lines stay.
+     */
+    const CHART_BG = (() => {
+        const v = new URLSearchParams(location.search).get('bg');
+        return ['0', '1', '2', '3'].includes(v) ? +v : 3;
+    })();
+
+    // what each chart was drawn from (points, scale, options), by its data-zoom number, so a click can draw it anew
+    // big (zoomOpen); charts no longer on the page are forgotten now and then
+    const zoomArgs = new Map();
+    let zoomSeq = 0;
+    function zoomKeep(pts, s, opt) {
+        if (zoomArgs.size > 120) {
+            for (const k of [...zoomArgs.keys()]) if (!document.querySelector(`[data-zoom="${k}"]`)) zoomArgs.delete(k);
+        }
+        zoomArgs.set(++zoomSeq, [pts, s, opt]);
+        return zoomSeq;
+    }
+
+    /**
      * The course of a value as a small SVG line chart, drawn like the app's HistoryChart (the detail sheets and the
-     * Verlauf tab alike): the zones of its scale as faint bands - only where they fall into the axis -, three values on
+     * Verlauf tab alike): one calm panel behind the plot with a fine grid (CHART_BG, "HG 3"), three values on
      * the axis, goal lines with their labels at the right (solid: Doc does not like dashes), the points joined over
      * time, the newest one ringed, below as many dates as fit without touching (History.ticks - Doc, 02.12.2026: "ein
      * paar mehr Daten unten") and, from two points on, a row with lowest, highest, mean and change of the stretch.
      * It answers the pointer (chartPick below): every point carries its readout - day, value, change from the one
      * before. Points { time, value, label? }, oldest first.
      * opt: goals [{ value, label }], second (a second series in phi green under the first, e.g. the diastolic - the
-     * readout and the row write both as "128/82"), decimals (of the axis values, as History.decimals), fmt (how a value
+     * readout and the row write both as "128/82"), secondWord (the second series is a thing of its own, named by this
+     * word in the readout - the steps' Tagesdurchschnitt -, so no "a/b" and the row only for the first), decimals (of
+     * the axis values, as History.decimals), fmt (how a value
      * is written without its unit; decimals without), unit ("kg", "mmHg"; none without), width / height (the drawn size
      * in px, so text and dots are not stretched; 480 x 170 without).
+     * The background follows CHART_BG: one calm panel without zone colours ("HG 3"), ?bg=0/1/2 for the others.
      */
     function chart(pts, s, opt) {
         if (!pts.length) return '';
@@ -417,26 +446,43 @@
         const W = Math.max(160, Math.round(o.width || 480)), H = o.height || 170;
         const dec = o.decimals == null ? 1 : o.decimals, goals = o.goals || [];
         const second = o.second && o.second.length ? o.second : null;
+        const sw = second && o.secondWord ? o.secondWord : null;
         const all = second ? pts.concat(second) : pts;
         const [lo, hi] = C.History.yRange(all, goals, C.History.minSpan(dec));
         const num = v => C.fmt(v, dec), f = v => v.toFixed(1);
-        // room for the values at the left (10px Arial: a digit about 5.6px) and the dates below
-        const L = Math.max(num(hi).length, num(lo).length) * 5.6 + 10, R = W - 4, T = 4, B = H - 18;
-        const w = R - L, h = B - T, r = 3.5;
+        const bg = CHART_BG, rail = bg === 2 && !!s;
+        // room for the values at the left (10px Arial: a digit about 5.6px) and the dates below; the zone rail (?bg=2)
+        // stands between the values and the plot, so they step 4px aside for it
+        const L = Math.max(num(hi).length, num(lo).length) * 5.6 + (rail ? 14 : 10), R = W - 4, T = 4, B = H - 18;
+        const w = R - L, h = B - T, r = 3.5, valueX = rail ? L - 8 : L - 4;
         const y = v => T + (hi - v) / (hi - lo) * h;
         let t0 = Infinity, t1 = -Infinity;
         for (const q of all) { t0 = Math.min(t0, q.time); t1 = Math.max(t1, q.time); }
         const x = t => (t1 === t0 ? L + w / 2 : L + r + (w - 2 * r) * (t - t0) / (t1 - t0));
+        // the dates below: as many as fit (History.ticks); with a quiet background (?bg=1/2/3) each also gets a fine
+        // vertical grid line, so the card carries a grid instead of a coloured area
+        const perDay = t1 === t0 ? 0 : (w - 2 * r) / ((t1 - t0) / C.Trends.DAY_MS);
+        const from = t1 === t0 ? t0 : t0 - r / perDay * C.Trends.DAY_MS;
+        const monthW = Math.max(...C.History.MONTHS.map(m => textWidth(m + ' 2027')));
+        const ticks = C.History.ticks(from, t1, perDay, textWidth('00.00.'), monthW, 12);
+        const grid = (x1, x2, y1, y2) =>
+            `<line x1="${f(x1)}" x2="${f(x2)}" y1="${f(y1)}" y2="${f(y2)}" stroke="var(--muted)" stroke-opacity=".2"/>`;
         let g = '';
+        // ?bg=3: one calm panel behind the plot, a shade between card and page - no zone colours in the area
+        if (bg === 3) g += `<rect x="${f(L)}" y="${f(T)}" width="${f(w)}" height="${f(h)}" rx="6" fill="var(--plot)"/>`;
         if (s) for (const b of s.bands) {
             const a = Math.max(b.from, lo), z = Math.min(b.to, hi);
-            if (z > a) g += `<rect x="${f(L)}" y="${f(y(z))}" width="${f(w)}" height="${f(y(a) - y(z))}" fill="${zoneVar(b.zone)}" opacity=".18"/>`;
+            if (z <= a) continue;
+            // as before: each zone a faint band across the plot
+            if (bg === 0) g += `<rect x="${f(L)}" y="${f(y(z))}" width="${f(w)}" height="${f(y(a) - y(z))}" fill="${zoneVar(b.zone)}" opacity=".18"/>`;
+            // ?bg=2: the zones only as a thin rail at the plot's left edge, the area itself stays the card
+            else if (rail) g += `<rect x="${f(L - 5)}" y="${f(y(z) + 0.5)}" width="3" height="${f(Math.max(0, y(a) - y(z) - 1))}" rx="1.5" fill="${zoneVar(b.zone)}"/>`;
         }
         for (let i = 0; i <= 2; i++) {
             const v = lo + (hi - lo) * (0.1 + 0.4 * i);
-            g += `<line x1="${f(L)}" x2="${f(R)}" y1="${f(y(v))}" y2="${f(y(v))}" stroke="var(--muted)" stroke-opacity=".2"/>`
-                + `<text x="${f(L - 4)}" y="${f(y(v) + 3.3)}" text-anchor="end">${num(v)}</text>`;
+            g += grid(L, R, y(v), y(v)) + `<text x="${f(valueX)}" y="${f(y(v) + 3.3)}" text-anchor="end">${num(v)}</text>`;
         }
+        if (bg) for (const tk of ticks) { const tx = x(tk.time); if (tx >= L && tx <= R) g += grid(tx, tx, T, B); }
         for (const gl of goals) {
             g += `<line x1="${f(L)}" x2="${f(R)}" y1="${f(y(gl.value))}" y2="${f(y(gl.value))}" stroke="var(--text)" stroke-opacity=".55"/>`
                 + `<text class="goal" x="${f(R - 2)}" y="${f(y(gl.value) - 4)}" text-anchor="end">${esc(gl.label)}</text>`;
@@ -448,11 +494,8 @@
         g += series(pts, 'var(--accent)');
         const newest = pts[pts.length - 1];
         g += `<circle cx="${f(x(newest.time))}" cy="${f(y(newest.value))}" r="${r + 2}" fill="none" stroke="var(--text)" stroke-width="2"/>`;
-        // the dates below: as many as fit, each centred under its moment and kept inside the chart
-        const perDay = t1 === t0 ? 0 : (w - 2 * r) / ((t1 - t0) / C.Trends.DAY_MS);
-        const from = t1 === t0 ? t0 : t0 - r / perDay * C.Trends.DAY_MS;
-        const monthW = Math.max(...C.History.MONTHS.map(m => textWidth(m + ' 2027')));
-        for (const tk of C.History.ticks(from, t1, perDay, textWidth('00.00.'), monthW, 12)) {
+        // the dates below, each centred under its moment and kept inside the chart
+        for (const tk of ticks) {
             const half = textWidth(tk.text) / 2, cx = Math.max(half + 1, Math.min(W - half - 1, x(tk.time)));
             g += `<text x="${f(cx)}" y="${H - 3}" text-anchor="middle">${tk.text}</text>`;
         }
@@ -465,11 +508,13 @@
         const read = pts.map((q, i) => {
             const q2 = at2.get(q.time), prev = pts[i - 1], next = pts[i + 1], p2 = prev && at2.get(prev.time);
             const crowded = (prev && C.History.sameDay(prev.time, q.time)) || (next && C.History.sameDay(next.time, q.time));
+            const paired = !!q2 && !sw;   // one reading in two numbers ("128/82"), else the second line names its own
             return {
                 x: +f(x(q.time)), y: +f(y(q.value)), y2: q2 ? +f(y(q2.value)) : null,
                 d: C.History.tipDay(q.time, now, !!crowded),
-                v: q.label || pair(fv(q.value), q2 ? fv(q2.value) : null) + unit,
-                c: prev ? pair(signed(q.value - prev.value), q2 && p2 ? signed(q2.value - p2.value) : null) + unit + ' seit '
+                v: q.label || pair(fv(q.value), paired ? fv(q2.value) : null) + unit,
+                s: q2 && sw ? sw + ' ' + fv(q2.value) + unit : '',
+                c: prev ? pair(signed(q.value - prev.value), paired && p2 ? signed(q2.value - p2.value) : null) + unit + ' seit '
                     + (C.History.sameDay(prev.time, q.time) ? C.Times.clock(prev.time) : C.History.dayText(prev.time)) : ''
             };
         });
@@ -480,12 +525,12 @@
         // the row under it: lowest, highest, mean and change of the stretch (both series side by side)
         let row = '';
         if (pts.length > 1) {
-            const a = C.History.summary(pts), b = C.History.summary(second);
+            const a = C.History.summary(pts), b = sw ? null : C.History.summary(second);
             const cell = (k, v) => `<div><span class="label">${k}</span><b>${esc(v)}</b></div>`;
             row = '<div class="cstats">' + cell('Min', pair(fv(a.min), b && fv(b.min))) + cell('Max', pair(fv(a.max), b && fv(b.max)))
                 + cell('Ø', pair(fv(a.mean), b && fv(b.mean))) + cell('Änderung', pair(signed(a.change), b && signed(b.change))) + '</div>';
         }
-        return `<div class="chart-box" data-chart="${esc(JSON.stringify({ w: W, h: H, t: T, b: B, p: read }))}">`
+        return `<div class="chart-box" data-zoom="${zoomKeep(pts, s, opt)}" data-chart="${esc(JSON.stringify({ w: W, h: H, t: T, b: B, p: read }))}">`
             + `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px" tabindex="0" role="img" `
             + `aria-label="Verlauf – mit den Pfeiltasten eine Messung wählen">${g}</svg><div class="chart-tip" hidden></div>${row}</div>`;
     }
@@ -536,7 +581,7 @@
 
         const tip = box.querySelector('.chart-tip');
         tip.replaceChildren();
-        for (const [tag, cls, text] of [['span', 'd', q.d], ['b', '', q.v], ['span', 'c', q.c]]) {
+        for (const [tag, cls, text] of [['span', 'd', q.d], ['b', '', q.v], ['span', 's', q.s], ['span', 'c', q.c]]) {
             if (!text) continue;
             const el = document.createElement(tag);
             if (cls) el.className = cls;
@@ -614,11 +659,68 @@
         const n = chartData(box).p.length, cur = picked && picked.box === box ? picked.i : n;
         const to = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: n - 1 }[e.key];
         if (e.key === 'Escape') { chartLetGo(); return; }
+        if (e.key === 'Enter' && !box.closest('#zoom')) { e.preventDefault(); zoomOpen(box); return; }
         if (to == null) return;
         e.preventDefault();
         chartPick(box, Math.max(0, Math.min(n - 1, to)), false);
     });
     document.addEventListener('focusout', e => { if (picked && !picked.touch && chartOf(e.target) === picked.box) chartLetGo(); });
+
+    // ---- a chart big (Doc, 04.12.2026: "Wenn ich DocFit im Browser klicke auf dem Chart, soll der bitte ganz groß
+    // werden") ------------------------------------------------------------------------------------------------------
+
+    /**
+     * A click or tap on any chart (Enter on a focused one) opens it big: a sheet over nearly the whole window - on a
+     * phone the whole screen, upright or turned - with the card's name, its value (the readout shows the picked point
+     * there as in the card), the line under it and the legend, the chart drawn anew for that size from the same values
+     * (zoomArgs; not a stretched picture), with the same background and the same pointer and keys. The mouse still
+     * reads the small charts by hovering; a finger's tap opens the big one, where the values are read. X, Esc, a click
+     * beside the sheet or the browser's back closes it; turning the phone or resizing the window draws it anew.
+     */
+    let zoomFrom = null;   // [pts, s, opt] of the chart shown big
+    function zoomOpen(box) {
+        const a = zoomArgs.get(+box.dataset.zoom), z = $('zoom');
+        if (!a || z.open) return;
+        chartLetGo();
+        // the card it stands in (Verlauf) or the sheet (a tile's course): name, value, the line under it, legend
+        const host = box.closest('[data-chart-host]'), sheet = box.closest('.dlg');
+        const title = host ? host.querySelector('.label') : sheet ? sheet.querySelector('h3 span') : null;
+        const head = host && host.querySelector('[data-chart-head]');
+        const under = host && host.querySelector('.hcard-under'), lg = host && host.querySelector('.lg');
+        $('zoomBody').innerHTML = `<div class="zoom-top"><span class="label">${esc(title ? title.textContent : 'Verlauf')}</span>`
+            + (head ? `<span class="hcard-v" data-chart-head>${esc(head.textContent)}</span>` : '')
+            + `<button type="button" class="x" data-close aria-label="Schließen">${X}</button></div>`
+            + (under ? under.outerHTML : '') + '<div class="zoom-chart"></div>' + (lg ? lg.outerHTML : '');
+        $('zoomBody').querySelector('[data-close]').onclick = () => z.close();
+        zoomFrom = a;
+        z.showModal();
+        history.pushState({ docfitZoom: true }, '');   // the browser's back closes it
+        zoomDraw();
+    }
+    /** the big chart for the room the sheet has: first at the room's height, then less by the row under it */
+    function zoomDraw() {
+        const slot = $('zoomBody').querySelector('.zoom-chart');
+        if (!slot || !zoomFrom) return;
+        if (picked && $('zoom').contains(picked.box)) chartLetGo();
+        const [pts, s, opt] = zoomFrom;
+        const draw = h => { slot.innerHTML = chart(pts, s, Object.assign({}, opt, { width: slot.clientWidth, height: h })); };
+        const room = slot.clientHeight, first = Math.max(120, room);
+        draw(first);
+        draw(Math.max(120, first - (slot.scrollHeight - room)));
+    }
+    document.addEventListener('click', e => {
+        const box = chartOf(e.target);
+        if (box && e.target.closest('svg') && !box.closest('#zoom')) zoomOpen(box);
+    });
+    $('zoom').addEventListener('click', e => { if (e.target === $('zoom')) $('zoom').close(); });
+    $('zoom').addEventListener('close', () => {
+        if (picked && $('zoom').contains(picked.box)) chartLetGo();
+        $('zoomBody').replaceChildren();
+        zoomFrom = null;
+        if (history.state && history.state.docfitZoom) history.back();
+    });
+    window.addEventListener('popstate', () => { if ($('zoom').open) $('zoom').close(); });
+    window.addEventListener('resize', () => { if ($('zoom').open) zoomDraw(); });
 
     // ---- Blutdruck ------------------------------------------------------------------------------------------------
 
@@ -970,9 +1072,9 @@
      * The "Verlauf" tab as on the phone: the person switch, the stretch of time (4 Wochen / 3 Monate / 1 Jahr / Alles)
      * and a card per value with its newest value and its course - Gewicht, Körperfett, Bauch (zones and goal lines as
      * in the detail sheets), Blutdruck (systolic and diastolic in one chart), Puls, Blutzucker nüchtern and, for the
-     * first person (the stopwatch is Doc's, runs have no person), the times per exercise and the repetitions per set of
-     * the counted exercises, one card per move. A card appears once its value was measured at all; a stretch without
-     * values says so.
+     * first person (the stopwatch and the phone's steps are Doc's, they have no person), the steps per day (stepsCard),
+     * the times per exercise and the repetitions per set of the counted exercises, one card per move. A card appears
+     * once its value was measured at all; a stretch without values says so.
      */
     function renderHistory() {
         const host = $('histCards');
@@ -1006,13 +1108,17 @@
         const bp = D.list('bp', r => r.person === person);
         const sysEver = T.pressure(bp, T.SYS), sys = T.since(sysEver, from), dia = T.since(T.pressure(bp, T.DIA), from);
         card('Blutdruck', sysEver, {
-            pts: sys, second: dia, legend: true, unit: 'mmHg',
+            pts: sys, second: dia, legend: [['var(--accent)', 'Sys'], ['var(--phi)', 'Dia']], unit: 'mmHg',
             now: sys.length ? Math.round(sys[sys.length - 1].value) + '/' + Math.round(dia[dia.length - 1].value) + ' mmHg' : '–'
         });
         const pulseEver = T.pressure(bp, T.PULSE), pulse = T.since(pulseEver, from);
         card('Puls', pulseEver, { pts: pulse, now: T.latest(pulse, 0, '/min'), unit: '/min' });
         const gluEver = T.fastingGlucose(D.list('glucose', r => r.person === person)), glu = T.since(gluEver, from);
         card('Blutzucker nüchtern', gluEver, { pts: glu, now: T.latest(glu, 0, 'mg/dL'), unit: 'mg/dL' });
+        if (person === 0) {
+            const st = stepsCard(from, p);
+            if (st) card('Schritte', st.ever, st);
+        }
         if (person === 0) {
             const runs = D.list('run');
             for (const k of C.KINDS) {
@@ -1034,17 +1140,51 @@
             const el = document.createElement('div');
             el.className = 'card hcard';
             el.dataset.chartHost = '';   // its big number shows the point a finger or the mouse picks in the chart
+            // under the head a small muted line where the head is full (the steps' kcal); a legend of [colour, word]
             el.innerHTML = `<div class="hcard-head"><span class="label">${esc(c.title)}</span><span class="hcard-v" data-chart-head>${esc(c.now)}</span></div>`
+                + (c.under ? `<div class="hcard-under">${esc(c.under)}</div>` : '')
                 + (c.pts.length ? '<div class="hcard-chart"></div>' : '<p class="hcard-none">Keine Werte in diesem Zeitraum.</p>')
                 + (c.pts.length && c.legend
-                    ? '<div class="lg"><span><i style="background:var(--accent)"></i>Sys</span><span><i style="background:var(--phi)"></i>Dia</span></div>' : '');
+                    ? '<div class="lg">' + c.legend.map(([col, w]) => `<span><i style="background:${col}"></i>${esc(w)}</span>`).join('') + '</div>' : '');
             host.appendChild(el);
             const slot = el.querySelector('.hcard-chart');
-            if (slot) slot.innerHTML = chart(c.pts, c.scale, { goals: c.goals, second: c.second, decimals: c.decimals, fmt: c.fmt,
-                unit: c.unit, width: slot.clientWidth, height: 150 });
+            if (slot) slot.innerHTML = chart(c.pts, c.scale, { goals: c.goals, second: c.second, secondWord: c.secondWord,
+                decimals: c.decimals, fmt: c.fmt, unit: c.unit, width: slot.clientWidth, height: 150 });
         }
         host.style.minHeight = '';
     }
+    /**
+     * The steps card of Verlauf, as the app's (MainActivity.refreshHist; Doc, 04.12.2026: the step counter online too):
+     * the phone's steps per day (docfit_steps - the phone counts and syncs them, the web only reads), the
+     * Tagesdurchschnitt as a second line (Steps.weekMean: the seven days up to and with each day, only days with
+     * steps), the goal 8.000 as a solid line; on top the newest day with its distance, under it its walking kcal at
+     * the weight of that day - both from Doc's profile and weigh-ins, as on the phone (or what is missing for them).
+     * The legend names today's Tagesdurchschnitt, the number of the app's "Schritte" tab. Null without any step row.
+     * Today's row is the phone's last Health Connect sum - it follows whenever DocFit is open on the phone.
+     */
+    function stepsCard(from, p) {
+        const T = C.Trends, S = C.Steps;
+        const days = D.list('steps').reverse().map(r => ({ day: r.day, steps: +r.steps || 0 }));   // oldest first
+        if (!days.length) return null;
+        const today = S.today(Date.now());
+        const ever = T.steps(days, today, -1);
+        const pts = T.since(ever, from), means = T.since(T.stepMeans(days, today), from);
+        const stepM = S.stepLength(p);
+        let now = '–', under = '';
+        if (pts.length) {
+            const last = pts[pts.length - 1], n = Math.round(last.value), km = S.kmText(n, stepM);
+            now = S.number(n) + (km ? ' · ' + km : '');
+            const kg = S.weightOn(D.list('weighing', r => r.person === 0).map(asW), C.Fasting.localDay(last.time));
+            under = S.kcalLabelled(n, stepM, kg) || S.kcalHint(stepM, kg);
+        }
+        const mean = S.weekMean(Object.fromEntries(days.map(d => [d.day, d.steps])), today);
+        return {
+            ever, pts, second: means.length ? means : null, secondWord: 'Tagesdurchschnitt', now, under,
+            goals: T.stepGoal(), decimals: 0, fmt: v => S.number(Math.round(v)),
+            legend: [['var(--accent)', 'Tage'], ['var(--phi)', 'Tagesdurchschnitt' + (mean >= 0 ? ' ' + S.number(mean) : '')]]
+        };
+    }
+
     // the column narrower or wider (window, phone turned): the charts drawn anew for their width
     if ($('histCards') && window.ResizeObserver) new ResizeObserver(() => {
         const w = $('histCards').clientWidth;

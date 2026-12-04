@@ -1,7 +1,8 @@
 // The web's DocFit core (HTML/docfit/docfit-core.js) against the app's shared test values (core-vectors.json, written
 // by CoreVectorsTest.java from made-up people): every body value, fitness score, tile zone, girth ratio, stopwatch
-// text, blood-pressure category, blood-glucose reading, fasting day / banner / hint and the charts' dates, readout days
-// and summaries must come out the same as on the phone.
+// text, blood-pressure category, blood-glucose reading, fasting day / banner / hint, the charts' dates, readout days
+// and summaries, and the steps card (points per day, Tagesdurchschnitt, distance, kcal) must come out the same as on
+// the phone.
 //     node docfit-app/test/test_core_vectors.mjs
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -111,6 +112,35 @@ for (const [i, c] of V.summaries.entries()) {
         signedClock: H.signed(sum.change, C.Trends.clock)
     });
 }
+
+// the steps card of Verlauf: points per day, Tagesdurchschnitt, goal line, distance, walking kcal, weight of the day
+const S = C.Steps, ST = V.steps;
+for (const [i, c] of ST.series.entries()) {
+    const days = c.days.map(d => ({ day: d.day, steps: d.steps }));
+    if (c.weekMeans) {
+        const by = Object.fromEntries(days.map(d => [d.day, d.steps]));
+        for (const [k, m] of c.weekMeans.entries()) same('steps.series[' + i + '].weekMeans[' + k + ']', m.mean, S.weekMean(by, m.day));
+        continue;
+    }
+    const pts = C.Trends.steps(days, c.today, c.live), means = C.Trends.stepMeans(days, c.today);
+    same('steps.series[' + i + '].points', c.points, pts);
+    same('steps.series[' + i + '].means', c.means, means);
+    same('steps.series[' + i + '].lengths', [c.points.length, c.means.length], [pts.length, means.length]);
+}
+same('steps.goal', ST.goal, C.Trends.stepGoal());
+same('steps.goalSteps', ST.goalSteps, S.GOAL);
+same('steps.reached', ST.reached, [S.reached(7999), S.reached(8000)]);
+same('steps.ofGoal', ST.ofGoal, [S.ofGoal(0), S.ofGoal(7990), S.ofGoal(8000), S.ofGoal(20000)]);
+for (const [i, c] of ST.texts.entries()) {
+    const stepM = S.stepLength({ heightCm: c.heightCm, sex: c.sex });
+    same('steps.texts[' + i + ']', c, {
+        heightCm: c.heightCm, sex: c.sex, steps: c.steps, kg: c.kg, stepM, km: S.km(c.steps, stepM),
+        kmText: S.kmText(c.steps, stepM), kcal: S.kcal(c.steps, stepM, c.kg), kcalText: S.kcalText(c.steps, stepM, c.kg),
+        kcalLabelled: S.kcalLabelled(c.steps, stepM, c.kg), kcalHint: S.kcalHint(stepM, c.kg)
+    });
+}
+for (const [i, c] of ST.numbers.entries()) same('steps.numbers[' + i + ']', c.out, S.number(c.in));
+for (const [i, c] of ST.weightOn.entries()) same('steps.weightOn[' + i + '] ' + c.day, c.kg, S.weightOn(ST.weighIns, c.day));
 
 console.log(`${checks} Vergleiche, ${fails} Abweichungen`);
 process.exit(fails ? 1 : 0);

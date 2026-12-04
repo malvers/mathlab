@@ -27,6 +27,20 @@ public class StepDaysTest {
     }
 
     @Test
+    public void aServerValueIsSetAsItIsAndATombstoneRemovesTheDay() {
+        StepDays d = StepDays.parse("{\"2026-11-28\":6400}");
+        d.set(LocalDate.of(2026, 11, 27), 0);                 // put() would keep a finished day's 0 out, set() not
+        assertEquals(0, d.get(LocalDate.of(2026, 11, 27)));
+        d.set(LocalDate.of(2026, 11, 28), 6100);              // lower than before: the server's value wins
+        assertEquals(6100, d.get(LocalDate.of(2026, 11, 28)));
+        d.set(LocalDate.of(2026, 11, 26), -5);                // never a negative count
+        assertEquals(-1, d.get(LocalDate.of(2026, 11, 26)));
+        assertTrue(d.remove(LocalDate.of(2026, 11, 28)));
+        assertFalse(d.remove(LocalDate.of(2026, 11, 28)));
+        assertEquals("{\"2026-11-27\":0}", d.format());
+    }
+
+    @Test
     public void aDayRunsFromLocalMidnightToLocalMidnight() {
         Instant[] d = Steps.day(TODAY, BERLIN);
         assertEquals(at(2026, 11, 30, 0, 0), d[0]);

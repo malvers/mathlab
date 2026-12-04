@@ -192,7 +192,8 @@ fast, "eine extra Rubrik ... Fasting" in DocFit. The page's code is public, its 
 
 - `web/fasting/` is a small offline web page (`index.html`, `fasting.js`, `fasting.css`, Orbitron, Chart.js 4.5.1 from
   npm, MIT, vendored in `lib/`). The app shows it in a WebView from the APK's assets (`app/build.gradle` adds `../../web`
-  as an assets folder); the app still has no internet permission. Back inside the tab goes back in the page.
+  as an assets folder); the page loads nothing from the net (the app's internet permission is only for Sync). Back
+  inside the tab goes back in the page.
 - "Vergleich": all fasts on top of each other from day 1, one measure at a time, change since day 1 or absolute; the
   fasts are toggles in the legend (colour follows the fast) - small chips with a colour dot and "Jan 21", several to a
   line (Doc, 20.11.2026: "die Legende darunter nimmt verdächtig viel Platz weg"). The measure buttons carry short names

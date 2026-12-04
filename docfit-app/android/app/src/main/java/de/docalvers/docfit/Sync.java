@@ -25,7 +25,8 @@ import java.util.concurrent.Executors;
  * exactly as before; this class only compares them with what the server had last (SyncPlan) and catches up whenever
  * there is a network.
  *
- * - It notices every change by itself (a listener on the app's preferences: times, weigh-ins, readings, profiles),
+ * - It notices every change by itself (a listener on the app's preferences: times, weigh-ins, readings, profiles, the
+ *   steps per day),
  *   waits a moment and syncs - the screens need no calls. It also syncs on start, when the network comes back and
  *   every minute while the app is in front (so a weigh-in made on the web shows up). MainActivity starts it in
  *   onCreate, stops it in onDestroy and says when it is in front (foreground).
@@ -132,7 +133,8 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
     public void onSharedPreferenceChanged(SharedPreferences p, String key) {
         if (applying || key == null) return;
         if (key.equals("entries") || key.startsWith("weighings") || key.startsWith("pressures")
-                || key.startsWith("glucoses") || key.startsWith("fasts") || key.startsWith("profile")) {
+                || key.startsWith("glucoses") || key.startsWith("fasts") || key.startsWith("profile")
+                || key.equals(StepDays.KEY)) {
             request(QUIET_MS);
         }
     }
@@ -354,6 +356,7 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
                     p.sex == Profile.UNSET ? "" : String.valueOf(p.sex), data.getBoolean("profile" + slot + "On", true));
             m.get(SyncRows.PROFILE).put(r.key, r);
         }
+        SyncRows.steps(data.getString(StepDays.KEY, null), m.get(SyncRows.STEPS));   // the phone's steps are Doc's
         return m;
     }
 
@@ -390,6 +393,9 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
                     for (int i = 0; i < out.length; i++) e.putString("fasts" + SyncRows.SLOTS[i], out[i]);
                     break;
                 }
+                case SyncRows.STEPS:
+                    e.putString(StepDays.KEY, SyncRows.applySteps(data.getString(StepDays.KEY, null), p.put, p.remove));
+                    break;
                 case SyncRows.PROFILE:
                     for (SyncRows.Row r : p.put.values()) {
                         int i = (int) r.num("person");

@@ -25,7 +25,9 @@ import java.util.TreeMap;
  * also for days it does not give (before its read window), and an unknown day must never wipe a known one. A day
  * never stored and read as 0 is not stored either (a list of zeros from before the phone counted says nothing).
  *
- * Not synced: the key is outside the prefixes Sync watches, the steps stay on the phone (StepsInfoActivity says so).
+ * Synced since 04.12.2026 (Doc: "Wir bauten eigentlich den Step-Counter in DocFit online ein. Das ist immer noch nicht
+ * da."): Sync watches this key and sends every day as a row of docfit_steps (SyncRows.steps) - today's row again as it
+ * grows, the days before all at once on the first sync; the web shows them in Verlauf. StepsInfoActivity says so.
  * Pure Java (org.json only), tested in StepDaysTest.
  */
 final class StepDays {
@@ -92,6 +94,19 @@ final class StepDays {
         if (had != null && had == steps) return false;
         days.put(day, steps);
         return true;
+    }
+
+    /**
+     * A day's value as it is, without the rules of {@link #put} - for a value the server holds (SyncRows.applySteps:
+     * the phone's own earlier value, or one from a reinstall's first pull). Negative values are not stored.
+     */
+    void set(LocalDate day, long steps) {
+        if (day != null && steps >= 0) days.put(day, steps);
+    }
+
+    /** Removes a day (a tombstone made on the server); whether it was stored. */
+    boolean remove(LocalDate day) {
+        return days.remove(day) != null;
     }
 
     /** The stored value of a day, -1 when the day is not stored. */

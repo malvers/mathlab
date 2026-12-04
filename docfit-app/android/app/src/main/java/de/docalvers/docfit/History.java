@@ -163,7 +163,7 @@ final class History {
         boolean male = p.sex == Profile.MALE;
         double red = male ? Ranges.WAIST_MEN_HIGH : Ranges.WAIST_WOMEN_HIGH;
         double green = male ? Ranges.WAIST_MEN : Ranges.WAIST_WOMEN;
-        out.add(new Goal(red, "< " + whole(red) + " WHO rot"));
+        out.add(new Goal(red, "> " + whole(red) + " WHO rot"));
         out.add(new Goal(green, "< " + whole(green) + " WHO grün"));
         if (p.hasHeight()) {
             double half = p.heightCm * Girths.WHTR_INCREASED / 100.0;

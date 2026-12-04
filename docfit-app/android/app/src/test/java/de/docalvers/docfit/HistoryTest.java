@@ -46,12 +46,12 @@ public class HistoryTest {
     public void waistGoalsComeFromTheProfile() {
         List<History.Goal> g = History.goals(TileInfo.Key.WAIST, MAN);
         assertEquals(3, g.size());
-        assertEquals("< 102 WHO rot", g.get(0).label);
+        assertEquals("> 102 WHO rot", g.get(0).label);
         assertEquals("< 94 WHO grün", g.get(1).label);
         assertEquals("< 90 Bauch/Größe 0,5", g.get(2).label);   // half of 180 cm
         assertEquals(90, g.get(2).value, 1e-9);
         List<History.Goal> w = History.goals(TileInfo.Key.WAIST, WOMAN);
-        assertEquals("< 88 WHO rot", w.get(0).label);
+        assertEquals("> 88 WHO rot", w.get(0).label);
         assertEquals("< 80 WHO grün", w.get(1).label);
         assertEquals("< 83 Bauch/Größe 0,5", w.get(2).label);   // 82.5 rounds to 83
         assertEquals(0, History.goals(TileInfo.Key.FAT, MAN).size());

@@ -12,7 +12,8 @@ import java.util.List;
 
 /**
  * The list of weigh-ins from the Vitafit scale, newest first, kept on the phone exactly like the stopwatch times
- * (Entries): in the app's own preferences, never sent anywhere (the app has no internet permission and no backup).
+ * (Entries): in the app's own preferences (no Android backup); once Doc has logged in, Sync sends them to his private
+ * online storage (docfit_weighing) - nowhere else.
  *
  * Only what the scale measured is stored - the moment, the weight and the resistance between the feet - and, typed in
  * by hand, the waist and hip circumference (Doc, 20.11.2026: "Zum Eingeben brauchen wir noch irgendwo ein Feld für

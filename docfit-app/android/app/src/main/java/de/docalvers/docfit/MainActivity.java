@@ -144,8 +144,9 @@ import java.util.function.IntConsumer;
  * - "Schritte" (Doc, 30.11.2026, the footprints next to the stopwatch: "eine extra Rubrik oben ... für
  *   Schrittzähler. Dass wir die sozusagen pro Tag sammeln"): today's steps big, counting along live (LiveSteps), goal
  *   and the mean of the seven days before, a card asking for a missing permission,
- *   and one row per day - Health Connect's sum per calendar day, kept on the phone (StepDays), not synced. In the stopwatch's ZEITEN a tap selects a time; the exercise chips then move it to
- *   another exercise, with "Rückgängig" (Doc, 26.11.2026).
+ *   and one row per day - Health Connect's sum per calendar day, kept on the phone (StepDays) and synced as one
+ *   docfit_steps row per day, so the web shows them too (Doc, 04.12.2026). In the stopwatch's ZEITEN a tap selects
+ *   a time; the exercise chips then move it to another exercise, with "Rückgängig" (Doc, 26.11.2026).
  * - Fastenmodus (Doc, 21.11.2026): in the fasting view "Fasten starten" (planned 5 / 7 days / own, start now or
  *   earlier), a running fast shows a slim banner on top ("Fasten · Tag 3 von 5 · 62 h", "Beenden"). A fast is a time
  *   range (Fasts): every measurement in it belongs to it by its time, also after start or end are changed. It stands
@@ -161,7 +162,8 @@ import java.util.function.IntConsumer;
  * No title row (since 21.11.2026): the small gear at the right end of the tab row opens the settings: "Fasten", the
  * colour scheme as in Doc's other apps - Blau, Grau, Hell (Palette) - "Personen" and "Messmethode", where the scale's
  * values come from. All pages share one page margin (PAGE_SIDE).
- * Everything stays on the phone (Entries, Weighings, Profile in the app's preferences; no internet permission).
+ * Everything is kept on the phone (Entries, Weighings, Profile in the app's preferences); once Doc has logged in under
+ * Einstellungen › Sync it also goes to his private online storage (Sync, docfit_* tables, only his account).
  */
 public class MainActivity extends Activity implements KeywordListener.Callback, ScaleLink.Callback, BpLink.Callback {
     // the colours of the chosen scheme (Palette: Blau / Grau / Hell), set in onCreate before the screen is built;
@@ -209,8 +211,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private boolean resumed, askedMic, askedBt, asking;
     // today's steps (Steps, Health Connect): read on start and resume; while the "Schritte" tab is on screen they count
     // along with the phone's step sensors and Health Connect is read again once a minute (LiveSteps) - nothing of it in
-    // the background. No step tile on the stopwatch tab any more (Doc, 02.12.2026: "die Schrittzähler bei der
-    // Stoppuhr rausnimmt. Wir haben ja jetzt dafür eine eigene Rubrik.")
+    // the background; the sums per day go to the private storage with the other data (StepDays, Sync). No step
+    // tile on the stopwatch tab any more (Doc, 02.12.2026: "die Schrittzähler bei der Stoppuhr rausnimmt. Wir haben
+    // ja jetzt dafür eine eigene Rubrik.")
     private final LiveSteps stepsLive = new LiveSteps(ZoneId.systemDefault());
     private static final long STEPS_REREAD_MS = 60_000, STEPS_REREAD_MIN_MS = 10_000;
     private SensorManager sensors;
@@ -396,7 +399,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         if (Weighings.countOn(on) == 0) on[0] = true;   // at least one stays on
         names[0] = "Doc";
-        names[1] = prefs.getString("profile2Name", "Gast");   // her name lives only on the phone
+        names[1] = prefs.getString("profile2Name", "Gast");   // her name: on the phone and, with Sync, in docfit_profile
         person = Weighings.firstOn(on);   // DocFit opens on Doc (or the first one on)
         weighings = lists[person];
         profile = profiles[person];
@@ -536,6 +539,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         refreshBp();
         refreshGlu();
         refreshFast();   // a fast started or ended on the web: banner and fasting page
+        // the steps per day as the server has them (after a reinstall's first sync, or a day removed there) - the held
+        // StepDays would otherwise write its old state back
+        stepDays = StepDays.parse(prefs.getString(StepDays.KEY, null));
+        relistStepDays();
+        paintStepsHead();
         if (tab == TAB_HIST) refreshHist();
     }
 
@@ -1220,7 +1228,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         AlertDialog d = dialog(omron ? "Blutdruck per Bluetooth" : "Waage per Bluetooth")
                 .setMessage((omron ? "DocFit verbindet sich per Bluetooth mit deinem Omron und liest Blutdruck und Puls. "
                         : "DocFit sucht deine Vitafit-Waage per Bluetooth und liest Gewicht und Körperwiderstand. ")
-                        + what + " Alle Messungen bleiben auf diesem Smartphone.")
+                        + what + " Die Messungen speichert DocFit auf diesem Smartphone. Ist DocFit unter "
+                        + "Einstellungen › Sync angemeldet, gehen sie außerdem in deine private Online-Ablage – nur "
+                        + "dein Konto kommt dran. DocFit gibt sie an niemanden weiter.")
                 .setPositiveButton("Weiter", (x, w) -> requestPermissions(bluetoothPermissions(), ASK_BT))
                 .setNegativeButton("Nicht jetzt", (x, w) -> {
                     asking = false;
@@ -1709,12 +1719,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         fitBar.setScore(f.score);
     }
 
-    /** Height, birth year and sex - empty until Doc types them, stored only on the phone. */
+    /** Height, birth year and sex - empty until Doc types them, stored on the phone and synced (docfit_profile). */
     private void editProfile() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(4), dp(24), 0);
-        box.addView(text("Für Körperfett, Wasser, Muskel, BMI und Bauch/Größe. Bleibt nur auf diesem Smartphone.", 14,
+        box.addView(text("Für Körperfett, Wasser, Muskel, BMI und Bauch/Größe. Gespeichert auf diesem Smartphone und, "
+                + "angemeldet unter Einstellungen › Sync, in deiner privaten Online-Ablage – nur dein Konto kommt dran.", 14,
                 MUTED, false));
         EditText height = numberField(box, "GRÖSSE IN CM", profile.hasHeight() ? String.valueOf(profile.heightCm) : "", 3);
         EditText year = numberField(box, "GEBURTSJAHR", profile.birthYear >= Profile.MIN_YEAR
@@ -2212,9 +2223,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * The fasting page (web/fasting/ in the APK's assets) in a WebView, made the first time the tab opens. JavaScript for
-     * the charts, DOM storage for the chosen measure; no file or content access beyond the assets, and the app has no
-     * internet permission - the page and its data never leave the phone. Debug builds can be inspected from the Mac
-     * (chrome://inspect).
+     * the charts, DOM storage for the chosen measure; no file or content access beyond the assets, and the page loads
+     * nothing from the net (the app's internet permission is only for Sync) - its workbook data never leave the phone.
+     * Debug builds can be inspected from the Mac (chrome://inspect).
      */
     private void openFasting() {
         if (fastWeb != null) return;
@@ -4233,8 +4244,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * Today's steps anew for the "Schritte" tab: without Health Connect's permission the tab asks for it, with it
-     * today's steps and the days before (the mean per day comes from them, Steps.weekMean). Nothing of it leaves the
-     * phone.
+     * today's steps and the days before (the mean per day comes from them, Steps.weekMean). Only the sums per day leave
+     * the phone - Sync sends them to the private storage (StepDays).
      */
     private void refreshSteps() {
         if (stepsBig == null) return;
@@ -4654,7 +4665,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (Steps.supported() && !Steps.allowed(this)) {
             stepsAskTitle.setText("Schritte freigeben");
             stepsAskText.setText("DocFit liest die Schritte aus Health Connect. Dafür braucht es dort die Freigabe "
-                    + "„Schritte“ – die Schritte bleiben auf diesem Phone.");
+                    + "„Schritte“ – die Summe je Tag bleibt auf diesem Phone und in deiner privaten Ablage.");
             stepsAskBtn.setText("Health Connect freigeben");
             stepsAskBtn.setOnClickListener(v -> askHealthConnect());
             stepsAsk.setVisibility(View.VISIBLE);

@@ -27,6 +27,8 @@
             --chip-on: #f5c242; --chip-ink: #0a1428; --tab: #f5c242;
             --icon-idle: #bdc1ca; --line: rgba(138, 147, 166, .28);
             --read: Arial, Helvetica, sans-serif; --display: 'Orbitron', sans-serif;
+            /* the charts' calm panel ("HG 3", CHART_BG): a shade between card and page, in every scheme from its own two colours */
+            --plot: color-mix(in srgb, var(--bg) 55%, var(--card));
         }
         html.svp-grey {
             --bg: #131315; --card: #2c2c30; --text: #d4d4d8; --muted: #8d8d90; --on-phi: #131315; --chip-ink: #131315;
@@ -267,6 +269,8 @@
                      background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px;
                      box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
         .chart-tip .d, .chart-tip .c { display: block; font-size: 11.5px; color: var(--muted); }
+        /* a second series of its own (the steps' Tagesdurchschnitt): its word and value in its line's green */
+        .chart-tip .s { display: block; font-size: 11.5px; color: var(--phi); }
         .chart-tip b { display: block; font: 700 14px var(--display); margin: 1px 0; }
         .hcard-v.picked { color: var(--accent); }
         /* the row under a chart: lowest, highest, mean, change of the stretch */
@@ -283,9 +287,32 @@
         .hcard-head { display: flex; align-items: baseline; gap: 8px; }
         .hcard-head .label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .hcard-v { font-family: var(--display); font-size: 15px; font-weight: 700; white-space: nowrap; }
+        /* a small muted line right under the head's value (the steps' "≈ 261 kcal (Gehen)"), never two lines */
+        .hcard-under { text-align: right; font-size: 12px; color: var(--muted); margin-top: 1px;
+                       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .hcard .chart { margin-top: 6px; }
         .hcard-none { margin: 6px 0 2px; font-size: 13px; color: var(--muted); }
         .hcard .lg { justify-content: center; margin-top: 4px; }
+        /* a click on a chart opens it big (zoomOpen): nearly the whole window, the chart drawn anew for the room;
+           on a phone, upright or turned, the whole screen */
+        .chart-box .chart { cursor: zoom-in; }
+        dialog.zoom { width: calc(100vw - 48px); height: calc(100vh - 48px); height: calc(100dvh - 48px);
+                      max-width: none; max-height: none; }
+        html:has(dialog.zoom[open]) { overflow: hidden; }
+        .zoom-in { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 14px 18px 16px; }
+        .zoom-top { display: flex; align-items: center; gap: 10px; }
+        .zoom-top .label { flex: 1; min-width: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .zoom-top .hcard-v { font-size: 20px; }
+        .zoom-top .x { background: none; border: 0; color: var(--muted); padding: 4px; margin: -4px -6px -4px 0; cursor: pointer; }
+        .zoom-top .x svg { width: 26px; height: 26px; fill: currentColor; display: block; }
+        .zoom-chart { flex: 1 1 0; min-height: 0; overflow: hidden; }
+        .zoom-chart .chart { margin-top: 8px; cursor: crosshair; }
+        .zoom .lg { justify-content: center; margin-top: 6px; }
+        @media (max-width: 600px), (max-height: 500px) {
+            dialog.zoom { width: 100vw; height: 100vh; height: 100dvh; margin: 0; border-radius: 0; }
+            .zoom-in { padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+                               max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+        }
 
         .undo { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
                 background: var(--text); color: var(--bg); border-radius: 12px; padding: 10px 12px 10px 16px; display: flex; gap: 14px;
@@ -427,6 +454,8 @@
     </div>
 
     <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+    <!-- a chart big (zoomOpen in docfit-app.js) -->
+    <dialog id="zoom" class="zoom" aria-label="Verlauf groß"><div class="zoom-in" id="zoomBody" data-chart-host></div></dialog>
     <div class="undo" id="undo" hidden><span id="undoText"></span><button type="button" id="undoBtn">Rückgängig</button></div>
 
     <script src="docfit-app.js"></script>

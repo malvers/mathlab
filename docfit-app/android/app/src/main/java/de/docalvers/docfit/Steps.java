@@ -28,7 +28,8 @@ import java.util.function.Consumer;
  * The steps of the day from Health Connect (Doc, 30.11.2026: a step tile in DocFit), and since the same day the sums
  * of the days before for the "Schritte" tab (readDays, kept in StepDays). Read only while DocFit is open (start and
  * resume, and once a minute while the step tile or the "Schritte" tab is on screen - LiveSteps adds the phone's step
- * sensor in between), never in the background; nothing leaves the phone - the steps are not synced, not uploaded.
+ * sensor in between), never in the background. Only the sums per calendar day leave the phone: StepDays keeps them and
+ * Sync sends them to Doc's private storage (docfit_steps, since 04.12.2026), where the web shows them.
  *
  * Health Connect is part of Android from 14 on (API 34) with a Java API of its own (android.health.connect), so DocFit
  * reads it directly: the Jetpack library (androidx.health.connect:connect-client 1.1.0) wraps the same calls in Kotlin

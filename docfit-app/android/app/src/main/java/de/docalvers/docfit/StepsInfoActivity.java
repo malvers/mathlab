@@ -16,8 +16,11 @@ public class StepsInfoActivity extends Activity {
             + "und die Tage davor (bis 30 Tage zurück), und nur, solange DocFit offen ist. Solange der Reiter "
             + "„Schritte“ zu sehen ist, zählt DocFit mit dem Schrittsensor dieses Phones live mit "
             + "(Freigabe „Körperliche Aktivitäten“).\n\n"
-            + "Die Tageswerte speichert DocFit auf diesem Phone, für die Liste und den Verlauf. DocFit lädt sie "
-            + "nirgends hoch, speichert sie nicht in der Web-Ablage und gibt sie an niemanden weiter.\n\n"
+            + "Die Tageswerte speichert DocFit auf diesem Phone, für die Liste und den Verlauf. Ist DocFit unter "
+            + "Einstellungen › Sync angemeldet, gehen dieselben Tageswerte – eine Zahl je Kalendertag, ohne "
+            + "Uhrzeiten oder Orte der Schritte – außerdem in deine private Supabase-Ablage, wie Läufe, Wiegungen und "
+            + "Blutdruck: nur dein Konto kommt dran, die DocFit-Webseite zeigt sie im Verlauf. DocFit gibt sie an "
+            + "niemanden weiter.\n\n"
             + "Die Freigabe lässt sich jederzeit in Health Connect zurücknehmen (Einstellungen › Health Connect › "
             + "App-Berechtigungen › DocFit).";
 
