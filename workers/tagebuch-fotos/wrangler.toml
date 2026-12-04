@@ -1,0 +1,19 @@
+# Tagebuch photo store (worker.js): private R2 bucket behind a Supabase-token gatekeeper.
+# Deploy: cd workers/tagebuch-fotos && npx --yes wrangler deploy
+# No secrets here: SUPABASE_KEY is the project's publishable key (public by design).
+# MOCK_AUTH is deliberately absent - it exists only for `wrangler dev --var MOCK_AUTH:1` (see README).
+name = "tagebuch-fotos"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SUPABASE_URL = "https://fyfhxzyymmurlaenmzse.supabase.co"
+SUPABASE_KEY = "sb_publishable_ubQDiMD-X3N0vZvPVi229Q_-5Zootfk"
+ALLOWED_UIDS = "2889073e-cbb8-4ca1-ad48-5234abe40585"
+
+# Private bucket: no r2.dev URL, no custom domain - this Worker is the only way in.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "tagebuch-fotos"
