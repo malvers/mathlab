@@ -24,6 +24,7 @@
     <script src="qrcode.min.js"></script>
     <script src="svp-auth.js"></script>
     <script src="svp-crypto.js"></script>
+    <script src="svp-lt-codes.js"></script>
     <script defer src="svp-select.js"></script>
     <style>
         .lt-wrap {
@@ -300,6 +301,9 @@
         .lt-mc-codes[hidden] { display: none; }
         .lt-mc-codes.on { color: var(--phi); border-color: var(--phi); }
         .lt-mc-codes.err { color: var(--lt-red); border-color: var(--lt-red); cursor: pointer; }
+        /* the list does not fit the test's pool (svp-lt-codes.js warning) - details in the title */
+        #ltMcCodeWarn { color: rgb(245, 194, 66); border-color: rgb(245, 194, 66); cursor: help; max-width: 100%; white-space: normal; text-align: left; }
+        html.svp-light #ltMcCodeWarn { color: rgb(140, 95, 0); border-color: rgb(140, 95, 0); }
         #ltMcUntis, #ltMcNach, #ltMcSol { cursor: pointer; }
         /* "Lösungen": the pupils' corrected sheets, locked until the test is over (quiz-engine.js sheetStart) */
         #ltMcSol.armed, #ltMcSol.alarm { color: rgb(245, 194, 66); border-color: rgb(245, 194, 66); }
@@ -948,6 +952,7 @@
                 </span>
                 <span class="lt-mc-live" id="ltMcLive">live</span>
                 <button type="button" class="lt-mc-codes" id="ltMcCodes" hidden></button>
+                <button type="button" class="lt-mc-codes" id="ltMcCodeWarn" hidden></button>
                 <button type="button" class="lt-mc-codes" id="ltMcUntis" hidden title="Anwesenheit aus WebUntis neu holen"></button>
                 <button type="button" class="lt-mc-codes" id="ltMcNach" hidden title="Zur Liste der Nachschreiber unter den Kacheln"></button>
                 <button type="button" class="lt-mc-codes" id="ltMcSol" hidden></button>
@@ -2558,47 +2563,94 @@
                 controlTimer = setInterval(function () { if (!document.hidden) fillControl(); }, 5000);
             }
             /* The list's codes go to the server - codes only, never names - so that the
-               test starts only with one of them (rpc quiz_codes_set, Doc's session; the
-               test page asks rpc quiz_code_ok). Sent once per test and list, retried with
-               every beat until it worked. */
-            let syncedKey = '';
-            function syncCodes() {
+               test starts only with one of them (the test page asks rpc quiz_code_ok).
+               Since 04.12.2026 nothing is put there blindly (svp-lt-codes.js): the list is
+               compared with the test's pool first, codes are only ADDED, and a list that does
+               not fit the pool shows the warning chip next to it instead of replacing the
+               pool's list - 9a, LT 1: the group's list had been rebuilt for another test and
+               replaced the codes of 06.11., the make-up pupils could not start. A pool's list
+               is replaced only on a click on the chip and Doc's yes. Checked once per test and
+               list, again every minute (new submissions), after a failure again in 15 s. */
+            const elCodes = document.getElementById('ltMcCodes');
+            const elCodeWarn = document.getElementById('ltMcCodeWarn');
+            const codeSync = { key: '', at: 0, busy: false, last: null };
+            function anonApi(path, init) {
+                return fetch(svpAuth.DB_URL + '/rest/v1/' + path, Object.assign({}, init, {
+                    headers: { apikey: svpAuth.DB_KEY, Authorization: 'Bearer ' + svpAuth.DB_KEY,
+                               'Content-Type': 'application/json' }
+                }));
+            }
+            function paintCodes(cls, text, title) {
+                elCodes.className = 'lt-mc-codes' + (cls ? ' ' + cls : '');
+                elCodes.textContent = text;
+                elCodes.title = title || '';
+            }
+            function paintCodeWarn(w) {
+                elCodeWarn.hidden = !w;
+                elCodeWarn.textContent = w ? w.text : '';
+                elCodeWarn.title = w ? w.title : '';
+            }
+            function syncCodes(force) {
                 const url = testUrl();
-                const box = document.getElementById('ltMcCodes');
-                if (!url || !entries.length || !window.svpAuth) { box.hidden = true; return; }
-                box.hidden = false;
+                if (!url || !entries.length || !window.svpAuth || !window.svpLtCodes) {
+                    elCodes.hidden = true;
+                    paintCodeWarn(null);
+                    return;
+                }
+                elCodes.hidden = false;
                 if (!svpAuth.hasSession()) {
-                    box.className = 'lt-mc-codes err';
-                    box.textContent = 'Codes nicht freigegeben · anmelden';
+                    paintCodes('err', 'Codes nicht freigegeben · anmelden');
                     return;
                 }
                 const codes = entries.map(function (e) { return e.code; });
                 quizMeta(url).then(function (meta) {
                     const pool = poolOf(meta, url);
                     const key = pool + '|' + codes.join(',');
-                    if (key === syncedKey) return;
-                    return svpAuth.api('rpc/quiz_codes_set', {
-                        method: 'POST',
-                        body: JSON.stringify({ p_quiz: pool, p_codes: codes })
-                    }).then(function (r) {
-                        if (!r.ok) throw new Error(r.status === 404 ? 'Server ohne Codeprüfung' : r.status === 400 || r.status === 403 ? 'nur mit Docs Konto' : 'HTTP ' + r.status);
-                        return r.json();
-                    }).then(function (n) {
-                        if (testUrl() !== url) return;
-                        syncedKey = key;
-                        box.className = 'lt-mc-codes on';
-                        box.textContent = n + ' Codes freigegeben \u2713';
-                        box.title = 'Nur diese Codes starten den Test (' + pool + ')';
+                    if (key !== codeSync.key) {
+                        /* another test or another list: nothing of the last one may stay on screen */
+                        codeSync.key = key;
+                        codeSync.at = 0;
+                        codeSync.last = null;
+                        paintCodeWarn(null);
+                        paintCodes('', 'Codes …');
+                    }
+                    if (codeSync.busy || (force !== true && Date.now() - codeSync.at < 60000)) return;
+                    codeSync.busy = true;
+                    return svpLtCodes.sync({ pool: pool, codes: codes, api: svpAuth.api, anon: anonApi }).then(function (res) {
+                        codeSync.busy = false;
+                        if (codeSync.key !== key) return;
+                        codeSync.at = Date.now();
+                        codeSync.last = { key: key, pool: pool, codes: codes, res: res };
+                        const c = svpLtCodes.chip(res, pool);
+                        paintCodes(c.cls, c.text, c.title);
+                        paintCodeWarn(res.warn);
+                    }, function (e) {
+                        codeSync.busy = false;
+                        if (codeSync.key !== key) return;
+                        codeSync.at = Date.now() - 45000;
+                        paintCodes('err', 'Codes nicht freigegeben · ' + e.message);
                     });
                 }).catch(function (e) {
-                    box.className = 'lt-mc-codes err';
-                    box.textContent = 'Codes nicht freigegeben · ' + e.message;
+                    paintCodes('err', 'Codes nicht freigegeben · ' + e.message);
                 });
             }
-            document.getElementById('ltMcCodes').addEventListener('click', function () {
+            elCodes.addEventListener('click', function () {
                 if (this.classList.contains('on')) return;
-                if (window.svpAuth && !svpAuth.hasSession()) svpAuth.loginDialog(syncCodes, 'Codes freigeben');
-                else { syncedKey = ''; syncCodes(); }
+                if (window.svpAuth && !svpAuth.hasSession()) {
+                    svpAuth.loginDialog(function () { syncCodes(true); }, 'Codes freigeben');
+                    return;
+                }
+                const last = codeSync.last;
+                if (!last || last.key !== codeSync.key || last.res.action !== 'ask') { syncCodes(true); return; }
+                /* the only way Mission Control replaces a pool's list: Doc's yes to a plain question */
+                if (!window.confirm(svpLtCodes.askText(last.res.facts))) return;
+                paintCodes('', 'Codes …');
+                svpLtCodes.replace({ pool: last.pool, codes: last.codes, api: svpAuth.api }).then(function () {
+                    codeSync.at = 0;
+                    syncCodes(true);
+                }, function (e) {
+                    paintCodes('err', 'Codes nicht freigegeben · ' + e.message);
+                });
             });
             function fillControl() {
                 syncCodes();
@@ -4043,7 +4095,7 @@
             document.getElementById('ltResults').addEventListener('click', function fetchResults() {
                 const btn = document.getElementById('ltResults');
                 if (window.svpAuth && !svpAuth.hasSession()) { svpAuth.loginDialog(fetchResults, 'Ergebnisse abrufen'); return; }
-                syncedKey = '';
+                codeSync.at = 0;
                 fillResults(true);
                 fillControl();
                 btn.disabled = true;
