@@ -13,9 +13,10 @@
 // 03.12.2026 the chip "Lösungen" (the pupils' corrected sheets). The lesson runs with the test as if it had
 // loesung: 'nach-ende' and no shared questions: locked mid-lesson and while somebody still writes after the bell,
 // released by itself once all have handed in after the bell, by hand taken back and released again. At the end the
-// real page once more: it shares its questions with 9b and has no loesungAb - "Bogen gesperrt · Datum fehlt".
+// real page once more: it shares its questions with 9b - "Bogen ab <date>" from its loesungAb in js/quiz-shared.json
+// (released 04.12.2026), or "Bogen gesperrt · Datum fehlt" while the group has no date.
 // Exit code 1 when a check fails.
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -321,15 +322,19 @@ d = await dlg();
 check(mailCalls.some(c => c.fn === 'unset' && c.codes.join() === code('Lise')) && d.chipMail.length === 0, 'zurückgenommen: kein ✉ mehr');
 if (SHOTS) await page.screenshot({ path: join(SHOT_DIR, '1045-mail.png'), fullPage: true });
 
-// the real test page: shares its 20 questions with 9b, no loesungAb - the sheet waits for a date, nothing to release
-console.log('10:50  echte Testseite: gleiche Fragen wie 9b, kein loesungAb');
+// the real test page: shares its 20 questions with 9b - the chip shows the date of the group (or that it is missing),
+// the date decides, nothing to release by hand
+const realAb = JSON.parse(readFileSync(new URL('../HTML/js/quiz-shared.json', import.meta.url), 'utf8')).tests['infotest9-lt1-a'].ab;
+const realWant = realAb ? new RegExp('^Bogen (ab|frei seit) ' + realAb.slice(8, 10) + '\\.' + realAb.slice(5, 7) + '\\.' +
+    (realAb.length > 10 ? ' ' + realAb.slice(11) : '') + '$') : /^Bogen gesperrt · Datum fehlt$/;
+console.log('10:50  echte Testseite: gleiche Fragen wie 9b, ' + (realAb ? 'loesungAb ' + realAb : 'kein loesungAb'));
 await page.unroute(TEST_RE, asEndTest);
 await page.unroute(SHARED_RE, noShared);
 await page.reload({ waitUntil: 'domcontentloaded' });
 await page.waitForSelector('.lt-tile', { state: 'attached', timeout: 30000 });
 await page.waitForTimeout(7000);
 const real = await page.evaluate(() => { const b = document.getElementById('ltMcSol'); return { text: b && !b.hidden ? b.textContent : null, title: b ? b.title : '' }; });
-check(real.text === 'Bogen gesperrt · Datum fehlt' && /infotest9-lt1-b/.test(real.title), '„Bogen gesperrt · Datum fehlt“, Tooltip nennt 9b (ist: ' + real.text + ')');
+check(realWant.test(real.text || '') && /infotest9-lt1-b/.test(real.title), (realAb ? '„Bogen ab ' + realAb + '“' : '„Bogen gesperrt · Datum fehlt“') + ', Tooltip nennt 9b (ist: ' + real.text + ')');
 const callsBefore = endCalls.length;
 await page.click('#ltMcSol');
 await page.waitForTimeout(6000);
