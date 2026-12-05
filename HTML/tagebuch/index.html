@@ -1208,8 +1208,10 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .bn-fotos .hd { margin-bottom: 2.2cqh; }
 .bn-fotos .hd .bn-d { margin: 0; }
 /* the camera a little lower than the moon's box, so it weighs about as much as the moon (Doc, 03.12.2026: "die Kamera etwas
-   subtiler"); it stays centred on the heading's line, the line keeps its height, 1u to FOTOS */
-.hd .nm .hdi.cam { height: calc(var(--u) * 5.9); margin-right: calc(var(--u) * 1); }
+   subtiler"); a touch larger again and its drawing centred on the letters of FOTOS, as the sun is on MORGENS (Doc, 05.12.2026:
+   "ein Tick größer. Nicht viel, aber so, dass die auch mit Fotos Y-aligned ist"): 5.9u -> 6.5u, and down by 5 % of its
+   height, since the drawing (its shadow below) sits above the middle of its box; the line keeps its height, 1u to FOTOS */
+.hd .nm .hdi.cam { height: calc(var(--u) * 6.5); margin-right: calc(var(--u) * 1); translate: 0 5%; }
 /* the top row (.ph-top): the heading in the flow, exactly where the front has it (Doc, 03.12.2026: "muss definitiv wieder
    rechtsbündig sein"); the photo that turns the page back lies over the row's other end - left, on the phone (heading left) right */
 .ph-top { position: relative; }
@@ -1221,6 +1223,7 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .ph-wall[data-n="3"] > :first-child, .ph-wall[data-n="5"] > :first-child { grid-column: 1 / -1; }
 .ph-wall[data-n="3"] { grid-template-rows: 1.2fr 1fr; }
 .ph-wall.many { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 21cqh; overflow-y: auto; overscroll-behavior: contain; }
+.ph-wall.many { padding-top: max(18px, 2.2cqh); }   /* it clips at its top: room for the remove disc of the first row (Doc, 05.12.2026) */
 .ph-cell { position: relative; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; }
 /* the print: its width from the cell (88 % of it, or what the cell's height allows for this picture with its margins: 4.5 % of
    the width around, 8 % at the foot like an old print); inside it the units are the print's own width (container) */
@@ -1231,13 +1234,17 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .ph-cell:nth-child(6n+4) .ph { --tilt: -2.2deg; }
 .ph-cell:nth-child(6n+5) .ph { --tilt: 2.3deg; }
 .ph-cell:nth-child(6n) .ph { --tilt: -1deg; }
-/* under the pointer a print lifts off the page (Doc, 03.12.2026: "und zeigt die Bilder auch groß und hover"): it straightens,
-   grows a little, its shadow deepens and it comes in front of its neighbours; a click shows it large. Computers only (a mouse
-   or a pen that hovers), not while arranging, without motion where motion is turned down */
+/* under the pointer a print lifts off the page (Doc, 03.12.2026: "und zeigt die Bilder auch groß und hover"): it grows a little,
+   its shadow deepens and it comes in front of its neighbours - keeping its turn, its own tilt or the one given it while editing
+   (Doc, 05.12.2026: "Beim Hover-Effekt wird die Drehung zurückgenommen ... Das ist nicht gut."); a click shows it large.
+   Computers only (a mouse or a pen that hovers), not while arranging, without motion where motion is turned down */
 @media (hover: hover) and (pointer: fine) {
-  .ph { transition: rotate .2s ease, scale .2s ease, filter .2s ease; }
+  /* the turn is never animated (Doc, 05.12.2026: "Wenn man Bearbeiten drückt, dann rotiert das Bild ... Muss auch nie sein."): a
+     wall painted anew - "Bearbeiten", "Fertig", "Abbrechen" - sets each print's --tilt just after its first style, and a rotate
+     transition turned it from the automatic tilt to its own; only the ring turns a print, and at once */
+  .ph { transition: scale .2s ease, filter .2s ease; }
   .ph-wall:not(.arranging) .ph-cell:hover { z-index: 50; }
-  .ph-wall:not(.arranging) .ph-cell:hover .ph:not(.ask) { rotate: 0deg; scale: 1.08;
+  .ph-wall:not(.arranging) .ph-cell:hover .ph:not(.ask) { scale: 1.08;
     filter: drop-shadow(0 1.6cqw 2.4cqw rgba(40, 25, 10, .42)) drop-shadow(0 .3cqw .45cqw rgba(40, 25, 10, .32)); }
 }
 @media (prefers-reduced-motion: reduce) { .ph { transition: none; } }
@@ -1272,10 +1279,16 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .ph-cn::after { right: -1.6cqw; top: -1.6cqw; transform: rotate(90deg); }
 .ph-cn i::before { right: -1.6cqw; bottom: -1.6cqw; transform: rotate(180deg); }
 .ph-cn i::after { left: -1.6cqw; bottom: -1.6cqw; transform: rotate(270deg); }
-/* removing a print: a small brass-ringed cross at its upper edge (on hover or focus; always on touch screens), then a question */
-.ph-del { position: absolute; z-index: 3; top: 1.4cqw; right: 15cqw; width: max(26px, 11cqw); height: max(26px, 11cqw); padding: 0; border-radius: 50%; cursor: pointer;
-  border: 1.5px solid rgba(176, 122, 20, .8); background: rgba(251, 246, 232, .92); color: #6b4f1a; font: 400 max(16px, 7cqw) / 1 var(--read);
+/* removing a print: a small brass-ringed disc with a drawn cross (two equal strokes, round ends - no letter), its middle on the
+   middle of the print's upper edge, between the two upper album corners and clear of them (Doc, 05.12.2026: "ein ordentliches
+   Kreuz, kein Buchstabe ... nicht zentriert. Und der Kreis ist nicht an der richtigen Stelle"). Part of the print, it turns
+   with it. On hover or focus; always on touch screens (there at least 32 px), then a question */
+.ph-del { position: absolute; z-index: 3; left: 50%; top: 0; translate: -50% -50%; width: max(26px, 10cqw); height: max(26px, 10cqw); padding: 0; border-radius: 50%;
+  cursor: pointer; border: 1.5px solid rgba(176, 122, 20, .8); background: rgba(251, 246, 232, .95); color: #6b4f1a;
   display: grid; place-items: center; opacity: 0; transition: opacity .2s; box-shadow: 0 1px 3px rgba(40, 25, 10, .35); }
+.ph-del svg { display: block; width: 54%; height: 54%; overflow: visible; }
+.ph-del svg path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@media (pointer: coarse) { .ph-del { width: max(32px, 10cqw); height: max(32px, 10cqw); } }
 .ph:hover .ph-del, .ph-del:focus-visible, .ph:focus-within .ph-del { opacity: 1; }
 @media (hover: none) { .ph-del { opacity: .85; } }
 .ph-del:hover { background: linear-gradient(180deg, #f7dd8a, #e2bd5c); color: #2b2a28; }
@@ -1298,6 +1311,16 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
    status line is a fixed box, its text centred in it and spilling over its edges if it is long */
 .ph-bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: calc(var(--u) * 1.6);
   margin: 1.2cqh calc(-1 * var(--ir)) 0 calc(-1 * var(--il)); height: max(40px, calc(var(--u) * 6.2)); }
+/* an arranged print may go down past the bar to the page's foot (wallFloor, Doc 05.12.2026: "der Platz für die Fotos nach unten
+   extrem begrenzt"): the bar's plate and "Bearbeiten" lie above it then (z-index over the wall's 7), the bar's empty rest and the
+   status line let the pointer through to the print beneath (readable there: see .low) */
+.ph-bar { z-index: 8; pointer-events: none; }
+.ph-mid, .ph-tools { pointer-events: auto; }
+/* a print down there (.low, markLow): the quiet plates - see-through, of the paper - become small slips of the prints' own aged
+   white with their gold hairline, the status line gets a halo of it, so both stay readable on a picture; otherwise unchanged */
+.bn-fotos.low .ph-plate.quiet { background: linear-gradient(180deg, #fbf6e8, #efe4c8); }
+.bn-fotos.low .ph-plate.quiet:hover:not([disabled]), .bn-fotos.low .ph-plate.quiet:focus-visible { background: linear-gradient(180deg, #fbefc8, #efdca8); }
+.bn-fotos.low .ph-st { text-shadow: 0 0 .3em #f7f0de, 0 0 .6em #f7f0de, 0 0 1em #f7f0de; }
 .ph-st { grid-column: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; overflow: visible;
   margin-left: var(--il); font-size: calc(var(--u) * 2.3); line-height: 1.25; font-style: italic; color: var(--print-soft); text-align: left; }
 .ph-mid { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: max(2px, .45cqh); }
@@ -1368,13 +1391,21 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .ph-box.on { opacity: 1; }
 .ph-box figure { margin: 0; padding: 10px 10px 26px; background: #f7f0de linear-gradient(160deg, #fbf6e8, #efe4c8); box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
   transform: scale(.94) rotate(-1deg); transition: transform .3s cubic-bezier(.3, .8, .3, 1); cursor: default; }
-.ph-box.on figure { transform: none; }
+.ph-box.on figure { transform: rotate(var(--bq, 0deg)); }
+/* the print's turn, to the nearest quarter (Doc, 05.12.2026: "Und auch der Preview ist noch im Original gedreht."): a photo turned
+   upright on the wall stands upright here too, a slight tilt is left on the wall (--bq, showFotoBox). On its side (.qx) it is
+   fitted the other way round: its width against the window's height, its height against the window's width */
+.ph-box { overflow: hidden; }
+.ph-box figure { transform: scale(.94) rotate(calc(var(--bq, 0deg) - 1deg)); }
 /* as large as the window allows, upscaled too (the copy is 1600 px): the window less a margin - on a computer room for the
    arrows beside the picture (--side), below it for the count and the hint (--top), its paper border included */
 .ph-box { --side: 156px; --top: 124px; }
 @media (max-width: 700px), (pointer: coarse) { .ph-box { --side: 44px; --top: 116px; } }
 .ph-box .bx-pic { display: block; position: relative; overflow: hidden; background: #2a2016; aspect-ratio: var(--arv, var(--ar, 1.333));
   width: min(calc(100vw - var(--side)), calc((100vh - var(--top)) * var(--arv, var(--ar, 1.333)))); width: min(calc(100vw - var(--side)), calc((100dvh - var(--top)) * var(--arv, var(--ar, 1.333)))); }
+.ph-box figure.qx { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }   /* its box may be taller than the window before it turns: centred all the same */
+.ph-box figure.qx .bx-pic { width: min(calc(100vh - var(--top)), calc((100vw - var(--side)) * var(--arv, var(--ar, 1.333))));
+  width: min(calc(100dvh - var(--top)), calc((100vw - var(--side)) * var(--arv, var(--ar, 1.333)))); }
 /* in it the picture (or the video) at its own proportions, moved so that only the kept part shows - as on the wall */
 .ph-box .bx-pic > img, .ph-box .bx-pic > video { position: absolute; display: block; max-width: none; object-fit: cover; background: #120c06;
   left: calc(var(--cl, 0) / var(--cw, 1) * -100%); top: calc(var(--ct, 0) / var(--ch, 1) * -100%); width: calc(100% / var(--cw, 1)); height: calc(100% / var(--ch, 1)); }
@@ -5745,7 +5776,7 @@ ${edge}
       cell.className = 'ph-cell';
       /* a video: its poster frame as the print, the book's gold play mark on it */
       cell.innerHTML = '<div class="ph' + (v ? ' ph-video' : '') + (it.url ? '' : ' ph-nopic') + '"><button class="ph-open" aria-label="' + what + ' ' + (i + 1) + (v ? ' abspielen' : ' groß ansehen') + '"><span class="ph-paper"><span class="ph-pic"><img alt="" decoding="async" draggable="false"></span>' + (v ? PLAY_MARK : '') + '</span></button>' +
-        '<span class="ph-cn"><i></i></span><button class="ph-del" aria-label="' + what + ' entfernen" title="' + what + ' entfernen">×</button>' +
+        '<span class="ph-cn"><i></i></span><button class="ph-del" aria-label="' + what + ' entfernen" title="' + what + ' entfernen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10"/></svg></button>' +
         /* while editing: the red corners resize, the middles of the picture's edges crop it, the ring above it turns it */
         '<span class="ph-grip" data-c="tl" aria-hidden="true"></span><span class="ph-grip" data-c="tr" aria-hidden="true"></span>' +
         '<span class="ph-grip" data-c="br" aria-hidden="true"></span><span class="ph-grip" data-c="bl" aria-hidden="true"></span>' +
@@ -5877,16 +5908,27 @@ ${edge}
     saveLocal();
     if (!GUEST) markDirty('fl@' + day);
   }
-  /* the wall's size - also while its page shows the front (the back is laid out for a moment, unseen) */
+  /* how far down a print may go, as a share of the photo area's height (Doc, 05.12.2026: "der Platz für die Fotos nach unten
+     extrem begrenzt"): not only to the area's own foot (1, just above the bar with the plate), but on to the page's bottom edge,
+     less FOOT_GAP of the page's height (the print's corners and shadow stay on the paper). The area itself - the frame every
+     stored layout is measured in - stays as it was, so no arranged day moves; a print just may reach past it (lim > 1). */
+  const FOOT_GAP = .018;
+  function wallFloor(wall) {
+    const pg = wall.closest('.pg'), W = wall.getBoundingClientRect(), P = pg ? pg.getBoundingClientRect() : null;
+    if (!P || !P.height || !W.height) return 1;
+    return Math.max(1, (P.bottom - P.height * FOOT_GAP - W.top) / W.height);
+  }
+  /* the wall's size - also while its page shows the front (the back is laid out for a moment, unseen); lim: see wallFloor */
   function wallSize(wall) {
     let w = wall.clientWidth, h = wall.clientHeight;
-    if (w && h) return { w, h };
+    if (w && h) return { w, h, lim: wallFloor(wall) };
     const back = wall.closest('.back-note'), keep = back && back.getAttribute('style');
     if (!back) return null;
     back.style.display = 'flex'; back.style.visibility = 'hidden';
     w = wall.clientWidth; h = wall.clientHeight;
+    const lim = w && h ? wallFloor(wall) : 1;
     if (keep === null) back.removeAttribute('style'); else back.setAttribute('style', keep);
-    return w && h ? { w, h } : null;
+    return w && h ? { w, h, lim } : null;
   }
   /* a free spot for a new print: among a few places the one where it covers the others least */
   function freeSpot(others, ar, ratio) {
@@ -5898,23 +5940,37 @@ ${edge}
     }
     return { x: best.x, y: best.y, w };
   }
-  /* an entry kept on the wall: not smaller than a tenth, not past an edge */
-  function clampEntry(e, ar, ratio) {
+  /* an entry kept on the wall: not smaller than a tenth, not past an edge (the lower one: lim, the page's foot - see wallFloor) */
+  function clampEntry(e, ar, ratio, lim) {
+    lim = lim || 1;
     e.w = Math.min(Math.max(+e.w || .3, .1), 1);
     let h = e.w * ratio / arT(ar);
-    if (h > 1) { e.w = arT(ar) / ratio; h = 1; }
-    e.x = Math.min(Math.max(+e.x || 0, 0), 1 - e.w); e.y = Math.min(Math.max(+e.y || 0, 0), 1 - h);
+    if (h > lim) { e.w = arT(ar) * lim / ratio; h = lim; }
+    e.x = Math.min(Math.max(+e.x || 0, 0), 1 - e.w); e.y = Math.min(Math.max(+e.y || 0, 0), lim - h);
   }
   function placeCell(cell, e) {
     cell.style.left = (e.x * 100).toFixed(3) + '%'; cell.style.top = (e.y * 100).toFixed(3) + '%';
     cell.style.width = (e.w * 100).toFixed(3) + '%'; cell.style.zIndex = String(e.z || 1);
   }
+  /* a print down in the foot, past the photo area's own lower edge (.low on the back): the foot's plates lie on it then as slips
+     of the prints' paper (see .ph-bar); read from the layout, so it is right also while the back is turned away */
+  function markLow(wall, day) {
+    const back = wall.closest('.bn-fotos'), l = fotoLayout(day), items = fotoCache.get(day) || [];
+    if (!back) return;
+    let low = false;
+    if (l && wall.classList.contains('free')) {
+      const sz = wallSize(wall), ratio = sz ? sz.w / sz.h : .85;
+      low = items.some(it => { const e = l[it.id]; return !!e && e.y + e.w * ratio / arT(visAr(it, e)) > 1.001; });
+    }
+    back.classList.toggle('low', low);
+  }
   /* the wall as arranged (.free), or the automatic one */
   function applyLayout(wall, day, items) {
     const arranging = arrDay === day, cells = [...wall.children], l = fotoLayout(day);
     wall.classList.remove('free');
+    const back = wall.closest('.bn-fotos'); if (back) back.classList.remove('low');
     if (!l || !items.length) return;
-    const sz = wallSize(wall), ratio = sz ? sz.w / sz.h : .85, rect = (it, e) => [e.x, e.y, e.w, e.w * ratio / arT(visAr(it, e))];
+    const sz = wallSize(wall), ratio = sz ? sz.w / sz.h : .85, lim = sz ? sz.lim : 1, rect = (it, e) => [e.x, e.y, e.w, e.w * ratio / arT(visAr(it, e))];
     let added = false;
     items.forEach(it => {
       if (l[it.id]) return;
@@ -5923,10 +5979,11 @@ ${edge}
       added = true;
     });
     if (added && !arranging) saveFotoLayout(day);
-    if (arranging) items.forEach(it => clampEntry(l[it.id], visAr(it, l[it.id]), ratio));
-    else if (mode === 'phone' && items.some(it => { const r = rect(it, l[it.id]); return r[0] + r[2] > 1.02 || r[1] + r[3] > 1.02; })) return;
+    if (arranging) items.forEach(it => clampEntry(l[it.id], visAr(it, l[it.id]), ratio, lim));
+    else if (mode === 'phone' && items.some(it => { const r = rect(it, l[it.id]); return r[0] + r[2] > 1.02 || r[1] + r[3] > lim + .02; })) return;
     wall.classList.add('free'); wall.classList.remove('many');
     cells.forEach((c, i) => { const e = l[items[i].id]; placeCell(c, e); dressPrint(c.firstChild, items[i], e); if (arranging) c.tabIndex = 0; });
+    markLow(wall, day);
   }
   function arrLabels(day) {
     $$('.leaf.p-abend[data-day="' + day + '"] .ph-arr').forEach(b => {
@@ -6002,7 +6059,7 @@ ${edge}
     const it = (fotoCache.get(day) || []).find(x => x.id === ph.dataset.id) || {}, pr = ph.getBoundingClientRect();
     const tilt = typeof en.r === 'number' ? en.r : parseFloat(getComputedStyle(ph).rotate) || 0;
     arrDrag = { cell, ph, it, day, en, id: e.pointerId, corner: g ? g.dataset.c : '', edge: cr ? cr.dataset.e : '', rot: !!rot,
-      x0: e.clientX, y0: e.clientY, ex: en.x, ey: en.y, ew: en.w, ec: cropOf(en), er: tilt, W: W.width, H: W.height, k: cell.offsetHeight / Math.max(1, cell.offsetWidth),
+      x0: e.clientX, y0: e.clientY, ex: en.x, ey: en.y, ew: en.w, ec: cropOf(en), er: tilt, W: W.width, H: W.height, lim: wallFloor(wall), k: cell.offsetHeight / Math.max(1, cell.offsetWidth),
       cx: pr.left + pr.width / 2, cy: pr.top + pr.height / 2, pw: ph.offsetWidth, a0: Math.atan2(e.clientY - (pr.top + pr.height / 2), e.clientX - (pr.left + pr.width / 2)) };
     try { cell.setPointerCapture(e.pointerId); } catch (err) { }
     cell.classList.add('drag');
@@ -6042,6 +6099,7 @@ ${edge}
       dressPrint(d.ph, d.it, d.en);
       arrChanged = true;
       placeCell(d.cell, d.en);
+      markLow(d.cell.parentElement, d.day);
       return;
     }
     if (d.corner) {
@@ -6049,15 +6107,16 @@ ${edge}
          shrinks with its proportions, by the larger of the two pulls, the opposite corner stays where it is */
       const c = d.corner, sx = c === 'tr' || c === 'br' ? 1 : -1, sy = c === 'bl' || c === 'br' ? 1 : -1, eh = d.ew * hk;
       const ax = sx > 0 ? d.ex : d.ex + d.ew, ay = sy > 0 ? d.ey : d.ey + eh;   /* the corner that stays */
-      const room = Math.min(sx > 0 ? 1 - ax : ax, (sy > 0 ? 1 - ay : ay) / hk);
+      const room = Math.min(sx > 0 ? 1 - ax : ax, (sy > 0 ? d.lim - ay : ay) / hk);
       const w = Math.min(Math.max(d.ew + Math.max(sx * dx, sy * dy / hk), .1), room);
       d.en.w = w; d.en.x = sx > 0 ? ax : ax - w; d.en.y = sy > 0 ? ay : ay - w * hk;
     } else {
       d.en.x = Math.min(Math.max(d.ex + dx, 0), 1 - d.en.w);
-      d.en.y = Math.min(Math.max(d.ey + dy, 0), Math.max(0, 1 - d.en.w * hk));
+      d.en.y = Math.min(Math.max(d.ey + dy, 0), Math.max(0, d.lim - d.en.w * hk));
     }
     arrChanged = true;
     placeCell(d.cell, d.en);
+    markLow(d.cell.parentElement, d.day);
   });
   const arrUp = e => {
     const d = arrDrag;
@@ -6077,11 +6136,12 @@ ${edge}
     e.preventDefault(); e.stopPropagation();
     const wall = cell.parentElement, day = wall.closest('.leaf').dataset.day, en = arrSelect(cell, day);
     if (!en) return;
-    const W = wall.getBoundingClientRect(), hk = W.width * (cell.offsetHeight / Math.max(1, cell.offsetWidth)) / W.height, st = e.shiftKey ? .05 : .01;
-    if (mv) { en.x = Math.min(Math.max(en.x + mv[0] * st, 0), 1 - en.w); en.y = Math.min(Math.max(en.y + mv[1] * st, 0), Math.max(0, 1 - en.w * hk)); }
-    else en.w = Math.min(Math.max(en.w + grow * .03, .1), 1 - en.x, (1 - en.y) / hk);
+    const W = wall.getBoundingClientRect(), hk = W.width * (cell.offsetHeight / Math.max(1, cell.offsetWidth)) / W.height, st = e.shiftKey ? .05 : .01, lim = wallFloor(wall);
+    if (mv) { en.x = Math.min(Math.max(en.x + mv[0] * st, 0), 1 - en.w); en.y = Math.min(Math.max(en.y + mv[1] * st, 0), Math.max(0, lim - en.w * hk)); }
+    else en.w = Math.min(Math.max(en.w + grow * .03, .1), 1 - en.x, (lim - en.y) / hk);
     arrChanged = true;
     placeCell(cell, en);
+    markLow(wall, day);
     saveFotoLayout(day);
   }, true);
   async function removeFoto(day, id) {
@@ -6151,11 +6211,11 @@ ${edge}
     if (!wall) return;
     const items = fotoCache.get(day) || [];
     if (!fotoLayout(day)) { if (!wall.clientWidth) return; local.fotolayout[day] = measureWall(wall, items); }
-    const l = fotoLayout(day), sz = wallSize(wall), ratio = sz ? sz.w / sz.h : .85;
+    const l = fotoLayout(day), sz = wallSize(wall), ratio = sz ? sz.w / sz.h : .85, lim = sz ? sz.lim : 1;
     const e = l[it.id] || (l[it.id] = {}), w = items.length > 1 ? .42 : .7, h = w * ratio / arT(visAr(it, e));
     e.w = w;
     e.x = Math.min(Math.max(at.x - w / 2 + k * .04, 0), Math.max(0, 1 - w));
-    e.y = Math.min(Math.max(at.y - h / 2 + k * .04, 0), Math.max(0, 1 - h));
+    e.y = Math.min(Math.max(at.y - h / 2 + k * .04, 0), Math.max(0, lim - h));
     e.z = Math.max(0, ...Object.values(l).filter(x => x !== e).map(x => +x.z || 0)) + 1;
     saveFotoLayout(day);
     paintFotos(day);
@@ -6213,7 +6273,7 @@ ${edge}
     const back = dropBack(e);
     if (!back) return;
     const wall = back.querySelector('.ph-wall'), area = wall && wall.clientWidth ? wall : back.querySelector('.ph-bar') || back, r = area.getBoundingClientRect();
-    const at = r.width && r.height ? { x: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), y: Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1) } : null;
+    const at = r.width && r.height ? { x: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), y: Math.min(Math.max((e.clientY - r.top) / r.height, 0), area === wall ? wallFloor(wall) : 1) } : null;
     importFiles(back.closest('.leaf').dataset.day, e.dataTransfer.files, at);
   });
   /* pasted: a picture from the clipboard onto the open photo back (not while writing in a field) */
@@ -6291,18 +6351,30 @@ ${edge}
     box.el.querySelector('.ph-n').textContent = (box.i + 1) + ' / ' + items.length;
     msg.textContent = ''; box.want = false;
     /* as cropped on the wall (the picture's window, see .ph-pic); "Original" shows it whole */
-    const [cl, ct, cr, cb] = cropOf((fotoLayout(box.day) || {})[it.id]), cw = 1 - cl - cr, ch = 1 - ct - cb, orig = box.el.querySelector('.ph-orig');
+    const ent = (fotoLayout(box.day) || {})[it.id], [cl, ct, cr, cb] = cropOf(ent), cw = 1 - cl - cr, ch = 1 - ct - cb, orig = box.el.querySelector('.ph-orig');
+    /* its turn on the wall to the nearest quarter: -180 < q <= 180 (7 -> 0, 88 -> 90, 180 -> 180, -95 -> -90) */
+    let q = ent && typeof ent.r === 'number' && isFinite(ent.r) ? Math.round(ent.r / 90) * 90 : 0;
+    q = ((q % 360) + 360) % 360; if (q > 180) q -= 360;
+    /* each item stands at its own quarter turn at once, never turning from the one before (Doc, 05.12.2026: "Auch bei der
+       Vorschau, wenn man die Pfeiltasten benutzt, rotiert's."): the figure's transition is held while the angle is set and
+       read once; the zoom of the first opening (.on, a frame later) still glides */
+    const turnFig = () => {
+      fig.style.transition = 'none';
+      fig.style.setProperty('--bq', q + 'deg'); fig.classList.toggle('qx', Math.abs(q) === 90);
+      void fig.offsetWidth;
+      fig.style.transition = '';
+    };
     const setAr = a => { fig.style.setProperty('--ar', String(a)); fig.style.setProperty('--arv', String(a * cw / ch)); };
     fig.style.setProperty('--cl', String(cl)); fig.style.setProperty('--ct', String(ct)); fig.style.setProperty('--cw', String(cw)); fig.style.setProperty('--ch', String(ch));
     orig.hidden = !(cl || ct || cr || cb); orig.textContent = 'Original';
     if (it.kind !== 'video') {
-      fig.className = ''; setAr(it.ar || 1.333); fig.innerHTML = '<span class="bx-pic"><img alt=""></span>';
+      fig.className = ''; turnFig(); setAr(it.ar || 1.333); fig.innerHTML = '<span class="bx-pic"><img alt=""></span>';
       const im = fig.querySelector('img');
       im.onload = () => { if (im.naturalWidth && im.naturalHeight) setAr(im.naturalWidth / im.naturalHeight); };
       im.src = it.url;
       return;
     }
-    fig.className = 'vid';
+    fig.className = 'vid'; turnFig();
     setAr(it.ar || 16 / 9);
     fig.innerHTML = '<span class="bx-pic"><video controls playsinline preload="metadata"></video></span><button class="ph-bigplay" aria-label="Video abspielen">' + PLAY_MARK + '</button>';
     const v = fig.querySelector('video');
