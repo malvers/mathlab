@@ -34,15 +34,33 @@ window.svpPlanParts.push(function (P) {
         });
     }
 
+    /* Is a lesson of this week being recorded right now? The phone names the lesson it records
+       ("Inf · 9a"), the week knows its lessons from WebUntis: today's lesson of a class in that name. */
+    let live = null;    // { aufnahme, stunde, seit } from the local server, null until asked
+    function isLive(r) {
+        if (!live || !live.aufnahme || !r.untisEntries) return false;
+        const d = new Date();
+        const today = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+        const words = String(live.stunde || '').split(/[\s,·/]+/);
+        return r.untisEntries.some(function (e) {
+            return String(e.date) === today && classesOf(e).some(function (c) { return words.indexOf(c) >= 0; });
+        });
+    }
+
     /* Green and alive when the week has a Mitschrift, grey and dead when not - like the Fahrplan stack
-       and the old "Notizen" tab, which turned green when something stood in it (Doc, 07.09.2026). */
+       and the old "Notizen" tab, which turned green when something stood in it (Doc, 07.09.2026).
+       While the phone records a lesson of the week, a red dot pulses in front of it (Doc, 06.11.2026:
+       "wenn die Aufnahme gestartet ist, soll der Notizen-Knopf irgendwie von sich geben, dass er
+       gerade arbeitet") - then it is alive even before the first words are written down. */
     function mitschriftRefresh(r) {
         const b = r && r.mitschriftBtn;
         if (!b) return;
-        const n = lessonsOf(r).length;
-        b.disabled = !n;
+        const n = lessonsOf(r).length, on = isLive(r);
+        b.disabled = !n && !on;
         b.classList.toggle('has-notes', n > 0);
-        b.title = n ? 'Mitschrift dieser Woche in einem neuen Tab öffnen'
+        b.classList.toggle('is-live', on);
+        b.title = on ? 'Nimmt gerade auf: ' + live.stunde + (n ? ' – Mitschrift bis jetzt öffnen' : '')
+            : n ? 'Mitschrift dieser Woche in einem neuen Tab öffnen'
             : index ? 'Für diese Woche gibt es keine Mitschrift' : 'Mitschrift wird gesucht …';
     }
 
@@ -75,15 +93,34 @@ window.svpPlanParts.push(function (P) {
        first button, which only a logged-in page builds (part "rows"). Not while this part runs: the
        login helper (part "state") does not exist yet then. */
     let asked = false;
+    function getJson(url, fallback) {
+        return fetch(url, { cache: 'no-store' })
+            .then(function (res) { return res.ok ? res.json() : fallback; })
+            .catch(function () { return fallback; });
+    }
     function loadIndex() {
         if (asked) return;
         asked = true;
-        fetch('/__mitschrift/stunden.json', { cache: 'no-store' })
-            .then(function (res) { return res.ok ? res.json() : []; })
-            .catch(function () { return []; })
-            .then(function (list) {
-                index = Array.isArray(list) ? list : [];
-                (P.rendered || []).forEach(mitschriftRefresh);
-            });
+        getJson('/__mitschrift/stunden.json', []).then(function (list) {
+            index = Array.isArray(list) ? list : [];
+            (P.rendered || []).forEach(mitschriftRefresh);
+        });
+        pollLive();
+    }
+    /* Once a minute: is the phone recording? When a recording ends, the written-down lessons are asked
+       for again, so the button of a fresh lesson turns green without a reload. */
+    function pollLive() {
+        getJson('/__mitschrift/live.json', null).then(function (st) {
+            const was = !!(live && live.aufnahme);
+            live = st;
+            if (was && !(st && st.aufnahme)) {
+                getJson('/__mitschrift/stunden.json', index || []).then(function (list) {
+                    index = Array.isArray(list) ? list : index;
+                    (P.rendered || []).forEach(mitschriftRefresh);
+                });
+            }
+            (P.rendered || []).forEach(mitschriftRefresh);
+            setTimeout(pollLive, 60000);
+        });
     }
 });

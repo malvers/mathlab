@@ -15,6 +15,7 @@ on every call.
     GET  /__mitschrift/woche?s=20261106-0950-9a,...    the lessons the plan's "Notizen" button names
     GET  /__mitschrift/woche?w=20261102&k=9a&f=Inf     the lessons of classes k (subjects f) in the week of w
     GET  /__mitschrift/stunden.json                    every written-down lesson: date, start, end, classes
+    GET  /__mitschrift/live.json                       is the phone recording right now (bruecke.mjs, live.json)
     POST /__mitschrift/papierkorb  {tag, id, aktion}   a section into the trash ("weg") or back ("zurueck")
     POST /__mitschrift/zusammenfassung {tag, id, gliederung}   Doc's own outline of a section (null: the page's)
 
@@ -672,6 +673,20 @@ def week_page(query):
                  "" if chosen else "In dieser Woche gibt es keine Mitschrift.")
 
 
+def live():
+    """Is the phone recording right now? From live.json, which bruecke.mjs writes from the phone's
+    encrypted status. Only a fresh status counts: the phone reports at least every five minutes while
+    it records, so an older one says nothing (Doc, 06.11.2026: the "Notizen" button shows that it works)."""
+    try:
+        st = json.loads((ROOT / "live.json").read_text())
+    except (OSError, ValueError):
+        return {"aufnahme": False, "frisch": False}
+    now = dt.datetime.now().timestamp() * 1000
+    fresh = now - st.get("empfangen", 0) < 8 * 60000 and now - st.get("stand", 0) < 8 * 60000
+    return {"aufnahme": bool(st.get("aufnahme")) and fresh, "frisch": fresh, "bereit": bool(st.get("bereit")),
+            "stunde": st.get("stunde", ""), "seit": st.get("seit", 0)}
+
+
 def handle(path, method="GET", body=b""):
     """(status, content type, body) for a request under /__mitschrift/."""
     url = urlsplit(path)
@@ -683,6 +698,8 @@ def handle(path, method="GET", body=b""):
         return 405, "text/plain; charset=utf-8", b"read-only"
     if url.path == "/__mitschrift/stunden.json":
         return 200, "application/json; charset=utf-8", as_json(blocks())
+    if url.path == "/__mitschrift/live.json":
+        return 200, "application/json; charset=utf-8", as_json(live())
     if url.path == "/__mitschrift/woche":
         return 200, "text/html; charset=utf-8", week_page(url.query)
     if url.path == "/__mitschrift/tag":
