@@ -135,7 +135,7 @@
     const terminKey = t => [t.date, t.title || '', t.who || ''].join('|');
 
     /* One own appointment (Coaching etc.) as a tile, placed like a lesson by layoutColumns.
-       { date, startTime, endTime, title, who, slot, da } - stundenplan.html has the full name in who;
+       { date, startTime, endTime, title, who, klasse, slot, da } - stundenplan.html has the full name in who;
        the public meinplan.html gets no name at all, a person's appointment comes as slot: true
        (tools/webuntis.js publishPlan, Doc, 01.12.2026) and keeps the look of a slot. Look: .tt-termin.
        The title is a pill; where the page keeps "war da" ticks (da true/false, stundenplan.html)
@@ -174,6 +174,10 @@
             who.classList.add('tt-name');
             if (cut > 0) name('tt-fn', t.who.trim().slice(0, cut));
             name('tt-ln', t.who.trim().slice(cut + 1));
+            /* the coachee's class right behind the surname, small and quiet: "24", "25", "26", or "?"
+               when it is not sure (Doc, 03.12.2026: "ob 24, 25 oder 26 ... ist Fragezeichen").
+               klasse comes with the full name from the local termine.json only - meinplan never gets it. */
+            if (t.klasse) name('tt-kl', String(t.klasse).replace(/^BGY(\d+).*$/, '$1'));
         }
         if (person && t.title) {
             const tick = typeof t.da === 'boolean';
@@ -187,7 +191,7 @@
                 pill.title = t.da ? 'war da' : 'war da? anklicken';
             }
         }
-        el.title = [t.title, t.who, t.info, hhmm(t.startTime) + '–' + hhmm(t.endTime)].filter(Boolean).join(' · ');
+        el.title = [t.title, t.who, t.klasse || t.info, hhmm(t.startTime) + '–' + hhmm(t.endTime)].filter(Boolean).join(' · ');
         return el;
     }
 
