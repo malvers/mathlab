@@ -912,16 +912,25 @@
        ausgewiesen, damit niemand die Fragezeit fuer Redezeit haelt. Die Zahl
        haengt an der Zahl der Namensfelder, waechst also mit, sobald ein
        dritter Name dazukommt. */
-    const MIN_PRO_PERSON = 8;
-    const MIN_FRAGEN = 8;
+    /* Per plan since 04.12.2026 (Oberschule, informatik9: 5 + 5; every other
+       plan 8 + 8): the minutes come from svpNoten.talkTime (svp-noten.js), the
+       one table the grading sheet's stopwatch reads as well. svp-noten.js is
+       loaded just after this script (see "weights and scale"): a chip drawn
+       before it is there stays empty - never a guessed number - and is filled
+       the moment it arrives (fillTimes). */
     function timeHtml(n) {
-        const rede = n * MIN_PRO_PERSON;
+        const t = window.svpNoten && svpNoten.talkTime ? svpNoten.talkTime(PLAN) : null;
+        if (!t) return '<span class="vt-time" data-n="' + n + '"></span>';
+        const rede = n * t.perPerson;
         return '<span class="vt-time" title="' +
-            n + (n === 1 ? ' Vortragende/r' : ' Vortragende') + ' × ' + MIN_PRO_PERSON +
-            ' Minuten Redezeit, dazu ' + MIN_FRAGEN + ' Minuten für Fragen">' +
+            n + (n === 1 ? ' Vortragende/r' : ' Vortragende') + ' × ' + t.perPerson +
+            ' Minuten Redezeit, dazu ' + t.questions + ' Minuten für Fragen">' +
             '<span class="vt-time-rede">' + rede + ' min Rede</span>' +
-            '<span class="vt-time-frage">' + MIN_FRAGEN + ' min Fragen</span>' +
+            '<span class="vt-time-frage">' + t.questions + ' min Fragen</span>' +
             '</span>';
+    }
+    function fillTimes() {
+        document.querySelectorAll('.vt-time[data-n]').forEach((el) => { el.outerHTML = timeHtml(+el.dataset.n); });
     }
 
     /* The cards in calendar order (Doc, 03.12.2026: "die Talks da mal bitte alle
@@ -2250,6 +2259,7 @@
     if (!window.svpNoten && script && script.src) {
         const sn = document.createElement('script');
         sn.src = new URL('../svp-noten.js', script.src).href;
+        sn.addEventListener('load', fillTimes);   /* the time chips drawn before it came */
         document.head.appendChild(sn);
     }
 

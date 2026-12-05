@@ -1364,8 +1364,9 @@
 
             /* ---------- talk stopwatch ----------
                Doc, 17.11.2026: "ich brauche in der Bewertungsmatrix eine Stoppuhr", then "ja, Gong am Ende
-               aber leise". Target times as on the list of talks (informatik/vortraege.js timeHtml:
-               MIN_PRO_PERSON = 8 per presenter, MIN_FRAGEN = 8 for questions - change both or neither).
+               aber leise". Target times as on the list of talks, from the same table: svpNoten.talkTime of
+               the talk's plan (svp-noten.js - informatik9 5 per presenter + 5 for questions, every other plan
+               8 + 8; a sheet without ?v= gets 8 + 8).
                The number of presenters is read from the Vortragende field (the names the list hands over,
                separated by commas). With a target: two phases, Rede then Fragen, each counting DOWN to its
                target, orange in the last minute, red and "+mm:ss" once over, one quiet gong when a target is
@@ -1375,8 +1376,11 @@
                The state lives in localStorage per talk (both roles share it), so a reload keeps the running
                time: { phase, run, t0 = start of the running stretch, acc = ms per phase, gong = phases rung }.
                No key handling and no focus moves - the clock only reacts to clicks on its own buttons. */
-            const MIN_PER_PERSON = 8;
-            const MIN_QUESTIONS = 8;
+            /* a browser still holding the svp-noten.js of before 05.12.2026 (no talkTime) keeps the old 8 + 8
+               instead of losing the whole sheet */
+            const TALK_TIME = svpNoten.talkTime ? svpNoten.talkTime(planOfTalk()) : { perPerson: 8, questions: 8 };
+            const MIN_PER_PERSON = TALK_TIME.perPerson;
+            const MIN_QUESTIONS = TALK_TIME.questions;
             const WARN_MS = 60 * 1000;           /* last minute = orange */
             const GONG_VOL = 0.28;               /* "leise": about a quarter of the lesson gong */
             const GONG_LATE_MS = 5000;           /* a target passed while the page was closed rings no more */
