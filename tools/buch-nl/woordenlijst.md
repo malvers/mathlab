@@ -335,3 +335,9 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
   oppervlakte (totale oppervlakte), Volumen = inhoud/volume, gerades Prisma = recht prisma, zusammengesetzter Körper =
   samengestelde ruimtefiguur, Quader = balk, Würfel = kubus, Bienenwabe = honingraat, Verpackungsmüll = verpakkingsafval,
   Pappe = karton, Messbecher = maatbeker.
+- wb (Wahlbereich 3, sieb6, primfaktor6): Primzahl = priemgetal, zusammengesetzt = samengesteld, Primfaktorzerlegung =
+  ontbinden in priemfactoren, Faktorbaum = factorboom, Teilbarkeitsregeln = deelbaarheidsregels, Quersumme = cijfersom,
+  Sieb des Eratosthenes = zeef van Eratosthenes, ggT / kgV = ggd / kgv, Primzahlzwillinge = priemtweelingen,
+  vollkommene / befreundete Zahlen = volmaakte / bevriende getallen, euklidischer Algorithmus = algoritme van Euclides,
+  Plättchen = fiches, Zikaden = cicaden, Mersenne-Zahl = Mersenne-getal; widget words "Volgend priemgetal", "Alle stappen",
+  "Opnieuw"; the formula letters G, M, O, u of the prism stay German (Doc, 29.11.2026: "G M O u bleiben").
