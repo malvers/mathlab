@@ -25,6 +25,8 @@ window.BuchNL && BuchNL.add('bgy13lk', {
         'Käferpopulation': 'Keverpopulatie', 'Kundenwanderung': 'Klantenstroom', 'Eier je Käfer $f$': 'Eieren per kever $f$',
         'Verlauf der drei Klassen über die Schritte n': 'Verloop van de drie klassen over de stappen n',
         'Übergangsgraph mit drei Zuständen und den Übergangsanteilen an den Pfeilen': 'Overgangsgraaf met drie toestanden en de overgangsaandelen bij de pijlen',
+        // matrixinverse (wp2-1): Gauss-Jordan scheme (A | E), the steps in the imperative
+        'nicht invertierbar': 'niet inverteerbaar', 'Beispielmatrix': 'Voorbeeldmatrix',
         // biquadratisch (lb7-1): biquadratische Gleichung = bikwadratische vergelijking, Substitution = substitutie
         'Koeffizient $p$': 'Coëfficiënt $p$', 'Koeffizient $q$': 'Coëfficiënt $q$', 'Keine Lösung': 'Geen oplossing', 'Eine Lösung': 'Eén oplossing',
         'Die Parabel h(z) = z² + p·z + q mit ihren Nullstellen': 'De parabool h(z) = z² + p·z + q met haar nulpunten',
@@ -43,6 +45,19 @@ window.BuchNL && BuchNL.add('bgy13lk', {
             '$. Voor grote $n$ worden de kolommen van $P^n$ gelijk: ze naderen de <b>limietmatrix</b>, waarvan alle kolommen de <b>evenwichtsvector</b> zijn.'],
         ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', 'Evenwichtsvector uit $P \\cdot \\vec{v} = \\vec{v}$ en $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx '],
         ['$. Langfristig: ', '$. Op lange termijn: '], [' der Kundschaft, egal wie es anfing.', ' van de klanten, hoe het ook begon.'],
+        // matrixinverse (wp2-1)
+        ['Alle Schritte', 'Alle stappen'], ['Von vorn', 'Opnieuw'], ['Weiter mit „Nächster Schritt“.', 'Ga verder met „Volgende stap”.'], ['Nächster Schritt', 'Volgende stap'],
+        ['Neben $A$ steht die Einheitsmatrix $E$. Ziel: links $E$ erzeugen, mit denselben Zeilenumformungen wie rechts.', 'Naast $A$ staat de eenheidsmatrix $E$. Doel: links $E$ maken, met dezelfde rijoperaties als rechts.'],
+        ['Die dritte Zeile von $A$ ist die Summe der ersten beiden. Dann hat $A \\cdot \\vec{x} = \\vec{b}$ entweder keine oder unendlich viele Lösungen, nie genau eine.', 'De derde rij van $A$ is de som van de eerste twee. Dan heeft $A \\cdot \\vec{x} = \\vec{b}$ óf geen óf oneindig veel oplossingen, nooit precies één.'],
+        ['Zeilen ', 'Verwissel rij '], [' und ', ' en '], [' tauschen, damit in Spalte ', ', zodat in kolom '], [' oben keine Null steht.', ' bovenaan geen nul staat.'],
+        ['Zeile ', 'Rij '], [' durch $', ' delen door $'], ['$ teilen: Das Pivotelement wird 1.', '$: het pivotelement wordt 1.'],
+        ['In Spalte ', 'Maak in kolom '], [' Nullen erzeugen: $', ' nullen: $'],
+        ['Links lässt sich keine Einheitsmatrix mehr erzeugen: Eine Zeile wird links ganz null, oder in einer Spalte gibt es keine Zahl $\\neq 0$ mehr.', 'Links is geen eenheidsmatrix meer te maken: een rij wordt links helemaal nul, of in een kolom staat geen getal $\\neq 0$ meer.'],
+        [' <b>$A$ ist nicht invertierbar.</b>', ' <b>$A$ is niet inverteerbaar.</b>'],
+        ['Links steht $E$, rechts steht $A^{-1}$.', 'Links staat $E$, rechts staat $A^{-1}$.'],
+        ['Schritt ', 'Stap '], [' von ', ' van '],
+        ['$. Probe: $A \\cdot A^{-1} = E$, zum Beispiel erste Zeile mal erste Spalte: $', '$. Controle: $A \\cdot A^{-1} = E$, bijvoorbeeld eerste rij keer eerste kolom: $'],
+        ['Das Gleichungssystem $A \\cdot \\vec{x} = ', 'Het stelsel $A \\cdot \\vec{x} = '], ['$ hat die Lösung $\\vec{x} = A^{-1} \\cdot \\vec{b} = ', '$ heeft de oplossing $\\vec{x} = A^{-1} \\cdot \\vec{b} = '],
         // biquadratisch (the widget computes p²/4 − q, which is D/4 of the abc-formule)
         [' = 0$ wird mit $z = x^2$ zu $z^2', ' = 0$ wordt met $z = x^2$ tot $z^2'], ['$, Diskriminante $\\tfrac{p^2}{4} - q = ', '$, $\\tfrac{D}{4} = \\tfrac{p^2}{4} - q = '],
         [' liefert $x = \\pm', ' geeft $x = \\pm'], [' liefert $x = 0$', ' geeft $x = 0$'], [' liefert nichts, denn $x^2$ ist nie negativ', ' geeft niets, want $x^2$ is nooit negatief'],

@@ -21,6 +21,9 @@ window.BuchNL && BuchNL.add('gy11', {
         // drehmatrix (lb7-2): Drehmatrix = rotatiematrix
         'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Een figuur wordt met een rotatiematrix om de oorsprong gedraaid',
         'Drehwinkel $\\varphi$': 'Draaihoek $\\varphi$',
+        // matrixprodukt (wp2-1): afmeting (m, n) for the German "Typ" of a matrix, vermenigvuldigbaar for "verkettet"
+        'Typen der Matrizen': 'Afmetingen van de matrices', 'Reihenfolge': 'Volgorde', 'Enter': 'Enter',
+        'Neue Zahlen': 'Nieuwe getallen', 'nicht definiert': 'niet gedefinieerd', 'hier zufällig dasselbe': 'hier toevallig hetzelfde', 'andere Zahlen': 'andere getallen',
         // book nl-9 mathegy11-nl:
     },
     phrase: [
@@ -34,6 +37,13 @@ window.BuchNL && BuchNL.add('gy11', {
         // book nl-5 mathe13lk-nl:
         // drehmatrix
         ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Er wordt om de oorsprong gedraaid, tegen de wijzers van de klok in.'],
+        // matrixprodukt
+        ['$ hat den Typ $', '$ heeft de afmeting $'], ['$ den Typ $', '$ de afmeting $'], [' hat ', ' heeft '], [' Spalten, ', ' kolommen, '], [' aber ', ' maar '],
+        [' Zeilen: Die Matrizen sind in dieser Reihenfolge nicht verkettet, das Produkt gibt es nicht.', ' rijen: de matrices zijn in deze volgorde niet vermenigvuldigbaar, het product bestaat niet.'],
+        ['Typen: $', 'Afmetingen: $'], ['$ · Klick auf ein Feld des Ergebnisses.', '$ · Klik op een vakje van het resultaat.'],
+        ['Zeile ', 'Rij '], [' von $', ' van $'], ['$ mal Spalte ', '$ keer kolom '],
+        ['$ ist nicht definiert.', '$ is niet gedefinieerd.'], ['$, ist also etwas ganz anderes.', '$, is dus iets heel anders.'], ['$ ergibt ', '$ geeft '],
+        ['Andersherum: ', 'Andersom: '], [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' De commutatieve eigenschap geldt voor matrices in het algemeen niet.'],
         // book nl-9 mathegy11-nl:
     ],
     rule: [
