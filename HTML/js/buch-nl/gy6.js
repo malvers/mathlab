@@ -150,7 +150,7 @@ window.BuchNL && BuchNL.add('gy6', {
             'Tik op een vierhoek in het huis. Wat lager staat, is algemener, wat hoger staat, heeft meer eigenschappen.',
         // prisma6 (scheve projectie = Schrägbild, uitslag = Netz; the letters G, M, O, u stay German as in the book)
         'Dreiecksprisma': 'Driehoekig prisma', 'Quader': 'Balk', 'Trapezprisma': 'Trapeziumprisma', 'Sechseckprisma': 'Zeshoekig prisma',
-        'Schrägbild': 'Scheve projectie', 'Netz': 'Uitslag', 'Ansicht': 'Aanzicht',
+        'Schrägbild': 'Scheve projectie', 'Netz': 'Uitslag',
         'Grundkante $a$': 'Ribbe van het grondvlak $a$', 'Höhe $h$ des Prismas': 'Hoogte $h$ van het prisma',
         // sieb6 and primfaktor6 (ggT = ggd, kgV = kgv)
         'Nächste Primzahl': 'Volgend priemgetal', 'Alle Schritte': 'Alle stappen', 'Von vorn': 'Opnieuw',

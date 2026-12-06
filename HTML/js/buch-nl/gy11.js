@@ -19,11 +19,8 @@ window.BuchNL && BuchNL.add('gy11', {
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Samengestelde functie met de raaklijn in een verschuifbaar punt',
         // book nl-5 mathe13lk-nl:
         // drehmatrix (lb7-2): Drehmatrix = rotatiematrix
-        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Een figuur wordt met een rotatiematrix om de oorsprong gedraaid',
-        'Drehwinkel $\\varphi$': 'Draaihoek $\\varphi$',
         // matrixprodukt (wp2-1): afmeting (m, n) for the German "Typ" of a matrix, vermenigvuldigbaar for "verkettet"
-        'Typen der Matrizen': 'Afmetingen van de matrices', 'Reihenfolge': 'Volgorde', 'Enter': 'Enter',
-        'Neue Zahlen': 'Nieuwe getallen', 'nicht definiert': 'niet gedefinieerd', 'hier zufällig dasselbe': 'hier toevallig hetzelfde', 'andere Zahlen': 'andere getallen',
+        'Enter': 'Enter',
         // book nl-9 mathegy11-nl:
         'Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung': 'Omslagafbeelding: koorden die een raaklijn naderen, raaklijnen van de methode van Newton op weg naar een nulpunt, een vlak dat door een lijn wordt doorboord, en de staven van een binomiale verdeling',
         // matrixprodukt (lb2): Typ (2,3) = formaat (2,3), verkettet = passend, Kommutativgesetz = commutatieve eigenschap
@@ -48,14 +45,12 @@ window.BuchNL && BuchNL.add('gy11', {
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Controle met het differentiequotiënt ($h = 0{,}0001$): $'],
         // book nl-5 mathe13lk-nl:
         // drehmatrix
-        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Er wordt om de oorsprong gedraaid, tegen de wijzers van de klok in.'],
         // matrixprodukt
         ['$ hat den Typ $', '$ heeft de afmeting $'], ['$ den Typ $', '$ de afmeting $'], [' hat ', ' heeft '], [' Spalten, ', ' kolommen, '], [' aber ', ' maar '],
         [' Zeilen: Die Matrizen sind in dieser Reihenfolge nicht verkettet, das Produkt gibt es nicht.', ' rijen: de matrices zijn in deze volgorde niet vermenigvuldigbaar, het product bestaat niet.'],
         ['Typen: $', 'Afmetingen: $'], ['$ · Klick auf ein Feld des Ergebnisses.', '$ · Klik op een vakje van het resultaat.'],
         ['Zeile ', 'Rij '], [' von $', ' van $'], ['$ mal Spalte ', '$ keer kolom '],
-        ['$ ist nicht definiert.', '$ is niet gedefinieerd.'], ['$, ist also etwas ganz anderes.', '$, is dus iets heel anders.'], ['$ ergibt ', '$ geeft '],
-        ['Andersherum: ', 'Andersom: '], [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' De commutatieve eigenschap geldt voor matrices in het algemeen niet.'],
+        ['$, ist also etwas ganz anderes.', '$, is dus iets heel anders.'], ['$ ergibt ', '$ geeft '],
         // book nl-9 mathegy11-nl:
         // matrixprodukt
         ['$ ist nicht definiert.', '$ bestaat niet.'], ['$ ergibt hier zufällig dasselbe.', '$ geeft hier toevallig hetzelfde.'], ['$ ergibt andere Zahlen.', '$ geeft andere getallen.'],
