@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 13 LK · Hoofdstuk 4 · Normaal verdeelde toevalsvariabelen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Klokkromme, kansdichtheid en verdelingsfunctie, verwachtingswaarde, standaardafwijking, σ-regels. Hoofdstuk 4 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 13 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 4 · LEERGEBIED 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 4 · LEERGEBIED 4 · NOVEMBER</p>
+            <h1>Normaal verdeelde toevalsvariabelen</h1>
+            <p class="b-hero-lead">Vulhoeveelheden van flessen, lichaamslengtes, meetfouten, het aantal keer kop bij duizend muntworpen: steeds weer duikt dezelfde vorm op, de
+                <b>klokkromme van Gauss</b>. Je leert kansen te berekenen als <b>oppervlakten onder een dichtheid</b>, te werken met de verdelingsfunctie $\Phi$ en de
+                <b>$\sigma$-regels</b> en te begrijpen waarom elke binomiale verdeling met grote $n$ zich tegen deze kromme aan vlijt.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">3 WIDGETS</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-x*x/2)/sqrt(2*PI)", "exp(-(x-1)*(x-1)/8)/(2*sqrt(2*PI))"]' data-labels='["φ", "σ = 2"]' data-lat="[0.6, 3.4]" data-x="-4,5" data-y="-0.05,0.48" data-h="240" data-yl="φ" data-aria="Twee klokkrommen: de standaardnormale verdeling en een bredere, vlakkere met verwachtingswaarde 1 en standaardafwijking 2"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>continue toevalsvariabelen</b> beschrijven met een dichtheidsfunctie: kans is oppervlakte</li>
+                <li>de <b>klokkromme van Gauss</b> $\varphi_{\mu;\sigma}$ kennen en de invloed van $\mu$ en $\sigma$ verklaren, ook via afgeleiden</li>
+                <li>met de <b>verdelingsfunctie</b> en door <b>standaardiseren</b> kansen en grenzen berekenen, $\sigma$-regels gebruiken</li>
+                <li>binomiale verdelingen met de stelling van <b>De Moivre-Laplace</b> benaderen met de normale verdeling en de kwaliteit beoordelen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="30" data-ph="μ ="><p class="b-q-text">Verwachtingswaarde van $X \sim B(100;\ 0{,}3)$?</p><div class="b-sol"><p>$\mu = n \cdot p$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="σ ="><p class="b-q-text">Standaardafwijking van $X \sim B(100;\ 0{,}5)$?</p><div class="b-sol"><p>$\sqrt{100 \cdot 0{,}5 \cdot 0{,}5}$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="waarde"><p class="b-q-text">Bereken $\int_0^1 2x\,\mathrm{d}x$.</p><div class="b-sol"><p>$\left[x^2\right]_0^1$</p></div></div>
+            <div class="b-q" data-ans="0,2" data-ph="waarde"><p class="b-q-text">$P(X \le 3) = 0{,}8$. Hoe groot is $P(X > 3)$?</p><div class="b-sol"><p>Complementaire gebeurtenis</p></div></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">PRECIES 180 CENTIMETER</div>
+            <div class="b-text"><p>Hoe waarschijnlijk is het dat een willekeurig gekozen persoon <b>precies</b> 180 cm lang is, dus $180{,}000\ldots$ cm?</p>
+                <ul><li>Vergelijk met „tussen 179,5 en 180,5 cm” en „tussen 179,95 en 180,05 cm”.</li><li>Wat blijft er over als het interval steeds smaller wordt?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE AFVULINSTALLATIE</div>
+            <div class="b-text"><p>Een installatie vult flessen met gemiddeld 500 ml, de vulhoeveelheden spreiden met $\sigma = 4$ ml. Op de fles staat 495 ml.</p>
+                <ul><li>Schat: hoeveel procent van de flessen bevat minder?</li><li>Hoeveel moet je het gemiddelde verhogen, zodat het nog maar $1\,\%$ is?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET BORD VAN GALTON</div>
+            <div class="b-text"><p>Knikkers vallen door rijen spijkers en springen bij elke spijker willekeurig naar links of naar rechts.</p>
+                <ul><li>Welke verdeling hebben de bakjes waarin de knikkers terechtkomen?</li><li>Wat gebeurt er met de vorm als er steeds meer rijen komen?</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BORD VAN GALTON</span><span class="b-lab-what">Knikkers, spijkers en de klok (in het Duits)</span></span></a></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Dichtheid en klokkromme" data-toc-k="1" data-toc-short="1 Dichtheid">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Continue toevalsvariabelen en de klokkromme</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een lichaamslengte kan elke waarde in een interval aannemen, niet alleen hele centimeters. Zo'n <b>continue toevalsvariabele</b> heeft voor elke afzonderlijke waarde de
+                kans 0. Zinvol zijn alleen intervallen. Een histogram met steeds fijnere klassen, waarvan de oppervlakten van de kolommen de kansen zijn, nadert een kromme:
+                de <b>dichtheidsfunctie</b>.</p></div></div>
+            <div class="b-text"><p>Bij een dichtheid is de <b>oppervlakte</b> de kans, niet de functiewaarde. Daarom moet de hele oppervlakte onder de grafiek 1 zijn. De belangrijkste dichtheid is de
+                klokkromme van Gauss. Haar top ligt bij de verwachtingswaarde $\mu$, haar buigpunten liggen precies één standaardafwijking links en rechts daarvan. Een grote $\sigma$
+                maakt de klok breed en vlak, want de oppervlakte blijft 1.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DICHTHEID EN NORMALE VERDELING</div>
+                <div class="b-text">
+                    <p>Een <b>dichtheidsfunctie</b> $f$ heeft $f(x) \ge 0$ en $\displaystyle\int_{-\infty}^{\infty} f(x)\,\mathrm{d}x = 1$. Voor de toevalsvariabele $X$ geldt $P(a \le X \le b) = \displaystyle\int_a^b f(x)\,\mathrm{d}x$.</p>
+                    <p>$X$ heet <b>normaal verdeeld</b> met de parameters $\mu$ en $\sigma > 0$, kort $X \sim N(\mu;\ \sigma^2)$, als
+                        $\varphi_{\mu;\sigma}(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}$ haar dichtheid is.</p>
+                    <p>Dan is $E(X) = \mu$, $V(X) = \sigma^2$. De grafiek is symmetrisch in $x = \mu$, heeft daar de top en bij $\mu \pm \sigma$ buigpunten.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>$\le$ of $&lt;$?</b> Bij continue toevalsvariabelen maakt dat niet uit, want $P(X = a) = 0$. Bij de binomiale verdeling is het een groot verschil.</p>
+            <p class="b-note"><b>Standaardnormale verdeling:</b> $\mu = 0$, $\sigma = 1$. Haar dichtheid heet kort $\varphi$, haar verdelingsfunctie $\Phi$.</p>
+            <p class="b-note"><b>Met het CAS:</b> <i>normPdf(x, μ, σ)</i> voor de dichtheid, <i>normCdf(a, b, μ, σ)</i> voor $P(a \le X \le b)$.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE KLOKKROMME</div>
+        <p class="b-help" style="margin:0 0 12px">Verander $\mu$ en $\sigma$ en let op ligging, hoogte en breedte. De gele oppervlakte is de kans. Zet op „$\sigma$-regels” om de drie omgevingen te zien.</p>
+        <div data-widget="normalverteilung" data-mu="0" data-sigma="1" data-xr="-4,4" data-a="-1" data-b="1"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · BUIGPUNTEN AANGETOOND</div>
+            <div class="b-text"><p>Toon aan dat $\varphi(x) = \tfrac{1}{\sqrt{2\pi}}\,\mathrm{e}^{-x^2/2}$ bij $x = \pm 1$ buigpunten heeft.</p></div>
+            <div class="b-sol"><p>Kettingregel: $\varphi'(x) = -x\,\varphi(x)$. Productregel: $\varphi''(x) = -\varphi(x) - x\,\varphi'(x) = (x^2 - 1)\,\varphi(x)$.</p>
+                <p>Omdat $\varphi(x) > 0$, is $\varphi''(x) = 0$ precies voor $x = \pm 1$, en $x^2 - 1$ wisselt daar van teken: <span class="b-res">buigpunten bij $\pm 1 = \mu \pm \sigma$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · KANS ALS OPPERVLAKTE</div>
+            <div class="b-text"><p>$X \sim N(0;\ 1)$. Bereken $P(-1 \le X \le 1)$ en $P(X > 2)$.</p></div>
+            <div class="b-sol"><p>$P(-1 \le X \le 1) = \int_{-1}^{1} \varphi(x)\,\mathrm{d}x \approx 0{,}6827$ (CAS). Een primitieve in gesloten vorm bestaat niet, daarom rekent men met $\Phi$ of het CAS.</p>
+                <p>$P(X > 2) = 1 - \Phi(2) \approx 1 - 0{,}9772 = $ <span class="b-res">0,0228</span>, dus ruim $2\,\%$.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef voor $X \sim N(170;\ 8^2)$ (lichaamslengte in cm) de ligging van de top en van de buigpunten van de dichtheid. Hoe hoog is de top?</p></div>
+            <div class="b-sol"><p>Top bij $x = 170$, buigpunten bij 162 en 178. Hoogte $\varphi_{170;8}(170) = \tfrac{1}{8\sqrt{2\pi}} \approx 0{,}0499$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Twee klokkrommen hebben dezelfde verwachtingswaarde. De ene is twee keer zo breed. Wat geldt er voor hun toppen? Beargumenteer met de oppervlakte.</p></div>
+            <div class="b-sol"><p>Dubbele $\sigma$ halveert de voorfactor $\tfrac{1}{\sigma\sqrt{2\pi}}$: de top is half zo hoog. Beide oppervlakten zijn 1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Controleer of $f(x) = \tfrac{3}{4}(1 - x^2)$ voor $-1 \le x \le 1$ (anders 0) een dichtheid is, en bereken $P(X \ge 0{,}5)$.</p></div>
+            <div class="b-sol"><p>$f \ge 0$ en $\int_{-1}^{1} \tfrac34(1 - x^2)\,\mathrm{d}x = \tfrac34 \cdot \tfrac43 = 1$: ja. $P(X \ge 0{,}5) = \tfrac34\left[x - \tfrac13 x^3\right]_{0{,}5}^{1} = \tfrac34\left(\tfrac23 - \tfrac{11}{24}\right) = \tfrac{5}{32} \approx 0{,}156$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Toon in het algemeen aan: de buigpunten van $\varphi_{\mu;\sigma}$ liggen bij $\mu \pm \sigma$.</p></div>
+            <div class="b-hint"><p>Schrijf $\varphi_{\mu;\sigma}(x) = c \cdot \mathrm{e}^{-u^2/2}$ met $u = \tfrac{x - \mu}{\sigma}$.</p></div>
+            <div class="b-sol"><p>$\varphi' = -\tfrac{x - \mu}{\sigma^2}\varphi$, $\varphi'' = \left(\tfrac{(x - \mu)^2}{\sigma^4} - \tfrac{1}{\sigma^2}\right)\varphi = 0 \iff (x - \mu)^2 = \sigma^2 \iff x = \mu \pm \sigma$, met tekenwisseling.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De wachttijd $T$ (in min) bij een stoplicht heeft de dichtheid $f(t) = \tfrac12$ voor $0 \le t \le 2$. Bereken $E(T) = \int t\,f(t)\,\mathrm{d}t$ en $V(T) = \int (t - \mu)^2 f(t)\,\mathrm{d}t$.</p></div>
+            <div class="b-sol"><p>$E(T) = \int_0^2 \tfrac t2\,\mathrm{d}t = 1$. $V(T) = \int_0^2 \tfrac12 (t - 1)^2\,\mathrm{d}t = \tfrac12 \cdot \tfrac23 = \tfrac13$, dus $\sigma \approx 0{,}58$ min. Zo draag je $E$ en $V$ over van sommen op integralen.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,6827" data-tol="0.001" data-ph="P"><p class="b-q-text">$P(-1 \le Z \le 1)$ voor $Z \sim N(0;\ 1)$? Vier decimalen.</p><div class="b-sol"><p>$\Phi(1) - \Phi(-1)$</p></div></div>
+        <div class="b-q" data-ans="178" data-ph="x ="><p class="b-q-text">$X \sim N(170;\ 8^2)$: rechter buigpunt van de dichtheid?</p><div class="b-sol"><p>$\mu + \sigma$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Voor continue $X$ is $P(X = 3)$ …</p><div class="b-mc"><button>gelijk aan $f(3)$.</button><button>gelijk aan 0.</button><button>niet gedefinieerd.</button></div><div class="b-sol"><p>Een punt heeft geen oppervlakte.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Verdelingsfunctie en σ-regels" data-toc-k="2" data-toc-short="2 Φ en σ">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Verdelingsfunctie, standaardiseren en $\sigma$-regels</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De afvulinstallatie: $X \sim N(500;\ 4^2)$. Hoeveel flessen hebben minder dan 492 ml? 492 ligt precies twee standaardafwijkingen onder $\mu$.
+                Voor de standaardnormale verdeling weet men $P(Z \le -2) \approx 0{,}0228$. Het zijn dus ruim $2\,\%$, zonder nieuwe berekening, alleen door om te rekenen in <b>standaardafwijkingen</b>.</p></div></div>
+            <div class="b-text"><p>Dat is het idee van het <b>standaardiseren</b>: elke normale verdeling is een verschoven en uitgerekte standaardnormale verdeling. Met $z = \tfrac{x - \mu}{\sigma}$ tel je
+                hoeveel standaardafwijkingen $x$ van de verwachtingswaarde af ligt. Dan volstaat één enkele functie, $\Phi$, voor alle normale verdelingen. Omgekeerd kun je
+                grenzen, gemiddelden en spreidingen bepalen als een kans gegeven is.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · VERDELINGSFUNCTIE EN STANDAARDISEREN</div>
+                <div class="b-text">
+                    <p>$F(x) = P(X \le x) = \displaystyle\int_{-\infty}^{x} \varphi_{\mu;\sigma}(t)\,\mathrm{d}t = \Phi\!\left(\dfrac{x - \mu}{\sigma}\right)$</p>
+                    <p>$P(a \le X \le b) = \Phi\!\left(\tfrac{b - \mu}{\sigma}\right) - \Phi\!\left(\tfrac{a - \mu}{\sigma}\right)$ · $P(X \ge a) = 1 - \Phi\!\left(\tfrac{a - \mu}{\sigma}\right)$ · $\Phi(-z) = 1 - \Phi(z)$</p>
+                    <p><b>$\sigma$-regels:</b> in $[\mu - \sigma, \mu + \sigma]$ liggen $68{,}3\,\%$, in $\mu \pm 2\sigma$ $95{,}4\,\%$, in $\mu \pm 3\sigma$ $99{,}7\,\%$.
+                        Omgekeerd: $90\,\%$ in $\mu \pm 1{,}64\sigma$, $95\,\%$ in $\mu \pm 1{,}96\sigma$, $99\,\%$ in $\mu \pm 2{,}58\sigma$.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Terugrekenen:</b> is een kans gegeven, dan zoek je de bijbehorende $z$ met <i>invNorm</i> op het CAS: $\Phi(z) = 0{,}95$ geeft $z \approx 1{,}645$.</p>
+            <p class="b-note"><b>Schets:</b> teken de klok, markeer $\mu$, arceer de gezochte oppervlakte. Dan zie je meteen of $\Phi$, $1 - \Phi$ of een verschil bedoeld is.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE AFVULINSTALLATIE</div>
+        <p class="b-help" style="margin:0 0 12px">Reken met $\Phi$ in plaats van met de oppervlakte: schakel over op „verdelingsfunctie”. De gezochte kans is daar het hoogteverschil van de grafiek.</p>
+        <div data-widget="normalverteilung" data-mu="500" data-sigma="4" data-xr="480,520" data-unit="ml" data-a="495" data-b="505"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TUSSEN TWEE GRENZEN</div>
+            <div class="b-text"><p>$X \sim N(500;\ 4^2)$. Hoeveel flessen bevatten tussen 495 en 505 ml?</p></div>
+            <div class="b-sol"><p>$z_1 = \tfrac{495 - 500}{4} = -1{,}25$, $z_2 = 1{,}25$. $P = \Phi(1{,}25) - \Phi(-1{,}25) = 2\,\Phi(1{,}25) - 1 \approx 2 \cdot 0{,}8944 - 1$: <span class="b-res">$\approx 0{,}789$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · DE SPREIDING BEPERKEN</div>
+            <div class="b-text"><p>Hoogstens $1\,\%$ van de flessen mag onder 490 ml liggen ($\mu = 500$). Hoe groot mag $\sigma$ hoogstens zijn?</p></div>
+            <div class="b-sol"><p>$\Phi\!\left(\tfrac{490 - 500}{\sigma}\right) \le 0{,}01$. $\Phi(z) = 0{,}01$ voor $z \approx -2{,}326$. Dus $-\tfrac{10}{\sigma} \le -2{,}326$:
+                <span class="b-res">$\sigma \le \tfrac{10}{2{,}326} \approx 4{,}30$ ml</span>.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>De lengte van jonge mannen is $N(180;\ 7^2)$-verdeeld (in cm). Bereken het aandeel boven 190 cm en het aandeel tussen 170 en 185 cm.</p></div>
+            <div class="b-sol"><p>$1 - \Phi\!\left(\tfrac{10}{7}\right) \approx 1 - 0{,}9234 = 0{,}077$. $\Phi\!\left(\tfrac57\right) - \Phi\!\left(-\tfrac{10}{7}\right) \approx 0{,}7625 - 0{,}0766 = 0{,}686$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef met de $\sigma$-regels zonder rekenwerk aan: in welk interval rond 500 ml liggen ongeveer $95\,\%$ van de vulhoeveelheden ($\sigma = 4$)?</p></div>
+            <div class="b-sol"><p>$500 \pm 1{,}96 \cdot 4$, dus ongeveer $[492{,}2;\ 507{,}8]$ ml.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Welke vulhoeveelheid wordt door $95\,\%$ van de flessen overschreden ($\mu = 500$, $\sigma = 4$)?</p></div>
+            <div class="b-sol"><p>Gezocht $x$ met $P(X \le x) = 0{,}05$: $z \approx -1{,}645$, $x = 500 - 1{,}645 \cdot 4 \approx 493{,}4$ ml.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Op welk gemiddelde moet je de installatie ($\sigma = 4$) instellen, zodat slechts $1\,\%$ van de flessen onder 495 ml ligt?</p></div>
+            <div class="b-sol"><p>$\tfrac{495 - \mu}{4} = -2{,}326$, dus $\mu = 495 + 9{,}31 \approx 504{,}3$ ml.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bij een examen zijn de scores bij benadering normaal verdeeld. $15\,\%$ van de kandidaten heeft meer dan 80 punten, $10\,\%$ minder dan 40. Bepaal $\mu$ en $\sigma$.</p></div>
+            <div class="b-hint"><p>Twee voorwaarden geven twee vergelijkingen: $\tfrac{80 - \mu}{\sigma} = z_1$ en $\tfrac{40 - \mu}{\sigma} = z_2$.</p></div>
+            <div class="b-sol"><p>$\Phi(z_1) = 0{,}85$: $z_1 \approx 1{,}036$. $\Phi(z_2) = 0{,}10$: $z_2 \approx -1{,}282$. $80 - \mu = 1{,}036\sigma$, $40 - \mu = -1{,}282\sigma$. Aftrekken: $40 = 2{,}318\sigma$,
+                dus <span class="b-res">$\sigma \approx 17{,}3$, $\mu \approx 62{,}1$</span>.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,0228" data-tol="0.0005" data-ph="P"><p class="b-q-text">$X \sim N(500;\ 4^2)$: $P(X &lt; 492)$? Vier decimalen.</p><div class="b-sol"><p>$\Phi(-2)$</p></div></div>
+        <div class="b-q" data-ans="0,789" data-tol="0.002" data-ph="P"><p class="b-q-text">$X \sim N(500;\ 4^2)$: $P(495 \le X \le 505)$? Drie decimalen.</p><div class="b-sol"><p>$2\,\Phi(1{,}25) - 1$</p></div></div>
+        <div class="b-q" data-ans="4,3" data-tol="0.02" data-ph="σ ≤"><p class="b-q-text">Hoe groot mag $\sigma$ hoogstens zijn als hoogstens $1\,\%$ onder 490 ml moet liggen ($\mu = 500$)? Eén decimaal.</p><div class="b-sol"><p>$10 / 2{,}326$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="De Moivre-Laplace" data-toc-k="3" data-toc-short="3 Moivre">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Van de binomiale naar de normale verdeling</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>1000 muntworpen: hoe waarschijnlijk zijn tussen 480 en 520 keer kop? Exact zijn dat 41 termen met enorme binomiaalcoëfficiënten.
+                Het histogram van $B(1000;\ 0{,}5)$ ziet er echter uit als een klok met $\mu = 500$ en $\sigma = \sqrt{250} \approx 15{,}8$. Reken je de oppervlakte onder deze klok
+                van 479,5 tot 520,5, dan krijg je 0,8052. Exact is het 0,8052.</p></div></div>
+            <div class="b-text"><p>Waarom 479,5 en niet 480? Elke kolom van het histogram staat op een interval met breedte 1 rond zijn waarde $k$. De kolommen van 480 tot 520 reiken dus
+                van 479,5 tot 520,5. Deze <b>continuïteitscorrectie</b> maakt de benadering duidelijk beter. Hoe goed ze is, hangt af van $\sigma$: is $\sigma$ klein of ligt
+                $p$ dicht bij 0 of 1, dan is het histogram scheef en past de symmetrische klok slecht.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · STELLING VAN DE MOIVRE-LAPLACE</div>
+                <div class="b-text">
+                    <p>Is $X \sim B(n;\ p)$ met $\mu = np$ en $\sigma = \sqrt{np(1 - p)}$, dan geldt voor grote $n$ bij benadering</p>
+                    <p>$P(X \le k) \approx \Phi\!\left(\dfrac{k + 0{,}5 - \mu}{\sigma}\right)$ en $P(X = k) \approx \dfrac{1}{\sigma}\,\varphi\!\left(\dfrac{k - \mu}{\sigma}\right)$.</p>
+                    <p>Vuistregel (<b>Laplace-voorwaarde</b>): de benadering is bruikbaar als $\sigma > 3$ is.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tegenwoordig:</b> het CAS rekent ook $B(1000;\ 0{,}5)$ exact. De benadering blijft belangrijk, omdat ze laat zien <b>waarom</b> zoveel grootheden normaal verdeeld zijn: het zijn sommen van veel kleine, toevallige invloeden.</p>
+            <p class="b-note"><b>Bord van Galton:</b> elke knikker doorloopt een Bernoulli-keten. Met veel rijen wordt de verdeling over de bakjes een klok.</p>
+        </aside>
+        </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE KLOK OVER HET HISTOGRAM</div>
+        <p class="b-help" style="margin:0 0 12px">Verhoog $n$ en zie hoe de kolommen naar de kromme toe schuiven. Stel $p = 0{,}05$ in: bij kleine $n$ is het histogram scheef. In de gestandaardiseerde weergave liggen alle histogrammen onder dezelfde kromme.</p>
+        <div data-widget="moivre" data-n="20" data-p="0.3"></div>
+        </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · EEN AFZONDERLIJKE KANS</div>
+            <div class="b-text"><p>$X \sim B(100;\ 0{,}5)$. Benader $P(X = 50)$ en vergelijk met de exacte waarde.</p></div>
+            <div class="b-sol"><p>$\mu = 50$, $\sigma = 5$: $P(X = 50) \approx \tfrac15\,\varphi(0) = \tfrac{1}{5\sqrt{2\pi}} \approx 0{,}0798$. Exact: $\binom{100}{50} \cdot 0{,}5^{100} \approx 0{,}0796$.
+                <span class="b-res">Afwijking minder dan $0{,}3\,\%$ van de waarde</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · WAAR DE BENADERING TEKORTSCHIET</div>
+            <div class="b-text"><p>Een luchtvaartmaatschappij verkoopt 300 tickets voor 285 plaatsen. Elke passagier verschijnt met $p = 0{,}92$. Hoe waarschijnlijk is het dat de plaatsen volstaan?</p></div>
+            <div class="b-sol"><p>$\mu = 276$, $\sigma \approx 4{,}70 > 3$. Benadering: $\Phi\!\left(\tfrac{285{,}5 - 276}{4{,}70}\right) = \Phi(2{,}02) \approx 0{,}978$. Exact met CAS: 0,984.</p>
+                <p><span class="b-res">Bruikbaar, maar minder nauwkeurig</span>: $p$ ligt dicht bij 1, het histogram is scheef.</p></div>
+        </div>
+        </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Controleer de Laplace-voorwaarde voor $B(50;\ 0{,}1)$, $B(200;\ 0{,}1)$ en $B(100;\ 0{,}5)$.</p></div>
+            <div class="b-sol"><p>$\sigma = \sqrt{4{,}5} \approx 2{,}12$ (nee), $\sqrt{18} \approx 4{,}24$ (ja), 5 (ja).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$X \sim B(200;\ 0{,}3)$. Benader $P(X \le 50)$ met en zonder continuïteitscorrectie. Exact is $P(X \le 50) \approx 0{,}0695$.</p></div>
+            <div class="b-sol"><p>$\mu = 60$, $\sigma = \sqrt{42} \approx 6{,}48$. Met correctie: $\Phi\!\left(\tfrac{50{,}5 - 60}{6{,}48}\right) = \Phi(-1{,}47) \approx 0{,}071$. Zonder: $\Phi(-1{,}54) \approx 0{,}062$. De correctie treft beter.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een dobbelsteen wordt 600 keer gegooid. In welk interval, symmetrisch rond de verwachtingswaarde, ligt het aantal zessen met ongeveer $95\,\%$ kans?</p></div>
+            <div class="b-sol"><p>$\mu = 100$, $\sigma = \sqrt{600 \cdot \tfrac16 \cdot \tfrac56} \approx 9{,}13$. $100 \pm 1{,}96 \cdot 9{,}13$: ongeveer $[82, 118]$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hoe vaak moet je minstens een munt opgooien, zodat de relatieve frequentie van kop met $95\,\%$ kans hoogstens 0,01 van 0,5 afwijkt?</p></div>
+            <div class="b-hint"><p>Voor de relatieve frequentie $H = \tfrac Xn$ is $\sigma_H = \sqrt{\tfrac{p(1 - p)}{n}}$.</p></div>
+            <div class="b-sol"><p>$1{,}96 \cdot \sqrt{\tfrac{0{,}25}{n}} \le 0{,}01 \iff \sqrt n \ge 98 \iff n \ge 9604$. Voor één procentpunt nauwkeurigheid heb je bijna tienduizend worpen nodig, de wet van de grote aantallen is traag.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,0798" data-tol="0.0005" data-ph="P ≈"><p class="b-q-text">Benadering voor $P(X = 50)$ bij $X \sim B(100;\ 0{,}5)$? Vier decimalen.</p><div class="b-sol"><p>$\tfrac{1}{5\sqrt{2\pi}}$</p></div></div>
+        <div class="b-q" data-ans="9604" data-ph="n ≥"><p class="b-q-text">Minimaal aantal worpen voor $|H - 0{,}5| \le 0{,}01$ met $95\,\%$?</p><div class="b-sol"><p>$(1{,}96 \cdot 0{,}5 / 0{,}01)^2$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Voor welke verdeling is de Laplace-voorwaarde vervuld?</p><div class="b-mc"><button>$B(50;\ 0{,}1)$</button><button>$B(30;\ 0{,}5)$</button><button>$B(200;\ 0{,}1)$</button></div><div class="b-sol"><p>$\sigma = \sqrt{18} > 3$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Appels van een soort wegen gemiddeld 180 g met $\sigma = 15$ g (normaal verdeeld). Appels onder 160 g gaan naar het sap. Welk aandeel is dat?</p></div>
+            <div class="b-sol"><p>$\Phi\!\left(\tfrac{160 - 180}{15}\right) = \Phi(-1{,}33) \approx 0{,}091$, ruim $9\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 3.4:</b> bereken $\int_{-3}^{3} \varphi(x)\,\mathrm{d}x$ met de trapeziummethode en $n = 6$ stroken en vergelijk met 0,9973.</p></div>
+            <div class="b-sol"><p>Waarden bij $-3, \ldots, 3$: $0{,}0044;\ 0{,}0540;\ 0{,}2420;\ 0{,}3989;\ 0{,}2420;\ 0{,}0540;\ 0{,}0044$. Trapezium: $1 \cdot \left(\tfrac{0{,}0044 + 0{,}0044}{2} + 0{,}0540 + 0{,}2420 + 0{,}3989 + 0{,}2420 + 0{,}0540\right) \approx 0{,}995$. Al met zes stroken heel dichtbij.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een machine zaagt staven met $\sigma = 0{,}8$ mm. Tolerantie: $200 \pm 1{,}5$ mm. Hoeveel uitval is er bij $\mu = 200$ mm, hoeveel als de machine op 200,5 mm is versteld?</p></div>
+            <div class="b-sol"><p>$\mu = 200$: $1 - (\Phi(1{,}875) - \Phi(-1{,}875)) \approx 1 - 0{,}939 = 0{,}061$. $\mu = 200{,}5$: $1 - (\Phi(1{,}25) - \Phi(-2{,}5)) \approx 1 - (0{,}894 - 0{,}006) = 0{,}112$. De verschuiving verdubbelt de uitval bijna.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Met het spreadsheet:</b> de verdelingsfunctie heet daar <code>NORM.VERD(x; μ; σ; WAAR)</code>, haar omkering <code>NORM.INV(p; μ; σ)</code>. Afvulmachines vullen gemiddeld 500 g af met $\sigma = 4$ g. Maak een tabel die voor $\mu$ van 500 tot 510 g in stappen van 1 g het aandeel verpakkingen onder 495 g toont. Vanaf welke $\mu$ ligt het onder 1 %?</p></div>
+            <div class="b-hint"><p>In elke rij <code>=NORM.VERD(495; A2; 4; WAAR)</code>, als $\mu$ in kolom A staat.</p></div>
+            <div class="b-sol"><p>$P(X &lt; 495) = \Phi\!\left(\tfrac{495 - \mu}{4}\right) &lt; 0{,}01$ vereist $\tfrac{495 - \mu}{4} &lt; -2{,}326$, dus $\mu &gt; 504{,}3$ g. In de tabel: bij 504 g nog 1,2 %, <span class="b-res">vanaf 505 g onder 1 %</span> (0,62 %).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een meerkeuzetoets heeft 100 vragen met elk 4 antwoorden. Wie alleen maar gokt: hoe waarschijnlijk zijn minstens 35 goede antwoorden? Benader met De Moivre-Laplace en beargumenteer of de benadering toegestaan is.</p></div>
+            <div class="b-sol"><p>$\mu = 25$, $\sigma = \sqrt{18{,}75} \approx 4{,}33 > 3$: toegestaan. $P(X \ge 35) = 1 - P(X \le 34) \approx 1 - \Phi\!\left(\tfrac{34{,}5 - 25}{4{,}33}\right) = 1 - \Phi(2{,}19) \approx 0{,}014$.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: de klok in de portemonnee" data-toc-k="X" data-toc-short="Klok">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>De klok in de portemonnee</h2>
+    <div class="b-row">
+                <div class="b-text">
+            <p>Op 12 november 1733 deelde de wiskundige Abraham de Moivre (1667–1754), een naar Londen gevluchte hugenoot, aan vrienden een Latijns schriftje van zeven bladzijden uit:
+                <i>Approximatio ad Summam Terminorum Binomii (a + b)<sup>n</sup> in Seriem expansi</i>. Daarin benadert hij de termen van het binomium voor grote $n$ met een kromme die wij tegenwoordig
+                klokkromme noemen, en herkent hij de standaardafwijking als natuurlijke maateenheid van de spreiding. Van het schriftje zijn nog maar twee exemplaren bewaard. Een eigen Engelse versie nam hij
+                in 1738 op in de tweede druk van zijn boek <i>The Doctrine of Chances</i>.</p>
+            <p>De naam kreeg de kromme toch van een ander: Carl Friedrich Gauss gebruikte haar in 1809 in zijn <i>Theoria motus corporum coelestium</i> als wet van de waarnemingsfouten,
+                toen hij planeetbanen uit onnauwkeurige metingen berekende. Pierre-Simon Laplace bewees in 1812 in zijn <i>Théorie analytique des probabilités</i> een algemene vorm van de
+                limietstelling: sommen van veel kleine toevallige invloeden zijn bij benadering normaal verdeeld.</p>
+            <p>Van 1991 tot eind 2001 droeg in Duitsland elk tienmarkbiljet Gauss, daarachter Göttinger huizen en ernaast de klokkromme met haar formule. De Bundesbank gaf het
+                op 16 april 1991 voor het eerst uit. Waarschijnlijk was nooit een formule uit de kansrekening in zoveel zakken tegelijk.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> MacTutor History of Mathematics (St Andrews), „Abraham de Moivre”; W. E. Deming, Nature 132 (1933), blz. 713; Deutsche Bundesbank, DM-bankbiljetten serie BBK III.</p></aside>
+        </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>DICHTHEID</h4><p>$f \ge 0$, totale oppervlakte 1, kans $=$ oppervlakte</p></div>
+        <div><p>$P(a \le X \le b) = \int_a^b f(x)\,\mathrm{d}x$, $P(X = a) = 0$</p></div></div>
+    <div class="b-rueck"><div><h4>NORMALE VERDELING</h4><p>$\varphi_{\mu;\sigma}(x) = \tfrac{1}{\sigma\sqrt{2\pi}}\,\mathrm{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}$</p></div>
+        <div><p>Top bij $\mu$, buigpunten bij $\mu \pm \sigma$</p></div></div>
+    <div class="b-rueck"><div><h4>STANDAARDISEREN</h4><p>$P(X \le x) = \Phi\!\left(\tfrac{x - \mu}{\sigma}\right)$</p></div>
+        <div><p>$N(500;\ 4^2)$: $P(X &lt; 492) = \Phi(-2) \approx 0{,}023$</p></div></div>
+    <div class="b-rueck"><div><h4>σ-REGELS</h4><p>$68{,}3\,\%$ · $95{,}4\,\%$ · $99{,}7\,\%$</p></div>
+        <div><p>$95\,\%$ ligt in $\mu \pm 1{,}96\sigma$</p></div></div>
+    <div class="b-rueck"><div><h4>DE MOIVRE-LAPLACE</h4><p>$P(X \le k) \approx \Phi\!\left(\tfrac{k + 0{,}5 - \mu}{\sigma}\right)$ voor $\sigma > 3$</p></div>
+        <div><p>1000 muntworpen, 480 tot 520 keer kop: $\approx 0{,}805$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="162" data-ph="x ="><p class="b-q-text">$X \sim N(170;\ 8^2)$: linker buigpunt van de dichtheid?</p><div class="b-sol"><p>$\mu - \sigma$</p></div></div>
+            <div class="b-q" data-ans="0,954" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">Kans voor $\mu - 2\sigma \le X \le \mu + 2\sigma$? Drie decimalen.</p><div class="b-sol"><p>$\sigma$-regel</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Als $\sigma$ wordt verdubbeld, wordt de top van de klok …</p><div class="b-mc"><button>half zo hoog.</button><button>twee keer zo hoog.</button><button>even hoog.</button></div><div class="b-sol"><p>Oppervlakte blijft 1.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,077" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">$X \sim N(180;\ 7^2)$: $P(X &gt; 190)$? Drie decimalen.</p><div class="b-sol"><p>$1 - \Phi(10/7)$</p></div></div>
+            <div class="b-q" data-ans="504,3" data-tol="0.1" data-ph="μ ="><p class="b-q-text">$\sigma = 4$: welke $\mu$ zorgt voor precies $1\,\%$ onder 495 ml? Eén decimaal.</p><div class="b-sol"><p>$495 + 2{,}326 \cdot 4$</p></div></div>
+            <div class="b-q" data-ans="0,014" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">Gokken bij 100 vragen met $p = 0{,}25$: benadering voor $P(X \ge 35)$? Drie decimalen.</p><div class="b-sol"><p>$1 - \Phi(9{,}5 / 4{,}33)$</p></div></div>
+        </div>
+        </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-normalverteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">NORMALE VERDELING</span><span class="b-lab-what">Dichtheid, Φ, σ-regels (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-moivre-laplace.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DE MOIVRE-LAPLACE</span><span class="b-lab-what">Binomiale en normale verdeling (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BORD VAN GALTON</span><span class="b-lab-what">Bernoulli-ketens worden een klok (in het Duits)</span></span></a>
+        </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 13, Leistungskurs · leergebied 4, volgens het Saksische leerplan wiskunde van het Berufliches Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-nl/gy12lk.js"></script>
+</body>
+</html>

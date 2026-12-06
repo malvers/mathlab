@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde 13 LK · Hoofdstuk W2.3 · Populatiemodellen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Overgangsmatrices, machten van matrices, limietmatrix en evenwichtsvector, cyclische ontwikkeling. Hoofdstuk W2.3 van het interactieve leerboek Wiskunde · Berufliches Gymnasium 13 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK W2.3 · KEUZEGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK W2.3 · KEUZEGEBIED 2 · FEBRUARI</p>
+            <h1>Populatiemodellen</h1>
+            <p class="b-hero-lead">Uit eieren komen larven, uit larven kevers, en kevers leggen weer eieren. Hoeveel kevers zijn er na drie, na tien, na honderd generaties?
+                Klanten wisselen elk jaar tussen energieleveranciers heen en weer. Hoe verdelen ze zich op de lange termijn? Beide vragen beantwoordt een <b>overgangsmatrix</b>:
+                haar <b>machten</b> tonen de toekomst, de <b>limietmatrix</b> en de <b>evenwichtsvector</b> de toestand waar alles naartoe gaat.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">KEUZEGEBIED 2</span></div>
+        </div>
+        <div class="b-hero-art"><svg viewBox="0 0 320 250" role="img" aria-label="Levenscyclus van een kever: een kwart van de eieren wordt larve, de helft van de larven wordt kever, elke kever legt acht eieren"><defs><marker id="cy13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:#e682be"/></marker></defs><path d="M180.0 87.5 Q228.8 117.0 240.2 170.1" style="fill:none;stroke:#e682be;stroke-width:2.2" marker-end="url(#cy13)"/><text x="236.9" y="116.2" text-anchor="middle" style="fill:#e8edf5;font:700 15px Raleway,sans-serif">0,25</text><path d="M228.0 200.0 Q160.0 222.0 95.0 200.0" style="fill:none;stroke:#e682be;stroke-width:2.2" marker-end="url(#cy13)"/><text x="160.0" y="237.0" text-anchor="middle" style="fill:#e8edf5;font:700 15px Raleway,sans-serif">0,5</text><path d="M78.0 172.5 Q91.2 117.0 138.2 89.9" style="fill:none;stroke:#e682be;stroke-width:2.2" marker-end="url(#cy13)"/><text x="83.1" y="116.2" text-anchor="middle" style="fill:#e8edf5;font:700 15px Raleway,sans-serif">8</text><circle cx="160" cy="60" r="34" style="fill:rgb(245,194,66);fill-opacity:0.18;stroke:rgb(245,194,66);stroke-width:2.4"/><text x="160" y="65" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">eieren</text><circle cx="262" cy="200" r="34" style="fill:#7fd8ee;fill-opacity:0.18;stroke:#7fd8ee;stroke-width:2.4"/><text x="262" y="205" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">larven</text><circle cx="58" cy="200" r="34" style="fill:#b8a4f2;fill-opacity:0.18;stroke:#b8a4f2;stroke-width:2.4"/><text x="58" y="205" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">kevers</text></svg></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>overgangen tussen toestanden met een <b>overgangsgraaf</b> en een <b>overgangsmatrix</b> beschrijven</li>
+                <li>ontwikkelingen met <b>machten van matrices</b> berekenen, vooruit en terug</li>
+                <li><b>cyclisch</b> gedrag, groei en uitsterven van een populatie herkennen en verklaren</li>
+                <li><b>limietmatrix</b> en <b>evenwichtsvector</b> bepalen en als verdeling op lange termijn interpreteren</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="200" data-ph="element"><p class="b-q-text">$\begin{pmatrix} 0 & 0 & 8 \\ 0{,}25 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{pmatrix} \cdot \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$: middelste element?</p><div class="b-sol"><p>$0{,}25 \cdot 800$</p></div></div>
+            <div class="b-q" data-ans="0,81" data-tol="0.0001" data-ph="waarde"><p class="b-q-text">Hoe groot is $0{,}9^2$?</p><div class="b-sol"><p>0,81</p></div></div>
+            <div class="b-q" data-ans="2/3" data-tol="0.005" data-ph="v₁ ="><p class="b-q-text">$v_1 = 2v_2$ en $v_1 + v_2 = 1$. Hoe groot is $v_1$?</p><div class="b-sol"><p>$3v_2 = 1$</p></div></div>
+        </div>
+        </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DE KEVERKRINGLOOP</div>
+            <div class="b-text"><p>In de afbeelding hierboven: een kwart van de eieren wordt larve, de helft van de larven wordt kever, elke kever legt 8 eieren en sterft. In het begin zijn er 800 eieren, 200 larven en 50 kevers.</p>
+                <ul><li>Bereken de aantallen voor de volgende drie tijdstappen. Wat valt jullie op?</li><li>Wat verandert er als elke kever 10 eieren legt?</li></ul></div>
+            <span class="b-pair">→ Paragrafen 1 en 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">WIE STAPT OVER NAAR WIE?</div>
+            <div class="b-text"><p>Van de klanten van het gemeentelijke energiebedrijf blijft elk jaar 90 %, 10 % stapt over naar de concurrent. Van diens klanten komt elk jaar 20 % terug.</p>
+                <ul><li>Vandaag heeft het gemeentelijke bedrijf 600 en de concurrent 400 klanten. Hoe ziet het er over één, over twee jaar uit?</li><li>Is er een verdeling die niet meer verandert?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 3</span></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Overgangsmatrices en machten" data-toc-k="1" data-toc-short="1 Overgangen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Overgangsmatrices en machten</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Na één tijdstap zijn er $8 \cdot 50 = 400$ eieren, $0{,}25 \cdot 800 = 200$ larven en $0{,}5 \cdot 200 = 100$ kevers. Elk nieuw aantal is een som van delen van de oude:
+                precies één rij van een matrix maal de kolomvector van de oude aantallen.</p></div></div>
+            <div class="b-text"><p>De toestand op tijdstip $n$ is een vector $\vec{x}_n$. De <b>overgangsmatrix</b> $U$ bevat in kolom $j$ wat er van <b>één</b> exemplaar van toestand $j$ in de volgende stap wordt:
+                kolom betekent „van”, rij betekent „naar”. De <b>overgangsgraaf</b> toont hetzelfde als pijlen. Omdat elke stap weer dezelfde vermenigvuldiging is, zit de hele toekomst in de machten van $U$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · OVERGANGSMATRIX</div>
+                <div class="b-text">
+                    <p>$\vec{x}_{n+1} = U \cdot \vec{x}_n$ &nbsp; en dus &nbsp; $\vec{x}_n = U^n \cdot \vec{x}_0$. Het element $u_{ij}$ is het deel (of het aantal) waarmee toestand $j$ aan toestand $i$ bijdraagt.</p>
+                    <p><b>Terug:</b> is $U$ inverteerbaar, dan geldt $\vec{x}_{n-1} = U^{-1} \cdot \vec{x}_n$.</p>
+                    <p><b>Kevermodel:</b> $U = \begin{pmatrix} 0 & 0 & f \\ a & 0 & 0 \\ 0 & b & 0 \end{pmatrix}$ met de overlevingsfracties $a$ (ei → larve), $b$ (larve → kever) en het aantal $f$ eieren per kever.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Leslie-matrix:</b> populatiematrices van dit type onderzocht de Britse ecoloog Patrick Leslie in 1945. Bron: P. H. Leslie, On the use of matrices in certain population mathematics, Biometrika 33 (1945).</p>
+            <p class="b-note"><b>Met CAS</b> bereken je $U^{10}$ direct als macht, zonder tien keer te vermenigvuldigen.</p>
+        </aside>
+        </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · KEVERS EN KLANTEN</div>
+        <p class="b-help" style="margin:0 0 12px">Ga stap voor stap en bekijk de drie grafieken. Verander het aantal $f$ eieren per kever: bij welke $f$ herhaalt alles zich, wanneer groeit de populatie, wanneer sterft ze uit? De klantenstroom komt in paragraaf 3.</p>
+        <div data-widget="uebergang" data-mode="kaefer"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · DRIE STAPPEN</div>
+            <div class="b-text"><p>Bereken $\vec{x}_1$, $\vec{x}_2$, $\vec{x}_3$ voor $U = \begin{pmatrix} 0 & 0 & 8 \\ 0{,}25 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{pmatrix}$ en $\vec{x}_0 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\vec{x}_1 = \begin{pmatrix} 400 \\ 200 \\ 100 \end{pmatrix}$, $\vec{x}_2 = \begin{pmatrix} 800 \\ 100 \\ 100 \end{pmatrix}$, $\vec{x}_3 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$.</p>
+                <p><span class="b-res">Na drie stappen is alles weer zoals in het begin.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · MACHTEN</div>
+            <div class="b-text"><p>Bereken $U^2$ en $U^3$. Verklaar daarmee voorbeeld 1.</p></div>
+            <div class="b-sol"><p>$U^2 = \begin{pmatrix} 0 & 4 & 0 \\ 0 & 0 & 2 \\ 0{,}125 & 0 & 0 \end{pmatrix}$, $U^3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = E$.</p>
+                <p>$\vec{x}_3 = U^3 \cdot \vec{x}_0 = E \cdot \vec{x}_0 = \vec{x}_0$. <span class="b-res">Voor elke startvector herhaalt de ontwikkeling zich met periode 3.</span></p></div>
+        </div>
+        </div>
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Teken de overgangsgraaf bij $U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$ en interpreteer de drie getallen.</p></div>
+            <div class="b-sol"><p>Ei → larve 0,5 (de helft van de eieren overleeft), larve → kever 0,4 (40 % van de larven wordt kever), kever → ei 6 (elke kever legt 6 eieren).</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken voor deze matrix $\vec{x}_1$ en $\vec{x}_2$ met $\vec{x}_0 = \begin{pmatrix} 600 \\ 100 \\ 50 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\vec{x}_1 = \begin{pmatrix} 300 \\ 300 \\ 40 \end{pmatrix}$, $\vec{x}_2 = \begin{pmatrix} 240 \\ 150 \\ 120 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>In het kevermodel met $f = 8$ (voorbeeld 1) telt men vandaag 400 eieren, 200 larven en 100 kevers. Hoe zag de populatie er één stap eerder uit? Leg uit waarom hier $U^{-1} = U^2$ geldt.</p></div>
+            <div class="b-sol"><p>Uit $U^3 = E$ volgt $U \cdot U^2 = E$, dus $U^{-1} = U^2$. $\vec{x}_{-1} = U^2 \cdot \begin{pmatrix} 400 \\ 200 \\ 100 \end{pmatrix} = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$, precies $\vec{x}_0$ uit voorbeeld 1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een diersoort heeft drie leeftijdsklassen: jongen, eenjarigen, volwassen dieren. 50 % van de jongen wordt eenjarige, 70 % van de eenjarigen wordt volwassen, van de volwassen dieren overleeft elk jaar 80 % en blijft volwassen. Eenjarigen krijgen gemiddeld 1, volwassen dieren 2 jongen. Stel $U$ op.</p></div>
+            <div class="b-sol"><p>Kolommen „van” jong, eenjarig, volwassen; rijen „naar”: $U = \begin{pmatrix} 0 & 1 & 2 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}7 & 0{,}8 \end{pmatrix}$. De 0,8 op de diagonaal: volwassen dieren blijven volwassen.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bereken met CAS voor het model uit de vorige opgave en $\vec{x}_0 = \begin{pmatrix} 100 \\ 50 \\ 50 \end{pmatrix}$ de waarden $\vec{x}_{10}$ en $\vec{x}_{11}$. Met welke factor groeit de populatie uiteindelijk per jaar? Vergelijk de aandelen van de leeftijdsklassen.</p></div>
+            <div class="b-sol"><p>$\vec{x}_{10} \approx \begin{pmatrix} 2066 \\ 771 \\ 999 \end{pmatrix}$, $\vec{x}_{11} \approx \begin{pmatrix} 2769 \\ 1033 \\ 1339 \end{pmatrix}$ (afgerond). Elke klasse en het totaal groeien van jaar tot jaar met dezelfde factor,
+                <span class="b-res">ongeveer 1,34</span>. De aandelen blijven bijna gelijk: ongeveer 54 % jongen, 20 % eenjarigen, 26 % volwassen dieren. Anders dan bij de kever is er geen cyclus, omdat de volwassen dieren meerdere jaren leven.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="100" data-ph="kevers"><p class="b-q-text">Kevermodel uit voorbeeld 1: hoeveel kevers zijn er na één stap?</p><div class="b-sol"><p>$0{,}5 \cdot 200$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="element"><p class="b-q-text">Welk element staat in $U^2$ in rij 1, kolom 2?</p><div class="b-sol"><p>$8 \cdot 0{,}5$: uit één larve worden na twee stappen 4 eieren.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Het element $u_{21}$ van een overgangsmatrix beschrijft de overgang …</p><div class="b-mc"><button>van toestand 2 naar toestand 1</button><button>van toestand 1 naar toestand 2</button><button>van toestand 2 naar zichzelf</button></div><div class="b-sol"><p>kolom = van, rij = naar</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Cycli, groei, uitsterven" data-toc-k="2" data-toc-short="2 Cycli">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Cycli, groei en uitsterven</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Eén ei wordt in het kevermodel na drie stappen weer $a \cdot b \cdot f$ eieren: eerst larve met fractie $a$, dan kever met fractie $b$, dan $f$ eieren. Bij $a = 0{,}25$, $b = 0{,}5$, $f = 8$ is dat precies 1.</p></div></div>
+            <div class="b-text"><p>Hetzelfde geldt voor elke klasse. Daarom is $U^3 = a\,b\,f \cdot E$: na drie stappen is elke klasse met de factor $q = a\,b\,f$ vermenigvuldigd. Of de populatie overleeft, hangt alleen van deze factor af.
+                Tussen de veelvouden van 3 schommelen de aantallen, omdat de klassen na elkaar aan de beurt zijn.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · GEDRAG OP LANGE TERMIJN IN HET KEVERMODEL</div>
+                <div class="b-text">
+                    <p>$U^3 = q \cdot E$ met $q = a \cdot b \cdot f$, dus $\vec{x}_{3k} = q^k \cdot \vec{x}_0$.</p>
+                    <p>$q = 1$: <b>cyclisch</b> met periode 3 · $q &gt; 1$: <b>groei</b> · $q &lt; 1$: <b>uitsterven</b> op lange termijn.</p>
+                    <p>In het algemeen lees je het gedrag op lange termijn af uit de machten $U^n$, voor grote $n$ met CAS.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Stabiel gehouden:</b> wil men een populatie bij $q &gt; 1$ constant houden, dan moet men in elke cyclus een vast deel wegnemen, bijvoorbeeld door plaagbestrijding.</p>
+        </aside>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TIEN EIEREN PER KEVER</div>
+            <div class="b-text"><p>Hoe ontwikkelt de populatie uit voorbeeld 1 zich als elke kever 10 eieren legt?</p></div>
+            <div class="b-sol"><p>$q = 0{,}25 \cdot 0{,}5 \cdot 10 = 1{,}25$, dus $U^3 = 1{,}25 \cdot E$ en $\vec{x}_3 = 1{,}25 \cdot \vec{x}_0 = \begin{pmatrix} 1000 \\ 250 \\ 62{,}5 \end{pmatrix}$.</p>
+                <p><span class="b-res">Elke drie stappen groeit elke klasse met 25 %.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · HOEVEEL EIEREN MOETEN HET ZIJN?</div>
+            <div class="b-text"><p>Door een gewasbeschermingsmiddel overleeft nog maar 20 % van de larven. Hoeveel eieren moet een kever leggen zodat de populatie niet uitsterft?</p></div>
+            <div class="b-sol"><p>$q = 0{,}25 \cdot 0{,}2 \cdot f \ge 1 \iff f \ge 20$. <span class="b-res">Minstens 20 eieren per kever.</span></p></div>
+        </div>
+        </div>
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Beslis voor $U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$ of de populatie groeit, cyclisch is of uitsterft.</p></div>
+            <div class="b-sol"><p>$q = 0{,}5 \cdot 0{,}4 \cdot 6 = 1{,}2 &gt; 1$: groei, elke drie stappen met 20 %.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken voor $f = 8$ en $\vec{x}_0 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$ het aantal kevers na 100 stappen.</p></div>
+            <div class="b-sol"><p>$100 = 3 \cdot 33 + 1$, dus $\vec{x}_{100} = U \cdot \vec{x}_0 = \vec{x}_1$: 100 kevers.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voor welke $b$ is het model met $a = 0{,}2$ en $f = 25$ cyclisch? Geef dan $U^2$ en $U^{-1}$.</p></div>
+            <div class="b-sol"><p>$0{,}2 \cdot b \cdot 25 = 1 \Rightarrow b = 0{,}2$. $U^2 = \begin{pmatrix} 0 & 5 & 0 \\ 0 & 0 & 5 \\ 0{,}04 & 0 & 0 \end{pmatrix} = U^{-1}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Bewijs</b> $U^3 = a\,b\,f \cdot E$ voor $U = \begin{pmatrix} 0 & 0 & f \\ a & 0 & 0 \\ 0 & b & 0 \end{pmatrix}$ door eerst $U^2$ algemeen te berekenen. Wat volgt voor $U^{3k+1}$?</p></div>
+            <div class="b-sol"><p>$U^2 = \begin{pmatrix} 0 & bf & 0 \\ 0 & 0 & af \\ ab & 0 & 0 \end{pmatrix}$, $U^3 = U \cdot U^2 = \begin{pmatrix} abf & 0 & 0 \\ 0 & abf & 0 \\ 0 & 0 & abf \end{pmatrix}$. $\square$ Hieruit volgt $U^{3k+1} = (abf)^k \cdot U$.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1,25" data-tol="0.0001" data-ph="q ="><p class="b-q-text">$a = 0{,}25$, $b = 0{,}5$, $f = 10$: hoe groot is $q$?</p><div class="b-sol"><p>$0{,}25 \cdot 0{,}5 \cdot 10$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="f ="><p class="b-q-text">$a = 0{,}25$, $b = 0{,}2$: minimaal aantal eieren per kever zodat de populatie niet uitsterft?</p><div class="b-sol"><p>$0{,}05 f \ge 1$</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Limietmatrix en evenwichtsvector" data-toc-k="3" data-toc-short="3 Evenwichtsvector">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Limietmatrix en evenwichtsvector</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Gemeentelijk energiebedrijf $S$ en concurrent $K$: $P = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$, start $\begin{pmatrix} 600 \\ 400 \end{pmatrix}$.
+                Na één jaar $\begin{pmatrix} 620 \\ 380 \end{pmatrix}$, na twee $\begin{pmatrix} 634 \\ 366 \end{pmatrix}$. Het gemeentelijke bedrijf wint, maar steeds langzamer. Waar leidt dat naartoe?</p></div></div>
+            <div class="b-text"><p>Bij verhuisbewegingen gaat niemand verloren en komt niemand erbij: elke kolom van $P$ heeft som 1. Zulke matrices heten <b>stochastisch</b>. Hun machten $P^n$ naderen vaak een
+                <b>limietmatrix</b> $G$ waarvan alle kolommen gelijk zijn. Deze kolomvector is de <b>evenwichtsvector</b> $\vec{v}$: een verdeling die door $P$ niet meer verandert.
+                Je vindt hem zonder machten via het stelsel $P \cdot \vec{v} = \vec{v}$ met de extra voorwaarde dat de aandelen samen 1 zijn.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LIMIETMATRIX EN EVENWICHTSVECTOR</div>
+                <div class="b-text">
+                    <p><b>Evenwichtsvector:</b> $P \cdot \vec{v} = \vec{v} \iff (P - E) \cdot \vec{v} = \vec{0}$, met daarbij $v_1 + v_2 + \ldots = 1$ voor een verdeling in aandelen.</p>
+                    <p><b>Limietmatrix:</b> $G = \lim\limits_{n \to \infty} P^n$, alle kolommen zijn $\vec{v}$. Dan geldt voor elke start $\vec{x}_0$: $\vec{x}_n \to G \cdot \vec{x}_0 = (\text{totaal}) \cdot \vec{v}$.</p>
+                    <p>Op lange termijn hangt de verdeling dus niet van het begin af, alleen het totaal blijft behouden.</p>
+        </div>
+        </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Niet altijd:</b> bij het cyclische kevermodel is er geen limietmatrix, de machten springen steeds heen en weer tussen $U$, $U^2$ en $E$.</p>
+            <p class="b-note"><b>Met CAS:</b> $P^{50}$ uitrekenen en op drie decimalen afronden. De kolommen zijn dan praktisch de evenwichtsvector.</p>
+        </aside>
+        </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DRIE LEVERANCIERS</div>
+        <p class="b-help" style="margin:0 0 12px">Klantenstroom tussen drie energieleveranciers: ga 10 stappen en meer. Kijk hoe de kolommen van $P^n$ gelijk worden en hoe de grafieken zich op de evenwichtsvector instellen.</p>
+        <div data-widget="uebergang" data-mode="kunden"></div>
+        </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · DE EVENWICHTSVECTOR</div>
+            <div class="b-text"><p>Bepaal de evenwichtsvector en de limietmatrix voor $P = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$(P - E) \cdot \vec{v} = \vec{0}$: $-0{,}1 v_1 + 0{,}2 v_2 = 0$, dus $v_1 = 2 v_2$. Met $v_1 + v_2 = 1$: $v_2 = \tfrac13$, $v_1 = \tfrac23$.</p>
+                <p><span class="b-res">$\vec{v} = \begin{pmatrix} \tfrac23 \\ \tfrac13 \end{pmatrix}$, $G = \begin{pmatrix} \tfrac23 & \tfrac23 \\ \tfrac13 & \tfrac13 \end{pmatrix}$</span>. Op lange termijn: $G \cdot \begin{pmatrix} 600 \\ 400 \end{pmatrix} \approx \begin{pmatrix} 667 \\ 333 \end{pmatrix}$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · MACHTEN MET CAS</div>
+            <div class="b-text"><p>Bereken $P^5$ en $P^{20}$ en vergelijk met $G$.</p></div>
+            <div class="b-sol"><p>$P^5 \approx \begin{pmatrix} 0{,}723 & 0{,}555 \\ 0{,}277 & 0{,}445 \end{pmatrix}$, $P^{20} \approx \begin{pmatrix} 0{,}667 & 0{,}666 \\ 0{,}333 & 0{,}334 \end{pmatrix}$.</p>
+                <p>Na 20 jaar zijn de kolommen praktisch gelijk, <span class="b-res">$P^{20} \approx G$</span>.</p></div>
+        </div>
+        </div>
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Controleer of $P = \begin{pmatrix} 0{,}8 & 0{,}1 & 0{,}2 \\ 0{,}1 & 0{,}7 & 0{,}2 \\ 0{,}1 & 0{,}2 & 0{,}6 \end{pmatrix}$ stochastisch is, en interpreteer de kolom van leverancier C.</p></div>
+            <div class="b-sol"><p>Kolomsommen: $0{,}8 + 0{,}1 + 0{,}1 = 1$, $0{,}1 + 0{,}7 + 0{,}2 = 1$, $0{,}2 + 0{,}2 + 0{,}6 = 1$ ✓ Van de klanten van C stapt jaarlijks 20 % over naar A, 20 % naar B, 60 % blijft.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de evenwichtsvector van deze matrix zonder CAS en vergelijk met de widget.</p></div>
+            <div class="b-hint"><p>Twee rijen van $(P - E)\,\vec{v} = \vec{0}$ en de somvoorwaarde zijn genoeg; de derde rij volgt uit de andere.</p></div>
+            <div class="b-sol"><p>$-0{,}2 v_1 + 0{,}1 v_2 + 0{,}2 v_3 = 0$, $0{,}1 v_1 - 0{,}3 v_2 + 0{,}2 v_3 = 0$, $v_1 + v_2 + v_3 = 1$. Oplossing: <span class="b-res">$\vec{v} = \begin{pmatrix} \tfrac{8}{19} \\ \tfrac{6}{19} \\ \tfrac{5}{19} \end{pmatrix} \approx \begin{pmatrix} 0{,}421 \\ 0{,}316 \\ 0{,}263 \end{pmatrix}$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij 10 000 klanten: hoeveel heeft leverancier A op lange termijn? Maakt het uit of in het begin iedereen bij C zat?</p></div>
+            <div class="b-sol"><p>$10\,000 \cdot \tfrac{8}{19} \approx 4211$. Nee: de limietmatrix heeft allemaal gelijke kolommen, dus leidt elke start met 10 000 klanten tot dezelfde verdeling.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Bewijs:</b> is $P$ stochastisch (alle kolomsommen 1), dan heeft $P \cdot \vec{x}$ dezelfde som van de componenten als $\vec{x}$. Waarom is dat zinvol voor klantenstromen, maar niet voor het kevermodel?</p></div>
+            <div class="b-sol"><p>$\sum_i (P\vec{x})_i = \sum_i \sum_j p_{ij} x_j = \sum_j x_j \sum_i p_{ij} = \sum_j x_j \cdot 1$. $\square$</p>
+                <p>Klanten stappen alleen over, ze verdwijnen niet. Kevers sterven en leggen eieren: de kolomsommen van de kevermatrix zijn $a$, $b$ en $f$, niet 1, en het totaal verandert.</p></div></div>
+        </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="634" data-ph="klanten"><p class="b-q-text">Gemeentelijk bedrijf: start 600 en 400. Hoeveel klanten heeft het gemeentelijke bedrijf na twee jaar?</p><div class="b-sol"><p>$0{,}9 \cdot 620 + 0{,}2 \cdot 380$</p></div></div>
+        <div class="b-q" data-ans="1/3" data-tol="0.005" data-ph="v₂ ="><p class="b-q-text">Tweede component van de evenwichtsvector van $\begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$?</p><div class="b-sol"><p>$v_1 = 2v_2$, $v_1 + v_2 = 1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">De kolommen van de limietmatrix zijn …</p><div class="b-mc"><button>de kolommen van $P$.</button><button>eenheidsvectoren.</button><button>allemaal gelijk aan de evenwichtsvector.</button></div><div class="b-sol"><p>Elke start leidt tot dezelfde verdeling.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een huurauto wordt in Dresden of Leipzig ingeleverd. Van de in Dresden gehuurde auto's komt 70 % terug naar Dresden, van de in Leipzig gehuurde 60 % naar Leipzig. Stel $P$ op en bepaal de verdeling van de auto's op lange termijn.</p></div>
+            <div class="b-sol"><p>$P = \begin{pmatrix} 0{,}7 & 0{,}4 \\ 0{,}3 & 0{,}6 \end{pmatrix}$. $-0{,}3 v_1 + 0{,}4 v_2 = 0$, $v_1 + v_2 = 1$: $\vec{v} = \begin{pmatrix} \tfrac47 \\ \tfrac37 \end{pmatrix}$, dus ruim 57 % in Dresden.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk W2.1:</b> waarom heeft de vergelijking $(P - E)\,\vec{v} = \vec{0}$ bij een stochastische matrix altijd oneindig veel oplossingen, zodat je de somvoorwaarde nodig hebt?</p></div>
+            <div class="b-sol"><p>De kolomsommen van $P - E$ zijn allemaal $1 - 1 = 0$: de som van alle rijen is de nulrij, één rij hangt van de andere af. $P - E$ is niet inverteerbaar, en met $\vec{v}$ is elk veelvoud $r\vec{v}$ een oplossing.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 12:</b> een kansspel heeft twee toestanden „in het spel” en „afgevallen”. In het spel blijf je elke ronde met kans 0,8, afgevallen blijf je. Stel $P$ op. Met welke kans ben je na 5 rondes nog in het spel? Wat is de limietmatrix?</p></div>
+            <div class="b-sol"><p>$P = \begin{pmatrix} 0{,}8 & 0 \\ 0{,}2 & 1 \end{pmatrix}$. Na 5 rondes: $0{,}8^5 \approx 0{,}328$. $P^n \to G = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix}$: op lange termijn valt iedereen af, „afgevallen” is een absorberende toestand.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Open opgave:</b> bedenk een $2 \times 2$-overgangsmatrix waarvan de machten <b>geen</b> limietmatrix hebben. Wat gebeurt er dan met een verdeling?</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$: iedereen stapt elk jaar over. $P^2 = E$, de machten springen tussen $P$ en $E$. Een verdeling $\begin{pmatrix} 600 \\ 400 \end{pmatrix}$ springt eeuwig tussen $\begin{pmatrix} 400 \\ 600 \end{pmatrix}$ en zichzelf. Alleen $\begin{pmatrix} 500 \\ 500 \end{pmatrix}$ blijft vast, de evenwichtsvector $\begin{pmatrix} 0{,}5 \\ 0{,}5 \end{pmatrix}$ bestaat dus toch.</p></div></div>
+        </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: Markov en Jevgeni Onegin" data-toc-k="X" data-toc-short="Markov">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">KETENS VAN LETTERS</span></div>
+    <h2>Andrej Markov telt klinkers</h2>
+    <div class="b-row">
+                <div class="b-text">
+            <p>De Russische wiskundige Andrej Andrejevitsj Markov onderzocht in 1913 de eerste 20 000 letters van Aleksandr Poesjkins roman in verzen „Jevgeni Onegin”. Hij telde hoe vaak op een klinker weer een klinker volgt
+                en hoe vaak een medeklinker. Zo kreeg hij een $2 \times 2$-overgangsmatrix waarmee de reeks letters verrassend goed te beschrijven was.</p>
+            <p>Zulke modellen, waarin de volgende toestand alleen van de huidige afhangt, heten tegenwoordig <b>markovketens</b>. Ze worden gebruikt in weersvoorspellingen, spraakherkenning,
+                de ranglijst van zoekmachines en de ecologie, wanneer die zoals in dit hoofdstuk populaties naar de toekomst doorrekent.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> A. A. Markov: voorbeeld van een statistisch onderzoek van de tekst „Jevgeni Onegin” over de verbinding van proeven in ketens. Bulletin van de Keizerlijke Academie van Wetenschappen, Sint-Petersburg 1913 · MacTutor: „Andrei Andreyevich Markov”.</p></aside>
+        </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>OVERGANGSMATRIX</h4><p>kolom = van, rij = naar; $\vec{x}_{n+1} = U\,\vec{x}_n$, $\vec{x}_n = U^n\,\vec{x}_0$</p></div>
+        <div><p>Kevers: 800, 200, 50 → 400, 200, 100</p></div></div>
+    <div class="b-rueck"><div><h4>CYCLUS</h4><p>Kevermodel: $U^3 = abf \cdot E$; $q = abf$ beslist</p></div>
+        <div><p>$q = 1$: periode 3 · $q = 1{,}25$: groei</p></div></div>
+    <div class="b-rueck"><div><h4>STOCHASTISCHE MATRIX</h4><p>kolomsommen 1, het totaal blijft behouden</p></div>
+        <div><p>klantenstroom</p></div></div>
+    <div class="b-rueck"><div><h4>EVENWICHTSVECTOR, LIMIETMATRIX</h4><p>$(P - E)\,\vec{v} = \vec{0}$, som 1; $P^n \to G$ met kolommen $\vec{v}$</p></div>
+        <div><p>$\begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$: $\vec{v} = \begin{pmatrix} \tfrac23 \\ \tfrac13 \end{pmatrix}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="300" data-ph="larven"><p class="b-q-text">$U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$, $\vec{x}_0 = \begin{pmatrix} 600 \\ 100 \\ 50 \end{pmatrix}$: larven na één stap?</p><div class="b-sol"><p>$0{,}5 \cdot 600$</p></div></div>
+            <div class="b-q" data-ans="1,2" data-tol="0.0001" data-ph="q ="><p class="b-q-text">Groeifactor $q$ van dit model na drie stappen?</p><div class="b-sol"><p>$0{,}5 \cdot 0{,}4 \cdot 6$</p></div></div>
+            <div class="b-q" data-ans="4/7" data-tol="0.005" data-ph="v₁ ="><p class="b-q-text">Huurauto's: $P = \begin{pmatrix} 0{,}7 & 0{,}4 \\ 0{,}3 & 0{,}6 \end{pmatrix}$. Aandeel in Dresden op lange termijn?</p><div class="b-sol"><p>$0{,}3 v_1 = 0{,}4 v_2$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="4211" data-tol="1" data-ph="klanten"><p class="b-q-text">Drie leveranciers, 10 000 klanten: hoeveel heeft A op lange termijn (afgerond)?</p><div class="b-sol"><p>$10\,000 \cdot \tfrac{8}{19}$</p></div></div>
+            <div class="b-q" data-ans="0,328" data-tol="0.001" data-ph="P ≈"><p class="b-q-text">Kansspel: kans om na 5 rondes nog in het spel te zijn?</p><div class="b-sol"><p>$0{,}8^5$</p></div></div>
+            <div class="b-q" data-ans="100" data-ph="kevers"><p class="b-q-text">Kevermodel met $f = 8$, start 800, 200, 50: kevers na 100 stappen?</p><div class="b-sol"><p>$\vec{x}_{100} = \vec{x}_1$</p></div></div>
+        </div>
+        </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-leontief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">EXAMENTRAINING LK</span><span class="b-lab-what">Matrices met parameter</span></span></a>
+        </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Berufliches Gymnasium klas 13, Leistungskurs · keuzegebied 2, volgens het Saksische leerplan wiskunde van het Berufliches Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-nl/bgy13lk.js"></script>
+</body>
+</html>

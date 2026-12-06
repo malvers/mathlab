@@ -57,6 +57,8 @@ window.BuchNL && BuchNL.add('analysis', {
         'Kosten, Erlös und Gewinn': 'Kosten, opbrengst en winst',
         // book nl-4 mathe12lk-nl:
         // book nl-5 mathe13lk-nl:
+        // integrieren (lb3-1): the trainer for primitives; the word 'Lineare Verkettung' is the kind 'linear'
+        'Lineare Verkettung': 'Lineaire samenstelling', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'bijv. x^3/3 - 2x of -cos(2x)/2',
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
         // titelbildfos12 (start page)
@@ -178,6 +180,9 @@ window.BuchNL && BuchNL.add('analysis', {
         ['$ €.', '$ euro.'],
         // book nl-4 mathe12lk-nl:
         // book nl-5 mathe13lk-nl:
+        // integrieren (lb3-1)
+        ['Bestimme eine Stammfunktion: $f(x) = ', 'Bepaal een primitieve: $f(x) = '], ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Nog niet. Differentieer je oplossing ter controle. Tip: '],
+        [' von ', ' van '], [' gelöst', ' opgelost'],
         // book nl-6 mathefos11-nl:
         // book nl-7 mathefos12-nl:
         // efunktion (the engine has already turned the point (0 \mid 1) into (0, 1))
