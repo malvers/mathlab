@@ -40,6 +40,11 @@ function getCountryName(flag) {
         "🇨🇻": "Kap Verde",
         "🇬🇷": "Griechenland", "🇮🇱": "Israel", "🇱🇧": "Libanon", "🇯🇴": "Jordanien", "🇿🇦": "Südafrika",
         "🇨🇮": "Elfenbeinküste", "🇲🇱": "Mali", "🇬🇳": "Guinea", "🇸🇱": "Sierra Leone", "🇱🇷": "Liberia",
+        "🇳🇬": "Nigeria", "🇨🇩": "DR Kongo", "🇦🇴": "Angola", "🇩🇿": "Algerien", "🇹🇳": "Tunesien",
+        "🇿🇼": "Simbabwe", "🇲🇿": "Mosambik", "🇬🇸": "Südgeorgien", "🇨🇴": "Kolumbien", "🇵🇪": "Peru",
+        "🇪🇨": "Ecuador", "🇵🇦": "Panama", "🇬🇹": "Guatemala", "🇨🇷": "Costa Rica", "🇵🇳": "Pitcairninseln",
+        "🇰🇮": "Kiribati", "🇲🇭": "Marshallinseln", "🇹🇻": "Tuvalu", "🇵🇬": "Papua-Neuguinea", "🇬🇺": "Guam",
+        "🇧🇩": "Bangladesch", "🇧🇹": "Bhutan", "🇰🇬": "Kirgisistan",
         "🌐": "Welt"
     };
     return map[flag] || "Land";

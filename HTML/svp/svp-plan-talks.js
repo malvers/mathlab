@@ -227,6 +227,7 @@ window.svpPlanParts.push(function (P) {
             const n = String(r.name || '').trim();
             if (n) bySlot[r.klasse + '|' + r.idx + '|' + r.slot] = { r: r, n: n };
         });
+        try { await resolveRefs(plan, bySlot); } catch (e) { console.warn('svp talk names (Namensliste):', e); }
         /* "klasse|id" -> names in slot order, then paint */
         const show = function () {
             const all = Object.keys(bySlot).map(function (k) { return bySlot[k]; });
@@ -240,6 +241,41 @@ window.svpPlanParts.push(function (P) {
         const missing = !rows || rows.some(function (r) { return !String(r.name || '').trim(); });
         if (missing && await openSealed(plan, bySlot)) show();
     }
+    /* A name picked from the class list is stored as "#id", not as text (svp-namensliste.js, Doc 03.12.2026). The
+       name shows only where this browser can open that Lerngruppe's list - the class link was opened here, or Doc
+       is unlocked; anywhere else the entry is left out rather than shown as a code. Changes bySlot in place. */
+    async function resolveRefs(plan, bySlot) {
+        const keys = Object.keys(bySlot).filter(function (k) { return /^#[a-z2-7]{10}$/.test(bySlot[k].n); });
+        if (!keys.length) return;
+        const me = document.querySelector('script[src*="svp-plan.js"]');
+        const need = function (file) {
+            return new Promise(function (ok) {
+                if (!me) { ok(); return; }
+                const s = document.createElement('script');
+                s.src = new URL(file, me.src).href;
+                s.onload = ok;
+                s.onerror = ok;
+                document.head.appendChild(s);
+            });
+        };
+        if (!window.svpNamensliste) await need('svp-namensliste.js');
+        /* Doc, logged in: his unlocked key opens every list - svp-crypto.js is not on the plan pages by itself */
+        const a = window.svpAuth;
+        if (a && a.hasSession && a.hasSession() && !window.svpCrypto) await need('svp-crypto.js');
+        if (window.svpCrypto && window.svpCrypto.ready) { try { await window.svpCrypto.ready; } catch (e) { } }
+        const NL = window.svpNamensliste;
+        const lists = {};
+        for (const k of keys) {
+            const kl = bySlot[k].r.klasse;
+            if (!(kl in lists)) {
+                try { lists[kl] = NL ? await NL.load(plan, kl) : null; } catch (e) { lists[kl] = null; }
+            }
+            const L = lists[kl];
+            const e = L && L.state === 'open' && L.byId.get(bySlot[k].n.slice(1));
+            if (e) bySlot[k].n = e.n; else delete bySlot[k];
+        }
+    }
+
     /* Doc's way for a taken slot without a plain name: only with his session and his key unlocked - the
        ciphertext column is not even readable without a session. svp-crypto.js comes from next to svp-plan.js
        when the page does not have it yet. Adds what it opens to bySlot; true when it added anything. */

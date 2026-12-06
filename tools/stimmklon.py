@@ -18,6 +18,11 @@ Where the takes land - deliberately OUTSIDE the repo, which is public (rule 18/2
 
 The consent line is recorded separately as einwilligung.wav because Google requires the
 speaker to say a fixed sentence; the services that do not ask for it simply ignore it.
+
+A second speaker records into a folder of her own, never into Doc's (tools/stimmklon_speaker.py):
+
+    python3 tools/stimmklon.py --speaker NAME        # ~/Movies/stimmklon-NAME, her texts from
+                                                     # sprecher.json there; port as before
 """
 import base64
 import datetime
@@ -38,10 +43,16 @@ for _p in (REPO, TOOLS):
 # one implementation, every local server (Doc, 18.09.2026: "bitte immer überall").
 from serve import inject, LIVE_RELOAD, local_icon  # noqa: E402
 import live_reload  # noqa: E402
+import stimmklon_speaker  # noqa: E402
+
+# '' = Doc, his folder exactly as always; a name = a separate folder (see stimmklon_speaker.py)
+SPEAKER = stimmklon_speaker.speaker()
+PROFILE = stimmklon_speaker.profile(SPEAKER)
+ARGS = stimmklon_speaker.strip_args(sys.argv)
 
 DEFAULT_PORT = 8771
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 0   # 0 = look for a free one, see free_port()
-STORE = os.path.expanduser('~/Movies/stimmklon')
+PORT = int(ARGS[1]) if len(ARGS) > 1 else 0   # 0 = look for a free one, see free_port()
+STORE = stimmklon_speaker.store(SPEAKER)
 RAW = os.path.join(STORE, 'roh')
 INDEX = os.path.join(STORE, 'aufnahmen.json')
 ANALYSE = os.path.join(STORE, 'analyse')
@@ -249,6 +260,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def analysieren(self):
+        # stimmvergleich.py is wired to Doc's folder and writes into it - a second speaker's
+        # booth must never start it
+        if SPEAKER:
+            return self.reply(409, {'error': 'Der Vergleich gibt es nur für Docs Stimme'})
         n = int(self.headers.get('Content-Length') or 0)
         try:
             data = json.loads(self.rfile.read(n) or b'{}')
@@ -283,7 +298,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             nd = os.path.join(STORE, 'nachgesprochen')
             klon = sorted(n[:-4] for n in os.listdir(nd) if n.endswith('.wav') and not n.endswith('-eq.wav')) \
                 if os.path.isdir(nd) else []
-            return self.reply(200, {'takes': takes, 'gesamt': round(total, 1), 'ordner': STORE, 'nachgesprochen': klon})
+            antwort = {'takes': takes, 'gesamt': round(total, 1), 'ordner': STORE, 'nachgesprochen': klon}
+            if SPEAKER:
+                # the page swaps Doc's script for hers; Doc's answer stays exactly as it was
+                antwort['sprecher'] = PROFILE.get('name') or SPEAKER
+                antwort['texte'] = PROFILE.get('texte') or []
+                antwort['einleitung'] = PROFILE.get('einleitung') or ''
+            return self.reply(200, antwort)
         if p.startswith('/__stimme/hoeren/'):
             return self.send_wav(p.rsplit('/', 1)[-1])
         if p.startswith('/__stimme/analyse/'):
@@ -349,6 +370,10 @@ if __name__ == '__main__':
         PORT = free_port()
     have = load()
     mins = sum(t.get('sekunden') or 0 for t in have.values()) / 60
+    if SPEAKER:
+        print('Sprecher  :', PROFILE.get('name') or SPEAKER, '- eigener Ordner, Docs Aufnahmen bleiben unberührt')
+        if not PROFILE.get('texte'):
+            print('WARNUNG   : keine Texte in', os.path.join(STORE, 'sprecher.json'), '- die Seite zeigt Docs Texte')
     print('Aufnahmen :', STORE, '(%d Stück, %.1f min)' % (len(have), mins))
     print('Seite     : http://127.0.0.1:%d/stimmklon.html' % PORT)
     if subprocess.run(['which', 'ffmpeg'], capture_output=True).returncode:

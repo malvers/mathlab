@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Nachschreiber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+            rel="stylesheet">
+    </noscript>
+    <link rel="icon" type="image/svg+xml" href="../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../resources/favicon.png">
+    <link rel="stylesheet" href="svp.css">
+    <link rel="stylesheet" href="svp-nachschreiber.css">
+    <script src="svp-gate.js"></script>
+</head>
+
+<body class="nr-page">
+    <!-- "Meine Nachschreiber" (Doc, 02.12.2026): every pupil of Doc's courses who still has to write a missed test -
+         when, where and with whom, up to the winter holidays; green = written, red = not yet. The names live only in
+         the private case list on Doc's Mac (~/Documents/nachschreiben/faelle.json). This file and its script hold
+         none: the script asks the local server (serve.py /__nachschreiber/, tools/nachschreiber_seite.py), which
+         answers only pages of the Mac itself and Doc's own devices in his tailnet. On docalvers.de the page says so
+         and asks nothing. Nav: Mehr > MRA > Nachschreiben > Meine Nachschreiber. -->
+    <header class="page-head">
+        <div class="head-row">
+            <div class="title-group">
+                <h1>Meine Nachschreiber</h1>
+            </div>
+        </div>
+        <div class="subtitle" id="nr-sub">Wer wann wo nachschreibt &middot; alle Kurse &middot; bis zu den Winterferien</div>
+    </header>
+
+    <div class="toolbar nr-toolbar" id="nr-toolbar" hidden>
+        <div class="nr-seg" role="tablist" aria-label="Ansicht">
+            <button type="button" class="nr-seg-btn" data-view="termin" role="tab">Nach Termin</button>
+            <button type="button" class="nr-seg-btn" data-view="kurs" role="tab">Nach Kurs</button>
+        </div>
+        <label class="nr-check"><input type="checkbox" id="nr-leer"> leere Termine</label>
+        <button class="action" type="button" onclick="window.print()">Drucken</button>
+    </div>
+    <div class="nr-chips" id="nr-chips" hidden></div>
+
+    <div class="nr-stand" id="nr-stand" hidden></div>
+    <section class="nr-score" id="nr-score" hidden></section>
+    <section class="nr-fehlt" id="nr-fehlt" hidden></section>
+    <div class="nr-banner" id="nr-banner" hidden></div>
+
+    <main class="nr-list" id="nr-list">
+        <div class="nr-msg">Liste wird geladen &hellip;</div>
+    </main>
+
+    <details class="nr-ampel" id="nr-ampel" hidden>
+        <summary>Prüfskript</summary>
+        <div class="nr-ampel-body"></div>
+    </details>
+
+    <footer class="page-foot" id="nr-foot"></footer>
+
+    <script src="svp-auth.js"></script>
+    <script src="svp-nav.js"></script>
+    <script src="svp-nachschreiber.js"></script>
+</body>
+
+</html>

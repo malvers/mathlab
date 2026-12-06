@@ -13,10 +13,16 @@ import android.content.res.Configuration;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.net.Uri;
@@ -24,6 +30,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.Settings;
@@ -38,6 +45,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.method.DigitsKeyListener;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.TouchDelegate;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -54,6 +62,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -65,6 +74,9 @@ import org.vosk.LogLevel;
 import org.vosk.Model;
 import org.vosk.android.StorageService;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -126,9 +138,15 @@ import java.util.function.IntConsumer;
  *   Essen (2 h) / sonstige), a note; always shown in both units (his meter says mmol/L, he thinks in mg/dL). Fasting and
  *   two hours after a meal are coloured by their limits. Per person like the scale; long press deletes (Glucoses).
  * - "Verlauf" (Doc, 26.11.2026): the course of the running values - Gewicht, Körperfett, Bauch, Blutdruck (Sys/Dia),
- *   Puls, Blutzucker nüchtern, the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per
- *   person (Trends, HistoryChart). In the stopwatch's ZEITEN a tap selects a time; the exercise chips then move it to
- *   another exercise, with "Rückgängig" (Doc, 26.11.2026).
+ *   Puls, Blutzucker nüchtern, for Doc the steps per day (with the mean of the seven days before and the goal line)
+ *   and the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per person (Trends,
+ *   HistoryChart).
+ * - "Schritte" (Doc, 30.11.2026, the footprints next to the stopwatch: "eine extra Rubrik oben ... für
+ *   Schrittzähler. Dass wir die sozusagen pro Tag sammeln"): today's steps big, counting along live (LiveSteps), goal
+ *   and the mean of the seven days before, a card asking for a missing permission,
+ *   and one row per day - Health Connect's sum per calendar day, kept on the phone (StepDays) and synced as one
+ *   docfit_steps row per day, so the web shows them too (Doc, 04.12.2026). In the stopwatch's ZEITEN a tap selects
+ *   a time; the exercise chips then move it to another exercise, with "Rückgängig" (Doc, 26.11.2026).
  * - Fastenmodus (Doc, 21.11.2026): in the fasting view "Fasten starten" (planned 5 / 7 days / own, start now or
  *   earlier), a running fast shows a slim banner on top ("Fasten · Tag 3 von 5 · 62 h", "Beenden"). A fast is a time
  *   range (Fasts): every measurement in it belongs to it by its time, also after start or end are changed. It stands
@@ -144,14 +162,15 @@ import java.util.function.IntConsumer;
  * No title row (since 21.11.2026): the small gear at the right end of the tab row opens the settings: "Fasten", the
  * colour scheme as in Doc's other apps - Blau, Grau, Hell (Palette) - "Personen" and "Messmethode", where the scale's
  * values come from. All pages share one page margin (PAGE_SIDE).
- * Everything stays on the phone (Entries, Weighings, Profile in the app's preferences; no internet permission).
+ * Everything is kept on the phone (Entries, Weighings, Profile in the app's preferences); once Doc has logged in under
+ * Einstellungen › Sync it also goes to his private online storage (Sync, docfit_* tables, only his account).
  */
 public class MainActivity extends Activity implements KeywordListener.Callback, ScaleLink.Callback, BpLink.Callback {
     // the colours of the chosen scheme (Palette: Blau / Grau / Hell), set in onCreate before the screen is built;
     // LAMBDA = lambda as text (Hell: the svp blue), the fills take theirs from pal
     private Palette pal;
     private int LAMBDA, UPSILON, PHI, TEXT, MUTED, CARD, BG;
-    private static final int ASK_MIC = 1, ASK_BT = 2;
+    private static final int ASK_MIC = 1, ASK_BT = 2, ASK_STEPS = 3, ASK_ACTIVITY = 4;
     // the paired Omron's address and the first day whose readings count (only on this phone, never synced)
     private static final String OMRON_ADDRESS = "omronAddress", OMRON_SINCE = "omronSince", OMRON_KEY = "omronKey",
             OMRON_CLOCK = "omronClockSet", OMRON_CLOCK_OFFSET = "omronClockOffset", OMRON_CLOCK_NEEDED = "omronClockNeeded";
@@ -160,7 +179,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // 30 days (drift)
     private static final long OMRON_CLOCK_EVERY_MS = 30L * 24 * 3_600_000L;
     // TAB_FAST is the fasting view, opened from the settings (no tab of its own since 20.11.2026)
-    private static final int TAB_WATCH = 0, TAB_SCALE = 1, TAB_FAST = 2, TAB_BP = 3, TAB_GLU = 4, TAB_HIST = 5;
+    private static final int TAB_WATCH = 0, TAB_SCALE = 1, TAB_FAST = 2, TAB_BP = 3, TAB_GLU = 4, TAB_HIST = 5,
+            TAB_STEPS = 6;
     private static final String FASTING_PAGE = "file:///android_asset/fasting/index.html";
     private static final long DEBOUNCE_MS = 1500;   // one word must not start and at once stop again
     private static final long UNDO_MS = 5000;
@@ -189,6 +209,36 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private KeywordListener listener;
     private String earProblem;
     private boolean resumed, askedMic, askedBt, asking;
+    // today's steps (Steps, Health Connect): read on start and resume; while the "Schritte" tab is on screen they count
+    // along with the phone's step sensors and Health Connect is read again once a minute (LiveSteps) - nothing of it in
+    // the background; the sums per day go to the private storage with the other data (StepDays, Sync). No step
+    // tile on the stopwatch tab any more (Doc, 02.12.2026: "die Schrittzähler bei der Stoppuhr rausnimmt. Wir haben
+    // ja jetzt dafür eine eigene Rubrik.")
+    private final LiveSteps stepsLive = new LiveSteps(ZoneId.systemDefault());
+    private static final long STEPS_REREAD_MS = 60_000, STEPS_REREAD_MIN_MS = 10_000;
+    private SensorManager sensors;
+    private boolean stepsLiveOn, stepSensorsOn;
+    private long stepsReadAt;
+    // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (LiveSteps),
+    // the request for a missing permission, and the list of days (StepDays, kept on the phone)
+    private View stepsPage, stepsAsk;
+    private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsKcal, stepsDaysEmpty;
+    private Button stepsAskBtn;
+    private DigitsView stepsBig;
+    private StepsAdapter stepsAdapter;
+    private StepDays stepDays = new StepDays();
+    private final List<StepDays.Day> stepRows = new ArrayList<>();
+    // the number shown for today (-1 before Health Connect's first answer), a failed read's reason, a read of the days
+    // under way
+    private long stepsShown = -1;
+    private String stepsProblem;
+    private boolean stepDaysReading;
+    // the small fireworks from 10,000 steps on (Doc, 01.12.2026: "Bei 10.000 soll es dann noch kleine
+    // Mini-Feuerwerke geben"): one view over all pages, gone while nothing plays; StepFireworks says when (once a day)
+    private FireworksView fireworks;
+    private StepFireworks stepParty = new StepFireworks(Steps.FIREWORKS, null);
+    private FrameLayout pagesBox;
+    private View fireworksWaiting;   // the target waiting for its layout before the fireworks play (null = none)
     private long runStart;          // wall clock of the start, 0 = not running
     private LastRun last = LastRun.NONE;   // the last stopped run, shown until the next start or a reset
     private long lastChange;
@@ -259,7 +309,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // remembered, so the scale's repeats of it (the resistance comes a moment later) are not stored either
     private Weighings.Weighing pendingWeigh, rejectedWeigh;
     private AlertDialog askDialog;
-    private ImageView tabWatch, tabScale, tabBp, tabGlu, tabHist;
+    private ImageView tabWatch, tabSteps, tabScale, tabBp, tabGlu, tabHist;
     private TextView scaleState, resWhen, resNote, scaleEmpty;
     // the tab the fasting view was opened from - Back at the page's start returns there
     private int backTab = TAB_WATCH;
@@ -349,7 +399,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         if (Weighings.countOn(on) == 0) on[0] = true;   // at least one stays on
         names[0] = "Doc";
-        names[1] = prefs.getString("profile2Name", "Gast");   // her name lives only on the phone
+        names[1] = prefs.getString("profile2Name", "Gast");   // her name: on the phone and, with Sync, in docfit_profile
         person = Weighings.firstOn(on);   // DocFit opens on Doc (or the first one on)
         weighings = lists[person];
         profile = profiles[person];
@@ -357,6 +407,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         glucoses = gluLists[person];
         fasts = fastLists[person];
         renameExerciseKeys();
+        stepDays = StepDays.parse(prefs.getString(StepDays.KEY, null));
+        stepParty = new StepFireworks(Steps.FIREWORKS, prefs.getString(StepFireworks.KEY, null));
         kind = Entries.kindOrDefault(prefs.getString("kind", null));
         scale = new ScaleLink(this, this);
         bp = new BpLink(this, this);
@@ -380,7 +432,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         setContentView(build());
         int savedTab = prefs.getInt("tab", TAB_WATCH);
         showTab(savedTab == TAB_SCALE || savedTab == TAB_FAST || savedTab == TAB_BP
-                || savedTab == TAB_GLU || savedTab == TAB_HIST ? savedTab : TAB_WATCH);
+                || savedTab == TAB_GLU || savedTab == TAB_HIST || savedTab == TAB_STEPS ? savedTab : TAB_WATCH);
         refresh();
         if (runStart != 0) ui.post(tick);
         try {
@@ -411,6 +463,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         updateScale();
         updateBp();
         refresh();
+        refreshSteps();   // read again whenever DocFit comes to the front - never in the background
+        updateStepsLive();
+        if (tab == TAB_STEPS) ui.post(this::askStepsOnce);
+        if (tab == TAB_STEPS) celebrate(stepParty.opened(LocalDate.now()));   // 10,000 reached: once a day
         if (tab == TAB_HIST) refreshHist();
         if (fastWeb != null) fastWeb.onResume();
         applyFastingChrome();   // the phone may have been turned while another app was in front
@@ -426,6 +482,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         resumed = false;
         sync.foreground(false);
         if (listener != null) listener.stop();
+        stopStepsLive();   // the step sensors only while DocFit is in front
+        stopFireworks();
         scale.stop();
         if (!bp.isPairing()) bp.stop();   // Android's "Koppeln?" question pauses DocFit - the pairing goes on
         refresh();
@@ -481,6 +539,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         refreshBp();
         refreshGlu();
         refreshFast();   // a fast started or ended on the web: banner and fasting page
+        // the steps per day as the server has them (after a reinstall's first sync, or a day removed there) - the held
+        // StepDays would otherwise write its old state back
+        stepDays = StepDays.parse(prefs.getString(StepDays.KEY, null));
+        relistStepDays();
+        paintStepsHead();
         if (tab == TAB_HIST) refreshHist();
     }
 
@@ -748,6 +811,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (req == ASK_MIC && (results.length == 0 || results[0] != PackageManager.PERMISSION_GRANTED)) {
             earProblem = "Ohne Mikrofon nur mit den Knöpfen";
         }
+        if (req == ASK_STEPS) refreshSteps();
+        if (req == ASK_ACTIVITY) paintSteps();
+        paintStepsAsk();
+        updateStepsLive();
         listenIfAllowed();
         updateScale();
         updateBp();
@@ -1161,7 +1228,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         AlertDialog d = dialog(omron ? "Blutdruck per Bluetooth" : "Waage per Bluetooth")
                 .setMessage((omron ? "DocFit verbindet sich per Bluetooth mit deinem Omron und liest Blutdruck und Puls. "
                         : "DocFit sucht deine Vitafit-Waage per Bluetooth und liest Gewicht und Körperwiderstand. ")
-                        + what + " Alle Messungen bleiben auf diesem Smartphone.")
+                        + what + " Die Messungen speichert DocFit auf diesem Smartphone. Ist DocFit unter "
+                        + "Einstellungen › Sync angemeldet, gehen sie außerdem in deine private Online-Ablage – nur "
+                        + "dein Konto kommt dran. DocFit gibt sie an niemanden weiter.")
                 .setPositiveButton("Weiter", (x, w) -> requestPermissions(bluetoothPermissions(), ASK_BT))
                 .setNegativeButton("Nicht jetzt", (x, w) -> {
                     asking = false;
@@ -1650,12 +1719,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         fitBar.setScore(f.score);
     }
 
-    /** Height, birth year and sex - empty until Doc types them, stored only on the phone. */
+    /** Height, birth year and sex - empty until Doc types them, stored on the phone and synced (docfit_profile). */
     private void editProfile() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(4), dp(24), 0);
-        box.addView(text("Für Körperfett, Wasser, Muskel, BMI und Bauch/Größe. Bleibt nur auf diesem Smartphone.", 14,
+        box.addView(text("Für Körperfett, Wasser, Muskel, BMI und Bauch/Größe. Gespeichert auf diesem Smartphone und, "
+                + "angemeldet unter Einstellungen › Sync, in deiner privaten Online-Ablage – nur dein Konto kommt dran.", 14,
                 MUTED, false));
         EditText height = numberField(box, "GRÖSSE IN CM", profile.hasHeight() ? String.valueOf(profile.heightCm) : "", 3);
         EditText year = numberField(box, "GEBURTSJAHR", profile.birthYear >= Profile.MIN_YEAR
@@ -1714,6 +1784,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             d.dismiss();
             scaleAdapter.notifyDataSetChanged();
             refreshScale();
+            paintSteps();   // the height gives the step length: the distances follow
+            paintStepsHead();
+            relistStepDays();
         });
     }
 
@@ -1990,6 +2063,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     private void showTab(int which) {
         if (which == TAB_FAST && tab != TAB_FAST) backTab = tab;
+        if (which != tab) stopFireworks();   // the fireworks belong to the page they went off on
         if (which != TAB_WATCH && pickedRun != 0) {
             pickedRun = 0;
             if (adapter != null) adapter.notifyDataSetChanged();
@@ -2003,6 +2077,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         gluPage.setVisibility(which == TAB_GLU ? View.VISIBLE : View.GONE);
         histPage.setVisibility(which == TAB_HIST ? View.VISIBLE : View.GONE);
         if (which == TAB_HIST) refreshHist();
+        stepsPage.setVisibility(which == TAB_STEPS ? View.VISIBLE : View.GONE);
+        if (which == TAB_STEPS) {
+            paintStepsAsk();
+            paintStepsHead();   // the profile's height may have changed meanwhile (the distance)
+            relistStepDays();
+            ui.post(this::askStepsOnce);
+            if (resumed) celebrate(stepParty.opened(LocalDate.now()));   // 10,000 reached: once a day (onResume too)
+        }
         fastPage.setVisibility(which == TAB_FAST ? View.VISIBLE : View.GONE);
         if (which == TAB_FAST) {
             openFasting();
@@ -2010,6 +2092,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         allowTurn();
         paintTab(tabWatch, which == TAB_WATCH);   // in the fasting view none is lit
+        paintTab(tabSteps, which == TAB_STEPS);
         paintTab(tabScale, which == TAB_SCALE);
         paintTab(tabBp, which == TAB_BP);
         paintTab(tabGlu, which == TAB_GLU);
@@ -2018,6 +2101,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         ui.removeCallbacks(hideUndo);
         if (which == TAB_WATCH) listenIfAllowed();
         else if (listener != null) listener.stop();   // scale and fasting tab: voice control off
+        updateStepsLive();   // the "Schritte" tab counts along only while on screen
         updateScale();
         updateBp();
         refresh();
@@ -2033,7 +2117,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // no title row any more (Doc, 21.11.2026: the header with "DocFit" and the gear took far too much room), and the
-        // tabs are icons: stopwatch, scale, heart, drop and the gear - five cells of exactly the same width, TAB_HEIGHT high
+        // tabs are icons: stopwatch, footprints (Schritte, 30.11.2026), scale, heart, drop, chart and the gear - cells of
+        // exactly the same width, TAB_HEIGHT high
         // ("das Zahnrad rechts sieht komisch aus"); the shown tab sits on lambda orange (paintTab)
         // while the shown person fasts: a slim banner on top, "Fasten · Tag 3 von 5 · 62 h" and "Beenden", and under it
         // the hint card when a value is low (refreshFast)
@@ -2073,13 +2158,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         tabs.setBackground(round(CARD, 14));
         tabs.setPadding(dp(3), dp(3), dp(3), dp(3));
         tabWatch = tabIcon(R.drawable.ic_tab_timer, "Stoppuhr", v -> showTab(TAB_WATCH));
+        tabSteps = tabIcon(R.drawable.ic_tab_steps, "Schritte", v -> showTab(TAB_STEPS));
         tabScale = tabIcon(R.drawable.ic_tab_scale, "Waage", v -> showTab(TAB_SCALE));
         tabBp = tabIcon(R.drawable.ic_tab_heart, "Blutdruck", v -> showTab(TAB_BP));
         tabGlu = tabIcon(R.drawable.ic_tab_drop, "Blutzucker", v -> showTab(TAB_GLU));
         tabHist = tabIcon(R.drawable.ic_tab_chart, "Verlauf", v -> showTab(TAB_HIST));
         ImageView gear = tabIcon(R.drawable.ic_tab_settings, "Einstellungen", v -> openSettings());
         paintTab(gear, false);   // the gear opens a dialog, it is never "the shown tab"
-        for (ImageView t : new ImageView[]{tabWatch, tabScale, tabBp, tabGlu, tabHist, gear}) {
+        for (ImageView t : new ImageView[]{tabWatch, tabSteps, tabScale, tabBp, tabGlu, tabHist, gear}) {
             tabs.addView(t, new LinearLayout.LayoutParams(0, dp(TAB_HEIGHT), 1f));
         }
         col.addView(tabs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -2095,6 +2181,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         pages.addView(gluPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         histPage = buildHistPage();
         pages.addView(histPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        stepsPage = buildStepsPage();
+        pages.addView(stepsPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         fastPage = new FrameLayout(this);
         fastPage.setBackgroundColor(BG);
         LinearLayout fastCol = new LinearLayout(this);
@@ -2107,6 +2195,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         fastCol.addView(fastWebBox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         fastPage.addView(fastCol, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         pages.addView(fastPage, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // the fireworks on top of every page - never clickable, gone while nothing plays
+        fireworks = new FireworksView(this);
+        pages.addView(fireworks, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        pagesBox = pages;
         col.addView(pages, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         // "Gelöscht … Rückgängig", for a few seconds after a swipe
@@ -2131,9 +2223,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * The fasting page (web/fasting/ in the APK's assets) in a WebView, made the first time the tab opens. JavaScript for
-     * the charts, DOM storage for the chosen measure; no file or content access beyond the assets, and the app has no
-     * internet permission - the page and its data never leave the phone. Debug builds can be inspected from the Mac
-     * (chrome://inspect).
+     * the charts, DOM storage for the chosen measure; no file or content access beyond the assets, and the page loads
+     * nothing from the net (the app's internet permission is only for Sync) - its workbook data never leave the phone.
+     * Debug builds can be inspected from the Mac (chrome://inspect).
      */
     private void openFasting() {
         if (fastWeb != null) return;
@@ -2939,6 +3031,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.addView(ranges, lp);
 
         ScrollView scroll = new ScrollView(this);
+        // the page scrolled (started outside a chart): a chart's readout lets go, as on the web
+        scroll.setOnScrollChangeListener((sv, x, y, ox, oy) -> HistoryChart.letGoAll());
         histCards = new LinearLayout(this);
         histCards.setOrientation(LinearLayout.VERTICAL);
         histCards.setPadding(0, 0, 0, dp(64));
@@ -2965,7 +3059,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             int dec = History.decimals(k);
             String unit = History.unit(k);
             histCard(TileInfo.of(k).title, pts, null, newest == null ? null : History.scale(newest, k, profile),
-                    History.goals(k, profile), dec, Trends.latest(pts, dec, unit));
+                    History.goals(k, profile), dec, Trends.latest(pts, dec, unit), null, unit);
         }
 
         List<Pressures.Reading> bp = new ArrayList<>();
@@ -2974,14 +3068,37 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         List<History.Point> dia = Trends.since(Trends.pressure(bp, Trends.DIA), from);
         String bpNow = sys.isEmpty() ? "–" : Math.round(sys.get(sys.size() - 1).value) + "/"
                 + Math.round(dia.get(dia.size() - 1).value) + " mmHg";
-        histCard("Blutdruck", sys, dia, null, new ArrayList<>(), 0, bpNow);
+        histCard("Blutdruck", sys, dia, null, new ArrayList<>(), 0, bpNow, null, "mmHg");
         List<History.Point> pulse = Trends.since(Trends.pressure(bp, Trends.PULSE), from);
-        histCard("Puls", pulse, null, null, new ArrayList<>(), 0, Trends.latest(pulse, 0, "/min"));
+        histCard("Puls", pulse, null, null, new ArrayList<>(), 0, Trends.latest(pulse, 0, "/min"), null, "/min");
 
         List<Glucoses.Reading> glu = new ArrayList<>();
         for (int i = 0; i < glucoses.size(); i++) glu.add(glucoses.get(i));
         List<History.Point> fasting = Trends.since(Trends.fastingGlucose(glu), from);
-        histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"));
+        histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"),
+                null, "mg/dL");
+
+        // the steps per day with the mean of the seven days before and the goal line (Doc, 30.11.2026: "mit in die
+        // Statistik natürlich aufnehmen") - the phone's steps are Doc's, like the stopwatch
+        if (person == 0 && Steps.supported() && (Steps.allowed(this) || stepDays.size() > 0)) {
+            ZoneId zone = ZoneId.systemDefault();
+            LocalDate today = LocalDate.now(zone);
+            List<StepDays.Day> days = stepDays.oldestFirst();
+            List<History.Point> pts = Trends.since(Trends.steps(days, today, stepsToday(), zone), from);
+            List<History.Point> means = Trends.since(Trends.stepMeans(days, today, zone), from);
+            // under the head the newest day's walking kcal, at the weight of that day (or what is missing for them)
+            String kcal = "";
+            if (!pts.isEmpty()) {
+                History.Point last = pts.get(pts.size() - 1);
+                LocalDate day = Instant.ofEpochMilli(last.time).atZone(zone).toLocalDate();
+                double kg = stepKg(day);
+                kcal = Steps.kcalLabelled(Math.round(last.value), stepLength(), kg);
+                if (kcal.isEmpty()) kcal = Steps.kcalHint(stepLength(), kg);
+            }
+            histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
+                    pts.isEmpty() ? "–" : stepsHead(Math.round(pts.get(pts.size() - 1).value)),
+                    kcal, new String[]{"Tage", "Ø 7 Tage"}, v -> Steps.number(Math.round(v)), "", false);
+        }
 
         if (person == 0) {   // the stopwatch is Doc's
             List<Entries.Entry> runs = new ArrayList<>();
@@ -2991,22 +3108,37 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 if (!ever.isEmpty()) {   // an exercise never timed gets no card yet
                     List<History.Point> pts = Trends.since(ever, from);
                     histCard(k + " · Sekunden", pts, null, null, new ArrayList<>(), 0,
-                            pts.isEmpty() ? "–" : Trends.clock(pts.get(pts.size() - 1).value));
+                            pts.isEmpty() ? "–" : Trends.clock(pts.get(pts.size() - 1).value), Trends::clock, "");
                 }
                 // a counted exercise: the repetitions per set, one card per move (Bells: Curls, Lateral Raises),
                 // the newest set with its weight on top ("12 × 5 kg"); a move without a set gets no card yet
                 for (String m : Trends.setMoves(runs, k)) {
                     List<Entries.Entry> sets = Trends.setsSince(Trends.sets(runs, k, m), from);
                     histCard(m.isEmpty() ? k : m, Trends.reps(sets), null, null, new ArrayList<>(), 0,
-                            sets.isEmpty() ? "–" : Entries.setText(sets.get(sets.size() - 1)));
+                            sets.isEmpty() ? "–" : Entries.setText(sets.get(sets.size() - 1)), null, "Wdh.");
                 }
             }
         }
     }
 
-    /** One card: title and newest value on top, then the course (or a line that there is none in this stretch). */
+    /**
+     * One card: title and newest value on top, then the course (or a line that there is none in this stretch); the
+     * chart's readout and its row write the values with {@code fmt} (null: with {@code decimals}) and {@code unit}.
+     */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
-                          List<History.Goal> goals, int decimals, String now) {
+                          List<History.Goal> goals, int decimals, String now, History.Format fmt, String unit) {
+        histCard(title, pts, second, scale, goals, decimals, now, null, new String[]{"Sys", "Dia"}, fmt, unit, true);
+    }
+
+    /**
+     * ... with a small muted line right under the head's value ({@code nowUnder}, e.g. the steps' "≈ 261 kcal (Gehen)"
+     * where the head is full; none when null or empty), the words of the legend under a chart of two series
+     * ({@code words}: first line, second line) and whether the two are one reading ({@code pair}: systolic and
+     * diastolic, "128/82") or two things (the steps and their mean: the readout names the second by its word).
+     */
+    private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
+                          List<History.Goal> goals, int decimals, String now, String nowUnder, String[] words,
+                          History.Format fmt, String unit, boolean pair) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(CARD, 12));
@@ -3022,6 +3154,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         v.setPadding(dp(8), 0, 0, 0);
         head.addView(v);
         card.addView(head);
+        if (nowUnder != null && !nowUnder.isEmpty()) {
+            TextView u = text(nowUnder, 12, MUTED, false);
+            u.setGravity(Gravity.END);
+            u.setMaxLines(1);
+            u.setEllipsize(TextUtils.TruncateAt.END);
+            card.addView(u, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         if (pts.isEmpty()) {
             TextView none = text("Keine Werte in diesem Zeitraum.", 13, MUTED, false);
             none.setPadding(0, dp(6), 0, dp(2));
@@ -3030,12 +3169,20 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
                     pal.scoreHigh, pal.scoreMid, pal.scoreLow);
             chart.setData(pts, scale, goals, decimals);
-            if (second != null) chart.setSecond(second, PHI);
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(150));
+            if (second != null) chart.setSecond(second, PHI, pair ? null : words[1]);
+            chart.setFormat(fmt, unit);
+            chart.setTipColor(BG);
+            // the big number shows the point a finger picks, in lambda, and springs back after (Doc, 02.12.2026)
+            chart.setOnPick(picked -> {
+                v.setText(picked == null ? now : picked);
+                v.setTextColor(picked == null ? TEXT : LAMBDA);
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(150) + chart.statsHeight());
             cp.topMargin = dp(6);
             card.addView(chart, cp);
             if (second != null) {   // which line is which: under the chart, in the lines' colours
-                SpannableString key = new SpannableString("●  Sys      ●  Dia");
+                SpannableString key = new SpannableString("●  " + words[0] + "      ●  " + words[1]);
                 key.setSpan(new ForegroundColorSpan(LAMBDA), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 int dia = key.toString().lastIndexOf('●');
                 key.setSpan(new ForegroundColorSpan(PHI), dia, dia + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -3860,7 +4007,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
                     pal.scoreHigh, pal.scoreMid, pal.scoreLow);
             chart.setData(points, scale, History.goals(key, profile), dec);
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(170));
+            chart.setFormat(null, unit);
+            chart.setTipColor(BG);
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(170) + chart.statsHeight());
             cp.topMargin = dp(6);
             box.addView(chart, cp);
             if (points.size() == 1) box.addView(text(TileInfo.FEW, 12, MUTED, false), sectionParams(2));
@@ -3899,6 +4049,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         box.addView(text(FitnessScore.DISCLAIMER, 12, MUTED, false), sectionParams(4));
 
         ScrollView scroll = new ScrollView(this);
+        scroll.setOnScrollChangeListener((sv, x, y, ox, oy) -> HistoryChart.letGoAll());
         scroll.addView(box);
         AlertDialog.Builder b = dialog(info.title).setView(scroll).setNegativeButton("Schließen", null);
         if (TileInfo.typedIn(key)) {
@@ -4010,61 +4161,700 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     private static final class Row extends RecyclerView.ViewHolder {
-        final TextView day, sub, extra;
+        final TextView day, sub;
         final DigitsView value;
+        /** only in a list row (newRow): the small second value right under the big one (pulse, mmol/L), else null */
+        final TextView under;
         /** only in a weigh-in row (newScaleRow): the fitness score behind the date and the edit pencil, else null */
         final TextView score;
         final ImageView edit;
 
-        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value) {
-            this(v, day, sub, extra, value, null, null);
+        Row(View v, TextView day, TextView sub, DigitsView value, TextView under) {
+            this(v, day, sub, value, under, null, null);
         }
 
-        Row(View v, TextView day, TextView sub, TextView extra, DigitsView value, TextView score, ImageView edit) {
+        Row(View v, TextView day, TextView sub, DigitsView value, TextView under, TextView score, ImageView edit) {
             super(v);
             this.day = day;
             this.sub = sub;
-            this.extra = extra;
             this.value = value;
+            this.under = under;
             this.score = score;
             this.edit = edit;
         }
     }
 
-    /** One row of either list: day and time (and the body values) on the left, the big value on the right. */
-    private Row newRow() {
+    /**
+     * One row of the lists of times, blood pressure and glucose - flat (Doc, 30.11.2026: "die Kacheln flacher ... den
+     * Puls mit rüber unter die Zahlen"): on the left the day with the time in one line ({@link #when}) and under it
+     * what else belongs to the reading (a note at its end); on the right the big value, as high as its digits need,
+     * in the room of {@code widest}, and a second value small right under it. Every line stays one line (oneLine), so
+     * all rows of a list are equally high ("Geht nie", Doc, 30.11.2026, about rows of different heights). The adapter
+     * shows or hides the second line and the small value for its whole list, never row by row.
+     */
+    private Row newRow(String widest) {
         LinearLayout v = new LinearLayout(this);
         v.setOrientation(LinearLayout.HORIZONTAL);
         v.setGravity(Gravity.CENTER_VERTICAL);
         v.setBackground(round(CARD, 12));
         // the rows use the width: date flush left, value flush right (Doc, 20.11.2026: "Das kann durchaus noch ein
         // bisschen nach links und rechts")
-        v.setPadding(dp(12), dp(10), dp(12), dp(10));
+        v.setPadding(dp(12), dp(8), dp(12), dp(8));
         RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
         v.setLayoutParams(lp);
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
-        TextView day = text("", 15, TEXT, false);
-        TextView sub = text("", 13, MUTED, false);
-        TextView extra = text("", 12, MUTED, false);
-        extra.setVisibility(View.GONE);
+        TextView day = oneLine(15, TEXT);
+        TextView sub = oneLine(13, MUTED);
+        sub.setVisibility(View.GONE);
         left.addView(day);
         left.addView(sub);
-        left.addView(extra);
         v.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout right = new LinearLayout(this);
+        right.setOrientation(LinearLayout.VERTICAL);
+        right.setGravity(Gravity.END);
+        right.setPadding(dp(10), 0, 0, 0);
         DigitsView value = new DigitsView(this, orbitron, 22, LAMBDA);   // the times stand digit under digit
         value.setGravity(Gravity.END);
-        value.setPadding(dp(10), 0, 0, 0);
-        v.addView(value);
-        return new Row(v, day, sub, extra, value);
+        value.setTight(true);
+        value.setReserve(widest);
+        right.addView(value, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView under = oneLine(12, MUTED);
+        under.setGravity(Gravity.END);
+        under.setVisibility(View.GONE);
+        right.addView(under, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        v.addView(right);
+        return new Row(v, day, sub, value, under);
+    }
+
+    /**
+     * A line of a list row that never wraps: one line, at most 2 sp smaller before it is cut with "…",
+     * and always as high as at its own size - a shrunk line must not make its row lower than the others.
+     */
+    private TextView oneLine(int sp, int color) {
+        TextView t = text("", sp, color, false);
+        t.setMaxLines(1);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        Paint.FontMetricsInt fm = t.getPaint().getFontMetricsInt();
+        t.setMinHeight(fm.bottom - fm.top);
+        t.setAutoSizeTextTypeUniformWithConfiguration(sp - 2, sp, 1, TypedValue.COMPLEX_UNIT_SP);
+        return t;
+    }
+
+    /**
+     * Today's steps anew for the "Schritte" tab: without Health Connect's permission the tab asks for it, with it
+     * today's steps and the days before (the mean per day comes from them, Steps.weekMean). Only the sums per day leave
+     * the phone - Sync sends them to the private storage (StepDays).
+     */
+    private void refreshSteps() {
+        if (stepsBig == null) return;
+        if (!Steps.supported()) {
+            paintStepsHead();
+            return;
+        }
+        if (!Steps.allowed(this)) {
+            paintStepsHead();
+            paintStepsAsk();
+            return;
+        }
+        stepsReadAt = System.currentTimeMillis();
+        Steps.read(this, getMainExecutor(), new Steps.Callback() {
+            @Override
+            public void onSteps(long today, Instant at, Instant until) {
+                stepsProblem = null;
+                stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
+                keepToday(today, at);
+                paintSteps();
+                readStepDays();   // and the days before, for the list of the "Schritte" tab
+            }
+
+            @Override
+            public void onStepsFailed(String why) {
+                stepsProblem = why;
+                paintStepsHead();
+            }
+        });
+        paintStepsAsk();
+    }
+
+    /**
+     * Today's number from LiveSteps: Health Connect's sum plus what the step sensors counted since - into the
+     * "Schritte" tab (its big number and today's row of the list) and the fireworks.
+     */
+    private void paintSteps() {
+        if (stepsBig == null) return;
+        long n = stepsLive.shown(System.currentTimeMillis());
+        if (n < 0) return;   // Health Connect has not answered yet
+        stepsShown = n;
+        paintStepsHead();
+        // today's row of the tab's list counts along with the big number
+        if (tab == TAB_STEPS && stepsAdapter != null) {
+            if (!stepRows.isEmpty() && stepRows.get(0).date.equals(LocalDate.now())) stepsAdapter.notifyItemChanged(0);
+            else relistStepDays();
+        }
+        // over 10,000 while the steps are on screen: the small fireworks (once a day, StepFireworks)
+        celebrate(stepParty.shown(n, LocalDate.now(), stepsOnScreen()));
+    }
+
+    /** The fireworks gone at once, also one still waiting for its layout. */
+    private void stopFireworks() {
+        fireworksWaiting = null;
+        if (fireworks != null) fireworks.stop();
+    }
+
+    /** What of the steps is on screen now: the "Schritte" tab's number or nothing (StepFireworks). */
+    private int stepsOnScreen() {
+        if (!resumed) return StepFireworks.NONE;
+        if (tab == TAB_STEPS && onScreen(stepsBig)) return StepFireworks.TAB;
+        return StepFireworks.NONE;
+    }
+
+    /**
+     * Shown and at least partly inside the window. Not laid out yet counts as on screen: on a fresh start Health
+     * Connect may answer before the first frame, and the fireworks wait for the layout anyway (fireworksAround) - else
+     * they would wait for the next step or minute.
+     */
+    private static boolean onScreen(View v) {
+        if (v == null || !v.isShown()) return false;
+        return !v.isLaidOut() || v.getGlobalVisibleRect(new Rect());
+    }
+
+    /**
+     * The small fireworks where StepFireworks said (Doc, 01.12.2026: "Bei 10.000 ... kleine Mini-Feuerwerke"): around
+     * the big number of the "Schritte" tab, about 2.5 s, once - and the day is kept, so they come again only tomorrow.
+     */
+    private void celebrate(int where) {
+        if (where == StepFireworks.NONE) return;
+        prefs.edit().putString(StepFireworks.KEY, stepParty.stored()).apply();
+        fireworksAround(stepsBig, 34);   // up over the label, down over km and kcal
+    }
+
+    /**
+     * Plays the fireworks with their bursts in the box of {@code target}, {@code growDp} higher and lower - as soon as
+     * the target is laid out (a tab that has just been opened is measured only before its next frame).
+     */
+    private void fireworksAround(View target, int growDp) {
+        if (fireworks == null || pagesBox == null || target == null) return;
+        if (!target.isLaidOut() || target.isLayoutRequested()) {
+            fireworksWaiting = target;
+            target.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    target.getViewTreeObserver().removeOnPreDrawListener(this);
+                    // not when the tab was left or DocFit went to the background meanwhile
+                    if (fireworksWaiting == target && target.isLaidOut()) fireworksAround(target, growDp);
+                    return true;
+                }
+            });
+            return;
+        }
+        fireworksWaiting = null;
+        int[] at = new int[2], box = new int[2];
+        target.getLocationInWindow(at);
+        pagesBox.getLocationInWindow(box);
+        float left = at[0] - box[0], top = at[1] - box[1];
+        fireworks.play(left, top - dp(growDp), left + target.getWidth(), top + target.getHeight() + dp(growDp),
+                pal.sparks);
+    }
+
+    /** Health Connect's sum anew, without the days before and quietly: a failure leaves the number as it is. */
+    private void rereadSteps() {
+        stepsReadAt = System.currentTimeMillis();
+        Steps.read(this, getMainExecutor(), new Steps.Callback() {
+            @Override
+            public void onSteps(long today, Instant at, Instant until) {
+                stepsLive.healthConnect(at.toEpochMilli(), today, until.toEpochMilli());
+                keepToday(today, at);
+                paintSteps();
+            }
+
+            @Override
+            public void onStepsFailed(String why) {
+                // the next minute tries again; the sensors count on meanwhile
+            }
+        });
+    }
+
+    /**
+     * Once a minute while the "Schritte" tab is on screen: Health Connect again - after midnight with the days
+     * before (the finished day into the list, the mean per day moves on with it).
+     */
+    private final Runnable stepsTick = new Runnable() {
+        @Override
+        public void run() {
+            if (!stepsLiveOn) return;
+            long now = System.currentTimeMillis();
+            if (now - stepsReadAt >= STEPS_REREAD_MIN_MS) {   // not right after a read (resume, tap)
+                if (stepsLive.hasDay(now)) rereadSteps();
+                else refreshSteps();   // a new day: the days before and their mean move on too
+            }
+            ui.removeCallbacks(this);
+            ui.postDelayed(this, STEPS_REREAD_MS);
+        }
+    };
+
+    /**
+     * The steps count along only while DocFit is in front with the "Schritte" tab (no longer on the stopwatch tab,
+     * Doc 02.12.2026), Health Connect's permission granted: Health Connect once a minute, the step sensors with
+     * Android's "Körperliche Aktivitäten" - else off.
+     */
+    private void updateStepsLive() {
+        if (!resumed || tab != TAB_STEPS || stepsBig == null || !Steps.allowed(this)) {
+            stopStepsLive();
+            return;
+        }
+        if (!stepsLiveOn) {
+            stepsLiveOn = true;
+            ui.post(stepsTick);   // on a tab change reads at once, on resume refreshSteps has just read
+        }
+        if (!stepSensorsOn && stepSensorAllowed()) {
+            Sensor counter = stepSensor(Sensor.TYPE_STEP_COUNTER);
+            if (counter == null) return;
+            // no batching (latency 0): the counter reports within seconds, the detector each step at once
+            try {
+                stepSensorsOn = sensors.registerListener(stepListener, counter, SensorManager.SENSOR_DELAY_NORMAL, 0);
+                Sensor detector = stepSensor(Sensor.TYPE_STEP_DETECTOR);
+                if (stepSensorsOn && detector != null) {
+                    sensors.registerListener(stepListener, detector, SensorManager.SENSOR_DELAY_NORMAL, 0);
+                }
+            } catch (SecurityException e) {
+                stepSensorsOn = false;   // the permission was taken back meanwhile
+            }
+        }
+    }
+
+    private void stopStepsLive() {
+        stepsLiveOn = false;
+        ui.removeCallbacks(stepsTick);
+        if (stepSensorsOn) sensors.unregisterListener(stepListener);
+        stepSensorsOn = false;
+        stepsLive.sensorsOff();
+    }
+
+    private final SensorEventListener stepListener = new SensorEventListener() {
+        @Override
+        public void onSensorChanged(SensorEvent e) {
+            // the event's time (elapsed realtime) on the wall clock - the counter's is the moment of its last step
+            long now = System.currentTimeMillis();
+            long at = now - (SystemClock.elapsedRealtimeNanos() - e.timestamp) / 1_000_000L;
+            if (at > now || at < now - LiveSteps.KEEP_MS) at = now;
+            if (e.sensor.getType() == Sensor.TYPE_STEP_COUNTER) stepsLive.counter(at, e.values[0]);
+            else stepsLive.step();
+            paintSteps();
+        }
+
+        @Override
+        public void onAccuracyChanged(Sensor sensor, int accuracy) {
+        }
+    };
+
+    private Sensor stepSensor(int type) {
+        if (sensors == null) sensors = getSystemService(SensorManager.class);
+        return sensors == null ? null : sensors.getDefaultSensor(type);
+    }
+
+    private boolean stepSensorAllowed() {
+        return checkSelfPermission(Manifest.permission.ACTIVITY_RECOGNITION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** The phone has a step counter, Health Connect is granted, only "Körperliche Aktivitäten" is missing. */
+    private boolean stepSensorMissing() {
+        return Steps.allowed(this) && !stepSensorAllowed() && stepSensor(Sensor.TYPE_STEP_COUNTER) != null;
+    }
+
+    /**
+     * Asks Android for "Körperliche Aktivitäten" (the step sensors) - after two "no"s Android no longer asks, then
+     * DocFit's page in the settings (Berechtigungen › Körperliche Aktivitäten).
+     */
+    private void askActivity() {
+        if (asking) return;
+        if (prefs.getBoolean("activityAsked", false)
+                && !shouldShowRequestPermissionRationale(Manifest.permission.ACTIVITY_RECOGNITION)) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", getPackageName(), null)));
+                return;
+            } catch (ActivityNotFoundException e) {
+                // no settings app: ask once more below
+            }
+        }
+        prefs.edit().putBoolean("activityAsked", true).apply();
+        asking = true;
+        requestPermissions(new String[]{Manifest.permission.ACTIVITY_RECOGNITION}, ASK_ACTIVITY);
+    }
+
+    /**
+     * A tap on the big number of the "Schritte" tab: with the permission it reads again - or, while the step sensors
+     * are not granted, asks for them; without, the first time Android's Health Connect dialog (Doc answers it
+     * himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog only once.
+     */
+    private void onStepsTapped() {
+        if (!Steps.supported()) return;
+        if (Steps.allowed(this)) {
+            if (stepSensorMissing()) askActivity();
+            else refreshSteps();
+            return;
+        }
+        askHealthConnect();
+    }
+
+    /**
+     * Health Connect's permission for the steps: the first time Android's Health Connect dialog (Doc answers it
+     * himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog only once.
+     */
+    private void askHealthConnect() {
+        if (asking) return;
+        if (prefs.getBoolean("stepsAsked", false)) {
+            try {
+                startActivity(new Intent(android.health.connect.HealthConnectManager.ACTION_MANAGE_HEALTH_PERMISSIONS)
+                        .putExtra(Intent.EXTRA_PACKAGE_NAME, getPackageName()));
+                return;
+            } catch (ActivityNotFoundException e) {
+                // no such page on this phone: ask once more below
+            }
+        }
+        prefs.edit().putBoolean("stepsAsked", true).apply();
+        asking = true;
+        requestPermissions(new String[]{Steps.PERMISSION}, ASK_STEPS);
+    }
+
+    // ---------- the "Schritte" tab ----------
+
+    /**
+     * The "Schritte" tab (Doc, 30.11.2026: "Mach bitte eine extra Rubrik oben ... Mach da ein extra für Schrittzähler.
+     * Dass wir die sozusagen pro Tag sammeln, wie in den anderen Karten"): while a permission is missing a card that
+     * asks for it in plain words with a big button (the small "· tippen = live" on the former step tile was overlooked,
+     * so Android never asked); today's steps big - counting along with LiveSteps -, the goal and the mean of the seven
+     * days before under it; then one row per day, newest first, in the list rows' shape (StepDays). The step tile on
+     * the stopwatch tab is gone (Doc, 02.12.2026: "Wir haben ja jetzt dafür eine eigene Rubrik.").
+     */
+    private View buildStepsPage() {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+
+        // the request: a card with a lambda-orange frame, what is missing and why, and one button
+        LinearLayout ask = new LinearLayout(this);
+        ask.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable askBg = round(CARD, 12);
+        askBg.setStroke(dp(2), LAMBDA);
+        ask.setBackground(askBg);
+        ask.setPadding(dp(14), dp(12), dp(14), dp(14));
+        stepsAskTitle = text("", 15, LAMBDA, true);
+        ask.addView(stepsAskTitle);
+        stepsAskText = text("", 14, TEXT, false);
+        stepsAskText.setLineSpacing(0, 1.15f);
+        stepsAskText.setPadding(0, dp(6), 0, 0);
+        ask.addView(stepsAskText);
+        stepsAskBtn = button("", pal.chipOn);
+        stepsAskBtn.setTextColor(pal.chipOnInk);
+        stepsAskBtn.setMaxLines(2);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        stepsAskBtn.setMinHeight(dp(52));
+        ask.addView(stepsAskBtn, lp);
+        ask.setVisibility(View.GONE);
+        stepsAsk = ask;
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        page.addView(ask, lp);
+
+        // today: the label, the number big (red over orange to green at the goal, Palette.stepInk), goal and mean
+        TextView label = text("SCHRITTE HEUTE", 13, MUTED, true);
+        label.setLetterSpacing(0.12f);
+        label.setGravity(Gravity.CENTER);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(20);
+        page.addView(label, lp);
+        stepsBig = new DigitsView(this, orbitron, 64, LAMBDA);   // drawn smaller by itself where 12.345 would not fit
+        stepsBig.setText("–");
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(6);
+        page.addView(stepsBig, lp);
+        // the distance under it, from the step length of the profile ("≈ 5,3 km"); gone without a height
+        stepsKm = text("", 16, TEXT, false);
+        stepsKm.setGravity(Gravity.CENTER);
+        stepsKm.setMaxLines(1);
+        stepsKm.setVisibility(View.GONE);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(2);
+        page.addView(stepsKm, lp);
+        // the walking's kcal under the distance ("≈ 261 kcal (Gehen)", Steps.kcal), or what is missing for them
+        stepsKcal = text("", 16, TEXT, false);
+        stepsKcal.setGravity(Gravity.CENTER);
+        stepsKcal.setMaxLines(2);
+        stepsKcal.setVisibility(View.GONE);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(2);
+        page.addView(stepsKcal, lp);
+        stepsLine = text("", 14, MUTED, false);
+        stepsLine.setGravity(Gravity.CENTER);
+        stepsLine.setMaxLines(2);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(4);
+        page.addView(stepsLine, lp);
+        stepsBig.setOnClickListener(v -> onStepsTapped());   // read again (or ask)
+
+        page.addView(sectionHead("TAGE", null, null), headParams());
+
+        // the days: no swipe to delete - Health Connect would bring a recent day back at the next read anyway
+        stepsAdapter = new StepsAdapter();
+        RecyclerView rv = new RecyclerView(this);
+        rv.setLayoutManager(new LinearLayoutManager(this));
+        rv.setAdapter(stepsAdapter);
+        rv.setPadding(0, 0, 0, dp(64));
+        rv.setClipToPadding(false);
+        stepsDaysEmpty = emptyText("Noch keine Tage gesammelt.");
+        page.addView(listBox(rv, stepsDaysEmpty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        relistStepDays();
+        paintStepsHead();
+        paintStepsAsk();
+        return page;
+    }
+
+    /** The big number of the "Schritte" tab and the line under it, from LiveSteps (or the kept day). */
+    private void paintStepsHead() {
+        if (stepsBig == null) return;
+        String goal = "Ziel " + Steps.number(Steps.GOAL);
+        stepsKm.setVisibility(View.GONE);
+        stepsKcal.setVisibility(View.GONE);
+        if (!Steps.supported()) {
+            stepsBig.setText("–");
+            stepsBig.setTextColor(MUTED);
+            stepsBig.setGlitter(null);
+            stepsLine.setText("Schritte erst ab Android 14");
+            return;
+        }
+        if (!Steps.allowed(this)) {
+            stepsBig.setText("–");
+            stepsBig.setTextColor(MUTED);
+            stepsBig.setGlitter(null);
+            stepsLine.setText(goal);
+            return;
+        }
+        long n = stepsShown >= 0 ? stepsShown : stepDays.get(LocalDate.now());
+        String km = n >= 0 ? Steps.kmText(n, stepLength()) : "";
+        stepsKm.setText(km);
+        stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
+        if (n >= 0) {   // the kcal, or - without a weight or a height - a muted word on what is missing
+            double kg = stepKg(LocalDate.now());
+            String kcal = Steps.kcalLabelled(n, stepLength(), kg);
+            boolean hint = kcal.isEmpty();
+            stepsKcal.setText(hint ? Steps.kcalHint(stepLength(), kg) : kcal);
+            stepsKcal.setTextColor(hint ? MUTED : TEXT);
+            stepsKcal.setTextSize(TypedValue.COMPLEX_UNIT_SP, hint ? 14 : 16);
+            stepsKcal.setVisibility(stepsKcal.getText().length() == 0 ? View.GONE : View.VISIBLE);
+        }
+        stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
+        stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
+        stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
+        // the mean per day of the last seven days, today with them (Doc, 02.12.2026: "Ne, macht er
+        // Tagesdurchschnitt"), from the days of the list and only those with steps (Steps.weekMean); none yet: only
+        // the goal. Two lines at most, never cut (stepsLine)
+        long mean = stepDays.weekMean(LocalDate.now());
+        stepsLine.setText(stepsProblem != null ? stepsProblem
+                : mean < 0 ? goal : goal + " · Tagesdurchschnitt " + Steps.number(mean));
+    }
+
+    /**
+     * The request card: shown while Health Connect's permission for the steps is missing, or - with it - Android's
+     * "Körperliche Aktivitäten" (the step sensors, counting live); gone when both are there.
+     */
+    private void paintStepsAsk() {
+        if (stepsAsk == null) return;
+        if (Steps.supported() && !Steps.allowed(this)) {
+            stepsAskTitle.setText("Schritte freigeben");
+            stepsAskText.setText("DocFit liest die Schritte aus Health Connect. Dafür braucht es dort die Freigabe "
+                    + "„Schritte“ – die Summe je Tag bleibt auf diesem Phone und in deiner privaten Ablage.");
+            stepsAskBtn.setText("Health Connect freigeben");
+            stepsAskBtn.setOnClickListener(v -> askHealthConnect());
+            stepsAsk.setVisibility(View.VISIBLE);
+        } else if (stepSensorMissing()) {
+            stepsAskTitle.setText("Live mitzählen freigeben");
+            stepsAskText.setText("Damit die Zahl beim Gehen sofort mitläuft, braucht DocFit Androids Freigabe "
+                    + "„Körperliche Aktivitäten“. Ohne sie kommen die Schritte erst mit Health Connect, bis zu einer "
+                    + "Minute später.");
+            stepsAskBtn.setText("Körperliche Aktivitäten freigeben");
+            stepsAskBtn.setOnClickListener(v -> askActivity());
+            stepsAsk.setVisibility(View.VISIBLE);
+        } else {
+            stepsAsk.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * The first time the "Schritte" tab opens with a permission missing, Android's own question comes at once - only
+     * while Android would still show it (not after its "no"s); the card stays for later.
+     */
+    private void askStepsOnce() {
+        if (!resumed || asking || tab != TAB_STEPS || prefs.getBoolean("stepsTabAsked", false)) return;
+        if (Steps.supported() && !Steps.allowed(this)) {
+            if (prefs.getBoolean("stepsAsked", false)) return;   // Health Connect asks only once
+            prefs.edit().putBoolean("stepsTabAsked", true).apply();
+            askHealthConnect();
+        } else if (stepSensorMissing()) {
+            if (prefs.getBoolean("activityAsked", false)
+                    && !shouldShowRequestPermissionRationale(Manifest.permission.ACTIVITY_RECOGNITION)) return;
+            prefs.edit().putBoolean("stepsTabAsked", true).apply();
+            askActivity();
+        }
+    }
+
+    /** Health Connect's answer for today goes into the list of days (the running day: replaced by every read). */
+    private void keepToday(long today, Instant at) {
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate day = StepDays.dayOf(at.toEpochMilli(), zone);
+        if (stepDays.put(day, today, LocalDate.now(zone))) saveStepDays();
+    }
+
+    /**
+     * The finished days from Health Connect (StepDays.toRead: once a day 30 days back, else the two days before) -
+     * after today's read, while DocFit is open, never in the background.
+     */
+    private void readStepDays() {
+        if (stepDaysReading || !Steps.allowed(this)) return;
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate today = LocalDate.now(zone);
+        String lastFull = prefs.getString("stepDaysFull", null);
+        List<LocalDate> days = StepDays.toRead(today, lastFull);
+        boolean full = StepDays.isFull(today, lastFull);
+        stepDaysReading = true;
+        Steps.readDays(this, getMainExecutor(), days, zone, read -> {
+            stepDaysReading = false;
+            boolean changed = false;
+            for (java.util.Map.Entry<LocalDate, Long> e : read.entrySet()) {
+                changed |= stepDays.put(e.getKey(), e.getValue(), today);
+            }
+            if (full && !read.isEmpty()) prefs.edit().putString("stepDaysFull", today.toString()).apply();
+            if (changed) {
+                saveStepDays();
+                relistStepDays();
+                paintStepsHead();   // the mean per day comes from these days
+                if (tab == TAB_HIST) refreshHist();
+            }
+        });
+    }
+
+    private void saveStepDays() {
+        prefs.edit().putString(StepDays.KEY, stepDays.format()).apply();
+    }
+
+    /** The rows of the tab's list anew: the stored days, newest first, today on top as soon as it is known. */
+    private void relistStepDays() {
+        if (stepsAdapter == null) return;
+        stepRows.clear();
+        stepRows.addAll(stepDays.newestFirst());
+        LocalDate today = LocalDate.now();
+        if (stepsShown >= 0 && (stepRows.isEmpty() || !stepRows.get(0).date.equals(today))) {
+            stepRows.add(0, new StepDays.Day(today, stepsShown));
+        }
+        stepsAdapter.notifyDataSetChanged();
+        if (stepsDaysEmpty != null) stepsDaysEmpty.setVisibility(stepRows.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * The head of the steps card in "Verlauf": the newest day's steps and, with a height in the profile, its km (its
+     * kcal go in the small line under it - the head has no room for them).
+     */
+    private String stepsHead(long n) {
+        String km = Steps.kmText(n, stepLength());
+        return Steps.number(n) + (km.isEmpty() ? "" : " · " + km);
+    }
+
+    /** The step length in metres from Doc's profile (the phone's steps are his); 0 without a height - no distance. */
+    private double stepLength() {
+        return Steps.stepLength(profiles[0]);
+    }
+
+    /** Doc's weight on {@code day} for the kcal of his steps, from his weigh-ins (Steps.weightOn); 0 without any. */
+    private double stepKg(LocalDate day) {
+        return lists[0] == null ? 0 : Steps.weightOn(lists[0].all(), day, ZoneId.systemDefault());
+    }
+
+    /** "✦ text" with the star in the glitter's gold (Palette glitter) - a day of the list that reached the goal. */
+    private CharSequence goldStar(String text) {
+        SpannableString s = new SpannableString("✦ " + text);
+        s.setSpan(new ForegroundColorSpan(pal.glitter[0]), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
+    }
+
+    /** "head tail" with the tail in the muted ink - a quiet extra at the end of a line. */
+    private CharSequence muteTail(String head, String tail) {
+        SpannableString s = new SpannableString(head + tail);
+        s.setSpan(new ForegroundColorSpan(MUTED), head.length(), s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
+    }
+
+    /** Today's number as shown (Health Connect's sum plus the step sensors), else the stored one; -1 when unknown. */
+    private long stepsToday() {
+        return Math.max(stepsShown, stepDays.get(LocalDate.now()));
+    }
+
+    /**
+     * One day of the "Schritte" tab: the date (today "· heute"), under it "Ziel erreicht" in phi green or how much of
+     * the goal it reached, on the right the steps - from red over orange to green at the goal, as the big number - and
+     * small under them the distance ("≈ 5,3 km", from the profile's height; none without it) and the walking's kcal
+     * ("≈ 261 kcal", net, Steps.kcal; none without a weigh-in).
+     */
+    private final class StepsAdapter extends RecyclerView.Adapter<Row> {
+        @NonNull
+        @Override
+        public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+            Row r = newRow("00.000");
+            r.sub.setVisibility(View.VISIBLE);
+            return r;
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull Row r, int i) {
+            StepDays.Day d = stepRows.get(i);
+            boolean today = d.date.equals(LocalDate.now());
+            long n = today ? Math.max(d.steps, stepsShown) : d.steps;
+            long at = d.date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+            r.day.setText(Times.day(at) + (today ? " · heute" : ""));
+            boolean reached = Steps.reached(n);
+            // a reached day: a small gold star before "Ziel erreicht" - the quiet echo of the glitter, no animation
+            r.sub.setText(reached ? goldStar("Ziel erreicht") : Steps.ofGoal(n) + " % vom Ziel");
+            r.sub.setTextColor(reached ? PHI : MUTED);
+            r.value.setText(Steps.number(n));
+            r.value.setTextColor(pal.stepInk(n));
+            // the day's distance and its walking kcal small under the steps ("≈ 7,5 km · ≈ 261 kcal") - the km for the
+            // whole list or not at all (no height in the profile), the kcal only with a weigh-in (the weight of that day)
+            String km = Steps.kmText(n, stepLength());
+            String kcal = Steps.kcalText(n, stepLength(), stepKg(d.date));
+            r.under.setText(km.isEmpty() || kcal.isEmpty() ? km : km + " · " + kcal);
+            r.under.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+
+        @Override
+        public int getItemCount() {
+            return stepRows.size();
+        }
+    }
+
+    /** A tap on a row with a note shows the whole note - in the row it may stand shortened at the end of its line. */
+    private void showNote(String note) {
+        if (note != null && !note.isEmpty()) Toast.makeText(this, note, Toast.LENGTH_LONG).show();
+    }
+
+    /** "head · note", with the note muted like the line - for the end of a row's second line. */
+    private static CharSequence withNote(CharSequence head, String note) {
+        if (note == null || note.isEmpty()) return head;
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(head);
+        b.append(" · ").append(note);
+        return b;
+    }
+
+    /** The first line of a list row: "Mo 30.11.2026 · 06:01". */
+    private static String when(long t) {
+        return Times.day(t) + " · " + Times.clock(t);
     }
 
     private final class WatchAdapter extends RecyclerView.Adapter<Row> {
         @NonNull
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            Row r = newRow();
+            Row r = newRow(null);   // the room for the value follows the row (bound to times or to sets)
             r.itemView.setOnClickListener(v -> pickRun(r.getBindingAdapterPosition()));
             return r;
         }
@@ -4075,16 +4865,20 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             GradientDrawable bg = round(CARD, 12);
             if (e.start == pickedRun) bg.setStroke(dp(2), LAMBDA);   // the selected time
             r.itemView.setBackground(bg);
-            r.day.setText(Times.day(e.start));
-            // the exercise stands in the list's head, so a row no longer repeats it (one list per exercise)
+            // the day with the start (or, for a set, the moment it was entered); the exercise stands in the list's
+            // head, so a row no longer repeats it (one list per exercise)
+            r.day.setText(when(e.start));
             if (e.isCounted()) {
-                // a set: its move and the weight in front of the time it was entered, "12 ×" right
-                r.sub.setText((e.move.isEmpty() ? "" : e.move + " · ") + (e.kg > 0 ? Entries.kgText(e.kg) + " · " : "")
-                        + Times.clock(e.start) + " Uhr");
+                // a set: its move and the weight under the day, "12 ×" right; the line stays even when empty, so every
+                // row of the list of sets is as high as the others
+                r.sub.setText((e.move.isEmpty() ? "" : e.move) + (e.kg > 0 ? (e.move.isEmpty() ? "" : " · ") + Entries.kgText(e.kg) : ""));
+                r.sub.setVisibility(View.VISIBLE);
+                r.value.setReserve("00 ×");
                 r.value.setText(e.reps + " ×");
                 return;
             }
-            r.sub.setText("Start " + Times.clock(e.start) + " Uhr");
+            r.sub.setVisibility(View.GONE);   // a time: one line, the day with the start
+            r.value.setReserve("00:00");
             r.value.setText(Times.duration(e.duration));
         }
 
@@ -4098,10 +4892,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @NonNull
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            Row r = newRow();
+            Row r = newRow("000 mg/dL");
+            r.sub.setVisibility(View.VISIBLE);
+            r.under.setVisibility(View.VISIBLE);
             r.itemView.setOnLongClickListener(v -> {   // long press deletes, with "Rückgängig"
                 deleteGlucose(r.getBindingAdapterPosition());
                 return true;
+            });
+            r.itemView.setOnClickListener(v -> {
+                int at = r.getBindingAdapterPosition();
+                if (at >= 0 && at < glucoses.size()) showNote(glucoses.get(at).note);
             });
             return r;
         }
@@ -4111,9 +4911,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             Glucoses.Reading g = glucoses.get(i);
             Glucoses.Category c = Glucoses.category(g.mgdl, g.context);
             int k = Glucoses.contextIndex(g.context);
-            r.day.setText(Times.day(g.time));
-            // time, context, where it came from, and - where there are limits - the reading in its colour
-            String head = Times.clock(g.time) + " Uhr · " + (k >= 0 ? Glucoses.CONTEXT_WORDS[k] : "") + " · Hand";
+            r.day.setText(when(g.time));
+            // the context and - where there are limits - the reading in its colour; where it came from only when that
+            // tells something (every value is typed in so far, "Hand" in each row only took room - 30.11.2026)
+            String head = (k >= 0 ? Glucoses.CONTEXT_WORDS[k] : "") + (Glucoses.HAND.equals(g.source) ? "" : " · Messgerät");
             String word = c == Glucoses.Category.NORMAL ? "normal" : c == Glucoses.Category.RAISED ? "erhöht"
                     : c == Glucoses.Category.HIGH ? "hoch" : "";
             SpannableString sp = new SpannableString(word.isEmpty() ? head : head + " · " + word);
@@ -4121,12 +4922,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 sp.setSpan(new ForegroundColorSpan(gluColor(c)), sp.length() - word.length(), sp.length(),
                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
-            r.sub.setText(sp);
-            // always both units (Doc: the meter says mmol/L, he thinks in mg/dL)
-            r.extra.setText(Glucoses.both(g.mgdl) + (g.note.isEmpty() ? "" : " · " + g.note));
-            r.extra.setVisibility(View.VISIBLE);
+            r.sub.setText(withNote(sp, g.note));
+            // always both units (Doc: the meter says mmol/L, he thinks in mg/dL): mmol/L small under the mg/dL
             r.value.setText(g.mgdl + " mg/dL");
             r.value.setTextColor(gluColor(c));
+            r.under.setText(Glucoses.mmol(g.mgdl));
         }
 
         @Override
@@ -4139,10 +4939,16 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @NonNull
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            Row r = newRow();
+            Row r = newRow("000/000");
+            r.sub.setVisibility(View.VISIBLE);
+            r.under.setVisibility(View.VISIBLE);
             r.itemView.setOnLongClickListener(v -> {   // long press deletes too, with "Rückgängig"
                 deletePressure(r.getBindingAdapterPosition());
                 return true;
+            });
+            r.itemView.setOnClickListener(v -> {
+                int at = r.getBindingAdapterPosition();
+                if (at >= 0 && at < pressures.size()) showNote(pressures.get(at).note);
             });
             return r;
         }
@@ -4151,18 +4957,15 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         public void onBindViewHolder(@NonNull Row r, int i) {
             Pressures.Reading b = pressures.get(i);
             Pressures.Category c = Pressures.category(b.sys, b.dia);
-            r.day.setText(Times.day(b.time));
-            // time, where it came from, and the category in its colour
-            String source = Pressures.OMRON.equals(b.source) ? "Omron" : "Hand";
-            String head = Times.clock(b.time) + " Uhr · " + source + " · ";
+            r.day.setText(when(b.time));
+            // where it came from and the category in its colour; the pulse small under the numbers (Doc, 30.11.2026)
+            String head = (Pressures.OMRON.equals(b.source) ? "Omron" : "Hand") + " · ";
             SpannableString sp = new SpannableString(head + c.word);
             sp.setSpan(new ForegroundColorSpan(bpColor(c)), head.length(), sp.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            r.sub.setText(sp);
-            String extra = (b.pulse > 0 ? "Puls " + b.pulse : "") + (b.note.isEmpty() ? "" : (b.pulse > 0 ? " · " : "") + b.note);
-            r.extra.setText(extra);
-            r.extra.setVisibility(extra.isEmpty() ? View.GONE : View.VISIBLE);
+            r.sub.setText(withNote(sp, b.note));   // the Omron's note ("Bewegung beim Messen") at the line's end
             r.value.setText(b.sys + "/" + b.dia);
             r.value.setTextColor(bpColor(c));
+            r.under.setText(b.pulse > 0 ? "Puls " + b.pulse : "");   // empty, not gone: every row alike
         }
 
         @Override
@@ -4172,58 +4975,57 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     /**
-     * One weigh-in of MESSUNGEN (Doc, 23.11.2026: "oben rechts in der Zeile, wo der Tag und das Datum steht, rechts
-     * eine Taste 'Edit' ... Und hinter das Datum die jeweilige Note, also '7 fit', in der entsprechenden Farbe"): on top
-     * the day, its score and at the right end the edit pencil (24 dp in a 48 dp touch target, its right edge on the
-     * weight's); below the time and the body values on the left, the weight on the right. The same card, padding and
-     * texts as newRow.
+     * One weigh-in of MESSUNGEN, flat like the other lists (Doc, 30.11.2026: "auch die Kacheln für das Gewicht flacher
+     * machen"): on top the day with the time, the score behind it ("7 fit" in its colour, Doc, 23.11.2026) and at the
+     * right end the edit pencil (24 dp, its touch target 48 dp around it, its right edge on the weight's); below fat
+     * and waist on the left, the weight on the right in the room of "000,00 kg" - every line one line, so every row
+     * is as high as the others. Water, muscle and hip stand in the tiles above, a tap on the row shows them there.
      */
     private Row newScaleRow() {
         LinearLayout v = new LinearLayout(this);
         v.setOrientation(LinearLayout.VERTICAL);
         v.setBackground(round(CARD, 12));
-        v.setPadding(dp(12), 0, dp(12), dp(10));   // no top padding: the 48 dp pencil row gives the air above the day
-        v.setClipToPadding(false);                 // the pencil's touch target reaches into the right padding
+        v.setPadding(dp(12), dp(8), dp(12), dp(8));
         RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
         v.setLayoutParams(lp);
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView day = text("", 15, TEXT, false);
-        TextView score = text("", 15, TEXT, false);
+        TextView day = oneLine(15, TEXT);
+        TextView score = oneLine(15, TEXT);
         score.setTypeface(score.getTypeface(), Typeface.BOLD);
-        score.setPadding(dp(10), 0, 0, 0);
-        score.setMaxLines(1);
-        score.setEllipsize(TextUtils.TruncateAt.END);
-        top.addView(day);
+        score.setPadding(dp(10), 0, dp(8), 0);
+        top.addView(day, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         top.addView(score, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ImageView edit = new ImageView(this);
         edit.setImageResource(R.drawable.ic_edit);
         edit.setColorFilter(pal.iconIdle);
-        edit.setPadding(dp(12), dp(12), dp(12), dp(12));
         edit.setContentDescription("Bauch und Hüfte eintragen");
-        top.addView(edit, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.rightMargin = -dp(12);   // the 48 dp target ends at the card's edge, the 24 dp pencil above the weight's end
-        v.addView(top, tp);
+        top.addView(edit, new LinearLayout.LayoutParams(dp(24), dp(24)));
+        v.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.HORIZONTAL);
         body.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout left = new LinearLayout(this);
-        left.setOrientation(LinearLayout.VERTICAL);
-        TextView sub = text("", 13, MUTED, false);
-        TextView extra = text("", 12, MUTED, false);
-        extra.setVisibility(View.GONE);
-        left.addView(sub);
-        left.addView(extra);
-        body.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        DigitsView value = new DigitsView(this, orbitron, 22, LAMBDA);
+        TextView sub = oneLine(13, MUTED);
+        body.addView(sub, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        DigitsView value = new DigitsView(this, orbitron, 20, LAMBDA);
         value.setGravity(Gravity.END);
         value.setPadding(dp(10), 0, 0, 0);
+        value.setTight(true);
+        value.setReserve("000,00 kg");
         body.addView(value);
         v.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return new Row(v, day, sub, extra, value, score, edit);
+        // the pencil stays easy to hit although its line is only as high as the text: 48 dp around the 24 dp icon
+        v.addOnLayoutChangeListener((x, l, t, r, b, ol, ot, or, ob) -> {
+            Rect hit = new Rect();
+            edit.getHitRect(hit);
+            hit.offset(top.getLeft(), top.getTop());
+            int grow = (dp(48) - dp(24)) / 2;
+            hit.inset(-grow, -grow);
+            v.setTouchDelegate(new TouchDelegate(hit, edit));
+        });
+        return new Row(v, day, sub, value, null, score, edit);
     }
 
     private final class ScaleAdapter extends RecyclerView.Adapter<Row> {
@@ -4231,7 +5033,6 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @Override
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int type) {
             Row r = newScaleRow();
-            r.value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
             // a tap shows this weigh-in in the card, a long press enters its waist and hip (Doc, 23.11.2026: "Das müssen
             // wir auf langes Klicken machen - wenn es nur klickt, würde ich gerne oben die Werte sehen"), and so does
             // the pencil ("Long Press identisch"); the row answers with a ripple, its background is set in
@@ -4256,22 +5057,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             int ink = (MUTED & 0x00FFFFFF) | 0x40000000;
             r.itemView.setBackground(new RippleDrawable(ColorStateList.valueOf(ink), bgRow, null));
             BodyComposition bc = BodyComposition.of(w, profile);
-            r.day.setText(Times.day(w.time));
+            r.day.setText(when(w.time));
             // the score behind the date in its colour, nothing without one (no fat, implausible, profile incomplete)
             int fit = FitnessScore.of(w, profile).score;
             r.score.setText(FitnessScore.label(fit));
             r.score.setTextColor(pal.scoreInk(fit));
-            r.sub.setText(Times.clock(w.time) + " Uhr");
+            // fat and waist - the values with a goal; water, muscle and hip in the tiles once the row is tapped
             List<String> parts = new ArrayList<>();
             if (!Double.isNaN(bc.fatPercent)) parts.add("Fett " + Times.one(bc.fatPercent, "%"));
-            if (!Double.isNaN(bc.waterPercent)) parts.add("Wasser " + Times.one(bc.waterPercent, "%"));
-            if (!Double.isNaN(bc.muscleKg)) parts.add("Muskel " + Times.one(bc.muscleKg, "kg"));
-            if (parts.isEmpty() && !w.hasResistance()) parts.add("nur Gewicht");
+            else if (!w.hasResistance()) parts.add("nur Gewicht");
             if (w.hasWaist()) parts.add("Bauch " + Girths.cm(w.waistMm));
-            if (w.hasHip()) parts.add("Hüfte " + Girths.cm(w.hipMm));
-            String extra = String.join(" · ", parts);
-            r.extra.setText(extra);
-            r.extra.setVisibility(extra.isEmpty() ? View.GONE : View.VISIBLE);
+            r.sub.setText(String.join(" · ", parts));   // the line stays even when empty: every row alike
             r.value.setText(Times.kg(w.kg()));
         }
 

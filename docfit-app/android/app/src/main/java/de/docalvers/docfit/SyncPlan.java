@@ -15,8 +15,9 @@ import java.util.Set;
  * Offline first: the phone works with its own lists as always; "synced" remembers, per table, every row as it was when
  * the server last had it (key -> canonical text). Everything the phone did meanwhile is the difference:
  * - push: a row new or changed on the phone goes up as an upsert; a row the phone no longer has goes up as a tombstone
- *   (deleted_at set - a real DELETE would let the other device send it again). A row the database would refuse is
- *   never sent (counted as skipped), so it cannot hold back the others.
+ *   (deleted_at set - a real DELETE would let the other device send it again) - except for the steps, which the phone
+ *   never deletes (SyncRows.phoneDeletes). A row the database would refuse is never sent (counted as skipped), so it
+ *   cannot hold back the others.
  * - pull: what the server changed since the last time comes down. A row the phone did not change since the last sync
  *   is taken over (or removed, for a tombstone); a row the phone changed meanwhile stays as the phone has it and goes
  *   up with the next push - the latest write wins, the database keeps the former version in docfit_history.
@@ -44,6 +45,7 @@ final class SyncPlan {
             }
             if (!r.canon().equals(synced.get(r.key))) p.upserts.add(r);
         }
+        if (!SyncRows.phoneDeletes(table)) return p;
         for (Map.Entry<String, String> e : synced.entrySet()) {
             if (local.containsKey(e.getKey())) continue;
             try {

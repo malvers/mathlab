@@ -90,8 +90,8 @@ final class SyncPanel {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = dp(8);
             box.addView(state, lp);
-            box.addView(hint("Läufe, Wiegungen, Blutdruck und Profile gehen in deine private Supabase-Ablage – nur dein "
-                    + "Konto kommt dran. Ohne Netz wird gesammelt und nachgeholt."));
+            box.addView(hint("Läufe, Wiegungen, Blutdruck, Schritte je Tag und Profile gehen in deine private "
+                    + "Supabase-Ablage – nur dein Konto kommt dran. Ohne Netz wird gesammelt und nachgeholt."));
             b.setPositiveButton("Jetzt synchronisieren", null).setNegativeButton("Abmelden", null)
                     .setNeutralButton("Schließen", null);
             AlertDialog d = b.create();

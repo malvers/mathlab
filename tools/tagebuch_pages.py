@@ -20,6 +20,10 @@ Every local file the page refers to must be in the mirror - otherwise the script
 wrangler@3 on purpose: wrangler 4 now turns "pages deploy" into a Workers deploy that first wants a workers.dev
 subdomain for the account. No diary text is ever copied - it lives in Supabase (tables grateful and grateful_buch,
 Doc's account only).
+
+Automatic: .github/workflows/tagebuch-pages.yml runs this script on every push to main that touches the diary or one of
+the shared files below (Doc, 05.12.2026). There wrangler logs in with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+from the environment - no prompt; locally it uses the wrangler login on the Mac.
 """
 import json
 import os
@@ -52,7 +56,8 @@ FILES = {
 # whole folders (relative to HTML/) -> folder in the mirror; hidden files are skipped
 DIRS = {
     'tagebuch/img': 'img',            # desk, Böcklin painting
-    'tagebuch/icons': 'icons',        # the app's own icon (book with ribbon), see tagebuch/icons/icon.svg
+    'tagebuch/img/pers': 'img/pers',  # the portraits of the personalities (persoenlichkeiten.json names them)
+    'tagebuch/icons': 'icons',        # the app's own icon (Grateful's yellow hand), see tagebuch/icons/grateful-icon.svg
     'tagebuch/sondertage': 'sondertage',   # the scenes of the special days, one small module each (sondertage.js loads them)
     'tagebuch/audio': 'audio',        # music boxes (birthday, farewell lullaby)
     'svp/gdw': 'svp/gdw',             # thumbnails of the thought of the week - fallback when R2 does not answer
@@ -62,7 +67,7 @@ DIRS = {
 # (old, new, required): a required pair that no longer matches stops the script
 REWRITE = {
     'index.html': [('../svp/', 'svp/', True), ('../js/', 'js/', True),
-                   ('../resources/favicon.svg', 'icons/favicon.svg', False)],   # the house lambda -> the app's own tab icon
+                   ('../resources/favicon.svg', 'icons/grateful-favicon.svg', False)],   # the house lambda -> the app's own tab icon
 }
 
 THEME = '#08142a'      # --bg of svp/svp-tokens.css, like the other Doc apps
@@ -77,10 +82,10 @@ APP_MANIFEST = {
     'display': 'fullscreen',          # Doc, 24.11.2026: full screen like an app (falls back to standalone by itself)
     'background_color': '#1c0b05',    # the desk behind the book, so the splash runs into the page without a flash
     'theme_color': THEME,
-    'icons': [
-        {'src': 'icons/app-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
-        {'src': 'icons/app-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
-        {'src': 'icons/app-512-maskable.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+    'icons': [                        # Grateful's yellow hand, like manifest.webmanifest and the page's tab icon
+        {'src': 'icons/grateful-app-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+        {'src': 'icons/grateful-app-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+        {'src': 'icons/grateful-app-512-maskable.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
     ],
 }
 
@@ -105,7 +110,7 @@ def app_head(text):
     if not re.search(r'<meta\b[^>]*\bname=["\']theme-color["\']', text):
         add.append(f'<meta name="theme-color" content="{THEME}">')
     if not re.search(r'<link\b[^>]*\brel=["\']apple-touch-icon["\']', text):
-        add.append('<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">')
+        add.append('<link rel="apple-touch-icon" href="icons/grateful-apple-touch-icon.png">')
     if add:
         end = text.find('</title>')
         if end < 0:
@@ -115,28 +120,34 @@ def app_head(text):
     return text
 
 
-# local files a page or style sheet refers to: attributes, url(...), and quoted paths in scripts
-REF = re.compile(r'''(?:\b(?:src|href)=["']|url\(["']?|["'`])((?:\.{1,2}/|/)?[\w\-./]+\.(?:html|json|js|css|webmanifest|webp|png|jpe?g|svg|gif|mp3|woff2?))(?=["'`)?#])''')
+# local files a page, style sheet, script or data file refers to: attributes, url(...), and quoted paths
+REF = re.compile(r'''(?:\b(?:src|href)=["']|url\(["']?|["'`])((?:\.{1,2}/|/)?[\w\-./]+\.(?:html|json|m?js|css|webmanifest|webp|avif|png|jpe?g|svg|gif|ico|mp3|mp4|webm|ogg|wav|woff2?))(?=["'`)?#])''')
+SHARED = ('svp', 'js')   # the shared SVP files: their scripts name paths of the forloop tree in comments, not scanned
 
 
 def check(target):
-    """Every local file the mirrored pages and style sheets name must exist in the mirror - no 404 in the app."""
+    """Every local file the mirrored pages, style sheets, the diary's own scripts and data files name must exist in the
+    mirror - no 404 in the app. A path in a page or style sheet counts from its folder; one in a script or JSON file may
+    also count from the app's root, because the page uses it (img/pers/... in persoenlichkeiten.json)."""
+    root = os.path.normpath(target)
     missing = []
     for dirpath, _, names in os.walk(target):
+        own = os.path.relpath(dirpath, target).split(os.sep)[0] not in SHARED
         for name in names:
-            if not name.endswith(('.html', '.css')):
+            page = name.endswith(('.html', '.css'))
+            if not page and not (own and name.endswith(('.js', '.mjs', '.json'))):
                 continue
             path = os.path.join(dirpath, name)
             text = open(path, encoding='utf-8').read()
             for ref in sorted(set(REF.findall(text))):
                 if '//' in ref:
                     continue
-                base = target if ref.startswith('/') else dirpath
-                full = os.path.normpath(os.path.join(base, ref.lstrip('/')))
+                bases = [target] if ref.startswith('/') else [dirpath] if page else [dirpath, target]
+                fulls = [os.path.normpath(os.path.join(b, ref.lstrip('/'))) for b in bases]
                 rel = os.path.relpath(path, target)
-                if not full.startswith(os.path.normpath(target) + os.sep):
+                if not any(f.startswith(root + os.sep) for f in fulls):
                     missing.append(f'{rel}: "{ref}" points outside the app')
-                elif not os.path.isfile(full):
+                elif not any(os.path.isfile(f) for f in fulls if f.startswith(root + os.sep)):
                     missing.append(f'{rel}: "{ref}" is not in the mirror')
     manifest = json.load(open(os.path.join(target, 'manifest.webmanifest'), encoding='utf-8'))
     for icon in manifest['icons']:

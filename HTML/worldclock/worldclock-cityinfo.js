@@ -7,6 +7,9 @@ let cityInfoFetchToken = 0;
 const CITY_INFO_OVERRIDES = {
     "Kairo": "Kairo",
     "Bombay": "Mumbai",
+    "Mexiko": "Mexiko-Stadt",
+    "Gambier": "Gambierinseln",
+    "Pitcairn": "Pitcairninseln",
     "Tokio": "Tokio",
     "Bagdad": "Bagdad",
     "Rio": "Rio de Janeiro",

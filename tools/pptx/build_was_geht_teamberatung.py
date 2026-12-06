@@ -305,14 +305,14 @@ d.summary("Der Stoffverteilungsplan Mathematik BGY 11: das ganze Schuljahr auf e
 # ------------------------------------------------------- deck + Solita ---
 live("Frag Solita",
      "Jede Folie hat ihre eigene Nachhilfe – auch abends um zehn.",
-     LOCAL + "decks/ai-wasserzeichen.html#20", "Deck öffnen",
-     "Unsichtbare Wasserzeichen in KI-Texten · Folie 20",
+     LOCAL + "decks/ai-wasserzeichen.html#26", "Deck öffnen",
+     "Unsichtbare Wasserzeichen in KI-Texten · Folie 26",
      SHOTS + "wasserzeichen.webp", "Folie Grün bekommt einen Bonus aus dem Deck Unsichtbare Wasserzeichen",
-     cue("1:30", "Öffnet direkt Folie 20 (Grün bekommt einen Bonus). Solita in der Fußzeile fragen, z. B. "
+     cue("1:30", "Öffnet direkt Folie 26 (Grün bekommt einen Bonus). Solita in der Fußzeile fragen, z. B. "
                           "'Warum steigt sonnig auf 38 Prozent?' - Antwort in Docs Stimme. Solita braucht Netz und "
                           "ihr Passwort in diesem Browser."),
      kind="karte")
-d.summary("Frag Solita im Deck Unsichtbare Wasserzeichen in KI-Texten, Folie 20 (Grün bekommt einen Bonus: grüne "
+d.summary("Frag Solita im Deck Unsichtbare Wasserzeichen in KI-Texten, Folie 26 (Grün bekommt einen Bonus: grüne "
           "Wörter werden häufiger, rote seltener): jede Folie hat ihre eigene Nachhilfe, Solita antwortet zur Folie, "
           "auf Wunsch in Docs Stimme.")
 

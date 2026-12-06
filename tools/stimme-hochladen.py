@@ -21,6 +21,10 @@ What gets uploaded: every take in ~/Movies/stimmklon that is neither too short n
 the booth already measured both and wrote them into aufnahmen.json, so a botched take cannot
 quietly poison the clone. The voice id lands in stimme.json next to the takes (an id, not a
 secret), and tools that speak later read it from there.
+
+A second speaker: the same calls with --speaker NAME work on ~/Movies/stimmklon-NAME only -
+her takes, her stimme.json, her display name and test sentence from sprecher.json there
+(tools/stimmklon_speaker.py). Doc's folder and his voice record are never read or written then.
 """
 import json
 import mimetypes
@@ -31,7 +35,15 @@ import urllib.error
 import urllib.request
 import uuid
 
-STORE = os.path.expanduser('~/Movies/stimmklon')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stimmklon_speaker  # noqa: E402
+
+# '' = Doc, his folder exactly as always; a name = a separate folder (see stimmklon_speaker.py)
+SPEAKER = stimmklon_speaker.speaker()
+PROFILE = stimmklon_speaker.profile(SPEAKER)
+ARGS = stimmklon_speaker.strip_args(sys.argv)
+
+STORE = stimmklon_speaker.store(SPEAKER)
 INDEX = os.path.join(STORE, 'aufnahmen.json')
 VOICE = os.path.join(STORE, 'stimme.json')
 API = 'https://api.elevenlabs.io/v1'
@@ -40,7 +52,10 @@ GEMINI_MODELL = 'gemini-3.8-flash-tts'
 # Flash-Lite costs 6 $ instead of 9 $ per million audio tokens and is, per Google, the one
 # "optimised for reliable voice replication" - worth hearing side by side (--lite).
 GEMINI_LITE = 'gemini-3.8-flash-lite-tts'
-NAME = 'Doc Alvers'
+NAME = PROFILE.get('name') or 'Doc Alvers'
+PROBE_SATZ = PROFILE.get('probe') or 'Nicht verzagen, Doc Alvers fragen!'
+# the hints below name the call that fits this speaker; for Doc they read exactly as before
+SELBST = 'python3 tools/stimme-hochladen.py' + (' --speaker ' + SPEAKER if SPEAKER else '')
 
 # Google's window for the reference take. Shorter carries too little voice, longer is refused.
 G_MIN, G_MAX = 10.0, 30.0
@@ -133,6 +148,15 @@ def zuschnitt(pfad, sek):
     return ziel
 
 
+def vorher_sichern():
+    """A second speaker's earlier voice record is kept, not overwritten: its voice_id is the only
+    handle to delete that voice at Google later. Doc's behaviour is left exactly as it was."""
+    if SPEAKER and os.path.isfile(VOICE):
+        import datetime
+        stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+        os.rename(VOICE, os.path.join(STORE, 'stimme-vorher-%s.json' % stamp))
+
+
 def gemini_hochladen():
     """Google Voice Replication: exactly one reference take plus the consent recording."""
     gut, raus = brauchbar()
@@ -196,12 +220,13 @@ def gemini_hochladen():
            or (antwort.get('voice') or {}).get('id'))
     if not vid:
         sys.exit('Keine voice_id zurückbekommen: ' + json.dumps(antwort)[:400])
+    vorher_sichern()
     with open(VOICE, 'w', encoding='utf-8') as f:
         json.dump({'anbieter': 'gemini', 'voice_id': vid, 'name': NAME,
                    'aus': [quelle_id, 'einwilligung'], 'modell': GEMINI_MODELL,
                    'laeuft_ab': antwort.get('expire_time', '')}, f, ensure_ascii=False, indent=1)
     print('\nFertig. voice_id: %s\n(gemerkt in %s)' % (vid, VOICE))
-    print('Anhören:  python3 tools/stimme-hochladen.py --probe')
+    print('Anhören:  ' + SELBST + ' --probe')
     return vid
 
 
@@ -223,7 +248,7 @@ def probe_ziel(text):
     return pfad
 
 
-STIL = 'warm, lebendig, wie im Unterricht'
+STIL = PROFILE.get('stil') or 'warm, lebendig, wie im Unterricht'
 
 
 def gemini_probe(text, vid, modell=None, ziel=None, abspielen=True, stil=None):
@@ -319,7 +344,7 @@ def hochladen():
 
     antwort = post_multipart(
         API + '/voices/add',
-        {'name': NAME, 'description': 'Doc Alvers, Mathe-Labor', 'remove_background_noise': 'true'},
+        {'name': NAME, 'description': NAME if SPEAKER else 'Doc Alvers, Mathe-Labor', 'remove_background_noise': 'true'},
         [('files', pfad) for _, pfad, _ in gut],
         key('elevenlabs'),
     )
@@ -327,12 +352,13 @@ def hochladen():
     if not vid:
         sys.exit('Keine voice_id zurückbekommen: ' + json.dumps(antwort)[:400])
 
+    vorher_sichern()
     with open(VOICE, 'w', encoding='utf-8') as f:
         json.dump({'anbieter': 'elevenlabs', 'voice_id': vid, 'name': NAME,
                    'aus': [k for k, _, _ in gut], 'sekunden': round(dauer, 1)}, f,
                   ensure_ascii=False, indent=1)
     print('\nFertig. voice_id: %s\n(gemerkt in %s - eine Kennung, kein Geheimnis)' % (vid, VOICE))
-    print('Anhören:  python3 tools/stimme-hochladen.py --probe')
+    print('Anhören:  ' + SELBST + ' --probe')
     return vid
 
 
@@ -342,7 +368,7 @@ def probe(text):
             gemerkt = json.load(f)
         vid = gemerkt['voice_id']
     except (OSError, ValueError, KeyError):
-        sys.exit('Noch keine Stimme - erst: python3 tools/stimme-hochladen.py')
+        sys.exit('Noch keine Stimme - erst: ' + SELBST)
 
     if gemerkt.get('anbieter') == 'gemini':
         return gemini_probe(text, vid, GEMINI_LITE if '--lite' in sys.argv else None)
@@ -363,21 +389,29 @@ def probe(text):
 
 
 if __name__ == '__main__':
-    if '--nachsprechen' in sys.argv:
-        n = sys.argv.index('--nachsprechen')
-        nachsprechen([a for a in sys.argv[n + 1:] if not a.startswith('--')])
-    elif '--probe' in sys.argv:
-        n = sys.argv.index('--probe')
-        satz = sys.argv[n + 1] if len(sys.argv) > n + 1 else 'Nicht verzagen, Doc Alvers fragen!'
+    if SPEAKER:
+        print('Sprecher:', NAME, '-', STORE)
+    if '--nachsprechen' in ARGS:
+        n = ARGS.index('--nachsprechen')
+        nachsprechen([a for a in ARGS[n + 1:] if not a.startswith('--')])
+    elif '--probe' in ARGS:
+        n = ARGS.index('--probe')
+        satz = ARGS[n + 1] if len(ARGS) > n + 1 else PROBE_SATZ
         if satz == '--lite':
-            satz = sys.argv[n + 2] if len(sys.argv) > n + 2 else 'Nicht verzagen, Doc Alvers fragen!'
+            satz = ARGS[n + 2] if len(ARGS) > n + 2 else PROBE_SATZ
         probe(satz)
-    elif '--elevenlabs' in sys.argv:
+    elif '--elevenlabs' in ARGS:
+        if SPEAKER:
+            sys.exit('Für %s nur Google - zugestimmt wurde Google, nicht ElevenLabs. Nichts hochgeladen.' % NAME)
         hochladen()
     elif key('gemini', pflicht=False):
         # Google first when its key is there: Doc already has the billing, and the booth's
         # WAVs are exactly the format it asks for.
         gemini_hochladen()
+    elif SPEAKER:
+        # a second speaker consented to Google, by name - her voice never drifts to another
+        # provider just because a key is missing
+        sys.exit('Kein Gemini-Schlüssel im Schlüsselbund - für %s geht nur Google. Nichts hochgeladen.' % NAME)
     else:
         print('Kein Gemini-Schlüssel im Schlüsselbund - nehme ElevenLabs.')
         print('(Google wäre der kürzere Weg: security add-generic-password -s gemini -a api -w)\n')

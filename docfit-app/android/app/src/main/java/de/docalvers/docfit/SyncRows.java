@@ -35,12 +35,22 @@ import java.util.TreeMap;
  * row in hundredths of a kilogram (a Long like every other number here), so rows stay exact and comparable. Columns
  * added after the first sync (LATE) are left out of the canonical text while empty: every row synced before keeps its
  * text and is not sent again.
+ *
+ * The steps per day (20261204_docfit_steps.sql, Doc 04.12.2026: the step counter online too) are a docfit_steps row
+ * per calendar day, keyed by the day as text ("2026-12-04", a date in the table): the phone's StepDays as they are,
+ * today's row included while it grows. Only the phone counts steps, so a day is never deleted from here - a day
+ * missing on the phone (a list that could not be read) sends no tombstone (phoneDeletes); what the server has comes
+ * back with the next full pull.
  */
 final class SyncRows {
     static final String PROFILE = "docfit_profile", WEIGHING = "docfit_weighing", RUN = "docfit_run", BP = "docfit_bp";
-    static final String GLUCOSE = "docfit_glucose", FAST = "docfit_fast";
+    static final String GLUCOSE = "docfit_glucose", FAST = "docfit_fast", STEPS = "docfit_steps";
     /** the profiles first, so the web knows both people before their weigh-ins arrive */
-    static final String[] TABLES = {PROFILE, WEIGHING, RUN, BP, GLUCOSE, FAST};
+    static final String[] TABLES = {PROFILE, WEIGHING, RUN, BP, GLUCOSE, FAST, STEPS};
+    /** the days a docfit_steps row may carry (the table's check) and the most steps it takes for one day */
+    static final java.time.LocalDate FIRST_DAY = java.time.LocalDate.of(2000, 1, 1),
+            LAST_DAY = java.time.LocalDate.of(2100, 12, 31);
+    static final long MAX_STEPS = 200_000;
     /** person i lives in the app's preference slot SLOTS[i] (Profile, Weighings, Pressures) */
     static final String[] SLOTS = {"", "2"};
 
@@ -53,6 +63,7 @@ final class SyncRows {
         COLUMNS.put(BP, new String[]{"measured_at", "person", "sys", "dia", "pulse", "source", "note"});
         COLUMNS.put(GLUCOSE, new String[]{"measured_at", "person", "mg_dl", "context", "source", "note"});
         COLUMNS.put(FAST, new String[]{"fast_id", "person", "started_at", "ended_at", "planned_days", "note"});
+        COLUMNS.put(STEPS, new String[]{"day", "steps"});
     }
 
     /** Columns added after rows were synced (26.11.2026): out of the canonical text while null, see the class comment. */
@@ -70,6 +81,14 @@ final class SyncRows {
     /** The column that keys a row besides the account - the upsert's on_conflict is "user_id,<this>". */
     static String keyColumn(String table) {
         return columns(table)[0];
+    }
+
+    /**
+     * Whether a row the phone no longer has goes up as a tombstone. Not for the steps: the phone never deletes a day
+     * (StepDays only adds and updates), so a missing day means an unreadable list, never a delete.
+     */
+    static boolean phoneDeletes(String table) {
+        return !STEPS.equals(table);
     }
 
     private static boolean isTime(String column) {
@@ -303,6 +322,17 @@ final class SyncRows {
         }
     }
 
+    /**
+     * The steps per day (StepDays' stored text, preferences "stepDays": {"2026-12-04": 7432, ...}) as rows of
+     * docfit_steps - every stored day, today's too (its value grows while the day runs).
+     */
+    static void steps(String json, Map<String, Row> into) {
+        for (StepDays.Day d : StepDays.parse(json).oldestFirst()) {
+            Row r = row(STEPS, false, "day", d.date.toString(), "steps", d.steps);
+            into.put(r.key, r);
+        }
+    }
+
     /** One person's profile as a row of docfit_profile (0 / "" = not entered = null; Doc has no name). */
     static Row profile(int person, String name, int heightCm, int birthYear, String sex, boolean active) {
         String n = name == null ? "" : name.trim();
@@ -341,6 +371,11 @@ final class SyncRows {
                         && r.num("started_at") > 0 && (end == null || (Long) end >= r.num("started_at"))
                         && in(r, "planned_days", 1, 90, true) && (r.str("note") == null || r.str("note").length() <= 200);
             }
+            case STEPS: {
+                java.time.LocalDate day = date(r.str("day"));
+                return day != null && !day.isBefore(FIRST_DAY) && !day.isAfter(LAST_DAY)
+                        && in(r, "steps", 0, MAX_STEPS, false);
+            }
             case PROFILE:
                 String n = r.str("name"), s = r.str("sex");
                 return in(r, "person", 0, 9, false) && in(r, "height_cm", 100, 250, true)
@@ -348,6 +383,16 @@ final class SyncRows {
                         && (n == null || (n.trim().length() >= 1 && n.trim().length() <= 40));
             default:
                 return false;
+        }
+    }
+
+    /** "2026-12-04" as a date; null when it is none (also "2026-2-4" - the table and the phone write ISO days). */
+    static java.time.LocalDate date(String text) {
+        if (text == null || !text.matches("\\d{4}-\\d{2}-\\d{2}")) return null;
+        try {
+            return java.time.LocalDate.parse(text);
+        } catch (java.time.format.DateTimeParseException e) {
+            return null;
         }
     }
 
@@ -509,6 +554,24 @@ final class SyncRows {
             out[i] = a.toString();
         }
         return out;
+    }
+
+    /**
+     * StepDays' stored text with rows put in (the server's value for that day, as it is) and days removed - only a
+     * tombstone made on the server removes one; the phone's own rules for new values (StepDays.put) are for Health
+     * Connect's answers, not for what the phone itself sent before. A key that is no day is left out.
+     */
+    static String applySteps(String json, Map<String, Row> put, Set<String> remove) {
+        StepDays days = StepDays.parse(json);
+        for (String k : remove) {
+            java.time.LocalDate d = date(k);
+            if (d != null) days.remove(d);
+        }
+        for (Row r : put.values()) {
+            java.time.LocalDate d = date(r.str("day"));
+            if (d != null && r.f.get("steps") != null) days.set(d, r.num("steps"));
+        }
+        return days.format();
     }
 
     /** The keys of a set of rows. */

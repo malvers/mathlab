@@ -46,12 +46,12 @@ public class HistoryTest {
     public void waistGoalsComeFromTheProfile() {
         List<History.Goal> g = History.goals(TileInfo.Key.WAIST, MAN);
         assertEquals(3, g.size());
-        assertEquals("< 102 WHO rot", g.get(0).label);
+        assertEquals("> 102 WHO rot", g.get(0).label);
         assertEquals("< 94 WHO grün", g.get(1).label);
         assertEquals("< 90 Bauch/Größe 0,5", g.get(2).label);   // half of 180 cm
         assertEquals(90, g.get(2).value, 1e-9);
         List<History.Goal> w = History.goals(TileInfo.Key.WAIST, WOMAN);
-        assertEquals("< 88 WHO rot", w.get(0).label);
+        assertEquals("> 88 WHO rot", w.get(0).label);
         assertEquals("< 80 WHO grün", w.get(1).label);
         assertEquals("< 83 Bauch/Größe 0,5", w.get(2).label);   // 82.5 rounds to 83
         assertEquals(0, History.goals(TileInfo.Key.FAT, MAN).size());
@@ -80,5 +80,79 @@ public class HistoryTest {
                 History.minSpan(2));
         assertTrue(one[1] - one[0] >= 0.05);                 // a single point still gets an axis
         assertTrue(one[0] < 0.96 && one[1] > 0.96);
+    }
+
+    // ---- the charts' dates, readout and summary (Doc, 02.12.2026: hover and "ein paar mehr Daten unten") ----------
+
+    private static final java.time.ZoneId BERLIN = java.time.ZoneId.of("Europe/Berlin");
+    /** Wed 02.12.2026 06:30 in Berlin */
+    private static final long NEWEST = java.time.ZonedDateTime.of(2026, 12, 2, 6, 30, 0, 0, BERLIN).toInstant().toEpochMilli();
+
+    private static List<String> texts(List<History.Tick> ticks) {
+        List<String> out = new java.util.ArrayList<>();
+        for (History.Tick t : ticks) out.add(t.text);
+        return out;
+    }
+
+    @Test
+    public void ticksCountBackFromTheNewestPointAndNeverTouch() {
+        // two weeks on 300 px: 21 px a day - a label of 30 px and 12 px room want 42 px, so every second day
+        long from = NEWEST - 13 * DAY;
+        List<History.Tick> t = History.ticks(from, NEWEST, 300.0 / 13, 30, 26, 12, BERLIN);
+        assertEquals(Arrays.asList("20.11.", "22.11.", "24.11.", "26.11.", "28.11.", "30.11.", "02.12."), texts(t));
+        assertEquals(NEWEST, t.get(t.size() - 1).time);                  // the newest point has its date under it
+        for (int i = 1; i < t.size(); i++) assertTrue((t.get(i).time - t.get(i - 1).time) / (double) DAY * 300 / 13 >= 42 - 1e-9);
+        // a narrower plot: every third day
+        assertEquals(Arrays.asList("20.11.", "23.11.", "26.11.", "29.11.", "02.12."),
+                texts(History.ticks(from, NEWEST, 230.0 / 13, 30, 26, 12, BERLIN)));
+        // three days, wide: every day
+        assertEquals(Arrays.asList("29.11.", "30.11.", "01.12.", "02.12."),
+                texts(History.ticks(NEWEST - 3 * DAY, NEWEST, 100, 30, 26, 12, BERLIN)));
+        // a single moment: its date alone
+        assertEquals(Arrays.asList("02.12."), texts(History.ticks(NEWEST, NEWEST, 0, 30, 26, 12, BERLIN)));
+    }
+
+    @Test
+    public void ticksOfLongStretchesAreMonthsWithTheYearForJanuary() {
+        // a year on 300 px: 0.82 px a day - two months (46 px) are too tight for "Mär 2027" (40) + 12, three fit
+        List<History.Tick> t = History.ticks(NEWEST - 365 * DAY, NEWEST, 300.0 / 365, 30, 40, 12, BERLIN);
+        assertEquals(Arrays.asList("Jan 2026", "Apr", "Jul", "Okt"), texts(t));
+        // wider: every second month, the first one with its year
+        assertEquals(Arrays.asList("Jan 2026", "Mär", "Mai", "Jul", "Sep", "Nov"),
+                texts(History.ticks(NEWEST - 365 * DAY, NEWEST, 500.0 / 365, 30, 40, 12, BERLIN)));
+        assertEquals(Arrays.asList("Mär 2026", "Mai", "Jul", "Sep", "Nov"),
+                texts(History.ticks(NEWEST - 330 * DAY, NEWEST + 5 * DAY, 500.0 / 335, 30, 40, 12, BERLIN)));
+        // years on end: the years alone
+        assertEquals(Arrays.asList("2024", "2025", "2026"),
+                texts(History.ticks(NEWEST - 1100 * DAY, NEWEST, 300.0 / 1100, 30, 40, 12, BERLIN)));
+        java.time.ZonedDateTime jan = java.time.Instant.ofEpochMilli(t.get(0).time).atZone(BERLIN);
+        assertEquals(1, jan.getDayOfMonth());
+        assertEquals(0, jan.getHour());
+        // three months on 300 px: 3.3 px a day - every 14 days
+        assertEquals(7, History.ticks(NEWEST - 91 * DAY, NEWEST, 300.0 / 91, 30, 26, 12, BERLIN).size());
+    }
+
+    @Test
+    public void readoutDaySummaryAndSignedChanges() {
+        assertEquals("Mi 02.12.", History.tipDay(NEWEST, NEWEST, false, BERLIN));
+        assertEquals("Mi 02.12. · 06:30", History.tipDay(NEWEST, NEWEST, true, BERLIN));
+        assertEquals("Di 02.12.2025", History.tipDay(NEWEST - 365 * DAY, NEWEST, false, BERLIN));
+        assertTrue(History.sameDay(NEWEST, NEWEST + 10 * 3_600_000L, BERLIN));
+        assertTrue(!History.sameDay(NEWEST, NEWEST + 18 * 3_600_000L, BERLIN));
+
+        History.Summary s = History.summary(Arrays.asList(new History.Point(T, 80.4), new History.Point(T + DAY, 79.6),
+                new History.Point(T + 2 * DAY, 80.1)));
+        assertEquals(79.6, s.min, 1e-9);
+        assertEquals(80.4, s.max, 1e-9);
+        assertEquals(80.0333333333, s.mean, 1e-9);
+        assertEquals(-0.3, s.change, 1e-9);
+        assertNull(History.summary(new java.util.ArrayList<>()));
+
+        History.Format one = v -> String.format(java.util.Locale.GERMANY, "%.1f", v);
+        assertEquals("\u22120,3", History.signed(-0.3, one));
+        assertEquals("+1,2", History.signed(1.2, one));
+        assertEquals("±0,0", History.signed(0.04, one));
+        assertEquals("±0,0", History.signed(-0.04, one));
+        assertEquals("+0:12", History.signed(12, Trends::clock));
     }
 }

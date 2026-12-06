@@ -36,6 +36,13 @@
         android:name="android.hardware.bluetooth_le"
         android:required="false" />
 
+    <!-- the step tile (Steps): only reading the steps from Health Connect, while DocFit is open; only the sums per day
+         leave the phone, through Sync to the private storage (docfit_steps) -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <!-- ... and counting along with the phone's step sensors while the stopwatch tab is on screen (LiveSteps), never in
+         the background; Android calls it "Körperliche Aktivitäten" -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -56,6 +63,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- what DocFit does with the steps: Health Connect links here from its permission screen and shows its dialog
+             only when an app has this page - the intent filter for the Health Connect app up to Android 13 ... -->
+        <activity
+            android:name=".StepsInfoActivity"
+            android:exported="true"
+            android:label="Schritte in DocFit">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+        <!-- ... and the alias for Health Connect in Android 14 and later -->
+        <activity-alias
+            android:name=".ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".StepsInfoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- rings once in the morning while a fast runs and sets the next morning (an inexact alarm) -->
         <receiver

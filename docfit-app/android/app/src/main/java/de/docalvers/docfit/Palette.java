@@ -73,6 +73,20 @@ final class Palette {
      * 21.11.2026: the inactive icons "ein bisschen heller")
      */
     final int iconIdle;
+    /**
+     * the small fireworks at 10,000 steps (Doc, 01.12.2026: "kleine Mini-Feuerwerke"), one colour per burst in turn:
+     * the scheme's readable orange, green and red of the score (scoreInk), the stopwatch's cyan and the near white of
+     * 00:00 (anthracite on Hell) - each one readable on card and page, so no burst vanishes on a light ground
+     */
+    final int[] sparks;
+    /**
+     * the glitter of a step count from the goal on (Doc, 01.12.2026: "über 8000 Schritte ... soll die Zahl glitzern"),
+     * {gold, shine, star} for DigitsView.setGlitter: on Blau and Grau the number in Doc's lambda gold (#F5C242), a
+     * pale gold gloss (#FFF3CF) and warm white stars (#FFFBEA); on Hell, where light gold would vanish on white, the
+     * number in the readable dark gold of the score (#946600), Doc's gold as the gloss and a deeper gold for the stars
+     * (#B07A00). The gold alone is also the calm colour when Android's animations are switched off.
+     */
+    final int[] glitter;
 
     private Palette(String key, boolean light, int bg, int card, int text, int muted, int accent, int phi,
                     int onPhi, int onUpsilon, int chipOn, int chipOnInk) {
@@ -100,6 +114,8 @@ final class Palette {
         this.scoreInkMid = light ? 0xFF946600 : ORANGE;
         this.scoreInkHigh = light ? 0xFF56731E : 0xFF7FA534;
         this.iconIdle = over(text, 0.45f, muted);
+        this.sparks = new int[]{scoreInkMid, scoreInkHigh, scoreInkLow, runInk, idleInk};
+        this.glitter = light ? new int[]{0xFF946600, ORANGE, 0xFFB07A00} : new int[]{ORANGE, 0xFFFFF3CF, 0xFFFFFBEA};
     }
 
     static Palette of(String key) {
@@ -119,6 +135,67 @@ final class Palette {
     /** A fitness score 1..10 as text on a card, in its colour on the bar's scale (ScoreBar.colorFor), readable. */
     int scoreInk(int score) {
         return ScoreBar.colorFor(score, scoreInkLow, scoreInkMid, scoreInkHigh);
+    }
+
+    /**
+     * The ink of a step count (Doc, 30.11.2026: "Mach fließend von Rot über Orange nach Grün"): red at 0, orange at
+     * half the goal (4.000), green from the goal on (8.000), smoothly in between - the big number of the "Schritte"
+     * tab, the step tile and the numbers of the list of days. The ends are the score's readable inks of the scheme
+     * (scoreInk: on Blau and Grau a lighter red and green, on Hell a darker orange and green), each >= 4.5:1 on card
+     * and page; mixed in OKLab, so the way from red to orange to green keeps its colour instead of turning muddy.
+     */
+    int stepInk(long steps) {
+        return stepColor(steps, Steps.GOAL, scoreInkLow, scoreInkMid, scoreInkHigh);
+    }
+
+    /** {@code low} at 0 steps, {@code mid} at half the goal, {@code high} from the goal on; OKLab in between. */
+    static int stepColor(long steps, int goal, int low, int mid, int high) {
+        double t = goal <= 0 ? 1 : Math.max(0, Math.min(1, steps / (double) goal));
+        return t <= 0.5 ? mixOklab(low, mid, t * 2) : mixOklab(mid, high, (t - 0.5) * 2);
+    }
+
+    /** Opaque colours a and b mixed in OKLab (Björn Ottosson 2020): t = 0 is a, t = 1 is b. */
+    static int mixOklab(int a, int b, double t) {
+        if (t <= 0) return a | 0xFF000000;
+        if (t >= 1) return b | 0xFF000000;
+        double[] x = oklab(a), y = oklab(b);
+        return fromOklab(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t);
+    }
+
+    /** An sRGB colour as OKLab {L, a, b}. */
+    static double[] oklab(int c) {
+        double r = linear((c >> 16) & 0xFF), g = linear((c >> 8) & 0xFF), b = linear(c & 0xFF);
+        double l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        double m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        double s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return new double[]{
+                0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s};
+    }
+
+    private static int fromOklab(double L, double A, double B) {
+        double l = L + 0.3963377774 * A + 0.2158037573 * B;
+        double m = L - 0.1055613458 * A - 0.0638541728 * B;
+        double s = L - 0.0894841775 * A - 1.2914855480 * B;
+        l = l * l * l;
+        m = m * m * m;
+        s = s * s * s;
+        double r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+        double g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+        double b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+        return 0xFF000000 | (srgb(r) << 16) | (srgb(g) << 8) | srgb(b);
+    }
+
+    private static double linear(int c8) {
+        double c = c8 / 255.0;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+
+    private static int srgb(double c) {
+        c = Math.max(0, Math.min(1, c));
+        double v = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+        return (int) Math.round(v * 255);
     }
 
     static int index(String key) {

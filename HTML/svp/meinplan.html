@@ -169,7 +169,7 @@
             const all = payload.lessons || [];
             const lessons = all.filter(l => !T.isBanner(l));
             const banners = all.filter(T.isBanner);
-            // own appointments (Coaching etc.) - the publisher lets out first names only
+            // own appointments (Coaching etc.) - the publisher lets out no names, a person's one is an anonymous slot
             const termine = (payload.termine || []).map(t => ({ ...t, termin: true }));
 
             const mon = parseYmd(payload.week);

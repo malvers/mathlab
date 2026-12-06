@@ -130,6 +130,8 @@
             flex-wrap: wrap;
             gap: 10px 14px;
         }
+        /* the flex above would beat the attribute (04.12.2026: that left a dead button on sheets without a talk) */
+        .bm-send[hidden] { display: none; }
 
         /* Messages of the send row: under the table, right-aligned, so the
            totals row keeps its height. */
@@ -144,6 +146,12 @@
             to { background: transparent; }
         }
         @media print { .bm-send { display: none !important; } }
+        /* The answer to "Bewertung senden" as a card in the middle of the screen (svp-bm-send.js card, on the
+           talk pages' dialog card) - title in the colour of the outcome (Doc, 04.12.2026: the line above sat
+           at the bottom edge of the tablet and nobody saw it). */
+        .bm-result.ok .bm-result-title { color: var(--phi); }
+        .bm-result.err .bm-result-title { color: var(--ypsilon); }
+        .bm-result .bm-result-text { margin-top: 10px; }
 
         /* Head fields: Vortragende, Thema, Team, Gutachter. */
         .bm-fields {
@@ -776,6 +784,7 @@
 
     <script src="svp-auth.js"></script>
     <script src="svp-crypto.js"></script>
+    <script src="svp-bm-send.js"></script>
     <script src="svp-noten.js"></script>
     <script src="svp-gong.js"></script>
     <script>
@@ -1043,6 +1052,7 @@
             const meta = state.meta || null;
 
             function save() {
+                state.edited = Date.now();       /* offerBlankPoints: how fresh a sheet without a talk is */
                 try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
             }
 
@@ -1354,8 +1364,9 @@
 
             /* ---------- talk stopwatch ----------
                Doc, 17.11.2026: "ich brauche in der Bewertungsmatrix eine Stoppuhr", then "ja, Gong am Ende
-               aber leise". Target times as on the list of talks (informatik/vortraege.js timeHtml:
-               MIN_PRO_PERSON = 8 per presenter, MIN_FRAGEN = 8 for questions - change both or neither).
+               aber leise". Target times as on the list of talks, from the same table: svpNoten.talkTime of
+               the talk's plan (svp-noten.js - informatik9 5 per presenter + 5 for questions, every other plan
+               8 + 8; a sheet without ?v= gets 8 + 8).
                The number of presenters is read from the Vortragende field (the names the list hands over,
                separated by commas). With a target: two phases, Rede then Fragen, each counting DOWN to its
                target, orange in the last minute, red and "+mm:ss" once over, one quiet gong when a target is
@@ -1365,8 +1376,11 @@
                The state lives in localStorage per talk (both roles share it), so a reload keeps the running
                time: { phase, run, t0 = start of the running stretch, acc = ms per phase, gong = phases rung }.
                No key handling and no focus moves - the clock only reacts to clicks on its own buttons. */
-            const MIN_PER_PERSON = 8;
-            const MIN_QUESTIONS = 8;
+            /* a browser still holding the svp-noten.js of before 05.12.2026 (no talkTime) keeps the old 8 + 8
+               instead of losing the whole sheet */
+            const TALK_TIME = svpNoten.talkTime ? svpNoten.talkTime(planOfTalk()) : { perPerson: 8, questions: 8 };
+            const MIN_PER_PERSON = TALK_TIME.perPerson;
+            const MIN_QUESTIONS = TALK_TIME.questions;
             const WARN_MS = 60 * 1000;           /* last minute = orange */
             const GONG_VOL = 0.28;               /* "leise": about a quarter of the lesson gong */
             const GONG_LATE_MS = 5000;           /* a target passed while the page was closed rings no more */
@@ -1807,90 +1821,107 @@
 
             /* Send this sheet. One row per talk and role, so a second send is a
                correction of the same row rather than a new entry. */
-            /* Never silent (Doc, 26.11.2026, the team's iPad: "gar nichts, kein Feedback"): every tap shows
-               "sende …" on the button at once, every way out ends in a message in view, and an error anywhere -
-               the checks included - lands in the catch instead of nowhere. A second tap while sending is
-               ignored. */
+            /* Never silent (Doc, 26.11.2026, the team's iPad: "gar nichts, kein Feedback"; again 04.12.2026, 9b,
+               talk 2: nothing happens, nothing arrives, Doc typed the 35 points in himself). Since then:
+               - the answer is a card in the MIDDLE of the screen (svp-bm-send.js card). The status line under the
+                 table, which carried it before, ended flush with the lower edge of a tablet (measured at 810 x 1080
+                 and 820 x 1180) - behind Safari's bar or the on-screen keyboard. The line still repeats the text.
+               - the keyboard is closed before sending (it covered the button and the answer);
+               - every network step has a time limit and a lost answer is checked against the database
+                 (svpBmSend.send), so the button can no longer hang on "sende …" and a sheet that did arrive is
+                 reported as arrived; a failure offers "Nochmal senden", the points stay on the device;
+               - a missing team name, missing points etc. come as the same card; after "OK" the names field is
+                 marked red, scrolled into view and focused, as before.
+               A second tap while sending is ignored. */
             let sending = false;
+            /* data_enc of every send of this page for this sheet, newest last - svpBmSend.send recognises an
+               earlier one of them in the database ("angekommen ist die zuerst gesendete Fassung") */
+            const sentBlobs = [];
+
             async function sendSheet() {
                 if (sending) return;
                 sending = true;
                 const label = elSendBtn.textContent;
+                try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) { }
                 elSendBtn.disabled = true;
                 elSendBtn.textContent = 'sende …';
-                status('sende …', '', true);
+                status('sende …', '');
+                let r;
                 try {
-                    await sendNow();
+                    r = await sendNow();
                 } catch (e) {
-                    status('Senden fehlgeschlagen: ' + ((e && e.message) || e), 'err', true);
+                    r = { ok: false, title: 'Nicht gesendet', text: 'Fehler: ' + ((e && e.message) || e) +
+                        '. Die Punkte bleiben auf diesem Gerät gespeichert.', retry: true };
                 } finally {
                     sending = false;
                     elSendBtn.disabled = false;
                     elSendBtn.textContent = label;
                 }
+                showResult(r);
             }
 
+            /* the card (and the same words in the status line); without svp-bm-send.js the status line alone, in view */
+            function showResult(r) {
+                if (!r) return;
+                const cls = r.ok ? 'ok' : 'err';
+                if (!window.svpBmSend || !svpBmSend.card) {
+                    status(r.title + ' - ' + r.text, cls, true);
+                    if (r.after) r.after();
+                    return;
+                }
+                status(r.title + ' - ' + r.text, cls);
+                svpBmSend.card({
+                    kind: r.ok ? 'ok' : 'err', title: r.title, text: r.text,
+                    buttons: r.retry
+                        ? [{ label: 'Nochmal senden', primary: true, onClick: sendSheet }, { label: 'Schließen' }]
+                        : [{ label: 'OK', primary: true }],
+                    onClose: r.after
+                });
+            }
+
+            /* resolves to { ok, title, text, retry, after } - every way out is a message */
             async function sendNow() {
-                if (!meta) { status('Diesen Bogen über die Vortragsliste öffnen, sonst weiß er nicht, wohin er gehört.', 'err', true); return; }
+                const stop = function (title, text, after) { return { ok: false, title: title, text: text, retry: false, after: after }; };
+                if (!talk || !role) {
+                    return stop('Bogen gehört zu keinem Vortrag',
+                        'So weiß niemand, für welchen Vortrag die Punkte sind - dieser Bogen kann nicht senden. ' +
+                        'Bitte die Vortragsseite eurer Klasse öffnen und beim Vortrag auf „Team“ tippen: ' +
+                        'eure Punkte von hier werden dort zum Übernehmen angeboten.');
+                }
+                if (!meta) return stop('Bogen ohne Vortrag', 'Diesen Bogen über die Vortragsliste öffnen (beim Vortrag auf „Team“ bzw. „Coach“), sonst weiß er nicht, wohin er gehört.');
                 const who = (state.fields.reviewer || '').trim();
                 if (!who) {
-                    status(role === 'publikum'
-                        ? 'Bitte zuerst eure drei Namen eintragen (oben, rot markiert).'
-                        : 'Bitte zuerst den Namen im Gutachter-Feld eintragen (oben, rot markiert).', 'err');
-                    markMissing('reviewer');
-                    return;
+                    return stop(role === 'publikum' ? 'Eure Namen fehlen' : 'Name fehlt',
+                        role === 'publikum'
+                            ? 'Bitte zuerst eure drei Namen oben in das Feld „Namen der drei Bewertenden“ eintragen (gleich rot markiert), dann nochmal „Bewertung senden“.'
+                            : 'Bitte zuerst den Namen im Gutachter-Feld eintragen (gleich rot markiert).',
+                        function () { markMissing('reviewer'); });
                 }
                 const t = totals();
-                if (!t.any) { status('Bitte zuerst Punkte vergeben.', 'err', true); return; }
+                if (!t.any) return stop('Noch keine Punkte', 'Bitte zuerst Punkte vergeben, dann „Bewertung senden“.');
                 if (!window.svpCrypto || !svpCrypto.available) {
-                    status('Verschlüsselung im Browser nicht verfügbar - Senden nicht möglich.', 'err', true);
-                    return;
+                    return stop('Nicht gesendet', 'Verschlüsselung in diesem Browser nicht verfügbar - Senden nicht möglich. Bitte ein anderes Gerät nehmen.');
                 }
                 if (role === 'coach' && !(window.svpAuth && svpAuth.hasSession())) {
-                    status('Zum Speichern des Coach-Bogens bitte anmelden (Notizen-Seite).', 'err', true);
-                    return;
+                    return stop('Nicht angemeldet', 'Zum Speichern des Coach-Bogens bitte anmelden (Notizen-Seite).');
                 }
-                try {
-                    const payload = JSON.stringify({
-                        lang: state.lang, rows: state.rows, sos: state.sos,
-                        got: t.got, max: t.max, bonus: t.bonus,
-                        topic: state.fields.topic || '', presenter: state.fields.presenter || '',
-                        notiz: role === 'publikum' ? '' : (state.notiz || '')
-                    });
-                    const body = {
-                        plan: meta.plan, klasse: meta.klasse, idx: meta.idx, rolle: role,
-                        taken: true,
-                        name_enc: await svpCrypto.seal(who),
-                        data_enc: await svpCrypto.seal(payload),
-                        ts: new Date().toISOString()
-                    };
-                    /* upsert: the first send inserts, every further one updates
-                       the same row (anonymously only inside the ten minutes the
-                       database allows) */
-                    const res = await bewFetch(TABLE_BEW, {
-                        method: 'POST',
-                        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-                        body: JSON.stringify([body])
-                    });
-                    if (!res.ok) {
-                        if (res.status === 401 || res.status === 403) {
-                            status('Diese Bewertung wurde schon abgeschickt und lässt sich nicht mehr ändern.', 'err', true);
-                            return;
-                        }
-                        throw new Error('HTTP ' + res.status);
-                    }
-                    const rows = await res.json();
-                    if (!rows.length) {
-                        status('Nichts gespeichert - die Änderungsfrist ist abgelaufen.', 'err', true);
-                        return;
-                    }
-                    try { localStorage.setItem(sentKey, new Date().toISOString()); } catch (e) { }
-                    status(role === 'publikum'
-                        ? 'Bewertung des Teams gesendet. Danke!'
-                        : 'Coach-Bogen gespeichert.', 'ok', true);
-                } catch (e) {
-                    status('Senden fehlgeschlagen: ' + e.message, 'err', true);
-                }
+                if (!window.svpBmSend) return stop('Nicht gesendet', 'Die Seite ist nicht vollständig geladen - bitte neu laden. Die Punkte bleiben gespeichert.');
+                const payload = JSON.stringify({
+                    lang: state.lang, rows: state.rows, sos: state.sos,
+                    got: t.got, max: t.max, bonus: t.bonus,
+                    topic: state.fields.topic || '', presenter: state.fields.presenter || '',
+                    notiz: role === 'publikum' ? '' : (state.notiz || '')
+                });
+                const r = await svpBmSend.send({
+                    fetchFn: bewFetch, readFn: anonFetch, seal: svpCrypto.seal, table: TABLE_BEW,
+                    row: { plan: meta.plan, klasse: meta.klasse, idx: meta.idx, rolle: role },
+                    who: who, payload: payload,
+                    online: navigator.onLine !== false,
+                    earlier: sentBlobs.slice()
+                });
+                if (r.dataEnc) sentBlobs.push(r.dataEnc);
+                if (r.ok) { try { localStorage.setItem(sentKey, new Date().toISOString()); } catch (e) { } }
+                return r;
             }
 
             /* ---------- Coach: read the Publikum sheet back ----------
@@ -2046,12 +2077,30 @@
 
             /* The row under the table: the audience sends, Doc unlocks. */
             (function wireSend() {
-                if (!talk || !role) { elSend.hidden = true; return; }
+                /* The button is wired on EVERY sheet. Until 04.12.2026 a sheet without a talk (the bare address
+                   docalvers.de/svp/bewertungsmatrix.html the decks give, the "Bewertungsmatrix" entry of the nav)
+                   returned here before the listener - meant to hide the row, but `.bm-send { display: flex }`
+                   beat the `hidden` attribute, so the green "Bewertung senden" stood there wired to nothing: a
+                   tap did nothing at all, no "sende …", no message, no request (Doc, 26.11. BGY25, 30.11.,
+                   04.12. 9b). Now a tap explains (sendNow), and the points move over when the team opens the
+                   talk's own sheet (offerBlankPoints). */
                 elSend.hidden = false;
                 elSendBtn.addEventListener('click', sendSheet);
+                if (!talk || !role) {
+                    status('Dieser Bogen gehört zu keinem Vortrag - senden geht nur über die Vortragsseite (beim Vortrag auf „Team“).');
+                    return;
+                }
                 if (!meta) {
                     status('Diesen Bogen über die Vortragsliste öffnen, sonst weiß er nicht, wohin er gehört.', 'err');
                     return;
+                }
+                /* Doc's public key now, not at the first tap: sending then needs one request less, and a device
+                   that cannot reach the database says so before the team grades, not after (04.12.2026) */
+                if (window.svpCrypto && svpCrypto.publicKey && window.svpBmSend) {
+                    svpBmSend.withTimeout(svpCrypto.publicKey(), svpBmSend.TIMEOUT_MS, 'Schlüssel').catch(function (e) {
+                        status('Achtung: keine Verbindung zum Server (' + ((e && e.message) || e) +
+                            ') - Senden klappt von diesem Gerät gerade nicht. WLAN prüfen.', 'err');
+                    });
                 }
                 if (role === 'publikum') {
                     elSendBtn.textContent = 'Bewertung senden';
@@ -2073,10 +2122,47 @@
                 });
             }());
 
+            /* Points typed on a sheet WITHOUT a talk (see wireSend) are offered to the team's own sheet once it is
+               opened from the list of talks and is still empty - only from the last three hours, only after
+               "Übernehmen", and moved rather than copied: the sheet without a talk is emptied, so nothing is offered
+               twice. Doc's Coach sheet is left alone. */
+            const BLANK_KEY = 'svp-bewertungsmatrix';
+            const BLANK_MAX_AGE = 3 * 60 * 60 * 1000;
+            function offerBlankPoints() {
+                if (role !== 'publikum' || !meta || totals().any || !window.svpBmSend) return;
+                let b = null;
+                try { b = JSON.parse(localStorage.getItem(BLANK_KEY) || 'null'); } catch (e) { return; }
+                if (!b || !b.rows || !b.edited || Date.now() - b.edited > BLANK_MAX_AGE) return;
+                const got = scoreOf(BLANK_KEY);
+                if (got === null) return;
+                const d = new Date(b.edited);
+                const at = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
+                const by = b.fields && b.fields.reviewer ? String(b.fields.reviewer).trim() : '';
+                svpBmSend.card({
+                    kind: 'info', title: 'Punkte übernehmen?',
+                    text: 'Auf dem Bogen ohne Vortrag stehen ' + fmt(got) + ' Punkte' + (by ? ' von ' + by : '') +
+                        ' (zuletzt geändert ' + at + ' Uhr). Für diesen Vortrag übernehmen?',
+                    buttons: [{
+                        label: 'Übernehmen', primary: true, onClick: function () {
+                            state.rows = b.rows;
+                            if (b.sos && !state.sos) state.sos = b.sos;
+                            if (by && !(state.fields.reviewer || '').trim()) state.fields.reviewer = by;
+                            save();
+                            try {
+                                localStorage.setItem(BLANK_KEY, JSON.stringify({ lang: b.lang || state.lang, fields: {}, sos: '', rows: {}, edited: Date.now() }));
+                            } catch (e) { }
+                            drawAll();
+                            status('Punkte vom Bogen ohne Vortrag übernommen - bitte prüfen, dann „Bewertung senden“.', 'ok', true);
+                        }
+                    }, { label: 'Nein' }]
+                });
+            }
+
             drawAll();
             clockRun();
             pullRemote();
             if (role === 'coach' && meta) { pullPublikum(); pullOwnCoach(); }
+            offerBlankPoints();
 
             /* After the login from the edit button the page reloaded - go on. */
             try {

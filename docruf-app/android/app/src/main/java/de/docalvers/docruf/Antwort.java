@@ -72,6 +72,8 @@ public class Antwort extends BroadcastReceiver {
                 .setAutoCancel(true)
                 .setContentIntent(RufService.openApp(c));
         if (!ok) b.addAction(Sprechen.action(c, id, note)).addAction(action(c, id, note));
+        // it replaces the call's notification, so it stays in the call's group (an ungrouped one is a sun of its own)
+        if (id != null && !id.isEmpty()) CallGroup.join(c, b, id);
         c.getSystemService(NotificationManager.class).notify(note, b.build());
     }
 

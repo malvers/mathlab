@@ -52,12 +52,16 @@ def _plot(xlim, ylim, h=H, pad=(26, 18, 18, 22), xstep=1, ystep=1, ticks=True, s
     return p
 
 
-def _gerade(p, a, b, c, col, width=3.0, dash=None):
-    """The line a*x + b*y = c across the whole window, clipped to it."""
+def _gerade(p, a, b, c, col, width=3.0, dash=None, ymin=None):
+    """The line a*x + b*y = c across the whole window, clipped to it. ymin: the line stops at that height, so it keeps
+    out of the numbers under the x-axis (Doc, 01.12.2026, "Addieren im Bild": "fehlt irgendwie die 6")."""
     if b == 0:
-        p.seg((c / a, p.y0), (c / a, p.y1), col, width, dash, clip=True)
-    else:
-        p.seg((p.x0, (c - a * p.x0) / b), (p.x1, (c - a * p.x1) / b), col, width, dash, clip=True)
+        p.seg((c / a, p.y0 if ymin is None else ymin), (c / a, p.y1), col, width, dash, clip=True)
+        return
+    ends = [(p.x0, (c - a * p.x0) / b), (p.x1, (c - a * p.x1) / b)]
+    if ymin is not None and a != 0:
+        ends = [(u, v) if v >= ymin else ((c - b * ymin) / a, ymin) for u, v in ends]
+    p.seg(ends[0], ends[1], col, width, dash, clip=True)
 
 
 def _dot(p, u, v, col=S.RED, r=6.0):
@@ -88,6 +92,30 @@ def _at(dx, p, u, v, text, color, g=None, size=16, w=160, ox=0, oy=0, align="cen
               extra=";text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff")
 
 
+def _gleich(x, rows, mitte=False):
+    """Equations one under another as ONE group of words, their = signs in one column (deck.css .gleich; Doc,
+    01.12.2026: "die Gleichheitszeichen, wenn das geht, untereinander schreiben"). rows: (middle y, text, size[, click
+    group]) - the text split into <g1>label</g1> <g2>left side</g2> <g3>${}= ...$ and what follows</g3>. The group
+    stands where its first line stood as a word of its own (x its left edge, with mitte its middle); every further
+    line keeps its old height by a margin on top (each line is 1.28em high, as a single word). Returns the HTML."""
+    out, first, bottom = [], None, None
+    for i, r in enumerate(rows):
+        y, text, size = r[:3]
+        g = r[3] if len(r) > 3 else None
+        h = 1.28 * size
+        top = y - h / 2.0
+        css = "font-size:%gpx;color:%s;--fg:%s;text-align:left;white-space:nowrap" % (size, TEXT, TEXT)
+        if i == 0:
+            first = top
+        else:
+            css = "margin-top:%gpx;" % round(top - bottom, 2) + css
+        bottom = top + h
+        cls, data = (" step kommt", ' data-g="%d"' % g) if g is not None else ("", "")
+        out.append('<p class="fl%s"%s style="%s">%s</p>' % (cls, data, css, markup(text)))
+    return '<div class="gleich%s" style="left:%gpx;top:%gpx">%s</div>' % (
+        " mitte" if mitte else "", round(x, 2), round(first, 2), "".join(out))
+
+
 # ---------------------------------------------------------------------------------------- Fahrplan (below) ---
 def fahrplan_klein():
     """svg for the .below box of the Fahrplan slide: the system of chapter 1 as two lines with their crossing point -
@@ -115,8 +143,8 @@ def ziel():
     tw = dx - 24
     labels = [
         _t(0, 30, tw, "Jede Gleichung ist eine **Gerade**:", 19, weight=None),
-        _t(0, 84, tw, "%s: alle Paare mit $y = -x + 5$" % I_, 18, g=0),
-        _t(0, 124, tw, "%s: alle Paare mit $y = 2x - 1$" % II_, 18, g=1),
+        _gleich(0, [(84, "<g1>%s:</g1> <g2>alle Paare mit $y$</g2> <g3>${}= -x + 5$</g3>" % I_, 18, 0),
+                    (124, "<g1>%s:</g1> <g2>alle Paare mit $y$</g2> <g3>${}= 2x - 1$</g3>" % II_, 18, 1)]),
         _t(0, 178, tw, "$(4 \\mid 1)$ liegt nur auf %s: passt nicht in %s" % (I_, II_), 18, g=2),
         _t(0, 218, tw, "$(2 \\mid 3)$ liegt auf **beiden**: der Schnittpunkt", 18, g=3),
         _t(0, 280, tw, "$L = \\{(2 \\mid 3)\\}$", 24, g=4),
@@ -139,8 +167,8 @@ def zeichnerisch():
     svg, dx = _right(p, "Zeichnerisch: x + y = 3 und 2x + y = 4 schneiden sich in S(1 | 2)")
     tw = dx - 24
     labels = [
-        _t(0, 18, tw, "%s: $x + y = 3$" % I_, 19),
-        _t(0, 50, tw, "%s: $2x + y = 4$" % II_, 19),
+        _gleich(0, [(18, "<g1>%s:</g1> <g2>$x + y$</g2> <g3>${}= 3$</g3>" % I_, 19),
+                    (50, "<g1>%s:</g1> <g2>$2x + y$</g2> <g3>${}= 4$</g3>" % II_, 19)]),
         _t(0, 98, tw, "1. Nach $y$ umformen: $y = -x + 3$ und $y = -2x + 4$", 17, g=0),
         _t(0, 134, tw, "2. Gerade %s durch $(0 \\mid 3)$ und $(3 \\mid 0)$" % I_, 17, g=1),
         _t(0, 170, tw, "3. Gerade %s durch $(0 \\mid 4)$ und $(2 \\mid 0)$" % II_, 17, g=2),
@@ -165,8 +193,8 @@ def zeichnerisch_jetzt():
     tw = dx - 24
     labels = [
         _t(0, 30, tw, "Löst zeichnerisch und macht die Probe:", 19),
-        _t(24, 74, tw, "%s: $-x + 1 = y$" % I_, 19),
-        _t(24, 110, tw, "%s: $y = 2x - 8$" % II_, 19),
+        _gleich(24, [(74, "<g1>%s:</g1> <g2>$-x + 1$</g2> <g3>${}= y$</g3>" % I_, 19),
+                     (110, "<g1>%s:</g1> <g2>$y$</g2> <g3>${}= 2x - 8$</g3>" % II_, 19)]),
         _t(0, 170, tw, "Schnittpunkt: $S(3 \\mid -2)$", 18, g=1),
         _t(0, 210, tw, "Probe: $-3 + 1 = -2$ ✓ und $2 \\cdot 3 - 8 = -2$ ✓", 18, g=2),
         _t(0, 272, tw, "$L = \\{(3 \\mid -2)\\}$", 24, g=3),
@@ -218,9 +246,9 @@ def einsetzen():
     labels = [
         _t(0, 24, tw, "Auf Gerade %s gilt immer $y = 2x - 4$" % II_, 19, g=0),
         _t(0, 70, tw, "Einsetzen prüft ihre Punkte in %s: $4x + 3y = 18$?" % I_, 18, g=1),
-        _t(24, 112, tw, "$(1 \\mid -2)$: $4 \\cdot 1 + 3 \\cdot (-2) = -2$ <c2>✗</c2>", 18, g=2),
-        _t(24, 150, tw, "$(2 \\mid 0)$: $4 \\cdot 2 + 3 \\cdot 0 = 8$ <c2>✗</c2>", 18, g=3),
-        _t(24, 188, tw, "$(3 \\mid 2)$: $4 \\cdot 3 + 3 \\cdot 2 = 18$ ✓", 18, g=4),
+        _gleich(24, [(112, "<g1>$(1 \\mid -2)$:</g1> <g2>$4 \\cdot 1 + 3 \\cdot (-2)$</g2> <g3>${}= -2$ <c2>✗</c2></g3>", 18, 2),
+                     (150, "<g1>$(2 \\mid 0)$:</g1> <g2>$4 \\cdot 2 + 3 \\cdot 0$</g2> <g3>${}= 8$ <c2>✗</c2></g3>", 18, 3),
+                     (188, "<g1>$(3 \\mid 2)$:</g1> <g2>$4 \\cdot 3 + 3 \\cdot 2$</g2> <g3>${}= 18$ ✓</g3>", 18, 4)]),
         _t(0, 234, tw, "$4x + 3(2x - 4) = 18$ prüft alle auf einmal", 18, g=5),
         _t(0, 292, tw, "$L = \\{(3 \\mid 2)\\}$", 24, g=5),
         _at(dx, p, 0.15, 5.8, "<f3>I</f3>", S.GREEN, 0, align="left", w=30, ox=6, size=20),
@@ -235,23 +263,27 @@ def einsetzen():
 # ----------------------------------------------------------------------------- Kapitel 05: addieren ---
 def addieren():
     """(svg, labels): 7x + 2y = 40 and 4x - 2y = 4 - their sum 11x = 44 is a line too: x = 4, upright through S."""
-    p = _plot((-0.8, 7.2), (-1.2, 9.4), xstep=2, ystep=2, skip_x=(0, 4))
-    _g(p, 0); _gerade(p, 7, 2, 40, S.GREEN, 3.2); _gerade(p, 4, -2, 4, S.INK, 2.6); _end(p)
-    _g(p, 1); _gerade(p, 1, 0, 4, ORANGE_DARK, 2.8, "7 6"); _end(p)
+    # every number on both axes, the 4 too; the three lines stop just under the x-axis, out of its numbers - line I
+    # crossed the 6 and the dashed x = 4 sat on the 4 (Doc, 01.12.2026: "in Folie 30 fehlt irgendwie die 6")
+    low = -0.12
+    p = _plot((-0.8, 7.2), (-1.2, 9.4), xstep=2, ystep=2)
+    _g(p, 0); _gerade(p, 7, 2, 40, S.GREEN, 3.2, ymin=low); _gerade(p, 4, -2, 4, S.INK, 2.6, ymin=low); _end(p)
+    _g(p, 1); _gerade(p, 1, 0, 4, ORANGE_DARK, 2.8, "7 6", ymin=low); _end(p)
     _g(p, 3); _dot(p, 4, 6); _end(p)
     p.draw_labels()
     svg, dx = _right(p, "Addieren: 7x + 2y = 40 und 4x - 2y = 4, ihre Summe x = 4 geht durch S(4 | 6)")
     tw = dx - 24
     labels = [
-        _t(0, 22, tw, "%s: $7x + 2y = 40$" % I_, 19, g=0),
-        _t(0, 56, tw, "%s: $4x - 2y = 4$" % II_, 19, g=0),
-        _t(0, 112, tw, "%s $+$ %s: $11x = 44$, das $y$ fällt weg" % (I_, II_), 18, g=1),
+        _gleich(0, [(22, "<g1>%s:</g1> <g2>$7x + 2y$</g2> <g3>${}= 40$</g3>" % I_, 19, 0),
+                    (56, "<g1>%s:</g1> <g2>$4x - 2y$</g2> <g3>${}= 4$</g3>" % II_, 19, 0),
+                    (112, "<g1>%s $+$ %s:</g1> <g2>$11x$</g2> <g3>${}= 44$, das $y$ fällt weg</g3>" % (I_, II_), 18, 1)]),
         _t(0, 152, tw, "Auch das ist eine Gerade: $x = 4$, senkrecht", 18, g=2),
         _t(0, 192, tw, "Sie geht durch den Schnittpunkt $S(4 \\mid 6)$", 18, g=3),
         _t(0, 250, tw, "$L = \\{(4 \\mid 6)\\}$", 24, g=3),
         _at(dx, p, 3.29, 8.5, "<f3>I</f3>", S.GREEN, 0, align="left", w=30, ox=-26, size=20),
         _at(dx, p, 5.25, 8.5, "<f3>II</f3>", S.INK, 0, align="left", w=40, ox=10, size=20),
-        _at(dx, p, 4, 0, "$x = 4$", ORANGE_DARK, 1, w=70, oy=17),
+        # above the x-axis, left of its dashed line - under the axis stand the numbers now
+        _at(dx, p, 4, 0, "$x = 4$", ORANGE_DARK, 1, w=70, ox=-41, oy=-15, align="right"),
         _at(dx, p, 4, 6, "$S(4 \\mid 6)$", S.RED, 3, align="left", w=100, ox=12, oy=-14),
     ]
     return svg, labels
@@ -283,8 +315,9 @@ def welches_verfahren():
         cx = i * (CW + CGAP) + CW / 2.0
         labels += [
             _t(cx, 36, CW - 20, "System %s" % name, 20, S.INK, weight=600, align="center"),
-            _t(cx, 88, CW - 20, "%s: $%s$" % (I_, e1), 19, align="center"),
-            _t(cx, 124, CW - 20, "%s: $%s$" % (II_, e2), 19, align="center"),
+            _gleich(cx, [(88, "<g1>%s:</g1> <g2>$%s$</g2> <g3>${}= %s$</g3>" % ((I_,) + tuple(e1.split(" = "))), 19),
+                         (124, "<g1>%s:</g1> <g2>$%s$</g2> <g3>${}= %s$</g3>" % ((II_,) + tuple(e2.split(" = "))), 19)],
+                    mitte=True),
             _t(cx, 186, CW - 20, "**%s**" % how, 22, S.RED, g=i, align="center"),
             _t(cx, 220, CW - 16, why, 15, g=i, align="center"),
             _t(cx, 286, CW - 20, "$%s$" % sol, 20, g=3, align="center"),
@@ -411,7 +444,7 @@ def figure_section(title, fig):
     svg, labels = fig()
     return ('<section class="slide content"><h3>%s</h3><div class="rules"></div><div class="pic">%s%s</div>'
             '<p class="foot">Nicht verzagen, Doc Alvers fragen!</p><p class="pageno"></p></section>'
-            % (markup(title), svg, "".join(figure_label(l) for l in labels)))
+            % (markup(title), svg, "".join(l if isinstance(l, str) else figure_label(l) for l in labels)))   # a str: a group (_gleich)
 
 
 FIGURES = {

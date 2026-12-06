@@ -402,7 +402,8 @@
     foot.style.marginTop = '18px';
     const g = D.generated.split('T');
     foot.textContent = 'Aus „' + D.workbook + '“, eingelesen am ' + g[0].split('-').reverse().join('.') + ' um ' + g[1].slice(0, 5) +
-      '. Nur auf diesem Gerät – nichts davon ist im Internet.';
+      '. Die Tabelle liegt nur auf diesem Gerät; Fasten aus DocFit selbst gehen, angemeldet unter Einstellungen › Sync, ' +
+      'auch in deine private Online-Ablage – nur dein Konto kommt dran.';
     view.appendChild(foot);
   }
 

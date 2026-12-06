@@ -82,6 +82,8 @@ final class PanelController: NSViewController {
     var onLaunch: ((DocBarMenu) -> Void)?
     var onQuit: (() -> Void)?
     var onUsage: (() -> Void)?
+    var onTidy: (() -> Void)?
+    var onFollowDock: (() -> Void)?
 
     private let stack = NSStackView()
     /// Sections the user folded away; remembered between openings.
@@ -268,7 +270,7 @@ final class PanelController: NSViewController {
     }
 
     /// Rebuilds the whole panel and lays it out top down; cheap enough to do on every opening.
-    func show(apps: [DocBarMenu], running: (DocBarMenu) -> Bool, usage: String? = nil) {
+    func show(apps: [DocBarMenu], running: (DocBarMenu) -> Bool, usage: String? = nil, followsDock: Bool = false) {
         stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
 
         var plan: [(NSView, CGFloat)] = []
@@ -302,6 +304,14 @@ final class PanelController: NSViewController {
         }
 
         plan.append((separator(), 9))
+        // DocBar's own desktop job, right under DocPhoto: icons to the bottom edge (DesktopTidy).
+        plan.append((plainRow("Aufräumen", color: .labelColor,
+                              indent: Style.inset + 30, check: false) { [weak self] in self?.onTidy?() },
+                     Style.rowHeight))
+        // Switch with a tick: the row moves along with the Dock on the main display (see watchDock).
+        plan.append((plainRow("Mit dem Dock mitgehen", color: .labelColor,
+                              indent: Style.inset + 30, check: followsDock) { [weak self] in self?.onFollowDock?() },
+                     Style.rowHeight))
         plan.append((plainRow("DocBar beenden", color: .labelColor,
                               indent: Style.inset + 30, check: false) { [weak self] in self?.onQuit?() },
                      Style.rowHeight))
@@ -543,11 +553,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.onQuit = { NSApp.terminate(nil) }
         panel.onRelayout = { [weak self] in self?.rebuildPanel() }
         panel.onUsage = { [weak self] in self?.refreshUsage() }
+        panel.onTidy = { [weak self] in
+            self?.popover.performClose(nil)
+            self?.tidyDesktop()
+        }
+        panel.onFollowDock = { [weak self] in
+            guard let self = self else { return }
+            self.followsDock.toggle()
+            // Switched on: look at the Dock afresh, so the row goes where it belongs now.
+            if self.followsDock { self.handledInset = nil; self.checkDock() }
+            self.rebuildPanel()   // the panel stays open and shows the new tick
+        }
 
         // Lets the panel be opened without the mouse — handy for a hotkey later.
         DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("de.docalvers.docbar.open"), object: nil, queue: .main
         ) { [weak self] _ in self?.toggle() }
+        // "Aufräumen" without the mouse, the same way.
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("de.docalvers.docbar.tidy"), object: nil, queue: .main
+        ) { [weak self] _ in self?.tidyDesktop() }
+        // Fetching the Dock to the LG without plugging it in again (test / debug trigger).
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("de.docalvers.docbar.fetchdock"), object: nil, queue: .main
+        ) { [weak self] _ in self?.dockKeeper.fetchDock(after: 0.3) }
 
         launchCompanionTools()
         refreshIcon(loadApps())
@@ -562,7 +591,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.refreshUsage()
         }
         usageTimer.tolerance = 10
+        watchDock()
+        dockKeeper.start()
     }
+
+    /// Keeps the Dock on the LG while it is connected (DockKeeper); with the Dock staying put, the desktop row stays too.
+    private let dockKeeper = DockKeeper()
 
     /// A tool that asks to be kept alive (keepAlive in its menu file) but no longer runs did not quit on purpose - a
     /// tool that quits says so in its file first - so it crashed or was killed: start it again, in the background, at
@@ -577,6 +611,88 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             cfg.activates = false
             NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: app.launchPath), configuration: cfg)
         }
+    }
+
+    /// "Aufräumen": desktop icons to the bottom edge of the main display, or right above the Dock when it sits
+    /// there (DesktopTidy), off the main thread - the first run waits for Doc to let DocBar control Finder.
+    /// Silent when it works, an alert when not; `auto` (the Dock watcher) stays silent either way and asks Doc
+    /// about Finder at most once per launch.
+    private var tidyBusy = false
+    private func tidyDesktop(auto: Bool = false) {
+        guard !tidyBusy else { return }
+        tidyBusy = true
+        let inset = DesktopTidy.dockInset()
+        let mayAsk = !auto || !autoAsked
+        if auto { autoAsked = true }
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let error = DesktopTidy.run(bottomInset: inset, mayAsk: mayAsk)
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.tidyBusy = false
+                if error == nil { self.appliedInset = inset }
+                guard let error = error else { return }
+                NSLog("DocBar tidy failed (%@): %@", auto ? "auto" : "manual", error)
+                if auto { return }
+                let alert = NSAlert()
+                alert.messageText = "Aufräumen ging nicht"
+                alert.informativeText = error + (error.contains("-1743")
+                    ? "\n\nDocBar darf den Finder nicht steuern: Systemeinstellungen › Datenschutz & Sicherheit › Automation › DocBar › Finder einschalten."
+                    : "")
+                NSApp.activate(ignoringOtherApps: true)
+                alert.runModal()
+            }
+        }
+    }
+
+    // MARK: desktop row follows the Dock
+
+    /// Doc, 29.11.2026: with the Dock at the bottom of the main display the row of desktop icons sat behind it.
+    /// Now the row goes right above the Dock while it is there and back to the bottom edge when it leaves (moved
+    /// to the other display, hidden, put at a side). Switch in the panel, on by default.
+    private var followsDock: Bool {
+        get { UserDefaults.standard.object(forKey: "tidyFollowsDock") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "tidyFollowsDock") }
+    }
+    /// Dock inset of the last arrangement that went through; kept across launches, so a launch only moves the
+    /// row when the Dock changed meanwhile. Arrangements before this existed were all made at inset 0.
+    private var appliedInset: Int {
+        get { UserDefaults.standard.integer(forKey: "tidyDockInset") }
+        set { UserDefaults.standard.set(newValue, forKey: "tidyDockInset") }
+    }
+    /// The settled inset the watcher last acted on; nil = look afresh. A run that fails is not retried until
+    /// the Dock changes again - no loop of attempts.
+    private var handledInset: Int?
+    private var sampledInset = -1
+    private var sampledAt = Date()
+    /// The watcher asks Doc about Finder only once per launch (signed with a real certificate, a rebuild keeps the answer).
+    private var autoAsked = false
+
+    /// One cheap look per second (NSScreen only, no AppleScript) plus every screen change; Finder is only
+    /// asked when the inset has settled on a new value.
+    private func watchDock() {
+        NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+        ) { [weak self] _ in self?.checkDock() }
+        // Starts a few seconds late: right after login the Dock and Finder are still settling.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            let timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.checkDock() }
+            timer.tolerance = 0.2
+            self?.checkDock()
+        }
+    }
+
+    private func checkDock() {
+        guard followsDock else { return }
+        let inset = DesktopTidy.dockInset()
+        let now = Date()
+        if inset != sampledInset { sampledInset = inset; sampledAt = now; return }
+        // Settled: the same for about a second - the Dock slides in and out, follows the pointer to the other
+        // display or is being resized; the row should not chase every frame of that.
+        guard now.timeIntervalSince(sampledAt) >= 0.9, inset != handledInset, !tidyBusy else { return }
+        handledInset = inset
+        guard inset != appliedInset else { return }
+        NSLog("DocBar dock inset %d -> %d: tidying", appliedInset, inset)
+        tidyDesktop(auto: true)
     }
 
     /// Reads every published menu; entries whose file is stale are still listed so the
@@ -694,7 +810,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func rebuildPanel() {
         let apps = loadApps()
         refreshIcon(apps)
-        panel.show(apps: apps, running: isRunning, usage: usageLine)
+        panel.show(apps: apps, running: isRunning, usage: usageLine, followsDock: followsDock)
         // Explicit, so the popover never keeps a height from an earlier opening.
         popover.contentSize = NSSize(width: Style.width, height: panel.contentHeight)
         // Folding a section resizes the popover, and NSPopover then recentres it under

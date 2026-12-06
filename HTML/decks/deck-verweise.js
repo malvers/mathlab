@@ -79,7 +79,9 @@
       const e = edits[k];
       if (!e || typeof e !== 'object' || !/^\d+$/.test(k)) return;
       const w = byI[k] || (byI[k] = { i: +k });
-      ['kw', 'nr', 'topic', 'type', 'u', 'material'].forEach(function (f) {
+      // buch too: a week whose topic was changed in the SVP names its Lerneinheit there (Doc, 30.11.2026, KW 49 turned
+      // from the sine into linear systems: "Folie 51 ... passt überhaupt nicht")
+      ['kw', 'nr', 'topic', 'type', 'u', 'material', 'buch'].forEach(function (f) {
         if (e[f] === undefined) return;
         w[{ topic: 'thema', type: 'typ' }[f] || f] = e[f];
       });

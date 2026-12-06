@@ -43,6 +43,7 @@ public class GlucosesTest {
         }
         assertEquals("5,6 mmol/L · 101 mg/dL", Glucoses.both(101));
         assertEquals("7,0 mmol/L · 126 mg/dL", Glucoses.both(126));
+        assertEquals("5,6 mmol/L", Glucoses.mmol(101));
     }
 
     @Test

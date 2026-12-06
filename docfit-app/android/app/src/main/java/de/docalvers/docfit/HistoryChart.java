@@ -2,25 +2,41 @@ package de.docalvers.docfit;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.TypedValue;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 
-import java.util.Calendar;
+import java.lang.ref.WeakReference;
+import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
  * The course of a value in its detail sheet (Doc, 20.11.2026: "natürlich der Verlauf ... so wie beim Fasten"): the
- * zones of its scale as faint bands behind (φ green, λ orange, Υ red, as in the tiles), dashed goal lines with their
- * labels (the waist), the points joined by a line over time, the newest one ringed, the dates of the first and the
- * last weigh-in below and a few values at the left. Drawn on a Canvas in Orbitron and the scheme's colours - no
- * library, no WebView. History works out the data.
+ * zones of its scale as faint bands behind (φ green, λ orange, Υ red, as in the tiles), solid goal lines with their
+ * labels (the waist), the points joined by a line over time, the newest one ringed, below as many dates as fit without
+ * touching (History.ticks - Doc, 02.12.2026: "ein paar mehr Daten unten") and a few values at the left; from two
+ * points on a row under it with lowest, highest, mean and change of the stretch. Drawn on a Canvas in Orbitron and the
+ * scheme's colours - no library, no WebView. History works out the data.
+ * <p>
+ * It answers the finger (Doc, 02.12.2026: "mach die Grafiken hover, interaktiv"), as the web's charts answer the
+ * mouse: a tap or a wipe sideways snaps to the nearest measurement in time - a thin vertical line, the point lifted
+ * (both series), a small readout with the day, the value and the change from the measurement before, always inside the
+ * chart; {@link OnPick} tells the card, whose big number shows the picked value meanwhile. A second tap on the same
+ * point, a tap on another chart or the page scrolling lets go; wiping up or down still scrolls the page.
  */
 final class HistoryChart extends View {
+    /** The picked point's value as the readout writes it ("79,4 kg"); null when the chart lets go. */
+    interface OnPick {
+        void picked(String value);
+    }
+
     private final Paint zone = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG), ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG), label = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -28,12 +44,35 @@ final class HistoryChart extends View {
     private final Path path = new Path();
     // a second series in its own colour, e.g. the diastolic under the systolic (Verlauf tab, Doc 26.11.2026)
     private final Paint line2 = new Paint(Paint.ANTI_ALIAS_FLAG), dot2 = new Paint(Paint.ANTI_ALIAS_FLAG);
+    // the readout: crosshair, lifted points, the box with its three lines; the row of the stretch under the chart
+    private final Paint cross = new Paint(Paint.ANTI_ALIAS_FLAG), lift = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint liftRim = new Paint(Paint.ANTI_ALIAS_FLAG), tipBox = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tipRim = new Paint(Paint.ANTI_ALIAS_FLAG), tipSmall = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint tipBig = new Paint(Paint.ANTI_ALIAS_FLAG), statLabel = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint statValue = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF box = new RectF();
     private List<History.Point> second;
+    private String secondWord;   // null: the second series is the other half of a pair ("128/82"), else its name
     private final int good, border, high;
     private List<History.Point> points;
     private Ranges.Scale scale;
     private List<History.Goal> goals;
     private int decimals;
+    private History.Format format;
+    private String unit = "";
+    private OnPick onPick;
+    private final ZoneId tz = ZoneId.systemDefault();
+
+    // the picked point (-1: none) and, from the last drawing, where the points stand - for the finger
+    private int picked = -1;
+    private float[] xs = new float[0];
+    private float plotTop, plotBottom;
+    private float downX, downY;
+    private boolean dragging;
+    private int pickedAtDown = -1;
+    private final int slop;
+    /** the chart that shows a readout, so another one that is touched lets it go */
+    private static WeakReference<HistoryChart> current = new WeakReference<>(null);
 
     HistoryChart(Context context, Typeface face, int lineColor, int textColor, int mutedColor, int cardColor,
                  int good, int border, int high) {
@@ -41,8 +80,8 @@ final class HistoryChart extends View {
         this.good = good;
         this.border = border;
         this.high = high;
+        slop = ViewConfiguration.get(context).getScaledTouchSlop();
         float d = getResources().getDisplayMetrics().density;
-        float sp = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 10, getResources().getDisplayMetrics());
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeWidth(2 * d);
         line.setStrokeJoin(Paint.Join.ROUND);
@@ -55,28 +94,67 @@ final class HistoryChart extends View {
         grid.setStrokeWidth(Math.max(1, d));
         label.setColor(mutedColor);
         label.setTypeface(face);
-        label.setTextSize(sp);
+        label.setTextSize(sp(10));
+        // the goal lines solid, never dashed (Doc, 25.11.2026: "Ich mag dashed generell nicht so sehr"): thinner than the
+        // data lines (1 dp against 2) and in the muted ink, yet far stronger than the faint grid (20 % of it)
         goal.setStyle(Paint.Style.STROKE);
-        goal.setStrokeWidth(1.5f * d);
-        goal.setColor(textColor);
-        goal.setPathEffect(new DashPathEffect(new float[]{6 * d, 4 * d}, 0));
+        goal.setStrokeWidth(Math.max(1, d));
+        goal.setColor((mutedColor & 0x00FFFFFF) | 0xCC000000);
         goalText.setColor(textColor);
         goalText.setTypeface(face);
-        goalText.setTextSize(sp);
+        goalText.setTextSize(sp(10));
         goalText.setTextAlign(Paint.Align.RIGHT);
         // the goal labels stand on a strip of the card colour, so they read over line and zones
         zone.setColor(cardColor);
+
+        cross.setColor((textColor & 0x00FFFFFF) | 0x73000000);
+        cross.setStrokeWidth(Math.max(1, d));
+        liftRim.setStyle(Paint.Style.STROKE);
+        liftRim.setStrokeWidth(2 * d);
+        liftRim.setColor(cardColor);
+        tipBox.setColor(cardColor);
+        tipRim.setStyle(Paint.Style.STROKE);
+        tipRim.setStrokeWidth(Math.max(1, d));
+        tipRim.setColor((mutedColor & 0x00FFFFFF) | 0x66000000);
+        tipSmall.setColor(mutedColor);
+        tipSmall.setTextSize(sp(11.5f));
+        tipBig.setColor(textColor);
+        tipBig.setTypeface(face);
+        tipBig.setTextSize(sp(14));
+        statLabel.setColor(mutedColor);
+        statLabel.setTypeface(face);
+        statLabel.setTextSize(sp(9.5f));
+        statLabel.setLetterSpacing(0.06f);
+        statLabel.setTextAlign(Paint.Align.CENTER);
+        statValue.setColor(textColor);
+        statValue.setTypeface(face);
+        statValue.setTextSize(sp(13));
+        statValue.setTextAlign(Paint.Align.CENTER);
+    }
+
+    private float sp(float v) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, getResources().getDisplayMetrics());
     }
 
     /** A second series, drawn like the first in {@code color} and taken into both axes; null for none. */
     void setSecond(List<History.Point> points, int color) {
+        setSecond(points, color, null);
+    }
+
+    /**
+     * ... and its name for the readout ({@code word}, e.g. "Ø 7 Tage": a line of its own); null - the two series are
+     * one reading, written as a pair ("128/82").
+     */
+    void setSecond(List<History.Point> points, int color, String word) {
         second = points == null || points.isEmpty() ? null : points;
+        secondWord = word;
         float d = getResources().getDisplayMetrics().density;
         line2.setStyle(Paint.Style.STROKE);
         line2.setStrokeWidth(2 * d);
         line2.setStrokeJoin(Paint.Join.ROUND);
         line2.setColor(color);
         dot2.setColor(color);
+        requestLayout();
         invalidate();
     }
 
@@ -85,20 +163,54 @@ final class HistoryChart extends View {
         this.scale = scale;
         this.goals = goals;
         this.decimals = decimals;
+        picked = -1;
         StringBuilder s = new StringBuilder("Verlauf:");
         for (History.Point p : points) s.append(' ').append(number(p.value));
         setContentDescription(s);
+        requestLayout();
         invalidate();
     }
 
-    private String number(double v) {
-        return String.format(Locale.GERMANY, "%." + decimals + "f", v);
+    /**
+     * How the readout and the row under the chart write a value ({@code f}; null: with the axis' decimals) and its unit
+     * ("kg", "mmHg"; "" for none).
+     */
+    void setFormat(History.Format f, String unit) {
+        this.format = f;
+        this.unit = unit == null ? "" : unit;
+        invalidate();
     }
 
-    private static String date(long t) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(t);
-        return String.format(Locale.GERMANY, "%02d.%02d.", c.get(Calendar.DAY_OF_MONTH), c.get(Calendar.MONTH) + 1);
+    /** Who hears of the picked point (the card's big number). */
+    void setOnPick(OnPick l) {
+        onPick = l;
+    }
+
+    /** The surface of the readout's box - the page's, so it stands out from the card. */
+    void setTipColor(int color) {
+        tipBox.setColor(color);
+        invalidate();
+    }
+
+    /** The height of the row under the chart (lowest, highest, mean, change), 0 below two points. */
+    int statsHeight() {
+        if (points == null || points.size() < 2) return 0;
+        float d = getResources().getDisplayMetrics().density;
+        return Math.round(10 * d + statLabel.getTextSize() + 4 * d + statValue.getTextSize() + 4 * d);
+    }
+
+    /** "80,0", "8.000" - German decimal comma and grouping (the steps reach five digits). */
+    private String number(double v) {
+        return String.format(Locale.GERMANY, "%,." + decimals + "f", v);
+    }
+
+    /** A value as the readout and the row write it, without its unit. */
+    private String of(double v) {
+        return format != null ? format.of(v) : number(v);
+    }
+
+    private String withUnit(String s) {
+        return unit.isEmpty() ? s : s + " " + unit;
     }
 
     private int zoneColor(Ranges.Zone z) {
@@ -111,16 +223,19 @@ final class HistoryChart extends View {
         float d = getResources().getDisplayMetrics().density;
         List<History.Point> all = points;
         if (second != null) {
-            all = new java.util.ArrayList<>(points);
+            all = new ArrayList<>(points);
             all.addAll(second);
         }
         double[] yr = History.yRange(all, goals, History.minSpan(decimals));
         double lo = yr[0], hi = yr[1];
-        // room for the values at the left and the dates below
+        // room for the values at the left, the dates below and the row of the stretch under them
         float left = Math.max(label.measureText(number(hi)), label.measureText(number(lo))) + 6 * d;
-        float right = getWidth() - 4 * d, top = 4 * d, bottom = getHeight() - label.getTextSize() - 8 * d;
+        float chartH = getHeight() - statsHeight();
+        float right = getWidth() - 4 * d, top = 4 * d, bottom = chartH - label.getTextSize() - 8 * d;
         float w = right - left, h = bottom - top;
         if (w <= 0 || h <= 0) return;
+        plotTop = top;
+        plotBottom = bottom;
 
         // the zones, faint, only where they fall into the axis
         if (scale != null) {
@@ -155,18 +270,216 @@ final class HistoryChart extends View {
             t0 = Math.min(t0, p.time);
             t1 = Math.max(t1, p.time);
         }
+        // the dots: 3.5 dp, smaller where the points stand closer than about three dots (a point every day, as the
+        // steps have, over three months or more) - else they would merge into a band
+        int most = Math.max(points.size(), second == null ? 0 : second.size());
         float r = 3.5f * d;
+        if (most > 1) r = Math.max(1.5f * d, Math.min(r, 0.35f * w / (most - 1)));
         if (second != null) series(c, second, line2, dot2, t0, t1, lo, hi, left, top, w, h, r);
         float[] last = series(c, points, line, dot, t0, t1, lo, hi, left, top, w, h, r);
         c.drawCircle(last[0], last[1], r + 2 * d, ring);   // the newest
-        // the dates below
-        float base = getHeight() - 2 * d;
-        label.setTextAlign(t1 == t0 ? Paint.Align.CENTER : Paint.Align.LEFT);
-        c.drawText(date(t0), t1 == t0 ? left + w / 2 : left, base, label);
-        if (t1 != t0) {
-            label.setTextAlign(Paint.Align.RIGHT);
-            c.drawText(date(t1), right, base, label);
+        xs = new float[points.size()];
+        for (int i = 0; i < xs.length; i++) xs[i] = x(points.get(i).time, t0, t1, left, w, r);
+
+        // the dates below: as many as fit, each centred under its moment and kept inside the chart
+        float base = chartH - 2 * d;
+        label.setTextAlign(Paint.Align.CENTER);
+        double perDay = t1 == t0 ? 0 : (w - 2 * r) / ((t1 - t0) / (double) Trends.DAY_MS);
+        long from = t1 == t0 ? t0 : t0 - (long) (r / perDay * Trends.DAY_MS);
+        float monthW = 0;
+        for (String m : History.MONTHS) monthW = Math.max(monthW, label.measureText(m + " 2027"));
+        for (History.Tick tk : History.ticks(from, t1, perDay, label.measureText("00.00."), monthW, 10 * d, tz)) {
+            float half = label.measureText(tk.text) / 2;
+            float cx = Math.max(half + d, Math.min(getWidth() - half - d, x(tk.time, t0, t1, left, w, r)));
+            c.drawText(tk.text, cx, base, label);
         }
+
+        drawStats(c, chartH, d);
+        if (picked >= 0 && picked < points.size()) drawReadout(c, t0, t1, lo, hi, left, top, w, h, r, d);
+    }
+
+    /** The row under the chart: lowest, highest, mean and change of the stretch, both series of a pair side by side. */
+    private void drawStats(Canvas c, float chartH, float d) {
+        if (statsHeight() == 0) return;
+        History.Summary a = History.summary(points);
+        History.Summary b = second != null && secondWord == null ? History.summary(second) : null;
+        String[][] cells = {
+                {"MIN", of(a.min) + (b == null ? "" : "/" + of(b.min))},
+                {"MAX", of(a.max) + (b == null ? "" : "/" + of(b.max))},
+                {"Ø", of(a.mean) + (b == null ? "" : "/" + of(b.mean))},
+                {"ÄNDERUNG", signed(a.change) + (b == null ? "" : "/" + signed(b.change))}};
+        float cw = getWidth() / 4f, labelBase = chartH + 10 * d + statLabel.getTextSize();
+        float valueBase = labelBase + 4 * d + statValue.getTextSize();
+        float size = statValue.getTextSize();
+        for (int i = 0; i < cells.length; i++) {
+            float cx = cw * (i + 0.5f);
+            c.drawText(cells[i][0], cx, labelBase, statLabel);
+            float tw = statValue.measureText(cells[i][1]);
+            if (tw > cw - 4 * d) statValue.setTextSize(size * (cw - 4 * d) / tw);   // never into the next cell
+            c.drawText(cells[i][1], cx, valueBase, statValue);
+            statValue.setTextSize(size);
+        }
+    }
+
+    private String signed(double delta) {
+        return History.signed(delta, this::of);
+    }
+
+    /** The point of the second series at the moment {@code t} (a pair is one reading), null where it has none. */
+    private History.Point secondAt(long t) {
+        if (second == null) return null;
+        for (History.Point q : second) if (q.time == t) return q;
+        return null;
+    }
+
+    /** The readout of point {@code i}: the day, the value, [the second series' line,] the change from the one before. */
+    private List<String> readout(int i) {
+        List<String> out = new ArrayList<>();
+        History.Point p = points.get(i), prev = i > 0 ? points.get(i - 1) : null;
+        History.Point next = i + 1 < points.size() ? points.get(i + 1) : null;
+        History.Point q = secondAt(p.time), pq = prev == null ? null : secondAt(prev.time);
+        boolean crowded = (prev != null && History.sameDay(prev.time, p.time, tz))
+                || (next != null && History.sameDay(next.time, p.time, tz));
+        boolean pair = q != null && secondWord == null;
+        out.add(History.tipDay(p.time, System.currentTimeMillis(), crowded, tz));
+        out.add(value(i));
+        if (q != null && !pair) out.add(secondWord + " " + withUnit(of(q.value)));
+        if (prev != null) {
+            String ch = signed(p.value - prev.value) + (pair && pq != null ? "/" + signed(q.value - pq.value) : "");
+            out.add(withUnit(ch) + " seit " + (History.sameDay(prev.time, p.time, tz)
+                    ? Times.clock(prev.time) : History.dayText(prev.time, tz)));
+        }
+        return out;
+    }
+
+    /** The value of point {@code i} as the readout and the card's big number write it ("79,4 kg", "128/82 mmHg"). */
+    private String value(int i) {
+        History.Point p = points.get(i), q = secondAt(p.time);
+        if (p.label != null) return p.label;
+        return withUnit(of(p.value) + (q != null && secondWord == null ? "/" + of(q.value) : ""));
+    }
+
+    private void drawReadout(Canvas c, long t0, long t1, double lo, double hi, float left, float top, float w, float h,
+                             float r, float d) {
+        History.Point p = points.get(picked), q = secondAt(p.time);
+        float px = x(p.time, t0, t1, left, w, r), py = y(p.value, lo, hi, top, h);
+        c.drawLine(px, plotTop, px, plotBottom, cross);
+        float lr = r + 2 * d;
+        if (q != null) {
+            float qy = y(q.value, lo, hi, top, h);
+            lift.setColor(dot2.getColor());
+            c.drawCircle(px, qy, lr, lift);
+            c.drawCircle(px, qy, lr, liftRim);
+            py = Math.min(py, qy);
+        }
+        lift.setColor(dot.getColor());
+        float my = y(p.value, lo, hi, top, h);
+        c.drawCircle(px, my, lr, lift);
+        c.drawCircle(px, my, lr, liftRim);
+
+        // the box: beside the point, above it when there is room (out from under the finger), always inside the chart
+        List<String> lines = readout(picked);
+        float pad = 8 * d, gapLine = 2 * d, tw = 0, th = 2 * pad;
+        for (int i = 0; i < lines.size(); i++) {
+            Paint pt = i == 1 ? tipBig : tipSmall;
+            tw = Math.max(tw, pt.measureText(lines.get(i)));
+            th += pt.getTextSize() + (i > 0 ? gapLine : 0);
+        }
+        tw += 2 * pad;
+        float bx, by;
+        if (py - th - 14 * d >= 0) {
+            bx = px - tw / 2;
+            by = py - th - 14 * d;
+        } else {
+            float gap = 24 * d;
+            bx = px + gap + tw <= getWidth() ? px + gap : px - gap - tw;
+            by = py - th / 2;
+        }
+        bx = Math.max(0, Math.min(getWidth() - tw, bx));
+        by = Math.max(0, Math.min(getHeight() - statsHeight() - th, by));   // over the chart, not its row
+        box.set(bx, by, bx + tw, by + th);
+        c.drawRoundRect(box, 10 * d, 10 * d, tipBox);
+        c.drawRoundRect(box, 10 * d, 10 * d, tipRim);
+        float yy = by + pad;
+        for (int i = 0; i < lines.size(); i++) {
+            Paint pt = i == 1 ? tipBig : tipSmall;
+            yy += pt.getTextSize() + (i > 0 ? gapLine : 0);
+            // the text's baseline a little above the line's bottom, so descenders stay inside
+            c.drawText(lines.get(i), bx + pad, yy - pt.getTextSize() * 0.18f, pt);
+        }
+    }
+
+    /** The point nearest in time to {@code x} (px). */
+    private int nearest(float x) {
+        int best = 0;
+        for (int i = 1; i < xs.length; i++) if (Math.abs(xs[i] - x) < Math.abs(xs[best] - x)) best = i;
+        return best;
+    }
+
+    private void pick(int i) {
+        HistoryChart other = current.get();
+        if (other != null && other != this) other.letGo();
+        current = new WeakReference<>(this);
+        if (i == picked) return;
+        picked = i;
+        if (onPick != null) onPick.picked(value(i));
+        invalidate();
+    }
+
+    /** Lets go of the picked point (the card shows its newest value again). */
+    void letGo() {
+        if (picked < 0) return;
+        picked = -1;
+        if (onPick != null) onPick.picked(null);
+        invalidate();
+    }
+
+    /** Lets go of whatever chart shows a readout - the page scrolled. */
+    static void letGoAll() {
+        HistoryChart c = current.get();
+        if (c != null) c.letGo();
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent e) {
+        if (points == null || points.isEmpty() || xs.length != points.size()) return super.onTouchEvent(e);
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = e.getX();
+                downY = e.getY();
+                dragging = false;
+                pickedAtDown = picked;
+                pick(nearest(e.getX()));
+                return true;
+            case MotionEvent.ACTION_MOVE: {
+                float dx = Math.abs(e.getX() - downX), dy = Math.abs(e.getY() - downY);
+                if (!dragging && dx > slop && dx > dy) {
+                    dragging = true;   // sideways: the chart reads, the page does not scroll meanwhile
+                    if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if (dragging) pick(nearest(e.getX()));
+                return true;
+            }
+            case MotionEvent.ACTION_UP:
+                // a second tap on the picked point lets go; otherwise the readout stays until then
+                if (!dragging && pickedAtDown >= 0 && pickedAtDown == picked) letGo();
+                else performClick();
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                letGo();   // the page took over (wiping up or down)
+                return true;
+            default:
+                return super.onTouchEvent(e);
+        }
+    }
+
+    @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
+
+    private static float x(long t, long t0, long t1, float left, float w, float r) {
+        return t1 == t0 ? left + w / 2 : left + r + (w - 2 * r) * (t - t0) / (float) (t1 - t0);
     }
 
     /** One series: the line, then its points; returns where its newest point stands. */
@@ -176,7 +489,7 @@ final class HistoryChart extends View {
         float lx = 0, ly = 0;
         for (int i = 0; i < pts.size(); i++) {
             History.Point p = pts.get(i);
-            float x = t1 == t0 ? left + w / 2 : left + r + (w - 2 * r) * (p.time - t0) / (float) (t1 - t0);
+            float x = x(p.time, t0, t1, left, w, r);
             float y = y(p.value, lo, hi, top, h);
             if (i == 0) path.moveTo(x, y);
             else path.lineTo(x, y);
@@ -184,10 +497,7 @@ final class HistoryChart extends View {
             ly = y;
         }
         c.drawPath(path, ln);
-        for (History.Point p : pts) {
-            float x = t1 == t0 ? left + w / 2 : left + r + (w - 2 * r) * (p.time - t0) / (float) (t1 - t0);
-            c.drawCircle(x, y(p.value, lo, hi, top, h), r, dt);
-        }
+        for (History.Point p : pts) c.drawCircle(x(p.time, t0, t1, left, w, r), y(p.value, lo, hi, top, h), r, dt);
         return new float[]{lx, ly};
     }
 

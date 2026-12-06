@@ -112,7 +112,7 @@ svg.pfeil path{fill:currentColor}
 .pop::-webkit-scrollbar-track{background:transparent;margin:14px 0}
 @supports (-moz-appearance:none){.pop{scrollbar-width:thin;scrollbar-color:#7E8FB5 transparent}}
 .pop[hidden]{display:none}
-.p-frame > .slide.live .hover-tail,.p-frame > .slide.live [data-pop],.p-frame > .slide.live [data-zoom],.p-frame > .slide.live .pop,.p-frame > .slide.live .pop *{pointer-events:auto}   /* the presenter's current slide takes the pointer here too */
+.p-frame > .slide.live .hover-tail,.p-frame > .slide.live [data-pop],.p-frame > .slide.live [data-zoom],.p-frame > .slide.live [data-tok],.p-frame > .slide.live .pop,.p-frame > .slide.live .pop *{pointer-events:auto}   /* the presenter's current slide takes the pointer here too */
 [data-zoom]{cursor:zoom-in}
 .hover-tail{position:absolute;cursor:crosshair}   /* a strip over a chart: the box says how rare the spot under the mouse is (deck.js) */
 .hover-tail::before{content:"";position:absolute;left:6px;top:0;width:11px;height:16px;transform:rotate(45deg);opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20'%3E%3Crect x='1' y='1' width='12' height='18' rx='6' fill='%23fff' fill-opacity='.75' stroke='%236E7E9F' stroke-width='1.2'/%3E%3Cpath d='M1 8h12M7 1v7' fill='none' stroke='%236E7E9F' stroke-width='1'/%3E%3Crect x='6' y='3.4' width='2' height='3' rx='1' fill='%236E7E9F'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}   /* a mini mouse: something happens here under the mouse */
@@ -120,6 +120,20 @@ svg.pfeil path{fill:currentColor}
   background:#fff;border:1.2px solid var(--muted);border-radius:8px;font-size:10.5px;line-height:1.25;color:var(--body);pointer-events:none}
 .hover-tail-box[hidden]{display:none}
 .hover-tail-box::after{content:"";position:absolute;left:50%;top:100%;height:46px;border-left:.8px solid var(--muted)}
+/* a token of a cut text under the mouse (deck.js hoverTok, data-tok): the piece as a chip of the token lab - its light
+   ground and full-colour rim, a leading space as a faint dot - and its number under it in the lab's mono type */
+.tok-tip{position:absolute;z-index:26;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;
+  margin:0;padding:6px 8px 4px;background:#fff;border:1.2px solid var(--muted);border-radius:8px;box-shadow:0 4px 14px rgba(14,36,78,.18);pointer-events:none}
+.tok-tip b{display:block;padding:2px 9px;border:1.5px solid var(--tok-rim,var(--muted));border-radius:7px;background:var(--tok-bg,#EEF2F8);
+  font:400 24px/1.2 var(--deck-schrift);color:var(--stroke);white-space:pre}
+.tok-tip b i{font-style:normal;color:rgba(14,36,78,.55)}
+.tok-tip small{font:12px/15px "IBM Plex Mono",Menlo,monospace;color:rgba(14,36,78,.55)}
+/* a token as a chip inside running text (a popup's list of real tokens, Doc 01.12.2026: "Wo ist 1-11?") - the same
+   chip as in .tok-tip, small, with its number beside it; a leading space shows as a pale dot, as in the Token-Lab */
+.tok-chip{display:inline-block;padding:0 7px;margin:2px 1px;border:1.5px solid var(--tok-rim,#9AA9C4);border-radius:6px;
+  background:var(--tok-bg,#EEF2F8);font-weight:600;line-height:1.45;color:var(--stroke);white-space:pre}
+.tok-chip i{font-style:normal;color:rgba(14,36,78,.55)}
+.tok-id{font:12px "IBM Plex Mono",Menlo,monospace;color:rgba(14,36,78,.55);margin:0 9px 0 3px;white-space:nowrap}
 .zoom-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:28;pointer-events:auto;border-radius:var(--pic-radius);box-shadow:0 14px 44px rgba(14,36,78,.45)}   /* the picture big in the middle while the mouse is on it or on the big one (deck.js) */
 .pic .fl.pop-mark{display:flex;color:transparent}
 .pop-list{margin:10px 0 0 1.2em;padding:0;font-size:15px;line-height:1.45}
@@ -270,6 +284,44 @@ p.col.l1{font-size:17px;color:var(--formel);margin-top:10px;padding-left:20px}  
 p.col.l1::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px}
 .card.left p.col.l1::before{background:var(--ink)}
 .card.right p.col.l1::before{background:var(--green)}
+/* two ways to one task side by side, the long one left and the short one right - the task stands in the .body above
+   (Doc, 30.11.2026, mathe11-lgs-verfahren "Wann glänzt ...?": "an 3 Beispielen ... dass jedes Verfahren seine
+   Daseinsberechtigung hat"). <div class="colgrid wege">; a task of two lines puts it lower (style="--wege-top:226px"),
+   --wege-cols shares the width out otherwise. A line breaks only in its words, never inside a formula */
+.colgrid.wege{top:var(--wege-top,190px);height:calc(494px - var(--wege-top,190px));grid-template-columns:var(--wege-cols,448px 344px)}
+.colgrid.wege .card{padding:16px 20px 12px}
+.colgrid.wege p.col.l1{font-size:16px;margin-top:8px}
+.colgrid.wege .katex{white-space:nowrap}
+
+/* --- equations one under another ------------------------------------------------------------------------------------
+   Their = signs in one column (Doc, 01.12.2026, mathe11-lgs-verfahren: "kann man bei allen Folien die
+   Gleichheitszeichen, wenn das geht, untereinander schreiben"). A box of class "gleich" - a .body, a card, a group of a
+   figure's words - lays its lines on one grid. A line split into <g1> (the label: I:, I + II:, x = 4 in I:), <g2> (the
+   left side) and <g3> (the = with the right side and what follows, written ${}= ...$ so the = keeps its space) is a row
+   of it: the labels left in their column, the left sides flush right, every = at the start of the third column. Each
+   line keeps its click, square, triangle and box; one still hidden already holds its room, so nothing moves when it
+   comes. A line without <g2> stays as it was, across the whole width - its length is none of the columns' business,
+   the last, flexible column takes it */
+.gleich{display:grid;grid-template-columns:max-content max-content max-content minmax(0,1fr);align-content:start}
+.gleich > *{grid-column:1/-1}
+.gleich > :has(> .g2){grid-column:1/4;display:grid;grid-template-columns:subgrid;align-items:baseline}
+.gleich .g1{grid-column:1;padding-right:.3em}
+.gleich .g2{grid-column:2;justify-self:end}
+.gleich .g3{grid-column:3;justify-self:start}
+/* the box of the current line ends with its own words, not with the longest line of the grid (Doc, 06.10.2026: "nur den
+   Text Rahmen") - its right edge follows the line's last cell; without anchor positioning it spans the grid */
+.gleich > :has(> .g2){anchor-scope:--gleich-ende}
+.gleich .g3{anchor-name:--gleich-ende}
+@media screen{html:not(.deck-edit) :not(.ov-thumb) > .slide .gleich > p.line.step.now:has(> .g2)::after{
+  right:calc(anchor(--gleich-ende right) - 14px)}}
+/* the square of such a line leaves the grid and sits on the middle of the line, where the triangle of its click goes */
+.gleich > p.line:has(> .g2)::before{position:absolute;left:0;top:calc(50% - 3.5px);margin:0}
+.gleich > p.line.l1:has(> .g2)::before,.gleich > p.line.l2:has(> .g2)::before{top:calc(50% - 3px)}
+/* a group of a figure's words (mathe11_lgs_verfahren_svg.py _gleich): placed like one word, its lines in its flow, each
+   as high as a single word (1.28em), so a margin on top keeps every line where it stood as a word of its own */
+.pic .gleich{position:absolute}
+.pic .gleich > .fl{position:relative;height:1.28em}
+.pic .gleich.mitte{transform:translateX(-50%)}   /* left is the middle of a card: the lines centred as one block */
 
 /* --- title -------------------------------------------------------------- */
 /* night: code flows through dark stone and pours down a cliff (Doc, 18.09.2026: "HG Folien first page"). Live from
@@ -444,6 +496,12 @@ a.side-credit:hover{color:var(--red);text-decoration:underline}
 /* a letter KaTeX has no font for, drawn as SVG in front of the formula: its box is the glyph's in em (font units / 1000,
    in the style of the svg) at KaTeX's size (1.21em), on the formula's baseline and in its ink */
 .hero-formel .initiale{font-size:1.21em;fill:var(--formel)}
+/* one formula alone, big in the middle of the slide (Doc, 01.12.2026, mathe11-lgs-verfahren: "Mach nach Folie 48 eine
+   Folie mit dieser Gleichung groß in die Mitte"): <section class="slide content formel"> with one bullet line in its
+   .body and no heading - no square in front of it, its click brings the dark red box and the triangle as on any line */
+.slide.formel .body{top:0;height:504px;display:flex;align-items:center;justify-content:center}
+.slide.formel p.line.l0{margin:0;font-size:48px}
+.slide.formel p.line::before{background:none}
 /* Apple's emoji (iamcal img-apple-160) as the quantities of a formula, the operators from KaTeX in between (Doc,
    03.10.2026: "für Glück oben ein Herz und für Zeit unten eine Uhr ... dahinter auch mal Uhr"); a fraction stacks two
    over a bar in the ink of the formulas, its bar where KaTeX puts one. What Solita reads is the wrapper's data-tex. */

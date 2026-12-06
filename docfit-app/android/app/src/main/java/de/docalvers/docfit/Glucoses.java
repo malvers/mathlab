@@ -96,7 +96,12 @@ final class Glucoses {
 
     /** Both units, always: "5,6 mmol/L · 101 mg/dL". */
     static String both(int mgdl) {
-        return String.format(Locale.GERMANY, "%.1f mmol/L · %d mg/dL", mgdl / MG_PER_MMOL, mgdl);
+        return mmol(mgdl) + " · " + mgdl + " mg/dL";
+    }
+
+    /** The mmol/L alone, one decimal: "5,6 mmol/L" (small under the mg/dL in the list). */
+    static String mmol(int mgdl) {
+        return String.format(Locale.GERMANY, "%.1f mmol/L", mgdl / MG_PER_MMOL);
     }
 
     /** How a reading is read: by context only - fasting and two hours after a meal have limits, the others none. */

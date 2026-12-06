@@ -10,7 +10,8 @@
  * Every function mirrors its Java counterpart line by line (same order of operations, so the same doubles):
  * - body fat: Jebb 2000 (foot-to-foot, height in METRES), water 0.73 x fat-free mass, muscle Janssen 2000 (an
  *   estimate), BMI; plausibility against Gallagher 2000 (more than 8 points apart or below essential fat);
- * - fitness score 1-10 after Gallagher 2000 + ACE; tile zones (Ranges); WHtR / WHR (Girths); ESH categories.
+ * - fitness score 1-10 after Gallagher 2000 + ACE; tile zones (Ranges); WHtR / WHR (Girths); ESH categories;
+ * - the steps per day from the phone (Steps: Tagesdurchschnitt, distance, walking kcal; Trends.steps for Verlauf).
  * Plain script, no dependencies: in the page it is window.DocFitCore, in node module.exports.
  */
 (function (root) {
@@ -385,6 +386,8 @@
         },
         /** both units, always: "5,6 mmol/L · 101 mg/dL" */
         both: mgdl => fmt(mgdl / MG_PER_MMOL, 1) + ' mmol/L · ' + mgdl + ' mg/dL',
+        /** the mmol/L alone: "5,6 mmol/L" (small under the mg/dL in the list) */
+        mmol: mgdl => fmt(mgdl / MG_PER_MMOL, 1) + ' mmol/L',
         /** by context only: fasting 100 / 126, two hours after a meal 140 / 200 mg/dL; the others have no limits */
         category(mgdl, context) {
             if (context === 'fasting') return mgdl < 100 ? 'NORMAL' : mgdl < 126 ? 'RAISED' : 'HIGH';
@@ -526,7 +529,7 @@
             if (k !== 'waist' || !known(p.sex)) return [];
             const male = p.sex === 'm';
             const red = male ? WAIST_MEN_HIGH : WAIST_WOMEN_HIGH, green = male ? WAIST_MEN : WAIST_WOMEN;
-            const out = [{ value: red, label: '< ' + jround(red) + ' WHO rot' }, { value: green, label: '< ' + jround(green) + ' WHO grün' }];
+            const out = [{ value: red, label: '> ' + jround(red) + ' WHO rot' }, { value: green, label: '< ' + jround(green) + ' WHO grün' }];
             if (Profile.hasHeight(p)) {
                 const half = p.heightCm * WHTR_INCREASED / 100.0;
                 out.push({ value: half, label: '< ' + jround(half) + ' Bauch/Größe 0,5' });
@@ -549,7 +552,165 @@
         decimals: k => (k === 'whtr' || k === 'whr' ? 2 : 1),
         unit: k => ({ weight: 'kg', muscle: 'kg', fat: '%', water: '%', waist: 'cm', hip: 'cm' }[k] || ''),
         /** the smallest y stretch: a ratio 0.05, one decimal 2 units, whole numbers 4 */
-        minSpan: d => (d >= 2 ? 0.05 : d === 1 ? 2 : 4)
+        minSpan: d => (d >= 2 ? 0.05 : d === 1 ? 2 : 4),
+        MONTHS: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        /**
+         * the dates under the time axis (Doc, 02.12.2026: "ein paar mehr Daten unten"), as many as fit without touching:
+         * from .. to the moments at the ends, pxPerDay px a day, dayLabel the width of "00.00.", monthLabel that of the
+         * widest month with its year ("Mär 2027"), gap the least room between two labels. Up to a few weeks a date
+         * ("30.11.") every 1, 2, 3, 4, 5, 7 or 14 days, counted back from `to` at its time of day (the newest point has
+         * its date under it); longer the months on their first every 1, 2, 3 or 6 months, the first one and every
+         * January with the year ("Nov 2025", "Jan 2026", "Mär"), from 12 months on the years alone; a single moment its
+         * date alone. [{ time, text }], oldest first (History.ticks, local time zone)
+         */
+        ticks(from, to, pxPerDay, dayLabel, monthLabel, gap) {
+            if (!(to > from)) return [{ time: to, text: History.dayText(to) }];
+            for (const step of DAY_STEPS) {
+                if (step * pxPerDay < dayLabel + gap) continue;
+                const a = new Date(to), out = [];
+                for (let k = 0; ; k++) {
+                    const t = new Date(a.getFullYear(), a.getMonth(), a.getDate() - k * step, a.getHours(), a.getMinutes(),
+                        a.getSeconds(), a.getMilliseconds()).getTime();
+                    if (t < from) break;
+                    out.unshift({ time: t, text: History.dayText(t) });
+                }
+                return out;
+            }
+            let m = MONTH_STEPS[MONTH_STEPS.length - 1];
+            for (const st of MONTH_STEPS) if (st * 28 * pxPerDay >= monthLabel + gap) { m = st; break; }
+            const f = new Date(from), out = [];
+            let d = new Date(f.getFullYear(), f.getMonth(), 1);
+            if (d.getTime() < from) d = new Date(f.getFullYear(), f.getMonth() + 1, 1);
+            for (; d.getTime() <= to; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+                if ((d.getFullYear() * 12 + d.getMonth()) % m !== 0) continue;
+                const month = History.MONTHS[d.getMonth()], year = String(d.getFullYear());
+                out.push({ time: d.getTime(), text: m >= 12 ? year : d.getMonth() === 0 || !out.length ? month + ' ' + year : month });
+            }
+            return out;
+        },
+        /** "30.11." */
+        dayText(t) {
+            const d = new Date(t);
+            return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.';
+        },
+        /** the day in the readout: "Mo 30.11.", another year than now's "Mo 30.11.2025", with clock " · 07:12" */
+        tipDay(t, now, clock) {
+            const d = new Date(t);
+            let s = DAYS[d.getDay()] + ' ' + History.dayText(t);
+            if (d.getFullYear() !== new Date(now).getFullYear()) s += d.getFullYear();
+            if (clock) s += ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+            return s;
+        },
+        sameDay(a, b) {
+            const x = new Date(a), y = new Date(b);
+            return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate();
+        },
+        /** { min, max, mean, change (last minus first) } of the points; null without any */
+        summary(oldestFirst) {
+            if (!oldestFirst || !oldestFirst.length) return null;
+            let lo = Number.MAX_VALUE, hi = -Number.MAX_VALUE, sum = 0;
+            for (const p of oldestFirst) { lo = Math.min(lo, p.value); hi = Math.max(hi, p.value); sum += p.value; }
+            return { min: lo, max: hi, mean: sum / oldestFirst.length, change: oldestFirst[oldestFirst.length - 1].value - oldestFirst[0].value };
+        },
+        /** a change with its sign, the amount written by f: "+0,3", "−0,3" (a real minus), "±0,0" where it rounds to nothing */
+        signed(delta, f) {
+            const amount = f(Math.abs(delta));
+            if (amount === f(0)) return '±' + amount;
+            return (delta > 0 ? '+' : '\u2212') + amount;
+        }
+    };
+    const DAY_STEPS = [1, 2, 3, 4, 5, 7, 14], MONTH_STEPS = [1, 2, 3, 6, 12, 24, 60];
+
+    // ---- Steps (Steps.java, StepDays.java: the phone's steps per day, docfit_steps - Doc, 04.12.2026) ---------------
+
+    /**
+     * The phone counts the steps (Health Connect's sum per local calendar day) and syncs one docfit_steps row per day;
+     * the web only reads them. A day is 'YYYY-MM-DD' in the local time zone, as the phone keeps it. The same numbers as
+     * the app: the goal 8.000, "Tagesdurchschnitt" = the mean of the seven days up to and with a day, only days with
+     * steps (Steps.weekMean), the step length from the profile's height and sex, the walking's net kcal (ACSM's
+     * horizontal term, 0.5 kcal per kg and km - see Steps.java for the sources).
+     */
+    const STEP_PER_HEIGHT_MEN = 0.415, STEP_PER_HEIGHT_WOMEN = 0.413;
+    const O2_ML_PER_KG_M = 0.1, KCAL_PER_L_O2 = 5.0, KCAL_PER_KG_KM = O2_ML_PER_KG_M * KCAL_PER_L_O2;
+    const dayParts = day => String(day).split('-').map(Number);
+    const Steps = {
+        GOAL: 8000, WEEK_DAYS: 7,
+        /** a local day 'YYYY-MM-DD' moved by n days (a day of a clock change stays one day) */
+        plusDays(day, n) {
+            const [y, m, d] = dayParts(day);
+            return Fasting.localDay(new Date(y, m - 1, d + n, 12).getTime());
+        },
+        /** the local midnight a day starts with, epoch ms - where the chart puts the day's point */
+        midnight(day) {
+            const [y, m, d] = dayParts(day);
+            return new Date(y, m - 1, d).getTime();
+        },
+        /** today as the phone names its days */
+        today: now => Fasting.localDay(now),
+        /** Math.round(total / days); 0 without days */
+        mean: (total, days) => (days <= 0 ? 0 : jround(total / days)),
+        /**
+         * the steps per day of the seven days up to and with `day`, from the stored days ({ 'YYYY-MM-DD': steps } or a
+         * Map); a day without steps (not stored, or 0) is left out instead of counting as 0; -1 when none has steps
+         */
+        weekMean(stored, day) {
+            const get = k => (stored instanceof Map ? stored.get(k) : stored[k]);
+            let total = 0, n = 0;
+            for (let i = 0; i < Steps.WEEK_DAYS; i++) {
+                const v = get(Steps.plusDays(day, -i));
+                if (v == null || v <= 0) continue;
+                total += v;
+                n++;
+            }
+            return n === 0 ? -1 : Steps.mean(total, n);
+        },
+        reached: n => n >= Steps.GOAL,
+        ofGoal: n => (n <= 0 ? 0 : Math.min(100, Math.floor(n * 100 / Steps.GOAL))),
+        /** the step length in metres from a profile { heightCm, sex }; 0 without a height - then no distance */
+        stepLength(p) {
+            if (!p || !Profile.hasHeight(p)) return 0;
+            const f = p.sex === 'm' ? STEP_PER_HEIGHT_MEN : p.sex === 'w' ? STEP_PER_HEIGHT_WOMEN
+                : (STEP_PER_HEIGHT_MEN + STEP_PER_HEIGHT_WOMEN) / 2;
+            return p.heightCm * f / 100.0;
+        },
+        km: (steps, stepM) => (steps <= 0 || stepM <= 0 ? 0 : steps * stepM / 1000.0),
+        /** "≈ 5,3 km"; '' without a step length */
+        kmText: (steps, stepM) => (stepM <= 0 ? '' : '≈ ' + fmt(Steps.km(steps, stepM), 1) + ' km'),
+        kcal: (steps, stepM, kg) => (kg <= 0 ? 0 : KCAL_PER_KG_KM * kg * Steps.km(steps, stepM)),
+        /** "≈ 261 kcal"; '' without a step length or a weight */
+        kcalText: (steps, stepM, kg) => (stepM <= 0 || kg <= 0 ? '' : '≈ ' + Steps.number(jround(Steps.kcal(steps, stepM, kg))) + ' kcal'),
+        /** "≈ 261 kcal (Gehen)" - the walking's own kcal, not the day's total */
+        kcalLabelled(steps, stepM, kg) {
+            const k = Steps.kcalText(steps, stepM, kg);
+            return k === '' ? '' : k + ' (Gehen)';
+        },
+        /** what is missing for the kcal, said instead of a made-up number; '' when both are there */
+        kcalHint(stepM, kg) {
+            if (kg <= 0) return 'kcal (Gehen): Gewicht fehlt – einmal auf die Waage';
+            if (stepM <= 0) return 'kcal (Gehen): Größe fehlt – Zahnrad › Profil';
+            return '';
+        },
+        /**
+         * the weight for the kcal of `day`: the newest weigh-in before that day ended, before the first one the first
+         * one; 0 without any. Weigh-ins { time, centiKg } in any order.
+         */
+        weightOn(weighings, day) {
+            if (!weighings || !day) return 0;
+            const end = Steps.midnight(Steps.plusDays(day, 1));
+            let before = null, first = null;
+            for (const w of weighings) {
+                if (!w || !(w.centiKg > 0)) continue;
+                if (w.time < end && (!before || w.time > before.time)) before = w;
+                if (!first || w.time < first.time) first = w;
+            }
+            const pick = before || first;
+            return pick ? pick.centiKg / 100.0 : 0;
+        },
+        /** "7.432", "-1.500" - German grouping, as Java's "%,d" */
+        number(n) {
+            const s = String(Math.abs(Math.trunc(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            return (n < 0 ? '-' : '') + s;
+        }
     };
 
     // ---- Trends (Trends.java: the data of the "Verlauf" tab) -------------------------------------------------------
@@ -619,7 +780,44 @@
         },
         setsSince: (oldestFirst, from) => oldestFirst.filter(r => r.started_at >= from),
         /** the repetitions of sets as points, in their order */
-        reps: sets => sets.map(r => ({ time: r.started_at, value: r.reps })),
+        /** the repetitions of sets as points, a set with a weight named as such for the readout ("12 × 5 kg") */
+        reps: sets => sets.map(r => ({ time: r.started_at, value: r.reps, label: r.weight_kg > 0 ? Sets.text(r) : null })),
+        /**
+         * the steps per day as points, oldest first: each day at its local midnight; `today` >= 0 replaces today's
+         * stored value if it is higher (the phone's live number - the web passes -1); a day not stored gets no point.
+         * Days [{ day: 'YYYY-MM-DD', steps }], oldest first (Trends.steps)
+         */
+        steps(oldestFirst, todayDay, today) {
+            const out = [];
+            let hadToday = false;
+            for (const d of oldestFirst) {
+                let n = d.steps;
+                if (d.day === todayDay) {
+                    hadToday = true;
+                    if (today >= 0) n = Math.max(n, today);
+                }
+                out.push({ time: Steps.midnight(d.day), value: n });
+            }
+            if (!hadToday && today >= 0) out.push({ time: Steps.midnight(todayDay), value: today });
+            return out;
+        },
+        /**
+         * the mean of the seven days up to and with each day ("Tagesdurchschnitt", Steps.weekMean), oldest first; today
+         * not stored yet gets its mean from the days before; a day whose seven days have no steps gets no point
+         */
+        stepMeans(oldestFirst, todayDay) {
+            const by = new Map(oldestFirst.map(d => [d.day, d.steps]));
+            const days = oldestFirst.map(d => d.day);
+            if (!by.has(todayDay)) days.push(todayDay);
+            const out = [];
+            for (const day of days) {
+                const m = Steps.weekMean(by, day);
+                if (m >= 0) out.push({ time: Steps.midnight(day), value: m });
+            }
+            return out;
+        },
+        /** the goal line of the steps card: "Ziel 8.000" */
+        stepGoal: () => [{ value: Steps.GOAL, label: 'Ziel ' + Steps.number(Steps.GOAL) }],
         /** the newest value as shown in a card's head ("80,0 kg"); "–" without any */
         latest(oldestFirst, decimals, unit) {
             if (!oldestFirst.length) return '–';
@@ -643,7 +841,7 @@
 
     const api = {
         Times, Profile, isMeasured, gallagher, implausible, bodyOf, body, limits, fatScore, word, bmiWord, scoreOf, score,
-        scoreColor, Scale, Ranges, Girths, Pressures, CATEGORIES, Glucose, Fasting, ScaleTexts, Sets, History, Trends,
+        scoreColor, Scale, Ranges, Girths, Pressures, CATEGORIES, Glucose, Fasting, ScaleTexts, Sets, History, Trends, Steps,
         fmt, tenth, nextUp,
         HINTS: { HINT_PROFILE, HINT_FAT, HINT_IMPLAUSIBLE }, KINDS, listOf
     };
