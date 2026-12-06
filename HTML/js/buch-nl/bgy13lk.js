@@ -45,6 +45,13 @@ window.BuchNL && BuchNL.add('bgy13lk', {
             '$. Voor grote $n$ worden de kolommen van $P^n$ gelijk: ze naderen de <b>limietmatrix</b>, waarvan alle kolommen de <b>evenwichtsvector</b> zijn.'],
         ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', 'Evenwichtsvector uit $P \\cdot \\vec{v} = \\vec{v}$ en $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx '],
         ['$. Langfristig: ', '$. Op lange termijn: '], [' der Kundschaft, egal wie es anfing.', ' van de klanten, hoe het ook begon.'],
+        // leontief (wp2-2): Endnachfrage = eindvraag, Markt = consumptie as in the table of the page, ME = eh
+        ['Endnachfrage ', 'Eindvraag '], ['<th>Markt</th>', '<th>Consumptie</th>'],
+        ['Zeile: liefernder Sektor, Spalte: empfangender Sektor. ', 'Rij: leverende sector, kolom: ontvangende sector. '],
+        ['. Summe = Produktion, alle Angaben gerundet in ME.', '. Totaal = productie, alle gegevens afgerond, in eh.'],
+        ['Technologiematrix $A = ', 'De technologiematrix $A = '], ['$, Leontief-Inverse $(E - A)^{-1} \\approx ', '$, Leontief-inverse $(E - A)^{-1} \\approx '],
+        ['$. Jede Zeile der Tabelle geht auf: Lieferungen an die drei Sektoren plus Endnachfrage ergeben die Produktion. ', '$. Elke rij van de tabel gaat op: leveringen aan de drie sectoren plus eindvraag geven de productie. '],
+        ['Insgesamt werden ', 'In totaal worden er '], [' ME erzeugt, damit ', ' eh geproduceerd, zodat '], [' ME den Markt erreichen.', ' eh de markt bereiken.'], [' ME', ' eh'],
         // matrixinverse (wp2-1)
         ['Alle Schritte', 'Alle stappen'], ['Von vorn', 'Opnieuw'], ['Weiter mit „Nächster Schritt“.', 'Ga verder met „Volgende stap”.'], ['Nächster Schritt', 'Volgende stap'],
         ['Neben $A$ steht die Einheitsmatrix $E$. Ziel: links $E$ erzeugen, mit denselben Zeilenumformungen wie rechts.', 'Naast $A$ staat de eenheidsmatrix $E$. Doel: links $E$ maken, met dezelfde rijoperaties als rechts.'],

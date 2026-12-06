@@ -40,6 +40,8 @@ window.BuchNL && BuchNL.add('gy11lk', {
         'Die Zeit T in Abhängigkeit vom Punkt x, an dem sie ins Wasser geht': 'De tijd T als functie van het punt x waar ze het water in gaat',
         'Sand': 'Zand', 'Wasser': 'Water',
         // book nl-5 mathe13lk-nl:
+        // verflechtung (wp2-2): Tafel = reep, Box = doos, ME = eh (eenheid), Gozinto-Graph = gozintograaf
+        'Tafeln „Classic“ $e_1$': 'Repen „Classic” $e_1$', 'Boxen „Mix“ $e_2$': 'Dozen „Mix” $e_2$',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -78,6 +80,12 @@ window.BuchNL && BuchNL.add('gy11lk', {
         ['$. Im Optimum ist $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: ', '$. In het optimum is $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: '],
         ['$, das Brechungsgesetz.', '$, de brekingswet van Snellius.'],
         // book nl-5 mathe13lk-nl:
+        // verflechtung
+        ['Gozinto-Graph: drei Rohstoffe, zwei Zwischenprodukte, zwei Endprodukte, an den Pfeilen die benötigten Mengen', 'Gozintograaf: drie grondstoffen, twee tussenproducten, twee eindproducten, bij de pijlen de benodigde hoeveelheden'],
+        ['In einem Schritt: $C = A \\cdot B = ', 'In één stap: $C = A \\cdot B = '],
+        ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ geeft de grondstofbehoefte per eindproduct aan, en $C \\cdot \\vec{e} = '],
+        ['Für ', 'Voor '], [' Tafeln und ', ' repen en '], [' Boxen braucht man <b>', ' dozen heb je <b>'],
+        [' ME Kakao, ', ' eh cacao, '], [' ME Zucker und ', ' eh suiker en '], [' ME Milch</b>.', ' eh melk</b> nodig.'], [' ME', ' eh'],
     ],
     rule: [
         // nl0: notation of the module, for every book
