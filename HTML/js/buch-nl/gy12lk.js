@@ -16,6 +16,10 @@ window.BuchNL && BuchNL.add('gy12lk', {
         // the solids of rotation (BODIES of rotation) and the improper integrals (UFN of uneigentlich)
         'Kegel': 'Kegel', 'Kugel': 'Bol', 'Paraboloid': 'Paraboloïde', 'Fass': 'Ton', '1/√x bei 0': '1/√x bij 0',
         // book nl-5 mathe13lk-nl:
+        // normalverteilung and moivre (lb4): Dichte = dichtheid, Verteilungsfunktion = verdelingsfunctie, Säule = kolom
+        'Standardabweichung $\\sigma$': 'Standaardafwijking $\\sigma$', '$\\sigma$-Regeln': '$\\sigma$-regels', 'Dichte': 'Dichtheid', 'Verteilungsfunktion': 'Verdelingsfunctie', 'Ansicht': 'Weergave',
+        'Dichtefunktion der Normalverteilung mit markierter Fläche': 'Dichtheidsfunctie van de normale verdeling met gemarkeerde oppervlakte', 'Histogramm': 'Histogram', 'nicht erfüllt': 'niet vervuld',
+        'Histogramm der Binomialverteilung mit der Glockenkurve gleichen Erwartungswerts und gleicher Standardabweichung': 'Histogram van de binomiale verdeling met de klokkromme met dezelfde verwachtingswaarde en standaardafwijking',
         // hesse2d (wp1-1): Hessesche Normalform = normaalvorm van Hesse, Normaleneinheitsvektor = normaaleenheidsvector, Lot = loodlijn
         'Richtung des Normalenvektors': 'Richting van de normaalvector',
         'Gerade mit Normaleneinheitsvektor, ein Punkt P und sein Lot auf die Gerade': 'Lijn met normaaleenheidsvector, een punt P en zijn loodlijn op de lijn',
@@ -35,6 +39,13 @@ window.BuchNL && BuchNL.add('gy12lk', {
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
         // book nl-5 mathe13lk-nl:
+        // normalverteilung and moivre (lb4)
+        [' mit $\\mu = ', ' met $\\mu = '], ['$ und $\\sigma = ', '$ en $\\sigma = '],
+        ['Standardisieren: $Z = \\dfrac{X - \\mu}{\\sigma}$ ist standardnormalverteilt.', 'Standaardiseren: $Z = \\dfrac{X - \\mu}{\\sigma}$ is standaardnormaal verdeeld.'],
+        ['. Das ist die gelbe Fläche.', '. Dat is de gele oppervlakte.'], ['. Das ist der gelbe Anstieg der Verteilungsfunktion.', '. Dat is de gele stijging van de verdelingsfunctie.'],
+        ['Standardisiert: Jede Säule wird um $\\mu$ verschoben, in der Breite durch $\\sigma$ geteilt und in der Höhe mit $\\sigma$ multipliziert. Für großes $n$ legen sich alle Histogramme auf dieselbe Kurve $\\varphi$.',
+            'Gestandaardiseerd: elke kolom wordt over $\\mu$ verschoven, in de breedte door $\\sigma$ gedeeld en in de hoogte met $\\sigma$ vermenigvuldigd. Voor grote $n$ leggen alle histogrammen zich op dezelfde kromme $\\varphi$.'],
+        ['Größte Abweichung zwischen $P(X = k)$ und der Glockenkurve an der Stelle $k$: $', 'Grootste afwijking tussen $P(X = k)$ en de klokkromme bij $k$: $'],
         // hesse2d
         ['Hessesche Normalform: $', 'Normaalvorm van Hesse: $'], ['mit $|\\vec n_0| = 1$.', 'met $|\\vec n_0| = 1$.'], ['Punkt einsetzen: $', 'Punt invullen: $'],
         ['Abstand $d(P, g) \\approx ', 'Afstand $d(P, g) \\approx '],
