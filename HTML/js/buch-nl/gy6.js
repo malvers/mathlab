@@ -148,6 +148,17 @@ window.BuchNL && BuchNL.add('gy6', {
             'De <b>vierhoek</b> staat helemaal onderaan: hij heeft alleen vier hoekpunten en vier zijden nodig, verder niets.',
         'Tipp auf ein Viereck im Haus. Was weiter unten steht, ist allgemeiner, was weiter oben steht, hat mehr Eigenschaften.':
             'Tik op een vierhoek in het huis. Wat lager staat, is algemener, wat hoger staat, heeft meer eigenschappen.',
+        // prisma6 (scheve projectie = Schrägbild, uitslag = Netz; the letters G, M, O, u stay German as in the book)
+        'Dreiecksprisma': 'Driehoekig prisma', 'Quader': 'Balk', 'Trapezprisma': 'Trapeziumprisma', 'Sechseckprisma': 'Zeshoekig prisma',
+        'Schrägbild': 'Scheve projectie', 'Netz': 'Uitslag', 'Ansicht': 'Aanzicht',
+        'Grundkante $a$': 'Ribbe van het grondvlak $a$', 'Höhe $h$ des Prismas': 'Hoogte $h$ van het prisma',
+        // sieb6 and primfaktor6 (ggT = ggd, kgV = kgv)
+        'Nächste Primzahl': 'Volgend priemgetal', 'Alle Schritte': 'Alle stappen', 'Von vorn': 'Opnieuw',
+        '1 ist keine Primzahl: Sie hat nur einen Teiler. Tipp auf „Nächste Primzahl“.': '1 is geen priemgetal: het heeft maar één deler. Tik op „Volgend priemgetal”.',
+        'Sieb des Eratosthenes: die Zahlen von 1 bis 100': 'Zeef van Eratosthenes: de getallen van 1 tot en met 100',
+        'Vielfache von 2': 'Veelvouden van 2', 'von 3': 'van 3', 'von 5': 'van 5', 'von 7': 'van 7',
+        'ggT': 'ggd', 'kgV': 'kgv',
+        'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': 'Voer voor $a$ een natuurlijk getal van 2 tot 9999 in.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -268,6 +279,26 @@ window.BuchNL && BuchNL.add('gy6', {
         [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' Bij een rechthoekige driehoek is $H$ het hoekpunt met de rechte hoek.'],
         ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
             'Een zwaartelijn verbindt een hoekpunt met het midden van de overstaande zijde. Hun snijpunt $Z$ is het zwaartepunt: een driehoek van karton kun je daar op een naaldpunt laten balanceren.'],
+        // prisma6: the three result lines (the formula letters stay German), the explanations
+        ['Grundfläche $G ', 'Grondvlak $G '], ['\\,\\text{cm}^2$, Umfang der Grundfläche $u ', '\\,\\text{cm}^2$, omtrek van het grondvlak $u '],
+        ['Mantel $M = ', 'Manteloppervlakte $M = '], ['Oberfläche $O = ', 'Totale oppervlakte $O = '], ['Volumen $V = ', 'Inhoud $V = '],
+        ['Kavalierperspektive: Die Grundfläche liegt vorn in wahrer Größe. Die Kanten nach hinten laufen unter $45^\\circ$ und sind halb so lang. Verdeckte Kanten sind gestrichelt.',
+            'Cavalièreperspectief: het grondvlak ligt voor op ware grootte. De ribben naar achteren lopen onder $45^\\circ$ en zijn half zo lang. Onzichtbare ribben zijn gestippeld.'],
+        ['Das Netz besteht aus den beiden Grundflächen und dem Mantel. Der Mantel ist ein Rechteck: so breit wie der Umfang $u$, so hoch wie $h$.',
+            'De uitslag bestaat uit de twee grondvlakken en de mantel. De mantel is een rechthoek: zo breed als de omtrek $u$, zo hoog als $h$.'],
+        // sieb6
+        ['$ ist größer als 100. Alles, was noch übrig ist, ist eine Primzahl. <b>Fertig: 25 Primzahlen bis 100.</b>', '$ is groter dan 100. Alles wat nog over is, is een priemgetal. <b>Klaar: 25 priemgetallen tot 100.</b>'],
+        ['Gefunden: ', 'Gevonden: '], [' Primzahlen. Gestrichen: ', ' priemgetallen. Doorgestreept: '],
+        // primfaktor6
+        ['Zahl $a$ ', 'Getal $a$ '], ['Zahl $b$ ', 'Getal $b$ '], ['Faktorbaum von ', 'Factorboom van '],
+        ['$ ist eine <b>Primzahl</b>.', '$ is een <b>priemgetal</b>.'],
+        ['Der ggT besteht aus den Primfaktoren, die in <b>beiden</b> Zerlegungen vorkommen. Das kgV enthält jeden Primfaktor so oft, wie er <b>höchstens</b> vorkommt. ',
+            'De ggd bestaat uit de priemfactoren die in <b>beide</b> ontbindingen voorkomen. Het kgv bevat elke priemfactor zo vaak als hij <b>maximaal</b> voorkomt. '],
+        ['Damit kürzt man: $', 'Daarmee vereenvoudig je: $'],
+        ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', 'De twee getallen hebben geen gemeenschappelijke deler behalve 1.'],
+        // kreisdiagramm6: the aria labels of the steppers ("zu Fuß kleiner")
+        ['zu Fuß größer', 'lopend groter'], ['zu Fuß kleiner', 'lopend kleiner'], ['Fahrrad größer', 'fiets groter'], ['Fahrrad kleiner', 'fiets kleiner'],
+        ['Bus oder Bahn größer', 'bus of trein groter'], ['Bus oder Bahn kleiner', 'bus of trein kleiner'], ['Auto größer', 'auto groter'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -325,5 +356,16 @@ window.BuchNL && BuchNL.add('gy6', {
         // seitenwinkel6: the largest angle lies opposite the longest side
         [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
             (m, s1, w, s2) => 'Tegenover de <span class="g-lam">langste zijde $' + s1 + '$</span> ligt de <span class="g-lam">grootste hoek $' + w + '$</span>, tegenover de <span class="g-cy">kortste zijde $' + s2 + '$</span> de kleinste. '],
+        // prisma6: the names in the two pictures' labels ("Netz des Quaders" - the genitive s is part of the source)
+        [/(Dreiecksprisma|Quader|Trapezprisma|Sechseckprisma) im Schrägbild: Grundfläche vorn in wahrer Größe, Tiefe unter 45 Grad und halb so lang/g, (m, k) =>
+            ({ 'Dreiecksprisma': 'Driehoekig prisma', 'Quader': 'Balk', 'Trapezprisma': 'Trapeziumprisma', 'Sechseckprisma': 'Zeshoekig prisma' })[k] +
+            ' in scheve projectie: grondvlak voor op ware grootte, diepte onder 45 graden en half zo lang'],
+        [/Netz des (Dreiecksprisma|Quader|Trapezprisma|Sechseckprisma)s: zwei Grundflächen und der Mantel aus Rechtecken/g, (m, k) => 'Uitslag van ' +
+            ({ 'Dreiecksprisma': 'het driehoekige prisma', 'Quader': 'de balk', 'Trapezprisma': 'het trapeziumprisma', 'Sechseckprisma': 'het zeshoekige prisma' })[k] +
+            ': twee grondvlakken en de mantel van rechthoeken'],
+        // sieb6: the message after a step (digits and the list vary)
+        [/Die \$(\d+)\$ ist nicht gestrichen, also eine Primzahl\. Gestrichen werden ihre Vielfachen ab \$(\d+) \\(?:cdot|times) (\d+) = (\d+)\$: (\d+) Zahlen \(([^)]*)\)\.( Kleinere Vielfache wie \$(\d+)\$ waren schon weg\.)?/g,
+            (m, p, a, b, c, n, list, more, w) => 'De $' + p + '$ is niet doorgestreept, dus een priemgetal. Doorgestreept worden de veelvouden vanaf $' + a + ' \\times ' + b + ' = ' + c + '$: ' +
+                n + ' getallen (' + list + ').' + (more ? ' Kleinere veelvouden zoals $' + w + '$ waren al weg.' : '')],
     ]
 });
