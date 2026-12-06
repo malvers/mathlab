@@ -323,7 +323,57 @@ ganzen Koordinaten als Zeile `(3, -2, 2)`, mit Dezimalkomma `(6; 8; 0,5)`; Hochp
 
 ## mathegy6-nl (GY 6, block nl-10)
 
-Terms the book adds go here.
+Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasium" stays German (start page).
+
+- **Notation (geometrie nl0, for all GY 5-9 / OS 5-10 books):** × for the product in the widgets (`\cdot` → `\times`),
+  in the pages too; ":" for division stays (Dutch primary school writes it the same way); percent without a space (`30%`).
+- Bruch = breuk, Zähler = teller, Nenner = noemer, erweitern = teller en noemer met hetzelfde getal vermenigvuldigen
+  ("de noemer 10 maken"), kürzen = vereenvoudigen, gekürzter Bruch = vereenvoudigde breuk, gleichnamig = gelijknamig,
+  Stammbruch = stambreuk, Kehrwert = omgekeerde.
+- Dezimalzahl = kommagetal (once: "decimaal getal"), endlich = eindig, periodisch = repeterend, Periode = periode,
+  Periodenstrich = periodestreep (the bar stays: $0{,}\overline{3}$).
+- Menge = verzameling, Element = element ($\in$, $\notin$), Teilmenge = deelverzameling ($\subset$), Mengendiagramm =
+  Venndiagram, Teiler = deler, Vielfaches = veelvoud, Teilermenge = delerverzameling.
+- natürliche Zahlen $\mathbb{N}$ (with 0, as in Dutch schools) = natuurlijke getallen; gebrochene Zahlen $\mathbb{Q}^+$ =
+  gebroken getallen (kept as the German set: the non-negative fractions).
+- Lernbereich = leergebied, Wahlbereich = keuzedeel (k: 'K'), Taschenrechner = rekenmachine, sign TR = RM.
+- Elfmeter = strafschop; names: Lea → Lotte, Max → Thijs, Ina → Noor.
+- Vorrangregeln = volgorde van de bewerkingen ("keer en gedeeld door vóór plus en min"), Klammern = haakjes;
+  Kommutativ-/Assoziativ-/Distributivgesetz = wissel-/schakel-/verdeeleigenschap (verwisselen, schakelen, verdelen),
+  ausklammern = buiten haakjes halen; Umkehraufgabe = omgekeerde bewerking, Probe = controle, linke Seite = linkerlid,
+  Ungleichung = ongelijkheid, Sachaufgabe = verhaalsom, Lösungsplan = oplosplan, Überschlag = schatting,
+  Hauptnenner = kleinste gemeenschappelijke noemer.
+- Zuordnung = verband, Pfeildarstellung = pijlendiagram, mehrdeutig / eindeutig / eineindeutig = meerduidig / eenduidig /
+  één-op-één; Wortform = in woorden, Gleichung (of a relation) = formule; absolute / relative Häufigkeit = absolute /
+  relatieve frequentie, Zufallsversuch = kansexperiment, Chance = kans ("1 op 6"), Kopf/Zahl = kop/munt, Glücksrad = rad
+  van fortuin, Säulendiagramm = staafdiagram, Strichliste = turven; points $A(1, 2)$ (German $A(1|2)$).
+- direkt / indirekt proportional = recht / omgekeerd evenredig, Quotienten-/Produktgleichheit = gelijke quotiënten /
+  gelijke producten, Proportionalitätsfaktor = evenredigheidsconstante, Ursprung = oorsprong, Dreisatz = rekenen via 1
+  (verhoudingstabel, "regel van drie"), Grundgebühr = instaptarief (taxi) / vast bedrag; money "€ 7,50" (sign in front,
+  also in the widget cells: gy6 nl0 rule).
+- Innenwinkelsatz = stelling over de hoekensom (van een driehoek), Wechselwinkel = Z-hoeken, Nebenwinkel = nevenhoeken,
+  gestreckter Winkel = gestrekte hoek, Außenwinkel = buitenhoek, Definition/Satz = definitie/stelling, Wenn-dann-Form =
+  als-dan-vorm, Voraussetzung/Behauptung = gegeven/bewering, Schenkel = been, Geodreieck = geodriehoek, Planfigur = schets,
+  Konstruktionsbeschreibung = constructiebeschrijving, DGS = dynamische meetkundesoftware.
+- Congruence cases (Doc to confirm): sss = ZZZ, sws = ZHZ, wsw = HZH (Dutch standard), SsW = **ZzH** (capital Z = the larger
+  side, opposite the angle; Dutch books only have ZZR for the right angle), www = HHH, ssW = zZH.
+- gleichschenklig = gelijkbenig (Schenkel = benen, Basis = basis, Basiswinkel = basishoeken), Dreiecksungleichung =
+  driehoeksongelijkheid, Seiten-Winkel-Beziehung = verband tussen zijden en hoeken; Mittelsenkrechte = middelloodlijn,
+  Winkelhalbierende = bissectrice, Höhe = hoogtelijn, Seitenhalbierende = zwaartelijn; points (Doc to confirm):
+  Umkreismittelpunkt U → **M** (middelpunt omgeschreven cirkel), Inkreismittelpunkt I, Höhenschnittpunkt H (hoogtepunt),
+  Schwerpunkt S → **Z** (zwaartepunt), in the text and through a linien6 rule in the widget; Euler-Gerade = rechte van Euler.
+- lb4 (prisma6): Prisma/Prismen = prisma/prisma's, Grundfläche/Deckfläche = grondvlak/bovenvlak, Mantel(fläche) =
+  mantel(oppervlak), Seitenfläche = zijvlak, Kante = ribbe, Ecke = hoekpunt, Querschnitt = doorsnede, Schrägbild
+  (Kavalierperspektive) = scheve projectie (cavalièreperspectief), Körpernetz/Netz = (ruimte)uitslag, Oberflächeninhalt =
+  oppervlakte (totale oppervlakte), Volumen = inhoud/volume, gerades Prisma = recht prisma, zusammengesetzter Körper =
+  samengestelde ruimtefiguur, Quader = balk, Würfel = kubus, Bienenwabe = honingraat, Verpackungsmüll = verpakkingsafval,
+  Pappe = karton, Messbecher = maatbeker.
+- wb (Wahlbereich 3, sieb6, primfaktor6): Primzahl = priemgetal, zusammengesetzt = samengesteld, Primfaktorzerlegung =
+  ontbinden in priemfactoren, Faktorbaum = factorboom, Teilbarkeitsregeln = deelbaarheidsregels, Quersumme = cijfersom,
+  Sieb des Eratosthenes = zeef van Eratosthenes, ggT / kgV = ggd / kgv, Primzahlzwillinge = priemtweelingen,
+  vollkommene / befreundete Zahlen = volmaakte / bevriende getallen, euklidischer Algorithmus = algoritme van Euclides,
+  Plättchen = fiches, Zikaden = cicaden, Mersenne-Zahl = Mersenne-getal; widget words "Volgend priemgetal", "Alle stappen",
+  "Opnieuw"; the formula letters G, M, O, u of the prism stay German (Doc, 29.11.2026: "G M O u bleiben").
 
 ## mathegy11lk-nl (GY 11 Leistungskurs, block nl-22)
 

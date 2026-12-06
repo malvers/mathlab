@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 6 · Hoofdstuk K · Priemgetallen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Zeef van Eratosthenes, ontbinden in priemfactoren, oneindig veel priemgetallen, cryptografie. Hoofdstuk K van het interactieve leerboek Wiskunde · Gymnasium 6: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 6</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">KEUZEDEEL</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">KEUZEDEEL 3 · MEI · JUNI</p>
+            <h1>Priemgetallen</h1>
+            <p class="b-hero-lead">2, 3, 5, 7, 11, 13: deze getallen zijn door niets deelbaar behalve door 1 en door zichzelf. Elk ander natuurlijk getal is erop gebouwd,
+                zoals een huis uit bouwstenen. Al meer dan 2000 jaar breken mensen zich het hoofd over ze. Sommige vragen zijn tot vandaag onopgelost, en zonder priemgetallen was er geen veilig internetbankieren.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">2 LABS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="sieb6" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>Priemgetallen</b> en <b>samengestelde getallen</b> uit elkaar houden</li>
+                <li>priemgetallen vinden met de <b>zeef van Eratosthenes</b></li>
+                <li>getallen <b>ontbinden in priemfactoren</b> en daarmee de ggd en het kgv bepalen</li>
+                <li>begrijpen waarom er <b>geen grootste priemgetal</b> is</li>
+                <li>priemtweelingen, volmaakte en bevriende getallen leren kennen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="6" data-ph="aantal"><p class="b-q-text">Hoeveel delers heeft het getal 12?</p><div class="b-sol"><p>$1, 2, 3, 4, 6, 12$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="aantal"><p class="b-q-text">Hoeveel delers heeft het getal 13?</p><div class="b-sol"><p>Alleen $1$ en $13$.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="getal"><p class="b-q-text">Wat is de grootste gemeenschappelijke deler van 8 en 12?</p><div class="b-sol"><p>Delers van 8: 1, 2, 4, 8. Van 12: 1, 2, 3, 4, 6, 12. Gemeenschappelijk is 4 de grootste.</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="getal"><p class="b-q-text">Wat is het kleinste gemeenschappelijke veelvoud van 8 en 12?</p><div class="b-sol"><p>Veelvouden van 12: 12, 24, … en 24 is deelbaar door 8.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">RECHTHOEKEN LEGGEN</div>
+            <div class="b-text"><p>Neem 12 fiches en leg alle rechthoeken die helemaal gevuld zijn: 1 bij 12, 2 bij 6, 3 bij 4.</p>
+                <ul><li>Probeer het met alle aantallen van 2 tot 20. Bij welke getallen is er maar één enkele lange rij?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HOUDT DIT OOIT OP?</div>
+            <div class="b-text"><p>Schrijf alle priemgetallen tot 100 op. Tel hoeveel er liggen tussen 1 en 25, 26 en 50, 51 en 75, 76 en 100.</p>
+                <ul><li>Worden het er minder? Kan het zijn dat ze op een gegeven moment helemaal ophouden?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Priemgetallen en priemfactoren" data-toc-k="1" data-toc-short="1 Priemgetallen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Priemgetallen en priemfactoren</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Met 12 fiches kun je drie rechthoeken leggen, met 13 fiches maar één enkele lange rij. De 13 heeft maar twee delers: 1 en 13.
+                Zulke getallen heten <b>priemgetallen</b>. De 12 daarentegen is opgebouwd uit kleinere getallen: $12 = 2 \times 2 \times 3$.</p></div></div>
+            <div class="b-text"><p>Een <b>priemgetal</b> is een natuurlijk getal met precies twee delers: de 1 en het getal zelf. De 1 is geen priemgetal, want hij heeft maar één deler.
+                Elk ander getal groter dan 1 heet <b>samengesteld</b>.</p>
+                <p>Elk samengesteld getal kun je schrijven als product van priemgetallen, en wel op maar één manier (op de volgorde na). Dat is het <b>ontbinden in priemfactoren</b>.
+                    Het eenvoudigst vind je het met een <b>factorboom</b>: splits steeds het kleinste priemgetal af dat het getal deelt.</p>
+                <p>Daarbij helpen de <b>deelbaarheidsregels</b>. Een getal is deelbaar door 2 als het laatste cijfer even is; door 5 als het op 0 of 5 eindigt;
+                    door 3 (of 9) als de <b>cijfersom</b> deelbaar is door 3 (of 9); door 4 als het getal van de laatste twee cijfers deelbaar is door 4.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · PRIEMGETALLEN</div>
+                <div class="b-text">
+                    <p><b>Priemgetal:</b> precies twee delers. De eerste zijn $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$. De 2 is het enige even priemgetal.</p>
+                    <p><b>Zeef van Eratosthenes:</b> Streep de 1 door. Het kleinste getal dat nog niet is doorgestreept, is een priemgetal: streep al zijn veelvouden door. Herhaal.</p>
+                    <p><b>Ontbinden in priemfactoren:</b> $360 = 2 \times 2 \times 2 \times 3 \times 3 \times 5 = 2^3 \times 3^2 \times 5$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Een afkorting bij het zeven:</b> Tot 100 hoef je alleen de veelvouden van 2, 3, 5 en 7 door te strepen. Want $11 \times 11 = 121$ is al groter dan 100.</p>
+            <p class="b-note"><b>Is 91 een priemgetal?</b> Het lijkt zo, maar het is er geen: $91 = 7 \times 13$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE ZEEF VAN ERATOSTHENES</div>
+        <p class="b-help" style="margin:0 0 12px">Tik op „Volgend priemgetal”. Elke kleur streept de veelvouden van één priemgetal door. Waarom begint elke kleur pas bij het kwadraat van het priemgetal?</p>
+        <div data-widget="sieb6"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · FACTORBOOM, GGD EN KGV</div>
+        <p class="b-help" style="margin:0 0 12px">Voer twee getallen in. Links groeit de factorboom van het eerste getal, rechts staan beide ontbindingen met ggd en kgv.</p>
+        <div data-widget="primfaktor6"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · PRIEM OF NIET?</div>
+            <div class="b-text"><p>Is 221 een priemgetal?</p></div>
+            <div class="b-sol"><p>Je hoeft alleen priemgetallen te controleren waarvan het kwadraat hoogstens 221 is: 2, 3, 5, 7, 11, 13 (want $17 \times 17 = 289$).
+                2: oneven. 3: cijfersom 5. 5: eindigt op 1. 7: $7 \times 31 = 217$, rest 4. 11: $11 \times 20 = 220$, rest 1. 13: $13 \times 17 = 221$!</p>
+                <p><span class="b-res">$221 = 13 \times 17$, geen priemgetal</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · VEREENVOUDIGEN MET PRIEMFACTOREN</div>
+            <div class="b-text"><p>Vereenvoudig $\tfrac{84}{360}$ helemaal.</p></div>
+            <div class="b-sol"><p>$84 = 2^2 \times 3 \times 7$, $360 = 2^3 \times 3^2 \times 5$. Gemeenschappelijk: $2^2 \times 3 = 12$, dat is de ggd.</p>
+                <p><span class="b-res">$\tfrac{84}{360} = \tfrac{7}{30}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Priem of samengesteld? Leg uit. a) 51 &nbsp; b) 53 &nbsp; c) 57 &nbsp; d) 87 &nbsp; e) 97</p></div>
+            <div class="b-hint"><p>Bekijk de cijfersom voor de deelbaarheid door 3.</p></div>
+            <div class="b-sol"><p>a) $3 \times 17$ &nbsp; b) priem &nbsp; c) $3 \times 19$ &nbsp; d) $3 \times 29$ &nbsp; e) priem</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Ontbind in priemfactoren: a) 48 &nbsp; b) 90 &nbsp; c) 126 &nbsp; d) 1000 &nbsp; e) 1001</p></div>
+            <div class="b-sol"><p>a) $2^4 \times 3$ &nbsp; b) $2 \times 3^2 \times 5$ &nbsp; c) $2 \times 3^2 \times 7$ &nbsp; d) $2^3 \times 5^3$ &nbsp; e) $7 \times 11 \times 13$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal de ggd en het kgv met de priemfactoren: a) 24 en 36 &nbsp; b) 45 en 75 &nbsp; c) 14 en 15</p></div>
+            <div class="b-sol"><p>a) $24 = 2^3 \times 3$, $36 = 2^2 \times 3^2$: ggd 12, kgv 72 &nbsp; b) $45 = 3^2 \times 5$, $75 = 3 \times 5^2$: ggd 15, kgv 225 &nbsp; c) ggd 1, kgv 210</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.2:</b> Bereken $\tfrac{5}{24} + \tfrac{7}{36}$. De kleinste gemeenschappelijke noemer vind je met het kgv.</p></div>
+            <div class="b-sol"><p>kgv$(24, 36) = 72$. $\tfrac{15}{72} + \tfrac{14}{72} = \tfrac{29}{72}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Welke getallen hebben precies drie delers? Vind ze allemaal tot 100.</p></div>
+            <div class="b-hint"><p>Kijk eens naar 4, 9 en 25.</p></div>
+            <div class="b-sol"><p>Kwadraten van priemgetallen: 4, 9, 25, 49. Hun delers zijn $1$, $p$ en $p^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="25" data-ph="aantal"><p class="b-q-text">Hoeveel priemgetallen zijn er tot 100?</p><div class="b-sol"><p>25. Probeer het uit met de zeef.</p></div></div>
+        <div class="b-q" data-ans="13" data-ph="getal"><p class="b-q-text">$91 = 7 \times x$. Welk priemgetal is $x$?</p><div class="b-sol"><p>$91 : 7 = 13$</p></div></div>
+        <div class="b-q" data-ans="12" data-ph="ggd"><p class="b-q-text">Wat is de ggd van 84 en 360?</p><div class="b-sol"><p>$2^2 \times 3 = 12$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Geen grootste priemgetal" data-toc-k="2" data-toc-short="2 Oneindig">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Er is geen grootste priemgetal</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Tot 25 zijn er 9 priemgetallen, tussen 76 en 100 nog maar 4. Ze worden zeldzamer. Houden ze op een gegeven moment helemaal op?
+                Nee. Dat heeft Euclides al ruim 2000 jaar geleden bewezen, met een verbazingwekkend kort idee.</p></div></div>
+            <div class="b-text"><p><b>Het idee van Euclides:</b> Neem een willekeurige lijst priemgetallen, bijvoorbeeld 2, 3, 5, 7. Vermenigvuldig ze allemaal en tel er 1 bij op: $2 \times 3 \times 5 \times 7 + 1 = 211$.
+                Deel je 211 door 2, 3, 5 of 7, dan blijft er altijd rest 1 over. Dus zit er in 211 een priemfactor die <b>niet</b> op de lijst staat. (Hier is 211 zelf een priemgetal.)
+                Dat lukt met elke lijst. Daarom is geen enkele lijst compleet, en zijn er oneindig veel priemgetallen.</p>
+                <p>Let op: het nieuwe getal hoeft zelf geen priemgetal te zijn. $2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30\,031 = 59 \times 509$. Maar ook 59 en 509 stonden niet op de lijst.</p>
+                <p>Velen hebben geprobeerd een <b>formule</b> te vinden die alleen maar priemgetallen oplevert. Leonhard Euler vond $n^2 + n + 41$: voor $n = 0, 1, 2, \ldots, 39$ komen er louter priemgetallen uit.
+                    Maar voor $n = 40$ krijg je $1681 = 41 \times 41$. Een formule voor alle priemgetallen heeft tot vandaag niemand gevonden.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · ONEINDIG VEEL PRIEMGETALLEN</div>
+                <div class="b-text">
+                    <p><b>Stelling (Euclides):</b> Er is geen grootste priemgetal.</p>
+                    <p><b>Bewijsidee:</b> Bij elke lijst priemgetallen is (product van alle) $+ 1$ door geen van hen deelbaar. Zijn priemfactoren zijn dus nieuwe priemgetallen.</p>
+                    <p><b>Priemtweelingen</b> zijn priemgetallen met een verschil van 2: $(3, 5)$, $(5, 7)$, $(11, 13)$, $(17, 19)$ … Of er oneindig veel zijn, weet niemand.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Volmaakte getallen</b> zijn gelijk aan de som van hun echte delers: $6 = 1 + 2 + 3$, $28 = 1 + 2 + 4 + 7 + 14$.</p>
+            <p class="b-note"><b>Bevriende getallen:</b> De echte delers van 220 hebben samen som 284, die van 284 hebben som 220.</p>
+            <p class="b-note"><b>Priemgetallen op internet:</b> Twee grote priemgetallen met elkaar vermenigvuldigen is makkelijk. Uit het product de twee weer terugvinden is buitengewoon moeilijk. Daarop berust de RSA-methode (1977), waarmee gegevens worden versleuteld.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HET GETAL VAN EUCLIDES CONTROLEREN</div>
+        <p class="b-help" style="margin:0 0 12px">$2310 = 2 \times 3 \times 5 \times 7 \times 11$ en ernaast $2311$. Hebben die twee een gemeenschappelijke deler? Probeer ook $210$ en $211$.</p>
+        <div data-widget="primfaktor6" data-a="2310" data-b="2311"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · HET ALGORITME VAN EUCLIDES</div>
+            <div class="b-text"><p>Bepaal de ggd van 84 en 360 zonder priemfactoren: deel met rest, tot er geen rest meer overblijft.</p></div>
+            <div class="b-sol"><p>$360 = 4 \times 84 + 24$ · $84 = 3 \times 24 + 12$ · $24 = 2 \times 12 + 0$. De laatste deler is de ggd.</p>
+                <p><span class="b-res">ggd$(84, 360) = 12$</span>. Dit algoritme kun je gemakkelijk programmeren.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · BEVRIENDE GETALLEN</div>
+            <div class="b-text"><p>Controleer dat 220 en 284 bevriend zijn.</p></div>
+            <div class="b-sol"><p>Delers van 220 zonder 220: $1 + 2 + 4 + 5 + 10 + 11 + 20 + 22 + 44 + 55 + 110 = 284$.</p>
+                <p>Delers van 284 zonder 284: $1 + 2 + 4 + 71 + 142 =$ <span class="b-res">$220$</span> ✓</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Vind alle priemtweelingen onder 100.</p></div>
+            <div class="b-sol"><p>$(3, 5)$, $(5, 7)$, $(11, 13)$, $(17, 19)$, $(29, 31)$, $(41, 43)$, $(59, 61)$, $(71, 73)$: acht paren.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $n^2 + n + 41$ voor $n = 0, 1, 2, 3, 4$. Zijn dat priemgetallen? Controleer ook $n = 40$ en $n = 41$.</p></div>
+            <div class="b-sol"><p>41, 43, 47, 53, 61: allemaal priem. $n = 40$: $1681 = 41^2$. $n = 41$: $1763 = 41 \times 43$. De formule faalt.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Laat zien dat 28 een volmaakt getal is. Is 12 volmaakt? Is 8 volmaakt?</p></div>
+            <div class="b-sol"><p>$1 + 2 + 4 + 7 + 14 = 28$ ✓. Bij 12: $1 + 2 + 3 + 4 + 6 = 16$, te veel. Bij 8: $1 + 2 + 4 = 7$, te weinig.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal met het algoritme van Euclides: a) ggd$(48, 180)$ &nbsp; b) ggd$(91, 119)$</p></div>
+            <div class="b-sol"><p>a) $180 = 3 \times 48 + 36$, $48 = 1 \times 36 + 12$, $36 = 3 \times 12$: ggd 12 &nbsp; b) $119 = 1 \times 91 + 28$, $91 = 3 \times 28 + 7$, $28 = 4 \times 7$: ggd 7</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Het bewijs van Euclides met de lijst 3, 5: $3 \times 5 + 1 = 16$. De 16 is geen priemgetal. Is dat in tegenspraak met het bewijs?</p></div>
+            <div class="b-hint"><p>Welke priemfactoren heeft 16? Staan ze op de lijst?</p></div>
+            <div class="b-sol"><p>Nee. $16 = 2^4$, en de 2 stond niet op de lijst. Het bewijs zegt alleen: er is een priemfactor die niet op de lijst staat. Hier is dat de 2.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="211" data-ph="getal"><p class="b-q-text">Wat is $2 \times 3 \times 5 \times 7 + 1$?</p><div class="b-sol"><p>$210 + 1 = 211$</p></div></div>
+        <div class="b-q" data-ans="1681" data-ph="getal"><p class="b-q-text">Wat levert $n^2 + n + 41$ op voor $n = 40$?</p><div class="b-sol"><p>$1600 + 40 + 41 = 1681 = 41^2$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="aantal"><p class="b-q-text">Hoeveel priemtweelingen zijn er onder 100?</p><div class="b-sol"><p>Acht paren.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Twee bussen vertrekken om 8:00 uur tegelijk. Bus A komt om de 12 minuten terug, bus B om de 18 minuten. Wanneer vertrekken ze weer tegelijk?</p></div>
+            <div class="b-sol"><p>kgv$(12, 18) = 36$. Om 8:36 uur.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.1:</b> Welke breuken $\tfrac{1}{n}$ met $n$ van 2 tot 50 geven eindige kommagetallen? Gebruik de priemfactoren van de noemers.</p></div>
+            <div class="b-sol"><p>Alleen de noemers uit 2 en 5: 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een rechthoek van 72 gelijke vierkante tegels moet worden gelegd. Hoeveel verschillende rechthoeken zijn er? Welke komt het dichtst bij een vierkant?</p></div>
+            <div class="b-sol"><p>Delers van 72: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Dus 6 rechthoeken: 1 × 72, 2 × 36, 3 × 24, 4 × 18, 6 × 12, 8 × 9. Het vierkantst is 8 × 9.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De Noord-Amerikaanse cicaden van het geslacht <i>Magicicada</i> komen maar om de 13 of om de 17 jaar uit de grond. Onderzoekers vermoeden dat priemcycli ze beschermen tegen vijanden die om de 2, 3 of 4 jaar talrijk zijn. Hoe vaak ontmoet een cicade met een cyclus van 12 jaar in 60 jaar een vijand met een cyclus van 4 jaar, en hoe vaak een cicade met een cyclus van 13 jaar?</p></div>
+            <div class="b-hint"><p>Gezamenlijke jaren zijn gemeenschappelijke veelvouden.</p></div>
+            <div class="b-sol"><p>Cicade van 12 jaar: kgv$(12, 4) = 12$, dus in jaar 12, 24, 36, 48, 60: vijf keer. Cicade van 13 jaar: kgv$(13, 4) = 52$, dus maar één keer. Of dat werkelijk de reden is, is nog niet zeker opgehelderd.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: het grootste bekende priemgetal" data-toc-k="X" data-toc-short="Record">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">ONDERZOEK VANDAAG</span></div>
+    <h2>Het grootste bekende priemgetal</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Er zijn oneindig veel priemgetallen, maar natuurlijk kent men ze niet allemaal. Het grootste bekende is $2^{136\,279\,841} - 1$. Het heeft <b>41 024 320 cijfers</b>.
+                Gevonden heeft het op 12 oktober 2024 de Amerikaan <b>Luke Durant</b>. Hij deed mee aan het project GIMPS, waarin veel mensen hun computers samen naar priemgetallen laten zoeken.
+                Hij gebruikte daarvoor veel gehuurde grafische processoren in rekencentra.</p>
+            <p>Getallen van de vorm $2^p - 1$ heten <b>Mersenne-getallen</b>, naar de Franse monnik Marin Mersenne. Voor hen bestaat een bijzonder snelle test, daarom hebben bijna alle record-priemgetallen deze vorm.
+                Stand najaar 2026 heeft niemand een groter gevonden.</p>
+            <p><b>Reken na:</b> Op een boekpagina passen ongeveer 3000 cijfers. Hoeveel pagina's zou je nodig hebben om het getal uit te printen? En hoeveel boeken van elk 500 pagina's?</p>
+            <div class="b-sol"><p>$41\,024\,320 : 3000 \approx 13\,700$ pagina's, dus ongeveer 27 dikke boeken.</p></div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> GIMPS, „Mersenne Prime Discovery – 2^136279841−1 is Prime!”, mersenne.org (oktober 2024). Euclides, Elementen, boek IX, stelling 20 (oneindig veel priemgetallen).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>PRIEMGETAL</h4><p>precies twee delers, de 1 is er geen</p></div>
+        <div><p>$2, 3, 5, 7, 11, 13, \ldots$</p></div></div>
+    <div class="b-rueck"><div><h4>ZEEF</h4><p>kleinste overgebleven getal is priem, zijn veelvouden doorstrepen</p></div>
+        <div><p>tot 100: 25 priemgetallen</p></div></div>
+    <div class="b-rueck"><div><h4>PRIEMFACTOREN</h4><p>elk getal op één manier als product van priemgetallen · ggd en kgv daaruit</p></div>
+        <div><p>$360 = 2^3 \times 3^2 \times 5$</p></div></div>
+    <div class="b-rueck"><div><h4>EUCLIDES</h4><p>product van een lijst plus 1: nieuwe priemfactoren, dus geen grootste priemgetal</p></div>
+        <div><p>$2 \times 3 \times 5 \times 7 + 1 = 211$</p></div></div>
+    <div class="b-rueck"><div><h4>OPEN VRAGEN</h4><p>Priemformule? Oneindig veel tweelingen?</p></div>
+        <div><p>$n^2 + n + 41$ faalt bij $n = 40$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · PRIEMGETALLEN</div>
+            <div class="b-q" data-ans="17" data-ph="getal"><p class="b-q-text">$221 = 13 \times x$. Hoe groot is $x$?</p><div class="b-sol"><p>$221 : 13 = 17$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="aantal"><p class="b-q-text">Hoeveel priemfactoren (met herhaling) heeft $48 = 2^4 \times 3$?</p><div class="b-sol"><p>$2, 2, 2, 2, 3$: vijf.</p></div></div>
+            <div class="b-q" data-ans="97" data-ph="getal"><p class="b-q-text">Welk is het grootste priemgetal onder 100?</p><div class="b-sol"><p>97</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · GGD, KGV EN MEER</div>
+            <div class="b-q" data-ans="72" data-ph="kgv"><p class="b-q-text">kgv van 24 en 36?</p><div class="b-sol"><p>$2^3 \times 3^2 = 72$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="ggd"><p class="b-q-text">ggd van 91 en 119?</p><div class="b-sol"><p>Algoritme van Euclides: 7</p></div></div>
+            <div class="b-q" data-ans="28" data-ph="getal"><p class="b-q-text">Welk is het op één na kleinste volmaakte getal?</p><div class="b-sol"><p>$28 = 1 + 2 + 4 + 7 + 14$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER UITPROBEREN</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="kreisteilung" href="../../kreisteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CIRKELVERDELING</span><span class="b-lab-what">Zoals de priemformule: een patroon dat opeens breekt (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="collatz" href="../../collatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">COLLATZ</span><span class="b-lab-what">Nog een onopgelost getalraadsel (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 6 · Keuzedeel 3 volgens het Saksische leerplan wiskunde voor het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-nl/geometrie.js"></script>
+<script src="../../js/buch-gy6.js"></script>
+<script src="../../js/buch-nl/gy6.js"></script>
+</body>
+</html>
