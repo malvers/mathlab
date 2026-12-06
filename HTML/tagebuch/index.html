@@ -1796,6 +1796,28 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .gdw p .src { display: block; margin-top: 2cqh; font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.9); letter-spacing: .2em; text-transform: uppercase; color: var(--ochre); line-height: 1.4; }
 .gdw p .src::before { content: ''; display: block; width: 10cqw; height: 1px; margin-bottom: 1.2cqh; background: linear-gradient(90deg, var(--ochre), transparent); }
 .gdw p .nt { display: block; margin-top: .6cqh; font-family: var(--read); font-size: calc(var(--u) * 2.2); font-style: italic; color: var(--print-soft); line-height: 1.35; }
+/* the weekly thought large (openSheetBox): the sheet in the photos' large view (.ph-box) as it lies in the book - printed onto
+   the deckled paper (multiply) with its four leather-and-gold corners, sized by its width --bw; the slogan's card as a large card */
+.gdw .photo { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.ph-box.sheet-box { --top: 164px; }
+@media (max-width: 700px), (pointer: coarse) { .ph-box.sheet-box { --top: 150px; --side: 64px; } }
+.ph-box figure.bx-sheet { --bw: min(calc(100vw - var(--side)), calc((100vh - var(--top)) * var(--ar, .75))); --bw: min(calc(100vw - var(--side)), calc((100dvh - var(--top)) * var(--ar, .75)));
+  position: relative; padding: calc(var(--bw) * .035) calc(var(--bw) * .035) calc(var(--bw) * .047); background: var(--deckle-tall) center / 100% 100% no-repeat; box-shadow: none;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .5)) drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.ph-box figure.bx-sheet .bx-pic { width: var(--bw); background: none; }
+.ph-box figure.bx-sheet .bx-pic > img { mix-blend-mode: multiply; background: none; }
+.ph-box figure.bx-sheet .pc { position: absolute; inset: 0; pointer-events: none; }
+.ph-box figure.bx-sheet::before, .ph-box figure.bx-sheet::after, .ph-box figure.bx-sheet .pc::before, .ph-box figure.bx-sheet .pc::after { content: ''; position: absolute; z-index: 2;
+  width: calc(var(--bw) * .15); height: calc(var(--bw) * .15); background: linear-gradient(135deg, #2b4170 0, #16233f 44%, #e2bd5c 44%, #a87b22 49%, transparent 49%);
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.ph-box figure.bx-sheet::before { left: calc(var(--bw) * -.024); top: calc(var(--bw) * -.024); }
+.ph-box figure.bx-sheet .pc::before { right: calc(var(--bw) * -.024); top: calc(var(--bw) * -.024); transform: rotate(90deg); }
+.ph-box figure.bx-sheet::after { right: calc(var(--bw) * -.024); bottom: calc(var(--bw) * -.024); transform: rotate(180deg); }
+.ph-box figure.bx-sheet .pc::after { left: calc(var(--bw) * -.024); bottom: calc(var(--bw) * -.024); transform: rotate(270deg); }
+.ph-box .bx-card { box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; container-type: inline-size;
+  aspect-ratio: 3 / 4; width: min(calc(100vw - var(--side)), calc((100vh - var(--top)) * .75)); width: min(calc(100vw - var(--side)), calc((100dvh - var(--top)) * .75));
+  padding: 9%; border-radius: 6px; background: radial-gradient(ellipse at 35% 25%, #2a3f68, #16233f 70%); box-shadow: inset 0 0 0 5px rgba(214, 178, 90, .55); }
+.ph-box .bx-card span { font-family: var(--display); font-weight: 700; font-size: 7.6cqw; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; }
 /* the week's word cloud across the page's full width, its words larger and centred (Doc, 30.11.2026: "Die Wortwolke ... bitte
    auch größer. Ist genug Platz."); the box is flat (MINI_W x MINI_H), so the weekly thought keeps its room */
 .svgbox.cl { width: 100%; margin: 0 auto; }
@@ -3077,8 +3099,10 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   const addDays = (s, n) => { const d = dateOf(s); d.setDate(d.getDate() + n); return iso(d); };
   const DAYS = [];
   for (let d = new Date(YEAR, 0, 1); d.getFullYear() === YEAR; d.setDate(d.getDate() + 1)) DAYS.push(iso(d));
-  /* today, kept inside the book's year (before it: 1 January, after it: 31 December) */
-  const TODAY = (() => { const d = new Date(); return d.getFullYear() === YEAR ? iso(d) : d.getFullYear() < YEAR ? DAYS[0] : DAYS[DAYS.length - 1]; })();
+  /* today, kept inside the book's year (before it: 1 January, after it: 31 December); it moves on with the calendar while
+     the book stays open (dayTurn) */
+  const todayNow = () => { const d = new Date(); return d.getFullYear() === YEAR ? iso(d) : d.getFullYear() < YEAR ? DAYS[0] : DAYS[DAYS.length - 1]; };
+  let TODAY = todayNow();
   const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
   const WD2 = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -3383,7 +3407,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     if (JSON.stringify(store[ref] || null) !== JSON.stringify(v)) {
       if (v) store[ref] = v.slice(); else delete store[ref];
       changes++;
-      if (kind === 'tag') $$('.hb[data-h$="@' + ref + '"]').forEach(b => b.classList.toggle('on', !!(store[ref] || [])[+b.dataset.h.split('@')[0]]));
+      if (kind === 'tag') { $$('.hb[data-h$="@' + ref + '"]').forEach(b => b.classList.toggle('on', !!(store[ref] || [])[+b.dataset.h.split('@')[0]])); repaintWeeks(); }
       else { $$('.scale[data-m="' + ref + '"]').forEach(markScale); repaintMonths(); }
     }
     if (v) out[arr] = kind === 'tag' ? HABITS.map((_, n) => !!v[n]) : v.map(x => x || 0); else delete out[arr];
@@ -4053,13 +4077,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     if (h) {
       const on = !h.classList.contains('on'), [n, day] = h.dataset.h.split('@');
       $$('.hb[data-h="' + h.dataset.h + '"]').forEach(b => b.classList.toggle('on', on));
-      if (day) { (local.habits[day] = local.habits[day] || [])[+n] = on; saveLocal(); markDirty('x@' + day); }
+      if (day) { (local.habits[day] = local.habits[day] || [])[+n] = on; saveLocal(); markDirty('x@' + day); repaintWeeks(); }
     }
   });
   /* StPageFlip prevents mousedown on everything except a/button - let fields and controls keep their events */
   /* select too: without it the flip library ate the press on the birthday's "Tag" and "Monat" and the list opened only now
      and then (Doc, 02.12.2026: "Tag Monat lassen sich nicht doll clicken") */
-  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .mic, input, select, .jr-grip')) e.stopPropagation(); };
+  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .gdw .photo, .mic, input, select, .jr-grip')) e.stopPropagation(); };
   document.addEventListener('mousedown', keepEvent, true);
   document.addEventListener('touchstart', keepEvent, { capture: true, passive: true });
   /* A press anywhere outside the writing leaves the field, as Escape does (Doc, 30.11.2026: "Wenn ich irgendwo hinklicke,
@@ -4258,6 +4282,39 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     const n = ticked.filter(Boolean).length;
     s += '<text x="250" y="156" font-family="Orbitron" font-weight="700" font-size="10.5" letter-spacing="2.6" fill="' + INK.ochre + '" text-anchor="middle">' + n + ' VON 7 GESCHAFFT</text>';
     return s + hits;
+  }
+  /* the habit line of a week's right page d (the week ending on Sunday k) with the line under its heading. Painted when the
+     page is made, and again (repaintWeeks) when a habit is ticked, when a tick comes from the server and on a new calendar
+     day: a week page made earlier no longer keeps an old state - until 06.12.2026 a book left open overnight showed the days
+     since as days to come, pale and without a link (Doc, 06.12.2026: "Samstag lesen, Sonntag Freundlichkeit, passiert dann
+     nichts"), and a tick on an evening page reached the week page only after a reload */
+  function paintWeekHabits(d, k) {
+    const svg = d.querySelector('.svgbox svg'); if (!svg) return;
+    const wdays = Array.from({ length: 7 }, (_, j) => addDays(k, j - 6)), wfocus = wdays.map(focusOf);
+    svg.innerHTML = paintHabits(wdays, wfocus,
+      wdays.map((dd, j) => wfocus[j] >= 0 && dd.startsWith(YEAR + '-') && (local.habits[dd] || [])[wfocus[j]] ? 1 : 0),
+      wdays.map((dd, j) => wfocus[j] >= 0 && dd.startsWith(YEAR + '-') && dd <= TODAY ? dd : null));
+    /* the line under the heading says how the week works; the tap only where a circle leads somewhere */
+    setText(d, '.wk-how', 'Jeden Tag eine im Blick, abends abgehakt' + (wdays[0] <= TODAY ? ' – ihr Kreis führt dich hin.' : '.'));
+  }
+  /* the week's words when there are none yet: still to be written, or none written */
+  const weekNone = k => (k > TODAY ? 'Diese Woche schreibst du noch.' : 'Diese Woche gibt es noch keine Wörter.');
+  function repaintWeeks() {
+    $$('.leaf.p-wocheR[data-week]').forEach(d => {
+      if (!d.dataset.filled) return;
+      paintWeekHabits(d, d.dataset.week);
+      const none = d.querySelector('.wk-none'); if (none) none.textContent = weekNone(d.dataset.week);
+    });
+  }
+  /* a new calendar day while the book stays open (a tab or the app left open overnight): today moves on - the days since are
+     no longer days to come on the week pages, the tabs and the contents show the new today. Checked every 30 s and when the
+     book comes back to the front (start) */
+  function dayTurn() {
+    const t = todayNow(); if (t === TODAY) return;
+    TODAY = t;
+    $$('.leaf.p-morgen[data-day], .leaf.p-abend[data-day]').forEach(d => { if (d.dataset.filled) d.classList.toggle('future', d.dataset.day > TODAY); });
+    repaintWeeks();
+    renderReg(); renderTocPages();
   }
 
   function paintAll() {
@@ -4491,19 +4548,13 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
         const lbls = d.querySelectorAll('.lbl');
         if (lbls[0]) lbls[0].textContent = 'Gewohnheiten · Woche ' + wk;
         const svgs = d.querySelectorAll('.svgbox svg');
-        const wdays = Array.from({ length: 7 }, (_, j) => addDays(k, j - 6));
-        const wfocus = wdays.map(focusOf);
-        if (svgs[0]) svgs[0].innerHTML = paintHabits(wdays, wfocus,
-          wdays.map((dd, j) => wfocus[j] >= 0 && dd.startsWith(YEAR + '-') && (local.habits[dd] || [])[wfocus[j]] ? 1 : 0),
-          wdays.map((dd, j) => wfocus[j] >= 0 && dd.startsWith(YEAR + '-') && dd <= TODAY ? dd : null));
-        /* the line under the heading says how the week works; the tap only where a circle leads somewhere */
-        setText(d, '.wk-how', 'Jeden Tag eine im Blick, abends abgehakt' + (wdays[0] <= TODAY ? ' – ihr Kreis führt dich hin.' : '.'));
+        paintWeekHabits(d, k);
         const words = wordCounts(days).slice(0, 12);
         /* fewer words grow larger (up to 1.4x with three or four), and the phone's taller box takes larger ones too */
         const mh = MINI_H[mode] || MINI_H.desk, fz = Math.min(1.4, 1 + (12 - words.length) * 0.05) * Math.sqrt(mh / MINI_H.desk);
         if (svgs[1]) svgs[1].setAttribute('viewBox', '0 0 ' + MINI_W + ' ' + mh);
         if (svgs[1]) svgs[1].innerHTML = words.length > 2 ? paintCloud(words, MINI_W, mh, { seed: dayNo(k), cx: MINI_W / 2, cy: mh / 2, ax: 3.2, step: 0.8, m: 6, top: 4, bottom: 4, gutter: false, fsMax: 78 * fz, fsMin: 30 * fz, washes: 2, deco: false, center: true, fit: true })
-          : '<text x="' + MINI_W / 2 + '" y="' + (mh / 2 + 2) + '" font-family="Caveat" font-size="28" fill="#8a7b62" text-anchor="middle">' + (k > TODAY ? 'Diese Woche schreibst du noch.' : 'Diese Woche gibt es noch keine Wörter.') + '</text>';
+          : '<text class="wk-none" x="' + MINI_W / 2 + '" y="' + (mh / 2 + 2) + '" font-family="Caveat" font-size="28" fill="#8a7b62" text-anchor="middle">' + weekNone(k) + '</text>';
         const nextMon = addDays(k, 1), th = weekThought(nextMon);
         if (lbls[2]) lbls[2].textContent = 'Gedanke der Woche ' + isoWeek(nextMon) + ' · ab Montag, ' + nextMon.slice(8, 10) + '.' + nextMon.slice(5, 7) + '.';
         const g = d.querySelector('.gdw');
@@ -4989,6 +5040,54 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     const [part, day] = c.dataset.go.split('@');
     goPage((mode === 'phone' ? part : 'morgen') + '@' + day);
   });
+  /* the weekly thought large (Doc, 06.12.2026: "beim Klick auf den Gedanken der Woche sollte der Gedanke auch größer werden. Da
+     passiert irgendwie bei mir jedenfalls nichts."): a click or tap on the sheet of a week page lifts it into the photos' large
+     view (.ph-box) - the sharp sheet from R2 on the print's paper, as large as the window allows less a margin; the slogan's
+     navy card as a large card. A click beside it, the cross or Escape puts it back; the veil holds the book still meanwhile */
+  let sheetBox = null;
+  function openSheetBox(photo) {
+    if (sheetBox) return;
+    const img = photo.querySelector('img'), card = photo.querySelector('.gdw-card');
+    if (!card && (!img || !img.getAttribute('src'))) return;
+    const el = document.createElement('div');
+    el.className = 'ph-box one sheet-box';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Gedanke der Woche');
+    el.innerHTML = '<figure></figure><button class="ph-x" aria-label="Schließen">×</button>' +
+      '<div class="ph-hint">' + (matchMedia('(pointer: coarse)').matches ? 'Tippen daneben oder × schließt' : 'Esc, × oder ein Klick daneben schließt') + '</div>';
+    const fig = el.querySelector('figure');
+    if (card) fig.innerHTML = '<div class="bx-card"><span class="foil">' + card.querySelector('span').innerHTML + '</span></div>';
+    else {
+      /* the page's own picture is the full sheet already (R2, else the local copy): its proportions at once, the large one the same file */
+      fig.className = 'bx-sheet'; fig.innerHTML = '<span class="bx-pic"><img></span><span class="pc"></span>';
+      const im = fig.querySelector('img');
+      fig.style.setProperty('--ar', String(img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : .75));
+      im.onload = () => { if (im.naturalWidth && im.naturalHeight) fig.style.setProperty('--ar', String(im.naturalWidth / im.naturalHeight)); };
+      im.alt = img.alt || 'Gedanke der Woche';
+      im.src = img.currentSrc || img.src;
+    }
+    document.body.appendChild(el);
+    $('#veil').hidden = false;
+    sheetBox = { el, back: document.activeElement };
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    el.querySelector('.ph-x').focus({ preventScroll: true });
+    el.addEventListener('click', e => { if (e.target.closest('.ph-x') || !e.target.closest('figure')) closeSheetBox(); });
+  }
+  function closeSheetBox() {
+    if (!sheetBox) return;
+    const { el, back } = sheetBox; sheetBox = null;
+    $('#veil').hidden = true;
+    el.classList.remove('on');
+    setTimeout(() => el.remove(), 260);
+    if (back && back.focus && back.isConnected) back.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const p = e.target.closest && e.target.closest('.gdw .photo');
+    if (p && state === 'read') openSheetBox(p);
+  });
+  /* before the book's own keys: Escape puts the sheet back */
+  document.addEventListener('keydown', e => {
+    if (sheetBox && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeSheetBox(); }
+  }, true);
   /* The flip library listens on window for moves and releases and curls / turns a page whose corner is under the pointer -
      even through an open sheet or while a tab near a corner is clicked. While a sheet is open, or the pointer is on a tab,
      a sheet or the veil, those events stop at window (capture) before the library sees them. Clicks are separate events
@@ -8888,6 +8987,10 @@ ${edge}
     renderReg();
     renderTocPages();
     loadFotoDays();   /* which days have photos (the photo on their evening page shines), then those near the open spread */
+    /* a new calendar day while the book is open (dayTurn): every 30 s, and at once when it comes back to the front */
+    setInterval(dayTurn, 30e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) dayTurn(); });
+    window.addEventListener('focus', dayTurn);
     if (REVIEW) toast((matchMedia('(pointer: coarse)').matches ? 'Sprüche durchblättern: zur Seite wischen' : 'Sprüche durchblättern mit ← und →') + '  ·  Tag ' + reviewDay + ' von ' + DAYS.length);
   }
   $('#loginBtn').addEventListener('click', () => auth.loginDialog(start, 'Anmelden für dein Tagebuch'));
