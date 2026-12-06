@@ -34,7 +34,7 @@ window.BuchNL && BuchNL.add('bgy13lk', {
         // nl0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
         // book nl-5 mathe13lk-nl:
         // uebergang (wp2-3): the buttons and the two result lines
-        ['>1 Schritt<', '>1 stap<'], ['>10 Schritte<', '>10 stappen<'], ['>Zurück auf Start<', '>Terug naar het begin<'],
+        ['1 Schritt', '1 stap'], ['10 Schritte', '10 stappen'], ['Zurück auf Start', 'Terug naar het begin'],
         [' \\cdot E$: Nach jeweils drei Schritten ist jede Klasse ', ' \\cdot E$: na elke drie stappen is elke klasse '],
         ['<b>genau so groß wie vorher</b>, die Population schwankt zyklisch.', '<b>precies even groot als eerst</b>, de populatie schommelt cyclisch.'],
         ['um den Faktor ', 'met een factor '], [' <b>gewachsen</b>.', ' <b>gegroeid</b>.'],
