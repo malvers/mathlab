@@ -20,7 +20,7 @@
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   let pf = null, mode = null, idx = 0, state = 'read', seq = [], target = null, chain = null, claspHold = false, keyQueue = 0;
-  let ribTimer = 0, backIdx = null, turned = false, turnAfter = false, turnT = 0;
+  let pageEls = [], ribTimer = 0, backIdx = null, turned = false, turnAfter = false, turnT = 0;
   let built = null;      // { seq, first: {lang: {key: idx}}, tab info } of the current mode
 
   /* ------------------------------------------------------------------ pagination */
@@ -156,7 +156,12 @@
       a.href = '#'; a.dataset.ch = li.dataset.ch === 'epilogue' ? 'epi' : li.dataset.ch;
       a.innerHTML = li.innerHTML;
       return a;
-    }).concat([(() => {          // the image credits have no tab: a last row of the contents (and the key C)
+    }).concat([lang === 'en' && D.laud ? (() => {
+      const a = document.createElement('a');
+      a.className = 'nb-toc-row'; a.href = '#'; a.dataset.ch = 'laud';
+      a.innerHTML = '<span class="n"></span><span class="t">' + esc(D.laud.title) + ' <i>(read aloud)</i></span><span class="folio"></span>';
+      return a;
+    })() : null, (() => {          // the image credits have no tab: a last row of the contents (and the key C)
       const a = document.createElement('a');
       a.className = 'nb-toc-row pro'; a.href = '#'; a.dataset.ch = 'cred';
       a.innerHTML = '<span class="n"></span><span class="t">' + esc(D[lang].credits) + '</span><span class="folio"></span>';
@@ -166,7 +171,7 @@
       a.className = 'nb-toc-row pro'; a.href = '#'; a.dataset.ch = 'set';
       a.innerHTML = '<span class="n"></span><span class="t">' + (lang === 'de' ? 'Einstellungen' : 'Settings') + '</span><span class="folio"></span>';
       return a;
-    })()]);
+    })()].filter(Boolean));
   }
 
   /* the whole book for one screen mode: a list of page specs */
@@ -182,7 +187,7 @@
     push({ kind: 'plate' });
     first.x = { dip: out.length };
     push({ kind: 'dip', ch: 'dip', side: 'left', html: D.dip.left });
-    push({ kind: 'dip', ch: 'dip', side: 'right', html: D.dip.right });
+    push({ kind: 'dip', ch: 'dip', side: 'right', html: D.dip.right + (D.laud ? '<a class="dip-laud" href="#" data-laud>\u25B6 Laudation</a>' : '') });
     first.x.sec = push({ kind: 'sec', ch: 'sec' });
     LANGS.forEach(lang => {
       const d = D[lang];
@@ -212,6 +217,11 @@
       const epiPages = flow(toEls(d.epi), ms);
       first[lang].epi = out.length;
       epiPages.forEach(h => push({ kind: 'text', lang, html: h, ch: 'epi' }));
+      // the Laudation (English part only): the presentation speech, read aloud with karaoke (see "laudation" below)
+      if (lang === 'en' && D.laud) {
+        first.en.laud = out.length;
+        flow(toEls(D.laud.html), ms).forEach(h => push({ kind: 'text', lang, html: h, ch: 'laud' }));
+      }
       // image credits: each entry knows its page
       const credEls = toEls(d.cred);
       const items = [];
@@ -288,7 +298,7 @@
         inner = '<div class="in"><div class="nb-body nb-front">' + dd.front + '</div>' + ft(spec.folio, dd.title) + '</div>';
       } else {
         let label = dd.title;
-        if (right) { const m1 = spec.html.match(/<h2>(.*?)<\/h2>/); label = spec.ch === 'cred' ? dd.credits : spec.ch === 'toc' ? dd.contents : spec.ch === 'epi' ? UI[lang].epi : shortTitle(chTitle(lang, spec.ch) || (m1 ? m1[1] : dd.title)); }
+        if (right) { const m1 = spec.html.match(/<h2>(.*?)<\/h2>/); label = spec.ch === 'cred' ? dd.credits : spec.ch === 'toc' ? dd.contents : spec.ch === 'epi' ? UI[lang].epi : spec.ch === 'laud' ? D.laud.title : shortTitle(chTitle(lang, spec.ch) || (m1 ? m1[1] : dd.title)); }
         const gear = spec.ch === 'toc' ? '<button class="toc-gear" data-gear aria-label="Settings" title="Settings"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gear-shape"/></svg></button>' : '';
         inner = '<div class="in">' + gear + '<div class="nb-body">' + spec.html + '</div>' + ft(spec.folio, label) + '</div>';
       }
@@ -354,6 +364,7 @@
       krow(kb('R'), 'back cover', 'Rückseite') +
       krow(kb('S'), 'close the book', 'Buch schließen') +
       krow(kb('U'), 'diploma', 'Urkunde') +
+      krow(kb('V'), 'read the Laudation aloud (English part; again: pause)', 'Laudatio vorlesen (englischer Teil; noch einmal: Pause)') +
       krow(kb('1') + kb('2') + kb('Enter'), 'open page 12', 'Seite 12 aufschlagen') +
       '</dl></div>' +
       '<div class="lbl">' + T('Mouse and finger', 'Maus und Finger') + '</div><dl class="keys">' +
@@ -398,14 +409,15 @@
     if (mode === 'desk' && at > 0) ks.push(whereIs(at % 2 ? at + 1 : at - 1));
     return ks;
   }
+  const chapterKeys = lang => ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'epi'].concat(lang === 'en' && D.laud ? ['laud'] : []);
   function renderReg(lang, ch) {
-    const keys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'epi'];
+    const keys = chapterKeys(lang);
     const cur = keys.indexOf(ch);
     const start = Math.max(0, Math.min(keys.length - 5, (cur < 0 ? 2 : cur) - 2));
     const u = UI[lang];
     $('#regIn').innerHTML = keys.slice(start, start + 5).map(k => {
-      const long = k === '0' || k === 'epi';
-      const top = k === '0' ? u.pro : k === 'epi' ? u.epi : ROMAN[+k];
+      const long = k === '0' || k === 'epi' || k === 'laud';
+      const top = k === '0' ? u.pro : k === 'epi' ? u.epi : k === 'laud' ? 'Laudation' : ROMAN[+k];
       const sub = u.ch;
       return '<button class="has' + (long ? ' long' : '') + (k === ch ? ' sel' : '') + '" data-ch="' + k + '" aria-label="' + esc(chTitle(lang, k)) + '">' + top + (long ? '' : '<span>' + esc(sub) + '</span>') + '</button>';
     }).join('');
@@ -424,7 +436,7 @@
       if (t === 'lang') { b.classList.toggle('sel', has(k => !!k.lang)); return; }
       b.classList.toggle('sel', t === 'toc' ? has(k => k.ch === 'toc') : t === 'cred' ? has(k => k.ch === 'cred') : t === 'set' ? has(k => k.ch === 'set') : t === 'dip' ? has(k => k.ch === 'dip') : has(k => k.lang === t && k.ch !== 'toc' && k.ch !== 'cred'));
     });
-    const chk = ks.slice().reverse().find(k => k.lang && /^(\d+|epi)$/.test(k.ch));
+    const chk = ks.slice().reverse().find(k => k.lang && /^(\d+|epi|laud)$/.test(k.ch));
     renderReg(l, chk ? chk.ch : null);
     $('#reg').classList.toggle('away', !!$('#regToc button.sel'));
     $('#tabToc').textContent = UI[l].contents;
@@ -462,6 +474,8 @@
       const closeF = target === 0, openF = idx === 0, closeB = mode === 'desk' && target >= last(), openB = mode === 'desk' && idx >= last();
       if (closeF || openF || closeB || openB) ribTimer = setTimeout(() => ribbon(closeF, closeB), (mode === 'desk' ? 950 : 850) * 0.5);
     }
+    if (typeof playing !== 'undefined' && playing && state === 'read' && chain === null && !(arriving > Date.now()) && !onLaud()) pauseLaud();
+    if (typeof playing !== 'undefined' && playing && onLaud()) arriving = 0;
     if (state === 'read' && chain === null) keepPage();
   }
   function keepPage() {
@@ -527,9 +541,9 @@
     if (vis) tabClick(vis.lang === 'en' ? 'de' : 'en'); else tabClick(regLang === 'en' ? 'de' : 'en');
   }
   function chapterStep(dir) {
-    const vis = visibleKeys(idx).slice().reverse().find(k => k.lang && /^(\d+|epi)$/.test(k.ch));
-    const keys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'epi'];
+    const vis = visibleKeys(idx).slice().reverse().find(k => k.lang && /^(\d+|epi|laud)$/.test(k.ch));
     const lang = vis ? vis.lang : regLang;
+    const keys = chapterKeys(lang);
     let i = vis ? keys.indexOf(vis.ch) : -1;
     if (i < 0) i = dir > 0 ? -1 : keys.length;
     i = Math.max(0, Math.min(keys.length - 1, i + dir));
@@ -550,7 +564,7 @@
     if (tab === 'set' || tab === 'dip') return jumpTo(built.first.x[tab]);
     if (tab === 'lang') return otherLang();
     // a language tab: the same chapter in that language, else its title page
-    const same = vis.lang && vis.lang !== tab && /^(\d+|epi|toc|cred)$/.test(vis.ch);
+    const same = vis.lang && vis.lang !== tab && /^(\d+|epi|laud|toc|cred)$/.test(vis.ch) && (vis.ch !== 'laud' || tab === 'en');
     goKey(tab, same ? vis.ch : 'title');
   }
 
@@ -573,7 +587,7 @@
     host.appendChild(root);
     document.documentElement.dataset.font = SET.font;
     built = plan(mode); seq = built.seq;
-    const pages = seq.map(leaf);
+    const pages = pageEls = seq.map(leaf);
     const start = startIndex();
     pf = new St.PageFlip(root, mode === 'desk'
       ? { width: 500, height: 700, size: 'stretch', minWidth: 150, maxWidth: 1000, minHeight: 200, maxHeight: 2000, usePortrait: false,
@@ -598,6 +612,7 @@
     if (start > 0) { try { pf.turnToPage(start); } catch (e) { } }
     idx = start; state = 'read'; updateStage();
     applySettings(); setUiLang(uiLang);
+    collectWords();
     stage.classList.remove('ready'); stage.classList.add('built');
     requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('ready')));
     // the library may report a page of the old layout while it is being built: trust its own position once it has settled
@@ -676,6 +691,7 @@
     if (low === 'c') { jumpTo(built.first[curLang()].cred); return; }
     if (low === 'e') { jumpTo(built.first.x.set); return; }
     if (low === 'u') { jumpTo(built.first.x.dip); return; }
+    if (low === 'v') { e.preventDefault(); toggleLaud(); return; }
     if (low === 'p') { jumpTo(built.first[curLang()]['0']); return; }
     if (low === 'h') { jumpTo(built.first[curLang()].title); return; }
     if (low === 'r') { jumpTo(last()); return; }
@@ -698,6 +714,12 @@
   $('#regToc').addEventListener('click', e => { const b = e.target.closest('button'); if (b && state === 'read') tabClick(b.dataset.tab); });
   $('#reg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && state === 'read') goKey(regLang, b.dataset.ch); });
   host.addEventListener('click', e => {
+    const wd = e.target.closest('a.w');
+    if (wd) { e.preventDefault(); const w = LW[+wd.dataset.i]; if (w) seekLaud(w.s, true); return; }
+    if (e.target.closest('.aud-btn')) { toggleLaud(); return; }
+    const tr = e.target.closest('.aud-track');
+    if (tr) { const r = tr.getBoundingClientRect(); seekLaud((e.clientX - r.left) / r.width * (au.duration || +(($('.aud') || { dataset: {} }).dataset.dur) || 0), true); return; }
+    if (e.target.closest('a[data-laud]')) { e.preventDefault(); startLaud(); return; }
     const sb = e.target.closest('.seg button');
     if (sb) {
       const key = sb.parentNode.dataset.set, was = SET[key];
@@ -798,6 +820,85 @@
   }
   window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { skySize(); skyRun(); }, 200); });
   document.addEventListener('visibilitychange', skyRun);
+
+  /* ------------------------------------------------------------------ the Laudation read aloud, with karaoke (English part)
+     Words are <a class="w" data-i data-s> (data-s = start in seconds, from karaoke.html's timings for the same recording); the word
+     being spoken is marked in gold, the spoken ones go calm, the pages turn when the speech goes on on the next page, a click on a
+     word plays from there. Leaving the section, closing the book or hiding the tab pauses. Audio starts on a tap or key only. */
+  const au = $('#nbAudio');
+  let LW = [], playing = false, rafL = 0, curI = -1, arriving = 0;
+  function collectWords() {
+    LW = []; curI = -1;
+    $$('a.w[data-i]').forEach(a => { const i = +a.dataset.i; (LW[i] = LW[i] || { els: [], s: +a.dataset.s, page: -1 }).els.push(a); });
+    LW = LW.filter(Boolean);
+  }
+  const idxAt = t => { let lo = 0, hi = LW.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (LW[m].s <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+  function paintWord(i) {
+    if (i === curI) return;
+    const a = Math.max(0, Math.min(curI < 0 ? 0 : curI, i) - 1), b = (Math.abs(i - curI) > 30 || curI < 0) ? LW.length - 1 : Math.max(curI, i);
+    for (let k = a; k <= b; k++) LW[k].els.forEach(e => { e.classList.toggle('done', k < i); e.classList.toggle('cur', k === i); });
+    curI = i;
+  }
+  const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  function paintUi() {
+    const dur = au.duration || +(($('.aud') || { dataset: {} }).dataset.dur) || 1;
+    $$('.aud-fill').forEach(f => { f.style.width = Math.min(100, au.currentTime / dur * 100) + '%'; });
+    $$('.aud-time').forEach(f => { f.textContent = fmt(au.currentTime) + ' / ' + fmt(dur); });
+  }
+  const pageOfWord = i => {
+    const w = LW[i]; if (!w) return -1;
+    if (w.page < 0) { const lf = w.els.map(e => e.closest('.leaf')).find(Boolean); w.page = lf ? pageEls.indexOf(lf) : -1; }
+    return w.page;
+  };
+  const onLaud = () => visibleKeys(idx).some(k => k.ch === 'laud');
+  function tick() {
+    rafL = 0;
+    if (!playing) return;
+    const i = idxAt(au.currentTime);
+    if (i >= 0) {
+      paintWord(i);
+      // the speech goes on on another page: turn to it (when the book is at rest)
+      const p = pageOfWord(i);
+      if (p >= 0 && pf && state === 'read' && chain === null) {
+        const vis = mode === 'desk' && idx > 0 ? [idx, idx + 1] : [idx];
+        if (!vis.includes(p)) go(leftIndexOf(p));
+      }
+    }
+    paintUi();
+    rafL = requestAnimationFrame(tick);
+  }
+  function setPlaying(on) {
+    playing = on;
+    stage.classList.toggle('aud-on', on);
+    $$('.aud-btn').forEach(b => b.setAttribute('aria-label', on ? 'Pause' : 'Read aloud'));
+    if (on && !rafL) rafL = requestAnimationFrame(tick);
+  }
+  function playLaud() {
+    if (!LW.length) collectWords();
+    if (au.ended || au.currentTime >= (au.duration || 1e9) - .3) au.currentTime = 0;
+    const p = au.play(); if (p && p.catch) p.catch(() => setPlaying(false));
+    setPlaying(true);
+  }
+  function pauseLaud() { au.pause(); setPlaying(false); paintUi(); }
+  function seekLaud(t, play) {
+    if (!LW.length) collectWords();
+    au.currentTime = Math.max(0, t);
+    paintWord(idxAt(au.currentTime)); paintUi();
+    if (play || playing) playLaud();
+  }
+  /* the Laudation from anywhere: to its page (the page of the word where it stopped), and play */
+  function startLaud() {
+    if (!LW.length) collectWords();
+    if (!onLaud() && built.first.en.laud !== undefined) {
+      const p = au.currentTime > 0 && !au.ended ? pageOfWord(Math.max(0, idxAt(au.currentTime))) : built.first.en.laud;
+      arriving = Date.now() + 6000;
+      if (pf && state === 'read') go(leftIndexOf(p >= 0 ? p : built.first.en.laud));
+    }
+    playLaud();
+  }
+  const toggleLaud = () => { if (playing) pauseLaud(); else if (onLaud()) playLaud(); else startLaud(); };
+  au.addEventListener('ended', () => { setPlaying(false); paintUi(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pauseLaud(); });
 
   /* ------------------------------------------------------------------ start */
   const boot = () => {
