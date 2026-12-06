@@ -15,12 +15,16 @@ window.BuchNL && BuchNL.add('bgy13lk', {
         // nl0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
         // LEO (leontief): the three sectors; the short letters L, I, D of the table stay and are explained by a phrase of nl-5
         'Landwirtschaft': 'Landbouw', 'Industrie': 'Industrie', 'Dienstleistung': 'Dienstverlening',
-        // UEB (uebergang): the stages of the beetle and the three providers
-        'Eier': 'Eieren', 'Larven': 'Larven', 'Käfer': 'Kevers', 'Anbieter A': 'Aanbieder A', 'Anbieter B': 'Aanbieder B', 'Anbieter C': 'Aanbieder C',
+        // UEB (uebergang): the stages of the beetle and the three suppliers (leverancier, as on the page)
+        'Eier': 'Eieren', 'Larven': 'Larven', 'Käfer': 'Kevers', 'Anbieter A': 'Leverancier A', 'Anbieter B': 'Leverancier B', 'Anbieter C': 'Leverancier C',
         // book nl-5 mathe13lk-nl:
         // the cover of the start page (titelbildbgy13lk)
         'Titelbild: Trapeze unter einer Kurve, eine Glockenkurve mit rotem Ablehnungsbereich, ein Kreislauf Ei, Larve, Käfer':
             'Omslagafbeelding: trapezia onder een kromme, een klokkromme met een rood kritiek gebied, een kringloop ei, larve, kever',
+        // uebergang (wp2-3): beetle cycle and customer flow, the graph and the long-run lines
+        'Käferpopulation': 'Keverpopulatie', 'Kundenwanderung': 'Klantenstroom', 'Eier je Käfer $f$': 'Eieren per kever $f$',
+        'Verlauf der drei Klassen über die Schritte n': 'Verloop van de drie klassen over de stappen n',
+        'Übergangsgraph mit drei Zuständen und den Übergangsanteilen an den Pfeilen': 'Overgangsgraaf met drie toestanden en de overgangsaandelen bij de pijlen',
         // biquadratisch (lb7-1): biquadratische Gleichung = bikwadratische vergelijking, Substitution = substitutie
         'Koeffizient $p$': 'Coëfficiënt $p$', 'Koeffizient $q$': 'Coëfficiënt $q$', 'Keine Lösung': 'Geen oplossing', 'Eine Lösung': 'Eén oplossing',
         'Die Parabel h(z) = z² + p·z + q mit ihren Nullstellen': 'De parabool h(z) = z² + p·z + q met haar nulpunten',
@@ -29,6 +33,16 @@ window.BuchNL && BuchNL.add('bgy13lk', {
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
         // book nl-5 mathe13lk-nl:
+        // uebergang (wp2-3): the buttons and the two result lines
+        ['>1 Schritt<', '>1 stap<'], ['>10 Schritte<', '>10 stappen<'], ['>Zurück auf Start<', '>Terug naar het begin<'],
+        [' \\cdot E$: Nach jeweils drei Schritten ist jede Klasse ', ' \\cdot E$: na elke drie stappen is elke klasse '],
+        ['<b>genau so groß wie vorher</b>, die Population schwankt zyklisch.', '<b>precies even groot als eerst</b>, de populatie schommelt cyclisch.'],
+        ['um den Faktor ', 'met een factor '], [' <b>gewachsen</b>.', ' <b>gegroeid</b>.'],
+        ['auf das ', 'tot '], ['-Fache <b>geschrumpft</b>, die Population stirbt langfristig aus.', ' keer de beginwaarde <b>gekrompen</b>, de populatie sterft op lange termijn uit.'],
+        ['$. Mit wachsendem $n$ werden die Spalten von $P^n$ gleich: Sie nähern sich der <b>Grenzmatrix</b>, deren Spalten alle der <b>Fixvektor</b> sind.',
+            '$. Voor grote $n$ worden de kolommen van $P^n$ gelijk: ze naderen de <b>limietmatrix</b>, waarvan alle kolommen de <b>evenwichtsvector</b> zijn.'],
+        ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', 'Evenwichtsvector uit $P \\cdot \\vec{v} = \\vec{v}$ en $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx '],
+        ['$. Langfristig: ', '$. Op lange termijn: '], [' der Kundschaft, egal wie es anfing.', ' van de klanten, hoe het ook begon.'],
         // biquadratisch (the widget computes p²/4 − q, which is D/4 of the abc-formule)
         [' = 0$ wird mit $z = x^2$ zu $z^2', ' = 0$ wordt met $z = x^2$ tot $z^2'], ['$, Diskriminante $\\tfrac{p^2}{4} - q = ', '$, $\\tfrac{D}{4} = \\tfrac{p^2}{4} - q = '],
         [' liefert $x = \\pm', ' geeft $x = \\pm'], [' liefert $x = 0$', ' geeft $x = 0$'], [' liefert nichts, denn $x^2$ ist nie negativ', ' geeft niets, want $x^2$ is nooit negatief'],
