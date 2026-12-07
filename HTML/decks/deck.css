@@ -308,10 +308,19 @@ p.col.l1::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:
 .gleich .g1{grid-column:1;padding-right:.3em}
 .gleich .g2{grid-column:2;justify-self:end}
 .gleich .g3{grid-column:3;justify-self:start}
+/* an operation note (| +12, | :10) as <g4>: its own column right of all right sides, the bars one under another (Doc,
+   07.12.2026, mathe11-lgs-verfahren "= untereinander"); only a line that has one spans the fourth column */
+.gleich > :has(> .g4){grid-column:1/5}
+.gleich .g4{grid-column:4;justify-self:start;padding-left:1.2em}
+/* in such a box a right side without a note reaches into the note column, so a long one (y = 2·3 - 4 = 2) does not push
+   the bars away from the short ones they belong to (a cell crossing the flexible column does not size column 3) */
+.gleich:has(.g4) > :has(> .g2):not(:has(> .g4)){grid-column:1/5}
+.gleich:has(.g4) > :not(:has(> .g4)) > .g3{grid-column:3/5}
 /* the box of the current line ends with its own words, not with the longest line of the grid (Doc, 06.10.2026: "nur den
    Text Rahmen") - its right edge follows the line's last cell; without anchor positioning it spans the grid */
 .gleich > :has(> .g2){anchor-scope:--gleich-ende}
 .gleich .g3{anchor-name:--gleich-ende}
+.gleich .g4{anchor-name:--gleich-ende}   /* last in the line, so the box ends behind the note */
 @media screen{html:not(.deck-edit) :not(.ov-thumb) > .slide .gleich > p.line.step.now:has(> .g2)::after{
   right:calc(anchor(--gleich-ende right) - 14px)}}
 /* the square of such a line leaves the grid and sits on the middle of the line, where the triangle of its click goes */
