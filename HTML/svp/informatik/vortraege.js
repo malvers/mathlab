@@ -615,9 +615,15 @@
        entry opens its ten-minute window again (svp_vortrag_namen_touch).
        Once per page load; afterwards the query simply comes back empty, and
        the key is never needed for a name again. */
+    const BACKFILL_OFF = true;                    /* see backfillNames */
     let backfillRun = null;
     let backfillSaid = false;                     /* the backfill reported in the status line */
     function backfillNames() {
+        /* Off since 07.12.2026: a name sealed now is sealed on purpose (typed by
+           hand, see pushSlot) and must never be published as plain text. Every
+           entry from before 16.11.2026 got its plain text long ago and has been
+           a class-list id since 07.12.2026. */
+        if (BACKFILL_OFF) return null;
         const a = A();
         if (backfillRun || plainCol !== true || !a || !a.hasSession() || !unlocked()) return backfillRun;
         backfillRun = (async () => {
@@ -673,16 +679,23 @@
     async function pushSlot(i, j, text) {
         const a = A();
         if (!a) throw new Error('Kein Cloud-Zugang');
-        /* The plain name for everybody; name_enc goes null, so an old sealed
-           copy can never tell a different story than the name on show. Only
-           while the migration has not run, the name is sealed as before. */
+        /* Since 07.12.2026 no readable name lands in the database any more
+           (Doc: "ja, alle umstellen bitte"): the plain column only takes a pick
+           from the class list ("#id", svp-namensliste.js) or an empty slot. A
+           name typed by hand (a group without a class list) is only sealed for
+           Doc's key, as before 16.11.2026; name goes null beside it, so no
+           readable copy is left. name_enc goes null with an id, so an old sealed
+           copy can never tell a different story than the entry on show. */
         const bodyFor = async () => {
             const ts = new Date().toISOString();
-            if (plainCol !== false) return { taken: !!text, name: text || null, name_enc: null, ts: ts };
+            const noName = !text || !!(NL() && NL().isRef(text));
+            if (plainCol !== false && noName) return { taken: !!text, name: text || null, name_enc: null, ts: ts };
             if (text && !(window.svpCrypto && svpCrypto.available && await svpCrypto.hasPublic())) {
                 throw new Error('Kein Schlüssel eingerichtet');
             }
-            return { taken: !!text, name_enc: text ? await svpCrypto.seal(text) : null, ts: ts };
+            const sealed = { taken: !!text, name_enc: text ? await svpCrypto.seal(text) : null, ts: ts };
+            if (plainCol !== false) sealed.name = null;
+            return sealed;
         };
         let body = await bodyFor();
 
