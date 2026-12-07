@@ -370,9 +370,15 @@
            the air on the right (Doc, 09.11.2026: "mach mal die Pfeile auch links und rechts da unten") */
         /* --wk-days: the days shown (renderWeek / renderMonth set it - 7, or 6 / 5 with Saturday or Sunday hidden) */
         .wk-head, .wk-allday, .wk-grid, .wk-lines { display: grid; grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)) 34px; }
-        button.icon.nav-step { justify-self: center; align-self: end; width: 30px; height: 32px; border-radius: 8px; }
-        button.icon.nav-step svg { width: 22px; height: 22px; }
-        .wk-head .nav-step { margin-bottom: 8px; }
+        /* each arrow with the view menu's hamburger above it (Doc, 07.12.2026: "darüber einen Hamburger machen, wo das
+           Menü dann kommt über Ansicht"): one column in the arrow's grid cell, both buttons the same size; the column
+           stands at the bottom of the row, so the arrow keeps its place beside the date and the hamburger takes the
+           room above (the day names and dates sit at the bottom as well) */
+        .nav-col { justify-self: center; align-self: end; display: flex; flex-direction: column; gap: 4px; }
+        button.icon.nav-step, button.icon.nav-menu { flex: none; width: 30px; height: 32px; border-radius: 8px; }
+        button.icon.nav-step svg, button.icon.nav-menu svg { width: 22px; height: 22px; }
+        .wk-head .nav-col { margin-bottom: 8px; }
+        .wk-dayname, .mo-head > span { align-self: end; }
         .wk-dayname {
             padding: 4px 0 8px; text-align: center; cursor: pointer; border: 0; background: transparent; color: var(--text);
             font: 700 12px Orbitron, sans-serif; letter-spacing: .06em; text-transform: uppercase;
@@ -519,7 +525,7 @@
         /* the same side columns as the week, so the arrows stay in place when Doc switches (Doc, 09.11.2026: "bitte auch") */
         .mo { padding: 8px 0 6px; }
         .mo-head, .mo-grid { display: grid; grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)) 34px; }
-        .mo-head .nav-step { margin-bottom: 4px; }
+        .mo-head .nav-col { margin-bottom: 4px; }
         .mo-cell.row1 { grid-column-start: 2; }   /* each row starts after the left side column (renderMonth marks its first day) */
         .mo-head > span { padding: 4px 0 8px; text-align: center; font: 700 12px Orbitron, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
         /* where the Sunday column has room beside its date (week) and its name (month), the forward arrow moves into it,
@@ -535,23 +541,29 @@
             .wk-sep i { margin-right: 0; }
             /* the last day (Sunday, or Friday / Saturday with the weekend hidden: the child before the forward arrow) placed
                by hand too, into the last column, else the grid pushes it into a second row */
-            .wk-head > :nth-last-child(2), .wk-head .nav-step[data-step="1"] { grid-area: 1 / -2; }
-            .wk-head .nav-step[data-step="1"] { justify-self: end; }
+            .wk-head > :nth-last-child(2), .wk-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
+            .wk-head .nav-col[data-side="1"] { justify-self: end; }
             /* the back arrow the same way on the left: into the Monday column, its left edge on the table's left line
                (Doc, 13.11.2026: "das Dreieck nach links bitte auch bündig machen wie das rechte"); Monday (2nd child)
                shares the cell, Tuesday starts in column 3 so the auto-placement does not fill the empty hour column */
-            .wk-head > :nth-child(2), .wk-head .nav-step[data-step="-1"] { grid-area: 1 / 2; }
-            .wk-head .nav-step[data-step="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
+            .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
+            .wk-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
             .wk-head > :nth-child(3) { grid-column-start: 3; }
+        }
+        /* there the hamburger shares the Monday / Sunday column as well, beside the day name: where the columns are
+           still narrow it would touch the name or its sunrise (measured head-less up to about 1250px of card), so it
+           stands one line higher, above the names */
+        @container kal (min-width: 800px) and (max-width: 1299px) {
+            .wk-head .nav-col { gap: 22px; }
         }
         @container kal (min-width: 1100px) {
             /* the left side column is empty here (the back arrow stands in the Monday column), so it shrinks to nothing and
                the left gets the same 12px as the right (Doc, 13.11.2026: "Rechts ist gut, links ist zu groß. Bitte links.") */
             .mo-head, .mo-grid { grid-template-columns: 0 repeat(var(--wk-days, 7), minmax(0, 1fr)); margin: 0 12px; }
-            .mo-head > :nth-last-child(2), .mo-head .nav-step[data-step="1"] { grid-area: 1 / -2; }
-            .mo-head .nav-step[data-step="1"] { justify-self: end; }
-            .mo-head > :nth-child(2), .mo-head .nav-step[data-step="-1"] { grid-area: 1 / 2; }
-            .mo-head .nav-step[data-step="-1"] { justify-self: start; position: relative; z-index: 1; }
+            .mo-head > :nth-last-child(2), .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
+            .mo-head .nav-col[data-side="1"] { justify-self: end; }
+            .mo-head > :nth-child(2), .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
+            .mo-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }
             .mo-head > :nth-child(3) { grid-column-start: 3; }
         }
         .mo-cell {
@@ -1111,9 +1123,10 @@
             .wk, .mo { padding-top: 4px; container-name: none; }
             .wk-dayname { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 2px 0 4px; }
             .wk-dayname b { margin: 0; width: 26px; height: 26px; font-size: 14px; line-height: 26px; }
-            .wk-head .nav-step { height: 28px; margin-bottom: 3px; }
+            .wk-head .nav-col { margin-bottom: 3px; }
+            .wk-head .nav-col > button, .mo-head .nav-col > button { height: 28px; }
             .mo-head > span { padding: 2px 0 6px; }
-            .mo-head .nav-step { height: 28px; margin-bottom: 2px; }
+            .mo-head .nav-col { margin-bottom: 2px; }
             /* the month's rows lower, so more of the six weeks shows at once */
             .mo-cell { min-height: 52px; padding: 2px 3px; gap: 2px; }
             .mo-cell .n { width: 24px; height: 24px; font-size: 12px; line-height: 24px; }
@@ -1192,6 +1205,14 @@
         </div>
         <div class="settings" id="settings" role="dialog" aria-label="Einstellungen" hidden>
             <p class="set-title">Einstellungen</p>
+            <!-- the colour schemes right under the title, without a heading of their own (Doc, 07.12.2026: "Farbschema weg,
+                 nur die Buttons ganz nach oben unter Einstellungen") -->
+            <div class="seg" id="themeSeg" role="radiogroup" aria-label="Farbschema">
+                <button type="button" role="radio" data-theme="dark" aria-checked="false"><i style="background: rgb(8, 20, 42)"></i>Blau</button>
+                <button type="button" role="radio" data-theme="grey" aria-checked="false"><i style="background: rgb(26, 26, 28)"></i>Grau</button>
+                <button type="button" role="radio" data-theme="light" aria-checked="false"><i style="background: rgb(246, 248, 252)"></i>Hell</button>
+            </div>
+            <hr class="set-sep">
             <!-- guest mode only: never the guest's name (the share's label) - the page is "Kalender von Michi" (OWNER_LABEL,
                  set by init) -->
             <div id="guestSec" hidden>
@@ -1229,13 +1250,6 @@
                     </div>
                 </div>
             </div>
-            <hr class="set-sep">
-            <span class="set-label" id="themeLabel">Farbschema</span>
-            <div class="seg" id="themeSeg" role="radiogroup" aria-labelledby="themeLabel">
-                <button type="button" role="radio" data-theme="dark" aria-checked="false"><i style="background: rgb(8, 20, 42)"></i>Blau</button>
-                <button type="button" role="radio" data-theme="grey" aria-checked="false"><i style="background: rgb(26, 26, 28)"></i>Grau</button>
-                <button type="button" role="radio" data-theme="light" aria-checked="false"><i style="background: rgb(246, 248, 252)"></i>Hell</button>
-            </div>
             <div id="importSec">
                 <hr class="set-sep">
                 <span class="set-label">Termine aus Google übernehmen</span>
@@ -1246,6 +1260,13 @@
             <div id="guestEnd" hidden>
                 <hr class="set-sep">
                 <button class="wide" id="guestForget" type="button">Zugang hier entfernen</button>
+            </div>
+            <!-- the nature photo behind the page (js/natur-bild.js, only where it is loaded), the last item - until
+                 07.12.2026 at the end of the view menu (Doc: "aus dem Hamburger Menü Hintergrundbild in die Einstellungen,
+                 ganz unten") -->
+            <div id="bgSec" hidden>
+                <hr class="set-sep">
+                <button class="wide" id="bgBtn" type="button">Hintergrundbild …</button>
             </div>
         </div>
         <!-- the search's hits, right under the search field in the bar: live over title, place and notes, by month, tap =
@@ -1282,7 +1303,8 @@
         </main>
     </div>
 
-    <!-- what the views show: a right click or a long press on the day names of week and month (showHideMenu). A tick
+    <!-- what the views show: the hamburger above either arrow of week and month (showHideMenuFrom), or a right click or a
+         long press on the day names (showHideMenu). A tick
          means shown, all ticked to begin with, untick to hide (Doc, 27.11.2026: "wenn das Check gesetzt ist, sieht man es,
          wenn es nicht gesetzt ist, sieht man es nicht"); the ticks are the only sign of it. Only the view - nothing is
          deleted, the reminders still ring -->
@@ -1297,10 +1319,6 @@
         <label class="check"><input type="checkbox" data-hide="lessons"><i></i><span id="hideLessonsText">Unterricht</span></label>
         <label class="check"><input type="checkbox" data-hide="allday"><i></i>Ganztägige Termine</label>
         <label class="check"><input type="checkbox" data-hide="yearly"><i></i>Geburtstage &amp; Jährliches</label>
-        <div id="hideBgRow" hidden>
-            <hr class="set-sep">
-            <button class="wide" id="hideBg" type="button">Hintergrundbild …</button>
-        </div>
     </div>
 
     <!-- the editor -->
@@ -1480,6 +1498,8 @@
             const ICON_PLACE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
             const ICON_REPEAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>';
             const ICON_ADD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
+            // Material Icons (Apache 2.0): "menu" - the hamburger above the arrows of week and month (the view menu)
+            const ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
             // Material Icons (Apache 2.0): "notifications" - a reminder
             const ICON_BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>';
             // Material Icons (Apache 2.0): "expand_more" - a group of reminders opens downwards
@@ -2123,8 +2143,11 @@
                diese Chevrons") - the one drawing for every arrow of the page: the header's, the ones beside the day names of
                week and month. Its centre of mass sits on the middle of the box (x = 12) */
             const TRI = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="${d < 0 ? 'M15 6.2v11.6L6.4 12z' : 'M9 6.2v11.6L17.6 12z'}"/></svg>`;
-            // back / forward beside the day names of the week and the month, the same as the header's
-            const STEP_BTN = d => `<button type="button" class="icon nav-step" data-step="${d}" aria-label="${view === 'week' ? (d < 0 ? 'Vorige Woche' : 'Nächste Woche') : (d < 0 ? 'Voriger Monat' : 'Nächster Monat')}">${TRI(d)}</button>`;
+            // back / forward beside the day names of the week and the month, the same as the header's - each under a
+            // hamburger that opens the view menu (#hideMenu) beside it (showHideMenuFrom)
+            const STEP_BTN = d => `<div class="nav-col" data-side="${d}">` +
+                `<button type="button" class="icon nav-menu" data-menu="${d}" title="Ansicht" aria-label="Ansicht" aria-haspopup="dialog" aria-controls="hideMenu" aria-expanded="${menuSide === d}">${ICON_MENU}</button>` +
+                `<button type="button" class="icon nav-step" data-step="${d}" aria-label="${view === 'week' ? (d < 0 ? 'Vorige Woche' : 'Nächste Woche') : (d < 0 ? 'Voriger Monat' : 'Nächster Monat')}">${TRI(d)}</button></div>`;
             // zoom factor on top of the fitted hour height (+ / - in the corner of the week head), kept across reloads
             const WK_ZOOM_KEY = 'doccal.wkzoom', WK_ZOOM_MIN = 0.4, WK_ZOOM_MAX = 4, WK_ZOOM_STEP = 1.25, WK_HOUR_MIN = 22, WK_HOUR_MAX = 200;
             let wkZoom = 1;
@@ -2511,16 +2534,34 @@
                     b.checked = k === 'weekend' ? !hide.sat && !hide.sun : !hide[k];
                     b.indeterminate = k === 'weekend' && hide.sat !== hide.sun;
                 }
-                $('hideBgRow').hidden = !(window.NaturBild && window.NaturBild.menu);
             }
+            let menuSide = 0;   // the hamburger the open view menu came from: -1 left, 1 right, 0 none (right click / long press)
             function showHideMenu(on, x, y) {
                 const m = $('hideMenu');
-                if (!on) { m.hidden = true; return; }
+                if (!on) {
+                    m.hidden = true;
+                    menuSide = 0;
+                    for (const b of document.querySelectorAll('[data-menu]')) b.setAttribute('aria-expanded', 'false');
+                    return;
+                }
                 syncHideMenu();
                 m.hidden = false;
                 const r = m.getBoundingClientRect();   // at the pointer, never off screen
                 m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
                 m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+            }
+            /* the view menu from a hamburger: beside its button, away from the edge it stands at - the left one opens to
+               the right, the right one to the left -, its top on the button's top, never off screen. From the keyboard
+               (Enter / Space) the first switch takes the focus; Esc brings it back to the button */
+            function showHideMenuFrom(btn, byKey) {
+                const side = Number(btn.dataset.menu) < 0 ? -1 : 1;
+                const r = btn.getBoundingClientRect();
+                showHideMenu(true, 0, r.top);
+                const m = $('hideMenu'), w = m.getBoundingClientRect().width;
+                m.style.left = Math.max(8, Math.min(side < 0 ? r.right + 6 : r.left - 6 - w, innerWidth - w - 8)) + 'px';
+                menuSide = side;
+                btn.setAttribute('aria-expanded', 'true');
+                if (byKey) { const f = m.querySelector('label:not([hidden]) input'); if (f) f.focus(); }
             }
             function setHide(k, on) {   // k: 'sat' | 'sun' | 'weekend' (both) | one of HIDE_KINDS; on = hidden
                 if (k === 'weekend') hide.sat = hide.sun = on; else hide[k] = on;
@@ -3628,6 +3669,7 @@
                 try { localStorage.setItem('svp-theme', theme); } catch (e) { }
             }
             function showSettings(on) {
+                $('bgSec').hidden = !(window.NaturBild && window.NaturBild.menu);   // natur-bild.js arrives after the page
                 $('settings').hidden = !on;
                 $('gearBtn').setAttribute('aria-expanded', String(on));
             }
@@ -3750,8 +3792,16 @@
                 for (const t of ['pointerup', 'pointercancel', 'pointermove']) $('main').addEventListener(t, pressEnd);
                 document.addEventListener('click', e => { if (pressDone) { pressDone = false; e.stopPropagation(); e.preventDefault(); } }, true);
                 $('hideMenu').addEventListener('change', e => { const b = e.target.closest('[data-hide]'); if (b) setHide(b.dataset.hide, !b.checked); });   // untick = hide
-                $('hideBg').onclick = () => { const r = $('hideBg').getBoundingClientRect(); showHideMenu(false); window.NaturBild.menu(r.left, r.top); };
-                document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('hideMenu').hidden) { e.preventDefault(); showHideMenu(false); } });
+                $('bgBtn').onclick = () => { const r = $('bgBtn').getBoundingClientRect(); showSettings(false); window.NaturBild.menu(r.left, r.top); };
+                document.addEventListener('keydown', e => {
+                    if (e.key !== 'Escape' || $('hideMenu').hidden) return;
+                    e.preventDefault();
+                    const side = menuSide;
+                    showHideMenu(false);
+                    // opened from a hamburger: the focus back on it (the visible view's - the other view keeps its old head)
+                    const b = side && [...document.querySelectorAll(`[data-menu="${side}"]`)].find(x => x.offsetParent);
+                    if (b) b.focus();
+                });
                 addEventListener('resize', () => showHideMenu(false));
                 // the search: live while typing (a short pause first), Enter / arrow down into the hits, Esc closes
                 $('searchBtn').title = 'Suchen (Taste / oder ' + (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘F' : 'Strg+F') + ')';
@@ -3881,6 +3931,8 @@
                     if (e.target.closest('a.svp-pill')) return;   // the lesson's SVP: the link opens, not the row's info box
                     const brief = e.target.closest('[data-brief]');   // the day's morning briefing, in a tab of its own
                     if (brief) { window.open(BRIEF_BASE + brief.dataset.brief, '_blank', 'noopener'); return; }
+                    const mnu = e.target.closest('[data-menu]');   // a hamburger: the view menu (a second press closes it, MENUS)
+                    if (mnu) { showHideMenuFrom(mnu, e.detail === 0); return; }
                     const stp = e.target.closest('[data-step]');
                     if (stp) { step(Number(stp.dataset.step)); return; }
                     const zm = e.target.closest('[data-zoom]');
