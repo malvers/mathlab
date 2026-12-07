@@ -1051,6 +1051,13 @@
             }
             const meta = state.meta || null;
 
+            /* The Coach sheet is always Doc's own: the Gutachter field starts with his name (Doc, 07.12.2026:
+               "bitte hier immer meinen Namen (Coach) voreintragen lassen"). Only an EMPTY field is filled and
+               nothing is saved here - a name typed or restored from the cloud stays, and merely opening a sheet
+               does not mark it as filled in the talk list (vortraege.js graded() looks at the stored entry). */
+            const COACH_NAME = 'Dr. Alvers';
+            if (role === 'coach' && !(state.fields.reviewer || '').trim()) state.fields.reviewer = COACH_NAME;
+
             function save() {
                 state.edited = Date.now();       /* offerBlankPoints: how fresh a sheet without a talk is */
                 try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
@@ -2057,7 +2064,8 @@
                         '<button class="action" type="button" data-yes>' + esc(sh.yes) + '</button>' +
                         '<button class="action secondary" type="button" data-no>' + esc(sh.no) + '</button></span>';
                 } else if (e.target.closest('button[data-yes]')) {
-                    state = { lang: state.lang, fields: {}, sos: '', rows: {},
+                    /* "Leeren" empties the sheet, but the Coach sheet keeps Doc's name (COACH_NAME above) */
+                    state = { lang: state.lang, fields: role === 'coach' ? { reviewer: COACH_NAME } : {}, sos: '', rows: {},
                               talkLabel: talkLabel, meta: state.meta };
                     save();
                     drawAll();
