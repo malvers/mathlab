@@ -961,11 +961,6 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .exlibris.fuer .n { font-size: 9cqw; line-height: 1.05; margin-top: 1.2cqw; overflow-wrap: anywhere; }
 /* the owner's plate: the name written on the cover (plateName) - a long one wraps inside the plate too */
 .exlibris.own .n { line-height: 1.05; overflow-wrap: anywhere; }
-/* nobody's plate yet (no link, no name written on the cover): no name, only a fine gold line to write on, the plate keeps
-   its height */
-.exlibris.blank .n { height: 8.5cqw; }
-.exlibris.blank .n::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: .4cqw; height: max(1px, .14cqw);
-  background: linear-gradient(90deg, rgba(176, 122, 20, 0), rgba(176, 122, 20, .6) 22%, rgba(176, 122, 20, .6) 78%, rgba(176, 122, 20, 0)); }
 /* a finer plate (Doc, 24.11.2026: "ein schöneres Schild, das sieht so aufklebermäßig aus"): set into the board instead of stuck
    on - level, no sticker shadow; a dark recess and a gold-foil line pressed into the leather round it, laid paper inside with a
    printed double gold rule and a small ornament under the name, like an old bookplate */
@@ -993,6 +988,8 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
   font-family: var(--hand); font-size: 8.5cqw; line-height: 1.05; color: var(--pen); text-align: center; caret-color: #a87c2c;
   background: linear-gradient(90deg, rgba(176, 122, 20, 0), rgba(176, 122, 20, .6) 22%, rgba(176, 122, 20, .6) 78%, rgba(176, 122, 20, 0)) center bottom / 72% max(1px, .14cqw) no-repeat; }
 .xl-type::placeholder { color: var(--pen); opacity: .32; }
+/* no name written in: Doc's own copy - his name on the line in full ink, like a written name (plateName) */
+.exlibris.owner .xl-type::placeholder { opacity: 1; }
 .xl-geb { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 1.4cqw; margin-top: 2.6cqw;
   font-family: var(--display); font-weight: 700; font-size: 1.7cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--ochre); }
 .xl-geb .geb { display: flex; gap: .8cqw; }
@@ -3908,10 +3905,14 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* ?fuer=... personalises the Ex Libris ("für meine Cutie", "für mein Schatz", "für Anna"). The name only travels in the link, never in the code. */
   let FUER = '';
   try { FUER = (new URLSearchParams(location.search).get('fuer') || '').trim().slice(0, 40); } catch (e) { }
-  /* the owner's own name opens his personal days (OWN) but leaves the book his own: no name on the cover or the plate
-     (Doc, 26.11.2026: "bleiben") */
+  /* the owner's own name opens his personal days (OWN) but leaves the book his own - the same as no name at all (Doc, 26.11.2026:
+     "bleiben") */
   let FUER_OWN = false;
   if (FUER && nameKey(FUER) === 'vdnktfqk1m') { FUER = ''; FUER_OWN = true; }
+  /* a book without a name (no ?fuer=, none written on the plate) is Doc's own (Doc, 07.12.2026: "das soll mein Buch sein (wenn
+     kein Name -> Doc)"): "Doc" on the cover and in the seal, "Doc Alvers" on the plate. Display only - his entries still need
+     his login (GUEST), a visitor without it keeps an empty book of their own */
+  const OWNER = 'Doc', OWNER_PLATE = 'Doc Alvers';
   /* ?symbol=herz|stern picks the cover's symbol, only from the link (Doc, 25.11.2026: "da könnte stehen ein Stern oder ein
      Herz. Bei Liebe ist es ein Herz.") - a name without a symbol means herz, no link keeps Doc's gold heart */
   let SYMBOL = '';
@@ -3926,8 +3927,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       el.querySelector('.n').textContent = m ? m[2] : FUER;
     });
     /* his own name in the link: his plate */
-    if (FUER_OWN) root.querySelectorAll('.exlibris .n').forEach(n => { n.textContent = 'Doc Alvers'; });
-    root.querySelectorAll('.exlibris').forEach(plateName);   /* no name in the link: the one written on the cover, or none */
+    if (FUER_OWN) root.querySelectorAll('.exlibris .n').forEach(n => { n.textContent = OWNER_PLATE; });
+    root.querySelectorAll('.exlibris').forEach(plateName);   /* no name in the link: the one written on the plate, or Doc's */
     /* the cover carries the name alone under the year ("meine Cutie" -> "Cutie"), or the one written in there (coverName) */
     root.querySelectorAll('.cv-reader').forEach(coverName);
     if (SYMBOL) root.querySelectorAll('.cv-in').forEach(el => el.classList.add('sym-' + SYMBOL));   /* the heart in gold and red, or the star */
@@ -5485,10 +5486,11 @@ ${edge}
   function sealName() {
     const svg = document.querySelector('#spruchCard .seal');
     if (!svg) return;
-    /* a name in the link wins (his own: Doc); without one, the name written on the cover - while it is typed, as it stands */
+    /* a name in the link wins; without one, the name written on the plate - while it is typed, as it stands; none at all
+       (or his own in the link): Doc's book, "Doc" under his star */
     const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER), typed = readerTyped();
-    let name = FUER_LINK ? (m ? m[2] : FUER).trim() || 'Doc' : typed;
-    const who = FUER_LINK ? FUER || 'Doc' : typed;
+    let name = (FUER_LINK ? (m ? m[2] : FUER).trim() : typed) || OWNER;
+    const who = (FUER_LINK ? FUER : typed) || OWNER;
     svg.classList.toggle('stern', (SIEGEL || (nameGender(who) === 'm' ? 'stern' : 'herz')) === 'stern');
     const motto = 'V·S·B';                         /* over every emblem: Vita somnium breve */
     const R = 25.5;                                /* the ring of beads (viewBox 0 0 100 100, centre 50 50) */
@@ -5539,8 +5541,8 @@ ${edge}
      cover shows "Dein Name" in its script and foil, dimmed, with a brass caret before it. A click or tap there (or Tab) puts
      the keys into an invisible field over it - every key shows at once on the cover and in the seal, the emblem included;
      Enter or leaving keeps the name on this device, Escape keeps the old one. Kept, it counts like a ?fuer= name for the
-     cover and the seal; a name in the link always wins and cannot be changed here. Doc's own book (no ?fuer=) too: until
-     its name is written in, the seal has no name and the heart ---------- */
+     cover and the seal; a name in the link always wins and cannot be changed here. Until a name is written in, the book is
+     Doc's own: "Doc" on the cover and in the seal (OWNER, since 07.12.2026). The name is written in on the plate now ---------- */
   const NAME_KEY = ownKey('tagebuch-siegel-name');
   const FUER_LINK = (() => { try { return !!(new URLSearchParams(location.search).get('fuer') || '').trim(); } catch (e) { return false; } })();
   let typedName = (() => { try { return (localStorage.getItem(NAME_KEY) || '').replace(/\s+/g, ' ').trim().slice(0, 20); } catch (e) { return ''; } })();
@@ -5550,27 +5552,29 @@ ${edge}
      without the field) */
   function coverName(box) {
     const m = /^(meinen|meine|mein)\s+(.+)$/i.exec(FUER), typable = !FUER_LINK && !!box.querySelector('.cv-type');
-    const name = FUER ? (m ? m[2] : FUER) : readerTyped(), ph = typable && !name;
+    const given = FUER ? (m ? m[2] : FUER) : readerTyped(), ph = typable && !given;
+    /* no name given: Doc's book, his name under the year (OWNER) */
+    const name = given || (typable ? '' : OWNER);
     box.querySelector('.cv-for').textContent = ph ? 'Dein Name' : name;
     box.classList.toggle('on', !!name || typable);
     box.classList.toggle('typable', typable);
     box.classList.toggle('ph', ph);
     box.classList.toggle('typing', !!typingIn && box.contains(typingIn));
     const cin = box.closest('.cv-in');
-    if (cin) cin.classList.toggle('has-for', !!name);   /* with a name the heart glows from gold to red (.cv-love) */
+    /* with a name given the heart glows from gold to red (.cv-love); Doc's own copy keeps its gold heart */
+    if (cin) cin.classList.toggle('has-for', !!given);
   }
   /* the plate inside the front board (Doc, 30.11.2026: "Wenn jemand auf der ersten Seite seinen eigenen Namen eingibt, darf
      natürlich drinnen im Exlibris dann nicht mehr Doc stehen, sondern eben der Name."): without a name in the link it is the
-     owner's plate - the name written on the cover alone, as it stands while typed; none written in, it is blank, only a fine
-     line to write on - the book at docalvers.de/tagebuch/ is nobody's until a name is in it ("Wenn da oben nur ‚Tagebuch'
-     steht, ist das meins. Das muss leer sein, ganz wichtig."). A link keeps its plate ("für …"; his own name: his, fillPage) */
+     owner's plate - the name written in on it, as it stands while typed; none written in, it is Doc's own copy and carries
+     his name (OWNER_PLATE; Doc, 07.12.2026: "wenn kein Name -> Doc" - until then it was blank, 30.11.2026). A link keeps its
+     plate ("für …"; his own name: his, fillPage) */
   function plateName(el) {
     const n = el.querySelector('.n');
     if (FUER_LINK || !n) return;
     const typed = readerTyped();
-    n.textContent = typed;
+    n.textContent = typed || OWNER_PLATE;
     el.classList.toggle('own', !!typed);
-    el.classList.toggle('blank', !typed);
     /* the name and the birthday are written in here, on the plate, not on the cover (Doc, 02.12.2026: "das Nameseditieren
        auf dem Cover nehmen wir raus und bauen es im Inneren ...auch Geburtstag"): the line of the plate is a field in the
        writer's blue hand ("Dein Name" until something is written, a brass caret), under it the birthday's two selects -
@@ -5591,6 +5595,11 @@ ${edge}
       }
     }
     if (inp !== document.activeElement) inp.value = typedName;
+    /* nothing written in: Doc's name stands on the line in full ink, as if written there (.owner); a click into the field
+       brings back the pale "Dein Name" to write over */
+    const mine = !inp.value && inp !== typingIn;
+    inp.placeholder = mine ? OWNER_PLATE : 'Dein Name';
+    el.classList.toggle('owner', mine);
   }
   function readerName() { document.querySelectorAll('.cv-reader').forEach(coverName); document.querySelectorAll('.exlibris').forEach(plateName); sealName(); }
   document.addEventListener('focusin', e => {
