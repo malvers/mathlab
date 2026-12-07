@@ -2748,7 +2748,7 @@
         const s = bewIn[i];
         return !!(meta.noten[i] || (s && s.coach && s.publikum));
     }
-    const NOTE_GIVEN = 'Note vergeben — sehen kann sie nur Doc Alvers';
+    const NOTE_GIVEN = 'gesperrt – Note vergeben, zum Anzeigen entsperren (sehen kann sie nur Doc Alvers)';
     const NOTE_NONE = 'Noch keine Note vergeben';
 
     /* Everybody else sees the field as well, but only WHETHER a mark is
