@@ -845,11 +845,14 @@
         /* legal holidays in Saxony (computed in kalender-core.js, no rows): the whole day in φ green - in the week its
            head, its all-day cell and its column, in the month its cell, in the day list its box - and the name as a
            green chip (Doc, 13.11.2026: "einen Tag [der] Feiertag ist, macht den irgendwie grün, sodass er sich von den
-           anderen absetzt") */
+           anderen absetzt"). The school holidays (K.schoolHolidaySN) take the same class on every day of theirs, the
+           name as one bar through the period (ferienBar) - Doc, 07.12.2026: "auch so wie Feiertage grün hinterlegt"; so
+           do Saturday and Sunday, without a name (isGreenDay). The week's head with the day names stays plain (Doc,
+           07.12.2026: "bitte den Header bei der Wochenansicht nicht grün") */
         :root { --hol-a: .17; }
         html.svp-light { --hol-a: .15; }
         .ch { --c: var(--c-green); --on: var(--ink-navy); }
-        .wk-dayname.holiday, .wk-allday > div.holiday, .wk-lines > .holiday, .wk-col.holiday, .mo-cell.holiday {
+        .wk-allday > div.holiday, .wk-lines > .holiday, .wk-col.holiday, .mo-cell.holiday {
             background-color: rgba(var(--c-green), var(--hol-a));
         }
         .mo-cell.holiday.sel { background: linear-gradient(rgba(var(--tint), .14), rgba(var(--tint), .14)), rgba(var(--c-green), var(--hol-a)); }
@@ -858,6 +861,27 @@
             border-color: rgba(var(--c-green), .55);
         }
         .day.holiday .day-head .pill { --c: var(--c-green); --on: var(--ink-navy); }
+        /* the school holidays' bar (ferienBar): one green chip per day whose pieces reach over the cell's side padding,
+           so the days of a row join into one bar; rounded only at its ends, the name at the start of each row's bar */
+        .chip.fer { width: auto; border-radius: 0; }
+        .mo-cell .chip.fer { margin: 0 -3px; }
+        .wk-allday .chip.fer { margin: 0 -2px; }
+        .chip.fer.fer-s { margin-left: 0; border-top-left-radius: 5px; border-bottom-left-radius: 5px; }
+        .chip.fer.fer-e { margin-right: 0; border-top-right-radius: 5px; border-bottom-right-radius: 5px; }
+        @media (max-width: 640px) {   /* the phone's month has dots, no titles: the bar is a slim line under the date */
+            .mo-cell .chip.fer { align-self: stretch; width: auto; height: 5px; padding: 0; font-size: 0; border-radius: 0; }
+            .mo-cell .chip.fer.fer-s { border-top-left-radius: 3px; border-bottom-left-radius: 3px; }
+            .mo-cell .chip.fer.fer-e { border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
+        }
+        /* today stays today on a green day (every weekend now): its gold pill and its gold column tint over the green */
+        .day.today.holiday .day-head .pill { --c: var(--c-gold); --on: var(--ink-navy); }
+        .wk-lines > .today.holiday {
+            background: linear-gradient(rgba(var(--c-gold), .06), rgba(var(--c-gold), .06)), rgba(var(--c-green), var(--hol-a));
+        }
+        .wk-col.today.holiday {   /* the hour lines stay the first layer */
+            background-image: linear-gradient(transparent calc(var(--hour) - 1px), var(--line) 0), linear-gradient(rgba(var(--c-gold), .06), rgba(var(--c-gold), .06));
+            background-size: 100% var(--hour), 100% 100%;
+        }
 
         /* ---------- reminders (calendar_event.reminder, 20261122_calendar_reminder.sql) ----------
            A nudge, not busy time (Doc, 22.11.2026: "da müssten wir irgendwie ein extra Item haben für Erinnerung"; then
@@ -1269,6 +1293,7 @@
         <label class="check"><input type="checkbox" data-hide="weekend"><i></i>Samstag und Sonntag</label>
         <hr class="set-sep">
         <label class="check" id="hideRemRow"><input type="checkbox" data-hide="rem"><i></i>Erinnerungen</label>
+        <label class="check" id="hideMakeupRow"><input type="checkbox" data-hide="makeup"><i></i>Nachschreibetermine</label>
         <label class="check"><input type="checkbox" data-hide="lessons"><i></i><span id="hideLessonsText">Unterricht</span></label>
         <label class="check"><input type="checkbox" data-hide="allday"><i></i>Ganztägige Termine</label>
         <label class="check"><input type="checkbox" data-hide="yearly"><i></i>Geburtstage &amp; Jährliches</label>
@@ -1559,14 +1584,15 @@
                ausblenden", "Erinnerungen ... Das sind jetzt so viele geworden, das sieht ziemlich cluttered aus"). Only the
                view: no row is touched, Solita still rings. Saturday / Sunday drop their columns in week and month; the kinds
                leave every view, the search included, like the people filter. Kept per device, the guest's apart - stored
-               as what is hidden; the menu ticks what is shown */
+               as what is hidden; the menu ticks what is shown. "makeup" = the make-up exam dates (K.isMakeUp; Doc,
+               07.12.2026: "einen Switch für die Nachschreibetermine, dass ich die wie Erinnerung ausschalten kann") */
             const HIDE_KEY = GUEST ? 'kalender-share-hide' : 'kalender-hide';
-            const HIDE_DAYS = ['sat', 'sun'], HIDE_KINDS = ['rem', 'lessons', 'allday', 'yearly'];
+            const HIDE_DAYS = ['sat', 'sun'], HIDE_KINDS = ['rem', 'makeup', 'lessons', 'allday', 'yearly'];
             let hide = {};
             try { const h = JSON.parse(localStorage.getItem(HIDE_KEY)) || {}; for (const k of HIDE_DAYS.concat(HIDE_KINDS)) hide[k] = h[k] === true; } catch (e) { }
             const dayShown = d => !(hide.sat && d.getDay() === 6) && !(hide.sun && d.getDay() === 0);
             const isYearly = ev => ev.kind === 'yearly' || /FREQ=YEARLY/.test(ev.rrule || '');
-            const kindShown = ev => !(hide.rem && isRem(ev)) && !(hide.lessons && ev.lesson) && !(hide.allday && ev.all_day && !ev.holiday) && !(hide.yearly && isYearly(ev));
+            const kindShown = ev => !(hide.rem && isRem(ev)) && !(hide.makeup && !ev.lesson && !ev.holiday && K.isMakeUp(ev)) && !(hide.lessons && ev.lesson) && !(hide.allday && ev.all_day && !ev.holiday) && !(hide.yearly && isYearly(ev));
             const kindsHidden = () => HIDE_KINDS.some(k => hide[k]);
             const passes = ev => { if (!kindShown(ev)) return false; if (filterAll()) return true; const o = ownerOf(ev); return o === 'all' || (o === 'both' ? filter.me || filter.other : filter[o]); };
             const shownItems = () => (filterAll() && !kindsHidden() ? items : items.filter(passes));
@@ -1757,16 +1783,44 @@
                 return out;
             }
             /* the legal holidays in [from, to) as all-day occurrences (key "H|YYYY-MM-DD"; ev.holiday = true) - computed by
-               K.holidayOf, never stored, so the reminder watcher does not ring for them */
-            function holidayOccs(from, to) {
-                const out = [];
-                for (let d = K.startOfDay(from); d < to; d = K.addDays(d, 1)) {
+               K.holidayOf, never stored, so the reminder watcher does not ring for them. The school holidays
+               (K.schoolHolidaySN) are green on every day like a holiday (isHoliday); in the day lists their name stands once:
+               on the period's first day, and on the first day asked for when the period began before it (the chosen day,
+               today) - key "F|YYYY-MM-DD", ev.ferien = the period. Week and month leave these out and draw ferienBar instead.
+               atFrom false (the search): only on the period's first day */
+            const ferienOcc = (d, sh) => ({ ev: { id: 'F' + K.ymd(d), title: sh.name, all_day: true, holiday: true, ferien: sh }, start: d, end: K.addDays(d, 1), key: 'F|' + K.ymd(d) });
+            function holidayOccs(from, to, atFrom = true) {
+                const out = [], first = K.startOfDay(from);
+                for (let d = first; d < to; d = K.addDays(d, 1)) {
                     const name = K.holidayOf(d);
                     if (name) out.push({ ev: { id: 'H' + K.ymd(d), title: name, all_day: true, holiday: true }, start: d, end: K.addDays(d, 1), key: 'H|' + K.ymd(d) });
+                    const sh = K.schoolHolidaySN(d);
+                    if (sh && (K.sameDay(d, sh.from) || (atFrom && K.sameDay(d, first)))) out.push(ferienOcc(d, sh));
                 }
                 return out;
             }
-            const isHoliday = d => !!K.holidayOf(d);
+            /* one day's piece of the school-holiday bar in week and month (Doc, 07.12.2026: "dass man das wirklich
+               durchzieht für die ganze Zeit"): the pieces of neighbouring days join into one green bar per row, rounded
+               where the period or the row begins (prev: the day shown before it in the same row, else null) and ends
+               (next likewise); the name stands at the start of each row's bar. In flow above the chips, so it covers
+               neither them nor the date. tag: 'button' in the week (a tap opens the info), 'span' in the month (the cell
+               takes the taps); '' on a day outside the holidays */
+            function ferienBar(d, prev, next, tag) {
+                const sh = K.schoolHolidaySN(d);
+                if (!sh) return '';
+                const s = !prev || K.schoolHolidaySN(prev) !== sh, e = !next || K.schoolHolidaySN(next) !== sh;
+                const o = ferienOcc(d, sh);
+                shownOcc.set(o.key, o);
+                return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="chip ch fer${s ? ' fer-s' : ''}${e ? ' fer-e' : ''}" data-key="${esc(o.key)}"` +
+                    `${s ? '' : ' aria-hidden="true"'}>${s ? esc(sh.name) : '&nbsp;'}</${tag}>`;
+            }
+            const isHoliday = d => !!(K.holidayOf(d) || K.schoolHolidayOf(d));
+            /* the days drawn green (class "holiday"): legal and school holidays, and every Saturday and Sunday (Doc,
+               07.12.2026: "Eigentlich könnte man fairerweise die Wochenenden Samstag und Sonntag auch grün machen") -
+               a weekend gets no name; isHoliday alone decides labels and names */
+            const isGreenDay = d => d.getDay() % 6 === 0 || isHoliday(d);
+            /* "1. Weihnachtstag, Weihnachtsferien" - the legal holiday and the school holiday of a day, for labels */
+            const holidayNames = d => [K.holidayOf(d), K.schoolHolidayOf(d)].filter(Boolean).join(', ');
             /* appointments, lessons and holidays together, sorted like K.expand */
             function occsIn(from, to) {
                 return K.expand(shownItems(), from, to).concat(lessonOccs(from, to), holidayOccs(from, to))
@@ -1910,7 +1964,7 @@
                 const rel = relDay(day);
                 const isToday = K.sameDay(day, now);
                 for (const o of occs) shownOcc.set(o.key, o);
-                return `<section class="day${isToday ? ' today' : ''}${isHoliday(day) ? ' holiday' : ''}" data-day="${K.ymd(day)}"><div class="day-head">` +
+                return `<section class="day${isToday ? ' today' : ''}${isGreenDay(day) ? ' holiday' : ''}" data-day="${K.ymd(day)}"><div class="day-head">` +
                     (briefDay(day, now) ? `<button type="button" class="brief" data-brief="${K.ymd(day)}" title="Briefing ${esc(longDay(day))}" aria-label="Briefing ${esc(longDay(day))}">${ICON_BRIEF}</button>` : '') +
                     `<h2 class="pill">${esc(rel || dayLabel(day))}</h2>${rel ? `<span class="sub">${esc(longDay(day))}</span>` : ''}` +
                     (addBtn ? `<button class="add" type="button" data-add="${K.ymd(day)}" aria-label="Termin an diesem Tag">${ICON_ADD}</button>` : '') +
@@ -1964,20 +2018,20 @@
                 }
                 const vis = days.filter(dayShown);   // without the hidden Saturday / Sunday (the menu on the day names)
                 const occs = occsIn(mon, K.addDays(mon, 7));
-                const timed = occs.filter(o => !o.ev.all_day), allday = occs.filter(o => o.ev.all_day && vis.some(d => o.start < K.addDays(d, 1) && o.end > d));
+                const timed = occs.filter(o => !o.ev.all_day), allday = occs.filter(o => o.ev.all_day && !o.ev.ferien && vis.some(d => o.start < K.addDays(d, 1) && o.end > d));
                 const h0 = 0, H = 24;   // the whole day; fitWeek opens the box at 8:00
                 shownOcc = new Map();
                 let html = '<div class="wk-head">' + STEP_BTN(-1) + vis.map(d =>
-                    `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}${isHoliday(d) ? ' holiday' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b></button>`).join('') + STEP_BTN(1) + '</div>';
-                if (allday.length) {
-                    html += WK_SEP + '<div class="wk-allday"><div></div>' + vis.map(d => {
+                    `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b></button>`).join('') + STEP_BTN(1) + '</div>';
+                if (allday.length || vis.some(d => K.schoolHolidaySN(d))) {
+                    html += WK_SEP + '<div class="wk-allday"><div></div>' + vis.map((d, i) => {
                         const here = allday.filter(o => o.start < K.addDays(d, 1) && o.end > d);
                         here.forEach(o => shownOcc.set(o.key, o));
-                        return (isHoliday(d) ? '<div class="holiday">' : '<div>') + here.map(o => `<button type="button" class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc(o.ev.title)}</button>`).join('') + '</div>';
+                        return (isGreenDay(d) ? '<div class="holiday">' : '<div>') + ferienBar(d, vis[i - 1] || null, vis[i + 1] || null, 'button') + here.map(o => `<button type="button" class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc(o.ev.title)}</button>`).join('') + '</div>';
                     }).join('') + '</div>';
                 }
                 html += WK_SEP + '<div class="wk-frame"><div class="wk-lines" aria-hidden="true"><div></div>' +
-                    vis.map(d => `<div class="${K.sameDay(d, now) ? 'today' : ''}${isHoliday(d) ? ' holiday' : ''}"></div>`).join('') + '</div>' +
+                    vis.map(d => `<div class="${K.sameDay(d, now) ? 'today' : ''}${isGreenDay(d) ? ' holiday' : ''}"></div>`).join('') + '</div>' +
                     `<div class="wk-body"><div class="wk-grid" data-h0="${h0}"><div class="wk-hours"><div class="wk-zoom"><div class="wk-zoom-in"><button type="button" class="icon wk-zoom-btn" data-fit="1" title="Einpassen (F)" aria-label="Einpassen (F)" aria-keyshortcuts="F"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">F</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="1" title="Stunden größer" aria-label="Stunden größer"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">+</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="-1" title="Stunden kleiner" aria-label="Stunden kleiner"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">&minus;</span></button></div></div>` + [...Array(H)].map((_, i) => `<div><span>${String(h0 + i).padStart(2, '0')}</span>${i === H - 1 ? `<span class="end">${h0 + H}</span>` : ''}</div>`).join('') + '</div>';
                 let lo = Infinity, hi = -Infinity;   // the earliest start / latest end drawn, minutes after 0:00
                 // a reminder's pill is REM_PX high at every zoom: in minutes at the hour height fitWeek will set (another
@@ -2025,7 +2079,7 @@
                         clusterEnd = Math.max(clusterEnd, x.em);
                     }
                     flush();
-                    let col = `<div class="wk-col${K.sameDay(d, now) ? ' today' : ''}${isHoliday(d) ? ' holiday' : ''}" data-day="${K.ymd(d)}" style="height:calc(var(--hour) * ${H})">`;
+                    let col = `<div class="wk-col${K.sameDay(d, now) ? ' today' : ''}${isGreenDay(d) ? ' holiday' : ''}" data-day="${K.ymd(d)}" style="height:calc(var(--hour) * ${H})">`;
                     for (const x of here) {
                         shownOcc.set(x.o.key, x.o);
                         const top = `calc(var(--hour) * ${x.sm / 60})`, height = `calc(var(--hour) * ${(x.em - x.sm) / 60} - 2px)`;
@@ -2218,24 +2272,26 @@
                 const cells = [...Array(42)].map((_, i) => K.addDays(start, i));
                 $('period').innerHTML = PHONE_UPRIGHT.matches ? esc((first.getMonth() + 1) + '/' + first.getFullYear())   // "11/2026"
                     : esc(K.MONTH_LONG[first.getMonth()]) + `<small>${first.getFullYear()}</small>`;
-                const occs = K.expand(shownItems(), start, K.addDays(start, 42)).concat(holidayOccs(start, K.addDays(start, 42)))
+                const occs = K.expand(shownItems(), start, K.addDays(start, 42)).concat(holidayOccs(start, K.addDays(start, 42)).filter(o => !o.ev.ferien))
                     .sort((a, b) => a.start - b.start || (b.ev.holiday ? 1 : 0) - (a.ev.holiday ? 1 : 0));   // the holiday's name first
                 shownOcc = new Map();
                 const vis = cells.filter(dayShown);   // without the hidden Saturday / Sunday columns
                 const cols = [1, 2, 3, 4, 5, 6, 0].filter((_, i) => dayShown(cells[i]));
                 let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span>${dayName(i)}</span>`).join('') + STEP_BTN(1) + '</div><div class="mo-grid">';
-                for (const d of vis) {
+                vis.forEach((d, i) => {
                     const here = occs.filter(o => o.start < K.addDays(d, 1) && o.end > d);
+                    const row1 = d.getDay() === cols[0];   // a row's first day: the bar starts again here
+                    const bar = ferienBar(d, row1 ? null : vis[i - 1], vis[i + 1] && vis[i + 1].getDay() !== cols[0] ? vis[i + 1] : null, 'span');
                     const school = lessonOccs(d, K.addDays(d, 1)).some(o => !isOff(o));   // one quiet mark for the lessons
-                    const cls = (d.getMonth() !== first.getMonth() ? ' out' : '') + (K.sameDay(d, now) ? ' today' : '') + (K.sameDay(d, selDay) ? ' sel' : '') + (isHoliday(d) ? ' holiday' : '');
+                    const cls = (d.getMonth() !== first.getMonth() ? ' out' : '') + (K.sameDay(d, now) ? ' today' : '') + (K.sameDay(d, selDay) ? ' sel' : '') + (isGreenDay(d) ? ' holiday' : '');
                     const nApp = here.filter(o => !o.ev.holiday).length;   // the holiday is named, not counted as an appointment
                     // the day's reminders as ONE chip with their number where there are several (Doc, 30.11.2026: "Overkill"),
                     // in the place of the first one
                     const rems = here.filter(o => isRem(o.ev) && !o.ev.all_day);
                     const slots = rems.length > 1 ? here.filter(o => !rems.includes(o) || o === rems[0]) : here;
                     slots.slice(0, 3).forEach(o => shownOcc.set(o.key, o));   // for the hover preview (the chips take no taps)
-                    html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(K.holidayOf(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
-                        `<span class="n">${d.getDate()}</span><span class="evs">` +
+                    html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(holidayNames(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
+                        `<span class="n">${d.getDate()}</span>${bar}<span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
                         slots.slice(0, 3).map(o => rems.length > 1 && o === rems[0]
                             ? `<span class="chip cr" data-keys="${esc(rems.map(r => r.key).join(' '))}">${ICON_BELL}<b class="rem-n">${rems.length}</b>Erinnerungen</span>`
@@ -2244,7 +2300,7 @@
                             : `<span class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc((o.ev.all_day ? '' : K.hhmm(o.start) + ' ') + o.ev.title)}</span>`).join('') +
                         (slots.length > 3 ? `<span class="plus">+${slots.length - 3}</span>` : '') +
                         (school ? `<span class="chip cl">${LESSON_WORD}</span>` : '') + '</span></button>';
-                }
+                });
                 $('mo').style.setProperty('--wk-days', String(cols.length));
                 $('mo').innerHTML = html + '</div>';
                 // the chosen day's appointments below the month
@@ -2707,7 +2763,11 @@
 
             function openOcc(occ) {
                 if (occ.ev.holiday) {
-                    ask([occ.ev.title, longDay(occ.start), '', 'Gesetzlicher Feiertag in Sachsen.'].join('\n'), [{ label: 'OK', value: null, cls: 'yes' }]);
+                    const f = occ.ev.ferien;   // a school-holiday period: its first and last day
+                    const lines = !f ? [occ.ev.title, longDay(occ.start), '', 'Gesetzlicher Feiertag in Sachsen.']
+                        : K.sameDay(f.from, f.to) ? [occ.ev.title, longDay(f.from), '', 'Unterrichtsfreier Tag in Sachsen.']
+                        : [occ.ev.title, longDay(f.from) + ' –', longDay(f.to), '', 'Schulferien in Sachsen.'];
+                    ask(lines.join('\n'), [{ label: 'OK', value: null, cls: 'yes' }]);
                     return;
                 }
                 if (GUEST) { guestOcc(occ); return; }
@@ -2842,7 +2902,7 @@
                     const f = foldedRow(o.ev.lesson, [o.ev.title, o.ev.location, o.ev.lesson.note]);
                     if (has(f)) hits.push({ o, f });
                 }
-                for (const o of holidayOccs(from, to)) {
+                for (const o of holidayOccs(from, to, false)) {
                     const f = foldParts([o.ev.title, '', '']);
                     if (has(f)) hits.push({ o, f });
                 }
@@ -3612,7 +3672,7 @@
                 let html = `<h1>Kalender von ${esc(OWNER_LABEL)} · KW ${K.isoWeek(mon)} · ${mon.getDate()}. ${K.MONTH_LONG[mon.getMonth()]} – ${sun.getDate()}. ${K.MONTH_LONG[sun.getMonth()]} ${sun.getFullYear()}</h1>`;
                 for (const d of days) {
                     const here = occs.filter(o => o.start < K.addDays(d, 1) && o.end > d);
-                    const hol = K.holidayOf(d);
+                    const hol = holidayNames(d);
                     html += `<section><h2>${esc(longDay(d))}${hol ? ' · ' + esc(hol) : ''}</h2>` + (here.length
                         ? '<ul>' + here.map(o => `<li${o.ev.kind === 'own' ? ' class="own' + (isJoint(o.ev) ? ' both' : '') + '"' : ''}><b>${o.ev.all_day ? 'ganztägig' : K.hhmm(o.start) + '–' + K.hhmm(o.end)}</b>` +
                             `${esc(o.ev.title)}${o.ev.location ? ' · ' + esc(o.ev.location) : ''}</li>`).join('') + '</ul>'
@@ -3669,6 +3729,7 @@
                 const HEADS = '.wk-head, .mo-head';
                 $('hideLessonsText').textContent = LESSON_WORD;   // "Schule" in the guest's view
                 $('hideRemRow').hidden = GUEST;   // the guest's page has no reminders
+                $('hideMakeupRow').hidden = GUEST;   // nor make-up dates (private, tools/kalender/eintragen.mjs)
                 $('main').addEventListener('contextmenu', e => {
                     if (!e.target.closest(HEADS)) return;
                     e.preventDefault();   // neither the browser's menu nor the background picker (svp-gate.js)
