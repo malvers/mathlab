@@ -922,6 +922,33 @@
                 }
             };
 
+            /* Every sheet keeps the criteria it was filled in with. The criteria themselves are Doc's cloud edit
+               (svp_plan_edits, see pullRemote), changed by him on 08.12.2026 ("Sachlich richtige Informationen"
+               2 -> 3 points, "Inhalte ... verständlich" 5 -> 3, the sheet 42 -> 41 + 3 Bonus). Until then a sheet
+               stored only its points and took the maxima from Doc's current sheet, so every change of a maximum
+               moved the result of every sheet already filled in. Since then the first point
+               freezes the criteria into the sheet (state.frozen, freezeRows) and they travel with it to the cloud.
+               A sheet with points but without such a copy was filled in before 08.12.2026 and is read against
+               the sheet as it stood then: LEGACY_ROWS, Doc's cloud edit of 04.11.2026 (svp_plan_edits, German
+               sheet, 42 + 3 Bonus). A record - never edit these rows. */
+            const LEGACY_ROWS = {
+                de: [
+                    { max: 2, bonus: 1, show: '2 + 1', text: 'Abstract erstellt (Inhalt des Vortrages kompakt zusammengefasst, written in English is a bonus)' },
+                    { max: 2, sos: true, text: 'Konsultation mit Schülerinnen und/oder Schülern gehabt?' },
+                    { max: 3, text: 'Motivation und Einführung für das Thema gegeben?' },
+                    { max: 3, text: 'Klare Gliederung des Vortrages vorhanden?' },
+                    { max: 2, text: 'Sachlich richtige Informationen in ausreichender Tiefe und Umfang?' },
+                    { max: 5, text: 'Inhalte wurden verständlich für das jeweilige Publikum aufgearbeitet und dargeboten?' },
+                    { max: 5, text: 'Vortragsstil gut? Frei und sicher vorgetragen? Körperhaltung gut?' },
+                    { max: 3, text: 'Optisch anspruchsvolle Darstellung der Folien, Seitenzahlen (bei PowerPoint) vorhanden?' },
+                    { max: 2, text: 'Quellen wissenschaftlich korrekt zitiert?' },
+                    { max: 5, text: 'Vereinbarte Zeit wurde eingehalten?' },
+                    { max: 10, text: 'Fragen wurden souverän beantwortet? (Trick von Doc Alvers und/oder ggf. abgesprochene Fragen)' },
+                    { max: 0, bonus: 1, text: 'Bonus: Talk was given in English.' },
+                    { max: 0, bonus: 1, text: 'Bonus: Video(s) wurde(n) erstellt.' }
+                ]
+            };
+
             /* Which talk is being graded? The Vortraege pages link here with
                ?v=<plan>-<gruppe>-<nr>, and every talk keeps its OWN filled sheet
                - one shared sheet would have talk 2 overwrite talk 1 (Doc,
@@ -1067,11 +1094,61 @@
                 return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
 
-            /* Effective sheet: the built-in one with Doc's edits laid over. */
-            function sheet() {
+            /* Doc's current sheet: the built-in one with his edits laid over. */
+            function liveSheet() {
                 const base = SHEETS[state.lang];
                 const ov = overrides[state.lang];
                 return ov ? Object.assign({}, base, ov) : base;
+            }
+
+            /* any points entered on the sheet state `st` (whole points, as totals() counts them) */
+            function hasPoints(st) {
+                const rows = (st && st.rows) || {};
+                return Object.keys(rows).some(function (nr) {
+                    const p = rows[nr] && rows[nr].pts;
+                    return p !== undefined && p !== null && p !== '' && isFinite(Math.round(Number(p)));
+                });
+            }
+
+            /* The criteria the sheet state `st` is graded on (see LEGACY_ROWS): its own frozen copy, else - points
+               from before 08.12.2026 - the sheet of that time, else null: a sheet without points follows Doc's
+               current one. */
+            function frozenRows(st) {
+                const fr = st.frozen && st.frozen[st.lang];
+                if (fr && Array.isArray(fr.rows)) return fr.rows;
+                return hasPoints(st) && LEGACY_ROWS[st.lang] ? LEGACY_ROWS[st.lang] : null;
+            }
+
+            /* Effective sheet: Doc's current one with this sheet's own criteria. While Doc edits the sheet
+               itself it is the current one - that is what he changes. */
+            function sheet() {
+                const sh = liveSheet();
+                const rows = editing ? null : frozenRows(state);
+                return rows ? Object.assign({}, sh, { rows: rows }) : sh;
+            }
+
+            /* The first point freezes the criteria into the sheet: { <lang>: { at, rows } }. `at` (ms) lets
+               pullRemote tell a stale copy from a real one (refreezeRows); it is 0 for a sheet from before
+               08.12.2026, whose LEGACY_ROWS are no copy of the cloud's and must never be replaced. */
+            function freezeRows() {
+                if (state.frozen && state.frozen[state.lang]) return;
+                const old = frozenRows(state);
+                state.frozen = state.frozen || {};
+                state.frozen[state.lang] = { at: old ? 0 : Date.now(), rows: JSON.parse(JSON.stringify(old || liveSheet().rows)) };
+            }
+
+            /* Doc's sheet as the cloud has it, last changed at `remoteTs`. A sheet frozen AFTER that change must
+               carry it - if it does not, it was frozen from a stale copy in this browser (offline, a first visit,
+               a point typed before the cloud answered) and takes the cloud's now. A sheet frozen BEFORE the
+               change keeps its own criteria: that is the point of freezing. True when the sheet changed. */
+            function refreezeRows(remoteTs) {
+                const fr = state.frozen && state.frozen[state.lang];
+                if (!fr || !(fr.at > remoteTs)) return false;
+                const live = liveSheet().rows;
+                if (JSON.stringify(fr.rows) === JSON.stringify(live)) return false;
+                state.frozen[state.lang] = { at: fr.at, rows: JSON.parse(JSON.stringify(live)) };
+                save();
+                return true;
             }
 
             function fmt(n) {
@@ -1750,11 +1827,15 @@
                             localStorage.setItem(EDIT_KEY, JSON.stringify(overrides));
                             localStorage.setItem(EDIT_TS, rows[0].ts);
                         } catch (e) { }
+                        refreezeRows(remoteTs);
                         if (!editing) { drawTable(); drawVerdict(); }
                     } else if (localTs > remoteTs && svpAuth.hasSession()) {
                         pushRemote();          /* merged onto the cloud row (its base: the last one seen here) */
                     } else if (remoteTs === localTs) {
                         editBasisSetzen(rows[0].ts, rows[0].edits);
+                        /* this browser's copy is the cloud's now, but this sheet may have been frozen from an older
+                           one (the newer copy came in on another talk's page meanwhile) */
+                        if (refreezeRows(remoteTs) && !editing) { drawTable(); drawVerdict(); }
                     }
                 } catch (e) { /* offline: the local state stays */ }
             }
@@ -1913,8 +1994,14 @@
                     return stop('Nicht angemeldet', 'Zum Speichern des Coach-Bogens bitte anmelden (Notizen-Seite).');
                 }
                 if (!window.svpBmSend) return stop('Nicht gesendet', 'Die Seite ist nicht vollständig geladen - bitte neu laden. Die Punkte bleiben gespeichert.');
+                if (!editing && !(state.frozen && state.frozen[state.lang])) {
+                    freezeRows();                /* a sheet from before 08.12.2026 goes out with LEGACY_ROWS */
+                    save();
+                }
                 const payload = JSON.stringify({
                     lang: state.lang, rows: state.rows, sos: state.sos,
+                    /* the criteria this sheet was graded on, so it opens the same on another device (pullOwnCoach) */
+                    frozen: state.frozen || null,
                     got: t.got, max: t.max, bonus: t.bonus,
                     topic: state.fields.topic || '', presenter: state.fields.presenter || '',
                     notiz: role === 'publikum' ? '' : (state.notiz || '')
@@ -1992,6 +2079,8 @@
                         return;
                     }
                     state.rows = d.rows || {};
+                    /* its own criteria; a sheet sent before 08.12.2026 has none and is read against LEGACY_ROWS */
+                    state.frozen = d.frozen || null;
                     state.sos = d.sos || state.sos;
                     if (d.notiz && !state.notiz) state.notiz = d.notiz;
                     if (d.presenter && !state.fields.presenter) state.fields.presenter = d.presenter;
@@ -2036,6 +2125,9 @@
                     /* whole points only (Doc, 25.11.2026: "halbe Pkt verbieten") - a half typed or pasted in
                        is rounded to the nearest whole point at once */
                     if (t.value !== '' && !Number.isInteger(Number(t.value))) t.value = String(Math.round(Number(t.value)));
+                    /* before the point lands: a sheet with points already keeps the criteria of their time;
+                       not while Doc edits the sheet itself (the overrides then hold his unsaved working copy) */
+                    if (!editing) freezeRows();
                     const nr = t.dataset.row;
                     const row = state.rows[nr] || (state.rows[nr] = {});
                     row.pts = t.value === '' ? null : t.value;
@@ -2153,6 +2245,7 @@
                     buttons: [{
                         label: 'Übernehmen', primary: true, onClick: function () {
                             state.rows = b.rows;
+                            state.frozen = b.frozen || null;    /* the points keep the criteria they were given on */
                             if (b.sos && !state.sos) state.sos = b.sos;
                             if (by && !(state.fields.reviewer || '').trim()) state.fields.reviewer = by;
                             save();
