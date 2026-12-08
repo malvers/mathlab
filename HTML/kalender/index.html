@@ -974,6 +974,21 @@
         .rem-pop button b { flex: none; font: 700 12px/1.35 Orbitron, sans-serif; font-variant-numeric: tabular-nums; }
         .rem-pop button span { min-width: 0; overflow-wrap: anywhere; }
         .rem-pop button.past { opacity: .55; }
+        /* a day's all-day line as one group (allDayLine): the birthdays' cake, the name, "+N" for the rest; open, it is
+           outlined like the reminders' pill; in the list each entry keeps its colour as a small square */
+        .chip.ad-grp { display: flex; align-items: center; gap: 4px; }
+        .chip.ad-grp svg { flex: none; width: 11px; height: 11px; fill: currentColor; }
+        .chip.ad-grp .ad-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .chip.ad-grp .ad-n { flex: none; padding: 0 4px; border-radius: 999px; background: color-mix(in srgb, currentColor 20%, transparent); font: 700 10px/14px Orbitron, sans-serif; }
+        .chip.ad-grp[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--text); }
+        .rem-pop-head.ad svg { fill: currentColor; }
+        .rem-pop button.ad { align-items: center; }
+        .rem-pop button.ad i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: rgb(var(--c)); }
+        .rem-pop button.ad.cw i { background: var(--both); }
+        @media (max-width: 640px) {   /* the phone's month: a dot like every chip there */
+            .mo-cell .chip.ad-grp { display: block; }
+            .mo-cell .chip.ad-grp > * { display: none; }
+        }
         @media (pointer: coarse) { .rem-pop button { min-height: 44px; align-items: center; } }
         /* the day lists (Tag, the month's chosen day): reminders close together share one red card, a line each */
         ul.evs li.rem-grp { cursor: default; }
@@ -1498,6 +1513,8 @@
             const ICON_PLACE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
             const ICON_REPEAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>';
             const ICON_ADD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
+            // Material Icons (Apache 2.0): "cake" - several birthdays of a day in one chip (allDayLine)
+            const ICON_CAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.9 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07-1.09 1.07C6.75 16.64 5.88 17 4.96 17c-.73 0-1.4-.23-1.96-.61V21c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-4.61c-.56.38-1.23.61-1.96.61-.92 0-1.79-.36-2.44-1.01zM18 9h-5V7h-2v2H6c-1.66 0-3 1.34-3 3v1.54c0 1.08.88 1.96 1.96 1.96.52 0 1.02-.2 1.38-.57l2.14-2.13 2.13 2.13c.74.74 2.03.74 2.77 0l2.14-2.13 2.13 2.13c.37.37.86.57 1.38.57 1.08 0 1.96-.88 1.96-1.96V12C21 10.34 19.66 9 18 9z"/></svg>';
             // Material Icons (Apache 2.0): "menu" - the hamburger above the arrows of week and month (the view menu)
             const ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
             // Material Icons (Apache 2.0): "notifications" - a reminder
@@ -1841,6 +1858,32 @@
             const isGreenDay = d => d.getDay() % 6 === 0 || isHoliday(d);
             /* "1. Weihnachtstag, Weihnachtsferien" - the legal holiday and the school holiday of a day, for labels */
             const holidayNames = d => [K.holidayOf(d), K.schoolHolidayOf(d)].filter(Boolean).join(', ');
+            /* ---------- the all-day line of a day (week: the row above the hours, month: the top of the cell) ----------
+               ONE line per day (Doc, 08.12.2026: "wenn es mehrere Geburtstage gibt, fasst die bitte zusammen, so dass man
+               die aufklappen kann. Da oben immer nur eine Zeile"). Birthdays: all-day entries that repeat every year
+               (isYearly - the marker of the switch "Geburtstage & Jährliches"); two or more of a day become one chip
+               "N Geburtstage". One entry stays its own chip as before. Otherwise the line shows one chip - a holiday's name,
+               else the birthdays, else the first entry - with "+N" for the entries it leaves out, and is a group: a tap
+               lists every all-day entry of the day under it in the reminders' list (#remPop, syncRemPop), a second tap,
+               a tap beside it or Esc closes it. list: the day's all-day occurrences in their order (holiday names first);
+               tag: 'button' (week) or 'span' (month - the cell takes the taps, grpAt finds the chip by its box) */
+            const isBirthday = ev => !!ev.all_day && !ev.holiday && isYearly(ev);
+            function allDayLine(d, list, tag) {
+                if (!list.length) return '';
+                const btn = tag === 'button';
+                if (list.length === 1) {
+                    const o = list[0];
+                    return `<${tag}${btn ? ' type="button"' : ''} class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc(o.ev.title)}</${tag}>`;
+                }
+                const bdays = list.filter(o => isBirthday(o.ev));
+                const group = !list[0].ev.holiday && bdays.length > 1;   // the birthdays lead, unless a holiday's name does
+                const lead = group ? bdays[0] : list[0];
+                const more = list.length - (group ? bdays.length : 1);
+                const name = group ? bdays.length + ' Geburtstage' : lead.ev.title;
+                return `<${tag}${btn ? ' type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="remPop"' : ''} class="chip c${colorOf(lead.ev)} ad-grp"` +
+                    ` data-grp="AD|${K.ymd(d)}" data-keys="${esc(list.map(o => o.key).join(' '))}" aria-label="${esc(name + (more ? ' und ' + more + ' weitere' : '') + ', aufklappen')}">` +
+                    (group ? ICON_CAKE : '') + `<span class="ad-t">${esc(name)}</span>` + (more ? `<b class="ad-n">+${more}</b>` : '') + `</${tag}>`;
+            }
             /* appointments, lessons and holidays together, sorted like K.expand */
             function occsIn(from, to) {
                 return K.expand(shownItems(), from, to).concat(lessonOccs(from, to), holidayOccs(from, to))
@@ -2047,7 +2090,7 @@
                     html += WK_SEP + '<div class="wk-allday"><div></div>' + vis.map((d, i) => {
                         const here = allday.filter(o => o.start < K.addDays(d, 1) && o.end > d);
                         here.forEach(o => shownOcc.set(o.key, o));
-                        return (isGreenDay(d) ? '<div class="holiday">' : '<div>') + ferienBar(d, vis[i - 1] || null, vis[i + 1] || null, 'button') + here.map(o => `<button type="button" class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc(o.ev.title)}</button>`).join('') + '</div>';
+                        return (isGreenDay(d) ? '<div class="holiday">' : '<div>') + ferienBar(d, vis[i - 1] || null, vis[i + 1] || null, 'button') + allDayLine(d, here, 'button') + '</div>';
                     }).join('') + '</div>';
                 }
                 html += WK_SEP + '<div class="wk-frame"><div class="wk-lines" aria-hidden="true"><div></div>' +
@@ -2232,7 +2275,20 @@
                week or view closes it; it follows the pill while the hours scroll and stays through the half-minute redraws */
             let remPopGrp = null;      // data-grp of the open group's pill, null = closed
             let remPopSwallow = 0;     // when a press in the hours closed it: that tap's click starts no new appointment there
-            const remPill = () => (remPopGrp && [...$('wk').querySelectorAll('[data-grp]')].find(b => b.dataset.grp === remPopGrp)) || null;
+            const remPill = () => (remPopGrp && [...$(view === 'month' ? 'mo' : 'wk').querySelectorAll('[data-grp]')].find(b => b.dataset.grp === remPopGrp)) || null;
+            /* the group chip under the pointer: the week's are buttons; the month's chips take no pointer events (the cell
+               takes the tap), so there it is found by its box - not where the chips are dots (the phone), there a tap
+               chooses the day, whose list below shows every entry */
+            function grpAt(target, x, y) {
+                if (!target || !target.closest) return null;
+                const g = target.closest('[data-grp]');
+                if (g) return g;
+                const cell = target.closest('.mo-cell');
+                return (cell && [...cell.querySelectorAll('.chip[data-grp]')].find(c => {
+                    const r = c.getBoundingClientRect();
+                    return r.width >= 16 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+                })) || null;
+            }
             function toggleRemPop(pill, byKey) {
                 if (remPopGrp === pill.dataset.grp) { closeRemPop(byKey); return; }
                 closeRemPop();
@@ -2257,23 +2313,32 @@
                focus), closed when the group is gone */
             function syncRemPop() {
                 if (!remPopGrp) return;
-                const pill = view === 'week' && !$('vWeek').hidden ? remPill() : null;
+                const pill = (view === 'week' && !$('vWeek').hidden) || (view === 'month' && !$('vMonth').hidden) ? remPill() : null;
                 const occs = pill ? pill.dataset.keys.split(' ').map(k => shownOcc.get(k)).filter(Boolean) : [];
                 if (!occs.length) { closeRemPop(); return; }
                 pill.setAttribute('aria-expanded', 'true');
                 const now = new Date();
-                const html = `<p class="rem-pop-head">${ICON_BELL}<span>${occs.length} Erinnerungen · ${esc(dayLabel(occs[0].start))}</span></p>` +
-                    occs.map(o => `<button type="button"${o.end <= now ? ' class="past"' : ''} data-key="${esc(o.key)}"><b>${K.hhmm(o.start)}</b><span>${esc(remTitle(o.ev.title))}</span></button>`).join('');
+                let html;
+                if (pill.classList.contains('ad-grp')) {   // a day's all-day line: its entries, each with its colour
+                    const bdayOnly = occs.every(o => isBirthday(o.ev));
+                    $('remPop').setAttribute('aria-label', bdayOnly ? 'Geburtstage' : 'Ganztägig');
+                    html = `<p class="rem-pop-head ad">${bdayOnly ? ICON_CAKE : ''}<span>${occs.length} ${bdayOnly ? 'Geburtstage' : 'ganztägig'} · ${esc(dayLabel(dateOf(pill.dataset.grp.slice(3))))}</span></p>` +
+                        occs.map(o => `<button type="button" class="ad c${colorOf(o.ev)}" data-key="${esc(o.key)}"><i></i><span>${esc(o.ev.title)}</span></button>`).join('');
+                } else {
+                    $('remPop').setAttribute('aria-label', 'Erinnerungen');
+                    html = `<p class="rem-pop-head">${ICON_BELL}<span>${occs.length} Erinnerungen · ${esc(dayLabel(occs[0].start))}</span></p>` +
+                        occs.map(o => `<button type="button"${o.end <= now ? ' class="past"' : ''} data-key="${esc(o.key)}"><b>${K.hhmm(o.start)}</b><span>${esc(remTitle(o.ev.title))}</span></button>`).join('');
+                }
                 if ($('remPop').innerHTML !== html) $('remPop').innerHTML = html;
                 placeRemPop();
             }
             function placeRemPop() {
                 const pop = $('remPop');
                 if (!remPopGrp || pop.hidden) return;
-                const pill = remPill(), box = pill && pill.closest('.wk-body');
-                if (!box) { closeRemPop(); return; }
-                const r = pill.getBoundingClientRect(), b = box.getBoundingClientRect();
-                if (r.bottom <= b.top + 2 || r.top >= b.bottom - 2) { closeRemPop(); return; }   // scrolled out of the hour box
+                const pill = remPill(), box = pill && pill.closest('.wk-body');   // the hours; an all-day line has none
+                if (!pill) { closeRemPop(); return; }
+                const r = pill.getBoundingClientRect(), b = box && box.getBoundingClientRect();
+                if (b && (r.bottom <= b.top + 2 || r.top >= b.bottom - 2)) { closeRemPop(); return; }   // scrolled out of the hour box
                 const G = 8, GAP = 4, vw = document.documentElement.clientWidth;
                 const vv = window.visualViewport, vh = vv ? vv.offsetTop + vv.height : innerHeight;
                 pop.style.maxHeight = '';
@@ -2311,12 +2376,18 @@
                     // the day's reminders as ONE chip with their number where there are several (Doc, 30.11.2026: "Overkill"),
                     // in the place of the first one
                     const rems = here.filter(o => isRem(o.ev) && !o.ev.all_day);
-                    const slots = rems.length > 1 ? here.filter(o => !rems.includes(o) || o === rems[0]) : here;
-                    slots.slice(0, 3).forEach(o => shownOcc.set(o.key, o));   // for the hover preview (the chips take no taps)
+                    let slots = rems.length > 1 ? here.filter(o => !rems.includes(o) || o === rems[0]) : here;
+                    // several all-day entries: ONE slot for their line (allDayLine), first in the cell; its group lists them all
+                    const ad = here.filter(o => o.ev.all_day);
+                    if (ad.length > 1) {
+                        ad.forEach(o => shownOcc.set(o.key, o));
+                        slots = [{ line: allDayLine(d, ad, 'span') }].concat(slots.filter(o => !o.ev.all_day));
+                    }
+                    slots.slice(0, 3).forEach(o => { if (o.key) shownOcc.set(o.key, o); });   // for the hover preview (the chips take no taps)
                     html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(holidayNames(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
                         `<span class="n">${d.getDate()}</span>${bar}<span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
-                        slots.slice(0, 3).map(o => rems.length > 1 && o === rems[0]
+                        slots.slice(0, 3).map(o => o.line ? o.line : rems.length > 1 && o === rems[0]
                             ? `<span class="chip cr" data-keys="${esc(rems.map(r => r.key).join(' '))}">${ICON_BELL}<b class="rem-n">${rems.length}</b>Erinnerungen</span>`
                             : isRem(o.ev)
                             ? `<span class="chip cr" data-key="${esc(o.key)}">${ICON_BELL}${esc(K.hhmm(o.start) + ' ' + remTitle(o.ev.title))}</span>`
@@ -3809,6 +3880,9 @@
                 if (window.ResizeObserver) new ResizeObserver(placeSearch).observe($('searchField'));
                 addEventListener('resize', placeSearch);
                 if (window.visualViewport) visualViewport.addEventListener('resize', placeSearch);
+                // an open group's list stays at its chip when the page scrolls (the month, the all-day line) or the window changes
+                addEventListener('scroll', placeRemPop, { passive: true });
+                addEventListener('resize', placeRemPop);
                 $('searchBtn').onclick = () => showSearch($('searchPop').hidden);
                 $('searchClose').onclick = () => showSearch(false, true);
                 $('searchInput').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120); });
@@ -3909,7 +3983,7 @@
                 document.addEventListener('pointerdown', e => {
                     remPopSwallow = 0;
                     if (!remPopGrp || !e.target.closest) return;
-                    const pill = e.target.closest('[data-grp]');
+                    const pill = grpAt(e.target, e.clientX, e.clientY);
                     if (e.target.closest('#remPop') || (pill && pill === remPill())) return;
                     remPopSwallow = !pill && e.target.closest('.wk-body') ? Date.now() : 0;
                     closeRemPop();
@@ -3938,7 +4012,7 @@
                     const zm = e.target.closest('[data-zoom]');
                     if (zm) { setWkZoom(Number(zm.dataset.zoom)); return; }
                     if (e.target.closest('[data-fit]')) { fitWkRange(); return; }
-                    const grp = e.target.closest('[data-grp]');   // a group of reminders: its list (e.detail 0 = Enter / Space)
+                    const grp = grpAt(e.target, e.clientX, e.clientY);   // a group (reminders, an all-day line): its list (e.detail 0 = Enter / Space)
                     if (grp) { toggleRemPop(grp, e.detail === 0); return; }
                     const add = e.target.closest('[data-add]');
                     // a day name or date at the top of the week: a new all-day entry that day (Doc, 27.11.2026: "Wenn ich im
