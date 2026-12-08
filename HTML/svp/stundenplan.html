@@ -28,7 +28,9 @@
         data-gate-title="Stundenplan &middot; IBB Dresden"></script>
 </head>
 
-<body class="head-sticky">
+<!-- data-band-scroll: the nav band scrolls away, only the head and the
+     toolbar (data-stick) stay at the top (Doc, 08.12.2026) - svp-nav.js -->
+<body class="head-sticky" data-band-scroll>
     <header class="page-head">
         <div class="head-row">
             <div class="title-group">
@@ -39,7 +41,7 @@
     </header>
 
     <main class="svp-section">
-        <div class="tt-bar">
+        <div class="tt-bar" data-stick>
             <button class="tt-side-toggle" id="sidetoggle" type="button"
                 aria-controls="side" aria-expanded="true"
                 title="Liste der Lehrkräfte ein- oder ausblenden"><svg viewBox="0 0 28 28"
@@ -297,14 +299,56 @@
         // whatever the timetable's height (Doc, 25.08.). It is sticky, so its
         // top is stable; the list scrolls inside. Desktop only - on narrow
         // screens the box is a horizontal strip with its own rules.
+        // Since the toolbar sticks (08.12.2026) the box stops below it, so it
+        // grows while the page scrolls up to that line. Computed from where
+        // the box would stand (its flow place or its sticky line), never from
+        // its current rect - that one is shifted by sticky itself and would
+        // feed back. It never reaches past the plan beside it either: sticky
+        // would then push it up under the toolbar.
         function syncSide() {
             const side = document.getElementById('side');
-            if (window.innerWidth > 900) {
-                side.style.height = (window.innerHeight - side.getBoundingClientRect().top - 16) + 'px';
-            } else {
-                side.style.height = '';
+            if (window.innerWidth <= 900) { side.style.height = ''; return; }
+            const main = side.parentElement.querySelector('.tt-mainarea');
+            const flowTop = side.parentElement.getBoundingClientRect().top;
+            const restH = window.innerHeight - 16 - (flowTop + window.scrollY);
+            if (!main || main.offsetHeight <= restH) {        // short plan: as before
+                side.style.height = restH + 'px';
+                return;
             }
+            const boxTop = Math.max(flowTop, parseFloat(getComputedStyle(side).top) || 0);
+            const bottom = Math.min(window.innerHeight - 16, main.getBoundingClientRect().bottom);
+            side.style.height = Math.max(120, bottom - boxTop) + 'px';
         }
+
+        /* One page scroll, head + toolbar stuck on top (Doc, 08.12.2026, see
+           stundenplan.css). The week gives up its sideways scroll box while
+           it fits, so its day heads can stick below the toolbar; the corner
+           above the time axis gets its ground once that row is stuck; the
+           staff box is re-fitted while scrolling, so it reaches the bottom
+           of the window stuck or not. */
+        function syncStuck() {
+            const grid = document.getElementById('grid');
+            const head = grid.querySelector('.tt-head');
+            grid.parentElement.classList.toggle('tt-stuck',
+                !!head && head.getBoundingClientRect().top - grid.getBoundingClientRect().top > 0.5);
+        }
+
+        function syncFit() {
+            const grid = document.getElementById('grid');
+            grid.parentElement.classList.toggle('tt-fits', grid.scrollWidth <= grid.clientWidth + 1);
+            syncStuck();
+        }
+
+        let scrollFrame = 0;
+        window.addEventListener('scroll', function () {
+            if (scrollFrame) return;
+            scrollFrame = requestAnimationFrame(function () {
+                scrollFrame = 0;
+                syncSide();
+                syncStuck();
+            });
+        }, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(syncFit).observe(document.getElementById('grid'));
 
         // With the conflicts filter on, the staff box lists only people who
         // have a clash this week (same rule as their person view: any overlap),
@@ -361,6 +405,7 @@
 
         function render(data, selected) {
             syncSide();
+            requestAnimationFrame(syncFit);     // once the new week is built
             const mode = PROPOSAL && PROPOSAL.week === CURRENT ? PROPOSAL_MODE : null;
             const all = mode === 'full' ? PROPOSAL.lessons : mode === 'diff' ? PROPOSAL.diff : (data.lessons || []);
             all.forEach((l, i) => { l._i = i; });          // tile -> plan index, for manual drag

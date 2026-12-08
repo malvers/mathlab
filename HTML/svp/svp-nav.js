@@ -1286,14 +1286,34 @@
        Schirm umbricht. Die Planseiten haben dafuer ihre eigene Huelle
        (.plan-sticky), die auch das Laufband traegt - sie bauen diese hier
        nicht. */
+    /* A page can let the band scroll away and keep only its own head plus the
+       data-stick rows (Doc, 08.12.2026, Stundenplan: "Alles, was oben ...
+       bis Stundenplan, soll wegscrollen, aber Stundenplan selbst soll dann
+       bleiben"): <body class="head-sticky" data-band-scroll>. The band then
+       stays in front of the wrapper instead of inside it.
+
+       The wrapper's height goes to --svp-stick-h on <html>, so sticky rows
+       further down (the timetable's day heads, its staff box) can stop right
+       below it instead of sliding under it. */
     if (document.body.classList.contains('head-sticky')) {
         const top = document.createElement('div');
         top.className = 'svp-sticktop';
-        document.body.insertBefore(top, band);
-        top.appendChild(band);
+        if (document.body.hasAttribute('data-band-scroll')) {
+            top.classList.add('no-band');
+            band.after(top);
+        } else {
+            document.body.insertBefore(top, band);
+            top.appendChild(band);
+        }
         const kopf = document.querySelector('header.page-head');
         if (kopf) top.appendChild(kopf);
         document.querySelectorAll('[data-stick]').forEach(el => top.appendChild(el));
+        const syncStickH = function () {
+            document.documentElement.style.setProperty('--svp-stick-h', top.offsetHeight + 'px');
+        };
+        syncStickH();
+        if (window.ResizeObserver) new ResizeObserver(syncStickH).observe(top);
+        else window.addEventListener('resize', syncStickH);
     }
 
     /* Neuigkeiten-Laufband direkt ueber dem Seitenkopf (Doc, 21.09.2026:
