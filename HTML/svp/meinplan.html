@@ -34,7 +34,9 @@
     </script>
 </head>
 
-<body>
+<!-- data-band-scroll: the nav band scrolls away, the head and the week bar
+     (data-stick) stay at the top, as on stundenplan.html (Doc, 08.12.2026) -->
+<body class="head-sticky" data-band-scroll>
     <header class="page-head">
         <div class="head-row">
             <div class="title-group mp-who">
@@ -47,7 +49,7 @@
     </header>
 
     <main class="svp-section">
-        <div class="mp-bar">
+        <div class="mp-bar" data-stick>
             <button class="mp-nav" id="prev" type="button" aria-label="Vorige Woche"></button>
             <div class="mp-week" id="week">&nbsp;</div>
             <button class="mp-nav" id="next" type="button" aria-label="Nächste Woche"></button>
@@ -198,7 +200,7 @@
             const height = laneH + (endMin - startMin) * scale;
             const y = m => laneH + (m - startMin) * scale;
 
-            const html = ['<div></div>'];
+            const html = ['<div class="tt-corner"></div>'];   // corner above the time axis
             const todayKey = +ymdKey(new Date());
             dates.forEach((d, i) => {
                 html.push('<div class="tt-head' + (d === todayKey ? ' today' : '') + '">' +
@@ -326,6 +328,7 @@
             if (i >= 0 && WEEKS[i + delta]) showWeek(WEEKS[i + delta]);
         }
 
+        SvpTimetable.stickHeads($('days'));   // day heads stop below the sticky week bar
         $('prev').addEventListener('click', () => step(-1));
         $('next').addEventListener('click', () => step(1));
         $('today').addEventListener('click', () => showWeek(startWeek()));

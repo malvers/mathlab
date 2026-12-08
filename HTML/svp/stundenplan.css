@@ -103,40 +103,8 @@
     min-width: 0;
 }
 
-/* --- one page scroll: head + toolbar stick, the plan scrolls below ---------
-   Doc, 08.12.2026: the band scrolls away, "Stundenplan" with its toolbar stays
-   (svp-nav.js, data-band-scroll + data-stick). The day heads stop right below
-   that block. A sticky element only sticks to the window if no ancestor is a
-   scroll box - .tt-wrap is one (overflow-x: auto, for the narrow case). So
-   while the week fits, the script sets .tt-fits and the box stops scrolling;
-   only a grid wider than its card keeps the sideways scroll (heads then ride
-   with the plan, as before). */
-.tt-wrap.tt-fits { overflow-x: visible; }
-
-/* Only then: inside the sideways scroll box the offset would count from the
-   box's own top and push the heads down into the plan. */
-.tt-wrap.tt-fits .tt-grid > .tt-head,
-.tt-wrap.tt-fits .tt-grid > .tt-corner {
-    top: var(--svp-stick-h, 0px);
-}
-
-/* The corner stays with the day heads. It has no ground of its own (the first
-   axis label hangs half into it) - only once the row is stuck does it get the
-   card colour, so the times scrolling by vanish under it like the lessons. */
-.tt-wrap.tt-fits .tt-grid > .tt-corner {
-    position: sticky;
-    z-index: 3;
-}
-
-.tt-wrap.tt-stuck .tt-grid > .tt-corner {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-}
-
-@media print {
-    .tt-grid > .tt-head,
-    .tt-grid > .tt-corner { position: static; }
-}
+/* Head + toolbar stick, the day heads stop below them: the shared rules for
+   that live in svp-timetable.css (also used by meinplan.html). */
 
 /* Weggeklappte Namensliste: der Plan bekommt die volle Breite. Nur display:none
    - die Buttons darin bleiben im DOM, damit eine gewählte Person und der

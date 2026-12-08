@@ -320,35 +320,19 @@
             side.style.height = Math.max(120, bottom - boxTop) + 'px';
         }
 
-        /* One page scroll, head + toolbar stuck on top (Doc, 08.12.2026, see
-           stundenplan.css). The week gives up its sideways scroll box while
-           it fits, so its day heads can stick below the toolbar; the corner
-           above the time axis gets its ground once that row is stuck; the
-           staff box is re-fitted while scrolling, so it reaches the bottom
-           of the window stuck or not. */
-        function syncStuck() {
-            const grid = document.getElementById('grid');
-            const head = grid.querySelector('.tt-head');
-            grid.parentElement.classList.toggle('tt-stuck',
-                !!head && head.getBoundingClientRect().top - grid.getBoundingClientRect().top > 0.5);
-        }
-
-        function syncFit() {
-            const grid = document.getElementById('grid');
-            grid.parentElement.classList.toggle('tt-fits', grid.scrollWidth <= grid.clientWidth + 1);
-            syncStuck();
-        }
-
+        /* One page scroll, head + toolbar stuck on top (Doc, 08.12.2026). The
+           day heads stop below it (SvpTimetable.stickHeads, svp-timetable.js
+           and .css - shared with meinplan.html); the staff box is re-fitted
+           while scrolling, so it reaches the bottom of the window stuck or not. */
+        SvpTimetable.stickHeads(document.getElementById('grid'));
         let scrollFrame = 0;
         window.addEventListener('scroll', function () {
             if (scrollFrame) return;
             scrollFrame = requestAnimationFrame(function () {
                 scrollFrame = 0;
                 syncSide();
-                syncStuck();
             });
         }, { passive: true });
-        if (window.ResizeObserver) new ResizeObserver(syncFit).observe(document.getElementById('grid'));
 
         // With the conflicts filter on, the staff box lists only people who
         // have a clash this week (same rule as their person view: any overlap),
@@ -405,7 +389,6 @@
 
         function render(data, selected) {
             syncSide();
-            requestAnimationFrame(syncFit);     // once the new week is built
             const mode = PROPOSAL && PROPOSAL.week === CURRENT ? PROPOSAL_MODE : null;
             const all = mode === 'full' ? PROPOSAL.lessons : mode === 'diff' ? PROPOSAL.diff : (data.lessons || []);
             all.forEach((l, i) => { l._i = i; });          // tile -> plan index, for manual drag

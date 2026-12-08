@@ -195,8 +195,36 @@
         return el;
     }
 
+    /* Day heads that stop below the page's sticky head (Doc, 08.12.2026; CSS in
+       svp-timetable.css). The one DOM helper in here, shared by both pages:
+       .tt-fits while the week fits its card (the sideways scroll box goes, so
+       the heads can stick to the window), .tt-stuck while the head row is
+       stuck (the corner above the time axis then gets its ground). Follows
+       every re-render of the grid and every change of its width. */
+    function stickHeads(grid) {
+        const wrap = grid.parentElement;
+        const stuck = function () {
+            const head = grid.querySelector('.tt-head');
+            wrap.classList.toggle('tt-stuck',
+                !!head && head.getBoundingClientRect().top - grid.getBoundingClientRect().top > 0.5);
+        };
+        const fit = function () {
+            wrap.classList.toggle('tt-fits', grid.scrollWidth <= grid.clientWidth + 1);
+            stuck();
+        };
+        let frame = 0;
+        const later = function () {          // at most once per frame, for scroll and re-render alike
+            if (!frame) frame = requestAnimationFrame(function () { frame = 0; fit(); });
+        };
+        window.addEventListener('scroll', later, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(grid);
+        if (window.MutationObserver) new MutationObserver(later).observe(grid, { childList: true });
+        fit();
+    }
+
     root.SvpTimetable = {
         PX_PER_MIN, toMin, hhmm, parseYmd, isBanner,
         HUES, SUBJECT_HUE, hueOf, jahrgangOf, overlaps, mergeRuns, layoutColumns, terminKey, terminTile,
+        stickHeads,
     };
 })(window);
