@@ -3545,6 +3545,17 @@
            it - iOS fires this and nothing else when the tab goes away */
         window.addEventListener('pagehide', () => { flushAll(); });
 
+        /* Logged in on notes.html in another tab or window, or the session ran out: what Doc may do on
+           the cards changes (correct a taken name, Bearbeiten, Entsperren). The page used to see that only
+           after a reload or a tab switch (Doc, 09.12.2026: "warum kann ich die Namen nicht ändern?") -
+           now svp-auth.js says so and the cards are drawn again. */
+        window.addEventListener('svp-auth-change', (e) => {
+            const on = !!(e.detail && e.detail.loggedIn);
+            setStatus(on ? 'Angemeldet — Namen lassen sich jetzt ändern.'
+                : 'Nicht mehr angemeldet — oben rechts „Login“, dann lassen sich Namen wieder ändern.', !on);
+            refresh();
+        });
+
         /* A whole class signs up at the same minute, all sitting on the page.
            Without polling a slot taken elsewhere stays writable here until the
            tab is switched - so the field is only closed AFTER the overwrite was

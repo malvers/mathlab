@@ -850,6 +850,10 @@
         location.reload();
     });
     renderAuthPill();
+    /* logged in on notes.html in another tab, or the session ran out (svp-auth.js 'svp-auth-change'):
+       the pill follows without a reload */
+    window.addEventListener('svp-auth-change', renderAuthPill);
+    window.addEventListener('storage', function (e) { if (e.key === 'svp-session' || e.key === null) renderAuthPill(); });
     /* Doc, 09.09.2026: "logout/in ganz rechts" - der Auth-Knopf schliesst die
        Reihe ab und wird deshalb erst nach QR und Farbschema angehaengt. */
 

@@ -12,10 +12,24 @@
     let session = null;
     try { session = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { session = null; }
 
+    /* Pages that give a logged-in Doc more (the talk cards, the Login/Logout pill of svp-nav.js) redraw the
+       moment the login state changes - a login on notes.html in another tab or window, a session that ran
+       out - instead of only after a reload (Doc, 09.12.2026: "warum kann ich die Namen nicht ändern?").
+       Fired on window as 'svp-auth-change', detail { loggedIn }, only when the state flips - a mere token
+       refresh stays quiet. */
+    let announced = !!(session && session.refresh_token);
+    function announce() {
+        const now = !!(session && session.refresh_token);
+        if (now === announced) return;
+        announced = now;
+        try { window.dispatchEvent(new CustomEvent('svp-auth-change', { detail: { loggedIn: now } })); } catch (e) { }
+    }
+
     function storeSession(s) {
         session = s;
         if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
         else localStorage.removeItem(SESSION_KEY);
+        announce();
     }
 
     /* Several tabs share one session, and Supabase rotates the refresh token: each one is good for a single refresh.
@@ -30,7 +44,12 @@
     function syncSession() {
         const s = storedSession();
         if (s && s.refresh_token && (!session || s.refresh_token !== session.refresh_token)) session = s;
+        announce();
     }
+    /* a login (or a refresh) in another tab or window lands here at once, not only at this tab's next read */
+    window.addEventListener('storage', (e) => {
+        if (e.key === SESSION_KEY || e.key === null) syncSession();
+    });
     const isFresh = s => !!(s && s.access_token && s.expires_at && Date.now() / 1000 < s.expires_at - 60);
 
     let refreshing = null;   // the refresh running in this tab - everyone who needs a token meanwhile waits for it
