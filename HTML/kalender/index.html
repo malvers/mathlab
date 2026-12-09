@@ -535,6 +535,10 @@
         /* the same side columns as the week, so the arrows stay in place when Doc switches (Doc, 09.11.2026: "bitte auch") */
         .mo { padding: 8px 0 6px; }
         .mo-cell.row1 { grid-column-start: 2; }   /* each row starts after the left side column (renderMonth marks its first day) */
+        .mo-zoom { display: none; }
+        /* the left column: each row's calendar week, in the type of the week's hour labels, at the height of the day numbers
+           (Doc, 09.12.2026: "als Y-Maßstab sind die Kalenderwochen") */
+        .mo-kw { grid-column: 1; align-self: start; padding: 13px 6px 0 0; text-align: right; font: 500 10px Orbitron, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
         /* where the Sunday column has room beside its date (week) and its name (month), the forward arrow moves into it,
            its right edge flush with the table's right edge, and the right side column goes - the air on the right is the
            12px of 07.11. again; narrower it keeps its own column, there it would cover the date or the day name
@@ -549,14 +553,18 @@
             .wk-sep i { margin-right: 0; }
             /* the last day (Sunday, or Friday / Saturday with the weekend hidden: the child before the forward arrow) placed
                by hand too, into the last column, else the grid pushes it into a second row */
-            .wk-head > :nth-last-child(2), .wk-head .nav-col[data-side="1"], .mo-head > :nth-last-child(2), .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
+            .wk-head > :nth-last-child(2), .wk-head .nav-col[data-side="1"], .mo-head > span:last-of-type, .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
             .wk-head .nav-col[data-side="1"], .mo-head .nav-col[data-side="1"] { justify-self: end; }
             /* the back arrow the same way on the left: into the Monday column, its left edge on the table's left line
                (Doc, 13.11.2026: "das Dreieck nach links bitte auch bündig machen wie das rechte"); Monday (2nd child)
                shares the cell, Tuesday starts in column 3 so the auto-placement does not fill the empty hour column */
-            .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"], .mo-head > :nth-child(2), .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
+            .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"], .mo-head > span:first-of-type, .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
             .wk-head .nav-col[data-side="-1"], .mo-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
-            .wk-head > :nth-child(3), .mo-head > :nth-child(3) { grid-column-start: 3; }
+            .wk-head > :nth-child(3), .mo-head > span:nth-of-type(2) { grid-column-start: 3; }   /* the month by type: its head ends with the zoom box */
+            /* the month's F, + and - (renderMonth) in the head's left column, free here (the back arrow stands in the Monday
+               column), at its bottom - right above the calendar weeks, as the week has them above its hours; the rows take
+               their zoomed height (--mo-row). Narrower (and on the phone held across) the arrows hold that column: no zoom there */
+            .mo-zoom { display: block; grid-area: 1 / 1; align-self: end; position: relative; height: 54px; margin-bottom: 4px; }
         }
         /* there the hamburger shares the Monday / Sunday column as well, beside the day name: where the columns are
            still narrow it would touch the name or its sunrise (measured head-less up to about 1250px of card), so it
@@ -565,7 +573,7 @@
             .wk-head .nav-col, .mo-head .nav-col { gap: 22px; }
         }
         .mo-cell {
-            display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; min-height: 92px; padding: 4px 3px;
+            display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; min-height: var(--mo-row, 92px); padding: 4px 3px;
             border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; text-align: left; border-radius: 0;
         }
         .mo-cell .n {
@@ -1150,6 +1158,7 @@
             /* the month's rows lower, so more of the six weeks shows at once */
             .mo-cell { min-height: 52px; padding: 2px 3px; gap: 2px; }
             .mo-cell .n { width: 24px; height: 24px; font-size: 12px; line-height: 24px; }
+            .mo-kw { padding-top: 9px; }
             /* Tag: the "Als Nächstes" card no larger than upright - its type follows the width, which turning enlarges */
             .hero { padding-top: 12px; padding-bottom: 12px; }
             .hero-count { margin-top: 8px; font-size: 28px; }
@@ -1958,6 +1967,15 @@
                 if (days < 1) return 'in ' + Math.round(min / 60) + ' Std';
                 return 'in ' + days + ' Tagen';
             }
+            /* a timed entry on one day of its run (Doc, 09.12.2026: "da darf nicht 19 Uhr stehen, da muss das Ende stehen am
+               nächsten Tag, wenn der Termin am vorigen beginnt"): within one day its start and end as before; the day it starts
+               only its start, the day it ends "bis" its end, a whole day in between no time at all. [first, second]: second
+               only where an end belongs beside the start (one day) */
+            function dayTimes(o, day) {
+                const d0 = K.startOfDay(day), d1 = K.addDays(d0, 1);
+                if (o.start >= d0) return [K.hhmm(o.start), o.end <= d1 ? K.hhmm(o.end) : ''];
+                return [o.end < d1 ? 'bis ' + K.hhmm(o.end) : '', ''];
+            }
             function timeText(occ) {
                 if (occ.ev.all_day) {
                     const last = K.addDays(occ.end, -1);
@@ -1996,14 +2014,17 @@
                 hero.onclick = e => { if (!e.target.closest('a.svp-pill')) openOcc(next); };   // the SVP button is a link of its own
             }
 
-            const evRow = (occ, now) => {
+            const evRow = (occ, now, day) => {
                 const rem = isRem(occ.ev);
                 const past = occ.end <= now, cur = !rem && occ.start <= now && occ.end > now;
                 const last = K.addDays(occ.end, -1);
                 const t = occ.ev.all_day
                     ? `<div class="t"><span class="allday">${K.sameDay(occ.start, last) ? 'ganz-<br>tägig' : 'bis<br>' + last.getDate() + '.' + (last.getMonth() + 1) + '.'}</span></div>`
                     : rem ? `<div class="t"><b>${K.hhmm(occ.start)}</b><small>${ICON_BELL}</small></div>`   // a moment: no end time
-                    : `<div class="t"><b>${K.hhmm(occ.start)}</b><small>${K.hhmm(occ.end)}</small></div>`;
+                    : !day || K.sameDay(occ.start, new Date(+occ.end - 1)) ? `<div class="t"><b>${K.hhmm(occ.start)}</b><small>${K.hhmm(occ.end)}</small></div>`
+                    // over midnight (dayTimes): the first day its start and the last date, then "bis" its end, between whole days
+                    : (([a], e) => occ.start >= K.startOfDay(day) ? `<div class="t"><b>${a}</b><small>bis ${e.getDate()}.${e.getMonth() + 1}.</small></div>`
+                        : `<div class="t"><span class="allday">${a ? 'bis<br>' + a.slice(4) : 'ganz-<br>tägig'}</span></div>`)(dayTimes(occ, day), new Date(+occ.end - 1));
                 const meta = [];
                 if (occ.ev.location) meta.push(ICON_PLACE + esc(occ.ev.location));
                 if (occ.ev.rrule) meta.push(ICON_REPEAT + 'wiederholt sich');
@@ -2028,14 +2049,14 @@
                         `<span>${esc(remTitle(o.ev.title))}${srcMark(o.ev)}</span></div>`).join('') + '</div></li>';
             };
             /* a day's rows: reminders that follow each other in the list within REM_LIST_JOIN of the first share a card */
-            function dayRows(occs, now) {
+            function dayRows(occs, now, day) {
                 const rows = [];
                 for (let i = 0; i < occs.length; i++) {
                     let j = i + 1;
                     if (isRem(occs[i].ev) && !occs[i].ev.all_day) {
                         while (j < occs.length && isRem(occs[j].ev) && !occs[j].ev.all_day && occs[j].start - occs[i].start <= REM_LIST_JOIN) j++;
                     }
-                    rows.push(j - i > 1 ? remGroupRow(occs.slice(i, j), now) : evRow(occs[i], now));
+                    rows.push(j - i > 1 ? remGroupRow(occs.slice(i, j), now) : evRow(occs[i], now, day));
                     i = j - 1;
                 }
                 return rows.join('');
@@ -2048,7 +2069,7 @@
                     (briefDay(day, now) ? `<button type="button" class="brief" data-brief="${K.ymd(day)}" title="Briefing ${esc(longDay(day))}" aria-label="Briefing ${esc(longDay(day))}">${ICON_BRIEF}</button>` : '') +
                     `<h2 class="pill">${esc(rel || dayLabel(day))}</h2>${rel ? `<span class="sub">${esc(longDay(day))}</span>` : ''}` +
                     (addBtn ? `<button class="add" type="button" data-add="${K.ymd(day)}" aria-label="Termin an diesem Tag">${ICON_ADD}</button>` : '') +
-                    `</div><ul class="evs">${dayRows(occs, now)}</ul></section>`;
+                    `</div><ul class="evs">${dayRows(occs, now, day)}</ul></section>`;
             }
 
             function renderAgenda(now) {
@@ -2112,7 +2133,7 @@
                 }
                 html += WK_SEP + '<div class="wk-frame"><div class="wk-lines" aria-hidden="true"><div></div>' +
                     vis.map(d => `<div class="${K.sameDay(d, now) ? 'today' : ''}${isGreenDay(d) ? ' holiday' : ''}"></div>`).join('') + '</div>' +
-                    `<div class="wk-body"><div class="wk-grid" data-h0="${h0}"><div class="wk-hours"><div class="wk-zoom"><div class="wk-zoom-in"><button type="button" class="icon wk-zoom-btn" data-fit="1" title="Einpassen (F)" aria-label="Einpassen (F)" aria-keyshortcuts="F"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">F</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="1" title="Stunden größer" aria-label="Stunden größer"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">+</span></button><button type="button" class="icon wk-zoom-btn" data-zoom="-1" title="Stunden kleiner" aria-label="Stunden kleiner"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">&minus;</span></button></div></div>` + [...Array(H)].map((_, i) => `<div><span>${String(h0 + i).padStart(2, '0')}</span>${i === H - 1 ? `<span class="end">${h0 + H}</span>` : ''}</div>`).join('') + '</div>';
+                    `<div class="wk-body"><div class="wk-grid" data-h0="${h0}"><div class="wk-hours"><div class="wk-zoom">${ZOOM_IN('Stunden größer', 'Stunden kleiner')}</div>` + [...Array(H)].map((_, i) => `<div><span>${String(h0 + i).padStart(2, '0')}</span>${i === H - 1 ? `<span class="end">${h0 + H}</span>` : ''}</div>`).join('') + '</div>';
                 let lo = Infinity, hi = -Infinity;   // the earliest start / latest end drawn, minutes after 0:00
                 // a reminder's pill is REM_PX high at every zoom: in minutes at the hour height fitWeek will set (another
                 // one draws the week again, fitWeek), and those closer than REM_JOIN pixels to a group's pill join it
@@ -2167,7 +2188,7 @@
                         const left = `calc(${room} * ${(x.lane / x.lanes).toFixed(4)} + 1px)`, width = `calc(${room} * ${(1 / x.lanes).toFixed(4)} - 2px)`;
                         // no title tooltip: with a real pointer the hover preview shows all of it (showPreview)
                         col += `<div class="wk-ev c${colorOf(x.o.ev)}${x.o.end <= now ? ' past' : ''}${isOff(x.o) ? ' off' : ''}${x.em - x.sm <= 30 ? ' short' : ''}" data-key="${esc(x.o.key)}" style="top:${top};height:${height};left:${left};width:${width}">` +
-                            `<small>${K.hhmm(x.o.start)}–${K.hhmm(x.o.end)}${srcMark(x.o.ev)}</small>${esc(x.o.ev.title)}</div>`;
+                            `<small>${(t => t[1] ? t[0] + '–' + t[1] : t[0])(dayTimes(x.o, d))}${srcMark(x.o.ev)}</small>${esc(x.o.ev.title)}</div>`;
                     }
                     for (const g of groups) {
                         const o0 = g.list[0], when = K.hhmm(o0.start);
@@ -2208,6 +2229,12 @@
             const STEP_BTN = d => `<div class="nav-col" data-side="${d}">` +
                 `<button type="button" class="icon nav-menu" data-menu="${d}" title="Ansicht" aria-label="Ansicht" aria-haspopup="dialog" aria-controls="hideMenu" aria-expanded="${menuSide === d}">${ICON_MENU}</button>` +
                 `<button type="button" class="icon nav-step" data-step="${d}" aria-label="${view === 'week' ? (d < 0 ? 'Vorige Woche' : 'Nächste Woche') : (d < 0 ? 'Voriger Monat' : 'Nächster Monat')}">${TRI(d)}</button></div>`;
+            /* F, + and - at the top of the left column: the week's hours, the month's week rows (Doc, 09.12.2026: "Beim Monat,
+               da bitte auch die Tasten Plus, Minus und F hin") - one set of buttons, the click goes by the view */
+            const ZOOM_IN = (more, less) => '<div class="wk-zoom-in">' +
+                '<button type="button" class="icon wk-zoom-btn" data-fit="1" title="Einpassen (F)" aria-label="Einpassen (F)" aria-keyshortcuts="F"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">F</span></button>' +
+                `<button type="button" class="icon wk-zoom-btn" data-zoom="1" title="${more}" aria-label="${more}"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">+</span></button>` +
+                `<button type="button" class="icon wk-zoom-btn" data-zoom="-1" title="${less}" aria-label="${less}"><span class="sizer" aria-hidden="true">08</span><span class="glyph" aria-hidden="true">&minus;</span></button></div>`;
             // zoom factor on top of the fitted hour height (+ / - in the corner of the week head), kept across reloads
             const WK_ZOOM_KEY = 'doccal.wkzoom', WK_ZOOM_MIN = 0.4, WK_ZOOM_MAX = 4, WK_ZOOM_STEP = 1.25, WK_HOUR_MIN = 22, WK_HOUR_MAX = 200;
             let wkZoom = 1;
@@ -2244,6 +2271,41 @@
                 try { localStorage.setItem(WK_ZOOM_KEY, String(wkZoom)); } catch (e) { }
                 wkTop = a;
                 fitWeek();
+            }
+            /* the month's rows: + / - make every week row higher / lower (room for more or fewer entries a day), F fits the
+               six rows into the window from the grid down; kept across reloads like the week's zoom. Only where the
+               buttons show (a card of 800px and more, not the phone held across) - elsewhere the rows stay as they were */
+            const MO_ZOOM_KEY = 'doccal.mozoom', MO_ROW = 92, MO_ROW_MIN = 56, MO_ROW_MAX = 400;
+            let moZoom = 1;
+            try { const z = parseFloat(localStorage.getItem(MO_ZOOM_KEY)); if (z >= MO_ROW_MIN / MO_ROW && z <= MO_ROW_MAX / MO_ROW) moZoom = z; } catch (e) { }
+            const moRowOf = z => Math.min(MO_ROW_MAX, Math.max(MO_ROW_MIN, Math.round(MO_ROW * z)));
+            const PHONE_ACROSS = matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');   // as the CSS block
+            const moZoomable = () => $('mo').clientWidth >= 800 && !PHONE_ACROSS.matches;   // = @container kal (min-width: 800px)
+            function saveMoZoom(z) {
+                moZoom = Math.min(MO_ROW_MAX / MO_ROW, Math.max(MO_ROW_MIN / MO_ROW, z));
+                try { localStorage.setItem(MO_ZOOM_KEY, String(moZoom)); } catch (e) { }
+            }
+            function setMoZoom(dir) {
+                const z = moZoom * (dir > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP);
+                if (moRowOf(z) === moRowOf(moZoom)) return;
+                saveMoZoom(z);
+                render();
+            }
+            function fitMonth() {
+                const grid = $('mo').querySelector('.mo-grid');
+                if (!grid || $('vMonth').hidden || !moZoomable()) return;
+                window.scrollTo(0, 0);
+                const rows = grid.querySelectorAll('.mo-cell.row1').length || 6;
+                const room = innerHeight - grid.getBoundingClientRect().top - 17;   // 17 = card padding + border + the 6px gap, as the week
+                // a row may grow past its height (a holiday bar, the lessons' mark, "+N"): a few rounds, each a little lower
+                let row = Math.floor(room / rows);
+                for (let i = 0; i < 4; i++) {
+                    saveMoZoom(row / MO_ROW);
+                    render();
+                    const over = $('mo').querySelector('.mo-grid').getBoundingClientRect().height - room;
+                    if (over <= 1 || moRowOf(moZoom) <= MO_ROW_MIN) break;
+                    row = moRowOf(moZoom) - Math.ceil(over / rows);
+                }
             }
             let wkTop = WK_FROM;   // the hour whose line sits WK_LABEL below the top of the box
             function fitWeek() {
@@ -2382,7 +2444,11 @@
                 shownOcc = new Map();
                 const vis = cells.filter(dayShown);   // without the hidden Saturday / Sunday columns
                 const cols = [1, 2, 3, 4, 5, 6, 0].filter((_, i) => dayShown(cells[i]));
-                let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span class="wk-dayname mo-dayname"><span class="dn">${dayName(i)}</span><b aria-hidden="true"></b></span>`).join('') + STEP_BTN(1) + '</div><div class="mo-grid">';
+                const zoom = moZoomable(), row = zoom ? moRowOf(moZoom) : MO_ROW;
+                // the entries a day shows before "+N": 3 at the usual height, more or fewer with the rows' zoom
+                const nShow = zoom && row !== MO_ROW ? Math.max(1, Math.floor((row - 32) / 20)) : 3;
+                let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span class="wk-dayname mo-dayname"><span class="dn">${dayName(i)}</span><b aria-hidden="true"></b></span>`).join('') + STEP_BTN(1) +
+                    `<div class="mo-zoom">${ZOOM_IN('Wochen höher', 'Wochen niedriger')}</div></div><div class="mo-grid">`;
                 vis.forEach((d, i) => {
                     const here = occs.filter(o => o.start < K.addDays(d, 1) && o.end > d);
                     const row1 = d.getDay() === cols[0];   // a row's first day: the bar starts again here
@@ -2400,20 +2466,28 @@
                         ad.forEach(o => shownOcc.set(o.key, o));
                         slots = [{ line: allDayLine(d, ad, 'span') }].concat(slots.filter(o => !o.ev.all_day));
                     }
-                    slots.slice(0, 3).forEach(o => { if (o.key) shownOcc.set(o.key, o); });   // for the hover preview (the chips take no taps)
+                    slots.slice(0, nShow).forEach(o => { if (o.key) shownOcc.set(o.key, o); });   // for the hover preview (the chips take no taps)
+                    // the row's calendar week in the left column, where the week has its hours (Doc: "als Y-Maßstab sind die Kalenderwochen")
+                    if (d.getDay() === cols[0]) html += `<span class="mo-kw" aria-hidden="true">${K.isoWeek(d)}</span>`;
                     html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(holidayNames(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
                         `<span class="n">${d.getDate()}</span>${bar}<span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
-                        slots.slice(0, 3).map(o => o.line ? o.line : rems.length > 1 && o === rems[0]
+                        slots.slice(0, nShow).map(o => o.line ? o.line : rems.length > 1 && o === rems[0]
                             ? `<span class="chip cr" data-keys="${esc(rems.map(r => r.key).join(' '))}">${ICON_BELL}<b class="rem-n">${rems.length}</b>Erinnerungen</span>`
                             : isRem(o.ev)
                             ? `<span class="chip cr" data-key="${esc(o.key)}">${ICON_BELL}${esc(K.hhmm(o.start) + ' ' + remTitle(o.ev.title))}</span>`
-                            : `<span class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc((o.ev.all_day ? '' : K.hhmm(o.start) + ' ') + o.ev.title)}</span>`).join('') +
-                        (slots.length > 3 ? `<span class="plus">+${slots.length - 3}</span>` : '') +
+                            : `<span class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc((o.ev.all_day || !dayTimes(o, d)[0] ? '' : dayTimes(o, d)[0] + ' ') + o.ev.title)}</span>`).join('') +
+                        (slots.length > nShow ? `<span class="plus">+${slots.length - nShow}</span>` : '') +
                         (school ? `<span class="chip cl">${LESSON_WORD}</span>` : '') + '</span></button>';
                 });
                 $('mo').style.setProperty('--wk-days', String(cols.length));
+                $('mo').style.setProperty('--mo-row', row + 'px');
                 $('mo').innerHTML = html + '</div>';
+                // dim + / - once the next step would not change the rows any more (F always works)
+                $('mo').querySelectorAll('.wk-zoom-btn[data-zoom]').forEach(b => {
+                    const z = moZoom * (Number(b.dataset.zoom) > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP);
+                    b.disabled = moRowOf(z) === row;
+                });
                 // the chosen day's appointments below the month
                 $('moDay').innerHTML = dayBox(selDay, occsIn(selDay, K.addDays(selDay, 1)), now, true);
             }
@@ -4053,8 +4127,8 @@
                     const stp = e.target.closest('[data-step]');
                     if (stp) { step(Number(stp.dataset.step)); return; }
                     const zm = e.target.closest('[data-zoom]');
-                    if (zm) { setWkZoom(Number(zm.dataset.zoom)); return; }
-                    if (e.target.closest('[data-fit]')) { fitWkRange(); return; }
+                    if (zm) { if (view === 'month') setMoZoom(Number(zm.dataset.zoom)); else setWkZoom(Number(zm.dataset.zoom)); return; }
+                    if (e.target.closest('[data-fit]')) { if (view === 'month') fitMonth(); else fitWkRange(); return; }
                     const grp = grpAt(e.target, e.clientX, e.clientY);   // a group (reminders, an all-day line): its list (e.detail 0 = Enter / Space)
                     if (grp) { toggleRemPop(grp, e.detail === 0); return; }
                     const add = e.target.closest('[data-add]');
@@ -4164,15 +4238,16 @@
                     e.preventDefault();
                     if (v !== view) setView(v);
                 });
-                // F fits the week's entries into the hour box, like the F over + and - (Doc, 30.11.2026) - only in the week,
+                // F fits the week's entries into the hour box, like the F over + and - (Doc, 30.11.2026), in the month the
+                // six week rows into the window (Doc, 09.12.2026) - only there,
                 // never while typing, not with a dialog open, not with Cmd / Ctrl / Alt (Cmd-F / Ctrl-F is the search)
                 document.addEventListener('keydown', e => {
                     if ((e.key || '').toLowerCase() !== 'f' || e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.defaultPrevented) return;
-                    if (view !== 'week' || $('main').hidden || !$('ed').hidden || !$('dlg').hidden || !$('settings').hidden || !$('qrDlg').hidden || !$('searchPop').hidden) return;
+                    if ((view !== 'week' && view !== 'month') || $('main').hidden || !$('ed').hidden || !$('dlg').hidden || !$('settings').hidden || !$('qrDlg').hidden || !$('searchPop').hidden) return;
                     const t = e.target;
                     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
                     e.preventDefault();
-                    fitWkRange();
+                    if (view === 'month') fitMonth(); else fitWkRange();
                 });
                 // "/" and Cmd-F / Ctrl-F open the search (Doc, 22.11.2026) - "/" never while typing, a second Cmd-F in the
                 // search field is the browser's own find again
