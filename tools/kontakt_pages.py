@@ -33,6 +33,8 @@ FILES = {
     'kontakt/icon-maskable-512.png': 'icon-maskable-512.png',   # the Android home-screen icon (gold on navy, 19.11.2026)
     'kontakt/apple-touch-icon.png': 'apple-touch-icon.png',
     'kontakt/favicon.svg': 'favicon.svg',               # the tab icon, cut to fill its square
+    'kontakt/tab-icon.svg': 'tab-icon.svg',             # the tab icon in use: symbol only, transparent (09.12.2026)
+    'kontakt/tab-icon-32.png': 'tab-icon-32.png',       # its bitmap twin for browsers without SVG favicons
     'kontakt/badge-96.png': 'badge-96.png',
     'kontakt/kontakt-k.mp3': 'kontakt-k.mp3',          # notification sound: Morse K ("bitte kommen"), Doc sets it on the phone
     'kontakt/kontakt-piep.mp3': 'kontakt-piep.mp3',    # notification sound Doc chose: four very short, quiet blips

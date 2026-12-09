@@ -8,7 +8,8 @@
     <meta name="theme-color" content="#08142a">
     <title>DocCal</title>
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" href="icons/tab-icon-32.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="icons/tab-icon.svg">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
     <!-- Doc's own Supabase account (shared SVP login): only that uid may read or write table calendar_event (RLS) -->
@@ -978,9 +979,12 @@
         .chip.ad-grp .ad-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         .chip.ad-grp .ad-n { flex: none; padding: 0 4px; border-radius: 999px; background: color-mix(in srgb, currentColor 20%, transparent); font: 700 10px/14px Orbitron, sans-serif; }
         .chip.ad-grp .ad-c { flex: none; margin-right: -1px; }   /* the birthdays' number: never shrinks (cake, number, word) */
-        /* too narrow for even "Geb…": the word goes, cake and number stay - no sliver of a letter (phone week) */
-        .chip.ad-grp:has(> .ad-c) { container-type: inline-size; }
-        @container (max-width: 52px) { .chip.ad-grp > .ad-c + .ad-t { display: none; } }
+        /* the word after it: whole wherever it fits, cut with "…" only where it really runs out of room (Doc, 09.12.2026:
+           "3 Geburtstage (Wort)" - a container query hid it in a column wide enough for it); where not even "Geb…" fits,
+           it drops to a second, hidden line (wrap after an empty first item) - cake and number stay, no sliver of a letter */
+        .chip.ad-grp .ad-w { display: flex; flex-wrap: wrap; height: 1lh; }
+        .chip.ad-grp .ad-w::before { content: ''; height: 1lh; }   /* line 1 a full line high, so line 2 lies below it */
+        .chip.ad-grp .ad-w > span { flex: 1 1 0; min-width: 2.9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .chip.ad-grp .ad-bd { display: inline-flex; align-items: center; gap: 2px; }   /* a holiday's line: its birthdays as cake + number */
         .chip.ad-grp .ad-bd svg { width: 10px; height: 10px; }
         .chip.ad-grp[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--text); }
@@ -1893,7 +1897,7 @@
                     ` data-grp="AD|${K.ymd(d)}" data-keys="${esc(list.map(o => o.key).join(' '))}" aria-label="${esc(label + ', aufklappen')}">` +
                     // the birthdays' own line: cake, number, word - only the word gives way in a narrow column, the number
                     // always stays (Doc, 09.12.2026: "bitte 3 Geburtstage nach der Torte" - the cake stood there alone)
-                    (group && !hol ? ICON_CAKE + `<span class="ad-c">${bdays.length}</span><span class="ad-t"> Geburtstage</span>`
+                    (group && !hol ? ICON_CAKE + `<span class="ad-c">${bdays.length}</span><span class="ad-t ad-w"> <span>Geburtstage</span></span>`
                         : `<span class="ad-t">${esc(name)}</span>`) +
                     (group && hol ? `<b class="ad-n ad-bd">${ICON_CAKE}${bdays.length}</b>` : '') + (more ? `<b class="ad-n">+${more}</b>` : '') + `</${tag}>`;
             }

@@ -34,6 +34,8 @@ FILES = {
     # the app's own icon (checklist), see todo/icons/icon.svg
     'todo/icons/icon.svg': 'icons/icon.svg',
     'todo/icons/favicon.svg': 'icons/favicon.svg',          # the tab icon, cut to fill its square
+    'todo/icons/tab-icon.svg': 'icons/tab-icon.svg',        # the tab icon in use: symbol only, transparent (09.12.2026)
+    'todo/icons/tab-icon-32.png': 'icons/tab-icon-32.png',  # its bitmap twin for browsers without SVG favicons
     'todo/icons/apple-touch-icon.png': 'icons/apple-touch-icon.png',
     'todo/icons/app-192.png': 'icons/app-192.png',
     'todo/icons/app-512.png': 'icons/app-512.png',
