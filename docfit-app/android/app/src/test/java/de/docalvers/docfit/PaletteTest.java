@@ -106,7 +106,10 @@ public class PaletteTest {
             assertTrue(k + " increased", contrast(p.scoreMid, p.card) >= 3);
             assertTrue(k + " high", contrast(p.alarm, p.card) >= 3);
             // "DocFit Start" / "DocFit Stopp" above the stopwatch and the digits at 00:00: near white / anthracite
-            assertTrue(k + " ready", contrast(p.phi, p.bg) >= 4.5);
+            // "Fertig ✓", the BP/glucose readings: phi as text. Hell keeps Doc's real phi on purpose (Doc, 09.12.2026:
+            // "echtes φ-Grün auch im hellen Design") - about 3:1 on white, so only the dark grounds promise 4.5
+            if (p.light) assertEquals(k + " real phi", 0xFF799E31, p.phi);
+            else assertTrue(k + " ready", contrast(p.phi, p.bg) >= 4.5);
             assertTrue(k + " command", contrast(p.commandInk, p.bg) >= 4.5);
             assertTrue(k + " zero", contrast(p.idleInk, p.bg) >= 4.5);
             assertTrue(k + " zero on card", contrast(p.idleInk, p.card) >= 4.5);

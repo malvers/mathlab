@@ -3938,7 +3938,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 r4 = new LinearLayout(this);
         tFat = tile(r1, "KÖRPERFETT", TileInfo.Key.FAT);
         tWater = tile(r1, "WASSER", TileInfo.Key.WATER);
-        tMuscle = tile(r2, "MUSKEL · SCHÄTZUNG", TileInfo.Key.MUSCLE);
+        tMuscle = tile(r2, "MUSKELMASSE", TileInfo.Key.MUSCLE);   // Doc, 09.12.2026: "Muskelmasse OHNE Schätzung"
         tBmi = tile(r2, "BMI", TileInfo.Key.BMI);
         tWaist = tile(r3, "BAUCH", TileInfo.Key.WAIST);
         tWhtr = tile(r3, "BAUCH/GRÖSSE", TileInfo.Key.WHTR);

@@ -37,9 +37,10 @@
       text: v('--text'), muted: v('--muted')
     };
   }
-  // Hell: each fast's own hue one step darker - the Blau/Grau colours are too pale on white (validated set, >= 3:1)
+  // Hell: each fast's own hue one step darker - the Blau/Grau colours are too pale on white (validated set, >= 3:1);
+  // phi green stays Doc's real #799E31 (Doc, 09.12.2026: "echtes φ-Grün auch im hellen Design", 3.1:1 on white)
   const LIGHT = {
-    '#E66767': '#E34948', '#3987E5': '#2A78D6', '#799E31': '#5C7A20', '#D55181': '#C2457E',
+    '#E66767': '#E34948', '#3987E5': '#2A78D6', '#D55181': '#C2457E',
     '#F5C242': '#B07A00', '#9085E9': '#6250D6', '#199E70': '#138A60'
   };
   function colorOf(f) {

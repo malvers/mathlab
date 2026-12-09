@@ -213,7 +213,7 @@
     // ---- Waage ----------------------------------------------------------------------------------------------------
 
     const TILES = [
-        ['fat', 'KÖRPERFETT'], ['water', 'WASSER'], ['muscle', 'MUSKEL · SCHÄTZUNG'], ['bmi', 'BMI'],
+        ['fat', 'KÖRPERFETT'], ['water', 'WASSER'], ['muscle', 'MUSKELMASSE'], ['bmi', 'BMI'],
         ['waist', 'BAUCH'], ['whtr', 'BAUCH/GRÖSSE'], ['hip', 'HÜFTE'], ['whr', 'BAUCH/HÜFTE']
     ];
 
@@ -1100,7 +1100,7 @@
         };
         const weigh = weighList().map(asW);   // newest first
         // fat and muscle side by side, as on the phone: both come from the scale's resistance
-        for (const [k, title] of [['weight', 'Gewicht'], ['fat', 'Körperfett'], ['muscle', 'Muskel (Schätzung)'],
+        for (const [k, title] of [['weight', 'Gewicht'], ['fat', 'Körperfett'], ['muscle', 'Muskelmasse'],
             ['waist', 'Bauch']]) {
             const ever = H.series(weigh, k, p), pts = T.since(ever, from), dec = H.decimals(k);
             card(title, ever, {

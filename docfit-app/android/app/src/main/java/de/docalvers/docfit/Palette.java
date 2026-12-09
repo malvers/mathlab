@@ -8,7 +8,8 @@ package de.docalvers.docfit;
  *   apart than in the svp (Doc, 20.11.2026: "Im Graumodus müsste sich der Hintergrund und die Cards noch ein bisschen
  *   mehr absetzen"): page #131315 instead of #1A1A1C, cards #2C2C30 instead of #252528 - contrast 1.33 instead of 1.14;
  * - "Hell" (key light, html.svp-light): white cards and dark text; orange as text would vanish on white, so lambda as
- *   text takes the svp blue (as in DocDo), the fills keep Doc's orange, softened like DocDo's pills (38 %).
+ *   text takes the svp blue (as in DocDo), the fills keep Doc's orange, softened like DocDo's pills (38 %); phi stays
+ *   Doc's real green #799E31 (Doc, 09.12.2026: "echtes φ-Grün auch im hellen Design"; white on it ~3.1:1, his call).
  * The one place for DocFit's colours - the screen (MainActivity) takes every colour from here; the fasting page has
  * the same three in its CSS (web/fasting/fasting.css) and gets the key through DocFitApp.theme().
  */
@@ -105,7 +106,7 @@ final class Palette {
         this.chipOnInk = chipOnInk;
         this.scoreLow = RED;
         this.scoreMid = light ? 0xFFB07A00 : ORANGE;
-        this.scoreHigh = light ? 0xFF5C7A20 : GREEN;
+        this.scoreHigh = GREEN;   // Doc's real phi in every scheme (Doc, 09.12.2026: "echtes φ-Grün auch im hellen Design")
         this.alarm = light ? RED : 0xFFE5533F;
         this.runInk = light ? CYAN_LIGHT : CYAN;
         this.idleInk = light ? ANTHRACITE : NEAR_WHITE;
@@ -120,7 +121,7 @@ final class Palette {
 
     static Palette of(String key) {
         if ("light".equals(key)) {
-            return new Palette("light", true, 0xFFF6F8FC, 0xFFFFFFFF, 0xFF182234, 0xFF60708C, 0xFF1E3C78, 0xFF5C7A20,
+            return new Palette("light", true, 0xFFF6F8FC, 0xFFFFFFFF, 0xFF182234, 0xFF60708C, 0xFF1E3C78, GREEN,
                     0xFFFFFFFF, 0xFFFFFFFF, over(ORANGE, 0.38f, 0xFFFFFFFF), 0xFF182234);
         }
         if ("grey".equals(key)) {

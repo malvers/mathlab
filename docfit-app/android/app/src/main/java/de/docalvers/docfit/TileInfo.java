@@ -73,7 +73,7 @@ final class TileInfo {
                                 + "Angabe für Erwachsene "
                                 + "(Männer 50–65 %, Frauen 45–60 %).");
             case MUSCLE:
-                return new TileInfo("Muskel (Schätzung)",
+                return new TileInfo("Muskelmasse",   // title also names the history card; that it is computed stays in the text
                         "Die Skelettmuskulatur in kg – die Muskeln, mit denen man sich bewegt. Sie halten Kraft, "
                                 + "Gleichgewicht und Stoffwechsel in Gang, gerade mit den Jahren.",
                         ESTIMATE + "Eine Schätzung aus Widerstand, Größe, Alter und Geschlecht (Janssen 2000, von Hand "
