@@ -674,6 +674,24 @@
             .bm-sos input { padding: 0 4px; }
             .bm-big { color: #8a6400; font-size: 1.2rem; }
         }
+        /* Read-only view of a sheet handed in (?view=1, opened from the icon behind the points on the list of talks):
+           nothing to fill in, send, clear, edit or time. The fields stay readable, only locked (lockView). */
+        body.bm-view #bmSend,
+        body.bm-view #bmClear,
+        body.bm-view #bmEdit,
+        body.bm-view #bmCancel,
+        body.bm-view #bmOrig,
+        body.bm-view #bmAdd,
+        body.bm-view #bmClock,
+        body.bm-view #bmSeg { display: none !important; }
+        body.bm-view input:disabled,
+        body.bm-view textarea:disabled,
+        body.bm-view select:disabled {
+            cursor: default;
+            opacity: 1;
+            color: var(--text);
+            -webkit-text-fill-color: var(--text);
+        }
     </style>
 </head>
 
@@ -957,6 +975,12 @@
             try { talk = new URLSearchParams(location.search).get('v') || ''; } catch (e) { }
             /* the plan a talk belongs to: its id is plan-Lerngruppe-row-role (vortraege.js talkId), e.g. "inf13-a-3-coach" */
             const planOfTalk = function () { return String(talk).split('-')[0]; };
+            /* ?view=1: the sheet handed in for this talk and role, read-only (Doc, 09.12.2026: the icon behind the
+               points on the list of talks, "da könnt ihr euch gleich mal angucken, wie es so gelaufen ist"). It comes
+               from the database (loadView), never from this device, and nothing is stored: save() does nothing, so a
+               sheet Doc is filling in on this device is never touched. */
+            let VIEW = false;
+            try { VIEW = !!talk && new URLSearchParams(location.search).get('view') === '1'; } catch (e) { }
 
             /* A talk is graded twice: the Coach and the audience. How the two
                count is set in svp-noten.js, shared with the list of talks (Doc,
@@ -1011,6 +1035,7 @@
             }
 
             function load() {
+                if (VIEW) return { lang: 'de', fields: {}, sos: '', rows: {} };
                 try {
                     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
                     if (s && SHEETS[s.lang]) return s;
@@ -1086,6 +1111,7 @@
             if (role === 'coach' && !(state.fields.reviewer || '').trim()) state.fields.reviewer = COACH_NAME;
 
             function save() {
+                if (VIEW) return;
                 state.edited = Date.now();       /* offerBlankPoints: how fresh a sheet without a talk is */
                 try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
             }
@@ -1142,6 +1168,7 @@
                a point typed before the cloud answered) and takes the cloud's now. A sheet frozen BEFORE the
                change keeps its own criteria: that is the point of freezing. True when the sheet changed. */
             function refreezeRows(remoteTs) {
+                if (VIEW) return false;          /* the view shows the criteria as they were sent */
                 const fr = state.frozen && state.frozen[state.lang];
                 if (!fr || !(fr.at > remoteTs)) return false;
                 const live = liveSheet().rows;
@@ -1166,6 +1193,7 @@
                         '<input type="text" data-field="' + f[0] + '" value="' + esc(state.fields[f[0]] || '') +
                         '" autocomplete="off"></label>';
                 }).join('');
+                if (VIEW) lockView();
             }
 
             /* The sheet: head, one row per criterion, the totals row. */
@@ -1249,6 +1277,8 @@
                 const sendCell = elTable.querySelector('tfoot td.cmt');
                 if (sendCell) sendCell.appendChild(elSend);
                 for (const ta of elTable.querySelectorAll('textarea')) grow(ta);
+                /* pullRemote redraws the table alone (Doc's criteria from the cloud) - the view locks it again */
+                if (VIEW) lockView();
             }
 
             /* Regular maximum, bonus maximum, and what was entered. */
@@ -1296,7 +1326,7 @@
                on the Coach sheet only - that is where the mark is decided, and
                a pupil must not see the other grades anyway. */
             function drawSummary() {
-                if (role !== 'coach') { elSummary.hidden = true; return; }
+                if (role !== 'coach' || VIEW) { elSummary.hidden = true; return; }
                 const t = totals();
                 /* an empty sheet with a Coach total typed by hand: that total (pullOwnCoach) */
                 const mine = !t.any && coachHand ? { got: coachHand.got, max: coachHand.max, any: true } : t;
@@ -1417,6 +1447,18 @@
                 drawClear();
                 drawNotes();
                 clockDraw();
+                if (VIEW) lockView();
+            }
+
+            /* The view: every field disabled (the .bm-view CSS keeps its text in full colour). Runs after every
+               draw that builds fields - drawFields, drawTable (also called alone by pullRemote) and drawAll. */
+            function lockView() {
+                document.body.classList.add('bm-view');
+                /* the sheet only - the nav's own panels (svp-nav.js) keep working */
+                for (const el of document.querySelectorAll('.bm-wrap input, .bm-wrap textarea, .bm-wrap select')) {
+                    el.readOnly = true;
+                    el.disabled = true;
+                }
             }
 
             /* One note for the whole talk (Doc, 04.11.2026: "ein generelles Kommentarfeld ... Sprachstil
@@ -2183,6 +2225,7 @@
 
             /* The row under the table: the audience sends, Doc unlocks. */
             (function wireSend() {
+                if (VIEW) return;                /* nothing is sent from the view - the row is hidden (.bm-view) */
                 /* The button is wired on EVERY sheet. Until 04.12.2026 a sheet without a talk (the bare address
                    docalvers.de/svp/bewertungsmatrix.html the decks give, the "Bewertungsmatrix" entry of the nav)
                    returned here before the listener - meant to hide the row, but `.bm-send { display: flex }`
@@ -2272,11 +2315,120 @@
                 });
             }
 
+            /* The sheet handed in, two ways in:
+               - Doc, logged in and unlocked: the sheet itself, decrypted (the sheets are sealed for his key,
+                 svp-crypto.js) - with his general note and the presenters as typed.
+               - everybody else: the result Doc's list of talks published for the class (vortraege.js publishResults),
+                 sealed with the key of the class list - so only a browser that opened the class link reads it.
+                 Doc's comments per criterion are in it; the team's sheet comes without any free text or names.
+               A Team sheet is never shown with its senders: the names field stays empty. A total typed by hand on
+               the list of talks (manual) has no criteria; it stands in the head (Doc's way only - never published). */
+            const VIEW_LABEL = ROLE_LABEL[role] || '';
+            function viewDone() { status(VIEW_LABEL + '-Bewertung, wie sie abgegeben wurde - nur zum Ansehen.', 'ok'); }
+
+            /* the summary or sheet `d` into the (unsaved) state of this page */
+            function applyView(d, reviewer) {
+                state.lang = SHEETS[d.lang] ? d.lang : 'de';
+                state.rows = d.rows || {};
+                state.frozen = d.frozen || null;
+                state.sos = d.sos || '';
+                state.notiz = d.notiz || '';
+                if (d.topic) state.fields.topic = d.topic;
+                if (d.presenter) state.fields.presenter = d.presenter;
+                state.fields.reviewer = role === 'coach' ? (reviewer || COACH_NAME) : '';
+            }
+
+            /* svp-namensliste.js (the class key) - the view only, the sheet itself never needs it */
+            function needNL() {
+                if (window.svpNamensliste) return Promise.resolve(window.svpNamensliste);
+                return new Promise(function (ok) {
+                    const sc = document.createElement('script');
+                    sc.src = 'svp-namensliste.js';
+                    sc.onload = function () { ok(window.svpNamensliste || null); };
+                    sc.onerror = function () { ok(null); };
+                    document.head.appendChild(sc);
+                });
+            }
+
+            /* Doc's way: true when the sheet was shown (or its absence reported) */
+            async function loadViewSheet() {
+                let rows = [];
+                try {
+                    const res = await anonFetch(TABLE_BEW + '?' + bewQuery(role) + '&select=taken,name_enc,data_enc');
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    rows = (await res.json()).filter(function (r) { return r.taken && r.data_enc; });
+                } catch (e) { status(VIEW_LABEL + '-Bewertung nicht ladbar: ' + e.message, 'err', true); return; }
+                if (!rows.length) { status('Für diesen Vortrag ist noch keine ' + VIEW_LABEL + '-Bewertung abgegeben.', '', true); return; }
+                let d = null;
+                try { d = JSON.parse(await svpCrypto.open(rows[0].data_enc)); } catch (e) { }
+                if (!d) { status(VIEW_LABEL + '-Bewertung nicht lesbar.', 'err', true); return; }
+                let who = '';
+                if (role === 'coach') { try { who = await svpCrypto.open(rows[0].name_enc); } catch (e) { } }
+                applyView(d, who);
+                if (d.manual) {
+                    coachHand = typeof d.got === 'number' && d.max > 0 ? { got: Math.round(d.got), max: d.max } : null;
+                    drawAll();
+                    status(VIEW_LABEL + ': nur die Gesamtpunkte wurden von Hand eingetragen' +
+                        (coachHand ? ' (' + fmt(coachHand.got) + ' von ' + coachHand.max + ')' : '') + ' - keine Punkte je Kriterium.', '', true);
+                    return;
+                }
+                drawAll();
+                viewDone();
+            }
+
+            /* the class's way: true when the published result of this talk and role was shown */
+            async function loadViewPublished() {
+                const nl = await needNL();
+                if (!nl || !nl.openWithKey) return false;
+                const key = nl.storedKey(meta.plan, meta.klasse);
+                if (!key) return false;
+                let row = null;
+                try {
+                    const res = await anonFetch('svp_plan_edits?page=eq.' +
+                        encodeURIComponent('/svp/vortraege/' + meta.plan + '/' + meta.klasse + '/ergebnisse') + '&select=edits');
+                    if (!res.ok) return false;
+                    const rows = await res.json();
+                    row = rows[0] && rows[0].edits;
+                } catch (e) { return false; }
+                if (!row || !row.blob) return false;
+                let data = null;
+                try { data = JSON.parse(await nl.openWithKey(key, row.blob, 'svp-ergebnisse|' + meta.plan + '/' + meta.klasse)); } catch (e) { return false; }
+                const e = data && data.list && data.list[meta.idx] && data.list[meta.idx][role];
+                if (!e) return false;
+                applyView(e, '');
+                drawAll();
+                viewDone();
+                return true;
+            }
+
+            async function loadView() {
+                const h1 = document.querySelector('header.page-head h1');
+                if (h1) h1.textContent = VIEW_LABEL ? VIEW_LABEL + '-Bewertung' : 'Bewertungsmatrix';
+                if (VIEW_LABEL && document.title.indexOf(VIEW_LABEL + '-Bewertung') !== 0) document.title = VIEW_LABEL + '-Bewertung | ' + document.title;
+                if (!meta || !role) { status('Diese Ansicht gehört zu keinem Vortrag - bitte über die Vortragsliste öffnen.', 'err', true); return; }
+                const sc = window.svpCrypto && svpCrypto.available ? svpCrypto : null;
+                if (sc && sc.ready) { try { await sc.ready; } catch (e) { } }   /* re-arm an unlocked key */
+                if (sc && sc.hasPrivate()) { await loadViewSheet(); return; }
+                if (await loadViewPublished()) return;
+                if (sc && window.svpAuth && svpAuth.hasSession()) {
+                    status('Die ' + VIEW_LABEL + '-Bewertung liegt verschlüsselt vor - zum Ansehen entsperren.', '', true);
+                    sc.passDialog('unlock', loadView);
+                    return;
+                }
+                status('Diese ' + VIEW_LABEL + '-Bewertung ist für die Klasse (noch) nicht zu sehen - sie erscheint über den ' +
+                    'Klassen-Link, sobald Doc Alvers sie veröffentlicht hat.', '', true);
+            }
+
             drawAll();
-            clockRun();
-            pullRemote();
-            if (role === 'coach' && meta) { pullPublikum(); pullOwnCoach(); }
-            offerBlankPoints();
+            if (VIEW) {
+                pullRemote();
+                loadView();
+            } else {
+                clockRun();
+                pullRemote();
+                if (role === 'coach' && meta) { pullPublikum(); pullOwnCoach(); }
+                offerBlankPoints();
+            }
 
             /* After the login from the edit button the page reloaded - go on. */
             try {

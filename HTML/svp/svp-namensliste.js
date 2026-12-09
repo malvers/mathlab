@@ -77,6 +77,23 @@
         return dec.decode(pt);
     }
 
+    /* Anything else of a Lerngruppe sealed with the same class key (Doc, 09.12.2026: the published results of the
+       talks, vortraege.js publishResults - "die Schülerinnen und Schüler sollen die Bewertungen sehen können"). `label`
+       is the additional data, so a blob made for one purpose and group never opens as another. key: base64url. */
+    async function sealWithKey(key, text, label) {
+        const raw = unb64u(key);
+        if (raw.length !== 32) throw new Error('kein Schlüssel');
+        const k = await subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt']);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: enc.encode(label) }, k, enc.encode(text));
+        return { kid: await kidOf(raw), blob: 'r1.' + b64u(iv) + '.' + b64u(ct) };
+    }
+    async function openWithKey(key, blob, label) {
+        const raw = unb64u(key);
+        if (raw.length !== 32) throw new Error('kein Schlüssel');
+        return decrypt(raw, blob, enc.encode(label));
+    }
+
     /* ---------- the list ---------- */
 
     /* the list row of a Lerngruppe as anybody reads it: { blob, kid, key_enc, ... } or null */
@@ -292,6 +309,8 @@
         storedKey: storedKey,
         link: link,
         fetchRow: fetchRow,
+        sealWithKey: sealWithKey,
+        openWithKey: openWithKey,
         open: open,
         load: load,
         norm: norm,

@@ -549,6 +549,18 @@ html.svp-light .vt-date input { color-scheme: light; }
 .vt-pts.vt-pts-in { cursor: text; user-select: text; }
 .vt-pts.vt-pts-in:focus { border-color: var(--lambda); }
 .vt-pts.vt-pts-in::placeholder { color: var(--muted); opacity: 1; }
+/* Doc's view: behind each points box the slot of the "look at the sheet" icon (vortraege.js addBmView, look in
+   svp-material.css .talk-bm-view). A fixed box, filled or not, so every card keeps the same x positions
+   ("alles x-buendig", 26.11.2026); it hugs its points box a little closer than the row gap. */
+.vt-bmv {
+    flex: 0 0 auto;
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    margin-left: -2px;
+}
+@media (hover: none) { .vt-bmv { width: 28px; height: 28px; } }
+@media print { .vt-bmv { display: none; } }
 /* "Note" on most plans, "NP" on BGY 12/13 - one width for both, right-aligned onto its box */
 .vt-note-unit {
     display: inline-block;
@@ -882,6 +894,23 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
     border-color: var(--phi);
     cursor: pointer;
 }
+
+/* Has not given the talk yet (Doc, 09.12.2026: "so leicht rot machen, dass man auf den ersten Blick sieht, wer
+   fehlt"): vortraege.js sets .vt-todo in Doc's unlocked view while the card has no mark and no Coach points.
+   A light Upsilon tint laid OVER the field's own background (so it works on the white field of Hell and the dark
+   ones of Blau and Grau alike), a reddish rim; the text keeps its colour - contrast stays far above 4.5:1. */
+.vt-name input.vt-todo {
+    background: linear-gradient(rgba(176, 36, 24, 0.14), rgba(176, 36, 24, 0.14)), var(--input-bg);
+    border-color: rgba(176, 36, 24, 0.55);
+}
+/* the dark schemes need a little more tint to read as red at all */
+html:not(.svp-light) .vt-name input.vt-todo {
+    background: linear-gradient(rgba(176, 36, 24, 0.3), rgba(176, 36, 24, 0.3)), var(--input-bg);
+    border-color: rgba(235, 120, 105, 0.6);
+}
+.vt-name input.vt-todo:focus,
+html:not(.svp-light) .vt-name input.vt-todo:focus { border-color: var(--lambda); }
+@media print { .vt-name input.vt-todo { background: none; border-color: var(--line); } }
 
 .vt-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 

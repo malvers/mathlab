@@ -1061,6 +1061,7 @@
                     flushAll();
                 });
                 wirePts(i, pos, r);               /* Doc: points by hand */
+                addBmView(i, pos, r);             /* Doc: look at the sheet behind the points */
             });
             wireMeta(i, pos);                     /* date and mark, see META_PAGE */
             wireMeld(i);                          /* "Problem" */
@@ -1087,6 +1088,7 @@
                 if (!el) return;
                 el.classList.toggle('locked', !editable(i, j));
                 el.classList.toggle('named', !editable(i, j) && showsName(i, j));
+                el.classList.toggle('vt-todo', notPresented(i, j, el));   /* Doc's view: who has not given the talk yet */
                 if (!editable(i, j)) {
                     if (isMine(i, j) && !logged()) { el.classList.add('mine'); el.addEventListener('click', () => clearMine(i, j)); }
                     else if (rosterOn() && !S(i)[j].taken) el.addEventListener('click', () => setStatus(rosterNote(), true));
@@ -2200,7 +2202,8 @@
         loadBewState();
     });
 
-    function openMatrix(i, pos, role, roleLabel) {
+    /* view: the read-only view of the sheet handed in (bewertungsmatrix.html ?view=1, see addBmView) */
+    function openMatrix(i, pos, role, roleLabel, view) {
         const t = list[pos] || {};
         /* A locked field may show "vergeben"/"eingetragen" instead of a name (an
            old sealed entry) - that is a placeholder and has no business on a
@@ -2218,7 +2221,7 @@
                 ts: Date.now()
             }));
         } catch (e) { /* private mode: the sheet simply opens empty */ }
-        const url = MATRIX + '?v=' + encodeURIComponent(talkId(i, role));
+        const url = MATRIX + '?v=' + encodeURIComponent(talkId(i, role)) + (view ? '&view=1' : '');
         /* Own tab, so the list of talks stays open next to the sheet. If the
            browser blocks the popup, go there in this tab rather than nowhere. */
         const win = window.open(url, '_blank');
@@ -2236,6 +2239,24 @@
         lbl.before(window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (pos + 1), function (r) {
             openMatrix(i, pos, r[0], r[1]);
             flushAll();
+        }));
+    }
+
+    /* Doc, 09.12.2026: "das Icon pro Vortrag mit den Bewertungen zeigen ... hinter die Bewertungspunkte, sowohl
+       bei mir einmal und ein anderes beim Team" - behind each points box a small table (svp-bm-icon.js view, C or T)
+       that opens the sheet handed in, read-only (bewertungsmatrix.html ?view=1). Only where points stand, i.e. for
+       Doc logged in and unlocked (sheetPts is empty otherwise) or the class with its link once the results are
+       published (pubRes, publishResults), and only for a sheet with criteria: a total typed by hand (manual) has
+       nothing to show. The slot itself stays empty then, so the row keeps its x positions. */
+    function addBmView(i, pos, role) {
+        const slot = $('bmv-' + role[0] + '-' + i);
+        if (!slot || slot.firstChild || !window.svpBmIcon || !window.svpBmIcon.view) return;
+        const p = (sheetPts[i] || {})[role[0]];
+        const own = p && typeof p.got === 'number' && !p.manual;          /* Doc: a sheet with criteria */
+        const pub = !!(pubRes[i] && pubRes[i][role[0]]);                  /* the class: a published result */
+        if (!own && !pub) return;
+        slot.appendChild(window.svpBmIcon.view(role[0], function () {
+            openMatrix(i, pos, role[0], role[1], true);
         }));
     }
 
@@ -2294,7 +2315,12 @@
     if (!window.svpBmIcon && script && script.src) {
         const sb = document.createElement('script');
         sb.src = new URL('../svp-bm-icon.js', script.src).href;
-        sb.addEventListener('load', function () { list.forEach((t, pos) => addBmIcon(t.id, pos)); });
+        sb.addEventListener('load', function () {
+            list.forEach((t, pos) => {
+                addBmIcon(t.id, pos);
+                ROLES.forEach((r) => addBmView(t.id, pos, r));
+            });
+        });
         document.head.appendChild(sb);
     }
 
@@ -2321,17 +2347,19 @@
         if (!a) return;
         try {
             const ROSTER_PAGE = META_PAGE + '/namensliste';     /* the class list, ciphertext (svp-namensliste.js) */
-            const pages = '(' + [TOPICS_PAGE, TOPICS_SHARED, META_PAGE, ROSTER_PAGE].map((p) => '"' + p + '"').join(',') + ')';
+            const pages = '(' + [TOPICS_PAGE, TOPICS_SHARED, META_PAGE, ROSTER_PAGE, RESULTS_PAGE].map((p) => '"' + p + '"').join(',') + ')';
             const res = await fetch(a.DB_URL + '/rest/v1/svp_plan_edits?page=in.' +
                 encodeURIComponent(pages) + '&select=page,edits,ts', {
                 headers: { apikey: a.DB_KEY, Authorization: 'Bearer ' + a.DB_KEY }
             });
             if (!res.ok) return;
             const rows = await res.json();
-            [TOPICS_PAGE, META_PAGE].forEach((p) => {
+            [TOPICS_PAGE, META_PAGE, RESULTS_PAGE].forEach((p) => {
                 const r = rows.find((x) => x.page === p);
                 cloudBase[p] = r ? { ts: r.ts, daten: r.edits || {} } : null;
             });
+            const resRow = rows.find((r) => r.page === RESULTS_PAGE);
+            resultsEdits = (resRow && resRow.edits) || null;
             const own = rows.find((r) => r.page === META_PAGE);
             const ros = rows.find((r) => r.page === ROSTER_PAGE);
             rosterEdits = (ros && ros.edits) || null;
@@ -2499,6 +2527,8 @@
     /* Decrypted points per talk and role, and Doc's overrides - in MEMORY
        only, cleared the moment the key is locked again. */
     const sheetPts = {};      /* id -> { coach: {got, max}, publikum: {got, max} } */
+    const sheetFull = {};     /* id -> { coach: payload, publikum: payload } - the whole decrypted sheet (publishResults) */
+    let sheetsComplete = false;   /* the last loadNoten opened every sheet it read */
     const noteOver = {};      /* id -> text Doc typed over the computed mark */
     /* ciphertext -> plain text: the 20 s poll must not re-open every sheet */
     const openCache = new Map();
@@ -2511,7 +2541,9 @@
 
     async function loadNoten() {
         for (const k in sheetPts) delete sheetPts[k];
+        for (const k in sheetFull) delete sheetFull[k];
         for (const k in noteOver) delete noteOver[k];
+        sheetsComplete = false;
         if (!gradesVisible()) { openCache.clear(); return; }
         const a = A();
         try {
@@ -2521,6 +2553,7 @@
                 headers: { apikey: a.DB_KEY, Authorization: 'Bearer ' + a.DB_KEY }
             });
             if (res.ok) {
+                let complete = true;
                 for (const r of await res.json()) {
                     if (!r.taken || !r.data_enc) continue;
                     try {
@@ -2528,14 +2561,89 @@
                         if (typeof d.got !== 'number') continue;
                         (sheetPts[r.idx] = sheetPts[r.idx] || {})[r.rolle] = { got: d.got, max: d.max,
                             bonus: typeof d.bonus === 'number' ? d.bonus : 0, manual: !!d.manual };
-                    } catch (e) { /* unreadable sheet: no points from it */ }
+                        (sheetFull[r.idx] = sheetFull[r.idx] || {})[r.rolle] = d;
+                    } catch (e) { complete = false; /* unreadable sheet: no points from it */ }
                 }
+                /* only a read in which every sheet opened may be published - never a partial list over a whole one */
+                sheetsComplete = complete;
             }
         } catch (e) { /* offline: no computed marks, overrides still below */ }
         for (const k of Object.keys(meta.noten)) {
             try { noteOver[k] = JSON.parse(await openCached(meta.noten[k])).note || ''; } catch (e) { }
         }
         await loadBogenDef();
+    }
+
+    /* ---------- published results ----------
+       Doc, 09.12.2026: "die Schülerinnen und Schüler sollen die Bewertungen sehen können ... Das ist ja gerade der
+       Witz." The sheets themselves open only with Doc's key, so his page publishes a SUMMARY per talk, readable for
+       the class: one row of svp_plan_edits per Lerngruppe (RESULTS_PAGE - anon-readable, written by Doc only, like
+       the list and the dates; no new table, no policy), sealed with the key of the class list (svp-namensliste.js,
+       the key in the class link) - so it reads like the names: the class with its link, Doc, nobody else.
+       Content per talk and role: the points per criterion, the criteria they were given on (frozen) and the totals.
+       Doc's Coach sheet keeps his comments per criterion; the team's sheet goes without any free text, without its
+       senders' names and without the SoS name. One team sheet per talk (three pupils fill in ONE sheet), so the
+       team's "average" is that sheet and n is 1. A total typed by hand (manual) is no sheet: not published.
+       Written only from Doc's page (logged in, unlocked, class list open), only when it differs from the row in the
+       cloud. Switched on by Doc on 09.12.2026 ("ja, Kommentare sichtbar, push"): RESULTS_PUBLISH; ?publish=1 in the
+       address still forces one run. */
+    const RESULTS_PAGE = META_PAGE + '/ergebnisse';
+    const RESULTS_LABEL = 'svp-ergebnisse|' + PLAN + '/' + KLASSE;
+    const RESULTS_PUBLISH = true;
+    let resultsEdits = null;  /* the results row as read: { v, kid, blob } or null */
+    let pubRes = {};          /* the published results, opened: id -> { coach: summary, publikum: summary } */
+    let pubAny = false;       /* any published result in this Lerngruppe - then every card gets the icon slots */
+
+    async function loadResults() {
+        pubRes = {};
+        pubAny = false;
+        if (!resultsEdits || !resultsEdits.blob || roster.state !== 'open' || !roster.key || !NL() || !NL().openWithKey) return;
+        try {
+            const data = JSON.parse(await NL().openWithKey(roster.key, resultsEdits.blob, RESULTS_LABEL));
+            if (data && data.list && typeof data.list === 'object') pubRes = data.list;
+        } catch (e) { /* another key (a new class link) or damaged: nothing shown */ }
+        pubAny = Object.keys(pubRes).some((k) => pubRes[k] && (pubRes[k].coach || pubRes[k].publikum));
+    }
+
+    /* the summary of one decrypted sheet, or null for a total typed by hand */
+    function resultOf(d, coach) {
+        if (!d || d.manual || typeof d.got !== 'number') return null;
+        const rows = {};
+        Object.keys(d.rows || {}).forEach((nr) => {
+            const r = d.rows[nr] || {};
+            const e = {};
+            if (r.pts !== undefined && r.pts !== null && r.pts !== '') e.pts = r.pts;
+            if (coach && r.note) e.note = String(r.note);
+            if (Object.keys(e).length) rows[nr] = e;
+        });
+        return { lang: d.lang || 'de', frozen: d.frozen || null, rows: rows,
+            got: d.got, max: d.max, bonus: typeof d.bonus === 'number' ? d.bonus : 0, n: 1 };
+    }
+
+    let publishing = false;
+    async function publishResults() {
+        const asked = RESULTS_PUBLISH || /(?:^|[?&])publish=1(?:&|$)/.test(location.search.slice(1));
+        if (!asked || publishing || !gradesVisible() || !sheetsComplete) return;
+        if (roster.state !== 'open' || !roster.key || !NL() || !NL().sealWithKey) return;   /* no class list: no class key */
+        const list = {};
+        Object.keys(sheetFull).forEach((i) => {
+            const c = resultOf(sheetFull[i].coach, true);
+            const p = resultOf(sheetFull[i].publikum, false);
+            if (c || p) list[i] = Object.assign({}, c ? { coach: c } : {}, p ? { publikum: p } : {});
+        });
+        /* idempotent: nothing is written while the cloud already holds exactly this */
+        if (JSON.stringify(list) === JSON.stringify(pubRes)) return;
+        publishing = true;
+        try {
+            const sealed = await NL().sealWithKey(roster.key, JSON.stringify({ v: 1, list: list }), RESULTS_LABEL);
+            await queueCloud(() => postEdits(RESULTS_PAGE, { v: 1, kid: sealed.kid, blob: sealed.blob }));
+            resultsEdits = { v: 1, kid: sealed.kid, blob: sealed.blob };
+            pubRes = list;
+            pubAny = Object.keys(list).length > 0;
+            setStatus('☁ Ergebnisse für die Klasse veröffentlicht (' + Object.keys(list).length + ' Vorträge)');
+        } catch (e) {
+            setStatus('☁ Ergebnisse NICHT veröffentlicht: ' + e.message, true);
+        } finally { publishing = false; }
     }
 
     /* ---------- points by hand ----------
@@ -2752,7 +2860,8 @@
        eintrifft. Zahlen gibt es nur angemeldet UND entsperrt: sheetPts wird
        von loadNoten() sonst gar nicht erst gefuellt. */
     function ptsHtml(i, role) {
-        const p = (sheetPts[i] || {})[role[0]];
+        /* Doc unlocked: his decrypted sheet; everybody else with the class link: the published result */
+        const p = (sheetPts[i] || {})[role[0]] || (pubRes[i] || {})[role[0]];
         const has = p && typeof p.got === 'number';
         const got = has ? wholePts(p.got) : null;
         const txt = has ? got + (typeof p.max === 'number' ? '/' + p.max : '') : '–';
@@ -2764,7 +2873,25 @@
         if (edit) t += ' — klicken, um die Punkte ' + HAND + ' einzutragen';
         return '<span class="vt-pts' + (has ? '' : ' none') + (has && p.manual ? ' hand' : '') + (edit ? ' edit' : '') + '"' +
             (edit ? ' id="pts-' + role[0] + '-' + i + '" role="button" tabindex="0"' : '') +
-            ' title="' + esc(t) + '">' + esc(txt) + '</span>';
+            ' title="' + esc(t) + '">' + esc(txt) + '</span>' +
+            /* the slot of the view icon (addBmView) - in every card wherever one can stand, so nothing moves */
+            (edit || pubAny ? '<span class="vt-bmv" id="bmv-' + role[0] + '-' + i + '"></span>' : '');
+    }
+
+    /* Doc, 09.12.2026: "die Namen, die noch nicht vorgetragen haben, so leicht rot machen, dass man auf den ersten
+       Blick sieht, wer fehlt" - a name field turns light red (svp-talks.css .vt-todo) while its talk has no grade:
+       no mark (worked out from both sheets, or set by hand) and no Coach points. Marks are per talk, not per
+       person, so all names of a card go together. Doc's view only (logged in and unlocked - only there the grades
+       are known; nobody is marked in public), and only a real name: an empty field or a placeholder of an old
+       sealed entry ("vergeben", "eingetragen") stays as it is. */
+    function talkGraded(i) {
+        return !!(noteCalc(i) || noteOver[i] || (sheetPts[i] || {}).coach);
+    }
+    function notPresented(i, j, el) {
+        if (!gradesVisible() || talkGraded(i)) return false;
+        const v = (el.value || '').trim();
+        if (!v || /^(vergeben|eingetragen)$/i.test(v)) return false;
+        return editable(i, j) || showsName(i, j);
     }
 
     function noteCalc(i) {
@@ -3544,6 +3671,8 @@
         await openRoster();
         applyCloudList();
         await loadNoten();
+        await loadResults();
+        await publishResults();
         await loadMeldungen();
         /* Only the 20 s poll used to respect the open edit mode; coming back to
            the tab redrew regardless and swallowed the change that had not been

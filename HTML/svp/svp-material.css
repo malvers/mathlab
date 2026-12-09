@@ -288,6 +288,37 @@ html.svp-light .talk-bm:focus-visible { color: var(--ypsilon); }
 /* touch: a target the finger finds */
 @media (hover: none) { .talk-bm { width: 28px; height: 28px; padding: 5px; } }
 @media print { .talk-bm { display: none; } }
+/* The "look at it" icon behind a points box on the Vortraege pages (svp-bm-icon.js view, vortraege.js ptsHtml):
+   the same table, as tall as the points box (22 px: 14 px line + 2 x 3 px padding + 2 x 1 px border, svp-talks.css
+   .vt-pts), with a small letter in the lower right corner - C for Doc's Coach sheet, T for the team's. */
+.talk-bm.talk-bm-view {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 6px;
+}
+.talk-bm-tag {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    min-width: 11px;
+    height: 11px;
+    padding: 0 1px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 11px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    pointer-events: none;
+}
+/* Coach in the lambda orange of Doc's own entries, team in the phi green of the Team button */
+.talk-bm-view.is-coach .talk-bm-tag { background: rgb(245, 194, 66); color: rgb(30, 30, 30); }
+.talk-bm-view.is-team .talk-bm-tag { background: rgb(121, 158, 49); }
+@media (hover: none) { .talk-bm.talk-bm-view { width: 28px; height: 28px; padding: 5px; } }
 /* Wie die linke Haelfte ein Flex-Kasten: sonst haengt die Beschriftung rechts
    als Inline-Element an einer Textgrundlinie, unter ihr kommt Zeilenraum dazu,
    und die graue Linie sitzt tiefer als links (Doc, 08.09.2026: "da ist die
