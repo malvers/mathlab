@@ -220,6 +220,33 @@
         return t < 0.5 ? mix(low, mid, Math.fround(t * 2)) : mix(mid, high, Math.fround((t - 0.5) * 2));
     }
 
+    // ---- the fitness course (FitnessScore.label / mean / rounded / number / meanLabel - Doc, 09.12.2026) -----------
+
+    /** "8 fit": a score with its word; '' outside 1..10 (FitnessScore.label) */
+    const scoreLabel = s => (s < 1 || s > 10 ? '' : s + ' ' + word(s));
+    /** the mean of several scores [{ value }] as shown, to one decimal (FitnessScore.mean); NaN for none */
+    function scoreMean(points) {
+        if (!points || !points.length) return NaN;
+        let sum = 0;
+        for (const p of points) sum += p.value;
+        return tenth(sum / points.length);
+    }
+    /** the whole score a mean stands for (7,5 -> 8), for its word; 0 for none (FitnessScore.rounded) */
+    function scoreRounded(mean) {
+        if (Number.isNaN(mean) || mean < 1) return 0;
+        return Math.min(10, Math.floor(tenth(mean) + 0.5));
+    }
+    /** a score as a chart writes it: whole ones bare ("8"), a mean with its decimal ("7,4") (FitnessScore.number) */
+    function scoreNumber(v) {
+        const t = tenth(v);
+        return Number.isInteger(t) ? fmt(t, 0) : fmt(t, 1);
+    }
+    /** the average bar's words: "Ø 7,4 fit" - always one decimal, the word of the whole score; '' for none */
+    function scoreMeanLabel(mean) {
+        const r = scoreRounded(mean);
+        return r === 0 ? '' : 'Ø ' + fmt(tenth(mean), 1) + ' ' + word(r);
+    }
+
     // ---- Ranges ---------------------------------------------------------------------------------------------------
 
     function Scale(min, max, value, note, unit, decimals, bands) {
@@ -524,6 +551,20 @@
             }
             return out;
         },
+        /**
+         * the fitness score (1-10) of every weigh-in that has one, oldest first, each named like the card ("8 fit") -
+         * computed with the card's own function (score, the age in the year of that weigh-in), so course, card and list
+         * never disagree; weigh-ins without a score (no body fat, an implausible one, no complete profile) are left out
+         * (History.fitness)
+         */
+        fitness(newestFirst, p) {
+            const out = [];
+            for (let i = newestFirst.length - 1; i >= 0; i--) {
+                const w = newestFirst[i], s = score(w, p).score;
+                if (s > 0) out.push({ time: w.time, value: s, label: scoreLabel(s) });
+            }
+            return out;
+        },
         /** the waist's goal lines from the profile: WHO red, WHO green and half the height; none for the others */
         goals(k, p) {
             if (k !== 'waist' || !known(p.sex)) return [];
@@ -630,6 +671,45 @@
      * steps (Steps.weekMean), the step length from the profile's height and sex, the walking's net kcal (ACSM's
      * horizontal term, 0.5 kcal per kg and km - see Steps.java for the sources).
      */
+    /**
+     * Palette.stepColor and its OKLab mixing (Björn Ottosson 2020): the ink of a step count, `low` at 0, `mid` at half
+     * the goal, `high` from the goal on, mixed in OKLab so the way from red over orange to green keeps its colour.
+     * Colours as [r, g, b] 0..255.
+     */
+    const linear8 = c8 => { const c = c8 / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    const srgb8 = c => {
+        c = Math.max(0, Math.min(1, c));
+        return jround((c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055) * 255);
+    };
+    function oklab(c) {
+        const r = linear8(c[0]), g = linear8(c[1]), b = linear8(c[2]);
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+    }
+    function fromOklab(L, A, B) {
+        let l = L + 0.3963377774 * A + 0.2158037573 * B;
+        let m = L - 0.1055613458 * A - 0.0638541728 * B;
+        let s = L - 0.0894841775 * A - 1.2914855480 * B;
+        l = l * l * l; m = m * m * m; s = s * s * s;
+        return [srgb8(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+            srgb8(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+            srgb8(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)];
+    }
+    function mixOklab(a, b, t) {
+        if (t <= 0) return a.slice();
+        if (t >= 1) return b.slice();
+        const x = oklab(a), y = oklab(b);
+        return fromOklab(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t);
+    }
+    function stepColor(steps, goal, low, mid, high) {
+        const t = goal <= 0 ? 1 : Math.max(0, Math.min(1, steps / goal));
+        return t <= 0.5 ? mixOklab(low, mid, t * 2) : mixOklab(mid, high, (t - 0.5) * 2);
+    }
+
     const STEP_PER_HEIGHT_MEN = 0.415, STEP_PER_HEIGHT_WOMEN = 0.413;
     const O2_ML_PER_KG_M = 0.1, KCAL_PER_L_O2 = 5.0, KCAL_PER_KG_KM = O2_ML_PER_KG_M * KCAL_PER_L_O2;
     const dayParts = day => String(day).split('-').map(Number);
@@ -666,6 +746,8 @@
         },
         reached: n => n >= Steps.GOAL,
         ofGoal: n => (n <= 0 ? 0 : Math.min(100, Math.floor(n * 100 / Steps.GOAL))),
+        /** the ink of a step count between the scheme's readable low, mid and high inks [r, g, b] (Palette.stepInk) */
+        color: (n, low, mid, high) => stepColor(n, Steps.GOAL, low, mid, high),
         /** the step length in metres from a profile { heightCm, sex }; 0 without a height - then no distance */
         stepLength(p) {
             if (!p || !Profile.hasHeight(p)) return 0;
@@ -841,8 +923,8 @@
 
     const api = {
         Times, Profile, isMeasured, gallagher, implausible, bodyOf, body, limits, fatScore, word, bmiWord, scoreOf, score,
-        scoreColor, Scale, Ranges, Girths, Pressures, CATEGORIES, Glucose, Fasting, ScaleTexts, Sets, History, Trends, Steps,
-        fmt, tenth, nextUp,
+        scoreColor, scoreLabel, scoreMean, scoreRounded, scoreNumber, scoreMeanLabel, Scale, Ranges, Girths, Pressures, CATEGORIES, Glucose, Fasting, ScaleTexts, Sets, History, Trends, Steps,
+        fmt, tenth, nextUp, Colors: { oklab, mixOklab, stepColor },
         HINTS: { HINT_PROFILE, HINT_FAT, HINT_IMPLAUSIBLE }, KINDS, listOf
     };
     root.DocFitCore = api;

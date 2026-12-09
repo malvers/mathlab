@@ -30,6 +30,13 @@
             --read: Arial, Helvetica, sans-serif; --display: 'Orbitron', sans-serif;
             /* the charts' calm panel ("HG 3", CHART_BG): a shade between card and page, in every scheme from its own two colours */
             --plot: color-mix(in srgb, var(--bg) 55%, var(--card));
+            /* the score's readable inks for text (Palette scoreInkLow/Mid/High): the step count runs red - orange - green
+               between them; the step count's glitter gold and its gloss (Palette glitter) */
+            --ink-low: #f06a55; --ink-mid: #f5c242; --ink-high: #7fa534; --gold: #f5c242; --gold-shine: #fff3cf;
+            /* one height, text size and corner for the person switch, the profile chip and the buttons under them
+               ("Messung eintragen", "+ Fasten starten") - the app's BUTTON_HEIGHT 36 dp, BUTTON_RADIUS 10 (Doc, 09.12.2026:
+               "Und die Buttons bitte gleiche Höhe machen lassen"); change it here and all of them follow */
+            --btn-h: 36px; --btn-fs: 14px; --btn-r: 10px;
         }
         html.svp-grey {
             --bg: #131315; --card: #2c2c30; --text: #d4d4d8; --muted: #8d8d90; --on-phi: #131315; --chip-ink: #131315;
@@ -43,6 +50,7 @@
             --on-phi: #ffffff; --alarm: #b02418; --s-mid: #b07a00; --s-high: #799e31; --chip-on: #fbe3a7; --chip-ink: #182234;
             --tab: #b07a00; --icon-idle: #3a4660;
             --line: rgba(96, 112, 140, .3);
+            --ink-low: #b02418; --ink-mid: #946600; --ink-high: #56731e; --gold: #946600; --gold-shine: #f5c242;
         }
 
         * { box-sizing: border-box; }
@@ -66,7 +74,7 @@
         /* Doc, 21.11.2026: the top row orange, the second row green (app and web alike) */
         .tabs button[aria-selected="true"] { color: var(--tab); background: color-mix(in srgb, var(--tab) 14%, transparent); }
         .gear { padding: 7px; }
-        /* five tabs on a phone: closer together, so title, tabs and gear fit one row */
+        /* six tabs on a phone: closer together, so title, tabs and gear fit one row */
         @media (max-width: 520px) {
             .top { gap: 6px; }
             .top h1 { font-size: 20px; }
@@ -80,6 +88,12 @@
             .tabs button { padding: 7px 4px; }
             .tabs button svg, .gear svg { width: 24px; height: 24px; }
             .gear { padding: 5px; }
+        }
+        /* 320-340px with the "Schritte" tab: the icons a little closer still, the row stays one row */
+        @media (max-width: 340px) {
+            .top h1 { font-size: 16px; }
+            .tabs button { padding: 7px 2px; }
+            .tabs button svg, .gear svg { width: 22px; height: 22px; }
         }
         .state { min-height: 18px; font-size: 12px; color: var(--muted); text-align: right; }
         .state.err { color: var(--alarm); }
@@ -190,6 +204,20 @@
         .segs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 8px 0; }
         .segs i { height: 10px; border-radius: 3px; opacity: .25; }
         .segs i.on { opacity: 1; }
+        /* a mean lights its last segment in part (ScoreBar.setLevel: 7,4 = seven and 40 % of the eighth) */
+        .segs i.part { opacity: 1; background: linear-gradient(90deg, var(--c) var(--p), color-mix(in srgb, var(--c) 25%, transparent) var(--p)) !important; }
+        .fitness { cursor: pointer; }
+        /* the average bar over the fitness course (Verlauf card and the FITNESS sheet): "Ø 7,4 fit", how many, the bar */
+        .fmean-head { display: flex; align-items: baseline; gap: 8px; }
+        .fmean-v { font-family: var(--display); font-weight: 700; font-size: 20px; white-space: nowrap; }
+        .fmean-of { flex: 1; min-width: 0; text-align: right; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fmean .segs { margin: 6px 0 2px; }
+        .hcard .fmean { margin-top: 8px; }
+        .fit-levels { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+        .fit-levels li { display: flex; align-items: center; gap: 8px; }
+        .fit-levels li span:nth-child(2) { flex: 1; }
+        .fit-levels li.here { color: var(--text); font-weight: 700; }
+        .fit-levels i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
         .score-n { font-size: 26px; font-weight: 900; margin-right: 8px; }
         .score-w { font-family: var(--display); font-weight: 700; font-size: 15px; }
         .fitness .small { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -203,6 +231,9 @@
         .add { width: 100%; border: 0; background: #f5c242; color: var(--chip-ink); border-radius: 12px;
                padding: 12px; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
         html.svp-light .add { color: #182234; }
+        /* person switch, profile chip and the orange buttons: one row height (--btn-h), one text size, one corner */
+        .chip.person, .chip.profile, .add { height: var(--btn-h); padding-block: 0; font-size: var(--btn-fs);
+               border-radius: var(--btn-r); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         /* fasting mode */
         .fast-banner { display: flex; gap: 8px; align-items: stretch; margin: 0 0 10px; }
@@ -230,6 +261,25 @@
         .old { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
         .old div { background: var(--card); border-radius: 12px; padding: 10px 12px; font-size: 13px; border-left: 4px solid var(--c); }
         .old b { display: block; font-family: var(--display); font-size: 13px; }
+
+        /* Schritte (the app's "Schritte" tab, Doc 30.11.2026): today big in its ink, distance, kcal, goal and mean, the days */
+        .steps-today { text-align: center; padding: 18px 14px 16px; }
+        .steps-n { --cc-size: clamp(56px, 15vw, 96px); --cc-dw: .74em; --cc-sw: .3em; --cc-weight: 900;
+                   display: flex !important; justify-content: center; margin: 6px 0 4px; }
+        /* from the goal on the number glitters in gold (Palette glitter, DigitsView.setGlitter) - a slow gloss; without
+           animations (the system's "reduce motion") the gold alone, as on the phone */
+        .steps-n.gold { --cc-digit: var(--gold); text-shadow: 0 0 14px color-mix(in srgb, var(--gold) 45%, transparent); }
+        @media (prefers-reduced-motion: no-preference) {
+            .steps-n.gold { animation: steps-shine 2.6s ease-in-out infinite; }
+            @keyframes steps-shine { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3) drop-shadow(0 0 6px var(--gold-shine)); } }
+        }
+        .steps-km, .steps-kcal { font-size: 17px; margin-top: 2px; }
+        .steps-kcal.hint { font-size: 14px; color: var(--muted); }
+        .steps-line { font-size: 15px; color: var(--muted); margin-top: 6px; }
+        .steps-from { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+        #stepDays { --num-w: 9ch; }    /* "00.000" over "≈ 00,0 km · ≈ 000 kcal" */
+        #stepDays .row .num small { white-space: nowrap; }
+        .star { color: var(--gold); }
 
         /* dialogs */
         dialog { border: 0; border-radius: 18px; background: var(--card); color: var(--text); padding: 0; width: min(520px, calc(100vw - 32px));
@@ -339,6 +389,10 @@
                 <button type="button" role="tab" data-tab="watch" aria-label="Stoppuhr" title="Stoppuhr">
                     <svg viewBox="0 -960 960 960"><path d="M360-860v-60h240v60H360Zm90 447h60v-230h-60v230ZM340.5-109.5Q275-138 226-187t-77.5-114.5Q120-367 120-441t28.5-139.5Q177-646 226-695t114.5-77.5Q406-801 480-801q67 0 126 22.5T711-716l51-51 42 42-51 51q36 40 61.5 97T840-441q0 74-28.5 139.5T734-187q-49 49-114.5 77.5T480-81q-74 0-139.5-28.5Zm352-119Q780-316 780-441t-87.5-212.5Q605-741 480-741t-212.5 87.5Q180-566 180-441t87.5 212.5Q355-141 480-141t212.5-87.5ZM480-440Z"/></svg>
                 </button>
+                <!-- the app's ic_tab_steps: Material Symbols "footprint" (Apache 2.0) -->
+                <button type="button" role="tab" data-tab="steps" aria-label="Schritte" title="Schritte">
+                    <svg viewBox="0 -960 960 960"><path d="M260-860q-52 0-86 51t-34 129q0 78 23 131.5t32 67.5l144-30q14-38 27.5-84t13.5-85q0-67-31.5-123.5T260-860Zm55 560q28 0 46.5-20.5T380-373q0-20-9-41.5T351-453l-131 27q-1 43 21.5 84.5T315-300Zm385-360q-57 0-88.5 56.5T580-480q0 40 14 85.5t28 83.5l143 29q10-15 32.5-68T820-480q0-78-34-129t-86-51Zm-55 560q51 0 73-42t22-85l-131-26q-10 17-19.5 38.5T580-173q0 32 18.5 52.5T645-100ZM315-240q-77 0-117-57t-38-128l-18-27q-11-17-36.5-77T80-680q0-103 51-171.5T260-920q85 0 132.5 75.5T440-680q0 58-16 107t-28 79l8 13q8 14 22 44.5t14 63.5q0 57-35.5 95T315-240ZM645-40q-54 0-89.5-38T520-173q0-33 14-63.5t22-44.5l8-13q-12-30-28-79t-16-107q0-89 47.5-164.5T700-720q78 0 129 68.5T880-480q0 91-25.5 150.5T818-253l-18 28q1 71-38.5 128T645-40Z"/></svg>
+                </button>
                 <button type="button" role="tab" data-tab="scale" aria-label="Waage" title="Waage">
                     <svg viewBox="0 -960 960 960"><path d="M480.5-489q50.5 0 84-33.5t33.5-84q0-50.5-33.5-84.5t-84-34q-50.5 0-84.5 34t-34 84.5q0 50.5 34 84t84.5 33.5ZM403-593q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm63 0q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6Zm63 0q-6-6-6-14t6-14q6-6 14-6t14 6q6 6 6 14t-6 14q-6 6-14 6t-14-6ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></svg>
                 </button>
@@ -390,6 +444,20 @@
                 </div>
                 <div class="head"><h2 id="runsHead">ZEITEN</h2></div>
                 <ol class="list" id="runs"></ol>
+            </section>
+
+            <!-- Schritte: today's steps as the phone synced them (docfit_steps - the phone counts, the page reads), the days -->
+            <section class="page-tab" data-page="steps" hidden>
+                <div class="card steps-today">
+                    <div class="label">SCHRITTE HEUTE</div>
+                    <div class="digits steps-n" id="stepsN"></div>
+                    <div class="steps-km" id="stepsKm" hidden></div>
+                    <div class="steps-kcal" id="stepsKcal" hidden></div>
+                    <div class="steps-line" id="stepsLine"></div>
+                    <div class="steps-from" id="stepsFrom"></div>
+                </div>
+                <div class="head"><h2>TAGE</h2></div>
+                <ol class="list" id="stepDays"></ol>
             </section>
 
             <!-- Waage: person, the newest weigh-in with its tiles and the fitness score, the weigh-ins -->

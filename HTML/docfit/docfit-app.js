@@ -1,11 +1,12 @@
 /*
  * DocFit on the web - the app's screens in the browser (Doc, 20.11.2026: "DocFit im Web = identisch zum Phone"):
- * Stoppuhr (exercise chips, Start / Stopp / Reset, the times), Waage (person switch, the newest weigh-in with its
- * tiles, range bars and fitness score, the weigh-ins with waist and hip), Blutdruck (typed-in readings with the ESH
+ * Stoppuhr (exercise chips, Start / Stopp / Reset, the times), Schritte (today's steps and the days, as the phone synced
+ * them - the page only reads them), Waage (person switch, the newest weigh-in with its tiles, range bars and fitness
+ * score - a tap on it opens its course with the average bar -, the weigh-ins with waist and hip), Blutdruck (typed-in readings with the ESH
  * category), Blutzucker (typed-in values, mg/dL and mmol/L side by side, with their context), the fasting mode (a
  * banner while a fast runs, a card per fast with the day's weight, fasting glucose and blood pressure, the weight
  * against earlier fasts), Verlauf (the course of the running values over 4 weeks to everything, as on the phone - with
- * the phone's steps per day since 04.12.2026), and
+ * the fitness level over time under its average bar since 09.12.2026 and the phone's steps per day since 04.12.2026), and
  * the gear: Fasten, colour scheme, people, profile, method, account.
  * Numbers and readings come from docfit-core.js (the app's formulas, checked against the app's test values), the data
  * from docfit-data.js (the same private tables the phone syncs to). Voice control and the scale over Web Bluetooth are
@@ -28,6 +29,10 @@
     const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const hexRgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h); const n = m ? parseInt(m[1], 16) : 0; return [n >> 16, (n >> 8) & 255, n & 255]; };
     const rgb = a => `rgb(${a[0]}, ${a[1]}, ${a[2]})`;
+    /** the fitness bar's red, orange and green of the scheme as [r, g, b] (ScoreBar's scoreLow / Mid / High) */
+    const scoreCols = () => ['--s-low', '--s-mid', '--s-high'].map(v => hexRgb(css(v)));
+    /** the score's readable text inks of the scheme (Palette scoreInk*), between which a step count is coloured */
+    const stepInks = () => ['--ink-low', '--ink-mid', '--ink-high'].map(v => hexRgb(css(v)));
 
     let tab = ls.get(LS.tab, 'watch');
     let kind = C.listOf({ kind: ls.get(LS.kind, '') });   // an old name ("Dumbbells") under its new one
@@ -115,7 +120,7 @@
 
     function showTab(t) {
         const before = tab;
-        tab = ['watch', 'scale', 'bp', 'glucose', 'history', 'fast'].includes(t) ? t : 'watch';
+        tab = ['watch', 'steps', 'scale', 'bp', 'glucose', 'history', 'fast'].includes(t) ? t : 'watch';
         if (tab !== 'fast') ls.set(LS.tab, tab);   // the fasting view is opened, not a tab of its own
         document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
         document.querySelectorAll('[data-page]').forEach(s => { s.hidden = s.dataset.page !== tab; });
@@ -210,6 +215,68 @@
         renderWatch();
     };
 
+    // ---- Schritte (the app's "Schritte" tab: MainActivity.buildStepsPage / paintStepsHead / StepsAdapter) -----------
+
+    /**
+     * Today's steps big - red over orange to green at the goal (Palette.stepInk), gold and glittering from the goal on -
+     * with the distance and the walking's kcal (or what is missing for them), the goal and the Tagesdurchschnitt
+     * (Steps.weekMean); below one row per day, newest first: the date ("· heute"), "Ziel erreicht" with a gold star or
+     * how much of the goal, the steps in their ink and small under them km and kcal at the weight of that day. The
+     * phone counts (Health Connect) and syncs one docfit_steps row per day; the page only reads, so today is the
+     * phone's last sum - the line at the bottom says when it came. The steps are Doc's (person 0), like the stopwatch.
+     */
+    function renderSteps() {
+        const S = C.Steps, p0 = D.profile(0);
+        const days = D.list('steps');   // newest first ('YYYY-MM-DD')
+        const today = S.today(Date.now());
+        const stored = Object.fromEntries(days.map(r => [r.day, +r.steps || 0]));
+        const todayRow = days.find(r => r.day === today) || null;
+        const n = todayRow ? +todayRow.steps || 0 : -1;
+        const stepM = S.stepLength(p0);
+        const weigh0 = D.list('weighing', r => r.person === 0).map(asW);
+        const inks = stepInks();
+        const gold = n >= 0 && S.reached(n);
+        const big = $('stepsN');
+        CyberClock.digits(big, n >= 0 ? S.number(n) : '–',
+            { style: { color: n < 0 ? 'var(--muted)' : gold ? 'var(--gold)' : rgb(S.color(n, ...inks)) } });
+        big.classList.toggle('gold', gold);
+        const km = n >= 0 ? S.kmText(n, stepM) : '';
+        $('stepsKm').textContent = km;
+        $('stepsKm').hidden = !km;
+        let kcal = '', hint = false;
+        if (n >= 0) {
+            const kg = S.weightOn(weigh0, today);
+            kcal = S.kcalLabelled(n, stepM, kg);
+            if (!kcal) { kcal = S.kcalHint(stepM, kg); hint = true; }
+        }
+        $('stepsKcal').textContent = kcal;
+        $('stepsKcal').hidden = !kcal;
+        $('stepsKcal').classList.toggle('hint', hint);
+        const goal = 'Ziel ' + S.number(S.GOAL), mean = S.weekMean(stored, today);
+        $('stepsLine').textContent = mean < 0 ? goal : goal + ' · Tagesdurchschnitt ' + S.number(mean);
+        // where the number comes from: the web cannot count, it shows the phone's last sum of today
+        $('stepsFrom').textContent = todayRow
+            ? 'vom Phone' + (todayRow._updated ? ' · Stand ' + C.Times.clock(todayRow._updated) + ' Uhr' : '')
+            : days.length ? 'Heute noch nichts vom Phone – die Zahl kommt, sobald DocFit dort offen ist.'
+                : 'Die Schritte zählt das Phone – sie erscheinen hier nach dem ersten Abgleich.';
+
+        const box = $('stepDays');
+        box.innerHTML = days.length ? '' : '<li class="empty">Noch keine Tage gesammelt.</li>';
+        for (const r of days) {
+            const steps = +r.steps || 0, reached = S.reached(steps);
+            const kmT = S.kmText(steps, stepM), kcT = S.kcalText(steps, stepM, S.weightOn(weigh0, r.day));
+            // the km for the whole list or not at all (no height), the kcal only with a weigh-in
+            const under = !kmT ? '' : kcT ? kmT + ' · ' + kcT : kmT;
+            const li = document.createElement('li');
+            li.className = 'row';
+            li.innerHTML = `<div class="when"><b>${C.Times.day(S.midnight(r.day))}${r.day === today ? ' · heute' : ''}</b>`
+                + `<span style="color:${reached ? 'var(--phi)' : 'var(--muted)'}">${reached
+                    ? '<span style="color:var(--gold)">✦</span> Ziel erreicht' : S.ofGoal(steps) + ' % vom Ziel'}</span></div>`
+                + `<div class="num" style="color:${rgb(S.color(steps, ...inks))}">${S.number(steps)}${under ? `<small>${esc(under)}</small>` : ''}</div>`;
+            box.appendChild(li);
+        }
+    }
+
     // ---- Waage ----------------------------------------------------------------------------------------------------
 
     const TILES = [
@@ -298,6 +365,8 @@
             $('scoreW').style.color = fit.score > 0 ? col : 'var(--muted)';
             $('segs').hidden = fit.score === 0;
         }
+        // a tap opens the course of the score with the average bar (Doc, 09.12.2026), as the tiles open theirs
+        $('fitness').onclick = () => { if (fit && fit.score > 0) openFitness(); };
         const note = C.ScaleTexts.note(shown, p);
         $('scaleNote').textContent = note;
         $('scaleNote').classList.toggle('warn', !!shown && C.Profile.complete(p) && shown.centiKg > 0 && !C.isMeasured(shown.ohm));
@@ -400,6 +469,61 @@
     }
 
     /**
+     * The average bar over the fitness course (MainActivity.fitnessMean - Doc, 09.12.2026: "die Bar, so wie sie da
+     * ist, oben drüber in bunt, aber als Durchschnitt von allen"): "Ø 7,4 fit" in the colour of the mean on the bar's
+     * scale, how many weigh-ins it is made of, and the FITNESS card's ten segments lit up to the mean (the last one in
+     * part). Points [{ value }] of all the person's weigh-ins with a score; '' for none.
+     */
+    function fitnessMean(all) {
+        if (!all.length) return '';
+        const mean = C.scoreMean(all), cols = scoreCols();
+        const segs = Array.from({ length: 10 }, (_, i) => {
+            const lit = Math.max(0, Math.min(1, mean - i)), c = rgb(C.scoreColor(i + 1, ...cols));
+            return lit >= 1 ? `<i class="on" style="background:${c}"></i>`
+                : lit > 0 ? `<i class="part" style="--c:${c};--p:${Math.round(lit * 100)}%"></i>` : `<i style="background:${c}"></i>`;
+        }).join('');
+        return `<div class="fmean"><div class="fmean-head"><span class="fmean-v" style="color:${rgb(C.scoreColor(mean, ...cols))}">${esc(C.scoreMeanLabel(mean))}</span>`
+            + `<span class="fmean-of">${all.length === 1 ? 'aus 1 Messung' : 'aus allen ' + all.length + ' Messungen'}</span></div>`
+            + `<div class="segs" role="img" aria-label="${esc(C.scoreNumber(mean))} von 10">${segs}</div></div>`;
+    }
+
+    /**
+     * A chart of fitness scores (MainActivity.fitnessChart): the fixed scale 1 to 10 - a 6 always at the same height -,
+     * each point and piece of line in its colour on the bar's red-to-green scale, whole scores bare ("8", a mean "7,4").
+     */
+    function fitnessOpt(more) {
+        const cols = scoreCols();
+        return Object.assign({ axis: [0.5, 10.5], marks: [1, 4, 7, 10], decimals: 0, fmt: C.scoreNumber,
+            tint: v => rgb(C.scoreColor(v, ...cols)) }, more);
+    }
+
+    /**
+     * The FITNESS card's sheet (MainActivity.openFitness, a tap on it like the tiles): the score of the weigh-in on the
+     * card, the average bar over all weigh-ins, the course of the score over every weigh-in that has one (History.fitness,
+     * the card's own function), the five steps with the card's marked, and the disclaimer.
+     */
+    function openFitness() {
+        const p = D.profile(person), list = weighList();
+        const points = C.History.fitness(list.map(asW), p);
+        if (!points.length) return;
+        const shownRow = list.find(r => r.measured_at === pickedWeigh) || list[0];
+        const sc = shownRow ? C.score(asW(shownRow), p).score : 0;
+        const cols = scoreCols();
+        const levels = [10, 8, 6, 4, 2].map(top => {
+            const here = sc === top || sc === top - 1;
+            return `<li${here ? ' class="here"' : ''}><i style="background:${rgb(C.scoreColor(top, ...cols))}"></i>`
+                + `<span>${esc(C.word(top))}${here ? '\u00a0\u00a0← jetzt' : ''}</span><span>${top - 1}–${top}</span></li>`;
+        }).join('');
+        dialog('Fitness', (sc > 0 ? `<div style="font-family:var(--display);font-weight:700;font-size:22px;color:${rgb(C.scoreColor(sc, ...cols))}">${esc(C.scoreLabel(sc))}</div>` : '')
+            + `<div class="sec"><div class="label">DURCHSCHNITT</div><div style="margin-top:6px">${fitnessMean(points)}</div></div>`
+            + `<div class="sec"><div class="label">VERLAUF</div>`
+            + chart(points, null, fitnessOpt({ width: Math.min(520, document.documentElement.clientWidth - 32) - 40 }))
+            + (points.length < 2 ? '<p>Verlauf erscheint ab der zweiten Messung.</p>' : '') + '</div>'
+            + `<div class="sec"><div class="label">STUFEN</div><ul class="fit-levels">${levels}</ul></div>`
+            + '<p style="font-size:12px">Orientierung, keine ärztliche Bewertung.</p>');
+    }
+
+    /**
      * The charts' background, to compare side by side (Doc, 03.12.2026, on the grey-green and grey-blue areas of the
      * Verlauf cards: "Irgendwie gefällt mir der Hintergrund nie"), chosen by the address: ?bg=1 no area of its own -
      * the card with fine grid lines; ?bg=2 the same grid, the zones only as a thin rail at the left edge; ?bg=3 the
@@ -437,7 +561,9 @@
      * word in the readout - the steps' Tagesdurchschnitt -, so no "a/b" and the row only for the first), decimals (of
      * the axis values, as History.decimals), fmt (how a value
      * is written without its unit; decimals without), unit ("kg", "mmHg"; none without), width / height (the drawn size
-     * in px, so text and dots are not stretched; 480 x 170 without).
+     * in px, so text and dots are not stretched; 480 x 170 without), axis ([lo, hi]: a fixed y axis instead of one fitted
+     * to the points) with marks (its values on the axis - the fitness scale 1, 4, 7, 10), tint (value -> colour: each
+     * point and piece of line in the colour of its value, the line blending between two - the fitness course).
      * The background follows CHART_BG: one calm panel without zone colours ("HG 3"), ?bg=0/1/2 for the others.
      */
     function chart(pts, s, opt) {
@@ -448,12 +574,15 @@
         const second = o.second && o.second.length ? o.second : null;
         const sw = second && o.secondWord ? o.secondWord : null;
         const all = second ? pts.concat(second) : pts;
-        const [lo, hi] = C.History.yRange(all, goals, C.History.minSpan(dec));
+        const [lo, hi] = o.axis || C.History.yRange(all, goals, C.History.minSpan(dec));
         const num = v => C.fmt(v, dec), f = v => v.toFixed(1);
+        const tint = o.tint || null;
+        // the values on the axis: the fixed axis' own marks, else three spread over the range
+        const marks = o.marks || [0, 1, 2].map(i => lo + (hi - lo) * (0.1 + 0.4 * i));
         const bg = CHART_BG, rail = bg === 2 && !!s;
         // room for the values at the left (10px Arial: a digit about 5.6px) and the dates below; the zone rail (?bg=2)
         // stands between the values and the plot, so they step 4px aside for it
-        const L = Math.max(num(hi).length, num(lo).length) * 5.6 + (rail ? 14 : 10), R = W - 4, T = 4, B = H - 18;
+        const L = Math.max(num(hi).length, num(lo).length, ...marks.map(m => num(m).length)) * 5.6 + (rail ? 14 : 10), R = W - 4, T = 4, B = H - 18;
         const w = R - L, h = B - T, r = 3.5, valueX = rail ? L - 8 : L - 4;
         const y = v => T + (hi - v) / (hi - lo) * h;
         let t0 = Infinity, t1 = -Infinity;
@@ -478,8 +607,7 @@
             // ?bg=2: the zones only as a thin rail at the plot's left edge, the area itself stays the card
             else if (rail) g += `<rect x="${f(L - 5)}" y="${f(y(z) + 0.5)}" width="3" height="${f(Math.max(0, y(a) - y(z) - 1))}" rx="1.5" fill="${zoneVar(b.zone)}"/>`;
         }
-        for (let i = 0; i <= 2; i++) {
-            const v = lo + (hi - lo) * (0.1 + 0.4 * i);
+        for (const v of marks) {
             g += grid(L, R, y(v), y(v)) + `<text x="${f(valueX)}" y="${f(y(v) + 3.3)}" text-anchor="end">${num(v)}</text>`;
         }
         if (bg) for (const tk of ticks) { const tx = x(tk.time); if (tx >= L && tx <= R) g += grid(tx, tx, T, B); }
@@ -490,8 +618,27 @@
         const series = (ps, color) =>
             `<path d="${ps.map((q, i) => (i ? 'L' : 'M') + f(x(q.time)) + ',' + f(y(q.value))).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`
             + ps.map(q => `<circle cx="${f(x(q.time))}" cy="${f(y(q.value))}" r="${r}" fill="${color}"/>`).join('');
+        // in the colours of its values: each piece of line a gradient from its start's colour to its end's
+        const tinted = ps => {
+            let defs = '', out = '';
+            ps.forEach((q, i) => {
+                if (!i) return;
+                const a = ps[i - 1], ca = tint(a.value), cb = tint(q.value);
+                const x1 = f(x(a.time)), y1 = f(y(a.value)), x2 = f(x(q.time)), y2 = f(y(q.value));
+                let stroke = cb;
+                if (ca !== cb) {
+                    const id = 'fg' + (++gradSeq);
+                    defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">`
+                        + `<stop offset="0" stop-color="${ca}"/><stop offset="1" stop-color="${cb}"/></linearGradient>`;
+                    stroke = `url(#${id})`;
+                }
+                out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>`;
+            });
+            return (defs ? `<defs>${defs}</defs>` : '') + out
+                + ps.map(q => `<circle cx="${f(x(q.time))}" cy="${f(y(q.value))}" r="${r}" fill="${tint(q.value)}"/>`).join('');
+        };
         if (second) g += series(second, 'var(--phi)');
-        g += series(pts, 'var(--accent)');
+        g += tint ? tinted(pts) : series(pts, 'var(--accent)');
         const newest = pts[pts.length - 1];
         g += `<circle cx="${f(x(newest.time))}" cy="${f(y(newest.value))}" r="${r + 2}" fill="none" stroke="var(--text)" stroke-width="2"/>`;
         // the dates below, each centred under its moment and kept inside the chart
@@ -510,7 +657,7 @@
             const crowded = (prev && C.History.sameDay(prev.time, q.time)) || (next && C.History.sameDay(next.time, q.time));
             const paired = !!q2 && !sw;   // one reading in two numbers ("128/82"), else the second line names its own
             return {
-                x: +f(x(q.time)), y: +f(y(q.value)), y2: q2 ? +f(y(q2.value)) : null,
+                x: +f(x(q.time)), y: +f(y(q.value)), y2: q2 ? +f(y(q2.value)) : null, col: tint ? tint(q.value) : null,
                 d: C.History.tipDay(q.time, now, !!crowded),
                 v: q.label || pair(fv(q.value), paired ? fv(q2.value) : null) + unit,
                 s: q2 && sw ? sw + ' ' + fv(q2.value) + unit : '',
@@ -534,6 +681,8 @@
             + `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px" tabindex="0" role="img" `
             + `aria-label="Verlauf – mit den Pfeiltasten eine Messung wählen">${g}</svg><div class="chart-tip" hidden></div>${row}</div>`;
     }
+
+    let gradSeq = 0;   // the tinted charts' gradients, one id each
 
     /** the width of a text in the charts' 10px Arial (their dates), measured once per text */
     const textWidth = (() => {
@@ -575,6 +724,7 @@
         const line = hov.querySelector('line'), h1 = hov.querySelector('.h1'), h2 = hov.querySelector('.h2');
         line.setAttribute('x1', q.x); line.setAttribute('x2', q.x); line.setAttribute('y1', d.t); line.setAttribute('y2', d.b);
         h1.setAttribute('cx', q.x); h1.setAttribute('cy', q.y);
+        h1.setAttribute('fill', q.col || 'var(--accent)');   // a tinted chart lifts the point in its own colour
         h2.setAttribute('visibility', q.y2 == null ? 'hidden' : 'inherit');
         if (q.y2 != null) { h2.setAttribute('cx', q.x); h2.setAttribute('cy', q.y2); }
         hov.setAttribute('visibility', 'visible');
@@ -687,10 +837,11 @@
         const title = host ? host.querySelector('.label') : sheet ? sheet.querySelector('h3 span') : null;
         const head = host && host.querySelector('[data-chart-head]');
         const under = host && host.querySelector('.hcard-under'), lg = host && host.querySelector('.lg');
+        const above = host && host.querySelector('.fmean');   // the fitness card's average bar
         $('zoomBody').innerHTML = `<div class="zoom-top"><span class="label">${esc(title ? title.textContent : 'Verlauf')}</span>`
             + (head ? `<span class="hcard-v" data-chart-head>${esc(head.textContent)}</span>` : '')
             + `<button type="button" class="x" data-close aria-label="Schließen">${X}</button></div>`
-            + (under ? under.outerHTML : '') + '<div class="zoom-chart"></div>' + (lg ? lg.outerHTML : '');
+            + (under ? under.outerHTML : '') + (above ? above.outerHTML : '') + '<div class="zoom-chart"></div>' + (lg ? lg.outerHTML : '');
         $('zoomBody').querySelector('[data-close]').onclick = () => z.close();
         zoomFrom = a;
         z.showModal();
@@ -1099,6 +1250,12 @@
             if (ever.length) cards.push(Object.assign({ title, scale: null, goals: [], second: null, decimals: 0, unit: '', fmt: null }, c));
         };
         const weigh = weighList().map(asW);   // newest first
+        // the fitness score over time under the average bar of all the person's weigh-ins (Doc, 09.12.2026: "eine
+        // Grafik mit dem Fitness-Level, wie der sich entwickelt"); the Ø under the chart is the chosen stretch's
+        const fitAll = H.fitness(weigh, p), fitPts = T.since(fitAll, from);
+        card('Fitness', fitAll, fitnessOpt({
+            pts: fitPts, now: fitPts.length ? C.scoreLabel(fitPts[fitPts.length - 1].value) : '–', above: fitnessMean(fitAll)
+        }));
         // fat and muscle side by side, as on the phone: both come from the scale's resistance
         for (const [k, title] of [['weight', 'Gewicht'], ['fat', 'Körperfett'], ['muscle', 'Muskelmasse'],
             ['waist', 'Bauch']]) {
@@ -1145,14 +1302,15 @@
             el.dataset.chartHost = '';   // its big number shows the point a finger or the mouse picks in the chart
             // under the head a small muted line where the head is full (the steps' kcal); a legend of [colour, word]
             el.innerHTML = `<div class="hcard-head"><span class="label">${esc(c.title)}</span><span class="hcard-v" data-chart-head>${esc(c.now)}</span></div>`
-                + (c.under ? `<div class="hcard-under">${esc(c.under)}</div>` : '')
+                + (c.under ? `<div class="hcard-under">${esc(c.under)}</div>` : '') + (c.above || '')
                 + (c.pts.length ? '<div class="hcard-chart"></div>' : '<p class="hcard-none">Keine Werte in diesem Zeitraum.</p>')
                 + (c.pts.length && c.legend
                     ? '<div class="lg">' + c.legend.map(([col, w]) => `<span><i style="background:${col}"></i>${esc(w)}</span>`).join('') + '</div>' : '');
             host.appendChild(el);
             const slot = el.querySelector('.hcard-chart');
             if (slot) slot.innerHTML = chart(c.pts, c.scale, { goals: c.goals, second: c.second, secondWord: c.secondWord,
-                decimals: c.decimals, fmt: c.fmt, unit: c.unit, width: slot.clientWidth, height: 150 });
+                decimals: c.decimals, fmt: c.fmt, unit: c.unit, axis: c.axis, marks: c.marks, tint: c.tint,
+                width: slot.clientWidth, height: 150 });
         }
         host.style.minHeight = '';
     }
@@ -1316,6 +1474,7 @@
     function render() {
         if ($('app').hidden) return;
         if (tab === 'watch') { renderKinds(); renderWatch(); renderRuns(); }
+        if (tab === 'steps') renderSteps();
         if (tab === 'scale') renderScale();
         if (tab === 'bp') renderBp();
         if (tab === 'glucose') renderGlucose();
