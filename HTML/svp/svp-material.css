@@ -259,12 +259,13 @@ html.svp-light #plan-table .detail-row .sub-talk b {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-/* The icon itself: small and quiet like the eye on the material pills, red on hover */
-#plan-table .detail-row .sub-talk .talk-bm {
+/* The icon itself: small and quiet like the eye on the material pills, red on hover. One look for both places
+   (svp-bm-icon.js): the plans' "Vortrag" line and the title of every card on the Vortraege pages (Doc,
+   09.12.2026: "ja, auch hier neben den Titel" - placed there in svp-talks.css). */
+.talk-bm {
     flex: 0 0 auto;
     width: 20px;
     height: 20px;
-    margin-right: 5px;
     padding: 2px;
     border: 1px solid var(--line);
     border-radius: 5px;
@@ -273,19 +274,20 @@ html.svp-light #plan-table .detail-row .sub-talk b {
     opacity: 0.8;
     cursor: pointer;
 }
-#plan-table .detail-row .sub-talk .talk-bm svg { display: block; width: 100%; height: 100%; }
-#plan-table .detail-row .sub-talk .talk-bm:hover,
-#plan-table .detail-row .sub-talk .talk-bm:focus-visible {
+#plan-table .detail-row .sub-talk .talk-bm { margin-right: 5px; }
+.talk-bm svg { display: block; width: 100%; height: 100%; }
+.talk-bm:hover,
+.talk-bm:focus-visible {
     opacity: 1;
     color: rgb(235, 120, 105);   /* the light red of the dark theme; the deep one on light paper */
     border-color: currentColor;
     outline: none;
 }
-html.svp-light #plan-table .detail-row .sub-talk .talk-bm:hover,
-html.svp-light #plan-table .detail-row .sub-talk .talk-bm:focus-visible { color: var(--ypsilon); }
+html.svp-light .talk-bm:hover,
+html.svp-light .talk-bm:focus-visible { color: var(--ypsilon); }
 /* touch: a target the finger finds */
-@media (hover: none) { #plan-table .detail-row .sub-talk .talk-bm { width: 28px; height: 28px; padding: 5px; } }
-@media print { #plan-table .detail-row .sub-talk .talk-bm { display: none; } }
+@media (hover: none) { .talk-bm { width: 28px; height: 28px; padding: 5px; } }
+@media print { .talk-bm { display: none; } }
 /* Wie die linke Haelfte ein Flex-Kasten: sonst haengt die Beschriftung rechts
    als Inline-Element an einer Textgrundlinie, unter ihr kommt Zeilenraum dazu,
    und die graue Linie sitzt tiefer als links (Doc, 08.09.2026: "da ist die

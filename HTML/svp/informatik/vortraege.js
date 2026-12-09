@@ -1103,6 +1103,7 @@
                 el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
             });
             wireCard(t, pos);                     /* drag handle and right-click menu */
+            addBmIcon(i, pos);                    /* grading-sheet icon behind the title */
         });
         /* Enter in a title ends the line instead of inserting a break */
         box.querySelectorAll('.vt-title-text').forEach((el) => {
@@ -2224,6 +2225,20 @@
         if (!win) location.href = url;
     }
 
+    /* Doc, 09.12.2026 ("ja, auch hier neben den Titel"): the Bewertungsmatrix icon of the plans behind the
+       title of every card, before the talk time. Same builder as in the plans (svp-bm-icon.js) and the same
+       sheet as the Coach/Team buttons of the card (openMatrix): Coach for Doc logged in, Team for everybody
+       else. Hidden while editing (svp-talks.css), so it never stands in the title editor's way. */
+    function addBmIcon(i, pos) {
+        const row = $('row-' + i);
+        const txt = row && row.querySelector('.vt-title-text');
+        if (!txt || !window.svpBmIcon || row.querySelector('.talk-bm')) return;
+        txt.after(window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (pos + 1), function (r) {
+            openMatrix(i, pos, r[0], r[1]);
+            flushAll();
+        }));
+    }
+
     /* ---------- shared list, date and mark per talk ----------
        All of it lives in svp_plan_edits (anon-readable, written by Doc only)
        under page keys of its own - svp-plan.js keys by real paths, so these
@@ -2274,6 +2289,13 @@
         sn.src = new URL('../svp-noten.js', script.src).href;
         sn.addEventListener('load', fillTimes);   /* the time chips drawn before it came */
         document.head.appendChild(sn);
+    }
+    /* the grading-sheet icon (addBmIcon) - the plans load it themselves (svp-plan.js) */
+    if (!window.svpBmIcon && script && script.src) {
+        const sb = document.createElement('script');
+        sb.src = new URL('../svp-bm-icon.js', script.src).href;
+        sb.addEventListener('load', function () { list.forEach((t, pos) => addBmIcon(t.id, pos)); });
+        document.head.appendChild(sb);
     }
 
     function cleanList(arr) {

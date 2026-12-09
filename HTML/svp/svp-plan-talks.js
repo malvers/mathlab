@@ -52,36 +52,14 @@ window.svpPlanParts.push(function (P) {
 
     /* The grading sheet of one talk (bewertungsmatrix.html), the way the Vortraege page opens it (vortraege.js
        openMatrix): ?v=<plan>-<Lerngruppe>-<topic id + 1>-<role>, topic and names through localStorage and never
-       in the URL (pupils' names do not belong in a server log). Which sheet: Doc, logged in, gets his Coach sheet -
-       only he can save it; everybody else the Team sheet, the one the audience fills in (on the Vortraege page
-       both stand open to everybody). Decided at the click, the session may come in after the line is painted. */
-    function matrixRole() {
-        const a = window.svpAuth;
-        return a && a.hasSession && a.hasSession() ? ['coach', 'Coach'] : ['publikum', 'Team'];
-    }
+       in the URL (pupils' names do not belong in a server log). Icon and the choice of sheet (Coach for Doc
+       logged in, Team for everybody else) come from svp-bm-icon.js - the cards of the Vortraege page use the
+       same one. */
     function matrixBtn(e, withGroup) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'talk-bm';
-        const what = 'Bewertungsmatrix · Vortrag ' + (e.pos + 1) + (withGroup && e.group ? ' · ' + e.group : '');
-        const name = function () { return what + ' (' + matrixRole()[1] + ')'; };
-        const named = function () { b.title = name(); b.setAttribute('aria-label', b.title); };
-        named();
-        /* a small table: head row and three columns - the grading matrix */
-        b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-            '<rect x="1.5" y="2" width="13" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
-            '<path d="M1.5 5.8h13M1.5 9.9h13M6 2v12M10.2 2v12" stroke="currentColor" stroke-width="1.2"/>' +
-            '<rect x="1.5" y="2" width="13" height="3.8" rx="1.5" fill="currentColor" opacity=".35"/></svg>';
-        b.addEventListener('mouseenter', named);
-        b.addEventListener('focus', named);
-        b.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            openMatrix(e);
-        });
-        return b;
+        return window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (e.pos + 1) +
+            (withGroup && e.group ? ' · ' + e.group : ''), function (r) { openMatrix(e, r); });
     }
-    function openMatrix(e) {
-        const r = matrixRole();
+    function openMatrix(e, r) {
         const v = e.plan + '-' + e.klasse + '-' + (e.id + 1) + '-' + r[0];
         try {
             localStorage.setItem('svp-bm-handoff', JSON.stringify({

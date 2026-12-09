@@ -1,0 +1,41 @@
+// The Bewertungsmatrix icon: a small table button that opens the grading sheet of one talk.
+// One builder for both places that show it (Doc, 09.12.2026): the "Vortrag" line of the plans
+// (svp-plan-talks.js, loaded through svp-plan.js) and the title of every card on the Vortraege pages
+// (informatik/vortraege.js, own <script> tag). Look: svp-material.css .talk-bm.
+// Exposes window.svpBmIcon = { role, button }.
+(function () {
+    /* Which sheet: Doc, logged in, gets his Coach sheet - only he can save it; everybody else, pupils too,
+       the Team sheet the audience fills in (on the Vortraege page both buttons stand open to everybody).
+       Decided at the click: the session may come in after the icon is drawn. */
+    function role() {
+        const a = window.svpAuth;
+        return a && a.hasSession && a.hasSession() ? ['coach', 'Coach'] : ['publikum', 'Team'];
+    }
+
+    /* what: tooltip text without the sheet ("Bewertungsmatrix · Vortrag 3"), the sheet is added at hover time;
+       open(role): called inside the click (the popup blocker wants the user gesture) with role() */
+    function button(what, open) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'talk-bm';
+        const named = function () {
+            b.title = what + ' (' + role()[1] + ')';
+            b.setAttribute('aria-label', b.title);
+        };
+        named();
+        /* a small table: head row and three columns - the grading matrix */
+        b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+            '<rect x="1.5" y="2" width="13" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
+            '<path d="M1.5 5.8h13M1.5 9.9h13M6 2v12M10.2 2v12" stroke="currentColor" stroke-width="1.2"/>' +
+            '<rect x="1.5" y="2" width="13" height="3.8" rx="1.5" fill="currentColor" opacity=".35"/></svg>';
+        b.addEventListener('mouseenter', named);
+        b.addEventListener('focus', named);
+        b.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            open(role());
+        });
+        return b;
+    }
+
+    window.svpBmIcon = { role: role, button: button };
+})();
