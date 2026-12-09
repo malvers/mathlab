@@ -464,7 +464,7 @@
            ends flush with the box and its scrollbar (Doc, 07.11.2026); so 00 sits just under the top line, 24 just
            over the bottom one; the last column closes the table on the right */
         .wk-grid { position: relative; background: var(--card); }
-        .wk-hours > .wk-zoom + div span { top: 2px; }
+        .wk-hours > .wk-zoom + div span { top: 2px; }   /* 00 under the top line */
         .wk-hours > div { height: var(--hour); position: relative; }
         .wk-hours span {
             position: absolute; top: -7px; right: 6px; font: 500 10px Orbitron, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums;
@@ -541,9 +541,13 @@
         .mo-kw { grid-column: 1; align-self: stretch; position: relative; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; min-width: 0; }
         .mo-kw-n { padding: 0 3px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--muted); background: color-mix(in srgb, var(--lambda) 18%, transparent);
             color: var(--text); font: 500 10px/16px Orbitron, sans-serif; font-variant-numeric: tabular-nums; }
-        /* F, + and - in the first row's cell of that column, exactly as the week has them at the top of its hours (the same
-           .wk-zoom-in); only where the rows can zoom (renderMonth: moZoomable) - narrower the rows keep their height */
-        .mo-kw > .wk-zoom-in { display: none; }
+        /* F, + and - in the head (Doc, 09.12.2026: "oben ... links neben den Pfeil und den Hamburger ... in dem Zwischenraum X
+           zentriert ... bei Woche und bei Monat"): stacked as before, in the head's left column - free from a card of 800px,
+           where the back arrow and the hamburger stand in the Monday column -, centred between the card's edge and them,
+           and on their middle in height. Narrower (and on the phone held across) that column holds the arrows: there the
+           week keeps them at the top of its hours as before, the month has none (its rows do not zoom there) */
+        .head-zoom { display: none; }
+        .head-zoom > .wk-zoom-in { position: static; height: auto; padding: 0; align-items: center; }
         /* where the Sunday column has room beside its date (week) and its name (month), the forward arrow moves into it,
            its right edge flush with the table's right edge, and the right side column goes - the air on the right is the
            12px of 07.11. again; narrower it keeps its own column, there it would cover the date or the day name
@@ -558,27 +562,24 @@
             .wk-sep i { margin-right: 0; }
             /* the last day (Sunday, or Friday / Saturday with the weekend hidden: the child before the forward arrow) placed
                by hand too, into the last column, else the grid pushes it into a second row */
-            .wk-head > :nth-last-child(2), .wk-head .nav-col[data-side="1"], .mo-head > span:last-of-type, .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
+            .wk-head > button:last-of-type, .wk-head .nav-col[data-side="1"], .mo-head > span:last-of-type, .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
             .wk-head .nav-col[data-side="1"], .mo-head .nav-col[data-side="1"] { justify-self: end; }
             /* the back arrow the same way on the left: into the Monday column, its left edge on the table's left line
                (Doc, 13.11.2026: "das Dreieck nach links bitte auch bündig machen wie das rechte"); Monday (2nd child)
                shares the cell, Tuesday starts in column 3 so the auto-placement does not fill the empty hour column */
-            .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"], .mo-head > span:first-of-type, .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
+            .wk-head > button:first-of-type, .wk-head .nav-col[data-side="-1"], .mo-head > span:first-of-type, .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
             .wk-head .nav-col[data-side="-1"], .mo-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
-            .wk-head > :nth-child(3), .mo-head > span:nth-of-type(2) { grid-column-start: 3; }
-            /* the month's F, + and - at the top of the first week's cell; that week's number in the middle of the room below */
-            .mo-kw > .wk-zoom-in { display: flex; top: 1px; }   /* 1px: the week's box starts under a 1px separator */
-            /* the first week's number in the middle of its row like all others (Doc, 09.12.2026: "Die 49 Y zentral"), only
-               pushed down as far as needed to clear the buttons (their bottom 55px + 2px: its middle at least 65px down) -
-               a shift, so the row keeps its height */
-            .mo-kw > .wk-zoom-in + .mo-kw-n { position: relative; top: max(0px, calc(65px - 50%)); }
-            .mo-kw:has(> .wk-zoom-in) { min-height: 73px; }   /* buttons + box: only the smallest zoom (56px) needs it */
+            .wk-head > button:nth-of-type(2), .mo-head > span:nth-of-type(2) { grid-column-start: 3; }   /* by type: the heads end with the zoom box */
+            /* the arrows' column: 32 + 4 + 32px high, 8px over the bottom - the 52px stack 8px further up is on its middle */
+            .head-zoom { display: block; grid-area: 1 / 1; align-self: end; justify-self: center; margin: 0 1px 16px 0; }   /* 1px right: equal air to the card's edge and the arrows */
+            .wk-hours > div.wk-zoom { display: none; }   /* the week's own place at the top of its hours goes */
         }
         /* there the hamburger shares the Monday / Sunday column as well, beside the day name: where the columns are
            still narrow it would touch the name or its sunrise (measured head-less up to about 1250px of card), so it
            stands one line higher, above the names */
         @container kal (min-width: 800px) and (max-width: 1299px) {
             .wk-head .nav-col, .mo-head .nav-col { gap: 22px; }
+            .head-zoom { margin-bottom: 25px; }   /* 32 + 22 + 32px: the middle 9px higher */
         }
         .mo-cell {
             display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; min-height: var(--mo-row, 92px); padding: 4px 3px;
@@ -2130,7 +2131,7 @@
                 const h0 = 0, H = 24;   // the whole day; fitWeek opens the box at 8:00
                 shownOcc = new Map();
                 let html = '<div class="wk-head">' + STEP_BTN(-1) + vis.map(d =>
-                    `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b></button>`).join('') + STEP_BTN(1) + '</div>';
+                    `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b></button>`).join('') + STEP_BTN(1) + `<div class="head-zoom">${ZOOM_IN('Stunden größer', 'Stunden kleiner')}</div></div>`;
                 if (allday.length || vis.some(d => K.schoolHolidaySN(d))) {
                     html += WK_SEP + '<div class="wk-allday"><div></div>' + vis.map((d, i) => {
                         const here = allday.filter(o => o.start < K.addDays(d, 1) && o.end > d);
@@ -2455,7 +2456,7 @@
                 // the entries a day shows before "+N": 3 at the usual height, more or fewer with the rows' zoom
                 const nShow = zoom && row !== MO_ROW ? Math.max(1, Math.floor((row - 32) / 20)) : 3;
                 let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span class="wk-dayname mo-dayname"><span class="dn">${dayName(i)}</span><b aria-hidden="true"></b></span>`).join('') + STEP_BTN(1) +
-                    '</div><div class="mo-grid">';
+                    `<div class="head-zoom">${ZOOM_IN('Wochen höher', 'Wochen niedriger')}</div></div><div class="mo-grid">`;
                 vis.forEach((d, i) => {
                     const here = occs.filter(o => o.start < K.addDays(d, 1) && o.end > d);
                     const row1 = d.getDay() === cols[0];   // a row's first day: the bar starts again here
@@ -2475,7 +2476,7 @@
                     }
                     slots.slice(0, nShow).forEach(o => { if (o.key) shownOcc.set(o.key, o); });   // for the hover preview (the chips take no taps)
                     // the row's calendar week in the left column, where the week has its hours (Doc: "als Y-Maßstab sind die Kalenderwochen")
-                    if (d.getDay() === cols[0]) html += `<div class="mo-kw">${i ? '' : ZOOM_IN('Wochen höher', 'Wochen niedriger')}<span class="mo-kw-n" aria-hidden="true">${K.isoWeek(d)}</span></div>`;
+                    if (d.getDay() === cols[0]) html += `<div class="mo-kw"><span class="mo-kw-n" aria-hidden="true">${K.isoWeek(d)}</span></div>`;
                     html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(holidayNames(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
                         `<span class="n">${d.getDate()}</span>${bar}<span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
