@@ -20,20 +20,84 @@ window.svpPlanParts.push(function (P) {
         if (old) old.remove();
         const box = document.createElement('span');
         box.className = 'sub-talk';
-        const line = document.createElement('span');
-        ref.talk.forEach(function (part, n) {
-            const b = document.createElement('b');
-            b.textContent = part[0];
-            line.appendChild(b);
-            line.appendChild(document.createTextNode(' ' + part[1] + (n < ref.talk.length - 1 ? '   ' : '')));
-        });
-        box.title = line.textContent.trim();
         /* Doc, 02.10.2026: the ticker for a week with more than one talk (built for FOS 12, 18.09.2026) is gone - "das
            ist zu aufgeregt. Bitte rausnehmen". The line stands still; what does not fit ends in "…", the title holds
-           all of it. */
-        box.appendChild(line);
+           all of it.
+           Doc, 09.12.2026 ("zu den Vorträgen (jeder) ein kleines Icon machen mit der Bewertungsmatrix dahinter"):
+           every talk is a segment of its own - the grading-sheet icon, then its text. The TEXT of each segment ends
+           in "…" (svp-material.css .talk-seg), never the line as a whole, so the icon of a third talk is not cut
+           off behind the first one's long title. */
+        const all = [];
+        ref.talk.forEach(function (part) {
+            const b = document.createElement('b');
+            b.textContent = part[0];
+            box.appendChild(b);
+            all.push(part[0]);
+            part[1].forEach(function (e, n) {
+                const seg = document.createElement('span');
+                seg.className = 'talk-seg';
+                (e.same || [e]).forEach(function (v) { seg.appendChild(matrixBtn(v, !!e.same)); });
+                const txt = document.createElement('span');
+                txt.className = 'talk-txt';
+                txt.textContent = label(e);
+                seg.appendChild(txt);
+                box.appendChild(seg);
+                all.push((n ? '· ' : '') + txt.textContent);
+            });
+        });
+        box.title = all.join(' ');
         head.classList.add('has-talk');
         head.appendChild(box);
+    }
+
+    /* The grading sheet of one talk (bewertungsmatrix.html), the way the Vortraege page opens it (vortraege.js
+       openMatrix): ?v=<plan>-<Lerngruppe>-<topic id + 1>-<role>, topic and names through localStorage and never
+       in the URL (pupils' names do not belong in a server log). Which sheet: Doc, logged in, gets his Coach sheet -
+       only he can save it; everybody else the Team sheet, the one the audience fills in (on the Vortraege page
+       both stand open to everybody). Decided at the click, the session may come in after the line is painted. */
+    function matrixRole() {
+        const a = window.svpAuth;
+        return a && a.hasSession && a.hasSession() ? ['coach', 'Coach'] : ['publikum', 'Team'];
+    }
+    function matrixBtn(e, withGroup) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'talk-bm';
+        const what = 'Bewertungsmatrix · Vortrag ' + (e.pos + 1) + (withGroup && e.group ? ' · ' + e.group : '');
+        const name = function () { return what + ' (' + matrixRole()[1] + ')'; };
+        const named = function () { b.title = name(); b.setAttribute('aria-label', b.title); };
+        named();
+        /* a small table: head row and three columns - the grading matrix */
+        b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+            '<rect x="1.5" y="2" width="13" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' +
+            '<path d="M1.5 5.8h13M1.5 9.9h13M6 2v12M10.2 2v12" stroke="currentColor" stroke-width="1.2"/>' +
+            '<rect x="1.5" y="2" width="13" height="3.8" rx="1.5" fill="currentColor" opacity=".35"/></svg>';
+        b.addEventListener('mouseenter', named);
+        b.addEventListener('focus', named);
+        b.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            openMatrix(e);
+        });
+        return b;
+    }
+    function openMatrix(e) {
+        const r = matrixRole();
+        const v = e.plan + '-' + e.klasse + '-' + (e.id + 1) + '-' + r[0];
+        try {
+            localStorage.setItem('svp-bm-handoff', JSON.stringify({
+                v: v,
+                topic: e.title || '',
+                names: namesOf(e).join(', '),
+                label: 'Vortrag ' + (e.pos + 1) + ' · ' + (e.group || e.klasse) + ' · ' + r[1],
+                plan: e.plan, klasse: e.klasse, idx: e.id,
+                ts: Date.now()
+            }));
+        } catch (err) { /* private mode: the sheet opens with the talk, only topic and names stay empty */ }
+        const me = document.querySelector('script[src*="svp-plan.js"]');
+        const url = new URL('bewertungsmatrix.html', me ? me.src : location.href).href + '?v=' + encodeURIComponent(v);
+        /* own tab, so the plan stays open next to the sheet; a blocked popup goes there in this tab */
+        const win = window.open(url, '_blank');
+        if (!win) location.href = url;
     }
     /* Which row shows which talk. Doc, 26.10.2026 (?g=FOG25-1: the talks of 26.10. stood in the row of 09.11.): in
        the group view of a termin plan a row is the group's appointment, not its plan week - the date column shows
@@ -76,7 +140,7 @@ window.svpPlanParts.push(function (P) {
                 if (list && list.length) {
                     const cut = Math.ceil(list.length / 2);
                     const mine = svpTermine.slot(P.planRows, ref.i).half ? list.slice(cut) : list.slice(0, cut);
-                    if (mine.length) talk = [['Vortrag', mine.map(label).join(' · ')]];
+                    if (mine.length) talk = [['Vortrag', mine]];
                 }
             } else {
                 const g = ref.kw != null && talkData.byKw[+ref.kw];
@@ -85,10 +149,16 @@ window.svpPlanParts.push(function (P) {
                     const texts = labels.map(function (l) { return g[l].map(label).join(' · '); });
                     /* the same talk in every Lerngruppe: one line without the group. Every one of them must have it -
                        a week with a talk in 9a alone read as both groups' talk (Doc, 02.10.2026, after 9b moved to
-                       KW 46: "Big Data und Empfehlungsalgorithmen sind noch da oben") */
-                    talk = labels.length === talkData.nKlassen && texts.every(function (t) { return t === texts[0]; })
-                        ? [['Vortrag', texts[0]]]
-                        : labels.map(function (l, n) { return [(n ? '' : 'Vortrag ') + l, texts[n]]; });
+                       KW 46: "Big Data und Empfehlungsalgorithmen sind noch da oben"). Each group still grades on
+                       its own sheet: such a talk carries one matrix icon per group (`same`, see paintTalk). */
+                    const one = labels.length === talkData.nKlassen && texts.every(function (t) { return t === texts[0]; });
+                    talk = one
+                        ? [['Vortrag', labels.length < 2 ? g[labels[0]] : g[labels[0]].map(function (e, j) {
+                            return Object.assign({}, e, {
+                                same: labels.map(function (l) { return g[l][j]; }).filter(Boolean)
+                            });
+                        })]]
+                        : labels.map(function (l, n) { return [(n ? '' : 'Vortrag ') + l, g[l]]; });
                 }
             }
             if (!talk) { if (ref.talk) clearTalk(ref); return; }
@@ -187,13 +257,18 @@ window.svpPlanParts.push(function (P) {
             dbKlasse[k[0]] = [k[0]].concat(k[1] ? [slug(k[1])] : []);
             const own = V.datesFor(def, k[0]);
             const md = m.dates && typeof m.dates === 'object' ? m.dates : {};
+            /* the Lerngruppe as the Vortraege page keys it (vortraege.js KLASSE: "a", "BGY25", "FOS25-2") - the
+               group its order is filed under; the grading sheets carry the same string (see openMatrix) */
+            const kl = metaPage(k).slice(base.length + 1);
             list.forEach(function (e, pos) {
                 const iso = Object.prototype.hasOwnProperty.call(md, pos) ? md[pos] : own[pos];
                 if (!iso) return;
                 const w = P.isoWeek(new Date(iso + 'T12:00:00'));   /* the one markCurrentWeek uses */
                 const g = (byKw[w] = byKw[w] || {});
                 /* the talk, and where its speakers' names stand (klasse keys and topic id, see loadTalkNames) */
-                const entry = { text: (pos + 1) + ' · ' + e.title, ks: dbKlasse[k[0]], id: e.id };
+                const entry = { text: (pos + 1) + ' · ' + e.title, ks: dbKlasse[k[0]], id: e.id,
+                    /* what the grading sheet needs (openMatrix) */
+                    plan: key, klasse: kl, pos: pos, title: e.title, group: k[1] || kl };
                 (g[k[1]] = g[k[1]] || []).push(entry);
                 const day = String(iso).replace(/-/g, '');
                 (byDay[day] = byDay[day] || []).push(entry);
