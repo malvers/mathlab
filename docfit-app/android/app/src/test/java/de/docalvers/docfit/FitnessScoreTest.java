@@ -204,4 +204,48 @@ public class FitnessScoreTest {
             }
         }
     }
+    private static java.util.List<History.Point> scores(int... s) {
+        java.util.List<History.Point> out = new java.util.ArrayList<>();
+        for (int i = 0; i < s.length; i++) out.add(new History.Point(i, s[i], FitnessScore.label(s[i])));
+        return out;
+    }
+
+    @Test
+    public void theMeanOfAllScoresAsTheAverageBarShowsIt() {
+        // Doc, 09.12.2026: "die Bar ... als Durchschnitt von allen" - to one decimal, as shown
+        assertEquals(7.4, FitnessScore.mean(scores(8, 7, 7, 8, 7)), 1e-9);
+        assertEquals(8.0, FitnessScore.mean(scores(8)), 1e-9);
+        assertEquals(6.7, FitnessScore.mean(scores(6, 7, 7)), 1e-9);              // 6.666... shown as 6,7
+        assertTrue(Double.isNaN(FitnessScore.mean(scores())));
+        assertTrue(Double.isNaN(FitnessScore.mean(null)));
+        assertEquals("Ø 7,4 fit", FitnessScore.meanLabel(7.4));
+        assertEquals("Ø 8,0 fit", FitnessScore.meanLabel(8.0));                   // always one decimal
+        assertEquals("Ø 8,5 Top-Athlet", FitnessScore.meanLabel(8.5));            // the word of the score it rounds to
+        assertEquals("Ø 6,4 solide", FitnessScore.meanLabel(6.4));
+        assertEquals("Ø 1,0 grottenschlecht", FitnessScore.meanLabel(1.0));
+        assertEquals("", FitnessScore.meanLabel(Double.NaN));
+        assertEquals("", FitnessScore.meanLabel(0));
+        assertEquals(10, FitnessScore.rounded(9.96));
+        assertEquals(0, FitnessScore.rounded(Double.NaN));
+    }
+
+    @Test
+    public void scoresOnTheChartAreBareWholesOrOneDecimal() {
+        assertEquals("8", FitnessScore.number(8));
+        assertEquals("7,4", FitnessScore.number(7.4));
+        assertEquals("7", FitnessScore.number(7.04));    // rounds to a whole on screen
+        assertEquals("10", FitnessScore.number(10));
+    }
+
+    @Test
+    public void aMeanTakesTheColourBetweenItsNeighbours() {
+        int low = 0xFFB02418, mid = 0xFFF5C242, high = 0xFF799E31;
+        assertEquals(ScoreBar.colorFor(7, low, mid, high), ScoreBar.colorFor(7.0, low, mid, high));
+        assertEquals(low, ScoreBar.colorFor(1.0, low, mid, high));
+        assertEquals(high, ScoreBar.colorFor(10.0, low, mid, high));
+        int c74 = ScoreBar.colorFor(7.4, low, mid, high), c7 = ScoreBar.colorFor(7, low, mid, high);
+        int c8 = ScoreBar.colorFor(8, low, mid, high);
+        int g = (c74 >> 8) & 0xFF;   // the green channel moves monotonically from mid to high here
+        assertTrue(Math.min((c7 >> 8) & 0xFF, (c8 >> 8) & 0xFF) <= g && g <= Math.max((c7 >> 8) & 0xFF, (c8 >> 8) & 0xFF));
+    }
 }

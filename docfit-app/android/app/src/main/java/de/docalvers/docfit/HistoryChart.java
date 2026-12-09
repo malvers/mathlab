@@ -2,9 +2,11 @@ package de.docalvers.docfit;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.util.TypedValue;
 import android.view.MotionEvent;
@@ -37,6 +39,11 @@ final class HistoryChart extends View {
         void picked(String value);
     }
 
+    /** The colour of a point by its value - the fitness course: red to green as on the score bar (ScoreBar). */
+    interface Tint {
+        int color(double value);
+    }
+
     private final Paint zone = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG), ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG), label = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -61,6 +68,10 @@ final class HistoryChart extends View {
     private History.Format format;
     private String unit = "";
     private OnPick onPick;
+    // a fixed y axis with its marked values (the fitness scale 1..10) instead of one fitted to the points; null: fitted
+    private double[] axis, marks;
+    private Tint tint;
+    private final Paint tintLine = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final ZoneId tz = ZoneId.systemDefault();
 
     // the picked point (-1: none) and, from the last drawing, where the points stand - for the finger
@@ -181,6 +192,26 @@ final class HistoryChart extends View {
         invalidate();
     }
 
+    /**
+     * A fixed y axis from {@code lo} to {@code hi} with grid lines and values at {@code marks} (the fitness scale: 1 to
+     * 10, whatever the points) instead of one fitted to the points.
+     */
+    void setAxis(double lo, double hi, double... marks) {
+        axis = new double[]{lo, hi};
+        this.marks = marks;
+        invalidate();
+    }
+
+    /**
+     * Points coloured by their value, and each piece of line between two blending from the one colour to the other
+     * (the fitness course: red to green as on the bar); null: all in the line colour.
+     */
+    void setTint(Tint t) {
+        tint = t;
+        tintLine.set(line);
+        invalidate();
+    }
+
     /** Who hears of the picked point (the card's big number). */
     void setOnPick(OnPick l) {
         onPick = l;
@@ -226,10 +257,12 @@ final class HistoryChart extends View {
             all = new ArrayList<>(points);
             all.addAll(second);
         }
-        double[] yr = History.yRange(all, goals, History.minSpan(decimals));
+        double[] yr = axis != null ? axis : History.yRange(all, goals, History.minSpan(decimals));
         double lo = yr[0], hi = yr[1];
         // room for the values at the left, the dates below and the row of the stretch under them
-        float left = Math.max(label.measureText(number(hi)), label.measureText(number(lo))) + 6 * d;
+        float left = Math.max(label.measureText(number(hi)), label.measureText(number(lo)));
+        if (marks != null) for (double m : marks) left = Math.max(left, label.measureText(number(m)));   // "10"
+        left += 6 * d;
         float chartH = getHeight() - statsHeight();
         float right = getWidth() - 4 * d, top = 4 * d, bottom = chartH - label.getTextSize() - 8 * d;
         float w = right - left, h = bottom - top;
@@ -248,9 +281,10 @@ final class HistoryChart extends View {
             }
             zone.setColor(keep);
         }
-        // three values on the axis
-        for (int i = 0; i <= 2; i++) {
-            double v = lo + (hi - lo) * (0.1 + 0.4 * i);
+        // three values on the axis - or the fixed axis' own marks
+        int n = marks != null ? marks.length : 3;
+        for (int i = 0; i < n; i++) {
+            double v = marks != null ? marks[i] : lo + (hi - lo) * (0.1 + 0.4 * i);
             float y = y(v, lo, hi, top, h);
             c.drawLine(left, y, right, y, grid);
             label.setTextAlign(Paint.Align.RIGHT);
@@ -276,7 +310,8 @@ final class HistoryChart extends View {
         float r = 3.5f * d;
         if (most > 1) r = Math.max(1.5f * d, Math.min(r, 0.35f * w / (most - 1)));
         if (second != null) series(c, second, line2, dot2, t0, t1, lo, hi, left, top, w, h, r);
-        float[] last = series(c, points, line, dot, t0, t1, lo, hi, left, top, w, h, r);
+        float[] last = tint != null ? tinted(c, points, t0, t1, lo, hi, left, top, w, h, r)
+                : series(c, points, line, dot, t0, t1, lo, hi, left, top, w, h, r);
         c.drawCircle(last[0], last[1], r + 2 * d, ring);   // the newest
         xs = new float[points.size()];
         for (int i = 0; i < xs.length; i++) xs[i] = x(points.get(i).time, t0, t1, left, w, r);
@@ -372,7 +407,7 @@ final class HistoryChart extends View {
             c.drawCircle(px, qy, lr, liftRim);
             py = Math.min(py, qy);
         }
-        lift.setColor(dot.getColor());
+        lift.setColor(tint != null ? tint.color(p.value) : dot.getColor());
         float my = y(p.value, lo, hi, top, h);
         c.drawCircle(px, my, lr, lift);
         c.drawCircle(px, my, lr, liftRim);
@@ -498,6 +533,35 @@ final class HistoryChart extends View {
         }
         c.drawPath(path, ln);
         for (History.Point p : pts) c.drawCircle(x(p.time, t0, t1, left, w, r), y(p.value, lo, hi, top, h), r, dt);
+        return new float[]{lx, ly};
+    }
+
+    /**
+     * The series in the colours of its values: each piece of line blends from the colour of its start to that of its
+     * end, each point in its own; returns where the newest point stands.
+     */
+    private float[] tinted(Canvas c, List<History.Point> pts, long t0, long t1, double lo, double hi, float left,
+                           float top, float w, float h, float r) {
+        float lx = 0, ly = 0;
+        int lc = 0;
+        for (int i = 0; i < pts.size(); i++) {
+            History.Point p = pts.get(i);
+            float x = x(p.time, t0, t1, left, w, r), y = y(p.value, lo, hi, top, h);
+            int col = tint.color(p.value);
+            if (i > 0) {
+                tintLine.setShader(lc == col ? null : new LinearGradient(lx, ly, x, y, lc, col, Shader.TileMode.CLAMP));
+                tintLine.setColor(col);
+                c.drawLine(lx, ly, x, y, tintLine);
+            }
+            lx = x;
+            ly = y;
+            lc = col;
+        }
+        tintLine.setShader(null);
+        for (History.Point p : pts) {
+            dot.setColor(tint.color(p.value));
+            c.drawCircle(x(p.time, t0, t1, left, w, r), y(p.value, lo, hi, top, h), r, dot);
+        }
         return new float[]{lx, ly};
     }
 

@@ -188,6 +188,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private static final int PAGE_SIDE = 12;
     // the height of a tab and of a person chip (Doc, 21.11.2026: the tabs "genau so flach" as Doc | …), in dp
     private static final int TAB_HEIGHT = 36;
+    // one height, font size and corner for the person switch and the buttons under it ("+ Messung eintragen", "Omron
+    // koppeln") - Doc, 09.12.2026: "Und die Buttons bitte gleiche Höhe machen lassen" (the orange button stood 52 dp
+    // under 36 dp chips). As flat as the tabs, which are as flat as the person chips (Doc, 21.11.2026), so tabs, people
+    // and buttons are one row height; change it here and all of them follow.
+    private static final int BUTTON_HEIGHT = TAB_HEIGHT;
+    private static final float BUTTON_SP = 15, BUTTON_RADIUS = 10;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
@@ -1797,6 +1803,105 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
     }
 
+    /**
+     * The average bar over the fitness course (Doc, 09.12.2026: "die Bar, so wie sie da ist, oben drüber in bunt, aber
+     * als Durchschnitt von allen"): the FITNESS card's ten segments, lit up to the mean of all the shown person's
+     * weigh-ins with a score (the last segment in part), and "Ø 7,4 fit" in the colour of the mean on the bar's scale,
+     * with how many weigh-ins it is made of.
+     */
+    private View fitnessMean(List<History.Point> all) {
+        double mean = FitnessScore.mean(all);
+        int color = ScoreBar.colorFor(mean, pal.scoreLow, pal.scoreMid, pal.scoreHigh);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView value = text(FitnessScore.meanLabel(mean), 20, color, true);
+        value.setMaxLines(1);
+        head.addView(value, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView of = text(all.size() == 1 ? "aus 1 Messung" : "aus allen " + all.size() + " Messungen", 13, MUTED, false);
+        of.setPadding(dp(8), 0, 0, 0);
+        head.addView(of);
+        box.addView(head);
+        ScoreBar bar = new ScoreBar(this, pal.scoreLow, pal.scoreMid, pal.scoreHigh);
+        bar.setLevel(mean);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(12));
+        lp.topMargin = dp(6);
+        box.addView(bar, lp);
+        return box;
+    }
+
+    /**
+     * A chart of fitness scores: the fixed scale 1 to 10 (not fitted to the points, so a 6 always stands at the same
+     * height), each point and piece of line in its colour on the bar's red-to-green scale, whole scores bare.
+     */
+    private void fitnessChart(HistoryChart chart) {
+        chart.setAxis(0.5, 10.5, 1, 4, 7, 10);
+        chart.setTint(v -> ScoreBar.colorFor(v, pal.scoreLow, pal.scoreMid, pal.scoreHigh));
+    }
+
+    /**
+     * The detail sheet of the FITNESS card (a tap on it, like the tiles): the score of the weigh-in on the card, the
+     * average bar over all weigh-ins, the course of the score over every weigh-in that has one (computed with the
+     * card's own FitnessScore.of, History.fitness), the five steps with the card's marked, and the disclaimer.
+     */
+    private void openFitness() {
+        if (weighings.size() == 0) return;
+        List<Weighings.Weighing> all = new ArrayList<>();
+        for (int i = 0; i < weighings.size(); i++) all.add(weighings.get(i));
+        List<History.Point> points = History.fitness(all, profile);
+        if (points.isEmpty()) return;
+        int score = FitnessScore.of(weighings.get(shownWeighing()), profile).score;
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), 0, dp(20), dp(8));
+        if (score > 0) {
+            box.addView(text(FitnessScore.label(score), 20,
+                    ScoreBar.colorFor(score, pal.scoreLow, pal.scoreMid, pal.scoreHigh), true));
+        }
+        box.addView(smallLabel("DURCHSCHNITT"), sectionParams(16));
+        box.addView(fitnessMean(points), sectionParams(6));
+        box.addView(smallLabel("VERLAUF"), sectionParams(16));
+        HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
+                pal.scoreHigh, pal.scoreMid, pal.scoreLow);
+        chart.setData(points, null, new ArrayList<>(), 0);
+        chart.setFormat(FitnessScore::number, "");
+        chart.setTipColor(BG);
+        fitnessChart(chart);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                dp(170) + chart.statsHeight());
+        cp.topMargin = dp(6);
+        box.addView(chart, cp);
+        if (points.size() == 1) box.addView(text(TileInfo.FEW, 12, MUTED, false), sectionParams(2));
+
+        // the five steps from the top, each in the colour of its upper score, the card's own marked
+        box.addView(smallLabel("STUFEN"), sectionParams(16));
+        for (int top = 10; top >= 2; top -= 2) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            GradientDrawable dot = new GradientDrawable();
+            dot.setShape(GradientDrawable.OVAL);
+            dot.setColor(ScoreBar.colorFor(top, pal.scoreLow, pal.scoreMid, pal.scoreHigh));
+            dot.setSize(dp(10), dp(10));
+            boolean here = score == top || score == top - 1;
+            TextView w = text(FitnessScore.word(top) + (here ? "  ← jetzt" : ""), 14, here ? TEXT : MUTED, here);
+            w.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
+            w.setCompoundDrawablePadding(dp(8));
+            row.addView(w, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(text((top - 1) + "–" + top, 14, here ? TEXT : MUTED, false));
+            box.addView(row, sectionParams(4));
+        }
+        box.addView(text(FitnessScore.DISCLAIMER, 12, MUTED, false), sectionParams(16));
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setOnScrollChangeListener((sv, x, y, ox, oy) -> HistoryChart.letGoAll());
+        scroll.addView(box);
+        show(dialog("Fitness").setView(scroll).setNegativeButton("Schließen", null).create());
+    }
+
     /** The score block under the tiles; without a score only the short hint why. */
     private void showFitness(FitnessScore f) {
         fitBox.setVisibility(View.VISIBLE);
@@ -2026,6 +2131,22 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         return b;
     }
 
+    /**
+     * A button in the row height of the person switch above it ("+ Messung eintragen", "Omron koppeln"): BUTTON_HEIGHT
+     * (set by its layout), BUTTON_SP and BUTTON_RADIUS like the person chips, no padding of the theme that would push
+     * the word out of the flat button.
+     */
+    private Button rowButton(String s, int color) {
+        Button b = button(s, color);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, BUTTON_SP);
+        b.setBackground(round(color, BUTTON_RADIUS));
+        b.setPadding(dp(8), 0, dp(8), 0);
+        b.setMinHeight(0);
+        b.setMinimumHeight(0);
+        b.setMaxLines(1);
+        return b;
+    }
+
     private TextView chip(String s) {
         TextView t = text(s, 15, MUTED, true);
         t.setGravity(Gravity.CENTER);
@@ -2039,7 +2160,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** A person chip in phi green: filled when on (shown, or switched on in the settings), else outlined. */
     private void paintGreen(TextView t, boolean on) {
-        GradientDrawable g = round(on ? PHI : 0x00000000, 10);
+        GradientDrawable g = round(on ? PHI : 0x00000000, BUTTON_RADIUS);
         g.setStroke(Math.max(1, dp(1)), PHI);
         t.setBackground(g);
         t.setTextColor(on ? pal.onPhi : PHI);
@@ -2636,40 +2757,26 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.setOrientation(LinearLayout.VERTICAL);
 
         // whose readings: the same person as on the scale tab (one switch state for both)
-        LinearLayout persons = new LinearLayout(this);
-        persons.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout persons = personSwitch(bpPersonChips);
         bpPersonRow = persons;
-        for (int i = 0; i < SLOTS.length; i++) {
-            int who = i;
-            TextView c = text(names[i], 14, TEXT, true);
-            c.setGravity(Gravity.CENTER);
-            c.setMaxLines(1);
-            c.setPadding(dp(8), 0, dp(8), 0);
-            c.setOnClickListener(v -> showPerson(who));
-            bpPersonChips[i] = c;
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(TAB_HEIGHT), 1f);
-            cp.leftMargin = i == 0 ? 0 : dp(5);
-            cp.rightMargin = i == SLOTS.length - 1 ? 0 : dp(5);
-            persons.addView(c, cp);
-        }
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(12);
         page.addView(persons, lp);
 
         // lambda orange like the shown tab, with the scheme's ink on it (Doc, 21.11.2026)
-        Button add = button("+ Messung eintragen", pal.chipOn);
+        Button add = rowButton("+ Messung eintragen", pal.chipOn);
         add.setTextColor(pal.chipOnInk);
         add.setOnClickListener(v -> enterPressure());
         bpAdd = add;
-        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(BUTTON_HEIGHT));
         lp.topMargin = dp(16);
         page.addView(add, lp);
 
         // the Omron M400 Intelli IT (Doc, 24.11.2026): paired once from here, then its readings come in by themselves
-        bpPair = button("Omron koppeln", CARD);
+        bpPair = rowButton("Omron koppeln", CARD);
         bpPair.setTextColor(LAMBDA);
         bpPair.setOnClickListener(v -> pairOmron());
-        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(BUTTON_HEIGHT));
         lp.topMargin = dp(10);
         page.addView(bpPair, lp);
         bpState = text("", 13, MUTED, false);
@@ -3066,19 +3173,24 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         });
     }
 
-    /** A person switch for a tab of its own (blood glucose): the people in phi green, the shown one filled. */
+    /**
+     * The person switch of every tab (scale, blood pressure, blood glucose, Verlauf): the people in phi green, the shown
+     * one filled (paintPersons) - BUTTON_HEIGHT high and in BUTTON_SP, like the buttons under it; a long name gets a
+     * little smaller rather than cut.
+     */
     private LinearLayout personSwitch(TextView[] chips) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         for (int i = 0; i < SLOTS.length; i++) {
             int who = i;
-            TextView c = text(names[i], 14, TEXT, true);
+            TextView c = text(names[i], BUTTON_SP, TEXT, true);
             c.setGravity(Gravity.CENTER);
             c.setMaxLines(1);
             c.setPadding(dp(8), 0, dp(8), 0);
+            c.setAutoSizeTextTypeUniformWithConfiguration(10, (int) BUTTON_SP, 1, TypedValue.COMPLEX_UNIT_SP);
             c.setOnClickListener(v -> showPerson(who));
             chips[i] = c;
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(TAB_HEIGHT), 1f);
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(BUTTON_HEIGHT), 1f);
             cp.leftMargin = i == 0 ? 0 : dp(5);
             cp.rightMargin = i == SLOTS.length - 1 ? 0 : dp(5);
             row.addView(c, cp);
@@ -3091,8 +3203,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * The "Verlauf" tab (Doc, 26.11.2026: "ein Tab mit den Verlaufsdaten ... für die laufenden Werte"; the fasting view
      * stays where it is): the person switch, the stretch of time (4 Wochen / 3 Monate / 1 Jahr / Alles) and a card per
-     * value with its newest value and its course - Gewicht, Körperfett, Muskel (Doc, 09.12.2026: "keine
-     * Verlaufsgrafik ... für die Muskelmasse"), Bauch (with the zones and goal lines of the detail sheets), Blutdruck
+     * value with its newest value and its course - Fitness (the score of every weigh-in under the average bar of all,
+     * Doc 09.12.2026: "eine Grafik mit dem Fitness-Level, wie der sich entwickelt"), Gewicht, Körperfett, Muskel (Doc,
+     * 09.12.2026: "keine Verlaufsgrafik ... für die Muskelmasse"), Bauch (with the zones and goal lines of the detail sheets), Blutdruck
      * (systolic and diastolic in one chart), Puls, Blutzucker nüchtern and, for Doc, the stopwatch times per exercise
      * (Trends, HistoryChart).
      */
@@ -3159,6 +3272,13 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         List<Weighings.Weighing> all = new ArrayList<>();
         for (int i = 0; i < weighings.size(); i++) all.add(weighings.get(i));
         Weighings.Weighing newest = all.isEmpty() ? null : all.get(0);
+        // the fitness score over time, under the average bar of all the person's weigh-ins (Doc, 09.12.2026)
+        List<History.Point> fitAll = History.fitness(all, profile);
+        List<History.Point> fitPts = Trends.since(fitAll, from);
+        histCard("Fitness", fitPts, null, null, new ArrayList<>(), 0,
+                fitPts.isEmpty() ? "–" : FitnessScore.label((int) fitPts.get(fitPts.size() - 1).value), null,
+                new String[]{"", ""}, FitnessScore::number, "", true,
+                fitAll.isEmpty() ? null : fitnessMean(fitAll), this::fitnessChart);
         // fat and muscle side by side: both come from the scale's resistance (BodyComposition), zones as on the tiles
         for (TileInfo.Key k : new TileInfo.Key[]{TileInfo.Key.WEIGHT, TileInfo.Key.FAT, TileInfo.Key.MUSCLE,
                 TileInfo.Key.WAIST}) {
@@ -3246,6 +3366,17 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
                           List<History.Goal> goals, int decimals, String now, String nowUnder, String[] words,
                           History.Format fmt, String unit, boolean pair) {
+        histCard(title, pts, second, scale, goals, decimals, now, nowUnder, words, fmt, unit, pair, null, null);
+    }
+
+    /**
+     * ... with a block between the head and the chart ({@code above}: the fitness card's average bar; none when null)
+     * and a last touch to the chart ({@code setup}: the fitness scale and colours; none when null).
+     */
+    private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
+                          List<History.Goal> goals, int decimals, String now, String nowUnder, String[] words,
+                          History.Format fmt, String unit, boolean pair, View above,
+                          java.util.function.Consumer<HistoryChart> setup) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(CARD, 12));
@@ -3268,6 +3399,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             u.setEllipsize(TextUtils.TruncateAt.END);
             card.addView(u, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+        if (above != null) card.addView(above, sectionParams(8));
         if (pts.isEmpty()) {
             TextView none = text("Keine Werte in diesem Zeitraum.", 13, MUTED, false);
             none.setPadding(0, dp(6), 0, dp(2));
@@ -3279,6 +3411,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             if (second != null) chart.setSecond(second, PHI, pair ? null : words[1]);
             chart.setFormat(fmt, unit);
             chart.setTipColor(BG);
+            if (setup != null) setup.accept(chart);
             // the big number shows the point a finger picks, in lambda, and springs back after (Doc, 02.12.2026)
             chart.setOnPick(picked -> {
                 v.setText(picked == null ? now : picked);
@@ -3316,11 +3449,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.addView(persons, lp);
 
         // lambda orange like the shown tab, with the scheme's ink on it (Doc, 21.11.2026)
-        Button add = button("+ Messung eintragen", pal.chipOn);
+        Button add = rowButton("+ Messung eintragen", pal.chipOn);
         add.setTextColor(pal.chipOnInk);
         add.setOnClickListener(v -> enterGlucose());
         gluAdd = add;
-        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(BUTTON_HEIGHT));
         lp.topMargin = dp(16);
         page.addView(add, lp);
 
@@ -3894,23 +4027,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         head.setOrientation(LinearLayout.VERTICAL);
 
         // whose values are shown: Doc | the second person (Doc, 20.11.2026: two people use the scale)
-        LinearLayout persons = new LinearLayout(this);
-        persons.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout persons = personSwitch(personChips);
         personRow = persons;
-        for (int i = 0; i < SLOTS.length; i++) {
-            int who = i;
-            TextView c = text(names[i], 14, TEXT, true);
-            c.setGravity(Gravity.CENTER);
-            c.setMaxLines(1);
-            c.setPadding(dp(8), 0, dp(8), 0);
-            c.setAutoSizeTextTypeUniformWithConfiguration(10, 14, 1, TypedValue.COMPLEX_UNIT_SP);
-            c.setOnClickListener(v -> showPerson(who));
-            personChips[i] = c;
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(TAB_HEIGHT), 1f);
-            cp.leftMargin = i == 0 ? 0 : dp(5);
-            cp.rightMargin = i == SLOTS.length - 1 ? 0 : dp(5);
-            persons.addView(c, cp);
-        }
         paintPersons();
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         pp.topMargin = dp(12);
@@ -4049,6 +4167,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp.topMargin = dp(4);
         box.addView(fitNote, lp);
         box.setLayoutParams(pillParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, true));
+        // a tap opens the course of the score with the average bar (Doc, 09.12.2026), as the tiles open theirs
+        box.setOnClickListener(v -> openFitness());
         fitBox = box;
         fitHead = head;
         box.setVisibility(View.GONE);

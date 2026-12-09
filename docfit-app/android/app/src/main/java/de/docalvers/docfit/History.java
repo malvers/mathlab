@@ -154,6 +154,23 @@ final class History {
     }
 
     /**
+     * The fitness score (1-10) of every weigh-in that has one, oldest first (Doc, 09.12.2026: "eine Grafik mit dem
+     * Fitness-Level, wie der sich entwickelt"): computed for each past weigh-in with exactly the function of the
+     * FITNESS card and the weigh-in rows (FitnessScore.of, with the age in the year of that weigh-in), so course, card
+     * and list never disagree; the readout names each point like the card ("8 fit"). Weigh-ins without a score (no
+     * body fat measured, an implausible one, an incomplete profile) are left out.
+     */
+    static List<Point> fitness(List<Weighings.Weighing> newestFirst, Profile p) {
+        List<Point> out = new ArrayList<>();
+        for (int i = newestFirst.size() - 1; i >= 0; i--) {
+            Weighings.Weighing w = newestFirst.get(i);
+            int score = FitnessScore.of(w, p).score;
+            if (score > 0) out.add(new Point(w.time, score, FitnessScore.label(score)));
+        }
+        return out;
+    }
+
+    /**
      * The goal lines of the waist chart, from the profile: WHO red (men 102 / women 88 cm), WHO green (94 / 80 cm) and
      * where Bauch/Größe reaches 0.5 (half the height). None for the other values or without the sex.
      */

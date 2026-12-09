@@ -155,4 +155,35 @@ public class HistoryTest {
         assertEquals("±0,0", History.signed(-0.04, one));
         assertEquals("+0:12", History.signed(12, Trends::clock));
     }
+    @Test
+    public void fitnessIsTheCardsScoreForEveryPastWeighIn() {
+        // the same function as the FITNESS card and the weigh-in rows, weigh-in by weigh-in, oldest first
+        List<History.Point> f = History.fitness(ROWS, MAN);
+        assertEquals(2, f.size());                            // the weight-only day has no body fat, so no score
+        assertEquals(T, f.get(0).time);
+        assertEquals(T + 2 * DAY, f.get(1).time);
+        assertEquals(FitnessScore.of(ROWS.get(2), MAN).score, f.get(0).value, 1e-9);
+        assertEquals(FitnessScore.of(ROWS.get(0), MAN).score, f.get(1).value, 1e-9);
+        for (History.Point p : f) {
+            assertTrue(p.value >= 1 && p.value <= 10);
+            assertEquals(FitnessScore.label((int) p.value), p.label);   // the readout says "8 fit", like the card
+        }
+        // without a complete profile there is no score, so no course either
+        assertEquals(0, History.fitness(ROWS, new Profile(0, 0, Profile.UNSET)).size());
+        assertEquals(0, History.fitness(java.util.Collections.emptyList(), MAN).size());
+    }
+
+    @Test
+    public void fitnessUsesTheAgeInTheYearOfEachWeighIn() {
+        // born 1980: 39 in 2019 (Gallagher 20-39), 40 in 2020 (40-59) - the same body fat can score differently
+        Profile p = new Profile(180, 1980, Profile.MALE);
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.set(2019, java.util.Calendar.JUNE, 1, 8, 0, 0);
+        Weighings.Weighing w2019 = new Weighings.Weighing(c.getTimeInMillis(), 8000, 500);
+        c.set(2020, java.util.Calendar.JUNE, 1, 8, 0, 0);
+        Weighings.Weighing w2020 = new Weighings.Weighing(c.getTimeInMillis(), 8000, 500);
+        List<History.Point> f = History.fitness(Arrays.asList(w2020, w2019), p);
+        assertEquals(FitnessScore.of(w2019, p).score, f.get(0).value, 1e-9);
+        assertEquals(FitnessScore.of(w2020, p).score, f.get(1).value, 1e-9);
+    }
 }
