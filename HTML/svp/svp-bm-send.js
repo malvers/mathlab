@@ -17,12 +17,30 @@
 // After an error or a timeout it looks whether the sheet is in the database after all (the answer may get lost on
 // the way back), by comparing the sealed data - every sealing is unique, so equal means: this page sent it.
 //
+//
+// Doc, 09.12.2026 (FOS25-2, talk 4): "Nicht gesendet - keine Antwort" on the team's device; Doc typed the points in.
+// The database answers in 0.2 s (measured from outside, the write path too; an anonymous statement is cut after
+// 3 s by the server, which would come back as an HTTP error, never as silence) - so the 12 s of silence were on the
+// way between the device and the server. The likely way there: the team fills the sheet for 10-15 minutes without a
+// single request, the phone locks in between; the connection the browser keeps open to the server (HTTP/2, or
+// HTTP/3 over UDP - supabase.co offers h3) has died in the school's WLAN/NAT meanwhile, and the browser sends the
+// sheet into it and waits. Since then:
+//   - the write is tried up to three times, each with a fresh request (10 s, 12 s, 15 s), before the card says
+//     "keine Antwort"; the button counts the tries ("sende … 2/3"). An upsert of the same sealed data twice is
+//     harmless (same row, same content);
+//   - keepWarm(): while a sheet that can send is open, a tiny read every 25 s (and at once when the page comes back
+//     to the front or the device back online) keeps the connection alive - and if it is dead, the ping finds out,
+//     not the send.
+//
 // Browser: window.svpBmSend. Node (tools/bewertung-senden.test.mjs): module.exports.
 (function (root) {
     'use strict';
 
     const TIMEOUT_MS = 12000;      /* per step: the key, the write */
     const CHECK_MS = 5000;         /* the look into the database after a failure - the team is waiting */
+    const TRIES_MS = [10000, 12000, 15000];   /* the write: one fresh request per entry (09.12.2026) */
+    const WARM_MS = 25000;         /* keepWarm: one tiny read this often while a sheet is open and in front */
+    const WARM_IDLE_MS = 30 * 60000;   /* ... but not for a tab nobody touched for half an hour */
 
     /* p, but settled within ms: its own result, or an Error with .timeout = true */
     function withTimeout(p, ms, what) {
@@ -93,7 +111,7 @@
                 'Dieses Gerät ist gerade offline. ' + keep + ' WLAN prüfen und dann „Nochmal senden“.'],
             timeout: ['Nicht gesendet - keine Antwort',
                 'Der Server hat nicht geantwortet (' + (c.detail || 'Zeit abgelaufen') + '). ' + keep +
-                ' Bitte „Nochmal senden“. ' + tell],
+                ' Bitte „Nochmal senden“. Klappt das nicht: WLAN kurz aus- und wieder einschalten (oder mobile Daten nehmen), dann nochmal senden. ' + tell],
             network: ['Nicht gesendet - keine Verbindung',
                 'Der Server ist von diesem Gerät aus nicht erreichbar (' + (c.detail || 'Netzwerkfehler') + '). ' +
                 keep + ' WLAN prüfen und „Nochmal senden“. ' + tell],
@@ -120,7 +138,8 @@
          table, row: { plan, klasse, idx, rolle }, who, payload (string)
          online                                      navigator.onLine (false = offline for sure)
          earlier: [data_enc, ...]                    what this page sent before for the same row (newest last)
-         timeoutMs (default 12 s per step), checkMs (default 5 s), now() }
+         timeoutMs (default 12 s per step), checkMs (default 5 s), now()
+         tries: how many requests for the write (default 3, TRIES_MS), onTry(n, of): before each of them }
        Resolves - never rejects, never hangs longer than a few time limits - to
        { ok, kind, title, text, retry, detail, dataEnc }. */
     async function send(o) {
@@ -162,19 +181,35 @@
                 taken: true, name_enc: nameEnc, data_enc: dataEnc,
                 ts: new Date().toISOString()      /* the database sets its own time (trigger), kept for old schemas */
             };
-            let res;
+            /* one timeout per try: o.timeoutMs (tests) for each of o.tries, else TRIES_MS */
+            const tries = o.timeoutMs ? Array.apply(null, Array(o.tries || TRIES_MS.length)).map(function () { return ms; })
+                : TRIES_MS.slice(0, o.tries || TRIES_MS.length);
+            let res, used = 0;
             try {
-                /* upsert: the first send inserts, a later one updates the same row (anonymously within ten minutes) */
-                res = await fetchTimed(o.fetchFn, o.table, {
-                    method: 'POST',
-                    headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-                    body: JSON.stringify([body])
-                }, ms, 'Senden');
+                /* upsert: the first send inserts, a later one updates the same row (anonymously within ten minutes).
+                   A timeout or a network failure gets a fresh request (09.12.2026: a dead connection after a quiet
+                   quarter of an hour); an answer of the server - any status - is final. */
+                for (let i = 0; ; i++) {
+                    used = i + 1;
+                    if (o.onTry) { try { o.onTry(used, tries.length); } catch (x) { } }
+                    try {
+                        res = await fetchTimed(o.fetchFn, o.table, {
+                            method: 'POST',
+                            headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+                            body: JSON.stringify([body])
+                        }, tries[i], 'Senden');
+                        break;
+                    } catch (e) {
+                        if (i + 1 >= tries.length || !(e && (e.timeout || isNetwork(e)))) throw e;
+                        await new Promise(function (r) { setTimeout(r, Math.min(800, tries[i] / 10)); });
+                    }
+                }
             } catch (e) {
                 const got = await check();
+                const why = errText(e) + (used > 1 ? ', ' + used + ' Versuche' : '');
                 if (got === 'latest') return done(true, 'sent', false, '', dataEnc);
-                if (got === 'earlier') return done(true, 'earlier', true, errText(e), dataEnc);
-                return done(false, e && e.timeout ? 'timeout' : 'network', true, errText(e), dataEnc);
+                if (got === 'earlier') return done(true, 'earlier', true, why, dataEnc);
+                return done(false, e && e.timeout ? 'timeout' : 'network', true, why, dataEnc);
             }
 
             if (res.ok) {
@@ -259,8 +294,47 @@
         return { close: close, el: ov };
     }
 
-    const api = { TIMEOUT_MS: TIMEOUT_MS, withTimeout: withTimeout, fetchTimed: fetchTimed, isNetwork: isNetwork,
-        message: message, send: send, card: card, rowQuery: rowQuery };
+    /* Keep the connection to the server alive while a sheet that can send is open (09.12.2026, see the top):
+       ping() - one tiny read - every WARM_MS while the page is in front and was touched in the last half hour,
+       and at once when it comes back to the front or the device back online. Results are ignored: it only keeps
+       the way open, or lets the browser find out it is dead before the team taps "Senden".
+       Returns stop(). */
+    function keepWarm(ping, opts) {
+        const o = opts || {};
+        const doc = root.document;
+        const every = o.everyMs || WARM_MS;
+        let last = Date.now();
+        let busy = false;
+        const touched = function () { last = Date.now(); };
+        const beat = function (force) {
+            if (busy) return;
+            if (doc && doc.visibilityState === 'hidden') return;
+            if (!force && Date.now() - last > (o.idleMs || WARM_IDLE_MS)) return;
+            busy = true;
+            withTimeout(Promise.resolve().then(ping), o.timeoutMs || 8000, 'Ping')
+                .catch(function () { })
+                .then(function () { busy = false; });
+        };
+        const onShow = function () { if (!doc || doc.visibilityState !== 'hidden') { touched(); beat(true); } };
+        const timer = setInterval(function () { beat(false); }, every);
+        const evs = ['pointerdown', 'keydown', 'input'];
+        if (doc) {
+            evs.forEach(function (ev) { doc.addEventListener(ev, touched, { capture: true, passive: true }); });
+            doc.addEventListener('visibilitychange', onShow);
+        }
+        if (root.addEventListener) { root.addEventListener('online', onShow); root.addEventListener('pageshow', onShow); }
+        return function stop() {
+            clearInterval(timer);
+            if (doc) {
+                evs.forEach(function (ev) { doc.removeEventListener(ev, touched, { capture: true }); });
+                doc.removeEventListener('visibilitychange', onShow);
+            }
+            if (root.removeEventListener) { root.removeEventListener('online', onShow); root.removeEventListener('pageshow', onShow); }
+        };
+    }
+
+    const api = { TIMEOUT_MS: TIMEOUT_MS, TRIES_MS: TRIES_MS, withTimeout: withTimeout, fetchTimed: fetchTimed,
+        isNetwork: isNetwork, message: message, send: send, card: card, rowQuery: rowQuery, keepWarm: keepWarm };
     root.svpBmSend = api;
     if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

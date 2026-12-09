@@ -2011,7 +2011,13 @@
                     row: { plan: meta.plan, klasse: meta.klasse, idx: meta.idx, rolle: role },
                     who: who, payload: payload,
                     online: navigator.onLine !== false,
-                    earlier: sentBlobs.slice()
+                    earlier: sentBlobs.slice(),
+                    /* the button counts the tries of the write, so a second one is visibly still working (09.12.2026) */
+                    onTry: function (n, of) {
+                        if (n < 2) return;
+                        elSendBtn.textContent = 'sende … ' + n + '/' + of;
+                        status('keine Antwort - neuer Versuch ' + n + ' von ' + of + ' …', '');
+                    }
                 });
                 if (r.dataEnc) sentBlobs.push(r.dataEnc);
                 if (r.ok) { try { localStorage.setItem(sentKey, new Date().toISOString()); } catch (e) { } }
@@ -2200,6 +2206,13 @@
                     svpBmSend.withTimeout(svpCrypto.publicKey(), svpBmSend.TIMEOUT_MS, 'Schlüssel').catch(function (e) {
                         status('Achtung: keine Verbindung zum Server (' + ((e && e.message) || e) +
                             ') - Senden klappt von diesem Gerät gerade nicht. WLAN prüfen.', 'err');
+                    });
+                }
+                /* keep the connection to the server alive while the sheet is filled in (09.12.2026: after a quiet
+                   quarter of an hour the send went into a dead connection - "keine Antwort") */
+                if (window.svpBmSend && svpBmSend.keepWarm) {
+                    svpBmSend.keepWarm(function () {
+                        return svpBmSend.fetchTimed(anonFetch, 'svp_vortrag_key?id=eq.doc&select=id', {}, 8000, 'Ping');
                     });
                 }
                 if (role === 'publikum') {

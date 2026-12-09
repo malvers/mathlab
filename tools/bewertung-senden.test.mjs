@@ -190,3 +190,57 @@ test('a sheet without a talk (deck address, nav entry) has a WIRED button, never
     // sendNow answers a sheet without a talk with an explanation
     assert.match(html, /Bogen gehört zu keinem Vortrag/);
 });
+
+// 09.12.2026, FOS25-2: "keine Antwort" - a dead connection after a quiet quarter of an hour. The write gets fresh tries.
+test('write that hangs twice and then answers: sent on the third try, the button is told each try', async () => {
+    let n = 0;
+    const d = db({ post: (opts) => (++n < 3 ? never() : json(201, [JSON.parse(opts.body)[0]])) });
+    const seen = [];
+    const r = await S.send(base({ fetchFn: d.fetchFn, onTry: (i, of) => seen.push(i + '/' + of) }));
+    assert.equal(r.ok, true);
+    assert.equal(r.kind, 'sent');
+    assert.deepEqual(seen, ['1/3', '2/3', '3/3']);
+    const posts = d.calls.filter((c) => c.opts && c.opts.method === 'POST');
+    assert.equal(posts.length, 3);
+    assert.equal(posts[0].opts.signal.aborted, true, 'the hanging request is aborted before the next one');
+    assert.equal(posts[0].opts.body, posts[2].opts.body, 'every try sends the same sealed sheet');
+});
+
+test('a network failure ("Load failed") is tried again, the third failure says how often it was tried', async () => {
+    const fetchFn = async () => { throw new TypeError('Load failed'); };
+    const r = await S.send(base({ fetchFn }));
+    assert.equal(r.kind, 'network');
+    assert.match(r.detail, /3 Versuche/);
+});
+
+test('an answer of the server (400) is final - no second try', async () => {
+    const d = db({ post: () => json(400, { code: '23502', message: 'null value' }) });
+    const r = await S.send(base({ fetchFn: d.fetchFn }));
+    assert.equal(r.kind, 'server');
+    assert.equal(d.calls.filter((c) => c.opts && c.opts.method === 'POST').length, 1);
+});
+
+test('timeout message after all tries names the WLAN switch', async () => {
+    const d = db({ post: never });
+    const r = await S.send(base({ fetchFn: d.fetchFn }));
+    assert.equal(r.kind, 'timeout');
+    assert.match(r.text, /WLAN kurz aus/);
+    assert.equal(d.calls.filter((c) => c.opts && c.opts.method === 'POST').length, 3);
+});
+
+test('keepWarm pings on its beat and stops', async () => {
+    let pings = 0;
+    const stop = S.keepWarm(() => { pings++; return Promise.resolve(); }, { everyMs: 15 });
+    await new Promise((r) => setTimeout(r, 80));
+    stop();
+    const was = pings;
+    await new Promise((r) => setTimeout(r, 50));
+    assert.ok(was >= 2, 'pinged ' + was + ' times');
+    assert.equal(pings, was, 'no ping after stop()');
+});
+
+test('the matrix page keeps the connection warm and counts the tries on the button', () => {
+    const html = fs.readFileSync(path.join(SVP, 'bewertungsmatrix.html'), 'utf8');
+    assert.match(html, /svpBmSend\.keepWarm\(/);
+    assert.match(html, /onTry: function \(n, of\)/);
+});
