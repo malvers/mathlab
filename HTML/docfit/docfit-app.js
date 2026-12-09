@@ -1070,11 +1070,12 @@
 
     /**
      * The "Verlauf" tab as on the phone: the person switch, the stretch of time (4 Wochen / 3 Monate / 1 Jahr / Alles)
-     * and a card per value with its newest value and its course - Gewicht, Körperfett, Bauch (zones and goal lines as
-     * in the detail sheets), Blutdruck (systolic and diastolic in one chart), Puls, Blutzucker nüchtern and, for the
-     * first person (the stopwatch and the phone's steps are Doc's, they have no person), the steps per day (stepsCard),
-     * the times per exercise and the repetitions per set of the counted exercises, one card per move. A card appears
-     * once its value was measured at all; a stretch without values says so.
+     * and a card per value with its newest value and its course - Gewicht, Körperfett, Muskel (Doc, 09.12.2026: "ja,
+     * Web auch"), Bauch (zones and goal lines as in the detail sheets), Blutdruck (systolic and diastolic in one
+     * chart), Puls, Blutzucker nüchtern and, for the first person (the stopwatch and the phone's steps are Doc's, they
+     * have no person), the steps per day (stepsCard), the times per exercise and the repetitions per set of the counted
+     * exercises, one card per move. A card appears once its value was measured at all; a stretch without values says
+     * so.
      */
     function renderHistory() {
         const host = $('histCards');
@@ -1098,7 +1099,9 @@
             if (ever.length) cards.push(Object.assign({ title, scale: null, goals: [], second: null, decimals: 0, unit: '', fmt: null }, c));
         };
         const weigh = weighList().map(asW);   // newest first
-        for (const [k, title] of [['weight', 'Gewicht'], ['fat', 'Körperfett'], ['waist', 'Bauch']]) {
+        // fat and muscle side by side, as on the phone: both come from the scale's resistance
+        for (const [k, title] of [['weight', 'Gewicht'], ['fat', 'Körperfett'], ['muscle', 'Muskel (Schätzung)'],
+            ['waist', 'Bauch']]) {
             const ever = H.series(weigh, k, p), pts = T.since(ever, from), dec = H.decimals(k);
             card(title, ever, {
                 pts, now: T.latest(pts, dec, H.unit(k)), decimals: dec, goals: H.goals(k, p), unit: H.unit(k),

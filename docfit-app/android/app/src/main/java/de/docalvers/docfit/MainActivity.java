@@ -137,10 +137,10 @@ import java.util.function.IntConsumer;
  *   mmol/L, else mg/dL, a chip to override), date and time, when it was measured (nüchtern / vor dem Essen / nach dem
  *   Essen (2 h) / sonstige), a note; always shown in both units (his meter says mmol/L, he thinks in mg/dL). Fasting and
  *   two hours after a meal are coloured by their limits. Per person like the scale; long press deletes (Glucoses).
- * - "Verlauf" (Doc, 26.11.2026): the course of the running values - Gewicht, Körperfett, Bauch, Blutdruck (Sys/Dia),
- *   Puls, Blutzucker nüchtern, for Doc the steps per day (with the mean of the seven days before and the goal line)
- *   and the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per person (Trends,
- *   HistoryChart).
+ * - "Verlauf" (Doc, 26.11.2026): the course of the running values - Gewicht, Körperfett, Muskel, Bauch, Blutdruck
+ *   (Sys/Dia), Puls, Blutzucker nüchtern, for Doc the steps per day (with the mean of the seven days before and the
+ *   goal line) and the stopwatch times per exercise - over 4 weeks, 3 months, 1 year or everything, per person
+ *   (Trends, HistoryChart).
  * - "Schritte" (Doc, 30.11.2026, the footprints next to the stopwatch: "eine extra Rubrik oben ... für
  *   Schrittzähler. Dass wir die sozusagen pro Tag sammeln"): today's steps big, counting along live (LiveSteps), goal
  *   and the mean of the seven days before, a card asking for a missing permission,
@@ -2987,9 +2987,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * The "Verlauf" tab (Doc, 26.11.2026: "ein Tab mit den Verlaufsdaten ... für die laufenden Werte"; the fasting view
      * stays where it is): the person switch, the stretch of time (4 Wochen / 3 Monate / 1 Jahr / Alles) and a card per
-     * value with its newest value and its course - Gewicht, Körperfett, Bauch (with the zones and goal lines of the
-     * detail sheets), Blutdruck (systolic and diastolic in one chart), Puls, Blutzucker nüchtern and, for Doc, the
-     * stopwatch times per exercise (Trends, HistoryChart).
+     * value with its newest value and its course - Gewicht, Körperfett, Muskel (Doc, 09.12.2026: "keine
+     * Verlaufsgrafik ... für die Muskelmasse"), Bauch (with the zones and goal lines of the detail sheets), Blutdruck
+     * (systolic and diastolic in one chart), Puls, Blutzucker nüchtern and, for Doc, the stopwatch times per exercise
+     * (Trends, HistoryChart).
      */
     private View buildHistPage() {
         LinearLayout page = new LinearLayout(this);
@@ -3054,7 +3055,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         List<Weighings.Weighing> all = new ArrayList<>();
         for (int i = 0; i < weighings.size(); i++) all.add(weighings.get(i));
         Weighings.Weighing newest = all.isEmpty() ? null : all.get(0);
-        for (TileInfo.Key k : new TileInfo.Key[]{TileInfo.Key.WEIGHT, TileInfo.Key.FAT, TileInfo.Key.WAIST}) {
+        // fat and muscle side by side: both come from the scale's resistance (BodyComposition), zones as on the tiles
+        for (TileInfo.Key k : new TileInfo.Key[]{TileInfo.Key.WEIGHT, TileInfo.Key.FAT, TileInfo.Key.MUSCLE,
+                TileInfo.Key.WAIST}) {
             List<History.Point> pts = Trends.since(History.series(all, k, profile), from);
             int dec = History.decimals(k);
             String unit = History.unit(k);
