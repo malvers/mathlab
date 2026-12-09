@@ -160,12 +160,6 @@
 
 .vt-title .vt-date { flex: none; }
 .vt-title-text { min-width: 4ch; }
-/* The Bewertungsmatrix icon right behind the title, before the talk time (Doc, 09.12.2026: "ja, auch hier
-   neben den Titel"; look and behaviour: svp-material.css / svp-bm-icon.js .talk-bm). On the title's first
-   line, not on the baseline: a button holding only an SVG has no text baseline and would ride up.
-   Gone while editing, so the title editor has the line to itself. */
-.vt-title .talk-bm { align-self: flex-start; margin-left: -3px; }
-.vt-list.editing .vt-title .talk-bm { display: none; }
 
 /* Redezeit hinter der Ueberschrift (Doc, 21.09.2026): duenn und grau, damit
    sie Auskunft gibt und nicht mit dem Titel konkurriert. Rede und Fragen
@@ -942,16 +936,12 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
    It goes UNDER the title, in the title's column; the date keeps its place in front (Doc, 18.09.2026).
    A word longer than the column is hyphenated, as a last resort broken (Marie, 26.11.2026). */
 @media (max-width: 560px) {
-    /* columns: date | title | grading icon | the rest - the title column only as wide as the title, so
-       the icon sits right behind it; the talk time below spans to the edge (a span over the flexible last
-       column does not widen the title's) */
     .vt-title {
         display: grid;
-        grid-template-columns: auto minmax(0, max-content) auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr);
         column-gap: 0;
         row-gap: 2px;
     }
-    .vt-title .talk-bm { grid-column: 3; grid-row: 1; margin-left: 8px; }
     /* the gap as a margin: a card without a date then has no empty gap in front of its title */
     .vt-title .vt-date { grid-column: 1; grid-row: 1; margin-right: 10px; }
     .vt-title-text {
@@ -961,7 +951,7 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
         hyphens: auto;
         overflow-wrap: anywhere;
     }
-    .vt-time { grid-column: 2 / -1; grid-row: 2; }
+    .vt-time { grid-column: 2; grid-row: 2; }
 
     /* the box as wide as the field, a little lower: the keyboard takes the lower half */
     .svp-nl-box { left: 0; right: 0; width: auto; max-height: 42vh; }

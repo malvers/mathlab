@@ -1103,7 +1103,7 @@
                 el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
             });
             wireCard(t, pos);                     /* drag handle and right-click menu */
-            addBmIcon(i, pos);                    /* grading-sheet icon behind the title */
+            addBmIcon(i, pos);                    /* grading-sheet icon in front of "Bewerten" */
         });
         /* Enter in a title ends the line instead of inserting a break */
         box.querySelectorAll('.vt-title-text').forEach((el) => {
@@ -2225,15 +2225,15 @@
         if (!win) location.href = url;
     }
 
-    /* Doc, 09.12.2026 ("ja, auch hier neben den Titel"): the Bewertungsmatrix icon of the plans behind the
-       title of every card, before the talk time. Same builder as in the plans (svp-bm-icon.js) and the same
-       sheet as the Coach/Team buttons of the card (openMatrix): Coach for Doc logged in, Team for everybody
-       else. Hidden while editing (svp-talks.css), so it never stands in the title editor's way. */
+    /* Doc, 09.12.2026: the Bewertungsmatrix icon of the plans on every card, at the head of its Bewerten
+       line, right in front of the word ("macht das da hin bitte" - first it stood behind the title).
+       Same builder as in the plans (svp-bm-icon.js) and the same sheet as the Coach/Team buttons beside
+       it (openMatrix): Coach for Doc logged in, Team for everybody else. */
     function addBmIcon(i, pos) {
         const row = $('row-' + i);
-        const txt = row && row.querySelector('.vt-title-text');
-        if (!txt || !window.svpBmIcon || row.querySelector('.talk-bm')) return;
-        txt.after(window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (pos + 1), function (r) {
+        const lbl = row && row.querySelector('.vt-grades > .vt-grade-lbl');
+        if (!lbl || !window.svpBmIcon || row.querySelector('.talk-bm')) return;
+        lbl.before(window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (pos + 1), function (r) {
             openMatrix(i, pos, r[0], r[1]);
             flushAll();
         }));
