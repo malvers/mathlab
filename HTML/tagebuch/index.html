@@ -1626,12 +1626,20 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 /* --fx-art: on a day with music its pencil drawing stands in the same room beside the quill - the text moves right of it by the
    drawing's real width (woFxRoom); unset on every other day */
 .fx { display: flex; flex-direction: column; align-items: flex-start; gap: .35cqh; box-sizing: border-box; padding-left: calc(var(--u) * 7.4 + var(--fx-art, 0px)); }
-.stage:not(.portrait) .p-morgen .fx { position: absolute; left: 0; top: calc(var(--u) * 1.2); width: 63%; }
+/* a little more room to the date above it: +2.5 --u on desk and phone, about 14 px at 1512x945 and 11 px on a 390 px phone
+   (Doc, 09.12.2026: "lass das Stück runter setzen" - "etwas mehr Abstand zum Datum"); was 1.2 / 2.2cqh */
+.stage:not(.portrait) .p-morgen .fx { position: absolute; left: 0; top: calc(var(--u) * 3.7); width: calc(63% - var(--u) * 3); }
+/* the habit and its quill a little to the right, together: 3 --u, about 17 px at 1512x945 and 13 px on a 390 px phone (Doc,
+   09.12.2026: "den Block auch Stück nach rechts"). The margin shifts the box, absolute on the desk and in the flow on the
+   phone; the quill's left moves by the same amount (before: 0 for both). On the desk the box is 3 --u
+   narrower (was 63 %), so its right edge stays clear of the card on the fold as before */
+.p-morgen .fx { margin-left: calc(var(--u) * 3); }
+.p-morgen .hd .quill { left: calc(var(--u) * 3); }
 .fx-k { font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 1.7); letter-spacing: .24em; text-transform: uppercase; color: var(--ochre); }
 .fx-w { font-family: var(--script); font-weight: 400; font-size: calc(var(--u) * 3.5 * var(--sk)); line-height: 1.05; color: #2a2620; }
 .fx-w::after { content: ''; display: block; width: 62%; height: max(1px, calc(var(--u) * .16)); margin-top: .2cqh; background: linear-gradient(90deg, #c9a24e, rgba(201, 162, 78, 0)); }
 .fx-t { font-family: var(--read); font-style: italic; font-size: calc(var(--u) * 2.15); line-height: 1.3; color: var(--print-soft); }
-.stage.portrait .p-morgen .cardgap { height: auto; padding: 2.2cqh 0 .6cqh; }
+.stage.portrait .p-morgen .cardgap { height: auto; padding: calc(2.2cqh + var(--u) * 2.5) 0 .6cqh; }
 /* the evening's one tick names the habit in gold */
 .hb .hb-w { color: #9a6f1c; }
 /* the habits of the day: printed like the questions (the book's black script - the blue hand is the writer's own, Doc),
