@@ -3454,6 +3454,25 @@
         bar.querySelector('.vt-actions').appendChild(menu.el);
         vtMenu = menu;
 
+        /* Doc, 09.12.2026: "Bewertungsmatrix" as a plain button left of the menu, as tall as "Aktionen"
+           (both are button.action, svp-toolbar.css) - "wie unter Mehr auch": it opens exactly what the
+           nav entry Mehr > Bewertungsmatrix opens. The address and the tab are read off that very nav
+           link at the click (svp-nav.js runs after this script), so there is no second place to keep;
+           only a page without the nav falls back to the sheet address of this script (MATRIX). */
+        const bmBtn = document.createElement('button');
+        bmBtn.type = 'button';
+        bmBtn.className = 'action vt-bm-btn';
+        bmBtn.id = 'btn-bm';
+        bmBtn.textContent = 'Bewertungsmatrix';
+        bmBtn.title = 'Bewertungsmatrix Vortrag - Coach- und Publikumsbogen';
+        bmBtn.addEventListener('click', function () {
+            const a = document.querySelector('nav.quick-nav a[href$="/bewertungsmatrix.html"]');
+            const url = a ? a.href : new URL(MATRIX, location.href).href;
+            if (a && a.target) window.open(url, a.target, a.rel === 'noopener' ? 'noopener' : '');
+            else location.href = url;
+        });
+        bar.querySelector('.vt-actions').insertBefore(bmBtn, menu.el);
+
         const box = document.createElement('div');
         box.className = 'vt-list';
         box.id = 'list';
