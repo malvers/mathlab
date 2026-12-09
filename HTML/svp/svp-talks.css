@@ -560,6 +560,18 @@ html.svp-light .vt-date input { color-scheme: light; }
 .vt-note:focus { border-color: var(--lambda); }
 /* typed over by hand: in the accent, so it never passes for the computed one */
 .vt-note.over { color: var(--lambda); border-color: var(--lambda); }
+/* The Endnote is fixed (Doc, 09.12.2026: "wenn die Noten fix sind bitte leicht grün HG"): .over is set
+   only from the SAVED mark (vortraege.js noteHtml <- noteOver, filled after saveNote succeeds), never
+   while typing - so the box turns green once the mark is stored and back when the field is cleared.
+   A light phi tint in every scheme; the text keeps the accent of a hand-set mark, the rim goes phi.
+   Focused it shows the accent rim again, like every other field. */
+.vt-note.over {
+    background: rgba(var(--g-green), 0.28);
+    border-color: var(--phi);
+}
+.vt-note.over:focus { border-color: var(--lambda); }
+/* the grey scheme's green is a lime: a thinner tint keeps the pale accent readable on it (4.9:1) */
+html.svp-grey .vt-note.over { background: rgba(var(--g-green), 0.2); }
 /* locked: a plain box of the input's size, nothing to click or type.
    Die Punkte sind immer so ein Kaestchen - getippt wird darin nie. */
 .vt-note.locked,
