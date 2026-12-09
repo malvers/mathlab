@@ -97,7 +97,10 @@
         /* "Heute" right before "Tag" (Doc, 19.11.2026: "vor 'Tag' machen, weil das Suchfeld ist ja eh ziemlich groß") -
            on wide screens directly left of the views, on the phone at the end of the first row: the entry field gives up the room */
         .bar #todayBtn { order: 3; }
-        .bar #gearBtn { order: 4; }
+        .bar #gearBtn, .bar #fsBtn { order: 4; }
+        /* the fullscreen button only where the views stand in the bar beside the gear (from 900px): below, the entry field
+           has no 48px to give (the upright phone keeps "Neuer Termin") */
+        @media (max-width: 899px) { .bar #fsBtn { display: none; } }
         /* the views and back/period/forward: on the phone the views are the second row and the period, boxed between its
            arrows, a row of its own in the middle under them (Doc, 19.11.2026: "hinter die Eingabezeile, dass das schön oben
            in der Mitte steht und nicht so weit rechts"); wide screens below at 900px and 1260px */
@@ -118,7 +121,7 @@
             .bar .row2 { display: contents; }
             .row2 .views { flex: 0 0 330px; order: 4; }
             .row2 .nav { order: 6; }
-            .bar #gearBtn { order: 5; }
+            .bar #gearBtn, .bar #fsBtn { order: 5; }   /* fullscreen first: it comes before the gear in the markup */
         }
         @media (min-width: 1260px) {
             /* wide: all in one row, the period right behind the entry field and the search, in the middle of the page - the
@@ -369,7 +372,10 @@
         /* left the hour column, right one of the same width: it holds the forward arrow beside the day names and is
            the air on the right (Doc, 09.11.2026: "mach mal die Pfeile auch links und rechts da unten") */
         /* --wk-days: the days shown (renderWeek / renderMonth set it - 7, or 6 / 5 with Saturday or Sunday hidden) */
-        .wk-head, .wk-allday, .wk-grid, .wk-lines { display: grid; grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)) 34px; }
+        /* the month uses the same grid and the same head (Doc, 09.12.2026: "Lasst bitte bei der Monatsansicht die Tage, wo
+           sie auch bei der Wochenansicht sind, nur dass eben unten die einzelnen Daten fehlen"): its day names stand
+           exactly where the week's stand, the dates' place stays empty (.mo-dayname b) */
+        .wk-head, .wk-allday, .wk-grid, .wk-lines, .mo-head, .mo-grid { display: grid; grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)) 34px; }
         /* each arrow with the view menu's hamburger above it (Doc, 07.12.2026: "darüber einen Hamburger machen, wo das
            Menü dann kommt über Ansicht"): one column in the arrow's grid cell, both buttons the same size; the column
            stands at the bottom of the row, so the arrow keeps its place beside the date and the hamburger takes the
@@ -377,8 +383,8 @@
         .nav-col { justify-self: center; align-self: end; display: flex; flex-direction: column; gap: 4px; }
         button.icon.nav-step, button.icon.nav-menu { flex: none; width: 30px; height: 32px; border-radius: 8px; }
         button.icon.nav-step svg, button.icon.nav-menu svg { width: 22px; height: 22px; }
-        .wk-head .nav-col { margin-bottom: 8px; }
-        .wk-dayname, .mo-head > span { align-self: end; }
+        .wk-head .nav-col, .mo-head .nav-col { margin-bottom: 8px; }
+        .wk-dayname { align-self: end; }
         .wk-dayname {
             padding: 4px 0 8px; text-align: center; cursor: pointer; border: 0; background: transparent; color: var(--text);
             font: 700 12px Orbitron, sans-serif; letter-spacing: .06em; text-transform: uppercase;
@@ -388,10 +394,12 @@
             font: 700 15px/32px Orbitron, sans-serif; letter-spacing: 0;
         }
         .wk-dayname.today b { background: var(--lambda); color: var(--on-lambda); }
+        .mo-dayname { cursor: default; }
+        .mo-dayname b { visibility: hidden; }   /* the month has no date under the name, its place stays */
         /* the weekday in full where the column has room (Doc, 07.11.2026: "wenn genug Platz ist, bitte aus"), else short;
            in full text colour and a size up, the small grey ones looked blurred (Doc: "total unscharf");
            124px = DONNERSTAG at 13px, the longest, plus a little air */
-        .wk-dayname, .mo-head > span { container-type: inline-size; }
+        .wk-dayname { container-type: inline-size; }
         .dn-l { display: none; }
         @container (min-width: 124px) { .dn-l { display: inline; font-size: 13px; } .dn-s { display: none; } }
         /* the day's morning briefing (Doc, 28.11.2026: "vor die Wochentage ... einen ganz kleinen Button mit Briefing"): a
@@ -439,9 +447,10 @@
         /* the rows above the box keep the same slim gutter as its scrollbar, so the columns line up; the bar is quiet
            (no grey track), and where a mouse brings visible scroll bars (Doc's Mac) the table keeps some air before it
            (Doc, 07.11.2026: "geht die Tabelle immer noch bis an die Scrollbar ran") */
-        .wk-head, .wk-allday, .wk-sep, .wk-lines { overflow-y: hidden; }
-        .wk-head, .wk-allday, .wk-sep, .wk-lines, .wk-body { scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent; }
-        @media (pointer: fine) { .wk-head, .wk-allday, .wk-sep, .wk-lines, .wk-grid { padding-right: 8px; } }
+        .wk-head, .wk-allday, .wk-sep, .wk-lines, .mo-head, .mo-grid { overflow-y: hidden; }
+        .wk-head, .wk-allday, .wk-sep, .wk-lines, .wk-body, .mo-head, .mo-grid { scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent; }
+        /* the month the same (its columns under the week's names): gutter and padding as if it had the hours' scroll bar */
+        @media (pointer: fine) { .wk-head, .wk-allday, .wk-sep, .wk-lines, .wk-grid, .mo-head, .mo-grid { padding-right: 8px; } }
         body[data-view="week"] { padding-bottom: env(safe-area-inset-bottom); }
         .wk-allday > div { padding: 3px 2px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
         .chip {
@@ -524,47 +533,35 @@
         /* ---------- Monat ---------- */
         /* the same side columns as the week, so the arrows stay in place when Doc switches (Doc, 09.11.2026: "bitte auch") */
         .mo { padding: 8px 0 6px; }
-        .mo-head, .mo-grid { display: grid; grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)) 34px; }
-        .mo-head .nav-col { margin-bottom: 4px; }
         .mo-cell.row1 { grid-column-start: 2; }   /* each row starts after the left side column (renderMonth marks its first day) */
-        .mo-head > span { padding: 4px 0 8px; text-align: center; font: 700 12px Orbitron, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
         /* where the Sunday column has room beside its date (week) and its name (month), the forward arrow moves into it,
            its right edge flush with the table's right edge, and the right side column goes - the air on the right is the
            12px of 07.11. again; narrower it keeps its own column, there it would cover the date or the day name
            (Doc, 10.11.2026: "bitte bündig mit der Tabelle"). Measured head-less: in the week the arrow only meets the
            date circle (the name stands above it) and keeps 6px or more from 800px of card on; in the month it stands
-           beside the name, which is written out from about 990px, so the month waits until 1100px */
+           beside the name, which is written out from about 990px, so the month waited until 1100px - since 09.12.2026 the
+           month's head is the week's (names above, the dates' empty place beside the arrows), so both move at 800px */
         .wk, .mo { container: kal / inline-size; }
         @container kal (min-width: 800px) {
-            .wk-head, .wk-allday, .wk-grid, .wk-lines { grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)); }
-            .wk-head, .wk-allday, .wk-sep, .wk-frame { margin-right: 12px; }
+            .wk-head, .wk-allday, .wk-grid, .wk-lines, .mo-head, .mo-grid { grid-template-columns: 34px repeat(var(--wk-days, 7), minmax(0, 1fr)); }
+            .wk-head, .wk-allday, .wk-sep, .wk-frame, .mo-head, .mo-grid { margin-right: 12px; }
             .wk-sep i { margin-right: 0; }
             /* the last day (Sunday, or Friday / Saturday with the weekend hidden: the child before the forward arrow) placed
                by hand too, into the last column, else the grid pushes it into a second row */
-            .wk-head > :nth-last-child(2), .wk-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
-            .wk-head .nav-col[data-side="1"] { justify-self: end; }
+            .wk-head > :nth-last-child(2), .wk-head .nav-col[data-side="1"], .mo-head > :nth-last-child(2), .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
+            .wk-head .nav-col[data-side="1"], .mo-head .nav-col[data-side="1"] { justify-self: end; }
             /* the back arrow the same way on the left: into the Monday column, its left edge on the table's left line
                (Doc, 13.11.2026: "das Dreieck nach links bitte auch bündig machen wie das rechte"); Monday (2nd child)
                shares the cell, Tuesday starts in column 3 so the auto-placement does not fill the empty hour column */
-            .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
-            .wk-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
-            .wk-head > :nth-child(3) { grid-column-start: 3; }
+            .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"], .mo-head > :nth-child(2), .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
+            .wk-head .nav-col[data-side="-1"], .mo-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
+            .wk-head > :nth-child(3), .mo-head > :nth-child(3) { grid-column-start: 3; }
         }
         /* there the hamburger shares the Monday / Sunday column as well, beside the day name: where the columns are
            still narrow it would touch the name or its sunrise (measured head-less up to about 1250px of card), so it
            stands one line higher, above the names */
         @container kal (min-width: 800px) and (max-width: 1299px) {
-            .wk-head .nav-col { gap: 22px; }
-        }
-        @container kal (min-width: 1100px) {
-            /* the left side column is empty here (the back arrow stands in the Monday column), so it shrinks to nothing and
-               the left gets the same 12px as the right (Doc, 13.11.2026: "Rechts ist gut, links ist zu groß. Bitte links.") */
-            .mo-head, .mo-grid { grid-template-columns: 0 repeat(var(--wk-days, 7), minmax(0, 1fr)); margin: 0 12px; }
-            .mo-head > :nth-last-child(2), .mo-head .nav-col[data-side="1"] { grid-area: 1 / -2; }
-            .mo-head .nav-col[data-side="1"] { justify-self: end; }
-            .mo-head > :nth-child(2), .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
-            .mo-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }
-            .mo-head > :nth-child(3) { grid-column-start: 3; }
+            .wk-head .nav-col, .mo-head .nav-col { gap: 22px; }
         }
         .mo-cell {
             display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; min-height: 92px; padding: 4px 3px;
@@ -980,6 +977,12 @@
         .chip.ad-grp svg { flex: none; width: 11px; height: 11px; fill: currentColor; }
         .chip.ad-grp .ad-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         .chip.ad-grp .ad-n { flex: none; padding: 0 4px; border-radius: 999px; background: color-mix(in srgb, currentColor 20%, transparent); font: 700 10px/14px Orbitron, sans-serif; }
+        .chip.ad-grp .ad-c { flex: none; margin-right: -1px; }   /* the birthdays' number: never shrinks (cake, number, word) */
+        /* too narrow for even "Geb…": the word goes, cake and number stay - no sliver of a letter (phone week) */
+        .chip.ad-grp:has(> .ad-c) { container-type: inline-size; }
+        @container (max-width: 52px) { .chip.ad-grp > .ad-c + .ad-t { display: none; } }
+        .chip.ad-grp .ad-bd { display: inline-flex; align-items: center; gap: 2px; }   /* a holiday's line: its birthdays as cake + number */
+        .chip.ad-grp .ad-bd svg { width: 10px; height: 10px; }
         .chip.ad-grp[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--text); }
         .rem-pop-head.ad svg { fill: currentColor; }
         .rem-pop button.ad { align-items: center; }
@@ -1138,10 +1141,8 @@
             .wk, .mo { padding-top: 4px; container-name: none; }
             .wk-dayname { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 2px 0 4px; }
             .wk-dayname b { margin: 0; width: 26px; height: 26px; font-size: 14px; line-height: 26px; }
-            .wk-head .nav-col { margin-bottom: 3px; }
+            .wk-head .nav-col, .mo-head .nav-col { margin-bottom: 3px; }
             .wk-head .nav-col > button, .mo-head .nav-col > button { height: 28px; }
-            .mo-head > span { padding: 2px 0 6px; }
-            .mo-head .nav-col { margin-bottom: 2px; }
             /* the month's rows lower, so more of the six weeks shows at once */
             .mo-cell { min-height: 52px; padding: 2px 3px; gap: 2px; }
             .mo-cell .n { width: 24px; height: 24px; font-size: 12px; line-height: 24px; }
@@ -1184,6 +1185,9 @@
                 <input class="new" id="searchInput" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Suchen …" aria-label="Termine suchen: Titel, Ort, Notiz" aria-controls="searchList">
                 <button class="search-x" id="searchClose" type="button" aria-label="Suche schließen" title="Suche schließen (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
             </div>
+            <!-- fullscreen, right before the gear (Doc, 09.12.2026: "Hier dazwischen bitte noch ein Fullscreen-Button"):
+                 Material Icons "fullscreen" / "fullscreen_exit" (Apache 2.0), drawn by paintFs; hidden without the API -->
+            <button class="icon fs-btn" id="fsBtn" type="button" aria-pressed="false" hidden></button>
             <!-- gear: Material Icons "settings" (Apache 2.0) -->
             <button class="icon gear" id="gearBtn" type="button" aria-label="Einstellungen" aria-expanded="false" aria-controls="settings">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
@@ -1876,13 +1880,22 @@
                     return `<${tag}${btn ? ' type="button"' : ''} class="chip c${colorOf(o.ev)}" data-key="${esc(o.key)}">${esc(o.ev.title)}</${tag}>`;
                 }
                 const bdays = list.filter(o => isBirthday(o.ev));
-                const group = !list[0].ev.holiday && bdays.length > 1;   // the birthdays lead, unless a holiday's name does
-                const lead = group ? bdays[0] : list[0];
-                const more = list.length - (group ? bdays.length : 1);
-                const name = group ? bdays.length + ' Geburtstage' : lead.ev.title;
+                const group = bdays.length > 1;
+                // a holiday's name leads, wherever the view put it in the list (the week sorts it last); several birthdays
+                // beside it stay together as a cake with their number (Doc, 09.12.2026: "lass bitte auch da die GB
+                // zusammenlegen" - Karfreitag with three birthdays was "Karfreitag +3", the birthdays out of sight)
+                const hol = list.find(o => o.ev.holiday);
+                const lead = hol || (group ? bdays[0] : list[0]);
+                const more = list.length - (hol ? 1 : 0) - (group ? bdays.length : hol ? 0 : 1);
+                const name = hol ? hol.ev.title : group ? bdays.length + ' Geburtstage' : lead.ev.title;
+                const label = name + (hol && group ? ', ' + bdays.length + ' Geburtstage' : '') + (more ? ' und ' + more + ' weitere' : '');
                 return `<${tag}${btn ? ' type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="remPop"' : ''} class="chip c${colorOf(lead.ev)} ad-grp"` +
-                    ` data-grp="AD|${K.ymd(d)}" data-keys="${esc(list.map(o => o.key).join(' '))}" aria-label="${esc(name + (more ? ' und ' + more + ' weitere' : '') + ', aufklappen')}">` +
-                    (group ? ICON_CAKE : '') + `<span class="ad-t">${esc(name)}</span>` + (more ? `<b class="ad-n">+${more}</b>` : '') + `</${tag}>`;
+                    ` data-grp="AD|${K.ymd(d)}" data-keys="${esc(list.map(o => o.key).join(' '))}" aria-label="${esc(label + ', aufklappen')}">` +
+                    // the birthdays' own line: cake, number, word - only the word gives way in a narrow column, the number
+                    // always stays (Doc, 09.12.2026: "bitte 3 Geburtstage nach der Torte" - the cake stood there alone)
+                    (group && !hol ? ICON_CAKE + `<span class="ad-c">${bdays.length}</span><span class="ad-t"> Geburtstage</span>`
+                        : `<span class="ad-t">${esc(name)}</span>`) +
+                    (group && hol ? `<b class="ad-n ad-bd">${ICON_CAKE}${bdays.length}</b>` : '') + (more ? `<b class="ad-n">+${more}</b>` : '') + `</${tag}>`;
             }
             /* appointments, lessons and holidays together, sorted like K.expand */
             function occsIn(from, to) {
@@ -2365,7 +2378,7 @@
                 shownOcc = new Map();
                 const vis = cells.filter(dayShown);   // without the hidden Saturday / Sunday columns
                 const cols = [1, 2, 3, 4, 5, 6, 0].filter((_, i) => dayShown(cells[i]));
-                let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span>${dayName(i)}</span>`).join('') + STEP_BTN(1) + '</div><div class="mo-grid">';
+                let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span class="wk-dayname mo-dayname"><span class="dn">${dayName(i)}</span><b aria-hidden="true"></b></span>`).join('') + STEP_BTN(1) + '</div><div class="mo-grid">';
                 vis.forEach((d, i) => {
                     const here = occs.filter(o => o.start < K.addDays(d, 1) && o.end > d);
                     const row1 = d.getDay() === cols[0];   // a row's first day: the bar starts again here
@@ -3815,6 +3828,32 @@
                 try { applyTheme(localStorage.getItem('svp-theme')); } catch (e) { applyTheme('dark'); }
                 $('themeSeg').onclick = e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); };
                 $('gearBtn').onclick = () => showSettings($('settings').hidden);
+                /* fullscreen on / off, the same Fullscreen API calls as the plan's pill (svp-nav.js) - Safari still wants
+                   the webkit spelling; where neither exists (iPhone Safari) the button stays hidden */
+                {
+                    const root = document.documentElement;
+                    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+                    const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+                    const ICON_FS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+                    const ICON_FS_EXIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>';
+                    const paintFs = () => {
+                        const on = fsOn(), b = $('fsBtn'), label = on ? 'Vollbild beenden' : 'Vollbild';
+                        b.innerHTML = on ? ICON_FS_EXIT : ICON_FS;
+                        b.title = label;
+                        b.setAttribute('aria-label', label);
+                        b.setAttribute('aria-pressed', String(on));
+                    };
+                    if (req && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled)) {
+                        paintFs();
+                        $('fsBtn').hidden = false;
+                        $('fsBtn').onclick = () => {
+                            if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                            else Promise.resolve(req.call(root)).catch(() => { });   // refused (a browser setting): nothing happens
+                        };
+                        document.addEventListener('fullscreenchange', paintFs);
+                        document.addEventListener('webkitfullscreenchange', paintFs);
+                    }
+                }
                 $('fltC').onclick = () => toggleFilter('c');
                 $('fltD').onclick = () => toggleFilter('d');
                 /* ONE rule for every menu (settings, people filter, search): a press outside closes it and the click that follows
