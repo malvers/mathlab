@@ -535,10 +535,15 @@
         /* the same side columns as the week, so the arrows stay in place when Doc switches (Doc, 09.11.2026: "bitte auch") */
         .mo { padding: 8px 0 6px; }
         .mo-cell.row1 { grid-column-start: 2; }   /* each row starts after the left side column (renderMonth marks its first day) */
-        .mo-zoom { display: none; }
-        /* the left column: each row's calendar week, in the type of the week's hour labels, at the height of the day numbers
-           (Doc, 09.12.2026: "als Y-Maßstab sind die Kalenderwochen") */
-        .mo-kw { grid-column: 1; align-self: start; padding: 13px 6px 0 0; text-align: right; font: 500 10px Orbitron, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+        /* the left column: each row's calendar week, in the middle of its row (Doc, 09.12.2026: "als Y-Maßstab sind die
+           Kalenderwochen", "auf Y zentral"), in a small box drawn like F, + and - ("so oben wie bei den Buttons F plus
+           minus", "farblich auch leicht absetzen"): their rim and corners, a light wash of λ gold, the text in full colour */
+        .mo-kw { grid-column: 1; align-self: stretch; position: relative; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; min-width: 0; }
+        .mo-kw-n { padding: 0 3px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--muted); background: color-mix(in srgb, var(--lambda) 18%, transparent);
+            color: var(--text); font: 500 10px/16px Orbitron, sans-serif; font-variant-numeric: tabular-nums; }
+        /* F, + and - in the first row's cell of that column, exactly as the week has them at the top of its hours (the same
+           .wk-zoom-in); only where the rows can zoom (renderMonth: moZoomable) - narrower the rows keep their height */
+        .mo-kw > .wk-zoom-in { display: none; }
         /* where the Sunday column has room beside its date (week) and its name (month), the forward arrow moves into it,
            its right edge flush with the table's right edge, and the right side column goes - the air on the right is the
            12px of 07.11. again; narrower it keeps its own column, there it would cover the date or the day name
@@ -560,11 +565,10 @@
                shares the cell, Tuesday starts in column 3 so the auto-placement does not fill the empty hour column */
             .wk-head > :nth-child(2), .wk-head .nav-col[data-side="-1"], .mo-head > span:first-of-type, .mo-head .nav-col[data-side="-1"] { grid-area: 1 / 2; }
             .wk-head .nav-col[data-side="-1"], .mo-head .nav-col[data-side="-1"] { justify-self: start; position: relative; z-index: 1; }   /* above Monday, which comes later */
-            .wk-head > :nth-child(3), .mo-head > span:nth-of-type(2) { grid-column-start: 3; }   /* the month by type: its head ends with the zoom box */
-            /* the month's F, + and - (renderMonth) in the head's left column, free here (the back arrow stands in the Monday
-               column), at its bottom - right above the calendar weeks, as the week has them above its hours; the rows take
-               their zoomed height (--mo-row). Narrower (and on the phone held across) the arrows hold that column: no zoom there */
-            .mo-zoom { display: block; grid-area: 1 / 1; align-self: end; position: relative; height: 54px; margin-bottom: 4px; }
+            .wk-head > :nth-child(3), .mo-head > span:nth-of-type(2) { grid-column-start: 3; }
+            /* the month's F, + and - at the top of the first week's cell; that week's number in the middle of the room below */
+            .mo-kw > .wk-zoom-in { display: flex; top: 1px; }   /* 1px: the week's box starts under a 1px separator */
+            .mo-kw:has(> .wk-zoom-in) { padding-top: 56px; }
         }
         /* there the hamburger shares the Monday / Sunday column as well, beside the day name: where the columns are
            still narrow it would touch the name or its sunrise (measured head-less up to about 1250px of card), so it
@@ -1158,7 +1162,6 @@
             /* the month's rows lower, so more of the six weeks shows at once */
             .mo-cell { min-height: 52px; padding: 2px 3px; gap: 2px; }
             .mo-cell .n { width: 24px; height: 24px; font-size: 12px; line-height: 24px; }
-            .mo-kw { padding-top: 9px; }
             /* Tag: the "Als Nächstes" card no larger than upright - its type follows the width, which turning enlarges */
             .hero { padding-top: 12px; padding-bottom: 12px; }
             .hero-count { margin-top: 8px; font-size: 28px; }
@@ -2448,7 +2451,7 @@
                 // the entries a day shows before "+N": 3 at the usual height, more or fewer with the rows' zoom
                 const nShow = zoom && row !== MO_ROW ? Math.max(1, Math.floor((row - 32) / 20)) : 3;
                 let html = '<div class="mo-head">' + STEP_BTN(-1) + cols.map(i => `<span class="wk-dayname mo-dayname"><span class="dn">${dayName(i)}</span><b aria-hidden="true"></b></span>`).join('') + STEP_BTN(1) +
-                    `<div class="mo-zoom">${ZOOM_IN('Wochen höher', 'Wochen niedriger')}</div></div><div class="mo-grid">`;
+                    '</div><div class="mo-grid">';
                 vis.forEach((d, i) => {
                     const here = occs.filter(o => o.start < K.addDays(d, 1) && o.end > d);
                     const row1 = d.getDay() === cols[0];   // a row's first day: the bar starts again here
@@ -2468,7 +2471,7 @@
                     }
                     slots.slice(0, nShow).forEach(o => { if (o.key) shownOcc.set(o.key, o); });   // for the hover preview (the chips take no taps)
                     // the row's calendar week in the left column, where the week has its hours (Doc: "als Y-Maßstab sind die Kalenderwochen")
-                    if (d.getDay() === cols[0]) html += `<span class="mo-kw" aria-hidden="true">${K.isoWeek(d)}</span>`;
+                    if (d.getDay() === cols[0]) html += `<div class="mo-kw">${i ? '' : ZOOM_IN('Wochen höher', 'Wochen niedriger')}<span class="mo-kw-n" aria-hidden="true">${K.isoWeek(d)}</span></div>`;
                     html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(holidayNames(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
                         `<span class="n">${d.getDate()}</span>${bar}<span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
@@ -3906,6 +3909,35 @@
                 try { applyTheme(localStorage.getItem('svp-theme')); } catch (e) { applyTheme('dark'); }
                 $('themeSeg').onclick = e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); };
                 $('gearBtn').onclick = () => showSettings($('settings').hidden);
+                /* a newer DocCal on the server: the page loads itself again (Doc, 09.12.2026: "der Kalender soll selbst
+                   laden" - an open tab kept showing a version from before the last push). Its own address, fetched past
+                   every cache when the tab comes back into view and every 10 minutes, is compared with the copy fetched at
+                   the start. Never while something is typed or edited - the editor, a dialog, the settings, the search, a
+                   focused field, words in the entry field, the mic, a save on its way: then it waits until that is over.
+                   Not on this Mac's own server (localhost, the tailnet): serve.py reloads on every change already */
+                if (!/^(localhost|127\.0\.0\.1|\[::1\])$|\.ts\.net$/.test(location.hostname)) {
+                    const sig = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h + '.' + t.length; };
+                    const fetchSig = () => fetch(location.pathname, { cache: 'no-store' }).then(r => (r.ok ? r.text() : null)).then(t => (t ? sig(t) : null)).catch(() => null);
+                    const editing = () => {
+                        const a = document.activeElement;
+                        return busy > 0 || ['ed', 'dlg', 'qrDlg', 'gdwDlg', 'settings', 'searchPop', 'hideMenu'].some(id => $(id) && !$(id).hidden) ||
+                            !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) || !!$('text').value.trim() || $('micBtn').classList.contains('on');
+                    };
+                    let first = null, stale = false;
+                    const check = async () => {
+                        if (!stale) {
+                            const now = await fetchSig();
+                            if (!now) return;                        // offline or refused: try again later
+                            if (first === null) { first = now; return; }
+                            stale = now !== first;
+                        }
+                        if (stale && !editing()) location.reload();
+                    };
+                    fetchSig().then(v => { if (first === null) first = v; });
+                    setInterval(check, 10 * 60 * 1000);
+                    setInterval(() => { if (stale) check(); }, 20 * 1000);   // found while editing: look again soon
+                    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+                }
                 /* fullscreen on / off, the same Fullscreen API calls as the plan's pill (svp-nav.js) - Safari still wants
                    the webkit spelling; where neither exists (iPhone Safari) the button stays hidden */
                 {
