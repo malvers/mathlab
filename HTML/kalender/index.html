@@ -568,7 +568,11 @@
             .wk-head > :nth-child(3), .mo-head > span:nth-of-type(2) { grid-column-start: 3; }
             /* the month's F, + and - at the top of the first week's cell; that week's number in the middle of the room below */
             .mo-kw > .wk-zoom-in { display: flex; top: 1px; }   /* 1px: the week's box starts under a 1px separator */
-            .mo-kw:has(> .wk-zoom-in) { padding-top: 56px; }
+            /* the first week's number in the middle of its row like all others (Doc, 09.12.2026: "Die 49 Y zentral"), only
+               pushed down as far as needed to clear the buttons (their bottom 55px + 2px: its middle at least 65px down) -
+               a shift, so the row keeps its height */
+            .mo-kw > .wk-zoom-in + .mo-kw-n { position: relative; top: max(0px, calc(65px - 50%)); }
+            .mo-kw:has(> .wk-zoom-in) { min-height: 73px; }   /* buttons + box: only the smallest zoom (56px) needs it */
         }
         /* there the hamburger shares the Monday / Sunday column as well, beside the day name: where the columns are
            still narrow it would touch the name or its sunrise (measured head-less up to about 1250px of card), so it
