@@ -46,13 +46,14 @@
        click (popup blocker). No role decided here - the icon stands behind the points of exactly one sheet.
        Without open (Doc, 09.12.2026: "wo noch nicht vorgetragen ist, diese Matrix auch dahin ... aber eben ausgegraut,
        sodass man da nichts klicken kann"): the same icon greyed out (.is-off) - a plain span, so it has no handler,
-       takes no focus and no click, and only says why in its tooltip. */
-    function view(kind, open) {
+       takes no focus and no click, and only says why in its tooltip. why: 'hand' when points stand but no sheet
+       (a total Doc typed by hand) - "Bewertung nicht verfügbar" (Doc, 09.12.2026), else nothing is in yet. */
+    function view(kind, open, why) {
         const coach = kind === 'coach';
         if (typeof open !== 'function') {
             const s = document.createElement('span');
             s.className = 'talk-bm talk-bm-view is-off ' + (coach ? 'is-coach' : 'is-team');
-            s.title = 'Noch keine ' + (coach ? 'Coach' : 'Team') + '-Bewertung';
+            s.title = why === 'hand' ? 'Bewertung nicht verfügbar' : 'Noch keine ' + (coach ? 'Coach' : 'Team') + '-Bewertung';
             s.setAttribute('role', 'img');
             s.setAttribute('aria-label', s.title);
             s.setAttribute('aria-disabled', 'true');

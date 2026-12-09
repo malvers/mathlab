@@ -2256,7 +2256,12 @@
         const own = p && typeof p.got === 'number' && !p.manual;          /* Doc: a sheet with criteria */
         const pub = !!(pubRes[i] && pubRes[i][role[0]]);                  /* the class: a published result */
         /* no sheet yet ("–", or only a total typed by hand): the same icon, greyed out and dead (Doc, 09.12.2026) */
-        if (!own && !pub) { slot.appendChild(window.svpBmIcon.view(role[0], null)); return; }
+        if (!own && !pub) {
+            /* points typed by hand stand there, but there is no sheet behind them: "nicht verfügbar", not "noch keine" */
+            const hand = !!(p && typeof p.got === 'number' && p.manual);
+            slot.appendChild(window.svpBmIcon.view(role[0], null, hand ? 'hand' : ''));
+            return;
+        }
         slot.appendChild(window.svpBmIcon.view(role[0], function () {
             openMatrix(i, pos, role[0], role[1], true);
         }));
