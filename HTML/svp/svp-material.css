@@ -319,6 +319,19 @@ html.svp-light .talk-bm:focus-visible { color: var(--ypsilon); }
 .talk-bm-view.is-coach .talk-bm-tag { background: rgb(245, 194, 66); color: rgb(30, 30, 30); }
 .talk-bm-view.is-team .talk-bm-tag { background: rgb(121, 158, 49); }
 @media (hover: none) { .talk-bm.talk-bm-view { width: 28px; height: 28px; padding: 5px; } }
+/* No sheet yet (svp-bm-icon.js view without open, Doc 09.12.2026: "ausgegraut, sodass man da nichts klicken kann"):
+   the same icon in the muted colour of the scheme, faint, letter grey too - no hover, no pointer, no click (it is a
+   plain span; the mouse still reaches it, so its tooltip says why). */
+.talk-bm.talk-bm-view.is-off,
+.talk-bm.talk-bm-view.is-off:hover {
+    display: inline-block;
+    box-sizing: border-box;
+    color: var(--muted);
+    border-color: var(--line);
+    opacity: 0.45;
+    cursor: default;
+}
+.talk-bm-view.is-off .talk-bm-tag { background: var(--muted); color: var(--bg, rgb(20, 24, 32)); }
 /* Wie die linke Haelfte ein Flex-Kasten: sonst haengt die Beschriftung rechts
    als Inline-Element an einer Textgrundlinie, unter ihr kommt Zeilenraum dazu,
    und die graue Linie sitzt tiefer als links (Doc, 08.09.2026: "da ist die

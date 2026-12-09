@@ -2247,14 +2247,16 @@
        that opens the sheet handed in, read-only (bewertungsmatrix.html ?view=1). Only where points stand, i.e. for
        Doc logged in and unlocked (sheetPts is empty otherwise) or the class with its link once the results are
        published (pubRes, publishResults), and only for a sheet with criteria: a total typed by hand (manual) has
-       nothing to show. The slot itself stays empty then, so the row keeps its x positions. */
+       nothing to show. There the slot holds the same icon greyed out and without a click (svpBmIcon.view without
+       open), so every card shows it in the same place. */
     function addBmView(i, pos, role) {
         const slot = $('bmv-' + role[0] + '-' + i);
         if (!slot || slot.firstChild || !window.svpBmIcon || !window.svpBmIcon.view) return;
         const p = (sheetPts[i] || {})[role[0]];
         const own = p && typeof p.got === 'number' && !p.manual;          /* Doc: a sheet with criteria */
         const pub = !!(pubRes[i] && pubRes[i][role[0]]);                  /* the class: a published result */
-        if (!own && !pub) return;
+        /* no sheet yet ("–", or only a total typed by hand): the same icon, greyed out and dead (Doc, 09.12.2026) */
+        if (!own && !pub) { slot.appendChild(window.svpBmIcon.view(role[0], null)); return; }
         slot.appendChild(window.svpBmIcon.view(role[0], function () {
             openMatrix(i, pos, role[0], role[1], true);
         }));

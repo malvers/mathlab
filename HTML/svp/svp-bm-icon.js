@@ -43,9 +43,22 @@
     }
 
     /* The read-only view of one sheet that was handed in. kind: 'coach' or 'publikum'; open(): called inside the
-       click (popup blocker). No role decided here - the icon stands behind the points of exactly one sheet. */
+       click (popup blocker). No role decided here - the icon stands behind the points of exactly one sheet.
+       Without open (Doc, 09.12.2026: "wo noch nicht vorgetragen ist, diese Matrix auch dahin ... aber eben ausgegraut,
+       sodass man da nichts klicken kann"): the same icon greyed out (.is-off) - a plain span, so it has no handler,
+       takes no focus and no click, and only says why in its tooltip. */
     function view(kind, open) {
         const coach = kind === 'coach';
+        if (typeof open !== 'function') {
+            const s = document.createElement('span');
+            s.className = 'talk-bm talk-bm-view is-off ' + (coach ? 'is-coach' : 'is-team');
+            s.title = 'Noch keine ' + (coach ? 'Coach' : 'Team') + '-Bewertung';
+            s.setAttribute('role', 'img');
+            s.setAttribute('aria-label', s.title);
+            s.setAttribute('aria-disabled', 'true');
+            s.innerHTML = SVG + '<span class="talk-bm-tag" aria-hidden="true">' + (coach ? 'C' : 'T') + '</span>';
+            return s;
+        }
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'talk-bm talk-bm-view ' + (coach ? 'is-coach' : 'is-team');
