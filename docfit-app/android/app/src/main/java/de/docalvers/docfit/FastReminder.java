@@ -46,7 +46,13 @@ public final class FastReminder extends BroadcastReceiver {
     }
 
     static boolean anyFastOpen(Context context) {
-        for (String slot : SLOTS) if (new Fasts(context, slot).active() != null) return true;
+        // a member's phone (Sync's member mode) reminds only of her own fast, never of Doc's
+        SharedPreferences sync = context.getSharedPreferences("docfit_sync", Context.MODE_PRIVATE);
+        int mine = sync.getString("refresh", null) == null ? -1 : sync.getInt("memberPerson", -1);
+        for (int i = 0; i < SLOTS.length; i++) {
+            if (mine >= 0 && i != mine) continue;
+            if (new Fasts(context, SLOTS[i]).active() != null) return true;
+        }
         return false;
     }
 

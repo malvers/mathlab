@@ -19,8 +19,8 @@ import android.widget.TextView;
  * "Sync" in the settings: the state line and the account (Doc, 20.11.2026: "DocFit im Web = identisch zum Phone").
  * Kept apart from MainActivity, which only adds {@link #section} to its settings and calls Sync at start and stop.
  *
- * Logged out: e-mail and password of Doc's account (the same as for DocCal and Grateful), typed by Doc himself; only
- * the session is kept. Logged in: the account, the state line, "Jetzt synchronisieren" and "Abmelden".
+ * Logged out: e-mail and password of Doc's account (the same as for DocCal and Grateful), typed by Doc himself - or
+ * of a member's own account (Sync's member mode, the second person's phone); only the session is kept. Logged in: the account, the state line, "Jetzt synchronisieren" and "Abmelden".
  * Headings in Orbitron, running text in the system font (Doc, 21.11.2026: Orbitron only for headings).
  */
 final class SyncPanel {
@@ -90,7 +90,11 @@ final class SyncPanel {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = dp(8);
             box.addView(state, lp);
-            box.addView(hint("Läufe, Wiegungen, Blutdruck, Schritte je Tag und Profile gehen in deine private "
+            box.addView(hint(sync.memberPerson() >= 0
+                    // a member's phone (20261209_docfit_member.sql): her own account, Doc's household
+                    ? "Gemeinsame Daten mit Doc: deine Werte gehen in die gemeinsame DocFit-Ablage, Docs Werte siehst "
+                    + "du hier – ändern kann sie nur Doc. Ohne Netz wird gesammelt und nachgeholt."
+                    : "Läufe, Wiegungen, Blutdruck, Schritte je Tag und Profile gehen in deine private "
                     + "Supabase-Ablage – nur dein Konto kommt dran. Ohne Netz wird gesammelt und nachgeholt."));
             b.setPositiveButton("Jetzt synchronisieren", null).setNegativeButton("Abmelden", null)
                     .setNeutralButton("Schließen", null);
@@ -117,8 +121,8 @@ final class SyncPanel {
         box.addView(pwd, wide(8));
         TextView err = text("", 13, pal.alarm, false);
         box.addView(err, wide(6));
-        box.addView(hint("Dasselbe Konto wie für DocCal und Grateful. Das Passwort wird nicht gespeichert, nur die "
-                + "Anmeldung."));
+        box.addView(hint("Docs Konto wie für DocCal und Grateful – oder ein eigenes Konto, das Doc für DocFit "
+                + "freigegeben hat. Das Passwort wird nicht gespeichert, nur die Anmeldung."));
         b.setPositiveButton("Anmelden", null).setNegativeButton("Abbrechen", null);
         AlertDialog d = b.create();
         show(d);

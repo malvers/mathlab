@@ -34,6 +34,12 @@ import java.util.concurrent.Executors;
  *   into the same preferences in the app's own format) and tell the activity to read its lists again.
  * - Nothing goes out before Doc has logged in once (Einstellungen › Sync). Only the session is kept, in its own
  *   preferences file "docfit_sync" with the remembered server state and the pull cursors - never the password.
+ * - Member mode (Doc, 09.12.2026: "ihre Daten unter Cutie, meine unter Doc, aber einsehbar";
+ *   20261209_docfit_member.sql): the second person signs in with an account of her own. The server says at the login
+ *   (and again with every new token) whether that account is a member of Doc's household and which person she is
+ *   there. Then the phone reads the whole household, sends only her person's rows (user_id = the household), never
+ *   Doc's times and steps, and after the login it first takes over everything the server has before it sends anything
+ *   (SyncPlan: mine, serverWins). Doc's own phone answers "no member" and syncs exactly as before.
  */
 final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
     interface Listener {
@@ -42,6 +48,8 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
     }
 
     private static final String TAG = "DocFitSync";
+    /** member mode in "docfit_sync": the person (-1 = Doc's own account), the household, her first pull done */
+    private static final String MEMBER = "memberPerson", HOUSEHOLD = "household", PULLED = "memberPulled";
     private static final long QUIET_MS = 1500, EVERY_MS = 60_000, RETRY_MAX_MS = 60_000;
     /** the pull looks this far behind its cursor - a write that committed late is not missed (keys catch doubles) */
     private static final long OVERLAP_MS = 120_000;
@@ -149,6 +157,15 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         return state.getString("email", "");
     }
 
+    /** The person of a member's phone in Doc's household (1 = the second person); -1 = Doc's own phone (or logged out). */
+    int memberPerson() {
+        return loggedIn() ? state.getInt(MEMBER, -1) : -1;
+    }
+
+    private String household() {
+        return state.getString(HOUSEHOLD, null);
+    }
+
     /** The line for the settings: last sync, what waits, or what went wrong. */
     String status() {
         if (!loggedIn()) return "Nicht angemeldet – die Daten bleiben nur auf dem Phone.";
@@ -163,7 +180,10 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         net.execute(() -> {
             String err = null;
             try {
-                keep(SyncClient.login(email, password));
+                SyncClient.Session s = SyncClient.login(email, password);
+                SyncClient.Member m = SyncClient.membership(s);   // before anything is kept: the mode is known first
+                keep(s);
+                keepMember(m);
             } catch (SyncClient.Failure f) {
                 err = f.status == 400 ? "E-Mail oder Passwort stimmt nicht." : f.getMessage();
             }
@@ -177,8 +197,31 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     /** Logs out: the session goes, the remembered server state too (a new login compares everything again). */
     void logout() {
+        clear();
+        if (started) listener.onSynced(false);   // a member's phone goes back to the app's own mode
+    }
+
+    private void clear() {
         state.edit().clear().apply();
         status = "";
+    }
+
+    /** The mode after a login or a changed membership; a member starts with her first pull (nothing synced yet). */
+    private void keepMember(SyncClient.Member m) {
+        SharedPreferences.Editor e = state.edit().putInt(MEMBER, m == null ? -1 : m.person).remove(PULLED);
+        if (m == null) e.remove(HOUSEHOLD);
+        else e.putString(HOUSEHOLD, m.household);
+        e.apply();
+    }
+
+    /** A member's phone switched (or changed person): what was synced belongs to the old mode - all of it anew. */
+    private void resetFor(SyncClient.Member m) {
+        SharedPreferences.Editor e = state.edit();
+        for (String k : state.getAll().keySet()) {
+            if (k.startsWith("synced_") || k.startsWith("cursor_")) e.remove(k);
+        }
+        e.apply();
+        keepMember(m);
     }
 
     private void keep(SyncClient.Session s) {
@@ -201,19 +244,23 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         }
         running = true;
         again = false;
+        int mine = memberPerson();
+        // a member's first cycle only fetches ("erst abholen, dann senden"): nothing of an empty phone goes up
+        boolean first = mine >= 0 && !state.getBoolean(PULLED, false);
         Map<String, Map<String, SyncRows.Row>> local = readLocal();
         Map<String, SyncPlan.Push> pushes = new HashMap<>();
         int waiting = 0;
         for (String t : SyncRows.TABLES) {
-            SyncPlan.Push p = SyncPlan.push(t, local.get(t), synced(t));
+            SyncPlan.Push p = first ? new SyncPlan.Push() : SyncPlan.push(t, local.get(t), synced(t), mine);
             pushes.put(t, p);
             waiting += p.size();
             if (p.skipped > 0) Log.w(TAG, t + ": " + p.skipped + " rows the database would refuse, not sent");
         }
         pending = waiting;
+        String household = mine >= 0 ? household() : null;
         net.execute(() -> {
-            Result res = exchange(pushes);
-            ui.post(() -> finish(pushes, res));
+            Result res = exchange(pushes, household);
+            ui.post(() -> finish(pushes, res, mine, first));
         });
     }
 
@@ -224,21 +271,45 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         final Map<String, Long> newest = new HashMap<>();
         String error;
         boolean loggedOut;
+        /** the server named another mode than the stored one (a new member, a member taken back): member = the new one */
+        boolean modeChanged;
+        SyncClient.Member member;
     }
 
-    /** Network thread: refresh the token if needed, push every table, then pull every table. */
-    private Result exchange(Map<String, SyncPlan.Push> pushes) {
+    /**
+     * Network thread: refresh the token if needed (and ask again whether the account is a member), push every table,
+     * then pull every table. {@code household}: a member's phone writes its rows into Doc's household, else null.
+     */
+    private Result exchange(Map<String, SyncPlan.Push> pushes, String household) {
         Result res = new Result();
         SyncClient.Session s = session();
+        boolean ask = !state.contains(MEMBER);   // a session from before the member mode: asked once
         try {
             if (!s.fresh()) {
                 s = SyncClient.refresh(s);
                 keep(s);
+                ask = true;
             }
         } catch (SyncClient.Failure f) {
             if (f.status == 400 || f.status == 401) res.loggedOut = true;
             res.error = f.status == 0 ? "offline" : "Anmeldung: " + f.getMessage();
             return res;
+        }
+        if (ask) {
+            try {
+                SyncClient.Member m = SyncClient.membership(s);
+                int now = m == null ? -1 : m.person;
+                if (!state.contains(MEMBER) && now < 0) {
+                    state.edit().putInt(MEMBER, -1).apply();   // Doc's own phone: on as before
+                } else if (now != state.getInt(MEMBER, -1)
+                        || (m != null && !m.household.equals(state.getString(HOUSEHOLD, "")))) {
+                    res.modeChanged = true;   // nothing goes up in the old mode
+                    res.member = m;
+                    return res;
+                }
+            } catch (SyncClient.Failure f) {
+                // not known this time: the phone stays in its mode (Doc's goes on exactly as before)
+            }
         }
         long now = System.currentTimeMillis();
         for (String t : SyncRows.TABLES) {
@@ -249,8 +320,8 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
             }
             try {
                 JSONArray rows = new JSONArray();
-                for (SyncRows.Row r : p.upserts) rows.put(r.wire(null));
-                for (SyncRows.Row r : p.tombstones) rows.put(r.wire(now));
+                for (SyncRows.Row r : p.upserts) rows.put(r.wire(null, household));
+                for (SyncRows.Row r : p.tombstones) rows.put(r.wire(now, household));
                 SyncClient.upsert(s, t, rows);
                 res.pushed.put(t, true);
             } catch (SyncClient.Failure f) {
@@ -286,12 +357,27 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         return res;
     }
 
-    /** Main thread: remember what went up, take over what came down, write it into the app's lists. */
-    private void finish(Map<String, SyncPlan.Push> pushes, Result res) {
+    /**
+     * Main thread: remember what went up, take over what came down, write it into the app's lists. {@code mine} and
+     * {@code first}: the mode the cycle ran in (SyncPlan.pull), a member's first pull.
+     */
+    private void finish(Map<String, SyncPlan.Push> pushes, Result res, int mine, boolean first) {
         running = false;
         if (res.loggedOut) {
-            logout();
+            clear();
             status = "Anmeldung abgelaufen – bitte neu anmelden.";
+            if (started) listener.onSynced(false);
+            return;
+        }
+        if (res.modeChanged) {
+            if (res.member == null && mine >= 0) {   // taken back: this account no longer reaches Doc's household
+                clear();
+                status = "Kein Zugang mehr zu den gemeinsamen Daten – abgemeldet.";
+            } else {
+                resetFor(res.member);
+                Log.i(TAG, res.member == null ? "mode: own account" : "mode: member");
+                request(0);
+            }
             if (started) listener.onSynced(false);
             return;
         }
@@ -310,7 +396,7 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
                 List<SyncRows.Row> remote = res.pulled.get(t);
                 if (remote == null) continue;
                 Map<String, String> synced = synced(t);
-                SyncPlan.Pull p = SyncPlan.pull(local.get(t), synced, remote);
+                SyncPlan.Pull p = SyncPlan.pull(local.get(t), synced, remote, mine, first);
                 boolean written = !p.changesPhone() || write(t, p);
                 if (written) {
                     saveSynced(t, synced);
@@ -326,6 +412,10 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
             retryMs = 5000;
             state.edit().putLong("lastOk", System.currentTimeMillis()).apply();
             status = "Synchronisiert " + time + " ✓";
+            if (first) {   // everything of the household is on the phone now: from here on her changes go up
+                state.edit().putBoolean(PULLED, true).apply();
+                again = true;
+            }
         } else {
             status = (res.error.equals("offline") ? "Offline" : "Nicht synchronisiert (" + res.error + ")")
                     + (left > 0 ? " – " + left + (left == 1 ? " Änderung wartet" : " Änderungen warten") : "");

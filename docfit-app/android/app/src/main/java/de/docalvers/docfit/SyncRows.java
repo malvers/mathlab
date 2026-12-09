@@ -83,6 +83,17 @@ final class SyncRows {
         return columns(table)[0];
     }
 
+    /** Whether the table's rows belong to a person (0 = Doc, 1 = the second person) - not the times and the steps. */
+    static boolean hasPerson(String table) {
+        for (String c : columns(table)) if (c.equals("person")) return true;
+        return false;
+    }
+
+    /** The person of a row; -1 for a table without persons (Doc's times and steps). */
+    static int personOf(Row r) {
+        return r == null || !hasPerson(r.table) ? -1 : (int) r.num("person");
+    }
+
     /**
      * Whether a row the phone no longer has goes up as a tombstone. Not for the steps: the phone never deletes a day
      * (StepDays only adds and updates), so a missing day means an unreadable list, never a delete.
@@ -136,7 +147,16 @@ final class SyncRows {
 
         /** The row as PostgREST takes it: moments as ISO 8601, deleted_at null or the moment it was deleted. */
         JSONObject wire(Long deletedAtMs) throws JSONException {
+            return wire(deletedAtMs, null);
+        }
+
+        /**
+         * The same with the account the row belongs to: a member's phone (20261209_docfit_member.sql) writes into
+         * Doc's household, so it names it; null = left out, the database takes the signed-in account (Doc's phone).
+         */
+        JSONObject wire(Long deletedAtMs, String userId) throws JSONException {
             JSONObject o = new JSONObject();
+            if (userId != null) o.put("user_id", userId);
             for (String c : columns(table)) {
                 Object v = f.get(c);
                 if (v != null && isTime(c)) v = iso((Long) v);

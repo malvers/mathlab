@@ -303,6 +303,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private ScaleLink scale;
     // the private Supabase tables, so the web page /docfit/ shows the same (Sync, SyncPanel; offline first)
     private Sync sync;
+    // member mode (Sync.memberPerson, 20261209_docfit_member.sql): the mode the screen shows (-1 = Doc's own phone),
+    // and the "+ Messung eintragen" buttons that step aside while another person's values are shown there
+    private int shownMode = -1;
+    private Button bpAdd, gluAdd;
     private int tab;
     private String doneText;
     // a result near neither person waits for the answer to "Doc oder …?" (pendingWeigh); one answered "Keiner" is
@@ -417,8 +421,14 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         bp.setPaired(prefs.getString(OMRON_ADDRESS, null));
         sync = new Sync(this, changed -> {
             if (changed) reloadFromSync();
+            applyMode();   // a login, a logout or a changed membership
         });
         sync.start();
+        shownMode = sync.memberPerson();
+        if (shownMode >= 0) {   // a member's phone opens on her own person (Cutie), never on Doc
+            keepMineOn();
+            pointAt(shownMode);
+        }
         orbitron = getResources().getFont(R.font.orbitron);
         pal = Palette.of(prefs.getString("theme", "dark"));
         LAMBDA = pal.accent;
@@ -522,7 +532,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             on[i] = prefs.getBoolean("profile" + SLOTS[i] + "On", true);
         }
         if (Weighings.countOn(on) == 0) on[0] = true;
+        keepMineOn();
         names[1] = prefs.getString("profile2Name", "Gast");
+        if (member()) relabelPersons();   // her name came with the first pull
         if (!on[person]) person = Weighings.firstOn(on);
         weighings = lists[person];
         profile = profiles[person];
@@ -545,6 +557,77 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         relistStepDays();
         paintStepsHead();
         if (tab == TAB_HIST) refreshHist();
+    }
+
+    // ---------- member mode (Doc, 09.12.2026: "ihre Daten unter Cutie, meine unter Doc, aber einsehbar") ----------
+
+    /** A member's phone: the second person signed in with her own account (Sync.memberPerson). */
+    private boolean member() {
+        return sync != null && sync.memberPerson() >= 0;
+    }
+
+    /** On a member's phone another person (Doc) is shown: his values are only to look at. */
+    private boolean viewOnly() {
+        return member() && person != sync.memberPerson();
+    }
+
+    /** viewOnly with a short word why nothing happens - for every action that would change the shown values. */
+    private boolean refuseViewOnly() {
+        if (!viewOnly()) return false;
+        Toast.makeText(this, "Nur ansehen – " + names[person] + "s Werte ändert " + names[person] + ".",
+                Toast.LENGTH_SHORT).show();
+        return true;
+    }
+
+    /** Her own person is always in the switch on her phone (in memory only - Doc's switch stays his). */
+    private void keepMineOn() {
+        int mine = sync == null ? -1 : sync.memberPerson();
+        if (mine >= 0 && mine < on.length) on[mine] = true;
+    }
+
+    /** The shown person without any drawing (onCreate, before the screen is built). */
+    private void pointAt(int who) {
+        person = who;
+        weighings = lists[who];
+        profile = profiles[who];
+        pressures = bpLists[who];
+        glucoses = gluLists[who];
+        fasts = fastLists[who];
+    }
+
+    /** The person chips with the names as they are now (her name arrives with the first pull). */
+    private void relabelPersons() {
+        for (TextView[] chips : new TextView[][]{personChips, bpPersonChips, gluPersonChips, histPersonChips}) {
+            for (int i = 0; i < chips.length; i++) if (chips[i] != null) chips[i].setText(names[i]);
+        }
+    }
+
+    /**
+     * After a login, a logout or a changed membership: member mode on (her person shown, Doc's values only to look at,
+     * no stopwatch, no step counting, no Omron) or off again.
+     */
+    private void applyMode() {
+        int mode = sync.memberPerson();
+        if (mode == shownMode) return;
+        shownMode = mode;
+        if (mode >= 0) {
+            keepMineOn();
+            if (listener != null) listener.stop();
+            stopStepsLive();
+            bp.stop();
+            relabelPersons();
+            showPerson(mode);
+        }
+        paintPersons();
+        if (adapter != null) relist();
+        refresh();
+        refreshBpState();
+        updateBp();
+        paintStepsHead();
+        paintStepsAsk();
+        refreshSteps();
+        updateStepsLive();
+        listenIfAllowed();
     }
 
     /** Page, status bar and navigation bar in the scheme's ground; dark system icons on Hell. */
@@ -791,7 +874,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** Voice control runs only while DocFit is in front with the "Stoppuhr" tab shown - and not for a counted set. */
     private void listenIfAllowed() {
-        if (!resumed || tab != TAB_WATCH || listener == null || listener.isRunning() || counting()) return;
+        if (!resumed || tab != TAB_WATCH || listener == null || listener.isRunning() || counting() || member()) return;
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             if (!askedMic && !asking) {   // one permission question at a time, Android drops a second one
                 askedMic = true;
@@ -838,6 +921,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     }
 
     private void start(long at) {
+        if (member()) return;   // Doc's stopwatch: only to look at on her phone
         runStart = at;
         lastChange = System.currentTimeMillis();
         prefs.edit().putLong("runStart", runStart).apply();
@@ -892,7 +976,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         boolean running = runStart != 0;
         // the command to say next instead of a state word (Doc, 20.11.2026: "schreiben nur hin, ohne
         // Anführungszeichen, DocFit Start. Und wenn es läuft, DocFit Stopp") - exactly the words Commands listens for
-        state.setText(running ? "DocFit Stopp" : "DocFit Start");
+        state.setText(member() ? "Docs Zeiten · nur ansehen" : running ? "DocFit Stopp" : "DocFit Start");
         // the same ink ready and running (Doc, 23.11.2026: "Macht DocFit Start/Stopp weiß bitte.")
         state.setTextColor(pal.commandInk);
         String shown = Times.duration(last.shown() ? last.duration : 0);
@@ -979,11 +1063,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private void paintMode() {
         if (countBox == null) return;
         boolean count = counting();
-        state.setVisibility(count ? View.GONE : View.VISIBLE);
-        enterBtn.setVisibility(count ? View.VISIBLE : View.GONE);
-        timer.setVisibility(count ? View.GONE : View.VISIBLE);
-        watchButtons.setVisibility(count ? View.GONE : View.VISIBLE);
-        countBox.setVisibility(count ? View.VISIBLE : View.GONE);
+        boolean look = member();   // a member's phone: Doc's times and sets, no clock, no buttons
+        state.setVisibility(count && !look ? View.GONE : View.VISIBLE);
+        enterBtn.setVisibility(count && !look ? View.VISIBLE : View.GONE);
+        timer.setVisibility(count || look ? View.GONE : View.VISIBLE);
+        watchButtons.setVisibility(count || look ? View.GONE : View.VISIBLE);
+        countBox.setVisibility(count && !look ? View.VISIBLE : View.GONE);
         if (count == shownCounting) return;
         shownCounting = count;
         if (count) {
@@ -1031,7 +1116,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** "Eintragen": the set with the time of now on top of the list. */
     private void enterSet() {
-        if (!counting()) return;
+        if (!counting() || member()) return;
         long now = System.currentTimeMillis();
         while (entries.indexOf(now) >= 0) now++;   // the moment is the key: never over another entry
         entries.addNewest(new Entries.Entry(now, 0, kind, reps, kg, move()));
@@ -1308,12 +1393,20 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         Weighings.Weighing[] newest = new Weighings.Weighing[SLOTS.length];
         for (int i = 0; i < newest.length; i++) newest[i] = newest(i);
-        int who = Weighings.whose(newest, on, w);
+        int who = Weighings.whose(newest, scaleOn(), w);
         if (who == Weighings.ASK) {
             askWhose(w);
             return;
         }
         store(w, who);
+    }
+
+    /** Who a weigh-in may go to: those switched on - on a member's phone only she (she weighs herself there). */
+    private boolean[] scaleOn() {
+        if (!member()) return on;
+        boolean[] only = new boolean[on.length];
+        only[sync.memberPerson()] = true;
+        return only;
     }
 
     private Weighings.Weighing newest(int who) {
@@ -1328,8 +1421,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         doneText = ScaleTexts.ASKING;
         refreshScale();
         if (scaleHead != null) scaleHead.setOpen(true, true);
-        boolean one = Weighings.countOn(on) == 1;
-        int only = Weighings.firstOn(on);
+        boolean one = Weighings.countOn(scaleOn()) == 1;
+        int only = Weighings.firstOn(scaleOn());
         TextView msg = text(one ? ScaleTexts.askOneText(w) : ScaleTexts.ask(w), 16, TEXT, false);
         msg.setLineSpacing(0, 1.2f);
         msg.setPadding(dp(24), dp(10), dp(24), dp(6));
@@ -1409,6 +1502,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         if (bpPersonRow != null) bpPersonRow.setVisibility(Weighings.countOn(on) > 1 ? View.VISIBLE : View.GONE);
         if (bpTitle != null) bpTitle.setText("MESSUNGEN · " + names[person].toUpperCase(java.util.Locale.GERMAN));
+        if (bpAdd != null) bpAdd.setVisibility(viewOnly() ? View.GONE : View.VISIBLE);
+        if (gluAdd != null) gluAdd.setVisibility(viewOnly() ? View.GONE : View.VISIBLE);
         for (int i = 0; i < gluPersonChips.length; i++) {
             if (gluPersonChips[i] == null) continue;
             paintGreen(gluPersonChips[i], i == person);
@@ -1426,6 +1521,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** "Personen" in the settings: a person on or off; the last one on stays on. Her data is never touched. */
     private boolean togglePerson(int i) {
+        if (member()) {   // the switch is Doc's (docfit_profile.active) - on her phone both stay as he set them
+            Toast.makeText(this, "Personen stellt Doc ein.", Toast.LENGTH_SHORT).show();
+            return false;
+        }
         if (on[i] && Weighings.countOn(on) == 1) return false;
         on[i] = !on[i];
         prefs.edit().putBoolean("profile" + SLOTS[i] + "On", on[i]).apply();
@@ -1442,7 +1541,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * guess by weight), with "Rückgängig".
      */
     private void moveWeighing(int pos) {
-        if (pos < 0 || pos >= weighings.size()) return;
+        if (pos < 0 || pos >= weighings.size() || member()) return;   // a member's rows stay hers
         int from = person, to = 1 - person;
         if (!on[to]) return;   // the other one is switched off: nowhere to move it
         Weighings.Weighing w = weighings.get(pos);
@@ -1721,6 +1820,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** Height, birth year and sex - empty until Doc types them, stored on the phone and synced (docfit_profile). */
     private void editProfile() {
+        if (refuseViewOnly()) return;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(4), dp(24), 0);
@@ -1821,7 +1921,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * ... einsetzen"), selected on focus so a new value simply types over it; emptied, the weigh-in keeps no hip.
      */
     private void editGirths(int pos) {
-        if (pos < 0 || pos >= weighings.size()) return;
+        if (pos < 0 || pos >= weighings.size() || refuseViewOnly()) return;
         Weighings.Weighing w = weighings.get(pos);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -1845,7 +1945,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 .setPositiveButton("Speichern", null)   // set below, so a wrong entry keeps the dialog open
                 .setNegativeButton("Abbrechen", null);
         int other = 1 - person;
-        if (on[other]) db.setNeutralButton("Zu " + names[other], (x, y) -> moveWeighing(weighings.indexOf(w.time)));
+        if (on[other] && !member()) {
+            db.setNeutralButton("Zu " + names[other], (x, y) -> moveWeighing(weighings.indexOf(w.time)));
+        }
         AlertDialog d = db.create();
         waist.requestFocus();
         Window win = d.getWindow();
@@ -2296,7 +2398,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /** A tap on a time in ZEITEN selects it (the chips then show and change its exercise); a second tap lets go. */
     private void pickRun(int pos) {
         int at = entryAt(pos);
-        if (at < 0) return;
+        if (at < 0 || member()) return;   // Doc's times: nothing to move on her phone
         long start = entries.get(at).start;
         pickedRun = pickedRun == start ? 0 : start;
         adapter.notifyDataSetChanged();
@@ -2500,7 +2602,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         adapter = new WatchAdapter();
         list = listView(adapter, pos -> {
             int at = entryAt(pos);
-            if (at < 0) {
+            if (at < 0 || member()) {
                 adapter.notifyDataSetChanged();
                 return;
             }
@@ -2518,7 +2620,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 refresh();
             });
             refresh();
-        });
+        }, this::member);
         empty = emptyText("Noch keine Zeiten.");
         rebuildRows();
         page.addView(listBox(list, empty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -2558,6 +2660,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         Button add = button("+ Messung eintragen", pal.chipOn);
         add.setTextColor(pal.chipOnInk);
         add.setOnClickListener(v -> enterPressure());
+        bpAdd = add;
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         lp.topMargin = dp(16);
         page.addView(add, lp);
@@ -2584,7 +2687,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.addView(head, lp);
 
         bpAdapter = new BpAdapter();
-        bpList = listView(bpAdapter, this::deletePressure);
+        bpList = listView(bpAdapter, this::deletePressure, this::viewOnly);
         bpEmpty = emptyText("Noch keine Messungen.");
         page.addView(listBox(bpList, bpEmpty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         paintPersons();
@@ -2600,7 +2703,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** A reading gone (swipe or long press), with "Rückgängig". */
     private void deletePressure(int pos) {
-        if (pos < 0 || pos >= pressures.size()) return;
+        if (pos < 0 || pos >= pressures.size() || refuseViewOnly()) return;
         Pressures list = pressures;
         Pressures.Reading gone = list.remove(pos);
         bpAdapter.notifyItemRemoved(pos);
@@ -2656,7 +2759,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /** The Omron is waited for only while the "Blutdruck" tab is open and DocFit is in front (like the scale). */
     private void updateBp() {
         if (bp == null) return;
-        if (!resumed || tab != TAB_BP) {
+        if (!resumed || tab != TAB_BP || member()) {   // the Omron is paired with Doc's phone only
             bp.stop();
         } else if (!hasBluetoothPermission()) {
             if (omronPaired() || pendingPair) askBluetooth(false);
@@ -2870,7 +2973,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         bpState.setTextColor(color);
         bpState.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);
         boolean busy = st == BpLink.Status.PAIR_SEARCH || st == BpLink.Status.PAIRING;
-        bpPair.setVisibility(paired || busy && bp.isActive() ? View.GONE : View.VISIBLE);
+        bpPair.setVisibility(member() || paired || busy && bp.isActive() ? View.GONE : View.VISIBLE);
     }
 
     /** The ESH category as a colour: optimal / normal green, high-normal orange, hypertension red. */
@@ -2892,6 +2995,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * the reason when something is off.
      */
     private void enterPressure() {
+        if (refuseViewOnly()) return;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(4), dp(24), 0);
@@ -3215,6 +3319,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         Button add = button("+ Messung eintragen", pal.chipOn);
         add.setTextColor(pal.chipOnInk);
         add.setOnClickListener(v -> enterGlucose());
+        gluAdd = add;
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         lp.topMargin = dp(16);
         page.addView(add, lp);
@@ -3226,7 +3331,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         page.addView(head, lp);
 
         gluAdapter = new GluAdapter();
-        gluList = listView(gluAdapter, this::deleteGlucose);
+        gluList = listView(gluAdapter, this::deleteGlucose, this::viewOnly);
         gluEmpty = emptyText("Noch keine Messungen.");
         page.addView(listBox(gluList, gluEmpty), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         paintPersons();
@@ -3241,7 +3346,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** A reading gone (swipe or long press), with "Rückgängig". */
     private void deleteGlucose(int pos) {
-        if (pos < 0 || pos >= glucoses.size()) return;
+        if (pos < 0 || pos >= glucoses.size() || refuseViewOnly()) return;
         Glucoses list = glucoses;
         Glucoses.Reading gone = list.remove(pos);
         gluAdapter.notifyItemRemoved(pos);
@@ -3273,6 +3378,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * change), a note. "Speichern" checks the value (Glucoses.check) and keeps the dialog open with the reason.
      */
     private void enterGlucose() {
+        if (refuseViewOnly()) return;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(4), dp(24), 0);
@@ -3674,7 +3780,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** "Fasten starten": planned length, start (now, or earlier), a note. */
     private void startFast() {
-        if (fasts.active() != null) return;
+        if (fasts.active() != null || refuseViewOnly()) return;
         LinearLayout box = formBox();
         java.util.function.IntSupplier planned = plannedField(box, 5);
         Calendar start = nowMinute();
@@ -3706,6 +3812,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** "Fasten beenden": the end, now or earlier. */
     private void endFast(Fasts.Fast f) {
+        if (refuseViewOnly()) return;
         LinearLayout box = formBox();
         Calendar end = nowMinute();
         whenField(box, "ENDE", end);
@@ -3726,6 +3833,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** Start, end (once ended), plan and note changed afterwards - the measurements follow by their time; or deleted. */
     private void editFast(Fasts.Fast f) {
+        if (refuseViewOnly()) return;
         LinearLayout box = formBox();
         java.util.function.IntSupplier planned = plannedField(box, f.plannedDays);
         Calendar start = Calendar.getInstance();
@@ -3853,6 +3961,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
         scaleAdapter = new ScaleAdapter();
         scaleList = listView(scaleAdapter, pos -> {
+            if (refuseViewOnly()) {
+                scaleAdapter.notifyItemChanged(pos);
+                return;
+            }
             Weighings.Weighing gone = weighings.remove(pos);
             scaleAdapter.notifyItemRemoved(pos);
             offerUndo("Gelöscht: " + Times.kg(gone.kg()), () -> {
@@ -3861,7 +3973,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 refreshScale();
             });
             refreshScale();
-        });
+        }, this::viewOnly);
         scaleEmpty = emptyText("Noch keine Messungen.");
         paintPersons();
         scaleHead = new CollapsingHeader(this, head, tail, listBox(scaleList, scaleEmpty), scaleList, buildCompact());
@@ -4093,6 +4205,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** A list with swipe-to-delete; the bottom stays free for the undo bar. */
     private RecyclerView listView(RecyclerView.Adapter<?> a, IntConsumer onSwiped) {
+        return listView(a, onSwiped, () -> false);
+    }
+
+    /** The same; while {@code locked} says so (a member's phone, Doc's values shown) a row does not swipe at all. */
+    private RecyclerView listView(RecyclerView.Adapter<?> a, IntConsumer onSwiped,
+                                  java.util.function.BooleanSupplier locked) {
         RecyclerView rv = new RecyclerView(this);
         rv.setLayoutManager(new LinearLayoutManager(this));
         rv.setAdapter(a);
@@ -4102,6 +4220,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             @Override
             public boolean onMove(@NonNull RecyclerView r, @NonNull RecyclerView.ViewHolder x, @NonNull RecyclerView.ViewHolder y) {
                 return false;
+            }
+
+            @Override
+            public int getSwipeDirs(@NonNull RecyclerView r, @NonNull RecyclerView.ViewHolder vh) {
+                return locked.getAsBoolean() ? 0 : super.getSwipeDirs(r, vh);
             }
 
             @Override
@@ -4252,6 +4375,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      */
     private void refreshSteps() {
         if (stepsBig == null) return;
+        if (member()) {   // her phone counts nothing: Doc's steps per day come with the sync, only to look at
+            paintStepsHead();
+            paintStepsAsk();
+            return;
+        }
         if (!Steps.supported()) {
             paintStepsHead();
             return;
@@ -4403,7 +4531,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * Android's "Körperliche Aktivitäten" - else off.
      */
     private void updateStepsLive() {
-        if (!resumed || tab != TAB_STEPS || stepsBig == null || !Steps.allowed(this)) {
+        if (!resumed || tab != TAB_STEPS || stepsBig == null || member() || !Steps.allowed(this)) {
             stopStepsLive();
             return;
         }
@@ -4493,7 +4621,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * himself), after a "no" Health Connect's own page for DocFit - Android shows the dialog only once.
      */
     private void onStepsTapped() {
-        if (!Steps.supported()) return;
+        if (!Steps.supported() || member()) return;
         if (Steps.allowed(this)) {
             if (stepSensorMissing()) askActivity();
             else refreshSteps();
@@ -4621,21 +4749,22 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String goal = "Ziel " + Steps.number(Steps.GOAL);
         stepsKm.setVisibility(View.GONE);
         stepsKcal.setVisibility(View.GONE);
-        if (!Steps.supported()) {
+        boolean look = member();   // Doc's steps from the sync: no Health Connect needed on her phone
+        if (!look && !Steps.supported()) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
             stepsBig.setGlitter(null);
             stepsLine.setText("Schritte erst ab Android 14");
             return;
         }
-        if (!Steps.allowed(this)) {
+        if (!look && !Steps.allowed(this)) {
             stepsBig.setText("–");
             stepsBig.setTextColor(MUTED);
             stepsBig.setGlitter(null);
             stepsLine.setText(goal);
             return;
         }
-        long n = stepsShown >= 0 ? stepsShown : stepDays.get(LocalDate.now());
+        long n = stepsShown >= 0 && !look ? stepsShown : stepDays.get(LocalDate.now());
         String km = n >= 0 ? Steps.kmText(n, stepLength()) : "";
         stepsKm.setText(km);
         stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
@@ -4655,7 +4784,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         // Tagesdurchschnitt"), from the days of the list and only those with steps (Steps.weekMean); none yet: only
         // the goal. Two lines at most, never cut (stepsLine)
         long mean = stepDays.weekMean(LocalDate.now());
-        stepsLine.setText(stepsProblem != null ? stepsProblem
+        stepsLine.setText(look ? "Docs Schritte · " + (mean < 0 ? goal : "Tagesdurchschnitt " + Steps.number(mean))
+                : stepsProblem != null ? stepsProblem
                 : mean < 0 ? goal : goal + " · Tagesdurchschnitt " + Steps.number(mean));
     }
 
@@ -4665,7 +4795,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      */
     private void paintStepsAsk() {
         if (stepsAsk == null) return;
-        if (Steps.supported() && !Steps.allowed(this)) {
+        if (member()) {
+            stepsAsk.setVisibility(View.GONE);   // nothing to allow on her phone
+        } else if (Steps.supported() && !Steps.allowed(this)) {
             stepsAskTitle.setText("Schritte freigeben");
             stepsAskText.setText("DocFit liest die Schritte aus Health Connect. Dafür braucht es dort die Freigabe "
                     + "„Schritte“ – die Summe je Tag bleibt auf diesem Phone und in deiner privaten Ablage.");
@@ -4690,7 +4822,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * while Android would still show it (not after its "no"s); the card stays for later.
      */
     private void askStepsOnce() {
-        if (!resumed || asking || tab != TAB_STEPS || prefs.getBoolean("stepsTabAsked", false)) return;
+        if (!resumed || asking || tab != TAB_STEPS || member() || prefs.getBoolean("stepsTabAsked", false)) return;
         if (Steps.supported() && !Steps.allowed(this)) {
             if (prefs.getBoolean("stepsAsked", false)) return;   // Health Connect asks only once
             prefs.edit().putBoolean("stepsTabAsked", true).apply();
@@ -4705,6 +4837,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /** Health Connect's answer for today goes into the list of days (the running day: replaced by every read). */
     private void keepToday(long today, Instant at) {
+        if (member()) return;   // the list of days is Doc's (from the sync) on her phone
         ZoneId zone = ZoneId.systemDefault();
         LocalDate day = StepDays.dayOf(at.toEpochMilli(), zone);
         if (stepDays.put(day, today, LocalDate.now(zone))) saveStepDays();
@@ -4715,7 +4848,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
      * after today's read, while DocFit is open, never in the background.
      */
     private void readStepDays() {
-        if (stepDaysReading || !Steps.allowed(this)) return;
+        if (stepDaysReading || member() || !Steps.allowed(this)) return;
         ZoneId zone = ZoneId.systemDefault();
         LocalDate today = LocalDate.now(zone);
         String lastFull = prefs.getString("stepDaysFull", null);
@@ -5053,6 +5186,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         @Override
         public void onBindViewHolder(@NonNull Row r, int i) {
             Weighings.Weighing w = weighings.get(i);
+            r.edit.setVisibility(viewOnly() ? View.INVISIBLE : View.VISIBLE);   // Doc's rows on her phone: no pencil
             // the weigh-in on the card has a phi green frame like a chosen chip - only one picked, not the newest
             boolean picked = pickedWeighing != 0 && w.time == pickedWeighing;
             GradientDrawable bgRow = round(CARD, 12);
