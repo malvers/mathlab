@@ -473,6 +473,9 @@
             position: absolute; top: -7px; right: 6px; font: 500 10px Orbitron, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums;
         }
         .wk-hours span.end { top: auto; bottom: 2px; }
+        /* a fitted week with small hours (fitWeek, data-thin): every 2nd label (00, 02, ... 22, 24), at the smallest every 4th */
+        #wk[data-thin="2"] .wk-hours > div:nth-child(2n + 3) > span:not(.end),
+        #wk[data-thin="4"] .wk-hours > div:not(.wk-zoom):not(:nth-child(4n + 2)) > span:not(.end) { visibility: hidden; }
         /* hour zoom: + over - pinned to the top of the visible box inside the hour column, as wide as the labels (Doc,
            26.11.2026); zero height in the flow, so the hours stay put. Drawn like the labels - outline and glyph in their
            colour, no ground of their own (Doc, 27.11.2026: "Das muss so sein wie die Zahlen unten, also nur die Outlines"):
@@ -533,6 +536,19 @@
             content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--card); opacity: .45; pointer-events: none;
         }
         .now-line { position: absolute; left: -1px; right: 0; height: 2px; background: var(--lambda); z-index: 2; pointer-events: none; }
+        /* the grip on the lower edge of Doc's own cards (canResize, startGrip): a thin strip to take with the mouse, its small
+           bar showing only while the pointer is over the card; never with a finger (no hover there) */
+        .wk-grip { display: none; }
+        @media (hover: hover) and (pointer: fine) {
+            .wk-grip { display: block; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 7px; cursor: ns-resize; }
+            .wk-grip::after {
+                content: ''; position: absolute; left: 50%; bottom: 2px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px;
+                background: currentColor; opacity: 0; transition: opacity .12s ease;
+            }
+            .wk-ev:hover .wk-grip::after, .wk-ev.resizing .wk-grip::after { opacity: .6; }
+            .wk-ev.resizing { z-index: 4; box-shadow: 0 0 0 2px var(--text); }
+            body.resizing, body.resizing * { cursor: ns-resize !important; user-select: none; }
+        }
         .now-line::before { content: ''; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--lambda); }
 
         /* ---------- Monat ---------- */
@@ -1045,6 +1061,10 @@
         .chip.ad-grp .ad-bd svg { width: 10px; height: 10px; }
         .chip.ad-grp[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--text); }
         .rem-pop:has(> button.ad:first-child) { padding-top: 6px; }   /* an all-day list has no head line: even air above */
+        /* an all-day list hangs under its pill exactly as wide as it, left edges flush (placeRemPop sets the width; Doc,
+           10.12.2026: "dass das Pop-up genauso breit sein soll wie der Tag selbst"); long names wrap. Never narrower than
+           AD_POP_MIN (the phone's 44px day), never wider than the window */
+        .rem-pop.ad-pop { min-width: 0; max-width: calc(100vw - 16px); }
         .rem-pop button.ad { align-items: center; }
         .rem-pop button.ad i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: rgb(var(--c)); }
         .rem-pop button.ad.cw i { background: var(--both); }
@@ -2028,6 +2048,12 @@
                nächsten Tag, wenn der Termin am vorigen beginnt"): within one day its start and end as before; the day it starts
                only its start, the day it ends "bis" its end, a whole day in between no time at all. [first, second]: second
                only where an end belongs beside the start (one day) */
+            /* the week card of an occurrence gets the grip on its lower edge (drag the end, see startGrip): only Doc's own
+               single appointments that his editor changes - no guest's or joint one, no mirror (Google / Outlook), lesson,
+               holiday, all-day entry or reminder - and no series (the editor would change every date of it, a drag on one
+               card should not), and only where the card is the whole appointment (starts and ends on this day) */
+            const canResize = (o, day) => !GUEST && !!o.ev.id && !o.ev.holiday && !o.ev.lesson && !feedOf(o.ev) && !o.ev.shared_by &&
+                !o.ev.all_day && !isRem(o.ev) && !o.ev.rrule && o.start >= day && o.end <= K.addDays(day, 1);
             function dayTimes(o, day) {
                 const d0 = K.startOfDay(day), d1 = K.addDays(d0, 1);
                 if (o.start >= d0) return [K.hhmm(o.start), o.end <= d1 ? K.hhmm(o.end) : ''];
@@ -2201,7 +2227,7 @@
                 let lo = Infinity, hi = -Infinity;   // the earliest start / latest end drawn, minutes after 0:00
                 // a reminder's pill is REM_PX high at every zoom: in minutes at the hour height fitWeek will set (another
                 // one draws the week again, fitWeek), and those closer than REM_JOIN pixels to a group's pill join it
-                wkLaidHour = clampHour(wkFitted * wkZoom);
+                wkLaidHour = wkHourNow();
                 const remMin = REM_PX / wkLaidHour * 60, joinMin = (REM_PX + REM_JOIN) / wkLaidHour * 60;
                 html += vis.map(d => {
                     const dEnd = K.addDays(d, 1);
@@ -2252,7 +2278,8 @@
                         const left = `calc(${room} * ${(x.lane / x.lanes).toFixed(4)} + 1px)`, width = `calc(${room} * ${(1 / x.lanes).toFixed(4)} - 2px)`;
                         // no title tooltip: with a real pointer the hover preview shows all of it (showPreview)
                         col += `<div class="wk-ev c${colorOf(x.o.ev)}${x.o.end <= now ? ' past' : ''}${isOff(x.o) ? ' off' : ''}${x.em - x.sm <= 30 ? ' short' : ''}" data-key="${esc(x.o.key)}" style="top:${top};height:${height};left:${left};width:${width}">` +
-                            `<small>${(t => t[1] ? t[0] + '–' + t[1] : t[0])(dayTimes(x.o, d))}${srcMark(x.o.ev)}</small>${esc(x.o.ev.title)}</div>`;
+                            `<small>${(t => t[1] ? t[0] + '–' + t[1] : t[0])(dayTimes(x.o, d))}${srcMark(x.o.ev)}</small>${esc(x.o.ev.title)}` +
+                            (canResize(x.o, d) ? '<i class="wk-grip" aria-hidden="true"></i>' : '') + '</div>';
                     }
                     for (const g of groups) {
                         const o0 = g.list[0], when = K.hhmm(o0.start);
@@ -2307,58 +2334,85 @@
             let wkZoom = 1;
             try { const z = parseFloat(localStorage.getItem(WK_ZOOM_KEY)); if (z >= WK_ZOOM_MIN && z <= WK_ZOOM_MAX) wkZoom = z; } catch (e) { }
             const clampHour = h => Math.min(WK_HOUR_MAX, Math.max(WK_HOUR_MIN, Math.round(h)));
+            const wkHourNow = () => (fitMode.wk && wkFitHour ? wkFitHour : clampHour(wkFitted * wkZoom));   // a fitted stage's hour, else the zoom's
             let wkFitted = 44;   // the hour the screen would need without zoom
             let wkLaidHour = 0;  // the hour height renderWeek grouped the reminders for (their pills have a fixed height)
             let wkRelaying = false;
             /* F as a mode (09.12.2026): after F every week / month is fitted when it comes on screen or the window changes
-               size - the week also when its entries reach further -, until + or - (then the hand-set size again, kept as
-               before). F shows it pressed. Kept across reloads like the zoom */
+               size, until + or - (then the hand-set size again, kept as before). F shows it pressed. Kept across reloads
+               like the zoom. The week's F loops through three stages (Doc, 10.12.2026: "Macht das bitte so, dass der aus
+               von 8 bis 16 und von 0 bis 24 loopt" - then: off again after 0 to 24): fitMode.wk is 8 (8 to 16 o'clock
+               fitted), 24 (0 to 24) or false (the hand-set zoom, as before the first F). The month's F stays one mode (true) */
             const FIT_KEY = { wk: 'doccal.wkfit', mo: 'doccal.mofit' };
+            const WK_FIT_SPAN = { 8: [8, 16], 24: [0, 24] };   // the week's two stages: [first hour, last hour]
             const fitMode = { wk: false, mo: false };
-            try { fitMode.wk = localStorage.getItem(FIT_KEY.wk) === '1'; fitMode.mo = localStorage.getItem(FIT_KEY.mo) === '1'; } catch (e) { }
+            try {
+                const w = localStorage.getItem(FIT_KEY.wk);   // '1', the fit to the entries before 10.12., is off: the next F gives 8 to 16
+                fitMode.wk = w === '8' ? 8 : w === '24' ? 24 : false;
+                fitMode.mo = localStorage.getItem(FIT_KEY.mo) === '1';
+            } catch (e) { }
             const fitDone = { wk: '', mo: '' };   // what the last fit was for (the week / month, window size, ...)
             const fitNow = { wk: '', mo: '' };    // the same for what is on screen now (renderWeek / renderMonth)
             function setFitMode(k, on) {
                 fitMode[k] = on;
                 fitDone[k] = '';
-                try { localStorage.setItem(FIT_KEY[k], on ? '1' : '0'); } catch (e) { }
-                $(k).querySelectorAll('.wk-zoom-btn[data-fit]').forEach(b => b.setAttribute('aria-pressed', String(on)));
+                if (k === 'wk' && !on) wkFitHour = 0;   // the hand-set zoom again
+                try { localStorage.setItem(FIT_KEY[k], on === true ? '1' : on ? String(on) : '0'); } catch (e) { }
+                paintFit(k);
             }
-            const paintFit = k => $(k).querySelectorAll('.wk-zoom-btn[data-fit]').forEach(b => b.setAttribute('aria-pressed', String(fitMode[k])));
-            // F pressed (button or key): fit now and stay fitting
+            const nextFit = s => (s === 8 ? 24 : s === 24 ? false : 8);   // the week's F: off -> 8 to 16 -> 0 to 24 -> off
+            /* F pressed while fitting; the week's F also says what the next F gives (title, label) */
+            function paintFit(k) {
+                const on = fitMode[k], next = nextFit(on), span = s => WK_FIT_SPAN[s].join('–') + ' Uhr';
+                const tip = k !== 'wk' ? 'Einpassen (F)' : next ? `Einpassen ${span(next)} (F)` : `Einpassen aus (F) – jetzt ${span(on)}`;
+                $(k).querySelectorAll('.wk-zoom-btn[data-fit]').forEach(b => {
+                    b.setAttribute('aria-pressed', String(!!on));
+                    b.title = tip;
+                    b.setAttribute('aria-label', tip);
+                });
+            }
+            // F pressed (button or key): fit now and stay fitting - the week to its next stage (8 to 16, 0 to 24, off, ...);
+            // off brings back the hand-set hour and the place the box had before the first F
+            let wkTopBefore = null;
             function pressFit() {
                 const k = view === 'month' ? 'mo' : 'wk';
-                setFitMode(k, true);
-                if (k === 'mo') fitMonth(true); else fitWkRange();
+                if (k === 'mo') { setFitMode(k, true); fitMonth(true); fitDone[k] = fitNow[k]; return; }
+                const next = nextFit(fitMode.wk);
+                if (!fitMode.wk) wkTopBefore = wkTop;
+                setFitMode(k, next);
+                if (next) fitWkRange();
+                else { wkTop = wkTopBefore === null ? WK_FROM : wkTopBefore; fitWeek(); }
                 fitDone[k] = fitNow[k];   // fitted for what is on screen: no second fit at the next draw
             }
             function setWkZoom(dir) {
-                if (fitMode.wk) setFitMode('wk', false);
+                const wasFit = !!fitMode.wk;
+                if (wasFit) {   // + / - from a fitted week: on from the fitted size, the fit is off
+                    if (wkFitHour) wkZoom = Math.min(WK_ZOOM_MAX, Math.max(WK_ZOOM_MIN, wkFitHour / wkFitted));
+                    setFitMode('wk', false);
+                }
                 const z = Math.min(WK_ZOOM_MAX, Math.max(WK_ZOOM_MIN, wkZoom * (dir > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP)));
-                if (clampHour(wkFitted * z) === clampHour(wkFitted * wkZoom)) return;
+                if (clampHour(wkFitted * z) === clampHour(wkFitted * wkZoom)) { if (wasFit) fitWeek(); return; }
                 wkZoom = z;
                 try { localStorage.setItem(WK_ZOOM_KEY, String(z)); } catch (e) { }
                 fitWeek();   // wkTop stays, so the hour at the top of the box stays too
             }
-            /* F (over + and -, and the F key): zoom and scroll so the week's timed entries of the days shown - appointments,
-               lessons, reminders - fit the box from the earliest start to the latest end, half an hour of air either side,
-               without scrolling (Doc, 30.11.2026: "über das Plus noch ein F machen für Fit"). All-day entries do not count;
-               an empty week shows 7 to 18. At least WK_FIT_MIN hours, so one short entry does not blow the hours up (and
-               the box keeps its 4-hour floor without growing). The zoom stays in its limits and is kept like + / -; where
-               even the smallest hour cannot hold it all, the earliest start is at the top */
-            const WK_FIT_PAD = 0.5, WK_FIT_MIN = 4, WK_FIT_EMPTY = [7, 18];
+            /* F (over + and -, and the F key): zoom and scroll so the stage's hours - 8 to 16 or 0 to 24 (WK_FIT_SPAN) - fill
+               the box without scrolling (Doc, 30.11.2026: "über das Plus noch ein F machen für Fit"; 10.12.2026: the stages
+               instead of the span of the week's entries). The fitted hour is its own (wkFitHour), free of the zoom's limits
+               and of WK_HOUR_MIN - 0 to 24 always shows all 24 hours (Doc, 10.12.2026: "Der F-Knopf macht nicht 0 bis 24,
+               sondern 0 bis 17 ... Entweder richtig oder gar nicht"); where the hours get small, only every 2nd or 4th
+               label stays (fitWeek, data-thin) and the cards cut their text. The hand-set zoom stays as it was */
             let wkRange = null;   // { from, to }: minutes after 0:00 of the earliest start / latest end renderWeek drew, null = none
             let wkRoom = 0;       // the height of the hour box (fitWeek)
+            let wkFitHour = 0;    // the hour height of the fitted stage, 0 = none (the zoom's hour)
             function fitWkRange() {
-                if (!$('wk').querySelector('.wk-body') || $('vWeek').hidden) return;
+                const box = $('wk').querySelector('.wk-body');
+                if (!box || $('vWeek').hidden || !WK_FIT_SPAN[fitMode.wk]) return;
                 fitWeek();   // wkRoom and wkFitted as the page lies now (the header may have settled since the last draw)
-                let a = wkRange ? wkRange.from / 60 - WK_FIT_PAD : WK_FIT_EMPTY[0];
-                let b = wkRange ? wkRange.to / 60 + WK_FIT_PAD : WK_FIT_EMPTY[1];
-                a = Math.max(0, Math.floor(a * 4) / 4); b = Math.min(24, Math.ceil(b * 4) / 4);   // out to the quarter hour
-                if (b - a < WK_FIT_MIN) { a = Math.max(0, Math.min(24 - WK_FIT_MIN, (a + b - WK_FIT_MIN) / 2)); b = a + WK_FIT_MIN; }
-                const hour = Math.floor((wkRoom - WK_LABEL) / (b - a));   // a's line sits WK_LABEL under the top
-                wkZoom = Math.min(WK_ZOOM_MAX, Math.max(WK_ZOOM_MIN, hour / wkFitted));
-                try { localStorage.setItem(WK_ZOOM_KEY, String(wkZoom)); } catch (e) { }
+                const [a, b] = WK_FIT_SPAN[fitMode.wk];
+                // a's line WK_LABEL under the top (0:00 sits at the very top); with 24:00 the grid's bottom padding fits too
+                const padB = b === 24 ? Math.ceil(parseFloat(getComputedStyle(box.firstElementChild).paddingBottom) || 0) : 0;
+                wkFitHour = Math.max(1, Math.floor((wkRoom - (a > 0 ? WK_LABEL : 0) - padB) / (b - a)));
                 wkTop = a;
                 fitWeek();
             }
@@ -2415,7 +2469,10 @@
                 const st = $('status').offsetHeight + (parseFloat(getComputedStyle($('status')).marginTop) || 0);
                 wkFitted = Math.max(WK_HOUR_MIN, Math.floor((room + st - WK_LABEL - padB) / (WK_TO - WK_FROM)));
                 wkRoom = room;
-                const hour = clampHour(wkFitted * wkZoom);
+                const hour = wkHourNow();
+                // small fitted hours: only every 2nd / 4th label, so the numbers do not run into each other
+                const thin = hour < 7 ? '4' : hour < 14 ? '2' : '';
+                if (($('wk').dataset.thin || '') !== thin) { if (thin) $('wk').dataset.thin = thin; else delete $('wk').dataset.thin; }
                 // the reminders were grouped for another hour height (a zoom, F, the first draw, a new window): draw the
                 // week again - that draw lays them out for this one and comes back here with nothing left to change
                 if (hour !== wkLaidHour && !wkRelaying) {
@@ -2426,7 +2483,7 @@
                 // dim + / - once its next step would not change the hour any more (F always works)
                 $('wk').querySelectorAll('.wk-zoom-btn[data-zoom]').forEach(b => {
                     const z = wkZoom * (Number(b.dataset.zoom) > 0 ? WK_ZOOM_STEP : 1 / WK_ZOOM_STEP);
-                    b.disabled = z > WK_ZOOM_MAX * 1.0001 || z < WK_ZOOM_MIN / 1.0001 || clampHour(wkFitted * z) === hour;
+                    b.disabled = !fitMode.wk && (z > WK_ZOOM_MAX * 1.0001 || z < WK_ZOOM_MIN / 1.0001 || clampHour(wkFitted * z) === hour);
                 });
                 $('wk').style.setProperty('--hour', hour + 'px');
                 box.style.height = Math.max(room, 4 * hour) + 'px';
@@ -2512,8 +2569,10 @@
                         occs.map(o => `<button type="button"${o.end <= now ? ' class="past"' : ''} data-key="${esc(o.key)}"><b>${K.hhmm(o.start)}</b><span>${esc(remTitle(o.ev.title))}</span></button>`).join('');
                 }
                 if ($('remPop').innerHTML !== html) $('remPop').innerHTML = html;
+                $('remPop').classList.toggle('ad-pop', pill.classList.contains('ad-grp'));
                 placeRemPop();
             }
+            const AD_POP_MIN = 160;   // px: an all-day list never narrower - two words of a name side by side on the phone
             function placeRemPop() {
                 const pop = $('remPop');
                 if (!remPopGrp || pop.hidden) return;
@@ -2524,6 +2583,8 @@
                 const G = 8, GAP = 4, vw = document.documentElement.clientWidth;
                 const vv = window.visualViewport, vh = vv ? vv.offsetTop + vv.height : innerHeight;
                 pop.style.maxHeight = '';
+                // an all-day list: as wide as its pill (a grown pill included), at least AD_POP_MIN, at most the window
+                pop.style.width = pill.classList.contains('ad-grp') ? Math.min(Math.max(r.width, AD_POP_MIN), vw - 2 * G) + 'px' : '';
                 const w = pop.offsetWidth, full = pop.offsetHeight;
                 const below = vh - G - r.bottom - GAP, above = r.top - GAP - G;
                 const down = full <= below || below >= above;
@@ -2773,6 +2834,7 @@
             }
 
             function render() {
+                if (grip) { grip.redraw = true; return; }   // an end being dragged keeps its card: the draw waits for the drop
                 const now = new Date();
                 shownOcc = new Map();
                 $('nav').hidden = view === 'agenda';
@@ -3427,7 +3489,7 @@
                 pv.hidden = true;
             }
             function previewMove(e) {
-                if (!canHover.matches || e.pointerType === 'touch') return;
+                if (!canHover.matches || e.pointerType === 'touch' || grip) return;   // no preview while an end is dragged
                 pvX = e.clientX; pvY = e.clientY;
                 const el = entryAt(e.target, pvX, pvY), key = el ? el.dataset.key : null;
                 if (key && key === pvKey) { pvKeep(); return; }   // still on the one shown
@@ -3448,6 +3510,63 @@
                 if (!pvKey) return;
                 const el = pvX >= 0 ? entryAt(document.elementFromPoint(pvX, pvY), pvX, pvY) : null;
                 if (el && el.dataset.key === pvKey) placePreview(el, true); else hidePreview();
+            }
+
+            /* ---------- the end of an appointment by mouse (Doc, 10.12.2026: "wenn man mit der Maus da drüber geht, man so
+               kleine Handles kriegt, dass man die per Maus länger ziehen kann oder kürzer ziehen kann. Also nur an der
+               unteren horizontalen Kante.") ----------
+               The grip on a week card's lower edge (canResize): dragged, the end follows in quarter hours - at least 15
+               minutes after the start, at the latest midnight - and the card and its time grow with it; letting go saves the
+               new end the way the editor does (write: PATCH ends_at, undone if the server refuses), Escape puts it back.
+               A press without a drag stays a click and opens the editor. Mouse only - a finger or pen never gets the grip */
+            let grip = null;        // { el, g, occ, day, id, y, hour, s, end0, end, moved, redraw, small, height } while dragging
+            let gripSwallow = false;   // the click that ends a drag (or a drag put back with Escape) opens nothing
+            const GRIP_STEP = 15;      // minutes
+            const gripHhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+            function startGrip(e) {
+                const g = e.target.closest && e.target.closest('.wk-grip');
+                if (!g || e.pointerType !== 'mouse' || e.button !== 0 || grip) return;
+                const el = g.closest('.wk-ev'), occ = el && shownOcc.get(el.dataset.key), col = el && el.closest('.wk-col');
+                if (!occ || !col) return;
+                e.preventDefault();   // no text selection while dragging
+                hidePreview();
+                const day = dateOf(col.dataset.day);
+                const wall = t => (K.sameDay(t, day) ? t.getHours() * 60 + t.getMinutes() : 24 * 60);   // minutes on the clock, midnight = 24:00
+                const end0 = wall(occ.end);
+                grip = { el, g, occ, day, id: e.pointerId, y: e.clientY, hour: parseFloat(getComputedStyle(col).getPropertyValue('--hour')) || 44,
+                    s: wall(occ.start), end0, end: end0, moved: false, redraw: false, small: el.querySelector('small').innerHTML, height: el.style.height };
+                try { g.setPointerCapture(e.pointerId); } catch (x) { }
+            }
+            function moveGrip(e) {
+                if (!grip || e.pointerId !== grip.id) return;
+                const dy = e.clientY - grip.y;
+                if (!grip.moved && Math.abs(dy) < 3) return;   // a little jitter of a click is no drag
+                if (!grip.moved) { grip.moved = true; grip.el.classList.add('resizing'); document.body.classList.add('resizing'); }
+                const end = Math.min(24 * 60, Math.max(grip.s + GRIP_STEP, Math.round((grip.end0 + dy / grip.hour * 60) / GRIP_STEP) * GRIP_STEP));
+                if (end === grip.end && grip.el.dataset.live) return;
+                grip.end = end;
+                grip.el.dataset.live = '1';
+                grip.el.style.height = `calc(var(--hour) * ${Math.max(end - grip.s, 20) / 60} - 2px)`;   // drawn at least 20 min high, as renderWeek
+                grip.el.querySelector('small').textContent = gripHhmm(grip.s) + '–' + gripHhmm(end);
+            }
+            function endGrip(e, cancel) {
+                if (!grip || (e && e.pointerId !== grip.id)) return;
+                const st = grip;
+                grip = null;
+                try { st.g.releasePointerCapture(st.id); } catch (x) { }
+                st.el.classList.remove('resizing');
+                document.body.classList.remove('resizing');
+                delete st.el.dataset.live;
+                if (st.moved || cancel) gripSwallow = true;
+                if (cancel || !st.moved || st.end === st.end0) {   // nothing to save: the card as it was
+                    st.el.style.height = st.height;
+                    st.el.querySelector('small').innerHTML = st.small;
+                    if (st.redraw) render();
+                    return;
+                }
+                const ev = byId(st.occ.ev.id) || st.occ.ev, prev = Object.assign({}, ev);   // the list may have been reloaded meanwhile
+                const row = { ends_at: new Date(st.day.getFullYear(), st.day.getMonth(), st.day.getDate(), 0, st.end).toISOString() };
+                write(() => Object.assign(ev, row), () => Object.assign(ev, prev), () => send(`calendar_event?id=eq.${ev.id}`, 'PATCH', row));
             }
 
             /* ---------- question dialog: buttons [{ label, cls, value }] -> the value of the tapped one (Escape: null) ----------
@@ -4216,6 +4335,24 @@
 
                 // the hover preview: follows the pointer over the views, goes with a press, a scroll, Escape or leaving them
                 $('main').addEventListener('pointermove', previewMove);
+                // the grip on a week card's lower edge: drag its end (startGrip)
+                $('main').addEventListener('pointerdown', startGrip);
+                document.addEventListener('pointerdown', () => { gripSwallow = false; }, true);   // a new press: no old swallow eats its click
+                addEventListener('pointermove', moveGrip);
+                addEventListener('pointerup', e => endGrip(e));
+                addEventListener('pointercancel', e => endGrip(e, true));
+                document.addEventListener('keydown', e => {
+                    if (e.key !== 'Escape' || !grip) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    endGrip(null, true);
+                }, true);
+                document.addEventListener('click', e => {
+                    if (!gripSwallow) return;
+                    gripSwallow = false;
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, true);
                 $('main').addEventListener('pointerleave', () => { if (pvKey && !pvHideTimer) pvHideTimer = setTimeout(() => { pvHideTimer = 0; hidePreview(); }, PV_GRACE); });
                 document.addEventListener('pointerdown', hidePreview, true);
                 document.addEventListener('scroll', () => { if (pvKey || pvPending) hidePreview(); }, true);
