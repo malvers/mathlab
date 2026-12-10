@@ -2328,6 +2328,23 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .spr-page .q a { color: var(--ochre); text-decoration: none; }
 .stage.review .spr-page .r { display: block; padding-top: 1.4cqh; border-top: 1px solid rgba(176, 122, 20, .3); font-family: var(--display); font-weight: 700;
   font-size: 2.5cqw; letter-spacing: .25em; text-transform: uppercase; color: var(--ochre); }
+/* the smileys (script: emoPick): right click / long press in a writing field - a small leaf of the book's paper with a gold rim,
+   like the sheets; 8 to a row, big enough for a thumb on a touch screen, never wider or taller than the screen */
+.emo-pick { --emo: 42px; position: fixed; z-index: 60; left: 0; top: 0; box-sizing: border-box; width: min(calc(8 * var(--emo) + 18px), calc(100vw - 16px));
+  max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain; padding: 8px; border-radius: 10px; color: var(--print);
+  background: linear-gradient(180deg, #f8f1e0, #f1e7cf);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .42), 0 2px 6px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(176, 122, 20, .55);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.emo-pick[hidden] { display: none; }
+.emo-g { display: grid; grid-template-columns: repeat(auto-fill, var(--emo)); justify-content: center; }
+.emo-last { padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid rgba(176, 122, 20, .35); }
+.emo-last:empty { display: none; }
+.emo { width: var(--emo); height: var(--emo); padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; color: inherit;
+  font: calc(var(--emo) * .6) / 1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; -webkit-tap-highlight-color: transparent; }
+.emo:hover { background: rgba(176, 122, 20, .16); }
+.emo:active { background: linear-gradient(180deg, #f7dd8a, #e2bd5c); }
+.emo-tip { margin: 6px 2px 0; font: 12px / 1.3 var(--read); color: var(--print-soft); text-align: center; }
+@media (pointer: coarse) { .emo-pick { --emo: 46px; } .emo-tip { font-size: 13px; } }
 </style>
 </head>
 <body>
@@ -4104,7 +4121,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      the microphone and the clock do not take it on a press either (they are buttons). Saving runs on every keystroke
      already (input -> afterChange), so leaving is just the blur, the same as Escape's. */
   const WRITING = 'textarea, input, select, [contenteditable]:not([contenteditable="false"])';
-  const KEEP_FOCUS = WRITING + ', .fld, .mic, .ring';
+  const KEEP_FOCUS = WRITING + ', .fld, .mic, .ring, .emo-pick';   /* .emo-pick: the smileys go into the field being written in */
   const leaveField = () => { const a = document.activeElement; if (a && a.matches && a.matches(WRITING)) a.blur(); };
   let leaveTap = null;
   document.addEventListener('pointerdown', e => {
@@ -4118,6 +4135,142 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   }, { capture: true, passive: true });
   document.addEventListener('pointercancel', () => { leaveTap = null; }, { capture: true, passive: true });
   document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.mic, .ring')) e.preventDefault(); }, true);
+
+  /* ---------- smileys (Doc, 10.12.2026: "Macht mir bitte im Tagebuch auf rechte Maus ein Panel mit den wichtigsten Smileys,
+     dass ich Smileys eintragen kann. Rechte Maus bzw. lange drücken auf dem Phone.") ----------
+     A right click (computer) or a long press (phone: Chrome fires contextmenu) in a writing field opens a small leaf with the
+     most used smileys; a tap puts one in and the field saves as if it had been typed (its input event -> afterChange etc.).
+     Where it goes: in the field being written in, at its caret (the right click neither moves it nor selects a word); in a
+     field not being written in, where it was pressed - as a click would put the caret there.
+     The browser's own menu (copy, cut, paste) stays: Shift + right click; any field with selected text; a second right click
+     or long press while the leaf is open. The leaf closes after a pick, on a press beside it, Escape, typing or scrolling.
+     The last used come first (this browser's localStorage). */
+  const EMO = [
+    ['😊', 'lächeln'], ['😀', 'Freude'], ['😂', 'lachen'], ['🥰', 'Liebe'], ['😍', 'begeistert'], ['😎', 'cool'], ['🤗', 'Umarmung'], ['😇', 'dankbar'],
+    ['😌', 'zufrieden'], ['🤔', 'nachdenklich'], ['😢', 'traurig'], ['😔', 'bedrückt'], ['🥱', 'müde'], ['😴', 'schlafen'], ['🤒', 'krank'], ['🥳', 'feiern'],
+    ['❤️', 'Herz'], ['🙏', 'danke'], ['👍', 'Daumen hoch'], ['💪', 'stark'], ['⭐', 'Stern'], ['✨', 'Glanz'], ['🎉', 'Feier'], ['🍀', 'Glück'],
+    ['☀️', 'Sonne'], ['🌧️', 'Regen'], ['🌈', 'Regenbogen'], ['☕', 'Kaffee'], ['🏃', 'Sport'], ['📖', 'Buch'], ['🎵', 'Musik'], ['🌳', 'Natur']
+  ];
+  const EMO_NAME = Object.fromEntries(EMO), EMO_KEY = ownKey('tagebuch-smileys'), EMO_LAST = 8;
+  const emoPick = document.createElement('div');
+  emoPick.className = 'emo-pick'; emoPick.hidden = true;
+  emoPick.setAttribute('role', 'dialog'); emoPick.setAttribute('aria-label', 'Smileys');
+  /* tabindex -1: the keyboard stays in the field (and Tab does not wander into the leaf) */
+  const emoBtn = x => '<button type="button" class="emo" tabindex="-1" data-e="' + x + '" title="' + EMO_NAME[x] + '" aria-label="' + EMO_NAME[x] + '">' + x + '</button>';
+  emoPick.innerHTML = '<div class="emo-g emo-last"></div><div class="emo-g">' + EMO.map(x => emoBtn(x[0])).join('') + '</div><p class="emo-tip"></p>';
+  document.body.appendChild(emoPick);
+  let emoAt = null;      /* while open: { f: the field, s, e: where the smiley goes, x, y, touch, t } */
+  let emoPress = null;   /* the last press on a field: its caret and focus at that moment (before the browser changes them) */
+  let emoNative = null;  /* a press while the leaf was open: the browser's menu follows (a second right click / long press) */
+  const emoUsable = f => !f.readOnly && !f.disabled && !!f.offsetParent;
+  const emoSelected = f => document.activeElement === f && f.selectionStart !== f.selectionEnd;
+  const emoLast = () => { try { return JSON.parse(localStorage.getItem(EMO_KEY) || '[]').filter(x => EMO_NAME[x]).slice(0, EMO_LAST); } catch (e) { return []; } };
+  function emoClose() { if (emoPick.hidden) return; emoPick.hidden = true; emoAt = null; }
+  /* like a menu on a computer (down right of the pointer, flipped at the edges); above the finger on a touch screen, so the
+     lifting finger never lands on a smiley; always inside the visible part of the screen */
+  function emoPlace() {
+    const a = emoAt; if (!a) return;
+    const b = emoPick, m = 8, v = window.visualViewport;
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const L = v ? v.offsetLeft : 0, T = v ? v.offsetTop : 0, R = L + (v ? v.width : innerWidth), B = T + (v ? v.height : innerHeight);
+    let l, t;
+    if (a.touch) { l = a.x - w / 2; t = a.y - h - 30; if (t < T + m) t = a.y + 30; }
+    else { l = a.x + 2; t = a.y + 2; if (l + w > R - m) l = a.x - w - 2; if (t + h > B - m) t = a.y - h - 2; }
+    b.style.left = Math.round(Math.max(L + m, Math.min(l, R - m - w))) + 'px';
+    b.style.top = Math.round(Math.max(T + m, Math.min(t, B - m - h))) + 'px';
+  }
+  function emoOpen(f, p, x, y) {
+    let s = p.s, e = p.e;
+    if (!p.focused) {
+      const c = document.caretPositionFromPoint && document.caretPositionFromPoint(p.x, p.y);
+      if (c && c.offsetNode === f) s = e = c.offset;   /* where it was pressed; else its last caret (after loading: the end) */
+    }
+    const n = f.value.length; s = Math.min(s == null ? n : s, n); e = Math.min(Math.max(e == null ? s : e, s), n);
+    emoAt = { f, s, e, x, y, touch: p.touch, t: Date.now() };
+    /* computer: the field takes the focus, the caret shows where the smiley will go. Phone: a field not being written in stays
+       so (no keyboard pushing the page up); should the long press have focused it and selected a word, that goes again */
+    if (!p.touch && document.activeElement !== f) f.focus({ preventScroll: true });
+    if (document.activeElement === f) f.setSelectionRange(s, e);
+    const last = emoLast();
+    emoPick.querySelector('.emo-last').innerHTML = last.map(emoBtn).join('');
+    emoPick.querySelector('.emo-tip').textContent = p.touch ? 'Nochmal lange drücken: Kopieren & Einfügen' : '⇧ + Rechtsklick: Kopieren & Einfügen';
+    emoPick.style.left = emoPick.style.top = '0px';
+    emoPick.hidden = false;
+    emoPlace();
+  }
+  function emoPut(x) {
+    const { f, s, e } = emoAt; emoClose();
+    if (!f.isConnected || !emoUsable(f)) return;
+    const n = f.value.length, a = Math.min(s, n), z = Math.min(Math.max(e, a), n);
+    if (f.maxLength > 0 && n - (z - a) + x.length > f.maxLength) { toast('Für ein Smiley ist hier kein Platz mehr.'); return; }
+    const before = f.value;
+    if (document.activeElement === f) {
+      /* as typed: the browser's own insert keeps undo (Cmd+Z) and fires the input event itself */
+      f.setSelectionRange(a, z);
+      try { document.execCommand('insertText', false, x); } catch (err) { }
+    }
+    if (f.value === before) {
+      f.setRangeText(x, a, z, 'end');
+      f.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: x }));
+      /* not being written in: the edit is complete at once (a new line of "Mein Jahr" is added on change, as when leaving it) */
+      if (document.activeElement !== f) f.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    try { localStorage.setItem(EMO_KEY, JSON.stringify([x, ...emoLast().filter(y => y !== x)].slice(0, EMO_LAST))); } catch (err) { }
+  }
+  /* the press is noted first (window, capture): the caret and focus as they were, before the browser moves or selects */
+  window.addEventListener('pointerdown', e => {
+    const f = e.target.closest && e.target.closest('textarea');
+    if (!emoPick.hidden) {
+      if (emoPick.contains(e.target)) return;
+      emoNative = { f: f && emoAt && f === emoAt.f ? f : null, t: Date.now() };
+      emoClose();
+    } else emoNative = null;
+    emoPress = f ? { f, s: f.selectionStart, e: f.selectionEnd, focused: document.activeElement === f, x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse', t: Date.now() } : null;
+  }, { capture: true, passive: true });
+  const emoNativeFor = f => !!(emoNative && emoNative.f === f && Date.now() - emoNative.t < 3000);
+  /* a right click in a field keeps its caret (macOS would select the word under the pointer, Windows move the caret) */
+  const EMO_MAC = /Mac/.test(navigator.platform || '');
+  window.addEventListener('mousedown', e => {
+    if (!(e.button === 2 || (EMO_MAC && e.button === 0 && e.ctrlKey)) || e.shiftKey) return;   /* Ctrl+click = right click on a Mac */
+    const f = e.target.closest && e.target.closest('textarea');
+    if (f && emoUsable(f) && !emoSelected(f) && !emoNativeFor(f)) e.preventDefault();
+  }, true);
+  window.addEventListener('contextmenu', e => {
+    const f = e.target.closest && e.target.closest('textarea');
+    if (!f || e.shiftKey || !emoUsable(f)) return;
+    if (emoNativeFor(f)) { emoNative = null; return; }
+    const p = emoPress && emoPress.f === f && Date.now() - emoPress.t < 3000 ? emoPress : null;
+    /* no press before it - from the keyboard (menu key, Shift+F10) - or text was selected: the browser's menu. The selection
+       as it was at the press: a long press on Android may have selected a word by now */
+    if (!p || (p.focused && p.s !== p.e)) return;
+    e.preventDefault();
+    emoOpen(f, p, e.clientX || p.x, e.clientY || p.y);
+  }, true);
+  emoPick.addEventListener('click', e => {
+    const b = e.target.closest('.emo');
+    if (!b || !emoAt || Date.now() - emoAt.t < 350) return;   /* not the release of the press that opened it */
+    emoPut(b.dataset.e);
+  });
+  /* presses and moves on the leaf: no blur of the field (mousedown), and the flip library on window never sees them (it would
+     curl a page corner lying under the leaf) - the same as blockFlip does for the tabs and sheets */
+  const emoGuard = e => {
+    if (!emoPick.contains(e.target)) return;
+    if (e.type === 'mousedown') e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  window.addEventListener('mousedown', emoGuard, true);
+  ['mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend'].forEach(t => window.addEventListener(t, emoGuard, { capture: true, passive: true }));
+  /* Escape closes only the leaf (the field keeps its focus, a sheet stays open); typing closes it and goes on into the field */
+  window.addEventListener('keydown', e => {
+    if (emoPick.hidden || /^(Shift|Meta|Alt|Control|CapsLock|Fn|OS)$/.test(e.key || '')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); }
+    emoClose();
+  }, true);
+  document.addEventListener('scroll', e => { if (!emoPick.hidden && !emoPick.contains(e.target) && e.target !== (emoAt && emoAt.f)) emoClose(); }, true);
+  /* a keyboard coming up or a turned phone: the leaf stays and is kept inside the screen */
+  window.addEventListener('resize', emoPlace);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', emoPlace);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) emoClose(); });
 
   /* ---------- painted word cloud ---------- */
   const WORDS = [
