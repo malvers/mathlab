@@ -1031,10 +1031,20 @@
         .chip.ad-grp .ad-w { display: flex; flex-wrap: wrap; height: 1lh; }
         .chip.ad-grp .ad-w::before { content: ''; height: 1lh; }   /* line 1 a full line high, so line 2 lies below it */
         .chip.ad-grp .ad-w > span { flex: 1 1 0; min-width: 2.9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        /* the week: where "3 Geburtstage" does not fit its column (a narrow window, the phone), the pill grows over the free
+           all-day place of its neighbours - centred under its day when both are free, else towards the free one - just as far
+           as the words need, at most over the whole neighbour (Doc, 10.12.2026: "da steht immer noch nicht Geburtstage. Ich
+           möchte, dass da steht 3 Geburtstage"). Wide enough, it stays the full-width pill of its own column (min-width);
+           with both neighbours taken, the word gives way as above. renderWeek finds the free neighbours (room-b/-l/-r) */
+        .wk-allday { isolation: isolate; }   /* the grown pill's z-index stays inside the row */
+        .wk-allday .chip.ad-grp[class*="room-"] { min-width: 100%; width: max-content; position: relative; z-index: 1; }
+        .wk-allday .chip.ad-grp.room-b { align-self: center; max-width: calc(300% + 8px); }
+        .wk-allday .chip.ad-grp.room-r { align-self: flex-start; max-width: calc(200% + 4px); }
+        .wk-allday .chip.ad-grp.room-l { align-self: flex-end; max-width: calc(200% + 4px); }
         .chip.ad-grp .ad-bd { display: inline-flex; align-items: center; gap: 2px; }   /* a holiday's line: its birthdays as cake + number */
         .chip.ad-grp .ad-bd svg { width: 10px; height: 10px; }
         .chip.ad-grp[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--text); }
-        .rem-pop-head.ad svg { fill: currentColor; }
+        .rem-pop:has(> button.ad:first-child) { padding-top: 6px; }   /* an all-day list has no head line: even air above */
         .rem-pop button.ad { align-items: center; }
         .rem-pop button.ad i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: rgb(var(--c)); }
         .rem-pop button.ad.cw i { background: var(--both); }
@@ -1920,9 +1930,17 @@
                else the birthdays, else the first entry - with "+N" for the entries it leaves out, and is a group: a tap
                lists every all-day entry of the day under it in the reminders' list (#remPop, syncRemPop), a second tap,
                a tap beside it or Esc closes it. list: the day's all-day occurrences in their order (holiday names first);
-               tag: 'button' (week) or 'span' (month - the cell takes the taps, grpAt finds the chip by its box) */
+               tag: 'button' (week) or 'span' (month - the cell takes the taps, grpAt finds the chip by its box);
+               room (week only): the neighbours whose all-day place is free - 'b' both, 'l' left, 'r' right - see .room-* */
             const isBirthday = ev => !!ev.all_day && !ev.holiday && isYearly(ev);
-            function allDayLine(d, list, tag) {
+            const bdayWord = n => (n === 1 ? 'Geburtstag' : 'Geburtstage');   // "1 Geburtstag", "3 Geburtstage"
+            /* a birthday's name for the opened pill's list, without the word around it: "Geburtstag Anna", "Geburtstag von
+               Anna", "Anna hat Geburtstag", "Anna (Geburtstag)", "Anna's birthday", "🎂 Anna" -> "Anna"; a plain name stays */
+            const bdayName = t => String(t || '').replace(/🎂/gu, '')
+                .replace(/^\s*(?:geburtstag|birthday)(?!\p{L})(?:\s+(?:von|of)(?!\p{L}))?\s*[:\-–—]?\s*/iu, '')
+                .replace(/\s*[:\-–—(]?\s*(?:hat\s+geburtstag|['’]s\s+birthday|(?<!\p{L})(?:geburtstag|birthday))\s*\)?\s*$/iu, '')
+                .trim() || t;
+            function allDayLine(d, list, tag, room) {
                 if (!list.length) return '';
                 const btn = tag === 'button';
                 if (list.length === 1) {
@@ -1937,13 +1955,15 @@
                 const hol = list.find(o => o.ev.holiday);
                 const lead = hol || (group ? bdays[0] : list[0]);
                 const more = list.length - (hol ? 1 : 0) - (group ? bdays.length : hol ? 0 : 1);
-                const name = hol ? hol.ev.title : group ? bdays.length + ' Geburtstage' : lead.ev.title;
-                const label = name + (hol && group ? ', ' + bdays.length + ' Geburtstage' : '') + (more ? ' und ' + more + ' weitere' : '');
-                return `<${tag}${btn ? ' type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="remPop"' : ''} class="chip c${colorOf(lead.ev)} ad-grp"` +
+                const name = hol ? hol.ev.title : group ? bdays.length + ' ' + bdayWord(bdays.length) : lead.ev.title;
+                const label = name + (hol && group ? ', ' + bdays.length + ' ' + bdayWord(bdays.length) : '') + (more ? ' und ' + more + ' weitere' : '');
+                // the birthdays' pill may grow over a free neighbour when "3 Geburtstage" does not fit its column (.room-*)
+                const grow = group && !hol && room ? ' room-' + room : '';
+                return `<${tag}${btn ? ' type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="remPop"' : ''} class="chip c${colorOf(lead.ev)} ad-grp${grow}"` +
                     ` data-grp="AD|${K.ymd(d)}" data-keys="${esc(list.map(o => o.key).join(' '))}" aria-label="${esc(label + ', aufklappen')}">` +
                     // the birthdays' own line: cake, number, word - only the word gives way in a narrow column, the number
                     // always stays (Doc, 09.12.2026: "bitte 3 Geburtstage nach der Torte" - the cake stood there alone)
-                    (group && !hol ? ICON_CAKE + `<span class="ad-c">${bdays.length}</span><span class="ad-t ad-w"> <span>Geburtstage</span></span>`
+                    (group && !hol ? ICON_CAKE + `<span class="ad-c">${bdays.length}</span><span class="ad-t ad-w"> <span>${bdayWord(bdays.length)}</span></span>`
                         : `<span class="ad-t">${esc(name)}</span>`) +
                     (group && hol ? `<b class="ad-n ad-bd">${ICON_CAKE}${bdays.length}</b>` : '') + (more ? `<b class="ad-n">+${more}</b>` : '') + `</${tag}>`;
             }
@@ -2162,10 +2182,17 @@
                 let html = '<div class="wk-head">' + STEP_BTN(-1, `<div class="head-zoom">${ZOOM_IN('Stunden größer', 'Stunden kleiner')}</div>`) + vis.map(d =>
                     `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b></button>`).join('') + STEP_BTN(1) + '</div>';
                 if (allday.length || vis.some(d => K.schoolHolidaySN(d))) {
+                    const heres = vis.map(d => allday.filter(o => o.start < K.addDays(d, 1) && o.end > d));
+                    const fer = vis.map(d => !!K.schoolHolidaySN(d));   // a school holiday's bar takes the cell's first line
+                    // a neighbour's place on this day's chip line is free: no all-day entry of its own, and no holiday bar
+                    // there unless this day has one too (then both chips sit on the second line, under the bars)
+                    const free = (i, j) => j >= 0 && j < vis.length && !heres[j].length && (!fer[j] || fer[i]);
                     html += WK_SEP + '<div class="wk-allday"><div></div>' + vis.map((d, i) => {
-                        const here = allday.filter(o => o.start < K.addDays(d, 1) && o.end > d);
+                        const here = heres[i];
                         here.forEach(o => shownOcc.set(o.key, o));
-                        return (isGreenDay(d) ? '<div class="holiday">' : '<div>') + ferienBar(d, vis[i - 1] || null, vis[i + 1] || null, 'button') + allDayLine(d, here, 'button') + '</div>';
+                        const l = free(i, i - 1), r = free(i, i + 1);
+                        return (isGreenDay(d) ? '<div class="holiday">' : '<div>') + ferienBar(d, vis[i - 1] || null, vis[i + 1] || null, 'button') +
+                            allDayLine(d, here, 'button', l && r ? 'b' : l ? 'l' : r ? 'r' : '') + '</div>';
                     }).join('') + '</div>';
                 }
                 html += WK_SEP + '<div class="wk-frame"><div class="wk-lines" aria-hidden="true"><div></div>' +
@@ -2470,10 +2497,15 @@
                 const now = new Date();
                 let html;
                 if (pill.classList.contains('ad-grp')) {   // a day's all-day line: its entries, each with its colour
+                    // no head line - number and day stand on the pill and over the column already; the birthdays' list is
+                    // just the names (Doc, 10.12.2026: "Im Menü, was aufklappt, braucht man nie '3 Geburtstage, Samstag,
+                    // 12. Dezember', das steht ja alles schon da. Ich will nur die Namen von den 3 Geburtstagen dort sehen.")
+                    // The dialog keeps both for a screen reader, in its label. A list mixed with other entries keeps the titles.
                     const bdayOnly = occs.every(o => isBirthday(o.ev));
-                    $('remPop').setAttribute('aria-label', bdayOnly ? 'Geburtstage' : 'Ganztägig');
-                    html = `<p class="rem-pop-head ad">${bdayOnly ? ICON_CAKE : ''}<span>${occs.length} ${bdayOnly ? 'Geburtstage' : 'ganztägig'} · ${esc(dayLabel(dateOf(pill.dataset.grp.slice(3))))}</span></p>` +
-                        occs.map(o => `<button type="button" class="ad c${colorOf(o.ev)}" data-key="${esc(o.key)}"><i></i><span>${esc(o.ev.title)}</span></button>`).join('');
+                    const day = longDay(dateOf(pill.dataset.grp.slice(3)));
+                    $('remPop').setAttribute('aria-label', (bdayOnly ? occs.length + ' ' + bdayWord(occs.length) : 'Ganztägig') + ', ' + day);
+                    html = occs.map(o => `<button type="button" class="ad c${colorOf(o.ev)}" data-key="${esc(o.key)}"><i></i>` +
+                        `<span>${esc(bdayOnly ? bdayName(o.ev.title) : o.ev.title)}</span></button>`).join('');
                 } else {
                     $('remPop').setAttribute('aria-label', 'Erinnerungen');
                     html = `<p class="rem-pop-head">${ICON_BELL}<span>${occs.length} Erinnerungen · ${esc(dayLabel(occs[0].start))}</span></p>` +
