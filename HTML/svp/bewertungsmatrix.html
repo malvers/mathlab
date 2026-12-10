@@ -352,6 +352,24 @@
             outline: 1px solid var(--ypsilon);
         }
 
+        /* Fewer points than the criterion's maximum (Doc, 10.12.2026: "wo es Abweichungen gibt leicht rot"):
+           markOff() sets .bm-off. The light Upsilon tint of the talk pages (.vt-todo in svp-talks.css), laid
+           OVER the field's own background, so it reads on the white field of Hell and the dark ones of Blau
+           and Grau alike. Screen only - the paper stays black on white. */
+        @media screen {
+            table.bm td.got input.bm-off {
+                background: linear-gradient(rgba(176, 36, 24, 0.14), rgba(176, 36, 24, 0.14)), var(--input-bg);
+                border-color: rgba(176, 36, 24, 0.55);
+            }
+            /* the dark schemes need a little more tint to read as red at all */
+            html:not(.svp-light) table.bm td.got input.bm-off {
+                background: linear-gradient(rgba(176, 36, 24, 0.3), rgba(176, 36, 24, 0.3)), var(--input-bg);
+                border-color: rgba(235, 120, 105, 0.6);
+            }
+            table.bm td.got input.bm-off:focus,
+            html:not(.svp-light) table.bm td.got input.bm-off:focus { border-color: var(--cyan); }
+        }
+
         table.bm th.cmt, table.bm td.cmt { width: 30%; min-width: 12rem; }
 
         table.bm td.cmt textarea {
@@ -1242,7 +1260,7 @@
                         '</td>' +
                         '<td class="got" data-label="' + esc(sh.cols.got) + '">' +
                         '<input type="number" inputmode="numeric" min="0" max="' + top + '" step="1" data-row="' + nr +
-                        '" value="' + esc(got) + '" aria-label="' + esc(sh.cols.got) + ' ' + nr + '"' +
+                        '" data-full="' + r.max + '" value="' + esc(got) + '" aria-label="' + esc(sh.cols.got) + ' ' + nr + '"' +
                         (got !== '' && Number(got) > top ? ' class="over"' : '') + '></td>' +
                         '<td class="cmt" data-label="' + esc(sh.cols.cmt) + '">' +
                         '<textarea rows="1" data-note="' + nr + '" aria-label="' + esc(sh.cols.cmt) + ' ' + nr + '">' +
@@ -1277,8 +1295,20 @@
                 const sendCell = elTable.querySelector('tfoot td.cmt');
                 if (sendCell) sendCell.appendChild(elSend);
                 for (const ta of elTable.querySelectorAll('textarea')) grow(ta);
+                for (const inp of elTable.querySelectorAll('input[data-row]')) markOff(inp);
                 /* pullRemote redraws the table alone (Doc's criteria from the cloud) - the view locks it again */
                 if (VIEW) lockView();
+            }
+
+            /* A points field below its criterion's maximum turns light red (Doc, 10.12.2026: "wo es
+               Abweichungen gibt leicht rot"). Measured against the REGULAR maximum (the number in the points
+               column): a bonus not earned is no deduction, a value above the maximum is .over, an empty field
+               is not graded yet. In edit mode the maximum is read from its own field, so a changed number
+               counts at once. Display only - nothing is stored. */
+            function markOff(inp) {
+                const maxIn = inp.closest('tr') && inp.closest('tr').querySelector('input[data-max]');
+                const full = Number(maxIn ? maxIn.value : inp.dataset.full);
+                inp.classList.toggle('bm-off', inp.value !== '' && isFinite(full) && Number(inp.value) < full);
             }
 
             /* Regular maximum, bonus maximum, and what was entered. */
@@ -2180,8 +2210,13 @@
                     const row = state.rows[nr] || (state.rows[nr] = {});
                     row.pts = t.value === '' ? null : t.value;
                     t.classList.toggle('over', t.value !== '' && Number(t.value) > Number(t.max));
+                    markOff(t);
                     save();
                     drawVerdict();
+                } else if (t.matches('input[data-max]')) {
+                    /* edit mode: a changed maximum re-checks the points field of its row (display only) */
+                    const pts = t.closest('tr').querySelector('input[data-row]');
+                    if (pts) markOff(pts);
                 } else if (t.matches('textarea[data-note]')) {
                     const nr = t.dataset.note;
                     const row = state.rows[nr] || (state.rows[nr] = {});
