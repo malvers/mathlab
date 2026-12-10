@@ -17,7 +17,10 @@
 //      file on the Desktop; stale DocCal phrases ("Bogen fehlt", "noch zu erstellen", "Entfällt" on an open task)
 //      are flagged
 //   R6 sheet check: every sheet starts on a front page, carries the pupil's name (Doc, 30.11.2026: make-up sheets only
-//      with the name, no codes), a different version than the original where both are known
+//      with the name, no codes), a different version than the original where both are known. A sheet with an empty
+//      name line is a reserve and must be counted in "reserven" of its appointment (Doc, 10.12.2026, after BGY sheets
+//      with an empty "Name:" line had been printed: "dafür sorgen, dass da immer die Namen drin stehen"); a later page
+//      with a head of its own (Teil B, footer "Seite 3 von 3") is part of its sheet and carries the same name
 //   R7/R8 overdue steps, and after the appointment: "Bögen zurück?" (waits while a planned "Bögen zurückholen" is still
 //      ahead); after the appointment the tasks that led up to it are not checked any more
 //
@@ -284,12 +287,23 @@ function readPdf(file) {
         const first = (lines[0] || '').trim();
         if (/^Kurs:/.test(first)) {
             const nl = lines.slice(0, 16).find(l => /^\s*Name:/.test(l)) || '';
-            let raw = nl.replace(/^\s*Name:\s*/, '').split(/\s{2,}/)[0].trim();
+            // the BGY head has "Aufsicht: …" (and "Note:" of the next cell) in the name row: an empty name line then
+            // reads "Name:   Aufsicht: <teacher> Note:" - that is no name, it is an empty line (a reserve sheet)
+            let raw = nl.replace(/^\s*Name:\s*/, '').split(/\s{2,}/)[0].replace(/\s*\b(?:Aufsicht|Note):.*$/, '').trim();
             let klasse = '';
             const m1 = raw.match(/^(.*?)\s*·\s*(\S+)$/), m2 = raw.match(/^(.*?)\s*\(([^)]+)\)$/);
             if (m1) { raw = m1[1]; klasse = m1[2]; } else if (m2) { raw = m2[1]; klasse = m2[2]; }
-            if (/^_+$/.test(raw) || /^Erreichte/.test(raw)) raw = '';
+            if (/^_+$/.test(raw) || /^(?:Erreichte|Aufsicht|Note)\b/.test(raw)) raw = '';
             const code = lines.slice(0, 16).some(l => /^\s*Code:/.test(l));
+            // a later page of the same sheet with a head of its own (Mathe LT 1: Teil B on page 3, footer "Seite 3 von 3")
+            // belongs to the sheet before it - no new sheet; its name must be the same (checked in R6)
+            const foot = lines.slice(-3).join('\n').match(/Seite\s+(\d+)\s+von\s+(\d+)/);
+            if (foot && +foot[1] > 1 && sheets.length) {
+                const s = sheets[sheets.length - 1];
+                (s.teile = s.teile || []).push({ page: i + 1, name: raw, klasse });
+                if (code) s.code = true;
+                return;
+            }
             const g = lines.slice(0, 20).join('\n').match(/·\s*(Gruppe [A-Z])\s*$/m);
             sheets.push({ page: i + 1, name: raw, klasse, code, gruppe: g ? g[1] : null, cover: covers.length - 1 });
         } else if (/Gesamt:\s*\d+\s*Personen/.test(p) || (i === 0 && /Gesamt:/.test(p))) {
@@ -586,6 +600,10 @@ async function check(data, now, opts) {
                 const coded = pdf.sheets.filter(s => s.code);
                 if (odd.length) bad.push('Bogen beginnt auf einer Rückseite (S. ' + odd.map(s => s.page).join(', ') + where(file) + ') – zweiseitig falsch');
                 if (coded.length) bad.push(coded.length + ' Bogen mit Code-Feld' + where(file) + ' – Nachschreibbögen tragen nur den Namen (Doc 30.11.)');
+                // a later page with a head of its own (Teil B) carries the same name as the first page of its sheet
+                const nm = n => n ? (names ? '„' + n + '“' : ini(n)) : 'keinen Namen';
+                for (const s of pdf.sheets) for (const tl of (s.teile || []).filter(tl => norm(tl.name) !== norm(s.name)))
+                    bad.push('S. ' + tl.page + where(file) + ' (Folgeseite mit eigenem Kopf) trägt ' + nm(tl.name) + ', der Bogen ab S. ' + s.page + ' ' + nm(s.name));
                 const dates = new Set((users.get(file) || []).map(x => x.datum));
                 const stray = pdf.covers.filter(cv => cv.datum && !dates.has(cv.datum));
                 if (stray.length) bad.push('Deckblatt ' + stray.map(cv => dm(cv.datum) + ' (S. ' + cv.page + where(file) + ')').join(', ') + ' gehört zu keinem Termin, der diese Datei nutzt');
