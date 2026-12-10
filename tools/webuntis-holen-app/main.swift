@@ -59,6 +59,11 @@
 // line, names included - open with "Details" as a local HTML page in Chrome (~/Library/Caches/forloop/, written on
 // the click, never in the repo). Heading Orbitron, text Arial 16 pt. What the checks print, how a line is coloured
 // and what Eintragen writes are unchanged; the full line is still the tooltip of its row.
+//
+// Since the evening of 10.12.2026 the classbook takes two lines, each with its own mark - "✓ Klassenbuch: 0 Stunden ohne
+// Lernstoff" and "⚠ Anwesenheit offen: 4" (Doc: "2 Zeilen draus machen") - and the marks are drawn, not typed: ⚠ is a
+// real warning sign, a λ yellow triangle with a navy "!", a tick bigger than before; ✓ and ✕ sit in the same box so the
+// rows look calm. Display only: the row's mark, the Eintragen button and the warning still go by the whole line.
 
 import AppKit
 
@@ -120,7 +125,10 @@ let WIN: CGFloat = 580          // window width
 let PAD: CGFloat = 22           // side margin
 let COL = WIN - 2 * PAD         // text width
 let ROW: CGFloat = 16           // text size of the topic lines
-let INDENT: CGFloat = 28        // where a topic's text starts, right of its mark
+let INDENT: CGFloat = 30        // where a topic's text starts, right of its mark
+let GAP: CGFloat = 10           // between two lines of the list - two topics, or the two lines of the classbook
+let MARK_W: CGFloat = 24        // the box every mark is drawn in; the triangle fills about 20 x 18 of it -
+let MARK_H: CGFloat = 20        // a tick bigger than the typed Arial 17 pt glyph before (about 16 x 14)
 
 // ---------- the short line per topic ----------
 
@@ -176,8 +184,8 @@ func shortPlan(_ line: String) -> (String, Mark) {
 }
 
 // "KLASSENBUCH: 8 Stunden ohne Lernstoff · Anwesenheit offen: 4 Stunden · FOS25-2, BGY24, BGY25 · PLAN OHNE TEXT: ..."
-// -> "8 Stunden ohne Lernstoff, Anwesenheit offen: 4 Stunden" - the class list and the lesson lists go to the page.
-func shortBook(_ line: String) -> (String, Mark) {
+// -> ["8 Stunden ohne Lernstoff", "Anwesenheit offen: 4"] - the class list and the lesson lists go to the page.
+func bookParts(_ line: String) -> [String] {
     var out: [String] = []
     for p in parts(line, "KLASSENBUCH:") {
         if p.range(of: #"^[A-Za-z0-9+-]+(,\s?[A-Za-z0-9+-]+)*$"#, options: .regularExpression) != nil { continue }  // classes
@@ -187,8 +195,40 @@ func shortBook(_ line: String) -> (String, Mark) {
         // "Anwesenheit offen: 4 Stunden" -> "Anwesenheit offen: 4" - keeps the line on one line
         out.append(noParen(p).replacingOccurrences(of: #"^(Anwesenheit offen: \d+) Stunden?$"#, with: "$1", options: .regularExpression))
     }
+    return out
+}
+
+// The whole classbook line in one: "8 Stunden ohne Lernstoff, Anwesenheit offen: 4" - the details page and the row's mark.
+func shortBook(_ line: String) -> (String, Mark) {
     let mark: Mark = failed(line) ? .failed : line.contains("ohne Lernstoff") ? .todo : .ok
-    return (clip(out.joined(separator: ", ")), mark)
+    return (clip(bookParts(line).joined(separator: ", ")), mark)
+}
+
+// One line of the window: its mark, a bold name, the short text.
+struct Line { let mark: Mark; let name: String; let text: String }
+
+// The classbook in the window: the lesson topics and the attendance tick in a line each, each with its own mark
+// (Doc, 10.12.2026: "2 Zeilen draus machen").
+//   "0 Stunden ohne Lernstoff · Anwesenheit offen: 4 Stunden" -> ✓ Klassenbuch: 0 Stunden ohne Lernstoff / ⚠ Anwesenheit offen: 4
+//   "0 Stunden eingetragen · Anwesenheit kontrolliert: 4"    -> ✓ Klassenbuch: 0 Stunden eingetragen / ✓ Anwesenheit kontrolliert: 4
+// ✓ when nothing is left in that line, ⚠ for empty lessons (N > 0) or open ticks, ✕ for a check or a write that failed.
+// Display only - the "0 Stunden ohne Lernstoff" that webuntis.js prints to get the button stays ⚠ for the row's mark,
+// the Eintragen button and the warning (shortBook, showBook).
+func bookLines(_ line: String) -> [Line] {
+    var topics: [String] = [], out: [Line] = []
+    for p in bookParts(line) {
+        if let m = match(p, #"^(Anwesenheit (?:offen|kontrolliert)): (\d+)$"#) {
+            out.append(Line(mark: m[1].hasSuffix("offen") && m[2] != "0" ? .todo : .ok, name: m[1], text: m[2]))
+        } else {
+            topics.append(p)
+        }
+    }
+    let mark: Mark = failed(line) ? .failed
+        : line.range(of: #"\b[1-9]\d* Stunden? ohne Lernstoff"#, options: .regularExpression) != nil ? .todo : .ok
+    if !topics.isEmpty || out.isEmpty {
+        out.insert(Line(mark: mark, name: "Klassenbuch", text: clip(topics.joined(separator: ", "))), at: 0)
+    }
+    return out
 }
 
 // "PRÜFUNGEN: WebUntis = Plan (0 Tests bis Do 24.12.) · morgen: kein Test" -> "WebUntis = Plan, morgen: kein Test"
@@ -227,23 +267,69 @@ func shortReturns(_ line: String) -> (String, Mark) {
     return (clip([lead, oldest].compactMap { $0 }.joined(separator: ", ")), .todo)
 }
 
-// One topic: mark, name, short text - the full line stays the tooltip.
-func rowText(_ mark: Mark, _ name: String, _ text: String) -> NSAttributedString {
-    let (glyph, colour): (String, NSColor) = {
-        switch mark {
-        case .ok: return ("✓", docGreen)
-        case .todo: return ("\u{26A0}\u{FE0E}", docOrange)     // ⚠ as text, not as emoji
-        case .failed: return ("✕", docOrange)
+// The marks, drawn and not typed, all in the same box so the rows sit calm (Doc, 10.12.2026: the warning with
+// "gelber Hintergrund, dunkles Ausrufezeichen", a tick bigger). ⚠ is a real warning sign: SF Symbol
+// exclamationmark.triangle.fill in palette colours - a navy "!" on a λ yellow triangle; ✓ φ green, ✕ λ orange.
+// Drawn into plain (non-template) images, so the label never tints them with the text colour.
+let MARKS: [Mark: NSImage] = {
+    var out: [Mark: NSImage] = [:]
+    // scale: relative to the symbol's picture fitted into the box - the picture has a margin of about 8 % around the ink,
+    // so the triangle may overrun the box by that margin; ✓ and ✕ are drawn smaller than the solid triangle
+    for (mark, name, colours, scale) in [
+        (Mark.ok, "checkmark", [docGreen], CGFloat(0.82)),
+        (Mark.todo, "exclamationmark.triangle.fill", [docNavy, docOrange], CGFloat(1.05)),   // layer 1 the "!", layer 2 the triangle
+        (Mark.failed, "xmark", [docOrange], CGFloat(0.78)),
+    ] {
+        let config = NSImage.SymbolConfiguration(pointSize: MARK_H, weight: .heavy)
+            .applying(NSImage.SymbolConfiguration(paletteColors: colours))
+        guard let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil)?.withSymbolConfiguration(config) else { continue }
+        let image = NSImage(size: NSSize(width: MARK_W, height: MARK_H), flipped: false) { box in
+            // the symbol centred in the box, its proportions kept
+            let k = scale * min(box.width / symbol.size.width, box.height / symbol.size.height)
+            let w = symbol.size.width * k, h = symbol.size.height * k
+            symbol.draw(in: NSRect(x: (box.width - w) / 2, y: (box.height - h) / 2, width: w, height: h))
+            return true
         }
-    }()
-    let s = NSMutableAttributedString(string: glyph + "\t", attributes: [.font: arial(ROW + 1, bold: true), .foregroundColor: colour])
-    s.append(NSAttributedString(string: name + ": ", attributes: [.font: arial(ROW, bold: true), .foregroundColor: docText]))
-    s.append(NSAttributedString(string: text, attributes: [.font: arial(ROW), .foregroundColor: docText]))
-    let para = NSMutableParagraphStyle()
-    para.tabStops = [NSTextTab(textAlignment: .left, location: INDENT)]
-    para.headIndent = INDENT            // a wrapped line starts under the text, not under the mark
-    para.lineBreakMode = .byWordWrapping
-    s.addAttribute(.paragraphStyle, value: para, range: NSRange(location: 0, length: s.length))
+        image.isTemplate = false
+        out[mark] = image
+    }
+    return out
+}()
+
+// A mark as the first character of a line, centred on the text's capital height. Should a symbol ever be missing,
+// the typed glyph of before stands in.
+func markText(_ mark: Mark) -> NSAttributedString {
+    let font = arial(ROW)
+    guard let image = MARKS[mark] else {
+        let (glyph, colour): (String, NSColor) = {
+            switch mark { case .ok: return ("✓", docGreen); case .todo: return ("\u{26A0}\u{FE0E}", docOrange); case .failed: return ("✕", docOrange) }
+        }()
+        return NSAttributedString(string: glyph, attributes: [.font: arial(ROW + 1, bold: true), .foregroundColor: colour])
+    }
+    let a = NSTextAttachment()
+    a.image = image
+    a.bounds = NSRect(x: 0, y: ((font.capHeight - MARK_H) / 2).rounded(), width: MARK_W, height: MARK_H)
+    let s = NSMutableAttributedString(attachment: a)
+    s.addAttribute(.font, value: font, range: NSRange(location: 0, length: s.length))
+    return s
+}
+
+// One topic in one or more lines: mark, name, short text - the full line stays the tooltip.
+func rowText(_ lines: [Line]) -> NSAttributedString {
+    let s = NSMutableAttributedString()
+    for (i, l) in lines.enumerated() {
+        let last = i == lines.count - 1
+        let p = NSMutableAttributedString(attributedString: markText(l.mark))
+        p.append(NSAttributedString(string: "\t" + l.name + ": ", attributes: [.font: arial(ROW, bold: true), .foregroundColor: docText]))
+        p.append(NSAttributedString(string: l.text + (last ? "" : "\n"), attributes: [.font: arial(ROW), .foregroundColor: docText]))
+        let para = NSMutableParagraphStyle()
+        para.tabStops = [NSTextTab(textAlignment: .left, location: INDENT)]
+        para.headIndent = INDENT            // a wrapped line starts under the text, not under the mark
+        para.lineBreakMode = .byWordWrapping
+        para.paragraphSpacing = last ? 0 : GAP   // two lines of one topic stand as far apart as two topics
+        p.addAttribute(.paragraphStyle, value: para, range: NSRange(location: 0, length: p.length))
+        s.append(p)
+    }
     return s
 }
 
@@ -254,10 +340,11 @@ final class Row {
     var mark = Mark.ok
     init(_ name: String) { self.name = name }
     var isEmpty: Bool { raw.isEmpty }
-    func set(_ line: String, _ short: (String, Mark)) {
+    // short: the one-line text and the row's mark; lines: what the window shows instead, if the topic takes more lines
+    func set(_ line: String, _ short: (String, Mark), lines: [Line]? = nil) {
         raw = line
         mark = short.1
-        field.attributedStringValue = rowText(short.1, name, short.0)
+        field.attributedStringValue = rowText(lines ?? [Line(mark: short.1, name: name, text: short.0)])
         field.toolTip = line
     }
 }
@@ -465,7 +552,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let rH = rows.map { height($0.field) }
         var total: CGFloat = 18 + tH + (barH > 0 ? 12 + barH : 0) + 10 + sH
         let shown = rH.filter { $0 > 0 }
-        if !shown.isEmpty { total += 16 + shown.reduce(0, +) + CGFloat(shown.count - 1) * 10 }
+        if !shown.isEmpty { total += 16 + shown.reduce(0, +) + CGFloat(shown.count - 1) * GAP }
         total += 20 + 28 + 16
 
         var fr = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: WIN, height: total))
@@ -482,7 +569,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         for (r, h) in zip(rows, rH) where h > 0 {
             y -= gap + h
             r.field.frame = NSRect(x: PAD, y: y, width: COL, height: h)
-            gap = 10
+            gap = GAP
         }
         y -= 20 + 28
         ok.frame = NSRect(x: WIN - PAD - 80, y: y, width: 80, height: 28)
@@ -647,7 +734,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // lessons are still empty - and only then does the Eintragen button appear.
     func showBook(_ line: String) {
         sawBook = true
-        book.set(line, shortBook(line))
+        book.set(line, shortBook(line), lines: bookLines(line))
         // ⚠ only when there is something to DO: empty lessons, or a write that failed.
         // "7 Stunden eingetragen" after a successful run is good news, not a warning.
         let open = line.contains("ohne Lernstoff") || line.contains("FEHLGESCHLAGEN")
