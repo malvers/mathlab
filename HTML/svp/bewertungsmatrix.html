@@ -353,10 +353,22 @@
         }
 
         /* Fewer points than the criterion's maximum (Doc, 10.12.2026: "wo es Abweichungen gibt leicht rot"):
-           markOff() sets .bm-off. The light Upsilon tint of the talk pages (.vt-todo in svp-talks.css), laid
+           markPoints() sets .bm-off. The light Upsilon tint of the talk pages (.vt-todo in svp-talks.css), laid
            OVER the field's own background, so it reads on the white field of Hell and the dark ones of Blau
-           and Grau alike. Screen only - the paper stays black on white. */
+           and Grau alike. Full points (Doc, 11.12.2026: "die, die volle Punkte haben, grün") get .bm-full, the
+           same recipe in phi green. Screen only - the paper stays black on white. */
         @media screen {
+            table.bm td.got input.bm-full {
+                background: linear-gradient(rgba(121, 158, 49, 0.18), rgba(121, 158, 49, 0.18)), var(--input-bg);
+                border-color: rgba(121, 158, 49, 0.75);
+            }
+            html:not(.svp-light) table.bm td.got input.bm-full {
+                background: linear-gradient(rgba(121, 158, 49, 0.3), rgba(121, 158, 49, 0.3)), var(--input-bg);
+                border-color: rgba(170, 210, 95, 0.6);
+            }
+            table.bm td.got input.bm-full:focus,
+            html:not(.svp-light) table.bm td.got input.bm-full:focus { border-color: var(--cyan); }
+
             table.bm td.got input.bm-off {
                 background: linear-gradient(rgba(176, 36, 24, 0.14), rgba(176, 36, 24, 0.14)), var(--input-bg);
                 border-color: rgba(176, 36, 24, 0.55);
@@ -1237,8 +1249,12 @@
                     const top = r.max + (r.bonus || 0);
                     const show = r.show || String(r.max || r.bonus || 0);
                     const isBonus = r.bonus && !r.max;
-                    /* whole points only, also for halves stored before 25.11.2026 */
-                    const got = st.pts === undefined || st.pts === null || st.pts === '' ? '' : String(Math.round(Number(st.pts)));
+                    /* whole points only, also for halves stored before 25.11.2026. A pure bonus row shows 0 until
+                       something is entered (Doc, 11.12.2026: "setz mal default auf 0") - display only, nothing is
+                       stored: a 0 adds nothing to the sum, and a sheet without points must stay one (hasPoints,
+                       the publikum score, the send check), so an untouched sheet still reads "-". */
+                    const got = st.pts === undefined || st.pts === null || st.pts === ''
+                        ? (isBonus ? '0' : '') : String(Math.round(Number(st.pts)));
                     h += '<tr data-i="' + i + '">' +
                         '<td class="nr">' + nr +
                         (editing ? '<button type="button" class="bm-x" data-del="' + i + '" title="Kriterium entfernen">&#10005;</button>' : '') +
@@ -1295,7 +1311,7 @@
                 const sendCell = elTable.querySelector('tfoot td.cmt');
                 if (sendCell) sendCell.appendChild(elSend);
                 for (const ta of elTable.querySelectorAll('textarea')) grow(ta);
-                for (const inp of elTable.querySelectorAll('input[data-row]')) markOff(inp);
+                for (const inp of elTable.querySelectorAll('input[data-row]')) markPoints(inp);
                 /* pullRemote redraws the table alone (Doc's criteria from the cloud) - the view locks it again */
                 if (VIEW) lockView();
             }
@@ -1304,11 +1320,19 @@
                Abweichungen gibt leicht rot"). Measured against the REGULAR maximum (the number in the points
                column): a bonus not earned is no deduction, a value above the maximum is .over, an empty field
                is not graded yet. In edit mode the maximum is read from its own field, so a changed number
-               counts at once. Display only - nothing is stored. */
-            function markOff(inp) {
-                const maxIn = inp.closest('tr') && inp.closest('tr').querySelector('input[data-max]');
+               counts at once. Display only - nothing is stored.
+               Full points turn light green (Doc, 11.12.2026: "die, die volle Punkte haben, grün"): the regular
+               maximum reached, a bonus on top included; on a pure bonus row (maximum 0) only the whole bonus. */
+            function markPoints(inp) {
+                const tr = inp.closest('tr');
+                const maxIn = tr && tr.querySelector('input[data-max]');
+                const bonusIn = tr && tr.querySelector('input[data-bonus]');
                 const full = Number(maxIn ? maxIn.value : inp.dataset.full);
-                inp.classList.toggle('bm-off', inp.value !== '' && isFinite(full) && Number(inp.value) < full);
+                const top = maxIn ? full + (Number(bonusIn && bonusIn.value) || 0) : Number(inp.max);
+                const has = inp.value !== '' && isFinite(full) && isFinite(top);
+                const v = Number(inp.value);
+                inp.classList.toggle('bm-off', has && v < full);
+                inp.classList.toggle('bm-full', has && top > 0 && v <= top && v >= (full > 0 ? full : top));
             }
 
             /* Regular maximum, bonus maximum, and what was entered. */
@@ -2203,6 +2227,8 @@
                     /* whole points only (Doc, 25.11.2026: "halbe Pkt verbieten") - a half typed or pasted in
                        is rounded to the nearest whole point at once */
                     if (t.value !== '' && !Number.isInteger(Number(t.value))) t.value = String(Math.round(Number(t.value)));
+                    /* a digit typed behind the bonus rows' preset 0 gives "01" - kept as "1" */
+                    if (/^0\d/.test(t.value)) t.value = String(Number(t.value));
                     /* before the point lands: a sheet with points already keeps the criteria of their time;
                        not while Doc edits the sheet itself (the overrides then hold his unsaved working copy) */
                     if (!editing) freezeRows();
@@ -2210,13 +2236,13 @@
                     const row = state.rows[nr] || (state.rows[nr] = {});
                     row.pts = t.value === '' ? null : t.value;
                     t.classList.toggle('over', t.value !== '' && Number(t.value) > Number(t.max));
-                    markOff(t);
+                    markPoints(t);
                     save();
                     drawVerdict();
-                } else if (t.matches('input[data-max]')) {
-                    /* edit mode: a changed maximum re-checks the points field of its row (display only) */
+                } else if (t.matches('input[data-max], input[data-bonus]')) {
+                    /* edit mode: a changed maximum or bonus re-checks the points field of its row (display only) */
                     const pts = t.closest('tr').querySelector('input[data-row]');
-                    if (pts) markOff(pts);
+                    if (pts) markPoints(pts);
                 } else if (t.matches('textarea[data-note]')) {
                     const nr = t.dataset.note;
                     const row = state.rows[nr] || (state.rows[nr] = {});
