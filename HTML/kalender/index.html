@@ -535,7 +535,10 @@
         .wk-ev.past::after, .wk-ev.off::after {
             content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--card); opacity: .45; pointer-events: none;
         }
-        .now-line { position: absolute; left: -1px; right: 0; height: 2px; background: var(--lambda); z-index: 2; pointer-events: none; }
+        /* the now line and its time pill over everything in the day column - cards, a hovered, found or dragged one (z 1-4)
+           (Doc, 11.12.2026: "über ... in z"); .wk-body keeps those z-indexes to itself, so no menu outside goes under them */
+        .now-line { position: absolute; left: -1px; right: 0; height: 2px; background: var(--lambda); z-index: 5; pointer-events: none; }
+        .wk-body { isolation: isolate; }
         /* the grip on the lower edge of Doc's own cards (canResize, startGrip): a thin strip to take with the mouse, its small
            bar showing only while the pointer is over the card; never with a finger (no hover there) */
         .wk-grip { display: none; }
@@ -550,6 +553,19 @@
             body.resizing, body.resizing * { cursor: ns-resize !important; user-select: none; }
         }
         .now-line::before { content: ''; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--lambda); }
+        /* "07:12" as a small pill ON the now line, centred in the day and on the line - the line runs through its middle
+           (Doc, 11.12.2026: "in Y symmetrisch über die Linie"): the line's colour, the text in the colour for a λ area, a thin
+           rim of the card colour against an appointment under it; Raleway (loaded in the head already, 600) with lining digits of
+           one width - its default digits are old-style - so the pill keeps still from minute to minute (Doc, 11.12.2026: not
+           Orbitron, then Raleway). --nt-dy (renderWeek) moves it only as far as needed to stay
+           whole at 0:00 / 24:00. It takes no clicks (the line's pointer-events: none), the card under it stays clickable */
+        .now-t {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-50% + var(--nt-dy, 0px))); padding: 1px 5px;
+            border-radius: 999px; font: 600 11px/1.2 Raleway, sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+            background: var(--lambda); color: var(--on-lambda); box-shadow: 0 0 0 1px var(--card);
+        }
+        .now-t i { display: inline-block; width: .7em; font-style: normal; text-align: center; }   /* one width for every digit (the widest, 0) */
+        @media (max-width: 640px) { .now-t { padding: 0 4px; font-size: 10px; } }
 
         /* ---------- Monat ---------- */
         /* the same side columns as the week, so the arrows stay in place when Doc switches (Doc, 09.11.2026: "bitte auch") */
@@ -2048,6 +2064,36 @@
                nächsten Tag, wenn der Termin am vorigen beginnt"): within one day its start and end as before; the day it starts
                only its start, the day it ends "bis" its end, a whole day in between no time at all. [first, second]: second
                only where an end belongs beside the start (one day) */
+            /* the now line of the week (h0 = 0, 24 hours): its place, and its time as a pill on it, in the middle of the day
+               (Doc, 11.12.2026: "Schreibt da bitte nochmal klein die Uhrzeit dran, Stunde, Minute. Mittig, oben drüber,
+               klein." - "in Y symmetrisch über die Linie"); at the very top or bottom of the day the pill moves just enough to
+               stay whole (NT_HALF: half its height). Each digit in a box of its own width (.now-t i), so the pill keeps still
+               from minute to minute - Raleway's digits differ in width and Google's copy does not switch to even ones */
+            const NT_HALF = 8;
+            function nowLine(now, hour) {
+                const nm = now.getHours() * 60 + now.getMinutes(), y = nm / 60 * hour, rest = 24 * hour - y;
+                const dy = y < NT_HALF ? NT_HALF - y : rest < NT_HALF ? rest - NT_HALF : 0;
+                return { top: `calc(var(--hour) * ${nm / 60})`, dy: Math.round(dy), html: K.hhmm(now).replace(/\d/g, '<i>$&</i>') };
+            }
+            /* the real time on the line (Doc, 11.12.2026: "dass da wirklich die echte Zeit steht? Der hinkt immer ein bisschen
+               hinterher"): a timer on every full minute - planned anew each time, so it never drifts -, and at once when the
+               page comes back (tab, focus, the Mac waking up). Only the line and its pill move; a new day, or a jump of more
+               than a minute and a half (asleep), draws the week anew */
+            let nowTimer = 0, nowLast = Date.now();
+            function tickNow() {
+                clearTimeout(nowTimer);
+                const now = new Date(), jumped = +now - nowLast > 90000;
+                nowLast = +now;
+                nowTimer = setTimeout(tickNow, 60000 - (+now % 60000) + 30);   // just after the next :00
+                if (view !== 'week' || $('vWeek').hidden || $('main').hidden) return;
+                const line = $('wk').querySelector('.now-line'), col = line && line.parentElement;
+                if (jumped || (col && col.dataset.day !== K.ymd(now)) || (!line && $('wk').querySelector(`.wk-col[data-day="${K.ymd(now)}"]`))) { render(); return; }
+                if (!line) return;
+                const n = nowLine(now, wkLaidHour), pill = line.firstElementChild;
+                line.style.top = n.top;
+                pill.style.setProperty('--nt-dy', n.dy + 'px');
+                if (pill.innerHTML !== n.html) pill.innerHTML = n.html;
+            }
             /* the week card of an occurrence gets the grip on its lower edge (drag the end, see startGrip): only Doc's own
                single appointments that his editor changes - no guest's or joint one, no mirror (Google / Outlook), lesson,
                holiday, all-day entry or reminder - and no series (the editor would change every date of it, a drag on one
@@ -2295,9 +2341,9 @@
                                 `${ICON_BELL}<small class="rem-t">${when}</small><b class="rem-n">${g.list.length}</b>` +
                                 `<span class="rem-x">${esc(g.list.map(o => remTitle(o.ev.title)).join(' · '))}</span>${ICON_CHEV}</button>`;
                     }
-                    if (K.sameDay(d, now)) {
-                        const nm = (now.getHours() - h0) * 60 + now.getMinutes();
-                        if (nm >= 0 && nm <= H * 60) col += `<div class="now-line" style="top:calc(var(--hour) * ${nm / 60})"></div>`;
+                    if (K.sameDay(d, now)) {   // the now line with its time pill (nowLine; tickNow moves it on the minute)
+                        const n = nowLine(now, wkLaidHour);
+                        col += `<div class="now-line" style="top:${n.top}"><span class="now-t" style="--nt-dy:${n.dy}px">${n.html}</span></div>`;
                     }
                     return col + '</div>';
                 }).join('') + '</div></div></div>';
@@ -4555,6 +4601,11 @@
                 document.addEventListener('visibilitychange', () => {
                     if (!document.hidden && canLoad() && !$('main').hidden && $('ed').hidden && !busy) refresh();
                 });
+                // the now line on the full minute, and at once when the page is back (tab, focus, waking up) - tickNow
+                tickNow();
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) tickNow(); });
+                addEventListener('focus', tickNow);
+                addEventListener('pageshow', tickNow);
                 // the countdown and the now line move on every 30 s; every minute a visible page also fetches what changed
                 // elsewhere (the phone, Solita, the timetable mirror) - quietly, a failure keeps the last list
                 let ticks = 0;
