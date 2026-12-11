@@ -14,9 +14,15 @@
 // gone or mirrored it hides and comes back to its place with it. All other rules above still hold for it.
 // Since 04.12.2026 the MacBook alone (no LG) shows exactly the prints pinned to its own display, still only while
 // DocHere sees Doc close; the rest stay hidden at their places and come back with the LG (showrule.swift).
+// Since 10.12.2026 a print can be a slideshow (right click → "Diashow"): it keeps its width and its top edge, each
+// picture shows at its own height in its own rounded frame, the pictures cross-fade slowly (only fading, nothing grows)
+// with a slight Ken Burns move inside the frame - by default the photos among the other prints, which rest hidden
+// meanwhile, or the pictures of a folder (slideshow.swift, SlideShow below). All rules above hold for it too.
 
 import Cocoa
+import ImageIO
 import ServiceManagement
+import Vision
 
 // MARK: - Model
 
@@ -38,6 +44,16 @@ struct PhotoRec: Codable {
     var angle: Double        // radians, counter-clockwise
     var crop: CropRect? = nil   // nil: the whole picture; older photos.json files have no such key
     var pin: PinRec? = nil      // nil: not pinned, the print lives on the LG as before; older files have no such key
+    var slideshow: SlideshowRec? = nil  // nil: an ordinary print; older files have no such key
+    var inSlides: Bool? = nil   // in a slideshow of the desk's pictures: nil decides by itself (photos yes, see SlidePick)
+}
+
+/// A print that shows changing pictures (Doc, 10.12.2026, see slideshow.swift). Its centre, width, crop and pin in
+/// PhotoRec stay those of its own picture; while another picture shows, it hangs from that picture's top edge.
+struct SlideshowRec: Codable, Equatable {
+    var folder: String? = nil   // a folder Doc chose; nil: the pictures of the prints on the desk
+    var bookmark: Data? = nil   // that folder's (security-scoped) bookmark, so it can still be read after a restart
+    var byName: Bool? = nil     // true: in the order of the file names; nil: at random, none twice before all came
 }
 
 /// A print pinned to one screen (Doc, 03.12.2026: "wenn Pin steht, wird das an diesem Bildschirm gepinnt und taucht
@@ -387,8 +403,21 @@ final class PhotoView: NSView {
 
     private let paper = CALayer()
     private let photo = CALayer()         // the visible part: clips the picture to the cut, with the widget corners
-    private let picture = CALayer()       // the whole picture inside `photo`, shifted so the cut shows
+    private let picture = CALayer()       // the whole picture inside `ownBox`, shifted so the cut shows
+    /// The print's own picture in `photo`: as large as the cut, hanging from the top edge; carries the Ken Burns move
+    /// while the print is a slideshow (Doc, 10.12.2026), otherwise it simply fills the print.
+    let ownBox = CALayer()
+    /// The slideshow's other pictures, on top of `ownBox`, each as large as its picture at the print's width, hanging
+    /// from the top edge; the newest last. Empty while the print shows its own picture.
+    private var foreign: [(layer: CALayer, aspect: Double)] = []
+    /// The own picture's height while the print shows another picture's (PhotoItem.apply); nil: the print's height.
+    var ownHeight: CGFloat? = nil
     private var handles: [CALayer] = []
+    /// Edge handles (Doc, 06.12.2026: "bei Doc-Fotos im Bearbeiten-Modus ... auch Handles dran machen, wie im Tagebuch,
+    /// dass man das Bild croppen kann"): small pills in the middle of each edge, order bottom, right, top, left (as
+    /// `cropHandle`'s spots). While selected, a drag on one crops that side at once, without the crop mode.
+    private var edgeHandles: [CALayer] = []
+    private var edgeGood: (cut: CGRect, width: Double, centre: NSPoint)? = nil   // last cut that fitted a pinned print's screen
 
     /// Cropping (Doc, 22.11.2026: "dass die Bilder ... auch gekroppt werden können ... wie bei PowerPoint dann so
     /// Crop-Ecken"). While on, the whole picture shows faded around the cut (`ghost`), black crop marks sit on the cut's
@@ -453,7 +482,8 @@ final class PhotoView: NSView {
         photo.masksToBounds = true
         photo.cornerCurve = .continuous     // the squircle of the system widgets
         picture.contentsGravity = .resize   // its frame always has the picture's own shape
-        photo.addSublayer(picture)
+        ownBox.addSublayer(picture)
+        photo.addSublayer(ownBox)
         paper.addSublayer(photo)
 
         // The whole picture, faded, under the cut while cropping
@@ -493,6 +523,21 @@ final class PhotoView: NSView {
             handles.append(h)
         }
 
+        for _ in 0..<4 {
+            let h = CALayer()
+            h.backgroundColor = NSColor.white.cgColor
+            h.borderColor = PhotoView.phi.cgColor
+            h.borderWidth = 1.5
+            h.cornerRadius = handleRadius - 1.5
+            h.shadowColor = NSColor.black.cgColor
+            h.shadowOpacity = 0.35
+            h.shadowRadius = 2
+            h.shadowOffset = CGSize(width: 0, height: -1)
+            h.opacity = 0
+            paper.addSublayer(h)
+            edgeHandles.append(h)
+        }
+
         // PowerPoint's crop marks: black, with a thin white edge so they show on any picture
         cropMarks.fillColor = NSColor.black.cgColor
         cropMarks.strokeColor = NSColor.white.cgColor
@@ -523,10 +568,12 @@ final class PhotoView: NSView {
     }
 
     /// The whole picture in the paper's turned frame, measured from the middle of the cut.
-    private var fullRect: CGRect {
-        let fw = paperSize.width / max(crop.width, 1e-6), fh = paperSize.height / max(crop.height, 1e-6)
-        return CGRect(x: -paperSize.width / 2 - crop.minX * fw, y: -paperSize.height / 2 - crop.minY * fh,
-                      width: fw, height: fh)
+    private var fullRect: CGRect { fullRect(of: paperSize) }
+
+    /// The whole picture around a cut of size `s`, measured from the middle of the cut.
+    private func fullRect(of s: CGSize) -> CGRect {
+        let fw = s.width / max(crop.width, 1e-6), fh = s.height / max(crop.height, 1e-6)
+        return CGRect(x: -s.width / 2 - crop.minX * fw, y: -s.height / 2 - crop.minY * fh, width: fw, height: fh)
     }
 
     /// The black marks on the cut of size `s`: an L in each corner and a bar in the middle of each edge, inside the cut.
@@ -548,12 +595,14 @@ final class PhotoView: NSView {
         return p
     }
 
-    /// Ring and grips while selected, crop marks and the faded picture while cropping.
-    private func updateMarks() {
+    /// Ring and grips while selected, crop marks and the faded picture while cropping. The edge handles crop the own
+    /// picture, so they show only while it does, not while a slideshow shows another one.
+    func updateMarks() {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         let grips = selected && !cropping
         for h in handles { h.opacity = grips ? 1 : 0 }
+        for h in edgeHandles { h.opacity = grips && foreign.isEmpty ? 1 : 0 }
         ring.opacity = grips ? 1 : 0
         cropMarks.opacity = cropping ? 1 : 0
         ghost.opacity = cropping ? 0.4 : 0
@@ -570,10 +619,19 @@ final class PhotoView: NSView {
         paper.transform = CATransform3DMakeRotation(CGFloat(angle), 0, 0, 1)
         photo.frame = paper.bounds
         photo.cornerRadius = rounded && !cropping ? cornerRadius(for: paperSize) : 0   // a plain rectangle while cropping
-        // the whole picture, in the paper's (= photo's) coordinates, shifted so that the cut lies on the paper
-        let full = fullRect.offsetBy(dx: paperSize.width / 2, dy: paperSize.height / 2)
-        picture.frame = full
-        ghost.frame = full
+        // the own picture's box hangs from the top edge (bounds and position, never frame: it may carry a Ken Burns
+        // transform); without a slideshow it is exactly the paper
+        let own = CGSize(width: paperSize.width, height: ownHeight ?? paperSize.height)
+        ownBox.bounds = CGRect(origin: .zero, size: own)
+        ownBox.position = CGPoint(x: own.width / 2, y: paperSize.height - own.height / 2)
+        // the whole picture, in the box's coordinates, shifted so that the cut lies on the box
+        picture.frame = fullRect(of: own).offsetBy(dx: own.width / 2, dy: own.height / 2)
+        ghost.frame = fullRect.offsetBy(dx: paperSize.width / 2, dy: paperSize.height / 2)
+        for f in foreign {
+            let h = CGFloat(SlideGeometry.height(width: Double(paperSize.width), aspect: f.aspect))
+            f.layer.bounds = CGRect(x: 0, y: 0, width: paperSize.width, height: h)
+            f.layer.position = CGPoint(x: paperSize.width / 2, y: paperSize.height - h / 2)
+        }
         cropMarks.frame = paper.bounds
         cropMarks.path = cropMarkPath(paperSize)
         ring.frame = paper.bounds.insetBy(dx: -3, dy: -3)
@@ -583,7 +641,164 @@ final class PhotoView: NSView {
             let y: CGFloat = (i < 2) ? 0 : paperSize.height
             h.position = CGPoint(x: x, y: y)
         }
+        // pills across the edges' middles: wide on top and bottom, tall on the sides
+        let long = handleRadius * 2 + 6, thin = handleRadius * 2 - 3
+        for (i, h) in edgeHandles.enumerated() {
+            let horizontal = i == 0 || i == 2
+            h.bounds = CGRect(x: 0, y: 0, width: horizontal ? long : thin, height: horizontal ? thin : long)
+            h.position = [CGPoint(x: paperSize.width / 2, y: 0), CGPoint(x: paperSize.width, y: paperSize.height / 2),
+                          CGPoint(x: paperSize.width / 2, y: paperSize.height), CGPoint(x: 0, y: paperSize.height / 2)][i]
+        }
         CATransaction.commit()
+    }
+
+    // MARK: slideshow (Doc, 10.12.2026; SlideShow drives these)
+
+    /// True while the print shows another picture than its own.
+    var showsForeign: Bool { !foreign.isEmpty }
+
+    /// `image` (nil: the own picture) becomes the print's only picture, invisible until `fadeIn`; the one before goes
+    /// at once (SlideShow has laid a still copy of it on top, which fades out). PhotoItem.hang then gives the print
+    /// the picture's size; the rounded frame (`photo`) is the picture's own, never stretched.
+    @discardableResult
+    func showSlide(_ image: CGImage?, aspect: Double) -> CALayer {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        foreign.forEach { $0.layer.removeFromSuperlayer() }
+        foreign = []
+        let l: CALayer
+        if let image = image {
+            l = CALayer()
+            l.contents = image
+            l.contentsGravity = .resize
+            l.minificationFilter = .trilinear
+            photo.addSublayer(l)
+            foreign = [(l, aspect)]
+            ownBox.isHidden = true
+        } else {
+            l = ownBox
+            ownBox.isHidden = false
+        }
+        l.removeAnimation(forKey: "fade")
+        l.opacity = 0                    // never a frame at full strength before its fade begins
+        CATransaction.commit()
+        if image != nil { stillKenBurns(ownBox) }
+        updateMarks()
+        return l
+    }
+
+    /// The picture showing now: the other one, or the own one.
+    var slideLayer: CALayer { foreign.last?.layer ?? ownBox }
+
+    /// Fades `l` in from nothing over `fade` seconds; it rises early (SlideFade.incoming).
+    func fadeIn(_ l: CALayer, over fade: Double) {
+        let c = SlideFade.incoming
+        let a = CABasicAnimation(keyPath: "opacity")
+        a.fromValue = 0
+        a.toValue = 1
+        a.duration = fade
+        a.timingFunction = CAMediaTimingFunction(controlPoints: Float(c.0), Float(c.1), Float(c.2), Float(c.3))
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        l.opacity = 1
+        l.add(a, forKey: "fade")
+        CATransaction.commit()
+    }
+
+    /// A still copy of what the print shows now - its picture in its own rounded frame, the Ken Burns move held where
+    /// it is - laid out for a window of this view's size: SlideShow's fading overlay. No ring, no grips.
+    func stillCopy() -> CALayer {
+        let root = CALayer()
+        root.frame = bounds
+        let p = CALayer()
+        p.bounds = paper.bounds
+        p.position = paper.position
+        p.transform = paper.transform
+        let clip = CALayer()
+        clip.frame = photo.frame
+        clip.masksToBounds = true
+        clip.cornerCurve = .continuous
+        clip.cornerRadius = photo.cornerRadius
+        let src = slideLayer
+        let box = CALayer()
+        box.bounds = src.bounds
+        box.position = src.position
+        box.transform = src.presentation()?.transform ?? src.transform
+        if src === ownBox {
+            let pic = CALayer()
+            pic.contents = picture.contents
+            pic.contentsGravity = .resize
+            pic.frame = picture.frame
+            box.addSublayer(pic)
+        } else {
+            box.contents = src.contents
+            box.contentsGravity = .resize
+            box.minificationFilter = .trilinear
+        }
+        clip.addSublayer(box)
+        p.addSublayer(clip)
+        root.addSublayer(p)
+        return root
+    }
+
+    /// The slow Ken Burns move on `l` over `duration` seconds, at an even pace; it stays at its end afterwards.
+    func kenBurns(_ l: CALayer, _ m: KenBurnsMove, duration: Double) {
+        func t(_ s: Double, _ x: Double, _ y: Double) -> CATransform3D {
+            CATransform3DConcat(CATransform3DMakeScale(CGFloat(s), CGFloat(s), 1), CATransform3DMakeTranslation(CGFloat(x), CGFloat(y), 0))
+        }
+        let a = CABasicAnimation(keyPath: "transform")
+        a.fromValue = NSValue(caTransform3D: t(m.fromScale, m.fromX, m.fromY))
+        a.toValue = NSValue(caTransform3D: t(m.toScale, m.toX, m.toY))
+        a.duration = duration
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        l.transform = t(m.toScale, m.toX, m.toY)
+        l.add(a, forKey: "kenBurns")
+        CATransaction.commit()
+    }
+
+    /// `l` without its Ken Burns move: straight and at its own size, as when cropping.
+    func stillKenBurns(_ l: CALayer) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        l.removeAnimation(forKey: "kenBurns")
+        l.transform = CATransform3DIdentity
+        CATransaction.commit()
+    }
+
+    /// A fade-in is over (or cut short): the picture at full strength.
+    func settleSlides() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        slideLayer.removeAnimation(forKey: "fade")
+        slideLayer.opacity = 1
+        CATransaction.commit()
+    }
+
+    /// The slideshow ends: the own picture alone, still, at full strength and running.
+    func endSlides() {
+        showSlide(nil, aspect: 1)
+        settleSlides()
+        stillKenBurns(ownBox)
+        thawSlides()
+    }
+
+    /// Every move in the print stops where it is, while nobody can see it (Apple's QA1673: a paused layer tree).
+    func freezeSlides() {
+        guard photo.speed != 0 else { return }
+        let now = photo.convertTime(CACurrentMediaTime(), from: nil)
+        photo.speed = 0
+        photo.timeOffset = now
+    }
+
+    /// ... and goes on from there.
+    func thawSlides() {
+        guard photo.speed == 0 else { return }
+        let paused = photo.timeOffset
+        photo.speed = 1
+        photo.timeOffset = 0
+        photo.beginTime = 0
+        photo.beginTime = photo.convertTime(CACurrentMediaTime(), from: nil) - paused
     }
 
     // MARK: selection
@@ -651,6 +866,16 @@ final class PhotoView: NSView {
         return nil
     }
 
+    /// The edge handle at `p` (paper frame): the edge it crops as (x, y), one of them 0. Only while selected; a corner
+    /// grip wins (isOnHandle is asked first).
+    private func edgeHandle(at p: NSPoint) -> (x: Int, y: Int)? {
+        guard selected, foreign.isEmpty else { return nil }      // not on a slideshow's other picture
+        let hw = Double(paperSize.width) / 2, hh = Double(paperSize.height) / 2
+        for s in [(x: 0, y: -1), (x: 1, y: 0), (x: 0, y: 1), (x: -1, y: 0)]
+        where hypot(Double(p.x) - Double(s.x) * hw, Double(p.y) - Double(s.y) * hh) <= cropGrab { return s }
+        return nil
+    }
+
     /// Moves one edge of the cut along one axis by `d` (fractions of the picture, + right/up): `edge` -1 is the low
     /// edge, 1 the high one; `both` moves the opposite edge the other way. The cut stays inside the picture and at
     /// least `m` wide.
@@ -708,7 +933,14 @@ final class PhotoView: NSView {
         if cropEdge.y != 0 { (y0, y1) = PhotoView.moveEdge(y0, y1, edge: cropEdge.y, by: dv, both: both, min: cropMin / fh) }
         // the picture stays where it lies; the cut's middle moves with its edges
         let centre = onScreen(cropImageOrigin, (x0 + x1) / 2 * fw, (y0 + y1) / 2 * fh)
-        item.setCrop(CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0), width: (x1 - x0) * fw, center: centre)
+        let cut = CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
+        item.setCrop(cut, width: (x1 - x0) * fw, center: centre)
+        // outside the crop mode a pinned print grows only up to its own screen's edge: the last cut that fitted stays
+        if !cropping, item.exceedsPinScreen, let g = edgeGood {
+            item.setCrop(g.cut, width: g.width, center: g.centre)
+        } else if !cropping {
+            edgeGood = (cut, (x1 - x0) * fw, centre)
+        }
     }
 
     /// The point `(x, y)` away from `origin` in the paper's turned frame, in screen coordinates.
@@ -730,6 +962,7 @@ final class PhotoView: NSView {
     /// click that moved nothing on the only selected print puts its grips away, as before. A click anywhere else
     /// clears the selection (AppDelegate.clearSelection).
     override func mouseDown(with event: NSEvent) {
+        item?.slideshow?.settle()      // a slideshow's crossfade ends at once, so the drag starts from where it stays
         if cropping { cropMouseDown(event); return }
         if event.clickCount == 2 { item?.openOriginal(); return }
         guard let win = window, let item = item else { return }
@@ -747,7 +980,18 @@ final class PhotoView: NSView {
         group = []
         groupScaling = false
 
-        if isOnHandle(event) {
+        let localHit = paperLocal(convert(event.locationInWindow, from: nil))
+        if !isOnHandle(event), let e = edgeHandle(at: localHit) {
+            // an edge handle crops that side directly, with the crop mode's own drag (cropDrag)
+            mode = .cropEdge
+            cropEdge = e
+            cropStart = crop
+            let full = fullRect
+            cropFull = full.size
+            cropImageOrigin = onScreen(startCenter, Double(full.minX), Double(full.minY))
+            edgeGood = (crop, item.rec.width, startCenter)
+            NSCursor.crosshair.set()
+        } else if isOnHandle(event) {
             mode = .transform
             startWidth = item.rec.width
             startAngle = angle
@@ -897,7 +1141,10 @@ final class PhotoView: NSView {
     }
 
     /// The menu acts on every selected print; a right click on a print that is not selected selects just that one.
-    override func rightMouseDown(with event: NSEvent) { item.map { $0.owner?.showMenu(for: $0, at: event) } }
+    override func rightMouseDown(with event: NSEvent) {
+        item?.slideshow?.settle()
+        item.map { $0.owner?.showMenu(for: $0, at: event) }
+    }
 
     /// ⌘Z takes back the last change - a drag, a corner, the arrow keys or a menu command (AppDelegate.undo).
     /// ⌘A selects every print on the desk (Doc, 29.11.2026: "wenn einer selektiert ist und ich sage Command A, sollen
@@ -960,10 +1207,23 @@ final class PhotoPanel: NSPanel {
 final class PhotoItem {
     private(set) var rec: PhotoRec
     let window: NSPanel
-    private let view: PhotoView
+    let view: PhotoView
     private let imageAspect: Double       // width / height of the whole picture
-    /// width / height of what shows: the cropped part, or the whole picture
-    private var aspect: Double { imageAspect * Double(crop.width) / Double(max(crop.height, 1e-6)) }
+    /// width / height of the own picture as it shows: the cropped part, or the whole picture
+    var ownAspect: Double { imageAspect * Double(crop.width) / Double(max(crop.height, 1e-6)) }
+    /// width / height of what shows: the own picture, or the one a slideshow shows
+    private var aspect: Double { slideAspect ?? ownAspect }
+    /// The shape a slideshow gives the print while it shows another picture; nil: its own picture (SlideShow).
+    private(set) var slideAspect: Double? = nil
+    /// The slideshow, while the print is one (Doc, 10.12.2026); see SlideshowRec.
+    private(set) var slideshow: SlideShow?
+    /// How far the window's middle lies from the recorded one while a slideshow shows another picture: the recorded
+    /// place is that of the own picture, and every picture hangs from the same top edge (SlideGeometry.offset).
+    private var slideOffset: NSPoint {
+        guard slideAspect != nil else { return .zero }
+        let o = SlideGeometry.offset(width: rec.width, ownAspect: ownAspect, aspect: aspect, angle: rec.angle)
+        return NSPoint(x: o.x, y: o.y)
+    }
     let borderless: Bool                  // cut-out, drawn unclipped, see hasTransparency
     weak var owner: AppDelegate?
     /// Centre of the window while the print lies somewhere else for the moment, because its own place (rec) is on
@@ -1007,6 +1267,7 @@ final class PhotoItem {
 
         apply()
         if visible { panel.orderFront(nil) }
+        if rec.slideshow != nil { slideshow = SlideShow(item: self) }
     }
 
     /// Rebuilds the window geometry from the record, keeping the photo centred (at `centre` while a corner drags it).
@@ -1035,13 +1296,25 @@ final class PhotoItem {
 
         let winW = boxW + 2 * shadowPad
         let winH = boxH + 2 * shadowPad
-        let c = centre ?? stand ?? pinnedCentre    // a stand-in place stays while it lasts; a pinned print sits on its screen
-            ?? NSPoint(x: rec.centerX + Double(shift.x), y: rec.centerY + Double(shift.y))
-        window.setFrame(NSRect(x: Double(c.x) - winW / 2, y: Double(c.y) - winH / 2,
-                               width: winW, height: winH), display: true)
+        // a stand-in place stays while it lasts; a pinned print sits on its screen; another picture of a slideshow
+        // hangs from the own picture's top edge
+        let home = pinnedCentre ?? NSPoint(x: rec.centerX + Double(shift.x), y: rec.centerY + Double(shift.y))
+        let off = slideOffset
+        let c = centre ?? stand ?? NSPoint(x: home.x + off.x, y: home.y + off.y)
+        var frame = NSRect(x: Double(c.x) - winW / 2, y: Double(c.y) - winH / 2, width: winW, height: winH)
+        if rec.slideshow != nil, rec.angle == 0 {
+            // a slideshow: every picture's top edge on the same whole pixel - the window server puts windows on whole
+            // pixels, and a picture of another height would otherwise sit one pixel higher or lower
+            let px = max(1, window.backingScaleFactor)
+            let top = (frame.maxY * px).rounded() / px
+            frame.size.height = (frame.height * px).rounded() / px
+            frame.origin.y = top - frame.height
+        }
+        window.setFrame(frame, display: true)
 
         view.frame = NSRect(origin: .zero, size: CGSize(width: winW, height: winH))
         view.crop = cut
+        view.ownHeight = slideAspect == nil ? nil : CGFloat(SlideGeometry.height(width: w, aspect: ownAspect))
         view.paperSize = paper
         view.angle = rec.angle
         view.relayout()
@@ -1104,14 +1377,22 @@ final class PhotoItem {
         rec.crop = whole ? nil : CropRect(x: Double(r.minX), y: Double(r.minY), w: Double(r.width), h: Double(r.height))
         rec.width = width
         stand = nil
+        if slideshow != nil { view.stillKenBurns(view.ownBox) }   // the cut is set on the picture as it lies
         apply(at: center)
+    }
+
+    /// True when this pinned print's outline reaches over its own screen (only un-cropping outwards can do that).
+    var exceedsPinScreen: Bool {
+        guard let s = pinScreen else { return false }
+        let d = PinScreens.fit(outline, in: s.frame)
+        return abs(d.x) > 0.5 || abs(d.y) > 0.5
     }
 
     /// The whole picture again, at the size it has now and where it lies now (commit() saves).
     func resetCrop() {
         guard isCropped else { return }
         let cut = crop
-        let fw = rec.width / Double(cut.width), fh = rec.width / aspect / Double(cut.height)
+        let fw = rec.width / Double(cut.width), fh = rec.width / ownAspect / Double(cut.height)
         // the middle of the whole picture, seen from the cut's middle, turned onto the screen
         let fx = Double(0.5 - cut.midX) * fw, fy = Double(0.5 - cut.midY) * fh
         let t = rec.angle
@@ -1149,7 +1430,7 @@ final class PhotoItem {
     @discardableResult
     func setPinned(_ on: Bool) -> Bool {
         guard on else { rec.pin = nil; commit(); return true }
-        let f = window.frame, c = NSPoint(x: f.midX, y: f.midY)
+        let f = window.frame, off = slideOffset, c = NSPoint(x: f.midX - off.x, y: f.midY - off.y)
         guard let s = PinScreens.screen(at: c, box: outline), let p = PinScreens.pin(to: s, centre: c) else { return false }
         rec.pin = p
         stand = nil
@@ -1179,14 +1460,15 @@ final class PhotoItem {
     /// A pinned print is first kept on its own screen and records its place relative to that screen.
     func commit() {
         owner?.refreshGroupFrame()
+        let off = slideOffset         // a slideshow's other picture: the place recorded is that of the own picture
         if let p = rec.pin {
             if let s = PinScreens.screen(for: p) {
                 keepInside(s.frame)
                 let f = window.frame
-                rec.pin?.dx = Double(f.midX - s.frame.minX)
-                rec.pin?.dy = Double(f.midY - s.frame.minY)
-                rec.centerX = Double(f.midX) - Double(shift.x)    // kept up to date too, for older builds and letting go
-                rec.centerY = Double(f.midY) - Double(shift.y)
+                rec.pin?.dx = Double(f.midX - off.x - s.frame.minX)
+                rec.pin?.dy = Double(f.midY - off.y - s.frame.minY)
+                rec.centerX = Double(f.midX - off.x) - Double(shift.x)   // kept up to date too, for older builds and letting go
+                rec.centerY = Double(f.midY - off.y) - Double(shift.y)
             }
             owner?.save()
             return
@@ -1197,8 +1479,8 @@ final class PhotoItem {
             return
         }
         stand = nil
-        rec.centerX = Double(f.midX) - Double(shift.x)          // recorded in the arrangement the places were made in
-        rec.centerY = Double(f.midY) - Double(shift.y)
+        rec.centerX = Double(f.midX - off.x) - Double(shift.x)   // recorded in the arrangement the places were made in
+        rec.centerY = Double(f.midY - off.y) - Double(shift.y)
         owner?.save()
     }
 
@@ -1218,11 +1500,65 @@ final class PhotoItem {
         return true
     }
 
-    func close() { window.orderOut(nil) }
+    func close() {
+        slideshow?.end(now: true)
+        window.orderOut(nil)
+    }
 
     /// Shows or hides the print without touching its record: position, size and angle stay.
     func setVisible(_ on: Bool) {
         if on { window.orderFront(nil) } else { select(false); window.orderOut(nil) }
+        slideshow?.update()          // a slideshow stands still while nobody can see it
+    }
+
+    // MARK: slideshow (Doc, 10.12.2026), see SlideShow
+
+    var isCropping: Bool { view.cropping }
+
+    /// The middle of the print's top edge on the screen, as it lies now.
+    var topMiddle: NSPoint {
+        let t = SlideGeometry.top(centre: (Double(window.frame.midX), Double(window.frame.midY)), height: photoHeight,
+                                  angle: rec.angle)
+        return NSPoint(x: t.x, y: t.y)
+    }
+
+    /// The print in the shape `aspect` (nil: its own picture's), hanging from `top`, the middle of its top edge on the
+    /// screen; nothing is recorded - the recorded place stays that of the own picture (slideOffset).
+    func hang(aspect: Double?, top: NSPoint) {
+        slideAspect = aspect
+        let c = SlideGeometry.centre(top: (Double(top.x), Double(top.y)), height: photoHeight, angle: rec.angle)
+        let centre = NSPoint(x: c.x, y: c.y)
+        if stand != nil { stand = centre }     // on a stand-in place it stays there, just as tall as the picture
+        apply(at: centre)
+    }
+
+    /// The print becomes a slideshow with `s`, or an ordinary print again (nil); saved at once.
+    func setSlideshow(_ s: SlideshowRec?) {
+        if s != nil, slideshow?.isEnding == true { slideshow?.end(now: true) }   // still fading back: done at once
+        rec.slideshow = s
+        if s != nil {
+            if slideshow == nil { slideshow = SlideShow(item: self) } else { slideshow?.sourceChanged() }
+        } else {
+            slideshow?.end(now: false)
+        }
+        owner?.save()
+    }
+
+    /// The slideshow has ended and has given the print back its own picture.
+    func slideshowEnded() { slideshow = nil }
+
+    /// A folder's bookmark that macOS renewed (SlideShow.folder); saved, nothing else changes.
+    func refreshFolderBookmark(_ data: Data, path: String) {
+        guard rec.slideshow?.folder != nil else { return }
+        rec.slideshow?.bookmark = data
+        rec.slideshow?.folder = path
+        owner?.save()
+    }
+
+    /// Whether this print's picture goes into a slideshow of the desk's pictures (nil: decides by itself); saved.
+    func setInSlides(_ on: Bool?) {
+        rec.inSlides = on
+        owner?.save()
     }
 
     // MARK: for the menu's commands and ⌘Z (AppDelegate)
@@ -1252,6 +1588,393 @@ final class PhotoItem {
         rec.pin = old.pin
         stand = nil
         apply()
+    }
+}
+
+// MARK: - A print's slideshow (Doc, 10.12.2026), see slideshow.swift
+
+/// One picture a slideshow can show: a print's picture (key: the print's id, with its cut) or a file of a folder
+/// (key: its path).
+struct SlideSource: Equatable {
+    var key: String
+    var path: String
+    var crop: CGRect?
+    var own: Bool                 // the slideshow print's own picture: shown by its own layer, cut and all
+    var name: String { (path as NSString).lastPathComponent }
+}
+
+/// The share of a picture that recognised text covers (0: none, 1: all of it), measured on a small copy - a photo
+/// against a screenshot of a chat, a note or a quote (SlidePick.textShareMax). nil: the picture could not be read.
+func textShare(of path: String) -> Double? {
+    let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                 kCGImageSourceCreateThumbnailWithTransform: true,
+                                 kCGImageSourceThumbnailMaxPixelSize: 1024]
+    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+          let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
+    let request = VNRecognizeTextRequest()
+    request.recognitionLevel = .fast
+    do { try VNImageRequestHandler(cgImage: cg).perform([request]) } catch { return nil }
+    let area = (request.results ?? []).reduce(0.0) { $0 + Double($1.boundingBox.width * $1.boundingBox.height) }
+    return min(1, area)
+}
+
+/// Drives one print's slideshow (Doc, 10.12.2026: "wechselnd die Bilder ... schön ineinander überblenden, langsam. Und
+/// dann immer so einen leichten Ken-Burns-Effekt rein."). Every `slideInterval` seconds the next picture comes
+/// (SlideTiming): a still copy of the old one is laid in a click-through window right above the print, the print takes
+/// the new picture at once at its own size - width kept, hanging from the same top edge, in its own rounded frame - and
+/// over `slideFade` seconds the new one fades in beneath while the copy fades out (SlideFade). Nothing grows or
+/// stretches (Doc: "Blend einfach nur ein- und ausblenden, nicht die Größe von dem anderen Bild irgendwie vorher
+/// verändern"). Each picture moves slowly inside its rounded frame the whole time it shows (KenBurns); the frame itself
+/// stays still. Everything runs in Core Animation. While nobody can see the print - hidden (no LG, Doc away, "Fotos
+/// zeigen" off) or covered by windows - everything stands still; while Doc has the print selected or crops it, the
+/// picture stays, so nothing moves under his hands.
+final class SlideShow: NSObject {
+    private unowned let item: PhotoItem
+    private var current: SlideSource
+    private var shown: Set<String>               // this round's pictures (SlideOrder)
+    private var count = 0                        // pictures shown: the Ken Burns move alternates and turns with it
+    private var running = false                  // someone can see the print: it moves and changes
+    private var started = false                  // the own picture's first Ken Burns move has begun
+    private var timer: Timer?
+    private var due: Date?                       // when the next picture comes, while running
+    private var left: TimeInterval?              // while standing still: the time that was left
+    private var ticket = 0                       // a picture on its way (folder listing, decoding) is dropped when it changes
+    private var fades = 0                        // crossfades so far: a late callback of an old one does nothing
+    private var folderURL: URL?
+    private var folderResolved = false
+    private var folderAccess = false             // a security-scoped folder being read
+    private(set) var isEnding = false
+
+    private struct Crossfade {
+        let id: Int
+        let top: NSPoint                         // the middle of the top edge, which stays
+        let to: SlideSource
+        let image: CGImage?                      // nil: the own picture
+        let aspect: Double
+        let fade: Double
+        var swapped: Bool                        // the print shows the new picture (beneath the fading copy)
+        let done: (() -> Void)?                  // instead of the next picture (the slideshow ends)
+    }
+    private var crossfade: Crossfade?
+
+    /// How long the still copy lies on top before the print changes beneath it: a few frames, so the window server
+    /// shows the copy first and no frame shows neither picture.
+    private static let coverTime = 0.08
+
+    /// The click-through window above the print that holds the old picture's still copy while it fades out.
+    private lazy var overlay: NSPanel = {
+        let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 10, height: 10), styleMask: [.borderless, .nonactivatingPanel],
+                        backing: .buffered, defer: false)
+        p.isOpaque = false
+        p.backgroundColor = .clear
+        p.hasShadow = false
+        p.ignoresMouseEvents = true              // a click goes through to the print beneath
+        p.hidesOnDeactivate = false
+        p.animationBehavior = .none              // no zoom when it comes and goes: the copy must lie exactly on the print
+        p.level = item.window.level
+        p.collectionBehavior = item.window.collectionBehavior
+        let v = NSView(frame: .zero)
+        v.layer = CALayer()
+        v.wantsLayer = true
+        p.contentView = v
+        return p
+    }()
+
+    private var interval: Double { SlideTiming.interval(UserDefaults.standard.double(forKey: "slideInterval")) }
+    private var fade: Double { SlideTiming.fade(UserDefaults.standard.double(forKey: "slideFade")) }
+
+    init(item: PhotoItem) {
+        self.item = item
+        current = SlideSource(key: item.rec.id, path: item.rec.path, crop: nil, own: true)
+        shown = [item.rec.id]
+        super.init()
+        NotificationCenter.default.addObserver(self, selector: #selector(occlusionChanged),
+                                               name: NSWindow.didChangeOcclusionStateNotification, object: item.window)
+        item.hang(aspect: nil, top: item.topMiddle)      // its top edge on a whole pixel, as for every picture to come
+        item.owner?.measurePictures()
+        update()
+    }
+
+    @objc private func occlusionChanged() { update() }
+
+    /// Runs while someone can see the print (shown and not quite covered), stands still otherwise.
+    func update() {
+        let visible = item.window.isVisible && item.window.occlusionState.contains(.visible)
+        guard visible != running, !isEnding || !visible else { return }
+        running = visible
+        if visible {
+            item.view.thawSlides()
+            if !started {
+                started = true
+                item.view.kenBurns(item.view.ownBox, KenBurns.move(0, width: item.rec.width, height: item.photoHeight),
+                                   duration: interval + fade)
+            }
+            schedule(after: left ?? interval)
+            left = nil
+        } else {
+            settle()
+            left = due.map { max(1, $0.timeIntervalSinceNow) } ?? interval
+            timer?.invalidate()
+            timer = nil
+            due = nil
+            item.view.freezeSlides()
+        }
+    }
+
+    private func schedule(after t: TimeInterval) {
+        timer?.invalidate()
+        due = Date().addingTimeInterval(t)
+        timer = Timer.scheduledTimer(withTimeInterval: t, repeats: false) { [weak self] _ in self?.advance(force: false) }
+    }
+
+    /// The next picture. Held while Doc has the print selected or crops it, unless `force` ("Nächstes Bild").
+    func advance(force: Bool) {
+        guard running, !isEnding, crossfade == nil else { return }
+        if !force && (item.isSelected || item.isCropping) { schedule(after: 1); return }
+        timer?.invalidate()
+        timer = nil
+        due = nil
+        ticket += 1
+        let mine = ticket
+        pool { [weak self] pool in
+            guard let self = self, mine == self.ticket, self.running else { return }
+            let byName = self.item.rec.slideshow?.byName == true
+            let sorted = pool.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            guard let n = SlideOrder.next(sorted.map(\.key), current: self.current.key, shown: self.shown,
+                                          shuffle: !byName, random: { Int.random(in: 0..<$0) }) else {
+                self.schedule(after: self.interval)
+                return
+            }
+            self.shown = n.shown
+            guard n.key != self.current.key, let next = sorted.first(where: { $0.key == n.key }) else {
+                self.schedule(after: self.interval)          // nothing else to show
+                return
+            }
+            self.show(next, ticket: mine)
+        }
+    }
+
+    /// The pictures to choose from: a chosen folder's (listed anew each time, so new ones come along), else - and when
+    /// the folder cannot be read or is empty - the photos among the desk's prints (AppDelegate.deskSlides).
+    private func pool(_ done: @escaping ([SlideSource]) -> Void) {
+        let desk = item.owner?.deskSlides(for: item) ?? []
+        guard let folder = folder() else { done(desk); return }
+        DispatchQueue.global(qos: .utility).async {
+            let files = SlideShow.pictures(in: folder)
+            DispatchQueue.main.async { done(files.isEmpty ? desk : files) }
+        }
+    }
+
+    /// Decodes the picture away from the main thread, just large enough for the print on its screen, then fades it in.
+    private func show(_ s: SlideSource, ticket mine: Int) {
+        if s.own { transition(to: s, image: nil, aspect: item.ownAspect, done: nil); return }
+        let pixels = item.rec.width * Double(item.window.backingScaleFactor) * KenBurns.zoom
+        DispatchQueue.global(qos: .userInitiated).async {
+            let image = SlideShow.decode(s.path, crop: s.crop, pixelsAcross: pixels)
+            DispatchQueue.main.async { [weak self] in
+                guard let self = self, mine == self.ticket, self.running, !self.isEnding else { return }
+                guard let image = image, image.height > 0 else { self.schedule(after: 1); return }   // unreadable: the next one
+                self.transition(to: s, image: image, aspect: Double(image.width) / Double(image.height), done: nil)
+            }
+        }
+    }
+
+    /// The crossfade to `s`, first step: the old picture as it is now, still, in the overlay right above the print.
+    private func transition(to s: SlideSource, image: CGImage?, aspect: Double, done: (() -> Void)?) {
+        settle()
+        fades += 1
+        let id = fades
+        let panel = overlay
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        panel.contentView?.layer?.sublayers?.forEach { $0.removeFromSuperlayer() }
+        panel.setFrame(item.window.frame, display: false)
+        panel.contentView?.layer?.addSublayer(item.view.stillCopy())
+        CATransaction.commit()
+        panel.order(.above, relativeTo: item.window.windowNumber)
+        CATransaction.flush()
+        crossfade = Crossfade(id: id, top: item.topMiddle, to: s, image: image, aspect: aspect, fade: fade,
+                              swapped: false, done: done)
+        DispatchQueue.main.asyncAfter(deadline: .now() + SlideShow.coverTime) { [weak self] in
+            guard let self = self, self.crossfade?.id == id else { return }
+            self.changeOver(animated: true)
+        }
+    }
+
+    /// Second step: the print takes the new picture at its own size beneath the copy and fades it in, the copy fades
+    /// out; both in their own rounded frames, neither changes its size.
+    private func changeOver(animated: Bool) {
+        guard var c = crossfade, !c.swapped else { return }
+        c.swapped = true
+        crossfade = c
+        let view = item.view
+        let layer = view.showSlide(c.image, aspect: c.aspect)
+        item.hang(aspect: c.to.own ? nil : c.aspect, top: c.top)
+        current = c.to
+        count += 1
+        view.kenBurns(layer, KenBurns.move(count, width: item.rec.width, height: item.photoHeight),
+                      duration: c.fade + interval + c.fade)
+        item.owner?.refreshGroupFrame()
+        guard animated else { view.settleSlides(); return }
+        view.fadeIn(layer, over: c.fade)
+        if let copy = overlay.contentView?.layer?.sublayers?.first {
+            let o = SlideFade.outgoing
+            let a = CABasicAnimation(keyPath: "opacity")
+            a.fromValue = 1
+            a.toValue = 0
+            a.duration = c.fade
+            a.timingFunction = CAMediaTimingFunction(controlPoints: Float(o.0), Float(o.1), Float(o.2), Float(o.3))
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            copy.opacity = 0
+            copy.add(a, forKey: "fade")
+            CATransaction.commit()
+        }
+        let id = c.id
+        DispatchQueue.main.asyncAfter(deadline: .now() + c.fade) { [weak self] in
+            guard let self = self, self.crossfade?.id == id else { return }
+            self.finish()
+        }
+    }
+
+    /// The crossfade is over (or cut short): the new picture alone at full strength, the overlay gone; then the next
+    /// picture is due.
+    private func finish() {
+        guard let c = crossfade else { return }
+        if !c.swapped { changeOver(animated: false) }
+        crossfade = nil
+        item.view.settleSlides()
+        hideOverlay()
+        if let done = c.done { done() } else if running { schedule(after: interval) }
+    }
+
+    private func hideOverlay() {
+        overlay.orderOut(nil)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        overlay.contentView?.layer?.sublayers?.forEach { $0.removeFromSuperlayer() }
+        CATransaction.commit()
+    }
+
+    /// A running crossfade ends at once (before a drag, when the print hides).
+    func settle() { if crossfade != nil { finish() } }
+
+    /// The own picture at once and still - cropping works on it (AppDelegate.startCrop); the slideshow goes on later.
+    func showOwnNow() {
+        settle()
+        if !current.own {
+            let top = item.topMiddle
+            item.view.showSlide(nil, aspect: item.ownAspect)
+            item.view.settleSlides()
+            item.hang(aspect: nil, top: top)
+            current = SlideSource(key: item.rec.id, path: item.rec.path, crop: nil, own: true)
+        }
+        item.view.stillKenBurns(item.view.ownBox)
+    }
+
+    /// The source or the order changed (PhotoItem.setSlideshow): a new round, the folder looked up anew.
+    func sourceChanged() {
+        if folderAccess { folderURL?.stopAccessingSecurityScopedResource() }
+        folderURL = nil
+        folderResolved = false
+        folderAccess = false
+        shown = [current.key]
+        ticket += 1                                   // a picture on its way from the old source is dropped
+        if running, crossfade == nil { schedule(after: 2) }   // the new source shows soon
+    }
+
+    /// The slideshow ends: the own picture comes back - with a crossfade while someone sees the print, else at once.
+    func end(now: Bool) {
+        guard !isEnding else { if now { settle() }; return }
+        ticket += 1
+        settle()
+        timer?.invalidate()
+        timer = nil
+        due = nil
+        isEnding = true
+        let own = SlideSource(key: item.rec.id, path: item.rec.path, crop: nil, own: true)
+        if !now, running, !current.own {
+            transition(to: own, image: nil, aspect: item.ownAspect) { [weak self] in self?.teardown() }
+        } else {
+            teardown()
+        }
+    }
+
+    private func teardown() {
+        crossfade = nil
+        timer?.invalidate()
+        timer = nil
+        hideOverlay()
+        NotificationCenter.default.removeObserver(self)
+        let top = item.topMiddle
+        item.view.endSlides()
+        item.hang(aspect: nil, top: top)
+        if folderAccess { folderURL?.stopAccessingSecurityScopedResource() }
+        folderAccess = false
+        item.slideshowEnded()
+    }
+
+    // MARK: pictures
+
+    /// The chosen folder, opened once per source (its bookmark first, so it can be read after a restart). nil: the
+    /// slideshow shows the desk's pictures.
+    private func folder() -> URL? {
+        guard let s = item.rec.slideshow, let path = s.folder else { return nil }
+        if folderResolved { return folderURL }
+        folderResolved = true
+        var url = URL(fileURLWithPath: path, isDirectory: true)
+        if let data = s.bookmark {
+            var stale = false
+            if let u = try? URL(resolvingBookmarkData: data, options: [.withSecurityScope, .withoutUI], relativeTo: nil,
+                                bookmarkDataIsStale: &stale) {
+                url = u
+                folderAccess = u.startAccessingSecurityScopedResource()
+            } else if let u = try? URL(resolvingBookmarkData: data, options: [.withoutUI], relativeTo: nil,
+                                       bookmarkDataIsStale: &stale) {
+                url = u
+            }
+            if stale, let fresh = SlideShow.bookmark(url) { item.refreshFolderBookmark(fresh, path: url.path) }
+        }
+        folderURL = url
+        return url
+    }
+
+    /// A bookmark of the folder Doc chose: security-scoped if macOS gives one, else a plain one.
+    static func bookmark(_ url: URL) -> Data? {
+        (try? url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil))
+            ?? (try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil))
+    }
+
+    /// The picture files directly in `url` (jpg, jpeg, png, heic; SlidePick.isPicture).
+    static func pictures(in url: URL) -> [SlideSource] {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: url.path)) ?? []
+        return names.filter(SlidePick.isPicture).map { n in
+            let p = url.appendingPathComponent(n).path
+            return SlideSource(key: p, path: p, crop: nil, own: false)
+        }
+    }
+
+    /// The picture at `path`, turned upright, cut to `crop` (fractions, y from the bottom as CropRect), decoded only as
+    /// large as `pixelsAcross` pixels across the cut need - not the camera's full 4032 pixels.
+    static func decode(_ path: String, crop: CGRect?, pixelsAcross: Double) -> CGImage? {
+        guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+              var pw = (props[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue,
+              var ph = (props[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue, pw > 0, ph > 0 else { return nil }
+        if let o = (props[kCGImagePropertyOrientation] as? NSNumber)?.intValue, o >= 5 { swap(&pw, &ph) }   // turned
+        let cut = crop ?? CGRect(x: 0, y: 0, width: 1, height: 1)
+        let wholeW = pixelsAcross / Double(max(cut.width, 0.05))          // the whole picture's width the cut needs
+        let longest = min(max(pw, ph), wholeW * max(pw, ph) / pw)
+        let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                     kCGImageSourceCreateThumbnailWithTransform: true,
+                                     kCGImageSourceShouldCacheImmediately: true,
+                                     kCGImageSourceThumbnailMaxPixelSize: max(64, Int(longest.rounded(.up)))]
+        guard let img = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
+        guard crop != nil else { return img }
+        let w = Double(img.width), h = Double(img.height)
+        let r = CGRect(x: Double(cut.minX) * w, y: (1 - Double(cut.maxY)) * h,            // CGImage counts y from the top
+                       width: Double(cut.width) * w, height: Double(cut.height) * h).integral
+        return img.cropping(to: r) ?? img
     }
 }
 
@@ -1288,12 +2011,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// The print shows now: "Fotos zeigen" on, Doc at the Mac, and a screen it may show on (ShowRule): a loose print
     /// only with the LG, a pinned one on its own screen - without the LG only one pinned to the Mac's own display.
-    private func shows(_ item: PhotoItem) -> Bool { shown && present && item.canShow(lg: home != nil) }
+    /// While a print is a slideshow, it alone shows (Doc, 10.12.2026: "Wenn wir in dem Modus sind, dass die Bilder
+    /// geloopt werden, sollen natürlich die anderen nicht sichtbar sein, sondern nur das in der Mitte."): every other
+    /// print only hides - its place, size and cut stay in photos.json - and comes back when the slideshow ends.
+    private func showsInMode(_ item: PhotoItem) -> Bool {
+        ShowRule.showsInMode(isSlideshow: item.rec.slideshow != nil, anySlideshow: items.contains { $0.rec.slideshow != nil })
+    }
+
+    private func shows(_ item: PhotoItem) -> Bool {
+        shown && present && item.canShow(lg: home != nil) && showsInMode(item)
+    }
 
     /// Something can show somewhere: the LG is there, or a print pinned to the Mac's own display has its screen
-    /// (04.12.2026). Only then is DocHere's camera asked for; without either, as before, no camera at all.
+    /// (04.12.2026). Only then is DocHere's camera asked for; without either, as before, no camera at all. A print
+    /// resting for a slideshow does not count (without the LG the camera stays off then).
     private var deskThere: Bool {
-        ShowRule.anyCanShow(lg: home != nil, prints: items.map { (tie: $0.tie, ownScreen: $0.pinScreen != nil) })
+        ShowRule.anyCanShow(lg: home != nil, prints: items.filter(showsInMode).map { (tie: $0.tie, ownScreen: $0.pinScreen != nil) })
     }
 
     /// The one screen the photos live on (15.11.2026, Doc: "dass die nur gezeigt werden, wenn der LG dran ist, nicht auf
@@ -1334,6 +2067,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         for rec in store.recs {
             if let item = PhotoItem(rec: rec, owner: self, visible: false) { items.append(item) }
         }
+        measurePictures()   // which prints are photos, for a slideshow of the desk's pictures
         save()   // drops records whose file has gone
         placeAll()   // every print to its place on the LG, a pinned one on its own screen; the rest hidden without the LG
         publishMenu()
@@ -1441,12 +2175,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let n = self.items.count
         let fotos = n == 1 ? "1 Foto" : "\(n) Fotos"
-        let mac = home == nil ? self.items.filter { $0.canShow(lg: false) }.count : 0   // pinned to the MacBook, LG gone
+        let mac = home == nil ? self.items.filter { $0.canShow(lg: false) && showsInMode($0) }.count : 0   // pinned to the MacBook, LG gone
+        let resting = self.items.filter { !showsInMode($0) }.count       // hidden while a slideshow runs
         let status = n == 0 ? "kein Foto abgelegt"
                    : !shown ? "\(fotos) ausgeblendet"
                    : home == nil && mac == 0 ? "\(fotos) – nur am LG-Monitor"
                    : !present ? "\(fotos) – nur sichtbar, wenn du da bist"
                    : home == nil ? "\(mac) angepinnt am MacBook, \(n - mac) nur am LG"
+                   : resting > 0 ? "Diashow – \(resting) weitere Fotos ruhen"
                    : "\(fotos) auf dem Schreibtisch"
         bar.publish(status: status, items: items)
     }
@@ -1485,10 +2221,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // A photo added while the desk is hidden stays hidden too: hiding is for privacy.
             if let item = PhotoItem(rec: rec, owner: self, visible: false) {
                 items.append(item)
+                // Pinned from the start, to the screen it lands on (Doc, 06.12.2026: "ein Bild auf Desktop abgelegt mit
+                // Docfoto ... ungepinnt, weil nicht auf dem Mac-Bildschirm sichtbar. Kann man das bitte per Default
+                // pinnen?"). No screen found: it stays loose as before. Right click "Anpinnen" lets it go again.
+                item.setPinned(true)
                 if shows(item) { item.setVisible(true) }
             }
         }
         save()
+        measurePictures()    // a new photo joins a slideshow of the desk's pictures
         publishMenu()
     }
 
@@ -1501,7 +2242,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// screen under the mouse. Several pictures from one dialog line up one after another.
     private func newSpot(width w: Double, height h: Double) -> NSPoint {
         let gap = 24.0
-        if let last = items.last(where: { !$0.isPinned }) {     // not beside a print pinned to another screen
+        // Beside a print that shows on a connected screen now (Doc, 06.12.2026: the new print landed beside a loose one
+        // at LG coordinates, off the Mac's screen): with the LG one on the LG (loose or pinned there), without it one
+        // pinned to the Mac's own display - never beside a print pinned to another screen.
+        let lgOn = home != nil
+        let homeID = home.flatMap(PinScreens.displayID)      // compared by display id, not by NSScreen instance
+        let anchor = items.last { lgOn ? (!$0.isPinned || ($0.pinScreen.flatMap(PinScreens.displayID).map { $0 == homeID } ?? false))
+                                       : ($0.pinScreen != nil && $0.canShow(lg: false)) }
+        if let last = anchor {
             // The window is the photo plus shadowPad on every side.
             let f = last.window.frame.insetBy(dx: shadowPad, dy: shadowPad)
             let vis = (NSScreen.screens.first { $0.frame.contains(NSPoint(x: f.midX, y: f.midY)) }
@@ -1513,7 +2261,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return NSPoint(x: f.midX + 34, y: f.midY - 28)
         }
         let mouse = NSEvent.mouseLocation
-        let vis = (home ?? NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) }
+        let builtin = NSScreen.screens.first { PinScreens.displayID($0).map { CGDisplayIsBuiltin($0) != 0 } ?? false }
+        let vis = (home ?? (lgOn ? nil : builtin) ?? NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) }
                    ?? NSScreen.main)?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         return NSPoint(x: vis.midX, y: vis.midY)
     }
@@ -1619,6 +2368,51 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         pinItem.state = pinned.count == n ? .on : pinned.isEmpty ? .off : .mixed
         if let p = item.rec.pin { pinItem.toolTip = "Angepinnt an: \(p.name)" }
         menu.addItem(pinItem)
+        // the slideshow (Doc, 10.12.2026), one print at a time; its settings while it is one
+        if !several {
+            let slides = entry("Diashow", #selector(menuSlideshow(_:)))
+            slides.state = item.rec.slideshow != nil ? .on : .off
+            menu.addItem(slides)
+            if let s = item.rec.slideshow {
+                let sub = NSMenu()
+                sub.autoenablesItems = false
+                let desk = entry("Fotos auf dem Schreibtisch", #selector(menuSlideDesk(_:)))
+                desk.state = s.folder == nil ? .on : .off
+                sub.addItem(desk)
+                if let f = s.folder {
+                    let folder = entry("Ordner „\((f as NSString).lastPathComponent)“", #selector(menuSlideFolder(_:)))
+                    folder.state = .on
+                    folder.toolTip = f
+                    sub.addItem(folder)
+                }
+                sub.addItem(entry("Diashow-Ordner wählen …", #selector(menuSlideFolder(_:))))
+                // which of the resting prints come in (photos by themselves, SlidePick), each with a little picture
+                if s.folder == nil {
+                    let pick = NSMenu()
+                    pick.autoenablesItems = false
+                    for it in items where it !== item {
+                        let e = entry(slideLabel(it), #selector(menuInSlides(_:)))
+                        e.representedObject = it.rec.id
+                        e.state = inSlides(it) ? .on : .off
+                        e.image = thumbnail(it.rec.path)
+                        pick.addItem(e)
+                    }
+                    let pickItem = NSMenuItem(title: "Bilder der Diashow", action: nil, keyEquivalent: "")
+                    pickItem.submenu = pick
+                    pickItem.isEnabled = !pick.items.isEmpty
+                    sub.addItem(pickItem)
+                }
+                sub.addItem(.separator())
+                let shuffle = entry("Zufällige Reihenfolge", #selector(menuSlideShuffle(_:)))
+                shuffle.state = s.byName == true ? .off : .on
+                sub.addItem(shuffle)
+                sub.addItem(.separator())
+                sub.addItem(entry("Nächstes Bild", #selector(menuSlideNext(_:)), enabled: item.window.isVisible))
+                let subItem = NSMenuItem(title: "Diashow-Einstellungen", action: nil, keyEquivalent: "")
+                subItem.submenu = sub
+                menu.addItem(subItem)
+            }
+        }
         menu.addItem(.separator())
         menu.addItem(entry("Original öffnen", #selector(menuOpen(_:))))
         menu.addItem(entry(several ? "\(n) Fotos vom Schreibtisch nehmen" : "Vom Schreibtisch nehmen", #selector(menuRemove(_:))))
@@ -1642,7 +2436,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if cropItem === item { endCrop() } else { startCrop(item) }
     }
 
-    @objc func menuResetCrop(_ sender: NSMenuItem) { change { menuClicked?.resetCrop() } }
+    @objc func menuResetCrop(_ sender: NSMenuItem) {
+        menuClicked?.slideshow?.showOwnNow()      // a slideshow's own picture is the one cropped
+        change { menuClicked?.resetCrop() }
+    }
 
     /// Pins every target to the screen it lies on - or, when all of them are pinned already, lets them go. One step for ⌘Z.
     @objc func menuPin(_ sender: NSMenuItem) {
@@ -1655,6 +2452,121 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         applyVisibility()       // without the LG a print let go is a loose one again and hides until the LG is back
     }
 
+    // MARK: slideshow (Doc, 10.12.2026), see SlideShow
+
+    /// Which pictures were measured for text (textShare(of:)), by path; measured once per picture and start.
+    private var textShares: [String: Double] = [:]
+    private var measuring: Set<String> = []
+    private let measureQueue = DispatchQueue(label: "de.docalvers.deskphoto.measure", qos: .utility)
+
+    /// Measures, one after another and away from the main thread, how much text each print's picture holds - only
+    /// while some print is a slideshow.
+    func measurePictures() {
+        guard items.contains(where: { $0.rec.slideshow != nil }) else { return }
+        for path in Set(items.map { $0.rec.path }) where textShares[path] == nil && !measuring.contains(path) {
+            measuring.insert(path)
+            measureQueue.async {
+                let share = textShare(of: path) ?? 1          // unreadable: not taken
+                DispatchQueue.main.async { [weak self] in
+                    self?.textShares[path] = share
+                    self?.measuring.remove(path)
+                }
+            }
+        }
+    }
+
+    /// Whether `item`'s picture comes in a slideshow of the desk's pictures (SlidePick.include).
+    private func inSlides(_ item: PhotoItem, for show: PhotoItem? = nil) -> Bool {
+        SlidePick.include(own: item === show, choice: item.rec.inSlides, cutOut: item.borderless,
+                          textShare: textShares[item.rec.path])
+    }
+
+    /// The desk's pictures for the slideshow of `show` (Doc, 10.12.2026: "die Bilder auf dem Schreibtisch" - the other
+    /// prints, photos yes, pure screenshots no), each with its print's cut; `show`'s own picture always.
+    func deskSlides(for show: PhotoItem) -> [SlideSource] {
+        items.filter { inSlides($0, for: show) }.map { it in
+            SlideSource(key: it.rec.id, path: it.rec.path, crop: it.isCropped ? it.crop : nil, own: it === show)
+        }
+    }
+
+    /// On: this print alone shows and changes its pictures, the others rest; off: they all come back at their places.
+    @objc func menuSlideshow(_ sender: NSMenuItem) {
+        guard let item = menuClicked else { return }
+        item.setSlideshow(item.rec.slideshow == nil ? SlideshowRec() : nil)
+        clearSelection()     // a selected slideshow holds its picture; on, it starts at once
+        request()            // without the LG the camera may no longer (or again) be needed
+        applyVisibility()
+    }
+
+    /// A print's name in the list "Bilder der Diashow": its kind and the day it was taken, from the file name
+    /// ("pxl_20261113_…" → "Foto vom 13.11.2026"); else the file name.
+    private func slideLabel(_ item: PhotoItem) -> String {
+        let name = ((item.rec.path as NSString).lastPathComponent as NSString).deletingPathExtension
+        let photo = !item.borderless && (textShares[item.rec.path] ?? 1) < SlidePick.textShareMax
+        let kind = photo ? "Foto" : "Screenshot"
+        for pattern in ["(20\\d\\d)(\\d\\d)(\\d\\d)", "(20\\d\\d)-(\\d\\d)-(\\d\\d)"] {
+            if let m = name.range(of: pattern, options: .regularExpression) {
+                let digits = name[m].filter(\.isNumber)
+                let y = digits.prefix(4), mo = digits.dropFirst(4).prefix(2), d = digits.dropFirst(6).prefix(2)
+                return "\(kind) vom \(d).\(mo).\(y)"
+            }
+        }
+        return name
+    }
+
+    /// Small pictures for the list "Bilder der Diashow", made once per picture.
+    private var thumbnails: [String: NSImage] = [:]
+    private func thumbnail(_ path: String) -> NSImage? {
+        if let t = thumbnails[path] { return t }
+        let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageIfAbsent: true,
+                                     kCGImageSourceCreateThumbnailWithTransform: true,
+                                     kCGImageSourceThumbnailMaxPixelSize: 128]
+        guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary), cg.height > 0 else { return nil }
+        let h: CGFloat = 40, w = min(72, h * CGFloat(cg.width) / CGFloat(cg.height))
+        let t = NSImage(cgImage: cg, size: NSSize(width: w, height: w * CGFloat(cg.height) / CGFloat(cg.width)))
+        thumbnails[path] = t
+        return t
+    }
+
+    @objc func menuSlideDesk(_ sender: NSMenuItem) {
+        guard let item = menuClicked, var s = item.rec.slideshow, s.folder != nil else { return }
+        s.folder = nil
+        s.bookmark = nil
+        item.setSlideshow(s)
+    }
+
+    /// A folder for the slideshow: from then on its pictures, at random or by name, instead of the desk's.
+    @objc func menuSlideFolder(_ sender: NSMenuItem) {
+        guard let item = menuClicked, var s = item.rec.slideshow else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Wählen"
+        panel.message = "Ordner mit Fotos für die Diashow (jpg, png, heic)"
+        if let f = s.folder { panel.directoryURL = URL(fileURLWithPath: f, isDirectory: true) }
+        NSApp.activate(ignoringOtherApps: true)
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        s.folder = url.path
+        s.bookmark = SlideShow.bookmark(url)
+        item.setSlideshow(s)
+    }
+
+    @objc func menuSlideShuffle(_ sender: NSMenuItem) {
+        guard let item = menuClicked, var s = item.rec.slideshow else { return }
+        s.byName = s.byName == true ? nil : true
+        item.setSlideshow(s)
+    }
+
+    @objc func menuSlideNext(_ sender: NSMenuItem) { menuClicked?.slideshow?.advance(force: true) }
+
+    /// One print's picture in or out of the slideshow of the desk's pictures (list "Bilder der Diashow").
+    @objc func menuInSlides(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? String, let it = items.first(where: { $0.rec.id == id }) else { return }
+        it.setInSlides(!inSlides(it))
+    }
+
     // MARK: cropping (Doc, 22.11.2026: "wie bei PowerPoint dann so Crop-Ecken"); see PhotoView.cropping
 
     private weak var cropItem: PhotoItem?        // the print being cropped, if any - never more than one
@@ -1663,6 +2575,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func startCrop(_ item: PhotoItem) {
         if cropItem !== item { endCrop() }
         selectOnly(item)
+        item.slideshow?.showOwnNow()      // a slideshow crops its own picture; it waits while the crop is open
         cropItem = item
         item.setCropping(true)
     }
@@ -1736,6 +2649,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         save()
         gone.forEach { trashOwnCopy($0.rec.path) }
         refreshGroupFrame()
+        if gone.contains(where: { $0.rec.slideshow != nil }) { request(); applyVisibility() }   // the others come back
         publishMenu()
     }
 

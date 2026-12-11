@@ -23,6 +23,12 @@ enum ShowRule {
         }
     }
 
+    /// Whether a print may show while slideshows run: a slideshow print yes, any other only while there is no slideshow
+    /// at all - it rests, hidden at its place (Doc, 10.12.2026: "Wenn wir in dem Modus sind, dass die Bilder geloopt
+    /// werden, sollen natürlich die anderen nicht sichtbar sein, sondern nur das in der Mitte."). Comes on top of
+    /// canShow: a slideshow print that lives on the LG still shows only with the LG.
+    static func showsInMode(isSlideshow: Bool, anySlideshow: Bool) -> Bool { isSlideshow || !anySlideshow }
+
     /// Whether anything can show anywhere - only then is DocHere's camera asked for. With the LG always (as before,
     /// even with no print yet); without it only while a print pinned to the Mac's own display has its screen.
     static func anyCanShow(lg: Bool, prints: [(tie: PrintTie, ownScreen: Bool)]) -> Bool {

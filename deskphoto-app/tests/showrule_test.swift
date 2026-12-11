@@ -40,6 +40,19 @@ enum ShowRuleTest {
         check(!ShowRule.anyCanShow(lg: false, prints: [(.pinnedElsewhere, true)]),
               "a print pinned to a further monitor does not ask for the camera without the LG")
 
+        // A slideshow running (Doc, 10.12.2026): only the slideshow print shows, the others rest
+        check(ShowRule.showsInMode(isSlideshow: false, anySlideshow: false), "no slideshow: every print as before")
+        check(ShowRule.showsInMode(isSlideshow: true, anySlideshow: true), "slideshow on: the slideshow print shows")
+        check(!ShowRule.showsInMode(isSlideshow: false, anySlideshow: true), "slideshow on: every other print rests")
+        let slideOnLG = ShowRule.canShow(.loose, ownScreen: false, lg: false)
+            && ShowRule.showsInMode(isSlideshow: true, anySlideshow: true)
+        let macPinnedRests = ShowRule.canShow(.pinnedToMac, ownScreen: true, lg: false)
+            && ShowRule.showsInMode(isSlideshow: false, anySlideshow: true)
+        check(!slideOnLG && !macPinnedRests,
+              "MacBook alone, slideshow on: the slideshow (on the LG) hides, the print pinned to the MacBook rests too")
+        check(!ShowRule.anyCanShow(lg: false, prints: []),
+              "MacBook alone, slideshow on: nothing left to show, so no camera (only showing prints are passed)")
+
         print(failures == 0 ? "all passed" : "\(failures) failed")
         if failures > 0 { exit(1) }
     }
