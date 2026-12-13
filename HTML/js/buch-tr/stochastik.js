@@ -69,6 +69,13 @@ window.BuchTR && BuchTR.add('stochastik', {
         'Mengendiagramm der Ereignisse A und B': 'A ve B olaylarının Venn şeması', 'Die Zahlen, die in beiden Ereignissen liegen.': 'İki olayda da bulunan sayılar.',
         '$A$ bearbeiten': '$A$ düzenle', '$B$ bearbeiten': '$B$ düzenle',
         'gerade · Vielfaches von 3': "çift · 3'ün katı", 'Primzahl · größer als 6': "asal sayı · 6'dan büyük",
+        // urne: torba (urn), sıralı / sırasız (with / without order); "mit/ohne Zurücklegen" are tr-1 words
+        'Kugeln $n$': 'Top sayısı $n$', 'Ziehungen $k$': 'Çekiliş sayısı $k$',
+        'n kleiner': 'n azalt', 'n größer': 'n artır', 'k kleiner': 'k azalt', 'k größer': 'k artır',
+        'mit Reihenfolge': 'sıralı', 'ohne Reihenfolge': 'sırasız', 'Reihenfolge': 'Sıra', 'Zurücklegen': 'Geri koyma',
+        'Einmal ziehen': 'Bir kez çek', 'URNE': 'TORBA',
+        // pascal
+        '$n$ (Zeile)': '$n$ (satır)', '$k$ (Stelle)': '$k$ (sıra)', 'Pascalsches Dreieck bis zur Zeile 10': '10. satıra kadar Pascal üçgeni',
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -121,6 +128,16 @@ window.BuchTR && BuchTR.add('stochastik', {
         [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ ve $B$ <b>ayrıktır</b> ($A \\cap B = \\emptyset$), hiçbir şey iki kez sayılmaz.'],
         ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$: Olaylar <b>ayrıktır</b>, birlikte gerçekleşemezler.'],
         ['Regel von de Morgan: $', 'De Morgan kuralı: $'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. Diğer tarafı seç ve karşılaştır: Aynı kümedir.'],
+        // urne: the four basic cases (the examples with their numbers are rules below)
+        ['Variation mit Wiederholung', 'Tekrarlı sıralı seçim'], ['Permutation (alle Kugeln, mit Reihenfolge)', 'Permütasyon (bütün toplar, sıralı)'],
+        ['Variation ohne Wiederholung', 'Tekrarsız sıralı seçim'], ['Kombination ohne Wiederholung', 'Tekrarsız kombinasyon'],
+        ['Kombination mit Wiederholung', 'Tekrarlı kombinasyon'], ['</b> · Beispiel: ', '</b> · örnek: '], ['Anzahl der Möglichkeiten: ', 'Durum sayısı: '],
+        ['Gezogen: <b>', 'Çekilen: <b>'], ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', 'Çıktılar sıralı diziler $(\\ldots)$ olarak: Sıra önemlidir.'],
+        ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', 'Çıktılar kümeler $\\{\\ldots\\}$ olarak: Sıra önemli değildir.'],
+        [' Genau dafür gibt es die Formel.', ' Formül tam bunun için var.'],
+        // pascal
+        ['Summenregel (grün umrandet): $', 'Toplama kuralı (yeşil çerçeveli): $'], ['Symmetrie (gestrichelt): $', 'Simetri (kesikli): $'],
+        ['Die Mitte der Zeile: $', 'Satırın ortası: $'], ['}$ ist hier sein eigenes Spiegelbild.', '}$ burada kendisinin ayna görüntüsüdür.'],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -174,6 +191,18 @@ window.BuchTR && BuchTR.add('stochastik', {
         [/\\overline\{([A-Z]) \\(cup|cap) ([A-Z])\}/g, (m, a, op, b) => '(' + a + ' \\' + op + ' ' + b + ")'"],
         // venn: the sets of numbers {2;\,4;\,6} → {2, 4, 6}
         [/\\\{(\d+(?:;\\,\d+)+)\\\}/g, (m, s) => '\\{' + s.split(';\\,').join(', ') + '\\}'],
+        // urne: the examples with their numbers, in Turkish word order
+        [/ein Zahlenschloss mit (\d+) Rädern zu je (\d+) Ziffern/g, (m, k, n) => 'her birinde ' + n + ' rakam olan ' + k + ' çarklı bir şifreli kilit'],
+        [/(\d+) Personen stellen sich in eine Reihe/g, (m, n) => n + ' kişi bir sıraya diziliyor'],
+        [/ein Siegerpodest: (\d+) von (\d+) Startern auf die Plätze 1 bis (\d+)/g, (m, k, n, p) => 'bir ödül kürsüsü: ' + n + ' yarışmacıdan ' + k + ' kişi ' + (p === '1' ? '1. sıraya' : '1.–' + p + '. sıralara')],
+        [/Lotto: (\d+) aus (\d+) Zahlen, die Reihenfolge der Ziehung zählt nicht/g, (m, k, n) => 'loto: ' + n + ' sayıdan ' + k + ' tanesi, çekiliş sırası önemli değil'],
+        [/(\d+) Kugeln Eis aus (\d+) Sorten, eine Sorte darf mehrfach vorkommen/g, (m, k, n) => n + ' çeşitten ' + k + ' top dondurma, bir çeşit birden çok kez seçilebilir'],
+        [/(\d{1,3}(?:\.\d{3})*) Möglichkeiten sind zu viele zum Auflisten\./g, '$1 durum listelemek için çok fazla.'],
+        // urne: the outcomes as tuples and sets with a comma, (1, 2) and {1, 2}
+        [/(class="ur-chip[^"]*">|Gezogen: <b>)([({])([\d; ]+)([)}])/g, (m, a, o, s, c) => a + o + s.replace(/; /g, ', ') + c],
+        // pascal: "so many ways to choose k of n" and the symmetry, in Turkish word order
+        [/: So viele Möglichkeiten gibt es, \$(\d+)\$ aus \$(\d+)\$ auszuwählen\./g, (m, k, n) => ': $' + n + '$ elemandan $' + k + '$ tanesini seçmenin bu kadar yolu vardır.'],
+        [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$, çünkü $' + k + '$ tanesini seçmek $' + r + '$ tanesini dışarıda bırakmak demektir.'],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
