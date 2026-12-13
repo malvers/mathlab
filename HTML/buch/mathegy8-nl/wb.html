@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 8 · Hoofdstuk K · Simulatie met toevalsgetallen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Toevalsgetallen, monte-carlomethode, geitenprobleem, spaarplaatjes. Hoofdstuk K van het interactieve leerboek Wiskunde · Gymnasium 8: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK K · KEUZEDEEL</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK K · KEUZEDEEL 3 · MEI · JUNI</p>
+            <h1>Simulatie met toevalsgetallen</h1>
+            <p class="b-hero-lead">Hoeveel zakjes moet je kopen tot een spaaralbum vol is? Moet je bij het geitenprobleem van deur wisselen? Hoe groot is $\pi$?
+                Sommige vragen zijn moeilijk uit te rekenen, maar makkelijk uit te proberen, en wel duizend keer in één seconde. Je leert <b>toevalsgetallen</b> te maken,
+                kansexperimenten met <b>dezelfde structuur</b> te bouwen en met de <b>monte-carlomethode</b> te simuleren.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">MONTE CARLO</span><span class="b-chip">GEITENPROBLEEM</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="mcpi8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>toevalsgetallen</b> maken met dobbelstenen, raderen van fortuin, vazen, tabellen en de computer</li>
+                <li>kansexperimenten met <b>dezelfde structuur</b> bedenken, uitvoeren en analyseren</li>
+                <li>met simulaties vragen beantwoorden die moeilijk uit te rekenen zijn: $\pi$, geitenprobleem, spaaralbum</li>
+                <li>een <b>beeld</b> krijgen van waar er tegenwoordig overal wordt gesimuleerd</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="1/6" data-ph="breuk"><p class="b-q-text">$P(6)$ bij een dobbelsteen?</p><div class="b-sol"><p>Eén van zes getallen.</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="kommagetal"><p class="b-q-text">Welk deel is 250 van 1000?</p><div class="b-sol"><p>$\tfrac{250}{1000}$</p></div></div>
+            <div class="b-q" data-ans="3,14" data-ph="kommagetal"><p class="b-q-text">Geef $\pi$ in twee decimalen.</p><div class="b-sol"><p>$\pi = 3{,}14159\ldots$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-ph="breuk"><p class="b-q-text">Achter een van drie deuren staat een prijs. Hoe groot is de kans dat je de goede deur kiest als je toevallig kiest?</p><div class="b-sol"><p>Eén van drie.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">REGENDRUPPELS</div>
+            <div class="b-text"><p>Teken een vierkant en daarin een kwartcirkel om een hoekpunt. Gooi rijstkorrels willekeurig op het blad en tel hoeveel er in de kwartcirkel terechtkomen en hoeveel in het vierkant.</p>
+                <ul><li>Wat heeft de verhouding met $\pi$ te maken?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">SPAARKOORTS</div>
+            <div class="b-text"><p>Een album heeft 6 plaatjes, elk zakje bevat er één. Speel het na met een dobbelsteen: hoe vaak moeten jullie gooien tot elk getal een keer is gevallen?</p>
+                <ul><li>Verzamel de uitkomsten van de hele klas. Hoeveel worpen zijn het gemiddeld?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DRIE BEKERS</div>
+            <div class="b-text"><p>Onder een van drie bekers ligt een munt. Eén persoon weet waar. Jullie kiezen een beker, daarna tilt zij een andere, lege beker op. Blijven jullie bij je keuze of wisselen jullie?</p>
+                <ul><li>Speel 20 rondes met en 20 zonder wisselen. Wat valt jullie op?</li></ul></div>
+            <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FALLING PI</span><span class="b-lab-what">Punten regenen in een vierkant (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Toevalsgetallen en monte carlo" data-toc-k="1" data-toc-short="1 Monte Carlo">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">CAS · 4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Toevalsgetallen en experimenten met dezelfde structuur</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een dobbelsteen is een toevalsgenerator voor de getallen 1 tot en met 6. Een rad van fortuin met 10 vakken levert de cijfers 0 tot en met 9.
+                De computer maakt zulke getallen in een paar seconden. Daarmee kun je elk kansexperiment naspelen dat dezelfde <b>structuur</b> heeft:
+                een munt gedraagt zich als „het toevalscijfer is even”.</p></div></div>
+            <div class="b-text"><p>Ook $\pi$ kun je zo schatten. Een kwartcirkel met straal 1 heeft de oppervlakte $\tfrac{\pi}{4} \approx 0{,}785$, het vierkant eromheen de oppervlakte 1.
+                Vallen er heel veel punten willekeurig in het vierkant, dan komt ongeveer $\tfrac{\pi}{4}$ deel ervan in de kwartcirkel terecht. Keer 4 geeft dat een schatting voor $\pi$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · SIMULEREN</div>
+                <div class="b-text">
+                    <p>Bij een kansexperiment bouw je een experiment met <b>dezelfde structuur</b>: evenveel uitkomsten met dezelfde kansen, maar makkelijker uit te voeren.</p>
+                    <p><b>Toevalsgetallen</b> krijg je met een dobbelsteen, een rad van fortuin, een vaas, tabellen en de computer, in het CAS bijvoorbeeld <code>randInt(1,6)</code>, in een spreadsheet <code>=ASELECTTUSSEN(1;6)</code>.</p>
+                    <p>Veel herhalingen geven een <b>relatieve frequentie</b> die de gezochte kans schat. Dat heet de <b>monte-carlomethode</b>.</p>
+                    <p>Meer herhalingen maken de schatting betrouwbaarder, maar nooit helemaal precies.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Schijntoeval:</b> een computer kan niet dobbelen. Hij berekent getallen met een formule die er zo door elkaar uitzien alsof ze toevallig zijn.</p>
+            <p class="b-note"><b>Oppervlakte van een cirkel:</b> een cirkel met straal $r$ heeft de oppervlakte $\pi r^2$. Meer daarover in klas 9.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · TOEVALSCIJFERS ALS MUNT EN DOBBELSTEEN</div>
+        <p class="b-help" style="margin:0 0 12px">Lees de tabel als munt of als dobbelsteen. Met „Nieuwe tabel” krijg je nieuwe toevalscijfers.</p>
+        <div data-widget="ziffern8"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · π UIT DE REGEN</div>
+        <p class="b-help" style="margin:0 0 12px">Laat punten willekeurig in het vierkant vallen. Gele punten liggen in de kwartcirkel. Hoeveel punten heb je nodig voor twee goede decimalen?</p>
+        <div data-widget="mcpi8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · DEZELFDE STRUCTUUR</div>
+            <div class="b-text"><p>Bouw met de toevalscijfers 0 tot en met 9 experimenten met dezelfde structuur: a) een munt &nbsp; b) een dobbelsteen &nbsp; c) een worp bij basketbal die in 70% van de gevallen raak is</p></div>
+            <div class="b-sol"><p>a) even cijfer: kop, oneven: munt &nbsp; b) de cijfers 1 tot en met 6 gebruiken, 0, 7, 8, 9 overslaan</p>
+                <p>c) <span class="b-res">cijfers 0 tot en met 6: raak, 7 tot en met 9: mis</span>, want 7 van de 10 cijfers is 70%.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · π SCHATTEN</div>
+            <div class="b-text"><p>Van 1000 toevalspunten in het vierkant liggen er 791 in de kwartcirkel. Welke benadering voor $\pi$ volgt daaruit?</p></div>
+            <div class="b-sol"><p>Deel $\tfrac{791}{1000} = 0{,}791 \approx \tfrac{\pi}{4}$, dus <span class="b-res">$\pi \approx 4 \times 0{,}791 = 3{,}164$</span>.</p>
+                <p>De tweede decimaal klopt nog niet. Voor meer nauwkeurigheid heb je heel veel punten nodig.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hoe simuleer je met toevalscijfers a) een rad van fortuin met 5 even grote vakken, b) de geboortemaand van een persoon, c) een strafschop die met kans $\tfrac34$ raak is?</p></div>
+            <div class="b-sol"><p>a) cijfers 0 tot en met 4, de rest overslaan (of twee cijfers per vak) &nbsp; b) paren cijfers 01 tot en met 12, de rest overslaan &nbsp; c) cijfers 1, 2, 3: raak, 4: mis, alle andere overslaan</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Simuleer met de tabel hierboven 50 worpen met een munt. Hoe vaak komt kop? Vergelijk de uitkomsten van de hele klas.</p></div>
+            <div class="b-sol"><p>Meestal tussen 20 en 30. Alle uitkomsten samen liggen veel dichter bij $0{,}5$ dan de afzonderlijke.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Laat bij de π-regen eerst 100 en dan 10.000 punten vallen en noteer telkens de benadering. Herhaal dat drie keer. Hoeveel cijfers van $\pi$ kloppen ongeveer?</p></div>
+            <div class="b-sol"><p>Bij 100 punten klopt vaak alleen de 3, bij 10.000 punten meestal 3,1. De monte-carlomethode is eenvoudig, maar langzaam.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een schutter raakt in 40% van de gevallen. Simuleer met toevalscijfers 20 keer telkens 5 schoten en tel hoe vaak hij minstens twee keer raak schiet. Vergelijk met de uitkomst van de berekening, ongeveer $0{,}66$.</p></div>
+            <div class="b-sol"><p>Cijfers 0 tot en met 3: raak, 4 tot en met 9: mis. Bij 20 herhalingen zijn er ongeveer 13 geslaagd, maar de waarden schommelen flink.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> Schrijf een programma dat 1000 keer met twee dobbelstenen gooit en telt hoe vaak de som van de ogen 7 is. Vergelijk met de kans van Laplace uit hoofdstuk 2.1.</p></div>
+            <div class="b-sol"><p>Een lus van 1000 keer: <code>a:=randInt(1,6)</code>, <code>b:=randInt(1,6)</code>, als <code>a+b=7</code>, dan de teller met 1 verhogen. Uitkomst meestal tussen 140 en 190, verwacht ongeveer $\tfrac16 \times 1000 \approx 167$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3,164" data-ph="kommagetal"><p class="b-q-text">Welke benadering voor $\pi$ volgt uit voorbeeld 2?</p><div class="b-sol"><p>$4 \times 0{,}791$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="aantal"><p class="b-q-text">Hoeveel van de cijfers 0 tot en met 9 betekenen bij iemand die 70% raak gooit „raak”?</p><div class="b-sol"><p>70% van 10</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">De toevalscijfers 0 tot en met 9 moeten een eerlijke munt naspelen. Welke regel heeft dezelfde structuur?</p><div class="b-mc"><button>0 tot en met 3: kop, anders munt</button><button>even: kop, oneven: munt</button><button>0: kop, anders munt</button></div><div class="b-sol"><p>Vijf cijfers voor elke kant.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Simulaties in de praktijk" data-toc-k="2" data-toc-short="2 Praktijk">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Simulaties in de praktijk</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Drie deuren, achter één staat een auto, achter de andere twee elk een geit. Je kiest een deur. De presentator, die weet waar de auto staat,
+                opent een andere deur met een geit en vraagt: „Wil je wisselen?” De meeste mensen zeggen: „Maakt niet uit, het is nu fifty-fifty.” Een simulatie laat iets heel anders zien.</p></div></div>
+            <div class="b-text"><p>Wie wisselt, wint precies dan als de eerste keuze <b>fout</b> was. Dat gebeurt in twee van de drie gevallen. Wie blijft, wint alleen als de eerste keuze goed was:
+                in één van de drie gevallen. Wisselen verdubbelt dus de kans om te winnen.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · WAAROM JE SIMULEERT</div>
+                <div class="b-text">
+                    <p>Is een experiment te duur, te gevaarlijk, te langzaam of te moeilijk om te berekenen, dan speel je het na op de computer.</p>
+                    <p>Een <b>model</b> legt vast wat belangrijk is en welke kansen gelden. De uitkomst is maar zo goed als het model.</p>
+                    <p>Simulaties geven <b>schattingen</b>. Meer herhalingen maken ze nauwkeuriger.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Simulaties nu:</b> weersverwachtingen, de verspreiding van ziektes, vluchtsimulatoren voor de opleiding van piloten, rampenbestrijding en verkeersplanning.</p>
+            <p class="b-note"><b>In het stadion:</b> hoe lang worden de rijen bij de ingang als elke tiende persoon grondig wordt gecontroleerd? Zoiets probeer je van tevoren uit in een simulatie.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HET GEITENPROBLEEM</div>
+        <p class="b-help" style="margin:0 0 12px">Speel zelf een paar rondes, met en zonder wisselen. Laat dan de computer duizend spellen spelen.</p>
+        <div data-widget="ziegen"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HET SPAARALBUM</div>
+        <p class="b-help" style="margin:0 0 12px">Open zakje voor zakje of vul meteen duizend albums. Hoeveel zakjes heb je gemiddeld nodig, en hoe sterk schommelt dat?</p>
+        <div data-widget="sammel8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · GEITENPROBLEEM MET EEN DOBBELSTEEN</div>
+            <div class="b-text"><p>Simuleer met een dobbelsteen: 1 of 2 betekent „auto achter deur 1”, 3 of 4 „achter deur 2”, 5 of 6 „achter deur 3”. Je kiest altijd deur 1. Wanneer win je als je wisselt?</p></div>
+            <div class="b-sol"><p>Staat de auto achter deur 2 of 3 (de dobbelsteen toont 3 tot en met 6), dan opent de presentator de andere geitendeur, en wisselen wint.</p>
+                <p><span class="b-res">$P(\text{winst bij wisselen}) = \tfrac46 = \tfrac23$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · SPAARALBUM</div>
+            <div class="b-text"><p>Een album heeft 10 plaatjes. De simulatie met 1000 albums geeft gemiddeld ongeveer 29 zakjes. Wat betekent dat voor iemand die 10 zakjes koopt?</p></div>
+            <div class="b-sol"><p>Met 10 zakjes is het album bijna nooit vol. Gemiddeld heb je bijna drie keer zoveel zakjes nodig als plaatjes, ongeveer één op de twintig keer zelfs meer dan 50.</p>
+                <p><span class="b-res">Ruilen loont.</span> Tegen het eind ontbreken er nog maar een paar plaatjes, en bijna elk zakje levert een dubbele op.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Speel het geitenprobleem in het boek elk 30 keer met en zonder wisselen. Vergelijk jullie relatieve frequenties met $\tfrac23$ en $\tfrac13$.</p></div>
+            <div class="b-sol"><p>Met wisselen komt er meestal iets rond $0{,}67$ uit, zonder wisselen rond $0{,}33$. Bij maar 30 spellen schommelt het nog merkbaar.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Noem drie gebieden waarin tegenwoordig computersimulaties worden gebruikt, en beschrijf voor een ervan wat er wordt gesimuleerd.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld het weer (hoe lucht, warmte en vocht bewegen), de geneeskunde (hoe een ziekte zich van mens tot mens verspreidt), de vluchtsimulator (hoe een vliegtuig reageert op stuuropdrachten), verkeer, klimaat, crashtests.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een album heeft 6 plaatjes. Simuleer 10 volle albums met een dobbelsteen of in het boek. Welk gemiddelde komt eruit? Vergelijk met de theoretische waarde $6 \times \left(1 + \tfrac12 + \tfrac13 + \tfrac14 + \tfrac15 + \tfrac16\right) = 14{,}7$.</p></div>
+            <div class="b-sol"><p>Bij 10 albums ligt het gemiddelde meestal tussen 11 en 19. Hoe meer albums, hoe dichter bij 14,7.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij de ingang van een stadion wordt elke persoon met kans 10% grondig gecontroleerd (2 minuten), anders kort (20 seconden). Hoelang heeft een steward gemiddeld per persoon nodig?
+            Hoe zou je met toevalscijfers kunnen simuleren hoe lang de rij wordt?</p></div>
+            <div class="b-sol"><p>$0{,}1 \times 120 + 0{,}9 \times 20 = 12 + 18 = 30$ seconden. Simulatie: cijfer 0 betekent grondig, 1 tot en met 9 kort. Daarnaast dobbel je hoeveel personen er per minuut aankomen, en je houdt de rij bij.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een variant met 4 deuren en één auto: na jouw keuze opent de presentator een geitendeur. Je mag wisselen naar een van de twee andere gesloten deuren, toevallig gekozen. Loont dat? Simuleer of reken.</p></div>
+            <div class="b-sol"><p>Zonder wisselen: $\tfrac14$. Met wisselen: de eerste keuze is met kans $\tfrac34$ fout, dan staat de auto achter een van de twee andere deuren, die je met kans $\tfrac12$ kiest: $\tfrac34 \times \tfrac12 = \tfrac38$. Wisselen loont.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="2/3" data-ph="breuk"><p class="b-q-text">Hoe groot is bij het geitenprobleem de kans om te winnen als je wisselt?</p><div class="b-sol"><p>Als de eerste keuze fout was.</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="seconden"><p class="b-q-text">Gemiddelde controletijd per persoon in opgave 9?</p><div class="b-sol"><p>$12 + 18$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="breuk"><p class="b-q-text">Kans op winst bij wisselen met 4 deuren (opgave 10)?</p><div class="b-sol"><p>$\tfrac34 \times \tfrac12$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bij een toets zijn er 10 ja-nee-vragen, en iemand gokt alleen maar. Hoe simuleer je met toevalscijfers hoe vaak er dan minstens 7 goed zijn?</p></div>
+            <div class="b-sol"><p>Even cijfer: goed, oneven: fout. Telkens 10 cijfers vormen een toets. Veel toetsen naspelen en tellen hoe vaak er minstens 7 even cijfers bij zitten.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij het dobbelen met toevalscijfers worden 0, 7, 8 en 9 overgeslagen. Hoeveel cijfers heb je gemiddeld nodig voor 100 worpen? Waarom?</p></div>
+            <div class="b-sol"><p>Maar 6 van de 10 cijfers zijn bruikbaar, dus je hebt ongeveer $\tfrac{100}{0{,}6} \approx 167$ cijfers nodig.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Leg iemand die het geitenprobleem niet gelooft de $\tfrac23$ uit met 100 deuren: je kiest er een, de presentator opent 98 geitendeuren. Wissel je?</p></div>
+            <div class="b-sol"><p>Jouw deur heeft kans $\tfrac{1}{100}$. De ene deur die de presentator van de 99 heeft laten staan, heeft $\tfrac{99}{100}$. Wisselen!</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: een casino geeft zijn naam" data-toc-k="X" data-toc-short="Monte Carlo">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Monte Carlo: een casino geeft zijn naam</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>In de jaren 1940 werkten de wiskundige <b>Stanisław Ulam</b> en zijn collega's in Los Alamos in de VS aan problemen die niemand kon uitrekenen.
+                Ulam kreeg bij het patiencen een idee: in plaats van de kans om een patience uit te spelen moeizaam uit te rekenen, kon je hem gewoon heel vaak spelen en tellen,
+                het liefst door een van de nieuwe rekenmachines.</p>
+            <p>Omdat de methode met het toeval speelt, kreeg ze de naam van het beroemde casino van Monaco. In 1949 publiceerden <b>Nicholas Metropolis</b> en Ulam
+                het artikel „The Monte Carlo Method”. Tegenwoordig zitten monte-carlosimulaties in weersverwachtingen, in de geneeskunde en in de beelden van animatiefilms.</p>
+            <p>Ook het geitenprobleem werd beroemd door simulaties. Toen de columniste Marilyn vos Savant in 1990 in een Amerikaans tijdschrift aanraadde om te wisselen,
+                kreeg ze duizenden verontwaardigde brieven, veel daarvan van mensen met een doctorstitel. Pas narekenen en naspelen overtuigde de meesten.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> N. Metropolis, S. Ulam: The Monte Carlo Method. Journal of the American Statistical Association 44 (1949), p. 335–341.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>TOEVALSGETALLEN</h4><p>dobbelsteen, rad van fortuin, vaas, tabel, computer</p></div>
+        <div><p><code>randInt(1,6)</code></p></div></div>
+    <div class="b-rueck"><div><h4>DEZELFDE STRUCTUUR</h4><p>evenveel uitkomsten met dezelfde kansen</p></div>
+        <div><p>munt: cijfer even of oneven</p></div></div>
+    <div class="b-rueck"><div><h4>MONTE CARLO</h4><p>heel vaak herhalen, de relatieve frequentie schat de kans</p></div>
+        <div><p>$\pi \approx 4 \times$ deel in de kwartcirkel</p></div></div>
+    <div class="b-rueck"><div><h4>GEITENPROBLEEM</h4><p>wisselen wint met kans $\tfrac23$</p></div>
+        <div><p>100 deuren: $\tfrac{99}{100}$</p></div></div>
+    <div class="b-rueck"><div><h4>MODELLEN</h4><p>maar zo goed als hun aannames</p></div>
+        <div><p>album met 10 plaatjes: ongeveer 29 zakjes</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="1/3" data-ph="breuk"><p class="b-q-text">Kans om te winnen bij het geitenprobleem als je blijft?</p><div class="b-sol"><p>De eerste keuze was goed.</p></div></div>
+            <div class="b-q" data-ans="0,785" data-tol="0.002" data-ph="kommagetal"><p class="b-q-text">Welk deel van de punten verwacht je in de kwartcirkel? Drie decimalen.</p><div class="b-sol"><p>$\tfrac{\pi}{4}$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Welk experiment heeft dezelfde structuur als een worp met een eerlijke munt?</p><div class="b-mc"><button>toevalscijfer even of oneven</button><button>dobbelsteen toont 6 of niet</button><button>punaise op rug of zij</button></div><div class="b-sol"><p>Twee uitkomsten met elk kans $\tfrac12$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · TOEPASSEN</div>
+            <div class="b-q" data-ans="167" data-tol="1" data-ph="cijfers"><p class="b-q-text">Hoeveel toevalscijfers heb je gemiddeld nodig voor 100 worpen (opgave 12)?</p><div class="b-sol"><p>$\tfrac{100}{0{,}6}$</p></div></div>
+            <div class="b-q" data-ans="14,7" data-tol="0.05" data-ph="zakjes"><p class="b-q-text">Theoretisch gemiddelde bij het album met 6 plaatjes (opgave 8)?</p><div class="b-sol"><p>$6 \times 2{,}45$</p></div></div>
+            <div class="b-q" data-ans="99/100" data-ph="breuk"><p class="b-q-text">Kans op winst bij wisselen met 100 deuren?</p><div class="b-sol"><p>De eerste keuze is bijna zeker fout.</p></div></div>
+        </div>
+    </div>
+    <h3>MEER UITPROBEREN</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FALLING PI</span><span class="b-lab-what">π uit duizenden toevalspunten (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INFECTIESIMULATIE</span><span class="b-lab-what">Hoe een ziekte zich verspreidt (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BORD VAN GALTON</span><span class="b-lab-what">Toeval in het groot (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 8 · Keuzedeel volgens het leerplan wiskunde van het Gymnasium in Saksen.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-nl/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-nl/gy8.js"></script>
+</body>
+</html>
