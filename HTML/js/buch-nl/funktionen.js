@@ -65,8 +65,10 @@ window.BuchNL && BuchNL.add('funktionen', {
         'Für ein exponentielles Modell müssen die Werte positiv sein.': 'Voor een exponentieel model moeten de waarden positief zijn.',
         'Datensatz': 'Dataset', 'Anscombe-Quartett': 'Kwartet van Anscombe',
         // umkehr, expgleichung (g^x = a, as the chapter writes it), parameter, graphquiz
+        // "Basis $a$" is also the slider of analysis (e) and gy11lk (ablnachdef), whose formulas keep a: the word says
+        // "Grondtal $a$", expgleichung gets its g through a rule tied to its label (see the rules of this block)
         'Funktion und Umkehrfunktion, gespiegelt an y = x': 'Functie en inverse functie, gespiegeld in y = x',
-        'Basis $a$': 'Grondtal $g$', 'rechte Seite $b$': 'rechterkant $a$', 'Lösen': 'Oplossen',
+        'Basis $a$': 'Grondtal $a$', 'rechte Seite $b$': 'rechterkant $a$', 'Lösen': 'Oplossen',
         'Die Basis muss positiv und von 1 verschieden sein.': 'Het grondtal moet positief en ongelijk aan 1 zijn.',
         'Grundfunktion': 'Basisfunctie', 'Grundfunktion und veränderte Funktion': 'Basisfunctie en veranderde functie',
         'Das ist die Grundfunktion selbst.': 'Dat is de basisfunctie zelf.',
@@ -246,6 +248,9 @@ window.BuchNL && BuchNL.add('funktionen', {
         [/\$ in \$([^$]*)\$ Höhe\. /g, (m, h) => '$ op een hoogte van $' + h + '$. '],
         // expgleichung: "2^x ist immer positiv, kann also nie -3 werden."
         [/\^x\$ ist immer positiv, kann also nie \$([^$]*)\$ werden\./g, (m, b) => '^x$ is altijd positief, dus nooit $' + b + '$.'],
+        // expgleichung: its base is g (g^x = a), not the a of the word "Basis $a$"; the words are parked as \u0003n\u0004
+        // when the rules run (js/buch-nl.js html()), so the rule takes the German or the parked word
+        [/(<label class="b-ctrl" for="eg-a">)(?:Basis \$a\$|\u0003\d+\u0004)(?=<\/label>)/g, (m, l) => l + 'Grondtal $g$'],
         // expgleichung, umkehr: logarithms the Dutch way, lg → log, log_a b → ^a log b
         [/\\lg(?![a-z])/g, '\\log'],
         [/\\log_\{([^{}]*)\}\s*/g, '{}^{$1}\\!\\log '], [/\\log_([0-9a-zA-Z])\s*/g, '{}^{$1}\\!\\log '],
