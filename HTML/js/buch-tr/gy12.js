@@ -15,12 +15,8 @@ window.BuchTR && BuchTR.add('gy12', {
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book tr-5 mathe13lk-tr:
         // schaetzen (lb5-1): bottling plant, Sollwert = hedef değer
-        'Neue Stichprobe': 'Yeni örneklem', '+1000 Stichproben': '+1000 örneklem', 'Anzahl': 'Adet', 'Sollwert': 'Hedef değer',
-        'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Örneklemdeki dolum miktarları nokta grafiği olarak, ortalamaları ve hedef değerle',
         // summen (lb3-2): the methods as in numerik (Sol dikdörtgenler, Orta nokta dikdörtgenleri, Yamuklar)
-        'Rechtecke links': 'Sol dikdörtgenler', 'Rechtecke rechts': 'Sağ dikdörtgenler', 'Rechtecke Mitte': 'Orta nokta dikdörtgenleri', 'Trapeze': 'Yamuklar',
-        'Verfahren': 'Yöntem', 'Anzahl der Streifen $n$': 'Şerit sayısı $n$', 'Streifen unter einem Funktionsgraphen': 'Bir fonksiyon grafiğinin altındaki şeritler',
-        'Näherung': 'Yaklaşık değer', 'Fehler': 'Hata', 'Hier ist das Verfahren schon exakt.': 'Burada yöntem zaten tam sonucu verir.',
+        'Hier ist das Verfahren schon exakt.': 'Burada yöntem zaten tam sonucu verir.',
         // book tr-8 mathegy12-tr:
         // summen (lb5-2, wb5): Untersumme / Obersumme = alt toplam $A_n$ / üst toplam $\text{Ü}_n$; the method names as in numerik.js
         'Rechtecke links': 'Sol dikdörtgenler', 'Rechtecke rechts': 'Sağ dikdörtgenler', 'Rechtecke Mitte': 'Orta nokta dikdörtgenleri', 'Trapeze': 'Yamuklar',
@@ -35,17 +31,9 @@ window.BuchTR && BuchTR.add('gy12', {
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book tr-5 mathe13lk-tr:
         // schaetzen (lb5-1)
-        [' Werte)', ' değer)'], ['Stichprobe: ', 'Örneklem: '], ['(wahr: ', '(gerçek: '],
-        ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$\\tfrac{1}{n-1}$ ile $s^2$: $'], ['$, mit $\\tfrac1n$: $', '$, $\\tfrac1n$ ile: $'],
-        ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', '$n$ ile bölmek ortalamada $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ çarpanı kadar düşük kalır.'],
-        ['Die Anlage füllt im Mittel $\\mu = ', 'Tesis ortalamada $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml ve standart sapma $\\sigma = '],
-        ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml ile doldurur. Ama denetçi bunu bilmez: İkisini de örneklemden tahmin eder.'],
+        ['(wahr: ', '(gerçek: '],
         // summen (lb3-2)
-        ['$ · Unterschied $', '$ · fark $'], ['Dazwischen liegt immer $', 'Arada her zaman şu değer bulunur: $'],
-        ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.', '$. Şerit sayısı arttıkça $U_n$ ile $O_n$ birbirine yaklaşır; ortak limitleri integraldir.'],
-        [' mit $n = ', ', $n = '], ['$ · genauer Wert $', '$ · kesin değer $'], [' (ohne Stammfunktion, nur numerisch)', ' (ilkel fonksiyon yok, yalnızca sayısal)'],
-        ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'İki kat şerit: Hata yaklaşık $'], ['$ kleiner.', '$ kat küçülür.'],
-        ['Untersumme (grün) $U_{', 'Alt toplam (yeşil) $U_{'], ['$ · Obersumme (rot, darüber) $O_{', '$ · üst toplam (kırmızı, üstte) $O_{'],
+        [' mit $n = ', ', $n = '],
         // book tr-8 mathegy12-tr:
         // summen
         ['Untersumme (grün) $U_{', 'Alt toplam (yeşil) $A_{'], ['$ · Obersumme (rot, darüber) $O_{', '$ · üst toplam (kırmızı, üstte) $\\text{Ü}_{'],

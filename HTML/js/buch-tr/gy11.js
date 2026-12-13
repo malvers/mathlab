@@ -19,9 +19,7 @@ window.BuchTR && BuchTR.add('gy11', {
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Sürüklenebilir bir noktada teğetiyle bileşke fonksiyon',
         // book tr-5 mathe13lk-tr:
         // drehmatrix (lb7-2): Drehmatrix = dönme matrisi, Drehwinkel = dönme açısı
-        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Bir şekil bir dönme matrisiyle orijin etrafında döndürülüyor', 'Drehwinkel $\\varphi$': 'Dönme açısı $\\varphi$',
         // matrixprodukt (wp2-1): Reihenfolge = sıra (as in stochastik.js)
-        'Typen der Matrizen': 'Matrislerin tipleri', 'Reihenfolge': 'Sıra', 'Neue Zahlen': 'Yeni sayılar', 'nicht definiert': 'tanımsız',
         // book tr-9 mathegy11-tr:
         // matrixprodukt (lb2): Typ (m,n) = m × n boyutu, verkettet = uyumlu; drehmatrix: Drehmatrix = döndürme matrisi
         'Typen der Matrizen': 'Matrislerin boyutları', 'Reihenfolge': 'Sıra', 'Neue Zahlen': 'Yeni sayılar', 'nicht definiert': 'tanımsız',
@@ -41,10 +39,8 @@ window.BuchTR && BuchTR.add('gy11', {
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Fark oranıyla kontrol ($h = 0{,}0001$): $'],
         // book tr-5 mathe13lk-tr:
         // drehmatrix (lb7-2)
-        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Dönme, orijin etrafında saat yönünün tersinedir.'],
         // matrixprodukt (wp2-1): Typ = tip, verkettet = uyumlu
-        ['Typen: $', 'Tipler: $'], ['$ · Klick auf ein Feld des Ergebnisses.', '$ · Sonucun bir hücresine tıkla.'], ['$ ist nicht definiert.', '$ tanımsızdır.'],
-        ['Andersherum: ', 'Ters sırada: '], [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' Matrislerde değişme özelliği genel olarak geçerli değildir.'],
+        ['Typen: $', 'Tipler: $'], ['$ · Klick auf ein Feld des Ergebnisses.', '$ · Sonucun bir hücresine tıkla.'],
         // book tr-9 mathegy11-tr:
         // matrixprodukt (lb2): the sentences with a type are rules (m × n)
         ['$ ist nicht definiert.', '$ tanımsızdır.'], ['$ ergibt hier zufällig dasselbe.', '$ burada rastlantıyla aynı sonucu verir.'],

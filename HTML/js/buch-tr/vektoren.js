@@ -40,8 +40,7 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // lot3d (wp1-3): Lotgerade = dikme doğrusu, Lotfußpunkt = dikme ayağı, Spiegelpunkt = yansıma noktası
-        'Punkt über E': "E'nin üstünde nokta", 'Ursprung': 'Orijin', 'Punkt unter E': "E'nin altında nokta", 'Punkt in E': 'E içinde nokta',
-        'Spiegelpunkt P′ zeigen': "Yansıma noktası P′'yü göster", 'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\cdot \\vec{x} = d$ denklemindeki sabit $d$',
+        'Spiegelpunkt P′ zeigen': "Yansıma noktası P′'yü göster",
         'Der Normalenvektor darf nicht der Nullvektor sein.': 'Normal vektör sıfır vektörü olamaz.',
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
@@ -110,9 +109,7 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // lot3d (wp1-3)
-        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · dikme doğrusu $l\\colon \\vec{x} = '], ['$l$ in $E$ einsetzen: $', '$l$ doğrusunu $E$ düzleminde yerine koy: $'],
-        ['$ · Lotfußpunkt $F(', '$ · dikme ayağı $F('], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · dikme ayağı olmadan: $\\dfrac{|'],
-        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', '$t = 0$: $P$ noktasının kendisi düzlemdedir, uzaklığı $0$\'dır.'],
+        ['$l$ in $E$ einsetzen: $', '$l$ doğrusunu $E$ düzleminde yerine koy: $'],
         ['Spiegelpunkt: $t$ verdoppeln, $', 'Yansıma noktası: $t$ değerini iki katına çıkar, $'], ['Abstand: $|\\vec{PF}| = ', 'Uzaklık: $|\\vec{PF}| = '],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:

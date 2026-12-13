@@ -59,7 +59,6 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // integrieren (lb3-1): the kind "Lineare Verkettung" (the phrase with colon exists) and the placeholder
-        'Lineare Verkettung': 'Doğrusal iç fonksiyon', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'örn. x^3/3 - 2x ya da -cos(2x)/2',
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
@@ -164,8 +163,6 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // integrieren (lb3-1); "· 3 von 5 gelöst" is the rule of tr-1 (ableiten)
-        ['Bestimme eine Stammfunktion: $f(x) = ', 'Bir ilkel fonksiyon bul: $f(x) = '],
-        ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Henüz değil. Sağlama için çözümünün türevini al. İpucu: '],
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
