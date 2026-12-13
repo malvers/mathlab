@@ -3082,13 +3082,24 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      A book given by link (?fuer=Anna&geb=27.05&symbol=stern&tag=...) opens for someone without Doc's account: empty, with
      their own name in the seal, everything else as in Doc's book. What a guest writes stays in their own browser
      (localStorage, keys tagebuch-gast-...); nothing is read from or written to Doc's tables, no request goes there at all.
-     Doc's own way is unchanged: with his session the book is his. A browser that has opened the book with the account
+     Doc's own way is unchanged: with his session the book is his (not one with another name in the link: GUEST_NAMED). A browser that has opened the book with the account
      (ACCOUNT_MARK, or Doc's local keys from before this mode) still shows the sign-in card when the session has lapsed, so a
      lost login never lets him write into a guest book by mistake. ?gast=1 shows the guest's view anywhere, Doc's signed-in
      browser too, with its own guest storage - to see what a recipient sees. */
   const ACCOUNT_MARK = 'tagebuch-konto';
   const GUEST_FORCED = (() => { try { return new URLSearchParams(location.search).get('gast') === '1'; } catch (e) { return false; } })();
-  const GUEST = GUEST_FORCED || (() => {
+  /* the names whose book is Doc's own: his own name (FUER_OWN) and the names of the one person he shares it with (Doc,
+     13.12.2026: "... darf/soll mein Buch sehen!") - only their hashes (nameKey), never the names; the same names unlock the
+     personal days (OWN_BY_NAME, built from this list) */
+  const DOC_BOOK_KEYS = ['o48v8axxvx', '3s5oi5k85i', 'dzgqzfosac', '66ghvy5p6j', 'vdnktfqk1m'];
+  /* a book given by name to anyone else (?fuer=<a name not in DOC_BOOK_KEYS>) is always a guest's book - in Doc's own
+     signed-in browser too, and with the account mark: none of his entries show in it, nothing written there reaches his
+     tables, no request goes there (Doc, 13.12.2026: "wenn da ein anderer Name steht bitte meine Notes NICHT anzeigen").
+     No name and the names above keep the book his, as before. nameKey is a declaration further down, so it is already there. */
+  const GUEST_NAMED = (() => {
+    try { const n = (new URLSearchParams(location.search).get('fuer') || '').trim().slice(0, 40); return !!n && !DOC_BOOK_KEYS.includes(nameKey(n)); } catch (e) { return false; }
+  })();
+  const GUEST = GUEST_FORCED || GUEST_NAMED || (() => {
     try { if (window.svpAuth && window.svpAuth.hasSession()) return false; } catch (e) { }
     try {
       if (localStorage.getItem(ACCOUNT_MARK) === '1') return false;
@@ -3101,8 +3112,9 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* the few lines that speak of Doc's account say where a guest's entries are instead (data-gast in the templates) */
   if (GUEST) document.querySelectorAll('template').forEach(t => {
     t.content.querySelectorAll('[data-gast]').forEach(e => { e.textContent = e.dataset.gast; });
-    /* the settings note ends with the way to the account, for a device that has not signed in yet (not in the ?gast=1 look) */
-    if (!GUEST_FORCED) t.content.querySelectorAll('.set-note[data-gast]').forEach(e => {
+    /* the settings note ends with the way to the account, for a device that has not signed in yet (not in the ?gast=1 look,
+       nor in a book with someone else's name: signing in would not make that book Doc's) */
+    if (!GUEST_FORCED && !GUEST_NAMED) t.content.querySelectorAll('.set-note[data-gast]').forEach(e => {
       const b = document.createElement('button');
       b.className = 'set-login'; b.dataset.login = ''; b.textContent = 'Mit Konto anmelden';
       e.append(' ', b);
@@ -7843,7 +7855,7 @@ ${edge}
      of one name count alike, as in SYN). The names never stand in this file, only their hash (cyrb53, base 36, of the name
      in lower case without "mein/meine/meinen"); OWN = what this book unlocks */
   const OCT31 = ['streichhoelzer', 'glueck'];
-  const OWN_BY_NAME = { o48v8axxvx: OCT31, '3s5oi5k85i': OCT31, dzgqzfosac: OCT31, '66ghvy5p6j': OCT31, vdnktfqk1m: OCT31 };
+  const OWN_BY_NAME = Object.fromEntries(DOC_BOOK_KEYS.map(k => [k, OCT31]));   /* the names of Doc's own book (DOC_BOOK_KEYS) */
   const OWN = new Set((() => {
     let n = ''; try { n = (new URLSearchParams(location.search).get('fuer') || '').trim().slice(0, 40); } catch (e) { }
     return n ? OWN_BY_NAME[nameKey(n)] || [] : [];
