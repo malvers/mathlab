@@ -304,6 +304,9 @@ window.BuchNL && BuchNL.add('gy6', {
         ['Bus oder Bahn größer', 'bus of trein groter'], ['Bus oder Bahn kleiner', 'bus of trein kleiner'], ['Auto größer', 'auto groter'],
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
+        // flaeche6: the figure's name in front of the aria label (the label itself is nl-10)
+        ['Parallelogramm: zerlegen und verschieben', 'Parallellogram: knippen en verschuiven'], ['Trapez: zerlegen und verschieben', 'Trapezium: knippen en verschuiven'],
+        ['Drachenviereck: zerlegen und verschieben', 'Vlieger: knippen en verschuiven'], ['Dreieck: zerlegen und verschieben', 'Driehoek: knippen en verschuiven'],
         // book nl-17 mathe8-nl:
     ],
     rule: [

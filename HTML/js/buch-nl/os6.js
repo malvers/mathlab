@@ -47,6 +47,8 @@ window.BuchNL && BuchNL.add('os6', {
         'Die 36 Ergebnisse zweier Würfel mit ihrer Augensumme': 'De 36 uitkomsten van twee dobbelstenen met de som van de ogen',
         'Säulendiagramm: relative Häufigkeiten der Augensummen': 'Staafdiagram: relatieve frequenties van de sommen van de ogen',
         // book nl-16 mathe7-nl:
+        // tangramos6 (os6 nl0 belongs to mathe5-nl; what OS 7 needs stands here)
+        'großes Dreieck': 'Grote driehoek', 'mittleres Dreieck': 'Middelgrote driehoek', 'kleines Dreieck': 'Kleine driehoek',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os6/*)
@@ -69,6 +71,11 @@ window.BuchNL && BuchNL.add('os6', {
         ['Tippe auf ein Feld oder eine Säule. Die gestrichelte Linie zeigt den Anteil der Felder. Die 7 hat die meisten Felder (', 'Tik op een vakje of een staaf. De gestippelde lijn toont het deel van de vakjes. De 7 heeft de meeste vakjes ('],
         ['), die 2 und die 12 nur eins.', '), de 2 en de 12 maar één.'],
         // book nl-16 mathe7-nl:
+        // tangramos6
+        ['Genauso groß: ', 'Even groot: '], [' (hell markiert).', ' (licht gemarkeerd).'],
+        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: zeven stukken in een vierkant'], ['Anteil am Quadrat: $', 'Deel van het vierkant: $'],
+        ['Ist das Quadrat 4 cm × 4 cm groß, hat das Teil $', 'Is het vierkant 4 cm × 4 cm, dan heeft het stuk $'],
+        ['Tippe auf ein Teil. Alle sieben zusammen ergeben das ganze Quadrat: $', 'Tik op een stuk. Alle zeven samen vormen het hele vierkant: $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -96,5 +103,8 @@ window.BuchNL && BuchNL.add('os6', {
         [/Augensumme <b>(\d+)<\/b>: (\d+)-mal(, relativ \$)?/g, (m, s, k, r) => 'Som van de ogen <b>' + s + '</b>: ' + k + ' keer' + (r ? ', relatief $' : '')],
         [/ · im Gitter (\d+) von 36 Feldern, also \$/g, (m, w) => ' · in het rooster ' + w + (w === '1' ? ' vakje' : ' vakjes') + ' van de 36, dus $'],
         // book nl-16 mathe7-nl:
+        // tangramos6: the list of the pieces of the same size, tied to its sentence
+        [/Genauso groß: ([^<]*?) \(hell markiert\)\./g, (m, l) => 'Even groot: ' + l.replace(/großes Dreieck/g, 'grote driehoek').replace(/mittleres Dreieck/g, 'middelgrote driehoek')
+            .replace(/kleines Dreieck/g, 'kleine driehoek').replace(/Quadrat/g, 'vierkant').replace(/Parallelogramm/g, 'parallellogram') + ' (licht gemarkeerd).'],
     ]
 });
