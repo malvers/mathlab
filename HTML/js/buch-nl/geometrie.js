@@ -20,6 +20,9 @@ window.BuchNL && BuchNL.add('geometrie', {
         // titelbildgy9
         'Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel':
             'Omslag: rechthoekige driehoek met de vierkanten op zijn zijden, een gulden rechthoek met spiraal, een cirkel tussen twee zeshoeken en een parabool',
+        // kreisteil (lb2): Kreisbogen = cirkelboog, Kreisausschnitt = cirkelsector, Mittelpunktswinkel = middelpuntshoek
+        'Radius $r$': 'Straal $r$', 'Mittelpunktswinkel $\\alpha$': 'Middelpuntshoek $\\alpha$',
+        'Kreis mit Kreisausschnitt und Kreisbogen': 'Cirkel met cirkelsector en cirkelboog', 'Kreisbogen': 'Cirkelboog', 'Kreisausschnitt': 'Cirkelsector',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -36,6 +39,9 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-11 mathegy7-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // kreisteil
+        ['Anteil am Vollkreis: $', 'Deel van de volle cirkel: $'],
+        ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Trek aan het eind van de boog. Ter vergelijking de hele cirkel: $u \\approx '],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
