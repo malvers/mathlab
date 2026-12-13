@@ -32,6 +32,7 @@ window.BuchTR && BuchTR.add('integral', {
         // zwischenflaeche (lb3-3): Schnittstelle = kesişim yeri (the x of an intersection point)
         'Parabel und Gerade': 'Parabol ve doğru', 'Kubik und Parabel': 'Kübik ve parabol', 'Sinus und Kosinus': 'Sinüs ve kosinüs',
         'Funktionen': 'Fonksiyonlar', 'Fläche zwischen zwei Graphen': 'İki grafik arasındaki alan', 'Zu wenige Schnittstellen im Bild.': 'Görüntüde yeterince kesişim yeri yok.',
+        'v in m/s': 'm/s cinsinden v', 's in m': 'm cinsinden s',
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:

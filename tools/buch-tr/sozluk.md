@@ -222,7 +222,35 @@ Terms BGY 12 (`mathe12-tr`, block tr-2, 08.11.2026) added; the widgets use the s
 
 ## mathe13-tr (BGY 13, block tr-3)
 
-Terms the book adds (Integral, Stammfunktion, Hypothesentest, Gerade/Ebene im Raum …) go here.
+Terms BGY 13 (`mathe13-tr`, block tr-3, 13.12.2026) added; the widgets use the same words.
+
+| German | Turkish |
+|---|---|
+| Stammfunktion · unbestimmtes / bestimmtes Integral · integrieren | ilkel fonksiyon · belirsiz / belirli integral · integral almak |
+| Potenz- / Faktor- / Summenregel (Integration) · Anfangsbedingung · Nachweis durch Ableiten | kuvvet / sabitle çarpım / toplam kuralı · başlangıç koşulu · türev alarak doğrulama |
+| Hauptsatz der Differenzial- und Integralrechnung | diferansiyel ve integral hesabın temel teoremi (short: temel teorem) |
+| Bestand · rekonstruierter Bestand · Änderungsrate · Zuflussrate · Gesamtänderung | miktar · değişim hızından elde edilen miktar · değişim hızı · giriş hızı · toplam değişim |
+| Intervalladditivität · Linearität · Flächenfunktion | aralıklara göre toplanabilirlik · doğrusallık · alan fonksiyonu |
+| Schnittstelle (the $x$ of an intersection) · Differenzfunktion · Betrag | kesişim yeri · fark fonksiyonu · mutlak değer |
+| Rechteck- / Trapezmethode · Stützstellen · Streifen · Mittelwert einer Funktion | dikdörtgen / yamuk yöntemi · bölüntü noktaları · şerit · ortalama değer $\bar f$ |
+| Linkskurve / Rechtskurve (numerics) | yukarı bükey / aşağı bükey (as tr-2) |
+| Grundgesamtheit · Stichprobe · Umfang · repräsentativ · Verzerrung | evren · örneklem · örneklem büyüklüğü · temsili · yanlılık |
+| Schätz- / Testproblem · Stichprobenmittel · Stichprobenvarianz $s^2$ | tahmin / test problemi · örneklem ortalaması $\bar x$ · örneklem varyansı $s^2$ |
+| Signifikanztest · Null- / Gegenhypothese · Signifikanzniveau · Testgröße | anlamlılık testi · sıfır / alternatif hipotez · anlamlılık düzeyi · test istatistiği |
+| Ablehnungsbereich $\overline{A}$ · kritischer Wert · Entscheidungsregel · signifikant | ret bölgesi **$R$** (also in the widget `signifikanztest`, rule in stochastik.js) · kritik değer · karar kuralı · anlamlı |
+| links- / rechts- / zweiseitig · Fehler 1. / 2. Art | sol / sağ / çift yönlü · I. / II. tip hata |
+| Parametergleichung / -form · Stütz- / Richtungs- / Spannvektor · Stützpunkt | parametrik denklem / biçim · dayanak / doğrultu / germe vektörü · dayanak noktası |
+| Punktprobe · Normalenvektor · Vektorprodukt (Kreuzprodukt) | nokta testi · normal vektör · vektörel çarpım |
+| Koordinatengleichung (Koordinatenform) · Achsenabschnittsform · Spurdreieck | koordinat denklemi · eksen kesim biçimi · iz üçgeni |
+| Spurpunkt $S_{xy}$, $S_x$ · Schnittpunkt $S$ (3D) | iz noktası **$K_{xy}$**, **$K_x$** · kesişim noktası **$K$** (tr-1: intersection S → K), also the 3D canvas labels (rules in vektoren.js) |
+| identisch · (echt) parallel · schneidend · windschief | çakışık · paralel · kesişen · aykırı |
+| Schnittwinkel · Grundfläche $G$ · Mantel $M$ · Oberfläche $O$ · Spitze $S$ · Pyramidenstumpf | kesişme açısı · taban alanı $G$ · yanal alan $A_y$ · yüzey alanı $A$ (tr-1) · tepe köşesi **$K$** · kesik piramit |
+| Funktionenschar · Ortskurve · Lotfußpunkt | fonksiyon ailesi · yer eğrisi · dikme ayağı |
+| Kosten $K$ · Erlös $E$ · Gewinn $G$ · Fixkosten · Grenzkosten · Stückkosten $k$ | maliyet $K$ · gelir $E$ · kâr $G$ (the widget letters `gewinn` stay) · sabit maliyet · marjinal maliyet · birim maliyet $k$ |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Betriebsoptimum · Preisuntergrenze | başabaş noktası · kâr sınırı · maksimum kâr · işletme optimumu · alt fiyat sınırı |
+| Wahlpflicht 1 (chapters W.1–W.3) | seçmeli alan 1 (S.1–S.3, as tr-1) |
+| Fit fürs Abitur · Gebiet · Checkliste · Abituraufgabe | Abitur'a hazır · alan · kontrol listesi · Abitur problemi |
+| Leibniz, Barrow, Archimedes, Kepler, Fisher, Descartes, Lambert, Cournot | stay; Archimedes = Arşimet, Moskauer Papyrus = Moskova Papirüsü |
 
 ## mathe12lk-tr (BGY 12 Leistungskurs, block tr-4)
 
