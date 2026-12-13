@@ -21,7 +21,7 @@ window.BUCH = {
           sub: 'Stijgen en dalen, extremen, kromming en buigpunten, symmetrie, polen, scheve asymptoten', when: 'November', ustd: 14 },
         { file: 'lb2.html', lb: 'Leergebied 2', k: '2', title: 'Matrices',
           sub: 'Ax = b, product van passende matrices, methode van Gauss-Jordan, rotaties, productieketens', when: 'November · december', ustd: 6 },
-        { file: 'lb1-5.html', lb: 'Leergebied 1', k: '1.5', title: 'Profiel, extremen, regressie',
+        { file: 'lb1-5.html', lb: 'Leergebied 1', k: '1.5', title: 'Voorwaarden, extremen, regressie',
           sub: 'Functies uit voorwaarden, optimaliseringsproblemen, functievoorschriften door regressie', when: 'December', ustd: 12 },
         { file: 'wb2.html', lb: 'Keuzedeel 2', k: 'W', title: 'Numerieke methoden',
           sub: 'Grafisch oplossen, bisectiemethode, methode van Newton, dekpuntiteratie, stelling van Banach', when: 'Januari', ustd: 10 },
