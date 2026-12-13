@@ -57,6 +57,15 @@ window.BuchNL && BuchNL.add('gy5', {
             'Typ breuken zoals 3/4 of kommagetallen zoals 0,7, ook getallen groter dan 1, tot en met 3.',
         'Zahlenstrahl mit zwei Zahlen': 'Getallenlijn met twee getallen', 'Zahl A': 'Getal A', 'Zahl B': 'Getal B',
         'Bitte zwei Zahlen zwischen 0 und 3 eingeben, zum Beispiel 3/4 oder 0,7.': 'Typ twee getallen tussen 0 en 3, bijvoorbeeld 3/4 of 0,7.',
+        // komma5: the reset button (also the "Neu" of later widgets that reset to the start: Opnieuw)
+        'Neu': 'Opnieuw',
+        'Beim Multiplizieren mit 10 rückt jede Ziffer eine Stelle nach links, beim Dividieren nach rechts. Man sagt kurz: Das Komma wandert.':
+            'Bij vermenigvuldigen met 10 schuift elk cijfer één plaats naar links, bij delen naar rechts. Kort gezegd: de komma verschuift.',
+        'nicht möglich: Die Ziffern würden aus der Tafel fallen.': 'niet mogelijk: de cijfers zouden uit de tabel vallen.',
+        // mittel5: het gemiddelde als eerlijk verdelen
+        'Ausgleichen': 'Gelijk maken', 'Neue Werte': 'Nieuwe waarden', 'Säulen mit dem Mittelwert': 'Staven met het gemiddelde',
+        'Zieh die Säulen höher oder niedriger. „Ausgleichen“ verteilt alles gerecht: Jede Säule bekommt gleich viel.':
+            'Sleep de staven hoger of lager. „Gelijk maken” verdeelt alles eerlijk: elke staaf krijgt evenveel.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -84,6 +93,9 @@ window.BuchNL && BuchNL.add('gy5', {
         // bruchstrahl5
         ['$ und $', '$ en $'], ['Jetzt vergleicht man nur die Zähler: ', 'Nu vergelijk je alleen de tellers: '],
         ['Als Dezimalzahlen: ', 'Als kommagetallen: '], ['. Weiter rechts auf dem Zahlenstrahl heißt größer.', '. Verder naar rechts op de getallenlijn betekent groter.'],
+        // mittel5
+        ['Mittelwert', 'Gemiddelde'], ['Summe: ', 'Som: '], ['Geteilt durch die Anzahl: ', 'Gedeeld door het aantal: '],
+        ['Was über der Linie war (gestrichelt grau), füllt genau die Lücken (gelb).', 'Wat boven de lijn uitstak (grijs gestippeld), vult precies de gaten (geel).'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -153,5 +165,7 @@ window.BuchNL && BuchNL.add('gy5', {
         [/Kürzen mit (\d+) ergibt /, 'Teller en noemer gedeeld door $1 geeft '],
         // bruchstrahl5
         [/Auf denselben Nenner (\d+) gebracht: /, 'Gelijknamig gemaakt, met noemer $1: '],
+        // komma5: × on the multiplication buttons ("· 10"); the line "24,5 · 10 =" gets its × from the nl0 rule
+        [/(<button type="button" class="b-btn" data-o="m" data-k="\d+">)· /g, '$1× '],
     ]
 });
