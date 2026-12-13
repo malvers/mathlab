@@ -77,8 +77,8 @@ window.BuchNL && BuchNL.add('exponential', {
             'Het grondtal $g = 1$ is niet toegestaan: $1^y$ is altijd $1$, je kunt de vergelijking dus niet naar $y$ oplossen.',
         // rechenschieber
         'Faktor $b$': 'Factor $b$', 'Rechenschieber: verschiebbare Zunge über einer festen Skala': 'Rekenliniaal: een verschuifbare tong boven een vaste schaal',
-        // verkettung ('Ergebnis' = 'Uitkomst' as in js/buch-nl/stochastik.js)
-        'Verknüpfung:': 'Bewerking:', 'Funktion f': 'Functie f', 'Funktion g': 'Functie g', 'Zwei Funktionen und ihre Verknüpfung': 'Twee functies en het resultaat van de bewerking',
+        // verkettung ('Ergebnis' = 'Uitkomst' as in js/buch-nl/stochastik.js, 'Verknüpfung' = 'Bewerking' as in js/buch-nl/funktionen.js; these pages load neither)
+        'Verknüpfung:': 'Bewerking:', 'Verknüpfung': 'Bewerking', 'Ergebnis': 'Uitkomst', 'Funktion f': 'Functie f', 'Funktion g': 'Functie g', 'Zwei Funktionen und ihre Verknüpfung': 'Twee functies en het resultaat van de bewerking',
         'Beim Quotienten fallen außerdem alle Stellen weg, an denen $g(x) = 0$ ist.': 'Bij het quotiënt vallen bovendien alle $x$ weg waarvoor $g(x) = 0$.',
         'Der Definitionsbereich ist der Bereich, in dem <b>beide</b> Funktionen definiert sind.': 'Het domein bestaat uit alle $x$ waarvoor <b>beide</b> functies gedefinieerd zijn.',
         'Im Allgemeinen ist $f(g(x)) \\neq g(f(x))$: Probier die andere Reihenfolge.': 'In het algemeen is $f(g(x)) \\neq g(f(x))$: probeer de andere volgorde.',
