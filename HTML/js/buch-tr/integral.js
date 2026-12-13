@@ -52,6 +52,8 @@ window.BuchTR && BuchTR.add('integral', {
         // zwischenflaeche (lb3-3)
         ['$ · Schnittstellen: ', '$ · kesişim yerleri: '], ['Zu wenige Schnittstellen im Bild.', 'Görüntüde yeterince kesişim yeri yok.'],
         // book tr-5 mathe13lk-tr:
+        // stammfunktion on pages that also load analysis.js: its rule ">Bei $…$: " runs first, so the phrase "$: Steigung von …" no longer matches
+        ['Steigung von $F$ $= f(', "$F$'nin eğimi $= f("],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
     ],

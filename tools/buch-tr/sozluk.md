@@ -284,7 +284,38 @@ and kept the published wording of `mathe12-tr`. The widgets use the same words.
 
 ## mathe13lk-tr (BGY 13 Leistungskurs, block tr-5)
 
-Terms the book adds go here.
+Terms BGY 13 LK (`mathe13lk-tr`, block tr-5, 13.12.2026) added; the lines equal to `mathe13`, `mathe12lk`, `mathe12`, `mathe11`
+and `mathefos11` kept the published Turkish (line by line from the parallel `<main>` parts). The widgets use the same words.
+tr-5 owns the tr0 lines of `bgy13lk`, `gy11lk-vek` and `gy12lk`.
+
+| German | Turkish |
+|---|---|
+| Wahlpflicht 1 / 2 (chapters W1.1–W2.3) | seçmeli alan 1 / 2 (S1.1–S1.3, S2.1–S2.3) |
+| Rotationskörper · Kreisscheibe · Kegel / Kugel / Fass · Kegelstumpf | dönel cisim · disk · koni / küre / fıçı · kesik koni |
+| Integralfunktion $I_a$ · Ober- / Untersumme $O_n$ / $U_n$ · orientierter Flächeninhalt | integral fonksiyonu · üst / alt toplam · yönlü alan |
+| stetige Zufallsgröße · Dichte(funktion) · Glockenkurve · standardisieren · Stetigkeitskorrektur | sürekli rastgele değişken · yoğunluk (fonksiyonu) · çan eğrisi · standartlaştırmak · süreklilik düzeltmesi |
+| $X \sim N(\mu;\ \sigma^2)$ · $\varphi_{\mu;\sigma}$ | $N(\mu, \sigma^2)$, $N(500, 4^2)$ · $\varphi_{\mu,\sigma}$ (comma; $B(n;\ p)$ keeps its semicolon), also in the widget `normalverteilung` (rule in `gy12lk.js`) |
+| $\sigma$-Regeln · Laplace-Bedingung · Satz von de Moivre-Laplace | $\sigma$ kuralları · Laplace koşulu · De Moivre-Laplace teoremi |
+| Ablehnungsbereich $K = \{10;\ \ldots;\ 50\}$ | ret bölgesi $R = \{10, \ldots, 50\}$ (as tr-3) |
+| Hessesche Normalform (HNF) · Lotfußpunkt · Lotgerade · Spiegelpunkt | Hesse normal biçimi (HNB) · dikme ayağı · dikme doğrusu · yansıma noktası |
+| Schnittgerade · Spurgerade · Achsenabschnittsform | arakesit doğrusu · iz doğrusu · eksen kesim biçimi |
+| Pyramidenspitze $S$ | tepe köşesi $K$ (tr-3) |
+| Matrix vom Typ $(m, n)$ · verkettet · Falksches Schema · invertierbar / singulär | $(m, n)$ tipinde matris · uyumlu · Falk şeması · tersinir / tekil |
+| Einheitsmatrix $E$ · $(A \mid E) \to (E \mid A^{-1})$ | birim matris $I$ · $(A \,|\, I) \to (I \,|\, A^{-1})$ (plain bar, `\mid` would become a comma); widgets `matrixinverse`, `leontief`, `uebergang` write $I$ too (rules in `bgy13lk.js`) |
+| Zeilen I und II tauschen · Pivotelement | I ve II. satırların yerini değiştir · pivot eleman (rules in `bgy13lk.js`) |
+| Gozintograph · Bedarfsmatrix · Gesamtbedarfsmatrix · Produktionsplan | Gozinto grafı · ihtiyaç matrisi · toplam ihtiyaç matrisi · üretim planı |
+| Rohstoff $R$ · Zwischenprodukt $Z$ · Endprodukt $E$ · $M_{RZ}$, $M_{ZE}$, $M_{RE}$ | hammadde $H$ · ara ürün $A$ · son ürün $S$ · $M_{HA}$, $M_{AS}$, $M_{HS}$ (tr-1: R1–R3 → H1–H3); widget `verflechtung` node names H1, A1, S1 (rule in `gy11lk.js`) |
+| variable Stückkosten $\vec k_v$ · Deckungsbeitrag $\vec d$ · $K_{\text{fix}}$ · ME | değişken birim maliyet $\vec k_d$ · katkı payı $\vec d$ · $K_{\text{sabit}}$ · birim |
+| Technologiematrix · Endnachfrage · Leontief-Inverse · Input-Output-Tabelle | teknoloji matrisi · nihai talep · Leontief tersi · girdi-çıktı tablosu |
+| Sektoren Landwirtschaft / Industrie / Dienstleistung L, I, D | tarım / sanayi / hizmet **T, S, H** (table letters by rules in `bgy13lk.js`) |
+| Übergangsmatrix · Übergangsgraph · stochastisch · Grenzmatrix $G$ · Fixvektor | geçiş matrisi · geçiş grafı · stokastik · limit matris $G$ · sabit vektör |
+| Eier / Larven / Käfer · Anbieter A · Stadtwerke $S$ / Konkurrenz $K$ | yumurta / larva / böcek · Firma A · belediye şirketi $B$ / rakip $R$ |
+| biquadratisch · Substitution / Rücksubstitution · Funktionenschar · Ortskurve · Lösungsvielfalt | bikuadratik · değişken değiştirme / geri dönüş · fonksiyon ailesi · yer eğrisi · çözüm sayısı |
+| Diskriminante of $z^2 + pz + q$ in the widget `biquadratisch` | $\tfrac{\Delta}{4} = \tfrac{p^2}{4} - q$; solution sets $\{-2, -1, 1, 2\}$ (rule in `bgy13lk.js`) |
+| Drehmatrix $D_\varphi$ · Cournotscher Punkt | dönme matrisi · Cournot noktası $C(15;\ 47{,}5)$ |
+| Bäckerei: Brötchen / Brezel · Müsli: Haferflocken, Nüsse, Trockenfrüchte, Classic, Frucht-Müsli | fırın: poğaça / simit · müsli: yulaf ezmesi, fındık, kuru meyve, Klasik, Meyveli müsli |
+| Tabellenkalkulation: MITTELWERT, VAR.S, STABW.S, NORM.VERT(…; WAHR), NORM.INV | Turkish Excel: ORTALAMA, VAR.S, STDSAPMA.S, NORM.DAĞ(…; DOĞRU), NORM.TERS |
+| people | Lea / Max / Lena → Ece / Mert / Selin |
 
 ## mathefos11-tr (FOS 11, block tr-6)
 
