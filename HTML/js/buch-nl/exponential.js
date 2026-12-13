@@ -77,7 +77,7 @@ window.BuchNL && BuchNL.add('exponential', {
             'Het grondtal $g = 1$ is niet toegestaan: $1^y$ is altijd $1$, je kunt de vergelijking dus niet naar $y$ oplossen.',
         // rechenschieber
         'Faktor $b$': 'Factor $b$', 'Rechenschieber: verschiebbare Zunge über einer festen Skala': 'Rekenliniaal: een verschuifbare tong boven een vaste schaal',
-        // verkettung ('Ergebnis' = 'Uitkomst' as in js/buch-nl/stochastik.js, 'Verknüpfung' = 'Bewerking' as in js/buch-nl/funktionen.js; these pages load neither)
+        // verkettung ('Ergebnis' = 'Uitkomst' and 'Verknüpfung' = 'Bewerking' as in js/buch-nl/stochastik.js, which these pages do not load)
         'Verknüpfung:': 'Bewerking:', 'Verknüpfung': 'Bewerking', 'Ergebnis': 'Uitkomst', 'Funktion f': 'Functie f', 'Funktion g': 'Functie g', 'Zwei Funktionen und ihre Verknüpfung': 'Twee functies en het resultaat van de bewerking',
         'Beim Quotienten fallen außerdem alle Stellen weg, an denen $g(x) = 0$ ist.': 'Bij het quotiënt vallen bovendien alle $x$ weg waarvoor $g(x) = 0$.',
         'Der Definitionsbereich ist der Bereich, in dem <b>beide</b> Funktionen definiert sind.': 'Het domein bestaat uit alle $x$ waarvoor <b>beide</b> functies gedefinieerd zijn.',
@@ -87,7 +87,7 @@ window.BuchNL && BuchNL.add('exponential', {
         // funktionsklassen
         'Funktionsklasse': 'Soort functie', 'Typische Graphen der gewählten Funktionsklasse': 'Typische grafieken van de gekozen soort functie',
         // skizze
-        'Graph zeigen': 'Grafiek tonen', 'Andere Funktion': 'Andere functie', 'Skizze: charakteristische Punkte und Asymptoten': 'Schets: kenmerkende punten en asymptoten',
+        'Nächster Schritt': 'Volgende stap', 'Graph zeigen': 'Grafiek tonen', 'Andere Funktion': 'Andere functie', 'Skizze: charakteristische Punkte und Asymptoten': 'Schets: kenmerkende punten en asymptoten',
         'Überleg zuerst selbst: Welche Grundfunktion steckt darin? Wie ist sie verschoben oder gestreckt? Dann Schritt für Schritt aufdecken.':
             'Denk eerst zelf na: welke basisfunctie zit erin? Hoe is die verschoven of vermenigvuldigd? Laat dan stap voor stap zien.',
         // book nl-22 mathegy11lk-nl:
