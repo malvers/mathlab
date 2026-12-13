@@ -26,6 +26,10 @@ window.BuchNL && BuchNL.add('trigonometrie', {
         'KOSINUSSATZ': 'COSINUSREGEL', 'SINUSSATZ': 'SINUSREGEL', 'WINKELSUMME': 'HOEKENSOM',
         'Seite $a$': 'Zijde $a$', 'Seite $b$': 'Zijde $b$', 'Seite $c$': 'Zijde $c$', 'Winkel $\\alpha$': 'Hoek $\\alpha$', 'Winkel $\\beta$': 'Hoek $\\beta$',
         'Winkel $\\alpha$ (gegenüber von $a$)': 'Hoek $\\alpha$ (tegenover $a$)',
+        // pyramidekegel (blf-koerper, va-geometrie): the words of geometrie's spitzkoerper, the same Dutch
+        'Quadratische Pyramide': 'Vierkante piramide', 'Kegel': 'Kegel', 'Körper': 'Ruimtefiguur', 'Grundkante $a$': 'Ribbe van het grondvlak $a$',
+        'Höhe $h$': 'Hoogte $h$', 'Radius $r$': 'Straal $r$', 'Rechtwinkliges Dreieck': 'Rechthoekige driehoek',
+        'Höhe – Seitenhöhe': 'Hoogte – hoogte zijvlak', 'Höhe – Seitenkante': 'Hoogte – opstaande ribbe', 'Höhe – Mantellinie': 'Hoogte – apothema',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs trigonometrie/*)
@@ -47,6 +51,14 @@ window.BuchNL && BuchNL.add('trigonometrie', {
         ['Genau <b>ein</b> Dreieck: Der Winkel liegt der <b>längeren</b> (oder gleich langen) Seite gegenüber, dann ist SSW eindeutig.',
             'Precies <b>één</b> driehoek: de hoek ligt tegenover de <b>langere</b> (of even lange) zijde, dan is ZZH eenduidig.'],
         ['Genau <b>ein</b> Dreieck: Hier berührt $a$ die Schenkellinie nur, das Dreieck ist rechtwinklig.', 'Precies <b>één</b> driehoek: hier raakt $a$ het andere been alleen, de driehoek is rechthoekig.'],
+        // pyramidekegel (Mantellinie = apothema, Volumen, Oberfläche, Mantel as gleichungen, gy6 and vektoren write them)
+        ['Schrägbild einer quadratischen Pyramide', 'Scheve projectie van een vierkante piramide'], ['Schrägbild eines Kegels', 'Scheve projectie van een kegel'],
+        [' mit einem rechtwinkligen Dreieck', ' met een rechthoekige driehoek'],
+        ['Seitenhöhe $h_s = ', 'Hoogte van een zijvlak $h_s = '], ['Neigungswinkel der Seitenfläche:', 'Hellingshoek van een zijvlak:'],
+        ['Neigungswinkel der Seitenkante:', 'Hellingshoek van een opstaande ribbe:'], ['Seitenkante $s = ', 'Opstaande ribbe $s = '],
+        ['$ mit der Diagonale $d = ', '$ met de diagonaal $d = '], ['Mantellinie $s = ', 'Apothema $s = '],
+        ['Volumen $V = ', 'Inhoud $V = '], ['Oberfläche $O = ', 'Totale oppervlakte $O = '], ['Mantel $M = ', 'Manteloppervlakte $M = '],
+        ['halber Öffnungswinkel:', 'Halve tophoek:'], ['$ · Öffnungswinkel $2', '$ · tophoek $2'],
     ],
     rule: [
         // nl0: notation of the module, for every book
