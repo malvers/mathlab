@@ -86,6 +86,25 @@ window.BuchNL && BuchNL.add('gy5', {
         'g ⊥ h: Die Geraden stehen <b>senkrecht</b> aufeinander.': 'g ⊥ h: de lijnen staan <b>loodrecht</b> op elkaar.',
         'g und h sind weder parallel noch senkrecht. Versuche, sie parallel oder senkrecht zu stellen.':
             'g en h zijn niet evenwijdig en ook niet loodrecht. Probeer ze evenwijdig of loodrecht te zetten.',
+        // spiegel5: spiegeling, verschuiving, draaiing om het draaipunt O (German Z, as the centre O of mathegy8-nl), raadsel
+        'Spiegelung': 'Spiegeling', 'Verschiebung': 'Verschuiving', 'Drehung': 'Draaiing', 'Rätsel': 'Raadsel', 'Bewegung': 'Beweging',
+        'Achse senkrecht': 'As verticaal', 'waagerecht': 'horizontaal', 'schräg': 'schuin', 'Achse': 'As', 'Drehwinkel': 'Draaihoek',
+        'Neues Rätsel': 'Nieuw raadsel',
+        'Zieh an der Spiegelachse. Jeder Bildpunkt liegt auf der Senkrechten zur Achse, gleich weit von ihr entfernt.':
+            'Sleep aan de spiegelas. Elk beeldpunt ligt op de loodlijn op de as, even ver ervan af.',
+        'Zieh an der Pfeilspitze: Jeder Punkt wird um denselben Pfeil verschoben.': 'Sleep aan de punt van de pijl: elk punt wordt over dezelfde pijl verschoven.',
+        'Stell den Drehwinkel ein. Gedreht wird gegen den Uhrzeigersinn um den Punkt Z.': 'Stel de draaihoek in. Er wordt tegen de klok in gedraaid om het punt O.',
+        'Welche Bewegung bringt die gelbe Figur auf die grüne?': 'Welke beweging brengt de gele figuur op de groene?',
+        'Figur und Bildfigur im Koordinatensystem': 'Figuur en beeldfiguur in het assenstelsel',
+        'Tippe auf deine Antwort.': 'Tik op je antwoord.',
+        'Die Bildfigur ist gleich groß, aber <b>umgeklappt</b>: Der Umlaufsinn A → B → C → D dreht sich um.':
+            'De beeldfiguur is even groot, maar <b>omgeklapt</b>: de omloopzin A → B → C → D draait om.',
+        'Jeder Punkt bleibt gleich weit von Z entfernt. Die Figur wird nicht umgeklappt.': 'Elk punt blijft even ver van O af. De figuur wordt niet omgeklapt.',
+        // symmetrie5: patronenwerkplaats
+        'Achse waagerecht': 'As horizontaal', 'zwei Achsen': 'twee assen', 'Punkt': 'Punt', 'Symmetrie': 'Symmetrie', 'Leeren': 'Leegmaken',
+        'Muster-Werkstatt': 'Patronenwerkplaats',
+        'Tippe auf Kästchen, um sie zu färben. Die gespiegelten Kästchen färben sich von selbst mit.':
+            'Tik op hokjes om ze te kleuren. De gespiegelde hokjes kleuren vanzelf mee.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -131,6 +150,10 @@ window.BuchNL && BuchNL.add('gy5', {
         ['Weil g und h <b>nicht parallel</b> sind, sind sie verschieden groß.', 'Omdat g en h <b>niet evenwijdig</b> zijn, zijn ze niet even groot.'],
         // koord5
         ['Getroffen! A liegt auf ', 'Raak! A ligt op '], ['<b>Aufgabe:</b> Zieh A auf den Punkt ', '<b>Opdracht:</b> sleep A naar het punt '],
+        // spiegel5
+        ['Spiegelachse ', 'Spiegelas '], ['schräg durch ', 'schuin door '],
+        ['Tipp: Ist die Figur umgeklappt, ist es eine Spiegelung. Zeigen alle Seiten in dieselbe Richtung wie vorher, ist es eine Verschiebung.',
+            'Tip: is de figuur omgeklapt, dan is het een spiegeling. Wijzen alle zijden dezelfde kant op als eerst, dan is het een verschuiving.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -224,5 +247,14 @@ window.BuchNL && BuchNL.add('gy5', {
         [/g und h sind (nicht )?parallel\./g, (m, n) => 'g en h zijn ' + (n ? 'niet evenwijdig.' : 'evenwijdig.')],
         // koord5
         [/<\/span> geht durch A und B, (<span[^>]*>h<\/span>) durch C und D\./, '</span> gaat door A en B, $1 door C en D.'],
+        // spiegel5: the steps of a translation, the draaipunt O (the label Z of this widget only: cyan, 13px), the quiz answer
+        [/Jeder Punkt wandert (\d+) nach (links|rechts) und (\d+) nach (unten|oben)\./, (m, a, lr, b, du) => 'Elk punt gaat ' + a + ' naar ' +
+            (lr === 'links' ? 'links' : 'rechts') + ' en ' + b + ' naar ' + (du === 'oben' ? 'boven' : 'beneden') + '.'],
+        [/Drehung um Z(\([^)]*\)) um (\d+)°\./, 'Draaiing om O$1 over $2°.'],
+        [/(<text class="g-pt"[^>]*style="fill:#7fd8ee;font-size:13px">)Z(<\/text>)/g, '$1O$2'],
+        [/(Richtig, es ist|Nicht ganz\. Es ist) eine (Spiegelung|Verschiebung|Drehung)\./, (m, p, k) => (p[0] === 'R' ? 'Goed, het is een ' : 'Niet helemaal. Het is een ') +
+            ({ 'Spiegelung': 'spiegeling', 'Verschiebung': 'verschuiving', 'Drehung': 'draaiing' })[k] + '.'],
+        // symmetrie5: the colours
+        [/^Farbe (\d)$/, 'Kleur $1'],
     ]
 });
