@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 · Bölüm 1.1 · Limitler ve süreklilik | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Sonsuzdaki davranış, bir noktadaki limit, limit kuralları, süreklilik. Bölüm 1.1, etkileşimli ders kitabı Matematik · Gymnasium 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.1 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.1 · ÖĞRENME ALANI 1 · AĞUSTOS · EYLÜL</p>
+            <h1>Limitler ve süreklilik</h1>
+            <p class="b-hero-lead">Sıcak bir çay soğur, ama hiçbir zaman oda sıcaklığının altına inmez. Bir ilaç kandan yavaş yavaş kaybolur. Bir bakteri kültürü,
+                yer yetmeyene kadar büyür. Bu tür süreçler bir <b>limit</b>e yaklaşır. Fonksiyonların limitlerini sonsuzda ve bir noktada bulmayı
+                ve bir fonksiyonun <b>sürekli</b> olmasının ne demek olduğunu öğreneceksin. Bu, tüm diferansiyel hesabın temelidir.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">1 LAB</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["20+70*exp(-0.1*x)"]' data-labels='["T(t)"]' data-lat="[6]" data-x="0,60" data-y="0,100" data-hl="20" data-pts="[[0,90]]" data-xl="t (dk)" data-yl="T (°C)" data-h="240" data-aria="Bir çayın soğuma eğrisi, 20 derecelik oda sıcaklığına yaklaşıyor"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>polinom, rasyonel ve üstel fonksiyonların <b>sonsuzdaki davranışını</b> belirlemek</li>
+                <li><b>yatay asimptotları</b> bulmak ve bağlam içinde yorumlamak</li>
+                <li>bir noktada <b>soldan ve sağdan limitleri</b> hesaplamak, tanımsız olduğu noktalarda da</li>
+                <li><b>limit kurallarını</b> uygulamak</li>
+                <li>bir fonksiyonun bir noktada <b>sürekli</b> olup olmadığına karar vermek ve süreksizlik noktalarını tanımak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="0,001" data-ph="Sayı"><p class="b-q-text">$\dfrac{1}{1000}$ sayısını ondalık sayı olarak yaz.</p><div class="b-sol"><p>0,001</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2 - 9$ çarpım olarak nasıl yazılır?</p><div class="b-mc"><button>$(x - 3)^2$</button><button>$(x - 3)(x + 3)$</button><button>$(x - 9)(x + 1)$</button></div><div class="b-sol"><p>İki kare farkı özdeşliği.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="Sayı"><p class="b-q-text">$a_n = 20 + \dfrac{70}{n}$ dizisi büyük $n$ değerleri için hangi sayıya yaklaşır?</p><div class="b-sol"><p>20, çünkü $\dfrac{70}{n}$ istenildiği kadar küçülür.</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$x$ gittikçe büyüdüğünde $2^{-x}$ için ne doğrudur?</p><div class="b-mc"><button>İstenildiği kadar küçülür, ama pozitif kalır.</button><button>Negatif olur.</button><button>Sınırsız büyür.</button></div><div class="b-sol"><p>$2^{-x} = \dfrac{1}{2^x}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ÇAY NE KADAR SOĞUR?</div>
+            <div class="b-text"><p>Bir çay 90 °C, oda 20 °C. $t$ dakika sonraki sıcaklık için bir model: $T(t) = 20 + 70 \cdot e^{-0{,}1t}$.</p>
+                <ul><li>$T(10)$, $T(30)$, $T(60)$ ve $T(120)$ değerlerini hesaplayın. Neyi fark ediyorsunuz?</li><li>Çay hiç tam 20 °C olur mu? Daha da soğur mu?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">GRAFİKTEKİ DELİK</div>
+            <div class="b-text"><p>$f(x) = \dfrac{x^2 - 4}{x - 2}$ veriliyor.</p>
+                <ul><li>$x = 1{,}9$; $1{,}99$; $1{,}999$ ve $x = 2{,}1$; $2{,}01$; $2{,}001$ için bir değer tablosu doldurun.</li><li>$x = 2$'de ne oluyor? Grafiği çizin.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EN HIZLI KİM BÜYÜR?</div>
+            <div class="b-text"><p>$x = 10$, $50$, $100$ için $x^3$, $x^{10}$ ve $2^x$ değerlerini karşılaştırın.</p>
+                <ul><li>Uzun vadede kim kazanır? Başta kim öndedir?</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KUVVETLER</span><span class="b-lab-what">Kuvvet fonksiyonları ve grafikleri</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Sonsuzdaki davranış" data-toc-k="1" data-toc-short="1 Sonsuz">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Sonsuzdaki davranış</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>10 dakika sonra çayın sıcaklığı $T(10) \approx 45{,}8$ °C, 30 dakika sonra $23{,}5$ °C, bir saat sonra $20{,}2$ °C olur.
+                $70 \cdot e^{-0{,}1t}$ terimi gittikçe küçülür, ama pozitif kalır. Yani sıcaklık 20'ye istenildiği kadar yaklaşır, ama ona hiç ulaşmaz.
+                Bunu $\lim\limits_{t \to \infty} T(t) = 20$ diye yazarız ve $T = 20$ doğrusuna <b>yatay asimptot</b> deriz.</p></div></div>
+            <div class="b-text"><p>Bir fonksiyonun çok büyük (ya da çok küçük) $x$ değerlerindeki davranışında yalnızca “sonunda kazanan” önemlidir.
+                Polinom fonksiyonlarda bu en büyük kuvvetli terimdir, kesirlerde pay ile paydanın derecelerinin karşılaştırmasıdır,
+                üstel fonksiyon ise her kuvveti geçer.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · x → ±∞ İÇİN LİMİTLER</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to \infty} f(x) = g$ şu demektir: $x$ yeterince büyük olduğunda fonksiyon değerleri $g$ sayısına istenildiği kadar yaklaşır. O zaman $y = g$ bir <b>yatay asimptottur</b>.</p>
+                    <p><b>Polinom:</b> En büyük kuvvetli terim karar verir: $f(x) \to \pm\infty$. Örnek: $x \to \pm\infty$ için $-2x^4 + x \to -\infty$.</p>
+                    <p><b>Rasyonel</b> $\dfrac{a_n x^n + \ldots}{b_m x^m + \ldots}$: payın derecesi küçükse limit 0 · dereceler eşitse limit $\dfrac{a_n}{b_m}$ · payın derecesi büyükse sonlu limit yok.</p>
+                    <p><b>Üstel:</b> $x \to \infty$ için $e^{-x} \to 0$; $e^x$ her kuvvetten hızlı büyür, bu yüzden $x^n e^{-x} \to 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesap hilesi:</b> Kesirlerde payı ve paydayı paydanın en büyük kuvvetine böl: $\dfrac{2x^2 - 5}{x^2 + 1} = \dfrac{2 - \frac{5}{x^2}}{1 + \frac{1}{x^2}} \to \dfrac{2}{1}$.</p>
+            <p class="b-note"><b>Limit yok:</b> $\sin x$ hep −1 ile 1 arasında salınır, yani sabit bir sayıya yaklaşmaz. “$\to \infty$” da dar anlamda bir limit değildir, yalnızca bir söyleyiş biçimidir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · LİMİTİN İZİNDE</div>
+        <p class="b-help" style="margin:0 0 12px">Bir fonksiyon ve “$x \to \infty$” yönünü seç. Kaydırıcıyla adım adım dışarı doğru ilerlersin: Tablo, fonksiyon değerlerinin limite nasıl yaklaştığını gösterir.</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · RASYONEL FONKSİYON</div>
+            <div class="b-text"><p>$\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$ limitini ve yatay asimptotu bul.</p></div>
+            <div class="b-sol"><p>$x$'e böl: $\dfrac{6 + \frac{1}{x}}{2 - \frac{3}{x}} \to \dfrac{6}{2} = 3$.</p>
+                <p><span class="b-res">Limit 3, asimptot $y = 3$</span>; $x \to -\infty$ için de aynı.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · SINIRLI BÜYÜME</div>
+            <div class="b-text"><p>Bir nüfus $N(t) = \dfrac{500}{1 + 9e^{-0{,}5t}}$ kuralına göre büyüyor. Neye yaklaşır? Başlangıçta ne kadardır?</p></div>
+            <div class="b-sol"><p>$e^{-0{,}5t} \to 0$, yani payda 1'e gider: <span class="b-res">$N(t) \to 500$</span>.</p>
+                <p>Başlangıçta: $N(0) = \dfrac{500}{10} = 50$. Nüfus 50'den neredeyse 500'e büyür; 500 sınırına <b>doyum sınırı</b> denir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x \to \infty$ için limiti bul: a) $\dfrac{3x + 1}{x}$ &nbsp; b) $\dfrac{4x}{x^2 + 1}$ &nbsp; c) $\dfrac{2x^2 - 5}{x^2 + 1}$ &nbsp; d) $5 - 2e^{-x}$</p></div>
+            <div class="b-sol"><p>a) 3 &nbsp; b) 0 &nbsp; c) 2 &nbsp; d) 5</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Fonksiyonlar $x \to \infty$ ve $x \to -\infty$ için nasıl davranır? a) $x^3 - 100x^2$ &nbsp; b) $-2x^4 + x$ &nbsp; c) $e^x$</p></div>
+            <div class="b-sol"><p>a) sırasıyla $+\infty$ ve $-\infty$ &nbsp; b) iki durumda da $-\infty$ &nbsp; c) sırasıyla $+\infty$ ve limit 0</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tüm yatay asimptotları yaz: a) $f(x) = 2 + \dfrac{1}{x^2}$ &nbsp; b) $g(x) = \dfrac{x}{x + 1}$ &nbsp; c) $h(x) = \dfrac{x^2}{x + 1}$</p></div>
+            <div class="b-hint"><p>c) şıkkında payın derecesi paydanın derecesinden büyüktür.</p></div>
+            <div class="b-sol"><p>a) $y = 2$ &nbsp; b) $y = 1$ &nbsp; c) yok, $h(x)$ mutlak değerce sınırsız büyür</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir etken maddenin kandaki derişimi $c(t) = \dfrac{8t}{t^2 + 4}$ (mg/l cinsinden, $t$ saat). Uzun vadede ne olur? 2 saat sonra derişim ne kadardır?</p></div>
+            <div class="b-sol"><p>$c(t) \to 0$, etken madde vücuttan atılır. $c(2) = \dfrac{16}{8} = 2$ mg/l.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Grafiği $x \to \pm\infty$ için $y = -3$ asimptotuna sahip olan ve $x = 0$'da 1 değerini alan bir rasyonel fonksiyon yaz.</p></div>
+            <div class="b-hint"><p>Başlangıç: $f(x) = \dfrac{-3x^2 + b}{x^2 + 1}$.</p></div>
+            <div class="b-sol"><p>Örneğin $f(x) = \dfrac{-3x^2 + 1}{x^2 + 1}$: baş katsayılar $\dfrac{-3}{1}$ ve $f(0) = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$ limitini bul.</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to \infty} x \cdot e^{-x}$ limitini bul.</p><div class="b-sol"><p>0: Üstel fonksiyon kazanır.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Hangi fonksiyonun $x \to \infty$ için limiti 500'dür?</p><div class="b-mc"><button>$500 \cdot e^{0{,}1x}$</button><button>$500x$</button><button>$\dfrac{500}{1 + 9e^{-x}}$</button></div><div class="b-sol"><p>Payda 1'e gider.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Bir noktada limit, süreklilik" data-toc-k="2" data-toc-short="2 Süreklilik">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Bir noktada limit ve süreklilik</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \dfrac{x^2 - 4}{x - 2}$ fonksiyonu $x = 2$'de tanımsızdır, çünkü orada $\dfrac{0}{0}$ çıkar. Ama değer tablosu şunu gösterir:
+                Soldan ($1{,}9$; $1{,}99$; $1{,}999$) ve sağdan ($2{,}1$; $2{,}01$; $2{,}001$) fonksiyon değerleri 4'e istenildiği kadar yaklaşır.
+                Nedeni: $x \neq 2$ için $\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$. Grafik, $(2, 4)$ noktasında bir <b>delik</b> olan $y = x + 2$ doğrusudur.</p></div></div>
+            <div class="b-text"><p>Bir $x_0$ noktasındaki limitte $f(x_0)$ değil, yalnızca yakındaki değerler önemlidir.
+                Soldan ve sağdan yaklaşılır. İki limit birbirine eşitse ve fonksiyon değerine uyuyorsa fonksiyon orada <b>süreklidir</b>:
+                Sezgisel olarak grafik bu noktada kalemi kaldırmadan çizilebilir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BİR NOKTADA LİMİT, SÜREKLİLİK</div>
+                <div class="b-text">
+                    <p>Soldan limit ve sağdan limit varsa ve ikisi de $g$'ye eşitse $\lim\limits_{x \to x_0} f(x) = g$ olur.</p>
+                    <p><b>Limit kuralları:</b> $\lim f = a$ ve $\lim g = b$ varsa $\lim (f \pm g) = a \pm b$, $\lim (f \cdot g) = a \cdot b$ ve $b \neq 0$ için $\lim \dfrac{f}{g} = \dfrac{a}{b}$ olur.</p>
+                    <p>$f(x_0)$ tanımlıysa ve $\lim\limits_{x \to x_0} f(x) = f(x_0)$ ise $f$ fonksiyonu $x_0$ noktasında <b>süreklidir</b>.</p>
+                    <p><b>Süreksizlik noktaları:</b> sıçrama noktaları (tek yönlü limitler farklı), kutup noktaları (değerler sınırsız büyür), delikler (limit var, ama fonksiyon değerine eşit değil ya da $f(x_0)$ tanımsız).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Pratik kural:</b> Polinom fonksiyonlar, $e^x$, $\sin x$ ve $\sqrt{x}$ ($x \geq 0$ için) her yerde süreklidir. Orada limiti bulmak için değeri yerine koymak yeterlidir.</p>
+            <p class="b-note"><b>Kırık noktasına izin var:</b> $|x|$ fonksiyonunun 0'da bir kırık noktası vardır, ama süreklidir. Sürekli, düzgün demek değildir.</p>
+            <p class="b-note"><b>CAS ile:</b> limit(f(x), x, 2) limiti verir; “soldan” ya da “sağdan” eki ile tek yönlü limitleri de.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DELİKLER, KUTUPLAR VE SIÇRAMALAR</div>
+        <p class="b-help" style="margin:0 0 12px">$\dfrac{x^2 - 1}{x - 1}$ ya da $\dfrac{2x + 1}{x - 1}$ fonksiyonunu seç ve 1 noktasına yaklaş. Nerede limit var, nerede yok?</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · SADELEŞTİRMEK</div>
+            <div class="b-text"><p>$\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$ limitini bul.</p></div>
+            <div class="b-sol"><p>Yerine koymak $\dfrac{0}{0}$ verir. Çarpanlarına ayır: $x^3 + 1 = (x + 1)(x^2 - x + 1)$.</p>
+                <p>$x \neq -1$ için $x^2 - x + 1$ kalır, yani <span class="b-res">limit $(-1)^2 + 1 + 1 = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · SÜREKLİ YAPMAK</div>
+            <div class="b-text"><p>$x < 1$ için $f(x) = x + a$ ve $x \geq 1$ için $f(x) = 2x$. $a$'nın hangi değeri için $f$, 1 noktasında süreklidir?</p></div>
+            <div class="b-sol"><p>Sağda ve noktanın kendisinde: $f(1) = 2$. Solda: $\lim\limits_{x \to 1^-} (x + a) = 1 + a$.</p>
+                <p>$1 + a = 2$ ise sürekli: <span class="b-res">$a = 1$</span>. Başka her $a$ için grafik sıçrar.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bul: a) $\lim\limits_{x \to 2} (x^2 + 1)$ &nbsp; b) $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$ &nbsp; c) $\lim\limits_{x \to 0} \dfrac{x^2 + 2x}{x}$ &nbsp; d) $\lim\limits_{x \to 4} \sqrt{x}$</p></div>
+            <div class="b-sol"><p>a) 5 &nbsp; b) 6 &nbsp; c) 2 &nbsp; d) 2</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\lim\limits_{x \to x_0} f(x) = 3$ ve $\lim\limits_{x \to x_0} g(x) = -2$ veriliyor. Şunların limitini bul: a) $f \cdot g$ &nbsp; b) $2f - g$ &nbsp; c) $\dfrac{f}{g}$.</p></div>
+            <div class="b-sol"><p>a) −6 &nbsp; b) 8 &nbsp; c) $-\dfrac{3}{2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \dfrac{1}{x}$ ve $g(x) = \dfrac{1}{(x - 3)^2}$ fonksiyonlarını tanımsız oldukları noktalarda incele: Değerler soldan ve sağdan nasıl davranır?</p></div>
+            <div class="b-sol"><p>$f$: solda $\to -\infty$, sağda $\to +\infty$ (işaret değişimli kutup). $g$: iki yandan da $\to +\infty$ (işaret değişimsiz kutup).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir otoparkın ücreti, başlanan her saat için 2 €. İlk dört saat için park süresi → ücret fonksiyonunun taslağını çiz. Fonksiyon nerede süreksizdir?</p></div>
+            <div class="b-sol"><p>Basamak fonksiyonu: 1 saate kadar (1 saat dâhil) 2 €, sonra 4 € vb. Sıçrama noktaları 1, 2 ve 3 saatte.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$\lim\limits_{h \to 0} \dfrac{(2 + h)^2 - 4}{h}$ limitini bul. Sonuç, $y = x^2$ grafiği için 2 noktasında ne anlama gelir?</p></div>
+            <div class="b-hint"><p>Çarpımı aç ve $h$'ye böl.</p></div>
+            <div class="b-sol"><p>$\dfrac{4h + h^2}{h} = 4 + h \to 4$. Bu, temel parabolün $(2, 4)$ noktasındaki teğetinin eğimidir: 1.2. bölümün konusu tam da budur.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to 2} \dfrac{x^2 - 4}{x - 2}$ limitini bul.</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">$a$'nın hangi değeri için $f(x) = x + a$ ($x < 1$), $f(x) = 2x$ ($x \geq 1$) süreklidir?</p><div class="b-sol"><p>$a = 1$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Hangi fonksiyon $x = 0$'da süreksizdir?</p><div class="b-mc"><button>$x < 0$ için $f(x) = 1$, $x \geq 0$ için $f(x) = 2$</button><button>$f(x) = |x|$</button><button>$f(x) = e^x$</button></div><div class="b-sol"><p>Basamak fonksiyonunun tek yönlü limitleri farklıdır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = \dfrac{2x + 1}{x - 1}$ fonksiyonunun tanımsız olduğu noktaları, düşey ve yatay asimptotlarını yaz.</p></div>
+            <div class="b-sol"><p>$x = 1$'de tanımsız, orada kutup noktası; düşey asimptot $x = 1$, yatay asimptot $y = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>10. sınıfla ilişkilendir:</b> $a_n = \dfrac{n + 1}{n}$ dizisi $f(x) = \dfrac{x + 1}{x}$ fonksiyonuna aittir. Dizinin limitini bul ve fonksiyonla gerekçelendir.</p></div>
+            <div class="b-sol"><p>$a_n = 1 + \dfrac{1}{n} \to 1$; aynı şekilde $x \to \infty$ için $f(x) \to 1$. Diziler, doğal sayılar üzerinde tanımlı fonksiyonlardır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\dfrac{\sin x}{x}$ için $x = 0{,}1$; $0{,}01$; $0{,}001$ değerlerindeki tablo yaklaşık $0{,}9983$; $0{,}99998$; $0{,}9999998$ verir. $x \to 0$ için ne tahmin ediyorsun? Fonksiyon 0'da sürekli mi?</p></div>
+            <div class="b-sol"><p>Limit 1. Fonksiyon 0'da tanımsızdır, yani orada sürekli değildir; $f(0) = 1$ alınırsa sürekli olur (kaldırılabilir delik).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir çay $T(t) = 20 + 70e^{-0{,}1t}$ kuralına göre soğuyor. Ne kadar süre sonra odadan yalnızca 1 °C daha sıcak olur? 10. sınıftan bildiğin logaritmayla çöz.</p></div>
+            <div class="b-sol"><p>$70e^{-0{,}1t} = 1 \Rightarrow t = \dfrac{\ln 70}{0{,}1} \approx 42{,}5$ dakika.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Akhilleus ve kaplumbağa" data-toc-k="X" data-toc-short="Akhilleus">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">FELSEFE VE TARİH</span></div>
+    <h2>Akhilleus ve kaplumbağa</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Yunan filozofu Elealı Zenon, MÖ 450 civarında şunu ileri sürdü: Hızlı Akhilleus, önde başlayan yavaş bir koşucuya hiçbir zaman yetişemez.
+                Çünkü Akhilleus ötekinin başlangıç noktasına vardığında o biraz daha ilerlemiştir; Akhilleus bu noktaya vardığında öteki yine biraz ilerlemiştir ve bu, sonsuz kez böyle sürer.</p>
+            <p>Limitlerle bilmece çözülür. Akhilleus saniyede 10 m, kaplumbağa saniyede 1 m koşuyor, kaplumbağanın 100 m önü var. Ara mesafeler 100 m, 10 m, 1 m, 0,1 m, …
+                Bunların toplamı $100 + 10 + 1 + 0{,}1 + \ldots = 111{,}1\ldots = \dfrac{1000}{9}$ m, yani sonludur. $\dfrac{100}{9} \approx 11{,}1$ saniye sonra Akhilleus kaplumbağaya yetişir.
+                Sonsuz sayıda adım, toplamda sonlu bir mesafe ve sonlu bir süre verebilir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Zenon'un yazıları kayıptır. Onun kanıtını Aristoteles “Fizik” adlı eserinin VI. kitabının 9. bölümünde (239b) aktarır. Orada yalnızca daha yavaş bir koşucudan söz edilir; kaplumbağa ancak sonraki anlatımlarda eklendi.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>SONSUZDA</h4><p>Polinom: en büyük kuvvet karar verir. Kesir: dereceleri karşılaştır. $e^x$ her kuvveti geçer.</p></div>
+        <div><p>$\dfrac{2x^2 - 5}{x^2 + 1} \to 2$ · $x e^{-x} \to 0$</p></div></div>
+    <div class="b-rueck"><div><h4>ASİMPTOTLAR</h4><p>Yatay: limit $g$ ise $y = g$. Düşey: bir kutup noktasında $x = x_0$.</p></div>
+        <div><p>$\dfrac{2x + 1}{x - 1}$: $y = 2$ ve $x = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>BİR NOKTADA LİMİT</h4><p>Soldan ve sağdan yaklaş; $\tfrac{0}{0}$ çıkarsa önce sadeleştir.</p></div>
+        <div><p>$\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$</p></div></div>
+    <div class="b-rueck"><div><h4>LİMİT KURALLARI</h4><p>Limitlerin toplamı, çarpımı ve bölümü (payda sıfırdan farklı).</p></div>
+        <div><p>$f \to 3$, $g \to -2$: $f \cdot g \to -6$</p></div></div>
+    <div class="b-rueck"><div><h4>SÜREKLİLİK</h4><p>$\lim\limits_{x \to x_0} f(x) = f(x_0)$. Süreksiz: sıçrama, kutup, delik.</p></div>
+        <div><p>Otopark tarifesi: her tam saatte sıçrama</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="2" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to \infty} \dfrac{4x^2 - x}{2x^2 + 3}$ limitini bul.</p><div class="b-sol"><p>2</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to 5} \dfrac{x^2 - 25}{x - 5}$ limitini bul.</p><div class="b-sol"><p>$x + 5 \to 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = x^3$ fonksiyonu $x \to -\infty$ için nasıl davranır?</p><div class="b-mc"><button>$f(x) \to \infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>Tek üs: işaret korunur.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="20" data-ph="°C"><p class="b-q-text">$T(t) = 20 + 70e^{-0{,}1t}$ hangi sıcaklığa yaklaşır?</p><div class="b-sol"><p>20 °C</p></div></div>
+            <div class="b-q" data-ans="42,5" data-tol="0.1" data-ph="Dakika"><p class="b-q-text">$T(t) = 21$ ne zaman olur? (virgülden sonra bir basamak)</p><div class="b-sol"><p>$t = 10 \ln 70 \approx 42{,}5$ dk</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$ limitini bul.</p><div class="b-sol"><p>3</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-grenzwerte-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SONSUZDA LİMİTLER</span><span class="b-lab-what">Asimptotlar ve uzun vadeli davranış, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-grenzwert-stetigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LİMİT VE SÜREKLİLİK</span><span class="b-lab-what">Limit kuralları, delikler, sıçramalar, 20 alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>

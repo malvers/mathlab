@@ -30,6 +30,8 @@ window.BuchTR && BuchTR.add('gy11', {
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Fark oranıyla kontrol ($h = 0{,}0001$): $'],
         // book tr-5 mathe13lk-tr:
         // book tr-9 mathegy11-tr:
+        // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung', 'Kapak resmi: bir teğete yaklaşan kesenler, bir köke doğru ilerleyen Newton yöntemi teğetleri, bir doğrunun delip geçtiği bir düzlem ve bir binom dağılımının çubukları'],
     ],
     rule: [
         // tr0: notation of the module, for every book
