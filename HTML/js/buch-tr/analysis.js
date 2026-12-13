@@ -70,6 +70,9 @@ window.BuchTR && BuchTR.add('analysis', {
         'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'P noktasını sürükle. Kaydırıcı Q’yu eğri üzerinde hareket ettirir, altta d(x) uzaklığı büyür ve küçülür.',
         'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Eğri, P noktası ve eğri üzerindeki Q noktası, aralarındaki uzaklıkla',
         'Abstandsfunktion d(x) mit ihrem Minimum': 'Minimumuyla d(x) uzaklık fonksiyonu',
+        // geradenschar (lb8-2): Geradenschar = doğru ailesi, Büschel = demet
+        'Büschel': 'Demet', 'Parallelen': 'Paraleller', 'Gerade und Parabel': 'Doğru ve parabol', 'Geradenschar': 'Doğru ailesi',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Seçilen parametrenin doğrusu vurgulanmış doğru ailesi',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -165,6 +168,13 @@ window.BuchTR && BuchTR.add('analysis', {
         ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'En kısa doğru parçası (yeşil) teğete diktir: açı $\\approx '],
         ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Bu yüzden bu noktaya dikme ayağı da denir.'],
         ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Minimum aralığın ucundadır, orada doğru parçasının teğete dik olması gerekmez.'],
+        // geradenschar
+        ['Alle Geraden gehen durch $', 'Bütün doğrular $'],
+        ['$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.', '$ noktasından geçer: $x = 2$ için $a$ düşer. Parametre eğimdir, ama bir doğru eksiktir: düşey $x = 2$ doğrusu.'],
+        ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', 'Eğim her zaman $0{,}5$\'tir: Doğrular paraleldir ve ortak noktaları yoktur. Parametre onları öteler.'],
+        ['Schnitt mit $y = x^2 + 2$: $x^2 - ', '$y = x^2 + 2$ ile kesişim: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$, diskriminant $\\Delta = a^2 - 4 = '],
+        ['zwei Schnittpunkte.', 'iki kesişim noktası.'], ['kein gemeinsamer Punkt.', 'ortak nokta yok.'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'tam bir nokta, doğru parabole $x = '], ['$. Das passiert für $a = \\pm 2$.', '$\'de <b>değer</b>. Bu, $a = \\pm 2$ için olur.'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
