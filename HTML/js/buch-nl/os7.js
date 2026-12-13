@@ -14,13 +14,24 @@ window.BuchNL && BuchNL.add('os7', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs os7/*)
         // book nl-16 mathe7-nl:
+        // tageszinsos7: K, Z, p stay (said once on lb1-2)
+        'Kapital $K$': 'Kapitaal $K$', 'Tage $t$': 'Dagen $t$', 'Jahr': 'Jaar', 'Tage': 'dagen', 'Tag': 'dag',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os7/*)
         // book nl-16 mathe7-nl:
+        // titelbildos7
+        ['Titelbild: ein Hunderterfeld mit 25 hellen Feldern, ein Parkett aus Sechsecken, ein Zahlenstrahl von minus 3 bis 3, ein Prisma und ein Kreisdiagramm', 'Omslag: een honderdveld met 25 lichte hokjes, een vlakvulling van zeshoeken, een getallenlijn van min 3 tot 3, een prisma en een cirkeldiagram'],
+        // tageszinsos7
+        ['Zinssatz $p\\,\\%$', 'Rentepercentage $p\\%$'],
+        ['Zinsjahr mit 360 Tagen, davon ', 'Rentejaar met 360 dagen, waarvan '], [' Tage; Jahreszinsen und Tageszinsen als Säulen', ' dagen; rente per jaar en rente voor deze dagen als staven'],
+        ['Jahreszinsen: $Z', 'Rente per jaar: $Z'], ['für $', 'voor $'], ['$ Tage: $Z', '$ dagen: $Z'], ['$ Tag: $Z', '$ dag: $Z'], [' Tage', ' dagen'], [' Tag', ' dag'],
+        ['Bei Banken hat ein Zinsjahr meist 360 Tage und jeder Monat 30 Tage. Gerundet wird erst am Ende auf ganze Cent.', 'Banken rekenen meestal met een rentejaar van 360 dagen en met 30 dagen per maand. Pas aan het eind wordt op hele centen afgerond.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-16 mathe7-nl:
+        // tageszinsos7: the day labels of the strip and the slider value
+        [/>(\d+) Tage</g, '>$1 dagen<'], [/>1 Tag</g, '>1 dag<'], [/^(\d+) Tage$/, '$1 dagen'], [/^1 Tag$/, '1 dag'],
     ]
 });
