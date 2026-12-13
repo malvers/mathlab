@@ -468,3 +468,18 @@ exams write it (imperative: „Bereken …", „Toon aan …"); everything else 
 | Technologiematrix · Leontief-Inverse | technologiematrix · Leontief-inverse |
 | Trigonometrie (BLF, VA) | goniometrie |
 | Gewächshaus · Eiswaffel · Slipanlage · Mensa | kas · ijshoorntje · trailerhelling · kantine |
+| Hoch-, Tief-, Wendepunkt (also the labels in the figures) | maximum `H`, minimum `L`, buigpunt `B` (SVG labels T → L, W → B) |
+| Ablehnungsbereich · Annahmebereich | kritiek gebied `K = \{0, \ldots, 39\}` · aanvaardingsgebied |
+| Mengeneinheit (ME) · Flächeneinheit (FE) | eenheid, short „eh“ (as the bgy13lk widgets write it) · oppervlakte-eenheid |
+| Einheitsmatrix in the Leontief model | stays `E` in `(E - A)^{-1}`, as mathe13lk-nl wp2-2 and the widgets leontief/matrixinverse write it (elsewhere `I`) |
+| begrenztes Wachstum · Schranke | begrensde groei · grens `S` (the letter the widget wachstumsmodell draws) |
+| Skalarprodukt | `\vec{a} \cdot \vec{b}` as in mathe12-nl (German `\circ`) |
+| Ereignisbuchstaben | R/B rood/blauw, S/G scholier/grillkraam, A/R app/retour, `L_1`/`L_2` leverancier, S stuk (defect), M/D/F maat/dicht/functie |
+| Pasch · Gerätehaus · Pultdach · First · Traufe · Walmdreieck | dubbel · tuinhuisje · lessenaarsdak · nok · dakgoot · (driehoekig) dakschild |
+| Geld hinter einer Formel | „euro“ (`$-0{,}25$ euro`), sonst `€ 2,00` |
+
+Footer of every chapter: „Doc Alvers Mathe-Labor · Examentraining wiskunde · naar de soorten opgaven van de Saksische examens Abitur
+en BLF en van de Vergleichsarbeiten in klas 11 van 2021/22 tot en met 2024/25.“ / „Alle teksten, opgaven en afbeeldingen zijn eigen
+materiaal. De originele examens worden niet weergegeven.“ Fixed headings: Introductie · Gereedschapskist · Samenvatting · Toets,
+„DIT WORDT GETOETST“, „CHECK-IN: DIT HEB JE NODIG“, „OM TE HERHALEN“, „HET IDEE EN DE VALKUIL“, „DEZELFDE IDEEËN, NIEUWE GETALLEN“,
+„RONDE 1“, „OPGAVE 1 · …“, „NIVEAU I · REPRODUCEREN“, „NIVEAU II · VERBANDEN LEGGEN“, „NIVEAU III · BEOORDELEN“, „Valkuil:“.
