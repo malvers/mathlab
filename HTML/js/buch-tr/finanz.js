@@ -14,13 +14,41 @@ window.BuchTR && BuchTR.add('finanz', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs finanz/*)
         // book tr-6 mathefos11-tr:
+        // zins (the letters K and p as on the pages)
+        'Startkapital $K_0$ in €': 'Başlangıç sermayesi $K_0$ (€)', 'Zinssatz $p$': 'Faiz oranı $p$', 'Laufzeit $n$': 'Vade $n$',
+        'Jahre': 'Yıl', 'Kapital in €': 'Sermaye (€)', 'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Yıldan yıla sermaye: bileşik faiz ve basit faiz',
+        'mit Zinseszins &nbsp;': 'bileşik faizle &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'basit faiz (faize faiz işlemez)',
+        'doppeltes Startkapital': 'iki katı başlangıç sermayesi',
+        // tilgung: Annuität = annüite (eşit taksit), Ratentilgung = eşit anaparalı geri ödeme, Tilgung = anapara ödemesi, Rate = taksit
+        'Annuitätendarlehen': 'Annüite kredisi', 'Ratentilgung': 'Eşit anaparalı ödeme', 'Sparplan': 'Birikim planı',
+        'Kredit $S_0$ in €': 'Kredi $S_0$ (€)', 'Sparrate je Jahr $R$ in €': 'Yıllık birikim $R$ (€)',
+        'Zahlungen Jahr für Jahr als gestapelte Säulen': 'Yığılmış sütunlar olarak yıldan yıla ödemeler',
+        'Kapital am Anfang': 'Yıl başı sermaye', 'Zinsen': 'Faiz', 'Einzahlung': 'Yatırılan', 'Kapital am Ende': 'Yıl sonu sermaye',
+        'Restschuld am Anfang': 'Yıl başı kalan borç', 'Tilgung': 'Anapara ödemesi', 'Rate': 'Taksit', 'Restschuld am Ende': 'Yıl sonu kalan borç',
+        'eingezahlt &nbsp;': 'yatırılan &nbsp;', 'Zinsen (Kapital am Jahresende)': 'faiz (yıl sonundaki sermaye)', 'Zinsen &nbsp;': 'faiz &nbsp;',
+        'Tilgung (zusammen: die Rate)': 'anapara ödemesi (birlikte: taksit)',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs finanz/*)
         // book tr-6 mathefos11-tr:
+        // zins
+        ['Zinseszins: $', 'Bileşik faiz: $'], ['Einfache Verzinsung: $', 'Basit faiz: $'],
+        ['$ € · Zinseszins bringt <b>', '$ € · bileşik faiz <b>'], ['</b> mehr', '</b> fazla getirir'],
+        ['Verdopplung nach $n = ', 'İki katına çıkma: $n = '], ['$ Jahren (Faustregel $', '$ yıl sonra (pratik kural $'],
+        // tilgung
+        ['Endkapital: $', 'Vade sonu sermaye: $'], ['Eingezahlt: ', 'Yatırılan: '], [' · Zinsen: <b>', ' · faiz: <b>'],
+        ['</b> (Einzahlung jeweils am Jahresende)', '</b> (ödemeler hep yıl sonunda)'],
+        ['Annuität (jedes Jahr gleich): $', 'Annüite (her yıl aynı): $'],
+        ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'Faiz her yıl azalır, anapara ödemesi artar. Toplam faiz: <b>'],
+        ['Tilgung (jedes Jahr gleich): $', 'Anapara ödemesi (her yıl aynı): $'], [' · erste Rate ', ' · ilk taksit '], [', letzte Rate ', ', son taksit '],
+        ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'Taksit azalır, çünkü kalan borç ve dolayısıyla faiz azalır. Toplam faiz: <b>'],
     ],
     rule: [
         // tr0: notation of the module, for every book
+        // the thousands in the formulas with the Turkish dot, as in the pages: 5\,000 → 5.000 (only a digit, \, and exactly three digits)
+        [/(\d)\\,(?=\d{3}(?!\d))/g, '$1.'],
         // book tr-6 mathefos11-tr:
+        // slider values: "20 J." → "20 yıl"
+        [/^(\d+) J\.$/, '$1 yıl'],
     ]
 });
