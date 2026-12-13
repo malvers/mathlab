@@ -19,6 +19,10 @@ window.BuchTR && BuchTR.add('gy12', {
         'Rechtecke links': 'Sol dikdörtgenler', 'Rechtecke rechts': 'Sağ dikdörtgenler', 'Rechtecke Mitte': 'Orta nokta dikdörtgenleri', 'Trapeze': 'Yamuklar',
         'Verfahren': 'Yöntem', 'Anzahl der Streifen $n$': 'Şerit sayısı $n$', 'Streifen unter einem Funktionsgraphen': 'Bir fonksiyon grafiğinin altındaki şeritler',
         'Näherung': 'Yaklaşık değer', 'Fehler': 'Hata',
+        // schaetzen (lb6): Stichprobe = örneklem, Sollwert = hedef değer, Prüferin = denetçi
+        'Stichprobenumfang $n$': 'Örneklem büyüklüğü $n$', 'Neue Stichprobe': 'Yeni örneklem', '+1000 Stichproben': '+1000 örneklem', 'Anzahl': 'Adet',
+        'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Örneklemin dolum miktarları, ortalaması ve hedef değeriyle nokta grafiği olarak',
+        'Sollwert': 'Hedef değer',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
@@ -32,6 +36,12 @@ window.BuchTR && BuchTR.add('gy12', {
         ['$ · genauer Wert $', '$ · kesin değer $'], ['$ kleiner.', '$ kat küçülür.'], [' (ohne Stammfunktion, nur numerisch)', ' (ilkel fonksiyonu yok, yalnızca sayısal)'],
         ['Hier ist das Verfahren schon exakt.', 'Burada yöntem zaten kesin sonuç veriyor.'],
         ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'İki kat şerit: Hata yaklaşık $'],
+        // schaetzen
+        [' Werte)', ' değer)'], ['Stichprobe: ', 'Örneklem: '], ['Im Mittel über ', ''], [' Stichproben: $\\bar{x} \\approx ', ' örneklemin ortalaması: $\\bar{x} \\approx '],
+        ['$ (wahr: ', '$ (gerçek: '], ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$\\tfrac{1}{n-1}$ ile $s^2$: $'], ['$, mit $\\tfrac1n$: $', '$, $\\tfrac1n$ ile: $'],
+        ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', '$n$ ile bölmek ortalamada $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ çarpanı kadar düşük kalır.'],
+        ['Die Anlage füllt im Mittel $\\mu = ', 'Makine ortalamada $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml, standart sapması $\\sigma = '],
+        ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml olacak biçimde doldurur. Ama denetçi bunu bilmez: İkisini de örneklemden tahmin eder.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
