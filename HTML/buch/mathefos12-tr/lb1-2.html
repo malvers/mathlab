@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 12 · Bölüm 1.2 · Uzayda doğrular | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Parametrik denklem, nokta testi, iz noktaları, konum ilişkileri, kesişme açısı. Bölüm 1.2, etkileşimli ders kitabı Matematik · Fachoberschule 12: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.2 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.2 · ÖĞRENME ALANI 1 · EYLÜL</p>
+            <h1>Uzayda doğrular</h1>
+            <p class="b-hero-lead">Hava trafik kontrolünün haritasında iki uçuş rotası kesişiyor. Uçaklar çarpışır mı? Her zaman değil: Uzayda doğrular
+                <b>aykırı</b> olarak birbirinin yanından geçebilir. Doğruları bir <b>parametrik denklemle</b> anlatmayı, bir noktanın üzerinde olup olmadığını kontrol etmeyi
+                ve iki doğrunun birbirine göre konumuna karar vermeyi öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">GERÇEK 3B</span><span class="b-chip">HAVACILIK</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.75*x","12-0.75*x"]' data-labels='["Uçuş A","Uçuş B"]' data-lat="[11,11]" data-x="-1,14" data-y="-1,13" data-pts="[[8,6]]" data-xl="x (km)" data-yl="y (km)" data-h="240" data-aria="Haritada (8, 6) noktasında kesişen iki uçuş rotası"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>doğruları <b>nokta-doğrultu biçiminde</b> ve <b>iki nokta biçiminde</b> yazmak</li>
+                <li><b>nokta testiyle</b> bir noktanın bir doğru üzerinde olup olmadığını kontrol etmek ve <b>iz noktalarını</b> hesaplamak</li>
+                <li>iki doğrunun <b>konumunu</b> belirlemek: çakışık, paralel, kesişen ya da aykırı</li>
+                <li><b>kesişim noktasını</b> ve <b>kesişme açısını</b> hesaplamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="Sayı"><p class="b-q-text">$A(1, 2, 3)$ ve $B(4, 2, 1)$ için $\vec{AB}$'nin birinci koordinatı nedir?</p><div class="b-sol"><p>$4 - 1 = 3$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$x + y = 5$ ve $x - y = 1$ sistemini çöz. $x$ kaçtır?</p><div class="b-sol"><p>Toplama: $2x = 6$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="Sayı"><p class="b-q-text">$\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ -1 \\ 5 \end{pmatrix}$ iç çarpımını hesapla.</p><div class="b-sol"><p>$2 - 2 + 0 = 0$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Düzlemde iki doğrunun eğimi aynı, ama $y$ eksenini kestikleri noktalar farklı. Bu doğrular …</p><div class="b-mc"><button>çakışıktır</button><button>paraleldir</button><button>kesişir</button></div><div class="b-sol"><p>Eğim aynı, ortak nokta yok.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">LAZER IŞINI</div>
+            <div class="b-text"><p>Bir lazer, salonun bir köşesinde yerden 1 m yükseklikte duruyor ve ışın $x$ yönünde her metrede yarım metre sağa ve çeyrek metre yukarı gidecek biçimde nişan alıyor.</p>
+                <ul><li>Işık noktasının yerini tek bir sayıyla anlatın, örneğin $x$ yönünde alınan yolla.</li><li>Işın, 8 m ileride duran duvara nerede çarpar?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ROTALAR KESİŞİYOR MU?</div>
+            <div class="b-text"><p>Yukarıdaki haritada Uçuş A ile Uçuş B'nin rotaları $(8, 6)$ noktasında kesişiyor. Uçuş A sabit 10 km yükseklikte uçuyor, Uçuş B yükseliyor.</p>
+                <ul><li>Tehlike olup olmadığına karar vermek için harita yeterli mi?</li><li>Hangi ek bilgiye ihtiyacınız var? Rotaların uzayda gerçekten kesişmesi için ne olması gerekir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">UZAYDA KALEMLER</div>
+            <div class="b-text"><p>İki kalem alın ve havada tutun.</p>
+                <ul><li>Uzayda iki düz çizginin birbirine göre durabileceği bütün olasılıkları bulun.</li><li>Bunlardan hangisi kâğıt üzerinde, düzlemde yoktur?</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VEKTÖRLER</span><span class="b-lab-what">Okları toplamak ve sayıyla çarpmak</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Doğru denklemleri ve nokta testi" data-toc-k="1" data-toc-short="1 Denklemler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Doğru denklemleri ve nokta testi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Lazer $P(0, 0, 1)$ noktasında duruyor, ışın $\vec{u} = \begin{pmatrix} 1 \\ 0{,}5 \\ 0{,}25 \end{pmatrix}$ yönünde gidiyor.
+                $t$ adım sonra ışık noktası $X(t;\ 0{,}5t;\ 1 + 0{,}25t)$ noktasındadır. $x = 8$ duvarına $t = 8$ için, $(8, 4, 3)$ noktasında ulaşır.
+                Tek bir $t$ sayısı, yani <b>parametre</b>, ışının her noktasını anlatır.</p></div></div>
+            <div class="b-text"><p>Uzaydaki her doğru bir nokta ve bir doğrultuyla belirlenir. <b>Dayanak noktasından</b> başlanır ve <b>doğrultu vektörünün</b> istenen katları eklenir.
+                İki nokta $A$ ve $B$ biliniyorsa dayanak noktası olarak $A$, doğrultu olarak $\vec{AB}$ alınır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BİR DOĞRUNUN PARAMETRİK DENKLEMİ</div>
+                <div class="b-text">
+                    <p><b>Nokta-doğrultu biçimi:</b> $t \in \mathbb{R}$, dayanak vektörü $\vec{p}$, doğrultu vektörü $\vec{u} \neq \vec{0}$ olmak üzere $g\colon \vec{x} = \vec{p} + t \cdot \vec{u}$</p>
+                    <p><b>İki nokta biçimi:</b> $g\colon \vec{x} = \vec{OA} + t \cdot \vec{AB}$. $AB$ doğru parçası $0 \le t \le 1$'e karşılık gelir.</p>
+                    <p><b>Nokta testi:</b> $Q$'yu yerine koy, her satırı $t$'ye göre çöz. Üç satırda da aynı $t$: $Q \in g$, yoksa $Q \notin g$.</p>
+                    <p><b>İz noktaları</b>, koordinat düzlemleriyle kesişim noktalarıdır: $K_{xy}$ için $z = 0$, $K_{xz}$ için $y = 0$, $K_{yz}$ için $x = 0$ alınır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Birçok denklem, tek doğru:</b> Doğrunun her noktası dayanak noktası, $r \neq 0$ olmak üzere her $r \cdot \vec{u}$ katı doğrultu olabilir.</p>
+            <p class="b-note"><b>Sıfırlara dikkat:</b> Doğrultu vektörünün bir satırı sıfırsa $Q$'nun o koordinatı dayanak noktasınınkiyle tam olarak aynı olmalıdır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · UZAYDA BİR DOĞRU</div>
+        <p class="b-help" style="margin:0 0 12px">Kaydırıcı, $X$ noktasını doğru üzerinde hareket ettirir. Kırmızı noktalar iz noktalarıdır. $Q$ için kendi koordinatlarını gir ve nokta testinin sonucunu oku.</p>
+        <div data-widget="gerade3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ NOKTA VE BİR TEST</div>
+            <div class="b-text"><p>$A(2, -1, 3)$ ve $B(4, 3, -1)$ noktalarından geçen doğrunun bir denklemini yaz. $C(5, 5, -3)$ ve $D(3, 1, 2)$ bu doğru üzerinde mi?</p></div>
+            <div class="b-sol"><p>$g\colon \vec{x} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 4 \\ -4 \end{pmatrix}$</p>
+                <p>$C$: bütün satırlarda $t = \tfrac32$, yani <span class="b-res">$C \in g$</span> ($B$'nin ötesinde). $D$: $t = \tfrac12,\ \tfrac12,\ \tfrac14$, yani <span class="b-res">$D \notin g$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · İZ NOKTALARI</div>
+            <div class="b-text"><p>Etkileşimli araçtaki doğrunun, yani $g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$ doğrusunun iz noktalarını hesapla.</p></div>
+            <div class="b-sol"><p>$z = 0$: $1 + 2t = 0$, $t = -\tfrac12$, yani $K_{xy}(0{,}5;\ 2{,}5;\ 0)$.</p>
+                <p>$y = 0$: $t = 2$, $K_{xz}(3, 0, 5)$ · $x = 0$: $t = -1$, <span class="b-res">$K_{yz}(0, 3, -1)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$A(1, 0, 2)$ ve $B(3, 4, 1)$ noktalarından geçen doğrunun bir denklemini yaz. Sonra aynı doğrunun ikinci bir denklemini yaz.</p></div>
+            <div class="b-sol"><p>$\vec{x} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 4 \\ -1 \end{pmatrix}$, örneğin $\vec{x} = \begin{pmatrix} 3 \\ 4 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} -4 \\ -8 \\ 2 \end{pmatrix}$ de olur</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$P(5, -1, 6)$ ve $Q(3, 0, 4)$ noktalarının $g\colon \vec{x} = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$ üzerinde olup olmadığını kontrol et.</p></div>
+            <div class="b-sol"><p>$P$: üç kez $t = 2$, $P \in g$. $Q$: $t = 1,\ 1,\ \tfrac43$, $Q \notin g$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hangi $a$ sayısı için $R(7, a, 9)$, 2. alıştırmadaki $g$ doğrusu üzerindedir?</p></div>
+            <div class="b-hint"><p>Birinci ve üçüncü satır $t$'yi belirler.</p></div>
+            <div class="b-sol"><p>$1 + 2t = 7$ ve $3t = 9$ ikisi de $t = 3$ verir, sonra $a = 1 - 3 = -2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$h\colon \vec{x} = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix}$ doğrusunun iz noktalarını hesapla.</p></div>
+            <div class="b-sol"><p>$t = 2$ için $K_{xy}(4, 3, 0)$, $t = -1$ için $K_{xz}(1, 0, 6)$, $t = -2$ için $K_{yz}(0, -1, 8)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir uçak orijinden kalkıyor (birimler km) ve doğrusal olarak yükseliyor. Bir dakika sonra $B(3;\ 4;\ 0{,}5)$ noktasında.
+            Harita koordinatları $(12, 16)$ olan yerin üzerinde ne kadar yüksektedir? 10 km yüksekliğe ne zaman ulaşır ve ne kadar hızlı uçar?</p></div>
+            <div class="b-sol"><p>$\vec{x} = t \cdot \begin{pmatrix} 3 \\ 4 \\ 0{,}5 \end{pmatrix}$, $t$ dakika cinsinden. $(12, 16)$ üzerinde $t = 4$: 2 km yükseklikte. 10 km'ye $t = 20$ dakika sonra.
+                Dakikada $\sqrt{25{,}25} \approx 5{,}02$ km, <span class="b-res">yaklaşık 301 km/h</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="t ="><p class="b-q-text">Hangi $t$ için $\vec{x} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$ denklemi $(7, 2, 0)$ noktasını verir?</p><div class="b-sol"><p>$t = 3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$\vec{x} = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$ doğrusunun $K_{xy}$ iz noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$t = 2$ için $z = 0$: $K_{xy}(3, 5, 0)$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Hangi vektör, $A(1, 2, 3)$ ve $B(3, 3, 1)$ noktalarından geçen doğrunun bir doğrultu vektörüdür?</p><div class="b-mc"><button>$\begin{pmatrix} -4 \\ -2 \\ 4 \end{pmatrix}$</button><button>$\begin{pmatrix} 4 \\ 5 \\ 4 \end{pmatrix}$</button><button>$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$</button></div><div class="b-sol"><p>$\vec{AB} = (2, 1, -2)$, $-2$ ile çarpılmış</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="İki doğrunun konum ilişkileri" data-toc-k="2" data-toc-short="2 Konum">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Konum ilişkileri, kesişim noktası ve kesişme açısı</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Uçuş A: $\vec{x} = \begin{pmatrix} 0 \\ 0 \\ 10 \end{pmatrix} + t \cdot \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$, Uçuş B: $\vec{x} = \begin{pmatrix} 0 \\ 12 \\ 6 \end{pmatrix} + s \cdot \begin{pmatrix} 4 \\ -3 \\ 0{,}5 \end{pmatrix}$.
+                $x$ ve $y$'den $t = s = 2$ çıkar; o anda ikisi de $(8, 6)$ üzerindedir. Ama yükseklikler 10 km ve 7 km'dir: Üçüncü denklem sağlanmaz, rotalar kesişmez.</p></div></div>
+            <div class="b-text"><p>Önce doğrultu vektörleri karşılaştırılır. Doğrusal iseler doğrular paraleldir, belki de çakışıktır. Doğrusal değillerse
+                denklemler birbirine eşitlenir. Bu, iki bilinmeyen $t$ ve $s$ için üç denklem verir: İkisi çözülür, üçüncüsü karar verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İKİ DOĞRUNUN KONUMU</div>
+                <div class="b-text">
+                    <p><b>Doğrultu vektörleri doğrusal:</b> $h$'nin dayanak noktası $g$ üzerindeyse → <b>çakışık</b>, değilse → <b>paralel</b>.</p>
+                    <p><b>Doğrusal değil:</b> $\vec{p} + t\vec{u} = \vec{q} + s\vec{v}$ çözülür. Bir çözüm → <b>kesişen</b> (kesişim noktası yerine koyarak bulunur), çözüm yok → <b>aykırı</b>.</p>
+                    <p><b>Kesişme açısı:</b> $\cos \varphi = \dfrac{|\vec{u} \cdot \vec{v}|}{|\vec{u}| \cdot |\vec{v}|}$, $0^\circ \le \varphi \le 90^\circ$ · $\vec{u} \cdot \vec{v} = 0$ ise dik</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yalnızca uzayda:</b> Düzlemde aykırı doğrular yoktur. Orada paralel olmayan iki doğru her zaman kesişir.</p>
+            <p class="b-note"><b>Grafik hesap makinesiyle:</b> iki satırı doğrusal denklem sistemi olarak çözdür, üçüncü satırı elle kontrol et.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ DOĞRU</div>
+        <p class="b-help" style="margin:0 0 12px">Bir örnek seç ya da kendi dayanak noktalarını ve doğrultularını gir. Aykırı doğrularda kırmızı doğru parçası en kısa uzaklığı gösterir.</p>
+        <div data-widget="geradenlage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · KESİŞİM NOKTASI VE AÇI</div>
+            <div class="b-text"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$, $h\colon \vec{x} = \begin{pmatrix} 1 \\ 3 \\ -1 \end{pmatrix} + s \cdot \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>Doğrusal değil. $1 + t = 1 + s$ ve $2t = 3 - s$'den $t = s = 1$ çıkar. Üçüncü satır: $2 - 1 = -1 + 2$ ✔ <span class="b-res">$K(2, 2, 1)$</span></p>
+                <p>$\cos \varphi = \dfrac{|1 - 2 - 2|}{\sqrt6 \cdot \sqrt6} = \tfrac12$: <span class="b-res">$\varphi = 60^\circ$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · PARALEL Mİ, ÇAKIŞIK MI?</div>
+            <div class="b-text"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$, $h\colon \vec{x} = \begin{pmatrix} 5 \\ 0 \\ 6 \end{pmatrix} + s \cdot \begin{pmatrix} -4 \\ 2 \\ -6 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>$\vec{v} = -2\vec{u}$: paralel. $(5, 0, 6)$ için $g$'de nokta testi: bütün satırlarda $t = 2$.</p>
+                <p><span class="b-res">çakışık</span>. Dayanak noktası $(5, 0, 7)$ olsaydı paralel olurlardı.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Doğrultu vektörleri doğrusal mı? a) $\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$, $\begin{pmatrix} -3 \\ -6 \\ 3 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} 2 \\ 0 \\ 4 \end{pmatrix}$, $\begin{pmatrix} 1 \\ 0 \\ 3 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>a) evet, çarpan $-3$ &nbsp; b) hayır</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$g\colon \vec{x} = t \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ ile $h\colon \vec{x} = \begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix} + s \cdot \begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}$ doğrularının kesişim noktasını ve kesişme açısını bul.</p></div>
+            <div class="b-sol"><p>$t = 2 - s$ ve $t = s$: $s = t = 1$, $K(1, 1, 1)$. $\cos \varphi = \tfrac13$, $\varphi \approx 70{,}5^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}$ ve $h\colon \vec{x} = \begin{pmatrix} 3 \\ 2 \\ 0 \end{pmatrix} + s \cdot \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$ doğrularının konumunu incele.</p></div>
+            <div class="b-sol"><p>Doğrusal değil. Birinci satır $t = 2$, ikinci $s = -1$, üçüncü: $1 + 4 = 5 \neq -1$: <span class="b-res">aykırı</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ ve $h\colon \vec{x} = \begin{pmatrix} 0 \\ 3 \\ a \end{pmatrix} + s \cdot \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ doğrularının kesişmesi için $a$'yı bul.</p></div>
+            <div class="b-hint"><p>İkinci satır $t$'yi, sonra birinci satır $s$'yi verir.</p></div>
+            <div class="b-sol"><p>$t = 3$, $s = 1 + t = 4$, üçüncü satır $0 = a + 4$: <span class="b-res">$a = -4$</span>, kesişim noktası $K(4, 3, 0)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir fabrika binasında iki boru $g\colon \vec{x} = \begin{pmatrix} 0 \\ 0 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}$ ve $h\colon \vec{x} = \begin{pmatrix} 4 \\ 0 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} 0 \\ 1 \\ 0{,}2 \end{pmatrix}$ boyunca uzanıyor (m cinsinden).
+            Birbirine değmediklerini göster. Üstten görünüşte kesiştikleri yerde aralarında ne kadar yükseklik farkı vardır?</p></div>
+            <div class="b-sol"><p>$x$ ve $y$'den: $t = 4$, $s = 8$. Yükseklikler: $g$ 3 m, $h$ $1 + 1{,}6 = 2{,}6$ m. Üçüncü satır sağlanmaz: aykırı.
+                $(4, 8)$ noktasının üzerinde $g$, <span class="b-res">$h$'nin 40 cm üstündedir</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$g\colon \vec{x} = \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$, $h\colon \vec{x} = \begin{pmatrix} 2 \\ 4 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}$. Kesişim noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$t = s = 2$: $K(4, 2, 1)$</p></div></div>
+        <div class="b-q" data-ans="90" data-tol="0.5" data-ph="Derece"><p class="b-q-text">Doğrultuları $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ ve $\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}$ olan doğruların kesişme açısı nedir?</p><div class="b-sol"><p>İç çarpım $0$: $90^\circ$</p></div></div>
+        <div class="b-q" data-mc="3"><p class="b-q-text">Doğrultu vektörleri doğrusal değil, denklem sisteminin çözümü yok. Doğrular …</p><div class="b-mc"><button>çakışıktır</button><button>paraleldir</button><button>kesişir</button><button>aykırıdır</button></div><div class="b-sol"><p>Paralel değil ve ortak nokta yok.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\vec{x} = \begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 0 \\ 2 \\ 5 \end{pmatrix}$ doğrusunun iki noktasını yaz. Neden bütün noktalarının $x$ koordinatı 3'tür?</p></div>
+            <div class="b-sol"><p>Örneğin $(3, -1, 2)$ ve $(3, 1, 7)$. Doğrultu vektörünün birinci satırı sıfırdır: Doğru $x = 3$ düzlemindedir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> Ayrıtı 2 olan bir küpün bir köşesi orijinde. $(0, 0, 0)$'dan $(2, 2, 2)$'ye ve $(2, 0, 0)$'dan $(0, 2, 2)$'ye giden cisim köşegenlerinin küpün merkezinde kesiştiğini göster.</p></div>
+            <div class="b-sol"><p>$t \cdot (2, 2, 2) = (2, 0, 0) + s \cdot (-2, 2, 2)$: $2t = 2s$ ve $2t = 2 - 2s$, yani $t = s = \tfrac12$, kesişim noktası $(1, 1, 1)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$ doğrusuna paralel, onu kesen ve ona aykırı birer doğru yaz.</p></div>
+            <div class="b-sol"><p>Paralel: $\vec{x} = s \cdot (1, 0, -1)$. Kesen: $\vec{x} = (1, 2, 3) + s \cdot (0, 1, 0)$. Aykırı: $\vec{x} = s \cdot (0, 1, 0)$, çünkü $1 + t = 0$, $t = -1$ ister, o zaman $z = 4 \neq 0$ olur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Konu 2'nin girişindeki denklemlerle Uçuş A ve Uçuş B'nin aykırı olduğunu göster. Haritadaki kesişim noktasının üzerinde yükseklik farkı ne kadardır?
+            Gezintideki zorunlu en küçük uzaklıkla karşılaştır.</p></div>
+            <div class="b-sol"><p>Doğrultular $(4, 3, 0)$ ve $(4;\ -3;\ 0{,}5)$ doğrusal değil, $t = s = 2$ üçüncü satırı sağlamaz: aykırı. $(8, 6)$ üzerinde 10 km'ye karşı 7 km, yani 3 km; 300 m'den çok daha fazla.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Bin fit" data-toc-k="X" data-toc-short="1000 fit">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">HAVACILIK</span></div>
+    <h2>Bin fit uzaklık</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Avrupa üzerinde aynı anda binlerce uçak uçar. Hava trafik kontrolü, hiçbir iki uçağın birbirine fazla yaklaşmamasını sağlar. FL 290 ile FL 410 uçuş seviyeleri arasında,
+                yani yaklaşık 8,8 km ile 12,5 km yükseklik arasında, üst üste uçan uçaklar en az 1000 fit, yaklaşık 300 m uzaklıkta kalmalıdır.
+                Yan yana uçuşta radar kontrolü genellikle 5 deniz mili, yani 9 km'den biraz fazlasını ister.</p>
+            <p>Kontrolörlerin sistemleri her rota çifti için rotaların kesişip kesişmediğini ya da aykırı olup olmadığını ve birbirine ne kadar yaklaştıklarını önceden hesaplar.
+                Bu bölümdeki hesabın tıpatıp aynısı; sadece zaman ve Dünya'nın eğriliği de eklenir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> ICAO Doc 9574, „Manual on Implementation of a 300 m (1 000 ft) Vertical Separation Minimum Between FL 290 and FL 410 Inclusive“; ICAO Doc 4444'e (PANS-ATM) göre 5 NM radar ayrımı. Genel bakış: SKYbrary, „Separation Standards“.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DOĞRU DENKLEMİ</h4><p>$\vec{x} = \vec{p} + t \cdot \vec{u}$, iki noktadan geçen doğruda $\vec{u} = \vec{AB}$</p></div>
+        <div><p>$A(2, -1, 3)$, $B(4, 3, -1)$: $\vec{u} = (2, 4, -4)$</p></div></div>
+    <div class="b-rueck"><div><h4>NOKTA TESTİ</h4><p>Her satırı $t$'ye göre çöz; aynı $t$, noktanın doğru üzerinde olduğu anlamına gelir.</p></div>
+        <div><p>$C(5, 5, -3)$: üç kez $t = 1{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>İZ NOKTALARI</h4><p>Bir koordinatı sıfır al.</p></div>
+        <div><p>$z = 0$, $K_{xy}$'yi verir</p></div></div>
+    <div class="b-rueck"><div><h4>KONUM</h4><p>Doğrusal: çakışık ya da paralel. Değilse eşitle: kesişen ya da aykırı.</p></div>
+        <div><p>Üç denklem, iki bilinmeyen: Üçüncüsü karar verir.</p></div></div>
+    <div class="b-rueck"><div><h4>KESİŞME AÇISI</h4><p>$\cos \varphi = \dfrac{|\vec{u} \cdot \vec{v}|}{|\vec{u}|\,|\vec{v}|}$</p></div>
+        <div><p>$(1, 2, -1)$, $(1, -1, 2)$: $60^\circ$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">Hangi $t$ için $(5, 2, 0)$, $\vec{x} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}$ üzerindedir?</p><div class="b-sol"><p>Bütün satırlarda $t = 2$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="y ="><p class="b-q-text">$\vec{x} = \begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ doğrusunun $K_{yz}$ iz noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$t = -2$ için $x = 0$: $(0, -1, 1)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\vec{v} = 3\vec{u}$ ve $h$'nin dayanak noktası $g$ üzerinde değil. Doğrular …</p><div class="b-mc"><button>çakışıktır</button><button>paraleldir</button><button>aykırıdır</button></div><div class="b-sol"><p>Doğrusal, ama ortak nokta yok.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="60" data-tol="0.5" data-ph="Derece"><p class="b-q-text">$\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$ ve $\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$ doğrultularının kesişme açısı?</p><div class="b-sol"><p>$\cos \varphi = \tfrac{3}{6}$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="Dakika"><p class="b-q-text">$\vec{x} = t \cdot (3;\ 4;\ 0{,}5)$ uçağı, $t$ dakika cinsinden: Kaç dakika sonra 10 km yüksekliktedir?</p><div class="b-sol"><p>$0{,}5t = 10$</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="a ="><p class="b-q-text">Hangi $a$ için $\vec{x} = (1, 0, 0) + t \cdot (1, 1, 0)$ ve $\vec{x} = (0, 3, a) + s \cdot (1, 0, 1)$ kesişir?</p><div class="b-sol"><p>$t = 3$, $s = 4$, $a = -4$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-geraden.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">UZAYDA DOĞRULAR</span><span class="b-lab-what">Parametrik denklem, nokta testi, iz noktaları</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-lagebeziehungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KONUM İLİŞKİLERİ</span><span class="b-lab-what">Kesişim noktası, kesişme açısı, aykırı</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 12. sınıf · Saksonya Fachoberschule matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+</body>
+</html>
