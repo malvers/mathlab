@@ -87,6 +87,8 @@ window.BuchNL && BuchNL.add('gy8', {
         '1000 Alben': '1000 albums', 'Neues Album': 'Nieuw album', 'Mittelwert': 'Gemiddelde', 'Voll!': 'Vol!',
         'Anzahl der Tüten bis zum vollen Album': 'Aantal zakjes tot het album vol is',
         'Histogramm: wie viele Tüten 1000 Alben gebraucht haben': 'Histogram: hoeveel zakjes 1000 albums nodig hadden',
+        // lgs8: the aria label of the method buttons (js/buch-nl/gy12.js and numerik.js say the same, not loaded here)
+        'Verfahren': 'Methode',
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
         // book nl-17 mathe8-nl:
@@ -127,6 +129,9 @@ window.BuchNL && BuchNL.add('gy8', {
         ['}$ wäre falsch. ', '}$ zou fout zijn. '], ['Es zählt der Anteil am ganzen Rad: ', 'Wat telt, is het deel van het hele rad: '],
         [', $E$ ist eingetreten.', ', $E$ is opgetreden.'], [', $E$ ist nicht eingetreten.', ', $E$ is niet opgetreden.'],
         [' · Wahrscheinlichkeit $P(E) \\approx ', ' · kans $P(E) \\approx '],
+        // lage (js/buch-funktionen.js, chapter 3.3): the geometrie nl0 rule has turned \cdot into \times before the phrases,
+        // so the product of the slopes needs its key with \times here
+        ['$m_1 \\times m_2 = ', '$a_1 \\times a_2 = '],
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
         // book nl-17 mathe8-nl:
