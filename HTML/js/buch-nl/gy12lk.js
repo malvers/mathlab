@@ -39,6 +39,9 @@ window.BuchNL && BuchNL.add('gy12lk', {
         // titelbildgy12lk (start page): Rotationskörper = omwentelingslichaam, windschief = kruisend
         'Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück':
             'Omslag: een omwentelingslichaam met schijven, een histogram van een binomiale verdeling onder de klokkromme, twee kruisende lijnen met hun kortste verbindingslijnstuk',
+        // simpson (wb5): Simpsonregel = regel van Simpson, Abbruchregel = stopregel, Trapez = trapezium (as gy6, vektoren)
+        'Anzahl der Streifen $n$ (gerade)': 'Aantal stroken $n$ (even)', 'Graph mit Parabelbögen über je zwei Streifen': 'Grafiek met paraboolbogen over steeds twee stroken',
+        'Trapez': 'Trapezium',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -69,6 +72,11 @@ window.BuchNL && BuchNL.add('gy12lk', {
         ['Die pinke Tangente an $I$ hat die Steigung $', 'De roze raaklijn aan $I$ heeft helling $'], ['$, und das ist genau $f(', '$, en dat is precies $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$. Dat is de hoofdstelling: $I_a\'(x) = f(x)$.'],
         // book nl-23 mathegy12lk-nl:
+        // simpson (wb5)
+        ['Doppelt so viele Streifen: Trapezfehler etwa durch $', 'Twee keer zo veel stroken: de fout van de trapeziummethode wordt ongeveer door $'],
+        ['$, Simpsonfehler etwa durch $', '$ gedeeld, die van Simpson ongeveer door $'],
+        ['$ geteilt. Abbruchregel „zwei Simpson-Werte unterscheiden sich um weniger als $10^{-6}$“: ', '$. Stopregel „twee waarden van Simpson verschillen minder dan $10^{-6}$”: '],
+        ['erfüllt ab $n = ', 'vervuld vanaf $n = '], ['erst sehr spät erfüllt.', 'pas heel laat vervuld.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
