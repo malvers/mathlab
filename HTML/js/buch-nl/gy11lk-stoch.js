@@ -47,6 +47,8 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' knikkers. Staven: relatieve frequentie per vakje, punten: $P(X = k)$ voor $X \\sim B('],
         // book nl-22 mathegy11lk-nl:
         // geburtstag
+        // "Alle 23 Geburtstage verschieden: $…$" ("Alle" is Dutch, too)
+        [' Geburtstage verschieden: $', ' verjaardagen verschillend: $'],
         ['$ günstige von $365^{', '$ gunstige van $365^{'], ['$ gleich wahrscheinlichen Ergebnissen, also $P(\\text{alle verschieden}) \\approx ', '$ even waarschijnlijke uitkomsten, dus $P(\\text{alle verschillend}) \\approx '],
         ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{minstens twee gelijk}) = 1 - '], [' In 1000 simulierten Klassen hatten ', ' In 1000 gesimuleerde klassen hadden '],
         [' einen doppelten Geburtstag.', ' een dubbele verjaardag.'],
@@ -75,7 +77,5 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         [/Galtonbrett mit (\d+) Nagelreihen/g, (m, n) => 'Bord van Galton met ' + n + (n === '1' ? ' rij' : ' rijen') + ' spijkers'],
         [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$/g, (m, k) => k + (k === '1' ? ' knikker' : ' knikkers') + '. Staven: relatieve frequentie per vakje, punten: $'],
         // book nl-22 mathegy11lk-nl:
-        // geburtstag: "Alle 23 Geburtstage verschieden: $…$"
-        [/Alle (\d+) Geburtstage verschieden: \$/g, 'Alle $1 verjaardagen verschillend: $'],
     ]
 });
