@@ -90,8 +90,8 @@ window.BuchNL && BuchNL.add('gy7', {
         'Verschiebe die Hilfstangenten um $r_2$ nach außen: Die Parallelen durch $B_1$ und $B_2$ sind die gemeinsamen Tangenten. Sie berühren $k_2$ dort, wo der Radius senkrecht auf ihnen steht.':
             'Verschuif de hulpraaklijnen $r_2$ naar buiten: de evenwijdige lijnen door $B_1$ en $B_2$ zijn de gemeenschappelijke raaklijnen. Ze raken $c_2$ daar waar de straal er loodrecht op staat.',
         'Du kannst $P$ verschieben, in jedem Schritt.': 'Je kunt $P$ bij elke stap verschuiven.', 'Du kannst $M_2$ verschieben, in jedem Schritt.': 'Je kunt $M_2$ bij elke stap verschuiven.',
-        // the step buttons of konstruktion7, umstellen7 and vorzeichen7 (the same Dutch as in gy6.js, lgs.js)
-        'Nächster Schritt': 'Volgende stap', 'Alle Schritte': 'Alle stappen', 'Von vorn': 'Opnieuw',
+        // the step buttons of konstruktion7, umstellen7 and vorzeichen7 (the same Dutch as in gy6.js, lgs.js; "Alle Schritte" is a rule below)
+        'Nächster Schritt': 'Volgende stap', 'Von vorn': 'Opnieuw',
         // zahlengerade7 (Betrag = absolute waarde, Gegenzahl = tegengestelde; "Start" stays)
         'Gegenzahlen': 'Tegengestelde getallen', 'Addieren': 'Optellen', 'Subtrahieren': 'Aftrekken', 'Rechenart': 'Bewerking',
         'erste Zahl $a$': 'eerste getal $a$', 'zweite Zahl $b$': 'tweede getal $b$',
@@ -271,6 +271,10 @@ window.BuchNL && BuchNL.add('gy7', {
         // konstruktion7: "SCHRITT 2 VON 5"; the circle k is c in the picture
         [/SCHRITT (\d+) VON (\d+)/g, 'STAP $1 VAN $2'],
         [/(<text class="g-side"[^>]*>)k(<\/text>)/g, '$1c$2'],
+        // the step buttons "Alle Schritte": the row of four buttons of konstruktion7 does not wrap at 390 px, there a short "Alles"
+        // (a word would be replaced before the rules run)
+        [/(<button type="button" class="b-btn" data-k="all">)Alle Schritte(<\/button><button type="button" class="b-btn" data-k="0">)/g, '$1Alles$2'],
+        [/(<button type="button" class="b-btn" data-k="all">)Alle Schritte(?=<\/button>)/g, '$1Alle stappen'],
         // zahlbereiche7: "Richtig: 3 von 5"
         [/Richtig: (\d+) von (\d+)/g, 'Goed: $1 van $2'],
         // vorzeichen7: "Von Zeile zu Zeile wird das Ergebnis um 3 kleiner. Damit das Muster weitergeht, muss $3 \times (-1) = -3$ sein."
