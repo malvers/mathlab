@@ -77,9 +77,11 @@ window.BuchNL && BuchNL.add('finanz', {
     ],
     rule: [
         // nl0: notation of the module, for every book
-        // money in the Dutch way: the sign in front of an amount ("1.234,56 €" → "€ 1.234,56", no-break space),
+        // money in the Dutch way: the sign in front of an amount, the digits as they are, no-break space ("1.234,56 €" →
+        // "€ 1.234,56", "2892,00 €" → "€ 2892,00", "-1500 €" → "€ -1500", "1 234 €" → "€ 1 234"); always the whole amount:
+        // never a digit, point or comma right before it ("2892,00 €" once became "2€ 892,00");
         // "euro" after a formula ("$…$ €" → "$…$ euro"); both need the euro sign, so SVG coordinates are never touched
-        [/(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?) €/g, '€\u00a0$1'],
+        [/(?<![\d.,])([-−]?(?:\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+|\d+)(?:,\d+)?)[ \u00a0]€/g, '€\u00a0$1'],
         [/\$ €/g, '$ euro'],
         // percent without a space, as in the Dutch pages (slider values "3 %" → "3%")
         [/(\d) %/g, '$1%'],
