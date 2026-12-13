@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 · Bölüm 1.2 · Değişim hızları ve türev | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Kesen ve teğet, fark oranı ve türev, türev fonksiyonu. Bölüm 1.2, etkileşimli ders kitabı Matematik · Gymnasium 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.2 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.2 · ÖĞRENME ALANI 1 · EYLÜL</p>
+            <h1>Değişim hızları ve türev</h1>
+            <p class="b-hero-lead">Düşen bir taş, bırakıldıktan tam iki saniye sonra ne kadar hızlıdır? Sıcaklık saat 14'te ne kadar hızlı yükselir? Kronometreyle her zaman
+                yalnızca bir zaman aralığı üzerindeki ortalamalar ölçülür. Zaman aralığı sıfıra götürülürse ortalama değişim hızı <b>anlık değişim hızına</b>, kesen de <b>teğete</b> dönüşür.
+                Newton ve Leibniz'in bu fikrine <b>türev</b> denir.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">2 LAB</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*x^2","20*x-15","20*x-20"]' data-labels='["s(t)","Kesen","Teğet"]' data-lat="[3.6,0.9,3.3]" data-x="0,4" data-y="0,80" data-pts="[[1,5],[3,45],[2,20]]" data-xl="t (s)" data-yl="s (m)" data-h="240" data-aria="Düşen bir taşın yol-zaman eğrisi, bir kesen ve bir teğetle"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>fark oranını</b> kesenin eğimi ve ortalama değişim hızı olarak yorumlamak</li>
+                <li><b>diferansiyel oranı</b> (fark oranının limitini) teğetin eğimi ve anlık değişim hızı olarak anlamak</li>
+                <li>türevleri $h \to 0$ limitiyle hesaplamak</li>
+                <li>$f(x) = x^2$ fonksiyonunun <b>türev fonksiyonunu</b> tanımdan bulmak</li>
+                <li>bir grafiğe bakarak türevin grafiğinin taslağını çizmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">$(1, 2)$ ve $(4, 11)$ noktalarından geçen doğrunun eğimi nedir?</p><div class="b-sol"><p>$m = \dfrac{11 - 2}{4 - 1} = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(x + h)^2$ neye eşittir?</p><div class="b-mc"><button>$x^2 + h^2$</button><button>$x^2 + xh + h^2$</button><button>$x^2 + 2xh + h^2$</button></div><div class="b-sol"><p>Toplamın karesi özdeşliği.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Limit"><p class="b-q-text">$\lim\limits_{h \to 0} (4 + h)$ limitini bul.</p><div class="b-sol"><p>4</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="km/h"><p class="b-q-text">Bir tren 90 km'yi 1,5 saatte gidiyor. Ortalama hızı ne kadardır?</p><div class="b-sol"><p>60 km/h</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DÜŞEN TAŞ</div>
+            <div class="b-text"><p>Bir taş $s(t) = 5t^2$ kuralına göre düşüyor ($s$ metre, $t$ saniye).</p>
+                <ul><li>$t = 2$ ile $t = 3$ arasındaki, sonra $2{,}1$'e, sonra $2{,}01$'e kadarki ortalama hızı hesaplayın.</li><li>Taşın tam $t = 2$ anındaki hızı nedir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">PARABOLÜN EĞİMİ</div>
+            <div class="b-text"><p>$y = x^2$ temel parabolüne cetvelle $x = -2$, $-1$, $0$, $1$, $2$ noktalarında teğetler çizin ve eğimlerini ölçün.</p>
+                <ul><li>Eğimleri $x$'e karşı işaretleyin. Hangi örüntüyü görüyorsunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ARAZİDE EĞİM</div>
+            <div class="b-text"><p>Bir levhada “%12 eğim” yazıyor.</p>
+                <ul><li>Bu, eğim olarak ne demektir? Yol her yerde aynı dikliğe mi sahip?</li></ul></div>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">EĞİM</span><span class="b-lab-what">Eğim üçgeni ve eğim</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Kesenden teğete" data-toc-k="1" data-toc-short="1 Teğet">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Kesenden teğete</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$t = 2$ ile $t = 3$ arasında taşın düştüğü yol 20 m'den 45 m'ye çıkar, yani ortalama $\dfrac{45 - 20}{1} = 25$ m/s.
+                2 ile 2,1 arasında bu $\dfrac{22{,}05 - 20}{0{,}1} = 20{,}5$ m/s, 2 ile 2,01 arasında ise $20{,}05$ m/s olur. Genel olarak, $h$ zaman aralığıyla:
+                $\dfrac{5(2 + h)^2 - 20}{h} = \dfrac{20h + 5h^2}{h} = 20 + 5h$. $h \to 0$ için geriye 20 m/s'lik <b>anlık hız</b> kalır.</p></div></div>
+            <div class="b-text"><p>Geometrik olarak her ortalama, grafiğin iki noktasından geçen bir <b>kesenin</b> eğimidir. İkinci nokta gittikçe yaklaşırsa kesen dönerek <b>teğete</b> dönüşür.
+                Teğetin eğimi anlık değişim hızıdır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · FARK ORANI VE DİFERANSİYEL ORAN</div>
+                <div class="b-text">
+                    <p><b>Fark oranı</b> (ortalama değişim hızı, kesenin eğimi): $\dfrac{f(x_0 + h) - f(x_0)}{h}$, $[a, b]$ aralığında $\dfrac{f(b) - f(a)}{b - a}$.</p>
+                    <p><b>Diferansiyel oran</b> (anlık değişim hızı, teğetin eğimi): $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p>Bu limit varsa $f$ fonksiyonuna $x_0$ noktasında <b>türevlenebilir</b> denir ve $f'(x_0)$, $f$'nin $x_0$ noktasındaki <b>türevidir</b>.</p>
+                    <p>$P(x_0, f(x_0))$ noktasındaki <b>teğetin</b> denklemi $t(x) = f'(x_0)\,(x - x_0) + f(x_0)$'dır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Birimler:</b> Değişim hızının birimi “$x$ birimi başına $y$ birimi”dir: m/s, °C/h, adet başına €.</p>
+            <p class="b-note"><b>Gösterimler:</b> Lagrange'a göre $f'(x_0)$, Leibniz'e göre $\dfrac{dy}{dx}$, Newton'a göre $\dot{s}$; sonuncusu özellikle fizikte zamana göre türevler için kullanılır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KESEN TEĞETE DÖNÜŞÜYOR</div>
+        <p class="b-help" style="margin:0 0 12px">$Q$ noktasını $P$'ye doğru kaydır. Fark oranı teğetin eğimine yaklaşır.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · h YÖNTEMİYLE</div>
+            <div class="b-text"><p>$f(x) = x^3$ fonksiyonunun $x_0 = 1$ noktasındaki türevini bul.</p></div>
+            <div class="b-sol"><p>$(1 + h)^3 = 1 + 3h + 3h^2 + h^3$, yani $\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.</p>
+                <p>$h \to 0$ için: <span class="b-res">$f'(1) = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · TEĞET DENKLEMİ</div>
+            <div class="b-text"><p>$f(x) = x^2$ fonksiyonuna $P(1, 1)$ noktasında çizilen teğeti bul.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^2 - 1}{h} = 2 + h \to 2$, yani $f'(1) = 2$.</p>
+                <p>$t(x) = 2(x - 1) + 1$: <span class="b-res">$t(x) = 2x - 1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Ortalama değişim hızını bul: a) $[1, 3]$ aralığında $f(x) = x^2$ &nbsp; b) $[0, 2]$ aralığında $f(x) = x^3$ &nbsp; c) $[1, 4]$ aralığında $f(x) = \sqrt{x}$ &nbsp; d) $[1, 2]$ aralığında $f(x) = \dfrac{1}{x}$</p></div>
+            <div class="b-sol"><p>a) 4 &nbsp; b) 4 &nbsp; c) $\dfrac{1}{3}$ &nbsp; d) $-\dfrac{1}{2}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Termometre saat 6'da 12 °C, saat 10'da 20 °C gösteriyor. Ortalama değişim hızını birimiyle bul. Bu, saat 8'deki sıcaklık hakkında ne söyler?</p></div>
+            <div class="b-sol"><p>Saatte 2 °C. Saat 8 hakkında kesin bir şey söylemez; yalnızca düzgün bir artışta 16 °C olurdu.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>h yöntemiyle $f(x) = x^2$ fonksiyonunun $x_0 = -2$'deki ve $g(x) = 3x + 1$ fonksiyonunun $x_0 = 5$'teki anlık değişim hızını bul.</p></div>
+            <div class="b-sol"><p>$\dfrac{(-2 + h)^2 - 4}{h} = -4 + h \to -4$. $g$'de fark oranı her zaman 3'tür, yani $g'(5) = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir top $h(t) = 20t - 5t^2$ kuralına göre uçuyor ($h$ metre, $t$ saniye). $t = 1$'de ne kadar hızlı yükselir? En yüksekte ne zaman olur?</p></div>
+            <div class="b-hint"><p>En yüksek noktada anlık hız sıfırdır.</p></div>
+            <div class="b-sol"><p>$\dfrac{h(1 + k) - h(1)}{k} = 10 - 5k \to 10$ m/s. Genel olarak türev $20 - 10t$'dir, $t = 2$'de sıfır olur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Göster: $f(x) = x^2$ parabolünde $a$ ve $b$ noktalarından geçen kesen, $\dfrac{a + b}{2}$ noktasındaki teğete paraleldir.</p></div>
+            <div class="b-sol"><p>Kesenin eğimi $\dfrac{b^2 - a^2}{b - a} = a + b$. Ortadaki teğetin eğimi: $2 \cdot \dfrac{a + b}{2} = a + b$. Eşit, yani paralel.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="20" data-ph="m/s"><p class="b-q-text">$s(t) = 5t^2$ taşının $t = 1$ ile $t = 3$ arasındaki ortalama hızı?</p><div class="b-sol"><p>$\dfrac{45 - 5}{2} = 20$ m/s</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Eğim"><p class="b-q-text">$f(x) = x^2$ fonksiyonunun $x_0 = 3$'teki fark oranı $6 + h$'dir. $f'(3)$ kaçtır?</p><div class="b-sol"><p>6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Diferansiyel oran geometrik olarak neyi verir?</p><div class="b-mc"><button>bir kesenin eğimini</button><button>teğetin eğimini</button><button>fonksiyon değerini</button></div><div class="b-sol"><p>Kesen eğimlerinin limiti.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Türev fonksiyonu" data-toc-k="2" data-toc-short="2 f′">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Türev fonksiyonu</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Temel parabolün $x = -2$, $-1$, $0$, $1$, $2$ noktalarındaki teğetlerinin eğimleri $-4$, $-2$, $0$, $2$, $4$'tür. Örüntü: eğim $= 2x$.
+                Bu, her $x$ noktası için tek seferde kanıtlanabilir:
+                $\dfrac{(x + h)^2 - x^2}{h} = \dfrac{2xh + h^2}{h} = 2x + h \to 2x$.</p></div></div>
+            <div class="b-text"><p>Her $x$ noktasına $f'(x)$ eğimi karşılık getirilirse yeni bir fonksiyon, <b>türev fonksiyonu</b> $f'$ ortaya çıkar. Onun grafiği bir bakışta
+                $f$'nin nerede arttığını ($f' > 0$), nerede azaldığını ($f' < 0$) ve teğetin nerede yatay olduğunu ($f' = 0$) gösterir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TÜREV FONKSİYONU</div>
+                <div class="b-text">
+                    <p>$f': x \mapsto f'(x)$ fonksiyonuna $f$'nin <b>türev fonksiyonu</b> (kısaca: türevi) denir. Türevi bulmaya <b>türev almak</b> denir.</p>
+                    <p>Tanıma göre: $(x^2)' = 2x$ · $(x^3)' = 3x^2$ · $(mx + n)' = m$ · $(c)' = 0$ · $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p>
+                    <p><b>$f'$ grafiğinin taslağı:</b> $f$'nin yerel maksimum ve minimum noktaları → $f'$'nün kökleri. $f$ artıyorsa $f'$ $x$ ekseninin üstünde, azalıyorsa altında kalır.</p>
+                    <p>Bir <b>kırık noktasında</b> (ör. $|x|$, 0'da) $f$ türevlenebilir değildir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Ötelemek bir şey değiştirmez:</b> $x^2$ ve $x^2 + 5$ aynı $2x$ türevine sahiptir, çünkü yukarı ötelemek hiçbir eğimi değiştirmez.</p>
+            <p class="b-note"><b>Tersinden düşün:</b> Türevi $4x^3$ olan fonksiyon hangisidir? Örneğin $x^4$. Türev almanın bu tersi 1.3. bölümde ve 12. sınıfta yeniden karşına çıkar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TÜREVİN GRAFİĞİ OLUŞUYOR</div>
+        <p class="b-help" style="margin:0 0 12px">Noktayı $f$'nin grafiği üzerinde sürükle. Noktadaki eğim, nokta nokta $f'$'nün grafiği olarak işaretlenir.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · TANIMA GÖRE</div>
+            <div class="b-text"><p>$f(x) = \dfrac{1}{x}$ fonksiyonunun türev fonksiyonunu bul.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac{1}{x}}{h} = \dfrac{x - (x + h)}{h \cdot x(x + h)} = -\dfrac{1}{x(x + h)}$.</p>
+                <p>$h \to 0$ için: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>, iki kolda da negatif.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · f′ GRAFİĞİNİN TASLAĞI</div>
+            <div class="b-text"><p>$f$, $x = -1$'de yerel maksimum noktası ve $x = 1$'de yerel minimum noktası olan üçüncü dereceden bir fonksiyondur. $f'$'nün taslağını çiz.</p></div>
+            <div class="b-sol"><p>$f'$'nün kökleri $-1$ ve $1$. Arada $f$ azalır: $f' < 0$. Dışarıda $f$ artar: $f' > 0$.</p>
+                <p><span class="b-res">$f'$, kolları yukarı doğru bir paraboldür</span>; kökleri $-1$ ve $1$, örneğin $f(x) = x^3 - 3x$ için $f'(x) = 3x^2 - 3$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f'(x) = 2x$ ile bul: a) temel parabolün $x = 3$'teki eğimini &nbsp; b) eğimin 4 olduğu noktayı &nbsp; c) teğetin $y = -6x + 1$ doğrusuna paralel olduğu noktayı.</p></div>
+            <div class="b-sol"><p>a) 6 &nbsp; b) $x = 2$, nokta $(2, 4)$ &nbsp; c) $2x = -6$, yani $x = -3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^2$ fonksiyonuna $x_0 = -1$'de çizilen teğeti bul.</p></div>
+            <div class="b-sol"><p>$f(-1) = 1$, $f'(-1) = -2$: $t(x) = -2(x + 1) + 1 = -2x - 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3$ fonksiyonunun türevini tanımdan al. Fark oranı $3x^2 + 3xh + h^2$'dir.</p></div>
+            <div class="b-sol"><p>$h \to 0$ için $3xh$ ve $h^2$ düşer: $f'(x) = 3x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f'$'nün grafiği $y = 3$ yatay doğrusudur. $f$ hakkında ne biliyorsun? Peki $f'$, $(2, 0)$ noktasından geçen artan bir doğru olsaydı?</p></div>
+            <div class="b-sol"><p>$f$, eğimi 3 olan bir doğrudur. İkinci durumda $f$, tepe noktası $x = 2$'de olan, kolları yukarı doğru bir paraboldür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Fark oranının tek yönlü limitleriyle $f(x) = |x|$ fonksiyonunun 0 noktasında türevlenebilir olmadığını gerekçelendir.</p></div>
+            <div class="b-sol"><p>$h > 0$ için $\dfrac{|h|}{h} = 1$, $h < 0$ için $-1$. Tek yönlü limitler farklıdır, teğet yoktur.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="Eğim"><p class="b-q-text">$f(x) = x^2$ fonksiyonunun $x = 3$'teki eğimi kaçtır?</p><div class="b-sol"><p>$f'(3) = 6$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">$f(x) = x^2$ fonksiyonunun eğimi hangi noktada $-6$'dır?</p><div class="b-sol"><p>$2x = -6$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f$'nin $x_0$'da yerel maksimum noktası var. $f'$ için ne doğrudur?</p><div class="b-mc"><button>artıdan eksiye işaret değiştiren kök</button><button>eksiden artıya işaret değiştiren kök</button><button>yerel maksimum noktası</button></div><div class="b-sol"><p>$f$ önce artar, sonra azalır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir üretimin maliyeti $K(x) = 0{,}5x^2 + 10$ (€ cinsinden). 10 ile 20 adet arasında maliyet ortalama ne kadar artar? Tam 10 adette ne kadar artar?</p></div>
+            <div class="b-sol"><p>$\dfrac{210 - 60}{10} = 15$ € / adet. Anlık: $K'(x) = x$, yani adet başına 10 €.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> Diferansiyel oranın neden yalnızca $h = 0$ yerine konarak hesaplanamayacağını açıkla.</p></div>
+            <div class="b-sol"><p>$h = 0$ için $\dfrac{0}{0}$ çıkar. Önce sadeleştirmek, sonra limiti almak gerekir; 1.1. bölümdeki deliklerde olduğu gibi.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir araba bir saat boyunca 80 km/h ortalama hızla gidiyor. Ne kesindir, ne değildir?</p></div>
+            <div class="b-sol"><p>Kesin: bir saatte 80 km. Kesin değil: belirli bir andaki hız. Ama araba sıçramadığı sürece hız göstergesi bir an tam 80 km/h gösterir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f$'nin $[a, b]$ aralığındaki ortalama değişim hızı 0'dır. Buradan $f$'nin orada sabit olduğu sonucu çıkar mı? Bir karşı örnek ver.</p></div>
+            <div class="b-sol"><p>Hayır. $[-1, 1]$ aralığında $f(x) = x^2$: $f(-1) = f(1)$, ama $f$ arada azalır ve artar.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Newton'a karşı Leibniz" data-toc-k="X" data-toc-short="Newton–Leibniz">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Newton'a karşı Leibniz</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton “akışlar hesabını” (fluxion hesabı) daha 1665 ve 1666'da Cambridge'de geliştirdi ve 1671 civarında ayrıntılı olarak yazdı, ama yayımlamadı.
+                Gottfried Wilhelm Leibniz kendi yolunu buldu ve onu Ekim 1684'te Leipzig'de çıkan “Acta Eruditorum” dergisinde “Nova Methodus pro Maximis et Minimis”
+                (maksimumlar ve minimumlar için yeni bir yöntem) başlığıyla yayımladı.</p>
+            <p>Bundan bilim tarihinin en acı öncelik kavgalarından biri doğdu. Bugün herkes hemfikirdir: Newton önce davrandı, Leibniz yöntemini ondan bağımsız buldu ve önce yayımladı.
+                Asıl yerleşen ise Leibniz'in gösterimidir: türev için $\dfrac{dy}{dx}$ ve integral için $\int$ işareti.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> G. W. Leibniz, “Nova Methodus pro Maximis et Minimis”, Acta Eruditorum, Ekim 1684, s. 467–473. Newton'un 1671 tarihli fluxion yazısı ancak ölümünden sonra, İngilizce olarak 1736'da John Colson'ın çevirisiyle yayımlandı.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>ORTALAMA DEĞİŞİM HIZI</h4><p>Fark oranı, kesenin eğimi.</p></div>
+        <div><p>$[1, 3]$ aralığında $x^2$: $\dfrac{9 - 1}{2} = 4$</p></div></div>
+    <div class="b-rueck"><div><h4>ANLIK DEĞİŞİM HIZI</h4><p>Diferansiyel oran $f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$, teğetin eğimi.</p></div>
+        <div><p>$t = 2$'de $5t^2$: $20 + 5h \to 20$</p></div></div>
+    <div class="b-rueck"><div><h4>TEĞET</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>1'de $x^2$: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>TÜREV FONKSİYONU</h4><p>Her noktaya eğimi karşılık getir.</p></div>
+        <div><p>$(x^2)' = 2x$, $(x^3)' = 3x^2$, $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>f′ GRAFİĞİ</h4><p>$f$'nin ekstremumları → $f'$'nün kökleri; $f$ artar ↔ $f' > 0$.</p></div>
+        <div><p>Yerel maksimum ve minimumlu kübik → parabol</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="5" data-ph="Hız"><p class="b-q-text">$f(x) = x^2 + 1$ fonksiyonunun $[1, 4]$ aralığındaki ortalama değişim hızı?</p><div class="b-sol"><p>$\dfrac{17 - 2}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="f′(1) ="><p class="b-q-text">$f(x) = x^3$ için $f'(1)$'i bul.</p><div class="b-sol"><p>$3 + 3h + h^2 \to 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Hangi teğet $y = x^2$ eğrisine $(1, 1)$'de değer?</p><div class="b-mc"><button>$y = x$</button><button>$y = 2x + 1$</button><button>$y = 2x - 1$</button></div><div class="b-sol"><p>$(1, 1)$'den geçen, eğimi 2 olan doğru.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="10" data-ph="m/s"><p class="b-q-text">$h(t) = 20t - 5t^2$ topu $t = 1$'de ne kadar hızlı yükselir?</p><div class="b-sol"><p>10 m/s</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="€ / adet"><p class="b-q-text">$K(x) = 0{,}5x^2 + 10$ maliyetinin 10 ile 20 adet arasındaki ortalama değişimi?</p><div class="b-sol"><p>15</p></div></div>
+            <div class="b-q" data-ans="-0,25" data-ph="f′(2) ="><p class="b-q-text">$f(x) = \dfrac{1}{x}$ için $f'(2)$'yi bul.</p><div class="b-sol"><p>$-\dfrac{1}{4}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DEĞİŞİM HIZLARI</span><span class="b-lab-what">Kesen, teğet, h yöntemi, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ableitungsfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TÜREV FONKSİYONU</span><span class="b-lab-what">Tanımdan türev, f′ grafiği, 20 alıştırma</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TÜREV LABORATUVARI</span><span class="b-lab-what">Türevleri keşfet</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>
