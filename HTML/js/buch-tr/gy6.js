@@ -56,6 +56,20 @@ window.BuchTR && BuchTR.add('gy6', {
         'Wie oft passt der zweite Bruch in den ersten?': 'İkinci kesir birincinin içine kaç kez sığar?',
         'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'Pay çarpı pay, payda çarpı payda. Önce sadeleştirmek iş kazandırır.',
         'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Bir kesre bölmek için onun çarpmaya göre tersiyle çarpılır.',
+        // vorrang6: the five sums and the steps (a step after "Şimdi:" starts in lower case)
+        'Punkt vor Strich': 'Çarpma ve bölme önce', 'Klammern zuerst': 'Önce parantezler', 'Mit Komma': 'Virgüllü',
+        'Von links nach rechts': 'Soldan sağa', 'Rechenvorteil': 'Kolay yoldan', 'Aufgabe': 'İşlem',
+        'Nächster Schritt': 'Sonraki adım', 'Von vorn': 'Baştan', 'Fertig.': 'Bitti.',
+        'Fertig. Mit der Klammer kommt etwas anderes heraus als ohne.': 'Bitti. Parantezle, parantezsiz olduğundan farklı bir sonuç çıkar.',
+        'Fertig. Wer von links rechnet, erhält falsch $6$.': 'Bitti. Düz soldan sağa hesaplayan yanlışlıkla $6$ bulur.',
+        'Jetzt die Strichrechnung.': 'toplama işlemi.',
+        'Distributivgesetz: $\\tfrac25$ ausklammern.': 'dağılma özelliği: $\\tfrac25$ ortak paranteze alınır.',
+        // probieren6
+        'Einsetzen': 'Yerine koy', 'Alle Werte prüfen': 'Bütün değerleri dene',
+        'Zahlenstrahl: grün erfüllt, rot nicht': 'Sayı doğrusu: yeşil sağlar, kırmızı sağlamaz',
+        'Passt.': 'Uyar.', 'Passt nicht.': 'Uymaz.',
+        'Probe: Einsetzen ergibt eine wahre Aussage.': 'Sağlama: Yerine koymak doğru bir önerme verir.',
+        'Die linke Seite ist zu klein.': 'Sol taraf fazla küçük.', 'Die linke Seite ist zu groß.': 'Sol taraf fazla büyük.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -75,11 +89,18 @@ window.BuchTR && BuchTR.add('gy6', {
         ['Hauptnenner: $', 'Ortak payda: $'], ['$ (das kleinste gemeinsame Vielfache von $', '$ ($'],
         ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
             '$: Hiçlik bir şeyin içine kaç kez sığar? Bu sorunun cevabı yoktur. $0$\'a asla bölünmez.'],
+        // vorrang6
+        ['<b>Jetzt:</b> ', '<b>Şimdi:</b> '], ['Punktrechnung zuerst: $', 'önce çarpma: $'], ['Hauptnenner 4: $', 'ortak payda 4: $'],
+        ['Die Klammer zuerst: $', 'önce parantez: $'], ['Punkt vor Strich: $', 'çarpma, çıkarmadan önce: $'],
+        ['Zwei Punktrechnungen: die linke zuerst. $', 'iki bölme ya da çarpma işlemi: önce soldaki. $'],
+        ['Fertig. Ohne Ausklammern: $', 'Bitti. Ortak paranteze almadan: $'], ['$, mehr Arbeit.', '$, daha çok iş.'],
+        // probieren6: "$x = 2$: $… = …$, und $… < …$"
+        [', und $', ' ve $'], ['Es passen: ', 'Uyanlar: '], ['Bisher passt keiner.', 'Şimdiye kadar hiçbiri uymuyor.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
         // ortaokul notation (MEB): the division sign ÷ in the formulas the widgets write ("3{,}6 : 0{,}4", "\tfrac34 : \tfrac12")
-        [/(\d|\}) : (?=\d|\\tfrac)/g, '$1 \\div '],
+        [/(\d|\}) : (?=\d|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '],
         // book tr-10 mathegy6-tr:
         // bruchbild6: the picture's name and the sentence for zero parts
         [/Bild des Bruches (\d+) durch (\d+)/g, '$1/$2 kesrinin resmi'],
@@ -94,5 +115,9 @@ window.BuchTR && BuchTR.add('gy6', {
         [/\$ und \$(\d+)\$\)<\/p>/g, '$ ve $$$1$ sayılarının en küçük ortak katı)</p>'],
         [/: \$(\d+)\$ von \$(\d+)\$ Kästchen\. Das ist \$([^$]*)\$ von \$([^$]*)\$\./g, ': $$$2$ kareden $$$1$ tanesi. Bu, $$$3 \\cdot $4$ demektir.'],
         [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$\./g, '$$$1$, $$$3$ içine $$$2$ kez sığar.'],
+        // probieren6: the inequalities and the count of the values tried
+        [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist\./g, (m, r, x) =>
+            'Sol tarafın ' + x + ' sayısından ' + (r === 'kleiner' ? 'küçük' : 'büyük') + ' olduğu bütün sayılar aranıyor.'],
+        [/Geprüft: (\d+) von (\d+) Werten\. /g, '$2 değerden $1 tanesi denendi. '],
     ]
 });
