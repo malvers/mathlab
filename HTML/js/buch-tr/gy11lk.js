@@ -13,17 +13,81 @@
 window.BuchTR && BuchTR.add('gy11lk', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
+        // the examples of epsdelta, stetigkeit, linapprox ("x² bei 1" = "x², 1'de"), the products of verflechtung
+        // ("Classic" and "Mix" stay as product names)
+        'x² bei 1': "x², 1'de", '(x² − 4)/(x − 2) bei 2': "(x² − 4)/(x − 2), 2'de", 'sin x / x bei 0': "sin x / x, 0'da", '√x bei 4': "√x, 4'te",
+        'Sprung bei 0': "0'da sıçrama", 'zwei Parabel- und Geradenstücke': 'parabol ve doğru parçası', 'Parameter $a$': 'Parametre $a$',
+        'Gerade und Wurzel': 'doğru ve karekök', 'Lücke füllen': 'deliği doldur', 'Funktionswert $b$ an der Stelle 1': '1 noktasındaki fonksiyon değeri $b$',
+        'eˣ bei 0': "eˣ, 0'da", 'sin x bei 0': "sin x, 0'da", 'ln x bei 1': "ln x, 1'de",
+        'Kakao': 'Kakao', 'Zucker': 'Şeker', 'Milch': 'Süt', 'Zartbitter': 'Bitter', 'Vollmilch': 'Sütlü', 'Classic': 'Classic', 'Mix': 'Mix',
         // book tr-4 mathe12lk-tr:
+        // stetigkeit (lb2-1): stetig = sürekli, Sprungstelle = sıçrama noktası, hebbare Unstetigkeit = kaldırılabilir süreksizlik
+        'Abschnittsweise definierte Funktion mit Übergangsstelle': 'Birleşme noktası olan parçalı fonksiyon',
+        // linapprox (lb2-2): lineare Approximation = doğrusal yaklaşım, Ausschnitt = pencere
+        'Ausschnitt: halbe Breite $r$': 'Pencere: yarı genişlik $r$',
+        'Funktionsgraph und Tangente in einem Ausschnitt, der sich verkleinern lässt': 'Küçültülebilen bir pencerede fonksiyon grafiği ve teğet',
+        // produktregel (lb2-4): Produktregel = çarpım kuralı, Zuwachs = artış, Streifen = şerit, Ecke = köşe
+        'Zuwachs $h$ von $x$': "$x$'in artışı $h$",
+        'Rechteck mit den Seiten u und v und seinem Zuwachs aus zwei Streifen und einer Ecke': 'Kenarları u ve v olan dikdörtgen ve iki şerit ile bir köşeden oluşan artışı',
+        // randextrema (lb2-5): lokal / global = yerel / mutlak, Rand = uç (aralığın uç noktası)
+        'Funktionsgraph mit einem Intervall, seinen lokalen und globalen Extrema': 'Bir aralık, yerel ve mutlak ekstremumlarıyla fonksiyon grafiği',
+        'linker Rand $a$': 'Sol uç $a$', 'rechter Rand $b$': 'Sağ uç $b$', 'lokales Maximum': 'yerel maksimum',
+        'lokales Minimum': 'yerel minimum', 'Rand': 'uç', 'Art': 'Tür', 'Globales Maximum': 'Mutlak maksimum', 'globales Minimum': 'mutlak minimum',
+        // rettung (lb2-8): Rettungsschwimmerin = cankurtaran, Lot = normal, Brechungsgesetz = kırılma yasası (Snell)
+        'Tempo im Sand $v_1$ (m/s)': 'Kumda hız $v_1$ (m/s)', 'Tempo im Wasser $v_2$ (m/s)': 'Suda hız $v_2$ (m/s)',
+        'Strand und Wasser: der Weg der Rettungsschwimmerin von A über den Punkt P an der Wasserlinie zum Schwimmer B':
+            "Plaj ve su: cankurtaranın A'dan su kenarındaki P noktası üzerinden yüzücü B'ye giden yolu",
+        'Die Zeit T in Abhängigkeit vom Punkt x, an dem sie ins Wasser geht': 'Suya girdiği x noktasına bağlı olarak T süresi',
+        'Sand': 'Kum', 'Wasser': 'Su', 'T in s': 'T (s)',
         // book tr-5 mathe13lk-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
         // book tr-4 mathe12lk-tr:
+        // stetigkeit ("<b>Stetig an der Stelle 1:</b>" has its rule below)
+        [':</b> linksseitiger Grenzwert, rechtsseitiger Grenzwert und Funktionswert stimmen überein. Der Graph lässt sich ohne Absetzen zeichnen.',
+            ':</b> soldan limit, sağdan limit ve fonksiyon değeri birbirine eşit. Grafik kalemi kaldırmadan çizilebilir.'],
+        ['<b>Sprungstelle:</b> Die einseitigen Grenzwerte sind verschieden, der Graph springt um ', '<b>Sıçrama noktası:</b> Tek yönlü limitler farklı, grafiğin sıçraması '],
+        ['. Stetig wird $f$ nur für $', '. $f$ yalnızca şu değerle sürekli olur: $'], ['<b>Hebbare Unstetigkeit:</b> Der Grenzwert ', '<b>Kaldırılabilir süreksizlik:</b> Limit '],
+        [' existiert, aber der Funktionswert ist ', ' var, ama fonksiyon değeri '], ['. Mit $b = ', '. $b = '], ['$ wird die Lücke geschlossen.', '$ ile delik kapanır.'],
+        // linapprox ("Tangente in $x_0 = …$:" and "weicht … ab, das sind … pro Einheit von $h$" have their rules below)
+        ['$, also $f(x_0 + h)', '$, yani $f(x_0 + h)'], ['Am Rand des Ausschnitts ($h = \\pm', 'Pencerenin kenarında ($h = \\pm'],
+        [' pro Einheit von $h$. Verkleinere $r$: Der Fehler schrumpft schneller als $h$, die Kurve sieht im Kleinen aus wie ihre Tangente.',
+            ". $r$'yi küçült: Hata, $h$'nin küçülmesinden daha hızlı küçülür; eğri yakından bakınca teğeti gibi görünür."],
+        ['. Verkleinere $r$: Der Fehler schrumpft schneller als $h$, die Kurve sieht im Kleinen aus wie ihre Tangente.',
+            ". $r$'yi küçült: Hata, $h$'nin küçülmesinden daha hızlı küçülür; eğri yakından bakınca teğeti gibi görünür."],
+        // produktregel
+        ['$ bei $x = 1{,}5$. Wächst $x$ um $h$, wächst die Fläche $u \\cdot v$ um zwei Streifen und eine Ecke:',
+            '$, $x = 1{,}5$ noktasında. $x$, $h$ kadar artarsa $u \\cdot v$ alanı iki şerit ve bir köşe kadar artar:'],
+        ['Für $h \\to 0$ geht die Ecke $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ gegen $0 \\cdot v\'$, übrig bleibt $u\\,v\' + u\'\\,v = ',
+            '$h \\to 0$ için köşe $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$, $0 \\cdot v\'$ değerine gider; geriye $u\\,v\' + u\'\\,v = '],
+        ['$: die <b>Produktregel</b>.', '$ kalır: <b>çarpım kuralı</b>.'],
+        // randextrema
+        ['$ auf $[', '$, $['],
+        [']$. Kandidaten: die Stellen mit $f\'(x) = 0$ und Vorzeichenwechsel im Inneren, dazu die beiden Ränder.',
+            "]$ aralığında. Adaylar: içeride $f'(x) = 0$ olan ve işaret değiştiren noktalar, ayrıca iki uç."],
+        [' auf dem Intervall. ', ' (aralık üzerinde). '],
+        ['Ein globales Extremum liegt am <b>Rand</b>: Dort ist $f\'$ nicht null.', "Bir mutlak ekstremum <b>uçta</b> bulunuyor: Orada $f'$ sıfır değil."],
+        ['Hier liegen beide globalen Extrema im Inneren.', 'Burada iki mutlak ekstremum da aralığın içinde.'],
+        // rettung
+        ['Bei $x = ', '$x = '], ['$ m braucht sie ', '$ m için '], [' s, am schnellsten ist sie bei <b>$x \\approx ', ' s gerekiyor, en hızlısı <b>$x \\approx '],
+        ['$ m</b> mit ', '$ m</b> ile '], [' s (grün).', ' s (yeşil).'],
+        ['Winkel zum Lot: im Sand $\\alpha = ', 'Normalle yapılan açılar: kumda $\\alpha = '], ['$, im Wasser $\\beta = ', '$, suda $\\beta = '],
+        ['$. Im Optimum ist $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: ', '$. En iyi noktada $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: '],
+        ['$, das Brechungsgesetz.', '$: kırılma yasası (Snell yasası).'],
         // book tr-5 mathe13lk-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-4 mathe12lk-tr:
+        // stetigkeit: "<b>Stetig an der Stelle 1:</b>" → "<b>1 noktasında sürekli:</b>"
+        [/<b>Stetig an der Stelle ([^:<]+):/g, '<b>$1 noktasında sürekli:'],
+        // linapprox: "$f(x) = x^2$, Tangente in $x_0 = 1$: $t(x) = …$" → "…, $x_0 = 1$ noktasındaki teğet: $t(x) = …$"
+        [/, Tangente in \$x_0 = ([^$]+)\$: \$/g, ', $x_0 = $1$ noktasındaki teğet: $'],
+        // linapprox: "… höchstens um 0,0123 ab, das sind 0,0246 pro Einheit von $h$" (the separable verb "weicht … ab")
+        [/\) weicht die Tangente höchstens um ([^ <]+) ab, das sind ([^ <]+) pro Einheit von \$h\$/g, (m, e, q) => ') teğet en fazla ' + e + " sapar, yani $h$'nin birimi başına " + q],
+        // randextrema: the German interval with a thin space and a space after the semicolon → [0, 6], [0{,}5; 6]
+        [/\[([-−]?\d+(?:\{,\}\d+)?);\\, ([-−]?\d+(?:\{,\}\d+)?)\](?=\$\. Kandidaten)/g, (m, x, y) => '[' + x + (/\{,\}/.test(x + y) ? '; ' : ', ') + y + ']'],
         // book tr-5 mathe13lk-tr:
     ]
 });

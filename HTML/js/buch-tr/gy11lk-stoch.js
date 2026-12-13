@@ -13,14 +13,57 @@
 window.BuchTR && BuchTR.add('gy11lk-stoch', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
+        // the three examples of umkehrbaum (PRESETS)
+        'Schnelltest': 'Hızlı test', 'Spamfilter': 'Spam filtresi', 'Zwei Maschinen': 'İki makine', 'Spam': 'spam',
         // book tr-4 mathe12lk-tr:
+        // umkehrbaum (lb1-1): the tree and the inverted tree (ağaç diyagramı, ters ağaç)
+        'von 10 000': '10.000 durumda', 'Beispiel': 'Örnek', 'Baumdiagramm: erst A, dann B': 'Ağaç diyagramı: önce A, sonra B',
+        'Umgekehrtes Baumdiagramm: erst B, dann A': 'Ters ağaç diyagramı: önce B, sonra A',
+        'Dieses Bild braucht js/buch-stochastik.js.': 'Bu şekil için js/buch-stochastik.js gerekir.',
+        // galton (lb1-3): Galtonbrett = Galton tahtası, Nagelreihe = çivi sırası, Fach = göz, Kugel = bilye
+        'Nagelreihen $n$': 'Çivi sırası $n$', 'nach rechts mit $p$': '$p$ olasılıkla sağa', 'Leeren': 'Boşalt',
+        'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Gözlerin göreli sıklıkları ve binom dağılımı karşılaştırması',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
+        // the pieces of the example names that the legend rule below translates as a whole (so check.mjs sees them, too)
+        ['kein Spam', 'spam değil'], ['enthält „Gratis“', '“Ücretsiz” içerir'], ['ohne „Gratis“', '“Ücretsiz” içermez'], ['Maschine 1', 'makine 1'],
+        ['Maschine 2', 'makine 2'], ['in Ordnung', 'sağlam'],
         // book tr-4 mathe12lk-tr:
+        // umkehrbaum
+        ['Der erste Baum liefert Zähler und Nenner, der umgekehrte Baum zeigt das Ergebnis an seinem oberen Ast hinter $B$.',
+            'Birinci ağaç payı ve paydayı verir, ters ağaç ise sonucu üst dalında, $B$\'nin ardında gösterir.'],
+        ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$: $B$ koşulu altında hiçbir şey hesaplanamaz.'],
+        ['In Zahlen: Von ', 'Sayılarla: '], [' Fällen mit „', ' durumda “'], ['“ sind ', '” olanların '],
+        // galton
+        ['$ für $X \\sim B(', '$, burada $X \\sim B('], ['Mittleres Fach $', 'Ortalama göz $'], ['$, Erwartungswert $n \\cdot p = ', '$, beklenen değer $n \\cdot p = '],
+        ['Lass Kugeln fallen: Jede trifft $n$ Nägel und springt jedes Mal mit $p$ nach rechts.',
+            'Bilyeleri düşür: Her bilye $n$ çiviye çarpar ve her seferinde $p$ olasılıkla sağa sıçrar.'],
+        ['Galtonbrett mit ', 'Galton tahtası, '], [' Nagelreihen', ' çivi sırası'],
+        [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' bilye. Çubuklar: her gözün göreli sıklığı, noktalar: $P(X = k)$, burada $X \\sim B('],
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-4 mathe12lk-tr:
+        // umkehrbaum: the legend "$A$: krank, $A'$: gesund, $B$: positiv, $B'$: negativ." (the complement rule of stochastik
+        // has already written A', B') with the names of the three examples
+        [/\$A\$: (.+?), \$A'\$: (.+?), \$B\$: (.+?), \$B'\$: (.+?)\.$/, (m, a, na, b, nb) => {
+            const T = { 'krank': 'hasta', 'gesund': 'sağlıklı', 'positiv': 'pozitif', 'negativ': 'negatif', 'Spam': 'spam', 'kein Spam': 'spam değil',
+                'enthält „Gratis“': '“Ücretsiz” içerir', 'ohne „Gratis“': '“Ücretsiz” içermez', 'Maschine 1': 'makine 1', 'Maschine 2': 'makine 2',
+                'defekt': 'kusurlu', 'in Ordnung': 'sağlam' }, t = x => T[x] || x;
+            return '$A$: ' + t(a) + ', $A\'$: ' + t(na) + ', $B$: ' + t(b) + ', $B\'$: ' + t(nb) + '.';
+        }],
+        // umkehrbaum: "In Zahlen: Von 680 Fällen mit „positiv“ sind 190 „krank“." - a Turkish sentence for each of the three examples
+        [/In Zahlen: Von (\d[\d .]*?) Fällen mit „(.+?)“ sind (\d[\d .]*?) „(.+?)“\./g, (m, all, b, hit, a) => {
+            const T = { 'positiv': ['testi pozitif olan', 'hasta'], 'enthält „Gratis“': ['“ücretsiz” kelimesini içeren', 'spam'],
+                'defekt': ['kusurlu', 'makine 1\'den'] }[b];
+            return T ? 'Sayılarla: ' + T[0] + ' ' + all + ' durumun ' + hit + ' tanesi ' + T[1] + '.'
+                : 'Sayılarla: “' + b + '” olan ' + all + ' durumun ' + hit + ' tanesi “' + a + '”.';
+        }],
+        // umkehrbaum: the leaves of both trees write the complement with a combining overline (A̅ ∩ B) → A' ∩ B, as in TeX
+        [/([AB])\u0305/g, "$1'"],
+        // galton: the board in the aria label and the count of balls
+        [/Galtonbrett mit (\d+) Nagelreihen/g, 'Galton tahtası, $1 çivi sırası'],
+        [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$P\(X = k\)\$ für \$/g, '$1 bilye. Çubuklar: her gözün göreli sıklığı, noktalar: $P(X = k)$, burada $'],
     ]
 });

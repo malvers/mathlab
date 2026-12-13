@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 12 LK · Bölüm 2.6 · Grafikleri incelemek | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Simetri, asimptotlar, teğetler ve normaller, bağlam içinde problemler. Bölüm 2.6, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 12 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.6 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.6 · ÖĞRENME ALANI 2 · MART · NİSAN</p>
+            <h1>Grafikleri incelemek</h1>
+            <p class="b-hero-lead">Ayna görüntüsü eğriler, doğrulara sokulan grafikler, bir dağ yolundaki teğetler: Burada fonksiyonlar hakkında bildiğin her şeyi bir araya getiriyorsun.
+                Ama katı bir şema olarak değil. Odakta her zaman bir <b>soru</b> vardır: Nerede en dik? Ne zaman en yüksek? Uzun vadede ne olur?
+                Tam olarak bu soruyu cevaplayan şeyi incelersin.</p>
+            <div class="b-chips"><span class="b-chip">14 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">ŞEMA DEĞİL PROBLEM</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-4*x","-4*x"]' data-labels='["f","Büküm teğeti"]' data-lat="[2.35,0.35]" data-pts="[[0,0],[2,0],[-2,0]]" data-x="-3.2,3.2" data-y="-4,4" data-h="240" data-aria="Kökleriyle birlikte orijine göre simetrik bir grafik"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>$y$ eksenine ve orijine göre <b>simetriyi</b> kanıtlamak</li>
+                <li><b>asimptotları</b> ve tanım kümesinin uçlarındaki davranışı kullanmak</li>
+                <li><b>teğet</b> ve <b>normal</b> doğrularının denklemlerini, büküm teğetini de yazmak</li>
+                <li>fonksiyonları <b>gerçek yaşam bağlamında</b> amaca yönelik incelemek ve sonuçları yorumlamak</li>
+                <li>$\mathrm{e}^x$, $\ln x$ ve $\sin x$ içeren fonksiyonları, parametreli olanları da incelemek ve özelliklerini <b>kanıtlamak</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="-2" data-ph="n ="><p class="b-q-text">Bir doğrunun eğimi 3 ve $(1, 1)$ noktasından geçiyor. $y$ eksenini kestiği yer $n$ kaçtır?</p><div class="b-sol"><p>$1 = 3 + n \Rightarrow n = -2$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-tol="0.0001" data-ph="m ="><p class="b-q-text">Eğimi 2 olan bir doğruya dik olan doğrunun eğimi nedir?</p><div class="b-sol"><p>$-\tfrac12$, çünkü $m_1 \cdot m_2 = -1$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="Sayı"><p class="b-q-text">$(-2)^4$ kaçtır?</p><div class="b-sol"><p>16, çift kuvvetler eksiyi “yutar”.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="f'(2) ="><p class="b-q-text">$f(x) = x^2$. $f'(2)$ kaçtır?</p><div class="b-sol"><p>$2 \cdot 2 = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">AYNA GÖRÜNTÜLERİ</div>
+            <div class="b-text"><p>Dijital bir araçla $x^2$, $x^3$, $x^4$, $x^5$ ve $x^4 - 3x^2 + 1$, $x^3 - 4x$, $x^3 + x^2$ grafiklerini çizin.</p>
+                <ul><li>Hangi grafikler $y$ eksenine göre simetrik, hangileri orijine göre, hangileri hiç simetrik değil?</li><li>Üslerin bununla ne ilgisi var?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">BİSİKLET TURU</div>
+            <div class="b-text"><p>Bir turun yükseklik profili $h(x) = -0{,}2x^3 + 3x^2 + 200$'dür (yükseklik m, $x$ km cinsinden, $0 \le x \le 15$).</p>
+                <ul><li>En yüksek nokta nerede? Yokuş nerede en dik?</li><li>Bu, yüzde olarak ne kadar diktir?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ATLAMA RAMPASI</div>
+            <div class="b-text"><p>Bir kayak atlama rampası, profilin $P$ noktasında bitiyor. Atlayıcı orada önce dümdüz uçmaya devam ediyor.</p>
+                <ul><li>Hangi yöne doğru uçar? Bunu hangi matematiksel doğru anlatır?</li><li>Hangi doğru rampaya diktir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Simetri ve davranış" data-toc-k="1" data-toc-short="1 Simetri">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Simetri ve uçlardaki davranış</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^4 - 3x^2 + 1$, $x = 2$ ve $x = -2$ için aynı değeri, 5'i verir. $g(x) = x^3 - 4x$ için $g(1) = -3$, ama $g(-1) = 3$'tür.</p></div></div>
+            <div class="b-text"><p>$f$'de yalnızca <b>çift</b> kuvvetler vardır, $x$'in işareti önemli değildir: Grafik $y$ eksenine göre simetriktir.
+                $g$'de yalnızca <b>tek</b> kuvvetler vardır, $x$'in işaretini değiştirmek fonksiyon değerinin işaretini tersine çevirir: Grafik orijine göre simetriktir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SİMETRİ VE UÇLARDAKİ DAVRANIŞ</div>
+                <div class="b-text">
+                    <p><b>$y$ eksenine göre simetri (çift fonksiyon):</b> her $x$ için $f(-x) = f(x)$. <b>Orijine göre simetri (tek fonksiyon):</b> her $x$ için $f(-x) = -f(x)$.</p>
+                    <p>Yalnızca çift üsleri olan (ve $x^0$) polinom fonksiyonlar $y$ eksenine göre, yalnızca tek üsleri olanlar orijine göre simetriktir.</p>
+                    <p><b>Uçlardaki davranış</b> (2.1. bölüm): $x \to \pm\infty$ ve tanımsız olduğu noktalara yaklaşım. Yatay ve düşey asimptotlar her taslak çizime girer.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>İşten tasarruf:</b> Simetrik grafiklerde yalnızca bir yarıyı incelemek yeter. $y$ eksenine göre simetride $x = 2$'deki bir yerel maksimum noktası, $x = -2$'de ikinci bir yerel maksimum noktası demektir.</p>
+            <p class="b-note"><b>Karışık:</b> $x^3 + x^2$'nin hem çift hem tek üsleri vardır, iki simetriden hiçbiri yoktur.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · SİMETRİYİ KANITLAMAK</div>
+            <div class="b-text"><p>Kanıtla: $g(x) = x^3 - 4x$ orijine göre simetriktir.</p></div>
+            <div class="b-sol"><p>$g(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -(x^3 - 4x) = -g(x)$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · RASYONEL FONKSİYON</div>
+            <div class="b-text"><p>$f(x) = \dfrac{2x^2}{x^2 - 4}$'ü simetri ve asimptotlar açısından incele.</p></div>
+            <div class="b-sol"><p>$f(-x) = f(x)$: $y$ eksenine göre simetrik. Payda $x = \pm 2$'de 0, pay orada 8: düşey asimptotlar $x = \pm 2$. Dereceler eşit: yatay asimptot $y = 2$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · ÖRNEK 2'DEKİ FONKSİYON</div>
+        <div data-widget="graph" data-fns='["2*x^2/(x^2-4)"]' data-labels='["f"]' data-lat="[5]" data-hl="2" data-x="-7,7" data-y="-6,8" data-h="280" data-aria="İki düşey ve bir yatay asimptotu olan rasyonel bir fonksiyon"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Hesap yapmadan karar ver: a) $x^6 - 2x^2$ &nbsp; b) $3x^5 + x$ &nbsp; c) $x^3 + 1$ &nbsp; d) $\cos x$</p></div>
+            <div class="b-sol"><p>a) $y$ eksenine göre simetrik &nbsp; b) orijine göre simetrik &nbsp; c) simetri yok (1, $x^0$'dır, çift) &nbsp; d) $y$ eksenine göre simetrik</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^4 - 3x^2 + 1$'in $y$ eksenine göre simetrik olduğunu hesapla kanıtla. Biri $x \approx 1{,}22$'de olduğuna göre, başka hesap yapmadan ikinci yerel minimum noktasını ver.</p></div>
+            <div class="b-sol"><p>$f(-x) = x^4 - 3x^2 + 1 = f(x)$. İkinci yerel minimum noktası $x \approx -1{,}22$'de, aynı $y$ değeriyle.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Göster: $f$ orijine göre simetrikse ve 0'da tanımlıysa $f(0) = 0$'dır.</p></div>
+            <div class="b-sol"><p>$f(-0) = -f(0)$, yani $f(0) = -f(0)$ ve dolayısıyla $f(0) = 0$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = x^5 - 2x^3$ …</p>
+            <div class="b-mc"><button>$y$ eksenine göre simetriktir</button><button>orijine göre simetriktir</button><button>simetrik değildir</button></div>
+            <div class="b-sol"><p>Yalnızca tek üsler.</p></div></div>
+        <div class="b-q" data-ans="-7" data-ph="f(-2) ="><p class="b-q-text">$f$ orijine göre simetrik, $f(2) = 7$. $f(-2)$ kaçtır?</p><div class="b-sol"><p>$-7$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Teğetler ve normaller" data-toc-k="2" data-toc-short="2 Teğetler">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Teğetler ve normaller</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^2$'ye $P(1, 1)$ noktasında çizilen teğetin eğimi $f'(1) = 2$'dir. Denklemi nedir?</p></div></div>
+            <div class="b-text"><p>$(1, 1)$'den geçen ve $m = 2$ olan bir $t(x) = mx + n$ doğrusu aranıyor: $1 = 2 \cdot 1 + n$, yani $n = -1$ ve $t(x) = 2x - 1$.
+                <b>Normal doğrusu</b>, $P$'de teğete diktir. Eğimi $-\tfrac12$, denklemi $n(x) = -\tfrac12 x + \tfrac32$'dir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TEĞET VE NORMAL</div>
+                <div class="b-text">
+                    <p>$P(x_0, f(x_0))$ noktasındaki <b>teğet</b>: $$t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$$</p>
+                    <p><b>Normal</b> ($f'(x_0) \neq 0$ için): eğim $m_n = -\dfrac{1}{f'(x_0)}$, o da $P$'den geçer. $f'(x_0) = 0$ ise normal, $x = x_0$ düşey doğrusudur.</p>
+                    <p>Bir büküm noktasındaki teğete <b>büküm teğeti</b> denir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Diklik:</b> $m_1 \cdot m_2 = -1$ ise iki doğru birbirine diktir.</p>
+            <p class="b-note"><b>Fizik:</b> Normal, pürüzsüz bir yolun bir cisme uyguladığı kuvvetin yönünü gösterir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TEĞET VE NORMAL</div>
+        <p class="b-help" style="margin:0 0 12px">Değme noktasını sürükle. Camgöbeği: teğet, mor kesikli: normal. İki eksenin ölçeği aynıdır, böylece “dik” gerçekten dik görünür.</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · TEĞET VE NORMAL</div>
+            <div class="b-text"><p>$f(x) = x^3 - 2x$'e $x_0 = 1$ olan noktada teğet ve normal doğrularını bul.</p></div>
+            <div class="b-sol"><p>$f(1) = -1$, $f'(x) = 3x^2 - 2$, $f'(1) = 1$. Teğet: $t(x) = 1 \cdot (x - 1) - 1 = x - 2$. Normal: eğim $-1$, $n(x) = -x$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BÜKÜM TEĞETİ</div>
+            <div class="b-text"><p>$f(x) = x^3 - 3x^2 + 2$'nin büküm teğetini bul.</p></div>
+            <div class="b-sol"><p>$x = 1$'de $f''(x) = 6x - 6 = 0$, $B(1, 0)$. $f'(1) = 3 - 6 = -3$. <span class="b-res">$t(x) = -3x + 3$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="4">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = \tfrac12 x^2$'ye $x_0 = 2$ olan noktada çizilen teğeti bul.</p></div>
+            <div class="b-sol"><p>$f(2) = 2$, $f'(2) = 2$: $t(x) = 2(x - 2) + 2 = 2x - 2$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = \sqrt{x}$'e $(4, 2)$ noktasında teğet ve normal doğrularını bul.</p></div>
+            <div class="b-sol"><p>$f'(4) = \tfrac14$: $t(x) = \tfrac14 x + 1$. Normal: eğim $-4$, $n(x) = -4x + 18$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^2 - 3x$'in grafiğinin hangi noktadaki teğeti $y = x + 5$ doğrusuna paraleldir?</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 3 = 1 \Rightarrow x = 2$, nokta $(2, -2)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = \mathrm{e}^x$'e $(0, 1)$ noktasında çizilen teğeti ve kökünü bul.</p></div>
+            <div class="b-sol"><p>$t(x) = x + 1$, kök $x = -1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$Q(0, -1)$ noktasından temel parabol $f(x) = x^2$'ye teğetler çiziliyor. Değme noktalarını ve teğet denklemlerini bul.</p></div>
+            <div class="b-hint"><p>Bilinmeyen $(u, u^2)$ noktasındaki teğet: $t(x) = 2u(x - u) + u^2$. Bu teğet $Q$'dan geçmelidir.</p></div>
+            <div class="b-sol"><p>$t(0) = -2u^2 + u^2 = -u^2 = -1 \Rightarrow u = \pm 1$. Değme noktaları $(1, 1)$ ve $(-1, 1)$, teğetler $t(x) = 2x - 1$ ve $t(x) = -2x - 1$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-4" data-ph="n ="><p class="b-q-text">$f(x) = x^2$'ye $x_0 = 2$'de çizilen teğet $t(x) = 4x + n$'dir. $n$ kaçtır?</p><div class="b-sol"><p>$4 = 8 + n \Rightarrow n = -4$</p></div></div>
+        <div class="b-q" data-ans="-0,25" data-tol="0.0001" data-ph="m ="><p class="b-q-text">$P$'deki teğetin eğimi 4. Normalin eğimi nedir?</p><div class="b-sol"><p>$-\tfrac14$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Bağlam içinde fonksiyonlar" data-toc-k="3" data-toc-short="3 Bağlam">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Gerçek yaşam bağlamında fonksiyon incelemesi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bisiklet turunun yükseklik profili $h(x) = -0{,}2x^3 + 3x^2 + 200$'dür. Sorulan “bütün özellikler” değil, şudur: En yüksek nokta nerede? Yokuş nerede en dik?</p></div></div>
+            <div class="b-text"><p>En yüksek nokta: $x = 0$ ve $x = 10$'da $h'(x) = -0{,}6x^2 + 6x = -0{,}6x(x - 10) = 0$. Uçlarla birlikte $h(0) = 200$, $h(10) = 300$, $h(15) = 200$:
+                Zirve 10 km sonra, 300 m'dedir. En dik yokuş: $h''(x) = -1{,}2x + 6 = 0$'daki büküm noktası, yani 5 km sonra; $h'(5) = 15$ m/km, bu da %1,5 eğim eder.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · AMACA YÖNELİK İNCELEME</div>
+                <div class="b-text">
+                    <p><b>1. Çevir:</b> Soruyu fonksiyonun hangi özelliği cevaplıyor? En büyük değer → ekstremum (uçta da). En güçlü artış → büküm noktası. Uzun vadede → limit.</p>
+                    <p><b>2. Hesapla:</b> yalnızca gerekeni, dijital araçlarla ya da araçsız.</p>
+                    <p><b>3. Yorumla ve kontrol et:</b> Cevabı bağlamda, birimiyle ver. Sonuç mantıklı mı? Model bütün aralıkta geçerli mi?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Birimler:</b> Türevin birimi “$x$ birimi başına $y$ birimi”dir, burada kilometre başına metre. Kilometre başına 10 m, %1 eğim demektir.</p>
+            <p class="b-note"><b>Tanım kümesi:</b> Gerçek yaşam bağlamında neredeyse her zaman kısıtlıdır, çözüm uçlarda olabilir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · BİSİKLET TURUNUN YÜKSEKLİK PROFİLİ</div>
+        <div data-widget="graph" data-fns='["-0.2*x^3+3*x^2+200"]' data-labels='["h"]' data-lat="[12.5]" data-pts="[[10,300],[5,250]]" data-x="-0.5,16" data-y="150,330" data-xl="km" data-yl="m" data-h="260" data-aria="Zirvesi ve en dik yokuşu ile yükseklik profili"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · FISKİYE</div>
+            <div class="b-text"><p>Bir su fışkırmasının biçimi $y = -0{,}5x^2 + 2x + 1$'dir (m). Su ne kadar yükselir? $y = 0$'da hangi açıyla yere düşer?</p></div>
+            <div class="b-sol"><p>$x = 2$'de $y' = -x + 2 = 0$: yükseklik $3$ m. Düşme: $-0{,}5x^2 + 2x + 1 = 0 \Rightarrow x = 2 + \sqrt6 \approx 4{,}45$, $y'(4{,}45) \approx -2{,}45$.
+                Yatayla yaptığı açı $\arctan 2{,}45 \approx 67{,}8°$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · HAVUZDAKİ SU</div>
+            <div class="b-text"><p>Bir havuza giren suyun akış hızı $r(t) = -t^2 + 6t$'dir (m³/saat, $0 \le t \le 6$). En çok su ne zaman akar? $r(t) > 0$ ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$t = 3$'te $r'(t) = -2t + 6 = 0$: en büyük akış 9 m³/saat. $r(t) > 0$ olduğu sürece su miktarı artar. Toplam ne kadar su aktığını 13. sınıfta integral hesabı açıklar.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bir top atılıyor, yüksekliği $h(t) = -5t^2 + 10t + 1{,}5$'tir (m, s). Ne zaman en yüksektedir, ne kadar yüksekte? 0,5 s sonra ne kadar hızlıdır?</p></div>
+            <div class="b-sol"><p>$t = 1$'de $h'(t) = -10t + 10 = 0$, $h(1) = 6{,}5$ m. $h'(0{,}5) = 5$ m/s yukarı doğru.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bir eğlence parkındaki ziyaretçi sayısı saat 9 ile 19 arasında $B(t) = -2t^3 + 30t^2$ ile veriliyor ($t$, saat 9'dan sonraki saat; $0 \le t \le 10$). En çok kişi ne zaman parktadır? En hızlı ne zaman giriş yaparlar?</p></div>
+            <div class="b-sol"><p>$B'(t) = -6t^2 + 60t = -6t(t - 10)$: maksimum uçta, $t = 10$'da (saat 19), $B = 1000$. $t = 5$'te $B''(t) = -12t + 60 = 0$: saat 14'te, saatte $B'(5) = 150$ kişiyle.
+                Eleştiri: Saat 19'da en çok kişinin hâlâ parkta olması pek olası değil. Model daha çok toplam giriş sayısını sayıyor.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>“Bisiklet turu” keşfini sonuna kadar çöz: 2. km'de yol ne kadar dik? Nerede yokuş aşağı gidiliyor ve sonda, 15. km'de ne kadar dik?</p></div>
+            <div class="b-sol"><p>$h'(2) = 9{,}6$ m/km (%0,96). 10. km'den itibaren yokuş aşağı. $h'(15) = -0{,}6 \cdot 225 + 90 = -45$ m/km, yani %4,5 iniş.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bir şirketin maliyeti $K(x) = x^3 - 6x^2 + 15x + 10$'dur (1000 € cinsinden, $x$ 1000 adet cinsinden). Maliyetler en yavaş nerede artar? Bu, ekonomik olarak ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$K'(x) = 3x^2 - 12x + 15$, minimumu $K''(x) = 6x - 12 = 0$'da, yani $x = 2$'de: $K'(2) = 3$. 2.000 adette her ek adet en az ek maliyete yol açar (marjinal maliyet en küçük). Sonrasında üretim, örneğin fazla mesai yüzünden pahalılaşır.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6,5" data-tol="0.0001" data-ph="Metre"><p class="b-q-text">$h(t) = -5t^2 + 10t + 1{,}5$. Metre cinsinden en büyük yükseklik nedir?</p><div class="b-sol"><p>$h(1) = 6{,}5$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="km"><p class="b-q-text">$h(x) = -0{,}2x^3 + 3x^2 + 200$ bisiklet turunda yokuş hangi kilometrede en diktir?</p><div class="b-sol"><p>$x = 5$'te $h''(x) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="e, ln ve sin içeren fonksiyonlar" data-toc-k="4" data-toc-short="4 e, ln, sin">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">4</span>e, ln ve sin içeren fonksiyonları incelemek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Çarpım ve zincir kuralıyla artık $(2 - x)\,\mathrm{e}^x$, $\ln(x^2 + 1)$ ya da $x + 2\sin x$ gibi fonksiyonların da türevini alabilirsin.
+                Yöntem polinomlardakiyle aynı kalır. Yeni olan uçlardır: Hangisi daha hızlı büyür, $x^n$ mi, $\mathrm{e}^x$ mi? Ve $\ln$ nerede tanımlıdır?</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · e, ln VE sin'DE NELERE DİKKAT EDİLİR</div>
+                <div class="b-text">
+                    <p><b>Tanım kümesi:</b> $\ln(v(x))$ yalnızca $v(x) > 0$ için.</p>
+                    <p><b>Uçlar:</b> $\mathrm{e}^x$, $x$'in her kuvvetinden daha hızlı büyür. Bu yüzden $x \to \infty$ için $x^n \mathrm{e}^{-x} \to 0$ olur; $x \to -\infty$ için $\mathrm{e}^x \to 0$ ise $y = 0$ yatay asimptotunu oluşturur.</p>
+                    <p><b>$f$, $f'$, $f''$'nün kökleri:</b> $\mathrm{e}^{\ldots}$ çarpanını paranteze al, o hiçbir zaman 0 olmaz. Sinüs ve kosinüste sonsuz çok çözüm vardır: Çözümler verilen bir aralıkta aranır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Dijital araçlarla:</b> Uzun ifadelerin yüksek mertebeden türevlerini CAS'a hesaplat. Neyi incelemen gerektiğine ve sonuçların ne anlama geldiğine sen karar verirsin.</p>
+            <p class="b-note"><b>Şema yok:</b> Öğretim programı açıkça rutin bir eğri incelemesi istemez; sorulan özellikleri ve gerekçelerini ister.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · ÖRNEK 7'DEKİ FONKSİYON</div>
+        <p class="b-help" style="margin:0 0 12px">Altın sarısı: $(1, \mathrm{e})$ yerel maksimum noktası ve $(0, 2)$ büküm noktasıyla $f(x) = (2 - x)\,\mathrm{e}^x$. Camgöbeği: büküm teğeti $y = x + 2$. $x \to -\infty$ için grafik $x$ eksenine yaklaşır.</p>
+        <div data-widget="graph" data-fns='["(2-x)*exp(x)","x+2"]' data-labels='["f","Büküm teğeti"]' data-lat="[-3.5,0.6]" data-pts="[[1,2.718],[0,2],[2,0]]" data-x="-6,3" data-y="-3,4" data-h="280" data-aria="(2 eksi x) çarpı e üzeri x fonksiyonunun yerel maksimum noktası, büküm noktası ve büküm teğetiyle grafiği"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · eˣ İLE BİR ÇARPIM</div>
+            <div class="b-text"><p>$f(x) = (2 - x)\,\mathrm{e}^x$'i incele: kök, uçlardaki davranış, ekstremum ve büküm noktası, büküm teğeti.</p></div>
+            <div class="b-sol"><p>Kök $x = 2$'de. $x \to -\infty$ için $f(x) \to 0$ (asimptot $y = 0$), $x \to \infty$ için $f(x) \to -\infty$.</p>
+                <p>$f'(x) = (1 - x)\,\mathrm{e}^x$: yerel maksimum noktası $(1, \mathrm{e})$. $f''(x) = -x\,\mathrm{e}^x$ 0'da işaret değiştirir: $f'(0) = 1$ ile büküm noktası $(0, 2)$,
+                    <span class="b-res">büküm teğeti $y = x + 2$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · BİR LOGARİTMA FONKSİYONU</div>
+            <div class="b-text"><p>$f(x) = \ln(x^2 + 1)$'i simetri, ekstremumlar ve büküm noktaları açısından incele.</p></div>
+            <div class="b-sol"><p>$x^2 + 1 > 0$, yani $T = \mathbb{R}$. $f(-x) = f(x)$: $y$ eksenine göre simetrik. $f'(x) = \dfrac{2x}{x^2 + 1}$: yerel minimum noktası $(0, 0)$.</p>
+                <p>$2x \cdot (x^2 + 1)^{-1}$ için çarpım ve zincir kuralıyla: $f''(x) = \dfrac{2(1 - x^2)}{(x^2 + 1)^2}$. <span class="b-res">Büküm noktaları $(\pm 1, \ln 2) \approx (\pm 1;\ 0{,}693)$.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="13">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = x\,\mathrm{e}^{-x}$'i incele: kök, $x \to \pm\infty$ için davranış, yerel maksimum noktası, büküm noktası.</p></div>
+            <div class="b-sol"><p>Kök 0. $x \to \infty$ için $f(x) \to 0$, $x \to -\infty$ için $f(x) \to -\infty$. $f'(x) = (1 - x)\,\mathrm{e}^{-x}$: yerel maksimum noktası $\left(1, \tfrac1{\mathrm{e}}\right)$.
+                $f''(x) = (x - 2)\,\mathrm{e}^{-x}$: büküm noktası $\left(2, \tfrac{2}{\mathrm{e}^2}\right) \approx (2;\ 0{,}271)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x + 2\sin x$'in $(0, 2\pi)$ aralığındaki ekstremum ve büküm noktalarını bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = 1 + 2\cos x = 0 \iff \cos x = -\tfrac12$: $x = \tfrac{2\pi}{3}$ ve $x = \tfrac{4\pi}{3}$. $f''(x) = -2\sin x$:
+                yerel maksimum noktası $\left(\tfrac{2\pi}{3}, \tfrac{2\pi}{3} + \sqrt3\right) \approx (2{,}09;\ 3{,}83)$, yerel minimum noktası $\left(\tfrac{4\pi}{3}, \tfrac{4\pi}{3} - \sqrt3\right) \approx (4{,}19;\ 2{,}46)$, büküm noktası $(\pi, \pi)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^2 \mathrm{e}^{-x}$'in tam iki büküm yeri olduğunu göster ve bunları ver. $f''(x) = (x^2 - 4x + 2)\,\mathrm{e}^{-x}$'i kullan (CAS ya da iki kez çarpım kuralı).</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 2 = 0 \iff x = 2 \pm \sqrt2$. İkisi de basit köktür, $f''$ orada işaret değiştirir: büküm yerleri $x \approx 0{,}586$ ve $x \approx 3{,}414$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Yeni bir ürünün satışı $A(t) = 50t \cdot \mathrm{e}^{-0{,}1t}$ (haftada adet, $t$ hafta cinsinden). En çok ne zaman satılır? Satış en güçlü ne zaman düşer?</p></div>
+            <div class="b-sol"><p>$t = 10$'da $A'(t) = 50\,\mathrm{e}^{-0{,}1t}(1 - 0{,}1t) = 0$: en fazla $A(10) = 500\,\mathrm{e}^{-1} \approx 184$ adet/hafta.
+                $A''(t) = 0{,}5\,\mathrm{e}^{-0{,}1t}(t - 20)$: büküm yeri $t = 20$, orada $A'(20) = -50\,\mathrm{e}^{-2} \approx -6{,}8$. <span class="b-res">Satış 20. haftada en hızlı düşer, haftada yaklaşık 7 adet.</span></p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Her $k > 0$ için $f_k(x) = x\,\mathrm{e}^{-kx}$. Yerel maksimum noktasını $k$'ye bağlı olarak bul ve göster: Tüm yerel maksimum noktaları orijinden geçen bir doğru üzerindedir.</p></div>
+            <div class="b-sol"><p>$f_k'(x) = (1 - kx)\,\mathrm{e}^{-kx} = 0 \iff x = \tfrac1k$, $+$'dan $-$'ye işaret değişimi: yerel maksimum noktası $\left(\tfrac1k, \tfrac{1}{k\mathrm{e}}\right)$.</p>
+                <p>$x = \tfrac1k$ ile $y = \tfrac{x}{\mathrm{e}}$: <span class="b-res">Tüm yerel maksimum noktaları $y = \tfrac1{\mathrm{e}}\,x$ üzerindedir.</span></p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x\,\mathrm{e}^{-x}$'in büküm noktası hangi $x$'tedir?</p><div class="b-sol"><p>$f''(x) = (x - 2)\,\mathrm{e}^{-x}$</p></div></div>
+        <div class="b-q" data-ans="2,718" data-tol="0.001" data-ph="y ="><p class="b-q-text">$f(x) = (2 - x)\,\mathrm{e}^x$'in yerel maksimum noktasının $y$ değeri nedir (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$f(1) = \mathrm{e} \approx 2{,}718$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f'(1) ="><p class="b-q-text">$f(x) = \ln(x^2 + 1)$. $f'(1)$ kaçtır?</p><div class="b-sol"><p>$\tfrac{2 \cdot 1}{1 + 1} = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="18">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = x^3 - 4x$'i simetri, kökler, ekstremum ve büküm noktaları açısından incele ve grafiği kabaca çiz.</p></div>
+            <div class="b-sol"><p>Orijine göre simetrik. Kökler $0$, $\pm 2$. $f'(x) = 3x^2 - 4 = 0 \Rightarrow x = \pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$: $T(-1{,}15; 3{,}08)$, $D(1{,}15; -3{,}08)$. $B(0, 0)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^3 - 4x$'in büküm teğetini bul. Grafik $x$ eksenini orijinde hangi açıyla keser?</p></div>
+            <div class="b-sol"><p>$t(x) = -4x$. Açı: $x$ eksenine göre $\arctan 4 \approx 76°$ (aşağı doğru ölçülerek).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>2.1. bölümle ilişkilendir:</b> $f(x) = \dfrac{2x^2}{x^2 - 4}$'ü bütün asimptotlarıyla birlikte kabaca çiz. Grafiğin nerede bir ekstremum noktası var?</p></div>
+            <div class="b-sol"><p>Simetriden ve gidişattan: Kutup noktaları arasında bir yerel maksimum noktası $T(0, 0)$ (değerler orada $\le 0$). Bunu hesapla 13. sınıfta bölüm kuralıyla doğrularsın.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Göster: $f(x) = x^2$'ye $(a, a^2)$ ve $\left(-\tfrac{1}{4a}, \tfrac{1}{16a^2}\right)$ noktalarında çizilen teğetler birbirine diktir.</p></div>
+            <div class="b-sol"><p>Eğimler $2a$ ve $2 \cdot \left(-\tfrac{1}{4a}\right) = -\tfrac{1}{2a}$. Çarpım $-1$. ✓</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Asimptot sözcüğünün kökeni" data-toc-k="X" data-toc-short="Asimptot">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">ANTİK ÇAĞDAN BİR SÖZCÜK</span></div>
+    <h2>Asimptot sözcüğünün kökeni</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>MÖ 200 dolayında Pergeli Apollonios, koni kesitleri üzerine sekiz kitap yazdı; bir koni bir düzlemle kesilince ortaya çıkan eğriler:
+                çember, elips, parabol, hiperbol. Elips, parabol ve hiperbol adları ondan gelir.</p>
+            <p>İkinci kitapta, bir hiperbolün kollarının hiç ulaşmadan giderek yaklaştığı iki doğruyu inceler. Onlara
+                <i>asymptotos</i>, yani “çakışmayan” adını verdi. $\tfrac1x$'in grafiği böyle bir hiperboldür; asimptotları iki koordinat eksenidir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Pergeli Apollonios: Konika (Koni kesitleri), II. kitap.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>SİMETRİ</h4><p>$f(-x) = f(x)$: $y$ eksenine göre · $f(-x) = -f(x)$: orijine göre.</p></div>
+        <div><p>$x^4 - 3x^2 + 1$ · $x^3 - 4x$</p></div></div>
+    <div class="b-rueck"><div><h4>TEĞET</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>1'de $x^2$: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>NORMAL</h4><p>Eğim $-\dfrac{1}{f'(x_0)}$, aynı noktadan geçer.</p></div>
+        <div><p>1'de $x^2$: $n(x) = -\tfrac12 x + \tfrac32$</p></div></div>
+    <div class="b-rueck"><div><h4>e, ln VE sin</h4><p>Tanım kümesini kontrol et, $\mathrm{e}^{\ldots}$'yi paranteze al, $\mathrm{e}^x$ her kuvveti geçer.</p></div>
+        <div><p>$(2 - x)\,\mathrm{e}^x$: yerel maksimum noktası $(1, \mathrm{e})$, büküm teğeti $y = x + 2$</p></div></div>
+    <div class="b-rueck"><div><h4>BAĞLAM İÇİNDE</h4><p>Soruyu çevir, amaca yönelik hesapla, birimiyle yorumla, modeli kontrol et.</p></div>
+        <div><p>Bisiklet turu: zirve 10. km'de, en dik yokuş 5. km'de</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = 2x^4 - x^2 + 5$ …</p>
+                <div class="b-mc"><button>$y$ eksenine göre simetriktir</button><button>orijine göre simetriktir</button><button>simetrik değildir</button></div>
+                <div class="b-sol"><p>Yalnızca çift üsler.</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="n ="><p class="b-q-text">$f(x) = x^2$'ye $(1, 1)$'de çizilen teğet: $t(x) = 2x + n$. $n$ kaçtır?</p><div class="b-sol"><p>$1 = 2 + n$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-tol="0.0001" data-ph="m ="><p class="b-q-text">$f(x) = x^2$'ye $(1, 1)$'de çizilen normalin eğimi nedir?</p><div class="b-sol"><p>$-\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="3" data-ph="n ="><p class="b-q-text">$f(x) = x^3 - 3x^2 + 2$'nin büküm teğeti: $t(x) = -3x + n$. $n$ kaçtır?</p><div class="b-sol"><p>$B(1, 0)$: $0 = -3 + n$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 3x$'in eğimi 1 olan teğeti nerededir?</p><div class="b-sol"><p>$2x - 3 = 1$</p></div></div>
+            <div class="b-q" data-ans="300" data-ph="Metre"><p class="b-q-text">$h(x) = -0{,}2x^3 + 3x^2 + 200$ bisiklet turunun zirvesi $0 \le x \le 15$ aralığında ne yükseklikte?</p><div class="b-sol"><p>$h(10) = 300$ m</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FONKSİYON İNCELEMESİ II</span><span class="b-lab-what">Simetri, teğetler, uygulamalar</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-uebung-differenzial.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TÜREV ALIŞTIRMASI</span><span class="b-lab-what">Karışık alıştırmalar</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 12. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına (2026) göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>

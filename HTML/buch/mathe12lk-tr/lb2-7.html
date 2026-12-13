@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 12 LK · Bölüm 2.7 · Koşullardan fonksiyonlar ve regresyon | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Koşullardan fonksiyon kurmak, dijital araçlarla regresyon modelleri. Bölüm 2.7, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 12 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.7 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.7 · ÖĞRENME ALANI 2 · NİSAN</p>
+            <h1>Koşullardan fonksiyonlar ve regresyon</h1>
+            <p class="b-hero-lead">Bir yol kırılmadan bir başkasına bağlanmalı: Bağlantı parçasını hangi fonksiyon anlatır? Fren mesafesi ölçümleri dağınık: Hangi eğri en iyi uyar?
+                Birinci durumda <b>kesin koşulları</b> bilirsin ve onlardan bir fonksiyon kurarsın, ikincisinde <b>verilerin</b> vardır ve seçilen bir türün en iyi fonksiyonunu CAS'a buldurursun.
+                İkisinin anlamı da şudur: Matematik dünyayı fonksiyonlarla betimler.</p>
+            <div class="b-chips"><span class="b-chip">9 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">MODELLEMEK</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x&lt;0?0:(x&gt;4?2:-0.0625*x^3+0.375*x^2)"]' data-labels='["Bağlantı parçası"]' data-lat="[4.6]" data-pts="[[0,0],[4,2]]" data-x="-2,6.5" data-y="-1,3" data-h="240" data-aria="İki yatay yol arasında kırıksız bir bağlantı parçası"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir grafiğin özelliklerini <b>denklemlere</b> çevirmek ve fonksiyonları koşullardan bulmak (<b>koşullardan fonksiyon problemleri</b>), $\mathrm{e}$ fonksiyonlarıyla da</li>
+                <li>ortaya çıkan <b>denklem sistemlerini</b>, dijital araçlarla da çözmek</li>
+                <li>ölçüm değerleri için CAS ile bir <b>regresyon fonksiyonu</b> bulmak, türü gerekçeli seçmek ve tahminleri eleştirel değerlendirmek</li>
+                <li><b>En küçük kareler yöntemini</b> bir optimizasyon problemi olarak anlamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x + y = 5$, $x - y = -1$ sistemini çöz. $x$ kaçtır?</p><div class="b-sol"><p>Taraf tarafa topla: $2x = 4$, $x = 2$ (ve $y = 3$)</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$a = 1$, $b = 2$, $c = 2$ olmak üzere $f(x) = ax^2 + bx + c$. $f(1)$ kaçtır?</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = -x^2 + 6x$'in maksimumu hangi $x$'tedir?</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="cm²"><p class="b-q-text">Bir dikdörtgenin uzunluğu 6 cm, genişliği uzunluğunun yarısı. Alanı kaçtır?</p><div class="b-sol"><p>$6 \cdot 3 = 18$ cm²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">BOŞLUĞU KAPATMAK</div>
+            <div class="b-text"><p>İki düz yol kaydırılmış olarak bitiyor: biri $(0, 0)$'da $x$ ekseni yönünde, öbürü $(4, 2)$'de, o da yatay.</p>
+                <ul><li>Kırıksız bir bağlantı parçası çizin. Hangi koşulları sağlamalı?</li><li>Bunlar kaç koşul eder? Hangi fonksiyon türü uyar?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk"><div class="b-box-title">OTOMOBİL NE KADAR MESAFEDE DURUR?</div>
+            <div class="b-text"><p>Ölçülen fren mesafeleri: 30 km/h: 9,5 m, 50 km/h: 24 m, 70 km/h: 50 m, 90 km/h: 80 m, 110 km/h: 122 m, 130 km/h: 168 m.</p>
+                <ul><li>Değerleri işaretleyin. Hangi fonksiyon türü uyar?</li><li>150 km/h için ne tahmin ediyorsunuz? Ne kadar eminsiniz?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Koşullardan fonksiyon" data-toc-k="1" data-toc-short="1 Koşullar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">6 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Koşullardan fonksiyon bulmak</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(0, 1)$, $(1, 0)$ ve $(3, 4)$ noktalarından geçen bir parabol aranıyor. Başlangıç: üç bilinmeyen sayıyla $f(x) = ax^2 + bx + c$.</p></div></div>
+            <div class="b-text"><p>Her nokta bir denklem verir: $f(0) = 1 \Rightarrow c = 1$; $f(1) = 0 \Rightarrow a + b + c = 0$; $f(3) = 4 \Rightarrow 9a + 3b + c = 4$.
+                Denklem sistemi (11. sınıftaki Gauss yöntemi) $a = 1$, $b = -2$, $c = 1$ verir, yani $f(x) = x^2 - 2x + 1 = (x - 1)^2$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KOŞULLARI DENKLEMLERE ÇEVİRMEK</div>
+                <div class="b-text">
+                    <p>$n$. dereceden bir polinom fonksiyonun $n + 1$ katsayısı vardır. Bunun için $n + 1$ koşul gerekir.</p>
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th>Özellik</th><th>Denklem</th></tr>
+                        <tr><td>$P(x_0, y_0)$ noktası grafiğin üzerinde</td><td>$f(x_0) = y_0$</td></tr>
+                        <tr><td>$x_0$'da ekstremum (yatay teğet)</td><td>$f'(x_0) = 0$</td></tr>
+                        <tr><td>$x_0$'da büküm</td><td>$f''(x_0) = 0$</td></tr>
+                        <tr><td>$x_0$'da eğim $m$ (teğet)</td><td>$f'(x_0) = m$</td></tr>
+                        <tr><td>$y$ eksenine göre simetrik / orijine göre simetrik</td><td>başlangıçta yalnızca çift / tek üsler</td></tr></table></div>
+                    <p>Yöntem: $f$, $f'$, $f''$ ile başlangıç · koşulları çevir · denklem sistemini çöz · bütün koşulların sağlanıp sağlanmadığını <b>sağlama</b> ile denetle.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Bir yerel maksimum noktası iki koşuldur:</b> $T(2, 4)$, $f(2) = 4$ <b>ve</b> $f'(2) = 0$ demektir.</p>
+            <p class="b-note"><b>Dijital araçlar:</b> Dört bilinmeyenden itibaren hesap makinesi işe yarar (denklem sistemi ya da matris işlevi).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KOŞULLARDAN FONKSİYON</div>
+        <p class="b-help" style="margin:0 0 12px">Bir koşul kümesi seç ve noktaları sürükle. Denklem sistemi ve çözüm anında uyum sağlar.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · YEREL MAKSİMUM VE MİNİMUM</div>
+            <div class="b-text"><p>Üçüncü dereceden bir fonksiyon orijinden geçiyor, yerel maksimum noktası $T(1, 2)$ ve $x = 3$'te bir ekstremumu var. $f$'yi bul.</p></div>
+            <div class="b-sol"><p>$f(0) = 0 \Rightarrow d = 0$ · $f(1) = 2$: $a + b + c = 2$ · $f'(1) = 0$: $3a + 2b + c = 0$ · $f'(3) = 0$: $27a + 6b + c = 0$.</p>
+                <p>Çözüm: $a = 0{,}5$, $b = -3$, $c = 4{,}5$. <span class="b-res">$f(x) = 0{,}5x^3 - 3x^2 + 4{,}5x$</span>. Sağlama: $f'(x) = 1{,}5(x - 1)(x - 3)$, $f''(1) = -3 < 0$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · SİMETRİYLE</div>
+            <div class="b-text"><p>$y$ eksenine göre simetrik dördüncü dereceden bir fonksiyon $y$ eksenini 2'de kesiyor ve $(1, 0)$'da bir yerel minimum noktası var.</p></div>
+            <div class="b-sol"><p>Başlangıç $f(x) = ax^4 + bx^2 + c$. $c = 2$, $f(1) = a + b + 2 = 0$, $f'(1) = 4a + 2b = 0$. Yani $b = -2a$, $a = 2$, $b = -4$.
+                <span class="b-res">$f(x) = 2x^4 - 4x^2 + 2 = 2(x^2 - 1)^2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Denklemlere çevir: Üçüncü dereceden bir fonksiyonun grafiğinin büküm noktası $B(1, 3)$ ve grafik $y$ eksenini $-1$'de kesiyor.</p></div>
+            <div class="b-sol"><p>$f(1) = 3$, $f''(1) = 0$, $f(0) = -1$. Bunlar üç koşuldur, 3. derece için bir koşul daha eksik.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$(0, 3)$, $(1, 2)$ ve $(2, 3)$ noktalarından geçen parabolü bul.</p></div>
+            <div class="b-sol"><p>$c = 3$, $a + b = -1$, $4a + 2b = 0$: $a = 1$, $b = -2$. $f(x) = x^2 - 2x + 3$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>“Boşluğu kapatmak” keşfini çöz: $f(0) = 0$, $f'(0) = 0$, $f(4) = 2$, $f'(4) = 0$ olan üçüncü dereceden bir fonksiyon bul.</p></div>
+            <div class="b-sol"><p>$d = 0$, $c = 0$; $64a + 16b = 2$, $48a + 8b = 0$ ⇒ $b = -6a$, $64a - 96a = 2$, $a = -\tfrac{1}{16}$, $b = \tfrac38$.
+                <span class="b-res">$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</span>; büküm noktası tam ortada, $(2, 1)$'dedir.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Orijine göre simetrik üçüncü dereceden bir fonksiyonun $(1, -2)$'de yerel minimum noktası var. Fonksiyonu bul.</p></div>
+            <div class="b-sol"><p>Başlangıç $f(x) = ax^3 + cx$. $a + c = -2$, $3a + c = 0$: $a = 1$, $c = -3$. $f(x) = x^3 - 3x$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bir köprü, 40 m genişliğindeki bir nehrin üzerinden ortada 8 m yükseklikte bir parabol kemeri olarak geçecek. Orijin ortada, su seviyesinde ise bir denklem bul. Kemer kıyıda ne kadar dik yükselir?</p></div>
+            <div class="b-sol"><p>Simetrik: $f(x) = ax^2 + 8$, $f(20) = 0 \Rightarrow a = -0{,}02$. $f'(x) = -0{,}04x$, $f'(-20) = 0{,}8$: eğim %80, açı $\arctan 0{,}8 \approx 38{,}7°$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Her koşul problemi bir polinoma götürmez. Bir popülasyon $f(x) = a \cdot \mathrm{e}^{bx}$'e göre büyüyor. Başlangıçta 3, 2 yıl sonra 12 (bin cinsinden).
+                $a$ ve $b$'yi bul. Kaç yıl sonra yılda 10.000 artar?</p></div>
+            <div class="b-hint"><p>Denklem sistemi doğrusal değil. İki denklemi birbirine böl.</p></div>
+            <div class="b-sol"><p>$f(0) = a = 3$. $f(2) = 3\,\mathrm{e}^{2b} = 12 \iff \mathrm{e}^{2b} = 4 \iff b = \ln 2 \approx 0{,}693$. Yani $f(x) = 3\,\mathrm{e}^{x \ln 2} = 3 \cdot 2^x$.</p>
+                <p>$f'(x) = 3 \ln 2 \cdot 2^x = 10 \iff 2^x = \tfrac{10}{3\ln 2} \approx 4{,}81 \iff x \approx 2{,}27$. <span class="b-res">2,2 yıldan biraz fazla sonra.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">Üçüncü dereceden bir fonksiyon için kaç koşul gerekir?</p><div class="b-sol"><p>Dört katsayı $a, b, c, d$.</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="Adet"><p class="b-q-text">“Yerel maksimum noktası $T(2, 5)$” kaç denklem verir?</p><div class="b-sol"><p>$f(2) = 5$ ve $f'(2) = 0$</p></div></div>
+        <div class="b-q" data-ans="-0,02" data-tol="0.0001" data-ph="a ="><p class="b-q-text">$f(x) = ax^2 + 8$, $(20, 0)$'dan geçmeli. $a$ kaçtır?</p><div class="b-sol"><p>$400a = -8$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Regresyon" data-toc-k="2" data-toc-short="2 Regresyon">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Regresyon</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Fren mesafeleri tam olarak bir eğri üzerinde değildir, ölçüm değerleri her zaman dağılır. Aranan, seçilen bir türün <b>bütün olarak</b> en iyi uyan fonksiyonudur.
+                CAS bunun için dikey sapmaların karelerinin toplamının en küçük olduğu fonksiyonu alır: <b>en küçük kareler yöntemi</b>.
+                Neden özellikle kareler? Çünkü o zaman pozitif ve negatif sapmalar birbirini götürmez ve minimum türevle bulunur (Örnek 4).</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · REGRESYON</div>
+                <div class="b-text">
+                    <p><b>Regresyonda</b> CAS, $(x_i, y_i)$ ölçüm noktaları için belirli bir türün $\sum (y_i - f(x_i))^2$'yi en küçük yapan fonksiyonunu bulur.</p>
+                    <p><b>Türü</b> gerekçeli seçersin: bağlamdan (örneğin fren mesafesinde $s \sim v^2$) ve noktaların görüntüsünden, yalnızca bir göstergeye bakarak değil.</p>
+                    <p><b>Belirlilik katsayısı</b> $R^2$, 0 ile 1 arasındadır. 1'e yakın olması, noktaların eğriye yakın olduğu anlamına gelir. Modelin doğru olduğunu kanıtlamaz.</p>
+                    <p>Ölçüm değerlerinin dışındaki tahminler (<b>dış değer kestirimi</b>) belirsizdir, ne kadar uzaklaşılırsa o kadar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>CAS'ta:</b> <code>LinReg</code>, <code>QuadReg</code>, <code>CubicReg</code>, <code>ExpReg</code>, <code>PowerReg</code>. Değerler iki listededir.</p>
+            <p class="b-note"><b>Eleştirel kal:</b> Yüksek dereceli bir polinom neredeyse her noktadan geçer, $R^2 \approx 1$ olur ve yine de saçma tahminler yapar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · EN İYİ EĞRİ</div>
+        <p class="b-help" style="margin:0 0 12px">Bir ölçüm dizisi ve bir model türü seç. $R^2$'yi ve tahmini karşılaştır. Noktaları kaydırabilirsin.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · DOĞRUSAL MI, İKİNCİ DERECEDEN Mİ?</div>
+            <div class="b-text"><p>Keşifteki fren mesafelerini doğrusal ve ikinci dereceden regresyonla incele. 150 km/h için hangisi daha iyi bir tahmindir?</p></div>
+            <div class="b-sol"><p>Doğrusal: $R^2 \approx 0{,}968$ ile $y \approx 1{,}595x - 52{,}0$, tahmin 187 m. İkinci dereceden: $R^2 \approx 0{,}9997$ ile $y \approx 0{,}00989x^2 + 0{,}0129x - 0{,}27$, tahmin 224 m.</p>
+                <p>0,968 de iyi görünüyor, ama noktalar önce doğrunun üstünde, sonra altında, sonra yine üstünde: Bükülüyorlar. Fizikte hareket enerjisi $v^2$ ile büyür.
+                    <span class="b-res">İkinci dereceden model gerekçelidir, yaklaşık 224 m.</span> Doğru, 30 km/h'te negatif bir fren mesafesi bile tahmin ediyordu.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · NEDEN EN KÜÇÜK KARELER?</div>
+            <div class="b-text"><p>$(1, 2)$, $(2, 3)$, $(3, 7)$ noktalarına en iyi uyan, orijinden geçen $y = mx$ doğrusu aranıyor. $m$ için formülü türet.</p></div>
+            <div class="b-sol"><p>$S(m) = \sum (y_i - m x_i)^2$. Zincir kuralına göre: $S'(m) = -2 \sum x_i (y_i - m x_i) = 0 \iff m = \dfrac{\sum x_i y_i}{\sum x_i^2}$. $S''(m) = 2 \sum x_i^2 > 0$ olduğundan bu bir minimumdur.</p>
+                <p>Burada: <span class="b-res">$m = \dfrac{2 + 6 + 21}{1 + 4 + 9} = \dfrac{29}{14} \approx 2{,}07$</span>. Yani regresyon bir optimizasyon problemidir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi fonksiyon türü uyar? Bağlamdan gerekçelendir. a) bir mum yanarak eriyor &nbsp; b) bir fren mesafesi &nbsp; c) sıcak çay oda sıcaklığına kadar soğuyor &nbsp; d) sabit faiz oranlı bir kredi</p></div>
+            <div class="b-sol"><p>a) doğrusal, saatte aynı miktarda mum &nbsp; b) ikinci dereceden, $s \sim v^2$ &nbsp; c) sıcaklık farkı için üstel, fark dakikada aynı çarpanla azalır &nbsp; d) üstel, sabit bir çarpanla büyüme</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>CAS ile $(1;\ 2{,}1)$, $(2;\ 3{,}9)$, $(3;\ 6{,}2)$, $(4;\ 7{,}8)$ için regresyon doğrusunu ve $R^2$'yi bul. Doğru $x = 10$ için ne tahmin eder?</p></div>
+            <div class="b-sol"><p>$y = 1{,}94x + 0{,}15$, $R^2 \approx 0{,}996$. $x = 10$ için: 19,55; dikkatle, çünkü 10 ölçüm değerlerinin çok dışında.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Dünya nüfusu (milyar): 1950: 2,5; 1970: 3,7; 1990: 5,32; 2010: 6,99; 2020: 7,84 ve aradaki yıllar etkileşimli araçta. $x$ = 1950'den bu yana geçen yıl olmak üzere üstel ve doğrusal bir regresyon bul.
+                Bunların 2050 tahminlerini Birleşmiş Milletler'in yaklaşık 9,7 milyarlık öngörüsüyle karşılaştır.</p></div>
+            <div class="b-sol"><p>Üstel (sekiz değerin hepsiyle): $y \approx 2{,}61 \cdot 1{,}0167^x$, 2050 için yaklaşık 13,7 milyar. Doğrusal: $y \approx 0{,}078x + 2{,}27$, 2050 için yaklaşık 10,1 milyar.
+                Büyüme hızı on yıllardır düşüyor, üstel fonksiyon çok fazla tahmin ediyor. Eğrilerin hiçbiri gelişmenin nedenlerini bilmez.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Fren mesafeleri için tepe noktası orijinde olan $y = ax^2$ parabolü de uyar. $a$'yı Örnek 4'teki formülü $y = a \cdot x^2$'ye uyarlayarak bul ve 150 km/h tahminini karşılaştır.</p></div>
+            <div class="b-sol"><p>$u_i = x_i^2$ ile bu, $u$'ya göre orijinden geçen bir doğrudur: $a = \tfrac{\sum x_i^2 y_i}{\sum x_i^4} \approx 0{,}00998$. Tahmin $0{,}00998 \cdot 150^2 \approx 225$ m, neredeyse tam ikinci dereceden regresyon kadar.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>En küçük kareler anlamında $y_1, \ldots, y_n$ ölçüm değerlerine en iyi uyan sabit $c$ hangisidir? $S(c) = \sum (y_i - c)^2$'nin türeviyle ispatla.</p></div>
+            <div class="b-sol"><p>$S'(c) = -2 \sum (y_i - c) = -2\left(\sum y_i - nc\right) = 0 \iff c = \tfrac1n \sum y_i = \bar{y}$ ve $S''(c) = 2n > 0$. Ortalama en iyi sabittir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2,214" data-tol="0.001" data-ph="m ="><p class="b-q-text">$(1, 2)$, $(2, 4)$, $(3, 7)$ için orijinden geçen en iyi doğrunun $m$'sini bul (virgülden sonra üç basamak).</p><div class="b-sol"><p>$\tfrac{2 + 8 + 21}{14} = \tfrac{31}{14} \approx 2{,}214$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="c ="><p class="b-q-text">En küçük kareler anlamında 3, 5 ve 10 değerlerine en iyi uyan sabit hangisidir?</p><div class="b-sol"><p>Ortalama: 6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Bir regresyon $R^2 = 0{,}99$ veriyor. Bundan ne çıkar?</p><div class="b-mc"><button>Model kesinlikle doğrudur.</button><button>Noktalar eğriye çok yakındır.</button><button>Çok dışarıdaki tahminler güvenilirdir.</button></div><div class="b-sol"><p>Yalnızca noktaların eğriye yakınlığı. $R^2$, model ve dış değer kestirimi hakkında hiçbir şey söylemez.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Tepe noktası $T(2, -1)$ olan ve $(0, 3)$'ten geçen ikinci dereceden fonksiyonu bul.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 - 1$, $f(0) = 4a - 1 = 3 \Rightarrow a = 1$. $f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Üçüncü dereceden bir fonksiyon orijine göre simetrik, $x = 1$'de bir ekstremum yeri var ve $(2, 4)$'ten geçiyor. Fonksiyonu bul ve $x = 1$'deki ekstremumun türünü belirt.</p></div>
+            <div class="b-sol"><p>$f(x) = ax^3 + cx$: $3a + c = 0$, $8a + 2c = 4$, yani $2a = 4$, $a = 2$, $c = -6$: $f(x) = 2x^3 - 6x$. $f''(1) = 12 > 0$: yerel minimum noktası $D(1, -4)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>11. sınıfla ilişkilendir:</b> $(0, 1)$, $(1, 0)$, $(-1, 4)$ ve $(2, 7)$'den geçen üçüncü dereceden bir fonksiyonun denklem sistemini matris olarak yaz ve Gauss eleme yöntemiyle ya da CAS ile çöz.</p></div>
+            <div class="b-sol"><p>$(a, b, c, d)$ için $\left(\begin{array}{cccc|c} 0 & 0 & 0 & 1 & 1 \\ 1 & 1 & 1 & 1 & 0 \\ -1 & 1 & -1 & 1 & 4 \\ 8 & 4 & 2 & 1 & 7 \end{array}\right)$. Çözüm $f(x) = x^3 + x^2 - 3x + 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Dördüncü dereceden bir fonksiyonun koşul probleminde biri yalnızca dört koşul veriyor. Bu durumda sonsuz çok çözüm olduğunu gerekçelendir ve bir simetrinin bilinmeyen sayısını nasıl azaltabileceğini açıkla.</p></div>
+            <div class="b-sol"><p>Beş katsayı, ama yalnızca dört denklem: Bir katsayı serbestçe seçilebilir, sistemin bir çözüm ailesi vardır. Grafik $y$ eksenine göre simetrikse $b$ ve $d$ düşer ($f(x) = ax^4 + cx^2 + e$), o zaman üç koşul yeter.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Gauss, Ceres'i buluyor" data-toc-k="X" data-toc-short="Ceres">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Gauss kaybolan bir gezegeni nasıl yeniden buldu</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1 Ocak 1801'de Giuseppe Piazzi, Palermo'da yıldızların arasında hareket eden sönük bir ışık noktası keşfetti: bugün cüce gezegen olarak sınıflandırılan Ceres.
+                Onu yalnızca birkaç hafta gözlemleyebildi, sonra Güneş'in ışığında kayboldu. Bu kadar az ölçüm değerinden yörüngesini hesaplamak imkânsız görünüyordu.</p>
+            <p>Braunschweigli 24 yaşındaki Carl Friedrich Gauss yeni bir fikirle denedi: Tüm ölçümlerden sapmaların kareleri toplamının
+                <b>en küçük</b> olduğu yörüngeyi aradı. Onun tahminine göre Franz Xaver von Zach ve Heinrich Olbers, Ceres'i 1801/1802 yılbaşında hesaplanan yerin neredeyse tam üzerinde yeniden buldu.</p>
+            <p><b>En küçük kareler yöntemi</b> bugün hâlâ CAS'ının her regresyonunun içindedir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Carl Friedrich Gauss: “Theoria motus corporum coelestium in sectionibus conicis solem ambientium”, Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>KOŞULLAR</h4><p>Derece $n$: $n + 1$ koşul. Nokta → $f(x_0) = y_0$, ekstremum → $f'(x_0) = 0$, büküm → $f''(x_0) = 0$.</p></div>
+        <div><p>Boşluğu kapatmak: $f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>SAĞLAMA</h4><p>Bütün koşulları, ekstremumun türünü de kontrol et.</p></div>
+        <div><p>$f''(1) = -3 < 0$: gerçekten bir yerel maksimum noktası</p></div></div>
+    <div class="b-rueck"><div><h4>REGRESYON</h4><p>Türü gerekçeli seç, CAS $\sum (y_i - f(x_i))^2$'yi en küçük yapar. $R^2$'nin 1'e yakın olması: noktalar eğriye yakın, model için kanıt değil.</p></div>
+        <div><p>Fren mesafesi: ikinci dereceden, 150 km/h'te yaklaşık 224 m</p></div></div>
+    <div class="b-rueck"><div><h4>EN KÜÇÜK KARELER</h4><p>Bir optimizasyon problemi: $S'(m) = 0$, orijinden geçen en iyi doğruyu verir: $m = \tfrac{\sum x_i y_i}{\sum x_i^2}$.</p></div>
+        <div><p>En iyi sabit: ortalama</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="3" data-ph="Adet"><p class="b-q-text">Bir parabol için kaç koşul gerekir?</p><div class="b-sol"><p>$a$, $b$, $c$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">$f(x) = ax^2 + bx + c$ parabolü $(0, 0)$, $(1, 1)$ ve $(2, 4)$'ten geçiyor. $a$ kaçtır?</p><div class="b-sol"><p>Bu temel paraboldür: $a = 1$, $b = c = 0$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="c ="><p class="b-q-text">En küçük kareler anlamında 2, 4 ve 9 ölçüm değerlerine en iyi uyan sabit hangisidir?</p><div class="b-sol"><p>Ortalama $\tfrac{15}{3} = 5$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="1,571" data-tol="0.001" data-ph="m ="><p class="b-q-text">$(1, 1)$, $(2, 3)$, $(3, 5)$ için orijinden geçen en iyi doğrunun $m$'sini bul (virgülden sonra üç basamak).</p><div class="b-sol"><p>$\tfrac{1 + 6 + 15}{1 + 4 + 9} = \tfrac{22}{14} \approx 1{,}571$</p></div></div>
+            <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="b ="><p class="b-q-text">$f(x) = a \cdot \mathrm{e}^{bx}$, $(0, 5)$ ve $(1, 10)$'dan geçiyor. $b$ kaçtır (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$a = 5$, $\mathrm{e}^b = 2$, $b = \ln 2 \approx 0{,}693$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Bir regresyon $R^2 = 0{,}99$ veriyor. Bundan ne çıkar?</p><div class="b-mc"><button>Model kesinlikle doğrudur.</button><button>Noktalar eğriye çok yakındır.</button><button>Çok dışarıdaki tahminler güvenilirdir.</button></div><div class="b-sol"><p>Yalnızca noktaların eğriye yakınlığı.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KOŞULLARDAN FONKSİYONLAR</span><span class="b-lab-what">Koşullardan fonksiyon kurmak</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESYON</span><span class="b-lab-what">Ölçüm değerleri için modeller</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 12. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına (2026) göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>

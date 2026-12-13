@@ -14,10 +14,20 @@ window.BuchTR && BuchTR.add('bgy12lk', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book tr-4 mathe12lk-tr:
+        // titelbildbgy12lk: the cover of the start page (BGY 12 Leistungskurs)
+        'Titelbild: eine Verteilungsfunktion als Treppe über ihren Stäben, eine Kurve mit der Tangente, die sie im Berührpunkt ersetzt, und eine dreiseitige Pyramide mit ihrem Schwerpunkt':
+            'Kapak resmi: çubuklarının üzerinde merdiven biçiminde bir dağılım fonksiyonu, değme noktasında yerini teğetine bırakan bir eğri ve ağırlık merkeziyle bir üçgen piramit',
+        // verteilungsfunktion (lb1-2): Verteilungsfunktion = dağılım fonksiyonu, Wahrscheinlichkeitsfunktion = olasılık fonksiyonu
+        'Gesuchte Wahrscheinlichkeit': 'Aranan olasılık', 'Wahrscheinlichkeitsfunktion als Stabdiagramm': 'Çubuk grafik olarak olasılık fonksiyonu',
+        'Verteilungsfunktion als Treppenfunktion': 'Basamak fonksiyonu olarak dağılım fonksiyonu',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book tr-4 mathe12lk-tr:
+        // verteilungsfunktion: "$X$ = Anzahl Wappen bei drei Münzwürfen. Oben die …, unten die …"
+        ['Anzahl Wappen bei drei Münzwürfen', 'üç madeni para atışında tura sayısı'], ['Augenzahl eines Würfels', 'bir zarın üst yüzündeki sayı'],
+        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', '€ cinsinden kazanç (ödeme eksi 2 € oyun bedeli)'],
+        ['. Oben die Wahrscheinlichkeitsfunktion', '. Üstte olasılık fonksiyonu'], [', unten die Verteilungsfunktion', ', altta dağılım fonksiyonu'],
     ],
     rule: [
         // tr0: notation of the module, for every book
