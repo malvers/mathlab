@@ -8,7 +8,9 @@
  * - deleting sets deleted_at (a tombstone the phone takes over), undo writes the row again;
  * - writes wait in a small queue (kept in localStorage, the only thing kept there) and are retried - 5 s, then up to
  *   60 s - until the server has them; a row still waiting is never overwritten by what comes from the server;
- * - what the phone changed comes in with a pull of everything changed since the last one (on focus and every minute).
+ * - what the phone changed comes in with a pull of everything changed since the last one (on focus and every minute);
+ * - the steps per day (docfit_steps, 20261204_docfit_steps.sql) come only from the phone: the page reads them, never
+ *   writes them.
  * Health data is never cached in the browser beyond the queue of unsent writes.
  */
 (function () {
@@ -25,13 +27,15 @@
         bp: { name: 'docfit_bp', key: 'measured_at', cols: ['measured_at', 'person', 'sys', 'dia', 'pulse', 'source', 'note'] },
         glucose: { name: 'docfit_glucose', key: 'measured_at', cols: ['measured_at', 'person', 'mg_dl', 'context', 'source', 'note'] },
         // live fasts (20261121d_docfit_fast.sql): keyed by the fast's id, listed by their start
-        fast: { name: 'docfit_fast', key: 'fast_id', sort: 'started_at', cols: ['fast_id', 'person', 'started_at', 'ended_at', 'planned_days', 'note'] }
+        fast: { name: 'docfit_fast', key: 'fast_id', sort: 'started_at', cols: ['fast_id', 'person', 'started_at', 'ended_at', 'planned_days', 'note'] },
+        // the phone's steps per local calendar day ('YYYY-MM-DD'), read only - Doc's, like the stopwatch
+        steps: { name: 'docfit_steps', key: 'day', cols: ['day', 'steps'] }
     };
     const isTime = c => c === 'measured_at' || c === 'started_at' || c === 'ended_at';
     const iso = ms => new Date(ms).toISOString();
 
-    const rows = { profile: new Map(), weighing: new Map(), run: new Map(), bp: new Map(), glucose: new Map(), fast: new Map() };
-    const cursor = { profile: 0, weighing: 0, run: 0, bp: 0, glucose: 0, fast: 0 };
+    const rows = { profile: new Map(), weighing: new Map(), run: new Map(), bp: new Map(), glucose: new Map(), fast: new Map(), steps: new Map() };
+    const cursor = { profile: 0, weighing: 0, run: 0, bp: 0, glucose: 0, fast: 0, steps: 0 };
     let queue = new Map();   // 'table:key' -> { table, key, wire }
     let listeners = [], statusListeners = [];
     let busy = false, retryT = null, retryMs = 5000, status = { text: '', kind: '' };
@@ -194,11 +198,11 @@
         onChange(f) { listeners.push(f); },
         onStatus(f) { statusListeners.push(f); f(status); },
         pending: () => queue.size,
-        /** all rows of a table, newest first by their key (moments) */
+        /** all rows of a table, newest first by their key (moments, or days as 'YYYY-MM-DD') */
         list(table, filter) {
             const out = [...rows[table].values()].filter(r => !filter || filter(r));
             const k = T[table].sort || T[table].key;
-            return out.sort((a, b) => b[k] - a[k]);
+            return out.sort((a, b) => (typeof a[k] === 'string' ? (a[k] < b[k] ? 1 : a[k] > b[k] ? -1 : 0) : b[k] - a[k]));
         },
         get: (table, key) => rows[table].get(String(key)) || null,
         /** the historic fasts 2021-2024 (docfit_fasting: one generated document), null while there is none */

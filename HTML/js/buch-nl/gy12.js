@@ -14,6 +14,10 @@ window.BuchNL && BuchNL.add('gy12', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
+        // schaetzen (lb5-1): Stichprobenmittel = steekproefgemiddelde, Stichprobenvarianz = steekproefvariantie, Sollwert = streefwaarde
+        'Stichprobenumfang $n$': 'Steekproefomvang $n$',
+        // summen (lb3-2): Untersumme / Obersumme = ondersom / bovensom (the letters U_n, O_n stay as the widget draws them)
+        'Hier ist das Verfahren schon exakt.': 'Hier is de methode al exact.',
         // book nl-8 mathegy12-nl:
         // summen (lb5-2, wb5): Streifen = strook, Untersumme/Obersumme = ondersom/bovensom, Rechteck-/Trapezverfahren = rechthoek-/trapeziummethode
         'Rechtecke links': 'Rechthoeken links', 'Rechtecke rechts': 'Rechthoeken rechts', 'Rechtecke Mitte': 'Rechthoeken midden', 'Trapeze': 'Trapezia',
@@ -22,10 +26,20 @@ window.BuchNL && BuchNL.add('gy12', {
         // schaetzen (lb6): Stichprobe = steekproef, Sollwert = streefwaarde, Anlage = machine
         'Neue Stichprobe': 'Nieuwe steekproef', '+1000 Stichproben': '+1000 steekproeven', 'Anzahl': 'Aantal', 'Sollwert': 'Streefwaarde',
         'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Vulhoeveelheden van de steekproef als stippendiagram met het gemiddelde en de streefwaarde',
+        // book nl-23 mathegy12lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book nl-5 mathe13lk-nl:
+        // schaetzen
+        [' Stichproben: $\\bar{x} \\approx ', ' steekproeven: $\\bar{x} \\approx '],
+        ['$ (wahr: ', '$ (echt: '],
+        // summen
+        ['Untersumme (grün) $U_{', 'Ondersom (groen) $U_{'], ['$ · Obersumme (rot, darüber) $O_{', '$ · bovensom (rood, erboven) $O_{'],
+        ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.',
+            '$. Hoe meer stroken, hoe dichter $U_n$ en $O_n$ bij elkaar komen; hun gemeenschappelijke limiet is de integraal.'],
+        ['Rechtecke links mit $n = ', 'Rechthoeken links met $n = '], ['Rechtecke rechts mit $n = ', 'Rechthoeken rechts met $n = '],
+        ['Rechtecke Mitte mit $n = ', 'Rechthoeken midden met $n = '], ['Trapeze mit $n = ', 'Trapezia met $n = '],
         // book nl-8 mathegy12-nl:
         // summen
         ['$ · Unterschied $', '$ · verschil $'], ['Dazwischen liegt immer $', 'Daartussen ligt altijd $'],
@@ -39,10 +53,14 @@ window.BuchNL && BuchNL.add('gy12', {
         ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', 'Delen door $n$ ligt gemiddeld een factor $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ te laag.'],
         ['Die Anlage füllt im Mittel $\\mu = ', 'De machine vult gemiddeld $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml met de standaardafwijking $\\sigma = '],
         ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml af. Dat weet de controleur echter niet: ze schat beide uit de steekproef.'],
+        // book nl-23 mathegy12lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-5 mathe13lk-nl:
+        // summen: "Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $2{,}0$ kleiner."
+        [/Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor \$([^$]*)\$ kleiner\./g, 'Twee keer zoveel stroken: de fout wordt ongeveer een factor $$$1$$ kleiner.'],
         // book nl-8 mathegy12-nl:
+        // book nl-23 mathegy12lk-nl:
     ]
 });

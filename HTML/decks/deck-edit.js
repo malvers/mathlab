@@ -200,8 +200,8 @@
     return esc(part)
       .replace(/\*\*((?:[^*]|\*(?!\*))+?)\*\*/g, '<b>$1</b>')   // a lone * may sit inside: **COUNT(*)**
       .replace(/&lt;(\/?)([bius])&gt;/g, '<$1$2>')
-      .replace(/&lt;([cfmz])([1-9])&gt;/g, '<span class="$1$2">')
-      .replace(/&lt;\/[cfmz][1-9]&gt;/g, '</span>')
+      .replace(/&lt;([cfmz][1-9]|g[1-3])&gt;/g, '<span class="$1">')   // g1-g3: the cells of an aligned equation (deck.css .gleich)
+      .replace(/&lt;\/(?:[cfmz][1-9]|g[1-3])&gt;/g, '</span>')
       .replace(/&lt;emo:([a-z0-9-]+)\.(webp|png)&gt;/g, '<img class="emo" src="../svp/emo/$1.$2" alt="$1">')
       .replace(/&lt;nl&gt;/g, '<br>');                // a line break inside a line (deck_markup.py)
   }
@@ -241,7 +241,7 @@
       }
       const inner = htmlToSrc(n);
       if (!inner) return;
-      const c = kindOf(n, 'c') || kindOf(n, 'f') || kindOf(n, 'z') || kindOf(n, 'm');
+      const c = kindOf(n, 'c') || kindOf(n, 'f') || kindOf(n, 'z') || kindOf(n, 'm') || kindOf(n, 'g');
       const t = n.nodeName;
       if (!inner.trim()) out += inner;                // nothing but blanks: no tag around it
       else if (c) out += '<' + c + '>' + inner + '</' + c + '>';

@@ -37,7 +37,12 @@ from urllib.parse import urlsplit, parse_qs
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_BYTES = 5 * 1024 * 1024      # Doc: nothing big in git, above 5 MB ask him - the page downscales long before this
 EXT = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/svg+xml": "svg"}
-PIC = re.compile(r'<img class="free-pic" data-pic="([0-9a-f]{8})" src="([^"]*)" alt="" style="([^"]*)">')
+# a free picture may also wear the deck's step classes and data attributes - e.g. class="free-pic step kommt sanft"
+# data-g="2", a picture that fades in on its click (Doc, 30.11.2026: "Lass mich bitte alle Bilder editieren") -
+# a move keeps them, only the style changes
+PIC = re.compile(r'<img class="free-pic(?P<cls>(?: [a-z0-9-]+)*)"(?P<attrs>(?: data-[a-z0-9-]+="[^"]*")*?)'
+                 r' data-pic="(?P<id>[0-9a-f]{8})" src="(?P<src>[^"]*)" alt="" style="(?P<style>[^"]*)">')
+FREE = re.compile(r'<img class="free-pic[" ]')
 IMG = re.compile(r'<img\b[^>]*>')
 IMG_SRC = re.compile(r'\ssrc="([^"]*)"')
 # a generator box that holds nothing but the picture: it leaves with it (an empty .pic/.below is invisible, an empty
@@ -122,8 +127,8 @@ def _style(q):
     return style
 
 
-def _tag(pid, src, style):
-    return '<img class="free-pic" data-pic="%s" src="%s" alt="" style="%s">' % (pid, src, style)
+def _tag(pid, src, style, cls="", attrs=""):
+    return '<img class="free-pic%s"%s data-pic="%s" src="%s" alt="" style="%s">' % (cls, attrs, pid, src, style)
 
 
 def pic(q):
@@ -157,7 +162,7 @@ def pic(q):
         elif op == "free":
             src = q["src"]
             fixed = [m for m in IMG.finditer(body)
-                     if not m.group(0).startswith('<img class="free-pic"')
+                     if not FREE.match(m.group(0))
                      and (IMG_SRC.search(m.group(0)) or [None, None])[1] == src]
             n = int(q.get("n") or 0)
             if not 0 <= n < len(fixed):
@@ -180,12 +185,12 @@ def pic(q):
                 body = body[:at] + _tag(pid, src, style) + body[at:]
         else:
             pid = q["id"]
-            m = next((m for m in PIC.finditer(body) if m.group(1) == pid), None)
+            m = next((m for m in PIC.finditer(body) if m.group("id") == pid), None)
             if not m:
                 return 409, {"error": "Dieses Bild gibt es in der Datei nicht mehr – bitte neu laden."}
-            if m.group(3) != q["old"]:
+            if m.group("style") != q["old"]:
                 return 409, {"error": "Das Bild wurde inzwischen verändert – bitte neu laden."}
-            new = _tag(pid, m.group(2), style) if op == "move" else ""
+            new = _tag(pid, m.group("src"), style, m.group("cls"), m.group("attrs")) if op == "move" else ""
             body = body[:m.start()] + new + body[m.end():]
         what = {"add": "Bild eingefügt", "move": "Bild verschoben", "del": "Bild entfernt",
                 "free": "Bild entfernt" if style is None else "Bild freigestellt"}[op]   # "Rückgängig: ..."

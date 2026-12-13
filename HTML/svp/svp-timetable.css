@@ -345,6 +345,20 @@
     flex: 0 0 auto;
 }
 
+/* the coachee's class behind the surname ("24", "25", "26", "?") - small and quiet like the
+   Jahrgang on a lesson (.tt-jg), it stays with the surname when the first name gives way
+   (Doc, 03.12.2026: "dahinter, was das ist") */
+.tt-termin .tt-kl {
+    flex: 0 0 auto;
+    align-self: center;
+    font-family: Orbitron, sans-serif;
+    font-weight: 700;
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.55;
+}
+
 /* The title as a pill, cut like the test pills (.tt-pruef): our orange, filled, with navy
    letters like the Leistungstest pill (Doc, 02.11.2026: "coaching pills orangschish");
    once "war da" is ticked it turns φ green with white letters (Doc, 02.11.2026) -
@@ -450,6 +464,41 @@
         height: auto !important;
         padding: 4px 8px;
     }
+}
+
+/* --- day heads stick below the page's sticky head ------------------------
+   Doc, 08.12.2026: the band scrolls away, the page's head with its toolbar
+   stays (svp-nav.js, data-band-scroll + data-stick); the day heads stop right
+   below that block (--svp-stick-h). A sticky element only sticks to the
+   window if no ancestor is a scroll box - .tt-wrap is one (overflow-x: auto,
+   for the narrow case). So while the week fits, SvpTimetable.stickHeads()
+   sets .tt-fits and the box stops scrolling; only a grid wider than its card
+   keeps the sideways scroll (heads then ride with the plan, as before). */
+.tt-wrap.tt-fits { overflow-x: visible; }
+
+/* Only then: inside the sideways scroll box the offset would count from the
+   box's own top and push the heads down into the plan. */
+.tt-wrap.tt-fits .tt-grid > .tt-head,
+.tt-wrap.tt-fits .tt-grid > .tt-corner {
+    top: var(--svp-stick-h, 0px);
+}
+
+/* The corner stays with the day heads. It has no ground of its own (the first
+   axis label hangs half into it) - only once the row is stuck does it get the
+   card colour, so the times scrolling by vanish under it like the lessons. */
+.tt-wrap.tt-fits .tt-grid > .tt-corner {
+    position: sticky;
+    z-index: 3;
+}
+
+.tt-wrap.tt-stuck .tt-grid > .tt-corner {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+@media print {
+    .tt-grid > .tt-head,
+    .tt-grid > .tt-corner { position: static; }
 }
 
 /* --- phones: one day after another instead of a squeezed grid ------------ */

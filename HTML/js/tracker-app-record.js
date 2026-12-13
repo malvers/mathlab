@@ -12,6 +12,8 @@
             if (s !== 'recording' && _trackRedrawTimer) { clearTimeout(_trackRedrawTimer); _trackRedrawTimer = null; redrawTrack(); } // flush a pending live redraw → final track is complete at once
             if (s !== 'recording') clearLiveTail(); // pause/finish → no live bridge segment dangling off the dot
             updateDistVisibility(); // idle (& not navigating) → hide DISTANCE; recording/paused → show it
+            // step tile (js/tracker-steps.js): idle → today's steps, recording/paused → since this track's start
+            if (window.TrackerSteps) TrackerSteps.state(s, { startTime: startTime, firstTime: times && times[0], name: currentTrackName });
             const tg = $('trk-toggle'), fin = $('trk-finish'), disc = $('trk-discard');
             if (disc) disc.style.display = (s === 'paused') ? 'inline-flex' : 'none';
             if (s === 'idle') {

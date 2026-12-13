@@ -1,8 +1,9 @@
-// Grading rules for the talks (Vortraege) - ONE place for the weighting and
-// the mark scale. Read by informatik/vortraege.js (Doc's mark per talk) and
-// bewertungsmatrix.html (the summary on the Coach sheet), so the two can no
-// longer drift apart. Exposes window.svpNoten = { WEIGHT, SCALE, SCALE_NP, share,
-// combine, note, scaleOf, known, points, mark }.
+// Grading rules for the talks (Vortraege) - ONE place for the weighting,
+// the mark scale and the speaking time. Read by informatik/vortraege.js (Doc's
+// mark per talk, the time chip) and bewertungsmatrix.html (the summary on the
+// Coach sheet, the stopwatch), so the two can no longer drift apart. Exposes
+// window.svpNoten = { WEIGHT, SCALE, SCALE_NP, share, combine, note, scaleOf,
+// known, points, mark, talkTime }.
 (function () {
     'use strict';
 
@@ -76,6 +77,15 @@
         return { np: false, value: m, unit: 'Note', note: m };
     }
 
+    /* Speaking time of a talk, per plan, in minutes: perPerson for every presenter, questions once for the talk. The
+       Oberschule has shorter talks - 5 per speaker plus 5 for questions, so two talks fit into one Friday lesson and all
+       of them come before the Notenstopp OS Fri 22.01.2027 (Doc, 04.12.2026: "ja"); every other plan keeps 8 + 8. ONE
+       table for the list of talks (informatik/vortraege.js timeHtml) and the grading sheet's stopwatch
+       (bewertungsmatrix.html targetMs), so the two can never show different times - change it here only. */
+    const TALK_TIME = { informatik9: { perPerson: 5, questions: 5 } };
+    const TALK_TIME_DEFAULT = { perPerson: 8, questions: 8 };
+    function talkTime(plan) { return TALK_TIME[String(plan || '')] || TALK_TIME_DEFAULT; }
+
     window.svpNoten = { WEIGHT: WEIGHT, SCALE: SCALE, SCALE_NP: SCALE_NP, share: share, combine: combine, note: note,
-        scaleOf: scaleOf, known: known, points: points, mark: mark };
+        scaleOf: scaleOf, known: known, points: points, mark: mark, talkTime: talkTime };
 })();

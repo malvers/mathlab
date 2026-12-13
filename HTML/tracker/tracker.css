@@ -487,6 +487,31 @@ path.pos-marker.pos-shown {
 .hud-stat .cyber-num { --cc-dw: 0.85em; gap: 0.12em; } /* gap = air BETWEEN digits — slot width alone left them geklatscht on Pixel (Doc 2026-06-22) */
 .hud-stat .cyber-num .cc-dot { width: 0.42em; }
 
+/* Step tile (js/tracker-steps.js, Doc 2026-12-01: "so zum Beispiel 5,7K, weil sonst ist der Platz ein bisschen
+   eng"): a 4th, narrow tile — compact number ("999", "5,7K", "12K") over a foot + HEUTE / TOUR. Only in the
+   Android app (native Steps plugin); the browser never shows it. With four tiles the gaps share what is left of
+   the row (~290 px of tiles while recording: 100vw − 2×16 px padding − 290 px, over 3 gaps), so it stays on one
+   line down to a 320 px phone held upright. Tappable (asks for a missing permission) — the header itself is
+   pointer-events:none. */
+#hud-stats.has-steps { gap: clamp(6px, calc((100vw - 322px) / 3), 36px); }
+#steps-stat { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#steps-stat[hidden] { display: none; }
+#trk-steps {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1rem, 4.5vw, 1.4rem);   /* = STAT_SIZE of the other tiles (js/tracker-hud.js) */
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;                  /* = the digit gap of the other tiles */
+    color: var(--cfg-stat-color, var(--orange));
+    white-space: nowrap;
+}
+#trk-steps-lbl { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.steps-ico { width: 1.3em; height: 1.3em; flex: none; }
+/* very narrow phones: a little less letter-spacing on the labels so four tiles still fit */
+@media (max-width: 345px) {
+    #hud-stats.has-steps .hud-lbl { letter-spacing: 1px; }
+}
+
 /* FEAT-2: golden hour / sun position — a slim tappable line under the HUD stats. The header itself is
    pointer-events:none, so this re-enables the tap. λ-orange glow during the golden hour is a TEXT accent
    (not a button) → within the palette rules. */

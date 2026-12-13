@@ -11,6 +11,7 @@ The principle drawn here is the green/red list of Kirchenbauer et al. (ICML 2023
 tournament sampling of Google DeepMind's SynthID-Text (Nature 2024), which Claude's watermark follows.
 Every number on a figure is computed in this file, none is typed in.
 """
+import collections
 import math
 import os
 import random
@@ -662,8 +663,871 @@ def netz_lernt():
     labels = [(l[0] + GX,) + tuple(l[1:]) if l[2] != W else l for l in labels]
     return svg, labels
 
+
+# ------------------------------------------------------------- where tokens come from (before the token lab) ---
+# Doc, 30.11.2026: "die Motivation dafür, warum man Token braucht, so erst Paare, dann Dreier, dann Vierer und so
+# weiter, dass das irgendwie richtig klar wird"; 27.11.2026: "die Kids fragen immer nach: Warum, wie macht man denn
+# die Token? Wo kommen die denn her?". First one slide was all of it - "viel zu voll und zu unklar", and the mini text
+# was only a word list (Doc, 30.11.2026, evening) - now three: why tokens (tokens_warum), a real mini text and its
+# words (minitext), the counting (zaehlen). Byte-pair encoding (P. Gage 1994; R. Sennrich, B. Haddow, A. Birch 2016),
+# run here for real on the mini text Doc confirmed: every word starts as single letters, the pair of neighbours seen
+# most often becomes one new token, then everything is counted again. Its first five steps grow one token letter by
+# letter - er, ser, sser, asser, Wasser: a pair, then three, four, five, six letters - each without a tie (7, 6, 5, 4,
+# 3 times, the runner-up always one less; bpe() asserts there is no tie, zaehlen() that the steps stay these).
+BPE_MINITEXT = "Wasser macht nasser. Unser Wasser ist sauber. Besser ist Wasser."
+BPE_STEPS = 5
+BPE_SENTENCE = "Heute ist das Wetter schön"   # slide 15's sentence: one prediction per letter instead of per word
+LETTER_BG = "#E6EEF8"                       # a single letter: the light blue of .boxed (deck.css)
+NEW_BG = "#DDEBC4"                          # the token just made: S.GREEN on paper at ~25 %
+# GPT-4o's vocabulary o200k_base - the one the token lab and slide 19 cut with (Doc, 01.12.2026: "Sollte man da nicht
+# konsistent bleiben?"), counted in gpt-tokenizer 4.1.0's rank list on 01.12.2026: 199,998 tokens, the first 256 the
+# single bytes, so 199,742 merges; a few special tokens ("Text zu Ende") come on top
+O200K_BYTES, O200K_TOKENS = 256, 199998
+# the mini text at 26 px in the deck's font, measured in the deck on 01.12.2026: every word's left edge and width in the
+# picture box (the text centred) - for the colour behind each word; punctuation stays uncoloured
+MINITEXT_SIZE = 26
+MINITEXT_SPANS = [("Wasser", 19.9, 88.89), ("macht", 115.41, 76.1), ("nasser", 198.15, 76.3), ("Unser", 286, 70.98),
+                  ("Wasser", 362.71, 88.89), ("ist", 458.23, 26.94), ("sauber", 491.8, 80.08),
+                  ("Besser", 583.43, 81.48), ("ist", 671.54, 26.94), ("Wasser", 704.2, 86.98)]
+# the words' widths at 16 px, measured the same day - for the colour behind a word in the table (17 px there)
+MINITEXT_W16 = {"Wasser": 55.08, "ist": 16.58, "macht": 46.83, "nasser": 48.52, "Unser": 44.06, "sauber": 50.83,
+                "Besser": 50.52}
+# every word its own colour, the same word the same (Doc, 01.12.2026: "Warum ist auf Folie 17 Wasser gehighlightet? Und
+# ist nicht. Macht nicht, nasser. Macht die mal alle bunt."): the token lab's four and three of the deck's own (deck.css
+# --violet, --teal, --blue), light grounds on white with a full-colour rim on the letter boxes - (colour, opacity, rim);
+# spread so that no two neighbours in the text look alike
+WORD_TINTS = {"Wasser": (S.ORANGE, .46, "#D4960F"), "macht": ("#6B3FA0", .28, "#6B3FA0"),
+              "nasser": ("#14807A", .30, "#14807A"), "Unser": (S.INK, .25, S.MUTED), "ist": ("#2A6FB0", .32, "#2A6FB0"),
+              "sauber": (S.RED, .26, S.RED), "Besser": (S.GREEN, .40, S.GREEN)}   # a little stronger than the lab: a beamer pales
+
+
+def minitext_words(text=BPE_MINITEXT):
+    """The words of the text, cut at spaces and punctuation, as [(word, count)] - most frequent first, then in the
+    order they first come."""
+    words = re.findall(r"\w+", text)
+    n = collections.Counter(words)
+    return sorted(n.items(), key=lambda wn: (-wn[1], words.index(wn[0])))
+
+
+def bpe(text=None, steps=BPE_STEPS, seconds=None):
+    """Byte-pair encoding on [(word, count)]: returns the merges [(left, right, count)] and every word's pieces after
+    each step, pieces[k][word] (k = 0: single letters). A list passed as `seconds` gets each step's runner-up,
+    (left, right, count, tied) - tied: another pair has its count too (the first one seen is named)."""
+    text = text or minitext_words()
+    words = {w: list(w) for w, _ in text}
+    pieces, merges = [{w: list(p) for w, p in words.items()}], []
+    for _ in range(steps):
+        pairs = collections.Counter()
+        for w, n in text:
+            for a, b in zip(words[w], words[w][1:]):
+                pairs[a, b] += n
+        (best, count), (nxt, second) = pairs.most_common(2)
+        assert count > second, "a tie at step %d - the slide must not have to explain one" % (len(merges) + 1)
+        merges.append(best + (count,))
+        if seconds is not None:
+            seconds.append(nxt + (second, sum(1 for v in pairs.values() if v == second) > 1))
+        for w, p in words.items():
+            out, i = [], 0
+            while i < len(p):
+                if tuple(p[i:i + 2]) == best:
+                    out.append(p[i] + p[i + 1])
+                    i += 2
+                else:
+                    out.append(p[i])
+                    i += 1
+            words[w] = out
+        pieces.append({w: list(p) for w, p in words.items()})
+    return merges, pieces
+
+
+def de_int(n):
+    """50000 -> 50.000"""
+    return "{:,}".format(n).replace(",", ".")
+
+
+# BPE is greedy (Doc, 01.12.2026: "Schreib den Satz mit gierig auf Folie 18") - the deck shows it on slide C's last
+# click as a box over the veiled slide (deck.css .vorhang); the splice writes it. Sources: V. Zouhar u. a., Findings of
+# ACL 2023 (greedy BPE against the optimal merges); P. Whittington, G. Bachmann, T. Pimentel, ACL 2025 (finding the
+# best tokenisation is NP-complete)
+BPE_GIERIG = ("<b>Gierig, aber gut:</b> BPE findet nicht immer die beste Kompression – sie zu finden, wäre praktisch "
+              "unmöglich.")
+
+
+def best_tokens(text, steps):
+    """The fewest tokens any `steps` merges of neighbouring pieces can leave in the text [(word, count)] - not only
+    the greedy choice: every pair at every step, cut off where even the largest count at every remaining step could
+    not beat the best found (a merge never makes a pair more frequent than the largest one before it)."""
+    def pairs(state):
+        c = collections.Counter()
+        for (w, n), p in zip(text, state):
+            for a, b in zip(p, p[1:]):
+                c[a, b] += n
+        return c
+
+    def merge(state, pair):
+        out = []
+        for p in state:
+            o, i = [], 0
+            while i < len(p):
+                if tuple(p[i:i + 2]) == pair:
+                    o.append(p[i] + p[i + 1])
+                    i += 2
+                else:
+                    o.append(p[i])
+                    i += 1
+            out.append(tuple(o))
+        return tuple(out)
+
+    best, seen = [sum(n * len(w) for w, n in text)], set()
+
+    def search(state, k):
+        t = sum(n * len(p) for (w, n), p in zip(text, state))
+        c = pairs(state)
+        if not k or not c:
+            best[0] = min(best[0], t)
+            return
+        if t - k * max(c.values()) >= best[0] or (state, k) in seen:
+            return
+        seen.add((state, k))
+        for pair in sorted(c, key=lambda q: -c[q]):
+            search(merge(state, pair), k - 1)
+    search(tuple(tuple(w) for w, _ in text), steps)
+    return best[0]
+
+
+def _kommt(g, bis=None):
+    """A label's click group: not there before its click, fading in - and gone again from click `bis` on."""
+    k = {"g": g, "kommt": True, "sanft": True}
+    if bis is not None:
+        k["bis"] = bis
+    return k
+
+
+def _left(x0, y, w, text, style, k):
+    return (x0 + w / 2, y, w, text, style + ";text-align:left", k)
+
+
+def _chip(c, labels, x, cy, piece, k, kind, size=17, h=28, pad=6):
+    """One token as a box: "letter" light blue, "old" a token made before (light green), "new" the token just made
+    (strong green, bold). Returns its width."""
+    fill, stroke, width = {"letter": (LETTER_BG, S.MUTED, 1), "old": (GREEN_BG, S.GREEN, 1.4),
+                           "new": (NEW_BG, S.GREEN, 2.6)}[kind]
+    bw = text_width(piece, size) + 2 * pad
+    c.rect(x, cy - h / 2, bw, h, fill=fill, stroke=stroke, width=width, rx=5)
+    labels.append((x + bw / 2, cy, bw, piece, css(size, S.INK, "white-space:nowrap" + (";font-weight:700"
+                                                                                       if kind == "new" else "")), k))
+    return bw
+
+
+def _chips(c, labels, x, cy, parts, k, new=None, gap=4, **kw):
+    for p in parts:
+        x += _chip(c, labels, x, cy, p, k, "new" if p == new else "old" if len(p) > 1 else "letter", **kw) + gap
+
+
+def _group(c, g, draw, bis=None, cls="step kommt sanft"):
+    c.raw('<g class="%s"%s%s>' % (cls, ' data-g="%d"' % g if g is not None else "",
+                                  ' data-bis="%d"' % bis if bis is not None else ""))
+    draw()
+    c.raw("</g>")
+
+
+NUM = "font-family:Orbitron,Raleway,sans-serif;font-weight:700"   # numbers as on the token-lab slide
+
+
+def tokens_warum():
+    """Slide A: why tokens - whole words are too many, single letters too long, tokens lie between. One card per
+    click (groups 0-2)."""
+    c = S.Canvas(W, H)
+    labels = []
+    n_chars, n_words = len(BPE_SENTENCE), len(BPE_SENTENCE.split())
+    CW, CG, CH, Y = 256, 24, 230, 40
+    # Doc, 01.12.2026: "Genau dazwischen stimmt nicht ... die 5 Millionen ... ist ja nur Deutsch" - tokens win on both
+    # axes: a fixed vocabulary like letters, texts nearly as short as words (26 words -> 37 tokens measured, o200k)
+    cards = [(S.RED, "Ganze Wörter?", "<c2>**Unzählig viele!**</c2>",
+              "Allein im Deutschen<nl>über 5 Mio. Wortformen,<nl>dazu alle Sprachen,<nl>Namen, neue Wörter"),
+             (S.RED, "Einzelne Buchstaben?", "<c2>**Zu lang!**</c2>",
+              "„%s“<nl>%d Zeichen:<nl>%d Vorhersagen statt %d" % (BPE_SENTENCE, n_chars, n_chars, n_words)),
+             (S.GREEN, "Tokens?", "<c3>**Das Beste<nl>aus beiden!**</c3>",
+              "Fester Wortschatz<nl>wie bei Buchstaben,<nl>kaum länger als Wörter:<nl>etwa 1,4 Tokens pro Wort")]
+    for i, (col, ask, answer, body) in enumerate(cards):
+        x = i * (CW + CG)
+        _group(c, i, lambda: c.rect(x, Y, CW, CH, fill=S.PAPER, stroke=col, width=2.4, rx=12))
+        labels += [(x + CW / 2, Y + 40, CW - 20, "**%s**" % ask, css(20), _kommt(i)),
+                   (x + CW / 2, Y + 76, CW - 20, answer, css(24), _kommt(i)),
+                   (x + CW / 2, Y + (136 if "<nl>" in answer else 128), CW - 24, body, css(16, S.BODY), _kommt(i))]   # below a two-line answer
+    svg = c.svg("Drei Karten: ganze Wörter sind zu viele, einzelne Buchstaben zu lang, Tokens liegen dazwischen")
+    return svg, labels
+
+
+# ------------------------------------------------- why tokens: every piece costs a whole pass (after tokens_warum) ---
+# Doc, 02.12.2026: "Der Key ist hier wahrscheinlich das Durchrechnen, das ständige Durchrechnen, Vorwärtsrechnen,
+# Backpropagation, kostet halt viel mehr. Und auf Wortebene sind es viel zu viele und Token habe ich halt nur die
+# 200.000. Das muss rauskommen." On slide A's sentence. The numbers: GPT-3 has 175 billion weights (Brown et al.
+# 2020); a pass costs about 2 operations per weight and piece, learning about 6 - forward 2, backpropagation 4
+# (Kaplan et al. 2020, "Scaling Laws for Neural Language Models", sec. 2.1) - so learning costs about 3 passes.
+GPT3_WEIGHTS = 175 * 10 ** 9
+PASS_OPS = 2 * GPT3_WEIGHTS                 # ~350 billion operations for one piece
+LEARN_FACTOR = 6 // 2                       # forward + backpropagation: about 3 passes' worth
+WORDS_DE = "über 5 Mio."                    # German word forms, as on slide A and the token-lab slide
+
+
+def warum_tokens():
+    """Slide A2: why tokens - one piece costs one pass through the whole network (click 0), learning about three
+    (click 1); letters need many passes (2), words too many entries (3), tokens neither (4); the point in a box (5)."""
+    c = S.Canvas(W, H)
+    c.uid = "wt"                     # own marker ids: f1, f2 ... already stand in the deck, in hidden slides
+    labels = []
+    toks = TOKEN_PIECES[:5]
+    assert "".join(toks) == BPE_SENTENCE                       # "Heute ist das Wetter schön": 5 tokens, o200k
+    words = BPE_SENTENCE.split()
+    n_chars, n_words, n_tok = len(BPE_SENTENCE), len(words), len(toks)
+    assert (n_chars, n_words, n_tok) == (26, 5, 5)
+    ops = round(PASS_OPS / 10 ** 9)                            # 350 (billion)
+
+    # 0: one pass - the text so far goes through the whole network, one piece comes out
+    CY, CH = 37, 36                                            # the chips' middle and height
+    inp = " ".join(words[:-1])
+    iw = text_width(inp, 16) + 20
+    NX, NW, NH = iw + 38, 144, 78                              # the network's box
+    ox = NX + NW + 38
+    ow = text_width(words[-1], 16) + 28
+
+    def net():
+        c.rect(0, CY - CH / 2, iw, CH, fill=S.PAPER, stroke=S.MUTED, width=1.2, rx=6)
+        c.arrow(iw + 6, CY, NX - 6, CY, color=S.INK, width=1.8)
+        c.rect(NX, 0, NW, NH, fill=S.PAPER, stroke=S.INK, width=2, rx=12)
+        cols = [(NX + 34, (36, 51, 66)), (NX + NW / 2, (31, 44, 57, 70)), (NX + NW - 34, (36, 51, 66))]
+        for (xa, ya), (xb, yb) in zip(cols, cols[1:]):
+            for a in ya:
+                for b in yb:
+                    c.line(xa, a, xb, b, color=S.MUTED, width=.8, opacity=.6)
+        for x, ys in cols:
+            for y in ys:
+                c.circle(x, y, 4.2, fill=S.INK, stroke=S.PAPER, width=1.2)
+        c.arrow(NX + NW + 6, CY, ox - 6, CY, color=S.INK, width=1.8)
+        c.rect(ox, CY - CH / 2, ow, CH, fill="#FCEFCB", stroke="#D4960F", width=1.6, rx=6)   # the new piece
+    _group(c, 0, net)
+    labels += [(iw / 2, CY, iw, inp, css(16, S.INK, "white-space:nowrap"), _kommt(0)),
+               (NX + NW / 2, 15, NW, "das ganze Netz", css(13, S.MUTED, "white-space:nowrap"), _kommt(0)),
+               (ox + ow / 2, CY, ow, "<c9>·</c9>" + words[-1],
+                css(16, S.INK, "white-space:nowrap;font-weight:700"), _kommt(0))]
+    TX = ox + ow + 28                                          # the text beside the picture
+    TW = W - TX
+    labels += [_left(TX, 14, TW, "**1 Stück = 1 Durchlauf**", css(18), _kommt(0)),
+               _left(TX, 38, TW, "GPT-3: rund **%d Milliarden** Rechenschritte" % ops, css(13.5, S.BODY), _kommt(0))]
+
+    # 1: learning - the error runs back through the network (as on the perceptron slide), about 3 passes' worth
+    back = "M %s %s C %s %s, %s %s, %s %s" % (S.fmt(ox + ow / 2), CY + CH / 2 + 4, S.fmt(ox + ow / 2), NH + 34,
+                                             S.fmt(NX + NW / 2 + 40), NH + 34, S.fmt(NX + NW / 2 + 6), NH + 5)
+    _group(c, 1, lambda: c.raw('<path d="%s" fill="none" stroke="%s" stroke-width="2.2" stroke-linecap="round" '
+                               'marker-end="url(#%s)"/>' % (back, S.RED, c.arrowhead(S.RED))))
+    labels.append(_left(TX, 70, TW, "<c2>**Beim Lernen** auch rückwärts:<nl>Backpropagation, rund **%d-mal** so viel"
+                                    "</c2>" % LEARN_FACTOR, css(13.5), _kommt(1)))
+
+    # 2-4: the same sentence as letters, words and tokens - how many passes, how many operations that is (Doc,
+    # 02.12.2026: "hinter die Durchläufe noch, wie viele Milliarden Rechenoperationen das ist"), how much to choose from
+    RX, R0, RP, RH = 124, 130, 66, 30                          # chips' start, first row's middle, row pitch, height
+    VX = 622                                                   # the verdicts' column
+    rows = [("Buchstaben", [ch for ch in BPE_SENTENCE], n_chars, False, "256 zur Auswahl", True),
+            ("Wörter", words, n_words, True, "%s zur Auswahl" % WORDS_DE, False),
+            ("Tokens", toks, n_tok, True, "%s zur Auswahl" % de_int(GPT4O_VOCAB), True)]
+    for r, (name, parts, passes, p_ok, choice, c_ok) in enumerate(rows):
+        g, cy = 2 + r, R0 + r * RP
+        labels.append(_left(0, cy, RX - 8, "**%s**" % name, css(16), _kommt(g)))
+        boxes, x = [], RX
+        for i, p in enumerate(parts):
+            if r == 0:                                         # one narrow box per letter, a space as a pale dot
+                bw, gap, txt = 16.4, 1.9, (p if p != " " else "<c9>·</c9>")
+                size = 14
+            else:
+                sp = r == 2 and p.startswith(" ")
+                txt = ("<c9>·</c9>" if sp else "") + p.strip()
+                bw, gap, size = text_width(p.strip(), 16) + (26 if sp else 18), 5, 16
+            boxes.append((x, bw, r == 2 and i))
+            labels.append((x + bw / 2, cy, bw, txt, css(size, S.INK, "white-space:nowrap"), _kommt(g)))
+            x += bw + gap
+        assert x <= VX - 10, (name, x)
+
+        def draw(boxes=boxes, cy=cy, r=r):
+            for bx, bw, ti in boxes:
+                if r == 2:                                     # tokens in their colours, as on the later slides
+                    fill, fo = TOKEN_TINTS[ti % len(TOKEN_TINTS)]
+                    for f, o in ((S.PAPER, 1), (fill, fo)):
+                        c.raw('<rect x="%s" y="%s" width="%s" height="%d" rx="4" fill="%s" fill-opacity="%g"/>'
+                              % (S.fmt(bx), S.fmt(cy - RH / 2), S.fmt(bw), RH, f, o))
+                else:
+                    c.rect(bx, cy - RH / 2, bw, RH, fill=LETTER_BG if r == 0 else S.PAPER, stroke=S.MUTED,
+                           width=1, rx=4)
+        _group(c, g, draw)
+        pc = "c3" if p_ok else "c2"
+        labels += [_left(VX, cy - 19, W - VX, "<%s>**%d Durchläufe**</%s>" % (pc, passes, pc), css(16), _kommt(g)),
+                   _left(VX, cy, W - VX, "<%s>= %s Mrd. Rechenschritte</%s>" % (pc, de_int(passes * ops), pc),
+                         css(13), _kommt(g)),
+                   _left(VX, cy + 19, W - VX, ("<c3>%s</c3>" if c_ok else "<c2>%s</c2>") % choice, css(13),
+                         _kommt(g))]
+
+    # 5: the point, in a box like the BPE and the "Brei" slides (.boxed-soft.big)
+    BW, BY, BH = 600, R0 + 2 * RP + 38, 59                    # 10 px under the last verdict's bottom line
+    assert BY + BH <= 484 - WT_TOP - 6                        # past the picture box (overflow visible), over the source
+    _group(c, 5, lambda: c.raw('<rect x="%s" y="%s" width="%d" height="%d" rx="10" fill="%s" fill-opacity=".55" '
+                               'stroke="%s" stroke-width="1.2"/>' % (S.fmt((W - BW) / 2), S.fmt(BY), BW, BH, S.PAPER,
+                                                                      S.MUTED)))
+    big = lambda v: "<f2><z6>**%s**</z6></f2>" % v
+    labels += [(W / 2, BY + 15, W, "Tokens: %s Durchläufe **und** nur %s zur Auswahl"
+                % (big(n_tok), big(de_int(GPT4O_VOCAB))), css(20), _kommt(5)),
+               (W / 2, BY + 46, W, "Mit Buchstaben müsste das Netz denselben Satz %d-mal statt %d-mal durchrechnen."
+                % (n_chars, n_tok), css(13, S.MUTED), _kommt(5))]
+    # the sources, small at the bottom where a picture's source stands (deck.css .fig-source: top 484)
+    labels.append((W / 2, 484 + 7 - WT_TOP, W, "GPT-3: 175 Milliarden Gewichte (Brown u. a. 2020); ein Durchlauf "
+                   "≈ 2 Rechenschritte pro Gewicht, Lernen ≈ 6 (Kaplan u. a. 2020)", css(11, S.MUTED), _kommt(0)))
+    svg = c.svg("Warum Tokens: Jedes Stück kostet einen Durchlauf durch das ganze Netz (GPT-3: rund %d Milliarden "
+                "Rechenschritte), beim Lernen rund %d-mal so viel. „%s“ braucht als Buchstaben %d Durchläufe bei 256 "
+                "zur Auswahl, als Wörter %d Durchläufe bei %s zur Auswahl, als Tokens %d Durchläufe bei %s zur Auswahl; "
+                "das sind %s, %s und %s Milliarden Rechenschritte"
+                % (ops, LEARN_FACTOR, BPE_SENTENCE, n_chars, n_words, WORDS_DE, n_tok, de_int(GPT4O_VOCAB),
+                   de_int(n_chars * ops), de_int(n_words * ops), de_int(n_tok * ops)))
+    return svg.replace("<svg ", '<svg overflow="visible" ', 1), labels
+
+
+WT_TOP = 114                                # warum_tokens: the picture box's top in the deck (the splice writes it)
+
+
+# Slides B and C share one geometry (Doc, 01.12.2026: "dass dieser ganze große Block, der jetzt schön bunt ist, nach
+# links rutscht und auf Folie 18 genau an der Stelle erscheint. Auch den großen Satz lassen wir auf Folie 18 oben
+# bestehen"): the coloured text on its card, the words with their counts and letter boxes stand on both at the same
+# place in the same size - C starts as B ends, only the steps come in on the right. The picture box stands at MT_TOP on
+# both (the splice writes it), so the same numbers here are the same pixels there.
+MT_TOP = 134                                # picture box top on both slides, deck px (C's title has two lines)
+MT_CARD_H, MT_TEXT_Y = 50, 25               # the text's card, the middle of its line
+MT_RY, MT_RP = 76, 29                       # the first word row, row pitch
+MT_CX, MT_KX = 104, 150                     # left: the count, the letter boxes
+MT_LX = 320                                 # right: the start line and the steps (the letter boxes end at ~283)
+# the steps' columns (zaehlen) follow from widths measured in the deck (01.12.2026): "7×" 20, "vor W + a 3×" 71 at
+# 13 px, "6 Buchstaben" 96 at 15 px, "52 Tokens" 77 - and the widest step in pills; one gap between all of them (Doc,
+# 01.12.2026: "nach links und BS ausschreiben", "mach auch rechts Pillen")
+MT_GAP = 11
+MT_OP = {"+": 10, "→": 16}                  # "+" and "→" between the pills at 17 px, with MT_OPGAP on either side
+MT_OPGAP = 6
+MT_SUM = MT_RY + 6 * MT_RP + 19             # the rule above "zusammen 10 Wörter"
+MT_WORD, MT_BOX, MT_NUM = 17, 16, 15        # type: words, letters in the boxes, numbers (Orbitron)
+MT_START = "Am Anfang kennt der Computer nur Buchstaben."
+
+
+def _tint(c, x, y, w, h, word, rim=0, strength=1, rx=4):
+    """A word's colour (WORD_TINTS): white first, so it looks the same on the slide's photo as in the token lab; with
+    a rim in the word's colour for a letter box, `strength` times as strong for the token just made."""
+    col, op, edge = WORD_TINTS[word]
+    c.rect(x, y, w, h, fill=S.PAPER, rx=rx)
+    c.raw('<rect x="%s" y="%s" width="%s" height="%s" rx="%d" fill="%s" fill-opacity="%g"%s/>'
+          % (S.fmt(x), S.fmt(y), S.fmt(w), S.fmt(h), rx, col, min(.8, op * strength),
+             ' stroke="%s" stroke-width="%g"' % (edge, rim) if rim else ""))
+
+
+def _minitext_card(c, labels, g):
+    """The mini text on its white card, every word on its colour - the colours from click g on (None: always)."""
+    c.rect(-8, 0, W + 16, MT_CARD_H, fill=S.PAPER, stroke="#C9D3E3", width=1.2, rx=12)
+    y = MT_TEXT_Y - 17
+    if g is None:
+        for word, x, w in MINITEXT_SPANS:
+            _tint(c, x - 2, y, w + 4, 34, word)
+    else:
+        _group(c, g, lambda: [_tint(c, x - 2, y, w + 4, 34, word) for word, x, w in MINITEXT_SPANS])
+    labels.append((W / 2, MT_TEXT_Y, W, BPE_MINITEXT, css(MINITEXT_SIZE, S.INK, "white-space:nowrap")))
+
+
+def _word_rows(c, labels, words, k):
+    """The words of the table on their colours (k: the label's click group, None: always)."""
+    for i, (w, _) in enumerate(words):
+        labels.append(_left(0, MT_RY + i * MT_RP, 100, w, css(MT_WORD), k))
+    draw = lambda: [_tint(c, -4, MT_RY + i * MT_RP - 14, MINITEXT_W16[w] * MT_WORD / 16 + 8, 28, w)
+                    for i, (w, _) in enumerate(words)]
+    if k is None:
+        draw()
+    else:
+        _group(c, k["g"], draw)
+
+
+def _sum_line(c, labels, words, k, g=None, bis=None, cls="step kommt sanft"):
+    """The rule under the counts and "zusammen 10 Wörter"."""
+    _group(c, g, lambda: c.line(0, MT_SUM, MT_CX + 40, MT_SUM, S.MUTED, 1.2), bis=bis, cls=cls)
+    labels.append(_left(0, MT_SUM + 17, 300, "zusammen **%d** Wörter" % sum(n for _, n in words), css(MT_WORD), k))
+
+
+def _word_boxes(c, labels, y, parts, word, k, new=None):
+    """A word as its pieces, each a box in the word's colour; the piece just made one wider box, stronger, with a
+    thicker rim and bold letters (C keeps the words' colours; Doc, 01.12.2026)."""
+    x = MT_KX
+    for p in parts:
+        bw = text_width(p, MT_BOX) + 10
+        made = p == new
+        _tint(c, x, y - 12.5, bw, 25, word, rim=2.4 if made else 1.3, strength=1.9 if made else 1, rx=5)
+        labels.append((x + bw / 2, y, bw, p, css(MT_BOX, S.INK, "white-space:nowrap" + (";font-weight:700" if made
+                                                                                          else "")), k))
+        x += bw + 4
+
+
+def _pill(c, labels, x, y, p, k, new=False):
+    """A piece in a step on the right of slide C: shaped like the letter boxes on the left, but neutral (a pair is in
+    several words, the words' colours belong to the left) - light blue like a letter, the token just made strong
+    green and bold like a freshly glued box. Returns its width."""
+    bw = text_width(p, MT_BOX) + 10
+    c.rect(x, y - 12.5, bw, 25, fill=NEW_BG if new else LETTER_BG, stroke=S.GREEN if new else S.MUTED,
+           width=2.4 if new else 1.3, rx=5)
+    labels.append((x + bw / 2, y, bw, p, css(MT_BOX, S.INK, "white-space:nowrap" + (";font-weight:700" if new
+                                                                                      else "")), k))
+    return bw
+
+
+def _step_pills(c, labels, x, y, a, b, k, draw=True):
+    """[a] + [b] → [ab] from x; returns its width (draw=False: only measure)."""
+    x0 = x
+    for part, kind in ((a, 0), ("+", 1), (b, 0), ("→", 1), (a + b, 2)):
+        if kind == 1:
+            if draw:
+                labels.append((x + MT_OPGAP + MT_OP[part] / 2, y, MT_OP[part] + 4, part, css(MT_WORD, S.MUTED), k))
+            x += MT_OP[part] + 2 * MT_OPGAP
+        else:
+            x += (_pill(c, labels, x, y, part, k, new=kind == 2) if draw else text_width(part, MT_BOX) + 10)
+    return x - x0
+
+
+def minitext():
+    """Slide B: the mini text, large; click 0 gives every word its colour (the same word the same), click 1 counts its
+    words - each row in its word's colour -, click 2 turns every word into letter boxes, rimmed in that colour - where
+    the counting starts. Everything stands where slide C has it."""
+    words = minitext_words()
+    assert [w for w, _, _ in MINITEXT_SPANS] == re.findall(r"\w+", BPE_MINITEXT)
+    assert set(WORD_TINTS) == set(w for w, _ in words) == set(MINITEXT_W16)
+    c = S.Canvas(W, H)
+    labels = []
+    _minitext_card(c, labels, 0)
+    # 1: the words and how often each comes
+    _word_rows(c, labels, words, _kommt(1))
+    for i, (w, n) in enumerate(words):
+        labels.append(_left(MT_CX, MT_RY + i * MT_RP, 40, "%d×" % n, css(MT_NUM, S.INK, NUM), _kommt(1)))
+    _sum_line(c, labels, words, _kommt(1), g=1)
+    # 2: each word as its letters, and where the counting starts - on the right, where C writes its start
+    _group(c, 2, lambda: [_word_boxes(c, labels, MT_RY + i * MT_RP, list(w), w, _kommt(2))
+                          for i, (w, _) in enumerate(words)])
+    labels.append(_left(MT_LX, MT_RY, W - MT_LX, MT_START, css(16, S.MUTED) + ";white-space:nowrap", _kommt(2)))   # one line (Doc, 01.12.2026: "Buchs. hoch")
+    svg = c.svg("Mini-Text „%s“, jedes Wort in seiner Farbe, darunter seine Wörter mit ihrer Anzahl: %s, zusammen "
+                "%d Wörter, und jedes Wort als Buchstaben-Kästchen in seiner Farbe" % (
+                    BPE_MINITEXT, ", ".join("%s %d-mal" % wn for wn in words), sum(n for _, n in words)))
+    # overflow visible as on slide C (its box reaches below the picture box): the text's card and the words' colours
+    # reach a little past the box's left and right edge - unclipped on both slides, so they stay the same
+    return svg.replace("<svg ", '<svg overflow="visible" ', 1), labels
+
+
+def zaehlen():
+    """Slide C: the counting. It starts as slide B ends - the coloured text, the words with their counts and letter
+    boxes at the same place; each of clicks 0-4 is one step: the pair seen most often becomes one wider, stronger box
+    in every word that has it, the counts of those words turn green, so they add up to the step's number, and the step
+    is written down on the right with how many tokens the text has now. Click 5: letters, tokens and words side by
+    side, large (in the place of "zusammen 10 Wörter"), and GPT-4o as a small footnote (with the "?" of pop-bpe, added
+    in the deck)."""
+    words = minitext_words()
+    seconds = []
+    merges, pieces = bpe(words, seconds=seconds)
+    # the steps Doc saw and confirmed (30.11.2026) - a changed text must not change them unnoticed
+    assert [(a + b, n) for a, b, n in merges] == [("er", 7), ("ser", 6), ("sser", 5), ("asser", 4), ("Wasser", 3)]
+    # and what came second each time (Doc, 01.12.2026: "warum nicht ss? Ist doch auch drin?!" - s + s is there, it
+    # loses by one in step 2); in step 5 i + s and s + t tie at 2, i + s is named
+    assert seconds == [("s", "e", 6, False), ("s", "s", 5, False), ("a", "s", 4, False), ("W", "a", 3, False),
+                       ("i", "s", 2, True)]
+    # the compression (Doc, 30.11.2026: "Was an der Folie ja wichtig ist, welche Kompression erreiche ich da
+    # eigentlich?"): tokens in the whole text after each step, letters only - no spaces, no punctuation; and the words
+    # beside them (Doc: "10 Wörter, jetzt haben wir mehr Token. Ist ja Mist." - tokens lie between the two)
+    tokens = [sum(n * len(pieces[k][w]) for w, n in words) for k in range(len(merges) + 1)]
+    n_words = sum(n for _, n in words)
+    assert tokens[0] == len(re.findall(r"\w", BPE_MINITEXT)) == 52
+    assert all(tokens[k - 1] - tokens[k] == merges[k - 1][2] for k in range(1, len(tokens)))   # a step saves its count
+    assert tokens == [52, 45, 39, 34, 30, 27]
+    assert n_words == len(re.findall(r"\w+", BPE_MINITEXT)) == 10
+    # the vocabulary: 15 different letters at the start, one new token per step (Doc, 01.12.2026: "52 Buchstaben ist
+    # das nicht misleading? Wieviele verschiedene haben wir?") - 52 is the text's length, 15 its alphabet
+    n_alpha = len(set(re.findall(r"\w", BPE_MINITEXT)))
+    assert n_alpha == 15 and n_alpha + len(merges) == 20
+    # greedy is not always best - here it is: no other five merges leave fewer than 27 tokens (the box on the last
+    # click says so in general, Solita says it for the mini text)
+    assert best_tokens(words, len(merges)) == tokens[-1]
+    c = S.Canvas(W, H)
+    labels = []
+    g_end = len(merges)                       # the click of the point
+    # as slide B ends: the text, the words, the sum - there from the start
+    _minitext_card(c, labels, None)
+    _word_rows(c, labels, words, None)
+    _sum_line(c, labels, words, {"bis": g_end, "sanft": True}, bis=g_end, cls="sanft")
+    # state k of every word: k = 0 single letters (as on B), k = 1..5 after step k (click k - 1); each goes when the
+    # next comes. The counts: as on B at first, then green where the new token is, quiet elsewhere
+    for k in range(len(merges) + 1):
+        new = merges[k - 1][0] + merges[k - 1][1] if k else None
+        g, bis = (k - 1 if k else None), (k if k < len(merges) else None)
+        lab = _kommt(g, bis) if k else {"bis": 0, "sanft": True}
+        for i, (w, n) in enumerate(words):
+            col = S.INK if not k else S.GREEN if new in pieces[k][w] else S.MUTED
+            labels.append(_left(MT_CX, MT_RY + i * MT_RP, 40, "%d×" % n, css(MT_NUM, col, NUM), lab))
+        _group(c, g, lambda: [_word_boxes(c, labels, MT_RY + i * MT_RP, pieces[k][w], w, lab, new=new)
+                              for i, (w, _) in enumerate(words)], bis=bis,
+               cls="step kommt sanft" if k else "sanft")
+    # right, row 1 (where B says "Am Anfang ..."): the rule - a pair is two neighbouring pieces of any length, not two
+    # letters, and not first all pairs, then all threes (Doc, 01.12.2026: "Wenn wir erst Zweierpaare suchen, warum
+    # finden wir es nicht?"); row 2 the start with the text's token count, rows 3-7 one step per click: the pair, how
+    # often, the runner-up small and grey, the new token's length in letters, the text's tokens now
+    rule_w = max(_step_pills(c, labels, 0, 0, a, b, None, draw=False) for a, b, _ in merges)
+    PX = MT_LX
+    NX = PX + rule_w + MT_GAP                 # how often
+    SX = NX + 20 + MT_GAP                     # the runner-up
+    LN = SX + 71 + MT_GAP                     # the new token's length
+    TX = LN + 96 + MT_GAP                     # the text's token count
+    assert TX + 77 <= W, "52 Tokens must end inside the picture box"
+    labels += [_left(MT_LX, MT_RY, W - MT_LX, "Ein **Paar** sind zwei Nachbarstücke, egal wie lang.", css(16), None),
+               _left(MT_LX, MT_RY + MT_RP, TX - 8 - MT_LX, "Start: jeder Buchstabe ein Token", css(16, S.MUTED),
+                     None),
+               _left(TX, MT_RY + MT_RP, 30, str(tokens[0]), css(MT_NUM, S.INK, NUM), None),
+               _left(TX + 28, MT_RY + MT_RP, W - TX - 8, "Tokens", css(MT_NUM, S.INK, "white-space:nowrap"), None)]
+    for k, ((a, b, n), (sa, sb, sn, _)) in enumerate(zip(merges, seconds), 1):
+        y, g = MT_RY + (k + 1) * MT_RP, k - 1
+        _group(c, g, lambda: _step_pills(c, labels, PX, y, a, b, _kommt(g)))
+        labels += [_left(NX, y, SX - NX - 4, "%d×" % n, css(MT_NUM, S.INK, NUM), _kommt(g)),
+                   _left(SX, y, LN - SX - 4, "vor %s + %s %d×" % (sa, sb, sn), css(13, S.MUTED, "white-space:nowrap"),
+                         _kommt(g)),
+                   _left(LN, y, TX - LN - 4, "%d Buchstaben" % len(a + b), css(MT_NUM, S.MUTED, "white-space:nowrap"),
+                         _kommt(g)),
+                   # every count with its unit, all in one style (Doc, 01.12.2026: "die 52 im gleichen Stil und immer
+                   # Tokens"): the number in Orbitron like the counts, "Tokens" in the text's type 28 px after it
+                   _left(TX, y, 30, str(tokens[k]), css(MT_NUM, S.INK, NUM), _kommt(g)),
+                   _left(TX + 28, y, W - TX - 8, "Tokens", css(MT_NUM, S.INK, "white-space:nowrap"), _kommt(g))]
+    # the point of the slide: letters, tokens, words side by side - numbers as in the token lab - and the sentence
+    # under it, together in one box drawn like deck.css .boxed-soft.big (Doc, 01.12.2026: "in eine Box"); the box is
+    # as wide as the sentence (505 px at 16 px, the line above it 436, both measured in the deck) plus 20 a side, and
+    # stands 16 px under the last row's boxes and 12 px over the footnote, past the picture box's bottom (Doc,
+    # 01.12.2026: "box weiter runter") - the svg does not clip, on slide B neither
+    BW, BY, BH = 505 + 40, 279, 59
+    _group(c, g_end, lambda: c.raw('<rect x="%s" y="%d" width="%d" height="%d" rx="10" fill="%s" fill-opacity=".55" '
+                                   'stroke="%s" stroke-width="1.2"/>' % (S.fmt((W - BW) / 2), BY, BW, BH, S.PAPER,
+                                                                          S.MUTED)))
+    big = lambda v: "<f2><z6>**%d**</z6></f2>" % v
+    labels += [(W / 2, BY + 15, W, "%s Zeichen <c2>→</c2> %s Tokens <c2>←</c2> %s Wörter"   # 5 px higher: air above the subtitle (Doc, 01.12.2026: "höher")
+                % (big(tokens[0]), big(tokens[-1]), big(n_words)), css(20), _kommt(g_end)),
+               (W / 2, BY + 46, W, "Der Wortschatz wächst dafür nur von %d auf %d – ein neues Token pro Schritt."
+                % (n_alpha, n_alpha + len(merges)),
+                css(13, S.MUTED), _kommt(g_end)),   # a quiet subtitle under the punchline (Doc, 01.12.2026: "Untertitel kleiner")
+               # GPT-4o, small at the bottom where a picture's source stands (deck.css .fig-source: top 484, 10 px)
+               (W / 2, 484 + 7 - MT_TOP, W, "Ein echtes Sprachmodell macht so weiter: GPT-4o kennt rund %s Tokens."
+                % de_int(round(O200K_TOKENS, -3)), css(11, S.MUTED), _kommt(g_end))]
+    svg = c.svg("Zählen im Mini-Text, Schritt für Schritt: "
+                + ", ".join("%s + %s → %s (%d-mal, noch %d Tokens)" % (a, b, a + b, n, tokens[k + 1])
+                            for k, (a, b, n) in enumerate(merges))
+                + "; danach: " + ", ".join("%s = %s" % (w, "|".join(pieces[-1][w])) for w, _ in words)
+                + "; %d Zeichen, %d Tokens, %d Wörter; Wortschatz %d → %d" % (tokens[0], tokens[-1], n_words, n_alpha, n_alpha + len(merges)))
+    assert BY + BH <= 484 - MT_TOP - 10          # 10 px and more above the footnote
+    return svg.replace("<svg ", '<svg overflow="visible" ', 1), labels
+
+
+# ------------------------------------------------------------ a short text cut into its tokens (after zaehlen) ---
+# Doc, 30.11.2026: "Machen wir noch eine Folie danach. Wo ein kleiner Text, vielleicht so 3 Zeilen, mal zerlegt wird
+# in die Token" - "das jetzt noch farbig eingefärbt. Das ist eine gute Idee." The cut is real: o200k_base (GPT-4o,
+# Phi-4-mini) through gpt-tokenizer 4.1.0, the same encoder the token lab loads, run in the lab page on 30.11.2026. A
+# token keeps its leading space - the coloured box starts before the word, as on OpenAI's tokenizer page, so no dot
+# is needed to show it (Doc, 12.11.2026, on the lab's dot: "sieht komisch aus"). The colours: TOKEN_TINTS.
+TOKEN_PIECES = ["Heute", " ist", " das", " Wetter", " schön", ".", " Claude", " schreibt", " einen", " Text",
+                " darüber", ",", " und", " in", " den", " W", "ör", "tern", " steckt", " ein", " uns", "icht", "bares",
+                " Wasser", "zeichen", ".", " Nur", " wer", " den", " Schlüssel", " kennt", ",", " kann", " es", " nach",
+                "weisen", "."]
+# the tokens' numbers in o200k_base, in order - gpt-tokenizer 4.1.0 (the token lab's encoder), run on 02.12.2026;
+# decode() gave every number its piece and the whole text back; a mouse on a token shows its number (deck.js hoverTok)
+# (Doc, 02.12.2026: "auf Folie 20 auch einbauen, dass auf Hover das Hash kommt")
+TOKEN_IDS = [128940, 2496, 2331, 65911, 38671, 13, 97481, 114203, 6775, 4564, 50247, 11, 844, 306, 1786, 486, 2877, 1298,
+             160444, 1605, 3975, 1837, 144744, 33333, 77968, 13, 42050, 2889, 1786, 127346, 93282, 11, 6250, 878, 5547,
+             63835, 13]
+assert len(TOKEN_IDS) == len(TOKEN_PIECES)
+TOKEN_LINES = (12, 26)                    # the tokens that begin line 2 and line 3 (" und", " Nur"): one sentence-ish each
+TOKEN_SIZE = 26                           # type size of the text in px
+# advance widths at TOKEN_SIZE in the deck's font ("Deck Punkt", Raleway), measured in the deck on 30.11.2026 - svgfig
+# has no font metrics, and boxes that touch must be exactly as wide as their letters
+TOKEN_W = {"Heute": 73.4, "ist": 26.94, "das": 42.9, "Wetter": 82.17, "schön": 72.61, ".": 4.92, "Claude": 85.94,
+           "schreibt": 96.17, "einen": 66.46, "Text": 49.51, "darüber": 95.33, ",": 5.86, "und": 46.75, "in": 20.81,
+           "den": 46.57, "W": 27.19, "ör": 24.61, "tern": 48.02, "steckt": 73.07, "ein": 36.06, "uns": 43.15,
+           "icht": 43.68, "bares": 66.74, "Wasser": 89.49, "zeichen": 93.23, "Nur": 44.64, "wer": 45.05,
+           "Schlüssel": 115.15, "kennt": 67.21, "kann": 58.2, "es": 27.81, "nach": 58.76, "weisen": 84.54, " ": 6.64}
+# the tokens' colours (Doc, 01.12.2026: "mehr Farben in 19"): slide B's seven word colours - the token lab's orange,
+# green, navy-grey, red and the deck's blue, teal, violet (deck.css) - and its magenta, as (colour, opacity) on white,
+# a little stronger than in the lab for the beamer; in this order no two neighbours look alike (blue and violet, blue
+# and navy-grey, teal and green, red and magenta always stand apart), also from a line's end to the next line's start
+TOKEN_TINTS = [(S.ORANGE, .50), ("#2A6FB0", .34), (S.RED, .28), ("#14807A", .32), ("#6B3FA0", .30), (S.GREEN, .42),
+               (S.INK, .26), ("#A8246E", .26)]
+
+
+def tok_tint(i):
+    """Token i's colour for the hover box (deck.js hoverTok reads --tok-bg and --tok-rim from the label's style): its
+    tint as on the slide, the rim as in the token lab - orange darker, navy grey."""
+    col, op = TOKEN_TINTS[i % len(TOKEN_TINTS)]
+    rgb = tuple(int(col[k:k + 2], 16) for k in (1, 3, 5))
+    rim = {S.ORANGE: "#D4960F", S.INK: S.MUTED}.get(col, col)
+    return "--tok-bg:rgba(%d,%d,%d,%g);--tok-rim:%s" % (rgb + (op, rim))
+
+
+def token_words(pieces=TOKEN_PIECES):
+    """The words as a reader counts them, each as the list of its token indices: a word starts at a leading space
+    (or the text's start), the pieces after it without a space belong to it, punctuation is no word."""
+    words = []
+    for i, p in enumerate(pieces):
+        if not re.search(r"\w", p):
+            continue
+        if i == 0 or p.startswith(" ") or not words or words[-1][-1] != i - 1:
+            words.append([i])
+        else:
+            words[-1].append(i)
+    return words
+
+
+def text_in_tokens():
+    """A text of three lines, cut into its real tokens. Before the first click it reads as plain text (the boxes are
+    exactly as wide as their letters); click 0 colours every token, click 1 marks the words that are cut into several
+    pieces, click 2 counts characters, tokens and words in a box."""
+    text = "".join(TOKEN_PIECES)
+    words = token_words()
+    c = S.Canvas(W, H)
+    labels = []
+    kommt = lambda g: {"g": g, "kommt": True, "sanft": True}
+    sp, BH, Y0, LP = TOKEN_W[" "], 36, 36, 66        # space width, box height, first line's middle, line pitch
+    starts = (0,) + TOKEN_LINES + (len(TOKEN_PIECES),)
+    lines = [list(range(a, b)) for a, b in zip(starts, starts[1:])]
+    adv = lambda i: TOKEN_W[TOKEN_PIECES[i].lstrip(" ")] + (sp if TOKEN_PIECES[i].startswith(" ") else 0)
+    # the letters of the widest line centred; a line's first space hangs left of the margin, so all letters align
+    x0 = (W - max(sum(adv(i) for i in ln) - (sp if TOKEN_PIECES[ln[0]].startswith(" ") else 0) for ln in lines)) / 2
+    box = {}                                          # token -> (x of its box, x of its letters, x of its end, y)
+    for li, ln in enumerate(lines):
+        y = Y0 + li * LP
+        x = x0 - (sp if TOKEN_PIECES[ln[0]].startswith(" ") else 0)
+        for i in ln:
+            p = TOKEN_PIECES[i]
+            xl = x + (sp if p.startswith(" ") else 0)
+            box[i] = (x, xl, x + adv(i), y)
+            x += adv(i)
+    # the letters: one label per token, there from the start - side by side they read as the plain text; from click 0
+    # on (the colours) a mouse on a token shows it with its number, as on the "Brei" slide (7th item, see brei())
+    for i, p in enumerate(TOKEN_PIECES):
+        bx, xl, xe, y = box[i]
+        w = TOKEN_W[p.lstrip(" ")]
+        labels.append((xl + w / 2, y, w + 6, p.lstrip(" "), css(TOKEN_SIZE, S.INK, "white-space:nowrap;" + tok_tint(i)),
+                       None, {"tok": TOKEN_IDS[i], "sp": p.startswith(" "), "ab": 0}))
+
+    # 0: every token on its own colour, in the lab's order - a white ground first, so the tints look as in the lab and
+    # not mixed with the slide's photo; no rim (it would run into the letters), a hair of the slide between two boxes
+    def boxes():
+        for i in range(len(TOKEN_PIECES)):
+            bx, xl, xe, y = box[i]
+            fill, fo = TOKEN_TINTS[i % len(TOKEN_TINTS)]
+            for f, o in ((S.PAPER, 1), (fill, fo)):
+                c.raw('<rect x="%s" y="%s" width="%s" height="%d" rx="3" fill="%s" fill-opacity="%g"/>'
+                      % (S.fmt(bx + .7), S.fmt(y - BH / 2), S.fmt(xe - bx - 1.4), BH, f, o))
+    c.raw('<g class="step kommt sanft" data-g="0">')
+    boxes()
+    c.raw("</g>")
+
+    # 1: the words cut into several pieces - a bracket under the letters and how many tokens
+    cut = [wd for wd in words if len(wd) > 1]
+    c.raw('<g class="step kommt sanft" data-g="1">')
+    for wd in cut:
+        xa, xb, y = box[wd[0]][1], box[wd[-1]][2], box[wd[0]][3]
+        c.path("M %s %s V %s H %s V %s" % (S.fmt(xa + 1), y + BH / 2 + 2, y + BH / 2 + 7, S.fmt(xb - 1),
+                                           y + BH / 2 + 2), stroke=S.MUTED, width=1.4)
+        labels.append(((xa + xb) / 2, y + BH / 2 + 17, 120, "%d Tokens" % len(wd),
+                       css(12.5, S.MUTED, "white-space:nowrap"), kommt(1)))
+    c.raw("</g>")
+    labels.append((W / 2, 238, W, "Die meisten Wörter sind <b>ein</b> Token. Seltene und lange Wörter werden in "
+                                  "<b>Stücke</b> zerlegt.", css(16), kommt(1)))
+
+    # 2: the count in a box like the BPE and the "Brei" slides (.boxed-soft.big): characters → tokens ← words, with a
+    # quiet subtitle (Doc, 02.12.2026: "die Box ... so wie die anderen Boxen. Und auch die Pfeile und so. Und die
+    # Reihenfolge."); 14 px under the sentence, 18 px over the footnote
+    n_chars, n_tok, n_words = len(text), len(TOKEN_PIECES), len(words)
+    BW, BY, BH = 600, 262, 59
+    assert BY + BH <= H
+    _group(c, 2, lambda: c.raw('<rect x="%s" y="%d" width="%d" height="%d" rx="10" fill="%s" fill-opacity=".55" '
+                               'stroke="%s" stroke-width="1.2"/>' % (S.fmt((W - BW) / 2), BY, BW, BH, S.PAPER,
+                                                                      S.MUTED)))
+    big = lambda v: "<f2><z6>**%s**</z6></f2>" % de_int(v)
+    labels += [(W / 2, BY + 15, W, "%s Zeichen <c2>→</c2> %s Tokens <c2>←</c2> %s Wörter"
+                % (big(n_chars), big(n_tok), big(n_words)), css(20), kommt(2)),
+               (W / 2, BY + 46, W, "Das sind rund %s Tokens pro Wort." % ("%.1f" % (n_tok / n_words)).replace(".", ","),
+                css(13, S.MUTED), kommt(2))]
+    labels.append((W / 2, 346, W, "Echt zerlegt: Wortschatz o200k_base (GPT-4o, Phi-4-mini), wie im Token-Lab",
+                   css(11, S.MUTED)))
+    svg = c.svg("Der Text „%s“ in %d Tokens zerlegt, jedes Token in einem farbigen Kästchen; in mehrere Stücke "
+                "zerfallen: %s; %d Zeichen, %d Tokens, %d Wörter"
+                % (text, n_tok, ", ".join("|".join(TOKEN_PIECES[i].strip() for i in wd) for wd in cut),
+                   n_chars, n_tok, n_words))
+    return svg, labels
+
+
+# ------------------------------------------------------------------ a real text cut into its tokens (after zaehlen) ---
+# Doc, 01.12.2026: "lass uns noch einen 'realen' Text mit z. B. 200 Wörtern tokenizen ... neue Folie". The Grimms'
+# "Der süße Brei" (KHM 103) word for word as printed in 1857 (Kinder- und Haus-Märchen, Band 2, 7. Auflage, Göttingen,
+# S. 90; public domain), taken from de.wikisource.org - its spelling (gieng, wußte, Armuth, Noth) left as it is. The cut
+# is real: o200k_base (GPT-4o) through gpt-tokenizer 4.1.0, the encoder the token lab loads, run in the deck on
+# 01.12.2026; BREI_TOKEN_LENGTHS are the tokens' lengths in characters, in order (their ids would need the vocabulary
+# to be read back). BREI_W: every piece's advance width at 15 px in the deck's font, measured the same day.
+BREI_SOURCE = ("https://de.wikisource.org/wiki/Der_s%C3%BC%C3%9Fe_Brei_(1857)",
+               "Text: Brüder Grimm, Kinder- und Haus-Märchen Bd. 2, 1857, S. 90 (gemeinfrei), de.wikisource.org – "
+               "Tokens: o200k_base (GPT-4o) wie im Token-Lab")
+GPT4O_VOCAB = round(O200K_TOKENS, -3)       # "rund 200.000" (the token-lab slide counts Phi-4-mini's 200.064)
+BREI_TEXT = ("Es war einmal ein armes frommes Mädchen, das lebte mit seiner Mutter allein, und sie hatten nichts "
+             "mehr zu essen. Da gieng das Kind hinaus in den Wald, und begegnete ihm da eine alte Frau, die wußte "
+             "seinen Jammer schon und schenkte ihm ein Töpfchen, zu dem sollt es sagen „Töpfchen, koche,“ so "
+             "kochte es guten süßen Hirsenbrei, und wenn es sagte „Töpfchen, steh,“ so hörte es wieder auf zu "
+             "kochen. Das Mädchen brachte den Topf seiner Mutter heim, und nun waren sie ihrer Armuth und ihres "
+             "Hungers ledig und aßen süßen Brei so oft sie wollten. Auf eine Zeit war das Mädchen ausgegangen, da "
+             "sprach die Mutter „Töpfchen, koche,“ da kocht es, und sie ißt sich satt; nun will sie daß das "
+             "Töpfchen wieder aufhören soll, aber sie weiß das Wort nicht. Also kocht es fort, und der Brei steigt"
+             " über den Rand hinaus und kocht immer zu, die Küche und das ganze Haus voll, und das zweite Haus und"
+             " dann die Straße, als wollts die ganze Welt satt machen, und ist die größte Noth, und kein Mensch "
+             "weiß sich da zu helfen. Endlich, wie nur noch ein einziges Haus übrig ist, da kommt das Kind heim, "
+             "und spricht nur „Töpfchen, steh,“ da steht es und hört auf zu kochen; und wer wieder in die Stadt "
+             "wollte, der mußte sich durchessen.")
+BREI_TOKEN_LENGTHS = [
+    2, 4, 7, 4, 6, 5, 3, 8, 1, 4, 4, 2, 4, 7, 7, 7, 1, 4, 4, 7, 7, 5, 3, 6, 1, 3, 2, 3, 1, 4, 5, 7, 3, 4, 5, 1, 4, 6,
+    4, 4, 3, 5, 5, 5, 1, 4, 3, 3, 7, 4, 3, 6, 4, 6, 3, 4, 4, 2, 3, 4, 1, 3, 4, 5, 1, 3, 6, 2, 1, 3, 4, 1, 2, 4, 2, 3,
+    3, 4, 3, 6, 3, 3, 4, 3, 3, 1, 1, 4, 5, 3, 6, 2, 1, 3, 4, 1, 5, 2, 3, 4, 2, 3, 7, 4, 3, 3, 4, 1, 4, 8, 8, 4, 4, 1,
+    7, 7, 5, 1, 4, 4, 6, 4, 6, 4, 3, 4, 6, 5, 3, 4, 2, 4, 2, 3, 3, 3, 4, 1, 3, 4, 4, 8, 1, 4, 5, 5, 4, 4, 8, 6, 6, 1,
+    3, 7, 4, 7, 2, 1, 3, 4, 1, 2, 4, 2, 3, 3, 3, 3, 1, 4, 4, 2, 2, 5, 5, 1, 4, 5, 4, 4, 4, 2, 3, 4, 7, 4, 1, 4, 5, 1,
+    5, 4, 5, 4, 5, 6, 1, 5, 3, 3, 3, 5, 1, 4, 4, 4, 1, 7, 5, 4, 5, 7, 4, 3, 3, 6, 3, 1, 4, 6, 4, 4, 6, 5, 5, 1, 4, 4,
+    7, 5, 4, 5, 4, 7, 1, 4, 5, 2, 4, 6, 5, 5, 7, 1, 4, 4, 4, 7, 2, 3, 1, 4, 5, 7, 5, 5, 3, 3, 7, 1, 4, 4, 1, 4, 4, 5,
+    4, 7, 2, 5, 2, 4, 4, 1, 3, 6, 4, 5, 5, 1, 4, 8, 4, 2, 1, 3, 4, 1, 5, 2, 3, 6, 3, 4, 5, 4, 3, 3, 4, 1, 4, 4, 7, 3,
+    4, 6, 7, 1, 4, 4, 2, 5, 6, 5, 1]
+BREI_W = {
+    " ": 3.84, ",": 3.38, ",“": 6.71, ".": 2.84, ";": 3.09, "Also": 30.4, "Arm": 29.2, "Auf": 23.83, "Bre": 23.82,
+    "Da": 18.84, "Das": 26.09, "End": 27.12, "Es": 16.35, "Frau": 30.58, "Haus": 35.33, "Hir": 19.61, "Hung": 37.98,
+    "Jam": 29.07, "Kind": 30.98, "Küche": 44.06, "Mensch": 54.8, "Mutter": 46.05, "Mädchen": 65.1, "N": 11.58,
+    "Rand": 35.92, "Stadt": 36.53, "Straße": 44.48, "T": 9.15, "Top": 25.66, "Wald": 36.48, "Welt": 32.59,
+    "Wort": 33.91, "Zeit": 26.29, "a": 8.18, "aber": 31.51, "allein": 37.14, "als": 19.51, "alte": 25.95,
+    "armes": 43.28, "auf": 22.04, "ausge": 42.4, "begeg": 45.39, "brachte": 53.27, "bre": 23.09, "brig": 27.06,
+    "chen": 34.52, "cht": 21.94, "chte": 30.6, "da": 17.51, "dann": 34.98, "das": 24.75, "daß": 25.77, "dem": 31.91,
+    "den": 26.87, "der": 23.4, "die": 21.39, "durch": 40.24, "ein": 20.8, "eine": 29.61, "einmal": 46.85,
+    "einzig": 40.71, "ers": 21.31, "es": 16.05, "essen": 40.83, "f": 4.95, "fort": 23.94, "from": 32.7, "g": 9.27,
+    "gangen": 52.99, "ganze": 42.2, "größte": 45.09, "guten": 40.61, "h": 8.74, "hatten": 44.33, "heim": 34.59,
+    "helfen": 43.87, "hinaus": 45.08, "hör": 22.94, "hört": 27.97, "i": 3.27, "ien": 20.8, "ig": 12.54, "ihm": 25.8,
+    "ihrer": 31.1, "ihres": 33.08, "immer": 44.91, "in": 12.01, "ist": 15.54, "k": 7.95, "kein": 28.35, "ko": 16.48,
+    "kommt": 49.01, "kte": 21.65, "leb": 22.14, "led": 22.2, "lich": 24.33, "machen": 56.48, "mehr": 36.6,
+    "mer": 27.86, "mes": 29.84, "mit": 22.09, "muß": 30.96, "nete": 31.16, "nicht": 33.94, "nichts": 41.19,
+    "noch": 34.65, "nun": 26.39, "nur": 22.91, "oche": 34.71, "oft": 18.78, "oth": 22.59, "sagen": 42.23,
+    "sagte": 38.39, "satt": 25.42, "schen": 41.77, "schon": 41.9, "seinen": 45.59, "seiner": 42.12, "sen": 24.79,
+    "sich": 27.49, "sie": 19.31, "so": 16.18, "soll": 24.34, "sprach": 46.9, "spricht": 46.97, "steh": 29.69,
+    "steht": 34.64, "steigt": 38.51, "sü": 16.16, "t": 5.03, "te": 13.7, "ts": 12.27, "und": 26.98, "uth": 22.68,
+    "voll": 24.82, "war": 25.45, "waren": 42.75, "weiß": 32.25, "wenn": 38.2, "wer": 25.99, "wie": 24.27,
+    "wieder": 47.66, "will": 23.62, "woll": 29.01, "wollte": 42.7, "wollten": 51.45, "wu": 21.1, "zu": 16.28,
+    "zweite": 45.05, "ßen": 25.8, "ßt": 13.2, "ßte": 21.87, "öpf": 23.01, "ören": 31.5, "ü": 8.91, "über": 32.23,
+    "„": 5.16}
+
+
+# the tokens' numbers in o200k_base, in order - from the same encoder the same day; decode(ids) gave the text back
+# exactly and every number its piece (checked in the deck); a mouse on a token shows its number (deck.js hoverTok)
+BREI_TOKEN_IDS = [
+    9960, 3656, 27192, 1605, 124534, 591, 4613, 70469, 11, 2331, 17092, 411, 2403, 26438, 65088, 65718, 11, 844,
+    5301, 42900, 30401, 8425, 2434, 111533, 13, 12345, 329, 847, 70, 2331, 14907, 54829, 306, 1786, 57653, 11, 844,
+    164756, 53691, 27520, 1033, 4047, 51195, 38349, 11, 1076, 40077, 170074, 30014, 26124, 1159, 12097, 844, 124336,
+    15086, 27520, 1605, 353, 164082, 3184, 11, 2434, 2019, 9765, 83, 878, 38683, 4896, 51, 164082, 3184, 11, 372,
+    13210, 57168, 813, 3194, 13359, 878, 50747, 20745, 11724, 69426, 8244, 9945, 72, 11, 844, 10032, 878, 48098,
+    4896, 51, 164082, 3184, 11, 178645, 57168, 813, 90308, 411, 878, 11809, 2933, 2434, 3194, 3184, 13, 9286, 70469,
+    146581, 1786, 8022, 69, 26438, 65088, 52779, 11, 844, 14751, 14936, 5301, 28206, 21709, 1239, 844, 88601, 48726,
+    409, 8920, 343, 844, 261, 11724, 20745, 11724, 13014, 72, 813, 26716, 5301, 127865, 13, 11050, 4047, 13383, 3656,
+    2331, 70469, 35302, 92254, 11, 1033, 135815, 1076, 65088, 4896, 51, 164082, 3184, 11, 372, 13210, 57168, 1033,
+    3194, 3487, 878, 11, 844, 5301, 575, 62918, 3660, 77119, 26, 14751, 738, 5301, 53049, 2331, 353, 164082, 3184,
+    11809, 2933, 71, 34424, 9765, 11, 8267, 5301, 39240, 2331, 63983, 3559, 13, 8820, 3194, 3487, 878, 8024, 11, 844,
+    1227, 13014, 72, 147142, 5469, 1786, 42375, 54829, 844, 3194, 3487, 11706, 2434, 11, 1076, 79069, 844, 2331,
+    50312, 28511, 29024, 11, 844, 2331, 67871, 28511, 844, 10632, 1076, 71184, 11, 3075, 39196, 1561, 1076, 50312,
+    23079, 77119, 19070, 11, 844, 2496, 1076, 102433, 478, 1661, 11, 844, 26151, 65106, 39240, 3660, 1033, 2434,
+    46560, 13, 6437, 2593, 11, 5700, 6866, 7364, 1605, 69192, 268, 28511, 3318, 70175, 2496, 11, 1033, 25420, 2331,
+    14907, 52779, 11, 844, 98845, 6866, 4896, 51, 164082, 3184, 11, 178645, 57168, 1033, 27717, 878, 844, 135341,
+    2933, 2434, 3194, 3184, 26, 844, 2889, 11809, 306, 1076, 24643, 53087, 11, 1227, 109450, 411, 3660, 8787, 21222,
+    13]
+
+def brei_pieces():
+    """The tale as its tokens, each with its leading space."""
+    out, i = [], 0
+    for n in BREI_TOKEN_LENGTHS:
+        out.append(BREI_TEXT[i:i + n])
+        i += n
+    assert "".join(out) == BREI_TEXT and len(out) == len(BREI_TOKEN_IDS) == 315
+    same = {}
+    for piece, n in zip(out, BREI_TOKEN_IDS):           # one piece, one number - and no number for two pieces
+        assert same.setdefault(piece, n) == n
+    assert len(set(same.values())) == len(same)
+    return out
+
+
+def brei():
+    """A real text of 222 words cut into its tokens: before the first click it reads as plain text (each token a label
+    exactly as wide as its letters, lines broken between words), click 0 colours every token in the token lab's colours,
+    click 1 counts letters, tokens and words in a box drawn like slide C's."""
+    P = brei_pieces()
+    sp, size, BH0, Y0, LP = BREI_W[" "], 15, 21, 12, 23      # space, type size, colour box height, first line, pitch
+    # the counts, as on slide C: letters only (no spaces, no punctuation), words as runs of letters
+    n_chars, n_words, n_tok = len(re.findall(r"\w", BREI_TEXT)), len(re.findall(r"\w+", BREI_TEXT)), len(P)
+    assert (n_chars, n_tok, n_words) == (946, 315, 222)
+    ratio = n_tok / n_words
+    assert round(ratio, 1) == 1.4
+    # lines broken between words: a word is a token with a leading space and the pieces after it
+    units = []
+    for i, p in enumerate(P):
+        if i == 0 or p.startswith(" "):
+            units.append([i])
+        else:
+            units[-1].append(i)
+    adv = lambda i: BREI_W[P[i].lstrip(" ")] + (sp if P[i].startswith(" ") else 0)
+    lines, x = [[]], 0
+    for u in units:
+        a, lead = sum(adv(i) for i in u), sp if P[u[0]].startswith(" ") else 0
+        if lines[-1] and x + a > W:
+            lines.append([])
+            x = 0
+        x += a - (0 if lines[-1] else lead)
+        lines[-1] += u
+    assert len(lines) == 11
+    c = S.Canvas(W, H)
+    labels = []
+    box = {}
+    for li, ln in enumerate(lines):
+        y = Y0 + li * LP
+        x = -(sp if P[ln[0]].startswith(" ") else 0)            # a line's first space hangs left of the margin
+        for i in ln:
+            box[i] = (x, x + (sp if P[i].startswith(" ") else 0), x + adv(i), y)
+            x += adv(i)
+    # each token's letters as a label; its 7th item is the token for the hover box (the splice writes data-tok,
+    # data-tok-sp for a leading space, data-ab="0": only once the colours are there), its colour rides in the style
+    for i, p in enumerate(P):
+        bx, xl, xe, y = box[i]
+        w = BREI_W[p.lstrip(" ")]
+        labels.append((xl + w / 2, y, w + 6, p.lstrip(" "), css(size, S.INK, "white-space:nowrap;" + tok_tint(i)), None,
+                       {"tok": BREI_TOKEN_IDS[i], "sp": p.startswith(" "), "ab": 0}))
+
+    def colours():
+        for i in range(len(P)):
+            bx, xl, xe, y = box[i]
+            fill, fo = TOKEN_TINTS[i % len(TOKEN_TINTS)]
+            for f, o in ((S.PAPER, 1), (fill, fo)):
+                c.raw('<rect x="%s" y="%s" width="%s" height="%d" rx="2" fill="%s" fill-opacity="%g"/>'
+                      % (S.fmt(bx + .5), S.fmt(y - BH0 / 2), S.fmt(xe - bx - 1), BH0, f, o))
+    _group(c, 0, colours)
+    # 1: the count, in a box like slide C's (.boxed-soft.big), 16 px under the text
+    BW, BY, BH = 600, Y0 + (len(lines) - 1) * LP + BH0 / 2 + 16, 59
+    assert BY + BH <= H
+    _group(c, 1, lambda: c.raw('<rect x="%s" y="%s" width="%d" height="%d" rx="10" fill="%s" fill-opacity=".55" '
+                               'stroke="%s" stroke-width="1.2"/>' % (S.fmt((W - BW) / 2), S.fmt(BY), BW, BH, S.PAPER,
+                                                                      S.MUTED)))
+    big = lambda v: "<f2><z6>**%d**</z6></f2>" % v
+    labels += [(W / 2, BY + 15, W, "%s Zeichen <c2>→</c2> %s Tokens <c2>←</c2> %s Wörter"
+                % (big(n_chars), big(n_tok), big(n_words)), css(20), _kommt(1)),
+               (W / 2, BY + 46, W, "Das sind nur rund %s Tokens pro Wort; GPT-4o kennt dafür rund %s Tokens."
+                % (("%.1f" % ratio).replace(".", ","), de_int(GPT4O_VOCAB)), css(13, S.MUTED), _kommt(1))]
+    svg = c.svg("Das Märchen „Der süße Brei“ der Brüder Grimm in %d Tokens zerlegt, jedes Token in einem farbigen "
+                "Kästchen; %d Zeichen, %d Tokens, %d Wörter" % (n_tok, n_chars, n_tok, n_words))
+    return svg, labels
+
+
 if __name__ == "__main__":
     fn = globals().get(sys.argv[1] if len(sys.argv) > 1 else "")
     if not fn:
-        sys.exit("usage: wasserzeichen_svg.py spielraum|schluessel|bonus|satz|glocke|turnier")
+        sys.exit("usage: wasserzeichen_svg.py spielraum|schluessel|bonus|satz|glocke|turnier|tokens_warum|warum_tokens|minitext|zaehlen|text_in_tokens|brei")
     print(fn()[0])

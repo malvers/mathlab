@@ -44,6 +44,10 @@ window.BuchNL && BuchNL.add('finanz', {
         'Zinsen (Kapital am Jahresende)': 'rente (kapitaal aan het eind van het jaar)',
         'Zinsen &nbsp;': 'rente &nbsp;',
         'Tilgung (zusammen: die Rate)': 'aflossing (samen: het termijnbedrag)',
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-20 mathegy10-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs finanz/*)
@@ -66,6 +70,10 @@ window.BuchNL && BuchNL.add('finanz', {
         [' · erste Rate ', ' · eerste termijn '],
         [', letzte Rate ', ', laatste termijn '],
         ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'Het termijnbedrag daalt, omdat de restschuld en daarmee de rente daalt. Rente in totaal: <b>'],
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-20 mathegy10-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -78,5 +86,9 @@ window.BuchNL && BuchNL.add('finanz', {
         // book nl-6 mathefos11-nl:
         // slider values: "20 J." → "20 jaar"
         [/^(\d+) J\.$/, '$1 jaar'],
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-20 mathegy10-nl:
     ]
 });

@@ -145,6 +145,15 @@ html.svp-light tr.detail-row li::marker { color: rgb(30, 60, 120); }
    (svp-plan-mitschrift.js): same letters as "Inhalt", never underlined, a small arrow behind it. */
 .sub-tab.sub-mitschrift { border-bottom-color: transparent; gap: 5px; }
 .sub-mitschrift svg { width: 8px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+/* The phone is recording a lesson of this week: a red dot pulses in front of "Notizen" (Doc, 06.11.2026). */
+.sub-mitschrift.is-live::before {
+    content: '';
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ypsilon, rgb(176, 36, 24));
+    animation: sub-live 1.6s ease-in-out infinite;
+}
+@keyframes sub-live { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .sub-mitschrift.is-live::before { animation: none; } }
 
 /* Stift am rechten Ende der Materialzeile (Doc, 09.09.2026): schaltet die
    ganze Wochenzeile ins Bearbeiten. margin-left:auto schiebt ihn ans Ende der

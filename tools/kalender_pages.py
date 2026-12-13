@@ -36,6 +36,8 @@ FILES = {
     # the app's own icon (Material "event"), see kalender/icons/icon.svg
     'kalender/icons/icon.svg': 'icons/icon.svg',
     'kalender/icons/favicon.svg': 'icons/favicon.svg',          # the tab icon, cut to fill its square
+    'kalender/icons/tab-icon.svg': 'icons/tab-icon.svg',        # the tab icon: symbol only, transparent (09.12.2026)
+    'kalender/icons/tab-icon-32.png': 'icons/tab-icon-32.png',  # its bitmap twin for browsers without SVG favicons
     'kalender/icons/apple-touch-icon.png': 'icons/apple-touch-icon.png',
     'kalender/icons/app-192.png': 'icons/app-192.png',
     'kalender/icons/app-512.png': 'icons/app-512.png',

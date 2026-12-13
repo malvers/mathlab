@@ -72,6 +72,38 @@ final class FitnessScore {
     }
 
     /**
+     * The mean of several scores (the average bar over the fitness card's course), as shown: to one decimal, so the
+     * number, the word and the lit part of the bar always agree. NaN for none.
+     */
+    static double mean(java.util.List<History.Point> scores) {
+        if (scores == null || scores.isEmpty()) return Double.NaN;
+        double sum = 0;
+        for (History.Point p : scores) sum += p.value;
+        return tenth(sum / scores.size());
+    }
+
+    /** The whole score a mean stands for (7,5 -> 8), for its word; 0 for none. */
+    static int rounded(double mean) {
+        if (Double.isNaN(mean) || mean < 1) return 0;
+        return (int) Math.min(10, Math.floor(tenth(mean) + 0.5));
+    }
+
+    /** A score as a chart writes it: whole ones bare ("8"), a mean with its decimal ("7,4"). */
+    static String number(double v) {
+        double t = tenth(v);
+        return t == Math.rint(t) ? String.format(Locale.GERMANY, "%.0f", t) : String.format(Locale.GERMANY, "%.1f", t);
+    }
+
+    /**
+     * The mean as the average bar writes it, like the card's "8 fit" (Doc, 09.12.2026: "die Bar ... als Durchschnitt
+     * von allen"): "Ø 7,4 fit" - always one decimal, the word of the whole score it stands for; "" for none.
+     */
+    static String meanLabel(double mean) {
+        int r = rounded(mean);
+        return r == 0 ? "" : "Ø " + String.format(Locale.GERMANY, "%.1f", tenth(mean)) + " " + word(r);
+    }
+
+    /**
      * Where the bands start for one sex and age group, in % body fat. {@code lean} is Gallagher's lower healthy limit
      * (the body fat that goes with BMI 18.5): men 20-39 / 40-59 / 60-79 from 8 / 11 / 13 %, women 21 / 23 / 24 % - the
      * start of the green band in the tile (Ranges.fat) and of the score's top band.

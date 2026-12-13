@@ -86,11 +86,14 @@
             + '„trag morgen 15 Uhr Zahnarzt ein", „mach Freitag 12 Uhr Mittagessen mit Anna", „erinnere mich am 3. Juli an X". '
             + 'Gib „start" als ISO-8601 in LOKALER Zeit (Europe/Berlin) an, z.B. "2026-06-25T15:00:00"; das heutige Datum '
             + 'steht im System-Kontext, löse „morgen/nächsten Dienstag" daraus auf. Endzeit nur, wenn genannt (sonst 1 Stunde). '
-            + 'Ganztägig: allDay=true und „start" als Datum "YYYY-MM-DD". Lege NUR auf klare Bitte an; bei Unklarheit (Datum/Zeit) frage kurz nach.',
+            + 'Ganztägig: allDay=true und „start" als Datum "YYYY-MM-DD". Lege NUR auf klare Bitte an; bei Unklarheit (Datum/Zeit) frage kurz nach. '
+            + 'Bittet Doc, an etwas ERINNERT zu werden („erinnere mich an X", „erinnere mich daran, dass …"), setze IMMER reminder=true '
+            + 'und gib als Titel nur X an — der Titel beginnt dann automatisch mit „Erinnerung: ".',
         input_schema: {
             type: 'object',
             properties: {
                 title: { type: 'string', description: 'Titel des Termins, z.B. „Zahnarzt".' },
+                reminder: { type: 'boolean', description: 'true, wenn Doc um eine Erinnerung bittet („erinnere mich an X"). Der Titel bekommt dann vorn „Erinnerung: ".' },
                 start: { type: 'string', description: 'Start, ISO-8601 lokale Zeit "2026-06-25T15:00:00" (oder Datum "2026-06-25" bei allDay).' },
                 end: { type: 'string', description: 'Optionales Ende (ISO-8601). Weglassen = 1 Stunde nach Start.' },
                 allDay: { type: 'boolean', description: 'true für ganztägige Termine (start/end als Datum ohne Uhrzeit).' },
@@ -100,9 +103,18 @@
             required: ['title', 'start']
         }
     };
+    // "erinnere mich an X" → title "Erinnerung: X". DocCal's Google mirror (tools/kalender/feeds.mjs) makes every title
+    // that starts with "Erinnerung" private, so the guest view (Ute's share link) never shows it (Doc, 30.11.2026).
+    // Idempotent: a title that already starts with "Erinnerung" (any case) stays as it is.
+    function reminderTitle(t) {
+        const s = typeof t === 'string' ? t.trim() : '';
+        if (!s) return t;   // no title → the edge function refuses it, exactly as before
+        return /^erinnerung/i.test(s) ? s : 'Erinnerung: ' + s;
+    }
     async function createHandler(input, pwd) {
         try {
-            const body = { action: 'create', title: input && input.title, start: input && input.start };
+            const title = (input && input.reminder) ? reminderTitle(input.title) : (input && input.title);
+            const body = { action: 'create', title: title, start: input && input.start };
             if (input && input.end) body.end = input.end;
             if (input && input.allDay) body.allDay = true;
             if (input && input.location) body.location = input.location;
@@ -120,7 +132,7 @@
             const c = d.created || {};
             let when = c.start || (input && input.start) || '';
             try { if (when && when.indexOf('T') > 0) when = new Date(when).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'; } catch (e) { }
-            return { ok: true, summary: 'Termin angelegt: „' + (c.title || (input && input.title)) + '" — ' + when + '.' };
+            return { ok: true, summary: 'Termin angelegt: „' + (c.title || title) + '" — ' + when + '.' };
         } catch (e) {
             return { ok: false, summary: 'Fehler beim Anlegen: ' + ((e && e.message) || e) };
         }

@@ -20,20 +20,62 @@ window.svpPlanParts.push(function (P) {
         if (old) old.remove();
         const box = document.createElement('span');
         box.className = 'sub-talk';
-        const line = document.createElement('span');
-        ref.talk.forEach(function (part, n) {
-            const b = document.createElement('b');
-            b.textContent = part[0];
-            line.appendChild(b);
-            line.appendChild(document.createTextNode(' ' + part[1] + (n < ref.talk.length - 1 ? '   ' : '')));
-        });
-        box.title = line.textContent.trim();
         /* Doc, 02.10.2026: the ticker for a week with more than one talk (built for FOS 12, 18.09.2026) is gone - "das
            ist zu aufgeregt. Bitte rausnehmen". The line stands still; what does not fit ends in "…", the title holds
-           all of it. */
-        box.appendChild(line);
+           all of it.
+           Doc, 09.12.2026 ("zu den Vorträgen (jeder) ein kleines Icon machen mit der Bewertungsmatrix dahinter"):
+           every talk is a segment of its own - the grading-sheet icon, then its text. The TEXT of each segment ends
+           in "…" (svp-material.css .talk-seg), never the line as a whole, so the icon of a third talk is not cut
+           off behind the first one's long title. */
+        const all = [];
+        ref.talk.forEach(function (part) {
+            const b = document.createElement('b');
+            b.textContent = part[0];
+            box.appendChild(b);
+            all.push(part[0]);
+            part[1].forEach(function (e, n) {
+                const seg = document.createElement('span');
+                seg.className = 'talk-seg';
+                (e.same || [e]).forEach(function (v) { seg.appendChild(matrixBtn(v, !!e.same)); });
+                const txt = document.createElement('span');
+                txt.className = 'talk-txt';
+                txt.textContent = label(e);
+                seg.appendChild(txt);
+                box.appendChild(seg);
+                all.push((n ? '· ' : '') + txt.textContent);
+            });
+        });
+        box.title = all.join(' ');
         head.classList.add('has-talk');
         head.appendChild(box);
+    }
+
+    /* The grading sheet of one talk (bewertungsmatrix.html), the way the Vortraege page opens it (vortraege.js
+       openMatrix): ?v=<plan>-<Lerngruppe>-<topic id + 1>-<role>, topic and names through localStorage and never
+       in the URL (pupils' names do not belong in a server log). Icon and the choice of sheet (Coach for Doc
+       logged in, Team for everybody else) come from svp-bm-icon.js - the cards of the Vortraege page use the
+       same one. */
+    function matrixBtn(e, withGroup) {
+        return window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (e.pos + 1) +
+            (withGroup && e.group ? ' · ' + e.group : ''), function (r) { openMatrix(e, r); });
+    }
+    function openMatrix(e, r) {
+        const v = e.plan + '-' + e.klasse + '-' + (e.id + 1) + '-' + r[0];
+        try {
+            localStorage.setItem('svp-bm-handoff', JSON.stringify({
+                v: v,
+                topic: e.title || '',
+                names: namesOf(e).join(', '),
+                label: 'Vortrag ' + (e.pos + 1) + ' · ' + (e.group || e.klasse) + ' · ' + r[1],
+                plan: e.plan, klasse: e.klasse, idx: e.id,
+                ts: Date.now()
+            }));
+        } catch (err) { /* private mode: the sheet opens with the talk, only topic and names stay empty */ }
+        const me = document.querySelector('script[src*="svp-plan.js"]');
+        const url = new URL('bewertungsmatrix.html', me ? me.src : location.href).href + '?v=' + encodeURIComponent(v);
+        /* own tab, so the plan stays open next to the sheet; a blocked popup goes there in this tab */
+        const win = window.open(url, '_blank');
+        if (!win) location.href = url;
     }
     /* Which row shows which talk. Doc, 26.10.2026 (?g=FOG25-1: the talks of 26.10. stood in the row of 09.11.): in
        the group view of a termin plan a row is the group's appointment, not its plan week - the date column shows
@@ -76,7 +118,7 @@ window.svpPlanParts.push(function (P) {
                 if (list && list.length) {
                     const cut = Math.ceil(list.length / 2);
                     const mine = svpTermine.slot(P.planRows, ref.i).half ? list.slice(cut) : list.slice(0, cut);
-                    if (mine.length) talk = [['Vortrag', mine.map(label).join(' · ')]];
+                    if (mine.length) talk = [['Vortrag', mine]];
                 }
             } else {
                 const g = ref.kw != null && talkData.byKw[+ref.kw];
@@ -85,10 +127,16 @@ window.svpPlanParts.push(function (P) {
                     const texts = labels.map(function (l) { return g[l].map(label).join(' · '); });
                     /* the same talk in every Lerngruppe: one line without the group. Every one of them must have it -
                        a week with a talk in 9a alone read as both groups' talk (Doc, 02.10.2026, after 9b moved to
-                       KW 46: "Big Data und Empfehlungsalgorithmen sind noch da oben") */
-                    talk = labels.length === talkData.nKlassen && texts.every(function (t) { return t === texts[0]; })
-                        ? [['Vortrag', texts[0]]]
-                        : labels.map(function (l, n) { return [(n ? '' : 'Vortrag ') + l, texts[n]]; });
+                       KW 46: "Big Data und Empfehlungsalgorithmen sind noch da oben"). Each group still grades on
+                       its own sheet: such a talk carries one matrix icon per group (`same`, see paintTalk). */
+                    const one = labels.length === talkData.nKlassen && texts.every(function (t) { return t === texts[0]; });
+                    talk = one
+                        ? [['Vortrag', labels.length < 2 ? g[labels[0]] : g[labels[0]].map(function (e, j) {
+                            return Object.assign({}, e, {
+                                same: labels.map(function (l) { return g[l][j]; }).filter(Boolean)
+                            });
+                        })]]
+                        : labels.map(function (l, n) { return [(n ? '' : 'Vortrag ') + l, g[l]]; });
                 }
             }
             if (!talk) { if (ref.talk) clearTalk(ref); return; }
@@ -187,13 +235,18 @@ window.svpPlanParts.push(function (P) {
             dbKlasse[k[0]] = [k[0]].concat(k[1] ? [slug(k[1])] : []);
             const own = V.datesFor(def, k[0]);
             const md = m.dates && typeof m.dates === 'object' ? m.dates : {};
+            /* the Lerngruppe as the Vortraege page keys it (vortraege.js KLASSE: "a", "BGY25", "FOS25-2") - the
+               group its order is filed under; the grading sheets carry the same string (see openMatrix) */
+            const kl = metaPage(k).slice(base.length + 1);
             list.forEach(function (e, pos) {
                 const iso = Object.prototype.hasOwnProperty.call(md, pos) ? md[pos] : own[pos];
                 if (!iso) return;
                 const w = P.isoWeek(new Date(iso + 'T12:00:00'));   /* the one markCurrentWeek uses */
                 const g = (byKw[w] = byKw[w] || {});
                 /* the talk, and where its speakers' names stand (klasse keys and topic id, see loadTalkNames) */
-                const entry = { text: (pos + 1) + ' · ' + e.title, ks: dbKlasse[k[0]], id: e.id };
+                const entry = { text: (pos + 1) + ' · ' + e.title, ks: dbKlasse[k[0]], id: e.id,
+                    /* what the grading sheet needs (openMatrix) */
+                    plan: key, klasse: kl, pos: pos, title: e.title, group: k[1] || kl };
                 (g[k[1]] = g[k[1]] || []).push(entry);
                 const day = String(iso).replace(/-/g, '');
                 (byDay[day] = byDay[day] || []).push(entry);
@@ -227,6 +280,7 @@ window.svpPlanParts.push(function (P) {
             const n = String(r.name || '').trim();
             if (n) bySlot[r.klasse + '|' + r.idx + '|' + r.slot] = { r: r, n: n };
         });
+        try { await resolveRefs(plan, bySlot); } catch (e) { console.warn('svp talk names (Namensliste):', e); }
         /* "klasse|id" -> names in slot order, then paint */
         const show = function () {
             const all = Object.keys(bySlot).map(function (k) { return bySlot[k]; });
@@ -240,6 +294,41 @@ window.svpPlanParts.push(function (P) {
         const missing = !rows || rows.some(function (r) { return !String(r.name || '').trim(); });
         if (missing && await openSealed(plan, bySlot)) show();
     }
+    /* A name picked from the class list is stored as "#id", not as text (svp-namensliste.js, Doc 03.12.2026). The
+       name shows only where this browser can open that Lerngruppe's list - the class link was opened here, or Doc
+       is unlocked; anywhere else the entry is left out rather than shown as a code. Changes bySlot in place. */
+    async function resolveRefs(plan, bySlot) {
+        const keys = Object.keys(bySlot).filter(function (k) { return /^#[a-z2-7]{10}$/.test(bySlot[k].n); });
+        if (!keys.length) return;
+        const me = document.querySelector('script[src*="svp-plan.js"]');
+        const need = function (file) {
+            return new Promise(function (ok) {
+                if (!me) { ok(); return; }
+                const s = document.createElement('script');
+                s.src = new URL(file, me.src).href;
+                s.onload = ok;
+                s.onerror = ok;
+                document.head.appendChild(s);
+            });
+        };
+        if (!window.svpNamensliste) await need('svp-namensliste.js');
+        /* Doc, logged in: his unlocked key opens every list - svp-crypto.js is not on the plan pages by itself */
+        const a = window.svpAuth;
+        if (a && a.hasSession && a.hasSession() && !window.svpCrypto) await need('svp-crypto.js');
+        if (window.svpCrypto && window.svpCrypto.ready) { try { await window.svpCrypto.ready; } catch (e) { } }
+        const NL = window.svpNamensliste;
+        const lists = {};
+        for (const k of keys) {
+            const kl = bySlot[k].r.klasse;
+            if (!(kl in lists)) {
+                try { lists[kl] = NL ? await NL.load(plan, kl) : null; } catch (e) { lists[kl] = null; }
+            }
+            const L = lists[kl];
+            const e = L && L.state === 'open' && L.byId.get(bySlot[k].n.slice(1));
+            if (e) bySlot[k].n = e.n; else delete bySlot[k];
+        }
+    }
+
     /* Doc's way for a taken slot without a plain name: only with his session and his key unlocked - the
        ciphertext column is not even readable without a session. svp-crypto.js comes from next to svp-plan.js
        when the page does not have it yet. Adds what it opens to bySlot; true when it added anything. */

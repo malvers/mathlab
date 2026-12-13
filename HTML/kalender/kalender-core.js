@@ -577,6 +577,17 @@
         return hit.page + '?kw=' + isoWeek(new Date(y, m - 1, d)) + (g ? '&g=' + encodeURIComponent(String(g).replace(/[^A-Za-z0-9-]+/g, '_')) : '');
     }
 
+    /* Doc's timetable at the week of a day, as a path from the site's root (Doc, 01.12.2026: "click in Schule im
+       Kalender ... Goto. Nicht Foto"): meinplan.html, the page stundenplan.html publishes his own lessons to (table
+       svp_public_plan, read without a login) - it opens on every device, while stundenplan.html wants the SVP
+       passphrase and its week files (plandaten/) live on Doc's Mac only. ?w= is the week's Monday as YYYYMMDD; a week
+       not published there falls back to the running one. It shows classes, rooms and the coaching's first names, so
+       it is for Doc's own view only, never the guest's. */
+    function timetablePath(d) {
+        const mon = addDays(startOfDay(d), -((d.getDay() + 6) % 7));
+        return '/svp/meinplan.html?w=' + ymd(mon).replace(/-/g, '');
+    }
+
     /* the subject as Solita says it */
     function subjectSpoken(s) {
         const t = String(s || '').trim();
@@ -638,6 +649,49 @@
     /* the holiday's name on this day, or '' */
     const holidayOf = d => holidaysSN(d.getFullYear())[ymd(d)] || '';
 
+    /* ---------- school holidays in Saxony ----------
+       Not computable, so a table (Doc, 07.12.2026: "dass die Ferien im Kalender ... auch so wie Feiertage grün
+       hinterlegt sind, dass man das sofort auf den ersten Blick sieht"). Source: the KMK overviews "Ferien im Schuljahr
+       2026/2027" and "2027/2028" (kmk.org/service/ferien.html, Stand 09.10.2025) - first and last day of each period,
+       both included; the single days printed in italics there are school-free days without being holidays.
+       2026/27 agrees with the Stoffverteilungsplan's holiday rows. A new school year = a new block of lines. */
+    const SCHOOL_HOLIDAYS_SN = [
+        // 2026/27
+        ['2026-10-12', '2026-10-24', 'Herbstferien'],
+        ['2026-12-23', '2027-01-02', 'Weihnachtsferien'],
+        ['2027-02-08', '2027-02-19', 'Winterferien'],
+        ['2027-03-26', '2027-04-02', 'Osterferien'],
+        ['2027-05-07', '2027-05-07', 'Unterrichtsfrei'],
+        ['2027-05-15', '2027-05-18', 'Pfingstferien'],
+        ['2027-07-10', '2027-08-20', 'Sommerferien'],
+        // 2027/28
+        ['2027-10-11', '2027-10-23', 'Herbstferien'],
+        ['2027-12-23', '2028-01-01', 'Weihnachtsferien'],
+        ['2028-02-14', '2028-02-26', 'Winterferien'],
+        ['2028-04-14', '2028-04-22', 'Osterferien'],
+        ['2028-05-26', '2028-05-26', 'Unterrichtsfrei'],
+        ['2028-07-22', '2028-09-01', 'Sommerferien']
+    ];
+    let schoolDays = null;   // 'YYYY-MM-DD' -> { name, from, to } for every day of every period, built on first use
+    /* the school-holiday period this day lies in ({ name, from, to }, to = the last day), or null */
+    function schoolHolidaySN(d) {
+        if (!schoolDays) {
+            schoolDays = {};
+            const at = s => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); };
+            for (const [a, b, name] of SCHOOL_HOLIDAYS_SN) {
+                const from = at(a), to = at(b), period = { name, from, to };   // one object per period: same period = same object
+                for (let x = from; x <= to; x = addDays(x, 1)) schoolDays[ymd(x)] = period;
+            }
+        }
+        return schoolDays[ymd(d)] || null;
+    }
+    /* the school-holiday name on this day, or '' */
+    const schoolHolidayOf = d => (schoolHolidaySN(d) || {}).name || '';
+
+    /* a make-up exam date (Nachschreiben): "nachschreib" in the source_uid or the title - the same test
+       tools/kalender/eintragen.mjs and feeds.mjs use to keep these entries private */
+    const isMakeUp = ev => !!ev && /nachschreib/i.test((ev.source_uid || '') + ' ' + (ev.title || ''));
+
     return {
         DAY, WD_CODES, DEFAULT_REMIND, DEFAULT_REMIND_ALLDAY,
         WEEKDAY_SHORT, WEEKDAY_LONG, MONTH_LONG, MONTH_SHORT,
@@ -645,7 +699,7 @@
         parseRule, occurrences, expand, remindOf, reminders,
         parseIcs, unzipIcs, parseQuick,
         spokenSentence, spokenTime, spokenIn,
-        lessonBlocks, coachingBlocks, terminBlocks, lessonTitle, lessonSentence, subjectSpoken, svpPlanPath,
-        easterSunday, holidaysSN, holidayOf
+        lessonBlocks, coachingBlocks, terminBlocks, lessonTitle, lessonSentence, subjectSpoken, svpPlanPath, timetablePath,
+        easterSunday, holidaysSN, holidayOf, SCHOOL_HOLIDAYS_SN, schoolHolidaySN, schoolHolidayOf, isMakeUp
     };
 });

@@ -48,12 +48,14 @@ def _bold(part):
     big A step through them for the marked words only (Doc, 05.10.2026: "das, was selektiert ist, soll größer
     gemacht werden ... So wie es immer ist"). <m1> is the marker and <emo:kuh.webp> one of the Fahrplan's
     pictures - the rest of the Fahrplan's tools in the deck bar (Doc, 05.10.2026: "alles, was dort ist, auch hierher").
+    <g1> <g2> <g3> are the three cells of an equation whose = stands under the others (deck.css .gleich: label, left
+    side, = and the rest; Doc, 01.12.2026: "die Gleichheitszeichen ... untereinander schreiben").
     """
     esc = _html.escape(part, quote=False)
     esc = re.sub(r"\*\*((?:[^*]|\*(?!\*))+?)\*\*", r"<b>\1</b>", esc)   # a lone * may sit inside: **COUNT(*)**
     esc = re.sub(r"&lt;(/?)([bius])&gt;", r"<\1\2>", esc)
-    esc = re.sub(r"&lt;([cfmz])([1-9])&gt;", r'<span class="\1\2">', esc)
-    esc = re.sub(r"&lt;/[cfmz][1-9]&gt;", "</span>", esc)
+    esc = re.sub(r"&lt;([cfmz][1-9]|g[1-3])&gt;", r'<span class="\1">', esc)
+    esc = re.sub(r"&lt;/(?:[cfmz][1-9]|g[1-3])&gt;", "</span>", esc)
     # <nl> breaks the line - not <br>, which an HTML deck shows as text (fos12-html-grundlagen: "<img>, <br>")
     # (Doc, 29.10.2026: "die Unterbullets, die kann ich gar nicht editieren. Das ist aber wichtig.")
     esc = esc.replace("&lt;nl&gt;", "<br>")

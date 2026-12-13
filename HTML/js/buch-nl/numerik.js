@@ -26,6 +26,7 @@ window.BuchNL && BuchNL.add('numerik', {
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs numerik/*)
@@ -42,6 +43,7 @@ window.BuchNL && BuchNL.add('numerik', {
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -56,5 +58,6 @@ window.BuchNL && BuchNL.add('numerik', {
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
     ]
 });

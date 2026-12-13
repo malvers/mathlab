@@ -21,7 +21,8 @@ import java.util.List;
  * (upsert a batch of rows, read what changed since a moment). Blocking - Sync runs it on its own thread.
  *
  * The project URL and the publishable key are public by design (the same as in svp-auth.js); every table is locked to
- * Doc's account by row-level security. The password is never stored, only the session.
+ * Doc's account by row-level security - and, since 20261209_docfit_member.sql, opened to a member of his household
+ * (her own account, never his; membership tells). The password is never stored, only the session.
  */
 final class SyncClient {
     static final String DB_URL = "https://fyfhxzyymmurlaenmzse.supabase.co";
@@ -99,6 +100,44 @@ final class SyncClient {
             return new Session(o.getString("access_token"), o.getString("refresh_token"), exp, mail);
         } catch (JSONException e) {
             throw new Failure(r.status, "Antwort nicht lesbar");
+        }
+    }
+
+    /** A member of Doc's household (20261209_docfit_member.sql): her person there and the household's account. */
+    static final class Member {
+        final int person;
+        final String household;
+
+        Member(int person, String household) {
+            this.person = person;
+            this.household = household;
+        }
+    }
+
+    /**
+     * Whether the signed-in account is a member of Doc's household (rpc docfit_member_me): her person and the
+     * household, or null - Doc himself, any other account, and a database without the function yet (404: before
+     * 20261209_docfit_member.sql nobody is a member).
+     */
+    static Member membership(Session s) throws Failure {
+        Response r = call("POST", "/rest/v1/rpc/docfit_member_me", s.access, "{}", null);
+        if (r.status == 404) return null;
+        if (r.status / 100 != 2) throw failure(r);
+        return member(r.body);
+    }
+
+    /** The rpc's answer: null / "null" = no member; a person outside 1-9 or no household counts as none too. */
+    static Member member(String body) throws Failure {
+        String b = body == null ? "" : body.trim();
+        if (b.isEmpty() || b.equals("null")) return null;
+        try {
+            JSONObject o = new JSONObject(b);
+            int person = o.optInt("person", -1);
+            String household = o.optString("household", "");
+            if (person < 1 || person > 9 || !household.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")) return null;
+            return new Member(person, household);
+        } catch (JSONException e) {
+            throw new Failure(200, "Antwort nicht lesbar");
         }
     }
 

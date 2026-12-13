@@ -241,6 +241,97 @@ html.svp-light #plan-table .detail-row .sub-talk b {
     line-height: 1.4;
     vertical-align: 1px;
 }
+/* One segment per talk: the grading-sheet icon, then the text (svp-plan-talks.js paintTalk, Doc 09.12.2026).
+   The line is a flex row; every segment shrinks and its TEXT ends in "…", so each talk keeps its icon. */
+#plan-table .detail-row .sub-talk { display: flex; align-items: center; }
+#plan-table .detail-row .sub-talk b { flex: 0 0 auto; margin-right: 6px; }
+#plan-table .detail-row .sub-talk .talk-seg {
+    display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+#plan-table .detail-row .sub-talk .talk-seg + .talk-seg,
+#plan-table .detail-row .sub-talk .talk-seg + b { margin-left: 12px; }
+#plan-table .detail-row .sub-talk .talk-txt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* The icon itself: small and quiet like the eye on the material pills, red on hover. One look for both places
+   (svp-bm-icon.js): the plans' "Vortrag" line and the head of every card's Bewerten line on the Vortraege
+   pages, in front of the word (Doc, 09.12.2026: "macht das da hin bitte"; vortraege.js addBmIcon). */
+.talk-bm {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text);
+    opacity: 0.8;
+    cursor: pointer;
+}
+#plan-table .detail-row .sub-talk .talk-bm { margin-right: 5px; }
+.talk-bm svg { display: block; width: 100%; height: 100%; }
+.talk-bm:hover,
+.talk-bm:focus-visible {
+    opacity: 1;
+    color: rgb(235, 120, 105);   /* the light red of the dark theme; the deep one on light paper */
+    border-color: currentColor;
+    outline: none;
+}
+html.svp-light .talk-bm:hover,
+html.svp-light .talk-bm:focus-visible { color: var(--ypsilon); }
+/* touch: a target the finger finds */
+@media (hover: none) { .talk-bm { width: 28px; height: 28px; padding: 5px; } }
+@media print { .talk-bm { display: none; } }
+/* The "look at it" icon behind a points box on the Vortraege pages (svp-bm-icon.js view, vortraege.js ptsHtml):
+   the same table, as tall as the points box (22 px: 14 px line + 2 x 3 px padding + 2 x 1 px border, svp-talks.css
+   .vt-pts), with a small letter in the lower right corner - C for Doc's Coach sheet, T for the team's. */
+.talk-bm.talk-bm-view {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 6px;
+}
+.talk-bm-tag {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    min-width: 11px;
+    height: 11px;
+    padding: 0 1px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 11px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    pointer-events: none;
+}
+/* Coach in the lambda orange of Doc's own entries, team in the phi green of the Team button */
+.talk-bm-view.is-coach .talk-bm-tag { background: rgb(245, 194, 66); color: rgb(30, 30, 30); }
+.talk-bm-view.is-team .talk-bm-tag { background: rgb(121, 158, 49); }
+@media (hover: none) { .talk-bm.talk-bm-view { width: 28px; height: 28px; padding: 5px; } }
+/* No sheet yet (svp-bm-icon.js view without open, Doc 09.12.2026: "ausgegraut, sodass man da nichts klicken kann"):
+   the same icon in the muted colour of the scheme, faint, letter grey too - no hover, no pointer, no click (it is a
+   plain span; the mouse still reaches it, so its tooltip says why). */
+.talk-bm.talk-bm-view.is-off,
+.talk-bm.talk-bm-view.is-off:hover {
+    display: inline-block;
+    box-sizing: border-box;
+    color: var(--muted);
+    border-color: var(--line);
+    opacity: 0.45;
+    cursor: default;
+}
+.talk-bm-view.is-off .talk-bm-tag { background: var(--muted); color: var(--bg, rgb(20, 24, 32)); }
 /* Wie die linke Haelfte ein Flex-Kasten: sonst haengt die Beschriftung rechts
    als Inline-Element an einer Textgrundlinie, unter ihr kommt Zeilenraum dazu,
    und die graue Linie sitzt tiefer als links (Doc, 08.09.2026: "da ist die

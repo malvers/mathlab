@@ -1,0 +1,19 @@
+/* Scrollbars of text fields - slim and in the page's colours instead of the system's white bar and white corner
+   (Doc, 07.12.2026, the notes field of the Bewertungsmatrix: "scrollbar schön pls"). Applies to every textarea of the
+   SVP pages; the colours follow the theme through the tokens --thumb / --muted (svp-tokens.css), like the slim bars
+   of stundenplan.css. Chrome/Safari style ::-webkit-scrollbar; Firefox only knows the standard properties, which are
+   guarded, because in Chrome 121+ a scrollbar-color would switch the webkit rules off. */
+textarea::-webkit-scrollbar { width: 6px; height: 6px; }
+textarea::-webkit-scrollbar-track { background: transparent; margin: 6px 0; }
+textarea::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 3px; }
+textarea::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+/* the square where the bar meets the resize grip was white */
+textarea::-webkit-scrollbar-corner { background: transparent; }
+/* the resize grip itself: two thin diagonal strokes in the thumb colour */
+textarea::-webkit-resizer {
+    background: linear-gradient(135deg, transparent 0 52%, var(--thumb) 52% 60%, transparent 60% 70%,
+        var(--thumb) 70% 78%, transparent 78%);
+}
+@supports (-moz-appearance: none) {
+    textarea { scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; }
+}

@@ -445,6 +445,46 @@
     const A = () => window.svpAuth;
     const unlocked = () => !!(window.svpCrypto && svpCrypto.hasPrivate());
 
+    /* ------------------------------------------------------------------
+       The class list (Doc, 03.12.2026: "nur die vollen Namen ... nicht mehr
+       selber eintippen, von uns eine Auswahlbox"). Once Doc has uploaded the
+       list of a Lerngruppe (tools/vortrag-namensliste.js), a name field no
+       longer takes free text: typing searches the list, and only a name
+       picked from it is saved. The list is ciphertext in svp_plan_edits and
+       opens only with the class key from the Teams link (or Doc's unlocked
+       key); the slot stores "#id", never the name - see svp-namensliste.js.
+       Without an uploaded list the page works as before.
+       ------------------------------------------------------------------ */
+    const NL = () => window.svpNamensliste || null;
+    const nlReady = window.svpNamensliste ? Promise.resolve() : new Promise((ok) => {
+        if (!script || !script.src) { ok(); return; }
+        const s = document.createElement('script');
+        s.src = new URL('../svp-namensliste.js', script.src).href;
+        s.onload = ok;
+        s.onerror = ok;                         /* without it the page simply stays in the free-text way */
+        document.head.appendChild(s);
+    });
+    let roster = { state: 'none' };             /* svpNamensliste.open(): none | locked | stale | open */
+    let rosterEdits = null;                     /* the list row as last read (ciphertext) */
+    const rosterOn = () => roster.state !== 'none';
+    const rosterOpen = () => roster.state === 'open';
+    /* the class-list id behind a slot text: "#id", or an old typed entry that is exactly a name of the list */
+    function rosterIdOf(raw) {
+        if (!rosterOpen() || raw == null) return null;
+        if (NL().isRef(raw)) return roster.byId.has(raw.slice(1)) ? raw.slice(1) : null;
+        const n = NL().norm(raw);
+        const hit = roster.names.find((e) => NL().norm(e.n) === n);
+        return hit ? hit.id : null;
+    }
+    /* What a slot text reads as: an id from the list becomes the name - or null while the list cannot be
+       opened here (the field then says "vergeben"). Typed text from before stays as it is. */
+    function display(raw) {
+        if (raw == null) return null;
+        if (!NL() || !NL().isRef(raw)) return raw;
+        const e = rosterOpen() && roster.byId.get(raw.slice(1));
+        return e ? e.n : null;
+    }
+
     function setStatus(text, bad) {
         const el = $('vt-status');
         if (!el) return;
@@ -575,9 +615,15 @@
        entry opens its ten-minute window again (svp_vortrag_namen_touch).
        Once per page load; afterwards the query simply comes back empty, and
        the key is never needed for a name again. */
+    const BACKFILL_OFF = true;                    /* see backfillNames */
     let backfillRun = null;
     let backfillSaid = false;                     /* the backfill reported in the status line */
     function backfillNames() {
+        /* Off since 07.12.2026: a name sealed now is sealed on purpose (typed by
+           hand, see pushSlot) and must never be published as plain text. Every
+           entry from before 16.11.2026 got its plain text long ago and has been
+           a class-list id since 07.12.2026. */
+        if (BACKFILL_OFF) return null;
         const a = A();
         if (backfillRun || plainCol !== true || !a || !a.hasSession() || !unlocked()) return backfillRun;
         backfillRun = (async () => {
@@ -633,16 +679,23 @@
     async function pushSlot(i, j, text) {
         const a = A();
         if (!a) throw new Error('Kein Cloud-Zugang');
-        /* The plain name for everybody; name_enc goes null, so an old sealed
-           copy can never tell a different story than the name on show. Only
-           while the migration has not run, the name is sealed as before. */
+        /* Since 07.12.2026 no readable name lands in the database any more
+           (Doc: "ja, alle umstellen bitte"): the plain column only takes a pick
+           from the class list ("#id", svp-namensliste.js) or an empty slot. A
+           name typed by hand (a group without a class list) is only sealed for
+           Doc's key, as before 16.11.2026; name goes null beside it, so no
+           readable copy is left. name_enc goes null with an id, so an old sealed
+           copy can never tell a different story than the entry on show. */
         const bodyFor = async () => {
             const ts = new Date().toISOString();
-            if (plainCol !== false) return { taken: !!text, name: text || null, name_enc: null, ts: ts };
+            const noName = !text || !!(NL() && NL().isRef(text));
+            if (plainCol !== false && noName) return { taken: !!text, name: text || null, name_enc: null, ts: ts };
             if (text && !(window.svpCrypto && svpCrypto.available && await svpCrypto.hasPublic())) {
                 throw new Error('Kein Schlüssel eingerichtet');
             }
-            return { taken: !!text, name_enc: text ? await svpCrypto.seal(text) : null, ts: ts };
+            const sealed = { taken: !!text, name_enc: text ? await svpCrypto.seal(text) : null, ts: ts };
+            if (plainCol !== false) sealed.name = null;
+            return sealed;
         };
         let body = await bodyFor();
 
@@ -713,7 +766,7 @@
     async function migrateLocalNames() {
         const old = loadJSON(KEY_NAMES);
         const keys = Object.keys(old);
-        if (!keys.length) return false;
+        if (!keys.length || rosterOn()) return false;   /* a class list takes no typed names */
         if (plainCol === false && !(window.svpCrypto && svpCrypto.available && await svpCrypto.hasPublic())) return false;
         setStatus('Namen aus diesem Browser werden übernommen …');
         for (const k of keys) {
@@ -744,13 +797,15 @@
        touch anybody else's. */
     function editable(i, j) {
         const s = S(i)[j];
+        /* with a class list: nothing to type without the list open, and a name from the list on show */
+        if (rosterOn() && !rosterOpen()) return false;
         if (!s.taken || myNames.has(i + '-' + j)) return true;
         /* Doc, logged in, may correct any entry - no key needed, the name is
            plain text. But only a field that shows a real name: an old entry
            not published yet shows "vergeben", "…" or "??" - a placeholder,
            and a placeholder must never become writable, or the next blur
            saves it over the real name. */
-        return logged() && s.name != null && s.name !== '??';
+        return logged() && display(s.name) != null && s.name !== '??';
     }
 
     function isMine(i, j) {
@@ -760,10 +815,14 @@
     function slotValue(i, j) {
         const s = S(i)[j];
         if (!s.taken) return '';
-        if (s.name != null) return s.name;      /* plain name: everybody sees who gives the talk */
+        if (s.name != null) {                   /* plain name: everybody sees who gives the talk */
+            const d = display(s.name);          /* an id from the class list: the name, if the list is open here */
+            if (d != null) return d;
+            return isMine(i, j) && !logged() ? 'eingetragen' : 'vergeben';
+        }
         if (unlocked()) return '…';
         const own = myNames.get(i + '-' + j);
-        if (own != null) return own;            /* our own entry, still known */
+        if (own != null) return display(own) != null ? display(own) : 'eingetragen';   /* our own entry, still known */
         /* an entry from before 16.11.2026 whose plain text Doc's browser has
            not published yet (backfillNames) */
         return isMine(i, j) ? 'eingetragen' : 'vergeben';
@@ -772,7 +831,7 @@
     /* a read-only field that shows a real name, not a placeholder - styled as a name */
     function showsName(i, j) {
         const s = S(i)[j];
-        return s.taken && s.name != null && s.name !== '??';
+        return s.taken && s.name != null && s.name !== '??' && display(s.name) != null;
     }
 
     /* Everything typed but not yet saved has to survive a redraw. render()
@@ -866,24 +925,53 @@
        ausgewiesen, damit niemand die Fragezeit fuer Redezeit haelt. Die Zahl
        haengt an der Zahl der Namensfelder, waechst also mit, sobald ein
        dritter Name dazukommt. */
-    const MIN_PRO_PERSON = 8;
-    const MIN_FRAGEN = 8;
+    /* Per plan since 04.12.2026 (Oberschule, informatik9: 5 + 5; every other
+       plan 8 + 8): the minutes come from svpNoten.talkTime (svp-noten.js), the
+       one table the grading sheet's stopwatch reads as well. svp-noten.js is
+       loaded just after this script (see "weights and scale"): a chip drawn
+       before it is there stays empty - never a guessed number - and is filled
+       the moment it arrives (fillTimes). */
     function timeHtml(n) {
-        const rede = n * MIN_PRO_PERSON;
+        const t = window.svpNoten && svpNoten.talkTime ? svpNoten.talkTime(PLAN) : null;
+        if (!t) return '<span class="vt-time" data-n="' + n + '"></span>';
+        const rede = n * t.perPerson;
         return '<span class="vt-time" title="' +
-            n + (n === 1 ? ' Vortragende/r' : ' Vortragende') + ' × ' + MIN_PRO_PERSON +
-            ' Minuten Redezeit, dazu ' + MIN_FRAGEN + ' Minuten für Fragen">' +
+            n + (n === 1 ? ' Vortragende/r' : ' Vortragende') + ' × ' + t.perPerson +
+            ' Minuten Redezeit, dazu ' + t.questions + ' Minuten für Fragen">' +
             '<span class="vt-time-rede">' + rede + ' min Rede</span>' +
-            '<span class="vt-time-frage">' + MIN_FRAGEN + ' min Fragen</span>' +
+            '<span class="vt-time-frage">' + t.questions + ' min Fragen</span>' +
             '</span>';
+    }
+    function fillTimes() {
+        document.querySelectorAll('.vt-time[data-n]').forEach((el) => { el.outerHTML = timeHtml(+el.dataset.n); });
+    }
+
+    /* The cards in calendar order (Doc, 03.12.2026: "die Talks da mal bitte alle
+       in Kalenderreihenfolge bringen") - for the EYE only. `list` stays the plan
+       of places: the date still hangs on the place (dateOf), the number on the
+       card is still the real place, and nothing about the order is saved. Same
+       date: place order; no date: at the end, in place order. While editing the
+       cards stand in place order, because dragging and "Nach oben / unten" move
+       a card between places, not between dates. */
+    const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+    function shownOrder() {
+        const rows = list.map((t, pos) => ({ t: t, pos: pos, iso: dateOf(pos) }));
+        if (editing) return rows;
+        return rows.sort((a, b) => {
+            const da = ISO_DAY.test(a.iso || ''), db = ISO_DAY.test(b.iso || '');
+            if (da !== db) return da ? -1 : 1;
+            if (da && a.iso !== b.iso) return a.iso < b.iso ? -1 : 1;
+            return a.pos - b.pos;
+        });
     }
 
     function render() {
         const box = $('list');
         const draft = grabDrafts();
-        /* `i` is the topic's ID (its place in the database), `pos` its place on
-           the screen - the two part company as soon as a card is moved. */
-        box.innerHTML = list.map((t, pos) => {
+        /* `i` is the topic's ID (its place in the database), `pos` its place in
+           the plan (the number on the card) - the two part company as soon as a
+           card is moved. The screen shows them in calendar order (shownOrder). */
+        box.innerHTML = shownOrder().map(({ t, pos }) => {
             const i = t.id;
             const lb = LB_LABEL[t.lb] || LB_LABEL[Object.keys(LB_LABEL)[0]];
             const taken = rowTaken(i);
@@ -891,14 +979,17 @@
             const inp = (j) => {
                 const ro = editable(i, j) ? '' : ' readonly';
                 /* read-only for Doc only while an old sealed entry is not published yet */
-                const ttl = editable(i, j) ? '' : (logged()
+                const ttl = editable(i, j) ? (rosterOpen() ? ' title="Namen tippen oder aus der Klassenliste wählen"' : '')
+                    : rosterOn() ? ' title="' + rosterLockTitle(i, j) + '"' : (logged()
                     ? (unlocked() ? ' title="Name nicht lesbar — Seite neu laden"'
                         : ' title="Alter, noch verschlüsselter Eintrag — einmal entsperren, dann steht er im Klartext da"')
                     : isMine(i, j)
                         ? ' title="Dein Eintrag — anklicken, um ihn zu löschen"'
                         : ' title="Dieser Platz ist vergeben"');
+                /* without the list open the field is read-only; the line above the list says why */
+                const ph = rosterOpen() ? 'Name wählen' : 'Name ' + (j + 1);
                 return '<div class="vt-name n' + (j + 1) + '"><input type="text" id="name-' + i + '-' + j +
-                    '" value="' + esc(slotValue(i, j)) + '" placeholder="Name ' + (j + 1) + '"' + ro + ttl +
+                    '" value="' + esc(slotValue(i, j)) + '" placeholder="' + ph + '"' + ro + ttl +
                     /* maxlength: the database takes at most 80 characters (svp_vortrag_namen_name_len) */
                     ' maxlength="80" autocomplete="off" spellcheck="false" aria-label="Name ' + (j + 1) + ' für Thema ' + (pos + 1) + '"></div>';
             };
@@ -970,9 +1061,10 @@
                     flushAll();
                 });
                 wirePts(i, pos, r);               /* Doc: points by hand */
+                addBmView(i, pos, r);             /* Doc: look at the sheet behind the points */
             });
             wireMeta(i, pos);                     /* date and mark, see META_PAGE */
-            wireMeld(i);                          /* "Stimmt was nicht?" */
+            wireMeld(i);                          /* "Problem" */
             const addBtn = $('more-' + i);
             if (addBtn) addBtn.addEventListener('click', () => {
                 const next = Math.min(3, fieldCount(i) + 1);
@@ -996,10 +1088,14 @@
                 if (!el) return;
                 el.classList.toggle('locked', !editable(i, j));
                 el.classList.toggle('named', !editable(i, j) && showsName(i, j));
+                el.classList.toggle('vt-todo', notPresented(i, j, el));   /* Doc's view: who has not given the talk yet */
                 if (!editable(i, j)) {
                     if (isMine(i, j) && !logged()) { el.classList.add('mine'); el.addEventListener('click', () => clearMine(i, j)); }
+                    else if (rosterOn() && !S(i)[j].taken) el.addEventListener('click', () => setStatus(rosterNote(), true));
                     return;
                 }
+                /* a class list: the field is a search over it, never free text (no draft, no debounced save) */
+                if (rosterOpen()) { wireCombo(el, i, j); return; }
                 el.classList.toggle('unsaved', failed.has(i + '-' + j));
                 el.addEventListener('focus', () => { lastFocus = el.id; });
                 el.addEventListener('input', () => { dirty.add(i + '-' + j); queueSave(i, j); syncLess(i); });
@@ -1009,6 +1105,7 @@
                 el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
             });
             wireCard(t, pos);                     /* drag handle and right-click menu */
+            addBmIcon(i, pos);                    /* grading-sheet icon in front of "Bewerten" */
         });
         /* Enter in a title ends the line instead of inserting a break */
         box.querySelectorAll('.vt-title-text').forEach((el) => {
@@ -1018,6 +1115,7 @@
         list.forEach((t) => syncLess(t.id));      /* after the drafts: a typed name counts */
         sizeNrColumn();
         setEditing(editing);
+        updateRosterNote();
         updateCount();
         updateKeyBtn();
         updateEditBtns();
@@ -1056,6 +1154,172 @@
        fallback font comes out too narrow. */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeNrColumn);
     window.addEventListener('resize', sizeNrColumn);
+
+    /* ---------- picking a name from the class list ---------- */
+
+    /* who already has a place in this Lerngruppe: list id -> "Platz 3" (greyed out in the box - one place per person) */
+    function rosterTaken() {
+        const out = new Map();
+        if (!rosterOpen()) return out;
+        Object.keys(slotMap).forEach((k) => slotMap[k].forEach((s) => {
+            if (!s.taken) return;
+            const id = rosterIdOf(s.name);
+            if (!id || out.has(id)) return;
+            const p = list.findIndex((e) => e.id === +k);
+            out.set(id, p >= 0 ? 'Platz ' + (p + 1) : 'eingetragen');
+        }));
+        return out;
+    }
+
+    function wireCombo(el, i, j) {
+        const s = S(i)[j];
+        const taken = rosterTaken();
+        NL().combo(el, {
+            names: roster.names,
+            current: s.taken ? rosterIdOf(s.name) : null,
+            shown: el.value,
+            info: (id) => taken.get(id) || null,
+            onPick: (id) => pickName(i, j, id),
+            onClear: s.taken ? () => clearMine(i, j) : null,
+            onNoMatch: (q) => setStatus('Kein Name der Klassenliste beginnt mit „' + q + '“.')
+        });
+        el.addEventListener('focus', () => { lastFocus = el.id; });
+    }
+
+    /* The same person on a second place: the box greys them out, but a phone that loaded the page a minute ago
+       does not know yet - so one fresh look into the database right before the save. */
+    async function placeOfRef(ref, i, j) {
+        const a = A();
+        try {
+            const res = await fetch(a.DB_URL + '/rest/v1/' + TABLE + '?' + QS + '&taken=is.true&name=eq.' +
+                encodeURIComponent(ref) + '&select=idx,slot', { headers: { apikey: a.DB_KEY, Authorization: 'Bearer ' + a.DB_KEY } });
+            if (!res.ok) return null;
+            const hit = (await res.json()).find((r) => !(r.idx === i && r.slot === j));
+            if (!hit) return null;
+            const p = list.findIndex((e) => e.id === hit.idx);
+            return p >= 0 ? 'Platz ' + (p + 1) : 'einem ausgeblendeten Platz';
+        } catch (e) { return null; }           /* the look is a courtesy; offline the save itself decides */
+    }
+
+    async function pickName(i, j, id) {
+        const key = i + '-' + j;
+        saving++;
+        const run = (chains[key] || Promise.resolve()).then(() => savePick(i, j, id));
+        chains[key] = run.catch(() => { });
+        try { await run; } finally { saving--; }
+    }
+
+    async function savePick(i, j, id) {
+        const e = roster.byId.get(id);
+        if (!e) return;
+        const ref = '#' + id;
+        const key = i + '-' + j;
+        try {
+            setStatus('speichere …');
+            const where = await placeOfRef(ref, i, j);
+            if (where) {
+                setStatus(e.n + ' steht schon auf ' + where + ' — ein Platz pro Person.', true);
+                refresh();                        /* NOT awaited: refresh waits for this very chain */
+                return;
+            }
+            await pushSlot(i, j, ref);
+            markMine(i, j);
+            failed.delete(key);
+            dirty.delete(key);
+            render();
+            setStatus('☁ gespeichert: ' + e.n);
+        } catch (err) {
+            if (err.name === 'GraceOver') {
+                setStatus(meldOk ? 'Ändern geht nur in den ersten zehn Minuten — bitte an der Karte auf „Problem“ klicken.'
+                    : 'Ändern geht nur in den ersten zehn Minuten — bitte Herrn Alvers ansprechen.', true);
+                render();
+                return;
+            }
+            if (err.name === 'SlotTaken') {
+                setStatus('Dieser Platz wurde gerade von jemand anderem belegt — bitte einen freien wählen.', true);
+                refresh();                        /* NOT awaited, see above */
+                return;
+            }
+            setStatus('☁ NICHT gespeichert: ' + err.message, true);
+            render();
+        }
+    }
+
+    /* why a field cannot be filled in right now - also the line above the list */
+    function rosterNote() {
+        if (roster.state === 'stale') return 'Dieser Klassen-Link ist veraltet — bitte den neuen Link aus Teams öffnen.';
+        if (roster.state === 'locked') {
+            return logged() ? 'Die Namensliste ist verschlüsselt — Aktionen › Entsperren, dann Namen auswählen.'
+                : 'Eintragen geht nur über den Klassen-Link aus Teams — einmal öffnen, dann den eigenen Namen auswählen.';
+        }
+        if (rosterOpen()) {
+            return logged() ? 'Namen aus der Klassenliste wählen — ein alter, getippter Eintrag lässt sich anklicken und dem vollen Namen zuordnen.'
+                : 'Eintragen: ins Feld tippen oder klicken und den eigenen Namen aus der Klassenliste wählen.';
+        }
+        return '';
+    }
+    function rosterLockTitle(i, j) {
+        const s = S(i)[j];
+        if (!s.taken) return esc(rosterNote());
+        if (isMine(i, j) && !logged()) return 'Dein Eintrag — anklicken, um ihn zu löschen';
+        return display(s.name) == null ? 'Vergeben — die Namen sieht man mit dem Klassen-Link' : 'Dieser Platz ist vergeben';
+    }
+    function updateRosterNote() {
+        const el = $('vt-nl-note');
+        if (!el) return;
+        const t = rosterNote();
+        el.textContent = t;
+        el.hidden = !t;
+        el.classList.toggle('bad', rosterOn() && !rosterOpen());
+        const b = $('btn-nl-link');
+        if (b) { b.hidden = !(logged() && rosterOpen()); if (vtMenu) vtMenu.sync(); }
+    }
+
+    /* Doc: the class link of this Lerngruppe to post in Teams, with a QR code for the beamer. The live address
+       even when the page runs locally; the key itself comes from the list he just opened. */
+    function rosterLinkDialog() {
+        if (!rosterOpen()) return;
+        const live = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://www.docalvers.de' : location.origin;
+        const url = NL().link(live + location.pathname.replace(/^\/HTML\//, '/') + location.search, roster.key);
+        const ov = overlay(
+            '<div class="svp-gate-card vt-dlg-card" role="dialog" aria-label="Klassen-Link">' +
+            '<div class="svp-gate-title">Klassen-Link</div>' +
+            '<div class="svp-gate-sub">' + esc(groupLabel) + ' · ' + roster.names.length + ' Namen · nur in Teams posten: ' +
+                'wer den Link hat, sieht die Namensliste</div>' +
+            '<div class="vt-nl-qr" id="vt-nl-qr"></div>' +
+            '<input type="text" id="vt-nl-url" readonly value="' + esc(url) + '" aria-label="Klassen-Link">' +
+            '<div class="svp-gate-row">' +
+                '<button type="button" class="action secondary" id="vt-nl-close">Schließen</button>' +
+                '<button type="button" class="action" id="vt-nl-copy">Kopieren</button>' +
+            '</div></div>');
+        const inp = ov.querySelector('#vt-nl-url');
+        inp.addEventListener('focus', () => inp.select());
+        ov.querySelector('#vt-nl-close').addEventListener('click', closeOverlay);
+        ov.querySelector('#vt-nl-copy').addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(url); setStatus('Klassen-Link kopiert.'); }
+            catch (e) { inp.focus(); inp.select(); setStatus('Bitte mit Cmd+C kopieren.'); }
+        });
+        const draw = () => {
+            const box = ov.querySelector('#vt-nl-qr');
+            if (!box || typeof qrcode === 'undefined') return;
+            const qr = qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            box.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
+        };
+        if (typeof qrcode === 'undefined' && script && script.src) {
+            const q = document.createElement('script');
+            q.src = new URL('../qrcode.min.js', script.src).href;
+            q.onload = draw;
+            document.head.appendChild(q);
+        } else draw();
+    }
+
+    /* the list row of this Lerngruppe, opened with what this browser has (link key, or Doc's unlocked key) */
+    async function openRoster() {
+        if (!NL()) { roster = { state: 'none' }; return; }
+        try { roster = await NL().open(rosterEdits, PLAN, KLASSE); } catch (e) { roster = { state: 'locked' }; }
+    }
 
     /* the pupil takes his own entry back: the slot goes free and editable again */
     async function clearMine(i, j) {
@@ -1177,7 +1441,7 @@
                 failed.add(i + '-' + j);
                 lastTried[i + '-' + j] = text;
                 el.classList.add('unsaved');
-                setStatus(meldOk ? 'Ändern geht nur in den ersten zehn Minuten — bitte an der Karte „Stimmt was nicht?“ melden.'
+                setStatus(meldOk ? 'Ändern geht nur in den ersten zehn Minuten — bitte an der Karte auf „Problem“ klicken.'
                     : 'Ändern geht nur in den ersten zehn Minuten — bitte Herrn Alvers ansprechen.', true);
                 return;
             }
@@ -1322,7 +1586,8 @@
 
     window.vtToggleEdit = function () {
         if (editing) { saveTopics(); setEditing(false); render(); }
-        else setEditing(true);
+        /* redrawn, so the cards stand in place order for dragging (shownOrder) */
+        else { setEditing(true); render(); }
     };
 
     /* topics back to the built-in list (names untouched) */
@@ -1766,7 +2031,7 @@
         if (here) { groupLabel = here.label; groupKnown = true; }
         /* Ohne ?g stuende die erste Gruppe im Kopf, gespeichert wuerde aber unter
            data-klasse - ein stiller Fehlgriff. Also gleich umlenken. */
-        if (!here) { location.replace(location.pathname + '?g=' + encodeURIComponent(groups[0].key)); return; }
+        if (!here) { location.replace(location.pathname + '?g=' + encodeURIComponent(groups[0].key) + location.hash); return; }
 
         /* Eine Pille je Gruppe wurde zu breit, sobald gekoppelte Klassen dabei
            sind ("FOG25-2 + FOW25-2"). Also dasselbe Dropdown wie auf der
@@ -1937,7 +2202,8 @@
         loadBewState();
     });
 
-    function openMatrix(i, pos, role, roleLabel) {
+    /* view: the read-only view of the sheet handed in (bewertungsmatrix.html ?view=1, see addBmView) */
+    function openMatrix(i, pos, role, roleLabel, view) {
         const t = list[pos] || {};
         /* A locked field may show "vergeben"/"eingetragen" instead of a name (an
            old sealed entry) - that is a placeholder and has no business on a
@@ -1955,11 +2221,50 @@
                 ts: Date.now()
             }));
         } catch (e) { /* private mode: the sheet simply opens empty */ }
-        const url = MATRIX + '?v=' + encodeURIComponent(talkId(i, role));
+        const url = MATRIX + '?v=' + encodeURIComponent(talkId(i, role)) + (view ? '&view=1' : '');
         /* Own tab, so the list of talks stays open next to the sheet. If the
            browser blocks the popup, go there in this tab rather than nowhere. */
         const win = window.open(url, '_blank');
         if (!win) location.href = url;
+    }
+
+    /* Doc, 09.12.2026: the Bewertungsmatrix icon of the plans on every card, at the head of its Bewerten
+       line, right in front of the word ("macht das da hin bitte" - first it stood behind the title).
+       Same builder as in the plans (svp-bm-icon.js) and the same sheet as the Coach/Team buttons beside
+       it (openMatrix): Coach for Doc logged in, Team for everybody else. */
+    function addBmIcon(i, pos) {
+        const row = $('row-' + i);
+        const lbl = row && row.querySelector('.vt-grades > .vt-grade-lbl');
+        if (!lbl || !window.svpBmIcon || row.querySelector('.talk-bm')) return;
+        lbl.before(window.svpBmIcon.button('Bewertungsmatrix · Vortrag ' + (pos + 1), function (r) {
+            openMatrix(i, pos, r[0], r[1]);
+            flushAll();
+        }));
+    }
+
+    /* Doc, 09.12.2026: "das Icon pro Vortrag mit den Bewertungen zeigen ... hinter die Bewertungspunkte, sowohl
+       bei mir einmal und ein anderes beim Team" - behind each points box a small table (svp-bm-icon.js view, C or T)
+       that opens the sheet handed in, read-only (bewertungsmatrix.html ?view=1). Only where points stand, i.e. for
+       Doc logged in and unlocked (sheetPts is empty otherwise) or the class with its link once the results are
+       published (pubRes, publishResults), and only for a sheet with criteria: a total typed by hand (manual) has
+       nothing to show. There the slot holds the same icon greyed out and without a click (svpBmIcon.view without
+       open), so every card shows it in the same place. */
+    function addBmView(i, pos, role) {
+        const slot = $('bmv-' + role[0] + '-' + i);
+        if (!slot || slot.firstChild || !window.svpBmIcon || !window.svpBmIcon.view) return;
+        const p = (sheetPts[i] || {})[role[0]];
+        const own = p && typeof p.got === 'number' && !p.manual;          /* Doc: a sheet with criteria */
+        const pub = !!(pubRes[i] && pubRes[i][role[0]]);                  /* the class: a published result */
+        /* no sheet yet ("–", or only a total typed by hand): the same icon, greyed out and dead (Doc, 09.12.2026) */
+        if (!own && !pub) {
+            /* points typed by hand stand there, but there is no sheet behind them: "nicht verfügbar", not "noch keine" */
+            const hand = !!(p && typeof p.got === 'number' && p.manual);
+            slot.appendChild(window.svpBmIcon.view(role[0], null, hand ? 'hand' : ''));
+            return;
+        }
+        slot.appendChild(window.svpBmIcon.view(role[0], function () {
+            openMatrix(i, pos, role[0], role[1], true);
+        }));
     }
 
     /* ---------- shared list, date and mark per talk ----------
@@ -2010,7 +2315,20 @@
     if (!window.svpNoten && script && script.src) {
         const sn = document.createElement('script');
         sn.src = new URL('../svp-noten.js', script.src).href;
+        sn.addEventListener('load', fillTimes);   /* the time chips drawn before it came */
         document.head.appendChild(sn);
+    }
+    /* the grading-sheet icon (addBmIcon) - the plans load it themselves (svp-plan.js) */
+    if (!window.svpBmIcon && script && script.src) {
+        const sb = document.createElement('script');
+        sb.src = new URL('../svp-bm-icon.js', script.src).href;
+        sb.addEventListener('load', function () {
+            list.forEach((t, pos) => {
+                addBmIcon(t.id, pos);
+                ROLES.forEach((r) => addBmView(t.id, pos, r));
+            });
+        });
+        document.head.appendChild(sb);
     }
 
     function cleanList(arr) {
@@ -2035,18 +2353,23 @@
         const a = A();
         if (!a) return;
         try {
-            const pages = '(' + [TOPICS_PAGE, TOPICS_SHARED, META_PAGE].map((p) => '"' + p + '"').join(',') + ')';
+            const ROSTER_PAGE = META_PAGE + '/namensliste';     /* the class list, ciphertext (svp-namensliste.js) */
+            const pages = '(' + [TOPICS_PAGE, TOPICS_SHARED, META_PAGE, ROSTER_PAGE, RESULTS_PAGE].map((p) => '"' + p + '"').join(',') + ')';
             const res = await fetch(a.DB_URL + '/rest/v1/svp_plan_edits?page=in.' +
                 encodeURIComponent(pages) + '&select=page,edits,ts', {
                 headers: { apikey: a.DB_KEY, Authorization: 'Bearer ' + a.DB_KEY }
             });
             if (!res.ok) return;
             const rows = await res.json();
-            [TOPICS_PAGE, META_PAGE].forEach((p) => {
+            [TOPICS_PAGE, META_PAGE, RESULTS_PAGE].forEach((p) => {
                 const r = rows.find((x) => x.page === p);
                 cloudBase[p] = r ? { ts: r.ts, daten: r.edits || {} } : null;
             });
+            const resRow = rows.find((r) => r.page === RESULTS_PAGE);
+            resultsEdits = (resRow && resRow.edits) || null;
             const own = rows.find((r) => r.page === META_PAGE);
+            const ros = rows.find((r) => r.page === ROSTER_PAGE);
+            rosterEdits = (ros && ros.edits) || null;
             /* this Lerngruppe's own list - until it has one, the plan-wide template */
             const ownCat = rows.find((r) => r.page === TOPICS_PAGE);
             const cat = ownCat || rows.find((r) => r.page === TOPICS_SHARED);
@@ -2211,6 +2534,8 @@
     /* Decrypted points per talk and role, and Doc's overrides - in MEMORY
        only, cleared the moment the key is locked again. */
     const sheetPts = {};      /* id -> { coach: {got, max}, publikum: {got, max} } */
+    const sheetFull = {};     /* id -> { coach: payload, publikum: payload } - the whole decrypted sheet (publishResults) */
+    let sheetsComplete = false;   /* the last loadNoten opened every sheet it read */
     const noteOver = {};      /* id -> text Doc typed over the computed mark */
     /* ciphertext -> plain text: the 20 s poll must not re-open every sheet */
     const openCache = new Map();
@@ -2223,7 +2548,9 @@
 
     async function loadNoten() {
         for (const k in sheetPts) delete sheetPts[k];
+        for (const k in sheetFull) delete sheetFull[k];
         for (const k in noteOver) delete noteOver[k];
+        sheetsComplete = false;
         if (!gradesVisible()) { openCache.clear(); return; }
         const a = A();
         try {
@@ -2233,6 +2560,7 @@
                 headers: { apikey: a.DB_KEY, Authorization: 'Bearer ' + a.DB_KEY }
             });
             if (res.ok) {
+                let complete = true;
                 for (const r of await res.json()) {
                     if (!r.taken || !r.data_enc) continue;
                     try {
@@ -2240,14 +2568,89 @@
                         if (typeof d.got !== 'number') continue;
                         (sheetPts[r.idx] = sheetPts[r.idx] || {})[r.rolle] = { got: d.got, max: d.max,
                             bonus: typeof d.bonus === 'number' ? d.bonus : 0, manual: !!d.manual };
-                    } catch (e) { /* unreadable sheet: no points from it */ }
+                        (sheetFull[r.idx] = sheetFull[r.idx] || {})[r.rolle] = d;
+                    } catch (e) { complete = false; /* unreadable sheet: no points from it */ }
                 }
+                /* only a read in which every sheet opened may be published - never a partial list over a whole one */
+                sheetsComplete = complete;
             }
         } catch (e) { /* offline: no computed marks, overrides still below */ }
         for (const k of Object.keys(meta.noten)) {
             try { noteOver[k] = JSON.parse(await openCached(meta.noten[k])).note || ''; } catch (e) { }
         }
         await loadBogenDef();
+    }
+
+    /* ---------- published results ----------
+       Doc, 09.12.2026: "die Schülerinnen und Schüler sollen die Bewertungen sehen können ... Das ist ja gerade der
+       Witz." The sheets themselves open only with Doc's key, so his page publishes a SUMMARY per talk, readable for
+       the class: one row of svp_plan_edits per Lerngruppe (RESULTS_PAGE - anon-readable, written by Doc only, like
+       the list and the dates; no new table, no policy), sealed with the key of the class list (svp-namensliste.js,
+       the key in the class link) - so it reads like the names: the class with its link, Doc, nobody else.
+       Content per talk and role: the points per criterion, the criteria they were given on (frozen) and the totals.
+       Doc's Coach sheet keeps his comments per criterion; the team's sheet goes without any free text, without its
+       senders' names and without the SoS name. One team sheet per talk (three pupils fill in ONE sheet), so the
+       team's "average" is that sheet and n is 1. A total typed by hand (manual) is no sheet: not published.
+       Written only from Doc's page (logged in, unlocked, class list open), only when it differs from the row in the
+       cloud. Switched on by Doc on 09.12.2026 ("ja, Kommentare sichtbar, push"): RESULTS_PUBLISH; ?publish=1 in the
+       address still forces one run. */
+    const RESULTS_PAGE = META_PAGE + '/ergebnisse';
+    const RESULTS_LABEL = 'svp-ergebnisse|' + PLAN + '/' + KLASSE;
+    const RESULTS_PUBLISH = true;
+    let resultsEdits = null;  /* the results row as read: { v, kid, blob } or null */
+    let pubRes = {};          /* the published results, opened: id -> { coach: summary, publikum: summary } */
+    let pubAny = false;       /* any published result in this Lerngruppe - then every card gets the icon slots */
+
+    async function loadResults() {
+        pubRes = {};
+        pubAny = false;
+        if (!resultsEdits || !resultsEdits.blob || roster.state !== 'open' || !roster.key || !NL() || !NL().openWithKey) return;
+        try {
+            const data = JSON.parse(await NL().openWithKey(roster.key, resultsEdits.blob, RESULTS_LABEL));
+            if (data && data.list && typeof data.list === 'object') pubRes = data.list;
+        } catch (e) { /* another key (a new class link) or damaged: nothing shown */ }
+        pubAny = Object.keys(pubRes).some((k) => pubRes[k] && (pubRes[k].coach || pubRes[k].publikum));
+    }
+
+    /* the summary of one decrypted sheet, or null for a total typed by hand */
+    function resultOf(d, coach) {
+        if (!d || d.manual || typeof d.got !== 'number') return null;
+        const rows = {};
+        Object.keys(d.rows || {}).forEach((nr) => {
+            const r = d.rows[nr] || {};
+            const e = {};
+            if (r.pts !== undefined && r.pts !== null && r.pts !== '') e.pts = r.pts;
+            if (coach && r.note) e.note = String(r.note);
+            if (Object.keys(e).length) rows[nr] = e;
+        });
+        return { lang: d.lang || 'de', frozen: d.frozen || null, rows: rows,
+            got: d.got, max: d.max, bonus: typeof d.bonus === 'number' ? d.bonus : 0, n: 1 };
+    }
+
+    let publishing = false;
+    async function publishResults() {
+        const asked = RESULTS_PUBLISH || /(?:^|[?&])publish=1(?:&|$)/.test(location.search.slice(1));
+        if (!asked || publishing || !gradesVisible() || !sheetsComplete) return;
+        if (roster.state !== 'open' || !roster.key || !NL() || !NL().sealWithKey) return;   /* no class list: no class key */
+        const list = {};
+        Object.keys(sheetFull).forEach((i) => {
+            const c = resultOf(sheetFull[i].coach, true);
+            const p = resultOf(sheetFull[i].publikum, false);
+            if (c || p) list[i] = Object.assign({}, c ? { coach: c } : {}, p ? { publikum: p } : {});
+        });
+        /* idempotent: nothing is written while the cloud already holds exactly this */
+        if (JSON.stringify(list) === JSON.stringify(pubRes)) return;
+        publishing = true;
+        try {
+            const sealed = await NL().sealWithKey(roster.key, JSON.stringify({ v: 1, list: list }), RESULTS_LABEL);
+            await queueCloud(() => postEdits(RESULTS_PAGE, { v: 1, kid: sealed.kid, blob: sealed.blob }));
+            resultsEdits = { v: 1, kid: sealed.kid, blob: sealed.blob };
+            pubRes = list;
+            pubAny = Object.keys(list).length > 0;
+            setStatus('☁ Ergebnisse für die Klasse veröffentlicht (' + Object.keys(list).length + ' Vorträge)');
+        } catch (e) {
+            setStatus('☁ Ergebnisse NICHT veröffentlicht: ' + e.message, true);
+        } finally { publishing = false; }
     }
 
     /* ---------- points by hand ----------
@@ -2464,7 +2867,8 @@
        eintrifft. Zahlen gibt es nur angemeldet UND entsperrt: sheetPts wird
        von loadNoten() sonst gar nicht erst gefuellt. */
     function ptsHtml(i, role) {
-        const p = (sheetPts[i] || {})[role[0]];
+        /* Doc unlocked: his decrypted sheet; everybody else with the class link: the published result */
+        const p = (sheetPts[i] || {})[role[0]] || (pubRes[i] || {})[role[0]];
         const has = p && typeof p.got === 'number';
         const got = has ? wholePts(p.got) : null;
         const txt = has ? got + (typeof p.max === 'number' ? '/' + p.max : '') : '–';
@@ -2476,7 +2880,25 @@
         if (edit) t += ' — klicken, um die Punkte ' + HAND + ' einzutragen';
         return '<span class="vt-pts' + (has ? '' : ' none') + (has && p.manual ? ' hand' : '') + (edit ? ' edit' : '') + '"' +
             (edit ? ' id="pts-' + role[0] + '-' + i + '" role="button" tabindex="0"' : '') +
-            ' title="' + esc(t) + '">' + esc(txt) + '</span>';
+            ' title="' + esc(t) + '">' + esc(txt) + '</span>' +
+            /* the slot of the view icon (addBmView) - in every card wherever one can stand, so nothing moves */
+            (edit || pubAny ? '<span class="vt-bmv" id="bmv-' + role[0] + '-' + i + '"></span>' : '');
+    }
+
+    /* Doc, 09.12.2026: "die Namen, die noch nicht vorgetragen haben, so leicht rot machen, dass man auf den ersten
+       Blick sieht, wer fehlt" - a name field turns light red (svp-talks.css .vt-todo) while its talk has no grade:
+       no mark (worked out from both sheets, or set by hand) and no Coach points. Marks are per talk, not per
+       person, so all names of a card go together. Doc's view only (logged in and unlocked - only there the grades
+       are known; nobody is marked in public), and only a real name: an empty field or a placeholder of an old
+       sealed entry ("vergeben", "eingetragen") stays as it is. */
+    function talkGraded(i) {
+        return !!(noteCalc(i) || noteOver[i] || (sheetPts[i] || {}).coach);
+    }
+    function notPresented(i, j, el) {
+        if (!gradesVisible() || talkGraded(i)) return false;
+        const v = (el.value || '').trim();
+        if (!v || /^(vergeben|eingetragen)$/i.test(v)) return false;
+        return editable(i, j) || showsName(i, j);
     }
 
     function noteCalc(i) {
@@ -2495,7 +2917,7 @@
         const s = bewIn[i];
         return !!(meta.noten[i] || (s && s.coach && s.publikum));
     }
-    const NOTE_GIVEN = 'Note vergeben — sehen kann sie nur Doc Alvers';
+    const NOTE_GIVEN = 'gesperrt – Note vergeben, zum Anzeigen entsperren (sehen kann sie nur Doc Alvers)';
     const NOTE_NONE = 'Noch keine Note vergeben';
 
     /* Everybody else sees the field as well, but only WHETHER a mark is
@@ -2614,7 +3036,7 @@
         if (!editing) render();
     }
 
-    /* ---------- "Stimmt was nicht?" ------------------------------------
+    /* ---------- "Problem" (until 30.11.2026 "Stimmt was nicht?") -------
        Pupils can change their own entry for ten minutes only; after that
        they came to Doc and said that "everything" was wrong (Doc, 28.10.2026).
        Now every card carries a button for it: name, what should happen, a
@@ -2653,7 +3075,7 @@
         const e = list.find((x) => x.id === i);
         return e && rowTaken(i) && ohneTitel(e) ? 'titel' : null;
     }
-    /* Lucide "flag" (ISC) - also the sign on the card's "Stimmt was nicht?" button (meldBtn) */
+    /* Lucide "flag" (ISC) - also the sign on the card's "Problem" button (meldBtn) */
     const FLAG_D = 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7';
     const FLAG_SVG = '<svg class="vt-frage-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
         '<path d="' + FLAG_D + '" fill="none" stroke="currentColor"' +
@@ -2723,9 +3145,11 @@
         return t ? 'Fundus · ' + t.title : 'Nr. ' + idx + ' (keine Karte)';
     }
 
-    /* The button at the end of a card's Bewerten line. Pupils see "Stimmt was
-       nicht?" and, once somebody has asked, "Gemeldet"; Doc sees how many
-       requests are open for this card. */
+    /* The button at the end of a card's Bewerten line. Pupils see "Problem"
+       and, once somebody has asked, "Gemeldet"; Doc sees how many requests are
+       open for this card ("2 offen"). Short words, so the button fits into the
+       Bewerten line instead of wrapping under it (Doc, 30.11.2026: "Stimmt was
+       nicht? -> Problem (Button schmaler, so dass auf eine Zeile)"). */
     /* A sibling of the Abgabe button beside it (Doc, 27.11.2026: "höher als Abgabe
        und es stimmt auch im Design nicht"): the same .badge, a drawn sign of the
        same size (.mat-upload-svg) in front of the word - the flag of the hint
@@ -2741,17 +3165,17 @@
         if (!meldOk) return '';
         const n = meldOffen(i).length;
         if (logged() && n) {
-            return meldBtn(i, ' hot', 'Offene Meldungen zu diesem Vortrag ansehen', false,
-                n + (n === 1 ? ' Meldung' : ' Meldungen'));
+            /* the flag in front already says what is open - "2 offen" keeps the width of "Problem" */
+            return meldBtn(i, ' hot', 'Offene Meldungen zu diesem Vortrag ansehen', false, n + ' offen');
         }
         const k = frageOf(i);
         if (k && !n) {
-            /* the card is asking - the button answers, in the red of the hint */
-            return meldBtn(i, ' hot', esc(FRAGEN[k][1]), false, k === 'titel' ? 'Thema melden' : 'Jetzt melden');
+            /* the card is asking - the button answers, in the red of the hint; the hint above says what */
+            return meldBtn(i, ' hot', esc(FRAGEN[k][1]), false, 'Melden');
         }
         return meldBtn(i, n ? ' sent' : '',
-            n ? 'Für diesen Vortrag ist schon etwas gemeldet — weitere Meldung schicken' : 'Austragen, Thema wechseln, Wunschthema: hier an Herrn Alvers melden',
-            !!n, n ? 'Gemeldet' : 'Stimmt was nicht?');
+            n ? 'Für diesen Vortrag ist schon etwas gemeldet — weitere Meldung schicken' : 'Problem melden: austragen, Thema wechseln, Wunschthema – geht an Herrn Alvers',
+            !!n, n ? 'Gemeldet' : 'Problem');
     }
 
     function wireMeld(i) {
@@ -2798,7 +3222,7 @@
         const out = [];
         const known = new Set(catalogue.map((e) => e.id));
         const shown = (id) => list.some((e) => e.id === id);
-        const nm = (s) => (s.name && s.name !== '??' ? '„' + s.name + '“' : 'Name');
+        const nm = (s) => (s.name && s.name !== '??' && display(s.name) != null ? '„' + display(s.name) + '“' : 'Name');
         const ids = Object.keys(slotMap).map(Number).sort((a, b) => a - b);
         ids.forEach((id) => {
             const taken = slotMap[id].filter((s) => s.taken);
@@ -2817,9 +3241,11 @@
             if (!s.taken || s.name == null) return;
             const ask = shown(id) ? [id] : [];
             if (s.name === '??') { out.push({ idx: id, frage: 'unlesbar', ids: ask, text: meldOrt(id) + ': ein Name lässt sich nicht entschlüsseln' }); return; }
-            const k = s.name.trim().toLowerCase().replace(/\s+/g, ' ');
-            if (k.length <= 2) out.push({ idx: id, frage: 'kurz', ids: ask, text: meldOrt(id) + ': sehr kurzer Name „' + s.name + '“ — Bruchstück?' });
-            if (!seen.has(k)) seen.set(k, { name: s.name, at: [] });
+            const shownName = display(s.name);
+            if (shownName == null) return;        /* an id from the class list while the list is closed here */
+            const k = shownName.trim().toLowerCase().replace(/\s+/g, ' ');
+            if (k.length <= 2) out.push({ idx: id, frage: 'kurz', ids: ask, text: meldOrt(id) + ': sehr kurzer Name „' + shownName + '“ — Bruchstück?' });
+            if (!seen.has(k)) seen.set(k, { name: shownName, at: [] });
             seen.get(k).at.push(id);
         }));
         seen.forEach((v) => {
@@ -2858,7 +3284,7 @@
         let wahl = art || '';
         const ov = overlay(
             '<form class="svp-gate-card vt-dlg-card" id="vt-meld-form" autocomplete="off">' +
-                '<div class="svp-gate-title" id="vt-dlg-title">' + esc(head || 'Stimmt was nicht?') + '</div>' +
+                '<div class="svp-gate-title" id="vt-dlg-title">' + esc(head || 'Problem melden') + '</div>' +
                 '<div class="svp-gate-sub">' + esc(idx == null ? 'Allgemein — kein bestimmter Vortrag' : meldOrt(idx)) + '</div>' +
                 '<label class="vt-dlg-lbl" for="vt-meld-name">Dein Name</label>' +
                 '<input type="text" id="vt-meld-name" maxlength="60" spellcheck="false" autocomplete="off">' +
@@ -3061,6 +3487,8 @@
     const HINT = 'Klick auf <b>&#9998; Bearbeiten</b> macht Thema und Leitfrage editierbar &mdash; gespeichert wird beim Klick auf ' +
         '&bdquo;Fertig&ldquo;, in der Cloud (nur angemeldet). Themen und <b>Reihenfolge</b> gelten je Lerngruppe &mdash; ' +
         'jede Gruppe hat ihre eigene Liste; die Reihenfolge ist der Vortragsplan, das Datum h&auml;ngt am Platz. ' +
+        /* shownOrder: calendar order on screen, place order while editing */
+        'Angezeigt werden die Karten nach <b>Datum</b>, die Nummer bleibt der Platz; im Bearbeiten-Modus stehen sie nach Platz. ' +
         '<b>+ Vortrag hinzuf&uuml;gen</b> unter der Liste h&auml;ngt jederzeit ein weiteres Thema an &mdash; auch ohne Bearbeiten-Modus. ' +
         'Im Bearbeiten-Modus ist die <b>Nummer der Anfasser</b>: damit l&auml;sst sich die Reihenfolge ziehen. Die ' +
         '<b>rechte Maustaste</b> auf einer Karte dupliziert ein Thema, schiebt es eine Position h&ouml;her oder ' +
@@ -3069,6 +3497,8 @@
         'Namen an: die Namen h&auml;ngen am Thema, nicht an der Position. ' +
         'Die <b>Namen</b> stehen in der Cloud und sind f&uuml;r alle sichtbar &mdash; so sieht jeder, wer welchen ' +
         'Vortrag h&auml;lt. Eintragen kann sich jeder selbst, einen fremden Eintrag &auml;ndern kann nur Doc Alvers. ' +
+        'Hat die Lerngruppe eine <b>Klassenliste</b>, wird nicht mehr getippt: man w&auml;hlt den eigenen vollen Namen aus ' +
+        'ihr, ein Platz pro Person &mdash; und die Namen sieht nur, wer den Klassen-Link aus Teams ge&ouml;ffnet hat. ' +
         'Zwei Namen sind die Regel: <b>+</b> und <b>&minus;</b> am rechten ' +
         'Zeilenrand machen daraus ein Trio oder einen einzelnen Vortrag. Ein Feld, in dem schon ein Name steht, ' +
         'l&auml;sst sich nicht wegklappen; erst den Eintrag l&ouml;schen. ' +
@@ -3077,7 +3507,7 @@
         'angemeldet und entsperrt: links die aus Coach- und Team-Bogen errechnete, hinter dem Pfeil das Feld ' +
         'f&uuml;r die <b>Endnote</b> von Hand &mdash; Feld leeren stellt die errechnete wieder her. ' +
         'Den eigenen Eintrag &auml;ndern kann man nur in den ersten zehn Minuten. Danach &mdash; austragen, Thema ' +
-        'wechseln, Wunschthema, Name falsch &mdash; an der Karte auf <b>Stimmt was nicht?</b> klicken: die Meldung ' +
+        'wechseln, Wunschthema, Name falsch &mdash; an der Karte auf <b>Problem</b> klicken: die Meldung ' +
         'geht verschl&uuml;sselt an Doc Alvers, die Karte zeigt dann &bdquo;Gemeldet&ldquo;.';
 
     /* What this page is called in prose. On a data-groups page the real name
@@ -3128,6 +3558,8 @@
            es aussieht und sich verhaelt wie jedes andere Menue der Seite. */
         bar.innerHTML =
             '<div class="vt-count" id="count"></div>' +
+            /* how to sign up with a class list, or why one cannot right now (updateRosterNote) */
+            '<div class="vt-nl-note" id="vt-nl-note" hidden></div>' +
             '<div class="vt-actions">' +
                 /* Doc's requests and findings, see updateMeldBtn() */
                 '<button type="button" class="action vt-meld-btn" id="btn-meld" hidden ' +
@@ -3146,13 +3578,34 @@
             text: 'Themen: Original', title: 'Themen auf die eingebaute Liste zurücksetzen (Namen bleiben)' });
         /* btn-key wird von updateKeyBtn beschriftet und ein- oder ausgeblendet */
         menu.item({ id: 'btn-key', className: 'secondary', hidden: true, text: '' });
+        menu.item({ id: 'btn-nl-link', className: 'secondary', hidden: true, text: 'Klassen-Link',
+            title: 'Link mit dem Schlüssel der Namensliste für Teams, mit QR-Code' });
         menu.item({ id: 'btn-reset', className: 'secondary', text: 'Namen zurücksetzen' });
-        menu.item({ id: 'btn-meld-new', className: 'secondary', hidden: true, text: 'Stimmt was nicht?',
-            title: 'Etwas melden, das keinen bestimmten Vortrag betrifft' });
+        menu.item({ id: 'btn-meld-new', className: 'secondary', hidden: true, text: 'Problem melden',
+            title: 'Ein Problem melden, das keinen bestimmten Vortrag betrifft' });
         menu.item({ id: 'btn-meld-list', className: 'secondary', hidden: true, text: 'Meldungen & Prüfung',
             title: 'Meldungen der Schüler und automatische Prüfung der Liste' });
         bar.querySelector('.vt-actions').appendChild(menu.el);
         vtMenu = menu;
+
+        /* Doc, 09.12.2026: "Bewertungsmatrix" as a plain button left of the menu, as tall as "Aktionen"
+           (both are button.action, svp-toolbar.css) - "wie unter Mehr auch": it opens exactly what the
+           nav entry Mehr > Bewertungsmatrix opens. The address and the tab are read off that very nav
+           link at the click (svp-nav.js runs after this script), so there is no second place to keep;
+           only a page without the nav falls back to the sheet address of this script (MATRIX). */
+        const bmBtn = document.createElement('button');
+        bmBtn.type = 'button';
+        bmBtn.className = 'action vt-bm-btn';
+        bmBtn.id = 'btn-bm';
+        bmBtn.textContent = 'Bewertungsmatrix';
+        bmBtn.title = 'Bewertungsmatrix Vortrag - Coach- und Publikumsbogen';
+        bmBtn.addEventListener('click', function () {
+            const a = document.querySelector('nav.quick-nav a[href$="/bewertungsmatrix.html"]');
+            const url = a ? a.href : new URL(MATRIX, location.href).href;
+            if (a && a.target) window.open(url, a.target, a.rel === 'noopener' ? 'noopener' : '');
+            else location.href = url;
+        });
+        bar.querySelector('.vt-actions').insertBefore(bmBtn, menu.el);
 
         const box = document.createElement('div');
         box.className = 'vt-list';
@@ -3197,6 +3650,7 @@
         go('btn-meld', () => meldPanel());
         go('btn-meld-list', () => meldPanel());
         go('btn-meld-new', () => meldDialog(null));
+        go('btn-nl-link', () => rosterLinkDialog());
     }
 
     buildPage();
@@ -3221,8 +3675,11 @@
         await Promise.all(Object.keys(chains).map((k) => chains[k]));
         try { await fetchSlots(); } catch (e) { setStatus('☁ Liste nicht geladen: ' + e.message, true); }
         await loadMeta();
+        await openRoster();
         applyCloudList();
         await loadNoten();
+        await loadResults();
+        await publishResults();
         await loadMeldungen();
         /* Only the 20 s poll used to respect the open edit mode; coming back to
            the tab redrew regardless and swallowed the change that had not been
@@ -3240,6 +3697,8 @@
         statusEl();
         loadBewState();
         await buildSwitch();
+        await nlReady;
+        if (NL()) NL().takeHash(PLAN, KLASSE);      /* "#k=..." from the class link: kept, then gone from the address bar */
         render();                                   /* topics first, names follow */
         /* The names are plain text and need no WebCrypto; the key only opens
            marks, requests and old sealed names. So a browser without it (a page
@@ -3262,6 +3721,17 @@
         /* pagehide cannot be awaited, but starting the save still beats losing
            it - iOS fires this and nothing else when the tab goes away */
         window.addEventListener('pagehide', () => { flushAll(); });
+
+        /* Logged in on notes.html in another tab or window, or the session ran out: what Doc may do on
+           the cards changes (correct a taken name, Bearbeiten, Entsperren). The page used to see that only
+           after a reload or a tab switch (Doc, 09.12.2026: "warum kann ich die Namen nicht ändern?") -
+           now svp-auth.js says so and the cards are drawn again. */
+        window.addEventListener('svp-auth-change', (e) => {
+            const on = !!(e.detail && e.detail.loggedIn);
+            setStatus(on ? 'Angemeldet — Namen lassen sich jetzt ändern.'
+                : 'Nicht mehr angemeldet — oben rechts „Login“, dann lassen sich Namen wieder ändern.', !on);
+            refresh();
+        });
 
         /* A whole class signs up at the same minute, all sitting on the page.
            Without polling a slot taken elsewhere stays writable here until the

@@ -11,7 +11,7 @@ APP="/Applications/DocBar.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-swiftc -O -o "$APP/Contents/MacOS/DocBar" main.swift docbarclient.swift -framework Cocoa
+swiftc -O -o "$APP/Contents/MacOS/DocBar" main.swift docbarclient.swift desktoptidy.swift dockkeeper.swift -framework Cocoa
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -28,6 +28,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>Dr. Michael R. Alvers</string>
+  <key>NSAppleEventsUsageDescription</key><string>Beim „Aufräumen“ fragt DocBar den Finder nach den Schreibtisch-Symbolen und legt sie an die Unterkante – nur die Positionen, keine Datei wird verschoben.</string>
 </dict>
 </plist>
 PLIST
@@ -35,6 +36,8 @@ PLIST
 # Weekly Claude usage reader, run by DocBar every 60 s (before signing: the seal covers Resources).
 cp claude-usage.mjs "$APP/Contents/Resources/"
 
-codesign --force --sign - "$APP" >/dev/null 2>&1 || true
+# A real certificate keeps the Finder approval alive across rebuilds, which an ad-hoc signature does not (each
+# rebuild was a new cdhash and asked again).
+codesign --force --sign "Pinker-Finder Dev" "$APP" || codesign --force --sign - "$APP"
 
 echo "built: $APP"

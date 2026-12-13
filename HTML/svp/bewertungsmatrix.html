@@ -130,6 +130,8 @@
             flex-wrap: wrap;
             gap: 10px 14px;
         }
+        /* the flex above would beat the attribute (04.12.2026: that left a dead button on sheets without a talk) */
+        .bm-send[hidden] { display: none; }
 
         /* Messages of the send row: under the table, right-aligned, so the
            totals row keeps its height. */
@@ -144,6 +146,12 @@
             to { background: transparent; }
         }
         @media print { .bm-send { display: none !important; } }
+        /* The answer to "Bewertung senden" as a card in the middle of the screen (svp-bm-send.js card, on the
+           talk pages' dialog card) - title in the colour of the outcome (Doc, 04.12.2026: the line above sat
+           at the bottom edge of the tablet and nobody saw it). */
+        .bm-result.ok .bm-result-title { color: var(--phi); }
+        .bm-result.err .bm-result-title { color: var(--ypsilon); }
+        .bm-result .bm-result-text { margin-top: 10px; }
 
         /* Head fields: Vortragende, Thema, Team, Gutachter. */
         .bm-fields {
@@ -342,6 +350,36 @@
         table.bm td.got input.over {
             border-color: var(--ypsilon);
             outline: 1px solid var(--ypsilon);
+        }
+
+        /* Fewer points than the criterion's maximum (Doc, 10.12.2026: "wo es Abweichungen gibt leicht rot"):
+           markPoints() sets .bm-off. The light Upsilon tint of the talk pages (.vt-todo in svp-talks.css), laid
+           OVER the field's own background, so it reads on the white field of Hell and the dark ones of Blau
+           and Grau alike. Full points (Doc, 11.12.2026: "die, die volle Punkte haben, grün") get .bm-full, the
+           same recipe in phi green. Screen only - the paper stays black on white. */
+        @media screen {
+            table.bm td.got input.bm-full {
+                background: linear-gradient(rgba(121, 158, 49, 0.18), rgba(121, 158, 49, 0.18)), var(--input-bg);
+                border-color: rgba(121, 158, 49, 0.75);
+            }
+            html:not(.svp-light) table.bm td.got input.bm-full {
+                background: linear-gradient(rgba(121, 158, 49, 0.3), rgba(121, 158, 49, 0.3)), var(--input-bg);
+                border-color: rgba(170, 210, 95, 0.6);
+            }
+            table.bm td.got input.bm-full:focus,
+            html:not(.svp-light) table.bm td.got input.bm-full:focus { border-color: var(--cyan); }
+
+            table.bm td.got input.bm-off {
+                background: linear-gradient(rgba(176, 36, 24, 0.14), rgba(176, 36, 24, 0.14)), var(--input-bg);
+                border-color: rgba(176, 36, 24, 0.55);
+            }
+            /* the dark schemes need a little more tint to read as red at all */
+            html:not(.svp-light) table.bm td.got input.bm-off {
+                background: linear-gradient(rgba(176, 36, 24, 0.3), rgba(176, 36, 24, 0.3)), var(--input-bg);
+                border-color: rgba(235, 120, 105, 0.6);
+            }
+            table.bm td.got input.bm-off:focus,
+            html:not(.svp-light) table.bm td.got input.bm-off:focus { border-color: var(--cyan); }
         }
 
         table.bm th.cmt, table.bm td.cmt { width: 30%; min-width: 12rem; }
@@ -666,6 +704,24 @@
             .bm-sos input { padding: 0 4px; }
             .bm-big { color: #8a6400; font-size: 1.2rem; }
         }
+        /* Read-only view of a sheet handed in (?view=1, opened from the icon behind the points on the list of talks):
+           nothing to fill in, send, clear, edit or time. The fields stay readable, only locked (lockView). */
+        body.bm-view #bmSend,
+        body.bm-view #bmClear,
+        body.bm-view #bmEdit,
+        body.bm-view #bmCancel,
+        body.bm-view #bmOrig,
+        body.bm-view #bmAdd,
+        body.bm-view #bmClock,
+        body.bm-view #bmSeg { display: none !important; }
+        body.bm-view input:disabled,
+        body.bm-view textarea:disabled,
+        body.bm-view select:disabled {
+            cursor: default;
+            opacity: 1;
+            color: var(--text);
+            -webkit-text-fill-color: var(--text);
+        }
     </style>
 </head>
 
@@ -776,6 +832,7 @@
 
     <script src="svp-auth.js"></script>
     <script src="svp-crypto.js"></script>
+    <script src="svp-bm-send.js"></script>
     <script src="svp-noten.js"></script>
     <script src="svp-gong.js"></script>
     <script>
@@ -913,6 +970,33 @@
                 }
             };
 
+            /* Every sheet keeps the criteria it was filled in with. The criteria themselves are Doc's cloud edit
+               (svp_plan_edits, see pullRemote), changed by him on 08.12.2026 ("Sachlich richtige Informationen"
+               2 -> 3 points, "Inhalte ... verständlich" 5 -> 3, the sheet 42 -> 41 + 3 Bonus). Until then a sheet
+               stored only its points and took the maxima from Doc's current sheet, so every change of a maximum
+               moved the result of every sheet already filled in. Since then the first point
+               freezes the criteria into the sheet (state.frozen, freezeRows) and they travel with it to the cloud.
+               A sheet with points but without such a copy was filled in before 08.12.2026 and is read against
+               the sheet as it stood then: LEGACY_ROWS, Doc's cloud edit of 04.11.2026 (svp_plan_edits, German
+               sheet, 42 + 3 Bonus). A record - never edit these rows. */
+            const LEGACY_ROWS = {
+                de: [
+                    { max: 2, bonus: 1, show: '2 + 1', text: 'Abstract erstellt (Inhalt des Vortrages kompakt zusammengefasst, written in English is a bonus)' },
+                    { max: 2, sos: true, text: 'Konsultation mit Schülerinnen und/oder Schülern gehabt?' },
+                    { max: 3, text: 'Motivation und Einführung für das Thema gegeben?' },
+                    { max: 3, text: 'Klare Gliederung des Vortrages vorhanden?' },
+                    { max: 2, text: 'Sachlich richtige Informationen in ausreichender Tiefe und Umfang?' },
+                    { max: 5, text: 'Inhalte wurden verständlich für das jeweilige Publikum aufgearbeitet und dargeboten?' },
+                    { max: 5, text: 'Vortragsstil gut? Frei und sicher vorgetragen? Körperhaltung gut?' },
+                    { max: 3, text: 'Optisch anspruchsvolle Darstellung der Folien, Seitenzahlen (bei PowerPoint) vorhanden?' },
+                    { max: 2, text: 'Quellen wissenschaftlich korrekt zitiert?' },
+                    { max: 5, text: 'Vereinbarte Zeit wurde eingehalten?' },
+                    { max: 10, text: 'Fragen wurden souverän beantwortet? (Trick von Doc Alvers und/oder ggf. abgesprochene Fragen)' },
+                    { max: 0, bonus: 1, text: 'Bonus: Talk was given in English.' },
+                    { max: 0, bonus: 1, text: 'Bonus: Video(s) wurde(n) erstellt.' }
+                ]
+            };
+
             /* Which talk is being graded? The Vortraege pages link here with
                ?v=<plan>-<gruppe>-<nr>, and every talk keeps its OWN filled sheet
                - one shared sheet would have talk 2 overwrite talk 1 (Doc,
@@ -921,6 +1005,12 @@
             try { talk = new URLSearchParams(location.search).get('v') || ''; } catch (e) { }
             /* the plan a talk belongs to: its id is plan-Lerngruppe-row-role (vortraege.js talkId), e.g. "inf13-a-3-coach" */
             const planOfTalk = function () { return String(talk).split('-')[0]; };
+            /* ?view=1: the sheet handed in for this talk and role, read-only (Doc, 09.12.2026: the icon behind the
+               points on the list of talks, "da könnt ihr euch gleich mal angucken, wie es so gelaufen ist"). It comes
+               from the database (loadView), never from this device, and nothing is stored: save() does nothing, so a
+               sheet Doc is filling in on this device is never touched. */
+            let VIEW = false;
+            try { VIEW = !!talk && new URLSearchParams(location.search).get('view') === '1'; } catch (e) { }
 
             /* A talk is graded twice: the Coach and the audience. How the two
                count is set in svp-noten.js, shared with the list of talks (Doc,
@@ -975,6 +1065,7 @@
             }
 
             function load() {
+                if (VIEW) return { lang: 'de', fields: {}, sos: '', rows: {} };
                 try {
                     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
                     if (s && SHEETS[s.lang]) return s;
@@ -1042,7 +1133,16 @@
             }
             const meta = state.meta || null;
 
+            /* The Coach sheet is always Doc's own: the Gutachter field starts with his name (Doc, 07.12.2026:
+               "bitte hier immer meinen Namen (Coach) voreintragen lassen"). Only an EMPTY field is filled and
+               nothing is saved here - a name typed or restored from the cloud stays, and merely opening a sheet
+               does not mark it as filled in the talk list (vortraege.js graded() looks at the stored entry). */
+            const COACH_NAME = 'Dr. Alvers';
+            if (role === 'coach' && !(state.fields.reviewer || '').trim()) state.fields.reviewer = COACH_NAME;
+
             function save() {
+                if (VIEW) return;
+                state.edited = Date.now();       /* offerBlankPoints: how fresh a sheet without a talk is */
                 try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
             }
 
@@ -1050,11 +1150,62 @@
                 return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
 
-            /* Effective sheet: the built-in one with Doc's edits laid over. */
-            function sheet() {
+            /* Doc's current sheet: the built-in one with his edits laid over. */
+            function liveSheet() {
                 const base = SHEETS[state.lang];
                 const ov = overrides[state.lang];
                 return ov ? Object.assign({}, base, ov) : base;
+            }
+
+            /* any points entered on the sheet state `st` (whole points, as totals() counts them) */
+            function hasPoints(st) {
+                const rows = (st && st.rows) || {};
+                return Object.keys(rows).some(function (nr) {
+                    const p = rows[nr] && rows[nr].pts;
+                    return p !== undefined && p !== null && p !== '' && isFinite(Math.round(Number(p)));
+                });
+            }
+
+            /* The criteria the sheet state `st` is graded on (see LEGACY_ROWS): its own frozen copy, else - points
+               from before 08.12.2026 - the sheet of that time, else null: a sheet without points follows Doc's
+               current one. */
+            function frozenRows(st) {
+                const fr = st.frozen && st.frozen[st.lang];
+                if (fr && Array.isArray(fr.rows)) return fr.rows;
+                return hasPoints(st) && LEGACY_ROWS[st.lang] ? LEGACY_ROWS[st.lang] : null;
+            }
+
+            /* Effective sheet: Doc's current one with this sheet's own criteria. While Doc edits the sheet
+               itself it is the current one - that is what he changes. */
+            function sheet() {
+                const sh = liveSheet();
+                const rows = editing ? null : frozenRows(state);
+                return rows ? Object.assign({}, sh, { rows: rows }) : sh;
+            }
+
+            /* The first point freezes the criteria into the sheet: { <lang>: { at, rows } }. `at` (ms) lets
+               pullRemote tell a stale copy from a real one (refreezeRows); it is 0 for a sheet from before
+               08.12.2026, whose LEGACY_ROWS are no copy of the cloud's and must never be replaced. */
+            function freezeRows() {
+                if (state.frozen && state.frozen[state.lang]) return;
+                const old = frozenRows(state);
+                state.frozen = state.frozen || {};
+                state.frozen[state.lang] = { at: old ? 0 : Date.now(), rows: JSON.parse(JSON.stringify(old || liveSheet().rows)) };
+            }
+
+            /* Doc's sheet as the cloud has it, last changed at `remoteTs`. A sheet frozen AFTER that change must
+               carry it - if it does not, it was frozen from a stale copy in this browser (offline, a first visit,
+               a point typed before the cloud answered) and takes the cloud's now. A sheet frozen BEFORE the
+               change keeps its own criteria: that is the point of freezing. True when the sheet changed. */
+            function refreezeRows(remoteTs) {
+                if (VIEW) return false;          /* the view shows the criteria as they were sent */
+                const fr = state.frozen && state.frozen[state.lang];
+                if (!fr || !(fr.at > remoteTs)) return false;
+                const live = liveSheet().rows;
+                if (JSON.stringify(fr.rows) === JSON.stringify(live)) return false;
+                state.frozen[state.lang] = { at: fr.at, rows: JSON.parse(JSON.stringify(live)) };
+                save();
+                return true;
             }
 
             function fmt(n) {
@@ -1072,6 +1223,7 @@
                         '<input type="text" data-field="' + f[0] + '" value="' + esc(state.fields[f[0]] || '') +
                         '" autocomplete="off"></label>';
                 }).join('');
+                if (VIEW) lockView();
             }
 
             /* The sheet: head, one row per criterion, the totals row. */
@@ -1097,8 +1249,12 @@
                     const top = r.max + (r.bonus || 0);
                     const show = r.show || String(r.max || r.bonus || 0);
                     const isBonus = r.bonus && !r.max;
-                    /* whole points only, also for halves stored before 25.11.2026 */
-                    const got = st.pts === undefined || st.pts === null || st.pts === '' ? '' : String(Math.round(Number(st.pts)));
+                    /* whole points only, also for halves stored before 25.11.2026. A pure bonus row shows 0 until
+                       something is entered (Doc, 11.12.2026: "setz mal default auf 0") - display only, nothing is
+                       stored: a 0 adds nothing to the sum, and a sheet without points must stay one (hasPoints,
+                       the publikum score, the send check), so an untouched sheet still reads "-". */
+                    const got = st.pts === undefined || st.pts === null || st.pts === ''
+                        ? (isBonus ? '0' : '') : String(Math.round(Number(st.pts)));
                     h += '<tr data-i="' + i + '">' +
                         '<td class="nr">' + nr +
                         (editing ? '<button type="button" class="bm-x" data-del="' + i + '" title="Kriterium entfernen">&#10005;</button>' : '') +
@@ -1120,7 +1276,7 @@
                         '</td>' +
                         '<td class="got" data-label="' + esc(sh.cols.got) + '">' +
                         '<input type="number" inputmode="numeric" min="0" max="' + top + '" step="1" data-row="' + nr +
-                        '" value="' + esc(got) + '" aria-label="' + esc(sh.cols.got) + ' ' + nr + '"' +
+                        '" data-full="' + r.max + '" value="' + esc(got) + '" aria-label="' + esc(sh.cols.got) + ' ' + nr + '"' +
                         (got !== '' && Number(got) > top ? ' class="over"' : '') + '></td>' +
                         '<td class="cmt" data-label="' + esc(sh.cols.cmt) + '">' +
                         '<textarea rows="1" data-note="' + nr + '" aria-label="' + esc(sh.cols.cmt) + ' ' + nr + '">' +
@@ -1155,6 +1311,28 @@
                 const sendCell = elTable.querySelector('tfoot td.cmt');
                 if (sendCell) sendCell.appendChild(elSend);
                 for (const ta of elTable.querySelectorAll('textarea')) grow(ta);
+                for (const inp of elTable.querySelectorAll('input[data-row]')) markPoints(inp);
+                /* pullRemote redraws the table alone (Doc's criteria from the cloud) - the view locks it again */
+                if (VIEW) lockView();
+            }
+
+            /* A points field below its criterion's maximum turns light red (Doc, 10.12.2026: "wo es
+               Abweichungen gibt leicht rot"). Measured against the REGULAR maximum (the number in the points
+               column): a bonus not earned is no deduction, a value above the maximum is .over, an empty field
+               is not graded yet. In edit mode the maximum is read from its own field, so a changed number
+               counts at once. Display only - nothing is stored.
+               Full points turn light green (Doc, 11.12.2026: "die, die volle Punkte haben, grün"): the regular
+               maximum reached, a bonus on top included; on a pure bonus row (maximum 0) only the whole bonus. */
+            function markPoints(inp) {
+                const tr = inp.closest('tr');
+                const maxIn = tr && tr.querySelector('input[data-max]');
+                const bonusIn = tr && tr.querySelector('input[data-bonus]');
+                const full = Number(maxIn ? maxIn.value : inp.dataset.full);
+                const top = maxIn ? full + (Number(bonusIn && bonusIn.value) || 0) : Number(inp.max);
+                const has = inp.value !== '' && isFinite(full) && isFinite(top);
+                const v = Number(inp.value);
+                inp.classList.toggle('bm-off', has && v < full);
+                inp.classList.toggle('bm-full', has && top > 0 && v <= top && v >= (full > 0 ? full : top));
             }
 
             /* Regular maximum, bonus maximum, and what was entered. */
@@ -1202,7 +1380,7 @@
                on the Coach sheet only - that is where the mark is decided, and
                a pupil must not see the other grades anyway. */
             function drawSummary() {
-                if (role !== 'coach') { elSummary.hidden = true; return; }
+                if (role !== 'coach' || VIEW) { elSummary.hidden = true; return; }
                 const t = totals();
                 /* an empty sheet with a Coach total typed by hand: that total (pullOwnCoach) */
                 const mine = !t.any && coachHand ? { got: coachHand.got, max: coachHand.max, any: true } : t;
@@ -1323,6 +1501,18 @@
                 drawClear();
                 drawNotes();
                 clockDraw();
+                if (VIEW) lockView();
+            }
+
+            /* The view: every field disabled (the .bm-view CSS keeps its text in full colour). Runs after every
+               draw that builds fields - drawFields, drawTable (also called alone by pullRemote) and drawAll. */
+            function lockView() {
+                document.body.classList.add('bm-view');
+                /* the sheet only - the nav's own panels (svp-nav.js) keep working */
+                for (const el of document.querySelectorAll('.bm-wrap input, .bm-wrap textarea, .bm-wrap select')) {
+                    el.readOnly = true;
+                    el.disabled = true;
+                }
             }
 
             /* One note for the whole talk (Doc, 04.11.2026: "ein generelles Kommentarfeld ... Sprachstil
@@ -1354,8 +1544,9 @@
 
             /* ---------- talk stopwatch ----------
                Doc, 17.11.2026: "ich brauche in der Bewertungsmatrix eine Stoppuhr", then "ja, Gong am Ende
-               aber leise". Target times as on the list of talks (informatik/vortraege.js timeHtml:
-               MIN_PRO_PERSON = 8 per presenter, MIN_FRAGEN = 8 for questions - change both or neither).
+               aber leise". Target times as on the list of talks, from the same table: svpNoten.talkTime of
+               the talk's plan (svp-noten.js - informatik9 5 per presenter + 5 for questions, every other plan
+               8 + 8; a sheet without ?v= gets 8 + 8).
                The number of presenters is read from the Vortragende field (the names the list hands over,
                separated by commas). With a target: two phases, Rede then Fragen, each counting DOWN to its
                target, orange in the last minute, red and "+mm:ss" once over, one quiet gong when a target is
@@ -1365,8 +1556,11 @@
                The state lives in localStorage per talk (both roles share it), so a reload keeps the running
                time: { phase, run, t0 = start of the running stretch, acc = ms per phase, gong = phases rung }.
                No key handling and no focus moves - the clock only reacts to clicks on its own buttons. */
-            const MIN_PER_PERSON = 8;
-            const MIN_QUESTIONS = 8;
+            /* a browser still holding the svp-noten.js of before 05.12.2026 (no talkTime) keeps the old 8 + 8
+               instead of losing the whole sheet */
+            const TALK_TIME = svpNoten.talkTime ? svpNoten.talkTime(planOfTalk()) : { perPerson: 8, questions: 8 };
+            const MIN_PER_PERSON = TALK_TIME.perPerson;
+            const MIN_QUESTIONS = TALK_TIME.questions;
             const WARN_MS = 60 * 1000;           /* last minute = orange */
             const GONG_VOL = 0.28;               /* "leise": about a quarter of the lesson gong */
             const GONG_LATE_MS = 5000;           /* a target passed while the page was closed rings no more */
@@ -1729,11 +1923,15 @@
                             localStorage.setItem(EDIT_KEY, JSON.stringify(overrides));
                             localStorage.setItem(EDIT_TS, rows[0].ts);
                         } catch (e) { }
+                        refreezeRows(remoteTs);
                         if (!editing) { drawTable(); drawVerdict(); }
                     } else if (localTs > remoteTs && svpAuth.hasSession()) {
                         pushRemote();          /* merged onto the cloud row (its base: the last one seen here) */
                     } else if (remoteTs === localTs) {
                         editBasisSetzen(rows[0].ts, rows[0].edits);
+                        /* this browser's copy is the cloud's now, but this sheet may have been frozen from an older
+                           one (the newer copy came in on another talk's page meanwhile) */
+                        if (refreezeRows(remoteTs) && !editing) { drawTable(); drawVerdict(); }
                     }
                 } catch (e) { /* offline: the local state stays */ }
             }
@@ -1807,90 +2005,119 @@
 
             /* Send this sheet. One row per talk and role, so a second send is a
                correction of the same row rather than a new entry. */
-            /* Never silent (Doc, 26.11.2026, the team's iPad: "gar nichts, kein Feedback"): every tap shows
-               "sende …" on the button at once, every way out ends in a message in view, and an error anywhere -
-               the checks included - lands in the catch instead of nowhere. A second tap while sending is
-               ignored. */
+            /* Never silent (Doc, 26.11.2026, the team's iPad: "gar nichts, kein Feedback"; again 04.12.2026, 9b,
+               talk 2: nothing happens, nothing arrives, Doc typed the 35 points in himself). Since then:
+               - the answer is a card in the MIDDLE of the screen (svp-bm-send.js card). The status line under the
+                 table, which carried it before, ended flush with the lower edge of a tablet (measured at 810 x 1080
+                 and 820 x 1180) - behind Safari's bar or the on-screen keyboard. The line still repeats the text.
+               - the keyboard is closed before sending (it covered the button and the answer);
+               - every network step has a time limit and a lost answer is checked against the database
+                 (svpBmSend.send), so the button can no longer hang on "sende …" and a sheet that did arrive is
+                 reported as arrived; a failure offers "Nochmal senden", the points stay on the device;
+               - a missing team name, missing points etc. come as the same card; after "OK" the names field is
+                 marked red, scrolled into view and focused, as before.
+               A second tap while sending is ignored. */
             let sending = false;
+            /* data_enc of every send of this page for this sheet, newest last - svpBmSend.send recognises an
+               earlier one of them in the database ("angekommen ist die zuerst gesendete Fassung") */
+            const sentBlobs = [];
+
             async function sendSheet() {
                 if (sending) return;
                 sending = true;
                 const label = elSendBtn.textContent;
+                try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) { }
                 elSendBtn.disabled = true;
                 elSendBtn.textContent = 'sende …';
-                status('sende …', '', true);
+                status('sende …', '');
+                let r;
                 try {
-                    await sendNow();
+                    r = await sendNow();
                 } catch (e) {
-                    status('Senden fehlgeschlagen: ' + ((e && e.message) || e), 'err', true);
+                    r = { ok: false, title: 'Nicht gesendet', text: 'Fehler: ' + ((e && e.message) || e) +
+                        '. Die Punkte bleiben auf diesem Gerät gespeichert.', retry: true };
                 } finally {
                     sending = false;
                     elSendBtn.disabled = false;
                     elSendBtn.textContent = label;
                 }
+                showResult(r);
             }
 
+            /* the card (and the same words in the status line); without svp-bm-send.js the status line alone, in view */
+            function showResult(r) {
+                if (!r) return;
+                const cls = r.ok ? 'ok' : 'err';
+                if (!window.svpBmSend || !svpBmSend.card) {
+                    status(r.title + ' - ' + r.text, cls, true);
+                    if (r.after) r.after();
+                    return;
+                }
+                status(r.title + ' - ' + r.text, cls);
+                svpBmSend.card({
+                    kind: r.ok ? 'ok' : 'err', title: r.title, text: r.text,
+                    buttons: r.retry
+                        ? [{ label: 'Nochmal senden', primary: true, onClick: sendSheet }, { label: 'Schließen' }]
+                        : [{ label: 'OK', primary: true }],
+                    onClose: r.after
+                });
+            }
+
+            /* resolves to { ok, title, text, retry, after } - every way out is a message */
             async function sendNow() {
-                if (!meta) { status('Diesen Bogen über die Vortragsliste öffnen, sonst weiß er nicht, wohin er gehört.', 'err', true); return; }
+                const stop = function (title, text, after) { return { ok: false, title: title, text: text, retry: false, after: after }; };
+                if (!talk || !role) {
+                    return stop('Bogen gehört zu keinem Vortrag',
+                        'So weiß niemand, für welchen Vortrag die Punkte sind - dieser Bogen kann nicht senden. ' +
+                        'Bitte die Vortragsseite eurer Klasse öffnen und beim Vortrag auf „Team“ tippen: ' +
+                        'eure Punkte von hier werden dort zum Übernehmen angeboten.');
+                }
+                if (!meta) return stop('Bogen ohne Vortrag', 'Diesen Bogen über die Vortragsliste öffnen (beim Vortrag auf „Team“ bzw. „Coach“), sonst weiß er nicht, wohin er gehört.');
                 const who = (state.fields.reviewer || '').trim();
                 if (!who) {
-                    status(role === 'publikum'
-                        ? 'Bitte zuerst eure drei Namen eintragen (oben, rot markiert).'
-                        : 'Bitte zuerst den Namen im Gutachter-Feld eintragen (oben, rot markiert).', 'err');
-                    markMissing('reviewer');
-                    return;
+                    return stop(role === 'publikum' ? 'Eure Namen fehlen' : 'Name fehlt',
+                        role === 'publikum'
+                            ? 'Bitte zuerst eure drei Namen oben in das Feld „Namen der drei Bewertenden“ eintragen (gleich rot markiert), dann nochmal „Bewertung senden“.'
+                            : 'Bitte zuerst den Namen im Gutachter-Feld eintragen (gleich rot markiert).',
+                        function () { markMissing('reviewer'); });
                 }
                 const t = totals();
-                if (!t.any) { status('Bitte zuerst Punkte vergeben.', 'err', true); return; }
+                if (!t.any) return stop('Noch keine Punkte', 'Bitte zuerst Punkte vergeben, dann „Bewertung senden“.');
                 if (!window.svpCrypto || !svpCrypto.available) {
-                    status('Verschlüsselung im Browser nicht verfügbar - Senden nicht möglich.', 'err', true);
-                    return;
+                    return stop('Nicht gesendet', 'Verschlüsselung in diesem Browser nicht verfügbar - Senden nicht möglich. Bitte ein anderes Gerät nehmen.');
                 }
                 if (role === 'coach' && !(window.svpAuth && svpAuth.hasSession())) {
-                    status('Zum Speichern des Coach-Bogens bitte anmelden (Notizen-Seite).', 'err', true);
-                    return;
+                    return stop('Nicht angemeldet', 'Zum Speichern des Coach-Bogens bitte anmelden (Notizen-Seite).');
                 }
-                try {
-                    const payload = JSON.stringify({
-                        lang: state.lang, rows: state.rows, sos: state.sos,
-                        got: t.got, max: t.max, bonus: t.bonus,
-                        topic: state.fields.topic || '', presenter: state.fields.presenter || '',
-                        notiz: role === 'publikum' ? '' : (state.notiz || '')
-                    });
-                    const body = {
-                        plan: meta.plan, klasse: meta.klasse, idx: meta.idx, rolle: role,
-                        taken: true,
-                        name_enc: await svpCrypto.seal(who),
-                        data_enc: await svpCrypto.seal(payload),
-                        ts: new Date().toISOString()
-                    };
-                    /* upsert: the first send inserts, every further one updates
-                       the same row (anonymously only inside the ten minutes the
-                       database allows) */
-                    const res = await bewFetch(TABLE_BEW, {
-                        method: 'POST',
-                        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-                        body: JSON.stringify([body])
-                    });
-                    if (!res.ok) {
-                        if (res.status === 401 || res.status === 403) {
-                            status('Diese Bewertung wurde schon abgeschickt und lässt sich nicht mehr ändern.', 'err', true);
-                            return;
-                        }
-                        throw new Error('HTTP ' + res.status);
-                    }
-                    const rows = await res.json();
-                    if (!rows.length) {
-                        status('Nichts gespeichert - die Änderungsfrist ist abgelaufen.', 'err', true);
-                        return;
-                    }
-                    try { localStorage.setItem(sentKey, new Date().toISOString()); } catch (e) { }
-                    status(role === 'publikum'
-                        ? 'Bewertung des Teams gesendet. Danke!'
-                        : 'Coach-Bogen gespeichert.', 'ok', true);
-                } catch (e) {
-                    status('Senden fehlgeschlagen: ' + e.message, 'err', true);
+                if (!window.svpBmSend) return stop('Nicht gesendet', 'Die Seite ist nicht vollständig geladen - bitte neu laden. Die Punkte bleiben gespeichert.');
+                if (!editing && !(state.frozen && state.frozen[state.lang])) {
+                    freezeRows();                /* a sheet from before 08.12.2026 goes out with LEGACY_ROWS */
+                    save();
                 }
+                const payload = JSON.stringify({
+                    lang: state.lang, rows: state.rows, sos: state.sos,
+                    /* the criteria this sheet was graded on, so it opens the same on another device (pullOwnCoach) */
+                    frozen: state.frozen || null,
+                    got: t.got, max: t.max, bonus: t.bonus,
+                    topic: state.fields.topic || '', presenter: state.fields.presenter || '',
+                    notiz: role === 'publikum' ? '' : (state.notiz || '')
+                });
+                const r = await svpBmSend.send({
+                    fetchFn: bewFetch, readFn: anonFetch, seal: svpCrypto.seal, table: TABLE_BEW,
+                    row: { plan: meta.plan, klasse: meta.klasse, idx: meta.idx, rolle: role },
+                    who: who, payload: payload,
+                    online: navigator.onLine !== false,
+                    earlier: sentBlobs.slice(),
+                    /* the button counts the tries of the write, so a second one is visibly still working (09.12.2026) */
+                    onTry: function (n, of) {
+                        if (n < 2) return;
+                        elSendBtn.textContent = 'sende … ' + n + '/' + of;
+                        status('keine Antwort - neuer Versuch ' + n + ' von ' + of + ' …', '');
+                    }
+                });
+                if (r.dataEnc) sentBlobs.push(r.dataEnc);
+                if (r.ok) { try { localStorage.setItem(sentKey, new Date().toISOString()); } catch (e) { } }
+                return r;
             }
 
             /* ---------- Coach: read the Publikum sheet back ----------
@@ -1954,6 +2181,8 @@
                         return;
                     }
                     state.rows = d.rows || {};
+                    /* its own criteria; a sheet sent before 08.12.2026 has none and is read against LEGACY_ROWS */
+                    state.frozen = d.frozen || null;
                     state.sos = d.sos || state.sos;
                     if (d.notiz && !state.notiz) state.notiz = d.notiz;
                     if (d.presenter && !state.fields.presenter) state.fields.presenter = d.presenter;
@@ -1998,12 +2227,22 @@
                     /* whole points only (Doc, 25.11.2026: "halbe Pkt verbieten") - a half typed or pasted in
                        is rounded to the nearest whole point at once */
                     if (t.value !== '' && !Number.isInteger(Number(t.value))) t.value = String(Math.round(Number(t.value)));
+                    /* a digit typed behind the bonus rows' preset 0 gives "01" - kept as "1" */
+                    if (/^0\d/.test(t.value)) t.value = String(Number(t.value));
+                    /* before the point lands: a sheet with points already keeps the criteria of their time;
+                       not while Doc edits the sheet itself (the overrides then hold his unsaved working copy) */
+                    if (!editing) freezeRows();
                     const nr = t.dataset.row;
                     const row = state.rows[nr] || (state.rows[nr] = {});
                     row.pts = t.value === '' ? null : t.value;
                     t.classList.toggle('over', t.value !== '' && Number(t.value) > Number(t.max));
+                    markPoints(t);
                     save();
                     drawVerdict();
+                } else if (t.matches('input[data-max], input[data-bonus]')) {
+                    /* edit mode: a changed maximum or bonus re-checks the points field of its row (display only) */
+                    const pts = t.closest('tr').querySelector('input[data-row]');
+                    if (pts) markPoints(pts);
                 } else if (t.matches('textarea[data-note]')) {
                     const nr = t.dataset.note;
                     const row = state.rows[nr] || (state.rows[nr] = {});
@@ -2026,7 +2265,8 @@
                         '<button class="action" type="button" data-yes>' + esc(sh.yes) + '</button>' +
                         '<button class="action secondary" type="button" data-no>' + esc(sh.no) + '</button></span>';
                 } else if (e.target.closest('button[data-yes]')) {
-                    state = { lang: state.lang, fields: {}, sos: '', rows: {},
+                    /* "Leeren" empties the sheet, but the Coach sheet keeps Doc's name (COACH_NAME above) */
+                    state = { lang: state.lang, fields: role === 'coach' ? { reviewer: COACH_NAME } : {}, sos: '', rows: {},
                               talkLabel: talkLabel, meta: state.meta };
                     save();
                     drawAll();
@@ -2046,12 +2286,38 @@
 
             /* The row under the table: the audience sends, Doc unlocks. */
             (function wireSend() {
-                if (!talk || !role) { elSend.hidden = true; return; }
+                if (VIEW) return;                /* nothing is sent from the view - the row is hidden (.bm-view) */
+                /* The button is wired on EVERY sheet. Until 04.12.2026 a sheet without a talk (the bare address
+                   docalvers.de/svp/bewertungsmatrix.html the decks give, the "Bewertungsmatrix" entry of the nav)
+                   returned here before the listener - meant to hide the row, but `.bm-send { display: flex }`
+                   beat the `hidden` attribute, so the green "Bewertung senden" stood there wired to nothing: a
+                   tap did nothing at all, no "sende …", no message, no request (Doc, 26.11. BGY25, 30.11.,
+                   04.12. 9b). Now a tap explains (sendNow), and the points move over when the team opens the
+                   talk's own sheet (offerBlankPoints). */
                 elSend.hidden = false;
                 elSendBtn.addEventListener('click', sendSheet);
+                if (!talk || !role) {
+                    status('Dieser Bogen gehört zu keinem Vortrag - senden geht nur über die Vortragsseite (beim Vortrag auf „Team“).');
+                    return;
+                }
                 if (!meta) {
                     status('Diesen Bogen über die Vortragsliste öffnen, sonst weiß er nicht, wohin er gehört.', 'err');
                     return;
+                }
+                /* Doc's public key now, not at the first tap: sending then needs one request less, and a device
+                   that cannot reach the database says so before the team grades, not after (04.12.2026) */
+                if (window.svpCrypto && svpCrypto.publicKey && window.svpBmSend) {
+                    svpBmSend.withTimeout(svpCrypto.publicKey(), svpBmSend.TIMEOUT_MS, 'Schlüssel').catch(function (e) {
+                        status('Achtung: keine Verbindung zum Server (' + ((e && e.message) || e) +
+                            ') - Senden klappt von diesem Gerät gerade nicht. WLAN prüfen.', 'err');
+                    });
+                }
+                /* keep the connection to the server alive while the sheet is filled in (09.12.2026: after a quiet
+                   quarter of an hour the send went into a dead connection - "keine Antwort") */
+                if (window.svpBmSend && svpBmSend.keepWarm) {
+                    svpBmSend.keepWarm(function () {
+                        return svpBmSend.fetchTimed(anonFetch, 'svp_vortrag_key?id=eq.doc&select=id', {}, 8000, 'Ping');
+                    });
                 }
                 if (role === 'publikum') {
                     elSendBtn.textContent = 'Bewertung senden';
@@ -2073,10 +2339,157 @@
                 });
             }());
 
+            /* Points typed on a sheet WITHOUT a talk (see wireSend) are offered to the team's own sheet once it is
+               opened from the list of talks and is still empty - only from the last three hours, only after
+               "Übernehmen", and moved rather than copied: the sheet without a talk is emptied, so nothing is offered
+               twice. Doc's Coach sheet is left alone. */
+            const BLANK_KEY = 'svp-bewertungsmatrix';
+            const BLANK_MAX_AGE = 3 * 60 * 60 * 1000;
+            function offerBlankPoints() {
+                if (role !== 'publikum' || !meta || totals().any || !window.svpBmSend) return;
+                let b = null;
+                try { b = JSON.parse(localStorage.getItem(BLANK_KEY) || 'null'); } catch (e) { return; }
+                if (!b || !b.rows || !b.edited || Date.now() - b.edited > BLANK_MAX_AGE) return;
+                const got = scoreOf(BLANK_KEY);
+                if (got === null) return;
+                const d = new Date(b.edited);
+                const at = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
+                const by = b.fields && b.fields.reviewer ? String(b.fields.reviewer).trim() : '';
+                svpBmSend.card({
+                    kind: 'info', title: 'Punkte übernehmen?',
+                    text: 'Auf dem Bogen ohne Vortrag stehen ' + fmt(got) + ' Punkte' + (by ? ' von ' + by : '') +
+                        ' (zuletzt geändert ' + at + ' Uhr). Für diesen Vortrag übernehmen?',
+                    buttons: [{
+                        label: 'Übernehmen', primary: true, onClick: function () {
+                            state.rows = b.rows;
+                            state.frozen = b.frozen || null;    /* the points keep the criteria they were given on */
+                            if (b.sos && !state.sos) state.sos = b.sos;
+                            if (by && !(state.fields.reviewer || '').trim()) state.fields.reviewer = by;
+                            save();
+                            try {
+                                localStorage.setItem(BLANK_KEY, JSON.stringify({ lang: b.lang || state.lang, fields: {}, sos: '', rows: {}, edited: Date.now() }));
+                            } catch (e) { }
+                            drawAll();
+                            status('Punkte vom Bogen ohne Vortrag übernommen - bitte prüfen, dann „Bewertung senden“.', 'ok', true);
+                        }
+                    }, { label: 'Nein' }]
+                });
+            }
+
+            /* The sheet handed in, two ways in:
+               - Doc, logged in and unlocked: the sheet itself, decrypted (the sheets are sealed for his key,
+                 svp-crypto.js) - with his general note and the presenters as typed.
+               - everybody else: the result Doc's list of talks published for the class (vortraege.js publishResults),
+                 sealed with the key of the class list - so only a browser that opened the class link reads it.
+                 Doc's comments per criterion are in it; the team's sheet comes without any free text or names.
+               A Team sheet is never shown with its senders: the names field stays empty. A total typed by hand on
+               the list of talks (manual) has no criteria; it stands in the head (Doc's way only - never published). */
+            const VIEW_LABEL = ROLE_LABEL[role] || '';
+            function viewDone() { status(VIEW_LABEL + '-Bewertung, wie sie abgegeben wurde - nur zum Ansehen.', 'ok'); }
+
+            /* the summary or sheet `d` into the (unsaved) state of this page */
+            function applyView(d, reviewer) {
+                state.lang = SHEETS[d.lang] ? d.lang : 'de';
+                state.rows = d.rows || {};
+                state.frozen = d.frozen || null;
+                state.sos = d.sos || '';
+                state.notiz = d.notiz || '';
+                if (d.topic) state.fields.topic = d.topic;
+                if (d.presenter) state.fields.presenter = d.presenter;
+                state.fields.reviewer = role === 'coach' ? (reviewer || COACH_NAME) : '';
+            }
+
+            /* svp-namensliste.js (the class key) - the view only, the sheet itself never needs it */
+            function needNL() {
+                if (window.svpNamensliste) return Promise.resolve(window.svpNamensliste);
+                return new Promise(function (ok) {
+                    const sc = document.createElement('script');
+                    sc.src = 'svp-namensliste.js';
+                    sc.onload = function () { ok(window.svpNamensliste || null); };
+                    sc.onerror = function () { ok(null); };
+                    document.head.appendChild(sc);
+                });
+            }
+
+            /* Doc's way: true when the sheet was shown (or its absence reported) */
+            async function loadViewSheet() {
+                let rows = [];
+                try {
+                    const res = await anonFetch(TABLE_BEW + '?' + bewQuery(role) + '&select=taken,name_enc,data_enc');
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    rows = (await res.json()).filter(function (r) { return r.taken && r.data_enc; });
+                } catch (e) { status(VIEW_LABEL + '-Bewertung nicht ladbar: ' + e.message, 'err', true); return; }
+                if (!rows.length) { status('Für diesen Vortrag ist noch keine ' + VIEW_LABEL + '-Bewertung abgegeben.', '', true); return; }
+                let d = null;
+                try { d = JSON.parse(await svpCrypto.open(rows[0].data_enc)); } catch (e) { }
+                if (!d) { status(VIEW_LABEL + '-Bewertung nicht lesbar.', 'err', true); return; }
+                let who = '';
+                if (role === 'coach') { try { who = await svpCrypto.open(rows[0].name_enc); } catch (e) { } }
+                applyView(d, who);
+                if (d.manual) {
+                    coachHand = typeof d.got === 'number' && d.max > 0 ? { got: Math.round(d.got), max: d.max } : null;
+                    drawAll();
+                    status(VIEW_LABEL + ': nur die Gesamtpunkte wurden von Hand eingetragen' +
+                        (coachHand ? ' (' + fmt(coachHand.got) + ' von ' + coachHand.max + ')' : '') + ' - keine Punkte je Kriterium.', '', true);
+                    return;
+                }
+                drawAll();
+                viewDone();
+            }
+
+            /* the class's way: true when the published result of this talk and role was shown */
+            async function loadViewPublished() {
+                const nl = await needNL();
+                if (!nl || !nl.openWithKey) return false;
+                const key = nl.storedKey(meta.plan, meta.klasse);
+                if (!key) return false;
+                let row = null;
+                try {
+                    const res = await anonFetch('svp_plan_edits?page=eq.' +
+                        encodeURIComponent('/svp/vortraege/' + meta.plan + '/' + meta.klasse + '/ergebnisse') + '&select=edits');
+                    if (!res.ok) return false;
+                    const rows = await res.json();
+                    row = rows[0] && rows[0].edits;
+                } catch (e) { return false; }
+                if (!row || !row.blob) return false;
+                let data = null;
+                try { data = JSON.parse(await nl.openWithKey(key, row.blob, 'svp-ergebnisse|' + meta.plan + '/' + meta.klasse)); } catch (e) { return false; }
+                const e = data && data.list && data.list[meta.idx] && data.list[meta.idx][role];
+                if (!e) return false;
+                applyView(e, '');
+                drawAll();
+                viewDone();
+                return true;
+            }
+
+            async function loadView() {
+                const h1 = document.querySelector('header.page-head h1');
+                if (h1) h1.textContent = VIEW_LABEL ? VIEW_LABEL + '-Bewertung' : 'Bewertungsmatrix';
+                if (VIEW_LABEL && document.title.indexOf(VIEW_LABEL + '-Bewertung') !== 0) document.title = VIEW_LABEL + '-Bewertung | ' + document.title;
+                if (!meta || !role) { status('Diese Ansicht gehört zu keinem Vortrag - bitte über die Vortragsliste öffnen.', 'err', true); return; }
+                const sc = window.svpCrypto && svpCrypto.available ? svpCrypto : null;
+                if (sc && sc.ready) { try { await sc.ready; } catch (e) { } }   /* re-arm an unlocked key */
+                if (sc && sc.hasPrivate()) { await loadViewSheet(); return; }
+                if (await loadViewPublished()) return;
+                if (sc && window.svpAuth && svpAuth.hasSession()) {
+                    status('Die ' + VIEW_LABEL + '-Bewertung liegt verschlüsselt vor - zum Ansehen entsperren.', '', true);
+                    sc.passDialog('unlock', loadView);
+                    return;
+                }
+                status('Diese ' + VIEW_LABEL + '-Bewertung ist für die Klasse (noch) nicht zu sehen - sie erscheint über den ' +
+                    'Klassen-Link, sobald Doc Alvers sie veröffentlicht hat.', '', true);
+            }
+
             drawAll();
-            clockRun();
-            pullRemote();
-            if (role === 'coach' && meta) { pullPublikum(); pullOwnCoach(); }
+            if (VIEW) {
+                pullRemote();
+                loadView();
+            } else {
+                clockRun();
+                pullRemote();
+                if (role === 'coach' && meta) { pullPublikum(); pullOwnCoach(); }
+                offerBlankPoints();
+            }
 
             /* After the login from the edit button the page reloaded - go on. */
             try {

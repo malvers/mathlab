@@ -11,6 +11,8 @@ einen Geräte-Build sonst nicht bezeugen; genau diese Lücke hat hier „APK off
 
 ## Builds (neueste zuerst)
 
+- **2026-11-30 · docruf · vc9 / 1.4.4** · Rufe als ein Block: alle Ruf-Benachrichtigungen in einer Android-Gruppe mit Zusammenfassung („3 Rufe von Solita“, InboxStyle), ein Sonnen-Icon in der Statusleiste; pro Ruf unverändert (Ton/Vibration/Anrufbildschirm/Quittung); per WLAN-adb installiert (ohne App-Start, DocFit blieb vorn) — 06:19 drei stille Testrufe quittiert, SystemUI: eine Gruppe, ein Icon; Block weggewischt = alle weg
+- **2026-11-27 · docruf · vc8 / 1.4.3** · Leitung schläft nie: Wake-Lock `docruf:leitung` solange der Dienst lauscht, Wachhund trennt nach 100 s ohne Zeile und verbindet sofort neu (since=), Alarm alle 15 min als Netz; per WLAN-adb installiert — 21:41 stiller Testruf in erzwungenem Tiefschlaf nach 18 min Ruhe quittiert in 1 s
 - **2026-11-05 · docmitschrift · vc1 / 1.0** · neue App: nimmt Docs Schultag in 5-min-Stücken auf (Vordergrund-Dienst Mikrofon, USB vor Bluetooth vor Telefon-Mikro, kein Internet); per USB mit `docmitschrift-app/build.sh` installiert — 08:27 erster Test mit Doc, 2 min aufgenommen, vom Mac geholt und mitgeschrieben
 - **2026-11-02 · docruf · vc2 / 1.1** · Probe-Ruf in Solitas Stimme (res/raw/probe.mp3 reist als Anhang mit), per USB installiert — 21:17 von Doc gedrückt, MP3 lief 4,4 s
 - **2026-11-02 · docruf · vc1** · neue App: Solita ruft Doc aufs Pixel (ntfy.sh-Leitung im Vordergrund-Dienst, Quittung an den Mac, Ansage mit Solitas MP3 oder Phone-Stimme); per USB mit `docruf-app/build.sh` installiert, Kanal aus der Keychain — Doc bestätigt 21:13: „absolut funktioniert“

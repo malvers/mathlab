@@ -25,11 +25,21 @@ bodyAge, sys, dia, pulse, sugar, ketones, kcal. Made-up example:
       {"name": "Diary", "year": 2000, "date": "B", "comment": "M",
        "columns": {"weight": "C", "fat": "D", "sys": "E", "dia": "F", "pulse": "G"}}
     ]
+
+Days the workbook does not have (it ends before DocFit started) come from DocFit's own tables in Supabase when
+fasts.json has a "live" entry (Doc, 09.12.2026: the fast of November 2026 was only weighed in DocFit): weighings
+(weight, waist = belly), blood pressure and glucose of ONE person - the first reading of each Berlin day per measure,
+deleted rows left out, the workbook wins on a day both have. Read only (plain SELECTs through the Management API with
+the Supabase CLI token in ~/.supabase/access-token, as tools/schuljahr.py does); the project ref and the person
+(0 = Doc) stand in the private fasts.json, not here. Made-up example:
+
+    "live": {"project": "abcdefghijklmnopqrst", "person": 0}
 """
 import datetime as dt
 import json
 import re
 import sys
+import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -179,6 +189,60 @@ def sheet_days(name, year, cols, date_col, comment_col, cells, log):
         yield date, row, values, sources, comment
 
 
+# DocFit's tables: (table, label shown as the value's source, {measure: SQL expression}) - units as in the workbook
+LIVE_TABLES = [
+    ('docfit_weighing', 'DocFit Waage', {'weight': 'centi_kg / 100.0', 'belly': 'waist_mm / 10.0'}),
+    ('docfit_bp', 'DocFit Blutdruck', {'sys': 'sys', 'dia': 'dia', 'pulse': 'nullif(pulse, 0)'}),
+    ('docfit_glucose', 'DocFit Zucker', {'sugar': 'mg_dl'}),
+]
+
+
+def live_days(config, log):
+    """{iso date: day record} from DocFit's Supabase tables for the person in config["live"] - {} without that entry.
+
+    Same record shape as a workbook day; "sheet" is "DocFit", the source of a value is its table label and the
+    Berlin time of the reading. Stops the script when the server cannot be read, so a good data file is never
+    replaced by one without these days.
+    """
+    live = config.get('live')
+    if not live:
+        return {}
+    project, person = str(live.get('project', '')), live.get('person')
+    if not re.fullmatch(r'[a-z0-9]{20}', project) or not isinstance(person, int):
+        sys.exit('fasts.json: "live" needs "project" (the Supabase project ref) and "person" (a number, 0 = Doc)')
+    token = (Path.home() / '.supabase' / 'access-token').read_text(encoding='utf-8').strip()
+    days = {}
+    for table, label, cols in LIVE_TABLES:
+        select = ', '.join(f'{expr} as {key}' for key, expr in cols.items())
+        query = (f"select to_char(measured_at at time zone 'Europe/Berlin', 'YYYY-MM-DD HH24:MI') as t, {select} "
+                 f"from public.{table} where person = {person} and deleted_at is null order by measured_at")
+        req = urllib.request.Request(
+            f'https://api.supabase.com/v1/projects/{project}/database/query',
+            data=json.dumps({'query': query}).encode(),
+            headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json',
+                     'User-Agent': 'docfit-fasting/1.0'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                rows = json.load(r)
+        except Exception as e:   # no network, token expired - keep the old data file
+            sys.exit(f'Supabase ({table}) not readable: {e} - {HERE / "fasting-data.js"} left as it was')
+        for row in rows:
+            key, clock = row['t'][:10], row['t'][11:]
+            rec = days.setdefault(key, {'sheet': 'DocFit', 'row': None, 'v': {}, 'c': {}})
+            for metric in cols:
+                raw = row.get(metric)
+                v = float(raw) if isinstance(raw, int) and not isinstance(raw, bool) else number(raw)
+                if v is None or metric in rec['v']:
+                    continue   # the first reading of the day counts (the workbook keeps the morning value, too)
+                lo, hi = RANGES[metric]
+                if not lo <= v <= hi:
+                    log.append(f'DocFit {table} {row["t"]}: {metric} {v} outside {lo}-{hi}, left out')
+                    continue
+                rec['v'][metric] = round(v, 2)
+                rec['c'][metric] = f'{label} {clock}'
+    return {k: d for k, d in days.items() if d['v']}
+
+
 def edge_value(days, keys, metric, first):
     """Value at day 1 (first=True) or at the last fasting day, else the nearest one within 3 days inside the fast."""
     seq = keys[:4] if first else keys[::-1][:4]
@@ -213,6 +277,12 @@ def main():
             if comment:
                 rec['note'] = comment
             all_days[key] = rec
+    live = live_days(config, log)
+    for key, rec in live.items():
+        if all_days.get(key, {}).get('v'):
+            log.append(f'{key} in the workbook and in DocFit, kept the workbook')
+            continue
+        all_days[key] = rec
 
     keep, fasts = set(), []
     for f in config['fasts']:
@@ -238,7 +308,9 @@ def main():
             'days': n, 'summary': summary, 'coverage': coverage, 'evidence': f.get('evidence', '')})
 
     days = {k: all_days[k] for k in sorted(keep) if k in all_days}
-    out = {'generated': dt.datetime.now().isoformat(timespec='seconds'), 'workbook': Path(book).name,
+    used_live = any(all_days[k]['sheet'] == 'DocFit' for k in days)
+    out = {'generated': dt.datetime.now().isoformat(timespec='seconds'),
+           'workbook': Path(book).name + (' + DocFit' if used_live else ''),
            'fasts': fasts, 'events': config.get('events', []), 'days': days, 'log': log}
     target = HERE / 'fasting-data.js'
     target.write_text('// PRIVATE - generated by tools/fasting_from_excel.py, never commit\nwindow.FASTING_DATA = '

@@ -61,6 +61,8 @@
         + '<script src="' + dir + 'svp-fmtbar.js"><\/script>'
         /* the gong at the start of a lesson, and its button on the Fahrplan sheet (Doc, 28.09.2026) */
         + '<script src="' + dir + 'svp-gong.js"><\/script>'
+        /* the Bewertungsmatrix icon of a talk (part "talks"), the same builder as on the Vortraege cards */
+        + '<script src="' + dir + 'svp-bm-icon.js"><\/script>'
         + PARTS.map(function (p) {
             return '<script src="' + dir + 'svp-plan-' + p + '.js"><\/script>';
         }).join(''));

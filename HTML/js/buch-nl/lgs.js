@@ -24,7 +24,10 @@ window.BuchNL && BuchNL.add('lgs', {
         // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-12 mathegy8-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs lgs/*)
@@ -50,7 +53,10 @@ window.BuchNL && BuchNL.add('lgs', {
         // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-12 mathegy8-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -62,6 +68,9 @@ window.BuchNL && BuchNL.add('lgs', {
         // book nl-5 mathe13lk-nl:
         // book nl-6 mathefos11-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-12 mathegy8-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

@@ -42,6 +42,9 @@ window.BuchNL && BuchNL.add('integral', {
             'Boven: primitieven F + C (de gekozen licht). Sleep het punt. Onder: f. De helling van F in het punt is precies de functiewaarde f(x₀).',
         // book nl-8 mathegy12-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs integral/*)
@@ -68,6 +71,9 @@ window.BuchNL && BuchNL.add('integral', {
         ['Over wenige Schnittstellen im Bild.', 'Te weinig snijpunten in de figuur.'],
         // book nl-8 mathegy12-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -78,5 +84,8 @@ window.BuchNL && BuchNL.add('integral', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

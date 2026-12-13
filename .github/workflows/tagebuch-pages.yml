@@ -1,0 +1,79 @@
+# Uploads the diary app (https://doc-tagebuch.pages.dev/, Cloudflare Pages project doc-tagebuch) on every push to main
+# that changes the diary - before, the app was only updated when someone ran tools/tagebuch_pages.py by hand, and the
+# installed app on the phone fell days behind (Doc, 05.12.2026: "ja").
+# The script mirrors HTML/tagebuch/ plus the shared SVP files it lists in FILES/DIRS, checks that every local file the
+# page names is in the mirror (a gap fails the run before anything is uploaded) and deploys with wrangler@3.
+# Needs: repo secret CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and CLOUDFLARE_ACCOUNT_ID as a repo
+# variable (or secret). Without the token the run only leaves a notice and stays green - never a red X on every push.
+# Keep the paths below in step with FILES/DIRS in tools/tagebuch_pages.py.
+name: Tagebuch app (Cloudflare Pages)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'HTML/tagebuch/**'
+      - 'HTML/svp/svp-auth.js'
+      - 'HTML/svp/svp-gate.js'
+      - 'HTML/svp/svp-tokens.css'
+      - 'HTML/svp/gdw.json'
+      - 'HTML/svp/gdw-weisheiten.json'
+      - 'HTML/svp/gdw/**'
+      - 'HTML/js/natur-bild.js'
+      - 'HTML/js/solita-listen.js'
+      - 'tools/tagebuch_pages.py'
+      - '.github/workflows/tagebuch-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One upload at a time; an upload that has started always finishes (a few seconds), the newest push follows it.
+concurrency:
+  group: tagebuch-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The token is only handed to this check and to the upload step, not to the actions in between.
+      - name: Cloudflare token present?
+        id: gate
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CF_TOKEN" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Tagebuch app not uploaded::No CLOUDFLARE_API_TOKEN secret in this repo - skipped. Add it under Settings > Secrets and variables > Actions, then re-run."
+          fi
+
+      - name: Checkout
+        if: steps.gate.outputs.ok == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        if: steps.gate.outputs.ok == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node
+        if: steps.gate.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # wrangler@3 takes token and account from the environment - no login prompt. With a token for exactly one
+      # account it finds the account by itself even without CLOUDFLARE_ACCOUNT_ID.
+      - name: Mirror, check and upload
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: python3 tools/tagebuch_pages.py

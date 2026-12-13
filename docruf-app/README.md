@@ -42,6 +42,48 @@ later. Without a receipt nothing plays on the Mac either, the log only gets a li
 answer to a silent call carries the tag too, so the Mithörer's receipt only buzzes as well.
 A phone still on 1.3 ignores the tag and speaks the call, so `still` needs 1.4 on the Pixel.
 
+## Never asleep (since 1.4.3, 27.11.2026)
+
+Doc, 27.11.2026: "Tiefschlaf ist nie". Untouched and off the charger the Pixel fell into deep Doze, the CPU slept
+and the blocking read stalled: calls of 20:57 and 20:59 waited on ntfy.sh until the screen woke at 21:02. Now
+
+1. a partial wake lock (`docruf:leitung`) keeps the CPU on for as long as the line runs (Android honours it in
+   Doze because DocCall is on the battery whitelist); it goes only with the service,
+2. a watchdog cuts a line without any sign of life for more than 100 s (ntfy.sh sends a keepalive every 45 s), and
+   the loop reconnects at once with `since=`, so no call is lost; each cut leaves one log line
+   `watchdog: no line for … s, reconnecting` (tag DocRuf),
+3. an alarm every 15 minutes (allowed while idle, inexact) starts the service again should Android kill it.
+
+No Wi-Fi lock: Wi-Fi power save only holds packets until the next beacon, it does not drop the line; the
+high-performance lock is deprecated since Android 14 and the low-latency one works only with the screen on and
+the app in front, so neither helps a dark phone - and both cost battery.
+The price is battery: the CPU never sleeps while the line runs.
+
+## One block in the shade (since 1.4.4, 30.11.2026)
+
+Doc, 30.11.2026: "oben in der Leiste sind dann oft drei, vier Sonnen ... Bitte zu einem Block zusammenfassen, das
+machen andere ja auch so." Every call still is a notification of its own - its own sound or buzz (by mode), its
+call screen, its "Sprechen"/"Antworten" for exactly that call, the receipt - but all calls share one Android
+notification group (`CallGroup`), held together by a summary ("4 Rufe von Solita", the newest five as lines
+"HH:mm  text"). The status bar shows the summary's one sun, the shade one block that opens up into the calls; a
+lone call looks as before.
+
+Why a group and not one notification updated in place: Android launches a full-screen intent only for a newly
+posted notification, never for an update, so a second unread call on a dark phone would have lost its call
+screen; and the buttons of one shared notification could only answer the newest call.
+
+The summary never alerts (silent channel, `GROUP_ALERT_CHILDREN`, only-alert-once) and hides the sentences on the
+lock screen (public version: only the count). Android keeps a summary whose calls are gone standing on its own,
+so it follows them: a call swiped away sends its delete intent to `CallGroup`, a call tapped away is noticed when
+DocSol comes to the front (`MainActivity.onResume`, again 1.5 s later); swiping the block removes every call.
+Opening the app does not clear unread calls - that is still one tap or swipe per call, or one for the block.
+
+On a phone in use a call shows as a heads-up banner that stays (it carries the call screen's full-screen intent),
+and Android keeps a banner out of its group while it shows; it joins the block once the banner goes (swiped up,
+shade opened, screen off). Tested 30.11.2026 06:19 with three silent calls over DocFit: all three receipts in
+time, then one group (summary + 3 calls) in SystemUI's shade list, one DocSol icon in the status bar's icon list,
+and one swipe on the block removed all three and the summary.
+
 ## The screen (since 1.3, 07.11.2026)
 
 Lean, on Doc's word: only "DocCall", centred; one round button a little above the middle

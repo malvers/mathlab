@@ -35,6 +35,8 @@ FILES = {
     # the app's own icon (hand with heart), see grateful/icons/icon.svg
     'grateful/icons/icon.svg': 'icons/icon.svg',
     'grateful/icons/favicon.svg': 'icons/favicon.svg',          # the tab icon, cut to fill its square
+    'grateful/icons/tab-icon.svg': 'icons/tab-icon.svg',        # the tab icon in use: symbol only, transparent (09.12.2026)
+    'grateful/icons/tab-icon-32.png': 'icons/tab-icon-32.png',  # its bitmap twin for browsers without SVG favicons
     'grateful/icons/apple-touch-icon.png': 'icons/apple-touch-icon.png',
     'grateful/icons/app-192.png': 'icons/app-192.png',
     'grateful/icons/app-512.png': 'icons/app-512.png',

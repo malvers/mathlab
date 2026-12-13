@@ -339,6 +339,99 @@ public class SyncPlanTest {
                 "reps", 1000, "weight_kg", 30_000L, "move", "012345678901234567890123456789")));
     }
 
+    // ---- the steps per day (docfit_steps, 04.12.2026) - made-up counts ----------------------------------------------
+
+    private static Map<String, SyncRows.Row> stepRows(String json) {
+        Map<String, SyncRows.Row> m = new TreeMap<>();
+        SyncRows.steps(json, m);
+        return m;
+    }
+
+    @Test
+    public void stepDaysBecomeRowsKeyedByTheDay() throws Exception {
+        Map<String, SyncRows.Row> m = stepRows("{\"2026-12-01\":7432,\"2026-12-02\":0,\"kaputt\":5}");
+        assertEquals(2, m.size());                            // an unreadable entry is left out, not the list
+        SyncRows.Row r = m.get("2026-12-01");
+        assertEquals("2026-12-01", r.str("day"));
+        assertEquals(7432, r.num("steps"));
+        assertTrue(SyncRows.valid(r) && SyncRows.valid(m.get("2026-12-02")));   // 0 steps (today at midnight) is fine
+        JSONObject w = r.wire(null);
+        assertEquals("2026-12-01", w.getString("day"));      // a date as PostgREST takes it, no moment
+        assertEquals(7432, w.getLong("steps"));
+        assertTrue(w.isNull("deleted_at"));
+        assertEquals("steps", "day", SyncRows.keyColumn(SyncRows.STEPS));   // on_conflict=user_id,day
+        // back from the server and from the remembered text: the same row
+        assertEquals(r.canon(), SyncRows.fromDb(SyncRows.STEPS, w).canon());
+        assertEquals(r.canon(), SyncRows.fromCanon(SyncRows.STEPS, r.canon()).canon());
+        assertEquals("{\"day\":\"2026-12-01\",\"steps\":7432}", r.canon());
+    }
+
+    @Test
+    public void theFirstSyncSendsEveryDayThenOnlyTheGrowingToday() {
+        Map<String, String> synced = new HashMap<>();
+        Map<String, SyncRows.Row> local = stepRows("{\"2026-11-29\":5100,\"2026-11-30\":9020,\"2026-12-01\":1200}");
+        SyncPlan.Push p = SyncPlan.push(SyncRows.STEPS, local, synced);
+        assertEquals(3, p.upserts.size());                    // the days before come along on the first sync
+        SyncPlan.pushed(p, synced);
+        assertEquals(0, SyncPlan.push(SyncRows.STEPS, local, synced).size());
+        // later that day: only today's row goes up again
+        local = stepRows("{\"2026-11-29\":5100,\"2026-11-30\":9020,\"2026-12-01\":3480}");
+        p = SyncPlan.push(SyncRows.STEPS, local, synced);
+        assertEquals(1, p.upserts.size());
+        assertEquals("2026-12-01", p.upserts.get(0).key);
+        assertEquals(3480, p.upserts.get(0).num("steps"));
+    }
+
+    @Test
+    public void aStepDayMissingOnThePhoneIsNeverATombstone() {
+        Map<String, String> synced = new HashMap<>();
+        SyncPlan.pushed(SyncPlan.push(SyncRows.STEPS, stepRows("{\"2026-11-30\":9020}"), synced), synced);
+        // an unreadable list reads as no days at all: nothing may be deleted on the server by that
+        SyncPlan.Push p = SyncPlan.push(SyncRows.STEPS, stepRows("{oops"), synced);
+        assertEquals(0, p.size());
+        assertFalse(SyncRows.phoneDeletes(SyncRows.STEPS));
+        assertTrue(SyncRows.phoneDeletes(SyncRows.WEIGHING));   // the others still send their deletes
+    }
+
+    @Test
+    public void stepDaysFromTheServerComeIntoThePhonesList() throws Exception {
+        // a reinstalled phone: nothing remembered, nothing stored - its first pull brings the days back
+        Map<String, String> synced = new HashMap<>();
+        Map<String, SyncRows.Row> local = stepRows("{\"2026-12-02\":800}");
+        List<SyncRows.Row> remote = new ArrayList<>(Arrays.asList(
+                SyncRows.row(SyncRows.STEPS, false, "day", "2026-11-30", "steps", 9020),
+                SyncRows.row(SyncRows.STEPS, false, "day", "2026-12-01", "steps", 0)));
+        SyncPlan.Pull p = SyncPlan.pull(local, synced, remote);
+        assertEquals(2, p.put.size());
+        String json = SyncRows.applySteps("{\"2026-12-02\":800}", p.put, p.remove);
+        StepDays days = StepDays.parse(json);
+        assertEquals(9020, days.get(java.time.LocalDate.of(2026, 11, 30)));
+        assertEquals(0, days.get(java.time.LocalDate.of(2026, 12, 1)));   // the server's value as it is
+        assertEquals(800, days.get(java.time.LocalDate.of(2026, 12, 2)));  // the phone's own day stays
+        // a day removed on the server (a tombstone) leaves an unchanged phone
+        SyncPlan.pushed(SyncPlan.push(SyncRows.STEPS, stepRows(json), synced), synced);
+        SyncRows.Row gone = SyncRows.row(SyncRows.STEPS, true, "day", "2026-11-30", "steps", 9020);
+        p = SyncPlan.pull(stepRows(json), synced, new ArrayList<>(Arrays.asList(gone)));
+        assertEquals(new HashSet<>(Arrays.asList("2026-11-30")), p.remove);
+        StepDays after = StepDays.parse(SyncRows.applySteps(json, p.put, p.remove));
+        assertEquals(-1, after.get(java.time.LocalDate.of(2026, 11, 30)));
+    }
+
+    @Test
+    public void stepRowsTheDatabaseWouldRefuseAreNotSent() {
+        assertFalse(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "2026-2-4", "steps", 10)));
+        assertFalse(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "1999-12-31", "steps", 10)));
+        assertFalse(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "2026-02-30", "steps", 10)));
+        assertFalse(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "2026-12-01", "steps", 200_001)));
+        assertFalse(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "2026-12-01", "steps", -1)));
+        assertFalse(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "2026-12-01")));   // no count
+        assertTrue(SyncRows.valid(SyncRows.row(SyncRows.STEPS, false, "day", "2100-12-31", "steps", 200_000)));
+        SyncPlan.Push p = SyncPlan.push(SyncRows.STEPS, new TreeMap<>(java.util.Collections.singletonMap("2026-12-01",
+                SyncRows.row(SyncRows.STEPS, false, "day", "2026-12-01", "steps", 250_000))), new HashMap<>());
+        assertEquals(1, p.skipped);
+        assertEquals(0, p.size());
+    }
+
     @Test
     public void canonicalTextIsTheSameWhateverTheOrder() throws Exception {
         SyncRows.Row a = SyncRows.row(SyncRows.RUN, false, "kind", "Planks", "started_at", T1, "duration_ms", 1000);

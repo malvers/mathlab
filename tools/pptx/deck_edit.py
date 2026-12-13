@@ -151,7 +151,7 @@ class _Source(HTMLParser):
         elif tag == "span" and cls == ["tex"]:
             self.out.append("$" + (dict(attrs).get("data-tex") or "") + "$")
             self.stack.append("tex")
-        elif tag == "span" and len(cls) == 1 and re.fullmatch(r"[cfmz][1-9]", cls[0]):   # colour, face, marker, size
+        elif tag == "span" and len(cls) == 1 and re.fullmatch(r"[cfmz][1-9]|g[1-3]", cls[0]):   # colour, face, marker, size, the cells of an aligned equation (deck.css .gleich)
             self.out.append("<%s>" % cls[0])
             self.stack.append("</%s>" % cls[0])
         elif tag == "img" and cls == ["emo"]:          # a picture of HTML/svp/emo (deck_markup._EMO), no end tag
@@ -612,6 +612,33 @@ LEAKS = re.compile(r"sk-ant-[\w-]{10,}|sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]
 
 AUS = re.compile(r'\bdata-aus="([^"#?:]+\.html)')    # a slide filled from a file of its own (deck.js)
 
+# Private slides live in HTML/decks/privat/ (gitignored) and show only on localhost (deck.js; Doc, 04.12.2026: "Ins Deck
+# aber nicht ins repo"). hash-object and update-index below never ask .gitignore, so publish asks itself: nothing under
+# that folder and nothing git ignores ever goes live - a stub pointing there stays a bare reference in the deck.
+PRIVATE_DIR = "HTML/decks/privat/"
+
+
+def _privates(paths):
+    """The paths among these that must never reach the repo: under PRIVATE_DIR, or ignored by git (untracked and
+    covered by a .gitignore rule - git never calls a tracked file ignored). When git cannot tell, all of them."""
+    paths = [os.path.normpath(p).replace(os.sep, "/") for p in paths]
+    out = {p for p in paths if (p + "/").lower().startswith(PRIVATE_DIR.lower())}
+    rest = [p for p in paths if p not in out]
+    if rest:
+        try:
+            r = subprocess.run(["git", "check-ignore", "-z", "--stdin"], cwd=REPO, capture_output=True, timeout=60,
+                               input="\0".join(rest).encode("utf-8") + b"\0")
+        except (OSError, subprocess.SubprocessError):
+            return set(paths)
+        if r.returncode not in (0, 1):                # 0: some ignored, 1: none - anything else: git failed
+            return set(paths)
+        out |= {p for p in r.stdout.decode("utf-8").split("\0") if p}
+    return out
+
+
+def _private(rel):
+    return bool(_privates([rel]))
+
 
 def _assets(page, base, own=True):
     """Pictures the deck points to (img/..., morning/...) that origin/main does not have yet - and the files its stubs
@@ -620,8 +647,8 @@ def _assets(page, base, own=True):
     out = []
     for ref in sorted(set(AUS.findall(page))) if own else ():   # one level: such a file holds no stubs
         rel = os.path.normpath("HTML/decks/" + ref)
-        if not (rel.startswith("HTML/decks/") and os.path.isfile(os.path.join(REPO, rel))):
-            continue
+        if not (rel.startswith("HTML/decks/") and os.path.isfile(os.path.join(REPO, rel))) or _private(rel):
+            continue                                  # a private file: the stub goes live, the slide never
         if _git("hash-object", rel) != _blob_at(base, rel):
             out.append(rel)
         with open(os.path.join(REPO, rel), encoding="utf-8") as f:
@@ -631,7 +658,7 @@ def _assets(page, base, own=True):
             continue
         rel = os.path.normpath("HTML/decks/" + ref)
         if rel.startswith("HTML/decks/") and os.path.isfile(os.path.join(REPO, rel)) and not _blob_at(base, rel) \
-                and rel not in out:
+                and rel not in out and not _private(rel):
             out.append(rel)
     return out
 
@@ -647,6 +674,9 @@ def _clips(page, base):
     folder = os.path.join(REPO, rel)
     here = sorted(rel + "/" + f for f in os.listdir(folder) if f.endswith(".mp3") or f == "texts.json") \
         if os.path.isdir(folder) else []                # never a .DS_Store
+    if here:
+        mine = _privates(here)                          # a clip git ignores stays on this Mac
+        here = [p for p in here if p not in mine]
     there = {}
     for row in _git("ls-tree", "-r", base, "--", rel + "/").splitlines():
         meta, path = row.split("\t", 1)
@@ -682,6 +712,17 @@ def publish(deck):
                 hit = next((m.group(0) for l in added for m in [LEAKS.search(l)] if m), None)
                 if hit:
                     return 422, {"error": "Nicht live gestellt: das sieht aus wie ein Schlüssel oder Passwort (%s…)." % hit[:10]}
+                # the last gate before any blob is written: a private file never goes, whatever picked it up
+                mine = sorted(_privates(paths))
+                if mine:
+                    return 422, {"error": "Nicht live gestellt: %s ist privat (HTML/decks/privat/ oder .gitignore) "
+                                          "und darf nie ins Repo." % ", ".join(mine)}
+                # a stub of a private slide is only harmless where main's deck.js drops it online (else: "Folie fehlt")
+                if any(_private("HTML/decks/" + ref) for ref in AUS.findall(page)):
+                    js = _blob_at(base, "HTML/decks/deck.js")
+                    if not js or "privat && !LOCAL" not in _git("cat-file", "-p", js):
+                        return 422, {"error": "Nicht live gestellt: das Deck zeigt eine private Folie (privat/…), aber "
+                                              "deck.js auf main blendet sie online noch nicht aus – erst deck.js live stellen."}
                 blobs = [(p, _git("hash-object", "-w", p)) for p in paths]
                 if not gone and all(_blob_at(base, p) == b for p, b in blobs):
                     return 200, {"commit": base[:8], "files": [], "pending": False}

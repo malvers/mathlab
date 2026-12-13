@@ -1,0 +1,79 @@
+apply plugin: 'com.android.application'
+
+// DocShell: Doc's web apps as real Android apps instead of Chrome shortcuts (Doc, 29.11.2026: "Ich will nicht dieses
+// komische Chrome-Logo da unten haben. Ich will eine richtige App.") - one full-screen WebView shell, one flavour per app.
+// Each flavour is its own app (own package, icon, name and storage); the shell's code is shared, so a fix reaches all of them.
+android {
+    namespace 'de.docalvers.docshell'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // per app: name, address, the page's background (splash screen and window, the web manifest's background_color)
+    // and FULLSCREEN = the system bars hidden like the web manifest's display: fullscreen
+    flavorDimensions 'app'
+    productFlavors {
+        // DocCal - HTML/kalender/, deployed by tools/kalender_pages.py
+        doccal {
+            dimension 'app'
+            applicationId 'de.docalvers.doccal'
+            resValue 'string', 'app_name', 'DocCal'
+            resValue 'color', 'page_bg', '#08142A'
+            buildConfigField 'String', 'START_URL', '"https://doc-kalender.pages.dev/"'
+            buildConfigField 'boolean', 'FULLSCREEN', 'false'
+            manifestPlaceholders = [webHost: 'doc-kalender.pages.dev']
+        }
+        // DocDo - HTML/todo/, deployed by tools/todo_pages.py
+        docdo {
+            dimension 'app'
+            applicationId 'de.docalvers.docdo'
+            resValue 'string', 'app_name', 'DocDo'
+            resValue 'color', 'page_bg', '#08142A'
+            buildConfigField 'String', 'START_URL', '"https://doc-todo.pages.dev/"'
+            buildConfigField 'boolean', 'FULLSCREEN', 'false'
+            manifestPlaceholders = [webHost: 'doc-todo.pages.dev']
+        }
+        // DocTagebuch - HTML/tagebuch/, deployed by tools/tagebuch_pages.py (music boxes, YouTube, full screen)
+        doctagebuch {
+            dimension 'app'
+            applicationId 'de.docalvers.doctagebuch'
+            resValue 'string', 'app_name', 'DocTagebuch'
+            resValue 'color', 'page_bg', '#1C0B05'
+            buildConfigField 'String', 'START_URL', '"https://doc-tagebuch.pages.dev/"'
+            buildConfigField 'boolean', 'FULLSCREEN', 'true'
+            manifestPlaceholders = [webHost: 'doc-tagebuch.pages.dev']
+        }
+    }
+
+    // One key for all three apps, so every later build installs over the old one (and keeps the login).
+    // The keystore lives outside the repo, its password in the macOS Keychain - build.sh hands both over, never the source.
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('DOCSHELL_KEYSTORE') ?: "${System.getProperty('user.home')}/.config/docalvers-android/docshell.jks")
+            storePassword System.getenv('DOCSHELL_KEY_PASSWORD') ?: ''
+            keyAlias 'docshell'
+            keyPassword System.getenv('DOCSHELL_KEY_PASSWORD') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

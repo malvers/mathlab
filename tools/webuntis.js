@@ -1055,14 +1055,23 @@ async function publishPlan(dir = path.join(REPO, 'HTML', 'svp', 'plandaten')) {
       }
       return [];
     };
-    // Own appointments (Coaching etc.) from the local, gitignored termine.json. Only the explicit
-    // public label leaves this machine (Doc, 29.10.2026: first names only) - never the full name.
+    // Own appointments (Coaching etc.) from the local, gitignored termine.json. No student's name
+    // leaves this machine, not even the first name (Doc, 01.12.2026: "ja, Vornamen entfernen" - ends
+    // the first names of 29.10.2026): an appointment with a person goes out as an anonymous slot -
+    // day, time and title only, `slot` keeps its look on meinplan.html (svp-timetable.js terminTile).
+    // A title that carries the person's name falls back to "Termin".
     let termine = [];
     try { termine = JSON.parse(fs.readFileSync(path.join(dir, 'termine.json'), 'utf8')).termine || []; } catch (e) { /* optional */ }
+    const publicTermin = t => {
+      const nameParts = [t.who, t.publicWho].join(' ').split(/\s+/).filter(w => w.length > 1);
+      const title = t.title && !nameParts.some(w => t.title.includes(w)) ? t.title : 'Termin';
+      const out = { date: t.date, startTime: t.startTime, endTime: t.endTime, title };
+      if (nameParts.length) out.slot = true;
+      return out;
+    };
     const weekTermine = wk => {
       const fri = parseYmd(wk); fri.setDate(fri.getDate() + 4);
-      return termine.filter(t => t.date >= Number(wk) && t.date <= Number(ymd(fri)))
-        .map(t => ({ date: t.date, startTime: t.startTime, endTime: t.endTime, title: t.title || 'Termin', who: t.publicWho || '' }));
+      return termine.filter(t => t.date >= Number(wk) && t.date <= Number(ymd(fri))).map(publicTermin);
     };
     const slim = l => ({
       date: l.date, startTime: l.startTime, endTime: l.endTime,
@@ -1613,6 +1622,8 @@ async function main() {
 
   // Read-only check: do WebUntis and the plan pills name the same tests? (tools/pruefungen-abgleich.js)
   if (cmd === 'pruefungen') { await require('./pruefungen-abgleich.js').run({ intern, rpc, args: process.argv.slice(3) }); return; }
+  // Read-only check: has every graded pupil got the corrected test back? (tools/rueckgabe-abgleich.js)
+  if (cmd === 'rueckgabe') { await require('./rueckgabe-abgleich.js').run({ intern, rpc, args: process.argv.slice(3) }); return; }
 
   const map = { klassen: 'getKlassen', subjects: 'getSubjects', teachers: 'getTeachers', rooms: 'getRooms', timegrid: 'getTimegridUnits', holidays: 'getHolidays', years: 'getSchoolyears' };
   if (map[cmd]) { console.log(JSON.stringify(await rpc(map[cmd]), null, 2)); return; }

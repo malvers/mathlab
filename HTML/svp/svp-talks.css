@@ -215,7 +215,7 @@
     white-space: nowrap;
 }
 
-/* Coach, Team and "Stimmt was nicht?" in the form of the Abgabe button beside
+/* Coach, Team and "Problem" in the form of the Abgabe button beside
    them (Doc, 27.11.2026: "Coach und Team auch wie Abgabe"): height, corner,
    Orbitron size, letter spacing and padding come from the same .badge
    (svp-table.css), the weight from .badge.mat-upload (svp-untis.css), no
@@ -272,8 +272,8 @@
     cursor: default;
 }
 
-/* "Stimmt was nicht?" at the end of the Bewerten line (vortraege.js meldHtml,
-   Doc 28.10.2026): pupils ask for a change there instead of in Teams. Green
+/* "Problem" (until 30.11.2026 "Stimmt was nicht?") at the end of the Bewerten line (vortraege.js
+   meldHtml, Doc 28.10.2026): pupils ask for a change there instead of in Teams. Green
    once something is reported for the card, Upsilon red for Doc while requests
    are open. */
 /* A .badge.vt-grade like Coach/Team (Doc, 27.11.2026: "höher als Abgabe und es
@@ -282,11 +282,13 @@
 .badge.vt-meld {
     gap: 6px;
     margin: 0 0 0 8px;
-    /* every variant ("Stimmt was nicht?", "Gemeldet", "2 Meldungen", "Jetzt melden") as wide as the
-       widest, so the button cannot wrap in one card and stay in line in the next (Doc, 26.11.2026:
-       "alles x bündig") */
+    /* every variant ("Problem", "Gemeldet", "2 offen", "Melden") as wide as the widest, so the button
+       cannot wrap in one card and stay in line in the next (Doc, 26.11.2026: "alles x bündig").
+       9.4em = "Gemeldet" with its sign, about 90 px - was 14.8em (142 px) for "Stimmt was nicht?",
+       which pushed the button under the Bewerten line (Doc, 30.11.2026: "Button schmaler, so dass
+       auf eine Zeile") */
     box-sizing: border-box;
-    min-width: 14.8em;
+    min-width: 9.4em;
 }
 .vt-meld.sent { color: var(--phi); border-color: rgba(121, 158, 49, 0.6); }
 .vt-meld.hot,
@@ -547,6 +549,18 @@ html.svp-light .vt-date input { color-scheme: light; }
 .vt-pts.vt-pts-in { cursor: text; user-select: text; }
 .vt-pts.vt-pts-in:focus { border-color: var(--lambda); }
 .vt-pts.vt-pts-in::placeholder { color: var(--muted); opacity: 1; }
+/* Doc's view: behind each points box the slot of the "look at the sheet" icon (vortraege.js addBmView, look in
+   svp-material.css .talk-bm-view). A fixed box, filled or not, so every card keeps the same x positions
+   ("alles x-buendig", 26.11.2026); it hugs its points box a little closer than the row gap. */
+.vt-bmv {
+    flex: 0 0 auto;
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    margin-left: -2px;
+}
+@media (hover: none) { .vt-bmv { width: 28px; height: 28px; } }
+@media print { .vt-bmv { display: none; } }
 /* "Note" on most plans, "NP" on BGY 12/13 - one width for both, right-aligned onto its box */
 .vt-note-unit {
     display: inline-block;
@@ -558,6 +572,18 @@ html.svp-light .vt-date input { color-scheme: light; }
 .vt-note:focus { border-color: var(--lambda); }
 /* typed over by hand: in the accent, so it never passes for the computed one */
 .vt-note.over { color: var(--lambda); border-color: var(--lambda); }
+/* The Endnote is fixed (Doc, 09.12.2026: "wenn die Noten fix sind bitte leicht grün HG"): .over is set
+   only from the SAVED mark (vortraege.js noteHtml <- noteOver, filled after saveNote succeeds), never
+   while typing - so the box turns green once the mark is stored and back when the field is cleared.
+   A light phi tint in every scheme; the text keeps the accent of a hand-set mark, the rim goes phi.
+   Focused it shows the accent rim again, like every other field. */
+.vt-note.over {
+    background: rgba(var(--g-green), 0.28);
+    border-color: var(--phi);
+}
+.vt-note.over:focus { border-color: var(--lambda); }
+/* the grey scheme's green is a lime: a thinner tint keeps the pale accent readable on it (4.9:1) */
+html.svp-grey .vt-note.over { background: rgba(var(--g-green), 0.2); }
 /* locked: a plain box of the input's size, nothing to click or type.
    Die Punkte sind immer so ein Kaestchen - getippt wird darin nie. */
 .vt-note.locked,
@@ -572,6 +598,14 @@ html.svp-light .vt-date input { color-scheme: light; }
 .vt-note.locked.none,
 .vt-note.calc.none,
 .vt-pts.none { color: var(--muted); }
+/* mark given but hidden (locked): red box, so *** never passes for "no mark" */
+.vt-note.locked:not(.none) {
+    color: #fff;
+    background: rgb(176, 36, 24);
+    border-color: rgb(176, 36, 24);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
 
 .vt-note-pct {
     font-family: 'Outfit', sans-serif;
@@ -644,6 +678,56 @@ html.svp-light .vt-date input { color-scheme: light; }
 }
 
 .vt-name input::placeholder { color: var(--muted); }
+
+/* ---------- the class list (svp-namensliste.js combo): the name field is a search, the box under it the choice.
+   Doc, 03.12.2026: "nicht mehr selber eintippen, von uns eine Auswahlbox". The box hangs under the field and lies
+   over the cards below; a name that already has a place is greyed out with its place beside it. ---------- */
+.vt-name { position: relative; }
+
+.svp-nl-box {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    width: max(100%, 260px);
+    max-height: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 60;
+    box-sizing: border-box;
+    padding: 4px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 10px 26px var(--shadow);
+    text-align: left;
+}
+
+.svp-nl-opt {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.svp-nl-opt.on { background: color-mix(in srgb, var(--phi) 24%, transparent); }
+.svp-nl-opt.cur .svp-nl-n { color: var(--phi); }
+.svp-nl-opt.off { opacity: 0.45; cursor: default; }
+.svp-nl-why { flex: none; font-size: 0.75rem; color: var(--muted); }
+.svp-nl-clear { color: var(--ypsilon); border-bottom: 1px solid var(--row-line); border-radius: 7px 7px 0 0; }
+.svp-nl-clear.on { background: color-mix(in srgb, var(--ypsilon) 18%, transparent); }
+
+/* typed text that is the start of no name: no box, a red edge instead */
+.vt-name input.svp-nl-nomatch {
+    border-color: var(--ypsilon);
+    box-shadow: 0 0 0 3px rgba(176, 36, 24, 0.16);
+}
 
 .vt-name input:focus {
     border-color: var(--phi);
@@ -730,6 +814,30 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
 
 .vt-status.bad { color: var(--ypsilon); }
 
+/* how to sign up from the class list - or why it does not work right now (no class link yet: orange) */
+.vt-nl-note {
+    flex: 1 1 100%;
+    order: 4;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+.vt-nl-note[hidden] { display: none; }
+.vt-nl-note.bad { color: var(--lambda); }
+
+/* Doc's class-link dialog: the QR code on white, so a phone camera reads it off the beamer */
+.vt-nl-qr {
+    width: min(240px, 70vw);
+    margin: 4px auto 14px;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 10px;
+}
+.vt-nl-qr:empty { display: none; }
+.vt-nl-qr svg { display: block; width: 100%; height: auto; }
+
 /* the same message at the bottom of the window while the status line is scrolled away
    (vortraege.js toast) - a card's save never goes unseen */
 .vt-toast {
@@ -786,6 +894,23 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
     border-color: var(--phi);
     cursor: pointer;
 }
+
+/* Has not given the talk yet (Doc, 09.12.2026: "so leicht rot machen, dass man auf den ersten Blick sieht, wer
+   fehlt"): vortraege.js sets .vt-todo in Doc's unlocked view while the card has no mark and no Coach points.
+   A light Upsilon tint laid OVER the field's own background (so it works on the white field of Hell and the dark
+   ones of Blau and Grau alike), a reddish rim; the text keeps its colour - contrast stays far above 4.5:1. */
+.vt-name input.vt-todo {
+    background: linear-gradient(rgba(176, 36, 24, 0.14), rgba(176, 36, 24, 0.14)), var(--input-bg);
+    border-color: rgba(176, 36, 24, 0.55);
+}
+/* the dark schemes need a little more tint to read as red at all */
+html:not(.svp-light) .vt-name input.vt-todo {
+    background: linear-gradient(rgba(176, 36, 24, 0.3), rgba(176, 36, 24, 0.3)), var(--input-bg);
+    border-color: rgba(235, 120, 105, 0.6);
+}
+.vt-name input.vt-todo:focus,
+html:not(.svp-light) .vt-name input.vt-todo:focus { border-color: var(--lambda); }
+@media print { .vt-name input.vt-todo { background: none; border-color: var(--line); } }
 
 .vt-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
@@ -856,6 +981,10 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
         overflow-wrap: anywhere;
     }
     .vt-time { grid-column: 2; grid-row: 2; }
+
+    /* the box as wide as the field, a little lower: the keyboard takes the lower half */
+    .svp-nl-box { left: 0; right: 0; width: auto; max-height: 42vh; }
+    .svp-nl-opt { padding: 10px 10px; }
 }
 
 /* Too narrow even for "16 min Rede · 8 min Fragen" in the title's column: one under the other,
@@ -868,7 +997,7 @@ body:has(.vt-list) header.page-head { margin-bottom: 10px; }
 @media print {
     .vt-actions, .vt-hint, .vt-confirm, .vt-switch, .vt-more, .vt-more-box, .vt-status,
     .vt-menu, .vt-grade, .vt-grade-lbl, .vt-grades, .vt-add, .vt-fundus, .vt-date.empty,
-    .vt-up, .vt-meld-btn, .vt-dlg, .vt-frage, .vt-toast { display: none !important; }
+    .vt-up, .vt-meld-btn, .vt-dlg, .vt-frage, .vt-toast, .vt-nl-note, .svp-nl-box { display: none !important; }
 
     .vt-row {
         break-inside: avoid;

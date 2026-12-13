@@ -48,4 +48,18 @@ for ip in $IPS; do
 done
 sleep 3                                          # a connect cut off above can still land
 found && exit 0
+
+# Away from home: the phone over the tailnet (Doc, 01.12.2026: "so einstellen, dass es mit Tailscale arbeiten kann").
+# tailscaled runs in userspace mode on this Mac, so adb cannot reach 100.x addresses itself; the relay
+# ~/bin/pixel-tailnet-adb.py (outside the repo) forwards 127.0.0.1:15555 through "tailscale nc" to the phone's
+# port 5555. The phone listens there after "adb tcpip 5555" over USB, until its next restart.
+RELAY="$HOME/bin/pixel-tailnet-adb.py"
+if [ -x "$RELAY" ]; then
+    if ! nc -z 127.0.0.1 15555 2>/dev/null; then
+        nohup python3 "$RELAY" >>"$HOME/Library/Logs/pixel-tailnet-adb.log" 2>&1 &
+        sleep 3
+    fi
+    connect 127.0.0.1:15555
+    "$ADB" devices | grep -q "^127.0.0.1:15555[[:space:]]*device" && { echo "127.0.0.1:15555"; exit 0; }
+fi
 exit 1
