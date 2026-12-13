@@ -17,6 +17,9 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-11 mathegy7-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // titelbildgy9
+        'Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel':
+            'Omslag: rechthoekige driehoek met de vierkanten op zijn zijden, een gulden rechthoek met spiraal, een cirkel tussen twee zeshoeken en een parabool',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
