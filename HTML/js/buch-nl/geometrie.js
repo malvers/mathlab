@@ -33,6 +33,17 @@ window.BuchNL && BuchNL.add('geometrie', {
         'Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.': 'Elk vierkant op een rechthoekszijde is even groot als de rechthoek eronder.',
         'Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.':
             'Het vierkant op de hoogtelijn is even groot als de rechthoek uit de twee stukken van de schuine zijde.',
+        // trigo (lb3-2): Gegenkathete = overstaande zijde, Ankathete = aanliggende zijde, Hypotenuse = schuine zijde (SOS CAS TOA)
+        'Kosinus': 'Cosinus', 'Verhältnis': 'Verhouding', 'Winkel $\\alpha$': 'Hoek $\\alpha$', 'Hypotenuse $c$': 'Schuine zijde $c$',
+        'Gegenkathete a': 'overstaande zijde a', 'Ankathete b': 'aanliggende zijde b', 'Hypotenuse c': 'schuine zijde c',
+        'Rechtwinkliges Dreieck mit Winkel alpha': 'Rechthoekige driehoek met hoek alfa',
+        'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
+            'Verander $c$: de driehoek wordt groter of kleiner, de drie verhoudingen blijven gelijk. Ze hangen alleen van de hoek af.',
+        // vieleck (lb3-2): Archimedes' polygons inside and outside the circle
+        'Ecken verdoppeln': 'Hoekpunten verdubbelen', 'Zurück auf 6': 'Terug naar 6', 'Anzahl der Ecken $n$': 'Aantal hoekpunten $n$',
+        'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'Cirkel met ingeschreven en omgeschreven veelhoek',
+        'innen': 'binnen', 'außen': 'buiten',
+        'Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:': 'Cirkel met $r = 1$, dus $u = 2\\pi$. Omtrek gedeeld door $2$:',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -54,6 +65,10 @@ window.BuchNL && BuchNL.add('geometrie', {
         ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Trek aan het eind van de boog. Ter vergelijking de hele cirkel: $u \\approx '],
         // pythagoras: "$a^2 \approx 9$ und $c \times p …$" (the same Dutch as funktionen.js)
         ['$ und $', '$ en $'],
+        // trigo: the ratios inside the formulas, as the page writes them (overstaand, aanliggend, schuin)
+        ['\\text{Gegenkathete}', '\\text{overstaand}'], ['\\text{Ankathete}', '\\text{aanliggend}'], ['\\text{Hypotenuse}', '\\text{schuin}'],
+        // vieleck: "Also $3,14103 < \pi < 3,14271$, Abstand $0,00168$."
+        ['Also $', 'Dus $'], ['$, Abstand $', '$, verschil $'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
