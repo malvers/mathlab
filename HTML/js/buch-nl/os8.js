@@ -24,6 +24,11 @@ window.BuchNL && BuchNL.add('os8', {
         'Faktor $a$': 'Factor $a$', 'Länge $b$': 'Lengte $b$', 'Länge $c$': 'Lengte $c$',
         'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)': 'Rechthoek met hoogte a, verdeeld in twee delen: a keer (b plus c)',
         'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)': 'Rechthoek met hoogte a, verdeeld in twee delen: a keer (b min c)',
+        // linearos8: richtingscoëfficiënt a and startgetal b (German m and n), as the Dutch books write y = ax + b
+        'Steigung $m$': 'Richtingscoëfficiënt $a$', 'y-Achsenabschnitt $n$': 'Startgetal $b$',
+        'Graph einer proportionalen Funktion mit Steigungsdreieck': 'Grafiek van een recht evenredige functie met hellingsdriehoek',
+        'Graph einer linearen Funktion mit Steigungsdreieck': 'Grafiek van een lineaire functie met hellingsdriehoek',
+        'Der Graph ist eine Gerade durch den Ursprung $(0 \\mid 0)$.': 'De grafiek is een rechte lijn door de oorsprong $(0, 0)$.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -36,6 +41,11 @@ window.BuchNL && BuchNL.add('os8', {
         ['Vom ganzen Rechteck $a \\times b$ wird der schraffierte Streifen $a \\times c$ abgezogen.', 'Van de hele rechthoek $a \\times b$ gaat de gearceerde strook $a \\times c$ af.'],
         ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', 'De hele rechthoek is even groot als zijn twee delen samen.'],
         [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', ' Elke term tussen de haakjes wordt met de factor $a$ vermenigvuldigd.'],
+        // linearos8
+        ['Der Graph verläuft <b>waagerecht</b>.', 'De grafiek loopt <b>horizontaal</b>.'],
+        ['Jede Stelle ist eine Nullstelle.', 'Elke $x$ is een nulpunt.'], ['Es gibt keine Nullstelle.', 'Er is geen nulpunt.'],
+        ['Nullstelle (türkis): $0 = ', 'Nulpunt (turquoise): $0 = '], ['$, also $x_0 = ', '$, dus $x_0 = '],
+        ['Schnittpunkt mit der y-Achse (weiß): $', 'Snijpunt met de y-as (wit): $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -49,5 +59,9 @@ window.BuchNL && BuchNL.add('os8', {
         [/Probe mit \$x = ([^$]+)\$: (\$[^$]+\$) und (\$[^$]+\$)\./g, 'Controle met $x = $1$: $2 en $3.'],
         // flaecheos8: the products in its own picture ("3 · 5 = 15") with ×, as the page text (only this SVG)
         [/<svg[^>]*aria-label="Rechteck mit der Höhe a, aufgeteilt in zwei Teile[\s\S]*?<\/svg>/g, m => m.replace(/ · /g, ' × ')],
+        // linearos8: the trend sentence and the label of the slope triangle "m = 2" (in its picture)
+        [/Der Graph <b>steigt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach oben\./g, 'De grafiek <b>stijgt</b>: ga je 1 naar rechts, dan ga je $1 omhoog.'],
+        [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'De grafiek <b>daalt</b>: ga je 1 naar rechts, dan ga je $1 omlaag.'],
+        [/(^|>)m = ([-−]?\d+(?:,\d+)?)(?=<|$)/g, '$1a = $2'],
     ]
 });
