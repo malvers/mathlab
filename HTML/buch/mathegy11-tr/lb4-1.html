@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 · Bölüm 4.1 · Çok aşamalı rastgele deneyler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Torba modeli, dal kuralları, dört gözlü tablo, bağımsızlık, simülasyon. Bölüm 4.1, etkileşimli ders kitabı Matematik · Gymnasium 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 4.1 · ÖĞRENME ALANI 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 4.1 · ÖĞRENME ALANI 4 · NİSAN · MAYIS</p>
+            <h1>Çok aşamalı rastgele deneyler</h1>
+            <p class="b-hero-lead">İki kez çekmek, üç kez zar atmak, iki soruluk bir anket: Pek çok rastgele deney aşamalar hâlinde gerçekleşir. <b>Ağaç diyagramı</b> ve
+                <b>dal kurallarıyla</b> genel görünümü kaybetmezsin, <b>dört gözlü tabloyla</b> iki özelliği düzenlersin, <b>bağımsızlıkla</b> da
+                iki olayın birbiriyle bir ilgisi olup olmadığını açıklığa kavuşturursun. Hesaplamanın zor olduğu yerde <b>simülasyon</b> yardım eder.</p>
+            <div class="b-chips"><span class="b-chip">6 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">SİMÜLASYON</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>çok aşamalı rastgele deneyleri geri koyarak ve geri koymadan <b>torba modeliyle</b> tanımlamak</li>
+                <li>olasılıkları <b>ağaç diyagramı</b> ve <b>dal kurallarıyla</b> hesaplamak ve tümleyen olayla kestirmek</li>
+                <li>rastgele deneylerin <b>simülasyonunu</b> yapmak</li>
+                <li><b>dört gözlü tablolar</b> kurmak ve okumak</li>
+                <li>olayları <b>bağımsızlık</b> açısından incelemek ve farklı çözüm yollarını tartışmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">Zar atınca altı gelme olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{1}{6}$</p></div></div>
+            <div class="b-q" data-ans="0,6" data-ph="Sayı"><p class="b-q-text">Bir torbada 3 kırmızı ve 2 mavi top var. Kırmızı çekme olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{3}{5} = 0{,}6$</p></div></div>
+            <div class="b-q" data-ans="0,3" data-ph="Sayı"><p class="b-q-text">$P(A) = 0{,}7$. $P(A')$ kaçtır?</p><div class="b-sol"><p>0,3</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\tfrac{3}{5} \cdot \tfrac{1}{2}$ kaçtır?</p><div class="b-mc"><button>$\tfrac{4}{7}$</button><button>$\tfrac{3}{10}$</button><button>$\tfrac{3}{7}$</button></div><div class="b-sol"><p>Pay çarpı pay, payda çarpı payda.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">GERİ KOYARAK MI, KOYMADAN MI?</div>
+            <div class="b-text"><p>Bir torbada 3 kırmızı ve 2 mavi top var. İki kez çekiyorsunuz.</p>
+                <ul><li>50 kez geri koyarak, 50 kez geri koymadan oynayın. İki kırmızı top kaç kez geliyor? Farkı açıklayın.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">SPOR VE MÜZİK</div>
+            <div class="b-text"><p>Sınıfınızda sorun: Kim düzenli spor yapıyor, kim müzikle uğraşıyor?</p>
+                <ul><li>Cevapları dört gözlü bir tabloya yerleştirin. Sporcular ötekilerden daha az mı müzikle uğraşıyor?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">LABORATUVARDA ZAR ATMAK</div>
+            <div class="b-text"><p>Bilgisayara bin kez zar attırın ve göreli sıklığı gözlemleyin.</p></div>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Rastlantı ve sıklık</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Torba modeli ve dal kuralları" data-toc-k="1" data-toc-short="1 Ağaç">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Torba modeli, ağaç diyagramı ve dal kuralları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Geri koyarak çekişte her çekilişte kırmızı olasılığı $\tfrac{3}{5}$'tir, yani iki kez kırmızı için $\tfrac{3}{5} \cdot \tfrac{3}{5} = \tfrac{9}{25} = 0{,}36$.
+                Geri koymadan çekişte ilk kırmızı toptan sonra 4 top arasında yalnızca 2 kırmızı kalır: $\tfrac{3}{5} \cdot \tfrac{2}{4} = \tfrac{3}{10} = 0{,}3$.
+                Ağaç diyagramında her kolun üzerinde o aşamanın olasılığı yazar ve ağaç boyunca bir yola <b>dal</b> denir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DAL KURALLARI</div>
+                <div class="b-text">
+                    <p><b>1. dal kuralı (çarpma kuralı):</b> Bir dalın olasılığı, dal boyunca olasılıkların çarpımıdır.</p>
+                    <p><b>2. dal kuralı (toplama kuralı):</b> Bir olayın olasılığı, onun dallarının olasılıklarının toplamıdır.</p>
+                    <p><b>Torba modeli:</b> Geri koyarak çekişte olasılıklar aynı kalır, geri koymadan çekişte aşamadan aşamaya değişir.</p>
+                    <p><b>Tümleyen olay:</b> $P(\text{en az bir kez}) = 1 - P(\text{hiç})$, çoğu zaman en kısa yol.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Kontrol:</b> Tüm dal olasılıklarının toplamı 1'dir; her dallanmadaki kolların toplamı da öyle.</p>
+            <p class="b-note"><b>Simülasyon:</b> 0'dan 9'a rastgele rakamlarla $p = 0{,}3$, 0, 1, 2 başarı sayılarak simüle edilir. Çok sayıda tekrar olasılığı kestirir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · AĞAÇ DİYAGRAMI ATÖLYESİ</div>
+        <p class="b-help" style="margin:0 0 12px">Torbayı ayarla, geri koyarak ya da geri koymadan seç ve bir olay oluşturmak için dal uçlarına tıkla.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · TAM BİR KIRMIZI</div>
+            <div class="b-text"><p>3 kırmızı ve 2 mavi toptan geri koymadan iki kez çekiliyor. Tam bir kırmızı top gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>İki dal: kırmızı–mavi $\tfrac{3}{5} \cdot \tfrac{2}{4}$ ve mavi–kırmızı $\tfrac{2}{5} \cdot \tfrac{3}{4}$.</p>
+                <p>$\tfrac{6}{20} + \tfrac{6}{20} =$ <span class="b-res">$\tfrac{3}{5}$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · EN AZ BİR ALTI</div>
+            <div class="b-text"><p>Bir zar dört kez atılıyor. En az bir altı gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Tümleyen olay “hiç altı yok”: $\left(\tfrac{5}{6}\right)^4 \approx 0{,}482$.</p>
+                <p><span class="b-res">$1 - 0{,}482 \approx 0{,}518$</span>: yarıdan biraz fazla.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>3 kırmızı, 2 mavi top içeren torba. İki çekiliş için hesapla: a) geri koyarak iki farklı renk &nbsp; b) geri koyarak en az bir mavi &nbsp; c) geri koymadan üç çekilişte üç kez kırmızı</p></div>
+            <div class="b-sol"><p>a) $\tfrac{12}{25}$ &nbsp; b) $\tfrac{16}{25}$ &nbsp; c) $\tfrac{3}{5} \cdot \tfrac{2}{4} \cdot \tfrac{1}{3} = \tfrac{1}{10}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İki zar: Üst yüzlerin toplamının 7 olma olasılığı nedir, çift gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>İkisi de $\tfrac{6}{36} = \tfrac{1}{6}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Büyük bir okulun öğrencilerinin %60'ı otobüsle geliyor. Rastgele iki öğrenci seçiliyor. Tam birinin otobüsle gelme olasılığı nedir? Burada neden geri koyarak çekiş gibi hesaplanabilir?</p></div>
+            <div class="b-sol"><p>$2 \cdot 0{,}6 \cdot 0{,}4 = 0{,}48$. Kişi sayısı çok olunca bir seçim oranı neredeyse hiç değiştirmez.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>En az %90 olasılıkla en az bir altı gelmesi için en az kaç kez zar atmak gerekir? CAS ile dene.</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac{5}{6}\right)^n \geq 0{,}9$: $n = 13$ ($n = 12$'de yalnızca yaklaşık 0,888).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Şunun için rastgele rakamlarla bir simülasyon planla: “Bir çarkıfelek %30 olasılıkla kırmızı gösteriyor; 5 çevirişte en az iki kez kırmızı gelme olasılığı nedir?” 20 tekrar yap ve $1 - 0{,}7^5 - 5 \cdot 0{,}3 \cdot 0{,}7^4 \approx 0{,}47$ hesabıyla karşılaştır.</p></div>
+            <div class="b-sol"><p>Her seferinde beş rakam, 0, 1, 2 başarı; en az iki başarının kaç kez geldiğini say. 20 tekrarda sonuç 0,47 çevresinde belirgin biçimde dağılır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,3" data-ph="Olasılık"><p class="b-q-text">3 kırmızı ve 2 maviden geri koymadan iki kez: $P(\text{iki kırmızı})$?</p><div class="b-sol"><p>$\tfrac{3}{10}$</p></div></div>
+        <div class="b-q" data-ans="7/8" data-ph="Kesir"><p class="b-q-text">Üç para atışı: $P(\text{en az bir kez tura})$?</p><div class="b-sol"><p>$1 - \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">1. dal kuralı nedir?</p><div class="b-mc"><button>Bir dal boyunca çarp.</button><button>Bir dal boyunca topla.</button><button>Tüm dalları çarp.</button></div><div class="b-sol"><p>Çarpma kuralı.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Dört gözlü tablo ve bağımsızlık" data-toc-k="2" data-toc-short="2 Bağımsız">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Dört gözlü tablo ve bağımsızlık</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Ankete katılan 100 kişiden 60'ı spor yapıyor ($S$), 40'ı müzikle uğraşıyor ($M$), 30'u ikisini de yapıyor. Dört gözlü tabloda dört birleşim ve kenarda toplamlar durur.
+                Spor ve müzik birbirinden bağımsız olsaydı 60 sporcudan %40'ının, yani 24'ünün müzikle uğraşması gerekirdi. Ama 30 kişi.
+                Yani bu grupta iki özellik birbiriyle ilişkilidir: $P(S \cap M) = 0{,}3 \neq 0{,}6 \cdot 0{,}4 = 0{,}24$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DÖRT GÖZLÜ TABLO VE BAĞIMSIZLIK</div>
+                <div class="b-text">
+                    <p><b>Dört gözlü tablo</b> $P(A \cap B)$, $P(A \cap B')$, $P(A' \cap B)$, $P(A' \cap B')$ değerlerini içerir; satır ve sütun toplamları $P(A)$, $P(A')$, $P(B)$, $P(B')$'yü, genel toplam 1'i verir.</p>
+                    <p>$P(A \cap B) = P(A) \cdot P(B)$ ise $A$ ile $B$'ye <b>bağımsız</b>, değilse <b>bağımlı</b> denir. O zaman $A'$ ile $B$ vb. de bağımsızdır.</p>
+                    <p>Sezgisel olarak: $B$'nin oranı, $A$ grubunda $A'$ grubundakiyle aynıdır.</p>
+                    <p><b>Ayrık</b> olmak ($A \cap B = \emptyset$) başka bir şeydir: Olasılıkları pozitif olan ayrık olaylar üstelik bağımlıdır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Ağaç ↔ tablo:</b> $P(A \cap B)$ ağaçta önce $A$, sonra $B$ dalı boyunca çarpımdır; tabloda doğrudan gözde yazar.</p>
+            <p class="b-note"><b>Bağımlı, neden-sonuç demek değildir:</b> Verilerdeki bir ilişki, nedenin ne olduğunu söylemez. Belki sporcuların öğleden sonra yalnızca daha çok zamanı vardır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BAĞIMSIZ MI, DEĞİL Mİ?</div>
+        <p class="b-help" style="margin:0 0 12px">$P(A)$, $P(B)$ ve $P(A \cap B)$'yi ayarla. Dört gözlü tablo ve birim kare, olayların ne zaman bağımsız olduğunu gösterir.</p>
+        <div data-widget="unabhaengig"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · TABLOYU TAMAMLAMAK</div>
+            <div class="b-text"><p>$P(A) = 0{,}4$, $P(B) = 0{,}5$, $P(A \cap B) = 0{,}2$. Tabloyu tamamla ve bağımsızlığı incele.</p></div>
+            <div class="b-sol"><p>$P(A \cap B') = 0{,}2$, $P(A' \cap B) = 0{,}3$, $P(A' \cap B') = 0{,}3$.</p>
+                <p>$0{,}4 \cdot 0{,}5 = 0{,}2 = P(A \cap B)$: <span class="b-res">bağımsız</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BAĞIMSIZLIKLA HESAP</div>
+            <div class="b-text"><p>$A$ ile $B$, $P(A) = 0{,}3$ ve $P(B) = 0{,}5$ olmak üzere bağımsızdır. $P(A \cap B)$, $P(A \cup B)$ ve $P(A' \cap B')$'yü bul.</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = 0{,}15$, $P(A \cup B) = 0{,}3 + 0{,}5 - 0{,}15 = 0{,}65$.</p>
+                <p><span class="b-res">$P(A' \cap B') = 0{,}7 \cdot 0{,}5 = 0{,}35$</span> $= 1 - 0{,}65$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ANTRENMAN · DÖRT GÖZLÜ TABLOLARI TAMAMLAMAK</div>
+        <p class="b-help" style="margin:0 0 12px">Eksik gözleri doldur. İstersen yeni bir tablo gelir.</p>
+        <div data-widget="vierfeld-trainer"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>200 kişiden 80'i gözlük takıyor, 120'si kadın, 50 kadın gözlük takıyor. Mutlak sayılarla dört gözlü tabloyu kur.</p></div>
+            <div class="b-sol"><p>Kadın/gözlüklü 50, kadın/gözlüksüz 70, erkek/gözlüklü 30, erkek/gözlüksüz 50; toplamlar 120, 80, 80, 120, 200.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bu grupta “kadın” ile “gözlük” bağımsız mı? Kadınlarda ve erkeklerde gözlük oranlarını karşılaştır.</p></div>
+            <div class="b-sol"><p>Kadınlar $\tfrac{50}{120} \approx \%41{,}7$, erkekler $\tfrac{30}{80} = \%37{,}5$; $0{,}6 \cdot 0{,}4 = 0{,}24 \neq 0{,}25$: hafifçe bağımlı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki zar: $A$ “birinci zar 6 gösteriyor”, $B$ “üst yüzlerin toplamı 7”. $A$ ile $B$ bağımsız mı?</p></div>
+            <div class="b-sol"><p>$P(A) = \tfrac{1}{6}$, $P(B) = \tfrac{1}{6}$, $P(A \cap B) = P(\{(6,1)\}) = \tfrac{1}{36}$: bağımsız, insan bunu tahmin etmese de.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$A$ ile $B$, $P(A) = 0{,}3$ ve $P(B) = 0{,}4$ olmak üzere ayrıktır. $P(A \cup B)$'yi bul ve bağımlı olduklarını göster.</p></div>
+            <div class="b-sol"><p>$P(A \cup B) = 0{,}7$; $P(A \cap B) = 0 \neq 0{,}12$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Örnek 4'ü iki yoldan çöz: toplama kuralıyla ve tümleyen olayla. Hangi yolun daha hızlı olduğunu tartış.</p></div>
+            <div class="b-sol"><p>Toplama kuralı: $0{,}3 + 0{,}5 - 0{,}15 = 0{,}65$. Tümleyen olay: $1 - 0{,}7 \cdot 0{,}5 = 0{,}65$. Bağımsız olaylarda ikinci yol çoğu zaman daha kısadır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,24" data-ph="Çarpım"><p class="b-q-text">Spor %60, müzik %40: Bağımsızlık durumunda “ikisi de” için hangi oran beklenirdi?</p><div class="b-sol"><p>0,24</p></div></div>
+        <div class="b-q" data-ans="0,65" data-ph="P(A ∪ B)"><p class="b-q-text">Bağımsız, $P(A) = 0{,}3$, $P(B) = 0{,}5$: $P(A \cup B)$?</p><div class="b-sol"><p>0,65</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$A$, $B$ pozitif olasılıklarla ayrık. Ne doğrudur?</p><div class="b-mc"><button>bağımsız</button><button>bağımlı</button><button>Bir şey söylenemez.</button></div><div class="b-sol"><p>$0 \neq P(A) \cdot P(B)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir çarkıfelek $\tfrac{1}{4}$ olasılıkla kırmızı (K), yoksa yeşil (Y) gösteriyor. İki kez çevriliyor. Tüm dalları olasılıklarıyla yaz.</p></div>
+            <div class="b-sol"><p>KK $\tfrac{1}{16}$, KY $\tfrac{3}{16}$, YK $\tfrac{3}{16}$, YY $\tfrac{9}{16}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>10. sınıfla ilişkilendir:</b> $X$ rastgele değişkeni, 3 kırmızı ve 2 mavi toptan geri koyarak iki kez çekişte kırmızı topları sayıyor. Dağılımı ve $E(X)$'i yaz.</p></div>
+            <div class="b-sol"><p>$P(X = 0) = 0{,}16$, $P(X = 1) = 0{,}48$, $P(X = 2) = 0{,}36$; $E(X) = 0{,}48 + 0{,}72 = 1{,}2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir zar on kez atılıyor. Önce tahmin et, sonra hesapla: En az bir altı gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac{5}{6}\right)^{10} \approx 0{,}84$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Sürdürülebilir kalkınma için eğitim: Bir kentte insanların %30'u işe bisikletle gidiyor. 30 yaşın altındakilerde bu oran %45 ve onlar çalışanların %20'sini oluşturuyor. Dört gözlü bir tablo kur ve yaş ile bisiklete binmenin bağımsız olup olmadığını incele.</p></div>
+            <div class="b-sol"><p>Genç ve bisiklet: $0{,}2 \cdot 0{,}45 = 0{,}09$; genç ve bisikletsiz 0,11; yaşlı ve bisiklet $0{,}3 - 0{,}09 = 0{,}21$; yaşlı ve bisikletsiz 0,59. $0{,}2 \cdot 0{,}3 = 0{,}06 \neq 0{,}09$: bağımlı.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Chevalier de Méré'nin bahsi" data-toc-k="X" data-toc-short="de Méré">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Chevalier de Méré'nin bahsi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Chevalier de Méré diye anılan Fransız yazar ve kumarbaz Antoine Gombaud iyi bir bahis biliyordu: Bir zarın dört atışında en az bir altı gelir.
+                İkinci bir bahsin de aynı derecede iyi olduğunu düşündü: İki zarın 24 atışında en az bir düşeş gelir. Düşüncesi şuydu: $\tfrac{4}{6} = \tfrac{24}{36}$.
+                Ama uzun vadede bu bahisle kaybetti.</p>
+            <p>1654'te sorularını Blaise Pascal'a sundu; Pascal da bu konuda Pierre de Fermat ile mektuplaştı. Bu yazışma olasılık hesabının başlangıcı sayılır.
+                Tümleyen olayla kolaydır: $1 - \left(\tfrac{5}{6}\right)^4 \approx \%51{,}8$, ama $1 - \left(\tfrac{35}{36}\right)^{24} \approx \%49{,}1$. Birinci bahis kârlı, ikincisi kıl payı zararlıdır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> D. R. Bellhouse, C. Genest, “Antoine Gombaud, Chevalier de Méré”, Statistical Science 39 (2024), sayı 3. Pascal ile Fermat arasındaki yazışma 1654 yılına aittir.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>TORBA MODELİ</h4><p>Geri koyarak sabit, geri koymadan değişken.</p></div>
+        <div><p>İki kez kırmızı: $\tfrac{9}{25}$ ya da $\tfrac{3}{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>DAL KURALLARI</h4><p>Boyunca çarp, dalları topla.</p></div>
+        <div><p>Tam bir kırmızı: $\tfrac{3}{5}$</p></div></div>
+    <div class="b-rueck"><div><h4>TÜMLEYEN OLAY</h4><p>“En az bir kez” = 1 − “hiç”.</p></div>
+        <div><p>$1 - \left(\tfrac{5}{6}\right)^4 \approx 0{,}518$</p></div></div>
+    <div class="b-rueck"><div><h4>DÖRT GÖZLÜ TABLO</h4><p>Dört göz, kenar toplamları, genel toplam 1.</p></div>
+        <div><p>Spor/müzik: 0,3 · 0,3 · 0,1 · 0,3</p></div></div>
+    <div class="b-rueck"><div><h4>BAĞIMSIZLIK</h4><p>$P(A \cap B) = P(A) \cdot P(B)$; ayrıklık başka bir şeydir.</p></div>
+        <div><p>$0{,}4 \cdot 0{,}5 = 0{,}2$: bağımsız</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="16/25" data-ph="Kesir"><p class="b-q-text">3 kırmızı, 2 maviden geri koyarak iki kez: en az bir mavi?</p><div class="b-sol"><p>$1 - \tfrac{9}{25}$</p></div></div>
+            <div class="b-q" data-ans="0,15" data-ph="P(A ∩ B)"><p class="b-q-text">Bağımsız, $P(A) = 0{,}3$, $P(B) = 0{,}5$: $P(A \cap B)$?</p><div class="b-sol"><p>0,15</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Rastgele rakamlarla hangi simülasyon $p = 0{,}3$'e uyar?</p><div class="b-mc"><button>3 rakamı başarıdır</button><button>0'dan 3'e kadar rakamlar başarıdır</button><button>0, 1, 2 rakamları başarıdır</button></div><div class="b-sol"><p>10 rakamdan 3'ü.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="13" data-ph="Atış"><p class="b-q-text">En az %90 olasılıkla bir altı için gereken en az atış sayısı?</p><div class="b-sol"><p>13</p></div></div>
+            <div class="b-q" data-ans="49,1" data-tol="0.1" data-ph="%"><p class="b-q-text">De Méré'nin ikinci bahsi: yüzde olarak $1 - \left(\tfrac{35}{36}\right)^{24}$ (virgülden sonra bir basamak)?</p><div class="b-sol"><p>%49,1</p></div></div>
+            <div class="b-q" data-ans="1,2" data-ph="E(X)"><p class="b-q-text">Geri koyarak iki çekişte (3 kırmızı, 2 mavi) beklenen kırmızı top sayısı?</p><div class="b-sol"><p>1,2</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-mehrstufig.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÇOK AŞAMALI RASTGELE DENEYLER</span><span class="b-lab-what">Torba, ağaç, dal kuralları, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-vierfeldertafel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DÖRT GÖZLÜ TABLO</span><span class="b-lab-what">Tablolar ve bağımsızlık, 20 alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 4.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+</body>
+</html>
