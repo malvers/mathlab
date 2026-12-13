@@ -62,6 +62,13 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
+        // venn: the wheel with 12 fields; the examples and the edit buttons are seg labels
+        'Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.':
+            "Bir çarkıfelekte eşit büyüklükte 12 dilim var: $\\Omega = \\{1, 2, \\ldots, 12\\}$. Hazır bir örnek seç ya da $A$ ile $B$'yi kendin oluştur: önce olayı seç, sonra sayılara dokun.",
+        'Vorlage': 'Hazır örnek', 'Ereignis bearbeiten': 'Olayı düzenle', 'Verknüpfung:': 'İşlem:', 'Verknüpfung': 'İşlem',
+        'Mengendiagramm der Ereignisse A und B': 'A ve B olaylarının Venn şeması', 'Die Zahlen, die in beiden Ereignissen liegen.': 'İki olayda da bulunan sayılar.',
+        '$A$ bearbeiten': '$A$ düzenle', '$B$ bearbeiten': '$B$ düzenle',
+        'gerade · Vielfaches von 3': "çift · 3'ün katı", 'Primzahl · größer als 6': "asal sayı · 6'dan büyük",
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -109,6 +116,11 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
+        // venn: the addition rule, the complement, De Morgan (what the operation says is tr0)
+        ['Additionssatz: $', 'Toplama kuralı: $'], ['Gegenereignis: $P(', 'Tümleyen olay: $P('],
+        [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ ve $B$ <b>ayrıktır</b> ($A \\cap B = \\emptyset$), hiçbir şey iki kez sayılmaz.'],
+        ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$: Olaylar <b>ayrıktır</b>, birlikte gerçekleşemezler.'],
+        ['Regel von de Morgan: $', 'De Morgan kuralı: $'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. Diğer tarafı seç ve karşılaştır: Aynı kümedir.'],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -158,6 +170,10 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
+        // venn: the complement of a union or an intersection, (A ∪ B)' and (A ∩ B)' (the single letter is the rule of tr-1 above)
+        [/\\overline\{([A-Z]) \\(cup|cap) ([A-Z])\}/g, (m, a, op, b) => '(' + a + ' \\' + op + ' ' + b + ")'"],
+        // venn: the sets of numbers {2;\,4;\,6} → {2, 4, 6}
+        [/\\\{(\d+(?:;\\,\d+)+)\\\}/g, (m, s) => '\\{' + s.split(';\\,').join(', ') + '\\}'],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
