@@ -31,6 +31,8 @@ window.BuchTR && BuchTR.add('bgy13lk', {
         'Koeffizient $p$': 'Katsayı $p$', 'Koeffizient $q$': 'Katsayı $q$', 'Keine Lösung': 'Çözüm yok', 'Eine Lösung': 'Bir çözüm',
         'Die Parabel h(z) = z² + p·z + q mit ihren Nullstellen': 'h(z) = z² + p·z + q parabolü ve kökleri',
         'Der Graph von f(x) = x⁴ + p·x² + q mit seinen Nullstellen': 'f(x) = x⁴ + p·x² + q grafiği ve kökleri',
+        // leontief (wp2-2): the column of the final demand
+        'Markt': 'Pazar',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
