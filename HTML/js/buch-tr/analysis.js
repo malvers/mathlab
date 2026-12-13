@@ -60,6 +60,9 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // the cover of the start page (FOS 12)
+        'Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt':
+            'Kapak resmi: yerel maksimum noktası, büküm teğeti ve altında dikdörtgenlerle bir üstel eğri, asimptotlarıyla bir hiperbol ve uzayda vektörel çarpımıyla bir paralelkenar',
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     },
