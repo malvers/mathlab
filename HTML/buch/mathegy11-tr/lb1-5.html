@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 · Bölüm 1.5 · Ismarlama fonksiyonlar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Koşullardan fonksiyonlar, optimizasyon problemleri, regresyon. Bölüm 1.5, etkileşimli ders kitabı Matematik · Gymnasium 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.5 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.5 · ÖĞRENME ALANI 1 · ARALIK · OCAK</p>
+            <h1>Ismarlama fonksiyonlar</h1>
+            <p class="b-hero-lead">Bir kaydırak yukarıda ve aşağıda yatay başlayıp bitmeli, bir köprü bir nehri zarif bir kemerle aşmalı, az kartondan yapılan bir kutu olabildiğince çok şey almalı.
+                Şimdi soruyu tersine çeviriyorsun: Verilen bir fonksiyonu incelemek yerine uygun fonksiyonu koşullardan <b>kurarsın</b>,
+                <b>en iyi değeri</b> ararsın ve ölçüm değerleri için <b>regresyonla</b> en iyi modeli bulursun.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">1 LAB</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/8-0.75*x^2+4"]' data-labels='["Kaydırak"]' data-lat="[2.2]" data-x="-0.5,4.6" data-y="-0.6,4.8" data-pts="[[0,4],[4,0],[2,2]]" data-xl="x (m)" data-yl="y (m)" data-h="240" data-aria="Bir kaydırağın profili, yukarıda ve aşağıda yatay, ortada büküm noktası"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir grafiğin özelliklerini <b>koşullara</b> çevirmek ve polinom fonksiyonları bir denklem sistemiyle bulmak</li>
+                <li>hesap makinesiz en fazla üç bilinmeyen, CAS ile daha fazlası</li>
+                <li><b>optimizasyon problemlerini</b> amaç fonksiyonu, kısıt ve tanım kümesiyle çözmek</li>
+                <li>fonksiyon denklemlerini <b>regresyon</b> yardımıyla bulmak ve bir modelin uygunluğunu değerlendirmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^3$ için $f'(2)$'yi bul.</p><div class="b-sol"><p>$3 \cdot 4 = 12$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">$a + b = 2$, $2a + b = 3$ sistemini çöz. $a$ kaçtır?</p><div class="b-sol"><p>Çıkar: $a = 1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Türevlenebilir bir fonksiyonun yerel maksimum noktasında ne doğrudur?</p><div class="b-mc"><button>$f(x) = 0$</button><button>$f'(x) = 0$</button><button>$f''(x) = 0$</button></div><div class="b-sol"><p>Yatay teğet.</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="cm²"><p class="b-q-text">Çevresi 20 cm olan bir karenin alanı kaçtır?</p><div class="b-sol"><p>Kenar 5 cm, alan 25 cm²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">MÜKEMMEL KAYDIRAK</div>
+            <div class="b-text"><p>Bir kaydırak 4 m yükseklikte başlıyor ve 4 m ileride yerde bitiyor; sarsıntısız binilip inilsin diye yukarıda ve aşağıda yatay olmalı.</p>
+                <ul><li>Bir parabol yeter mi? Kaç koşulunuz var, kaç bilinmeyene ihtiyacınız var?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EN BÜYÜK KUTU</div>
+            <div class="b-text"><p>12 cm × 12 cm'lik bir kartonun köşelerinden kareler kesip kenarları yukarı katlıyorsunuz.</p>
+                <ul><li>Kenar yüksekliği 1, 2, 3, 4 cm olan kutular yapın ve hacimlerini hesaplayın. Hangisi en büyük?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EĞİLİMLİ ÖLÇÜM DEĞERLERİ</div>
+            <div class="b-text"><p>Bir fincan kahve soğuyor. Her 5 dakikada bir sıcaklığı ölçüyorsunuz.</p>
+                <ul><li>Hangi fonksiyon türü uyar: doğrusal, ikinci dereceden, üstel? Bu neden anlaşılır?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESYON DOĞRUSU</span><span class="b-lab-what">ölçüm noktalarından geçen en iyi doğru</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Koşullardan fonksiyonlar" data-toc-k="1" data-toc-short="1 Koşullar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Koşullardan polinom fonksiyonlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir parabolün yalnızca üç bilinmeyeni vardır, ama kaydırak dört koşul verir: $f(0) = 4$, $f'(0) = 0$, $f(4) = 0$, $f'(4) = 0$.
+                Yani üçüncü dereceden bir $f(x) = ax^3 + bx^2 + cx + d$ fonksiyonu gerekir. İlk iki koşul hemen $d = 4$ ve $c = 0$ verir.
+                Diğer ikisinden: $64a + 16b + 4 = 0$ ve $48a + 8b = 0$, yani $b = -6a$, $-32a + 4 = 0$: $a = \tfrac{1}{8}$, $b = -\tfrac{3}{4}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KOŞULLARDAN FONKSİYONLAR</div>
+                <div class="b-text">
+                    <p>$n$. dereceden bir polinom fonksiyonun $n + 1$ katsayısı vardır; $n + 1$ bağımsız koşul gerekir.</p>
+                    <p>$P(x_0, y_0)$ noktası: $f(x_0) = y_0$ · $x_0$'da ekstremum: $f'(x_0) = 0$ · $x_0$'da büküm noktası: $f''(x_0) = 0$ · $x_0$'da eğim $m$: $f'(x_0) = m$ · $x$ eksenine değme: $f(x_0) = 0$ ve $f'(x_0) = 0$.</p>
+                    <p><b>Simetri bilinmeyen tasarrufu sağlar:</b> orijine göre simetrik: yalnızca tek kuvvetler; $y$ eksenine göre simetrik: yalnızca çift kuvvetler.</p>
+                    <p>Ortaya çıkan doğrusal denklem sistemini Gauss-Jordan yöntemiyle (2. bölüm), dört bilinmeyenden itibaren CAS ile çözersin. En sonda: tüm koşulların sağlaması.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Kırıksız:</b> Birleşme noktasında fonksiyon değeri ve eğim aynıysa iki eğri parçası kırık olmadan birbirine geçer.</p>
+            <p class="b-note"><b>Çok az koşul</b> koca bir fonksiyon ailesi verir; birbiriyle çelişen çok fazla koşul ise hiçbir fonksiyon vermez.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KOŞULLARDAN FONKSİYON</div>
+        <p class="b-help" style="margin:0 0 12px">Koşulların türünü seç ve noktaları sürükle. Etkileşimli araç denklem sistemini kurar ve çözümü gösterir.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÜÇ NOKTA</div>
+            <div class="b-text"><p>Bir parabol $(1, 2)$, $(-1, 6)$ ve $(2, 3)$ noktalarından geçiyor.</p></div>
+            <div class="b-sol"><p>$a + b + c = 2$, $a - b + c = 6$, $4a + 2b + c = 3$. Birinci eksi ikinci: $2b = -4$, $b = -2$.</p>
+                <p>$a + c = 4$ ve $4a + c = 7$: $a = 1$, $c = 3$. <span class="b-res">$f(x) = x^2 - 2x + 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · SİMETRİYLE</div>
+            <div class="b-text"><p>Üçüncü dereceden bir fonksiyon orijine göre simetrik ve yerel maksimum noktası $T(1, 2)$.</p></div>
+            <div class="b-sol"><p>Başlangıç $f(x) = ax^3 + cx$: $f(1) = a + c = 2$, $f'(1) = 3a + c = 0$.</p>
+                <p>$2a = -2$: <span class="b-res">$f(x) = -x^3 + 3x$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = ax^3 + bx^2 + cx + d$ için denklemlere çevir: a) Grafik orijinden geçer. b) $x = 2$'de bir ekstremum vardır. c) $B(1, 3)$ büküm noktasıdır.</p></div>
+            <div class="b-sol"><p>a) $d = 0$ &nbsp; b) $12a + 4b + c = 0$ &nbsp; c) $a + b + c + d = 3$ ve $6a + 2b = 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$(0, 3)$, $(1, 0)$ ve $(3, 0)$ noktalarından geçen parabolü ve tepe noktası $T(2, 1)$ olup $(0, 5)$'ten geçen parabolü bul.</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 3$ ve $(x - 2)^2 + 1 = x^2 - 4x + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir köprü kemerinin açıklığı 40 m ve ortadaki yüksekliği 10 m. Uygun bir parabol bul. Kemer, ayağından 5 m uzakta ne kadar yüksektir?</p></div>
+            <div class="b-sol"><p>$x \in [-20, 20]$ için $f(x) = -\tfrac{1}{40}x^2 + 10$. $x = 15$'te: $f(15) = 4{,}375$ m.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Üçüncü dereceden bir fonksiyonun kökleri 0, 1 ve 2'dir ve fonksiyon $(3, 6)$'dan geçer. Doğrusal çarpanlarla başlayarak bul.</p></div>
+            <div class="b-sol"><p>$6a = 6$ ile $f(x) = a \cdot x(x - 1)(x - 2)$: $f(x) = x(x - 1)(x - 2)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Dördüncü dereceden bir fonksiyon $y$ eksenine göre simetriktir, $x = 1$'de $f(1) = 0$ olan bir yerel minimum noktası vardır ve $y$ eksenini 1'de keser. Fonksiyonu bul ve koşulları CAS ile kontrol et.</p></div>
+            <div class="b-sol"><p>Başlangıç $ax^4 + cx^2 + e$: $e = 1$, $a + c + 1 = 0$, $4a + 2c = 0$, yani $c = -2a$, $-a + 1 = 0$: $f(x) = x^4 - 2x^2 + 1 = (x^2 - 1)^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,125" data-ph="a ="><p class="b-q-text">Kaydırak fonksiyonunun $a$ katsayısı nedir?</p><div class="b-sol"><p>$a = \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">Üçüncü dereceden bir fonksiyon için kaç koşul gerekir?</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">“$x = 0$'da büküm noktası” hangi koşula karşılık gelir?</p><div class="b-mc"><button>$f(0) = 0$</button><button>$f'(0) = 0$</button><button>$f''(0) = 0$</button></div><div class="b-sol"><p>Büküm noktası için gerek koşul.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Optimizasyon problemleri" data-toc-k="2" data-toc-short="2 Optimum">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Optimizasyon problemleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>12 cm'lik kartondan kenar yüksekliği $x$ olan kutunun hacmi $V(x) = x(12 - 2x)^2$'dir. Anlamlı olan $0 < x < 6$'dır.
+                $V'(x) = (12 - 2x)(12 - 6x) = 0$ denkleminden tanım kümesinde $x = 2$ çıkar. Uçlarda $V = 0$'dır, yani maksimumu $x = 2$ verir:
+                $V(2) = 2 \cdot 8^2 = 128$ cm³.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · OPTİMİZASYON PROBLEMLERİ İÇİN ÇÖZÜM PLANI</div>
+                <div class="b-text">
+                    <p>1. Taslak çiz, değişkenleri adlandır. 2. <b>Amaç fonksiyonu</b>: en büyük ya da en küçük olması istenen büyüklük.</p>
+                    <p>3. <b>Kısıt</b>: değişkenleri birbirine bağlar, böylece amaç fonksiyonu tek bir değişkene bağlı kalır.</p>
+                    <p>4. Bağlamdan <b>tanım kümesi</b>. 5. $f' = 0$ ve yeter koşulla ekstremum, <b>uç değerleri</b> karşılaştır.</p>
+                    <p>6. Cevap: aranan tüm büyüklükler birimleriyle.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tipik sonuçlar:</b> Çevre sabitse en büyük alan karededir, ayrıtların toplamı sabitse en büyük hacim küptedir. Simetrik çözümler çoğu zaman en iyisidir.</p>
+            <p class="b-note"><b>CAS ile</b> amaç fonksiyonu çizilip maksimum okunabilir. Yine de gerekçelendirmek gerekir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · OPTİMİZE ETMEK</div>
+        <p class="b-help" style="margin:0 0 12px">Kutu, konserve kutusu ya da çit: Değişkeni kaydır ve amaç fonksiyonunu gözlemle. En iyi değer nerede, $f' = 0$ ne söylüyor?</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · DUVAR KENARINDA ÇİT</div>
+            <div class="b-text"><p>40 m çitle bir duvarın kenarında dikdörtgen bir tarh çevrilecek (üç kenar çit). Tarh en fazla ne kadar büyük olabilir?</p></div>
+            <div class="b-sol"><p>Kısıt $x + 2y = 40$, amaç fonksiyonu $0 < y < 20$ için $A(y) = (40 - 2y)\,y$.</p>
+                <p>$A'(y) = 40 - 4y = 0 \Rightarrow y = 10$, $x = 20$: <span class="b-res">$A = 200$ m²</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · PARABOLÜN ALTINDA DİKDÖRTGEN</div>
+            <div class="b-text"><p>$f(x) = 9 - x^2$ eğrisinin altında köşeleri $(\pm u, 0)$ ve $(\pm u, f(u))$ olan bir dikdörtgen var. Dikdörtgen ne zaman en büyüktür?</p></div>
+            <div class="b-sol"><p>$A(u) = 2u(9 - u^2) = 18u - 2u^3$, $A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt{3}$.</p>
+                <p><span class="b-res">$A = 12\sqrt{3} \approx 20{,}8$</span> birim kare; $A''(u) = -12u < 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İki pozitif sayının toplamı 10'dur. Çarpımları en fazla kaç olabilir? Farkı 8 olan iki sayının çarpımı en az kaç olabilir?</p></div>
+            <div class="b-sol"><p>25 (5 ve 5 için); $-16$ ($-4$ ve $4$ için)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir kâr $G(x) = -2x^2 + 120x - 1000$ ile tanımlanıyor. Kâr hangi miktarda en büyüktür?</p></div>
+            <div class="b-sol"><p>$G'(x) = -4x + 120 = 0$: 30 adet, $G(30) = 800$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>30 cm genişliğindeki bir sacdan dikdörtgen kesitli bir yağmur oluğu bükülüyor. Olabildiğince çok su akması için kenarlar ne kadar yüksek olmalı?</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - 2x)$, maksimum $x = 7{,}5$ cm'de, $A = 112{,}5$ cm².</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tabanı kare olan bir dikdörtgenler prizmasının ayrıt uzunlukları toplamı 48 cm'dir. En büyük hacmi bul.</p></div>
+            <div class="b-sol"><p>$8a + 4h = 48$, $V(a) = a^2(12 - 2a)$, $V'(a) = 24a - 6a^2 = 0$: $a = 4$, $h = 4$, $V = 64$ cm³.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir konserve kutusu 1 litre almalı. En az sac hangi yarıçap için gerekir? O zaman yüksekliğin çapa eşit olduğunu göster.</p></div>
+            <div class="b-hint"><p>$h = \dfrac{1000}{\pi r^2}$, $A(r) = 2\pi r^2 + \dfrac{2000}{r}$.</p></div>
+            <div class="b-sol"><p>$A'(r) = 4\pi r - \dfrac{2000}{r^2} = 0 \Rightarrow r^3 = \dfrac{500}{\pi}$, $r \approx 5{,}42$ cm. O zaman $h = \dfrac{1000}{\pi r^2} = 2r$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="128" data-ph="cm³"><p class="b-q-text">12 cm'lik kartondan yapılan kutunun en büyük hacmi?</p><div class="b-sol"><p>128 cm³</p></div></div>
+        <div class="b-q" data-ans="200" data-ph="m²"><p class="b-q-text">Duvar kenarında 40 m çitle en büyük tarh alanı?</p><div class="b-sol"><p>200 m²</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Uç değerler neden kontrol edilir?</p><div class="b-mc"><button>çünkü orada $f' = 0$'dır</button><button>çünkü mutlak ekstremum uçta olabilir</button><button>çünkü amaç fonksiyonu orada tanımsızdır</button></div><div class="b-sol"><p>$f' = 0$ yalnızca içerideki yerel ekstremumları bulur.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Regresyon" data-toc-k="3" data-toc-short="3 Regresyon">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">CAS İLE · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Regresyonla fonksiyon denklemleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Gerçek ölçüm değerleri hiçbir zaman tam olarak bir eğrinin üzerinde durmaz. Tüm noktalardan geçen bir fonksiyonu zorlamak yerine, seçilen türden
+                <b>bütün olarak en iyi</b> uyan bir fonksiyon aranır. CAS bunu <b>en küçük kareler yöntemiyle</b> yapar: Parametreleri, sapmaların (artıkların) karelerinin toplamı
+                olabildiğince küçük olacak biçimde seçer. Fonksiyon türünü ise kendin seçmeli ve gerekçelendirmelisin.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · REGRESYON</div>
+                <div class="b-text">
+                    <p><b>Tür seçimi:</b> eşit farklar → doğrusal · farkların eşit farkları → ikinci dereceden · eşit oranlar → üstel · periyodik → sinüs · bir limite yaklaşma → sınırlı büyüme.</p>
+                    <p><b>Artık:</b> ölçüm değeri eksi model değeri. Regresyon, artıkların karelerinin toplamını en küçük yapar.</p>
+                    <p>0 ile 1 arasında <b>belirlilik katsayısı</b> $r^2$: 1'e ne kadar yakınsa model verileri o kadar iyi açıklar.</p>
+                    <p><b>Sınırlar:</b> Bir model yalnızca verilerin aralığında geçerlidir; çok dışındaki tahminler (dış değer kestirimi) risklidir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Aşırı uyum:</b> 5 noktadan her zaman dördüncü dereceden bir fonksiyon geçer. Ama bu fonksiyon her ölçüm dalgalanmasını izler ve aralarda çılgınca salınır. İyi bir model eğilimi gösterir.</p>
+            <p class="b-note"><b>CAS ile:</b> ölçüm değerlerini iki listeye gir, regresyon türünü seç, denklemi ve $r^2$'yi oku, modeli noktalarla birlikte çiz.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · REGRESYON</div>
+        <p class="b-help" style="margin:0 0 12px">Doğrusal, ikinci dereceden ya da üstel regresyonu seç ve ölçüm noktalarını sürükle. Denklem ve uygunluk nasıl değişiyor?</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · TÜRÜ TANIMAK</div>
+            <div class="b-text"><p>Bir nüfus art arda gelen yıllarda 200, 240, 288. Hangi model uyar?</p></div>
+            <div class="b-sol"><p>$\dfrac{240}{200} = \dfrac{288}{240} = 1{,}2$: eşit oranlar, yani üstel.</p>
+                <p><span class="b-res">$N(t) = 200 \cdot 1{,}2^t$</span>, yılda %20 büyüme.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · SOĞUMA</div>
+            <div class="b-text"><p>20 °C'lik bir odada kahve: Hangi model türü uyar ve neden yalın bir $a \cdot e^{-kt}$ yanlıştır?</p></div>
+            <div class="b-sol"><p>Sıcaklık 0 °C'ye değil, 20 °C'ye yaklaşır. Yani $T(t) = 20 + a \cdot e^{-kt}$.</p>
+                <p><span class="b-res">$T - 20$ değerleriyle regresyon</span>, ardından 20'yi yeniden ekle.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi fonksiyon tam olarak uyar? a) $(1, 3)$, $(2, 5)$, $(3, 7)$ &nbsp; b) $(0, 2)$, $(1, 6)$, $(2, 18)$ &nbsp; c) $(0, 1)$, $(1, 2)$, $(2, 5)$, $(3, 10)$</p></div>
+            <div class="b-sol"><p>a) $y = 2x + 1$ &nbsp; b) $y = 2 \cdot 3^x$ &nbsp; c) $y = x^2 + 1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir regresyon $r^2 = 0{,}98$ ile $y = 1{,}5x + 2$ veriyor. Model $x = 10$ için ne öngörür? $r^2$ ne anlama gelir?</p></div>
+            <div class="b-sol"><p>17; veriler doğruya çok yakındır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir bozunma $N(t) = 100 \cdot 0{,}5^{\frac{t}{8}}$ ile tanımlanıyor ($t$ gün). Yarı ömrü ve $N(24)$'ü bul.</p></div>
+            <div class="b-sol"><p>8 gün; $N(24) = 100 \cdot 0{,}5^3 = 12{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir çocuk 2 ile 10 yaş arasında yılda 6 cm ile neredeyse doğrusal büyüyor. Model 40 yaşındaki boy için neden işe yaramaz?</p></div>
+            <div class="b-sol"><p>Dış değer kestirimi: Büyüme durur. Doğrusal model 2,5 m'nin üzerinde bir boy öngörür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Ölçüm değerleri: $t$ (dk): 0, 5, 10, 15, 20; $T$ (°C): 85, 62, 46, 36, 29. CAS ile bir $T(t) = 20 + a \cdot e^{-kt}$ modeli bul ve kahvenin ne zaman 25 °C olacağını tahmin et.</p></div>
+            <div class="b-hint"><p>$T - 20$ değerleriyle üstel regresyon: 65, 42, 26, 16, 9.</p></div>
+            <div class="b-sol"><p>Yaklaşık $T(t) \approx 20 + 65e^{-0{,}1t}$. $65e^{-0{,}1t} = 5$ denkleminden $t \approx 26$ dakika çıkar.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="48" data-ph="y ="><p class="b-q-text">$y = 3 \cdot 2^x$ fonksiyonu $x = 4$ için hangi değeri verir?</p><div class="b-sol"><p>48</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="%"><p class="b-q-text">200, 240, 288 nüfusu yılda yüzde kaç büyüyor?</p><div class="b-sol"><p>%20</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Artık nedir?</p><div class="b-mc"><button>ölçüm değeri eksi model değeri</button><button>modelin başlangıç değeri</button><button>regresyon doğrusunun eğimi</button></div><div class="b-sol"><p>Bir noktadaki sapma.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = ax^2 + bx + c$ fonksiyonu $f(0) = 2$, $f'(0) = 3$ ve $f(1) = 4$ koşullarını sağlıyor. $f$'yi bul.</p></div>
+            <div class="b-sol"><p>$c = 2$, $b = 3$, $a + 5 = 4$: $f(x) = -x^2 + 3x + 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.4. bölümle ilişkilendir:</b> $f(x) = \tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$ kaydırak fonksiyonunun en dik noktasının $x = 2$'de olduğunu göster. Kaydırak orada ne kadar diktir?</p></div>
+            <div class="b-sol"><p>$x = 2$'de $f''(x) = \tfrac{3}{4}x - \tfrac{3}{2} = 0$; $f'(2) = 1{,}5 - 3 = -1{,}5$: %150 eğim, yaklaşık 56°.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Adet fiyatı $p(x) = 100 - 2x$ € olduğunda $x$ adet satılıyor. Gelir hangi miktarda en büyüktür?</p></div>
+            <div class="b-sol"><p>$E(x) = x(100 - 2x)$, maksimum $x = 25$'te, $E = 1250$ €.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>İki yol, $x \leq 0$ için $y = 0$ ve $x \geq 4$ için $y = x - 4$, $x = 0$ ile $x = 4$ arasında bir parabolle kırıksız birleştirilecek. Fonksiyonu bul.</p></div>
+            <div class="b-sol"><p>$f(0) = 0$, $f'(0) = 0$, $f(4) = 0$, $f'(4) = 1$: dört koşul, parabol yetmez. $ax^3 + bx^2$ ile: $64a + 16b = 0$, $48a + 8b = 1$: $a = \tfrac{1}{16}$, $b = -\tfrac{1}{4}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Gauss bir gezegeni yeniden buluyor" data-toc-k="X" data-toc-short="Ceres">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">ASTRONOMİ VE TARİH</span></div>
+    <h2>Gauss bir gezegeni yeniden buluyor</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1 Ocak 1801'de gökbilimci Giuseppe Piazzi, Palermo'da yeni bir gök cismi keşfetti: cüce gezegen Ceres. Onu yaklaşık 40 gün izleyebildi,
+                sonra Ceres Güneş'in ışığında kayboldu. Az sayıdaki kusurlu gözlemden 24 yaşındaki Carl Friedrich Gauss yörüngeyi o kadar doğru hesapladı ki
+                Ceres 1801'in sonunda neredeyse tam onun öngördüğü yerde yeniden bulundu.</p>
+            <p>Araçlarından biri <b>en küçük kareler yöntemiydi</b>: yörüngeyi, ölçümlerden sapmaların karelerinin toplamı en küçük olacak biçimde seçmek.
+                Ama yöntemi ilk kez 1805'te Paris'te Adrien-Marie Legendre yayımladı. Gauss onu 1809'da anlattı ve 1795'ten beri kullandığını yazdı. Bundan bir öncelik kavgası doğdu.
+                CAS'taki her regresyon bugün hâlâ bu fikre dayanır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> A.-M. Legendre, “Nouvelles méthodes pour la détermination des orbites des comètes”, Paris 1805, ek. C. F. Gauß, “Theoria motus corporum coelestium”, Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>KOŞULLAR</h4><p>Nokta → $f$, ekstremum → $f' = 0$, büküm noktası → $f'' = 0$; $n$. derece $n + 1$ koşul ister.</p></div>
+        <div><p>Kaydırak: $\tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>SİMETRİ</h4><p>Orijine göre simetrik: yalnızca tek kuvvetler; $y$ eksenine göre simetrik: yalnızca çift.</p></div>
+        <div><p>$T(1, 2)$: $-x^3 + 3x$</p></div></div>
+    <div class="b-rueck"><div><h4>OPTİMİZASYON PROBLEMLERİ</h4><p>Amaç fonksiyonu, kısıt, tanım kümesi, $f' = 0$, uçlar.</p></div>
+        <div><p>Kutu: $x = 2$, $V = 128$ cm³</p></div></div>
+    <div class="b-rueck"><div><h4>REGRESYON</h4><p>Türü gerekçeli seç, en küçük kareler, $r^2$'yi yorumla.</p></div>
+        <div><p>200, 240, 288: $200 \cdot 1{,}2^t$</p></div></div>
+    <div class="b-rueck"><div><h4>SINIRLAR</h4><p>Modeller yalnızca veri aralığında geçerlidir; aşırı uyum yok.</p></div>
+        <div><p>Bir çocuğun büyümesi</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="-2" data-ph="b ="><p class="b-q-text">$(1, 2)$, $(-1, 6)$, $(2, 3)$ noktalarından geçen parabol: $b$ kaçtır?</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+            <div class="b-q" data-ans="81" data-ph="cm²"><p class="b-q-text">Çevresi 36 cm olan bir dikdörtgenin en büyük alanı?</p><div class="b-sol"><p>Kenarı 9 cm olan kare</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">“Orijine göre simetrik, üçüncü derece” için hangi başlangıç uyar?</p><div class="b-mc"><button>$ax^3 + bx^2$</button><button>$ax^3 + d$</button><button>$ax^3 + cx$</button></div><div class="b-sol"><p>Yalnızca tek kuvvetler.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="5,42" data-tol="0.01" data-ph="cm"><p class="b-q-text">En az sacla yapılan 1 litrelik konserve kutusunun yarıçapı (virgülden sonra iki basamak)?</p><div class="b-sol"><p>$\sqrt[3]{\tfrac{500}{\pi}} \approx 5{,}42$</p></div></div>
+            <div class="b-q" data-ans="12,5" data-tol="0.01" data-ph="N(24)"><p class="b-q-text">$N(t) = 100 \cdot 0{,}5^{t/8}$: $N(24)$ kaçtır?</p><div class="b-sol"><p>12,5</p></div></div>
+            <div class="b-q" data-ans="1250" data-ph="€"><p class="b-q-text">$p(x) = 100 - 2x$ için en büyük gelir?</p><div class="b-sol"><p>1250 €</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KOŞULLARDAN FONKSİYONLAR</span><span class="b-lab-what">Koşulları çevirmek, denklem sistemleri, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OPTİMİZASYON PROBLEMLERİ</span><span class="b-lab-what">Amaç fonksiyonu ve kısıt, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESYON</span><span class="b-lab-what">Model türü, uygunluk, sınırlar, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">YAZILI SINAV 11/I</span><span class="b-lab-what">Diferansiyel hesap ve matrisler karışık, 20 alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>
