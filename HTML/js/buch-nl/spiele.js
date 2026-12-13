@@ -27,6 +27,9 @@ window.BuchNL && BuchNL.add('spiele', {
         // book nl-15 mathe6-nl:
         // book nl-19 mathe10-nl:
         // book nl-20 mathegy10-nl:
+        // spielstreuung (the games and their help sentences are the nl0 lines)
+        'Spiel': 'Spel', 'Noch einmal spielen': 'Nog een keer spelen', 'Runde': 'Ronde', 'Kontostand in €': 'Saldo in €',
+        'Kontostände von acht Spielern über hundert Runden': 'Saldo\'s van acht spelers over honderd rondes',
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -43,6 +46,8 @@ window.BuchNL && BuchNL.add('spiele', {
         // book nl-15 mathe6-nl:
         // book nl-19 mathe10-nl:
         // book nl-20 mathegy10-nl:
+        // spielstreuung: the first paragraph (the other two are rules below)
+        ['Gewinn $X$ pro Spiel: $', 'Winst $X$ per spel: $'], ['$ € mit $', '$ euro met $'], [' = 0$: Das Spiel ist <b>fair</b>.', ' = 0$: het spel is <b>eerlijk</b>.'],
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
@@ -52,6 +57,12 @@ window.BuchNL && BuchNL.add('spiele', {
         // book nl-15 mathe6-nl:
         // book nl-19 mathe10-nl:
         // book nl-20 mathegy10-nl:
+        // spielstreuung: the standard deviation and the final balances; the euro rule of js/buch-nl/stochastik.js (loaded first) may already
+        // have turned the last balance "0 €" into "€ 0", so the list loses its euro signs and the unit goes in front
+        [/Standardabweichung \$\\sigma = \\sqrt\{V\(X\)\} \\approx ([^$]*)\$ € · gestrichelt: \$\\pm\\sigma\\sqrt\{n\}\$, nach 100 Runden \$\\pm ([^$]*)\$ €/g,
+            'Standaardafwijking $\\sigma = \\sqrt{V(X)} \\approx $1$ euro · gestippeld: $\\pm\\sigma\\sqrt{n}$, na 100 rondes $\\pm $2$ euro'],
+        [/Kontostände nach 100 Runden: (.*?)\. Gleicher Erwartungswert, aber je größer \$\\sigma\$, desto weiter liegen Gewinner und Verlierer auseinander: <b>\$\\sigma\$ misst das Risiko\.<\/b>/g,
+            (m, list) => 'Saldo na 100 rondes, in euro: ' + list.replace(/€[\s\u00a0]*|[\s\u00a0]*€/g, '') + '. Dezelfde verwachtingswaarde, maar hoe groter $\\sigma$, des te verder liggen winnaars en verliezers uit elkaar: <b>$\\sigma$ meet het risico.</b>'],
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
