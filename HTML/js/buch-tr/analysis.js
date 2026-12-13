@@ -51,6 +51,11 @@ window.BuchTR && BuchTR.add('analysis', {
         'Lösung mit der Ableitung': 'Türevle çözüm', 'x in cm': 'x (cm)', 'V in cm³': 'V (cm³)', 'r in cm': 'r (cm)',
         'O in cm²': 'A (cm²)', 'x in m': 'x (m)', 'A in m²': 'A (m²)',
         // book tr-3 mathe13-tr:
+        // schar (lb6): Funktionenschar = fonksiyon ailesi, Ortskurve = yer eğrisi
+        'Funktionenschar': 'Fonksiyon ailesi', 'Funktionenschar mit Ortskurve': 'Yer eğrisiyle fonksiyon ailesi', 'Parameter $a$': 'Parametre $a$',
+        // gewinn (lb6): Kosten K = maliyet, Erlös E = gelir, Gewinn G = kâr (the letters of the widget stay), Gewinnschwelle = başabaş noktası
+        'Verkaufspreis $p$ (€ pro Stück)': 'Satış fiyatı $p$ (adet başına €)', 'x in Stück': 'adet cinsinden x', 'Kosten, Erlös und Gewinn': 'Maliyet, gelir ve kâr',
+        'Bei diesem Preis wird nie Gewinn gemacht.': 'Bu fiyatta hiç kâr edilmez.', 'Kein positives Gewinnmaximum.': 'Pozitif bir maksimum kâr yok.',
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
@@ -126,6 +131,17 @@ window.BuchTR && BuchTR.add('analysis', {
         [' Dann ist $h = ', ' O zaman $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '\\,\\text{cm} = 2r$ olur: En iyi kutunun yüksekliği genişliğine eşittir.'],
         [' Die Seite parallel zur Mauer ist dann $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.', ' Duvara paralel kenar o zaman $60 - 2 \\cdot 15 = 30\\,\\text{m}$ uzunluğundadır.'],
         // book tr-3 mathe13-tr:
+        // schar (lb6)
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.',
+            '$a \\le 0$ için ekstremum noktası yoktur: $f_a\'(x) = 3x^2 - a$\'nın o zaman işaret değiştiren bir kökü yoktur.'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Ailenin her parabolü orijinden geçer, çünkü her $a$ için $f_a(0) = 0$\'dır.'],
+        [' Ortskurve der Extrempunkte zeigen', ' Ekstremum noktalarının yer eğrisini göster'], ['Ortskurve aller Extrempunkte (violett): $', 'Bütün ekstremum noktalarının yer eğrisi (mor): $'],
+        ['Hochpunkt $(', 'yerel maksimum noktası $T('], ['Tiefpunkt $(', 'yerel minimum noktası $D('],
+        // gewinn (lb6)
+        ['Gewinnschwelle bei $x \\approx ', 'Başabaş noktası $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$, kâr sınırı $x \\approx '], ['$ Stück.', '$ adette.'],
+        ['Bei diesem Preis wird nie Gewinn gemacht.', 'Bu fiyatta hiç kâr edilmez.'],
+        ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Maksimum kâr: $G\'(x) = 0$, $x \\approx '], ['$ Stück, $G \\approx ', '$ adette, $G \\approx '],
+        ['Kein positives Gewinnmaximum.', 'Pozitif bir maksimum kâr yok.'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
@@ -150,6 +166,8 @@ window.BuchTR && BuchTR.add('analysis', {
         // optimieren: the surface of the tin is A in Turkish schools (German O): "$O(r)", "$O'(r)", "$O \approx"
         [/(^|\$)O('?\(r\)| \\approx)/g, '$1A$2'],
         // book tr-3 mathe13-tr:
+        // gewinn: "Gewinn ab $x \approx 14,9$ Stück." → "$x \approx 14,9$ adetten itibaren kâr."
+        [/Gewinn ab (\$x \\approx [^$]*\$) Stück\./g, '$1 adetten itibaren kâr.'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
