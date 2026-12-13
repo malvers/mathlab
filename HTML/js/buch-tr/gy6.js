@@ -152,6 +152,13 @@ window.BuchTR && BuchTR.add('gy6', {
         'Grundkante $a$': 'Taban ayrıtı $a$', 'Höhe $h$ des Prismas': 'Prizmanın yüksekliği $h$',
         // kreisdiagramm6: the survey "okula nasıl geliyorsun?"
         'zu Fuß': 'yürüyerek', 'Fahrrad': 'bisiklet', 'Bus oder Bahn': 'otobüs ya da tren', 'Auto': 'araba', 'Anteil': 'Pay', 'Winkel': 'Açı', 'zusammen': 'toplam',
+        // sieb6 and primfaktor6 (ggT = EBOB, kgV = EKOK as in Turkish schools)
+        'Nächste Primzahl': 'Sonraki asal sayı', 'Alle Schritte': 'Bütün adımlar',
+        '1 ist keine Primzahl: Sie hat nur einen Teiler. Tipp auf „Nächste Primzahl“.': '1 asal sayı değildir: Yalnızca bir böleni vardır. “Sonraki asal sayı”ya dokun.',
+        'Sieb des Eratosthenes: die Zahlen von 1 bis 100': 'Eratosthenes kalburu: 1\'den 100\'e kadar sayılar',
+        'Vielfache von 2': '2\'nin katları', 'von 3': '3\'ün', 'von 5': '5\'in', 'von 7': '7\'nin',
+        'ggT': 'EBOB', 'kgV': 'EKOK',
+        'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '$a$ için 2 ile 9999 arasında bir doğal sayı gir.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -281,6 +288,15 @@ window.BuchTR && BuchTR.add('gy6', {
         // kreisdiagramm6: the aria labels of the steppers ("zu Fuß kleiner")
         ['zu Fuß größer', 'yürüyerek daha çok'], ['zu Fuß kleiner', 'yürüyerek daha az'], ['Fahrrad größer', 'bisiklet daha çok'], ['Fahrrad kleiner', 'bisiklet daha az'],
         ['Bus oder Bahn größer', 'otobüs ya da tren daha çok'], ['Bus oder Bahn kleiner', 'otobüs ya da tren daha az'], ['Auto größer', 'araba daha çok'], ['Auto kleiner', 'araba daha az'],
+        // sieb6
+        ['Gefunden: ', 'Bulunan: '], [' Primzahlen. Gestrichen: ', ' asal sayı. Üstü çizilen: '],
+        // primfaktor6
+        ['Zahl $a$ ', 'Sayı $a$ '], ['Zahl $b$ ', 'Sayı $b$ '],
+        ['$ ist eine <b>Primzahl</b>.', '$ bir <b>asal sayıdır</b>.'],
+        ['Der ggT besteht aus den Primfaktoren, die in <b>beiden</b> Zerlegungen vorkommen. Das kgV enthält jeden Primfaktor so oft, wie er <b>höchstens</b> vorkommt. ',
+            'EBOB, <b>iki</b> ayrışımda da bulunan asal çarpanlardan oluşur. EKOK her asal çarpanı <b>en çok</b> bulunduğu kadar içerir. '],
+        ['Damit kürzt man: $', 'Bununla sadeleştirilir: $'],
+        ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', 'İki sayının 1\'den başka ortak böleni yoktur.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -352,5 +368,13 @@ window.BuchTR && BuchTR.add('gy6', {
         [/(<text class="g-area"[^>]*>)M(<\/text>)/g, '$1A<tspan font-size="70%" dy="4">y</tspan>$2'],
         // kreisdiagramm6: the two table heads that are not plain words
         [/<th>Anzahl<\/th>/g, '<th>Adet</th>'], [/<th>Prozent<\/th>/g, '<th>Yüzde</th>'],
+        // sieb6: the message after a step (digits and the list vary) and the end
+        [/Die \$(\d+)\$ ist nicht gestrichen, also eine Primzahl\. Gestrichen werden ihre Vielfachen ab \$(\d+) \\cdot (\d+) = (\d+)\$: (\d+) Zahlen \(([^)]*)\)\.( Kleinere Vielfache wie \$(\d+)\$ waren schon weg\.)?/g,
+            (m, p, a, b, c, n, list, more, w) => '$' + p + '$ sayısının üstü çizilmemiş, yani o bir asal sayıdır. Katlarının üstü $' + a + ' \\cdot ' + b + ' = ' + c + '$ sayısından başlayarak çiziliyor: ' +
+                n + ' sayı (' + list + ').' + (more ? ' $' + w + '$ gibi daha küçük katların üstü zaten çizilmişti.' : '')],
+        [/Schon \$([^$]*)\$ ist größer als 100\. Alles, was noch übrig ist, ist eine Primzahl\. <b>Fertig: 25 Primzahlen bis 100\.<\/b>/g,
+            '$$$1$ bile 100\'den büyüktür. Geriye kalan her şey bir asal sayıdır. <b>Bitti: 100\'e kadar 25 asal sayı.</b>'],
+        // primfaktor6: "Faktorbaum von 360" → "360 sayısının çarpan ağacı"
+        [/Faktorbaum von (\d+)/g, '$1 sayısının çarpan ağacı'],
     ]
 });

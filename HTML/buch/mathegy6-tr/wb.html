@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 6 · Bölüm S · Asal sayılar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Eratosthenes kalburu, asal çarpanlara ayırma, sonsuz sayıda asal sayı, kriptografi. Bölüm S, etkileşimli ders kitabı Matematik · Gymnasium 6: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 6</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">SEÇMELİ ALAN</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">SEÇMELİ ALAN 3 · MAYIS · HAZİRAN</p>
+            <h1>Asal sayılar</h1>
+            <p class="b-hero-lead">2, 3, 5, 7, 11, 13: Bu sayılar 1'den ve kendilerinden başka hiçbir sayıya bölünmez. Diğer her doğal sayı, tıpkı yapı taşlarından bir ev gibi, onlardan oluşur.
+                İnsanlar 2000 yıldan uzun zamandır onlar üzerine kafa yoruyor. Bazı sorular bugün bile çözülmemiştir ve asal sayılar olmadan güvenli çevrimiçi bankacılık olmazdı.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">2 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="sieb6" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>asal sayıları</b> ve <b>bileşik sayıları</b> ayırt etmek</li>
+                <li>asal sayıları <b>Eratosthenes kalburuyla</b> bulmak</li>
+                <li>sayıları <b>asal çarpanlarına</b> ayırmak ve bununla EBOB ve EKOK'u bulmak</li>
+                <li><b>en büyük asal sayının olmadığını</b> anlamak</li>
+                <li>ikiz asalları, mükemmel sayıları ve dost sayıları tanımak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="6" data-ph="Adet"><p class="b-q-text">12 sayısının kaç böleni vardır?</p><div class="b-sol"><p>$1, 2, 3, 4, 6, 12$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Adet"><p class="b-q-text">13 sayısının kaç böleni vardır?</p><div class="b-sol"><p>Yalnızca $1$ ve $13$.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Sayı"><p class="b-q-text">8 ile 12'nin en büyük ortak böleni nedir?</p><div class="b-sol"><p>8'in bölenleri: 1, 2, 4, 8. 12'ninkiler: 1, 2, 3, 4, 6, 12. Ortak olanların en büyüğü: 4.</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="Sayı"><p class="b-q-text">8 ile 12'nin en küçük ortak katı nedir?</p><div class="b-sol"><p>12'nin katları: 12, 24, … ve 24, 8'e bölünür.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DİKDÖRTGEN OLUŞTURMAK</div>
+            <div class="b-text"><p>12 pul alın ve tamamen dolu bütün dikdörtgenleri oluşturun: 1'e 12, 2'ye 6, 3'e 4.</p>
+                <ul><li>2'den 20'ye kadar bütün sayılarla deneyin. Hangi sayılarda yalnızca tek bir uzun sıra olur?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">BUNUN BİR SONU VAR MI?</div>
+            <div class="b-text"><p>100'e kadar bütün asal sayıları yazın. 1 ile 25, 26 ile 50, 51 ile 75, 76 ile 100 arasında kaç tane olduğunu sayın.</p>
+                <ul><li>Seyrekleşiyorlar mı? Bir noktada tamamen bitmeleri mümkün mü?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Asal sayılar ve asal çarpanlar" data-toc-k="1" data-toc-short="1 Asal sayılar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Asal sayılar ve asal çarpanlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>12 pulla üç dikdörtgen olur, 13 pulla yalnızca tek bir uzun sıra. 13'ün yalnızca iki böleni vardır: 1 ve 13.
+                Bu tür sayılara <b>asal sayı</b> denir. 12 ise daha küçük sayılardan oluşur: $12 = 2 \cdot 2 \cdot 3$.</p></div></div>
+            <div class="b-text"><p><b>Asal sayı</b>, tam olarak iki böleni olan doğal sayıdır: 1 ve kendisi. 1 asal sayı değildir, yalnızca bir böleni vardır.
+                1'den büyük diğer her sayıya <b>bileşik sayı</b> denir.</p>
+                <p>Her bileşik sayı asal sayıların çarpımı olarak yazılabilir, hem de (sıra dışında) yalnızca bir şekilde. Buna <b>asal çarpanlara ayırma</b> denir.
+                    En kolay yolu bir <b>çarpan ağacıdır</b>: her seferinde sayıyı bölen en küçük asal sayı ayrılır.</p>
+                <p>Burada <b>bölünebilme kuralları</b> yardım eder. Bir sayı, son rakamı çiftse 2'ye; 0 ya da 5 ile bitiyorsa 5'e;
+                    <b>rakamları toplamı</b> 3'e (ya da 9'a) bölünüyorsa 3'e (ya da 9'a); son iki rakamının oluşturduğu sayı 4'e bölünüyorsa 4'e bölünür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ASAL SAYILAR</div>
+                <div class="b-text">
+                    <p><b>Asal sayı:</b> tam olarak iki böleni vardır. İlkleri $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$'dur. 2 tek çift asal sayıdır.</p>
+                    <p><b>Eratosthenes kalburu:</b> 1'in üstünü çiz. Üstü çizilmemiş en küçük sayı asaldır, onun bütün katlarının üstünü çiz. Tekrarla.</p>
+                    <p><b>Asal çarpanlara ayırma:</b> $360 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = 2^3 \cdot 3^2 \cdot 5$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Kalburda kısa yol:</b> 100'e kadar yalnızca 2, 3, 5 ve 7'nin katlarının üstünü çizmek yeterlidir. Çünkü $11 \cdot 11 = 121$ zaten 100'den büyüktür.</p>
+            <p class="b-note"><b>91 asal mı?</b> Öyle görünüyor, ama değil: $91 = 7 \cdot 13$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ERATOSTHENES KALBURU</div>
+        <p class="b-help" style="margin:0 0 12px">“Sonraki asal sayı”ya dokun. Her renk bir asal sayının katlarının üstünü çizer. Her renk neden ancak asal sayının karesinden başlıyor?</p>
+        <div data-widget="sieb6"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÇARPAN AĞACI, EBOB VE EKOK</div>
+        <p class="b-help" style="margin:0 0 12px">İki sayı gir. Solda birinci sayının çarpan ağacı büyür, sağda iki ayrışım EBOB ve EKOK ile birlikte yazar.</p>
+        <div data-widget="primfaktor6"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ASAL MI, DEĞİL Mİ?</div>
+            <div class="b-text"><p>221 bir asal sayı mıdır?</p></div>
+            <div class="b-sol"><p>Yalnızca karesi en fazla 221 olan asal sayılar denenir: 2, 3, 5, 7, 11, 13 (çünkü $17 \cdot 17 = 289$).
+                2: tek sayı. 3: rakamları toplamı 5. 5: 1 ile bitiyor. 7: $7 \cdot 31 = 217$, kalan 4. 11: $11 \cdot 20 = 220$, kalan 1. 13: $13 \cdot 17 = 221$!</p>
+                <p><span class="b-res">$221 = 13 \cdot 17$, asal sayı değil</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ASAL ÇARPANLARLA SADELEŞTİRMEK</div>
+            <div class="b-text"><p>$\tfrac{84}{360}$ kesrini tamamen sadeleştir.</p></div>
+            <div class="b-sol"><p>$84 = 2^2 \cdot 3 \cdot 7$, $360 = 2^3 \cdot 3^2 \cdot 5$. Ortak: $2^2 \cdot 3 = 12$, bu EBOB'dur.</p>
+                <p><span class="b-res">$\tfrac{84}{360} = \tfrac{7}{30}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Asal mı, bileşik mi? Gerekçelendir. a) 51 &nbsp; b) 53 &nbsp; c) 57 &nbsp; d) 87 &nbsp; e) 97</p></div>
+            <div class="b-hint"><p>3'e bölünebilmek için rakamları toplamını kontrol et.</p></div>
+            <div class="b-sol"><p>a) $3 \cdot 17$ &nbsp; b) asal &nbsp; c) $3 \cdot 19$ &nbsp; d) $3 \cdot 29$ &nbsp; e) asal</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Asal çarpanlarına ayır: a) 48 &nbsp; b) 90 &nbsp; c) 126 &nbsp; d) 1000 &nbsp; e) 1001</p></div>
+            <div class="b-sol"><p>a) $2^4 \cdot 3$ &nbsp; b) $2 \cdot 3^2 \cdot 5$ &nbsp; c) $2 \cdot 3^2 \cdot 7$ &nbsp; d) $2^3 \cdot 5^3$ &nbsp; e) $7 \cdot 11 \cdot 13$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Asal çarpanlarla EBOB ve EKOK'u bul: a) 24 ve 36 &nbsp; b) 45 ve 75 &nbsp; c) 14 ve 15</p></div>
+            <div class="b-sol"><p>a) $24 = 2^3 \cdot 3$, $36 = 2^2 \cdot 3^2$: EBOB 12, EKOK 72 &nbsp; b) $45 = 3^2 \cdot 5$, $75 = 3 \cdot 5^2$: EBOB 15, EKOK 225 &nbsp; c) EBOB 1, EKOK 210</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.2. bölümle ilişkilendir:</b> $\tfrac{5}{24} + \tfrac{7}{36}$ işlemini yap. Ortak paydayı EKOK ile bulursun.</p></div>
+            <div class="b-sol"><p>EKOK$(24, 36) = 72$. $\tfrac{15}{72} + \tfrac{14}{72} = \tfrac{29}{72}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hangi sayıların tam olarak üç böleni vardır? 100'e kadar hepsini bul.</p></div>
+            <div class="b-hint"><p>4, 9 ve 25'e bak.</p></div>
+            <div class="b-sol"><p>Asal sayıların kareleri: 4, 9, 25, 49. Bölenleri $1$, $p$ ve $p^2$'dir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="25" data-ph="Adet"><p class="b-q-text">100'e kadar kaç asal sayı vardır?</p><div class="b-sol"><p>25. Kalburla dene.</p></div></div>
+        <div class="b-q" data-ans="13" data-ph="Sayı"><p class="b-q-text">$91 = 7 \cdot x$. $x$ hangi asal sayıdır?</p><div class="b-sol"><p>$91 \div 7 = 13$</p></div></div>
+        <div class="b-q" data-ans="12" data-ph="EBOB"><p class="b-q-text">84 ile 360'ın EBOB'u nedir?</p><div class="b-sol"><p>$2^2 \cdot 3 = 12$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="En büyük asal sayı yoktur" data-toc-k="2" data-toc-short="2 Sonsuz">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>En büyük asal sayı yoktur</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>25'e kadar 9 asal sayı vardır, 76 ile 100 arasında yalnızca 4. Seyrekleşiyorlar. Bir noktada tamamen bitiyorlar mı?
+                Hayır. Bunu Öklid 2000 yıldan uzun zaman önce şaşırtıcı derecede kısa bir fikirle ispatladı.</p></div></div>
+            <div class="b-text"><p><b>Öklid'in fikri:</b> Herhangi bir asal sayı listesi al, örneğin 2, 3, 5, 7. Hepsini çarp ve 1 ekle: $2 \cdot 3 \cdot 5 \cdot 7 + 1 = 211$.
+                211, 2'ye, 3'e, 5'e ya da 7'ye bölününce hep 1 kalır. Yani 211'in içinde listede <b>olmayan</b> bir asal çarpan vardır. (Burada 211'in kendisi asaldır.)
+                Bu her listeyle işe yarar. Bu yüzden hiçbir liste tam değildir ve sonsuz sayıda asal sayı vardır.</p>
+                <p>Dikkat: Yeni sayının kendisinin asal olması gerekmez. $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30.031 = 59 \cdot 509$. Ama 59 ve 509 da listede yoktu.</p>
+                <p>Birçok kişi yalnızca asal sayı veren bir <b>formül</b> bulmaya çalıştı. Leonhard Euler $n^2 + n + 41$'i buldu: $n = 0, 1, 2, \ldots, 39$ için hep asal sayılar çıkar.
+                    Ama $n = 40$ için $1681 = 41 \cdot 41$ elde edilir. Bütün asal sayılar için bir formülü bugüne kadar kimse bulamadı.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SONSUZ SAYIDA ASAL SAYI</div>
+                <div class="b-text">
+                    <p><b>Teorem (Öklid):</b> En büyük asal sayı yoktur.</p>
+                    <p><b>İspat fikri:</b> Her asal sayı listesi için (hepsinin çarpımı) $+ 1$ bunların hiçbirine bölünmez. Yani asal çarpanları yeni asal sayılardır.</p>
+                    <p><b>İkiz asallar</b>, aralarındaki fark 2 olan asal sayılardır: $(3, 5)$, $(5, 7)$, $(11, 13)$, $(17, 19)$ … Sonsuz sayıda olup olmadığını kimse bilmiyor.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Mükemmel sayılar</b>, kendisi hariç bölenlerinin toplamına eşittir: $6 = 1 + 2 + 3$, $28 = 1 + 2 + 4 + 7 + 14$.</p>
+            <p class="b-note"><b>Dost sayılar:</b> 220'nin kendisi hariç bölenlerinin toplamı 284, 284'ünkülerin toplamı 220'dir.</p>
+            <p class="b-note"><b>İnternette asal sayılar:</b> İki büyük asal sayıyı çarpmak kolaydır. Çarpımdan ikisini geri bulmak ise son derece zordur. Verilerin şifrelendiği RSA yöntemi (1977) buna dayanır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÖKLİD'İN SAYISINI DENETLEMEK</div>
+        <p class="b-help" style="margin:0 0 12px">$2310 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ ve yanında $2311$. İkisinin ortak bir böleni var mı? $210$ ve $211$'i de dene.</p>
+        <div data-widget="primfaktor6" data-a="2310" data-b="2311"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ÖKLİD ALGORİTMASI</div>
+            <div class="b-text"><p>84 ile 360'ın EBOB'unu asal çarpanlar olmadan bul: Kalan kalmayana kadar kalanlı bölme yap.</p></div>
+            <div class="b-sol"><p>$360 = 4 \cdot 84 + 24$ · $84 = 3 \cdot 24 + 12$ · $24 = 2 \cdot 12 + 0$. Son bölen EBOB'dur.</p>
+                <p><span class="b-res">EBOB$(84, 360) = 12$</span>. Bu algoritma kolayca programlanabilir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · DOST SAYILAR</div>
+            <div class="b-text"><p>220 ile 284'ün dost sayılar olduğunu kontrol et.</p></div>
+            <div class="b-sol"><p>220 hariç 220'nin bölenleri: $1 + 2 + 4 + 5 + 10 + 11 + 20 + 22 + 44 + 55 + 110 = 284$.</p>
+                <p>284 hariç 284'ün bölenleri: $1 + 2 + 4 + 71 + 142 =$ <span class="b-res">$220$</span> ✓</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>100'den küçük bütün ikiz asalları bul.</p></div>
+            <div class="b-sol"><p>$(3, 5)$, $(5, 7)$, $(11, 13)$, $(17, 19)$, $(29, 31)$, $(41, 43)$, $(59, 61)$, $(71, 73)$: sekiz çift.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$n = 0, 1, 2, 3, 4$ için $n^2 + n + 41$'i hesapla. Bunlar asal sayı mı? $n = 40$ ve $n = 41$'i de kontrol et.</p></div>
+            <div class="b-sol"><p>41, 43, 47, 53, 61: hepsi asal. $n = 40$: $1681 = 41^2$. $n = 41$: $1763 = 41 \cdot 43$. Formül işe yaramaz.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>28'in mükemmel sayı olduğunu göster. 12 mükemmel mi? 8 mükemmel mi?</p></div>
+            <div class="b-sol"><p>$1 + 2 + 4 + 7 + 14 = 28$ ✓. 12'de: $1 + 2 + 3 + 4 + 6 = 16$, fazla. 8'de: $1 + 2 + 4 = 7$, az.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Öklid algoritmasıyla bul: a) EBOB$(48, 180)$ &nbsp; b) EBOB$(91, 119)$</p></div>
+            <div class="b-sol"><p>a) $180 = 3 \cdot 48 + 36$, $48 = 1 \cdot 36 + 12$, $36 = 3 \cdot 12$: EBOB 12 &nbsp; b) $119 = 1 \cdot 91 + 28$, $91 = 3 \cdot 28 + 7$, $28 = 4 \cdot 7$: EBOB 7</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>3, 5 listesiyle Öklid'in ispatı: $3 \cdot 5 + 1 = 16$. 16 bir asal sayı değil. Bu ispatla çelişir mi?</p></div>
+            <div class="b-hint"><p>16'nın asal çarpanları nelerdir? Listede var mılar?</p></div>
+            <div class="b-sol"><p>Hayır. $16 = 2^4$ ve 2 listede yoktu. İspat yalnızca şunu söyler: Listede olmayan bir asal çarpan vardır. Burada bu 2'dir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="211" data-ph="Sayı"><p class="b-q-text">$2 \cdot 3 \cdot 5 \cdot 7 + 1$ kaçtır?</p><div class="b-sol"><p>$210 + 1 = 211$</p></div></div>
+        <div class="b-q" data-ans="1681" data-ph="Sayı"><p class="b-q-text">$n = 40$ için $n^2 + n + 41$ ne verir?</p><div class="b-sol"><p>$1600 + 40 + 41 = 1681 = 41^2$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="Adet"><p class="b-q-text">100'den küçük kaç ikiz asal çifti vardır?</p><div class="b-sol"><p>Sekiz çift.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İki otobüs saat 8:00'de birlikte kalkıyor. A otobüsü her 12 dakikada, B otobüsü her 18 dakikada bir geri geliyor. Ne zaman yine aynı anda kalkarlar?</p></div>
+            <div class="b-sol"><p>EKOK$(12, 18) = 36$. Saat 8:36'da.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> $n$, 2'den 50'ye kadarken hangi $\tfrac{1}{n}$ kesirleri sonlu ondalık gösterim verir? Paydaların asal çarpanlarını kullan.</p></div>
+            <div class="b-sol"><p>Yalnızca 2 ve 5'ten oluşan paydalar: 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>72 eş kare fayanstan bir dikdörtgen döşenecek. Kaç farklı dikdörtgen vardır? Hangisi bir kareye en yakındır?</p></div>
+            <div class="b-sol"><p>72'nin bölenleri: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Yani 6 dikdörtgen: 1 × 72, 2 × 36, 3 × 24, 4 × 18, 6 × 12, 8 × 9. Kareye en yakın: 8 × 9.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Kuzey Amerika'daki <i>Magicicada</i> cinsi ağustos böcekleri yalnızca 13 ya da 17 yılda bir topraktan çıkar. Araştırmacılar, asal sayı döngülerinin onları 2, 3 ya da 4 yılda bir çoğalan düşmanlardan koruduğunu tahmin ediyor. 12 yıllık bir ağustos böceği 60 yılda 4 yıllık bir düşmanla kaç kez karşılaşır, 13 yıllık bir ağustos böceği kaç kez?</p></div>
+            <div class="b-hint"><p>Ortak yıllar ortak katlardır.</p></div>
+            <div class="b-sol"><p>12 yıllık ağustos böceği: EKOK$(12, 4) = 12$, yani 12, 24, 36, 48, 60. yıllarda: beş kez. 13 yıllık ağustos böceği: EKOK$(13, 4) = 52$, yani yalnızca bir kez. Gerçek sebebin bu olup olmadığı henüz kesin olarak açıklığa kavuşmamıştır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Bilinen en büyük asal sayı" data-toc-k="X" data-toc-short="Rekor">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">GÜNÜMÜZDE ARAŞTIRMA</span></div>
+    <h2>Bilinen en büyük asal sayı</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Sonsuz sayıda asal sayı vardır, ama elbette hepsi bilinmiyor. Bilinen en büyüğü $2^{136.279.841} - 1$'dir. <b>41.024.320 basamağı</b> vardır.
+                Onu 12 Ekim 2024'te Amerikalı <b>Luke Durant</b> buldu. Birçok insanın bilgisayarlarını birlikte asal sayı aramaya koştuğu GIMPS projesine katılıyordu.
+                Bunun için veri merkezlerinde kiralanmış çok sayıda grafik işlemcisi kullandı.</p>
+            <p>$2^p - 1$ biçimindeki sayılara Fransız rahip Marin Mersenne'in adıyla <b>Mersenne sayıları</b> denir. Onlar için özellikle hızlı bir test vardır, bu yüzden rekor asal sayıların neredeyse hepsi bu biçimdedir.
+                2026 sonbaharı itibarıyla kimse daha büyüğünü bulmadı.</p>
+            <p><b>Hesapla:</b> Bir kitap sayfasına yaklaşık 3000 rakam sığar. Sayıyı basmak için kaç sayfa gerekirdi? Ve 500'er sayfalık kaç kitap?</p>
+            <div class="b-sol"><p>$41.024.320 \div 3000 \approx 13.700$ sayfa, yani yaklaşık 27 kalın kitap.</p></div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> GIMPS, “Mersenne Prime Discovery – 2^136279841−1 is Prime!”, mersenne.org (Ekim 2024). Öklid, Elemanlar, IX. kitap, 20. önerme (sonsuz sayıda asal sayı).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>ASAL SAYI</h4><p>tam olarak iki böleni vardır, 1 asal değildir</p></div>
+        <div><p>$2, 3, 5, 7, 11, 13, \ldots$</p></div></div>
+    <div class="b-rueck"><div><h4>KALBUR</h4><p>kalan en küçük sayı asaldır, katlarının üstünü çiz</p></div>
+        <div><p>100'e kadar: 25 asal sayı</p></div></div>
+    <div class="b-rueck"><div><h4>ASAL ÇARPANLAR</h4><p>her sayı tek türlü asal sayıların çarpımıdır · EBOB ve EKOK buradan bulunur</p></div>
+        <div><p>$360 = 2^3 \cdot 3^2 \cdot 5$</p></div></div>
+    <div class="b-rueck"><div><h4>ÖKLİD</h4><p>bir listenin çarpımı artı 1: yeni asal çarpanlar, yani en büyük asal sayı yoktur</p></div>
+        <div><p>$2 \cdot 3 \cdot 5 \cdot 7 + 1 = 211$</p></div></div>
+    <div class="b-rueck"><div><h4>AÇIK SORULAR</h4><p>Asal sayı formülü? Sonsuz sayıda ikiz asal?</p></div>
+        <div><p>$n^2 + n + 41$, $n = 40$'ta işe yaramaz</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · ASAL SAYILAR</div>
+            <div class="b-q" data-ans="17" data-ph="Sayı"><p class="b-q-text">$221 = 13 \cdot x$. $x$ kaçtır?</p><div class="b-sol"><p>$221 \div 13 = 17$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Adet"><p class="b-q-text">$48 = 2^4 \cdot 3$ sayısının (tekrarlarıyla) kaç asal çarpanı vardır?</p><div class="b-sol"><p>$2, 2, 2, 2, 3$: beş.</p></div></div>
+            <div class="b-q" data-ans="97" data-ph="Sayı"><p class="b-q-text">100'den küçük en büyük asal sayı hangisidir?</p><div class="b-sol"><p>97</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · EBOB, EKOK VE FAZLASI</div>
+            <div class="b-q" data-ans="72" data-ph="EKOK"><p class="b-q-text">24 ile 36'nın EKOK'u?</p><div class="b-sol"><p>$2^3 \cdot 3^2 = 72$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="EBOB"><p class="b-q-text">91 ile 119'un EBOB'u?</p><div class="b-sol"><p>Öklid algoritması: 7</p></div></div>
+            <div class="b-q" data-ans="28" data-ph="Sayı"><p class="b-q-text">İkinci en küçük mükemmel sayı hangisidir?</p><div class="b-sol"><p>$28 = 1 + 2 + 4 + 7 + 14$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="kreisteilung" href="../../kreisteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DAİRENİN BÖLÜNMESİ</span><span class="b-lab-what">Asal sayı formülü gibi: birden bozulan bir örüntü</span></span></a>
+        <a class="b-lab" data-lab="collatz" href="../../collatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">COLLATZ</span><span class="b-lab-what">Çözülmemiş bir sayı bilmecesi daha</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 6. sınıf · Saksonya Gymnasium matematik öğretim programına göre seçmeli alan 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy6.js"></script>
+<script src="../../js/buch-tr/gy6.js"></script>
+</body>
+</html>
