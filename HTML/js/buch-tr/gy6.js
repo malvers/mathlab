@@ -40,6 +40,22 @@ window.BuchTR && BuchTR.add('gy6', {
         '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$, 4 ile 5 arasındadır.',
         '$\\mathbb{N}$: die natürlichen Zahlen $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: die gebrochenen Zahlen, also alle Zahlen, die man als Bruch $\\tfrac{p}{q}$ schreiben kann.<br>Jede natürliche Zahl ist auch eine gebrochene Zahl: $\\mathbb{N} \\subset \\mathbb{Q}^+$.':
             '$\\mathbb{N}$: doğal sayılar $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: kesirli sayılar, yani $\\tfrac{p}{q}$ kesri olarak yazılabilen bütün sayılar.<br>Her doğal sayı aynı zamanda bir kesirli sayıdır: $\\mathbb{N} \\subset \\mathbb{Q}^+$.',
+        // bruchop6: the four operations
+        'plus': 'artı', 'minus': 'eksi', 'mal': 'çarpı', 'durch': 'bölü', 'Rechenart': 'İşlem',
+        'Zähler 1': 'Pay 1', 'Nenner 1': 'Payda 1', 'Zähler 2': 'Pay 2', 'Nenner 2': 'Payda 2',
+        'erster Zähler kleiner': 'birinci pay küçülsün', 'erster Zähler größer': 'birinci pay büyüsün',
+        'erster Nenner kleiner': 'birinci payda küçülsün', 'erster Nenner größer': 'birinci payda büyüsün',
+        'zweiter Zähler kleiner': 'ikinci pay küçülsün', 'zweiter Zähler größer': 'ikinci pay büyüsün',
+        'zweiter Nenner kleiner': 'ikinci payda küçülsün', 'zweiter Nenner größer': 'ikinci payda büyüsün',
+        'Das Ergebnis wäre kleiner als null.': 'Sonuç sıfırdan küçük olurdu.',
+        'Für das Bild sind die Zahlen zu groß.': 'Sayılar resim için fazla büyük.',
+        'Das Bild zeigt nur Brüche bis 1.': 'Resim yalnızca 1\'e kadar olan kesirleri gösterir.',
+        'Mal null ist null.': 'Sıfırla çarpım sıfırdır.', 'Durch null kann man nicht teilen.': 'Sıfıra bölme yapılamaz.',
+        '1. Bruch': '1. kesir', '2. Bruch': '2. kesir', 'Ergebnis': 'Sonuç', 'Grün': 'Yeşil',
+        'Streifenbild der Rechnung': 'İşlemin şerit modeli', 'Rechteckbild: ein Teil von einem Teil': 'Dikdörtgen modeli: bir parçanın bir parçası',
+        'Wie oft passt der zweite Bruch in den ersten?': 'İkinci kesir birincinin içine kaç kez sığar?',
+        'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'Pay çarpı pay, payda çarpı payda. Önce sadeleştirmek iş kazandırır.',
+        'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Bir kesre bölmek için onun çarpmaya göre tersiyle çarpılır.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -53,9 +69,17 @@ window.BuchTR && BuchTR.add('gy6', {
         ['$. Auf 10, 100, 1000 … kann man nicht erweitern: Die Dezimalzahl ist <b>periodisch</b>.', '$ asal çarpanını içerir. Payda 10, 100, 1000 … yapılamaz: Ondalık gösterim <b>devirlidir</b>.'],
         // mengen6: "$5 \\in \\mathbb{Q}^+$ und $5 \\in \\mathbb{N}$", "…, aber $x \\notin \\mathbb{N}$"
         ['$ und $', '$ ve $'], [', aber $', ', ama $'],
+        // bruchop6
+        ['$: Bei den gebrochenen Zahlen geht diese Subtraktion nicht. Negative Zahlen lernst du in Klasse 7 kennen.',
+            '$: Kesirli sayılarda bu çıkarma yapılamaz. Negatif sayıları 7. sınıfta öğreneceksin.'],
+        ['Hauptnenner: $', 'Ortak payda: $'], ['$ (das kleinste gemeinsame Vielfache von $', '$ ($'],
+        ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
+            '$: Hiçlik bir şeyin içine kaç kez sığar? Bu sorunun cevabı yoktur. $0$\'a asla bölünmez.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
+        // ortaokul notation (MEB): the division sign ÷ in the formulas the widgets write ("3{,}6 : 0{,}4", "\tfrac34 : \tfrac12")
+        [/(\d|\}) : (?=\d|\\tfrac)/g, '$1 \\div '],
         // book tr-10 mathegy6-tr:
         // bruchbild6: the picture's name and the sentence for zero parts
         [/Bild des Bruches (\d+) durch (\d+)/g, '$1/$2 kesrinin resmi'],
@@ -64,5 +88,11 @@ window.BuchTR && BuchTR.add('gy6', {
         [/Zahl (\d+) von (\d+): Wohin gehört <b>/g, 'Sayı $1 / $2: Nereye ait <b>'],
         [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig\./g, 'Bütün sayılar yerleştirildi, $2 sayıdan $1 tanesi ilk denemede doğru.'],
         [/Alle Zahlen sind einsortiert\./g, 'Bütün sayılar yerleştirildi.'],
+        // bruchop6: the steps of the sums, the picture of the product and the division in Turkish word order
+        [/Erst gleichnamig machen, dann die Zähler (addieren|subtrahieren)\. Der Nenner bleibt\./g,
+            (m, v) => 'Önce paydaları eşitle, sonra payları ' + (v === 'addieren' ? 'topla' : 'çıkar') + '. Payda aynı kalır.'],
+        [/\$ und \$(\d+)\$\)<\/p>/g, '$ ve $$$1$ sayılarının en küçük ortak katı)</p>'],
+        [/: \$(\d+)\$ von \$(\d+)\$ Kästchen\. Das ist \$([^$]*)\$ von \$([^$]*)\$\./g, ': $$$2$ kareden $$$1$ tanesi. Bu, $$$3 \\cdot $4$ demektir.'],
+        [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$\./g, '$$$1$, $$$3$ içine $$$2$ kez sığar.'],
     ]
 });
