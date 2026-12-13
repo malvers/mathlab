@@ -80,6 +80,15 @@ window.BuchNL && BuchNL.add('os8', {
         'Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern': 'Plattegrond van een kamer en de vier muren naast elkaar, met deuren en ramen',
         'Bodenfläche': 'Vloeroppervlakte', 'Wandfläche': 'Muuroppervlakte', 'Farbe (2 Anstriche)': 'Verf (2 lagen)', 'Material zusammen': 'Materiaal samen',
         'Luftraum des Zimmers': 'Inhoud van de kamer',
+        // fahrrados8 (Kettenblatt = kettingblad, Ritzel = tandwiel, Trittfrequenz = trapfrequentie, Übersetzung = overbrenging; u stays for the
+        // circumference, as in the pages; 'Geschwindigkeit' as gy7)
+        'Reifengröße': 'Bandenmaat', 'Kettenblatt vorn (Zähne)': 'Kettingblad voor (tanden)', 'Ritzel hinten (Zähne)': 'Tandwiel achter (tanden)',
+        'Trittfrequenz (pro Minute)': 'Trapfrequentie (per minuut)', 'Übersetzung': 'Overbrenging', 'Radumfang': 'Omtrek van het wiel',
+        'Weg pro Kurbelumdrehung': 'Afstand per trapomwenteling', 'Geschwindigkeit': 'Snelheid', 'Kurbelumdrehungen pro km': 'Trapomwentelingen per km',
+        'Vereinfacht ist hier der Raddurchmesser die Zollangabe mal $2{,}54\\,\\text{cm}$. Großes Kettenblatt und kleines Ritzel: schnell, aber schwer zu treten.':
+            'Vereenvoudigd is de middellijn van het wiel hier de maat in inch keer $2{,}54\\,\\text{cm}$. Groot kettingblad en klein tandwiel: snel, maar zwaar trappen.',
+        // reifenos8
+        'Reifen': 'Band', 'Reifenbreite': 'Bandbreedte', 'Raddurchmesser': 'Middellijn van het wiel', 'in Zoll': 'in inch', 'Umdrehungen pro km': 'Omwentelingen per km',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -137,6 +146,8 @@ window.BuchNL && BuchNL.add('os8', {
         ['<b>Nachzahlung</b>: $', '<b>Bijbetalen</b>: $'], ['$. Die Abschläge waren zu niedrig.', '$. De voorschotten waren te laag.'],
         ['<b>Guthaben</b>: $', '<b>Tegoed</b>: $'], ['$ werden zurückgezahlt.', '$ krijg je terug.'],
         [' Ein passender neuer Abschlag wäre etwa $', ' Een passend nieuw voorschot is ongeveer $'], ['$ im Monat.', '$ per maand.'],
+        // reifenos8
+        ['Aufschrift auf dem Reifen: ', 'Opschrift op de band: '], [' (Breite in mm, dann Felgendurchmesser in mm)', ' (breedte in mm, dan middellijn van de velg in mm)'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -184,5 +195,14 @@ window.BuchNL && BuchNL.add('os8', {
         [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\ell$ → ' + n + (n === '1' ? ' emmer' : ' emmers') + ' van 5 ℓ'],
         [/Annahmen: Laminat im Paket zu ([\d,]+) m² für (?:€ )?21,90(?: €)?, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für (?:€ )?24,95(?: €)?\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
             'Aannames: laminaat in pakken van $1 m² voor € 21,90, deur 1,8 m², raam 1,56 m², 1 ℓ verf is genoeg voor 7 m², emmer van 5 ℓ voor € 24,95. Pakken en emmers zijn er alleen heel: er wordt naar boven afgerond.'],
+        // fahrrados8: the chain drive and the labels in its picture
+        [/Kettenantrieb: Kettenblatt mit (\d+) Zähnen, Ritzel mit (\d+) Zähnen und das Hinterrad/g, 'Kettingaandrijving: kettingblad met $1 tanden, tandwiel met $2 tanden en het achterwiel'],
+        [/>Kettenblatt (\d+)</g, '>Kettingblad $1<'], [/>Ritzel (\d+)</g, '>Tandwiel $1<'],
+        // reifenos8: the wheel in the picture and the remark on the inch size (before the inch buttons below)
+        [/Laufrad mit Felge (\d+) mm und Reifen (\d+) mm breit/g, 'Wiel met een velg van $1 mm en een band van $2 mm breed'],
+        [/Die Zollangabe ist eher ein Name: Ein „(\d+)-Zoll-Rad“ hat hier \$([\d{},]+)\$ Zoll\. Genauer ist die Millimeterangabe\./g,
+            'De maat in inch is eerder een naam: een „$1-inchwiel” heeft hier $$$2$ inch. De maat in millimeter is nauwkeuriger.'],
+        // fahrrados8, reifenos8: "28 Zoll" on the buttons
+        [/(\d+) Zoll\b/g, '$1 inch'],
     ]
 });
