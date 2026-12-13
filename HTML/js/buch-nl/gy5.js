@@ -49,6 +49,14 @@ window.BuchNL && BuchNL.add('gy5', {
             'Klaar! Het volgende getal zou 11 zijn, maar 11 × 11 = 121 ligt al boven 100. Alle overgebleven getallen zijn <b>priemgetallen</b>: het zijn er 25.',
         'Die 1 hat nur sich selbst als Teiler.': '1 heeft alleen zichzelf als deler.',
         'Zerlegung in Primfaktoren': 'Ontbinding in priemfactoren',
+        // bruch5: teller, noemer, vereenvoudigen; "erweitern" = teller en noemer met hetzelfde getal vermenigvuldigen (mathegy6-nl)
+        'Kreis': 'Cirkel', 'Rechteck': 'Rechthoek', 'Streifen': 'Strook', 'Bild': 'Afbeelding', 'Zähler': 'Teller', 'Nenner': 'Noemer',
+        'weniger': 'minder', 'mehr': 'meer', 'Erweitern mit 2': 'Teller en noemer × 2', 'mit 3': '× 3', 'Kürzen': 'Vereenvoudigen',
+        // bruchstrahl5
+        'Gib Brüche wie 3/4 oder Dezimalzahlen wie 0,7 ein, auch Zahlen größer als 1 bis 3.':
+            'Typ breuken zoals 3/4 of kommagetallen zoals 0,7, ook getallen groter dan 1, tot en met 3.',
+        'Zahlenstrahl mit zwei Zahlen': 'Getallenlijn met twee getallen', 'Zahl A': 'Getal A', 'Zahl B': 'Getal B',
+        'Bitte zwei Zahlen zwischen 0 und 3 eingeben, zum Beispiel 3/4 oder 0,7.': 'Typ twee getallen tussen 0 en 3, bijvoorbeeld 3/4 of 0,7.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -62,6 +70,20 @@ window.BuchNL && BuchNL.add('gy5', {
         ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Bij 0, 1, 2, 3 of 4 rond je <b>naar beneden</b> af.'],
         // quader5 (the nl0 rule has already made "4 · (a + b + c)" into "4 × (a + b + c)")
         ['Alle 12 Kanten zusammen: ', 'Alle 12 ribben samen: '],
+        // bruch5: echte / onechte breuk, gemengd getal, kommagetal
+        ['Null Teile: der Bruch hat den Wert 0.', 'Nul delen: de breuk heeft de waarde 0.'],
+        ['Ein <b>echter Bruch</b>: weniger als ein Ganzes.', 'Een <b>echte breuk</b>: minder dan een geheel.'],
+        ['Genau <b>ein Ganzes</b>.', 'Precies <b>een geheel</b>.'],
+        ['Ein <b>unechter Bruch</b>: mehr als ein Ganzes', 'Een <b>onechte breuk</b>: meer dan een geheel'],
+        [', als gemischte Zahl $', ', als gemengd getal $'],
+        ['Der Bruch lässt sich nicht weiter kürzen.', 'De breuk kun je niet verder vereenvoudigen.'],
+        ['Als Dezimalzahl: ', 'Als kommagetal: '], [' · in Prozent: ', ' · in procenten: '],
+        ['Als Dezimalzahl ungefähr ', 'Als kommagetal ongeveer '],
+        ['. Der Nenner hat einen anderen Primfaktor als 2 und 5, deshalb hört die Dezimalzahl nicht auf.',
+            '. De noemer heeft een andere priemfactor dan 2 en 5, daarom houdt het kommagetal niet op.'],
+        // bruchstrahl5
+        ['$ und $', '$ en $'], ['Jetzt vergleicht man nur die Zähler: ', 'Nu vergelijk je alleen de tellers: '],
+        ['Als Dezimalzahlen: ', 'Als kommagetallen: '], ['. Weiter rechts auf dem Zahlenstrahl heißt größer.', '. Verder naar rechts op de getallenlijn betekent groter.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -124,5 +146,12 @@ window.BuchNL && BuchNL.add('gy5', {
         // sieb5: the divisors of the tapped number, "N is een priemgetal"
         [/<b>Teiler von (\d+):<\/b> (.*?) \((\d+) Stück\)/, (m, n, l, k) => '<b>Delers van ' + n + ':</b> ' + l + ' (' + k + (k === '1' ? ' deler' : ' delers') + ')'],
         [/(\d+) ist eine Primzahl<\/span>: genau zwei Teiler, 1 und (\d+)\./, '$1 is een priemgetal</span>: precies twee delers, 1 en $2.'],
+        // bruch5: the aria label of the picture, a whole number of wholes, the reduced fraction
+        [/^(Kreis|Streifen|Rechteck)bild des Bruchs (\d+)\/(\d+)$/, (m, f, z, n) => 'De breuk ' + z + '/' + n + ' als ' +
+            ({ 'Kreis': 'cirkel', 'Streifen': 'strook', 'Rechteck': 'rechthoek' })[f]],
+        [/, genau (\d+) Ganze\./, ', precies $1 gehelen.'],
+        [/Kürzen mit (\d+) ergibt /, 'Teller en noemer gedeeld door $1 geeft '],
+        // bruchstrahl5
+        [/Auf denselben Nenner (\d+) gebracht: /, 'Gelijknamig gemaakt, met noemer $1: '],
     ]
 });
