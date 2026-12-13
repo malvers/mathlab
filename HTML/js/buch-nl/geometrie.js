@@ -44,6 +44,11 @@ window.BuchNL && BuchNL.add('geometrie', {
         'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'Cirkel met ingeschreven en omgeschreven veelhoek',
         'innen': 'binnen', 'außen': 'buiten',
         'Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:': 'Cirkel met $r = 1$, dus $u = 2\\pi$. Omtrek gedeeld door $2$:',
+        // spitzkoerper (lb3-3): Seitenhöhe = apothema h_s, Seitenkante = opstaande ribbe s (gy7), Mantellinie = apothema s (gleichungen nl-6)
+        'Quadratische Pyramide': 'Vierkante piramide', 'Kreiskegel': 'Kegel', 'Körper': 'Ruimtefiguur', 'Seitenhöhe': 'Apothema',
+        'Seitenkante': 'Opstaande ribbe', 'Hilfsdreieck': 'Hulpdriehoek', 'Grundkante $a$': 'Ribbe van het grondvlak $a$', 'Höhe $h$': 'Hoogte $h$',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'Vierkante piramide in scheve projectie met hulpdriehoek',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'Kegel in scheve projectie met hulpdriehoek',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
