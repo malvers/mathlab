@@ -100,7 +100,7 @@ window.BuchNL && BuchNL.add('exponential', {
         'Ein Getränk aus dem Kühlschrank (6 °C) erwärmt sich auf Raumtemperatur (22 °C). Pro Minute schrumpft der Abstand zur Raumtemperatur um 15 %.':
             'Een drankje uit de koelkast (6 °C) warmt op tot kamertemperatuur (22 °C). Per minuut wordt het verschil met de kamertemperatuur 15% kleiner.',
         'Ein Gerücht an einer Schule mit 800 Schülerinnen und Schülern: Am Anfang kennen es 10.': 'Een gerucht op een school met 800 leerlingen: aan het begin kennen 10 leerlingen het.',
-        'Betrag in €': 'Bedrag in €', 'Anzahl': 'Aantal', 'Temperatur in °C': 'Temperatuur in °C', 'kennen es': 'kennen het',
+        'Betrag in €': 'Bedrag in €', 'Temperatur in °C': 'Temperatuur in °C', 'kennen es': 'kennen het',
         'Zunahme $d$ pro Schritt': 'Toename $d$ per stap', 'Wachstumsfaktor $q$': 'Groeifactor $q$', 'Wachstumskonstante $k$': 'Groeiconstante $k$',
         'Anfangsbestand $B_0$': 'Beginwaarde $B_0$', 'Schranke $S$': 'Grens $S$', 'Anzahl der Schritte': 'Aantal stappen',
         'Anteil $k$ des Abstands pro Schritt': 'Deel $k$ van de afstand per stap',
