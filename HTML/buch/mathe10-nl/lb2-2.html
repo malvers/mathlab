@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde OS 10 · Hoofdstuk 2.2 · Exponentiële functies | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Groei en verval, groeifactor, samengestelde interest, halveringstijd. Hoofdstuk 2.2 van het interactieve leerboek Wiskunde · Oberschule 10: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · OBERSCHULE 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 2.2 · LEERGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 2.2 · LEERGEBIED 2 · NOVEMBER</p>
+            <h1>Exponentiële functies</h1>
+            <p class="b-hero-lead">Spaargeld met samengestelde interest, een bacteriekweek, een medicijn in het bloed, het waardeverlies van een smartphone: hier komt er niet elk jaar hetzelfde bij,
+                maar wordt er telkens met dezelfde <b>factor</b> vermenigvuldigd. Dat is <b>exponentiële groei</b>, beschreven door $y = b \times g^x$.</p>
+            <div class="b-chips"><span class="b-chip">4 LESUREN</span><span class="b-chip">2 PARAGRAFEN</span><span class="b-chip">GROEI</span><span class="b-chip">VERVAL</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["100*1.2^x","100+20*x"]' data-labels='["exponentieel","lineair"]' data-lat="[8.3,9.4]" data-x="-0.5,10.5" data-y="-40,640" data-xl="t" data-yl="B" data-h="240" data-aria="Exponentiële en lineaire groei met dezelfde beginwaarde 100"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>lineaire</b> en <b>exponentiële</b> groei aan tabellen en grafieken onderscheiden</li>
+                <li>de <b>groeifactor</b> uit een percentage maken en omgekeerd</li>
+                <li>rekenen met $y = b \times g^x$: beginwaarde, samengestelde interest, verdubbeling en <b>halveringstijd</b></li>
+                <li>modellen met de functieplotter controleren en hun grenzen zien</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="138" data-ph="euro"><p class="b-q-text">€ 120 plus 15%: nieuwe prijs in euro?</p><div class="b-sol"><p>$120 \times 1{,}15$</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="waarde"><p class="b-q-text">$2^5$ = ?</p><div class="b-sol"><p>$2 \times 2 \times 2 \times 2 \times 2$</p></div></div>
+            <div class="b-q" data-ans="0,8" data-ph="factor"><p class="b-q-text">Met welke factor vermenigvuldig je bij 20% korting?</p><div class="b-sol"><p>Er blijft 80% over.</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="waarde"><p class="b-q-text">$7^0$ = ?</p><div class="b-sol"><p>Elk getal behalve 0 tot de macht 0 is 1.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HET AANBOD</div>
+            <div class="b-text"><p>Aanbod A: 30 dagen lang krijg je elke dag € 10 cadeau. Aanbod B: op de eerste dag 1 cent, en elke dag het dubbele van de dag ervoor.</p>
+                <ul><li>Welk aanbod nemen jullie? Schat eerst, reken het dan uit met een tabel.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET DOBBELSTEENEXPERIMENT</div>
+            <div class="b-text"><p>Gooi 100 dobbelstenen. Alle dobbelstenen met een zes gaan eruit, met de rest wordt opnieuw gegooid.</p>
+                <ul><li>Noteer het aantal na elke worp. Na hoeveel worpen is ongeveer de helft over?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Exponentiële groei" data-toc-k="1" data-toc-short="1 Groei">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Exponentiële groei</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Aanbod A levert na 30 dagen € 300 op. Bij aanbod B is het op de 30e dag alleen al $0{,}01 \times 2^{29} \approx 5{,}4$ miljoen euro.
+                Bij A komt er elke dag dezelfde <b>term</b> bij: lineaire groei. Bij B wordt er elke dag met dezelfde <b>factor</b> vermenigvuldigd: exponentiële groei.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · EXPONENTIËLE FUNCTIE</div>
+                <div class="b-text">
+                    <p>$y = b \times g^x$ met de <b>beginwaarde</b> $b$ (bij $x = 0$) en de <b>groeifactor</b> $g &gt; 0$, $g \neq 1$.</p>
+                    <p>Toename met $p\%$: $g = 1 + \dfrac{p}{100}$. $\;$ Afname met $p\%$: $g = 1 - \dfrac{p}{100}$.</p>
+                    <p>$g &gt; 1$: groei, $0 &lt; g &lt; 1$: afname. Alle grafieken $y = g^x$ gaan door $(0, 1)$, de x-as is asymptoot.</p>
+                    <p>Herkennen in een tabel: <b>gelijke quotiënten</b> van opeenvolgende waarden. Lineair: gelijke verschillen.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Machtsfunctie of exponentiële functie?</b> Bij $x^2$ staat de variabele in het grondtal, bij $2^x$ in de exponent.</p>
+            <p class="b-note"><b>Vuistregel:</b> bij $p\%$ groei verdubbelt een waarde na ongeveer $\tfrac{70}{p}$ stappen. Duitse boeken schrijven $y = c \cdot a^x$ met beginwaarde $c$ en groeifactor $a$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · GROEIMODELLEN</div>
+        <p class="b-help" style="margin:0 0 12px">Vergelijk lineaire en exponentiële groei. Verander de beginwaarde en de factor en kijk wanneer de exponentiële functie inhaalt. Het programma schrijft de groeifactor als $q$.</p>
+        <div data-widget="wachstumsmodell"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · SAMENGESTELDE INTEREST</div>
+            <div class="b-text"><p>€ 1000 wordt tegen 3% rente uitgezet, de rente groeit mee (rente op rente). Hoeveel is het na 10 jaar?</p></div>
+            <div class="b-sol"><p>$K(10) = 1000 \times 1{,}03^{10} \approx$ <span class="b-res">€ 1343,92</span>. Zonder rente op rente zou het € 1300 zijn.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · FORMULE UIT TWEE WAARDEN</div>
+            <div class="b-text"><p>Een hoeveelheid is aan het begin 50 en na een jaar 75. Geef de formule bij exponentiële groei.</p></div>
+            <div class="b-sol"><p>$b = 50$, $g = \tfrac{75}{50} = 1{,}5$: <span class="b-res">$y = 50 \times 1{,}5^x$</span>. Na 3 jaar: $168{,}75$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef de factor: a) +5% b) +0,5% c) −20% d) −3%.</p></div>
+            <div class="b-sol"><p>a) 1,05 b) 1,005 c) 0,8 d) 0,97</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Lineair of exponentieel? a) 3, 6, 12, 24 b) 3, 6, 9, 12 c) 400, 360, 324 d) 400, 360, 320.</p></div>
+            <div class="b-sol"><p>a) exponentieel (×2) b) lineair (+3) c) exponentieel (×0,9) d) lineair (−40)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een bacteriekweek verdubbelt elk uur. Aan het begin zijn er 500. Hoeveel zijn het er na 5 en na 10 uur?</p></div>
+            <div class="b-sol"><p>$500 \times 2^5 = 16\,000$, $500 \times 2^{10} = 512\,000$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een dorp heeft 10 000 inwoners, het aantal groeit elk jaar met 1,5%. Hoeveel zijn het er na 4 jaar? Na ongeveer hoeveel jaar zijn het er 20 000?</p></div>
+            <div class="b-sol"><p>$10\,000 \times 1{,}015^4 \approx 10\,614$. Verdubbeling na ongeveer $70 : 1{,}5 \approx 47$ jaar (precies: 46,6).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een kanaal heeft 100 volgers, het aantal verdubbelt elke maand. Hoeveel zouden het er na een jaar zijn, na twee jaar? Beoordeel het model.</p></div>
+            <div class="b-sol"><p>$409\,600$ en ongeveer 1,7 miljard – ongeveer één op de vijf mensen op aarde. Exponentiële groei loopt altijd tegen grenzen aan.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1,05" data-ph="factor"><p class="b-q-text">Factor bij +5%?</p><div class="b-sol"><p>$1 + 0{,}05$</p></div></div>
+        <div class="b-q" data-ans="16000" data-ph="aantal"><p class="b-q-text">Bacteriën na 5 uur (opgave 3)?</p><div class="b-sol"><p>$500 \times 32$</p></div></div>
+        <div class="b-q" data-ans="1343,92" data-tol="0.005" data-ph="euro"><p class="b-q-text">Tegoed uit voorbeeld 1 in euro?</p><div class="b-sol"><p>$1000 \times 1{,}03^{10}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Afname en halveringstijd" data-toc-k="2" data-toc-short="2 Verval">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Afname en halveringstijd</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij het dobbelsteenexperiment blijft na elke worp ongeveer $\tfrac56$ van de dobbelstenen over. De hoeveelheid neemt af met de factor $\tfrac56 \approx 0{,}83$.
+                Na vier worpen zijn het er $100 \times \left(\tfrac56\right)^4 \approx 48$: ongeveer de helft. Die tijd heet de <b>halveringstijd</b>.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · VERVAL</div>
+                <div class="b-text">
+                    <p>Bij exponentiële afname halveert de hoeveelheid steeds in dezelfde tijd, de <b>halveringstijd</b> $T$.</p>
+                    <p>Na $n$ halveringstijden is er nog $b \times \left(\tfrac12\right)^n$ over.</p>
+                    <p>Afnames tel je <b>niet</b> op: twee keer 20% minder geeft $0{,}8 \times 0{,}8 = 0{,}64$, dus 36% minder, niet 40%.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Waardeverlies:</b> een auto verliest in de eerste jaren vaak ongeveer een vijfde van zijn waarde per jaar – telkens van de restwaarde.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">FIGUUR · HALVEREN IN GELIJKE STAPPEN</div>
+        <p class="b-help" style="margin:0 0 12px">80 mg van een medicijn met een halveringstijd van 6 uur: elke 6 uur halveert de rest.</p>
+        <div data-widget="graph" data-fns='["80*0.5^(x/6)"]' data-labels='["80 × 0,5^(t/6)"]' data-lat="[9]" data-x="-1,25" data-y="-6,90" data-xl="t in uur" data-yl="mg" data-pts="[[0,80],[6,40],[12,20],[18,10],[24,5]]" data-h="260" data-aria="Afbraak van een medicijn: 80, 40, 20, 10 en 5 milligram na 0, 6, 12, 18 en 24 uur"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · HET MEDICIJN</div>
+            <div class="b-text"><p>Hoeveel is er van 80 mg na 18 uur nog over, bij een halveringstijd van 6 uur?</p></div>
+            <div class="b-sol"><p>18 uur is drie halveringstijden: $80 \times 0{,}5^3 =$ <span class="b-res">10 mg</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · WAARDEVERLIES</div>
+            <div class="b-text"><p>Een smartphone van € 800 verliest elk jaar 20% van zijn waarde. Wat is hij na 2 jaar waard?</p></div>
+            <div class="b-sol"><p>$800 \times 0{,}8^2 =$ <span class="b-res">€ 512</span>. Wie $2 \times 20\%$ aftrekt, komt ten onrechte op € 480.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Cesium-137 heeft een halveringstijd van ongeveer 30 jaar. Hoeveel blijft er van 100 g over na 30, 60 en 90 jaar?</p></div>
+            <div class="b-sol"><p>50 g, 25 g, 12,5 g</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een medicijn wordt per uur voor 20% afgebroken. Hoeveel is er van 100 mg na 3 uur over?</p></div>
+            <div class="b-sol"><p>$100 \times 0{,}8^3 = 51{,}2$ mg</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een stad met 80 000 inwoners krimpt elk jaar met 2%. Hoeveel zijn het er na 3 jaar? Vergelijk met een lineaire afname van 1600 per jaar.</p></div>
+            <div class="b-sol"><p>Exponentieel $\approx 75\,295$, lineair 75 200. Het verlies per jaar wordt bij exponentiële afname steeds iets kleiner.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een prijs wordt eerst met 20% verhoogd en daarna met 20% verlaagd. Hoe verhoudt hij zich tot de oorspronkelijke prijs?</p></div>
+            <div class="b-sol"><p>$1{,}2 \times 0{,}8 = 0{,}96$: 4% lager.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bij het dobbelsteenexperiment blijft per worp $\tfrac56$ over. Leg uit dat na ongeveer 4 worpen de helft weg is. Na hoeveel worpen is er minder dan een tiende over?</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^4 \approx 0{,}48$. $\left(\tfrac56\right)^{12} \approx 0{,}112$, $\left(\tfrac56\right)^{13} \approx 0{,}093$: na 13 worpen.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="12,5" data-ph="g"><p class="b-q-text">Cesium na 90 jaar in g?</p><div class="b-sol"><p>$100 \times 0{,}5^3$</p></div></div>
+        <div class="b-q" data-ans="51,2" data-ph="mg"><p class="b-q-text">Medicijn na 3 uur bij 20% afbraak in mg?</p><div class="b-sol"><p>$100 \times 0{,}512$</p></div></div>
+        <div class="b-q" data-ans="512" data-ph="euro"><p class="b-q-text">Waarde van de smartphone na 2 jaar in euro?</p><div class="b-sol"><p>$800 \times 0{,}64$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken $f(4)$ voor $f(x) = 3 \times 2^x$. Waar snijdt de grafiek de y-as?</p></div>
+            <div class="b-sol"><p>$3 \times 16 = 48$. Snijpunt $(0, 3)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een meetreeks luidt 200, 240, 288, … Bepaal de factor, het percentage en de volgende waarde.</p></div>
+            <div class="b-sol"><p>Factor 1,2, dus +20%. Volgende waarde 345,6.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>€ 5000 wordt 5 jaar tegen 3% met rente op rente uitgezet. Hoeveel rente levert dat in totaal op?</p></div>
+            <div class="b-sol"><p>$5000 \times 1{,}03^5 \approx 5796{,}37$ euro, dus $796{,}37$ euro rente.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Verbinden:</b> vergelijk $y = x^2$ en $y = 2^x$ voor $x = 1$ tot en met $6$. Vanaf wanneer is $2^x$ blijvend groter?</p></div>
+            <div class="b-sol"><p>1 tegen 2, 4 tegen 4, 9 tegen 8, 16 tegen 16, 25 tegen 32, 36 tegen 64. Vanaf $x = 5$ is $2^x$ blijvend groter.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: het schaakbord" data-toc-k="X" data-toc-short="Schaakbord">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">EEN OUDE LEGENDE</span></div>
+    <h2>De rijstkorrels op het schaakbord</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>De uitvinder van het schaakspel zou de koning als beloning hebben gevraagd: één korrel op het eerste veld, twee op het tweede, vier op het derde en steeds twee keer zoveel
+                tot het 64e veld. De koning lachte om het bescheiden verzoek.</p>
+            <p>Op het laatste veld liggen $2^{63}$ korrels, samen zijn het er $2^{64} - 1 \approx 1{,}8 \times 10^{19}$. Dat is een veelvoud van de hoeveelheid graan
+                die tegenwoordig op de hele wereld in een jaar wordt geoogst. De legende is in veel versies overgeleverd, een van de oudste bij de geleerde <b>Ibn Khallikan</b> in de 13e eeuw.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Ibn Khallikan: Wafayat al-ayan (biografisch woordenboek), rond 1256; naar H. J. R. Murray: A History of Chess, Oxford 1913.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>EXPONENTIËLE FUNCTIE</h4><p>$y = b \times g^x$, beginwaarde $b$, groeifactor $g$</p></div>
+        <div><p>$1000 \times 1{,}03^{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>FACTOR</h4><p>$+p\%$: $1 + \tfrac{p}{100}$, $\;-p\%$: $1 - \tfrac{p}{100}$</p></div>
+        <div><p>$-20\%$: $0{,}8$</p></div></div>
+    <div class="b-rueck"><div><h4>HERKENNEN</h4><p>gelijke quotiënten: exponentieel, gelijke verschillen: lineair</p></div>
+        <div><p>200, 240, 288: ×1,2</p></div></div>
+    <div class="b-rueck"><div><h4>HALVERINGSTIJD</h4><p>na $n$ halveringstijden $b \times 0{,}5^n$</p></div>
+        <div><p>80 mg, 18 uur, $T = 6$ uur: 10 mg</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="0,85" data-ph="factor"><p class="b-q-text">Factor bij een afname van 15%?</p><div class="b-sol"><p>$1 - 0{,}15$</p></div></div>
+            <div class="b-q" data-ans="48" data-ph="f(4) ="><p class="b-q-text">$f(4)$ voor $f(x) = 3 \times 2^x$?</p><div class="b-sol"><p>$3 \times 16$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Welke rij groeit exponentieel?</p><div class="b-mc"><button>5, 10, 15, 20</button><button>5, 10, 20, 40</button><button>5, 7, 9, 11</button></div><div class="b-sol"><p>Steeds dezelfde factor 2.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET REKENMACHINE</div>
+            <div class="b-q" data-ans="10614" data-tol="0.6" data-ph="inwoners"><p class="b-q-text">Inwoners na 4 jaar in opgave 4, afgerond?</p><div class="b-sol"><p>$10\,000 \times 1{,}015^4$</p></div></div>
+            <div class="b-q" data-ans="75295" data-tol="0.6" data-ph="inwoners"><p class="b-q-text">Inwoners van de krimpende stad na 3 jaar, afgerond?</p><div class="b-sol"><p>$80\,000 \times 0{,}98^3$</p></div></div>
+            <div class="b-q" data-ans="796,37" data-tol="0.005" data-ph="euro"><p class="b-q-text">Rente uit opgave 13 in euro?</p><div class="b-sol"><p>$5796{,}37 - 5000$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER UITPROBEREN</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INFECTIESIMULATIE</span><span class="b-lab-what">Hoe iets zich exponentieel verspreidt – en wanneer het stopt (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Oberschule klas 10, Realschule-leerweg · Leergebied 2 volgens het Saksische leerplan wiskunde voor de Oberschule.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-nl/exponential.js"></script>
+</body>
+</html>
