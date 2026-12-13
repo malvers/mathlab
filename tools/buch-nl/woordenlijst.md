@@ -395,7 +395,55 @@ Terms the book adds go here.
 
 ## mathegy7-nl (GY 7, block nl-11)
 
-Terms the book adds go here.
+Lower secondary (brugklas / klas 2 vwo), as mathegy6-nl: × for the product (pages too), "Gymnasium" explained on the start page,
+labs in German ("in het Duits"). Modules gy7 and daten: nl0 owner (13.12.2026).
+
+- **Circle and line (lb1-1):** Passante = lijn buiten de cirkel (label "Lijn buiten de cirkel", the label follows an arrow),
+  Sekante = snijlijn (not koorde: koorde is the chord, Sehne), Tangente = raaklijn, Berührungspunkt = raakpunt, Durchmesser =
+  middellijn, Radius = straal, Lot / Lotfußpunkt = loodlijn / voetpunt; Umkreis / Inkreis = omgeschreven / ingeschreven cirkel,
+  the circumcentre **U → M** (as mathegy6-nl; gy7 rule on the label and on $\overline{UA} = …$), I and $\varrho$ stay.
+  The circle k is **c** (k₁, k₂ → c₁, c₂; konstruktion7 rule on its label), the auxiliary circle h stays.
+- **Theorems (lb1-2):** Satz des Thales = stelling van Thales, Thaleskreis über AB = Thalescirkel op AB, Peripheriewinkel =
+  omtrekshoek, Zentriwinkel = middelpuntshoek, Sehnenviereck = koordenvierhoek, Gegenwinkel = overstaande hoeken,
+  Zentri-Peripheriewinkelsatz = stelling van de middelpuntshoek, Peripheriewinkelsatz = stelling van de omtrekshoek;
+  Umkehrung = omkering, „genau dann, wenn“ = „dan en slechts dan als“, Allaussage / Existenzaussage = algemene uitspraak /
+  bestaansuitspraak, Gegenbeispiel = tegenvoorbeeld, Scheitelwinkel = overstaande hoeken (bij twee snijdende lijnen).
+- **Constructing (lb1-3):** Planfigur = schets, Konstruktionsplan = constructieplan, Lösbarkeit = oplosbaarheid, WSW / SSS / SWS
+  = HZH / ZZZ / ZHZ, Vorwärts- / Rückwärtsarbeiten = vooruit- / terugwerken, Bestimmungs- / Beweisaufgabe = bereken- /
+  bewijsopgave; Pappus, Pólya (How to Solve It, no Dutch title given).
+- **Rational numbers (lb2-1, lb2-2):** Zahlengerade = getallenlijn, Gegenzahl = tegengestelde, Betrag = absolute waarde,
+  Vorzeichen / Rechenzeichen = toestandsteken / bewerkingsteken, ℕ (with 0) and ℚ⁺ = gebroken getallen as in mathegy6-nl,
+  Mengendiagramm = Venndiagram, Schnittmenge = doorsnede, Vereinigungsmenge = vereniging, leere Menge = lege verzameling;
+  sets with commas $\{-1, 0, 1\}$. Vorzeichenregeln = tekenregels, Kommutativ- / Assoziativ- / Distributivgesetz =
+  wissel- / schakel- / verdeeleigenschap, Basis = grondtal, Quadratwurzel = wortel, Überschlag = schatting, TR = RM.
+- **Equations (lb2-3):** Äquivalenzumformungen = de balansmethode (equivalente bewerkingen; the step after a bar
+  $\big|\; -4$ stays), Lösungsmenge $V = \{6\}$, $V = \{-3, 1\}$, $V = \{\,\}$, $V = \mathbb{Q}$; Formel umstellen nach b =
+  in de formule b vrijmaken (umstellen7: label "vrijmaken", buttons "$b$"); Textaufgabe = verhaalsom; the letters u, v = s/t,
+  ϱ = m/V, G stay; Dichte = dichtheid.
+- **Percent (lb2-4):** Grundwert = geheel $G$, Prozentwert = deel $W$, Prozentsatz = percentage $p\%$ (letters G, W, p stay,
+  said once on the page), Steigerung / Senkung um … auf = toename / afname met … tot, Faktor = groeifactor, Rabatt = korting,
+  Mehrwertsteuer = btw (the German 19% / 7% stay, NL 21% / 9% named once), netto / brutto = exclusief / inclusief btw,
+  Prozentpunkte = procentpunten, Skonto = betalingskorting, Tabellenkalkulation = spreadsheet, Dreisatz = verhoudingstabel.
+  Money with the euro sign in front, also in prozent7 (gy7 nl0 rules: "80 €" → "€ 80", "80\,\text{€}" → "\text{€}\,80").
+- **Diagrams (lb2-4, lb4):** Säulen- / Linien- / Kreisdiagramm = staaf- / lijn- / cirkeldiagram, Balkendiagramm = liggend
+  staafdiagram, Klassensprecherwahl = verkiezing van de klassenvertegenwoordiger (Anna, Ben, Cem, Dana → Anouk, Bram, Cem,
+  Daan), Schulweg words as gy6 (lopend, fiets, bus, trein, auto), achsentrick: abgeschnittene Achse = afgesneden as,
+  Statistisches Landesamt → CBS.
+- **Solids (lb3-1, lb3-2):** Schrägbild = scheve projectie, Zweitafelbild = aanzichten (vooraanzicht en bovenaanzicht),
+  Aufriss / Grundriss = vooraanzicht / bovenaanzicht, Rissachse $x_{12}$ = grondlijn $x_{12}$, Ordnungslinie = verbindingslijn,
+  Grund- / Aufrissebene = horizontaal / verticaal vlak, wahre Länge / Größe = ware lengte / grootte ($P'$, $P''$ stay),
+  Spitze $S$ = top $S$, Seitenkante = opstaande ribbe, Grund- / Deckkante = ribbe van het grond- / bovenvlak, Seitenfläche =
+  zijvlak, Pyramidenstumpf = afgeknotte piramide, Dreiecks- / Sechseckprisma = driehoekig / zeshoekig prisma (as gy6),
+  Raumdiagonale = lichaamsdiagonaal, Satteldach / First / Traufe = zadeldak / nok / dakgoot; G, M, O, u stay (Doc,
+  29.11.2026), said once on lb3-2; Masse = massa, Fichtenholz = vurenhout, $V_{\text{groß}}$ → $V_{\text{groot}}$.
+- **Platonic solids (wb):** Polyeder = veelvlak, regulär = regelmatig, ohne Einbuchtungen = zonder inhammen (convex),
+  platonische Körper = Platonische lichamen, Eulerscher Polyedersatz = formule van Euler; **e − k + f → H − R + Z**
+  (hoekpunten, ribben, zijvlakken), in the pages and in faltnetz7 (gy7 rule and phrases).
+- "Würfel" is the cube (Kubus) in gy7: a rule (^Würfel$, >Würfel<), because stochastik.js has the die (Dobbelsteen) as a word.
+- konstruktion7: its row of four step buttons does not wrap at 390 px: "Alle Schritte" there is "Alles" (rule tied to the
+  row with data-k="0"), elsewhere "Alle stappen".
+- Names: Lea → Lotte, Tom → Daan, Lena → Lotte, Tim → Thijs, Lina → Noor, Mia → Fleur; Erzgebirge = Ertsgebergte, Milet =
+  Milete; German places with data stay.
 
 ## mathegy8-nl (GY 8, block nl-12)
 
