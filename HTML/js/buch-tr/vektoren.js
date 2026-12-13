@@ -40,6 +40,9 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
+        // kreuzprodukt (FOS 12, 1.3): presets and the area switch
+        'zwei Vektoren': 'iki vektör', 'Dachfläche': 'çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen',
+        'Welche Fläche?': 'Hangi şekil?', 'Flächeneinheiten': 'birim kare',
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     },
@@ -97,6 +100,12 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
+        // kreuzprodukt (FOS 12, 1.3): the result lines under the picture
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.',
+            '$\\vec{u}$ ve $\\vec{v}$ paraleldir: Vektörel çarpım sıfır vektörüdür, bir alan germezler.'],
+        ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: Vektörel çarpım iki vektöre de diktir'],
+        [' (im Bild verkürzt gezeichnet)', ' (resimde kısaltılarak çizildi)'],
+        ['Dreieck: $A = ', 'Üçgen: $A = '], ['Parallelogramm: $A = ', 'Paralelkenar: $A = '],
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     ],
