@@ -47,6 +47,9 @@ window.BuchTR && BuchTR.add('vektoren', {
         'Gerade – Gerade': 'Doğru – doğru', 'stumpfe Vektoren': 'geniş açılı vektörler', 'Gerade – Ebene': 'Doğru – düzlem', 'schräg': 'eğik', 'Ebene – Ebene': 'Düzlem – düzlem',
         'Dach und Boden': 'Çatı ve zemin', 'Welcher Winkel?': 'Hangi açı?',
         'spitz': 'dar', 'senkrecht': 'dik',
+        // lot3d (lb7-3): Lotgerade = dikme doğrusu, Lotfußpunkt F = dikme ayağı F, Spiegelpunkt = yansıma noktası
+        'Punkt über E': 'E’nin üstünde nokta', 'Ursprung': 'Orijin', 'Punkt unter E': 'E’nin altında nokta', 'Punkt in E': 'E’de nokta',
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\cdot \\vec{x} = d$ denklemindeki $d$ sabiti',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -123,6 +126,12 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', 'Normal vektörler paraleldir: Düzlemler paralel ya da çakışıktır.'],
         ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', 'Beyaz: doğrultu vektörü $\\vec{n}_1 \\times \\vec{n}_2 = '],
         ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$ olan $s$ kesişim doğrusu. Açı ona dik olarak, düzlemlerdeki iki renkli çizgi arasında ölçülür.'],
+        // lot3d
+        ['Spiegelpunkt P′ zeigen', 'P′ yansıma noktasını göster'], ['Der Normalenvektor darf nicht der Nullvektor sein.', 'Normal vektör sıfır vektörü olamaz.'],
+        ['$ · Lotfußpunkt $F(', '$ · dikme ayağı $F('], ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', '$t = 0$: $P$ noktasının kendisi düzlemdedir, uzaklığı $0$\'dır.'],
+        ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · dikme ayağı olmadan: $\\dfrac{|'],
+        ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', 'Yansıma noktası: $t$\'yi iki katına çıkar, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, yani $P\'('],
+        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · dikme doğrusu $l\\colon \\vec{x} = '], ['$ in $E$ einsetzen: $', '$ doğrusunu $E$\'de yerine koy: $'], ['Abstand: $|\\vec{PF}|', 'Uzaklık: $|\\vec{PF}|'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
