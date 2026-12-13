@@ -48,6 +48,17 @@ window.BuchNL && BuchNL.add('os8', {
         'Hilfslinien ein/aus': 'Hulplijnen aan/uit', 'Zweiter Ring ein/aus': 'Tweede ring aan/uit', 'Anzahl der Blätter $n$': 'Aantal bladen $n$',
         'Bei 6 Blättern passt alles genau: Der Radius lässt sich sechsmal auf der Kreislinie abtragen. Jeder Bogen um einen der Punkte geht durch den Mittelpunkt und die beiden Nachbarpunkte. Die Blätter berühren sich gerade.':
             'Bij 6 bladen past alles precies: de straal kun je zes keer afzetten op de cirkel. Elke boog om een van de punten gaat door het middelpunt en de twee buurpunten. De bladen raken elkaar net.',
+        // zylinderos8 (the letters A_G, A_M, O and u stay, said once on lb3-2; 'Schrägbild', 'Netz' as gy6/gy7, 'Oberfläche' as gy8,
+        // 'Volumen' as gy5/gy8, 'Größe' as gy5, 'Holz' as os7, 'Stahl' as gy7: modules this page does not load)
+        'Kreiszylinder': 'Cilinder', 'Hohlzylinder': 'Holle cilinder', 'Schrägbild': 'Scheve projectie', 'Netz': 'Uitslag',
+        'Material': 'Materiaal', 'Holz': 'Hout', 'Aluminium': 'Aluminium', 'Stahl': 'Staal', 'Innenradius $r_i$': 'Binnenstraal $r_i$',
+        'Mantel': 'Mantel', 'Größe': 'Grootheid', 'Formel und Wert': 'Formule en waarde',
+        'Grundfläche (Kreisring)': 'Grondvlak (cirkelring)', 'Außenmantel': 'Buitenmantel', 'Innenmantel': 'Binnenmantel',
+        'Oberfläche': 'Oppervlakte', 'Volumen': 'Inhoud', 'Grundfläche': 'Grondvlak',
+        'Der Mantel ist ein Rechteck: so breit wie der Umfang des Grundkreises, so hoch wie der Zylinder.':
+            'De mantel is een rechthoek: zo breed als de omtrek van de grondcirkel, zo hoog als de cilinder.',
+        'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':
+            'In de scheve projectie wordt de grondcirkel een platte ellips. Onzichtbare lijnen zijn gestippeld.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -92,6 +103,8 @@ window.BuchNL && BuchNL.add('os8', {
             'Elk blad bestaat uit twee cirkelbogen met straal $r$ van het middelpunt naar een punt op de cirkel. De punten verdelen de cirkel in '],
         ['Weil jedes Blatt $60^\\circ$ breit ist, bleiben bei weniger als 6 Blättern Lücken.', 'Omdat elk blad $60^\\circ$ breed is, blijven er bij minder dan 6 bladen gaten over.'],
         ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', 'Omdat elk blad $60^\\circ$ breed is, overlappen de bladen elkaar bij meer dan 6.'],
+        // zylinderos8: the mass row
+        ['Masse (Holz, $', 'Massa (hout, $'], ['Masse (Aluminium, $', 'Massa (aluminium, $'], ['Masse (Stahl, $', 'Massa (staal, $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -123,5 +136,8 @@ window.BuchNL && BuchNL.add('os8', {
         // rosetteos8
         [/Rosette mit (\d+) Blättern, mit dem Zirkel konstruiert/g, 'Rozet met $1 bladen, met de passer geconstrueerd'],
         [/ gleiche Teile von je \$([\d{},]+)\^\\circ\$\. /g, (m, d) => ' gelijke delen van elk $' + d + '^\\circ$. '],
+        // zylinderos8: the picture's label
+        [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) cm und der Höhe ([\d,]+) cm/g,
+            (m, k, r, h) => (k === 'Hohlzylinder' ? 'Holle cilinder' : 'Cilinder') + ' met straal ' + r + ' cm en hoogte ' + h + ' cm'],
     ]
 });
