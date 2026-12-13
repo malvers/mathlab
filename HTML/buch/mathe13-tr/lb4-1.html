@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 · Bölüm 4.1 · Evren ve örneklem | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Tahmin ve test, örneklem ortalaması ve örneklem varyansı. Bölüm 4.1, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 4.1 · ÖĞRENME ALANI 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 4.1 · ÖĞRENME ALANI 4 · KASIM</p>
+            <h1>Evren ve örneklem</h1>
+            <p class="b-hero-lead">Kimse bir tahmin yapmadan önce bütün seçmenlere sormaz. Kimse dolum miktarını kontrol etmek için her paketi açmaz. Bir <b>örneklem</b> alınır
+                ve ondan bütüne çıkarım yapılır. Bunun ne kadar iyi işlediği, örneklemin nasıl seçildiğine ve ne kadar büyük olduğuna bağlıdır.
+                Burada <b>çıkarımsal istatistik</b> başlıyor: olasılıklarla tahmin ve test.</p>
+            <div class="b-chips"><span class="b-chip">4 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">ÖRNEKLEMDEN BÜTÜNE</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.4" data-lo="6" data-hi="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>evren</b> ile <b>örneklemi</b> ayırt etmek ve örneklemlerin temsili olup olmadığını kontrol etmek</li>
+                <li><b>tahmin problemlerini</b> ve <b>test problemlerini</b> örnekler üzerinde birbirinden ayırmak</li>
+                <li><b>örneklem ortalamasını</b> ve <b>örneklem varyansını</b> hesaplamak</li>
+                <li>örneklem sonuçlarının ne kadar <b>dalgalandığını</b> ve örneklem büyüklüğünün bunu nasıl değiştirdiğini anlamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="20" data-ph="μ ="><p class="b-q-text">$X$, $n = 50$ ve $p = 0{,}4$ ile binom dağılımlı. $\mu$ kaçtır?</p><div class="b-sol"><p>$50 \cdot 0{,}4 = 20$</p></div></div>
+            <div class="b-q" data-ans="0,42" data-tol="0.0001" data-ph="Oran"><p class="b-q-text">Ankete katılan 1 000 kişiden 420'si katılıyor. Oran ondalık sayı olarak kaçtır?</p><div class="b-sol"><p>0,42</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Ortalama"><p class="b-q-text">2, 3, 5, 6 sayılarının ortalaması?</p><div class="b-sol"><p>$\tfrac{16}{4} = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">OKUL ANKETİ</div>
+            <div class="b-text"><p>Okulunuzdaki öğrencilerin kaçının okula bisikletle geldiğini öğrenmek istiyorsunuz.</p>
+                <ul><li>Kendi sınıfınıza sormanız yeter mi? Ya da sabah bisiklet parkında duran herkese?</li><li>İyi bir örneklemi nasıl seçerdiniz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ON PAKET</div>
+            <div class="b-text"><p>On adet 500 g'lık paket 498, 502, 500, 497, 503, 501, 499, 500, 504, 496 g geliyor.</p>
+                <ul><li>Ortalama ağırlık kaçtır? Değerler ne kadar dağılıyor?</li><li>Dolum makinesine güvenir miydiniz?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">TAHMİN Mİ, KARAR MI?</div>
+            <div class="b-text"><p>a) Seçmenlerin yüzde kaçı X partisine oy veriyor? b) Zar hileli mi? c) Yeni ilaç daha iyi etki ediyor mu?</p>
+                <ul><li>Hangi soru bir sayı, hangisi bir evet-hayır kararı istiyor?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Evren, örneklem, tahmin" data-toc-k="1" data-toc-short="1 Örneklem">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Evren, örneklem, tahmin ve test</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Rastgele seçilen 1 000 seçmenle yapılan bir ankette 420 kişi X partisine oy vereceğini söylüyor. Bütün nüfusta bu oran yüzde kaçtır?</p></div></div>
+            <div class="b-text"><p>En iyi tahmin, örneklem oranı $h = 0{,}42$'dir. Ama başka bir örneklem biraz farklı bir sonuç verirdi.
+                Bu tür sonuçların ne kadar dalgalandığı hesaplanabilir. $n = 1000$ için tipik sapma $\sqrt{\tfrac{0{,}42 \cdot 0{,}58}{1000}} \approx 0{,}016$, yani yaklaşık 1,6 yüzde puandır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TEMEL KAVRAMLAR</div>
+                <div class="b-text">
+                    <p><b>Evren</b>, hakkında bir şey öğrenmek istenen bütün nesnelerin kümesidir. <b>Örneklem</b> bunlardan yapılan bir seçimdir, büyüklüğü $n$'dir.</p>
+                    <p>Bir örneklem evreni iyi yansıtıyorsa <b>temsilidir</b>. En güvenlisi, her elemanın aynı şansa sahip olduğu <b>rastgele</b> bir seçimdir.</p>
+                    <p><b>Tahmin problemi:</b> bilinmeyen bir değeri (örneğin bir $p$ oranını) örneklemden belirlemek. <b>Test problemi:</b> $p$ hakkındaki bir varsayımı örneklemle sınamak ve karar vermek.</p>
+                    <p>Örneklem oranları $p$ etrafında $\sqrt{\tfrac{p(1-p)}{n}}$ standart sapmasıyla dağılır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yanlılık:</b> Yalnızca gönüllülere ya da yalnızca bir saatte soran, belirli gruplara ulaşamaz. Büyük bir örneklem buna karşı işe yaramaz.</p>
+            <p class="b-note"><b>Kök n:</b> Dört kat daha fazla katılımcı dağılımı yarıya indirir, tıpkı 12. sınıftaki binom dağılımında olduğu gibi.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİR EVRENDEN ÇOK SAYIDA ÖRNEKLEM</div>
+        <p class="b-help" style="margin:0 0 12px">$p$ ve $n$'yi ayarla ve çok sayıda örneklem çek. Her biri bir $h$ oranı verir. $h$ değerlerinin dağılımının ne kadar geniş olduğunu gözle, sonra $n$'yi büyüt.</p>
+        <div data-widget="stichprobe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · TEMSİLİ Mİ?</div>
+            <div class="b-text"><p>Bir gazete, şehrin yeni bisiklet yolu hakkındaki görüşünü öğrenmek istiyor ve okurlarına çevrimiçi oy verdiriyor. 2 400 oy, %70'i karşı. Bu anlamlı mı?</p></div>
+            <div class="b-sol"><p>Hayır. Yalnızca gazeteyi okuyan ve konuyla ilgilenen kişiler, çoğu zaman da özellikle kızgın olanlar cevap verir. Örneklem, büyüklüğüne rağmen <b>rastgele değildir</b>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · n NE KADAR BÜYÜK OLMALI?</div>
+            <div class="b-text"><p>$p = 0{,}5$ için bir örneklem oranının tipik dalgalanması $n = 100$ ve $n = 400$ için ne kadardır?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{100}} = 0{,}05$ ve $\sqrt{\tfrac{0{,}25}{400}} = 0{,}025$. <span class="b-res">Dört kat büyüklük, yarı dağılım.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Evreni ve örneklemi belirt: a) Bir fabrikada her saat 20 vida ölçülüyor. b) Seçimden önce 1 200 seçmen aranıyor.</p></div>
+            <div class="b-sol"><p>a) üretimdeki bütün vidalar / ölçülen 20 vida &nbsp; b) bütün seçmenler / aranan 1 200 kişi</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Tahmin problemi mi, test problemi mi? a) Zar hilesiz mi? b) Kusurlu parçaların oranı ne kadar? c) Yeni gübre işe yarıyor mu?</p></div>
+            <div class="b-sol"><p>a) test &nbsp; b) tahmin &nbsp; c) test</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>1 000 kişiyle yapılan bir ankette kişilerin %42'si X partisini söylüyor. Gerçek oranın büyük bir güvenle içinde bulunduğu bir aralık ver (iki katı standart sapma).</p></div>
+            <div class="b-sol"><p>$0{,}42 \pm 2 \cdot 0{,}016 = [0{,}389;\, 0{,}451]$, yani yaklaşık %39 ile %45 arası.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$p = 0{,}5$ için oranın standart sapmasının en fazla 1 yüzde puan olması için kaç kişiye sormak gerekir?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{n}} \le 0{,}01 \Rightarrow n \ge 2500$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,05" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">$p = 0{,}5$ ve $n = 100$ için oranın tipik dalgalanması?</p><div class="b-sol"><p>$0{,}05$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">10 000 katılımcılı bir çevrimiçi oylama …</p>
+            <div class="b-mc"><button>büyük olduğu için kesinlikle temsilidir</button><button>katılımcılar kendilerini seçtiği için çoğu zaman temsili değildir</button><button>rastgele bir örneklemden her zaman daha doğrudur</button></div>
+            <div class="b-sol"><p>Kendi kendini seçme, büyüklük ne olursa olsun yanlılık yaratır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Örneklem ortalaması ve varyansı" data-toc-k="2" data-toc-short="2 Ortalama">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Örneklem ortalaması ve örneklem varyansı</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>On paketin ortalaması tam 500 g. Ama sırayla 480 g ve 520 g dolduran bir makine de aynı ortalamaya sahip olurdu. Dağılım nasıl ölçülür?</p></div></div>
+            <div class="b-text"><p>12. sınıftaki rastgele değişkenlerde olduğu gibi: ortalamadan sapmaların kareleri yoluyla. Örneklemlerde bu sırada $n$ yerine $n - 1$'e bölünür,
+                çünkü ortalamanın kendisi de verilerden tahmin edilmiştir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÖRNEKLEM İSTATİSTİKLERİ</div>
+                <div class="b-text">
+                    <p><b>Örneklem ortalaması:</b> $\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$</p>
+                    <p><b>Örneklem varyansı:</b> $s^2 = \dfrac{1}{n - 1} \left((x_1 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2\right)$ &nbsp; · &nbsp; <b>standart sapma</b> $s = \sqrt{s^2}$</p>
+                    <p>$\bar{x}$ ve $s$, evrenin ortalaması $\mu$'yü ve standart sapması $\sigma$'yı tahmin eder.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesap makinesi:</b> Birçok hesap makinesi iki değeri de gösterir: $s_{n-1}$ (örneklem) ve $\sigma_n$ ($n$'ye bölerek). Örneklemler için $s_{n-1}$ alınır.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ON PAKET</div>
+            <div class="b-text"><p>498, 502, 500, 497, 503, 501, 499, 500, 504, 496 g için $\bar{x}$ ve $s$ değerlerini hesapla.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ g. Sapmalar $-2, 2, 0, -3, 3, 1, -1, 0, 4, -4$, kareler toplamı 60.
+                $s^2 = \tfrac{60}{9} \approx 6{,}67$, <span class="b-res">$s \approx 2{,}58$ g</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · İKİ MAKİNE</div>
+            <div class="b-text"><p>B makinesi 480, 520, 490, 510, 500 g dolduruyor. Örnek 3 ile karşılaştır.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ g, kareler toplamı $400 + 400 + 100 + 100 + 0 = 1000$, $s^2 = 250$, $s \approx 15{,}8$ g. Ortalama aynı, ama B altı kat daha fazla dağılıyor.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>12, 15, 11, 14, 13 ölçüm değerleri için $\bar{x}$ ve $s$ değerlerini hesapla.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 13$, kareler toplamı $1 + 4 + 4 + 1 + 0 = 10$, $s^2 = 2{,}5$, $s \approx 1{,}58$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bir zarın 40 atışında üst yüzdeki sayıların ortalaması 3,9 çıktı. Bu, hilesiz bir zar için olağan dışı mı? (Bir atışın $\sigma \approx 1{,}71$'dir, 40 atışın ortalamasınınki $\tfrac{1{,}71}{\sqrt{40}}$.)</p></div>
+            <div class="b-sol"><p>Ortalamanın standart sapması $\approx 0{,}27$. $3{,}9$, $3{,}5$'in $0{,}4$ üstündedir, yani yaklaşık 1,5 standart sapma: dikkat çekici, ama bir şüphe için yeterince olağan dışı değil.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$s^2$'de neden $n - 1$'e bölünür? Tek değerli bir örneklem üzerinde düşün.</p></div>
+            <div class="b-sol"><p>$n = 1$ ise $\bar{x} = x_1$ ve her sapma 0'dır. $n$'ye bölünürse varyans 0 çıkardı, sanki hiç dağılım yokmuş gibi. $n - 1 = 0$ ile $s^2$ hiç tanımlı değildir:
+                Tek bir değerden dağılım hakkında hiçbir şey söylenemez. Genel olarak $n - 1$, $\bar{x}$'in verilere gerçek $\mu$'den daha yakın olmasını dengeler.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="13" data-ph="x̄ ="><p class="b-q-text">12, 15, 11, 14, 13 sayılarının ortalaması?</p><div class="b-sol"><p>13</p></div></div>
+        <div class="b-q" data-ans="2,5" data-tol="0.0001" data-ph="s² ="><p class="b-q-text">12, 15, 11, 14, 13 değerlerinin örneklem varyansı?</p><div class="b-sol"><p>$\tfrac{10}{4} = 2{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Bir okul, öğrencilerin okul yemekhanesinden ne kadar memnun olduğunu öğrenmek istiyor. Örneklemi seçmenin iyi bir yolunu ve kötü bir yolunu anlat.</p></div>
+            <div class="b-sol"><p>İyi: öğrenci listesinden, bütün sınıf düzeylerinden rastgele seçmek. Kötü: yalnızca öğlen yemekhanede oturanlara sormak; memnun olmayanlar belki başka yerde yiyor.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>12. sınıfla ilişkilendir:</b> Solakların oranı yaklaşık %10'dur. 50 kişilik bir örneklemde kaç solak beklersin ve $\sigma$ kaçtır? 10 ya da daha fazla solak olma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$\mu = 5$, $\sigma = \sqrt{4{,}5} \approx 2{,}12$. $P(X \ge 10) \approx 0{,}025$: nadir, ama mümkün.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Tarihin en büyük yanılan anketi" data-toc-k="X" data-toc-short="1936">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">BÜYÜKLÜK RASTGELE SEÇİMİN YERİNİ TUTMAZ</span></div>
+    <h2>1936 seçimi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1936 ABD başkanlık seçiminden önce Literary Digest dergisi yaklaşık on milyon anket formu gönderdi, iki milyondan fazlası geri geldi. Tahminleri:
+                Rakip aday Alf Landon, Başkan Franklin D. Roosevelt'e karşı açık farkla kazanacak. Gerçekte Roosevelt büyük bir farkla kazandı.</p>
+            <p>Adresler başka kaynakların yanı sıra telefon rehberlerinden ve araç kayıtlarından alınmıştı; o zamanlar bunlar daha çok varlıklı insanlardı. Üstelik cevap verenler özellikle hükümetten memnun olmayanlardı.
+                Genç kamuoyu araştırmacısı George Gallup çok daha küçük ama daha özenle seçilmiş bir örneklemle doğru sonucu buldu ve bununla ünlendi.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Peverill Squire: Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly 52 (1), 1988.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>EVREN VE ÖRNEKLEM</h4><p>Temsili olması için rastgele seçilir.</p></div>
+        <div><p>Literary Digest 1936: büyük ama yanlı</p></div></div>
+    <div class="b-rueck"><div><h4>TAHMİN VE TEST</h4><p>Tahmin: bir sayı. Test: bir varsayım hakkında karar.</p></div>
+        <div><p>Seçim tahmini · hilesiz zar mı?</p></div></div>
+    <div class="b-rueck"><div><h4>ORANIN DAĞILIMI</h4><p>$\sqrt{\tfrac{p(1-p)}{n}}$; $n$ dört katına çıkarsa yarıya iner.</p></div>
+        <div><p>$n = 1000$, $p = 0{,}42$: 1,6 yüzde puan</p></div></div>
+    <div class="b-rueck"><div><h4>İSTATİSTİKLER</h4><p>$\bar{x}$ ve $s^2 = \tfrac{1}{n-1} \sum (x_i - \bar{x})^2$</p></div>
+        <div><p>Paketler: $\bar{x} = 500$ g, $s \approx 2{,}58$ g</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="2500" data-ph="n ="><p class="b-q-text">$p = 0{,}5$ için oranın dağılımının en fazla 0,01 olması için $n$ en az kaç olmalı?</p><div class="b-sol"><p>2500</p></div></div>
+            <div class="b-q" data-ans="500" data-ph="x̄ ="><p class="b-q-text">480, 520, 490, 510, 500 değerlerinin ortalaması?</p><div class="b-sol"><p>500</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="250" data-ph="s² ="><p class="b-q-text">480, 520, 490, 510, 500 değerlerinin örneklem varyansı?</p><div class="b-sol"><p>$\tfrac{1000}{4} = 250$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">“Yeni öğrenme yöntemi daha mı iyi?” sorusu …</p>
+                <div class="b-mc"><button>bir test problemidir</button><button>bir tahmin problemidir</button><button>hiç istatistiksel bir problem değildir</button></div>
+                <div class="b-sol"><p>Bir varsayım sınanıyor.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf · Saksonya Berufliches Gymnasium matematik öğretim programına göre öğrenme alanı 4.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+</body>
+</html>

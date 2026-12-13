@@ -59,6 +59,10 @@ window.BuchTR && BuchTR.add('stochastik', {
         'Genau $k$ Treffer:': 'Tam $k$ başarı:', 'Anzahl der Treffer': 'Başarı sayısı', 'Baumdiagramm einer Bernoulli-Kette': 'Bir Bernoulli dizisinin ağaç diyagramı',
         'Anzahl der Versuche $n$': 'Deneme sayısı $n$', 'Was wird berechnet?': 'Ne hesaplanıyor?', 'Histogramm der Binomialverteilung': 'Binom dağılımının histogramı',
         // book tr-3 mathe13-tr:
+        // stichprobe (lb4-1): Grundgesamtheit = evren, Stichprobe = örneklem, Stichprobenumfang = örneklem büyüklüğü, Anteil = oran
+        'Anteil in der Grundgesamtheit $p$': 'Evrendeki oran $p$', 'Stichprobenumfang $n$': 'Örneklem büyüklüğü $n$',
+        'Verteilung der relativen Häufigkeiten vieler Stichproben': 'Çok sayıda örneklemin göreli sıklıklarının dağılımı',
+        'Noch keine Stichprobe gezogen.': 'Henüz örneklem çekilmedi.',
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
@@ -106,6 +110,10 @@ window.BuchTR && BuchTR.add('stochastik', {
         ['$X$ ist binomialverteilt mit $n = ', '$X$ binom dağılımlıdır: $n = '], ['$ und $p = ', '$ ve $p = '],
         ['Erwartungswert $\\mu', 'Beklenen değer $\\mu'], [' · Standardabweichung $\\sigma', ' · Standart sapma $\\sigma'],
         // book tr-3 mathe13-tr:
+        // stichprobe (lb4-1)
+        ['Stichproben ziehen:', 'Örneklem çek:'], ['Noch keine Stichprobe gezogen.', 'Henüz örneklem çekilmedi.'], [' · letzte: $h = ', ' · sonuncusu: $h = '], ['$ (gold)', '$ (altın sarısı)'],
+        ['Mittelwert der $h$: $', '$h$ değerlerinin ortalaması: $'], ['$ · Standardabweichung der $h$: $', '$ · $h$ değerlerinin standart sapması: $'],
+        ['Theorie: $', 'Teori: $'], ['$. Viermal so großes $n$ halbiert die Streuung.', '$. Dört kat büyük $n$ dağılımı yarıya indirir.'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
@@ -155,6 +163,8 @@ window.BuchTR && BuchTR.add('stochastik', {
             .replace(/(font-weight:700">)([TN])(<\/text>)/g, (x, a, l, b) => a + (l === 'T' ? 'B' : "B'") + b)
             .replace(/(<text x="10" y="20">)([TN]+)(<\/text>)/g, (x, a, k, b) => a + k.replace(/[TN]/g, l => (l === 'T' ? 'B' : "B'")) + b)],
         // book tr-3 mathe13-tr:
+        // stichprobe: "5 Stichproben vom Umfang 50" → "50 büyüklüğünde 5 örneklem"
+        [/(\d{1,3}(?:[.\s   ]\d{3})*) Stichproben? vom Umfang (\d+)/g, '$2 büyüklüğünde $1 örneklem'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
