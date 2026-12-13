@@ -640,7 +640,38 @@ Terms the book adds go here.
 
 ## mathe9-nl (OS 9, block nl-18)
 
-Terms the book adds go here.
+Set by Zeeman (nl-18, 13.12.2026). Klas 3 vmbo-t level, notation and terms as mathegy9-nl (GY 9) and mathe7-nl (OS 7): × for the
+product in the pages and widgets, points `P(2, 3)` / `P(1,5; 2,25)`, percent `30%`, money `€ 20` (after a formula „euro”), solution
+set `V = \{-5, 5\}`, Pythagorean triples `(3, 4, 5)`. "Oberschule" / "Realschule" explained once on the start page (as mathe7-nl,
+klas 9 ≈ klas 3 vo). nl0 owner of **os9** (its helpers are empty: every os9 string is a widget string in nl-18). Labs „(in het Duits)”.
+
+- **Pythagoras, goniometrie (lb1-1 … lb1-3):** as mathegy9-nl: schuine zijde, rechthoekszijde, overstaande / aanliggende
+  rechthoekszijde, SOS CAS TOA (aside; Rückblick `\sin = \tfrac{O}{S}`, `\cos = \tfrac{A}{S}`, `\tan = \tfrac{O}{A}`), inverse toets
+  `\sin^{-1}`; Stützdreieck = hulpdriehoek, Zwölfknotenschnur = twaalfknopentouw, Seilspanner = touwspanners, Zoll = inch, Zollstock =
+  duimstok; Steigung in Prozent = hellingspercentage, Steigungswinkel = hellingshoek, Höhen- / Tiefenwinkel = hoogte- / dieptehoek,
+  Satteldach / First / Traufe / Sparren = zadeldak / nok / dakgoot / daksparren (dachos9 "Lengte dakspar", the whole roof area
+  "Dakoppervlak" through a rule tied to the markup, vektoren.js has "Dachfläche" = Dakvlak), Böschung = talud, Damm = dijk.
+- **Solids (lb2-1 … lb2-3):** G M O u stay (said once on lb2-1), Körperhöhe h = hoogte, Seitenhöhe h_s = apothema, Seitenkante s =
+  opstaande ribbe, Grundkante = ribbe van het grondvlak, Spitze S = top S; Kreiskegel = kegel, Mantellinie s = beschrijvende lijn
+  ("ook wel het apothema van de kegel", as the pyramidekegel widget says), Kreisausschnitt = cirkelsector, Kubikwurzel =
+  derdemachtswortel, Halbkugel = halve bol; zerlegen / ergänzen = verdelen / aanvullen, Bohrung = boorgat. In the os9 widgets
+  `V_Z` → `V_C` (cilinder), `V_K`, `h_K` (kegel) and `V_H` (halve bol) stay, `A_G` stays.
+- **Quadratics (lb3-1, lb3-2), the Dutch way as mathegy9-nl:** Normalparabel = standaardparabool, Scheitelpunkt S = top T,
+  nach oben / unten geöffnet = dalparabool / bergparabool, gestreckt / gestaucht = smaller (uitgerekt) / breder (ingedrukt);
+  `y = ax^2 + c` stays; the German Scheitelpunktform `y = (x + d)^2 + e`, `S(-d \mid e)` became the topvorm `y = (x - p)^2 + q`,
+  `T(p, q)`; the Normalform `y = x^2 + px + q` became the standaardvorm `y = x^2 + bx + c` (snijpunt `(0, c)`, top
+  `T(-\tfrac{b}{2}, c - (\tfrac{b}{2})^2)`), kwadraatafsplitsen; the p-q formula became the abc-formule with `D = b^2 - 4ac`
+  (all answers unchanged, every D recomputed), Vieta = som en product (`x_1 + x_2 = -b`, `x_1 x_2 = c`). Inhaltlich lösen =
+  oplossen zonder formule. **Widgets:** parabelos9 shows the forms `y = (x - p)^2 + q` and `y = x^2 + bx + c`; its d/e sliders keep
+  their values and are labelled "$d = -p$ (naar links als positief)", "$e = q$ (omhoog als positief)" (the lb3-1/lb3-2 help texts
+  say so); the p, q sliders of parabelos9 and quadglos9 are b, c (rule tied to the range rows); quadglos9 writes the abc-formule
+  with `a = 1` and the Dutch D (rule).
+- **Gulden snede (wb):** as mathegy9-nl (gulden snede, gulden getal Φ, gulden rechthoek, rij / getallen van Fibonacci, pentagram,
+  A4); bankpas, ansichtkaart A6.
+- **Statistics (lb4):** gemiddelde, mediaan, modus = centrummaten, spreidingsbreedte, uitschieter, absolute / relatieve frequentie,
+  staaf- / lijn- / cirkeldiagram, turflijst, lijst met waarnemingen, frequentietabel, suggestieve vraag, rozendiagram (Nightingale);
+  German school grades stay (said once: 1 is het best, 6 het slechtst).
+- Names: Lea → Lotte, Anna/Ben/Cem/Dana → Anouk/Bram/Cem/Daan (as diagramm7), Erik → Bram.
 
 ## mathe10-nl (OS 10, block nl-19)
 
