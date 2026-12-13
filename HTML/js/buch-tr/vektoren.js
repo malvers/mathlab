@@ -45,6 +45,10 @@ window.BuchTR && BuchTR.add('vektoren', {
         'Welche Fläche?': 'Hangi şekil?', 'Flächeneinheiten': 'birim kare',
         // lot3d (FOS 12, 1.4): presets
         'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\circ \\vec{x} = d$ içindeki $d$ sabiti',
+        // zentralprojektion (FOS 12, W): slider, help line, picture
+        'Abstand des Auges $a$': 'Gözün uzaklığı $a$', 'Horizont': 'Ufuk',
+        'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'V kaçış noktasını sürükle. Göz hizasında, ufkun üzerindedir.',
+        'Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt': 'Bir dikdörtgenler prizmasının ve bir direk sırasının kaçış noktalı merkezi izdüşümü',
         'Punkt über E': "E'nin üstünde bir nokta", 'Ursprung': 'Orijin', 'Punkt unter E': "E'nin altında bir nokta", 'Punkt in E': "E'de bir nokta",
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -115,7 +119,15 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · dikme doğrusu $l\\colon \\vec{x} = '], ['$l$ in $E$ einsetzen: $', "$l$'yi $E$'ye yerleştir: $"],
         ['$ · Lotfußpunkt $F(', '$ · dikme ayağı $F('], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · dikme ayağı olmadan: $\\dfrac{|'],
         ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', "$t = 0$: $P$ noktası düzlemin içindedir, uzaklığı $0$'dır."],
-        ['Abstand: $|\\vec{PF}| = ', 'Uzaklık: $|\\vec{PF}| = '], ['Spiegelpunkt: $t$ verdoppeln, $', "Yansıma noktası: $t$'yi iki katına çıkar, $"],
+        ['Abstand: $|\\vec{PF}| = ', 'Uzaklık: $|\\vec{PF}| = '],
+        // zentralprojektion (FOS 12, W): the switch and the result lines
+        [' Fluchtlinien zeigen', ' Kaçış çizgilerini göster'], ['Fluchtpunkt $V(', 'Kaçış noktası $V('],
+        [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · resim düzlemi prizmanın önünde, göz ondan $a = '], ['$ davor', '$ uzaklıkta'],
+        ['Alle Kanten, die in die Tiefe laufen, treffen sich in $V$. Kanten parallel zur Bildebene bleiben parallel und behalten ihr Verhältnis.',
+            "Derinliğe giden bütün kenarlar $V$'de buluşur. Resim düzlemine paralel kenarlar paralel kalır ve oranlarını korur."],
+        ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{',
+            '$z$ derinliğindeki bir direk $\\dfrac{a}{a + z}$ çarpanıyla görünür: $z = 8$ için öndekinin $\\dfrac{'],
+        ['$ so hoch wie vorn.', '$ katı yüksekliğinde.'], ['Spiegelpunkt: $t$ verdoppeln, $', "Yansıma noktası: $t$'yi iki katına çıkar, $"],
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     ],

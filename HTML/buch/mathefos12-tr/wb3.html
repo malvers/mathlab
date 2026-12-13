@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 12 · Bölüm S · CAS ile diferansiyel ve integral hesap | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="İki parametreli aileler, parçalı fonksiyonlar, regresyon, merkezi izdüşüme ileri bakış. Bölüm S, etkileşimli ders kitabı Matematik · Fachoberschule 12: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM S · SEÇMELİ ALAN 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM S · SEÇMELİ ALAN 3 · HAZİRAN</p>
+            <h1>CAS ile diferansiyel ve integral hesap</h1>
+            <p class="b-hero-lead">Sınavdan sonra hesap makinesi daha fazlasını yapabilir: Bir <b>bilgisayar cebiri sistemi</b> (CAS) türevi tam olarak alır, parametrelerle integral alır ve harfli denklemleri çözer.
+                Onunla ekonomiden iki parametreli aileleri, parça parça birleştirilmiş fonksiyonları ve ölçüm dizilerini <b>regresyonla</b> incelersin.
+                Analiz artık hesabı devredebildiği için düşünmeye zaman kalır: “En iyi” aslında ne demek?</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">GEOGEBRA CAS</span><span class="b-chip">PERSPEKTİFE İLERİ BAKIŞ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x<=50 ? 12*x-300 : 12*x-0.2*(x-50)^2-300"]' data-labels='["G"]' data-lat="[105]" data-x="0,120" data-y="-350,560" data-pts="[[80,480],[50,300]]" data-xl="x (adet)" data-yl="€" data-h="240" data-aria="50 adette kırık noktası ve 80 adette maksimumu olan parçalı kâr fonksiyonu"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir <b>CAS</b> ile tam olarak türev ve integral almak, parametreli denklemleri çözmek</li>
+                <li>ekonomiden ve teknikten bir ya da iki parametreli <b>fonksiyon ailelerini</b> incelemek</li>
+                <li><b>parçalı fonksiyonlarla</b> optimizasyon problemleri çözmek ve sonuçları amaca göre yorumlamak</li>
+                <li>ölçüm dizilerini <b>regresyonla</b> modellemek ve modelleri eleştirel olarak değerlendirmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="40" data-ph="x ="><p class="b-q-text">$G(x) = -0{,}02x^3 + 1{,}2x^2 - 200$: $x > 0$ için $G'(x) = 0$ nerededir?</p><div class="b-sol"><p>$-0{,}06x^2 + 2{,}4x = 0$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">$x \le 1$ için $f(x) = x^2$, $x > 1$ için $2x + a$. Hangi $a$ için $f$ süreklidir?</p><div class="b-sol"><p>$1 = 2 + a$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 12x$: Yerel minimum noktası nerededir?</p><div class="b-sol"><p>$3x^2 = 12$, $x = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Bir mum düzgün olarak kısalıyor. Hangi model uyar?</p><div class="b-mc"><button>doğrusal</button><button>ikinci dereceden</button><button>üstel</button></div><div class="b-sol"><p>Her saat aynı azalma</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA · GEOGEBRA İLE</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HARFLERLE HESAP YAPAN MAKİNE</div>
+            <div class="b-text"><p>GeoGebra'yı açın ve CAS görünümünü seçin. <code>f(x) := a*x^3 - b*x</code>, sonra <code>Derivative(f(x))</code> ve <code>Solve(Derivative(f(x)) = 0, x)</code> yazın.</p>
+                <ul><li>Makine ne veriyor? Hâlâ neye sizin karar vermeniz gerekiyor?</li><li>$a = 1$, $b = 12$ deneyin ve kafadan hesapla karşılaştırın.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">MİKTAR İNDİRİMİ</div>
+            <div class="b-text"><p>Bir firma bir parçayı tanesi 20 €'dan satıyor. 51. parçadan itibaren miktarla artan bir indirim veriyor.</p>
+                <ul><li>Geliri parça sayısına göre çizin. 50 parçada grafiğe ne oluyor?</li><li>Her parça ucuzlasa da daha çok satmak kârlı olabilir mi?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ÖLÇÜM DEĞERLERİNDEN GEÇEN BİR EĞRİ</div>
+            <div class="b-text"><p>Beş dakikada bir, bir fincan çayın sıcaklığını ve oda sıcaklığını ölçün.</p>
+                <ul><li>Farkı zamana göre çizin. Noktalar bir doğru, bir parabol ya da başka bir eğri üzerinde mi?</li><li>Hesap makinesine uygun bir eğri aratın. Ne kadar iyi uyuyor?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESYON DOĞRUSU</span><span class="b-lab-what">Noktalardan geçen en iyi doğru</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="CAS ve fonksiyon aileleri" data-toc-k="1" data-toc-short="1 CAS">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>CAS ile tam hesap: ekonomiden aileler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = ax^3 - bx$ için CAS, <code>Solve(Derivative(f(x)) = 0, x)</code> komutuna $x = \pm\sqrt{\tfrac{b}{3a}}$ ile cevap verir. Hesap bitti, düşünmek bitmedi:
+                $a, b > 0$ için iki ekstremum yeri vardır, $a > 0$ ve $b < 0$ için hiç yoktur. $a = 1$ ve $b = 12$ ile $\pm 2$'dedirler, yerel minimum noktası $D(2, -16)$'dır.</p></div></div>
+            <div class="b-text"><p>Bir <b>CAS</b> sayılar yerine ifadelerle hesap yapar: Türev alır, integral alır, çarpanlarına ayırır ve içinde parametre olsa bile denklemleri çözer. Bu, iki parametreli
+                aileleri ulaşılabilir kılar. Ekonomide bunlar örneğin satış fiyatı ve sabit maliyetlerdir: En iyi satış miktarı fiyata nasıl bağlıdır?</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · CAS İLE ÇALIŞMAK</div>
+                <div class="b-text">
+                    <p><b>GeoGebra CAS komutları:</b> <code>f(x) := …</code> tanımlar, <code>Derivative(f(x))</code>, <code>Integral(f(x), a, b)</code>, <code>Solve(denklem, x)</code>, <code>Factor(…)</code></p>
+                    <p><b>Maliyet, gelir, kâr:</b> $E(x) = p \cdot x$ olmak üzere $G(x) = E(x) - K(x)$. <b>Başabaş noktası</b> ve <b>kâr sınırı</b>: $G$'nin kökleri. <b>Maksimum kâr</b>: $G'(x) = 0$, yani $K'(x) = p$.</p>
+                    <p>CAS <b>bütün</b> parametreler için çözümler verir. Hangilerinin bağlam içinde anlamlı olduğuna sen karar verirsin.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tam ya da sayısal:</b> CAS 1,414 değil $\sqrt2$ yazar. <code>Numeric(…)</code> ya da ≈ ile ondalık sayıyı alırsın.</p>
+            <p class="b-note"><b>Marjinal maliyet:</b> Ekonomide $K'(x)$'e marjinal maliyet denir; ek bir parçanın maliyetidir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · MALİYET, GELİR VE KÂR</div>
+        <p class="b-help" style="margin:0 0 12px">Satış fiyatı $p$ parametredir. Başabaş noktasının, kâr sınırının ve maksimum kârın fiyatla nasıl kaydığını ve hangi fiyattan sonra üretimin hiç kârlı olmadığını izle.</p>
+        <div data-widget="gewinn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ PARAMETRELİ BİR AİLE</div>
+            <div class="b-text"><p>$a > 0$ olmak üzere $f_{a,b}(x) = ax^3 - bx$ ailesini ekstremum noktaları açısından incele.</p></div>
+            <div class="b-sol"><p>CAS: $f'(x) = 3ax^2 - b$, $x = \pm\sqrt{\tfrac{b}{3a}}$. $b > 0$ için bir yerel maksimum ve bir yerel minimum noktası, $b \le 0$ için ekstremum noktası yok.</p>
+                <p>$a = 1$, $b = 12$ için: <span class="b-res">$T(-2, 16)$, $D(2, -16)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · MAKSİMUM KÂR</div>
+            <div class="b-text"><p>$K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ (€ cinsinden), satış fiyatı parça başına 30 €. Başabaş noktasını, kâr sınırını ve maksimum kârı bul.</p></div>
+            <div class="b-sol"><p>$G(x) = 30x - K(x) = -0{,}02x^3 + 1{,}2x^2 - 200$. CAS ile kökler: yaklaşık 14,9 ve 56,9 parça.</p>
+                <p>$G'(x) = -0{,}06x^2 + 2{,}4x = 0$: <span class="b-res">40 parça, $G(40) = 440$ €</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>CAS ile $f(x) = ax^2 + bx + c$'nin türevini ve bir ilkel fonksiyonunu bul. Elle kontrol et.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2ax + b$, $F(x) = \tfrac{a}{3} x^3 + \tfrac{b}{2} x^2 + cx$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Örnek 2'de fiyat 40 €'ya çıkıyor. Şimdi kaç parça en büyük kârı getirir? Etkileşimli aracı kullan ve $K'(x) = 40$ ile kontrol et.</p></div>
+            <div class="b-sol"><p>$0{,}06x^2 - 2{,}4x + 30 = 40$: $x \approx 43{,}8$ parça, kâr yaklaşık 860 €'ya çıkar.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Örnek 2'de hangi $p$ fiyatları için kâr hiç mümkündür? Etkileşimli araçla dene ve gerekçelendir.</p></div>
+            <div class="b-sol"><p>Kâr, $K'(x) = p$ olan yerde en büyüktür. Yaklaşık 18 €'nun altında maksimum negatif olur: O zaman ne kadar satılırsa satılsın gelir maliyetleri hiç karşılamaz.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a > 0$ olmak üzere $f_{a}(x) = x^2 \mathrm{e}^{-ax}$. CAS ile ekstremum yerlerini $a$'ya bağlı olarak bul. Yerel maksimum noktaları hangi eğri üzerindedir?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = (2x - ax^2)\,\mathrm{e}^{-ax} = 0$: $x = 0$ (yerel minimum) ve $y = \tfrac{4}{a^2}\,\mathrm{e}^{-2}$ ile $x = \tfrac2a$ (yerel maksimum).
+                $a = \tfrac2x$ ile: $y = x^2\,\mathrm{e}^{-2}$, bir parabol.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir maliyet fonksiyonu, $F$ sabit maliyet olmak üzere $K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + F$ biçiminde. Hangi sabit maliyette 30 € fiyattaki maksimum kâr tam 0 € olur?</p></div>
+            <div class="b-sol"><p>Sabit maliyetler $G$'yi yalnızca aşağı öteler, maksimum 40 parçada kalır. $G(40) = 640 - F = 0$: <span class="b-res">$F = 640$ €</span>. Daha yüksek sabit maliyette firma her zaman zarar eder.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-16" data-ph="y ="><p class="b-q-text">$x^3 - 12x$'in yerel minimum noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$f(2) = 8 - 24$</p></div></div>
+        <div class="b-q" data-ans="440" data-ph="€"><p class="b-q-text">Örnek 2'deki en yüksek kâr ne kadardır?</p><div class="b-sol"><p>$G(40)$</p></div></div>
+        <div class="b-q" data-ans="640" data-ph="€"><p class="b-q-text">Hangi sabit maliyette bu en yüksek kâr tam 0 olur?</p><div class="b-sol"><p>$440 + 200$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Parçalı fonksiyonlar" data-toc-k="2" data-toc-short="2 Parçalar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">2,5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Parçalı fonksiyonlar ve açık uçlu optimizasyon</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>50 parçaya kadar her parça 20 € getirir, üstünde indirim var: $x \le 50$ için $E(x) = 20x$, $x > 50$ için $E(x) = 20x - 0{,}2(x - 50)^2$. Maliyet $K(x) = 8x + 300$.
+                Birinci parçada $12x - 300$ kârı 300 €'ya kadar artar. İkincisinde $G'(x) = 12 - 0{,}4(x - 50) = 0$, $x = 80$'de: Satış orada indirime rağmen daha fazla, <b>480 €</b> getirir.</p></div></div>
+            <div class="b-text"><p>Birçok olay farklı bölgelerde farklı yasalara uyar: tarifeler, indirimler, doğrulardan ve yaylardan oluşan yollar. Her parça ayrı incelenir
+                ve <b>birleşme noktaları</b> tek tek kontrol edilir. Çoğu zaman sorunun kendisi de açıktır: En büyük kâr, en büyük ciro ya da olabildiğince az malzeme, farklı cevapları olan farklı amaçlardır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · PARÇALI FONKSİYONLAR</div>
+                <div class="b-text">
+                    <p>$x_0$ birleşme noktasında <b>sürekli</b>: İki parça orada aynı fonksiyon değerini alır. <b>Kırıksız</b> (türevlenebilir): ayrıca aynı eğim.</p>
+                    <p><b>Optimizasyon problemleri:</b> Her parçada $f'(x) = 0$'ı çöz, yalnızca parçanın içindeki çözümleri tut, sonra birleşme noktalarını ve uçları karşılaştır.</p>
+                    <p><b>Açık uçlu sorular:</b> Önce amacı belirle, sonra optimize et, en sonda sonucu bağlam içinde değerlendir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>GeoGebra'da:</b> <code>G(x) := If(x &lt;= 50, 12x - 300, 12x - 0.2(x - 50)^2 - 300)</code> iki parçayı tek grafikte çizer.</p>
+            <p class="b-note"><b>Kırığa dikkat:</b> Bir kırık noktasında türev yoktur. Yine de orada, orijindeki $|x|$ gibi, bir ekstremum olabilir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · MİKTAR İNDİRİMİYLE KÂR</div>
+        <p class="b-help" style="margin:0 0 12px">50 parçanın solunda bir doğru, sağında bir parabol. 50 noktası maksimum değildir; maksimum ancak 80 parçadadır.</p>
+        <div data-widget="graph" data-fns='["x<=50 ? 12*x-300 : 12*x-0.2*(x-50)^2-300"]' data-labels='["G"]' data-lat="[105]" data-x="0,120" data-y="-350,560" data-pts="[[80,480],[50,300]]" data-xl="x (adet)" data-yl="€" data-h="280" data-aria="Bir doğru ve bir parabolden oluşan kâr fonksiyonu"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · KIRIKSIZ BİRLEŞTİRİLMİŞ</div>
+            <div class="b-text"><p>Bir kaydırağın profili $0 \le x \le 2$ için $f(x) = 0{,}5x^2$ ve $x > 2$ için $f(x) = 2x - 2$. Geçiş sürekli ve kırıksız mı?</p></div>
+            <div class="b-sol"><p>$x = 2$'de: $0{,}5 \cdot 4 = 2$ ve $2 \cdot 2 - 2 = 2$, sürekli. Eğimler: solda $f'(2) = 2$, sağda $2$.</p>
+                <p><span class="b-res">Sürekli ve kırıksız</span>: Doğru, parabolün 2'deki teğetidir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · EN İYİSİ NE?</div>
+            <div class="b-text"><p>Miktar indiriminde: Kaç parça en büyük <b>geliri</b>, kaç parça en büyük <b>kârı</b> getirir?</p></div>
+            <div class="b-sol"><p>Sağda gelir: $E'(x) = 20 - 0{,}4(x - 50) = 0$, $x = 100$'de, $E(100) = 1500$ €. Kâr: maksimum 80 parçada.</p>
+                <p><span class="b-res">En büyük gelir ve en büyük kâr farklı yerlerdedir.</span> Hangi amacın önemli olduğu bir karardır, hesap değil.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir cep telefonu tarifesi 5 GB'a kadar 10 €, üstünde her ek GB için 2 €. Maliyeti parçalı bir fonksiyon olarak yaz. Sürekli mi? Kırıksız mı?</p></div>
+            <div class="b-sol"><p>$x \le 5$ için $T(x) = 10$, $x > 5$ için $T(x) = 10 + 2(x - 5)$. Sürekli, ama kırıklı: solda eğim 0, sağda 2.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi $c$ için $x \le 2$'de $f(x) = x^2$ ve $x > 2$'de $f(x) = 4x + c$ süreklidir? O zaman $f$ kırıksız da mı?</p></div>
+            <div class="b-sol"><p>$4 = 8 + c$: $c = -4$. Eğimler $2 \cdot 2 = 4$ ve $4$: kırıksız da.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Miktar indiriminde sabit maliyetler 300 €'dan 500 €'ya çıkıyor. En iyi parça sayısı değişir mi? Kâr değişir mi?</p></div>
+            <div class="b-sol"><p>Parça sayısı 80 kalır, çünkü sabit maliyetler grafiği yalnızca aşağı öteler. Kâr 280 €'ya düşer.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>En tutumlu bir litrelik kutuda $h = 2r \approx 10{,}8$ cm'dir (2.4. bölüm). Gerçek kutular çoğu zaman daha dar ve daha yüksektir. Bunu açıklayabilecek üç amaç say.</p></div>
+            <div class="b-sol"><p>Örneğin: elde kolay tutulmak, rafta ve buzdolabında yer, etiket için yer, üst üste koyarken sağlamlık. Bu amaçlar için başka bir $r$ en iyisidir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir taksi 4 € açılış ücreti, ilk 10 km için km başına 2 €, her ek kilometre için 1,50 € alıyor. Bir kiralık araba 25 € artı km başına 0,80 €.
+            İki maliyeti yaz ve CAS ile kiralık arabanın hangi mesafeden sonra daha ucuz olduğunu bul.</p></div>
+            <div class="b-sol"><p>Taksi: $x \le 10$ için $4 + 2x$, $x > 10$ için $24 + 1{,}5(x - 10)$. Kiralık araba: $25 + 0{,}8x$. Birinci parçada $x = 17{,}5$'te eşit, parçanın içinde değil.
+                İkincisinde: $9 + 1{,}5x = 25 + 0{,}8x$, <span class="b-res">$x \approx 22{,}9$ km</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="80" data-ph="Adet"><p class="b-q-text">Miktar indirimiyle kâr hangi parça sayısında en büyüktür?</p><div class="b-sol"><p>$12 - 0{,}4(x - 50) = 0$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="c ="><p class="b-q-text">Hangi $c$ için $x^2$ ($x \le 2$), $4x + c$ ($x > 2$) ile sürekli birleşir?</p><div class="b-sol"><p>$4 = 8 + c$</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="Adet"><p class="b-q-text">Miktar indirimiyle gelir hangi parça sayısında en büyüktür?</p><div class="b-sol"><p>$20 - 0{,}4(x - 50) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Regresyon" data-toc-k="3" data-toc-short="3 Regresyon">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">2,5 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Regresyon: ölçüm değerlerinden fonksiyonlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir mum başta 20 cm uzunluğunda ve her saat ölçülüyor. Noktalar neredeyse bir doğru üzerinde. Doğrusal regresyon $y \approx -1{,}57x + 20{,}0$ verir.
+                $y = 0$'da mum bitmiştir: yaklaşık 12,7 saat sonra. Belirlilik katsayısı $R^2 \approx 0{,}9997$ şunu söyler: Doğru neredeyse kusursuz uyar.</p></div></div>
+            <div class="b-text"><p><b>Regresyonda</b> hesap makinesi, bir türün bütün fonksiyonları arasından ölçüm noktalarına en yakın olanı arar. Türü sen seçersin:
+                Yalnızca noktalara değil, bağlama da uymalıdır. Her model yalnızca ölçüm yapılan aralıkta geçerlidir. Onun çok ötesinde hesap yapmak risklidir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · REGRESYON</div>
+                <div class="b-text">
+                    <p><b>Model seçmek:</b> her adımda aynı değişim → doğrusal · her adımda aynı çarpan → üstel · fren mesafesi, atış, alan → ikinci dereceden</p>
+                    <p><b>Uyum iyiliği:</b> Belirlilik katsayısı $R^2$, 0 ile 1 arasındadır. 1'e ne kadar yakınsa model noktaları o kadar iyi anlatır.</p>
+                    <p><b>Sınırlar:</b> Ölçüm değerlerinin içinde ara değer kestirimi çoğu zaman güvenlidir, dışında dış değer kestirimi yalnızca dikkatle.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>GeoGebra'da:</b> Ölçüm değerlerini tabloya yaz, işaretle, “İki Değişkenli Regresyon Analizi” aracını seç, regresyon modelini belirle. Komutlar: <code>FitPoly</code>, <code>FitExp</code>.</p>
+            <p class="b-note"><b>İyi bir $R^2$ tek başına yetmez:</b> Yanlış bir model de ölçüm aralığında iyi uyabilir ve dışında tamamen yanılabilir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · REGRESYON</div>
+        <p class="b-help" style="margin:0 0 12px">Bir ölçüm dizisi ve bir model seç. Noktaları kaydırabilirsin. Muma, fren mesafesine, soğumaya hangi model uyar?</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · FREN MESAFESİ</div>
+            <div class="b-text"><p>30 ile 130 km/h arasındaki fren mesafesi ölçümleri etkileşimli araçta. Hangi model uyar? 150 km/h'teki fren mesafesini tahmin et.</p></div>
+            <div class="b-sol"><p>Fiziksel olarak fren mesafesi hızın karesiyle büyür: ikinci dereceden regresyon, yaklaşık $y \approx 0{,}0099x^2 + 0{,}013x - 0{,}27$.</p>
+                <p>150 km/h'te: <span class="b-res">yaklaşık 224 m</span>, ölçüm aralığının biraz ötesine bir dış değer kestirimi.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · ÇAY SOĞUYOR</div>
+            <div class="b-text"><p>Odayla sıcaklık farkı 70 °C idi, 5 dakika sonra 55 °C, 10 dakika sonra 42 °C ve böyle 30 dakikada 15 °C'ye kadar. Farkı modelle.</p></div>
+            <div class="b-sol"><p>Her 5 dakikada yaklaşık aynı çarpan: üstel, $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$.</p>
+                <p>45 dakika sonra <span class="b-res">hâlâ oda sıcaklığının yaklaşık 7 °C üstünde</span>. Çay, 4.2. bölümdeki kahveyle aynı yasaya göre soğur.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi modeli seçerdin? a) Sabit faiz oranlı hesap bakiyesi &nbsp; b) Sabit girişte bir deponun doluluk düzeyi &nbsp; c) Atılan bir topun yüksekliği</p></div>
+            <div class="b-sol"><p>a) üstel &nbsp; b) doğrusal &nbsp; c) ikinci dereceden</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Etkileşimli araçta mumu seç. Mum 10 cm uzunluktayken modele göre daha ne kadar yanar?</p></div>
+            <div class="b-sol"><p>$10 = -1{,}57x + 20$, $x \approx 6{,}4$ saatte. 12,7 saatteki sona kadar yaklaşık 6,4 saat kalır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Etkileşimli araçta fren mesafesini ve <b>doğrusal</b> modeli seç. Ne kadar iyi uyuyor? Neden yine de yanlış modeldir?</p></div>
+            <div class="b-sol"><p>$R^2$ oldukça yüksek, ama noktalar önce doğrunun üstünde, sonra altında, sonra yine üstünde: bir örüntü. Fiziksel olarak fren mesafesi kare ile büyür.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Dünya nüfusunu üstel modelle seç. 2050 için ne öngörüyor? Birleşmiş Milletler tahminleri neden belirgin biçimde daha düşük?</p></div>
+            <div class="b-sol"><p>Üstel model 10 milyarın çok üstünde bir değer verir. Ama büyüme hızı onlarca yıldır düşüyor, büyüme artık üstel değil. Tahminler daha ayrıntılı modeller kullanır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir topun 0,5 m, 1 m, 1,5 m ve 2 m yükseklikten düşme süresini kronometreyle ölç. CAS ile bir $h(t)$ fonksiyonu bul ve 2.1. bölümdeki $h = 5t^2$ ile karşılaştır.</p></div>
+            <div class="b-sol"><p>Orijinden geçen ikinci dereceden bir regresyon yaklaşık $h \approx 5t^2$ vermeli, daha doğrusu $g \approx 9{,}81$ m/s² olmak üzere $h = \tfrac{g}{2}t^2$. Durdururkenki tepki süresi ölçümü bozar.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="Saat"><p class="b-q-text">Doğrusal modele göre mum kaç saat sonra biter, virgülden sonra bir basamakla?</p><div class="b-sol"><p>$\tfrac{20{,}0}{1{,}57}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Soğumaya hangi model uyar?</p><div class="b-mc"><button>doğrusal</button><button>ikinci dereceden</button><button>üstel</button></div><div class="b-sol"><p>Her zaman adımında aynı çarpan</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$R^2 = 0{,}999$ şu demektir …</p><div class="b-mc"><button>Model bütün değerler için geçerlidir.</button><button>Model ölçüm noktalarını çok iyi anlatır.</button><button>Ölçüm hatasızdır.</button></div><div class="b-sol"><p>Yalnızca ölçülen noktalar hakkında bir ifade</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>CAS'a $\int_0^2 \left(ax^2 + 1\right)\mathrm{d}x$'i hesaplat. Hangi $a$ için integral 10'dur?</p></div>
+            <div class="b-sol"><p>$\tfrac{8a}{3} + 2 = 10$: $a = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>2.4. bölümle ilişkilendir:</b> Hangi $k$ için $y = kx$ doğrusu $f(x) = \mathrm{e}^x$ grafiğine teğettir? Değme noktasının koşullarını CAS ile çöz.</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^{x_0} = kx_0$ ve $\mathrm{e}^{x_0} = k$: Buradan $x_0 = 1$ ve $k = \mathrm{e}$. $y = \mathrm{e}\,x$ teğetini 4.2. bölümden biliyorsun.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.3. bölümle ilişkilendir:</b> CAS'a $(a, 1, 0)$ ile $(0, 1, a)$'nın vektörel çarpımını hesaplat. Hangi $a$ için paralelkenarın alanı 3 birim karedir?</p></div>
+            <div class="b-sol"><p>Uzunluğu $\sqrt{2a^2 + a^4}$ olan $(a, -a^2, a)$. $a^4 + 2a^2 = 9$: $a^2 = -1 + \sqrt{10}$, yani $a \approx \pm 1{,}47$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Küçük gruplar hâlinde kendi meslek alanınızdan, örneğin teknik, ekonomi ya da sağlıktan bir ölçüm dizisi sunun: veriler, model seçimi, regresyon, tahmin ve beş dakikada eleştirel bir değerlendirme.</p></div>
+            <div class="b-sol"><p>Dikkat edin: modelin bağlamdan gerekçelendirilmesi, $R^2$, örüntülü ya da örüntüsüz artıklar, geçerlilik aralığı, modelin dürüst bir sınırı.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Merkezi izdüşüm" data-toc-k="X" data-toc-short="Perspektif">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">SEÇMELİ ALAN 1'E İLERİ BAKIŞ · SANAT VE TEKNİK</span></div>
+    <h2>Merkezi izdüşüm: Perspektif nasıl icat edildi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1420 dolaylarında Floransalı mimar Filippo Brunelleschi, Floransa Vaftizhanesi'ni, izleyicilerin resmini bir delikten ve bir ayna yardımıyla gerçek binayla karşılaştırabileceği biçimde boyadı.
+                Derinliğe doğru giden bütün çizgiler bir noktada buluşuyordu. 1435'te Leon Battista Alberti yöntemi “De pictura” adlı kitabında anlattı: Resim, dünyaya bakılan bir penceredir.</p>
+            <p>Matematiksel olarak bu bir <b>merkezi izdüşümdür</b>: Her nokta, göze giden doğru üzerinde resim düzlemine aktarılır. Göz resim düzleminin $a$ kadar önündeyse, düzlemin $z$ kadar
+                arkasındaki bir cisim $\tfrac{a}{a + z}$ çarpanıyla küçülmüş görünür. Derinliğe giden kenarlar göz hizasındaki <b>kaçış noktasına</b>, ufka doğru koşar.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> L. B. Alberti, „De pictura“ (Resim üzerine), 1435. Brunelleschi'nin deneyi, biyografı Antonio Manetti'ye göre; genel bakış: Smarthistory, „Linear Perspective: Brunelleschi’s Experiment“.</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KAÇIŞ NOKTASI VE UFUK</div>
+        <div data-widget="zentralprojektion"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>CAS</h4><p>İfadeler ve parametrelerle tam hesap: <code>Derivative</code>, <code>Integral</code>, <code>Solve</code></p></div>
+        <div><p>$ax^3 - bx$: $x = \pm\sqrt{\tfrac{b}{3a}}$</p></div></div>
+    <div class="b-rueck"><div><h4>EKONOMİ</h4><p>$G = E - K$, kökler olarak başabaş noktası ve kâr sınırı, $K'(x) = p$'de maksimum</p></div>
+        <div><p>Fiyat 30 €: 40 parça, 440 €</p></div></div>
+    <div class="b-rueck"><div><h4>PARÇALAR</h4><p>Her parçayı ayrı incele, birleşme noktalarını süreklilik ve kırık açısından kontrol et.</p></div>
+        <div><p>2'de $0{,}5x^2$ ve $2x - 2$: kırıksız</p></div></div>
+    <div class="b-rueck"><div><h4>AÇIK UÇLU SORULAR</h4><p>Önce amacı belirle. En büyük gelir ve en büyük kâr farklı olabilir.</p></div>
+        <div><p>İndirim: gelir 100'de, kâr 80 parçada</p></div></div>
+    <div class="b-rueck"><div><h4>REGRESYON</h4><p>Bağlamdan model, $R^2$ ile uyum iyiliği, dış değer kestiriminde dikkat</p></div>
+        <div><p>Mum doğrusal, fren mesafesi ikinci dereceden, soğuma üstel</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$a = 1$ ve $b = 12$ için $ax^3 - bx$'in $x > 0$ olan ekstremum yeri nerededir?</p><div class="b-sol"><p>$\sqrt{12/3}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="a ="><p class="b-q-text">Hangi $a$ için $\int_0^2 (ax^2 + 1)\,\mathrm{d}x = 10$'dur?</p><div class="b-sol"><p>$\tfrac{8a}{3} = 8$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x \le 2$ için $x^2$ ve $x > 2$ için $4x - 4$, 2'de …</p><div class="b-mc"><button>süreksizdir.</button><button>sürekli ve kırıksızdır.</button><button>sürekli ama kırıklıdır.</button></div><div class="b-sol"><p>Aynı değer 4, aynı eğim 4</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="480" data-ph="€"><p class="b-q-text">Miktar indiriminde en büyük kâr ne kadardır?</p><div class="b-sol"><p>$G(80) = 960 - 180 - 300$</p></div></div>
+            <div class="b-q" data-ans="22,9" data-tol="0.05" data-ph="km"><p class="b-q-text">Kiralık araba kaç kilometreden sonra taksiden daha ucuzdur, virgülden sonra bir basamakla?</p><div class="b-sol"><p>$9 + 1{,}5x = 25 + 0{,}8x$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.01" data-ph="Çarpan"><p class="b-q-text">Göz resim düzleminin 8 m önünde: Düzlemin 8 m arkasındaki bir direk hangi çarpanla görünür?</p><div class="b-sol"><p>$\tfrac{8}{8 + 8}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-cas1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CAS I</span><span class="b-lab-what">CAS ile aileler ve optimizasyon problemleri</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-cas2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CAS II</span><span class="b-lab-what">Açık uçlu optimizasyon ve regresyon</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-zentralprojektion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MERKEZİ İZDÜŞÜM</span><span class="b-lab-what">Sanatta ve teknikte kaçış noktaları</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-jahresabschluss.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">YIL SONU</span><span class="b-lab-what">Matematik oyunları ve bilmeceler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 12. sınıf · Saksonya Fachoberschule matematik öğretim programına göre seçmeli alan 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+</body>
+</html>
