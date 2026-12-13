@@ -36,6 +36,19 @@ window.BuchNL && BuchNL.add('gy5', {
         'hinten': 'achter', 'oben': 'boven', 'vorn': 'voor', 'unten': 'onder', 'links': 'links', 'rechts': 'rechts',
         'Gegenüberliegende Flächen haben dieselbe Farbe: Sie sind gleich groß.': 'Tegenover elkaar liggende vlakken hebben dezelfde kleur: ze zijn even groot.',
         'Alle Kanten gleich lang: ein Würfel.': 'Alle ribben even lang: een kubus.',
+        // sieb5: de zeef van Eratosthenes, wegstrepen, ontbinding in priemfactoren
+        'Nächster Schritt': 'Volgende stap', 'Von vorn': 'Opnieuw',
+        'Tippe auf eine Zahl: Du siehst alle ihre Teiler und ihre Zerlegung in Primfaktoren.': 'Tik op een getal: je ziet al zijn delers en zijn ontbinding in priemfactoren.',
+        'Starte das Sieb mit „Nächster Schritt“.': 'Start de zeef met „Volgende stap”.',
+        'Die 1 ist <b>keine Primzahl</b>: Sie hat nur einen einzigen Teiler.': '1 is <b>geen priemgetal</b>: het heeft maar één deler.',
+        'Die 2 ist die erste Primzahl. Alle ihre Vielfachen 4, 6, 8, … sind gestrichen.': '2 is het eerste priemgetal. Al zijn veelvouden 4, 6, 8, … zijn weggestreept.',
+        'Die 3 ist die nächste Primzahl. Ihre Vielfachen 6, 9, 12, … sind gestrichen.': '3 is het volgende priemgetal. Zijn veelvouden 6, 9, 12, … zijn weggestreept.',
+        'Die 5 ist die nächste Primzahl. Gestrichen: 10, 15, 20, …': '5 is het volgende priemgetal. Weggestreept: 10, 15, 20, …',
+        'Die 7 ist die nächste Primzahl. Neu gestrichen: 49, 77, 91 und die anderen Vielfachen.': '7 is het volgende priemgetal. Nieuw weggestreept: 49, 77, 91 en de andere veelvouden.',
+        'Fertig! Die nächste Zahl wäre 11, aber 11 · 11 = 121 liegt schon über 100. Alle übrigen Zahlen sind <b>Primzahlen</b>: Es sind 25 Stück.':
+            'Klaar! Het volgende getal zou 11 zijn, maar 11 × 11 = 121 ligt al boven 100. Alle overgebleven getallen zijn <b>priemgetallen</b>: het zijn er 25.',
+        'Die 1 hat nur sich selbst als Teiler.': '1 heeft alleen zichzelf als deler.',
+        'Zerlegung in Primfaktoren': 'Ontbinding in priemfactoren',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -108,5 +121,8 @@ window.BuchNL && BuchNL.add('gy5', {
         // quader5: the aria label, the layers of unit cubes (after the nl0 rule: "3 × 3")
         [/^Quader (\d+) mal (\d+) mal (\d+)$/, 'Balk van $1 bij $2 bij $3'],
         [/(\d+) Schicht(?:en)? mit je (\d+) [·×] (\d+) = (\d+) Würfeln\./g, (m, c, a, b, n) => c + (c === '1' ? ' laag van ' : ' lagen van elk ') + a + ' × ' + b + ' = ' + n + ' kubusjes.'],
+        // sieb5: the divisors of the tapped number, "N is een priemgetal"
+        [/<b>Teiler von (\d+):<\/b> (.*?) \((\d+) Stück\)/, (m, n, l, k) => '<b>Delers van ' + n + ':</b> ' + l + ' (' + k + (k === '1' ? ' deler' : ' delers') + ')'],
+        [/(\d+) ist eine Primzahl<\/span>: genau zwei Teiler, 1 und (\d+)\./, '$1 is een priemgetal</span>: precies twee delers, 1 en $2.'],
     ]
 });
