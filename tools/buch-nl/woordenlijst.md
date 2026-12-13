@@ -644,7 +644,36 @@ Terms the book adds go here.
 
 ## mathe10-nl (OS 10, block nl-19)
 
-Terms the book adds go here.
+Set by Kamerlingh (nl-19, 13.12.2026). Examenjaar of the Realschule-leerweg (klas 10, compared on the start page with vmbo-t 4 / the
+former mavo; Abschlussprüfung = eindexamen, Realschulabschluss explained once). Notation as the BLF pages of pruefung-nl (nl-24b):
+× for the product in the pages (also in `\tfrac{8 + 4}{2} \times 5`, `2ab \times \cos \gamma`), but no sign in sine formulas
+(`325 \sin(100\pi t)`); points `(3, 18)` / `(0,5; 4)`, percent `30%`, money `€ 4` and „… euro” after a formula, data-ph "euro".
+Wahlpflichtbereich 3 = **Keuzedeel** (`k: 'K'`, as the OS 5–7 books). nl0 owner of **os10** (its helpers: the materials of stumpfos10
+and the four social insurances of lohnos10). Labs translated, „(in het Duits)”. Names: Lea → Lotte, Anna → Anouk, Ben → Bram.
+
+- **Triangles (lb1-1 … lb1-3):** as mathegy9/10-nl: overstaande / aanliggende / schuine zijde (SOS CAS TOA, rueckblick `O : S`),
+  sinusregel / cosinusregel, WSW/SWW/SsW/SSS/SWS = HZH/ZHH/ZZH/ZZZ/ZHZ, Hilfslinie = hulplijn, Steigung = hellingspercentage,
+  Neigungswinkel = hellingshoek, huis van de vierhoeken, Drachenviereck = vlieger, Raute = ruit, Bestimmungsdreieck = „n gelijke
+  driehoeken”, Umkreisradius = straal van de omgeschreven cirkel, Mittelpunktswinkel = middelpuntshoek, Grundstück = perceel.
+- **Functions (lb2-1 … lb2-3):** Potenzfunktion = machtsfunctie, Hyperbel = hyperbool, Normalparabel = standaardparabool, strecken /
+  stauchen = uitrekken / indrukken; exponential `y = b \times g^x` (beginwaarde b, groeifactor g; German `y = c \cdot a^x` named once on
+  lb2-2; the widget wachstumsmodell keeps q, said on the page); sine `y = b \sin(cx)` with amplitude `|b|`, periode `2\pi/c` – the
+  Dutch letters of the sinus widget (`a + b\sin(c(x - d))`), the German `a \cdot \sin(b \cdot x)` named once on lb2-3; Bogenmaß =
+  radialen, Mittelwert of the tide = evenwichtsstand, Funktionsklassen = soorten functies.
+- **Chance (lb3):** Zufallsgröße = toevalsvariabele, Wahrscheinlichkeitsverteilung = kansverdeling, Erwartungswert = verwachtingswaarde,
+  faires Spiel = eerlijk spel, Gewinnchance / Gewinnerwartung = winstkans / verwachte winst, Pasch = dubbel, Urne = vaas,
+  in Reihe / parallel = in serie / parallel, Gesetz der großen Zahlen = wet van de grote aantallen.
+- **Money (lb4-1):** the German payslip stays German in content (said once): Bruttolohn / Nettolohn = brutoloon / nettoloon, Lohnsteuer =
+  loonbelasting, Sozialabgaben = sociale premies, Arbeitgeberanteil = werkgeversdeel, Renten-/Kranken-/Pflege-/Arbeitslosenversicherung =
+  pensioen-/ziektekosten-/verzekering langdurige zorg/werkloosheidsverzekering; Haushaltsplan = huishoudbudget, Ratenkauf = kopen op
+  afbetaling, Dispo = rood staan, Ratenkredit = persoonlijke lening, effektiver Jahreszins = effectieve rente per jaar, Schuldenfalle =
+  schuldenval, Schuldnerberatung = schuldhulpverlening; K, Z, p stay (said once), Zinsjahr 365 days as the German text.
+- **Solids (lb4-2):** Kegelstumpf / Pyramidenstumpf = afgeknotte kegel / afgeknotte piramide (widget „Straal grondvlak $R$”, „Ribbe
+  bovenvlak $a_2$”), Mantellinie = apothema `s` (as gleichungen.js and mathegy10-nl), Seitenhöhe = apothema, Körperhöhe = hoogte,
+  Spitzkörper = piramides en kegels, Zerlegungsprinzip = splitsen; G, M, O, V stay (said once on lb4-2).
+- **Problem solving, surveying (lb4-3, wb):** Problemlösen = probleemoplossen (begrijpen, plannen, rekenen, controleren, antwoorden),
+  Fermi-Frage = Fermi-vraag, Grundgebühr = vast bedrag / starttarief, Försterdreieck = boswachtersdriehoek, Daumensprung = duimsprong,
+  Peilstab = peilstok, Messrad = meetwiel, Standlinie = basislijn, Nivellieren / Messlatte = waterpassen / meetbaak, Strahlensatz = snavelfiguur.
 
 ## mathegy10-nl (GY 10, block nl-20)
 
