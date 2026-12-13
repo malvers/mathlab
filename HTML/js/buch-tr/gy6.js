@@ -146,6 +146,10 @@ window.BuchTR && BuchTR.add('gy6', {
             '<b>Dörtgen</b> en alttadır: Yalnızca dört köşeye ve dört kenara ihtiyacı vardır, başka hiçbir şeye.',
         'Tipp auf ein Viereck im Haus. Was weiter unten steht, ist allgemeiner, was weiter oben steht, hat mehr Eigenschaften.':
             'Evdeki bir dörtgene dokun. Aşağıda olan daha geneldir, yukarıda olanın daha çok özelliği vardır.',
+        // prisma6 (eğik görünüm = Schrägbild, açınım = Netz; G taban alanı stays, M → A_y, O → A, u → Ç as in sözlük tr-1)
+        'Dreiecksprisma': 'Üçgen prizma', 'Quader': 'Dikdörtgenler prizması', 'Trapezprisma': 'Yamuk prizma', 'Sechseckprisma': 'Altıgen prizma',
+        'Schrägbild': 'Eğik görünüm', 'Netz': 'Açınım', 'Prisma': 'Prizma',
+        'Grundkante $a$': 'Taban ayrıtı $a$', 'Höhe $h$ des Prismas': 'Prizmanın yüksekliği $h$',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -260,6 +264,13 @@ window.BuchTR && BuchTR.add('gy6', {
         ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.', 'Üçgenin bir kopyası bir kenarın orta noktası etrafında döner. İkisi birlikte bir paralelkenar oluşturur. Üçgen bunun yarısıdır.'],
         ['Eine Kopie des Trapezes dreht sich um die Mitte eines Schenkels. Zusammen ergeben beide ein Parallelogramm mit der Grundseite $a + c$.', 'Yamuğun bir kopyası bir yan kenarın orta noktası etrafında döner. İkisi birlikte tabanı $a + c$ olan bir paralelkenar oluşturur.'],
         ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.', 'Deltoiddeki dört üçgen dışarı doğru açılır. İki köşegenden oluşan dikdörtgenin tam yarısını doldururlar.'],
+        // prisma6: the three result lines with the Turkish letters, the explanations
+        ['Grundfläche $G ', 'Taban alanı $G '], ['\\,\\text{cm}^2$, Umfang der Grundfläche $u ', '\\,\\text{cm}^2$, tabanın çevresi $\\text{Ç} '],
+        ['Mantel $M = u \\cdot h ', 'Yanal alan $A_y = \\text{Ç} \\cdot h '], ['Oberfläche $O = 2 \\cdot G + M ', 'Yüzey alanı $A = 2 \\cdot G + A_y '], ['Volumen $V = ', 'Hacim $V = '],
+        ['Kavalierperspektive: Die Grundfläche liegt vorn in wahrer Größe. Die Kanten nach hinten laufen unter $45^\\circ$ und sind halb so lang. Verdeckte Kanten sind gestrichelt.',
+            'Kavalye perspektifi: Taban önde gerçek büyüklüğündedir. Arkaya giden ayrıtlar $45^\\circ$ eğimlidir ve yarı uzunluktadır. Görünmeyen ayrıtlar kesiklidir.'],
+        ['Das Netz besteht aus den beiden Grundflächen und dem Mantel. Der Mantel ist ein Rechteck: so breit wie der Umfang $u$, so hoch wie $h$.',
+            'Açınım iki tabandan ve yanal yüzeyden oluşur. Yanal yüzey bir dikdörtgendir: genişliği $\\text{Ç}$ çevresi, yüksekliği $h$ kadardır.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -321,5 +332,13 @@ window.BuchTR && BuchTR.add('gy6', {
             L[L.length - 1] = cop(L[L.length - 1]);
             return 'Her <b>' + (N[s] || s) + '</b> aynı zamanda ' + (L.length > 1 ? L.slice(0, -1).join(', ') + ' ve ' + L[L.length - 1] : L[0]) + '.</p>';
         }],
+        // prisma6: the names in the two pictures' labels ("Netz des Quaders" - the genitive s is part of the source), the lateral area A_y in the net
+        [/(Dreiecksprisma|Quader|Trapezprisma|Sechseckprisma) im Schrägbild: Grundfläche vorn in wahrer Größe, Tiefe unter 45 Grad und halb so lang/g, (m, k) =>
+            ({ 'Dreiecksprisma': 'Üçgen prizma', 'Quader': 'Dikdörtgenler prizması', 'Trapezprisma': 'Yamuk prizma', 'Sechseckprisma': 'Altıgen prizma' })[k] +
+            ' eğik görünümde: taban önde gerçek büyüklükte, derinlik 45 derece eğimle ve yarı uzunlukta'],
+        [/Netz des (Dreiecksprisma|Quader|Trapezprisma|Sechseckprisma)s: zwei Grundflächen und der Mantel aus Rechtecken/g, (m, k) =>
+            ({ 'Dreiecksprisma': 'Üçgen prizmanın', 'Quader': 'Dikdörtgenler prizmasının', 'Trapezprisma': 'Yamuk prizmanın', 'Sechseckprisma': 'Altıgen prizmanın' })[k] +
+            ' açınımı: iki taban ve dikdörtgenlerden oluşan yanal yüzey'],
+        [/(<text class="g-area"[^>]*>)M(<\/text>)/g, '$1A<tspan font-size="70%" dy="4">y</tspan>$2'],
     ]
 });
