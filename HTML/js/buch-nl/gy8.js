@@ -55,7 +55,7 @@ window.BuchNL && BuchNL.add('gy8', {
         // streckung8 (vermenigvuldiging met centrum O en factor k: the centre Z is O, rules below)
         'Streckfaktor $k$': 'Factor $k$', 'Original': 'Origineel', 'Verhältnis': 'Verhouding', 'Winkel bei $A$': 'Hoek bij $A$', 'gleich': 'gelijk', 'Fläche': 'Oppervlakte',
         'Zieh an $Z$, $A$, $B$ und $C$. Die gestrichelten Strahlen beginnen in $Z$ und gehen durch Punkt und Bildpunkt.':
-            'Sleep aan $O$, $A$, $B$ en $C$. De gestippelde halve lijnen beginnen in $O$ en gaan door elk punt en zijn beeldpunt.',
+            'Versleep $O$, $A$, $B$ en $C$. De gestippelde halve lijnen beginnen in $O$ en gaan door elk punt en zijn beeldpunt.',
         // aehnlich8 (the verdicts with k: rules below; the table head "Seiten­verhältnis" has a soft hyphen)
         'Ein Beispiel zeigen': 'Laat een voorbeeld zien', 'gegeben': 'gegeven', 'dein Dreieck': 'jouw driehoek',
         'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': 'Een gegeven driehoek en een tweede driehoek om te vergelijken',
