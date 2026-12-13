@@ -13,14 +13,56 @@
 window.BuchTR && BuchTR.add('gy6', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
+        // titelbildgy6 (the cover of GY 6)
+        'Titelbild: ein Kreis mit drei farbigen Achteln, die Primzahlen bis 30 als leuchtende Punkte, ein Dreieck mit seinen drei Winkeln und der Parallelen durch die Spitze, ein Dreiecksprisma im Schrägbild':
+            'Kapak resmi: üç sekizi renkli bir daire, parlayan noktalar hâlinde 30\'a kadar asal sayılar, üç açısı ve tepesinden geçen paralel doğrusuyla bir üçgen, eğik görünümde bir üçgen prizma',
         // book tr-10 mathegy6-tr:
+        // bruchbild6: pay, payda; "ondalık gösterim" for the German Dezimalzahl (MEB)
+        'Zähler': 'Pay', 'Nenner': 'Payda', 'Kreis': 'Daire', 'Streifen': 'Şerit', 'Bild': 'Resim',
+        'Der Bruch ist eine natürliche Zahl.': 'Kesir bir doğal sayıdır.',
+        'Zähler kleiner': 'Pay küçülsün', 'Zähler größer': 'Pay büyüsün', 'Nenner kleiner': 'Payda küçülsün', 'Nenner größer': 'Payda büyüsün',
+        // mengen6: ℕ (with 0, as in Turkish schools) and ℚ⁺ "kesirli sayılar"; the reasons of the twelve numbers
+        'Mengendiagramm: die natürlichen Zahlen liegen innerhalb der gebrochenen Zahlen': 'Venn şeması: doğal sayılar kesirli sayıların içinde yer alır',
+        'Richtig.': 'Doğru.', 'Noch nicht.': 'Henüz değil.', 'Noch einmal': 'Bir daha',
+        'Rechne den Wert aus: Ist das eine ganze Zahl ohne Rest?': 'Değerini hesapla: Bu kalansız bir tam sayı mı?',
+        'Liegt die Zahl vielleicht zwischen zwei natürlichen Zahlen?': 'Sayı acaba iki doğal sayının arasında mı?',
+        'in $\\mathbb{N}$ (und damit auch in $\\mathbb{Q}^+$)': '$\\mathbb{N}$ kümesinde (dolayısıyla $\\mathbb{Q}^+$ kümesinde de)',
+        'nur in $\\mathbb{Q}^+$': 'yalnızca $\\mathbb{Q}^+$ kümesinde',
+        '5 ist eine natürliche Zahl, und jede natürliche Zahl ist auch eine gebrochene Zahl: $5 = \\tfrac51$.':
+            '5 bir doğal sayıdır ve her doğal sayı aynı zamanda bir kesirli sayıdır: $5 = \\tfrac51$.',
+        '$\\tfrac34$ liegt zwischen 0 und 1. Das ist keine natürliche Zahl.': '$\\tfrac34$, 0 ile 1 arasındadır. Bu bir doğal sayı değildir.',
+        '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0{,}5 = \\tfrac12$, 0 ile 1 arasındadır.',
+        '$\\tfrac{12}{4} = 3$. Der Bruch sieht nur anders aus als die 3.': '$\\tfrac{12}{4} = 3$. Kesir yalnızca 3\'ten farklı görünür.',
+        'In der Schule zählt die 0 zu den natürlichen Zahlen.': 'Okulda 0 doğal sayılara dahildir.',
+        '$2{,}5$ liegt zwischen 2 und 3.': '$2{,}5$, 2 ile 3 arasındadır.',
+        '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0{,}\\overline{3}$, 0 ile 1 arasındadır.',
+        '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4{,}0 = 4$. Virgülden sonraki sıfır hiçbir şeyi değiştirmez.',
+        '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$, 4 ile 5 arasındadır.',
+        '$\\mathbb{N}$: die natürlichen Zahlen $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: die gebrochenen Zahlen, also alle Zahlen, die man als Bruch $\\tfrac{p}{q}$ schreiben kann.<br>Jede natürliche Zahl ist auch eine gebrochene Zahl: $\\mathbb{N} \\subset \\mathbb{Q}^+$.':
+            '$\\mathbb{N}$: doğal sayılar $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: kesirli sayılar, yani $\\tfrac{p}{q}$ kesri olarak yazılabilen bütün sayılar.<br>Her doğal sayı aynı zamanda bir kesirli sayıdır: $\\mathbb{N} \\subset \\mathbb{Q}^+$.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book tr-10 mathegy6-tr:
+        // bruchbild6
+        ['Bruch: $', 'Kesir: $'], ['Dezimalzahl: $', 'Ondalık gösterim: $'], ['Prozent: $', 'Yüzde: $'],
+        ['Der gekürzte Nenner ', 'Sadeleşmiş payda '],
+        [' hat nur die Primfaktoren 2 und 5. Erweitern mit $', ' yalnızca 2 ve 5 asal çarpanlarına sahiptir. Genişletme sayısı: $'],
+        ['. Die Dezimalzahl <b>bricht ab</b>.', '. Ondalık gösterim <b>sonludur</b>.'],
+        [' enthält den Primfaktor $', ', $'],
+        ['$. Auf 10, 100, 1000 … kann man nicht erweitern: Die Dezimalzahl ist <b>periodisch</b>.', '$ asal çarpanını içerir. Payda 10, 100, 1000 … yapılamaz: Ondalık gösterim <b>devirlidir</b>.'],
+        // mengen6: "$5 \\in \\mathbb{Q}^+$ und $5 \\in \\mathbb{N}$", "…, aber $x \\notin \\mathbb{N}$"
+        ['$ und $', '$ ve $'], [', aber $', ', ama $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-10 mathegy6-tr:
+        // bruchbild6: the picture's name and the sentence for zero parts
+        [/Bild des Bruches (\d+) durch (\d+)/g, '$1/$2 kesrinin resmi'],
+        [/Null Teile von (\d+) sind nichts: \$0\$\./g, '$1 parçanın sıfırı hiçbir şeydir: $$0$$.'],
+        // mengen6: the question and the end
+        [/Zahl (\d+) von (\d+): Wohin gehört <b>/g, 'Sayı $1 / $2: Nereye ait <b>'],
+        [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig\./g, 'Bütün sayılar yerleştirildi, $2 sayıdan $1 tanesi ilk denemede doğru.'],
+        [/Alle Zahlen sind einsortiert\./g, 'Bütün sayılar yerleştirildi.'],
     ]
 });
