@@ -59,6 +59,15 @@ window.BuchNL && BuchNL.add('os8', {
             'De mantel is een rechthoek: zo breed als de omtrek van de grondcirkel, zo hoog als de cilinder.',
         'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':
             'In de scheve projectie wordt de grondcirkel een platte ellips. Onzichtbare lijnen zijn gestippeld.',
+        // zaehlenos8 (Zählprinzip = vermenigvuldigingsregel as gy8; the persons are the letters A, B, C …)
+        'Anordnungen': 'Volgordes', 'Zählprinzip': 'Vermenigvuldigingsregel', 'Art': 'Soort', 'Anzahl der Personen $n$': 'Aantal personen $n$',
+        'Zahlenschloss': 'Cijferslot', 'Menü': 'Menu', 'Outfit': 'Outfit', 'Kombinationen': 'combinaties', 'Menüs': 'menu’s', 'Outfits': 'outfits',
+        '1. Ring': '1e ring', '2. Ring': '2e ring', '3. Ring': '3e ring',
+        'Vorspeise': 'Voorgerecht', 'Hauptgericht': 'Hoofdgerecht', 'Nachtisch': 'Nagerecht', 'T-Shirt': 'T-shirt', 'Hose': 'Broek', 'Schuhe': 'Schoenen',
+        '1. Ring: Möglichkeiten': '1e ring: mogelijkheden', '2. Ring: Möglichkeiten': '2e ring: mogelijkheden', '3. Ring: Möglichkeiten': '3e ring: mogelijkheden',
+        'Vorspeise: Möglichkeiten': 'Voorgerecht: mogelijkheden', 'Hauptgericht: Möglichkeiten': 'Hoofdgerecht: mogelijkheden', 'Nachtisch: Möglichkeiten': 'Nagerecht: mogelijkheden',
+        'T-Shirt: Möglichkeiten': 'T-shirt: mogelijkheden', 'Hose: Möglichkeiten': 'Broek: mogelijkheden', 'Schuhe: Möglichkeiten': 'Schoenen: mogelijkheden',
+        'Das sind zu viele, um sie alle aufzuschreiben. Bei 4 Personen sind es noch 24.': 'Dat zijn er te veel om ze allemaal op te schrijven. Bij 4 personen zijn het er nog 24.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -105,6 +114,13 @@ window.BuchNL && BuchNL.add('os8', {
         ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', 'Omdat elk blad $60^\\circ$ breed is, overlappen de bladen elkaar bij meer dan 6.'],
         // zylinderos8: the mass row
         ['Masse (Holz, $', 'Massa (hout, $'], ['Masse (Aluminium, $', 'Massa (aluminium, $'], ['Masse (Stahl, $', 'Massa (staal, $'],
+        // zaehlenos8
+        ['Die Wahrscheinlichkeit, dass eine zufällige Sitzordnung genau die alphabetische ist: $', 'De kans dat een toevallige zitvolgorde precies de alfabetische is: $'],
+        ['Vorspeise: ', 'Voorgerecht: '], ['Hauptgericht: ', 'Hoofdgerecht: '], ['Nachtisch: ', 'Nagerecht: '], ['T-Shirt: ', 'T-shirt: '], ['Hose: ', 'Broek: '], ['Schuhe: ', 'Schoenen: '],
+        ['$ Kombinationen', '$ combinaties'], ['$ Menüs', '$ menu’s'], ['$ Outfits', '$ outfits'],
+        ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
+            'Bij elke keuze in de eerste stap horen alle mogelijkheden van de tweede, bij elk van die combinaties alle mogelijkheden van de derde: de aantallen worden vermenigvuldigd.'],
+        [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Wie de combinatie raadt, heeft bij de eerste poging een kans van $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -139,5 +155,9 @@ window.BuchNL && BuchNL.add('os8', {
         // zylinderos8: the picture's label
         [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) cm und der Höhe ([\d,]+) cm/g,
             (m, k, r, h) => (k === 'Hohlzylinder' ? 'Holle cilinder' : 'Cilinder') + ' met straal ' + r + ' cm en hoogte ' + h + ' cm'],
+        // zaehlenos8: "3 Personen auf 3 Plätzen: …" and the rings of the lock in the summary line "1. Ring: 10 · 2. Ring: 10 · …"
+        [/(\d+) Personen auf (\d+) Plätzen: Für den ersten Platz gibt es (\d+) Möglichkeiten, für den zweiten noch (\d+), und so weiter bis zum letzten Platz\./g,
+            '$1 personen op $2 plaatsen: voor de eerste plaats zijn er $3 mogelijkheden, voor de tweede nog $4, enzovoort tot de laatste plaats.'],
+        [/([123])\. Ring: /g, '$1e ring: '],
     ]
 });
