@@ -102,6 +102,30 @@ window.BuchTR && BuchTR.add('gy6', {
         '5 kg Äpfel kosten 12,50 €.': '5 kg elma 12,50 €.', '3 Pumpen brauchen 8 Stunden.': '3 pompa 8 saatte boşaltır.',
         '8 Hefte kosten 6,40 €.': '8 defter 6,40 €.', 'Für 8 Kaninchen reicht das Futter 15 Tage.': 'Yem 8 tavşana 15 gün yeter.',
         'Schritt 1: Schreib auf, was du weißt.': '1. adım: Bildiklerini yaz.', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': '3. adım: Aranan miktara çık.',
+        // winkelsumme6
+        'Dreieck': 'Üçgen', 'Beweisfigur': 'İspat şekli', 'Ansicht': 'Görünüm',
+        'Dreieck mit seinen Innenwinkeln': 'İç açılarıyla bir üçgen',
+        'Dreieck mit seinen Innenwinkeln und der Parallelen durch C': 'İç açıları ve C\'den geçen paraleliyle bir üçgen',
+        'Zieh an den Ecken. Die Winkel ändern sich, ihre Summe bleibt. Die Werte sind auf ganze Grad gerundet.':
+            'Köşelerden çek. Açılar değişir, toplamları aynı kalır. Değerler tam dereceye yuvarlanmıştır.',
+        // konstruktion6: the Turkish congruence cases KKK, KAK, AKA (K kenar, A açı); KKA = two sides and the angle opposite the larger one (German SsW)
+        'sss': 'KKK', 'sws': 'KAK', 'wsw': 'AKA', 'SsW': 'KKA', 'www': 'AAA', 'Gegeben': 'Verilen',
+        'Seite $a$': 'Kenar $a$', 'Seite $b$': 'Kenar $b$', 'Seite $c$': 'Kenar $c$',
+        'Winkel $\\alpha$': 'Açı $\\alpha$', 'Winkel $\\beta$': 'Açı $\\beta$', 'Seite $a$ gegenüber $\\alpha$': '$\\alpha$ karşısındaki kenar $a$',
+        'Genau ein Dreieck.': 'Tam olarak bir üçgen.', 'Kein Dreieck.': 'Üçgen yok.', 'Zwei Dreiecke.': 'İki üçgen.',
+        'Unendlich viele Dreiecke.': 'Sonsuz sayıda üçgen.',
+        'Die Kreise um $A$ mit $r = b$ und um $B$ mit $r = a$ schneiden sich oberhalb von $c$ in genau einem Punkt.':
+            '$A$ merkezli $r = b$ ve $B$ merkezli $r = a$ yarıçaplı çemberler $c$\'nin üstünde tam olarak bir noktada kesişir.',
+        'Auf dem Schenkel von $\\alpha$ trägt man $b$ ab. Der Endpunkt ist $C$.': '$\\alpha$\'nın kolu üzerinde $b$ uzunluğu ölçülür. Bitiş noktası $C$\'dir.',
+        'Der Kreis um $B$ schneidet den Schenkel zweimal. Die Angaben legen das Dreieck nicht fest.':
+            '$B$ merkezli çember kolu iki kez keser. Bilgiler üçgeni tek türlü belirlemez.',
+        'Die gegenüberliegende Seite $a$ ist die größere: $a \\geq c$.': 'Karşıdaki kenar $a$ daha büyüktür: $a \\geq c$.',
+        'Der Kreis berührt den Schenkel nur.': 'Çember kola yalnızca teğettir.',
+        'Der Kreis um $B$ erreicht den Schenkel nicht.': '$B$ merkezli çember kola ulaşmaz.',
+        'Alle haben dieselbe Form, aber verschiedene Größen. Drei Winkel legen kein Dreieck fest.':
+            'Hepsinin biçimi aynı, ama büyüklükleri farklı. Üç açı bir üçgeni belirlemez.',
+        'Den dritten Winkel kennt man ohnehin: $\\gamma = 180^\\circ - \\alpha - \\beta$. Es fehlt eine Länge.':
+            'Üçüncü açı zaten bilinir: $\\gamma = 180^\\circ - \\alpha - \\beta$. Bir uzunluk eksiktir.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -167,6 +191,24 @@ window.BuchTR && BuchTR.add('gy6', {
         ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', 'doğru orantılı: İki tarafta da aynı sayıyla aynı işlem yapılır.'],
         ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
             'ters orantılı: Sağda ters işlem yapılır. Soldaki “÷ 4” sağda “· 4” olur.'],
+        // winkelsumme6
+        ['Die gestrichelte Linie ist parallel zu $\\overline{AB}$. $\\alpha\'$ und $\\alpha$ sind Wechselwinkel an Parallelen, also gleich groß. Ebenso $\\beta\'$ und $\\beta$. ',
+            'Kesikli çizgi $[AB]$\'ye paraleldir. $\\alpha\'$ ve $\\alpha$ paralellerde iç ters açılardır, yani eşittir. Aynı şekilde $\\beta\'$ ve $\\beta$. '],
+        ['Zusammen mit $\\gamma$ bilden $\\alpha\'$ und $\\beta\'$ einen gestreckten Winkel: $180^\\circ$.', '$\\alpha\'$ ve $\\beta\'$, $\\gamma$ ile birlikte bir doğru açı oluşturur: $180^\\circ$.'],
+        // konstruktion6: the criteria, the sentences with a computed number
+        ['<b>Kongruenzsatz sss:</b> Wenn zwei Dreiecke in allen drei Seiten übereinstimmen, dann sind sie kongruent.',
+            '<b>KKK eşlik kuralı:</b> Eğer iki üçgen üç kenarda da eşitse bu üçgenler eştir.'],
+        ['<b>Kongruenzsatz sws:</b> Wenn zwei Dreiecke in zwei Seiten und dem eingeschlossenen Winkel übereinstimmen, dann sind sie kongruent.',
+            '<b>KAK eşlik kuralı:</b> Eğer iki üçgen iki kenarda ve bunların arasındaki açıda eşitse bu üçgenler eştir.'],
+        ['<b>Kongruenzsatz wsw:</b> Wenn zwei Dreiecke in einer Seite und den beiden anliegenden Winkeln übereinstimmen, dann sind sie kongruent.',
+            '<b>AKA eşlik kuralı:</b> Eğer iki üçgen bir kenarda ve bu kenara komşu iki açıda eşitse bu üçgenler eştir.'],
+        ['<b>Kongruenzsatz SsW:</b> Wenn zwei Dreiecke in zwei Seiten und dem Winkel übereinstimmen, der der <b>größeren</b> Seite gegenüberliegt, dann sind sie kongruent.',
+            '<b>KKA eşlik kuralı:</b> Eğer iki üçgen iki kenarda ve bunlardan <b>büyük</b> olanın karşısındaki açıda eşitse bu üçgenler eştir.'],
+        ['Die freien Schenkel der Winkel schneiden sich in $C$. ', 'Açıların boştaki kolları $C$\'de kesişir. '],
+        ['. Für $\\gamma$ bleibt nichts übrig, die Schenkel laufen auseinander.', '. $\\gamma$ için bir şey kalmaz, kollar birbirinden uzaklaşır.'],
+        ['$\\alpha + \\beta$ ist schon $', '$\\alpha + \\beta$ zaten $'],
+        ['Die Kreise berühren sich nur auf der längsten Seite.', 'Çemberler yalnızca en uzun kenarın üzerinde birbirine değer.'],
+        ['Die Kreise treffen sich nicht.', 'Çemberler kesişmez.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -207,5 +249,8 @@ window.BuchTR && BuchTR.add('gy6', {
         [/(↓ ): (?=\d)/g, '$1÷ '],
         // proportional6: the head of the quotient column
         [/<th>\$y : x\$<\/th>/g, '<th>$$y \\div x$$</th>'],
+        // konstruktion6: the sentence with the two lengths, the picture's aria label
+        [/Die beiden kürzeren Seiten sind zusammen ([\d,]+) cm lang, die längste ([\d,]+) cm\. /g, 'Kısa iki kenarın toplamı $1 cm, en uzun kenar $2 cm. '],
+        [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => ({ sss: 'KKK', sws: 'KAK', wsw: 'AKA', SsW: 'KKA', www: 'AAA' })[k] + ' ile çizim'],
     ]
 });
