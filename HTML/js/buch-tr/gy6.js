@@ -126,6 +126,10 @@ window.BuchTR && BuchTR.add('gy6', {
             'Hepsinin biçimi aynı, ama büyüklükleri farklı. Üç açı bir üçgeni belirlemez.',
         'Den dritten Winkel kennt man ohnehin: $\\gamma = 180^\\circ - \\alpha - \\beta$. Es fehlt eine Länge.':
             'Üçüncü açı zaten bilinir: $\\gamma = 180^\\circ - \\alpha - \\beta$. Bir uzunluk eksiktir.',
+        // seitenwinkel6
+        'Dreieck aus drei Stäben': 'Üç çubuktan bir üçgen', 'Die Stäbe ergeben kein Dreieck': 'Çubuklar bir üçgen oluşturmuyor',
+        // linien6 (Turkish letters: O for the centre of the circumscribed circle, G for the centroid; rules below)
+        'Mittelsenkrechten': 'Kenar orta dikmeler', 'Winkelhalbierende': 'Açıortaylar', 'Höhen': 'Yükseklikler', 'Seitenhalbierende': 'Kenarortaylar', 'Linien': 'Doğrular',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -209,6 +213,30 @@ window.BuchTR && BuchTR.add('gy6', {
         ['$\\alpha + \\beta$ ist schon $', '$\\alpha + \\beta$ zaten $'],
         ['Die Kreise berühren sich nur auf der längsten Seite.', 'Çemberler yalnızca en uzun kenarın üzerinde birbirine değer.'],
         ['Die Kreise treffen sich nicht.', 'Çemberler kesişmez.'],
+        // seitenwinkel6
+        ['Alle Seiten gleich lang: alle Winkel $60^\\circ$. ', 'Bütün kenarlar eşit: bütün açılar $60^\\circ$. '],
+        ['Zwei Seiten sind gleich lang: Das Dreieck ist gleichschenklig, und die Basiswinkel sind gleich groß.',
+            'İki kenar eşit uzunlukta: Üçgen ikizkenardır ve taban açıları eşittir.'],
+        ['Die beiden kürzeren Stäbe sind zusammen genau so lang wie der längste: Sie liegen flach auf ihm. Das ist kein Dreieck.',
+            'İki kısa çubuğun toplamı tam olarak en uzun çubuk kadardır: Onun üzerine düz yatarlar. Bu bir üçgen değildir.'],
+        ['Die beiden kürzeren Stäbe reichen nicht bis zueinander, egal wie man sie dreht.', 'İki kısa çubuk, nasıl döndürülürse döndürülsün birbirine ulaşmaz.'],
+        [' <b>Dreiecksungleichung:</b> Zwei Seiten zusammen müssen immer länger sein als die dritte.', ' <b>Üçgen eşitsizliği:</b> İki kenarın toplamı her zaman üçüncüden uzun olmalıdır.'],
+        // linien6: the aria label and the explanations (O and G as in Turkish schools)
+        ['Dreieck mit seinen Mittelsenkrechten', 'Kenar orta dikmeleriyle bir üçgen'], ['Dreieck mit seinen Winkelhalbierende', 'Açıortaylarıyla bir üçgen'],
+        ['Dreieck mit seinen Höhen', 'Yükseklikleriyle bir üçgen'], ['Dreieck mit seinen Seitenhalbierende', 'Kenarortaylarıyla bir üçgen'],
+        ['Jeder Punkt der Mittelsenkrechten ist von den beiden Ecken gleich weit entfernt. Ihr Schnittpunkt $U$ ist von <b>allen drei Ecken</b> gleich weit entfernt: der Mittelpunkt des Umkreises.',
+            'Kenar orta dikmenin her noktası iki köşeye eşit uzaklıktadır. Kesişim noktaları $O$, <b>üç köşeye de</b> eşit uzaklıktadır: çevrel çemberin merkezi.'],
+        [' Bei einem stumpfwinkligen Dreieck liegt $U$ außerhalb.', ' Geniş açılı bir üçgende $O$ dışarıdadır.'],
+        [' Beim rechtwinkligen Dreieck liegt $U$ genau auf der längsten Seite.', ' Dik üçgende $O$ tam en uzun kenarın üzerindedir.'],
+        [' Bei einem spitzwinkligen Dreieck liegt $U$ innen.', ' Dar açılı bir üçgende $O$ içeridedir.'],
+        ['Jeder Punkt einer Winkelhalbierenden ist von den beiden Schenkeln gleich weit entfernt. Ihr Schnittpunkt $I$ ist von <b>allen drei Seiten</b> gleich weit entfernt: der Mittelpunkt des Inkreises. Er liegt immer innen.',
+            'Bir açıortayın her noktası açının iki koluna eşit uzaklıktadır. Kesişim noktaları $I$, <b>üç kenara da</b> eşit uzaklıktadır: iç teğet çemberin merkezi. Her zaman içeridedir.'],
+        ['Eine Höhe ist das Lot von einer Ecke auf die gegenüberliegende Seite. Die drei Höhen schneiden sich in einem Punkt $H$.',
+            'Yükseklik, bir köşeden karşı kenara indirilen dikmedir. Üç yükseklik bir $H$ noktasında kesişir.'],
+        [' Beim stumpfwinkligen Dreieck liegt $H$ außerhalb: Man muss die Seiten verlängern (gestrichelt).', ' Geniş açılı üçgende $H$ dışarıdadır: Kenarları uzatmak gerekir (kesikli).'],
+        [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' Dik üçgende $H$, dik açının bulunduğu köşedir.'],
+        ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
+            'Kenarortay bir köşeyi karşı kenarın orta noktasıyla birleştirir. Kesişim noktaları $G$ ağırlık merkezidir: Kartondan bir üçgen orada bir iğne ucunda dengede durur.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -252,5 +280,13 @@ window.BuchTR && BuchTR.add('gy6', {
         // konstruktion6: the sentence with the two lengths, the picture's aria label
         [/Die beiden kürzeren Seiten sind zusammen ([\d,]+) cm lang, die längste ([\d,]+) cm\. /g, 'Kısa iki kenarın toplamı $1 cm, en uzun kenar $2 cm. '],
         [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => ({ sss: 'KKK', sws: 'KAK', wsw: 'AKA', SsW: 'KKA', www: 'AAA' })[k] + ' ile çizim'],
+        // linien6: the Turkish letters of the points (O centre of the circumscribed circle, G centroid), the line under the buttons
+        [/(r="5.5" fill="#F5C242"\/><text class="g-pt"[^>]*>)([US])(<\/text>)/g, (m, a, p, b) => a + (p === 'U' ? 'O' : 'G') + b],
+        [/ · Schnittpunkt \$([UIHS])\$: (Umkreismittelpunkt|Inkreismittelpunkt|Höhenschnittpunkt|Schwerpunkt)/g, (m, p, w) => ' · kesişim noktası $' +
+            ({ U: 'O', I: 'I', H: 'H', S: 'G' })[p] + '$: ' + ({ 'Umkreismittelpunkt': 'çevrel çemberin merkezi', 'Inkreismittelpunkt': 'iç teğet çemberin merkezi',
+                'Höhenschnittpunkt': 'diklik merkezi', 'Schwerpunkt': 'ağırlık merkezi' })[w]],
+        // seitenwinkel6: the largest angle lies opposite the longest side
+        [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
+            (m, s1, w, s2) => '<span class="g-lam">En uzun kenar $' + s1 + '$</span> karşısında <span class="g-lam">en büyük açı $' + w + '$</span>, <span class="g-cy">en kısa kenar $' + s2 + '$</span> karşısında en küçük açı bulunur. '],
     ]
 });
