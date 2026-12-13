@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 LK · Bölüm 7.2 · Uzayda ve ekonomide parametreler ve ekstremumlar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Parametreli denklem sistemleri, dönme matrisleri, en kısa uzaklıklar, maliyet, gelir ve kâr. Bölüm 7.2, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 7.2 · ÖĞRENME ALANI 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 7.2 · ÖĞRENME ALANI 7 · MART</p>
+            <h1>Uzayda ve ekonomide parametreler ve ekstremumlar</h1>
+            <p class="b-hero-lead">Bir denklem sisteminin, bir parametrenin değerine göre bir çözümü vardır, hiç çözümü yoktur ya da sonsuz çok çözümü vardır. Bir dron bir kulenin yanından geçiyor: Kuleye en çok ne zaman yaklaşır?
+                Bir işletme fiyatını belirliyor: Kâr ne zaman en büyüktür? Bu bölüm analizi seçmeli alanınla birleştirir.
+                Konu 2 ve 3 doğrulara ve düzlemlere (seçmeli alan 1), konu 4 matrislere (seçmeli alan 2) aittir.</p>
+            <div class="b-chips"><span class="b-chip">7 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">SEÇMELİ ALANA GÖRE</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.02*x^3+1.2*x^2-200"]' data-labels='["G"]' data-lat="[52]" data-x="-2,62" data-y="-300,500" data-pts="[[40,440]]" data-h="240" data-aria="Bir işletmenin kâr fonksiyonu, maksimum kâr 40 adette"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>parametreli doğrusal denklem sistemlerinin <b>çözülebilirliğini</b> incelemek, matris biçiminde de</li>
+                <li>düzlemde <b>dönme matrislerini</b> yazmak ve art arda uygulamak (seçmeli alan 1)</li>
+                <li>uzaydaki <b>en kısa uzaklıkları</b> bir optimizasyon problemi olarak çözmek (seçmeli alan 1)</li>
+                <li><b>maliyet, gelir ve kârı</b> incelemek, maksimum kârı ve alt fiyat sınırını bulmak (seçmeli alan 2)</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="t ="><p class="b-q-text">$d^2(t) = 2t^2 - 12t + 24$ minimumunu nerede alır?</p><div class="b-sol"><p>$4t - 12 = 0$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="Değer"><p class="b-q-text">$(1, -1, -2) \cdot (1, 1, 0)$ iç çarpımını hesapla.</p><div class="b-sol"><p>$1 - 1 + 0$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="cos 60° ="><p class="b-q-text">$\cos 60°$ kaçtır?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">İKİ DOĞRU, BİR PARAMETRE</div>
+            <div class="b-text"><p>$x + 2y = 4$ ve $2x + ay = 8$ denklemleri iki doğruyu tanımlar.</p>
+                <ul><li>Doğruları $a = 1$, $a = 4$ ve $a = 6$ için çizin. Kaç ortak nokta var?</li><li>$a = 4$ için özel olan nedir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DRON VE KULE</div>
+            <div class="b-text"><p>Bir dron yerde $X(t, t, 0)$ yolu boyunca uçuyor, kulenin tepesi $P(2, 4, 2)$ noktasında.</p>
+                <ul><li>$t = 0$, 2, 3, 4 için dronun tepeye uzaklığını hesaplayın. Dron en çok ne zaman yaklaşır?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DOĞRU FİYAT</div>
+            <div class="b-text"><p>Bir işletme fiyat yükselince daha az satabilir.</p>
+                <ul><li>En yüksek fiyat neden kendiliğinden en iyisi değildir? En büyük miktar da neden değildir?</li></ul></div>
+            <span class="b-pair">→ Konu 4</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Gleichungssysteme mit Parameter" data-toc-k="1" data-toc-short="1 LGS">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Parametreli denklem sistemleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x + 2y = 4$, $2x + ay = b$ sisteminin çözüm kümeleri iki doğrudur. $a$ ve $b$'ye göre bu doğrular kesişir, paraleldir ya da çakışır.</p></div></div>
+            <div class="b-text"><p>11. sınıftaki Gauss yöntemiyle basamak biçimine kadar hesaplanır, sonra son satıra bakılır. Orada bilinmeyenin önünde bir parametre varsa karar onun değerine kalır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÇÖZÜLEBİLİRLİK</div>
+                <div class="b-text">
+                    <p>Basamak biçiminin son satırı: $c \cdot z = e$.</p>
+                    <p>$c \neq 0$: <b>tek çözüm</b> · $c = 0$ ve $e = 0$: <b>sonsuz çözüm</b> · $c = 0$ ve $e \neq 0$: <b>çözüm yok</b>.</p>
+                    <p>$c$'nin ya da $e$'nin sıfır olup olmadığı parametreye bağlıdır. Bu değerler özel durumlardır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Matris biçiminde</b> $A_a \cdot \vec{x} = \vec{b}$: $A_a$ matrisinin tersi varsa tam bir çözüm vardır. $2 \times 2$ matrislerde bu, $\det A_a \neq 0$ demektir; diğerlerinde determinantı CAS verir.</p>
+            <p class="b-note"><b>Geometrik olarak:</b> Üç bilinmeyenli üç denklem üç düzlemdir. Sonsuz çözüm şu demektir: Ortak bir doğruları vardır (ya da aynıdırlar).</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ DENKLEM</div>
+            <div class="b-text"><p>$x + 2y = 4$, $2x + ay = b$ sisteminin çözülebilirliğini incele.</p></div>
+            <div class="b-sol"><p>İkinci eksi iki kere birinci: $(a - 4)\,y = b - 8$. $a \neq 4$: tek çözüm. $a = 4$, $b = 8$: sonsuz çözüm (aynı doğru). $a = 4$, $b \neq 8$: çözüm yok (paralel doğrular).</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ÜÇ DENKLEM</div>
+            <div class="b-text"><p>$x + y + z = 3$, $x + 2y + 3z = 6$, $x + 3y + az = 9$. Hangi $a$ için sonsuz çözüm vardır?</p></div>
+            <div class="b-sol"><p>Gauss: $y + 2z = 3$, $2y + (a - 1)z = 6$, sonra $(a - 5)\,z = 0$. $a \neq 5$ için: $z = 0$, $y = 3$, $x = 0$. <span class="b-res">$a = 5$</span> için $z$ serbesttir: sonsuz çözüm.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Hangi $a$ için $2x - y = 1$, $ax + 3y = 4$ sisteminin çözümü yoktur?</p></div>
+            <div class="b-sol"><p>Birinciden $y = 2x - 1$, yerine konunca: $(a + 6)\,x = 7$. $a = -6$ için $0 = 7$ çıkar: çözüm yok.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Hangi $a$ değerleri için $A_a = \begin{pmatrix} a & 2 \\ 2 & a - 3 \end{pmatrix}$ matrisinin tersi vardır? Bu, $A_a \cdot \vec{x} = \vec{b}$ için ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$\det A_a = a(a - 3) - 4 = a^2 - 3a - 4 = (a - 4)(a + 1)$. $a \neq 4$ ve $a \neq -1$ için tersi vardır: O zaman sistemin her $\vec{b}$ için tam bir çözümü vardır. $a = 4$ ya da $a = -1$ için $\vec{b}$'ye göre hiç çözüm yoktur ya da sonsuz çok çözüm vardır.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Hangi $a$ değerleri için $\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 2 \\ 1 \\ a \end{pmatrix}$ ve $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$ vektörleri orijinden geçen bir düzlemdedir?</p></div>
+            <div class="b-hint"><p>$r\,\vec{u} + s\,\vec{v} + t\,\vec{w} = \vec{0}$ denkleminin hepsi sıfır olmayan bir çözümü varsa vektörler bir düzlemdedir.</p></div>
+            <div class="b-sol"><p>$r + 2s = 0$, $s + t = 0$, $r + as + t = 0$. $r = -2s$ ve $t = -s$ ile: $-2s + as - s = (a - 3)\,s = 0$. <span class="b-res">$a = 3$</span> için $s$ serbesttir, örneğin $s = 1$, $r = -2$, $t = -1$. Aksi hâlde yalnızca sıfır çözüm vardır.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Örnek 2'deki sistemde üçüncü denklemin sağ tarafı $c$ ile değiştiriliyor. Hangi $a$ ve $c$ değerleri için çözüm yoktur?</p></div>
+            <div class="b-sol"><p>Son satır $(a - 5)\,z = c - 9$: $a = 5$ ve $c \neq 9$ için çözüm yok.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="a ="><p class="b-q-text">Hangi $a$ için $x + 2y = 4$, $2x + ay = b$ sisteminin tek çözümü yoktur?</p><div class="b-sol"><p>$a = 4$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="a ="><p class="b-q-text">Örnek 2: Hangi $a$ için $z$ serbestçe seçilebilir?</p><div class="b-sol"><p>$a = 5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Drehmatrizen in der Ebene" data-toc-k="2" data-toc-short="2 Drehung">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">1 DERS SAATİ · SEÇMELİ ALAN 1'DE</span></div>
+    <h2><span class="b-no">2</span>Düzlemde dönme matrisleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(1, 0)$ noktası orijin etrafında $\varphi$ açısı kadar döndürülürse $(\cos\varphi, \sin\varphi)$ noktasına gelir; $(0, 1)$ noktası $(-\sin\varphi, \cos\varphi)$ noktasına gelir.
+                Bu iki görüntü tam olarak <b>dönme matrisinin</b> sütunlarıdır. Başka her nokta bu ikisinin bir bileşimidir, yani tek bir “matris çarpı vektör” çarpımı yeter. Dönme açısı matrisin parametresidir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ORİJİN ETRAFINDA DÖNME</div>
+                <div class="b-text">
+                    <p>$D_\varphi = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}$ olmak üzere $\vec{p}\,{}' = D_\varphi \cdot \vec{p}$ (saat yönünün tersine).</p>
+                    <p>Art arda iki dönme: $D_\beta \cdot D_\alpha = D_{\alpha + \beta}$. Geri döndürme: $D_\varphi^{-1} = D_{-\varphi}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Uzunluğu korur:</b> Bir dönme orijine olan hiçbir uzaklığı değiştirmez, çünkü $\cos^2\varphi + \sin^2\varphi = 1$.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÜZLEMDE DÖNDÜRME</div>
+        <p class="b-help" style="margin:0 0 12px">Dönme açısını ayarla. Dönme matrisi sarı bayrağı mavi bayrağa dönüştürür; altında $P(3, 1)$ noktası için hesap var.</p>
+        <div data-widget="drehmatrix"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · BİR ÜÇGENİ DÖNDÜRMEK</div>
+            <div class="b-text"><p>$A(1, 0)$, $B(4, 0)$, $C(4, 2)$ üçgenini orijin etrafında $90°$ döndür. $90°$'lik iki dönmenin $180°$'lik bir dönme verdiğini göster.</p></div>
+            <div class="b-sol"><p>$D_{90°} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, yani $\begin{pmatrix} x \\ y \end{pmatrix} \mapsto \begin{pmatrix} -y \\ x \end{pmatrix}$: $A'(0, 1)$, $B'(0, 4)$, $C'(-2, 4)$.</p>
+                <p>$D_{90°} \cdot D_{90°} = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = D_{180°}$, <span class="b-res">her nokta orijine göre yansıtılır.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ARANAN AÇI</div>
+            <div class="b-text"><p>$P'$ noktası $y = x$ doğrusunun üzerine gelsin diye $P(4, 0)$ noktası hangi açıyla döndürülmelidir?</p></div>
+            <div class="b-sol"><p>$\sin\varphi = \cos\varphi$ olmak üzere $P' = (4\cos\varphi, 4\sin\varphi)$, yani $\tan\varphi = 1$: <span class="b-res">$\varphi = 45°$ ya da $\varphi = 225°$</span>.</p></div>
+        </div>
+    </div>
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$D_{45°}$ matrisini tam olarak yaz ve $P(2, 0)$ noktasını döndür. Orijine uzaklığın değişmediğini kontrol et.</p></div>
+            <div class="b-sol"><p>$D_{45°} = \tfrac{\sqrt2}{2}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$, $P'(\sqrt2, \sqrt2)$. Uzaklık $\sqrt{2 + 2} = 2$, önceki gibi.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$ ve $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$ toplam formülleriyle
+                $D_\alpha \cdot D_\beta = D_{\alpha + \beta}$ olduğunu göster. Buradan orijin etrafındaki dönmelerin yer değiştirebildiği ve $D_\varphi^{-1} = D_{-\varphi}$ olduğu sonucunu çıkar.</p></div>
+            <div class="b-sol"><p>$$D_\alpha \cdot D_\beta = \begin{pmatrix} \cos\alpha\cos\beta - \sin\alpha\sin\beta & -(\cos\alpha\sin\beta + \sin\alpha\cos\beta) \\ \sin\alpha\cos\beta + \cos\alpha\sin\beta & \cos\alpha\cos\beta - \sin\alpha\sin\beta \end{pmatrix} = D_{\alpha + \beta}$$</p>
+                <p>$\alpha + \beta = \beta + \alpha$ olduğundan $D_\alpha D_\beta = D_\beta D_\alpha$. Ve $D_\varphi \cdot D_{-\varphi} = D_0 = I$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-1" data-ph="x′ ="><p class="b-q-text">$P(3, 1)$ noktası orijin etrafında $90°$ döndürülüyor. $P'$ noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$(x, y) \mapsto (-y, x)$: $P'(-1, 3)$</p></div></div>
+        <div class="b-q" data-ans="45" data-ph="Derece"><p class="b-q-text">$(4, 0)$ noktasını $y = x$ doğrusuna getiren en küçük pozitif dönme açısı nedir?</p><div class="b-sol"><p>$\tan\varphi = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Abstände im Raum" data-toc-k="3" data-toc-short="3 Abstände">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">2 DERS SAATİ · SEÇMELİ ALAN 1'DE</span></div>
+    <h2><span class="b-no">3</span>Optimizasyon problemi olarak uzayda uzaklıklar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Dron $t$ anında $X(t, t, 0)$ noktasındadır. Kulenin tepesi $P(2, 4, 2)$'ye uzaklığı $d(t) = \sqrt{(2 - t)^2 + (4 - t)^2 + 2^2}$'dir.</p></div></div>
+            <div class="b-text"><p>$d$'nin minimumu aranıyor. Karekök monoton arttığı için $d^2$'nin minimumunu aramak yeter. Bu, $t$'nin ikinci dereceden bir fonksiyonudur, karekök olmadan türevi çok daha kolay alınır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · NOKTA–DOĞRU UZAKLIĞI</div>
+                <div class="b-text">
+                    <p>Doğrunun genel bir $X(t)$ noktası için: $d(t)^2 = |\vec{PX}(t)|^2$ ifadesini kur ve $\left(d^2\right)' = 0$ ile en küçük yap.</p>
+                    <p>Minimumda $\vec{PX}$ doğrultu vektörüne <b>diktir</b>: $\vec{PX} \cdot \vec{u} = 0$. Dikme ayağı böyle de bulunur.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note">Nokta–doğru uzaklığına <b>üç yol</b>: $d^2(t)$ ifadesini minimum yapmak, $\vec{PX} \cdot \vec{u} = 0$ dikliği ya da $P$ noktasından geçen ve normal vektörü $\vec{u}$ olan bir yardımcı düzlem (S1.3. bölüm).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · UZAYDA NOKTA VE DOĞRU</div>
+        <p class="b-help" style="margin:0 0 12px">Doğruyu ve noktayı gir: Araç $F$ dikme ayağını diklik koşuluyla bulur ve uzaklığı kontrol eder. İlk hazır ayar $P(4, 0, 4)$ noktasını ve uzaklığı 3 olan $g\colon \vec{x} = (1, 0, 1) + t\,(1, 2, 2)$ doğrusunu gösterir. Sürüklemek görüntüyü döndürür.</p>
+        <div data-widget="abstand3d" data-mode="pg"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · DRON</div>
+            <div class="b-text"><p>Dron kulenin tepesine ne zaman en yakındır ve ne kadar yakındır?</p></div>
+            <div class="b-sol"><p>$d^2(t) = (2 - t)^2 + (4 - t)^2 + 4 = 2t^2 - 12t + 24$. $(d^2)' = 4t - 12 = 0 \Rightarrow t = 3$.
+                $d^2(3) = 6$, $(3, 3, 0)$ noktasında <span class="b-res">$d = \sqrt6 \approx 2{,}45$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · İÇ ÇARPIMLA SAĞLAMA</div>
+            <div class="b-text"><p>$t = 3$'te $\vec{PX}$'in $\vec{u} = (1, 1, 0)$'a dik olduğunu kontrol et.</p></div>
+            <div class="b-sol"><p>$\vec{PX} = (3 - 2, 3 - 4, 0 - 2) = (1, -1, -2)$, $\vec{PX} \cdot \vec{u} = 1 - 1 + 0 = 0$ ✓</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$P(1, 2, 3)$ noktasının $\vec{x} = t\,(1, 0, 0)$ $x$ eksenine uzaklığını bul.</p></div>
+            <div class="b-sol"><p>$d^2 = (t - 1)^2 + 4 + 9$, $t = 1$'de en küçük: $d = \sqrt{13} \approx 3{,}61$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$P(3, 0, 3)$ noktasının $\vec{x} = (1, 1, 0) + t\,(1, 0, 1)$ doğrusuna uzaklığını bul.</p></div>
+            <div class="b-sol"><p>$\vec{PX} = (t - 2, 1, t - 3)$, $\vec{PX} \cdot (1, 0, 1) = 2t - 5 = 0 \Rightarrow t = 2{,}5$. $\vec{PX} = (0{,}5;\ 1;\ -0{,}5)$, $d = \sqrt{1{,}5} \approx 1{,}22$.</p></div>
+        </div>
+            <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>İki uçak doğrusal uçuyor: $A(t) = (0, 0, 8) + t\,(4, 2, 0)$ ve $B(t) = (20, 0, 9) + t\,(0, 4, 0)$ (km cinsinden, $t$ dakika cinsinden). Birbirlerine ne kadar ve ne zaman yaklaşırlar? Uçuş yolları birbirine en çok nerede yaklaşır?</p></div>
+            <div class="b-hint"><p>İlk soru için aynı andaki $|B(t) - A(t)|$ uzaklığını minimum yap. İkinci soru başkadır: Orada her uçak o yere kendi zamanında gelebilir.</p></div>
+            <div class="b-sol"><p>$B(t) - A(t) = (20 - 4t,\ 2t,\ 1)$, $d^2(t) = (20 - 4t)^2 + 4t^2 + 1 = 20t^2 - 160t + 401$, $t = 4$ için minimum: $d^2 = 81$, <span class="b-res">4 dakika sonra $d = 9$ km</span>.</p>
+                <p>Yolların kendisi: $(4s, 2s, 8)$ ve $(20, 4u, 9)$, $s = 5$, $u = 2{,}5$ için üst üstedir, yükseklikte 1 km fark. Yani yollar birbirine 1 km'ye kadar yaklaşır, uçaklar ise farklı zamanlarda orada oldukları için yalnızca 9 km'ye kadar.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2,449" data-tol="0.002" data-ph="d ="><p class="b-q-text">Dronun kulenin tepesine en kısa uzaklığı?</p><div class="b-sol"><p>$\sqrt6 \approx 2{,}449$</p></div></div>
+        <div class="b-q" data-ans="3,606" data-tol="0.002" data-ph="d ="><p class="b-q-text">$P(1, 2, 3)$'ün $x$ eksenine uzaklığı?</p><div class="b-sol"><p>$\sqrt{13} \approx 3{,}606$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Maliyet, gelir, kâr" data-toc-k="4" data-toc-short="4 Kâr">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">2 DERS SAATİ · SEÇMELİ ALAN 2'DE</span></div>
+    <h2><span class="b-no">4</span>Maliyet, gelir ve kâr</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir işletmenin maliyet fonksiyonu $K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ ve ürününü adedi 30 €'dan satıyor. Ne zaman kâr eder ve en fazla ne kadar?</p></div></div>
+            <div class="b-text"><p>Gelir $E(x) = 30x$, kâr $G(x) = E(x) - K(x)$'tir. $G$'nin kökleri kâr bölgesini sınırlar, $G$'nin maksimumu en iyi miktarı verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · EKONOMİK FONKSİYONLAR</div>
+                <div class="b-text">
+                    <p><b>Maliyet</b> $K(x) = K_v(x) + K_f$ (değişken + sabit maliyet) · <b>gelir</b> $E(x) = p \cdot x$ · <b>kâr</b> $G(x) = E(x) - K(x)$</p>
+                    <p><b>Başabaş noktası</b> ve <b>kâr sınırı</b>: $G$'nin kökleri. <b>Maksimum kâr</b>: $G'(x) = 0$, yani $E'(x) = K'(x)$ (marjinal gelir = marjinal maliyet).</p>
+                    <p><b>Birim maliyet</b> $k(x) = \tfrac{K(x)}{x}$. Minimumuna işletme optimumu denir ve uzun vadeli alt fiyat sınırıdır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Verim yasasına uyan maliyet:</b> Üçüncü dereceden bir maliyet fonksiyonu önce giderek daha yavaş, sonra giderek daha hızlı artar. Büküm noktası, marjinal maliyetin en küçük olduğu yerdir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · MALİYET, GELİR, KÂR</div>
+        <p class="b-help" style="margin:0 0 12px">Fiyatı değiştir ve kâr bölgesinin ve maksimum kârın nasıl kaydığını gözle.</p>
+        <div data-widget="gewinn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · KÂR BÖLGESİ VE MAKSİMUM</div>
+            <div class="b-text"><p>$p = 30$ için kâr bölgesini ve maksimum kârı bul.</p></div>
+            <div class="b-sol"><p>$G(x) = -0{,}02x^3 + 1{,}2x^2 - 200$. CAS ile kökler: $x \approx 14{,}9$ ve $x \approx 56{,}9$. $G'(x) = -0{,}06x^2 + 2{,}4x = 0 \Rightarrow x = 40$.
+                <span class="b-res">40 adette en fazla 440 €.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · ALT FİYAT SINIRI</div>
+            <div class="b-text"><p>Fiyat uzun vadede en fazla ne kadar düşebilir?</p></div>
+            <div class="b-sol"><p>CAS ile $k(x) = 0{,}02x^2 - 1{,}2x + 30 + \tfrac{200}{x}$ birim maliyetinin minimumu: $x \approx 34{,}3$'te $k \approx 18{,}20$ €.
+                Bu fiyatın altında kâr getiren hiçbir miktar yoktur.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ için sabit maliyeti ve marjinal maliyetin en küçük olduğu yeri bul.</p></div>
+            <div class="b-sol"><p>Sabit maliyet $K(0) = 200$ €. $K''(x) = 0{,}12x - 2{,}4 = 0 \Rightarrow x = 20$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Etkileşimli bölümle $p = 25$ ve $p = 40$ için maksimum kârı bul. Ne dikkatini çekiyor?</p></div>
+            <div class="b-sol"><p>$p = 25$: 38 adette yaklaşık 245 €. $p = 40$: 44 adette yaklaşık 860 €. Daha yüksek bir fiyat, optimumu daha büyük miktarlara kaydırır.</p></div>
+        </div>
+            <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>Parametre fiyat:</b> $K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ olan işletme hangi $p$ fiyatlarında kâr edebilir? Cevabın neden örnek 8'deki alt fiyat sınırı olduğunu açıkla.</p></div>
+            <div class="b-sol"><p>$G_p(x) = px - K(x) &gt; 0 \iff p &gt; \tfrac{K(x)}{x} = k(x)$. Böyle bir $x$, ancak ve ancak $p$ birim maliyetin minimumundan büyükse vardır. <span class="b-res">$p &gt; 18{,}20$ € için kâr mümkündür</span> (yuvarlanmış); $p$ tam minimuma eşitse $G_p$'nin yalnızca bir kökü vardır (değme noktası).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>Tekel:</b> $K(x) = 0{,}5x^2 + 10x + 300$ olan bir firma fiyatı kendisi belirleyebiliyor, talep $p(x) = 70 - 1{,}5x$ fonksiyonunu izliyor. Maksimum kârı, fiyatı ve Cournot noktasını bul.</p></div>
+            <div class="b-sol"><p>$E(x) = 70x - 1{,}5x^2$, $G(x) = -2x^2 + 60x - 300$, $G'(x) = -4x + 60 = 0$: $x = 15$, $G(15) = 150$ €. Fiyat $p(15) = 47{,}50$ €. <span class="b-res">Cournot noktası $C(15;\ 47{,}5)$</span>, marjinal gelir $E'(15) = 25 = K'(15)$ ✓</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="440" data-ph="Avro"><p class="b-q-text">$p = 30$ için maksimum kâr?</p><div class="b-sol"><p>440 €</p></div></div>
+        <div class="b-q" data-ans="40" data-ph="Adet"><p class="b-q-text">Bu kâra hangi miktarda ulaşılır?</p><div class="b-sol"><p>40 adet</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Cournot noktası" data-toc-k="X" data-toc-short="Cournot">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TÜREV EKONOMİYE ULAŞIYOR</span></div>
+    <h2>Cournot noktası</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1838'de Fransız matematikçi Antoine Augustin Cournot, servet teorisinin matematiksel temelleri üzerine bir kitap yayımladı. Bu kitapta talep fonksiyonları ve türevlerle
+                ilk hesap yapanlardan biri oldu: Fiyatı kendisi belirleyen bir satıcı, en büyük kârı marjinal gelirin marjinal maliyete eşit olduğu yerde elde eder.</p>
+            <p>Talep eğrisi üzerindeki buna karşılık gelen noktaya bugün hâlâ Cournot noktası denir. Kitap o zamanlar pek ilgi görmedi; Cournot ancak onlarca yıl sonra matematiksel iktisadın kurucularından biri sayıldı.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Antoine Augustin Cournot: Recherches sur les principes mathématiques de la théorie des richesses. Paris 1838.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DÖNME MATRİSİ</h4><p>$D_\varphi = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}$, $D_\beta D_\alpha = D_{\alpha + \beta}$</p></div>
+        <div><p>$90°$: $(x \mid y) \mapsto (-y \mid x)$</p></div></div>
+    <div class="b-rueck"><div><h4>NOKTA–DOĞRU UZAKLIĞI</h4><p>$d^2(t)$'yi en küçük yap ya da $\vec{PX} \cdot \vec{u} = 0$.</p></div>
+        <div><p>Dron: $\sqrt6$</p></div></div>
+    <div class="b-rueck"><div><h4>PARAMETRELİ SİSTEMLER</h4><p>Son satır $cz = e$: bir, hiç ya da sonsuz çözüm.</p></div>
+        <div><p>$(a - 4)y = b - 8$</p></div></div>
+    <div class="b-rueck"><div><h4>KÂR</h4><p>$G = E - K$, maksimum kâr $E' = K'$'de.</p></div>
+        <div><p>$p = 30$: 40 adette 440 €</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="4" data-ph="a ="><p class="b-q-text">$a &gt; 0$ olmak üzere hangi $a$ için $\begin{pmatrix} a & 2 \\ 2 & a - 3 \end{pmatrix}$ matrisinin tersi yoktur?</p><div class="b-sol"><p>$(a - 4)(a + 1) = 0$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="x ="><p class="b-q-text">$K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ için marjinal maliyetin en küçük olduğu yer?</p><div class="b-sol"><p>20</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="-6" data-ph="a ="><p class="b-q-text">Hangi $a$ için $2x - y = 1$, $ax + 3y = 4$ sisteminin çözümü yoktur?</p><div class="b-sol"><p>−6</p></div></div>
+            <div class="b-q" data-ans="1,225" data-tol="0.002" data-ph="d ="><p class="b-q-text">$P(3, 0, 3)$'ün $(1, 1, 0) + t\,(1, 0, 1)$ doğrusuna uzaklığı?</p><div class="b-sol"><p>$\sqrt{1{,}5} \approx 1{,}225$</p></div></div>
+            <div class="b-q" data-ans="150" data-ph="€"><p class="b-q-text">Tekel: $G(x) = -2x^2 + 60x - 300$. Maksimum kâr nedir?</p><div class="b-sol"><p>$G(15)$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-extremale-abstaende.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">EKSTREMUM UZAKLIKLAR</span><span class="b-lab-what">Optimizasyon problemi olarak uzaklıklar</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-extremwert.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ABİTUR ALIŞTIRMASI</span><span class="b-lab-what">Optimizasyon problemleri</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-leontief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ABİTUR ALIŞTIRMASI LK</span><span class="b-lab-what">Parametreli matrisler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına göre öğrenme alanı 7.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-tr/gy11.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-tr/gy12lk.js"></script>
+</body>
+</html>

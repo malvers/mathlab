@@ -18,6 +18,8 @@ window.BuchTR && BuchTR.add('gy11', {
         'Äußere Funktion u(z)': 'Dış fonksiyon u(z)', 'Innere Funktion v(x)': 'İç fonksiyon v(x)',
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Sürüklenebilir bir noktada teğetiyle bileşke fonksiyon',
         // book tr-5 mathe13lk-tr:
+        // drehmatrix (lb7-2): Drehmatrix = dönme matrisi, Drehwinkel = dönme açısı
+        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Bir şekil bir dönme matrisiyle orijin etrafında döndürülüyor', 'Drehwinkel $\\varphi$': 'Dönme açısı $\\varphi$',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -29,6 +31,8 @@ window.BuchTR && BuchTR.add('gy11', {
         ['$: Dort ist $f$ nicht definiert oder nicht differenzierbar. Zieh den Punkt weiter.', '$: Orada $f$ tanımlı değil ya da türevlenebilir değil. Noktayı başka yere sürükle.'],
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Fark oranıyla kontrol ($h = 0{,}0001$): $'],
         // book tr-5 mathe13lk-tr:
+        // drehmatrix (lb7-2)
+        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Dönme, orijin etrafında saat yönünün tersinedir.'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
