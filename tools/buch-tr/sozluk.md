@@ -226,7 +226,33 @@ Terms the book adds (Integral, Stammfunktion, Hypothesentest, Gerade/Ebene im Ra
 
 ## mathe12lk-tr (BGY 12 Leistungskurs, block tr-4)
 
-Terms the book adds go here.
+Terms BGY 12 LK (`mathe12lk-tr`, block tr-4, 13.12.2026) added; about 80 % of the German lines are the same as in BGY 12
+and kept the published wording of `mathe12-tr`. The widgets use the same words.
+
+| German | Turkish |
+|---|---|
+| Verteilungsfunktion $F(x) = P(X \le x)$ · Wahrscheinlichkeitsfunktion · Treppenfunktion | dağılım fonksiyonu · olasılık fonksiyonu · basamak fonksiyonu (merdiven) |
+| „höchstens“, „mehr als“, „zwischen“ | “en çok”, “-den fazla”, “arasında” |
+| Satz von der totalen Wahrscheinlichkeit · Satz von Bayes · Zerlegung · paarweise unvereinbar | toplam olasılık teoremi · Bayes teoremi · (örnek uzayın) parçalanışı · ikişer ikişer ayrık |
+| natürliche Häufigkeiten · Befund | doğal sıklıklar · bulgu |
+| Zulieferer $Z_i$ · defekt $D$ · Urne $U_1$, $U_2$ | tedarikçi $T_i$ · kusurlu $K$ · torba $T_1$, $T_2$ |
+| $P_+(K)$ (krank bei positivem Befund) | $P(H \,\|\, T^+)$ |
+| Schülerin $S$ · singt im Chor $C$ | kız öğrenci $K$ · koroda şarkı söyler $S$ |
+| Galtonbrett · Nagelreihe · Fach · Kugel | Galton tahtası · çivi sırası · göz · bilye; $X \sim B(n;\,p)$ keeps its semicolon (decimal comma in $p$) |
+| Stetigkeit · Unstetigkeitsstelle · Sprungstelle · hebbare Unstetigkeit | süreklilik · süreksizlik noktası · sıçrama noktası · kaldırılabilir süreksizlik |
+| abschnittsweise definierte Funktion · Nahtstelle / Übergangsstelle · Zwischenwertsatz | parçalı fonksiyon · birleşme noktası · ara değer teoremi |
+| lineare Approximation · Ausschnitt (linapprox) · Differenzierbarkeit | doğrusal yaklaşım · pencere · türevlenebilirlik |
+| Produktregel · Kettenregel · äußere / innere Funktion (Ableitung) · Verkettung | çarpım kuralı · zincir kuralı · dış / iç fonksiyon (türev) · bileşke (fonksiyon) |
+| lineare Verkettung · Quotientenregel · Ausklammern · Satz vom Nullprodukt | doğrusal bileşke · bölüm kuralı · ortak paranteze almak · sıfır çarpım kuralı |
+| Zuwachs · Streifen · Ecke (produktregel) | artış · şerit · köşe |
+| globales Extremum · Rand · Fallunterscheidung | mutlak ekstremum · uç · durum ayrımı |
+| Methode der kleinsten Quadrate · Bestimmtheitsmaß | en küçük kareler yöntemi · belirlilik katsayısı $R^2$ (the German pages write $r^2$, the widget $R^2$) |
+| Rettungsschwimmerin · Lot · Brechungsgesetz | cankurtaran · normal · kırılma yasası (Snell yasası) |
+| Umfang $U(x)$ · Tragfähigkeit $T(b)$ | $\text{Ç}(x)$ (tr-1) · $T(b)$; where $T$ is already a function the domain is written in words (“tanım kümesi $[0, 50]$”) |
+| Schwerpunkt der Pyramide $S$ · Schwerpunkt der Grundfläche $G$ | ağırlık merkezi $G$ · taban yüzünün ağırlık merkezi $G_t$ |
+| Tiefpunkt $T(1 \mid -4)$ | yerel minimum noktası $D(1, -4)$ (as in tr-2) |
+| Gauß (in the text) | Gauss, as in mathe11-tr and mathe12-tr |
+| Points in the page text | always $(2, 5)$, $(1{,}5;\ 2)$, also in 3D $(1, 0, 2)$: the lines taken over from mathe12-tr still had `\mid` (they show a bar there); in this book they were turned into commas by the rule of `js/buch-tr.js` |
 
 ## mathe13lk-tr (BGY 13 Leistungskurs, block tr-5)
 
