@@ -97,6 +97,8 @@ window.BuchTR && BuchTR.add('funktionen', {
         'Zwei Geraden und ihre Lage zueinander': 'İki doğru ve birbirlerine göre durumları',
         'schneidend': 'kesişen', 'identisch': 'çakışık',
         'orthogonal': 'dik', 'parallel': 'paralel',
+        // parabelschar (the cases and reasons are tr0 helpers)
+        'Funktionenschar': 'Fonksiyon ailesi', 'Parameter': 'Parametre', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'Bir üyesi vurgulanmış bir parabol ailesi',
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -162,6 +164,8 @@ window.BuchTR && BuchTR.add('funktionen', {
             '$x = -1$ değerinin sağında her dikey doğru eğriyi iki kez keser: $x = 1$ değerine $y = 2$ ve $y = -2$ karşılık gelir.'],
         ['Zu $x = 2$ gehören $y = 2$ und $y = -2$. Eine Funktion ordnet jedem $x$ aber genau ein $y$ zu.',
             '$x = 2$ değerine $y = 2$ ve $y = -2$ karşılık gelir. Oysa bir fonksiyon her $x$ değerine tam olarak bir $y$ değeri karşılık getirir.'],
+        // parabelschar: the vertex T(r, k); "für $a = …$" is a rule below
+        ['Nullstellen: $', 'Kökler: $'], ['$ · keine Nullstelle', '$ · kök yok'], [' · Scheitel $(', ' · tepe noktası $T('],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -213,6 +217,8 @@ window.BuchTR && BuchTR.add('funktionen', {
         // lage: the intersection point K (kesişim noktası), as in the chapter text
         [/(<span class="b-res">\$)S\(/g, (m, a) => a + 'K('],
         // lage: "$m_1 \cdot m_2 = -1$: …" keeps its formula; the dot of "S(x | y)" is turned by the point rule of js/buch-tr.js
+        // parabelschar: "$f_a(x) = …$ für $a = 2$ · " → "$f_a(x) = …$ ($a = 2$ için) · "
+        [/\$ für \$([ak]) = ([^$]*)\$ · (keine Nullstelle)?/g, (m, p, v, k) => '$ ($' + p + ' = ' + v + '$ için) · ' + (k ? 'kök yok' : '')],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
