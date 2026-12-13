@@ -21,6 +21,14 @@ window.BuchTR && BuchTR.add('integral', {
         'Konstante $C$': 'Sabit $C$', 'Schar von Stammfunktionen': 'İlkel fonksiyonlar ailesi', 'Die Funktion f': 'f fonksiyonu',
         'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
             'Üstte: F + C ilkel fonksiyonları (seçilen parlak). Noktayı sürükle. Altta: f. F\'nin noktadaki eğimi tam olarak f(x₀) fonksiyon değeridir.',
+        // bestand (lb3-2): Bestand = miktar, Änderungsrate = değişim hızı, Zuflussrate = giriş hızı
+        'Wassertank': 'Su deposu', 'Zuflussrate in l/min': 'l/min cinsinden giriş hızı', 'Wasser in l': 'l cinsinden su', 'Autofahrt': 'Araba yolculuğu',
+        'Bis $t = 6$ fließt Wasser zu, danach läuft es ab (negative Änderungsrate). Der Bestand ist bei $t = 6$ am größten.':
+            '$t = 6$\'ya kadar su girer, sonra çıkar (negatif değişim hızı). Miktar $t = 6$\'da en büyüktür.',
+        'Die Fläche unter dem Geschwindigkeitsgraphen ist der zurückgelegte Weg.': 'Hız grafiğinin altındaki alan, alınan yoldur.',
+        'Änderungsrate mit Fläche': 'Alanıyla birlikte değişim hızı', 'Rekonstruierter Bestand': 'Değişim hızından elde edilen miktar', 'Zeit $t$': '$t$ zamanı',
+        // integral (lb3-2, lb3-3)
+        'Bestimmtes Integral zwischen zwei Grenzen': 'İki sınır arasında belirli integral',
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
@@ -31,6 +39,12 @@ window.BuchTR && BuchTR.add('integral', {
         // stammfunktion (lb3-1)
         ['$ · Stammfunktionen $F(x) = ', '$ · ilkel fonksiyonlar $F(x) = '], [' + C$, denn $F\'(x) = f(x)$.', ' + C$, çünkü $F\'(x) = f(x)$.'],
         ['Bei $x_0 = ', '$x_0 = '], ['$: Steigung von $F$ $= f(', '$ noktasında: $F$\'nin eğimi $= f('], ['$, egal welches $C$.', '$, $C$ ne olursa olsun.'],
+        // bestand (lb3-2)
+        ['$ · Anfangsbestand $', '$ · başlangıç miktarı $'],
+        // integral (lb3-2, lb3-3): Teilstück = parça, Nullstelle = kök
+        ['Teilstücke zwischen den Nullstellen: ', 'Kökler arasındaki parçalar: '], ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Grafik ile $x$ ekseni arasındaki alan: $A \\approx '],
+        [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · İntegral daha küçüktür, çünkü eksenin altındaki alanlar (kırmızı) negatif sayılır.'],
+        [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Dikkat: $a > b$ işareti değiştirir.'],
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
@@ -38,6 +52,8 @@ window.BuchTR && BuchTR.add('integral', {
     rule: [
         // tr0: notation of the module, for every book
         // book tr-3 mathe13-tr:
+        // bestand: "Bestand nach $t = 4$: $…$" → "$t = 4$ anındaki miktar: $…$"
+        [/Bestand nach (\$t = [^$]*\$): /g, '$1 anındaki miktar: '],
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
