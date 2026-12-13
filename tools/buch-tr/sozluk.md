@@ -427,4 +427,53 @@ are explained once on the start page (school that leads straight to the Abitur, 
 
 ## mathegy6-tr (GY 6, block tr-10)
 
-Terms the book adds go here.
+The first lower-secondary Turkish book (13.12.2026); tr-10 owns the tr0 lines of `gy6` and `geometrie`. "Gymnasium" stays
+German and is explained once on the start page (grades 5 to 12, ends with the Abitur; grade 6 compares with the 6th grade
+of the ortaokul, the upper grades with the Anadolu lisesi). **Ortaokul notation for the later lower-secondary books**
+(MEB 5th to 8th grade), also in the widgets:
+
+| What | German book | Turkish edition (ortaokul) |
+|---|---|---|
+| multiplication | `\cdot` | `\cdot` (MEB writes the dot from grade 6 on; × only in primary school) – unchanged |
+| division | `3 : 4`, `\tfrac34 : \tfrac12` | **`3 \div 4`**, `\tfrac34 \div \tfrac12` (MEB writes ÷); tr0 rule in `gy6.js` turns " : " between a digit or brace and a digit, `\tfrac` or a single letter into `\div` in the widget output; the rule-of-three arrows "↓ : 3" → "↓ ÷ 3" (tr-10 rule) |
+| ratio / quotient column | $y : x$ | $y \div x$ (bölüm); a ratio of angles stays $1 : 2 : 3$, a map scale 1 : 1000 |
+| fractions, mixed numbers | $\tfrac34$, $2\tfrac13$ | the same (kesir, tam sayılı kesir); "gleichnamig" = paydaları eşit, Hauptnenner = ortak payda (EKOK) |
+| decimal numbers | Dezimalzahl $0{,}375$ | **ondalık gösterim** $0{,}375$ (MEB); periodic $0{,}\overline{3}$ = devirli ondalık gösterim, Periode = devreden |
+| percent | $30\,\%$ | $\%30$ (section 1) |
+| natural numbers / gebrochene Zahlen | $\mathbb{N} = \{0, 1, 2, \ldots\}$, $\mathbb{Q}^+$ | doğal sayılar $\mathbb{N}$ (with 0, as in Turkey; from 1 = sayma sayıları) · **kesirli sayılar** $\mathbb{Q}^+$ (with 0, said once) |
+| sets | Menge, Element, Teilmenge, Mengendiagramm | küme, eleman, alt küme ($\subset$), Venn şeması |
+| perimeter · area | $u$ · $A$ | **$\text{Ç}$** (çevre) · $A$ (alan), as tr-1 |
+| base and height of a triangle / parallelogram | $g$, $h$ | $g$ (taban), $h$ (yükseklik) stay: the `flaeche6` picture draws them; $h_a$, $h_c$ unchanged |
+| prism | $G$, $M$, $O$, $u$ | taban alanı $G$ · yanal alan $A_y$ · yüzey alanı $A$ · tabanın çevresi $\text{Ç}$; also in `prisma6` (phrases, and the net label M → A_y) |
+| segment · length | $\overline{AB}$, $\overline{AB} = 3$ cm | $[AB]$ (doğru parçası) · $\|AB\| = 3$ cm |
+| angle measure in a proof | $\angle BAC$ | $\widehat{BAC}$; the interior angles stay $\alpha$, $\beta$, $\gamma$ |
+| congruence cases | sss, sws, wsw, SsW, www | **KKK, KAK, AKA, KKA** (K kenar, A açı; KKA = two sides and the angle opposite the larger one), AAA; eş, $\cong$ (also in `konstruktion6`) |
+| special points of a triangle | $U$, $I$, $H$, $S$ | çevrel çemberin merkezi **$O$**, iç teğet çemberin merkezi $I$, diklik merkezi $H$, ağırlık merkezi **$G$** (also in `linien6`); Euler doğrusu |
+| ggT · kgV | ggT$(24, 36)$, kgV | **EBOB**$(24, 36)$, **EKOK** (also in `primfaktor6`) |
+| Pick's theorem | $A = I + \tfrac{R}{2} - 1$ | $A = I + \tfrac{S}{2} - 1$ (iç / sınır noktaları) |
+| calculator mark | TR | HM (hesap makinesi), said on the start page |
+| chapter letter Wahlbereich | W | S (seçmeli alan, as tr-1) |
+
+| German | Turkish |
+|---|---|
+| Zuordnung · Pfeildarstellung · mehrdeutig / eindeutig / eineindeutig | eşleme · ok şeması · çok değerli / tek değerli / bire bir |
+| Wortform · Wertetabelle · Diagramm · Gleichung | sözel gösterim · değer tablosu · grafik · denklem |
+| absolute / relative Häufigkeit · Zufallsversuch · Strichliste · Reißzwecke | mutlak / göreli sıklık · rastgele deney · çetele · raptiye |
+| Kopf / Zahl (coin) · Würfel (die) · Glücksrad | tura / yazı · zar · çarkıfelek (the die and "Zahl" of `zufall6` are rules) |
+| direkt / indirekt proportional · Quotienten- / Produktgleichheit · Proportionalitätsfaktor | doğru / ters orantılı · bölümlerin / çarpımların eşitliği · orantı sabiti |
+| Dreisatz · auf eins zurückrechnen | üçlü kural · bire indirgemek |
+| Vorrangregeln · Punkt- / Strichrechnung · Kommutativ- / Assoziativ- / Distributivgesetz | işlem önceliği · çarpma ve bölme / toplama ve çıkarma · değişme / birleşme / dağılma özelliği |
+| Umkehraufgabe · Probe · Ungleichung · Lösungsplan · Planfigur | ters işlem · sağlama · eşitsizlik · çözüm planı · taslak şekil |
+| Kehrwert · Überschlag · Kürzen über Kreuz | çarpmaya göre ters · tahmin · çapraz sadeleştirme |
+| Definition · Satz · Voraussetzung · Behauptung · Wenn-dann-Form · direkter Beweis | tanım · teorem · hipotez · hüküm · “eğer … ise …” biçimi · doğrudan ispat |
+| Innenwinkelsatz · Wechselwinkel · Nebenwinkel · gestreckter Winkel · Außenwinkel | iç açılar teoremi · iç ters açılar · komşu bütünler açılar · doğru açı · dış açı |
+| Basiswinkelsatz · Schenkel · Basis · Seiten-Winkel-Beziehung · Dreiecksungleichung | taban açıları teoremi · yan kenarlar · taban · kenar-açı bağıntısı · üçgen eşitsizliği |
+| Mittelsenkrechte · Winkelhalbierende · Höhe · Seitenhalbierende · Umkreis · Inkreis | kenar orta dikme · açıortay · yükseklik · kenarortay · çevrel çember · iç teğet çember |
+| Drachenviereck · Raute · Haus der Vierecke · Rückführprinzip | deltoid · eşkenar dörtgen · dörtgenler evi · bilinene indirgeme ilkesi |
+| Prisma · Quader · Würfel · Grund- / Deckfläche · Mantel · Kante · Ecke · Fläche | prizma · dikdörtgenler prizması · küp · taban / tavan · yanal yüzey · ayrıt · köşe · yüz |
+| Schrägbild · Kavalierperspektive · Körpernetz · Oberflächeninhalt · Volumen | eğik görünüm · kavalye perspektifi · açınım · yüzey alanı · hacim |
+| Anteil · Kreisdiagramm · Flächen- / Volumenanteil | pay · daire grafiği · alan / hacim payı |
+| Primzahl · zusammengesetzt · Sieb des Eratosthenes · Faktorbaum · Quersumme | asal sayı · bileşik sayı · Eratosthenes kalburu · çarpan ağacı · rakamları toplamı |
+| Primzahlzwillinge · vollkommene / befreundete Zahlen · euklidischer Algorithmus | ikiz asallar · mükemmel / dost sayılar · Öklid algoritması |
+| people | Lea, Lena → Ece, Elif · Max, Tom → Mert, Can · Ina → Defne · Ana, Ben → Ayşe, Burak (also in the widgets) |
+| Euklid · Pythagoreer | Öklid · Pisagorcular (Eratosthenes, Euler, Pick, Stevin, Playfair, Kerrich stay) |

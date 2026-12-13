@@ -1118,7 +1118,7 @@
         // Italian: "Quadrilatero", French: "Quadrilatère", Portuguese: "Quadrilátero")
         const shown = t => (B.en && window.BuchEN ? BuchEN.plain(t) : B.lang === 'es' && window.BuchES ? BuchES.plain(t) :
             B.lang === 'it' && window.BuchIT ? BuchIT.plain(t) : B.lang === 'fr' && window.BuchFR ? BuchFR.plain(t) :
-            B.lang === 'pt' && window.BuchPT ? BuchPT.plain(t) : t);
+            B.lang === 'pt' && window.BuchPT ? BuchPT.plain(t) : B.lang === 'tr' && window.BuchTR ? BuchTR.plain(t) : t);
         const ancestors = n => { const set = new Set([n]); const go = m => VK[m].up.forEach(u => { if (!set.has(u)) { set.add(u); go(u); } }); go(n); return set; };
         function render() {
             const anc = ancestors(S.n);
