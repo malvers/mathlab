@@ -43,6 +43,10 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-8 mathegy12-tr:
         // kreuzprodukt (lb7-1): Vektorprodukt = vektörel çarpım
         'zwei Vektoren': 'iki vektör', 'Dachfläche': 'Çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen', 'Welche Fläche?': 'Hangi alan?',
+        // winkel3d (lb7-2): Schnittwinkel = kesişme açısı
+        'Gerade – Gerade': 'Doğru – doğru', 'stumpfe Vektoren': 'geniş açılı vektörler', 'Gerade – Ebene': 'Doğru – düzlem', 'schräg': 'eğik', 'Ebene – Ebene': 'Düzlem – düzlem',
+        'Dach und Boden': 'Çatı ve zemin', 'Welcher Winkel?': 'Hangi açı?',
+        'spitz': 'dar', 'senkrecht': 'dik',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -104,6 +108,21 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.', '$\\vec{u}$ ve $\\vec{v}$ paraleldir: Vektörel çarpım sıfır vektörüdür, bir alan germezler.'],
         ['Probe: $(\\vec{u} \\times \\vec{v})', 'Sağlama: $(\\vec{u} \\times \\vec{v})'], ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: Vektörel çarpım iki vektöre de diktir'],
         [' (im Bild verkürzt gezeichnet)', ' (resimde kısaltılarak çizildi)'], ['Dreieck: $A = ', 'Üçgen: $A = '], ['Parallelogramm: $A = ', 'Paralelkenar: $A = '], [' Flächeneinheiten', ' birim kare'],
+        // winkel3d
+        ['Der Nullvektor hat keine Richtung, er liefert keinen Winkel.', 'Sıfır vektörünün doğrultusu yoktur, bir açı vermez.'],
+        ['Die Richtungsvektoren sind parallel: Die Geraden sind parallel oder identisch, sie schneiden sich nicht unter einem Winkel.', 'Doğrultu vektörleri paraleldir: Doğrular paralel ya da çakışıktır, bir açıyla kesişmezler.'],
+        ['Die Vektoren selbst schließen $', 'Vektörlerin kendisi $'], ['$ ein, also einen stumpfen Winkel. Die Geraden bilden den spitzen Nebenwinkel $180^\\circ - ', '$ açı yapar, yani geniş bir açı. Doğrular dar komşu açıyı oluşturur: $180^\\circ - '],
+        ['$; dafür steht der Betrag im Zähler.', '$; paydaki mutlak değer bunun içindir.'],
+        ['Das Skalarprodukt ist $0$: Die Geraden schneiden sich senkrecht.', 'İç çarpım $0$: Doğrular dik kesişir.'],
+        ['Das Skalarprodukt ist positiv, der Winkel zwischen den Vektoren ist schon spitz.', 'İç çarpım pozitiftir, vektörler arasındaki açı zaten dardır.'],
+        ['Winkel zwischen $\\vec{u}$ und dem Normalenvektor: $\\cos\\alpha = ', '$\\vec{u}$ ile normal vektör arasındaki açı: $\\cos\\alpha = '],
+        ['Der Winkel zur Ebene ergänzt ihn zu $90^\\circ$: $\\sin\\varphi = ', 'Düzlemle yapılan açı onu $90^\\circ$\'ye tamamlar: $\\sin\\varphi = '],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$.', '. İç çarpım $0$: $g$, $E$\'ye paraleldir ya da $E$\'nin içindedir.'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$.', '. $\\vec{u}$, $\\vec{n}$\'nin bir katıdır: $g$, $E$\'ye diktir.'],
+        ['. Gelb gestrichelt: die Projektion von $g$ in die Ebene.', '. Sarı kesikli: $g$\'nin düzlem üzerine izdüşümü.'],
+        ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', 'Normal vektörler paraleldir: Düzlemler paralel ya da çakışıktır.'],
+        ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', 'Beyaz: doğrultu vektörü $\\vec{n}_1 \\times \\vec{n}_2 = '],
+        ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$ olan $s$ kesişim doğrusu. Açı ona dik olarak, düzlemlerdeki iki renkli çizgi arasında ölçülür.'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
