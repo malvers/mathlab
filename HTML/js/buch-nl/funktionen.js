@@ -110,6 +110,17 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-9 mathegy11-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // potenzfunktion (lb1-2): Polstelle = pool, Vorzeichenwechsel = tekenwisseling (woordenlijst mathegy9-nl)
+        'Verwandte zeigen': 'Familie tonen', 'Graph einer Potenzfunktion': 'Grafiek van een machtsfunctie',
+        'Nullstelle': 'Nulpunt', 'Polstelle': 'Pool', 'Gemeinsame Punkte': 'Gemeenschappelijke punten',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': 'geen, $f$ is alleen voor $x \\geq 0$ gedefinieerd',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': 'symmetrisch in de $y$-as, want $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': 'puntsymmetrisch in de oorsprong, want $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': 'stijgend voor $x \\geq 0$', 'steigt überall': 'overal stijgend',
+        'fällt für $x < 0$, steigt für $x > 0$': 'dalend voor $x < 0$, stijgend voor $x > 0$',
+        'steigt für $x < 0$, fällt für $x > 0$': 'stijgend voor $x < 0$, dalend voor $x > 0$',
+        'fällt für $x < 0$ und fällt für $x > 0$': 'dalend voor $x < 0$ en dalend voor $x > 0$',
+        'senkrecht $x = 0$, waagerecht $y = 0$': 'verticaal $x = 0$, horizontaal $y = 0$',
         // book nl-17 mathe8-nl:
         // book nl-18 mathe9-nl:
         // book nl-19 mathe10-nl:
@@ -215,6 +226,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-9 mathegy11-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // potenzfunktion: the pole row "$x = 0$, mit Vorzeichenwechsel"
+        [', mit Vorzeichenwechsel', ', met tekenwisseling'], [', ohne Vorzeichenwechsel', ', zonder tekenwisseling'],
         // book nl-17 mathe8-nl:
         // book nl-18 mathe9-nl:
         // book nl-19 mathe10-nl:
