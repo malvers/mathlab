@@ -30,6 +30,12 @@ window.BuchNL && BuchNL.add('gy5', {
         'Hunderttausender': 'Honderdduizendtallen', 'Millionen': 'Miljoenen', 'Runden auf': 'Afronden op', 'Neue Zahl': 'Nieuw getal', 'Mitte': 'Midden',
         'Zieh den Punkt. Liegt er genau in der Mitte oder rechts davon, wird aufgerundet, sonst abgerundet.':
             'Sleep het punt. Ligt het precies in het midden of rechts daarvan, dan rond je naar boven af, anders naar beneden.',
+        // quader5: balk, scheve projectie, uitslag, eenheidskubusjes; the faces of the net; V and O stay (Doc, 29.11.2026: "G M O u bleiben")
+        'Schrägbild': 'Scheve projectie', 'Netz': 'Uitslag', 'Einheitswürfel': 'Eenheidskubusjes', 'Ansicht': 'Weergave',
+        'Länge a (cm)': 'Lengte a (cm)', 'Breite b (cm)': 'Breedte b (cm)', 'Höhe c (cm)': 'Hoogte c (cm)',
+        'hinten': 'achter', 'oben': 'boven', 'vorn': 'voor', 'unten': 'onder', 'links': 'links', 'rechts': 'rechts',
+        'Gegenüberliegende Flächen haben dieselbe Farbe: Sie sind gleich groß.': 'Tegenover elkaar liggende vlakken hebben dezelfde kleur: ze zijn even groot.',
+        'Alle Kanten gleich lang: ein Würfel.': 'Alle ribben even lang: een kubus.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -41,6 +47,8 @@ window.BuchNL && BuchNL.add('gy5', {
         // zahlenstrahl5 (and rundenos5 of js/buch-os5.js)
         ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'Bij 5, 6, 7, 8 of 9 rond je <b>naar boven</b> af.'],
         ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Bij 0, 1, 2, 3 of 4 rond je <b>naar beneden</b> af.'],
+        // quader5 (the nl0 rule has already made "4 · (a + b + c)" into "4 × (a + b + c)")
+        ['Alle 12 Kanten zusammen: ', 'Alle 12 ribben samen: '],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -97,5 +105,8 @@ window.BuchNL && BuchNL.add('gy5', {
             ({ 'Zehner': 'tientallen', 'Hunderter': 'honderdtallen', 'Tausender': 'duizendtallen', 'Zehntausender': 'tienduizendtallen',
                 'Hunderttausender': 'honderdduizendtallen', 'Millionen': 'miljoenen' })[p] + '. Het cijfer rechts daarvan beslist: '],
         [/^Zahlenstrahl mit der Zahl (.+) zwischen (.+) und (.+)$/, 'Getallenlijn met het getal $1 tussen $2 en $3'],
+        // quader5: the aria label, the layers of unit cubes (after the nl0 rule: "3 × 3")
+        [/^Quader (\d+) mal (\d+) mal (\d+)$/, 'Balk van $1 bij $2 bij $3'],
+        [/(\d+) Schicht(?:en)? mit je (\d+) [·×] (\d+) = (\d+) Würfeln\./g, (m, c, a, b, n) => c + (c === '1' ? ' laag van ' : ' lagen van elk ') + a + ' × ' + b + ' = ' + n + ' kubusjes.'],
     ]
 });
