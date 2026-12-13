@@ -510,7 +510,35 @@ Spreadsheet `ASELECTTUSSEN`, `RICHTING`, `SNIJPUNT`; GeoGebra `Dilate`. Lab name
 
 ## mathegy9-nl (GY 9, block nl-13)
 
-Terms the book adds go here.
+Set by Beth (nl-13, 13.12.2026). Klas 3 havo/vwo, notation as in mathegy6/7/8-nl: × for the product in the pages, points `(2, 3)` /
+`T(2,5; -2,25)`, intervals `[150, 160\rangle`, `\langle \leftarrow, 0]`, domein `D_f`, bereik `B_f`, solution set `V`. Quadratics the Dutch way:
+topvorm `a(x - p)^2 + q` with top `T(p, q)`, standaardvorm `x^2 + bx + c` / `ax^2 + bx + c`; the German p-q formula is replaced by the
+abc-formule with `D = b^2 - 4ac` (lb1-4 rewritten, all answers unchanged), Vieta = som en product (`x_1 + x_2 = -b`, `x_1 x_2 = c`).
+Transformations `a \times f(x)` (vermenigvuldigen t.o.v. de x-as), `f(x - p) + q` (verschuiven), `f(bx)`; the widget parameter keeps its `c`.
+`u` stays for the circumference (said once on lb2, as "G M O u bleiben"); `s` stays for the standard deviation (σ named once), as the widgets
+write it. German school grades stay in lb4 (said once: 1 is the best). Revenue `E(x)` → opbrengst `R(x)`. Lisa → Lotte, Anna/Bea → Anouk/Fleur.
+
+| Deutsch | Nederlands |
+|---|---|
+| Potenz · Wurzel · Radizieren · Potenzgesetze · Permanenzprinzip | macht · wortel (derdemachtswortel) · worteltrekken · rekenregels voor machten · permanentieprincipe |
+| Wurzelgleichung · Scheinlösung | wortelvergelijking · schijnoplossing |
+| Potenzfunktion · Hyperbel · Polstelle mit/ohne VZW · Polynom, Grad | machtsfunctie · hyperbool · pool met/zonder tekenwisseling · polynoom (veelterm), graad |
+| Lösungsformel · Diskriminante · Satz von Vieta | abc-formule · discriminant · som en product (som-productmethode) |
+| Extremwertaufgabe · Zielgröße · Nebenbedingung | optimaliseringsprobleem · doelgrootheid · nevenvoorwaarde |
+| Kreisbogen · Kreisausschnitt · Kreisring · Mittelpunktswinkel | cirkelboog `b` · cirkelsector · cirkelring · middelpuntshoek |
+| Kreiszylinder · Kugel · Dichte | cilinder · bol · dichtheid `ϱ` |
+| Satzgruppe des Pythagoras · Hypotenuse · Kathete | de stelling van Pythagoras en verwante stellingen · schuine zijde · rechthoekszijde |
+| Höhensatz · Kathetensatz · Hypotenusenabschnitte p, q | hoogtestelling · rechthoekszijdestelling · stukken van de schuine zijde |
+| indirekter Beweis · Umkehrung · pythagoreische Tripel | bewijs uit het ongerijmde · omkering · Pythagoreïsche drietallen |
+| Trigonometrie · Gegenkathete · Ankathete | goniometrie · overstaande / aanliggende zijde (widget labels "overstaand a", "aanliggend b", "schuin c"; SOS CAS TOA) |
+| Steigung in % · Steigungswinkel · Höhen-/Tiefenwinkel · Umkreisradius | hellingspercentage · hellingshoek · hoogte-/dieptehoek · straal van de omgeschreven cirkel |
+| Seitenhöhe h_s · Seitenkante s · Grundkante · Mantellinie s | apothema · opstaande ribbe · ribbe van het grondvlak · beschrijvende lijn (the widget koerper says "Apothema", nl-6) |
+| Modalwert · Median · arithmetisches Mittel · Mittelwerte | modus · mediaan · gemiddelde · centrummaten |
+| Spannweite · Varianz · Standardabweichung · Ausreißer | spreidingsbreedte `R` · variantie `s^2` · standaardafwijking `s` · uitschieter |
+| Nominal-/Ordinal-/metrische Skala · Klasse · Prozentpunkte | nominale / ordinale / kwantitatieve schaal · klasse `[150, 160\rangle` · procentpunten |
+| Tabellenkalkulation · MITTELWERT, VAR.P, STABW.N | spreadsheet · `GEMIDDELDE`, `VAR.P`, `STDEV.P` (`STDEV.S`) |
+| goldener Schnitt · goldene Zahl · goldenes Rechteck/Dreieck · goldene Spirale | gulden snede · gulden getal `Φ` · gulden rechthoek/driehoek · gulden spiraal |
+| Fibonacci-Folge · äußere Teilung · DIN A4 | rij van Fibonacci · uitwendige verdeling · A4 |
 
 ## mathe5-nl (OS 5, block nl-14)
 

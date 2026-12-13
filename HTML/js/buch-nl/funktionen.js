@@ -112,6 +112,30 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-9 mathegy11-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // potenzfunktion (lb1-2): Polstelle = pool, Vorzeichenwechsel = tekenwisseling (woordenlijst mathegy9-nl)
+        'Verwandte zeigen': 'Familie tonen', 'Graph einer Potenzfunktion': 'Grafiek van een machtsfunctie',
+        'Nullstelle': 'Nulpunt', 'Polstelle': 'Pool', 'Gemeinsame Punkte': 'Gemeenschappelijke punten',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': 'geen, $f$ is alleen voor $x \\geq 0$ gedefinieerd',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': 'symmetrisch in de $y$-as, want $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': 'puntsymmetrisch in de oorsprong, want $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': 'stijgend voor $x \\geq 0$', 'steigt überall': 'overal stijgend',
+        'fällt für $x < 0$, steigt für $x > 0$': 'dalend voor $x < 0$, stijgend voor $x > 0$',
+        'steigt für $x < 0$, fällt für $x > 0$': 'stijgend voor $x < 0$, dalend voor $x > 0$',
+        'fällt für $x < 0$ und fällt für $x > 0$': 'dalend voor $x < 0$ en dalend voor $x > 0$',
+        'senkrecht $x = 0$, waagerecht $y = 0$': 'verticaal $x = 0$, horizontaal $y = 0$',
+        // extremwert (lb1-4): Zielgröße = doelgrootheid, Nebenbedingung = nevenvoorwaarde, Gehege = ren; 'Aufgabe' as in gy6.js
+        'Aufgabe': 'Som', 'Seite $x$': 'Zijde $x$', 'MAUER': 'MUUR', 'Flächeninhalt in Abhängigkeit von x': 'Oppervlakte als functie van x',
+        'Rechteckiges Gehege an einer Mauer mit 40 m Zaun': 'Rechthoekige ren langs een muur met 40 m hek',
+        'Rechteck mit festem Umfang 24 cm': 'Rechthoek met een vaste omtrek van 24 cm',
+        'Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.':
+            'Doelgrootheid $A = x \\cdot (40 - 2x)$, nevenvoorwaarde: lengte van het hek $x + (40 - 2x) + x = 40$.',
+        'Scheitelpunktform: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$': 'Topvorm: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$',
+        'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'Maximum: $x = 10\\,\\text{m}$, breedte $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.',
+        'Such die größte Fläche. Sie liegt am Scheitel der Parabel.': 'Zoek de grootste oppervlakte. Die ligt bij de top van de parabool.',
+        'Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.': 'Doelgrootheid $A = x \\cdot y$, nevenvoorwaarde $2x + 2y = 24$, dus $y = 12 - x$.',
+        'Scheitelpunktform: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$': 'Topvorm: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$',
+        'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'Maximum: het vierkant met zijde $6\\,\\text{cm}$, $A = 36\\,\\text{cm}^2$.',
+        'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'Welke rechthoek met omtrek $24\\,\\text{cm}$ heeft de grootste oppervlakte?',
         // book nl-17 mathe8-nl:
         // book nl-18 mathe9-nl:
         // book nl-19 mathe10-nl:
@@ -217,6 +241,12 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-9 mathegy11-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // potenzfunktion: the pole row "$x = 0$, mit Vorzeichenwechsel"
+        [', mit Vorzeichenwechsel', ', met tekenwisseling'], [', ohne Vorzeichenwechsel', ', zonder tekenwisseling'],
+        // parabelschar: "$f_a(x) = …$ für $a = 1$" (the same Dutch as analysis.js)
+        ['$ für $', '$ voor $'],
+        // extremwert: "Jetzt: $A(6) = …$"
+        ['Jetzt: $A(', 'Nu: $A('],
         // book nl-17 mathe8-nl:
         // book nl-18 mathe9-nl:
         // book nl-19 mathe10-nl:

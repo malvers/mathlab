@@ -17,6 +17,49 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-11 mathegy7-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // titelbildgy9
+        'Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel':
+            'Omslag: rechthoekige driehoek met de vierkanten op zijn zijden, een gulden rechthoek met spiraal, een cirkel tussen twee zeshoeken en een parabool',
+        // kreisteil (lb2): Kreisbogen = cirkelboog, Kreisausschnitt = cirkelsector, Mittelpunktswinkel = middelpuntshoek
+        'Radius $r$': 'Straal $r$', 'Mittelpunktswinkel $\\alpha$': 'Middelpuntshoek $\\alpha$',
+        'Kreis mit Kreisausschnitt und Kreisbogen': 'Cirkel met cirkelsector en cirkelboog', 'Kreisbogen': 'Cirkelboog', 'Kreisausschnitt': 'Cirkelsector',
+        // pythagoras (lb3-1): Kathete = rechthoekszijde, Hypotenuse = schuine zijde, Kathetensatz = rechthoekszijdestelling, Höhensatz = hoogtestelling
+        'Kathetensatz': 'Rechthoekszijdestelling', 'Höhensatz': 'Hoogtestelling', 'Satz': 'Stelling', 'gleichschenklig': 'gelijkbenig',
+        'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
+            'Trek aan het punt $C$. Het blijft op de Thalescirkel op $\\overline{AB}$, daarom is de hoek bij $C$ altijd recht.',
+        'Rechtwinkliges Dreieck mit Quadraten über den Seiten': 'Rechthoekige driehoek met vierkanten op de zijden',
+        'Die beiden Kathetenquadrate haben zusammen genau den Flächeninhalt des Hypotenusenquadrats.':
+            'De twee vierkanten op de rechthoekszijden hebben samen precies de oppervlakte van het vierkant op de schuine zijde.',
+        'Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.': 'Elk vierkant op een rechthoekszijde is even groot als de rechthoek eronder.',
+        'Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.':
+            'Het vierkant op de hoogtelijn is even groot als de rechthoek uit de twee stukken van de schuine zijde.',
+        // trigo (lb3-2): Gegenkathete = overstaande zijde, Ankathete = aanliggende zijde, Hypotenuse = schuine zijde (SOS CAS TOA)
+        'Kosinus': 'Cosinus', 'Verhältnis': 'Verhouding', 'Winkel $\\alpha$': 'Hoek $\\alpha$', 'Hypotenuse $c$': 'Schuine zijde $c$',
+        'Gegenkathete a': 'overstaand a', 'Ankathete b': 'aanliggend b', 'Hypotenuse c': 'schuin c',
+        'Rechtwinkliges Dreieck mit Winkel alpha': 'Rechthoekige driehoek met hoek alfa',
+        'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
+            'Verander $c$: de driehoek wordt groter of kleiner, de drie verhoudingen blijven gelijk. Ze hangen alleen van de hoek af.',
+        // vieleck (lb3-2): Archimedes' polygons inside and outside the circle
+        'Ecken verdoppeln': 'Hoekpunten verdubbelen', 'Zurück auf 6': 'Terug naar 6', 'Anzahl der Ecken $n$': 'Aantal hoekpunten $n$',
+        'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'Cirkel met ingeschreven en omgeschreven veelhoek',
+        'innen': 'binnen', 'außen': 'buiten',
+        'Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:': 'Cirkel met $r = 1$, dus $u = 2\\pi$. Omtrek gedeeld door $2$:',
+        // spitzkoerper (lb3-3): Seitenhöhe = apothema h_s, Seitenkante = opstaande ribbe s (gy7), Mantellinie = apothema s (gleichungen nl-6)
+        'Quadratische Pyramide': 'Vierkante piramide', 'Kreiskegel': 'Kegel', 'Körper': 'Ruimtefiguur', 'Seitenhöhe': 'Apothema',
+        'Seitenkante': 'Opstaande ribbe', 'Hilfsdreieck': 'Hulpdriehoek', 'Grundkante $a$': 'Ribbe van het grondvlak $a$', 'Höhe $h$': 'Hoogte $h$',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'Vierkante piramide in scheve projectie met hulpdriehoek',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'Kegel in scheve projectie met hulpdriehoek',
+        // goldenerschnitt (wb): goldener Schnitt = gulden snede, goldenes Rechteck / Dreieck = gulden rechthoek / driehoek, goldene Spirale = gulden spiraal
+        'Strecke teilen': 'Lijnstuk verdelen', 'Goldenes Rechteck': 'Gulden rechthoek', 'Pentagramm': 'Pentagram', 'Ansicht': 'Weergave',
+        'Golden teilen': 'Gulden verdelen', 'Quadrate abschneiden': 'Vierkanten afknippen',
+        'Ganzes : größerer Teil': 'geheel : groter deel', 'größerer : kleinerer Teil': 'groter : kleiner deel',
+        'Strecke AB mit Teilungspunkt T': 'Lijnstuk AB met deelpunt T',
+        'Beide Verhältnisse sind gleich: goldener Schnitt, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.':
+            'Beide verhoudingen zijn gelijk: gulden snede, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.',
+        'Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.': 'Sleep het punt $T$ tot beide verhoudingen gelijk zijn.',
+        'Goldenes Rechteck, in Quadrate zerlegt, mit Spirale': 'Gulden rechthoek, opgedeeld in vierkanten, met spiraal',
+        'Regelmäßiges Fünfeck mit Pentagramm': 'Regelmatige vijfhoek met pentagram',
+        'Seite': 'Zijde', 'größerer Teil': 'groter deel', 'kleinerer Teil': 'kleiner deel',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -33,6 +76,24 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-11 mathegy7-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // kreisteil
+        ['Anteil am Vollkreis: $', 'Deel van de volle cirkel: $'],
+        ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Trek aan het eind van de boog. Ter vergelijking de hele cirkel: $u \\approx '],
+        // pythagoras: "$a^2 \approx 9$ und $c \times p …$" (the same Dutch as funktionen.js)
+        ['$ und $', '$ en $'],
+        // trigo: the ratios inside the formulas, as the page writes them (overstaand, aanliggend, schuin)
+        ['\\text{Gegenkathete}', '\\text{overstaand}'], ['\\text{Ankathete}', '\\text{aanliggend}'], ['\\text{Hypotenuse}', '\\text{schuin}'],
+        // vieleck: "Also $3,14103 < \pi < 3,14271$, Abstand $0,00168$."
+        ['Also $', 'Dus $'], ['$, Abstand $', '$, verschil $'],
+        // goldenerschnitt
+        [' · größerer Teil $', ' · groter deel $'], ['$ · kleinerer Teil $', '$ · kleiner deel $'],
+        ['\\text{Ganzes}', '\\text{geheel}'], ['\\text{größerer Teil}', '\\text{groter deel}'], ['\\text{kleinerer Teil}', '\\text{kleiner deel}'],
+        ['Seiten $', 'Zijden $'],
+        [' : 1$. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor $\\Phi$ verkleinert.',
+            ' : 1$. Knip je het vierkant op de korte zijde af, dan blijft er weer een gulden rechthoek over, verkleind met de factor $\\Phi$.'],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ en diagonaal $d$ van de regelmatige vijfhoek: $'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'Elke diagonaal wordt door een andere volgens de gulden snede verdeeld: '],
+        [', und der größere Teil ist genau so lang wie die Seite.', ', en het grotere deel is precies even lang als de zijde.'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -53,6 +114,9 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-11 mathegy7-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // goldenerschnitt: "Nach 5 Schnitten ist die lange Seite nur noch $\tfrac{1}{\Phi^{5}} \approx 9,0 %$ so lang. …"
+        [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch \$\\tfrac\{1\}\{\\Phi\^\{(\d+)\}\} \\approx ([^$]*)\$ so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./g,
+            'Na $1 keer knippen is de lange zijde nog maar $\\tfrac{1}{\\Phi^{$2}} \\approx $3$ zo lang. De kwartcirkels vormen de <b>gulden spiraal</b>.'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
