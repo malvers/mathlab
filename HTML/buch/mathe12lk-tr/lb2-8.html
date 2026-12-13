@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 12 LK · Bölüm 2.8 · Optimizasyon problemleri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Modellemek, uçta ekstremumlar, durum ayrımları. Bölüm 2.8, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 12 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.8 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.8 · ÖĞRENME ALANI 2 · MAYIS</p>
+            <h1>Optimizasyon problemleri</h1>
+            <p class="b-hero-lead">Şimdi türev bir araca dönüşüyor. Bir kartondan hacmi olabildiğince büyük bir kutu yapılmalı, bir konserve kutusu olabildiğince az tenekeyle yetinmeli,
+                bir cankurtaran boğulmak üzere olan kişiye olabildiğince çabuk ulaşmalı. Birçok olanak arasından <b>en iyisini</b> bulmayı, uçları unutmamayı
+                ve problem bir parametreye bağlıysa durumları ayırmayı öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">UYGULAMAK · MODELLEMEK</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x*(30-2*x)*(20-2*x)"]' data-labels='["V"]' data-lat="[7.6]" data-pts="[[3.92,1056.3]]" data-x="-0.5,10.5" data-y="-100,1250" data-xl="x" data-yl="V" data-h="240" data-aria="Kutunun hacim fonksiyonu ve maksimumu"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>optimizasyon problemlerinde</b> amaç fonksiyonunu, kısıtı ve tanım kümesini kurmak</li>
+                <li><b>uç noktalardaki ekstremumlara</b> dikkat etmek ve modelleri <b>eleştirel biçimde değerlendirmek</b></li>
+                <li>kökler ve $\mathrm{e}$ fonksiyonları içeren amaç fonksiyonları kurmak, <b>uzaklıkları</b> ve <b>en hızlı yolları</b> optimize etmek</li>
+                <li><b>Parametreli</b> problemleri çözmek ve bunu yaparken <b>durumları ayırmak</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x + y = 5$, $x - y = -1$ sistemini çöz. $x$ kaçtır?</p><div class="b-sol"><p>Taraf tarafa topla: $2x = 4$, $x = 2$ (ve $y = 3$)</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$a = 1$, $b = 2$, $c = 2$ olmak üzere $f(x) = ax^2 + bx + c$. $f(1)$ kaçtır?</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = -x^2 + 6x$'in maksimumu hangi $x$'tedir?</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="cm²"><p class="b-q-text">Bir dikdörtgenin uzunluğu 6 cm, genişliği uzunluğunun yarısı. Alanı kaçtır?</p><div class="b-sol"><p>$6 \cdot 3 = 18$ cm²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">KUTU</div>
+            <div class="b-text"><p>Bir A4 kâğıdının dört köşesinden eşit büyüklükte kareler kesin ve üstü açık bir kutu katlayın.</p>
+                <ul><li>Farklı kare büyüklüklerini deneyin. En çok hangi kutu alır?</li><li>Hacim neye bağlı? Bir formül kurun.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">SÜPERMARKETTEKİ KONSERVE</div>
+            <div class="b-text"><p>Üç konserve kutusunun çapını ve yüksekliğini ölçün ve hacimlerini hesaplayın.</p>
+                <ul><li>Aynı hacimde başka ölçüler daha az malzeme gerektirir miydi?</li><li>Gerçek kutular neden yine de çoğu zaman farklıdır?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk"><div class="b-box-title">EN HIZLI YOL</div>
+            <div class="b-text"><p>Bir cankurtaran sudan 30 m uzakta duruyor. Bir yüzücü kıyıdan 20 m uzakta ve 50 m yana kaymış durumda. Cankurtaran saniyede 6 m koşuyor ve saniyede 2 m yüzüyor.</p>
+                <ul><li>Düz yol en hızlısı mı? Yoksa tam karşıya kadar koşmalı mı?</li><li>Suya nerede girmesi gerektiğini tahmin edin ve iki yolu hesaplayın.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Amaç fonksiyonu ve kısıt" data-toc-k="1" data-toc-short="1 Optimizasyon">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">7 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Amaç fonksiyonu, kısıt, tanım kümesi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>30 cm × 20 cm'lik bir kartonun köşelerinden kenarı $x$ olan kareler kesiliyor. Kutu hangi $x$ için en çok alır?</p></div></div>
+            <div class="b-text"><p>Kutunun uzunluğu $30 - 2x$, genişliği $20 - 2x$, yüksekliği $x$'tir. Hacmi <b>amaç fonksiyonudur</b>: $V(x) = x(30 - 2x)(20 - 2x) = 4x^3 - 100x^2 + 600x$,
+                tanım kümesi $0 < x < 10$. $V'(x) = 12x^2 - 200x + 600 = 0$, $x \approx 3{,}92$ cm verir (ikinci çözüm 12,74 tanım kümesinin dışındadır). Hacim o zaman yaklaşık 1.056 cm³ olur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · OPTİMİZASYON PROBLEMLERİNİ ÇÖZMEK</div>
+                <div class="b-text">
+                    <p><b>1. Amaç fonksiyonu:</b> Hangi büyüklük en büyük ya da en küçük olmalı? Onun formülünü kur, çoğu zaman iki değişkenle.</p>
+                    <p><b>2. Kısıt:</b> Ne sabit (çevre, hacim, malzeme)? Bununla bir değişkeni yok et, amaç fonksiyonu tek değişkene bağlı kalsın.</p>
+                    <p><b>3. Tanım kümesini</b> bağlamdan belirle.</p>
+                    <p><b>4. Ekstremumu</b> $f' = 0$ ve yeter koşulla bul. <b>Uç değerleri</b> karşılaştır.</p>
+                    <p><b>5. Cevabı</b> bağlamda, birimiyle ver ve modeli eleştirel olarak sına.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Uçta ekstremum:</b> $f' = 0$ olan değer tanım kümesinin dışındaysa en iyi değer bir uçta olabilir.</p>
+            <p class="b-note"><b>Türevsiz:</b> Bir amaç fonksiyonu çok karmaşıksa bilgisayarlar en iyi değeri akıllıca deneyerek arar, örneğin parçacık sürüleriyle.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · OPTİMİZASYON</div>
+        <p class="b-help" style="margin:0 0 12px">Bir problem seç ve sürgüyle en iyi değeri ara. Sonra türevle bulunan çözümle karşılaştır.</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · PARABOLÜN ALTINDA DİKDÖRTGEN</div>
+            <div class="b-text"><p>$f(x) = 9 - x^2$ parabolünün altında, bir kenarı $x$ ekseninde ve iki köşesi parabolün üzerinde olan bir dikdörtgen var. Alanı ne zaman en büyüktür?</p></div>
+            <div class="b-sol"><p>Köşeler $\pm u$'da: genişlik $2u$, yükseklik $9 - u^2$. $A(u) = 2u(9 - u^2) = 18u - 2u^3$, $0 < u < 3$.</p>
+                <p>$A'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt3 \approx 1{,}73$, $A''(u) = -12u < 0$. <span class="b-res">$A_{\max} = 12\sqrt3 \approx 20{,}8$</span> birim kare.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · KONSERVE KUTUSU</div>
+            <div class="b-text"><p>Bir konserve kutusu 1 litre almalı. Hangi ölçüler en az tenekeyi gerektirir?</p></div>
+            <div class="b-sol"><p>Kısıt $\pi r^2 h = 1000 \Rightarrow h = \tfrac{1000}{\pi r^2}$. Amaç fonksiyonu $A(r) = 2\pi r^2 + 2\pi r h = 2\pi r^2 + \tfrac{2000}{r}$.</p>
+                <p>$A'(r) = 4\pi r - \tfrac{2000}{r^2} = 0 \Rightarrow r^3 = \tfrac{500}{\pi}$, $r \approx 5{,}42$ cm, $h \approx 10{,}84$ cm. <span class="b-res">En tasarruflu kutunun yüksekliği genişliğine eşittir.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="particleswarm" href="../../particleswarm.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARÇACIK SÜRÜSÜ</span><span class="b-lab-what">Türevsiz optimizasyon</span></span></a>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>İki sayının toplamı 20. Çarpımları ne zaman en büyüktür?</p></div>
+            <div class="b-sol"><p>$P(x) = x(20 - x)$, $P'(x) = 20 - 2x = 0$: $x = 10$, iki sayı da 10, çarpım 100.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>60 m çitle bir duvarın kenarında dikdörtgen bir alan çevriliyor (duvar bir kenar). En büyük alanı bul.</p></div>
+            <div class="b-sol"><p>$A(x) = x(60 - 2x)$, $A'(x) = 60 - 4x = 0$: $x = 15$ m, duvar tarafındaki kenar 30 m, $A = 450$ m².</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>2. alıştırmadaki gibi, ama duvar yalnızca 20 m uzunluğunda. Ne değişir?</p></div>
+            <div class="b-sol"><p>Şimdi $60 - 2x \le 20$, yani $x \ge 20$ olmalı. $[20, 30)$'da $A$ azalır, en iyi değer <b>uçta</b>, $x = 20$'dedir: $A = 20 \cdot 20 = 400$ m².</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bir işletmenin kârı $G(x) = -x^3 + 6x^2 + 15x - 20$'dir (1000 € cinsinden, $x$ 100 adet cinsinden, $0 \le x \le 8$). Kâr hangi miktarda en büyüktür?</p></div>
+            <div class="b-sol"><p>$G'(x) = -3x^2 + 12x + 15 = 0 \Rightarrow x^2 - 4x - 5 = 0 \Rightarrow x = 5$. $G''(5) = -18 < 0$. $G(5) = 80$, yani 500 adette 80.000 €. Uçlar: $G(0) = -20$, $G(8) = -28$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bir pencere, üstüne yarım çember eklenmiş bir dikdörtgenden oluşuyor. Çevresi 6 m. Hangi yarıçapta en çok ışık geçirir?</p></div>
+            <div class="b-hint"><p>Genişlik $2r$, dikdörtgenin yüksekliği $h$. Çevre $2r + 2h + \pi r = 6$. Alan $A = 2rh + \tfrac{\pi}{2} r^2$.</p></div>
+            <div class="b-sol"><p>$h = 3 - r - \tfrac{\pi}{2} r$, $A(r) = 6r - 2r^2 - \tfrac{\pi}{2} r^2$, $A'(r) = 6 - (4 + \pi) r = 0$: $r = \tfrac{6}{4 + \pi} \approx 0{,}84$ m.
+                O zaman $h \approx 0{,}84$ m olur: Dikdörtgenin yüksekliği yarıçapa eşittir.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="450" data-ph="m²"><p class="b-q-text">Duvar kenarındaki çitte (60 m çit) en büyük alan nedir?</p><div class="b-sol"><p>$15 \cdot 30 = 450$ m²</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="Çarpım"><p class="b-q-text">İki pozitif sayının toplamı 10. Çarpımları en çok kaçtır?</p><div class="b-sol"><p>$5 \cdot 5 = 25$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x) = 0$'ın çözümü tanım kümesinin dışında. En iyi değer nerededir?</p>
+            <div class="b-mc"><button>yoktur</button><button>tanım kümesinin bir ucunda</button><button>yine de $f'(x) = 0$'ın çözümünde</button></div>
+            <div class="b-sol"><p>O zaman uç değerler karşılaştırılır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Uzaklıklar, yollar ve parametreler" data-toc-k="2" data-toc-short="2 Yollar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Uzaklıklar, yollar ve parametreler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Cankurtaranın süresi, suya hangi $x$ noktasında girdiğine bağlıdır. Düz yolu koşarsa 21,2 s yoldadır,
+                tam karşıya kadar koşarsa 19,7 s. Arada en iyi bir nokta vardır. Amaç fonksiyonu artık <b>kökler</b> içerir, türevi için Bölüm 2.4'teki zincir kuralı gerekir
+                ve $T'(x) = 0$ denklemi en iyi CAS ile çözülür.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · OPTİMİZASYON PROBLEMLERİNİ ÇÖZMEK</div>
+                <div class="b-text"><ol>
+                    <li>Ekstremum olması gereken <b>amaç büyüklüğünü</b> adlandır ve önce çoğu zaman birden fazla değişkenle bir ifade olarak yaz.</li>
+                    <li><b>Kısıtla</b> biri dışındaki tüm değişkenleri yok et: Böylece <b>amaç fonksiyonu</b> elde edilir.</li>
+                    <li>Anlamlı <b>tanım kümesini</b> belirt.</li>
+                    <li>Yerel ekstremumları türevle bul ve <b>uç değerlerle</b> karşılaştır: Aranan mutlak ekstremumdur.</li>
+                    <li>Sonucu <b>bağlama</b> göre yanıtla.</li>
+                </ol></div>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · PROBLEMDE PARAMETRE</div>
+                <div class="b-text">
+                    <p>Problem bir $m$ büyüklüğüne, örneğin bir duvarın uzunluğuna bağlıysa, optimum $m$'ye göre içeride ya da <b>uçta</b> olabilir. O zaman durumlar ayrılır
+                        ve sonuç her durum için ayrı verilir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hile:</b> $d = \sqrt{\ldots}$ uzaklığı yerine $d^2$ en küçük yapılır. Karekök kesin artandır, ikisinin minimumu aynı yerdedir, ama $d^2$'nin türevi daha kolay alınır.</p>
+            <p class="b-note"><b>CAS ile:</b> $Z'(x) = 0$ denklemi zorsa sayısal olarak çözülür ya da minimum grafikten okunur. Bunun mutlak optimum olduğunu gerekçelendirmek senin görevin olarak kalır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · EN HIZLI YOL</div>
+        <p class="b-help" style="margin:0 0 12px">Su kenarındaki $P$ noktasını sürükle. Sağda $T(x)$ süresini görürsün. Hızları değiştir ve minimumun nasıl kaydığını gözlemle.</p>
+        <div data-widget="rettung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · EN KISA UZAKLIK</div>
+            <div class="b-text"><p>$y = x^2$ parabolünün hangi noktası $P(3, 0)$ noktasına en yakındır? Uzaklık ne kadardır?</p></div>
+            <div class="b-sol"><p>Parabolün bir noktası $Q(x, x^2)$'dir. Amaç fonksiyonu: $d^2(x) = (x - 3)^2 + x^4$, $T = \mathbb{R}$.</p>
+                <p>$\left(d^2\right)'(x) = 2(x - 3) + 4x^3 = 0 \iff 2x^3 + x - 3 = 0$. Tahmin: $x = 1$. Polinom bölmesi: $(x - 1)(2x^2 + 2x + 3)$; ikinci çarpanın kökü yoktur.</p>
+                <p>$\left(d^2\right)'$, 1'de $-$'den $+$'ya işaret değiştirir: <span class="b-res">$Q(1, 1)$, uzaklık $d = \sqrt{4 + 1} = \sqrt5 \approx 2{,}24$</span>. $x \to \pm\infty$ için $d^2$ her sınırı aşar, yani minimum mutlaktır.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · CANKURTARAN</div>
+            <div class="b-text"><p>Cankurtaran $A(0, 30)$'da duruyor, yüzücü $B(50, -20)$'de, su kenarı $x$ eksenidir. Saniyede 6 m koşuyor ve saniyede 2 m yüzüyor. Suya nerede girmelidir?</p></div>
+            <div class="b-sol"><p>Koşu yolu $\sqrt{30^2 + x^2}$, yüzme yolu $\sqrt{20^2 + (50 - x)^2}$. Amaç fonksiyonu $T(x) = \tfrac{\sqrt{900 + x^2}}{6} + \tfrac{\sqrt{400 + (50 - x)^2}}{2}$, tanım kümesi $[0, 50]$.</p>
+                <p>CAS, $T'(x) = 0$'ı çözer: $x \approx 44{,}3$, $T \approx 19{,}3$ s. Uç değerler: $T(0) \approx 31{,}9$ s, $T(50) \approx 19{,}7$ s.</p>
+                <p><span class="b-res">Yaklaşık 44 m yana kayarak suya girmeli</span> ve düz yola göre neredeyse 2 s kazanır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Dikdörtgen biçimli bir bahçe 400 m² olacak. Hangi ölçülerde en az çit gerekir?</p></div>
+            <div class="b-sol"><p>$xy = 400$, $x > 0$ için $\text{Ç}(x) = 2x + \tfrac{800}{x}$. $x = 20$'de $\text{Ç}'(x) = 2 - \tfrac{800}{x^2} = 0$: kenar uzunluğu 20 m olan bir kare, 80 m çit.
+                $x \to 0$ ve $x \to \infty$ için $\text{Ç}$ her sınırı aşar, yani minimum mutlaktır.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Birinci bölgedeki bir dikdörtgenin bir köşesi orijinde, karşı köşesi $f(x) = \mathrm{e}^{-x}$'in grafiği üzerinde. Alanı ne zaman en büyüktür?</p></div>
+            <div class="b-sol"><p>$u > 0$ için $A(u) = u\,\mathrm{e}^{-u}$. $u = 1$'de $A'(u) = (1 - u)\,\mathrm{e}^{-u} = 0$, $+$'dan $-$'ye işaret değişimi: $A = \tfrac1{\mathrm{e}} \approx 0{,}368$ (Bölüm 2.5, Örnek 7 ile karşılaştır).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>60 m çitle, uzunluğu $m$ olan bir duvarın önünde bir dikdörtgen çevriliyor; duvar bir kenarın yerini tutuyor. En büyük alanı $m$'ye bağlı olarak bul. 2. ve 3. alıştırmalarla karşılaştır.</p></div>
+            <div class="b-hint"><p>Duvar boyunca uzanan kenara $y$ de. O zaman $0 < y \le m$ ve $2x + y = 60$ olur.</p></div>
+            <div class="b-sol"><p>$A(y) = \tfrac{y(60 - y)}{2}$, $y = 30$'da $A'(y) = 30 - y = 0$.</p>
+                <p><b>Durum $m \ge 30$:</b> $y = 30$, $x = 15$, $A = 450$ m². <b>Durum $m < 30$:</b> $A$, $(0, m]$ üzerinde artar, maksimum $y = m$ ucundadır: $A = \tfrac{m(60 - m)}{2}$, $m = 20$ için yani 400 m².</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Yarıçapı 6 cm ve yüksekliği 12 cm olan bir koninin içine, üst tabanı koninin yanal yüzeyine değen bir silindir yerleştiriliyor. Silindir en fazla ne kadar büyük olabilir? Bu, koninin kaçta kaçıdır?</p></div>
+            <div class="b-sol"><p>Tales teoremi: $\tfrac{12 - h}{r} = \tfrac{12}{6}$, yani $h = 12 - 2r$. $[0, 6]$ üzerinde $V(r) = \pi r^2 (12 - 2r)$. $r = 4$'te $V'(r) = \pi(24r - 6r^2) = 0$, $h = 4$:
+                $V = 64\pi \approx 201$ cm³. Uçta $V = 0$. Koninin hacmi $144\pi$ cm³, silindir bunun $\tfrac49$'unu doldurur.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bir dikdörtgen, $f_a(x) = a - x^2$ ($a > 0$) grafiğinin altında, $x$ ekseni üzerinde simetrik olarak duruyor. En büyük alanı $a$'ya bağlı olarak bul ve sonucunu Örnek 1'de sına.</p></div>
+            <div class="b-sol"><p>$(0, \sqrt{a})$ üzerinde $A(u) = 2u(a - u^2)$, $A'(u) = 2a - 6u^2 = 0 \iff u = \sqrt{\tfrac{a}{3}}$. En büyük alan $A = 2\sqrt{\tfrac{a}{3}} \cdot \tfrac{2a}{3} = \tfrac{4a}{3}\sqrt{\tfrac{a}{3}}$.</p>
+                <p>$a = 9$ için: $u = \sqrt3$, $A = 12\sqrt3 \approx 20{,}8$; Örnek 1'deki gibi.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2,236" data-tol="0.002" data-ph="d ="><p class="b-q-text">$y = x^2$ parabolünün $P(3, 0)$ noktasına en küçük uzaklığı nedir (virgülden sonra üç basamak)?</p><div class="b-sol"><p>En yakın nokta $(1, 1)$, $d = \sqrt5 \approx 2{,}236$</p></div></div>
+        <div class="b-q" data-ans="40" data-ph="m"><p class="b-q-text">Bir dikdörtgenin alanı 100 m². Çevresi en az ne kadardır?</p><div class="b-sol"><p>Kenarı 10 m olan kare: 40 m</p></div></div>
+        <div class="b-q" data-ans="400" data-ph="m²"><p class="b-q-text">60 m çit, uzunluğu 20 m olan duvar (8. alıştırma). En büyük alan nedir?</p><div class="b-sol"><p>Uçta ekstremum $y = 20$: $\tfrac{20 \cdot 40}{2} = 400$ m²</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>“Kutu” keşfini bir A4 kâğıdı (29,7 cm × 21 cm) için çöz. Hangi $x$ en iyisidir?</p></div>
+            <div class="b-sol"><p>$V(x) = x(29{,}7 - 2x)(21 - 2x)$, $V'(x) = 12x^2 - 202{,}8x + 623{,}7 = 0$. $0 < x < 10{,}5$'teki çözüm: $x \approx 4{,}04$ cm, $V \approx 1128$ cm³.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Bölüm 2.5 ile ilişkilendir:</b> Kutuda gerçekten bir maksimum olduğunu ikinci türev kullanmadan gerekçelendir.</p></div>
+            <div class="b-sol"><p>$x = 0$ ve $x = 10$ uçlarında $V = 0$'dır, arada $V > 0$'dır. İçerideki $V' = 0$ olan tek nokta maksimum olmak zorundadır.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Konserve kutusu için model eleştirisi: Gerçek konserve kutuları çoğu zaman $h = 2r$ hesabının önerdiğinden daha yüksektir. Modelin gerçeği neden yalnızca kısmen yakaladığına dair nedenler say.</p></div>
+            <div class="b-sol"><p>Örneğin: Kapak ve taban yan yüzeyden daha kalındır ya da malzeme gerektiren bir kıvrımları vardır. Kutular rafa, ele ve makinelere sığmalıdır.
+                Teneke fiyatları maliyetin yalnızca bir parçasıdır. Etiket ve istifleme de rol oynar.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>Fizikle ilişkilendir:</b> Cankurtaran için genel olarak göster: $T'(x) = 0$'dan $\tfrac{\sin\alpha}{v_1} = \tfrac{\sin\beta}{v_2}$ çıkar; burada $\alpha$ ve $\beta$, yolların su kenarına dik olan normalle yaptığı açılardır.</p></div>
+            <div class="b-sol"><p>$A(0, a)$, $B(b, -c)$ ile: $T(x) = \tfrac{\sqrt{a^2 + x^2}}{v_1} + \tfrac{\sqrt{c^2 + (b - x)^2}}{v_2}$. Zincir kuralıyla: $T'(x) = \tfrac{x}{v_1\sqrt{a^2 + x^2}} - \tfrac{b - x}{v_2\sqrt{c^2 + (b - x)^2}}$.
+                $\tfrac{x}{\sqrt{a^2 + x^2}}$ ve $\tfrac{b - x}{\sqrt{c^2 + (b - x)^2}}$ kesirleri tam olarak $\sin\alpha$ ve $\sin\beta$'dır. Bu, ışığın kırılma yasasıdır.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Dairesel kesitli bir ağaç gövdesinden (çap 40 cm) dikdörtgen kesitli bir kiriş kesiliyor. Taşıma gücü $b \cdot h^2$ ile orantılıdır. Hangi ölçülerde en çok taşır?</p></div>
+            <div class="b-sol"><p>$b^2 + h^2 = 40^2$, yani $(0, 40)$ üzerinde $T(b) = b(1600 - b^2)$. $T'(b) = 1600 - 3b^2 = 0$: $b = \tfrac{40}{\sqrt3} \approx 23{,}1$ cm, $h = 40\sqrt{\tfrac23} \approx 32{,}7$ cm. Oran $h : b = \sqrt2$'dir.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Işık en hızlı yolu seçer" data-toc-k="X" data-toc-short="Fermat">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH VE FİZİK</span></div>
+    <h2>Işık en hızlı yolu seçer</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Suyun içindeki bir çubuk kırılmış gibi görünür, çünkü ışık su yüzeyinde yön değiştirir. Bunun yasasını Willebrord Snellius ve René Descartes bulmuştu:
+                Normalle yapılan iki açının sinüslerinin oranı sabittir. Ama neden özellikle sinüsler?</p>
+            <p>Pierre de Fermat bunu 1662'de, hekim Marin Cureau de la Chambre'a yazdığı bir mektuba eklediği iki yazıda yanıtladı. Varsayımı şuydu: Doğa en kısa yolu değil,
+                <b>en hızlı</b> yolu seçer ve ışık suda havadakinden daha yavaştır. Maksimumlar ve minimumlar için geliştirdiği yöntemle tam da cankurtaran problemini hesapladı
+                ve kendisi de şaşırarak sinüs yasasını elde etti (14. alıştırma).</p>
+            <p>Descartes'ın taraftarları buna kızdı, çünkü Descartes ışığın suda daha hızlı olduğunu varsaymıştı. Fermat haklı çıktı: 1850'de Léon Foucault, ışığın suda daha yavaş olduğunu ölçtü.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Pierre de Fermat: “Analysis ad refractiones” ve “Synthesis ad refractiones”, Marin Cureau de la Chambre'a yazılan bir mektubun ekleri, 1662.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>OPTİMİZASYON PROBLEMİ</h4><p>Amaç fonksiyonu, kısıt, tanım kümesi, $f' = 0$, uçlar, cevap.</p></div>
+        <div><p>Kutu: $x \approx 3{,}92$ cm · konserve kutusu: $h = 2r$</p></div></div>
+    <div class="b-rueck"><div><h4>UÇTA EKSTREMUM</h4><p>$f' = 0$ dışarıdaysa uç karar verir.</p></div>
+        <div><p>20 m'lik duvarda çit: 400 m²</p></div></div>
+    <div class="b-rueck"><div><h4>UZAKLIKLAR VE YOLLAR</h4><p>$d$ yerine $d^2$'yi en küçük yap. Kök içeren amaç fonksiyonları: zincir kuralı, $T'(x) = 0$ çoğu zaman CAS ile.</p></div>
+        <div><p>Cankurtaran: yaklaşık 44 m yana, 19,3 s</p></div></div>
+    <div class="b-rueck"><div><h4>PARAMETRE</h4><p>Optimum parametreye göre içeride ya da uçta oluyorsa: durumları ayır.</p></div>
+        <div><p>Duvar $m \ge 30$: 450 m² · $m < 30$: $\tfrac{m(60 - m)}{2}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="25" data-ph="Çarpım"><p class="b-q-text">İki pozitif sayının toplamı 10. Çarpımları en çok kaçtır?</p><div class="b-sol"><p>$5 \cdot 5 = 25$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="m"><p class="b-q-text">Dikdörtgen biçimli bir bahçe 400 m² olacak. En kısa çitli dikdörtgenin kenarı ne kadardır?</p><div class="b-sol"><p>Bir kare: 20 m</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="x ="><p class="b-q-text">$x(20 - x)$ hangi $x$ için en büyüktür?</p><div class="b-sol"><p>$20 - 2x = 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="1,732" data-tol="0.005" data-ph="u ="><p class="b-q-text">$f(x) = 9 - x^2$'nin altındaki dikdörtgen: $A(u) = 18u - 2u^3$ hangi $u$ için en büyüktür?</p><div class="b-sol"><p>$u = \sqrt3 \approx 1{,}732$</p></div></div>
+            <div class="b-q" data-ans="80" data-ph="Bin €"><p class="b-q-text">$G(x) = -x^3 + 6x^2 + 15x - 20$. Bin avro cinsinden en büyük kâr nedir?</p><div class="b-sol"><p>$G(5) = 80$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">En tasarruflu konserve kutusunda …</p>
+                <div class="b-mc"><button>$h = 2r$</button><button>$h = r$</button><button>$h = \pi r$</button></div>
+                <div class="b-sol"><p>Yükseklik çapa eşittir.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OPTİMİZASYON PROBLEMLERİ</span><span class="b-lab-what">Leistungskurs, çözümlü</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-extremalaufgaben.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OPTİMİZASYON ALIŞTIRMALARI</span><span class="b-lab-what">Amaç fonksiyonu ve kısıt</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 12. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına (2026) göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-tr/gy11lk.js"></script>
+</body>
+</html>
