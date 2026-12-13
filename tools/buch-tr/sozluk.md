@@ -301,7 +301,7 @@ tr-5 owns the tr0 lines of `bgy13lk`, `gy11lk-vek` and `gy12lk`.
 | Schnittgerade · Spurgerade · Achsenabschnittsform | arakesit doğrusu · iz doğrusu · eksen kesim biçimi |
 | Pyramidenspitze $S$ | tepe köşesi $K$ (tr-3) |
 | Matrix vom Typ $(m, n)$ · verkettet · Falksches Schema · invertierbar / singulär | $(m, n)$ tipinde matris · uyumlu · Falk şeması · tersinir / tekil |
-| Einheitsmatrix $E$ · $(A \mid E) \to (E \mid A^{-1})$ | birim matris $I$ · $(A \,|\, I) \to (I \,|\, A^{-1})$ (plain bar, `\mid` would become a comma); widgets `matrixinverse`, `leontief`, `uebergang` write $I$ too (rules in `bgy13lk.js`) |
+| Einheitsmatrix $E$ · $(A \mid E) \to (E \mid A^{-1})$ | birim matris $I$ · $(A \,\|\, I) \to (I \,\|\, A^{-1})$ (plain bar, `\mid` would become a comma); widgets `matrixinverse`, `leontief`, `uebergang` write $I$ too (rules in `bgy13lk.js`) |
 | Zeilen I und II tauschen · Pivotelement | I ve II. satırların yerini değiştir · pivot eleman (rules in `bgy13lk.js`) |
 | Gozintograph · Bedarfsmatrix · Gesamtbedarfsmatrix · Produktionsplan | Gozinto grafı · ihtiyaç matrisi · toplam ihtiyaç matrisi · üretim planı |
 | Rohstoff $R$ · Zwischenprodukt $Z$ · Endprodukt $E$ · $M_{RZ}$, $M_{ZE}$, $M_{RE}$ | hammadde $H$ · ara ürün $A$ · son ürün $S$ · $M_{HA}$, $M_{AS}$, $M_{HS}$ (tr-1: R1–R3 → H1–H3); widget `verflechtung` node names H1, A1, S1 (rule in `gy11lk.js`) |
