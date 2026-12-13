@@ -72,6 +72,11 @@ window.BuchNL && BuchNL.add('bgy13lk', {
         [' liefert $x = \\pm', ' geeft $x = \\pm'], [' liefert $x = 0$', ' geeft $x = 0$'], [' liefert nichts, denn $x^2$ ist nie negativ', ' geeft niets, want $x^2$ is nooit negatief'],
         ['keine Lösung $z$, die Diskriminante ist negativ', 'geen oplossing $z$, de discriminant is negatief'], [' Lösungen', ' oplossingen'],
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // leontief (abi-leontief, also mathe13lk-nl wp2-2): the sector names inside the slider labels and the legend of the
+        // table, where the words of nl-5 (whole labels only) do not reach
+        ['Endnachfrage Landwirtschaft ', 'Eindvraag landbouw '], ['Endnachfrage Industrie ', 'Eindvraag industrie '],
+        ['Endnachfrage Dienstleistung ', 'Eindvraag dienstverlening '],
+        ['L = Landwirtschaft, I = Industrie, D = Dienstleistung', 'L = landbouw, I = industrie, D = dienstverlening'],
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [

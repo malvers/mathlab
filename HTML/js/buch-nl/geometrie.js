@@ -69,6 +69,17 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-21 mathegy5-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
+        // trigo (BLF deel A): overstaande zijde, aanliggende zijde, schuine zijde (SOS CAS TOA)
+        'Sinus': 'Sinus', 'Kosinus': 'Cosinus', 'Tangens': 'Tangens', 'Verhältnis': 'Verhouding', 'Hypotenuse $c$': 'Schuine zijde $c$',
+        'Gegenkathete a': 'overstaande zijde a', 'Ankathete b': 'aanliggende zijde b', 'Hypotenuse c': 'schuine zijde c',
+        'Rechtwinkliges Dreieck mit Winkel alpha': 'Rechthoekige driehoek met hoek alfa',
+        'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
+            'Verander $c$: de driehoek wordt groter of kleiner, de drie verhoudingen blijven gelijk. Ze hangen alleen van de hoek af.',
+        // spitzkoerper (blf-koerper): G, M, O stay (Doc, 29.11.2026), h_s = hoogte van een zijvlak
+        'Quadratische Pyramide': 'Vierkante piramide', 'Kreiskegel': 'Kegel', 'Körper': 'Ruimtefiguur', 'Seitenhöhe': 'Hoogte zijvlak',
+        'Seitenkante': 'Opstaande ribbe', 'Hilfsdreieck': 'Hulpdriehoek', 'Grundkante $a$': 'Ribbe van het grondvlak $a$', 'Höhe $h$': 'Hoogte $h$', 'Radius $r$': 'Straal $r$',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'Vierkante piramide in scheve projectie met hulpdriehoek',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'Kegel in scheve projectie met hulpdriehoek',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs geometrie/*)
@@ -103,6 +114,8 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-21 mathegy5-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
+        // trigo: the words in the fractions
+        ['\\text{Gegenkathete}', '\\text{overstaande zijde}'], ['\\text{Ankathete}', '\\text{aanliggende zijde}'], ['\\text{Hypotenuse}', '\\text{schuine zijde}'],
     ],
     rule: [
         // nl0: notation of the module, for every book

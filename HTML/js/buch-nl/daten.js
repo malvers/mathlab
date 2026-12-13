@@ -50,6 +50,12 @@ window.BuchNL && BuchNL.add('daten', {
         // book nl-18 mathe9-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
+        // mittelwerte (blf-stochastik): modus, mediaan, gemiddelde, uitschieter
+        'Ausreißer dazu (75 min)': 'Uitschieter erbij (75 min)', 'Ausreißer weg': 'Uitschieter weg', 'Fahrzeit in min': 'Reistijd in min',
+        'Median': 'Mediaan', 'Mittelwert': 'Gemiddelde', 'Modalwert': 'Modus',
+        'Punktdiagramm der Fahrzeiten mit Median und Mittelwert': 'Stippendiagram van de reistijden met mediaan en gemiddelde',
+        'Zieh die Punkte. Ein einzelner weiter Weg verschiebt den Mittelwert deutlich, den Median kaum.':
+            'Sleep de punten. Eén enkele lange reistijd verschuift het gemiddelde duidelijk, de mediaan nauwelijks.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs daten/*)
@@ -63,6 +69,8 @@ window.BuchNL && BuchNL.add('daten', {
         // book nl-18 mathe9-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
+        // mittelwerte: "Geordnet ($n = 9$): …", "keiner …"
+        ['Geordnet ($n = ', 'Geordend ($n = '], ['keiner (jeder Wert kommt nur einmal vor)', 'geen (elke waarde komt maar één keer voor)'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -80,5 +88,7 @@ window.BuchNL && BuchNL.add('daten', {
         // book nl-18 mathe9-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
+        // mittelwerte: several modes "15 und 18 min", "8 und 15 und 30 min" (only numbers followed by min)
+        [/(\d) und (?=\d+(?: und \d+)* min\b)/g, '$1 en '],
     ]
 });

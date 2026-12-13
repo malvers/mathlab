@@ -146,6 +146,18 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-23 mathegy12lk-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
+        // potenzfunktion (blf-funktionen, va-funktionen, va-teila2): the table of properties
+        'Verwandte zeigen': 'Verwante tonen', 'Graph einer Potenzfunktion': 'Grafiek van een machtsfunctie', 'Exponent': 'Exponent',
+        'Nullstelle': 'Nulpunt', 'Polstelle': 'Pool', 'Gemeinsame Punkte': 'Gemeenschappelijke punten',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': 'geen, $f$ is alleen voor $x \\geq 0$ gedefinieerd',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': 'symmetrisch in de $y$-as, want $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': 'puntsymmetrisch in de oorsprong, want $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': 'stijgend voor $x \\geq 0$', 'steigt überall': 'overal stijgend',
+        'fällt für $x < 0$, steigt für $x > 0$': 'dalend voor $x < 0$, stijgend voor $x > 0$',
+        'steigt für $x < 0$, fällt für $x > 0$': 'stijgend voor $x < 0$, dalend voor $x > 0$',
+        'fällt für $x < 0$ und fällt für $x > 0$': 'dalend voor $x < 0$ en dalend voor $x > 0$',
+        '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$, zonder tekenwisseling', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$, met tekenwisseling',
+        'senkrecht $x = 0$, waagerecht $y = 0$': 'verticaal $x = 0$, horizontaal $y = 0$',
     },
     phrase: [
         // nl0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
