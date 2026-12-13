@@ -55,6 +55,8 @@ window.BuchNL && BuchNL.add('gy11lk', {
         'x-Achse': 'x-as', 'y-Achse': 'y-as', 'z-Achse': 'z-as', 'Ein Haus wird im Raum um eine Koordinatenachse gedreht': 'Een huis wordt in de ruimte om een coördinaatas gedraaid',
         // fixpunkt (wb2): Fixpunktiteration = dekpuntiteratie, Spinnennetz = spinnenwebdiagram
         'Funktion φ': 'Functie φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': 'Dekpuntiteratie: spinnenwebdiagram tussen de grafiek van φ en de lijn y = x',
+        // ablnachdef (lb1-2): the canvas label of the tangent
+        'Tangente': 'raaklijn',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
