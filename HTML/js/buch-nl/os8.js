@@ -29,6 +29,19 @@ window.BuchNL && BuchNL.add('os8', {
         'Graph einer proportionalen Funktion mit Steigungsdreieck': 'Grafiek van een recht evenredige functie met hellingsdriehoek',
         'Graph einer linearen Funktion mit Steigungsdreieck': 'Grafiek van een lineaire functie met hellingsdriehoek',
         'Der Graph ist eine Gerade durch den Ursprung $(0 \\mid 0)$.': 'De grafiek is een rechte lijn door de oorsprong $(0, 0)$.',
+        // lgsgrafos8 ('Nächster Schritt', 'Alle Schritte', 'Von vorn' as in gy6, gy7, gy8: modules this page does not load)
+        'Gleichungssystem': 'Stelsel', 'Nächster Schritt': 'Volgende stap', 'Alle Schritte': 'Alle stappen', 'Von vorn': 'Opnieuw',
+        'Zwei Geraden eines Gleichungssystems im Koordinatensystem': 'Twee lijnen van een stelsel in een assenstelsel',
+        'Unendlich viele Lösungen.': 'Oneindig veel oplossingen.',
+        'Keine Lösung: $L = \\{\\,\\}$': 'Geen oplossing: $V = \\{\\,\\}$',
+        // tarifos8 (Handy = mobiel, the phone tariff; Grundgebühr = vast bedrag)
+        'Handy': 'Mobiel', 'Strom': 'Stroom', 'Carsharing': 'Autodelen', 'Minuten': 'minuten', 'kWh im Jahr': 'kWh per jaar', 'Kilometer': 'kilometer',
+        '€ pro Minute': '€ per minuut', '€ pro kWh': '€ per kWh', '€ pro km': '€ per km',
+        'Tarif A: Grundgebühr': 'Tarief A: vast bedrag', 'Tarif B: Grundgebühr': 'Tarief B: vast bedrag',
+        'Tarif A: € pro Minute': 'Tarief A: € per minuut', 'Tarif B: € pro Minute': 'Tarief B: € per minuut',
+        'Tarif A: € pro kWh': 'Tarief A: € per kWh', 'Tarif B: € pro kWh': 'Tarief B: € per kWh',
+        'Tarif A: € pro km': 'Tarief A: € per km', 'Tarif B: € pro km': 'Tarief B: € per km',
+        'Kosten der Tarife A und B in Abhängigkeit vom Verbrauch': 'Kosten van de tarieven A en B als functie van het verbruik',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -46,6 +59,24 @@ window.BuchNL && BuchNL.add('os8', {
         ['Jede Stelle ist eine Nullstelle.', 'Elke $x$ is een nulpunt.'], ['Es gibt keine Nullstelle.', 'Er is geen nulpunt.'],
         ['Nullstelle (türkis): $0 = ', 'Nulpunt (turquoise): $0 = '], ['$, also $x_0 = ', '$, dus $x_0 = '],
         ['Schnittpunkt mit der y-Achse (weiß): $', 'Snijpunt met de y-as (wit): $'],
+        // lgsgrafos8 (after the point rule of js/buch-nl.js the point is (0, n) already; the startgetal is b)
+        ['<b>Schritt 1:</b> Beide Gleichungen nach $y$ umstellen: $y = ', '<b>Stap 1:</b> maak in beide vergelijkingen $y$ vrij: $y = '],
+        ['$ und $y = ', '$ en $y = '],
+        ['<b>Schritt 2:</b> Beide Geraden zeichnen: Start bei $(0, n)$, dann mit dem Steigungsdreieck weiter.',
+            '<b>Stap 2:</b> teken beide lijnen: begin bij $(0, b)$ en ga verder met de hellingsdriehoek.'],
+        ['<b>Schritt 3:</b> Schnittpunkt ablesen: $S(', '<b>Stap 3:</b> lees het snijpunt af: $S('],
+        ['$. Probe: $', '$. Controle: $'], ['Genau eine Lösung: $', 'Precies één oplossing: $'],
+        ['<b>Schritt 3:</b> Beide Gleichungen beschreiben <b>dieselbe Gerade</b>. Jeder Punkt auf ihr erfüllt beide Gleichungen.',
+            '<b>Stap 3:</b> beide vergelijkingen beschrijven <b>dezelfde lijn</b>. Elk punt op die lijn voldoet aan beide vergelijkingen.'],
+        ['<b>Schritt 3:</b> Gleiche Steigung, verschiedene y-Achsenabschnitte: Die Geraden sind <b>parallel</b> und schneiden sich nie.',
+            '<b>Stap 3:</b> gelijke richtingscoëfficiënt, verschillende startgetallen: de lijnen zijn <b>evenwijdig</b> en snijden elkaar nooit.'],
+        // tarifos8
+        ['Tarif A: $y = ', 'Tarief A: $y = '], ['Tarif B: $y = ', 'Tarief B: $y = '],
+        ['($x$ in Minuten, $y$ in €)', '($x$ in minuten, $y$ in €)'], ['($x$ in kWh im Jahr, $y$ in €)', '($x$ in kWh per jaar, $y$ in €)'],
+        ['($x$ in Kilometer, $y$ in €)', '($x$ in kilometer, $y$ in €)'],
+        ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'Beide tarieven kosten evenveel per eenheid, de lijnen zijn evenwijdig. '],
+        ['Die Tarife sind gleich teuer.', 'De tarieven zijn even duur.'],
+        ['Gleichsetzen: $', 'Gelijkstellen: $'], ['$ ergibt $x \\approx ', '$ geeft $x \\approx '],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -63,5 +94,12 @@ window.BuchNL && BuchNL.add('os8', {
         [/Der Graph <b>steigt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach oben\./g, 'De grafiek <b>stijgt</b>: ga je 1 naar rechts, dan ga je $1 omhoog.'],
         [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'De grafiek <b>daalt</b>: ga je 1 naar rechts, dan ga je $1 omlaag.'],
         [/(^|>)m = ([-−]?\d+(?:,\d+)?)(?=<|$)/g, '$1a = $2'],
+        // lgsgrafos8, tarifos8: the example buttons "Beispiel 1"
+        [/(^|>)Beispiel (\d+)(?=<|$)/g, '$1Voorbeeld $2'],
+        // tarifos8: the money after the formula ("$12{,}50\,\text{€}$" → "$\text{€}\,12{,}50$") and the verdicts
+        [/\$\. Dann kosten beide etwa \$([^$]*)\\,\\text\{€\}\$\./g, '$. Dan kosten ze allebei ongeveer $\\text{€}\\,$1$.'],
+        [/Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ([AB]) ist immer günstiger\./g, 'De lijnen snijden elkaar niet bij een positief verbruik: tarief $1 is altijd voordeliger.'],
+        [/Tarif ([AB]) ist immer günstiger\./g, 'Tarief $1 is altijd voordeliger.'],
+        [/Bis etwa ([\d.,]+) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g, 'Tot ongeveer $1 $2 is tarief $3 voordeliger, daarboven tarief $4.'],
     ]
 });
