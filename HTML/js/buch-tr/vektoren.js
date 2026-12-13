@@ -32,6 +32,8 @@ window.BuchTR && BuchTR.add('vektoren', {
         // Spurpunkt = iz noktası K (intersection point, K as in tr-1), Koordinatenform = koordinat denklemi
         'Parameter $t$': 'Parametre $t$', 'keine': 'yok', 'Ebene und Normalenvektor': 'Düzlem ve normal vektör', 'Liegt der Punkt in E?': 'Nokta E içinde mi?',
         'Gerade schneidet Ebene': 'Doğru düzlemi kesiyor',
+        // geradenlage (wp1-2): identisch = çakışık, schneidend = kesişen, windschief = aykırı
+        'identisch': 'çakışık', 'schneidend': 'kesişen', 'windschief': 'aykırı',
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
@@ -73,6 +75,14 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$: <b>$Q$, $E$ içinde değildir</b>. Uzaklık $\\approx '],
         [': Die Gerade ist parallel zur Ebene ', ': Doğru düzleme paraleldir '], ['und liegt in ihr.', 've düzlemin içindedir.'], ['und schneidet sie nicht.', 've düzlemi kesmez.'],
         ['Einsetzen von $g$ in $E$: $t = ', '$g$, $E$\'de yerine konursa: $t = '], ['$, Schnittpunkt $S(', '$, kesişim noktası $K('], [' · Schnittwinkel: $', ' · kesişme açısı: $'],
+        // geradenlage (wp1-2)
+        ['Richtungsvektoren dürfen nicht der Nullvektor sein.', 'Doğrultu vektörleri sıfır vektörü olamaz.'],
+        ['Die Richtungsvektoren sind parallel ($\\vec{v} = ', 'Doğrultu vektörleri paraleldir ($\\vec{v} = '],
+        ['Der Stützpunkt $Q$ liegt auf $g$: <b>identisch</b>.', 'Dayanak noktası $Q$, $g$ üzerindedir: <b>çakışık</b>.'],
+        ['Der Stützpunkt $Q$ liegt nicht auf $g$: <b>echt parallel</b>.', 'Dayanak noktası $Q$, $g$ üzerinde değildir: <b>paralel</b> (çakışık değil).'],
+        ['Nicht parallel. Gleichsetzen ergibt $t = ', 'Paralel değil. Eşitleme $t = '],
+        ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
+            'Paralel değil ve denklem sisteminin çözümü yok: <b>aykırı</b>. En kısa uzaklık (kırmızı kesikli) $\\approx '],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
@@ -94,6 +104,8 @@ window.BuchTR && BuchTR.add('vektoren', {
         [/\$S_(\{(?:xy|xz|yz)\}|[xyz])\(/g, '$$K_$1('], [/^S(xy|xz|yz)?$/, 'K$1'],
         // gerade3d: "Punktprobe für $Q(1, 2, 3)$: …" → "$Q(1, 2, 3)$ için nokta testi: …"
         [/Punktprobe für (\$Q\([^$]*\)\$): /g, '$1 için nokta testi: '],
+        // geradenlage: "… $s = 1$: <b>schneidend</b> im Punkt $S(3, 2, 1)$." → "… $s = 1$ verir: $K(3, 2, 1)$ noktasında <b>kesişen</b>."
+        [/\$: <b>schneidend<\/b> im Punkt \$S\(([^$]*)\)\$\./g, '$ verir: $$K($1)$$ noktasında <b>kesişen</b>.'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:

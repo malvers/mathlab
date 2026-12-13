@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 · Bölüm S.2 · Koordinat denklemi ve konum ilişkileri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Nokta, doğru, düzlem: konum, kesişim noktaları, eksen noktaları. Bölüm S.2, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM S.2 · SEÇMELİ ALAN 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM S.2 · SEÇMELİ ALAN 1 · OCAK</p>
+            <h1>Koordinat denklemi ve konum ilişkileri</h1>
+            <p class="b-hero-lead">Bir düzlem parametre kullanmadan tek bir denklemle tanımlanabilir; düzlemdeki bir doğru denklemi kadar kısa. Bununla pek çok şey kolaylaşır:
+                Bir nokta düzlemin içinde mi? Bir lazer ışını duvara nerede çarpar? İki uçuş yolu kesişir mi, yoksa birbirinin yanından <b>aykırı</b> olarak mı geçer?</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">CAS VE DİNAMİK GEOMETRİ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir düzlemin <b>koordinat denklemini</b> kurmak ve yorumlamak</li>
+                <li>bir düzlemin eksenlerle <b>iz noktalarını</b> bulmak</li>
+                <li><b>nokta ile doğrunun</b>, <b>nokta ile düzlemin</b>, <b>doğru ile doğrunun</b>, <b>doğru ile düzlemin</b> birbirine göre konumunu incelemek</li>
+                <li><b>kesişim noktalarını</b>, CAS ile de, hesaplamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="12" data-ph="Sayı"><p class="b-q-text">$(3, 4, 6) \cdot (4, 0, 0)$ iç çarpımını hesapla.</p><div class="b-sol"><p>12</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$3x = 12$ denklemini çöz.</p><div class="b-sol"><p>4</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$(1, 1, 0)$ ve $(2, 2, 0)$ paralel mi?</p>
+                <div class="b-mc"><button>evet</button><button>hayır</button></div>
+                <div class="b-sol"><p>$(2, 2, 0) = 2 \cdot (1, 1, 0)$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">LEVHA İÇİN BİR DENKLEM</div>
+            <div class="b-text"><p>S.1. bölümdeki levha $(4, 0, 0)$, $(0, 3, 0)$, $(0, 0, 2)$ noktalarından geçiyor, normal vektörü $(3, 4, 6)$.</p>
+                <ul><li>Üç köşenin hepsi için $3x + 4y + 6z$ ifadesini hesaplayın. Ne dikkatinizi çekiyor?</li><li>$(2;\ 1{,}5;\ 0)$ noktası levhanın içinde mi? Ya $(1, 1, 1)$?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">UZAYDA İKİ KALEM</div>
+            <div class="b-text"><p>İki kalemi havada tutun.</p>
+                <ul><li>Birbirlerine göre hangi şekillerde durabilirler? Dört olasılık bulun.</li><li>Hangisi düzlemde (masanın üstünde) yoktur?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">LAZER İŞARETÇİ</div>
+            <div class="b-text"><p>Bir lazer orijinden $(1, 2, 3)$ yönünde $x + y + z = 6$ duvarına ışık tutuyor.</p>
+                <ul><li>Işın duvara nerede çarpar?</li><li>Işının duvara hiç çarpmaması için ne olması gerekirdi?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Koordinat denklemi" data-toc-k="1" data-toc-short="1 Koordinatlar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Bir düzlemin koordinat denklemi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Levhanın üç köşesinin hepsi için $3x + 4y + 6z$ ifadesi 12 değerini verir. Bu bir rastlantı değil: Düzlemin her $X$ noktası için $\vec{AX}$, $\vec{n}$'ye diktir.</p></div></div>
+            <div class="b-text"><p>$\vec{n} \cdot (\vec{x} - \vec{a}) = 0$ açık yazılırsa $3(x - 4) + 4y + 6z = 0$, yani $3x + 4y + 6z = 12$ olur. $x$, $y$, $z$'nin katsayıları tam olarak normal vektörün bileşenleridir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KOORDİNAT DENKLEMİ</div>
+                <div class="b-text">
+                    <p>$E\colon n_1 x + n_2 y + n_3 z = d$; burada $\vec{n} = (n_1, n_2, n_3)$ normal vektör ve düzlemin bir $A$ noktası için $d = \vec{n} \cdot \vec{a}$'dır.</p>
+                    <p><b>Parametrik biçimden:</b> $\vec{n} = \vec{u} \times \vec{v}$'yi bul, sonra $d$'yi bulmak için bir nokta yerine koy.</p>
+                    <p><b>Nokta testi:</b> Koordinatları yerine koy. Denklem sağlanıyor → nokta $E$ içindedir.</p>
+                    <p>Eksenlerle <b>iz noktaları</b>: iki koordinatı 0 al. Bir değişken yoksa düzlem o eksene paraleldir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Eksen kesim biçimi:</b> $\tfrac{x}{4} + \tfrac{y}{3} + \tfrac{z}{2} = 1$ aynı düzlemdir. Paydalar iz noktalarıdır.</p>
+            <p class="b-note"><b>Örnekler:</b> $z = 0$, $xy$ düzlemidir; $x = 2$, $yz$ düzlemine paralel bir düzlemdir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · NOKTA DÜZLEMİN İÇİNDE Mİ?</div>
+        <p class="b-help" style="margin:0 0 12px">Bir $Q$ noktası gir. Etkileşimli bölüm onu koordinat denkleminde yerine koyar ve düzlemin içinde olup olmadığını gösterir.</p>
+        <div data-widget="ebene3d" data-mode="punkt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · PARAMETRİK BİÇİMDEN KOORDİNAT DENKLEMİNE</div>
+            <div class="b-text"><p>$E\colon \vec{x} = (1, 2, 0) + r\,(1, 0, 1) + s\,(0, 1, 2)$. Koordinat denklemini bul.</p></div>
+            <div class="b-sol"><p>$\vec{n} = (1, 0, 1) \times (0, 1, 2) = (-1, -2, 1)$. $d = \vec{n} \cdot (1, 2, 0) = -5$.
+                $-x - 2y + z = -5$, ya da daha güzeli <span class="b-res">$x + 2y - z = 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · İZ NOKTALARI</div>
+            <div class="b-text"><p>$E\colon 2x + 3y + 6z = 12$ düzleminin iz noktalarını bul.</p></div>
+            <div class="b-sol"><p>$y = z = 0$: $x = 6$ · $x = z = 0$: $y = 4$ · $x = y = 0$: $z = 2$. <span class="b-res">$K_x(6, 0, 0)$, $K_y(0, 4, 0)$, $K_z(0, 0, 2)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$P(1, 1, 1)$ ve $Q(3, 2, 0)$ noktaları $E\colon 2x + 3y + 6z = 12$ düzleminin içinde mi?</p></div>
+            <div class="b-sol"><p>$P$: $2 + 3 + 6 = 11 \neq 12$, hayır. $Q$: $6 + 6 + 0 = 12$, evet.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$A(1, 0, 0)$, $B(0, 1, 0)$, $C(0, 0, 1)$ noktalarından geçen düzlemin koordinat denklemini bul.</p></div>
+            <div class="b-sol"><p>$\vec{n} = (1, 1, 1)$ (S.1. bölüm), $d = 1$: $x + y + z = 1$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Düzlemlerin koordinat sistemindeki konumunu anlat: a) $z = 3$ &nbsp; b) $x + y = 4$ &nbsp; c) $y = 0$</p></div>
+            <div class="b-sol"><p>a) 3 yüksekliğinde, $xy$ düzlemine paralel &nbsp; b) $z$ eksenine paralel, $xy$ düzlemini $x + y = 4$ doğrusu boyunca keser &nbsp; c) $xz$ düzlemi</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$P(1, a, 2)$ noktası $E\colon 3x - y + 2z = 5$ düzleminin içinde olacak şekilde $a$'yı bul.</p></div>
+            <div class="b-sol"><p>$3 - a + 4 = 5 \Rightarrow a = 2$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">$2x + 3y + 6z = 12$ düzlemi $x$ eksenini hangi $x$ değerinde keser?</p><div class="b-sol"><p>$2x = 12$</p></div></div>
+        <div class="b-q" data-ans="12" data-ph="d ="><p class="b-q-text">$\vec{n} = (3, 4, 6)$ olan ve $A(4, 0, 0)$'dan geçen düzlem: $3x + 4y + 6z = d$. $d$ kaçtır?</p><div class="b-sol"><p>12</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Konum ilişkileri" data-toc-k="2" data-toc-short="2 Konum">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Konum ilişkileri ve kesişim noktaları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Uzayda iki kalem çakışabilir, paralel olabilir, kesişebilir ya da aykırı olarak birbirinin yanından geçebilir. Son olasılık masanın üstünde yoktur.</p></div></div>
+            <div class="b-text"><p>Hesapla iki adımda karar verilir: Doğrultu vektörleri paralel mi? Eşitlemeden çıkan denklem sisteminin çözümü var mı?</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KONUM İLİŞKİLERİ</div>
+                <div class="b-text">
+                    <p><b>Doğru–doğru</b> ($\vec{p} + t\vec{u}$, $\vec{q} + s\vec{v}$): $\vec{u} \parallel \vec{v}$ ve $Q \in g$: <b>çakışık</b> · $\vec{u} \parallel \vec{v}$, $Q \notin g$: <b>paralel</b> ·
+                        paralel değil, eşitleme çözülebilir: <b>kesişen</b> · paralel değil, çözülemez: <b>aykırı</b>.</p>
+                    <p><b>Doğru–düzlem</b> ($\vec{p} + t\vec{u}$'yu $n_1x + n_2y + n_3z = d$'de yerine koy): bir $t$ çözümü → <b>kesişim noktası</b> · $\vec{n} \cdot \vec{u} = 0$: paralel, ya <b>düzlemin içinde</b> ya da <b>kesişim noktası yok</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>CAS:</b> İki doğrunun eşitlenmesinden çıkan denklem sisteminde iki bilinmeyen için üç denklem vardır. Bir CAS onu çözer ya da “çözüm yok” der.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · UZAYDA İKİ DOĞRU</div>
+        <p class="b-help" style="margin:0 0 12px">Bir örnek seç ya da kendi doğrularını gir. Görüntüyü döndür: Aykırı doğrular önden bakınca kesişiyor gibi görünür, yandan aradaki uzaklık görülür.</p>
+        <div data-widget="geradenlage"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DOĞRU DÜZLEMİ KESİYOR</div>
+        <div data-widget="ebene3d" data-mode="gerade"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · İKİ DOĞRU</div>
+            <div class="b-text"><p>$g\colon \vec{x} = (1, 0, 1) + t\,(1, 1, 0)$, $h\colon \vec{x} = (2, 3, 0) + s\,(1, -1, 1)$. Birbirlerine göre konumlarını incele.</p></div>
+            <div class="b-sol"><p>Paralel değil. $1 + t = 2 + s$, $t = 3 - s$, $1 = s$. Üçüncü satırdan $s = 1$, sonra $t = 2$; birincide sağlama: $3 = 3$ ✓.
+                <span class="b-res">$K(3, 2, 1)$ noktasında kesişirler.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · LAZER</div>
+            <div class="b-text"><p>$g\colon \vec{x} = t\,(1, 2, 3)$ doğrusu $x + y + z = 6$ düzlemini nerede keser?</p></div>
+            <div class="b-sol"><p>Yerine koyma: $t + 2t + 3t = 6 \Rightarrow t = 1$. <span class="b-res">$K(1, 2, 3)$</span>. $\vec{n} \cdot \vec{u} = 0$ olsaydı ışın duvara hiç çarpmazdı.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$g\colon \vec{x} = (1, 0, 1) + t\,(1, 1, 0)$ ve $h\colon \vec{x} = (0, 2, 3) + s\,(2, 2, 0)$ doğrularını incele.</p></div>
+            <div class="b-sol"><p>$\vec{v} = 2\vec{u}$: paralel. $(0, 2, 3)$ noktası $g$ üzerinde mi? $z$: $1 = 3$, hayır. Çakışık değil, paralel.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$g\colon \vec{x} = (1, 0, 1) + t\,(1, 1, 0)$ ve $h\colon \vec{x} = (0, 0, 4) + s\,(0, 1, -1)$ doğrularının aykırı olduğunu göster.</p></div>
+            <div class="b-sol"><p>Paralel değil. $1 + t = 0 \Rightarrow t = -1$, $t = s \Rightarrow s = -1$, $1 = 4 - s = 5$: çelişki. Aykırı.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$g\colon \vec{x} = (1, 1, 0) + t\,(0, 1, 2)$ doğrusunun $E\colon 2x + 3y + 6z = 12$ ile kesişim noktasını hesapla.</p></div>
+            <div class="b-sol"><p>$2 + 3(1 + t) + 12t = 12 \Rightarrow 15t = 7 \Rightarrow t = \tfrac{7}{15}$. $K\left(1, \tfrac{22}{15}, \tfrac{14}{15}\right) \approx (1;\ 1{,}47;\ 0{,}93)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Göster: $g\colon \vec{x} = (1, 0, 0) + t\,(1, 1, 1)$, $E\colon x + y - 2z = 4$ düzlemine paraleldir. $g$, $E$'nin içinde mi?</p></div>
+            <div class="b-sol"><p>$\vec{n} \cdot \vec{u} = 1 + 1 - 2 = 0$: paralel. Dayanak noktası: $1 + 0 - 0 = 1 \neq 4$, yani $g$, $E$'nin içinde değildir, kesişim noktası yoktur.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1" data-ph="t ="><p class="b-q-text">Hangi $t$ için $t\,(1, 2, 3)$, $x + y + z = 6$ düzlemine çarpar?</p><div class="b-sol"><p>$6t = 6$</p></div></div>
+        <div class="b-q" data-mc="3"><p class="b-q-text">İki doğru paralel değil, eşitlemenin çözümü yok. Bu doğrular …</p>
+            <div class="b-mc"><button>çakışıktır</button><button>paraleldir</button><button>kesişendir</button><button>aykırıdır</button></div>
+            <div class="b-sol"><p>aykırı</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$(0, 0, 0)$'dan geçen ve normal vektörü $(1, -1, 2)$ olan düzlemin koordinat denklemini yaz.</p></div>
+            <div class="b-sol"><p>$x - y + 2z = 0$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bir dron $g\colon \vec{x} = (0, 0, 1) + t\,(2;\ 1;\ 0{,}5)$ (km) üzerinde uçuyor. Bir yamaç $E\colon x + y + 4z = 20$ ile tanımlanıyor. Dron ne kadar uçtuktan sonra yamaca ulaşır?</p></div>
+            <div class="b-sol"><p>$2t + t + 4 + 2t = 20 \Rightarrow t = 3{,}2$. Uzaklık $3{,}2 \cdot |(2;\ 1;\ 0{,}5)| = 3{,}2 \cdot \sqrt{5{,}25} \approx 7{,}33$ km.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>11. sınıfla ilişkilendir:</b> $x + y + z = 6$ ve $x - y = 0$ düzlemleri bir doğru boyunca kesişir. $x = t$ alarak bu doğruyu bul.</p></div>
+            <div class="b-sol"><p>$y = t$, $z = 6 - 2t$: $\vec{x} = (0, 0, 6) + t\,(1, 1, -2)$. Sonsuz çözümlü bir doğrusal denklem sistemi bir doğruyu tanımlar.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Bilgisayar oyununda ışık" data-toc-k="X" data-toc-short="Işık">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">HER GÖRÜNTÜDE NORMAL VEKTÖRLER</span></div>
+    <h2>Bir bilgisayar ışığı nasıl hesaplar</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Bir bilgisayar oyunundaki ya da animasyon filmindeki her yüzey çok sayıda küçük üçgenden oluşur. Bir üçgenin ne kadar parlak görüneceği, ışığın
+                ne kadar dik geldiğine bağlıdır. Grafik çipi bunun için her üçgenin <b>normal vektörünü</b> hesaplar ve ışık yönüyle <b>iç çarpımını</b> alır.</p>
+            <p>Bunun arkasındaki kuralı Johann Heinrich Lambert 1760'ta tanımlamıştı: Mat bir yüzey, normal ile ışık yönü arasındaki açının kosinüsü ne kadar büyükse o kadar parlak görünür.
+                Bu kitaptaki 3B görüntüler de böyle aydınlatılır: saniyede milyonlarca iç çarpım.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Johann Heinrich Lambert: Photometria sive de mensura et gradibus luminis, colorum et umbrae. Augsburg 1760.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>KOORDİNAT DENKLEMİ</h4><p>$n_1x + n_2y + n_3z = d$, $d = \vec{n} \cdot \vec{a}$</p></div>
+        <div><p>$3x + 4y + 6z = 12$</p></div></div>
+    <div class="b-rueck"><div><h4>İZ NOKTALARI</h4><p>İki koordinatı 0 al.</p></div>
+        <div><p>$2x + 3y + 6z = 12$: $6$, $4$, $2$</p></div></div>
+    <div class="b-rueck"><div><h4>DOĞRU–DOĞRU</h4><p>çakışık · paralel · kesişen · aykırı</p></div>
+        <div><p>$K(3, 2, 1)$</p></div></div>
+    <div class="b-rueck"><div><h4>DOĞRU–DÜZLEM</h4><p>Yerine koy. $\vec{n} \cdot \vec{u} = 0$: paralel.</p></div>
+        <div><p>Lazer: $K(1, 2, 3)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="4" data-ph="y ="><p class="b-q-text">$2x + 3y + 6z = 12$ düzleminin $y$ eksenindeki iz noktası?</p><div class="b-sol"><p>$y = 4$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">Hangi $a$ için $(1, a, 2)$ noktası $3x - y + 2z = 5$ düzleminin içindedir?</p><div class="b-sol"><p>$a = 2$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="3,2" data-tol="0.0001" data-ph="t ="><p class="b-q-text">Dron $(0, 0, 1) + t\,(2;\ 1;\ 0{,}5)$ ve yamaç $x + y + 4z = 20$: $t$ kaçtır?</p><div class="b-sol"><p>$5t + 4 = 20$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Bir doğru ve bir düzlem için $\vec{n} \cdot \vec{u} = 0$ şu anlama gelir …</p>
+                <div class="b-mc"><button>doğru düzleme diktir</button><button>doğru düzleme paraleldir</button><button>orijinde kesişirler</button></div>
+                <div class="b-sol"><p>Doğrunun doğrultusu normale diktir.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-vektoren-anwendungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VEKTÖRLER: UYGULAMALAR</span><span class="b-lab-what">Konum ve kesişim noktaları</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf · Saksonya Berufliches Gymnasium matematik öğretim programına göre seçmeli alan 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+</body>
+</html>
