@@ -391,15 +391,122 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
 
 ## mathegy11lk-nl (GY 11 Leistungskurs, block nl-22)
 
-Terms the book adds go here.
+Mannoury (nl-22, 13.12.2026). Takes over the words of mathegy11-nl (nl-9), mathe12lk-nl (nl-4) and mathe13lk-nl (nl-5) wherever the
+German text is the same. Notation as in mathegy11-nl: points and vectors in rows `(1, 2, 3)`, with a decimal comma `(2,5; 4; 3)`,
+cylinder/sphere coordinates `(4, 60°, 3)`, open intervals `\langle 0, 1 \rangle`, `[0, \rightarrow \rangle`, `\langle \leftarrow, 1]`,
+zero vector `\vec{o}` (as mathegy11-nl and the widgets), maximum `H`, minimum `L`, buigpunt `B`, zwaartepunt `Z`, eenheidsmatrix `I`.
+Planes keep the German letters `E`, `F` (the widgets `ebenelim`, `ebenenlage` draw `E`), not `V` as in mathegy11-nl.
+Conditional probability `P(B \mid A)`, the page says once that German books write `P_A(B)`; ill/healthy `Z`/`G`, coin kop/munt `K`/`M`,
+success/failure `S`/`M`. "$X \sim B(n;\, p)$" is written out ("binomiaal verdeeld met $n = …$ en $p = …$"), the short form named once
+(the widget `galton` writes it). Lab and test cards: "20 opgaven met uitwerkingen (in het Duits)" as in mathe12lk-nl.
+Spreadsheet die: `=INTEGER(6*ASELECT())+1`. German lotto and skat stay, named as German ("de Duitse lotto „6 uit 49”").
+
+| Deutsch | Nederlands |
+|---|---|
+| Steckbrief(aufgabe) · knickfrei · krümmungsruckfrei · Übergangsbogen | functie uit voorwaarden · zonder knik · zonder sprong in de kromming · overgangsboog |
+| Kapitel 1.5 „Steckbrief, Extremwerte, Regression“ | „Voorwaarden, extremen, regressie“ |
+| ε-δ-Definition · Streifen · Behauptung | ε-δ-definitie · strook · bewering |
+| Grenzwertsätze · abschnittsweise definiert | rekenregels voor limieten · stuksgewijs gedefinieerd |
+| Matrix vom Typ (m,n) · verkettete Matrizen · Verflechtung · ME | matrix van formaat (m,n) · passende matrices · productieketen · eh (eenheid) |
+| Drehachse · Drehmatrix | draaias · rotatiematrix |
+| Fixpunkt · anziehend · abstoßend · Spinnennetz · kontrahierend | dekpunt · aantrekkend · afstotend · spinnenwebdiagram · contractie |
+| Zylinder-/Kugelkoordinaten · geografische Länge/Breite · Polarkoordinaten | cilinder-/bolcoördinaten · lengtegraad/breedtegraad · poolcoördinaten |
+| Teilpunkt · Teilverhältnis · geschlossener Vektorzug · Koeffizientenvergleich | deelpunt · deelverhouding · gesloten vectorketen · coëfficiënten vergelijken |
+| Mittenviereck (Satz von Varignon) | vierhoek van de middens (stelling van Varignon) |
+| Parameterform · parameterfreie Form · Spurpunkte (Gerade / Ebene) | vectorvoorstelling · zonder parameter · snijpunten met de coördinaatvlakken / met de assen |
+| Achsenabschnittsform · First · Streichen (Geologie) | assenvergelijking · nok · strekking |
+| Wahrscheinlichkeitsbegriff · Kolmogorow-Axiome · Additionssatz | kansbegrip · axioma's van Kolmogorov · somregel |
+| Abzählverfahren · Produktregel (Zählen) | telmethoden · vermenigvuldigingsregel |
+| Multiplikationssatz · Satz von der totalen Wahrscheinlichkeit | productregel · wet van de totale kans |
+| Reißzwecke · Pasch · Ziegenproblem · Moderator | punaise · dubbel · geitenprobleem · presentator |
+| Bernoulli-Kette · kumulierte Wahrscheinlichkeit · Summenzeichen · Galtonbrett | herhaald Bernoulli-experiment · cumulatieve kans · somteken · bord van Galton |
 
 ## mathegy7-nl (GY 7, block nl-11)
 
-Terms the book adds go here.
+Lower secondary (brugklas / klas 2 vwo), as mathegy6-nl: × for the product (pages too), "Gymnasium" explained on the start page,
+labs in German ("in het Duits"). Modules gy7 and daten: nl0 owner (13.12.2026).
+
+- **Circle and line (lb1-1):** Passante = lijn buiten de cirkel (label "Lijn buiten de cirkel", the label follows an arrow),
+  Sekante = snijlijn (not koorde: koorde is the chord, Sehne), Tangente = raaklijn, Berührungspunkt = raakpunt, Durchmesser =
+  middellijn, Radius = straal, Lot / Lotfußpunkt = loodlijn / voetpunt; Umkreis / Inkreis = omgeschreven / ingeschreven cirkel,
+  the circumcentre **U → M** (as mathegy6-nl; gy7 rule on the label and on $\overline{UA} = …$), I and $\varrho$ stay.
+  The circle k is **c** (k₁, k₂ → c₁, c₂; konstruktion7 rule on its label), the auxiliary circle h stays.
+- **Theorems (lb1-2):** Satz des Thales = stelling van Thales, Thaleskreis über AB = Thalescirkel op AB, Peripheriewinkel =
+  omtrekshoek, Zentriwinkel = middelpuntshoek, Sehnenviereck = koordenvierhoek, Gegenwinkel = overstaande hoeken,
+  Zentri-Peripheriewinkelsatz = stelling van de middelpuntshoek, Peripheriewinkelsatz = stelling van de omtrekshoek;
+  Umkehrung = omkering, „genau dann, wenn“ = „dan en slechts dan als“, Allaussage / Existenzaussage = algemene uitspraak /
+  bestaansuitspraak, Gegenbeispiel = tegenvoorbeeld, Scheitelwinkel = overstaande hoeken (bij twee snijdende lijnen).
+- **Constructing (lb1-3):** Planfigur = schets, Konstruktionsplan = constructieplan, Lösbarkeit = oplosbaarheid, WSW / SSS / SWS
+  = HZH / ZZZ / ZHZ, Vorwärts- / Rückwärtsarbeiten = vooruit- / terugwerken, Bestimmungs- / Beweisaufgabe = bereken- /
+  bewijsopgave; Pappus, Pólya (How to Solve It, no Dutch title given).
+- **Rational numbers (lb2-1, lb2-2):** Zahlengerade = getallenlijn, Gegenzahl = tegengestelde, Betrag = absolute waarde,
+  Vorzeichen / Rechenzeichen = toestandsteken / bewerkingsteken, ℕ (with 0) and ℚ⁺ = gebroken getallen as in mathegy6-nl,
+  Mengendiagramm = Venndiagram, Schnittmenge = doorsnede, Vereinigungsmenge = vereniging, leere Menge = lege verzameling;
+  sets with commas $\{-1, 0, 1\}$. Vorzeichenregeln = tekenregels, Kommutativ- / Assoziativ- / Distributivgesetz =
+  wissel- / schakel- / verdeeleigenschap, Basis = grondtal, Quadratwurzel = wortel, Überschlag = schatting, TR = RM.
+- **Equations (lb2-3):** Äquivalenzumformungen = de balansmethode (equivalente bewerkingen; the step after a bar
+  $\big|\; -4$ stays), Lösungsmenge $V = \{6\}$, $V = \{-3, 1\}$, $V = \{\,\}$, $V = \mathbb{Q}$; Formel umstellen nach b =
+  in de formule b vrijmaken (umstellen7: label "vrijmaken", buttons "$b$"); Textaufgabe = verhaalsom; the letters u, v = s/t,
+  ϱ = m/V, G stay; Dichte = dichtheid.
+- **Percent (lb2-4):** Grundwert = geheel $G$, Prozentwert = deel $W$, Prozentsatz = percentage $p\%$ (letters G, W, p stay,
+  said once on the page), Steigerung / Senkung um … auf = toename / afname met … tot, Faktor = groeifactor, Rabatt = korting,
+  Mehrwertsteuer = btw (the German 19% / 7% stay, NL 21% / 9% named once), netto / brutto = exclusief / inclusief btw,
+  Prozentpunkte = procentpunten, Skonto = betalingskorting, Tabellenkalkulation = spreadsheet, Dreisatz = verhoudingstabel.
+  Money with the euro sign in front, also in prozent7 (gy7 nl0 rules: "80 €" → "€ 80", "80\,\text{€}" → "\text{€}\,80").
+- **Diagrams (lb2-4, lb4):** Säulen- / Linien- / Kreisdiagramm = staaf- / lijn- / cirkeldiagram, Balkendiagramm = liggend
+  staafdiagram, Klassensprecherwahl = verkiezing van de klassenvertegenwoordiger (Anna, Ben, Cem, Dana → Anouk, Bram, Cem,
+  Daan), Schulweg words as gy6 (lopend, fiets, bus, trein, auto), achsentrick: abgeschnittene Achse = afgesneden as,
+  Statistisches Landesamt → CBS.
+- **Solids (lb3-1, lb3-2):** Schrägbild = scheve projectie, Zweitafelbild = aanzichten (vooraanzicht en bovenaanzicht),
+  Aufriss / Grundriss = vooraanzicht / bovenaanzicht, Rissachse $x_{12}$ = grondlijn $x_{12}$, Ordnungslinie = verbindingslijn,
+  Grund- / Aufrissebene = horizontaal / verticaal vlak, wahre Länge / Größe = ware lengte / grootte ($P'$, $P''$ stay),
+  Spitze $S$ = top $S$, Seitenkante = opstaande ribbe, Grund- / Deckkante = ribbe van het grond- / bovenvlak, Seitenfläche =
+  zijvlak, Pyramidenstumpf = afgeknotte piramide, Dreiecks- / Sechseckprisma = driehoekig / zeshoekig prisma (as gy6),
+  Raumdiagonale = lichaamsdiagonaal, Satteldach / First / Traufe = zadeldak / nok / dakgoot; G, M, O, u stay (Doc,
+  29.11.2026), said once on lb3-2; Masse = massa, Fichtenholz = vurenhout, $V_{\text{groß}}$ → $V_{\text{groot}}$.
+- **Platonic solids (wb):** Polyeder = veelvlak, regulär = regelmatig, ohne Einbuchtungen = zonder inhammen (convex),
+  platonische Körper = Platonische lichamen, Eulerscher Polyedersatz = formule van Euler; **e − k + f → H − R + Z**
+  (hoekpunten, ribben, zijvlakken), in the pages and in faltnetz7 (gy7 rule and phrases).
+- "Würfel" is the cube (Kubus) in gy7: a rule (^Würfel$, >Würfel<), because stochastik.js has the die (Dobbelsteen) as a word.
+- konstruktion7: its row of four step buttons does not wrap at 390 px: "Alle Schritte" there is "Alles" (rule tied to the
+  row with data-k="0"), elsewhere "Alle stappen".
+- Names: Lea → Lotte, Tom → Daan, Lena → Lotte, Tim → Thijs, Lina → Noor, Mia → Fleur; Erzgebirge = Ertsgebergte, Milet =
+  Milete; German places with data stay.
 
 ## mathegy8-nl (GY 8, block nl-12)
 
-Terms the book adds go here.
+Set by Snellius (nl-12, 13.12.2026). Lower secondary (klas 2 havo/vwo), notation as in mathegy6-nl: × for the product in the
+pages and the widgets, ":" for division, points `P(2, 3)` / `A'(1; 0,5)`, sets with commas `\{2, 4, 6\}` (gy8 rule for the
+widget sets, `\{1{,}5;\,2\}` keeps the semicolon), solution set `V` (`V = \{(2, 3)\}`, gy8 rule for lgs8), lines
+`y = ax + b` (richtingscoëfficiënt a, startgetal b; the lage widget's `m_1 \times m_2` gets a gy8 phrase), domein `D_f`,
+bereik `B_f`, top `T`, hoogste punt `H`, laagste punt `L`. The centre of the dilation is `O` (German Z; streckung8 rules as in
+pt). Coin K/M, colours r/g/b, Lea/Lena → Lotte, Tom → Daan, Max/Jonas → Thijs, Tim/Ben → Bram, Lisa → Noor; Mia stays.
+Spreadsheet `ASELECTTUSSEN`, `RICHTING`, `SNIJPUNT`; GeoGebra `Dilate`. Lab names translated, "(in het Duits)".
+
+| Deutsch | Nederlands |
+|---|---|
+| Term · Teilterm · Summand · Rechenbaum | uitdrukking · deeluitdrukking · term · rekenboom |
+| Summe, Differenz, Produkt, Quotient, Potenz | som, verschil, product, quotiënt, macht |
+| Minuend/Subtrahend · Dividend/Divisor · Basis | aftrektal/aftrekker · deeltal/deler · grondtal |
+| zusammenfassen · gleichartige Glieder · ausmultiplizieren · ausklammern | herleiden (samennemen) · gelijksoortige termen · haakjes wegwerken · buiten haakjes halen |
+| äquivalent (Terme) · Platzhalter, Unbekannte, Veränderliche | gelijkwaardig · plaatshouder, onbekende, veranderlijke |
+| binomische Formeln · 1./2./3. Formel · Binom | bijzondere producten · 1e/2e/3e formule (kwadraat van een som / van een verschil, som keer verschil) · tweeterm |
+| Zufallsversuch · Ergebnismenge · sicheres/unmögliches Ereignis | kansexperiment · uitkomstenruimte Ω · zekere/onmogelijke gebeurtenis |
+| Vereinigung · Durchschnitt · Differenz · Gegenereignis | vereniging · doorsnede · verschil · complementaire gebeurtenis |
+| Laplace-Versuch · Laplace-Regel | experiment van Laplace · regel van Laplace |
+| Pfadregeln (Produkt-/Summenregel) · Produktregel beim Zählen | productregel / somregel · vermenigvuldigingsregel |
+| Glücksrad: Feld | rad van fortuin: vak |
+| Senkrechten-Test · monoton steigend/fallend · Hoch-/Tiefpunkt | verticale-lijntest · stijgend/dalend · hoogste/laagste punt |
+| Anstieg · y-Achsenabschnitt · Steigungsdreieck · Differenzenquotient | richtingscoëfficiënt · startgetal · hellingsdriehoek · differentiequotiënt |
+| Regressionsgerade · Methode der kleinsten Quadrate | regressielijn · kleinste-kwadratenmethode |
+| Einsetzungs-, Gleichsetzungs-, Additionsverfahren | substitutiemethode, gelijkstellen, eliminatiemethode |
+| zentrische Streckung · Streckzentrum · Streckfaktor | vermenigvuldiging vanuit een punt · centrum O · vermenigvuldigingsfactor k |
+| winkeltreu, geradentreu, parallelentreu · Strahlensätze | hoeken blijven gelijk, lijnen blijven lijnen, evenwijdigheid blijft · snavelfiguur |
+| Ähnlichkeit · Hauptähnlichkeitssatz · Stufenwinkel | gelijkvormigheid · hoofdkenmerk hh · F-hoeken |
+| Hilfsfigur · Försterdreieck · Daumensprung · Storchschnabel | hulpfiguur · boswachtersdriehoek · duimsprong · tekenaap (pantograaf) |
+| Vorwärts-/Rückwärtsarbeiten · Lösungsplan · Teilziel | vooruit/terug werken · oplosplan · tussendoel |
+| Zufallszahl · strukturgleich · Monte-Carlo-Methode | toevalsgetal · met dezelfde structuur · monte-carlomethode |
+| Ziegenproblem · Sammelbilder, Tüte, Album | geitenprobleem · spaarplaatjes, zakje, album |
 
 ## mathegy9-nl (GY 9, block nl-13)
 
