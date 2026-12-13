@@ -16,6 +16,9 @@ window.BuchNL && BuchNL.add('gy5', {
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-21 mathegy5-nl:
+        // titelbildgy5 (the cover of GY 5)
+        'Titelbild: ein Quader aus Einheitswürfeln, ein Kreis mit drei Achteln, ein Winkel mit Skala, ein gespiegelter Drachen, ein Zahlenstrahl und Maya-Ziffern':
+            'Omslag: een balk van eenheidskubusjes, een cirkel met drie achtste, een hoek met een gradenboog, een gespiegelde vlieger, een getallenlijn en Maya-cijfers',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
