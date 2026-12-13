@@ -303,7 +303,7 @@ window.BuchTR && BuchTR.add('gy6', {
         // tr0: notation of the module, for every book
         // ortaokul notation (MEB): the division sign ÷ in the formulas the widgets write ("3{,}6 : 0{,}4", "\tfrac34 : \tfrac12")
         [/(\d|\}) : (?=\d|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '],
-        // the percent sign before a repeating decimal too (bruchbild6: "42{,}\overline{857142}\,\%" → "\%42{,}\overline{857142}"); the engine's POST rule only sees plain digits
+        // the percent sign before a repeating decimal too (bruchbild6: 42,857142 with a bar and the percent sign after it); the engine's POST rule only sees plain digits
         [/(\d+(?:\{,\}\d*)?\\overline\{\d+\})\\,\\%/g, '\\%$1'],
         // book tr-10 mathegy6-tr:
         // bruchbild6: the picture's name and the sentence for zero parts
