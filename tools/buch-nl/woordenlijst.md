@@ -542,7 +542,49 @@ Terms the book adds go here.
 
 ## mathegy5-nl (GY 5, block nl-21)
 
-Terms the book adds go here.
+Set by Kapteyn (nl-21, 13.12.2026). Lowest level (groep 7/8 of the Dutch basisschool, said on the start page), notation as in
+mathegy6-nl: × for the product in the pages and the widgets, ":" for division, points `A(2, 1)` / `(1,5; 2)`, percent `30%`,
+money `€ 4,99`, big numbers grouped with spaces as in the German book (`4 738 216`), times `19:45 uur`. nl0 owner of **gy5**
+(13.12.2026): the nl0 rules write the Dutch number words of stellenwert5, × in the plain text of the widgets (`2 · 3`, `4 · (`,
+`5 cm · 4`, the label `· 1000`) and the plain-text points `(2 | 1)` → `(2, 1)`; they reach OS 5 and OS 6 (mathe5-nl, mathe6-nl).
+
+- **Place value (lb1-1, lb2-2):** Stellenwerttafel = plaatswaardetabel; columns E T H (eenheden, tientallen, honderdtallen), D TD HD
+  (duizendtallen …), M TM HM, Mld; after the comma t h d (tienden, honderdsten, duizendsten); groups EENHEDEN DUIZENDEN MILJOENEN
+  MLD. (stellenwert5 and komma5 rules, tied to the `g5-sw` tables). Zahlenstrahl = getallenlijn, runden = afronden (naar boven /
+  naar beneden), auf Zehner/Hunderter … = op tientallen / honderdtallen / duizendtallen / tienduizendtallen …, Vorgänger/Nachfolger
+  = voorganger/opvolger, Rasterverfahren = roostermethode, Milliarde/Billion = miljard/biljoen. Number words after the Taalunie:
+  one word up to "duizend", a space after "duizend", "miljoen"/"miljard" apart (vier miljoen zevenhonderdachtendertigduizend
+  tweehonderdzestien), 3,047 = „drie komma nul vier zeven”.
+- **Arithmetic (lb1-2, lb1-3):** term/aftrektal/aftrekker/factor/deeltal/deler, som/verschil/product/quotiënt, wissel-/schakel-/
+  verdeeleigenschap, Überschlag = schatting, Potenz = macht (grondtal, exponent, „twee tot de macht vijf”), Vorrangregeln =
+  volgorde van de bewerkingen, schriftlich dividieren = onder elkaar delen (staartdeling; the German table layout stays), Probe =
+  controle; Teiler/Vielfache = delers/veelvouden, Teilermenge = delerverzameling $T_{12}$ (the T kept as in mathegy6-nl, said once:
+  Duits *Teiler*), Quersumme = cijfersom, Sieb = zeef van Eratosthenes, Primfaktorzerlegung = ontbinding in priemfactoren,
+  Primzahlzwillinge = priemtweelingen.
+- **Fractions, decimals (lb2-1 … lb2-3):** erweitern = teller en noemer met hetzelfde getal vermenigvuldigen / gelijkwaardige breuk
+  maken (button „Teller en noemer × 2”), kürzen = vereenvoudigen, echt/unecht = echte/onechte breuk, gemischte Zahl = gemengd getal,
+  gemeinsamer Nenner = gelijknamig maken, Stammbruch = stambreuk, Zehnerbruch = tiendelige breuk, Dezimalzahl = kommagetal,
+  Kommaverschiebung = de komma verschuiven, Mittelwert = gemiddelde (mittel5 „Gelijk maken”).
+- **Geometry (lb3-1, lb3-2):** Koordinatensystem = assenstelsel, Ursprung = oorsprong, Strecke/Strahl/Gerade = lijnstuk/halve
+  lijn/lijn, parallel/senkrecht = evenwijdig/loodrecht, Schenkel/Scheitel = benen/hoekpunt (the widget label S stays),
+  spitz/recht/stumpf/gestreckt/überstumpf/Vollwinkel = scherpe/rechte/stompe/gestrekte/inspringende/volle hoek, Nullwinkel =
+  nulhoek; Scheitel-/Neben-/Stufen-/Wechselwinkel = overstaande hoeken / nevenhoeken / F-hoeken / Z-hoeken (as GY 6-8);
+  achsen-/punktsymmetrisch = lijn-/puntsymmetrisch, Symmetrieachse/-zentrum = symmetrieas/-centrum, Verschiebung/Drehung/Spiegelung
+  = verschuiving/draaiing/spiegeling, Bildfigur = beeldfiguur ($A'$ „A-accent”), Umlaufsinn = omloopzin, the rotation centre Z →
+  **draaipunt O** (spiegel5 rule tied to its cyan 13px label, as the centre O of mathegy8-nl). Merkhilfe „Erst gehen, dann steigen”
+  = „eerst door de gang, dan de trap op”.
+- **Measures (lb4-1, lb4-2, lb5):** Flächeninhalt = oppervlakte, Umfang = omtrek; the letters **A, u, V, O stay** (Doc „G M O u
+  bleiben”, said once on lb4-1 and lb4-2); Flächen-/Volumeneinheiten = oppervlakte-/inhoudsmaten, Ar/Hektar = are/hectare,
+  Umrechnungszahl = omrekengetal, Einheitentreppe = trap van de eenheden, Größe/Maßzahl = grootheid/maatgetal, Masse = massa,
+  Zerlegen/Ergänzen = splitsen/aanvullen; Quader = balk, Würfel = kubus, Ecken/Kanten/Flächen = hoekpunten/ribben/zijvlakken,
+  Ansichten = aanzichten (boven-, voor-, zijaanzicht), Schrägbild = scheve projectie, Netz = uitslag, Hohlmaße = liters,
+  Fahrplan = dienstregeling, Fermi-Aufgabe = Fermi-vraag, Schulsportfest = sportdag.
+- **Numerals (wb):** Additionssystem = optelsysteem, Stellenwertsystem = positiestelsel, Zweier-/Fünfer-/Zwanzigersystem =
+  tweetallig/vijftallig/twintigtallig stelsel ($1011_2$ stays), Egyptian signs streep, boog, touw, lotusbloem (vinger,
+  kikkervisje), Maya punt/streep/schelp, Linienbrett = lijnenbord, Rechenpfennige = rekenpenningen, bündeln = bundelen,
+  „Nach Adam Riese” kept and explained.
+- Names: Lea/Lena → Lotte, Tim/Max → Thijs, Tom → Daan, Ben/Emil → Bram, Mia/Pia/Emma → Fleur, Ida/Lisa → Noor, Jana → Anouk,
+  Ole/Paul → Daan; German places with data stay (Dresden, Leipzig, Annaberg). Labs translated, „(in het Duits)”.
 
 ## mathegy12lk-nl (GY 12 Leistungskurs, block nl-23)
 
