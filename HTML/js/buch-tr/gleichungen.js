@@ -19,6 +19,9 @@ window.BuchTR && BuchTR.add('gleichungen', {
         'Zylinder': 'Silindir', 'Kegel': 'Koni', 'Kugel': 'Küre', 'Körper': 'Cisim', 'Radius $r$ in cm': 'Yarıçap $r$ (cm)',
         'Höhe $h$ in cm': 'Yükseklik $h$ (cm)', 'Skizze des Körpers': 'Cismin taslak çizimi',
         // book tr-6 mathefos11-tr:
+        // ungleichung
+        'Relationszeichen': 'Eşitsizlik işareti', '$a$ (Zahl vor dem $x$)': "$a$ ($x$'in katsayısı)", '$c$ (rechte Seite)': '$c$ (sağ taraf)',
+        'Zahlenstrahl mit der Lösungsmenge': 'Çözüm kümesiyle sayı doğrusu', 'wahr': 'doğru', 'falsch': 'yanlış', 'Probe': 'Sağlama',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
@@ -38,6 +41,11 @@ window.BuchTR && BuchTR.add('gleichungen', {
         ['Der häufigste Fehler: ', 'En sık yapılan hata: '], ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. O zaman şekilde iki mavi dikdörtgen eksik kalır, burada '],
         ['Mantellinie $s = ', 'Ana doğru $s = '],
         // book tr-6 mathefos11-tr:
+        // ungleichung
+        ['heißt $', 'yani $'], ['Das stimmt für jede Zahl: ', 'Bu her sayı için doğrudur: '], ['Das stimmt für keine Zahl: ', 'Bu hiçbir sayı için doğru değildir: '],
+        ['durch eine negative Zahl: Das Zeichen dreht sich um!', 'negatif bir sayıya bölünüyor: İşaret yön değiştirir!'],
+        ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', '<b>Sağlama</b> noktasını sayı doğrusu üzerinde sürükle. $x = '],
+        [': Die Zahl gehört zur Lösungsmenge.', ': Sayı çözüm kümesine aittir.'], [': Die Zahl gehört nicht dazu.', ': Sayı çözüm kümesine ait değildir.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -47,5 +55,7 @@ window.BuchTR && BuchTR.add('gleichungen', {
         // koerper: total surface area A (tüm alan), lateral area A_y (yanal alan), as in the chapter text
         [/\$M = (?=2\\pi r h)/g, () => '$A_y = '], [/\$O = /g, () => '$A = '],
         // book tr-6 mathefos11-tr:
+        // ungleichung: "… = 3 < 5$ ist <b class="ug-yes">wahr</b>" → "… = 3 < 5$ <b class="ug-yes">doğru</b>"
+        [/\$ ist (<b class="ug-(?:yes|no)">)/g, (m, b) => '$ ' + b],
     ]
 });
