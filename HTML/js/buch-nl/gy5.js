@@ -19,17 +19,83 @@ window.BuchNL && BuchNL.add('gy5', {
         // titelbildgy5 (the cover of GY 5)
         'Titelbild: ein Quader aus Einheitswürfeln, ein Kreis mit drei Achteln, ein Winkel mit Skala, ein gespiegelter Drachen, ein Zahlenstrahl und Maya-Ziffern':
             'Omslag: een balk van eenheidskubusjes, een cirkel met drie achtste, een hoek met een gradenboog, een gespiegelde vlieger, een getallenlijn en Maya-cijfers',
+        // stellenwert5: plaatswaardetabel, the groups MLD. MILJOENEN DUIZENDEN EENHEDEN (the column letters are a rule below)
+        'MRD.': 'MLD.', 'MILLIONEN': 'MILJOENEN', 'TAUSENDER': 'DUIZENDEN', 'EINER': 'EENHEDEN',
+        'Zufallszahl': 'Toevalsgetal', 'Alles auf 0': 'Alles op 0', 'plus': 'plus', 'minus': 'min',
+        'Tippe auf ▲ oder ▼, um eine Ziffer zu ändern. Jede Stelle ist zehnmal so viel wert wie die Stelle rechts daneben.':
+            'Tik op ▲ of ▼ om een cijfer te veranderen. Elke plaats is tien keer zoveel waard als de plaats rechts ervan.',
+        'Eine natürliche Zahl, keine Stelle nach dem Komma.': 'Een natuurlijk getal, geen cijfers achter de komma.',
+        // zahlenstrahl5: afronden op tientallen, honderdtallen … (naar boven / naar beneden afronden)
+        'Zehner': 'Tientallen', 'Hunderter': 'Honderdtallen', 'Tausender': 'Duizendtallen', 'Zehntausender': 'Tienduizendtallen',
+        'Hunderttausender': 'Honderdduizendtallen', 'Millionen': 'Miljoenen', 'Runden auf': 'Afronden op', 'Neue Zahl': 'Nieuw getal', 'Mitte': 'Midden',
+        'Zieh den Punkt. Liegt er genau in der Mitte oder rechts davon, wird aufgerundet, sonst abgerundet.':
+            'Sleep het punt. Ligt het precies in het midden of rechts daarvan, dan rond je naar boven af, anders naar beneden.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-21 mathegy5-nl:
+        // stellenwert5 (the number in words is the nl0 rule)
+        ['Als Zehnerbruch: ', 'Als tiendelige breuk: '],
+        // zahlenstrahl5 (and rundenos5 of js/buch-os5.js)
+        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'Bij 5, 6, 7, 8 of 9 rond je <b>naar boven</b> af.'],
+        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Bij 0, 1, 2, 3 of 4 rond je <b>naar beneden</b> af.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // the numbers in words of the helper wort() (stellenwert5), as Dutch writes them (Taalunie): one word up to
+        // "duizend", a space after "duizend", "miljoen" and "miljard" apart (vier miljoen zevenhonderdachtendertigduizend
+        // tweehonderdzestien), the diaeresis in tweeëntwintig, drieëntwintig; a decimal number is read digit by digit after
+        // "komma" (drie komma nul vier zeven), as the German widget does; read from the number above the words
+        ...(() => {
+            const U = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf', 'dertien', 'veertien',
+                'vijftien', 'zestien', 'zeventien', 'achttien', 'negentien'];
+            const T = ['', '', 'twintig', 'dertig', 'veertig', 'vijftig', 'zestig', 'zeventig', 'tachtig', 'negentig'];
+            const u100 = n => n < 20 ? U[n] : (n % 10 ? U[n % 10] + (n % 10 === 2 || n % 10 === 3 ? 'ën' : 'en') : '') + T[Math.floor(n / 10)];
+            const u1000 = n => (n >= 100 ? (n >= 200 ? U[Math.floor(n / 100)] : '') + 'honderd' : '') + (n % 100 ? u100(n % 100) : '');
+            const words = n => {
+                if (!n) return 'nul';
+                const g = [0, 1, 2, 3].map(k => Math.floor(n / Math.pow(1000, k)) % 1000), p = [];
+                if (g[3]) p.push(u1000(g[3]) + ' miljard');
+                if (g[2]) p.push(u1000(g[2]) + ' miljoen');
+                if (g[1]) p.push((g[1] === 1 ? '' : u1000(g[1])) + 'duizend');
+                if (g[0]) p.push(u1000(g[0]));
+                return p.join(' ');
+            };
+            const soft = s => s.replace(/honderd(?=[a-zë])/g, 'honderd­').replace(/([a-zë])duizend/g, '$1­duizend');
+            const num = s => +s.replace(/[\s. ]/g, '');
+            const G = '\\d[\\d\\u202f ]*';
+            return [
+                [new RegExp('(<p class="g5-big">)(' + G + ')(</p><p class="g5-word">)[^<]*'), (m, a, n, b) => a + n + b + soft(words(num(n)))],
+                [new RegExp('(<p class="g5-big">)(' + G + '(?:,\\d+)?)(</p>[\\s\\S]*?<p class="g5-dim">)Gesprochen: [^<]*'), (m, a, n, b) => {
+                    const [i, f = ''] = n.split(','), d = f.replace(/0+$/, '');
+                    return a + n + b + 'Je zegt: ' + words(num(i)) + (d ? ' komma ' + d.split('').map(c => U[+c]).join(' ') : '');
+                }],
+            ];
+        })(),
+        // × for the product in the plain text of the widgets (Dutch primary school and brugklas, as the geometrie rule for
+        // \cdot): "2 · 3 · 5", "4 · (a + b + c)"; a dot between a number and a capital letter stays (the Roman line "M = 1000 · D = 500")
+        [/(\d|\)) · (?=[\d(])/g, '$1 × '],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-21 mathegy5-nl:
+        // stellenwert5: the column letters of the plaatswaardetabel, E T H for eenheden, tientallen, honderdtallen, D TD HD for
+        // the thousands, M TM HM for the millions, Mld (German Mrd); in the table with a comma (stellenwert5 dezimal, komma5)
+        // t h d for tienden, honderdsten, duizendsten - only inside these tables
+        [/<table class="g5-sw">[\s\S]*?<\/table>/g, t => {
+            const P = { Mrd: 'Mld', HM: 'HM', ZM: 'TM', M: 'M', HT: 'HD', ZT: 'TD', T: 'D', H: 'H', Z: 'T', E: 'E' };
+            return t.replace(/(<th[^>]*>)(Mrd|HM|ZM|M|HT|ZT|T|H|Z|E)(<\/th>)/g, (m, a, k, b) => a + P[k] + b);
+        }],
+        [/<table class="g5-sw g5-sw-dez">[\s\S]*?<\/table>/g, t => {
+            const P = { ZT: 'TD', T: 'D', H: 'H', Z: 'T', E: 'E', z: 't', h: 'h', t: 'd' };
+            return t.replace(/(<th[^>]*>)(ZT|T|H|Z|E|z|h|t)(<\/th>)/g, (m, a, k, b) => a + P[k] + b);
+        }],
+        [/Das sind (\d+) Stellen\./, 'Dat zijn $1 cijfers.'], [/Das ist 1 Stelle\./, 'Dat is 1 cijfer.'],
+        // zahlenstrahl5
+        [/Gerundet auf (Zehner|Hunderter|Tausender|Zehntausender|Hunderttausender|Millionen)\. Entscheidend ist die Ziffer rechts davon: /, (m, p) => 'Afgerond op ' +
+            ({ 'Zehner': 'tientallen', 'Hunderter': 'honderdtallen', 'Tausender': 'duizendtallen', 'Zehntausender': 'tienduizendtallen',
+                'Hunderttausender': 'honderdduizendtallen', 'Millionen': 'miljoenen' })[p] + '. Het cijfer rechts daarvan beslist: '],
+        [/^Zahlenstrahl mit der Zahl (.+) zwischen (.+) und (.+)$/, 'Getallenlijn met het getal $1 tussen $2 en $3'],
     ]
 });
