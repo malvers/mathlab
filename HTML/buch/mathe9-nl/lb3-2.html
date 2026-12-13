@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde OS 9 · Hoofdstuk 3.2 · Kwadratische vergelijkingen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Oplossen zonder formule, de abc-formule en de discriminant, nulpunten, snijpunten en toepassingen. Hoofdstuk 3.2 van het interactieve leerboek Wiskunde · Oberschule 9: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · OBERSCHULE 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 3.2 · LEERGEBIED 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 3.2 · LEERGEBIED 3 · MAART</p>
+            <h1>Kwadratische vergelijkingen</h1>
+            <p class="b-hero-lead">Hoe breed wordt de lijst om een foto? Wanneer landt een omhoog gegooide bal? Waar raakt een lijn een parabool?
+                Achter al die vragen zit een <b>kwadratische vergelijking</b>. Sommige los je uit je hoofd op, voor alle andere is er de
+                <b>abc-formule</b>. En al voordat je gaat rekenen, verraadt één enkel getal of er twee, één of helemaal geen oplossing is.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="quadglos9" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>eenvoudige kwadratische vergelijkingen <b>zonder formule oplossen</b>: worteltrekken, buiten haakjes halen, product is nul</li>
+                <li>de <b>abc-formule</b> voor $ax^2 + bx + c = 0$ toepassen</li>
+                <li>met de <b>discriminant</b> beslissen hoeveel oplossingen er zijn</li>
+                <li><b>nulpunten</b> en <b>snijpunten</b> van parabolen en lijnen berekenen</li>
+                <li><b>toepassingen</b> met kwadratische vergelijkingen oplossen en de oplossingen controleren</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="7" data-ph="getal"><p class="b-q-text">Hoeveel is $\sqrt{49}$?</p><div class="b-sol"><p>$7 \times 7 = 49$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="getal"><p class="b-q-text">$(x - 4)^2 = x^2 - \square\,x + 16$. Welk getal ontbreekt?</p><div class="b-sol"><p>$2 \times 4 = 8$ (bijzonder product)</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Voor welke $x$ is $2x - 6 = 0$?</p><div class="b-sol"><p>$2x = 6$, $x = 3$</p></div></div>
+            <div class="b-q" data-ans="-3" data-ph="y ="><p class="b-q-text">Wat is de kleinste waarde van $y = (x - 2)^2 - 3$?</p><div class="b-sol"><p>$-3$, in de top $T(2, -3)$ (hoofdstuk 3.1)</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">GETALLENRAADSEL</div>
+            <div class="b-text"><p>„Ik denk aan een getal en kwadrateer het. Er komt 144 uit.”</p>
+                <ul><li>Welk getal was het? Zijn er meer dan één? Bedenk zelf raadsels die geen oplossing hebben.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE GRAFIEK WEET HET</div>
+            <div class="b-text"><p>Teken de parabool $y = x^2 - 2x - 3$ met een tabel van $x = -2$ tot $x = 4$.</p>
+                <ul><li>Waar snijdt hij de $x$-as? Vul die $x$-waarden in bij $x^2 - 2x - 3 = 0$. Wat valt jullie op?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE LIJST</div>
+            <div class="b-text"><p>🖼️ Een foto is 10 cm breed en 15 cm hoog. Hij krijgt rondom een even brede lijst. Met lijst is hij 266 cm² groot.</p>
+                <ul><li>Hoe breed is de lijst? Probeer verschillende breedtes uit.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Oplossen zonder formule" data-toc-k="1" data-toc-short="1 Zonder formule">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Kwadratische vergelijkingen oplossen zonder formule</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Het getallenraadsel leidt tot $x^2 = 144$. Zowel $12 \times 12$ als $(-12) \times (-12)$ geeft 144.
+                Een kwadratische vergelijking kan dus <b>twee oplossingen</b> hebben. Veel eenvoudige vergelijkingen los je op door goed te kijken, helemaal zonder formule.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · OPLOSSEN ZONDER FORMULE</div>
+                <div class="b-text">
+                    <p><b>Worteltrekken:</b> $x^2 = r$ heeft voor $r > 0$ de twee oplossingen $x = \sqrt{r}$ en $x = -\sqrt{r}$, voor $r = 0$ alleen $x = 0$ en voor $r < 0$ geen oplossing.</p>
+                    <p>Bij $(x - p)^2 = r$ trek je net zo de wortel: $x - p = \sqrt{r}$ of $x - p = -\sqrt{r}$.</p>
+                    <p><b>Product is nul:</b> een product is nul als minstens één factor nul is. $\;x \times (x - 5) = 0$ geldt voor $x = 0$ of $x = 5$.</p>
+                    <p><b>Buiten haakjes halen:</b> $x^2 - 5x = 0$ wordt $x \times (x - 5) = 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Oplossingsverzameling:</b> $x^2 = 144$ heeft $V = \{-12, 12\}$. Zonder oplossing schrijf je $V = \{\,\}$.</p>
+            <p class="b-note"><b>Controle:</b> vul elke oplossing in de vergelijking in. Beide kanten moeten gelijk zijn.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · OPLOSSINGEN IN DE GRAFIEK</div>
+        <p class="b-help" style="margin:0 0 12px">De oplossingen van $(x - p)^2 + q = 0$ zijn de nulpunten van de parabool. Zet de schuifregelaars op $d = -1$ en $e = -4$, dus $p = 1$ en $q = -4$: dat is $(x - 1)^2 = 4$. Wanneer is er maar één oplossing?</p>
+        <div data-widget="parabelos9" data-mode="de"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · WORTELTREKKEN</div>
+            <div class="b-text"><p>Los op: $2x^2 - 50 = 0$.</p></div>
+            <div class="b-sol"><p>$2x^2 = 50$, dus $x^2 = 25$.</p>
+                <p><span class="b-res">$x_1 = 5$, $x_2 = -5$, $\;V = \{-5, 5\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · BUITEN HAAKJES HALEN</div>
+            <div class="b-text"><p>Los op: $x^2 + 7x = 0$.</p></div>
+            <div class="b-sol"><p>$x \times (x + 7) = 0$: of $x = 0$ of $x + 7 = 0$.</p>
+                <p><span class="b-res">$V = \{-7, 0\}$</span>. Deel nooit door $x$, anders raak je de oplossing 0 kwijt.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Los op: a) $x^2 = 81$ &nbsp; b) $x^2 = 0{,}36$ &nbsp; c) $x^2 + 4 = 0$ &nbsp; d) $3x^2 = 48$</p></div>
+            <div class="b-sol"><p>a) $\pm 9$ &nbsp; b) $\pm 0{,}6$ &nbsp; c) geen oplossing, $V = \{\,\}$ &nbsp; d) $x^2 = 16$, $\pm 4$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een product is nul. Los op: a) $x \times (x - 6) = 0$ &nbsp; b) $(x + 2) \times (x - 3) = 0$ &nbsp; c) $2x \times (x + 1{,}5) = 0$</p></div>
+            <div class="b-sol"><p>a) $0$ en $6$ &nbsp; b) $-2$ en $3$ &nbsp; c) $0$ en $-1{,}5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Haal buiten haakjes en los op: a) $x^2 - 9x = 0$ &nbsp; b) $4x^2 + 10x = 0$ &nbsp; c) $x^2 = 3x$</p></div>
+            <div class="b-sol"><p>a) $x(x - 9) = 0$: $0$ en $9$ &nbsp; b) $2x(2x + 5) = 0$: $0$ en $-2{,}5$ &nbsp; c) $x^2 - 3x = 0$: $0$ en $3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Los op: a) $(x - 3)^2 = 16$ &nbsp; b) $(x + 1)^2 = 2{,}25$ &nbsp; c) $(x - 5)^2 + 1 = 0$</p></div>
+            <div class="b-sol"><p>a) $x - 3 = \pm 4$: $7$ en $-1$ &nbsp; b) $x + 1 = \pm 1{,}5$: $0{,}5$ en $-2{,}5$ &nbsp; c) $(x - 5)^2 = -1$: geen oplossing</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bram rekent: „$x^2 = 5x$. Ik deel door $x$, dus $x = 5$.” Wat heeft hij over het hoofd gezien?</p></div>
+            <div class="b-sol"><p>Door $x$ mag je alleen delen als $x \ne 0$ is. Ook $x = 0$ is een oplossing van de vergelijking: $x(x - 5) = 0$, $V = \{0, 5\}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="11" data-ph="x ="><p class="b-q-text">$x^2 = 121$. Wat is de positieve oplossing?</p><div class="b-sol"><p>$11$, de andere is $-11$.</p></div></div>
+        <div class="b-q" data-ans="-8" data-ph="x ="><p class="b-q-text">$x \times (x + 8) = 0$. Welke oplossing is niet 0?</p><div class="b-sol"><p>$x + 8 = 0$, $x = -8$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">$(x - 2)^2 = 9$. Wat is de grootste oplossing?</p><div class="b-sol"><p>$x - 2 = 3$, $x = 5$ (de andere is $-1$)</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="De abc-formule en de discriminant" data-toc-k="2" data-toc-short="2 abc-formule">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>De abc-formule en de discriminant</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^2 - 2x - 8 = 0$ kun je niet meteen met een wortel oplossen. Het kwadraatafsplitsen uit hoofdstuk 3.1 helpt:
+                $x^2 - 2x + 1 - 1 - 8 = 0$, dus $(x - 1)^2 = 9$. Dan is $x - 1 = 3$ of $x - 1 = -3$, en $x = 4$ of $x = -2$.
+                Reken je hetzelfde met de letters $a$, $b$ en $c$, dan ontstaat een formule voor alle vergelijkingen van deze soort: de abc-formule.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DE ABC-FORMULE</div>
+                <div class="b-text">
+                    <p>De vergelijking in <b>standaardvorm</b> $ax^2 + bx + c = 0$ (met $a \ne 0$) heeft de oplossingen</p>
+                    <p>$x = \dfrac{-b \pm \sqrt{D}}{2a} \quad \text{met} \quad D = b^2 - 4ac$</p>
+                    <p>Het getal $D$ onder de wortel heet de <b>discriminant</b>. Hij beslist:</p>
+                    <p>$D > 0$: <b>twee</b> oplossingen. $\;D = 0$: <b>precies één</b> oplossing $x = -\tfrac{b}{2a}$. $\;D < 0$: <b>geen</b> oplossing.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Eerst vereenvoudigen:</b> hebben alle getallen een gemeenschappelijke factor, deel dan de hele vergelijking erdoor. $\;2x^2 + 8x - 10 = 0 \;\mid :2\;$ geeft $x^2 + 4x - 5 = 0$, met kleinere getallen.</p>
+            <p class="b-note"><b>Controle met som en product:</b> voor de twee oplossingen van $x^2 + bx + c = 0$ geldt $x_1 + x_2 = -b$ en $x_1 \times x_2 = c$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE ABC-FORMULE</div>
+        <p class="b-help" style="margin:0 0 12px">Verander $b$ en $c$. Let op het getal onder de wortel, de discriminant: die beslist of de parabool de $x$-as twee keer, één keer of helemaal niet raakt.</p>
+        <div data-widget="quadglos9"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · TWEE OPLOSSINGEN</div>
+            <div class="b-text"><p>Los op: $x^2 + 2x - 15 = 0$.</p></div>
+            <div class="b-sol"><p>$a = 1$, $b = 2$, $c = -15$: $\;D = 4 + 60 = 64$, $\;x = \dfrac{-2 \pm 8}{2}$</p>
+                <p><span class="b-res">$x_1 = 3$, $x_2 = -5$</span>. Controle: $3 + (-5) = -2 = -b$ en $3 \times (-5) = -15 = c$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · EERST DELEN</div>
+            <div class="b-text"><p>Los op: $3x^2 - 12x + 12 = 0$.</p></div>
+            <div class="b-sol"><p>$\mid :3\;$ geeft $x^2 - 4x + 4 = 0$. $\;D = 16 - 16 = 0$, $\;x = \dfrac{4 \pm 0}{2}$</p>
+                <p><span class="b-res">$D = 0$: precies één oplossing, $x = 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Los op met de abc-formule: a) $x^2 - 6x + 8 = 0$ &nbsp; b) $x^2 + 4x - 12 = 0$ &nbsp; c) $x^2 - x - 20 = 0$</p></div>
+            <div class="b-sol"><p>a) $D = 36 - 32 = 4$, $x = \tfrac{6 \pm 2}{2}$: $4$ en $2$ &nbsp; b) $D = 16 + 48 = 64$, $x = \tfrac{-4 \pm 8}{2}$: $2$ en $-6$ &nbsp; c) $D = 1 + 80 = 81$, $x = \tfrac{1 \pm 9}{2}$: $5$ en $-4$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hoeveel oplossingen zijn er? Bereken alleen $D$: a) $x^2 + 6x + 9 = 0$ &nbsp; b) $x^2 - 2x + 5 = 0$ &nbsp; c) $x^2 + 3x - 1 = 0$</p></div>
+            <div class="b-sol"><p>a) $D = 36 - 36 = 0$: één, $x = -3$ &nbsp; b) $D = 4 - 20 = -16$: geen &nbsp; c) $D = 9 + 4 = 13$: twee</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Deel eerst zodat $a = 1$ wordt, en los op: a) $2x^2 - 4x - 30 = 0$ &nbsp; b) $-x^2 + 5x - 6 = 0$ &nbsp; c) $0{,}5x^2 + x - 4 = 0$</p></div>
+            <div class="b-sol"><p>a) $x^2 - 2x - 15 = 0$: $5$ en $-3$ &nbsp; b) $x^2 - 5x + 6 = 0$: $3$ en $2$ &nbsp; c) $x^2 + 2x - 8 = 0$: $2$ en $-4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Los op en rond af op twee decimalen: $x^2 - 4x + 1 = 0$.</p></div>
+            <div class="b-sol"><p>$D = 16 - 4 = 12$, $x = \tfrac{4 \pm \sqrt{12}}{2} = 2 \pm \sqrt{3}$: $x_1 \approx 3{,}73$, $x_2 \approx 0{,}27$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor welk getal $c$ heeft $x^2 + 6x + c = 0$ precies één oplossing? Voor welke $c$ is er geen, voor welke zijn er twee oplossingen?</p></div>
+            <div class="b-sol"><p>$D = 36 - 4c$. Precies één oplossing voor $c = 9$, geen voor $c > 9$, twee voor $c < 9$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">$x^2 - 8x + 15 = 0$. Wat is de grootste oplossing?</p><div class="b-sol"><p>$D = 64 - 60 = 4$, $x = \tfrac{8 \pm 2}{2}$: $5$ en $3$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">$x^2 + 2x + 1 = 0$ heeft precies één oplossing. Welke?</p><div class="b-sol"><p>$D = 4 - 4 = 0$, $x = -1$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^2 + x + 1 = 0$?</p><div class="b-sol"><p>$D = 1 - 4 < 0$: geen.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Nulpunten, snijpunten, toepassingen" data-toc-k="3" data-toc-short="3 Toepassen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Nulpunten, snijpunten en toepassingen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De nulpunten van de parabool $y = x^2 - 2x - 3$ uit de verkenning zijn de oplossingen van $x^2 - 2x - 3 = 0$, namelijk $-1$ en $3$.
+                Ook waar een parabool en een lijn elkaar snijden en hoe breed de lijst om de foto is, vind je met een kwadratische vergelijking.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · VERGELIJKINGEN TOEPASSEN</div>
+                <div class="b-text">
+                    <p><b>Nulpunten</b> van $y = ax^2 + bx + c$: los $ax^2 + bx + c = 0$ op.</p>
+                    <p><b>Snijpunten</b> van parabool en lijn: stel beide formules aan elkaar gelijk, breng alles naar één kant en los op. De $y$-waarden vind je door invullen.</p>
+                    <p><b>Toepassingen:</b> variabele kiezen, vergelijking opstellen, oplossen, elke oplossing aan de situatie toetsen (negatieve lengtes vallen af), antwoord geven.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Snijden, raken, missen:</b> een lijn kan een parabool in twee punten snijden, in één punt raken of hem missen. De discriminant zegt welk geval het is.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DE VERTICALE WORP</div>
+        <p class="b-help" style="margin:0 0 12px">Een bal wordt recht omhoog gegooid. Zijn hoogte $h$ hangt kwadratisch af van de tijd $t$. Het neerkomen is een nulpunt: daar is de hoogte 0.</p>
+        <div data-widget="wurf"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · PARABOOL SNIJDT LIJN</div>
+            <div class="b-text"><p>Bereken de snijpunten van $y = x^2 - 2x - 1$ en $y = x + 3$.</p></div>
+            <div class="b-sol"><p>$x^2 - 2x - 1 = x + 3$, dus $x^2 - 3x - 4 = 0$. $\;D = 9 + 16 = 25$, $\;x = \dfrac{3 \pm 5}{2}$</p>
+                <p><span class="b-res">$x_1 = 4$, $x_2 = -1$: snijpunten $(4, 7)$ en $(-1, 2)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · DE LIJST</div>
+            <div class="b-text"><p>De lijst is $x$ cm breed. Dan is de foto met lijst $(10 + 2x)$ cm breed en $(15 + 2x)$ cm hoog.</p></div>
+            <div class="b-sol"><p>$(10 + 2x)(15 + 2x) = 266$, dus $4x^2 + 50x - 116 = 0$ en $\mid :2\;$ $2x^2 + 25x - 58 = 0$.</p>
+                <p>$D = 625 + 464 = 1089 = 33^2$, $x = \dfrac{-25 \pm 33}{4}$: $\;x_1 = 2$, $x_2 = -14{,}5$ valt af.</p>
+                <p><span class="b-res">De lijst is 2 cm breed.</span> Controle: $14 \times 19 = 266$</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken de nulpunten: a) $y = x^2 - 7x + 10$ &nbsp; b) $y = x^2 + 2x - 3$</p></div>
+            <div class="b-sol"><p>a) $D = 9$, $x = \tfrac{7 \pm 3}{2}$: $5$ en $2$ &nbsp; b) $D = 16$, $x = \tfrac{-2 \pm 4}{2}$: $1$ en $-3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bereken de snijpunten van de standaardparabool $y = x^2$ met de lijn $y = 2x + 3$.</p></div>
+            <div class="b-sol"><p>$x^2 - 2x - 3 = 0$: $x = 3$ en $x = -1$. Snijpunten $(3, 9)$ en $(-1, 1)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Het product van twee opeenvolgende natuurlijke getallen is 156. Welke getallen zijn het?</p></div>
+            <div class="b-sol"><p>$n(n + 1) = 156$, $n^2 + n - 156 = 0$, $D = 625$, $n = \tfrac{-1 \pm 25}{2}$. Alleen $n = 12$ is natuurlijk: 12 en 13.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>⚽ Een bal vliegt volgens $h = -5t^2 + 20t$ ($h$ in m, $t$ in s). Wanneer is hij 15 m hoog? Wanneer landt hij?</p></div>
+            <div class="b-sol"><p>$-5t^2 + 20t = 15$ geeft $t^2 - 4t + 3 = 0$: na 1 s (stijgend) en na 3 s (dalend). Landing: $t(-5t + 20) = 0$, na 4 s.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een rechthoekige tuin is 5 m langer dan breed en 84 m² groot. Hoe lang en hoe breed is hij?</p></div>
+            <div class="b-sol"><p>$x(x + 5) = 84$, $x^2 + 5x - 84 = 0$, $D = 361$, $x = \tfrac{-5 \pm 19}{2}$: $x = 7$. De tuin is 7 m breed en 12 m lang.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">Wat is het grootste nulpunt van $y = x^2 - 3x - 10$?</p><div class="b-sol"><p>$D = 9 + 40 = 49$, $x = \tfrac{3 \pm 7}{2}$: $5$ en $-2$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">De lijn $y = 4x - 4$ raakt de standaardparabool. Bij welke $x$?</p><div class="b-sol"><p>$x^2 - 4x + 4 = 0$, $D = 0$: $x = 2$, raakpunt $(2, 4)$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="cm"><p class="b-q-text">Een rechthoek is 40 cm² groot, de ene zijde is 3 cm langer dan de andere. Hoe lang is de kortste zijde?</p><div class="b-sol"><p>$x^2 + 3x - 40 = 0$, $D = 169$, $x = \tfrac{-3 \pm 13}{2}$: $5$ cm (de andere zijde 8 cm)</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Welke weg is het kortst? Los op: a) $x^2 = 64$ &nbsp; b) $x^2 - 3x = 0$ &nbsp; c) $x^2 + 5x + 6 = 0$</p></div>
+            <div class="b-sol"><p>a) worteltrekken: $\pm 8$ &nbsp; b) buiten haakjes halen: $0$ en $3$ &nbsp; c) abc-formule: $D = 1$, $x = \tfrac{-5 \pm 1}{2}$, dus $-2$ en $-3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 3.1:</b> bepaal de top en de nulpunten van $y = x^2 - 4x - 5$. Wat valt je op aan hun ligging?</p></div>
+            <div class="b-sol"><p>$y = (x - 2)^2 - 9$, $T(2, -9)$. Nulpunten: $D = 36$, $x = \tfrac{4 \pm 6}{2}$: $5$ en $-1$. Ze liggen symmetrisch ten opzichte van de as $x = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 1.1:</b> in een rechthoekige driehoek is de ene rechthoekszijde 7 cm langer dan de andere. De schuine zijde is 13 cm lang. Hoe lang zijn de rechthoekszijden?</p></div>
+            <div class="b-sol"><p>$x^2 + (x + 7)^2 = 169$, $2x^2 + 14x - 120 = 0$, $x^2 + 7x - 60 = 0$, $D = 289$, $x = \tfrac{-7 \pm 17}{2}$: de rechthoekszijden zijn 5 cm en 12 cm lang.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Voor welk getal $n$ raakt de lijn $y = 2x + n$ de standaardparabool? In welk punt?</p></div>
+            <div class="b-sol"><p>$x^2 - 2x - n = 0$ heeft precies één oplossing als $D = 4 + 4n = 0$ is: $n = -1$. Raakpunt $(1, 1)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: van Babylon naar Bagdad" data-toc-k="X" data-toc-short="Babylon">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>Van Babylon naar Bagdad</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Al bijna 4000 jaar geleden losten schrijvers in Babylon kwadratische vergelijkingen op. Op een kleitablet dat nu in het British Museum ligt, staat in andere woorden:
+                „Ik heb de oppervlakte en de zijde van mijn vierkant opgeteld: $\tfrac34$.” Nu schrijven we $x^2 + x = \tfrac34$. Het tablet geeft ook de oplossing: $\tfrac12$.</p>
+            <p>Rond 825 schreef <b>al-Khwarizmi</b> in Bagdad een leerboek over het rekenen met vergelijkingen. Uit het woord <i>al-ǧabr</i> in de titel werd ons woord <b>algebra</b>,
+                uit zijn naam het woord <b>algoritme</b>. Zijn beroemde opgave luidt: „Een vierkant en tien van zijn wortels zijn gelijk aan 39”, dus $x^2 + 10x = 39$.</p>
+            <p>Hij loste die op met een plaatje: tegen het vierkant met zijde $x$ legde hij twee rechthoeken met zijden $x$ en 5 en vulde de ontbrekende hoek aan met een vierkant van $5 \times 5 = 25$.
+                Het grote vierkant heeft dan een oppervlakte van $39 + 25 = 64$, dus zijde 8. Daarom is $x + 5 = 8$ en $x = 3$. Dat is precies het kwadraatafsplitsen.
+                De tweede oplossing $-13$ liet hij weg, want negatieve getallen golden toen niet als oplossingen.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> kleitablet BM 13901, Oud-Babylonisch, British Museum Londen, opgave 1. Muhammad ibn Musa al-Khwarizmi, Al-kitāb al-muḫtaṣar fī ḥisāb al-ǧabr wa-l-muqābala, Bagdad rond 825.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>ZONDER FORMULE</h4><p>$x^2 = r$: $x = \pm\sqrt{r}$ · product is nul · buiten haakjes halen</p></div>
+        <div><p>$x^2 - 5x = 0$: $x(x - 5) = 0$, $V = \{0, 5\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ABC-FORMULE</h4><p>$ax^2 + bx + c = 0$: $\;x = \dfrac{-b \pm \sqrt{D}}{2a}$</p></div>
+        <div><p>$x^2 + 2x - 15 = 0$: $x_1 = 3$, $x_2 = -5$</p></div></div>
+    <div class="b-rueck"><div><h4>DISCRIMINANT</h4><p>$D = b^2 - 4ac$: $\;D > 0$ twee, $D = 0$ één, $D < 0$ geen oplossing</p></div>
+        <div><p>$x^2 - 2x + 5 = 0$: $D = -16$, geen oplossing</p></div></div>
+    <div class="b-rueck"><div><h4>TOEPASSEN</h4><p>nulpunten, snijpunten door gelijkstellen, toepassingen met controle aan de situatie</p></div>
+        <div><p>Tuin $x(x + 5) = 84$: 7 m × 12 m</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · UIT JE HOOFD</div>
+            <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">$x^2 = 0{,}25$. Wat is de positieve oplossing?</p><div class="b-sol"><p>$0{,}5$</p></div></div>
+            <div class="b-q" data-ans="-9" data-ph="x ="><p class="b-q-text">$(x - 4) \times (x + 9) = 0$. Wat is de negatieve oplossing?</p><div class="b-sol"><p>$-9$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="aantal"><p class="b-q-text">Hoeveel oplossingen heeft $x^2 + 9 = 0$?</p><div class="b-sol"><p>Geen: $x^2 = -9$ is onmogelijk.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET EEN BEREKENING</div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">$x^2 - 2x - 24 = 0$. Wat is de grootste oplossing?</p><div class="b-sol"><p>$D = 4 + 96 = 100$, $x = \tfrac{2 \pm 10}{2}$: $6$ en $-4$</p></div></div>
+            <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">$2x^2 + 12x + 18 = 0$ heeft precies één oplossing. Welke?</p><div class="b-sol"><p>$x^2 + 6x + 9 = 0$, $D = 0$: $x = -3$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="getal"><p class="b-q-text">Twee opeenvolgende natuurlijke getallen hebben als product 110. Wat is het kleinste?</p><div class="b-sol"><p>$n^2 + n - 110 = 0$: $n = 10$, want $10 \times 11 = 110$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER UITPROBEREN</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOLEN</span><span class="b-lab-what">Nulpunten en toppen in de grafiek (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Oberschule klas 9, Realschule-leerweg · Leergebied 3 volgens het Saksische leerplan wiskunde voor de Oberschule.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal. Emoji: Apple, via emoji-data van iamcal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-nl/geometrie.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-os9.js"></script>
+<script src="../../js/buch-nl/os9.js"></script>
+</body>
+</html>
