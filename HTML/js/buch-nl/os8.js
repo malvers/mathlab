@@ -14,13 +14,40 @@ window.BuchNL && BuchNL.add('os8', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
         // book nl-17 mathe8-nl:
+        // titelbildos8
+        'Titelbild: zwei sich schneidende Geraden, ein Kreiszylinder im Schrägbild, eine zentrische Streckung, ein Baumdiagramm und ein Kettenblatt':
+            'Omslag: twee snijdende lijnen, een cilinder in scheve projectie, een vermenigvuldiging vanuit een punt, een kansboom en een kettingblad',
+        // termwertos8 (Term = uitdrukking, Termwert = waarde; the sentences with "Für $x = …$" are rules below)
+        'Termpaar': 'Paar uitdrukkingen', 'Einsetzen: $x$': 'Invullen: $x$',
+        // flaecheos8 ('Term' as gy8, 'Darstellung' as gy7, 'Faktor $a$' as funktionen, 'Länge $b$' as gleichungen: modules this page does not load)
+        'Term': 'Uitdrukking', 'Darstellung': 'Weergave', 'mit Zahlen': 'met getallen', 'mit x': 'met x',
+        'Faktor $a$': 'Factor $a$', 'Länge $b$': 'Lengte $b$', 'Länge $c$': 'Lengte $c$',
+        'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)': 'Rechthoek met hoogte a, verdeeld in twee delen: a keer (b plus c)',
+        'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)': 'Rechthoek met hoogte a, verdeeld in twee delen: a keer (b min c)',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
         // book nl-17 mathe8-nl:
+        // termwertos8
+        ['In allen Zeilen derselbe Wert. Die Tabelle beweist es nicht, aber eine Umformung zeigt: Die Terme sind <b>gleichwertig</b>.',
+            'In alle rijen dezelfde waarde. De tabel bewijst het niet, maar herleiden laat zien: de uitdrukkingen zijn <b>gelijkwaardig</b>.'],
+        // flaecheos8 (the products are \times already: the rule of js/buch-nl/geometrie.js runs before the pieces)
+        ['Ausmultiplizieren: ', 'Haakjes wegwerken: '], ['Ausklammern, von rechts nach links gelesen: $', 'Buiten haakjes halen, van rechts naar links gelezen: $'],
+        ['Vom ganzen Rechteck $a \\times b$ wird der schraffierte Streifen $a \\times c$ abgezogen.', 'Van de hele rechthoek $a \\times b$ gaat de gearceerde strook $a \\times c$ af.'],
+        ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', 'De hele rechthoek is even groot als zijn twee delen samen.'],
+        [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', ' Elke term tussen de haakjes wordt met de factor $a$ vermenigvuldigd.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-17 mathe8-nl:
+        // termwertos8: "Für $x = -2$ ist $3(x + 2) = …$" / "und $…$." on the second line, the verdict and "Dass sie in 3 Zeilen übereinstimmen, reicht nicht."
+        [/Für \$x = ([^$]+)\$ ist \$/g, 'Voor $x = $1$ is $'],
+        [/(<p style="margin:4px 0 0">)und \$/g, '$1en $'],
+        [/Für \$x = ([^$]+)\$ sind die Werte verschieden: Die Terme sind <b>nicht gleichwertig<\/b>\./g, 'Voor $x = $1$ zijn de waarden verschillend: de uitdrukkingen zijn <b>niet gelijkwaardig</b>.'],
+        [/ Dass sie in (\d+) Zeilen? übereinstimmen, reicht nicht\./g, (m, n) => ' Dat ze in ' + n + (n === '1' ? ' rij' : ' rijen') + ' gelijk zijn, is niet genoeg.'],
+        // flaecheos8: "Probe mit $x = 5$: $3 \times (5 + 2) = 21$ und $3 \times 5 + 6 = 21$."
+        [/Probe mit \$x = ([^$]+)\$: (\$[^$]+\$) und (\$[^$]+\$)\./g, 'Controle met $x = $1$: $2 en $3.'],
+        // flaecheos8: the products in its own picture ("3 · 5 = 15") with ×, as the page text (only this SVG)
+        [/<svg[^>]*aria-label="Rechteck mit der Höhe a, aufgeteilt in zwei Teile[\s\S]*?<\/svg>/g, m => m.replace(/ · /g, ' × ')],
     ]
 });
