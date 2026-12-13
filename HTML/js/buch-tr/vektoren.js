@@ -28,6 +28,10 @@ window.BuchTR && BuchTR.add('vektoren', {
         'spitzer Winkel': 'dar açı', 'orthogonal': 'dik', 'stumpfer Winkel': 'geniş açı', 'parallel': 'paralel',
         'Parallelogramm': 'Paralelkenar', 'Rechteck': 'Dikdörtgen', 'Raute': 'Eşkenar dörtgen', 'Quadrat': 'Kare', 'Trapez': 'Yamuk',
         // book tr-3 mathe13-tr:
+        // gerade3d, ebene3d (wp1-1, wp1-2): Stütz-/Richtungs-/Spannvektor = dayanak / doğrultu / germe vektörü, Punktprobe = nokta testi,
+        // Spurpunkt = iz noktası K (intersection point, K as in tr-1), Koordinatenform = koordinat denklemi
+        'Parameter $t$': 'Parametre $t$', 'keine': 'yok', 'Ebene und Normalenvektor': 'Düzlem ve normal vektör', 'Liegt der Punkt in E?': 'Nokta E içinde mi?',
+        'Gerade schneidet Ebene': 'Doğru düzlemi kesiyor',
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
@@ -57,6 +61,18 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['$: rechter Winkel bei $A$', '$: $A$\'da dik açı'], ['$: benachbarte Seiten gleich lang', '$: komşu kenarlar eşit uzunlukta'],
         ['$: Diagonalen senkrecht zueinander', '$: köşegenler birbirine dik'], ['$ABCD$ ist ', '$ABCD$: '],
         // book tr-3 mathe13-tr:
+        // gerade3d (wp1-1)
+        ['Der Richtungsvektor darf nicht der Nullvektor sein.', 'Doğrultu vektörü sıfır vektörü olamaz.'],
+        ['Alle Zeilen liefern $t = ', 'Bütün satırlar $t = '], ['$, also <b>$Q \\in g$</b>.', '$ veriyor, yani <b>$Q \\in g$</b>.'],
+        ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', 'Satırlar $t$ için farklı değerler veriyor, yani <b>$Q \\notin g$</b>.'],
+        ['Spurpunkte: ', 'İz noktaları: '],
+        // ebene3d (wp1-1, wp1-2)
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ ve $\\vec{v}$ paraleldir, bir düzlem germezler.'],
+        ['Normalenvektor $\\vec{n} = ', 'Normal vektör $\\vec{n} = '], ['$ · Koordinatenform: $', '$ · koordinat denklemi: $'],
+        ['Spurpunkte mit den Achsen: ', 'Eksenlerle iz noktaları: '], ['Punktprobe: $', 'Nokta testi: $'], ['$: <b>$Q$ liegt in $E$</b>.', '$: <b>$Q$, $E$ içindedir</b>.'],
+        ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$: <b>$Q$, $E$ içinde değildir</b>. Uzaklık $\\approx '],
+        [': Die Gerade ist parallel zur Ebene ', ': Doğru düzleme paraleldir '], ['und liegt in ihr.', 've düzlemin içindedir.'], ['und schneidet sie nicht.', 've düzlemi kesmez.'],
+        ['Einsetzen von $g$ in $E$: $t = ', '$g$, $E$\'de yerine konursa: $t = '], ['$, Schnittpunkt $S(', '$, kesişim noktası $K('], [' · Schnittwinkel: $', ' · kesişme açısı: $'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
@@ -72,6 +88,12 @@ window.BuchTR && BuchTR.add('vektoren', {
         // have no space before and stay
         [/ \\circ /g, ' \\cdot '],
         // book tr-3 mathe13-tr:
+        // intersection points are K (kesişim noktası, as in tr-1): the trace points of gerade3d "$S_{xy}(" and of ebene3d "$S_x(" in the
+        // text, and the labels drawn alone on the 3D canvas ("Sxy", and "S" for the point where two lines or a line and a plane meet, and for
+        // the apex of the pyramid, "tepe köşesi K")
+        [/\$S_(\{(?:xy|xz|yz)\}|[xyz])\(/g, '$$K_$1('], [/^S(xy|xz|yz)?$/, 'K$1'],
+        // gerade3d: "Punktprobe für $Q(1, 2, 3)$: …" → "$Q(1, 2, 3)$ için nokta testi: …"
+        [/Punktprobe für (\$Q\([^$]*\)\$): /g, '$1 için nokta testi: '],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
