@@ -307,6 +307,9 @@ window.BuchNL && BuchNL.add('gy6', {
         // flaeche6: the figure's name in front of the aria label (the label itself is nl-10)
         ['Parallelogramm: zerlegen und verschieben', 'Parallellogram: knippen en verschuiven'], ['Trapez: zerlegen und verschieben', 'Trapezium: knippen en verschuiven'],
         ['Drachenviereck: zerlegen und verschieben', 'Vlieger: knippen en verschuiven'], ['Dreieck: zerlegen und verschieben', 'Driehoek: knippen en verschuiven'],
+        // proportional6 on pages that also load gy7: its money rule writes "€\u00a03" before these phrases run
+        ['Ein Fahrrad kostet €\u00a03 pro Stunde Leihzeit.', 'Een fiets huren kost € 3 per uur.'],
+        ['Äpfel: 1 kg kostet €\u00a02,50', 'Appels: 1 kg kost € 2,50'], ['Taxi: €\u00a03 Grundgebühr und €\u00a02 pro km', 'Taxi: € 3 instaptarief en € 2 per km'],
         // book nl-17 mathe8-nl:
     ],
     rule: [
