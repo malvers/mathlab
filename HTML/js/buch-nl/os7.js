@@ -16,6 +16,8 @@ window.BuchNL && BuchNL.add('os7', {
         // book nl-16 mathe7-nl:
         // tageszinsos7: K, Z, p stay (said once on lb1-2)
         'Kapital $K$': 'Kapitaal $K$', 'Tage $t$': 'Dagen $t$', 'Jahr': 'Jaar', 'Tage': 'dagen', 'Tag': 'dag',
+        // quadrantos7
+        'keine': 'geen', 'nur P': 'alleen P', 'an der x-Achse': 'in de x-as', 'an der y-Achse': 'in de y-as', 'am Ursprung': 'in de oorsprong', 'Spiegeln': 'Spiegelen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os7/*)
@@ -27,6 +29,14 @@ window.BuchNL && BuchNL.add('os7', {
         ['Zinsjahr mit 360 Tagen, davon ', 'Rentejaar met 360 dagen, waarvan '], [' Tage; Jahreszinsen und Tageszinsen als Säulen', ' dagen; rente per jaar en rente voor deze dagen als staven'],
         ['Jahreszinsen: $Z', 'Rente per jaar: $Z'], ['für $', 'voor $'], ['$ Tage: $Z', '$ dagen: $Z'], ['$ Tag: $Z', '$ dag: $Z'], [' Tage', ' dagen'], [' Tag', ' dag'],
         ['Bei Banken hat ein Zinsjahr meist 360 Tage und jeder Monat 30 Tage. Gerundet wird erst am Ende auf ganze Cent.', 'Banken rekenen meestal met een rentejaar van 360 dagen en met 30 dagen per maand. Pas aan het eind wordt op hele centen afgerond.'],
+        // quadrantos7
+        ['Koordinatensystem mit vier Quadranten, Punkt P(', 'Assenstelsel met vier kwadranten, punt P('], [')$ liegt ', ')$ ligt '], ['auf einer Achse', 'op een as'],
+        ['im I. Quadranten', 'in kwadrant I'], ['im II. Quadranten', 'in kwadrant II'], ['im III. Quadranten', 'in kwadrant III'], ['im IV. Quadranten', 'in kwadrant IV'],
+        ['Spiegelpunkt: $P', 'Gespiegeld punt: $P'],
+        ['An der x-Achse ändert die y-Koordinate ihr Vorzeichen.', 'Bij spiegelen in de x-as krijgt de y-coördinaat het andere toestandsteken.'],
+        ['An der y-Achse ändert die x-Koordinate ihr Vorzeichen.', 'Bij spiegelen in de y-as krijgt de x-coördinaat het andere toestandsteken.'],
+        ['Am Ursprung ändern beide Koordinaten ihr Vorzeichen.', 'Bij spiegelen in de oorsprong krijgen beide coördinaten het andere toestandsteken.'],
+        ['Ziehe P. Zuerst kommt die x-Koordinate (nach rechts oder links), dann die y-Koordinate (nach oben oder unten).', 'Sleep P. Eerst komt de x-coördinaat (naar rechts of naar links), dan de y-coördinaat (naar boven of naar beneden).'],
     ],
     rule: [
         // nl0: notation of the module, for every book
