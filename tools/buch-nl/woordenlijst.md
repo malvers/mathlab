@@ -392,3 +392,55 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
 ## mathegy11lk-nl (GY 11 Leistungskurs, block nl-22)
 
 Terms the book adds go here.
+
+## mathegy7-nl (GY 7, block nl-11)
+
+Terms the book adds go here.
+
+## mathegy8-nl (GY 8, block nl-12)
+
+Terms the book adds go here.
+
+## mathegy9-nl (GY 9, block nl-13)
+
+Terms the book adds go here.
+
+## mathe5-nl (OS 5, block nl-14)
+
+Terms the book adds go here.
+
+## mathe6-nl (OS 6, block nl-15)
+
+Terms the book adds go here.
+
+## mathe7-nl (OS 7, block nl-16)
+
+Terms the book adds go here.
+
+## mathe8-nl (OS 8, block nl-17)
+
+Terms the book adds go here.
+
+## mathe9-nl (OS 9, block nl-18)
+
+Terms the book adds go here.
+
+## mathe10-nl (OS 10, block nl-19)
+
+Terms the book adds go here.
+
+## mathegy10-nl (GY 10, block nl-20)
+
+Terms the book adds go here.
+
+## mathegy5-nl (GY 5, block nl-21)
+
+Terms the book adds go here.
+
+## mathegy12lk-nl (GY 12 Leistungskurs, block nl-23)
+
+Terms the book adds go here.
+
+## pruefung-nl (Prüfungstraining, blocks nl-24 Abitur and nl-24b BLF/Vergleichsarbeit)
+
+Terms the book adds go here.

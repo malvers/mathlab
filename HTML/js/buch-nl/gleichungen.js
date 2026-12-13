@@ -26,6 +26,12 @@ window.BuchNL && BuchNL.add('gleichungen', {
         'Zahlenstrahl mit der Lösungsmenge': 'Getallenlijn met de oplossingsverzameling',
         'wahr': 'waar', 'falsch': 'onwaar',
         'Probe': 'Controle',
+        // book nl-11 mathegy7-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-13 mathegy9-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-18 mathe9-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
@@ -54,11 +60,23 @@ window.BuchNL && BuchNL.add('gleichungen', {
         ['$ ist ', '$ is '],
         [': Die Zahl gehört zur Lösungsmenge.', ': het getal hoort bij de oplossingsverzameling.'],
         [': Die Zahl gehört nicht dazu.', ': het getal hoort er niet bij.'],
+        // book nl-11 mathegy7-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-13 mathegy9-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-18 mathe9-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
         [/\$L = (?=\\mathbb\{R\}|\\\{)/g, '$V = '],
         // book nl-1 mathe11-nl:
         // book nl-6 mathefos11-nl:
+        // book nl-11 mathegy7-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-13 mathegy9-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-18 mathe9-nl:
     ]
 });

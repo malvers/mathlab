@@ -14,10 +14,34 @@ window.BuchNL && BuchNL.add('geometrie', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs geometrie/*)
         // book nl-10 mathegy6-nl:
+        // book nl-11 mathegy7-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-13 mathegy9-nl:
+        // book nl-14 mathe5-nl:
+        // book nl-15 mathe6-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-18 mathe9-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-21 mathegy5-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs geometrie/*)
         // book nl-10 mathegy6-nl:
+        // book nl-11 mathegy7-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-13 mathegy9-nl:
+        // book nl-14 mathe5-nl:
+        // book nl-15 mathe6-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-18 mathe9-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-21 mathegy5-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -26,5 +50,17 @@ window.BuchNL && BuchNL.add('geometrie', {
         // and the brugklas; a phrase key that contains a product must therefore be written with \times
         [/\\cdot(?![a-zA-Z])/g, '\\times'],
         // book nl-10 mathegy6-nl:
+        // book nl-11 mathegy7-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-13 mathegy9-nl:
+        // book nl-14 mathe5-nl:
+        // book nl-15 mathe6-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-18 mathe9-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-21 mathegy5-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

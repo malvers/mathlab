@@ -159,6 +159,9 @@ window.BuchNL && BuchNL.add('gy6', {
         'Vielfache von 2': 'Veelvouden van 2', 'von 3': 'van 3', 'von 5': 'van 5', 'von 7': 'van 7',
         'ggT': 'ggd', 'kgV': 'kgv',
         'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': 'Voer voor $a$ een natuurlijk getal van 2 tot 9999 in.',
+        // book nl-15 mathe6-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -299,6 +302,9 @@ window.BuchNL && BuchNL.add('gy6', {
         // kreisdiagramm6: the aria labels of the steppers ("zu Fuß kleiner")
         ['zu Fuß größer', 'lopend groter'], ['zu Fuß kleiner', 'lopend kleiner'], ['Fahrrad größer', 'fiets groter'], ['Fahrrad kleiner', 'fiets kleiner'],
         ['Bus oder Bahn größer', 'bus of trein groter'], ['Bus oder Bahn kleiner', 'bus of trein kleiner'], ['Auto größer', 'auto groter'],
+        // book nl-15 mathe6-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -367,5 +373,8 @@ window.BuchNL && BuchNL.add('gy6', {
         [/Die \$(\d+)\$ ist nicht gestrichen, also eine Primzahl\. Gestrichen werden ihre Vielfachen ab \$(\d+) \\(?:cdot|times) (\d+) = (\d+)\$: (\d+) Zahlen \(([^)]*)\)\.( Kleinere Vielfache wie \$(\d+)\$ waren schon weg\.)?/g,
             (m, p, a, b, c, n, list, more, w) => 'De $' + p + '$ is niet doorgestreept, dus een priemgetal. Doorgestreept worden de veelvouden vanaf $' + a + ' \\times ' + b + ' = ' + c + '$: ' +
                 n + ' getallen (' + list + ').' + (more ? ' Kleinere veelvouden zoals $' + w + '$ waren al weg.' : '')],
+        // book nl-15 mathe6-nl:
+        // book nl-16 mathe7-nl:
+        // book nl-17 mathe8-nl:
     ]
 });

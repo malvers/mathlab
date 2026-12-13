@@ -26,6 +26,7 @@ window.BuchNL && BuchNL.add('gy12', {
         // schaetzen (lb6): Stichprobe = steekproef, Sollwert = streefwaarde, Anlage = machine
         'Neue Stichprobe': 'Nieuwe steekproef', '+1000 Stichproben': '+1000 steekproeven', 'Anzahl': 'Aantal', 'Sollwert': 'Streefwaarde',
         'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Vulhoeveelheden van de steekproef als stippendiagram met het gemiddelde en de streefwaarde',
+        // book nl-23 mathegy12lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12/*)
@@ -52,6 +53,7 @@ window.BuchNL && BuchNL.add('gy12', {
         ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', 'Delen door $n$ ligt gemiddeld een factor $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ te laag.'],
         ['Die Anlage füllt im Mittel $\\mu = ', 'De machine vult gemiddeld $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml met de standaardafwijking $\\sigma = '],
         ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml af. Dat weet de controleur echter niet: ze schat beide uit de steekproef.'],
+        // book nl-23 mathegy12lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -59,5 +61,6 @@ window.BuchNL && BuchNL.add('gy12', {
         // summen: "Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $2{,}0$ kleiner."
         [/Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor \$([^$]*)\$ kleiner\./g, 'Twee keer zoveel stroken: de fout wordt ongeveer een factor $$$1$$ kleiner.'],
         // book nl-8 mathegy12-nl:
+        // book nl-23 mathegy12lk-nl:
     ]
 });

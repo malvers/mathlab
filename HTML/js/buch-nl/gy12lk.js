@@ -35,6 +35,7 @@ window.BuchNL && BuchNL.add('gy12lk', {
         // integralfunktion (lb3-2): Integralfunktion = integraalfunctie, untere Grenze = ondergrens, Hauptsatz = hoofdstelling
         'Welche Funktion?': 'Welke functie?', 'untere Grenze $a$': 'ondergrens $a$', 'Graph von f mit der Fläche von a bis x': 'Grafiek van f met de oppervlakte van a tot x',
         'Graph der Integralfunktion mit Tangente': 'Grafiek van de integraalfunctie met raaklijn',
+        // book nl-23 mathegy12lk-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -64,6 +65,7 @@ window.BuchNL && BuchNL.add('gy12lk', {
         [' (x links von a: das Integral zählt rückwärts)', ' (x links van a: de integraal telt terug)'], ['An der Stelle $x = ', 'Bij $x = '],
         ['Die pinke Tangente an $I$ hat die Steigung $', 'De roze raaklijn aan $I$ heeft helling $'], ['$, und das ist genau $f(', '$, en dat is precies $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$. Dat is de hoofdstelling: $I_a\'(x) = f(x)$.'],
+        // book nl-23 mathegy12lk-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -73,5 +75,6 @@ window.BuchNL && BuchNL.add('gy12lk', {
             (m, a, b) => '$ op $[' + a + (/\{,\}/.test(a + b) ? '; ' : ', ') + b + ']$ wentelt om de $x$-as: '],
         // rotation: "Summe der 12 Kreisscheiben (Radius in der Mitte jedes Streifens): "
         [/Summe der (\d+) Kreisscheiben \(Radius in der Mitte jedes Streifens\): /g, 'Som van de $1 schijven (straal in het midden van elke strook): '],
+        // book nl-23 mathegy12lk-nl:
     ]
 });

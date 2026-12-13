@@ -31,6 +31,8 @@ window.BuchNL && BuchNL.add('bgy13lk', {
         'Koeffizient $p$': 'Coëfficiënt $p$', 'Koeffizient $q$': 'Coëfficiënt $q$', 'Keine Lösung': 'Geen oplossing', 'Eine Lösung': 'Eén oplossing',
         'Die Parabel h(z) = z² + p·z + q mit ihren Nullstellen': 'De parabool h(z) = z² + p·z + q met haar nulpunten',
         'Der Graph von f(x) = x⁴ + p·x² + q mit seinen Nullstellen': 'De grafiek van f(x) = x⁴ + p·x² + q met zijn nulpunten',
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
@@ -69,9 +71,13 @@ window.BuchNL && BuchNL.add('bgy13lk', {
         [' = 0$ wird mit $z = x^2$ zu $z^2', ' = 0$ wordt met $z = x^2$ tot $z^2'], ['$, Diskriminante $\\tfrac{p^2}{4} - q = ', '$, $\\tfrac{D}{4} = \\tfrac{p^2}{4} - q = '],
         [' liefert $x = \\pm', ' geeft $x = \\pm'], [' liefert $x = 0$', ' geeft $x = 0$'], [' liefert nichts, denn $x^2$ ist nie negativ', ' geeft niets, want $x^2$ is nooit negatief'],
         ['keine Lösung $z$, die Diskriminante ist negativ', 'geen oplossing $z$, de discriminant is negatief'], [' Lösungen', ' oplossingen'],
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-5 mathe13lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

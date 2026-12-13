@@ -40,6 +40,8 @@ window.BuchNL && BuchNL.add('zahlen', {
         'Schalter b': 'Schakelaar b',
         'Quelle': 'Bron',
         'Stromkreis mit zwei Schaltern und einer Lampe': 'Stroomkring met twee schakelaars en een lamp',
+        // book nl-13 mathegy9-nl:
+        // book nl-20 mathegy10-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs zahlen/*)
@@ -81,6 +83,8 @@ window.BuchNL && BuchNL.add('zahlen', {
         ['Term: $L = ', 'Formule: $L = '],
         ['$ · jetzt: $a = ', '$ · nu: $a = '],
         ['$ → Lampe <b>', '$ → lamp <b>'],
+        // book nl-13 mathegy9-nl:
+        // book nl-20 mathegy10-nl:
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -89,5 +93,7 @@ window.BuchNL && BuchNL.add('zahlen', {
         [/Richtig: (\d+) von (\d+)/g, 'Goed: $1 van $2'],
         // schaltung: "Lampe <b>an</b>" / "<b>aus</b>" (the rules run before the pieces)
         [/Lampe <b>an<\/b>/g, 'Lampe <b>aan</b>'], [/Lampe <b>aus<\/b>/g, 'Lampe <b>uit</b>'],
+        // book nl-13 mathegy9-nl:
+        // book nl-20 mathegy10-nl:
     ]
 });

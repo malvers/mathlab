@@ -96,6 +96,9 @@ window.BuchNL && BuchNL.add('analysis', {
         'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Familie van lijnen met de gemarkeerde lijn voor de gekozen parameter',
         // book nl-9 mathegy11-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -229,6 +232,9 @@ window.BuchNL && BuchNL.add('analysis', {
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'precies één punt, de lijn <b>raakt</b> de parabool in $x = '], ['$. Das passiert für $a = \\pm 2$.', '$. Dat gebeurt voor $a = \\pm 2$.'],
         // book nl-9 mathegy11-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -262,5 +268,8 @@ window.BuchNL && BuchNL.add('analysis', {
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

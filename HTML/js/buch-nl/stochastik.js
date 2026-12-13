@@ -101,7 +101,14 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-20 mathegy10-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -200,7 +207,14 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-20 mathegy10-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -250,6 +264,13 @@ window.BuchNL && BuchNL.add('stochastik', {
         // book nl-7 mathefos12-nl:
         // book nl-8 mathegy12-nl:
         // book nl-9 mathegy11-nl:
+        // book nl-12 mathegy8-nl:
+        // book nl-17 mathe8-nl:
+        // book nl-19 mathe10-nl:
+        // book nl-20 mathegy10-nl:
         // book nl-22 mathegy11lk-nl:
+        // book nl-23 mathegy12lk-nl:
+        // book nl-24 pruefung-nl (Abitur: start page, abi-*):
+        // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });
