@@ -18,11 +18,6 @@ window.BuchNL && BuchNL.add('os6', {
         'Quadrat': 'Vierkant', 'Parallelogramm': 'Parallellogram', 'Treppe': 'Trap', 'Turm': 'Toren', 'Mauer': 'Muur', 'Selbst bauen': 'Zelf bouwen',
         // book nl-14 mathe5-nl:
         // wuerfelbauos6 (lb3-2): exactly the Dutch of mathe6-nl (nl-15), identical copies for the merge
-        'vorne': 'voor', 'Körper aus Würfeln im Schrägbild': 'Ruimtefiguur van kubussen in scheve projectie',
-        'Bauplan: Draufsicht mit den Höhen': 'Bouwplan: bovenaanzicht met de hoogtes', 'Bauplan': 'Bouwplan',
-        'von vorn': 'van voren', 'von rechts': 'van rechts',
-        'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
-            'Tik in het bouwplan op een vakje: het getal zegt hoeveel kubussen daar op elkaar staan (tot 3, daarna weer 0). Ribbe 1 cm.',
         // book nl-15 mathe6-nl:
         // the helpers of the module (the pieces of the tangram), the same words as gy6
         'Quadrat': 'Vierkant', 'Parallelogramm': 'Parallellogram',
@@ -90,7 +85,6 @@ window.BuchNL && BuchNL.add('os6', {
         // nl0: notation of the module, for every book
         // book nl-14 mathe5-nl:
         // wuerfelbauos6: "<b>7</b> Würfel · Volumen $7 cm³$ · Oberfläche $30 cm²$" (the rules of mathe6-nl, nl-15, identical copies)
-        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, (m, n) => '<b>' + n + '</b> ' + (n === '1' ? 'kubus' : 'kubussen') + ' · inhoud $'], [/\$ · Oberfläche \$/g, '$$ · oppervlakte $$'],
         // book nl-15 mathe6-nl:
         // wuerfelbauos6: "<b>7</b> Würfel · Volumen $7 cm³$ · Oberfläche $30 cm²$" (kubussen · inhoud · oppervlakte, as the page says)
         [/<b>(\d+)<\/b> Würfel · Volumen \$/g, (m, n) => '<b>' + n + '</b> ' + (n === '1' ? 'kubus' : 'kubussen') + ' · inhoud $'], [/\$ · Oberfläche \$/g, '$$ · oppervlakte $$'],
