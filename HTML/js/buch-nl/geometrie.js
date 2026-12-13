@@ -49,6 +49,17 @@ window.BuchNL && BuchNL.add('geometrie', {
         'Seitenkante': 'Opstaande ribbe', 'Hilfsdreieck': 'Hulpdriehoek', 'Grundkante $a$': 'Ribbe van het grondvlak $a$', 'Höhe $h$': 'Hoogte $h$',
         'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'Vierkante piramide in scheve projectie met hulpdriehoek',
         'Kreiskegel im Schrägbild mit Hilfsdreieck': 'Kegel in scheve projectie met hulpdriehoek',
+        // goldenerschnitt (wb): goldener Schnitt = gulden snede, goldenes Rechteck / Dreieck = gulden rechthoek / driehoek, goldene Spirale = gulden spiraal
+        'Strecke teilen': 'Lijnstuk verdelen', 'Goldenes Rechteck': 'Gulden rechthoek', 'Pentagramm': 'Pentagram', 'Ansicht': 'Weergave',
+        'Golden teilen': 'Gulden verdelen', 'Quadrate abschneiden': 'Vierkanten afknippen',
+        'Ganzes : größerer Teil': 'geheel : groter deel', 'größerer : kleinerer Teil': 'groter : kleiner deel',
+        'Strecke AB mit Teilungspunkt T': 'Lijnstuk AB met deelpunt T',
+        'Beide Verhältnisse sind gleich: goldener Schnitt, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.':
+            'Beide verhoudingen zijn gelijk: gulden snede, $\\Phi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618$.',
+        'Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.': 'Sleep het punt $T$ tot beide verhoudingen gelijk zijn.',
+        'Goldenes Rechteck, in Quadrate zerlegt, mit Spirale': 'Gulden rechthoek, opgedeeld in vierkanten, met spiraal',
+        'Regelmäßiges Fünfeck mit Pentagramm': 'Regelmatige vijfhoek met pentagram',
+        'Seite': 'Zijde', 'größerer Teil': 'groter deel', 'kleinerer Teil': 'kleiner deel',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -74,6 +85,15 @@ window.BuchNL && BuchNL.add('geometrie', {
         ['\\text{Gegenkathete}', '\\text{overstaand}'], ['\\text{Ankathete}', '\\text{aanliggend}'], ['\\text{Hypotenuse}', '\\text{schuin}'],
         // vieleck: "Also $3,14103 < \pi < 3,14271$, Abstand $0,00168$."
         ['Also $', 'Dus $'], ['$, Abstand $', '$, verschil $'],
+        // goldenerschnitt
+        [' · größerer Teil $', ' · groter deel $'], ['$ · kleinerer Teil $', '$ · kleiner deel $'],
+        ['\\text{Ganzes}', '\\text{geheel}'], ['\\text{größerer Teil}', '\\text{groter deel}'], ['\\text{kleinerer Teil}', '\\text{kleiner deel}'],
+        ['Seiten $', 'Zijden $'],
+        [' : 1$. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor $\\Phi$ verkleinert.',
+            ' : 1$. Knip je het vierkant op de korte zijde af, dan blijft er weer een gulden rechthoek over, verkleind met de factor $\\Phi$.'],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ en diagonaal $d$ van de regelmatige vijfhoek: $'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'Elke diagonaal wordt door een andere volgens de gulden snede verdeeld: '],
+        [', und der größere Teil ist genau so lang wie die Seite.', ', en het grotere deel is precies even lang als de zijde.'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -94,6 +114,9 @@ window.BuchNL && BuchNL.add('geometrie', {
         // book nl-11 mathegy7-nl:
         // book nl-12 mathegy8-nl:
         // book nl-13 mathegy9-nl:
+        // goldenerschnitt: "Nach 5 Schnitten ist die lange Seite nur noch $\tfrac{1}{\Phi^{5}} \approx 9,0 %$ so lang. …"
+        [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch \$\\tfrac\{1\}\{\\Phi\^\{(\d+)\}\} \\approx ([^$]*)\$ so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./g,
+            'Na $1 keer knippen is de lange zijde nog maar $\\tfrac{1}{\\Phi^{$2}} \\approx $3$ zo lang. De kwartcirkels vormen de <b>gulden spiraal</b>.'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
