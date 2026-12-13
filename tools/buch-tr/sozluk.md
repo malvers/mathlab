@@ -232,7 +232,7 @@ and kept the published wording of `mathe12-tr`. The widgets use the same words.
 | German | Turkish |
 |---|---|
 | Verteilungsfunktion $F(x) = P(X \le x)$ · Wahrscheinlichkeitsfunktion · Treppenfunktion | dağılım fonksiyonu · olasılık fonksiyonu · basamak fonksiyonu (merdiven) |
-| „höchstens“, „mehr als“, „zwischen“ | “en çok”, “-den fazla”, “arasında” |
+| „höchstens“, „mehr als“, „zwischen“ | “en çok”, “daha fazla”, “arasında” |
 | Satz von der totalen Wahrscheinlichkeit · Satz von Bayes · Zerlegung · paarweise unvereinbar | toplam olasılık teoremi · Bayes teoremi · (örnek uzayın) parçalanışı · ikişer ikişer ayrık |
 | natürliche Häufigkeiten · Befund | doğal sıklıklar · bulgu |
 | Zulieferer $Z_i$ · defekt $D$ · Urne $U_1$, $U_2$ | tedarikçi $T_i$ · kusurlu $K$ · torba $T_1$, $T_2$ |
