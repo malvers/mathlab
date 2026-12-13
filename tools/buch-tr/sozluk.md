@@ -234,7 +234,49 @@ Terms the book adds go here.
 
 ## mathefos11-tr (FOS 11, block tr-6)
 
-Terms the book adds go here.
+Terms FOS 11 (`mathefos11-tr`, block tr-6, 13.12.2026) added; the widgets use the same words. "Fachoberschule" and
+"Fachhochschulreife" stay German and are explained once on the start page (11th and 12th grade, internship in grade 11,
+admission to a Fachhochschule, compared with the lise diploma). tr-6 owns the tr0 lines of `finanz` and `zahlen`.
+
+| German | Turkish |
+|---|---|
+| Grundmenge $G$ (equations) | evrensel küme $E$ ($G$ is the range) |
+| Bruchgleichung · Hauptnenner · Scheinlösung | kesirli denklem · ortak payda · yabancı kök |
+| Halbgerade · Zahlenstrahl · Rand gefüllt / leer | ışın · sayı doğrusu · uç nokta dolu / boş |
+| $\mathbb{N}^*$ | $\mathbb{N}^+$ (sayma sayıları); $\mathbb{R}$ = gerçek sayılar |
+| Mehrwertsteuer · netto / brutto | KDV · KDV'siz / KDV'li fiyat |
+| GTR | grafik hesap makinesi (chip "GRAFİK HESAP MAKİNESİ") |
+| Anstieg $m$ · Achsenabschnitt $n$ · Steigungswinkel · Punkt-Steigungs-Form | eğim $m$ · $y$ eksenini kestiği nokta $n$ · eğim açısı · nokta-eğim biçimi |
+| Fixkosten · variable Kosten · direkte Proportionalität | sabit maliyet · değişken maliyet · doğru orantı |
+| Lage zweier Geraden: parallel · identisch · schneidend · orthogonal | paralel · çakışık · kesişen · dik (widget `lage`; the intersection point $K$) |
+| Gleichsetzungs- · Einsetzungs- · Additionsverfahren | eşitleme · yerine koyma · yok etme yöntemi; $\text{Ç} = \{(2, 5)\}$ |
+| Linearfaktorform · Funktionenschar · Fallunterscheidung · Ortskurve | doğrusal çarpanlar biçimi · fonksiyon ailesi · durum ayrımı · geometrik yer |
+| Nullproduktsatz | sıfır çarpım kuralı |
+| ganzrationale Funktion · Grad · Leitkoeffizient · Absolutglied | polinom fonksiyon · derece · baş katsayı · sabit terim |
+| Vielfachheit · einfach / doppelt / dreifach | katlılık · tek katlı / çift katlı / üç katlı (widget `ganzrational`) |
+| Substitution · Verhalten im Unendlichen · Kettenlinie | değişken değiştirme · sonsuzdaki davranış · zincir eğrisi (katener) |
+| Ereignismenge · sicheres / unmögliches Ereignis · Pasch | olaylar kümesi · kesin / imkânsız olay · çift (iki zar aynı), Doppelsechs = düşeş |
+| Additionssatz · Regeln von de Morgan · Mengendiagramm | toplama kuralı · De Morgan kuralları · Venn şeması; $\overline{A \cup B}$ → $(A \cup B)'$ (rule in `stochastik.js`) |
+| Glücksrad Rot / Gelb / Blau · Bauteil in Ordnung / defekt | kırmızı K / sarı S / mavi M · sağlam $s$ / kusurlu $k$ |
+| natürliche Häufigkeiten · Aussortieren · Prüfgerät | doğal sıklıklar · ayıklamak · kontrol cihazı |
+| Zählprinzip · Fakultät · Permutation (mit Wiederholung) | saymanın temel ilkesi · faktöriyel · (tekrarlı) permütasyon |
+| Variation · Kombination · mit / ohne Wiederholung | sıralı seçim · kombinasyon · tekrarlı / tekrarsız; $\binom{n}{k}$ "$n$'nin $k$'lı kombinasyonu" |
+| Urnenmodell · mit / ohne Reihenfolge | torba modeli · sıralı / sırasız (widget `urne`, tuples (1, 2), sets {1, 2}) |
+| Bernoulli-Kette · Treffer / Niete | Bernoulli dizisi · başarı / başarısızlık |
+| Lotto „6 aus 49“ · Superzahl | Almanya'daki “49'dan 6” lotosu · süper sayı |
+| Zinseszins · einfache Verzinsung · Aufzinsungsfaktor $q$ · Barwert | bileşik faiz · basit faiz · faiz çarpanı $q$ · bugünkü değer |
+| Zinssatz $p$ · Laufzeit $n$ · Faustregel 72 · effektiver Jahreszins | faiz oranı $p$ · vade $n$ · 72 kuralı · yıllık efektif faiz oranı |
+| Sparplan · Ratentilgung · Annuitätentilgung · Annuität $A$ | birikim planı · eşit anaparalı ödeme · eşit taksitli (annüite) ödeme · annüite $A$ |
+| Tilgung $T$ · Rate · Restschuld · Tilgungsplan · Kredit $S_0$ | anapara ödemesi $T$ · taksit · kalan borç · geri ödeme planı · kredi $S_0$ |
+| Skonto · Ratenkauf · Dispozins · Girokonto | peşin ödeme indirimi · taksitli alım · kredili mevduat faizi · vadesiz hesap |
+| thousands in the finance formulas `5\,000` | `5.000` (tr0 rule in `finanz.js`) |
+| imaginäre Einheit · Real- / Imaginärteil · Betrag · konjugiert | sanal birim $\mathrm{i}$ · gerçek / sanal kısım · mutlak değer · eşlenik $\overline{z}$ (keeps its bar) |
+| Gaußsche Zahlenebene | karmaşık düzlem |
+| Schaltalgebra · Konjunktion · Disjunktion · Negation | anahtarlama cebiri · ve bağlacı $\wedge$ · veya bağlacı $\vee$ · değilleme $a'$ (rule `\overline{a}` → `a'` in `zahlen.js`) |
+| Reihen- / Parallelschaltung · Wechselschaltung · Öffner | seri / paralel bağlama · vavien devresi · açıcı kontak |
+| Wahrheitstafel · Halbaddierer · Übertrag | doğruluk tablosu · yarım toplayıcı · elde |
+| chapter letters: Wahlbereich W · Ausblicke E | S (seçmeli alan, as tr-1) · İ (İleri bakışlar) |
+| people and variables | Familie Lehmann / Krause → Yılmaz / Kaya; cinema $e$ (erişkin) / $k$ (çocuk); hotel rooms and hens / rabbits $x$ / $y$; pheasants / rabbits $s$ / $t$ |
 
 ## mathefos12-tr (FOS 12, block tr-7)
 
