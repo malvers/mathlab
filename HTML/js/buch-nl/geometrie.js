@@ -23,6 +23,16 @@ window.BuchNL && BuchNL.add('geometrie', {
         // kreisteil (lb2): Kreisbogen = cirkelboog, Kreisausschnitt = cirkelsector, Mittelpunktswinkel = middelpuntshoek
         'Radius $r$': 'Straal $r$', 'Mittelpunktswinkel $\\alpha$': 'Middelpuntshoek $\\alpha$',
         'Kreis mit Kreisausschnitt und Kreisbogen': 'Cirkel met cirkelsector en cirkelboog', 'Kreisbogen': 'Cirkelboog', 'Kreisausschnitt': 'Cirkelsector',
+        // pythagoras (lb3-1): Kathete = rechthoekszijde, Hypotenuse = schuine zijde, Kathetensatz = rechthoekszijdestelling, Höhensatz = hoogtestelling
+        'Kathetensatz': 'Rechthoekszijdestelling', 'Höhensatz': 'Hoogtestelling', 'Satz': 'Stelling', 'gleichschenklig': 'gelijkbenig',
+        'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
+            'Trek aan het punt $C$. Het blijft op de Thalescirkel op $\\overline{AB}$, daarom is de hoek bij $C$ altijd recht.',
+        'Rechtwinkliges Dreieck mit Quadraten über den Seiten': 'Rechthoekige driehoek met vierkanten op de zijden',
+        'Die beiden Kathetenquadrate haben zusammen genau den Flächeninhalt des Hypotenusenquadrats.':
+            'De twee vierkanten op de rechthoekszijden hebben samen precies de oppervlakte van het vierkant op de schuine zijde.',
+        'Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.': 'Elk vierkant op een rechthoekszijde is even groot als de rechthoek eronder.',
+        'Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.':
+            'Het vierkant op de hoogtelijn is even groot als de rechthoek uit de twee stukken van de schuine zijde.',
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
@@ -42,6 +52,8 @@ window.BuchNL && BuchNL.add('geometrie', {
         // kreisteil
         ['Anteil am Vollkreis: $', 'Deel van de volle cirkel: $'],
         ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Trek aan het eind van de boog. Ter vergelijking de hele cirkel: $u \\approx '],
+        // pythagoras: "$a^2 \approx 9$ und $c \times p …$" (the same Dutch as funktionen.js)
+        ['$ und $', '$ en $'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
