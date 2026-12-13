@@ -68,6 +68,18 @@ window.BuchNL && BuchNL.add('os8', {
         'Vorspeise: Möglichkeiten': 'Voorgerecht: mogelijkheden', 'Hauptgericht: Möglichkeiten': 'Hoofdgerecht: mogelijkheden', 'Nachtisch: Möglichkeiten': 'Nagerecht: mogelijkheden',
         'T-Shirt: Möglichkeiten': 'T-shirt: mogelijkheden', 'Hose: Möglichkeiten': 'Broek: mogelijkheden', 'Schuhe: Möglichkeiten': 'Schoenen: mogelijkheden',
         'Das sind zu viele, um sie alle aufzuschreiben. Bei 4 Personen sind es noch 24.': 'Dat zijn er te veel om ze allemaal op te schrijven. Bij 4 personen zijn het er nog 24.',
+        // stromos8 (Abschlag = voorschot, Nachzahlung = bijbetalen, Guthaben = tegoed, Grundpreis = vastrecht, Arbeitspreis = leveringstarief)
+        'Verbrauch im Jahr': 'Verbruik per jaar', 'Arbeitspreis in ct/kWh': 'Leveringstarief in ct/kWh', 'Grundpreis im Monat': 'Vastrecht per maand',
+        'Abschlag im Monat': 'Voorschot per maand', 'Kosten': 'Kosten', 'gezahlt': 'betaald',
+        'Balken: Jahreskosten aus Arbeitspreis und Grundpreis gegen die gezahlten Abschläge': 'Staven: jaarkosten uit leveringstarief en vastrecht tegenover de betaalde voorschotten',
+        'Arbeitspreis': 'Leveringstarief', 'Grundpreis': 'Vastrecht', 'Jahreskosten': 'Jaarkosten', 'Abschläge': 'Voorschotten',
+        'Kosten und Abschläge sind genau gleich.': 'Kosten en voorschotten zijn precies gelijk.',
+        // raumos8 ('Länge $a$' as gleichungen, 'Breite $b$' as gy7: modules this page does not load)
+        'Länge $a$': 'Lengte $a$', 'Breite $b$': 'Breedte $b$', 'Raumhöhe $h$': 'Hoogte van de kamer $h$', 'Türen': 'Deuren', 'Fenster': 'Ramen',
+        'Verschnitt beim Boden': 'Snijverlies bij de vloer',
+        'Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern': 'Plattegrond van een kamer en de vier muren naast elkaar, met deuren en ramen',
+        'Bodenfläche': 'Vloeroppervlakte', 'Wandfläche': 'Muuroppervlakte', 'Farbe (2 Anstriche)': 'Verf (2 lagen)', 'Material zusammen': 'Materiaal samen',
+        'Luftraum des Zimmers': 'Inhoud van de kamer',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -121,6 +133,10 @@ window.BuchNL && BuchNL.add('os8', {
         ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
             'Bij elke keuze in de eerste stap horen alle mogelijkheden van de tweede, bij elk van die combinaties alle mogelijkheden van de derde: de aantallen worden vermenigvuldigd.'],
         [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Wie de combinatie raadt, heeft bij de eerste poging een kans van $'],
+        // stromos8 (the amounts are "\text{€}\,126" already: the money rule below runs before the pieces)
+        ['<b>Nachzahlung</b>: $', '<b>Bijbetalen</b>: $'], ['$. Die Abschläge waren zu niedrig.', '$. De voorschotten waren te laag.'],
+        ['<b>Guthaben</b>: $', '<b>Tegoed</b>: $'], ['$ werden zurückgezahlt.', '$ krijg je terug.'],
+        [' Ein passender neuer Abschlag wäre etwa $', ' Een passend nieuw voorschot is ongeveer $'], ['$ im Monat.', '$ per maand.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -159,5 +175,14 @@ window.BuchNL && BuchNL.add('os8', {
         [/(\d+) Personen auf (\d+) Plätzen: Für den ersten Platz gibt es (\d+) Möglichkeiten, für den zweiten noch (\d+), und so weiter bis zum letzten Platz\./g,
             '$1 personen op $2 plaatsen: voor de eerste plaats zijn er $3 mogelijkheden, voor de tweede nog $4, enzovoort tot de laatste plaats.'],
         [/([123])\. Ring: /g, '$1e ring: '],
+        // stromos8, raumos8: money in the formulas the Dutch way, the sign in front ("126{,}00\,\text{€}" → "\text{€}\,126{,}00")
+        [/(\d+(?:(?:\.|\\,)\d{3})*(?:\{,\}\d+)?)\\,\\text\{€\}/g, '\\text{€}\\,$1'],
+        // raumos8: the unrolled walls, the waste, the packs and tins, the note with the prices (the finanz rule wrote "€ 21,90" already)
+        [/Wände abgewickelt: ([\d,]+) m lang, ([\d,]+) m hoch/g, 'Muren uitgeklapt: $1 m lang, $2 m hoog'],
+        [/mit (\d+)[ \u00a0]?% Verschnitt/g, 'met $1 % snijverlies'],
+        [/ → (\d+) Pakete zu \$/g, (m, n) => ' → ' + n + (n === '1' ? ' pak' : ' pakken') + ' van $'],
+        [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\ell$ → ' + n + (n === '1' ? ' emmer' : ' emmers') + ' van 5 ℓ'],
+        [/Annahmen: Laminat im Paket zu ([\d,]+) m² für (?:€ )?21,90(?: €)?, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für (?:€ )?24,95(?: €)?\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
+            'Aannames: laminaat in pakken van $1 m² voor € 21,90, deur 1,8 m², raam 1,56 m², 1 ℓ verf is genoeg voor 7 m², emmer van 5 ℓ voor € 24,95. Pakken en emmers zijn er alleen heel: er wordt naar boven afgerond.'],
     ]
 });
