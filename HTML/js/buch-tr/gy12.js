@@ -15,15 +15,30 @@ window.BuchTR && BuchTR.add('gy12', {
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book tr-5 mathe13lk-tr:
         // book tr-8 mathegy12-tr:
+        // summen (lb5-2, wb5): Untersumme / Obersumme = alt toplam $A_n$ / üst toplam $\text{Ü}_n$; the method names as in numerik.js
+        'Rechtecke links': 'Sol dikdörtgenler', 'Rechtecke rechts': 'Sağ dikdörtgenler', 'Rechtecke Mitte': 'Orta nokta dikdörtgenleri', 'Trapeze': 'Yamuklar',
+        'Verfahren': 'Yöntem', 'Anzahl der Streifen $n$': 'Şerit sayısı $n$', 'Streifen unter einem Funktionsgraphen': 'Bir fonksiyon grafiğinin altındaki şeritler',
+        'Näherung': 'Yaklaşık değer', 'Fehler': 'Hata',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book tr-5 mathe13lk-tr:
         // book tr-8 mathegy12-tr:
+        // summen
+        ['Untersumme (grün) $U_{', 'Alt toplam (yeşil) $A_{'], ['$ · Obersumme (rot, darüber) $O_{', '$ · üst toplam (kırmızı, üstte) $\\text{Ü}_{'],
+        ['$ · Unterschied $', '$ · fark $'], ['Dazwischen liegt immer $', 'Arada her zaman $'],
+        ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.',
+            '$ bulunur. Şerit sayısı arttıkça $A_n$ ile $\\text{Ü}_n$ birbirine yaklaşır; ortak limitleri integraldir.'],
+        ['$ · genauer Wert $', '$ · kesin değer $'], ['$ kleiner.', '$ kat küçülür.'], [' (ohne Stammfunktion, nur numerisch)', ' (ilkel fonksiyonu yok, yalnızca sayısal)'],
+        ['Hier ist das Verfahren schon exakt.', 'Burada yöntem zaten kesin sonuç veriyor.'],
+        ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'İki kat şerit: Hata yaklaşık $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-5 mathe13lk-tr:
         // book tr-8 mathegy12-tr:
+        // summen (verfahren): "Trapeze mit $n = 4$: $…$" → "$n = 4$ ile yamuklar: $…$"
+        [/(<p style="margin:0 0 6px">)(Rechtecke links|Rechtecke rechts|Rechtecke Mitte|Trapeze) mit \$n = (\d+)\$: /g,
+            (m, p, k, n) => p + '$n = ' + n + '$ ile ' + { 'Rechtecke links': 'sol dikdörtgenler', 'Rechtecke rechts': 'sağ dikdörtgenler', 'Rechtecke Mitte': 'orta nokta dikdörtgenleri', 'Trapeze': 'yamuklar' }[k] + ': '],
     ]
 });
