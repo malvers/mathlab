@@ -219,6 +219,8 @@ window.BuchNL && BuchNL.add('gy8', {
         [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => 'Laatste draai: vak <b>' + f + '</b>, $E$ is ' + (n ? 'niet opgetreden.' : 'opgetreden.')],
         [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
             (m, a, b) => 'Gedraaid: $' + a + '$ keer · $E$ opgetreden: $' + b + '$ keer · relatieve frequentie '],
+        // waage (js/buch-gleichungen.js, chapter 1.2): its parser takes × as well, so the example shows the Dutch lower-secondary sign
+        [/<code>·2<\/code>/g, '<code>×2</code>'],
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
         // book nl-17 mathe8-nl:
