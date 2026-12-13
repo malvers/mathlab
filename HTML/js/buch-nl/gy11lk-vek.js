@@ -78,6 +78,8 @@ window.BuchNL && BuchNL.add('gy11lk-vek', {
         ['Immer wahr: <b>$g$ liegt in $E$</b>.', 'Altijd waar: <b>$g$ ligt in $E$</b>.'],
         ['Ein Widerspruch: <b>$g$ ist parallel zu $E$</b> und hat keinen Punkt mit ihr gemeinsam.', 'Een tegenspraak: <b>$g$ is evenwijdig met $E$</b> en heeft geen enkel punt met $E$ gemeen.'],
         ['Genau eine Lösung $t = ', 'Precies één oplossing $t = '], ['$: <b>Durchstoßpunkt $S(', '$: <b>snijpunt $S('],
+        // linabh3d: "…, die nicht alle null sind, denn $c = a + b$"
+        [', denn $', ', want $'],
     ],
     rule: [
         // nl0: notation of the module, for every book

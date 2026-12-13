@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 11 LK · Hoofdstuk 3.2 · Lineaire afhankelijkheid en lijnen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Lineaire afhankelijkheid en onafhankelijkheid, lijnen in vectorvoorstelling, onderlinge ligging van twee lijnen. Hoofdstuk 3.2 van het interactieve leerboek Wiskunde · Gymnasium 11 · Leistungskurs: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 3.2 · LEERGEBIED 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 3.2 · LEERGEBIED 3 · MAART</p>
+            <h1>Lineaire afhankelijkheid en lijnen</h1>
+            <p class="b-hero-lead">Wanneer wijzen drie pijlen in „echt verschillende” richtingen, en wanneer liggen ze in één vlak? Deze vraag naar de <b>lineaire afhankelijkheid</b> beantwoord je met een stelsel vergelijkingen.
+                Met hetzelfde idee <b>bewijs</b> je stellingen uit de meetkunde, bijvoorbeeld dat de middens van de zijden van elke vierhoek een parallellogram vormen, zelfs in de ruimte.
+                Daarna beschrijf je <b>lijnen</b> met een punt en een richting en beslis je hoe twee lijnen ten opzichte van elkaar liggen. In de ruimte is daar één geval meer dan in het vlak.</p>
+            <div class="b-chips"><span class="b-chip">10 LESUREN</span><span class="b-chip">4 PARAGRAFEN</span><span class="b-chip">3D</span><span class="b-chip">BEWIJZEN</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>vectoren onderzoeken op <b>lineaire afhankelijkheid</b> en onafhankelijkheid, met de methode van Gauss, en het resultaat meetkundig interpreteren</li>
+                <li>deelpunten en zwaartepunten berekenen en stellingen bewijzen met een <b>gesloten vectorketen</b></li>
+                <li>lijnen in <b>vectorvoorstelling</b> opstellen, puntcontrole en snijpunten met de coördinaatvlakken; in het vlak ook <b>zonder parameter</b></li>
+                <li>de <b>onderlinge ligging</b> van twee lijnen bepalen en snijpunten berekenen, ook met parameters in de vergelijkingen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Wat is $\overrightarrow{AB}$ voor $A(1, 0, 2)$ en $B(3, 4, 2)$?</p><div class="b-mc"><button>$(2, 4, 0)$</button><button>$(4, 4, 4)$</button><button>$(-2, -4, 0)$</button></div><div class="b-sol"><p>Kop min staart.</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">Los op: $1 + 2t = 5$.</p><div class="b-sol"><p>$t = 2$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Los op: $x + y = 3$ en $x - y = 1$. Hoe groot is $x$?</p><div class="b-sol"><p>Optellen: $2x = 4$, dus $x = 2$, $y = 1$.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Zijn $(2, -4, 6)$ en $(-1, 2, -3)$ evenwijdig?</p><div class="b-mc"><button>nee</button><button>ja</button><button>alleen als ze even lang zijn</button></div><div class="b-sol"><p>De eerste is $(-2)$ keer de tweede.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">MET TWEE PIJLEN OVERAL NAARTOE?</div>
+            <div class="b-text"><p>In het vlak mag je alleen veelvouden van $(1, 2)$ en $(1, -1)$ achter elkaar zetten.</p>
+                <ul><li>Bereik je het punt $(5, 1)$? Elk punt?</li><li>Wat verandert er als je in plaats van $(1, -1)$ de pijl $(2, 4)$ neemt? Hoeveel pijlen heb je in de ruimte nodig?</li></ul></div>
+            <span class="b-pair">→ Paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">MIDDENS VAN DE ZIJDEN</div>
+            <div class="b-text"><p>Teken een willekeurige vierhoek, ook een scheve of een met een deuk, en verbind de middens van aangrenzende zijden.</p>
+                <ul><li>Wat voor vierhoek ontstaat er? Probeer het met een vierhoek van ijzerdraad waarvan de hoekpunten niet in één vlak liggen.</li></ul></div>
+            <span class="b-pair">→ Paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">PENNEN IN DE RUIMTE</div>
+            <div class="b-text"><p>Houd twee pennen als model voor lijnen in de ruimte.</p>
+                <ul><li>Vind alle mogelijke liggingen. Welke bestaat alleen in de ruimte, niet op tafel?</li></ul></div>
+            <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LICHAMEN</span><span class="b-lab-what">Ribben van een kubus vergelijken (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Lineaire afhankelijkheid" data-toc-k="1" data-toc-short="1 Afhankelijk">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Lineaire afhankelijkheid en onafhankelijkheid</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Met $\vec{a} = (1, 2)$ en $\vec{b} = (1, -1)$ bereik je elk punt van het vlak, bijvoorbeeld $(5, 1) = 2\vec{a} + 3\vec{b}$.
+                Met $\vec{a}$ en $2\vec{a}$ daarentegen alleen de punten van een lijn, want de tweede pijl brengt geen nieuwe richting: de twee zijn <b>lineair afhankelijk</b>.
+                In de ruimte heb je drie vectoren nodig die niet in één vlak liggen om elk punt te bereiken. Een vierde voegt niets nieuws meer toe.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LINEAIRE AFHANKELIJKHEID</div>
+                <div class="b-text">
+                    <p>Een <b>lineaire combinatie</b> van $\vec{a}$, $\vec{b}$, $\vec{c}$ is een vector $r\vec{a} + s\vec{b} + t\vec{c}$ met reële getallen $r$, $s$, $t$.</p>
+                    <p>De vectoren heten <b>lineair onafhankelijk</b> als $r\vec{a} + s\vec{b} + t\vec{c} = \vec{o}$ <b>alleen</b> voor $r = s = t = 0$ geldt. Anders heten ze <b>lineair afhankelijk</b>; dan kun je minstens één ervan schrijven als lineaire combinatie van de andere.</p>
+                    <p><b>Onderzoeken:</b> $r\vec{a} + s\vec{b} + t\vec{c} = \vec{o}$ is een homogeen stelsel vergelijkingen. Leidt de methode van Gauss tot de eenheidsmatrix, dan zijn de vectoren onafhankelijk.</p>
+                    <p><b>Meetkundig:</b> twee vectoren afhankelijk ⟺ evenwijdig (collineair); drie vectoren afhankelijk ⟺ ze liggen in één vlak (complanair). Vier vectoren in de ruimte zijn altijd afhankelijk.</p>
+                    <p>Drie onafhankelijke vectoren vormen een <b>basis</b> van de ruimte: elke vector kun je op precies één manier als lineaire combinatie ervan schrijven.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Snelle test voor twee vectoren:</b> is elk kental van de ene hetzelfde veelvoud van dat van de andere? $(2, 4, -6) = 2 \cdot (1, 2, -3)$: evenwijdig.</p>
+            <p class="b-note"><b>Drie punten op één lijn?</b> Controleer of $\overrightarrow{AB}$ en $\overrightarrow{AC}$ collineair zijn.</p>
+            <p class="b-note"><b>Waarom eenduidig?</b> Waren er twee schrijfwijzen, dan was hun verschil een lineaire combinatie die $\vec{o}$ geeft, met getallen die niet allemaal nul zijn. Dat sluit de onafhankelijkheid uit.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · DRIE VECTOREN</div>
+        <p class="b-help" style="margin:0 0 12px">Stel drie vectoren in of kies een voorbeeld. Het onderdeel laat het stelsel vergelijkingen zien, beslist over de afhankelijkheid en kleurt het vlak van $\vec{a}$ en $\vec{b}$ sterker als $\vec{c}$ erin ligt.</p>
+        <div data-widget="linabh3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · DRIE VECTOREN MET GAUSS</div>
+            <div class="b-text"><p>Zijn $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$, $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ lineair onafhankelijk?</p></div>
+            <div class="b-sol"><p>$r + t = 0$, $r + s = 0$, $s + t = 0$. Uit de eerste twee $t = -r$ en $s = -r$, dan $-2r = 0$.</p>
+                <p>Alleen $r = s = t = 0$: <span class="b-res">lineair onafhankelijk</span>, een basis van de ruimte.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · MET PARAMETER</div>
+            <div class="b-text"><p>Voor welke $t$ zijn $\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 1 \\ 1 \\ t \end{pmatrix}$ lineair afhankelijk?</p></div>
+            <div class="b-sol"><p>De eerste twee zijn niet evenwijdig. Afhankelijk als de derde een lineaire combinatie ervan is: $r = 1$ uit de eerste, $s = 1$ uit de tweede rij, dan $t = r + s = 2$.</p>
+                <p><span class="b-res">$t = 2$</span>; voor alle andere $t$ zijn de drie onafhankelijk.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Zijn de vectoren evenwijdig? a) $(2, 4, -6)$ en $(1, 2, -3)$ &nbsp; b) $(1, 2, 3)$ en $(2, 4, 5)$ &nbsp; c) $(2, -4, 6)$ en $(-1, 2, -3)$</p></div>
+            <div class="b-sol"><p>a) ja &nbsp; b) nee, $2 \cdot 3 \neq 5$ &nbsp; c) ja, tegengesteld</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Liggen $A(1, 2, 3)$, $B(2, 4, 5)$ en $C(4, 8, 9)$ op één lijn? Voor welke $r$ is $(3, r, 6)$ evenwijdig aan $(1, 2, 2)$?</p></div>
+            <div class="b-sol"><p>$\overrightarrow{AB} = (1, 2, 2)$, $\overrightarrow{AC} = (3, 6, 6) = 3\overrightarrow{AB}$: ja. $r = 6$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Schrijf $(4, 5, 6)$ als lineaire combinatie van de basis uit voorbeeld 1.</p></div>
+            <div class="b-sol"><p>$r + t = 4$, $r + s = 5$, $s + t = 6$; som: $r + s + t = 7{,}5$. Dus $s = 3{,}5$, $t = 2{,}5$, $r = 1{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Zijn $(1, 2, 0)$, $(0, 1, 3)$ en $(2, 5, 3)$ lineair afhankelijk? Geef zo nodig een lineaire combinatie die $\vec{o}$ geeft zonder dat alle getallen nul zijn.</p></div>
+            <div class="b-sol"><p>Ja: $2 \cdot (1, 2, 0) + (0, 1, 3) = (2, 5, 3)$, dus $2\vec{a} + \vec{b} - \vec{c} = \vec{o}$. Geen twee van de vectoren zijn evenwijdig, toch liggen alle drie in één vlak.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Beredeneer: vier vectoren in de ruimte zijn altijd lineair afhankelijk. Tip: schrijf $r\vec{a} + s\vec{b} + t\vec{c} + u\vec{d} = \vec{o}$ als stelsel vergelijkingen.</p></div>
+            <div class="b-sol"><p>Het zijn drie vergelijkingen met vier onbekenden. De methode van Gauss laat minstens één onbekende vrij; kies je die ongelijk aan nul, dan krijg je een oplossing waarbij niet alle getallen nul zijn.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="6" data-ph="r ="><p class="b-q-text">Voor welke $r$ is $(3, r, 6)$ evenwijdig aan $(1, 2, 2)$?</p><div class="b-sol"><p>Factor 3: $r = 6$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">Voor welke $t$ zijn $(1, 0, 1)$, $(0, 1, 1)$ en $(1, 1, t)$ lineair afhankelijk?</p><div class="b-sol"><p>$t = 2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Drie vectoren in de ruimte zijn lineair afhankelijk. Wat betekent dat meetkundig?</p><div class="b-mc"><button>Ze zijn even lang.</button><button>Ze liggen in één vlak.</button><button>Ze staan loodrecht op elkaar.</button></div><div class="b-sol"><p>Ze zijn complanair.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Deelverhoudingen en bewijzen" data-toc-k="2" data-toc-short="2 Bewijzen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Deelverhoudingen en bewijzen met vectoren</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De middens van de zijden van een vierhoek $ABCD$ vormen altijd een parallellogram. Met vectoren is dat snel aangetoond: van het midden van $AB$ naar het midden van $BC$ leidt
+                $\tfrac{1}{2}(\vec{b} + \vec{c}) - \tfrac{1}{2}(\vec{a} + \vec{b})$, dus $\tfrac{1}{2}(\vec{c} - \vec{a})$, en precies dezelfde vector leidt van het midden van $DA$ naar het midden van $CD$.
+                Nergens werd gebruikt dat de vier hoekpunten in één vlak liggen. De stelling geldt dus ook voor vierhoeken in de ruimte.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DEELPUNTEN EN BEWIJZEN</div>
+                <div class="b-text">
+                    <p><b>Deelpunt:</b> $T$ verdeelt $AB$ in de verhouding $m : n$ als $\vec{t} = \vec{a} + \tfrac{m}{m + n}\overrightarrow{AB}$. <b>Midden:</b> $\vec{m} = \tfrac{1}{2}(\vec{a} + \vec{b})$.</p>
+                    <p><b>Zwaartepunt</b> van een driehoek: $\vec{z} = \tfrac{1}{3}(\vec{a} + \vec{b} + \vec{c})$. Het verdeelt elke zwaartelijn in de verhouding $2 : 1$, vanaf het hoekpunt.</p>
+                    <p><b>Gesloten vectorketen:</b> druk dezelfde vector langs twee wegen uit in twee lineair onafhankelijke vectoren $\vec{a}$, $\vec{b}$. Omdat de schrijfwijze eenduidig is, zijn de coëfficiënten gelijk (<b>coëfficiënten vergelijken</b>). Dat levert een stelsel vergelijkingen voor de onbekende deelverhoudingen.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Stelling van Varignon:</b> genoemd naar Pierre Varignon (1654–1722); zijn bewijs verscheen in 1731 in de „Élémens de mathématique”, na zijn dood (bron: MacTutor History of Mathematics, St Andrews).</p>
+            <p class="b-note"><b>Bewijzen in plaats van meten:</b> een afbeelding laat één geval zien, een bewijs met vectoren geldt voor alle vierhoeken tegelijk.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · MIDDENS VAN DE ZIJDEN IN DE RUIMTE</div>
+        <p class="b-help" style="margin:0 0 12px">Verschuif de hoekpunten, ook uit het vlak, of kies een voorbeeld. De twee roze pijlen tussen de middens van de zijden zijn altijd dezelfde vector $\tfrac{1}{2}(\vec{c} - \vec{a})$.</p>
+        <div data-widget="varignon3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · DEELPUNT EN ZWAARTEPUNT</div>
+            <div class="b-text"><p>$A(1, 0, 0)$, $B(0, 3, 0)$, $C(2, 0, 6)$. Bepaal het zwaartepunt en het punt $T$ dat $AB$ vanaf $A$ in de verhouding $1 : 2$ verdeelt.</p></div>
+            <div class="b-sol"><p>$\vec{z} = \tfrac{1}{3}\begin{pmatrix} 3 \\ 3 \\ 6 \end{pmatrix}$, dus $Z(1, 1, 2)$.</p>
+                <p>$\vec{t} = \vec{a} + \tfrac{1}{3}\overrightarrow{AB} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + \tfrac{1}{3}\begin{pmatrix} -1 \\ 3 \\ 0 \end{pmatrix}$, <span class="b-res">$T\!\left(\tfrac{2}{3}, 1, 0\right)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · ZWAARTEPUNT VERDEELT 2 : 1</div>
+            <div class="b-text"><p>Bewijs met een gesloten vectorketen: de zwaartelijnen uit $A$ en uit $B$ snijden elkaar in een punt $Z$ dat beide in de verhouding $2 : 1$ verdeelt.</p></div>
+            <div class="b-sol"><p>Met $\vec{a} = \overrightarrow{AB}$, $\vec{b} = \overrightarrow{AC}$: $\overrightarrow{AZ} = r \cdot \tfrac{1}{2}(\vec{a} + \vec{b})$ en ook $\overrightarrow{AZ} = \vec{a} + s\left(\tfrac{1}{2}\vec{b} - \vec{a}\right)$.</p>
+                <p>Vergelijken bij $\vec{a}$: $\tfrac{r}{2} = 1 - s$; bij $\vec{b}$: $\tfrac{r}{2} = \tfrac{s}{2}$. Dus $r = s$ en $\tfrac{3r}{2} = 1$: <span class="b-res">$r = s = \tfrac{2}{3}$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$M(1, 1, 1)$ is het midden van $A(3, 0, -1)$ en $B$. Bepaal $B$. Welk punt verdeelt $AB$ vanaf $A$ in de verhouding $3 : 1$?</p></div>
+            <div class="b-sol"><p>$\vec{b} = 2\vec{m} - \vec{a} = (-1, 2, 3)$. $\vec{t} = \vec{a} + \tfrac{3}{4}\overrightarrow{AB} = (3, 0, -1) + \tfrac{3}{4}(-4, 2, 4) = (0; 1{,}5; 2)$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>De hoekpunten van een ruimtelijke vierhoek zijn $A(0, 0, 0)$, $B(4, 0, 0)$, $C(4, 4, 2)$, $D(0, 4, -2)$. Bepaal de vier middens van de zijden en toon aan dat ze een parallellogram vormen.</p></div>
+            <div class="b-sol"><p>$(2, 0, 0)$, $(4, 2, 1)$, $(2, 4, 0)$, $(0, 2, -1)$. Van het eerste naar het tweede en van het vierde naar het derde telkens $(2, 2, 1)$. Beide zijden hebben lengte 3, de andere ook: het is zelfs een ruit, omdat de diagonalen $AC$ en $BD$ even lang zijn.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bewijs met vectoren: het lijnstuk dat de middens van twee zijden van een driehoek verbindt, is evenwijdig aan de derde zijde en half zo lang.</p></div>
+            <div class="b-sol"><p>Middens van $AC$ en $BC$: $\tfrac{1}{2}(\vec{b} + \vec{c}) - \tfrac{1}{2}(\vec{a} + \vec{c}) = \tfrac{1}{2}(\vec{b} - \vec{a}) = \tfrac{1}{2}\overrightarrow{AB}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bewijs met een gesloten vectorketen: de diagonalen van een parallellogram delen elkaar middendoor.</p></div>
+            <div class="b-hint"><p>Neem $\vec{a} = \overrightarrow{AB}$, $\vec{b} = \overrightarrow{AD}$ en ga langs twee wegen van $A$ naar het snijpunt $S$.</p></div>
+            <div class="b-sol"><p>$\overrightarrow{AS} = r(\vec{a} + \vec{b})$ en $\overrightarrow{AS} = \vec{a} + s(\vec{b} - \vec{a})$. Vergelijken: $r = 1 - s$ en $r = s$, dus $r = s = \tfrac{1}{2}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>In driehoek $ABC$ verdeelt $P$ de zijde $BC$ in de verhouding $1 : 1$ en $Q$ de zijde $AC$ in de verhouding $2 : 1$ (vanaf $A$). In welke verhouding verdelen $AP$ en $BQ$ elkaar?</p></div>
+            <div class="b-sol"><p>$\overrightarrow{AX} = r \cdot \tfrac{1}{2}(\vec{a} + \vec{b}) = \vec{a} + s\left(\tfrac{2}{3}\vec{b} - \vec{a}\right)$. Vergelijken: $\tfrac{r}{2} = 1 - s$, $\tfrac{r}{2} = \tfrac{2s}{3}$. Daaruit $s = \tfrac{3}{5}$, $r = \tfrac{4}{5}$: $AP$ wordt verdeeld in de verhouding $4 : 1$, $BQ$ in de verhouding $3 : 2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="2" data-ph="z ="><p class="b-q-text">Welke $z$-coördinaat heeft het zwaartepunt van $A(1, 0, 0)$, $B(0, 3, 0)$, $C(2, 0, 6)$?</p><div class="b-sol"><p>$Z(1, 1, 2)$</p></div></div>
+        <div class="b-q" data-ans="2/3" data-ph="r ="><p class="b-q-text">Met welke factor $r$ geldt $\overrightarrow{AZ} = r \cdot \overrightarrow{AM_a}$ voor het zwaartepunt $Z$ en het midden $M_a$ van $BC$? Geef een breuk.</p><div class="b-sol"><p>$r = \tfrac{2}{3}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Waarvan maakt het vergelijken van coëfficiënten bij de gesloten vectorketen gebruik?</p><div class="b-mc"><button>De schrijfwijze met twee lineair onafhankelijke vectoren is eenduidig.</button><button>Alle vectoren zijn even lang.</button><button>De vectoren staan loodrecht op elkaar.</button></div><div class="b-sol"><p>De eenduidigheid van de lineaire combinatie.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Lijnen in vectorvoorstelling" data-toc-k="3" data-toc-short="3 Lijn">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Lijnen in vectorvoorstelling</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een vliegtuig is op tijdstip $t = 0$ in $(0, 0, 1)$ (in km) en legt per minuut $(6; 8; 0{,}5)$ af. Na $t$ minuten is het in het punt met de plaatsvector
+                $\vec{x} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 6 \\ 8 \\ 0{,}5 \end{pmatrix}$, na 2 minuten in $(12, 16, 2)$, na 6 minuten op 4 km hoogte.
+                Laat je $t$ alle reële getallen doorlopen, dan ontstaan alle punten van een lijn.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LIJNEN</div>
+                <div class="b-text">
+                    <p><b>Vectorvoorstelling:</b> $g\colon \vec{x} = \vec{p} + t \cdot \vec{u}$ met de <b>steunvector</b> $\vec{p}$ en de <b>richtingsvector</b> $\vec{u} \neq \vec{o}$, $t \in \mathbb{R}$. Door $A$ en $B$: $\vec{x} = \vec{a} + t \cdot \overrightarrow{AB}$; het lijnstuk $AB$ hoort bij $0 \leq t \leq 1$.</p>
+                    <p><b>Puntcontrole:</b> leveren alle drie de coördinaatvergelijkingen dezelfde $t$, dan ligt het punt op de lijn. <b>Snijpunten met de coördinaatvlakken:</b> bijvoorbeeld met het $xy$-vlak via $z = 0$.</p>
+                    <p><b>Zonder parameter in het vlak:</b> $t$ uit de twee coördinaatvergelijkingen elimineren, er blijft $ax + by = c$ over. In de ruimte beschrijft zo'n vergelijking met $z$ een vlak; een lijn heeft daar <b>twee</b> vergelijkingen nodig (hoofdstuk 3.3).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Veel vergelijkingen, één lijn:</b> elk punt van de lijn is bruikbaar als steunpunt, elk veelvoud ongelijk aan nul van de richtingsvector als richting.</p>
+            <p class="b-note"><b>Beweging:</b> is $t$ de tijd, dan is $|\vec{u}|$ de snelheid. Bij de klimvlucht $\sqrt{36 + 64 + 0{,}25} \approx 10{,}01$ km per minuut, dus ongeveer 601 km/h.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · EEN LIJN IN DE RUIMTE</div>
+        <p class="b-help" style="margin:0 0 12px">Stel het steunpunt en de richtingsvector in, laat het punt met de parameter lopen en doe de puntcontrole voor $Q$. Het onderdeel laat ook de snijpunten met de coördinaatvlakken zien.</p>
+        <div data-widget="gerade3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · PUNTCONTROLE EN SNIJPUNT</div>
+            <div class="b-text"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t \begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$. Ligt $P(5, 2, 1)$ op $g$? Waar snijdt $g$ het $xy$-vlak?</p></div>
+            <div class="b-sol"><p>$P$: $1 + 2t = 5$, $2 = 2$, $3 - t = 1$ leveren steeds $t = 2$, dus ja.</p>
+                <p>$z = 3 - t = 0$ geeft $t = 3$: <span class="b-res">$S_{xy}(7, 2, 0)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · ZONDER PARAMETER IN HET VLAK</div>
+            <div class="b-text"><p>Schrijf $g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ in het vlak zonder parameter.</p></div>
+            <div class="b-sol"><p>$x = 1 + 2t$, $y = 2 + t$. Uit de tweede $t = y - 2$, in de eerste: $x = 1 + 2(y - 2)$.</p>
+                <p><span class="b-res">$x - 2y = -3$</span>, als functie $y = \tfrac{1}{2}x + \tfrac{3}{2}$.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Stel een vergelijking van de lijn op: a) door $A(1, 0, 2)$ en $B(3, 4, 2)$ &nbsp; b) de $z$-as &nbsp; c) door $(0, 2, 3)$ evenwijdig aan de $x$-as</p></div>
+            <div class="b-sol"><p>a) $\vec{x} = (1, 0, 2) + t(2, 4, 0)$ &nbsp; b) $\vec{x} = t(0, 0, 1)$ &nbsp; c) $\vec{x} = (0, 2, 3) + t(1, 0, 0)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken alle snijpunten met de coördinaatvlakken van $\vec{x} = (2, 1, 4) + t(1, 1, -2)$.</p></div>
+            <div class="b-sol"><p>$xy$: $t = 2$, $(4, 3, 0)$; $xz$: $t = -1$, $(1, 0, 6)$; $yz$: $t = -2$, $(0, -1, 8)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>De klimvlucht uit de instap: waar is het vliegtuig na 5 minuten? Wanneer bereikt het 4 km hoogte? Welk deel van de lijn vliegt het in de eerste 10 minuten?</p></div>
+            <div class="b-sol"><p>$(30; 40; 3{,}5)$; $1 + 0{,}5t = 4$ geeft $t = 6$ min; het lijnstuk bij $0 \leq t \leq 10$ van $(0, 0, 1)$ tot $(60, 80, 6)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>In het vlak: schrijf $3x + 2y = 6$ als vectorvoorstelling en $\vec{x} = (0, 1) + t(1, -2)$ zonder parameter.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld de punten $(2, 0)$ en $(0, 3)$: $\vec{x} = (2, 0) + t(-2, 3)$. Omgekeerd $x = t$, $y = 1 - 2t$, dus $2x + y = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">Welke $x$-coördinaat heeft het snijpunt van $g$ met het $xy$-vlak in voorbeeld 5?</p><div class="b-sol"><p>$S_{xy}(7, 2, 0)$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="min"><p class="b-q-text">Wanneer bereikt het vliegtuig bij de klimvlucht 4 km hoogte?</p><div class="b-sol"><p>Na 6 minuten</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Welke parameters beschrijven het lijnstuk $AB$ bij $\vec{x} = \vec{a} + t\,\overrightarrow{AB}$?</p><div class="b-mc"><button>$t \geq 0$</button><button>$-1 \leq t \leq 1$</button><button>$0 \leq t \leq 1$</button></div><div class="b-sol"><p>$t = 0$: $A$, $t = 1$: $B$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Ligging van twee lijnen" data-toc-k="4" data-toc-short="4 Ligging">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 4</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">4</span>Onderlinge ligging van twee lijnen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Twee pennen op tafel snijden elkaar, zijn evenwijdig of liggen op elkaar. Houd je ze in de lucht, dan is er een vierde geval:
+                ze zijn niet evenwijdig en raken elkaar toch niet, zoals een ribbe van het grondvlak en een schuin tegenoverliggende ribbe van het bovenvlak van een kubus.
+                Zulke lijnen heten <b>kruisend</b>. Met lineaire afhankelijkheid gezegd: twee lijnen liggen precies dan in een gemeenschappelijk vlak als hun richtingsvectoren en de vector tussen de steunpunten complanair zijn.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · LIGGING VAN TWEE LIJNEN</div>
+                <div class="b-text">
+                    <p><b>1. Richtingsvectoren collineair?</b> Ja: puntcontrole met het steunpunt van de ene in de andere. Ligt het erop: <b>samenvallend</b>, anders <b>evenwijdig</b> en verschillend.</p>
+                    <p><b>2. Niet collineair:</b> de vergelijkingen van de lijnen gelijkstellen. Dat zijn drie vergelijkingen voor twee parameters: met twee ervan $t$ en $s$ bepalen, met de derde controleren.</p>
+                    <p>Klopt de derde: <b>snijdend</b>, het snijpunt bepalen door invullen. Klopt ze niet: <b>kruisend</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Botsing?</b> Bij bewegingen is de parameter de tijd. Twee vliegtuigen botsen alleen als ze op <b>hetzelfde</b> tijdstip in het snijpunt zijn, dus bij $t = s$.</p>
+            <p class="b-note"><b>Vooruitblik:</b> hoe ver kruisende lijnen van elkaar af liggen, laat het interactieve onderdeel al zien. Afstanden bereken je in klas 12.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HOE LIGGEN TWEE LIJNEN?</div>
+        <p class="b-help" style="margin:0 0 12px">Stel twee lijnen in en draai de ruimte. Het onderdeel beslist: samenvallend, evenwijdig, snijdend (met snijpunt) of kruisend.</p>
+        <div data-widget="geradenlage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 7 · SNIJDEND</div>
+            <div class="b-text"><p>$g\colon \vec{x} = t(1, 2, 3)$ en $h\colon \vec{x} = (2, 0, 0) + s(-1, 2, 3)$.</p></div>
+            <div class="b-sol"><p>Niet collineair. $t = 2 - s$, $2t = 2s$, $3t = 3s$: uit de tweede $t = s$, dan $t = s = 1$; de derde klopt.</p>
+                <p><span class="b-res">Snijpunt $S(1, 2, 3)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 8 · MET PARAMETER</div>
+            <div class="b-text"><p>Voor welke $a$ snijden $g\colon \vec{x} = t(1, 1, 0)$ en $h_a\colon \vec{x} = (2, 0, a) + s(0, 1, 0)$ elkaar? Hoe liggen ze anders?</p></div>
+            <div class="b-sol"><p>Niet collineair. $t = 2$, $t = s$, $0 = a$. De derde vergelijking klopt alleen voor $a = 0$.</p>
+                <p><span class="b-res">$a = 0$: snijpunt $(2, 2, 0)$; anders kruisend</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Beslis: a) $(1, 0, 0) + t(1, 1, 0)$ en $(0, 1, 0) + s(2, 2, 0)$ &nbsp; b) $(1, 0, 2) + t(2, 1, 0)$ en $(3, 1, 2) + s(4, 2, 0)$</p></div>
+            <div class="b-sol"><p>a) evenwijdig en verschillend &nbsp; b) samenvallend</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Toon aan dat $g\colon \vec{x} = (1, 2, 0) + t(1, 0, 1)$ en $h\colon \vec{x} = (3, 0, 4) + s(0, 1, 1)$ kruisend zijn.</p></div>
+            <div class="b-sol"><p>Niet collineair. $1 + t = 3$, $2 = s$, $t = 4 + s$: uit de eerste twee $t = 2$, $s = 2$; derde: $2 = 6$, onwaar. Dus kruisend.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Twee vliegtuigen vliegen over $\vec{x} = (0, 0, 8) + t(6, 8, 0)$ en $\vec{x} = (60, 0, 8) + s(-6, 8, 0)$ ($t$, $s$ in minuten vanaf hetzelfde starttijdstip, in km). Snijden de banen elkaar? Dreigt er een botsing?</p></div>
+            <div class="b-sol"><p>$6t = 60 - 6s$, $8t = 8s$: $t = s = 5$, snijpunt $(30, 40, 8)$. Beide zijn er na 5 minuten: ramkoers, de luchtverkeersleiding moet ingrijpen.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Voor welke $b$ is $h_b\colon \vec{x} = (0, 1, 1) + s(1, b, 1)$ evenwijdig aan $g\colon \vec{x} = t(2, 4, 2)$? Voor welke $b$ snijden $g$ en $h_b$ elkaar?</p></div>
+            <div class="b-sol"><p>Evenwijdig voor $b = 2$ (dan is $(0, 1, 1)$ geen punt van $g$, dus echt evenwijdig). Gelijkstellen: $2t = s$, $4t = 1 + bs$, $2t = 1 + s$. Uit de eerste en de derde $s = 1 + s$: tegenspraak. Voor $b \neq 2$ zijn de lijnen dus kruisend, ze snijden elkaar nooit.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Geef bij $g\colon \vec{x} = (1, 2, 3) + t(1, 0, 0)$ telkens een lijn die evenwijdig is, die $g$ snijdt en die kruisend is met $g$. Beredeneer de ligging met lineaire afhankelijkheid.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld evenwijdig: $s(1, 0, 0)$; snijdend: $(0, 2, 3) + s(0, 1, 0)$; kruisend: $s(0, 1, 0)$. Bij de kruisende zijn $(1, 0, 0)$, $(0, 1, 0)$ en de vector $(1, 2, 3)$ tussen de steunpunten lineair onafhankelijk.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3" data-ph="z ="><p class="b-q-text">Welke $z$-coördinaat heeft het snijpunt in voorbeeld 7?</p><div class="b-sol"><p>$S(1, 2, 3)$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="min"><p class="b-q-text">Na hoeveel minuten ontmoeten de twee vliegtuigen uit opgave 17 elkaar?</p><div class="b-sol"><p>5</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Niet collineair, stelsel vergelijkingen zonder oplossing. Hoe liggen de lijnen?</p><div class="b-mc"><button>evenwijdig</button><button>kruisend</button><button>samenvallend</button></div><div class="b-sol"><p>Niet evenwijdig en geen gemeenschappelijk punt.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="20">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bij een kubus $ABCDEFGH$ (grondvlak $ABCD$, daarboven $EFGH$): hoe liggen de ribben $AB$ en $GH$, $AB$ en $BF$, $AB$ en $CG$?</p></div>
+            <div class="b-sol"><p>$AB$ en $GH$ evenwijdig; $AB$ en $BF$ snijden elkaar in $B$; $AB$ en $CG$ kruisend.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 2:</b> schrijf het stelsel vergelijkingen uit opgave 16 als uitgebreide matrix voor $t$ en $s$ en toon met de methode van Gauss aan dat het geen oplossing heeft.</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cc|c} 1 & 0 & 2 \\ 0 & -1 & -2 \\ 1 & -1 & 4 \end{array}\right)$; $R_3 - R_1 - R_2$ geeft $(0 \;\; 0 \mid 4)$: tegenspraak.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Drie lijnen gaan door hetzelfde punt $P$ en hebben de richtingen $(1, 0, 1)$, $(0, 1, 1)$ en $(1, 1, 2)$. Liggen ze in één vlak?</p></div>
+            <div class="b-sol"><p>Ja: de derde richting is de som van de andere twee, de drie richtingsvectoren zijn complanair.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bewijs: verbind je in een viervlak $ABCD$ de middens van twee overstaande ribben ($AB$ en $CD$), net zo voor $AC$ en $BD$ en voor $AD$ en $BC$, dan snijden de drie verbindingslijnstukken elkaar in één punt en delen ze elkaar daar middendoor.</p></div>
+            <div class="b-sol"><p>Alle drie de verbindingslijnstukken hebben het midden $\tfrac{1}{4}(\vec{a} + \vec{b} + \vec{c} + \vec{d})$, bijvoorbeeld $\tfrac{1}{2}\left(\tfrac{\vec{a} + \vec{b}}{2} + \tfrac{\vec{c} + \vec{d}}{2}\right)$. Dat is het zwaartepunt van het viervlak.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: De leraar die de dimensie uitvond" data-toc-k="X" data-toc-short="Grassmann">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">GESCHIEDENIS</span></div>
+    <h2>De leraar die de dimensie uitvond</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Hermann Günther Grassmann (1809–1877) was bijna zijn hele werkzame leven leraar aan een gymnasium in Stettin. In 1844 publiceerde hij „Die lineale Ausdehnungslehre”.
+                Daarin rekent hij met gerichte lijnstukken in willekeurig veel dimensies en gebruikt hij begrippen die nu <b>lineaire onafhankelijkheid</b>, <b>basis</b> en <b>dimensie</b> heten:
+                een ruimte heeft de dimensie $n$ als er $n$ onafhankelijke vectoren zijn waaruit je elke andere kunt samenstellen. Het getal drie speelt daarbij geen bijzondere rol.</p>
+            <p>De vakwereld vond het boek te abstract, en Grassmann kreeg nooit een baan aan een universiteit. Hij legde zich toe op taalwetenschap; zijn woordenboek bij de Rigveda geldt tot vandaag als nuttig.
+                Pas in 1888 formuleerde Giuseppe Peano, uitdrukkelijk voortbouwend op Grassmann, de regels voor het rekenen met vectoren als axioma's. De rekenregels uit hoofdstuk 3.1 zijn precies deze regels.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bronnen:</b> H. Grassmann, „Die lineale Ausdehnungslehre”, Leipzig 1844. G. Peano, „Calcolo geometrico secondo l'Ausdehnungslehre di H. Grassmann”, Turijn 1888. Biografie: MacTutor History of Mathematics, St Andrews. De gegevens over begin en verloop van zijn werk als leraar in Stettin verschillen per bron.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>LINEAIRE AFHANKELIJKHEID</h4><p>$r\vec{a} + s\vec{b} + t\vec{c} = \vec{o}$ alleen triviaal oplosbaar? Dan onafhankelijk. Twee: evenwijdig; drie: complanair.</p></div>
+        <div><p>$(1, 0, 1)$, $(0, 1, 1)$, $(1, 1, t)$: afhankelijk voor $t = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>DEELPUNTEN</h4><p>$\vec{t} = \vec{a} + \tfrac{m}{m + n}\overrightarrow{AB}$; zwaartepunt $\tfrac{1}{3}(\vec{a} + \vec{b} + \vec{c})$.</p></div>
+        <div><p>$Z(1, 1, 2)$</p></div></div>
+    <div class="b-rueck"><div><h4>BEWIJZEN</h4><p>Gesloten vectorketen en coëfficiënten vergelijken.</p></div>
+        <div><p>Zwaartepunt verdeelt $2 : 1$</p></div></div>
+    <div class="b-rueck"><div><h4>LIJNEN</h4><p>$\vec{x} = \vec{p} + t\vec{u}$; puntcontrole; snijpunten met de coördinaatvlakken; in het vlak $ax + by = c$.</p></div>
+        <div><p>$S_{xy}(7, 2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>ONDERLINGE LIGGING</h4><p>Collineair? → samenvallend/evenwijdig. Anders gelijkstellen → snijdend/kruisend.</p></div>
+        <div><p>Voorbeeld 7: $S(1, 2, 3)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">Voor welke $t$ ligt $(4, 4, 1)$ op $(2, 2, 3) + t(1, 1, -1)$?</p><div class="b-sol"><p>$t = 2$</p></div></div>
+            <div class="b-q" data-ans="3,5" data-ph="s ="><p class="b-q-text">$(4, 5, 6) = r(1, 1, 0) + s(0, 1, 1) + t(1, 0, 1)$. Hoe groot is $s$?</p><div class="b-sol"><p>$s = 3{,}5$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Bestaan er kruisende lijnen in het vlak?</p><div class="b-mc"><button>nee</button><button>ja</button><button>alleen loodrechte</button></div><div class="b-sol"><p>Daarvoor heb je de derde dimensie nodig.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">Snijpunt van $(2, 1, 4) + t(1, 1, -2)$ met het $xy$-vlak: $x$-coördinaat?</p><div class="b-sol"><p>$(4, 3, 0)$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Getal"><p class="b-q-text">In opgave 10 wordt $AP$ verdeeld in de verhouding $k : 1$. Hoe groot is $k$?</p><div class="b-sol"><p>$r = \tfrac{4}{5}$, dus $4 : 1$</p></div></div>
+            <div class="b-q" data-ans="601" data-tol="1" data-ph="km/h"><p class="b-q-text">Snelheid bij de klimvlucht $(6; 8; 0{,}5)$ km per minuut in km/h (geheel getal)?</p><div class="b-sol"><p>$\sqrt{100{,}25} \cdot 60 \approx 601$</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-lineare-abhaengigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LINEAIRE AFHANKELIJKHEID</span><span class="b-lab-what">Collineair, complanair, bewijzen, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-geraden.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LIJNEN EN HUN LIGGING</span><span class="b-lab-what">Vectorvoorstelling, puntcontrole, kruisend, 20 opgaven (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LICHAMEN</span><span class="b-lab-what">Ribben en diagonalen in de ruimte (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 11, Leistungskurs · leergebied 3, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-nl/vektoren.js"></script>
+<script src="../../js/buch-gy11lk-vek.js"></script>
+<script src="../../js/buch-nl/gy11lk-vek.js"></script>
+</body>
+</html>
