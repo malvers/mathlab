@@ -24,6 +24,9 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         'Nagelreihen $n$': 'Rijen spijkers $n$', 'nach rechts mit $p$': 'naar rechts met $p$', 'Leeren': 'Leegmaken',
         'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Relatieve frequenties van de vakjes vergeleken met de binomiale verdeling',
         // book nl-22 mathegy11lk-nl:
+        // geburtstag (lb4-1): verjaardagsprobleem
+        'Personen $n$': 'Personen $n$', 'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': 'Kans op minstens twee dezelfde verjaardagen als functie van het aantal personen',
+        '1000 Klassen simulieren': '1000 klassen simuleren',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -43,6 +46,10 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         ['Galtonbrett mit ', 'Bord van Galton met '], [' Nagelreihen', ' rijen spijkers'],
         [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' knikkers. Staven: relatieve frequentie per vakje, punten: $P(X = k)$ voor $X \\sim B('],
         // book nl-22 mathegy11lk-nl:
+        // geburtstag
+        ['$ günstige von $365^{', '$ gunstige van $365^{'], ['$ gleich wahrscheinlichen Ergebnissen, also $P(\\text{alle verschieden}) \\approx ', '$ even waarschijnlijke uitkomsten, dus $P(\\text{alle verschillend}) \\approx '],
+        ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{minstens twee gelijk}) = 1 - '], [' In 1000 simulierten Klassen hatten ', ' In 1000 gesimuleerde klassen hadden '],
+        [' einen doppelten Geburtstag.', ' een dubbele verjaardag.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -68,5 +75,7 @@ window.BuchNL && BuchNL.add('gy11lk-stoch', {
         [/Galtonbrett mit (\d+) Nagelreihen/g, (m, n) => 'Bord van Galton met ' + n + (n === '1' ? ' rij' : ' rijen') + ' spijkers'],
         [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$/g, (m, k) => k + (k === '1' ? ' knikker' : ' knikkers') + '. Staven: relatieve frequentie per vakje, punten: $'],
         // book nl-22 mathegy11lk-nl:
+        // geburtstag: "Alle 23 Geburtstage verschieden: $…$"
+        [/Alle (\d+) Geburtstage verschieden: \$/g, 'Alle $1 verjaardagen verschillend: $'],
     ]
 });
