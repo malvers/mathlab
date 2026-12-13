@@ -27,6 +27,25 @@ window.BuchNL && BuchNL.add('daten', {
         'Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.':
             'Het oog vergelijkt oppervlaktes: $2 \\times 2 = 4$, het plaatje lijkt <b>vier keer</b> zo groot. Als ruimtefiguur getekend zelfs $2^3 = 8$ keer.',
         // book nl-13 mathegy9-nl:
+        // mittelwerte (lb4): Modalwert = modus, Median = mediaan, arithmetisches Mittel = gemiddelde, Ausreißer = uitschieter
+        'Ausreißer dazu (75 min)': 'Uitschieter erbij (75 min)', 'Ausreißer weg': 'Uitschieter weg', 'Fahrzeit in min': 'Reistijd in min',
+        'Modalwert': 'Modus', 'Median': 'Mediaan', 'Mittelwert': 'Gemiddelde',
+        'Punktdiagramm der Fahrzeiten mit Median und Mittelwert': 'Stippendiagram van de reistijden met mediaan en gemiddelde',
+        'Zieh die Punkte. Ein einzelner weiter Weg verschiebt den Mittelwert deutlich, den Median kaum.':
+            'Sleep de punten. Eén enkele lange reistijd verschuift het gemiddelde duidelijk, de mediaan nauwelijks.',
+        // streuung (lb4): Spannweite = spreidingsbreedte, Varianz = variantie, Standardabweichung = standaardafwijking s
+        'Streuung von B': 'Spreiding van B', 'Monatsmittel in °C': 'Maandgemiddelde in °C',
+        'A · STADT AM MEER': 'A · STAD AAN ZEE', 'B · STADT IM BINNENLAND': 'B · STAD IN HET BINNENLAND',
+        'Zwei Datenreihen mit gleichem Mittelwert und unterschiedlicher Streuung': 'Twee datareeksen met hetzelfde gemiddelde en een verschillende spreiding',
+        'Spannweite': 'Spreidingsbreedte', 'Varianz $s^2$': 'Variantie $s^2$',
+        'Gleiches Jahresmittel, ganz anderes Klima. Der helle Streifen reicht von $\\bar{x} - s$ bis $\\bar{x} + s$. Modellwerte, keine Messdaten.':
+            'Zelfde jaargemiddelde, heel ander klimaat. De lichte strook loopt van $\\bar{x} - s$ tot $\\bar{x} + s$. Modelwaarden, geen meetgegevens.',
+        // histogramm (lb4): Häufigkeit = frequentie, Klassenbreite = klassenbreedte
+        'absolute Häufigkeit': 'absolute frequentie', 'relative Häufigkeit': 'relatieve frequentie', 'Häufigkeit': 'Frequentie',
+        'Klassenbreite': 'Klassenbreedte', 'Erste Klasse ab': 'Eerste klasse vanaf', 'Körpergröße in cm': 'Lichaamslengte in cm',
+        'Histogramm der Körpergrößen': 'Histogram van de lichaamslengtes',
+        'Sehr schmale Klassen zeigen fast nur Einzelwerte, sehr breite verwischen alles. Dazwischen erkennt man die Form der Verteilung.':
+            'Heel smalle klassen tonen bijna alleen losse waarden, heel brede vervagen alles. Daartussen herken je de vorm van de verdeling.',
         // book nl-16 mathe7-nl:
         // book nl-18 mathe9-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
@@ -38,6 +57,8 @@ window.BuchNL && BuchNL.add('daten', {
         // achsentrick
         ['Tatsächlich: $', 'In werkelijkheid: $'], ['$, also ein Plus von ', '$, dus een toename van '],
         // book nl-13 mathegy9-nl:
+        // mittelwerte: "Geordnet ($n = 9$): 8 · 12 · …", "keiner (…)"
+        ['Geordnet ($n = ', 'Geordend ($n = '], ['keiner (jeder Wert kommt nur einmal vor)', 'geen (elke waarde komt maar één keer voor)'],
         // book nl-16 mathe7-nl:
         // book nl-18 mathe9-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
@@ -50,6 +71,11 @@ window.BuchNL && BuchNL.add('daten', {
         [/Mitglieder eines Sportvereins\. Die letzte Säule <b>wirkt<\/b> ([\d,]+)-mal so hoch wie die erste\./g,
             'Leden van een sportclub. De laatste staaf <b>lijkt</b> $1 keer zo hoog als de eerste.'],
         // book nl-13 mathegy9-nl:
+        // mittelwerte: two modes "15 und 20 min"
+        [/(\d) und (?=\d+( und \d+)* min)/g, '$1 en '],
+        // histogramm: "8 Klassen der Breite 5 cm · häufigste Klasse [165, 170) mit 9 von 40 Werten (22,5 %)", the class as a Dutch interval [165, 170⟩
+        [/(\d+) Klassen der Breite (\d+) cm · häufigste Klasse \$\[(\d+);\\,(\d+)\)\$ mit (\d+) von (\d+) Werten \(([\d,]+) ?%\)/g,
+            '$1 klassen met breedte $2 cm · grootste klasse $[$3, $4\\rangle$ met $5 van de $6 waarden ($7%)'],
         // book nl-16 mathe7-nl:
         // book nl-18 mathe9-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
