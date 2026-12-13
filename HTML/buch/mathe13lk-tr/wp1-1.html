@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 LK · Bölüm S1.1 · Doğrular ve düzlemler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Parametrik denklemler, vektörel çarpım, koordinat denklemi, Hesse normal biçimi. Bölüm S1.1, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM S1.1 · SEÇMELİ ALAN 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM S1.1 · SEÇMELİ ALAN 1 · OCAK</p>
+            <h1>Doğrular ve düzlemler</h1>
+            <p class="b-hero-lead">Bir lazer ışını, bir dronun uçuş yolu, bir çatı yüzeyi, bir cam levha: Uzayda doğrular ve düzlemler <b>vektörlerle</b> tanımlanır.
+                Başlamak için bir nokta ve bir ya da iki doğrultu yeter. <b>Vektörel çarpımla</b> ayrıca bir düzleme dik olan vektörü bulursun,
+                ondan da <b>koordinat denklemini</b> ve bir noktanın düzleme ne kadar uzak olduğunu hemen söyleyen <b>Hesse normal biçimini</b>. Hepsi gerçek 3B'de döndürülebilir.</p>
+            <div class="b-chips"><span class="b-chip">9 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">GERÇEK 3B</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>doğruları dayanak vektörü ve doğrultu vektörüyle bir <b>parametrik denklem</b> olarak yazmak</li>
+                <li>bir noktanın bir doğru üzerinde olup olmadığını <b>nokta testiyle</b> kontrol etmek</li>
+                <li>düzlemleri <b>parametrik biçimde</b> yazmak</li>
+                <li><b>vektörel çarpımla</b> bir <b>normal vektör</b> bulmak</li>
+                <li>düzlemleri bir <b>koordinat denklemiyle</b> ve <b>Hesse normal biçiminde</b> yazmak ve biçimler arasında geçiş yapmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="-1" data-ph="Sayı"><p class="b-q-text">$A(1, 2, 1)$, $B(2, 1, 3)$. $\vec{AB}$'nin $y$ bileşeni nedir?</p><div class="b-sol"><p>$1 - 2 = -1$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="Sayı"><p class="b-q-text">$(1, 2, 2) \cdot (2, -2, 1)$ iç çarpımını hesapla.</p><div class="b-sol"><p>$2 - 4 + 2 = 0$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Uzunluk"><p class="b-q-text">$(2, -1, 2)$ vektörünün uzunluğu nedir?</p><div class="b-sol"><p>3</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ROTADAKİ DRON</div>
+            <div class="b-text"><p>Bir dron $P(1, 2, 1)$ noktasından kalkıyor ve her saniye $(1, -1, 2)$ kadar ilerliyor.</p>
+                <ul><li>1, 2, 3 saniye sonra nerededir? Ya bir saniye önce?</li><li>$Q(3, 0, 5)$ noktasından geçer mi? Ya $R(4, 0, 7)$ noktasından?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">CAM LEVHA</div>
+            <div class="b-text"><p>Düz bir levha $(4, 0, 0)$, $(0, 3, 0)$ ve $(0, 0, 2)$ noktalarından geçiyor.</p>
+                <ul><li>Levhanın her noktasına bir köşeden nasıl ulaşılabilir?</li><li>Levhaya dik duran bir çubuk hangi yönü gösterir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">İKİSİNE BİRDEN DİK</div>
+            <div class="b-text"><p>Hem $(1, 0, 0)$'a hem $(0, 1, 0)$'a dik olan bir $\vec{n}$ vektörü aranıyor. Bir de $(1, 1, 0)$ ve $(0, 1, 1)$'e dik olan.</p>
+                <ul><li>Koşulları iç çarpımla yazın ve çözün.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Uzayda doğrular" data-toc-k="1" data-toc-short="1 Doğrular">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Doğrular: parametrik denklem ve nokta testi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Dron $t$ saniye sonra $\vec{OX} = (1, 2, 1) + t \cdot (1, -1, 2)$ olan $X$ noktasındadır. Negatifler de dahil bütün gerçel $t$ değerleri birlikte bir doğru oluşturur.</p></div></div>
+            <div class="b-text"><p>Doğrunun her noktasına, <b>dayanak noktasından</b> başlayıp <b>doğrultu vektörünün</b> bir katı eklenerek ulaşılır. Her noktaya tam olarak bir $t$ parametre değeri karşılık gelir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · UZAYDA DOĞRU</div>
+                <div class="b-text">
+                    <p><b>Parametrik denklem:</b> $g\colon \vec{x} = \vec{p} + t \cdot \vec{u}$, $t \in \mathbb{R}$; burada $\vec{p}$ dayanak vektörü, $\vec{u} \neq \vec{0}$ doğrultu vektörüdür.</p>
+                    <p>$A$ ve $B$'den geçen doğru: $\vec{x} = \vec{OA} + t \cdot \vec{AB}$.</p>
+                    <p><b>Nokta testi:</b> $\vec{OQ} = \vec{p} + t \cdot \vec{u}$ eşitliği <b>tek bir</b> $t$ için sağlanıyorsa, yani üç satırın hepsi aynı $t$'yi veriyorsa $Q$, $g$ üzerindedir.</p>
+                    <p><b>İz noktaları</b>, koordinat düzlemleriyle kesişim noktalarıdır: örneğin $xy$ düzlemi için $z = 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tek değil:</b> Doğrunun her noktası dayanak noktası olabilir, $\vec{u}$'nun her katı ($\neq 0$) doğrultu vektörü olabilir.</p>
+            <p class="b-note"><b>Doğru parçası:</b> $t$, $0 \le t \le 1$ ile sınırlanırsa $A$'dan $B$'ye doğru parçası elde edilir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DOĞRU, NOKTA TESTİ, İZ NOKTALARI</div>
+        <p class="b-help" style="margin:0 0 12px">Dayanak noktası $P$'yi, doğrultu vektörü $\vec{u}$'yu ve test noktası $Q$'yu değiştir. $t$ ile altın sarısı $X$ noktası doğru üzerinde gezinir. Kırmızı: iz noktaları.</p>
+        <div data-widget="gerade3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · NOKTA TESTİ</div>
+            <div class="b-text"><p>$Q(3, 0, 5)$ ve $R(4, 0, 7)$ noktaları $g\colon \vec{x} = (1, 2, 1) + t \cdot (1, -1, 2)$ doğrusu üzerinde mi?</p></div>
+            <div class="b-sol"><p>$Q$: $1 + t = 3$, $2 - t = 0$, $1 + 2t = 5$, her seferinde $t = 2$: <span class="b-res">$Q \in g$</span>.</p>
+                <p>$R$: $1 + t = 4 \Rightarrow t = 3$, ama $2 - t = 0 \Rightarrow t = 2$. Çelişki: $R \notin g$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · İZ NOKTALARI</div>
+            <div class="b-text"><p>Örnek 1'deki $g$ doğrusunun iz noktalarını bul.</p></div>
+            <div class="b-sol"><p>$xy$ düzlemi: $1 + 2t = 0$, $t = -\tfrac12$, $K_{xy}(0{,}5;\ 2{,}5;\ 0)$. $xz$ düzlemi: $2 - t = 0$, $K_{xz}(3, 0, 5)$. $yz$ düzlemi: $1 + t = 0$, $K_{yz}(0, 3, -1)$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$A(2, 0, 1)$ ve $B(4, 3, 0)$ noktalarından geçen doğrunun bir denklemini yaz. Doğrunun iki noktasını daha ver.</p></div>
+            <div class="b-sol"><p>$\vec{x} = (2, 0, 1) + t \cdot (2, 3, -1)$. $t = -1$ ile: $(0, -3, 2)$, $t = 2$ ile: $(6, 6, -1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$P(5, 1, 7)$ noktası $g\colon \vec{x} = (1, 3, -1) + t \cdot (2, -1, 4)$ doğrusu üzerinde mi?</p></div>
+            <div class="b-sol"><p>Bütün satırlar $t = 2$ veriyor: evet.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Hangi $a$ için $Q(a, 4, 0)$ noktası $A(1, 2, 2)$ ve $B(2, 3, 1)$'den geçen doğru üzerindedir?</p></div>
+            <div class="b-sol"><p>$\vec{x} = (1, 2, 2) + t \cdot (1, 1, -1)$. $z$: $2 - t = 0 \Rightarrow t = 2$, $y$: $2 + 2 = 4$ ✓, yani $a = 1 + 2 = 3$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bir uçak $A(0, 0, 1)$ noktasından $(10, 5, 0{,}5)$ yönünde doğrusal olarak uçuyor (birimler km). Bir dağın zirvesi $G(30;\ 15;\ 2{,}4)$ noktasında. Uçak zirvenin üstünden geçer mi?</p></div>
+            <div class="b-sol"><p>$G$'nin üstünde $t = 3$'tür ($x$ ve $y$'den), orada uçuş yüksekliği $1 + 1{,}5 = 2{,}5$ km'dir. Uçak zirvenin 100 m üstünden geçer.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">Hangi $t$ için $(1, 2, 1) + t \cdot (1, -1, 2) = (3, 0, 5)$ olur?</p><div class="b-sol"><p>$t = 2$</p></div></div>
+        <div class="b-q" data-ans="2,5" data-tol="0.0001" data-ph="y ="><p class="b-q-text">Bu doğrunun $K_{xy}$ iz noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$t = -0{,}5$: $y = 2{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Düzlemler ve normal vektör" data-toc-k="2" data-toc-short="2 Düzlemler">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Parametrik biçimde düzlemler ve normal vektör</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Cam levha $A(4, 0, 0)$ noktasını içeriyor. Buradan $\vec{AB} = (-4, 3, 0)$ ve $\vec{AC} = (-4, 0, 2)$ vektörlerinin katları eklenerek levhanın her noktasına ulaşılır.</p></div></div>
+            <div class="b-text"><p>Yani bir düzlemin bir dayanak noktasına ve paralel olmayan <b>iki</b> doğrultuya ihtiyacı vardır. İki doğrultu yerine düzleme dik duran
+                tek bir vektör de verilebilir: <b>normal vektör</b>. Onu vektörel çarpım verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DÜZLEM VE VEKTÖREL ÇARPIM</div>
+                <div class="b-text">
+                    <p><b>Parametrik biçim:</b> $E\colon \vec{x} = \vec{a} + r \cdot \vec{u} + s \cdot \vec{v}$; burada $\vec{u}$, $\vec{v}$ paralel olmayan germe vektörleridir. Üç noktadan: $\vec{x} = \vec{OA} + r\,\vec{AB} + s\,\vec{AC}$.</p>
+                    <p><b>Vektörel çarpım:</b> $$\vec{u} \times \vec{v} = \begin{pmatrix} u_2 v_3 - u_3 v_2 \\ u_3 v_1 - u_1 v_3 \\ u_1 v_2 - u_2 v_1 \end{pmatrix}$$
+                        $\vec{u}$ ve $\vec{v}$'ye diktir, yani düzlemin bir <b>normal vektörüdür</b>. Uzunluğu, $\vec{u}$ ve $\vec{v}$'nin oluşturduğu paralelkenarın alanıdır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hatırlatıcı:</b> Birinci satır için birinci satırı kapat ve “çapraz” hesapla, ikinci için ikinci satırı, üçüncü için üçüncüyü. Ortadaki satırın işareti ters çevrilir.</p>
+            <p class="b-note"><b>Sağlama:</b> $\vec{n} \cdot \vec{u} = 0$ ve $\vec{n} \cdot \vec{v} = 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÜZLEM VE NORMAL VEKTÖR</div>
+        <p class="b-help" style="margin:0 0 12px">Dayanak noktasını ve germe vektörlerini gir. Pembe ok normal vektördür. Düzlem üç ekseni de keserse iz üçgenini görürsün.</p>
+        <div data-widget="ebene3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · VEKTÖREL ÇARPIM</div>
+            <div class="b-text"><p>$\vec{u} = (-4, 3, 0)$ ve $\vec{v} = (-4, 0, 2)$ için $\vec{u} \times \vec{v}$'yi hesapla ve kontrol et.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 3 \cdot 2 - 0 \cdot 0 \\ 0 \cdot (-4) - (-4) \cdot 2 \\ (-4) \cdot 0 - 3 \cdot (-4) \end{pmatrix} = \begin{pmatrix} 6 \\ 8 \\ 12 \end{pmatrix}$, daha basiti $\vec{n} = (3, 4, 6)$.
+                Sağlama: $-12 + 12 + 0 = 0$, $-12 + 0 + 12 = 0$ ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÜÇGEN ALANI</div>
+            <div class="b-text"><p>Köşeleri $(4, 0, 0)$, $(0, 3, 0)$, $(0, 0, 2)$ olan üçgenin alanı ne kadardır?</p></div>
+            <div class="b-sol"><p>Paralelkenarın yarısı: $\tfrac12 |(6, 8, 12)| = \tfrac12 \sqrt{36 + 64 + 144} = \tfrac12 \sqrt{244} \approx 7{,}81$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$A(1, 0, 0)$, $B(0, 1, 0)$, $C(0, 0, 1)$ noktalarından geçen düzlemin bir parametrik denklemini yaz.</p></div>
+            <div class="b-sol"><p>$\vec{x} = (1, 0, 0) + r \cdot (-1, 1, 0) + s \cdot (-1, 0, 1)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$(1, 0, 0) \times (0, 1, 0)$ ve $(1, 1, 0) \times (0, 1, 1)$'i hesapla. Keşifle karşılaştır.</p></div>
+            <div class="b-sol"><p>$(0, 0, 1)$ ve $(1, -1, 1)$. Sağlama: $(1, -1, 1) \cdot (1, 1, 0) = 0$, $(1, -1, 1) \cdot (0, 1, 1) = 0$ ✓</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>5. alıştırmadaki düzlemin bir normal vektörünü ve $ABC$ üçgeninin alanını bul.</p></div>
+            <div class="b-sol"><p>$(-1, 1, 0) \times (-1, 0, 1) = (1, 1, 1)$. Alan $\tfrac12 \sqrt3 \approx 0{,}87$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Göster: $\vec{u} \times \vec{v} = -(\vec{v} \times \vec{u})$ ve $\vec{u} \times \vec{u} = \vec{0}$. İkincisi geometrik olarak ne anlama gelir?</p></div>
+            <div class="b-sol"><p>Yer değiştirmek her satırdaki iki çarpımı da değiştirir, yani işareti. $\vec{u} \times \vec{u}$: her satır $u_i u_j - u_j u_i = 0$'dır. Paralel vektörler bir paralelkenar oluşturmaz, alan 0'dır.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-1" data-ph="Sayı"><p class="b-q-text">$(1, 1, 0) \times (0, 1, 1)$'in ikinci bileşeni nedir?</p><div class="b-sol"><p>$0 \cdot 0 - 1 \cdot 1 = -1$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="Sayı"><p class="b-q-text">$(1, 0, 0) \times (0, 1, 0)$'ın üçüncü bileşeni nedir?</p><div class="b-sol"><p>$1 \cdot 1 - 0 \cdot 0 = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Koordinatengleichung und Hessesche Normalform" data-toc-k="3" data-toc-short="3 Koordinaten, Hesse">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Koordinat denklemi ve Hesse normal biçimi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Cam levhanın üç köşesinin hepsi için $3x + 4y + 6z$ ifadesi 12 değerini verir. Bu bir rastlantı değil: Düzlemin her $X$ noktası için $\vec{AX}$, $\vec{n} = (3, 4, 6)$ vektörüne diktir.</p></div></div>
+            <div class="b-text"><p>$\vec{n} \cdot (\vec{x} - \vec{a}) = 0$ açık yazılınca $3(x - 4) + 4y + 6z = 0$, yani $3x + 4y + 6z = 12$ olur. $x$, $y$, $z$ değişkenlerinin katsayıları tam olarak normal vektörün bileşenleridir.</p>
+                <p>Denklem $\vec{n}$ vektörünün uzunluğuna bölünürse normal vektör <b>birim vektör</b> $\vec{n}_0$ olur. Sonra bir nokta yerine konursa, o noktanın düzleme <b>uzaklığı</b> işaretiyle birlikte çıkar:
+                    $(\vec{x} - \vec{a}) \cdot \vec{n}_0$, $\vec{AX}$ vektörünün normal doğrultusu üzerine izdüşümünün uzunluğudur. Bu biçime Otto Hesse'nin adıyla <b>Hesse normal biçimi</b> denir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KOORDİNAT DENKLEMİ</div>
+                <div class="b-text">
+                    <p>$E\colon n_1 x + n_2 y + n_3 z = d$; burada $\vec{n} = (n_1, n_2, n_3)$ normal vektör ve düzlemin bir $A$ noktası için $d = \vec{n} \cdot \vec{a}$'dır.</p>
+                    <p><b>Parametrik biçimden:</b> $\vec{n} = \vec{u} \times \vec{v}$ vektörünü bul, sonra $d$ değerini bulmak için bir nokta yerine koy. <b>Nokta testi:</b> koordinatları yerine koy.</p>
+                    <p>Eksenlerle <b>iz noktaları</b>: iki koordinatı sıfır al. Bir değişken yoksa düzlem o eksene paraleldir.</p>
+                </div>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · HESSE NORMAL BİÇİMİ</div>
+                <div class="b-text">
+                    <p>$|\vec{n}_0| = 1$ olmak üzere $(\vec{x} - \vec{a}) \cdot \vec{n}_0 = 0$. Koordinat denkleminden: $$\frac{n_1 x + n_2 y + n_3 z - d}{\sqrt{n_1^2 + n_2^2 + n_3^2}} = 0$$</p>
+                    <p>Bir $Q$ noktası yerine konursa onun <b>işaretli uzaklığı</b> elde edilir. Aynı işaret: düzlemin aynı tarafı. İşaret $d \ge 0$ olacak biçimde seçilirse $d$ doğrudan orijinin uzaklığıdır ve negatif değerler orijinle aynı taraftadır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Eksen kesim biçimi:</b> $\tfrac{x}{4} + \tfrac{y}{3} + \tfrac{z}{2} = 1$, $3x + 4y + 6z = 12$ ile aynı düzlemdir. Paydalar iz noktalarını verir.</p>
+            <p class="b-note"><b>Otto Hesse</b> (1811–1874) Königsberg, Heidelberg ve Münih'te ders verdi. Normal biçim onun <i>Vorlesungen über analytische Geometrie des Raumes</i> (Uzayın analitik geometrisi üzerine dersler, Leipzig 1861) adlı kitabında yer alır. Kaynak: MacTutor, “Otto Hesse”.</p>
+            <p class="b-note"><b>İleri bakış:</b> S1.3. bölümde Hesse normal biçimi düzlemlere olan tüm uzaklıkları verir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · NOKTA DÜZLEMİN İÇİNDE Mİ?</div>
+        <p class="b-help" style="margin:0 0 12px">Bir $Q$ noktası gir. Etkileşimli bölüm onu koordinat denkleminde yerine koyar ve düzlemin içinde olup olmadığını gösterir.</p>
+        <div data-widget="ebene3d" data-mode="punkt"></div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÜZLEMDE HESSE NORMAL BİÇİMİNİN FİKRİ</div>
+        <p class="b-help" style="margin:0 0 12px">Düzlemde düzlemin rolünü bir doğru üstlenir. $A$ dayanak noktasını ve $P$ noktasını sürükle, normal vektörü döndür: Sol tarafın değeri, $P$ noktasının doğruya işaretli uzaklığıdır. Uzayda da tam böyle olur, yalnızca üç koordinatla.</p>
+        <div data-widget="hesse2d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · PARAMETRİK BİÇİMDEN KOORDİNAT DENKLEMİNE</div>
+            <div class="b-text"><p>$E\colon \vec{x} = (1, 2, 0) + r\,(1, 0, 1) + s\,(0, 1, 2)$. Koordinat denklemini bul.</p></div>
+            <div class="b-sol"><p>$\vec{n} = (1, 0, 1) \times (0, 1, 2) = (-1, -2, 1)$. $d = \vec{n} \cdot (1, 2, 0) = -5$.
+                $-x - 2y + z = -5$, ya da daha güzeli <span class="b-res">$x + 2y - z = 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · HESSE NORMAL BİÇİMİ</div>
+            <div class="b-text"><p>$E\colon 2x - y + 2z = -9$. Hesse normal biçimini, orijinin uzaklığını ve $Q(1, 2, 3)$ noktasının uzaklığını bul.</p></div>
+            <div class="b-sol"><p>$d \ge 0$ olsun diye −1 ile çarp: $-2x + y - 2z = 9$, $|\vec{n}| = 3$, HNB $\tfrac13(-2x + y - 2z - 9) = 0$. Orijin: uzaklık 3.</p>
+                <p>$Q$: $\tfrac13(-2 + 2 - 6 - 9) = -5$: <span class="b-res">$d(Q, E) = 5$</span>, orijinle aynı tarafta.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$P(1, 1, 1)$ ve $Q(3, 2, 0)$ noktaları $E\colon 2x + 3y + 6z = 12$ düzleminde mi? $E$ düzleminin iz noktalarını da bul.</p></div>
+            <div class="b-sol"><p>$P$: $2 + 3 + 6 = 11 \neq 12$, hayır. $Q$: $6 + 6 + 0 = 12$, evet. İz noktaları $K_x(6, 0, 0)$, $K_y(0, 4, 0)$, $K_z(0, 0, 2)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$A(1, 0, 0)$, $B(0, 1, 0)$, $C(0, 0, 1)$ noktalarından geçen düzlemin koordinat denklemini ve Hesse normal biçimini bul. Düzlem orijine ne kadar uzaktır?</p></div>
+            <div class="b-sol"><p>$\vec{n} = (1, 1, 1)$ (alıştırma 7), $d = 1$: $x + y + z = 1$. HNB $\tfrac{x + y + z - 1}{\sqrt3} = 0$, orijinin uzaklığı $\tfrac{1}{\sqrt3} \approx 0{,}577$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$E\colon 2x + 2y - z = 6$ düzleminin Hesse normal biçimini yaz. Orijin ve $P(4, 4, 1)$ noktası $E$ düzlemine ne kadar uzaktır? Aynı tarafta mıdırlar?</p></div>
+            <div class="b-sol"><p>$\tfrac13(2x + 2y - z - 6) = 0$. Orijin: $\tfrac{-6}{3} = -2$, uzaklık 2. $P$: $\tfrac13(8 + 8 - 1 - 6) = 3$: uzaklık 3, orijine göre <span class="b-res">öbür tarafta</span>.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$E\colon 2x + y + 2z = 6$ düzlemine paralel olan ve ona uzaklığı 2 olan iki düzlemi bul.</p></div>
+            <div class="b-sol"><p>Aynı normal vektör, $|\vec{n}| = 3$: $\tfrac{|d - 6|}{3} = 2$, yani $d = 12$ ya da $d = 0$: $2x + y + 2z = 12$ ve $2x + y + 2z = 0$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$E_1\colon x + 2y + 2z = 3$ ve $E_2\colon 2x - y + 2z = 6$ düzlemlerine eşit uzaklıktaki tüm noktaların kümesini bul.</p></div>
+            <div class="b-hint"><p>Hesse normal biçimlerini mutlak değerce eşitle: $\tfrac{x + 2y + 2z - 3}{3} = \pm \tfrac{2x - y + 2z - 6}{3}$.</p></div>
+            <div class="b-sol"><p>$+$ ile: $-x + 3y + 3 = 0$, yani $x - 3y = 3$. $-$ ile: $3x + y + 4z = 9$. $E_1$ ile $E_2$ arasındaki açıları ikiye bölen <span class="b-res">iki düzlem</span>. Birbirlerine diktirler: $(1, -3, 0) \cdot (3, 1, 4) = 0$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">$2x + 3y + 6z = 12$ düzlemi $x$ eksenini hangi $x$ değerinde keser?</p><div class="b-sol"><p>$2x = 12$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Uzaklık"><p class="b-q-text">$P(4, 4, 1)$ noktasının $2x + 2y - z = 6$ düzlemine uzaklığı nedir?</p><div class="b-sol"><p>$\tfrac{9}{3}$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Hesse normal biçiminde iki nokta yerine konunca −2 ve 3 çıkıyorsa …</p><div class="b-mc"><button>noktalar aynı taraftadır.</button><button>noktalar farklı taraflardadır.</button><button>biri düzlemin üzerindedir.</button></div><div class="b-sol"><p>Farklı işaretler</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Üç koordinat ekseninin denklemlerini doğru olarak yaz.</p></div>
+            <div class="b-sol"><p>$x$ ekseni: $\vec{x} = t \cdot (1, 0, 0)$, $y$ ekseni: $t \cdot (0, 1, 0)$, $z$ ekseni: $t \cdot (0, 0, 1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>12. sınıfla ilişkilendir:</b> $A(1, 1, 1)$, $B(3, 2, 3)$, $C(7, 4, 7)$ noktalarının aynı doğru üzerinde olup olmadığını vektörlerle kontrol et.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = (2, 1, 2)$, $\vec{AC} = (6, 3, 6) = 3\vec{AB}$: ortak noktaları $A$ olan paralel vektörler, yani evet.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Köşeleri $A(1, 0, 2)$, $B(4, 1, 2)$, $C(5, 3, 4)$, $D(2, 2, 4)$ olan paralelkenarın alanını hesapla.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = (3, 1, 0)$, $\vec{AD} = (1, 2, 2)$, $\vec{AB} \times \vec{AD} = (2, -6, 5)$, alan $\sqrt{4 + 36 + 25} = \sqrt{65} \approx 8{,}06$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>Açık uçlu problem:</b> Hepsi $A(1, 1, 1)$ ve $B(3, 1, 2)$ noktalarından geçen üç farklı düzlem yaz; her birini bir kez parametrik biçimde, koordinat denklemi olarak ve Hesse normal biçiminde. Bu düzlemlerin hepsinin ortak noktası nedir?</p></div>
+            <div class="b-hint"><p>Hepsi $AB$ doğrusunu içerir. İkinci germe vektörü olarak $\vec{AB} = (2, 0, 1)$ vektörüne paralel olmayan her vektörü alabilirsin.</p></div>
+            <div class="b-sol"><p>Örneğin $\vec{v} = (0, 1, 0)$ ile: $\vec{n} = (2, 0, 1) \times (0, 1, 0) = (-1, 0, 2)$, $-x + 2z = 1$, HNB $\tfrac{-x + 2z - 1}{\sqrt5} = 0$. $\vec{v} = (0, 0, 1)$ ile: $\vec{n} = (0, -2, 0)$, yani $y = 1$.</p>
+                <p>$A$ ve $B$ noktalarından geçen tüm düzlemler $AB$ doğrusunu içerir: Açık bir kitabın sayfalarının sırtı etrafında dönmesi gibi bu doğru etrafında dönen bir “düzlem demeti” oluştururlar.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Descartes ve koordinatlar" data-toc-k="X" data-toc-short="Descartes">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">GEOMETRİ HESABA DÖNÜŞÜYOR</span></div>
+    <h2>René Descartes ve analitik geometri</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>17. yüzyıla kadar geometri ve hesap iki ayrı dünyaydı. 1637'de Fransız filozof René Descartes, “Discours de la méthode” adlı eserine ek olarak
+                “La Géométrie” adlı yazısını yayımladı. Bu yazıda geometrik problemleri denklemlere çevirdi: Noktalar sayılara, eğriler formüllere dönüştü.</p>
+            <p>Buradan, bu seçmeli alanda öğrendiğin <b>analitik geometri</b> doğdu. “Kartezyen” dediğimiz koordinat sistemleri onun Latinceleşmiş adı Cartesius'u taşır.
+                Bu arada aynı dönemde Pierre de Fermat da çok benzer fikirlere sahipti.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> René Descartes: La Géométrie. Discours de la méthode'a ek, Leiden 1637.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DOĞRU</h4><p>$\vec{x} = \vec{p} + t\,\vec{u}$ · $A$, $B$'den geçen: $\vec{OA} + t\,\vec{AB}$</p></div>
+        <div><p>$(1, 2, 1) + t\,(1, -1, 2)$</p></div></div>
+    <div class="b-rueck"><div><h4>NOKTA TESTİ</h4><p>Üç satırın hepsi aynı $t$'yi vermelidir.</p></div>
+        <div><p>$Q(3, 0, 5)$: $t = 2$ ✓</p></div></div>
+    <div class="b-rueck"><div><h4>DÜZLEM</h4><p>$\vec{x} = \vec{a} + r\,\vec{u} + s\,\vec{v}$</p></div>
+        <div><p>Üç noktadan: $\vec{OA} + r\,\vec{AB} + s\,\vec{AC}$</p></div></div>
+    <div class="b-rueck"><div><h4>VEKTÖREL ÇARPIM</h4><p>$\vec{u} \times \vec{v}$ ikisine de diktir, uzunluğu = paralelkenarın alanı.</p></div>
+        <div><p>$(-4, 3, 0) \times (-4, 0, 2) = (6, 8, 12)$</p></div></div>
+    <div class="b-rueck"><div><h4>KOORDİNAT DENKLEMİ</h4><p>$n_1 x + n_2 y + n_3 z = d$, $\vec{n}$ normal vektördür.</p></div>
+        <div><p>$3x + 4y + 6z = 12$</p></div></div>
+    <div class="b-rueck"><div><h4>HESSE NORMAL BİÇİMİ</h4><p>$|\vec{n}|$ ile böl; yerine koymak işaretli uzaklığı verir.</p></div>
+        <div><p>$\tfrac13(2x + 2y - z - 6) = 0$, $P(4 \mid 4 \mid 1)$: 3</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="3" data-ph="a ="><p class="b-q-text">Hangi $a$ için $(a, 4, 0)$ noktası $\vec{x} = (1, 2, 2) + t\,(1, 1, -1)$ üzerindedir?</p><div class="b-sol"><p>$a = 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Parametrik biçimdeki bir düzlem kaç germe vektörüne ihtiyaç duyar?</p>
+                <div class="b-mc"><button>bir</button><button>paralel olmayan iki</button><button>üç</button></div>
+                <div class="b-sol"><p>Paralel olmayan iki doğrultu.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="12" data-ph="Sayı"><p class="b-q-text">$(-4, 3, 0) \times (-4, 0, 2)$'nin üçüncü bileşeni nedir?</p><div class="b-sol"><p>$0 + 12 = 12$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Uzaklık"><p class="b-q-text">$Q(1, 2, 3)$ noktasının $2x - y + 2z = -9$ düzlemine uzaklığı nedir?</p><div class="b-sol"><p>$\tfrac{|2 - 2 + 6 + 9|}{3}$</p></div></div>
+            <div class="b-q" data-ans="8,062" data-tol="0.005" data-ph="Alan"><p class="b-q-text">$(3, 1, 0)$ ve $(1, 2, 2)$'nin oluşturduğu paralelkenarın alanı?</p><div class="b-sol"><p>$\sqrt{65} \approx 8{,}062$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VEKTÖRLER</span><span class="b-lab-what">Laboratuvarda doğrular ve düzlemler</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-skalar-vektorprodukt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İÇ ÇARPIM VE VEKTÖREL ÇARPIM</span><span class="b-lab-what">Normal vektör ve alanlar</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-hesse.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HESSE NORMAL BİÇİMİ</span><span class="b-lab-what">İşaretli uzaklıklar</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-vektoren-anwendungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">VEKTÖRLER: UYGULAMALAR</span><span class="b-lab-what">Karışık alıştırmalar</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına göre seçmeli alan 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-tr/gy12lk.js"></script>
+</body>
+</html>
