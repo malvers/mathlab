@@ -13,15 +13,16 @@
 window.BuchNL && BuchNL.add('os6', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs os6/*)
-        // the helpers of the module (the pieces of the tangram, the start shapes of wuerfelbauos6), reported for every page that loads it
+        // the helpers of the module (the pieces of the tangram, the start shapes of wuerfelbauos6), reported for every page that loads it;
+        // the same Dutch as mathe6-nl (nl-15) writes for them
         'Quadrat': 'Vierkant', 'Parallelogramm': 'Parallellogram', 'Treppe': 'Trap', 'Turm': 'Toren', 'Mauer': 'Muur', 'Selbst bauen': 'Zelf bouwen',
         // book nl-14 mathe5-nl:
-        // wuerfelbauos6: ruimtefiguur van kubusjes, bouwplan (bovenaanzicht met de hoogtes), vooraanzicht, zijaanzicht (as gy6/gy7)
-        'Körper aus Würfeln im Schrägbild': 'Ruimtefiguur van kubusjes in scheve projectie', 'Körper': 'Ruimtefiguur', 'vorne': 'voor',
+        // wuerfelbauos6 (lb3-2): exactly the Dutch of mathe6-nl (nl-15), identical copies for the merge
+        'vorne': 'voor', 'Körper aus Würfeln im Schrägbild': 'Ruimtefiguur van kubussen in scheve projectie',
         'Bauplan: Draufsicht mit den Höhen': 'Bouwplan: bovenaanzicht met de hoogtes', 'Bauplan': 'Bouwplan',
-        'von vorn': 'vooraanzicht', 'von rechts': 'rechterzijaanzicht',
+        'von vorn': 'van voren', 'von rechts': 'van rechts',
         'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
-            'Tik in het bouwplan op een vakje: het getal zegt hoeveel kubusjes daar op elkaar staan (tot 3, dan weer 0). Ribbe 1 cm.',
+            'Tik in het bouwplan op een vakje: het getal zegt hoeveel kubussen daar op elkaar staan (tot 3, daarna weer 0). Ribbe 1 cm.',
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
     },
@@ -36,8 +37,8 @@ window.BuchNL && BuchNL.add('os6', {
     rule: [
         // nl0: notation of the module, for every book
         // book nl-14 mathe5-nl:
-        // wuerfelbauos6: "<b>7</b> Würfel · Volumen $7 cm³$ · Oberfläche $30 cm²$" (kubusjes · inhoud · totale oppervlakte)
-        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, (m, n) => '<b>' + n + '</b> ' + (n === '1' ? 'kubusje' : 'kubusjes') + ' · inhoud $'], [/\$ · Oberfläche \$/g, '$$ · totale oppervlakte $$'],
+        // wuerfelbauos6: "<b>7</b> Würfel · Volumen $7 cm³$ · Oberfläche $30 cm²$" (the rules of mathe6-nl, nl-15, identical copies)
+        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, (m, n) => '<b>' + n + '</b> ' + (n === '1' ? 'kubus' : 'kubussen') + ' · inhoud $'], [/\$ · Oberfläche \$/g, '$$ · oppervlakte $$'],
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
     ]
