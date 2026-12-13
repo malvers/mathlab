@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 LK · Bölüm S1.3 · Uzaklıklar, prizmalar ve piramitler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Nokta–düzlem, doğru–düzlem, düzlem–düzlem uzaklığı, yüzey alanı ve hacim. Bölüm S1.3, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM S1.3 · SEÇMELİ ALAN 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM S1.3 · SEÇMELİ ALAN 1 · ŞUBAT</p>
+            <h1>Uzaklıklar, prizmalar ve piramitler</h1>
+            <p class="b-hero-lead">Bir lamba eğik çatı yüzeyine ne kadar uzak? Tabanı uzayda eğik duran bir piramidin yüksekliği ne kadar? Bir cam piramit için ne kadar cam gerekir, içinde ne kadar hava vardır?
+                <b>Dikme ayağı</b> ve <b>Hesse normal biçimiyle</b> noktaların, doğruların ve düzlemlerin düzlemlere uzaklıklarını, vektörel çarpımla da köşeleri yalnızca koordinatlarla verilen cisimlerin <b>yüzey alanlarını</b> ve <b>hacimlerini</b> hesaplarsın.</p>
+            <div class="b-chips"><span class="b-chip">7 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">GERÇEK 3B</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir noktanın bir düzlem üzerindeki <b>dikme ayağını</b> bulmak</li>
+                <li>nokta–düzlem, doğru–düzlem ve düzlem–düzlem <b>uzaklıklarını</b> hesaplamak</li>
+                <li>prizmaların ve piramitlerin <b>yüzey alanlarını</b> vektörel çarpımla hesaplamak</li>
+                <li>yükseklik eğik bir düzleme olan uzaklık olsa bile <b>hacmi</b> taban alanı ve yükseklikten bulmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="2" data-ph="Uzaklık"><p class="b-q-text">Orijin $2x + y + 2z = 6$ düzlemine ne kadar uzaktır? (S1.1. bölümdeki Hesse normal biçimi)</p><div class="b-sol"><p>$\tfrac{6}{3} = 2$</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="V ="><p class="b-q-text">Taban alanı 16, yüksekliği 6 olan bir piramidin hacmi?</p><div class="b-sol"><p>$\tfrac13 \cdot 16 \cdot 6 = 32$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Uzunluk"><p class="b-q-text">$(0, 3, 4)$ vektörünün uzunluğu nedir?</p><div class="b-sol"><p>5</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ÇATININ ALTINDAKİ LAMBA</div>
+            <div class="b-text"><p>Bir lamba $P(4, 3, 2)$ noktasında asılı, çatı yüzeyi $2x + y + 2z = 6$ düzleminde.</p>
+                <ul><li>Çatı yüzeyinin hangi noktası lambaya en yakındır? En kısa bağlantı hangi doğrultuda uzanır?</li><li>Oraya uzaklık ne kadar? İki yol bulun.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">CAM PİRAMİT</div>
+            <div class="b-text"><p>Bir piramidin tabanı 4 m × 4 m'lik bir kare, yüksekliği 4 m.</p>
+                <ul><li>Dört yan yüz için ne kadar cam gerekir?</li><li>Tepe yana kaydırılırsa bu değişir mi? Ya hacim?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Abstände zu Ebenen" data-toc-k="1" data-toc-short="1 Abstände">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Noktaların, doğruların ve düzlemlerin düzlemlere uzaklıkları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>İki nokta arasındaki uzaklık, birleştiren vektörlerinin uzunluğudur. Daha zor olan soru, bir $P$ noktasının bir düzleme ne kadar uzak olduğudur:
+                Düzlemin sonsuz çok noktası vardır. En yakını <b>dikme ayağı</b> $F$'dir, çünkü en kısa bağlantı düzleme diktir, yani normal vektörün doğrultusunda uzanır.</p></div></div>
+            <div class="b-text"><p>$P$ noktasından geçen, doğrultu vektörü $\vec n$ olan <b>dikme doğrusu</b> yazılır ve düzlemle kesiştirilir. Kesişim noktasının $t$ parametresi uzaklığı da hemen verir:
+                $d = |t| \cdot |\vec n|$. Hesap toparlanınca dikme ayağına hiç gerek duymayan bir formül ortaya çıkar.
+                Mutlak değerden önceki işareti ayrıca noktanın düzlemin hangi tarafında olduğunu gösterir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · UZAKLIKLAR</div>
+                <div class="b-text">
+                    <p><b>Nokta ile nokta:</b> $d(P, Q) = |\vec{PQ}| = \sqrt{(q_1 - p_1)^2 + (q_2 - p_2)^2 + (q_3 - p_3)^2}$</p>
+                    <p>$P$ noktasının $E\colon \vec n \cdot \vec x = d$ düzlemi üzerindeki <b>dikme ayağı</b>: $\vec x = \vec p + t \cdot \vec n$ dikme doğrusunu $E$'de yerine koy, $t$'yi bul, $F$'yi hesapla.</p>
+                    <p><b>Uzaklık formülü:</b> $d(P, E) = \dfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$ · $\vec n \cdot \vec p - d$ ifadesinin işareti aynıysa: düzlemin aynı tarafı.</p>
+                    <p><b>Doğru ile düzlem</b> paralel ($\vec u \cdot \vec n = 0$, $A$ dayanak noktası $E$'de değil): $d(g, E) = d(A, E)$. <b>Düzlem ile düzlem</b> paralel: birinin herhangi bir noktasının ötekine uzaklığı. Kesişiyorlarsa uzaklık 0'dır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesse normal biçimi</b> (S1.1. bölüm): Koordinat denklemi $|\vec n|$ ile bölünürse, yani $\tfrac{1}{|\vec n|}(\vec n \cdot \vec x - d) = 0$, bir noktayı yerine koymak doğrudan onun işaretli uzaklığını verir.</p>
+            <p class="b-note">$\vec n$ vektörleri aynı olan <b>paralel düzlemler</b>: $d = \tfrac{|d_1 - d_2|}{|\vec n|}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · NOKTALAR VE UZAKLIKLARI</div>
+        <p class="b-help" style="margin:0 0 12px">İki nokta, birleştiren vektörleri, bu vektörün uzunluğu ve orta nokta. Sürüklemek koordinat sistemini döndürür.</p>
+        <div data-widget="raum3d" data-mode="punkte"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÜZLEME DİKME</div>
+        <p class="b-help" style="margin:0 0 12px">Düzlemi ve noktayı gir: Araç dikme doğrusunu yazar, $F$ dikme ayağını ve uzaklığı iki yoldan bulur. Dikme ayağıyla $P$ noktasını düzleme göre yansıtabilirsin de: $\vec{OP'} = \vec{OP} + 2\,\vec{PF}$.</p>
+        <div data-widget="lot3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ NOKTA</div>
+            <div class="b-text"><p>$A(2, -1, 3)$ ile $B(4, 1, 4)$ birbirine ne kadar uzaktır ve doğru parçasının orta noktası nerededir?</p></div>
+            <div class="b-sol"><p>$\vec{AB} = (2, 2, 1)$, $|\vec{AB}| = \sqrt{4 + 4 + 1} = 3$.</p>
+                <p><span class="b-res">$d = 3$, $M(3 \mid 0 \mid 3{,}5)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · DİKME AYAĞI VE UZAKLIK</div>
+            <div class="b-text"><p>$P(4, 3, 2)$ noktasının $E\colon 2x + y + 2z = 6$ üzerindeki dikme ayağını ve uzaklığı bul.</p></div>
+            <div class="b-sol"><p>Dikme doğrusu $(4 + 2t, 3 + t, 2 + 2t)$ $E$'de: $15 + 9t = 6$, $t = -1$, yani $F(2, 2, 0)$.</p>
+                <p><span class="b-res">$d = |t| \cdot |\vec n| = 3$</span>. Formülle kontrol: $\tfrac{|15 - 6|}{3} = 3$ ✔</p></div>
+        </div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · DÜZLEME PARALEL DOĞRU</div>
+            <div class="b-text"><p>$g\colon \vec x = (1, 1, 4) + t \cdot (1, 0, -1)$ doğrusunun $E\colon 2x + y + 2z = 6$ düzlemine paralel olduğunu göster ve uzaklığı bul.</p></div>
+            <div class="b-sol"><p>$(1, 0, -1) \cdot (2, 1, 2) = 2 - 2 = 0$ ve $A(1, 1, 4)$ noktası $E$'de değil ($2 + 1 + 8 = 11 \ne 6$): paralel.</p>
+                <p><span class="b-res">$d(g, E) = \tfrac{|11 - 6|}{3} = \tfrac53$</span></p></div>
+        </div>
+        <div class="b-box">
+            <div class="b-box-title">ÖNCE KONUM, SONRA UZAKLIK</div>
+            <div class="b-text"><p>Doğru ile düzlem ya da iki düzlem kesişiyorsa uzaklık 0'dır. Bu yüzden her zaman önce $\vec u \cdot \vec n$ değerini ya da normal vektörlerin paralel olup olmadığını kontrol et.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzaklıkları hesapla: a) $(1, 2, 3)$ ile $(3, 4, 4)$ &nbsp; b) $(2, 3, 6)$ noktasının orijine uzaklığı.</p></div>
+            <div class="b-sol"><p>a) $\sqrt{4 + 4 + 1} = 3$ &nbsp; b) $\sqrt{49} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzaklık formülüyle hesapla: a) $O$ noktasının $2x + y + 2z = 6$ düzlemine &nbsp; b) $(1, 1, 1)$ noktasının $2x - y + 2z = 9$ düzlemine uzaklığı.</p></div>
+            <div class="b-sol"><p>a) $\tfrac{6}{3} = 2$ &nbsp; b) $\tfrac{|3 - 9|}{3} = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$2x + y + 2z = 9$ düzleminin hangi noktası orijine en yakındır?</p></div>
+            <div class="b-sol"><p>Dikme doğrusu $t \cdot (2, 1, 2)$: $9t = 9$, $t = 1$: $F(2, 1, 2)$, uzaklık 3.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$2x + y + 2z = 3$ ve $2x + y + 2z = 12$ paralel düzlemleri birbirine ne kadar uzaktır?</p></div>
+            <div class="b-sol"><p>$\tfrac{|12 - 3|}{3} = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x - 2y + 2z = 1$ ve $x - 2y + 2z = 13$ paralel düzlemlerinin arasındaki uzaklığı ve $g\colon \vec x = (0, 0, 2) + t \cdot (2, 1, 0)$ doğrusunun birinci düzleme uzaklığını hesapla.</p></div>
+            <div class="b-sol"><p>Düzlemler: $\tfrac{|13 - 1|}{3} = 4$. Doğru: $(2, 1, 0) \cdot (1, -2, 2) = 0$, paralel; $A(0, 0, 2)$: $\tfrac{|4 - 1|}{3} = 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$z$ ekseninin hangi noktalarının $E\colon 2x + y + 2z = 6$ düzlemine uzaklığı 3'tür? Orijinle karşılaştırınca her biri $E$'nin hangi tarafındadır?</p></div>
+            <div class="b-sol"><p>$\tfrac{|2z - 6|}{3} = 3$: $z = 7{,}5$ ya da $z = -1{,}5$. $2z - 6$ ifadesinin işareti: 7,5'te pozitif ($O$'dan farklı taraf, orada −6), −1,5'te negatif ($O$ ile aynı taraf).</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">$P(4, 3, 2)$ noktasının $2x + y + 2z = 6$ düzlemine uzaklığı nedir?</p><div class="b-sol"><p>$\tfrac{|15 - 6|}{3}$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="d ="><p class="b-q-text">Orijinin $2x + y + 2z = 6$ düzlemine uzaklığı nedir?</p><div class="b-sol"><p>$\tfrac63$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$P$ noktasından $E$ düzlemine inen dikme doğrusunun doğrultu vektörü …</p><div class="b-mc"><button>$E$'nin bir germe vektörüdür.</button><button>$E$'nin normal vektörüdür.</button><button>$P$'nin konum vektörüdür.</button></div><div class="b-sol"><p>Dikme doğrusu $E$'ye diktir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Prizmalar ve piramitler" data-toc-k="2" data-toc-short="2 Cisimler">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Prizmaların ve piramitlerin yüzey alanları ve hacimleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Cam piramidin tabanı $A(0, 0, 0)$, $B(4, 0, 0)$, $C(4, 4, 0)$, $D(0, 4, 0)$, tepe köşesi $K(2, 2, 4)$'tür.</p></div></div>
+            <div class="b-text"><p>Her yan yüz bir üçgendir. Alanı, iki ayrıt vektörünün oluşturduğu paralelkenarın yarısıdır, yani $\tfrac12 |\vec{a} \times \vec{b}|$.
+                Hacim için ortaokuldan bildiğin gibi yalnızca taban alanı ve yükseklik gerekir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · VEKTÖRLERLE ALANLAR VE HACİMLER</div>
+                <div class="b-text">
+                    <p>$\vec{a}$, $\vec{b}$'nin oluşturduğu <b>paralelkenar</b>: $A = |\vec{a} \times \vec{b}|$ · <b>üçgen</b>: $A = \tfrac12 |\vec{a} \times \vec{b}|$</p>
+                    <p><b>Yüzey alanı</b> = bütün yüzlerin toplamı. Prizma: 2 · taban alanı + yanal alan (paralelkenarlar). Piramit: taban alanı + yanal alan (üçgenler).</p>
+                    <p><b>Hacim:</b> prizma $V = G \cdot h$, piramit $V = \tfrac13 G \cdot h$. $h$ yüksekliği, tepe köşesinin (ya da üst yüzün) taban düzlemine dik uzaklığıdır, yani konu 1'deki gibi $h = d(K, E_G)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Cavalieri:</b> Eğik bir prizmanın hacmi, taban alanı ve yüksekliği aynı olan dik prizmanınkiyle aynıdır. Yüzey alanı ise değildir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PİRAMİT VE PRİZMA</div>
+        <p class="b-help" style="margin:0 0 12px">Taban ayrıtını ve yüksekliği değiştir, tepeyi kaydır. Hacme ve yanal alana ne olduğuna dikkat et.</p>
+        <div data-widget="pyramide"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · CAM PİRAMİT</div>
+            <div class="b-text"><p>Tepe köşesi $K(2, 2, 4)$ olan piramidin yanal alanını, yüzey alanını ve hacmini hesapla.</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AK} = (4, 0, 0) \times (2, 2, 4) = (0, -16, 8)$, üçgen $\tfrac12 \sqrt{320} \approx 8{,}94$. Yanal alan $4 \cdot 8{,}94 \approx 35{,}8$ m².
+                Yüzey alanı $\approx 51{,}8$ m², hacim $\tfrac13 \cdot 16 \cdot 4 \approx 21{,}3$ m³.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · ÜÇGEN PİRAMİT</div>
+            <div class="b-text"><p>$A(0, 0, 0)$, $B(4, 0, 0)$, $C(0, 4, 0)$, $D(0, 0, 4)$ olan piramidin hacmini hesapla.</p></div>
+            <div class="b-sol"><p>$xy$ düzlemindeki $ABC$ tabanı: $\tfrac12 \cdot 4 \cdot 4 = 8$, yükseklik 4. $V = \tfrac13 \cdot 8 \cdot 4 = \tfrac{32}{3} \approx 10{,}7$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 2)$ üçgeninin alanını hesapla.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = (-1, 2, 0)$, $\vec{AC} = (-1, 0, 2)$, vektörel çarpım $(4, 2, 2)$, alan $\tfrac12 \sqrt{24} \approx 2{,}45$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bir prizmanın tabanı $A(0, 0, 0)$, $B(3, 0, 0)$, $C(0, 4, 0)$, üst tabanı $(0, 0, 5)$ kadar kaydırılmış. Hacmini ve yüzey alanını hesapla.</p></div>
+            <div class="b-sol"><p>$G = 6$, $V = 30$. Yanal alan: $3 \cdot 5$, $4 \cdot 5$, $5 \cdot 5$ dikdörtgenleri ($BC$ ayrıtının uzunluğu 5) $= 60$. $A = 2 \cdot 6 + 60 = 72$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Etkileşimli bölümle göster ve gerekçelendir: Bir piramidin tepesi tabana paralel kaydırılırsa hacim aynı kalır, yanal alan büyür.</p></div>
+            <div class="b-sol"><p>Taban alanı ve yükseklik değişmez, dolayısıyla $V = \tfrac13 G h$ de değişmez. Yan yüzler eğikleşir, bazı üçgenler belirgin şekilde büyür: Tepe ortanın üstündeyken yanal alan en küçüktür.</p></div>
+        </div>
+    </div>
+
+    <h3>LEISTUNGSKURS İÇİN · EĞİK TABAN</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Piramidin tabanı $A(4, 0, 0)$, $B(0, 3, 0)$, $C(0, 0, 2)$, tepe köşesi $K(4, 3, 2)$'dir. Taban alanını, yüksekliği ve hacmi hesapla. Tepe köşesi orijin olan $OABC$ piramidiyle kontrol et: Ne dikkatini çekiyor?</p></div>
+            <div class="b-hint"><p>$\vec{AB} \times \vec{AC}$ alanı ve normal vektörü verir, yükseklik Hesse normal biçimiyle $d(K, E)$'dir.</p></div>
+            <div class="b-sol"><p>$\vec{AB} \times \vec{AC} = (-4, 3, 0) \times (-4, 0, 2) = (6, 8, 12)$, $G = \tfrac12 \sqrt{244} \approx 7{,}81$. Düzlem $3x + 4y + 6z = 12$, $|\vec n| = \sqrt{61}$.</p>
+                <p>$h = \tfrac{|12 + 12 + 12 - 12|}{\sqrt{61}} = \tfrac{24}{\sqrt{61}} \approx 3{,}07$, $V = \tfrac13 \cdot \tfrac{\sqrt{244}}{2} \cdot \tfrac{24}{\sqrt{61}} = \tfrac{24 \cdot 2\sqrt{61}}{6\sqrt{61}} = $ <span class="b-res">8</span>.</p>
+                <p>Tepe köşesi orijin olunca: $OAB$ tabanı $xy$ düzleminde ($\tfrac12 \cdot 4 \cdot 3 = 6$), yükseklik 2, $V = 4$. $K$, $E$'ye $O$'nun iki katı uzaklıktadır (pay: 24'e karşı 12), yani hacim de iki katıdır.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="64/3" data-tol="0.01" data-ph="V ="><p class="b-q-text">Cam piramidin hacmi (taban ayrıtı 4, yükseklik 4)?</p><div class="b-sol"><p>$\tfrac{64}{3} \approx 21{,}33$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="V ="><p class="b-q-text">$G = 6$ ve $h = 5$ olan prizmanın hacmi?</p><div class="b-sol"><p>30</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Cam piramidin bir yan yüzü tabanla hangi açıyı yapar?</p></div>
+            <div class="b-sol"><p>$ABK$ yan yüzünün normal vektörü: $(0, -16, 8) \parallel (0, -2, 1)$, taban $(0, 0, 1)$: $\cos \varphi = \tfrac{1}{\sqrt5}$, $\varphi \approx 63{,}4°$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Bir radyo anteni $P(10, 5, 20)$ noktasında duruyor (m cinsinden). Bir yamaç $E\colon x + 2y + 2z = 30$ ile tanımlanıyor. Anten yamaca ne kadar uzaktır ve yamacın en yakın noktası nerededir?</p></div>
+            <div class="b-sol"><p>$\tfrac{|10 + 10 + 40 - 30|}{3} = 10$ m. Dikme doğrusu $(10 + t, 5 + 2t, 20 + 2t)$: $60 + 9t = 30$, $t = -\tfrac{10}{3}$: <span class="b-res">$F\left(\tfrac{20}{3}, -\tfrac53, \tfrac{40}{3}\right)$</span>.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>3.4. bölümle ilişkilendir:</b> “Alan çarpı kalınlık” ilkesiyle bir piramidin neden prizmanın $\tfrac13$'ü kadar hacmi olduğunu açıkla. $z$ yüksekliğindeki bir kesitin alanı $G \cdot \left(1 - \tfrac{z}{h}\right)^2$'dir.</p></div>
+            <div class="b-sol"><p>$V = \int_0^h G\left(1 - \tfrac{z}{h}\right)^2 \mathrm{d}z = G \cdot \Big[-\tfrac{h}{3}\left(1 - \tfrac{z}{h}\right)^3\Big]_0^h = \tfrac13 G h$.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Eski Mısır'dan bir piramit" data-toc-k="X" data-toc-short="Mısır">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">3 800 YIL ÖNCE HACİM</span></div>
+    <h2>Moskova Papirüsü</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Moskova'daki Puşkin Müzesi'nde, milattan önce 1850 dolaylarından kalma bir Mısır papirüsü bulunur. 14. problem bir kesik piramidin hacmini hesaplar:
+                tepesi yatay olarak kesilmiş bir piramit. Altta kare 4 arşın genişliğinde, üstte 2 arşın, yükseklik 6 arşın.</p>
+            <p>Katip şöyle hesaplar: $\tfrac63 \cdot (4^2 + 4 \cdot 2 + 2^2) = 2 \cdot 28 = 56$. Bu tam olarak bugünkü $V = \tfrac{h}{3}\left(a^2 + ab + b^2\right)$ formülüdür.
+                Mısırlıların buna nasıl ulaştığını bilmiyoruz. 3.4. bölümdeki integralle bugün bunu ispatlayabilirsin.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Moskova Matematik Papirüsü, 14. problem (MÖ 1850 dolayları), Puşkin Müzesi, Moskova.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DİKME AYAĞI</h4><p>$\vec p + t\,\vec n$ dikme doğrusunu $E$'de yerine koy.</p></div>
+        <div><p>$P(4 \mid 3 \mid 2)$, $2x + y + 2z = 6$: $F(2 \mid 2 \mid 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>DÜZLEMLERE UZAKLIKLAR</h4><p>$d(P, E) = \tfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$; paralel doğru ya da düzlem: bir nokta al.</p></div>
+        <div><p>$d = 3$ · paralel düzlemler: $\tfrac{|d_1 - d_2|}{|\vec n|}$</p></div></div>
+    <div class="b-rueck"><div><h4>ALANLAR</h4><p>Paralelkenar $|\vec{a} \times \vec{b}|$, üçgen $\tfrac12 |\vec{a} \times \vec{b}|$</p></div>
+        <div><p>Cam piramit: yanal alan $\approx 35{,}8$ m²</p></div></div>
+    <div class="b-rueck"><div><h4>HACİM</h4><p>Prizma $Gh$, piramit $\tfrac13 Gh$</p></div>
+        <div><p>$\tfrac{64}{3}$ · papirüs: 56</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="3" data-ph="Uzaklık"><p class="b-q-text">$P(4, 3, 2)$ noktasının $2x + y + 2z = 6$ düzlemine uzaklığı nedir?</p><div class="b-sol"><p>$\tfrac{|8 + 3 + 4 - 6|}{3}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Uzaklık"><p class="b-q-text">$x - 2y + 2z = 1$ ve $x - 2y + 2z = 13$ düzlemleri arasındaki uzaklık nedir?</p><div class="b-sol"><p>$\tfrac{12}{3}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Bir doğru bir düzlemi kesiyor. Aralarındaki uzaklık …</p><div class="b-mc"><button>dayanak noktasının uzaklığıdır.</button><button>tanımsızdır.</button><button>0'dır.</button></div><div class="b-sol"><p>Ortak bir noktaları vardır.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="8" data-ph="V ="><p class="b-q-text">Tabanı $A(4, 0, 0)$, $B(0, 3, 0)$, $C(0, 0, 2)$ ve tepe köşesi $K(4, 3, 2)$ olan piramidin hacmi nedir?</p><div class="b-sol"><p>$\tfrac13 \cdot \tfrac{\sqrt{244}}{2} \cdot \tfrac{24}{\sqrt{61}} = 8$</p></div></div>
+            <div class="b-q" data-ans="56" data-ph="V ="><p class="b-q-text">Kesik piramit $a = 4$, $b = 2$, $h = 6$: hacim?</p><div class="b-sol"><p>56</p></div></div>
+            <div class="b-q" data-ans="32/3" data-tol="0.01" data-ph="V ="><p class="b-q-text">$A(0, 0, 0)$, $B(4, 0, 0)$, $C(0, 4, 0)$, $D(0, 0, 4)$ piramidinin hacmi?</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-abstaende-ebene.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DÜZLEMLERE UZAKLIKLAR</span><span class="b-lab-what">Dikme ayağı ve uzaklık formülü</span></span></a>
+        <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CİSİMLER</span><span class="b-lab-what">Çokyüzlüler, açınımlar, yüzey alanları</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına göre seçmeli alan 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+</body>
+</html>
