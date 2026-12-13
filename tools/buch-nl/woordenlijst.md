@@ -399,7 +399,38 @@ Terms the book adds go here.
 
 ## mathegy8-nl (GY 8, block nl-12)
 
-Terms the book adds go here.
+Set by Snellius (nl-12, 13.12.2026). Lower secondary (klas 2 havo/vwo), notation as in mathegy6-nl: × for the product in the
+pages and the widgets, ":" for division, points `P(2, 3)` / `A'(1; 0,5)`, sets with commas `\{2, 4, 6\}` (gy8 rule for the
+widget sets, `\{1{,}5;\,2\}` keeps the semicolon), solution set `V` (`V = \{(2, 3)\}`, gy8 rule for lgs8), lines
+`y = ax + b` (richtingscoëfficiënt a, startgetal b; the lage widget's `m_1 \times m_2` gets a gy8 phrase), domein `D_f`,
+bereik `B_f`, top `T`, hoogste punt `H`, laagste punt `L`. The centre of the dilation is `O` (German Z; streckung8 rules as in
+pt). Coin K/M, colours r/g/b, Lea/Lena → Lotte, Tom → Daan, Max/Jonas → Thijs, Tim/Ben → Bram, Lisa → Noor; Mia stays.
+Spreadsheet `ASELECTTUSSEN`, `RICHTING`, `SNIJPUNT`; GeoGebra `Dilate`. Lab names translated, "(in het Duits)".
+
+| Deutsch | Nederlands |
+|---|---|
+| Term · Teilterm · Summand · Rechenbaum | uitdrukking · deeluitdrukking · term · rekenboom |
+| Summe, Differenz, Produkt, Quotient, Potenz | som, verschil, product, quotiënt, macht |
+| Minuend/Subtrahend · Dividend/Divisor · Basis | aftrektal/aftrekker · deeltal/deler · grondtal |
+| zusammenfassen · gleichartige Glieder · ausmultiplizieren · ausklammern | herleiden (samennemen) · gelijksoortige termen · haakjes wegwerken · buiten haakjes halen |
+| äquivalent (Terme) · Platzhalter, Unbekannte, Veränderliche | gelijkwaardig · plaatshouder, onbekende, veranderlijke |
+| binomische Formeln · 1./2./3. Formel · Binom | bijzondere producten · 1e/2e/3e formule (kwadraat van een som / van een verschil, som keer verschil) · tweeterm |
+| Zufallsversuch · Ergebnismenge · sicheres/unmögliches Ereignis | kansexperiment · uitkomstenruimte Ω · zekere/onmogelijke gebeurtenis |
+| Vereinigung · Durchschnitt · Differenz · Gegenereignis | vereniging · doorsnede · verschil · complementaire gebeurtenis |
+| Laplace-Versuch · Laplace-Regel | experiment van Laplace · regel van Laplace |
+| Pfadregeln (Produkt-/Summenregel) · Produktregel beim Zählen | productregel / somregel · vermenigvuldigingsregel |
+| Glücksrad: Feld | rad van fortuin: vak |
+| Senkrechten-Test · monoton steigend/fallend · Hoch-/Tiefpunkt | verticale-lijntest · stijgend/dalend · hoogste/laagste punt |
+| Anstieg · y-Achsenabschnitt · Steigungsdreieck · Differenzenquotient | richtingscoëfficiënt · startgetal · hellingsdriehoek · differentiequotiënt |
+| Regressionsgerade · Methode der kleinsten Quadrate | regressielijn · kleinste-kwadratenmethode |
+| Einsetzungs-, Gleichsetzungs-, Additionsverfahren | substitutiemethode, gelijkstellen, eliminatiemethode |
+| zentrische Streckung · Streckzentrum · Streckfaktor | vermenigvuldiging vanuit een punt · centrum O · vermenigvuldigingsfactor k |
+| winkeltreu, geradentreu, parallelentreu · Strahlensätze | hoeken blijven gelijk, lijnen blijven lijnen, evenwijdigheid blijft · snavelfiguur |
+| Ähnlichkeit · Hauptähnlichkeitssatz · Stufenwinkel | gelijkvormigheid · hoofdkenmerk hh · F-hoeken |
+| Hilfsfigur · Försterdreieck · Daumensprung · Storchschnabel | hulpfiguur · boswachtersdriehoek · duimsprong · tekenaap (pantograaf) |
+| Vorwärts-/Rückwärtsarbeiten · Lösungsplan · Teilziel | vooruit/terug werken · oplosplan · tussendoel |
+| Zufallszahl · strukturgleich · Monte-Carlo-Methode | toevalsgetal · met dezelfde structuur · monte-carlomethode |
+| Ziegenproblem · Sammelbilder, Tüte, Album | geitenprobleem · spaarplaatjes, zakje, album |
 
 ## mathegy9-nl (GY 9, block nl-13)
 
