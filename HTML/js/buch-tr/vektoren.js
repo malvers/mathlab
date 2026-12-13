@@ -43,6 +43,9 @@ window.BuchTR && BuchTR.add('vektoren', {
         // kreuzprodukt (FOS 12, 1.3): presets and the area switch
         'zwei Vektoren': 'iki vektör', 'Dachfläche': 'çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen',
         'Welche Fläche?': 'Hangi şekil?', 'Flächeneinheiten': 'birim kare',
+        // lot3d (FOS 12, 1.4): presets
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\circ \\vec{x} = d$ içindeki $d$ sabiti',
+        'Punkt über E': "E'nin üstünde bir nokta", 'Ursprung': 'Orijin', 'Punkt unter E': "E'nin altında bir nokta", 'Punkt in E': "E'de bir nokta",
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     },
@@ -106,6 +109,13 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: Vektörel çarpım iki vektöre de diktir'],
         [' (im Bild verkürzt gezeichnet)', ' (resimde kısaltılarak çizildi)'],
         ['Dreieck: $A = ', 'Üçgen: $A = '], ['Parallelogramm: $A = ', 'Paralelkenar: $A = '],
+        // lot3d (FOS 12, 1.4): the switch, the slider and the result lines
+        [' Spiegelpunkt P′ zeigen', ' P′ yansıma noktasını göster'],
+        ['Der Normalenvektor darf nicht der Nullvektor sein.', 'Normal vektör sıfır vektörü olamaz.'],
+        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · dikme doğrusu $l\\colon \\vec{x} = '], ['$l$ in $E$ einsetzen: $', "$l$'yi $E$'ye yerleştir: $"],
+        ['$ · Lotfußpunkt $F(', '$ · dikme ayağı $F('], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · dikme ayağı olmadan: $\\dfrac{|'],
+        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', "$t = 0$: $P$ noktası düzlemin içindedir, uzaklığı $0$'dır."],
+        ['Abstand: $|\\vec{PF}| = ', 'Uzaklık: $|\\vec{PF}| = '], ['Spiegelpunkt: $t$ verdoppeln, $', "Yansıma noktası: $t$'yi iki katına çıkar, $"],
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     ],
