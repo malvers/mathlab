@@ -85,7 +85,7 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // linapprox: "$f(x) = x^2$, Tangente in $x_0 = 1$: $t(x) = …$" → "…, $x_0 = 1$ noktasındaki teğet: $t(x) = …$"
         [/, Tangente in \$x_0 = ([^$]+)\$: \$/g, ', $x_0 = $1$ noktasındaki teğet: $'],
         // linapprox: "… höchstens um 0,0123 ab, das sind 0,0246 pro Einheit von $h$" (the separable verb "weicht … ab")
-        [/\) weicht die Tangente höchstens um ([^ <]+) ab, das sind ([^ <]+) pro Einheit von \$h\$/g, ") teğet en fazla $1 sapar, yani $h$'nin birimi başına $2"],
+        [/\) weicht die Tangente höchstens um ([^ <]+) ab, das sind ([^ <]+) pro Einheit von \$h\$/g, (m, e, q) => ') teğet en fazla ' + e + " sapar, yani $h$'nin birimi başına " + q],
         // randextrema: the German interval with a thin space and a space after the semicolon → [0, 6], [0{,}5; 6]
         [/\[([-−]?\d+(?:\{,\}\d+)?);\\, ([-−]?\d+(?:\{,\}\d+)?)\](?=\$\. Kandidaten)/g, (m, x, y) => '[' + x + (/\{,\}/.test(x + y) ? '; ' : ', ') + y + ']'],
         // book tr-5 mathe13lk-tr:
