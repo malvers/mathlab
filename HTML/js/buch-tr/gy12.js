@@ -14,16 +14,27 @@ window.BuchTR && BuchTR.add('gy12', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book tr-5 mathe13lk-tr:
+        // schaetzen (lb5-1): bottling plant, Sollwert = hedef değer
+        'Neue Stichprobe': 'Yeni örneklem', '+1000 Stichproben': '+1000 örneklem', 'Anzahl': 'Adet', 'Sollwert': 'Hedef değer',
+        'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Örneklemdeki dolum miktarları nokta grafiği olarak, ortalamaları ve hedef değerle',
         // book tr-8 mathegy12-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book tr-5 mathe13lk-tr:
+        // schaetzen (lb5-1)
+        [' Werte)', ' değer)'], ['Stichprobe: ', 'Örneklem: '], ['(wahr: ', '(gerçek: '],
+        ['$s^2$ mit $\\tfrac{1}{n-1}$: $', '$\\tfrac{1}{n-1}$ ile $s^2$: $'], ['$, mit $\\tfrac1n$: $', '$, $\\tfrac1n$ ile: $'],
+        ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', '$n$ ile bölmek ortalamada $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ çarpanı kadar düşük kalır.'],
+        ['Die Anlage füllt im Mittel $\\mu = ', 'Tesis ortalamada $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml ve standart sapma $\\sigma = '],
+        ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml ile doldurur. Ama denetçi bunu bilmez: İkisini de örneklemden tahmin eder.'],
         // book tr-8 mathegy12-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-5 mathe13lk-tr:
+        // schaetzen (lb5-1): "Im Mittel über N Stichproben" in Turkish word order
+        [/Im Mittel über (\d+) Stichproben: /g, '$1 örneklemin ortalaması: '],
         // book tr-8 mathegy12-tr:
     ]
 });
