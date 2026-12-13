@@ -122,7 +122,7 @@ window.BuchNL && BuchNL.add('os5', {
         'Alle Motive sind deckungsgleich: gleiche Form, gleiche Größe.': 'Alle motieven zijn congruent: dezelfde vorm, dezelfde grootte.',
         // zahlzeichenos5: kerfstok, turven, spijkerschrift
         'Kerbholz und Strichliste': 'Kerfstok en turflijst', 'Babylonische Keilschrift': 'Babylonisch spijkerschrift', 'Zahlzeichen': 'Getalteken',
-        'Auf 0': 'Op 0', 'eins weniger': 'één minder', 'eins mehr': 'één meer',
+        'Auf 0': 'Op 0', 'eins weniger': 'een minder', 'eins mehr': 'een meer',
         'Auf dem Kerbholz ist jede fünfte Kerbe länger. So muss man nicht jede einzelne Kerbe zählen, sondern nur die Bündel.':
             'Op de kerfstok is elke vijfde kerf langer. Zo hoef je niet elke kerf apart te tellen, maar alleen de bundeltjes.',
     },
