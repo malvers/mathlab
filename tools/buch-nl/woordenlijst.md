@@ -391,7 +391,35 @@ Lower-secondary level (groep 8 / brugklas), pupil addressed with "je". "Gymnasiu
 
 ## mathegy11lk-nl (GY 11 Leistungskurs, block nl-22)
 
-Terms the book adds go here.
+Mannoury (nl-22, 13.12.2026). Takes over the words of mathegy11-nl (nl-9), mathe12lk-nl (nl-4) and mathe13lk-nl (nl-5) wherever the
+German text is the same. Notation as in mathegy11-nl: points and vectors in rows `(1, 2, 3)`, with a decimal comma `(2,5; 4; 3)`,
+cylinder/sphere coordinates `(4, 60°, 3)`, open intervals `\langle 0, 1 \rangle`, `[0, \rightarrow \rangle`, `\langle \leftarrow, 1]`,
+zero vector `\vec{o}` (as mathegy11-nl and the widgets), maximum `H`, minimum `L`, buigpunt `B`, zwaartepunt `Z`, eenheidsmatrix `I`.
+Planes keep the German letters `E`, `F` (the widgets `ebenelim`, `ebenenlage` draw `E`), not `V` as in mathegy11-nl.
+Conditional probability `P(B \mid A)`, the page says once that German books write `P_A(B)`; ill/healthy `Z`/`G`, coin kop/munt `K`/`M`,
+success/failure `S`/`M`. "$X \sim B(n;\, p)$" is written out ("binomiaal verdeeld met $n = …$ en $p = …$"), the short form named once
+(the widget `galton` writes it). Lab and test cards: "20 opgaven met uitwerkingen (in het Duits)" as in mathe12lk-nl.
+Spreadsheet die: `=INTEGER(6*ASELECT())+1`. German lotto and skat stay, named as German ("de Duitse lotto „6 uit 49”").
+
+| Deutsch | Nederlands |
+|---|---|
+| Steckbrief(aufgabe) · knickfrei · krümmungsruckfrei · Übergangsbogen | functie uit voorwaarden · zonder knik · zonder sprong in de kromming · overgangsboog |
+| Kapitel 1.5 „Steckbrief, Extremwerte, Regression“ | „Voorwaarden, extremen, regressie“ |
+| ε-δ-Definition · Streifen · Behauptung | ε-δ-definitie · strook · bewering |
+| Grenzwertsätze · abschnittsweise definiert | rekenregels voor limieten · stuksgewijs gedefinieerd |
+| Matrix vom Typ (m,n) · verkettete Matrizen · Verflechtung · ME | matrix van formaat (m,n) · passende matrices · productieketen · eh (eenheid) |
+| Drehachse · Drehmatrix | draaias · rotatiematrix |
+| Fixpunkt · anziehend · abstoßend · Spinnennetz · kontrahierend | dekpunt · aantrekkend · afstotend · spinnenwebdiagram · contractie |
+| Zylinder-/Kugelkoordinaten · geografische Länge/Breite · Polarkoordinaten | cilinder-/bolcoördinaten · lengtegraad/breedtegraad · poolcoördinaten |
+| Teilpunkt · Teilverhältnis · geschlossener Vektorzug · Koeffizientenvergleich | deelpunt · deelverhouding · gesloten vectorketen · coëfficiënten vergelijken |
+| Mittenviereck (Satz von Varignon) | vierhoek van de middens (stelling van Varignon) |
+| Parameterform · parameterfreie Form · Spurpunkte (Gerade / Ebene) | vectorvoorstelling · zonder parameter · snijpunten met de coördinaatvlakken / met de assen |
+| Achsenabschnittsform · First · Streichen (Geologie) | assenvergelijking · nok · strekking |
+| Wahrscheinlichkeitsbegriff · Kolmogorow-Axiome · Additionssatz | kansbegrip · axioma's van Kolmogorov · somregel |
+| Abzählverfahren · Produktregel (Zählen) | telmethoden · vermenigvuldigingsregel |
+| Multiplikationssatz · Satz von der totalen Wahrscheinlichkeit | productregel · wet van de totale kans |
+| Reißzwecke · Pasch · Ziegenproblem · Moderator | punaise · dubbel · geitenprobleem · presentator |
+| Bernoulli-Kette · kumulierte Wahrscheinlichkeit · Summenzeichen · Galtonbrett | herhaald Bernoulli-experiment · cumulatieve kans · somteken · bord van Galton |
 
 ## mathegy7-nl (GY 7, block nl-11)
 
