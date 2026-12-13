@@ -65,6 +65,11 @@ window.BuchTR && BuchTR.add('analysis', {
             'Kapak resmi: bir eğrinin altında yamuklarla bir alan, kırmızı ret bölgeli bir histogram, bir düzlemi kesişme açısıyla delen bir doğru ve normal vektör',
         // integrieren (lb5-1): Stammfunktion = ilkel fonksiyon, lineare Verkettung = doğrusal bileşke
         'Lineare Verkettung': 'Doğrusal bileşke', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'örn. x^3/3 - 2x ya da -cos(2x)/2',
+        // abstandmin (lb8-1): Abstandsfunktion = uzaklık fonksiyonu, Lotfußpunkt = dikme ayağı
+        'Gerade': 'Doğru', 'Wurzelkurve': 'Karekök eğrisi', 'Kurve:': 'Eğri:', '$x$-Koordinate von $Q$': '$Q$ noktasının $x$ koordinatı',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'P noktasını sürükle. Kaydırıcı Q’yu eğri üzerinde hareket ettirir, altta d(x) uzaklığı büyür ve küçülür.',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Eğri, P noktası ve eğri üzerindeki Q noktası, aralarındaki uzaklıkla',
+        'Abstandsfunktion d(x) mit ihrem Minimum': 'Minimumuyla d(x) uzaklık fonksiyonu',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -154,6 +159,12 @@ window.BuchTR && BuchTR.add('analysis', {
         // integrieren (lb5-1)
         ['Bestimme eine Stammfunktion: $f(x) = ', 'Bir ilkel fonksiyon bul: $f(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Henüz değil. Sağlama için çözümünün türevini al. İpucu: '],
+        // abstandmin
+        ['Jetzt: $x = ', 'Şu an: $x = '], ['$ · am kleinsten bei $x \\approx ', '$ · en küçük değer $x \\approx '], ['$: $d_{\\min} \\approx ', '$\'de: $d_{\\min} \\approx '],
+        ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ eğrinin üzerindedir, uzaklık $0$\'dır.'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'En kısa doğru parçası (yeşil) teğete diktir: açı $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Bu yüzden bu noktaya dikme ayağı da denir.'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Minimum aralığın ucundadır, orada doğru parçasının teğete dik olması gerekmez.'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
