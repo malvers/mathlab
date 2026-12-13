@@ -542,7 +542,33 @@ write it. German school grades stay in lb4 (said once: 1 is the best). Revenue `
 
 ## mathe5-nl (OS 5, block nl-14)
 
-Terms the book adds go here.
+Set by Dijkstra (nl-14, 13.12.2026). Lowest level (groep 7/8, said on the start page), notation and terms as mathegy5-nl (× for the
+product in the pages and the widgets, ":" for division, points `P(3, 5)`, percent `25%`, money `€ 4,99`, big numbers with spaces).
+"Oberschule" stays German, explained once on the start page (klas 5 tot en met 10, Realschulabschluss / Hauptschulabschluss, compared
+with vmbo/mavo). nl0 owner of **os5** and **os6** (13.12.2026).
+
+- **Written arithmetic (lb1-2, schriftlichos5):** schriftlich rechnen = onder elkaar rekenen, halbschriftlich = met tussenstappen,
+  Übertrag = onthouden ("schrijf 2 op en onthoud 1 voor de volgende kolom"), Teilprodukt = deelproduct, Summand = term, Minuend/
+  Subtrahend = aftrektal/aftrekker, Dividend/Divisor = deeltal/deler; the two ways of subtracting: Ergänzen = **aanvullen** ("van 7 tot 13
+  is 6"), Entbündeln = **inwisselen** (once: "ook lenen genoemd"; "Wissel in: 1 tiental → 10 eenheden"); the bold place before every step
+  Eenheden, Tientallen, Honderdtallen … Tienden, Honderdsten, Duizendsten (os5 nl0 rule). The German layouts stay (multiplication side by
+  side, division without the staartdeling form), said once in the asides of lb1-2. Probe = controle (the check sum: controlesom).
+- **Order of operations (vorrangos5):** Term = **uitdrukking** (as gy8; widget "Eigen uitdrukking"), Punkt vor Strich = "keer en gedeeld
+  door vóór plus en min", Klammer zuerst = "eerst haakjes".
+- **Powers (zehnerpotenzos5, quadratos5):** Zehnerpotenz = macht van tien, Hochzahl = exponent, Grundzahl = grondtal, Endnull abtrennen =
+  nullen afsplitsen, Quadratzahl = kwadraat, Quadratwurzel = (vierkants)wortel, Plättchen = tegeltjes; Dutch number words of the powers
+  (een miljoen, een miljard, een biljoen) in an os5 nl0 rule.
+- **Equations (probierenos5):** Variable = variabele, Umkehraufgabe = omgekeerde bewerking, Aufgabe (widget) = Som, einsetzen = invullen,
+  erfüllt = voldoet aan; × also before a variable in the plain-text tasks ("7 × x = 84", os5 rule).
+- **Fractions (bruchteilos5, halbesos5):** Bruchteil = deel van een hoeveelheid, Gruppen = groepjes, ein Halbes = een half, the part names
+  helften, derden, vierden … twaalfden (os5 nl0 rule), Zehnerbruch = tiendelige breuk, Hunderterfeld = honderdveld.
+- **Measures (lb2-3, lb3-2):** h = uur in the text, Größe = grootheid/maat, Vorsätze = voorvoegsels, Hohlmaße = liters; German school
+  grades kept once (1 is the best); u, A, O, V stay (said once on lb3-2), Oberflächeninhalt = totale oppervlakte, Volumen = inhoud.
+- **Cube (wuerfelnetzos5, wuerfelbauos6):** Würfelnetz = uitslag van een kubus, Kantenmodell = ribbenmodel, Spielwürfel = dobbelsteen,
+  Bauplan = bouwplan, von vorn / von rechts = vooraanzicht / rechterzijaanzicht, os6 rule "kubusjes · inhoud · totale oppervlakte".
+- **Angles (lb3-1):** überstumpfer Winkel = inspringende hoek (as gy5), Scheitelpunkt = hoekpunt, Schenkel = benen.
+- Names: Lena → Lotte, Max/Tim → Thijs, Jonas → Bram, Mia → Fleur, Lisa/Ida → Noor, Ben → Bram, Paul/Tom → Daan, Ali → Cem, Familie
+  Kühn → De Vries. Links to OS 6 go to mathe6-nl.
 
 ## mathe6-nl (OS 6, block nl-15)
 
