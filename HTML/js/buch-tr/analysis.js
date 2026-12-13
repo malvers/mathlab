@@ -60,6 +60,12 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // efunktion (FOS 12, 2.1 and 4.2): modes, sliders, how often the interest is paid
+        'Welche Basis?': 'Hangi taban?', 'Zinseszins': 'Bileşik faiz', 'Was wird gezeigt?': 'Ne gösteriliyor?',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'Üstel fonksiyonlar ve Euler sayısı e',
+        'im Exponenten $b$': 'üsteki $b$', 'Verschiebung $c$': 'öteleme $c$', 'Verzinsung': 'Faiz işletme',
+        'jährlich': 'yıllık', 'halbjährlich': 'altı aylık', 'vierteljährlich': 'üç aylık', 'monatlich': 'aylık', 'wöchentlich': 'haftalık',
+        'täglich': 'günlük', 'stündlich': 'saatlik', 'minütlich': 'dakikalık',
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     },
@@ -146,6 +152,22 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // efunktion (FOS 12, 2.1 and 4.2): the result lines (the phrases run after the rules, "(0 \mid 1)" is "(0, 1)" by then)
+        [' · Steigung in $(0, 1)$: $', ' · $(0, 1)$ noktasındaki eğim: $'],
+        ["<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f'(x) = f(x)$: Die Graphen von $f$ und $f'$ liegen aufeinander.",
+            "<b>Buldun!</b> $a = \\mathrm{e} \\approx 2{,}71828$ için eğim tam $1$'dir ve $f'(x) = f(x)$: $f$ ile $f'$ grafikleri üst üste çakışır."],
+        ["Die Ableitung ist $f'(x) = ", "Türev $f'(x) = "],
+        [" \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?", " \\cdot f(x)$, yani $f$'nin bir katı. Hangi taban için çarpan tam $1$ olur?"],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · $a = 0$ ya da $b = 0$ ise $f$ sabittir.'],
+        ['Schnittpunkt mit der $y$-Achse: $', '$y$ ekseniyle kesişim noktası: $'], [' · Nullstelle: ', ' · kök: '],
+        ['keine, denn $\\mathrm{e}^{bx} > 0$ kann nicht $', 'yok, çünkü $\\mathrm{e}^{bx} > 0$ ifadesi $'],
+        ['$: waagerechte Asymptote $y = ', '$: yatay asimptot $y = '],
+        ['Ein Euro, 100 % Zinsen im Jahr, ', 'Bir avro, yıllık %100 faiz, '], ['-mal $\\tfrac{', ' kez $\\tfrac{'],
+        // the frequency inside the sentence (a word only translates a whole label)
+        ['jährlich verzinst: ', 'yıllık işletilirse: '], ['halbjährlich verzinst: ', 'altı ayda bir işletilirse: '], ['vierteljährlich verzinst: ', 'üç ayda bir işletilirse: '], ['monatlich verzinst: ', 'aylık işletilirse: '],
+        ['wöchentlich verzinst: ', 'haftalık işletilirse: '], ['täglich verzinst: ', 'günlük işletilirse: '], ['stündlich verzinst: ', 'saatlik işletilirse: '], ['minütlich verzinst: ', 'dakikalık işletilirse: '],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
+            'Faiz ne kadar sık işletilirse birikim $\\mathrm{e} = 2{,}718281\\ldots$ sayısına o kadar yaklaşır, ama onu hiçbir zaman aşmaz: $'],
         // the cover of the start page (FOS 12), inside a longer string: a phrase
         ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
             'Kapak resmi: yerel maksimum noktası, büküm teğeti ve altında dikdörtgenlerle bir üstel eğri, asimptotlarıyla bir hiperbol ve uzayda vektörel çarpımıyla bir paralelkenar'],
@@ -175,6 +197,14 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // efunktion: "Für $x \to -\infty$ geht $f(x) \to 1$" → "$x \to -\infty$ için $f(x) \to 1$"
+        [/Für (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, '$1 için $2'],
+        // efunktion: "… kann nicht $0,5$ sein" → "… $0,5$ olamaz" (the beginning is a phrase)
+        [/(kann nicht \$[^$]*\$) sein/g, '$1 olamaz'],
+        // efunktion: "$f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." in one piece
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ her yerde kesin ' + (a === 'steigend' ? 'artan' : 'azalan') + ' bir fonksiyondur, çünkü $f\'(x)$ her zaman ' +
+                (b === 'positiv' ? 'pozitif' : 'negatif') + ' değer alır.'],
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     ]
