@@ -27,7 +27,7 @@ window.BuchTR && BuchTR.add('gy12lk', {
         'P liegt auf der Geraden.': 'P doğrunun üzerindedir.', 'Positiv: P liegt auf der Seite, in die $\\vec n_0$ zeigt.': 'Pozitif: P, $\\vec n_0$ vektörünün gösterdiği taraftadır.',
         'Negativ: P liegt auf der anderen Seite.': 'Negatif: P öbür taraftadır.',
         // rotation (lb3-4): Rotationskörper = dönel cisim, Kreisscheibe = disk
-        'Welcher Körper?': 'Hangi cisim?', 'Kreisscheiben $n$': 'Disk sayısı $n$', 'aus': 'kapalı',
+        'Ziehen zum Drehen': 'Döndürmek için sürükle', 'Welcher Körper?': 'Hangi cisim?', 'Kreisscheiben $n$': 'Disk sayısı $n$', 'aus': 'kapalı',
         'Rotationskörper im räumlichen Koordinatensystem, durch Ziehen drehbar': 'Uzay koordinat sisteminde dönel cisim, sürükleyerek döndürülebilir',
         'Schalte Kreisscheiben zu: Jede Scheibe hat das Volumen $\\pi \\, r^2 \\, \\Delta x$ mit $r = f(x)$.': 'Diskleri aç: Her diskin hacmi $r = f(x)$ olmak üzere $\\pi \\, r^2 \\, \\Delta x$ olur.',
         // abstand3d (lb7-2): Lotfußpunkt = dikme ayağı; the presets of mode gg are words of vektoren.js
