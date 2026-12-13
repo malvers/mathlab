@@ -226,6 +226,8 @@ window.BuchNL && BuchNL.add('gy8', {
             (m, a, b) => 'Gedraaid: $' + a + '$ keer · $E$ opgetreden: $' + b + '$ keer · relatieve frequentie '],
         // waage (js/buch-gleichungen.js, chapter 1.2): its parser takes × as well, so the example shows the Dutch lower-secondary sign
         [/<code>·2<\/code>/g, '<code>×2</code>'],
+        // ziffern8: the table of the dice reading (the words absolut/relativ of js/buch-nl/gy6.js are not loaded on these pages)
+        [/<th>Augenzahl<\/th>/g, '<th>Aantal ogen</th>'], [/<td>absolut<\/td>/g, '<td>absoluut</td>'], [/<td>relativ<\/td>/g, '<td>relatief</td>'],
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
         // book nl-17 mathe8-nl:
