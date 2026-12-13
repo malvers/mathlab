@@ -566,7 +566,37 @@ Terms the book adds go here.
 
 ## mathegy10-nl (GY 10, block nl-20)
 
-Terms the book adds go here.
+Heyting (nl-20, 13.12.2026). Level havo/vwo 4, notation of BGY 11 (mathe11-nl): points `P(2, 3)` / `(1; 2{,}5)`, intervals `[0, 2\pi]`,
+`\cdot` stays (upper secondary, no geometrie module), percent `30%`, money `€ 4` and „… euro” after a formula, Mehrwertsteuer = btw (the German
+19% stays, NL 21% named once). nl0 owner of exponential, folgen, komplex, trigonometrie (their helpers are general for OS 9/OS 10 and pruefung).
+- **Exponential functions:** `f(x) = b \cdot g^x` (beginwaarde b, groeifactor g); growth *processes* keep the widget letters of wachstumsmodell
+  (pruefung nl-24): `B_{n+1} = q \cdot B_n`, `B(t) = B_0 \cdot q^t`, linear `+ d`, begrensd `k`, grens `S`. Explizit = **direct** (directe formule),
+  rekursiv = recursief. Halbwertszeit / Verdopplungszeit = halveringstijd / verdubbelingstijd, letters `T_H`, `T_D` stay.
+- **Logarithms:** `\log` = base 10 (German `\lg`), `{}^{g}\!\log a` (German `\log_a b`), `\ln`; a rule in exponential nl0 and folgen nl0 also
+  handles a decimal base `\log_{1{,}03}`. Canvas labels `²log x`, `log x`, `½log x`. The page says once that German books write `\lg`, `\log_g a`.
+  Logarithmengesetze = rekenregels voor logaritmen, Basiswechsel = ander grondtal, logfunktion: grondtal `g`, shifts `d`, `e` stay.
+- **Sine:** `a + b\sin(c(x - d))` as BGY 11 (evenwichtsstand a, amplitude b, periode `2\pi/c`, beginpunt `(d, a)`), all page formulas reordered
+  (`h(t) = 27 + 25\sin(\tfrac{\pi}{10}(t - 5))`); Mittellage = evenwichtsstand (value) / evenwichtslijn (line), Bogenmaß = radialen, Gradmaß = graden.
+- **Triangles:** Sinussatz / Kosinussatz = sinusregel / cosinusregel, SSS/SWS/WSW/SSW/SWW/WWW = ZZZ/ZHZ/HZH/ZZH/ZHH/HHH (dreieckloeser words),
+  mehrdeutiger Fall = dubbelzinnig geval, Höhe = hoogtelijn, Umkreis = omgeschreven cirkel, Lösungsplan = oplosplan, Vermessung = landmeten,
+  Höhenwinkel = hoogtehoek, Standlinie = basislijn. Pyramid/cone letters stay (`h_s`, `s`, `G`, `M`, `O`, `V`): Seitenhöhe = apothema, Seitenkante =
+  opstaande ribbe, Mantellinie = apothema (as gleichungen.js), Grundkante = ribbe van het grondvlak, Neigungswinkel = hellingshoek, (halber)
+  Öffnungswinkel = (halve) tophoek. Area of a triangle keeps `A`.
+- **Stochastics:** Zufallsgröße = toevalsvariabele, Pfadregeln = productregel en somregel (route), Abzählen = tellen, Wappen/Zahl = kop/munt (K/M),
+  Urne = vaas (R/B), Erwartungswert = verwachtingswaarde, faires Spiel = eerlijk spel, Pasch = dubbel, Münzwette = muntweddenschap, Los = lot,
+  Kontostand = saldo, Nullfolge = nulrij (once „rij met limiet 0”).
+- **Functions:** Umkehrfunktion = inverse functie, umkehrbar = omkeerbaar, Waagerechten-Test = horizontale-lijntest, Verketten = samenstellen,
+  innere/äußere Funktion = binnenste/buitenste functie, Verknüpfen = combineren (widget: bewerking), Polstelle = pool, Funktionsklasse = soort functie,
+  Steckbrief = **profiel**, ganzrational / gebrochenrational = veeltermfunctie / gebroken functie, trigonometrisch = goniometrisch, Grundfunktion =
+  basisfunctie, Term = uitdrukking (gy8 word in the funktionsklassen table).
+- **Sequences:** Zahlenfolge = rij, Glied = term, arithmetisch / geometrisch = rekenkundig / meetkundig, Schranke = grens (onder-/bovengrens),
+  beschränkt = begrensd, Grenzwert = limiet, ε-Schlauch/Streifen = strook, Parameterdarstellung = parametervoorstelling, Halbachse = halve as.
+- **Interest:** as mathefos11-nl (rente, samengestelde interest, groeifactor `q`, looptijd, lineaire aflossing, annuïteit, aflossingsschema, contante
+  waarde, roodstand, vuistregel van 72); the German letters `K`, `Z`, `p` stay (said once); spreadsheet RMZ = BET.
+- **Complex numbers:** as mathefos11-nl (reële / imaginaire deel, modulus, argument, geconjugeerde, complexe vlak; „vlak van Gauss” said once).
+  Quadratic equations with the abc-formule: `D = b^2 - 4ac`, `x_{1,2} = \tfrac{-b \pm \sqrt{-D}\,\mathrm{i}}{2a}`, Vieta = som en product.
+  The widget quadkomplex keeps its sliders but shows `b`, `c` and the Dutch discriminant (four times the German `(p/2)^2 - q`, recomputed by a rule).
+- Lab names translated, „(in het Duits)”; Wahlbereich = keuzedeel (`k: 'K'`); Rechenschieber = rekenliniaal; Gerücht/Handyspiel in Altea stay.
 
 ## mathegy5-nl (GY 5, block nl-21)
 

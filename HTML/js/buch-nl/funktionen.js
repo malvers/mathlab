@@ -140,6 +140,8 @@ window.BuchNL && BuchNL.add('funktionen', {
         // book nl-18 mathe9-nl:
         // book nl-19 mathe10-nl:
         // book nl-20 mathegy10-nl:
+        // cover (chapter 4.4)
+        'Graphen der Grundfunktionen': 'Grafieken van de basisfuncties',
         // book nl-22 mathegy11lk-nl:
         // book nl-23 mathegy12lk-nl:
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):

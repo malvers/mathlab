@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 10 · Hoofdstuk 1.1 · Groei en exponentiële functies | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Lineair, exponentieel, begrensd, recursief en direct, parameters en regressie. Hoofdstuk 1.1 van het interactieve leerboek Wiskunde · Gymnasium 10: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 1.1 · LEERGEBIED 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 1.1 · LEERGEBIED 1 · AUGUSTUS · SEPTEMBER</p>
+            <h1>Groei en exponentiële functies</h1>
+            <p class="b-hero-lead">Een spaarvarken wordt week na week met hetzelfde bedrag gevuld, een bacteriecultuur groeit uur na uur met dezelfde <b>factor</b>,
+                een koud drankje komt steeds dichter bij de kamertemperatuur, zonder er ooit overheen te gaan. Je leert zulke processen te onderscheiden, ze <b>recursief</b> en
+                <b>direct</b> te beschrijven en meetgegevens te benaderen met een <b>exponentiële functie</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">3 LABS</span><span class="b-chip">DUURZAAMHEID</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["50*1.25^x","50+25*x"]' data-labels='["exponentieel","lineair"]' data-lat="[6.2,7.6]" data-x="-0.5,10.5" data-y="-20,520" data-xl="t" data-yl="B" data-h="240" data-aria="Lineaire en exponentiële groei met dezelfde beginwaarde"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li><b>lineaire</b>, <b>exponentiële</b>, <b>begrensde</b> en <b>logistische</b> groei herkennen aan tabellen en grafieken</li>
+                <li>groei- en vervalprocessen <b>recursief</b> en <b>direct</b> beschrijven, de groeifactor bepalen en uitleggen</li>
+                <li>rekenen met <b>halveringstijd</b> en <b>verdubbelingstijd</b></li>
+                <li>de invloed van de parameters in $f(x) = b \cdot g^x$ beschrijven en meetgegevens benaderen met <b>exponentiële regressie</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="210" data-ph="getal"><p class="b-q-text">Bereken $1{,}05 \cdot 200$.</p><div class="b-sol"><p>$210$, dus $200$ plus $5\%$.</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="euro"><p class="b-q-text">Een trui van € 80 wordt 25% goedkoper. Wat kost hij dan?</p><div class="b-sol"><p>$80 \cdot 0{,}75 = 60$ euro</p></div></div>
+            <div class="b-q" data-ans="32" data-ph="getal"><p class="b-q-text">Bereken $2^5$.</p><div class="b-sol"><p>$2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Met welke factor vermenigvuldig je bij een toename van 4%?</p><div class="b-mc"><button>$0{,}04$</button><button>$1{,}04$</button><button>$1{,}4$</button></div><div class="b-sol"><p>$100\% + 4\% = 104\% = 1{,}04$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HOE GROEIT WAT?</div>
+            <div class="b-text"><p>Vier meetreeksen, steeds met dezelfde tijdstap:</p>
+                <ul><li>A: 3, 7, 11, 15 · B: 3, 6, 12, 24 · C: 10, 15, 17,5, 18,75 · D: 1, 4, 9, 16</li>
+                    <li>Bereken de verschillen en de quotiënten van opeenvolgende waarden. Wat valt je op? Hoe gaat elke reeks verder?</li></ul></div>
+            <span class="b-pair">→ paragraaf 1</span>
+            <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INFECTIESIMULATIE</span><span class="b-lab-what">Verspreiding met een grens (in het Duits)</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET SCHAAKBORD</div>
+            <div class="b-text"><p>Op het eerste veld van een schaakbord leg je één graankorrel, op elk volgend veld twee keer zoveel als op het vorige.</p>
+                <ul><li>Hoeveel korrels liggen er op het 10e veld, hoeveel op het 64e?</li><li>Eén korrel weegt ongeveer 0,05 g. Na hoeveel velden ligt er in totaal een ton op het bord?</li></ul></div>
+            <span class="b-pair">→ paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DE THEE WORDT KOUD</div>
+            <div class="b-text"><p>Giet heet water in een kopje en meet 30 minuten lang om de 5 minuten de temperatuur.</p>
+                <ul><li>Daalt de temperatuur gelijkmatig? Bereken ook het verschil met de kamertemperatuur en neem daarvan de quotiënten.</li><li>Wanneer is de thee drinkbaar (ongeveer 60 °C)?</li></ul></div>
+            <span class="b-pair">→ paragraaf 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Groei- en vervalprocessen" data-toc-k="1" data-toc-short="1 Processen">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">1</span>Groei- en vervalprocessen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Meetreeks A uit de verkenning groeit bij elke stap met <b>4</b>, meetreeks B wordt bij elke stap <b>verdubbeld</b>.
+                Bij C wordt de toename steeds kleiner: 5, dan 2,5, dan 1,25. Het verschil met 20 halveert elke keer, de waarden komen steeds dichter bij 20.
+                D zijn de kwadraten: de verschillen en de quotiënten zijn allebei niet constant.</p></div></div>
+            <div class="b-text"><p>Veel processen kun je stap voor stap beschrijven: de nieuwe hoeveelheid $B_{n+1}$ ontstaat uit de oude hoeveelheid $B_n$.
+                <b>Hoe</b> dat gebeurt, bepaalt het groeimodel.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · GROEIMODELLEN</div>
+                <div class="b-text">
+                    <p><b>Lineair:</b> $B_{n+1} = B_n + d$. Bij elke stap komt er <b>hetzelfde bedrag</b> bij, de verschillen zijn constant.</p>
+                    <p><b>Exponentieel:</b> $B_{n+1} = q \cdot B_n$. Bij elke stap vermenigvuldig je met <b>dezelfde factor</b>, de quotiënten zijn constant.
+                        $q > 1$ betekent groei, $0 < q < 1$ verval. Bij een toename van $p\%$ is $q = 1 + \tfrac{p}{100}$, bij een afname van $p\%$ is $q = 1 - \tfrac{p}{100}$.</p>
+                    <p><b>Begrensd:</b> $B_{n+1} = B_n + k \cdot (S - B_n)$. De afstand tot de <b>grens</b> $S$ wordt bij elke stap een deel $k$ kleiner.</p>
+                    <p><b>Logistisch:</b> $B_{n+1} = B_n + k \cdot B_n \cdot (S - B_n)$. Eerst bijna exponentieel, daarna afgeremd door de grens.</p>
+                    <p>De <b>verdubbelingstijd</b> (bij groei) en de <b>halveringstijd</b> (bij verval) zijn bij het exponentiële model altijd even lang, hoe laat je ook begint.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Snelle test:</b> zijn de verschillen gelijk, dan is de groei lineair. Zijn de quotiënten gelijk, dan is ze exponentieel.</p>
+            <p class="b-note"><b>Onbegrensd of begrensd?</b> Lineaire en exponentiële groei gaan over elke grens heen. In de natuur stuit bijna elke groei vroeg of laat op een grens: ruimte, voedsel, kopers.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · VIER GROEIMODELLEN</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een model en verander de beginwaarde, de parameter en de grens. De punten zijn de hoeveelheden na elke stap.</p>
+        <div data-widget="wachstumsmodell"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · HET MODEL HERKENNEN</div>
+            <div class="b-text"><p>Een hoeveelheid wordt elk uur gemeten: 400, 340, 289, 245,65. Welk model past? Hoe groot is de hoeveelheid na het volgende uur?</p></div>
+            <div class="b-sol"><p>Verschillen: $-60$, $-51$, $-43{,}35$, niet constant. Quotiënten: $\tfrac{340}{400} = \tfrac{289}{340} = \tfrac{245{,}65}{289} = 0{,}85$.</p>
+                <p>Exponentiële afname met 15% per uur, dus <span class="b-res">$245{,}65 \cdot 0{,}85 \approx 208{,}80$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · BEGRENSDE GROEI</div>
+            <div class="b-text"><p>Een drankje komt met 6 °C uit de koelkast, de kamer is 22 °C. Per minuut wordt het verschil met de kamertemperatuur 15% kleiner. Hoe warm is het na 1, 2 en 10 minuten?</p></div>
+            <div class="b-sol"><p>$B_1 = 6 + 0{,}15 \cdot (22 - 6) = 8{,}4$, $\;B_2 = 8{,}4 + 0{,}15 \cdot 13{,}6 = 10{,}44$.</p>
+                <p>Het verschil $16$ wordt elke minuut met $0{,}85$ vermenigvuldigd: $B_n = 22 - 16 \cdot 0{,}85^n$, dus <span class="b-res">$B_{10} \approx 18{,}85$ °C</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Lineair, exponentieel of geen van beide? a) 5, 8, 11, 14 &nbsp; b) 2, 6, 18, 54 &nbsp; c) 100, 90, 81, 72,9 &nbsp; d) 1, 4, 9, 16</p></div>
+            <div class="b-sol"><p>a) lineair, $d = 3$ &nbsp; b) exponentieel, $q = 3$ &nbsp; c) exponentieel, $q = 0{,}9$ &nbsp; d) geen van beide: kwadraten</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>800 bacteriën vermenigvuldigen zich met 25% per uur. Hoeveel zijn het er na één, twee en drie uur?</p></div>
+            <div class="b-sol"><p>$q = 1{,}25$: 1000, 1250 en 1562,5, dus ongeveer 1563 bacteriën.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Jodium-131 heeft een halveringstijd van 8 dagen. Hoeveel is er van 120 mg na 8, 16, 24 en 40 dagen nog over?</p></div>
+            <div class="b-hint"><p>40 dagen zijn vijf halveringstijden.</p></div>
+            <div class="b-sol"><p>60 mg, 30 mg, 15 mg en $120 \cdot 0{,}5^5 = 3{,}75$ mg.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>In een meer is plaats voor hoogstens 1000 vissen. Er worden 200 uitgezet, per jaar wordt de afstand tot de grens 20% kleiner. Bereken de hoeveelheid na één en na twee jaar en geef een directe formule. Hoeveel vissen zijn het na vijf jaar?</p></div>
+            <div class="b-sol"><p>$B_1 = 200 + 0{,}2 \cdot 800 = 360$, $\;B_2 = 360 + 0{,}2 \cdot 640 = 488$. $\;B_n = 1000 - 800 \cdot 0{,}8^n$, $\;B_5 \approx 738$ vissen.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een waterlelie verdubbelt elke dag haar oppervlakte, na 30 dagen is de vijver helemaal bedekt. Wanneer was hij half bedekt, wanneer voor een kwart? Ongeveer wanneer was pas 1% bedekt?</p></div>
+            <div class="b-sol"><p>Half op dag 29, voor een kwart op dag 28. Op dag 23 is het $2^{-7} \approx 0{,}8\%$, op dag 24 $2^{-6} \approx 1{,}6\%$: <span class="b-res">tussen dag 23 en 24</span>. Van 1% tot helemaal vol duurt dus nog geen 7 dagen.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3" data-ph="q ="><p class="b-q-text">Hoe groot is de groeifactor van de rij 2, 6, 18, 54?</p><div class="b-sol"><p>$\tfrac62 = \tfrac{18}{6} = 3$</p></div></div>
+        <div class="b-q" data-ans="450" data-ph="getal"><p class="b-q-text">Een hoeveelheid van 500 neemt per stap met 10% af. Hoe groot is ze na één stap?</p><div class="b-sol"><p>$500 \cdot 0{,}9 = 450$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">De afstand tot een grens halveert bij elke stap. Welk model is dat?</p><div class="b-mc"><button>lineair</button><button>exponentieel</button><button>begrensd</button></div><div class="b-sol"><p>Begrensde groei met $k = 0{,}5$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Exponentiële functies en groei" data-toc-k="2" data-toc-short="2 Exponentieel">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">4 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Exponentiële functies en groei</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Op het schaakbord geldt recursief $a_1 = 1$ en $a_{n+1} = 2 \cdot a_n$. Wie het 64e veld wil weten, moet 63 keer verdubbelen.
+                Sneller gaat het <b>direct</b>: op veld $n$ liggen $a_n = 2^{n-1}$ korrels, op het 64e dus $2^{63} \approx 9{,}2 \cdot 10^{18}$.</p></div></div>
+            <div class="b-text"><p>De directe formule is een functie van de tijd: de exponent is de variabele. Zulke functies heten <b>exponentiële functies</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · EXPONENTIËLE GROEI</div>
+                <div class="b-text">
+                    <p>Een functie $f(x) = b \cdot g^x$ met $b \neq 0$, $g > 0$ en $g \neq 1$ heet een <b>exponentiële functie</b>.</p>
+                    <p>Exponentiële groei: <b>recursief</b> $B_{n+1} = q \cdot B_n$ met beginwaarde $B_0$ · <b>direct</b> $B(t) = B_0 \cdot q^t$</p>
+                    <p>De <b>groeifactor</b> vind je uit twee opeenvolgende waarden, $q = \tfrac{B(t + 1)}{B(t)}$, of over $n$ stappen: $q = \sqrt[n]{\tfrac{B_n}{B_0}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Let op:</b> 3% per jaar is na tien jaar niet 30%, maar $1{,}03^{10} \approx 1{,}344$, dus ruim 34%. Over de toenames krijg je zelf ook weer rente.</p>
+            <p class="b-note"><b>Recursief of direct?</b> Recursief is ideaal voor een spreadsheet (<code>=B2*1,03</code>), direct voor één waarde ver in de toekomst.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · LINEAIR TEGEN EXPONENTIEEL</div>
+        <p class="b-help" style="margin:0 0 12px">In het begin ligt de rechte lijn vaak voor. Maak de periode langer en kijk wie er aan het eind wint.</p>
+        <div data-widget="wachstum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · DE DIRECTE FORMULE OPSTELLEN</div>
+            <div class="b-text"><p>Een stad heeft 48.000 inwoners en groeit met 1,5% per jaar. Hoeveel inwoners zijn het na 10 jaar? Wanneer is het aantal verdubbeld?</p></div>
+            <div class="b-sol"><p>$E(t) = 48\,000 \cdot 1{,}015^t$, dus $E(10) \approx 55\,706$.</p>
+                <p>Proberen: $1{,}015^{46} \approx 1{,}98$ en $1{,}015^{47} \approx 2{,}01$. Verdubbeld na <span class="b-res">ongeveer 47 jaar</span>. In hoofdstuk 4.2 lukt dat zonder proberen.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · DE FACTOR UIT TWEE WAARDEN</div>
+            <div class="b-text"><p>Een spaartegoed groeit met samengestelde interest in 5 jaar van € 2000 tot € 2433,31. Welk rentepercentage hoort daarbij?</p></div>
+            <div class="b-sol"><p>$q^5 = \tfrac{2433{,}31}{2000} \approx 1{,}2167$, dus $q = \sqrt[5]{1{,}2167} \approx 1{,}04$.</p>
+                <p>Het rentepercentage is <span class="b-res">4% per jaar</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef de groeifactor: a) +7% &nbsp; b) −12% &nbsp; c) +100% &nbsp; d) −0,5%</p></div>
+            <div class="b-sol"><p>a) $1{,}07$ &nbsp; b) $0{,}88$ &nbsp; c) $2$ &nbsp; d) $0{,}995$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Schrijf direct en bereken $B_4$: a) $B_0 = 50$, $B_{n+1} = 1{,}2 \cdot B_n$ &nbsp; b) $B_0 = 3000$, $B_{n+1} = 0{,}75 \cdot B_n$</p></div>
+            <div class="b-sol"><p>a) $B_n = 50 \cdot 1{,}2^n$, $B_4 = 103{,}68$ &nbsp; b) $B_n = 3000 \cdot 0{,}75^n$, $B_4 \approx 949{,}22$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Schaakbord: hoeveel korrels liggen er op het 10e en op het 20e veld? Hoeveel zijn het er op het hele bord?</p></div>
+            <div class="b-hint"><p>$1 + 2 + 4 + \ldots + 2^{63}$ is 1 kleiner dan de volgende macht van 2.</p></div>
+            <div class="b-sol"><p>$2^9 = 512$, $2^{19} = 524\,288$. In totaal $2^{64} - 1 \approx 1{,}8 \cdot 10^{19}$ korrels, bij 0,05 g per korrel bijna 1000 miljard ton.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een smartphone van € 900 verliest per jaar 30% van zijn waarde. Hoeveel is hij na 3 jaar waard? Na hoeveel jaar is hij minder dan € 100 waard?</p></div>
+            <div class="b-sol"><p>$900 \cdot 0{,}7^3 = 308{,}70$ euro. $900 \cdot 0{,}7^6 \approx 105{,}88$ euro en $900 \cdot 0{,}7^7 \approx 74{,}12$ euro: na <span class="b-res">7 jaar</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Wereldwijde ontwikkeling:</b> in 1960 leefden er ongeveer 3,0 miljard mensen op aarde, in 2020 ongeveer 7,8 miljard. Bepaal de gemiddelde jaarlijkse groeifactor. Wat zou er bij dezelfde groei uitkomen voor 2050?</p></div>
+            <div class="b-sol"><p>$q = \sqrt[60]{\tfrac{7{,}8}{3{,}0}} \approx 1{,}016$, dus ongeveer 1,6% per jaar. $7{,}8 \cdot 1{,}016^{30} \approx 12{,}6$ miljard.
+                De Verenigde Naties verwachten voor 2050 ongeveer 9,7 miljard (World Population Prospects 2022), omdat de geboortecijfers dalen: de groei is al lang niet meer exponentieel.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="0,88" data-ph="q ="><p class="b-q-text">Welke factor hoort bij een afname van 12%?</p><div class="b-sol"><p>$1 - 0{,}12 = 0{,}88$</p></div></div>
+        <div class="b-q" data-ans="72" data-ph="getal"><p class="b-q-text">$B(t) = 50 \cdot 1{,}2^t$. Bereken $B(2)$.</p><div class="b-sol"><p>$50 \cdot 1{,}44 = 72$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$B_0 = 3000$ en $B_{n+1} = 0{,}75 \cdot B_n$. Welke directe formule klopt?</p><div class="b-mc"><button>$B_n = 3000 - 0{,}75n$</button><button>$B_n = 3000 \cdot 0{,}75^n$</button><button>$B_n = 0{,}75 \cdot 3000^n$</button></div><div class="b-sol"><p>De beginwaarde staat voor de macht, de factor is het grondtal.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Parameters en regressie" data-toc-k="3" data-toc-short="3 Regressie">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">MET HULPMIDDELEN · 4 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Parameters en regressie</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij de thee uit de verkenning daalt de temperatuur eerst snel en later langzaam. Het <b>verschil</b> met de kamertemperatuur van 20 °C
+                wordt daarentegen om de 5 minuten met bijna dezelfde factor kleiner, ongeveer $0{,}77$. Dat is exponentieel verval, en een regressie levert de passende functie.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · DE PARAMETERS VAN f(x) = b · g<sup>x</sup></div>
+                <div class="b-text">
+                    <p>$b = f(0)$ is de <b>beginwaarde</b>, de grafiek snijdt de $y$-as in $(0, b)$. $g$ is de <b>groeifactor</b> per stap: $g > 1$ stijgend, $0 < g < 1$ dalend.</p>
+                    <p>De $x$-as is <b>horizontale asymptoot</b>. Bij $f(x) = b \cdot g^x + c$ is dat de lijn $y = c$. De grafieken van $g^x$ en $\left(\tfrac1g\right)^x$ zijn elkaars spiegelbeeld in de $y$-as.</p>
+                    <p>Door twee punten $(x_1, y_1)$ en $(x_2, y_2)$: $g^{x_2 - x_1} = \tfrac{y_2}{y_1}$, daarna $b = \tfrac{y_1}{g^{x_1}}$.</p>
+                    <p><b>Exponentiële regressie</b> met de GR of het CAS: die vindt $b$ en $g$ zo dat de kromme zo goed mogelijk bij alle meetwaarden past. Controleer eerst: zijn de quotiënten ongeveer constant?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <div class="b-box b-widget" style="margin:0 0 12px; padding:10px">
+                <div data-widget="graph" data-fns='["2^x","0.5^x","3*2^x"]' data-labels='["2ˣ","0,5ˣ","3·2ˣ"]' data-lat="[1.75,-2.6,0.55]" data-x="-3.5,3.5" data-y="-0.5,7" data-h="200" data-aria="De grafieken van 2 tot de macht x, 0,5 tot de macht x en 3 keer 2 tot de macht x"></div>
+            </div>
+            <p class="b-note"><b>Grenzen van het model:</b> een regressie beschrijft de meetwaarden. Ver buiten de meetwaarden (extrapolatie) kan ze er flink naast zitten.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · REGRESSIE</div>
+        <p class="b-help" style="margin:0 0 12px">Kies „Afkoelen” of „Wereldbevolking” en vergelijk de modellen. Je kunt de meetpunten verschuiven.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · DOOR TWEE PUNTEN</div>
+            <div class="b-text"><p>De grafiek van $f(x) = b \cdot g^x$ gaat door $P(1, 6)$ en $Q(3, 24)$. Bepaal $b$ en $g$.</p></div>
+            <div class="b-sol"><p>$\tfrac{b \cdot g^3}{b \cdot g^1} = g^2 = \tfrac{24}{6} = 4$, dus $g = 2$ (het grondtal is positief). $b = \tfrac{6}{2} = 3$.</p>
+                <p><span class="b-res">$f(x) = 3 \cdot 2^x$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · THEE MET DE GR</div>
+            <div class="b-text"><p>Het temperatuurverschil met de kamertemperatuur (20 °C), om de 5 minuten: 70, 55, 42, 33, 25, 19, 15 graden. Wanneer is de thee 60 °C?</p></div>
+            <div class="b-sol"><p>Exponentiële regressie: $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$, dus $T(t) \approx 20 + 70{,}7 \cdot 0{,}949^t$.</p>
+                <p>60 °C betekent $\Delta T = 40$. Proberen of in de grafiek: <span class="b-res">na ongeveer 11 minuten</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Geef het snijpunt met de $y$-as en de asymptoot. Stijgt of daalt de grafiek? a) $2^x$ &nbsp; b) $0{,}5^x$ &nbsp; c) $3 \cdot 2^x$ &nbsp; d) $2^x - 1$</p></div>
+            <div class="b-sol"><p>a) $(0, 1)$, $y = 0$, stijgt &nbsp; b) $(0, 1)$, $y = 0$, daalt &nbsp; c) $(0, 3)$, $y = 0$, stijgt &nbsp; d) $(0, 0)$, $y = -1$, stijgt</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een exponentiële grafiek gaat door $(0, 5)$ en $(1, 15)$. Wat is de functie?</p></div>
+            <div class="b-sol"><p>$b = 5$, $g = \tfrac{15}{5} = 3$: $f(x) = 5 \cdot 3^x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bepaal $f(x) = b \cdot g^x$ door a) $(2, 12)$ en $(4, 48)$ &nbsp; b) $(1, 80)$ en $(3, 20)$.</p></div>
+            <div class="b-sol"><p>a) $g^2 = 4$, $g = 2$, $b = \tfrac{12}{4} = 3$: $f(x) = 3 \cdot 2^x$ &nbsp; b) $g^2 = \tfrac14$, $g = 0{,}5$, $b = 160$: $f(x) = 160 \cdot 0{,}5^x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een app heeft in de eerste maanden 12, 18, 27, 41, 61 en 91 duizend gebruikers. Controleer met quotiënten of exponentiële groei past, en bepaal met de GR een regressiefunctie.</p></div>
+            <div class="b-sol"><p>Quotiënten: $1{,}5$, $1{,}5$, $1{,}52$, $1{,}49$, $1{,}49$, bijna constant. Regressie: $f(t) \approx 12{,}0 \cdot 1{,}50^t$ (maanden vanaf de start, in duizendtallen).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>De exponentiële regressie van de wereldbevolking van 1950 tot 2020 (in het interactieve onderdeel: „Wereldbevolking”) voorspelt voor 2050 ongeveer 13,7 miljard. Vergelijk dat met de prognose van de Verenigde Naties van ongeveer 9,7 miljard en noem redenen voor het verschil.</p></div>
+            <div class="b-sol"><p>De regressie zet de groei van ongeveer 1,7% per jaar onveranderd voort. In werkelijkheid daalt het groeipercentage al sinds de jaren 60 (minder kinderen per vrouw). Een begrensd of logistisch model past op lange termijn beter. <b>Extrapoleren is riskant.</b></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3" data-ph="g ="><p class="b-q-text">$f(x) = b \cdot g^x$ gaat door $(0, 5)$ en $(1, 15)$. Hoe groot is $g$?</p><div class="b-sol"><p>$g = \tfrac{15}{5} = 3$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="f(3) ="><p class="b-q-text">Bereken $f(3)$ voor $f(x) = 160 \cdot 0{,}5^x$.</p><div class="b-sol"><p>$160 \cdot \tfrac18 = 20$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Welke horizontale asymptoot heeft $f(x) = 2^x + 3$?</p><div class="b-mc"><button>$y = 0$</button><button>$y = 2$</button><button>$y = 3$</button></div><div class="b-sol"><p>De hele grafiek is 3 omhoog geschoven.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Koolstof-14 heeft een halveringstijd van 5730 jaar. Hoeveel procent van de oorspronkelijke C-14 is na 11.460 en na 17.190 jaar nog aanwezig?</p></div>
+            <div class="b-sol"><p>Twee halveringstijden: 25%. Drie halveringstijden: 12,5%.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met klas 9:</b> laat met de rekenregels voor machten zien dat $0{,}5^x = 2^{-x}$. Wat volgt daaruit voor de grafieken van $2^x$ en $0{,}5^x$?</p></div>
+            <div class="b-sol"><p>$0{,}5^x = \left(2^{-1}\right)^x = 2^{-x}$. De grafiek van $0{,}5^x$ ontstaat uit die van $2^x$ als je $x$ vervangt door $-x$: spiegelen in de $y$-as.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een nieuwe game voor de smartphone kan in Altea, een klein stadje in Spanje, hoogstens 20.000 mensen bereiken. In het begin speelt niemand hem, per week komt er 30% bij van wie nog ontbreekt. Bereken de eerste drie weken. Na hoeveel weken speelt minstens 90%?</p></div>
+            <div class="b-sol"><p>6000, 10.200, 13.140. $B_n = 20\,000 - 20\,000 \cdot 0{,}7^n$. 90% betekent $0{,}7^n \leq 0{,}1$: $0{,}7^6 \approx 0{,}118$, $0{,}7^7 \approx 0{,}082$, dus na <span class="b-res">7 weken</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Een gerucht op een school met 800 leerlingen: in het begin kennen 10 leerlingen het, logistisch model met $k = 0{,}0008$. Maak een tabel (spreadsheet: <code>=B2+0,0008*B2*(800-B2)</code>). Vanaf welke dag kent meer dan de helft het?</p></div>
+            <div class="b-sol"><p>16,32 · 26,55 · 42,98 · 69,01 · 109,37 · 169,79 · 255,40 · 366,67 · 493,78 … Op <span class="b-res">dag 9</span> zijn het er ongeveer 494, dus meer dan 400. Daarna groeit het aantal steeds langzamer naar 800.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: De grenzen aan de groei" data-toc-k="X" data-toc-short="Grenzen">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">DUURZAME ONTWIKKELING</span></div>
+    <h2>De grenzen aan de groei</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>In 1972 verscheen in opdracht van de Club van Rome een rapport waarover de hele wereld discussieerde: „The Limits to Growth”, in het Nederlands „De grenzen aan de groei”. Een team rond Donella en Dennis Meadows
+                aan het Massachusetts Institute of Technology had met een computermodel doorgerekend hoe de bevolking, de industriële productie, de voedselproductie,
+                de grondstoffen en de vervuiling samen groeien.</p>
+            <p>De kernboodschap is wiskunde: exponentiële groei in een begrensde wereld botst op een grens, en wel <b>plotseling</b>. Het boek legt dat uit met
+                de waterlelie uit opgave 5: wie wacht tot de halve vijver bedekt is, heeft nog maar één dag. Of de groei dan zacht overgaat in begrensde groei
+                of over de grens heen schiet en instort, hangt ervan af hoe vroeg men bijstuurt.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Donella H. Meadows, Dennis L. Meadows, Jørgen Randers, William W. Behrens III: „The Limits to Growth”, Universe Books, New York 1972. Nederlandse vertaling: „De grenzen aan de groei”, 1972.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>LINEAIR EN EXPONENTIEEL</h4><p>Lineair: gelijke verschillen, $B_{n+1} = B_n + d$. Exponentieel: gelijke quotiënten, $B_{n+1} = q \cdot B_n$.</p></div>
+        <div><p>5, 8, 11, 14: $d = 3$ · 2, 6, 18, 54: $q = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>BEGRENSD EN LOGISTISCH</h4><p>De afstand tot de grens $S$ wordt kleiner: $B_{n+1} = B_n + k(S - B_n)$. Logistisch: $B_{n+1} = B_n + k B_n (S - B_n)$.</p></div>
+        <div><p>$B_n = 22 - 16 \cdot 0{,}85^n$: het drankje nadert 22 °C</p></div></div>
+    <div class="b-rueck"><div><h4>DIRECT</h4><p>$B(t) = B_0 \cdot q^t$ met $q = 1 \pm \tfrac{p}{100}$. Halveringstijd en verdubbelingstijd zijn constant.</p></div>
+        <div><p>$48\,000 \cdot 1{,}015^{10} \approx 55\,706$</p></div></div>
+    <div class="b-rueck"><div><h4>PARAMETERS</h4><p>$f(x) = b \cdot g^x$: $b = f(0)$, $g$ de groeifactor per stap, asymptoot $y = 0$ (bij $+ c$: $y = c$).</p></div>
+        <div><p>door $(1, 6)$ en $(3, 24)$: $f(x) = 3 \cdot 2^x$</p></div></div>
+    <div class="b-rueck"><div><h4>REGRESSIE</h4><p>Eerst de quotiënten controleren, dan met de GR passend maken. Voorzichtig met extrapoleren.</p></div>
+        <div><p>Thee: $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="1,07" data-ph="q ="><p class="b-q-text">Welke groeifactor hoort bij een toename van 7%?</p><div class="b-sol"><p>$1 + 0{,}07 = 1{,}07$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="mg"><p class="b-q-text">120 mg, halveringstijd 8 dagen. Hoeveel is er na 24 dagen over?</p><div class="b-sol"><p>Drie halveringstijden: $120 \cdot \tfrac18 = 15$ mg</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Welke rij is exponentieel?</p><div class="b-mc"><button>100, 90, 81, 72,9</button><button>5, 8, 11, 14</button><button>1, 4, 9, 16</button></div><div class="b-sol"><p>Constant quotiënt $0{,}9$ (exponentiële afname).</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="308,70" data-tol="0.01" data-ph="euro"><p class="b-q-text">€ 900 verliest per jaar 30% van de waarde. Hoeveel euro is het na 3 jaar?</p><div class="b-sol"><p>$900 \cdot 0{,}7^3 = 308{,}70$ euro</p></div></div>
+            <div class="b-q" data-ans="738" data-tol="1" data-ph="vissen"><p class="b-q-text">$B_n = 1000 - 800 \cdot 0{,}8^n$. Hoeveel vissen zijn het na 5 jaar (afgerond)?</p><div class="b-sol"><p>$1000 - 800 \cdot 0{,}32768 \approx 738$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="procent"><p class="b-q-text">€ 2000 groeit in 5 jaar met samengestelde interest tot € 2433,31. Hoeveel procent rente krijg je per jaar?</p><div class="b-sol"><p>$\sqrt[5]{1{,}2167} \approx 1{,}04$: 4%</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MACHTEN-LAB</span><span class="b-lab-what">Exponenten en groei (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">INFECTIESIMULATIE</span><span class="b-lab-what">Verspreiding tot aan de grens (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="fibonacci" href="../../fibonacci.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FIBONACCI-LAB</span><span class="b-lab-what">Organische groei, de gulden snede (in het Duits)</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 10 · leergebied 1, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-nl/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-nl/exponential.js"></script>
+</body>
+</html>

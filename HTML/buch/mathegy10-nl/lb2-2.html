@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiskunde GY 10 · Hoofdstuk 2.2 · Verwachtingswaarde en eerlijke spellen | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Verwachtingswaarde, variantie en standaardafwijking, eerlijke en oneerlijke spellen. Hoofdstuk 2.2 van het interactieve leerboek Wiskunde · Gymnasium 10: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">WISKUNDE · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Hoofdstuk"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Inhoud van het hoofdstuk">
+        <p class="b-toc-title">HOOFDSTUK 2.2 · LEERGEBIED 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Introductie" data-toc-k="I" data-toc-short="Introductie" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">HOOFDSTUK 2.2 · LEERGEBIED 2 · NOVEMBER</p>
+            <h1>Verwachtingswaarde en eerlijke spellen</h1>
+            <p class="b-hero-lead">Is een lot de moeite waard? Wat verdient een verzekering? Hoe leg je op het schoolfeest de inzet en de prijzen vast? De <b>verwachtingswaarde</b> zegt
+                wat een toevalsvariabele op lange termijn gemiddeld oplevert, de <b>standaardafwijking</b> hoe sterk ze daarbij schommelt. Met allebei beoordeel je spellen,
+                weddenschappen en risico's en zie je waarom kansspelen nooit <b>eerlijk</b> zijn.</p>
+            <div class="b-chips"><span class="b-chip">8 LESUREN</span><span class="b-chip">3 PARAGRAFEN</span><span class="b-chip">3 LABS</span><span class="b-chip">RISICO</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="10" data-p="0.5" data-lo="5" data-hi="5" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">DIT LEER JE IN DIT HOOFDSTUK</div>
+            <div class="b-text"><ul>
+                <li>de <b>verwachtingswaarde</b> van een toevalsvariabele berekenen en uitleggen als gemiddelde op lange termijn</li>
+                <li>de <b>variantie</b> en de <b>standaardafwijking</b> berekenen en gebruiken als maat voor het risico</li>
+                <li>spellen controleren op <b>eerlijkheid</b> en inzet en uitbetaling beoordelen met de verwachtingswaarde</li>
+                <li>uitspraken als „waarschijnlijk” of „30% kans op regen” goed begrijpen</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">CHECK-IN: KUN JE DIT AL?</div>
+            <div class="b-q" data-ans="5" data-ph="getal"><p class="b-q-text">Bereken het gemiddelde van 2, 4 en 9.</p><div class="b-sol"><p>$\tfrac{2 + 4 + 9}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="1/6" data-ph="breuk"><p class="b-q-text">Twee dobbelstenen: hoe groot is de kans op de som 7?</p><div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$</p></div></div>
+            <div class="b-q" data-ans="2,5" data-ph="getal"><p class="b-q-text">Bereken $3 \cdot \tfrac16 + 6 \cdot \tfrac13$.</p><div class="b-sol"><p>$0{,}5 + 2 = 2{,}5$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Je zet € 2 in en krijgt € 5 uitbetaald. Hoe groot is je winst?</p><div class="b-mc"><button>€ 3</button><button>€ 5</button><button>€ 7</button></div><div class="b-sol"><p>Winst = uitbetaling − inzet $= 5 - 2 = 3$ euro</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Verkenningen" data-toc-k="V" data-toc-short="Verkenningen">
+    <div class="b-band"><span class="b-band-tag">VERKENNINGEN</span><span class="b-band-sub">OM TE BEGINNEN · IN GROEPJES</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">GEMIDDELD</div>
+            <div class="b-text"><p>Gooi 60 keer met een dobbelsteen en bereken na 10, 20, 40 en 60 worpen het gemiddelde van alle aantallen ogen.</p>
+                <ul><li>Naar welk getal gaat het gemiddelde? Kun je dat van tevoren uitrekenen?</li></ul></div>
+            <span class="b-pair">→ paragraaf 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TWEE SPELLEN, HETZELFDE GEMIDDELDE</div>
+            <div class="b-text"><p>Spel A: inzet € 1, een munt beslist of jullie € 2 of niets terugkrijgen. Spel B: inzet € 1, met kans $\tfrac{1}{100}$ krijg je € 100.</p>
+                <ul><li>Laat zien dat jullie bij allebei op lange termijn niets winnen en niets verliezen.</li><li>Welk spel zouden jullie spelen? Wat is het verschil tussen de twee?</li></ul></div>
+            <span class="b-pair">→ paragraaf 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HET SCHOOLFEEST</div>
+            <div class="b-text"><p>Jullie klas plant een kraam met een dobbelspel.</p>
+                <ul><li>Hoe leggen jullie de inzet en de prijzen vast, zodat de klassenkas er beter van wordt, maar het spel toch leuk blijft?</li><li>Hoeveel verdienen jullie ongeveer bij 300 spellen?</li></ul></div>
+            <span class="b-pair">→ paragraaf 3</span>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HET DOBBELSPEL</span><span class="b-lab-what">Vijf van negen wint (in het Duits)</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="De verwachtingswaarde" data-toc-k="1" data-toc-short="1 Verwachting">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 1</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">1</span>De verwachtingswaarde</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bij 600 worpen komt elk aantal ogen ongeveer 100 keer voor. De som is dan ongeveer $100 \cdot (1 + 2 + \ldots + 6) = 2100$, het gemiddelde $\tfrac{2100}{600} = 3{,}5$.
+                Hetzelfde volgt direct uit de kansen: $1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \ldots + 6 \cdot \tfrac16 = 3{,}5$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · VERWACHTINGSWAARDE</div>
+                <div class="b-text">
+                    <p>Neemt $X$ de waarden $x_1, \ldots, x_n$ aan, dan heet $$E(X) = \mu = x_1 \cdot P(X = x_1) + x_2 \cdot P(X = x_2) + \ldots + x_n \cdot P(X = x_n)$$ de <b>verwachtingswaarde</b> van $X$.</p>
+                    <p>Dat is het gemiddelde waar de uitkomsten van veel herhalingen naartoe gaan. Het hoeft geen mogelijke waarde te zijn: niemand gooit een 3,5.</p>
+                    <p>Zijn alle waarden even waarschijnlijk, dan is $E(X)$ het gewone gemiddelde van de waarden, zoals in klas 9.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Een tabel helpt:</b> de waarden $x_i$ in een rij, de kansen eronder, dan de producten $x_i \cdot P(X = x_i)$ en hun som.</p>
+            <p class="b-note"><b>Winst of uitbetaling?</b> Maak altijd duidelijk wat $X$ is. Winst = uitbetaling − inzet.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · TOEVALSVARIABELE EN VERWACHTINGSWAARDE</div>
+        <p class="b-help" style="margin:0 0 12px">Kies een toevalsvariabele, lees de verwachtingswaarde af en speel dan duizend keer: het gemiddelde komt er steeds dichter bij.</p>
+        <div data-widget="zufallsgroesse"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 1 · HET RAD VAN FORTUIN</div>
+            <div class="b-text"><p>Inzet € 1. Met kans $\tfrac12$ krijg je niets terug, met kans $\tfrac14$ je inzet, met kans $\tfrac14$ € 5. Bereken de verwachtingswaarde van de winst $X$.</p></div>
+            <div class="b-sol"><p>$E(X) = (-1) \cdot \tfrac12 + 0 \cdot \tfrac14 + 4 \cdot \tfrac14 = -0{,}5 + 1 = 0{,}5$</p>
+                <p>Gemiddeld <span class="b-res">win je 50 cent per spel</span>. Voor de exploitant is dat verlies.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 2 · DE TOMBOLA</div>
+            <div class="b-text"><p>1000 loten van € 1: één hoofdprijs van € 500, tien prijzen van € 20, honderd van € 2, de rest zijn nieten. Wat is een lot waard?</p></div>
+            <div class="b-sol"><p>Verwachte uitbetaling: $500 \cdot \tfrac{1}{1000} + 20 \cdot \tfrac{10}{1000} + 2 \cdot \tfrac{100}{1000} = 0{,}5 + 0{,}2 + 0{,}2 = 0{,}9$ euro.</p>
+                <p>Verwachte winst: <span class="b-res">$0{,}9 - 1 = -0{,}10$ euro</span> per lot. De tombola houdt aan alle loten samen € 100 over.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bereken de verwachtingswaarde: a) het aantal ogen van een dobbelsteen &nbsp; b) het aantal keer kop bij drie munten</p></div>
+            <div class="b-sol"><p>a) $3{,}5$ &nbsp; b) $0 \cdot \tfrac18 + 1 \cdot \tfrac38 + 2 \cdot \tfrac38 + 3 \cdot \tfrac18 = 1{,}5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ neemt de waarden 0, 1, 2, 3 aan met de kansen 0,1; 0,3; 0,4; 0,2. Bereken $E(X)$.</p></div>
+            <div class="b-sol"><p>$0 + 0{,}3 + 0{,}8 + 0{,}6 = 1{,}7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Een fietsverzekering kost € 60 per jaar. Met kans 4% wordt de fiets gestolen (vergoeding € 800), met kans 10% is er schade van € 150. Wat verdient de verzekeraar gemiddeld aan één polis?</p></div>
+            <div class="b-sol"><p>Verwachte uitbetaling $0{,}04 \cdot 800 + 0{,}1 \cdot 150 = 32 + 15 = 47$ euro. De verzekeraar verdient gemiddeld <span class="b-res">€ 13</span> per polis (en betaalt daar ook zijn kosten van).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Chuck-a-luck</b> (in het interactieve onderdeel): inzet € 1 op een getal, drie dobbelstenen. Voor elke dobbelsteen met jouw getal krijg je € 1 winst, anders ben je de inzet kwijt. De kansen op 0, 1, 2, 3 treffers zijn $\tfrac{125}{216}$, $\tfrac{75}{216}$, $\tfrac{15}{216}$, $\tfrac{1}{216}$. Bereken de verwachtingswaarde van de winst.</p></div>
+            <div class="b-sol"><p>$E(X) = \tfrac{-125 + 75 + 2 \cdot 15 + 3 \cdot 1}{216} = -\tfrac{17}{216} \approx -0{,}079$ euro. Je verliest gemiddeld bijna 8 cent per spel, hoewel het er op het eerste gezicht goed uitziet.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hoe hoog zou de hoofdprijs van de tombola uit voorbeeld 2 moeten zijn, zodat de verwachte winst van een lot precies € 0 is?</p></div>
+            <div class="b-sol"><p>$\tfrac{a + 200 + 200}{1000} = 1 \Rightarrow a = 600$ euro</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="3,5" data-ph="E(X) ="><p class="b-q-text">Hoe groot is de verwachtingswaarde van het aantal ogen van een dobbelsteen?</p><div class="b-sol"><p>$\tfrac{1 + 2 + \ldots + 6}{6} = 3{,}5$</p></div></div>
+        <div class="b-q" data-ans="1,7" data-ph="E(X) ="><p class="b-q-text">Waarden 0, 1, 2, 3 met 0,1; 0,3; 0,4; 0,2. Bereken $E(X)$.</p><div class="b-sol"><p>$1{,}7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">De winst $X$ van een spel heeft $E(X) = -0{,}5$ euro. Wat betekent dat?</p><div class="b-mc"><button>Elk spel kost precies 50 cent.</button><button>Op lange termijn verlies je gemiddeld 50 cent per spel.</button><button>Je verliest de helft van de spellen.</button></div><div class="b-sol"><p>De verwachtingswaarde is een gemiddelde op lange termijn.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Variantie en standaardafwijking" data-toc-k="2" data-toc-short="2 Spreiding">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 2</span><span class="b-band-sub">2 LESUREN</span></div>
+    <h2><span class="b-no">2</span>Variantie en standaardafwijking</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>De twee spellen uit de verkenning hebben dezelfde verwachtingswaarde, € 0. Bij de muntweddenschap ben je na elk spel € 1 rijker of armer.
+                Bij het lot verlies je bijna altijd een euro en win je heel zelden heel veel. De waarden <b>spreiden</b> verschillend sterk rond de verwachtingswaarde.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · VARIANTIE EN STANDAARDAFWIJKING</div>
+                <div class="b-text">
+                    <p><b>Variantie:</b> $V(X) = (x_1 - \mu)^2 \cdot P(X = x_1) + \ldots + (x_n - \mu)^2 \cdot P(X = x_n)$, de gemiddelde kwadratische afwijking van de verwachtingswaarde.</p>
+                    <p><b>Standaardafwijking:</b> $\sigma = \sqrt{V(X)}$. Die heeft dezelfde eenheid als $X$.</p>
+                    <p>Kleine $\sigma$: de waarden liggen dicht bij $\mu$. Grote $\sigma$: sterke schommelingen, dus een groot <b>risico</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Waarom kwadrateren?</b> Afwijkingen naar boven en naar beneden zouden elkaar anders opheffen: de som van $(x_i - \mu) \cdot P(X = x_i)$ is altijd 0.</p>
+            <p class="b-note"><b>Klas 9:</b> bij gegevens was er de standaardafwijking van een dataset. Hier gaat het om kansen in plaats van frequenties.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HETZELFDE GEMIDDELDE, ANDER RISICO</div>
+        <p class="b-help" style="margin:0 0 12px">Acht mensen spelen elk honderd rondes. Kies het spel en vergelijk hoe ver hun saldo's uit elkaar lopen.</p>
+        <div data-widget="spielstreuung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 3 · MUNTWEDDENSCHAP EN LOT</div>
+            <div class="b-text"><p>Bereken $\sigma$ voor de twee spellen uit de verkenning.</p></div>
+            <div class="b-sol"><p>Muntweddenschap, $\mu = 0$: $V = 1^2 \cdot \tfrac12 + (-1)^2 \cdot \tfrac12 = 1$, $\sigma = 1$ euro.</p>
+                <p>Lot, $\mu = 0$: $V = 99^2 \cdot 0{,}01 + (-1)^2 \cdot 0{,}99 = 99$, <span class="b-res">$\sigma \approx 9{,}95$ euro</span>, bijna tien keer zoveel.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 4 · DE DOBBELSTEEN</div>
+            <div class="b-text"><p>Bereken de variantie en de standaardafwijking van het aantal ogen van een dobbelsteen.</p></div>
+            <div class="b-sol"><p>$\mu = 3{,}5$. Afwijkingen $\pm 2{,}5$, $\pm 1{,}5$, $\pm 0{,}5$, elk twee keer: $V = \tfrac{2 \cdot (6{,}25 + 2{,}25 + 0{,}25)}{6} = \tfrac{17{,}5}{6} \approx 2{,}92$.</p>
+                <p><span class="b-res">$\sigma \approx 1{,}71$</span></p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Rad van fortuin uit voorbeeld 1: winsten $-1$, $0$, $4$ met $\tfrac12$, $\tfrac14$, $\tfrac14$ en $\mu = 0{,}5$. Bereken $V(X)$ en $\sigma$.</p></div>
+            <div class="b-sol"><p>$V = (-1{,}5)^2 \cdot \tfrac12 + (-0{,}5)^2 \cdot \tfrac14 + 3{,}5^2 \cdot \tfrac14 = 1{,}125 + 0{,}0625 + 3{,}0625 = 4{,}25$, $\sigma \approx 2{,}06$ euro</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Belegging A levert zeker 2% rente op. Belegging B levert met kans $\tfrac12$ 12% op en met kans $\tfrac12$ een verlies van 8%. Vergelijk de verwachtingswaarde en de standaardafwijking.</p></div>
+            <div class="b-sol"><p>Allebei hebben ze de verwachtingswaarde 2%. $\sigma_A = 0$, $\sigma_B = 10$ procentpunten: B is riskanter.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Drie munten, $X$ = aantal keer kop, $\mu = 1{,}5$. Bereken $V(X)$ en $\sigma$.</p></div>
+            <div class="b-sol"><p>$V = 2{,}25 \cdot \tfrac18 + 0{,}25 \cdot \tfrac38 + 0{,}25 \cdot \tfrac38 + 2{,}25 \cdot \tfrac18 = \tfrac68 = 0{,}75$, $\sigma \approx 0{,}87$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Spel 1 betaalt het aantal ogen van een dobbelsteen uit in euro's. Spel 2 betaalt bij een zes € 21, anders niets. Laat zien dat beide dezelfde verwachtingswaarde hebben, en vergelijk de standaardafwijkingen.</p></div>
+            <div class="b-sol"><p>Allebei $3{,}5$ euro. $\sigma_1 \approx 1{,}71$ euro, $\sigma_2 = \sqrt{17{,}5^2 \cdot \tfrac16 + 3{,}5^2 \cdot \tfrac56} = \sqrt{61{,}25} \approx 7{,}83$ euro.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bij de muntweddenschap (± € 1) worden alle bedragen a) met € 2 verhoogd, b) verdubbeld. Hoe veranderen de verwachtingswaarde en de standaardafwijking? Leg het algemeen uit.</p></div>
+            <div class="b-sol"><p>a) Waarden 3 en 1: $\mu = 2$, $\sigma = 1$. Verschuiven verandert $\mu$, maar niet de afstanden. &nbsp; b) Waarden 2 en −2: $\mu = 0$, $\sigma = 2$. Met de factor worden ook alle afstanden en dus $\sigma$ verdubbeld.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1" data-ph="V(X) ="><p class="b-q-text">Muntweddenschap met winst $+1$ of $-1$ euro, elk met kans $\tfrac12$. Hoe groot is de variantie?</p><div class="b-sol"><p>$1 \cdot \tfrac12 + 1 \cdot \tfrac12 = 1$</p></div></div>
+        <div class="b-q" data-ans="9,95" data-tol="0.01" data-ph="σ in €"><p class="b-q-text">Winst € 99 met kans 0,01 en −€ 1 met kans 0,99. Bereken $\sigma$ (twee decimalen).</p><div class="b-sol"><p>$\sqrt{99} \approx 9{,}95$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Twee spellen hebben dezelfde verwachtingswaarde, spel B de grotere standaardafwijking. Dan …</p><div class="b-mc"><button>win je bij B gemiddeld meer.</button><button>is B eerlijker.</button><button>schommelen de uitkomsten bij B sterker.</button></div><div class="b-sol"><p>$\sigma$ meet de spreiding, dus het risico.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Eerlijke en oneerlijke spellen" data-toc-k="3" data-toc-short="3 Eerlijk">
+    <div class="b-band"><span class="b-band-tag">PARAGRAAF 3</span><span class="b-band-sub">3 LESUREN</span></div>
+    <h2><span class="b-no">3</span>Eerlijke en oneerlijke spellen</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Een dobbelspel: inzet € 1, bij een zes krijg je € 5 terug. Dat klinkt royaal, maar dat is het niet: met kans $\tfrac16$ win je € 4, met kans $\tfrac56$ verlies je € 1.
+                $E(X) = 4 \cdot \tfrac16 - 1 \cdot \tfrac56 = -\tfrac16$, gemiddeld dus ongeveer 17 cent verlies per spel. Eerlijk zou een uitbetaling van € 6 zijn.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ONTHOUD · EERLIJKE SPELLEN</div>
+                <div class="b-text">
+                    <p>Een spel heet <b>eerlijk</b> als de verwachtingswaarde van de winst nul is: $E(\text{winst}) = 0$, dat is hetzelfde als $E(\text{uitbetaling}) = \text{inzet}$.</p>
+                    <p>$E(\text{winst}) < 0$: <b>ongunstig</b> voor de speler, de aanbieder verdient. $E(\text{winst}) > 0$: gunstig voor de spelers.</p>
+                    <p>De <b>eerlijke inzet</b> is de verwachte uitbetaling.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Kansspelen</b> als de lotto, roulette of gokautomaten zijn nooit eerlijk. De aanbieder leeft van de negatieve verwachtingswaarde, en die wordt bij veel spellen heel betrouwbaar werkelijkheid.</p>
+            <p class="b-note"><b>„70% kans op regen”</b> betekent: op ongeveer 7 van de 10 dagen met deze voorspelling regent het. Eén droge dag maakt de voorspelling niet fout.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">INTERACTIEF · HET SPEL VOOR HET SCHOOLFEEST</div>
+        <div data-widget="fairesspiel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 5 · DE EERLIJKE INZET BEPALEN</div>
+            <div class="b-text"><p>Bij het spel op het schoolfeest levert dubbel € 6 op, de som van de ogen 7 levert € 3 op. Welke inzet is eerlijk? Welke inzet heeft de klas nodig voor 50 cent winst per spel?</p></div>
+            <div class="b-sol"><p>Dubbel en som 7 hebben elk kans $\tfrac16$. $E(\text{uitbetaling}) = 6 \cdot \tfrac16 + 3 \cdot \tfrac16 = 1{,}50$ euro: eerlijke inzet € 1,50.</p>
+                <p>Voor 50 cent per spel: <span class="b-res">inzet € 2</span>. Bij 300 spellen verdient de klas gemiddeld € 150.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">VOORBEELD 6 · ROULETTE</div>
+            <div class="b-text"><p>Bij roulette zijn er 37 vakken (0 tot en met 36). Wie € 1 op een getal zet en wint, krijgt zijn inzet terug plus € 35. Bereken de verwachtingswaarde van de winst.</p></div>
+            <div class="b-sol"><p>$E(X) = 35 \cdot \tfrac{1}{37} + (-1) \cdot \tfrac{36}{37} = -\tfrac{1}{37} \approx -0{,}027$ euro</p>
+                <p>Het casino houdt <span class="b-res">gemiddeld 2,7%</span> van alle inzetten. De nul maakt het verschil.</p></div>
+        </div>
+    </div>
+
+    <h3>OPGAVEN</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Inzet € 2. Bij kop krijg je € 4 terug, bij munt niets. Is het spel eerlijk?</p></div>
+            <div class="b-sol"><p>$E(\text{winst}) = 2 \cdot \tfrac12 + (-2) \cdot \tfrac12 = 0$: eerlijk.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een rad van fortuin heeft vier even grote vakken met de uitbetalingen € 0, € 0, € 1 en € 5. Welke inzet is eerlijk?</p></div>
+            <div class="b-sol"><p>$\tfrac{0 + 0 + 1 + 5}{4} = 1{,}50$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bij een rad van fortuin krijg je met kans $\tfrac12$ niets, met kans $\tfrac13$ je inzet van € 2 terug en met kans $\tfrac16$ het bedrag $a$. Voor welke $a$ is het spel eerlijk?</p></div>
+            <div class="b-sol"><p>$0 \cdot \tfrac12 + 2 \cdot \tfrac13 + a \cdot \tfrac16 = 2 \Rightarrow \tfrac{a}{6} = \tfrac43 \Rightarrow a = 8$ euro</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Op 10 dagen met de voorspelling „70% kans op regen” heeft het op 8 dagen geregend. Was de voorspelling slecht? Wat zou je moeten controleren om een weersvoorspelling te beoordelen?</p></div>
+            <div class="b-sol"><p>Nee. Verwacht zijn ongeveer 7 van de 10, 8 valt binnen het toeval. Beoordelen kan alleen over veel dagen: regent het op ongeveer 70% van alle dagen met „70%”, dan is ze goed.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Je gooit hoogstens drie keer met een munt, tot er kop komt. Kop bij de 1e worp levert € 2 op, bij de 2e worp € 4, bij de 3e worp € 8, drie keer munt levert niets op. Welke inzet is eerlijk?</p></div>
+            <div class="b-sol"><p>$2 \cdot \tfrac12 + 4 \cdot \tfrac14 + 8 \cdot \tfrac18 = 1 + 1 + 1 = 3$ euro. Elke extra toegestane worp zou de eerlijke inzet met € 1 verhogen, zie de excursie.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">TEST JEZELF!</div>
+        <div class="b-q" data-ans="1,5" data-ph="euro"><p class="b-q-text">Vier even grote vakken met € 0, € 0, € 1, € 5. Welke inzet is eerlijk?</p><div class="b-sol"><p>$1{,}50$ euro</p></div></div>
+        <div class="b-q" data-ans="-1/6" data-ph="breuk"><p class="b-q-text">Inzet € 1, bij een zes € 5 terug. Hoe groot is de verwachte winst in euro?</p><div class="b-sol"><p>$4 \cdot \tfrac16 - 1 \cdot \tfrac56 = -\tfrac16$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Bij roulette is de verwachtingswaarde van de winst negatief. Dat betekent …</p><div class="b-mc"><button>het is op den duur ongunstig voor de spelers.</button><button>je verliest elk spel.</button><button>het is eerlijk als je maar vaak genoeg speelt.</button></div><div class="b-sol"><p>Hoe vaker je speelt, des te zekerder verlies je gemiddeld 2,7% van de inzetten.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Herhalen · verdiepen · verbinden" data-toc-k="H" data-toc-short="Oefenen">
+    <div class="b-band"><span class="b-band-tag">HERHALEN · VERDIEPEN · VERBINDEN</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Een loterij verkoopt 500 loten van € 2: één prijs van € 200, vier van € 50, twintig van € 10. Bereken de verwachte winst van een lot en het overschot van de loterij.</p></div>
+            <div class="b-sol"><p>Verwachte uitbetaling $\tfrac{200 + 200 + 200}{500} = 1{,}20$ euro, verwachte winst $-0{,}80$ euro. Overschot: $1000 - 600 = 400$ euro.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Verbinden met hoofdstuk 2.1:</b> bij een toets met 5 vragen met elk 4 antwoorden wordt alles gegokt. Voor een goed antwoord krijg je een punt, voor een fout antwoord gaat er een derde punt af. Welke score is te verwachten?</p></div>
+            <div class="b-sol"><p>Per vraag: $1 \cdot \tfrac14 - \tfrac13 \cdot \tfrac34 = 0$. In totaal 0 punten: gokken loont bij deze aftrek gemiddeld niet.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Twee eerlijke dobbelspellen met inzet € 1: A betaalt bij een even aantal ogen € 2, B betaalt alleen bij een zes € 6. Bereken steeds $\sigma$ van de winst. Welk spel past bij een voorzichtig persoon?</p></div>
+            <div class="b-sol"><p>A: winsten $\pm 1$, $\sigma = 1$ euro. B: winst € 5 met kans $\tfrac16$, $-1$ euro met kans $\tfrac56$, $\sigma = \sqrt{25 \cdot \tfrac16 + 1 \cdot \tfrac56} = \sqrt5 \approx 2{,}24$ euro. A is minder riskant.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bedenk zelf een dobbelspel voor het schoolfeest met twee dobbelstenen en twee prijsniveaus, waarbij de klas gemiddeld 30 cent per spel verdient en minstens elk vierde spel iets wint. Onderbouw met kansen en de verwachtingswaarde.</p></div>
+            <div class="b-sol"><p>Bijvoorbeeld: inzet € 2, dubbel ($\tfrac16$) levert € 6 op, de som 7 ($\tfrac16$) levert € 4,20 op. Kans op een prijs $\tfrac13$, verwachte uitbetaling $\tfrac{6 + 4{,}20}{6} = 1{,}70$ euro, de klas verdient gemiddeld 30 cent per spel. Andere oplossingen zijn mogelijk.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Excursie: De Sint-Petersburgparadox" data-toc-k="X" data-toc-short="Petersburg">
+    <div class="b-band"><span class="b-band-tag">EXCURSIE</span><span class="b-band-sub">EEN BEROEMDE PARADOX</span></div>
+    <h2>De Sint-Petersburgparadox</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Neem het muntspel uit opgave 15 en sta <b>willekeurig veel</b> worpen toe: kop bij de $k$-de worp levert $2^k$ euro op. Elke mogelijke afloop draagt dan € 1 bij aan de verwachtingswaarde,
+                $2 \cdot \tfrac12 + 4 \cdot \tfrac14 + 8 \cdot \tfrac18 + \ldots = 1 + 1 + 1 + \ldots$, en deze som groeit boven elke grens uit. De eerlijke inzet zou dus oneindig groot zijn.
+                Toch zou bijna niemand meer dan een paar euro voor dit spel betalen.</p>
+            <p>Daniel Bernoulli publiceerde in 1738 in Sint-Petersburg een verklaring: een euro meer is voor iemand die al veel heeft minder waard dan voor iemand die weinig heeft.
+                Hij stelde voor om niet het geldbedrag, maar het <b>nut</b> ervan te middelen, en hij mat het nut met de logaritme van het vermogen. De logaritme leer je kennen in hoofdstuk 4.1.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Bron:</b> Daniel Bernoulli: „Specimen theoriae novae de mensura sortis”, Commentarii Academiae Scientiarum Imperialis Petropolitanae 5 (1738), p. 175–192.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Samenvatting" data-toc-k="S" data-toc-short="Samenvatting">
+    <div class="b-band"><span class="b-band-tag">SAMENVATTING</span><span class="b-band-sub">HET BELANGRIJKSTE IN ÉÉN OOGOPSLAG</span></div>
+    <div class="b-rueck"><div><h4>VERWACHTINGSWAARDE</h4><p>$E(X) = \sum x_i \cdot P(X = x_i)$, het gemiddelde op lange termijn.</p></div>
+        <div><p>Dobbelsteen: $E(X) = 3{,}5$ · tombola: $-0{,}10$ euro per lot</p></div></div>
+    <div class="b-rueck"><div><h4>VARIANTIE</h4><p>$V(X) = \sum (x_i - \mu)^2 \cdot P(X = x_i)$</p></div>
+        <div><p>Dobbelsteen: $V(X) = \tfrac{17{,}5}{6} \approx 2{,}92$</p></div></div>
+    <div class="b-rueck"><div><h4>STANDAARDAFWIJKING</h4><p>$\sigma = \sqrt{V(X)}$, in de eenheid van $X$. Een maat voor het risico.</p></div>
+        <div><p>Muntweddenschap $\sigma = 1$ euro, lot $\sigma \approx 9{,}95$ euro</p></div></div>
+    <div class="b-rueck"><div><h4>EERLIJK SPEL</h4><p>$E(\text{winst}) = 0$, dus verwachte uitbetaling gelijk aan de inzet.</p></div>
+        <div><p>Dubbel € 6, som 7 € 3: eerlijke inzet € 1,50</p></div></div>
+    <div class="b-rueck"><div><h4>ONEERLIJK</h4><p>$E(\text{winst}) < 0$: de aanbieder verdient op den duur.</p></div>
+        <div><p>Roulette: $-\tfrac{1}{37} \approx -2{,}7\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Toets" data-toc-k="T" data-toc-short="Toets">
+    <div class="b-band"><span class="b-band-tag">TOETS</span><span class="b-band-sub">TWEE RONDES · METEEN FEEDBACK</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">RONDE 1 · ZONDER HULPMIDDELEN</div>
+            <div class="b-q" data-ans="1,5" data-ph="E(X) ="><p class="b-q-text">Drie munten, $X$ = aantal keer kop. Hoe groot is $E(X)$?</p><div class="b-sol"><p>$\tfrac{0 + 3 + 6 + 3}{8} = 1{,}5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Inzet € 2, bij kop € 4 terug, bij munt niets. Het spel is …</p><div class="b-mc"><button>ongunstig voor de spelers.</button><button>eerlijk.</button><button>gunstig voor de spelers.</button></div><div class="b-sol"><p>$E(\text{winst}) = 0$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="V(X) ="><p class="b-q-text">Winst $+1$ of $-1$ euro met elk kans $\tfrac12$. Hoe groot is $V(X)$?</p><div class="b-sol"><p>$1$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">RONDE 2 · MET HULPMIDDELEN</div>
+            <div class="b-q" data-ans="47" data-ph="euro"><p class="b-q-text">Met kans 4% wordt € 800 uitbetaald, met kans 10% € 150. Hoe groot is de verwachte uitbetaling in euro?</p><div class="b-sol"><p>$32 + 15 = 47$ euro</p></div></div>
+            <div class="b-q" data-ans="1,71" data-tol="0.01" data-ph="σ ="><p class="b-q-text">Bereken de standaardafwijking van het aantal ogen van een dobbelsteen (twee decimalen).</p><div class="b-sol"><p>$\sqrt{\tfrac{17{,}5}{6}} \approx 1{,}71$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="euro"><p class="b-q-text">Inzet € 2. Met kans $\tfrac12$ niets, met kans $\tfrac13$ de inzet terug, met kans $\tfrac16$ het bedrag $a$. Voor welke $a$ is het spel eerlijk?</p><div class="b-sol"><p>$a = 8$ euro</p></div></div>
+        </div>
+    </div>
+    <h3>MEER OEFENEN ONLINE</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">HET DOBBELSPEL</span><span class="b-lab-what">Winstkansen doorrekenen (in het Duits)</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BORD VAN GALTON</span><span class="b-lab-what">Gemiddelde en spreiding zien (in het Duits)</span></span></a>
+        <a class="b-lab" href="../mathe12-nl/lb1-2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BOEK BGY 12 · TOEVALSVARIABELEN</span><span class="b-lab-what">Meer opgaven over verwachtingswaarde en σ</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Wiskunde, Gymnasium klas 10 · leergebied 2, volgens het Saksische leerplan wiskunde van het Gymnasium.</p>
+    <p>Alle teksten, opgaven en afbeeldingen zijn eigen materiaal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-nl.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-nl/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-nl/spiele.js"></script>
+</body>
+</html>
