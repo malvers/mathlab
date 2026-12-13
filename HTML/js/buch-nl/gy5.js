@@ -105,6 +105,19 @@ window.BuchNL && BuchNL.add('gy5', {
         'Muster-Werkstatt': 'Patronenwerkplaats',
         'Tippe auf Kästchen, um sie zu färben. Die gespiegelten Kästchen färben sich von selbst mit.':
             'Tik op hokjes om ze te kleuren. De gespiegelde hokjes kleuren vanzelf mee.',
+        // rechteck5: oppervlakte A en omtrek u (the German letters stay, said once on the page), splitsen of aanvullen
+        'Zusammengesetzte Figur': 'Samengestelde figuur', 'Figur': 'Figuur', 'Zerlegen': 'Splitsen', 'Ergänzen': 'Aanvullen', 'Weg': 'Manier',
+        'Zieh an der Ecke. Ein Kästchen ist 1 cm lang und 1 cm breit, also 1 cm² groß.': 'Sleep aan het hoekpunt. Een hokje is 1 cm lang en 1 cm breed, dus 1 cm² groot.',
+        'Ein Quadrat: alle vier Seiten gleich lang.': 'Een vierkant: alle vier de zijden even lang.',
+        'Zerlegen in zwei Rechtecke:': 'Splitsen in twee rechthoeken:',
+        'Zum großen Rechteck ergänzen und das fehlende Stück abziehen:': 'Aanvullen tot een grote rechthoek en het ontbrekende stuk aftrekken:',
+        'Erstaunlich: Der Umfang ist so groß wie beim ganzen Rechteck, weil die Stufe genauso lang ist wie die fehlenden Seiten.':
+            'Verrassend: de omtrek is even groot als bij de hele rechthoek, omdat de trede net zo lang is als de ontbrekende zijden.',
+        // einheiten5: de trap van de eenheden (lengte, massa, tijd, oppervlakte, inhoud); the day stays d
+        'Länge': 'Lengte', 'Masse': 'Massa', 'Zeit': 'Tijd', 'Fläche': 'Oppervlakte', 'Volumen': 'Inhoud', 'Größe': 'Grootheid',
+        'Wert': 'Waarde', 'von Einheit': 'van eenheid', 'in Einheit': 'naar eenheid',
+        'Bitte eine Zahl eingeben, zum Beispiel 3,5.': 'Typ een getal, bijvoorbeeld 3,5.',
+        'Gleiche Einheit, nichts zu tun.': 'Dezelfde eenheid, niets te doen.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -154,6 +167,13 @@ window.BuchNL && BuchNL.add('gy5', {
         ['Spiegelachse ', 'Spiegelas '], ['schräg durch ', 'schuin door '],
         ['Tipp: Ist die Figur umgeklappt, ist es eine Spiegelung. Zeigen alle Seiten in dieselbe Richtung wie vorher, ist es eine Verschiebung.',
             'Tip: is de figuur omgeklapt, dan is het een spiegeling. Wijzen alle zijden dezelfde kant op als eerst, dan is het een verschuiving.'],
+        // einheiten5
+        ['Rechnung: ', 'Berekening: '],
+        ['Treppe hinunter zur kleineren Einheit: Die Maßzahl wird größer, man <b>multipliziert</b>.', 'De trap af naar de kleinere eenheid: het getal wordt groter, je <b>vermenigvuldigt</b>.'],
+        ['Treppe hinauf zur größeren Einheit: Die Maßzahl wird kleiner, man <b>dividiert</b>.', 'De trap op naar de grotere eenheid: het getal wordt kleiner, je <b>deelt</b>.'],
+        ['Bei Flächen ist die Umrechnungszahl immer 100.', 'Bij oppervlaktematen is het omrekengetal altijd 100.'],
+        ['Bei Volumen ist die Umrechnungszahl immer 1000.', 'Bij inhoudsmaten is het omrekengetal altijd 1000.'],
+        ['Achtung: Bei der Zeit gibt es keine Zehnerschritte.', 'Let op: bij tijd zijn er geen stappen van 10.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -193,6 +213,8 @@ window.BuchNL && BuchNL.add('gy5', {
         // points in the plain text of the widgets (koord5, spiegel5): A(2 | 1) → A(2, 1), with a decimal comma A(1,5; 2), as Dutch
         // schools write them (the TeX points $P(2 \mid 3)$ are the rule of js/buch-nl.js)
         [/\(([-−]?\d+(?:,\d+)?) \| ([-−]?\d+(?:,\d+)?)\)/g, (m, x, y) => '(' + x + (/,/.test(x + y) ? '; ' : ', ') + y + ')'],
+        // × also after a unit ("5 cm · 4 cm" in rechteck5) and at the start of a label ("· 1000" on the steps of einheiten5)
+        [/(\d (?:mm|cm|dm|m|km)[²³]?) · (?=\d)/g, '$1 × '], [/(<text[^>]*>)· (?=\d)/g, '$1× '],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-21 mathegy5-nl:
@@ -256,5 +278,13 @@ window.BuchNL && BuchNL.add('gy5', {
             ({ 'Spiegelung': 'spiegeling', 'Verschiebung': 'verschuiving', 'Drehung': 'draaiing' })[k] + '.'],
         // symmetrie5: the colours
         [/^Farbe (\d)$/, 'Kleur $1'],
+        // rechteck5: the rows of unit squares, the total, the aria label
+        [/Das ist 1 Reihe mit (\d+) Kästchen\./, (m, k) => 'Dat is 1 rij met ' + k + (k === '1' ? ' hokje.' : ' hokjes.')],
+        [/Das sind (\d+) Reihen mit je (\d+) Kästchen\./, (m, r, k) => 'Dat zijn ' + r + ' rijen met elk ' + k + (k === '1' ? ' hokje.' : ' hokjes.')],
+        [/<p>Zusammen (\d+) cm²/, '<p>Samen $1 cm²'],
+        [/^Rechteck aus (\d+) Einheitsquadraten$/, (m, n) => 'Rechthoek van ' + n + (n === '1' ? ' eenheidsvierkantje' : ' eenheidsvierkantjes')],
+        // einheiten5: the aria label of the stairs
+        [/^Einheitentreppe (Länge|Masse|Zeit|Fläche|Volumen)$/, (m, k) => 'Trap van de eenheden voor ' +
+            ({ 'Länge': 'lengte', 'Masse': 'massa', 'Zeit': 'tijd', 'Fläche': 'oppervlakte', 'Volumen': 'inhoud' })[k]],
     ]
 });
