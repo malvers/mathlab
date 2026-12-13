@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 12 · Bölüm 7.3 · Uzaklıklar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Nokta ile nokta, dikme ayağı, noktanın düzleme uzaklığı, Hesse normal biçimi, uygulamalar. Bölüm 7.3, etkileşimli ders kitabı Matematik · Gymnasium 12: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 7.3 · ÖĞRENME ALANI 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 7.3 · ÖĞRENME ALANI 7 · OCAK</p>
+            <h1>Uzaklıklar</h1>
+            <p class="b-hero-lead">Bir piramit tabanının ne kadar üstünde yükselir, bir anten çatının ne kadar üstüne çıkar, bir dron evin duvarına ne zaman ulaşır?
+                Hepsi <b>uzaklık</b> sorularıdır. İki nokta arasındaki uzaklığı hesaplayacak, <b>dikme doğrusuyla</b> bir düzlemin en yakın noktasını bulacak ve
+                kısa yol olarak <b>Hesse normal biçimini</b> kullanacaksın. Sonunda mimarlık ve teknikten gelen problemler için kendi çözüm planlarını kuracaksın.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">3 ETKİLEŞİMLİ ARAÇ</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>iki nokta arasındaki uzaklığı</b> birleştiren vektörün uzunluğu olarak hesaplamak</li>
+                <li><b>dikme doğrusuyla</b> <b>dikme ayağını</b> ve bir noktanın bir düzleme uzaklığını bulmak</li>
+                <li>normal vektörlü <b>uzaklık formülünü</b> uygulamak ve bir noktanın düzlemin hangi tarafında olduğunu anlamak</li>
+                <li><b>cisimlerde</b> ve uygulamalarda uzaklıkları ve açıları bir çözüm planıyla hesaplamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="5" data-ph="Uzunluk"><p class="b-q-text">$(3, 4, 0)$ vektörünün uzunluğu nedir?</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="|n| ="><p class="b-q-text">$2x + y + 2z = 6$ düzleminin normal vektörünün uzunluğu nedir?</p><div class="b-sol"><p>$\sqrt{4 + 1 + 4}$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="t ="><p class="b-q-text">$15 + 9t = 6$ denklemini çöz.</p><div class="b-sol"><p>$9t = -9$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Bir noktadan bir düzleme en kısa bağlantı …</p><div class="b-mc"><button>düzleme diktir.</button><button>düzleme paralel uzanır.</button><button>her zaman orijinden geçer.</button></div><div class="b-sol"><p>Dikme</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ODANIN ÇAPRAZINDAN</div>
+            <div class="b-text"><p>Bir oda $5$ m uzunluğunda, $4$ m genişliğinde ve $3$ m yüksekliğinde. Bir köşeyi orijine yerleştirin.</p>
+                <ul><li>Karşıdaki üst köşe ne kadar uzaktadır? Pisagor teoremiyle iki kez hesaplayın.</li><li>Herhangi iki nokta arasındaki uzaklık için bir formül yazın.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">DUVARA EN KISA YOL</div>
+            <div class="b-text"><p>Bir sinek $P(4, 3, 2)$ noktasında duruyor, bir cam levha $E\colon 2x + y + 2z = 6$ düzleminde.</p>
+                <ul><li>Levhaya en kısa yoldan ulaşmak için hangi yönde uçar?</li><li>Bu yönde bir doğru kurun ve onu $E$ ile kesiştirin.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">PİRAMİT NE KADAR YÜKSEK?</div>
+            <div class="b-text"><p>Bir piramidin $(3, 0, 0)$, $(0, 3, 0)$ ve $(0, 0, 3)$ noktalarından geçen eğik bir tabanı var, tepe köşesi orijinde.</p>
+                <ul><li>Burada piramidin yüksekliği nedir? Nasıl hesaplanabilir?</li><li>Sonucunuzu $\tfrac16 \cdot 3 \cdot 3 \cdot 3$ hacmiyle kontrol edin.</li></ul></div>
+            <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CİSİMLER</span><span class="b-lab-what">Çokyüzlüler, açınımlar ve formülleri</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Nokta ile nokta, nokta ile düzlem" data-toc-k="1" data-toc-short="1 Uzaklıklar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Noktalar arasındaki ve noktadan düzleme uzaklıklar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>İki nokta arasındaki uzaklık, onları birleştiren vektörün uzunluğudur. Bir $P$ noktasının bir düzleme ne kadar uzak olduğu sorusu daha zordur:
+                Düzlemin sonsuz sayıda noktası vardır. En yakını <b>dikme ayağı</b> $F$'dir, çünkü en kısa bağlantı düzleme diktir, yani normal vektör doğrultusunda uzanır.</p></div></div>
+            <div class="b-text"><p>$P$'den geçen ve doğrultu vektörü $\vec n$ olan <b>dikme doğrusu</b> kurulur ve düzlemle kesiştirilir. Kesişim noktasının $t$ parametresi uzaklığı da hemen verir:
+                $d = |t| \cdot |\vec n|$. Hesap birleştirilirse dikme ayağına hiç gerek duymayan bir formül ortaya çıkar.
+                Mutlak değerin içindeki ifadenin işareti ayrıca noktanın düzlemin hangi tarafında olduğunu gösterir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · UZAKLIKLAR</div>
+                <div class="b-text">
+                    <p><b>Nokta ile nokta:</b> $d(P, Q) = |\vec{PQ}| = \sqrt{(q_1 - p_1)^2 + (q_2 - p_2)^2 + (q_3 - p_3)^2}$</p>
+                    <p>$P$'nin $E\colon \vec n \cdot \vec x = d$ üzerindeki <b>dikme ayağı</b>: $\vec x = \vec p + t \cdot \vec n$ dikme doğrusunu $E$'de yerine koy, $t$'yi bul, $F$'yi hesapla.</p>
+                    <p><b>Uzaklık formülü:</b> $d(P, E) = \dfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$ · $\vec n \cdot \vec p - d$'nin işareti aynıysa: düzlemin aynı tarafı.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesse normal biçimi:</b> Koordinat denklemi $|\vec n|$'ye bölünürse, yani $\tfrac{1}{|\vec n|}(\vec n \cdot \vec x - d) = 0$ olursa, bir nokta yerine konunca doğrudan işaretli uzaklığı elde edilir.</p>
+            <p class="b-note">Aynı $\vec n$'ye sahip <b>paralel düzlemler</b>: $d = \tfrac{|d_1 - d_2|}{|\vec n|}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · NOKTALAR VE UZAKLIKLARI</div>
+        <p class="b-help" style="margin:0 0 12px">İki nokta, onları birleştiren vektör, bu vektörün uzunluğu ve orta nokta. Sürüklemek koordinat sistemini döndürür.</p>
+        <div data-widget="raum3d" data-mode="punkte"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÜZLEME DİKME</div>
+        <p class="b-help" style="margin:0 0 12px">Düzlemi ve noktayı gir: Araç dikme doğrusunu kurar, $F$ dikme ayağını ve uzaklığı iki yoldan bulur. Yansıma noktasına 8.1. bölümde ihtiyacın olacak.</p>
+        <div data-widget="lot3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ NOKTA</div>
+            <div class="b-text"><p>$A(2, -1, 3)$ ile $B(4, 1, 4)$ birbirinden ne kadar uzaktır ve doğru parçasının orta noktası nerededir?</p></div>
+            <div class="b-sol"><p>$\vec{AB} = (2, 2, 1)$, $|\vec{AB}| = \sqrt{4 + 4 + 1} = 3$.</p>
+                <p><span class="b-res">$d = 3$, $M(3;\ 0;\ 3{,}5)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · DİKME AYAĞI VE UZAKLIK</div>
+            <div class="b-text"><p>$P(4, 3, 2)$ noktasının $E\colon 2x + y + 2z = 6$ üzerindeki dikme ayağını ve uzaklığı bul.</p></div>
+            <div class="b-sol"><p>Dikme doğrusu $(4 + 2t, 3 + t, 2 + 2t)$, $E$'de: $15 + 9t = 6$, $t = -1$, yani $F(2, 2, 0)$.</p>
+                <p><span class="b-res">$d = |t| \cdot |\vec n| = 3$</span>. Formülle kontrol: $\tfrac{|15 - 6|}{3} = 3$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzaklıkları hesapla: a) $(1, 2, 3)$ ile $(3, 4, 4)$ &nbsp; b) $(2, 3, 6)$'nın orijine uzaklığı.</p></div>
+            <div class="b-sol"><p>a) $\sqrt{4 + 4 + 1} = 3$ &nbsp; b) $\sqrt{49} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzaklık formülüyle hesapla: a) $O$'nun $2x + y + 2z = 6$'ya uzaklığı &nbsp; b) $(1, 1, 1)$'in $2x - y + 2z = 9$'a uzaklığı.</p></div>
+            <div class="b-sol"><p>a) $\tfrac{6}{3} = 2$ &nbsp; b) $\tfrac{|3 - 9|}{3} = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$2x + y + 2z = 9$ düzleminin hangi noktası orijine en yakındır?</p></div>
+            <div class="b-sol"><p>Dikme doğrusu $t \cdot (2, 1, 2)$: $9t = 9$, $t = 1$: $F(2, 1, 2)$, uzaklık $3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$2x + y + 2z = 3$ ve $2x + y + 2z = 12$ paralel düzlemleri birbirinden ne kadar uzaktır?</p></div>
+            <div class="b-sol"><p>$\tfrac{|12 - 3|}{3} = 3$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$z$ ekseninin hangi noktalarının $E\colon 2x + y + 2z = 6$ düzlemine uzaklığı $3$'tür? Orijinle karşılaştırıldığında her biri $E$'nin hangi tarafındadır?</p></div>
+            <div class="b-sol"><p>$\tfrac{|2z - 6|}{3} = 3$: $z = 7{,}5$ ya da $z = -1{,}5$. $2z - 6$'nın işareti: $7{,}5$'te pozitif ($O$'dan farklı taraf, orada $-6$), $-1{,}5$'te negatif ($O$ ile aynı taraf).</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">$P(4, 3, 2)$'nin $2x + y + 2z = 6$'ya uzaklığı?</p><div class="b-sol"><p>$\tfrac{|15 - 6|}{3}$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="d ="><p class="b-q-text">Orijinin $2x + y + 2z = 6$'ya uzaklığı?</p><div class="b-sol"><p>$\tfrac63$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$P$'den $E$ düzlemine inen dikme doğrusunun doğrultu vektörü …</p><div class="b-mc"><button>$E$'nin bir germe vektörüdür.</button><button>$E$'nin normal vektörüdür.</button><button>$P$'nin konum vektörüdür.</button></div><div class="b-sol"><p>$E$'ye diktir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Uygulamalarda uzaklıklar ve açılar" data-toc-k="2" data-toc-short="2 Uygulamalar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Uygulamalarda uzaklıklar ve açılar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir piramidin tabanı $A(0, 0, 0)$, $B(8, 0, 0)$, $C(8, 8, 0)$, $D(0, 8, 0)$, tepe köşesi $K(4, 4, 6)$'dır.
+                Yükseklik, ayrıt uzunluğu, yan yüz yüksekliği, hacim, eğimler, bir köşenin karşıdaki yan yüze uzaklığı: Bu büyüklüklerin her biri, hesaplamayı zaten bildiğin bir uzaklık ya da açıdır.</p></div></div>
+            <div class="b-text"><p>Uygulama problemlerinde hesap çoğu zaman kısadır; zor olan, problemi matematiğe çevirmektir. Bir <b>çözüm planı</b> yardım eder: Ne aranıyor? Bu, hangi nesneler
+                arasındaki hangi uzaklık ya da açı? Bunun için hangi denklemlere ihtiyacım var, hangileri eksik? Sonunda sonucun duruma uyup uymadığını kontrol edersin:
+                Hiçbir çatı $80^\circ$ dik değildir, hiçbir anten müstakil bir evin $50$ m üstüne çıkmaz.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · UYGULAMALAR İÇİN ÇÖZÜM PLANI</div>
+                <div class="b-text">
+                    <p>1. İlgili noktaların, doğruların ve düzlemlerin <b>taslağı</b> ve koordinatları.</p>
+                    <p>2. Aranan büyüklüğü <b>adlandır</b>: nokta–nokta, nokta–düzlem uzaklığı mı, yoksa bir kesişme açısı mı?</p>
+                    <p>3. Eksik denklemleri kur, <b>hesapla</b>, birimi ekle, sonucu durumla <b>kontrol et</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Bir piramidin yüksekliği</b>, taban eğik olsa bile tepe köşesinin taban düzlemine uzaklığıdır. Hacim: $V = \tfrac13 \cdot G \cdot h$.</p>
+            <p class="b-note"><b>Hareketler:</b> $\vec x = \vec p + t \cdot \vec v$ üzerindeki bir dron, $t$ anında $\vec p + t \vec v$ noktasındadır. O zaman uzaklıklar $t$ ile değişir; ayrıntısı 8.1. bölümde.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PİRAMİT VE PRİZMA</div>
+        <p class="b-help" style="margin:0 0 12px">Tabanı ve tepe köşesini değiştir. Araç hacmi ve yanal alanı vektörel çarpımla hesaplar. Tepe köşesinin tabana uzaklığı nasıl bir rol oynar?</p>
+        <div data-widget="pyramide"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · BİR PİRAMİDİ ÖLÇMEK</div>
+            <div class="b-text"><p>Girişteki piramit: Hacmi, $|\vec{AK}|$ ayrıt uzunluğunu ve $A$'nın $BCK$ yan yüzüne uzaklığını hesapla.</p></div>
+            <div class="b-sol"><p>Yükseklik $6$: $V = \tfrac13 \cdot 64 \cdot 6 = 128$. $\vec{AK} = (4, 4, 6)$, $|\vec{AK}| = \sqrt{68} \approx 8{,}25$.</p>
+                <p>$\vec{BC} \times \vec{BK} = (48, 0, 32)$, yani $BCK\colon 3x + 2z = 24$. <span class="b-res">$d(A, BCK) = \tfrac{24}{\sqrt{13}} \approx 6{,}66$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÇATININ ÜSTÜNDE ANTEN</div>
+            <div class="b-text"><p>Bir çatı yüzeyi $3y + 4z = 24$ düzlemindedir (m cinsinden, $z$ yukarı doğru). Antenin ucu $(3, 5, 7)$ çatı yüzeyinden ne kadar uzaktadır ve dikme çatıya nerede değer?</p></div>
+            <div class="b-sol"><p>$d = \tfrac{|15 + 28 - 24|}{5} = \tfrac{19}{5} = 3{,}8$ m. Dikme doğrusu $(3, 5 + 3t, 7 + 4t)$: $43 + 25t = 24$, $t = -0{,}76$.</p>
+                <p><span class="b-res">$3{,}8$ m, dikme ayağı $(3;\ 2{,}72;\ 3{,}96)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Düz bir çubuk, $5$ m uzunluğunda, $4$ m genişliğinde ve $3$ m yüksekliğindeki bir odaya sığması için en fazla ne kadar uzun olabilir?</p></div>
+            <div class="b-sol"><p>Cisim köşegeni $\sqrt{25 + 16 + 9} = \sqrt{50} \approx 7{,}07$ m</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Merkezi $M(1, 1, 1)$ ve yarıçapı $1$ olan küre $2x + y + 2z = 8$ düzlemine değer mi?</p></div>
+            <div class="b-sol"><p>$d(M, E) = \tfrac{|5 - 8|}{3} = 1 = r$: Evet, düzlem küreye değer.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir düzgün olmayan dörtyüzlünün köşeleri $O$, $(3, 0, 0)$, $(0, 3, 0)$, $(0, 0, 3)$'tür. Eğik taban üzerindeki yüksekliği, tabanın alanını ve hacmi hesapla.</p></div>
+            <div class="b-sol"><p>Taban $x + y + z = 3$ düzleminde: $h = \tfrac{3}{\sqrt3} = \sqrt3$. $G = \tfrac12 |(-3, 3, 0) \times (-3, 0, 3)| = \tfrac92\sqrt3$. $V = \tfrac13 \cdot \tfrac92\sqrt3 \cdot \sqrt3 = 4{,}5$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$30$ m yüksekliğinde bir direk orijinde duruyor, tepesinden $(20, 15, 0)$ zemin noktasına bir halat iniyor. Halat ne kadar uzundur ve zeminle hangi açıyı yapar?</p></div>
+            <div class="b-sol"><p>$\sqrt{400 + 225 + 900} \approx 39{,}1$ m. Yatayda $25$ m, $\tan\varphi = \tfrac{30}{25}$: $\varphi \approx 50{,}2^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir dron $\vec x = (0, 0, 10) + t \cdot (4, 3, 0)$ ($t$ s cinsinden, uzunluklar m cinsinden) boyunca bir evin $E\colon 3x + 4y = 200$ duvarına doğru uçuyor. $5$ s sonra duvardan ne kadar uzaktadır? Duvara ne zaman ulaşır?</p></div>
+            <div class="b-sol"><p>$5$ s sonra $(20, 15, 10)$'da: $d = \tfrac{|60 + 60 - 200|}{5} = 16$ m. Yerine koy: $24t = 200$, <span class="b-res">yaklaşık $8{,}3$ s sonra</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="128" data-ph="V ="><p class="b-q-text">Tabanı $8 \times 8$ ve tepe köşesi $(4, 4, 6)$ olan piramidin hacmi?</p><div class="b-sol"><p>$\tfrac13 \cdot 64 \cdot 6$</p></div></div>
+        <div class="b-q" data-ans="3,8" data-ph="Metre"><p class="b-q-text">Anten ucu $(3, 5, 7)$'nin $3y + 4z = 24$'e uzaklığı?</p><div class="b-sol"><p>$\tfrac{19}{5}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Tabanı eğik bir piramidin yüksekliği …</p><div class="b-mc"><button>tepe köşesinin $z$ koordinatıdır.</button><button>en uzun ayrıttır.</button><button>tepe köşesinin taban düzlemine uzaklığıdır.</button></div><div class="b-sol"><p>Nokta–düzlem uzaklığı</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x$ ekseninin hangi noktası $A(1, 1, 0)$ ve $B(3, -1, 2)$'ye eşit uzaklıktadır?</p></div>
+            <div class="b-sol"><p>$(x - 1)^2 + 1 = (x - 3)^2 + 1 + 4$ denklemi $x = 3$ verir: $(3, 0, 0)$, iki uzaklık da $\sqrt5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>7.2. bölümle ilişkilendir:</b> Örnek 3'teki piramit için yan yüzlerin ve yan ayrıtların tabana göre eğimini bul.</p></div>
+            <div class="b-sol"><p>Yan yüz: yarım kenar $4$ üzerinde yükseklik $6$, $\tan\varphi = 1{,}5$, $\varphi \approx 56{,}3^\circ$. Ayrıt: $\sin\varphi = \tfrac{6}{\sqrt{68}}$, $\varphi \approx 46{,}7^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$O$ ve $Q(3, 3, 3)$, $E\colon 2x + y + 2z = 6$ düzleminin aynı tarafında mı? Hesse normal biçimiyle gerekçelendir.</p></div>
+            <div class="b-sol"><p>$\tfrac13 (0 - 6) = -2$ ve $\tfrac13 (15 - 6) = 3$: işaretler farklı, yani farklı taraflar. $OQ$ doğru parçası $E$'yi deler.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$g\colon \vec x = (1, 1, 5) + t(1, 0, -1)$ doğrusunun $E\colon x + y + z = 1$ düzlemine paralel olduğunu göster ve $g$'nin $E$'ye uzaklığını hesapla.</p></div>
+            <div class="b-sol"><p>$(1, 0, -1) \cdot (1, 1, 1) = 0$: paralel. $g$'nin tüm noktaları eşit uzaklıktadır, bir nokta yeter: $\tfrac{|7 - 1|}{\sqrt3} = 2\sqrt3 \approx 3{,}46$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Uzaklıklar konumu belirler" data-toc-k="X" data-toc-short="GPS">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TEKNİK</span></div>
+    <h2>Uzaklıklar konumu belirler: GPS</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Telefondaki bir GPS alıcısı yönleri değil, yalnızca zamanları ölçer. Uydular Dünya'nın yaklaşık $20.200$ km üzerinde döner ve sürekli olarak tam saatlerini ve konumlarını gönderir.
+                Bir sinyalin yolculuk süresinden uyduya olan uzaklık çıkar: Işık bir mikrosaniyede yaklaşık $300$ m yol alır. Bir uyduya uzaklığın bilinmesi şu demektir:
+                Alıcı, uydunun çevresindeki bir kürenin üzerindedir. İki küre bir çemberde, üç küre iki noktada kesişir.</p>
+            <p>Bir sorun daha var: Alıcıdaki saat yeterince hassas değildir. Saatin sapması, üç koordinatın yanında dördüncü bir bilinmeyendir. Bu yüzden alıcı, dört bilinmeyeni
+                bulmak için en az <b>dört</b> uydunun sinyaline ihtiyaç duyar. Görelilik kuramı bile hesaba katılmalıdır: Uydulardaki saatler
+                günde yaklaşık $38$ mikrosaniye Dünya'dakilerden daha hızlı işler.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Wikipedia (İngilizce), “Global Positioning System” maddesi.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>NOKTA VE NOKTA</h4><p>$d = |\vec{PQ}|$</p></div>
+        <div><p>$A(2, -1, 3)$, $B(4, 1, 4)$: $d = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>DİKME AYAĞI</h4><p>$\vec p + t\vec n$ dikme doğrusunu $E$'de yerine koy</p></div>
+        <div><p>$P(4, 3, 2)$, $2x + y + 2z = 6$ üzerinde: $F(2, 2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>UZAKLIK FORMÜLÜ</h4><p>$d(P, E) = \tfrac{|\vec n \cdot \vec p - d|}{|\vec n|}$</p></div>
+        <div><p>$\tfrac{|15 - 6|}{3} = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>TARAFLAR</h4><p>$\vec n \cdot \vec p - d$'nin işareti</p></div>
+        <div><p>$O$: $-6$, $Q(3, 3, 3)$: $+9$, farklı taraflar</p></div></div>
+    <div class="b-rueck"><div><h4>UYGULAMALAR</h4><p>Taslak, büyüklüğü adlandır, hesapla, kontrol et</p></div>
+        <div><p>Anten çatının $3{,}8$ m üstünde</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="7" data-ph="d ="><p class="b-q-text">$(2, 3, 6)$'nın orijine uzaklığı?</p><div class="b-sol"><p>$\sqrt{49}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="d ="><p class="b-q-text">$2x + y + 2z = 3$ ve $2x + y + 2z = 12$ düzlemleri arasındaki uzaklık?</p><div class="b-sol"><p>$\tfrac93$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="t ="><p class="b-q-text">$O$'dan $2x + y + 2z = 9$'a dikme: Dikme ayağına hangi $t$ parametresi karşılık gelir?</p><div class="b-sol"><p>$9t = 9$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="6,66" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">$A(0, 0, 0)$'ın $3x + 2z = 24$ düzlemine uzaklığı, virgülden sonra iki basamakla?</p><div class="b-sol"><p>$\tfrac{24}{\sqrt{13}}$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="Metre"><p class="b-q-text">$5$ s sonra $(20, 15, 10)$'daki dron: $3x + 4y = 200$'e uzaklığı?</p><div class="b-sol"><p>$\tfrac{80}{5}$</p></div></div>
+            <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">14. alıştırmadaki paralel $g$ doğrusunun $x + y + z = 1$ düzlemine uzaklığı?</p><div class="b-sol"><p>$2\sqrt3$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-abstand-punkt-ebene.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">NOKTA–DÜZLEM UZAKLIĞI</span><span class="b-lab-what">Noktalar, dikme ayağı, uzaklık formülü</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-abstaende-anwendungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">UYGULAMALAR</span><span class="b-lab-what">Piramit, çatı, direk, küre, dronlar</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 12. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 7.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+</body>
+</html>

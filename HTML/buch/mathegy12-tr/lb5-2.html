@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 12 · Bölüm 5.2 · Belirli integral | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Değişim hızlarından miktar, üst ve alt toplamlar, özellikler, temel teorem, integral fonksiyonu. Bölüm 5.2, etkileşimli ders kitabı Matematik · Gymnasium 12: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 5.2 · ÖĞRENME ALANI 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 5.2 · ÖĞRENME ALANI 5 · EYLÜL</p>
+            <h1>Belirli integral</h1>
+            <p class="b-hero-lead">Bir su sayacı yalnızca akış hızını, bir hız göstergesi yalnızca hızı bilir. Depoda ne kadar su olduğu ve arabanın ne kadar yol aldığı,
+                hızın <b>grafiğinin altındaki alanda</b> saklıdır. Bu alana şeritlerle yaklaşacak, <b>belirli integrali</b> bu yaklaşımların limiti olarak tanıyacak
+                ve onu hiç şerit kullanmadan <b>diferansiyel ve integral hesabın temel teoremiyle</b> hesaplayacaksın.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">3 ETKİLEŞİMLİ ARAÇ</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+3*x"]' data-labels='["r"]' data-lat="[7.2]" data-x="-0.5,9" data-y="-8,5.5" data-pts="[[0,0],[6,0]]" data-h="240" data-aria="Bir su deposunun giriş hızı: önce pozitif, altıncı dakikadan sonra negatif"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir <b>değişim hızından</b> miktarı elde etmek ve sonucu alan olarak yorumlamak</li>
+                <li>alanlara <b>alt ve üst toplamlarla</b> yaklaşmak ve belirli integrali bir limit olarak anlamak</li>
+                <li><b>yönlü alan</b> ve integralin özellikleriyle hesap yapmak</li>
+                <li><b>temel teoremi</b> uygulamak ve <b>integral fonksiyonunu</b> bir ilkel fonksiyon olarak tanımak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="9" data-ph="Alan"><p class="b-q-text">Bir yamuğun paralel kenarları $2$ ve $4$, yüksekliği $3$'tür. Alanı kaçtır?</p><div class="b-sol"><p>$\tfrac{2 + 4}{2} \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Değer"><p class="b-q-text">$F(x) = x^3$: $F(2) - F(1)$ kaçtır?</p><div class="b-sol"><p>$8 - 1$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="Litre"><p class="b-q-text">$8$ dakika boyunca dakikada $3$ litre giriyor. Bu kaç litre eder?</p><div class="b-sol"><p>$3 \cdot 8$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = 2x - 2$ fonksiyonunun ilkel fonksiyonu hangisidir?</p><div class="b-mc"><button>$2$</button><button>$x^2$</button><button>$x^2 - 2x$</button></div><div class="b-sol"><p>Türev alarak sağlama</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DEPODAKİ SU</div>
+            <div class="b-text"><p>Bir depoya on dakika boyunca dakikada $2$ litre su giriyor. Tadilattan sonra giriş $0$'dan başlıyor ve on dakikada düzgün biçimde dakikada $5$ litreye çıkıyor.</p>
+                <ul><li>İki giriş hızını da zamana göre çizin. Her birinde ne kadar su giriyor?</li><li>Diyagramdaki hangi alan su miktarına karşılık geliyor? Neden?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İLERİ VE GERİ</div>
+            <div class="b-text"><p>Bir araba $20$ s boyunca $10$ m/s, sonra $30$ s boyunca $20$ m/s hızla gidiyor. Ardından $10$ s boyunca $2$ m/s hızla, yani $v = -2$ m/s ile geri geri gidiyor.</p>
+                <ul><li>$v$-$t$ diyagramını çizin. Araba sonunda başlangıçtan ne kadar uzaktadır?</li><li>Zaman ekseninin altındaki alanlar anlamlı biçimde nasıl hesaba katılabilir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ÇOK KÜÇÜK VE ÇOK BÜYÜK</div>
+            <div class="b-text"><p>$f(x) = x^2$ fonksiyonunu $[0, 2]$ aralığında çizin ve aralığı eşit genişlikte dört şeride bölün.</p>
+                <ul><li>Her şeride en küçük fonksiyon değeriyle bir dikdörtgen ve en büyüğüyle bir dikdörtgen yerleştirin. İki toplamı da hesaplayın.</li><li>Sekiz şeritte toplamlar nasıl değişir? Alan nerededir?</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İNTEGRALLER</span><span class="b-lab-what">Eğrilerin altındaki alanlar</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Değişim hızlarından miktar" data-toc-k="1" data-toc-short="1 Miktar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Değişim hızlarından miktar, alt ve üst toplamlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$8$ dakika boyunca dakikada $3$ litre girerse $3 \cdot 8 = 24$ litre eklenir: tam olarak hız grafiğinin altındaki dikdörtgenin alanı.
+                Hız değişiyorsa zaman, hızın neredeyse sabit olduğu kısa parçalara bölünür. Her parça ince bir dikdörtgen verir ve hepsi birlikte
+                neredeyse grafiğin altındaki alanı oluşturur.</p></div></div>
+            <div class="b-text"><p>Bu her değişim hızı için geçerlidir: Hızdan yol, güçten enerji, giriş hızından su miktarı elde edilir.
+                Hız negatifse miktar azalır. Bu yüzden eksenin <b>altındaki</b> alan parçaları <b>negatif</b> sayılır: Buna <b>yönlü alan</b> denir.</p>
+                <p>Alanı sınırlamak için her şeritte en küçük fonksiyon değeri (<b>alt toplam</b> $A_n$) ve en büyüğü (<b>üst toplam</b> $\text{Ü}_n$) alınır.
+                Alan ikisinin arasındadır. Şeritler giderek inceldikçe iki toplam da aynı limite yaklaşır: <b>belirli integrale</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BELİRLİ İNTEGRAL</div>
+                <div class="b-text">
+                    <p>$f$ fonksiyonunun $[a, b]$ aralığındaki alt ve üst toplamlarının $n \to \infty$ için limiti aynıysa bu limite <b>belirli integral</b> denir: $$\int_a^b f(x)\,\mathrm{d}x = \lim_{n \to \infty} A_n = \lim_{n \to \infty} \text{Ü}_n$$</p>
+                    <p>Belirli integral bir <b>yönlü alandır</b>: $x$ ekseninin üstündeki parçalar pozitif, altındakiler negatif sayılır.</p>
+                    <p><b>Değişim hızından elde edilen miktar:</b> $r$, $B$ miktarının değişim hızı ise $\displaystyle B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Birimler:</b> hız çarpı zaman. Dakikada litre çarpı dakika litre eder, saniyede metre çarpı saniye metre eder.</p>
+            <p class="b-note"><b>Adlar:</b> $a$ ve $b$'ye alt ve üst <b>integral sınırı</b>, $f$'ye <b>integrand</b> (integrali alınan fonksiyon) denir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · HIZDAN MİKTARA</div>
+        <p class="b-help" style="margin:0 0 12px">Üstte hız, altta miktar. Zamanı ilerlet: Hızın o ana kadarki grafiğinin altındaki alan, tam olarak miktardaki değişimdir. Hızın negatif olduğu yerde miktar azalır.</p>
+        <div data-widget="bestand"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ALT TOPLAM VE ÜST TOPLAM</div>
+        <p class="b-help" style="margin:0 0 12px">Yeşil alt toplam, üstünde kırmızı üst toplamın fazlası. Şerit sayısını artır ve kırmızı kalanın nasıl kaybolduğunu izle.</p>
+        <div data-widget="summen" data-mode="ou"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÇOK KÜÇÜK VE ÇOK BÜYÜK</div>
+            <div class="b-text"><p>$\int_0^2 x^2\,\mathrm{d}x$ integralini genişliği $0{,}5$ olan dört şeritle sınırla.</p></div>
+            <div class="b-sol"><p>$x^2$, $[0, 2]$ aralığında artandır: Her şeritte en küçük değer solda, en büyüğü sağdadır.</p>
+                <p>$A_4 = 0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$, $\text{Ü}_4 = 0{,}5 \cdot (0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$: <span class="b-res">$1{,}75 \le \int_0^2 x^2\,\mathrm{d}x \le 3{,}75$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · SU SEVİYESİ</div>
+            <div class="b-text"><p>Bir depoda $20$ l su var. Dört dakika boyunca $2$ l/min giriyor, ardından hız $t = 8$'e kadar $r(t) = 6 - t$ kuralına göre düzgün biçimde azalıyor. $4$, $6$ ve $8$ dakika sonra depoda ne kadar su vardır?</p></div>
+            <div class="b-sol"><p>$t = 4$'e kadar: dikdörtgen $2 \cdot 4 = 8$, yani $28$ l. $4$'ten $6$'ya: üçgen $\tfrac12 \cdot 2 \cdot 2 = 2$, yani $30$ l.</p>
+                <p>$6$'dan $8$'e $r < 0$: eksenin altında üçgen, $-2$. <span class="b-res">$28$ l, $30$ l, $28$ l</span>; depoda en çok su $t = 6$'da vardır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir araba $10$ s boyunca $15$ m/s, sonra $20$ s boyunca $25$ m/s hızla gidiyor. $v$-$t$ diyagramını çiz ve alınan yolu bul.</p></div>
+            <div class="b-sol"><p>İki dikdörtgen: $150 + 500 = 650$ m</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir havuzun giriş hızı $r(t) = 0{,}5t$ (l/min cinsinden) kuralına göre düzgün biçimde artıyor. İlk $10$ dakikada ne kadar su girer?</p></div>
+            <div class="b-sol"><p>Üçgen: $\tfrac12 \cdot 10 \cdot 5 = 25$ l</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x$ fonksiyonunun $[0, 1]$ aralığındaki alt ve üst toplamını dört şeritle hesapla. İntegral nerededir?</p></div>
+            <div class="b-sol"><p>$A_4 = 0{,}25 \cdot (0 + 0{,}25 + 0{,}5 + 0{,}75) = 0{,}375$, $\text{Ü}_4 = 0{,}625$. İntegral $\tfrac12$ (üçgen) tam ortadadır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir açık hava yüzme havuzu saat 9'da açılıyor. Saat 12'ye kadar her saat çıkandan $200$ kişi fazla ziyaretçi geliyor. Saat 12 ile 15 arasında gelen ve çıkan dengede, saat 15 ile 19 arasında her saat gelenden $150$ kişi fazla ziyaretçi çıkıyor. Saat 12'de, 15'te ve 19'da havuzda kaç ziyaretçi vardır?</p></div>
+            <div class="b-sol"><p>$600$, $600$, $600 - 4 \cdot 150 = 0$: Saat 19'da havuz boştur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$[0, 1]$ aralığında $n$ şeritle $f(x) = x^2$ için $A_n = \dfrac{(n - 1)\,n\,(2n - 1)}{6n^3}$ ve $\text{Ü}_n = \dfrac{n\,(n + 1)\,(2n + 1)}{6n^3}$ olur. $A_{10}$ ve $\text{Ü}_{10}$'u hesapla ve ortak limiti bul.</p></div>
+            <div class="b-hint"><p>Limit için payı ve paydayı $n^3$'e böl.</p></div>
+            <div class="b-sol"><p>$A_{10} = \tfrac{9 \cdot 10 \cdot 19}{6000} = 0{,}285$, $\text{Ü}_{10} = \tfrac{10 \cdot 11 \cdot 21}{6000} = 0{,}385$. $n \to \infty$ için ikisi de $\tfrac{2}{6} = \tfrac13$'e gider: <span class="b-res">$\int_0^1 x^2\,\mathrm{d}x = \tfrac13$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,375" data-ph="A₄ ="><p class="b-q-text">$f(x) = x$ fonksiyonunun $[0, 1]$ aralığında dört şeritle alt toplamı?</p><div class="b-sol"><p>$0{,}25 \cdot 1{,}5$</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="Litre"><p class="b-q-text">Giriş hızı $r(t) = 0{,}5t$ l/min: $10$ dakikada kaç litre girer?</p><div class="b-sol"><p>Üçgenin alanı</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Bir miktarın değişim hızı negatif. O zaman …</p><div class="b-mc"><button>miktar negatiftir.</button><button>miktar azalır.</button><button>integral sıfırdır.</button></div><div class="b-sol"><p>Eksenin altında yönlü alan</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Özellikler ve temel teorem" data-toc-k="2" data-toc-short="2 Temel teorem">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>İntegralin özellikleri ve temel teorem</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$r(t) = 0{,}5t$ giriş hızında on dakikada $25$ litre eklenmişti. $R(t) = 0{,}25t^2$, $r$ fonksiyonunun bir ilkel fonksiyonudur ve $R(10) - R(0) = 25$.
+                Tesadüf mü? Hayır: Bir grafiğin altındaki alan her zaman bir ilkel fonksiyondan okunabilir.</p></div></div>
+            <div class="b-text"><p>Nedeni, <b>integral fonksiyonunda</b> yatar: $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, $a$'dan değişken üst sınır $x$'e kadar olan alandır.
+                $x$ küçük bir $h$ kadar ilerletilirse ince bir şerit eklenir; bu şerit neredeyse $f(x) \cdot h$ alanlı bir dikdörtgendir.
+                Yani alan $f(x)$ hızıyla büyür: $I_a'(x) = f(x)$. İntegral fonksiyonu bir <b>ilkel fonksiyondur</b> ve diğer her ilkel fonksiyon ondan yalnızca bir sabit kadar farklıdır.
+                $F(b) - F(a)$ farkında bu sabit kaybolur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DİFERANSİYEL VE İNTEGRAL HESABIN TEMEL TEOREMİ</div>
+                <div class="b-text">
+                    <p>$F$, sürekli $f$ fonksiyonunun herhangi bir ilkel fonksiyonu ise $$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$</p>
+                    <p><b>İntegral fonksiyonu:</b> $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, $f$ fonksiyonunun $I_a(a) = 0$ koşulunu sağlayan bir ilkel fonksiyonudur.</p>
+                    <p><b>Özellikler:</b> $\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b f + \int_b^c f = \int_a^c f$ · $\int_b^a f = -\int_a^b f$ · $\int_a^b (k f + g) = k\int_a^b f + \int_a^b g$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Bir madalyonun iki yüzü:</b> Türev almak ve integral almak birbirini götürür. Temel teoremi bu kadar güçlü yapan budur: Şeritleri toplamak yerine bir ilkel fonksiyon aranır.</p>
+            <p class="b-note"><b>CAS'ta</b> integrand, değişken ve iki sınır girilir. İntegral değişkeninin adı istenildiği gibi olabilir: $\int_0^2 t^2\,\mathrm{d}t = \int_0^2 x^2\,\mathrm{d}x$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · SINIRLAR ARASINDAKİ YÖNLÜ ALAN</div>
+        <p class="b-help" style="margin:0 0 12px">$a$ ve $b$ sınırlarını sürükle. Sarı parçalar eksenin üstündedir ve pozitif sayılır, kırmızılar altındadır ve negatif sayılır. İntegrali alan parçalarının toplamıyla karşılaştır.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · TEMEL TEOREMLE</div>
+            <div class="b-text"><p>$\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>İlkel fonksiyon $F(x) = \tfrac13 x^3 - x^2 + 2x$: $F(3) = 9 - 9 + 6 = 6$, $F(1) = \tfrac13 - 1 + 2 = \tfrac43$.</p>
+                <p><span class="b-res">$6 - \tfrac43 = \tfrac{14}{3} \approx 4{,}67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BİR İNTEGRAL FONKSİYONU</div>
+            <div class="b-text"><p>$I_0(x) = \int_0^x (2t - 2)\,\mathrm{d}t$ fonksiyonunu bul. $I_0(x) = 0$ nerededir ve bu ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$I_0(x) = \left[t^2 - 2t\right]_0^x = x^2 - 2x$, sağlama $I_0'(x) = 2x - 2$ ✔. $x = 0$ ve $x = 2$'de sıfır.</p>
+                <p><span class="b-res">$x = 2$'de eksenin altındaki parça ($[0, 1]$) ile üstündeki parça ($[1, 2]$) birbirini götürür.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int_1^3 2x\,\mathrm{d}x$ &nbsp; b) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$ &nbsp; c) $\int_0^\pi \sin x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $9 - 1 = 8$ &nbsp; b) $[x^3 + x]_0^1 = 2$ &nbsp; c) $[-\cos x]_0^\pi = 1 + 1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\int_0^4 (4 - x)\,\mathrm{d}x$ integralini hesapla ve sonucu bir üçgenin alanıyla kontrol et.</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 16 - 8 = 8$, üçgen $\tfrac12 \cdot 4 \cdot 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\int_0^2 f(x)\,\mathrm{d}x = 3$ ve $\int_2^5 f(x)\,\mathrm{d}x = -1$ veriliyor. Bul: a) $\int_0^5 f(x)\,\mathrm{d}x$ &nbsp; b) $\int_5^0 f(x)\,\mathrm{d}x$ &nbsp; c) $\int_0^2 3f(x)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $2$ (aralıklara göre toplanabilirlik) &nbsp; b) $-2$ (sınırlar yer değiştirdi) &nbsp; c) $9$ (sabitle çarpım kuralı)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İçinde $20$ l su olan bir depoya $r(t) = -0{,}5t^2 + 3t$ (l/min cinsinden) hızıyla su giriyor. $6$ ve $9$ dakika sonra depoda ne kadar su vardır? Depo en dolu ne zamandır?</p></div>
+            <div class="b-sol"><p>$R(t) = -\tfrac16 t^3 + 1{,}5t^2$: $R(6) = 18$, $R(9) = 0$. Yani $38$ l ve yeniden $20$ l. En dolu $t = 6$'da; orada $r$ işaret değiştirir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x \ge 0$ için $I_0(x) = \int_0^x (t^2 - 4)\,\mathrm{d}t$ veriliyor. $I_0$ fonksiyonunu, ekstremum yerini ve pozitif kökünü bul. Kökü bir alan dengesi olarak yorumla.</p></div>
+            <div class="b-sol"><p>$I_0(x) = \tfrac13 x^3 - 4x$. $I_0' = x^2 - 4 = 0$: $x = 2$'de yerel minimum noktası. $\tfrac13 x^3 = 4x$ denklemi <span class="b-res">$x = \sqrt{12} \approx 3{,}46$</span> verir: Oraya kadar eksenin üstündeki parça ($[2, \sqrt{12}]$) altındaki parça ($[0, 2]$) kadar büyüktür.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="Değer"><p class="b-q-text">$\int_0^2 x^2\,\mathrm{d}x$ integralini hesapla.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="14/3" data-tol="0.01" data-ph="Değer"><p class="b-q-text">$\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$ integralini hesapla.</p><div class="b-sol"><p>$6 - \tfrac43$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ integral fonksiyonu için her zaman …</p><div class="b-mc"><button>$I_a(a) = 0$</button><button>$I_a(0) = 0$</button><button>$I_a' = 0$</button></div><div class="b-sol"><p>$a$'dan $a$'ya alan yoktur.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesap yapmadan $\int_{-1}^{1} (x^3 + x)\,\mathrm{d}x = 0$ olduğunu gerekçelendir.</p></div>
+            <div class="b-sol"><p>Grafik orijine göre simetriktir: Soldaki eksenin altındaki parça, sağdaki eksenin üstündeki parça kadar büyüktür.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Fizikle ilişkilendir:</b> Bir araba $v(t) = 20 - 4t$ (m/s cinsinden) ile duruncaya kadar fren yapıyor. Fren yolu ne kadardır?</p></div>
+            <div class="b-sol"><p>$t = 5$'te durur: $\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ m</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Gerekçelendir: Artan bir fonksiyonda alt toplam, soldaki dikdörtgenlerle elde edilen toplamdır. Azalan bir fonksiyon için ne geçerlidir?</p></div>
+            <div class="b-sol"><p>Artan: Her şeridin sol kenarında en küçük değer vardır. Azalan: Orada en büyük değer vardır, soldaki dikdörtgenler üst toplamı oluşturur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hangi $b > 0$ değerleri için $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$ olur? Neden iki çözüm olduğunu açıkla.</p></div>
+            <div class="b-sol"><p>$6b - b^2 = 8$, yani $b^2 - 6b + 8 = 0$: <span class="b-res">$b = 2$ ya da $b = 4$</span>. $x = 3$'ten sonra integrand negatiftir: $3$ ile $4$ arasında eksenin altında bir parça eklenir ve bu, $2$ ile $3$ arasındaki parçayı tam olarak götürür.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Bernhard Riemann" data-toc-k="X" data-toc-short="Riemann">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Bernhard Riemann ve şeritler</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Newton ve Leibniz integrallerle hesap yapabiliyordu, ama bir integralin tam olarak ne olduğu uzun süre belirsiz kaldı. Şerit toplamları hangi fonksiyonlar için
+                gerçekten sabit bir değere yaklaşır? Bu soruyu Bernhard Riemann (17 Eylül 1826 – 20 Temmuz 1866), Göttingen'deki doçentlik tezinde yanıtladı.
+                Tez aslında bir fonksiyonun ne zaman trigonometrik serilerle gösterilebileceği hakkındaydı. Riemann bunu yaparken, bugün
+                <b>Riemann integrali</b> dediğimiz kavramı tanımladı ve bir fonksiyonun integrallenebilir olması için koşullar verdi.</p>
+            <p>Bu bölümde kullandığın alt ve üst toplamlara onun onuruna <b>Riemann toplamları</b> da denir. Riemann ayrıca 1854'te geometrinin temelleri üzerine
+                verdiği doçentlik dersiyle ünlendi. Eğri uzayların geometrisi üzerine fikirleri modern kuramsal fiziği
+                derinden etkiledi. Riemann yalnızca 39 yıl yaşadı.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> MacTutor History of Mathematics, University of St Andrews: “Georg Friedrich Bernhard Riemann” biyografisi.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>MİKTAR</h4><p>$B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$</p></div>
+        <div><p>Depo: $20$ l, $t = 4$'ten itibaren $r(t) = 6 - t$: en yüksek seviye $t = 6$'da $30$ l</p></div></div>
+    <div class="b-rueck"><div><h4>ALT VE ÜST TOPLAM</h4><p>$A_n \le \int_a^b f(x)\,\mathrm{d}x \le \text{Ü}_n$, ortak limit</p></div>
+        <div><p>$[0, 2]$ aralığında $x^2$, $n = 4$: $1{,}75$ ve $3{,}75$</p></div></div>
+    <div class="b-rueck"><div><h4>YÖNLÜ</h4><p>Eksenin altı negatif sayılır.</p></div>
+        <div><p>$\int_0^4 (6 - 2x)\,\mathrm{d}x = 8 = \int_0^2 (6 - 2x)\,\mathrm{d}x$</p></div></div>
+    <div class="b-rueck"><div><h4>TEMEL TEOREM</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$</p></div>
+        <div><p>$\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x = \tfrac{14}{3}$</p></div></div>
+    <div class="b-rueck"><div><h4>İNTEGRAL FONKSİYONU</h4><p>$I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, $I_a' = f$, $I_a(a) = 0$</p></div>
+        <div><p>$\int_0^x (2t - 2)\,\mathrm{d}t = x^2 - 2x$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="9" data-ph="Değer"><p class="b-q-text">$\int_0^3 2x\,\mathrm{d}x$ integralini hesapla.</p><div class="b-sol"><p>$\left[x^2\right]_0^3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Değer"><p class="b-q-text">$\int_0^2 f = 3$, $\int_2^5 f = -1$: $\int_0^5 f(x)\,\mathrm{d}x$ kaçtır?</p><div class="b-sol"><p>$3 + (-1)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Artan $f$ için soldaki dikdörtgenlerle elde edilen toplam …</p><div class="b-mc"><button>üst toplamdır.</button><button>alt toplamdır.</button><button>tam olarak integraldir.</button></div><div class="b-sol"><p>En küçük değer soldadır.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="38" data-ph="Litre"><p class="b-q-text">$20$ l su olan depo, giriş hızı $-0{,}5t^2 + 3t$: $6$ dakika sonra içinde kaç litre vardır?</p><div class="b-sol"><p>$20 + 18$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="b ="><p class="b-q-text">$\int_0^b (6 - 2x)\,\mathrm{d}x = 8$ koşulunu sağlayan en küçük $b > 0$?</p><div class="b-sol"><p>$b^2 - 6b + 8 = 0$</p></div></div>
+            <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="x ≈"><p class="b-q-text">$\int_0^x (t^2 - 4)\,\mathrm{d}t$ fonksiyonunun pozitif kökü, virgülden sonra iki basamakla?</p><div class="b-sol"><p>$x = \sqrt{12}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12-bestand.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MİKTAR</span><span class="b-lab-what">Değişim hızından miktar, alt ve üst toplamlar</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TEMEL TEOREM</span><span class="b-lab-what">Özellikler, temel teorem, integral fonksiyonu</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 12. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 5.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-tr/integral.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-tr/gy12.js"></script>
+</body>
+</html>

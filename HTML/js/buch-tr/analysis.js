@@ -63,6 +63,18 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        'Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor':
+            'Kapak resmi: bir eğrinin altında yamuklarla bir alan, kırmızı ret bölgeli bir histogram, bir düzlemi kesişme açısıyla delen bir doğru ve normal vektör',
+        // integrieren (lb5-1): Stammfunktion = ilkel fonksiyon, lineare Verkettung = doğrusal bileşke
+        'Lineare Verkettung': 'Doğrusal bileşke', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'örn. x^3/3 - 2x ya da -cos(2x)/2',
+        // abstandmin (lb8-1): Abstandsfunktion = uzaklık fonksiyonu, Lotfußpunkt = dikme ayağı
+        'Gerade': 'Doğru', 'Wurzelkurve': 'Karekök eğrisi', 'Kurve:': 'Eğri:', '$x$-Koordinate von $Q$': '$Q$ noktasının $x$ koordinatı',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'P noktasını sürükle. Kaydırıcı Q’yu eğri üzerinde hareket ettirir, altta d(x) uzaklığı büyür ve küçülür.',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Eğri, P noktası ve eğri üzerindeki Q noktası, aralarındaki uzaklıkla',
+        'Abstandsfunktion d(x) mit ihrem Minimum': 'Minimumuyla d(x) uzaklık fonksiyonu',
+        // geradenschar (lb8-2): Geradenschar = doğru ailesi, Büschel = demet
+        'Büschel': 'Demet', 'Parallelen': 'Paraleller', 'Gerade und Parabel': 'Doğru ve parabol', 'Geradenschar': 'Doğru ailesi',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Seçilen parametrenin doğrusu vurgulanmış doğru ailesi',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -152,6 +164,22 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // integrieren (lb5-1)
+        ['Bestimme eine Stammfunktion: $f(x) = ', 'Bir ilkel fonksiyon bul: $f(x) = '],
+        ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Henüz değil. Sağlama için çözümünün türevini al. İpucu: '],
+        // abstandmin
+        ['Jetzt: $x = ', 'Şu an: $x = '], ['$ · am kleinsten bei $x \\approx ', '$ · en küçük değer $x \\approx '], ['$: $d_{\\min} \\approx ', '$\'de: $d_{\\min} \\approx '],
+        ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ eğrinin üzerindedir, uzaklık $0$\'dır.'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'En kısa doğru parçası (yeşil) teğete diktir: açı $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Bu yüzden bu noktaya dikme ayağı da denir.'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Minimum aralığın ucundadır, orada doğru parçasının teğete dik olması gerekmez.'],
+        // geradenschar
+        ['Alle Geraden gehen durch $', 'Bütün doğrular $'],
+        ['$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.', '$ noktasından geçer: $x = 2$ için $a$ düşer. Parametre eğimdir, ama bir doğru eksiktir: düşey $x = 2$ doğrusu.'],
+        ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', 'Eğim her zaman $0{,}5$\'tir: Doğrular paraleldir ve ortak noktaları yoktur. Parametre onları öteler.'],
+        ['Schnitt mit $y = x^2 + 2$: $x^2 - ', '$y = x^2 + 2$ ile kesişim: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$, diskriminant $\\Delta = a^2 - 4 = '],
+        ['zwei Schnittpunkte.', 'iki kesişim noktası.'], ['kein gemeinsamer Punkt.', 'ortak nokta yok.'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'tam bir nokta, doğru parabole $x = '], ['$. Das passiert für $a = \\pm 2$.', '$\'de <b>değer</b>. Bu, $a = \\pm 2$ için olur.'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [

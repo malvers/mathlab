@@ -369,7 +369,34 @@ Terms the book adds go here.
 
 ## mathegy12-tr (GY 12, block tr-8)
 
-Terms the book adds go here.
+Terms GY 12 (`mathegy12-tr`, block tr-8, 13.12.2026) added; the widgets use the same words. "Gymnasium", "Grundkurs",
+"Leistungskurs" and "Abitur" stay German and are explained once on the start page (Saxony: grades 5 to 12, Abitur after
+grade 12, compared with the lise diploma and YKS). tr-8 owns the tr0 lines of `gy12` (none were needed). No German chapter
+equals a published Turkish one (the twins are mathegy12lk and mathe13lk, not translated yet), so the wording is new but
+keeps the terms of tr-2, tr-3 and tr-6.
+
+| German | Turkish |
+|---|---|
+| Untersumme $U_n$ · Obersumme $O_n$ | alt toplam $A_n$ · üst toplam $\text{Ü}_n$ (also in the widget `summen`, phrases in `gy12.js`) |
+| Rechteckverfahren links / rechts / Mitte · Trapezverfahren | dikdörtgen yöntemi sol / sağ / orta nokta · yamuk yöntemi; the sums keep the letters $L_n$, $R_n$, $M_n$, $T_n$ |
+| Stützstellen · Schrittweite · Keplersche Fassregel | bölüntü noktaları (as tr-3) · adım genişliği · Kepler'in fıçı kuralı |
+| Tabellenkalkulation `EXP`, `SUMME` | Turkish Excel `ÜS`, `TOPLA` (as tr-1: `RASTGELEARADA`, `EĞER`) |
+| Integralfunktion $I_a$ · Integrand · Integrationsgrenze · orientierter Flächeninhalt | integral fonksiyonu $I_a$ · integrand · integral sınırı · yönlü alan |
+| Wahlbereich 5 (chapter letter W) | seçmeli alan 5 (letter S, as tr-1) |
+| Ablehnungsbereich $K$ · linke / rechte Grenze $k_l$, $k_r$ | ret bölgesi $R$ (tr-3) · $k_1$, $k_2$; sets $\{10, \ldots, 50\}$ |
+| Stichprobenumfang · Sollwert · Prüferin · Hochrechnung | örneklem büyüklüğü · hedef değer · denetçi · bütüne yayma |
+| Skalarprodukt $\vec a \circ \vec b$ | iç çarpım $\vec a \cdot \vec b$ (rule of tr-2); lb7-1 says once that German books write $\circ$ |
+| Lotgerade · Lotfußpunkt $F$ · Abstandsformel · Hessesche Normalform | dikme doğrusu · dikme ayağı $F$ (the widget `lot3d` draws F) · uzaklık formülü · Hesse normal biçimi |
+| Spiegelpunkt $P'$ · Spiegelebene · Einfallswinkel / Ausfallswinkel | yansıma noktası $P'$ · yansıma düzlemi · gelme / yansıma açısı |
+| Spitze $S$ einer Pyramide · Seitenfläche $BCS$ · Innenwinkel an der Kante | tepe köşesi $K$ (tr-3) · $BCK$ yan yüzü · ayrıttaki iç açı |
+| Steigungswinkel · Neigung · Satteldach · First | eğim açısı · eğim · beşik çatı · mahya |
+| Abstandsfunktion · extremale Entfernung | uzaklık fonksiyonu · ekstremal uzaklık |
+| Geradenschar · Büschel · Parallelenschar · Hüllkurve · Berührpunkt | doğru ailesi · doğru demeti · paralel doğrular ailesi · zarf eğrisi · değme noktası |
+| Scheitel (Parabel) · Normalparabel | tepe noktası · temel parabol (tr-1) |
+| Klausur 12/I · Kurshalbjahr 12/II | 12/I yazılı sınavı · 12/II yarıyılı |
+| Königselle · Handbreit · Seked | kraliyet arşını · avuç · seked |
+| Ziegenproblem · Moderator | keçi problemi · sunucu |
+| Lea, Max | Elif, Mert |
 
 ## mathegy11-tr (GY 11, block tr-9)
 
