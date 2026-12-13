@@ -268,7 +268,8 @@ window.BuchTR && BuchTR.add('gy6', {
             'Kenarortay bir köşeyi karşı kenarın orta noktasıyla birleştirir. Kesişim noktaları $G$ ağırlık merkezidir: Kartondan bir üçgen orada bir iğne ucunda dengede durur.'],
         // flaeche6: the picture's name and the four explanations
         [': zerlegen und verschieben', ': parçala ve kaydır'],
-        ['Parallelogramm: ', 'Paralelkenar: '], ['Dreieck: ', 'Üçgen: '], ['Trapez: ', 'Yamuk: '], ['Drachenviereck: ', 'Deltoid: '],
+        ['Parallelogramm: zerlegen und verschieben', 'Paralelkenar: parçala ve kaydır'], ['Dreieck: zerlegen und verschieben', 'Üçgen: parçala ve kaydır'],
+        ['Trapez: zerlegen und verschieben', 'Yamuk: parçala ve kaydır'], ['Drachenviereck: zerlegen und verschieben', 'Deltoid: parçala ve kaydır'],
         ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.', 'Kesilen üçgen sağa kayar. Paralelkenar, tabanı ve yüksekliği aynı olan bir dikdörtgene dönüşür.'],
         ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.', 'Üçgenin bir kopyası bir kenarın orta noktası etrafında döner. İkisi birlikte bir paralelkenar oluşturur. Üçgen bunun yarısıdır.'],
         ['Eine Kopie des Trapezes dreht sich um die Mitte eines Schenkels. Zusammen ergeben beide ein Parallelogramm mit der Grundseite $a + c$.', 'Yamuğun bir kopyası bir yan kenarın orta noktası etrafında döner. İkisi birlikte tabanı $a + c$ olan bir paralelkenar oluşturur.'],
