@@ -64,11 +64,11 @@ window.BuchNL && BuchNL.add('os5', {
         'Nächster Schritt': 'Volgende stap', 'Alles zeigen': 'Alles tonen', 'Von vorn': 'Opnieuw',
         'Bitte zwei Zahlen eingeben, zum Beispiel 4738 und 1296.': 'Typ twee getallen, bijvoorbeeld 4738 en 1296.',
         // vorrangos5: uitdrukking, volgorde van de bewerkingen
-        'Eigener Term': 'Eigen som', 'Alle Schritte': 'Alle stappen',
+        'Eigener Term': 'Eigen uitdrukking', 'Alle Schritte': 'Alle stappen',
         'Erlaubt sind natürliche Zahlen, + − · : und Klammern. Für · darfst du auch * tippen, für : auch /.':
             'Je mag natuurlijke getallen, + − × : en haakjes gebruiken. Voor × mag je ook * typen, voor : ook /.',
         'Das ist kein vollständiger Term. Prüfe Zahlen, Rechenzeichen und Klammern.':
-            'Dat is geen volledige som. Controleer de getallen, de bewerkingstekens en de haakjes.',
+            'Dat is geen volledige uitdrukking. Controleer de getallen, de bewerkingstekens en de haakjes.',
         'Unterstrichen ist, was als Nächstes gerechnet wird.': 'Onderstreept is wat je als volgende uitrekent.',
         // zehnerpotenzos5: machten van tien, exponent
         'Zehnerpotenzen': 'Machten van tien', 'Nullen abtrennen': 'Nullen afsplitsen', 'Ansicht': 'Weergave', 'Hochzahl': 'Exponent',
