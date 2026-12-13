@@ -648,6 +648,27 @@ money `€ 4,99`, big numbers grouped with spaces as in the German book (`4 738 
 
 Terms the book adds go here.
 
+Lenstra (nl-23, 13.12.2026). Built block by block from the published Dutch pages: wherever the German text is the same, the wording of
+mathegy12-nl (nl-8, the Grundkurs), mathe13lk-nl (nl-5: integral 5.2, normal distribution 6, parts of 5.3 and 8.3) or mathegy11lk-nl is kept,
+only the differences are new. Notation as in mathegy12-nl: inner product `\circ` (as the German book), cross product `\times`, points and
+vectors `(1, 2, 3)`, with a decimal comma `(3; 4; 1,25)`, open intervals `\langle 0, \pi \rangle`, normal distribution `N(\mu;\ \sigma^2)` kept.
+Chapter, example and exercise numbers follow the LK book (lb8-x = GK lb7-x, lb9-x = GK lb8-x). Labs keep their German names translated,
+„(in het Duits)”.
+
+| Deutsch | Nederlands |
+|---|---|
+| Kettenregel rückwärts · lineare Substitution · Faktor ausgleichen | kettingregel terug · lineaire substitutie · factor compenseren |
+| Zähler ist Ableitung des Nenners | teller is afgeleide van de noemer |
+| Rotationskörper · Kreisscheibe · Kegel-/Kugelformel hergeleitet | omwentelingslichaam · schijf · formule van de kegel / de bol afgeleid |
+| Keplersche Fassregel · Simpsonregel · Parabelbogen · Abbruchregel | vatenregel van Kepler · regel van Simpson · paraboolboog · stopregel |
+| windschiefe Geraden · kürzeste Verbindung · Lotfußpunkte · Hilfsebene | kruisende lijnen · kortste verbinding · voetpunten · hulpvlak |
+| Abstand Punkt–Gerade · parallele Objekte · Trägergerade (Ebenenbüschel) | afstand punt–lijn · evenwijdige objecten · draaglijn (waaier van vlakken) |
+| größter Sehwinkel · Additionstheorem · Rugby-Versuch | grootste gezichtshoek · somformule · try |
+| unbegrenzte Fläche · Grenze · Exponentialverteilung · Lebensdauer | onbegrensde oppervlakte · grens · exponentiële verdeling · levensduur |
+| Gabriels Horn · Torricellis Körper | de hoorn van Gabriël · het lichaam van Torricelli |
+| Laplace-Bedingung · standardisiert | Laplace-voorwaarde · gestandaardiseerd |
+| Kursauftakt · Jahresausklang · Probeklausur | start van de cursus · jaarafsluiting · proefexamen |
+
 ## pruefung-nl (Prüfungstraining, blocks nl-24 Abitur and nl-24b BLF/Vergleichsarbeit)
 
 Set by Hudde (nl-24, 13.12.2026). Notation as in BGY 11/12/13 (`P(2, 3)`, `P(1,5; 2)`, `[1, 2]`, `⟨1, 2⟩`, `30%`, `€ 4`,
