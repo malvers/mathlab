@@ -14,6 +14,9 @@ window.BuchTR && BuchTR.add('integral', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs integral/*)
         // book tr-3 mathe13-tr:
+        // the cover of the start page (BGY 13)
+        'Titelbild: Glockenkurve über dem Histogramm eines Tests mit Ablehnungsbereich, eine Ebene im Raum mit Normalenvektor und Gerade':
+            'Kapak resmi: ret bölgeli bir testin histogramı üzerinde çan eğrisi, uzayda normal vektörüyle bir düzlem ve bir doğru',
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
