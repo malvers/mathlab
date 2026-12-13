@@ -25,7 +25,7 @@ window.BUCH = {
         { file: 'lb2-3.html', lb: 'Leergebied 2', k: '2.3', title: 'Samengestelde ruimtefiguren',
           sub: 'Torens, silo\'s, werkstukken en vaten opdelen, inhoud, oppervlakte en materiaalverbruik', when: 'Januari', ustd: 4 },
         { file: 'lb3-1.html', lb: 'Leergebied 3', k: '3.1', title: 'Kwadratische functies',
-          sub: 'Standaardparabool, y = a × x² + c, topvorm y = (x − p)² + q, standaardvorm en kwadraatafsplitsen', when: 'Januari · februari · maart', ustd: 16 },
+          sub: 'Standaardparabool, y = ax² + c, topvorm y = (x − p)² + q, standaardvorm en kwadraatafsplitsen', when: 'Januari · februari · maart', ustd: 16 },
         { file: 'lb3-2.html', lb: 'Leergebied 3', k: '3.2', title: 'Kwadratische vergelijkingen',
           sub: 'Oplossen zonder formule, de abc-formule en de discriminant, nulpunten, snijpunten en toepassingen', when: 'Maart', ustd: 12 },
         { file: 'wb.html', lb: 'Keuzedeel', k: 'K', title: 'De gulden snede',
