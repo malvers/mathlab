@@ -690,3 +690,23 @@ en BLF en van de Vergleichsarbeiten in klas 11 van 2021/22 tot en met 2024/25.�
 materiaal. De originele examens worden niet weergegeven.“ Fixed headings: Introductie · Gereedschapskist · Samenvatting · Toets,
 „DIT WORDT GETOETST“, „CHECK-IN: DIT HEB JE NODIG“, „OM TE HERHALEN“, „HET IDEE EN DE VALKUIL“, „DEZELFDE IDEEËN, NIEUWE GETALLEN“,
 „RONDE 1“, „OPGAVE 1 · …“, „NIVEAU I · REPRODUCEREN“, „NIVEAU II · VERBANDEN LEGGEN“, „NIVEAU III · BEOORDELEN“, „Valkuil:“.
+
+**BLF and Vergleichsarbeit (Bruijn, nl-24b, 13.12.2026).** The BLF pages write × for the product (Oberschule/GY 10 level),
+the VA pages keep `·` (BGY level). German grades are explained once (1 is the best, 4 is still sufficient). VA notation: exponential
+`b · g^t`, sine `a + b sin(ct)`, `lg` → `log`, `\log_2 20` → `{}^{2}\!\log 20`. People: Lena → Lotte, Tom → Daan. MMS stays German once:
+„wiskundig rekensysteem (in het Duits MMS)“. Merged 13.12.2026: where GY 9 (nl-13) or GY 10 (nl-20) had the same widget string, their
+words stay (lower block wins) - trigo labels „overstaand a“, „aanliggend b“, „schuin c“, the button „Familie tonen“ (potenzfunktion),
+„Apothema“ / „Hoogte – apothema“ for h_s and the cone's s in spitzkoerper and pyramidekegel; the pages blf-koerper and va-geometrie say
+„het apothema“ for h_s too.
+
+| Deutsch | Nederlands |
+|---|---|
+| Polstelle | pool (with verticale asymptoot) |
+| Ereignisbuchstaben | Gewinnlos/Niete → W/N, Mensa → K/T, Engel/Bergmann → E/M, ticket prices v/r/k |
+| dreieckloeser: SSS, SWS, WSW, SSW | ZZZ, ZHZ, HZH, ZZH |
+| Gegenkathete · Ankathete · Hypotenuse | overstaande zijde · aanliggende zijde · schuine zijde (widget labels from GY 9: „overstaand a“ …) |
+| Sinussatz · Kosinussatz | sinusregel · cosinusregel |
+| Höhenwinkel · Öffnungswinkel | hoogtehoek · tophoek (cone) / beeldhoek (camera) |
+| Seitenkante · Seitenhöhe · Mantellinie | opstaande ribbe · apothema `h_s` · beschrijvende lijn (the widget pyramidekegel says „apothema $s$“, GY 10) |
+| Slipanlage · Talsperre · Raddampfer · Lastenrad | trailerhelling · stuwmeer · raderstoomboot · bakfiets |
+| Schwibbogen · Weihnachtspyramide · Skatblatt | kaarsenboog · kerstpiramide · skatspel |
