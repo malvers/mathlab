@@ -96,6 +96,7 @@ window.BuchTR && BuchTR.add('funktionen', {
         '$h$: Anstieg $m_2$': '$h$: eğim $m_2$', '$h$: Achsenabschnitt $n_2$': '$h$: $y$ eksenini kestiği nokta $n_2$',
         'Zwei Geraden und ihre Lage zueinander': 'İki doğru ve birbirlerine göre durumları',
         'schneidend': 'kesişen', 'identisch': 'çakışık',
+        'orthogonal': 'dik', 'parallel': 'paralel',
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
