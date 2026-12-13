@@ -238,6 +238,10 @@ window.BuchNL && BuchNL.add('analysis', {
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // money in the Dutch way for a value that is nothing but an amount (slider values, cells: "30 €" → "€ 30", no-break
+        // space), the amount as in js/buch-nl/finanz.js; only the whole string, so sentences keep their own rules and the
+        // pieces of js/buch-nl/stochastik.js ("€ 1" with a plain space) on the pages that load both still match
+        [/^([-−]?(?:\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+|\d+)(?:,\d+)?)[ \u00a0]€$/, '€\u00a0$1'],
         // book nl-2 mathe12-nl:
         // ableiten: "· 3 von 5 gelöst" → "· 3 van 5 opgelost"
         [/ · (\d+) von (\d+) gelöst/g, ' · $1 van $2 opgelost'],

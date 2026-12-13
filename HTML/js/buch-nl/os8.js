@@ -151,6 +151,10 @@ window.BuchNL && BuchNL.add('os8', {
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // money in the Dutch way for a value that is nothing but an amount (slider values, cells: "30 €" → "€ 30", no-break
+        // space), the amount as in js/buch-nl/finanz.js; only the whole string, so sentences keep their own rules and the
+        // pieces of js/buch-nl/stochastik.js ("€ 1" with a plain space) on the pages that load both still match
+        [/^([-−]?(?:\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+|\d+)(?:,\d+)?)[ \u00a0]€$/, '€\u00a0$1'],
         // book nl-17 mathe8-nl:
         // termwertos8: "Für $x = -2$ ist $3(x + 2) = …$" / "und $…$." on the second line, the verdict and "Dass sie in 3 Zeilen übereinstimmen, reicht nicht."
         [/Für \$x = ([^$]+)\$ ist \$/g, 'Voor $x = $1$ is $'],
