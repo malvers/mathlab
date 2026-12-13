@@ -99,6 +99,12 @@ window.BuchTR && BuchTR.add('funktionen', {
         'orthogonal': 'dik', 'parallel': 'paralel',
         // parabelschar (the cases and reasons are tr0 helpers)
         'Funktionenschar': 'Fonksiyon ailesi', 'Parameter': 'Parametre', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'Bir üyesi vurgulanmış bir parabol ailesi',
+        // ganzrational: katlılık (multiplicity) of a root, tek katlı / çift katlı / üç katlı …
+        'Faktor $a$': 'Çarpan $a$', 'Vielfachheit größer': 'Katlılığı artır', 'Vielfachheit kleiner': 'Katlılığı azalt', 'Vielfachheit': 'Katlılık',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': 'Kökleri $x$ ekseni üzerinde sürükle. 0 katlılık doğrusal çarpanı kaldırır.',
+        'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'Kökleri kaydırılabilen polinom fonksiyon',
+        'einfach': 'tek katlı', 'doppelt': 'çift katlı', 'dreifach': 'üç katlı', 'vierfach': 'dört katlı', 'fünffach': 'beş katlı', 'sechsfach': 'altı katlı',
+        'siebenfach': 'yedi katlı', 'achtfach': 'sekiz katlı', 'neunfach': 'dokuz katlı',
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -166,6 +172,15 @@ window.BuchTR && BuchTR.add('funktionen', {
             '$x = 2$ değerine $y = 2$ ve $y = -2$ karşılık gelir. Oysa bir fonksiyon her $x$ değerine tam olarak bir $y$ değeri karşılık getirir.'],
         // parabelschar: the vertex T(r, k); "für $a = …$" is a rule below
         ['Nullstellen: $', 'Kökler: $'], ['$ · keine Nullstelle', '$ · kök yok'], [' · Scheitel $(', ' · tepe noktası $T('],
+        // ganzrational
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'işaret değişir, grafik $x$ eksenini <b>keser</b>'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'işaret değişir, grafik $x$ eksenini <b>yatay</b> biçimde keser (eyer noktası)'],
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'işaret değişmez, grafik $x$ eksenine <b>değer</b>'],
+        ['$ · Grad $', '$ · derece $'], ['Für $x \\to +\\infty$ geht $f(x) \\to ', '$x \\to +\\infty$ için $f(x) \\to '],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$, $x \\to -\\infty$ için $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Yalnızca en yüksek kuvvetli terim belirler: $'],
+        ['$: einfach → ', '$: tek katlı → '], ['$: doppelt → ', '$: çift katlı → '], ['$: dreifach → ', '$: üç katlı → '], ['$: vierfach → ', '$: dört katlı → '],
+        ['$: fünffach → ', '$: beş katlı → '], ['$: sechsfach → ', '$: altı katlı → '], ['$: siebenfach → ', '$: yedi katlı → '], ['$: achtfach → ', '$: sekiz katlı → '], ['$: neunfach → ', '$: dokuz katlı → '],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
