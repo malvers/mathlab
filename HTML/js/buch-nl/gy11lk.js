@@ -43,6 +43,22 @@ window.BuchNL && BuchNL.add('gy11lk', {
         // verflechtung (wp2-2): Tafel = reep, Box = doos, ME = eh (eenheid), Gozinto-Graph = gozintograaf
         'Tafeln „Classic“ $e_1$': 'Repen „Classic” $e_1$', 'Boxen „Mix“ $e_2$': 'Dozen „Mix” $e_2$',
         // book nl-22 mathegy11lk-nl:
+        'Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz': 'Omslagafbeelding: een kromme met raaklijn, de epsilon-deltastrook rond een punt en een dekpuntiteratie als spinnenwebdiagram',
+        // epsdelta (lb1-1): Streifen = strook, Behauptung = bewering
+        'Streifenbreite $\\varepsilon$': 'Breedte van de strook $\\varepsilon$',
+        'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': 'Grafiek met een horizontale strook met breedte epsilon rond de limiet en een verticale strook met breedte delta rond het punt',
+        // expabl (lb1-3): Schrittweite = stapgrootte, Sekante = koorde
+        'Schrittweite $h = 10^{-k}$': 'Stapgrootte $h = 10^{-k}$', 'Graph von a hoch x mit Sekante durch (0|1) und Tangente': 'Grafiek van a tot de macht x met koorde door (0, 1) en raaklijn',
+        '$a = e$ setzen': 'Neem $a = e$',
+        // drehraum (lb2): Drehachse = draaias
+        'Dieses Bild braucht js/buch-vektoren.js.': 'Deze afbeelding heeft js/buch-vektoren.js nodig.', 'Drehachse:': 'Draaias:', 'Drehachse': 'Draaias',
+        'x-Achse': 'x-as', 'y-Achse': 'y-as', 'z-Achse': 'z-as', 'Ein Haus wird im Raum um eine Koordinatenachse gedreht': 'Een huis wordt in de ruimte om een coördinaatas gedraaid',
+        // fixpunkt (wb2): Fixpunktiteration = dekpuntiteratie, Spinnennetz = spinnenwebdiagram
+        'Funktion φ': 'Functie φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': 'Dekpuntiteratie: spinnenwebdiagram tussen de grafiek van φ en de lijn y = x',
+        // ablnachdef (lb1-2): the canvas label of the tangent
+        'Tangente': 'raaklijn',
+        // fixpunkt (wb2): the button
+        '10 Schritte': '10 stappen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -88,6 +104,39 @@ window.BuchNL && BuchNL.add('gy11lk', {
         ['Für ', 'Voor '], [' Tafeln und ', ' repen en '], [' Boxen braucht man <b>', ' dozen heb je <b>'],
         [' ME Kakao, ', ' eh cacao, '], [' ME Zucker und ', ' eh suiker en '], [' ME Milch</b>.', ' eh melk</b> nodig.'], [' ME', ' eh'],
         // book nl-22 mathegy11lk-nl:
+        // differenzierbarkeit (lb1-2)
+        ['\\text{ rechts, } ', '\\text{ rechts, } '], ['\\text{ links, also } ', '\\text{ links, dus } '],
+        // epsdelta
+        ['$, Behauptung: $', '$, bewering: $'], ['$. Orange: alle $y$ mit $|y - ', '$. Oranje: alle $y$ met $|y - '], ['Blau: Für alle $x \\neq ', 'Blauw: voor alle $x \\neq '],
+        ['$ mit $|x - ', '$ met $|x - '],
+        ['| < \\delta$ liegt $f(x)$ im orangen Streifen. Das größte passende $\\delta$ ist hier etwa ', '| < \\delta$ ligt $f(x)$ in de oranje strook. De grootste passende $\\delta$ is hier ongeveer '],
+        [' (exakt: $', ' (exact: $'],
+        ['. Mach $\\varepsilon$ kleiner: Es gibt immer noch ein $\\delta > 0$. Genau das heißt „Grenzwert“.', '. Maak $\\varepsilon$ kleiner: er is nog steeds een $\\delta > 0$. Precies dat betekent „limiet”.'],
+        ['Kein $\\delta$ passt:', 'Geen enkele $\\delta$ past:'],
+        ['So nah man der 0 von links auch kommt, dort ist $f(x) = -1$, also mindestens 2 vom behaupteten Grenzwert entfernt. Für $\\varepsilon < 2$ scheitert jede Wahl. Die Funktion hat bei 0 keinen Grenzwert, nur einseitige.',
+        'hoe dicht je ook van links bij 0 komt, daar is $f(x) = -1$, dus minstens 2 verwijderd van de beweerde limiet. Voor $\\varepsilon < 2$ mislukt elke keuze. De functie heeft bij 0 geen limiet, alleen eenzijdige limieten.'],
+        // expabl
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0, 1)$.', ': het is genoeg om de limiet van $\\dfrac{a^h - 1}{h}$ voor $h \\to 0$ te kennen, de helling in $(0, 1)$.'],
+        ['Bei welcher Basis ist der Grenzwert genau 1?', 'Bij welk grondtal is de limiet precies 1?'], ['Für $a = ', 'Voor $a = '],
+        ['$ geht der Quotient gegen $\\ln a \\approx ', '$ gaat het quotiënt naar $\\ln a \\approx '],
+        ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', 'Voor $a = e$ is de limiet precies 1: $\\left(e^x\\right)\' = e^x$.'],
+        // drehraum
+        // "Drehung um die z-Achse um 90°: $D_z = …$"
+        ['Drehung um die ', 'Rotatie om de '], ['-Achse um ', '-as over '],
+        ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$. De coördinaat langs de draaias blijft gelijk, '], ['die beiden anderen werden wie in der Ebene gedreht.', 'de andere twee worden gedraaid zoals in het vlak.'],
+        // fixpunkt
+        ['Hier ist $\\varphi\'(x^*) = 0$: Die Folge konvergiert extrem schnell, die Zahl der richtigen Stellen verdoppelt sich etwa bei jedem Schritt (das ist das Newton-Verfahren für $x^2 - 2 = 0$).',
+        'Hier is $\\varphi\'(x^*) = 0$: de rij convergeert extreem snel, het aantal juiste decimalen verdubbelt ongeveer bij elke stap (dat is de methode van Newton voor $x^2 - 2 = 0$).'],
+        ['Wegen $|\\varphi\'(x^*)| < 1$ ist der Fixpunkt <b>anziehend</b>: Nahe bei $x^*$ schrumpft der Fehler bei jedem Schritt etwa um diesen Faktor.',
+        'Omdat $|\\varphi\'(x^*)| < 1$ is, is het dekpunt <b>aantrekkend</b>: dicht bij $x^*$ krimpt de fout bij elke stap ongeveer met deze factor.'],
+        [' Weil $\\varphi\' < 0$ ist, springt die Folge um den Fixpunkt herum (Spirale).', ' Omdat $\\varphi\' < 0$ is, springt de rij om het dekpunt heen (spiraal).'],
+        [' Weil $\\varphi\' > 0$ ist, nähert sie sich von einer Seite (Treppe).', ' Omdat $\\varphi\' > 0$ is, nadert ze van één kant (trap).'],
+        ['Hier ist $|\\varphi\'(x^*)| = 1$: Der Satz sagt nichts. Bei $\\varphi(x) = \\tfrac2x$ springt die Folge ewig zwischen zwei Werten hin und her, ein Zyklus.',
+        'Hier is $|\\varphi\'(x^*)| = 1$: de stelling zegt niets. Bij $\\varphi(x) = \\tfrac2x$ springt de rij eindeloos heen en weer tussen twee waarden, een cyclus.'],
+        ['Wegen $|\\varphi\'(x^*)| > 1$ ist der Fixpunkt <b>abstoßend</b>: Selbst ganz nahe bei $x^*$ wächst der Fehler, die Folge läuft weg.',
+        'Omdat $|\\varphi\'(x^*)| > 1$ is, is het dekpunt <b>afstotend</b>: zelfs heel dicht bij $x^*$ groeit de fout, de rij loopt weg.'],
+        ['$ mit $\\varphi(x) = ', '$ met $\\varphi(x) = '], ['$, Fixpunkt $x^* \\approx ', '$, dekpunt $x^* \\approx '], ['$ (grün), $|\\varphi\'(x^*)| \\approx ', '$ (groen), $|\\varphi\'(x^*)| \\approx '],
+        ['\\text{sehr groß}', '\\text{zeer groot}'],
     ],
     rule: [
         // nl0: notation of the module, for every book
