@@ -62,6 +62,11 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // bruchfunktion (lb1-4): Polstelle = kutup noktası, (hebbare) Lücke = (kaldırılabilir) delik, Zählergrad = payın derecesi
+        'Polstelle': 'Kutup noktası', 'Lücke': 'Delik', 'ohne Vorzeichenwechsel': 'İşaret değişimsiz', 'schiefe Asymptote': 'Eğik asimptot',
+        'Beispiele:': 'Örnekler:', 'Zähler:': 'Pay:', 'Nenner:': 'Payda:', 'Grad 0': 'Derece 0', 'Grad 1': 'Derece 1', 'Grad 2': 'Derece 2',
+        'Grad des Zählers': 'Payın derecesi', 'Grad des Nenners': 'Paydanın derecesi', 'Faktor $k$': 'Çarpan $k$',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Kutup noktaları, delikleri ve asimptotlarıyla bir rasyonel fonksiyonun grafiği',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -148,6 +153,18 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // bruchfunktion (lb1-4); "Nullstellen: $" → "Kökler: $" comes from funktionen.js
+        ['Nullstelle des Zählers $', 'Payın kökü $'], ['Nullstelle des Nenners $', 'Paydanın kökü $'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist ', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik '],
+        ['eine waagerechte Gerade', 'yatay bir doğrudur'], ['eine Gerade', 'bir doğrudur'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Payın derecesi paydanınkinden küçük: yatay asimptot $y = 0$, yani $x$ ekseni.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Payın ve paydanın dereceleri eşit: yatay asimptot $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (baş katsayıların bölümü).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Payın derecesi 1 büyük: polinom bölmesinden $f(x) = '],
+        ['$, schiefe Asymptote $y = ', '$ çıkar, eğik asimptot $y = '], ['Kürzen: $f(x) = ', 'Sadeleştirme: $f(x) = '], ['$ für $x \\neq ', '$, $x \\neq '],
+        ['$ · hebbare Lücken', '$ için · kaldırılabilir delikler'], ['$ · hebbare Lücke', '$ için · kaldırılabilir delik'],
+        [' · Polstellen: ', ' · Kutup noktaları: '],
+        ['$ mit Vorzeichenwechsel', '$ işaret değişimli'], ['$ ohne Vorzeichenwechsel', '$ işaret değişimsiz'], [' (senkrechte Asymptote)', ' (düşey asimptot)'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -174,5 +191,10 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // bruchfunktion (lb1-4): "… mit einem Loch.", "Nullstellen: keine", "Polstellen: keine"; the domain "$D = \mathbb{R} \setminus \{1; -2\}$"
+        // → "$T = \mathbb{R} \setminus \{1, -2\}$" (a semicolon stays as soon as a number has a decimal comma, like the points)
+        [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ', delikleri vardır.' : ', bir deliği vardır.'],
+        [/Nullstellen: keine(?![a-zäöüß])/g, 'Kökler: yok'], [/Polstellen: keine(?![a-zäöüß])/g, 'Kutup noktaları: yok'],
+        [/\$ · \$D = \\mathbb\{R\} \\setminus \\\{([^}]*)\\\}/g, (m, b) => '$ · $T = \\mathbb{R} \\setminus \\{' + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + '\\}'],
     ]
 });
