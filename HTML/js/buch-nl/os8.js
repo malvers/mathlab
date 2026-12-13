@@ -42,6 +42,12 @@ window.BuchNL && BuchNL.add('os8', {
         'Tarif A: € pro kWh': 'Tarief A: € per kWh', 'Tarif B: € pro kWh': 'Tarief B: € per kWh',
         'Tarif A: € pro km': 'Tarief A: € per km', 'Tarif B: € pro km': 'Tarief B: € per km',
         'Kosten der Tarife A und B in Abhängigkeit vom Verbrauch': 'Kosten van de tarieven A en B als functie van het verbruik',
+        // kreisflaecheos8 (u stays for the circumference, as in the pages)
+        'Anzahl der Stücke $n$': 'Aantal stukken $n$',
+        // rosetteos8
+        'Hilfslinien ein/aus': 'Hulplijnen aan/uit', 'Zweiter Ring ein/aus': 'Tweede ring aan/uit', 'Anzahl der Blätter $n$': 'Aantal bladen $n$',
+        'Bei 6 Blättern passt alles genau: Der Radius lässt sich sechsmal auf der Kreislinie abtragen. Jeder Bogen um einen der Punkte geht durch den Mittelpunkt und die beiden Nachbarpunkte. Die Blätter berühren sich gerade.':
+            'Bij 6 bladen past alles precies: de straal kun je zes keer afzetten op de cirkel. Elke boog om een van de punten gaat door het middelpunt en de twee buurpunten. De bladen raken elkaar net.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -77,6 +83,15 @@ window.BuchNL && BuchNL.add('os8', {
         ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'Beide tarieven kosten evenveel per eenheid, de lijnen zijn evenwijdig. '],
         ['Die Tarife sind gleich teuer.', 'De tarieven zijn even duur.'],
         ['Gleichsetzen: $', 'Gelijkstellen: $'], ['$ ergibt $x \\approx ', '$ geeft $x \\approx '],
+        // kreisflaecheos8 (the products are \times already)
+        ['\\,\\%$ von $r$), ', '\\,\\%$ van $r$), '],
+        ['seine Länge ist der halbe Umfang $\\dfrac{u}{2} = \\pi \\times r$. Je mehr Stücke, desto genauer stimmt es:',
+            'zijn lengte is de halve omtrek $\\dfrac{u}{2} = \\pi \\times r$. Hoe meer stukken, hoe beter het klopt:'],
+        // rosetteos8
+        ['Jedes Blatt besteht aus zwei Kreisbögen mit dem Radius $r$ vom Mittelpunkt zu einem Punkt auf der Kreislinie. Die Punkte teilen den Kreis in ',
+            'Elk blad bestaat uit twee cirkelbogen met straal $r$ van het middelpunt naar een punt op de cirkel. De punten verdelen de cirkel in '],
+        ['Weil jedes Blatt $60^\\circ$ breit ist, bleiben bei weniger als 6 Blättern Lücken.', 'Omdat elk blad $60^\\circ$ breed is, blijven er bij minder dan 6 bladen gaten over.'],
+        ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', 'Omdat elk blad $60^\\circ$ breed is, overlappen de bladen elkaar bij meer dan 6.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -101,5 +116,12 @@ window.BuchNL && BuchNL.add('os8', {
         [/Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ([AB]) ist immer günstiger\./g, 'De lijnen snijden elkaar niet bij een positief verbruik: tarief $1 is altijd voordeliger.'],
         [/Tarif ([AB]) ist immer günstiger\./g, 'Tarief $1 is altijd voordeliger.'],
         [/Bis etwa ([\d.,]+) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g, 'Tot ongeveer $1 $2 is tarief $3 voordeliger, daarboven tarief $4.'],
+        // kreisflaecheos8: the picture's label "u : 2 = π · r" and the sentences with the number of pieces
+        [/>u : 2 = π · r</g, '>u : 2 = π × r<'],
+        [/Ein Kreis in (\d+) Stücke geschnitten und die Stücke abwechselnd nebeneinandergelegt/g, 'Een cirkel in $1 stukken gesneden en de stukken om en om naast elkaar gelegd'],
+        [/Die (\d+) Stücke bilden fast ein Rechteck\. Seine Höhe ist fast der Radius \$r\$ \(hier \$/g, 'De $1 stukken vormen bijna een rechthoek. Zijn hoogte is bijna de straal $r$ (hier $'],
+        // rosetteos8
+        [/Rosette mit (\d+) Blättern, mit dem Zirkel konstruiert/g, 'Rozet met $1 bladen, met de passer geconstrueerd'],
+        [/ gleiche Teile von je \$([\d{},]+)\^\\circ\$\. /g, (m, d) => ' gelijke delen van elk $' + d + '^\\circ$. '],
     ]
 });
