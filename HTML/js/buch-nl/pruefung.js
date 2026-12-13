@@ -13,6 +13,14 @@
 window.BuchNL && BuchNL.add('pruefung', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs pruefung/*)
+        // beverteilung: the labels of data-teile in every chapter of the book (kept German in the pages, the skeleton
+        // stays the same as in the German book)
+        'Teil A': 'Deel A', 'Analysis': 'Analyse', 'Geometrie oder Algebra': 'Meetkunde of algebra', 'Stochastik': 'Kansrekening',
+        'Aufgabe 1': 'Opgave 1', 'Aufgabe 2': 'Opgave 2', 'Aufgabe 3': 'Opgave 3',
+        // pruefungsuhr: the clock's buttons; "Zurück" here sets the clock back (the shared word of js/buch-nl.js says
+        // "Ongedaan maken"; only the overview and rehearsal pages load this module, none of them an undo widget);
+        // "Start" is Dutch as it is
+        'Pause': 'Pauze', 'Zurück': 'Terugzetten',
         // book nl-24 pruefung-nl (Abitur: start page, abi-*):
         // book nl-24b pruefung-nl (BLF, Vergleichsarbeit: blf-*, va-*):
     },

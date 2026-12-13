@@ -443,4 +443,28 @@ Terms the book adds go here.
 
 ## pruefung-nl (Prüfungstraining, blocks nl-24 Abitur and nl-24b BLF/Vergleichsarbeit)
 
-Terms the book adds go here.
+Set by Hudde (nl-24, 13.12.2026). Notation as in BGY 11/12/13 (`P(2, 3)`, `P(1,5; 2)`, `[1, 2]`, `⟨1, 2⟩`, `30%`, `€ 4`,
+`V`, `P(A \mid B)`, inner product `\cdot`, maximum `H`, minimum `L`, buigpunt `B`). "Abitur", "BLF (Besondere
+Leistungsfeststellung)", "Vergleichsarbeit", "Berufliches Gymnasium", "Gymnasium", "Grundkurs" (GK), "Leistungskurs" (LK)
+stay German, explained once on the start page. The exam instructions keep the formal tone of the German exam as Dutch
+exams write it (imperative: „Bereken …", „Toon aan …"); everything else says "je".
+
+| Deutsch | Nederlands |
+|---|---|
+| Prüfungstraining · Prüfung · Prüfungsformat | examentraining · examen · examenformat |
+| Teil A · Teil B · Satz 1 (of part A) · Pflichtaufgabe · Wahlaufgabe | deel A · deel B · reeks 1 · verplichte opgave · keuzeopgave |
+| Bewertungseinheiten (BE) | punten („4 punten“, table head „punten“) |
+| Anforderungsbereich (AFB I, II, III) | niveau (niveau I, II, III); start page: the German „Anforderungsbereiche“ |
+| Operatoren · angeben, nennen · berechnen, bestimmen, ermitteln · zeigen, nachweisen · begründen · beurteilen · deuten | opdrachtwoorden · geef, noem · bereken, bepaal · toon aan · beredeneer (verklaar) · beoordeel · interpreteer |
+| Generalprobe · Werkzeugkasten · Merkkasten · Falle | generale repetitie · gereedschapskist · onthoudkader · valkuil |
+| Hilfsmittel · ohne / mit Hilfsmitteln · Formelsammlung · Taschenrechner | hulpmiddelen · zonder / met hulpmiddelen · formulekaart · rekenmachine |
+| GTR / MMS (mathematisches Mehrzwecksystem) · CAS | GR (grafische rekenmachine) · CAS |
+| Kennziffer (of a course) · Lehrkraft | code (van de cursus) · docent |
+| Notenskala · Note | cijferschaal · cijfer |
+| Ankreuzaufgabe | meerkeuzevraag |
+| e-Funktion | e-functie |
+| Walmdach | schilddak |
+| Verflechtung · Rohstoffbedarf · Deckungsbeitrag | productieketen · grondstoffenbehoefte · dekkingsbijdrage |
+| Technologiematrix · Leontief-Inverse | technologiematrix · Leontief-inverse |
+| Trigonometrie (BLF, VA) | goniometrie |
+| Gewächshaus · Eiswaffel · Slipanlage · Mensa | kas · ijshoorntje · trailerhelling · kantine |
