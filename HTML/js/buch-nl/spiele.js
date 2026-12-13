@@ -15,9 +15,9 @@ window.BuchNL && BuchNL.add('spiele', {
         // nl0: the helpers of the module (outside every widget; check.mjs spiele/*)
         // the games of spielstreuung (GY 10, OS 10): Münzwette = muntweddenschap, Los = lot; 'Glücksrad' is in js/buch-nl/stochastik.js
         'Münzwette': 'Muntweddenschap', 'Los': 'Lot',
-        'Einsatz 1 €. Wappen: 2 € zurück, Zahl: nichts.': 'Inzet € 1. Kop: € 2 terug, munt: niets.',
-        'Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{10}$ gibt es 10 € zurück, sonst nichts.': 'Inzet € 1. Met kans $\\tfrac{1}{10}$ krijg je € 10 terug, anders niets.',
-        'Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{100}$ gibt es 100 € zurück, sonst nichts.': 'Inzet € 1. Met kans $\\tfrac{1}{100}$ krijg je € 100 terug, anders niets.',
+        'Einsatz 1 €. Wappen: 2 € zurück, Zahl: nichts.': 'Inzet € 1. Kop: € 2 terug, munt: niets.',
+        'Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{10}$ gibt es 10 € zurück, sonst nichts.': 'Inzet € 1. Met kans $\\tfrac{1}{10}$ krijg je € 10 terug, anders niets.',
+        'Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{100}$ gibt es 100 € zurück, sonst nichts.': 'Inzet € 1. Met kans $\\tfrac{1}{100}$ krijg je € 100 terug, anders niets.',
         // the random variables on two dice (the keys of verteilung, also read by other widgets): 'Augensumme' is in js/buch-nl/stochastik.js
         'Differenz': 'Verschil', 'Maximum': 'Maximum', 'Anzahl Sechsen': 'Aantal zessen',
         // book nl-12 mathegy8-nl:
