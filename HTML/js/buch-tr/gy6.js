@@ -89,6 +89,19 @@ window.BuchTR && BuchTR.add('gy6', {
         'Leihzeit in h': 'Kiralama süresi (saat)', 'Preis in €': 'Fiyat (€)',
         'Wortform:': 'Sözel:', 'Tabelle:': 'Tablo:', 'Gleichung:': 'Denklem:',
         'Keine. Die Temperatur kann man nur messen, nicht ausrechnen.': 'Yok. Sıcaklık yalnızca ölçülebilir, hesaplanamaz.',
+        // proportional6: doğru orantılı / ters orantılı
+        'direkt proportional': 'doğru orantılı', 'indirekt proportional': 'ters orantılı', 'keins von beiden': 'hiçbiri',
+        'Äpfel': 'Elma', 'Kuchen': 'Kek', 'Taxi': 'Taksi', 'Beispiel': 'Örnek',
+        'Masse in kg': 'Kütle (kg)', 'Personen': 'Kişi', 'Stück pro Person': 'Kişi başı dilim', 'Strecke in km': 'Yol (km)',
+        // dreisatz6 (the amounts with their unit, "4 Pumpen", and the arrows "↓ : 3" are rules below)
+        'Pumpen': 'Pompa', 'Hefte': 'Defter', 'Futter': 'Yem', 'Antwort:': 'Cevap:',
+        '3 kg Äpfel kosten 7,50 €. Wie viel kosten 5 kg?': '3 kg elma 7,50 €. 5 kg kaç avro?',
+        '4 Pumpen leeren ein Becken in 6 Stunden. Wie lange brauchen 3 Pumpen?': '4 pompa bir havuzu 6 saatte boşaltıyor. 3 pompa ne kadar sürede boşaltır?',
+        '5 Hefte kosten 4 €. Wie viel kosten 8 Hefte?': '5 defter 4 €. 8 defter kaç avro?',
+        'Ein Futtervorrat reicht für 12 Kaninchen 10 Tage. Wie lange reicht er für 8 Kaninchen?': 'Bir yem stoku 12 tavşana 10 gün yetiyor. 8 tavşana ne kadar yeter?',
+        '5 kg Äpfel kosten 12,50 €.': '5 kg elma 12,50 €.', '3 Pumpen brauchen 8 Stunden.': '3 pompa 8 saatte boşaltır.',
+        '8 Hefte kosten 6,40 €.': '8 defter 6,40 €.', 'Für 8 Kaninchen reicht das Futter 15 Tage.': 'Yem 8 tavşana 15 gün yeter.',
+        'Schritt 1: Schreib auf, was du weißt.': '1. adım: Bildiklerini yaz.', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': '3. adım: Aranan miktara çık.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -139,6 +152,21 @@ window.BuchTR && BuchTR.add('gy6', {
         ['Die gestrichelte Linie verbindet nur die Messpunkte. Was dazwischen geschah, weiß man nicht genau.',
             'Kesikli çizgi yalnızca ölçüm noktalarını birleştirir. Arada ne olduğu tam olarak bilinmez.'],
         ['Abgerechnet wird nur nach ganzen Stunden, darum gibt es nur einzelne Punkte.', 'Ücret yalnızca tam saatlere göre hesaplanır, bu yüzden yalnızca tek tek noktalar vardır.'],
+        // proportional6
+        ['Graph der Zuordnung ', 'Eşlemenin grafiği: '],
+        ['Äpfel: 1 kg kostet 2,50 €', 'Elma: 1 kg 2,50 €'], ['24 Stück Kuchen werden gerecht verteilt', '24 dilim kek adil bir şekilde paylaştırılıyor'],
+        ['Taxi: 3 € Grundgebühr und 2 € pro km', 'Taksi: 3 € açılış ücreti ve km başına 2 €'], ['. Zieh den gelben Punkt.', '. Sarı noktayı sürükle.'],
+        ['Der Quotient $y : x$ ist immer $2{,}5$: <b>direkt proportional</b>. Der Graph ist eine Gerade durch den Ursprung.',
+            '$y \\div x$ bölümü hep $2{,}5$: <b>doğru orantılı</b>. Grafik orijinden geçen bir doğrudur.'],
+        ['Das Produkt $x \\cdot y$ ist immer $24$: <b>indirekt proportional</b>. Doppelt so viele Personen, halb so viel Kuchen.',
+            '$x \\cdot y$ çarpımı hep $24$: <b>ters orantılı</b>. İki kat kişi, yarı kadar kek.'],
+        ['Je mehr Kilometer, desto teurer. Aber der Quotient ändert sich: <b>nicht proportional</b>. Die Gerade geht nicht durch den Ursprung.',
+            'Ne kadar çok kilometre, o kadar pahalı. Ama bölüm değişiyor: <b>orantılı değil</b>. Doğru orijinden geçmiyor.'],
+        // dreisatz6
+        ['Schritt 2: Rechne auf eins zurück. ', '2. adım: Bire indir. '],
+        ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', 'doğru orantılı: İki tarafta da aynı sayıyla aynı işlem yapılır.'],
+        ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
+            'ters orantılı: Sağda ters işlem yapılır. Soldaki “÷ 4” sağda “· 4” olur.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -174,5 +202,10 @@ window.BuchTR && BuchTR.add('gy6', {
         [/>(\d+) Versuche</g, '>$1 deneme<'],
         // darstellung6: "Gewählt: Uhrzeit 12 → Temperatur 14."
         [/Gewählt: Uhrzeit /g, 'Gewählt: saat '], [/ → Temperatur /g, ' → sıcaklık '],
+        // dreisatz6: "4 Pumpen" → "4 pompa" (no plural after a number in Turkish); the arrows "↓ : 3" → "↓ ÷ 3"
+        [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage)</g, (m, n, u) => '>' + n + ' ' + ({ 'Pumpen': 'pompa', 'Hefte': 'defter', 'Kaninchen': 'tavşan', 'Tage': 'gün' })[u] + '<'],
+        [/(↓ ): (?=\d)/g, '$1÷ '],
+        // proportional6: the head of the quotient column
+        [/<th>\$y : x\$<\/th>/g, '<th>$$y \\div x$$</th>'],
     ]
 });
