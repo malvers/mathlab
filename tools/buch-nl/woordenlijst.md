@@ -546,7 +546,34 @@ Terms the book adds go here.
 
 ## mathe6-nl (OS 6, block nl-15)
 
-Terms the book adds go here.
+Set by Minnaert (nl-15, 13.12.2026). Lower secondary (groep 8 / brugklas), notation and words as in mathegy6-nl (GY 6): × for the product
+in the pages, ":" for division, points `P(3, 5)` / `(1,5; 12)`, sets with commas `\{1, 2, 3, 6\}`, percent `30%`, money `€ 2,35` and „… euro”
+after a formula. "Oberschule" stays German, explained once on the start page (school for klas 5–10 next to the Gymnasium; Hauptschulabschluss
+after klas 9, Realschulabschluss after klas 10, roughly the vmbo, the Realschulabschluss like the mavo diploma). Labs „(in het Duits)”.
+Letters `A`, `g`, `h`, `u`, `V`, `O`, `G`, `M`, `e`, `f` stay (said once on lb3-2 and lb4, "G M O u bleiben"); German school grades in lb1-3
+stay („Duitse schoolcijfers, 1 is het best”). Names: Lea → Lotte, Lina/Ina/Ida → Noor, Tim/Max → Thijs, Tom → Daan, Ben/Paul → Bram,
+Lia/Mia/Paula → Fleur, Can → Cem, Jana/Anna → Anouk.
+
+| Deutsch | Nederlands |
+|---|---|
+| gebrochene Zahlen · Erweitern · Kürzen · vollständig gekürzt | gebroken getallen · gelijkwaardige breuk maken (teller en noemer × 3) · vereenvoudigen · helemaal vereenvoudigd |
+| Dreisatz (direkt / indirekt) · Einheit | rekenen via 1 (recht / omgekeerd evenredig), verhoudingstabel; the German *Dreisatz* and the old Dutch „regel van drie” named once (lb2-2) |
+| Ausgangsmenge · Zielmenge · Pfeildarstellung | beginverzameling · doelverzameling · pijlendiagram |
+| wenn – dann · je – desto · Umkehrung · Gegenbeispiel | als – dan · hoe – hoe · omkering · tegenvoorbeeld |
+| systematisch probieren · rückwärts arbeiten · auf Bekanntes zurückführen | slim proberen · terugwerken · terugvoeren op iets bekends |
+| Zufallsversuch · Strichliste · Reißzwecke | kansexperiment · turven · punaise |
+| Kongruenzsätze sss, sws, wsw, SsW, www | ZZZ, ZHZ, HZH, ZzH, HHH (as mathegy6-nl) |
+| Körper · Ecken, Kanten, Flächen · Grundriss · Schrägbild · Netz | ruimtefiguur · hoekpunten, ribben, zijvlakken · bovenaanzicht · scheve projectie · uitslag |
+| Zerlegen · Ergänzen · Ar · Hektar | splitsen · aanvullen · are · hectare |
+| Tangram: großes / mittleres / kleines Dreieck · Soma-Würfel | grote / middelgrote / kleine driehoek · soma-kubus |
+| Turm von Hanoi: Scheibe, Stab, Zug | toren van Hanoi: schijf, stok, zet („Oplossing tonen”) |
+| Nim: Hölzer, nehmen, Vierer zeigen | lucifers, pakken, „Viertallen tonen” |
+| Schiebepuzzle: Steine, Lücke, Mischen, Ordnen | schuifpuzzel: blokjes, gat, „Husselen”, „Ordenen” |
+| Augensumme · Würfelwettrennen · fair | som van de ogen · dobbelrace · eerlijk |
+| Ruten · Quadratruten · Ellen · Groschen | roeden · vierkante roeden · el · groschen |
+
+The os6 widgets (titelbildos6, wuerfelbauos6, tangramos6, hanoios6, nimos6, schiebeos6, augensummeos6) are translated in the nl-15 block of
+`js/buch-nl/os6.js` (words, phrases and rules tied to the widgets' markup); wuerfelbauos6 and the tangram helpers are shared with OS 5 (nl-14).
 
 ## mathe7-nl (OS 7, block nl-16)
 
