@@ -83,7 +83,7 @@ window.BuchNL && BuchNL.add('exponential', {
         'Der Definitionsbereich ist der Bereich, in dem <b>beide</b> Funktionen definiert sind.': 'Het domein bestaat uit alle $x$ waarvoor <b>beide</b> functies gedefinieerd zijn.',
         'Im Allgemeinen ist $f(g(x)) \\neq g(f(x))$: Probier die andere Reihenfolge.': 'In het algemeen is $f(g(x)) \\neq g(f(x))$: probeer de andere volgorde.',
         // expanwendung
-        'Sachverhalt': 'Situatie', 'Wachstums- oder Zerfallskurve mit Zielwert': 'Groei- of vervalkromme met doelwaarde', 'Zielwert $Z$': 'Doelwaarde $Z$',
+        'Anzahl': 'Aantal', 'Sachverhalt': 'Situatie', 'Wachstums- oder Zerfallskurve mit Zielwert': 'Groei- of vervalkromme met doelwaarde', 'Zielwert $Z$': 'Doelwaarde $Z$',
         // funktionsklassen
         'Funktionsklasse': 'Soort functie', 'Typische Graphen der gewählten Funktionsklasse': 'Typische grafieken van de gekozen soort functie',
         // skizze
