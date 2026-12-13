@@ -77,7 +77,6 @@ window.BuchTR && BuchTR.add('stochastik', {
         'Vorlage': 'Hazır örnek', 'Ereignis bearbeiten': 'Olayı düzenle', 'Verknüpfung:': 'İşlem:', 'Verknüpfung': 'İşlem',
         'Mengendiagramm der Ereignisse A und B': 'A ve B olaylarının Venn şeması', 'Die Zahlen, die in beiden Ereignissen liegen.': 'İki olayda da bulunan sayılar.',
         '$A$ bearbeiten': '$A$ düzenle', '$B$ bearbeiten': '$B$ düzenle',
-        'gerade · Vielfaches von 3': "çift · 3'ün katı", 'Primzahl · größer als 6': "asal sayı · 6'dan büyük",
         // urne: torba (urn), sıralı / sırasız (with / without order); "mit/ohne Zurücklegen" are tr-1 words
         'Kugeln $n$': 'Top sayısı $n$', 'Ziehungen $k$': 'Çekiliş sayısı $k$',
         'n kleiner': 'n azalt', 'n größer': 'n artır', 'k kleiner': 'k azalt', 'k größer': 'k artır',
