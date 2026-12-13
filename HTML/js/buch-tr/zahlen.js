@@ -64,5 +64,7 @@ window.BuchTR && BuchTR.add('zahlen', {
         [/^Nein, \$(.+?)\$ gehört nicht zu den (natürliche|ganze|rationale|reelle) Zahlen\./, (m, x, k) => 'Hayır, $' + x + '$ bir ' + { 'natürliche': 'doğal', 'ganze': 'tam', 'rationale': 'rasyonel', 'reelle': 'gerçek' }[k] + ' sayı değil.'],
         // schaltung: "→ Lampe <b>an</b>" / "<b>aus</b>" (the rules run before the pieces)
         [/→ Lampe <b>an<\/b>/g, '→ lamba <b>yanıyor</b>'], [/→ Lampe <b>aus<\/b>/g, '→ lamba <b>sönük</b>'],
+        // schaltung: the negation the Turkish school way, \overline{a} → a' (as on the page; the conjugate \overline{z_1} keeps its bar)
+        [/\\overline\{([a-z])\}/g, "$1'"],
     ]
 });

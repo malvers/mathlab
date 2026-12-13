@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 11 · Bölüm İ · Karmaşık sayılar ve anahtarlama cebiri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Gezinti olarak seçmeli alan 1 ve 3: karmaşık düzlem, doğruluk tabloları, devreler. Bölüm İ, etkileşimli ders kitabı Matematik · Fachoberschule 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">İLERİ BAKIŞLAR</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">İLERİ BAKIŞLAR · SEÇMELİ ALAN 1 VE 3 · HAZİRAN</p>
+            <h1>Karmaşık sayılar ve anahtarlama cebiri</h1>
+            <p class="b-hero-lead">Öğretim yılı sonunda iki gezinti. Birincisi sayıları bir kez daha genişletir: Birdenbire $x^2 = -1$ denkleminin bir çözümü olur ve sayılar bir düzlemde oklara dönüşür.
+                İkincisi, her akıllı telefonun ve her bilgisayarın hesap yaptığı mantığa götürür: yalnızca <b>açık</b> ya da <b>kapalı</b> olabilen anahtarlar ve
+                olasılık hesabından zaten tanıdığın kurallar.</p>
+            <div class="b-chips"><span class="b-chip">GEZİNTİLER</span><span class="b-chip">2 KONU</span><span class="b-chip">3 LAB</span><span class="b-chip">BİLİŞİM</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["sqrt(4-x^2)","-sqrt(4-x^2)"]' data-labels='["",""]' data-x="-3.5,3.5" data-y="-2.4,2.4" data-pts="[[2,0],[0,2],[-2,0],[0,-2],[1.4142,1.4142]]" data-xl="Re" data-yl="Im" data-h="240" data-equal data-aria="Karmaşık düzlem: mutlak değeri 2 olan bütün karmaşık sayılar bir çember üzerindedir"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU İLERİ BAKIŞLARDA ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>sayı kümelerinin neden <b>karmaşık sayılara</b> kadar genişletildiğini anlamak</li>
+                <li>sanal birim $\mathrm{i}$ ile hesap yapmak ve karmaşık sayıları <b>karmaşık düzlemde</b> göstermek</li>
+                <li>önermeleri ve devreleri <b>VE</b>, <b>VEYA</b> ve <b>DEĞİL</b> ile tanımlamak ve doğruluk tabloları oluşturmak</li>
+                <li>devre ifadelerini hesap kurallarıyla sadeleştirmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$x^2 + 4 = 0$ denkleminin kaç gerçek çözümü vardır?</p><div class="b-mc"><button>iki</button><button>bir</button><button>hiç</button></div><div class="b-sol"><p>Bir kare asla negatif değildir.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$(0, 0)$ ile $(3, 4)$ arasındaki doğru parçası ne kadar uzundur?</p><div class="b-sol"><p>Pisagor: $\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">De Morgan'a göre $(A \cup B)'$ nedir?</p><div class="b-mc"><button>$A' \cup B'$</button><button>$A' \cap B'$</button><button>$A \cap B$</button></div><div class="b-sol"><p>“Ne $A$ ne $B$”, 2.1. bölüm</p></div></div>
+            <div class="b-q" data-ans="0,81" data-ph="Ondalık sayı"><p class="b-q-text">Seri bağlı iki parçanın her biri 0,9 olasılıkla çalışıyor. Seri bağlamanın çalışma olasılığı nedir?</p><div class="b-sol"><p>$0{,}9^2$, 2.2. bölüm</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">10'U İKİYE BÖLMEK</div>
+            <div class="b-text"><p>10 sayısını, çarpımları 40 olacak biçimde iki terime ayırın.</p>
+                <ul><li>İkinci dereceden bir denklem kurun ve çözün. Ne oluyor?</li><li>Yine de $5 + \sqrt{-15}$ ve $5 - \sqrt{-15}$ ile hiçbir şey olmamış gibi hesaba devam edin. Toplam ve çarpım tutuyor mu?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">MERDİVEN BOŞLUĞU</div>
+            <div class="b-text"><p>Bir merdivenin altında ve üstünde birer ışık anahtarı var. Diğeri nasıl durursa dursun, her biri ışığı açıp kapatabilmeli.</p>
+                <ul><li>Bunu yapabilen bir devre çizin. Anahtarlar arasında kaç kablo gerekir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">BİLGİSAYARDA 1 + 1</div>
+            <div class="b-text"><p>Bir bilgisayar yalnızca 0 ve 1'i bilir. İkilik sistemde $1 + 1 = 10$'dur.</p>
+                <ul><li>Tek basamaklı iki ikilik sayı toplanırken sonda hangi rakam durur, hangisi elde olarak öne geçer? Bir tablo oluşturun.</li></ul></div>
+            <a class="b-lab" data-lab="binaer" href="../../binaer.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İKİLİK SAYILAR</span><span class="b-lab-what">İkilik sistem için bir hesap tahtası</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Karmaşık sayılar" data-toc-k="1" data-toc-short="1 Karmaşık">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">SEÇMELİ ALAN 1 · GEZİNTİ</span></div>
+    <h2><span class="b-no">1</span>Karmaşık sayılar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Çarpımı 40 olan iki parçaya ayrılmış on: $x(10 - x) = 40$, $x^2 - 10x + 40 = 0$ denklemine ve $x = 5 \pm \sqrt{-15}$'e götürür. Gerçek bir sayı değil.
+                Yine de hesaba devam edilirse toplam $10$, çarpım $25 - (-15) = 40$ olur. “İmkânsız” sayılar hesap kurallarına uyar.</p></div></div>
+            <div class="b-text"><p>1.1. bölümdeki gibi bir sayı kümesi, eski kümede bir hesap yapılamadığı için genişletilir. $\mathrm{i}^2 = -1$ olan bir $\mathrm{i}$ sayısı icat edilir.
+                Onunla her ikinci dereceden denklem çözülebilir olur. Carl Friedrich Gauss'tan beri bu tür sayılar bir düzlemin noktaları olarak gösterilir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KARMAŞIK SAYILAR</div>
+                <div class="b-text">
+                    <p><b>Sanal birim</b> $\mathrm{i}$, $\mathrm{i}^2 = -1$ ile tanımlanır.</p>
+                    <p>Bir <b>karmaşık sayı</b>, <b>gerçek kısmı</b> $a$ ve <b>sanal kısmı</b> $b$ olan $z = a + b\,\mathrm{i}$ sayısıdır. Bütün karmaşık sayılar $\mathbb{C}$ kümesini oluşturur ve $\mathbb{R} \subset \mathbb{C}$'dir.</p>
+                    <p>İfadelerdeki gibi <b>hesapla</b>, sonra $\mathrm{i}^2$ yerine $-1$ koy: $(a + b\mathrm{i})(c + d\mathrm{i}) = (ac - bd) + (ad + bc)\,\mathrm{i}$.</p>
+                    <p><b>Karmaşık düzlem:</b> $z = a + b\mathrm{i}$, $(a, b)$ noktasıdır. <b>Mutlak değer</b> $|z| = \sqrt{a^2 + b^2}$, <b>eşlenik</b> $\overline{z} = a - b\mathrm{i}$, $\;z \cdot \overline{z} = a^2 + b^2$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>i'nin kuvvetleri:</b> $\mathrm{i}^1 = \mathrm{i}$, $\mathrm{i}^2 = -1$, $\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$, sonra tekrarlanır.</p>
+            <p class="b-note"><b>Teknikte</b> elektrik mühendisleri alternatif akımları tanımlamak için karmaşık sayılarla hesap yapar. Orada sanal birime çoğunlukla $\mathrm{j}$ denir.</p>
+            <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">IMAGINARY NUMBERS</span><span class="b-lab-what">Dokunarak keşfedilen karmaşık düzlem</span></span></a>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KARMAŞIK DÜZLEMDE HESAP</div>
+        <p class="b-help" style="margin:0 0 12px">$z_1$ ve $z_2$'yi sürükle. Toplamak okları uç uca eklemek demektir. Çarparken uzunluklar çarpılır, açılar toplanır.</p>
+        <div data-widget="komplex"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · TOPLAMAK VE ÇARPMAK</div>
+            <div class="b-text"><p>$(3 + 2\mathrm{i}) + (1 - 4\mathrm{i})$ ve $(3 + 2\mathrm{i}) \cdot (1 - 4\mathrm{i})$ değerlerini hesapla.</p></div>
+            <div class="b-sol"><p>Toplam: $4 - 2\mathrm{i}$.</p>
+                <p>Çarpım: $3 - 12\mathrm{i} + 2\mathrm{i} - 8\mathrm{i}^2 = 3 - 10\mathrm{i} + 8 = $ <span class="b-res">$11 - 10\mathrm{i}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · İKİNCİ DERECEDEN BİR DENKLEM</div>
+            <div class="b-text"><p>$x^2 + 2x + 5 = 0$ denklemini $\mathbb{C}$ içinde çöz.</p></div>
+            <div class="b-sol"><p>$\Delta = 4 - 20 = -16$, $x = \dfrac{-2 \pm \sqrt{-16}}{2} = \dfrac{-2 \pm 4\mathrm{i}}{2} = $ <span class="b-res">$-1 \pm 2\mathrm{i}$</span>.</p>
+                <p>Sağlama: $(-1 + 2\mathrm{i})^2 + 2(-1 + 2\mathrm{i}) + 5 = (-3 - 4\mathrm{i}) + (-2 + 4\mathrm{i}) + 5 = 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $(2 + \mathrm{i}) + (3 - 5\mathrm{i})$ &nbsp; b) $(4 - 2\mathrm{i}) - (1 + 3\mathrm{i})$ &nbsp; c) $\mathrm{i}^3$ &nbsp; d) $\mathrm{i}^4$</p></div>
+            <div class="b-sol"><p>a) $5 - 4\mathrm{i}$ &nbsp; b) $3 - 5\mathrm{i}$ &nbsp; c) $-\mathrm{i}$ &nbsp; d) $1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Mutlak değeri hesapla: a) $|3 + 4\mathrm{i}|$ &nbsp; b) $|-5\mathrm{i}|$ &nbsp; c) $|1 + \mathrm{i}|$</p></div>
+            <div class="b-sol"><p>a) $5$ &nbsp; b) $5$ &nbsp; c) $\sqrt2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hesapla: a) $(2 + 3\mathrm{i})(2 - 3\mathrm{i})$ &nbsp; b) $(1 + \mathrm{i})^2$</p></div>
+            <div class="b-sol"><p>a) $4 - 9\mathrm{i}^2 = 13$, gerçek bir sayı, çünkü $z \cdot \overline{z} = |z|^2$ &nbsp; b) $1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\mathbb{C}$ içinde çöz: $x^2 - 4x + 13 = 0$.</p></div>
+            <div class="b-sol"><p>$\Delta = 16 - 52 = -36$, $x = \dfrac{4 \pm 6\mathrm{i}}{2} = 2 \pm 3\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$z = 1 + \mathrm{i}$ sayısını art arda dört kez $\mathrm{i}$ ile çarp ve sonuçları çiz. $\mathrm{i}$ ile çarpma karmaşık düzlemde ne yapar?</p></div>
+            <div class="b-sol"><p>$1 + \mathrm{i} \to -1 + \mathrm{i} \to -1 - \mathrm{i} \to 1 - \mathrm{i} \to 1 + \mathrm{i}$. Her seferinde orijin etrafında saat yönünün tersine $90^\circ$'lik bir dönme.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-1" data-ph="Sayı"><p class="b-q-text">$\mathrm{i}^2$ kaçtır?</p><div class="b-sol"><p>$-1$, $\mathrm{i}$ böyle tanımlanır.</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$|3 + 4\mathrm{i}|$ kaçtır?</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+        <div class="b-q" data-ans="13" data-ph="Sayı"><p class="b-q-text">$(2 + 3\mathrm{i})(2 - 3\mathrm{i})$ değerini hesapla.</p><div class="b-sol"><p>$4 + 9$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Anahtarlama cebiri" data-toc-k="2" data-toc-short="2 Anahtarlama">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">SEÇMELİ ALAN 3 · GEZİNTİ</span></div>
+    <h2><span class="b-no">2</span>Anahtarlama cebiri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Art arda iki anahtar: ışık yalnızca <b>ikisi de</b> kapalıysa yanar. Yan yana iki anahtar: <b>en az biri</b> kapalıysa ışık yanar.
+                Bunlar tam olarak “ve” ile “veya” sözcükleridir. “Kapalı, akım geçiyor” için 1 ve “açık” için 0 ile her devre bir hesap ifadesine dönüşür.</p></div></div>
+            <div class="b-text"><p>Yalnızca iki değerle yapılan bu hesaba <b>anahtarlama cebiri</b> ya da Boole cebiri denir. Kuralları olaylarınkine benzer:
+                $\cup$, $\vee$ olur; $\cap$, $\wedge$ olur; tümleyen olay da değilleme olur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · VE, VEYA, DEĞİL</div>
+                <div class="b-text">
+                    <p><b>Ve bağlacı</b> $a \wedge b$ (VE, <b>seri bağlama</b>): yalnızca $a = 1$ ve $b = 1$ ise $1$.</p>
+                    <p><b>Veya bağlacı</b> $a \vee b$ (VEYA, <b>paralel bağlama</b>): en az biri $1$ ise $1$.</p>
+                    <p><b>Değilleme</b> $a'$ (DEĞİL): değeri tersine çevirir. Anahtar olarak, basıldığında devreyi kesen bir açıcı kontak.</p>
+                    <p><b>Kurallar:</b> $a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$ · $a \vee a' = 1$ · $a \wedge a' = 0$ · De Morgan: $(a \vee b)' = a' \wedge b'$, $(a \wedge b)' = a' \vee b'$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Doğruluk tablosu:</b> $n$ anahtarda $2^n$ konum, yani $2^n$ satır vardır. 2.3. bölümdeki sayma ilkesi.</p>
+            <a class="b-lab" data-lab="einsundeins" href="../../einsundeinsgleichzwei.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">1 + 1 = 2</span><span class="b-lab-what">Programdan tam toplayıcıya</span></span></a>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÜÇ DEVRE</div>
+        <p class="b-help" style="margin:0 0 12px">Anahtarlara ya da düğmelere dokun. Doğruluk tablosunun o an geçerli olan satırı vurgulanır. Vavien devresi, keşiflerdeki merdiven boşluğudur.</p>
+        <div data-widget="schaltung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · BİR DOĞRULUK TABLOSU</div>
+            <div class="b-text"><p>$(a \wedge b) \vee a'$ için doğruluk tablosunu oluştur.</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>$a$</th><th>$b$</th><th>$a \wedge b$</th><th>$a'$</th><th>Sonuç</th></tr>
+                <tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="b-hot">1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="b-hot">1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td class="b-hot">1</td></tr></table></div>
+                <p><span class="b-res">$a' \vee b$</span> de aynı değerlere sahiptir: yalnızca $a = 1$ ve $b = 0$ ise $0$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · SADELEŞTİRMEK</div>
+            <div class="b-text"><p>$(a \wedge b) \vee (a \wedge b')$ ifadesini sadeleştir. Bu, devre için ne anlama gelir?</p></div>
+            <div class="b-sol"><p>Dağılma özelliği tersten: $a \wedge (b \vee b') = a \wedge 1 = $ <span class="b-res">$a$</span>.</p>
+                <p>İki kollu ve dört kontaklı devre tek bir $a$ anahtarıyla değiştirilebilir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$a \vee b'$ için doğruluk tablosunu oluştur.</p></div>
+            <div class="b-sol"><p>$a, b = 0, 0$: 1 · $0, 1$: 0 · $1, 0$: 1 · $1, 1$: 1</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>VE mi, VEYA mı? a) Bir alarm sistemi kapı ya da bir pencere açılınca çalar. b) Bir kahve makinesi, depoda su varsa ve düğmeye basılırsa çalışır.</p></div>
+            <div class="b-sol"><p>a) VEYA, paralel bağlama &nbsp; b) VE, seri bağlama</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$(a \wedge b)' = a' \vee b'$ De Morgan kuralını bir doğruluk tablosuyla kontrol et.</p></div>
+            <div class="b-sol"><p>İki taraf da $00, 01, 10, 11$ için $1, 1, 1, 0$ değerlerini verir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$(a \vee b) \wedge (a \vee b')$ ifadesini sadeleştir.</p></div>
+            <div class="b-sol"><p>$a \vee (b \wedge b') = a \vee 0 = a$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir lamba, üç anahtar $a$, $b$, $c$'den en az ikisi açıkken yanmalı. Bir devre ifadesi yaz ve doğruluk tablosunu oluştur.</p></div>
+            <div class="b-sol"><p>$(a \wedge b) \vee (a \wedge c) \vee (b \wedge c)$. 8 satırdan tam 4'ü 1 verir: $011$, $101$, $110$, $111$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">İki anahtarın seri bağlanması şuna karşılık gelir: …</p><div class="b-mc"><button>VE</button><button>VEYA</button><button>DEĞİL</button></div><div class="b-sol"><p>Akım yalnızca ikisi de kapalıyken geçer.</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="0 ya da 1"><p class="b-q-text">$a$ nasıl olursa olsun $a \vee a'$ hangi değeri alır?</p><div class="b-sol"><p>Her zaman $1$.</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">“Üçten en az ikisi” doğruluk tablosunun kaç satırında 1 vardır?</p><div class="b-sol"><p>4</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$(1 + 2\mathrm{i}) + (3 - \mathrm{i})$ ve $(1 + 2\mathrm{i}) \cdot (3 - \mathrm{i})$ değerlerini hesapla.</p></div>
+            <div class="b-sol"><p>$4 + \mathrm{i}$ ve $3 - \mathrm{i} + 6\mathrm{i} - 2\mathrm{i}^2 = 5 + 5\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.5. bölümle ilişkilendir:</b> $x^2 + 9 = 0$ denklemini $\mathbb{C}$ içinde çöz. Diskriminant ne söyler ve bunun $y = x^2 + 9$ grafiğiyle ilişkisi nedir?</p></div>
+            <div class="b-sol"><p>$x = \pm 3\mathrm{i}$. Diskriminant negatiftir, parabol $x$ eksenini kesmez. Çözümler gerçek eksen üzerinde değildir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>2.1. bölümle ilişkilendir:</b> $A \cup B$, $A \cap B$, $A'$ ve De Morgan kurallarını anahtarlama cebirinin diline çevir.</p></div>
+            <div class="b-sol"><p>$a \vee b$, $a \wedge b$, $a'$, $(a \vee b)' = a' \wedge b'$, $(a \wedge b)' = a' \vee b'$. Aynı yapı.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir <b>yarım toplayıcı</b> iki ikilik rakamı $a$ ve $b$'yi toplar. Toplam rakamı $s = (a \wedge b') \vee (a' \wedge b)$, elde $c = a \wedge b$'dir. Tabloyu oluştur ve $1 + 1 = 10$'u kontrol et.</p></div>
+            <div class="b-sol"><p>$00$: $s = 0$, $c = 0$ · $01$ ve $10$: $s = 1$, $c = 0$ · $11$: $s = 0$, $c = 1$. Yani $1 + 1$ için elde 1 ve toplam 0, ikilik sistemde $10$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Boole'dan Shannon'a" data-toc-k="X" data-toc-short="Boole">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">BİLİŞİMİN TARİHİ</span></div>
+    <h2>Boole'dan Shannon'a</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1854'te İngiliz matematikçi George Boole, mantıksal düşünmeyi hesap kurallarına döktüğü bir kitap yayımladı: Önermelerin yalnızca iki değeri vardır
+                ve “ve”, “veya”, “değil” işlem işaretlerine dönüşür. Seksen yıldan fazla bu, filozoflar için bir oyuncak sayıldı.</p>
+            <p>1937'de öğrenci Claude Shannon yüksek lisans tezinde Boole cebirinin rölelerin ve anahtarların nasıl bağlandığını tam olarak tanımladığını gösterdi. Böylece
+                devreler kurulmadan önce hesaplanabilir ve sadeleştirilebilir oldu. Bugün her işlemci, transistör olarak milyarlarca böyle anahtardan oluşur.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> George Boole, “An Investigation of the Laws of Thought” (Londra 1854). · Claude E. Shannon, “A Symbolic Analysis of Relay and Switching Circuits”, MIT'de yüksek lisans tezi, 1937, Transactions of the AIEE 57'de (1938) basıldı.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>SANAL BİRİM</h4><p>$\mathrm{i}^2 = -1$. Karmaşık sayı $a + b\mathrm{i}$, $\mathbb{R} \subset \mathbb{C}$.</p></div>
+        <div><p>$x^2 + 2x + 5 = 0$: $x = -1 \pm 2\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>HESAP</h4><p>İfadelerdeki gibi, $\mathrm{i}^2$ yerine $-1$ koy.</p></div>
+        <div><p>$(3 + 2\mathrm{i})(1 - 4\mathrm{i}) = 11 - 10\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>KARMAŞIK DÜZLEM</h4><p>$a + b\mathrm{i}$, $(a, b)$ noktasıdır, mutlak değer $\sqrt{a^2 + b^2}$. $\mathrm{i}$ ile çarpma: $90^\circ$'lik dönme.</p></div>
+        <div><p>$|3 + 4\mathrm{i}| = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>VE, VEYA, DEĞİL</h4><p>Seri $= a \wedge b$, paralel $= a \vee b$, açıcı kontak $= a'$. $2^n$ satırlı doğruluk tablosu.</p></div>
+        <div><p>Merdiven boşluğu: $(a \wedge b) \vee (a' \wedge b')$</p></div></div>
+    <div class="b-rueck"><div><h4>SADELEŞTİRME</h4><p>Dağılma özelliği, $a \vee a' = 1$, $a \wedge a' = 0$, De Morgan.</p></div>
+        <div><p>$(a \wedge b) \vee (a \wedge b') = a$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="7" data-ph="Gerçek kısım"><p class="b-q-text">$(2 + \mathrm{i})(3 - \mathrm{i})$ sayısının gerçek kısmı nedir?</p><div class="b-sol"><p>$6 - 2\mathrm{i} + 3\mathrm{i} + 1 = 7 + \mathrm{i}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2 + 4 = 0$ denkleminin $\mathbb{C}$ içindeki çözümleri nelerdir?</p><div class="b-mc"><button>$\pm 2$</button><button>$\pm 2\mathrm{i}$</button><button>yok</button></div><div class="b-sol"><p>$(2\mathrm{i})^2 = -4$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="0 ya da 1"><p class="b-q-text">$a \wedge a'$ hangi değeri alır?</p><div class="b-sol"><p>Her zaman $0$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="13" data-ph="Sayı"><p class="b-q-text">$|5 + 12\mathrm{i}|$ kaçtır?</p><div class="b-sol"><p>$\sqrt{25 + 144} = 13$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$(a \wedge b) \vee (a \wedge b')$ neye eşittir?</p><div class="b-mc"><button>$a$</button><button>$b$</button><button>$a \vee b$</button></div><div class="b-sol"><p>$a \wedge 1 = a$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Adet"><p class="b-q-text">Yarım toplayıcının tablosunun kaç satırında toplam rakamı $s = 1$'dir?</p><div class="b-sol"><p>$01$ ve $10$'da.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-komplexe-zahlen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KARMAŞIK SAYILAR</span><span class="b-lab-what">Sanal birim, karmaşık düzlem</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-schaltalgebra.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ANAHTARLAMA CEBİRİ</span><span class="b-lab-what">Doğruluk tabloları ve devreler</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-vertiefung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DERİNLEŞTİRME</span><span class="b-lab-what">Bütün yıla yayılan karışık alıştırmalar</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-ausblick-klasse12.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">12. SINIFA BAKIŞ</span><span class="b-lab-what">Vektörler ve değişim hızları</span></span></a>
+        <a class="b-lab" data-lab="neuroaddierer" href="../../neuroaddierer.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÖĞRENEN TOPLAYICI</span><span class="b-lab-what">Bir ağ, tam toplayıcıyı öğreniyor</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 11. sınıf · Saksonya Fachoberschule matematik öğretim programına göre seçmeli alan 1 ve 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-zahlen.js"></script>
+<script src="../../js/buch-tr/zahlen.js"></script>
+</body>
+</html>
