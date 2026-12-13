@@ -243,6 +243,8 @@ window.BuchNL && BuchNL.add('os5', {
         [/, denn (\d+) ist (weniger|mehr|genau)(?: als)? die Hälfte von (\d+)\./, (m, a, w, b) => ', want ' + a + ' is ' +
             ({ weniger: 'minder dan', mehr: 'meer dan', genau: 'precies' })[w] + ' de helft van ' + b + '.'],
         // book nl-14 mathe5-nl:
+        // probierenos5: × also before a variable in the plain-text task buttons ("7 · x = 84"; the number × number case is the gy5 nl0 rule)
+        [/(\d) · (?=[a-z]\b)/g, '$1 × '],
         // zahlenstrahlos5
         [/>Schritt (\d[\d  ]*)</g, '>Stap $1<'],
         [/^Zahlenstrahl von (.+) bis (.+)$/, 'Getallenlijn van $1 tot $2'],
