@@ -342,7 +342,30 @@ Terms the book adds go here.
 
 ## mathegy11-tr (GY 11, block tr-9)
 
-Terms the book adds go here.
+Terms GY 11 (`mathegy11-tr`, block tr-9, 13.12.2026) added; no German chapter equals a chapter of an earlier Turkish book, the
+terms of mathe12-tr, mathe12lk-tr and mathe13-tr were reused. "Gymnasium", "Grundkurs", "Leistungskurs", "Abitur" stay German and
+are explained once on the start page (school that leads straight to the Abitur, compared with lise diploma + YKS).
+
+| German | Turkish |
+|---|---|
+| Funktionen nach Maß (chapter 1.5) | Ismarlama fonksiyonlar |
+| Differenzenquotient · Differentialquotient · h-Methode | fark oranı · diferansiyel oran (fark oranının limiti) · h yöntemi |
+| Ableitungstrainer · Kurvenwerkstatt | türev antrenörü · eğri atölyesi |
+| Typ $(m,n)$ einer Matrix · verkettet | $m \times n$ boyutu ($2 \times 3$) · uyumlu; also in the widget `matrixprodukt` (rules in `gy11.js`) |
+| Zeilenumformung $Z_1 - 2Z_2$ · Drehmatrix $D(\varphi)$ | satır işlemi $S_1 - 2S_2$ · döndürme matrisi $D(\varphi)$ |
+| erweiterte Matrix $(A \mid \vec b)$, row $(0\;0\;0 \mid c)$ | $(A \,\|\, \vec b)$, $(0\;0\;0 \,\|\, c)$ with a plain bar (a `\mid` in round brackets becomes a comma) |
+| Erwachsene / Kinder $E$/$K$ · Rohstoffe $R_i$ · Zwischenprodukte $Z_i$ | erişkin / çocuk $e$/$k$ (as tr-6) · hammadde $H_i$ (tr-1) · ara ürün $A_i$ |
+| Polstelle · (hebbare) Lücke · schiefe Asymptote | kutup noktası · (kaldırılabilir) delik · eğik asimptot; widget `bruchfunktion` in my block of `analysis.js`, $D$ → $T$ there |
+| Bisektion · Newton-Verfahren · Startwert · Iteration · Zyklus | ikiye bölme yöntemi · Newton yöntemi · başlangıç değeri · yineleme · döngü |
+| Abstand $\overline{AB}$ | uzunluk / uzaklık $\|AB\|$ |
+| Schwerpunkt $S$ · Teilungspunkt $T$ · Spitze $S$ | ağırlık merkezi $G$ (tr-2) · bölme noktası $T$ · tepe köşesi $K$ (tr-3) |
+| kollinear · komplanar · linear (un)abhängig | doğrusal (paralel) · düzlemsel · doğrusal bağımlı (bağımsız) |
+| Stütz- / Richtungs- / Spannvektor · Punktprobe · Spurpunkt $S_{xy}$ · Spurdreieck | dayanak / doğrultu / germe vektörü · nokta testi · iz noktası $K_{xy}$ · iz üçgeni (tr-3) |
+| Durchstoßpunkt $S$ · Koordinatenform · parameterfreie Form · Achsenabschnittsform | kesişim noktası $K$ · koordinat denklemi · parametresiz biçim · eksen kesim biçimi |
+| Kugel (urn) | top (as the widget `baum` writes), bilye only for the Galton board (tr-4) |
+| Münze Kopf · Pfad TTNN (Treffer / Niete) · Sechserpasch | tura · $BBB'B'$ · düşeş (tr-6) |
+| Halbkreisflugregel · Flugfläche · Fuß | yarım daire kuralı · uçuş seviyesi · feet |
+| Ray Casting · Klausur 11/I | ışın gönderme (ray casting) · yazılı sınav 11/I |
 
 ## mathegy6-tr (GY 6, block tr-10)
 
