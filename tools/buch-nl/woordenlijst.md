@@ -636,7 +636,42 @@ what OS 7 needs of os6 (tangramos6) stands in the nl-16 block of os6.js.
 
 ## mathe8-nl (OS 8, block nl-17)
 
-Terms the book adds go here.
+Set by Debye (nl-17, 13.12.2026). Lower secondary as mathegy6/7/8-nl and mathe7-nl: × for the product in the pages and the widgets, ":" for
+division, points `P(2, 3)` / `A'(3; 1,5)`, solution set `V = \{(2, 3)\}`, percent `30%`, money `€ 4,50` (in formulas `\text{€}\,966`). "Oberschule",
+"Realschule" stay German (start page as mathe7-nl, klas 8 ≈ klas 2). Wahlpflichtbereich = **keuzedeel** (`k: 'K'`, as the other OS/GY books).
+nl0 owner of **os8** (its helpers are empty: every os8 string is a widget string in nl-17). The letters `u`, `A_G`, `A_M`, `O`, `K`, `Z`, `p` stay
+(said once on lb1-2, lb3-1, lb3-2, lb6). Labs „(in het Duits)”.
+
+- **Terms (lb1-1, lb1-2):** Term = uitdrukking, Termwert = waarde van een uitdrukking, gleichartige Glieder zusammenfassen = gelijksoortige termen
+  samennemen (herleiden), Klammern auflösen (Plus-/Minusklammer) = haakjes weglaten (plus / min voor de haakjes), ausmultiplizieren = haakjes
+  wegwerken, ausklammern = buiten haakjes halen, gleichwertig = gelijkwaardig, Malpunkt = keerteken; Äquivalenzumformungen = balansmethode,
+  Formel umstellen nach b = b vrijmaken, Sachaufgabe = verhaalsom, Altersaufgabe = leeftijdsraadsel, Probe = controle.
+- **Functions (lb2-1, lb2-2):** Argument = **invoerwaarde** (once: „in het Duits *Argument*”), Funktionswert = functiewaarde, Definitions-/Wertebereich
+  = domein `D_f` / bereik `B_f` (`D_h`, `B_h` for h), Wortvorschrift = beschrijving in woorden, Senkrechtentest = verticale-lijntest; proportionale
+  Funktion `y = m \cdot x` = recht evenredige functie **`y = a \times x`**, lineare Funktion `y = m \cdot x + n` = **`y = ax + b`** (richtingscoëfficiënt
+  a, startgetal b; the German form named once), Ursprungsgerade = lijn door de oorsprong, Punktprobe = punt controleren `P(p, q)` with `f(p) = q`
+  (a, b are taken by the line), Nullstelle = nulpunt `x_0`. linearos8: sliders „Richtingscoëfficiënt $a$”, „Startgetal $b$”, canvas label `a = 2`.
+- **Systems (lb2-3):** Gleichsetzungs-/Einsetzungs-/Additionsverfahren = gelijkstellen / substitutiemethode / eliminatiemethode (as mathegy8-nl),
+  I and II stay; Tarif = tarief (phone: abonnement / beltarief), Grundgebühr = vast bedrag, Handy = smartphone (widget seg „Mobiel”),
+  Carsharing = autodelen.
+- **Circle, cylinder (lb3-1, lb3-2):** as mathegy7-nl / mathegy9-nl: koorde, snijlijn, raaklijn, lijn buiten de cirkel, raakpunt, middellijn, straal,
+  Thalescirkel op AB, cirkelring ($r_a$, $r_i$ stay), Kreiszahl = het getal pi; Kreiszylinder = cilinder, Hohlzylinder = holle cilinder, Mantel = mantel,
+  Grund-/Deckfläche = grondvlak / bovenvlak, Oberfläche = (totale) oppervlakte (widget word „Oppervlakte” as gy8), Rosette = rozet, Blatt = blad.
+- **Similarity (lb4):** as mathegy8-nl: vermenigvuldiging vanuit een punt, centrum **O** (German Z, said once), vermenigvuldigingsfactor k, schaal 1 : n,
+  hoofdkenmerk hh; Kongruenzsätze sss, sws, wsw, SsW, www = ZZZ, ZHZ, HZH, ZzH, HHH (as mathegy6-nl), Liliputaner = Lilliputters.
+- **Chance (lb5):** as mathegy8-nl and mathe7-nl: kansboom, route, productregel en somregel, vaas, met/zonder terugleggen, complementaire gebeurtenis,
+  wet van de grote aantallen; Zählprinzip = vermenigvuldigingsregel, Fakultät = faculteit, Anordnungen = volgordes; Wappen/Zahl = kop/munt (WWZ → KKM),
+  Galtonbrett = bord van Galton (L/R stay); the word task M, A, T, H became **P, U, N, T** (answers unchanged: 24, 1/4, 1/24); Lea → Lotte.
+- **Everyday maths (lb6):** Kaltmiete = kale huur, Nebenkosten = servicekosten, Warmmiete = totale huur, Abschlag = voorschot, Nachzahlung =
+  bijbetalen, Guthaben = tegoed, Grundpreis = vastrecht, Arbeitspreis = leveringstarief, Zählerstand = meterstand, Verschnitt = snijverlies,
+  Estrich = dekvloer, umbauter Raum = inhoud van het gebouw, Ratenkauf = op afbetaling, Anzahlung = aanbetaling, Skonto = betalingskorting;
+  btw: the German 19% / 7% stay, NL 21% / 9% named once; „Nach Adam Riese” kept and explained.
+- **Bicycle (wb):** Zoll = inch („28-inchwiel”), Reifen = band, Felge = velg, Kettenblatt = kettingblad, Ritzel = tandwiel (achter), Übersetzung(sverhältnis)
+  = overbrenging(sverhouding) $i$, Trittfrequenz = trapfrequentie, Kurbelumdrehung = trapomwenteling, Gang = versnelling, Rahmenhöhe = framehoogte,
+  Schrittlänge = binnenbeenlengte, Hochrad = hoge bi, Laufmaschine = loopmachine.
+- Names: Lena → Lotte, Tim/Max → Thijs, Mia → Fleur (Mia stays where the gy8 widget wegzeit8 shows her: lb2-1), Lisa → Lotte, Tom → Daan,
+  Ana/Bea/Cleo → Anouk/Bente/Cato, Anna/Bea → Anouk/Fleur.
+- os8 rules for every page that loads os8 (only the OS 8 pages): `X\,\text{€}` → `\text{€}\,X`, „Beispiel 3” → „Voorbeeld 3” (tied to `>…<`).
 
 ## mathe9-nl (OS 9, block nl-18)
 
