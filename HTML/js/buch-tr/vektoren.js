@@ -44,7 +44,7 @@ window.BuchTR && BuchTR.add('vektoren', {
         'zwei Vektoren': 'iki vektör', 'Dachfläche': 'çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen',
         'Welche Fläche?': 'Hangi şekil?', 'Flächeneinheiten': 'birim kare',
         // lot3d (FOS 12, 1.4): presets
-        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\circ \\vec{x} = d$ içindeki $d$ sabiti',
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\cdot \\vec{x} = d$ içindeki $d$ sabiti',
         // zentralprojektion (FOS 12, W): slider, help line, picture
         'Abstand des Auges $a$': 'Gözün uzaklığı $a$', 'Horizont': 'Ufuk',
         'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'V kaçış noktasını sürükle. Göz hizasında, ufkun üzerindedir.',
