@@ -57,6 +57,8 @@ window.BuchNL && BuchNL.add('gy11lk', {
         'Funktion φ': 'Functie φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': 'Dekpuntiteratie: spinnenwebdiagram tussen de grafiek van φ en de lijn y = x',
         // ablnachdef (lb1-2): the canvas label of the tangent
         'Tangente': 'raaklijn',
+        // fixpunkt (wb2): the button
+        '10 Schritte': '10 stappen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
