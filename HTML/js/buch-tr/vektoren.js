@@ -34,6 +34,9 @@ window.BuchTR && BuchTR.add('vektoren', {
         'Gerade schneidet Ebene': 'Doğru düzlemi kesiyor',
         // geradenlage (wp1-2): identisch = çakışık, schneidend = kesişen, windschief = aykırı
         'identisch': 'çakışık', 'schneidend': 'kesişen', 'windschief': 'aykırı',
+        // pyramide (wp1-3): Grundfläche = taban alanı G, Mantel = yanal alan A_y, Oberfläche = yüzey alanı A (tr-1), Spitze = tepe köşesi K
+        'Pyramide': 'Piramit', 'Prisma (schief möglich)': 'Prizma (eğik olabilir)', 'Körper': 'Cisim', 'Grundkante $a$': 'Taban ayrıtı $a$',
+        'Höhe $h$': 'Yükseklik $h$', 'Verschiebung der Spitze in $x$': 'Tepenin $x$ yönünde kayması',
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
@@ -83,6 +86,14 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['Nicht parallel. Gleichsetzen ergibt $t = ', 'Paralel değil. Eşitleme $t = '],
         ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
             'Paralel değil ve denklem sisteminin çözümü yok: <b>aykırı</b>. En kısa uzaklık (kırmızı kesikli) $\\approx '],
+        // pyramide (wp1-3)
+        ['Grundfläche $G = ', 'Taban alanı $G = '], ['$, Spitze $S(', '$, tepe köşesi $K('], ['$, Höhe $h = ', '$, yükseklik $h = '], ['$ (rot)', '$ (kırmızı)'],
+        ['Volumen $V = ', 'Hacim $V = '], ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · yanal alan $A_y$ (4 üçgen, her biri $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx '],
+        ['Oberfläche $O = G + M \\approx ', 'Yüzey alanı $A = G + A_y \\approx '],
+        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · Tepeyi yatay kaydırırsan hacim aynı kalır, yanal alan değişir.'],
+        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$, üst tabanın kayması $\\vec{w} = '],
+        ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$ (Cavalieri ilkesi: eğikken de) · yanal alan $A_y$ (4 paralelkenar, her biri $|\\vec{a} \\times \\vec{w}|$) $\\approx '],
+        ['Oberfläche $O = 2G + M \\approx ', 'Yüzey alanı $A = 2G + A_y \\approx '],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
