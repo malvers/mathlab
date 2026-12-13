@@ -36,6 +36,16 @@ window.BuchNL && BuchNL.add('gy12lk', {
         'Welche Funktion?': 'Welke functie?', 'untere Grenze $a$': 'ondergrens $a$', 'Graph von f mit der Fläche von a bis x': 'Grafiek van f met de oppervlakte van a tot x',
         'Graph der Integralfunktion mit Tangente': 'Grafiek van de integraalfunctie met raaklijn',
         // book nl-23 mathegy12lk-nl:
+        // titelbildgy12lk (start page): Rotationskörper = omwentelingslichaam, windschief = kruisend
+        'Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück':
+            'Omslag: een omwentelingslichaam met schijven, een histogram van een binomiale verdeling onder de klokkromme, twee kruisende lijnen met hun kortste verbindingslijnstuk',
+        // simpson (wb5): Simpsonregel = regel van Simpson, Abbruchregel = stopregel, Trapez = trapezium (as gy6, vektoren)
+        'Anzahl der Streifen $n$ (gerade)': 'Aantal stroken $n$ (even)', 'Graph mit Parabelbögen über je zwei Streifen': 'Grafiek met paraboolbogen over steeds twee stroken',
+        'Trapez': 'Trapezium',
+        // moivre (lb6): the view button and the Laplace condition
+        'standardisiert': 'Gestandaardiseerd', 'erfüllt': 'vervuld',
+        // uneigentlich (lb9-2): unbegrenzte Fläche = onbegrensde oppervlakte, Grenze = grens
+        'Grenze': 'Grens', 'obere Grenze $b$': 'bovengrens $b$', 'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'Oppervlakte onder een kromme tot een verschuifbare grens',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -66,6 +76,18 @@ window.BuchNL && BuchNL.add('gy12lk', {
         ['Die pinke Tangente an $I$ hat die Steigung $', 'De roze raaklijn aan $I$ heeft helling $'], ['$, und das ist genau $f(', '$, en dat is precies $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$. Dat is de hoofdstelling: $I_a\'(x) = f(x)$.'],
         // book nl-23 mathegy12lk-nl:
+        // simpson (wb5)
+        ['Doppelt so viele Streifen: Trapezfehler etwa durch $', 'Twee keer zo veel stroken: de fout van de trapeziummethode wordt ongeveer door $'],
+        ['$, Simpsonfehler etwa durch $', '$ gedeeld, die van Simpson ongeveer door $'],
+        ['$ geteilt. Abbruchregel „zwei Simpson-Werte unterscheiden sich um weniger als $10^{-6}$“: ', '$. Stopregel „twee waarden van Simpson verschillen minder dan $10^{-6}$”: '],
+        ['erfüllt ab $n = ', 'vervuld vanaf $n = '], ['erst sehr spät erfüllt.', 'pas heel laat vervuld.'],
+        // moivre (lb6)
+        ['$, Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$, standaardafwijking $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
+        ['Laplace-Bedingung $\\sigma > 3$: ', 'Laplace-voorwaarde $\\sigma > 3$: '],
+        // uneigentlich (lb9-2)
+        [' (die Grenze liegt weit rechts außerhalb des Bildes)', ' (de grens ligt ver rechts buiten het beeld)'], ['<p style="margin:0">Grenzwert: $', '<p style="margin:0">Limiet: $'],
+        [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert.', ': de oppervlakte is onbegrensd, hoewel de grafiek de as nadert.'],
+        [': Die unbegrenzte Fläche hat einen endlichen Inhalt.', ': de onbegrensde oppervlakte heeft een eindige grootte.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
