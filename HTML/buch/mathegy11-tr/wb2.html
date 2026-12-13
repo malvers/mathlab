@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 · Bölüm S · Sayısal yöntemler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Denklemleri grafikle çözmek, ikiye bölme yöntemi, Newton yöntemi. Bölüm S, etkileşimli ders kitabı Matematik · Gymnasium 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">SEÇMELİ ALAN 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">SEÇMELİ ALAN 2 · OCAK · ŞUBAT</p>
+            <h1>Sayısal yöntemler</h1>
+            <p class="b-hero-lead">$e^x = 3 - x$ denklemi zararsız görünür, ama hiçbir dönüşüm $x = \ldots$ sonucuna götürmez. Teknikte ve doğa bilimlerinde bu tür denklemler kuraldır.
+                Hesap makinesi onları yine de çözer, hem de <b>yaklaşım yöntemleriyle</b>: Aralıkları ikiye böler (<b>ikiye bölme yöntemi</b>) ya da teğetleri izler (<b>Newton yöntemi</b>),
+                ta ki çözüm istenen tüm basamaklarda doğru olana kadar. Bunun nasıl işlediğini, ne zaman ters gittiğini ve hangi yöntemin ne zaman uygun olduğunu öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">CAS</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(x)","3-x"]' data-labels='["eˣ","3 − x"]' data-lat="[1.35,-1.3]" data-x="-1.5,2.5" data-y="-0.5,5" data-pts="[[0.7921,2.2079]]" data-h="240" data-aria="e üzeri x ile 3 eksi x grafikleri yaklaşık x eşittir 0,79'da kesişir"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>denklemleri <b>grafikle</b> çözmek ve çözümleri kesişim yerleri olarak yorumlamak</li>
+                <li><b>ikiye bölme yöntemini</b> uygulamak ve doğruluğunu tahmin etmek</li>
+                <li><b>Newton yöntemini</b> türetmek, uygulamak ve başarısız olduğu durumları tanımak</li>
+                <li>cebirsel, grafik ve sayısal yöntemlerin uygunluğunu <b>değerlendirmek</b></li>
+                <li>CAS'ta listeleri ve özyinelemeleri kullanmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="-2" data-ph="h(0) ="><p class="b-q-text">$h(x) = e^x + x - 3$ için $h(0)$'ı hesapla.</p><div class="b-sol"><p>$1 + 0 - 3 = -2$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="Orta nokta"><p class="b-q-text">$[1, 2]$ aralığının orta noktası nerededir?</p><div class="b-sol"><p>1,5</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="f′(3) ="><p class="b-q-text">$f(x) = x^2 - 2$ için $f'(3)$'ü hesapla.</p><div class="b-sol"><p>$f'(x) = 2x$, yani 6</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$y = 4x - 2$ doğrusu $x$ eksenini nerede keser?</p><div class="b-mc"><button>$x = 0{,}5$'te</button><button>$x = -2$'de</button><button>$x = 2$'de</button></div><div class="b-sol"><p>$4x - 2 = 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">SAYI TAHMİNİ</div>
+            <div class="b-text"><p>Biri 1 ile 1000 arasında bir sayı tutuyor, öteki yalnızca şunu sorabiliyor: “… sayısından büyük mü?”</p>
+                <ul><li>Hangi stratejiyle en az soru gerekir? En fazla kaç soru gerekir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KAÇ ÇÖZÜM?</div>
+            <div class="b-text"><p>$x^2$ ve $2^x$ fonksiyonlarını negatif $x$ değerleri için de aynı koordinat sistemine çizin.</p>
+                <ul><li>$x^2 = 2^x$ denkleminin kaç çözümü var? Hangileri tahmin edilebilir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">YOL GÖSTEREN TEĞETLER</div>
+            <div class="b-text"><p>$f(x) = x^2 - 2$ fonksiyonuna $(2, 2)$ noktasında teğet çizin.</p>
+                <ul><li>Teğet $x$ eksenini nerede keser? Oradan aynı şeyi tekrarlayın. Hangi sayıya yaklaşıyorsunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Grafikle çözmek ve ikiye bölme" data-toc-k="1" data-toc-short="1 İkiye bölme">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Denklemleri grafikle çözmek, ikiye bölme</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Sayı tahmininde her akıllıca soru aralığı yarıya indirir: 1000, 500, 250, … 10 sorudan sonra yalnızca bir sayı kalır, çünkü $2^{10} = 1024$.
+                $e^x = 3 - x$ denkleminin çözümü de böyle bulunur: Onu $h(x) = e^x + x - 3$ fonksiyonunun kökü olarak yazarsın. $h(0) = -2 < 0$ ve $h(1) = e - 2 \approx 0{,}72 > 0$'dır.
+                Sürekli grafik arada $x$ eksenini kesmek zorundadır. Yarıya böl: $h(0{,}5) \approx -0{,}85$, yani kök $[0{,}5;\ 1]$ aralığındadır, ve böyle devam eder.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · GRAFİKLE ÇÖZMEK VE İKİYE BÖLME</div>
+                <div class="b-text">
+                    <p><b>Grafikle:</b> $f(x) = g(x)$ denkleminin çözümleri, grafiklerin kesişim noktalarının $x$ koordinatlarıdır. Taslak, çözümlerin sayısını ve kabaca yerini gösterir.</p>
+                    <p><b>İşaret değişimi:</b> $h$, $[a, b]$ aralığında sürekliyse ve $h(a) \cdot h(b) < 0$ ise $h$'nin $(a, b)$ aralığında en az bir kökü vardır.</p>
+                    <p><b>İkiye bölme:</b> orta nokta $m = \tfrac{a + b}{2}$'yi hesapla; işaret değişimi olan alt aralığı tut; tekrarla. $n$ adımdan sonra aralığın uzunluğu $\tfrac{b - a}{2^n}$'dir.</p>
+                    <p>İkiye bölme yöntemi bir işaret değişimi olduğunda her zaman işler, ama yavaştır: ondalık basamak başına yaklaşık üç adım.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Kör nokta:</b> $(x - 1)^2$'deki gibi çift katlı bir kökte işaret değişimi yoktur. İkiye bölme yöntemi onu bulamaz.</p>
+            <p class="b-note"><b>CAS ile:</b> Küçük adımlı bir değer tablosu (liste değerlendirmesi) işaret değişimlerini hemen gösterir. Örneğin $x^3 - 2x - 1$, 1,6 ile 1,7 arasında eksiden artıya geçer.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ARALIĞI İKİYE BÖLMEK</div>
+        <p class="b-help" style="margin:0 0 12px">Aralığı adım adım ikiye böl. Tablo, genişliğin ne kadar hızlı küçüldüğünü gösterir.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ ADIM</div>
+            <div class="b-text"><p>$[0, 1]$ aralığında $h(x) = x^3 + x - 1$ için iki kez ikiye böl.</p></div>
+            <div class="b-sol"><p>$h(0) = -1$, $h(1) = 1$. $h(0{,}5) = -0{,}375$: $[0{,}5;\ 1]$ ile devam.</p>
+                <p>$h(0{,}75) \approx 0{,}17$: <span class="b-res">kök $[0{,}5;\ 0{,}75]$ aralığında</span>, gerçekte yaklaşık 0,682'de.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · KAÇ ADIM?</div>
+            <div class="b-text"><p>Bir başlangıç aralığının uzunluğu 1'dir. 0,001 doğruluk için kaç adım gerekir?</p></div>
+            <div class="b-sol"><p>Aranan: $\tfrac{1}{2^n} < 0{,}001$, yani $2^n > 1000$.</p>
+                <p>$2^9 = 512$, $2^{10} = 1024$: <span class="b-res">10 adım</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Grafikle çöz: a) $x^2 = x + 2$ &nbsp; b) $x^2 = 2^x$ &nbsp; c) $\ln x = 2 - x$ (virgülden sonra bir basamak)</p></div>
+            <div class="b-sol"><p>a) $-1$ ve $2$ &nbsp; b) $2$, $4$ ve yaklaşık $-0{,}77$ &nbsp; c) yaklaşık $1{,}6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzunluğu 1 olan hangi aralıkta bir çözüm vardır? a) $\cos x = x$ &nbsp; b) $\ln x = 2 - x$ &nbsp; c) $x^3 - 2x - 1 = 0$ (pozitif çözüm)</p></div>
+            <div class="b-sol"><p>a) $[0, 1]$ &nbsp; b) $[1, 2]$ &nbsp; c) $[1, 2]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$[0, 1]$ aralığında $h(x) = e^x + x - 3$ için üç ikiye bölme adımı uygula. Son aralığı yaz.</p></div>
+            <div class="b-sol"><p>$h(0{,}5) < 0$ → $[0{,}5;\ 1]$; $h(0{,}75) \approx -0{,}13$ → $[0{,}75;\ 1]$; $h(0{,}875) \approx 0{,}27$ → $[0{,}75;\ 0{,}875]$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Uzunluğu 1 olan bir aralığı 0,01'den kısa yapmak için kaç ikiye bölme adımı gerekir? Peki $10^{-6}$'dan kısa yapmak için?</p></div>
+            <div class="b-sol"><p>7 adım ($2^7 = 128$); 20 adım ($2^{20} \approx 1{,}05$ milyon).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$h$'nin hiç kökü olmadığı hâlde ikiye bölme yönteminin $[-1, 1]$ aralığında $h(x) = \dfrac{1}{x}$ için neden bir sonuç “bulduğunu” gerekçelendir.</p></div>
+            <div class="b-sol"><p>$h(-1) < 0 < h(1)$, ama $h$ 0'da sürekli değildir (kutup). “Sürekli” koşulu bozulmuştur; yöntem kutup noktasına doğru ilerler.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,125" data-ph="Uzunluk"><p class="b-q-text">$[2, 3]$ aralığı üç kez ikiye bölünüyor. Aralık o zaman ne kadar uzundur?</p><div class="b-sol"><p>$\tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Adet"><p class="b-q-text">$x^2 = 2^x$ denkleminin kaç çözümü vardır?</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">İkiye bölme yönteminin başlangıçta neye ihtiyacı vardır?</p><div class="b-mc"><button>türeve</button><button>işaret değiştiren sürekli bir fonksiyona</button><button>çözüme yakın bir başlangıç değerine</button></div><div class="b-sol"><p>$h(a) \cdot h(b) < 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Newton yöntemi" data-toc-k="2" data-toc-short="2 Newton">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Newton yöntemi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^2 - 2$ fonksiyonuna $(2, 2)$'de çizilen teğetin eğimi 4'tür: $t(x) = 4x - 6$. Teğet $x$ eksenini $1{,}5$'te keser.
+                $(1{,}5;\ 0{,}25)$'teki teğet $1{,}4167$'de, bir sonraki $1{,}41422$'de keser. Üç adımdan sonra $\sqrt{2} \approx 1{,}414\,21$'in beş basamağı doğrudur.
+                Fikir şudur: Değme noktasının yakınında teğet, grafiğin iyi bir yaklaşımıdır ve kökü kolayca hesaplanır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · NEWTON YÖNTEMİ</div>
+                <div class="b-text">
+                    <p>Bir $x_0$ başlangıç değerinden başlayarak: $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$</p>
+                    <p><b>Türetme:</b> teğet $t(x) = f(x_n) + f'(x_n)(x - x_n)$, kökü için $t(x) = 0$ denklemini $x$'e göre çöz.</p>
+                    <p><b>Avantajı:</b> Tek katlı bir kökün yakınında doğru basamak sayısı her adımda yaklaşık iki katına çıkar.</p>
+                    <p><b>Sınırları:</b> $f$ türevlenebilir olmalı, $f'(x_n) = 0$ olursa yöntem durur, elverişsiz bir başlangıç değeri başka bir köke, bir döngüye ya da uzağa götürür. $|x_{n+1} - x_n| < \varepsilon$ olunca dur.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Heron:</b> $f(x) = x^2 - a$ için Newton yöntemi, karekök almanın çok eski kuralı $x_{n+1} = \tfrac{1}{2}\left(x_n + \tfrac{a}{x_n}\right)$ olur.</p>
+            <p class="b-note"><b>CAS'ta:</b> Diziyi özyinelemeli tanımla, örneğin $x_0 = 1$ ile $x_{n+1} = x_n - \dfrac{x_n^2 - 2}{2x_n}$, ve terimlerin listesini göster.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · NEWTON YÖNTEMİ</div>
+        <p class="b-help" style="margin:0 0 12px">Başlangıç değerini $x$ ekseni üzerinde kaydır ve adım adım ilerle. $x^3 - 2x + 2$'de başlangıç değeri 0'ı dene: Ne oluyor?</p>
+        <div data-widget="newton"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · İKİ ADIM</div>
+            <div class="b-text"><p>$x_0 = 1$ ile $f(x) = x^3 - x - 1$ için Newton yöntemi.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 1$. $x_1 = 1 - \dfrac{-1}{2} = 1{,}5$.</p>
+                <p>$x_2 = 1{,}5 - \dfrac{0{,}875}{5{,}75} \approx 1{,}348$; <span class="b-res">çözüm yaklaşık 1,3247'dir</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BİR DÖNGÜ</div>
+            <div class="b-text"><p>$x_0 = 0$ ile $f(x) = x^3 - 2x + 2$ için Newton yöntemi.</p></div>
+            <div class="b-sol"><p>$x_1 = 0 - \dfrac{2}{-2} = 1$, $x_2 = 1 - \dfrac{1}{1} = 0$, $x_3 = 1$, …</p>
+                <p><span class="b-res">Dizi sonsuza kadar 0 ile 1 arasında gidip gelir</span>. $x_0 = -2$ ile işe yarar: kök yaklaşık $-1{,}77$'de.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İki Newton adımı hesapla: a) $f(x) = x^2 - 2$, $x_0 = 1$ &nbsp; b) $f(x) = e^x + x - 3$, $x_0 = 1$</p></div>
+            <div class="b-sol"><p>a) $1{,}5$; $1{,}4167$ &nbsp; b) $0{,}807$; $0{,}7921$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Heron yöntemiyle $\sqrt{10}$ için $x_0 = 3$'ten bir adım hesapla ve hesap makinesiyle karşılaştır.</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{2}\left(3 + \tfrac{10}{3}\right) = \tfrac{19}{6} \approx 3{,}1667$; $\sqrt{10} \approx 3{,}1623$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\cos x = x$ denklemini $x_0 = 1$'den Newton yöntemiyle virgülden sonra dört basamağa kadar çöz. Aynı doğruluk için $[0, 1]$'den kaç ikiye bölme adımı gerekirdi?</p></div>
+            <div class="b-sol"><p>$0{,}7504$; $0{,}7391$; $0{,}7391$: üç adımda çözüm $0{,}7391$. İkiye bölme: yaklaşık 14 adım.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^2 - 4x + 5$ için hangi başlangıç değeri seçilirse seçilsin Newton yöntemi neden başarısız olur? Grafikle de gerekçelendir.</p></div>
+            <div class="b-sol"><p>$f(x) = (x - 2)^2 + 1 > 0$: Kök yoktur. Dizi amaçsızca gidip gelir; $x_n = 2$'de üstelik $f'(x_n) = 0$ olur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x^3 + x - 1 = 0$ için üç yolu değerlendir: cebirsel, grafik, sayısal. Hangisi ne verir?</p></div>
+            <div class="b-sol"><p>Cebirsel olarak bir formül vardır ama karmaşıktır; grafikle: yaklaşık 0,7'de bir çözüm; sayısal olarak (1'den Newton): 0,75; 0,686; 0,6823 — istenildiği kadar doğru.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1,5" data-ph="x₁ ="><p class="b-q-text">$x_0 = 1$'den $x^2 - 2$ için Newton: $x_1$ kaçtır?</p><div class="b-sol"><p>1,5</p></div></div>
+        <div class="b-q" data-ans="0,75" data-tol="0.001" data-ph="x₁ ="><p class="b-q-text">$x_0 = 1$'den $\cos x - x$ için Newton: virgülden sonra iki basamakla $x_1$?</p><div class="b-sol"><p>0,75</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Newton yöntemi kesin olarak ne zaman durur?</p><div class="b-mc"><button>$f(x_n) > 0$ olduğunda</button><button>beş adımdan sonra</button><button>$f'(x_n) = 0$ olduğunda</button></div><div class="b-sol"><p>Kökü olmayan yatay teğet.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Kök bulma problemi olarak yaz ve bir başlangıç aralığı ver: a) $e^x = 3 - x$ &nbsp; b) $\ln x = 2 - x$ &nbsp; c) $\cos x = x$</p></div>
+            <div class="b-sol"><p>a) $e^x + x - 3$, $[0, 1]$ &nbsp; b) $\ln x + x - 2$, $[1, 2]$ &nbsp; c) $\cos x - x$, $[0, 1]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.4. bölümle ilişkilendir:</b> $f(x) = x^4 - 3x^2 + x$ fonksiyonunun ekstremum yerleri $f'(x) = 4x^3 - 6x + 1$'in kökleridir. Onları Newton yöntemiyle virgülden sonra üç basamağa kadar bul.</p></div>
+            <div class="b-sol"><p>Taslaktan başlangıç değerleri, ör. $-1{,}3$; $0{,}2$; $1{,}1$: kökler yaklaşık $-1{,}301$; $0{,}170$; $1{,}131$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Göster: $x_n$ tam olarak bir kökün üzerindeyse $x_{n+1} = x_n$'dir. Bu, yöntem için ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$f(x_n) = 0$, yani hiçbir şey çıkarılmaz. Kök bir sabit noktadır: Dizi orada kalır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = \sqrt[3]{x}$ için Newton yöntemi her $x_0 \neq 0$ başlangıç değerinde uzaklaşır. $x_1$'i genel olarak hesapla ve açıkla.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac{1}{3}x^{-\frac{2}{3}}$, $x_1 = x_0 - \dfrac{x_0^{1/3}}{\frac{1}{3}x_0^{-2/3}} = x_0 - 3x_0 = -2x_0$. Köke olan uzaklık her adımda iki katına çıkar.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Newton yöntemini kim buldu?" data-toc-k="X" data-toc-short="Newton">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Newton yöntemini kim buldu?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton 1669'da “De analysi” adlı yazısında denklemler için bir yaklaşım yöntemi anlattı; yazı ancak 1711'de basıldı. Yöntemi ilk kez 1685'te John Wallis'in cebir ders kitabında kamuoyuna duyuruldu.
+                Ama Newton bizden farklı hesaplıyordu: Denklemi her adımda yeniden dönüştürüyor ve türev kullanmıyordu.</p>
+            <p>Joseph Raphson 1690'da bundan tekrar tekrar uygulanabilen bir formül yaptı; Thomas Simpson da 1740'ta yöntemi fluxionlar, yani türev yardımıyla, bugün bildiğimiz biçimde anlattı.
+                Bilim tarihçisi Nick Kollerstrom bu yüzden yöntemin Newton'a mal edilmesine “inatçı bir efsane” dedi.
+                Karekökler için fikir ise çok daha eskidir: İskenderiyeli Heron daha 1. yüzyılda böyle hesaplıyordu.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> N. Kollerstrom, “Thomas Simpson and ‘Newton’s method of approximation’: an enduring myth”, British Journal for the History of Science 25 (1992), s. 347–354.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>GRAFİKLE</h4><p>Çözümler = kesişim yerleri; taslak sayıyı ve yeri gösterir.</p></div>
+        <div><p>$x^2 = 2^x$: üç çözüm</p></div></div>
+    <div class="b-rueck"><div><h4>İŞARET DEĞİŞİMİ</h4><p>Sürekli ve $h(a) \cdot h(b) < 0$: arada bir kök.</p></div>
+        <div><p>$[0, 1]$ aralığında $e^x + x - 3$</p></div></div>
+    <div class="b-rueck"><div><h4>İKİYE BÖLME</h4><p>Yarıya böl; $n$ adımdan sonra uzunluk $\tfrac{b - a}{2^n}$.</p></div>
+        <div><p>10 adım: 0,001'den kısa</p></div></div>
+    <div class="b-rueck"><div><h4>NEWTON</h4><p>$x_{n+1} = x_n - \tfrac{f(x_n)}{f'(x_n)}$; hızlı, ama başlangıç değerine bağlı.</p></div>
+        <div><p>$\sqrt{2}$: 1; 1,5; 1,4167; 1,41422</p></div></div>
+    <div class="b-rueck"><div><h4>DEĞERLENDİRMEK</h4><p>Cebirsel olarak tam, grafikle genel bakış, sayısal olarak istenildiği kadar doğru.</p></div>
+        <div><p>$x^3 - 2x + 2$'de 0'dan döngü</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="7" data-ph="Adım"><p class="b-q-text">Kaç ikiye bölme adımı, uzunluğu 1 olan bir aralığı 0,01'den kısa yapar?</p><div class="b-sol"><p>$2^7 = 128$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="x₁ ="><p class="b-q-text">$x_0 = 1$'den $x^3 - x - 1$ için Newton: $x_1$?</p><div class="b-sol"><p>1,5</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Newton yöntemi hangi koşula ihtiyaç duyar, ikiye bölme yöntemi duymaz?</p><div class="b-mc"><button>türevlenebilirlik</button><button>süreklilik</button><button>bir işaret değişimi</button></div><div class="b-sol"><p>Formül $f'$ içerir.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="0,792" data-tol="0.001" data-ph="x ="><p class="b-q-text">$e^x = 3 - x$ denklemini virgülden sonra üç basamağa kadar çöz.</p><div class="b-sol"><p>0,792</p></div></div>
+            <div class="b-q" data-ans="0,739" data-tol="0.001" data-ph="x ="><p class="b-q-text">$\cos x = x$ denklemini virgülden sonra üç basamağa kadar çöz.</p><div class="b-sol"><p>0,739</p></div></div>
+            <div class="b-q" data-ans="1,325" data-tol="0.001" data-ph="x ="><p class="b-q-text">$x^3 - x - 1 = 0$ denklemini virgülden sonra üç basamağa kadar çöz.</p><div class="b-sol"><p>1,325</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-bisektion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İKİYE BÖLME</span><span class="b-lab-what">grafikle çözmek, aralıkları ikiye bölmek, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-newton-verfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">NEWTON YÖNTEMİ</span><span class="b-lab-what">Teğetler, yakınsama, başarısızlık, 20 alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre seçmeli alan 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-tr/numerik.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-tr/gy11.js"></script>
+</body>
+</html>

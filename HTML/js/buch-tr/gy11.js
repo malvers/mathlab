@@ -24,6 +24,8 @@ window.BuchTR && BuchTR.add('gy11', {
         '(2,2) · (2,2)': '(2 × 2) · (2 × 2)', '(2,3) · (3,1)': '(2 × 3) · (3 × 1)', '(2,3) · (3,2)': '(2 × 3) · (3 × 2)', '(3,3) · (3,1)': '(3 × 3) · (3 × 1)',
         'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Bir şekil, bir döndürme matrisiyle orijin etrafında döndürülüyor',
         'Drehwinkel $\\varphi$': 'Dönme açısı $\\varphi$',
+        // newton (wb2): Newton-Verfahren = Newton yöntemi, Startwert = başlangıç değeri
+        'Nächster Schritt': 'Sonraki adım', 'Die Folge läuft weg: anderer Startwert.': 'Dizi uzaklaşıyor: başka bir başlangıç değeri seç.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -43,6 +45,12 @@ window.BuchTR && BuchTR.add('gy11', {
         ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Döndürme, orijin etrafında saat yönünün tersine yapılır.'],
         // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung', 'Kapak resmi: bir teğete yaklaşan kesenler, bir köke doğru ilerleyen Newton yöntemi teğetleri, bir doğrunun delip geçtiği bir düzlem ve bir binom dağılımının çubukları'],
+        // newton (wb2)
+        ['Newton-Verfahren: Tangenten führen zur Nullstelle', 'Newton yöntemi: teğetler köke götürür'],
+        ["$ und $f'(x) = ", "$ ve $f'(x) = "],
+        ["$. Iteration: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.",
+            "$. Yineleme: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Başlangıç değerini $x$ eksenindeki beyaz noktayla kaydırırsın."],
+        ['Die Folge läuft weg: anderer Startwert.', 'Dizi uzaklaşıyor: başka bir başlangıç değeri seç.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -58,5 +66,8 @@ window.BuchTR && BuchTR.add('gy11', {
         [/<p style="margin:0">Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g,
             (m, i, p, j, q) => '<p style="margin:0">$' + p + '$' + (p === 'A' ? "'nın " : "'nin ") + i + '. satırı çarpı $' + q + '$' + (q === 'A' ? "'nın " : "'nin ") + j + '. sütunu: '],
         [/\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, (m, a, b) => '$ çarpımı $' + a + ' \\times ' + b + '$ boyutundadır, yani bambaşka bir şeydir.'],
+        // newton (wb2): "Bei $x_{3}$ ist $f'(x) = 0$: …"
+        [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab\./g,
+            (m, n) => "$x_{" + n + "}$ noktasında $f'(x) = 0$: Teğet yatay, yöntem durur."],
     ]
 });
