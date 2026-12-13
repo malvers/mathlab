@@ -80,5 +80,7 @@ window.BuchTR && BuchTR.add('bgy13lk', {
         [/Zeile (I{1,3}) durch \$([^$]+)\$ teilen: Das Pivotelement wird 1\./g, '$1. satırı $$$2$$ sayısına böl: Pivot eleman 1 olur.'],
         [/In Spalte (\d) Nullen erzeugen: \$/g, '$1. sütunda sıfırlar oluştur: $$'],
         [/Schritt (\d+) von (\d+): /g, 'Adım $1 / $2: '],
+        // biquadratisch: the solution set {−2; −1; 1; 2} takes commas unless a decimal comma is inside (Turkish notation)
+        [/x \\in \\\{([^}]*)\\\}/g, (m, l) => /\{,\}/.test(l) ? m : 'x \\in \\{' + l.replace(/;\\ /g, ', ') + '\\}'],
     ]
 });

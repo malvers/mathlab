@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 LK · Bölüm 7.1 · Bikuadratik denklemler ve fonksiyon aileleri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Değişken değiştirme, aileler, parametre ve çözüm sayısı, yer eğrileri. Bölüm 7.1, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 7.1 · ÖĞRENME ALANI 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 7.1 · ÖĞRENME ALANI 7 · ŞUBAT · MART</p>
+            <h1>Bikuadratik denklemler ve fonksiyon aileleri</h1>
+            <p class="b-hero-lead">$x^4 - 5x^2 + 4 = 0$ dördüncü dereceden bir denkleme benzer, ama kılık değiştirmiş ikinci dereceden bir denklemdir. <b>Değişken değiştirme</b> denen bir hileyle onu CAS olmadan çözersin.
+                Ardından fonksiyonda bir <b>parametre</b> yer alır: Yerel maksimum ve minimum noktaları bir <b>yer eğrisi</b> üzerinde gezinen koca bir grafik ailesi.
+                Ve son olarak tam bir Leistungskurs sorusu: Parametrenin hangi değerleri için hiç çözüm, bir, iki ya da sonsuz çok çözüm vardır?</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">DURUM AYRIMLARI</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^4-5*x^2+4"]' data-labels='["f"]' data-lat="[2.3]" data-x="-3,3" data-y="-3,6" data-pts="[[-2,0],[-1,0],[1,0],[2,0]]" data-h="240" data-aria="x üzeri 4 eksi 5 x kare artı 4 grafiği, eksi 2, eksi 1, 1 ve 2'de dört kök"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>bikuadratik denklemleri</b> değişken değiştirmeyle çözmek ve çözüm sayısını gerekçelendirmek</li>
+                <li><b>fonksiyon ailelerini</b> incelemek: ortak noktalar, parametreye bağlı ekstremum ve büküm noktaları, <b>yer eğrileri</b></li>
+                <li>parametreli denklemleri ve problemleri çözmek ve <b>çözüm sayılarını</b> durum ayrımlarıyla eksiksiz tanımlamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="4" data-ph="z ="><p class="b-q-text">$z^2 - 5z + 4 = 0$. Büyük çözüm nedir?</p><div class="b-sol"><p>$\Delta = 25 - 16 = 9$, $z = \tfrac{5 \pm 3}{2}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$x^2 = -3$ denkleminin kaç çözümü vardır?</p><div class="b-mc"><button>iki</button><button>bir</button><button>hiç</button></div><div class="b-sol"><p>Kareler hiçbir zaman negatif değildir.</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="Adet"><p class="b-q-text">$x^2 - 6x + 9 = 0$ denkleminin kaç çözümü vardır?</p><div class="b-sol"><p>$(x - 3)^2 = 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">KILIK DEĞİŞTİRMİŞ İKİNCİ DERECE</div>
+            <div class="b-text"><p>$x^4 - 5x^2 + 4 = 0$ denkleminde yalnızca $x^4 = (x^2)^2$ ve $x^2$ geçer.</p>
+                <ul><li>$x^2$'ye kısaca $z$ deyin. Hangi denklem ortaya çıkar? Çözün.</li><li>$z$'nin çözümlerinden $x$'e nasıl geri dönersiniz? Kaç $x$ vardır?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">GEZİNEN TEPE NOKTALARI</div>
+            <div class="b-text"><p>$a = -2$, 0, 2 ve 4 için $f_a(x) = -x^2 + ax$ parabollerini aynı koordinat sisteminde çizin.</p>
+                <ul><li>Hepsinin ortak noktası hangisidir?</li><li>Tepe noktaları hangi eğrinin üzerindedir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KAÇ KESİŞİM NOKTASI?</div>
+            <div class="b-text"><p>Temel parabol $y = x^2$ ve $y = 2x + a$ doğruları.</p>
+                <ul><li>$a = 3$, $a = 0$, $a = -1$, $a = -2$'yi deneyin. Her birinde kaç kesişim noktası vardır?</li><li>Sayı hangi $a$'da değişiyor? O değerde özel olan nedir?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Biquadratische Gleichungen" data-toc-k="1" data-toc-short="1 Biquadratisch">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Bikuadratik denklemler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^4 - 5x^2 + 4 = 0$ denkleminde $x^2$ yerine yeni değişken $z$ konursa $z = 1$ ve $z = 4$ çözümlü $z^2 - 5z + 4 = 0$ elde edilir.
+                Geri dönüş: $x^2 = 1$'den $x = \pm 1$, $x^2 = 4$'ten $x = \pm 2$. Dördüncü dereceden denklemler için bir formül kullanmadan dört çözüm.</p></div></div>
+            <div class="b-text"><p>$ax^4 + bx^2 + c = 0$ biçimindeki denklemlere <b>bikuadratik</b> denir. $z = x^2$ <b>değişken değiştirmesi</b> bundan ikinci dereceden bir denklem yapar.
+                <b>Geri dönüşte</b> her $z$ çözümünün işareti belirleyicidir: Pozitif olan iki $x$ çözümü, sıfır bir çözüm, negatif olan hiç çözüm vermez.
+                Bu yüzden bikuadratik bir denklemin sıfırdan dörde kadar çözümü olabilir. Çözümleri 0'a göre simetriktir, çünkü $x$ ile birlikte $-x$ de çözümdür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DEĞİŞKEN DEĞİŞTİRME</div>
+                <div class="b-text">
+                    <p>$ax^4 + bx^2 + c = 0$ &nbsp; $z = x^2$ ile: &nbsp; $az^2 + bz + c = 0$ denklemini çöz.</p>
+                    <p><b>Geri dönüş:</b> $z &gt; 0 \Rightarrow x = \pm\sqrt z$ · $z = 0 \Rightarrow x = 0$ · $z &lt; 0 \Rightarrow$ çözüm yok.</p>
+                    <p>Aynı fikir $z = x^3$ ile $x^6 + px^3 + q = 0$'da ve bir ifade ile karesinin geçtiği her yerde işe yarar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Grafik:</b> $f(x) = ax^4 + bx^2 + c$, $y$ eksenine göre simetriktir. Bu yüzden kökler, belki 0 dışında, her zaman $\pm x_0$ çiftleri hâlindedir.</p>
+            <p class="b-note"><b>Dikkat:</b> Geri dönmeyi unutma. $z = 4$, $x^4 - 5x^2 + 4 = 0$'ın bir çözümü değildir.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · z'DEN x'E</div>
+        <p class="b-help" style="margin:0 0 12px">Solda $z$'ye göre parabol, sağda $x$'e göre grafik. $p$ ve $q$'yu kaydır: Soldaki her pozitif kök sağda iki kök, negatif kök hiç kök oluşturmaz. Tam bir ve tam üç çözümlü ayarlar bulabilir misin?</p>
+        <div data-widget="biquadratisch"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ ÇÖZÜM</div>
+            <div class="b-text"><p>$x^4 + x^2 - 12 = 0$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>$z^2 + z - 12 = 0$: $z = 3$ ya da $z = -4$. Yalnızca $z = 3 &gt; 0$ çözüm verir.</p>
+                <p><span class="b-res">$x = \pm\sqrt3 \approx \pm 1{,}73$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · KÖKLER VE EKSTREMUM YERLERİ</div>
+            <div class="b-text"><p>$f(x) = \tfrac14 x^4 - 2x^2 + 3$'ün köklerini ve ekstremum noktalarını bul.</p></div>
+            <div class="b-sol"><p>4 ile çarp: $x^4 - 8x^2 + 12 = 0$, $z = 2$ ya da $z = 6$: <span class="b-res">$x = \pm\sqrt2$, $x = \pm\sqrt6$</span>.</p>
+                <p>$f'(x) = x^3 - 4x = x(x^2 - 4)$: yerel maksimum noktası $(0, 3)$, yerel minimum noktaları $(\pm 2, -1)$.</p></div>
+        </div>
+    </div>
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz: a) $x^4 - 10x^2 + 9 = 0$ &nbsp; b) $x^4 - 3x^2 - 4 = 0$ &nbsp; c) $x^4 - 4x^2 = 0$</p></div>
+            <div class="b-sol"><p>a) $z = 1$, $z = 9$: $x = \pm 1$, $\pm 3$ &nbsp; b) $z = 4$, $z = -1$: $x = \pm 2$ &nbsp; c) ortak parantez ya da $z = 0$, $z = 4$: $x = 0$, $\pm 2$, üç çözüm</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^4$ ve $g(x) = 3x^2 + 4$ grafikleri hangi noktalarda kesişir?</p></div>
+            <div class="b-sol"><p>$x^4 - 3x^2 - 4 = 0$: $x = \pm 2$ (alıştırma 1 b'den). Kesişim noktaları $(-2, 16)$ ve $(2, 16)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x^6 - 9x^3 + 8 = 0$'ı uygun bir değişken değiştirmeyle çöz. İki $z$ de pozitif olduğu hâlde neden yalnızca iki çözüm var?</p></div>
+            <div class="b-sol"><p>$z = x^3$: $z^2 - 9z + 8 = 0$, $z = 1$ ya da $z = 8$. $x^3 = 1$ ve $x^3 = 8$'in her birinin tam bir gerçek çözümü vardır: $x = 1$, $x = 2$. Küp kök, karekökten farklı olarak tektir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = 4 - \tfrac14 x^4$ grafiğinin $x$ ekseniyle sınırladığı alanı hesapla.</p></div>
+            <div class="b-sol"><p>$x^4 = 16$, also $x = \pm 2$. $A = \int_{-2}^{2} \left(4 - \tfrac14 x^4\right)\mathrm{d}x = \left[4x - \tfrac{1}{20} x^5\right]_{-2}^{2} = 2\,(8 - 1{,}6) = 12{,}8$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x^4 - 2ax^2 + a^2 - 1 = 0$ denkleminin $a$'ya bağlı olarak kaç çözümü olduğunu incele. Tüm durumları belirt.</p></div>
+            <div class="b-hint"><p>$z$'ye göre denklem çarpanlarına ayrılabilir: $(z - a)^2 = 1$.</p></div>
+            <div class="b-sol"><p>$z = a + 1$ ya da $z = a - 1$.</p>
+                <p>$a &gt; 1$: ikisi de pozitif, <b>dört</b> çözüm $\pm\sqrt{a + 1}$, $\pm\sqrt{a - 1}$ · $a = 1$: $z = 2$, $z = 0$, <b>üç</b> çözüm · $-1 &lt; a &lt; 1$: yalnızca $a + 1 &gt; 0$, <b>iki</b> çözüm · $a = -1$: $z = 0$, <b>bir</b> çözüm $x = 0$ · $a &lt; -1$: <b>hiç</b> çözüm yok.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">$x^4 - 5x^2 + 4 = 0$ denkleminin kaç çözümü vardır?</p><div class="b-sol"><p>$\pm 1$, $\pm 2$</p></div></div>
+        <div class="b-q" data-ans="1,732" data-tol="0.002" data-ph="x ="><p class="b-q-text">$x^4 + x^2 - 12 = 0$'ın en büyük çözümü, virgülden sonra üç basamakla nedir?</p><div class="b-sol"><p>$\sqrt3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Adet"><p class="b-q-text">$a = 1$ için $x^4 - 2ax^2 + a^2 - 1 = 0$'ın kaç çözümü vardır?</p><div class="b-sol"><p>$z = 0$ ve $z = 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Funktionenscharen und Ortskurven" data-toc-k="2" data-toc-short="2 Scharen">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Fonksiyon aileleri ve yer eğrileri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$a$'nın her değeri için $f_a(x) = -x^2 + ax$ başka bir paraboldür. Hepsi orijinden geçer, çünkü $f_a(0) = 0$. Tepe noktaları
+                $\left(\tfrac a2, \tfrac{a^2}{4}\right)$'tedir. $x = \tfrac a2$, yani $a = 2x$ konursa $y = \tfrac{a^2}{4} = x^2$ olur: Tüm tepe noktaları temel parabolün üzerindedir.</p></div></div>
+            <div class="b-text"><p>Böyle bir aileye <b>fonksiyon ailesi</b>, $a$'ya da ailenin <b>parametresi</b> denir. Aile tek bir fonksiyon gibi incelenir; yalnızca $a$ sabit ama bilinmeyen bir sayı olarak hesaba katılır.
+                Çoğu zaman durum ayrımları gerekir: Bazı $a$ değerleri için ekstremum noktaları vardır, bazıları için yoktur. Tüm ekstremum (ya da büküm) noktalarının üzerinde bulunduğu eğriye <b>yer eğrisi</b> denir.
+                Kaydırma çubuklu bir CAS keşfetmeye yardım eder, gerekçe ise hesaptan gelir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · FONKSİYON AİLELERİ</div>
+                <div class="b-text">
+                    <p><b>Ortak noktalar:</b> $a \neq b$ için $f_a(x) = f_b(x)$'i çöz; çözümler parametreye bağlı değildir.</p>
+                    <p><b>Özel noktalar:</b> $x$'e göre türev al, $a$'yı bir sayı gibi ele al; $a$ için durumları ayır.</p>
+                    <p><b>Yer eğrisi:</b> $\big(x(a), y(a)\big)$ noktası; $x = x(a)$ denklemini $a$'ya göre çöz ve $y(a)$'da yerine koy.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Gösterim:</b> $f_a$, $x$'in bir fonksiyonudur; $a$ indisi ailenin hangi üyesinin kastedildiğini söyler. $f_a'$, $x$'e göre türevdir.</p>
+            <p class="b-note"><b>Parametreyi bulmak:</b> Koşulu yaz (nokta, eğim, alan) ve 12. sınıftaki koşullardan fonksiyon problemlerinde olduğu gibi $a$'ya göre çöz.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİR AİLE VE YER EĞRİSİ</div>
+        <p class="b-help" style="margin:0 0 12px">$a$ parametresini kaydır. Gri olanlar ailenin diğer üyeleri, mor olan tüm ekstremum noktalarının yer eğrisidir.</p>
+        <div data-widget="schar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · KÜBİK BİR AİLE</div>
+            <div class="b-text"><p>$a > 0$ için $f_a(x) = x^3 - 3ax^2$'yi ekstremum ve büküm noktaları bakımından incele. Büküm noktaları hangi eğri üzerindedir?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x(x - 2a)$: yerel maksimum noktası $(0, 0)$, yerel minimum noktası $(2a, -4a^3)$. $f_a''(x) = 6x - 6a = 0$: büküm noktası $(a, -2a^3)$.</p>
+                <p>$x = a$'yı yerine koy: <span class="b-res">büküm noktalarının yer eğrisi $y = -2x^3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BİR ALANDAN PARAMETRE</div>
+            <div class="b-text"><p>$t > 0$ olmak üzere $f_t(x) = tx - x^2$ grafiği $x$ ekseniyle bir alan sınırlar. Alan hangi $t$ için 36'dır?</p></div>
+            <div class="b-sol"><p>Kökler 0 ve $t$: $\int_0^t (tx - x^2)\,\mathrm{d}x = \tfrac{t^3}{2} - \tfrac{t^3}{3} = \tfrac{t^3}{6}$.</p>
+                <p>$\tfrac{t^3}{6} = 36$: <span class="b-res">$t = 6$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f_a(x) = x^2 - 2ax$'in tepe noktasını ve tüm tepe noktalarının yer eğrisini bul.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 2x - 2a = 0$: tepe noktası $(a, -a^2)$. Yer eğrisi $y = -x^2$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$a \neq 0$ olmak üzere $f_a(x) = a\,x\,(x - 2)$ grafiklerinin hepsinin ortak noktaları hangileridir?</p></div>
+            <div class="b-sol"><p>$(a - b)\,x\,(x - 2) = 0$: $(0, 0)$ ve $(2, 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_a(x) = x^3 - ax$'in $a$'ya bağlı olarak kaç kökü vardır? $a > 0$ için ekstremum yerleri nerededir?</p></div>
+            <div class="b-sol"><p>$x(x^2 - a) = 0$: $a > 0$ için üç (0, $\pm\sqrt a$), $a \le 0$ için bir. Ekstremum yerleri: $3x^2 = a$, $x = \pm\sqrt{\tfrac a3}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a > 0$ olmak üzere $f_a(x) = \mathrm{e}^x - ax$ için yerel minimum noktasını ve yer eğrisini bul. Yerel minimum noktası hangi $a$ için $x$ ekseni üzerindedir?</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^x = a$: $D(\ln a, a - a\ln a)$. $a = \mathrm{e}^x$ ile yer eğrisi $y = \mathrm{e}^x (1 - x)$. Eksen üzerinde: $a(1 - \ln a) = 0$, <span class="b-res">$a = \mathrm{e}$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a > 0$ olmak üzere $f_a(x) = x^2 - ax$ veriliyor. a) Yerel minimum noktası hangi $a$ için $x = 3$'tedir? b) Grafik $x$ ekseniyle hangi $a$ için 36 birimkarelik alan sınırlar? Ne dikkatini çekiyor?</p></div>
+            <div class="b-sol"><p>a) $x = 3$'te $2x - a = 0$: $a = 6$. b) Kökler 0 ve $a$, alan $\tfrac{a^3}{6} = 36$: $a = 6$. Ailenin aynı üyesidir ve örnek 4'teki $f_6$'nın $x$ eksenine göre yansımasıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">$x^2 - 2ax$'in tepe noktalarının yer eğrisi: $x = 2$'de $y$ değeri nedir?</p><div class="b-sol"><p>$y = -x^2$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="t ="><p class="b-q-text">Hangi $t > 0$ için $tx - x^2$ eksenle 36 birimkarelik alan sınırlar?</p><div class="b-sol"><p>$t^3 = 216$</p></div></div>
+        <div class="b-q" data-ans="2,72" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">$\mathrm{e}^x - ax$'in yerel minimum noktası hangi $a$ için $x$ ekseni üzerindedir?</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Parameter und Lösungsvielfalt" data-toc-k="3" data-toc-short="3 Lösungsvielfalt">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Parametre ve çözüm sayısı</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^2 = 2x + a$, diskriminantı $\Delta = 4 + 4a = 4(1 + a)$ olan $x^2 - 2x - a = 0$ denklemine götürür. $a &gt; -1$ için doğru parabolü iki kez keser, $a = -1$ için ona değer (teğet), $a &lt; -1$ için hiç kesmez.</p></div></div>
+            <div class="b-text"><p>Parametreli bir problem, ancak parametrenin <b>her</b> değeri için ne olduğu açık olduğunda çözülmüştür. Çözüm sayısının değiştiği parametre değerlerine <b>kritik değerler</b> denir.
+                Bunlar bir şeyin sıfır olduğu yerde ortaya çıkar: bir diskriminant, bir baş katsayı, bir payda, bir eğim. İki kritik değer arasında durum aynı kalır.
+                Bir koşulun <b>gerek</b> mi yoksa <b>yeter</b> mi olduğu da önemlidir: $f'(x) = 0$ bir ekstremum noktası için gerek koşuldur ama yeter koşul değildir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DURUM AYRIMI</div>
+                <div class="b-text">
+                    <p>1. Denklemi kur ve olabildiğince genel olarak dönüştür. &nbsp; 2. <b>Kritik değerleri</b> ara: Nerede sıfıra bölünüyor, nerede bir katsayı ya da diskriminant sıfır oluyor?</p>
+                    <p>3. Her kritik değeri ve aradaki her bölgeyi <b>ayrı ayrı</b> incele. &nbsp; 4. Sonucu eksiksiz bir özet olarak ver, hiçbir durum eksik kalmamalı.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>En sık hata:</b> “ifade sıfıra eşit” durumunu ayrıca ele almadan parametreli bir ifadeye bölmek.</p>
+            <p class="b-note"><b>CAS ile:</b> Parametre için bir kaydırma çubuğu, nerede bir şeyin değiştiğini gösterir. Yine de gerekçe hesapla verilmelidir.</p>
+        </aside>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · UNUTULAN DURUM</div>
+            <div class="b-text"><p>$ax^2 + 2x + 1 = 0$ denkleminin $a$'ya bağlı olarak kaç çözümü vardır?</p></div>
+            <div class="b-sol"><p>$a = 0$: ikinci dereceden denklem değil, $2x + 1 = 0$, tam bir çözüm $x = -\tfrac12$.</p>
+                <p>$a \neq 0$: diskriminant $\Delta = 4 - 4a$. <span class="b-res">$a &lt; 1$, $a \neq 0$: iki · $a = 1$: bir ($x = -1$) · $a &gt; 1$: hiç</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · DOĞRU VE ÜSTEL FONKSİYON</div>
+            <div class="b-text"><p>$f(x) = \mathrm{e}^x$ ile orijinden geçen $g_a(x) = ax$ doğrusunun kaç kesişim noktası vardır?</p></div>
+            <div class="b-sol"><p>Değme: aynı anda $\mathrm{e}^x = ax$ ve $\mathrm{e}^x = a$, yani $x = 1$, $a = \mathrm{e}$. $h(x) = \mathrm{e}^x - ax$'in $a &gt; 0$ için minimumu $x = \ln a$'da $a(1 - \ln a)$'dır.</p>
+                <p><span class="b-res">$a &lt; 0$: bir · $0 \le a &lt; \mathrm{e}$: hiç · $a = \mathrm{e}$: bir (teğet) · $a &gt; \mathrm{e}$: iki</span>.</p></div>
+        </div>
+    </div>
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_a(x) = x^3 - 3x + a$'nın $a$'ya bağlı olarak kaç kökü vardır?</p></div>
+            <div class="b-hint"><p>Ekstremum noktaları $x = -1$ ve $x = 1$'dedir. Yerel maksimum ve minimum noktaları ne zaman $x$ ekseninin farklı taraflarındadır?</p></div>
+            <div class="b-sol"><p>$f_a(-1) = 2 + a$ (yerel maksimum), $f_a(1) = a - 2$ (yerel minimum). <span class="b-res">$-2 &lt; a &lt; 2$: üç · $a = \pm 2$: iki (biri çift katlı) · $|a| &gt; 2$: bir</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hangi $a$ değerleri için $\dfrac{x + a}{x - 1} = 2$ denkleminin tam bir çözümü vardır? Tanım kümesine dikkat et.</p></div>
+            <div class="b-sol"><p>$x + a = 2x - 2$, yani $x = a + 2$. Bu yalnızca $x \neq 1$, yani $a \neq -1$ ise geçerlidir. <span class="b-res">$a \neq -1$ için tam bir çözüm, $a = -1$ için hiç çözüm yok.</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Açık uçlu problem:</b> $a$ parametreli öyle bir denklem uydur ki $a = 1$ için tam üç, $a &gt; 1$ için dört, $a &lt; 1$ için en çok iki çözümü olsun. Gerekçelendir.</p></div>
+            <div class="b-sol"><p>Örneğin alıştırma 5'teki denklem: $x^4 - 2ax^2 + a^2 - 1 = 0$. $a = 1$ için $z = 0$ bir çözümdür ($x = 0$ verir) ve $z = 2$ ($\pm\sqrt2$ verir). Durum ayrımı doğruysa başka örnekler de doğrudur.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">$y = 2x + a$ hangi $a$ için $y = x^2$'ye teğettir?</p><div class="b-sol"><p>$\Delta = 4(1 + a) = 0$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="Adet"><p class="b-q-text">$a = 0$ için $ax^2 + 2x + 1 = 0$'ın kaç çözümü vardır?</p><div class="b-sol"><p>$2x + 1 = 0$</p></div></div>
+        <div class="b-q" data-ans="2,718" data-tol="0.002" data-ph="a ≈"><p class="b-q-text">$y = ax$ hangi $a$ için $\mathrm{e}^x$ grafiğine değer?</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^4 - 2x^2$'nin köklerini, ekstremum ve büküm noktalarını bul.</p></div>
+            <div class="b-sol"><p>Kökler 0 ve $\pm\sqrt2$. $f'(x) = 4x(x^2 - 1)$: yerel maksimum noktası $(0, 0)$, yerel minimum noktaları $(\pm 1, -1)$. $f''(x) = 12x^2 - 4 = 0$: $x = \pm\tfrac{1}{\sqrt3}$'te $y = -\tfrac59$ ile büküm noktaları.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>3.3. bölümle ilişkilendir:</b> Hangi $a &gt; 0$ için $f_a(x) = x^4 - a^2 x^2$, dıştaki kökler arasında $x$ ekseniyle $\tfrac{16}{15}$ birimkarelik alan sınırlar?</p></div>
+            <div class="b-sol"><p>Kökler 0, $\pm a$; $-a$ ile $a$ arasında eksenin altında. $\int_0^a (a^2x^2 - x^4)\,\mathrm{d}x = \tfrac{a^5}{3} - \tfrac{a^5}{5} = \tfrac{2a^5}{15}$, iki yarı: $\tfrac{4a^5}{15} = \tfrac{16}{15}$, yani $a^5 = 4$, <span class="b-res">$a = \sqrt[5]{4} \approx 1{,}32$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>5.2. bölümle ilişkilendir:</b> Bir testin ret bölgesi, bir çözümün parametreye bağlı olması gibi anlamlılık düzeyi $\alpha$'ya bağlıdır. Daha küçük bir $\alpha$'nın ret bölgesini neden hiçbir zaman büyütmediğini açıkla.</p></div>
+            <div class="b-sol"><p>Sağ yönlü testte $R = \{k, \ldots, n\}$; burada $k$, $P(X \ge k) \le \alpha$ olan en küçük sayıdır. $\alpha$ küçülürse bu koşulu daha az $k$ sağlar, mümkün en küçük $k$ büyür ya da aynı kalır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a &gt; 0$ olmak üzere $f_a(x) = x^4 - ax^2$ ailesi veriliyor. Yerel minimum noktalarını ve yer eğrilerini bul. Yerel minimum noktaları hangi $a$ için $y = -4$ doğrusu üzerindedir?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 4x^3 - 2ax = 0$: $x = 0$ ya da $x = \pm\sqrt{\tfrac a2}$. Yerel minimum noktaları $\left(\pm\sqrt{\tfrac a2}, -\tfrac{a^2}{4}\right)$. $a = 2x^2$ ile: <span class="b-res">yer eğrisi $y = -x^4$</span>. $-\tfrac{a^2}{4} = -4$: $a = 4$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Exkursion: Eine Parabel aus lauter Geraden" data-toc-k="X" data-toc-short="Fadenbild">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">HAYRET ETTİREN MATEMATİK</span></div>
+    <h2>Yalnızca doğrulardan bir parabol</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Dik açının iki kolu arasına iplikler gerilirse, bir koldaki ilk nokta öbür koldaki son noktayla, ikinci nokta sondan bir öncekiyle ve böyle devam ederek,
+                her iplik düz olduğu hâlde kıvrımlı bir eğri ortaya çıkar. Eğriye iplikler yalnızca değer: Eğri, doğru ailesinin <b>zarf eğrisidir</b>.</p>
+            <p>Basit bir doğru ailesi için bunu hesaplayabilirsin: $y = ax - \tfrac{a^2}{4}$ doğrularının hepsi temel parabole, her biri başka bir noktada, değer. İplik resminin eğrisi de
+                bir paraboldür. Kollar eksenler üzerinde, iplikler $(k, 0)$'dan $(0, c - k)$'ya: Zarf eğrisinin denklemi $\sqrt x + \sqrt y = \sqrt c$'dir ve iki kez kare alınırsa
+                eksenlere eğik duran bir parabolün denklemi ortaya çıkar.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Hesaplamak için:</b> $\sqrt x + \sqrt y = \sqrt c$'nin iki kez karesini almak $(x - y)^2 - 2c(x + y) + c^2 = 0$ verir; simetri ekseni $y = x$ olan bir parabol.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DEĞİŞKEN DEĞİŞTİRME</h4><p>$z = x^2$; geri dönüş: $z &gt; 0$ iki, $z = 0$ bir, $z &lt; 0$ hiç çözüm</p></div>
+        <div><p>$x^4 - 5x^2 + 4 = 0$: $\pm 1$, $\pm 2$</p></div></div>
+    <div class="b-rueck"><div><h4>FONKSİYON AİLESİ</h4><p>Parametreyi bir sayı gibi ele al; ortak noktalar, ekstremum noktaları, durumlar</p></div>
+        <div><p>$x^3 - 3ax^2$: büküm noktası $(a, -2a^3)$</p></div></div>
+    <div class="b-rueck"><div><h4>YER EĞRİSİ</h4><p>$x(a)$'yı $a$'ya göre çöz, $y(a)$'da yerine koy</p></div>
+        <div><p>$-x^2 + ax$: tepe noktaları $y = x^2$ üzerinde</p></div></div>
+    <div class="b-rueck"><div><h4>ÇÖZÜM SAYISI</h4><p>kritik değerleri ara, her durumu ayrı ele al, eksiksiz özet</p></div>
+        <div><p>$ax^2 + 2x + 1 = 0$: $a = 0$ durumunu unutma</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$x^4 - 10x^2 + 9 = 0$'ın en büyük çözümü nedir?</p><div class="b-sol"><p>$z = 9$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Adet"><p class="b-q-text">$x^4 - 3x^2 - 4 = 0$'ın kaç çözümü vardır?</p><div class="b-sol"><p>$z = 4$ ve $z = -1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$f_a(x) = x^3 - 3x + a$'nın tam olarak şu durumda üç kökü vardır …</p><div class="b-mc"><button>$a &gt; 2$</button><button>$-2 &lt; a &lt; 2$</button><button>$a = \pm 2$</button></div><div class="b-sol"><p>Yerel maksimum ve minimum noktaları eksenin farklı taraflarında</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="12,8" data-tol="0.01" data-ph="Alan"><p class="b-q-text">$4 - \tfrac14 x^4$ ile $x$ ekseni arasındaki alan nedir?</p><div class="b-sol"><p>$2\,(8 - 1{,}6)$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="a ="><p class="b-q-text">$x^4 - ax^2$'nin yerel minimum noktaları hangi $a$ için $y = -4$ üzerindedir?</p><div class="b-sol"><p>$\tfrac{a^2}{4} = 4$</p></div></div>
+            <div class="b-q" data-ans="1,32" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">Hangi $a &gt; 0$ için $x^4 - a^2x^2$'nin sınırladığı alan $\tfrac{16}{15}$'tir?</p><div class="b-sol"><p>$a^5 = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-scharen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">AİLELER</span><span class="b-lab-what">Fonksiyon aileleri ve yer eğrileri</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-schar.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ABİTUR ALIŞTIRMASI</span><span class="b-lab-what">Fonksiyon ailesi</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-analysis-lk.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ABİTUR ALIŞTIRMASI LK</span><span class="b-lab-what">Leistungskurs'ta analiz</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına göre öğrenme alanı 7.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-tr/bgy13lk.js"></script>
+</body>
+</html>
