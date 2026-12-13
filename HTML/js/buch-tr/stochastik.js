@@ -63,6 +63,11 @@ window.BuchTR && BuchTR.add('stochastik', {
         'Anteil in der Grundgesamtheit $p$': 'Evrendeki oran $p$', 'Stichprobenumfang $n$': 'Örneklem büyüklüğü $n$',
         'Verteilung der relativen Häufigkeiten vieler Stichproben': 'Çok sayıda örneklemin göreli sıklıklarının dağılımı',
         'Noch keine Stichprobe gezogen.': 'Henüz örneklem çekilmedi.',
+        // signifikanztest (lb4-2): Nullhypothese = sıfır hipotezi, Signifikanzniveau = anlamlılık düzeyi, Ablehnungsbereich = ret bölgesi R,
+        // Fehler 1./2. Art = I./II. tip hata, links-/rechts-/zweiseitig = sol / sağ / çift yönlü, Treffer = başarı
+        'Nullhypothese $p_0$': 'Sıfır hipotezi $p_0$', 'Art des Tests': 'Testin türü', 'Signifikanzniveau': 'Anlamlılık düzeyi',
+        'Beobachtete Trefferzahl $k$': 'Gözlenen başarı sayısı $k$', 'linksseitig': 'sol yönlü', 'rechtsseitig': 'sağ yönlü', 'zweiseitig': 'çift yönlü',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'Sıfır hipotezi altında ret bölgeli binom dağılımı',
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
@@ -114,6 +119,13 @@ window.BuchTR && BuchTR.add('stochastik', {
         ['Stichproben ziehen:', 'Örneklem çek:'], ['Noch keine Stichprobe gezogen.', 'Henüz örneklem çekilmedi.'], [' · letzte: $h = ', ' · sonuncusu: $h = '], ['$ (gold)', '$ (altın sarısı)'],
         ['Mittelwert der $h$: $', '$h$ değerlerinin ortalaması: $'], ['$ · Standardabweichung der $h$: $', '$ · $h$ değerlerinin standart sapması: $'],
         ['Theorie: $', 'Teori: $'], ['$. Viermal so großes $n$ halbiert die Streuung.', '$. Dört kat büyük $n$ dağılımı yarıya indirir.'],
+        // signifikanztest (lb4-2)
+        ['Signifikanzniveau $\\alpha$:', 'Anlamlılık düzeyi $\\alpha$:'], [' Fehler 2. Art zeigen: wahres $p$ =', ' II. tip hatayı göster: gerçek $p$ ='],
+        ['$ gegen $H_1\\colon ', '$, $H_1\\colon '], ['$ · tatsächliche Irrtumswahrscheinlichkeit $\\approx ', '$ · gerçek yanılma olasılığı $\\approx '],
+        ['Beobachtet $k = ', 'Gözlenen $k = '], ['<b>$H_0$ wird abgelehnt.</b> Das Ergebnis ist signifikant.', '<b>$H_0$ reddedilir.</b> Sonuç anlamlıdır.'],
+        ['<b>$H_0$ wird nicht abgelehnt.</b> Das beweist aber nicht, dass $H_0$ stimmt.', '<b>$H_0$ reddedilmez.</b> Ama bu, $H_0$\'ın doğru olduğunu kanıtlamaz.'],
+        ['Ist in Wahrheit $p = ', 'Gerçekte $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (mor) ise $H_0$, $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ olasılıkla yanlışlıkla korunur (II. tip hata).'],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
@@ -165,6 +177,8 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-3 mathe13-tr:
         // stichprobe: "5 Stichproben vom Umfang 50" → "50 büyüklüğünde 5 örneklem"
         [/(\d{1,3}(?:[.\s   ]\d{3})*) Stichproben? vom Umfang (\d+)/g, '$2 büyüklüğünde $1 örneklem'],
+        // signifikanztest: the rejection region is R (ret bölgesi), not the complement A' of the acceptance region
+        [/Ablehnungsbereich \(rot\): \$(?:\\overline\{A\}|A') = /g, 'Ret bölgesi (kırmızı): $R = '],
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
