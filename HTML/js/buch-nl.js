@@ -167,7 +167,8 @@
     const memo = { p: new Map(), h: new Map() };
     function tr(s, kind) {
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its comma
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß {\\]/.test(s)) return s;
+        // and the euro and percent signs (as in js/buch-sw.js): a slider value "2400 €" or "3 %" gets the Dutch notation too
+        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß {\\€%]/.test(s)) return s;
         if (dirty) compile();
         const m = memo[kind];
         let r = m.get(s);

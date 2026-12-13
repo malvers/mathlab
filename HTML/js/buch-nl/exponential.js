@@ -154,6 +154,10 @@ window.BuchNL && BuchNL.add('exponential', {
     ],
     rule: [
         // nl0: notation of the module, for every book
+        // money in the Dutch way for a value that is nothing but an amount (slider values, cells: "30 €" → "€ 30", no-break
+        // space), the amount as in js/buch-nl/finanz.js; only the whole string, so sentences keep their own rules and the
+        // pieces of js/buch-nl/stochastik.js ("€ 1" with a plain space) on the pages that load both still match
+        [/^([-−]?(?:\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+|\d+)(?:,\d+)?)[ \u00a0]€$/, '€\u00a0$1'],
         // logarithms the Dutch way (as js/buch-nl/funktionen.js nl-1, for pages without it): lg → log, log_a b → ^a log b, also with a
         // decimal comma in the base (\log_{1{,}03} from the widgets' texNum)
         [/\\lg(?![a-z])/g, '\\log'],

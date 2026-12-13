@@ -258,8 +258,10 @@ window.BuchNL && BuchNL.add('gy7', {
     rule: [
         // nl0: notation of the module, for every book
         // money the Dutch way (prozent7): the euro sign in front, "80 €" → "€ 80" in the labels, "80\,\text{€}" → "\text{€}\,80" in TeX
-        // (both need the euro sign, so SVG coordinates are never touched)
-        [/(\d{1,3}(?:\.\d{3})*(?:,\d+)?) €/g, '€\u00a0$1'], [/(\d+(?:\{,\}\d+)?)\\,\\text\{€\}/g, '\\text{€}\\,$1'],
+        // (both need the euro sign, so SVG coordinates are never touched); the amount rule is the one of js/buch-nl/finanz.js:
+        // always the whole amount, with or without a thousands point, with a minus ("2892,00 €" once became "2€ 892,00")
+        [/(?<![\d.,])([-−]?(?:\d{1,3}(?:[.\u202f\u00a0 ]\d{3})+|\d+)(?:,\d+)?)[ \u00a0]€/g, '€\u00a0$1'],
+        [/(\d+(?:\{,\}\d+)?)\\,\\text\{€\}/g, '\\text{€}\\,$1'],
         // "Würfel" is a die in other books (js/buch-nl/stochastik.js): here it is always the cube, as a whole label and between two tags
         [/^Würfel$/, 'Kubus'], [/>Würfel</g, '>Kubus<'],
         // book nl-11 mathegy7-nl:
