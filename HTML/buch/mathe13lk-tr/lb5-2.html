@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 LK · Bölüm 5.2 · Anlamlılık testleri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Tek ve çift yönlü testler, ret bölgesi, I. ve II. tip hata, istatistiksel güven. Bölüm 5.2, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 5.2 · ÖĞRENME ALANI 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 5.2 · ÖĞRENME ALANI 5 · ARALIK · OCAK</p>
+            <h1>Anlamlılık testleri</h1>
+            <p class="b-hero-lead">Bir madeni para 50 atışta 33 kez tura geliyor. Para hileli mi, yoksa bu bir rastlantı mıydı? Yeni bir ilaç bir çalışmada 100 hastadan 72'sini iyileştiriyor, eskisi yalnızca %60'ını.
+                Gerçekten daha iyi mi etki ediyor? Bir <b>anlamlılık testi</b> bu tür kararları sabit bir kurala göre verir ve sana bu sırada ne sıklıkla yanılındığını tam olarak söyler.</p>
+            <div class="b-chips"><span class="b-chip">10 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">BELİRSİZLİK ALTINDA KARAR</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="50" data-p="0.5" data-lo="32" data-hi="50" data-step="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>sıfır hipotezini</b> ve <b>alternatif hipotezi</b> kurmak, test istatistiğini ve <b>anlamlılık düzeyini</b> belirlemek</li>
+                <li><b>ret bölgesini</b> ve <b>kritik değeri</b> bulmak, bir <b>karar kuralı</b> koymak</li>
+                <li><b>tek yönlü</b> ve <b>çift yönlü</b> testleri, CAS ile de, uygulamak</li>
+                <li><b>I. ve II. tip hataları</b> ayırt etmek, II. tip hatayı hesaplamak ve <b>istatistiksel güveni</b> yorumlamak</li>
+                <li>testleri kendin <b>planlamak</b>, normal dağılımla yaklaşımla da</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="25" data-ph="μ ="><p class="b-q-text">Hilesiz bir paranın 50 atışında tura sayısının beklenen değeri?</p><div class="b-sol"><p>25</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$P(X \ge 32)$ şuna eşittir …</p>
+                <div class="b-mc"><button>$1 - P(X \le 32)$</button><button>$P(X \le 31)$</button><button>$1 - P(X \le 31)$</button></div>
+                <div class="b-sol"><p>“En az 32” olayının tümleyeni “en fazla 31”dir.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Yüzde"><p class="b-q-text">0,05 yüzde kaçtır?</p><div class="b-sol"><p>%5</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">NE ZAMANDAN İTİBAREN HİLELİ?</div>
+            <div class="b-text"><p>Bir madeni para 50 kez atılıyor. Paranın turayı kayırıp kayırmadığına karar vermek istiyorsunuz.</p>
+                <ul><li>Kaç turadan itibaren “hileli” derdiniz? Bir sayı üzerinde anlaşın.</li><li>Bu kuralla hilesiz bir parayı ne sıklıkla haksız yere suçlardınız?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">YANILMANIN İKİ YOLU</div>
+            <div class="b-text"><p>Bir korona testi, bir duman dedektörü, bir mahkeme: Hepsi iki farklı şekilde yanılabilir.</p>
+                <ul><li>Her örnek için iki hatayı da anlatın. Hangisi her seferinde daha kötüdür?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">HİLESİZ ZAR</div>
+            <div class="b-text"><p>Bir zar 120 kez atılıyor, 6 sayısı 28 kez geliyor.</p>
+                <ul><li>Kaç tane 6 beklersiniz? 28 şüpheli mi?</li><li>8 de şüpheli olur muydu?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Einseitige Signifikanztests" data-toc-k="1" data-toc-short="1 Einseitig">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Tek yönlü anlamlılık testleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir fırıncı diyor ki: Ekmeklerimin en çok $\%10$'u fazla küçüktür. Bir müşteri daha fazla olduğunu düşünüyor ve 50 ekmek tartıyor.
+                Fırıncı haklı olsa bile rastlantı sonucu 5'ten fazla küçük ekmek çıkabilir. Kaç tane çıkınca, çok sık yanılmadan fırıncıya itiraz edebilir?
+                Bunun kuralını tartmaya başlamadan <b>önce</b> belirlemelidir.</p></div></div>
+            <div class="b-text"><p>$H_1\colon p > 0{,}1$ tahminine karşı <b>sıfır hipotezi</b> $H_0\colon p = 0{,}1$ test edilir. <b>Test istatistiği</b> $X$, fazla küçük ekmekleri sayar.
+                $H_0$ doğruysa $X$, $n = 50$ ve $p = 0{,}1$ ile binom dağılımlıdır. $X$'in büyük değerleri $H_0$ aleyhinedir: <b>Ret bölgesi</b> sağdadır.
+                Ret bölgesi, $H_0$ doğruyken en çok $\alpha$ olasılığıyla, yani <b>anlamlılık düzeyiyle</b>, isabet alacak biçimde seçilir.</p>
+                <p>Bir test iki şekilde yanılabilir: $H_0$ doğru olduğu hâlde reddedilir (<b>I. tip hata</b>, en çok $\alpha$) ya da $H_0$ yanlış olduğu hâlde korunur (<b>II. tip hata</b>).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TEK YÖNLÜ ANLAMLILIK TESTİ</div>
+                <div class="b-text">
+                    <p>1. $H_0\colon p = p_0$ hipotezini ve yönü belirle. 2. $H_0$ altında $n$ ve $p_0$ ile binom dağılımlı test istatistiği $X$. 3. Anlamlılık düzeyi $\alpha$'yı seç.</p>
+                    <p>4. <b>Sağ yönlü:</b> $P(X \ge k) \le \alpha$ olan en küçük $k$ ile $R = \{k, \ldots, n\}$. <b>Sol yönlü:</b> $P(X \le k) \le \alpha$ olan en büyük $k$ ile $R = \{0, \ldots, k\}$. $k$'ya <b>kritik değer</b> denir.</p>
+                    <p>5. <b>Karar kuralı:</b> Örneklem sonucu $R$'nin içindeyse $H_0$ reddedilir, değilse reddedilmez.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Reddedilmemek kanıtlanmak değildir:</b> Sonuç $R$'nin içinde değilse, veriler yalnızca $H_0$'ı çürütmeye yetmiyor demektir.</p>
+            <p class="b-note"><b>Hesap makinesinde:</b> Birçok cihaz yalnızca $P(X \le k)$ değerini bilir. O zaman $P(X \ge k) = 1 - P(X \le k - 1)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ANLAMLILIK TESTİ</div>
+        <p class="b-help" style="margin:0 0 12px">$n$, $p_0$, yön ve $\alpha$ değerlerini ayarla. Kırmızı olan ret bölgesidir. II. tip hatayı aç ve gerçek $p$'yi değiştir: Test, $H_0$'ın yanlış olduğunu ne sıklıkla gözden kaçırır?</p>
+        <div data-widget="signifikanztest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · SAĞ YÖNLÜ: FIRINCI</div>
+            <div class="b-text"><p>$n = 50$, $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$, $\alpha = \%5$. $P(X \ge 9) \approx 0{,}058$ ve $P(X \ge 10) \approx 0{,}025$. Müşteri 9 küçük ekmek buluyor.</p></div>
+            <div class="b-sol"><p>$k = 9$ fazla küçük ($0{,}058 > 0{,}05$), $k = 10$ uygun: <span class="b-res">$R = \{10, \ldots, 50\}$</span>.</p>
+                <p>9, $R$'nin içinde değil: $H_0$ reddedilmez. Veriler fırıncıya itiraz etmeye yetmiyor.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · SOL YÖNLÜ: TOHUMLAR</div>
+            <div class="b-text"><p>Bir satıcı, tohumların en az $\%90$'ının çimleneceğini söylüyor. Bir bahçıvan 100 tohum ekiyor. $H_0\colon p = 0{,}9$, $H_1\colon p < 0{,}9$, $\alpha = \%5$; $P(X \le 84) \approx 0{,}040$ ve $P(X \le 85) \approx 0{,}073$.</p></div>
+            <div class="b-sol"><p>Ret bölgesi soldadır: $P(X \le k) \le 0{,}05$ olan en büyük $k$ 84'tür.</p>
+                <p><span class="b-res">$R = \{0, \ldots, 84\}$</span>: En çok 84 tohum çimlenirse bahçıvan satıcıya itiraz eder.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$H_0$, $H_1$ hipotezlerini ve testin türünü belirt. a) Yeni bir ilaç, iyileşme oranı $\%70$ olan eskisinden daha iyi etki etmeli. b) Bir tedarikçi en çok $\%3$ kusurlu parça garanti ediyor, alıcı kuşkulu. c) Bir parti en az $\%30$ destek aldığını iddia ediyor.</p></div>
+            <div class="b-sol"><p>a) $H_0\colon p = 0{,}7$, $H_1\colon p > 0{,}7$, sağ yönlü &nbsp; b) $H_0\colon p = 0{,}03$, $H_1\colon p > 0{,}03$, sağ yönlü &nbsp; c) $H_0\colon p = 0{,}3$, $H_1\colon p < 0{,}3$, sol yönlü</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir madeni para 30 kez atılıyor. Paranın fazla sık yazı gelip gelmediği sağ yönlü test ediliyor: $H_0\colon p = 0{,}5$, $\alpha = \%5$. $P(X \ge 19) \approx 0{,}100$ ve $P(X \ge 20) \approx 0{,}049$. $R$'yi bul.</p></div>
+            <div class="b-sol"><p>$R = \{20, \ldots, 30\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Fırıncı testinde ($R = \{10, \ldots, 50\}$) gerçekte ekmeklerin $\%20$'si fazla küçük. Müşteri bunu hangi olasılıkla fark etmez? $n = 50$, $p = 0{,}2$ için $P(X \le 9) \approx 0{,}444$.</p></div>
+            <div class="b-sol"><p>II. tip hata: Sonuç $R$'nin içinde değil, yani $P(X \le 9) \approx \%44$. Neredeyse her iki kontrolden biri kötü fırıncıyı gözden kaçırır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tohum testinde a) 86 tohum, b) 83 tohum çimleniyor. Her durumda kararı sözle ifade et.</p></div>
+            <div class="b-sol"><p>a) $86 \notin R$: Satıcının iddiası reddedilmez. b) $83 \in R$: $\%5$ düzeyinde sonuç, $\%90$'lık çimlenme oranına karşı anlamlı bir kanıttır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Müşteri şimdi 100 ekmek tartıyor. $n = 100$, $p = 0{,}1$ için $P(X \ge 15) \approx 0{,}073$ ve $P(X \ge 16) \approx 0{,}040$; $p = 0{,}2$ için $P(X \le 15) \approx 0{,}129$. $R$'yi ve $p = 0{,}2$'deki II. tip hatayı bul. Daha büyük örneklem ne kazandırır?</p></div>
+            <div class="b-sol"><p>$R = \{16, \ldots, 100\}$, II. tip hata $\%44$ yerine $\approx \%13$. <span class="b-res">Daha çok veri testi keskinleştirir</span>, aynı $\alpha$ ile.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="10" data-ph="k ="><p class="b-q-text">Fırıncı testinde ($n = 50$, $\alpha = \%5$) kritik değer nedir?</p><div class="b-sol"><p>$P(X \ge 10) \approx 0{,}025$</p></div></div>
+        <div class="b-q" data-ans="84" data-ph="k ="><p class="b-q-text">Tohum testinin ret bölgesindeki en büyük sayı nedir?</p><div class="b-sol"><p>$P(X \le 84) \approx 0{,}040$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">I. tip hata şu demektir …</p><div class="b-mc"><button>$H_0$ yanlış olduğu hâlde korunur.</button><button>$H_0$ doğru olduğu hâlde reddedilir.</button><button>Hesap yanlış yapılmıştır.</button></div><div class="b-sol"><p>Olasılığı en çok $\alpha$'dır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Zweiseitige Tests" data-toc-k="2" data-toc-short="2 Zweiseitig">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Çift yönlü testler ve istatistiksel güven</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir para hilesiz mi? <b>Fazla çok</b> yazı şüphelidir, ama <b>fazla az</b> yazı da. Bu yüzden ret bölgesi iki parçadan oluşur,
+                biri solda, biri sağda. Test toplamda en çok $\alpha$ ile yanılsın diye her taraf en çok $\tfrac{\alpha}{2}$ alır.</p></div></div>
+            <div class="b-text"><p>$H_0$ reddedilirse sonuç $\alpha$ düzeyinde <b>anlamlıdır</b> denir. Bunun anlamı yalnızca şudur: $H_0$ doğru olsaydı bu kadar uç bir sonuç nadiren ortaya çıkardı.
+                Bu, $H_0$'ın $1 - \alpha$ olasılıkla yanlış olduğu anlamına <b>gelmez</b>, farkın büyük ya da önemli olduğu anlamına da gelmez.
+                Bir testin yanlış bir hipotezi ne kadar iyi tanıdığı gerçek $p$'ye ve örneklem büyüklüğüne bağlıdır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÇİFT YÖNLÜ TEST</div>
+                <div class="b-text">
+                    <p>$H_0\colon p = p_0$, $H_1\colon p \neq p_0$. Ret bölgesi $R = \{0, \ldots, k_l\} \cup \{k_r, \ldots, n\}$; burada</p>
+                    <p>$k_l$, $P(X \le k_l) \le \tfrac{\alpha}{2}$ olan en büyük sayı, $k_r$ ise $P(X \ge k_r) \le \tfrac{\alpha}{2}$ olan en küçük sayıdır.</p>
+                    <p><b>Anlamlı</b> şu demektir: $H_0$ doğruyken sonuç en çok $\alpha$ olasılığıyla $R$'ye düşerdi.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yön önemlidir:</b> Hangi yönde aradığını önceden bilen tek yönlü test eder ve o yöndeki sapmaları daha kolay tanır.</p>
+            <p class="b-note"><b>CAS ile:</b> Birikimli binom dağılımının tablosunu aç ve $k_l$ ile $k_r$ sınırlarını oku; aşağıdaki araç da aynısını hesaplar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİRİKİMLİ BİNOM DAĞILIMI</div>
+        <p class="b-help" style="margin:0 0 12px">$n = 100$ ve $p = 0{,}5$ ayarla ve $P(X \le k)$'yı seç. Olasılığın en çok 0,025 olduğu en büyük $k$'yı ara.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · PARA HİLESİZ Mİ?</div>
+            <div class="b-text"><p>$n = 100$, $H_0\colon p = 0{,}5$, $H_1\colon p \neq 0{,}5$, $\alpha = \%5$. $P(X \le 39) \approx 0{,}018$ ve $P(X \le 40) \approx 0{,}028$.</p></div>
+            <div class="b-sol"><p>Sol: $k_l = 39$. Simetri nedeniyle sağda $k_r = 61$.</p>
+                <p><span class="b-res">$R = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$</span>. I. tip hata yalnızca $2 \cdot 0{,}0176 \approx \%3{,}5$'tir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · PARA HİLELİYSE</div>
+            <div class="b-text"><p>Para gerçekte $p = 0{,}6$ ile yazı geliyor. Test bunu hangi olasılıkla fark etmez?</p></div>
+            <div class="b-sol"><p>II. tip hata: $p = 0{,}6$ için $P(40 \le X \le 60) \approx 0{,}54$.</p>
+                <p><span class="b-res">Durumların yarısından fazlasında hileli para fark edilmez.</span> $p = 0{,}7$ için bu oran yalnızca yaklaşık $\%2$'dir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir paranın hilesiz olup olmadığının neden çift yönlü, yeni bir ilacın etkisinin ise neden tek yönlü test edildiğini açıkla.</p></div>
+            <div class="b-sol"><p>Parada iki yöndeki sapmalar da şüphelidir. İlaçta yalnızca daha iyi olup olmadığı ilgi çeker.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$n = 50$, $H_0\colon p = 0{,}5$, çift yönlü, $\alpha = \%5$. $P(X \le 17) \approx 0{,}016$ ve $P(X \le 18) \approx 0{,}033$. $R$'yi bul.</p></div>
+            <div class="b-sol"><p>$k_l = 17$, simetrik olarak $k_r = 33$: $R = \{0, \ldots, 17\} \cup \{33, \ldots, 50\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir zar 120 kez atılıyor ve altı gelme olasılığı çift yönlü test ediliyor, $\alpha = \%5$. $P(X \le 11) \approx 0{,}014$, $P(X \le 12) \approx 0{,}028$, $P(X \ge 28) \approx 0{,}037$, $P(X \ge 29) \approx 0{,}022$. $R$'yi bul. 27 altıda nasıl karar verilir?</p></div>
+            <div class="b-sol"><p>$R = \{0, \ldots, 11\} \cup \{29, \ldots, 120\}$. $27 \notin R$: $H_0$ reddedilmez.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Doğru mu, yanlış mı? a) Sonuç anlamlı, yani $H_0$ $\%95$ olasılıkla yanlıştır. b) $H_0$ reddedilmezse kanıtlanmış olur. c) Daha küçük bir $\alpha$ II. tip hatayı büyütür.</p></div>
+            <div class="b-sol"><p>a) yanlış: $\alpha$, $H_0$ doğruyken testin davranışını tanımlar, $H_0$ için bir olasılık değildir. b) yanlış. c) doğru, ret bölgesi küçülür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir para gerçekte $p = 0{,}55$. $\alpha = \%5$ ile çift yönlü testte II. tip hata $n = 100$ için yaklaşık 0,86, $n = 400$ için yaklaşık 0,52. Sayıları yorumla. Bir testin planlanması için ne çıkar?</p></div>
+            <div class="b-sol"><p>Küçük sapmalar 100 atışta neredeyse her zaman, 400 atışta bile her iki durumdan birinde fark edilmez. <span class="b-res">Küçük farkları bulmak isteyen çok büyük örneklemlere ihtiyaç duyar</span>; bu, testten önce planlanmalıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="61" data-ph="k_r ="><p class="b-q-text">Para, $n = 100$, çift yönlü, $\alpha = \%5$: Sağda hangi sayıdan itibaren reddedilir?</p><div class="b-sol"><p>39'a simetrik</p></div></div>
+        <div class="b-q" data-ans="0,025" data-ph="Her taraf"><p class="b-q-text">$\alpha = \%5$ iken çift yönlü bir testin her tarafı en çok hangi olasılığa sahip olabilir?</p><div class="b-sol"><p>$\tfrac{\alpha}{2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Daha büyük bir örneklem büyüklüğü …</p><div class="b-mc"><button>aynı $\alpha$ ile II. tip hatayı küçültür.</button><button>I. tip hatayı büyütür.</button><button>hiçbir şeyi değiştirmez.</button></div><div class="b-sol"><p>Alıştırma 15</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>60 atışlı bir zar testinde $R = \{16, \ldots, 60\}$. Hilesiz bir zarda kaç altı beklenir? 14 ve 18 altıda nasıl karar verilir?</p></div>
+            <div class="b-sol"><p>Beklenen 10. 14'te reddetme, 18'de reddet: Zar anlamlı ölçüde fazla sık altı gösteriyor.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>12. sınıfla ilişkilendir:</b> Bernoulli formülüyle $n = 10$ ve $p = 0{,}5$ için $P(X \ge 9)$'u hesapla. 10 atışta 9 başarıda bir parayı hileli sayar mıydın ($\alpha = \%5$, sağ yönlü)?</p></div>
+            <div class="b-sol"><p>$P(X = 9) + P(X = 10) = \tfrac{10 + 1}{1024} \approx 0{,}011 \le 0{,}05$: evet, $\%5$ düzeyinde anlamlı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ret bölgesinin örneklem çekilmeden <b>önce</b> neden belirlenmesi gerektiğini açıkla.</p></div>
+            <div class="b-sol"><p>Sınırı sonuçtan sonra koyan, onu istenen karar çıkacak biçimde yerleştirebilir. O zaman I. tip hata hakkındaki ifade artık geçerli olmaz.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir partinin şimdiye kadar $\%40$ oyu vardı. Bir skandaldan sonra 200 kişiye soruluyor. Partinin $\alpha = \%5$ ile oy oranının düşüp düşmediğini kontrol edebileceği bir test planla. CAS, $n = 200$, $p = 0{,}4$ için $P(X \le 68) \approx 0{,}048$ ve $P(X \le 69) \approx 0{,}064$ veriyor.</p></div>
+            <div class="b-sol"><p>Sol yönlü, $H_0\colon p = 0{,}4$, $H_1\colon p < 0{,}4$, $R = \{0, \ldots, 68\}$. Sorulan 200 kişiden en çok 68'i partiye oy vermek isterse düşüş anlamlıdır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>4. bölümle ilişkilendir:</b> Bir para 1000 kez atılıyor ve $\alpha = \%5$ ile çift yönlü test ediliyor. $H_0\colon p = 0{,}5$'in korunduğu bölgeyi $\mu \pm 1{,}96\sigma$ ile bul. Bunu CAS değerleri $P(X \le 468) \approx 0{,}0231$ ve $P(X \le 469) \approx 0{,}0268$ ile kontrol et.</p></div>
+            <div class="b-sol"><p>$\mu = 500$, $\sigma \approx 15{,}81$, $1{,}96\sigma \approx 31$: 469'dan 531'e kadar korunur. Kontrol: $P(X \le 468) \le 0{,}025$, ama $P(X \le 469) > 0{,}025$, yani $R = \{0, \ldots, 468\} \cup \{532, \ldots, 1000\}$ ✔ Yaklaşım tam isabet.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir fırın, ekmeklerinin en çok $\%10$'unun fazla hafif olduğunu iddia ediyor. Bir denetçi 400 ekmek tartıyor ($\alpha = \%5$, sağ yönlü). Denetçinin itiraz edeceği en küçük fazla hafif ekmek sayısı $k$'yı önce $k \ge \mu + 1{,}645\,\sigma + 0{,}5$ yaklaşımıyla, sonra $P(X \ge 50) \approx 0{,}060$ ve $P(X \ge 51) \approx 0{,}044$ ile bul.</p></div>
+            <div class="b-sol"><p>$\mu = 40$, $\sigma = 6$: $k \ge 40 + 9{,}87 + 0{,}5 = 50{,}37$, yani $k = 51$. Tam olarak: $P(X \ge 51) \le 0{,}05 &lt; P(X \ge 50)$, <span class="b-res">$R = \{51, \ldots, 400\}$</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Çay tadan hanım" data-toc-k="X" data-toc-short="Çay">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">İSTATİSTİĞİN EN ÜNLÜ TESTİ</span></div>
+    <h2>Çay tadan hanım</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>İngiliz istatistikçi Ronald A. Fisher, deneylerin planlanması üzerine yazdığı kitabında, fincana önce sütün mü yoksa önce çayın mı döküldüğünü tadından
+                anlayabildiğini iddia eden bir hanımı anlatır.</p>
+            <p>Fisher testi şöyle planladı: sekiz fincan, her türden dört tane, rastgele sırayla. Hanım “önce süt” olan dört fincanı bulmalı. Yalnızca tahmin ediyorsa
+                eşit olasılıklı $\binom84 = 70$ seçim vardır, yani dördünü de doğru bulma olasılığı yalnızca $\tfrac{1}{70} \approx \%1{,}4$'tür.
+                Bunu başarırsa “yalnızca tahmin ediyor” sıfır hipotezi reddedilir. Fisher bundan her anlamlılık testinin temel kalıbını çıkardı.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Ronald A. Fisher: The Design of Experiments. Oliver and Boyd, Edinburgh 1935, 2. bölüm.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>HİPOTEZLER</h4><p>$H_0\colon p = p_0$; $H_1$ yönü belirtir.</p></div>
+        <div><p>Fırıncı: $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$</p></div></div>
+    <div class="b-rueck"><div><h4>TEK YÖNLÜ</h4><p>$P(X \in R) \le \alpha$ olacak biçimde $R$ sağda ya da solda</p></div>
+        <div><p>$n = 50$: $R = \{10, \ldots, 50\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ÇİFT YÖNLÜ</h4><p>her tarafta en çok $\tfrac{\alpha}{2}$</p></div>
+        <div><p>Para, $n = 100$: $R = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$</p></div></div>
+    <div class="b-rueck"><div><h4>HATALAR</h4><p>I. tip: $H_0$ haksız yere reddedilir, en çok $\alpha$; II. tip: $H_0$ haksız yere korunur</p></div>
+        <div><p>$p = 0{,}6$ olan para: II. tip hata $\approx \%54$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Bir zarın altıyı <b>fazla sık</b> gösterip göstermediği test edilecek. Ret bölgesi …</p><div class="b-mc"><button>soldadır</button><button>sağdadır</button><button>iki taraftadır</button></div><div class="b-sol"><p>Çok sayıda altı $H_0$ aleyhinedir: sağ yönlü.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="k ="><p class="b-q-text">$n = 30$, $H_0\colon p = 0{,}5$, sağ yönlü, $\alpha = \%5$, $P(X \ge 20) \approx 0{,}049$, $P(X \ge 19) \approx 0{,}100$: kritik değer nedir?</p><div class="b-sol"><p>$P(X \ge k) \le 0{,}05$ olan en küçük $k$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">“$H_0$ reddedilmez” şu demektir …</p><div class="b-mc"><button>$H_0$ kanıtlanmıştır.</button><button>$H_0$ yanlıştır.</button><button>Veriler $H_0$'a karşı yetmiyor.</button></div><div class="b-sol"><p>Kanıt değil</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="51" data-ph="k ="><p class="b-q-text">Fırın: $n = 400$, $H_0\colon p = 0{,}1$, sağ yönlü, $\alpha = \%5$, $P(X \ge 50) \approx 0{,}060$, $P(X \ge 51) \approx 0{,}044$. Kritik değer nedir?</p><div class="b-sol"><p>$P(X \ge k) \le 0{,}05$ olan en küçük $k$</p></div></div>
+            <div class="b-q" data-ans="0,54" data-tol="0.01" data-ph="β ≈"><p class="b-q-text">Para testi, $n = 100$, $R = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$: $p = 0{,}6$ için II. tip hata nedir?</p><div class="b-sol"><p>$P(40 \le X \le 60)$</p></div></div>
+            <div class="b-q" data-ans="1/70" data-tol="0.001" data-ph="P ="><p class="b-q-text">Çay testi: Tahminle sekiz fincanın hepsini doğru ayırma olasılığı nedir?</p><div class="b-sol"><p>$\binom84 = 70$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-signifikanztest.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TEK YÖNLÜ TESTLER</span><span class="b-lab-what">Hipotezler, ret bölgesi, hatalar</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-zweiseitige-tests.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÇİFT YÖNLÜ TESTLER</span><span class="b-lab-what">İstatistiksel güven</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Canlı binom dağılımı</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf, Leistungskurs · Saksonya Berufliches Gymnasium matematik öğretim programına göre öğrenme alanı 5.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-tr/gy12.js"></script>
+</body>
+</html>
