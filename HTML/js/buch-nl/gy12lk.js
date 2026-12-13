@@ -36,6 +36,9 @@ window.BuchNL && BuchNL.add('gy12lk', {
         'Welche Funktion?': 'Welke functie?', 'untere Grenze $a$': 'ondergrens $a$', 'Graph von f mit der Fläche von a bis x': 'Grafiek van f met de oppervlakte van a tot x',
         'Graph der Integralfunktion mit Tangente': 'Grafiek van de integraalfunctie met raaklijn',
         // book nl-23 mathegy12lk-nl:
+        // titelbildgy12lk (start page): Rotationskörper = omwentelingslichaam, windschief = kruisend
+        'Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück':
+            'Omslag: een omwentelingslichaam met schijven, een histogram van een binomiale verdeling onder de klokkromme, twee kruisende lijnen met hun kortste verbindingslijnstuk',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
