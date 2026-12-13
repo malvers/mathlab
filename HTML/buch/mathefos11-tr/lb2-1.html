@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 11 · Bölüm 2.1 · Rastlantı ve olasılık | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Çıktılar ve olaylar, büyük sayılar yasası, Laplace, olayları birleştirmek. Bölüm 2.1, etkileşimli ders kitabı Matematik · Fachoberschule 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.1 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.1 · ÖĞRENME ALANI 2 · ŞUBAT · MART</p>
+            <h1>Rastlantı ve olasılık</h1>
+            <p class="b-hero-lead">Parça kusurlu mu? Para tura mı gelecek? Biletim kazanacak mı? Tek bir rastlantıyı kimse önceden bilemez.
+                Ama çok sık tekrarlanırsa şaşırtıcı biçimde kararlı örüntüler ortaya çıkar. Bu bölümde <b>rastgele deneyleri</b> kümelerle tanımlayacak,
+                <b>olasılığın</b> ne olduğunu öğrenecek ve <b>olayları</b> birbiriyle birleştireceksin.</p>
+            <div class="b-chips"><span class="b-chip">9 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">SİMÜLASYON</span><span class="b-chip">2 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>rastgele deneyleri tanımlamak: <b>çıktı</b>, <b>örnek uzay</b>, <b>olay</b>, <b>olaylar kümesi</b></li>
+                <li><b>göreli sıklıkları</b> olasılıkların tahmini olarak kullanmak ve <b>büyük sayılar yasasını</b> simülasyonda görmek</li>
+                <li><b>Laplace deneylerinde</b> olasılıkları hesaplamak</li>
+                <li>olayları <b>birleşim</b>, <b>kesişim</b> ve <b>tümleyen olay</b> ile birleştirmek, toplama kuralını ve De Morgan kurallarını uygulamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="1/4" data-ph="Kesir"><p class="b-q-text">$\tfrac{9}{36}$ kesrini sadeleşebildiği kadar sadeleştir.</p><div class="b-sol"><p>$\tfrac14$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="Ondalık sayı"><p class="b-q-text">%25'i ondalık sayı olarak yaz.</p><div class="b-sol"><p>$0{,}25$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\{1, 2, 3\} \cap \{2, 3, 4\}$ nedir?</p><div class="b-mc"><button>$\{1, 2, 3, 4\}$</button><button>$\{2, 3\}$</button><button>$\{1, 4\}$</button></div><div class="b-sol"><p>Kesişim, iki kümede de bulunan elemanları içerir.</p></div></div>
+            <div class="b-q" data-ans="5/6" data-ph="Kesir"><p class="b-q-text">$1 - \tfrac16$ değerini hesapla.</p><div class="b-sol"><p>$\tfrac56$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">İKİ ZAR</div>
+            <div class="b-text"><p>İki zar atılıyor ve üst yüzlerdeki sayılar toplanıyor.</p>
+                <ul><li>Hangi toplamlar mümkündür? Hepsi eşit olasılıklı mı?</li><li>İddiaya girin: En sık hangi toplam gelir? 50 kez atın ve bir çetele tutun.</li></ul></div>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">İki zar, bir soru</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">RAPTİYE</div>
+            <div class="b-text"><p>Bir raptiye ya başının üstüne (ucu yukarı) ya da yan tarafına düşer.</p>
+                <ul><li>“Ucu yukarı” olasılığı ne kadardır? Bunu hesaplayabilir misiniz?</li><li>100 kez atın, bütün grupların sonuçlarını toplayın ve karşılaştırın.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İKİ KEZ SAYILAN</div>
+            <div class="b-text"><p>Bir sınıftaki 28 kişiden 12'si futbol, 9'u voleybol oynuyor.</p>
+                <ul><li>Kaç kişi “futbol veya voleybol” oynuyor? $12 + 9 = 21$ yeterli mi?</li><li>Soruyu kesin cevaplamak için hangi bilgi eksik?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Rastgele deneyler ve olaylar" data-toc-k="1" data-toc-short="1 Olaylar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Rastgele deneyler, çıktılar ve olaylar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>İki zar atıldığında bir çıktı örneğin $(2, 5)$'tir: önce 2, sonra 5. Bu türden $6 \cdot 6 = 36$ çift vardır.
+                “Toplam 7 mi?” sorusu bunlardan altısını bir araya toplar. Böyle bir topluluğa <b>olay</b> denir.</p></div></div>
+            <div class="b-text"><p>Rastgele deneyler yalnızca oyunlarda yoktur. Kalite kontrolde bir parça sağlam ya da kusurludur, bir ankette biri evet ya da hayır der.
+                Belirleyici olan hep şudur: Bütün olası sonuçlar bilinir, ama hangisinin gerçekleşeceği önceden bilinmez.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KAVRAMLAR</div>
+                <div class="b-text">
+                    <p>Bir <b>rastgele deneyin</b> birden çok olası sonucu vardır, aynı koşullar altında tekrarlanabilir ve sonucu önceden kestirilemez.</p>
+                    <p>Her olası sonuç bir <b>çıktıdır</b> $\omega$. Bütün çıktılar <b>örnek uzayı</b> $\Omega$ oluşturur.</p>
+                    <p>Bir <b>olay</b> $E$, $\Omega$'nın bir alt kümesidir. Çıktılarından biri gerçekleşirse olay gerçekleşir. $\Omega$'ya <b>kesin</b>, $\emptyset$'ye <b>imkânsız</b> olay denir.</p>
+                    <p><b>Olaylar kümesi</b> bütün olayları içerir. $\Omega$'nın tam $n$ çıktısı varsa $2^n$ olay vardır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Çok aşamalı:</b> Birden çok atışta çıktılar sıralı ikililer ya da üçlüler olarak yazılır, örneğin $(T, Y, T)$.</p>
+            <p class="b-note"><b>Tek aşamalı mı, çok aşamalı mı?</b> İki zarı aynı anda atmak, iki kez art arda atmakla aynıdır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · İKİ ZARIN 36 ÇIKTISI</div>
+        <p class="b-help" style="margin:0 0 12px">Satır: birinci zar, sütun: ikinci zar. Altı çıktısıyla “toplam 7” olayı sarıyla vurgulanmıştır.</p>
+        <div class="b-table-wrap b-scroll"><table class="b-table" style="min-width:0"><tr><th>1. \ 2.</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>1</th><td>(1, 1)</td><td>(1, 2)</td><td>(1, 3)</td><td>(1, 4)</td><td>(1, 5)</td><td class="b-hot">(1, 6)</td></tr><tr><th>2</th><td>(2, 1)</td><td>(2, 2)</td><td>(2, 3)</td><td>(2, 4)</td><td class="b-hot">(2, 5)</td><td>(2, 6)</td></tr><tr><th>3</th><td>(3, 1)</td><td>(3, 2)</td><td>(3, 3)</td><td class="b-hot">(3, 4)</td><td>(3, 5)</td><td>(3, 6)</td></tr><tr><th>4</th><td>(4, 1)</td><td>(4, 2)</td><td class="b-hot">(4, 3)</td><td>(4, 4)</td><td>(4, 5)</td><td>(4, 6)</td></tr><tr><th>5</th><td>(5, 1)</td><td class="b-hot">(5, 2)</td><td>(5, 3)</td><td>(5, 4)</td><td>(5, 5)</td><td>(5, 6)</td></tr><tr><th>6</th><td class="b-hot">(6, 1)</td><td>(6, 2)</td><td>(6, 3)</td><td>(6, 4)</td><td>(6, 5)</td><td>(6, 6)</td></tr></table></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ KEZ PARA</div>
+            <div class="b-text"><p>Bir madeni para iki kez atılıyor. $\Omega$'yı ve $E$: “en az bir kez tura” olayını yaz.</p></div>
+            <div class="b-sol"><p>$\Omega = \{TT, TY, YT, YY\}$, dört çıktı.</p>
+                <p><span class="b-res">$E = \{TT, TY, YT\}$</span>. Karşıtı olan “hiç tura yok” $\{YY\}$'dir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ZARDA OLAYLAR</div>
+            <div class="b-text"><p>Bir zar: “çift sayı”, “6'dan büyük”, “7'den küçük” olaylarını küme olarak yaz. Toplam kaç olay vardır?</p></div>
+            <div class="b-sol"><p>$\{2, 4, 6\}$ · $\emptyset$, imkânsız olay · $\{1, \ldots, 6\} = \Omega$, kesin olay.</p>
+                <p>Boş olaydan kesin olaya kadar <span class="b-res">$2^6 = 64$ olay</span> vardır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Örnek uzayı yaz ve çıktıları say: a) bir madeni para üç kez &nbsp; b) kırmızı, sarı, mavi renkli bir çarkıfelek iki kez &nbsp; c) üç parça kontrol ediliyor: sağlam ($s$) ya da kusurlu ($k$)</p></div>
+            <div class="b-sol"><p>a) $\{TTT, TTY, TYT, YTT, TYY, YTY, YYT, YYY\}$, 8 çıktı &nbsp; b) $\{KK, KS, KM, SK, SS, SM, MK, MS, MM\}$, 9 &nbsp; c) a)'daki gibi, $s$ ve $k$ ile, 8 çıktı</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir zar atılıyor. Küme olarak yaz: $A$: “asal sayı”, $B$: “en fazla 2”, $C$: “7'ye bölünebilir”.</p></div>
+            <div class="b-sol"><p>$A = \{2, 3, 5\}$, $B = \{1, 2\}$, $C = \emptyset$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki zar: Küme olarak yaz: “toplam 10”, “çift” (iki zar aynı), “toplam 13”.</p></div>
+            <div class="b-sol"><p>$\{(4, 6), (5, 5), (6, 4)\}$ · 6 çıktılı $\{(1, 1), (2, 2), \ldots, (6, 6)\}$ · $\emptyset$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir çarkıfeleğin $a$, $b$, $c$ diye üç dilimi var. Bütün olayları yaz. Sayı $2^n$ ile uyuşuyor mu?</p></div>
+            <div class="b-sol"><p>$\emptyset$, $\{a\}$, $\{b\}$, $\{c\}$, $\{a, b\}$, $\{a, c\}$, $\{b, c\}$, $\{a, b, c\}$: 8 olay, $2^3 = 8$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>“Yarın Dresden'de yağmur yağacak” bir rastgele deney midir? “Akılda tut” kutusundaki üç özelliği kontrol et.</p></div>
+            <div class="b-sol"><p>Olası sonuçlar ve önceden kestirilemezlik uyar, ama gün aynı koşullar altında tekrarlanamaz. Kesin söylemek gerekirse rastgele deney değildir.
+                Meteoroloji servisleri yine de olasılık verir: Bunlar modellere ve birçok benzer hava durumuna dayanır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="8" data-ph="Adet"><p class="b-q-text">Üç kez para atmanın kaç çıktısı vardır?</p><div class="b-sol"><p>$2^3 = 8$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Adet"><p class="b-q-text">İki zar atıldığında “çift” olayına kaç çıktı aittir?</p><div class="b-sol"><p>$(1, 1)$'den $(6, 6)$'ya: 6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Zar atarken hangi olay imkânsızdır?</p><div class="b-mc"><button>sayı çift</button><button>sayı 7</button><button>sayı en fazla 6</button></div><div class="b-sol"><p>7 diye bir yüz yoktur.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Sıklık ve olasılık" data-toc-k="2" data-toc-short="2 Olasılık">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Göreli sıklık ve olasılık</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir raptiye simetrik değildir, olasılığı hesaplanamaz. Bu yüzden atılır: 1000 atışta 620 kez
+                ucu yukarı düştü. <b>Göreli sıklık</b> $\tfrac{620}{1000} = 0{,}62$, olasılık için iyi bir tahmindir.</p></div></div>
+            <div class="b-text"><p>Birkaç atıştan sonra göreli sıklık çok dalgalanır. Atış sayısı arttıkça sakinleşir ve bir değere oturur.
+                Zar ve madeni para gibi simetrik araçlarda yaklaştığı değer önceden hesaplanabilir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · OLASILIK</div>
+                <div class="b-text">
+                    <p>$E$ olayı $n$ denemede $H$ kez gerçekleşirse $h = \tfrac{H}{n}$ <b>göreli sıklıktır</b>.</p>
+                    <p><b>Büyük sayılar yasası:</b> $n$ büyüdükçe $h$, sabit bir değer olan <b>olasılık</b> $P(E)$ etrafında giderek daha az dalgalanır.</p>
+                    <p><b>Laplace deneyi:</b> Bütün çıktılar eşit olasılıklıysa $P(E) = \dfrac{|E|}{|\Omega|} = \dfrac{\text{istenen çıktı sayısı}}{\text{tüm çıktıların sayısı}}$ olur.</p>
+                    <p>Her zaman: $0 \leq P(E) \leq 1$, $P(\Omega) = 1$ ve ayrık olaylar için $P(A \cup B) = P(A) + P(B)$. Buradan $P(E') = 1 - P(E)$ çıkar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Aksiyomlar:</b> “Akılda tut” kutusunun sonundaki üç kuralı Andrei Kolmogorov 1933'te bütün olasılık hesabının temeli olarak koydu.</p>
+            <p class="b-note"><b>Hafıza yok:</b> Rulette beş kez kırmızıdan sonra siyahın “sırası gelmiş” değildir. Büyük sayılar yasası farkı kapatmaz, seyreltir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BÜYÜK SAYILAR YASASI</div>
+        <p class="b-help" style="margin:0 0 12px">Bir deney seç ve 1, 10, 100 ya da 1000 kez çalıştır. Eğri göreli sıklığı, kesikli çizgi olasılığı gösterir.</p>
+        <div data-widget="simulation"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · İKİ ZARLA LAPLACE</div>
+            <div class="b-text"><p>“Toplam 7”, “çift” ve “toplam en az 10” olaylarının olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>36 çiftin hepsi eşit olasılıklıdır. Toplam 7: 6 çift, $P = \tfrac{6}{36} = \tfrac16$. Çift: 6 çift, yine $\tfrac16$.</p>
+                <p>En az 10: $3 + 2 + 1 = 6$ çiftle toplam 10, 11, 12: <span class="b-res">$\tfrac{6}{36} = \tfrac16$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÜRETİMDEN</div>
+            <div class="b-text"><p>Kontrol edilen 200 parçanın 7'si kusurlu. Bir parçanın kusurlu olma olasılığını tahmin et. 5000 parçada kaç kusurlu parça beklenir?</p></div>
+            <div class="b-sol"><p>$h = \tfrac{7}{200} = 0{,}035$, yani yaklaşık %3,5.</p>
+                <p>$5000 \cdot 0{,}035 = $ <span class="b-res">yaklaşık 175 kusurlu parça</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir zar atılıyor. $P(\text{çift})$, $P(\text{en fazla } 2)$ ve $P(6 \text{ değil})$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac36 = \tfrac12$ · $\tfrac26 = \tfrac13$ · $\tfrac56$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir torbada 4 kırmızı ve 6 mavi top var. Kırmızı top çekme olasılığı nedir, tümleyen olayın olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$P(\text{kırmızı}) = \tfrac{4}{10} = 0{,}4$, $P(\text{mavi}) = 1 - 0{,}4 = 0{,}6$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki zar: $P(\text{toplam } 8)$ ve $P(\text{toplam en fazla } 4)$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>Toplam 8: $(2, 6)$, $(3, 5)$, $(4, 4)$, $(5, 3)$, $(6, 2)$, yani $\tfrac{5}{36}$. En fazla 4: $1 + 2 + 3 = 6$ çift, yani $\tfrac16$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Etkileşimli araçta zarı on kez çalıştır ve altının göreli sıklığını not et. Bunu üç kez tekrarla. Sonra bir kez 1000 atış yap. Ne gözlemliyorsun?</p></div>
+            <div class="b-sol"><p>10 atıştan sonra değerler birbirinden çok uzaktır (örneğin $0$, $0{,}3$, $0{,}1$). 1000 atıştan sonra $h$ çoğunlukla $\tfrac16 \approx 0{,}167$'ye yakındır: büyük sayılar yasası.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>10 para atışında 8 kez tura geldi. Para hileli mi? Gerekçelendir. (Hilesiz bir para için 10 atışta en az 8 tura olasılığı yaklaşık %5,5'tir.)</p></div>
+            <div class="b-sol"><p>Bu dikkat çekicidir, ama çok nadir değildir: Hilesiz bir paranın yaklaşık her 18 onlu dizisinden biri böyle bir sonuç verir. Yalnızca 10 atışta göreli sıklık çok dalgalanır. Bir karar için çok daha fazla atış gerekir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">İki zarda toplamın 7 olma olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{6}{36}$</p></div></div>
+        <div class="b-q" data-ans="0,035" data-ph="Ondalık sayı"><p class="b-q-text">200 parçanın 7'si kusurlu. Göreli sıklık nedir?</p><div class="b-sol"><p>$0{,}035$</p></div></div>
+        <div class="b-q" data-ans="5/6" data-ph="Kesir"><p class="b-q-text">Zar atarken “altı gelmemesi” olasılığı nedir?</p><div class="b-sol"><p>$1 - \tfrac16$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Olayları birleştirmek" data-toc-k="3" data-toc-short="3 Birleştirme">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Olayları birleştirmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir çarkıfelekte eşit büyüklükte 12 dilim var. $A$: “çift sayı” 6 dilim, $B$: “3'ün katı” 4 dilimdir.
+                “$A$ veya $B$” olasılığı nedir? $\tfrac{6 + 4}{12}$ değil: 6 ve 12 ikisine de aittir ve iki kez sayılırdı. Doğrusu $\tfrac{8}{12}$'dir.</p></div></div>
+            <div class="b-text"><p>Olaylar kümedir, bu yüzden kümeler gibi birleştirilebilirler. “Veya” sözcüğü birleşime, “ve” kesişime,
+                “değil” tümleyen olaya dönüşür. Bir Venn şeması neyin iki kez sayılacağını hemen gösterir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BİRLEŞTİRMELER, TOPLAMA KURALI, DE MORGAN</div>
+                <div class="b-text">
+                    <p>$A \cup B$: “$A$ veya $B$”, en az biri gerçekleşir · $A \cap B$: “$A$ ve $B$”, ikisi de gerçekleşir · $A'$: “$A$ değil”, <b>tümleyen olay</b></p>
+                    <p>$A \cap B = \emptyset$ ise $A$ ve $B$ olaylarına <b>ayrık</b> denir.</p>
+                    <p><b>Toplama kuralı:</b> $P(A \cup B) = P(A) + P(B) - P(A \cap B)$</p>
+                    <p><b>De Morgan kuralları:</b> $(A \cup B)' = A' \cap B'$ (“ne $A$ ne $B$”) ve $(A \cap B)' = A' \cup B'$ (“ikisi birden değil”)</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note">Matematikte <b>veya</b> hiçbir zaman “ya o ya bu” demek değildir: $A \cup B$, ikisinin de gerçekleştiği durumu da kapsar.</p>
+            <p class="b-note"><b>Kısa yol olarak tümleyen olay:</b> “en az bir”, “hiç”in karşıtıdır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KÜME OLARAK OLAYLAR</div>
+        <p class="b-help" style="margin:0 0 12px">Bir işlem seç. Yeşil dilimler, olayın gerçekleştiği dilimlerdir. De Morgan kurallarında iki tarafı da dene.</p>
+        <div data-widget="venn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · ÇARKIFELEK</div>
+            <div class="b-text"><p>12 dilimli çarkıfelekte $A$: “çift”, $B$: “3'ün katı”. $P(A \cup B)$'yi toplama kuralıyla hesapla.</p></div>
+            <div class="b-sol"><p>$A \cap B = \{6, 12\}$. $P(A \cup B) = \tfrac{6}{12} + \tfrac{4}{12} - \tfrac{2}{12} = \tfrac{8}{12}$, yani <span class="b-res">$\tfrac23$</span>.</p>
+                <p>Sayarak sağlama: $A \cup B = \{2, 3, 4, 6, 8, 9, 10, 12\}$ kümesinin 8 elemanı var.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · FUTBOL VE VOLEYBOL</div>
+            <div class="b-text"><p>28 kişiden 12'si futbol ($F$), 9'u voleybol ($V$) oynuyor, 4'ü ikisini de. Rastgele bir kişi seçiliyor. $P(F \cup V)$ ve $P(\text{hiçbiri})$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>$P(F \cup V) = \tfrac{12 + 9 - 4}{28} = \tfrac{17}{28}$.</p>
+                <p>Hiçbiri, De Morgan'a göre $F' \cap V' = (F \cup V)'$: <span class="b-res">$1 - \tfrac{17}{28} = \tfrac{11}{28}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Zar: $A = \{1, 2, 3\}$, $B = \{2, 4, 6\}$. $A \cup B$, $A \cap B$, $A'$ ve $B'$ kümelerini yaz.</p></div>
+            <div class="b-sol"><p>$\{1, 2, 3, 4, 6\}$ · $\{2\}$ · $\{4, 5, 6\}$ · $\{1, 3, 5\}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir fırında: $A$: “müşteri nakit ödüyor”, $B$: “müşteri ekmek alıyor”. Sözle anlat: $A \cap B'$ ve $(A \cup B)'$.</p></div>
+            <div class="b-sol"><p>$A \cap B'$: nakit öder ve ekmek almaz. $(A \cup B)'$: nakit ödemez ve ekmek almaz.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$P(A) = 0{,}5$, $P(B) = 0{,}3$ ve $P(A \cap B) = 0{,}1$ veriliyor. $P(A \cup B)$ ve $P(A' \cap B')$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>$P(A \cup B) = 0{,}5 + 0{,}3 - 0{,}1 = 0{,}7$, De Morgan'a göre $P(A' \cap B') = 1 - 0{,}7 = 0{,}3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Birinci De Morgan kuralını zarda $A = \{1, 2\}$ ve $B = \{2, 3\}$ ile kontrol et.</p></div>
+            <div class="b-sol"><p>$(A \cup B)' = \{1, 2, 3\}' = \{4, 5, 6\}$. $A' \cap B' = \{3, 4, 5, 6\} \cap \{1, 4, 5, 6\} = \{4, 5, 6\}$. Eşit.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir Venn şemasıyla gerekçelendir: $P(A \cup B) \leq P(A) + P(B)$. Eşitlik ne zaman geçerlidir?</p></div>
+            <div class="b-sol"><p>Kesişim $P(A) + P(B)$ toplamında iki kez sayılır, bu yüzden toplam en az o kadar büyüktür. Eşitlik ancak ve ancak $P(A \cap B) = 0$ ise, örneğin ayrık olaylarda geçerlidir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2/3" data-ph="Kesir"><p class="b-q-text">12 dilimli çarkıfelek: “çift veya 3'ün katı” olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{8}{12} = \tfrac23$</p></div></div>
+        <div class="b-q" data-ans="0,7" data-ph="Ondalık sayı"><p class="b-q-text">$P(A) = 0{,}5$, $P(B) = 0{,}3$, $P(A \cap B) = 0{,}1$. $P(A \cup B)$'yi hesapla.</p><div class="b-sol"><p>$0{,}7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$(A \cup B)'$ şu demektir: …</p><div class="b-mc"><button>ikisi birden değil</button><button>ne $A$ ne $B$</button><button>ikisinden tam biri</button></div><div class="b-sol"><p>İkisinden hiçbiri gerçekleşmez.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir çarkıfelekte üzerinde 1'den 8'e kadar sayılar olan eşit büyüklükte 8 dilim var. Asal sayı gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>2, 3, 5, 7: $\tfrac48 = \tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> Bir makine %2 hatalı parça üretiyor. 12.500 parça arasında kaç hatasız parça beklenir?</p></div>
+            <div class="b-sol"><p>$12.500 \cdot 0{,}98 = 12.250$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki zar: En az bir altı gelme olasılığı nedir? Tümleyen olayı kullan.</p></div>
+            <div class="b-sol"><p>Hiç altı yok: $5 \cdot 5 = 25$ çift. $P = 1 - \tfrac{25}{36} = \tfrac{11}{36}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>İki zar: $A$: “toplam çift”, $B$: “en az bir 5”. $P(A \cap B)$ ve $P(A \cup B)$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>$A \cap B$: $(5, 1)$, $(5, 3)$, $(5, 5)$, $(1, 5)$, $(3, 5)$, yani $\tfrac{5}{36}$. $P(A \cup B) = \tfrac{18 + 11 - 5}{36} = \tfrac{24}{36} = \tfrac23$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Chevalier de Méré" data-toc-k="X" data-toc-short="De Méré">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Chevalier de Méré ve düşeş</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Chevalier de Méré diye anılan Fransız soylusu Antoine Gombaud iddiaya girmeyi severdi: Tek zarla dört atışta en az bir altı gelir.
+                Bununla uzun vadede kazandı. Sonra iki zarla 24 atışta en az bir düşeş (çift altı) geleceğine iddiaya girdi ve uzun vadede kaybetti.
+                Oysa ona oran aynı görünüyordu: $\tfrac46 = \tfrac{24}{36}$.</p>
+            <p>Tümleyen olayla hızla açıklanır: $1 - \left(\tfrac56\right)^4 \approx 0{,}518$, ama $1 - \left(\tfrac{35}{36}\right)^{24} \approx 0{,}491$.
+                Blaise Pascal 1654'te bunu Pierre de Fermat'ya yazdı. Bu mektuplaşmadan olasılık hesabı doğdu. Yukarıdaki etkileşimli araçta
+                “De Méré” deneyini kendin bin kez çalıştırabilirsin.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Blaise Pascal'ın Pierre de Fermat'ya 29 Temmuz 1654 tarihli, de Méré'nin zar problemini anlattığı mektubu.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>RASTGELE DENEY</h4><p>Birden çok sonuç, tekrarlanabilir, önceden kestirilemez. Örnek uzay $\Omega$.</p></div>
+        <div><p>İki kez para: $\Omega = \{TT, TY, YT, YY\}$</p></div></div>
+    <div class="b-rueck"><div><h4>OLAY</h4><p>$\Omega$'nın alt kümesi. Kesin: $\Omega$, imkânsız: $\emptyset$. $2^n$ olay.</p></div>
+        <div><p>“çift” $= \{2, 4, 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>BÜYÜK SAYILAR YASASI</h4><p>$n$ büyüdükçe göreli sıklık olasılık etrafında kararlı hâle gelir.</p></div>
+        <div><p>Raptiye: 1000 atıştan sonra $h = 0{,}62$</p></div></div>
+    <div class="b-rueck"><div><h4>LAPLACE</h4><p>Bütün çıktılar eşit olasılıklıysa $P(E) = \tfrac{|E|}{|\Omega|}$. $P(E') = 1 - P(E)$.</p></div>
+        <div><p>Toplam 7: $\tfrac{6}{36} = \tfrac16$</p></div></div>
+    <div class="b-rueck"><div><h4>BİRLEŞTİRME</h4><p>$P(A \cup B) = P(A) + P(B) - P(A \cap B)$ · $(A \cup B)' = A' \cap B'$ · $(A \cap B)' = A' \cup B'$</p></div>
+        <div><p>Çarkıfelek: $\tfrac{6}{12} + \tfrac{4}{12} - \tfrac{2}{12} = \tfrac{8}{12}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">İki zarla “çift” gelme olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{6}{36}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">İki kez para atmanın kaç çıktısı vardır?</p><div class="b-sol"><p>$TT$, $TY$, $YT$, $YY$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$A \cap B = \emptyset$ şu demektir: …</p><div class="b-mc"><button>$A$ ve $B$ ayrıktır</button><button>$A$ ve $B$ eşit olasılıklıdır</button><button>$A$ kesindir</button></div><div class="b-sol"><p>Birlikte gerçekleşemezler.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="11/36" data-ph="Kesir"><p class="b-q-text">İki zar atıldığında en az bir altı gelme olasılığı nedir?</p><div class="b-sol"><p>$1 - \tfrac{25}{36}$</p></div></div>
+            <div class="b-q" data-ans="17/28" data-ph="Kesir"><p class="b-q-text">28 kişi, 12'si futbol, 9'u voleybol, 4'ü ikisini de oynuyor. Rastgele seçilen bir kişinin en az birini oynama olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{17}{28}$</p></div></div>
+            <div class="b-q" data-ans="175" data-ph="Parça"><p class="b-q-text">200 parçanın 7'si kusurlu. 5000 parçada kaç kusurlu parça beklenir?</p><div class="b-sol"><p>$5000 \cdot 0{,}035$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-zufallsexperimente.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">RASTGELE DENEYLER</span><span class="b-lab-what">Çıktı, örnek uzay, olay</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-haeufigkeit-wahrscheinlichkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SIKLIK VE OLASILIK</span><span class="b-lab-what">Büyük sayılar yasası, Laplace</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-ereignisse-verknuepfen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OLAYLARI BİRLEŞTİRMEK</span><span class="b-lab-what">Toplama kuralı, De Morgan</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Düzen yaratan rastlantı</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 11. sınıf · Saksonya Fachoberschule matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+</body>
+</html>

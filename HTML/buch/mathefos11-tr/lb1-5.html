@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 11 · Bölüm 1.5 · İkinci dereceden fonksiyonlar ve denklemler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Tepe noktası biçimi ve genel biçim, kök formülü, Vieta formülleri. Bölüm 1.5, etkileşimli ders kitabı Matematik · Fachoberschule 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.5 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.5 · ÖĞRENME ALANI 1 · ARALIK</p>
+            <h1>İkinci dereceden fonksiyonlar ve denklemler</h1>
+            <p class="b-hero-lead">Bir depo kapısı, bir topun uçuş yolu, bir köprü kemeri, bir uydu çanağı: Her yerde bir <b>parabol</b> saklıdır.
+                İkinci dereceden fonksiyonları farklı biçimlerde okumayı, <b>tepe noktasını</b> bulmayı ve ikinci dereceden <b>denklemleri</b> çözmeyi öğreneceksin:
+                kök formülüyle, Vieta formülleriyle ve hiç formül kullanmadan.</p>
+            <div class="b-chips"><span class="b-chip">6 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">1 LAB</span><span class="b-chip">TEKNİK</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.375*x^2+6"]' data-labels='["Depo kapısı"]' data-lat="[2.6]" data-x="-6,6" data-y="-0.6,7.5" data-pts="[[-2,4.5],[2,4.5],[0,6]]" data-xl="x (m)" data-yl="y (m)" data-h="240" data-aria="Tepe noktası ve işaretli iki noktasıyla parabol biçimli kapı"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>ikinci dereceden fonksiyonları <b>tepe noktası biçiminde</b> ve <b>genel biçimde</b> okumak, birinden diğerine dönüştürmek</li>
+                <li>kolların yönünü, uzatmayı ve ötelemeyi parametrelerden okumak</li>
+                <li>ikinci dereceden denklemleri <b>kök formülüyle</b>, <b>sıfır çarpım kuralıyla</b> ve <b>Vieta formülleriyle</b> çözmek</li>
+                <li>kaç çözüm olduğunu <b>diskriminanttan</b> anlamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="9" data-ph="Sayı"><p class="b-q-text">$(-3)^2$ değerini hesapla.</p><div class="b-sol"><p>$9$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(x - 4)^2$ neye eşittir?</p><div class="b-mc"><button>$x^2 - 16$</button><button>$x^2 + 16$</button><button>$x^2 - 8x + 16$</button></div><div class="b-sol"><p>Farkın karesi özdeşliği.</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">Hangi pozitif sayı $x^2 = 36$ denklemini sağlar?</p><div class="b-sol"><p>$x = 6$, ikinci çözüm $-6$'dır.</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="Sayı"><p class="b-q-text">$a \cdot b = 0$. İki çarpandan en az birinin değeri nedir?</p><div class="b-sol"><p>$0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">KAMYON SIĞAR MI?</div>
+            <div class="b-text"><p>Bir deponun kapısı parabol biçiminde; tabanda 8 m genişliğinde ve ortada 6 m yüksekliğinde.</p>
+                <ul><li>Koordinat sistemini, hesap olabildiğince kolay olacak biçimde yerleştirin. Kemerin denklemi nedir?</li><li>4 m genişliğinde ve 4,5 m yüksekliğinde bir kamyon ortadan geçebilir mi?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KULEDEN ATILAN TOP</div>
+            <div class="b-text"><p>25 m yüksekliğindeki bir kuleden bir top 20 m/s hızla dikey olarak yukarı atılıyor. Basitleştirilmiş olarak $h(t) = -5t^2 + 20t + 25$'tir.</p>
+                <ul><li>$t = 0$'dan $t = 6$'ya kadar bir değer tablosu oluşturun. Top ne zaman en yüksektedir, ne zaman yere düşer?</li><li>Yere düşme anı tablo olmadan nasıl bulunur?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HER YERDE PARABOLLER</div>
+            <div class="b-text"><p>Fıskiyeler, köprü kemerleri, asma köprüler, farlar.</p>
+                <ul><li>Çevrenizdeki bir parabolün fotoğrafını çekin, üzerine bir koordinat sistemi yerleştirin ve üç nokta okuyun.</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOLLER</span><span class="b-lab-what">İkinci dereceden fonksiyonların parametreleri</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="İkinci dereceden fonksiyonlar" data-toc-k="1" data-toc-short="1 Paraboller">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>İkinci dereceden fonksiyonlar ve grafikleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Depo kapısında orijin tabanın ortasına konursa tepe noktası $T(0, 6)$'da, ayak noktaları $(\pm 4, 0)$'dadır.
+                $f(x) = a\,x^2 + 6$ ve $f(4) = 0$ ile $16a = -6$, yani $a = -0{,}375$ çıkar. $x = 2$'de kapı tam olarak $f(2) = 4{,}5$ m yüksekliğindedir.</p></div></div>
+            <div class="b-text"><p>Her parabol <b>temel parabol</b> $y = x^2$'den elde edilir: uzatılır ya da daraltılır, belki yansıtılır ve sonra ötelenir.
+                Tepe noktası biçimi tepe noktasını doğrudan, genel biçim ise $y$ ekseniyle kesişim noktasını verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İKİNCİ DERECEDEN FONKSİYONLAR</div>
+                <div class="b-text">
+                    <p><b>Tepe noktası biçimi:</b> tepe noktası $T(r, k)$ olmak üzere $f(x) = a(x - r)^2 + k$ · <b>genel biçim:</b> $f(x) = ax^2 + bx + c$</p>
+                    <p>$a > 0$: kolları yukarı doğru · $a < 0$: kolları aşağı doğru · $|a| > 1$: temel paraboldan daha dar, $|a| < 1$: daha geniş</p>
+                    <p>Grafik, tepe noktasından geçen $x = r$ dikey doğrusuna göre <b>simetriktir</b>.</p>
+                    <p>Dönüştürme: tepe noktası biçimi → genel biçim <b>çarpımı açarak</b>, geri dönüş <b>tam kareye tamamlayarak</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tam kareye tamamlama:</b> $x$'in katsayısının yarısını al, karesini ekle ve yeniden çıkar: $x^2 - 6x = (x - 3)^2 - 9$.</p>
+            <p class="b-note"><b>İşarete dikkat:</b> $(x + 2)^2$, 2 birim <b>sola</b> ötelenmiştir, tepe noktası $x = -2$'dedir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PARABOL ATÖLYESİ</div>
+        <p class="b-help" style="margin:0 0 12px">Tepe noktasını sürükle ya da sürgüleri kullan. Kesikli eğri temel parabol $y = x^2$'dir.</p>
+        <div data-widget="parabel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÇARPIMI AÇMAK</div>
+            <div class="b-text"><p>$f(x) = -2(x - 3)^2 + 8$ fonksiyonunu genel biçimde yaz ve köklerini bul.</p></div>
+            <div class="b-sol"><p>$-2(x^2 - 6x + 9) + 8 = -2x^2 + 12x - 10$.</p>
+                <p>Kökler tepe noktası biçiminden: $2(x - 3)^2 = 8 \Rightarrow (x - 3)^2 = 4 \Rightarrow x - 3 = \pm 2$: <span class="b-res">$x = 1$ ve $x = 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · TAM KAREYE TAMAMLAMA</div>
+            <div class="b-text"><p>$f(x) = 2x^2 - 8x + 5$ fonksiyonunun tepe noktasını bul.</p></div>
+            <div class="b-sol"><p>$2(x^2 - 4x) + 5 = 2\left[(x - 2)^2 - 4\right] + 5 = 2(x - 2)^2 - 3$.</p>
+                <p><span class="b-res">$T(2, -3)$</span>, kolları yukarı doğru ve temel paraboldan daha dar.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Tepe noktasını ve kolların yönünü yaz: a) $(x - 4)^2 + 1$ &nbsp; b) $-(x + 1)^2 - 2$ &nbsp; c) $3x^2 - 5$ &nbsp; d) $-0{,}25(x - 2)^2$</p></div>
+            <div class="b-sol"><p>a) $T(4, 1)$, yukarı &nbsp; b) $T(-1, -2)$, aşağı &nbsp; c) $T(0, -5)$, yukarı, dar &nbsp; d) $T(2, 0)$, aşağı, geniş</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Depo kapısının biçimi $f(x) = -0{,}375x^2 + 6$'dır. Ortanın 3 m yanında kapı ne kadar yüksektir? Tabanda ne kadar geniştir?</p></div>
+            <div class="b-sol"><p>$f(3) = -3{,}375 + 6 = 2{,}625$ m. Tabanda: $f(x) = 0 \Rightarrow x^2 = 16 \Rightarrow x = \pm 4$, yani 8 m genişliğinde.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tam kareye tamamlayarak tepe noktasını bul: a) $x^2 + 6x + 4$ &nbsp; b) $x^2 - 5x + 1$ &nbsp; c) $-x^2 + 4x$</p></div>
+            <div class="b-hint"><p>c) için önce $-1$'i ortak paranteze al: $-(x^2 - 4x)$.</p></div>
+            <div class="b-sol"><p>a) $(x + 3)^2 - 5$, $T(-3, -5)$ &nbsp; b) $(x - 2{,}5)^2 - 5{,}25$, $T(2{,}5;\ -5{,}25)$ &nbsp; c) $-(x - 2)^2 + 4$, $T(2, 4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir parabolün tepe noktası $T(-1, 4)$ ve parabol $P(1, 0)$ noktasından geçiyor. Denklemini bul.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 1)^2 + 4$, $P$'yi yerine koy: $4a + 4 = 0 \Rightarrow a = -1$: $f(x) = -(x + 1)^2 + 4$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>“Kamyon sığar mı?” keşfini çöz. Üstte 20 cm'lik bir güvenlik payı zorunlu. 4 m genişliğindeki bir kamyon o zaman en fazla ne kadar yüksek olabilir?</p></div>
+            <div class="b-sol"><p>$x = \pm 2$'de kapı tam olarak 4,5 m yüksekliğindedir: Kamyon ancak hiç pay bırakmadan geçer, yani pratikte geçemez. 20 cm'lik payla kamyon <span class="b-res">en fazla 4,30 m</span> yüksekliğinde olabilir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-2" data-ph="k ="><p class="b-q-text">$f(x) = -(x + 1)^2 - 2$ fonksiyonunun tepe noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$T(-1, -2)$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="k ="><p class="b-q-text">$f(x) = 2x^2 - 8x + 5$ fonksiyonunun tepe noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$2(x - 2)^2 - 3$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Hangi parabolün kolları aşağı doğrudur ve temel paraboldan daha dardır?</p><div class="b-mc"><button>$y = -0{,}5x^2$</button><button>$y = 2x^2 - 1$</button><button>$y = -3(x - 1)^2$</button></div><div class="b-sol"><p>$a = -3$: negatif ve $|a| > 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="İkinci dereceden denklemler" data-toc-k="2" data-toc-short="2 Denklemler">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">HESAP MAKİNESİZ · 3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>İkinci dereceden denklemleri çözmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Kuleden atılan top $-5t^2 + 20t + 25 = 0$ olduğunda yere düşer. $-5$'e bölünürse $t^2 - 4t - 5 = 0$ elde edilir.
+                Tam kareye tamamlayarak: $(t - 2)^2 - 9 = 0$, yani $t - 2 = \pm 3$. Negatif çözüm $t = -1$ anlamlı değildir: Top <b>5 saniye</b> sonra yere düşer.</p></div></div>
+            <div class="b-text"><p>Bu hesap bir kez genel olarak $ax^2 + bx + c = 0$ için yapılırsa her zaman işe yarayan bir formül elde edilir.
+                Ama bazı denklemler formülsüz daha hızlı çözülür: ortak paranteze alarak ya da karekök alarak.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KÖK FORMÜLÜ, DİSKRİMİNANT, VIETA</div>
+                <div class="b-text">
+                    <p>$a \neq 0$ olmak üzere $ax^2 + bx + c = 0$ denkleminin çözümleri $$x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$$</p>
+                    <p><b>Diskriminant</b> $\Delta = b^2 - 4ac$ karar verir: $\Delta > 0$ iki çözüm, $\Delta = 0$ tam bir çözüm, $\Delta < 0$ gerçek çözüm yok.</p>
+                    <p>Katsayılar ortak bir sayıya bölünebiliyorsa önce sadeleştir. <b>Vieta formülleri:</b> $x_1 + x_2 = -\tfrac{b}{a}$ ve $x_1 \cdot x_2 = \tfrac{c}{a}$.</p>
+                    <p><b>Sıfır çarpım kuralı:</b> Bir çarpım ancak ve ancak çarpanlardan en az biri sıfırsa sıfırdır. $x(x - 5) = 0 \Rightarrow x = 0$ veya $x = 5$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Formülsüz:</b> $x^2 - 3x = 0$, ortak paranteze al: $x(x - 3) = 0$. $x^2 - 16 = 0$: $x = \pm 4$.</p>
+            <p class="b-note"><b>Grafik hesap makinesiyle:</b> kökleri grafik üzerinde hesaplat ya da polinom çözücüyü kullan. Hesap makinesiz testte formül geçerlidir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DİKEY ATIŞ</div>
+        <p class="b-help" style="margin:0 0 12px">Bir top dikey olarak yukarı atılıyor: $h(t) = h_0 + v_0\,t - \tfrac{g}{2}\,t^2$. Yere düşme anı, $h(t) = 0$ ikinci dereceden denkleminin bir çözümüdür.</p>
+        <div data-widget="wurf"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · FORMÜLLE</div>
+            <div class="b-text"><p>$3x^2 - 12x + 9 = 0$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>3'e böl: $x^2 - 4x + 3 = 0$, yani $a = 1$, $b = -4$, $c = 3$ ve $\Delta = 16 - 12 = 4$.</p>
+                <p>$x_{1,2} = \tfrac{4 \pm 2}{2} = 2 \pm 1$: <span class="b-res">$x_1 = 3$, $x_2 = 1$</span>. Vieta: $3 + 1 = 4 = -\tfrac{b}{a}$, $3 \cdot 1 = 3 = \tfrac{c}{a}$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · VIETA İLE TERSTEN</div>
+            <div class="b-text"><p>Çözümleri $-3$ ve $5$ olan ikinci dereceden bir denklem yaz.</p></div>
+            <div class="b-sol"><p>$a = 1$ ile: $-b = -3 + 5 = 2$, yani $b = -2$, ve $c = -3 \cdot 5 = -15$.</p>
+                <p><span class="b-res">$x^2 - 2x - 15 = 0$</span>, $(x + 3)(x - 5) = 0$ ile aynı anlama gelir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz: a) $x^2 - 7x + 12 = 0$ &nbsp; b) $x^2 + 2x - 8 = 0$ &nbsp; c) $x^2 - 10x + 25 = 0$ &nbsp; d) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>a) $3$ ve $4$ &nbsp; b) $2$ ve $-4$ &nbsp; c) yalnızca $5$ ($\Delta = 0$) &nbsp; d) çözüm yok ($\Delta = 1 - 4 < 0$)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Formülsüz çöz: a) $x^2 - 16 = 0$ &nbsp; b) $2x^2 + 6x = 0$ &nbsp; c) $(x - 2)(x + 7) = 0$</p></div>
+            <div class="b-sol"><p>a) $\pm 4$ &nbsp; b) $2x(x + 3) = 0$: $0$ ve $-3$ &nbsp; c) $2$ ve $-7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = 0{,}5x^2 - x - 4$ fonksiyonunun köklerini bul.</p></div>
+            <div class="b-hint"><p>2 ile çarp: $x^2 - 2x - 8 = 0$.</p></div>
+            <div class="b-sol"><p>$\Delta = 4 + 32 = 36$, $x = \tfrac{2 \pm 6}{2} = 1 \pm 3$: <span class="b-res">$4$ ve $-2$</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir dikdörtgenin çevresi 34 cm ve alanı 60 cm²'dir. Kenarları ne kadar uzundur?</p></div>
+            <div class="b-hint"><p>$a + b = 17$ ve $a \cdot b = 60$: Bunlar Vieta formüllerinin koşullarıdır.</p></div>
+            <div class="b-sol"><p>$a$ ve $b$, $x^2 - 17x + 60 = 0$ denkleminin çözümleridir: $\Delta = 289 - 240 = 49$, $x = \tfrac{17 \pm 7}{2}$, yani <span class="b-res">12 cm ve 5 cm</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hangi $c$ sayıları için $x^2 - 4x + c = 0$ denkleminin iki, tam bir ya da hiç çözümü vardır?</p></div>
+            <div class="b-sol"><p>$\Delta = 16 - 4c$. $c < 4$ için iki çözüm, $c = 4$ için tam bir çözüm, $c > 4$ için çözüm yok.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$x^2 - 7x + 12 = 0$ denkleminin büyük çözümü nedir?</p><div class="b-sol"><p>$\Delta = 49 - 48 = 1$, $x = \tfrac{7 \pm 1}{2}$: $4$ ve $3$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="Saniye"><p class="b-q-text">$h(t) = -5t^2 + 20t + 25$ ile top ne zaman yere düşer?</p><div class="b-sol"><p>$t^2 - 4t - 5 = 0$: $t = 5$</p></div></div>
+        <div class="b-q" data-ans="-15" data-ph="c ="><p class="b-q-text">$x^2 + bx + c = 0$ denkleminin çözümleri $-3$ ve $5$'tir. $c$ kaçtır?</p><div class="b-sol"><p>$c = -15$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi parabolün tepe noktası $T(0, -4)$ ve kökleri $\pm 2$'dir? Kolları yukarı doğrudur ve uzatılmamıştır.</p></div>
+            <div class="b-sol"><p>$f(x) = x^2 - 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.4. bölümle ilişkilendir:</b> $f(x) = x^2 - 2x - 3$ parabolü ile $g(x) = x - 3$ doğrusunun kesişim noktalarını hesapla.</p></div>
+            <div class="b-sol"><p>$x^2 - 2x - 3 = x - 3 \Rightarrow x^2 - 3x = 0 \Rightarrow x(x - 3) = 0$: $K_1(0, -3)$, $K_2(3, 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Kuleden atılan top, $h(t) = -5t^2 + 20t + 25$, ne kadar yükselir? Parabolün simetrisiyle gerekçelendir.</p></div>
+            <div class="b-sol"><p>Kökler $-1$ ve $5$'tir, tepe noktası ortada, $t = 2$'dedir: $h(2) = -20 + 40 + 25 = 45$ m.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir parabol kemeri $(0, 0)$'da başlıyor, $(30, 0)$'da bitiyor ve 12 m yüksekliğinde. Kemer hangi yükseklikte hâlâ 18 m genişliğindedir?</p></div>
+            <div class="b-sol"><p>$f(15) = 12$ ile $f(x) = a\,x(x - 30)$: $a = -\tfrac{12}{225} = -\tfrac{4}{75}$. $x = 6$ ile $x = 24$ arasında 18 m genişlik: $f(6) = -\tfrac{4}{75} \cdot 6 \cdot (-24) = 7{,}68$ m.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Yakıcı ayna" data-toc-k="X" data-toc-short="Yakıcı ayna">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TEKNİK VE TARİH</span></div>
+    <h2>Yakıcı ayna</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Bir parabol simetri ekseni etrafında döndürülürse bir çanak oluşur. Eksene paralel gelen ışınların hepsi tek bir noktaya,
+                <b>odak noktasına</b> yansır. $y = ax^2$ için bu nokta $F\!\left(0, \tfrac{1}{4a}\right)$'dadır.</p>
+            <p>Çapı 60 cm ve derinliği 6 cm olan bir uydu çanağı için $a = \tfrac{6}{30^2} = \tfrac{1}{150}$'dir. Odak noktası tepe noktasının $\tfrac{150}{4} = 37{,}5$ cm yukarısındadır.
+                Alıcı tam oradadır. Farlar ve güneş ocakları aynı hileyi ters yönde kullanır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Odak özelliğinin günümüze ulaşan ilk ispatını Yunan matematikçi Diokles MÖ 190 dolaylarında “Yakıcı aynalar üzerine” adlı eserinde verdi. Baskı: G. J. Toomer, “Diocles, On Burning Mirrors”, Springer 1976.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>BİÇİMLER</h4><p>$T(r, k)$ ile tepe noktası biçimi $a(x - r)^2 + k$ · genel biçim $ax^2 + bx + c$</p></div>
+        <div><p>$-2(x - 3)^2 + 8 = -2x^2 + 12x - 10$</p></div></div>
+    <div class="b-rueck"><div><h4>PARAMETRELER</h4><p>$a$'nın işareti: kolların yönü. $|a|$: uzatma. $r$, $k$: öteleme.</p></div>
+        <div><p>$-3(x - 1)^2$: aşağı, dar, 1 birim sağa</p></div></div>
+    <div class="b-rueck"><div><h4>TAM KAREYE TAMAMLAMA</h4><p>Genel biçimden tepe noktasına.</p></div>
+        <div><p>$2x^2 - 8x + 5 = 2(x - 2)^2 - 3$</p></div></div>
+    <div class="b-rueck"><div><h4>KÖK FORMÜLÜ</h4><p>$x_{1,2} = \tfrac{-b \pm \sqrt{\Delta}}{2a}$, $\Delta = b^2 - 4ac$, diskriminant çözüm sayısına karar verir.</p></div>
+        <div><p>$x^2 - 4x + 3 = 0$: $x = 2 \pm 1$</p></div></div>
+    <div class="b-rueck"><div><h4>VIETA VE SIFIR ÇARPIM</h4><p>$x_1 + x_2 = -\tfrac{b}{a}$, $x_1 x_2 = \tfrac{c}{a}$ · bir çarpan sıfırsa çarpım sıfırdır.</p></div>
+        <div><p>$-3$ ve $5$: $x^2 - 2x - 15 = 0$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="4" data-ph="r ="><p class="b-q-text">$f(x) = (x - 4)^2 + 1$ fonksiyonunun tepe noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$T(4, 1)$</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">$x^2 + 2x - 8 = 0$ denkleminin küçük çözümü nedir?</p><div class="b-sol"><p>$\Delta = 36$, $x = \tfrac{-2 \pm 6}{2}$: $2$ ve $-4$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$x^2 + x + 1 = 0$ denkleminin kaç çözümü vardır?</p><div class="b-mc"><button>hiç</button><button>bir</button><button>iki</button></div><div class="b-sol"><p>$\Delta = 1 - 4 < 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="45" data-ph="Metre"><p class="b-q-text">$h(t) = -5t^2 + 20t + 25$ ile top ne kadar yükselir?</p><div class="b-sol"><p>$h(2) = 45$ m</p></div></div>
+            <div class="b-q" data-ans="7,68" data-tol="0.01" data-ph="Metre"><p class="b-q-text">$f(x) = -\tfrac{4}{75}\,x(x - 30)$ kemeri $x = 6$'da ne kadar yüksektir?</p><div class="b-sol"><p>$7{,}68$ m</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="cm"><p class="b-q-text">Bir dikdörtgenin çevresi 34 cm ve alanı 60 cm²'dir. Uzun kenarı ne kadardır?</p><div class="b-sol"><p>12 cm (diğeri 5 cm)</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-quadratische-funktionen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İKİNCİ DERECEDEN FONKSİYONLAR</span><span class="b-lab-what">Tepe noktası, biçimler, uygulamalar</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-quadratische-gleichungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İKİNCİ DERECEDEN DENKLEMLER</span><span class="b-lab-what">Kök formülü, Vieta, diskriminant</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-vertiefung-jahresausklang.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DERİNLEŞTİRME</span><span class="b-lab-what">Yıl sonu için alıştırma turu ve bilmeceler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 11. sınıf · Saksonya Fachoberschule matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+</body>
+</html>

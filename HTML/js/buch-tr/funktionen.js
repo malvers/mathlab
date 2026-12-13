@@ -85,6 +85,26 @@ window.BuchTR && BuchTR.add('funktionen', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
+        // funktion: the vertical line test (curve names are tr0)
+        'Kurve': 'Eğri', 'keine Funktion': 'fonksiyon değil', 'Richtig.': 'Doğru.', 'Nicht ganz.': 'Tam değil.',
+        'Zieh den türkisen Punkt unten: Die senkrechte Gerade wandert mit. Wie oft trifft sie die Kurve?': 'Alttaki turkuaz noktayı sürükle: Dikey doğru da onunla birlikte kayar. Eğriyi kaç kez kesiyor?',
+        'Kurve mit verschiebbarer senkrechter Gerade': 'Kaydırılabilir dikey doğruyla bir eğri',
+        'Ist die Kurve der Graph einer Funktion?': 'Eğri bir fonksiyonun grafiği mi?',
+        'Entscheide mit den Knöpfen. Danach siehst du Definitions- und Wertebereich.': 'Düğmelerle karar ver. Sonra tanım ve görüntü kümesini görürsün.',
+        // lage: the Turkish line y = mx + n (eğim m, y eksenini kestiği nokta n); the example buttons are seg labels
+        '$g$: Anstieg $m_1$': '$g$: eğim $m_1$', '$g$: Achsenabschnitt $n_1$': '$g$: $y$ eksenini kestiği nokta $n_1$',
+        '$h$: Anstieg $m_2$': '$h$: eğim $m_2$', '$h$: Achsenabschnitt $n_2$': '$h$: $y$ eksenini kestiği nokta $n_2$',
+        'Zwei Geraden und ihre Lage zueinander': 'İki doğru ve birbirlerine göre durumları',
+        'schneidend': 'kesişen', 'identisch': 'çakışık',
+        'orthogonal': 'dik', 'parallel': 'paralel',
+        // parabelschar (the cases and reasons are tr0 helpers)
+        'Funktionenschar': 'Fonksiyon ailesi', 'Parameter': 'Parametre', 'Schar von Parabeln mit einem hervorgehobenen Mitglied': 'Bir üyesi vurgulanmış bir parabol ailesi',
+        // ganzrational: katlılık (multiplicity) of a root, tek katlı / çift katlı / üç katlı …
+        'Faktor $a$': 'Çarpan $a$', 'Vielfachheit größer': 'Katlılığı artır', 'Vielfachheit kleiner': 'Katlılığı azalt', 'Vielfachheit': 'Katlılık',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': 'Kökleri $x$ ekseni üzerinde sürükle. 0 katlılık doğrusal çarpanı kaldırır.',
+        'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'Kökleri kaydırılabilen polinom fonksiyon',
+        'einfach': 'tek katlı', 'doppelt': 'çift katlı', 'dreifach': 'üç katlı', 'vierfach': 'dört katlı', 'fünffach': 'beş katlı', 'sechsfach': 'altı katlı',
+        'siebenfach': 'yedi katlı', 'achtfach': 'sekiz katlı', 'neunfach': 'dokuz katlı',
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -135,6 +155,32 @@ window.BuchTR && BuchTR.add('funktionen', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
+        // funktion: "$y = …$ und $y = …$" (the sentence itself is a rule below)
+        ['$ und $y = ', '$ ve $y = '],
+        ['Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion. ', 'Her dikey doğru eğriyi en fazla bir kez keser: bir fonksiyon. '],
+        // lage
+        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.', 'Eğimler ve $y$ eksenini kestikleri noktalar aynı: <b>çakışık</b>. Her nokta ortaktır.'],
+        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.', 'Eğimler aynı, $m_1 = m_2$, $y$ eksenini kestikleri noktalar farklı: <b>paralel</b>. Kesişim noktası yok.'],
+        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$: Doğrular birbirine <b>diktir</b>.'],
+        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', 'Eğimler farklı: Doğrular <b>kesişir</b>.'],
+        ['Gleichsetzen: $', 'Eşitle: $'], ['$ ergibt $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = ', '$ denkleminden $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = '],
+        ['$, also ', '$, yani '], [' · Schnittwinkel $', ' · kesişim açısı $'], ['parallel zur $x$-Achse', '$x$ eksenine paralel'],
+        // funktion: the two reasons (tr0 words) stand behind "<b class=…>Nicht ganz.</b>" in one text part, so they are pieces too
+        ['Rechts von $x = -1$ trifft jede senkrechte Gerade die Kurve zweimal: Zu $x = 1$ gehören $y = 2$ und $y = -2$.',
+            '$x = -1$ değerinin sağında her dikey doğru eğriyi iki kez keser: $x = 1$ değerine $y = 2$ ve $y = -2$ karşılık gelir.'],
+        ['Zu $x = 2$ gehören $y = 2$ und $y = -2$. Eine Funktion ordnet jedem $x$ aber genau ein $y$ zu.',
+            '$x = 2$ değerine $y = 2$ ve $y = -2$ karşılık gelir. Oysa bir fonksiyon her $x$ değerine tam olarak bir $y$ değeri karşılık getirir.'],
+        // parabelschar: the vertex T(r, k); "für $a = …$" is a rule below
+        ['Nullstellen: $', 'Kökler: $'], ['$ · keine Nullstelle', '$ · kök yok'], [' · Scheitel $(', ' · tepe noktası $T('],
+        // ganzrational
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'işaret değişir, grafik $x$ eksenini <b>keser</b>'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'işaret değişir, grafik $x$ eksenini <b>yatay</b> biçimde keser (eyer noktası)'],
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'işaret değişmez, grafik $x$ eksenine <b>değer</b>'],
+        ['$ · Grad $', '$ · derece $'], ['Für $x \\to +\\infty$ geht $f(x) \\to ', '$x \\to +\\infty$ için $f(x) \\to '],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$, $x \\to -\\infty$ için $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Yalnızca en yüksek kuvvetli terim belirler: $'],
+        ['$: einfach → ', '$: tek katlı → '], ['$: doppelt → ', '$: çift katlı → '], ['$: dreifach → ', '$: üç katlı → '], ['$: vierfach → ', '$: dört katlı → '],
+        ['$: fünffach → ', '$: beş katlı → '], ['$: sechsfach → ', '$: altı katlı → '], ['$: siebenfach → ', '$: yedi katlı → '], ['$: achtfach → ', '$: sekiz katlı → '], ['$: neunfach → ', '$: dokuz katlı → '],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
@@ -178,6 +224,16 @@ window.BuchTR && BuchTR.add('funktionen', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
+        // funktion: "Bei $x = 1$ trifft die Senkrechte die Kurve <b>genau einmal</b>" → "$x = 1$ için dikey doğru eğriyi <b>tam bir kez</b> keser"
+        [/Bei \$x = ([^$]*)\$ trifft die Senkrechte die Kurve <b>(gar nicht|genau einmal|\d+-mal)<\/b>(:?)/g, (m, x, n, c) => '$x = ' + x + '$ için dikey doğru eğriyi ' +
+            (n === 'gar nicht' ? '<b>hiç kesmez</b>' : '<b>' + (n === 'genau einmal' ? 'tam bir kez' : n.replace('-mal', ' kez')) + '</b> keser') + c],
+        // funktion: domain T and range G (tanım kümesi, görüntü kümesi)
+        [/(<span class="b-res">\$)D = ([^$]*)\$, \$W = /g, (m, a, d) => a + 'T = ' + d + '$, $G = '],
+        // lage: the intersection point K (kesişim noktası), as in the chapter text
+        [/(<span class="b-res">\$)S\(/g, (m, a) => a + 'K('],
+        // lage: "$m_1 \cdot m_2 = -1$: …" keeps its formula; the dot of "S(x | y)" is turned by the point rule of js/buch-tr.js
+        // parabelschar: "$f_a(x) = …$ für $a = 2$ · " → "$f_a(x) = …$ ($a = 2$ için) · "
+        [/\$ für \$([ak]) = ([^$]*)\$ · (keine Nullstelle)?/g, (m, p, v, k) => '$ ($' + p + ' = ' + v + '$ için) · ' + (k ? 'kök yok' : '')],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
