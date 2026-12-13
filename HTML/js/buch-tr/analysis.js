@@ -68,10 +68,6 @@ window.BuchTR && BuchTR.add('analysis', {
         'jährlich': 'yıllık', 'halbjährlich': 'altı aylık', 'vierteljährlich': 'üç aylık', 'monatlich': 'aylık', 'wöchentlich': 'haftalık',
         'täglich': 'günlük', 'stündlich': 'saatlik', 'minütlich': 'dakikalık',
         // bruchfunktion (FOS 12, 4.1): presets, degree switches, sliders
-        'Polstelle': 'Kutup noktası', 'Lücke': 'Delik', 'ohne Vorzeichenwechsel': 'işaret değişimsiz', 'schiefe Asymptote': 'Eğik asimptot',
-        'Beispiele:': 'Örnekler:', 'Zähler:': 'Pay:', 'Nenner:': 'Payda:', 'Grad 0': '0. derece', 'Grad 1': '1. derece', 'Grad 2': '2. derece',
-        'Grad des Zählers': 'Payın derecesi', 'Grad des Nenners': 'Paydanın derecesi', 'Faktor $k$': 'Çarpan $k$',
-        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Kutup noktaları, delikler ve asimptotlarla bir rasyonel fonksiyonun grafiği',
         // book tr-8 mathegy12-tr:
         'Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor':
             'Kapak resmi: bir eğrinin altında yamuklarla bir alan, kırmızı ret bölgeli bir histogram, bir düzlemi kesişme açısıyla delen bir doğru ve normal vektör',
@@ -198,13 +194,10 @@ window.BuchTR && BuchTR.add('analysis', {
         ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit Löchern.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, delikleri olan bir doğrudur.'],
         ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit einem Loch.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, bir deliği olan yatay bir doğrudur.'],
         ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit Löchern.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, delikleri olan yatay bir doğrudur.'],
-        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Payın derecesi paydanınkinden küçük: yatay asimptot $y = 0$, yani $x$ ekseni.'],
-        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Payın derecesi paydanınkine eşit: yatay asimptot $y = '],
-        ['$ (Quotient der Leitkoeffizienten).', '$ (baş katsayıların bölümü).'],
-        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Payın derecesi 1 fazla: polinom bölmesi $f(x) = '], ['}$, schiefe Asymptote $y = ', '}$ verir; eğik asimptot $y = '],
-        ['Kürzen: $f(x) = ', 'Sadeleştirme: $f(x) = '], ['hebbare Lücken', 'delikler'], ['hebbare Lücke', 'delik'],
+        ['}$, schiefe Asymptote $y = ', '}$ verir; eğik asimptot $y = '],
+        ['hebbare Lücken', 'delikler'], ['hebbare Lücke', 'delik'],
         ['Nullstellen: keine', 'Kökler: yok'], [' · Polstellen: keine', ' · Kutup noktaları: yok'],
-        ['Nullstellen: ', 'Kökler: '], [' · Polstellen: ', ' · Kutup noktaları: '], [' (senkrechte Asymptote)', ' (düşey asimptot)'],
+        ['Nullstellen: ', 'Kökler: '],
         ['mit Vorzeichenwechsel', 'işaret değişimli'], ['ohne Vorzeichenwechsel', 'işaret değişimsiz'],
         // the cover of the start page (FOS 12), inside a longer string: a phrase
         ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',

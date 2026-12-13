@@ -44,15 +44,12 @@ window.BuchTR && BuchTR.add('vektoren', {
         'Der Normalenvektor darf nicht der Nullvektor sein.': 'Normal vektör sıfır vektörü olamaz.',
         // book tr-7 mathefos12-tr:
         // kreuzprodukt (FOS 12, 1.3): presets and the area switch
-        'zwei Vektoren': 'iki vektör', 'Dachfläche': 'çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen',
-        'Welche Fläche?': 'Hangi şekil?', 'Flächeneinheiten': 'birim kare',
+        'Flächeneinheiten': 'birim kare',
         // lot3d (FOS 12, 1.4): presets
-        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': '$\\vec{n} \\cdot \\vec{x} = d$ içindeki $d$ sabiti',
         // zentralprojektion (FOS 12, W): slider, help line, picture
         'Abstand des Auges $a$': 'Gözün uzaklığı $a$', 'Horizont': 'Ufuk',
         'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'V kaçış noktasını sürükle. Göz hizasında, ufkun üzerindedir.',
         'Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt': 'Bir dikdörtgenler prizmasının ve bir direk sırasının kaçış noktalı merkezi izdüşümü',
-        'Punkt über E': "E'nin üstünde bir nokta", 'Ursprung': 'Orijin', 'Punkt unter E': "E'nin altında bir nokta", 'Punkt in E': "E'de bir nokta",
         // book tr-8 mathegy12-tr:
         // kreuzprodukt (lb7-1): Vektorprodukt = vektörel çarpım
         'zwei Vektoren': 'iki vektör', 'Dachfläche': 'Çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen', 'Welche Fläche?': 'Hangi alan?',
@@ -123,18 +120,8 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['Spiegelpunkt: $t$ verdoppeln, $', 'Yansıma noktası: $t$ değerini iki katına çıkar, $'], ['Abstand: $|\\vec{PF}| = ', 'Uzaklık: $|\\vec{PF}| = '],
         // book tr-7 mathefos12-tr:
         // kreuzprodukt (FOS 12, 1.3): the result lines under the picture
-        ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.',
-            '$\\vec{u}$ ve $\\vec{v}$ paraleldir: Vektörel çarpım sıfır vektörüdür, bir alan germezler.'],
-        ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: Vektörel çarpım iki vektöre de diktir'],
-        [' (im Bild verkürzt gezeichnet)', ' (resimde kısaltılarak çizildi)'],
-        ['Dreieck: $A = ', 'Üçgen: $A = '], ['Parallelogramm: $A = ', 'Paralelkenar: $A = '],
         // lot3d (FOS 12, 1.4): the switch, the slider and the result lines
         [' Spiegelpunkt P′ zeigen', ' P′ yansıma noktasını göster'],
-        ['Der Normalenvektor darf nicht der Nullvektor sein.', 'Normal vektör sıfır vektörü olamaz.'],
-        ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · dikme doğrusu $l\\colon \\vec{x} = '], ['$l$ in $E$ einsetzen: $', "$l$'yi $E$'ye yerleştir: $"],
-        ['$ · Lotfußpunkt $F(', '$ · dikme ayağı $F('], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · dikme ayağı olmadan: $\\dfrac{|'],
-        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', "$t = 0$: $P$ noktası düzlemin içindedir, uzaklığı $0$'dır."],
-        ['Abstand: $|\\vec{PF}| = ', 'Uzaklık: $|\\vec{PF}| = '],
         // zentralprojektion (FOS 12, W): the switch and the result lines
         [' Fluchtlinien zeigen', ' Kaçış çizgilerini göster'], ['Fluchtpunkt $V(', 'Kaçış noktası $V('],
         [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · resim düzlemi prizmanın önünde, göz ondan $a = '], ['$ davor', '$ uzaklıkta'],
@@ -142,7 +129,7 @@ window.BuchTR && BuchTR.add('vektoren', {
             "Derinliğe giden bütün kenarlar $V$'de buluşur. Resim düzlemine paralel kenarlar paralel kalır ve oranlarını korur."],
         ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{',
             '$z$ derinliğindeki bir direk $\\dfrac{a}{a + z}$ çarpanıyla görünür: $z = 8$ için öndekinin $\\dfrac{'],
-        ['$ so hoch wie vorn.', '$ katı yüksekliğinde.'], ['Spiegelpunkt: $t$ verdoppeln, $', "Yansıma noktası: $t$'yi iki katına çıkar, $"],
+        ['$ so hoch wie vorn.', '$ katı yüksekliğinde.'],
         // book tr-8 mathegy12-tr:
         // kreuzprodukt
         ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.', '$\\vec{u}$ ve $\\vec{v}$ paraleldir: Vektörel çarpım sıfır vektörüdür, bir alan germezler.'],
