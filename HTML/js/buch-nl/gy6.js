@@ -305,7 +305,8 @@ window.BuchNL && BuchNL.add('gy6', {
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
         // flaeche6: the figure's name in front of the aria label (the label itself is nl-10)
-        ['Parallelogramm: knippen', 'Parallellogram: knippen'], ['Trapez: knippen', 'Trapezium: knippen'], ['Drachenviereck: knippen', 'Vlieger: knippen'], ['Dreieck: knippen', 'Driehoek: knippen'],
+        ['Parallelogramm: zerlegen und verschieben', 'Parallellogram: knippen en verschuiven'], ['Trapez: zerlegen und verschieben', 'Trapezium: knippen en verschuiven'],
+        ['Drachenviereck: zerlegen und verschieben', 'Vlieger: knippen en verschuiven'], ['Dreieck: zerlegen und verschieben', 'Driehoek: knippen en verschuiven'],
         // book nl-17 mathe8-nl:
     ],
     rule: [
