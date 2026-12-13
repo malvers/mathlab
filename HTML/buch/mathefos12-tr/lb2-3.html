@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 12 · Bölüm 2.3 · Fonksiyon incelemesi | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Kökler, simetri, monotonluk, ekstremum ve büküm noktaları, eksiksiz şema. Bölüm 2.3, etkileşimli ders kitabı Matematik · Fachoberschule 12: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.3 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.3 · ÖĞRENME ALANI 2 · ARALIK · OCAK</p>
+            <h1>Fonksiyon incelemesi</h1>
+            <p class="b-hero-lead">Bir bisiklet turunun zirvesi nerede, en dik yeri nerede, sola kıvrılan bir yol nerede sağa kıvrılmaya başlıyor? Birinci ve ikinci türevle
+                bir grafiği önceden görmeden <b>eksiksiz inceleyebilirsin</b>: kökler, simetri, <b>ekstremum noktaları</b> ve <b>büküm noktaları</b>;
+                adım adım, sabit bir şemaya göre, kontrol için grafik hesap makinesiyle.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">ŞEMA</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.25*x^4+2*x^2"]' data-labels='["f"]' data-lat="[2.6]" data-x="-3.5,3.5" data-y="-2,5" data-pts="[[-2,4],[2,4],[0,0],[-1.1547,2.2222],[1.1547,2.2222]]" data-h="240" data-aria="İki yerel maksimum noktası, bir yerel minimum noktası ve iki büküm noktası olan, y eksenine göre simetrik bir grafik"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>kökleri</b> katlılıklarıyla bulmak ve <b>simetriyi</b> üslerden tanımak</li>
+                <li><b>monotonluğu</b> ve <b>ekstremum noktalarını</b> gerek ve yeter koşulla bulmak</li>
+                <li><b>bükeyliği</b>, <b>büküm noktalarını</b> ve <b>büküm teğetlerini</b> hesaplamak</li>
+                <li>bir polinom fonksiyonu <b>eksiksiz incelemek</b> ve grafik hesap makinesiyle kontrol etmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Hangi pozitif sayı $x^2 - 4 = 0$ denklemini sağlar?</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="f′(1) ="><p class="b-q-text">$f(x) = x^3 - 3x$: $f'(1)$ kaçtır?</p><div class="b-sol"><p>$3 - 3 = 0$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="Sayı"><p class="b-q-text">$(-2)^4$'ü hesapla.</p><div class="b-sol"><p>$16$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Bir aralıkta $f'(x) > 0$ ise $f$ orada …</p><div class="b-mc"><button>artandır</button><button>azalandır</button><button>sabittir</button></div><div class="b-sol"><p>Teğetin eğimi pozitif</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DEĞİYOR MU, KESİYOR MU?</div>
+            <div class="b-text"><p>Grafik hesap makinesiyle $y = x - 1$, $y = (x - 1)^2$ ve $y = (x - 1)^3$ grafiklerini $x = 1$ çevresinde tek bir pencerede çizin.</p>
+                <ul><li>Üçünün de kökü 1. Grafikler orada nasıl davranıyor?</li><li>Üs için bir kural yazın.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ZİRVE VE EN DİK YER</div>
+            <div class="b-text"><p>Bir bisiklet turunun yükseklik profili $h(x) = -5x^3 + 30x^2 + 200$ ($x$ km, $h$ m cinsinden), $0 \le x \le 5$.</p>
+                <ul><li>Zirve nerede? Orada teğet için ne geçerli?</li><li>Yokuş en dik nerede? Orada türev $h'$ için ne geçerli?</li></ul></div>
+            <span class="b-pair">→ Konu 2 ve 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">SOLA MI, SAĞA MI KIVRILIYOR?</div>
+            <div class="b-text"><p>Grafiğin üzerinde soldan sağa bisiklet sürdüğünüzü düşünün.</p>
+                <ul><li>Nerede sola, nerede sağa direksiyon kırmanız gerekir?</li><li>Hangi noktada gidonu kısa bir an düz tutarsınız?</li></ul></div>
+            <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DİFERANSİYEL LABORATUVARI</span><span class="b-lab-what">Fonksiyon ve türevleri yan yana</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Kökler ve simetri" data-toc-k="1" data-toc-short="1 Kökler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Kökler, katlılık ve simetri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^3 - 4x = x(x - 2)(x + 2)$'nin kökleri $-2$, $0$ ve $2$'dir; her birinde işaret değişir.
+                $g(x) = x^2(x - 3)$'ün kökleri $0$ ve $3$'tür. 0'da $x$ çarpanı iki kez vardır: $g$ bunun solunda da sağında da negatiftir, grafik $x$ eksenine yalnızca <b>değer</b>.</p></div></div>
+            <div class="b-text"><p>Kökler ortak paranteze alarak ve sıfır çarpım kuralıyla, kök formülüyle, değişken değiştirerek ya da grafik hesap makinesiyle bulunur. Bir doğrusal çarpanın kaç kez geçtiği,
+                grafiğin kökteki biçiminden anlaşılır. Üslerden de grafiğin simetrik olup olmadığı hemen görülür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KÖKLER VE SİMETRİ</div>
+                <div class="b-text">
+                    <p><b>Katlılık:</b> Tek (tek katlı, üç katlı): Grafik $x$ eksenini işaret değiştirerek <b>keser</b>. Çift (çift katlı): Eksene <b>değer</b>.</p>
+                    <p>$y$ eksenine göre <b>simetrik</b>: yalnızca çift üsler, $f(-x) = f(x)$</p>
+                    <p><b>Orijine göre simetrik</b>: yalnızca tek üsler, $f(-x) = -f(x)$</p>
+                    <p>$ax^4 + bx^2 + c = 0$ için <b>değişken değiştirme</b>: $z = x^2$ al, ikinci dereceden denklemi çöz, $x = \pm\sqrt{z}$ ile geri dön.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sabite dikkat:</b> $+2$ gibi bir sayı $2x^0$ sayılır, yani üssü çifttir. Bu yüzden $x^3 + 2$ orijine göre simetrik değildir.</p>
+            <p class="b-note"><b>Tahmin:</b> Katsayılar tam sayıysa tam sayı kökler sabit terimin bölenleridir (sıfır değilse). Sonra polinom bölmesi ya da akıllıca ortak paranteze alma.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KÖKLER VE KATLILIKLARI</div>
+        <p class="b-help" style="margin:0 0 12px">Kökleri eksen üzerinde sürükle ve katlılıklarını değiştir. Grafiğin ne zaman kestiğini, ne zaman değdiğini ve $a$ çarpanının uçları nasıl belirlediğini izle.</p>
+        <div data-widget="ganzrational"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · DEĞİŞKEN DEĞİŞTİRME</div>
+            <div class="b-text"><p>$f(x) = x^4 - 5x^2 + 4$ fonksiyonunun köklerini ve simetrisini bul.</p></div>
+            <div class="b-sol"><p>$z = x^2$: $z^2 - 5z + 4 = 0$, $z = 1$ ya da $z = 4$.</p>
+                <p><span class="b-res">$x = \pm 1$ ve $x = \pm 2$</span>, hepsi tek katlı. Yalnızca çift üsler: $y$ eksenine göre simetrik.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ORTAK PARANTEZE ALMA</div>
+            <div class="b-text"><p>$f(x) = 0{,}5x^3 - 2x^2 + 2x$ fonksiyonunun köklerini ve katlılıklarını bul.</p></div>
+            <div class="b-sol"><p>$0{,}5x(x^2 - 4x + 4) = 0{,}5x(x - 2)^2$</p>
+                <p><span class="b-res">$x = 0$ tek katlı, $x = 2$ çift katlı</span>: 2'de grafik eksene değer. Karışık üsler: simetri yok.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Kökleri katlılıklarıyla bul: a) $x^3 - 9x$ &nbsp; b) $x^4 - x^2$ &nbsp; c) $(x + 1)^2(x - 4)$</p></div>
+            <div class="b-sol"><p>a) $0$, $\pm 3$, hepsi tek katlı &nbsp; b) $0$ çift katlı, $\pm 1$ tek katlı &nbsp; c) $-1$ çift katlı, $4$ tek katlı</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Simetriyi incele: a) $x^4 - 3x^2 + 1$ &nbsp; b) $2x^3 - x$ &nbsp; c) $x^3 + x^2$ &nbsp; d) $x^5 - 4x^3 + 2$</p></div>
+            <div class="b-sol"><p>a) $y$ ekseni &nbsp; b) orijin &nbsp; c) yok &nbsp; d) yok, 2 sabiti yüzünden</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x^4 - 10x^2 + 9 = 0$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>$z^2 - 10z + 9 = 0$, $z = 1$ ya da $z = 9$: $x = \pm 1$, $x = \pm 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tek katlı kökü $-1$, çift katlı kökü $2$ olan ve grafiği $(0, -4)$'ten geçen üçüncü dereceden bir fonksiyon yaz.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x + 1)(x - 2)^2$, $f(0) = 4a = -4$: $f(x) = -(x + 1)(x - 2)^2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^3 - 3x^2 - x + 3$ fonksiyonunun bütün köklerini bul.</p></div>
+            <div class="b-hint"><p>İlk iki ve son iki terimden akıllıca ortak paranteze al ya da 3'ün bölenleri arasından bir kök tahmin et.</p></div>
+            <div class="b-sol"><p>$x^2(x - 3) - (x - 3) = (x^2 - 1)(x - 3)$: <span class="b-res">$x = -1$, $x = 1$, $x = 3$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x^4 - 5x^2 + 4$'ün en büyük kökü hangisidir?</p><div class="b-sol"><p>$\pm 1$, $\pm 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$3x^4 - x^2$'nin grafiği …</p><div class="b-mc"><button>$y$ eksenine göre simetriktir.</button><button>orijine göre simetriktir.</button><button>simetrik değildir.</button></div><div class="b-sol"><p>Yalnızca çift üsler</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="Katlılık"><p class="b-q-text">$0{,}5x(x - 2)^2$'nin 2 kökü kaç katlıdır?</p><div class="b-sol"><p>çift katlı</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Monotonluk ve ekstremum noktaları" data-toc-k="2" data-toc-short="2 Ekstremumlar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Monotonluk ve ekstremum noktaları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$h(x) = -5x^3 + 30x^2 + 200$ bisiklet turu için $h'(x) = -15x^2 + 60x = -15x(x - 4)$'tür. $(0, 4)$ aralığında $h' > 0$, yol yokuş yukarı gider, sonra yokuş aşağı.
+                Zirvede teğet yataydır: $h'(4) = 0$. Zirve 4 km'de, <b>360 m yükseklikte</b>dir.</p></div></div>
+            <div class="b-text"><p>Bir yerel maksimum ya da minimum noktasında teğet yataydır, yani türev sıfırdır. Bu <b>gereklidir</b>, ama yeterli değildir: $x^3$'ün de 0'da yatay teğeti vardır
+                ve yine de ekstremumu yoktur. Ancak $f'$'nün bir <b>işaret değişimi</b> ya da $f''$'nün işareti karar verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · MONOTONLUK VE EKSTREMUMLAR</div>
+                <div class="b-text">
+                    <p><b>Monotonluk:</b> Bir aralıkta $f'(x) > 0$: kesin artan · $f'(x) < 0$: kesin azalan</p>
+                    <p><b>Gerek koşul:</b> $f'(x_E) = 0$</p>
+                    <p><b>Yeter koşul:</b> $f'$ işaret değiştirir, $+$'dan $-$'ye (yerel maksimum noktası) ya da $-$'den $+$'ya (yerel minimum noktası), <b>ya da</b> $f''(x_E) < 0$: yerel maksimum, $f''(x_E) > 0$: yerel minimum</p>
+                    <p>İşaret değişimi olmadan $f'(x_E) = 0$ ise bir <b>eyer noktası</b> vardır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yerel ve mutlak:</b> Bir yerel maksimum noktası yalnızca kendi çevresinde en yüksektir. Bir aralıkta uç değerler daha büyük ya da daha küçük olabilir.</p>
+            <p class="b-note"><b>$f''(x_E) = 0$ ise</b> ikinci türev bir şey söylemez. O zaman $f'$'nün işaret değişimini kontrol et.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · F′ VE F″ İLE EKSTREMUM NOKTALARI</div>
+        <p class="b-help" style="margin:0 0 12px">$f'$'yü de göster: Kesikli grafiğin ekseni kestiği yerlerde $f$'nin ekstremum noktaları vardır. Kaydırıcılarla ekstremum noktası olmayan durumları da bulursun.</p>
+        <div data-widget="kurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · YEREL MAKSİMUM VE MİNİMUM</div>
+            <div class="b-text"><p>$f(x) = x^3 - 3x^2 - 9x + 5$ fonksiyonunun ekstremum noktalarını ve monotonluğunu bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 6x - 9 = 3(x + 1)(x - 3)$, $f''(x) = 6x - 6$.</p>
+                <p>$f''(-1) = -12 < 0$: <span class="b-res">$T(-1, 10)$</span> · $f''(3) = 12 > 0$: <span class="b-res">$D(3, -22)$</span>. $x < -1$ ve $x > 3$ için artan, arada azalan.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · EKSTREMUM YOK</div>
+            <div class="b-text"><p>$f(x) = x^3$'ün 0'da bir ekstremumu var mı?</p></div>
+            <div class="b-sol"><p>$f'(0) = 0$, ama iki tarafta da $f'(x) = 3x^2 \ge 0$: işaret değişimi yok.</p>
+                <p><span class="b-res">Eyer noktası $(0, 0)$</span>, ekstremum yok. $f''(0) = 0$ burada karar veremezdi.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^2 - 6x + 5$ fonksiyonunun ekstremum noktasını ve monotonluğunu bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 6 = 0$: $x = 3$, $f''(3) = 2 > 0$: $D(3, -4)$. $x < 3$ için azalan, $x > 3$ için artan.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = -x^3 + 3x$ fonksiyonunun ekstremum noktalarını bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = -3x^2 + 3 = 0$: $x = \pm 1$. $f''(x) = -6x$: $T(1, 2)$, $D(-1, -2)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^4 - 2x^2$ fonksiyonunun ekstremum noktalarını bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x(x^2 - 1)$: $x = 0$, $\pm 1$. $f''(x) = 12x^2 - 4$: $T(0, 0)$, $D(-1, -1)$, $D(1, -1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^4 - 4x^3$ fonksiyonunu ekstremum noktaları açısından incele. $x = 0$'da ne oluyor?</p></div>
+            <div class="b-hint"><p>$f'(x) = 4x^2(x - 3)$. 0'ın hemen solunda ve sağında $f'$'nün işareti nedir?</p></div>
+            <div class="b-sol"><p>$x = 3$: $f''(3) = 36 > 0$, $D(3, -27)$. 0'da $f'$ iki tarafta da negatif: işaret değişimi yok, <span class="b-res">eyer noktası $(0, 0)$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$h(x) = -5x^3 + 30x^2 + 200$, $0 \le x \le 5$ bisiklet turu için parkurun en yüksek ve en alçak noktasını bul.</p></div>
+            <div class="b-sol"><p>Zirve $(4, 360)$. Uç değerler $h(0) = 200$ ve $h(5) = 325$. En alçak nokta 200 m yükseklikteki başlangıçtır; 0'daki yerel minimum tam uçtadır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 6x + 5$'in yerel minimum noktası hangi $x$ değerindedir?</p><div class="b-sol"><p>$2x - 6 = 0$</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="y ="><p class="b-q-text">$x^3 - 3x^2 - 9x + 5$'in yerel maksimum noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$f(-1) = 10$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x_0) = 0$ ve $f''(x_0) > 0$. $x_0$'da …</p><div class="b-mc"><button>bir yerel maksimum noktası vardır.</button><button>bir yerel minimum noktası vardır.</button><button>bir büküm noktası vardır.</button></div><div class="b-sol"><p>Yatay teğetle yukarı bükey</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Büküm noktaları ve şema" data-toc-k="3" data-toc-short="3 Büküm">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Bükeylik, büküm noktaları ve eksiksiz fonksiyon incelemesi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bisiklet turunda $h''(x) = -30x + 60$'tır. $x = 2$'ye kadar $h'' > 0$: Eğim artar, yol sola kıvrılır. Sonra eğim azalır, yol sağa kıvrılır.
+                $x = 2$'de yokuş en diktir: $h'(2) = 60$ m/km, yani %6. $B(2, 280)$ noktası bir <b>büküm noktasıdır</b>.</p></div></div>
+            <div class="b-text"><p>İkinci türev eğimin nasıl değiştiğini, dolayısıyla <b>bükeyliği</b> anlatır. Bir büküm noktasında bükeylik değişir,
+                eğim orada en büyük ya da en küçüktür. Bütün parçalar bir araya gelince tüm inceleme için sabit bir şema ortaya çıkar.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BÜKEYLİK VE BÜKÜM NOKTALARI</div>
+                <div class="b-text">
+                    <p>$f''(x) > 0$: <b>yukarı bükey</b> (sola kıvrılır) · $f''(x) < 0$: <b>aşağı bükey</b> (sağa kıvrılır)</p>
+                    <p><b>Büküm noktası:</b> gerek koşul $f''(x_B) = 0$, yeter koşul $f''$'nün işaret değiştirmesi ya da $f'''(x_B) \neq 0$</p>
+                    <p><b>Büküm teğeti:</b> büküm noktasındaki teğet · <b>Eyer noktası:</b> teğeti yatay olan bir büküm noktası</p>
+                    <p><b>Şema:</b> 1. tanım kümesi · 2. simetri · 3. sonsuzdaki davranış · 4. kökler · 5. ekstremum noktaları · 6. büküm noktaları · 7. değer tablosu ve grafik</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hatırlatma:</b> Yukarı bükey, gülen bir yüzün ağzı gibidir ($f'' > 0$); aşağı bükey, üzgün bir ağız gibidir ($f'' < 0$).</p>
+            <p class="b-note"><b>Grafik hesap makinesiyle kontrol:</b> grafiği çiz, kökleri ve ekstremumları hesaplat. Büküm noktaları, $f'$ grafiğinin ekstremumları olarak bulunur.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · ÜST ÜSTE F, F′ VE F″</div>
+        <p class="b-help" style="margin:0 0 12px">$f(x) = -0{,}25x^4 + 2x^2$ (sarı), $f'$ (açık mavi) ve $f''$ (yeşil). $f'$'nün kökleri ekstremum noktalarının, $f''$'nünkiler büküm noktalarının altındadır.</p>
+        <div data-widget="graph" data-fns='["-0.25*x^4+2*x^2","-(x^3)+4*x","-3*x^2+4"]' data-labels='["f","f′","f″"]' data-lat="[2.9,2.45,-1.6]" data-x="-3.2,3.2" data-y="-7,6" data-pts="[[-2,4],[2,4],[0,0],[-1.1547,2.2222],[1.1547,2.2222]]" data-h="300" data-aria="Dördüncü dereceden bir fonksiyonun grafiği, birinci ve ikinci türeviyle"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · EKSİKSİZ İNCELEME</div>
+            <div class="b-text"><p>$f(x) = -0{,}25x^4 + 2x^2$ fonksiyonunu eksiksiz incele.</p></div>
+            <div class="b-sol"><p>Tanım kümesi $\mathbb{R}$, yalnızca çift üsler: $y$ eksenine göre simetrik. $x \to \pm\infty$ için $f(x) \to -\infty$. Kökler: $x^2(2 - 0{,}25x^2) = 0$, yani $0$ çift katlı ve $\pm\sqrt8 \approx \pm 2{,}83$.</p>
+                <p>$f'(x) = -x^3 + 4x$, $f''(x) = -3x^2 + 4$: $D(0, 0)$, $T(\pm 2, 4)$. $x = \pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$'te $f''(x) = 0$, $f'''(x) = -6x \neq 0$:
+                    <span class="b-res">$B(\pm 1{,}15;\ 2{,}22)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · BÜKÜM TEĞETİ</div>
+            <div class="b-text"><p>$f(x) = x^3 - 3x^2 + 2$ fonksiyonunun büküm noktasını ve büküm teğetini bul.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 6 = 0$: $x = 1$, $f'''(1) = 6 \neq 0$, $B(1, 0)$.</p>
+                <p>$f'(1) = 3 - 6 = -3$: <span class="b-res">$t(x) = -3x + 3$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^3 - 6x^2$ fonksiyonunun bükeyliğini incele ve büküm noktasını yaz.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 12$: $x < 2$ için aşağı bükey, $x > 2$ için yukarı bükey, $B(2, -16)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^3 + 3x^2 - 1$ fonksiyonunun büküm noktasını bul.</p></div>
+            <div class="b-sol"><p>$6x + 6 = 0$: $B(-1, 1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^4 - 6x^2$ fonksiyonunun büküm noktalarını bul.</p></div>
+            <div class="b-sol"><p>$f''(x) = 12x^2 - 12 = 0$: $x = \pm 1$, $f'''(\pm 1) = \pm 24 \neq 0$: $B(-1, -5)$, $B(1, -5)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = -x^3 + 3x^2$ fonksiyonunun büküm teğetini bul.</p></div>
+            <div class="b-sol"><p>$f''(x) = -6x + 6$: $B(1, 2)$, $f'(1) = 3$: $t(x) = 3x - 1$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^3 - 3x^2$ fonksiyonunu şemaya göre eksiksiz incele ve grafiğin taslağını çiz. Grafik hesap makinesiyle kontrol et.</p></div>
+            <div class="b-sol"><p>Simetri yok. $x \to -\infty$: $-\infty$, $x \to \infty$: $\infty$. Kökler $0$ (çift katlı) ve $3$. $f'(x) = 3x^2 - 6x$: $T(0, 0)$, $D(2, -4)$.
+                $f''(x) = 6x - 6$: $B(1, -2)$, büküm teğeti $y = -3x + 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">$x^3 + 3x^2 - 1$'in büküm noktası hangi $x$ değerindedir?</p><div class="b-sol"><p>$6x + 6 = 0$</p></div></div>
+        <div class="b-q" data-ans="-16" data-ph="y ="><p class="b-q-text">$x^3 - 6x^2$'nin büküm noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$f(2) = 8 - 24$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Bir aralıkta $f''(x) < 0$ şu demektir: Grafik orada …</p><div class="b-mc"><button>yukarı bükeydir.</button><button>aşağı bükeydir.</button><button>artandır.</button></div><div class="b-sol"><p>Eğim azalır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = 2x^3 - 6x$ fonksiyonunun ekstremum noktalarını bul.</p></div>
+            <div class="b-sol"><p>$6x^2 - 6 = 0$: $T(-1, 4)$, $D(1, -4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>2.2. bölümle ilişkilendir:</b> $h(x) = -5x^3 + 30x^2 + 200$ bisiklet turu en dik yerinde ne kadar diktir? Eğimi yüzde ve açı olarak yaz.</p></div>
+            <div class="b-sol"><p>Büküm noktası $B(2, 280)$, $h'(2) = 60$ m/1000 m, yani %6. Açı $\tan^{-1} 0{,}06 \approx 3{,}4^\circ$. Dikkat: $x$ km, $h$ m cinsinden.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hesap yapmadan gerekçelendir: Üçüncü dereceden her polinom fonksiyonun tam olarak bir büküm noktası vardır.</p></div>
+            <div class="b-sol"><p>$f''$, $a \neq 0$ olmak üzere $6ax + 2b$ doğrusal fonksiyonudur. Tam olarak bir kökü vardır ve orada işaret değiştirir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^4 - 4x^3 + 4x^2$ fonksiyonunu incele. Önce $f(x) = x^2(x - 2)^2$ olduğunu göster. Grafik hangi doğruya göre simetriktir?</p></div>
+            <div class="b-sol"><p>Çift katlı kökler $0$ ve $2$, yani $D(0, 0)$ ve $D(2, 0)$, arada $T(1, 1)$. $f''(x) = 12x^2 - 24x + 8 = 0$: $x = 1 \pm \tfrac{1}{\sqrt3}$,
+                $B(0{,}42;\ 0{,}44)$ ve $B(1{,}58;\ 0{,}44)$. $y$ eksenine değil, $x = 1$ doğrusuna göre simetrik.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Fermat" data-toc-k="X" data-toc-short="Fermat">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Türevden önce ekstremumlar</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Toulouse'da hukukçu olan Pierre de Fermat, yerel maksimum ve minimum noktalarını daha 1636 dolaylarında, Leibniz türevi basmadan elli yıl önce buldu. Örneği: $b$ uzunluğunda bir doğru parçası,
+                parçaların çarpımı $x(b - x)$ en büyük olacak biçimde bölünmeli.</p>
+            <p>Fermat $x$ yerine $x + e$ koydu ve iki çarpımı “yaklaşık eşit” aldı: $(x + e)(b - x - e) \approx x(b - x)$. Açınca $be - 2xe - e^2 \approx 0$ kalır.
+                $e$'ye böldü ve sonra $e$'yi attı: $b - 2x = 0$, yani $x = \tfrac{b}{2}$. Bu, adım adım h yöntemi ve $f'(x) = 0$ koşuludur.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> P. de Fermat, „Methodus ad disquirendam maximam et minimam“, el yazması, 1636 dolayları; P. Tannery'nin Fransızca çevirisi, „Œuvres de Fermat“, III. cilt, Paris 1896.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>KÖKLER</h4><p>Tek katlılık keser, çift katlılık değer.</p></div>
+        <div><p>$0{,}5x(x - 2)^2$: 2'de değer</p></div></div>
+    <div class="b-rueck"><div><h4>SİMETRİ</h4><p>Yalnızca çift üsler: $y$ ekseni · yalnızca tek üsler: orijin</p></div>
+        <div><p>$x^4 - 5x^2 + 4$, $y$ eksenine göre simetrik</p></div></div>
+    <div class="b-rueck"><div><h4>EKSTREMUM NOKTALARI</h4><p>$f'(x_E) = 0$ ve $f''(x_E) \neq 0$ ya da $f'$'nün işaret değiştirmesi</p></div>
+        <div><p>$x^3 - 3x^2 - 9x + 5$: $T(-1, 10)$, $D(3, -22)$</p></div></div>
+    <div class="b-rueck"><div><h4>BÜKÜM NOKTALARI</h4><p>$f''(x_B) = 0$ ve $f'''(x_B) \neq 0$ ya da $f''$'nün işaret değiştirmesi</p></div>
+        <div><p>$x^3 - 3x^2 + 2$: $B(1, 0)$, $t(x) = -3x + 3$</p></div></div>
+    <div class="b-rueck"><div><h4>ŞEMA</h4><p>Tanım kümesi, simetri, sonsuz, kökler, ekstremumlar, büküm noktaları, grafik</p></div>
+        <div><p>En sonda grafik hesap makinesiyle kontrol et.</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$x^3 - 9x$'in en büyük kökü hangisidir?</p><div class="b-sol"><p>$x(x - 3)(x + 3)$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$-x^3 + 3x$'in yerel maksimum noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$T(1, 2)$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$x^5 - 4x^3 + 2$'nin grafiği …</p><div class="b-mc"><button>orijine göre simetriktir.</button><button>$y$ eksenine göre simetriktir.</button><button>simetrik değildir.</button></div><div class="b-sol"><p>2 sabitinin üssü 0'dır, yani çifttir.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="360" data-ph="m"><p class="b-q-text">$h(x) = -5x^3 + 30x^2 + 200$ bisiklet turunun zirvesi ne kadar yüksektir?</p><div class="b-sol"><p>$h(4) = 360$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">$x^4 - 6x^2$'nin hangi pozitif $x$ değerinde büküm noktası vardır?</p><div class="b-sol"><p>$12x^2 - 12 = 0$</p></div></div>
+            <div class="b-q" data-ans="0,44" data-tol="0.01" data-ph="y ="><p class="b-q-text">$x^4 - 4x^3 + 4x^2$'nin büküm noktalarının $y$ koordinatı, virgülden sonra iki basamakla?</p><div class="b-sol"><p>$\tfrac49 \approx 0{,}44$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FONKSİYON İNCELEMESİ I</span><span class="b-lab-what">Kökler, simetri, ekstremumlar</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FONKSİYON İNCELEMESİ II</span><span class="b-lab-what">Bükeylik, büküm noktaları, eksiksiz inceleme</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-uebung-differenzial.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DİFERANSİYEL HESAP ALIŞTIRMASI</span><span class="b-lab-what">Yıl sonu için alıştırma turu ve bilmeceler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 12. sınıf · Saksonya Fachoberschule matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>
