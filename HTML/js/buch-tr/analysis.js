@@ -61,7 +61,7 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // efunktion (FOS 12, 2.1 and 4.2): modes, sliders, how often the interest is paid
-        'Welche Basis?': 'Hangi taban?', 'Zinseszins': 'Bileşik faiz', 'Was wird gezeigt?': 'Ne gösteriliyor?',
+        'Welche Basis?': 'Hangi taban?', 'a = e setzen': 'a = e al', 'Zinseszins': 'Bileşik faiz', 'Was wird gezeigt?': 'Ne gösteriliyor?',
         'Exponentialfunktionen und die Eulersche Zahl e': 'Üstel fonksiyonlar ve Euler sayısı e',
         'im Exponenten $b$': 'üsteki $b$', 'Verschiebung $c$': 'öteleme $c$', 'Verzinsung': 'Faiz işletme',
         'jährlich': 'yıllık', 'halbjährlich': 'altı aylık', 'vierteljährlich': 'üç aylık', 'monatlich': 'aylık', 'wöchentlich': 'haftalık',
