@@ -16,17 +16,27 @@ window.BuchNL && BuchNL.add('os6', {
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
+        // tangramos6 (os6 nl0 belongs to mathe5-nl; what OS 7 needs stands here)
+        'großes Dreieck': 'Grote driehoek', 'mittleres Dreieck': 'Middelgrote driehoek', 'kleines Dreieck': 'Kleine driehoek',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os6/*)
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
+        // tangramos6
+        ['Genauso groß: ', 'Even groot: '], [' (hell markiert).', ' (licht gemarkeerd).'],
+        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: zeven stukken in een vierkant'], ['Anteil am Quadrat: $', 'Deel van het vierkant: $'],
+        ['Ist das Quadrat 4 cm × 4 cm groß, hat das Teil $', 'Is het vierkant 4 cm × 4 cm, dan heeft het stuk $'],
+        ['Tippe auf ein Teil. Alle sieben zusammen ergeben das ganze Quadrat: $', 'Tik op een stuk. Alle zeven samen vormen het hele vierkant: $'],
     ],
     rule: [
         // nl0: notation of the module, for every book
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-16 mathe7-nl:
+        // tangramos6: the list of the pieces of the same size, tied to its sentence
+        [/Genauso groß: ([^<]*?) \(hell markiert\)\./g, (m, l) => 'Even groot: ' + l.replace(/großes Dreieck/g, 'grote driehoek').replace(/mittleres Dreieck/g, 'middelgrote driehoek')
+            .replace(/kleines Dreieck/g, 'kleine driehoek').replace(/Quadrat/g, 'vierkant').replace(/Parallelogramm/g, 'parallellogram') + ' (licht gemarkeerd).'],
     ]
 });
