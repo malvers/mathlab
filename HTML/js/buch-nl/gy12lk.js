@@ -42,6 +42,8 @@ window.BuchNL && BuchNL.add('gy12lk', {
         // simpson (wb5): Simpsonregel = regel van Simpson, Abbruchregel = stopregel, Trapez = trapezium (as gy6, vektoren)
         'Anzahl der Streifen $n$ (gerade)': 'Aantal stroken $n$ (even)', 'Graph mit Parabelbögen über je zwei Streifen': 'Grafiek met paraboolbogen over steeds twee stroken',
         'Trapez': 'Trapezium',
+        // uneigentlich (lb9-2): unbegrenzte Fläche = onbegrensde oppervlakte, Grenze = grens
+        'Grenze': 'Grens', 'obere Grenze $b$': 'bovengrens $b$', 'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'Oppervlakte onder een kromme tot een verschuifbare grens',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -77,6 +79,10 @@ window.BuchNL && BuchNL.add('gy12lk', {
         ['$, Simpsonfehler etwa durch $', '$ gedeeld, die van Simpson ongeveer door $'],
         ['$ geteilt. Abbruchregel „zwei Simpson-Werte unterscheiden sich um weniger als $10^{-6}$“: ', '$. Stopregel „twee waarden van Simpson verschillen minder dan $10^{-6}$”: '],
         ['erfüllt ab $n = ', 'vervuld vanaf $n = '], ['erst sehr spät erfüllt.', 'pas heel laat vervuld.'],
+        // uneigentlich (lb9-2)
+        [' (die Grenze liegt weit rechts außerhalb des Bildes)', ' (de grens ligt ver rechts buiten het beeld)'], ['<p style="margin:0">Grenzwert: $', '<p style="margin:0">Limiet: $'],
+        [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert.', ': de oppervlakte is onbegrensd, hoewel de grafiek de as nadert.'],
+        [': Die unbegrenzte Fläche hat einen endlichen Inhalt.', ': de onbegrensde oppervlakte heeft een eindige grootte.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
