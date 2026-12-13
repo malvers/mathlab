@@ -118,6 +118,17 @@ window.BuchNL && BuchNL.add('gy5', {
         'Wert': 'Waarde', 'von Einheit': 'van eenheid', 'in Einheit': 'naar eenheid',
         'Bitte eine Zahl eingeben, zum Beispiel 3,5.': 'Typ een getal, bijvoorbeeld 3,5.',
         'Gleiche Einheit, nichts zu tun.': 'Dezelfde eenheid, niets te doen.',
+        // zahlschrift5: Egyptisch, Romeins, Maya, tweetallig stelsel
+        'Ägypten': 'Egypte', 'Rom': 'Rome', 'Maya': 'Maya', 'Zweiersystem': 'Tweetallig', 'Zahlschrift': 'Getalschrift', 'Zahl': 'Getal',
+        'eins weniger': 'een minder', 'eins mehr': 'een meer',
+        // linien5: het lijnenbord van Adam Ries met rekenpenningen; leggen, erbij leggen, bundelen
+        'erste Zahl': 'eerste getal', 'zweite Zahl': 'tweede getal',
+        'Legen': 'Leggen', 'Dazulegen': 'Erbij leggen', 'Bündeln': 'Bundelen', 'Alles bündeln': 'Alles bundelen',
+        'Fünf Pfennige auf einer Linie werden zu einem Pfennig im Feld darüber, zwei Pfennige in einem Feld zu einem auf der nächsten Linie. So rechnete man vor 500 Jahren.':
+            'Vijf penningen op een lijn worden één penning in het vak erboven, twee penningen in een vak worden één op de volgende lijn. Zo rekende men 500 jaar geleden.',
+        'Fertig gebündelt. Jetzt kann man das Ergebnis ablesen.': 'Alles gebundeld. Nu kun je de uitkomst aflezen.',
+        'Rot markiert: Hier muss noch gebündelt werden.': 'Rood gemarkeerd: hier moet nog gebundeld worden.',
+        'Linienbrett mit Rechenpfennigen': 'Lijnenbord met rekenpenningen',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -174,6 +185,15 @@ window.BuchNL && BuchNL.add('gy5', {
         ['Bei Flächen ist die Umrechnungszahl immer 100.', 'Bij oppervlaktematen is het omrekengetal altijd 100.'],
         ['Bei Volumen ist die Umrechnungszahl immer 1000.', 'Bij inhoudsmaten is het omrekengetal altijd 1000.'],
         ['Achtung: Bei der Zeit gibt es keine Zehnerschritte.', 'Let op: bij tijd zijn er geen stappen van 10.'],
+        // zahlschrift5: the Egyptian signs streep, boog, touw, lotusbloem (as the chapter K)
+        ['Jedes Zeichen wird so oft hingeschrieben, wie es gebraucht wird. Die Reihenfolge ist egal, eine Null braucht man nicht. Strich 1, Fessel 10, Seil 100, Lotus 1000.',
+            'Elk teken schrijf je zo vaak op als het nodig is. De volgorde maakt niet uit, een nul heb je niet nodig. Streep 1, boog 10, touw 100, lotusbloem 1000.'],
+        ['I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen: IV = 4, XC = 90, CM = 900.',
+            'I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Staat een kleiner teken vóór een groter, dan trek je het af: IV = 4, XC = 90, CM = 900.'],
+        ['Die Maya zählten mit Zwanzigern. Punkt = 1, Strich = 5. Von unten nach oben ist jede Stufe zwanzigmal so viel wert. Für eine leere Stufe hatten sie ein Zeichen für die Null, die Muschel.',
+            'De Maya\'s telden met twintigen. Punt = 1, streep = 5. Van onder naar boven is elk niveau twintig keer zoveel waard. Voor een leeg niveau hadden ze een teken voor nul, de schelp.'],
+        ['Im Zweiersystem gibt es nur die Ziffern 0 und 1. Jede Stelle ist doppelt so viel wert wie die rechts daneben. So rechnen Computer.',
+            'In het tweetallig stelsel zijn er alleen de cijfers 0 en 1. Elke plaats is twee keer zoveel waard als de plaats rechts ervan. Zo rekenen computers.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -286,5 +306,13 @@ window.BuchNL && BuchNL.add('gy5', {
         // einheiten5: the aria label of the stairs
         [/^Einheitentreppe (Länge|Masse|Zeit|Fläche|Volumen)$/, (m, k) => 'Trap van de eenheden voor ' +
             ({ 'Länge': 'lengte', 'Masse': 'massa', 'Zeit': 'tijd', 'Fläche': 'oppervlakte', 'Volumen': 'inhoud' })[k]],
+        // zahlschrift5: the aria label
+        [/^Die Zahl (\d+) in (aegypten|rom|maya|binaer)$/, (m, v, k) => 'Het getal ' + v + ' in ' +
+            ({ aegypten: 'Egyptische cijfers', rom: 'Romeinse cijfers', maya: 'Maya-cijfers', binaer: 'het tweetallig stelsel' })[k]],
+        // linien5
+        [/Fünf Pfennige auf der Linie (\d[\d  ]*) werden zu einem im Feld (\d[\d  ]*)\./, 'Vijf penningen op de lijn $1 worden één in het vak $2.'],
+        [/Zwei Pfennige im Feld (\d[\d  ]*) werden zu einem auf der Linie (\d[\d  ]*)\./, 'Twee penningen in het vak $1 worden één op de lijn $2.'],
+        [/(\d[\d  ]*) ist gelegt\./, '$1 is gelegd.'],
+        [/(\d[\d  ]*) dazugelegt\. Jetzt muss gebündelt werden\./, '$1 erbij gelegd. Nu moet er gebundeld worden.'],
     ]
 });
