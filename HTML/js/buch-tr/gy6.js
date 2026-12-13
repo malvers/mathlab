@@ -150,6 +150,8 @@ window.BuchTR && BuchTR.add('gy6', {
         'Dreiecksprisma': 'Üçgen prizma', 'Quader': 'Dikdörtgenler prizması', 'Trapezprisma': 'Yamuk prizma', 'Sechseckprisma': 'Altıgen prizma',
         'Schrägbild': 'Eğik görünüm', 'Netz': 'Açınım', 'Prisma': 'Prizma',
         'Grundkante $a$': 'Taban ayrıtı $a$', 'Höhe $h$ des Prismas': 'Prizmanın yüksekliği $h$',
+        // kreisdiagramm6: the survey "okula nasıl geliyorsun?"
+        'zu Fuß': 'yürüyerek', 'Fahrrad': 'bisiklet', 'Bus oder Bahn': 'otobüs ya da tren', 'Auto': 'araba', 'Anteil': 'Pay', 'Winkel': 'Açı', 'zusammen': 'toplam',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -271,6 +273,14 @@ window.BuchTR && BuchTR.add('gy6', {
             'Kavalye perspektifi: Taban önde gerçek büyüklüğündedir. Arkaya giden ayrıtlar $45^\\circ$ eğimlidir ve yarı uzunluktadır. Görünmeyen ayrıtlar kesiklidir.'],
         ['Das Netz besteht aus den beiden Grundflächen und dem Mantel. Der Mantel ist ein Rechteck: so breit wie der Umfang $u$, so hoch wie $h$.',
             'Açınım iki tabandan ve yanal yüzeyden oluşur. Yanal yüzey bir dikdörtgendir: genişliği $\\text{Ç}$ çevresi, yüksekliği $h$ kadardır.'],
+        // kreisdiagramm6: picture, table head, survey and the angle sentence
+        ['Kreisdiagramm: Wie kommst du zur Schule?', 'Daire grafiği: Okula nasıl geliyorsun?'],
+        ['Umfrage in einer Klasse: Wie kommst du zur Schule?', 'Bir sınıfta anket: Okula nasıl geliyorsun?'],
+        ['Winkel = Anteil · 360°. ', 'Açı = pay · 360°. '],
+        ['Eine Person entspricht hier $', 'Burada bir kişinin payı: $'],
+        // kreisdiagramm6: the aria labels of the steppers ("zu Fuß kleiner")
+        ['zu Fuß größer', 'yürüyerek daha çok'], ['zu Fuß kleiner', 'yürüyerek daha az'], ['Fahrrad größer', 'bisiklet daha çok'], ['Fahrrad kleiner', 'bisiklet daha az'],
+        ['Bus oder Bahn größer', 'otobüs ya da tren daha çok'], ['Bus oder Bahn kleiner', 'otobüs ya da tren daha az'], ['Auto größer', 'araba daha çok'], ['Auto kleiner', 'araba daha az'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -340,5 +350,7 @@ window.BuchTR && BuchTR.add('gy6', {
             ({ 'Dreiecksprisma': 'Üçgen prizmanın', 'Quader': 'Dikdörtgenler prizmasının', 'Trapezprisma': 'Yamuk prizmanın', 'Sechseckprisma': 'Altıgen prizmanın' })[k] +
             ' açınımı: iki taban ve dikdörtgenlerden oluşan yanal yüzey'],
         [/(<text class="g-area"[^>]*>)M(<\/text>)/g, '$1A<tspan font-size="70%" dy="4">y</tspan>$2'],
+        // kreisdiagramm6: the two table heads that are not plain words
+        [/<th>Anzahl<\/th>/g, '<th>Adet</th>'], [/<th>Prozent<\/th>/g, '<th>Yüzde</th>'],
     ]
 });
