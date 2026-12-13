@@ -565,7 +565,7 @@ with vmbo/mavo). nl0 owner of **os5** and **os6** (13.12.2026).
 - **Measures (lb2-3, lb3-2):** h = uur in the text, Größe = grootheid/maat, Vorsätze = voorvoegsels, Hohlmaße = liters; German school
   grades kept once (1 is the best); u, A, O, V stay (said once on lb3-2), Oberflächeninhalt = totale oppervlakte, Volumen = inhoud.
 - **Cube (wuerfelnetzos5, wuerfelbauos6):** Würfelnetz = uitslag van een kubus, Kantenmodell = ribbenmodel, Spielwürfel = dobbelsteen,
-  Bauplan = bouwplan, von vorn / von rechts = vooraanzicht / rechterzijaanzicht, os6 rule "kubusjes · inhoud · totale oppervlakte".
+  Bauplan = bouwplan; the widget words of wuerfelbauos6 are exactly those of mathe6-nl (nl-15: "van voren", "van rechts", "kubussen · inhoud · oppervlakte").
 - **Angles (lb3-1):** überstumpfer Winkel = inspringende hoek (as gy5), Scheitelpunkt = hoekpunt, Schenkel = benen.
 - Names: Lena → Lotte, Max/Tim → Thijs, Jonas → Bram, Mia → Fleur, Lisa/Ida → Noor, Ben → Bram, Paul/Tom → Daan, Ali → Cem, Familie
   Kühn → De Vries. Links to OS 6 go to mathe6-nl.
