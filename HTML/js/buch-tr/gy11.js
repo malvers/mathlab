@@ -19,6 +19,11 @@ window.BuchTR && BuchTR.add('gy11', {
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Sürüklenebilir bir noktada teğetiyle bileşke fonksiyon',
         // book tr-5 mathe13lk-tr:
         // book tr-9 mathegy11-tr:
+        // matrixprodukt (lb2): Typ (m,n) = m × n boyutu, verkettet = uyumlu; drehmatrix: Drehmatrix = döndürme matrisi
+        'Typen der Matrizen': 'Matrislerin boyutları', 'Reihenfolge': 'Sıra', 'Neue Zahlen': 'Yeni sayılar', 'nicht definiert': 'tanımsız',
+        '(2,2) · (2,2)': '(2 × 2) · (2 × 2)', '(2,3) · (3,1)': '(2 × 3) · (3 × 1)', '(2,3) · (3,2)': '(2 × 3) · (3 × 2)', '(3,3) · (3,1)': '(3 × 3) · (3 × 1)',
+        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Bir şekil, bir döndürme matrisiyle orijin etrafında döndürülüyor',
+        'Drehwinkel $\\varphi$': 'Dönme açısı $\\varphi$',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -30,6 +35,12 @@ window.BuchTR && BuchTR.add('gy11', {
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Fark oranıyla kontrol ($h = 0{,}0001$): $'],
         // book tr-5 mathe13lk-tr:
         // book tr-9 mathegy11-tr:
+        // matrixprodukt (lb2): the sentences with a type are rules (m × n)
+        ['$ ist nicht definiert.', '$ tanımsızdır.'], ['$ ergibt hier zufällig dasselbe.', '$ burada rastlantıyla aynı sonucu verir.'],
+        ['$ ergibt andere Zahlen.', '$ başka sayılar verir.'], ['Andersherum: ', 'Ters sırada: '],
+        [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' Değişme özelliği matrisler için genel olarak geçerli değildir.'],
+        // drehmatrix (lb2)
+        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Döndürme, orijin etrafında saat yönünün tersine yapılır.'],
         // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung', 'Kapak resmi: bir teğete yaklaşan kesenler, bir köke doğru ilerleyen Newton yöntemi teğetleri, bir doğrunun delip geçtiği bir düzlem ve bir binom dağılımının çubukları'],
     ],
@@ -38,5 +49,14 @@ window.BuchTR && BuchTR.add('gy11', {
         // book tr-4 mathe12lk-tr:
         // book tr-5 mathe13lk-tr:
         // book tr-9 mathegy11-tr:
+        // matrixprodukt (lb2): the type (2,3) becomes 2 × 3, rows and columns with the Turkish genitive of A and B
+        [/<p style="margin:0">\$([AB])\$ hat den Typ \$\((\d),(\d)\)\$, \$([AB])\$ den Typ \$\((\d),(\d)\)\$\. [AB] hat (\d) Spalten, [AB] aber (\d) Zeilen: Die Matrizen sind in dieser Reihenfolge nicht verkettet, das Produkt gibt es nicht\.<\/p>/g,
+            (m, p, a, b, q, c, d, sp, ze) => '<p style="margin:0">$' + p + '$ matrisi $' + a + ' \\times ' + b + '$, $' + q + '$ matrisi $' + c + ' \\times ' + d + '$ boyutunda. $' + p + '$' + (p === 'A' ? "'nın " : "'nin ") +
+                sp + ' sütunu, $' + q + '$' + (q === 'A' ? "'nın" : "'nin") + ' ise ' + ze + ' satırı var: Matrisler bu sırayla uyumlu değil, çarpım tanımsız.</p>'],
+        [/<p style="margin:0 0 6px">Typen: \$\((\d),(\d)\) \\cdot \((\d),(\d)\) = \((\d),(\d)\)\$ · Klick auf ein Feld des Ergebnisses\.<\/p>/g,
+            (m, a, b, c, d, e, f) => '<p style="margin:0 0 6px">Boyutlar: $(' + a + ' \\times ' + b + ') \\cdot (' + c + ' \\times ' + d + ') = ' + e + ' \\times ' + f + '$ · Sonucun bir hücresine tıkla.</p>'],
+        [/<p style="margin:0">Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g,
+            (m, i, p, j, q) => '<p style="margin:0">$' + p + '$' + (p === 'A' ? "'nın " : "'nin ") + i + '. satırı çarpı $' + q + '$' + (q === 'A' ? "'nın " : "'nin ") + j + '. sütunu: '],
+        [/\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, (m, a, b) => '$ çarpımı $' + a + ' \\times ' + b + '$ boyutundadır, yani bambaşka bir şeydir.'],
     ]
 });

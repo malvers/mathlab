@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 · Bölüm 2 · Matrisler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Matris gösterimi, çarpma, Gauss-Jordan yöntemi, dönmeler. Bölüm 2, etkileşimli ders kitabı Matematik · Gymnasium 11: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2 · ÖĞRENME ALANI 2 · KASIM · ARALIK</p>
+            <h1>Matrisler</h1>
+            <p class="b-hero-lead">Üç bilinmeyenli bir denklem sistemini elle çözmek hataya açıktır. Yalnızca sayılar dikdörtgen bir tabloya, bir <b>matrise</b> yazılırsa
+                ortaya her bilgisayarın uygulayabileceği bir yöntem çıkar: <b>Gauss-Jordan yöntemi</b>. Ama matrisler daha fazlasını yapar: Onlar çarpılabilir, onlarla şekiller döndürülebilir
+                ve bir fabrikadaki malzeme akışları izlenebilir. Ayrıca bir sonraki bölümde ısmarlama fonksiyonlar kurmak için onlara hemen ihtiyacın olacak.</p>
+            <div class="b-chips"><span class="b-chip">6 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">1 LAB</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["(5-x)/2","3*x-1"]' data-labels='["x + 2y = 5","3x − y = 1"]' data-lat="[-2.5,2.1]" data-x="-3.5,4" data-y="-2,5" data-pts="[[1,2]]" data-h="240" data-aria="Denklem sisteminin (1, 2) çözüm noktasında kesişen iki doğru"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>doğrusal denklem sistemlerini <b>matris gösterimiyle</b> $A \cdot \vec{x} = \vec{b}$ biçiminde yazmak</li>
+                <li>bir matrisin <b>boyutunu</b> belirtmek ve <b>uyumlu matrisleri</b> çarpmak</li>
+                <li>matrisler için <b>değişme özelliğinin</b> geçerli olmadığını örneklerle göstermek</li>
+                <li>denklem sistemlerini <b>Gauss-Jordan yöntemiyle</b> çözmek ve çözülebilirliği tanımak</li>
+                <li>matrislerle <b>dönmeler</b> ve <b>üretim zincirleri</b> hakkında bir fikir edinmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$x + y = 5$, $x - y = 1$ sistemini çöz. $x$ kaçtır?</p><div class="b-sol"><p>Topla: $2x = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">Peki $y$ kaçtır?</p><div class="b-sol"><p>$y = 5 - 3 = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">İki bilinmeyenli iki doğrusal denklemin çözümü geometrik olarak ne anlama gelir?</p><div class="b-mc"><button>iki doğrunun kesişim noktası</button><button>bir doğrunun eğimi</button><button>iki nokta arasındaki uzaklık</button></div><div class="b-sol"><p>Her denklem bir doğrudur.</p></div></div>
+            <div class="b-q" data-ans="11" data-ph="Sayı"><p class="b-q-text">$1 \cdot 3 + 2 \cdot 4$ işlemini hesapla.</p><div class="b-sol"><p>11</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">MÜSLİ FABRİKASI</div>
+            <div class="b-text"><p>Bir firma iki çeşit müsli karıştırıyor. Bir paket “Spor” için 2 kg yulaf ezmesi ve 1 kg kuruyemiş, “Meyve” için 1 kg yulaf ezmesi ve 3 kg kuruyemiş gerekiyor.</p>
+                <ul><li>10 paket Spor ve 20 paket Meyve için ne kadar yulaf ve kuruyemiş gerekir?</li><li>Bu, “tablo çarpı sütun” olarak nasıl hesaplanabilir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">YALNIZCA SAYILAR ÖNEMLİ</div>
+            <div class="b-text"><p>$x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ veriliyor.</p>
+                <ul><li>Sistemi çözün. Her adımda yalnızca sayıları yazın. Ne değişiyor, ne aynı kalıyor?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">LABORATUVARDA DENKLEM SİSTEMLERİ</div>
+            <div class="b-text"><p>İki denklemin ne zaman bir, hiç ya da sonsuz çoklukta çözümü olduğunu laboratuvarda deneyin.</p></div>
+            <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DENKLEM SİSTEMLERİ</span><span class="b-lab-what">Çözme ve çözülebilirlik</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Matrisler ve çarpımları" data-toc-k="1" data-toc-short="1 Çarpım">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Matrisler ve çarpımları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>10 paket Spor ve 20 paket Meyve için müsli fabrikasının $2 \cdot 10 + 1 \cdot 20 = 40$ kg yulafa ve $1 \cdot 10 + 3 \cdot 20 = 70$ kg kuruyemişe ihtiyacı vardır.
+                İhtiyaç tablosunun her satırı, adet sütunuyla “çarpılır”:
+                $$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 10 \\ 20 \end{pmatrix} = \begin{pmatrix} 40 \\ 70 \end{pmatrix}$$
+                Her doğrusal denklem sistemi aynı biçimde yazılabilir: $2x + y = 40$, $x + 3y = 70$ sistemi $A \cdot \vec{x} = \vec{b}$'dir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · MATRİSLER</div>
+                <div class="b-text">
+                    <p>$m \times n$ <b>boyutundaki</b> bir <b>matrisin</b> $m$ satırı ve $n$ sütunu vardır; $a_{ij}$, $i$. satır ile $j$. sütunda yer alır.</p>
+                    <p>Bir doğrusal denklem sistemi, <b>katsayılar matrisi</b> $A$ ile $A \cdot \vec{x} = \vec{b}$ biçiminde yazılır; <b>genişletilmiş katsayılar matrisi</b> $(A \,|\, \vec{b})$'dir.</p>
+                    <p><b>Çarpım:</b> $A \cdot B$ yalnızca $A$'nın sütun sayısı $B$'nin satır sayısına eşitse tanımlıdır (uyumlu matrisler). $(m \times n) \cdot (n \times k)$ çarpımı $m \times k$ boyutundadır.
+                        $c_{ij}$ elemanı “$A$'nın $i$. satırı çarpı $B$'nin $j$. sütunu”dur.</p>
+                    <p>Genel olarak $A \cdot B \neq B \cdot A$'dır. <b>Birim matris</b> $I$, $I \cdot \vec{x} = \vec{x}$ eşitliğini sağlar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Satır çarpı sütun:</b> Sol işaret parmağınla satır boyunca, sağ işaret parmağınla sütun boyunca aşağı in; eşleri çarp ve topla.</p>
+            <p class="b-note"><b>Eksik değişken:</b> $2x - z = 1$ denkleminde $y$ yoktur; matriste orada bir 0 durur.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · SATIR ÇARPI SÜTUN</div>
+        <p class="b-help" style="margin:0 0 12px">Sonucun bir hücresine tıkla: Satır ve sütun yanar, altında hesap görünür. $A \cdot B$'yi $B \cdot A$ ile karşılaştır ve farklı boyutları dene.</p>
+        <div data-widget="matrixprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · MATRİS ÇARPI VEKTÖR</div>
+            <div class="b-text"><p>$\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ çarpımını hesapla.</p></div>
+            <div class="b-sol"><p>$2 \cdot 1 + 0 \cdot 2 + 1 \cdot 3 = 5$; $1 \cdot 1 + 3 \cdot 2 + (-1) \cdot 3 = 4$.</p>
+                <p><span class="b-res">$\begin{pmatrix} 5 \\ 4 \end{pmatrix}$</span>, boyut $(2 \times 3) \cdot (3 \times 1) = 2 \times 1$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · DEĞİŞMELİ DEĞİL</div>
+            <div class="b-text"><p>$A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$. $A \cdot B$ ve $B \cdot A$'yı hesapla.</p></div>
+            <div class="b-sol"><p>$A \cdot B = \begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix}$, $B \cdot A = \begin{pmatrix} 1 & 2 \\ 3 & 7 \end{pmatrix}$.</p>
+                <p><span class="b-res">$A \cdot B \neq B \cdot A$</span>: Tek bir karşı örnek değişme özelliğini çürütür.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Matris gösterimiyle yaz: a) $x + 2y = 5$, $3x - y = 1$ &nbsp; b) $x + y + z = 6$, $2x - z = 1$, $y + 3z = 4$</p></div>
+            <div class="b-sol"><p>a) $\begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \vec{x} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}$ &nbsp; b) $\begin{pmatrix} 1 & 1 & 1 \\ 2 & 0 & -1 \\ 0 & 1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 6 \\ 1 \\ 4 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çarpım hangi boyuttadır, yoksa tanımsız mıdır? a) $(2 \times 3) \cdot (3 \times 4)$ &nbsp; b) $(3 \times 2) \cdot (3 \times 2)$ &nbsp; c) $(1 \times 3) \cdot (3 \times 1)$</p></div>
+            <div class="b-sol"><p>a) $2 \times 4$ &nbsp; b) tanımsız &nbsp; c) $1 \times 1$, tek bir sayı</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ için $A^2 = A \cdot A$'yı hesapla ve $A^n$ için tahminde bulun.</p></div>
+            <div class="b-sol"><p>$A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$; büyük olasılıkla $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$(1, 2, -1)$'in $\begin{pmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$ sistemini sağlayıp sağlamadığını kontrol et.</p></div>
+            <div class="b-sol"><p>$1 + 2 - 1 = 2$ ve $2 - 2 - 3 = -3$: evet.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>İkisi de sıfır matrisi olmayan ve $A \cdot B = 0$ eşitliğini sağlayan $2 \times 2$ boyutunda iki matris $A$ ve $B$ bul. Bu, sayılarla işlem yapmaya kıyasla ne anlama gelir?</p></div>
+            <div class="b-sol"><p>Örneğin $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$. Matrislerde sıfır çarpım kuralı geçerli değildir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="70" data-ph="kg kuruyemiş"><p class="b-q-text">Müsli fabrikası 10 Spor ve 20 Meyve için kaç kg kuruyemişe ihtiyaç duyar?</p><div class="b-sol"><p>$1 \cdot 10 + 3 \cdot 20 = 70$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="c₂₂ ="><p class="b-q-text">Örnek 2'deki $B \cdot A$'nın sağ alt elemanı nedir?</p><div class="b-sol"><p>$3 \cdot 2 + 1 \cdot 1 = 7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$(2 \times 3) \cdot (3 \times 2)$ çarpımı hangi boyuttadır?</p><div class="b-mc"><button>$3 \times 3$</button><button>$2 \times 2$</button><button>tanımsız</button></div><div class="b-sol"><p>Dıştakiler: $2 \times 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Gauss-Jordan, dönmeler, üretim zincirleri" data-toc-k="2" data-toc-short="2 Gauss-Jordan">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Gauss-Jordan yöntemi ve uygulamalar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ sistemi çözülürken yalnızca sayılar değişir. Genişletilmiş katsayılar matrisiyle:
+                $$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array}\right)$$
+                Sonunda solda birim matris, sağda çözüm durur: $x = 1$, $y = 2$, $z = 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · GAUSS-JORDAN YÖNTEMİ</div>
+                <div class="b-text">
+                    <p><b>İzin verilen satır işlemleri:</b> iki satırın yerini değiştirmek · bir satırı 0'dan farklı bir sayıyla çarpmak · bir satırın bir katını başka bir satıra eklemek.</p>
+                    <p><b>Gauss:</b> köşegenin altında sıfırlar oluşturmak (basamak biçimi). <b>Jordan:</b> üstünde de sıfırlar oluşturmak ve köşegeni 1 yapmak (solda birim matris).</p>
+                    <p><b>Çözülebilirlik:</b> $c \neq 0$ olan $(0 \; 0 \; 0 \,|\, c)$ satırı: çözüm yok · $(0 \; 0 \; 0 \,|\, 0)$ satırı ve başka çelişki yok: sonsuz çoklukta çözüm · birim matrise ulaşılabiliyor: tek çözüm.</p>
+                    <p>Orijin etrafında <b>döndürme matrisi</b>: $D = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}$, görüntü noktası $P' = D \cdot P$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesap makinesiz</b> en fazla üç bilinmeyenli ve basit sayılı sistemleri çözersin. CAS'ta indirgenmiş basamak biçimi komutu (rref) son matrisi doğrudan verir.</p>
+            <p class="b-note"><b>Sağlama:</b> Çözümü tüm başlangıç denklemlerinde yerine koy. Böylece yoldaki hesap hataları ortaya çıkar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ADIM ADIM GAUSS-JORDAN</div>
+        <p class="b-help" style="margin:0 0 12px">Kendi satır işlemlerini uygula ya da solda birim matris oluşana kadar bir sonraki adımı göster.</p>
+        <div data-widget="gauss"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · GİRİŞ ÜCRETLERİ</div>
+            <div class="b-text"><p>2 yetişkin ve 3 çocuk 31 €, 1 yetişkin ve 2 çocuk 18 € ödüyor. Biletler kaç para?</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cc|c} 2 & 3 & 31 \\ 1 & 2 & 18 \end{array}\right)$; $S_1 - 2S_2$: $(0 \; -1 \,|\, -5)$, yani $k = 5$.</p>
+                <p>Sonra $e = 18 - 10 = 8$: <span class="b-res">yetişkin 8 €, çocuk 5 €</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · 90° DÖNDÜRME</div>
+            <div class="b-text"><p>$Q(2, 1)$ noktasını $D = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ ile orijin etrafında döndür.</p></div>
+            <div class="b-sol"><p>$D \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \cdot 2 - 1 \cdot 1 \\ 1 \cdot 2 + 0 \cdot 1 \end{pmatrix}$</p>
+                <p><span class="b-res">$Q'(-1, 2)$</span>: saat yönünün tersine çeyrek dönüş ($\cos 90° = 0$, $\sin 90° = 1$).</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · MATRİSLE DÖNDÜRMEK</div>
+        <p class="b-help" style="margin:0 0 12px">Dönme açısını ayarla. Şekil $D(\varphi)$ ile orijin etrafında döndürülür, $P(3, 1)$ noktası için hesap altta görünür.</p>
+        <div data-widget="drehmatrix"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Gauss-Jordan yöntemiyle çöz: a) $2x + 3y = 12$, $4x - y = 10$ &nbsp; b) $x + y + z = 6$, $y + z = 5$, $z = 3$</p></div>
+            <div class="b-sol"><p>a) $x = 3$, $y = 2$ &nbsp; b) $x = 1$, $y = 2$, $z = 3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Sistemin kaç çözümü vardır? a) $x + y = 2$, $2x + 2y = 4$ &nbsp; b) $x + y = 2$, $2x + 2y = 5$ &nbsp; c) $(0 \; 0 \; 0 \,|\, 5)$ satırı olan son matris</p></div>
+            <div class="b-sol"><p>a) sonsuz çoklukta &nbsp; b) yok &nbsp; c) yok</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Üç sayının toplamı 14'tür. Birincisi ikincinin iki katı, üçüncüsü ikinciden 2 fazladır. Sistemi matris olarak kur ve çöz.</p></div>
+            <div class="b-sol"><p>$x - 2y = 0$, $-y + z = 2$, $x + y + z = 14$: $x = 6$, $y = 3$, $z = 5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Müsli fabrikasının 40 kg yulafı ve 70 kg kuruyemişi var. Hepsi kullanılırsa her çeşitten kaç paket üretebilir?</p></div>
+            <div class="b-sol"><p>$2x + y = 40$, $x + 3y = 70$: 10 paket Spor ve 20 paket Meyve. Bu, 1. konunun tersidir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Göster: İki kez 90° döndürmek, bir kez 180° döndürmekle aynıdır. Bunun için $D_{90°} \cdot D_{90°}$'yi hesapla.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = D_{180°}$: Her nokta orijine göre yansıtılır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="5" data-ph="€"><p class="b-q-text">Örnek 3'te bir çocuk bileti kaç paradır?</p><div class="b-sol"><p>5 €</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="z ="><p class="b-q-text">$x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ sistemini çöz. $z$ kaçtır?</p><div class="b-sol"><p>$z = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$(0 \; 0 \; 0 \,|\, 5)$ satırı ne anlama gelir?</p><div class="b-mc"><button>çözüm yok</button><button>sonsuz çoklukta çözüm</button><button>$z = 5$</button></div><div class="b-sol"><p>$0 = 5$ bir çelişkidir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$2 \cdot \begin{pmatrix} 1 & -1 \\ 0 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$ işlemini hesapla.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & -1 \\ -1 & 8 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.5. bölümle ilişkilendir:</b> $y = ax^2 + bx + c$ parabolü $(0, 1)$, $(1, 2)$ ve $(2, 5)$ noktalarından geçiyor. Denklem sistemini kur ve çöz.</p></div>
+            <div class="b-sol"><p>$c = 1$, $a + b + c = 2$, $4a + 2b + c = 5$: $a = 1$, $b = 0$, $c = 1$, yani $y = x^2 + 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>CAS, $\left(\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\ 0 & 1 & -1 & 1 \end{array}\right)$ son matrisini gösteriyor. Çözüm kümesini yaz.</p></div>
+            <div class="b-sol"><p>$z$ serbest: $x = 3 - 2z$, $y = 1 + z$, yani sonsuz çoklukta çözüm $(3 - 2t, 1 + t, t)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir firma $H_1$, $H_2$ hammaddelerinden $A_1$, $A_2$ ara ürünlerini, onlardan da bir son ürün üretiyor. $A_1$ için 2 $H_1$ ve 1 $H_2$, $A_2$ için 1 $H_1$ ve 2 $H_2$ gerekiyor; bir son ürün için 3 $A_1$ ve 1 $A_2$ gerekiyor. Bir son ürün için kaç birim hammadde gerekir?</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}$: 7 birim $H_1$ ve 5 birim $H_2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Eski Çin'de hesap çubukları" data-toc-k="X" data-toc-short="Fangcheng">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Eski Çin'de hesap çubukları</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Gauss'un adını verdiğimiz yöntem, Gauss'tan çok daha eskidir. Çin klasiği “Matematik Sanatı Üzerine Dokuz Bölüm”de (Jiuzhang suanshu) sekizinci bölümün adı
+                “Fangcheng”, yani dikdörtgen düzendir. Bu bölüm doğrusal denklem sistemleri üzerine 18 problem içerir. Hesapçılar katsayıları bambu çubuklarla bir hesap tahtasına sütunlar hâlinde dizer
+                ve bir basamak biçimi oluşana kadar sütunların katlarını birbirinden çıkarırdı: özünde yok etme yöntemi.</p>
+            <p>“Matris” sözcüğünü (Latincede rahim, “içinde bir şeyin oluştuğu yer”) ancak 1850'de İngiliz matematikçi James Joseph Sylvester ortaya attı.
+                Arkadaşı Arthur Cayley kısa süre sonra matrislerle nasıl işlem yapıldığını inceledi ve çarpımlarının değişmeli olmadığını gösterdi.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> “Dokuz Bölüm”ün tarihlendirilmesi belirsizdir; günümüze ulaşan en eski metin, Liu Hui'nin 263 yılına ait şerhidir. R. Hart, “The Chinese Roots of Linear Algebra”, Johns Hopkins University Press 2011. Sylvester için: MacTutor History of Mathematics, St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>MATRİS GÖSTERİMİ</h4><p>$A \cdot \vec{x} = \vec{b}$, genişletilmiş matris $(A \,|\, \vec{b})$.</p></div>
+        <div><p>$2x + y = 40$, $x + 3y = 70$</p></div></div>
+    <div class="b-rueck"><div><h4>ÇARPIM</h4><p>Satır çarpı sütun; $(m \times n) \cdot (n \times k) = m \times k$.</p></div>
+        <div><p>$(2 \times 3) \cdot (3 \times 1) = 2 \times 1$</p></div></div>
+    <div class="b-rueck"><div><h4>DEĞİŞMELİ DEĞİL</h4><p>Genel olarak $A \cdot B \neq B \cdot A$.</p></div>
+        <div><p>Örnek 2</p></div></div>
+    <div class="b-rueck"><div><h4>GAUSS-JORDAN</h4><p>Birim matrise kadar satır işlemleri; çelişki satırı: çözüm yok.</p></div>
+        <div><p>$(1, 2, 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>UYGULAMALAR</h4><p>Döndürme matrisi $D(\varphi)$, ara ürünler üzerinden ihtiyaç (üretim zinciri).</p></div>
+        <div><p>$D_{90°}$: $(2, 1) \to (-1, 2)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="7" data-ph="Eleman"><p class="b-q-text">$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix}$ çarpımının üst elemanını hesapla.</p><div class="b-sol"><p>$1 + 6 = 7$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$2x + 3y = 12$, $4x - y = 10$ sistemini çöz. $x$ kaçtır?</p><div class="b-sol"><p>$x = 3$, $y = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Hangi işleme izin verilmez?</p><div class="b-mc"><button>satırların yerini değiştirmek</button><button>bir satırın katını eklemek</button><button>bir satırı 0 ile çarpmak</button></div><div class="b-sol"><p>Bu durumda bir denklem kaybolur.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="20" data-ph="Paket"><p class="b-q-text">40 kg yulaf, 70 kg kuruyemiş: Kaç paket Meyve?</p><div class="b-sol"><p>20</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="H₁"><p class="b-q-text">Üretim zinciri probleminde bir son ürün için kaç birim $H_1$ gerekir?</p><div class="b-sol"><p>7</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="x′ ="><p class="b-q-text">$(2, 1)$ noktası 90° döndürülüyor. Görüntü noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$(-1, 2)$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-matrizen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">MATRİSLER</span><span class="b-lab-what">Gösterim, boyut, çarpma, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-gauss-jordan.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GAUSS-JORDAN YÖNTEMİ</span><span class="b-lab-what">Çözme ve çözülebilirlik, 20 alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Grundkurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-lgs.js"></script>
+<script src="../../js/buch-tr/lgs.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-tr/gy11.js"></script>
+</body>
+</html>
