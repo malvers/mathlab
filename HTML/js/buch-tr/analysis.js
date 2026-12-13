@@ -63,6 +63,8 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-8 mathegy12-tr:
         'Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor':
             'Kapak resmi: bir eğrinin altında yamuklarla bir alan, kırmızı ret bölgeli bir histogram, bir düzlemi kesişme açısıyla delen bir doğru ve normal vektör',
+        // integrieren (lb5-1): Stammfunktion = ilkel fonksiyon, lineare Verkettung = doğrusal bileşke
+        'Lineare Verkettung': 'Doğrusal bileşke', 'z. B. x^3/3 - 2x oder -cos(2x)/2': 'örn. x^3/3 - 2x ya da -cos(2x)/2',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -149,6 +151,9 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // integrieren (lb5-1)
+        ['Bestimme eine Stammfunktion: $f(x) = ', 'Bir ilkel fonksiyon bul: $f(x) = '],
+        ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Henüz değil. Sağlama için çözümünün türevini al. İpucu: '],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
