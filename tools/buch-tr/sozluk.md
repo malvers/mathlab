@@ -334,7 +334,42 @@ admission to a Fachhochschule, compared with the lise diploma). tr-6 owns the tr
 
 ## mathefos12-tr (FOS 12, block tr-7)
 
-Terms the book adds go here.
+Terms FOS 12 (`mathefos12-tr`, block tr-7, 13.12.2026) added; the widgets use the same words. "Fachoberschule" and
+"Fachhochschulreife" (short FHR, the written FHR exam at the end of grade 12) stay German and are explained once on the start
+page with the wording of `mathefos11-tr`. The German chapters share no text with mathe12/mathe13 (only the page frame), so
+every chapter is a new translation in the terms of tr-2, tr-3, tr-4 and tr-6.
+
+| German | Turkish |
+|---|---|
+| chapter letters: Prüfung P · Wahlbereich W | **F** (FHR sınavı; "Sınav" would clash with S) · **S** (seçmeli alan, as tr-1); the tips section of the exam chapter toc-k **İ** (ipuçları) |
+| Klausur 1–3 (chips, lab names) | yazılı 1–3 |
+| Punkt-Richtungs-Form · Zwei-Punkte-Form · Drei-Punkte-Form | nokta-doğrultu biçimi · iki nokta biçimi · üç nokta biçimi |
+| Spurpunkt $S_{xy}$, $S_x$ · Durchstoßpunkt $S$ · Spurdreieck | iz noktası $K_{xy}$, $K_x$ · kesişim (delme) noktası $K$ · iz üçgeni (as tr-3) |
+| Lotgerade · Lotfußpunkt $F$ · Spiegelpunkt $P'$ · Abstand Punkt–Ebene | dikme doğrusu · dikme ayağı $F$ · yansıma noktası $P'$ · noktanın düzleme uzaklığı (widget `lot3d`) |
+| Spitze der Pyramide $S$ · Mantelfläche | tepe köşesi $K$ · yanal alan (as tr-3) |
+| Skalarprodukt $\vec a \circ \vec b$ | $\vec a \cdot \vec b$ in the pages (the rule of vektoren.js turns the widget's `\circ`); the German note "we write ∘ like the widgets" became a note on $\vec a \cdot \vec b$ against $r \cdot \vec a$ |
+| Differenzialquotient · Differenzenquotient · h-Methode | diferansiyel bölüm / türev (fark oranının limiti) · fark oranı · h yöntemi |
+| Zahlenfolge · konvergent · divergent · Nullfolge · Toleranz | sayı dizisi · yakınsak · ıraksak · sıfıra giden dizi · tolerans |
+| Kurvendiskussion · Krümmung · linksgekrümmt / rechtsgekrümmt | fonksiyon incelemesi · bükeylik · yukarı bükey (sola kıvrılır) / aşağı bükey (sağa kıvrılır) |
+| Hochpunkt $H$ · Tiefpunkt $T$ · Wendepunkt $W$ · Sattelpunkt | $T$ · $D$ · $B$ · eyer noktası (as tr-2); the domain is then written in words ("tanım kümesi $\mathbb{R}$") where $T$ would clash |
+| Scheitel $S$ (parabola family) | tepe noktası $T$ (tr-1) |
+| Funktionenschar · Ortskurve · Steckbrief(aufgabe) | fonksiyon ailesi · yer eğrisi (as tr-3) · koşullardan fonksiyon (problemi), koşullar listesi |
+| Hauptbedingung · Nebenbedingung · Zielfunktion | ana koşul · kısıt · amaç fonksiyonu (tr-2) |
+| Diskriminante in a family ($\tfrac{a^2}{4} - 4$, p-q) | $\Delta = a^2 - 16$ (Turkish $\Delta = b^2 - 4ac$, same zero conditions) |
+| Ober- / Untersumme · orientierter Flächeninhalt | üst / alt toplam · yönlü alan |
+| gebrochenrationale Funktion · Polstelle · (hebbare) Lücke · Loch | rasyonel fonksiyon · kutup noktası · delik (kaldırılabilir süreksizlik) · delik (widget `bruchfunktion`) |
+| Zählergrad · Nennergrad · Leitkoeffizient · schiefe Asymptote | payın derecesi · paydanın derecesi · baş katsayı · eğik asimptot |
+| Produktregel · Quotientenregel | çarpım kuralı · bölüm kuralı (tr-4) |
+| Wertebereich $W$ | görüntü kümesi $G$ (tr-1); in the widget `bruchfunktion` the domain $D$ becomes $T$ (rule in analysis.js) |
+| Eulersche Zahl · natürlicher Logarithmus · Exponentenvergleich | Euler sayısı · doğal logaritma · üsleri karşılaştırma |
+| begrenztes Wachstum · Verdopplungszeit · Halbwertszeit | sınırlı büyüme · ikiye katlanma süresi · yarı ömür |
+| Verzinsung jährlich … minütlich (widget `efunktion`) | faiz işletme: yıllık, altı aylık / altı ayda bir, üç aylık / üç ayda bir, aylık, haftalık, günlük, saatlik, dakikalık |
+| Gewinnschwelle · Gewinngrenze · Gewinnmaximum · Grenzkosten | başabaş noktası · kâr sınırı · maksimum kâr · marjinal maliyet (tr-3); the letters $K$, $E$, $G$ stay |
+| abschnittsweise · Übergangsstelle · knickfrei | parçalı · birleşme noktası (tr-4) · kırıksız |
+| Bestimmtheitsmaß · interpolieren / extrapolieren | belirlilik katsayısı $R^2$ · ara / dış değer kestirimi (tr-1) |
+| Zentralprojektion · Fluchtpunkt · Horizont · Bildebene | merkezi izdüşüm · kaçış noktası · ufuk · resim düzlemi (widget `zentralprojektion`) |
+| GeoGebra CAS commands | English names as tr-1: `Derivative`, `Integral`, `Solve`, `Factor`, `Numeric`, `If`, `FitPoly`, `FitExp` |
+| WG, Handytarif, Achill, Archimedes | paylaşılan ev, cep telefonu tarifesi, Aşil, Arşimet (tr-3) |
 
 ## mathegy12-tr (GY 12, block tr-8)
 
