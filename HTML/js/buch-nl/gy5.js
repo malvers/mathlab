@@ -66,6 +66,26 @@ window.BuchNL && BuchNL.add('gy5', {
         'Ausgleichen': 'Gelijk maken', 'Neue Werte': 'Nieuwe waarden', 'Säulen mit dem Mittelwert': 'Staven met het gemiddelde',
         'Zieh die Säulen höher oder niedriger. „Ausgleichen“ verteilt alles gerecht: Jede Säule bekommt gleich viel.':
             'Sleep de staven hoger of lager. „Gelijk maken” verdeelt alles eerlijk: elke staaf krijgt evenveel.',
+        // winkel5: meten en schatten, benen, tegen de klok in; the kinds of angle are a rule below (inspringende hoek 180°-360°)
+        'Messen': 'Meten', 'Schätzen': 'Schatten', 'Modus': 'Modus', 'Deine Schätzung': 'Jouw schatting', 'Schätzung in Grad': 'Schatting in graden',
+        'Neuer Winkel': 'Nieuwe hoek', 'Bitte eine Zahl eingeben.': 'Typ een getal.', 'Ausgezeichnet': 'Uitstekend',
+        'Zieh am Ende des zweiten Schenkels. Gemessen wird gegen den Uhrzeigersinn, vom liegenden Schenkel aus.':
+            'Sleep aan het eind van het tweede been. Je meet tegen de klok in, vanaf het liggende been.',
+        'Wie groß ist dieser Winkel? Schätze, ohne zu messen, und tippe auf „Prüfen“.': 'Hoe groot is deze hoek? Schat zonder te meten en tik op „Controleren”.',
+        // winkelpaare5: overstaande hoeken, nevenhoeken, F-hoeken, Z-hoeken (mathegy6-nl, mathegy7-nl, mathegy8-nl)
+        'Scheitelwinkel': 'Overstaande hoeken', 'Nebenwinkel': 'Nevenhoeken', 'Stufenwinkel': 'F-hoeken', 'Wechselwinkel': 'Z-hoeken',
+        'Winkelpaar': 'Hoekenpaar', 'Anderes Paar': 'Ander paar', 'h kippen': 'h kantelen',
+        'Zieh am Punkt auf der Geraden s, um sie zu drehen. Mit „h kippen“ sind g und h nicht mehr parallel.':
+            'Sleep het punt op de lijn s om hem te draaien. Met „h kantelen” zijn g en h niet meer evenwijdig.',
+        'Zwei Geraden g und h, geschnitten von s': 'Twee lijnen g en h, gesneden door s',
+        // koord5: assenstelsel, roosterpunten, evenwijdig en loodrecht
+        'Geraden ein/aus': 'Lijnen aan/uit', 'Finde den Punkt': 'Zoek het punt', 'Koordinatensystem mit vier Punkten': 'Assenstelsel met vier punten',
+        'Zieh die Punkte. Sie rasten auf den Gitterpunkten ein. Erst nach rechts (x), dann nach oben (y).':
+            'Sleep de punten. Ze klikken vast op de roosterpunten. Eerst naar rechts (x), dan naar boven (y).',
+        'g ∥ h: Die Geraden sind <b>parallel</b>, sie schneiden sich nie.': 'g ∥ h: de lijnen zijn <b>evenwijdig</b>, ze snijden elkaar nooit.',
+        'g ⊥ h: Die Geraden stehen <b>senkrecht</b> aufeinander.': 'g ⊥ h: de lijnen staan <b>loodrecht</b> op elkaar.',
+        'g und h sind weder parallel noch senkrecht. Versuche, sie parallel oder senkrecht zu stellen.':
+            'g en h zijn niet evenwijdig en ook niet loodrecht. Probeer ze evenwijdig of loodrecht te zetten.',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs gy5/*)
@@ -96,6 +116,21 @@ window.BuchNL && BuchNL.add('gy5', {
         // mittel5
         ['Mittelwert', 'Gemiddelde'], ['Summe: ', 'Som: '], ['Geteilt durch die Anzahl: ', 'Gedeeld door het aantal: '],
         ['Was über der Linie war (gestrichelt grau), füllt genau die Lücken (gelb).', 'Wat boven de lijn uitstak (grijs gestippeld), vult precies de gaten (geel).'],
+        // winkel5
+        ['Deine Schätzung: ', 'Jouw schatting: '],
+        // winkelpaare5: the rule under the picture
+        ['Scheitelwinkel liegen sich am selben Schnittpunkt gegenüber. Sie sind <b>immer gleich groß</b>.',
+            'Overstaande hoeken liggen bij hetzelfde snijpunt tegenover elkaar. Ze zijn <b>altijd even groot</b>.'],
+        ['Nebenwinkel liegen am selben Schnittpunkt nebeneinander und bilden zusammen einen gestreckten Winkel: Sie ergänzen sich <b>immer zu 180°</b>.',
+            'Nevenhoeken liggen bij hetzelfde snijpunt naast elkaar en vormen samen een gestrekte hoek: samen zijn ze <b>altijd 180°</b>.'],
+        ['Stufenwinkel liegen an verschiedenen Schnittpunkten auf derselben Seite von s und derselben Seite der Geraden. ',
+            'F-hoeken liggen bij verschillende snijpunten aan dezelfde kant van s en aan dezelfde kant van de lijnen. '],
+        ['Wechselwinkel liegen an verschiedenen Schnittpunkten auf verschiedenen Seiten von s und zwischen den Geraden. ',
+            'Z-hoeken liggen bij verschillende snijpunten aan verschillende kanten van s en tussen de lijnen. '],
+        ['An <b>parallelen</b> Geraden sind sie <b>gleich groß</b>.', 'Bij <b>evenwijdige</b> lijnen zijn ze <b>even groot</b>.'],
+        ['Weil g und h <b>nicht parallel</b> sind, sind sie verschieden groß.', 'Omdat g en h <b>niet evenwijdig</b> zijn, zijn ze niet even groot.'],
+        // koord5
+        ['Getroffen! A liegt auf ', 'Raak! A ligt op '], ['<b>Aufgabe:</b> Zieh A auf den Punkt ', '<b>Opdracht:</b> sleep A naar het punt '],
     ],
     rule: [
         // nl0: notation of the module, for every book
@@ -132,6 +167,9 @@ window.BuchNL && BuchNL.add('gy5', {
         // × for the product in the plain text of the widgets (Dutch primary school and brugklas, as the geometrie rule for
         // \cdot): "2 · 3 · 5", "4 · (a + b + c)"; a dot between a number and a capital letter stays (the Roman line "M = 1000 · D = 500")
         [/(\d|\)) · (?=[\d(])/g, '$1 × '],
+        // points in the plain text of the widgets (koord5, spiegel5): A(2 | 1) → A(2, 1), with a decimal comma A(1,5; 2), as Dutch
+        // schools write them (the TeX points $P(2 \mid 3)$ are the rule of js/buch-nl.js)
+        [/\(([-−]?\d+(?:,\d+)?) \| ([-−]?\d+(?:,\d+)?)\)/g, (m, x, y) => '(' + x + (/,/.test(x + y) ? '; ' : ', ') + y + ')'],
         // book nl-14 mathe5-nl:
         // book nl-15 mathe6-nl:
         // book nl-21 mathegy5-nl:
@@ -167,5 +205,24 @@ window.BuchNL && BuchNL.add('gy5', {
         [/Auf denselben Nenner (\d+) gebracht: /, 'Gelijknamig gemaakt, met noemer $1: '],
         // komma5: × on the multiplication buttons ("· 10"); the line "24,5 · 10 =" gets its × from the nl0 rule
         [/(<button type="button" class="b-btn" data-o="m" data-k="\d+">)· /g, '$1× '],
+        // winkel5: the kinds of angle (scherpe, rechte, stompe, gestrekte, inspringende, volle hoek; nulhoek)
+        ...(() => {
+            const K = { 'Nullwinkel': 'nulhoek', 'spitzer Winkel': 'scherpe hoek', 'rechter Winkel': 'rechte hoek', 'stumpfer Winkel': 'stompe hoek',
+                'gestreckter Winkel': 'gestrekte hoek', 'überstumpfer Winkel': 'inspringende hoek', 'Vollwinkel': 'volle hoek' };
+            const KS = Object.keys(K).join('|');
+            return [
+                [new RegExp('<p>Ein <b>(' + KS + ')</b>(: )?'), (m, k, c) => '<p>Een <b>' + K[k] + '</b>' + (c ? ': ' : '')],
+                [new RegExp('Es ist ein (' + KS + ')\\.'), (m, k) => 'Het is een ' + K[k] + '.'],
+            ];
+        })(),
+        [/Tipp zum Messen: Miss den Rest bis zum Vollwinkel, (\d+)°, und rechne 360° − (\d+)°\./,
+            'Tip voor het meten: meet wat er tot de volle hoek ontbreekt, $1°, en reken 360° − $2°.'],
+        [/, nur (\d+)° daneben!/, ', maar $1° ernaast!'], [/Gut, (\d+)° daneben\./, 'Goed, $1° ernaast.'],
+        [/(\d+)° daneben\. Vergleiche mit 90° und 180°: Wo liegt der Winkel dazwischen\?/, '$1° ernaast. Vergelijk met 90° en 180°: waar ligt de hoek daartussen?'],
+        [/^Winkel von (\d+) Grad$/, 'Hoek van $1 graden'],
+        // winkelpaare5: "g und h sind (nicht) parallel."
+        [/g und h sind (nicht )?parallel\./g, (m, n) => 'g en h zijn ' + (n ? 'niet evenwijdig.' : 'evenwijdig.')],
+        // koord5
+        [/<\/span> geht durch A und B, (<span[^>]*>h<\/span>) durch C und D\./, '</span> gaat door A en B, $1 door C en D.'],
     ]
 });
