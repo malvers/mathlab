@@ -18,6 +18,8 @@ window.BuchNL && BuchNL.add('os7', {
         'Kapital $K$': 'Kapitaal $K$', 'Tage $t$': 'Dagen $t$', 'Jahr': 'Jaar', 'Tage': 'dagen', 'Tag': 'dag',
         // quadrantos7
         'keine': 'geen', 'nur P': 'alleen P', 'an der x-Achse': 'in de x-as', 'an der y-Achse': 'in de y-as', 'am Ursprung': 'in de oorsprong', 'Spiegeln': 'Spiegelen',
+        // dichteos7 ('Stoff', 'Länge $a$', 'Breite $b$' are in gy7 and gleichungen)
+        'Holz': 'Hout', 'Fichtenholz': 'Vurenhout', 'Eis': 'IJs', 'Aluminium': 'Aluminium', 'Eisen': 'IJzer', 'Gold': 'Goud', 'Höhe $c$': 'Hoogte $c$',
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os7/*)
@@ -37,6 +39,14 @@ window.BuchNL && BuchNL.add('os7', {
         ['An der y-Achse ändert die x-Koordinate ihr Vorzeichen.', 'Bij spiegelen in de y-as krijgt de x-coördinaat het andere toestandsteken.'],
         ['Am Ursprung ändern beide Koordinaten ihr Vorzeichen.', 'Bij spiegelen in de oorsprong krijgen beide coördinaten het andere toestandsteken.'],
         ['Ziehe P. Zuerst kommt die x-Koordinate (nach rechts oder links), dann die y-Koordinate (nach oben oder unten).', 'Sleep P. Eerst komt de x-coördinaat (naar rechts of naar links), dan de y-coördinaat (naar boven of naar beneden).'],
+        // dichteos7
+        ['Quader aus Holz, ', 'Balk van hout, '], ['Quader aus Eis, ', 'Balk van ijs, '], ['Quader aus Aluminium, ', 'Balk van aluminium, '],
+        ['Quader aus Eisen, ', 'Balk van ijzer, '], ['Quader aus Gold, ', 'Balk van goud, '], [' cm mal ', ' cm bij '],
+        ['Volumen: $V', 'Inhoud: $V'], ['Masse: $m', 'Massa: $m'],
+        ['Dichte von Fichtenholz: $', 'Dichtheid van vurenhout: $'], ['Dichte von Eis: $', 'Dichtheid van ijs: $'], ['Dichte von Aluminium: $', 'Dichtheid van aluminium: $'],
+        ['Dichte von Eisen: $', 'Dichtheid van ijzer: $'], ['Dichte von Gold: $', 'Dichtheid van goud: $'],
+        ['Die Dichte ist kleiner als die von Wasser ($1', 'De dichtheid is kleiner dan die van water ($1'], ['Die Dichte ist größer als die von Wasser ($1', 'De dichtheid is groter dan die van water ($1'],
+        ['$): Der Körper schwimmt.', '$): het voorwerp drijft.'], ['$): Der Körper geht unter.', '$): het voorwerp zinkt.'],
     ],
     rule: [
         // nl0: notation of the module, for every book
