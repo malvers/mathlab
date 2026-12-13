@@ -13,11 +13,18 @@
 window.BuchNL && BuchNL.add('os10', {
     word: {
         // nl0: the helpers of the module (outside every widget; check.mjs os10/*)
+        // the materials of stumpfos10 and the four social insurances of lohnos10 (the German payslip, said on lb4-1)
+        'Holz': 'Hout', 'Beton': 'Beton', 'Stahl': 'Staal',
+        'Rentenversicherung': 'Pensioenverzekering', 'Krankenversicherung': 'Ziektekostenverzekering', 'Pflegeversicherung': 'Verzekering langdurige zorg',
+        'Arbeitslosen\u00adversicherung': 'Werkloosheids\u00adverzekering',
         // book nl-19 mathe10-nl:
     },
     phrase: [
         // nl0: the helpers of the module (outside every widget; check.mjs os10/*)
         // book nl-19 mathe10-nl:
+        // titelbildos10 (the die of chapter 3: dobbelsteen)
+        ['Titelbild: ein Dreieck mit den Winkeln α, β und γ, eine Sinuskurve, eine Exponentialkurve, ein Kegelstumpf und ein Würfel',
+            'Omslag: een driehoek met de hoeken α, β en γ, een sinusgrafiek, een exponentiële grafiek, een afgeknotte kegel en een dobbelsteen'],
     ],
     rule: [
         // nl0: notation of the module, for every book
