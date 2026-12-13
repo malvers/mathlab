@@ -41,6 +41,8 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // kreuzprodukt (lb7-1): Vektorprodukt = vektörel çarpım
+        'zwei Vektoren': 'iki vektör', 'Dachfläche': 'Çatı yüzeyi', 'in der x-y-Ebene': 'x-y düzleminde', 'Dreieck': 'Üçgen', 'Welche Fläche?': 'Hangi alan?',
         // book tr-9 mathegy11-tr:
     },
     phrase: [
@@ -98,6 +100,10 @@ window.BuchTR && BuchTR.add('vektoren', {
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // kreuzprodukt
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.', '$\\vec{u}$ ve $\\vec{v}$ paraleldir: Vektörel çarpım sıfır vektörüdür, bir alan germezler.'],
+        ['Probe: $(\\vec{u} \\times \\vec{v})', 'Sağlama: $(\\vec{u} \\times \\vec{v})'], ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: Vektörel çarpım iki vektöre de diktir'],
+        [' (im Bild verkürzt gezeichnet)', ' (resimde kısaltılarak çizildi)'], ['Dreieck: $A = ', 'Üçgen: $A = '], ['Parallelogramm: $A = ', 'Paralelkenar: $A = '], [' Flächeneinheiten', ' birim kare'],
         // book tr-9 mathegy11-tr:
     ],
     rule: [
