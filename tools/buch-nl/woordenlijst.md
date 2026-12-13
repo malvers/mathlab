@@ -550,7 +550,36 @@ Terms the book adds go here.
 
 ## mathe7-nl (OS 7, block nl-16)
 
-Terms the book adds go here.
+Set by Tinbergen (nl-16, 13.12.2026). Lower secondary as mathegy6/7/8-nl: × for the product in the pages and widgets, ":" for division,
+points `P(3, -2)` / `(0,5; 0,5)`, sets with commas `\{2, 4, 6\}`, percent `30%`, money `€ 4,50` (after a formula „euro”). "Oberschule" and
+"Realschule" stay German; the start page explains the Realschule-leerweg once (Realschulabschluss after klas 10, compared with the vmbo
+theoretische leerweg / the former mavo). nl0 owner of **os7** (its helpers are empty: every os7 string is a widget string in nl-16);
+what OS 7 needs of os6 (tangramos6) stands in the nl-16 block of os6.js.
+
+- **Percent (lb1-1, lb1-2):** as mathegy7-nl: geheel $G$, deel $W$, percentage $p\%$ (letters said once), verhoudingstabel (Dreisatz),
+  handige percentages (bequeme Prozentsätze), toename / afname met … tot (vermehrter / verminderter Grundwert), groeifactor (Faktor),
+  korting, betalingskorting (Skonto), btw exclusief / inclusief (netto / brutto; German 19% / 7% stay, NL 21% / 9% named once).
+- **Interest (lb1-2):** rente, kapitaal $K$, rentepercentage $p\%$, rente $Z$ (letters K, Z said once), rente per jaar / per dag,
+  rentejaar van 360 dagen (Zinsjahr), samengestelde interest / rente op rente, vuistregel van 72, rood staan (Dispokredit), afbetaling.
+  Spreadsheet formulas keep the comma `=B2*1,03`.
+- **Chance (lb2):** kansexperiment, uitkomst, uitkomstenruimte $\Omega$, gebeurtenis $E$, experiment van Laplace, complementaire gebeurtenis,
+  lijst met waarnemingen (Urliste), turven / turflijst, absolute / relatieve frequentie $H$, $h$, simuleren, punaise (Reißzwecke),
+  legosteentje, dubbel (Pasch); coin K/M (kop/munt), `=ASELECTTUSSEN(1;6)`. The letter task MATHEMATIK became WISKUNDIG (answers recomputed: 2/9, 1/3).
+- **Rational numbers (lb3-1, lb3-2):** as mathegy7-nl (tegengestelde, absolute waarde, toestandsteken, getalverzamelingen, kwadrant I–IV,
+  „in kwadrant II”), tekenregels, wissel- / schakel- / verdeeleigenschap, volgorde van de bewerkingen, rekenmuur (Zahlenmauer),
+  permanentieprincipe (Hankel).
+- **Equations (lb3-3):** uitdrukking (Term), waarde van een uitdrukking (Termwert), variabele, balansmethode, controle,
+  verhoudingsvergelijking, formule omwerken / vrijmaken, keerteken (Malpunkt); $u$ stays for the omtrek (said once).
+- **Quadrilaterals (lb4-1):** huis van de vierhoeken, trapezium, parallellogram, ruit, vlieger, gelijkbenig trapezium, schets,
+  constructiebeschrijving, hoekensom, binnenhoek, gelijk van oppervlakte / gelijk door verdelen (inhalts- / zerlegungsgleich),
+  stelling van Pick ($I$ binnenin, $R$ op de rand fit Dutch); basis $g$ and $u$ stay (said once).
+- **Prisms (lb4-2):** as mathegy6/7-nl (scheve projectie, aanzichten, uitslag, mantel, grondvlak/bovenvlak, G M O u said once),
+  hoekpunten / ribben / vlakken, dichtheid $\varrho$, massa, holle ruimtefiguur, inhoud van het huis (umbauter Raum), statiegeldpot.
+- **Tilings (wb):** Parkett / Parkettierung = **vlakvulling** (Escher's own Dutch word), regelmatige / Escher-tegel = eschertegel, sjabloon,
+  verschuiving / draaiing; parkettos7 writes „Vlakvulling”, „In één hoekpunt: …”.
+- Names: Mia → Fleur, Tom → Daan, Lena / Lisa → Lotte, Tim / Jonas → Thijs, Paul → Bram, Sara → Noor; Ali stays.
+- Labs: VEELHOEKLAB (winkelsumme), HOEKENPUZZEL (winkelpuzzle), RUIMTEFIGUREN (koerper), PRINCIPE VAN CAVALIERI, GETALLENPUZZEL
+  (logikspiel), BORD VAN GALTON, HET DOBBELSPEL, ASSENSTELSEL, DOCPAD – all „(in het Duits)”.
 
 ## mathe8-nl (OS 8, block nl-17)
 
