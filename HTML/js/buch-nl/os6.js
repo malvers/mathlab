@@ -73,9 +73,7 @@ window.BuchNL && BuchNL.add('os6', {
         // book nl-16 mathe7-nl:
         // tangramos6
         ['Genauso groß: ', 'Even groot: '], [' (hell markiert).', ' (licht gemarkeerd).'],
-        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: zeven stukken in een vierkant'], ['Anteil am Quadrat: $', 'Deel van het vierkant: $'],
-        ['Ist das Quadrat 4 cm × 4 cm groß, hat das Teil $', 'Is het vierkant 4 cm × 4 cm, dan heeft het stuk $'],
-        ['Tippe auf ein Teil. Alle sieben zusammen ergeben das ganze Quadrat: $', 'Tik op een stuk. Alle zeven samen vormen het hele vierkant: $'],
+        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: zeven stukken in een vierkant'],
     ],
     rule: [
         // nl0: notation of the module, for every book
