@@ -130,6 +130,22 @@ window.BuchTR && BuchTR.add('gy6', {
         'Dreieck aus drei Stäben': 'Üç çubuktan bir üçgen', 'Die Stäbe ergeben kein Dreieck': 'Çubuklar bir üçgen oluşturmuyor',
         // linien6 (Turkish letters: O for the centre of the circumscribed circle, G for the centroid; rules below)
         'Mittelsenkrechten': 'Kenar orta dikmeler', 'Winkelhalbierende': 'Açıortaylar', 'Höhen': 'Yükseklikler', 'Seitenhalbierende': 'Kenarortaylar', 'Linien': 'Doğrular',
+        // flaeche6: deltoid for the German Drachenviereck; g (taban) and h (yükseklik) stay, as the picture draws them
+        'Parallelogramm': 'Paralelkenar', 'Trapez': 'Yamuk', 'Drachenviereck': 'Deltoid', 'Figur': 'Şekil',
+        'Grundseite $g$': 'Taban $g$', 'Höhe $h$': 'Yükseklik $h$', 'Diagonale $e$': 'Köşegen $e$', 'Diagonale $f$': 'Köşegen $f$',
+        'Zerlegen und verschieben': 'Parçala ve kaydır',
+        // vierecke6 ("gleichschenkliges" / "Trapez" in two lines: "ikizkenar yamuk" keeps the order; the sentence is a rule below)
+        'Quadrat': 'Kare', 'Rechteck': 'Dikdörtgen', 'Raute': 'Eşkenar dörtgen', 'Viereck': 'Dörtgen', 'gleichschenkliges': 'ikizkenar',
+        'gleichschenkliges Trapez': 'İkizkenar yamuk', 'Haus der Vierecke': 'Dörtgenler evi',
+        'parallele Seiten': 'paralel kenarlar', 'gleich lange Seiten': 'eşit kenarlar', 'rechte Winkel': 'dik açılar', 'Symmetrieachsen': 'simetri eksenleri',
+        'Diagonalen halbieren sich': 'köşegenler birbirini ortalar', 'Diagonalen senkrecht': 'köşegenler dik', 'Diagonalen gleich lang': 'köşegenler eşit',
+        '2 Paare': '2 çift', '1 Paar': '1 çift', 'alle vier': 'dördü de', 'je zwei gegenüber': 'karşılıklı ikişer', 'keine nötig': 'gerekmez',
+        'keins nötig': 'gerekmez', 'die beiden Schenkel': 'iki yan kenar', 'je zwei benachbarte': 'komşu ikişer',
+        'nur eine die andere': 'yalnızca biri diğerini', 'mindestens 1': 'en az 1', 'ja': 'evet', 'nein': 'hayır',
+        'Das <b>Viereck</b> steht ganz unten: Es braucht nur vier Ecken und vier Seiten, sonst nichts.':
+            '<b>Dörtgen</b> en alttadır: Yalnızca dört köşeye ve dört kenara ihtiyacı vardır, başka hiçbir şeye.',
+        'Tipp auf ein Viereck im Haus. Was weiter unten steht, ist allgemeiner, was weiter oben steht, hat mehr Eigenschaften.':
+            'Evdeki bir dörtgene dokun. Aşağıda olan daha geneldir, yukarıda olanın daha çok özelliği vardır.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -237,6 +253,13 @@ window.BuchTR && BuchTR.add('gy6', {
         [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' Dik üçgende $H$, dik açının bulunduğu köşedir.'],
         ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
             'Kenarortay bir köşeyi karşı kenarın orta noktasıyla birleştirir. Kesişim noktaları $G$ ağırlık merkezidir: Kartondan bir üçgen orada bir iğne ucunda dengede durur.'],
+        // flaeche6: the picture's name and the four explanations
+        [': zerlegen und verschieben', ': parçala ve kaydır'],
+        ['Parallelogramm: ', 'Paralelkenar: '], ['Dreieck: ', 'Üçgen: '], ['Trapez: ', 'Yamuk: '], ['Drachenviereck: ', 'Deltoid: '],
+        ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.', 'Kesilen üçgen sağa kayar. Paralelkenar, tabanı ve yüksekliği aynı olan bir dikdörtgene dönüşür.'],
+        ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.', 'Üçgenin bir kopyası bir kenarın orta noktası etrafında döner. İkisi birlikte bir paralelkenar oluşturur. Üçgen bunun yarısıdır.'],
+        ['Eine Kopie des Trapezes dreht sich um die Mitte eines Schenkels. Zusammen ergeben beide ein Parallelogramm mit der Grundseite $a + c$.', 'Yamuğun bir kopyası bir yan kenarın orta noktası etrafında döner. İkisi birlikte tabanı $a + c$ olan bir paralelkenar oluşturur.'],
+        ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.', 'Deltoiddeki dört üçgen dışarı doğru açılır. İki köşegenden oluşan dikdörtgenin tam yarısını doldururlar.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -288,5 +311,15 @@ window.BuchTR && BuchTR.add('gy6', {
         // seitenwinkel6: the largest angle lies opposite the longest side
         [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
             (m, s1, w, s2) => '<span class="g-lam">En uzun kenar $' + s1 + '$</span> karşısında <span class="g-lam">en büyük açı $' + w + '$</span>, <span class="g-cy">en kısa kenar $' + s2 + '$</span> karşısında en küçük açı bulunur. '],
+        // vierecke6: "Jedes <b>Quadrat</b> ist auch ein Rechteck, eine Raute, …" → "Her <b>kare</b> aynı zamanda bir dikdörtgen, … ve bir dörtgendir."
+        [/Jede[s]? <b>([^<]+)<\/b> ist auch ([^<]+)\.<\/p>/g, (m, s, list) => {
+            const N = { 'Quadrat': 'kare', 'Rechteck': 'dikdörtgen', 'Raute': 'eşkenar dörtgen', 'Parallelogramm': 'paralelkenar',
+                'gleichschenkliges Trapez': 'ikizkenar yamuk', 'gleichschenklige Trapez': 'ikizkenar yamuk', 'Drachenviereck': 'deltoid', 'Trapez': 'yamuk', 'Viereck': 'dörtgen' };
+            // the copula -dir/-dır/-dur/-dür (-tir … after a voiceless consonant) on the last noun
+            const cop = w => w + (/[çfhkpsşt]$/.test(w) ? 't' : 'd') + ({ a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' })[(w.match(/[aeıioöuü](?=[^aeıioöuü]*$)/) || ['e'])[0]] + 'r';
+            const L = list.split(', ').map(x => { const k = x.replace(/^eine?s? /, ''); return 'bir ' + (N[k] || k); });
+            L[L.length - 1] = cop(L[L.length - 1]);
+            return 'Her <b>' + (N[s] || s) + '</b> aynı zamanda ' + (L.length > 1 ? L.slice(0, -1).join(', ') + ' ve ' + L[L.length - 1] : L[0]) + '.</p>';
+        }],
     ]
 });
