@@ -46,7 +46,9 @@ window.BuchTR && BuchTR.add('bgy13lk', {
         ['$. Mit wachsendem $n$ werden die Spalten von $P^n$ gleich: Sie nähern sich der <b>Grenzmatrix</b>, deren Spalten alle der <b>Fixvektor</b> sind.',
             '$. $n$ büyüdükçe $P^n$ matrisinin sütunları birbirine eşitlenir: Tüm sütunları <b>sabit vektör</b> olan <b>limit matrise</b> yaklaşırlar.'],
         ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', '$P \\cdot \\vec{v} = \\vec{v}$ ve $v_1 + v_2 + v_3 = 1$ koşullarından sabit vektör: $\\vec{v} \\approx '],
-        ['$. Langfristig: ', '$. Uzun vadede müşterilerin '], [' der Kundschaft, egal wie es anfing.', ', başlangıç nasıl olursa olsun.'],
+        ['$. Langfristig: ', '$. Uzun vadeli müşteri dağılımı: '], [' der Kundschaft, egal wie es anfing.', '; başlangıç nasıl olursa olsun.'],
+        // uebergang: the class names inside the lists "(Eier 800, Larven 200, Käfer 50)" and "Anbieter A 42,1 %"
+        ['(Eier ', '(yumurta '], [', Larven ', ', larva '], [', Käfer ', ', böcek '], ['Anbieter A ', 'Firma A '], ['Anbieter B ', 'Firma B '], ['Anbieter C ', 'Firma C '],
         // leontief (wp2-2): Endnachfrage = nihai talep, Markt = pazar, ME = birim
         ['Endnachfrage Landwirtschaft ', 'Tarım için nihai talep '], ['Endnachfrage Industrie ', 'Sanayi için nihai talep '],
         ['Endnachfrage Dienstleistung ', 'Hizmet için nihai talep '], ['Endnachfrage ', 'Nihai talep '],
