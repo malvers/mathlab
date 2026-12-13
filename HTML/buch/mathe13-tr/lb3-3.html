@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik 13 · Bölüm 3.3 · Alanlar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Grafik ile x ekseni arasında, iki grafik arasında. Bölüm 3.3, etkileşimli ders kitabı Matematik · Berufliches Gymnasium 13: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 3.3 · ÖĞRENME ALANI 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 3.3 · ÖĞRENME ALANI 3 · EYLÜL SONU · EKİM</p>
+            <h1>Alanlar</h1>
+            <p class="b-hero-lead">Grafik büyük bir alan sınırlasa bile bir integral 0 olabilir. Çünkü $x$ ekseninin altında alan negatif sayılır.
+                Gerçek bir <b>alan</b> arayan, kökleri kullanarak parçalara ayırmalıdır. <b>İki eğri arasındaki</b> alanı arayan da onların kesişim yerlerine ihtiyaç duyar.
+                Bu iki fikirle, geometri formülleriyle asla bulunamayacak alanları hesaplarsın.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">CAS İLE VE CAS'SIZ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-(x^2)+4","x+2"]' data-labels='["f","g"]' data-lat="[1.6,-3]" data-pts="[[-2,0],[1,3]]" data-x="-3.5,2.5" data-y="-2,5" data-h="240" data-aria="Parabol ile doğru arasındaki alan"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>grafik ile $x$ ekseni arasındaki alanları, eksenin <b>altında</b> olanları da hesaplamak</li>
+                <li><b>köklerde parçalara ayırmak</b> ve mutlak değerleri toplamak</li>
+                <li><b>iki grafik arasındaki</b> alanları fark fonksiyonu ve kesişim yerleri yardımıyla hesaplamak</li>
+                <li>uygulama problemlerini CAS ile çözmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x^2 - 4 = 0$ denkleminin iki çözümü var. Pozitif olanı yaz.</p><div class="b-sol"><p>$x = \pm 2$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">$y = x^2$ ve $y = x$, $x > 0$ olan hangi yerde kesişir?</p><div class="b-sol"><p>$x^2 = x \Rightarrow x(x - 1) = 0$, yani $x = 1$ (ve $x = 0$)</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="Değer"><p class="b-q-text">$\int_0^2 (x^3 - 4x)\,\mathrm{d}x$ integralini hesapla.</p><div class="b-sol"><p>$\Big[\tfrac14 x^4 - 2x^2\Big]_0^2 = 4 - 8 = -4$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Mutlak değer"><p class="b-q-text">$|-4|$ kaçtır?</p><div class="b-sol"><p>4</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">SIFIR AMA HİÇ DEĞİL</div>
+            <div class="b-text"><p>$\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x$ integralini hesaplayın ve grafiği çizin.</p>
+                <ul><li>İntegral 0. Sınırlanan alan da 0 mı?</li><li>Gerçek alanı nasıl bulursunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">YAPRAK</div>
+            <div class="b-text"><p>$y = x^2$ ve $y = \sqrt{x}$ grafikleri 0 ile 1 arasında yaprak biçiminde bir alan sınırlar.</p>
+                <ul><li>Alanı kareleri sayarak tahmin edin.</li><li>Bu alan iki integralle nasıl hesaplanabilir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">TÜNEL</div>
+            <div class="b-text"><p>Bir tünelin kesiti, zeminin üstünde $f(x) = -0{,}25x^2 + 4$ (m cinsinden) ile tanımlanıyor.</p>
+                <ul><li>Tünel ne kadar geniş ve ne kadar yüksek?</li><li>Kesiti kaç metrekaredir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Grafik ve x ekseni" data-toc-k="1" data-toc-short="1 x ekseni">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Grafik ile $x$ ekseni arasındaki alan</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\int_{-1}^{2} (x^2 - 1)\,\mathrm{d}x = 0$. Ama $-1$ ile $1$ arasında grafik eksenin altında, $1$ ile $2$ arasında üstündedir. İki parça alan birbirini tam olarak götürür.</p></div></div>
+            <div class="b-text"><p>Ayrı ayrı hesaplanırsa: $\int_{-1}^{1} (x^2 - 1)\,\mathrm{d}x = -\tfrac43$ ve $\int_{1}^{2} (x^2 - 1)\,\mathrm{d}x = \tfrac43$. Alan $\tfrac43 + \tfrac43 = \tfrac83$'tür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · x EKSENİYLE ALAN</div>
+                <div class="b-text">
+                    <p><b>1.</b> $f$'nin $[a, b]$ aralığındaki köklerini bul.</p>
+                    <p><b>2.</b> Komşu kökler (ve sınırlar) arasında ayrı ayrı integral al.</p>
+                    <p><b>3.</b> Parça integrallerin <b>mutlak değerlerini</b> topla: $A = \left|\int_a^{x_1} f\,\mathrm{d}x\right| + \left|\int_{x_1}^{b} f\,\mathrm{d}x\right| + \ldots$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Simetri yardım eder:</b> Orijine göre simetrik grafiklerde soldaki ve sağdaki parça alanlar eşittir, $y$ eksenine göre simetrik olanlarda da.</p>
+            <p class="b-note"><b>Sınırlar verilmemişse:</b> “Grafiğin $x$ ekseniyle sınırladığı alan” kökler arasındaki alan demektir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İNTEGRAL VE ALAN</div>
+        <p class="b-help" style="margin:0 0 12px">Sınırları bir kökün öbür tarafına sürükle ve integrali alanla karşılaştır.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ EŞİT PARÇA</div>
+            <div class="b-text"><p>$f(x) = x^3 - 4x$, $x$ ekseniyle hangi alanı sınırlar?</p></div>
+            <div class="b-sol"><p>Kökler $-2$, $0$, $2$. $\int_0^2 (x^3 - 4x)\,\mathrm{d}x = -4$, simetriden $\int_{-2}^0 = 4$. <span class="b-res">$A = 4 + 4 = 8$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · TÜNEL</div>
+            <div class="b-text"><p>$f(x) = -0{,}25x^2 + 4$ tünelinin kesiti ne kadardır?</p></div>
+            <div class="b-sol"><p>Kökler $\pm 4$: 8 m geniş, 4 m yüksek. $A = \int_{-4}^{4} (-0{,}25x^2 + 4)\,\mathrm{d}x = \Big[-\tfrac{1}{12}x^3 + 4x\Big]_{-4}^{4} = \tfrac{32}{3} + \tfrac{32}{3} \approx 21{,}3$ m².</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Grafik ile $x$ ekseni arasındaki alanı hesapla: a) $f(x) = -x^2 + 4$ &nbsp; b) $f(x) = x^2 - 4$</p></div>
+            <div class="b-sol"><p>a) $\int_{-2}^{2} (-x^2 + 4)\,\mathrm{d}x = \tfrac{32}{3} \approx 10{,}67$ &nbsp; b) Yansıması, alan aynı: $\tfrac{32}{3}$ (integral $-\tfrac{32}{3}$'tür).</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = \sin x$ fonksiyonunun $[0, 2\pi]$ aralığında $x$ ekseniyle sınırladığı alanı hesapla.</p></div>
+            <div class="b-sol"><p>$\pi$'de kök: $\int_0^{\pi} \sin x\,\mathrm{d}x = 2$, $\int_{\pi}^{2\pi} \sin x\,\mathrm{d}x = -2$. $A = 4$ (integral 0'dır).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^3 - x$ fonksiyonunun $x$ ekseniyle sınırladığı alanı hesapla.</p></div>
+            <div class="b-sol"><p>Kökler $-1$, $0$, $1$. $\int_0^1 (x^3 - x)\,\mathrm{d}x = -\tfrac14$, simetrik: $A = 2 \cdot \tfrac14 = \tfrac12$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Hangi $a > 0$ için $f(x) = -x^2 + a^2$, $x$ ekseniyle 36 birimkarelik bir alan sınırlar?</p></div>
+            <div class="b-sol"><p>$A = \int_{-a}^{a} (a^2 - x^2)\,\mathrm{d}x = 2a^3 - \tfrac23 a^3 = \tfrac43 a^3 = 36 \Rightarrow a^3 = 27 \Rightarrow a = 3$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">$f(x) = x^2 - 1$ ile $x$ ekseni arasında, $[-1, 2]$ aralığındaki alan?</p><div class="b-sol"><p>$\tfrac43 + \tfrac43 = \tfrac83$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="A ="><p class="b-q-text">$[0, 2\pi]$ aralığında $\sin x$'in altındaki alan (mutlak değerlerle)?</p><div class="b-sol"><p>$2 + 2 = 4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="İki grafik arasında" data-toc-k="2" data-toc-short="2 İki grafik">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>İki grafik arasındaki alan</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = -x^2 + 4$ parabolü ile $g(x) = x + 2$ doğrusu $x = -2$ ve $x = 1$'de kesişir. Aralarında parabol üsttedir.</p></div></div>
+            <div class="b-text"><p>Aradaki alan “$f$'nin altındaki alan eksi $g$'nin altındaki alan”dır, yani <b>fark fonksiyonu</b> $d(x) = f(x) - g(x) = -x^2 - x + 2$'nin integralidir.
+                Grafiklerin $x$ ekseninin üstünde ya da altında olması fark etmez.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İKİ GRAFİK ARASINDAKİ ALAN</div>
+                <div class="b-text">
+                    <p><b>1.</b> Kesişim yerlerini ($x$ değerlerini) $f(x) = g(x)$ denkleminden bul.</p>
+                    <p><b>2.</b> Komşu kesişim yerleri arasında $\int (f(x) - g(x))\,\mathrm{d}x$ integralini hesapla.</p>
+                    <p><b>3.</b> Mutlak değerleri topla: $A = \sum \left|\int_{x_i}^{x_{i+1}} (f(x) - g(x))\,\mathrm{d}x\right|$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hangisi üstte?</b> Mutlak değerlerle bu önemli değil. Mutlak değer olmadan üstteki eksi alttaki hesaplanmalıdır.</p>
+            <p class="b-note"><b>CAS:</b> Kesişim yerleri denklem çözücüyle, integraller integral fonksiyonuyla.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ GRAFİK ARASINDAKİ ALAN</div>
+        <div data-widget="zwischenflaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · PARABOL VE DOĞRU</div>
+            <div class="b-text"><p>$f(x) = -x^2 + 4$ ile $g(x) = x + 2$ arasındaki alanı hesapla.</p></div>
+            <div class="b-sol"><p>$\int_{-2}^{1} (-x^2 - x + 2)\,\mathrm{d}x = \Big[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\Big]_{-2}^{1} = \tfrac76 - \left(-\tfrac{10}{3}\right) = $ <span class="b-res">$\tfrac92 = 4{,}5$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÜÇ KESİŞİM YERİ</div>
+            <div class="b-text"><p>$f(x) = x^3$ ile $g(x) = x^2 + 2x$ arasındaki alanı hesapla.</p></div>
+            <div class="b-sol"><p>$d(x) = x^3 - x^2 - 2x = x(x + 1)(x - 2)$, kesişim yerleri $-1$, $0$, $2$.
+                $\int_{-1}^{0} d\,\mathrm{d}x = \tfrac{5}{12}$, $\int_0^2 d\,\mathrm{d}x = -\tfrac83$. <span class="b-res">$A = \tfrac{5}{12} + \tfrac83 = \tfrac{37}{12} \approx 3{,}08$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = x$ ile $g(x) = x^2$ arasındaki alanı hesapla.</p></div>
+            <div class="b-sol"><p>Kesişim yerleri 0 ve 1: $\int_0^1 (x - x^2)\,\mathrm{d}x = \tfrac12 - \tfrac13 = \tfrac16$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = 2x$ ile $g(x) = x^2$ arasındaki alanı hesapla.</p></div>
+            <div class="b-sol"><p>Kesişim yerleri 0 ve 2: $\int_0^2 (2x - x^2)\,\mathrm{d}x = 4 - \tfrac83 = \tfrac43$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>“Yaprak” keşfini çöz: $y = x^2$ ile $y = \sqrt{x}$ arasındaki alanı hesapla.</p></div>
+            <div class="b-sol"><p>$\int_0^1 (\sqrt{x} - x^2)\,\mathrm{d}x = \tfrac23 - \tfrac13 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$x = \tfrac{\pi}{4}$'ten $x = \tfrac{5\pi}{4}$'e kadar $\sin x$ ile $\cos x$ arasındaki alanı hesapla (bu aralıkta $\sin x$ üsttedir).</p></div>
+            <div class="b-sol"><p>$\Big[-\cos x - \sin x\Big]_{\pi/4}^{5\pi/4} = \sqrt2 - (-\sqrt2) = 2\sqrt2 \approx 2{,}83$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Bir logo, $f(x) = -\tfrac12 x^2 + 2$ ile $g(x) = \tfrac12 x^2 - 2$ arasındaki alandan oluşuyor (cm cinsinden). Kaç cm² boya gerekir?</p></div>
+            <div class="b-sol"><p>Kesişim yerleri $\pm 2$. $\int_{-2}^{2} (4 - x^2)\,\mathrm{d}x = \tfrac{32}{3} \approx 10{,}7$ cm²</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1/6" data-tol="0.0005" data-ph="A ="><p class="b-q-text">$y = x$ ile $y = x^2$ arasındaki alan?</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+        <div class="b-q" data-ans="4,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">$f(x) = -x^2 + 4$ ile $g(x) = x + 2$ arasındaki alan?</p><div class="b-sol"><p>$\tfrac92$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = x^2 - 2x$ ile $x$ ekseni arasındaki alanı hesapla.</p></div>
+            <div class="b-sol"><p>Kökler 0 ve 2, $\int_0^2 (x^2 - 2x)\,\mathrm{d}x = \tfrac83 - 4 = -\tfrac43$, $A = \tfrac43$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^2$'nin $(1, 1)$ noktasındaki teğeti, $f$'nin grafiği ve $y$ ekseni bir alan sınırlar. Bu alanı hesapla.</p></div>
+            <div class="b-sol"><p>Teğet $t(x) = 2x - 1$. $\int_0^1 (x^2 - 2x + 1)\,\mathrm{d}x = \tfrac13 - 1 + 1 = \tfrac13$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>12. sınıfla ilişkilendir:</b> $f(x) = x^3 - 3x$'in ekstremum noktalarından geçen doğruyu ve bu doğrunun ekstremum yerleri arasında grafikle sınırladığı alanı bul.</p></div>
+            <div class="b-sol"><p>$T(-1, 2)$, $D(1, -2)$, doğru $g(x) = -2x$. $d(x) = x^3 - x$, kesişim yerleri $-1$, $0$, $1$, $A = 2 \cdot \tfrac14 = \tfrac12$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Hangi $k > 0$ için $y = k$ doğrusu, $f(x) = -x^2 + 4$ ile $x$ ekseni arasındaki alanı ikiye böler? (CAS ile.)</p></div>
+            <div class="b-sol"><p>$y = k$'nın üstündeki alan: $\tfrac43 (4 - k)^{3/2}$ (parabol parçası), bu $\tfrac{16}{3}$ olmalı: $(4 - k)^{3/2} = 4 \Rightarrow k = 4 - 4^{2/3} \approx 1{,}48$.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Arşimet ve parabol" data-toc-k="X" data-toc-short="Arşimet">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">2 200 YIL ÖNCE İNTEGRAL</span></div>
+    <h2>Arşimet ve parabol parçası</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Milattan önce üçüncü yüzyılda Siraküzalı Arşimet, bir parabol parçasının alanını hiç ilkel fonksiyon kullanmadan hesapladı. Alanı giderek küçülen üçgenlerle doldurdu
+                ve parçanın, içine çizilebilen en büyük üçgenin tam olarak $\tfrac43$'ü olduğunu kanıtladı.</p>
+            <p>Kontrol et: $y = x^2$ ile $y = 1$ arasındaki alan $\int_{-1}^{1} (1 - x^2)\,\mathrm{d}x = \tfrac43$'tür. İçindeki en büyük üçgenin köşeleri $(-1, 1)$, $(1, 1)$ ve $(0, 0)$'dır,
+                alanı 1'dir. Oran tam olarak $\tfrac43$'tür, Arşimet'in 2 000 yıldan uzun süre önce kanıtladığı gibi.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Arşimet: Parabolün Kareleştirilmesi (Tetragonismos), MÖ 3. yüzyıl.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>x EKSENİYLE</h4><p>Köklerde parçalara ayır, mutlak değerleri topla.</p></div>
+        <div><p>$[-1, 2]$ aralığında $x^2 - 1$: integral 0, alan $\tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>İKİ GRAFİK ARASINDA</h4><p>Kesişim yerleri arasında $A = \sum \left|\int (f - g)\,\mathrm{d}x\right|$.</p></div>
+        <div><p>Parabol ve doğru: $\tfrac92$</p></div></div>
+    <div class="b-rueck"><div><h4>SİMETRİ</h4><p>Eşit parça alanları yalnızca bir kez hesapla.</p></div>
+        <div><p>$x^3 - 4x$: $2 \cdot 4 = 8$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1</div>
+            <div class="b-q" data-ans="32/3" data-tol="0.002" data-ph="A ="><p class="b-q-text">$f(x) = -x^2 + 4$ ile $x$ ekseni arasındaki alan?</p><div class="b-sol"><p>$\tfrac{32}{3}$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="A ="><p class="b-q-text">$f(x) = x^3 - 4x$ ile $x$ ekseni arasındaki alan?</p><div class="b-sol"><p>8</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="A ="><p class="b-q-text">$f(x) = x^3 - x$ ile $x$ ekseni arasındaki alan?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2</div>
+            <div class="b-q" data-ans="4/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">$f(x) = 2x$ ile $g(x) = x^2$ arasındaki alan?</p><div class="b-sol"><p>$\tfrac43$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-tol="0.001" data-ph="A ="><p class="b-q-text">$y = x^2$ ile $y = \sqrt{x}$ arasındaki alan?</p><div class="b-sol"><p>$\tfrac13$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\int_a^b f(x)\,\mathrm{d}x = 0$. Buradan ne çıkar?</p>
+                <div class="b-mc"><button>Alan 0'dır.</button><button>Eksenin üstündeki ve altındaki parça alanlar eşittir ya da $f$ sıfırdır.</button><button>$f$'nin kökü yoktur.</button></div>
+                <div class="b-sol"><p>Pozitif ve negatif kısımlar birbirini götürür.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İNTEGRAL REAKTÖRÜ</span><span class="b-lab-what">Eğrilerin altındaki alanlar</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Berufliches Gymnasium 13. sınıf · Saksonya Berufliches Gymnasium matematik öğretim programına göre öğrenme alanı 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-tr/integral.js"></script>
+</body>
+</html>

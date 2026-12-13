@@ -29,6 +29,9 @@ window.BuchTR && BuchTR.add('integral', {
         'Änderungsrate mit Fläche': 'Alanıyla birlikte değişim hızı', 'Rekonstruierter Bestand': 'Değişim hızından elde edilen miktar', 'Zeit $t$': '$t$ zamanı',
         // integral (lb3-2, lb3-3)
         'Bestimmtes Integral zwischen zwei Grenzen': 'İki sınır arasında belirli integral',
+        // zwischenflaeche (lb3-3): Schnittstelle = kesişim yeri (the x of an intersection point)
+        'Parabel und Gerade': 'Parabol ve doğru', 'Kubik und Parabel': 'Kübik ve parabol', 'Sinus und Kosinus': 'Sinüs ve kosinüs',
+        'Funktionen': 'Fonksiyonlar', 'Fläche zwischen zwei Graphen': 'İki grafik arasındaki alan', 'Zu wenige Schnittstellen im Bild.': 'Görüntüde yeterince kesişim yeri yok.',
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
@@ -45,6 +48,8 @@ window.BuchTR && BuchTR.add('integral', {
         ['Teilstücke zwischen den Nullstellen: ', 'Kökler arasındaki parçalar: '], ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Grafik ile $x$ ekseni arasındaki alan: $A \\approx '],
         [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · İntegral daha küçüktür, çünkü eksenin altındaki alanlar (kırmızı) negatif sayılır.'],
         [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Dikkat: $a > b$ işareti değiştirir.'],
+        // zwischenflaeche (lb3-3)
+        ['$ · Schnittstellen: ', '$ · kesişim yerleri: '], ['Zu wenige Schnittstellen im Bild.', 'Görüntüde yeterince kesişim yeri yok.'],
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
