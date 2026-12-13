@@ -251,7 +251,7 @@ window.BUCH_FOTOS = {
         'abfuellanlage': { artist: 'Carol M. Highsmith', license: 'public domain', page: 'https://commons.wikimedia.org/wiki/File:Part_of_the_washing_and_bottling_line_at_the_Dublin_Bottling_Works_and_W.P._Kloster_Museum_in_Dublin,_Texas_LCCN2015630792.tif',
             alt: { de: 'Eine Abfüllanlage für Flaschen', en: 'A bottling line', es: 'Una línea de embotellado', fr: 'Une machine de remplissage de bouteilles', it: 'Un impianto di imbottigliamento' , sw: 'Mashine ya kujaza chupa', nl: 'Een afvulinstallatie voor flessen', pt: 'Uma máquina de enchimento de garrafas' } },
         'museumssaal': { artist: 'Nben54', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Galerie_2.jpg',
-            alt: { de: 'Gemälde an der Wand eines Museums', en: 'Paintings on a museum wall', pt: 'Quadros na parede de um museu' } },
+            alt: { de: 'Gemälde an der Wand eines Museums', en: 'Paintings on a museum wall', nl: 'Schilderijen aan de muur van een museum', pt: 'Quadros na parede de um museu' } },
         // mathegy10 (2026-10-25)
         'schachbrett': { artist: 'Paul Lloyd', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Empty_wooden_chessboard.jpg',
             alt: { de: 'Ein leeres Schachbrett aus Holz', en: 'An empty wooden chessboard', fr: 'Un échiquier en bois vide', es: 'Un tablero de ajedrez de madera vacío', it: 'Una scacchiera di legno vuota', nl: 'Een leeg houten schaakbord', pt: 'Um tabuleiro de xadrez de madeira vazio' } },
