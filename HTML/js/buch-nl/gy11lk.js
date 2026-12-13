@@ -119,6 +119,8 @@ window.BuchNL && BuchNL.add('gy11lk', {
         ['$ geht der Quotient gegen $\\ln a \\approx ', '$ gaat het quotiënt naar $\\ln a \\approx '],
         ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', 'Voor $a = e$ is de limiet precies 1: $\\left(e^x\\right)\' = e^x$.'],
         // drehraum
+        // "Drehung um die z-Achse um 90°: $D_z = …$"
+        ['Drehung um die ', 'Rotatie om de '], ['-Achse um ', '-as over '],
         ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$. De coördinaat langs de draaias blijft gelijk, '], ['die beiden anderen werden wie in der Ebene gedreht.', 'de andere twee worden gedraaid zoals in het vlak.'],
         // fixpunkt
         ['Hier ist $\\varphi\'(x^*) = 0$: Die Folge konvergiert extrem schnell, die Zahl der richtigen Stellen verdoppelt sich etwa bei jedem Schritt (das ist das Newton-Verfahren für $x^2 - 2 = 0$).',
@@ -143,7 +145,5 @@ window.BuchNL && BuchNL.add('gy11lk', {
         [/\[([-−]?\d+(?:\{,\}\d+)?);\\, ([-−]?\d+(?:\{,\}\d+)?)\](?=\$\. Kandidaten)/g, (m, x, y) => '[' + x + (/\{,\}/.test(x + y) ? '; ' : ', ') + y + ']'],
         // book nl-5 mathe13lk-nl:
         // book nl-22 mathegy11lk-nl:
-        // drehraum: "Drehung um die z-Achse um 90°: $D_z = …$"
-        [/Drehung um die ([xyz])-Achse um (\d+)°: /g, 'Rotatie om de $1-as over $2°: '],
     ]
 });

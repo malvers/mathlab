@@ -9,7 +9,7 @@ window.BUCH = {
     short: 'Wiskunde GY 11 LK',
     lang: 'nl',
     druck: false,
-    description: 'Interactief leerboek wiskunde voor het Gymnasium (de Duitse school die naar het Abitur leidt), klas 11, Leistungskurs (het verdiepte niveau), Saksen: limieten en continuïteit, de afgeleide volgens de definitie en lineaire benadering, differentieerregels met bewijs, eigenschappen van functies, matrices met rotaties en vervlechtingen, functies uit voorwaarden, extremen en regressie, numerieke methoden tot en met de dekpuntstelling, vectoren, lijnen en vlakken in alle onderlinge liggingen, het kansbegrip, de regel van Bayes en de binomiale verdeling, met labs, simulaties en zelftoetsen met directe feedback.',
+    description: 'Interactief leerboek wiskunde voor het Gymnasium (de Duitse school die naar het Abitur leidt), klas 11, Leistungskurs (het verdiepte niveau), Saksen: limieten en continuïteit, de afgeleide volgens de definitie en lineaire benadering, differentieerregels met bewijs, eigenschappen van functies, matrices met rotaties en productieketens, functies uit voorwaarden, extremen en regressie, numerieke methoden tot en met de dekpuntstelling, vectoren, lijnen en vlakken in alle onderlinge liggingen, het kansbegrip, de regel van Bayes en de binomiale verdeling, met labs, simulaties en zelftoetsen met directe feedback.',
     chapters: [
         { file: 'lb1-1.html', lb: 'Leergebied 1', k: '1.1', title: 'Limieten en continuïteit',
           sub: 'Gedrag op oneindig, limiet in een punt, rekenregels voor limieten, stuksgewijs gedefinieerde functies, continuïteit', when: 'Augustus · september', ustd: 15 },
@@ -20,7 +20,7 @@ window.BUCH = {
         { file: 'lb1-4.html', lb: 'Leergebied 1', k: '1.4', title: 'Functieonderzoek',
           sub: 'Stijgen en dalen, extremen, kromming en buigpunten, symmetrie, polen, scheve asymptoten', when: 'November', ustd: 14 },
         { file: 'lb2.html', lb: 'Leergebied 2', k: '2', title: 'Matrices',
-          sub: 'Ax = b, product van samengestelde matrices, methode van Gauss-Jordan, rotaties, vervlechtingen', when: 'November · december', ustd: 6 },
+          sub: 'Ax = b, product van passende matrices, methode van Gauss-Jordan, rotaties, productieketens', when: 'November · december', ustd: 6 },
         { file: 'lb1-5.html', lb: 'Leergebied 1', k: '1.5', title: 'Profiel, extremen, regressie',
           sub: 'Functies uit voorwaarden, optimaliseringsproblemen, functievoorschriften door regressie', when: 'December', ustd: 12 },
         { file: 'wb2.html', lb: 'Keuzedeel 2', k: 'W', title: 'Numerieke methoden',
