@@ -35,7 +35,7 @@ window.BuchNL && BuchNL.add('geometrie', {
             'Het vierkant op de hoogtelijn is even groot als de rechthoek uit de twee stukken van de schuine zijde.',
         // trigo (lb3-2): Gegenkathete = overstaande zijde, Ankathete = aanliggende zijde, Hypotenuse = schuine zijde (SOS CAS TOA)
         'Kosinus': 'Cosinus', 'Verhältnis': 'Verhouding', 'Winkel $\\alpha$': 'Hoek $\\alpha$', 'Hypotenuse $c$': 'Schuine zijde $c$',
-        'Gegenkathete a': 'overstaande zijde a', 'Ankathete b': 'aanliggende zijde b', 'Hypotenuse c': 'schuine zijde c',
+        'Gegenkathete a': 'overstaand a', 'Ankathete b': 'aanliggend b', 'Hypotenuse c': 'schuin c',
         'Rechtwinkliges Dreieck mit Winkel alpha': 'Rechthoekige driehoek met hoek alfa',
         'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
             'Verander $c$: de driehoek wordt groter of kleiner, de drie verhoudingen blijven gelijk. Ze hangen alleen van de hoek af.',
