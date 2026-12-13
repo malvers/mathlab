@@ -61,6 +61,17 @@ window.BuchTR && BuchTR.add('analysis', {
         // integrieren (lb3-1): the kind "Lineare Verkettung" (the phrase with colon exists) and the placeholder
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // efunktion (FOS 12, 2.1 and 4.2): modes, sliders, how often the interest is paid
+        'Welche Basis?': 'Hangi taban?', 'a = e setzen': 'a = e al', 'Zinseszins': 'Bileşik faiz', 'Was wird gezeigt?': 'Ne gösteriliyor?',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'Üstel fonksiyonlar ve Euler sayısı e',
+        'im Exponenten $b$': 'üsteki $b$', 'Verschiebung $c$': 'öteleme $c$', 'Verzinsung': 'Faiz işletme',
+        'jährlich': 'yıllık', 'halbjährlich': 'altı aylık', 'vierteljährlich': 'üç aylık', 'monatlich': 'aylık', 'wöchentlich': 'haftalık',
+        'täglich': 'günlük', 'stündlich': 'saatlik', 'minütlich': 'dakikalık',
+        // bruchfunktion (FOS 12, 4.1): presets, degree switches, sliders
+        'Polstelle': 'Kutup noktası', 'Lücke': 'Delik', 'ohne Vorzeichenwechsel': 'işaret değişimsiz', 'schiefe Asymptote': 'Eğik asimptot',
+        'Beispiele:': 'Örnekler:', 'Zähler:': 'Pay:', 'Nenner:': 'Payda:', 'Grad 0': '0. derece', 'Grad 1': '1. derece', 'Grad 2': '2. derece',
+        'Grad des Zählers': 'Payın derecesi', 'Grad des Nenners': 'Paydanın derecesi', 'Faktor $k$': 'Çarpan $k$',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Kutup noktaları, delikler ve asimptotlarla bir rasyonel fonksiyonun grafiği',
         // book tr-8 mathegy12-tr:
         'Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor':
             'Kapak resmi: bir eğrinin altında yamuklarla bir alan, kırmızı ret bölgeli bir histogram, bir düzlemi kesişme açısıyla delen bir doğru ve normal vektör',
@@ -165,6 +176,39 @@ window.BuchTR && BuchTR.add('analysis', {
         // integrieren (lb3-1); "· 3 von 5 gelöst" is the rule of tr-1 (ableiten)
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // efunktion (FOS 12, 2.1 and 4.2): the result lines (the phrases run after the rules, "(0 \mid 1)" is "(0, 1)" by then)
+        [' · Steigung in $(0, 1)$: $', ' · $(0, 1)$ noktasındaki eğim: $'],
+        ["<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f'(x) = f(x)$: Die Graphen von $f$ und $f'$ liegen aufeinander.",
+            "<b>Buldun!</b> $a = \\mathrm{e} \\approx 2{,}71828$ için eğim tam $1$'dir ve $f'(x) = f(x)$: $f$ ile $f'$ grafikleri üst üste çakışır."],
+        ["Die Ableitung ist $f'(x) = ", "Türev $f'(x) = "],
+        [" \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?", " \\cdot f(x)$, yani $f$'nin bir katı. Hangi taban için çarpan tam $1$ olur?"],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · $a = 0$ ya da $b = 0$ ise $f$ sabittir.'],
+        ['Schnittpunkt mit der $y$-Achse: $', '$y$ ekseniyle kesişim noktası: $'], [' · Nullstelle: ', ' · kök: '],
+        ['keine, denn $\\mathrm{e}^{bx} > 0$ kann nicht $', 'yok, çünkü $\\mathrm{e}^{bx} > 0$ ifadesi $'],
+        ['$: waagerechte Asymptote $y = ', '$: yatay asimptot $y = '],
+        ['Ein Euro, 100 % Zinsen im Jahr, ', 'Bir avro, yıllık %100 faiz, '], ['-mal $\\tfrac{', ' kez $\\tfrac{'],
+        // the frequency inside the sentence (a word only translates a whole label)
+        ['jährlich verzinst: ', 'yıllık işletilirse: '], ['halbjährlich verzinst: ', 'altı ayda bir işletilirse: '], ['vierteljährlich verzinst: ', 'üç ayda bir işletilirse: '], ['monatlich verzinst: ', 'aylık işletilirse: '],
+        ['wöchentlich verzinst: ', 'haftalık işletilirse: '], ['täglich verzinst: ', 'günlük işletilirse: '], ['stündlich verzinst: ', 'saatlik işletilirse: '], ['minütlich verzinst: ', 'dakikalık işletilirse: '],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
+            'Faiz ne kadar sık işletilirse birikim $\\mathrm{e} = 2{,}718281\\ldots$ sayısına o kadar yaklaşır, ama onu hiçbir zaman aşmaz: $'],
+        // bruchfunktion (FOS 12, 4.1): the slider labels and the result lines
+        ['Nullstelle des Zählers $z_', 'Payın kökü $z_'], ['Nullstelle des Nenners $p_', 'Paydanın kökü $p_'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit einem Loch.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, bir deliği olan bir doğrudur.'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit Löchern.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, delikleri olan bir doğrudur.'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit einem Loch.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, bir deliği olan yatay bir doğrudur.'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit Löchern.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, delikleri olan yatay bir doğrudur.'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Payın derecesi paydanınkinden küçük: yatay asimptot $y = 0$, yani $x$ ekseni.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Payın derecesi paydanınkine eşit: yatay asimptot $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (baş katsayıların bölümü).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Payın derecesi 1 fazla: polinom bölmesi $f(x) = '], ['}$, schiefe Asymptote $y = ', '}$ verir; eğik asimptot $y = '],
+        ['Kürzen: $f(x) = ', 'Sadeleştirme: $f(x) = '], ['hebbare Lücken', 'delikler'], ['hebbare Lücke', 'delik'],
+        ['Nullstellen: keine', 'Kökler: yok'], [' · Polstellen: keine', ' · Kutup noktaları: yok'],
+        ['Nullstellen: ', 'Kökler: '], [' · Polstellen: ', ' · Kutup noktaları: '], [' (senkrechte Asymptote)', ' (düşey asimptot)'],
+        ['mit Vorzeichenwechsel', 'işaret değişimli'], ['ohne Vorzeichenwechsel', 'işaret değişimsiz'],
+        // the cover of the start page (FOS 12), inside a longer string: a phrase
+        ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
+            'Kapak resmi: yerel maksimum noktası, büküm teğeti ve altında dikdörtgenlerle bir üstel eğri, asimptotlarıyla bir hiperbol ve uzayda vektörel çarpımıyla bir paralelkenar'],
         // book tr-8 mathegy12-tr:
         // integrieren (lb5-1)
         ['Bestimme eine Stammfunktion: $f(x) = ', 'Bir ilkel fonksiyon bul: $f(x) = '],
@@ -219,6 +263,17 @@ window.BuchTR && BuchTR.add('analysis', {
         // book tr-5 mathe13lk-tr:
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
+        // efunktion: "Für $x \to -\infty$ geht $f(x) \to 1$" → "$x \to -\infty$ için $f(x) \to 1$"
+        [/Für (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, '$1 için $2'],
+        // efunktion: "… kann nicht $0,5$ sein" → "… $0,5$ olamaz" (the beginning is a phrase)
+        [/(kann nicht \$[^$]*\$) sein/g, '$1 olamaz'],
+        // efunktion: "$f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." in one piece
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ her yerde kesin ' + (a === 'steigend' ? 'artan' : 'azalan') + ' bir fonksiyondur, çünkü $f\'(x)$ her zaman ' +
+                (b === 'positiv' ? 'pozitif' : 'negatif') + ' değer alır.'],
+        // bruchfunktion: "Kürzen: $f(x) = …$ für $x \neq 2$" → "Sadeleştirme: $x \neq 2$ için $f(x) = …$"; the domain is T
+        [/Kürzen: (\$f\(x\) = [^$]*\$) für (\$x \\neq [^$]*\$)/g, 'Sadeleştirme: $2 için $1'],
+        [/(\$f\(x\) = [^$]*\$ · \$)D( = \\mathbb\{R\} \\setminus)/g, '$1T$2'],
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
         // bruchfunktion (lb1-4): "… mit einem Loch.", "Nullstellen: keine", "Polstellen: keine"; the domain "$D = \mathbb{R} \setminus \{1; -2\}$"

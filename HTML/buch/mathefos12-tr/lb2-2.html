@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik FOS 12 · Bölüm 2.2 · Türev | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Fark oranının limiti, türev kuralları, zincir kuralı, teğet ve normal. Bölüm 2.2, etkileşimli ders kitabı Matematik · Fachoberschule 12: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.2 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.2 · ÖĞRENME ALANI 2 · KASIM · ARALIK</p>
+            <h1>Türev</h1>
+            <p class="b-hero-lead">Bir eğri tam bir noktada ne kadar diktir? <b>Türev</b> bunu her nokta için aynı anda cevaplar. Türevi bir limit olarak anlamayı,
+                birkaç <b>kuralla</b> hızlıca hesaplamayı ve onunla <b>teğet</b> ve <b>normal</b> doğrularını yazmayı öğreneceksin. Sonunda her polinom fonksiyonun,
+                negatif ve kesirli üslü kuvvetlerin ve $(2x + 1)^3$ gibi bileşkelerin türevini alabileceksin.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">ALIŞTIRICI</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+2*x+1","x+1.5","-x+3.5"]' data-labels='["f","Teğet","Normal"]' data-lat="[3.7,3.3,-0.6]" data-x="-1,5" data-y="-1,4.6" data-pts="[[1,2.5]]" data-equal data-h="240" data-aria="(1; 2,5) noktasında teğeti ve normaliyle bir parabol"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>türevi</b> fark oranının limiti olarak hesaplamak ve <b>türev fonksiyonunu</b> yorumlamak</li>
+                <li><b>kuvvet, sabitle çarpım ve toplam kuralıyla</b> türev almak, yüksek mertebeden türevleri de</li>
+                <li>$(ax + b)^n$ bileşkelerinin türevini <b>zincir kuralıyla</b> almak</li>
+                <li><b>teğet</b> ve <b>normal</b> doğrularını yazmak, $x$ ekseniyle kesişme açısını hesaplamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="2" data-ph="Sayı"><p class="b-q-text">$(x + h)^2$ açıldığında $xh$'nin önünde hangi sayı olur?</p><div class="b-sol"><p>$x^2 + 2xh + h^2$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Üs"><p class="b-q-text">$x^5 \cdot x^2 = x^{?}$</p><div class="b-sol"><p>Üsler toplanır: 7</p></div></div>
+            <div class="b-q" data-ans="45" data-ph="Derece"><p class="b-q-text">Bir doğrunun eğimi 1. Eğim açısı kaç derecedir?</p><div class="b-sol"><p>$\tan \alpha = 1$: $45^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="Üs"><p class="b-q-text">$\sqrt{x} = x^{?}$</p><div class="b-sol"><p>$x^{1/2}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">NOKTA NOKTA EĞİM</div>
+            <div class="b-text"><p>Temel parabol $y = x^2$'yi kareli kâğıda büyük çizin.</p>
+                <ul><li>$x = -2, -1, 0, 1, 2$ noktalarında bir cetveli teğet olarak koyun ve eğimi okuyun.</li><li>Eğimleri bir tabloya yazın. Arkasında hangi formül var?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KUVVETLERDE BİR ÖRÜNTÜ</div>
+            <div class="b-text"><p>2.1. bölümdeki h yöntemiyle $x^2$, $x^3$ ve $x^4$'ün genel bir $x$ noktasındaki eğimini hesaplayın.</p>
+                <ul><li>İpucu: $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$.</li><li>$x^n$ için bir tahminde bulunun.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KAYAK ATLAMA RAMPASI</div>
+            <div class="b-text"><p>Rampanın ucu, atlayıcılar tam eğrinin yönünde havalanacak biçimde yapılmalı.</p>
+                <ul><li>“Eğrinin yönünde” matematiksel olarak ne demektir?</li><li>Havalanma noktasında hangi doğru eğriye diktir?</li></ul></div>
+            <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DİFERANSİYEL LABORATUVARI</span><span class="b-lab-what">Türevleri görmek ve hissetmek</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Türev ve türev fonksiyonu" data-toc-k="1" data-toc-short="1 Türev">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Fark oranının limiti ve türev fonksiyonu</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^2$ için herhangi bir $x_0$ noktasındaki fark oranı: $\dfrac{(x_0 + h)^2 - x_0^2}{h} = \dfrac{2x_0 h + h^2}{h} = 2x_0 + h$.
+                $h \to 0$ için $2x_0$ kalır. Yani 1 noktasında eğim 2, $-2$ noktasında $-4$'tür. Her noktadaki eğim yeni bir fonksiyon verir: $f'(x) = 2x$.</p></div></div>
+            <div class="b-text"><p>Fark oranının limitine <b>diferansiyel bölüm</b> ya da $x_0$ noktasındaki <b>türev</b> denir. Limit varsa $f$'ye orada <b>türevlenebilir</b> denir.
+                Her noktaya oradaki türevi karşılık getirilirse <b>türev fonksiyonu</b> $f'$ elde edilir. Grafiği, $f$'nin nerede arttığını ($f' > 0$), azaldığını ($f' < 0$) ve yatay gittiğini ($f' = 0$) gösterir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TÜREV</div>
+                <div class="b-text">
+                    <p>$$f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p><b>Geometrik olarak:</b> grafiğe $P(x_0, f(x_0))$ noktasında çizilen teğetin eğimi · <b>hız olarak:</b> anlık değişim hızı</p>
+                    <p><b>Türev fonksiyonu</b> $f'\colon x \mapsto f'(x)$. Yazılışlar: $f'(x)$, $y'$, $\tfrac{\mathrm{d}y}{\mathrm{d}x}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Her yerde türevlenebilir değil:</b> $f(x) = |x|$'in 0'da bir kırık noktası vardır. Soldan eğim $-1$, sağdan $+1$'dir; limit yoktur.</p>
+            <p class="b-note"><b>GeoGebra ile:</b> grafikte bir nokta, teğet, eğimi iz bırakan $(x, m)$ noktası olarak. Böylece $f'$'nün grafiği, etkileşimli araçtaki gibi nokta nokta oluşur.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TÜREVİN GRAFİĞİ OLUŞUYOR</div>
+        <p class="b-help" style="margin:0 0 12px">$P$ noktasını üstteki grafik üzerinde yavaşça sürükle. Her teğet eğimi altta bir noktaya dönüşür. Hangi fonksiyonu çiziyorsun?</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · X³ İÇİN H YÖNTEMİ</div>
+            <div class="b-text"><p>$f(x) = x^3$ için $f'(1)$'i hesapla.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^3 - 1}{h} = \dfrac{3h + 3h^2 + h^3}{h} = 3 + 3h + h^2$</p>
+                <p>$h \to 0$ için: <span class="b-res">$f'(1) = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · 1/X İÇİN H YÖNTEMİ</div>
+            <div class="b-text"><p>$f(x) = \tfrac1x$ için $f'(2)$'yi hesapla.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)\,h} = \dfrac{-1}{2(2 + h)}$</p>
+                <p>$h \to 0$ için: <span class="b-res">$f'(2) = -\tfrac14$</span>. Hiperbol orada azalır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = 3x^2$ fonksiyonunun $x_0 = 1$ noktasındaki türevini h yöntemiyle hesapla.</p></div>
+            <div class="b-sol"><p>$\dfrac{3(1 + h)^2 - 3}{h} = 6 + 3h \to 6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Göster: $f(x) = 4x + 1$ için fark oranı her zaman 4'tür. Bu ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$\tfrac{4(x_0 + h) + 1 - 4x_0 - 1}{h} = 4$. Bir doğrunun her yerde eğimi aynıdır, $f'(x) = 4$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^2 - 4x$ için genel bir $x_0$ noktasındaki türevi bul. Grafiğin yatay teğeti nerededir?</p></div>
+            <div class="b-sol"><p>$\dfrac{(x_0 + h)^2 - 4(x_0 + h) - x_0^2 + 4x_0}{h} = 2x_0 + h - 4 \to 2x_0 - 4$. Yatay teğet $x_0 = 2$'de, tepe noktasında.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Baş katsayısı pozitif üçüncü dereceden bir fonksiyonun $x = -1$'de yerel maksimum noktası ve $x = 3$'te yerel minimum noktası var. $f'$'nün grafiğinin taslağını çiz.</p></div>
+            <div class="b-sol"><p>$f'$, kökleri $-1$ ve $3$ olan, kolları yukarı doğru bir paraboldür: $-1$'in solunda pozitif, arada negatif, $3$'ün sağında pozitif; tepe noktası $x = 1$'de.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = \sqrt{x}$ için $f'(4)$'ü h yöntemiyle hesapla.</p></div>
+            <div class="b-hint"><p>$\dfrac{\sqrt{4 + h} - 2}{h}$ kesrini $\sqrt{4 + h} + 2$ ile genişlet (iki kare farkı).</p></div>
+            <div class="b-sol"><p>$\dfrac{(4 + h) - 4}{h\left(\sqrt{4 + h} + 2\right)} = \dfrac{1}{\sqrt{4 + h} + 2} \to$ <span class="b-res">$\tfrac14$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="10" data-ph="f′(5) ="><p class="b-q-text">$f(x) = x^2$: $f'(5)$ kaçtır?</p><div class="b-sol"><p>$2 \cdot 5$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="f′(1) ="><p class="b-q-text">$f(x) = 3x^2$: $f'(1)$ kaçtır?</p><div class="b-sol"><p>$6 + 3h \to 6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x_0)$ geometrik olarak …</p><div class="b-mc"><button>bir kesenin eğimidir.</button><button>$P$'deki teğetin eğimidir.</button><button>$x_0$ noktasındaki fonksiyon değeridir.</button></div><div class="b-sol"><p>Kesen eğimlerinin limiti.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Türev kuralları" data-toc-k="2" data-toc-short="2 Kurallar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Türev kuralları ve yüksek mertebeden türevler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>h yöntemiyle: $(x^2)' = 2x$, $(x^3)' = 3x^2$, çünkü $\dfrac{(x + h)^3 - x^3}{h} = 3x^2 + 3xh + h^2 \to 3x^2$; aynı biçimde $(x^4)' = 4x^3$.
+                Üs, çarpan olarak öne geçer ve 1 azalır. Bu <b>kuvvet kuralıdır</b>; onunla h yöntemine artık gerek kalmaz.</p></div></div>
+            <div class="b-text"><p>Üç basit kuralla birlikte artık her polinom fonksiyonun türevi terim terim alınabilir. Türevin bir kez daha türevi alınırsa
+                <b>ikinci türev</b> $f''$ elde edilir. Eğimin nasıl değiştiğini anlatır ve 2.3. bölümde bükeylik ve büküm noktaları için önem kazanır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TÜREV KURALLARI</div>
+                <div class="b-text">
+                    <p><b>Sabit kuralı:</b> $(c)' = 0$ · <b>Kuvvet kuralı:</b> $(x^n)' = n \cdot x^{n - 1}$, negatif ve kesirli $n$ için de</p>
+                    <p><b>Sabitle çarpım kuralı:</b> $(c \cdot f)' = c \cdot f'$ · <b>Toplam kuralı:</b> $(f + g)' = f' + g'$</p>
+                    <p><b>Yüksek mertebeden türevler:</b> $f'' = (f')'$, $f''' = (f'')'$ ve bu böyle devam eder</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yeniden yazmak:</b> $\tfrac{1}{x^2} = x^{-2}$, $\sqrt{x} = x^{1/2}$. O zaman $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$ ve $(\sqrt{x})' = \tfrac{1}{2\sqrt{x}}$ olur.</p>
+            <p class="b-note"><b>Fizikte:</b> yol $s(t)$, hız $v(t) = s'(t)$, ivme $a(t) = s''(t)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TÜREV ALIŞTIRICISI</div>
+        <p class="b-help" style="margin:0 0 12px">Bir alıştırma türü seç ve türevi yaz, örneğin <code>3x^2-4</code> ya da <code>-2/x^3</code>. Alıştırıcı, ifadenin doğru olup olmadığını birçok noktada kontrol eder.</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ÜÇ KEZ TÜREV</div>
+            <div class="b-text"><p>$f(x) = 2x^4 - 3x^2 + 5x - 7$ için $f'$, $f''$ ve $f'''$'yü bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$, &nbsp; $f''(x) = 24x^2 - 6$, &nbsp; $f'''(x) = 48x$</p>
+                <p>$-7$ sabiti birinci türevde, $5x$ terimi ikinci türevde düşer.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÖNCE YENİDEN YAZ</div>
+            <div class="b-text"><p>$f(x) = \dfrac{4}{x^2} + 3\sqrt{x}$ fonksiyonunun türevini al.</p></div>
+            <div class="b-sol"><p>$f(x) = 4x^{-2} + 3x^{1/2}$, yani $f'(x) = -8x^{-3} + \tfrac32 x^{-1/2}$.</p>
+                <p><span class="b-res">$f'(x) = -\dfrac{8}{x^3} + \dfrac{3}{2\sqrt{x}}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Türevini al: a) $x^7$ &nbsp; b) $5x^3$ &nbsp; c) $-x^4 + 2x$ &nbsp; d) $12$</p></div>
+            <div class="b-sol"><p>a) $7x^6$ &nbsp; b) $15x^2$ &nbsp; c) $-4x^3 + 2$ &nbsp; d) $0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^3 - 6x^2 + 9x$ için $f'$ ve $f''$'yü bul. $f'(1)$ ve $f'(3)$'ü hesapla.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x + 9$, $f''(x) = 6x - 12$, $f'(1) = f'(3) = 0$: iki yatay teğet.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Türevini al: a) $\dfrac{1}{x^3}$ &nbsp; b) $6\sqrt{x}$ &nbsp; c) $\dfrac{x^2 + 1}{x}$</p></div>
+            <div class="b-hint"><p>c) şıkkında önce $x$'e böl: $x + \tfrac1x$.</p></div>
+            <div class="b-sol"><p>a) $-\dfrac{3}{x^4}$ &nbsp; b) $\dfrac{3}{\sqrt{x}}$ &nbsp; c) $1 - \dfrac{1}{x^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir cisim $s(t) = 2t^3 - 3t^2$'ye göre hareket ediyor (m cinsinden, $t$ s cinsinden). 2 saniye sonraki hızı ve ivmeyi bul.</p></div>
+            <div class="b-sol"><p>$v(t) = 6t^2 - 6t$, $v(2) = 12$ m/s · $a(t) = 12t - 6$, $a(2) = 18$ m/s²</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^3 - 3x$ grafiğinin hangi noktalarda eğimi 9'dur?</p></div>
+            <div class="b-sol"><p>$3x^2 - 3 = 9$, yani $x^2 = 4$: <span class="b-res">$(2, 2)$ ve $(-2, -2)$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$f(x) = x^5$: $f'(1)$ kaçtır?</p><div class="b-sol"><p>1'de $5x^4$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="f′(0) ="><p class="b-q-text">$f(x) = 2x^4 - 3x^2 + 5x - 7$: $f'(0)$ kaçtır?</p><div class="b-sol"><p>$f'(x) = 8x^3 - 6x + 5$</p></div></div>
+        <div class="b-q" data-ans="18" data-ph="f″(1) ="><p class="b-q-text">Aynı fonksiyon için: $f''(1)$ kaçtır?</p><div class="b-sol"><p>$24 - 6$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Zincir kuralı, teğet, normal" data-toc-k="3" data-toc-short="3 Teğet">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Zincir kuralı, teğet ve normal</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = (2x + 1)^3$ açılabilir: $8x^3 + 12x^2 + 6x + 1$, türevi $24x^2 + 24x + 6 = 6(2x + 1)^2$.
+                Daha hızlısı: Parantezin türevini bir değişkenmiş gibi al, $3(2x + 1)^2$, ve parantezin türevi olan 2 ile çarp. Bu <b>zincir kuralıdır</b>.</p></div></div>
+            <div class="b-text"><p>Eğim biliniyorsa bir noktadaki <b>teğet</b> yazılabilir: $P$'den geçen ve eğimi $f'(x_0)$ olan doğru.
+                <b>Normal</b> de $P$'den geçer ve teğete diktir. 11. sınıftan biliyorsun: Dik doğruların eğimleri için $m_1 \cdot m_2 = -1$'dir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ZİNCİR KURALI, TEĞET, NORMAL</div>
+                <div class="b-text">
+                    <p><b>Zincir kuralı:</b> $\left[(ax + b)^n\right]' = n \cdot (ax + b)^{n - 1} \cdot a$; genel olarak “dış türev çarpı iç türev”</p>
+                    <p>$P(x_0, f(x_0))$'da <b>teğet</b>: $t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$</p>
+                    <p><b>Normal:</b> $f'(x_0) \neq 0$ için $n(x) = -\dfrac{1}{f'(x_0)} \cdot (x - x_0) + f(x_0)$</p>
+                    <p>Bir $x_0$ kökünde <b>$x$ ekseniyle kesişme açısı</b>: $\tan \alpha = |f'(x_0)|$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>f ve f′ grafikleri:</b> $f$, $f' > 0$ olan yerde artar. $f$'nin yatay teğetleri $f'$'nün kökleridir. $f$'nin en dik yeri $f'$'nün bir ekstremum noktasıdır.</p>
+            <p class="b-note"><b>$f'(x_0) = 0$ ise</b> teğet yataydır ve normal $x = x_0$ düşey doğrusudur.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TEĞET VE NORMAL</div>
+        <p class="b-help" style="margin:0 0 12px">Noktayı grafik üzerinde sürükle. Altta teğetin ve normalin denklemleri yazar. Normal ne zaman düşey olur?</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · ZİNCİR KURALI</div>
+            <div class="b-text"><p>$f(x) = (3x - 2)^4$ fonksiyonunun türevini al ve $f'(1)$'i hesapla.</p></div>
+            <div class="b-sol"><p>Dış türev $4(\ldots)^3$, iç türev 3: <span class="b-res">$f'(x) = 12(3x - 2)^3$</span>.</p>
+                <p>$f'(1) = 12 \cdot 1^3 = 12$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · TEĞET, NORMAL, AÇI</div>
+            <div class="b-text"><p>$f(x) = 0{,}5x^2 - x$ fonksiyonunun $x_0 = 2$'de bir kökü var. Teğeti ve normali yaz, $x$ ekseniyle kesişme açısını hesapla.</p></div>
+            <div class="b-sol"><p>$f'(x) = x - 1$, $f'(2) = 1$: teğet $y = x - 2$, normal $y = -x + 2$.</p>
+                <p>$\tan \alpha = 1$: <span class="b-res">$\alpha = 45^\circ$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Türevini al: a) $(2x + 5)^3$ &nbsp; b) $(1 - x)^4$ &nbsp; c) $\sqrt{4x + 1}$</p></div>
+            <div class="b-sol"><p>a) $6(2x + 5)^2$ &nbsp; b) $-4(1 - x)^3$ &nbsp; c) $\tfrac12 (4x + 1)^{-1/2} \cdot 4 = \dfrac{2}{\sqrt{4x + 1}}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^3$ grafiğine $x_0 = 1$ noktasında çizilen teğetin denklemini yaz.</p></div>
+            <div class="b-sol"><p>$f(1) = 1$, $f'(1) = 3$: $t(x) = 3(x - 1) + 1 = 3x - 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^2$ grafiğine $x_0 = 1$'de normali yaz. Normal parabolü ikinci kez nerede keser?</p></div>
+            <div class="b-sol"><p>Eğim $-\tfrac12$: $n(x) = -0{,}5x + 1{,}5$. $x^2 = -0{,}5x + 1{,}5$, $2x^2 + x - 3 = 0$ verir: $x = 1$ ya da $x = -1{,}5$, yani $(-1{,}5;\ 2{,}25)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^2 - 4$ grafiği $x$ eksenini hangi açıyla keser?</p></div>
+            <div class="b-sol"><p>Kökler $\pm 2$, $|f'(\pm 2)| = 4$: $\alpha = \tan^{-1} 4 \approx 76{,}0^\circ$, iki noktada da.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$Q(0, -4)$ noktasından temel parabole teğetler çiziliyor. Teğetler parabole hangi noktalarda değer ve denklemleri nedir?</p></div>
+            <div class="b-hint"><p>Bilinmeyen $(a, a^2)$ noktasındaki teğeti yaz ve $Q$'yu yerine koy.</p></div>
+            <div class="b-sol"><p>$t(x) = 2a(x - a) + a^2 = 2ax - a^2$. $Q$'dan geçer: $-a^2 = -4$, $a = \pm 2$.
+                <span class="b-res">Değme noktaları $(2, 4)$ ve $(-2, 4)$</span>, teğetler $y = 4x - 4$ ve $y = -4x - 4$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="f′(0) ="><p class="b-q-text">$f(x) = (2x + 1)^3$: $f'(0)$ kaçtır?</p><div class="b-sol"><p>0'da $6(2x + 1)^2$</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="m ="><p class="b-q-text">$f(x) = x^2$ grafiğine $x_0 = 1$'de çizilen normalin eğimi nedir?</p><div class="b-sol"><p>$-\tfrac{1}{2}$</p></div></div>
+        <div class="b-q" data-ans="45" data-tol="0.5" data-ph="Derece"><p class="b-q-text">$f(x) = 0{,}5x^2 - x$, $x$ eksenini $x = 2$'de hangi açıyla keser?</p><div class="b-sol"><p>$\tan \alpha = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^5 - 2x^3 + x$ için $f'$ ve $f''$'yü bul.</p></div>
+            <div class="b-sol"><p>$f'(x) = 5x^4 - 6x^2 + 1$, $f''(x) = 20x^3 - 12x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>2.1. bölümle ilişkilendir:</b> Bir araba $s(t) = 20t - 2t^2$'ye göre fren yapıyor (m cinsinden, $t$ s cinsinden). Başta ne kadar hızlıydı? Ne zaman durur ve fren mesafesi ne kadardır?</p></div>
+            <div class="b-sol"><p>$v(t) = 20 - 4t$: başta 20 m/s = 72 km/h. $t = 5$ s'de $v(t) = 0$, fren mesafesi $s(5) = 50$ m.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f'$'nün grafiği, kökleri $-1$ ve $2$ olan, kolları yukarı doğru bir parabol. $f$'nin yerel maksimum ve yerel minimum noktaları nerededir?</p></div>
+            <div class="b-sol"><p>$-1$'de $f'$, $+$'dan $-$'ye geçer: yerel maksimum noktası. $2$'de $-$'den $+$'ya: yerel minimum noktası.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hangi $a$ için $y = 2x - 1$ doğrusu $f(x) = ax^2$ grafiğine teğettir? Değme noktasını yaz.</p></div>
+            <div class="b-hint"><p>Teğet olmak demek: aynı noktada aynı fonksiyon değeri <b>ve</b> aynı eğim.</p></div>
+            <div class="b-sol"><p>$2ax_0 = 2$ ve $ax_0^2 = 2x_0 - 1$. Birinciden $ax_0 = 1$, yerine koyunca $x_0 = 2x_0 - 1$, yani $x_0 = 1$ ve <span class="b-res">$a = 1$</span>, değme noktası $(1, 1)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Newton'a karşı Leibniz" data-toc-k="X" data-toc-short="Newton–Leibniz">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Newton'a karşı Leibniz</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton “akışlar hesabını” (fluxion hesabı) daha 1665 ve 1666'da geliştirdi, ama uzun süre yayımlamadı. Gottfried Wilhelm Leibniz aynı fikirlere bağımsız olarak ulaştı
+                ve onları ilk basan o oldu: Ekim 1684'te Leipzig'deki “Acta Eruditorum” dergisinde, “Nova methodus pro maximis et minimis” (maksimum ve minimumlar için yeni bir yöntem) başlığıyla.</p>
+            <p>Bundan bilim tarihinin en acı tartışmalarından biri doğdu. 1712'de Royal Society'nin bir raporu Newton'u mucit ilan etti; Newton bu raporu kendisi de birlikte yazmıştı.
+                Bugün kabul edilen: İkisi de diferansiyel hesabı birbirinden bağımsız olarak buldu. Hesap yaparken kullandığımız $\tfrac{\mathrm{d}y}{\mathrm{d}x}$ ve $\int$ yazılışları Leibniz'den gelir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> G. W. Leibniz, „Nova methodus pro maximis et minimis“, Acta Eruditorum, Ekim 1684, s. 467–473; Royal Society, „Commercium epistolicum“, Londra 1712.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>TÜREV</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$, teğetin eğimi</p></div>
+        <div><p>$x^2$: $2x_0 + h \to 2x_0$</p></div></div>
+    <div class="b-rueck"><div><h4>KUVVET KURALI</h4><p>$(x^n)' = n\,x^{n-1}$, $x^{-2}$ ve $x^{1/2}$ için de</p></div>
+        <div><p>$\left(\tfrac{4}{x^2}\right)' = -\tfrac{8}{x^3}$</p></div></div>
+    <div class="b-rueck"><div><h4>ÇARPAN VE TOPLAM</h4><p>Terim terim türev al, çarpanlar kalır.</p></div>
+        <div><p>$(2x^4 - 3x^2)' = 8x^3 - 6x$</p></div></div>
+    <div class="b-rueck"><div><h4>ZİNCİR KURALI</h4><p>Dış türev çarpı iç türev</p></div>
+        <div><p>$\left[(3x - 2)^4\right]' = 12(3x - 2)^3$</p></div></div>
+    <div class="b-rueck"><div><h4>TEĞET VE NORMAL</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$, normal $-\tfrac{1}{f'(x_0)}$ ile</p></div>
+        <div><p>2'de $0{,}5x^2 - x$: $y = x - 2$, $y = -x + 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="32" data-ph="f′(2) ="><p class="b-q-text">$f(x) = x^4$: $f'(2)$ kaçtır?</p><div class="b-sol"><p>$4 \cdot 2^3 = 32$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="m ="><p class="b-q-text">$f(x) = x^2 + 3x$ grafiğine $x_0 = 1$'de çizilen teğetin eğimi nedir?</p><div class="b-sol"><p>$f'(x) = 2x + 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\left[(2x + 1)^3\right]' = \ldots$</p><div class="b-mc"><button>$3(2x + 1)^2$</button><button>$6(2x + 1)^2$</button><button>$6x + 3$</button></div><div class="b-sol"><p>İç türev 2'yi unutma.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="76" data-tol="0.1" data-ph="Derece"><p class="b-q-text">$f(x) = x^2 - 4$ grafiğinin $x$ ekseniyle kesişme açısı, tam dereceye yuvarlanmış?</p><div class="b-sol"><p>$\tan^{-1} 4 \approx 75{,}96^\circ$</p></div></div>
+            <div class="b-q" data-ans="50" data-ph="m"><p class="b-q-text">$s(t) = 20t - 2t^2$: Fren mesafesi ne kadardır?</p><div class="b-sol"><p>$t = 5$'te durur, $s(5) = 50$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">$Q(0, -4)$'ten $y = x^2$'ye çizilen teğetler: Bir değme noktasının pozitif $x$ koordinatı nedir?</p><div class="b-sol"><p>$a^2 = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-differenzialquotient.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TÜREV</span><span class="b-lab-what">Kesen, teğet, türev fonksiyonu</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TÜREV KURALLARI</span><span class="b-lab-what">Kuvvet, sabitle çarpım ve toplam kuralı</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-kettenregel-tangente.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZİNCİR KURALI VE TEĞET</span><span class="b-lab-what">Teğet, normal, kesişme açısı</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Fachoberschule 12. sınıf · Saksonya Fachoberschule matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+</body>
+</html>
