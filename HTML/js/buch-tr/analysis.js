@@ -66,6 +66,11 @@ window.BuchTR && BuchTR.add('analysis', {
         'im Exponenten $b$': 'üsteki $b$', 'Verschiebung $c$': 'öteleme $c$', 'Verzinsung': 'Faiz işletme',
         'jährlich': 'yıllık', 'halbjährlich': 'altı aylık', 'vierteljährlich': 'üç aylık', 'monatlich': 'aylık', 'wöchentlich': 'haftalık',
         'täglich': 'günlük', 'stündlich': 'saatlik', 'minütlich': 'dakikalık',
+        // bruchfunktion (FOS 12, 4.1): presets, degree switches, sliders
+        'Polstelle': 'Kutup noktası', 'Lücke': 'Delik', 'ohne Vorzeichenwechsel': 'işaret değişimsiz', 'schiefe Asymptote': 'Eğik asimptot',
+        'Beispiele:': 'Örnekler:', 'Zähler:': 'Pay:', 'Nenner:': 'Payda:', 'Grad 0': '0. derece', 'Grad 1': '1. derece', 'Grad 2': '2. derece',
+        'Grad des Zählers': 'Payın derecesi', 'Grad des Nenners': 'Paydanın derecesi', 'Faktor $k$': 'Çarpan $k$',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Kutup noktaları, delikler ve asimptotlarla bir rasyonel fonksiyonun grafiği',
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     },
@@ -168,6 +173,20 @@ window.BuchTR && BuchTR.add('analysis', {
         ['wöchentlich verzinst: ', 'haftalık işletilirse: '], ['täglich verzinst: ', 'günlük işletilirse: '], ['stündlich verzinst: ', 'saatlik işletilirse: '], ['minütlich verzinst: ', 'dakikalık işletilirse: '],
         ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
             'Faiz ne kadar sık işletilirse birikim $\\mathrm{e} = 2{,}718281\\ldots$ sayısına o kadar yaklaşır, ama onu hiçbir zaman aşmaz: $'],
+        // bruchfunktion (FOS 12, 4.1): the slider labels and the result lines
+        ['Nullstelle des Zählers $z_', 'Payın kökü $z_'], ['Nullstelle des Nenners $p_', 'Paydanın kökü $p_'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit einem Loch.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, bir deliği olan bir doğrudur.'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine Gerade mit Löchern.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, delikleri olan bir doğrudur.'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit einem Loch.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, bir deliği olan yatay bir doğrudur.'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist eine waagerechte Gerade mit Löchern.', 'Sadeleştirmeden sonra paydada $x$ kalmaz: Grafik, delikleri olan yatay bir doğrudur.'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Payın derecesi paydanınkinden küçük: yatay asimptot $y = 0$, yani $x$ ekseni.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Payın derecesi paydanınkine eşit: yatay asimptot $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (baş katsayıların bölümü).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Payın derecesi 1 fazla: polinom bölmesi $f(x) = '], ['}$, schiefe Asymptote $y = ', '}$ verir; eğik asimptot $y = '],
+        ['Kürzen: $f(x) = ', 'Sadeleştirme: $f(x) = '], ['hebbare Lücken', 'delikler'], ['hebbare Lücke', 'delik'],
+        ['Nullstellen: keine', 'Kökler: yok'], [' · Polstellen: keine', ' · Kutup noktaları: yok'],
+        ['Nullstellen: ', 'Kökler: '], [' · Polstellen: ', ' · Kutup noktaları: '], [' (senkrechte Asymptote)', ' (düşey asimptot)'],
+        ['mit Vorzeichenwechsel', 'işaret değişimli'], ['ohne Vorzeichenwechsel', 'işaret değişimsiz'],
         // the cover of the start page (FOS 12), inside a longer string: a phrase
         ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
             'Kapak resmi: yerel maksimum noktası, büküm teğeti ve altında dikdörtgenlerle bir üstel eğri, asimptotlarıyla bir hiperbol ve uzayda vektörel çarpımıyla bir paralelkenar'],
@@ -205,6 +224,9 @@ window.BuchTR && BuchTR.add('analysis', {
         [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
             (m, a, b) => '$f$ her yerde kesin ' + (a === 'steigend' ? 'artan' : 'azalan') + ' bir fonksiyondur, çünkü $f\'(x)$ her zaman ' +
                 (b === 'positiv' ? 'pozitif' : 'negatif') + ' değer alır.'],
+        // bruchfunktion: "Kürzen: $f(x) = …$ für $x \neq 2$" → "Sadeleştirme: $x \neq 2$ için $f(x) = …$"; the domain is T
+        [/Kürzen: (\$f\(x\) = [^$]*\$) für (\$x \\neq [^$]*\$)/g, 'Sadeleştirme: $2 için $1'],
+        [/(\$f\(x\) = [^$]*\$ · \$)D( = \\mathbb\{R\} \\setminus)/g, '$1T$2'],
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
     ]
