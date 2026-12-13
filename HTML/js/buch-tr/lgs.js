@@ -21,6 +21,10 @@ window.BuchTR && BuchTR.add('lgs', {
         'mit $r =$': '$r =$', 'Neue Matrizen': 'Yeni matrisler', 'Wähle eine Rechnung.': 'Bir işlem seç.',
         '1 Schritt': '1 adım', '10 Schritte': '10 adım', 'Vier Webseiten und ihre Links': 'Dört web sayfası ve bağlantıları',
         // book tr-3 mathe13-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-9 mathegy11-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs lgs/*)
@@ -43,6 +47,10 @@ window.BuchTR && BuchTR.add('lgs', {
         ['Aus Zeilen werden Spalten: aus einer $2 \\times 3$- wird eine $3 \\times 2$-Matrix.', 'Satırlar sütun olur: $2 \\times 3$ türünde bir matris $3 \\times 2$ türünde bir matrise dönüşür.'],
         ['Summe: $', 'Toplam: $'],
         // book tr-3 mathe13-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-9 mathegy11-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -54,5 +62,9 @@ window.BuchTR && BuchTR.add('lgs', {
             '$1. sütunda artık pivot yok: Sistemin ya hiç çözümü yok ya da sonsuz çok çözümü var.'],
         [/Schritt (\d+):/g, '$1. adım:'],
         // book tr-3 mathe13-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-9 mathegy11-tr:
     ]
 });

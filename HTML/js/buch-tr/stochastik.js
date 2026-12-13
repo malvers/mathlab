@@ -59,6 +59,12 @@ window.BuchTR && BuchTR.add('stochastik', {
         'Genau $k$ Treffer:': 'Tam $k$ başarı:', 'Anzahl der Treffer': 'Başarı sayısı', 'Baumdiagramm einer Bernoulli-Kette': 'Bir Bernoulli dizisinin ağaç diyagramı',
         'Anzahl der Versuche $n$': 'Deneme sayısı $n$', 'Was wird berechnet?': 'Ne hesaplanıyor?', 'Histogramm der Binomialverteilung': 'Binom dağılımının histogramı',
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -100,6 +106,12 @@ window.BuchTR && BuchTR.add('stochastik', {
         ['$X$ ist binomialverteilt mit $n = ', '$X$ binom dağılımlıdır: $n = '], ['$ und $p = ', '$ ve $p = '],
         ['Erwartungswert $\\mu', 'Beklenen değer $\\mu'], [' · Standardabweichung $\\sigma', ' · Standart sapma $\\sigma'],
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -143,5 +155,11 @@ window.BuchTR && BuchTR.add('stochastik', {
             .replace(/(font-weight:700">)([TN])(<\/text>)/g, (x, a, l, b) => a + (l === 'T' ? 'B' : "B'") + b)
             .replace(/(<text x="10" y="20">)([TN]+)(<\/text>)/g, (x, a, k, b) => a + k.replace(/[TN]/g, l => (l === 'T' ? 'B' : "B'")) + b)],
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ]
 });

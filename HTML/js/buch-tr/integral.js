@@ -14,13 +14,22 @@ window.BuchTR && BuchTR.add('integral', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs integral/*)
         // book tr-3 mathe13-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs integral/*)
         // book tr-3 mathe13-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-3 mathe13-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
     ]
 });

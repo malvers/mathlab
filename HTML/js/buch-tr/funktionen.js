@@ -82,6 +82,12 @@ window.BuchTR && BuchTR.add('funktionen', {
         'Graph, zu dem der Term gesucht ist': 'İfadesi aranan grafik', 'Nächster Graph': 'Sonraki grafik',
         // book tr-2 mathe12-tr:
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     },
     phrase: [
         // tr0: the cover of the start page (BGY 11 mathe11) and the helpers of the module (outside every widget; check.mjs funktionen/*)
@@ -126,6 +132,12 @@ window.BuchTR && BuchTR.add('funktionen', {
         [': stauchen in $x$-Richtung', ': $x$ yönünde daraltma'], [': verschieben in $x$-Richtung', ': $x$ yönünde öteleme'],
         // book tr-2 mathe12-tr:
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -163,5 +175,11 @@ window.BuchTR && BuchTR.add('funktionen', {
         [/^(\d+) richtig$/, '$1 doğru'],
         // book tr-2 mathe12-tr:
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ]
 });

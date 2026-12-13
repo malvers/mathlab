@@ -51,6 +51,12 @@ window.BuchTR && BuchTR.add('analysis', {
         'Lösung mit der Ableitung': 'Türevle çözüm', 'x in cm': 'x (cm)', 'V in cm³': 'V (cm³)', 'r in cm': 'r (cm)',
         'O in cm²': 'A (cm²)', 'x in m': 'x (m)', 'A in m²': 'A (m²)',
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -120,6 +126,12 @@ window.BuchTR && BuchTR.add('analysis', {
         [' Dann ist $h = ', ' O zaman $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '\\,\\text{cm} = 2r$ olur: En iyi kutunun yüksekliği genişliğine eşittir.'],
         [' Die Seite parallel zur Mauer ist dann $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.', ' Duvara paralel kenar o zaman $60 - 2 \\cdot 15 = 30\\,\\text{m}$ uzunluğundadır.'],
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -138,5 +150,11 @@ window.BuchTR && BuchTR.add('analysis', {
         // optimieren: the surface of the tin is A in Turkish schools (German O): "$O(r)", "$O'(r)", "$O \approx"
         [/(^|\$)O('?\(r\)| \\approx)/g, '$1A$2'],
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-6 mathefos11-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ]
 });

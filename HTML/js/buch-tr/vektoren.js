@@ -28,6 +28,11 @@ window.BuchTR && BuchTR.add('vektoren', {
         'spitzer Winkel': 'dar açı', 'orthogonal': 'dik', 'stumpfer Winkel': 'geniş açı', 'parallel': 'paralel',
         'Parallelogramm': 'Paralelkenar', 'Rechteck': 'Dikdörtgen', 'Raute': 'Eşkenar dörtgen', 'Quadrat': 'Kare', 'Trapez': 'Yamuk',
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs vektoren/*)
@@ -52,6 +57,11 @@ window.BuchTR && BuchTR.add('vektoren', {
         ['$: rechter Winkel bei $A$', '$: $A$\'da dik açı'], ['$: benachbarte Seiten gleich lang', '$: komşu kenarlar eşit uzunlukta'],
         ['$: Diagonalen senkrecht zueinander', '$: köşegenler birbirine dik'], ['$ABCD$ ist ', '$ABCD$: '],
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -62,5 +72,10 @@ window.BuchTR && BuchTR.add('vektoren', {
         // have no space before and stay
         [/ \\circ /g, ' \\cdot '],
         // book tr-3 mathe13-tr:
+        // book tr-4 mathe12lk-tr:
+        // book tr-5 mathe13lk-tr:
+        // book tr-7 mathefos12-tr:
+        // book tr-8 mathegy12-tr:
+        // book tr-9 mathegy11-tr:
     ]
 });

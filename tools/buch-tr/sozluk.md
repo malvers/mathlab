@@ -223,3 +223,31 @@ Terms BGY 12 (`mathe12-tr`, block tr-2, 08.11.2026) added; the widgets use the s
 ## mathe13-tr (BGY 13, block tr-3)
 
 Terms the book adds (Integral, Stammfunktion, Hypothesentest, Gerade/Ebene im Raum …) go here.
+
+## mathe12lk-tr (BGY 12 Leistungskurs, block tr-4)
+
+Terms the book adds go here.
+
+## mathe13lk-tr (BGY 13 Leistungskurs, block tr-5)
+
+Terms the book adds go here.
+
+## mathefos11-tr (FOS 11, block tr-6)
+
+Terms the book adds go here.
+
+## mathefos12-tr (FOS 12, block tr-7)
+
+Terms the book adds go here.
+
+## mathegy12-tr (GY 12, block tr-8)
+
+Terms the book adds go here.
+
+## mathegy11-tr (GY 11, block tr-9)
+
+Terms the book adds go here.
+
+## mathegy6-tr (GY 6, block tr-10)
+
+Terms the book adds go here.
