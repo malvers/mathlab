@@ -19,6 +19,10 @@ window.BuchTR && BuchTR.add('geometrie', {
         // book tr-13 mathegy9-tr:
         // kreisteil (lb2): Kreisbogen = çember yayı (b), Kreisausschnitt = daire dilimi, Mittelpunktswinkel = merkez açı
         'Radius $r$': 'Yarıçap $r$', 'Mittelpunktswinkel $\\alpha$': 'Merkez açı $\\alpha$', 'Kreisbogen': 'Çember yayı', 'Kreisausschnitt': 'Daire dilimi',
+        // pythagoras (lb3-1): Kathetensatz / Höhensatz = dik kenar / yükseklik bağıntısı (Öklid bağıntıları); p, q, h stay
+        'Pythagoras': 'Pisagor', 'Kathetensatz': 'Dik kenar bağıntısı', 'Höhensatz': 'Yükseklik bağıntısı', 'Satz': 'Teorem', 'gleichschenklig': 'İkizkenar',
+        'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
+            '$C$ noktasını sürükle. Nokta $[AB]$ üzerindeki Thales çemberinde kalır; bu yüzden $C$\'deki açı her zaman diktir.',
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -41,6 +45,12 @@ window.BuchTR && BuchTR.add('geometrie', {
         // kreisteil (lb2): the circumference u is Ç (çemberin uzunluğu) as in the chapter text
         ['Kreis mit Kreisausschnitt und Kreisbogen', 'Daire dilimi ve çember yayı ile daire'], ['Anteil am Vollkreis: $', 'Tam dairedeki pay: $'],
         ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Yayın ucunu sürükle. Karşılaştırma için bütün daire: $\\text{Ç} \\approx '],
+        // pythagoras (lb3-1)
+        ['Rechtwinkliges Dreieck mit Quadraten über den Seiten', 'Kenarları üzerinde karelerle dik üçgen'], ['$ und $', '$ ve $'],
+        ['Die beiden Kathetenquadrate haben zusammen genau den Flächeninhalt des Hypotenusenquadrats.',
+            'İki dik kenar üzerindeki karelerin alanları toplamı, hipotenüs üzerindeki karenin alanına tam olarak eşittir.'],
+        ['Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.', 'Her dik kenar üzerindeki kare, altındaki dikdörtgen kadar büyüktür.'],
+        ['Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.', 'Yüksekliğin karesi, hipotenüsün iki parçasından oluşan dikdörtgen kadar büyüktür.'],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
