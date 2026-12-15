@@ -13,6 +13,8 @@
 window.BuchTR && BuchTR.add('os6', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os6/*)
+        // TANS (tangramos6): the names of the seven tans (as gy6 says Kare, Paralelkenar)
+        'großes Dreieck': 'büyük üçgen', 'mittleres Dreieck': 'orta üçgen', 'kleines Dreieck': 'küçük üçgen', 'Quadrat': 'Kare', 'Parallelogramm': 'Paralelkenar',
         // book tr-14 mathe5-tr:
         // wuerfelbauos6: a solid of unit cubes (yapı planı, önden / sağdan görünüm; hacim, yüzey alanı)
         'Treppe': 'Merdiven', 'Turm': 'Kule', 'Mauer': 'Duvar', 'Selbst bauen': 'Kendin yap', 'Körper': 'Cisim', 'vorne': 'ön',

@@ -634,7 +634,44 @@ and mathegy6-tr ($\text{Ç}$, $A$, $[AB]$, $|AB|$, (2, 5), `\div` for a division
 
 ## mathe5-tr (OS 5, block tr-14)
 
-Terms the book adds go here.
+Set by Piri (tr-14, 15.12.2026). The first Oberschule book in Turkish; ortaokul notation and the terms of mathegy6-tr and
+mathegy5-tr (Y O B basamak tablosu, Ç, A, [AB], (2, 5), ÷ / `\div`, refleks açı, L / mL, the Egyptian and Roman signs,
+Adam Ries). "Oberschule", "Hauptschulabschluss", "Realschulabschluss" stay German, explained once on the start page
+(grades 5–10 in Saxony; grade 5 = 5th grade of the ortaokul). **tr0 owner of os5 and os6.** `js/buch-tr/os5.js` is
+wrapped in a function for the helper `ek()` (the Turkish case ending after a number, from its last spoken word: 7'den
+13'e, 1000'e, 6'yı, 10'un; a decimal ends like its digits after the comma). os5 tr0 also writes `\div` and the thousands
+dot (`4\,700\,000` → 4.700.000) in the TeX of its widgets, because gy6 is not loaded on these pages. os6 tr0: the names
+of the tangram pieces (büyük / orta / küçük üçgen, Kare, Paralelkenar). Big numbers typed into self-checks: without dots
+(the start page says so; "12.000" would be read as 12 by `Buch.parseAnswer`), placeholders "ör. 1 200 000".
+
+| What | German book | Turkish edition |
+|---|---|---|
+| written arithmetic | schriftlich, halbschriftlich, im Kopf | alt alta, ara adımlarla, zihinden |
+| names | Summand, Summe, Minuend, Subtrahend, Differenz, Faktor, Produkt, Teilprodukt | toplanan, toplam, eksilen, çıkan, fark, çarpan, çarpım, kısmi çarpım |
+| carry, check | Übertrag, gemerkt, Überschlag, Probe, Umkehraufgabe | elde, elde, tahmin, sağlama, ters işlem |
+| subtracting | Ergänzen, Entbündeln | tamamlama (button: gy5's "Tamamla"), onluk bozma ("Onluk boz"); Turkish schools teach onluk bozma, said once |
+| steps of schriftlichos5 | „Schreibe 4 und übertrage 1 …“, „Von 7 bis 13 sind 6“ | “4 yazılır, 1 elde olarak sonraki sütuna geçer”, “7'den 13'e kadar 6 var”, “3 < 7, bu yüzden boz: 1 onluk → 10 birlik” |
+| German layouts | 952 : 7 = 136, factors side by side, partial products from the left digit | kept, with ÷ (“÷ 7 = 136”) and one sentence each in lb1-2 that this is the German layout |
+| order of operations | Term, Vorrangregeln, Punkt vor Strich, Klammer zuerst | ifade (işlem ifadesi), işlem önceliği, “Çarpma ve bölme önce” (gy6), “Önce parantez” |
+| laws | Vertauschungs-, Verbindungs-, Verteilungsgesetz | değişme, birleşme, dağılma özelliği |
+| powers | Zehnerpotenz, Grundzahl, Hochzahl, „zehn hoch sechs“, abgetrennte Zehnerpotenz | 10'un kuvveti, taban, üs, “10 üssü 6”, 10'un kuvveti ayrılarak (Sıfırları ayır) |
+| squares | Quadratzahl, Quadratwurzel, Plättchen | kare sayı, karekök, (kare) taş |
+| equations | Variable, Lösung, systematisches Probieren, Ungleichung | değişken, çözüm, sistemli deneme, eşitsizlik |
+| divisibility | Teiler, Vielfaches, Quersumme, Primzahlzwillinge | bölen, kat, rakamları toplamı, ikiz asallar; widget “2'ye bölünür / bölünmez” |
+| fractions | Bruchteil, Stammbruch, echt / unecht, ein Halbes | kesir kadarı (24'ün $\tfrac23$'si 16'dır), birim kesir, basit / bileşik, yarım; suffixes follow the reading ($\tfrac25$'si, $\tfrac14$'i, $\tfrac56$'te); units sekizde bir / sekizde birler in halbesos5 |
+| decimals | Zehnerbruch, Dezimalzahl, auf Zehntel runden | ondalık kesir, ondalık gösterim, en yakın onda birliğe yuvarlamak; table head Bin Y O B , o y b |
+| percent | Hunderterfeld, 25 % | yüzlük tablo, %25 (the German 25 % named once) |
+| grades | Noten 1–6 | kept (data-ans), “Almanya'da notlar 1 ile 6 arasındadır; 1 en iyi nottur” once |
+| oblique view | Verzerrungswinkel α = 45°, Verkürzungsverhältnis q = 0,5 | eğiklik açısı, kısaltma oranı |
+| cube | Würfelnetz, Kantenmodell, Spielwürfel, Bauplan | küp açınımı, ayrıt modeli, oyun zarı, yapı planı (wuerfelbauos6: Merdiven, Kule, Duvar, Kendin yap; önden, sağdan) |
+| surface | Oberfläche $O$ | yüzey alanı $A$ (also in the page formulas $A = 6 \cdot a \cdot a$) |
+| moves | Spiegelachse, Verschiebungspfeil, deckungsgleich, Bandornament | simetri ekseni, öteleme oku, eş, şerit süsleme |
+| symmetric words | OTTO, ANNA, UHU, MAMA; BOB, KOCH, DECK | OTO, ANNE, ATA, MAMA; vertical OTO, ATA, MUM, horizontal KOD, DEDE, BEBEK |
+| counting | Kerbholz, Strichliste, Fünferbündel | çetele çubuğu, çetele tablosu, beşli demet |
+| Babylonian | Keil, Winkelhaken, Sechzigersystem | dikey çivi, köşeli çivi, altmışlık sistem |
+| Adam Ries | Rechentisch, Rechenpfennig, Linie, Zwischenraum | hesap masası, (hesap) pulu, çizgi, aralık (as linien5); „Das macht nach Adam Ries …“ kept and explained |
+| Geodreieck | Geodreieck | gönye (açıölçerli üçgen gönye); the Exkursion keeps the brand name |
+| people | Lina, Lea, Lena, Mia, Ida, Lisa, Lia; Tim, Ben, Paul, Tom, Max, Jonas, Ole, Lars; Familie Kühn, Berger | Selin, Ece, Elif, Zeynep, Deniz, Nehir, Defne; Emre, Burak, Kerem, Can, Mert, Ahmet, Yusuf, Kaan; Yılmaz ailesi, Demir ailesi (Ali, Can and the historic persons stay) |
 
 ## mathe6-tr (OS 6, block tr-15)
 
