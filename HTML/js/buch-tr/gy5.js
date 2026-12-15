@@ -160,7 +160,7 @@ window.BuchTR && BuchTR.add('gy5', {
         ['$ und $', '$ ve $'], ['Jetzt vergleicht man nur die Zähler: ', 'Şimdi yalnızca paylar karşılaştırılır: '],
         ['Als Dezimalzahlen: ', 'Ondalık gösterimler: '], ['. Weiter rechts auf dem Zahlenstrahl heißt größer.', '. Sayı doğrusunda daha sağdaki sayı daha büyüktür.'],
         // mittel5
-        ['Mittelwert', 'Aritmetik ortalama'], ['Summe: ', 'Toplam: '], ['Geteilt durch die Anzahl: ', 'Sayıların adedine bölünür: '],
+        ['Mittelwert', 'Ortalama'], ['Summe: ', 'Toplam: '], ['Geteilt durch die Anzahl: ', 'Sayıların adedine bölünür: '],
         ['Was über der Linie war (gestrichelt grau), füllt genau die Lücken (gelb).', 'Çizginin üstünde kalan kısım (gri kesikli) boşlukları (sarı) tam olarak doldurur.'],
         // winkel5
         ['Deine Schätzung: ', 'Tahminin: '],
