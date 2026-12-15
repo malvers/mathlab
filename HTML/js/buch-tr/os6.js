@@ -24,14 +24,7 @@ window.BuchTR && BuchTR.add('os6', {
             "Yapı planında bir kareye dokun: Sayı, orada üst üste kaç küp durduğunu söyler (3'e kadar, sonra yine 0). Ayrıt uzunluğu 1 cm.",
         // book tr-15 mathe6-tr:
         // all os6 strings OS 6 needs (os6 tr0 belongs to mathe5-tr); the tangram helpers "Quadrat", "Parallelogramm" as the gy6 words
-        'Quadrat': 'Kare', 'Parallelogramm': 'Paralelkenar',
         // titelbildos6, wuerfelbauos6 (lb4): a solid of unit cubes ("Körper" is the geometrie word Cisim)
-        'Treppe': 'Merdiven', 'Turm': 'Kule', 'Mauer': 'Duvar', 'Selbst bauen': 'Kendin kur', 'vorne': 'ön',
-        'Körper aus Würfeln im Schrägbild': 'Küplerden oluşan cisim, eğik görünümde',
-        'Bauplan: Draufsicht mit den Höhen': 'Yapı planı: yükseklikleriyle üstten görünüm', 'Bauplan': 'Yapı planı',
-        'von vorn': 'önden', 'von rechts': 'sağdan',
-        'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
-            'Yapı planında bir kareye dokun: Sayı, orada üst üste kaç küp durduğunu söyler (3\'e kadar, sonra yine 0). Ayrıt uzunluğu 1 cm.',
         // tangramos6 (chapter S)
         'Tangram: sieben Teile in einem Quadrat': 'Tangram: bir karede yedi parça',
         // hanoios6 (chapter S): disk, çubuk, hamle ("Neu" is the gy5 word Baştan)
@@ -57,7 +50,6 @@ window.BuchTR && BuchTR.add('os6', {
         // book tr-16 mathe7-tr:
         // tangramos6 (os6 tr0 belongs to mathe5-tr; what OS 7 needs stands here): the pieces (TANS, lower case as in German;
         // "Quadrat", "Parallelogramm" are words of gy6.js)
-        'großes Dreieck': 'büyük üçgen', 'mittleres Dreieck': 'orta üçgen', 'kleines Dreieck': 'küçük üçgen',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os6/*)
@@ -83,9 +75,7 @@ window.BuchTR && BuchTR.add('os6', {
         ['), die 2 und die 12 nur eins.', '), 2\'nin ve 12\'nin yalnızca birer karesi var.'],
         // book tr-16 mathe7-tr:
         // tangramos6 (the list of the pieces of the same size is a rule below)
-        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: bir karenin içinde yedi parça'], ['Anteil am Quadrat: $', 'Karedeki payı: $'],
-        ['Ist das Quadrat 4 cm × 4 cm groß, hat das Teil $', 'Kare 4 cm × 4 cm ise parçanın alanı: $'],
-        ['Tippe auf ein Teil. Alle sieben zusammen ergeben das ganze Quadrat: $', 'Bir parçaya dokun. Yedi parçanın hepsi birlikte karenin tamamını oluşturur: $'],
+        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: bir karenin içinde yedi parça'],
     ],
     rule: [
         // tr0: notation of the module, for every book
