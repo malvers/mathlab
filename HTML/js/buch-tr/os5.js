@@ -100,6 +100,26 @@ window.BuchTR && BuchTR.add('os5', {
         'Unterstrichen ist, was als Nächstes gerechnet wird.': 'Altı çizili kısım, sıradaki adımda hesaplanır.',
         'Erlaubt sind natürliche Zahlen, + − · : und Klammern. Für · darfst du auch * tippen, für : auch /.':
             'Doğal sayılar, + − · ÷ ve parantezler kullanılabilir. · yerine * ve ÷ yerine / da yazabilirsin.',
+        // zehnerpotenzos5: 10'un kuvvetleri, üs (Hochzahl), sıfırları ayırmak, the calculator display
+        'Zehnerpotenzen': "10'un kuvvetleri", 'Nullen abtrennen': 'Sıfırları ayır', 'Hochzahl': 'Üs', 'Anzeige des Taschenrechners': 'Hesap makinesinin ekranı',
+        'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.': 'Lütfen en fazla 15 basamaklı bir doğal sayı gir, örneğin 4.700.000.',
+        'Die Zahl hat keine Endnull. Hier kann man keine Zehnerpotenz abtrennen.': "Sayının sonunda sıfır yok. Burada 10'un bir kuvveti ayrılamaz.",
+        'Vor dem Malpunkt steht keine Endnull mehr: Das ist die kürzeste Schreibweise.': 'Çarpma noktasının önündeki sayının sonunda artık sıfır yok: Bu en kısa yazılıştır.',
+        'So zeigt ein Taschenrechner mit 10 Stellen die Zahl:': '10 basamaklı bir hesap makinesi sayıyı şöyle gösterir:', 'Die Zahl passt in die Anzeige.': 'Sayı ekrana sığıyor.',
+        // quadratos5: kare sayılar, karekök; Plättchen = kare taş
+        'Quadrieren': 'Karesini al', 'Wurzel ziehen': 'Karekök al', 'Richtung': 'Yön', 'Seitenlänge n': 'Kenar uzunluğu n', 'Anzahl Plättchen': 'Taş sayısı',
+        '1 Reihe mit 1 Plättchen ergibt ein Quadrat aus 1 Plättchen.': '1 taşlık 1 sıra, 1 taştan oluşan bir kare oluşturur.',
+        'Bitte eine Zahl von 1 bis 440 eingeben.': 'Lütfen 1 ile 440 arasında bir sayı gir.',
+        // probierenos5: denklemleri ve eşitsizlikleri deneyerek çözmek
+        'Aufgabe': 'İşlem', 'Einsetzen': 'Yerine koy', 'Alle Zahlen prüfen': 'Bütün sayıları dene', 'stimmt!': 'doğru!',
+        'Nimm eine größere Zahl.': 'Daha büyük bir sayı dene.', 'Nimm eine kleinere Zahl.': 'Daha küçük bir sayı dene.',
+        'erfüllt die Ungleichung.': 'eşitsizliği sağlıyor.', 'erfüllt sie nicht.': 'eşitsizliği sağlamıyor.',
+        'Zahlenstrahl mit den eingesetzten Zahlen': 'Yerine konan sayıları gösteren sayı doğrusu',
+        // teilbarkeitos5: bölünebilme kuralları, rakamları toplamı, bölenler, asal sayı
+        'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Lütfen 1 ile 999.999.999 arasında bir doğal sayı gir.',
+        'Durch 2 und durch 3 teilbar.': "Hem 2'ye hem 3'e bölünür.", 'Durch 2, aber nicht durch 3 teilbar.': "2'ye bölünür ama 3'e bölünmez.",
+        'Durch 3, aber nicht durch 2 teilbar.': "3'e bölünür ama 2'ye bölünmez.", 'Weder durch 2 noch durch 3 teilbar.': "Ne 2'ye ne de 3'e bölünür.",
+        'Die 1 hat nur einen Teiler. Sie ist keine Primzahl.': "1'in yalnızca bir böleni var. 1 asal sayı değildir.",
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -108,6 +128,17 @@ window.BuchTR && BuchTR.add('os5', {
         // book tr-14 mathe5-tr:
         // zahlenstrahlos5
         ['Richtig: ', 'Doğru: '],
+        // zehnerpotenzos5
+        ['Alle Schreibweisen: ', 'Bütün yazılışlar: '],
+        // quadratos5
+        ['Umgekehrt: ', 'Tersine: '], ['$, denn $', '$, çünkü $'], ['$ ist zu klein, $', '$ çok küçük, $'], ['$ ist zu groß. ', '$ çok büyük. '],
+        // probierenos5
+        ['Einsetzen: ', 'Yerine koyunca: '], [' ist zu klein.', ' çok küçük.'], [' ist zu groß.', ' çok büyük.'], ['Lösung: ', 'Çözüm: '],
+        ['. Mit der Umkehraufgabe geht es direkt: ', '. Ters işlemle doğrudan bulunur: '], ['Alle Lösungen: ', 'Bütün çözümler: '],
+        [', … und jede größere Zahl.', ', … ve daha büyük her sayı.'], ['Bisher gefundene Lösungen: ', 'Şimdiye kadar bulunan çözümler: '],
+        ['Noch keine Lösung gefunden.', 'Henüz çözüm bulunmadı.'], [' Eine Ungleichung hat oft viele Lösungen.', ' Bir eşitsizliğin çoğu zaman pek çok çözümü vardır.'],
+        // teilbarkeitos5
+        ['<b>Alle Teiler</b> (', '<b>Bütün bölenler</b> ('],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -138,6 +169,10 @@ window.BuchTR && BuchTR.add('os5', {
         // vorrangSteps: the errors
         [/([\d ]+) − ([\d ]+) geht in den natürlichen Zahlen nicht\./g, '$1 − $2 işlemi doğal sayılarda yapılamaz.'],
         [/([\d ]+) [:÷] ([\d ]+) geht nicht ohne Rest auf\. Wähle andere Zahlen\./g, '$1 ÷ $2 kalansız bölünmüyor. Başka sayılar seç.'],
+        // the ortaokul notation in the formulas of the widgets: ÷ for division (gy6's tr0 rule is not loaded on these pages)
+        // and the thousands with the Turkish dot, 4\,700\,000 → 4.700.000 (as finanz.js)
+        [/\$[^$]*\$/g, m => m.replace(/([\d}a-z]) : (?=[\d\\a-z(])/g, '$1 \\div ')],
+        [/(\d)\\,(?=\d{3}(?!\d))/g, '$1.'],
         // book tr-14 mathe5-tr:
         // zahlenstrahlos5: the step buttons ("Schritt 1 000" with a plain space → "Adım 1.000"), the aria label, the sentences
         [/(<button type="button" data-v="\d+">)Schritt ([\d ]+)(?=<\/button>)/g, (m, a, n) => a + 'Adım ' + n.replace(/ /g, '.')],
@@ -153,6 +188,39 @@ window.BuchTR && BuchTR.add('os5', {
         // vorrangos5: ÷ in the preset buttons and in the TeX of the steps (ortaokul notation)
         [/(<button type="button" class="b-btn" data-p="\d+">)([^<]*)/g, (m, a, t) => a + t.replace(/ : /g, ' ÷ ')],
         [/(<p class="os5-st[^"]*"><span>\$)([^$]*)/g, (m, a, t) => a + t.replace(/ : /g, ' \\div ').replace(/(\d)\\,(?=\d{3})/g, '$1.')],
+        // zehnerpotenzos5: "Üs 6 şunu söyler", the number words of the powers of ten, the sentences around the zeros
+        ...(() => {
+            const TEN = { 'eins': 'bir', 'zehn': 'on', 'hundert': 'yüz', 'tausend': 'bin', 'zehntausend': 'on bin', 'hunderttausend': 'yüz bin',
+                'eine Million': 'bir milyon', 'zehn Millionen': 'on milyon', 'hundert Millionen': 'yüz milyon', 'eine Milliarde': 'bir milyar',
+                'zehn Milliarden': 'on milyar', 'hundert Milliarden': 'yüz milyar', 'eine Billion': 'bir trilyon' };
+            return [[/Die Hochzahl (\d+) sagt: \d+ Faktoren? 10, also (eine|\d+) Nullen?\. Das ist <b>([^<]+)<\/b>\./, (m, n, z, w) =>
+                'Üs ' + n + ' şunu söyler: ' + n + ' tane 10 çarpanı, yani ' + (z === 'eine' ? 'bir' : z) + ' sıfır. Bu, <b>' + (TEN[w] || w) + '</b> eder.']];
+        })(),
+        [/Du kannst noch (\d+) (?:Nullen|Null) mehr abtrennen\./, '$1 sıfır daha ayırabilirsin.'],
+        [/Die Zahl ist zu lang\. Der Rechner zeigt (\$[^$]*\$): Rücke das Komma um (\d+) Stellen nach rechts, dann hast du die Zahl\./,
+            'Sayı çok uzun. Hesap makinesi $1 gösterir: Virgülü $2 basamak sağa kaydırırsan sayıyı elde edersin.'],
+        // quadratos5
+        [/^(\d+) mal (\d+) Plättchen(?: und (\d+) weitere)?$/, (m, a, b, e) => a + ' · ' + b + ' kare taş' + (e ? ' ve ' + e + ' taş daha' : '')],
+        [/(\d+) Reihen mit je (\d+) Plättchen ergeben ein Quadrat aus ([\d ]+) Plättchen\./, 'Her birinde $2 taş olan $1 sıra, $3 taştan oluşan bir kare oluşturur.'],
+        [/(\d+) ist eine Quadratzahl: Die Plättchen bilden ein Quadrat mit der Seite (\d+)\./, '$1 bir kare sayıdır: Taşlar, bir kenarında $2 taş olan bir kare oluşturur.'],
+        [/(<p class="g5-big">)(\d+) ist keine Quadratzahl\./, '$1$2 bir kare sayı değildir.'],
+        [/Es bleiben (\d+) Plättchen übrig, zum nächsten Quadrat fehlen (\d+)\./, '$1 taş artar, bir sonraki kare için $2 taş eksik.'],
+        [/\$ liegt zwischen (\d+) und (\d+)\./, '$$, $1 ile $2 arasındadır.'],
+        // probierenos5: ÷ and the dot in the task buttons
+        [/(<button type="button" data-v="\d">x) : (6 = 9<\/button>)/, '$1 ÷ $2'], [/(<button type="button" data-v="\d">10<sup>x<\/sup> = 1) (000<\/button>)/, '$1.$2'],
+        [/ \((\d+) Zahlen\)\./, ' ($1 sayı).'],
+        // teilbarkeitos5: "2'ye bölünür", the reason of every rule
+        ...(() => {
+            const ek = s => s + "'" + ({ 2: 'ye', 3: 'e', 4: 'e', 5: 'e', 6: 'ya', 9: 'a', 10: 'a' })[s];
+            return [
+                [/<b>durch (\d+)( nicht)?:<\/b>/g, (m, d, n) => '<b>' + ek(d) + (n ? ' bölünmez:' : ' bölünür:') + '</b>'],
+                [/Die letzte Ziffer (\d) ist (gerade|ungerade)\./g, (m, x, g) => 'Son rakam ' + x + ', ' + (g === 'gerade' ? 'çifttir.' : 'tektir.')],
+                [/Quersumme ([^<]*?) ist (nicht )?durch (\d) teilbar\./g, (m, q, n, d) => 'Rakamları toplamı ' + q + ', ' + ek(d) + (n ? ' bölünmez.' : ' bölünür.')],
+                [/Die letzten zwei Ziffern bilden (\d+), das ist (nicht )?durch 4 teilbar\./g, (m, x, n) => 'Son iki rakam ' + x + " sayısını oluşturur; bu sayı 4'e " + (n ? 'bölünmez.' : 'bölünür.')],
+                [/Die letzte Ziffer ist (\d)(, nicht 0 oder 5|, nicht 0)?\./g, (m, x, n) => 'Son rakam ' + x + (n ? (/5/.test(n) ? '; 0 ya da 5 değil.' : '; 0 değil.') : '.')],
+            ];
+        })(),
+        [/([\d ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 bir asal sayıdır: tam iki böleni var.'], [/([\d ]+) ist keine Primzahl\./, '$1 asal sayı değildir.'],
     ]
 });
 })();
