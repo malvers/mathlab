@@ -20,6 +20,10 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         'Dach': 'Çatı', 'Spurgerade': 'İz doğrusu', 'Zwei Ebenen im Raum und ihre Schnittgerade': 'Uzayda iki düzlem ve arakesit doğruları',
         'Mindestens ein Koeffizient von $x$, $y$, $z$ muss ungleich null sein, sonst ist es keine Ebene.': '$x$, $y$, $z$ katsayılarından en az biri sıfırdan farklı olmalı, yoksa bu bir düzlem değildir.',
         // book tr-22 mathegy11lk-tr:
+        // koordsys3d (lb3-1): Zylinder- / Kugelkoordinaten = silindirik / küresel koordinatlar, Länge / Breite = boylam / enlem
+        'Welches Koordinatensystem?': 'Hangi koordinat sistemi?', 'Ein Punkt im Raum mit seinen Zylinder- oder Kugelkoordinaten': 'Uzayda bir nokta ve onun silindirik ya da küresel koordinatları',
+        'Abstand $r$ zur $z$-Achse': '$z$ eksenine uzaklık $r$', 'Winkel $\\varphi$': 'Açı $\\varphi$', 'Höhe $z$': 'Yükseklik $z$',
+        'Abstand $r$ zum Ursprung': 'Orijine uzaklık $r$', 'Länge $\\varphi$': 'Boylam $\\varphi$', 'Breite $\\vartheta$': 'Enlem $\\vartheta$',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
@@ -32,6 +36,12 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         ['Die linken Seiten sind keine Vielfachen: Die Ebenen <b>schneiden</b> sich in einer Geraden. ', 'Sol taraflar birbirinin katı değil: Düzlemler bir doğruda <b>kesişir</b>. '],
         ['Gelöst: $', 'Çözüm: $'], ['Schnittgerade: ', 'Arakesit doğrusu: '], ['. Ganzzahliger Richtungsvektor: $', '. Tam sayılı doğrultu vektörü: $'],
         // book tr-22 mathegy11lk-tr:
+        // koordsys3d (the tuple of the coordinates has its rule below)
+        ['Zylinderkoordinaten', 'Silindirik koordinatlar'], ['Kugelkoordinaten', 'Küresel koordinatlar'], ['Kartesisch: $', 'Kartezyen: $'],
+        ['$ mit der Länge $\\varphi$ und der Breite $\\vartheta$', '$; boylam $\\varphi$, enlem $\\vartheta$'],
+        ['$. Alle Punkte mit demselben $r$ liegen auf einem Zylindermantel um die $z$-Achse.', "$. $r$'si aynı olan tüm noktalar $z$ ekseni etrafındaki bir silindir yüzeyinin üzerindedir."],
+        ['$. Alle Punkte mit demselben $r$ liegen auf einer Kugel um den Ursprung; auf der Erde sind $\\varphi$ und $\\vartheta$ die geografische Länge und Breite.',
+    "$. $r$'si aynı olan tüm noktalar merkezi orijin olan bir kürenin üzerindedir; Dünya'da $\\varphi$ ve $\\vartheta$ coğrafi boylam ve enlemdir."],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -40,5 +50,10 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         [/Die linke Seite von \$E_2\$ ist das ([^ ]+)-Fache der linken Seite von \$E_1\$\. Rechts: /g, "$$E_2$$'nin sol tarafı, $$E_1$$'in sol tarafının $1 katıdır. Sağ taraf: "],
         [/Freie Variable \$([xyz]) = t\$, übrig bleibt für \$([xyz])\$ und \$([xyz])\$: /g, 'Serbest değişken $$$1 = t$$; $$$2$$ ve $$$3$$ için kalan: '],
         // book tr-22 mathegy11lk-tr:
+        // koordsys3d: the coordinate tuples with commas, (r, φ, z) = (3, 50°, 2) and with a decimal comma (3;\ 50°;\ 2{,}5), as on the pages
+        [/\((r;\\,\\varphi;\\,(?:z|\\vartheta))\) = \(([^;()]+);\\,([^;()]+);\\,([^()]+)\)/g, (m, h, a, b, c) => {
+    const sep = /\{,\}/.test(a + b + c) ? ';\\ ' : ', ';
+    return '(' + h.replace(/;\\,/g, ', ') + ') = (' + a + sep + b + sep + c + ')';
+        }],
     ]
 });
