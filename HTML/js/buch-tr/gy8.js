@@ -38,6 +38,15 @@ window.BuchTR && BuchTR.add('gy8', {
         'Die beiden Geraden des Gleichungssystems und ihr Schnittpunkt': 'Denklem sisteminin iki doğrusu ve kesişim noktaları',
         // streckung8 (zentrische Streckung = homoteti, Streckzentrum = homoteti merkezi O, Streckfaktor = homoteti oranı k)
         'Streckfaktor $k$': 'Homoteti oranı $k$',
+        // aehnlich8 (Ähnlichkeit = benzerlik, Hauptähnlichkeitssatz = AA benzerlik teoremi; the table and the verdicts are rules below)
+        'Ein Beispiel zeigen': 'Bir örnek göster', 'gegeben': 'verilen', 'dein Dreieck': 'senin üçgenin',
+        'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': 'Verilen bir üçgen ve karşılaştırmak için ikinci bir üçgen',
+        // gulliver8 ('Einheitswürfel' is a word of js/buch-tr/gy5.js in the plural: here rules tied to the widget)
+        'Streckfaktor': 'Homoteti oranı',
+        // schatten8 (Schattenmethode = gölge yöntemi, Försterdreieck = ormancı üçgeni; the shadows s, S and the height H stay)
+        'Schattenmethode': 'Gölge yöntemi', 'Försterdreieck': 'Ormancı üçgeni', 'Methode': 'Yöntem', 'Sonnenhöhe': 'Güneşin yüksekliği',
+        'Abstand $d$ zum Baum': 'Ağaca uzaklık $d$', 'Höhe ausrechnen': 'Yüksekliği hesapla', 'Neuer Baum': 'Yeni ağaç', 'Stab 2 m': 'Çubuk 2 m',
+        'Baum und Stab mit ihren Schatten': 'Gölgeleriyle ağaç ve çubuk', 'Höhenmessung mit dem Försterdreieck': 'Ormancı üçgeniyle yükseklik ölçümü',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -84,6 +93,25 @@ window.BuchTR && BuchTR.add('gy8', {
         [' Alle Winkel bleiben gleich.', ' Bütün açılar aynı kalır.'],
         ['Zieh an $Z$, $A$, $B$ und $C$. Die gestrichelten Strahlen beginnen in $Z$ und gehen durch Punkt und Bildpunkt.',
             "$O$, $A$, $B$ ve $C$ noktalarını sürükle. Kesikli ışınlar $O$'dan başlar, noktadan ve onun görüntüsünden geçer."],
+        // aehnlich8
+        ['Die drei Punkte liegen auf einer Geraden: Das ist kein Dreieck.', 'Üç nokta bir doğru üzerinde: Bu bir üçgen değil.'],
+        [' Mit $k = 1$ sind die Dreiecke sogar kongruent.', ' $k = 1$ olduğu için üçgenler eş bile.'],
+        ['Noch nicht ähnlich: ', 'Henüz benzer değil: '], ['Nur ein Winkel stimmt.', 'Yalnızca bir açı tutuyor.'], ['Kein Winkel stimmt.', 'Hiçbir açı tutmuyor.'],
+        [' Die Seitenverhältnisse sind verschieden.', ' Kenar oranları farklı.'],
+        ['Zieh die gelben Ecken auf die Gitterpunkte. Schaffst du ein Dreieck, das ähnlich zum gegebenen ist, aber anders liegt?',
+            'Sarı köşeleri ızgara noktalarına sürükle. Verilen üçgene benzer, ama farklı konumda bir üçgen yapabilir misin?'],
+        // gulliver8
+        ['Gulliver ist 12-mal so groß wie ein Liliputaner. Seine Haut hat also die $144$-fache Fläche, sein Körper das $1728$-fache Volumen. ',
+            "Gulliver bir Liliputlunun 12 katı büyüklüğündedir. Bu yüzden derisinin alanı $144$ katı, vücudunun hacmi $1728$ katıdır. "],
+        ['Bei Jonathan Swift rechnen die Mathematiker des Kaisers genau so und geben ihm jeden Tag Essen für 1724 Liliputaner, vier weniger als $12^3$.',
+            "Jonathan Swift'in kitabında imparatorun matematikçileri tam böyle hesaplar ve ona her gün 1724 Liliputluya yetecek yemek verir; bu, $12^3$'ten dört eksiktir."],
+        // schatten8
+        ['Die Sonnenstrahlen fallen parallel ein. Das blaue und das gelbe Dreieck sind deshalb ähnlich: $\\dfrac{H}{2\\,\\text{m}} = \\dfrac{S}{s}$.',
+            'Güneş ışınları paralel gelir. Bu yüzden mavi ve sarı üçgenler benzerdir: $\\dfrac{H}{2\\,\\text{m}} = \\dfrac{S}{s}$.'],
+        ['Du hältst ein gleichschenklig-rechtwinkliges Dreieck vor das Auge (Augenhöhe $1{,}6$ m) und peilst an seiner langen Seite entlang. Diese Linie steigt unter $45^\\circ$: ',
+            'Gözünün önünde ikizkenar dik bir üçgen tutuyorsun (göz yüksekliği $1{,}6$ m) ve uzun kenarı boyunca nişan alıyorsun. Bu çizgi $45^\\circ$ ile yükselir: '],
+        ['Treffer!</b> Du siehst genau die Spitze.', 'Tam isabet!</b> Tepeyi tam olarak görüyorsun.'],
+        ['Deine Peillinie geht über die Spitze hinweg: Geh näher heran.', 'Nişan çizgin tepenin üstünden geçiyor: Daha yakına gel.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -171,6 +199,26 @@ window.BuchTR && BuchTR.add('gy8', {
                 : '<b>Küçültme</b>: Her doğru parçası $' + a + '$ katına, alan $k^2 = ' + b + '$ katına iner.'],
         [/<th>Original<\/th><th>Bild<\/th><th>Verhältnis<\/th>/g, '<th>Asıl şekil</th><th>Görüntü</th><th>Oran</th>'],
         [/<td>Winkel bei \$A\$<\/td>/g, () => "<td>$A$'daki açı</td>"], [/<td>gleich<\/td>/g, '<td>aynı</td>'], [/<tr><td>Fläche<\/td>/g, '<tr><td>Alan</td>'],
+        // aehnlich8: the table (klein, mittel, groß; the head "Seiten­verhältnis" has a soft hyphen) and the verdict with k
+        [/<th>klein<\/th><th>mittel<\/th><th>groß<\/th>/g, '<th>küçük</th><th>orta</th><th>büyük</th>'],
+        [/<tr><td>Winkel, gegeben<\/td>/g, '<tr><td>Verilen açılar</td>'], [/<tr><td>Winkel bei dir<\/td>/g, '<tr><td>Senin açıların</td>'],
+        [/<tr><td>Seiten­verhältnis<\/td>/g, '<tr><td>Kenar oranı</td>'],
+        [/Ähnlich!<\/b> Alle Winkel stimmen überein, und alle Seiten sind mit demselben Faktor \$k \\approx ([^$]*)\$ gestreckt\./g,
+            (m, k) => 'Benzer!</b> Bütün açılar aynı ve bütün kenarlar aynı $k \\approx ' + k + '$ oranıyla çarpılmış.'],
+        // gulliver8: the unit cube, the aria label, the table and the sentence for the other k
+        [/(<text class="g8-lab"[^>]*>)Einheitswürfel(?=<)/g, '$1Birim küp'],
+        [/Ein Einheitswürfel und ein Würfel aus (\d+) hoch drei Einheitswürfeln/g, 'Bir birim küp ve $1 × $1 × $1 birim küpten oluşan bir küp'],
+        [/<th>Einheitswürfel<\/th><th>großer Würfel<\/th><th>Faktor<\/th>/g, '<th>Birim küp</th><th>Büyük küp</th><th>Kat</th>'],
+        [/<tr><td>Kantenlänge<\/td>/g, '<tr><td>Ayrıt uzunluğu</td>'], [/<tr><td>Oberfläche<\/td>/g, '<tr><td>Yüzey alanı</td>'], [/<tr><td>Volumen<\/td>/g, '<tr><td>Hacim</td>'],
+        [/Alle Längen werden \$1\$-mal so groß, jede Fläche \$1\^2 = 1\$-mal so groß, das Volumen \$1\^3 = 1\$-mal so groß\./g, '$k = 1$ ile uzunluklar, alanlar ve hacim değişmez.'],
+        [/Alle Längen werden \$(\d+)\$-mal so groß, jede Fläche \$(\d+\^2 = \d+)\$-mal so groß, das Volumen \$(\d+\^3 = \d+)\$-mal so groß\./g,
+            (m, a, b, c) => 'Bütün uzunluklar $' + a + '$ katına, her alan $' + b + '$ katına, hacim $' + c + '$ katına çıkar.'],
+        // schatten8: the measured lengths and the forester's triangle
+        [/Gemessen: Der Stab ist \$2\$ m hoch, sein Schatten ist \$s \\approx ([^$]*)\$ m lang\. Der Schatten des Baums ist \$S \\approx ([^$]*)\$ m lang\./g,
+            (m, a, b) => 'Ölçülen: Çubuk $2$ m yüksekliğinde, gölgesi $s \\approx ' + a + '$ m uzunluğunda. Ağacın gölgesi $S \\approx ' + b + '$ m uzunluğunda.'],
+        [/\. Tatsächlich ist der Baum \$([^$]*)\$ m hoch\./g, (m, h) => '. Ağaç gerçekte $' + h + '$ m yüksekliğinde.'],
+        [/Auf \$d = ([^$]*)\$ m steigt sie um \$([^$]*)\$ m\./g, (m, a, b) => '$d = ' + a + '$ m boyunca $' + b + '$ m yükselir.'],
+        [/Du siehst den Baum in \$([^$]*)\$ m Höhe, unter der Spitze: Geh weiter zurück\./g, (m, h) => 'Ağacı $' + h + '$ m yükseklikte, tepesinin altında görüyorsun: Daha geriye git.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
