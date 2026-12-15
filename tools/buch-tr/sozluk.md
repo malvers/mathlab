@@ -555,7 +555,47 @@ Terms the book adds go here.
 
 ## mathegy5-tr (GY 5, block tr-21)
 
-Terms the book adds go here.
+Set by Çelebi (tr-21, 15.12.2026). The first grade-5 book; ortaokul notation as in mathegy6-tr (`\cdot` stays, `\div` for
+division, Ç, A, [AB], (2, 5)), grade 5 compared with the 5th grade of the ortaokul on the start page. Thousands with a dot
+in the text and in maths (4.738.216, $524.288$), four-digit numbers as the German book writes them; times of day with a
+colon as in the German book (7:05, 19:45). **tr0 owner of gy5** (for GY 5, OS 5, OS 6): the rules write the Turkish number
+words of wort() (TDK: every word apart, "bin" without "bir": dört milyon yedi yüz otuz sekiz bin iki yüz on altı), read a
+decimal number the MEB way ("Okunuşu: üç tam binde kırk yedi" for 3,047), the plain-text points (2 | 1) → (2, 1) /
+(1,5; 2), and the division sign ÷ in the plain widget text **outside $…$** (in TeX the gy6 tr0 rule writes `\div`, so
+pages that load gy5 and gy6 keep gy6's phrase keys).
+
+| What | German book | Turkish edition |
+|---|---|---|
+| place value table | Stellenwerttafel, Mrd HM ZM M HT ZT T H Z E, z h t | **basamak tablosu**; bölük heads MLR. · MİLYONLAR · BİNLER · BİRLER with **Y O B** (yüzler, onlar, birler) in every bölük; the tables with a comma (stellenwert5 dezimal, komma5) get a row BİN./BİNLER · BİRLER · ONDALIK over Y O B and **o y b** (onda birler, yüzde birler, binde birler) - rules tied to `g5-sw` |
+| Billion | Milliarde, Billion | milyar, **trilyon** (German Billion = 10¹²); the aside on English "billion" adapted to milyar / Milliarde / Billion |
+| reading a decimal | „drei Komma vier sieben“ | **üç tam yüzde kırk yedi** (MEB); the German warning not to say "siebenundvierzig" became: "üç virgül kırk yedi" sounds bigger than 3,5 |
+| rounding | auf Zehner, Hunderter … runden, auf Zehntel | en yakın **onluğa, yüzlüğe, binliğe, on binliğe, yüz binliğe, milyonluğa**; en yakın **onda birliğe, yüzde birliğe**; yukarı / aşağı yuvarlamak (zahlenstrahl5 too) |
+| place value | Wert einer Ziffer, Stelle, Dreiergruppe | basamak değeri, basamak, bölük |
+| predecessor / successor | Vorgänger, Nachfolger | bir önceki sayı, bir sonraki sayı |
+| estimating | Überschlag, Rasterverfahren | tahmin, ızgara yöntemi |
+| names of the operations | Summand, Minuend, Subtrahend, Faktor, Dividend, Divisor; Summe, Differenz, Produkt, Quotient | toplanan, eksilen, çıkan, çarpan, bölünen, bölen; toplam, fark, çarpım, bölüm (table head "bölünen ÷ bölen") |
+| division | Rest, Probe, schriftlich dividieren | kalan ("6, kalan 3"), sağlama, bölme işlemi; the German layout `952 : 7 = 136` stays as a table (÷), one sentence says the quotient stands after "=" in Germany |
+| powers | Potenz, Basis, Exponent, „zwei hoch fünf“, Quadratzahl, Zehnerpotenz | üslü ifade, taban, üs, “2'nin 5. kuvveti” / “iki üssü beş”, kare sayı, 10'un kuvveti |
+| divisors | Teiler, Vielfaches, $3 \mid 12$, Teilermenge $T_{12}$, Quersumme | bölen, kat, $3 \mid 12$ (“3, 12'yi böler”), bölenler kümesi $T_{12}$ (T as mathegy6-tr), rakamları toplamı |
+| fractions | Stammbruch, Zehnerbruch, echt / unecht, gemischte Zahl, gleichwertig, kürzen / erweitern | birim kesir, ondalık kesir, basit / bileşik kesir, tam sayılı kesir, denk kesirler, sadeleştirmek / genişletmek; suffixes after a fraction follow its reading ($\tfrac23$'si, $\tfrac34$'ü, $\tfrac12$'in) |
+| mean | arithmetisches Mittel, Mittelwert | aritmetik ortalama, kısaca ortalama (the label in mittel5: Ortalama) |
+| lines | Strecke $\overline{AB}$, Strahl, Gerade, Ursprung | doğru parçası $[AB]$, ışın, doğru, başlangıç noktası (orijin) O(0, 0); x ekseni, y ekseni |
+| angles | Schenkel, Scheitel (widget label S), spitz, recht, stumpf, gestreckt, überstumpf, Vollwinkel, Nullwinkel | kol, köşe (**K** in winkel5, rule tied to its vertex dot), dar, dik, geniş, doğru açı, **refleks açı** (180°–360°), tam açı, sıfır açı; Geodreieck = gönye |
+| angle pairs | Scheitel-, Neben-, Stufen-, Wechselwinkel | ters, komşu bütünler, yöndeş, iç ters açılar (as mathegy6-tr) |
+| symmetry | achsen- / punktsymmetrisch, Symmetrieachse, -zentrum | doğruya / noktaya göre simetrik, simetri ekseni, simetri merkezi |
+| movements | Verschiebung, Drehung (Zentrum Z), Spiegelung, Bildfigur $A'$ „A Strich“, Umlaufsinn | öteleme, döndürme (merkez **O**, also spiegel5), yansıma, görüntü $A'$ “A üssü”, dolaşım yönü |
+| rectangle | Flächeninhalt $A$, Umfang $u$ | alan $A$, çevre $\text{Ç}$ (also rechteck5: "Ç = 20 cm", $\text{Ç} = 2 \cdot a + 2 \cdot b$) |
+| area units | Ar, Hektar | ar (a), hektar (ha); dekar named once for Turkey |
+| cuboid | Quader, Würfel, Ecken, Kanten, Flächen, Ansichten, Schrägbild, Netz | dikdörtgenler prizması, küp, köşe, ayrıt, yüz, üstten / önden / yandan görünüm, eğik görünüm, açınım |
+| volume, surface | $V$, Oberflächeninhalt $O$ | hacim $V$, yüzey alanı **$A$** (also quader5: "A = 52 cm²", $A = 2 \cdot (ab + ac + bc)$); $A_A$, $A_B$ for two boxes |
+| hollow measures | Liter l, Milliliter ml, Hektoliter hl | **L, mL, hL** (MEB) in the pages; einheiten5 shows only dm³ / cm³ |
+| units | Größe, Maßzahl, Einheit, Einheitentreppe, Umrechnungszahl | büyüklük, sayı, birim, birimler merdiveni, dönüştürme sayısı; d, h, min, s stay (SI) |
+| everyday | Fahrplan, Fermi-Aufgabe, Schulsportfest | tarife, Fermi sorusu, okul spor şenliği |
+| numerals | Additionssystem, Stellenwertsystem, Zweier-, Fünfer-, Zwanzigersystem | toplamalı sistem, basamak değerli sistem, ikilik, beşlik, yirmilik sistem ($1011_2$ stays) |
+| Egyptian, Maya | Strich, Fessel, Seil, Lotus (Finger, Kaulquappe); Punkt, Strich, Muschel | çizgi, kemer, ip, nilüfer (parmak, iribaş); nokta, çizgi, deniz kabuğu (also zahlschrift5) |
+| Adam Ries | Linienbrett, Rechenpfennige, bündeln, Übertrag, „Nach Adam Ries(e)“ | çizgili hesap tahtası, hesap pulları, gruplamak, elde; the saying kept in German and explained |
+| people | Lea, Lena, Mia, Ben, Paul, Tom, Tim, Max, Emil, Jana, Lisa, Emma, Ida, Ole, Pia | Ece, Elif, Zeynep, Burak, Kerem, Can, Emre, Mert, Ahmet, Selin, Nehir (Lisa and Emma, different chapters), Deniz, Yusuf, Defne; classes 5a, 5b → 5-A, 5-B |
+| words with a vertical axis | OTTO, ANNA, TOM, UHU, MAMA | ATA, ANNE, OTO, MUM, TAVA (Turkish words, the same pattern: one word fails) |
 
 ## mathegy11lk-tr (GY 11 Leistungskurs, block tr-22)
 

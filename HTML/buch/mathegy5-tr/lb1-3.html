@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 5 · Bölüm 1.3 · Bölenler ve asal sayılar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Bölenler ve katlar, bölünebilme kuralları, Eratosthenes kalburu, asal çarpanlar. Bölüm 1.3, etkileşimli ders kitabı Matematik · Gymnasium 5: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 5</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.3 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.3 · ÖĞRENME ALANI 1 · EYLÜL · EKİM</p>
+            <h1>Bölenler ve asal sayılar</h1>
+            <p class="b-hero-lead">24 kek 5 kişiye adil paylaştırılabilir mi? 6 kişiye? 8 kişiye? Bir sayıyı hangi sayıların kalansız <b>böldüğünü</b> çoğu zaman rakamları ele verir.
+                Bazı sayılar hiç parçalanamaz, yalnızca 1'e ve kendisine bölünür. Bu <b>asal sayılar</b>, bütün diğer sayıların çarpılarak oluştuğu
+                yapı taşlarıdır.</p>
+            <div class="b-chips"><span class="b-chip">3 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="sieb5" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir sayının <b>bölenlerini</b> ve <b>katlarını</b> bulmak</li>
+                <li>2, 3, 4, 5, 6 ve 10 ile <b>bölünebilme kurallarını</b> uygulamak</li>
+                <li><b>asal sayıları</b> tanımak ve <b>Eratosthenes kalburu</b> ile bulmak</li>
+                <li>sayıları <b>asal çarpanlarına</b> ayırmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="8" data-ph="Sayı"><p class="b-q-text">$48 \div 6$ işlemini yap.</p><div class="b-sol"><p>$6 \cdot 8 = 48$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Kalan"><p class="b-q-text">$23 \div 7$ işleminde kalan kaçtır?</p><div class="b-sol"><p>$3 \cdot 7 = 21$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">36 bir çift sayı mıdır?</p><div class="b-mc"><button>evet</button><button>hayır</button></div><div class="b-sol"><p>Son rakamı olan 6 çifttir.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DİKDÖRTGEN DİZMEK</div>
+            <div class="b-text"><p>12 eş kareden (pul, kareli kâğıt kareleri) dizilebilecek bütün dikdörtgenleri dizin. Aynısını 7, 16 ve 13 kareyle de yapın.</p>
+                <ul><li>Hangi sayılarda yalnızca tek bir, uzun bir dikdörtgen vardır?</li><li>Kenar uzunluklarının bölmeyle ne ilgisi var?</li></ul></div>
+            <span class="b-pair">→ Konu 1 ve 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">RAKAMLARI TOPLAMI</div>
+            <div class="b-text"><p>Rakamları toplamı, bir sayının bütün rakamlarının toplamıdır; 471 için $4 + 7 + 1 = 12$.</p>
+                <ul><li>12, 27, 111, 471, 1002 ve 3333'ün rakamları toplamını hesaplayın. Sayıları 3'e bölün.</li><li>Bir bağlantı fark ediyor musunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Bölenler ve bölünebilme" data-toc-k="1" data-toc-short="1 Bölenler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Bölenler, katlar ve bölünebilme kuralları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>12 kareden üç dikdörtgen dizilebilir: $1 \times 12$, $2 \times 6$ ve $3 \times 4$. Kenar uzunlukları olan 1, 2, 3, 4, 6, 12 tam olarak
+                12'yi kalansız bölen sayılardır. 7 ya da 13 kareyle yalnızca uzun şerit dizilebilir.</p></div></div>
+            <div class="b-text"><p>Bir bölme kalansız çıkıyorsa 3, 12'nin bir <b>bölenidir</b> ve 12, 3'ün bir <b>katıdır</b> denir. $3 \mid 12$ yazılır ve “3, 12'yi böler” diye okunur.
+                Bir sayının bütün bölenleri birlikte o sayının <b>bölenler kümesini</b> oluşturur: $T_{12} = \{1, 2, 3, 4, 6, 12\}$. Bölenler en iyi çiftler hâlinde bulunur: $1 \cdot 12$, $2 \cdot 6$, $3 \cdot 4$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BÖLÜNEBİLME KURALLARI</div>
+                <div class="b-text">
+                    <p>Bir sayı</p>
+                    <ul><li>son rakamı 0, 2, 4, 6 ya da 8 ise <b>2</b> ile,</li>
+                        <li>son rakamı 0 ya da 5 ise <b>5</b> ile, son rakamı 0 ise <b>10</b> ile,</li>
+                        <li><b>son iki rakamının</b> oluşturduğu sayı 4'e bölünüyorsa <b>4</b> ile,</li>
+                        <li><b>rakamları toplamı</b> 3'e bölünüyorsa <b>3</b> ile,</li>
+                        <li>hem 2'ye <b>hem de</b> 3'e bölünüyorsa <b>6</b> ile tam bölünür.</li></ul>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>4 kuralı neden işe yarar:</b> Her tam yüzlük 4'e bölünür, çünkü $100 = 4 \cdot 25$. Demek ki yalnızca yüzlüklerden sonra kalan kısım önemlidir.</p>
+            <p class="b-note"><b>Bonus:</b> Rakamları toplamı 9'a bölünen bir sayı 9 ile tam bölünür.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · BÜTÜN BÖLENLER</div>
+            <div class="b-text"><p>36'nın bölenler kümesini bul.</p></div>
+            <div class="b-sol"><p>Çiftleri ara: $1 \cdot 36$, $2 \cdot 18$, $3 \cdot 12$, $4 \cdot 9$, $6 \cdot 6$. 6'da çiftler buluşur, durabilirsin.</p>
+                <p><span class="b-res">$T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · KURALLARI UYGULAMAK</div>
+            <div class="b-text"><p>5.724 sayısı 3, 4 ve 6 ile tam bölünür mü?</p></div>
+            <div class="b-sol"><p>Rakamları toplamı $5 + 7 + 2 + 4 = 18$: 3'e bölünür. Son iki rakam 24: 4'e bölünür. Çift ve 3'e bölünüyor: 6'ya bölünür.</p>
+                <p><span class="b-res">3, 4 ve 6 ile tam bölünür</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bölenler kümelerini bul: a) $T_{18}$ &nbsp; b) $T_{30}$ &nbsp; c) $T_{17}$ &nbsp; d) $T_{64}$</p></div>
+            <div class="b-sol"><p>a) {1, 2, 3, 6, 9, 18} &nbsp; b) {1, 2, 3, 5, 6, 10, 15, 30} &nbsp; c) {1, 17} &nbsp; d) {1, 2, 4, 8, 16, 32, 64}</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İlk altı katını yaz: a) 7'nin &nbsp; b) 12'nin &nbsp; c) 25'in</p></div>
+            <div class="b-sol"><p>a) 7, 14, 21, 28, 35, 42 &nbsp; b) 12, 24, 36, 48, 60, 72 &nbsp; c) 25, 50, 75, 100, 125, 150</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Kurallarla kontrol et: Sayı 2, 3, 4, 5, 6, 10 sayılarından hangileriyle tam bölünür? a) 120 &nbsp; b) 4.515 &nbsp; c) 2.316 &nbsp; d) 7.777</p></div>
+            <div class="b-sol"><p>a) altısıyla da &nbsp; b) 3 ve 5 ile (rakamları toplamı 15) &nbsp; c) 2, 3, 4 ve 6 ile (rakamları toplamı 12, son iki rakam 16) &nbsp; d) hiçbiriyle</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>▢ yerine bir rakam yaz, öyle ki sayı 3'e tam bölünsün. Bütün olasılıkları bul: a) 5▢1 &nbsp; b) 2.0▢4</p></div>
+            <div class="b-sol"><p>a) Rakamları toplamı $6 + ▢$: ▢ = 0, 3, 6, 9 &nbsp; b) Rakamları toplamı $6 + ▢$: ▢ = 0, 3, 6, 9</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>24 kek, hiçbiri kesilmeden adil paylaştırılacak. Bu kaç kişiye yapılabilir? Bütün olasılıkları söyle.</p></div>
+            <div class="b-sol"><p>1, 2, 3, 4, 6, 8, 12 ya da 24 kişiye, yani 24'ün bölenleri kadar kişiye.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>100'den küçük sayılardan hangisinin en çok böleni vardır? İpucu: 60, 72, 84, 90 ve 96 gibi çok sayıda küçük çarpanı olan sayıları dene.</p></div>
+            <div class="b-sol"><p>60, 72, 84, 90 ve 96'nın her birinin 12 böleni vardır, 100'den küçük hiçbir sayının daha fazla böleni yoktur. Örneğin $T_{60} = \{1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="Adet"><p class="b-q-text">12'nin kaç böleni vardır?</p><div class="b-sol"><p>1, 2, 3, 4, 6, 12</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">7.314 sayısı 4'e tam bölünür mü?</p><div class="b-mc"><button>evet</button><button>hayır</button></div><div class="b-sol"><p>Son iki rakam 14'ü oluşturur ve 14, 4'e tam bölünmez.</p></div></div>
+        <div class="b-q" data-ans="21" data-ph="Rakamları toplamı"><p class="b-q-text">8.571 sayısının rakamları toplamı kaçtır?</p><div class="b-sol"><p>$8 + 5 + 7 + 1 = 21$, demek ki sayı 3'e tam bölünür.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Asal sayılar" data-toc-k="2" data-toc-short="2 Asal sayılar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">1 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Asal sayılar ve asal çarpanlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>7 ya da 13 kareyle yalnızca bir dikdörtgen dizilebilir: uzun şerit. Bu sayıların tam iki böleni vardır: 1 ve kendisi.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ASAL SAYILAR</div>
+                <div class="b-text">
+                    <p><b>Tam iki böleni</b> olan doğal sayıya <b>asal sayı</b> denir. En küçükleri 2, 3, 5, 7, 11, 13, 17, 19, 23, 29'dur.</p>
+                    <p>1 asal sayı değildir, yalnızca bir böleni vardır. 2 tek çift asal sayıdır.</p>
+                    <p>1'den büyük ve asal olmayan her sayı asal sayıların çarpımı olarak yazılabilir. Buna sayının <b>asal çarpanlarına ayrılışı</b> denir: $60 = 2 \cdot 2 \cdot 3 \cdot 5$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Adım adım ayırmak:</b> $60 = 6 \cdot 10 = (2 \cdot 3) \cdot (2 \cdot 5)$. Nasıl başlarsan başla, sonunda hep aynı asal çarpanlar çıkar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ERATOSTHENES KALBURU</div>
+        <div data-widget="sieb5"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ASAL MI, DEĞİL Mİ?</div>
+            <div class="b-text"><p>91 bir asal sayı mıdır?</p></div>
+            <div class="b-sol"><p>91 tek sayıdır, rakamları toplamı 10'dur, 0 ya da 5 ile bitmez. Ama $91 = 7 \cdot 13$.</p>
+                <p><span class="b-res">asal sayı değildir</span>. Güzel bir tuzak: 91 asal sayı gibi görünür.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ASAL ÇARPANLAR</div>
+            <div class="b-text"><p>84'ü asal çarpanlarına ayır.</p></div>
+            <div class="b-sol"><p>$84 = 2 \cdot 42 = 2 \cdot 2 \cdot 21 = 2 \cdot 2 \cdot 3 \cdot 7$</p>
+                <p><span class="b-res">$84 = 2 \cdot 2 \cdot 3 \cdot 7$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi sayılar asaldır? 21, 23, 27, 29, 31, 33, 37, 39, 41, 51</p></div>
+            <div class="b-sol"><p>23, 29, 31, 37, 41. Asal olmayanlar: $21 = 3 \cdot 7$, $27 = 3 \cdot 9$, $33 = 3 \cdot 11$, $39 = 3 \cdot 13$, $51 = 3 \cdot 17$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Asal çarpanlarına ayır: a) 20 &nbsp; b) 45 &nbsp; c) 100 &nbsp; d) 96</p></div>
+            <div class="b-sol"><p>a) $2 \cdot 2 \cdot 5$ &nbsp; b) $3 \cdot 3 \cdot 5$ &nbsp; c) $2 \cdot 2 \cdot 5 \cdot 5$ &nbsp; d) $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Asal çarpanlarına ayrılışı şöyle olan sayı hangisidir? a) $2 \cdot 3 \cdot 3 \cdot 5$ &nbsp; b) $2 \cdot 2 \cdot 2 \cdot 7$ &nbsp; c) $3 \cdot 5 \cdot 7$</p></div>
+            <div class="b-sol"><p>a) 90 &nbsp; b) 56 &nbsp; c) 105</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>İkiz asallar</b>, aralarındaki fark 2 olan asal sayılardır, örneğin 11 ve 13. Kalburla 100'den küçük bütün ikiz asalları bul.</p></div>
+            <div class="b-sol"><p>3 ve 5, 5 ve 7, 11 ve 13, 17 ve 19, 29 ve 31, 41 ve 43, 59 ve 61, 71 ve 73: sekiz çift.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="25" data-ph="Adet"><p class="b-q-text">1 ile 100 arasında kaç asal sayı vardır?</p><div class="b-sol"><p>Kalburda 25 sayı kalır.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Hangi sayı asaldır?</p><div class="b-mc"><button>1</button><button>51</button><button>53</button></div><div class="b-sol"><p>$51 = 3 \cdot 17$; 1'in ise yalnızca bir böleni vardır.</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="Asal çarpan"><p class="b-q-text">$84 = 2 \cdot 2 \cdot 3 \cdot ▢$. Hangi asal çarpan eksik?</p><div class="b-sol"><p>$84 \div 12 = 7$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir okul bahçesine 60 ağaç eşit uzunlukta sıralar hâlinde dikilecek; her sırada en az 3 ağaç ve en az 3 sıra olacak. Hangi olasılıklar vardır?</p></div>
+            <div class="b-sol"><p>$3 \cdot 20$, $4 \cdot 15$, $5 \cdot 12$, $6 \cdot 10$, $10 \cdot 6$, $12 \cdot 5$, $15 \cdot 4$, $20 \cdot 3$: sekiz olasılık (sıra sayısı çarpı sıradaki ağaç sayısı).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.2. bölümle ilişkilendir:</b> Asal çarpanlarına ayrılışı üslü ifadelerle yaz: a) $72$ &nbsp; b) $1000$ &nbsp; c) $1024$</p></div>
+            <div class="b-sol"><p>a) $2^3 \cdot 3^2$ &nbsp; b) $2^3 \cdot 5^3$ &nbsp; c) $2^{10}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki çan aynı anda çalıyor. Biri 6 dakikada bir, diğeri 8 dakikada bir çalıyor. Kaç dakika sonra ilk kez yeniden aynı anda çalarlar?</p></div>
+            <div class="b-sol"><p>6'nın katları: 6, 12, 18, 24, … 8'in katları: 8, 16, 24, … En küçük ortak kat <span class="b-res">24</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Rakamları toplamı 3 olan ve birden fazla basamağı olan bir sayı neden hiçbir zaman asal değildir?</p></div>
+            <div class="b-sol"><p>Rakamları toplamı 3'e bölünür, demek ki sayı 3'e bölünür. 3'ten büyük olduğu için en az üç böleni vardır: 1, 3 ve kendisi.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: En büyük asal sayı" data-toc-k="X" data-toc-short="Rekor">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">DÜN VE BUGÜN</span></div>
+    <h2>En büyük asal sayı var mı?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Yunan bilgin <b>Kireneli Eratosthenes</b> MÖ 3. yüzyılda yaşadı ve ünlü İskenderiye Kütüphanesi'ni yönetti. Asal sayıları kalburdan geçirdiğin yöntem
+                onun adını taşır. Yöntemi bize, yaklaşık 300 yıl sonra Gerasalı Nikomakhos aktardı.</p>
+            <p>Daha önce <b>Öklid</b>, <b>sonsuz sayıda asal sayı</b> olduğunu kanıtlamıştı. Fikri şuydu: Birkaç asal sayı al, bunları çarp ve 1 ekle, örneğin $2 \cdot 3 \cdot 5 + 1 = 31$.
+                Bu yeni sayı, bu asal sayıların her birine bölündüğünde 1 kalanını verir. Demek ki içinde listede henüz olmayan bir asal sayı saklıdır. Yani liste hiçbir zaman tam olamaz.</p>
+            <p>Bugün dünyanın her yerinde bilgisayarlar rekor asal sayılar arıyor. Bilinen en büyüğü Ekim 2024'te bulundu: $2^{136.279.841} - 1$. Açık yazıldığında
+                41.024.320 basamaklıdır. Bu kitaba basılsaydı binlerce sayfa tutardı.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> Öklid, Elemanlar IX, 20. Gerasalı Nikomakhos, Aritmetiğe Giriş I, 13. Great Internet Mersenne Prime Search (mersenne.org), 52. Mersenne asalı, L. Durant tarafından bulundu, 21.10.2024'te duyuruldu.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>BÖLENLER VE KATLAR</h4><p>$3 \mid 12$: 3, 12'nin bölenidir, 12, 3'ün katıdır. Bölenleri çiftler hâlinde ara.</p></div>
+        <div><p>$T_{36} = \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$</p></div></div>
+    <div class="b-rueck"><div><h4>BÖLÜNEBİLME KURALLARI</h4><p>2, 5, 10: son rakam · 4: son iki rakam · 3: rakamları toplamı · 6: 2 ve 3 ile</p></div>
+        <div><p>5.724: 3, 4 ve 6 ile tam bölünür</p></div></div>
+    <div class="b-rueck"><div><h4>ASAL SAYILAR</h4><p>tam iki bölen; 1 asal sayı değildir</p></div>
+        <div><p>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …</p></div></div>
+    <div class="b-rueck"><div><h4>ASAL ÇARPANLAR</h4><p>1'den büyük her sayı asal sayıların çarpımıdır.</p></div>
+        <div><p>$84 = 2 \cdot 2 \cdot 3 \cdot 7$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · ZİHİNDEN</div>
+            <div class="b-q" data-ans="8" data-ph="Adet"><p class="b-q-text">30'un kaç böleni vardır?</p><div class="b-sol"><p>1, 2, 3, 5, 6, 10, 15, 30</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">2.352 sayısı 6'ya tam bölünür mü?</p><div class="b-mc"><button>evet</button><button>hayır</button></div><div class="b-sol"><p>Çift, rakamları toplamı 12</p></div></div>
+            <div class="b-q" data-ans="97" data-ph="Sayı"><p class="b-q-text">100'den küçük en büyük asal sayı hangisidir?</p><div class="b-sol"><p>99 ve 98 asal değildir, 97 asaldır.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · KALEM VE KÂĞITLA</div>
+            <div class="b-q" data-ans="5" data-ph="Asal çarpan"><p class="b-q-text">$150 = 2 \cdot 3 \cdot 5 \cdot ▢$. Hangi asal sayı eksik?</p><div class="b-sol"><p>$150 \div 30 = 5$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="Dakika"><p class="b-q-text">6 dakikada bir ve 8 dakikada bir çalan iki çan ilk kez ne zaman yeniden birlikte çalar?</p><div class="b-sol"><p>en küçük ortak kat</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="Adet"><p class="b-q-text">60'ın kaç böleni vardır?</p><div class="b-sol"><p>1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="glocken" href="../../glocken/glocken.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BAĞDAT'IN ÇANLARI</span><span class="b-lab-what">Hepsi ne zaman birlikte çalar?</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 5. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy5.js"></script>
+<script src="../../js/buch-tr/gy5.js"></script>
+</body>
+</html>
