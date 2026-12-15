@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 12 LK · Bölüm 7 · Çıkarımsal istatistik | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Örneklemler, oranların tahmini, ortalama ve varyans, tek ve çift yönlü anlamlılık testleri, istatistiksel güven. Bölüm 7, etkileşimli ders kitabı Matematik · Gymnasium 12 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 7 · ÖĞRENME ALANI 7</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 7 · ÖĞRENME ALANI 7 · ARALIK</p>
+            <h1>Çıkarımsal istatistik</h1>
+            <p class="b-hero-lead">Seçim akşamı saat 18'de, henüz tek bir oy sayılmamışken bir tahmin açıklanır: Birkaç bin seçmenle yapılan bir ankete dayanır. Bir fırıncının çok fazla küçük ekmek pişirdiği,
+                bir madeni paranın hileli olduğu iddia edilir. Bu bölümde bir <b>örneklemden</b> bütüne çıkarım yapacaksın: Oranları, ortalamaları ve varyansları <b>tahmin edecek</b> ve
+                <b>anlamlılık testleriyle</b> bir sonucun hâlâ tesadüf mü, yoksa artık bir kanıt mı olduğuna karar vereceksin.</p>
+            <div class="b-chips"><span class="b-chip">15 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">4 ETKİLEŞİMLİ ARAÇ</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*exp(-((x-5)^2)/2)/2.5066"]' data-labels='["P"]' data-lat="[7.4]" data-x="0,10" data-y="-0.2,2.4" data-pts="[[5,1.995]]" data-h="240" data-aria="Başarı sayılarının beklenen değer etrafındaki çan biçimli dağılımı"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>çıkarımsal istatistiğin <b>temel problemleri</b>: örneklemden evrene çıkarım yapmak</li>
+                <li>oranları, <b>örneklem ortalamasını</b> ve <b>örneklem varyansını</b> hesaplamak ve bütüne yaymak</li>
+                <li>binom dağılımlı rastgele değişkenler için <b>tek yönlü anlamlılık testleri</b> kurmak ve uygulamak</li>
+                <li><b>çift yönlü testler</b> uygulamak ve “anlamlı” sözcüğünün ne anlama gelip ne anlama gelmediğini yorumlamak</li>
+                <li>büyük $n$ için ret bölgelerine <b>normal dağılımla</b> yaklaşmak ve kesin değerlerle kontrol etmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="10" data-ph="E(X) ="><p class="b-q-text">$X$, $n = 50$ ve $p = 0{,}2$ ile binom dağılımlıdır. $E(X)$ kaçtır?</p><div class="b-sol"><p>$n \cdot p$</p></div></div>
+            <div class="b-q" data-ans="0,125" data-ph="P ="><p class="b-q-text">Hilesiz bir madeni para üç kez atılıyor. $P(\text{üç kez yazı})$ kaçtır?</p><div class="b-sol"><p>$0{,}5^3$</p></div></div>
+            <div class="b-q" data-ans="0,7" data-ph="P ="><p class="b-q-text">$P(X \le 4) = 0{,}3$ veriliyor. $P(X \ge 5)$ kaçtır?</p><div class="b-sol"><p>Tümleyen olay</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$2$, $4$ ve $9$ sayılarının ortalaması …</p><div class="b-mc"><button>$4$</button><button>$5$</button><button>$15$</button></div><div class="b-sol"><p>$\tfrac{15}{3}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">KAÇ TANE KIRMIZI?</div>
+            <div class="b-text"><p>Opak bir torbada çok sayıda kırmızı ve mavi bilye var. Her grup geri koyarak $20$ bilye çekiyor ve kırmızıların sayısını not ediyor.</p>
+                <ul><li>Kırmızı bilyelerin oranını tahmin edin. Grupların tahminlerini karşılaştırın.</li><li>Nasıl daha doğru tahmin edebilirdiniz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HİLE Mİ YAPIYOR?</div>
+            <div class="b-text"><p>Bir oyuncu bir zarı $60$ kez atıyor ve $16$ kez altı geliyor. Beklenen $10$ olurdu.</p>
+                <ul><li>Zarlarla ya da bilgisayarda, hilesiz bir zarın $60$ atışta ne sıklıkla en az $16$ kez altı gösterdiğini simüle edin.</li><li>Kaç altıdan itibaren zardan şüphelenirdiniz? Zar atmadan önce bir kural üzerinde anlaşın.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ÇOK SIK YA DA ÇOK SEYREK</div>
+            <div class="b-text"><p>Bir madeni para $100$ kez atılıyor. Hangi yönde hileli olabileceğini bilmeden paranın hilesiz olup olmadığını test etmek istiyorsunuz.</p>
+                <ul><li>Hangi sonuçları şüpheli sayardınız? Bir alt sınır ve bir üst sınır var mı?</li><li>Dağılımı Galton tahtasında inceleyin.</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Histogramlı çivili tahta – çan eğrisi canlı olarak oluşur</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Parametrelerin tahmini" data-toc-k="1" data-toc-short="1 Tahmin">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Temel problemler ve parametrelerin tahmini</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Rastgele seçilen $1200$ seçmenden $444$'ü A partisine oy vermek istiyor; bu $\%37$ eder. Seçimde tam olarak $\%37$ çıkıp çıkmayacağını kimse bilmez:
+                Başka bir örneklem biraz farklı bir sonuç verirdi. Çıkarımsal istatistik, örneklemden yine de neyin güvenle söylenebileceğini sorar.</p></div></div>
+            <div class="b-text"><p><b>Evren</b> tüm seçmenlerdir, <b>örneklem</b> ise rastgele sorulan kısımdır. Evrenin bilinmeyen sayısal özellikleri
+                (<b>parametreleri</b>) örneklemin karşılık gelen sayısal özellikleriyle tahmin edilir: $p$ oranı $h$ göreli sıklığıyla, $\mu$ ortalaması
+                <b>örneklem ortalaması</b> $\bar x$ ile, $\sigma^2$ varyansı <b>örneklem varyansı</b> $s^2$ ile. $s^2$'nin ortalamada doğru tahmin etmesi için $n - 1$'e bölünür.</p>
+                <p>Tahmin değerleri örneklemden örnekleme dalgalanır. Oranlarda $h$ yaklaşık $\sqrt{\tfrac{p(1 - p)}{n}}$ kadar saçılır: <b>Yarı</b> saçılım için <b>dört katı</b> örneklem büyüklüğü gerekir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÖRNEKLEMDEN TAHMİN</div>
+                <div class="b-text">
+                    <p><b>Oran:</b> $p \approx h = \tfrac{k}{n}$ ($n$ içinde $k$ başarı) · <b>Bütüne yayma:</b> evrendeki sayı $\approx N \cdot h$</p>
+                    <p><b>Örneklem ortalaması:</b> $\bar x = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$ · <b>Örneklem varyansı:</b> $s^2 = \dfrac{1}{n - 1} \sum\limits_{i=1}^{n} (x_i - \bar x)^2$, $s = \sqrt{s^2}$</p>
+                    <p>Örneklem <b>rastgele</b> seçilmiş olmalıdır, yoksa sistematik olarak yanlış tahmin eder.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Neden $n - 1$?</b> Değerler kendi ortalamaları $\bar x$ etrafında, gerçek ortalama $\mu$ etrafında olduğundan her zaman biraz daha az saçılır. $\tfrac{1}{n-1}$ çarpanı bunu dengeler. Etkileşimli araç bunu bin örneklemle gösterir.</p>
+            <p class="b-note"><b>Seçim akşamı</b> araştırma şirketleri ilk sayılan sandık bölgelerinden sonucu tahmin eder. Asıl ustalık, bu bölgelerin iyi seçilmiş olmasıdır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ORTALAMA VE VARYANSI TAHMİN ETMEK</div>
+        <p class="b-help" style="margin:0 0 12px">Bir makine şişe dolduruyor. Örneklemler çek ve $\bar x$'i hedef değerle karşılaştır. “+1000” ile $\tfrac{1}{n-1}$'li $s^2$'nin ortalamada gerçek varyansı tutturduğunu, $\tfrac1n$ ile ise çok küçük kaldığını görürsün.</p>
+        <div data-widget="schaetzen"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ORANLAR DALGALANIR</div>
+        <p class="b-help" style="margin:0 0 12px">Aynı evrenden çok sayıda örneklem: Göreli sıklıklar gerçek oran $p$ etrafında saçılır. $n$'yi dört katına çıkar ve genişliği izle.</p>
+        <div data-widget="stichprobe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · DOLUM MİKTARLARI</div>
+            <div class="b-text"><p>Beş şişede $498$, $503$, $501$, $497$ ve $501$ ml var. Dolumun ortalamasını ve standart sapmasını tahmin et.</p></div>
+            <div class="b-sol"><p>$\bar x = \tfrac{2500}{5} = 500$ ml. Sapmalar $-2$; $3$; $1$; $-3$; $1$, kareleri $4 + 9 + 1 + 9 + 1 = 24$.</p>
+                <p>$s^2 = \tfrac{24}{4} = 6$: <span class="b-res">$s \approx 2{,}45$ ml</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · BÜTÜNE YAYMA</div>
+            <div class="b-text"><p>Kontrol edilen $500$ parçadan $12$'si kusurlu. Günlük $20.000$ adetlik bir üretimde kaç kusurlu parça beklenir?</p></div>
+            <div class="b-sol"><p>$h = \tfrac{12}{500} = 0{,}024$, yani $20.000 \cdot 0{,}024 = 480$.</p>
+                <p><span class="b-res">Yaklaşık $480$ parça.</span> Tahmin yaklaşık $\sqrt{\tfrac{0{,}024 \cdot 0{,}976}{500}} \approx 0{,}007$ kadar, yani aşağı yukarı $140$ parça saçılır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$3$; $7$; $5$; $9$; $6$ örneklemi için $\bar x$, $s^2$ ve $s$'yi hesapla.</p></div>
+            <div class="b-sol"><p>$\bar x = 6$; sapmalar $-3$; $1$; $-1$; $3$; $0$, kareler toplamı $20$: $s^2 = \tfrac{20}{4} = 5$, $s \approx 2{,}24$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Soru sorulan $1200$ kişiden $444$'ü A partisine oy vermek istiyor. Oranı tahmin et ve $60.000$ seçmene yay.</p></div>
+            <div class="b-sol"><p>$h = 0{,}37$; yaklaşık $22.200$ oy.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Otobüs ve trenden memnuniyetle ilgili bir ankette yalnızca bir otobüs durağındaki insanlara soru soruluyor. Bu neden iyi bir örneklem değildir?</p></div>
+            <div class="b-sol"><p>Örneklem rastgele değildir: Durakta neredeyse yalnızca otobüse binen insanlar bekler. Hizmeti o kadar kötü bulup arabaya binen biri pek sorulmaz.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$1$ ve $3$ değerleri için varyansı bir kez $\tfrac1n$ çarpanıyla, bir kez $\tfrac{1}{n-1}$ ile hesapla. Hangi tahmin bir örneklem içindir?</p></div>
+            <div class="b-sol"><p>$\bar x = 2$, kareler toplamı $2$: $\tfrac1n$ ile $1$, $\tfrac{1}{n-1}$ ile $2$ çıkar. Örneklemler için $\tfrac{1}{n-1}$ kullanılır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$p \approx 0{,}5$ iken tahmin edilen oranın saçılımı $\sqrt{\tfrac{p(1-p)}{n}}$ en fazla bir yüzde puanı olsun diye bir anket en az kaç kişilik olmalıdır?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{n}} \le 0{,}01$, yani $\tfrac{0{,}25}{n} \le 0{,}0001$: <span class="b-res">$n \ge 2500$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="s² ="><p class="b-q-text">$498$; $503$; $501$; $497$; $501$ değerlerinin örneklem varyansı?</p><div class="b-sol"><p>$\tfrac{24}{4}$</p></div></div>
+        <div class="b-q" data-ans="480" data-ph="Adet"><p class="b-q-text">$500$'den $12$'si kusurlu: $20.000$ adede yayınca?</p><div class="b-sol"><p>$20.000 \cdot 0{,}024$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$n$ dört katına çıkarılırsa tahmin edilen bir oranın saçılımı nasıl değişir?</p><div class="b-mc"><button>Dörtte birine iner.</button><button>Aynı kalır.</button><button>Yarıya iner.</button></div><div class="b-sol"><p>Paydada $\sqrt{4} = 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Tek yönlü anlamlılık testleri" data-toc-k="2" data-toc-short="2 Tek yönlü">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Tek yönlü anlamlılık testleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir fırıncı diyor ki: Ekmeklerimin en çok $\%10$'u çok küçüktür. Bir müşteri daha fazla olduğundan şüpheleniyor ve $50$ ekmek tartıyor.
+                Fırıncı haklı olsa bile tesadüfen $5$'ten fazla küçük ekmek çıkabilir. Müşteri kaç tanesinden itibaren, çok sık yanılmadan ona itiraz edebilir?
+                Bunun kuralını tartmadan <b>önce</b> belirlemelidir.</p></div></div>
+            <div class="b-text"><p>$H_0\colon p = 0{,}1$ <b>sıfır hipotezi</b>, $H_1\colon p > 0{,}1$ iddiasına karşı test edilir. <b>Test istatistiği</b> $X$, çok küçük ekmekleri sayar.
+                $H_0$ doğruysa $X$, $n = 50$ ve $p = 0{,}1$ ile binom dağılımlıdır. $X$'in büyük değerleri $H_0$'a karşı konuşur: <b>Ret bölgesi</b> sağdadır.
+                Ret bölgesi, $H_0$ doğruyken en fazla <b>anlamlılık düzeyi</b> denen $\alpha$ olasılığıyla tutturulacak biçimde seçilir.</p>
+                <p>Bir test iki biçimde yanılabilir: $H_0$ doğru olduğu hâlde reddedilir (<b>I. tip hata</b>, en fazla $\alpha$) ya da $H_0$ yanlış olduğu hâlde korunur (<b>II. tip hata</b>).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TEK YÖNLÜ ANLAMLILIK TESTİ</div>
+                <div class="b-text">
+                    <p>1. $H_0\colon p = p_0$ ve yönü belirle. 2. Test istatistiği $X$, $H_0$ altında $n$ ve $p_0$ ile binom dağılımlı. 3. Anlamlılık düzeyi $\alpha$'yı seç.</p>
+                    <p>4. <b>Sağ yönlü:</b> $P(X \ge k) \le \alpha$ koşulunu sağlayan en küçük $k$ ile $R = \{k, \ldots, n\}$. <b>Sol yönlü:</b> $P(X \le k) \le \alpha$ koşulunu sağlayan en büyük $k$ ile $R = \{0, \ldots, k\}$. $k$'ye <b>kritik değer</b> denir.</p>
+                    <p>5. <b>Karar kuralı:</b> Örneklem sonucu $R$ içindeyse $H_0$ reddedilir, değilse reddedilmez.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Reddedilmemek kanıtlanmak demek değildir:</b> Sonuç $R$ içinde değilse, veriler yalnızca $H_0$'ı çürütmeye yetmiyordur.</p>
+            <p class="b-note"><b>Hesap makinesinde:</b> Birçok cihaz yalnızca $P(X \le k)$'yi bilir. O zaman $P(X \ge k) = 1 - P(X \le k - 1)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ANLAMLILIK TESTİ</div>
+        <p class="b-help" style="margin:0 0 12px">$n$, $p_0$, yönü ve $\alpha$'yı ayarla. Kırmızı, ret bölgesidir. II. tip hatayı da aç ve gerçek $p$'yi değiştir: Test, $H_0$'ın yanlış olduğunu ne sıklıkla gözden kaçırıyor?</p>
+        <div data-widget="signifikanztest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · SAĞ YÖNLÜ: FIRINCI</div>
+            <div class="b-text"><p>$n = 50$, $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$, $\alpha = \%5$. $P(X \ge 9) \approx 0{,}058$ ve $P(X \ge 10) \approx 0{,}025$'tir. Müşteri $9$ küçük ekmek buluyor.</p></div>
+            <div class="b-sol"><p>$k = 9$ çok küçük ($0{,}058 > 0{,}05$), $k = 10$ uygun: <span class="b-res">$R = \{10, \ldots, 50\}$</span>.</p>
+                <p>$9$, $R$ içinde değildir: $H_0$ reddedilmez. Veriler fırıncıya itiraz etmeye yetmez.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · SOL YÖNLÜ: TOHUMLAR</div>
+            <div class="b-text"><p>Bir satıcı tohumların en az $\%90$'ının çimleneceğini vaat ediyor. Bir bahçıvan $100$ tohum ekiyor. $H_0\colon p = 0{,}9$, $H_1\colon p < 0{,}9$, $\alpha = \%5$; $P(X \le 84) \approx 0{,}040$ ve $P(X \le 85) \approx 0{,}073$.</p></div>
+            <div class="b-sol"><p>Ret bölgesi soldadır: $P(X \le k) \le 0{,}05$ koşulunu sağlayan en büyük $k$, $84$'tür.</p>
+                <p><span class="b-res">$R = \{0, \ldots, 84\}$</span>: En çok $84$ tohum çimlenirse bahçıvan satıcıya itiraz eder.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$H_0$'ı, $H_1$'i ve testin türünü yaz. a) Yeni bir ilaç, iyileşme oranı $\%70$ olan eski ilaçtan daha iyi etki etmeli. b) Bir tedarikçi en çok $\%3$ kusurlu parça garanti ediyor, alıcı şüpheli. c) Bir parti en az $\%30$ desteği olduğunu iddia ediyor.</p></div>
+            <div class="b-sol"><p>a) $H_0\colon p = 0{,}7$, $H_1\colon p > 0{,}7$, sağ yönlü &nbsp; b) $H_0\colon p = 0{,}03$, $H_1\colon p > 0{,}03$, sağ yönlü &nbsp; c) $H_0\colon p = 0{,}3$, $H_1\colon p < 0{,}3$, sol yönlü</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir madeni para $30$ kez atılıyor. Sağ yönlü olarak çok sık yazı gelip gelmediği test ediliyor: $H_0\colon p = 0{,}5$, $\alpha = \%5$. $P(X \ge 19) \approx 0{,}100$ ve $P(X \ge 20) \approx 0{,}049$'dur. $R$'yi bul.</p></div>
+            <div class="b-sol"><p>$R = \{20, \ldots, 30\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Fırıncı testinde ($R = \{10, \ldots, 50\}$) gerçekte ekmeklerin $\%20$'si çok küçük. Müşteri bunu hangi olasılıkla fark etmez? $n = 50$, $p = 0{,}2$ için $P(X \le 9) \approx 0{,}444$'tür.</p></div>
+            <div class="b-sol"><p>II. tip hata: Sonuç $R$ içinde değildir, yani $P(X \le 9) \approx \%44$. Neredeyse her iki kontrolden biri kötü fırıncıyı gözden kaçırır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tohum testinde a) $86$ tohum, b) $83$ tohum çimleniyor. Her durumda kararı sözcüklerle yaz.</p></div>
+            <div class="b-sol"><p>a) $86 \notin R$: Satıcının iddiası reddedilmez. b) $83 \in R$: $\%5$ düzeyinde sonuç, $\%90$'lık bir çimlenme oranına karşı anlamlı biçimde konuşur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Müşteri şimdi $100$ ekmek tartıyor. $n = 100$, $p = 0{,}1$ için $P(X \ge 15) \approx 0{,}073$ ve $P(X \ge 16) \approx 0{,}040$; $p = 0{,}2$ için $P(X \le 15) \approx 0{,}129$'dur. $R$'yi ve $p = 0{,}2$'deki II. tip hatayı bul. Daha büyük örneklem ne kazandırır?</p></div>
+            <div class="b-sol"><p>$R = \{16, \ldots, 100\}$, II. tip hata $\%44$ yerine $\approx \%13$. <span class="b-res">Daha çok veri testi keskinleştirir</span>; üstelik aynı $\alpha$ ile.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="10" data-ph="k ="><p class="b-q-text">Fırıncı testindeki kritik değer ($n = 50$, $\alpha = \%5$)?</p><div class="b-sol"><p>$P(X \ge 10) \approx 0{,}025$</p></div></div>
+        <div class="b-q" data-ans="84" data-ph="k ="><p class="b-q-text">Tohum testinin ret bölgesindeki en büyük sayı?</p><div class="b-sol"><p>$P(X \le 84) \approx 0{,}040$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">I. tip hata şu demektir …</p><div class="b-mc"><button>$H_0$ yanlış olduğu hâlde korunur.</button><button>$H_0$ doğru olduğu hâlde reddedilir.</button><button>Hesap yanlış yapılmıştır.</button></div><div class="b-sol"><p>Olasılığı en fazla $\alpha$'dır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Çift yönlü testler" data-toc-k="3" data-toc-short="3 Çift yönlü">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Çift yönlü testler ve istatistiksel güven</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir madeni para hilesiz mi? <b>Çok fazla</b> yazı şüphelidir, ama <b>çok az</b> yazı da öyle. Bu yüzden ret bölgesi iki parçadan oluşur:
+                biri solda, biri sağda. Test toplamda en fazla $\alpha$ olasılıkla yanılsın diye her taraf en fazla $\tfrac{\alpha}{2}$ alır.</p></div></div>
+            <div class="b-text"><p>$H_0$ reddedilirse şöyle denir: Sonuç $\alpha$ düzeyinde <b>anlamlıdır</b>. Bu yalnızca şu demektir: $H_0$ doğru olsaydı bu kadar uç bir sonuç seyrek görülürdü.
+                $H_0$'ın $1 - \alpha$ olasılıkla yanlış olduğu anlamına <b>gelmez</b>; farkın büyük ya da önemli olduğu anlamına da gelmez.
+                Bir testin yanlış bir hipotezi ne kadar iyi tanıdığı, gerçek $p$'ye ve örneklem büyüklüğüne bağlıdır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÇİFT YÖNLÜ TEST</div>
+                <div class="b-text">
+                    <p>$H_0\colon p = p_0$, $H_1\colon p \neq p_0$. Ret bölgesi $R = \{0, \ldots, k_1\} \cup \{k_2, \ldots, n\}$; burada</p>
+                    <p>$k_1$, $P(X \le k_1) \le \tfrac{\alpha}{2}$ koşulunu sağlayan en büyük sayı, $k_2$ ise $P(X \ge k_2) \le \tfrac{\alpha}{2}$ koşulunu sağlayan en küçük sayıdır.</p>
+                    <p><b>Anlamlı</b> demek: $H_0$ doğruyken sonuç en fazla $\alpha$ olasılıkla $R$ içine düşerdi.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yön önemlidir:</b> Hangi yönde aradığını önceden bilen tek yönlü test eder ve o yöndeki sapmaları daha kolay fark eder.</p>
+            <p class="b-note"><b>CAS ile:</b> Birikimli binom dağılımı tablosunu aç ve $k_1$ ile $k_2$ sınırlarını oku; aşağıdaki etkileşimli araç aynı hesabı yapar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİRİKİMLİ BİNOM DAĞILIMI</div>
+        <p class="b-help" style="margin:0 0 12px">$n = 100$ ve $p = 0{,}5$ ayarla ve $P(X \le k)$'yi seç. Olasılığın en fazla $0{,}025$ olduğu en büyük $k$'yi ara.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · PARA HİLESİZ Mİ?</div>
+            <div class="b-text"><p>$n = 100$, $H_0\colon p = 0{,}5$, $H_1\colon p \neq 0{,}5$, $\alpha = \%5$. $P(X \le 39) \approx 0{,}018$ ve $P(X \le 40) \approx 0{,}028$'dir.</p></div>
+            <div class="b-sol"><p>Sol: $k_1 = 39$. Simetri nedeniyle sağda $k_2 = 61$.</p>
+                <p><span class="b-res">$R = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$</span>. I. tip hata hatta yalnızca $2 \cdot 0{,}0176 \approx \%3{,}5$'tir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · PARA HİLELİYSE</div>
+            <div class="b-text"><p>Gerçekte para $p = 0{,}6$ olasılıkla yazı gösteriyor. Testin bunu fark etmemesi ne kadar olasıdır?</p></div>
+            <div class="b-sol"><p>II. tip hata: $p = 0{,}6$ için $P(40 \le X \le 60) \approx 0{,}54$.</p>
+                <p><span class="b-res">Durumların yarısından fazlasında para fark edilmez.</span> $p = 0{,}7$'de bu oran yalnızca yaklaşık $\%2$'dir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir madeni paranın hilesizliğinin neden çift yönlü, yeni bir ilacın etkinliğinin ise neden tek yönlü test edildiğini gerekçelendir.</p></div>
+            <div class="b-sol"><p>Parada her iki yöndeki sapmalar şüphelidir. İlaçta yalnızca daha iyi olup olmadığı ilgi çeker.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$n = 50$, $H_0\colon p = 0{,}5$, çift yönlü, $\alpha = \%5$. $P(X \le 17) \approx 0{,}016$ ve $P(X \le 18) \approx 0{,}033$'tür. $R$'yi bul.</p></div>
+            <div class="b-sol"><p>$k_1 = 17$, simetriyle $k_2 = 33$: $R = \{0, \ldots, 17\} \cup \{33, \ldots, 50\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir zar $120$ kez atılıyor ve altı gelme olasılığı çift yönlü test ediliyor, $\alpha = \%5$. $P(X \le 11) \approx 0{,}014$, $P(X \le 12) \approx 0{,}028$, $P(X \ge 28) \approx 0{,}037$, $P(X \ge 29) \approx 0{,}022$'dir. $R$'yi bul. $27$ altı gelirse nasıl karar verilir?</p></div>
+            <div class="b-sol"><p>$R = \{0, \ldots, 11\} \cup \{29, \ldots, 120\}$. $27 \notin R$: $H_0$ reddedilmez.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Doğru mu, yanlış mı? a) Sonuç anlamlı, yani $H_0$ $\%95$ olasılıkla yanlıştır. b) $H_0$ reddedilmezse kanıtlanmıştır. c) Daha küçük bir $\alpha$, II. tip hatayı büyütür.</p></div>
+            <div class="b-sol"><p>a) yanlış: $\alpha$, $H_0$ doğruyken testin davranışını anlatır, $H_0$ için bir olasılık değildir. b) yanlış. c) doğru, ret bölgesi küçülür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir madeni para gerçekte $p = 0{,}55$'tir. $\alpha = \%5$ ile çift yönlü testte II. tip hata $n = 100$ için yaklaşık $0{,}86$, $n = 400$ için yaklaşık $0{,}52$'dir. Sayıları yorumla. Bir testin planlanması için ne sonuç çıkar?</p></div>
+            <div class="b-sol"><p>Küçük sapmalar $100$ atışta neredeyse hep fark edilmez, $400$ atışta bile her iki durumdan birinde. <span class="b-res">Küçük farkları bulmak isteyen çok büyük örneklemlere ihtiyaç duyar</span>; bu, testten önce planlanmalıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="61" data-ph="k₂ ="><p class="b-q-text">Madeni para, $n = 100$, çift yönlü, $\alpha = \%5$: Sağda hangi sayıdan itibaren reddedilir?</p><div class="b-sol"><p>$39$'a simetrik</p></div></div>
+        <div class="b-q" data-ans="0,025" data-ph="Taraf başına"><p class="b-q-text">$\alpha = \%5$ iken çift yönlü bir testin her tarafı en fazla hangi olasılığa sahip olabilir?</p><div class="b-sol"><p>$\tfrac{\alpha}{2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Daha büyük bir örneklem …</p><div class="b-mc"><button>aynı $\alpha$ ile II. tip hatayı küçültür.</button><button>I. tip hatayı büyütür.</button><button>hiçbir şeyi değiştirmez.</button></div><div class="b-sol"><p>15. alıştırma</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$60$ atışlı bir zar testinde $R = \{16, \ldots, 60\}$'tır. Hilesiz bir zarda kaç altı beklenir? $14$ ve $18$ altıda nasıl karar verilir?</p></div>
+            <div class="b-sol"><p>Beklenen $10$. $14$'te reddetme, $18$'de reddet: Zar anlamlı biçimde çok sık altı gösteriyor.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>11. sınıfla ilişkilendir:</b> Bernoulli formülüyle $n = 10$ ve $p = 0{,}5$ için $P(X \ge 9)$'u hesapla. $10$ atışta $9$ başarıda bir parayı hileli sayar mıydın ($\alpha = \%5$, sağ yönlü)?</p></div>
+            <div class="b-sol"><p>$P(X = 9) + P(X = 10) = \tfrac{10 + 1}{1024} \approx 0{,}011 \le 0{,}05$: evet, $\%5$ düzeyinde anlamlı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ret bölgesinin neden örneklem çekilmeden <b>önce</b> belirlenmesi gerektiğini açıkla.</p></div>
+            <div class="b-sol"><p>Sınırı sonuçtan sonra koyan, onu istenen hüküm çıkacak biçimde yerleştirebilir. O zaman I. tip hatayla ilgili ifade artık geçerli olmaz.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir partinin oyu şimdiye kadar $\%40$'tı. Bir skandaldan sonra $200$ kişiye soru soruluyor. Partinin, oy oranının düşüp düşmediğini $\alpha = \%5$ ile test edebileceği bir test planla. CAS, $n = 200$, $p = 0{,}4$ için şunu veriyor: $P(X \le 68) \approx 0{,}048$ ve $P(X \le 69) \approx 0{,}064$.</p></div>
+            <div class="b-sol"><p>Sol yönlü, $H_0\colon p = 0{,}4$, $H_1\colon p < 0{,}4$, $R = \{0, \ldots, 68\}$. $200$ kişiden en çok $68$'i partiye oy vermek isterse düşüş anlamlıdır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>6. bölümle ilişkilendir:</b> Bir madeni para $1000$ kez atılıyor ve $\alpha = \%5$ düzeyinde çift yönlü test ediliyor. $H_0\colon p = 0{,}5$ hipotezinin korunduğu aralığı $\mu \pm 1{,}96\sigma$ ile bul. Bu aralığı CAS değerleri $P(X \le 468) \approx 0{,}0231$ ve $P(X \le 469) \approx 0{,}0268$ ile kontrol et.</p></div>
+            <div class="b-sol"><p>$\mu = 500$, $\sigma \approx 15{,}81$, $1{,}96\sigma \approx 31$: $469$ ile $531$ arasında korunur. Kontrol: $P(X \le 468) \le 0{,}025$, ama $P(X \le 469) > 0{,}025$; yani $R = \{0, \ldots, 468\} \cup \{532, \ldots, 1000\}$ ✔ Yaklaşım tam isabet eder.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir fırın, ekmeklerinin en çok $\%10$'unun fazla hafif olduğunu iddia ediyor. Bir denetçi $400$ ekmek tartıyor ($\alpha = \%5$, sağ yönlü). Denetçinin iddiaya itiraz ettiği en küçük fazla hafif ekmek sayısı $k$'yi önce $k \ge \mu + 1{,}645\,\sigma + 0{,}5$ yaklaşımıyla, sonra $P(X \ge 50) \approx 0{,}060$ ve $P(X \ge 51) \approx 0{,}044$ ile bul.</p></div>
+            <div class="b-sol"><p>$\mu = 40$, $\sigma = 6$: $k \ge 40 + 9{,}87 + 0{,}5 = 50{,}37$, yani $k = 51$. Tam olarak: $P(X \ge 51) \le 0{,}05 &lt; P(X \ge 50)$, <span class="b-res">$R = \{51, \ldots, 400\}$</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Hanımefendi ve çay" data-toc-k="X" data-toc-short="Çay testi">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Çayın tadına bakan hanımefendi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>İstatistikçi Ronald A. Fisher, 1935'te <i>The Design of Experiments</i> adlı kitabında ünlü bir deney anlattı: Bir hanımefendi, fincana önce sütün mü
+                yoksa önce çayın mı döküldüğünü tadından anlayabildiğini iddia ediyor. Rastgele sırayla, her türden dört olmak üzere sekiz fincan hazırlanır. Hanımefendi önce süt konan dört fincanı bulmalıdır.</p>
+            <p>Yalnızca tahmin ediyorsa eşit olasılıklı $\binom{8}{4} = 70$ seçim vardır ve yalnızca biri tamamen doğrudur: olasılık $\tfrac{1}{70} \approx \%1{,}4$. Hatasız bir sonuç bu yüzden $\%5$ düzeyinde anlamlıdır.
+                Tek bir hatayla artık öyle olmazdı: En az bu kadar iyi tahmin etme olasılığı $\tfrac{17}{70} \approx \%24$'tür. Bu arada hanımefendinin gerçekten var olduğu söylenir:
+                Sonraki bir anlatıya göre botanikçi Muriel Bristol sekiz fincanın hepsini doğru bilmiş.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> R. A. Fisher, <i>The Design of Experiments</i>, 1935, 2. bölüm. Muriel Bristol ile ilgili anlatı H. Fairfield Smith'e aittir ve D. Salsburg, <i>The Lady Tasting Tea</i>, 2001'de aktarılır.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>TAHMİN</h4><p>$p \approx h$, $\mu \approx \bar x$, $\sigma^2 \approx s^2 = \tfrac{1}{n-1} \sum (x_i - \bar x)^2$</p></div>
+        <div><p>Dolum miktarları: $\bar x = 500$ ml, $s^2 = 6$</p></div></div>
+    <div class="b-rueck"><div><h4>HİPOTEZLER</h4><p>$H_0\colon p = p_0$; $H_1$ yönü belirtir.</p></div>
+        <div><p>Fırıncı: $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$</p></div></div>
+    <div class="b-rueck"><div><h4>TEK YÖNLÜ</h4><p>$P(X \in R) \le \alpha$ ile $R$ sağda ya da solda</p></div>
+        <div><p>$n = 50$: $R = \{10, \ldots, 50\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ÇİFT YÖNLÜ</h4><p>her tarafta en fazla $\tfrac{\alpha}{2}$</p></div>
+        <div><p>Madeni para, $n = 100$: $R = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$</p></div></div>
+    <div class="b-rueck"><div><h4>HATALAR</h4><p>I. tip: $H_0$ haksız yere reddedilir, en fazla $\alpha$; II. tip: $H_0$ haksız yere korunur</p></div>
+        <div><p>$p = 0{,}6$ olan para: II. tip hata $\approx \%54$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="5" data-ph="s² ="><p class="b-q-text">$3$; $7$; $5$; $9$; $6$ değerlerinin örneklem varyansı?</p><div class="b-sol"><p>$\tfrac{20}{4}$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="k ="><p class="b-q-text">$n = 30$, $H_0\colon p = 0{,}5$, sağ yönlü, $\alpha = \%5$, $P(X \ge 20) \approx 0{,}049$, $P(X \ge 19) \approx 0{,}100$: kritik değer?</p><div class="b-sol"><p>$P(X \ge k) \le 0{,}05$ koşulunu sağlayan en küçük $k$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">“$H_0$ reddedilmez” şu demektir …</p><div class="b-mc"><button>$H_0$ kanıtlanmıştır.</button><button>$H_0$ yanlıştır.</button><button>Veriler $H_0$'a karşı yetmiyor.</button></div><div class="b-sol"><p>Kanıt değil</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="2500" data-ph="n ≥"><p class="b-q-text">$0{,}5$ civarındaki bir oranın saçılımı en fazla $0{,}01$ olsun diye gereken en küçük örneklem büyüklüğü?</p><div class="b-sol"><p>$\tfrac{0{,}25}{n} \le 0{,}0001$</p></div></div>
+            <div class="b-q" data-ans="0,54" data-tol="0.01" data-ph="β ≈"><p class="b-q-text">Para testi, $n = 100$, $R = \{0, \ldots, 39\} \cup \{61, \ldots, 100\}$: $p = 0{,}6$'da II. tip hata?</p><div class="b-sol"><p>$P(40 \le X \le 60)$</p></div></div>
+            <div class="b-q" data-ans="1/70" data-tol="0.001" data-ph="P ="><p class="b-q-text">Çay testi: Tahminle sekiz fincanın hepsini doğru sıralama olasılığı?</p><div class="b-sol"><p>$\binom84 = 70$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-schaetzen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TAHMİN</span><span class="b-lab-what">Örneklem ortalaması ve örneklem varyansı</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-signifikanztest.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TEK YÖNLÜ TESTLER</span><span class="b-lab-what">Hipotezler, ret bölgesi, hatalar</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-zweiseitige-tests.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÇİFT YÖNLÜ TESTLER</span><span class="b-lab-what">İstatistiksel güven</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-jahresausklang.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">YIL SONU</span><span class="b-lab-what">Noel öncesi karışık alıştırmalar</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 12. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 7.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-tr/gy12.js"></script>
+</body>
+</html>

@@ -36,6 +36,14 @@ window.BuchTR && BuchTR.add('gy12lk', {
         'Welche Funktion?': 'Hangi fonksiyon?', 'untere Grenze $a$': 'alt sınır $a$', 'Graph von f mit der Fläche von a bis x': "f'nin grafiği ve a'dan x'e kadar alan",
         'Graph der Integralfunktion mit Tangente': 'İntegral fonksiyonunun grafiği ve teğeti',
         // book tr-23 mathegy12lk-tr:
+        'Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück':
+            'Kapak resmi: disklerle bir dönel cisim, çan eğrisinin altında bir binom histogramı, en kısa birleştirme parçasıyla iki aykırı doğru',
+        // simpson (wb5): Keplersche Fassregel = Kepler'in fıçı kuralı, Simpsonregel = Simpson kuralı, Abbruchregel = durdurma kuralı
+        'Anzahl der Streifen $n$ (gerade)': 'Şerit sayısı $n$ (çift)', 'Graph mit Parabelbögen über je zwei Streifen': 'Her iki şeridin üzerinde parabol yaylarıyla grafik',
+        'Trapez': 'Yamuk',
+        // uneigentlich (lb9-2): unbegrenzte Fläche = sınırsız alan, Grenze = sınır, Grenzwert = limit
+        'Grenze': 'Sınır', 'obere Grenze $b$': 'üst sınır $b$',
+        'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'Kaydırılabilir bir sınıra kadar bir eğrinin altındaki alan',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -66,6 +74,13 @@ window.BuchTR && BuchTR.add('gy12lk', {
         ['Die pinke Tangente an $I$ hat die Steigung $', '$I$ grafiğine çizilen pembe teğetin eğimi $'], ['$, und das ist genau $f(', '$ ve bu tam olarak $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$ değeridir. Bu, temel teoremdir: $I_a\'(x) = f(x)$.'],
         // book tr-23 mathegy12lk-tr:
+        // simpson (wb5)
+        ['Abbruchregel „zwei Simpson-Werte unterscheiden sich um weniger als $10^{-6}$“: ', "Durdurma kuralı “iki Simpson değeri birbirinden $10^{-6}$'dan az farklıdır”: "],
+        ['erst sehr spät erfüllt.', 'ancak çok geç sağlanır.'],
+        // uneigentlich (lb9-2)
+        [' (die Grenze liegt weit rechts außerhalb des Bildes)', ' (sınır resmin çok sağında, dışarıda kalıyor)'], ['Grenzwert: $', 'Limit: $'],
+        [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert.', ': Grafik eksene yaklaştığı hâlde alan sınırsızdır.'],
+        [': Die unbegrenzte Fläche hat einen endlichen Inhalt.', ': Sınırsız alanın büyüklüğü sonludur.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -83,5 +98,10 @@ window.BuchTR && BuchTR.add('gy12lk', {
         // integralfunktion: "An der Stelle $x = 2$: " in Turkish word order
         [/An der Stelle \$x = ([^$]*)\$: /g, '$$x = $1$$ noktasında: '],
         // book tr-23 mathegy12lk-tr:
+        // simpson (wb5): "Simpson mit $n = 4$: ", the error ratios and the stopping rule in Turkish word order
+        [/\. Simpson mit \$n = (\d+)\$: /g, '. $$n = $1$$ ile Simpson: '],
+        [/Doppelt so viele Streifen: Trapezfehler etwa durch \$([^$]*)\$, Simpsonfehler etwa durch \$([^$]*)\$ geteilt\. /g,
+        'İki kat şerit: Yamuk hatası yaklaşık $$$1$$ kat, Simpson hatası yaklaşık $$$2$$ kat küçülür. '],
+        [/erfüllt ab \$n = (\d+)\$\./g, '$$n = $1$$ için sağlanır.'],
     ]
 });

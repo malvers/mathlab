@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 12 LK · Bölüm 5.1 · İlkel fonksiyonlar ve integral alma | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Türevin tersi, temel integraller, doğrusal değişken değiştirme, CAS ile bileşke fonksiyonlar. Bölüm 5.1, etkileşimli ders kitabı Matematik · Gymnasium 12 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 5.1 · ÖĞRENME ALANI 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 5.1 · ÖĞRENME ALANI 5 · AĞUSTOS · EYLÜL</p>
+            <h1>İlkel fonksiyonlar ve integral alma</h1>
+            <p class="b-hero-lead">Geçen öğretim yılında her fonksiyonun türevini buldun. Şimdi geriye doğru gidiyoruz: Hangi fonksiyonun türevi <b>bu</b>?
+                Böylece hızdan konum, giriş hızından su miktarı elde edilir. <b>Temel integralleri</b> ve toplamların, katların
+                ve doğrusal bileşkelerin integralini almayı sağlayan kuralları öğreneceksin; elle ve CAS ile.</p>
+            <div class="b-chips"><span class="b-chip">15 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">4 ETKİLEŞİMLİ ARAÇ</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/3-x+1.2","x^3/3-x","x^3/3-x-1.2"]' data-labels='["F₁","F₂","F₃"]' data-lat="[1.9,1.9,1.9]" data-x="-2.6,2.6" data-y="-2.6,2.8" data-h="240" data-aria="Aynı fonksiyonun, birbirine göre yukarı ve aşağı ötelenmiş üç ilkel fonksiyonu"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>İlkel fonksiyonları</b> bulmak, türev alarak doğrulamak ve <b>belirsiz integrali</b> yazmak</li>
+                <li>rasyonel üslü kuvvetlerin, $\mathrm{e}^x$, $\tfrac1x$, $\sin x$ ve $\cos x$ fonksiyonlarının <b>temel integralleri</b></li>
+                <li><b>sabitle çarpım ve toplam kuralıyla</b> bileşik fonksiyonların integralini almak</li>
+                <li>$\mathrm{e}^{2x+1}$ gibi <b>doğrusal bileşkelerin</b> integralini hesap makinesiz almak</li>
+                <li>bileşke fonksiyonların integralini <b>geriye doğru zincir kuralıyla</b> almak, <b>CAS</b> sonuçlarını yorumlamak ve doğrulamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="4" data-ph="f′(1) ="><p class="b-q-text">$f(x) = x^4$: $f'(1)$ kaçtır?</p><div class="b-sol"><p>$f'(x) = 4x^3$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="Üs"><p class="b-q-text">$\sqrt{x}$ kuvvet olarak yazılınca $x^r$ olur. $r$ kaçtır?</p><div class="b-sol"><p>$\sqrt{x} = x^{\frac12}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Çarpan"><p class="b-q-text">$\left(\mathrm{e}^{3x}\right)' = k \cdot \mathrm{e}^{3x}$. $k$ kaçtır?</p><div class="b-sol"><p>Zincir kuralı: iç fonksiyonun türevi $3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\sin x$ fonksiyonunun türevi nedir?</p><div class="b-mc"><button>$-\cos x$</button><button>$\cos x$</button><button>$-\sin x$</button></div><div class="b-sol"><p>$(\sin x)' = \cos x$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">GERİYE DOĞRU TÜREV</div>
+            <div class="b-text"><p>Her fonksiyon için, türevi o fonksiyon olan bir fonksiyon bulun: $3x^2$, $2x$, $7$, $\cos x$, $\mathrm{e}^x$.</p>
+                <ul><li>Her birinde birden fazla çözüm buluyor musunuz? Çözümleriniz birbirinden nasıl ayrılıyor?</li><li>$x^5$ ya da $x^{10}$ ile nasıl olur? Bir kural yazın.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">HIZ GÖSTERGESİNDEN YOLA</div>
+            <div class="b-text"><p>Bir bisikletli yerleşim yeri tabelasından yola çıkıyor ve giderek hızlanıyor: $t$ saniye sonra hız göstergesi saniyede $v(t) = 0{,}5t$ metre gösteriyor.</p>
+                <ul><li>$4$ saniye sonra ne kadar yol almıştır? $v$ grafiğini çizin ve yolu diyagramda arayın.</li><li>Türevi $0{,}5t$ olan ve $s(0) = 0$ koşulunu sağlayan $s(t)$ fonksiyonu hangisidir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ZİNCİR KURALINI ALT ETMEK</div>
+            <div class="b-text"><p>Türevi $\mathrm{e}^{2x}$ olan bir fonksiyon aranıyor.</p>
+                <ul><li>$\mathrm{e}^{2x}$ fonksiyonunun türevini alın. Fazla olan ne?</li><li>Başlangıcınızı düzeltin. Aynısını $\cos(3x)$ ve $(2x + 1)^3$ ile deneyin.</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İNTEGRALLER</span><span class="b-lab-what">Eğrilerin altındaki alanlar</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="İlkel fonksiyon ve belirsiz integral" data-toc-k="1" data-toc-short="1 İlkel fonksiyon">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>İlkel fonksiyon ve belirsiz integral</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Türevi $2x$ olan fonksiyon hangisidir? $x^2$, ama $x^2 + 1$ ve $x^2 - 7$ de: Türev alırken her sabit kaybolur,
+                geriye doğru hesaplarken onu bilemeyiz. Tüm çözümler $x^2 + C$ biçimindedir. Grafikleri birbirine göre yukarı ve aşağı ötelenmiştir; her noktada eğimleri aynıdır.</p></div></div>
+            <div class="b-text"><p>$F'(x) = f(x)$ koşulunu sağlayan bir $F$ fonksiyonuna $f$ fonksiyonunun <b>ilkel fonksiyonu</b> denir. Yani integral almak, türev almanın tersidir.
+                Bir ilkel fonksiyon bulunduğunda hepsi hemen bilinir: Aynı fonksiyonun iki ilkel fonksiyonu yalnızca bir sabit kadar farklıdır.
+                Tüm ilkel fonksiyonların kümesine <b>belirsiz integral</b> denir.</p>
+                <p>Bir ilkel fonksiyonun doğru olup olmadığı hep aynı yolla kontrol edilir: <b>türev alınır</b>. Sonuç $f$ ise doğrudur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İLKEL FONKSİYON VE BELİRSİZ İNTEGRAL</div>
+                <div class="b-text">
+                    <p>Her $x$ için $F'(x) = f(x)$ ise $F$, $f$ fonksiyonunun bir <b>ilkel fonksiyonudur</b>.</p>
+                    <p>$F$ ile birlikte her $F + C$ fonksiyonu da bir ilkel fonksiyondur ve bir aralıkta başkası yoktur. $C$ sayısına <b>integral sabiti</b> denir.</p>
+                    <p><b>Belirsiz integral:</b> $\displaystyle\int f(x)\,\mathrm{d}x = F(x) + C$ &nbsp; Okunuşu: “$f(x)$ fonksiyonunun $x$'e göre integrali”.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Gösterim</b> Leibniz'den gelir: $\int$, “toplam” (Latince <i>summa</i>) için uzatılmış bir S'dir. Nedenini 5.2. bölümde göreceksin.</p>
+            <p class="b-note"><b>Eğimleri okumak:</b> $f$ pozitif olduğu yerde her ilkel fonksiyon $F$ artar; $f$ işaret değiştirdiği yerde $F$ fonksiyonunun bir ekstremum noktası vardır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · F VE İLKEL FONKSİYONLARI</div>
+        <p class="b-help" style="margin:0 0 12px">Üstte, kaydırılabilir $C$ sabiti ve teğetiyle bir ilkel fonksiyon $F$, altta $f$. $F$ fonksiyonunun her noktadaki eğimi, $f$ fonksiyonunun oradaki değeridir; $C$ ne kadar büyük olursa olsun.</p>
+        <div data-widget="stammfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · TÜREV ALARAK DOĞRULAMA</div>
+            <div class="b-text"><p>$F(x) = x^3 - 2x + 5$, $f(x) = 3x^2 - 2$ fonksiyonunun bir ilkel fonksiyonu mudur? Ya $G(x) = x^3 - x^2$?</p></div>
+            <div class="b-sol"><p>$F'(x) = 3x^2 - 2 = f(x)$ ✔ $5$ türev alırken kaybolur.</p>
+                <p>$G'(x) = 3x^2 - 2x \neq f(x)$: <span class="b-res">$F$ evet, $G$ hayır</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · BİR NOKTADAN GEÇEN</div>
+            <div class="b-text"><p>$f(x) = 2x + 3$ fonksiyonunun, grafiği $P(1, 6)$ noktasından geçen ilkel fonksiyonunu bul.</p></div>
+            <div class="b-sol"><p>Tüm ilkel fonksiyonlar: $F(x) = x^2 + 3x + C$. Nokta testi: $F(1) = 1 + 3 + C = 6$, yani $C = 2$.</p>
+                <p><span class="b-res">$F(x) = x^2 + 3x + 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Türev alarak $F$ fonksiyonunun $f$ fonksiyonunun bir ilkel fonksiyonu olup olmadığını kontrol et: a) $F(x) = x^4 + 1$, $f(x) = 4x^3$ &nbsp; b) $F(x) = -\cos x$, $f(x) = \sin x$ &nbsp; c) $F(x) = x^2 - 3$, $f(x) = x^2$</p></div>
+            <div class="b-sol"><p>a) evet &nbsp; b) evet, $(-\cos x)' = \sin x$ &nbsp; c) hayır, $F'(x) = 2x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = 2x$ fonksiyonunun üç farklı ilkel fonksiyonunu yaz ve grafiklerini bir koordinat sisteminde kabaca çiz.</p></div>
+            <div class="b-sol"><p>Örneğin $x^2$, $x^2 + 1$, $x^2 - 5$: birbirine göre düşey yönde ötelenmiş üç temel parabol.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = 6x^2 - 4$ fonksiyonunun, grafiği $P(1, 3)$ noktasından geçen ilkel fonksiyonunu bul.</p></div>
+            <div class="b-sol"><p>$F(x) = 2x^3 - 4x + C$, $F(1) = -2 + C = 3$: <span class="b-res">$F(x) = 2x^3 - 4x + 5$</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$F$, $f(x) = x^2 - 4$ fonksiyonunun bir ilkel fonksiyonudur. $F$ fonksiyonunun ekstremum noktaları hangi $x$ değerlerindedir? Türleri nedir?</p></div>
+            <div class="b-hint"><p>$F' = f$: $F$ fonksiyonunun ekstremum yerleri, $f$ fonksiyonunun işaret değiştirdiği köklerdir.</p></div>
+            <div class="b-sol"><p>$x = \pm 2$ için $f(x) = 0$. $-2$'de $f$, $+$'dan $-$'ye geçer: $F$ fonksiyonunun yerel maksimum noktası. $2$'de $-$'den $+$'ya: yerel minimum noktası.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir asansör, $t \le 2$ olduğu sürece $10$ m yükseklikten $v(t) = 4t$ (m/s cinsinden) hızıyla yukarı çıkıyor. Yüksekliği $s(t)$'yi bul. $2$ saniye sonra ne kadar yüksektedir?</p></div>
+            <div class="b-hint"><p>Yükseklik, hızın bir ilkel fonksiyonudur: $s'(t) = v(t)$.</p></div>
+            <div class="b-sol"><p>$s(0) = 10$ ile $s(t) = 2t^2 + C$: $s(t) = 2t^2 + 10$. $2$ s sonra: <span class="b-res">$18$ m</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="8" data-ph="F(2) ="><p class="b-q-text">$f(x) = 2x$ fonksiyonunun ilkel fonksiyonu $F$, $(1, 5)$ noktasından geçiyor. $F(2)$ kaçtır?</p><div class="b-sol"><p>$F(x) = x^2 + 4$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="Çarpan"><p class="b-q-text">$\int x^3\,\mathrm{d}x = k \cdot x^4 + C$. $k$ kaçtır?</p><div class="b-sol"><p>$\tfrac14$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Aynı fonksiyonun iki ilkel fonksiyonu …</p><div class="b-mc"><button>her zaman eşittir.</button><button>bir çarpan kadar farklıdır.</button><button>bir sabit kadar farklıdır.</button></div><div class="b-sol"><p>$F$ ve $F + C$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Hesap makinesiz integral alma" data-toc-k="2" data-toc-short="2 Temel integraller">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Temel integraller ve integral alma kuralları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^n$ fonksiyonunun türevi alınırken üs $1$ azalır ve çarpan olarak öne geçer. Geriye doğru bu şu demektir: Üssü $1$ <b>artır</b>
+                ve <b>yeni</b> üsse <b>böl</b>. $x^4$ için sağlama: $\left(\tfrac{x^5}{5}\right)' = \tfrac{5x^4}{5} = x^4$ ✔</p></div></div>
+            <div class="b-text"><p>Kural $-1$ dışındaki her üs için geçerlidir; önce kuvvet olarak yazılırlarsa kökler ve kesirler için de: $\sqrt{x} = x^{\frac12}$, $\tfrac{1}{x^2} = x^{-2}$.
+                $r = -1$ için paydada sıfır olurdu. Bu boşluğu logaritma doldurur: $(\ln x)' = \tfrac1x$.</p>
+                <p>Türevde olduğu gibi integral de <b>terim terim</b> alınabilir ve sabit bir <b>çarpan</b> olduğu gibi kalır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TEMEL İNTEGRALLER VE KURALLAR</div>
+                <div class="b-text">
+                    <p><b>Kuvvet kuralı:</b> $r \neq -1$ olan her rasyonel $r$ sayısı için $\displaystyle\int x^r\,\mathrm{d}x = \frac{x^{r+1}}{r+1} + C$</p>
+                    <p>$\displaystyle\int \frac1x\,\mathrm{d}x = \ln|x| + C$ · $\displaystyle\int \mathrm{e}^x\,\mathrm{d}x = \mathrm{e}^x + C$ · $\displaystyle\int \sin x\,\mathrm{d}x = -\cos x + C$ · $\displaystyle\int \cos x\,\mathrm{d}x = \sin x + C$</p>
+                    <p><b>Sabitle çarpım kuralı:</b> $\int k \cdot f(x)\,\mathrm{d}x = k \cdot \int f(x)\,\mathrm{d}x$ · <b>Toplam kuralı:</b> $\int \big(f(x) + g(x)\big)\,\mathrm{d}x = \int f(x)\,\mathrm{d}x + \int g(x)\,\mathrm{d}x$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Neden $|x|$?</b> $x < 0$ için $\ln x$ tanımlı değildir, ama $\left(\ln(-x)\right)' = \tfrac{-1}{-x} = \tfrac1x$. Mutlak değer iki tarafı da kapsar.</p>
+            <p class="b-note"><b>Dikkat:</b> Çarpımlar için bu kadar basit bir kural yoktur. $\int x \cdot x\,\mathrm{d}x$, $\tfrac{x^2}{2} \cdot \tfrac{x^2}{2}$ değildir: önce çarpımı aç, $\int x^2\,\mathrm{d}x = \tfrac{x^3}{3} + C$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İNTEGRAL ALMA ANTRENÖRÜ</div>
+        <p class="b-help" style="margin:0 0 12px">Bir ilkel fonksiyon yaz, örneğin <code>x^4/4 - 3x</code>, <code>2/3 x^(3/2)</code> ya da <code>-cos(x)</code>. Kitap, doğru bir çözümden yalnızca bir sabit kadar farklı olup olmadığını kontrol eder; sonuna “+ C” ekleyebilirsin.</p>
+        <div data-widget="integrieren" data-kinds="potenz summe wurzel exsin mix"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · KÖKLER VE KESİRLER</div>
+            <div class="b-text"><p>$\displaystyle\int \left(4x^3 - 3\sqrt{x} + \frac{2}{x^2}\right)\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>Kuvvet olarak: $4x^3 - 3x^{\frac12} + 2x^{-2}$. Terim terim: $4 \cdot \tfrac{x^4}{4} - 3 \cdot \tfrac{x^{3/2}}{3/2} + 2 \cdot \tfrac{x^{-1}}{-1}$.</p>
+                <p><span class="b-res">$x^4 - 2x^{\frac32} - \dfrac{2}{x} + C$</span>. Sağlama: $\left(-2x^{\frac32}\right)' = -3x^{\frac12}$ ✔, $\left(-2x^{-1}\right)' = 2x^{-2}$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÜSTEL FONKSİYON, LOGARİTMA, SİNÜS</div>
+            <div class="b-text"><p>$\displaystyle\int \left(2\mathrm{e}^x - 3\sin x + \frac1x\right)\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>$2\mathrm{e}^x - 3 \cdot (-\cos x) + \ln|x|$, yani</p>
+                <p><span class="b-res">$2\mathrm{e}^x + 3\cos x + \ln|x| + C$</span>. Sağlama: $(3\cos x)' = -3\sin x$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int (x^3 + 2x)\,\mathrm{d}x$ &nbsp; b) $\int 5\,\mathrm{d}x$ &nbsp; c) $\int (6x^2 - 4x + 1)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac14 x^4 + x^2 + C$ &nbsp; b) $5x + C$ &nbsp; c) $2x^3 - 2x^2 + x + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int \sqrt{x}\,\mathrm{d}x$ &nbsp; b) $\int \tfrac{1}{x^3}\,\mathrm{d}x$ &nbsp; c) $\int 3\cos x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac23 x^{\frac32} + C$ &nbsp; b) $-\dfrac{1}{2x^2} + C$ &nbsp; c) $3\sin x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x > 0$ için $\displaystyle\int \frac{x^2 + 1}{x}\,\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-hint"><p>Önce kesri iki terime ayır.</p></div>
+            <div class="b-sol"><p>$\int \left(x + \tfrac1x\right)\mathrm{d}x = \tfrac12 x^2 + \ln x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\int (x + 2)^2\,\mathrm{d}x$ integralini çarpımı açtıktan sonra hesapla. Elif bunun yerine $\tfrac13 (x + 2)^3 + C$ yazıyor. Haklı mı?</p></div>
+            <div class="b-sol"><p>$\int (x^2 + 4x + 4)\,\mathrm{d}x = \tfrac13 x^3 + 2x^2 + 4x + C$. Elif'in çözümü de doğru: $\tfrac13 (x + 2)^3 = \tfrac13 x^3 + 2x^2 + 4x + \tfrac83$, yalnızca $\tfrac83$ sabiti kadar farklı.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f''(x) = 6x$, $f'(0) = -3$ ve $f(0) = 2$ koşullarını sağlayan $f$ fonksiyonunu bul. $f(1)$ ile ilgili neyi fark ediyorsun?</p></div>
+            <div class="b-hint"><p>İki kez integral al, her adımdan sonra sabiti koşulla belirle.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 + C_1 = 3x^2 - 3$, $f(x) = x^3 - 3x + C_2 = x^3 - 3x + 2$. $f(1) = 0$ ve $f'(1) = 0$: <span class="b-res">$x = 1$ çift katlı bir köktür</span>, $f(x) = (x - 1)^2 (x + 2)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2/3" data-tol="0.005" data-ph="Çarpan"><p class="b-q-text">$\int \sqrt{x}\,\mathrm{d}x = k \cdot x^{\frac32} + C$. $k$ kaçtır?</p><div class="b-sol"><p>$\tfrac32$'ye böl: $\tfrac23$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="F(e) ="><p class="b-q-text">$F$, $\tfrac1x$ fonksiyonunun $F(1) = 0$ koşulunu sağlayan ilkel fonksiyonudur. $F(\mathrm{e})$ kaçtır?</p><div class="b-sol"><p>$F(x) = \ln x$, $\ln \mathrm{e} = 1$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$\int \sin x\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$-\cos x + C$</button><button>$\cos x + C$</button><button>$-\sin x + C$</button></div><div class="b-sol"><p>Sağlama: $(-\cos x)' = \sin x$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Doğrusal bileşke ve CAS" data-toc-k="3" data-toc-short="3 Bileşke, CAS">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Doğrusal bileşkeler ve CAS ile integral alma</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\int \mathrm{e}^{2x}\,\mathrm{d}x$ için ilk deneme: $\mathrm{e}^{2x}$. Zincir kuralıyla sağlama $2\mathrm{e}^{2x}$ verir, istenenin iki katı.
+                O hâlde yarıya indir: $\left(\tfrac12 \mathrm{e}^{2x}\right)' = \mathrm{e}^{2x}$ ✔ İç fonksiyonun türevi olan $2$, $\tfrac12$ çarpanıyla yeniden ortadan kalkar.</p></div></div>
+            <div class="b-text"><p>Bu, iç fonksiyon <b>doğrusal</b>, yani $ax + b$ olduğunda her zaman işe yarar: Dış fonksiyonun integrali alınır ve $a$'ya bölünür.
+                Başka iç fonksiyonlarda hile işe yaramaz, çünkü o zaman iç fonksiyonun türevi bir sabit değildir.</p>
+                <p>Bir <b>CAS</b> zor ifadelerin de integralini alır. Ama çoğu zaman $+ C$'yi yazmaz ve bazen ifadeyi senden farklı biçimde dönüştürür. İki farklı sonuç,
+                yalnızca bir sabit kadar farklıysa yine de ikisi de doğru olabilir. Bu, türevle ya da farkla kontrol edilir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DOĞRUSAL BİLEŞKE</div>
+                <div class="b-text">
+                    <p>$F$, $f$ fonksiyonunun bir ilkel fonksiyonu ve $a \neq 0$ ise $$\int f(ax + b)\,\mathrm{d}x = \frac1a\,F(ax + b) + C$$</p>
+                    <p>$\displaystyle\int \mathrm{e}^{ax+b}\,\mathrm{d}x = \frac1a\,\mathrm{e}^{ax+b} + C$ · $\displaystyle\int \sin(ax + b)\,\mathrm{d}x = -\frac1a \cos(ax + b) + C$ · $n \neq -1$ için $\displaystyle\int (ax + b)^n\,\mathrm{d}x = \frac{(ax + b)^{n+1}}{a\,(n + 1)} + C$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>CAS'ta:</b> Belirsiz integral komutunu çağır, ifadeyi ve değişkeni gir. Sonucu her zaman türev alarak doğrula; bunu CAS da yapabilir.</p>
+            <p class="b-note"><b>Sınırlar:</b> $\mathrm{e}^{-x^2}$ için bilinen fonksiyonlardan oluşan bir ilkel fonksiyon yoktur. CAS da bulamaz, yalnızca sayısal hesap yapabilir; bkz. seçmeli alan S.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DOĞRUSAL BİLEŞKELER</div>
+        <p class="b-help" style="margin:0 0 12px">Burada yalnızca $ax + b$ biçiminde iç fonksiyonlar gelir. Örneğin <code>e^(3x-1)/3</code>, <code>-cos(2x+1)/2</code> ya da <code>(2x+1)^4/8</code> yaz.</p>
+        <div data-widget="integrieren" data-kinds="linear"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · İÇ TÜREVİ DENGELEMEK</div>
+            <div class="b-text"><p>Hesapla: a) $\int \mathrm{e}^{3x - 1}\,\mathrm{d}x$ &nbsp; b) $\int (2x - 5)^4\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>a) $a = 3$: <span class="b-res">$\tfrac13 \mathrm{e}^{3x-1} + C$</span></p>
+                <p>b) $a = 2$, $n = 4$: <span class="b-res">$\dfrac{(2x - 5)^5}{10} + C$</span>. Sağlama: $\tfrac{5 (2x-5)^4 \cdot 2}{10} = (2x - 5)^4$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · CAS FARKLI HESAPLIYOR</div>
+            <div class="b-text"><p>$\int \sin(2x)\,\mathrm{d}x$ için bir CAS $\sin^2 x$ gösteriyor. Elle $-\tfrac12 \cos(2x)$ buluyorsun. Kim haklı?</p></div>
+            <div class="b-sol"><p>İkisi de. $\cos(2x) = 1 - 2\sin^2 x$ ile $-\tfrac12 \cos(2x) = \sin^2 x - \tfrac12$ olur.</p>
+                <p><span class="b-res">Sonuçlar $\tfrac12$ sabiti kadar farklıdır.</span> Sağlama: $(\sin^2 x)' = 2\sin x \cos x = \sin(2x)$ ✔</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int \mathrm{e}^{2x}\,\mathrm{d}x$ &nbsp; b) $\int \cos(3x)\,\mathrm{d}x$ &nbsp; c) $\int (x + 1)^5\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac12 \mathrm{e}^{2x} + C$ &nbsp; b) $\tfrac13 \sin(3x) + C$ &nbsp; c) $\tfrac16 (x + 1)^6 + C$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int \mathrm{e}^{-x}\,\mathrm{d}x$ &nbsp; b) $\int \sin(\pi x)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $-\mathrm{e}^{-x} + C$ &nbsp; b) $-\tfrac{1}{\pi} \cos(\pi x) + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x > -\tfrac12$ için $\displaystyle\int \frac{1}{2x + 1}\,\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>Dış fonksiyon $\tfrac1u$, ilkeli $\ln|u|$; iç fonksiyonun türevi $2$: $\tfrac12 \ln(2x + 1) + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\int \sqrt{4x + 1}\,\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>$\sqrt{u} = u^{\frac12}$ fonksiyonunun ilkel fonksiyonu $\tfrac23 u^{\frac32}$'dir, $4$'e böl: $\tfrac16 (4x + 1)^{\frac32} + C$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir CAS, $\int (x - 1)^2\,\mathrm{d}x$ için $\tfrac13 x^3 - x^2 + x$ sonucunu veriyor, Mert ise $\tfrac13 (x - 1)^3$ buluyor. İkisinin de doğru olduğunu göster ve aralarındaki sabit farkı bul. Buna karşılık Mert $\int \mathrm{e}^{x^2}\,\mathrm{d}x = \dfrac{\mathrm{e}^{x^2}}{2x} + C$ yazınca neden yanılıyor?</p></div>
+            <div class="b-sol"><p>$\tfrac13 (x - 1)^3 = \tfrac13 x^3 - x^2 + x - \tfrac13$: fark $\tfrac13$. $\mathrm{e}^{x^2}$'de iç fonksiyon doğrusal değildir. Bölüm kuralıyla sağlama $\mathrm{e}^{x^2}$ değil, $\mathrm{e}^{x^2} - \dfrac{\mathrm{e}^{x^2}}{2x^2}$ verir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,25" data-ph="Çarpan"><p class="b-q-text">$\int \mathrm{e}^{4x}\,\mathrm{d}x = k \cdot \mathrm{e}^{4x} + C$. $k$ kaçtır?</p><div class="b-sol"><p>$\tfrac14$</p></div></div>
+        <div class="b-q" data-ans="0,5" data-ph="Çarpan"><p class="b-q-text">$\int \cos(2x)\,\mathrm{d}x = k \cdot \sin(2x) + C$. $k$ kaçtır?</p><div class="b-sol"><p>$\tfrac12$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Hangi fonksiyon $(2x + 1)^3$ fonksiyonunun bir ilkel fonksiyonudur?</p><div class="b-mc"><button>$\tfrac18 (2x + 1)^4$</button><button>$\tfrac14 (2x + 1)^4$</button><button>$6 (2x + 1)^2$</button></div><div class="b-sol"><p>$4$'e ve $2$'ye böl</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Geriye doğru zincir kuralı" data-toc-k="4" data-toc-short="4 Bileşke">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">4</span>Bileşke fonksiyonlar: geriye doğru zincir kuralı ve CAS</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\int 2x\,\mathrm{e}^{x^2}\,\mathrm{d}x$: İç fonksiyon $x^2$ doğrusal değil, 3. konudaki hile işe yaramaz. Ama $2x$ çarpanı tam olarak onun türevidir.
+                $\mathrm{e}^{x^2}$ diye tahmin et ve türevini al: $\left(\mathrm{e}^{x^2}\right)' = \mathrm{e}^{x^2} \cdot 2x$ ✔ İntegrand, zincir kuralının bir sonucuydu.</p></div></div>
+            <div class="b-text"><p>İntegrandda bir $f(g(x))$ bileşkesi <b>iç türevle çarpılmış</b>, yani $g'(x)$ ile çarpılmış olarak duruyorsa $F(g(x))$ bir ilkel fonksiyondur. Çoğu zaman yalnızca sabit bir çarpan eksiktir;
+                bu çarpan doğrusal bileşkelerdeki gibi dengelenir. Önemli bir özel durum, payı paydasının türevi olan bir kesirdir: O zaman bir logaritma ortaya çıkar.</p>
+                <p>Diğer tüm bileşke ve birleşik fonksiyonlar için <b>CAS</b> kullanılır ve sonuç türev alınarak doğrulanır. Bazı fonksiyonların, bilinen fonksiyonlarla yazılabilen bir ilkel fonksiyonu hiç yoktur;
+                örneğin 6. bölümdeki çan eğrisi $\mathrm{e}^{-x^2}$. Bu fonksiyonların integralleri sayısal olarak hesaplanır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · GERİYE DOĞRU ZİNCİR KURALI</div>
+                <div class="b-text">
+                    <p>$F$, $f$'nin bir ilkel fonksiyonu ise $$\int f\big(g(x)\big) \cdot g'(x)\,\mathrm{d}x = F\big(g(x)\big) + C$$</p>
+                    <p>Özel durum: $\displaystyle\int \frac{g'(x)}{g(x)}\,\mathrm{d}x = \ln|g(x)| + C$ · CAS'ınki de dâhil her sonuç <b>türev alınarak</b> doğrulanır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Nasıl anlaşılır?</b> İntegrandda, türevi bir çarpan farkıyla bir kez daha çarpan olarak duran bir iç fonksiyon aranır.</p>
+            <p class="b-note">$x\,\mathrm{e}^x$ gibi <b>çarpımlar</b> zincir kuralı durumu değildir. CAS $(x - 1)\,\mathrm{e}^x$ verir, çarpım kuralı bunu doğrular.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ŞEKİL · FONKSİYON VE İLKEL FONKSİYON</div>
+        <p class="b-help" style="margin:0 0 12px">$f(x) = 2x\,\mathrm{e}^{-x^2}$ ve ilkel fonksiyonu $F(x) = -\mathrm{e}^{-x^2}$: $f$'nin pozitif olduğu yerde $F$ artar, $f$'nin kökünde $F$'nin yerel minimum noktası vardır.</p>
+        <div data-widget="graph" data-fns='["2*x*exp(-x*x)", "-exp(-x*x)"]' data-labels='["f", "F"]' data-lat="[0.75, 2.1]" data-x="-3,3" data-y="-1.3,1.1" data-h="240" data-aria="Yerel maksimum ve minimum noktalarıyla f'nin grafiği, altında yerel minimum noktası sıfırda olan ilkel fonksiyon F'nin grafiği"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · ÇARPANI DENGELEMEK</div>
+            <div class="b-text"><p>$\int x\,(x^2 + 1)^3\,\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>İç fonksiyon $x^2 + 1$, türevi $2x$; ama yalnızca $x$ var: $\int x\,(x^2 + 1)^3\,\mathrm{d}x = \tfrac12 \int 2x\,(x^2 + 1)^3\,\mathrm{d}x$.</p>
+                <p><span class="b-res">$\tfrac18 (x^2 + 1)^4 + C$</span>. Sağlama: $\tfrac18 \cdot 4 (x^2 + 1)^3 \cdot 2x = x\,(x^2 + 1)^3$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · PAY, PAYDANIN TÜREVİ</div>
+            <div class="b-text"><p>$\displaystyle\int \frac{2x + 3}{x^2 + 3x + 5}\,\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>$(x^2 + 3x + 5)' = 2x + 3$ ve payda her zaman pozitiftir (diskriminant $\Delta = 9 - 20 &lt; 0$).</p>
+                <p><span class="b-res">$\ln(x^2 + 3x + 5) + C$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int 3x^2\,\mathrm{e}^{x^3}\,\mathrm{d}x$ &nbsp; b) $\int 2x \cos(x^2)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\mathrm{e}^{x^3} + C$ &nbsp; b) $\sin(x^2) + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hesapla: a) $\displaystyle\int \frac{x}{x^2 + 4}\,\mathrm{d}x$ &nbsp; b) $(0, \pi)$ aralığında $\displaystyle\int \frac{\cos x}{\sin x}\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\tfrac12 \ln(x^2 + 4) + C$ &nbsp; b) $\ln(\sin x) + C$, çünkü $(0, \pi)$ aralığında $\sin x > 0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir CAS $\int x\,\mathrm{e}^{2x}\,\mathrm{d}x = \left(\tfrac x2 - \tfrac14\right)\mathrm{e}^{2x}$ veriyor. Bunu türev alarak doğrula.</p></div>
+            <div class="b-sol"><p>Çarpım kuralı: $\tfrac12 \mathrm{e}^{2x} + \left(\tfrac x2 - \tfrac14\right) \cdot 2\mathrm{e}^{2x} = \tfrac12 \mathrm{e}^{2x} + x\,\mathrm{e}^{2x} - \tfrac12 \mathrm{e}^{2x} = x\,\mathrm{e}^{2x}$ ✔</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Göster: Her pozitif, türevlenebilir $g$ fonksiyonu için $\ln g(x)$, $\tfrac{g'(x)}{g(x)}$ fonksiyonunun bir ilkel fonksiyonudur. Bununla $\tfrac{\mathrm{e}^x}{\mathrm{e}^x + 1}$ fonksiyonunun $x = 0$'da $0$ değerini alan ilkel fonksiyonunu bul.</p></div>
+            <div class="b-sol"><p>Zincir kuralı: $(\ln g(x))' = \tfrac{1}{g(x)} \cdot g'(x)$ ✔ $g(x) = \mathrm{e}^x + 1$ ile: $F(x) = \ln(\mathrm{e}^x + 1) + C$, $F(0) = \ln 2 + C = 0$: <span class="b-res">$F(x) = \ln(\mathrm{e}^x + 1) - \ln 2$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,125" data-ph="Çarpan"><p class="b-q-text">$\int x\,(x^2 + 1)^3\,\mathrm{d}x = k \cdot (x^2 + 1)^4 + C$. $k$ kaçtır?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac14$</p></div></div>
+        <div class="b-q" data-ans="1,718" data-tol="0.002" data-ph="Değer"><p class="b-q-text">$\int_0^1 2x\,\mathrm{e}^{x^2}\,\mathrm{d}x$ integralini virgülden sonra üç basamakla hesapla.</p><div class="b-sol"><p>$\left[\mathrm{e}^{x^2}\right]_0^1 = \mathrm{e} - 1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Hangi integral “pay, paydanın türevidir” fikriyle çözülebilir?</p><div class="b-mc"><button>$\int \tfrac{1}{x^2 + 1}\,\mathrm{d}x$</button><button>$\int \tfrac{x^2}{x + 1}\,\mathrm{d}x$</button><button>$\int \tfrac{4x}{x^2 + 1}\,\mathrm{d}x$</button></div><div class="b-sol"><p>$4x = 2 \cdot (x^2 + 1)'$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="20">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x > 0$ için $\displaystyle\int \left(3x^2 - \frac2x + \mathrm{e}^x\right)\mathrm{d}x$ integralini hesapla.</p></div>
+            <div class="b-sol"><p>$x^3 - 2\ln x + \mathrm{e}^x + C$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>11. sınıfla ilişkilendir:</b> $F$, $f(x) = x^2 - 2x - 3$ fonksiyonunun bir ilkel fonksiyonudur. $F$'yi yazmadan $F$ fonksiyonunun ekstremum ve büküm yerlerini bul.</p></div>
+            <div class="b-sol"><p>$f(x) = (x - 3)(x + 1)$. $x = -1$'de $f$, $+$'dan $-$'ye geçer: $F$ fonksiyonunun yerel maksimum noktası; $x = 3$'te yerel minimum noktası. $F$ fonksiyonunun büküm yeri: $f$ fonksiyonunun ekstremum yeri, $f'(x) = 2x - 2 = 0$, yani $x = 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$F_1(x) = \sin^2 x$, $F_2(x) = -\cos^2 x$, $F_3(x) = \tfrac12 \sin^2 x$ fonksiyonlarından hangileri $f(x) = \sin(2x)$ fonksiyonunun ilkel fonksiyonudur? Gerekçelendir.</p></div>
+            <div class="b-sol"><p>$F_1' = 2\sin x \cos x = \sin(2x)$ ✔, $F_2' = 2\cos x \sin x = \sin(2x)$ ✔, $F_3' = \sin x \cos x = \tfrac12 \sin(2x)$ ✘. $F_1$ ile $F_2$ arasındaki fark $1$'dir, çünkü $\sin^2 x + \cos^2 x = 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir tren duruştan $a(t) = 0{,}5$ m/s² sabit ivmeyle kalkıyor. $v(0) = 0$ ve $s(0) = 0$ koşullarıyla $v(t)$ ve $s(t)$'yi bul. Ne zaman $1$ km yol almış olur ve o anda hızı ne kadardır?</p></div>
+            <div class="b-sol"><p>$v(t) = 0{,}5t$, $s(t) = 0{,}25t^2$. $0{,}25t^2 = 1000$: $t \approx 63{,}2$ s, o anda $v \approx 31{,}6$ m/s, <span class="b-res">yaklaşık $114$ km/h</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Newton ve Leibniz" data-toc-k="X" data-toc-short="Newton, Leibniz">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Newton, Leibniz ve birincilik kavgası</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Diferansiyel ve integral hesabı iki kişi birbirinden bağımsız olarak buldu. İngiltere'de Isaac Newton yöntemine “akışlar” (fluxions) adını verdi.
+                Onu 1671'de yazdı, ama yöntem ancak 1736'da, ölümünden çok sonra basıldı. 1646'da Leipzig'de doğan Gottfried Wilhelm Leibniz,
+                21 Kasım 1675'te bir notunda ilk kez $\int f(x)\,\mathrm{d}x$ yazdı. 1684'te diferansiyel hesabı Leipzig'de çıkan
+                <i>Acta Eruditorum</i> dergisinde yayımladı; 1686'da integral işareti de orada çıktı.</p>
+            <p>Daha sonra Newton'un taraftarları Leibniz'i kopya çekmekle suçladı. Londra'daki Royal Society bir komisyon kurdu; komisyonun 1713 başındaki raporu Newton'u haklı buldu.
+                Raporu, adını koymadan, Newton'un kendisi yazmıştı: 1703'ten beri derneğin başkanıydı. Bugün ikisi de mucit sayılır. Ama kalıcı olan
+                Leibniz'in gösterimi oldu: bu bölümde kullandığın $\int$ ve $\mathrm{d}x$.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> MacTutor History of Mathematics, University of St Andrews: “Gottfried Wilhelm von Leibniz” ve “Isaac Newton” biyografileri.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>İLKEL FONKSİYON</h4><p>$F' = f$; tüm ilkel fonksiyonlar: $F + C$</p></div>
+        <div><p>$\int (2x + 3)\,\mathrm{d}x = x^2 + 3x + C$, türev alarak sağlama</p></div></div>
+    <div class="b-rueck"><div><h4>KUVVET KURALI</h4><p>$\int x^r\,\mathrm{d}x = \tfrac{x^{r+1}}{r+1} + C$, $r \neq -1$</p></div>
+        <div><p>$\int \sqrt{x}\,\mathrm{d}x = \tfrac23 x^{\frac32} + C$, $\int x^{-2}\,\mathrm{d}x = -\tfrac1x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>TEMEL İNTEGRALLER</h4><p>$\tfrac1x \to \ln|x|$, $\mathrm{e}^x \to \mathrm{e}^x$, $\sin x \to -\cos x$, $\cos x \to \sin x$</p></div>
+        <div><p>$\int \left(2\mathrm{e}^x - 3\sin x\right)\mathrm{d}x = 2\mathrm{e}^x + 3\cos x + C$</p></div></div>
+    <div class="b-rueck"><div><h4>DOĞRUSAL BİLEŞKE</h4><p>$\int f(ax + b)\,\mathrm{d}x = \tfrac1a F(ax + b) + C$</p></div>
+        <div><p>$\int \mathrm{e}^{3x-1}\,\mathrm{d}x = \tfrac13 \mathrm{e}^{3x-1} + C$</p></div></div>
+    <div class="b-rueck"><div><h4>CAS</h4><p>Sonuçlar bir sabit kadar farklı olabilir.</p></div>
+        <div><p>$\sin^2 x$ ve $-\tfrac12 \cos(2x)$: fark $\tfrac12$</p></div></div>
+    <div class="b-rueck"><div><h4>GERİYE DOĞRU ZİNCİR KURALI</h4><p>$\int f(g(x)) \cdot g'(x)\,\mathrm{d}x = F(g(x)) + C$, $\int \tfrac{g'}{g}\,\mathrm{d}x = \ln|g| + C$</p></div>
+        <div><p>$\int 2x\,\mathrm{e}^{x^2}\,\mathrm{d}x = \mathrm{e}^{x^2} + C$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="5" data-ph="C ="><p class="b-q-text">$F(x) = 2x^3 - 4x + C$, $(1, 3)$ noktasından geçmeli. $C$ kaçtır?</p><div class="b-sol"><p>$-2 + C = 3$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="Çarpan"><p class="b-q-text">$\int \tfrac{2}{x^2}\,\mathrm{d}x = \tfrac{k}{x} + C$. $k$ kaçtır?</p><div class="b-sol"><p>$2 \cdot \tfrac{x^{-1}}{-1}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\int \cos x\,\mathrm{d}x = \ldots$</p><div class="b-mc"><button>$-\sin x + C$</button><button>$\sin x + C$</button><button>$\cos x + C$</button></div><div class="b-sol"><p>$(\sin x)' = \cos x$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="0,1" data-ph="Çarpan"><p class="b-q-text">$\int (2x - 5)^4\,\mathrm{d}x = k \cdot (2x - 5)^5 + C$. $k$ kaçtır?</p><div class="b-sol"><p>$\tfrac{1}{2 \cdot 5}$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="Sabit"><p class="b-q-text">$\sin^2 x$ ile $-\tfrac12 \cos(2x)$ hangi sabit kadar farklıdır?</p><div class="b-sol"><p>$\cos(2x) = 1 - 2\sin^2 x$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="Metre"><p class="b-q-text">$v(t) = 4t$, $10$ m yükseklikten çıkış: Asansör $2$ s sonra ne kadar yüksektedir?</p><div class="b-sol"><p>$s(t) = 2t^2 + 10$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="Çarpan"><p class="b-q-text">$\int \tfrac{x}{x^2 + 4}\,\mathrm{d}x = k \cdot \ln(x^2 + 4) + C$. $k$ kaçtır?</p><div class="b-sol"><p>Pay, paydanın türevinin yarısıdır.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-auftakt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DERS BAŞLANGICI</span><span class="b-lab-what">Diferansiyel hesabın tekrarı</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-stammfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">İLKEL FONKSİYON</span><span class="b-lab-what">İlkel fonksiyon ve belirsiz integral</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-grundintegrale.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TEMEL İNTEGRALLER</span><span class="b-lab-what">Hesap makinesiz integral</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-lineare-substitution.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DOĞRUSAL DEĞİŞKEN DEĞİŞTİRME</span><span class="b-lab-what">Doğrusal bileşkeler ve CAS</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 12. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 5.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-tr/integral.js"></script>
+</body>
+</html>
