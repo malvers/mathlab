@@ -82,7 +82,7 @@ window.BuchTR && BuchTR.add('os6', {
         [/Genauso groß: ([^<]*?) \(hell markiert\)\./g, (m, l) => 'Aynı büyüklükte: ' + l.replace(/großes Dreieck/g, 'büyük üçgen').replace(/mittleres Dreieck/g, 'orta üçgen')
             .replace(/kleines Dreieck/g, 'küçük üçgen').replace(/Quadrat/g, 'kare').replace(/Parallelogramm/g, 'paralelkenar') + ' (açık renkle işaretli).'],
         // hanoios6
-        [/^Turm von Hanoi mit (\d+) Scheiben$/, '$1 diskli Hanoi kulesi'], [/Es geht auch mit (\d+) Zügen\./g, '$1 hamlede de olur.'],
+        [/^Turm von Hanoi mit (\d+) Scheiben$/, '$1 diskli Hanoi kulesi'], [/Es geht auch mit (\d+) Zügen\./g, '$1 hamlede de bitirilebilir.'],
         // nimos6: the log "Du: 1 · Computer: 3", the picture, "Noch 17 Hölzer."
         [/\bDu: (?=\d)/g, 'Sen: '], [/\bComputer: (?=\d)/g, 'Bilgisayar: '],
         [/^(\d+) Hölzer liegen noch$/, '$1 kibrit kaldı'],
