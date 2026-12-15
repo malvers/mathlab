@@ -559,7 +559,42 @@ Terms the book adds go here.
 
 ## mathegy11lk-tr (GY 11 Leistungskurs, block tr-22)
 
-Terms the book adds go here.
+Terms GY 11 LK (`mathegy11lk-tr`, block tr-22, 15.12.2026) added. About half of the German lines equal lines of mathegy11, mathe12lk
+and mathe13lk (lb7-2) and kept their published Turkish (line by line from the parallel `<main>` parts); the rest is new in the terms
+of tr-2, tr-3, tr-5, tr-6 and tr-9. The widgets use the same words (blocks in `gy11lk.js`, `gy11lk-vek.js`, `gy11lk-stoch.js`).
+
+| German | Turkish |
+|---|---|
+| Nullvektor $\vec{o}$ | sıfır vektörü **$\vec{0}$** (Turkish school notation; mathegy11-tr kept $\vec{o}$), also in the widget `linabh3d` (phrase in `gy11lk-vek.js`) |
+| Polynomdivision $(2x^2 + 3x - 1) : (x + 1)$ | polinom bölmesi $(2x^2 + 3x - 1) \div (x + 1)$; ratios keep the colon ($2 : 1$, $h : b$) |
+| Grenzwertsätze · bestimmt divergent · Einschließung · ε-δ-Definition | limit kuralları · sonsuza ıraksar · sıkıştırma · ε-δ tanımı |
+| Nahtstelle · Zwischenwertsatz · Sättigungsgrenze | birleşme noktası (tr-4) · ara değer teoremi · doyma sınırı |
+| Ableitung nach Definition · linear approximieren · Schrittweite | tanımla türev · doğrusal yaklaşım · adım genişliği (tr-8) |
+| Kapitel 1.5 „Steckbrief, Extremwerte, Regression“ | „Koşullar, ekstremumlar, regresyon“; Steckbrief = koşullardan fonksiyon (tr-2) |
+| knickfrei · krümmungsruckfrei · Übergangsbogen · Spurwechsel | kırıksız (tr-7) · bükeylikte sıçrama olmadan · geçiş eğrisi · şerit değiştirme |
+| Typ $(m,n)$ · verkettet · Verflechtung · ME | $m \times n$ boyutu · uyumlu (tr-9) · üretim zinciri · birim (phrase `' ME'` in `gy11lk.js`, as `bgy13lk.js`) |
+| Drehmatrix · Drehachse · Drehung um die $z$-Achse | dönme matrisi (tr-5, the lines taken from mathe13lk lb7-2) · dönme ekseni · $z$ ekseni etrafında dönme (widget `drehraum`) |
+| Fixpunkt · Fixpunktiteration · anziehend / abstoßend · Spinnennetz | sabit nokta · sabit nokta yinelemesi · çekici / itici · örümcek ağı (widget `fixpunkt`) |
+| kontrahierend · Fixpunktsatz von Banach · Mittelwertsatz | büzen (dönüşüm) · Banach sabit nokta teoremi · ortalama değer teoremi |
+| Zylinder- / Kugelkoordinaten · Polarkoordinaten · Länge / Breite · Oktant | silindirik / küresel koordinatlar · kutupsal koordinatlar · boylam / enlem · bölge (oktant) |
+| $(r;\,\varphi;\,z)$, $(4;\,60^\circ;\,3)$ | $(r, \varphi, z)$, $(4, 60^\circ, 3)$; with a decimal comma $(5;\ 53{,}1^\circ;\ 7)$; widget `koordsys3d` by a rule in `gy11lk-vek.js` |
+| Teilpunkt · Teilverhältnis · geschlossener Vektorzug · Koeffizientenvergleich | bölme noktası (tr-9) · bölme oranı · kapalı vektör zinciri · katsayıları karşılaştırmak |
+| Mittenviereck · Satz von Varignon · Basis · Dimension | orta noktalar dörtgeni · Varignon teoremi · taban · boyut (widget `varignon3d`) |
+| Koordinatenform · Durchstoßpunkt $S$ · First · Streichen (Geologie) | koordinat denklemi (tr-3) · kesişim noktası $K$ · mahya (tr-2) · doğrultu (widget `ebenelim`) |
+| statistischer / Laplace’scher / axiomatischer Wahrscheinlichkeitsbegriff | istatistiksel / Laplace / aksiyomatik olasılık kavramı; Kolmogorow = Kolmogorov |
+| Additionssatz · Pasch · Skatblatt: Herz, Bube | toplama kuralı · çift (tr-6) · 32 kartlık skat destesi (said once as a German card game): kupa, vale |
+| Tabellenkalkulation `=GANZZAHL(6*ZUFALLSZAHL())+1` | Turkish Excel `=TAMSAYI(6*S_SAYI_ÜRET())+1` |
+| Urne rot / blau / weiß, Pfade $rb$, $rrb$ | kırmızı / mavi / beyaz, dallar $km$, $kkm$; Kugel = top (tr-9) |
+| $P_A(B)$ | $P(B \,\|\, A)$; lb4-2 says once that German books write $P_A(B)$ |
+| krank $K$, $P_+(K)$, $P_{\overline{K}}(+)$ · defekt $D$ · Urne $U_1$ · $R_1$ (erste rot) | hasta $H$, $P(H \,\|\, +)$, $P(+ \,\|\, H')$ · kusurlu $K$ · torba $T_1$ (tr-4) · $K_1$ |
+| Würfel: $G$ gerade, $V$ mindestens 4, $Z$ höchstens 2 | $A$ çift, $B$ en az 4, $C$ en çok 2 (Ç would clash with the solution set $\text{Ç}$) |
+| Brille $B$ / linkshändig $L$ · Streaming $S$ / Podcast $Q$ · „Gratis“ $G$ | gözlük $G$ / solak $S$ · yayın platformu $Y$ / podcast $Q$ · “Bedava” $B$ |
+| Ziegenproblem: Auto $A_i$, Moderator öffnet Tür 3 $M_3$ | araba $A_i$, sunucu 3. kapıyı açıyor $S_3$ |
+| Pfad $TTNN$ (Treffer / Niete) · Geburtstagsproblem | $BBB'B'$ (tr-9) · doğum günü problemi (widget `geburtstag` in `gy11lk-stoch.js`) |
+| Klausur 11/I · Probeklausur · Klausurtraining 11/II | yazılı sınav 11/I (tr-9) · deneme sınavı · yazılı sınav hazırlığı 11/II |
+| chips: ÜBUNGSSEITEN · BEWEISEN · 3D · ERDKUGEL · GEOLOGIE · ABZÄHLEN | ALIŞTIRMA SAYFASI · İSPAT · 3B · YERKÜRE · JEOLOJİ · SAYMA |
+| Wahlbereich 2 (kicker „KAPITEL W“) | seçmeli alan 2, “BÖLÜM S” (letter S, as tr-1) |
+| Schottisches Café · Lemberg (Lwiw) · Krakau | İskoç Kafe · Lemberg (bugün Lviv) · Krakov |
 
 ## mathegy12lk-tr (GY 12 Leistungskurs, block tr-23)
 
