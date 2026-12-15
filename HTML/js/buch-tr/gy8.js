@@ -49,6 +49,12 @@ window.BuchTR && BuchTR.add('gy8', {
         'Baum und Stab mit ihren Schatten': 'Gölgeleriyle ağaç ve çubuk', 'Höhenmessung mit dem Försterdreieck': 'Ormancı üçgeniyle yükseklik ölçümü',
         // rueckwaerts8 ('Neues Rätsel' as js/buch-tr/gy5.js says it, not loaded here; 'Richtig!' as js/buch-tr/zahlen.js)
         'Rückwärts: ein Schritt': 'Geriye doğru: bir adım', 'Neues Rätsel': 'Yeni bilmece', 'Startzahl': 'Başlangıç sayısı',
+        // mcpi8 (Viertelkreis = çeyrek daire; the counts are rules below)
+        'Zufallspunkte in einem Quadrat, Treffer im Viertelkreis gelb': 'Bir karede rastgele noktalar, çeyrek dairenin içindekiler sarı',
+        // sammel8 (Sammelalbum = çıkartma albümü, Bild = çıkartma, Tüte = paket; the sentences with numbers are rules below)
+        'Größe des Albums': 'Albümün büyüklüğü', 'Eine Tüte öffnen': 'Bir paket aç', 'Bis das Album voll ist': 'Albüm dolana kadar', '1000 Alben': '1000 albüm',
+        'Neues Album': 'Yeni albüm', 'Voll!': 'Doldu!', 'Anzahl der Tüten bis zum vollen Album': 'Albüm dolana kadar paket sayısı',
+        'Histogramm: wie viele Tüten 1000 Alben gebraucht haben': 'Histogram: 1000 albüm için kaç paket gerekti',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -118,6 +124,11 @@ window.BuchTR && BuchTR.add('gy8', {
         ['Das passt nicht.', 'Bu tutmuyor.'], ['Richtig!', 'Doğru!'],
         ['Probier eine Zahl im ersten Kästchen, oder rechne rückwärts: Jede Rechnung wird durch ihre Umkehrung ersetzt, plus durch minus, mal durch geteilt.',
             'İlk kutuya bir sayı yazıp dene ya da geriye doğru hesapla: Her işlem tersiyle değiştirilir; toplama yerine çıkarma, çarpma yerine bölme gelir.'],
+        // mcpi8
+        ['Der Viertelkreis bedeckt $\\tfrac{\\pi}{4}$ des Quadrats, also ist ', "Çeyrek daire karenin $\\tfrac{\\pi}{4}$'ünü kaplar; öyleyse "],
+        ['(Abweichung $', '(sapma $'], ['Noch keine Punkte. Lass es regnen!', 'Henüz nokta yok. Yağmuru başlat!'],
+        // sammel8 ('Mittelwert' as the phrase of js/buch-tr/gy5.js)
+        ['Mittelwert', 'Ortalama'], ['Man kann es auch ausrechnen, mit Mitteln aus der Oberstufe: $', 'Bu, lise matematiğiyle hesaplanabilir de: $'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -238,6 +249,17 @@ window.BuchTR && BuchTR.add('gy8', {
                 [/Rückwärts von \$([^$]*)\$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>/g, (m, e) => 'Sonuçtan ($' + e + '$) geriye doğru, ters işlemlerle: Başlangıç sayısı <b>'],
             ];
         })(),
+        // mcpi8: the buttons "+100 Punkte" ("+1 000" with a narrow space) and the counts
+        [/\+(\d[\d\s ]*?) Punkte</g, '+$1 nokta<'],
+        [/Von \$([^$]*)\$ Punkten liegen \$([^$]*)\$ im Viertelkreis, das ist der Anteil \$/g, (m, a, b) => '$' + a + '$ noktanın $' + b + '$ tanesi çeyrek dairenin içinde, yani pay $'],
+        // sammel8: the album in numbers (the sentence rules before the album sizes "10 Bilder")
+        [/Jede Tüte enthält ein Bild\. Alle (\d+) Bilder sind gleich häufig\. Wie viele Tüten brauchst du, bis das Album voll ist\?/g,
+            'Her pakette bir çıkartma var. $1 çıkartmanın hepsi eşit sıklıkta çıkar. Albüm dolana kadar kaç pakete ihtiyacın var?'],
+        [/Geöffnet: \$(\d+)\$ Tüten · im Album: \$(\d+)\$ von \$(\d+)\$ Bildern · doppelt: \$/g,
+            (m, p, g, n) => 'Açılan: $' + p + '$ paket · albümde: $' + n + '$ çıkartmadan $' + g + '$ tanesi · tekrar eden: $'],
+        [/1000 Alben: Im Mittel brauchte man <span class="b-res">\$([^$]*)\$ Tüten<\/span> \(am wenigsten \$(\d+)\$, am meisten \$(\d+)\$\)\. /g,
+            (m, a, b, c) => '1000 albüm: Ortalama <span class="b-res">$' + a + '$ paket</span> gerekti (en az $' + b + '$, en çok $' + c + '$). '],
+        [/(\d+) Bilder\b/g, '$1 çıkartma'], [/title="Bild (\d+)"/g, 'title="Çıkartma $1"'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:

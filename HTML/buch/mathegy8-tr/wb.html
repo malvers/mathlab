@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 8 · Bölüm S · Rastgele sayılarla simülasyon | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Rastgele sayılar, Monte Carlo yöntemi, keçi problemi, çıkartma albümü. Bölüm S, etkileşimli ders kitabı Matematik · Gymnasium 8: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM S · SEÇMELİ ALAN</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM S · SEÇMELİ ALAN 3 · MAYIS · HAZİRAN</p>
+            <h1>Rastgele sayılarla simülasyon</h1>
+            <p class="b-hero-lead">Bir çıkartma albümü dolana kadar kaç paket almak gerekir? Keçi probleminde kapı değiştirilmeli mi? $\pi$ kaçtır?
+                Bazı soruları hesaplamak zordur, ama denemek kolaydır; hem de saniyede bin kez. <b>Rastgele sayılar</b> üretmeyi,
+                <b>aynı yapıdaki</b> rastgele deneyler kurmayı ve <b>Monte Carlo yöntemiyle</b> simülasyon yapmayı öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">MONTE CARLO</span><span class="b-chip">KEÇİ PROBLEMİ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="mcpi8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>zarlar, çarkıfelekler, torbalar, tablolar ve hesap makinesiyle <b>rastgele sayılar</b> üretmek</li>
+                <li><b>aynı yapıdaki</b> rastgele deneyler kurmak, yapmak ve değerlendirmek</li>
+                <li>hesaplanması zor soruları simülasyonlarla cevaplamak: $\pi$, keçi problemi, çıkartma albümü</li>
+                <li>bugün nerelerde simülasyon yapıldığına dair bir <b>fikir</b> edinmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">Zarda $P(6)$?</p><div class="b-sol"><p>Altı sayıdan biri.</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="Ondalık gösterim"><p class="b-q-text">250, 1000'in ne kadarıdır (pay)?</p><div class="b-sol"><p>$\tfrac{250}{1000}$</p></div></div>
+            <div class="b-q" data-ans="3,14" data-ph="Ondalık gösterim"><p class="b-q-text">$\pi$'yi virgülden sonra iki basamakla yaz.</p><div class="b-sol"><p>$\pi = 3{,}14159\ldots$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-ph="Kesir"><p class="b-q-text">Üç kapıdan birinin arkasında bir ödül var. Rastgele seçersen doğru kapıyı hangi olasılıkla bulursun?</p><div class="b-sol"><p>Üçte bir.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">YAĞMUR DAMLALARI</div>
+            <div class="b-text"><p>Bir kare ve içine bir köşesi merkez olan bir çeyrek çember çizin. Kâğıdın üzerine rastgele pirinç taneleri atın ve kaçının çeyrek dairenin, kaçının karenin içine düştüğünü sayın.</p>
+                <ul><li>Bu oranın $\pi$ ile ne ilgisi var?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KOLEKSİYON ATEŞİ</div>
+            <div class="b-text"><p>Bir albümde 6 çıkartma var, her pakette bir tane çıkıyor. Bunu bir zarla canlandırın: Her sayı en az bir kez gelene kadar kaç kez zar atmanız gerekiyor?</p>
+                <ul><li>Bütün sınıfın sonuçlarını toplayın. Ortalama kaç atış ediyor?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ÜÇ BARDAK</div>
+            <div class="b-text"><p>Üç bardaktan birinin altında bir madeni para var. Bir kişi nerede olduğunu biliyor. Siz bir bardak seçiyorsunuz, sonra o kişi boş olan başka bir bardağı kaldırıyor. Seçiminizde kalır mısınız, yoksa değiştirir misiniz?</p>
+                <ul><li>20 tur değiştirerek, 20 tur değiştirmeden oynayın. Ne dikkatinizi çekiyor?</li></ul></div>
+            <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FALLING PI</span><span class="b-lab-what">Bir karenin içine nokta yağıyor</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Rastgele sayılar ve Monte Carlo" data-toc-k="1" data-toc-short="1 Monte Carlo">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">CAS · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Rastgele sayılar ve aynı yapıdaki deneyler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir zar, 1'den 6'ya kadar sayılar için bir rastgele sayı üretecidir. 10 dilimli bir çarkıfelek 0'dan 9'a kadar rakamları verir.
+                Hesap makinesi bu tür sayıları saniyeler içinde üretir. Böylece aynı <b>yapıya</b> sahip her rastgele deney canlandırılabilir:
+                Bir madeni para, “rastgele rakam çifttir” gibi davranır.</p></div></div>
+            <div class="b-text"><p>$\pi$ da böyle tahmin edilebilir. Yarıçapı 1 olan bir çeyrek dairenin alanı $\tfrac{\pi}{4} \approx 0{,}785$, onu çevreleyen karenin alanı 1'dir.
+                Kareye rastgele çok sayıda nokta düşerse bunların yaklaşık $\tfrac{\pi}{4}$'ü çeyrek dairenin içine düşer. Bu, 4 ile çarpılınca $\pi$ için bir tahmin verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SİMÜLASYON</div>
+                <div class="b-text">
+                    <p>Bir rastgele deney için <b>aynı yapıda</b> bir deney kurulur: aynı sayıda çıktı, aynı olasılıklar, ama yapması daha kolay.</p>
+                    <p><b>Rastgele sayıları</b> zar, çarkıfelek, torba, tablolar ve hesap makinesi verir; CAS'ta örneğin <code>randInt(1,6)</code>, elektronik tabloda <code>=RASTGELEARADA(1;6)</code>.</p>
+                    <p>Çok sayıda tekrar, aranan olasılığı tahmin eden bir <b>göreli sıklık</b> verir. Buna <b>Monte Carlo yöntemi</b> denir.</p>
+                    <p>Daha çok tekrar tahmini daha güvenilir yapar, ama hiçbir zaman tam kesin yapmaz.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sözde rastgelelik:</b> Bir hesap makinesi zar atamaz. Sayıları bir formülle hesaplar; bu sayılar rastgeleymiş gibi karışık görünür.</p>
+            <p class="b-note"><b>Dairenin alanı:</b> Yarıçapı $r$ olan bir dairenin alanı $\pi r^2$'dir. Daha fazlası 9. sınıfta.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PARA VE ZAR OLARAK RASTGELE RAKAMLAR</div>
+        <p class="b-help" style="margin:0 0 12px">Tabloyu madeni para ya da zar olarak oku. “Yeni tablo” ile yeni rastgele rakamlar alırsın.</p>
+        <div data-widget="ziffern8"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · YAĞMURDAN π</div>
+        <p class="b-help" style="margin:0 0 12px">Noktaları kareye rastgele düşür. Sarı noktalar çeyrek dairenin içindedir. Virgülden sonra iki doğru basamak için kaç noktaya ihtiyacın var?</p>
+        <div data-widget="mcpi8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · AYNI YAPIDA</div>
+            <div class="b-text"><p>0'dan 9'a kadar rastgele rakamlarla aynı yapıda deneyler kur: a) bir madeni para &nbsp; b) bir zar &nbsp; c) %70 isabet oranlı bir basket atışı</p></div>
+            <div class="b-sol"><p>a) çift rakam: tura, tek rakam: yazı &nbsp; b) 1'den 6'ya kadar rakamları kullan, 0, 7, 8, 9'u atla</p>
+                <p>c) <span class="b-res">0'dan 6'ya kadar rakamlar: isabet, 7'den 9'a kadar: ıska</span>, çünkü 10 rakamın 7'si %70'tir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · π'Yİ TAHMİN ETMEK</div>
+            <div class="b-text"><p>Karedeki 1000 rastgele noktadan 791'i çeyrek dairenin içinde. $\pi$ için hangi yaklaşık değer çıkar?</p></div>
+            <div class="b-sol"><p>Pay $\tfrac{791}{1000} = 0{,}791 \approx \tfrac{\pi}{4}$, yani <span class="b-res">$\pi \approx 4 \cdot 0{,}791 = 3{,}164$</span>.</p>
+                <p>Virgülden sonraki ikinci basamak bile henüz doğru değil. Daha kesin sonuç için çok sayıda nokta gerekir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Rastgele rakamlarla a) 5 eş dilimli bir çarkıfeleği, b) bir kişinin doğum ayını, c) $\tfrac34$ olasılıkla gole dönüşen bir penaltıyı nasıl simüle edersin?</p></div>
+            <div class="b-sol"><p>a) 0'dan 4'e kadar rakamlar, gerisini atla (ya da dilim başına iki rakam) &nbsp; b) 01'den 12'ye kadar rakam ikilileri, gerisini atla &nbsp; c) 1, 2, 3 rakamları: gol, 4: ıska, diğerlerini atla</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Yukarıdaki tabloyla 50 para atışı simüle et. Kaç kez tura geliyor? Bütün sınıfın sonuçlarını karşılaştırın.</p></div>
+            <div class="b-sol"><p>Çoğunlukla 20 ile 30 arasında. Bütün sonuçlar birlikte $0{,}5$'e tek tek sonuçlardan çok daha yakındır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Yağmurdan π'de önce 100, sonra 10&nbsp;000 nokta düşür ve her seferinde yaklaşık değeri not et. Bunu üç kez tekrarla. $\pi$'nin yaklaşık kaç basamağı doğru çıkıyor?</p></div>
+            <div class="b-sol"><p>100 noktada çoğu zaman yalnızca 3 doğrudur, 10&nbsp;000 noktada çoğunlukla 3,1. Monte Carlo yöntemi basittir, ama yavaştır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir atıcı atışlarının %40'ında hedefi vuruyor. Rastgele rakamlarla 20 kez 5'er atış simüle et ve kaç kez en az iki kez vurduğunu say. Hesabın sonucuyla, yaklaşık $0{,}66$ ile karşılaştır.</p></div>
+            <div class="b-sol"><p>0'dan 3'e kadar rakamlar: isabet, 4'ten 9'a kadar: ıska. 20 denemede yaklaşık 13'ü başarılıdır, ama değerler belirgin biçimde dalgalanır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> İki zarı 1000 kez atan ve zar toplamının kaç kez 7 olduğunu sayan bir program yaz. 2.1. bölümdeki Laplace olasılığıyla karşılaştır.</p></div>
+            <div class="b-sol"><p>1000 kez dönen bir döngü: <code>a:=randInt(1,6)</code>, <code>b:=randInt(1,6)</code>, eğer <code>a+b=7</code> ise sayacı 1 artır. Sonuç çoğunlukla 140 ile 190 arasındadır, beklenen yaklaşık $\tfrac16 \cdot 1000 \approx 167$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3,164" data-ph="Ondalık gösterim"><p class="b-q-text">Örnek 2'de $\pi$ için hangi yaklaşık değer çıkar?</p><div class="b-sol"><p>$4 \cdot 0{,}791$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="Adet"><p class="b-q-text">%70 isabetli bir atıcıda 0'dan 9'a kadar rakamlardan kaçı “isabet” anlamına gelir?</p><div class="b-sol"><p>10'un %70'i</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">0'dan 9'a kadar rastgele rakamlar hilesiz bir madeni parayı canlandıracak. Hangi kural aynı yapıdadır?</p><div class="b-mc"><button>0'dan 3'e kadar: tura, yoksa yazı</button><button>çift: tura, tek: yazı</button><button>0: tura, yoksa yazı</button></div><div class="b-sol"><p>Her yüz için beşer rakam.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Uygulamada simülasyonlar" data-toc-k="2" data-toc-short="2 Uygulama">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Uygulamada simülasyonlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Üç kapı var; birinin arkasında bir otomobil, diğer ikisinin arkasında birer keçi duruyor. Bir kapı seçiyorsun. Otomobilin nerede olduğunu bilen sunucu,
+                keçinin bulunduğu başka bir kapıyı açıyor ve soruyor: “Değiştirmek ister misin?” Çoğu insan şöyle cevap verir: “Fark etmez, artık yarı yarıya.” Bir simülasyon bambaşka bir şey gösterir.</p></div></div>
+            <div class="b-text"><p>Değiştiren, ancak ve ancak ilk seçimi <b>yanlışsa</b> kazanır. Bu, üç durumdan ikisinde olur. Kalan ise yalnızca ilk seçimi doğruysa kazanır:
+                üç durumdan birinde. Yani değiştirmek kazanma şansını iki katına çıkarır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · NEDEN SİMÜLASYON YAPILIR</div>
+                <div class="b-text">
+                    <p>Bir deney çok pahalı, çok tehlikeli, çok yavaşsa ya da hesaplanması çok zorsa bilgisayarda canlandırılır.</p>
+                    <p>Bir <b>model</b>, neyin önemli olduğunu ve hangi olasılıkların geçerli olduğunu belirler. Sonuç ancak model kadar iyidir.</p>
+                    <p>Simülasyonlar <b>tahmini değerler</b> verir. Daha çok tekrar onları daha kesin yapar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Bugün simülasyonlar:</b> hava tahminleri, hastalıkların yayılması, pilot eğitimi için uçuş simülatörleri, afet yönetimi ve trafik planlaması.</p>
+            <p class="b-note"><b>Stadyumda:</b> Her onuncu kişi ayrıntılı aranırsa girişteki kuyruklar ne kadar uzar? Böyle bir şey önceden bir simülasyonda denenir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KEÇİ PROBLEMİ</div>
+        <p class="b-help" style="margin:0 0 12px">Birkaç turu kendin oyna, değiştirerek ve değiştirmeden. Sonra bin oyunu bilgisayara oynat.</p>
+        <div data-widget="ziegen"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÇIKARTMA ALBÜMÜ</div>
+        <p class="b-help" style="margin:0 0 12px">Paketleri tek tek aç ya da hemen bin albüm doldur. Ortalama kaç paket gerekir ve bu ne kadar dalgalanır?</p>
+        <div data-widget="sammel8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ZARLA KEÇİ PROBLEMİ</div>
+            <div class="b-text"><p>Bir zarla simüle et: 1 ya da 2 “otomobil 1. kapının arkasında”, 3 ya da 4 “2. kapının arkasında”, 5 ya da 6 “3. kapının arkasında” demek. Sen hep 1. kapıyı seçiyorsun. Değiştirirsen ne zaman kazanırsın?</p></div>
+            <div class="b-sol"><p>Otomobil 2. ya da 3. kapının arkasındaysa (zar 3'ten 6'ya kadar bir sayı gösterirse) sunucu keçili öbür kapıyı açar ve değiştirmek kazandırır.</p>
+                <p><span class="b-res">$P(\text{değiştirerek kazanma}) = \tfrac46 = \tfrac23$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÇIKARTMA ALBÜMÜ</div>
+            <div class="b-text"><p>Bir albümde 10 çıkartma var. 1000 albümlük simülasyon ortalama yaklaşık 29 paket veriyor. Bu, 10 paket alan biri için ne anlama gelir?</p></div>
+            <div class="b-sol"><p>10 paketle albüm neredeyse hiçbir zaman dolmaz. Ortalama olarak çıkartmanın neredeyse üç katı paket gerekir, yaklaşık yirmi seferde bir ise 50'den bile fazla.</p>
+                <p><span class="b-res">Değiş tokuş etmeye değer.</span> Sona doğru yalnızca birkaç çıkartma eksiktir ve neredeyse her paketten tekrar eden bir çıkartma çıkar.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Kitaptaki keçi problemini 30'ar kez değiştirerek ve değiştirmeden oynayın. Göreli sıklıklarınızı $\tfrac23$ ve $\tfrac13$ ile karşılaştırın.</p></div>
+            <div class="b-sol"><p>Değiştirerek çoğunlukla $0{,}67$ dolayında, değiştirmeden $0{,}33$ dolayında bir değer çıkar. Yalnızca 30 oyunda hâlâ belirgin dalgalanır.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bugün bilgisayar simülasyonlarının kullanıldığı üç alan say ve bunlardan biri için neyin simüle edildiğini anlat.</p></div>
+            <div class="b-sol"><p>Örneğin hava (havanın, ısının ve nemin nasıl hareket ettiği), tıp (bir hastalığın insandan insana nasıl yayıldığı), uçuş simülatörü (bir uçağın kumanda komutlarına nasıl tepki verdiği), trafik, iklim, çarpışma testleri.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir albümde 6 çıkartma var. Zarla ya da kitapta 10 dolu albüm simüle et. Hangi ortalama çıkıyor? Teorinin verdiği $6 \cdot \left(1 + \tfrac12 + \tfrac13 + \tfrac14 + \tfrac15 + \tfrac16\right) = 14{,}7$ değeriyle karşılaştır.</p></div>
+            <div class="b-sol"><p>10 albümde ortalama çoğunlukla 11 ile 19 arasındadır. Albüm sayısı arttıkça 14,7'ye yaklaşır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Stadyum girişinde her kişi %10 olasılıkla ayrıntılı (2 dakika), yoksa kısaca (20 saniye) aranıyor. Bir görevli kişi başına ortalama ne kadar süre harcar?
+            Kuyruğun ne kadar uzayacağını rastgele rakamlarla nasıl simüle edebilirsin?</p></div>
+            <div class="b-sol"><p>$0{,}1 \cdot 120 + 0{,}9 \cdot 20 = 12 + 18 = 30$ saniye. Simülasyon: 0 rakamı ayrıntılı, 1'den 9'a kadar kısa demektir. Ayrıca dakikada kaç kişinin geldiği de zarla belirlenir ve kuyruk kayıt altına alınır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>4 kapılı ve tek otomobilli bir çeşit: Senin seçiminden sonra sunucu keçili bir kapıyı açıyor. Kapalı kalan diğer iki kapıdan birine rastgele geçebilirsin. Buna değer mi? Simüle et ya da hesapla.</p></div>
+            <div class="b-sol"><p>Değiştirmeden: $\tfrac14$. Değiştirerek: İlk seçim $\tfrac34$ olasılıkla yanlıştır; o zaman otomobil diğer iki kapıdan birinin arkasındadır ve onu $\tfrac12$ olasılıkla bulursun: $\tfrac34 \cdot \tfrac12 = \tfrac38$. Değiştirmeye değer.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2/3" data-ph="Kesir"><p class="b-q-text">Keçi probleminde değiştiren kişi hangi olasılıkla kazanır?</p><div class="b-sol"><p>İlk seçimi yanlışsa.</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="Saniye"><p class="b-q-text">9. alıştırmada kişi başına ortalama arama süresi?</p><div class="b-sol"><p>$12 + 18$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="Kesir"><p class="b-q-text">4 kapıda değiştirerek kazanma olasılığı (10. alıştırma)?</p><div class="b-sol"><p>$\tfrac34 \cdot \tfrac12$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir testte 10 evet-hayır sorusu var ve biri yalnızca tahmin ediyor. Bu sırada en az 7 sorunun kaç kez doğru çıktığını rastgele rakamlarla nasıl simüle edersin?</p></div>
+            <div class="b-sol"><p>Çift rakam: doğru, tek: yanlış. Her 10 rakam bir testtir. Çok sayıda test oynat ve kaçında en az 7 çift rakam olduğunu say.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Rastgele rakamlarla zar atarken 0, 7, 8 ve 9 atlanıyor. 100 atış için ortalama kaç rakam gerekir? Neden?</p></div>
+            <div class="b-sol"><p>10 rakamdan yalnızca 6'sı kullanılabilir, öyleyse yaklaşık $\tfrac{100}{0{,}6} \approx 167$ rakam gerekir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Keçi problemine inanmayan birine $\tfrac23$'ü 100 kapıyla açıkla: Bir kapı seçiyorsun, sunucu keçili 98 kapıyı açıyor. Değiştirir misin?</p></div>
+            <div class="b-sol"><p>Senin kapının olasılığı $\tfrac{1}{100}$'dür. Sunucunun 99 kapı arasından kapalı bıraktığı tek kapının olasılığı $\tfrac{99}{100}$'dür. Değiştir!</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Adını veren bir kumarhane" data-toc-k="X" data-toc-short="Monte Carlo">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Monte Carlo: adını veren bir kumarhane</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1940'larda matematikçi <b>Stanisław Ulam</b> ve meslektaşları ABD'de Los Alamos'ta kimsenin hesaplayamadığı problemler üzerinde çalışıyordu.
+                Ulam'ın tek başına iskambil falı (pasiyans) açarken bir fikri oldu: Bir pasiyansın kazanma şansını zahmetle hesaplamak yerine onu çok sık oynayıp saymak,
+                en iyisi de yeni hesap makinelerinden birine oynatmak.</p>
+            <p>Yöntem rastlantıyla oynadığı için, Monako'daki ünlü kumarhanenin adını aldı. 1949'da <b>Nicholas Metropolis</b> ve Ulam
+                “The Monte Carlo Method” makalesini yayımladı. Bugün Monte Carlo simülasyonları hava tahminlerinde, tıpta ve animasyon filmlerinin görüntülerinde yer alır.</p>
+            <p>Keçi problemi de simülasyonlar sayesinde ünlendi. Köşe yazarı Marilyn vos Savant 1990'da bir Amerikan dergisinde kapıyı değiştirmeyi önerdiğinde
+                binlerce öfkeli mektup aldı; bunların çoğu doktora unvanlı kişilerdendi. Çoğunu ancak yeniden hesaplamak ve oynamak ikna etti.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> N. Metropolis, S. Ulam: The Monte Carlo Method. Journal of the American Statistical Association 44 (1949), s. 335–341.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>RASTGELE SAYILAR</h4><p>zar, çarkıfelek, torba, tablo, hesap makinesi</p></div>
+        <div><p><code>randInt(1,6)</code></p></div></div>
+    <div class="b-rueck"><div><h4>AYNI YAPIDA</h4><p>aynı sayıda çıktı, aynı olasılıklar</p></div>
+        <div><p>Madeni para: rakam çift ya da tek</p></div></div>
+    <div class="b-rueck"><div><h4>MONTE CARLO</h4><p>çok sık tekrarla, göreli sıklık olasılığı tahmin eder</p></div>
+        <div><p>$\pi \approx 4 \cdot$ çeyrek dairedeki pay</p></div></div>
+    <div class="b-rueck"><div><h4>KEÇİ PROBLEMİ</h4><p>değiştiren $\tfrac23$ olasılıkla kazanır</p></div>
+        <div><p>100 kapı: $\tfrac{99}{100}$</p></div></div>
+    <div class="b-rueck"><div><h4>MODELLER</h4><p>ancak varsayımları kadar iyidir</p></div>
+        <div><p>10 çıkartmalı albüm: yaklaşık 29 paket</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/3" data-ph="Kesir"><p class="b-q-text">Keçi probleminde seçiminde kalan kişinin kazanma olasılığı?</p><div class="b-sol"><p>İlk seçim doğruydu.</p></div></div>
+            <div class="b-q" data-ans="0,785" data-tol="0.002" data-ph="Ondalık gösterim"><p class="b-q-text">Noktaların hangi payının çeyrek dairenin içine düşmesini beklersin? Virgülden sonra üç basamak.</p><div class="b-sol"><p>$\tfrac{\pi}{4}$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Hangi deney hilesiz bir madeni paranın atılışıyla aynı yapıdadır?</p><div class="b-mc"><button>rastgele rakam çift ya da tek</button><button>zar 6 gösterir ya da göstermez</button><button>raptiye sırtüstü ya da yan düşer</button></div><div class="b-sol"><p>Her birinin olasılığı $\tfrac12$ olan iki çıktı.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · UYGULAMA</div>
+            <div class="b-q" data-ans="167" data-tol="1" data-ph="Rakam"><p class="b-q-text">100 atış için ortalama kaç rastgele rakam gerekir (12. alıştırma)?</p><div class="b-sol"><p>$\tfrac{100}{0{,}6}$</p></div></div>
+            <div class="b-q" data-ans="14,7" data-tol="0.05" data-ph="Paket"><p class="b-q-text">6 çıkartmalı albümde teorik ortalama (8. alıştırma)?</p><div class="b-sol"><p>$6 \cdot 2{,}45$</p></div></div>
+            <div class="b-q" data-ans="99/100" data-ph="Kesir"><p class="b-q-text">100 kapıda değiştirerek kazanma olasılığı?</p><div class="b-sol"><p>İlk seçim neredeyse kesin olarak yanlıştır.</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FALLING PI</span><span class="b-lab-what">Binlerce rastgele noktadan π</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SALGIN SİMÜLASYONU</span><span class="b-lab-what">Bir hastalık nasıl yayılır</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Büyük ölçekte rastlantı</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 8. sınıf · Saksonya Gymnasium matematik öğretim programına göre seçmeli alan 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-tr/gy8.js"></script>
+</body>
+</html>
