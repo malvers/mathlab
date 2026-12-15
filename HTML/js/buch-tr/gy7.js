@@ -111,6 +111,26 @@ window.BuchTR && BuchTR.add('gy7', {
         // the buttons "nach $b$" show only the letter, the label says what it is)
         'Rechteck': 'Dikdörtgen', 'Umfang': 'Çevre', 'Geschwindigkeit': 'Hız', 'Pyramide': 'Piramit', 'Formel': 'Formül',
         '⇄ Seiten tauschen': '⇄ Tarafları değiştir', 'umstellen nach': 'yalnız kalacak harf',
+        // prozent7 (Grundwert = ana değer A, Prozentwert = yüzde değeri Y, Prozentsatz = yüzde oranı %p, sözlük section mathegy7-tr;
+        // the sentences with numbers are rules below)
+        'Grundwert $G$': 'Ana değer $A$', 'Prozentsatz $p\\,\\%$': 'Yüzde oranı $\\%p$', 'Änderung um': 'Değişim',
+        'Danach um denselben Prozentsatz zurück': 'Sonra aynı yüzdeyle geri', 'Balken vor und nach der Änderung': 'Değişimden önce ve sonra çubuklar',
+        'Die drei Grundaufgaben:<br>$W = p\\,\\% \\cdot G$ · $p\\,\\% = \\dfrac{W}{G}$ · $G = \\dfrac{W}{p\\,\\%}$':
+            'Üç temel problem:<br>$Y = \\%p \\cdot A$ · $\\%p = \\dfrac{Y}{A}$ · $A = \\dfrac{Y}{\\%p}$',
+        'Neuer Wert:': 'Yeni değer:',
+        // diagramm7 (Säulen- / Linien- / Kreisdiagramm = sütun / çizgi / daire grafiği; the class election keeps the initials: Ayşe, Burak,
+        // Cem, Defne as gy6.js; the survey words as gy6.js; "Anteil" = Pay and "Winkel" = Açı as gy6.js)
+        'Wie kommst du zur Schule? Umfrage in einer Klasse': 'Okula nasıl geliyorsun? Bir sınıfta anket', 'Antworten': 'Cevap', 'zu Fuß': 'yürüyerek',
+        'Fahrrad': 'bisiklet', 'Bus, Bahn': 'otobüs, tren', 'Auto': 'araba', 'Klassensprecherwahl: Stimmen': 'Sınıf başkanı seçimi: oylar', 'Stimmen': 'Oy',
+        'Anna': 'Ayşe', 'Ben': 'Burak', 'Dana': 'Defne',
+        'Höhe einer Sonnenblume, jede Woche gemessen': 'Her hafta ölçülen bir ayçiçeğinin boyu',
+        'Säulendiagramm': 'Sütun grafiği', 'Liniendiagramm': 'Çizgi grafiği', 'Kreisdiagramm': 'Daire grafiği', 'Diagramm': 'Grafik',
+        'Woche': 'Hafta', 'Winkel': 'Açı', 'Anteil': 'Pay', 'weniger': 'azalt', 'mehr': 'artır',
+        'Ein Liniendiagramm passt hier nicht: Die Kategorien haben keine Reihenfolge, und zwischen ihnen gibt es keine Zwischenwerte.':
+            'Çizgi grafiği burada uygun değil: Kategorilerin bir sırası yoktur ve aralarında ara değer bulunmaz.',
+        'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':
+            'Daire grafiği burada uygun değil: Bir bütünün parçalarını gösterir. Tek tek haftaların boyları toplanınca anlamlı bir bütün oluşturmaz.',
+        'Das Liniendiagramm passt: Es zeigt, wie sich ein Wert im Lauf der Zeit verändert.': 'Çizgi grafiği uygun: Bir değerin zaman içinde nasıl değiştiğini gösterir.',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -166,6 +186,12 @@ window.BuchTR && BuchTR.add('gy7', {
             '<b>Birleşim kümesi:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$, iki kümeden en az birinde bulunan bütün sayıları içerir. Bu henüz $\\mathbb{Q}$\'nun tamamı değildir: $-\\tfrac12$ ikisinde de yoktur.'],
         // umstellen7: the end of the steps and the check with numbers (the density is d after the tr0 rule)
         ['Fertig. Mit Zahlen: ', 'Bitti. Sayılarla: '], ['. Probe: ', '. Sağlama: '], ['Stahl, $', 'Çelik, $'], ['Wasser, $', 'Su, $'],
+        // prozent7: the bars, the check, the way back (the percent sign moves in front of the number by the POST rule of js/buch-tr.js)
+        ['vorher ', 'önce '], ['nachher ', 'sonra '], ['zurück ', 'geri '], ['Probe: $', 'Sağlama: $'],
+        ['Zurückrechnen auf den Grundwert: $', 'Ana değere geri hesaplama: $'],
+        // diagramm7: the chart title in bold above the table
+        ['Wie kommst du zur Schule? Umfrage in einer Klasse', 'Okula nasıl geliyorsun? Bir sınıfta anket'],
+        ['Klassensprecherwahl: Stimmen', 'Sınıf başkanı seçimi: oylar'], ['Höhe einer Sonnenblume, jede Woche gemessen', 'Her hafta ölçülen bir ayçiçeğinin boyu'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -219,6 +245,27 @@ window.BuchTR && BuchTR.add('gy7', {
             '$$$1$$ formülünü $$$2$$ yalnız kalacak şekilde düzenle: $$$3$$ tek başına kalana kadar <b>iki</b> tarafa da aynı işlemi uygula.'],
         [/(<button type="button" data-v="[A-Za-z]">)nach (\$[A-Za-z]\$)(<\/button>)/g, '$1$2$3'],
         [/(data-v="4">)(?:Dichte|\u0003\d+\u0004)(?=<\/button><button type="button" data-v="5">)/g, '$1Özkütle'],
+        // prozent7: the hundred square, the values (A, Y, %p), increase "um" / "auf" with the Turkish possessive and dative suffix after the
+        // percent ("%120'sine", "%80'ine", "%90'ına"), the way back
+        [/(\d+) von 100 Feldern/g, '100 kareden $1 tane'],
+        [/^Hunderterfeld mit (\d+) gefärbten Feldern( und Prozentstreifen)?$/, (m, n, s) => n + ' karesi boyalı yüzlük tablo' + (s ? ' ve yüzde şeridi' : '')],
+        [/Grundwert \$G = ([^$]+)\$ · Prozentsatz \$p\\,\\% = ([^$]+)\$/g, 'Ana değer $$A = $1$$ · Yüzde oranı $$\\%p = $2$$'],
+        [/Prozentwert (<span class="g-lam">)\$W = (\d+)\\,\\% \\text\{ von \} /g, 'Yüzde değeri $1$$Y = $2\\,\\% \\cdot '],
+        [/(Steigerung|Senkung) um \$(\d+)\\,\\%\$ heißt (?:Steigerung|Senkung) <b>auf<\/b> \$(\d+)\\,\\%\$\. Der Faktor ist \$/g, (m, k, a, b) => {
+            const n = +b, u = n % 10, t = Math.floor(n / 10) % 10;
+            const poss = u ? ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'][u] : t ? ['', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı'][t] : n ? 'ü' : 'ı';
+            const dat = poss + (/[ıu]$/.test(poss) ? 'na' : 'ne');
+            return '$' + a + '\\,\\%$ ' + (k === 'Steigerung' ? 'artış' : 'azalış') + ', <b>$' + b + '\\,\\%$\'' + dat + ' ' + (k === 'Steigerung' ? 'çıkmak' : 'inmek') + '</b> demektir. Çarpan: $';
+        }],
+        [/Danach um \$(\d+)\\,\\%\$ (senken|erhöhen): /g, (m, p, v) => 'Sonra $' + p + '\\,\\%$ ' + (v === 'senken' ? 'azalt' : 'artır') + ': '],
+        [/<b class="g-warn">Nicht<\/b> der alte Wert! Die zweiten \$(\d+)\\,\\%\$ beziehen sich auf einen anderen Grundwert\./g,
+            'Eski değer <b class="g-warn">değil</b>! İkinci $$$1\\,\\%$$ başka bir ana değere göre hesaplanır.'],
+        // diagramm7: the aria "<title> als Säulendiagramm" and the line under the table
+        [/^(.+) als (Säulendiagramm|Liniendiagramm|Kreisdiagramm)$/, (m, t, c) => ({ 'Wie kommst du zur Schule? Umfrage in einer Klasse': 'Okula nasıl geliyorsun? Bir sınıfta anket',
+            'Klassensprecherwahl: Stimmen': 'Sınıf başkanı seçimi, oylar', 'Höhe einer Sonnenblume, jede Woche gemessen': 'Her hafta ölçülen bir ayçiçeğinin boyu' }[t] || t) +
+            ': ' + ({ Säulendiagramm: 'sütun grafiği', Liniendiagramm: 'çizgi grafiği', Kreisdiagramm: 'daire grafiği' }[c])],
+        [/Zusammen: (\d+) (Antworten|Stimmen) = 100 % = 360°\. Im Kreisdiagramm gehören zu 1 % genau 3,6°\./g,
+            (m, n, u) => 'Toplam: ' + n + (u === 'Antworten' ? ' cevap' : ' oy') + ' = %100 = 360°. Daire grafiğinde %1\'e tam 3,6° karşılık gelir.'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
