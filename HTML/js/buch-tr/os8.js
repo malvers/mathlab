@@ -46,6 +46,12 @@ window.BuchTR && BuchTR.add('os8', {
         'Tarif A: € pro kWh': 'A tarifesi: kWh başına €', 'Tarif B: € pro kWh': 'B tarifesi: kWh başına €',
         'Tarif A: € pro km': 'A tarifesi: km başına €', 'Tarif B: € pro km': 'B tarifesi: km başına €',
         'Kosten der Tarife A und B in Abhängigkeit vom Verbrauch': 'A ve B tarifelerinin kullanıma bağlı masrafları',
+        // kreisflaecheos8 (u → Ç, as the pages; the picture's label "u : 2 = π · r" as a word)
+        'Anzahl der Stücke $n$': 'Parça sayısı $n$', 'u : 2 = π · r': 'Ç ÷ 2 = π · r',
+        // rosetteos8 (Rosette = rozet, Blatt = yaprak)
+        'Hilfslinien ein/aus': 'Yardımcı çizgiler açık/kapalı', 'Zweiter Ring ein/aus': 'İkinci halka açık/kapalı', 'Anzahl der Blätter $n$': 'Yaprak sayısı $n$',
+        'Bei 6 Blättern passt alles genau: Der Radius lässt sich sechsmal auf der Kreislinie abtragen. Jeder Bogen um einen der Punkte geht durch den Mittelpunkt und die beiden Nachbarpunkte. Die Blätter berühren sich gerade.':
+            'Altı yaprakta her şey tam oturur: Yarıçap çember üzerinde altı kez işaretlenebilir. Noktalardan birinin çevresindeki her yay merkezden ve iki komşu noktadan geçer. Yapraklar birbirine tam değer.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -83,6 +89,15 @@ window.BuchTR && BuchTR.add('os8', {
         ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'İki tarife de birim başına aynı tutuyor, doğrular paraleldir. '],
         ['Die Tarife sind gleich teuer.', 'Tarifeler aynı fiyattadır.'],
         ['Gleichsetzen: $', 'Eşitle: $'], ['$ ergibt $x \\approx ', '$ denkleminden $x \\approx '],
+        // kreisflaecheos8
+        ['\\,\\%$ von $r$), ', '\\,\\%$), '],
+        ['seine Länge ist der halbe Umfang $\\dfrac{u}{2} = \\pi \\cdot r$. Je mehr Stücke, desto genauer stimmt es:',
+            'uzunluğu ise çevrenin yarısıdır: $\\dfrac{\\text{Ç}}{2} = \\pi \\cdot r$. Parça sayısı arttıkça bu daha doğru olur:'],
+        // rosetteos8
+        ['Jedes Blatt besteht aus zwei Kreisbögen mit dem Radius $r$ vom Mittelpunkt zu einem Punkt auf der Kreislinie. ',
+            'Her yaprak, merkezden çember üzerindeki bir noktaya uzanan ve yarıçapı $r$ olan iki çember yayından oluşur. '],
+        ['Weil jedes Blatt $60^\\circ$ breit ist, bleiben bei weniger als 6 Blättern Lücken.', 'Her yaprak $60^\\circ$ genişliğinde olduğu için 6\'dan az yaprakta boşluklar kalır.'],
+        ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', 'Her yaprak $60^\\circ$ genişliğinde olduğu için 6\'dan fazla yaprakta yapraklar üst üste biner.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -105,5 +120,12 @@ window.BuchTR && BuchTR.add('os8', {
         [/Tarif ([AB]) ist immer günstiger\./g, '$1 tarifesi her zaman daha ucuzdur.'],
         [/Bis etwa ([\d.,]+) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
             (m, x, u, a, b) => 'Yaklaşık ' + x + ({ min: ' dakikaya', kWh: " kWh'e", km: " km'ye" })[u] + ' kadar ' + a + ' tarifesi daha ucuz, daha fazlasında ' + b + ' tarifesi.'],
+        // kreisflaecheos8: the label of the picture and the sentence with the number of pieces (the percent goes in front in POST)
+        [/Ein Kreis in (\d+) Stücke geschnitten und die Stücke abwechselnd nebeneinandergelegt/g, '$1 parçaya kesilmiş ve parçaları sırayla yan yana dizilmiş bir daire'],
+        [/Die (\d+) Stücke bilden fast ein Rechteck\. Seine Höhe ist fast der Radius \$r\$ \(hier \$/g,
+            (m, n) => n + " parça neredeyse bir dikdörtgen oluşturur. Yüksekliği neredeyse $r$ yarıçapı kadardır (burada $r$'ye oranı $"],
+        // rosetteos8: the label of the picture and "Die Punkte teilen den Kreis in 5 gleiche Teile von je $72^\circ$. "
+        [/Rosette mit (\d+) Blättern, mit dem Zirkel konstruiert/g, 'Pergelle çizilmiş $1 yapraklı rozet'],
+        [/Die Punkte teilen den Kreis in (\d+) gleiche Teile von je \$([^$]+)\$\. /g, (m, n, a) => 'Noktalar çemberi her biri $' + a + '$ olan ' + n + ' eş parçaya böler. '],
     ]
 });
