@@ -13,11 +13,22 @@
 window.BuchTR && BuchTR.add('os8', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
+        // the materials of zylinderos8 (RHO; the same Turkish as gy7.js and os7.js, so a page without them has them too), the three
+        // examples of tarifos8 (TARIFE: Handy = telefon, Carsharing = araç paylaşımı) and of zaehlenos8 (ZAEHL: Zahlenschloss = şifreli kilit)
+        'Holz': 'Ahşap', 'Aluminium': 'Alüminyum', 'Stahl': 'Çelik',
+        'Handy': 'Telefon', 'Minuten': 'dakika', '€ pro Minute': 'dakika başına €', 'Strom': 'Elektrik', 'kWh im Jahr': 'yıllık kWh',
+        '€ pro kWh': 'kWh başına €', 'Carsharing': 'Araç paylaşımı', 'Kilometer': 'kilometre', '€ pro km': 'km başına €',
+        'Zahlenschloss': 'Şifreli kilit', '1. Ring': '1. halka', '2. Ring': '2. halka', '3. Ring': '3. halka', 'Kombinationen': 'kombinasyon',
+        'Menü': 'Menü', 'Vorspeise': 'Başlangıç', 'Hauptgericht': 'Ana yemek', 'Nachtisch': 'Tatlı', 'Menüs': 'menü',
+        'Outfit': 'Kıyafet', 'T-Shirt': 'Tişört', 'Hose': 'Pantolon', 'Schuhe': 'Ayakkabı', 'Outfits': 'kıyafet',
         // book tr-17 mathe8-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
         // book tr-17 mathe8-tr:
+        // titelbildos8 (a phrase: the label sits inside the svg tag)
+        ['Titelbild: zwei sich schneidende Geraden, ein Kreiszylinder im Schrägbild, eine zentrische Streckung, ein Baumdiagramm und ein Kettenblatt',
+            'Kapak resmi: kesişen iki doğru, eğik görünümde bir dik dairesel silindir, bir homoteti, bir ağaç diyagramı ve bir aynakol dişlisi'],
     ],
     rule: [
         // tr0: notation of the module, for every book
