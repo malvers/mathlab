@@ -334,6 +334,9 @@ window.BuchTR && BuchTR.add('gy7', {
         [/>Lücke (\d+)°</g, '>Boşluk $1°<'],
         [/^(\d+) regelmäßige (\d+)-Ecke an einer Ecke$/, (m, n, k) => 'Bir köşede ' + n + ' ' + ({ 3: 'düzgün üçgen', 4: 'kare', 5: 'düzgün beşgen', 6: 'düzgün altıgen' }[k] || 'düzgün ' + k + '-gen')],
         // book tr-16 mathe7-tr:
+        // eckenwinkel7: its buttons have data-v 3 4 5 6, so the umstellen7 rule of tr-11 above (data-v="4" before data-v="5" → Özkütle)
+        // also renamed "Quadrate"; only eckenwinkel7 has a button data-v="6" after them, umstellen7 ends at 5
+        [/(data-v="4">)Özkütle(?=<\/button><button type="button" data-v="5">[^<]*<\/button><button type="button" data-v="6">)/g, '$1Kareler'],
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
     ]
