@@ -104,6 +104,13 @@ window.BuchTR && BuchTR.add('gy7', {
         'Gerader Exponent: positiv. Ungerader Exponent: negativ. Denn je zwei Minuszeichen heben sich auf.': 'Üs çift: pozitif. Üs tek: negatif. Çünkü her iki eksi işareti birbirini götürür.',
         'Vorsicht: $-2^2 = -(2 \\cdot 2) = -4$, aber $(-2)^2 = 4$. Die Klammer entscheidet.': 'Dikkat: $-2^2 = -(2 \\cdot 2) = -4$, ama $(-2)^2 = 4$. Parantez belirler.',
         'Start': 'Başlangıç',
+        // waagebild7
+        'Eine Waage im Gleichgewicht: links drei Kisten x und zwei Gewichte, rechts eine Kiste x und sechs Gewichte':
+            'Dengede bir terazi: solda üç x kutusu ve iki ağırlık, sağda bir x kutusu ve altı ağırlık',
+        // umstellen7 (perimeter Ç, density d = özkütle: tr0 rules; the switch "Dichte" is a rule, gy12lk.js has "Dichte" = Yoğunluk;
+        // the buttons "nach $b$" show only the letter, the label says what it is)
+        'Rechteck': 'Dikdörtgen', 'Umfang': 'Çevre', 'Geschwindigkeit': 'Hız', 'Pyramide': 'Piramit', 'Formel': 'Formül',
+        '⇄ Seiten tauschen': '⇄ Tarafları değiştir', 'umstellen nach': 'yalnız kalacak harf',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -157,6 +164,8 @@ window.BuchTR && BuchTR.add('gy7', {
             '<b>Kesişim kümesi:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Bunlar iki kümede de bulunan sayılardır: tam sayı <b>ve</b> eksi işaretsiz.'],
         ['<b>Vereinigungsmenge:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ enthält alle Zahlen, die in mindestens einer der beiden Mengen liegen. Das ist noch nicht ganz $\\mathbb{Q}$: $-\\tfrac12$ liegt in keiner von beiden.',
             '<b>Birleşim kümesi:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$, iki kümeden en az birinde bulunan bütün sayıları içerir. Bu henüz $\\mathbb{Q}$\'nun tamamı değildir: $-\\tfrac12$ ikisinde de yoktur.'],
+        // umstellen7: the end of the steps and the check with numbers (the density is d after the tr0 rule)
+        ['Fertig. Mit Zahlen: ', 'Bitti. Sayılarla: '], ['. Probe: ', '. Sağlama: '], ['Stahl, $', 'Çelik, $'], ['Wasser, $', 'Su, $'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -171,6 +180,12 @@ window.BuchTR && BuchTR.add('gy7', {
         [/<b>Würfel<\/b>(?= · Ecken|: )/g, '<b>Küp</b>'],
         // an angle named by three points: $\angle APB$ → $\widehat{APB}$ (as mathegy6-tr); phrase keys with such an angle are written with \widehat
         [/\\angle ((?:[A-Z](?:_\d|_\{\d+\})?){3})(?![A-Za-z])/g, '\\widehat{$1}'],
+        // the operation behind the bar of an equation (umstellen7, and the waage of js/buch-gleichungen.js on the same pages): "\big|\; :4" → "\big|\; \div 4"
+        [/\\big\|\\; :/g, '\\big|\\; \\div '],
+        // umstellen7 (and the mass of schraegbild7): the density is d (özkütle, as Turkish schools write it), the perimeter of the
+        // rectangle Ç (çevre, sözlük section 6); tied to the markup of these outputs
+        [/^[\s\S]*(?:class="um7-row|Masse aus )[\s\S]*$/, s => s.replace(/\\varrho(?![a-z])/g, 'd')
+            .replace(/(?<![\\A-Za-z])u(?= = 2a \+ 2b| - 2a| = 20\\,\\text\{cm\})/g, '\\text{Ç}')],
         // book tr-11 mathegy7-tr:
         // kreisgerade7: the three cases in Turkish word order (the name of the line is the predicate at the end), the intersection
         // points K₁, K₂ (kesişim noktası, as tr-1), the chord [K₁K₂]
@@ -199,6 +214,11 @@ window.BuchTR && BuchTR.add('gy7', {
         [/(data-v="potenz">)(?:Potenzen|\u0003\d+\u0004)(?=<\/button>)/g, '$1Üslü ifadeler'],
         [/Von Zeile zu Zeile wird das Ergebnis um 3 (kleiner|größer)\. Damit das Muster weitergeht, muss \$([^$]+)\$ sein\./g,
             (m, w, f) => 'Satırdan satıra sonuç 3 ' + (w === 'kleiner' ? 'azalıyor' : 'artıyor') + '. Örüntünün devam etmesi için $' + f + '$ olmalıdır.'],
+        // umstellen7: the instruction (no case suffix after the letter), the buttons "nach $b$" → "$b$", the switch "Dichte" (özkütle)
+        [/Die Formel \$([^$]+)\$ nach \$([^$]+)\$ umstellen: auf <b>beiden<\/b> Seiten dasselbe tun, bis \$([^$]+)\$ allein steht\./g,
+            '$$$1$$ formülünü $$$2$$ yalnız kalacak şekilde düzenle: $$$3$$ tek başına kalana kadar <b>iki</b> tarafa da aynı işlemi uygula.'],
+        [/(<button type="button" data-v="[A-Za-z]">)nach (\$[A-Za-z]\$)(<\/button>)/g, '$1$2$3'],
+        [/(data-v="4">)(?:Dichte|\u0003\d+\u0004)(?=<\/button><button type="button" data-v="5">)/g, '$1Özkütle'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
