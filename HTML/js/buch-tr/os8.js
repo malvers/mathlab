@@ -22,6 +22,13 @@ window.BuchTR && BuchTR.add('os8', {
         'Menü': 'Menü', 'Vorspeise': 'Başlangıç', 'Hauptgericht': 'Ana yemek', 'Nachtisch': 'Tatlı', 'Menüs': 'menü',
         'Outfit': 'Kıyafet', 'T-Shirt': 'Tişört', 'Hose': 'Pantolon', 'Schuhe': 'Ayakkabı', 'Outfits': 'kıyafet',
         // book tr-17 mathe8-tr:
+        // termwertos8 (Term = cebirsel ifade, Termwert = ifadenin değeri, gleichwertig = denk; the sentences with "Für $x = …$" are rules below)
+        'Termpaar': 'İfade çifti', 'Einsetzen: $x$': 'Yerine koy: $x$',
+        // flaecheos8 ('Term' as gy8, 'Darstellung' as gy7, 'Faktor $a$' as funktionen, 'Länge $b$' as gleichungen: modules this page does not load)
+        'Term': 'İfade', 'Darstellung': 'Gösterim', 'mit Zahlen': 'sayılarla', 'mit x': 'x ile',
+        'Faktor $a$': 'Çarpan $a$', 'Länge $b$': 'Uzunluk $b$', 'Länge $c$': 'Uzunluk $c$',
+        'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)': 'Yüksekliği a olan, iki parçaya bölünmüş dikdörtgen: a çarpı (b artı c)',
+        'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)': 'Yüksekliği a olan, iki parçaya bölünmüş dikdörtgen: a çarpı (b eksi c)',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -29,9 +36,24 @@ window.BuchTR && BuchTR.add('os8', {
         // titelbildos8 (a phrase: the label sits inside the svg tag)
         ['Titelbild: zwei sich schneidende Geraden, ein Kreiszylinder im Schrägbild, eine zentrische Streckung, ein Baumdiagramm und ein Kettenblatt',
             'Kapak resmi: kesişen iki doğru, eğik görünümde bir dik dairesel silindir, bir homoteti, bir ağaç diyagramı ve bir aynakol dişlisi'],
+        // termwertos8
+        ['In allen Zeilen derselbe Wert. Die Tabelle beweist es nicht, aber eine Umformung zeigt: Die Terme sind <b>gleichwertig</b>.',
+            'Bütün satırlarda aynı değer. Tablo bunu kanıtlamaz, ama bir dönüşüm gösterir: İfadeler <b>denktir</b>.'],
+        // flaecheos8
+        ['Ausmultiplizieren: ', 'Çarpımı açmak: '], ['Ausklammern, von rechts nach links gelesen: $', 'Ortak paranteze almak, sağdan sola okunur: $'],
+        ['Vom ganzen Rechteck $a \\cdot b$ wird der schraffierte Streifen $a \\cdot c$ abgezogen.', 'Bütün $a \\cdot b$ dikdörtgeninden taralı $a \\cdot c$ şeridi çıkarılır.'],
+        ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', 'Bütün dikdörtgen, iki parçasının toplamı kadar büyüktür.'],
+        [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', ' Parantezdeki her terim $a$ çarpanıyla çarpılır.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-17 mathe8-tr:
+        // termwertos8: "Für $x = …$ ist $3(x + 2) = …$" / "und $…$." on the second line, the verdict and "Dass sie in 3 Zeilen übereinstimmen, reicht nicht."
+        [/Für \$x = ([^$]+)\$ ist \$/g, '$x = $1$ için $'],
+        [/(<p style="margin:4px 0 0">)und \$/g, '$1ve $'],
+        [/Für \$x = ([^$]+)\$ sind die Werte verschieden: Die Terme sind <b>nicht gleichwertig<\/b>\./g, '$x = $1$ için değerler farklı: İfadeler <b>denk değildir</b>.'],
+        [/ Dass sie in (\d+) Zeilen? übereinstimmen, reicht nicht\./g, ' $1 satırda aynı olmaları yetmez.'],
+        // flaecheos8: "Probe mit $x = 5$: $3 \cdot (5 + 2) = 21$ und $3 \cdot 5 + 6 = 21$."
+        [/Probe mit \$x = ([^$]+)\$: (\$[^$]+\$) und (\$[^$]+\$)\./g, '$x = $1$ ile sağlama: $2 ve $3.'],
     ]
 });
