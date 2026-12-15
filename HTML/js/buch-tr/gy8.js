@@ -268,6 +268,10 @@ window.BuchTR && BuchTR.add('gy8', {
         [/(<button type="button" data-v="[a-z]">[^<$]*\)) \\div (?=\d)/g, '$1 ÷ '],
         [/(aria-label="[^"<$]*\)) \\div (?=\d[^"<$]* ifadesinin işlem ağacı")/g, '$1 ÷ '],
         // book tr-17 mathe8-tr:
+        // streckung8 on pages that load gy6 too (mathe8 lb4): gy6's word 'Bild' parks the header cell before the rules run, so the tr0 rule (|OA|)
+        // and the tr-12 header rule above stop matching; the same two rules with the placeholder allowed in both cells
+        [/^[\s\S]*<th>Original<\/th><th>(?:Bild|\u0003\d+\u0004)<\/th><th>(?:Verhältnis|\u0003\d+\u0004)<\/th>[\s\S]*$/, s => s.replace(/\\overline\{([A-Z]+)\}/g, (m, p) => '|' + p.replace(/^Z/, 'O') + '|')],
+        [/<th>Original<\/th><th>(?:Bild|\u0003\d+\u0004)<\/th><th>(?:Verhältnis|\u0003\d+\u0004)<\/th>/g, '<th>Asıl şekil</th><th>Görüntü</th><th>Oran</th>'],
         // book tr-18 mathe9-tr:
         // book tr-19 mathe10-tr:
     ]
