@@ -36,6 +36,8 @@ window.BuchTR && BuchTR.add('gy8', {
         'Einsetzungsverfahren': 'Yerine koyma yöntemi', 'Gleichsetzungsverfahren': 'Eşitleme yöntemi', 'Additionsverfahren': 'Yok etme yöntemi',
         'Verfahren': 'Yöntem', 'Alle Schritte': 'Bütün adımlar', 'Neues Gleichungssystem': 'Yeni denklem sistemi',
         'Die beiden Geraden des Gleichungssystems und ihr Schnittpunkt': 'Denklem sisteminin iki doğrusu ve kesişim noktaları',
+        // streckung8 (zentrische Streckung = homoteti, Streckzentrum = homoteti merkezi O, Streckfaktor = homoteti oranı k)
+        'Streckfaktor $k$': 'Homoteti oranı $k$',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -75,6 +77,13 @@ window.BuchTR && BuchTR.add('gy8', {
         ['Alle $x$ nach links, alle Zahlen nach rechts, dann teilen.', "Bütün $x$'leri sola, bütün sayıları sağa topla, sonra böl."],
         ['Multipliziere so, dass die Zahlen vor $y$ entgegengesetzt gleich werden.', "$y$'nin katsayıları birbirinin zıt işaretlisi olacak şekilde çarp."],
         ['Addiere die beiden Gleichungen: $y$ fällt weg.', 'İki denklemi topla: $y$ yok olur.'],
+        // streckung8 (the centre is O, see the tr0 rules; the sentences with k are rules below)
+        ['Mit $k = 0$ fallen alle Bildpunkte auf $Z$: Das Bild ist nur noch ein Punkt.', '$k = 0$ ile bütün görüntü noktaları $O$ üzerine düşer: Görüntü artık yalnızca bir noktadır.'],
+        ['Mit $k = 1$ bleibt jeder Punkt, wo er ist.', '$k = 1$ ile her nokta olduğu yerde kalır.'],
+        ['Mit $k = -1$ ist die Streckung eine Punktspiegelung an $Z$.', '$k = -1$ ile homoteti, $O$ noktasına göre yansımadır.'],
+        [' Alle Winkel bleiben gleich.', ' Bütün açılar aynı kalır.'],
+        ['Zieh an $Z$, $A$, $B$ und $C$. Die gestrichelten Strahlen beginnen in $Z$ und gehen durch Punkt und Bildpunkt.',
+            "$O$, $A$, $B$ ve $C$ noktalarını sürükle. Kesikli ışınlar $O$'dan başlar, noktadan ve onun görüntüsünden geçer."],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -98,6 +107,10 @@ window.BuchTR && BuchTR.add('gy8', {
         // sets of whole numbers written by the widgets (gluecksrad8 …): Turkish schools separate the elements with commas, {1, 2, 3};
         // a set with a decimal comma inside keeps its semicolon (sözlük, section 1)
         [/\\\{((?:\d+|\\ldots)(?:; (?:\d+|\\ldots))+)\\\}/g, (m, l) => '\\{' + l.replace(/; /g, ', ') + '\\}'],
+        // streckung8 (homoteti): the centre is O (German Z) in the drawing, and the lengths of the table are written |OA|, |A'B'| as Turkish
+        // ortaokul books write the length of a segment (sözlük mathegy6-tr: [AB] segment, |AB| length); tied to the picture and the table of the widget
+        [/^<svg[^>]*aria-label="Zentrische Streckung des Dreiecks[\s\S]*$/, s => s.replace(/(<text class="g-pt"[^>]*>)Z(<\/text>)/g, '$1O$2')],
+        [/^[\s\S]*<th>Original<\/th><th>Bild<\/th><th>Verhältnis<\/th>[\s\S]*$/, s => s.replace(/\\overline\{([A-Z]+)\}/g, (m, p) => '|' + p.replace(/^Z/, 'O') + '|')],
         // book tr-12 mathegy8-tr:
         // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
         // (toplam, fark, çarpım, bölüm, üslü ifade; the parts toplanan, eksilen / çıkan, çarpan, bölünen / bölen, taban / üs)
@@ -149,6 +162,15 @@ window.BuchTR && BuchTR.add('gy8', {
                 [/Schritt (\d+) von (\d+): erst selbst überlegen, dann aufdecken\./g, 'Adım $1 / $2: önce kendin düşün, sonra aç.'],
             ];
         })(),
+        // streckung8: the aria label, the sentences with k and the head of the table
+        [/Zentrische Streckung des Dreiecks ABC am Zentrum Z mit dem Faktor ([^"<]*)/g, (m, k) => 'Merkezi O, oranı ' + k + ' olan homotetide ABC üçgeni'],
+        [/Bei negativem \$k\$ liegt jeder Bildpunkt auf der anderen Seite von \$Z\$\. Die Bildstrecken sind \$\|k\| = ([^$]*)\$-mal so lang\./g,
+            (m, k) => "$k$ negatifse her görüntü noktası $O$'nun öbür tarafındadır. Görüntü doğru parçaları $|k| = " + k + '$ kat uzundur.'],
+        [/(Eine <b>Vergrößerung<\/b>|<b>Eine Verkleinerung<\/b>): Jede Strecke wird \$([^$]*)\$-mal so lang, die Fläche \$k\^2 = ([^$]*)\$-mal so groß\./g,
+            (m, w, a, b) => /Vergr/.test(w) ? '<b>Büyütme</b>: Her doğru parçası $' + a + '$ katına, alan $k^2 = ' + b + '$ katına çıkar.'
+                : '<b>Küçültme</b>: Her doğru parçası $' + a + '$ katına, alan $k^2 = ' + b + '$ katına iner.'],
+        [/<th>Original<\/th><th>Bild<\/th><th>Verhältnis<\/th>/g, '<th>Asıl şekil</th><th>Görüntü</th><th>Oran</th>'],
+        [/<td>Winkel bei \$A\$<\/td>/g, () => "<td>$A$'daki açı</td>"], [/<td>gleich<\/td>/g, '<td>aynı</td>'], [/<tr><td>Fläche<\/td>/g, '<tr><td>Alan</td>'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
