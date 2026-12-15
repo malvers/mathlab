@@ -120,6 +120,16 @@ window.BuchTR && BuchTR.add('os5', {
         'Durch 2 und durch 3 teilbar.': "Hem 2'ye hem 3'e bölünür.", 'Durch 2, aber nicht durch 3 teilbar.': "2'ye bölünür ama 3'e bölünmez.",
         'Durch 3, aber nicht durch 2 teilbar.': "3'e bölünür ama 2'ye bölünmez.", 'Weder durch 2 noch durch 3 teilbar.': "Ne 2'ye ne de 3'e bölünür.",
         'Die 1 hat nur einen Teiler. Sie ist keine Primzahl.': "1'in yalnızca bir böleni var. 1 asal sayı değildir.",
+        // bruchteilos5: a fraction of a quantity in groups ("Zähler", "Nenner" are gy5's words)
+        'Ganzes': 'Bütün',
+        'Das Ganze lässt sich nur in gleich große Gruppen teilen, wenn es ein Vielfaches des Nenners ist. Darum springt es in Schritten.':
+            'Bütün, ancak paydanın bir katıysa eşit büyüklükte gruplara bölünebilir. Bu yüzden adım adım atlar.',
+        'Alle Gruppen: Das ist das Ganze.': 'Bütün gruplar: Bu, bütünün kendisi.', 'Genau die Hälfte.': 'Tam yarısı.',
+        // halbesos5: two fractions compared by reasoning (eşit paydalar, eşit paylar, yarım, bütüne ne kadar eksik)
+        'Zwei Bruchstreifen untereinander, mit der Marke für ein Halbes': 'Alt alta iki kesir şeridi ve yarımı gösteren işaret',
+        'Die gefärbten Längen sind genau gleich: zwei Namen für dieselbe Zahl.': 'Boyalı uzunluklar tamamen eşit: aynı sayının iki farklı adı.',
+        'Hier hilft das Bild: Der längere gefärbte Streifen gehört zum größeren Bruch. Genau nachrechnen kannst du das in Klasse 6, wenn du Brüche erweiterst.':
+            'Burada şekil yardımcı olur: Daha uzun boyalı şerit, daha büyük kesre aittir. Bunu 6. sınıfta kesirleri genişletmeyi öğrenince tam olarak hesaplayabilirsin.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -221,6 +231,44 @@ window.BuchTR && BuchTR.add('os5', {
             ];
         })(),
         [/([\d ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 bir asal sayıdır: tam iki böleni var.'], [/([\d ]+) ist keine Primzahl\./, '$1 asal sayı değildir.'],
+        // bruchteilos5 and halbesos5: a fraction of a quantity ("24'ün $\tfrac23$'si 16'dır", the suffix follows the reading
+        // "üçte ikisi"), the steppers, the reasons; the units of the fractions as Turkish says them (sekizde bir, sekizde birler)
+        ...(() => {
+            const U = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on', 'on bir', 'on iki'];
+            const V4 = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' };
+            const v = w => w.match(/[aeıioöuü]/g).pop(), endV = w => /[aeıioöuü]$/.test(w), hard = w => /[çfhkpsşt]$/.test(w);
+            const tn = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+            const lastW = n => { n = +n; return !n ? 'sıfır' : n % 10 ? U[n % 10] : n % 100 ? tn[n / 10 % 10] : n % 1000 ? 'yüz' : 'bin'; };
+            const gen = n => { const w = lastW(n); return n + "'" + (endV(w) ? 'n' : '') + V4[v(w)] + 'n'; };
+            const cop = n => { const w = lastW(n); return n + "'" + (hard(w) ? 't' : 'd') + V4[v(w)] + 'r'; };
+            const poss = z => { const w = U[z] || lastW(z); return "'" + (endV(w) ? 's' : '') + V4[v(w)]; };
+            // the denominators: loc(n) "sekizde", the unit "sekizde bir", the plural "sekizde birler"
+            const loc = n => { const w = U[n]; return w + (hard(w) ? 't' : 'd') + (/[aıou]/.test(v(w)) ? 'a' : 'e'); };
+            const N = { Ganze: 1, Halbe: 2, Drittel: 3, Viertel: 4, 'Fünftel': 5, Sechstel: 6, Siebtel: 7, Achtel: 8, Neuntel: 9, Zehntel: 10, Elftel: 11, 'Zwölftel': 12 };
+            const one = k => N[k] === 1 ? 'bütün' : N[k] === 2 ? 'yarım' : loc(N[k]) + ' bir', many = k => N[k] === 1 ? 'bütünler' : N[k] === 2 ? 'yarımlar' : loc(N[k]) + ' birler';
+            const NK = Object.keys(N).join('|');
+            const less = { 'weniger als': 'az', 'mehr als': 'fazla', 'genau': 'tam' };
+            return [
+                [/(<p class="g5-big">)(\$\\tfrac\{(\d+)\}\{\d+\}\$) von (\d+) sind (\d+)\./, (m, p, f, z, g, r) => p + gen(g) + ' ' + f + poss(+z) + ' ' + cop(r) + '.'],
+                [/(<p class="g5-big">)(\$\\tfrac\{(\d+)\}\{\d+\}\$) von (\d+)(?=<\/p>)/, (m, p, f, z, g) => p + gen(g) + ' ' + f + poss(+z)],
+                [/<p>1\. Teile das Ganze in (\d+) gleich große Gruppen: /, '<p>1. Bütünü $1 eşit gruba böl: '],
+                [/<p>2\. Nimm (\d+) Gruppen?: /, '<p>2. $1 grup al: '],
+                [/^(\d+) von (\d+) Gruppen zu je (\d+) (?:ist|sind) gefärbt$/, 'Her birinde $3 tane olan $2 gruptan $1 tanesi boyalı'],
+                [/^(Zähler|Nenner|Ganzes)( [AB])? (kleiner|größer)$/, (m, k, ab, d) => ({ 'Zähler': 'Pay', 'Nenner': 'Payda', 'Ganzes': 'Bütün' })[k] + (ab || '') + (d === 'kleiner' ? ': azalt' : ': artır')],
+                [new RegExp('<b>Gleicher Nenner:</b> Beide Male sind es (' + NK + '), also gleich große Stücke\\. Es kommt nur darauf an, wie viele: '),
+                    (m, k) => '<b>Paydalar eşit:</b> İkisinde de parçalar ' + one(k) + 'lik, yani eşit büyüklükte. Önemli olan yalnızca kaç parça olduğu: '],
+                [new RegExp('<b>Gleicher Zähler:</b> Beide Male sind es (\\d+) Stücke?\\. (' + NK + ') sind größer als (' + NK + '): Je größer der Nenner, desto kleiner die Stücke\\.'),
+                    (m, z, a, b) => '<b>Paylar eşit:</b> İkisinde de ' + z + ' parça var. ' + many(a)[0].toUpperCase() + many(a).slice(1) + ', ' + many(b) + (/[aıou]/.test(v(many(b))) ? 'dan' : 'den') + ' büyüktür: Payda ne kadar büyükse parçalar o kadar küçüktür.'],
+                [/<b>Vergleich mit 1:<\/b> (\$[^$]*\$) ist (weniger als|mehr als|genau) ein Ganzes, (\$[^$]*\$) ist (weniger als|mehr als|genau) ein Ganzes\./,
+                    (m, a, x, b, y) => '<b>1 ile karşılaştırma:</b> ' + a + (x === 'genau' ? ' tam bir bütün, ' : ' bir bütünden ' + less[x] + ', ') + b + (y === 'genau' ? ' tam bir bütün.' : ' bir bütünden ' + less[y] + '.')],
+                [/<b>Vergleich mit einem Halben:<\/b> (\$[^$]*\$) ist (weniger als|mehr als|genau) ein Halbes, denn (\d+) ist (weniger als|mehr als|genau) die Hälfte von (\d+)\. (\$[^$]*\$) ist (weniger als|mehr als|genau) ein Halbes\./,
+                    (m, a, x, z, x2, n, b, y) => '<b>Yarımla karşılaştırma:</b> ' + a + (x === 'genau' ? ' tam yarım' : ' yarımdan ' + less[x]) + ', çünkü ' + z + ', ' + gen(n) +
+                        (x2 === 'genau' ? ' tam yarısı. ' : ' yarısından ' + less[x2] + '. ') + b + (y === 'genau' ? ' tam yarım.' : ' yarımdan ' + less[y] + '.')],
+                [new RegExp('<b>Was fehlt zum Ganzen\\?</b> Bei A (?:fehlt|fehlen) (\\d+) (' + NK + '), bei B (\\d+) (' + NK + ')\\. (' + NK + ') sind kleiner, also fehlt bei ([AB]) weniger\\.'),
+                    (m, a, ka, b, kb, kk, w) => "<b>Bütüne ne kadar eksik?</b> A'da " + a + ' tane ' + one(ka) + ", B'de " + b + ' tane ' + one(kb) + ' eksik. ' +
+                        many(kk)[0].toUpperCase() + many(kk).slice(1) + ' daha küçük, yani ' + w + (w === 'A' ? "'da" : "'de") + ' daha az eksik.'],
+            ];
+        })(),
     ]
 });
 })();
