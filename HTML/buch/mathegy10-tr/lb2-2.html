@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 10 · Bölüm 2.2 · Beklenen değer ve adil oyunlar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Beklenen değer, varyans ve standart sapma, adil ve adil olmayan oyunlar. Bölüm 2.2, etkileşimli ders kitabı Matematik · Gymnasium 10: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.2 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.2 · ÖĞRENME ALANI 2 · KASIM</p>
+            <h1>Beklenen değer ve adil oyunlar</h1>
+            <p class="b-hero-lead">Bir piyango bileti almaya değer mi? Bir sigorta şirketi ne kazanır? Okul şenliğinde oyun bedeli ve ödüller nasıl belirlenir? <b>Beklenen değer</b>,
+                bir rastgele değişkenin uzun vadede ortalama ne getirdiğini, <b>standart sapma</b> ise bu sırada ne kadar dalgalandığını söyler. İkisiyle oyunları,
+                bahisleri ve riskleri değerlendirir ve şans oyunlarının neden asla <b>adil</b> olmadığını anlarsın.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">3 LAB</span><span class="b-chip">RİSK</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="10" data-p="0.5" data-lo="5" data-hi="5" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir rastgele değişkenin <b>beklenen değerini</b> hesaplamak ve onu uzun vadeli ortalama olarak yorumlamak</li>
+                <li><b>varyansı</b> ve <b>standart sapmayı</b> hesaplamak ve riskin ölçüsü olarak kullanmak</li>
+                <li>oyunların <b>adil</b> olup olmadığını kontrol etmek, oyun bedelini ve ödemeyi beklenen değerle değerlendirmek</li>
+                <li>“olası” ya da “%30 yağış olasılığı” gibi ifadeleri doğru anlamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">2, 4 ve 9'un ortalamasını hesapla.</p><div class="b-sol"><p>$\tfrac{2 + 4 + 9}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">İki zar: Toplamın 7 olma olasılığı nedir?</p><div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$</p></div></div>
+            <div class="b-q" data-ans="2,5" data-ph="Sayı"><p class="b-q-text">$3 \cdot \tfrac16 + 6 \cdot \tfrac13$ işlemini hesapla.</p><div class="b-sol"><p>$0{,}5 + 2 = 2{,}5$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">2 € yatırıyorsun ve sana 5 € ödeniyor. Kazancın ne kadardır?</p><div class="b-mc"><button>3 €</button><button>5 €</button><button>7 €</button></div><div class="b-sol"><p>Kazanç = ödeme − oyun bedeli $= 5 - 2 = 3$ €</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ORTALAMADA</div>
+            <div class="b-text"><p>60 kez zar atın ve 10, 20, 40 ve 60 atıştan sonra gelen bütün sayıların ortalamasını hesaplayın.</p>
+                <ul><li>Ortalama hangi sayıya yaklaşıyor? Bu sayı önceden hesaplanabilir mi?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İKİ OYUN, AYNI ORTALAMA</div>
+            <div class="b-text"><p>A oyunu: oyun bedeli 1 €, bir madeni para 2 € mi yoksa hiçbir şey mi geri alacağınıza karar veriyor. B oyunu: oyun bedeli 1 €, $\tfrac{1}{100}$ olasılıkla 100 € ödeniyor.</p>
+                <ul><li>İkisinde de uzun vadede ne kazandığınızı ne de kaybettiğinizi gösterin.</li><li>Hangisini oynardınız? İkisini ne ayırıyor?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">OKUL ŞENLİĞİ</div>
+            <div class="b-text"><p>Sınıfınız bir zar oyunlu bir stant planlıyor.</p>
+                <ul><li>Sınıf kasası kazansın ama oyun yine de eğlenceli olsun diye oyun bedelini ve ödülleri nasıl belirlersiniz?</li><li>300 oyunda yaklaşık ne kadar kazanırsınız?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Dokuzda beş kazanır</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Beklenen değer" data-toc-k="1" data-toc-short="1 Beklenen değer">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Beklenen değer</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>600 atışta her sayı yaklaşık 100 kez gelir. O zaman toplam yaklaşık $100 \cdot (1 + 2 + \ldots + 6) = 2100$, ortalama $\tfrac{2100}{600} = 3{,}5$ olur.
+                Aynısı doğrudan olasılıklardan da çıkar: $1 \cdot \tfrac16 + 2 \cdot \tfrac16 + \ldots + 6 \cdot \tfrac16 = 3{,}5$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BEKLENEN DEĞER</div>
+                <div class="b-text">
+                    <p>$X$, $x_1, \ldots, x_n$ değerlerini alıyorsa $$E(X) = \mu = x_1 \cdot P(X = x_1) + x_2 \cdot P(X = x_2) + \ldots + x_n \cdot P(X = x_n)$$ sayısına $X$'in <b>beklenen değeri</b> denir.</p>
+                    <p>Beklenen değer, çok sayıda tekrarın sonuçlarının çevresinde dengelendiği ortalamadır. Olası bir değer olmak zorunda değildir: Kimse 3,5 atamaz.</p>
+                    <p>Bütün değerler eş olasılıklıysa $E(X)$, 9. sınıftaki gibi değerlerin aritmetik ortalamasıdır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tablo yardım eder:</b> $x_i$ değerleri bir satıra, olasılıklar altına, sonra $x_i \cdot P(X = x_i)$ çarpımları ve bunların toplamı.</p>
+            <p class="b-note"><b>Kazanç mı, ödeme mi?</b> $X$'in ne olduğunu hep netleştir. Kazanç = ödeme − oyun bedeli.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · RASTGELE DEĞİŞKEN VE BEKLENEN DEĞER</div>
+        <p class="b-help" style="margin:0 0 12px">Bir rastgele değişken seç, beklenen değeri oku ve sonra bin kez oyna: Ortalama ona yaklaşır.</p>
+        <div data-widget="zufallsgroesse"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÇARKIFELEK</div>
+            <div class="b-text"><p>Oyun bedeli 1 €. $\tfrac12$ olasılıkla hiçbir şey geri gelmez, $\tfrac14$ olasılıkla oyun bedeli, $\tfrac14$ olasılıkla 5 € ödenir. $X$ kazancının beklenen değerini hesapla.</p></div>
+            <div class="b-sol"><p>$E(X) = (-1) \cdot \tfrac12 + 0 \cdot \tfrac14 + 4 \cdot \tfrac14 = -0{,}5 + 1 = 0{,}5$</p>
+                <p>Ortalamada <span class="b-res">oyun başına 50 sent kazanılır</span>. İşletmeci için bu zararına bir iştir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ÇEKİLİŞ</div>
+            <div class="b-text"><p>Tanesi 1 €'dan 1000 bilet: 500 €'luk bir büyük ikramiye, 20'şer €'luk on ikramiye, 2'şer €'luk yüz ikramiye; geri kalanlar boş. Bir bilet ne değerdedir?</p></div>
+            <div class="b-sol"><p>Beklenen ödeme: $500 \cdot \tfrac{1}{1000} + 20 \cdot \tfrac{10}{1000} + 2 \cdot \tfrac{100}{1000} = 0{,}5 + 0{,}2 + 0{,}2 = 0{,}9$ €.</p>
+                <p>Beklenen kazanç: bilet başına <span class="b-res">$0{,}9 - 1 = -0{,}10$ €</span>. Çekiliş, bütün biletlerden 100 € kazanır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Beklenen değeri hesapla: a) bir zarda gelen sayı &nbsp; b) üç madeni parada tura sayısı</p></div>
+            <div class="b-sol"><p>a) $3{,}5$ &nbsp; b) $0 \cdot \tfrac18 + 1 \cdot \tfrac38 + 2 \cdot \tfrac38 + 3 \cdot \tfrac18 = 1{,}5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$; 0, 1, 2, 3 değerlerini 0,1; 0,3; 0,4; 0,2 olasılıklarıyla alıyor. $E(X)$'i hesapla.</p></div>
+            <div class="b-sol"><p>$0 + 0{,}3 + 0{,}8 + 0{,}6 = 1{,}7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir bisiklet sigortası yılda 60 €. %4 olasılıkla bisiklet çalınıyor (tazminat 800 €), %10 olasılıkla 150 €'luk bir hasar oluyor. Sigorta şirketi bir sözleşmeden ortalama ne kazanır?</p></div>
+            <div class="b-sol"><p>Beklenen ödeme $0{,}04 \cdot 800 + 0{,}1 \cdot 150 = 32 + 15 = 47$ €. Şirket sözleşme başına ortalama <span class="b-res">13 €</span> kazanır (masraflarını da bundan öder).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Chuck-a-luck</b> (araçta): Bir sayıya 1 € yatırılır, üç zar atılır. Senin sayın gelen her zar için 1 € kazanırsın, hiç gelmezse oyun bedeli gider. 0, 1, 2, 3 isabetin olasılıkları $\tfrac{125}{216}$, $\tfrac{75}{216}$, $\tfrac{15}{216}$, $\tfrac{1}{216}$. Kazancın beklenen değerini hesapla.</p></div>
+            <div class="b-sol"><p>$E(X) = \tfrac{-125 + 75 + 2 \cdot 15 + 3 \cdot 1}{216} = -\tfrac{17}{216} \approx -0{,}079$ €. İlk bakışta iyi görünse de oyun başına ortalama 8 sente yakın kaybedilir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Örnek 2'deki çekilişte bir biletin beklenen kazancının tam 0 € olması için büyük ikramiye ne kadar olmalıdır?</p></div>
+            <div class="b-sol"><p>$\tfrac{a + 200 + 200}{1000} = 1 \Rightarrow a = 600$ €</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3,5" data-ph="E(X) ="><p class="b-q-text">Bir zarda gelen sayının beklenen değeri kaçtır?</p><div class="b-sol"><p>$\tfrac{1 + 2 + \ldots + 6}{6} = 3{,}5$</p></div></div>
+        <div class="b-q" data-ans="1,7" data-ph="E(X) ="><p class="b-q-text">0, 1, 2, 3 değerleri, olasılıklar 0,1; 0,3; 0,4; 0,2. $E(X)$'i hesapla.</p><div class="b-sol"><p>$1{,}7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Bir oyunun $X$ kazancı için $E(X) = -0{,}5$ €. Bu ne demektir?</p><div class="b-mc"><button>Her oyun tam 50 sente mal olur.</button><button>Uzun vadede oyun başına ortalama 50 sent kaybedilir.</button><button>Oyunların yarısında kaybedilir.</button></div><div class="b-sol"><p>Beklenen değer, uzun vadeli bir ortalamadır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Varyans ve standart sapma" data-toc-k="2" data-toc-short="2 Yayılım">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Varyans ve standart sapma</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Keşifteki iki oyunun beklenen değeri aynıdır: 0 €. Yazı tura bahsinde her oyundan sonra 1 € daha zengin ya da daha yoksulsundur.
+                Piyango biletinde ise neredeyse her seferinde bir avro kaybedersin ve çok seyrek olarak çok fazla kazanırsın. Değerler beklenen değerin çevresinde farklı ölçüde <b>yayılır</b>.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · VARYANS VE STANDART SAPMA</div>
+                <div class="b-text">
+                    <p><b>Varyans:</b> $V(X) = (x_1 - \mu)^2 \cdot P(X = x_1) + \ldots + (x_n - \mu)^2 \cdot P(X = x_n)$, beklenen değerden sapmaların karelerinin ortalaması.</p>
+                    <p><b>Standart sapma:</b> $\sigma = \sqrt{V(X)}$. $X$ ile aynı birime sahiptir.</p>
+                    <p>Küçük $\sigma$: Değerler $\mu$'nün yakınında toplanır. Büyük $\sigma$: güçlü dalgalanmalar, yani büyük bir <b>risk</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Neden kare alınır?</b> Yoksa yukarı ve aşağı doğru sapmalar birbirini götürürdü: $(x_i - \mu) \cdot P(X = x_i)$ terimlerinin toplamı her zaman 0'dır.</p>
+            <p class="b-note"><b>9. sınıf:</b> Verilerde deneysel standart sapma vardı. Burada sıklıklar yerine olasılıklar kullanılır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · AYNI ORTALAMA, FARKLI RİSK</div>
+        <p class="b-help" style="margin:0 0 12px">Sekiz kişi yüzer tur oynuyor. Oyunu seç ve hesap bakiyelerinin birbirinden ne kadar uzaklaştığını karşılaştır.</p>
+        <div data-widget="spielstreuung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · YAZI TURA BAHSİ VE PİYANGO BİLETİ</div>
+            <div class="b-text"><p>Keşifteki iki oyun için $\sigma$'yı hesapla.</p></div>
+            <div class="b-sol"><p>Yazı tura bahsi, $\mu = 0$: $V = 1^2 \cdot \tfrac12 + (-1)^2 \cdot \tfrac12 = 1$, $\sigma = 1$ €.</p>
+                <p>Piyango bileti, $\mu = 0$: $V = 99^2 \cdot 0{,}01 + (-1)^2 \cdot 0{,}99 = 99$, <span class="b-res">$\sigma \approx 9{,}95$ €</span>, neredeyse on katı.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ZAR</div>
+            <div class="b-text"><p>Bir zarda gelen sayının varyansını ve standart sapmasını hesapla.</p></div>
+            <div class="b-sol"><p>$\mu = 3{,}5$. Sapmalar $\pm 2{,}5$, $\pm 1{,}5$, $\pm 0{,}5$, her biri iki kez: $V = \tfrac{2 \cdot (6{,}25 + 2{,}25 + 0{,}25)}{6} = \tfrac{17{,}5}{6} \approx 2{,}92$.</p>
+                <p><span class="b-res">$\sigma \approx 1{,}71$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Örnek 1'deki çarkıfelek: $\tfrac12$, $\tfrac14$, $\tfrac14$ olasılıklarla $-1$, $0$, $4$ kazanç ve $\mu = 0{,}5$. $V(X)$ ve $\sigma$'yı hesapla.</p></div>
+            <div class="b-sol"><p>$V = (-1{,}5)^2 \cdot \tfrac12 + (-0{,}5)^2 \cdot \tfrac14 + 3{,}5^2 \cdot \tfrac14 = 1{,}125 + 0{,}0625 + 3{,}0625 = 4{,}25$, $\sigma \approx 2{,}06$ €</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>A yatırımı kesin olarak %2 faiz getiriyor. B yatırımı $\tfrac12$ olasılıkla %12 getiriyor, $\tfrac12$ olasılıkla %8 kaybettiriyor. Beklenen değerleri ve standart sapmaları karşılaştır.</p></div>
+            <div class="b-sol"><p>İkisinin de beklenen değeri %2. $\sigma_A = 0$, $\sigma_B = 10$ yüzde puan: B daha risklidir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Üç madeni para, $X$ = tura sayısı, $\mu = 1{,}5$. $V(X)$ ve $\sigma$'yı hesapla.</p></div>
+            <div class="b-sol"><p>$V = 2{,}25 \cdot \tfrac18 + 0{,}25 \cdot \tfrac38 + 0{,}25 \cdot \tfrac38 + 2{,}25 \cdot \tfrac18 = \tfrac68 = 0{,}75$, $\sigma \approx 0{,}87$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>1. oyun, zarda gelen sayı kadar avro öder. 2. oyun, altı gelirse 21 € öder, yoksa hiçbir şey. İkisinin beklenen değerinin aynı olduğunu göster ve standart sapmaları karşılaştır.</p></div>
+            <div class="b-sol"><p>İkisi de $3{,}5$ €. $\sigma_1 \approx 1{,}71$ €, $\sigma_2 = \sqrt{17{,}5^2 \cdot \tfrac16 + 3{,}5^2 \cdot \tfrac56} = \sqrt{61{,}25} \approx 7{,}83$ €.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Yazı tura bahsinde ($\pm 1$ €) bütün tutarlar a) 2 € artırılıyor, b) iki katına çıkarılıyor. Beklenen değer ve standart sapma nasıl değişir? Genel olarak gerekçelendir.</p></div>
+            <div class="b-sol"><p>a) 3 ve 1 değerleri: $\mu = 2$, $\sigma = 1$. Öteleme $\mu$'yü değiştirir ama uzaklıkları değiştirmez. &nbsp; b) 2 ve −2 değerleri: $\mu = 0$, $\sigma = 2$. Çarpanla birlikte bütün uzaklıklar, dolayısıyla $\sigma$ da iki katına çıkar.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1" data-ph="V(X) ="><p class="b-q-text">Her biri $\tfrac12$ olasılıklı $+1$ ya da $-1$ € kazançlı yazı tura bahsi. Varyans kaçtır?</p><div class="b-sol"><p>$1 \cdot \tfrac12 + 1 \cdot \tfrac12 = 1$</p></div></div>
+        <div class="b-q" data-ans="9,95" data-tol="0.01" data-ph="σ (€)"><p class="b-q-text">0,01 olasılıkla 99 € kazanç, 0,99 olasılıkla −1 €. $\sigma$'yı hesapla (virgülden sonra iki basamak).</p><div class="b-sol"><p>$\sqrt{99} \approx 9{,}95$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">İki oyunun beklenen değeri aynı, B oyununun standart sapması daha büyük. O hâlde …</p><div class="b-mc"><button>B'de ortalamada daha çok kazanılır.</button><button>B daha adildir.</button><button>B'de sonuçlar daha güçlü dalgalanır.</button></div><div class="b-sol"><p>$\sigma$ yayılımı, yani riski ölçer.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Adil ve adil olmayan oyunlar" data-toc-k="3" data-toc-short="3 Adil">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Adil ve adil olmayan oyunlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir zar oyunu: oyun bedeli 1 €, altı gelirse 5 € geri ödenir. Cömert gibi görünür, ama değildir: $\tfrac16$ olasılıkla 4 € kazanılır, $\tfrac56$ olasılıkla 1 € kaybedilir.
+                $E(X) = 4 \cdot \tfrac16 - 1 \cdot \tfrac56 = -\tfrac16$, yani oyun başına ortalama yaklaşık 17 sent kayıp. Adil olan 6 € ödeme olurdu.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ADİL OYUNLAR</div>
+                <div class="b-text">
+                    <p>Kazancın beklenen değeri sıfırsa bir oyuna <b>adil</b> denir: $E(\text{kazanç}) = 0$; bu, $E(\text{ödeme}) = \text{oyun bedeli}$ ile aynı anlama gelir.</p>
+                    <p>$E(\text{kazanç}) < 0$: oyuncu için <b>dezavantajlı</b>, işletmeci kazanır. $E(\text{kazanç}) > 0$: oyuncular için avantajlı.</p>
+                    <p><b>Adil oyun bedeli</b>, beklenen ödemedir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Loto, rulet ya da kumar makineleri</b> gibi şans oyunları asla adil değildir. İşletmeci negatif beklenen değerden geçinir ve bu değer çok sayıda oyunda çok güvenilir biçimde gerçekleşir.</p>
+            <p class="b-note"><b>“%70 yağış olasılığı”</b> şu demektir: Bu tahminin yapıldığı her 10 günün yaklaşık 7'sinde yağmur yağar. Tek bir kuru gün tahmini yanlış yapmaz.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · OKUL ŞENLİĞİ OYUNU</div>
+        <div data-widget="fairesspiel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · ADİL OYUN BEDELİNİ BULMAK</div>
+            <div class="b-text"><p>Okul şenliği oyununda bir çift (iki zarda aynı sayı) 6 €, 7 toplamı 3 € getiriyor. Hangi oyun bedeli adildir? Sınıfın oyun başına 50 sent kazanması için hangi oyun bedeli gerekir?</p></div>
+            <div class="b-sol"><p>Çiftin ve 7 toplamının olasılığı ayrı ayrı $\tfrac16$'dır. $E(\text{ödeme}) = 6 \cdot \tfrac16 + 3 \cdot \tfrac16 = 1{,}50$ €: adil oyun bedeli 1,50 €.</p>
+                <p>Oyun başına 50 sent için: <span class="b-res">oyun bedeli 2 €</span>. 300 oyunda sınıf ortalama 150 € kazanır.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · RULET</div>
+            <div class="b-text"><p>Rulette 37 bölme vardır (0'dan 36'ya). Bir sayıya 1 € yatırıp kazanan, oyun bedelini ve üstüne 35 € alır. Kazancın beklenen değerini hesapla.</p></div>
+            <div class="b-sol"><p>$E(X) = 35 \cdot \tfrac{1}{37} + (-1) \cdot \tfrac{36}{37} = -\tfrac{1}{37} \approx -0{,}027$ €</p>
+                <p>Kumarhane bütün yatırılan paranın <span class="b-res">ortalama %2,7'sini</span> alıkoyar. Farkı sıfır yaratır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Oyun bedeli 2 €. Tura gelirse 4 € geri ödenir, yazı gelirse hiçbir şey. Oyun adil mi?</p></div>
+            <div class="b-sol"><p>$E(\text{kazanç}) = 2 \cdot \tfrac12 + (-2) \cdot \tfrac12 = 0$: adil.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir çarkıfeleğin 0 €, 0 €, 1 € ve 5 € ödemeli, eşit büyüklükte dört dilimi var. Hangi oyun bedeli adildir?</p></div>
+            <div class="b-sol"><p>$\tfrac{0 + 0 + 1 + 5}{4} = 1{,}50$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir çarkıfelekte $\tfrac12$ olasılıkla hiçbir şey, $\tfrac13$ olasılıkla 2 €'luk oyun bedeli geri, $\tfrac16$ olasılıkla $a$ tutarı ödeniyor. Hangi $a$ için oyun adildir?</p></div>
+            <div class="b-sol"><p>$0 \cdot \tfrac12 + 2 \cdot \tfrac13 + a \cdot \tfrac16 = 2 \Rightarrow \tfrac{a}{6} = \tfrac43 \Rightarrow a = 8$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>“%70 yağmur” tahmini yapılan 10 günün 8'inde yağmur yağdı. Tahmin kötü müydü? Bir hava tahminini değerlendirmek için neyi kontrol etmek gerekir?</p></div>
+            <div class="b-sol"><p>Hayır. 10 günün yaklaşık 7'si beklenir, 8 rastlantının sınırları içindedir. Tahmin ancak çok sayıda gün üzerinden değerlendirilebilir: “%70” denen bütün günlerin yaklaşık %70'inde yağmur yağıyorsa tahmin iyidir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Tura gelene kadar, en fazla üç kez bir madeni para atılıyor. Tura 1. atışta gelirse 2 €, 2. atışta 4 €, 3. atışta 8 € ödeniyor; üç kez yazı gelirse hiçbir şey. Hangi oyun bedeli adildir?</p></div>
+            <div class="b-sol"><p>$2 \cdot \tfrac12 + 4 \cdot \tfrac14 + 8 \cdot \tfrac18 = 1 + 1 + 1 = 3$ €. İzin verilen her ek atış adil oyun bedelini 1 € artırırdı, bkz. gezinti.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1,5" data-ph="Avro"><p class="b-q-text">0 €, 0 €, 1 €, 5 € ödemeli, eşit büyüklükte dört dilim. Hangi oyun bedeli adildir?</p><div class="b-sol"><p>$1{,}50$ €</p></div></div>
+        <div class="b-q" data-ans="-1/6" data-ph="Kesir"><p class="b-q-text">Oyun bedeli 1 €, altı gelirse 5 € geri. Beklenen kazanç kaç avrodur?</p><div class="b-sol"><p>$4 \cdot \tfrac16 - 1 \cdot \tfrac56 = -\tfrac16$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Rulette kazancın beklenen değeri negatiftir. Bu şu demektir …</p><div class="b-mc"><button>uzun vadede oyuncular için dezavantajlıdır.</button><button>her oyunda kaybedilir.</button><button>yeterince sık oynanırsa adildir.</button></div><div class="b-sol"><p>Ne kadar sık oynanırsa, yatırılan paranın ortalama %2,7'si o kadar kesin kaybedilir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir piyango tanesi 2 €'dan 500 bilet satıyor: 200 €'luk bir ikramiye, 50'şer €'luk dört, 10'ar €'luk yirmi ikramiye. Bir biletin beklenen kazancını ve piyangonun gelir fazlasını hesapla.</p></div>
+            <div class="b-sol"><p>Beklenen ödeme $\tfrac{200 + 200 + 200}{500} = 1{,}20$ €, beklenen kazanç $-0{,}80$ €. Gelir fazlası: $1000 - 600 = 400$ €.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>2.1. bölümle ilişkilendir:</b> Her biri 4 seçenekli 5 soruluk bir testte her şey tahminle işaretleniyor. Doğru cevap bir puan getiriyor, yanlış cevap üçte bir puan götürüyor. Hangi puan beklenir?</p></div>
+            <div class="b-sol"><p>Soru başına: $1 \cdot \tfrac14 - \tfrac13 \cdot \tfrac34 = 0$. Toplam 0 puan: Bu kesintiyle tahmin etmek ortalamada işe yaramaz.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Oyun bedeli 1 € olan iki adil zar oyunu: A, çift sayı gelirse 2 € öder; B, yalnızca altı gelirse 6 € öder. Kazancın $\sigma$'sını ikisi için de hesapla. Hangi oyun temkinli bir kişiye uyar?</p></div>
+            <div class="b-sol"><p>A: kazançlar $\pm 1$, $\sigma = 1$ €. B: $\tfrac16$ olasılıkla 5 €, $\tfrac56$ olasılıkla $-1$ € kazanç, $\sigma = \sqrt{25 \cdot \tfrac16 + 1 \cdot \tfrac56} = \sqrt5 \approx 2{,}24$ €. A daha az risklidir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Okul şenliği için iki zarlı ve iki ödül kademeli bir zar oyunu tasarla: Sınıf oyun başına ortalama 30 sent kazansın ve en az her dört oyundan birinde bir ödül çıksın. Olasılıklar ve beklenen değerle gerekçelendir.</p></div>
+            <div class="b-sol"><p>Örneğin: oyun bedeli 2 €, çift ($\tfrac16$) 6 €, 7 toplamı ($\tfrac16$) 4,20 € getirsin. Kazanma şansı $\tfrac13$, beklenen ödeme $\tfrac{6 + 4{,}20}{6} = 1{,}70$ €, sınıf oyun başına ortalama 30 sent kazanır. Başka çözümler de mümkündür.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Sankt Petersburg paradoksu" data-toc-k="X" data-toc-short="Petersburg">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">ÜNLÜ BİR PARADOKS</span></div>
+    <h2>Sankt Petersburg paradoksu</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Alıştırma 15'teki para oyununu al ve <b>istediğin kadar</b> atışa izin ver: Tura $k$. atışta gelirse $2^k$ avro ödenir. O zaman her olası sonuç beklenen değere 1 € katkıda bulunur,
+                $2 \cdot \tfrac12 + 4 \cdot \tfrac14 + 8 \cdot \tfrac18 + \ldots = 1 + 1 + 1 + \ldots$, ve bu toplam her sınırı aşar. Yani adil oyun bedeli sonsuz büyük olurdu.
+                Yine de bu oyun için hemen hiç kimse birkaç avrodan fazlasını ödemezdi.</p>
+            <p>Daniel Bernoulli 1738'de Sankt Petersburg'da bir açıklama yayımladı: Zaten çok şeyi olan biri için bir avro fazlası, az şeyi olan birine göre daha az değerlidir.
+                Para miktarının değil, onun <b>faydasının</b> ortalamasının alınmasını önerdi ve faydayı servetin logaritmasıyla ölçtü. Logaritmayı 4.1. bölümde tanıyacaksın.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Daniel Bernoulli: “Specimen theoriae novae de mensura sortis”, Commentarii Academiae Scientiarum Imperialis Petropolitanae 5 (1738), s. 175–192.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>BEKLENEN DEĞER</h4><p>$E(X) = \sum x_i \cdot P(X = x_i)$, uzun vadeli ortalama.</p></div>
+        <div><p>Zar: $E(X) = 3{,}5$ · Çekiliş: bilet başına $-0{,}10$ €</p></div></div>
+    <div class="b-rueck"><div><h4>VARYANS</h4><p>$V(X) = \sum (x_i - \mu)^2 \cdot P(X = x_i)$</p></div>
+        <div><p>Zar: $V(X) = \tfrac{17{,}5}{6} \approx 2{,}92$</p></div></div>
+    <div class="b-rueck"><div><h4>STANDART SAPMA</h4><p>$\sigma = \sqrt{V(X)}$, $X$'in biriminde. Riskin bir ölçüsü.</p></div>
+        <div><p>Yazı tura bahsi $\sigma = 1$ €, piyango bileti $\sigma \approx 9{,}95$ €</p></div></div>
+    <div class="b-rueck"><div><h4>ADİL OYUN</h4><p>$E(\text{kazanç}) = 0$, yani beklenen ödeme oyun bedeline eşit.</p></div>
+        <div><p>Çift 6 €, 7 toplamı 3 €: adil oyun bedeli 1,50 €</p></div></div>
+    <div class="b-rueck"><div><h4>ADİL DEĞİL</h4><p>$E(\text{kazanç}) < 0$: uzun vadede işletmeci kazanır.</p></div>
+        <div><p>Rulet: $-\tfrac{1}{37} \approx -\%2{,}7$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1,5" data-ph="E(X) ="><p class="b-q-text">Üç madeni para, $X$ = tura sayısı. $E(X)$ kaçtır?</p><div class="b-sol"><p>$\tfrac{0 + 3 + 6 + 3}{8} = 1{,}5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Oyun bedeli 2 €, tura gelirse 4 € geri, yazı gelirse hiçbir şey. Oyun …</p><div class="b-mc"><button>oyuncular için dezavantajlıdır.</button><button>adildir.</button><button>oyuncular için avantajlıdır.</button></div><div class="b-sol"><p>$E(\text{kazanç}) = 0$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="V(X) ="><p class="b-q-text">Her biri $\tfrac12$ olasılıkla $+1$ ya da $-1$ € kazanç. $V(X)$ kaçtır?</p><div class="b-sol"><p>$1$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="47" data-ph="Avro"><p class="b-q-text">%4 olasılıkla 800 €, %10 olasılıkla 150 € ödeniyor. Beklenen ödeme kaç avrodur?</p><div class="b-sol"><p>$32 + 15 = 47$ €</p></div></div>
+            <div class="b-q" data-ans="1,71" data-tol="0.01" data-ph="σ ="><p class="b-q-text">Bir zarda gelen sayının standart sapmasını hesapla (virgülden sonra iki basamak).</p><div class="b-sol"><p>$\sqrt{\tfrac{17{,}5}{6}} \approx 1{,}71$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="Avro"><p class="b-q-text">Oyun bedeli 2 €. $\tfrac12$ olasılıkla hiçbir şey, $\tfrac13$ olasılıkla oyun bedeli geri, $\tfrac16$ olasılıkla $a$ tutarı. Hangi $a$ için oyun adildir?</p><div class="b-sol"><p>$a = 8$ €</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Kazanma şanslarını hesaplamak</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Ortalamayı ve yayılımı görmek</span></span></a>
+        <a class="b-lab" href="../mathe12-tr/lb1-2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KİTAP BGY 12 · RASTGELE DEĞİŞKENLER</span><span class="b-lab-what">Beklenen değer ve σ üzerine daha çok alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 10. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-tr/spiele.js"></script>
+</body>
+</html>

@@ -29,6 +29,16 @@ window.BuchTR && BuchTR.add('spiele', {
         // book tr-15 mathe6-tr:
         // book tr-19 mathe10-tr:
         // book tr-20 mathegy10-tr:
+        // spielstreuung (chapter 2.2): the eight players and their balances
+        'Spiel': 'Oyun', 'Noch einmal spielen': 'Yeniden oyna', 'Runde': 'Tur', 'Kontostand in €': 'Hesap bakiyesi (€)',
+        'Kontostände von acht Spielern über hundert Runden': 'Sekiz oyuncunun yüz tur boyunca hesap bakiyeleri',
+        // fairesspiel (chapter 2.2): Pasch = çift (sözlük tr-6), Einsatz = oyun bedeli, Auszahlung = ödeme; 'Ergebnis' = 'Sonuç' as js/buch-tr/zahlen.js
+        'Beim Schulfest wirft man zwei Würfel. Ein <b>Pasch</b> (zwei gleiche Augenzahlen) bringt den ersten Preis, die <b>Augensumme 7</b> den zweiten, alles andere nichts. Der Einsatz ist in jedem Fall weg.':
+            'Okul şenliğinde iki zar atılır. Bir <b>çift</b> (iki zarda aynı sayı) birinci ödülü, <b>7 toplamı</b> ikinci ödülü getirir; geri kalan her şey hiçbir şey getirmez. Oyun bedeli her durumda gider.',
+        'Einsatz $e$': 'Oyun bedeli $e$', 'Auszahlung bei Pasch': 'Çift gelirse ödeme', 'Auszahlung bei Summe 7': '7 toplamında ödeme',
+        'Fairen Einsatz einstellen': 'Adil oyun bedelini ayarla', '1000 Spiele': '1000 oyun', 'Ergebnis': 'Sonuç', 'Pasch': 'Çift', 'Summe 7': '7 toplamı', 'sonst': 'diğer',
+        'Gewinn $x_i$ in €': 'Kazanç $x_i$ (€)', 'Das Spiel ist <b>fair</b>.': 'Oyun <b>adildir</b>.',
+        'Lass das Spiel 1000-mal laufen und vergleiche den mittleren Gewinn mit dem Erwartungswert.': 'Oyunu 1000 kez çalıştır ve ortalama kazancı beklenen değerle karşılaştır.',
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -46,6 +56,15 @@ window.BuchTR && BuchTR.add('spiele', {
         // book tr-15 mathe6-tr:
         // book tr-19 mathe10-tr:
         // book tr-20 mathegy10-tr:
+        // spielstreuung
+        [' = 0$: Das Spiel ist <b>fair</b>.', ' = 0$: Oyun <b>adildir</b>.'],
+        ['Standardabweichung $\\sigma = \\sqrt{V(X)} \\approx ', 'Standart sapma $\\sigma = \\sqrt{V(X)} \\approx '],
+        ['$ € · gestrichelt: $\\pm\\sigma\\sqrt{n}$, nach 100 Runden $\\pm ', '$ € · kesikli çizgi: $\\pm\\sigma\\sqrt{n}$, 100 tur sonra $\\pm '],
+        ['Kontostände nach 100 Runden: ', '100 tur sonra hesap bakiyeleri: '],
+        [' €. Gleicher Erwartungswert, aber je größer $\\sigma$, desto weiter liegen Gewinner und Verlierer auseinander: <b>$\\sigma$ misst das Risiko.</b>',
+            ' €. Beklenen değer aynı, ama $\\sigma$ ne kadar büyükse kazananlarla kaybedenler birbirinden o kadar uzaklaşır: <b>$\\sigma$ riski ölçer.</b>'],
+        // fairesspiel: the verdict before " Fair wäre der Einsatz …"
+        ['Das Spiel ist <b>fair</b>.', 'Oyun <b>adildir</b>.'],
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
@@ -57,6 +76,15 @@ window.BuchTR && BuchTR.add('spiele', {
         // book tr-15 mathe6-tr:
         // book tr-19 mathe10-tr:
         // book tr-20 mathegy10-tr:
+        // spielstreuung: "Gewinn $X$ pro Spiel: $1$ € mit $\tfrac12$, $-1$ € mit $\tfrac12$ · " (the probability goes first in Turkish)
+        [/Gewinn \$X\$ pro Spiel: \$([^$]*)\$ € mit \$([^$]*)\$, \$([^$]*)\$ € mit \$([^$]*)\$ · /g,
+            (m, v1, p1, v2, p2) => 'Oyun başına $X$ kazancı: $' + p1 + '$ olasılıkla $' + v1 + '$ €, $' + p2 + '$ olasılıkla $' + v2 + '$ € · '],
+        // fairesspiel: the verdict, the fair stake and the simulation
+        [/Für die Spielerin oder den Spieler <b>(un)?günstig<\/b>: Die Klasse (verdient|verliert) im Mittel ([-\d,]+) € pro Spiel\./g,
+            (m, un, v, x) => 'Oyuncu için <b>' + (un ? 'dezavantajlı' : 'avantajlı') + '</b>: Sınıf oyun başına ortalama ' + x + ' € ' + (v === 'verdient' ? 'kazanır' : 'kaybeder') + '.'],
+        [/ Fair wäre der Einsatz \$e = ([^$]*)\$ €\./g, ' Adil oyun bedeli $e = $1$ € olurdu.'],
+        [/Gespielt: ([\d.]+) Spiele, mittlerer Gewinn <b>([^<]*) €<\/b> pro Spiel \(Erwartungswert ([^)]*) €\)\./g,
+            'Oynanan: $1 oyun, oyun başına ortalama kazanç <b>$2 €</b> (beklenen değer $3 €).'],
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
