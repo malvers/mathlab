@@ -675,7 +675,44 @@ of the tangram pieces (büyük / orta / küçük üçgen, Kare, Paralelkenar). B
 
 ## mathe6-tr (OS 6, block tr-15)
 
-Terms the book adds go here.
+Set by Cezeri (tr-15, 15.12.2026). Ortaokul notation as mathegy6-tr (`\cdot` stays, `\div` for division, sets with commas
+`\{1, 2, 3, 6\}`, bölenler kümesi $T_{12}$, points (2, 5) / $(3;\ 12{,}5)$, %30, Ç, $[AB]$, $|AB|$, $\widehat{ABC}$, KKK/KAK/AKA/KKA/AAA),
+thousands with a dot also in maths ($25.000$), ratios and map scales keep the colon (2 : 3, $2 : 5 = 8 : 20$, 1 : 25.000).
+"Oberschule" stays German and is explained once on the start page (Saxon school next to the Gymnasium, grades 5 to 10,
+Hauptschulabschluss after grade 9, Realschulabschluss after grade 10; grade 6 compares with the 6th grade of the ortaokul).
+German school grades stay and are said once ("Alman not sistemi, 1 en iyi not", lb1-3).
+
+| German | Turkish |
+|---|---|
+| gebrochene Zahlen · erweitern · kürzen · vollständig gekürzt · gemischte Zahl | kesirli sayılar (with 0) · genişletmek · sadeleştirmek · en sade hâl · tam sayılı kesir |
+| gleichnamig machen · Hauptnenner · periodisch · Periode · Periodenstrich | paydaları eşitlemek · ortak payda (EKOK) · devirli · devreden · devir çizgisi |
+| Komma unter Komma · Überschlag · Kehrwert · auf Zehntel / Hundertstel runden | virgül virgülün altına · tahmin · çarpmaya göre ters · en yakın onda birliğe / yüzde birliğe yuvarlamak |
+| Vertauschungs-, Verbindungs-, Verteilungsgesetz · Klammer vor Potenz vor Punkt vor Strich | değişme, birleşme, dağılma özelliği · önce parantez, sonra üs, sonra çarpma ve bölme, en son toplama ve çıkarma |
+| arithmetisches Mittel · Verhältnisgleichung · Umkehraufgabe · Probe | aritmetik ortalama · orantı · ters işlem · sağlama |
+| Ausgangsmenge · Zielmenge · Pfeildarstellung · kartesisches Koordinatensystem | başlangıç kümesi · hedef küme · ok şeması · kartezyen koordinat sistemi |
+| Dreisatz · auf die Einheit schließen · quotienten- / produktgleich · Grundgebühr · Maßstab | üçlü kural (the German *Dreisatz* named once) · bire indirgemek · bölümleri / çarpımları eşit · açılış ücreti · ölçek |
+| Regel de tri · Elle · Groschen (Adam Ries) | kept German, explained: Elle like the arşın, Groschen an old coin (Turkish “kuruş” comes from it); the saying “nach Adam Riese” kept and explained |
+| Neben-, Scheitel-, Stufen-, Wechselwinkel · Innenwinkelsatz | komşu bütünler, ters, yöndeş, iç ters açılar (Z biçimi) · iç açılar teoremi |
+| spitz-, recht-, stumpfwinklig · unregelmäßig, gleichschenklig, gleichseitig · Basiswinkel | dar, dik, geniş açılı · çeşitkenar, ikizkenar, eşkenar · taban açıları |
+| kongruent · Planfigur · Geodreieck · Euklid, Elemente, Satz 32 | eş · taslak şekil · gönye · Öklid, Elemanlar, 32. önerme |
+| Drachenviereck · Raute · Zerlegen · Ergänzen · Ar, Hektar | deltoid · eşkenar dörtgen · parçalamak · tamamlamak (as gy5) · a, ha (dekar named once) |
+| Ruten, Quadratruten (Rhind task) | khet, kare khet (the Egyptian unit, said once) |
+| Körper · Vielflächner · Ecken, Kanten, Flächen · Eulers Formel | cisim · çokyüzlü · köşe, ayrıt, yüz · köşe + yüz − ayrıt = 2 (K + Y − A = 2, the German order) |
+| Grundriss · Vorder-, Seitenansicht · Schrägbild · Netz · Bauplan | üstten görünüm · önden, yandan görünüm · eğik görünüm · açınım · yapı planı (also wuerfelbauos6) |
+| Quader $V$, $O$ · Prisma $G$, $M$, $u$, $O$ · Höhe des Dreiecks $h_\Delta$ | dikdörtgenler prizması $V$, $A$ · prizma $G$, $A_y = \text{Ç} \cdot h$, $A = 2 \cdot G + A_y$ · $h_\Delta$ kept |
+| Polyomino · Hexomino | poliomino · heksomino |
+| systematisch probieren · rückwärts arbeiten · auf Bekanntes zurückführen | sistemli denemek · geriye doğru çalışmak · bilinene indirgemek |
+| Zufallsversuch · Ergebnis · Strichliste · Reißzwecke Rücken / Seite · Kopf / Zahl | rastgele deney · çıktı · çetele · raptiye sırt / yan · tura / yazı |
+| wenn – dann · je – desto · Umkehrung · Gegenbeispiel · Grundpreis | eğer … ise · ne kadar … o kadar · tersi · karşı örnek · birim fiyat |
+| Tangram: großes / mittleres / kleines Dreieck · Soma-Würfel | büyük / orta / küçük üçgen · Soma küpü |
+| Turm von Hanoi: Scheibe, Stab, Zug · Nim: Hölzer · Schiebepuzzle: Stein, Lücke, Mischen, Ordnen | Hanoi kulesi: disk, çubuk, hamle · Nim: kibrit (“Dörtlüleri göster”) · kaydırmalı bulmaca: taş, boşluk, Karıştır, Sırala |
+| Fünfzehner-Spiel · Würfelwettrennen · Augensumme · fair | 15 bulmacası · zar yarışı · zarların toplamı (the spiele word) · adil |
+| people | Lea → Ece, Lia → Zeynep, Mia, Paula → Nehir, Ben → Burak, Can stays, Max → Mert, Ina → Defne, Lina → Elif, Tim → Emre, Tom → Kerem, Paul → Ahmet, Ida → Selin, Jana, Anna → Ayşe; class 6b → 6-B; favourite subject Deutsch → Türkçe |
+
+Widgets: every os6 string OS 6 needs stands in the tr-15 block of `js/buch-tr/os6.js` (os6 tr0 belongs to mathe5-tr), also the
+tangram helpers 'Quadrat' / 'Parallelogramm' (the gy6 words Kare / Paralelkenar). gy5's word 'Zahl' → 'Sayı' parks the coin
+side of `zufall6` before gy6's rule runs (engine trap of wave 2); a tr-15 rule in `js/buch-tr/gy6.js` writes "Yazı" at the
+place of the placeholder (last row of the two-row coin table, bar label at x 235).
 
 ## mathe7-tr (OS 7, block tr-16)
 
