@@ -515,7 +515,53 @@ of the ortaokul, the upper grades with the Anadolu lisesi). **Ortaokul notation 
 
 ## mathegy7-tr (GY 7, block tr-11)
 
-Terms the book adds go here.
+Terms GY 7 (`mathegy7-tr`, block tr-11, 15.12.2026) added; the widgets use the same words. Ortaokul notation of section
+mathegy6-tr; grade 7 compares with the 7th grade of the ortaokul. tr-11 owns the tr0 lines of `gy7` and `daten` (mathe7,
+mathe8, mathe9, mathegy9, pruefung load them too). **Notation rules in `gy7.js` tr0** (they reach every page that loads gy7):
+÷ between numbers and behind the bar of an equation (`\big|\; :4` → `\big|\; \div 4`, also the waage of gleichungen.js on
+the same page), `\angle APB` → `\widehat{APB}`, the cube "Würfel" only as a rule tied to its markup (the die stays "Zar"),
+the pyramid apex S → **K** in the pictures of schraegbild7, the density ϱ → **d** and the rectangle perimeter u → Ç in
+umstellen7, and M, O, u, h_s → A_y, A, Ç, h_y in the data-calc output of schraegbild7.
+
+| What | German book | Turkish edition |
+|---|---|---|
+| circumcentre · circumradius · incircle radius | $U$ · $r$ · $\varrho$ | **$O$ · $R$ · $r$** (as Turkish schools write them), also in `dreieckkreise7` |
+| intersection points of a secant | $S_1$, $S_2$, chord $\overline{S_1S_2}$ | $K_1$, $K_2$ (tr-1), chord $[K_1K_2]$, also in `kreisgerade7` |
+| angle at a point | $\angle ACB$ | $\widehat{ACB}$ (tr0 rule) |
+| pyramid apex | $S$, $S'$, $S''$ | **$K$**, $K'$, $K''$ (tepe köşesi, tr-3), also in the pictures of `schraegbild7` |
+| lateral face height | $h_s$ | **$h_y$** (yan yüz yüksekliği; $A_y$ yanal alan) |
+| density · mass | $\varrho$, $m = \varrho \cdot V$ | **$d$** (özkütle), $m = d \cdot V$, also in `umstellen7`, `schraegbild7` |
+| percent: Grundwert $G$ · Prozentwert $W$ · Prozentsatz $p\,\%$ | $W = p\,\% \cdot G$ | **ana değer $A$ · yüzde değeri $Y$ · yüzde oranı $\%p$**: $Y = \%p \cdot A$, also in `prozent7` |
+| Euler | $e - k + f = 2$ | **$K - A + Y = 2$** (köşe, ayrıt, yüz), also in `faltnetz7` |
+| map scale · speed | 1 : 100 · $v = \tfrac{s}{t}$ | 1 : 100 (stays) · $v = \tfrac{s}{t}$ (s yol, t zaman; $x$ is the unknown in this book) |
+| DGS · TR | dynamische Geometriesoftware · Taschenrechner | **DGY** (dinamik geometri yazılımı) · HM (start page) |
+| Mehrwertsteuer | 19 % / 7 % | KDV, KDV'siz / KDV'li fiyat (the German rates stay, Turkey's %20 said once) |
+
+| German | Turkish |
+|---|---|
+| Passante · Tangente · Sekante · Berührungspunkt · Sehne · Lot(fußpunkt) | dışta kalan doğru · teğet · kesen · değme noktası · kiriş · dikme (ayağı) |
+| Umkreis · Inkreis · Mittelsenkrechte · Winkelhalbierende | çevrel çember · iç teğet çember · kenar orta dikme · açıortay |
+| Satz des Thales · Thaleskreis · Umkehrung · genau dann, wenn | Thales teoremi · Thales çemberi · karşıt · ancak ve ancak |
+| Peripheriewinkel · Zentriwinkel · Sehnenviereck · Gegenwinkel | çevre açı · merkez açı · kirişler dörtgeni · karşılıklı açılar |
+| Allaussage · Existenzaussage · Gegenbeispiel · Fallunterscheidung | evrensel önerme · varlık önermesi · karşı örnek · durumları ayırmak |
+| Konstruktionsplan · -beschreibung · Lösbarkeit · WSW | çizim planı · çizim açıklaması · çözülebilirlik · AKA (sözlük mathegy6-tr) |
+| Vorwärts- / Rückwärtsarbeiten · Bestimmungs- / Beweisaufgabe | ileriye / geriye doğru çalışmak · bulma / ispat problemi |
+| Gegenzahl · Betrag · Vorzeichen · Rechenzeichen | toplama işlemine göre ters (ters sayı) · mutlak değer · işaret · işlem işareti |
+| natürliche / ganze / gebrochene / rationale Zahlen · Schnitt- / Vereinigungsmenge · leere Menge | doğal / tam / kesirli / rasyonel sayılar · kesişim / birleşim kümesi · boş küme |
+| Vorzeichenregeln · Potenz · Basis · Exponent · Quadratwurzel · irrational | işaret kuralları · üslü ifade · taban · üs · karekök · irrasyonel |
+| Äquivalenzumformung · Lösungsmenge · Variable · Formel umstellen nach $b$ · Textaufgabe | denk dönüşüm · çözüm kümesi Ç · değişken (bilinmeyen) · formülde $b$'yi yalnız bırakmak · sözel problem |
+| Rabatt · Skonto · Faktor · Prozentpunkte · Tabellenkalkulation | indirim · peşin ödeme indirimi · çarpan · yüzde puan · elektronik tablo |
+| "Steigerung um 20 %" / "auf 120 %" | "%20 artış" / "%120'sine çıkış" (prozent7 writes the possessive and dative suffix from the number) |
+| Säulen- / Linien- / Kreis- / Balkendiagramm | sütun / çizgi / daire / yatay sütun grafiği |
+| Netz · Schrägbild · Zweitafelbild · Aufriss / Grundriss | açınım · eğik görünüm · iki görünüm çizimi · önden / üstten görünüm |
+| Rissachse $x_{12}$ · Ordnungslinie · wahre Länge / Größe | izdüşüm ekseni $x_{12}$ · bağlantı çizgisi · gerçek uzunluk / büyüklük |
+| Seiten- / Grund- / Deckkante · Seitenfläche · Raumdiagonale · Pyramidenstumpf | yanal / taban / tavan ayrıtı · yan yüz · cisim köşegeni · kesik piramit |
+| Satteldach · First · Traufe · Giebel · Keil | beşik çatı · mahya · saçak · kalkan · kama |
+| Polyeder · regulär · ohne Einbuchtungen · platonische Körper · Eulerscher Polyedersatz | çok yüzlü · düzgün · girintisi olmayan · Platon cisimleri · Euler'in çok yüzlü teoremi |
+| Tetraeder · Hexaeder · Oktaeder · Dodekaeder · Ikosaeder | tetrahedron · küp (heksahedron) · oktahedron · dodekahedron · ikosahedron |
+| Fichtenholz · Glas · Stahl | ladin ağacı · cam · çelik |
+| people | Lena → Elif · Tim → Kerem · Tom, Lea → Can, Ece · Lina → Zeynep · Mia → Selin · Anna, Ben, Cem, Dana → Ayşe, Burak, Cem, Defne (also in `diagramm7`) |
+| places, persons | Euklid → Öklid · Pappos → Pappus · al-Chwarizmi → el-Harezmi · Herodot → Herodotos · Statistisches Landesamt → TÜİK (lb4); Milet, Monge, Playfair, Cajori stay |
 
 ## mathegy8-tr (GY 8, block tr-12)
 

@@ -49,7 +49,7 @@ window.BuchTR && BuchTR.add('gy7', {
         // konstruktion7 (the circle k stays k; the steps are whole list items; the step buttons as gy6.js, lgs.js)
         'Tangenten von P': 'P\'den teğetler', 'Dreieck aus c, α, β': 'c, α, β ile üçgen', 'Tangenten an zwei Kreise': 'İki çembere teğetler',
         'Konstruktion': 'Çizim', '◀ Zurück': '◀ Geri', 'Weiter ▶': 'İleri ▶', 'Alle Schritte': 'Bütün adımlar', 'Von vorn': 'Baştan', 'Nächster Schritt': 'Sonraki adım',
-        'Winkel $\\alpha$': '$\\alpha$ açısı', 'Winkel $\\beta$': '$\\beta$ açısı',
+        'Winkel $\\alpha$': 'Açı $\\alpha$', 'Winkel $\\beta$': 'Açı $\\beta$',
         'Konstruktion der Tangenten von einem Punkt an einen Kreis': 'Bir noktadan bir çembere teğetlerin çizimi',
         'Konstruktion eines Dreiecks aus einer Seite und zwei Winkeln': 'Bir kenar ve iki açıdan üçgen çizimi',
         'Konstruktion der gemeinsamen Tangenten an zwei Kreise': 'İki çemberin ortak teğetlerinin çizimi',
