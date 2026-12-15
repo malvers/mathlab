@@ -17,6 +17,8 @@ window.BuchTR && BuchTR.add('geometrie', {
         // book tr-11 mathegy7-tr:
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
+        // kreisteil (lb2): Kreisbogen = çember yayı (b), Kreisausschnitt = daire dilimi, Mittelpunktswinkel = merkez açı
+        'Radius $r$': 'Yarıçap $r$', 'Mittelpunktswinkel $\\alpha$': 'Merkez açı $\\alpha$', 'Kreisbogen': 'Çember yayı', 'Kreisausschnitt': 'Daire dilimi',
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -36,6 +38,9 @@ window.BuchTR && BuchTR.add('geometrie', {
         // titelbildgy9 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel',
             'Kapak resmi: kenarları üzerindeki karelerle bir dik üçgen, sarmalıyla bir altın dikdörtgen, iki altıgen arasında bir çember ve bir parabol'],
+        // kreisteil (lb2): the circumference u is Ç (çemberin uzunluğu) as in the chapter text
+        ['Kreis mit Kreisausschnitt und Kreisbogen', 'Daire dilimi ve çember yayı ile daire'], ['Anteil am Vollkreis: $', 'Tam dairedeki pay: $'],
+        ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Yayın ucunu sürükle. Karşılaştırma için bütün daire: $\\text{Ç} \\approx '],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
