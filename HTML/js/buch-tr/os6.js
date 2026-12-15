@@ -16,17 +16,28 @@ window.BuchTR && BuchTR.add('os6', {
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
+        // tangramos6 (os6 tr0 belongs to mathe5-tr; what OS 7 needs stands here): the pieces (TANS, lower case as in German;
+        // "Quadrat", "Parallelogramm" are words of gy6.js)
+        'großes Dreieck': 'büyük üçgen', 'mittleres Dreieck': 'orta üçgen', 'kleines Dreieck': 'küçük üçgen',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os6/*)
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
+        // tangramos6 (the list of the pieces of the same size is a rule below)
+        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: bir karenin içinde yedi parça'], ['Anteil am Quadrat: $', 'Karedeki payı: $'],
+        ['Ist das Quadrat 4 cm × 4 cm groß, hat das Teil $', 'Kare 4 cm × 4 cm ise parçanın alanı: $'],
+        ['Tippe auf ein Teil. Alle sieben zusammen ergeben das ganze Quadrat: $', 'Bir parçaya dokun. Yedi parçanın hepsi birlikte karenin tamamını oluşturur: $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
+        // tangramos6: the pieces of the same size, tied to their sentence
+        [/Genauso groß: ([^<]*) \(hell markiert\)\./g, (m, l) => 'Aynı büyüklükte: ' + l.split(', ').map(n => ({ 'großes Dreieck': 'büyük üçgen',
+            'mittleres Dreieck': 'orta üçgen', 'kleines Dreieck': 'küçük üçgen', 'Quadrat': 'kare', 'Parallelogramm': 'paralelkenar' })[n] || n).join(', ') +
+            ' (açık renkle işaretli).'],
     ]
 });
