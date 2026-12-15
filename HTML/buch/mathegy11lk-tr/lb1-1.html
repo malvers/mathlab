@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 LK · Bölüm 1.1 · Limitler ve süreklilik | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Sonsuzdaki davranış, bir noktadaki limit, limit kuralları, parçalı fonksiyonlar, süreklilik. Bölüm 1.1, etkileşimli ders kitabı Matematik · Gymnasium 11 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.1 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.1 · ÖĞRENME ALANI 1 · AĞUSTOS · EYLÜL</p>
+            <h1>Limitler ve süreklilik</h1>
+            <p class="b-hero-lead">Bir çay soğur, ama asla oda sıcaklığının altına düşmez. Bir fonksiyonun bir deliği vardır ve yine de oraya hangi değerin ait olduğu tam olarak bilinir.
+                Bir tarife 5 km'de kilometre başına fiyatı değiştirir, ama fatura sıçramaz. Leistungskurs'ta “istenildiği kadar yaklaşır” ifadesi
+                <b>kesin bir kavrama</b> dönüşür: <b>Limitin</b> ε tanımını öğrenir, limit kurallarıyla hesap yapar ve <b>sürekliliği</b> incelersin,
+                parçalı tanımlı fonksiyonlarda da.</p>
+            <div class="b-chips"><span class="b-chip">15 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">3 ALIŞTIRMA SAYFASI</span><span class="b-chip">İSPAT</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["(2*x+1)/(x-1)","2"]' data-labels='["f(x) = (2x + 1)/(x − 1)","y = 2"]' data-lat="[3.2,-5.4]" data-x="-6,8" data-y="-6,9" data-h="240" data-aria="1'de kutup noktası ve y = 2 yatay asimptotu olan bir rasyonel fonksiyon"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>fonksiyonların sonsuzdaki davranışını, ε tanımıyla da, belirlemek ve yatay ve eğik asimptotları vermek</li>
+                <li>bir noktadaki limitleri h yöntemiyle, cebirsel dönüşümlerle ve <b>limit kurallarıyla</b> hesaplamak</li>
+                <li>limitin ε-δ tanımını anlamak ve basit durumlarda uygulamak</li>
+                <li><b>sürekliliği</b> bir noktada, bir aralıkta ve tanım kümesinde, parçalı tanımlı fonksiyonlarda da incelemek ve aralıkları doğru yazmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="0,001" data-ph="Sayı"><p class="b-q-text">$\tfrac{1}{1000}$ sayısını ondalık sayı olarak yaz.</p><div class="b-sol"><p>0,001</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2 - 9$ çarpım olarak nasıl yazılır?</p><div class="b-mc"><button>$(x - 3)^2$</button><button>$(x - 3)(x + 3)$</button><button>$(x - 9)(x + 1)$</button></div><div class="b-sol"><p>İki kare farkı özdeşliği.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="Sayı"><p class="b-q-text">$a_n = 20 + \tfrac{70}{n}$ dizisi büyük $n$ değerleri için hangi sayıya yaklaşır?</p><div class="b-sol"><p>20, çünkü $\tfrac{70}{n}$ istenildiği kadar küçülür (10. sınıf).</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$x$ gittikçe büyürken $2^{-x}$ için ne geçerlidir?</p><div class="b-mc"><button>İstenildiği kadar küçülür ama pozitif kalır.</button><button>Negatif olur.</button><button>Her sınırın üstüne çıkar.</button></div><div class="b-sol"><p>$2^{-x} = \tfrac{1}{2^x}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ÇAY NE KADAR SOĞUR?</div>
+            <div class="b-text"><p>Bir çay 90 °C, oda 20 °C. Bir model: $T(t) = 20 + 70 \cdot e^{-0{,}1t}$ ($t$ dakika cinsinden).</p>
+                <ul><li>$T(10)$, $T(30)$, $T(60)$ ve $T(120)$ değerlerini hesaplayın.</li><li>Sıcaklık hangi andan itibaren 20 °C'den 0,1 dereceden daha az sapar? Peki 0,001 dereceden daha az?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">GRAFİKTEKİ DELİK</div>
+            <div class="b-text"><p>$f(x) = \tfrac{x^2 - 4}{x - 2}$ fonksiyonu $x = 2$ için tanımlı değildir.</p>
+                <ul><li>$f(1{,}9)$, $f(1{,}99)$, $f(1{,}999)$ ve $f(2{,}1)$, $f(2{,}01)$, $f(2{,}001)$ değerlerini hesaplayın.</li><li>$f(x)$'in 4'ten 0,01'den daha az sapması için $x$ 2'ye ne kadar yakın olmalı?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TAKSİ VE OTOPARK</div>
+            <div class="b-text"><p>Bir taksinin açılış ücreti 4 €, ilk 5 km için kilometresi 2,20 €, sonrası 1,80 €. Bir otopark başlayan her saat için 2 € alır.</p>
+                <ul><li>İki fiyatı yolun ya da park süresinin fonksiyonu olarak çizin.</li><li>Fiyat nerede sıçrıyor, nerede sıçramıyor? Bunu ifadeden nasıl anlarsınız?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Sonsuzdaki davranış" data-toc-k="1" data-toc-short="1 Sonsuz">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Sonsuzdaki davranış</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Çay 10 dakika sonra yaklaşık 45,8 °C, bir saat sonra 20,2 °C, iki saat sonra 20,0004 °C. 20'ye uzaklık $70 \cdot e^{-0{,}1t}$.
+                Bu uzaklık $t > 10 \ln 700 \approx 65{,}5$ olur olmaz 0,1'den, $t \approx 111{,}6$'dan itibaren de 0,001'den küçük olur. Ne kadar küçük olursa olsun <b>her</b> sınır için böyle bir an vardır.
+                Limiti limit yapan tam olarak budur.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · x → ∞ İÇİN LİMİT</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to \infty} f(x) = g$ şu demektir: <b>Her</b> $\varepsilon > 0$ için öyle bir $x_\varepsilon$ vardır ki tüm $x > x_\varepsilon$ için $|f(x) - g| < \varepsilon$ olur.
+                        O zaman $y = g$ doğrusu yatay <b>asimptottur</b>. $x \to -\infty$ için benzer biçimde.</p>
+                    <p><b>Limit kuralları:</b> $\lim f = a$ ve $\lim h = b$ varsa $\lim (f \pm h) = a \pm b$, $\lim (f \cdot h) = a \cdot b$ ve $b \neq 0$ için $\lim \tfrac{f}{h} = \tfrac{a}{b}$ olur.</p>
+                    <p><b>Hangisi kazanır?</b> Polinomda: en yüksek kuvvetli terim. Rasyonel fonksiyonda: payın ve paydanın derecelerinin karşılaştırılması.
+                        $e^x$ her $x^n$ kuvvetinden, $r > 0$ olan her $x^r$ kuvveti de $\ln x$'ten daha hızlı büyür: $\;x^n e^{-x} \to 0$, $\;\tfrac{\ln x}{x^r} \to 0$.</p>
+                    <p><b>Eğik asimptot:</b> $f(x) - (mx + n) \to 0$ ise $y = mx + n$ asimptottur. Payın derecesi = paydanın derecesi + 1 olan rasyonel fonksiyonlarda onu polinom bölmesi verir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesap hilesi:</b> Payı ve paydayı paydanın en yüksek kuvvetine böl, sonra limit kurallarını uygula: $\tfrac{3x^2 - x}{x^2 + 4} = \tfrac{3 - \frac1x}{1 + \frac{4}{x^2}} \to 3$.</p>
+            <p class="b-note"><b>“→ ∞” bir limit değildir:</b> $f(x)$ her sınırın üstüne çıkıyorsa $f(x) \to \infty$ yazılır, ama fonksiyon o zaman <b>sonsuza ıraksar</b>. $\sin x$'in $x \to \infty$ için hiç limiti yoktur.</p>
+            <p class="b-note"><b>CAS ile polinom bölmesi:</b> hesap makinesine göre <code>propFrac</code> ya da <code>expand</code> komutu.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · LİMİTİN İZİNDE</div>
+        <p class="b-help" style="margin:0 0 12px">Bir fonksiyon ve bir yön seç. Kaydırıcıyla daha dışarıya ya da noktaya daha yakına gidersin.</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ε İLE KANIT</div>
+            <div class="b-text"><p>$\lim\limits_{x \to \infty} \tfrac{2x + 1}{x} = 2$ olduğunu tanımla göster. Uzaklık hangi $x$'ten itibaren 0,001'den küçüktür?</p></div>
+            <div class="b-sol"><p>$x > 0$ için $\left|\tfrac{2x + 1}{x} - 2\right| = \tfrac{1}{x}$. Herhangi bir $\varepsilon > 0$ için $x_\varepsilon = \tfrac{1}{\varepsilon}$ seçilir: $x > x_\varepsilon$ için $\tfrac1x < \varepsilon$ olur.</p>
+                <p>$\varepsilon = 0{,}001$ için: <span class="b-res">$x > 1000$'den itibaren</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · EĞİK ASİMPTOT</div>
+            <div class="b-text"><p>$f(x) = \tfrac{x^2 + 1}{x}$ fonksiyonunun $x \to \pm\infty$ için davranışını belirle.</p></div>
+            <div class="b-sol"><p>$f(x) = x + \tfrac1x$. $\tfrac1x$ terimi 0'a gider, yani $f(x) - x \to 0$.</p>
+                <p><span class="b-res">Eğik asimptot $y = x$</span>; $x \to \infty$ için $f(x) \to \infty$ ve $x \to -\infty$ için $f(x) \to -\infty$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x \to \infty$ için limiti bul: a) $\tfrac{3x + 1}{x}$ &nbsp; b) $\tfrac{4x}{x^2 + 1}$ &nbsp; c) $\tfrac{2x^2 - 5}{x^2 + 1}$ &nbsp; d) $5 - 2e^{-x}$ &nbsp; e) $\tfrac{\ln x}{x}$</p></div>
+            <div class="b-sol"><p>a) 3 &nbsp; b) 0 &nbsp; c) 2 &nbsp; d) 5 &nbsp; e) 0, kuvvet logaritmaya karşı kazanır</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Fonksiyonlar $x \to \infty$ ve $x \to -\infty$ için nasıl davranır? a) $x^3 - 100x^2$ &nbsp; b) $-2x^4 + x$ &nbsp; c) $x^2 e^{x}$</p></div>
+            <div class="b-sol"><p>a) sırasıyla $\infty$ ve $-\infty$ &nbsp; b) iki durumda da $-\infty$ &nbsp; c) sırasıyla $\infty$ ve limit 0 ($x \to -\infty$ için $e^x \to 0$ kazanır)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\lim\limits_{x \to \infty} \left(3 - \tfrac{2}{x^2}\right) = 3$ olduğunu tanımla kanıtla. $\varepsilon = 0{,}01$ için $x_\varepsilon$'u ver.</p></div>
+            <div class="b-sol"><p>$\left|3 - \tfrac{2}{x^2} - 3\right| = \tfrac{2}{x^2} < \varepsilon \iff x^2 > \tfrac{2}{\varepsilon} \iff x > \sqrt{\tfrac{2}{\varepsilon}}$ ($x > 0$ için). $\varepsilon = 0{,}01$ için: $x_\varepsilon = \sqrt{200} \approx 14{,}14$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \tfrac{2x^2 + 3x - 1}{x + 1}$ fonksiyonunun eğik asimptotunu polinom bölmesiyle bul.</p></div>
+            <div class="b-sol"><p>$(2x^2 + 3x - 1) \div (x + 1) = 2x + 1 - \tfrac{2}{x + 1}$. Asimptot $y = 2x + 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>“Üstel fonksiyon her kuvveti yener”: $1{,}1^x$, $x^{10}$'a karşı da mı? CAS ile $x \geq 2$ olan hangi tam sayıdan itibaren $1{,}1^x > x^{10}$ olduğunu bul. $\lim\limits_{x \to \infty} \tfrac{x^{10}}{1{,}1^x}$ limitini gerekçelendir.</p></div>
+            <div class="b-hint"><p>$\ln(1{,}1^x) = x \ln 1{,}1$ ile $\ln(x^{10}) = 10 \ln x$'i karşılaştır.</p></div>
+            <div class="b-sol"><p>$x = 686$'dan itibaren. Gerekçe: $x \ln 1{,}1$ doğrusal, $10 \ln x$ ise yalnızca logaritmik büyür; farkları $\infty$'a gider. Yani $\tfrac{x^{10}}{1{,}1^x} = e^{10\ln x - x \ln 1{,}1} \to 0$. Üstel fonksiyon burada uzun süre ister, ama kesinlikle kazanır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to \infty} \tfrac{6x + 1}{2x - 3}$ limitini bul.</p><div class="b-sol"><p>$\tfrac{6}{2} = 3$</p></div></div>
+        <div class="b-q" data-ans="1000" data-ph="x ="><p class="b-q-text">Tüm $x > x_\varepsilon$ için $\left|\tfrac{2x + 1}{x} - 2\right| < 0{,}001$. Mümkün olan en küçük $x_\varepsilon$ kaçtır?</p><div class="b-sol"><p>$\tfrac{1}{x} < 0{,}001 \iff x > 1000$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = \tfrac{x^2 + 1}{x}$ fonksiyonunun $x \to \infty$ için asimptotu hangisidir?</p><div class="b-mc"><button>$y = 1$</button><button>$y = 0$</button><button>$y = x$</button></div><div class="b-sol"><p>$f(x) = x + \tfrac1x$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Bir noktadaki limit" data-toc-k="2" data-toc-short="2 Bir noktada">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Bir noktadaki limit</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x \neq 2$ için $\tfrac{x^2 - 4}{x - 2} = x + 2$. Grafik, $(2, 4)$ noktasında deliği olan $y = x + 2$ doğrusudur.
+                $f(x)$'in 4'ten 0,01'den daha az sapması için $|x + 2 - 4| = |x - 2| < 0{,}01$ olmalı. Burada her $\varepsilon$'a $\delta = \varepsilon$ karşılık gelir.
+                Noktanın kendisindeki fonksiyon değeri önemli değildir, yalnızca yakındaki değerler önemlidir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BİR NOKTADAKİ LİMİT</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to x_0} f(x) = g$ şu demektir: Her $\varepsilon > 0$ için öyle bir $\delta > 0$ vardır ki $0 < |x - x_0| < \delta$ olan tüm $x$ için $|f(x) - g| < \varepsilon$ olur.</p>
+                    <p><b>Tek yönlü limitler:</b> $\lim\limits_{x \to x_0^-} f(x)$ (soldan) ve $\lim\limits_{x \to x_0^+} f(x)$ (sağdan). Limit, ancak ve ancak ikisi de var ve eşitse vardır.</p>
+                    <p><b>h yöntemi:</b> $\lim\limits_{h \to 0^+} f(x_0 - h)$ ve $\lim\limits_{h \to 0^+} f(x_0 + h)$ hesaplanır. <b>Limit kuralları</b> bir noktada da sonsuzdaki gibi geçerlidir.</p>
+                    <p><b>“$\tfrac00$” durumunda araçlar:</b> çarpanlara ayırıp sadeleştirmek, eşlenik kökle genişletmek, $\lim\limits_{x \to 0} \tfrac{\sin x}{x} = 1$ gibi bilinen limitleri kullanmak.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Parçalı tanımlı fonksiyonlar:</b> Birleşme noktasının solunda ve sağında farklı ifadeler geçerlidir. O zaman her taraf için uygun ifadeyle tek yönlü hesaplanır.</p>
+            <p class="b-note"><b>Limit yok:</b> $\tfrac{|x|}{x}$'in 0'da soldan limiti −1, sağdan limiti 1'dir. $\sin\tfrac1x$ 0 yakınında −1 ile 1 arasında sonsuz kez gidip gelir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · HER ε İÇİN BİR δ</div>
+        <p class="b-help" style="margin:0 0 12px">Bir fonksiyon seç ve turuncu şeridi daralt. Araç, mavi şeridin tamamen turuncu şeridin içine sığdığı en büyük $\delta$'yı arar.</p>
+        <div data-widget="epsdelta"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · h YÖNTEMİ</div>
+            <div class="b-text"><p>$\lim\limits_{x \to 3} \tfrac{x^2 - 9}{x - 3}$ limitini h yöntemiyle bul.</p></div>
+            <div class="b-sol"><p>$h \to 0$ için $f(3 + h) = \tfrac{(3 + h)^2 - 9}{h} = \tfrac{6h + h^2}{h} = 6 + h \to 6$; soldan $3 - h$ ile de aynı: $6 - h \to 6$.</p>
+                <p><span class="b-res">Limit 6</span>, oysa $f(3)$ tanımlı değil.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · KÖKLE GENİŞLETMEK</div>
+            <div class="b-text"><p>$\lim\limits_{x \to 0} \tfrac{\sqrt{x + 4} - 2}{x}$ limitini bul.</p></div>
+            <div class="b-sol"><p>$\sqrt{x + 4} + 2$ ile genişlet: $\tfrac{(x + 4) - 4}{x(\sqrt{x + 4} + 2)} = \tfrac{1}{\sqrt{x + 4} + 2}$.</p>
+                <p>Şimdi yerine koy (limit kuralları): <span class="b-res">$\tfrac{1}{2 + 2} = \tfrac14$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Limiti bul: a) $\lim\limits_{x \to 1} \tfrac{x^2 - 1}{x - 1}$ &nbsp; b) $\lim\limits_{x \to 2} \tfrac{x^3 - 8}{x - 2}$ &nbsp; c) $\lim\limits_{x \to -3} \tfrac{x^2 + 3x}{x + 3}$</p></div>
+            <div class="b-hint"><p>b) $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$</p></div>
+            <div class="b-sol"><p>a) $x + 1 \to 2$ &nbsp; b) $x^2 + 2x + 4 \to 12$ &nbsp; c) $x \to -3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x_0 = 0$'daki tek yönlü limitleri bul: a) $\tfrac{1}{x}$ &nbsp; b) $\tfrac{|x|}{x}$ &nbsp; c) $x < 0$ için $f(x) = x + 1$ ve $x \geq 0$ için $f(x) = e^x$</p></div>
+            <div class="b-sol"><p>a) $-\infty$ ve $\infty$ (limit yok) &nbsp; b) −1 ve 1 (limit yok) &nbsp; c) ikisi de 1, limit 1</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\lim\limits_{x \to 9} \tfrac{\sqrt{x} - 3}{x - 9}$ limitini bul.</p></div>
+            <div class="b-sol"><p>$x - 9 = (\sqrt{x} - 3)(\sqrt{x} + 3)$, yani $\tfrac{1}{\sqrt{x} + 3} \to \tfrac16$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3$ için $\lim\limits_{h \to 0} \tfrac{f(2 + h) - f(2)}{h}$ limitini hesapla. Bu limit grafikte ne anlama gelir? (1.2. bölüme ileri bakış)</p></div>
+            <div class="b-sol"><p>$\tfrac{(2 + h)^3 - 8}{h} = \tfrac{12h + 6h^2 + h^3}{h} = 12 + 6h + h^2 \to 12$. Bu, grafiğe $(2, 8)$ noktasında çizilen teğetin eğimidir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>ε-δ tanımıyla kanıtla: $\lim\limits_{x \to 2} (3x + 1) = 7$. $\varepsilon$'a uygun bir $\delta$ ver.</p></div>
+            <div class="b-sol"><p>$|3x + 1 - 7| = 3|x - 2|$. Bu sayı $|x - 2| < \tfrac{\varepsilon}{3}$ olur olmaz $\varepsilon$'dan küçüktür. Yani $\delta = \tfrac{\varepsilon}{3}$ istenileni sağlar, hem de her $\varepsilon > 0$ için.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to 3} \tfrac{x^2 - 9}{x - 3}$ limitini bul.</p><div class="b-sol"><p>$x + 3 \to 6$</p></div></div>
+        <div class="b-q" data-ans="1/4" data-ph="Kesir"><p class="b-q-text">$\lim\limits_{x \to 0} \tfrac{\sqrt{x + 4} - 2}{x}$ limitini bul.</p><div class="b-sol"><p>$\tfrac14$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$\lim\limits_{x \to x_0} f(x)$ ne zaman vardır?</p><div class="b-mc"><button>$f(x_0)$ tanımlı olduğunda</button><button>iki tek yönlü limit de var ve eşit olduğunda</button><button>$f$'nin $x_0$'da deliği olmadığında</button></div><div class="b-sol"><p>Noktadaki fonksiyon değerinin hiçbir önemi yoktur.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Süreklilik" data-toc-k="3" data-toc-short="3 Süreklilik">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Süreklilik</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Takside fiyat 5 km'ye kadar $4 + 2{,}2x$, sonrasında $15 + 1{,}8(x - 5)$. $x = 5$'te iki ifade de 15 € verir: Fiyat sıçramaz, yalnızca eğimi değişir.
+                Otopark ise her tam saatte 2 € sıçrar. Bu farkın bir adı var: Taksi fonksiyonu <b>süreklidir</b>, otopark fonksiyonu değildir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SÜREKLİLİK</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to x_0} f(x)$ varsa ve $f(x_0)$'a eşitse $f$'ye $x_0 \in T_f$ <b>noktasında sürekli</b> denir. Aksi hâlde $x_0$ bir süreksizlik noktasıdır.</p>
+                    <p>$f$ aralığın her noktasında sürekliyse (kapalı uç noktalarda tek yönlü) <b>aralıkta sürekli</b>, tanım kümesinin her noktasında sürekliyse <b>sürekli</b> denir.</p>
+                    <p>Sürekli fonksiyonların toplamları, çarpımları, bölümleri (paydanın sıfır olmadığı yerde) ve bileşkeleri süreklidir. Bu yüzden tüm polinom fonksiyonlar, $e^x$, $\sin x$, $\cos x$, $[0, \infty)$ üzerinde $\sqrt{x}$, $(0, \infty)$ üzerinde $\ln x$ ve tanım kümelerinde rasyonel fonksiyonlar süreklidir.</p>
+                    <p><b>Aralıklar:</b> $[a, b]$ uç noktalarla, $(a, b)$ uç noktalar olmadan, $[a, \infty)$, ve “0 dışındaki tüm gerçek sayılar” için $\mathbb{R} \setminus \{0\}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Dikkat:</b> $\tfrac1x$ süreklidir, çünkü tanım kümesinin her noktasında süreklidir. 0 noktası tanım kümesine hiç ait değildir.</p>
+            <p class="b-note"><b>Ara değer teoremi:</b> $f$, $[a, b]$ üzerinde sürekliyse ve $f(a)$ ile $f(b)$ farklı işaretliyse $f$'nin bu ikisi arasında bir kökü vardır. Seçmeli alandaki ikiye bölme yöntemi buna dayanır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PARÇA PARÇA SÜREKLİ YAPMAK</div>
+        <p class="b-help" style="margin:0 0 12px">Parametreyi iki parça birbirine uyana kadar değiştir. Boş daireler grafiğe ait değildir, beyaz nokta fonksiyon değeridir.</p>
+        <div data-widget="stetigkeit"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · PARAMETREYİ BELİRLEMEK</div>
+            <div class="b-text"><p>$x \leq 1$ için $f(x) = x^2 + 1$ ve $x > 1$ için $f(x) = ax - 1$ fonksiyonu hangi $a$ için süreklidir?</p></div>
+            <div class="b-sol"><p>Sol: $\lim\limits_{x \to 1^-} f(x) = f(1) = 2$. Sağ: $\lim\limits_{x \to 1^+} (ax - 1) = a - 1$.</p>
+                <p>Ancak ve ancak $a - 1 = 2$ ise sürekli: <span class="b-res">$a = 3$</span>. Diğer tüm noktalarda $f$ zaten süreklidir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · SÜREKSİZLİK TÜRLERİ</div>
+            <div class="b-text"><p>$x \neq 1$ için $g(x) = \tfrac{x^2 - 1}{x - 1}$ ve $g(1) = 3$ olan fonksiyonu 1 noktasında incele.</p></div>
+            <div class="b-sol"><p>$\lim\limits_{x \to 1} g(x) = \lim\limits_{x \to 1} (x + 1) = 2 \neq 3 = g(1)$.</p>
+                <p><span class="b-res">Kaldırılabilir süreksizlik</span>: $g(1) = 2$ olsaydı $g$ sürekli olurdu. Diğer türler: sıçrama noktası (tek yönlü limitler farklı) ve kutup noktası.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Sürekli mi, değil mi? Süreksizlikte türünü ver. a) $f(2) = 0$ ile $\tfrac{x^2 - 4}{x - 2}$ &nbsp; b) $f(1) = 0$ ile $\tfrac{1}{(x - 1)^2}$ &nbsp; c) 0'da $|x|$ &nbsp; d) 1 saatte otopark fiyatı</p></div>
+            <div class="b-sol"><p>a) kaldırılabilir (limit 4) &nbsp; b) kutup noktası &nbsp; c) sürekli, kırık noktasına izin var &nbsp; d) sıçrama noktası (2 €'dan 4 €'ya)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Tanım kümesini aralık ya da küme gösterimiyle ver: a) $\sqrt{x - 2}$ &nbsp; b) $\tfrac1x$ &nbsp; c) $\ln(x + 1)$ &nbsp; d) $\tfrac{1}{x^2 - 9}$</p></div>
+            <div class="b-sol"><p>a) $[2, \infty)$ &nbsp; b) $\mathbb{R} \setminus \{0\}$ &nbsp; c) $(-1, \infty)$ &nbsp; d) $\mathbb{R} \setminus \{-3, 3\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f$ her yerde sürekli olacak biçimde $a$ ve $b$'yi bul: $x < 0$ için $f(x) = x + a$, $\;0 \leq x \leq 2$ için $f(x) = x^2 + 1$, $\;x > 2$ için $f(x) = bx - 1$.</p></div>
+            <div class="b-sol"><p>0'da: $a = 1$. 2'de: $5 = 2b - 1$, yani $b = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3 + x - 1$ fonksiyonunun $[0, 1]$ aralığında bir kökü olduğunu ara değer teoremiyle göster. Aralığı iki kez ikiye böl.</p></div>
+            <div class="b-sol"><p>$f(0) = -1 < 0 < 1 = f(1)$, $f$ süreklidir. $f(0{,}5) = -0{,}375$: kök $[0{,}5;\ 1]$ aralığında. $f(0{,}75) \approx 0{,}172$: kök $[0{,}5;\ 0{,}75]$ aralığında.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x \neq 0$ için $f(x) = x \cdot \sin\tfrac1x$ ve $f(0) = 0$ olan fonksiyon 0 noktasında sürekli midir? Hesap makinesi kullanmadan gerekçelendir.</p></div>
+            <div class="b-hint"><p>$|\sin\tfrac1x|$ en fazla ne kadar büyük olabilir?</p></div>
+            <div class="b-sol"><p>Evet. $|f(x)| = |x| \cdot |\sin\tfrac1x| \leq |x|$, yani $f(x)$, $-|x|$ ile $|x|$ arasındadır ve ikisi de 0'a gider. Böylece $\lim\limits_{x \to 0} f(x) = 0 = f(0)$ (sıkıştırma). $\delta = \varepsilon$ ile tanım da sağlanır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="a ="><p class="b-q-text">$x \leq 1$ için $f(x) = x^2 + 1$, $x > 1$ için $f(x) = ax - 1$. $f$ hangi $a$ için süreklidir?</p><div class="b-sol"><p>$a - 1 = 2$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="Sayı"><p class="b-q-text">$g(x) = \tfrac{x^2 - 1}{x - 1}$ fonksiyonunun 1'de sürekli olması için $g(1)$ hangi değeri almalıdır?</p><div class="b-sol"><p>Limit $1 + 1 = 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = \tfrac1x$ sürekli bir fonksiyon mudur?</p><div class="b-mc"><button>Evet, tanım kümesinin her noktasında süreklidir.</button><button>Hayır, 0'da bir süreksizlik noktası vardır.</button><button>Yalnızca $x > 0$ için.</button></div><div class="b-sol"><p>0, tanım kümesine ait değildir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir miktar $N(t) = \tfrac{500}{1 + 9e^{-0{,}5t}}$ kuralına göre büyüyor. $N(0)$'ı, $t \to \infty$ için limiti ve asimptotu ver.</p></div>
+            <div class="b-sol"><p>$N(0) = 50$. $e^{-0{,}5t} \to 0$, yani $N(t) \to 500$: asimptot $N = 500$, doyma sınırı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>10. sınıfla ilişkilendir:</b> $n = 10$, 100, 1000 ve $10^6$ için $\left(1 + \tfrac1n\right)^n$ değerini hesapla. Dizi hangi sayıya yaklaşıyor?</p></div>
+            <div class="b-sol"><p>2,594; 2,705; 2,717; $2{,}718\,28$. Limit Euler sayısı $e \approx 2{,}718\,28$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Elektrik, yılda 1000 kWh'e kadar kWh başına 0,40 €. Bunun üstünde, sabit ücret $G$ ve tüm tüketim için kWh başına 0,30 € olan bir tarife geçerli. Yıllık fiyat, tüketimin fonksiyonu olarak hangi $G$ için süreklidir?</p></div>
+            <div class="b-sol"><p>1000 kWh'te: $0{,}40 \cdot 1000 = G + 0{,}30 \cdot 1000$, yani $G = 100$ €.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$\lim\limits_{x \to \infty} \left(\sqrt{x^2 + ax} - x\right)$ limitini $a$'ya bağlı olarak bul.</p></div>
+            <div class="b-hint"><p>$\sqrt{x^2 + ax} + x$ ile genişlet, sonra $x$'e böl.</p></div>
+            <div class="b-sol"><p>$\tfrac{x^2 + ax - x^2}{\sqrt{x^2 + ax} + x} = \tfrac{a}{\sqrt{1 + \frac{a}{x}} + 1} \to \tfrac{a}{2}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: ε analize nasıl girdi" data-toc-k="X" data-toc-short="ε ve δ">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>ε analize nasıl girdi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Newton ve Leibniz 17. yüzyılın sonunda bazen sıfır olan, bazen olmayan “sonsuz küçük” büyüklüklerle hesap yaptılar. Bu şaşırtıcı derecede iyi işliyordu,
+                ama mantık açısından savunmasızdı. Augustin-Louis Cauchy 1821'de Paris École polytechnique için yazdığı ders kitabında limiti ve sürekliliği sözcüklerle açıkladı:
+                Bir büyüklük, limitine “istenildiği kadar yaklaşıyorsa” bir limiti vardır.</p>
+            <p>$\varepsilon$ ve $\delta$ ile bugünkü biçim Karl Weierstraß'a dayanır. Yalnızca öğrencilerinin notlarından bilinen 1861 civarındaki Berlin derslerinde
+                sürekliliği şöyle tanımladı: Ne kadar küçük olursa olsun her $\varepsilon$ sayısı için argümanın değişimine bir $\delta$ sınırı vardır. Eduard Heine bu fikirleri
+                1872'de yayımladı. O zamandan beri analizin sonsuz küçük büyüklüklere ihtiyacı yok, yalnızca eşitsizliklere.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> Augustin-Louis Cauchy: “Cours d'analyse de l'École royale polytechnique”, Paris 1821 · Eduard Heine: “Die Elemente der Functionenlehre”, Journal für die reine und angewandte Mathematik 74 (1872).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>x → ∞ İÇİN LİMİT</h4><p>Her $\varepsilon > 0$ için $x > x_\varepsilon$ olduğunda $|f(x) - g| < \varepsilon$ sağlayan bir $x_\varepsilon$. Asimptot $y = g$.</p></div>
+        <div><p>$\tfrac{2x + 1}{x} \to 2$, $x_\varepsilon = \tfrac1\varepsilon$</p></div></div>
+    <div class="b-rueck"><div><h4>BÜYÜMEYİ KARŞILAŞTIRMAK</h4><p>$\ln x$, $x^r$, $e^x$: sağdaki kazanır. Eğik asimptot polinom bölmesiyle.</p></div>
+        <div><p>$\tfrac{2x^2 + 3x - 1}{x + 1} = 2x + 1 - \tfrac{2}{x + 1}$</p></div></div>
+    <div class="b-rueck"><div><h4>BİR NOKTADAKİ LİMİT</h4><p>Her $\varepsilon > 0$ için bir $\delta > 0$. Tek yönlü, h yöntemi, limit kuralları.</p></div>
+        <div><p>$\lim\limits_{x \to 0} \tfrac{\sqrt{x + 4} - 2}{x} = \tfrac14$</p></div></div>
+    <div class="b-rueck"><div><h4>SÜREKLİLİK</h4><p>$\lim\limits_{x \to x_0} f(x) = f(x_0)$. Süreksiz: sıçrama, kutup, kaldırılabilir delik.</p></div>
+        <div><p>Birleşme noktası 1'de $x^2 + 1$ ve $ax - 1$: $a = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>ARALIKLAR</h4><p>$[a, b]$, $(a, b)$, $[a, \infty)$, $\mathbb{R} \setminus \{0\}$. Sürekli fonksiyonlar için ara değer teoremi.</p></div>
+        <div><p>$\ln(x + 1)$'in $T$'si: $(-1, \infty)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="2" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to \infty} \tfrac{2x^2 - 5}{x^2 + 1}$ limitini bul.</p><div class="b-sol"><p>$\tfrac21 = 2$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to 2} \tfrac{x^3 - 8}{x - 2}$ limitini bul.</p><div class="b-sol"><p>$x^2 + 2x + 4 \to 12$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = \tfrac{|x|}{x}$ fonksiyonunun 0'da …</p><div class="b-mc"><button>limiti 0'dır.</button><button>limiti 1'dir.</button><button>limiti yoktur.</button></div><div class="b-sol"><p>Soldan −1, sağdan 1.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="14,14" data-tol="0.01" data-ph="x ="><p class="b-q-text">Hangi $x$'ten itibaren $\tfrac{2}{x^2} < 0{,}01$ olur (virgülden sonra iki basamak)?</p><div class="b-sol"><p>$\sqrt{200} \approx 14{,}14$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">$0 \leq x \leq 2$ için $f(x) = x^2 + 1$ ve $x > 2$ için $f(x) = bx - 1$. $f$ hangi $b$ için 2'de süreklidir?</p><div class="b-sol"><p>$5 = 2b - 1$</p></div></div>
+            <div class="b-q" data-ans="100" data-ph="Avro"><p class="b-q-text">18. alıştırmadaki elektrik tarifesi: Sabit ücret ne kadar olmalı?</p><div class="b-sol"><p>$400 = G + 300$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-grenzwerte-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SONSUZDA LİMİTLER</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-grenzwert-stelle.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BİR NOKTADAKİ LİMİT</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-stetigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SÜREKLİLİK</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-tr/gy11lk.js"></script>
+</body>
+</html>

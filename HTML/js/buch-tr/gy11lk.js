@@ -44,6 +44,10 @@ window.BuchTR && BuchTR.add('gy11lk', {
         'Tafeln „Classic“ $e_1$': '“Classic” tabletler $e_1$', 'Boxen „Mix“ $e_2$': '“Mix” kutular $e_2$',
         'Gozinto-Graph: drei Rohstoffe, zwei Zwischenprodukte, zwei Endprodukte, an den Pfeilen die benötigten Mengen': 'Gozinto grafı: üç hammadde, iki ara ürün, iki son ürün, okların üzerinde gereken miktarlar',
         // book tr-22 mathegy11lk-tr:
+        'Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz': 'Kapak resmi: teğetiyle bir eğri, bir noktanın etrafındaki epsilon-delta şeridi ve örümcek ağı biçiminde bir sabit nokta yinelemesi',
+        // epsdelta (lb1-1): Streifen = şerit, Behauptung = iddia
+        'Streifenbreite $\\varepsilon$': 'Şerit genişliği $\\varepsilon$',
+        'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': 'Limitin etrafında epsilon genişliğinde yatay bir şerit ve noktanın etrafında delta genişliğinde dikey bir şerit olan grafik',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -84,6 +88,13 @@ window.BuchTR && BuchTR.add('gy11lk', {
         ['In einem Schritt: $C = A \\cdot B = ', 'Tek adımda: $C = A \\cdot B = '], ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ son ürün başına hammadde ihtiyacını verir ve $C \\cdot \\vec{e} = '],
         ['Zwischenprodukte: $\\vec{z} = B \\cdot \\vec{e} = ', 'Ara ürünler: $\\vec{a} = B \\cdot \\vec{e} = '], ['Rohstoffe: $\\vec{r} = A \\cdot \\vec{z} = ', 'Hammaddeler: $\\vec{h} = A \\cdot \\vec{a} = '],
         // book tr-22 mathegy11lk-tr:
+        // epsdelta ("Orange: alle $y$ mit …" and "Blau: Für alle $x \neq …$ mit …" have their rules below)
+        ['$, Behauptung: $', '$, iddia: $'], [' (exakt: $', ' (tam değer: $'],
+        ['\\text{ rechts, } ', '\\text{ sağda, } '], ['\\text{ links, also } ', '\\text{ solda, yani } '],
+        ['. Mach $\\varepsilon$ kleiner: Es gibt immer noch ein $\\delta > 0$. Genau das heißt „Grenzwert“.', ". $\\varepsilon$'u küçült: Yine de bir $\\delta > 0$ vardır. “Limit” tam olarak bu demektir."],
+        ['Kein $\\delta$ passt:', 'Hiçbir $\\delta$ uymaz:'],
+        ['So nah man der 0 von links auch kommt, dort ist $f(x) = -1$, also mindestens 2 vom behaupteten Grenzwert entfernt. Für $\\varepsilon < 2$ scheitert jede Wahl. Die Funktion hat bei 0 keinen Grenzwert, nur einseitige.',
+    "0'a soldan ne kadar yaklaşılırsa yaklaşılsın orada $f(x) = -1$, yani iddia edilen limitten en az 2 uzakta. $\\varepsilon < 2$ için her seçim başarısız olur. Fonksiyonun 0'da limiti yok, yalnızca tek yönlü limitleri var."],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -102,5 +113,10 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // verflechtung: the node names R1, Z1, E1 → H1 (hammadde), A1 (ara ürün), S1 (son ürün), as on the page of tr-5 (sozluk tr-1: R1–R3 → H1–H3)
         [/(<text class="lk-gz-name"[^>]*>)([RZE])(\d)<\/text>/g, (m, t, l, d) => t + ({ R: 'H', Z: 'A', E: 'S' })[l] + d + '</text>'],
         // book tr-22 mathegy11lk-tr:
+        // epsdelta: "Orange: alle $y$ mit $|y - 1| < \varepsilon = 0{,}5$." → "Turuncu: $|y - 1| < … $ olan tüm $y$ değerleri."
+        [/\. Orange: alle \$y\$ mit (\$\|y - [^$]*\$)\./g, (m, c) => '. Turuncu: ' + c + ' olan tüm $y$ değerleri.'],
+        // epsdelta: "Blau: Für alle $x \neq 1$ mit $|x - 1| < \delta$ liegt $f(x)$ im orangen Streifen. Das größte passende $\delta$ ist hier etwa"
+        [/Blau: Für alle (\$x \\neq [^$]*\$) mit (\$\|x - [^$]*\| < \\delta\$) liegt \$f\(x\)\$ im orangen Streifen\. Das größte passende \$\\delta\$ ist hier etwa /g,
+    (m, a, b) => 'Mavi: ' + b + ' olan tüm ' + a + ' için $f(x)$ turuncu şeridin içinde. Uygun en büyük $\\delta$ burada yaklaşık '],
     ]
 });
