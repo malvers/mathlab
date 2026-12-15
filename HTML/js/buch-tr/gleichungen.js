@@ -73,6 +73,9 @@ window.BuchTR && BuchTR.add('gleichungen', {
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
         // book tr-16 mathe7-tr:
+        // prisma6 of gy6.js on pages that also load this module: the tr-1 rule above has already turned its "$O = " into "$A = ",
+        // so the gy6 phrase 'Oberfläche $O = 2 \cdot G + M ' no longer matched; give it its German back (the phrases run after the rules)
+        [/Oberfläche \$A = 2 \\cdot G \+ M /g, 'Oberfläche $$O = 2 \\cdot G + M '],
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
     ]

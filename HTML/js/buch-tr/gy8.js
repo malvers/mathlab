@@ -263,6 +263,10 @@ window.BuchTR && BuchTR.add('gy8', {
         [/(\d+) Bilder\b/g, '$1 çıkartma'], [/title="Bild (\d+)"/g, 'title="Çıkartma $1"'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
+        // termbaum8 on pages that load gy7.js before gy8.js (mathe7, mathe8, mathe9): the gy7 tr0 rule has already written
+        // "(x + 6) \div 2" into the plain text of the term buttons and the picture label; there it is ÷, as the gy8 tr0 rules write it
+        [/(<button type="button" data-v="[a-z]">[^<$]*\)) \\div (?=\d)/g, '$1 ÷ '],
+        [/(aria-label="[^"<$]*\)) \\div (?=\d[^"<$]* ifadesinin işlem ağacı")/g, '$1 ÷ '],
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
         // book tr-19 mathe10-tr:

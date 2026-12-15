@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik OS 7 · Bölüm 2 · Olasılık ve istatistiğin temelleri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Rastgele deneyler, çıktılar ve olaylar, sıklıklar ve simülasyon, olasılık, istatistikleri eleştirel okumak. Bölüm 2, etkileşimli ders kitabı Matematik · Oberschule 7: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · OBERSCHULE 7</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2 · ÖĞRENME ALANI 2 · KASIM</p>
+            <h1>Olasılık ve istatistiğin temelleri</h1>
+            <p class="b-hero-lead">Yarın %70 olasılıkla yağmur yağacak. Penaltıda bir profesyonel yaklaşık dört atışın üçünde gol atar. Gazetede ise bir sütun, aslında neredeyse hiç büyümediği hâlde büyür.
+                Bu bölümde <b>rastgele deneyleri</b> tam olarak betimleyecek, <b>sıklıkları</b> sayacak, bilgisayarla simülasyon yapacak,
+                <b>olasılıkları</b> tahmin edecek ve grafikleri <b>eleştirel</b> okuyacaksın.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">2 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="gluecksrad8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>rastgele deneyleri <b>çıktı</b>, <b>örnek uzay</b> ve <b>olay</b> ile betimlemek</li>
+                <li>verileri <b>ham veri listesine</b> ve <b>çeteleye</b> kaydetmek, mutlak ve göreli sıklıkları hesaplamak, <b>simülasyon yapmak</b></li>
+                <li><b>olasılıkları</b> tahmin etmek, çıktılar eş olasılıklıysa hesaplamak</li>
+                <li>bir grafiğin gerçeği ne zaman <b>çarpıttığını</b> fark etmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="6" data-ph="Adet"><p class="b-q-text">Bir zar atışının kaç olası çıktısı vardır?</p><div class="b-sol"><p>1, 2, 3, 4, 5, 6</p></div></div>
+            <div class="b-q" data-ans="0,3" data-ph="Ondalık gösterim"><p class="b-q-text">50'de 15 ondalık gösterimle?</p><div class="b-sol"><p>$\tfrac{15}{50} = \tfrac{3}{10}$</p></div></div>
+            <div class="b-q" data-ans="40" data-ph="%"><p class="b-q-text">$\tfrac{2}{5}$ yüzde kaçtır?</p><div class="b-sol"><p>$\tfrac{40}{100}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">RASTGELE Mİ, DEĞİL Mİ?</div>
+            <div class="b-text"><p>Olaylar toplayın: zar atmak, bir piyango bileti çekmek, ışık düğmesine basmak, yeni bir sınıf arkadaşının doğum günü, otobüsün gecikmesi.</p>
+                <ul><li>Hangilerinde sonuç önceden bilinmez? Hangi çıktılar mümkündür?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">LEGO PARÇASI</div>
+            <div class="b-text"><p>🧱 Bir Lego parçasını 100 kez atın. Parça altı yüzünden birinin üstüne düşebilir.</p>
+                <ul><li>Bir çetele tutun. Parça her yüzün üstüne eşit sıklıkta mı düşüyor? 1000 atış için ne tahmin ediyorsunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">GRAFİK DEDEKTİFLERİ</div>
+            <div class="b-text"><p>Gazetelerde ve reklamlarda grafikler arayın.</p>
+                <ul><li>Her eksen 0'dan mı başlıyor? Farklar olduğundan büyük ya da küçük mü görünüyor?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Rastgele deneyler" data-toc-k="1" data-toc-short="1 Rastgelelik">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Rastgele deneyler, çıktılar, olaylar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir <b>rastgele deneyin</b> birden çok olası çıktısı vardır ve hangisinin gerçekleşeceği önceden bilinmez. Zar atmak bir rastgele deneydir, ışık düğmesine basmak değildir.
+                Ortaya çıkabilecek her şey bir küme olarak yazılır.</p></div></div>
+            <div class="b-text"><p>Tüm olası çıktıların kümesine <b>örnek uzay</b> $\Omega$ (omega) denir. Zarda $\Omega = \{1, 2, 3, 4, 5, 6\}$'dır.
+                Bazı çıktılar bir araya getirilirse bir <b>olay</b> $E$ oluşur, örneğin “çift sayı”: $E = \{2, 4, 6\}$.</p>
+                <p>Tüm çıktıların eş olasılıklı olması gerekmez. Bir madeni para neredeyse eşit sıklıkta tura ve yazı gelir; bir Lego parçası ise geniş yüzünün üstüne dar yüzünden çok daha sık düşer.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · RASTGELE DENEY</div>
+                <div class="b-text">
+                    <p><b>Rastgele deney:</b> birden çok olası çıktı vardır, sonuç önceden bilinmez</p>
+                    <p><b>Örnek uzay</b> $\Omega$: tüm olası çıktılar · <b>olay</b> $E$: $\Omega$'nın bir alt kümesi</p>
+                    <p><b>Laplace deneyi (eş olasılıklı deney):</b> tüm çıktılar eş olasılıklıdır, örneğin hilesiz bir zar</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tümleyen olay:</b> “tek sayı”, “çift sayı” olayının tümleyenidir. İkisi birlikte $\Omega$'yı oluşturur.</p>
+            <p class="b-note"><b>Pierre-Simon Laplace</b> (1749–1827), eş olasılıklı durumlarda olasılığı, istenen durumların payı olarak tanımladı.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÇARKIFELEK</div>
+        <p class="b-help" style="margin:0 0 12px">Dilimlere dokun: Bir olay oluştururlar. Çarkı çevir ve say. “Farklı büyüklükte” seçeneğine geç: O zaman artık bir Laplace deneyi değildir.</p>
+        <div data-widget="gluecksrad8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÖRNEK UZAY</div>
+            <div class="b-text"><p>Bir madeni para iki kez atılıyor. $\Omega$'yı ve “tam bir kez tura” olayını yaz.</p></div>
+            <div class="b-sol"><p>$\Omega = \{TT, TY, YT, YY\}$, $E = \{TY, YT\}$ (T tura, Y yazı)</p>
+                <p><span class="b-res">4 çıktı, bunların 2'si E'ye ait</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · LAPLACE DENEYİ Mİ?</div>
+            <div class="b-text"><p>a) hilesiz zar &nbsp; b) raptiye: sırt üstü ya da yan &nbsp; c) 100 aynı bilet bulunan bir torbadan bilet çekmek</p></div>
+            <div class="b-sol"><p>a) evet &nbsp; b) hayır, biçimi simetrik değil &nbsp; c) evet, her biletin şansı aynı</p>
+                <p><span class="b-res">a ve c Laplace deneyidir</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bu bir rastgele deney mi? a) karıştırılmış bir desteden kart çekmek &nbsp; b) $3 \cdot 4$'ü hesaplamak &nbsp; c) bir çarkıfeleği çevirmek &nbsp; d) saate bakmak</p></div>
+            <div class="b-sol"><p>a) evet &nbsp; b) hayır &nbsp; c) evet &nbsp; d) hayır</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Zar: Küme olarak yaz. a) asal sayı &nbsp; b) 4'ten büyük &nbsp; c) 3'e bölünebilen &nbsp; d) 7'den küçük</p></div>
+            <div class="b-sol"><p>a) $\{2, 3, 5\}$ &nbsp; b) $\{5, 6\}$ &nbsp; c) $\{3, 6\}$ &nbsp; d) $\{1, 2, 3, 4, 5, 6\} = \Omega$, kesin olay</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir torbada 3 kırmızı, 2 yeşil ve 1 sarı top var. Bir top çekiliyor. $\Omega$'yı yaz. “Kırmızı”, “yeşil”, “sarı” çıktıları eş olasılıklı mı?</p></div>
+            <div class="b-sol"><p>$\Omega = \{\text{kırmızı}, \text{yeşil}, \text{sarı}\}$. Hayır: Kırmızının olasılığı sarınınkinin üç katıdır. 6 top numaralandırılırsa 6 çıktılı bir Laplace deneyi olur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Biri kırmızı, biri mavi iki zar atılıyor. $\Omega$'nın kaç çıktısı vardır? Bunların kaçı “çift” (iki zar aynı) olayına aittir?</p></div>
+            <div class="b-sol"><p>$6 \cdot 6 = 36$ çıktı. Çift: (1, 1), (2, 2), …, (6, 6), yani 6.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">İki para atışı: $\Omega$'nın kaç çıktısı vardır?</p><div class="b-sol"><p>TT, TY, YT, YY</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Adet"><p class="b-q-text">Zar: “Asal sayı” olayının kaç çıktısı vardır?</p><div class="b-sol"><p>2, 3, 5</p></div></div>
+        <div class="b-q" data-ans="36" data-ph="Adet"><p class="b-q-text">İki zar: çıktıların sayısı?</p><div class="b-sol"><p>$6 \cdot 6 = 36$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Sıklıklar ve simülasyon" data-toc-k="2" data-toc-short="2 Sıklık">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Sıklıklar ve simülasyon</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir deneyi çok kez tekrarlayan, çıktıları sırasıyla yazar: Bu <b>ham veri listesidir</b>, örneğin 3, 6, 1, 1, 4, …
+                Bir <b>çetelede</b> ya da tabloda daha kolay görülür.</p></div></div>
+            <div class="b-text"><p><b>Mutlak sıklık</b>, bir çıktının kaç kez geldiğini söyler. <b>Göreli sıklık</b> ise tüm denemeler içindeki paydır. Farklı uzunluktaki deneme dizilerini ancak o karşılaştırılabilir kılar.</p>
+                <p>1000 kez kendin zar atmak yerine deneyin <b>simülasyonunu</b> yapabilirsin: Hesap makineleri ve bilgisayarlar rastgele sayılar üretir. Bir elektronik tabloda <b>=RASTGELEARADA(1;6)</b> bir zar sayısı verir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SIKLIKLAR</div>
+                <div class="b-text">
+                    <p><b>mutlak sıklık</b> $H$: bir çıktının kaç kez gerçekleştiği</p>
+                    <p><b>göreli sıklık</b> $h = \dfrac{H}{n}$ ($n$ = deneme sayısı) · hepsinin toplamı $1 = \%100$</p>
+                    <p><b>Simülasyon:</b> bir rastgele deneyi rastgele sayılarla canlandırmak</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hesap makinesi:</b> Birçok hesap makinesinde rastgele sayılar için “Ran#” ya da “RanInt” tuşu vardır.</p>
+            <p class="b-note"><b>Çok sayıda deneme:</b> Uzun deneme dizilerinde göreli sıklıklar giderek daha az dalgalanır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · SİMÜLASYON</div>
+        <p class="b-help" style="margin:0 0 12px">Bilgisayara 10 ya da 100 kez attır. Göreli sıklıkları kesikli çizgiyle karşılaştır.</p>
+        <div data-widget="zufall6"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · HAM VERİ LİSTESİNDEN TABLOYA</div>
+            <div class="b-text"><p>20 atışın ham veri listesi: 3, 6, 1, 1, 4, 2, 6, 5, 3, 6, 2, 4, 6, 1, 5, 3, 6, 2, 4, 6. 6 kaç kez geldi?</p></div>
+            <div class="b-sol"><p>6, 6 kez geldi. Göreli sıklık $\tfrac{6}{20} = 0{,}3 = \%30$; $\tfrac16$'dan belirgin biçimde fazla, ama 20 atış azdır.</p>
+                <p><span class="b-res">H = 6, h = %30</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · İKİ DİZİYİ KARŞILAŞTIRMAK</div>
+            <div class="b-text"><p>A grubu: raptiyenin 80 atışında 52 kez sırt üstü. B grubu: 200 atışta 120 kez sırt üstü. Sonuçlar birbirine uyuyor mu?</p></div>
+            <div class="b-sol"><p>A: $\tfrac{52}{80} = 0{,}65$, B: $\tfrac{120}{200} = 0{,}6$. İkisi birbirine yakın.</p>
+                <p><span class="b-res">%65 ve %60</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Örnek 3'teki ham veri listesinde tüm sayıları say ve bir sıklık tablosu hazırla. Kontrol et: Mutlak sıklıkların toplamı 20 mi?</p></div>
+            <div class="b-sol"><p>1: 3 · 2: 3 · 3: 3 · 4: 3 · 5: 2 · 6: 6. Toplam 20 ✓</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir Lego parçası 250 atışta 115 kez geniş yüzünün üstüne düştü. Göreli sıklığı kesir, ondalık gösterim ve yüzde olarak yaz.</p></div>
+            <div class="b-sol"><p>$\tfrac{115}{250} = \tfrac{23}{50} = 0{,}46 = \%46$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Örnek 4'teki dizileri birleştir. “Sırt üstü” için toplam göreli sıklık nedir?</p></div>
+            <div class="b-sol"><p>$\tfrac{52 + 120}{80 + 200} = \tfrac{172}{280} \approx 0{,}614 \approx \%61$. %65 ile %60'ın ortalamasını alma!</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>1'den 6'ya kadar rastgele sayılarla a) bir madeni para atışının &nbsp; b) yarısı kırmızı, üçte biri mavi, altıda biri yeşil olan bir çarkıfeleğin simülasyonunu nasıl yaparsın?</p></div>
+            <div class="b-sol"><p>a) 1, 2, 3 → tura; 4, 5, 6 → yazı. &nbsp; b) 1, 2, 3 → kırmızı; 4, 5 → mavi; 6 → yeşil.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Etkileşimli bölümle art arda üç kez 100 atışın simülasyonunu yap. 6'nın göreli sıklığı ne kadar dalgalanıyor? 10.000 atışta ne bekliyorsun?</p></div>
+            <div class="b-sol"><p>100 atışta çoğunlukla yaklaşık %10 ile %24 arasındadır. 10.000 atışta çok daha az dalgalanır ve $\tfrac16 \approx \%16{,}7$'ye çok yakındır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,46" data-ph="Ondalık gösterim"><p class="b-q-text">250'de 115 göreli sıklık olarak (ondalık gösterim)?</p><div class="b-sol"><p>$115 \div 250 = 0{,}46$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="%"><p class="b-q-text">20 atışta 6 kez 6: göreli sıklık yüzde kaç?</p><div class="b-sol"><p>$\tfrac{6}{20} = 0{,}3$</p></div></div>
+        <div class="b-q" data-ans="65" data-ph="%"><p class="b-q-text">80'de 52 yüzde kaçtır?</p><div class="b-sol"><p>$\tfrac{52}{80} = 0{,}65$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Olasılık ve istatistiği eleştirel okumak" data-toc-k="3" data-toc-short="3 Eleştirel">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Olasılık ve istatistiği eleştirel okumak</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Hilesiz bir zarda her sayı eşit şansa sahiptir. Şöyle deriz: 6 gelme <b>olasılığı</b> $\tfrac16$'dır.
+                Bir Lego parçasında bu hesaplanamaz, ama tahmin edilebilir: Çok sayıda atıştan sonraki göreli sıklık iyi bir <b>tahmini değerdir</b>.</p></div></div>
+            <div class="b-text"><p>Bir <b>Laplace deneyinde</b> sayarız: olasılık = istenen çıktıların sayısı bölü tüm çıktıların sayısı. Aksi hâlde uzun bir deneme dizisinin göreli sıklığıyla tahmin ederiz.</p>
+                <p>Grafikler de yanıltabilir. Eksen 0'dan başlamazsa küçük farklar devasa görünür. Bir resim hem yükseklikte <b>hem de</b> genişlikte büyürse sayının gösterdiğinden çok daha büyük görünür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · OLASILIK</div>
+                <div class="b-text">
+                    <p><b>Laplace:</b> $P(E) = \dfrac{\text{istenen çıktıların sayısı}}{\text{tüm çıktıların sayısı}}$</p>
+                    <p><b>Aksi hâlde:</b> çok sayıda denemenin göreli sıklığı tahmini değer olarak · $0 \le P(E) \le 1$</p>
+                    <p><b>Grafikleri kontrol et:</b> Eksen nereden başlıyor? Ölçek eşit aralıklı mı? Bir resim iki yönde mi büyüyor?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>İmkânsız ve kesin:</b> “7 atmak” olayının olasılığı 0, “en çok 6 atmak” olayının olasılığı 1'dir.</p>
+            <p class="b-note"><b>Medya:</b> Bir grafik gerçeği hiçbir zaman tam olarak yansıtmaz. Her zaman onu kimin ve neden hazırladığını sor.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · EKSEN HİLESİ</div>
+        <p class="b-help" style="margin:0 0 12px">Eksenin başlangıcını 0'a kaydır ve geri al: İzlenim nasıl değişiyor? “Sütun yerine resim” seçeneğine de geç.</p>
+        <div data-widget="achsentrick"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · LAPLACE</div>
+            <div class="b-text"><p>Hilesiz bir zarda 4'ten büyük bir sayı gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>İstenen: 5 ve 6, yani 6'da 2.</p>
+                <p><span class="b-res">$P = \tfrac{2}{6} = \tfrac13 \approx \%33$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · KESİK EKSEN</div>
+            <div class="b-text"><p>A firması 520 bisiklet, B firması 500 bisiklet satıyor. Grafikte eksen 480'den başlıyor. A'nın sütunu ne kadar büyük görünür?</p></div>
+            <div class="b-sol"><p>Görünen kısımlar 40 ve 20; A'nın sütunu iki kat yüksek görünür. Gerçekte yalnızca $\tfrac{20}{500} = \%4$ fazladır.</p>
+                <p><span class="b-res">iki kat büyük görünür, %4 büyüktür</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hilesiz zar: Şu olayların olasılığını hesapla: a) çift sayı &nbsp; b) 1 ya da 2 &nbsp; c) 6 gelmemesi &nbsp; d) 7 gelmesi</p></div>
+            <div class="b-sol"><p>a) $\tfrac12$ &nbsp; b) $\tfrac13$ &nbsp; c) $\tfrac56$ &nbsp; d) 0</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir piyango torbasında 200 bilet var, bunların 30'u ikramiye kazanıyor. İkramiye kazanma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$\tfrac{30}{200} = 0{,}15 = \%15$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir Lego parçası 1000 atışta 462 kez geniş yüzünün üstüne düştü. Olasılığı tahmin et. 50 atışta geniş yüzü kaç kez bekliyorsun?</p></div>
+            <div class="b-sol"><p>$P \approx 0{,}46$. 50 atışta yaklaşık 23 kez.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir gazete bir derneğin üye sayılarını gösteriyor: 2024'te 300, 2025'te 330. Eksen 290'dan başlıyor. İkinci sütun birincisine göre ne kadar yüksek görünüyor, gerçekte yüzde kaç daha fazla üye var?</p></div>
+            <div class="b-sol"><p>Görünen 10 ve 40: dört kat yüksek. Gerçekte $\tfrac{30}{300} = \%10$ fazla.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir broşürde ciro, para çuvallarıyla gösterilmiş. Ciro iki katına çıkmış ve ikinci çuval iki kat yüksek ve iki kat geniş çizilmiş. Ne kadar büyük görünür?</p></div>
+            <div class="b-sol"><p>Alan $2 \cdot 2 = 4$ kat büyüktür. Ciro yalnızca iki katına çıktığı hâlde çuval dört kat büyük görünür.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1/3" data-ph="Kesir"><p class="b-q-text">Hilesiz zar: 4'ten büyük bir sayı gelme olasılığı?</p><div class="b-sol"><p>$\tfrac{2}{6} = \tfrac13$</p></div></div>
+        <div class="b-q" data-ans="15" data-ph="%"><p class="b-q-text">200 biletin 30'u ikramiyeli: kazanma olasılığı yüzde kaç?</p><div class="b-sol"><p>$\tfrac{30}{200} = 0{,}15$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="%"><p class="b-q-text">500 yerine 520: yüzde kaç fazla?</p><div class="b-sol"><p>$\tfrac{20}{500} = 0{,}04$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>MATEMATİK sözcüğünün harflerinden biri rastgele çekiliyor. A çekme olasılığı nedir? Bir ünlü harf çekme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>9 harf, 2 kez A: $\tfrac{2}{9}$. Ünlüler A, E, A, İ: $\tfrac{4}{9}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hava durumu raporu diyor ki: “Yağış olasılığı %70.” Hava kuru kalıyor. Tahmin yanlış mıydı?</p></div>
+            <div class="b-sol"><p>Mutlaka değil. %70 şu demektir: Böyle 10 günün yaklaşık 7'sinde yağmur yağar, diğer 3'ünde hava kuru kalır. Tahminin iyi olup olmadığı ancak çok sayıda günde görülür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>İki zar: Hangi toplam en olasıdır? 36 çıktıyla gerekçelendir ve olasılığını yaz.</p></div>
+            <div class="b-sol"><p>7: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), yani $\tfrac{6}{36} = \tfrac16$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: İstatistikle nasıl yalan söylenir" data-toc-k="X" data-toc-short="İstatistik">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">MEDYA</span></div>
+    <h2>İstatistikle nasıl yalan söylenir</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1954'te Amerikalı gazeteci <b>Darrell Huff</b>, cüretkâr bir adı olan ince bir kitap yazdı: “How to Lie with Statistics” (İstatistikle nasıl yalan söylenir). Kitapta doğru sayılarla nasıl yanlış bir izlenim yaratıldığını gösterdi.</p>
+            <p>Kitaptaki iki hileyi artık biliyorsun: ekseni 0'dan başlamayan “Gee-Whiz grafiği” ve iki yönde büyüyen resim. Huff her zaman şunları sormak gerektiğini de açıkladı:
+                Kim saydı? Kaç kişiye soruldu? Grafikte ne eksik?</p>
+            <p>Kitap, bugüne kadar en çok satan istatistik kitaplarından biri oldu. Amacı yalan söylemeyi öğretmek değil, yalanı <b>fark etmeyi</b> öğretmekti.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Darrell Huff, “How to Lie with Statistics”, çizimler: Irving Geis, New York 1954.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>RASTGELE DENEY</h4><p>örnek uzay $\Omega$, olay $E$</p></div>
+        <div><p>$\Omega = \{1, \ldots, 6\}$, $E = \{2, 4, 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>SIKLIKLAR</h4><p>mutlak $H$, göreli $h = H \div n$</p></div>
+        <div><p>$\tfrac{6}{20} = \%30$</p></div></div>
+    <div class="b-rueck"><div><h4>SİMÜLASYON</h4><p>rastgele sayılar deneyi canlandırır</p></div>
+        <div><p>1–3 tura, 4–6 yazı</p></div></div>
+    <div class="b-rueck"><div><h4>OLASILIK</h4><p>Laplace: istenenler bölü tümü · aksi hâlde tahmin</p></div>
+        <div><p>$P(\text{4'ten büyük}) = \tfrac13$</p></div></div>
+    <div class="b-rueck"><div><h4>ELEŞTİREL OKUMAK</h4><p>Eksen 0'dan mı başlıyor? Resim iki yönde mi büyüyor?</p></div>
+        <div><p>500 yerine 520: yalnızca %4 fazla</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/2" data-ph="Kesir"><p class="b-q-text">Hilesiz zar: çift sayı gelme olasılığı?</p><div class="b-sol"><p>$\tfrac36 = \tfrac12$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="Adet"><p class="b-q-text">İki zar: Kaç çıktı çifttir (iki zar aynı)?</p><div class="b-sol"><p>(1, 1)'den (6, 6)'ya</p></div></div>
+            <div class="b-q" data-ans="0,6" data-ph="Ondalık gösterim"><p class="b-q-text">200'de 120 göreli sıklık olarak?</p><div class="b-sol"><p>$120 \div 200 = 0{,}6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DÜŞÜN</div>
+            <div class="b-q" data-ans="5/6" data-ph="Kesir"><p class="b-q-text">Hilesiz zar: “6 gelmemesi” olasılığı?</p><div class="b-sol"><p>$\tfrac56$</p></div></div>
+            <div class="b-q" data-ans="23" data-ph="Adet"><p class="b-q-text">$P \approx 0{,}46$: 50 atışta yaklaşık kaç kez?</p><div class="b-sol"><p>$50 \cdot 0{,}46 = 23$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="%"><p class="b-q-text">300 yerine 330 üye: yüzde kaç fazla?</p><div class="b-sol"><p>$\tfrac{30}{300} = 0{,}1$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Bilyeleri bırak ve say</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">İki özel zarla kim kazanır?</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Oberschule 7. sınıf, Realschule yolu · Saksonya Oberschule matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir. Emoji: Apple, iamcal'in emoji-data'sı aracılığıyla.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy6.js"></script>
+<script src="../../js/buch-tr/gy6.js"></script>
+<script src="../../js/buch-gy7.js"></script>
+<script src="../../js/buch-tr/gy7.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-tr/gy8.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-daten.js"></script>
+<script src="../../js/buch-tr/daten.js"></script>
+<script src="../../js/buch-finanz.js"></script>
+<script src="../../js/buch-tr/finanz.js"></script>
+<script src="../../js/buch-gleichungen.js"></script>
+<script src="../../js/buch-tr/gleichungen.js"></script>
+<script src="../../js/buch-os6.js"></script>
+<script src="../../js/buch-tr/os6.js"></script>
+<script src="../../js/buch-os7.js"></script>
+<script src="../../js/buch-tr/os7.js"></script>
+</body>
+</html>

@@ -55,6 +55,9 @@ window.BuchTR && BuchTR.add('os6', {
         'Die 36 Ergebnisse zweier Würfel mit ihrer Augensumme': 'İki zarın 36 çıktısı ve zarların toplamı',
         'Säulendiagramm: relative Häufigkeiten der Augensummen': 'Sütun grafiği: zarların toplamlarının göreli sıklıkları',
         // book tr-16 mathe7-tr:
+        // tangramos6 (os6 tr0 belongs to mathe5-tr; what OS 7 needs stands here): the pieces (TANS, lower case as in German;
+        // "Quadrat", "Parallelogramm" are words of gy6.js)
+        'großes Dreieck': 'büyük üçgen', 'mittleres Dreieck': 'orta üçgen', 'kleines Dreieck': 'küçük üçgen',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os6/*)
@@ -79,6 +82,10 @@ window.BuchTR && BuchTR.add('os6', {
         ['Tippe auf ein Feld oder eine Säule. Die gestrichelte Linie zeigt den Anteil der Felder. Die 7 hat die meisten Felder (', 'Bir kareye ya da bir sütuna dokun. Kesikli çizgi, karelerin payını gösterir. En çok karesi olan 7\'dir ('],
         ['), die 2 und die 12 nur eins.', '), 2\'nin ve 12\'nin yalnızca birer karesi var.'],
         // book tr-16 mathe7-tr:
+        // tangramos6 (the list of the pieces of the same size is a rule below)
+        ['Tangram: sieben Teile in einem Quadrat', 'Tangram: bir karenin içinde yedi parça'], ['Anteil am Quadrat: $', 'Karedeki payı: $'],
+        ['Ist das Quadrat 4 cm × 4 cm groß, hat das Teil $', 'Kare 4 cm × 4 cm ise parçanın alanı: $'],
+        ['Tippe auf ein Teil. Alle sieben zusammen ergeben das ganze Quadrat: $', 'Bir parçaya dokun. Yedi parçanın hepsi birlikte karenin tamamını oluşturur: $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -105,5 +112,9 @@ window.BuchTR && BuchTR.add('os6', {
         [/Augensumme <b>(\d+)<\/b>: (\d+)-mal(, relativ \$)?/g, (m, s, k, r) => 'Zarların toplamı <b>' + s + '</b>: ' + k + ' kez' + (r ? ', göreli sıklık $' : '')],
         [/ · im Gitter (\d+) von 36 Feldern, also \$/g, (m, w) => ' · tabloda 36 karenin ' + w + ({ 1: '\'i', 2: '\'si', 3: '\'ü', 4: '\'ü', 5: '\'i', 6: '\'sı' }[w] || '\'i') + ', yani $'],
         // book tr-16 mathe7-tr:
+        // tangramos6: the pieces of the same size, tied to their sentence
+        [/Genauso groß: ([^<]*) \(hell markiert\)\./g, (m, l) => 'Aynı büyüklükte: ' + l.split(', ').map(n => ({ 'großes Dreieck': 'büyük üçgen',
+            'mittleres Dreieck': 'orta üçgen', 'kleines Dreieck': 'küçük üçgen', 'Quadrat': 'kare', 'Parallelogramm': 'paralelkenar' })[n] || n).join(', ') +
+            ' (açık renkle işaretli).'],
     ]
 });

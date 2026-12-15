@@ -716,7 +716,37 @@ place of the placeholder (last row of the two-row coin table, bar label at x 235
 
 ## mathe7-tr (OS 7, block tr-16)
 
-Terms the book adds go here.
+Set by Farabi (tr-16, 15.12.2026). The first Oberschule book: "Oberschule", "Realschule", "Hauptschulabschluss", "Realschulabschluss" stay
+German and are explained once on the start page (Saxon school type, grades 5–10; from grade 7 a Hauptschule and a Realschule track; this book
+follows the Realschule yolu; grade 7 compared with the 7th grade of the ortaokul). Ortaokul notation of mathegy6-tr, percent and solids as
+mathegy7-tr. **tr0 owner of os7** (mathe8, mathe9 may load it): its tr0 lines translate the helpers STOFF (Ahşap, Buz, Alüminyum, Demir,
+Altın; Fichtenholz = Ladin ağacı) and PARK (the tiling names and the angle sums at a vertex); the plain names repeat the gy7 words letter for
+letter, so os7 also works without gy7. Everything else of os7 is in tr-16.
+
+| What | German book | Turkish edition |
+|---|---|---|
+| percent | $W = G \cdot \tfrac{p}{100}$, $p\,\% = \tfrac{W}{G}$, Dreisatz über 1 % | $Y = A \cdot \tfrac{p}{100}$, $\%p = \tfrac{Y}{A}$, $A = Y \cdot \tfrac{100}{p}$ (letters as mathegy7-tr), üçlü kural; bequeme Prozentsätze = kolay yüzdeler, Promille = binde (‰) |
+| increase, decrease | vermehrter / verminderter Grundwert, Faktor, „um 20 %“ / „auf 20 %“ | artırılmış / azaltılmış ana değer, çarpan, “%20 indirildi” / “%20'sine indirildi” |
+| VAT, discounts | MwSt. 19 % / 7 %, netto / brutto, Rabatt, Skonto | KDV (Turkey's %20 named once), KDV'siz / KDV'li fiyat, indirim, peşin ödeme indirimi |
+| interest | Kapital $K$, Zinsen $Z$, Zinssatz $p\,\%$, Zinsjahr 360 Tage | anapara $K$, faiz $Z$ (the letters of the widgets zins and tageszinsos7, said once in lb1-2: *Kapital*, *Zinsen*), faiz oranı $\%p$, faiz yılı 360 gün; Zinseszins = bileşik faiz, Faustregel / 72er-Regel = pratik kural / 72 kuralı |
+| bank words | Tagesgeld, Sparkonto, Girokonto, Dispokredit, auf Raten | günlük faizli hesap, tasarruf hesabı, vadesiz hesap, kredili mevduat, taksitle; spreadsheet formulas keep the comma `=B2*1,03` |
+| frequencies | Urliste, Strichliste, absolute / relative Häufigkeit $H$, $h$, Schätzwert | ham veri listesi, çetele, mutlak / göreli sıklık $H$, $h$ (letters kept), tahmini değer; `=RASTGELEARADA(1;6)` |
+| random experiments | Ergebnis, Ergebnismenge, Ereignis $E$, Laplace-Versuch, Pasch, Kopf / Zahl KZ | as mathegy8-tr: çıktı, örnek uzay $\Omega$, olay $E$, Laplace deneyi (eş olasılıklı deney), çift (iki zar aynı), tura / yazı $\{TT, TY, YT, YY\}$; MATHEMATIK → MATEMATİK (9 letters: $\tfrac29$, $\tfrac49$, a solution only) |
+| quadrants | Quadrant I–IV, „im II. Quadranten“, $P(x \mid y)$ | **bölge**: I. bölge … IV. bölge, “dört bölgeli koordinat sistemi”, also quadrantos7; points $P(3, -2)$, $(0{,}5;\ 0{,}5)$ |
+| laws | Vertauschungs-, Verbindungs-, Verteilungsgesetz, Vorrangregeln, Punkt vor Strich, Zahlenmauer | değişme, birleşme, dağılma özelliği, işlem önceliği, önce çarpma (ve bölme), sayı duvarı; Hankel's Permanenzprinzip = kalıcılık ilkesi |
+| terms, equations | Term, Termwert, Variable, Malpunkt, Äquivalenzumformung, Probe | cebirsel ifade, ifadenin değeri, değişken, çarpma noktası, denk dönüşüm, sağlama; the bar keeps $\mid$: $\mid -7$, $\mid \div 3$ |
+| proportions | Verhältnisgleichung $x : 12 = 3 : 4$, Maßstab 1 : 25 000 | orantı denklemi (içler dışlar çarpımı), the ratio keeps its colon; a division is $x \div 4$; map scale 1 : 25.000 |
+| quadrilaterals | Haus der Vierecke, Trapez (mind. ein Paar paralleler Seiten), Drachenviereck, Planfigur, Konstruktionsbeschreibung, $\overline{AB}$ | dörtgenler evi, yamuk (en az bir çift paralel kenar), ikizkenar yamuk, deltoid, taslak şekil, çizim açıklaması, $[AB]$, $\|AB\|$; the crossing point of the diagonals $K$ |
+| polygons | Winkelsumme, inhaltsgleich, zerlegungsgleich, Hausgiebel, Pick $A = I + \tfrac R2 - 1$ | iç açılar toplamı, alanları eşit, parçalanarak eşit, ev alnı (kalkan), $A = I + \tfrac S2 - 1$ (as mathegy6-tr) |
+| prisms | $G$, $M = u \cdot h$, $O = 2G + M$, $\varrho$, umbauter Raum, Hohlkörper, Liter | $G$, $A_y = \text{Ç} \cdot h$, $A = 2G + A_y$, özkütle $d$ (also dichteos7), yapı hacmi, içi boş cisim, L; Kiefer = çam, Beton = beton |
+| tilings (wb) | Parkett, Parkettierung, parkettieren, Kachel, Schablone, Verschiebung, Drehung | **süsleme** (the MEB word: covering the plane without gaps and overlaps), süsleme yapmak / düzlemi kaplamak, karo, şablon, öteleme, döndürme (also parkettos7, escheros7); 4.8.8 stays; konvex = dışbükey, Alhambra = Elhamra |
+| people, places | Mia, Tom, Lena, Paul, Sara, Lisa, Tim, Jonas; Totes Meer; v. Chr. / n. Chr.; Pappos | Selin, Can, Elif, Emre, Zeynep, Ece, Kerem, Mert (Ali stays); Lut Gölü; MÖ / MS; İskenderiyeli Pappus |
+
+Rules this book put into shared modules (they reach every page that loads them): **gy8** (tr-16) termbaum8 keeps ÷ in its buttons and picture
+label also after the gy7 tr0 rule wrote `\div` there (mathe7, mathe8, mathe9 load both); **gleichungen** (tr-16) prisma6's "Oberfläche $O = …$"
+gets its German back after the global tr-1 rule `$O = ` → `$A = `, so the gy6 phrase matches again; **gy7** (tr-16) eckenwinkel7's button
+"Quadrate" is "Kareler" again after the umstellen7 rule of tr-11 (data-v="4" → Özkütle) had renamed it (this also mends mathegy7-tr wb);
+**os6** (tr-16, tr0 belongs to mathe5-tr) the tangram pieces büyük / orta / küçük üçgen and their sentences.
 
 ## mathe8-tr (OS 8, block tr-17)
 
