@@ -14,6 +14,18 @@ window.BuchTR && BuchTR.add('daten', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs daten/*)
         // book tr-11 mathegy7-tr:
+        // achsentrick (also on the GY 9 pages; Säulendiagramm = sütun grafiği)
+        'Abgeschnittene Achse': 'Kesik eksen', 'Bild statt Balken': 'Sütun yerine resim', 'Achse beginnt bei': 'Eksenin başlangıcı', 'Trick': 'Hile',
+        'Säulendiagramm Mitglieder eines Sportvereins': 'Sütun grafiği: bir spor kulübünün üyeleri',
+        'Die Achse beginnt nicht bei null. Bei Säulen täuscht das immer, denn das Auge vergleicht ihre Höhen. In Liniendiagrammen ist ein späterer Achsenbeginn üblich, dann aber mit deutlichem Bruchzeichen.':
+            'Eksen sıfırdan başlamıyor. Sütunlarda bu her zaman yanıltır, çünkü göz sütunların yüksekliklerini karşılaştırır. Çizgi grafiklerinde eksenin daha geç başlaması olağandır, ama o zaman belirgin bir kırık işaretiyle.',
+        'Achse ab null: Die Höhen sind ehrlich vergleichbar.': 'Eksen sıfırdan başlıyor: Yükseklikler dürüstçe karşılaştırılabilir.',
+        '2020: 100 Mio. €': '2020: 100 milyon €', '2025: 200 Mio. €': '2025: 200 milyon €',
+        'Zwei Geldsymbole, das zweite doppelt so hoch und doppelt so breit': 'İki para simgesi, ikincisi iki kat yüksek ve iki kat geniş',
+        'Der Umsatz hat sich <b>verdoppelt</b>. Das rechte Bild ist doppelt so hoch, aber auch doppelt so breit.':
+            'Ciro <b>iki katına çıktı</b>. Sağdaki resim iki kat yüksek, ama aynı zamanda iki kat geniş.',
+        'Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.':
+            'Göz alanları karşılaştırır: $2 \\cdot 2 = 4$, resim <b>dört kat</b> büyük görünür. Cisim olarak çizilirse $2^3 = 8$ kat bile.',
         // book tr-13 mathegy9-tr:
         // book tr-16 mathe7-tr:
         // book tr-18 mathe9-tr:
@@ -23,6 +35,8 @@ window.BuchTR && BuchTR.add('daten', {
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs daten/*)
         // book tr-11 mathegy7-tr:
+        // achsentrick
+        ['Tatsächlich: $', 'Gerçekte: $'],
         // book tr-13 mathegy9-tr:
         // book tr-16 mathe7-tr:
         // book tr-18 mathe9-tr:
@@ -32,6 +46,11 @@ window.BuchTR && BuchTR.add('daten', {
     rule: [
         // tr0: notation of the module, for every book
         // book tr-11 mathegy7-tr:
+        // achsentrick: "Mitglieder eines Sportvereins. Die letzte Säule <b>wirkt</b> 3,7-mal so hoch wie die erste.", "also ein Plus von 6,1 %"
+        // (no case suffix after the percent: "yani artış: %6,1")
+        [/Mitglieder eines Sportvereins\. Die letzte Säule <b>wirkt<\/b> ([\d,]+)-mal so hoch wie die erste\./g,
+            'Bir spor kulübünün üyeleri. Son sütun ilkinden $1 kat yüksek <b>görünüyor</b>.'],
+        [/\$, also ein Plus von ([\d,]+) %\./g, '$$, yani artış: $1 %.'],
         // book tr-13 mathegy9-tr:
         // book tr-16 mathe7-tr:
         // book tr-18 mathe9-tr:
