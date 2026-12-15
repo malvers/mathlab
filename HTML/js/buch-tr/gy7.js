@@ -332,7 +332,7 @@ window.BuchTR && BuchTR.add('gy7', {
         [/So ist (?:der|das) <b>([^<]+)<\/b> gebaut\./g, (m, s) => '<b>' + ({ 'Tetraeder': 'Tetrahedron', 'Würfel': 'Küp', 'Oktaeder': 'Oktahedron',
             'Dodekaeder': 'Dodekahedron', 'Ikosaeder': 'İkosahedron' }[s] || s) + '</b> böyle oluşur.'],
         [/>Lücke (\d+)°</g, '>Boşluk $1°<'],
-        [/^(\d+) regelmäßige (\d+)-Ecke an einer Ecke$/, (m, n, k) => 'Bir köşede ' + n + ' düzgün ' + ({ 3: 'üçgen', 4: 'dörtgen', 5: 'beşgen', 6: 'altıgen' }[k] || k + '-gen')],
+        [/^(\d+) regelmäßige (\d+)-Ecke an einer Ecke$/, (m, n, k) => 'Bir köşede ' + n + ' ' + ({ 3: 'düzgün üçgen', 4: 'kare', 5: 'düzgün beşgen', 6: 'düzgün altıgen' }[k] || 'düzgün ' + k + '-gen')],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
