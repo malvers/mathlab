@@ -24,6 +24,9 @@ window.BuchTR && BuchTR.add('gy11lk-stoch', {
         'Nagelreihen $n$': 'Çivi sırası $n$', 'nach rechts mit $p$': '$p$ olasılıkla sağa', 'Leeren': 'Boşalt',
         'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Gözlerin göreli sıklıkları ve binom dağılımı karşılaştırması',
         // book tr-22 mathegy11lk-tr:
+        // geburtstag (lb4-1): Geburtstagsproblem = doğum günü problemi
+        'Personen $n$': 'Kişi sayısı $n$', '1000 Klassen simulieren': '1000 sınıf simüle et',
+        'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': 'Kişi sayısına bağlı olarak en az iki ortak doğum günü olasılığı',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -43,6 +46,8 @@ window.BuchTR && BuchTR.add('gy11lk-stoch', {
         ['Galtonbrett mit ', 'Galton tahtası, '], [' Nagelreihen', ' çivi sırası'],
         [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' bilye. Çubuklar: her gözün göreli sıklığı, noktalar: $P(X = k)$, burada $X \\sim B('],
         // book tr-22 mathegy11lk-tr:
+        // geburtstag ("Alle 23 Geburtstage verschieden …" and the simulation sentence have their rules below)
+        ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{en az ikisi aynı}) = 1 - '],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -68,5 +73,9 @@ window.BuchTR && BuchTR.add('gy11lk-stoch', {
         [/Galtonbrett mit (\d+) Nagelreihen/g, 'Galton tahtası, $1 çivi sırası'],
         [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$P\(X = k\)\$ für \$/g, '$1 bilye. Çubuklar: her gözün göreli sıklığı, noktalar: $P(X = k)$, burada $'],
         // book tr-22 mathegy11lk-tr:
+        // geburtstag: "Alle 23 Geburtstage verschieden: $365 · … · 343$ günstige von $365^{23}$ gleich wahrscheinlichen Ergebnissen, also $P(\text{alle verschieden})"
+        [/Alle (\d+) Geburtstage verschieden: (\$[^$]*\$) günstige von (\$365\^\{\d+\}\$) gleich wahrscheinlichen Ergebnissen, also \$P\(\\text\{alle verschieden\}\)/g,
+    (m, n, a, b) => n + ' doğum gününün hepsi farklı: ' + b + ' eşit olasılıklı çıktıdan ' + a + ' tanesi uygun, yani $P(\\text{hepsi farklı})'],
+        [/ In 1000 simulierten Klassen hatten (\S+) einen doppelten Geburtstag\./g, ' Simüle edilen 1000 sınıfın $1 tanesinde ortak bir doğum günü vardı.'],
     ]
 });

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 LK · Bölüm 4.1 · Olasılık ve sayma | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="İstatistiksel, Laplace, Kolmogorov, simülasyon, torba modeli, dal kuralları, dört gözlü tablo, sayma yöntemleri. Bölüm 4.1, etkileşimli ders kitabı Matematik · Gymnasium 11 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 4.1 · ÖĞRENME ALANI 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 4.1 · ÖĞRENME ALANI 4 · NİSAN · MAYIS</p>
+            <h1>Olasılık ve sayma</h1>
+            <p class="b-hero-lead">“Olası” aslında ne demek? Üç cevap öğrenirsin: uzun deney dizileri üzerinden <b>istatistiksel</b> olanı, eşit olasılıklı çıktılar üzerinden
+                <b>Laplace</b>'ın cevabını ve tüm hesap kurallarının ispatlanabildiği üç aksiyom üzerinden <b>Kolmogorov</b>'un cevabını. Sonra çok aşamalı rastgele deneyleri
+                torba, ağaç ve dört gözlü tabloyla parçalarına ayırır ve büyük örnek uzayları <b>faktöriyel</b> ve <b>binom katsayısıyla</b> akıllıca sayarsın.</p>
+            <div class="b-chips"><span class="b-chip">13 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">3 ALIŞTIRMA SAYFASI</span><span class="b-chip">SAYMA</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>istatistiksel</b>, <b>Laplace</b> ve <b>aksiyomatik</b> olasılık kavramını ayırmak ve hesap kurallarını aksiyomlardan ispatlamak</li>
+                <li>rastgele deneyleri <b>simüle etmek</b> ve bir simülasyonun ne kadar doğru olduğunu değerlendirmek</li>
+                <li>çok aşamalı rastgele deneyleri <b>torba modeli</b>, <b>ağaç diyagramı</b> ve <b>dört gözlü tabloyla</b> göstermek ve dal kurallarıyla hesaplamak</li>
+                <li>çıktıları çarpma kuralı, <b>faktöriyel</b> ve <b>binom katsayısıyla</b> saymak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="1/3" data-ph="P ="><p class="b-q-text">Bir zar atılıyor. Üst yüzün 4'ten büyük olma olasılığı nedir?</p><div class="b-sol"><p>Eşit olasılıklı altı çıktıdan ikisi uygun: $\tfrac26 = \tfrac13$ (10. sınıf).</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Bir zar iki kez atılıyor. “En az bir 6” olayının tümleyeni nedir?</p><div class="b-mc"><button>tam olarak bir 6</button><button>hiç 6 yok</button><button>iki tane 6</button></div><div class="b-sol"><p>“En az bir” ancak ve ancak hiç 6 gelmezse yanlıştır.</p></div></div>
+            <div class="b-q" data-ans="0,3" data-ph="Değer"><p class="b-q-text">$\tfrac35 \cdot \tfrac24$ çarpımını ondalık sayı olarak hesapla.</p><div class="b-sol"><p>$\tfrac{6}{20} = 0{,}3$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="P ="><p class="b-q-text">Bir madeni para iki kez atılıyor. İki kez tura gelme olasılığı nedir?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac12 = \tfrac14$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">RAPTİYE</div>
+            <div class="b-text"><p>Bir raptiyeyi (ya da bir şişe kapağını) 50 kez atın ve sırtüstü kaç kez düştüğünü sayın. Tüm grupların sonuçlarını toplayın.</p>
+                <ul><li>Gittikçe daha fazla atışı topladığınızda oran nasıl değişiyor?</li><li>Burada olasılık neden zardaki gibi kolayca hesaplanamaz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İKİ TOP</div>
+            <div class="b-text"><p>Bir torbada üç kırmızı ve iki mavi top var. İki top çekiyorsunuz.</p>
+                <ul><li>“İki farklı renk” olayı, ilk topu geri koyarsanız mı yoksa koymazsanız mı daha olasıdır? Önce tahmin edin, sonra hesaplayın.</li><li>Tüm olasılıkları nasıl düzenli biçimde yazabilirsiniz?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">AYNI DOĞUM GÜNÜ</div>
+            <div class="b-text"><p>Bir odada, iki kişinin aynı gün doğum günü olma olasılığının $\%50$'den büyük olması için kaç kişi olmalı?</p>
+                <ul><li>Önce herkes kendi başına tahmin etsin, sonra karşılaştırın.</li><li>Sınıfınızı kontrol edin. Toplamda kaç doğum günü çifti var?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Olasılık kavramına yaklaşımlar" data-toc-k="1" data-toc-short="1 Yaklaşımlar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Olasılık kavramına yaklaşımlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Zarda herkes hemen söyler: 6 gelme olasılığı $\tfrac16$'dır, çünkü hiçbir yüz ayrıcalıklı değildir. Bir raptiyede
+                bu simetri yoktur. Burada yalnızca denemek yardım eder: Çok sık atılırsa sırtüstü düşmelerin oranı sabit bir değer etrafında oturur. Peki bir olasılık
+                <b>aslında</b> nedir? Matematiğin buna şaşırtıcı derecede kısa bir cevabı var: üç kural.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÜÇ YAKLAŞIM</div>
+                <div class="b-text">
+                    <p><b>İstatistiksel:</b> Bir $E$ olayı $n$ denemede $H_n(E)$ kez gerçekleşirse $h_n(E) = \tfrac{H_n(E)}{n}$ onun <b>göreli sıklığıdır</b>. Büyük $n$ için
+                        kararlı hâle gelir (deneysel büyük sayılar yasası). $P(E)$ için bir <b>tahmin değeridir</b>.</p>
+                    <p><b>Laplace:</b> Bir rastgele deneyin sonlu sayıda, <b>eşit olasılıklı</b> çıktısı varsa $P(E) = \dfrac{|E|}{|\Omega|} = \dfrac{\text{uygun çıktıların sayısı}}{\text{olası çıktıların sayısı}}$ geçerlidir.</p>
+                    <p><b>Kolmogorov (aksiyomatik):</b> Bir olasılık her $E \subseteq \Omega$ olayına şu koşulları sağlayan bir $P(E)$ sayısı eşler:<br>
+                        (K1) $P(E) \ge 0$, (K2) $P(\Omega) = 1$, (K3) $A \cap B = \emptyset$ ise (ayrık olaylar) $P(A \cup B) = P(A) + P(B)$.</p>
+                    <p><b>Sonuçlar:</b> $P(E') = 1 - P(E)$, $P(\emptyset) = 0$ ve <b>toplama kuralı</b> $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tümleyen olayın ispatı:</b> $E$ ve $E'$ ayrıktır ve $E \cup E' = \Omega$'dır. (K3) ve (K2) ile: $P(E) + P(E') = 1$.</p>
+            <p class="b-note"><b>Laplace yalnızca simetride:</b> İki zarın $2, 3, \ldots, 12$ toplamları eşit olasılıklı <b>değildir</b>. Eşit olasılıklı olanlar 36 çifttir: $(1, 1), \ldots, (6, 6)$.</p>
+            <p class="b-note"><b>Kaynak:</b> Andrei N. Kolmogorov: “Grundbegriffe der Wahrscheinlichkeitsrechnung”, Springer, Berlin 1933. Yaklaşık 60 sayfada olasılık hesabını geometri gibi aksiyomlardan kurulan bir kurama dönüştürdü.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BÜYÜK SAYILAR YASASI</div>
+        <p class="b-help" style="margin:0 0 12px">Bir rastgele deney seç ve onu 10, 100 ya da 1000 kez çalıştır. Göreli sıklık başta çok dalgalanır, sonra olasılığa yaklaşır.</p>
+        <div data-widget="simulation"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · İKİ ZAR</div>
+            <div class="b-text"><p>İki zar atılıyor. Toplamın 7 ve toplamın en az 10 olma olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>36 eşit olasılıklı çiftle Laplace modeli. Toplam 7: $(1, 6), (2, 5), \ldots, (6, 1)$, yani 6 çift ve $P = \tfrac{6}{36} = \tfrac16$.</p>
+                <p>Toplam en az 10: Toplam 10'da 3, 11'de 2, 12'de 1 çift var. <span class="b-res">$P = \tfrac{6}{36} = \tfrac16$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · AKSİYOMLARDAN TOPLAMA KURALI</div>
+            <div class="b-text"><p>$P(A \cup B) = P(A) + P(B) - P(A \cap B)$ eşitliğini ispatla ve bununla 32 kartlık bir skat destesinden (Almanya'da yaygın bir kart oyunu) çekilen bir kartın “kupa ya da vale” olma olasılığını hesapla.</p></div>
+            <div class="b-sol"><p>$A \cup B$, ayrık $A$ ve $B \setminus A$ parçalarına; aynı şekilde $B$ de $A \cap B$ ve $B \setminus A$ parçalarına ayrılır. (K3)'e göre $P(A \cup B) = P(A) + P(B \setminus A)$ ve $P(B) = P(A \cap B) + P(B \setminus A)$'dır.
+                $P(B \setminus A) = P(B) - P(A \cap B)$ yerine konunca teorem çıkar.</p>
+                <p>8 kupa, 4 vale, 1 kupa valesi: <span class="b-res">$P = \tfrac{8}{32} + \tfrac{4}{32} - \tfrac{1}{32} = \tfrac{11}{32} \approx 0{,}344$.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir raptiye 400 atışta 248 kez sırtüstü düştü. Bunun olasılığını tahmin et ve burada neden bir Laplace modelinin uymadığını gerekçelendir.</p></div>
+            <div class="b-sol"><p>Tahmin değeri $h_{400} = \tfrac{248}{400} = 0{,}62$'dir. Sırtüstü ve yan düşme simetrik değildir, yani eşit olasılıklı değildir.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İki zar: Bir çift (iki zarın aynı gelmesi) ve en az bir 6 olasılığını hesapla.</p></div>
+            <div class="b-sol"><p>Çift: 36 çiftten 6'sı, $P = \tfrac16$. En az bir 6: tümleyen olay üzerinden $1 - \tfrac{25}{36} = \tfrac{11}{36} \approx 0{,}306$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Aksiyomlarla ispatla: $A \subseteq B$ ise $P(A) \le P(B)$'dir.</p></div>
+            <div class="b-sol"><p>$B = A \cup (B \setminus A)$, parçalar ayrık. (K3)'e göre $P(B) = P(A) + P(B \setminus A)$ ve (K1)'e göre $P(B \setminus A) \ge 0$. Yani $P(B) \ge P(A)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$P(A) = 0{,}5$, $P(B) = 0{,}4$ ve $P(A \cup B) = 0{,}7$ veriliyor. $P(A \cap B)$'yi ve yalnızca $A$'nın gerçekleşme olasılığını hesapla.</p></div>
+            <div class="b-sol"><p>Toplama kuralı: $P(A \cap B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2$. Yalnızca $A$: $P(A \setminus B) = 0{,}5 - 0{,}2 = 0{,}3$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir elektronik tablo $[0, 1)$ aralığından düzgün dağılımlı $z$ rastgele sayıları üretiyor. Bununla bir zar nasıl simüle edilir? Göreli sıklığın, olasılığı $0{,}5$ civarında olan bir olay için
+            çoğunlukla $\pm 0{,}01$ doğrulukla tutması için yaklaşık kaç simülasyon gerekir?</p></div>
+            <div class="b-sol"><p>Zar değeri $\lfloor 6z \rfloor + 1$, örneğin <code>=TAMSAYI(6*S_SAYI_ÜRET())+1</code> ile. Göreli sıklık $P$ etrafında $\sqrt{\tfrac{P(1 - P)}{n}} \le \tfrac{0{,}5}{\sqrt n}$ standart sapmasıyla dalgalanır.
+                Yaklaşık $\%95$ güvenlik için dalgalanmanın iki katı en fazla $0{,}01$ olmalı: $\tfrac{1}{\sqrt n} \le 0{,}01$, yani $n \ge 10.000$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1/9" data-ph="P ="><p class="b-q-text">İki zar: Toplamın 9 olma olasılığı nedir?</p><div class="b-sol"><p>$(3, 6), (4, 5), (5, 4), (6, 3)$: $\tfrac{4}{36} = \tfrac19$</p></div></div>
+        <div class="b-q" data-ans="0,8" data-ph="P ="><p class="b-q-text">$A$ ve $B$ ayrık, $P(A) = 0{,}3$ ve $P(B) = 0{,}5$. $P(A \cup B)$ kaçtır?</p><div class="b-sol"><p>(K3): $0{,}3 + 0{,}5 = 0{,}8$</p></div></div>
+        <div class="b-q" data-ans="0,19" data-ph="h ="><p class="b-q-text">Bir zar 2000 atışta 380 kez 6 geldi. Göreli sıklık nedir?</p><div class="b-sol"><p>$\tfrac{380}{2000} = 0{,}19$; $\tfrac16 \approx 0{,}167$'nin belirgin biçimde üstünde: Zar şüpheli.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Çok aşamalı rastgele deneyler" data-toc-k="2" data-toc-short="2 Çok aşamalı">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Çok aşamalı rastgele deneyler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Üç kırmızı ve iki mavi toplu torbadan iki top çekiliyor. İlk top geri konmazsa ikinci çekiliş için torba değişir.
+                Bir <b>ağaç diyagramı</b> bunu kaydeder: Her aşamada dallanır ve dallara olasılıklar <b>önceki koşullar altında</b> yazılır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DAL KURALLARI VE DÖRT GÖZLÜ TABLO</div>
+                <div class="b-text">
+                    <p><b>1. dal kuralı (çarpma kuralı):</b> Bir dalın olasılığı, dal boyunca olasılıkların çarpımıdır.</p>
+                    <p><b>2. dal kuralı (toplama kuralı):</b> Bir olayın olasılığı, ona ait tüm dalların olasılıklarının toplamıdır.</p>
+                    <p><b>Torba modeli:</b> <b>Geri koyarak</b> çekişte olasılıklar her aşamada aynı kalır, <b>geri koymadan</b> çekişte aşamadan aşamaya değişir.</p>
+                    <p><b>Dört gözlü tablo:</b> $A$ ve $B$ gibi iki özellik için dört gözde $P(A \cap B)$, $P(A \cap B')$, $P(A' \cap B)$, $P(A' \cap B')$,
+                        kenarlarda toplamlar $P(A)$, $P(A')$, $P(B)$, $P(B')$ ve sağ altta $1$ durur.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sağlama:</b> Tüm dal uçlarının olasılıkları toplamı $1$'dir; her düğümden çıkan dalların olasılıkları toplamı da.</p>
+            <p class="b-note"><b>Tümleyen olay dal kazandırır:</b> Dört atışta en az bir 6: $1 - \left(\tfrac56\right)^4 \approx 0{,}518$. Tümleyen olay olmadan 15 dal olurdu.</p>
+            <p class="b-note"><b>Tablo mu, ağaç mı?</b> İkisi de aynı dört kesişim olasılığını içerir. Tablo tüm toplamları bir bakışta, ağaç ise aşamaların sırasını gösterir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · AĞAÇ DİYAGRAMI ATÖLYESİ</div>
+        <p class="b-help" style="margin:0 0 12px">Torbayı ayarla, geri koyarak ya da geri koymadan seç ve dal uçlarına ya da bir olaya tıkla. Dal kuralları birlikte hesaplar.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · GERİ KOYARAK YA DA GERİ KOYMADAN</div>
+            <div class="b-text"><p>Üç kırmızı ve iki mavi toplu torbadan iki top çekiliyor. $P(\text{iki farklı renk})$'i geri koymadan ve geri koyarak hesapla.</p></div>
+            <div class="b-sol"><p>Geri koymadan, $km$ ve $mk$ dalları: $\tfrac35 \cdot \tfrac24 + \tfrac25 \cdot \tfrac34 = \tfrac{6}{20} + \tfrac{6}{20} = \tfrac35 = 0{,}6$.</p>
+                <p>Geri koyarak: $2 \cdot \tfrac35 \cdot \tfrac25 = \tfrac{12}{25} = 0{,}48$. <span class="b-res">Geri koymadan “farklı” daha olasıdır.</span> İlk top sonra torbada eksiktir ve diğer renk göreli olarak daha sık hâle gelir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · DÖRT GÖZLÜ TABLO</div>
+            <div class="b-text"><p>200 öğrenciden 80'i şehir dışında oturuyor ($A$); bunlardan 60'ı otobüsle geliyor ($B$). Diğerlerinden 30'u otobüsle geliyor.
+                Dört gözlü tabloyu oluştur ve rastgele seçilen bir kişi için $P(B)$'yi ve $P(A' \cap B')$'yi bul.</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th></th><th>$B$</th><th>$B'$</th><th>$\Sigma$</th></tr>
+                <tr><th>$A$</th><td>60</td><td>20</td><td>80</td></tr><tr><th>$A'$</th><td>30</td><td>90</td><td>120</td></tr><tr><th>$\Sigma$</th><td>90</td><td>110</td><td>200</td></tr></table></div>
+                <p><span class="b-res">$P(B) = \tfrac{90}{200} = 0{,}45$ ve $P(A' \cap B') = \tfrac{90}{200} = 0{,}45$.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÖRT GÖZLÜ TABLOLARI TAMAMLAMAK</div>
+        <p class="b-help" style="margin:0 0 12px">Üç değer sabit; eksik gözleri satır ve sütun toplamlarıyla tamamla. “Yeni tablo” yeni bir alıştırma üretir.</p>
+        <div data-widget="vierfeld-trainer"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir madeni para ve bir zar atılıyor. Tura ve çift bir sayı gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Tura, çift dalı: $\tfrac12 \cdot \tfrac12 = \tfrac14$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir torbada 4 kırmızı ve 6 beyaz top var. Geri koymadan iki top çekiliyor. $P(\text{iki kırmızı})$'yı ve $P(\text{en az bir beyaz})$'ı hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{10} \cdot \tfrac39 = \tfrac{12}{90} = \tfrac{2}{15} \approx 0{,}133$. En az bir beyaz, tümleyen olaydır: $1 - \tfrac{2}{15} = \tfrac{13}{15} \approx 0{,}867$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>2 kırmızı ve 3 mavi toplu bir torbadan geri koyarak üç kez çekiliyor. Tam olarak iki kırmızı top gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Her biri $\left(\tfrac25\right)^2 \cdot \tfrac35 = \tfrac{12}{125}$ olan üç dal: $kkm$, $kmk$, $mkk$. Toplam $\tfrac{36}{125} = 0{,}288$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$P(A) = 0{,}4$, $P(B) = 0{,}3$ ve $P(A \cap B) = 0{,}1$ ile dört gözlü tabloyu tamamla.</p></div>
+            <div class="b-sol"><p>$P(A \cap B') = 0{,}3$, $P(A' \cap B) = 0{,}2$, $P(A' \cap B') = 0{,}6 - 0{,}2 = 0{,}4$; kenar toplamları $P(A') = 0{,}6$, $P(B') = 0{,}7$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Üç kırmızı ve iki mavi toplu torbadan, ilk mavi top gelene kadar geri koymadan çekiliyor. Tam olarak üç kez çekme olasılığı nedir?
+            En çok iki çekiş gerekme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Tam üç çekiş $kkm$ demektir: $\tfrac35 \cdot \tfrac24 \cdot \tfrac23 = \tfrac{12}{60} = \tfrac15$. En çok iki: $m$ ya da $km$, yani $\tfrac25 + \tfrac35 \cdot \tfrac24 = \tfrac25 + \tfrac{3}{10} = \tfrac{7}{10}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4/9" data-ph="P ="><p class="b-q-text">5 kırmızı ve 5 mavi toptan geri koymadan iki top çekiliyor. $P(\text{iki aynı renk})$ kaçtır?</p><div class="b-sol"><p>$2 \cdot \tfrac{5}{10} \cdot \tfrac49 = \tfrac{40}{90} = \tfrac49 \approx 0{,}444$</p></div></div>
+        <div class="b-q" data-ans="0,579" data-ph="P ="><p class="b-q-text">Bir zar üç kez atılıyor. Hiç 6 gelmeme olasılığı nedir (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$\left(\tfrac56\right)^3 = \tfrac{125}{216} \approx 0{,}579$</p></div></div>
+        <div class="b-q" data-ans="0,35" data-ph="P ="><p class="b-q-text">$P(A) = 0{,}6$, $P(B) = 0{,}5$, $P(A \cap B) = 0{,}45$. $P(A' \cap B')$ kaçtır?</p><div class="b-sol"><p>$P(A \cup B) = 0{,}65$, yani $P(A' \cap B') = 1 - 0{,}65 = 0{,}35$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Sayma yöntemleri" data-toc-k="3" data-toc-short="3 Sayma">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Sayma yöntemleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir bisiklet kilidinde her biri on rakamlı üç halka var: $10 \cdot 10 \cdot 10 = 1000$ ayar. Almanya'daki “49'dan 6” lotosunda ilk düğümde 49 dalı olan bir ağacı
+                artık kimse çizmez. Ama Laplace olasılıkları için yalnızca <b>saymak</b> gerekir ve bu birkaç kuralla yapılır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TORBA MODELİNDE SAYMA</div>
+                <div class="b-text">
+                    <p><b>Çarpma kuralı:</b> Bir işlemin $n_1, n_2, \ldots, n_k$ seçenekli $k$ aşaması varsa $n_1 \cdot n_2 \cdot \ldots \cdot n_k$ çıktı vardır.</p>
+                    <p>$n$ tane ayırt edilebilir top bulunan bir torbadan $k$ kez çekiliyor:</p>
+                    <ul>
+                        <li>geri koyarak, sıralı: $n^k$</li>
+                        <li>geri koymadan, sıralı: $n \cdot (n - 1) \cdot \ldots \cdot (n - k + 1) = \dfrac{n!}{(n - k)!}$</li>
+                        <li>geri koymadan, sırasız: $\dbinom{n}{k} = \dfrac{n!}{k! \cdot (n - k)!}$ (binom katsayısı, “$n$'nin $k$'lı kombinasyonu” diye okunur)</li>
+                    </ul>
+                    <p><b>Faktöriyel:</b> $n! = 1 \cdot 2 \cdot \ldots \cdot n$, $n$ nesnenin sıralanışlarının sayısıdır; $0! = 1$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Neden $k!$'e bölünür?</b> $k$ topun her seçimi, sıralı çekilişler arasında her olası sırayla tam olarak $k!$ kez görünür.</p>
+            <p class="b-note"><b>Simetri:</b> $\binom{n}{k} = \binom{n}{n - k}$, çünkü $k$ top seçen, geri kalan $n - k$ topu da aynı anda belirlemiş olur.</p>
+            <p class="b-note"><b>Hesap makinesi:</b> Binom katsayısının adı çoğunlukla <code>nCr</code>, faktöriyelinki <code>n!</code>'dir. Daha $70!$ bile $10^{100}$'den büyüktür.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TORBA</div>
+        <p class="b-help" style="margin:0 0 12px">Top ve çekiş sayısını, sıralı ya da sırasız ve geri koyarak ya da koymadan seç. Araç formülü, sayıyı ve küçük sayılarda tüm çıktıları gösterir.</p>
+        <div data-widget="urne" data-n="5" data-k="3" data-ord="0" data-rep="0"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · 49'DAN 6 LOTOSU</div>
+            <div class="b-text"><p>Kaç kupon vardır? Altı doğrunun ve tam üç doğrunun olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Geri koymadan, sırasız: $\binom{49}{6} = 13.983.816$ eşit olasılıklı kupon, yani $P(6\ \text{doğru}) = \tfrac{1}{13.983.816} \approx 7{,}2 \cdot 10^{-8}$.</p>
+                <p>Tam üç doğru: 6 kazanan sayıdan 3'ü ve diğer 43 sayıdan 3'ü, $\binom63 \cdot \binom{43}{3} = 20 \cdot 12.341 = 246.820$ kupon.
+                    <span class="b-res">$P = \tfrac{246.820}{13.983.816} \approx 0{,}0177$, yani yaklaşık her 57. kupon.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · DOĞUM GÜNÜ PROBLEMİ</div>
+            <div class="b-text"><p>Bir sınıfta 23 kişi var. En az ikisinin aynı gün doğum günü olma olasılığı nedir? 365 eşit olasılıklı günle hesapla.</p></div>
+            <div class="b-sol"><p>Tümleyen olay “hepsi farklı”: geri koymadan, sıralı; $365^{23}$ olası çıktıdan $365 \cdot 364 \cdot \ldots \cdot 343$ tanesi uygun.</p>
+                <p>$P(\text{hepsi farklı}) = \dfrac{365!}{342! \cdot 365^{23}} \approx 0{,}4927$, yani <span class="b-res">$P(\text{en az ikisi aynı}) \approx 0{,}5073$.</span> Daha 23 kişi $\%50$'den fazlası için yeter, çünkü $\binom{23}{2} = 253$ çift vardır.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DOĞUM GÜNÜ PROBLEMİ</div>
+        <p class="b-help" style="margin:0 0 12px">Kişi sayısını ayarla. Eğri en az bir ortak doğum günü olasılığını gösterir, simülasyon onu bin sınıfta sınar.</p>
+        <div data-widget="geburtstag" data-n="23"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Kaç tane dört basamaklı PIN vardır? Bunlardan kaçının dört farklı rakamı vardır?</p></div>
+            <div class="b-sol"><p>$10^4 = 10.000$; farklı rakamlarla $10 \cdot 9 \cdot 8 \cdot 7 = 5040$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Altı kişi kaç farklı biçimde bir sıraya dizilebilir?</p></div>
+            <div class="b-sol"><p>$6! = 720$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>20 kişiden üç kişilik bir takım seçiliyor. Kaç takım vardır? Üç kişi başkanlık, başkan yardımcılığı ve saymanlık görevlerini üstlenirse kaç seçenek vardır?</p></div>
+            <div class="b-sol"><p>Sırasız $\binom{20}{3} = 1140$; görevlerle sıra önemlidir: $20 \cdot 19 \cdot 18 = 6840 = 3! \cdot 1140$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Skat'ta 32 karttan 10'u alınır. Dört valenin hepsini alma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$\dfrac{\binom44 \cdot \binom{28}{6}}{\binom{32}{10}} = \dfrac{376.740}{64.512.240} \approx 0{,}0058$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Sayarak ispatla: $1 \le k \le n - 1$ için $\binom{n}{k} = \binom{n - 1}{k - 1} + \binom{n - 1}{k}$. Bunun Pascal üçgeniyle ne ilgisi var?</p></div>
+            <div class="b-sol"><p>$n$ toptan birini işaretle. $k$ topun seçimleri onu içerir (o zaman kalan $n - 1$ toptan $k - 1$ tane daha gerekir: $\binom{n - 1}{k - 1}$) ya da içermez (hepsi kalanlardan: $\binom{n - 1}{k}$).
+                Pascal üçgeninde bu şu kuraldır: Her sayı üstündeki iki sayının toplamıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="35" data-ph="Adet"><p class="b-q-text">$\binom73$ kaçtır?</p><div class="b-sol"><p>$\tfrac{7 \cdot 6 \cdot 5}{3!} = 35$</p></div></div>
+        <div class="b-q" data-ans="336" data-ph="Adet"><p class="b-q-text">8 resimden 3'ü bir duvara yan yana kaç farklı biçimde asılabilir?</p><div class="b-sol"><p>Sıralı, tekrarsız: $8 \cdot 7 \cdot 6 = 336$</p></div></div>
+        <div class="b-q" data-ans="15/28" data-ph="P ="><p class="b-q-text">5 kırmızı ve 3 mavi toptan geri koymadan 3 top çekiliyor. $P(\text{tam iki kırmızı})$ kaçtır?</p><div class="b-sol"><p>$\dfrac{\binom52 \cdot \binom31}{\binom83} = \dfrac{30}{56} = \dfrac{15}{28} \approx 0{,}536$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir testte her birinin 4 cevabından yalnızca biri doğru olan 5 soru var. Yalnızca tahminle hepsini doğru yapma olasılığı nedir? En az bir doğru cevabın olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$\left(\tfrac14\right)^5 = \tfrac{1}{1024} \approx 0{,}001$. En az bir doğru: $1 - \left(\tfrac34\right)^5 = 1 - \tfrac{243}{1024} = \tfrac{781}{1024} \approx 0{,}763$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Biyolojiyle ilişkilendir:</b> İki ebeveyn çekinik kalıtılan bir özellik için heterozigottur ($Aa$). Her çocuk her ebeveynden $\tfrac12$ olasılıkla $a$ alelini alır.
+            Bir çocuğun $aa$ olma olasılığı nedir? Üç çocuktan en az birinin $aa$ olma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$P(aa) = \tfrac12 \cdot \tfrac12 = \tfrac14$. Üç çocukta tümleyen olay üzerinden: $1 - \left(\tfrac34\right)^3 = \tfrac{37}{64} \approx 0{,}578$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ayırt edilebilir üç zarın atılmasının kaç farklı çıktısı vardır? Üç zarın üst yüzlerinin hepsinin farklı olma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$6^3 = 216$ çıktı; farklı: $6 \cdot 5 \cdot 4 = 120$, yani $\tfrac{120}{216} = \tfrac59 \approx 0{,}556$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir tedarikçi, 20 cihazlık bir kasada en çok 2 cihazın kusurlu olduğunu iddia ediyor. Rastgele seçilen 4 cihazı kontrol ediyorsun ve hiç kusurlu bulmuyorsun.
+            Gerçekten tam 2 cihaz kusurluysa bu sonucun olasılığı nedir? Bu, iddia hakkında ne söyler?</p></div>
+            <div class="b-sol"><p>Geri koymadan: $\dfrac{\binom{18}{4}}{\binom{20}{4}} = \dfrac{3060}{4845} \approx 0{,}632$. Yani sonuç iddiayla iyi uyuşur, ama onu kanıtlamaz.
+                Böyle kararların nasıl düzgünce verildiğini 12. sınıfta çıkarımsal istatistikte öğrenirsin.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Yarıda kalan oyun" data-toc-k="X" data-toc-short="Pascal ve Fermat">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Yarıda kalan oyun</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1654 yazında iki Fransız, oyuncuların yüzyıllardır tartıştığı bir soru üzerine birbirine mektup yazdı: İki oyuncu 32'şer pistol (altın sikke) koyuyor. Önce
+                üç tur kazanan 64'ün hepsini alır. Skor $2 : 1$ iken oyun yarıda kesilmek zorunda kalıyor. Konan para nasıl adil biçimde paylaşılır?</p>
+            <p>Daha eski öneriler, örneğin Luca Pacioli'nin 1494'teki önerisi, kazanılmış turlara göre, yani $2 : 1$ paylaştırıyordu. Blaise Pascal ve Pierre de Fermat ise <b>ileriye</b> baktı:
+                Önde olan bir sonraki turu kazanırsa 64'ün hepsini alır; kaybederse skor $2 : 2$ olur ve ikisinin de şansı eşittir, yani 32. Her biri $\tfrac12$ olasılıkla ona $\tfrac12 \cdot 64 + \tfrac12 \cdot 32 = 48$ pistol, ötekine 16 düşer.</p>
+            <p>Fermat başka türlü hesapladı ve saydı: En geç iki tur sonra her şey belli olur. Dört eşit olasılıklı devam $AA$, $AB$, $BA$, $BB$'dir; yalnızca $BB$'de geride olan kazanır.
+                Yani önde olan konan paranın $\tfrac34$'ünü alır. İki yol da $48 : 16$'ya götürür. Bu mektuplaşmayla olasılık hesabı matematik olarak başlar.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Blaise Pascal'ın Pierre de Fermat'ya 29 Temmuz 1654 tarihli mektubu; tam da bu örnekle (32 pistol, üç kazanma turu).</p>
+            <p class="b-note"><b>Kendin hesapla:</b> Üç kazanma turunda skor $2 : 0$. Fermat'nın saymasıyla (en fazla üç tur daha) önde olana $\tfrac78$ düştüğünü göster.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>ÜÇ YAKLAŞIM</h4><p>Tahmin değeri olarak göreli sıklık; eşit olasılıklı çıktılarda Laplace $\tfrac{|E|}{|\Omega|}$; Kolmogorov'a göre (K1)–(K3) aksiyomları.</p></div>
+        <div><p>Raptiye: $h_{400} = 0{,}62$; toplam 7: $\tfrac{6}{36}$</p></div></div>
+    <div class="b-rueck"><div><h4>HESAP KURALLARI</h4><p>$P(E') = 1 - P(E)$; toplama kuralı $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.</p></div>
+        <div><p>Kupa ya da vale: $\tfrac{8 + 4 - 1}{32} = \tfrac{11}{32}$</p></div></div>
+    <div class="b-rueck"><div><h4>DAL KURALLARI</h4><p>Bir dal boyunca çarp, bir olayın dallarını topla; geri koymadan çekişte dallar değişir.</p></div>
+        <div><p>İki farklı renk: $\tfrac35 \cdot \tfrac24 + \tfrac25 \cdot \tfrac34 = \tfrac35$</p></div></div>
+    <div class="b-rueck"><div><h4>DÖRT GÖZLÜ TABLO</h4><p>Dört kesişim olasılığı, kenar toplamları, sağ altta $1$.</p></div>
+        <div><p>$P(A' \cap B') = 1 - P(A \cup B)$</p></div></div>
+    <div class="b-rueck"><div><h4>SAYMA</h4><p>$n^k$; $\tfrac{n!}{(n - k)!}$; $\binom{n}{k} = \tfrac{n!}{k!\,(n - k)!}$; $n!$ sıralanış.</p></div>
+        <div><p>Loto: $\binom{49}{6} = 13.983.816$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/12" data-ph="P ="><p class="b-q-text">İki zar: Toplamın 4 olma olasılığı nedir?</p><div class="b-sol"><p>$(1, 3), (2, 2), (3, 1)$: $\tfrac{3}{36} = \tfrac{1}{12}$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="Adet"><p class="b-q-text">$\binom62$ kaçtır?</p><div class="b-sol"><p>$\tfrac{6 \cdot 5}{2} = 15$</p></div></div>
+            <div class="b-q" data-ans="0,8" data-ph="P ="><p class="b-q-text">$P(A) = 0{,}7$, $P(B) = 0{,}4$, $P(A \cap B) = 0{,}3$. $P(A \cup B)$ kaçtır?</p><div class="b-sol"><p>$0{,}7 + 0{,}4 - 0{,}3 = 0{,}8$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="8/15" data-ph="P ="><p class="b-q-text">7 kırmızı ve 3 mavi toptan geri koymadan iki top çekiliyor. $P(\text{en az bir mavi})$ kaçtır?</p><div class="b-sol"><p>$1 - \tfrac{7}{10} \cdot \tfrac69 = 1 - \tfrac{42}{90} = \tfrac{8}{15} \approx 0{,}533$</p></div></div>
+            <div class="b-q" data-ans="0,706" data-tol="0.001" data-ph="P ="><p class="b-q-text">30 kişi arasında en az bir ortak doğum günü olma olasılığı nedir (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$1 - \tfrac{365 \cdot 364 \cdot \ldots \cdot 336}{365^{30}} \approx 1 - 0{,}294 = 0{,}706$</p></div></div>
+            <div class="b-q" data-ans="0,0177" data-tol="0.0001" data-ph="P ="><p class="b-q-text">“49'dan 6” lotosunda tam üç doğru olasılığı nedir (virgülden sonra dört basamak)?</p><div class="b-sol"><p>$\tfrac{20 \cdot 12.341}{13.983.816} \approx 0{,}0177$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-wahrscheinlichkeitsbegriff.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">OLASILIĞA YAKLAŞIMLAR</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-mehrstufig.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÇOK AŞAMALI RASTGELE DENEYLER</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-abzaehlen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">SAYMA YÖNTEMLERİ</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Ağaç diyagramı ve dal kuralları</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BİNOM LABORATUVARI</span><span class="b-lab-what">Binom katsayılarını keşfet</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 4.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-gy11lk-stoch.js"></script>
+<script src="../../js/buch-tr/gy11lk-stoch.js"></script>
+</body>
+</html>
