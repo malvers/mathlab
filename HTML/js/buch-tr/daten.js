@@ -27,6 +27,15 @@ window.BuchTR && BuchTR.add('daten', {
         'Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.':
             'Göz alanları karşılaştırır: $2 \\cdot 2 = 4$, resim <b>dört kat</b> büyük görünür. Cisim olarak çizilirse $2^3 = 8$ kat bile.',
         // book tr-13 mathegy9-tr:
+        // histogramm (lb4): Klasse = grup, Klassenbreite = grup genişliği, absolute / relative Häufigkeit = mutlak / göreli sıklık
+        'absolute Häufigkeit': 'mutlak sıklık', 'relative Häufigkeit': 'göreli sıklık', 'Häufigkeit': 'Sıklık', 'Klassenbreite': 'Grup genişliği',
+        'Erste Klasse ab': 'İlk grup başlangıcı', 'Körpergröße in cm': 'Boy (cm)',
+        // mittelwerte (lb4): Modalwert = tepe değer, Median = ortanca, Mittelwert = ortalama, Ausreißer = aykırı değer
+        'Ausreißer dazu (75 min)': 'Aykırı değer ekle (75 min)', 'Ausreißer weg': 'Aykırı değeri çıkar', 'Zurücksetzen': 'Sıfırla',
+        'Fahrzeit in min': 'Yolculuk süresi (min)', 'Median': 'Ortanca', 'Mittelwert': 'Ortalama', 'Modalwert': 'Tepe değer',
+        // streuung (lb4): Spannweite = açıklık, Varianz = varyans
+        'Streuung von B': 'B\'nin yayılımı', 'Stadt am Meer': 'Deniz kıyısındaki şehir', 'Stadt im Binnenland': 'İç bölgedeki şehir',
+        'Monatsmittel in °C': 'Aylık ortalama (°C)', 'Spannweite': 'Açıklık', 'Varianz $s^2$': 'Varyans $s^2$',
         // book tr-16 mathe7-tr:
         // book tr-18 mathe9-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
@@ -38,6 +47,18 @@ window.BuchTR && BuchTR.add('daten', {
         // achsentrick
         ['Tatsächlich: $', 'Gerçekte: $'],
         // book tr-13 mathegy9-tr:
+        // histogramm, mittelwerte, streuung (lb4): the arias inside the svg tags and the sentences
+        ['Histogramm der Körpergrößen', 'Boy ölçümlerinin histogramı'],
+        ['Sehr schmale Klassen zeigen fast nur Einzelwerte, sehr breite verwischen alles. Dazwischen erkennt man die Form der Verteilung.',
+            'Çok dar gruplar neredeyse yalnızca tek tek değerleri gösterir, çok geniş gruplar her şeyi bulanıklaştırır. Arada dağılımın biçimi görülür.'],
+        ['Punktdiagramm der Fahrzeiten mit Median und Mittelwert', 'Ortanca ve ortalamayla yolculuk sürelerinin nokta grafiği'],
+        ['Geordnet ($n = ', 'Sıralı ($n = '], ['keiner (jeder Wert kommt nur einmal vor)', 'yok (her değer yalnızca bir kez geçiyor)'],
+        ['Zieh die Punkte. Ein einzelner weiter Weg verschiebt den Mittelwert deutlich, den Median kaum.',
+            'Noktaları sürükle. Tek bir uzun yol ortalamayı belirgin biçimde kaydırır, ortancayı neredeyse hiç.'],
+        ['Zwei Datenreihen mit gleichem Mittelwert und unterschiedlicher Streuung', 'Ortalaması aynı, yayılımı farklı iki veri dizisi'],
+        ['STADT AM MEER', 'DENİZ KIYISINDAKİ ŞEHİR'], ['STADT IM BINNENLAND', 'İÇ BÖLGEDEKİ ŞEHİR'],
+        ['Gleiches Jahresmittel, ganz anderes Klima. Der helle Streifen reicht von $\\bar{x} - s$ bis $\\bar{x} + s$. Modellwerte, keine Messdaten.',
+            'Yıllık ortalama aynı, iklim bambaşka. Açık renkli şerit $\\bar{x} - s$ ile $\\bar{x} + s$ arasında uzanır. Model değerleri, ölçüm verisi değil.'],
         // book tr-16 mathe7-tr:
         // book tr-18 mathe9-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
@@ -52,6 +73,13 @@ window.BuchTR && BuchTR.add('daten', {
             'Bir spor kulübünün üyeleri. Son sütun ilkinden $1 kat yüksek <b>görünüyor</b>.'],
         [/\$, also ein Plus von ([\d,]+) %\./g, '$$, yani artış: $1 %.'],
         // book tr-13 mathegy9-tr:
+        // histogramm (lb4): "6 Klassen der Breite 5 cm · häufigste Klasse $[165;\,170)$ mit 9 von 40 Werten (22,5 %)" in Turkish word order, and the
+        // percent in the bars ("23%" → "%23", tied to the bar labels d-num)
+        [/(\d+) Klassen der Breite (\d+) cm · häufigste Klasse (\$\[[^$]*\)\$) mit (\d+) von (\d+) Werten \(([\d,]+) %\)/g,
+            (m, k, w, c, h, n, p) => k + ' grup, genişlik ' + w + ' cm · en sık grup ' + c.replace(';\\,', ', ') + ': ' + n + ' değerden ' + h + ' tane (%' + p + ')'],
+        [/(class="d-num" style="fill:#fff">)(\d+)%</g, '$1%$2<'],
+        // mittelwerte: two modal values "15 und 20 min"
+        [/(<span class="g-phi">Modalwert<\/span> \d+(?: und \d+)+) min/g, m => m.replace(/ und /g, ' ve ')],
         // book tr-16 mathe7-tr:
         // book tr-18 mathe9-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
