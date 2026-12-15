@@ -80,6 +80,22 @@ window.BuchTR && BuchTR.add('gy7', {
         'Verschiebe die Hilfstangenten um $r_2$ nach außen: Die Parallelen durch $B_1$ und $B_2$ sind die gemeinsamen Tangenten. Sie berühren $k_2$ dort, wo der Radius senkrecht auf ihnen steht.':
             'Yardımcı teğetleri $r_2$ kadar dışarı ötele: $B_1$ ve $B_2$\'den geçen paraleller ortak teğetlerdir. Bunlar $k_2$\'ye, yarıçapın kendilerine dik olduğu noktada teğettir.',
         'Du kannst $P$ verschieben, in jedem Schritt.': 'Her adımda $P$\'yi kaydırabilirsin.', 'Du kannst $M_2$ verschieben, in jedem Schritt.': 'Her adımda $M_2$\'yi kaydırabilirsin.',
+        // zahlengerade7 (Betrag = mutlak değer, Gegenzahl = toplama işlemine göre ters; "Start" is a phrase)
+        'Gegenzahlen': 'Ters sayılar', 'Addieren': 'Toplama', 'Subtrahieren': 'Çıkarma', 'Rechenart': 'İşlem',
+        'erste Zahl $a$': 'birinci sayı $a$', 'zweite Zahl $b$': 'ikinci sayı $b$',
+        'Zieh die Punkte $a$ und $b$ auf der Zahlengeraden. Sie rasten in halben Schritten ein.': '$a$ ve $b$ noktalarını sayı doğrusunda sürükle. Yarımlık adımlarla yerlerine otururlar.',
+        'Zahlengerade mit rationalen Zahlen': 'Rasyonel sayılarla sayı doğrusu', 'Rechnen als Bewegung auf der Zahlengeraden': 'Sayı doğrusunda hareket olarak işlem',
+        'Betrag:': 'Mutlak değer:', ', der Abstand von der Null · Gegenzahl:': ', sıfıra uzaklık · Toplamaya göre tersi:', ', gespiegelt an der Null': ', sıfıra göre simetriği',
+        'Eine positive Zahl addieren: nach rechts. Eine negative Zahl addieren: nach links.': 'Pozitif bir sayı eklemek: sağa. Negatif bir sayı eklemek: sola.',
+        // zahlbereiche7 (ℕ with 0, ℚ⁺ = kesirli sayılar, as mathegy6-tr; the same words as zahlen.js zahlenbereiche)
+        'Wohin gehört die Zahl?': 'Sayı nereye ait?', 'Nächste Zahl': 'Sonraki sayı', 'DIE ZAHL': 'SAYI',
+        '$\\mathbb{Z}$, aber nicht $\\mathbb{N}$': '$\\mathbb{Z}$, ama $\\mathbb{N}$ değil', '$\\mathbb{Q}^+$, aber nicht $\\mathbb{N}$': '$\\mathbb{Q}^+$, ama $\\mathbb{N}$ değil',
+        'nur $\\mathbb{Q}$': 'yalnızca $\\mathbb{Q}$', 'Nur das Bild': 'Yalnızca resim', 'Teilmengen': 'Alt kümeler', 'Schnittmenge': 'Kesişim', 'Vereinigung': 'Birleşim', 'Mengen': 'Kümeler',
+        'rationale Zahlen': 'rasyonel sayılar', 'ganze Zahlen': 'tam sayılar', 'gebrochene Zahlen': 'kesirli sayılar', 'natürliche': 'doğal sayılar',
+        'Mengendiagramm: natürliche, ganze, gebrochene und rationale Zahlen': 'Venn şeması: doğal, tam, kesirli ve rasyonel sayılar',
+        'In welchen Teil des Bildes gehört sie? Tippe auf einen Knopf oder ins Bild.': 'Resmin hangi bölümüne ait? Bir düğmeye ya da resme dokun.',
+        'Die <b>ganzen</b> Zahlen $\\mathbb{Z}$ und die <b>gebrochenen</b> Zahlen $\\mathbb{Q}^+$ überlappen sich. Im Überlapp liegen die <b>natürlichen</b> Zahlen $\\mathbb{N}$. Alles zusammen liegt in den <b>rationalen</b> Zahlen $\\mathbb{Q}$.':
+            '<b>Tam</b> sayılar $\\mathbb{Z}$ ile <b>kesirli</b> sayılar $\\mathbb{Q}^+$ kesişir. Ortak bölgede <b>doğal</b> sayılar $\\mathbb{N}$ bulunur. Hepsi birlikte <b>rasyonel</b> sayılar $\\mathbb{Q}$ içindedir.',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -115,6 +131,24 @@ window.BuchTR && BuchTR.add('gy7', {
         // konstruktion7: the warning after "$\alpha + \beta = 190^\circ$"
         [': Die freien Schenkel schneiden sich nicht. Ein solches Dreieck gibt es nicht, denn die Winkelsumme im Dreieck beträgt $180^\\circ$.',
             ': Serbest kollar kesişmez. Böyle bir üçgen yoktur, çünkü üçgende iç açıların toplamı $180^\\circ$\'dir.'],
+        // zahlengerade7: order, distance, and adding as a move (no case suffix after a number: "Başlangıç: $-2$")
+        ['b$, denn $', 'b$, çünkü $'], [' liegt weiter <b>links</b>.', ' daha <b>soldadır</b>.'], ['Abstand von $a$ und $b$: $', '$a$ ile $b$ arasındaki uzaklık: $'],
+        ['Start bei $', 'Başlangıç: $'], ['$, dann $', '$, sonra $'], ['nach <b>rechts</b>', 'birim <b>sağa</b>'], ['nach <b>links</b>', 'birim <b>sola</b>'],
+        ['$ gar nicht.', '$: yer değişmez.'],
+        ['Eine Zahl subtrahieren heißt ihre <b>Gegenzahl addieren</b>. ', 'Bir sayıyı çıkarmak, onun <b>toplamaya göre tersini eklemek</b> demektir. '],
+        ['Minus mal minus: Wer $', 'Eksi ile eksi: $'], ['$ abzieht, geht nach rechts.', '$ çıkaran sağa gider.'],
+        // zahlbereiche7: why a number belongs to its set, the hint and the set operations
+        ['<b>Richtig!</b> $', '<b>Doğru!</b> $'], ['eine natürliche Zahl', 'bir doğal sayı'], [', also natürlich', ', yani doğal sayı'],
+        ['der Betrag von $-4$ ist $4$', '$-4$\'ün mutlak değeri $4$\'tür'], ['ganz und negativ', 'tam sayı ve negatif'], ['ein Bruch ohne Minuszeichen', 'eksi işareti olmayan bir kesir'],
+        ['zwischen 2 und 3, nicht ganz', '2 ile 3 arasında, tam sayı değil'], ['negativ und nicht ganz', 'negatif ve tam sayı değil'],
+        ['Noch nicht. Tipp: ', 'Henüz değil. İpucu: '], ['Hat die Zahl ein Minuszeichen, wenn du sie ausrechnest?', 'Sayıyı hesapladığında eksi işareti var mı?'],
+        ['Rechne die Zahl zuerst aus. Ist sie ganz?', 'Önce sayıyı hesapla. Tam sayı mı?'],
+        ['<b>Teilmenge:</b> $\\mathbb{N} \\subset \\mathbb{Z}$, $\\mathbb{N} \\subset \\mathbb{Q}^+$, $\\mathbb{Z} \\subset \\mathbb{Q}$ und $\\mathbb{Q}^+ \\subset \\mathbb{Q}$. Jede natürliche Zahl ist auch eine ganze Zahl, aber nicht umgekehrt: $-3 \\in \\mathbb{Z}$, aber $-3 \\notin \\mathbb{N}$.',
+            '<b>Alt küme:</b> $\\mathbb{N} \\subset \\mathbb{Z}$, $\\mathbb{N} \\subset \\mathbb{Q}^+$, $\\mathbb{Z} \\subset \\mathbb{Q}$ ve $\\mathbb{Q}^+ \\subset \\mathbb{Q}$. Her doğal sayı aynı zamanda bir tam sayıdır, ama tersi doğru değildir: $-3 \\in \\mathbb{Z}$, ama $-3 \\notin \\mathbb{N}$.'],
+        ['<b>Schnittmenge:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Das sind die Zahlen, die in beiden Mengen liegen: ganz <b>und</b> ohne Minuszeichen.',
+            '<b>Kesişim kümesi:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Bunlar iki kümede de bulunan sayılardır: tam sayı <b>ve</b> eksi işaretsiz.'],
+        ['<b>Vereinigungsmenge:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ enthält alle Zahlen, die in mindestens einer der beiden Mengen liegen. Das ist noch nicht ganz $\\mathbb{Q}$: $-\\tfrac12$ liegt in keiner von beiden.',
+            '<b>Birleşim kümesi:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$, iki kümeden en az birinde bulunan bütün sayıları içerir. Bu henüz $\\mathbb{Q}$\'nun tamamı değildir: $-\\tfrac12$ ikisinde de yoktur.'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -151,6 +185,8 @@ window.BuchTR && BuchTR.add('gy7', {
             'Üç $1açıortay$2 bir $$I$$ noktasında kesişir. Bu noktanın üç <b>kenara</b> uzaklığı aynıdır:'],
         // konstruktion7: "SCHRITT 2 VON 5"
         [/SCHRITT (\d+) VON (\d+)/g, 'ADIM $1 / $2'],
+        // zahlbereiche7: "Richtig: 3 von 5" (as zahlen.js)
+        [/Richtig: (\d+) von (\d+)/g, 'Doğru: $2 denemeden $1'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
