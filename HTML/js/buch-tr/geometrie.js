@@ -28,6 +28,9 @@ window.BuchTR && BuchTR.add('geometrie', {
         'Gegenkathete a': 'Karşı a', 'Ankathete b': 'Komşu b', 'Hypotenuse c': 'Hipotenüs c',
         // vieleck (lb3-2)
         'Ecken verdoppeln': 'Köşeleri iki katına çıkar', 'Zurück auf 6': '6\'ya dön', 'Anzahl der Ecken $n$': 'Köşe sayısı $n$', 'innen': 'içte', 'außen': 'dışta',
+        // spitzkoerper (lb3-3): Seitenhöhe h_s = yan yüz yüksekliği h_y, Seitenkante = yan ayrıt s, Mantellinie = ana doğru s (as koerper)
+        'Quadratische Pyramide': 'Kare piramit', 'Kreiskegel': 'Dik dairesel koni', 'Körper': 'Cisim', 'Seitenhöhe': 'Yan yüz yüksekliği',
+        'Seitenkante': 'Yan ayrıt', 'Hilfsdreieck': 'Yardımcı üçgen', 'Grundkante $a$': 'Taban ayrıtı $a$', 'Höhe $h$': 'Yükseklik $h$',
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -65,6 +68,9 @@ window.BuchTR && BuchTR.add('geometrie', {
         ['Kreis mit einbeschriebenem und umbeschriebenem Vieleck', 'İçine ve dışına çokgen çizilmiş çember'],
         ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', '$r = 1$ olan çember, yani $\\text{Ç} = 2\\pi$. Çevrenin yarısı:'],
         ['Also $', 'Yani $'], ['$, Abstand $', '$, fark $'],
+        // spitzkoerper (lb3-3): the aria of the picture
+        ['Quadratische Pyramide im Schrägbild mit Hilfsdreieck', 'Yardımcı üçgeniyle eğik görünümde kare piramit'],
+        ['Kreiskegel im Schrägbild mit Hilfsdreieck', 'Yardımcı üçgeniyle eğik görünümde dik dairesel koni'],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -81,6 +87,11 @@ window.BuchTR && BuchTR.add('geometrie', {
         // book tr-11 mathegy7-tr:
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
+        // spitzkoerper (lb3-3): lateral area A_y, surface area A, height of a lateral face h_y (sözlük mathegy7-tr), also in the picture (h with a subscript y)
+        [/<p style="margin:0;line-height:2">\$(?:h_s|s) = [\s\S]*?<\/p>/g, m => m.replace(/h_s/g, 'h_y').replace(/\$M = /g, () => '$A_y = ')
+            .replace(/ \+ M \\approx/g, ' + A_y \\approx').replace(/\$O = /g, () => '$A = ')],
+        [/<svg viewBox="0 0 360 290" role="img" aria-label="(?:Quadratische Pyramide|Kreiskegel) im Schrägbild mit Hilfsdreieck">[\s\S]*?<\/svg>/g,
+            m => m.replace(/>hₛ</g, '>h<tspan dy="4" font-size="75%">y</tspan><')],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
