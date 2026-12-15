@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 9 · Bölüm 1.3 · Parametreler ve ikinci dereceden fonksiyonlar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Uzatma, öteleme, yansıtma, genel biçim ve tepe noktası biçimi, tam kareye tamamlama. Bölüm 1.3, etkileşimli ders kitabı Matematik · Gymnasium 9: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.3 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.3 · ÖĞRENME ALANI 1 · EKİM</p>
+            <h1>Parametreler ve ikinci dereceden fonksiyonlar</h1>
+            <p class="b-hero-lead">Bir grafik uzatılabilir, daraltılabilir, ötelenebilir ve yansıtılabilir; fonksiyon denklemi de bunun tam olarak nasıl olduğunu gösterir.
+                <b>Parametrelerin</b> bir grafiğe ne yaptığını öğrenecek ve bunu bu yılın en önemli fonksiyonuna uygulayacaksın: <b>genel biçimde</b> ve
+                <b>tepe noktası biçiminde</b> <b>ikinci dereceden fonksiyon</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">1 LAB</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2","(x-2)^2-1","-0.5*(x+1)^2+3"]' data-labels='["y = x²","ötelenmiş","daraltılmış, yansıtılmış"]' data-lat="[-2.2,3.1,-3.6]" data-x="-4,4.5" data-y="-2,5" data-pts="[[0,0],[2,-1],[-1,3]]" data-h="240" data-aria="Temel parabol ve ötelenmiş iki parabol, tepe noktalarıyla"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>parametrelerin bir grafiği nasıl <b>uzattığını</b>, <b>daralttığını</b>, <b>ötelediğini</b> ve <b>yansıttığını</b> açıklamak</li>
+                <li>bunun köklere, asimptotlara ve simetriye etkisini gerekçelendirmek</li>
+                <li>ikinci dereceden fonksiyonları <b>genel biçimden</b> <b>tepe noktası biçimine</b> ve tersine dönüştürmek</li>
+                <li>tepe noktasını <b>tam kareye tamamlama</b> ile bulmak ve grafiği çizmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(x - 3)^2$ neye eşittir?</p><div class="b-mc"><button>$x^2 - 9$</button><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button></div><div class="b-sol"><p>Farkın karesi özdeşliği</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="Sayı"><p class="b-q-text">Tam kareye tamamla: $x^2 + 8x + \ldots = (x + 4)^2$</p><div class="b-sol"><p>$4^2 = 16$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="f(2) ="><p class="b-q-text">$f(x) = (x - 3)^2$. $f(2)$'yi hesapla.</p><div class="b-sol"><p>$(-1)^2 = 1$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">$y = x^2$'nin en alçak noktası nerededir? $x$ koordinatını ver.</p><div class="b-sol"><p>Tepe noktası $(0, 0)$'da</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">CAS İLE KAYDIRMAK</div>
+            <div class="b-text"><p>CAS'ınıza $y = x^2$, $y = x^2 + 3$, $y = (x + 3)^2$ ve $y = 3x^2$'yi çizdirin.</p>
+                <ul><li>Her grafiğin temel parabolden nasıl elde edildiğini birer cümleyle anlatın.</li><li>Bir sürpriz: Parantez içindeki $+3$ neden <b>sola</b> öteliyor?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">BİR ŞABLON</div>
+            <div class="b-text"><p>Kartondan bir temel parabol kesin. Onunla her $y = (x - r)^2 + k$ parabolü çizilebilir.</p>
+                <ul><li>$y = (x - 2)^2 - 1$ için şablonun ucu nereye gelmeli?</li><li>Şablon $y = x^2 - 4x + 3$ için de işe yarar mı? Hesaplayarak kontrol edin.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ÖLÇÜYE GÖRE PARABOLLER</div>
+            <div class="b-text"><p>Laboratuvarda bir parabolü sürgülerle değiştirebilirsiniz.</p>
+                <ul><li>$(0, 3)$'ten geçen ve tepe noktası $(2, -1)$'de olan bir parabol ayarlayın. Laboratuvar hangi denklemi gösteriyor?</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOLLER</span><span class="b-lab-what">İkinci dereceden fonksiyonların parametreleri</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Parametrelerin etkisi" data-toc-k="1" data-toc-short="1 Parametreler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">CAS İLE · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Parametrelerin etkisi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$y = (x + 3)^2$'de grafiğin tepe noktası, parantezin sıfır olduğu yerde, yani $x = -3$'tedir.
+                Önceden $x = 0$'da olan şey şimdi $x = -3$'te oluyor: Grafik 3 birim <b>sola</b> kaymış.
+                Yani parantez içindeki artı sola, eksi sağa öteler.</p></div></div>
+            <div class="b-text"><p>Bir $f$ temel fonksiyonundan başlayarak her parametre kendine özgü bir biçimde etki eder. Adımlar sırayla uygulanabilir:
+                önce $x$ yönünde, sonra uzatma ya da yansıtma, en son $y$ yönünde öteleme.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · PARAMETRELER</div>
+                <div class="b-text">
+                    <p>$y = a \cdot f(x)$: $a$ çarpanıyla $y$ yönünde <b>uzatma</b>. $|a| > 1$ uzatır, $0 < |a| < 1$ daraltır, $a < 0$ ayrıca $x$ eksenine göre yansıtır.</p>
+                    <p>$y = f(x) + k$: $y$ yönünde $k$ kadar <b>öteleme</b> ($k > 0$ için yukarı).</p>
+                    <p>$y = f(x - r)$: $x$ yönünde $r$ kadar <b>öteleme</b> ($r > 0$ için sağa). Yani $f(x + 3)$, 3 birim sola öteler.</p>
+                    <p>$y = f(b \cdot x)$: $\tfrac{1}{b}$ çarpanıyla $x$ yönünde daraltma. $y = f(-x)$, $y$ eksenine göre yansıtır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Birlikte kayanlar:</b> $r$ kadar sağa ötelenince kökler, kutup noktaları, düşey asimptotlar ve simetri ekseni de kayar. Yatay asimptotlar $k$ ile kayar.</p>
+            <p class="b-note"><b>Yerinde kalanlar:</b> $a$ ile uzatma, kökleri ve kutup noktalarını yerinde bırakır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DÖRT PARAMETRE</div>
+        <p class="b-help" style="margin:0 0 12px">Bir temel fonksiyon seç ve sürgüleri tek tek değiştir. $c$ parantezin içindeyken grafiğin nereye kaydığına dikkat et.</p>
+        <div data-widget="parameter"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ADIM ADIM</div>
+            <div class="b-text"><p>$g(x) = -2(x - 1)^3 + 3$'ün grafiği $f(x) = x^3$'ünkinden nasıl elde edilir?</p></div>
+            <div class="b-sol"><p>1 birim sağa, $y$ yönünde 2 çarpanıyla uzatma, $x$ eksenine göre yansıtma, 3 birim yukarı.</p>
+                <p>Simetri merkezi $(0, 0)$'dan <span class="b-res">$(1, 3)$</span>'e kayar.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ÖTELENMİŞ BİR HİPERBOL</div>
+            <div class="b-text"><p>$h(x) = \dfrac{1}{x + 2} - 1$'i incele.</p></div>
+            <div class="b-sol"><p>$\tfrac1x$, 2 birim sola ve 1 birim aşağı: kutup noktası $-2$, asimptotlar $x = -2$ ve $y = -1$.</p>
+                <p>Kök: $\tfrac{1}{x + 2} = 1 \Rightarrow x + 2 = 1 \Rightarrow$ <span class="b-res">$x = -1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Grafiğin temel fonksiyonunkinden nasıl elde edildiğini anlat: a) $(x - 3)^2$ &nbsp; b) $x^3 + 2$ &nbsp; c) $-x^2$ &nbsp; d) $0{,}5\sqrt{x}$ &nbsp; e) $\tfrac{1}{x - 4}$</p></div>
+            <div class="b-sol"><p>a) 3 birim sağa &nbsp; b) 2 birim yukarı &nbsp; c) $x$ eksenine göre yansıtılmış &nbsp; d) $y$ yönünde daraltılmış ($\tfrac12$ çarpanı) &nbsp; e) 4 birim sağa</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Fonksiyon denklemini yaz: a) 2 birim sola ve 3 birim aşağı ötelenmiş temel parabol &nbsp; b) 1 birim sağa ötelenmiş $y = \tfrac1x$ &nbsp; c) $x$ eksenine göre yansıtılmış ve 5 birim yukarı ötelenmiş $y = x^4$</p></div>
+            <div class="b-sol"><p>a) $y = (x + 2)^2 - 3$ &nbsp; b) $y = \tfrac{1}{x - 1}$ &nbsp; c) $y = -x^4 + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \dfrac{2}{x - 1} + 1$'in asimptotlarını ve kökünü belirt.</p></div>
+            <div class="b-sol"><p>Asimptotlar $x = 1$ ve $y = 1$. $\tfrac{2}{x - 1} = -1 \Rightarrow x - 1 = -2 \Rightarrow$ <span class="b-res">$x = -1$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> $y = a\,x^4$'teki $a$ parametresi köklere ve simetriye nasıl etki eder, $y = (x - r)^4$'teki $r$ parametresi nasıl?</p></div>
+            <div class="b-sol"><p>$a$: Kök $0$ kalır, grafik $y$ eksenine göre simetrik kalır, $a < 0$ için kolları aşağı doğrudur.
+                $r$: Kök $r$ olur, simetri ekseni $x = r$ doğrusudur; $y$ eksenine göre simetri yalnızca $r = 0$ için kalır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$g(x) = \sqrt{-x}$'in taslağını çiz. Tanım kümesini belirt. Grafik $y = \sqrt{x}$'ten nasıl elde edilir? Ya $k(x) = -\sqrt{-x}$?</p></div>
+            <div class="b-sol"><p>$g$: $y$ eksenine göre yansıma, $T = \{\, x \mid x \leq 0 \,\}$. $k$: ayrıca $x$ eksenine göre yansıtılmış, yani orijine göre yansıtılmış.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$y = (x + 4)^2$ temel parabolden nasıl elde edilir?</p><div class="b-mc"><button>4 birim sağa</button><button>4 birim sola</button><button>4 birim yukarı</button></div><div class="b-sol"><p>Tepe noktası $x = -4$'tedir.</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">$y = \tfrac{1}{x - 2} + 3$'ün yatay asimptotu nedir? $y = c$'deki $c$'yi ver.</p><div class="b-sol"><p>$y = 3$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">$y = (x - 5)^3$'ün kökü nerededir?</p><div class="b-sol"><p>$x = 5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="İkinci dereceden fonksiyonlar" data-toc-k="2" data-toc-short="2 Paraboller">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Genel biçim ve tepe noktası biçimi</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Şablon $y = x^2 - 4x + 3$'e uyar mı? Farkın karesi özdeşliğiyle $x^2 - 4x + 4 = (x - 2)^2$'dir.
+                Yani $x^2 - 4x + 3 = (x - 2)^2 - 1$: Şablonun ucu $(2, -1)$'e gelir. Bu hileye <b>tam kareye tamamlama</b> denir.</p></div></div>
+            <div class="b-text"><p>Her ikinci dereceden fonksiyon iki biçimde yazılabilir. <b>Genel biçim</b> $y$ eksenini kestiği noktayı,
+                <b>tepe noktası biçimi</b> tepe noktasını gösterir. Grafiği, tepe noktasından geçen düşey doğruya göre simetrik bir paraboldür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İKİNCİ DERECEDEN FONKSİYONLAR</div>
+                <div class="b-text">
+                    <p><b>Tepe noktası biçimi:</b> $f(x) = a(x - r)^2 + k$, tepe noktası $T(r, k)$.</p>
+                    <p><b>Genel biçim:</b> $f(x) = ax^2 + bx + c$, $a \neq 0$ · <b>$a = 1$ ise:</b> $f(x) = x^2 + bx + c$.</p>
+                    <p><b>Tam kareye tamamlama:</b> $x^2 + bx + c = \left(x + \tfrac{b}{2}\right)^2 - \left(\tfrac{b}{2}\right)^2 + c$, yani $T\!\left(-\tfrac{b}{2},\ c - \tfrac{b^2}{4}\right)$.</p>
+                    <p>$ax^2 + bx + c$'de önce ilk iki terimden $a$'yı ortak paranteze al.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Tarif:</b> $x$'in önündeki sayının yarısını al, karesini ekle ve hemen geri çıkar: $x^2 + 6x = (x + 3)^2 - 9$.</p>
+            <p class="b-note"><b>Çizmek:</b> Tepe noktasını işaretle, sonra tepe noktasından 1 sağa ve $a$ yukarı, 2 sağa ve $4a$ yukarı git; sola doğru simetrik olarak aynısını yap.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TEPE NOKTASI BİÇİMİ</div>
+        <p class="b-help" style="margin:0 0 12px">Tepe noktasını sürükle ya da sürgüleri kullan. Grafiğin altında aynı fonksiyon genel biçimde yazılıdır.</p>
+        <div data-widget="parabel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · $a = 1$ İLE</div>
+            <div class="b-text"><p>$f(x) = x^2 - 6x + 5$'in tepe noktasını bul.</p></div>
+            <div class="b-sol"><p>$x^2 - 6x + 9 - 9 + 5 = (x - 3)^2 - 4$.</p>
+                <p><span class="b-res">$T(3, -4)$</span>, kolları yukarı doğru, temel parabolün biçiminde.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÇARPANLA</div>
+            <div class="b-text"><p>$f(x) = 2x^2 + 8x + 3$'ün tepe noktasını bul.</p></div>
+            <div class="b-sol"><p>$2(x^2 + 4x) + 3 = 2\left[(x + 2)^2 - 4\right] + 3 = 2(x + 2)^2 - 5$.</p>
+                <p><span class="b-res">$T(-2, -5)$</span>, kolları yukarı doğru, temel parabolden daha dar.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Tepe noktasını ve kolların yönünü belirt: a) $(x - 4)^2 + 1$ &nbsp; b) $-(x + 1)^2 - 2$ &nbsp; c) $3x^2 - 5$ &nbsp; d) $0{,}5(x - 2)^2$</p></div>
+            <div class="b-sol"><p>a) $T(4, 1)$, yukarı &nbsp; b) $T(-1, -2)$, aşağı &nbsp; c) $T(0, -5)$, yukarı, dar &nbsp; d) $T(2, 0)$, yukarı, geniş</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Genel biçimde yaz: a) $(x + 3)^2 - 7$ &nbsp; b) $(x - 1)^2 + 4$ &nbsp; c) $-(x - 2)^2 + 1$</p></div>
+            <div class="b-sol"><p>a) $x^2 + 6x + 2$ &nbsp; b) $x^2 - 2x + 5$ &nbsp; c) $-x^2 + 4x - 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tepe noktasını tam kareye tamamlayarak bul: a) $x^2 + 4x - 1$ &nbsp; b) $x^2 - 5x + 4$ &nbsp; c) $-x^2 + 6x$</p></div>
+            <div class="b-hint"><p>c)'de önce $-1$'i ortak paranteze al: $-(x^2 - 6x)$.</p></div>
+            <div class="b-sol"><p>a) $(x + 2)^2 - 5$, $T(-2, -5)$ &nbsp; b) $(x - 2{,}5)^2 - 2{,}25$, $T(2{,}5;\ -2{,}25)$ &nbsp; c) $-(x - 3)^2 + 9$, $T(3, 9)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir su fıskiyesi $y = -0{,}5x^2 + 2x + 1$ eğrisini izliyor ($x$ ve $y$ m cinsinden). Su ne kadar yükselir ve memeden ne kadar uzakta?</p></div>
+            <div class="b-sol"><p>$-0{,}5(x^2 - 4x) + 1 = -0{,}5(x - 2)^2 + 3$: en yüksek nokta <span class="b-res">3 m yükseklikte, memeden 2 m uzakta</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>a) Bir parabolün tepe noktası $T(2, -1)$ ve parabol $P(4, 3)$'ten geçiyor. Denklemini bul. &nbsp; b) Hangi $b$ sayıları için $y = x^2 + bx + 4$'ün tepe noktası $x$ ekseni üzerindedir?</p></div>
+            <div class="b-sol"><p>a) $a(4 - 2)^2 - 1 = 3 \Rightarrow a = 1$: $y = (x - 2)^2 - 1$ &nbsp; b) $4 - \tfrac{b^2}{4} = 0 \Rightarrow b = \pm 4$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-4" data-ph="k ="><p class="b-q-text">$f(x) = x^2 - 6x + 5$'in tepe noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$(x - 3)^2 - 4$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="r ="><p class="b-q-text">$f(x) = x^2 + 8x$'in tepe noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$(x + 4)^2 - 16$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$x^2 + 2x - 3$'ün tepe noktası biçimi hangisidir?</p><div class="b-mc"><button>$(x + 1)^2 - 4$</button><button>$(x - 1)^2 - 4$</button><button>$(x + 1)^2 - 3$</button></div><div class="b-sol"><p>$x^2 + 2x + 1 - 1 - 3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$y = -2x^2$, $y = 0{,}5(x - 1)^2$, $y = -0{,}25x^2 + 3$ ve $y = 4(x + 2)^2 - 1$ parabollerinden hangisinin kolları aşağı doğrudur ve temel parabolden daha dardır?</p></div>
+            <div class="b-sol"><p>Yalnızca $y = -2x^2$: $|a| > 1$ olan negatif bir $a$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.2. bölümle ilişkilendir:</b> $y = x^{-2}$'yi, kutup noktası $x = 3$'te ve yatay asimptotu $y = 1$'de olacak biçimde ötele. Yeni grafiğin kökleri var mı?</p></div>
+            <div class="b-sol"><p>$y = \dfrac{1}{(x - 3)^2} + 1$. Kök yok, çünkü iki terim de pozitif.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir top $h(x) = -0{,}05x^2 + x + 1{,}5$ yörüngesinde uçuyor ($x$ yatay uzaklık, $h$ yükseklik, ikisi de m cinsinden). En fazla ne kadar yükseğe çıkar?</p></div>
+            <div class="b-sol"><p>$-0{,}05(x^2 - 20x) + 1{,}5 = -0{,}05(x - 10)^2 + 6{,}5$: 10 m uçuş uzaklığından sonra <span class="b-res">6,5 m</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Tam kareye tamamlayarak göster: $f(x) = ax^2 + bx + c$'nin tepe noktası $T\!\left(-\tfrac{b}{2a},\ c - \tfrac{b^2}{4a}\right)$'dedir.</p></div>
+            <div class="b-sol"><p>$a\left(x^2 + \tfrac{b}{a}x\right) + c = a\left[\left(x + \tfrac{b}{2a}\right)^2 - \tfrac{b^2}{4a^2}\right] + c = a\left(x + \tfrac{b}{2a}\right)^2 + c - \tfrac{b^2}{4a}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Parabol mü, zincir eğrisi mi?" data-toc-k="X" data-toc-short="Zincir eğrisi">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH VE MİMARİ</span></div>
+    <h2>Parabol mü, zincir eğrisi mi?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Bir zinciri iki çiviye as. Kolları yukarı doğru bir parabole benzer; Galileo Galilei de 1638'de onu yaklaşık olarak parabol biçiminde anlatmıştı.
+                Joachim Jungius onun bir parabol olmadığını gösterdi; sonucu ölümünden sonra, 1669'da yayımlandı. Doğru eğriyi, <b>zincir eğrisini</b> (katener),
+                1691'de Johann Bernoulli, Gottfried Wilhelm Leibniz ve Christiaan Huygens birbirinden bağımsız olarak buldu.</p>
+            <p>Bir zincir eğrisi ters çevrilirse yalnızca kendi kendini taşıyan ve hiçbir yerde yana doğru açılmayan bir kemer elde edilir.
+                St. Louis'deki Gateway Arch böyle yapılmıştır: 192 m yüksekliğinde ve tabanda 192 m genişliğinde. Aynı üç noktadan geçen bir parabol $y = 192 - \tfrac{x^2}{48}$ olurdu.
+                Tepe noktasının yakınında iki eğri birbirine çok benzer, ayaklara doğru zincir eğrisi daha dikleşir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> Galileo Galilei, Discorsi, Leiden 1638. Joachim Jungius, Geometria empirica, Hamburg 1669.
+            Johann Bernoulli, G. W. Leibniz, C. Huygens, Acta Eruditorum, Haziran 1691. Gateway Arch'ın ölçüleri: U.S. National Park Service.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>UZATMA VE YANSITMA</h4><p>$a \cdot f(x)$: $y$ yönünde $a$ çarpanı, $a < 0$ için $x$ eksenine göre yansıtılmış.</p></div>
+        <div><p>$-2x^2$: aşağı, dar</p></div></div>
+    <div class="b-rueck"><div><h4>ÖTELEME</h4><p>$f(x - r) + k$: $r$ kadar sağa, $k$ kadar yukarı.</p></div>
+        <div><p>$(x + 4)^2$: 4 birim sola</p></div></div>
+    <div class="b-rueck"><div><h4>TEPE NOKTASI BİÇİMİ</h4><p>$a(x - r)^2 + k$, tepe noktası $T(r, k)$</p></div>
+        <div><p>$2(x + 2)^2 - 5$: $T(-2, -5)$</p></div></div>
+    <div class="b-rueck"><div><h4>GENEL BİÇİM</h4><p>$ax^2 + bx + c$, $y$ eksenini kestiği nokta $(0, c)$</p></div>
+        <div><p>$(x - 1)^2 + 4 = x^2 - 2x + 5$</p></div></div>
+    <div class="b-rueck"><div><h4>TAM KAREYE TAMAMLAMA</h4><p>$x$'in önündeki sayının yarısının karesini ekle ve çıkar.</p></div>
+        <div><p>$x^2 - 6x + 5 = (x - 3)^2 - 4$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="-3" data-ph="r ="><p class="b-q-text">$y = (x + 3)^2 - 2$'nin tepe noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$T(-3, -2)$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="c ="><p class="b-q-text">$(x - 1)^2 + 4$'ü $x^2 + bx + c$ biçiminde yaz. $c$ kaçtır?</p><div class="b-sol"><p>$x^2 - 2x + 1 + 4$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$y = -x^2 + 1$ temel parabolden nasıl elde edilir?</p><div class="b-mc"><button>1 sağa, yansıtılmış</button><button>1 sola, yansıtılmış</button><button>yansıtılmış, 1 yukarı</button></div><div class="b-sol"><p>$x$ eksenine göre yansıtılmış, sonra 1 birim yukarı ötelenmiş.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · CAS İLE</div>
+            <div class="b-q" data-ans="3" data-ph="Metre"><p class="b-q-text">$y = -0{,}5x^2 + 2x + 1$ fıskiyesi ne kadar yükselir?</p><div class="b-sol"><p>$-0{,}5(x - 2)^2 + 3$</p></div></div>
+            <div class="b-q" data-ans="-5" data-ph="k ="><p class="b-q-text">$y = 2x^2 + 8x + 3$'ün tepe noktasının $y$ koordinatı nedir?</p><div class="b-sol"><p>$2(x + 2)^2 - 5$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">$h(x) = \tfrac{1}{x + 2} - 1$'in kökü nerededir?</p><div class="b-sol"><p>$x + 2 = 1$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOLLER</span><span class="b-lab-what">Tepe noktası, uzatma, öteleme</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TOPLAMIN KARESİ</span><span class="b-lab-what">Resim olarak tam kareye tamamlama</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 9. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+</body>
+</html>
