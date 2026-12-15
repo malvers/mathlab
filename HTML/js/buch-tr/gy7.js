@@ -131,6 +131,26 @@ window.BuchTR && BuchTR.add('gy7', {
         'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':
             'Daire grafiği burada uygun değil: Bir bütünün parçalarını gösterir. Tek tek haftaların boyları toplanınca anlamlı bir bütün oluşturmaz.',
         'Das Liniendiagramm passt: Es zeigt, wie sich ein Wert im Lauf der Zeit verändert.': 'Çizgi grafiği uygun: Bir değerin zaman içinde nasıl değiştiğini gösterir.',
+        // schraegbild7 (Schrägbild = eğik görünüm, Zweitafelbild = iki görünüm: Aufriss / Grundriss = önden / üstten görünüm, Rissachse =
+        // izdüşüm ekseni x12, Ordnungslinie = bağlantı çizgisi, wahre Länge = gerçek uzunluk; the apex K, G, A_y, A, Ç, h_y: tr0 rules)
+        'Schrägbild': 'Eğik görünüm', 'Zweitafelbild': 'İki görünüm', 'Wahre Länge': 'Gerçek uzunluk', 'Darstellung': 'Gösterim', 'Körper': 'Cisim',
+        'Kante $b$': 'Ayrıt $b$', 'Deckkante $b$': 'Tavan ayrıtı $b$', 'Breite $b$': 'Genişlik $b$', 'Grundkante $a$': 'Taban ayrıtı $a$', 'Höhe $h$': 'Yükseklik $h$',
+        'AUFRISS': 'ÖNDEN GÖRÜNÜM', 'GRUNDRISS': 'ÜSTTEN GÖRÜNÜM', 'Stoff': 'Malzeme', 'Fichtenholz': 'Ladin ağacı', 'Glas': 'Cam', 'Stahl': 'Çelik',
+        // faltnetz7
+        'Falten': 'Katla', '▶ Zusammenfalten': '▶ Katla', '◀ Auffalten': '◀ Aç', 'Ein Netz faltet sich zu einem Körper': 'Bir açınım katlanarak cisme dönüşür',
+        // drittel7
+        'Zusammenschieben': 'Birleştir', '▶ Zusammenschieben': '▶ Birleştir', '◀ Auseinander': '◀ Ayır',
+        'Drei gleiche Pyramiden ergeben einen Würfel': 'Üç eş piramit bir küp oluşturur',
+        'Der Würfel hat die Kantenlänge $a$. Alle drei Pyramiden haben ihre Spitze in derselben Würfelecke. Jede hat ein Quadrat mit $G = a^2$ als Grundfläche und die Höhe $h = a$.':
+            'Küpün ayrıt uzunluğu $a$\'dır. Üç piramidin de tepe köşesi küpün aynı köşesindedir. Her birinin tabanı $G = a^2$ olan bir karedir ve yüksekliği $h = a$\'dır.',
+        '$V_{\\text{Pyramide}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$': '$V_{\\text{piramit}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$',
+        // eckenwinkel7 (regular polygons around one vertex)
+        'Dreiecke': 'Üçgenler', 'Quadrate': 'Kareler', 'Fünfecke': 'Beşgenler', 'Sechsecke': 'Altıgenler', 'Vieleck': 'Çokgen', 'Anzahl an der Ecke': 'Bir köşedeki sayı', 'flach': 'düz',
+        'Genau $360^\\circ$: Die Vielecke liegen flach in der Ebene, ein Parkett. Eine Ecke eines Körpers entsteht nicht.':
+            'Tam $360^\\circ$: Çokgenler düzlemde düz yatar, bir döşeme oluşur. Cismin bir köşesi oluşmaz.',
+        'Mehr als $360^\\circ$: Die Vielecke überlappen sich. Daraus lässt sich keine Ecke falten.': '$360^\\circ$\'den fazla: Çokgenler üst üste biner. Bundan bir köşe katlanamaz.',
+        'Spalten: wie viele Vielecke an einer Ecke. Genau fünf Felder haben ein Häkchen: Es gibt genau fünf platonische Körper.':
+            'Sütunlar: bir köşede kaç çokgen olduğu. Tam beş hücrede onay işareti var: Tam beş Platon cismi vardır.',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -192,6 +212,24 @@ window.BuchTR && BuchTR.add('gy7', {
         // diagramm7: the chart title in bold above the table
         ['Wie kommst du zur Schule? Umfrage in einer Klasse', 'Okula nasıl geliyorsun? Bir sınıfta anket'],
         ['Klassensprecherwahl: Stimmen', 'Sınıf başkanı seçimi: oylar'], ['Höhe einer Sonnenblume, jede Woche gemessen', 'Her hafta ölçülen bir ayçiçeğinin boyu'],
+        // schraegbild7: the counts under the name of the solid, the three representations
+        [' · Ecken $', ' · köşe $'], ['$ · Kanten $', '$ · ayrıt $'], ['$ · Flächen $', '$ · yüz $'],
+        ['<b>Schrägbild:</b> Kanten, die nach hinten gehen, zeichnest du unter $45^\\circ$ und auf die <b>Hälfte</b> verkürzt. Alle anderen Kanten haben ihre wahre Länge. Verdeckte Kanten sind gestrichelt.',
+            '<b>Eğik görünüm:</b> Arkaya doğru giden ayrıtları $45^\\circ$ eğimle ve <b>yarı</b> uzunlukta çizersin. Bütün öbür ayrıtlar gerçek uzunluktadır. Görünmeyen ayrıtlar kesikli çizilir.'],
+        ['<b>Aufriss</b> (oben): der Körper von vorn. <b>Grundriss</b> (unten): von oben. Zusammengehörige Punkte liegen auf einer <b>Ordnungslinie</b> senkrecht zur Rissachse $x_{12}$. ',
+            '<b>Önden görünüm</b> (üstte): cisim önden. <b>Üstten görünüm</b> (altta): yukarıdan. Birbirine karşılık gelen noktalar, $x_{12}$ izdüşüm eksenine dik bir <b>bağlantı çizgisi</b> üzerindedir. '],
+        ['Bezeichnung: $A\'$ im Grundriss, $A\'\'$ im Aufriss.', 'Gösterim: üstten görünümde $A\'$, önden görünümde $A\'\'$.'],
+        ['Gemessen: $\\overline{SB} \\approx ', 'Ölçülen: $|KB| \\approx '],
+        // schraegbild7 with data-calc (after the tr0 rule: h_y, A_y, A, Ç)
+        ['$h_y$ ist die Höhe einer Seitenfläche, hier gemessen: $h_y \\approx ', '$h_y$ bir yan yüzün yüksekliğidir, burada ölçülen: $h_y \\approx '],
+        ['$: Ergänze den Stumpf zur ganzen Pyramide (Höhe $', '$: Kesik piramidi tam bir piramide tamamla (yükseklik $'], ['$ cm) und ziehe die kleine Spitze ab.', '$ cm) ve küçük tepeyi çıkar.'],
+        // faltnetz7: Euler with the Turkish letters K, A, Y (köşe, ayrıt, yüz)
+        ['Ecken $e = ', 'Köşe $K = '], ['$ · Kanten $k = ', '$ · ayrıt $A = '], ['$ · Flächen $f = ', '$ · yüz $Y = '],
+        // drittel7
+        ['Drei gleiche Pyramiden füllen den Würfel: $3 \\cdot V_{\\text{Pyramide}} = a^3$, also', 'Üç eş piramit küpü doldurur: $3 \\cdot V_{\\text{piramit}} = a^3$, öyleyse'],
+        // eckenwinkel7
+        ['Jeder Innenwinkel: $', 'Her iç açı: $'], ['^\\circ$ · an der Ecke: $', '^\\circ$ · köşede: $'],
+        ['Weniger als $360^\\circ$: Klappt man die Lücke zu, entsteht eine räumliche Ecke. ', '$360^\\circ$\'den az: Boşluk kapatılınca uzayda bir köşe oluşur. '],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -212,6 +250,13 @@ window.BuchTR && BuchTR.add('gy7', {
         // rectangle Ç (çevre, sözlük section 6); tied to the markup of these outputs
         [/^[\s\S]*(?:class="um7-row|Masse aus )[\s\S]*$/, s => s.replace(/\\varrho(?![a-z])/g, 'd')
             .replace(/(?<![\\A-Za-z])u(?= = 2a \+ 2b| - 2a| = 20\\,\\text\{cm\})/g, '\\text{Ç}')],
+        // the apex of a pyramid is K (tepe köşesi, sözlük tr-3): the labels S, S′, S″ in the pictures of schraegbild7
+        [/^<svg[^>]*aria-label="[^"]* im (?:Schrägbild|Zweitafelbild)"[\s\S]*$/, s => s.replace(/>S([′″]?)<\/text>/g, '>K$1</text>')],
+        // prisms and pyramids with data-calc (schraegbild7; the output ends with "Masse aus …"): lateral area A_y, surface area A, perimeter of
+        // the base Ç, height of a lateral face h_y (yan yüz), V_büyük / V_küçük (as mathegy6-tr prisma6)
+        [/^[\s\S]*Masse aus [\s\S]*$/, s => s.replace(/\$M = /g, '$A_y = ').replace(/\$M \\approx/g, '$A_y \\approx').replace(/\$O = /g, '$A = ')
+            .replace(/\$O \\approx/g, '$A \\approx').replace(/ \+ M\$/g, ' + A_y$').replace(/\$A_y = u \\cdot h/g, '$A_y = \\text{Ç} \\cdot h').replace(/h_s/g, 'h_y')
+            .replace(/\\text\{groß\}/g, '\\text{büyük}').replace(/\\text\{klein\}/g, '\\text{küçük}')],
         // book tr-11 mathegy7-tr:
         // kreisgerade7: the three cases in Turkish word order (the name of the line is the predicate at the end), the intersection
         // points K₁, K₂ (kesişim noktası, as tr-1), the chord [K₁K₂]
@@ -266,6 +311,28 @@ window.BuchTR && BuchTR.add('gy7', {
             ': ' + ({ Säulendiagramm: 'sütun grafiği', Liniendiagramm: 'çizgi grafiği', Kreisdiagramm: 'daire grafiği' }[c])],
         [/Zusammen: (\d+) (Antworten|Stimmen) = 100 % = 360°\. Im Kreisdiagramm gehören zu 1 % genau 3,6°\./g,
             (m, n, u) => 'Toplam: ' + n + (u === 'Antworten' ? ' cevap' : ' oy') + ' = %100 = 360°. Daire grafiğinde %1\'e tam 3,6° karşılık gelir.'],
+        // schraegbild7: the true length in Turkish word order ([KB], |KB|), the trapezia of the frustum, the material of the mass, the aria
+        [/Die Seitenkante (<span class="g-cy">)\$\\overline\{SB\}\$(<\/span>) liegt schräg im Raum\. In beiden Rissen erscheint sie <b>verkürzt<\/b>\. Drehe sie im Grundriss um \$S'\$, bis sie parallel zur Rissachse liegt: \$B_0'\$\. /g,
+            'Yanal ayrıt $1$$[KB]$$$2 uzayda eğik durur. İki görünümde de <b>kısalmış</b> görünür. Onu üstten görünümde, izdüşüm eksenine paralel olana kadar $$K\'$$ etrafında döndür: $$B_0\'$$. '],
+        [/Die Ordnungslinie führt zu \$B_0''\$\. Die Strecke (<span class="g-lam">)\$\\overline\{S''B_0''\}\$(<\/span>) zeigt die <b>wahre Länge<\/b>\./g,
+            'Bağlantı çizgisi $$B_0\'\'$$ noktasına götürür. $1$$[K\'\'B_0\'\']$$$2 doğru parçası <b>gerçek uzunluğu</b> gösterir.'],
+        [/Die vier Seitenflächen sind Trapeze mit der Höhe \$h_y \\approx ([^$]+)\$\./g, 'Dört yan yüz, yüksekliği $$h_y \\approx $1$$ olan yamuklardır.'],
+        [/Masse aus (Fichtenholz|Glas|Stahl) \(/g, (m, s) => ({ Fichtenholz: 'Ladin ağacından', Glas: 'Camdan', Stahl: 'Çelikten' }[s]) + ' yapılırsa kütle ('],
+        [/^(.+) im (Schrägbild|Zweitafelbild)$/, (m, b, v) => (v === 'Schrägbild' ? 'Eğik görünümde ' : 'İki görünümde ') + ({ 'Würfel': 'küp', 'Quader': 'dikdörtgenler prizması',
+            'Dreiecksprisma': 'üçgen prizma', 'Sechseckprisma': 'altıgen prizma', 'Quadratische Pyramide': 'kare piramit', 'Dreieckspyramide': 'üçgen piramit',
+            'Pyramidenstumpf': 'kesik piramit' }[b] || b)],
+        // faltnetz7: "6 Vierecke", "1 Viereck, 4 Dreiecke" after the name (a Turkish noun stays singular after a number), Euler K − A + Y,
+        // the sentence about the regular solids
+        [/(\d+) (Dreiecke?|Vierecke?|Fünfecke?|Sechsecke?)(?=, |<\/p>)/g, (m, n, w) => n + ' ' + ({ Dreieck: 'üçgen', Viereck: 'dörtgen', Fünfeck: 'beşgen',
+            Sechseck: 'altıgen' }[w.replace(/e$/, '')])],
+        [/\$e - k \+ f = /g, '$$K - A + Y = '],
+        [/Alle Flächen sind gleiche regelmäßige (Dreiecke|Vierecke|Fünfecke|Sechsecke), an jeder Ecke stoßen (\d+) zusammen\./g, (m, w, n) => 'Bütün yüzler eş ' +
+            { Dreiecke: 'eşkenar üçgenlerdir', Vierecke: 'karelerdir', Fünfecke: 'düzgün beşgenlerdir', Sechsecke: 'düzgün altıgenlerdir' }[w] + '; her köşede ' + n + ' tanesi birleşir.'],
+        // eckenwinkel7: "So ist das <b>Ikosaeder</b> gebaut.", the gap, the aria
+        [/So ist (?:der|das) <b>([^<]+)<\/b> gebaut\./g, (m, s) => '<b>' + ({ 'Tetraeder': 'Tetrahedron', 'Würfel': 'Küp', 'Oktaeder': 'Oktahedron',
+            'Dodekaeder': 'Dodekahedron', 'Ikosaeder': 'İkosahedron' }[s] || s) + '</b> böyle oluşur.'],
+        [/>Lücke (\d+)°</g, '>Boşluk $1°<'],
+        [/^(\d+) regelmäßige (\d+)-Ecke an einer Ecke$/, (m, n, k) => 'Bir köşede ' + n + ' düzgün ' + ({ 3: 'üçgen', 4: 'dörtgen', 5: 'beşgen', 6: 'altıgen' }[k] || k + '-gen')],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
