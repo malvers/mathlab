@@ -563,7 +563,25 @@ Terms the book adds go here.
 
 ## mathegy12lk-tr (GY 12 Leistungskurs, block tr-23)
 
-Terms the book adds go here.
+Terms GY 12 LK (`mathegy12lk-tr`, block tr-23, 15.12.2026) added. About 85 % of the German lines equal `mathegy12` (Grundkurs)
+or `mathe13lk` (lb5-2 ~ lb3-2, lb6 ~ lb4) and kept their published Turkish line by line; "Leistungskurs" is explained on the
+start page with the wording of `mathegy12-tr`. The widgets use the same words.
+
+| German | Turkish |
+|---|---|
+| lineare Substitution · Kettenregel rückwärts | doğrusal değişken değiştirme · geriye doğru zincir kuralı |
+| Keplersche Fassregel · Simpsonregel · Abbruchregel · Parabelbögen | Kepler'in fıçı kuralı · Simpson kuralı · durdurma kuralı · parabol yayları; in capitals SIMPSON (a name keeps its Latin I) |
+| Fehler sinkt etwa durch 16 (widget `simpson`) | “hata yaklaşık 16 kat küçülür” – "kat" avoids a case suffix after a number the widget computes |
+| unbegrenzte Fläche · Grenzwert · Exponentialverteilung · Lebensdauer · Median | sınırsız alan · limit · üstel dağılım · ömür · medyan (widget `uneigentlich`: alt / üst sınır) |
+| Gabriels Horn · Torricellis Körper | Gabriel'in borusu · Torricelli cismi |
+| größter Sehwinkel · Additionstheorem (tan) | en büyük görüş açısı · toplam-fark formülü |
+| Hessesche Normalform (HNF) · Abstand mit Vorzeichen | Hesse normal biçimi (HNB, as tr-5) · işaretli uzaklık |
+| windschiefe Geraden · Lotfußpunkte $F$, $G$ · Hilfsebene | aykırı doğrular · dikme ayakları $F$, $G$ · yardımcı düzlem |
+| Ebenenschar · Trägergerade · Ebenenbüschel | düzlem ailesi · taşıyıcı doğru · düzlem demeti |
+| chip WIDGETS | ETKİLEŞİMLİ ARAÇ (as mathegy12-tr; mathe13lk-tr wrote ARAÇ) |
+| labs Kursauftakt · Jahresausklang · Klausur 12/I, 12/II | DERS BAŞLANGICI · YIL SONU · 12/I, 12/II YAZILI SINAVI |
+| Brötchen · Rugby · Statue auf dem Sockel | ekmek (as mathegy12-tr) · ragbi · kaide üzerindeki heykel |
+| people | Lea, Max → Elif, Mert (as tr-8) |
 
 ## pruefung-tr (Prüfungstraining, blocks tr-24 Abitur and tr-24b BLF/Vergleichsarbeit)
 
