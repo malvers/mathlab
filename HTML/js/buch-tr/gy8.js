@@ -47,6 +47,8 @@ window.BuchTR && BuchTR.add('gy8', {
         'Schattenmethode': 'Gölge yöntemi', 'Försterdreieck': 'Ormancı üçgeni', 'Methode': 'Yöntem', 'Sonnenhöhe': 'Güneşin yüksekliği',
         'Abstand $d$ zum Baum': 'Ağaca uzaklık $d$', 'Höhe ausrechnen': 'Yüksekliği hesapla', 'Neuer Baum': 'Yeni ağaç', 'Stab 2 m': 'Çubuk 2 m',
         'Baum und Stab mit ihren Schatten': 'Gölgeleriyle ağaç ve çubuk', 'Höhenmessung mit dem Försterdreieck': 'Ormancı üçgeniyle yükseklik ölçümü',
+        // rueckwaerts8 ('Neues Rätsel' as js/buch-tr/gy5.js says it, not loaded here; 'Richtig!' as js/buch-tr/zahlen.js)
+        'Rückwärts: ein Schritt': 'Geriye doğru: bir adım', 'Neues Rätsel': 'Yeni bilmece', 'Startzahl': 'Başlangıç sayısı',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -112,6 +114,10 @@ window.BuchTR && BuchTR.add('gy8', {
             'Gözünün önünde ikizkenar dik bir üçgen tutuyorsun (göz yüksekliği $1{,}6$ m) ve uzun kenarı boyunca nişan alıyorsun. Bu çizgi $45^\\circ$ ile yükselir: '],
         ['Treffer!</b> Du siehst genau die Spitze.', 'Tam isabet!</b> Tepeyi tam olarak görüyorsun.'],
         ['Deine Peillinie geht über die Spitze hinweg: Geh näher heran.', 'Nişan çizgin tepenin üstünden geçiyor: Daha yakına gel.'],
+        // rueckwaerts8
+        ['Das passt nicht.', 'Bu tutmuyor.'], ['Richtig!', 'Doğru!'],
+        ['Probier eine Zahl im ersten Kästchen, oder rechne rückwärts: Jede Rechnung wird durch ihre Umkehrung ersetzt, plus durch minus, mal durch geteilt.',
+            'İlk kutuya bir sayı yazıp dene ya da geriye doğru hesapla: Her işlem tersiyle değiştirilir; toplama yerine çıkarma, çarpma yerine bölme gelir.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -219,6 +225,19 @@ window.BuchTR && BuchTR.add('gy8', {
         [/\. Tatsächlich ist der Baum \$([^$]*)\$ m hoch\./g, (m, h) => '. Ağaç gerçekte $' + h + '$ m yüksekliğinde.'],
         [/Auf \$d = ([^$]*)\$ m steigt sie um \$([^$]*)\$ m\./g, (m, a, b) => '$d = ' + a + '$ m boyunca $' + b + '$ m yükselir.'],
         [/Du siehst den Baum in \$([^$]*)\$ m Höhe, unter der Spitze: Geh weiter zurück\./g, (m, h) => 'Ağacı $' + h + '$ m yükseklikte, tepesinin altında görüyorsun: Daha geriye git.'],
+        // rueckwaerts8: the puzzle in words ("5 ekledim, sonra 3 ile çarptım, sonra 2'ye böldüm …", the dative suffix after the divisor),
+        // the try and the backward solution
+        ...(() => {
+            const dat = n => n + "'" + ({ 0: 'a', 1: 'e', 2: 'ye', 3: 'e', 4: 'e', 5: 'e', 6: 'ya', 7: 'ye', 8: 'e', 9: 'a' })[n % 10];
+            const op = q => q.replace(/^plus (\d+)$/, '$1 ekledim').replace(/^minus (\d+)$/, '$1 çıkardım').replace(/^mal (\d+)$/, '$1 ile çarptım')
+                .replace(/^geteilt durch (\d+)$/, (m, d) => dat(+d) + ' böldüm');
+            return [
+                [/Ich denke mir eine Zahl und rechne: (.+?)\. Heraus kommt \$([^$]*)\$\. Welche Zahl war es\?/g,
+                    (m, ops, e) => 'Aklımdan bir sayı tuttum ve şunları yaptım: ' + ops.split(', dann ').map(op).join(', sonra ') + '. Sonuç $' + e + '$. Tuttuğum sayı kaçtı?'],
+                [/Mit \$([^$]*)\$ kommt \$([^$]*)\$ heraus\. /g, (m, a, b) => '$' + a + '$ ile sonuç $' + b + '$ olur. '],
+                [/Rückwärts von \$([^$]*)\$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>/g, (m, e) => 'Sonuçtan ($' + e + '$) geriye doğru, ters işlemlerle: Başlangıç sayısı <b>'],
+            ];
+        })(),
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
