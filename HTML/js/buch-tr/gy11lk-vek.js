@@ -24,6 +24,12 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         'Welches Koordinatensystem?': 'Hangi koordinat sistemi?', 'Ein Punkt im Raum mit seinen Zylinder- oder Kugelkoordinaten': 'Uzayda bir nokta ve onun silindirik ya da küresel koordinatları',
         'Abstand $r$ zur $z$-Achse': '$z$ eksenine uzaklık $r$', 'Winkel $\\varphi$': 'Açı $\\varphi$', 'Höhe $z$': 'Yükseklik $z$',
         'Abstand $r$ zum Ursprung': 'Orijine uzaklık $r$', 'Länge $\\varphi$': 'Boylam $\\varphi$', 'Breite $\\vartheta$': 'Enlem $\\vartheta$',
+        // linabh3d (lb3-2): linear (un)abhängig = doğrusal bağımsız / bağımlı, komplanar = düzlemsel, kollinear = doğrusal
+        'unabhängig': 'bağımsız', 'komplanar': 'düzlemsel', 'zwei parallel': 'ikisi paralel',
+        'Drei Vektoren vom Ursprung aus und die Ebene, die zwei von ihnen aufspannen': 'Orijinden çıkan üç vektör ve ikisinin gerdiği düzlem',
+        // varignon3d (lb3-2): Mittenviereck = orta noktalar dörtgeni, räumliches Viereck = uzaysal dörtgen
+        'eben': 'düzlemsel', 'räumlich': 'uzaysal', 'nicht konvex': 'dışbükey değil',
+        'Ein Viereck im Raum mit dem Parallelogramm seiner Seitenmitten': 'Uzayda bir dörtgen ve kenar orta noktalarının oluşturduğu paralelkenar',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
@@ -42,6 +48,21 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         ['$. Alle Punkte mit demselben $r$ liegen auf einem Zylindermantel um die $z$-Achse.', "$. $r$'si aynı olan tüm noktalar $z$ ekseni etrafındaki bir silindir yüzeyinin üzerindedir."],
         ['$. Alle Punkte mit demselben $r$ liegen auf einer Kugel um den Ursprung; auf der Erde sind $\\varphi$ und $\\vartheta$ die geografische Länge und Breite.',
     "$. $r$'si aynı olan tüm noktalar merkezi orijin olan bir kürenin üzerindedir; Dünya'da $\\varphi$ ve $\\vartheta$ coğrafi boylam ve enlemdir."],
+        // linabh3d (the zero vector written as in the pages, $\vec{0}$)
+        ['$r\\vec{a} + s\\vec{b} + t\\vec{c} = \\vec{o}$ als Gleichungssystem: $', '$r\\vec{a} + s\\vec{b} + t\\vec{c} = \\vec{0}$ denklem sistemi olarak: $'],
+        ['Das Gauß-Verfahren führt auf die Einheitsmatrix: Nur $r = s = t = 0$ löst das System. Die Vektoren sind <b>linear unabhängig</b>, sie liegen nicht in einer Ebene.',
+    'Gauss yöntemi birim matrise götürür: Sistemi yalnızca $r = s = t = 0$ çözer. Vektörler <b>doğrusal bağımsızdır</b>, bir düzlemde bulunmazlar.'],
+        ['Das System hat auch Lösungen mit Zahlen, die nicht alle null sind, denn $', 'Sistemin, sayıların hepsi sıfır olmayan çözümleri de vardır, çünkü $'],
+        ['Das System hat auch Lösungen mit Zahlen, die nicht alle null sind', 'Sistemin, sayıların hepsi sıfır olmayan çözümleri de vardır'],
+        ['. Die Vektoren sind <b>linear abhängig</b>: ', '. Vektörler <b>doğrusal bağımlıdır</b>: '],
+        ['$\\vec{c}$ liegt in der Ebene von $\\vec{a}$ und $\\vec{b}$ (komplanar).', "$\\vec{c}$, $\\vec{a}$ ile $\\vec{b}$'nin düzleminde bulunur (düzlemsel)."],
+        ['$\\vec{a}$ und $\\vec{b}$ sind parallel (kollinear).', '$\\vec{a}$ ve $\\vec{b}$ paraleldir (doğrusal).'],
+        // varignon3d
+        ['Gleiche Vektoren: Zwei Gegenseiten des Mittenvierecks sind parallel und gleich lang, beide halb so lang wie die Diagonale $AC$. Ebenso $',
+    'Eşit vektörler: Orta noktalar dörtgeninin iki karşı kenarı paralel ve eşit uzunluktadır, ikisi de $AC$ köşegeninin yarısı uzunluğundadır. Aynı şekilde $'],
+        ['Die Ecken $A$, $B$, $C$, $D$ liegen in einer Ebene.', '$A$, $B$, $C$, $D$ köşeleri bir düzlemdedir.'],
+        ['Die Ecken liegen <b>nicht</b> in einer Ebene: ein räumliches Viereck.', 'Köşeler bir düzlemde <b>değildir</b>: uzaysal bir dörtgen.'],
+        [' Das Mittenviereck ist trotzdem immer ein ebenes <b>Parallelogramm</b>.', ' Orta noktalar dörtgeni yine de her zaman düzlemsel bir <b>paralelkenardır</b>.'],
     ],
     rule: [
         // tr0: notation of the module, for every book

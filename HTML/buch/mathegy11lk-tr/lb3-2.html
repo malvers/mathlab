@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 LK · Bölüm 3.2 · Doğrusal bağımlılık ve doğrular | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Doğrusal bağımlılık ve bağımsızlık, parametrik biçimde doğrular, iki doğrunun birbirine göre konumu. Bölüm 3.2, etkileşimli ders kitabı Matematik · Gymnasium 11 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 3.2 · ÖĞRENME ALANI 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 3.2 · ÖĞRENME ALANI 3 · MART</p>
+            <h1>Doğrusal bağımlılık ve doğrular</h1>
+            <p class="b-hero-lead">Üç ok ne zaman “gerçekten farklı” yönleri gösterir, ne zaman bir düzlemde bulunur? <b>Doğrusal bağımlılık</b> sorusunu bir denklem sistemiyle yanıtlarsın.
+                Aynı fikirle geometri teoremlerini <b>ispatlarsın</b>; örneğin her dörtgenin kenar orta noktalarının, uzayda bile, bir paralelkenar oluşturduğunu.
+                Sonra <b>doğruları</b> bir nokta ve bir doğrultuyla tanımlar ve iki doğrunun birbirine göre konumuna karar verirsin. Uzayda bunun için düzlemdekinden bir durum fazladır.</p>
+            <div class="b-chips"><span class="b-chip">10 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">3B</span><span class="b-chip">İSPATLAR</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>vektörlerin <b>doğrusal bağımlılığını</b> ve bağımsızlığını Gauss yöntemiyle incelemek ve sonucu geometrik olarak yorumlamak</li>
+                <li>bölme noktalarını ve ağırlık merkezlerini hesaplamak, teoremleri <b>kapalı vektör zinciriyle</b> ispatlamak</li>
+                <li>doğruları <b>parametrik biçimde</b> kurmak, nokta testi ve iz noktaları; düzlemde <b>parametresiz biçimde</b> de</li>
+                <li>iki doğrunun <b>birbirine göre konumunu</b> belirlemek ve kesişim noktalarını hesaplamak, denklemlerde parametre varken de</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$A(1, 0, 2)$ ve $B(3, 4, 2)$ için $\overrightarrow{AB}$ nedir?</p><div class="b-mc"><button>$(2, 4, 0)$</button><button>$(4, 4, 4)$</button><button>$(-2, -4, 0)$</button></div><div class="b-sol"><p>Bitiş eksi başlangıç.</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">$1 + 2t = 5$ denklemini çöz.</p><div class="b-sol"><p>$t = 2$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$x + y = 3$ ve $x - y = 1$ sistemini çöz. $x$ kaçtır?</p><div class="b-sol"><p>Topla: $2x = 4$, yani $x = 2$, $y = 1$.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$(2, -4, 6)$ ve $(-1, 2, -3)$ paralel midir?</p><div class="b-mc"><button>hayır</button><button>evet</button><button>yalnızca uzunlukları eşitse</button></div><div class="b-sol"><p>Birincisi ikincinin $(-2)$ katıdır.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">İKİ OKLA HER YERE Mİ?</div>
+            <div class="b-text"><p>Düzlemde yalnızca $(1, 2)$ ve $(1, -1)$'in katları uç uca eklenebilir.</p>
+                <ul><li>$(5, 1)$ noktasına ulaşabilir misiniz? Her noktaya?</li><li>$(1, -1)$ yerine $(2, 4)$ okunu alırsanız ne değişir? Uzayda kaç ok gerekir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KENAR ORTA NOKTALARI</div>
+            <div class="b-text"><p>Herhangi bir dörtgen çizin, eğri ya da içbükey olsa da, ve komşu kenarların orta noktalarını birleştirin.</p>
+                <ul><li>Nasıl bir dörtgen oluşuyor? Köşeleri bir düzlemde bulunmayan telden bir dörtgenle deneyin.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">UZAYDA KALEMLER</div>
+            <div class="b-text"><p>İki kalemi doğru modelleri olarak havada tutun.</p>
+                <ul><li>Tüm olası konumları bulun. Hangisi masada değil, yalnızca uzayda vardır?</li></ul></div>
+            <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CİSİMLER</span><span class="b-lab-what">Küpte ayrıtları karşılaştır</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Doğrusal bağımlılık" data-toc-k="1" data-toc-short="1 Bağımlı">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Doğrusal bağımlılık ve bağımsızlık</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$\vec{a} = (1, 2)$ ve $\vec{b} = (1, -1)$ ile düzlemin her noktasına ulaşılır, örneğin $(5, 1) = 2\vec{a} + 3\vec{b}$.
+                $\vec{a}$ ve $2\vec{a}$ ile ise yalnızca bir doğrunun noktalarına, çünkü ikinci ok yeni bir yön getirmez: İkisi <b>doğrusal bağımlıdır</b>.
+                Uzayda her noktaya ulaşmak için bir düzlemde bulunmayan üç vektör gerekir. Dördüncüsü artık yeni bir şey getirmez.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DOĞRUSAL BAĞIMLILIK</div>
+                <div class="b-text">
+                    <p>$\vec{a}$, $\vec{b}$, $\vec{c}$'nin bir <b>doğrusal bileşimi</b>, $r$, $s$, $t$ gerçek sayılarıyla oluşturulan bir $r\vec{a} + s\vec{b} + t\vec{c}$ vektörüdür.</p>
+                    <p>$r\vec{a} + s\vec{b} + t\vec{c} = \vec{0}$ <b>yalnızca</b> $r = s = t = 0$ için geçerliyse vektörlere <b>doğrusal bağımsız</b> denir. Aksi hâlde <b>doğrusal bağımlıdırlar</b>; o zaman en az biri diğerlerinin doğrusal bileşimi olarak yazılabilir.</p>
+                    <p><b>İnceleme:</b> $r\vec{a} + s\vec{b} + t\vec{c} = \vec{0}$ homojen bir denklem sistemidir. Gauss yöntemi birim matrise götürüyorsa vektörler bağımsızdır.</p>
+                    <p><b>Geometrik olarak:</b> iki vektör bağımlı ⟺ paralel (doğrusal); üç vektör bağımlı ⟺ bir düzlemde bulunurlar (düzlemsel). Uzayda dört vektör her zaman bağımlıdır.</p>
+                    <p>Üç bağımsız vektör uzayın bir <b>tabanını</b> oluşturur: Her vektör onların doğrusal bileşimi olarak tam olarak tek bir biçimde yazılabilir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>İki vektör için hızlı test:</b> Birinin her koordinatı, ötekinin koordinatının aynı katı mı? $(2, 4, -6) = 2 \cdot (1, 2, -3)$: paralel.</p>
+            <p class="b-note"><b>Üç nokta bir doğru üzerinde mi?</b> $\overrightarrow{AB}$ ile $\overrightarrow{AC}$'nin doğrusal (paralel) olup olmadığını kontrol et.</p>
+            <p class="b-note"><b>Neden tek?</b> İki gösterim olsaydı farkları, hepsi sıfır olmayan sayılarla $\vec{0}$ veren bir doğrusal bileşim olurdu. Bu, bağımsızlığı dışlar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÜÇ VEKTÖR</div>
+        <p class="b-help" style="margin:0 0 12px">Üç vektör ayarla ya da bir örnek seç. Araç denklem sistemini gösterir, bağımlılığa karar verir ve $\vec{c}$ içindeyse $\vec{a}$ ile $\vec{b}$'nin düzlemini daha belirgin renklendirir.</p>
+        <div data-widget="linabh3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · GAUSS İLE ÜÇ VEKTÖR</div>
+            <div class="b-text"><p>$\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$, $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ doğrusal bağımsız mıdır?</p></div>
+            <div class="b-sol"><p>$r + t = 0$, $r + s = 0$, $s + t = 0$. İlk ikisinden $t = -r$ ve $s = -r$, sonra $-2r = 0$.</p>
+                <p>Yalnızca $r = s = t = 0$: <span class="b-res">doğrusal bağımsız</span>, uzayın bir tabanı.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · PARAMETREYLE</div>
+            <div class="b-text"><p>$\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$, $\begin{pmatrix} 1 \\ 1 \\ t \end{pmatrix}$ hangi $t$ için doğrusal bağımlıdır?</p></div>
+            <div class="b-sol"><p>İlk ikisi paralel değildir. Üçüncüsü onların doğrusal bileşimiyse bağımlıdırlar: birinci satırdan $r = 1$, ikinci satırdan $s = 1$, sonra $t = r + s = 2$.</p>
+                <p><span class="b-res">$t = 2$</span>; diğer tüm $t$ değerleri için üçü bağımsızdır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Vektörler paralel mi? a) $(2, 4, -6)$ ve $(1, 2, -3)$ &nbsp; b) $(1, 2, 3)$ ve $(2, 4, 5)$ &nbsp; c) $(2, -4, 6)$ ve $(-1, 2, -3)$</p></div>
+            <div class="b-sol"><p>a) evet &nbsp; b) hayır, $2 \cdot 3 \neq 5$ &nbsp; c) evet, zıt yönlü</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$A(1, 2, 3)$, $B(2, 4, 5)$ ve $C(4, 8, 9)$ bir doğru üzerinde midir? $(3, r, 6)$ hangi $r$ için $(1, 2, 2)$'ye paraleldir?</p></div>
+            <div class="b-sol"><p>$\overrightarrow{AB} = (1, 2, 2)$, $\overrightarrow{AC} = (3, 6, 6) = 3\overrightarrow{AB}$: evet. $r = 6$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$(4, 5, 6)$'yı 1. örnekteki tabanın doğrusal bileşimi olarak yaz.</p></div>
+            <div class="b-sol"><p>$r + t = 4$, $r + s = 5$, $s + t = 6$; toplam: $r + s + t = 7{,}5$. Yani $s = 3{,}5$, $t = 2{,}5$, $r = 1{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$(1, 2, 0)$, $(0, 1, 3)$ ve $(2, 5, 3)$ doğrusal bağımlı mıdır? Öyleyse, sayıların hepsi sıfır olmadan $\vec{0}$ veren bir doğrusal bileşim ver.</p></div>
+            <div class="b-sol"><p>Evet: $2 \cdot (1, 2, 0) + (0, 1, 3) = (2, 5, 3)$, yani $2\vec{a} + \vec{b} - \vec{c} = \vec{0}$. Vektörlerin hiçbir ikisi paralel değil, yine de üçü bir düzlemde bulunur.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Gerekçelendir: Uzayda dört vektör her zaman doğrusal bağımlıdır. İpucu: $r\vec{a} + s\vec{b} + t\vec{c} + u\vec{d} = \vec{0}$'ı bir denklem sistemi olarak yaz.</p></div>
+            <div class="b-sol"><p>Dört bilinmeyen için üç denklem vardır. Gauss yöntemi en az bir bilinmeyeni serbest bırakır; o sıfırdan farklı seçilirse sayıların hepsi sıfır olmayan bir çözüm elde edilir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="r ="><p class="b-q-text">$r$'nin hangi değeri için $(3, r, 6)$, $(1, 2, 2)$'ye paraleldir?</p><div class="b-sol"><p>Çarpan 3: $r = 6$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">$(1, 0, 1)$, $(0, 1, 1)$ ve $(1, 1, t)$ hangi $t$ için doğrusal bağımlıdır?</p><div class="b-sol"><p>$t = 2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Uzayda üç vektör doğrusal bağımlı. Bu geometrik olarak ne demektir?</p><div class="b-mc"><button>Uzunlukları eşittir.</button><button>Bir düzlemde bulunurlar.</button><button>Birbirlerine diktirler.</button></div><div class="b-sol"><p>Düzlemseldirler.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Bölme oranları ve ispatlar" data-toc-k="2" data-toc-short="2 İspatlar">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Bölme oranları ve vektörlerle ispatlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir $ABCD$ dörtgeninin kenar orta noktaları her zaman bir paralelkenar oluşturur. Vektörlerle bu çabucak gösterilir: $AB$'nin orta noktasından $BC$'nin orta noktasına
+                $\tfrac{1}{2}(\vec{b} + \vec{c}) - \tfrac{1}{2}(\vec{a} + \vec{b})$, yani $\tfrac{1}{2}(\vec{c} - \vec{a})$ götürür ve $DA$'nın orta noktasından $CD$'nin orta noktasına tam olarak aynı vektör götürür.
+                Dört köşenin bir düzlemde bulunduğu hiçbir yerde kullanılmadı. Yani teorem uzaydaki dörtgenler için de geçerlidir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BÖLME NOKTALARI VE İSPATLAR</div>
+                <div class="b-text">
+                    <p><b>Bölme noktası:</b> $\vec{t} = \vec{a} + \tfrac{m}{m + n}\overrightarrow{AB}$ ise $T$, $[AB]$'yi $m : n$ oranında böler. <b>Orta nokta:</b> $\vec{m} = \tfrac{1}{2}(\vec{a} + \vec{b})$.</p>
+                    <p>Bir üçgenin <b>ağırlık merkezi</b>: $\vec{g} = \tfrac{1}{3}(\vec{a} + \vec{b} + \vec{c})$. Her kenarortayı köşeden itibaren $2 : 1$ oranında böler.</p>
+                    <p><b>Kapalı vektör zinciri:</b> Aynı vektörü iki yoldan iki doğrusal bağımsız $\vec{a}$, $\vec{b}$ vektörüyle ifade et. Gösterim tek olduğundan katsayılar birbirine eşittir (<b>katsayıları karşılaştırmak</b>). Bu, bilinmeyen bölme oranları için bir denklem sistemi verir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Varignon teoremi:</b> Adını Pierre Varignon'dan (1654–1722) alır; ispatı ölümünden sonra, 1731'de “Élémens de mathématique”te yayımlandı (kaynak: MacTutor History of Mathematics, St Andrews).</p>
+            <p class="b-note"><b>Ölçmek yerine ispatlamak:</b> Bir resim tek bir durumu gösterir, bir vektör ispatı ise tüm dörtgenler için birden geçerlidir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · UZAYDA KENAR ORTA NOKTALARI</div>
+        <p class="b-help" style="margin:0 0 12px">Köşeleri, düzlemin dışına da, kaydır ya da bir örnek seç. Kenar orta noktaları arasındaki iki pembe ok her zaman aynı $\tfrac{1}{2}(\vec{c} - \vec{a})$ vektörüdür.</p>
+        <div data-widget="varignon3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · BÖLME NOKTASI VE AĞIRLIK MERKEZİ</div>
+            <div class="b-text"><p>$A(1, 0, 0)$, $B(0, 3, 0)$, $C(2, 0, 6)$. Ağırlık merkezini ve $[AB]$'yi $A$'dan itibaren $1 : 2$ oranında bölen $T$ noktasını bul.</p></div>
+            <div class="b-sol"><p>$\vec{g} = \tfrac{1}{3}\begin{pmatrix} 3 \\ 3 \\ 6 \end{pmatrix}$, yani $G(1, 1, 2)$.</p>
+                <p>$\vec{t} = \vec{a} + \tfrac{1}{3}\overrightarrow{AB} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + \tfrac{1}{3}\begin{pmatrix} -1 \\ 3 \\ 0 \end{pmatrix}$, <span class="b-res">$T\!\left(\tfrac{2}{3}, 1, 0\right)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · AĞIRLIK MERKEZİ 2 : 1 BÖLER</div>
+            <div class="b-text"><p>Kapalı bir vektör zinciriyle ispatla: $A$'dan ve $B$'den çıkan kenarortaylar, ikisini de $2 : 1$ oranında bölen bir $G$ noktasında kesişir.</p></div>
+            <div class="b-sol"><p>$\vec{a} = \overrightarrow{AB}$, $\vec{b} = \overrightarrow{AC}$ ile: $\overrightarrow{AG} = r \cdot \tfrac{1}{2}(\vec{a} + \vec{b})$ ve aynı zamanda $\overrightarrow{AG} = \vec{a} + s\left(\tfrac{1}{2}\vec{b} - \vec{a}\right)$.</p>
+                <p>$\vec{a}$'da karşılaştırma: $\tfrac{r}{2} = 1 - s$; $\vec{b}$'de: $\tfrac{r}{2} = \tfrac{s}{2}$. Yani $r = s$ ve $\tfrac{3r}{2} = 1$: <span class="b-res">$r = s = \tfrac{2}{3}$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$M(1, 1, 1)$, $A(3, 0, -1)$ ile $B$'nin orta noktasıdır. $B$'yi bul. $[AB]$'yi $A$'dan itibaren $3 : 1$ oranında bölen nokta hangisidir?</p></div>
+            <div class="b-sol"><p>$\vec{b} = 2\vec{m} - \vec{a} = (-1, 2, 3)$. $\vec{t} = \vec{a} + \tfrac{3}{4}\overrightarrow{AB} = (3, 0, -1) + \tfrac{3}{4}(-4, 2, 4) = (0;\ 1{,}5;\ 2)$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzaydaki bir dörtgenin köşeleri $A(0, 0, 0)$, $B(4, 0, 0)$, $C(4, 4, 2)$, $D(0, 4, -2)$'dir. Dört kenar orta noktasını bul ve bir paralelkenar oluşturduklarını göster.</p></div>
+            <div class="b-sol"><p>$(2, 0, 0)$, $(4, 2, 1)$, $(2, 4, 0)$, $(0, 2, -1)$. Birinciden ikinciye ve dördüncüden üçüncüye her seferinde $(2, 2, 1)$. İki kenarın uzunluğu 3, diğerlerinin de: Köşegenler $AC$ ve $BD$ eşit uzunlukta olduğundan bu bir eşkenar dörtgendir bile.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Vektörlerle ispatla: Bir üçgenin iki kenarının orta noktalarını birleştiren doğru parçası üçüncü kenara paraleldir ve onun yarısı uzunluğundadır.</p></div>
+            <div class="b-sol"><p>$AC$ ve $BC$'nin orta noktaları: $\tfrac{1}{2}(\vec{b} + \vec{c}) - \tfrac{1}{2}(\vec{a} + \vec{c}) = \tfrac{1}{2}(\vec{b} - \vec{a}) = \tfrac{1}{2}\overrightarrow{AB}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Kapalı bir vektör zinciriyle ispatla: Bir paralelkenarın köşegenleri birbirini ortalar.</p></div>
+            <div class="b-hint"><p>$\vec{a} = \overrightarrow{AB}$, $\vec{b} = \overrightarrow{AD}$ al ve $A$'dan kesişim noktası $K$'ye iki yoldan git.</p></div>
+            <div class="b-sol"><p>$\overrightarrow{AK} = r(\vec{a} + \vec{b})$ ve $\overrightarrow{AK} = \vec{a} + s(\vec{b} - \vec{a})$. Karşılaştırma: $r = 1 - s$ ve $r = s$, yani $r = s = \tfrac{1}{2}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$ABC$ üçgeninde $P$, $[BC]$ kenarını $1 : 1$ oranında, $Q$ da $[AC]$ kenarını ($A$'dan itibaren) $2 : 1$ oranında bölüyor. $AP$ ve $BQ$ birbirini hangi oranda böler?</p></div>
+            <div class="b-sol"><p>$\overrightarrow{AX} = r \cdot \tfrac{1}{2}(\vec{a} + \vec{b}) = \vec{a} + s\left(\tfrac{2}{3}\vec{b} - \vec{a}\right)$. Karşılaştırma: $\tfrac{r}{2} = 1 - s$, $\tfrac{r}{2} = \tfrac{2s}{3}$. Buradan $s = \tfrac{3}{5}$, $r = \tfrac{4}{5}$: $AP$, $4 : 1$ oranında, $BQ$ da $3 : 2$ oranında bölünür.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="z ="><p class="b-q-text">$A(1, 0, 0)$, $B(0, 3, 0)$, $C(2, 0, 6)$ üçgeninin ağırlık merkezinin $z$ koordinatı nedir?</p><div class="b-sol"><p>$G(1, 1, 2)$</p></div></div>
+        <div class="b-q" data-ans="2/3" data-ph="r ="><p class="b-q-text">$G$ ağırlık merkezi ve $M_a$, $BC$'nin orta noktası olmak üzere hangi $r$ çarpanı için $\overrightarrow{AG} = r \cdot \overrightarrow{AM_a}$ olur? Bir kesir ver.</p><div class="b-sol"><p>$r = \tfrac{2}{3}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Kapalı vektör zincirinde katsayıları karşılaştırmak neyden yararlanır?</p><div class="b-mc"><button>İki doğrusal bağımsız vektörle gösterim tektir.</button><button>Tüm vektörlerin uzunluğu eşittir.</button><button>Vektörler birbirine diktir.</button></div><div class="b-sol"><p>Doğrusal bileşimin tekliği.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Parametrik biçimde doğrular" data-toc-k="3" data-toc-short="3 Doğru">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Parametrik biçimde doğrular</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir uçak $t = 0$ anında $(0, 0, 1)$'dedir (km cinsinden) ve dakikada $(6;\ 8;\ 0{,}5)$ yol alır. $t$ dakika sonra konum vektörü
+                $\vec{x} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 6 \\ 8 \\ 0{,}5 \end{pmatrix}$ olan noktadadır; 2 dakika sonra $(12, 16, 2)$'de, 6 dakika sonra 4 km yükseklikte.
+                $t$ tüm gerçek sayıları dolaşırsa bir doğrunun tüm noktaları oluşur.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DOĞRULAR</div>
+                <div class="b-text">
+                    <p><b>Parametrik biçim:</b> $t \in \mathbb{R}$ olmak üzere <b>dayanak vektörü</b> $\vec{p}$ ve <b>doğrultu vektörü</b> $\vec{u} \neq \vec{0}$ ile $g\colon \vec{x} = \vec{p} + t \cdot \vec{u}$. $A$ ve $B$'den geçen: $\vec{x} = \vec{a} + t \cdot \overrightarrow{AB}$; $[AB]$ doğru parçasına $0 \leq t \leq 1$ karşılık gelir.</p>
+                    <p><b>Nokta testi:</b> Üç koordinat denklemi de aynı $t$'yi veriyorsa nokta doğrunun üzerindedir. <b>İz noktaları:</b> koordinat düzlemleriyle kesişim noktaları, örneğin $xy$ düzlemiyle $z = 0$ üzerinden.</p>
+                    <p><b>Düzlemde parametresiz biçim:</b> $t$ iki koordinat denkleminden yok edilir, geriye $ax + by = c$ kalır. Uzayda $z$'li böyle bir denklem bir düzlemi tanımlar; bir doğru için orada <b>iki</b> denklem gerekir (3.3. bölüm).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Çok denklem, tek doğru:</b> Doğrunun her noktası dayanak noktası, doğrultu vektörünün sıfırdan farklı her katı doğrultu olarak kullanılabilir.</p>
+            <p class="b-note"><b>Hareket:</b> $t$ zamansa $|\vec{u}|$ hızdır. Tırmanışta dakikada $\sqrt{36 + 64 + 0{,}25} \approx 10{,}01$ km, yani yaklaşık 601 km/h.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · UZAYDA BİR DOĞRU</div>
+        <p class="b-help" style="margin:0 0 12px">Dayanak noktasını ve doğrultu vektörünü ayarla, noktayı parametreyle yürüt ve $Q$ için nokta testini yap. Araç iz noktalarını da gösterir.</p>
+        <div data-widget="gerade3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · NOKTA TESTİ VE İZ NOKTASI</div>
+            <div class="b-text"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t \begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$. $P(5, 2, 1)$, $g$ üzerinde midir? $g$, $xy$ düzlemini nerede deler?</p></div>
+            <div class="b-sol"><p>$P$: $1 + 2t = 5$, $2 = 2$, $3 - t = 1$ her seferinde $t = 2$ verir, yani evet.</p>
+                <p>$z = 3 - t = 0$, $t = 3$ verir: <span class="b-res">$K_{xy}(7, 2, 0)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · DÜZLEMDE PARAMETRESİZ</div>
+            <div class="b-text"><p>Düzlemdeki $g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + t \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ doğrusunu parametresiz biçimde ver.</p></div>
+            <div class="b-sol"><p>$x = 1 + 2t$, $y = 2 + t$. İkinciden $t = y - 2$, birinciye: $x = 1 + 2(y - 2)$.</p>
+                <p><span class="b-res">$x - 2y = -3$</span>, fonksiyon olarak $y = \tfrac{1}{2}x + \tfrac{3}{2}$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Doğrunun bir denklemini kur: a) $A(1, 0, 2)$ ve $B(3, 4, 2)$'den geçen &nbsp; b) $z$ ekseni &nbsp; c) $(0, 2, 3)$'ten geçen, $x$ eksenine paralel</p></div>
+            <div class="b-sol"><p>a) $\vec{x} = (1, 0, 2) + t(2, 4, 0)$ &nbsp; b) $\vec{x} = t(0, 0, 1)$ &nbsp; c) $\vec{x} = (0, 2, 3) + t(1, 0, 0)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\vec{x} = (2, 1, 4) + t(1, 1, -2)$ doğrusunun tüm iz noktalarını hesapla.</p></div>
+            <div class="b-sol"><p>$xy$: $t = 2$, $(4, 3, 0)$; $xz$: $t = -1$, $(1, 0, 6)$; $yz$: $t = -2$, $(0, -1, 8)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Girişteki tırmanış: Uçak 5 dakika sonra nerededir? 4 km yüksekliğe ne zaman ulaşır? İlk 10 dakikada doğrunun hangi parçasını uçar?</p></div>
+            <div class="b-sol"><p>$(30;\ 40;\ 3{,}5)$; $1 + 0{,}5t = 4$, $t = 6$ dk verir; $0 \leq t \leq 10$'a ait doğru parçası, $(0, 0, 1)$'den $(60, 80, 6)$'ya.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Düzlemde: $3x + 2y = 6$'yı parametrik biçimde, $\vec{x} = (0, 1) + t(1, -2)$'yi parametresiz ver.</p></div>
+            <div class="b-sol"><p>Örneğin $(2, 0)$ ve $(0, 3)$ noktaları: $\vec{x} = (2, 0) + t(-2, 3)$. Tersine $x = t$, $y = 1 - 2t$, yani $2x + y = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">5. örnekteki $g$'nin iz noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$K_{xy}(7, 2, 0)$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="dk"><p class="b-q-text">Tırmanma uçuşundaki uçak 4 km yüksekliğe ne zaman ulaşır?</p><div class="b-sol"><p>6 dakika sonra</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$\vec{x} = \vec{a} + t\,\overrightarrow{AB}$'de hangi parametreler $AB$ doğru parçasını tanımlar?</p><div class="b-mc"><button>$t \geq 0$</button><button>$-1 \leq t \leq 1$</button><button>$0 \leq t \leq 1$</button></div><div class="b-sol"><p>$t = 0$: $A$, $t = 1$: $B$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="İki doğrunun konumu" data-toc-k="4" data-toc-short="4 Konum">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">4</span>İki doğrunun birbirine göre konumu</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Masadaki iki kalem kesişir, paraleldir ya da üst üste durur. Onları havada tutarsan dördüncü bir durum ortaya çıkar:
+                Paralel değillerdir ve yine de birbirine değmezler; bir küpün taban yüzündeki bir ayrıtla tavan yüzünde çaprazdaki bir ayrıt gibi.
+                Böyle doğrulara <b>aykırı</b> doğrular denir. Doğrusal bağımlılıkla söylenirse: İki doğru, ancak ve ancak doğrultu vektörleri ve dayanak noktaları arasındaki vektör düzlemselse ortak bir düzlemde bulunur.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İKİ DOĞRUNUN KONUMU</div>
+                <div class="b-text">
+                    <p><b>1. Doğrultu vektörleri doğrusal mı?</b> Evet: Birinin dayanak noktasıyla ötekinde nokta testi. Üzerindeyse <b>çakışık</b>, değilse <b>paralel</b> ve farklı.</p>
+                    <p><b>2. Doğrusal değil:</b> Doğru denklemleri eşitlenir. Bunlar iki parametre için üç denklemdir: ikisiyle $t$ ve $s$ bulunur, üçüncüsüyle kontrol edilir.</p>
+                    <p>Üçüncüsü sağlanıyorsa: <b>kesişen</b>; kesişim noktası yerine koyarak bulunur. Sağlanmıyorsa: <b>aykırı</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Çarpışma mı?</b> Hareketlerde parametre zamandır. İki uçak ancak kesişim noktasında <b>aynı</b> anda, yani $t = s$'de bulunurlarsa çarpışır.</p>
+            <p class="b-note"><b>İleri bakış:</b> Aykırı doğruların birbirinden ne kadar uzak olduğunu araç şimdiden gösteriyor. Uzaklıkları 12. sınıfta hesaplarsın.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ DOĞRU NASIL DURUR?</div>
+        <p class="b-help" style="margin:0 0 12px">İki doğru ayarla ve uzayı döndür. Etkileşimli araç karar verir: çakışık, paralel, kesişen (kesişim noktasıyla) ya da aykırı.</p>
+        <div data-widget="geradenlage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · KESİŞEN</div>
+            <div class="b-text"><p>$g\colon \vec{x} = t(1, 2, 3)$ ve $h\colon \vec{x} = (2, 0, 0) + s(-1, 2, 3)$.</p></div>
+            <div class="b-sol"><p>Paralel değil. $t = 2 - s$, $2t = 2s$, $3t = 3s$: ikinciden $t = s$, sonra $t = s = 1$; üçüncüsü sağlanır.</p>
+                <p><span class="b-res">Kesişim noktası $K(1, 2, 3)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · PARAMETREYLE</div>
+            <div class="b-text"><p>$g\colon \vec{x} = t(1, 1, 0)$ ve $h_a\colon \vec{x} = (2, 0, a) + s(0, 1, 0)$ hangi $a$ için kesişir? Aksi hâlde birbirine göre konumları nedir?</p></div>
+            <div class="b-sol"><p>Doğrusal değil. $t = 2$, $t = s$, $0 = a$. Üçüncü denklem yalnızca $a = 0$ için sağlanır.</p>
+                <p><span class="b-res">$a = 0$: kesişim noktası $(2, 2, 0)$; aksi hâlde aykırı</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Karar ver: a) $(1, 0, 0) + t(1, 1, 0)$ ve $(0, 1, 0) + s(2, 2, 0)$ &nbsp; b) $(1, 0, 2) + t(2, 1, 0)$ ve $(3, 1, 2) + s(4, 2, 0)$</p></div>
+            <div class="b-sol"><p>a) paralel ve farklı &nbsp; b) çakışık</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$g\colon \vec{x} = (1, 2, 0) + t(1, 0, 1)$ ve $h\colon \vec{x} = (3, 0, 4) + s(0, 1, 1)$ doğrularının aykırı olduğunu göster.</p></div>
+            <div class="b-sol"><p>Doğrusal değil. $1 + t = 3$, $2 = s$, $t = 4 + s$: ilk ikisinden $t = 2$, $s = 2$; üçüncüsü: $2 = 6$, yanlış. Yani aykırı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki uçak $\vec{x} = (0, 0, 8) + t(6, 8, 0)$ ve $\vec{x} = (60, 0, 8) + s(-6, 8, 0)$ üzerinde uçuyor ($t$, $s$ aynı başlangıç anından itibaren dakika cinsinden, uzunluklar km). Rotalar kesişiyor mu? Çarpışma tehlikesi var mı?</p></div>
+            <div class="b-sol"><p>$6t = 60 - 6s$, $8t = 8s$: $t = s = 5$, kesişim noktası $(30, 40, 8)$. İkisi de 5 dakika sonra orada: çarpışma rotası, hava trafik kontrolü müdahale etmeli.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$h_b\colon \vec{x} = (0, 1, 1) + s(1, b, 1)$ doğrusu hangi $b$ için $g\colon \vec{x} = t(2, 4, 2)$'ye paraleldir? $g$ ve $h_b$ hangi $b$ için kesişir?</p></div>
+            <div class="b-sol"><p>$b = 2$ için paralel (o zaman $(0, 1, 1)$ $g$'nin bir noktası değildir, yani gerçekten paralel). Eşitle: $2t = s$, $4t = 1 + bs$, $2t = 1 + s$. Birinci ve üçüncüden $s = 1 + s$: çelişki. Yani $b \neq 2$ için doğrular aykırıdır, asla kesişmez.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$g\colon \vec{x} = (1, 2, 3) + t(1, 0, 0)$ doğrusuna paralel olan, $g$'yi kesen ve $g$'ye aykırı olan birer doğru ver. Konumu doğrusal bağımlılıkla gerekçelendir.</p></div>
+            <div class="b-sol"><p>Örneğin paralel: $s(1, 0, 0)$; kesişen: $(0, 2, 3) + s(0, 1, 0)$; aykırı: $s(0, 1, 0)$. Aykırı olanda $(1, 0, 0)$, $(0, 1, 0)$ ve dayanak noktaları arasındaki $(1, 2, 3)$ vektörü doğrusal bağımsızdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="z ="><p class="b-q-text">7. örnekteki kesişim noktasının $z$ koordinatı nedir?</p><div class="b-sol"><p>$K(1, 2, 3)$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="dk"><p class="b-q-text">17. alıştırmadaki iki uçak kaç dakika sonra karşılaşır?</p><div class="b-sol"><p>5</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Doğrusal değil, denklem sisteminin çözümü yok. Doğruların konumu nedir?</p><div class="b-mc"><button>paralel</button><button>aykırı</button><button>çakışık</button></div><div class="b-sol"><p>Ne paralel ne de ortak bir nokta var.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="20">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir $ABCDEFGH$ küpünde (taban $ABCD$, üstünde $EFGH$): $AB$ ile $GH$, $AB$ ile $BF$, $AB$ ile $CG$ ayrıtları nasıl durur?</p></div>
+            <div class="b-sol"><p>$AB$ ile $GH$ paralel; $AB$ ile $BF$, $B$'de kesişir; $AB$ ile $CG$ aykırı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>2. bölümle ilişkilendir:</b> 16. alıştırmadaki denklem sistemini $t$ ve $s$ için genişletilmiş matris olarak yaz ve Gauss yöntemiyle çözümü olmadığını göster.</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cc|c} 1 & 0 & 2 \\ 0 & -1 & -2 \\ 1 & -1 & 4 \end{array}\right)$; $S_3 - S_1 - S_2$, $(0 \;\; 0 \,|\, 4)$ verir: çelişki.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Üç doğru aynı $P$ noktasından geçiyor ve doğrultuları $(1, 0, 1)$, $(0, 1, 1)$ ve $(1, 1, 2)$. Bir düzlemde bulunurlar mı?</p></div>
+            <div class="b-sol"><p>Evet: Üçüncü doğrultu diğer ikisinin toplamıdır, üç doğrultu vektörü düzlemseldir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>İspatla: Bir $ABCD$ dörtyüzlüsünde iki karşı ayrıtın ($AB$ ve $CD$) orta noktaları birleştirilirse, $AC$ ve $BD$ için ve $AD$ ve $BC$ için de, üç birleştiren doğru parçası bir noktada kesişir ve orada birbirini ortalar.</p></div>
+            <div class="b-sol"><p>Üç birleştiren doğru parçasının da orta noktası $\tfrac{1}{4}(\vec{a} + \vec{b} + \vec{c} + \vec{d})$'dir, örneğin $\tfrac{1}{2}\left(\tfrac{\vec{a} + \vec{b}}{2} + \tfrac{\vec{c} + \vec{d}}{2}\right)$. Bu, dörtyüzlünün ağırlık merkezidir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Boyutu bulan öğretmen" data-toc-k="X" data-toc-short="Grassmann">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Boyutu bulan öğretmen</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Hermann Günther Grassmann (1809–1877) meslek hayatının neredeyse tamamında Stettin'de Gymnasium öğretmeniydi. 1844'te “Die lineale Ausdehnungslehre”yi (Doğrusal genişleme kuramı) yayımladı.
+                Orada istenildiği kadar çok boyutta yönlü doğru parçalarıyla hesap yapar ve bugün <b>doğrusal bağımsızlık</b>, <b>taban</b> ve <b>boyut</b> denen kavramları kullanır:
+                Bir uzay, her başka vektörün onlardan oluşturulabildiği $n$ bağımsız vektör varsa $n$ boyutludur. Üç sayısının burada özel bir rolü yoktur.</p>
+            <p>Uzmanlar kitabı fazla soyut buldu ve Grassmann hiçbir zaman bir üniversitede görev alamadı. Dil bilimine yöneldi; Rigveda sözlüğü bugün hâlâ yararlı sayılır.
+                Ancak 1888'de Giuseppe Peano, açıkça Grassmann'a dayanarak vektörlerle hesabın kurallarını aksiyomlar olarak ifade etti. 3.1. bölümdeki işlem kuralları tam olarak bu kurallardır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> H. Grassmann, “Die lineale Ausdehnungslehre”, Leipzig 1844. G. Peano, “Calcolo geometrico secondo l'Ausdehnungslehre di H. Grassmann”, Torino 1888. Biyografi: MacTutor History of Mathematics, St Andrews. Stettin'deki öğretmenliğinin başlangıcı ve seyri hakkındaki bilgiler kaynağa göre farklılık gösterir.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DOĞRUSAL BAĞIMLILIK</h4><p>$r\vec{a} + s\vec{b} + t\vec{c} = \vec{0}$ yalnızca sıfır çözümüyle mi çözülüyor? O zaman bağımsız. İki vektör: paralel; üç vektör: düzlemsel.</p></div>
+        <div><p>$(1, 0, 1)$, $(0, 1, 1)$, $(1, 1, t)$: $t = 2$ için bağımlı</p></div></div>
+    <div class="b-rueck"><div><h4>BÖLME NOKTALARI</h4><p>$\vec{t} = \vec{a} + \tfrac{m}{m + n}\overrightarrow{AB}$; ağırlık merkezi $\tfrac{1}{3}(\vec{a} + \vec{b} + \vec{c})$.</p></div>
+        <div><p>$G(1, 1, 2)$</p></div></div>
+    <div class="b-rueck"><div><h4>İSPATLAR</h4><p>Kapalı vektör zinciri ve katsayıları karşılaştırmak.</p></div>
+        <div><p>Ağırlık merkezi $2 : 1$ böler</p></div></div>
+    <div class="b-rueck"><div><h4>DOĞRULAR</h4><p>$\vec{x} = \vec{p} + t\vec{u}$; nokta testi; iz noktaları; düzlemde $ax + by = c$.</p></div>
+        <div><p>$K_{xy}(7, 2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>KONUM İLİŞKİLERİ</h4><p>Paralel mi? → çakışık/paralel. Değilse eşitle → kesişen/aykırı.</p></div>
+        <div><p>7. örnek: $K(1, 2, 3)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">$(4, 4, 1)$ hangi $t$ için $(2, 2, 3) + t(1, 1, -1)$ üzerindedir?</p><div class="b-sol"><p>$t = 2$</p></div></div>
+            <div class="b-q" data-ans="3,5" data-ph="s ="><p class="b-q-text">$(4, 5, 6) = r(1, 1, 0) + s(0, 1, 1) + t(1, 0, 1)$. $s$ kaçtır?</p><div class="b-sol"><p>$s = 3{,}5$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Düzlemde aykırı doğrular var mıdır?</p><div class="b-mc"><button>hayır</button><button>evet</button><button>yalnızca dik olanlar</button></div><div class="b-sol"><p>Bunun için üçüncü boyut gerekir.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$(2, 1, 4) + t(1, 1, -2)$'nin $xy$ düzlemiyle iz noktası: $x$ koordinatı?</p><div class="b-sol"><p>$(4, 3, 0)$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Sayı"><p class="b-q-text">10. alıştırmada $AP$, $k : 1$ oranında bölünüyor. $k$ kaçtır?</p><div class="b-sol"><p>$r = \tfrac{4}{5}$, yani $4 : 1$</p></div></div>
+            <div class="b-q" data-ans="601" data-tol="1" data-ph="km/h"><p class="b-q-text">Dakikada $(6;\ 8;\ 0{,}5)$ km'lik tırmanma uçuşunda hız km/h cinsinden (tam sayı)?</p><div class="b-sol"><p>$\sqrt{100{,}25} \cdot 60 \approx 601$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-lineare-abhaengigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DOĞRUSAL BAĞIMLILIK</span><span class="b-lab-what">Doğrusal, düzlemsel, ispatlar, 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-geraden.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DOĞRULAR VE KONUMLARI</span><span class="b-lab-what">Parametrik biçim, nokta testi, aykırı, 20 alıştırma</span></span></a>
+        <a class="b-lab" data-lab="koerper" href="../../koerper.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CİSİMLER</span><span class="b-lab-what">Uzayda ayrıtlar ve köşegenler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+<script src="../../js/buch-gy11lk-vek.js"></script>
+<script src="../../js/buch-tr/gy11lk-vek.js"></script>
+</body>
+</html>
