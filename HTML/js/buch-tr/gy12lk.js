@@ -36,6 +36,8 @@ window.BuchTR && BuchTR.add('gy12lk', {
         'Welche Funktion?': 'Hangi fonksiyon?', 'untere Grenze $a$': 'alt sınır $a$', 'Graph von f mit der Fläche von a bis x': "f'nin grafiği ve a'dan x'e kadar alan",
         'Graph der Integralfunktion mit Tangente': 'İntegral fonksiyonunun grafiği ve teğeti',
         // book tr-23 mathegy12lk-tr:
+        'Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück':
+            'Kapak resmi: disklerle bir dönel cisim, çan eğrisinin altında bir binom histogramı, en kısa birleştirme parçasıyla iki aykırı doğru',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
