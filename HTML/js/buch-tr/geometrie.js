@@ -31,6 +31,10 @@ window.BuchTR && BuchTR.add('geometrie', {
         // spitzkoerper (lb3-3): Seitenhöhe h_s = yan yüz yüksekliği h_y, Seitenkante = yan ayrıt s, Mantellinie = ana doğru s (as koerper)
         'Quadratische Pyramide': 'Kare piramit', 'Kreiskegel': 'Dik dairesel koni', 'Körper': 'Cisim', 'Seitenhöhe': 'Yan yüz yüksekliği',
         'Seitenkante': 'Yan ayrıt', 'Hilfsdreieck': 'Yardımcı üçgen', 'Grundkante $a$': 'Taban ayrıtı $a$', 'Höhe $h$': 'Yükseklik $h$',
+        // goldenerschnitt (wb): goldener Schnitt = altın oran, goldenes Rechteck = altın dikdörtgen, goldene Spirale = altın sarmal
+        'Strecke teilen': 'Doğru parçasını böl', 'Goldenes Rechteck': 'Altın dikdörtgen', 'Pentagramm': 'Pentagram', 'Ansicht': 'Görünüm',
+        'Golden teilen': 'Altın oranda böl', 'Quadrate abschneiden': 'Kesilen kareler', 'Ganzes : größerer Teil': 'Bütün : büyük parça',
+        'größerer : kleinerer Teil': 'büyük : küçük parça', 'Seite': 'Kenar', 'größerer Teil': 'büyük parça', 'kleinerer Teil': 'küçük parça',
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -71,6 +75,16 @@ window.BuchTR && BuchTR.add('geometrie', {
         // spitzkoerper (lb3-3): the aria of the picture
         ['Quadratische Pyramide im Schrägbild mit Hilfsdreieck', 'Yardımcı üçgeniyle eğik görünümde kare piramit'],
         ['Kreiskegel im Schrägbild mit Hilfsdreieck', 'Yardımcı üçgeniyle eğik görünümde dik dairesel koni'],
+        // goldenerschnitt (wb): the arias, |AB| for the length, the ratios
+        ['Strecke AB mit Teilungspunkt T', 'T bölme noktasıyla [AB] doğru parçası'], ['Goldenes Rechteck, in Quadrate zerlegt, mit Spirale', 'Karelere ayrılmış, sarmallı altın dikdörtgen'],
+        ['Regelmäßiges Fünfeck mit Pentagramm', 'Pentagramlı düzgün beşgen'],
+        ['$\\overline{AB} = 10$ · größerer Teil $', '$|AB| = 10$ · büyük parça $'], ['$ · kleinerer Teil $', '$ · küçük parça $'],
+        ['\\text{Ganzes}', '\\text{bütün}'], ['\\text{größerer Teil}', '\\text{büyük parça}'], ['\\text{kleinerer Teil}', '\\text{küçük parça}'],
+        ['Beide Verhältnisse sind gleich: goldener Schnitt, $', 'İki oran eşit: altın oran, $'],
+        ['Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.', 'İki oran eşit olana kadar $T$ noktasını sürükle.'],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ ve köşegen $d$ (düzgün beşgen): $'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'Her köşegen bir başkası tarafından altın oranda bölünür: '],
+        [', und der größere Teil ist genau so lang wie die Seite.', ', ve büyük parça tam olarak kenar kadar uzundur.'],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -92,6 +106,11 @@ window.BuchTR && BuchTR.add('geometrie', {
             .replace(/ \+ M \\approx/g, ' + A_y \\approx').replace(/\$O = /g, () => '$A = ')],
         [/<svg viewBox="0 0 360 290" role="img" aria-label="(?:Quadratische Pyramide|Kreiskegel) im Schrägbild mit Hilfsdreieck">[\s\S]*?<\/svg>/g,
             m => m.replace(/>hₛ</g, '>h<tspan dy="4" font-size="75%">y</tspan><')],
+        // goldenerschnitt (wb): the golden rectangle ("Seiten $1{,}618 : 1$. …" and "Nach 5 Schnitten ist die lange Seite nur noch $…\,\%$ so lang. …")
+        [/Seiten \$([^$]*) : 1\$\. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor \$\\Phi\$ verkleinert\./g,
+            (m, r) => 'Kenarlar $' + r + ' : 1$. Kısa kenar üzerindeki kare kesilip çıkarılınca yine $\\Phi$ çarpanıyla küçülmüş bir altın dikdörtgen kalır.'],
+        [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch \$([^$]*)\$ so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./g,
+            (m, n, f) => n + ' kesişten sonra uzun kenar, ilk uzunluğun yalnızca $' + f + '$ kadarıdır. Çeyrek daireler <b>altın sarmalı</b> oluşturur.'],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
