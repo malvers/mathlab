@@ -386,6 +386,11 @@ window.BuchTR && BuchTR.add('gy6', {
         // primfaktor6: "Faktorbaum von 360" → "360 sayısının çarpan ağacı"
         [/Faktorbaum von (\d+)/g, '$1 sayısının çarpan ağacı'],
         // book tr-15 mathe6-tr:
+        // zufall6 on pages that also load gy5: its word 'Zahl' → 'Sayı' parks the coin side "Zahl" before the tr-10 rule above runs,
+        // so the coin side yazı is tied to the place of the placeholder: the last of the two rows of the coin table, the second bar
+        // label of the coin chart (x 235; the dice labels are digits, the wheel has three bars at other places)
+        [/(<table class="b-table g-tab g6-tab"><tr>(?:<th>[^<]*<\/th>){4}<\/tr><tr><td>[^<]*<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><tr><td>)(?:Zahl|\u0003\d+\u0004)(<\/td>(?:<td>[^<]*<\/td>){3}<\/tr><\/table>)/g, '$1Yazı$2'],
+        [/(<text class="d-num" x="235" y="210" text-anchor="middle">)(?:Zahl|\u0003\d+\u0004)(<\/text>)/g, '$1Yazı$2'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
     ]
