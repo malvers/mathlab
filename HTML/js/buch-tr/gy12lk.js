@@ -35,6 +35,7 @@ window.BuchTR && BuchTR.add('gy12lk', {
         // integralfunktion (lb3-2): Integralfunktion = integral fonksiyonu, untere Grenze = alt sınır
         'Welche Funktion?': 'Hangi fonksiyon?', 'untere Grenze $a$': 'alt sınır $a$', 'Graph von f mit der Fläche von a bis x': "f'nin grafiği ve a'dan x'e kadar alan",
         'Graph der Integralfunktion mit Tangente': 'İntegral fonksiyonunun grafiği ve teğeti',
+        // book tr-23 mathegy12lk-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -64,6 +65,7 @@ window.BuchTR && BuchTR.add('gy12lk', {
         [' (x links von a: das Integral zählt rückwärts)', ' (x, a noktasının solunda: integral geriye doğru sayar)'],
         ['Die pinke Tangente an $I$ hat die Steigung $', '$I$ grafiğine çizilen pembe teğetin eğimi $'], ['$, und das ist genau $f(', '$ ve bu tam olarak $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$ değeridir. Bu, temel teoremdir: $I_a\'(x) = f(x)$.'],
+        // book tr-23 mathegy12lk-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -80,5 +82,6 @@ window.BuchTR && BuchTR.add('gy12lk', {
         [/\. <b>Windschief<\/b>; das kürzeste Verbindungsstück \(pink\) verbindet \$F\(([^)]*)\)\$ und \$G\(([^)]*)\)\$\./g, '. <b>Aykırı</b>; en kısa birleştirme parçası (pembe) $$F($1)$$ ve $$G($2)$$ noktalarını birleştirir.'],
         // integralfunktion: "An der Stelle $x = 2$: " in Turkish word order
         [/An der Stelle \$x = ([^$]*)\$: /g, '$$x = $1$$ noktasında: '],
+        // book tr-23 mathegy12lk-tr:
     ]
 });

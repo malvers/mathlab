@@ -30,6 +30,8 @@ window.BuchTR && BuchTR.add('zahlen', {
         'Schaltung': 'Devre', 'Schalter $a$ umlegen': '$a$ anahtarını çevir', 'Schalter $b$ umlegen': '$b$ anahtarını çevir',
         'Schalter a': 'Anahtar a', 'Schalter b': 'Anahtar b', 'Quelle': 'Kaynak',
         'Stromkreis mit zwei Schaltern und einer Lampe': 'İki anahtarlı ve bir lambalı elektrik devresi',
+        // book tr-13 mathegy9-tr:
+        // book tr-20 mathegy10-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs zahlen/*)
@@ -53,6 +55,8 @@ window.BuchTR && BuchTR.add('zahlen', {
         ['Wegen $\\mathrm{i}^2 = -1$ wird aus dem letzten Summanden eine reelle Zahl. Die Beträge multiplizieren sich, die Winkel addieren sich.', '$\\mathrm{i}^2 = -1$ olduğundan son terim gerçek bir sayı olur. Mutlak değerler çarpılır, açılar toplanır.'],
         // schaltung: L is the lamp (lamba)
         ['Term: $L = ', 'İfade: $L = '], ['$ · jetzt: $a = ', '$ · şu an: $a = '],
+        // book tr-13 mathegy9-tr:
+        // book tr-20 mathegy10-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -66,5 +70,7 @@ window.BuchTR && BuchTR.add('zahlen', {
         [/→ Lampe <b>an<\/b>/g, '→ lamba <b>yanıyor</b>'], [/→ Lampe <b>aus<\/b>/g, '→ lamba <b>sönük</b>'],
         // schaltung: the negation the Turkish school way, \overline{a} → a' (as on the page; the conjugate \overline{z_1} keeps its bar)
         [/\\overline\{([a-z])\}/g, "$1'"],
+        // book tr-13 mathegy9-tr:
+        // book tr-20 mathegy10-tr:
     ]
 });

@@ -22,6 +22,12 @@ window.BuchTR && BuchTR.add('gleichungen', {
         // ungleichung
         'Relationszeichen': 'Eşitsizlik işareti', '$a$ (Zahl vor dem $x$)': "$a$ ($x$'in katsayısı)", '$c$ (rechte Seite)': '$c$ (sağ taraf)',
         'Zahlenstrahl mit der Lösungsmenge': 'Çözüm kümesiyle sayı doğrusu', 'wahr': 'doğru', 'falsch': 'yanlış', 'Probe': 'Sağlama',
+        // book tr-11 mathegy7-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-13 mathegy9-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-18 mathe9-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gleichungen/*)
@@ -46,6 +52,12 @@ window.BuchTR && BuchTR.add('gleichungen', {
         ['durch eine negative Zahl: Das Zeichen dreht sich um!', 'negatif bir sayıya bölünüyor: İşaret yön değiştirir!'],
         ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', '<b>Sağlama</b> noktasını sayı doğrusu üzerinde sürükle. $x = '],
         [': Die Zahl gehört zur Lösungsmenge.', ': Sayı çözüm kümesine aittir.'], [': Die Zahl gehört nicht dazu.', ': Sayı çözüm kümesine ait değildir.'],
+        // book tr-11 mathegy7-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-13 mathegy9-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-18 mathe9-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -57,5 +69,11 @@ window.BuchTR && BuchTR.add('gleichungen', {
         // book tr-6 mathefos11-tr:
         // ungleichung: "… = 3 < 5$ ist <b class="ug-yes">wahr</b>" → "… = 3 < 5$ <b class="ug-yes">doğru</b>"
         [/\$ ist (<b class="ug-(?:yes|no)">)/g, (m, b) => '$ ' + b],
+        // book tr-11 mathegy7-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-13 mathegy9-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-18 mathe9-tr:
     ]
 });

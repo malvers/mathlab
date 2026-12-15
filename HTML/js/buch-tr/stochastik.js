@@ -87,6 +87,14 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-20 mathegy10-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs stochastik/*)
@@ -160,6 +168,14 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-20 mathegy10-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -229,5 +245,13 @@ window.BuchTR && BuchTR.add('stochastik', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-20 mathegy10-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

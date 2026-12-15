@@ -87,6 +87,10 @@ window.BuchTR && BuchTR.add('analysis', {
         'Beispiele:': 'Örnekler:', 'Zähler:': 'Pay:', 'Nenner:': 'Payda:', 'Grad 0': 'Derece 0', 'Grad 1': 'Derece 1', 'Grad 2': 'Derece 2',
         'Grad des Zählers': 'Payın derecesi', 'Grad des Nenners': 'Paydanın derecesi', 'Faktor $k$': 'Çarpan $k$',
         'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Kutup noktaları, delikleri ve asimptotlarıyla bir rasyonel fonksiyonun grafiği',
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs analysis/*)
@@ -232,6 +236,10 @@ window.BuchTR && BuchTR.add('analysis', {
         ['$ · hebbare Lücken', '$ için · kaldırılabilir delikler'], ['$ · hebbare Lücke', '$ için · kaldırılabilir delik'],
         [' · Polstellen: ', ' · Kutup noktaları: '],
         ['$ mit Vorzeichenwechsel', '$ işaret değişimli'], ['$ ohne Vorzeichenwechsel', '$ işaret değişimsiz'], [' (senkrechte Asymptote)', ' (düşey asimptot)'],
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -274,5 +282,9 @@ window.BuchTR && BuchTR.add('analysis', {
         [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ', delikleri vardır.' : ', bir deliği vardır.'],
         [/Nullstellen: keine(?![a-zäöüß])/g, 'Kökler: yok'], [/Polstellen: keine(?![a-zäöüß])/g, 'Kutup noktaları: yok'],
         [/\$ · \$D = \\mathbb\{R\} \\setminus \\\{([^}]*)\\\}/g, (m, b) => '$ · $T = \\mathbb{R} \\setminus \\{' + (/\{,\}|\d,\d/.test(b) ? b : b.replace(/; /g, ', ')) + '\\}'],
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

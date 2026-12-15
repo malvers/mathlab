@@ -27,6 +27,10 @@ window.BuchTR && BuchTR.add('finanz', {
         'Restschuld am Anfang': 'Yıl başı kalan borç', 'Tilgung': 'Anapara ödemesi', 'Rate': 'Taksit', 'Restschuld am Ende': 'Yıl sonu kalan borç',
         'eingezahlt &nbsp;': 'yatırılan &nbsp;', 'Zinsen (Kapital am Jahresende)': 'faiz (yıl sonundaki sermaye)', 'Zinsen &nbsp;': 'faiz &nbsp;',
         'Tilgung (zusammen: die Rate)': 'anapara ödemesi (birlikte: taksit)',
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-20 mathegy10-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs finanz/*)
@@ -42,6 +46,10 @@ window.BuchTR && BuchTR.add('finanz', {
         ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'Faiz her yıl azalır, anapara ödemesi artar. Toplam faiz: <b>'],
         ['Tilgung (jedes Jahr gleich): $', 'Anapara ödemesi (her yıl aynı): $'], [' · erste Rate ', ' · ilk taksit '], [', letzte Rate ', ', son taksit '],
         ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'Taksit azalır, çünkü kalan borç ve dolayısıyla faiz azalır. Toplam faiz: <b>'],
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-20 mathegy10-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -50,5 +58,9 @@ window.BuchTR && BuchTR.add('finanz', {
         // book tr-6 mathefos11-tr:
         // slider values: "20 J." → "20 yıl"
         [/^(\d+) J\.$/, '$1 yıl'],
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-20 mathegy10-tr:
     ]
 });

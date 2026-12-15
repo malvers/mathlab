@@ -28,6 +28,9 @@ window.BuchTR && BuchTR.add('gy11', {
         'Drehwinkel $\\varphi$': 'Dönme açısı $\\varphi$',
         // newton (wb2): Newton-Verfahren = Newton yöntemi, Startwert = başlangıç değeri
         'Nächster Schritt': 'Sonraki adım', 'Die Folge läuft weg: anderer Startwert.': 'Dizi uzaklaşıyor: başka bir başlangıç değeri seç.',
+        // book tr-22 mathegy11lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11/*)
@@ -56,6 +59,9 @@ window.BuchTR && BuchTR.add('gy11', {
         ["$. Iteration: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.",
             "$. Yineleme: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Başlangıç değerini $x$ eksenindeki beyaz noktayla kaydırırsın."],
         ['Die Folge läuft weg: anderer Startwert.', 'Dizi uzaklaşıyor: başka bir başlangıç değeri seç.'],
+        // book tr-22 mathegy11lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -80,5 +86,8 @@ window.BuchTR && BuchTR.add('gy11', {
         // newton (wb2): "Bei $x_{3}$ ist $f'(x) = 0$: …"
         [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab\./g,
             (m, n) => "$x_{" + n + "}$ noktasında $f'(x) = 0$: Teğet yatay, yöntem durur."],
+        // book tr-22 mathegy11lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

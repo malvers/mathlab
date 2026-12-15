@@ -26,6 +26,7 @@ window.BuchTR && BuchTR.add('gy12', {
         'Stichprobenumfang $n$': 'Örneklem büyüklüğü $n$', 'Neue Stichprobe': 'Yeni örneklem', '+1000 Stichproben': '+1000 örneklem', 'Anzahl': 'Adet',
         'Füllmengen der Stichprobe als Punktdiagramm mit ihrem Mittelwert und dem Sollwert': 'Örneklemin dolum miktarları, ortalaması ve hedef değeriyle nokta grafiği olarak',
         'Sollwert': 'Hedef değer',
+        // book tr-23 mathegy12lk-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12/*)
@@ -49,6 +50,7 @@ window.BuchTR && BuchTR.add('gy12', {
         ['Die Division durch $n$ liegt im Mittel um den Faktor $\\tfrac{n-1}{n} = ', '$n$ ile bölmek ortalamada $\\tfrac{n-1}{n} = '], ['$ zu tief.', '$ çarpanı kadar düşük kalır.'],
         ['Die Anlage füllt im Mittel $\\mu = ', 'Makine ortalamada $\\mu = '], ['$ ml mit der Standardabweichung $\\sigma = ', '$ ml, standart sapması $\\sigma = '],
         ['$ ml ab. Das weiß die Prüferin aber nicht: Sie schätzt beides aus der Stichprobe.', '$ ml olacak biçimde doldurur. Ama denetçi bunu bilmez: İkisini de örneklemden tahmin eder.'],
+        // book tr-23 mathegy12lk-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -59,5 +61,6 @@ window.BuchTR && BuchTR.add('gy12', {
         // summen (verfahren): "Trapeze mit $n = 4$: $…$" → "$n = 4$ ile yamuklar: $…$"
         [/(<p style="margin:0 0 6px">)(Rechtecke links|Rechtecke rechts|Rechtecke Mitte|Trapeze) mit \$n = (\d+)\$: /g,
             (m, p, k, n) => p + '$n = ' + n + '$ ile ' + { 'Rechtecke links': 'sol dikdörtgenler', 'Rechtecke rechts': 'sağ dikdörtgenler', 'Rechtecke Mitte': 'orta nokta dikdörtgenleri', 'Trapeze': 'yamuklar' }[k] + ': '],
+        // book tr-23 mathegy12lk-tr:
     ]
 });

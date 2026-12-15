@@ -36,6 +36,10 @@ window.BuchTR && BuchTR.add('integral', {
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs integral/*)
@@ -56,6 +60,10 @@ window.BuchTR && BuchTR.add('integral', {
         ['Steigung von $F$ $= f(', "$F$'nin eğimi $= f("],
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -65,5 +73,9 @@ window.BuchTR && BuchTR.add('integral', {
         // book tr-5 mathe13lk-tr:
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

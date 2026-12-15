@@ -33,6 +33,8 @@ window.BuchTR && BuchTR.add('bgy13lk', {
         'Der Graph von f(x) = x⁴ + p·x² + q mit seinen Nullstellen': 'f(x) = x⁴ + p·x² + q grafiği ve kökleri',
         // leontief (wp2-2): the column of the final demand
         'Markt': 'Pazar',
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
@@ -71,6 +73,8 @@ window.BuchTR && BuchTR.add('bgy13lk', {
         [' = 0$ wird mit $z = x^2$ zu $z^2', ' = 0$ denklemi $z = x^2$ ile $z^2'], ['$, Diskriminante $\\tfrac{p^2}{4} - q = ', '$ olur, $\\tfrac{\\Delta}{4} = \\tfrac{p^2}{4} - q = '],
         [' liefert $x = \\pm', ' için $x = \\pm'], [' liefert $x = 0$', ' için $x = 0$'], [' liefert nichts, denn $x^2$ ist nie negativ', ' için çözüm yok, çünkü $x^2$ hiçbir zaman negatif değildir'],
         ['keine Lösung $z$, die Diskriminante ist negativ', '$z$ için çözüm yok, diskriminant negatif'], [' Lösungen', ' çözüm'],
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -86,5 +90,7 @@ window.BuchTR && BuchTR.add('bgy13lk', {
         [/Schritt (\d+) von (\d+): /g, 'Adım $1 / $2: '],
         // biquadratisch: the solution set {−2; −1; 1; 2} takes commas unless a decimal comma is inside (Turkish notation)
         [/x \\in \\\{([^}]*)\\\}/g, (m, l) => /\{,\}/.test(l) ? m : 'x \\in \\{' + l.replace(/;\\ /g, ', ') + '\\}'],
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

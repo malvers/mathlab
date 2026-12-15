@@ -159,6 +159,9 @@ window.BuchTR && BuchTR.add('gy6', {
         'Vielfache von 2': '2\'nin katları', 'von 3': '3\'ün', 'von 5': '5\'in', 'von 7': '7\'nin',
         'ggT': 'EBOB', 'kgV': 'EKOK',
         'Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.': '$a$ için 2 ile 9999 arasında bir doğal sayı gir.',
+        // book tr-15 mathe6-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -298,6 +301,9 @@ window.BuchTR && BuchTR.add('gy6', {
             'EBOB, <b>iki</b> ayrışımda da bulunan asal çarpanlardan oluşur. EKOK her asal çarpanı <b>en çok</b> bulunduğu kadar içerir. '],
         ['Damit kürzt man: $', 'Bununla sadeleştirilir: $'],
         ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', 'İki sayının 1\'den başka ortak böleni yoktur.'],
+        // book tr-15 mathe6-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -379,5 +385,8 @@ window.BuchTR && BuchTR.add('gy6', {
             '$$$1$ bile 100\'den büyüktür. Geriye kalan her şey bir asal sayıdır. <b>Bitti: 100\'e kadar 25 asal sayı.</b>'],
         // primfaktor6: "Faktorbaum von 360" → "360 sayısının çarpan ağacı"
         [/Faktorbaum von (\d+)/g, '$1 sayısının çarpan ağacı'],
+        // book tr-15 mathe6-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
     ]
 });

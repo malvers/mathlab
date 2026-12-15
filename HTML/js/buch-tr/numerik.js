@@ -25,6 +25,8 @@ window.BuchTR && BuchTR.add('numerik', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs numerik/*)
@@ -40,6 +42,8 @@ window.BuchTR && BuchTR.add('numerik', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -55,5 +59,7 @@ window.BuchTR && BuchTR.add('numerik', {
         // book tr-7 mathefos12-tr:
         // book tr-8 mathegy12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-23 mathegy12lk-tr:
     ]
 });

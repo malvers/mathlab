@@ -23,6 +23,7 @@ window.BuchTR && BuchTR.add('gy11lk-stoch', {
         // galton (lb1-3): Galtonbrett = Galton tahtası, Nagelreihe = çivi sırası, Fach = göz, Kugel = bilye
         'Nagelreihen $n$': 'Çivi sırası $n$', 'nach rechts mit $p$': '$p$ olasılıkla sağa', 'Leeren': 'Boşalt',
         'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Gözlerin göreli sıklıkları ve binom dağılımı karşılaştırması',
+        // book tr-22 mathegy11lk-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -41,6 +42,7 @@ window.BuchTR && BuchTR.add('gy11lk-stoch', {
             'Bilyeleri düşür: Her bilye $n$ çiviye çarpar ve her seferinde $p$ olasılıkla sağa sıçrar.'],
         ['Galtonbrett mit ', 'Galton tahtası, '], [' Nagelreihen', ' çivi sırası'],
         [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' bilye. Çubuklar: her gözün göreli sıklığı, noktalar: $P(X = k)$, burada $X \\sim B('],
+        // book tr-22 mathegy11lk-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -65,5 +67,6 @@ window.BuchTR && BuchTR.add('gy11lk-stoch', {
         // galton: the board in the aria label and the count of balls
         [/Galtonbrett mit (\d+) Nagelreihen/g, 'Galton tahtası, $1 çivi sırası'],
         [/(\d[\d .]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$P\(X = k\)\$ für \$/g, '$1 bilye. Çubuklar: her gözün göreli sıklığı, noktalar: $P(X = k)$, burada $'],
+        // book tr-22 mathegy11lk-tr:
     ]
 });

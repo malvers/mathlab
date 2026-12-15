@@ -25,6 +25,10 @@ window.BuchTR && BuchTR.add('lgs', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs lgs/*)
@@ -51,6 +55,10 @@ window.BuchTR && BuchTR.add('lgs', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -66,5 +74,9 @@ window.BuchTR && BuchTR.add('lgs', {
         // book tr-6 mathefos11-tr:
         // book tr-7 mathefos12-tr:
         // book tr-9 mathegy11-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-22 mathegy11lk-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

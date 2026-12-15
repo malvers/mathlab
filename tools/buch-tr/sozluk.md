@@ -512,3 +512,59 @@ of the ortaokul, the upper grades with the Anadolu lisesi). **Ortaokul notation 
 | Primzahlzwillinge · vollkommene / befreundete Zahlen · euklidischer Algorithmus | ikiz asallar · mükemmel / dost sayılar · Öklid algoritması |
 | people | Lea, Lena → Ece, Elif · Max, Tom → Mert, Can · Ina → Defne · Ana, Ben → Ayşe, Burak (also in the widgets) |
 | Euklid · Pythagoreer | Öklid · Pisagorcular (Eratosthenes, Euler, Pick, Stevin, Playfair, Kerrich stay) |
+
+## mathegy7-tr (GY 7, block tr-11)
+
+Terms the book adds go here.
+
+## mathegy8-tr (GY 8, block tr-12)
+
+Terms the book adds go here.
+
+## mathegy9-tr (GY 9, block tr-13)
+
+Terms the book adds go here.
+
+## mathe5-tr (OS 5, block tr-14)
+
+Terms the book adds go here.
+
+## mathe6-tr (OS 6, block tr-15)
+
+Terms the book adds go here.
+
+## mathe7-tr (OS 7, block tr-16)
+
+Terms the book adds go here.
+
+## mathe8-tr (OS 8, block tr-17)
+
+Terms the book adds go here.
+
+## mathe9-tr (OS 9, block tr-18)
+
+Terms the book adds go here.
+
+## mathe10-tr (OS 10, block tr-19)
+
+Terms the book adds go here.
+
+## mathegy10-tr (GY 10, block tr-20)
+
+Terms the book adds go here.
+
+## mathegy5-tr (GY 5, block tr-21)
+
+Terms the book adds go here.
+
+## mathegy11lk-tr (GY 11 Leistungskurs, block tr-22)
+
+Terms the book adds go here.
+
+## mathegy12lk-tr (GY 12 Leistungskurs, block tr-23)
+
+Terms the book adds go here.
+
+## pruefung-tr (Prüfungstraining, blocks tr-24 Abitur and tr-24b BLF/Vergleichsarbeit)
+
+Terms the book adds go here.

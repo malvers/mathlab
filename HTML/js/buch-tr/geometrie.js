@@ -14,13 +14,49 @@ window.BuchTR && BuchTR.add('geometrie', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs geometrie/*)
         // book tr-10 mathegy6-tr:
+        // book tr-11 mathegy7-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-13 mathegy9-tr:
+        // book tr-14 mathe5-tr:
+        // book tr-15 mathe6-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-18 mathe9-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-21 mathegy5-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs geometrie/*)
         // book tr-10 mathegy6-tr:
+        // book tr-11 mathegy7-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-13 mathegy9-tr:
+        // book tr-14 mathe5-tr:
+        // book tr-15 mathe6-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-18 mathe9-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-21 mathegy5-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
     rule: [
         // tr0: notation of the module, for every book
         // book tr-10 mathegy6-tr:
+        // book tr-11 mathegy7-tr:
+        // book tr-12 mathegy8-tr:
+        // book tr-13 mathegy9-tr:
+        // book tr-14 mathe5-tr:
+        // book tr-15 mathe6-tr:
+        // book tr-16 mathe7-tr:
+        // book tr-17 mathe8-tr:
+        // book tr-18 mathe9-tr:
+        // book tr-19 mathe10-tr:
+        // book tr-21 mathegy5-tr:
+        // book tr-24 pruefung-tr (Abitur: start page, abi-*):
+        // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
 });

@@ -43,6 +43,7 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // verflechtung (wp2-2): the chocolate factory of the widget (product names of tr-4 stay)
         'Tafeln „Classic“ $e_1$': '“Classic” tabletler $e_1$', 'Boxen „Mix“ $e_2$': '“Mix” kutular $e_2$',
         'Gozinto-Graph: drei Rohstoffe, zwei Zwischenprodukte, zwei Endprodukte, an den Pfeilen die benötigten Mengen': 'Gozinto grafı: üç hammadde, iki ara ürün, iki son ürün, okların üzerinde gereken miktarlar',
+        // book tr-22 mathegy11lk-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -82,6 +83,7 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // verflechtung (wp2-2)
         ['In einem Schritt: $C = A \\cdot B = ', 'Tek adımda: $C = A \\cdot B = '], ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ son ürün başına hammadde ihtiyacını verir ve $C \\cdot \\vec{e} = '],
         ['Zwischenprodukte: $\\vec{z} = B \\cdot \\vec{e} = ', 'Ara ürünler: $\\vec{a} = B \\cdot \\vec{e} = '], ['Rohstoffe: $\\vec{r} = A \\cdot \\vec{z} = ', 'Hammaddeler: $\\vec{h} = A \\cdot \\vec{a} = '],
+        // book tr-22 mathegy11lk-tr:
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -99,5 +101,6 @@ window.BuchTR && BuchTR.add('gy11lk', {
         [/Für ([\d.,]+) Tafeln und ([\d.,]+) Boxen braucht man <b>([\d.,]+) ME Kakao, ([\d.,]+) ME Zucker und ([\d.,]+) ME Milch<\/b>\./g, '$1 tablet ve $2 kutu için <b>$3 birim kakao, $4 birim şeker ve $5 birim süt</b> gerekir.'],
         // verflechtung: the node names R1, Z1, E1 → H1 (hammadde), A1 (ara ürün), S1 (son ürün), as on the page of tr-5 (sozluk tr-1: R1–R3 → H1–H3)
         [/(<text class="lk-gz-name"[^>]*>)([RZE])(\d)<\/text>/g, (m, t, l, d) => t + ({ R: 'H', Z: 'A', E: 'S' })[l] + d + '</text>'],
+        // book tr-22 mathegy11lk-tr:
     ]
 });
