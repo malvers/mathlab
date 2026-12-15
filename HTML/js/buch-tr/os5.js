@@ -9,12 +9,74 @@
  * book needs below its own comment line, every entry ending with a comma. Search the dictionaries before writing a
  * string (grep -n "<German>" HTML/js/buch-tr/*.js).
  * Terms: tools/buch-tr/sozluk.md. After changing a German widget sentence: node tools/buch-en/check.mjs --lang tr
+ * tr0 (book tr-14, 15.12.2026): the file is wrapped in a function for the helper ek() - the Turkish case ending after a
+ * number as TDK writes it, an apostrophe and the ending of the number's last spoken word (7'den 13'e, 1000'e, 6'yı, 10'un;
+ * a decimal number ends like its digits after the comma). The steps of written arithmetic (schriftlichos5) the Turkish
+ * school way: elde (carry), onluk bozma (Entbündeln), tamamlama (Ergänzen), "5 yazılır", kalan; ÷ for division.
  */
+(function () {
+    'use strict';
+    const U = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
+    const T = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+    // the last spoken word of a number ("1 000" → bin, "3,5" → beş, "40" → kırk)
+    const last = s => {
+        const n = +(String(s).split(',').pop().replace(/\D/g, '') || 0);
+        return !n ? 'sıfır' : n % 10 ? U[n % 10] : n % 100 ? T[n / 10 % 10] : n % 1e3 ? 'yüz' : n % 1e6 ? 'bin' : n % 1e9 ? 'milyon' : 'milyar';
+    };
+    // k: 'e' dative, 'de' locative, 'den' ablative, 'i' accusative, 'in' genitive, 'dir' copula
+    const ek = (s, k) => {
+        const w = last(s), v = w.match(/[aeıioöuü]/g).pop(), back = /[aıou]/.test(v), endV = /[aeıioöuü]$/.test(w), hard = /[çfhkpsşt]$/.test(w);
+        const v4 = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }[v];
+        return s + "'" + (k === 'e' ? (endV ? 'y' : '') + (back ? 'a' : 'e') : k === 'de' ? (hard ? 't' : 'd') + (back ? 'a' : 'e')
+            : k === 'den' ? (hard ? 't' : 'd') + (back ? 'an' : 'en') : k === 'i' ? (endV ? 'y' : '') + v4
+            : k === 'in' ? (endV ? 'n' : '') + v4 + 'n' : (hard ? 't' : 'd') + v4 + 'r');
+    };
+    // the places of the step-by-step arithmetic: column names (Birler:) and the unit after a number (1 onluk → 10 birlik)
+    const PL = { Tausendstel: 'Binde birler', Hundertstel: 'Yüzde birler', Zehntel: 'Onda birler', Einer: 'Birler', Zehner: 'Onlar',
+        Hunderter: 'Yüzler', Tausender: 'Binler', Zehntausender: 'On binler', Hunderttausender: 'Yüz binler', Millionen: 'Milyonlar',
+        Zehnmillionen: 'On milyonlar', Hundertmillionen: 'Yüz milyonlar', Milliarden: 'Milyarlar' };
+    const UN = { Tausendstel: 'binde birlik', Hundertstel: 'yüzde birlik', Zehntel: 'onda birlik', Einer: 'birlik', Zehner: 'onluk',
+        Hunderter: 'yüzlük', Tausender: 'binlik', Zehntausender: 'on binlik', Hunderttausender: 'yüz binlik', Million: 'milyonluk',
+        Millionen: 'milyonluk', Zehnmillion: 'on milyonluk', Zehnmillionen: 'on milyonluk', Hundertmillion: 'yüz milyonluk',
+        Hundertmillionen: 'yüz milyonluk', Milliarden: 'milyarlık' };
+    const PK = Object.keys(PL).join('|'), UK = Object.keys(UN).sort((a, b) => b.length - a.length).join('|');
+
 window.BuchTR && BuchTR.add('os5', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
         // askRow: the feedback after "Kontrol et" (" richtig" is the shared phrase of js/buch-tr.js)
         'noch nicht': 'henüz değil',
+        // schriftlichos5 (buildAdd, buildSub, buildMul, buildDiv): the first step and the errors
+        'Schreibe die Zahlen stellengerecht untereinander: Einer unter Einer. Gerechnet wird von rechts nach links.':
+            'Sayıları basamaklarına göre alt alta yaz: birler birlerin altına. İşlem sağdan sola doğru yapılır.',
+        'Schreibe die Zahlen stellengerecht untereinander: Einer unter Einer, Komma unter Komma. Fehlende Stellen hinter dem Komma füllst du mit Nullen auf. Gerechnet wird von rechts nach links.':
+            'Sayıları basamaklarına göre alt alta yaz: birler birlerin, virgül virgülün altına. Virgülden sonra eksik basamakları sıfırla doldur. İşlem sağdan sola doğru yapılır.',
+        'Schreibe die Zahlen stellengerecht untereinander. Gerechnet wird von rechts nach links, beim Entbündeln tauschst du 1 der nächsten Stelle gegen 10.':
+            'Sayıları basamaklarına göre alt alta yaz. İşlem sağdan sola doğru yapılır; bozarken bir üst basamaktan aldığın 1, bu basamakta 10 olur.',
+        'Schreibe die Zahlen stellengerecht untereinander, Komma unter Komma. Gerechnet wird von rechts nach links, beim Entbündeln tauschst du 1 der nächsten Stelle gegen 10.':
+            'Sayıları basamaklarına göre, virgül virgülün altına gelecek şekilde alt alta yaz. İşlem sağdan sola doğru yapılır; bozarken bir üst basamaktan aldığın 1, bu basamakta 10 olur.',
+        'Schreibe die Zahlen stellengerecht untereinander. Gerechnet wird von rechts nach links, beim Ergänzen fragst du: Wie viel fehlt von der unteren bis zur oberen Zahl?':
+            'Sayıları basamaklarına göre alt alta yaz. İşlem sağdan sola doğru yapılır; tamamlarken şunu sorarsın: Alttaki rakamdan üsttekine kadar ne kadar var?',
+        'Schreibe die Zahlen stellengerecht untereinander, Komma unter Komma. Gerechnet wird von rechts nach links, beim Ergänzen fragst du: Wie viel fehlt von der unteren bis zur oberen Zahl?':
+            'Sayıları basamaklarına göre, virgül virgülün altına gelecek şekilde alt alta yaz. İşlem sağdan sola doğru yapılır; tamamlarken şunu sorarsın: Alttaki rakamdan üsttekine kadar ne kadar var?',
+        'Schreibe die Aufgabe nebeneinander. Du nimmst den ersten Faktor nacheinander mit jeder Ziffer des zweiten Faktors mal.':
+            'İşlemi yan yana yaz. Birinci çarpanı sırayla ikinci çarpanın her rakamıyla çarparsın.',
+        'Schreibe die Aufgabe nebeneinander. Du nimmst den ersten Faktor nacheinander mit jeder Ziffer des zweiten Faktors mal, zuerst ohne auf das Komma zu achten.':
+            'İşlemi yan yana yaz. Birinci çarpanı sırayla ikinci çarpanın her rakamıyla çarparsın; önce virgülü hiç dikkate almadan.',
+        'Die zweite Zahl ist größer als die erste. In den natürlichen Zahlen geht diese Subtraktion nicht.':
+            'İkinci sayı birinciden büyük. Doğal sayılarda bu çıkarma işlemi yapılamaz.',
+        'Der zweite Faktor muss hier eine natürliche Zahl sein. Tausche die Faktoren, wenn nötig.':
+            'Burada ikinci çarpan bir doğal sayı olmalı. Gerekirse çarpanların yerini değiştir.',
+        'Bitte höchstens sieben Ziffern im ersten und drei im zweiten Faktor.': 'Lütfen birinci çarpanda en fazla yedi, ikincide en fazla üç rakam kullan.',
+        'Hier teilst du durch eine einstellige Zahl von 1 bis 9.': 'Burada 1 ile 9 arasında bir basamaklı bir sayıya bölersin.',
+        'Bitte höchstens acht Ziffern.': 'Lütfen en fazla sekiz rakam kullan.',
+        // vorrangSteps: the rule of every step (işlem önceliği) and the errors
+        'Klammer zuerst': 'Önce parantez', 'Klammer zuerst, darin Punkt vor Strich': 'Önce parantez, içinde çarpma ve bölme önce',
+        'Klammer zuerst, von links nach rechts': 'Önce parantez, soldan sağa',
+        'Klammer zuerst, darin Punkt vor Strich, von links nach rechts': 'Önce parantez, içinde çarpma ve bölme önce, soldan sağa',
+        'Punkt vor Strich': 'Çarpma ve bölme önce', 'Punkt vor Strich, von links nach rechts': 'Çarpma ve bölme önce, soldan sağa',
+        'von links nach rechts': 'Soldan sağa', 'die letzte Rechnung': 'Son işlem', 'Ergebnis': 'Sonuç',
+        'Durch 0 kann man nicht teilen.': 'Sıfıra bölünemez.',
         // book tr-14 mathe5-tr:
         // titelbildos5 (the cover of OS 5)
         'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
@@ -26,24 +88,71 @@ window.BuchTR && BuchTR.add('os5', {
             'Çizgileri soldaki sayıdan başlayarak say. İki çizgi arasındaki bir adım ne kadar?',
         'Zieh den Punkt über den Zahlenstrahl. Je weiter rechts, desto größer die Zahl.':
             'Noktayı sayı doğrusu üzerinde sürükle. Nokta ne kadar sağdaysa sayı o kadar büyüktür.',
+        // schriftlichos5: alt alta toplama, çıkarma (tamamlayarak / onluk bozarak), çarpma, bölme ("Ergänzen" is gy5's word "Tamamla")
+        'Addieren': 'Toplama', 'Subtrahieren': 'Çıkarma', 'Multiplizieren': 'Çarpma', 'Dividieren': 'Bölme', 'Rechenart': 'İşlem',
+        'Entbündeln': 'Onluk boz', 'Verfahren': 'Yöntem', 'Alles zeigen': 'Hepsini göster',
+        'Bitte zwei Zahlen eingeben, zum Beispiel 4738 und 1296.': 'Lütfen iki sayı gir, örneğin 4738 ve 1296.',
+        'Bitte höchstens drei Stellen nach dem Komma.': 'Lütfen virgülden sonra en fazla üç basamak yaz.',
+        'Bitte Zahlen mit höchstens neun Stellen vor dem Komma.': 'Lütfen virgülden önce en fazla dokuz basamağı olan sayılar yaz.',
+        // vorrangos5: ifade (Term), işlem önceliği
+        'Eigener Term': 'Kendi ifaden', 'Alle Schritte': 'Bütün adımlar',
+        'Das ist kein vollständiger Term. Prüfe Zahlen, Rechenzeichen und Klammern.': 'Bu tam bir ifade değil. Sayıları, işlem işaretlerini ve parantezleri kontrol et.',
+        'Unterstrichen ist, was als Nächstes gerechnet wird.': 'Altı çizili kısım, sıradaki adımda hesaplanır.',
+        'Erlaubt sind natürliche Zahlen, + − · : und Klammern. Für · darfst du auch * tippen, für : auch /.':
+            'Doğal sayılar, + − · ÷ ve parantezler kullanılabilir. · yerine * ve ÷ yerine / da yazabilirsin.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
+        // schriftlichos5: elde (carry), tahmin and sağlama (estimate and check)
+        [' (Übertrag)', ' (elde)'], [' (gemerkt)', ' (elde)'], ['Überschlag: ', 'Tahmin: '], ['Probe: ', 'Sağlama: '],
         // book tr-14 mathe5-tr:
         // zahlenstrahlos5
         ['Richtig: ', 'Doğru: '],
     ],
     rule: [
         // tr0: notation of the module, for every book
+        // schriftlichos5 (buildAdd … buildDiv): the bold place before every step, the steps, ÷ and "kalan" for the remainder
+        [new RegExp('<b>(' + PK + '):</b>', 'g'), (m, p) => '<b>' + PL[p] + ':</b>'],
+        [/\. Schreibe (\d+) und übertrage (\d+) in die nächste Spalte\./g, '. $1 yazılır, $2 elde olarak sonraki sütuna geçer.'],
+        [/Der letzte Übertrag (\d+) kommt vorn ins Ergebnis\./g, 'Son elde $1, sonucun en başına yazılır.'],
+        [/Von (\d+) bis (\d+) sind (\d+)\./g, (m, a, b, r) => ek(a, 'den') + ' ' + ek(b, 'e') + ' kadar ' + r + ' var.'],
+        [/\. Übertrag 1 in die nächste Spalte\./g, '. 1 elde olarak sonraki sütuna geçer.'],
+        [/(\d+) ist kleiner als (\d+)\. Entbündle: (.*?)\. (?=\d)/g, (m, x, y, ch) => x + ' < ' + y + ', bu yüzden boz: ' +
+            ch.replace(new RegExp('1 (' + UK + ') → 10 (' + UK + ')', 'g'), (z, a, b) => '1 ' + UN[a] + ' → 10 ' + UN[b]).replace(/, dann /g, ', sonra ') + '. '],
+        [/ Eine Null ganz vorn schreibt man nicht\./g, ' En başa sıfır yazılmaz.'],
+        [/\. Schreibe (\d+), merke (\d+)\./g, '. $1 yazılır, $2 elde.'],
+        [/\. Das ist die letzte Ziffer: Schreibe (\d+) ganz hin\./g, '. Bu son rakam: $1 olduğu gibi yazılır.'],
+        [/\. Die letzte Ziffer steht genau unter der (\d) des zweiten Faktors\./g, '. Son rakam, ikinci çarpandaki $1 rakamının tam altına gelir.'],
+        [/Addiere die Teilprodukte stellengerecht, so wie sie stehen\. Das ergibt ([^<]+)\./g, 'Kısmi çarpımları durdukları gibi, basamaklarına göre topla. Sonuç: $1.'],
+        [/Der erste Faktor hat (\d+) Stellen? nach dem Komma, also auch das Ergebnis: ([^<]+)\./g, 'Birinci çarpanın virgülden sonra $1 basamağı var, öyleyse sonucun da: $2.'],
+        [/\. Schreibe (\d+)\./g, '. $1 yazılır.'],
+        [/<p>Teile von links nach rechts\. Frage bei jeder Stelle: Wie oft passt die (\d) hinein\?/g, '<p>Soldan sağa doğru böl. Her basamakta sor: $1 bu sayının içinde kaç kez var?'],
+        [/ Hinten hängst du Nullen an, das ändert den Wert nicht\./g, ' Sona sıfırlar eklersin; bu, değeri değiştirmez.'],
+        [/Hole die (\d) herunter: (\d+)\. /g, 'Sıradaki $1 aşağı indirilir: $2. '],
+        [/In die (\d) passt die (\d) nicht, nimm die ersten (\d+) Ziffern: (\d+)\. /g, '$1 < $2, bu yüzden ilk $3 rakam alınır: $4. '],
+        [/, denn (\d+) · (\d) = (\d+)\. /g, ', çünkü $1 · $2 = $3. '],
+        [/Es bleibt (\d+)\./g, 'Kalan $1.'], [/Es bleibt nichts übrig\./g, 'Kalan yok.'],
+        [/ Hier kommt das Komma: Setze es auch im Ergebnis\./g, ' Burada virgül gelir: Virgülü sonuca da koy.'],
+        [/(<td class="os5-r">): /g, '$1÷ '], [/ Rest (\d+)/g, ', kalan $1'],
+        [/Die Division geht nicht auf\. Nach (\d+) Stellen hinter dem Komma wird abgebrochen\./g, 'Bölme tam çıkmıyor. Virgülden sonra $1 basamakta durulur.'],
+        // vorrangSteps: the errors
+        [/([\d ]+) − ([\d ]+) geht in den natürlichen Zahlen nicht\./g, '$1 − $2 işlemi doğal sayılarda yapılamaz.'],
+        [/([\d ]+) [:÷] ([\d ]+) geht nicht ohne Rest auf\. Wähle andere Zahlen\./g, '$1 ÷ $2 kalansız bölünmüyor. Başka sayılar seç.'],
         // book tr-14 mathe5-tr:
         // zahlenstrahlos5: the step buttons ("Schritt 1 000" with a plain space → "Adım 1.000"), the aria label, the sentences
         [/(<button type="button" data-v="\d+">)Schritt ([\d ]+)(?=<\/button>)/g, (m, a, n) => a + 'Adım ' + n.replace(/ /g, '.')],
         [/^Zahlenstrahl von (.+) bis (.+)$/, '$1 ile $2 arasında sayı doğrusu'],
-        [/Von ([\d\u202f]+) bis ([\d\u202f]+) sind es 10 Schritte, einer ist ([\d\u202f]+) groß\./, '$1 ile $2 arasında 10 adım var; bir adımın büyüklüğü $3.'],
-        [/<p>Links steht ([\d\u202f]+), rechts ([\d\u202f]+)\. Dazwischen liegen 10 gleich große Schritte\.<\/p>/, '<p>Solda $1, sağda $2 var. Aralarında 10 eşit adım var.</p>'],
-        [/<p>Ein Schritt von Strich zu Strich ist <b>([\d\u202f]+)<\/b>\. Der Punkt liegt (\d+) Schritte? rechts von ([\d\u202f]+)\.<\/p>/,
+        [/Von ([\d ]+) bis ([\d ]+) sind es 10 Schritte, einer ist ([\d ]+) groß\./, '$1 ile $2 arasında 10 adım var; bir adımın büyüklüğü $3.'],
+        [/<p>Links steht ([\d ]+), rechts ([\d ]+)\. Dazwischen liegen 10 gleich große Schritte\.<\/p>/, '<p>Solda $1, sağda $2 var. Aralarında 10 eşit adım var.</p>'],
+        [/<p>Ein Schritt von Strich zu Strich ist <b>([\d ]+)<\/b>\. Der Punkt liegt (\d+) Schritte? rechts von ([\d ]+)\.<\/p>/,
             '<p>İki çizgi arasındaki bir adım <b>$1</b>. Nokta, $3 sayısının $2 adım sağında.</p>'],
         [/<p class="g5-dim">Vorgänger ([^,<]+), Nachfolger ([^<]+)\.<\/p>/, '<p class="g5-dim">Bir önceki sayı $1, bir sonraki sayı $2.</p>'],
-        [/<p class="g5-dim">Die Zahl liegt zwischen ([\d\u202f]+) und ([\d\u202f]+)\.<\/p>/, '<p class="g5-dim">Sayı $1 ile $2 arasında.</p>'],
+        [/<p class="g5-dim">Die Zahl liegt zwischen ([\d ]+) und ([\d ]+)\.<\/p>/, '<p class="g5-dim">Sayı $1 ile $2 arasında.</p>'],
+        // schriftlichos5: the step counter
+        [/<p class="g5-dim">Schritt (\d+) von (\d+)<\/p>/g, '<p class="g5-dim">Adım $1 / $2</p>'],
+        // vorrangos5: ÷ in the preset buttons and in the TeX of the steps (ortaokul notation)
+        [/(<button type="button" class="b-btn" data-p="\d+">)([^<]*)/g, (m, a, t) => a + t.replace(/ : /g, ' ÷ ')],
+        [/(<p class="os5-st[^"]*"><span>\$)([^$]*)/g, (m, a, t) => a + t.replace(/ : /g, ' \\div ').replace(/(\d)\\,(?=\d{3})/g, '$1.')],
     ]
 });
+})();
