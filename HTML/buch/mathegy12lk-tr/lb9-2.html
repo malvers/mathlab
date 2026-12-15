@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 12 LK · Bölüm 9.2 · Alanlar, yoğunluk, aileler ve yer eğrileri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Üç yoldan alanlar, sınırsız alanlar, yoğunluk ve olasılık, fonksiyon aileleri, yer eğrileri, doğru ve düzlem aileleri. Bölüm 9.2, etkileşimli ders kitabı Matematik · Gymnasium 12 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 9.2 · ÖĞRENME ALANI 9</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 9.2 · ÖĞRENME ALANI 9 · MART</p>
+            <h1>Alanlar, yoğunluk, aileler ve yer eğrileri</h1>
+            <p class="b-hero-lead">Sonunda alt alanlar birbirine bağlanır. Bir alan ortaokul formülleriyle, <b>vektörel çarpımla</b> ya da <b>integralle</b>
+                hesaplanabilir; hangi yolun ne zaman en kısa olduğunu öğreneceksin. Sonra işin içine bir parametre girer: <b>Fonksiyon aileleri</b> ve <b>doğru aileleri</b>
+                bütün grafik ailelerini betimler. Pek çok Abitur probleminde olduğu gibi ortak noktaları, yer eğrilerini ve bir koşulu sağlayan parametreyi bulacaksın.</p>
+            <div class="b-chips"><span class="b-chip">10 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">4 ETKİLEŞİMLİ ARAÇ</span><span class="b-chip">1 LAB</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-(x^2)+x","-(x^2)+2*x","-(x^2)+3*x","x^2"]' data-labels='["f₁","f₂","f₃","Yer eğrisi"]' data-lat="[-0.6,0.5,2.6,-1.6]" data-x="-1.8,3.4" data-y="-1.2,3" data-pts="[[0.5,0.25],[1,1],[1.5,2.25]]" data-h="240" data-aria="Bir aileden orijinden geçen üç parabol; tepe noktaları bir yer eğrisi üzerindedir"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>alanları <b>temel geometriyle</b>, <b>vektörel çarpımla</b> ve <b>integralle</b> hesaplamak ve yolları karşılaştırmak</li>
+                <li><b>sınırsız alanları</b> limit olarak hesaplamak ve <b>yoğunluk, olasılık ve alan</b> arasındaki ilişkiyi kullanmak</li>
+                <li><b>fonksiyon ailelerini</b> incelemek: ortak noktalar, parametreye bağlı ekstremum ve büküm noktaları</li>
+                <li><b>yer eğrilerini</b> bulmak ve koşullardan parametreleri hesaplamak</li>
+                <li><b>doğru ve düzlem ailelerini</b> incelemek ve bağlantılı problemler çözmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="4" data-ph="Alan"><p class="b-q-text">Köşeleri $(0, 0)$, $(4, 0)$, $(4, 2)$ olan üçgenin alanı kaçtır?</p><div class="b-sol"><p>$\tfrac12 \cdot 4 \cdot 2$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 6x$ fonksiyonunun tepe noktası nerededir?</p><div class="b-sol"><p>$f'(x) = 2x - 6$</p></div></div>
+            <div class="b-q" data-ans="32/3" data-tol="0.01" data-ph="Alan"><p class="b-q-text">$4 - x^2$ ile $x$ ekseni arasındaki alan?</p><div class="b-sol"><p>5.3. bölüm</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$a$'nın hangi değerleri için $\sqrt{a}$ tanımlıdır?</p><div class="b-mc"><button>tüm $a$ için</button><button>$a \ge 0$ için</button><button>$a > 1$ için</button></div><div class="b-sol"><p>Negatif sayıların karekökü alınmaz</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">AYNI ALANA ÜÇ YOL</div>
+            <div class="b-text"><p>$(0, 0)$, $(4, 0)$, $(4, 2)$ üçgeni $y = \tfrac x2$ doğrusunun altındadır.</p>
+                <ul><li>Alanını “taban çarpı yükseklik bölü iki” formülüyle, vektörel çarpımla ve bir integralle hesaplayın.</li><li>Uzayda eğik duran bir üçgende hangi yol en iyisi olurdu? Ya eğri bir kenarda?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">BİR PARABOL AİLESİ</div>
+            <div class="b-text"><p>$a = 1;\ 2;\ 3$ için $f_a(x) = -x^2 + ax$ fonksiyonlarını yukarıdaki resimdeki gibi, mümkünse bilgisayarda bir kaydırıcıyla çizin.</p>
+                <ul><li>Tüm grafiklerin ortak noktası hangisidir? Tepe noktaları nerededir?</li><li>Tüm tepe noktalarının üzerinde bulunduğu bir eğri bulun.</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">BİR NOKTADAN GEÇEN DOĞRULAR</div>
+            <div class="b-text"><p>$a = -2;\ -1;\ 0;\ 1;\ 2$ için $y = a(x - 2) + 1$ doğrularını çizin.</p>
+                <ul><li>Hepsinin ortak noktası nedir? Bu noktadan geçen ama ailede bulunmayan bir doğru var mı?</li><li>Bu doğrulardan hangisi $y = x^2 - 2$ parabolüne değer?</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOL LABORATUVARI</span><span class="b-lab-what">Parametreleri kaydır ve uzat</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Üç yoldan alanlar" data-toc-k="1" data-toc-short="1 Alanlar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Üç yoldan alanlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(0, 0)$, $(4, 0)$, $(4, 2)$ üçgeni: Taban çarpı yükseklik bölü iki $4$ verir. $(4, 0, 0) \times (4, 2, 0) = (0, 0, 8)$ vektörel çarpımının yarısı da $4$'tür.
+                Üçgen $y = \tfrac x2$'nin altında olduğu için $\int_0^4 \tfrac x2\,\mathrm{d}x = 4$ de olur. Üç yol, tek sonuç.</p></div></div>
+            <div class="b-text"><p>Hangi yolun en iyi olduğu alana bağlıdır. Bir koordinat düzlemindeki düz kenarlar: çoğu zaman ortaokul formülü. Uzayda eğik duran düz kenarlar:
+                <b>vektörel çarpım</b>, çünkü yalnızca köşe noktalarına ihtiyaç duyar. Eğri kenarlar: <b>integral</b>. Birçok alan karışıktır; o zaman her biri en iyi yolla
+                hesaplanan parçalara ayrılır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÜÇ YOLDAN ALANLAR</div>
+                <div class="b-text">
+                    <p><b>Temel geometriyle:</b> üçgen $\tfrac12 a\,h_a$, yamuk $\tfrac{a + c}{2} h$, çokgenleri üçgenlere ayır.</p>
+                    <p><b>Vektörel çarpımla:</b> paralelkenar $|\vec a \times \vec b|$, $ABC$ üçgeni: $\tfrac12 |\vec{AB} \times \vec{AC}|$, uzayda eğik olsa da.</p>
+                    <p><b>İntegralle:</b> eğri kenarlar, kesişim yerleri arasında $A = \left|\int_a^b \big(f(x) - g(x)\big)\,\mathrm{d}x\right|$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Düzlemde</b> vektörel çarpımla $z = 0$ eklenerek hesap yapılır: $(a_1, a_2)$ ve $(b_1, b_2)$ için geriye yalnızca $|a_1 b_2 - a_2 b_1|$ kalır.</p>
+            <p class="b-note"><b>İzdüşüm:</b> Düzlemsel bir alan $x$-$y$ düzlemine dik olarak izdüşürülürse, $\varphi$ eğim açısı olmak üzere $\cos\varphi$ çarpanı kadar küçülür.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · VEKTÖREL ÇARPIMLA ALANLAR</div>
+        <p class="b-help" style="margin:0 0 12px">İki vektörden paralelkenar ve üçgen. Çatı yüzeyini ve $x$-$y$ düzlemindeki vektörleri dene: O zaman vektörel çarpım dik olarak yukarıyı gösterir.</p>
+        <div data-widget="kreuzprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · BİR DÖRTGENİ PARÇALAMAK</div>
+            <div class="b-text"><p>$(0, 0)$, $(4, 0)$, $(3, 3)$, $(0, 2)$ dörtgeninin alanını hesapla.</p></div>
+            <div class="b-sol"><p>$(0, 0)$'dan $(3, 3)$'e köşegen. 1. üçgen: $\tfrac12 |4 \cdot 3 - 0 \cdot 3| = 6$, 2. üçgen: $\tfrac12 |3 \cdot 2 - 3 \cdot 0| = 3$.</p>
+                <p><span class="b-res">$A = 9$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · İNTEGRALLE ARŞİMET</div>
+            <div class="b-text"><p>$4 - x^2$'nin altındaki parabol parçasını $(-2, 0)$, $(2, 0)$, $(0, 4)$ üçgeniyle karşılaştır.</p></div>
+            <div class="b-sol"><p>Parça: $\int_{-2}^{2} (4 - x^2)\,\mathrm{d}x = \tfrac{32}{3}$. Üçgen: $\tfrac12 \cdot 4 \cdot 4 = 8$.</p>
+                <p><span class="b-res">Parça, üçgenin $\tfrac43$ katıdır</span>; tıpkı Arşimet'in integralsiz bulduğu gibi.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$[0, 2]$ aralığında $y = x + 1$'in altındaki alanı bir kez yamuk olarak, bir kez integralle hesapla.</p></div>
+            <div class="b-sol"><p>Yamuk $\tfrac{1 + 3}{2} \cdot 2 = 4$, integral $\left[\tfrac{x^2}{2} + x\right]_0^2 = 4$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$ üçgeninin alanı kaçtır?</p></div>
+            <div class="b-sol"><p>$\tfrac12 |(-1, 1, 0) \times (-1, 0, 1)| = \tfrac12 |(1, 1, 1)| = \tfrac{\sqrt3}{2} \approx 0{,}87$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$y = \sqrt x$, $x$ ekseni ve $x = 4$ arasındaki alan, $(0, 0)$'dan $(4, 2)$'ye giden kirişle bölünüyor. Eğri ile kiriş arasındaki parça ne kadardır?</p></div>
+            <div class="b-sol"><p>Eğrinin altında $\int_0^4 \sqrt x\,\mathrm{d}x = \tfrac{16}{3}$, kirişin altında üçgen $4$: parça $\tfrac43$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$2x + 3y + 6z = 12$ düzleminin iz üçgeninin alanı $14$'tür. $x$-$y$ düzlemine dik izdüşümdeki gölgesi ne kadardır? Oranı düzlemin eğim açısıyla karşılaştır.</p></div>
+            <div class="b-sol"><p>Gölge: alanı $12$ olan $(0, 0)$, $(6, 0)$, $(0, 4)$ üçgeni. $\tfrac{12}{14} = \tfrac67 = \tfrac{|n_3|}{|\vec n|} = \cos\varphi$ ✔</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Göster: $y = x^2$ ile $(0, 0)$ ve $(b, b^2)$'den geçen kiriş arasındaki alan $\tfrac{b^3}{6}$'dır. $b = 2$ ile kontrol et ve $(0, 0)$, $(b, b^2)$, $(\tfrac b2, \tfrac{b^2}{4})$ üçgeniyle karşılaştır.</p></div>
+            <div class="b-sol"><p>Kiriş $y = bx$: $\int_0^b (bx - x^2)\,\mathrm{d}x = \tfrac{b^3}{2} - \tfrac{b^3}{3} = \tfrac{b^3}{6}$; $b = 2$ için: $\tfrac43$. Üçgen: $\tfrac12 \left|b \cdot \tfrac{b^2}{4} - b^2 \cdot \tfrac b2\right| = \tfrac{b^3}{8}$, yine $\tfrac43$ çarpanı.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="9" data-ph="Alan"><p class="b-q-text">$(0, 0)$, $(4, 0)$, $(3, 3)$, $(0, 2)$ dörtgeninin alanı?</p><div class="b-sol"><p>$6 + 3$</p></div></div>
+        <div class="b-q" data-ans="0,87" data-tol="0.01" data-ph="Alan"><p class="b-q-text">$(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$ üçgeninin alanı?</p><div class="b-sol"><p>$\tfrac{\sqrt3}{2}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Uzayda eğik duran bir üçgenin alanı en rahat şununla hesaplanır …</p><div class="b-mc"><button>bir integralle.</button><button>kareleri sayarak.</button><button>vektörel çarpımla.</button></div><div class="b-sol"><p>Yalnızca köşe noktaları gerekir</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Sınırsız alanlar ve yoğunluklar" data-toc-k="2" data-toc-short="2 Sınırsız">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Sınırsız alanlar, yoğunluk ve olasılık</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>5.3. bölümün gezintisinde $y = \tfrac{1}{x^2}$ grafiğinin altında $x = 1$'in sağında kalan alan, sonsuza kadar uzandığı hâlde $1$ büyüklüğündeydi: $\int_1^b \tfrac{1}{x^2}\,\mathrm{d}x = 1 - \tfrac1b \to 1$.
+                6. bölümdeki çan eğrisinde de tüm sayı doğrusu üzerindeki toplam alan $1$'di. Bu tür alanlar, sıradan integrallerin <b>limiti</b> olarak hesaplanır.</p></div></div>
+            <div class="b-text"><p>Hareketli bir $b$ sınırına kadar integral alınır ve sonra $b$ sonsuza götürülür. Limit varsa sınırsız alanın büyüklüğü sonludur.
+                Grafiğin bir sınırda kutup noktası olduğunda da, örneğin $0$'da $\tfrac{1}{\sqrt x}$, aynı yol izlenir. Bu, olasılıklar için önemlidir: Bir <b>yoğunluk</b> sınırsız bir
+                aralıkta tanımlı olabilir, ama toplam alanı $1$ olmalıdır. Örneğin $\lambda\,\mathrm{e}^{-\lambda t}$ yoğunluğu parçaların ömrünü betimler.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SINIRSIZ ALANLAR</div>
+                <div class="b-text">
+                    <p>Limit varsa $\displaystyle\int_a^{\infty} f(x)\,\mathrm{d}x = \lim_{b \to \infty} \int_a^b f(x)\,\mathrm{d}x$. $a$ sınırında bir kutup noktası varsa: $\displaystyle\lim_{c \to a} \int_c^b f(x)\,\mathrm{d}x$.</p>
+                    <p>$\int_1^\infty \tfrac{1}{x^r}\,\mathrm{d}x$, $r > 1$ için sonlu, $r \le 1$ için sonsuzdur. $\int_0^1 \tfrac{1}{x^r}\,\mathrm{d}x$, $r &lt; 1$ için sonludur.</p>
+                    <p><b>Yoğunluk:</b> $f \ge 0$ ve toplam alan $1$; $P(a \le X \le b) = \int_a^b f(x)\,\mathrm{d}x$, $[a, b]$ üzerindeki <b>alandır</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Önce sınırlı hesapla:</b> İlkel fonksiyona asla $\infty$ “yerine koyma”. Önce $b$ ile hesapla, sonra limiti al.</p>
+            <p class="b-note"><b>Üstel dağılım:</b> $t \ge 0$ için $f(t) = \lambda\,\mathrm{e}^{-\lambda t}$ bir yoğunluktur, çünkü $\int_0^b \lambda\,\mathrm{e}^{-\lambda t}\,\mathrm{d}t = 1 - \mathrm{e}^{-\lambda b} \to 1$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · SONSUZA KADAR</div>
+        <p class="b-help" style="margin:0 0 12px">Sınırı gittikçe öteye kaydır. $\tfrac{1}{x^2}$ ve $\mathrm{e}^{-x}$ için alan artık fark edilmeyecek kadar az büyür, $\tfrac1x$ için durmadan büyür. $\tfrac{1}{\sqrt x}$ için sınır kutup noktasına doğru kayar.</p>
+        <div data-widget="uneigentlich" data-fn="quadrat"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · SONLU MU, DEĞİL Mİ?</div>
+            <div class="b-text"><p>$\int_1^\infty \tfrac{1}{x^3}\,\mathrm{d}x$ integralini hesapla ve $\int_1^\infty \tfrac{1}{\sqrt x}\,\mathrm{d}x$ integralini incele.</p></div>
+            <div class="b-sol"><p>$\int_1^b x^{-3}\,\mathrm{d}x = \left[-\tfrac{1}{2x^2}\right]_1^b = \tfrac12 - \tfrac{1}{2b^2} \to \tfrac12$. Buna karşılık $\int_1^b x^{-\frac12}\,\mathrm{d}x = 2\sqrt b - 2 \to \infty$.</p>
+                <p><span class="b-res">$\tfrac12$; ikinci alan sınırsız büyüktür.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÖMÜR</div>
+            <div class="b-text"><p>Bir LED lambanın $T$ ömrünün (saat cinsinden) yoğunluğu $f(t) = 0{,}0001\,\mathrm{e}^{-0{,}0001 t}$. Lambanın $10.000$ saatten uzun dayanma olasılığı nedir? Lambaların yarısı ne kadar süre sonra bozulmuş olur?</p></div>
+            <div class="b-sol"><p>$P(T > 10.000) = \lim_{b \to \infty} \left[-\mathrm{e}^{-0{,}0001 t}\right]_{10.000}^{b} = \mathrm{e}^{-1} \approx 0{,}368$.</p>
+                <p>$\mathrm{e}^{-0{,}0001 t} = 0{,}5$: <span class="b-res">$t = \tfrac{\ln 2}{0{,}0001} \approx 6931$ h</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $\int_2^\infty \tfrac{4}{x^2}\,\mathrm{d}x$ &nbsp; b) $\int_0^\infty \mathrm{e}^{-2x}\,\mathrm{d}x$ &nbsp; c) $\int_0^4 \tfrac{1}{\sqrt x}\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>a) $\left[-\tfrac4x\right]_2^b \to 2$ &nbsp; b) $\tfrac12$ &nbsp; c) $\left[2\sqrt x\right]_c^4 = 4 - 2\sqrt c \to 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \tfrac{c}{x^2}$ ($x \ge 1$ için; aksi hâlde $0$) bir yoğunluk olacak biçimde $c$'yi bul. $P(X \le 2)$'yi ve medyanı hesapla.</p></div>
+            <div class="b-sol"><p>$\int_1^\infty \tfrac{c}{x^2}\,\mathrm{d}x = c = 1$. $P(X \le 2) = 1 - \tfrac12 = \tfrac12$: medyan $2$'dir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>6. bölümle ilişkilendir:</b> Her normal dağılımlı rastgele değişken için $P(X \le \mu) = 0{,}5$ olduğunu grafik üzerinde açıkla ve $\int_{-\infty}^{-3} \varphi(x)\,\mathrm{d}x$ integralini $\sigma$ kurallarıyla tahmin et.</p></div>
+            <div class="b-sol"><p>Çan, $\mu$'ye göre simetriktir; toplam alan $1$ iki eşit yarıya bölünür. $\pm 3$'ün dışında $\%0{,}3$ bulunur, bunun yarısı solda: yaklaşık $0{,}0013$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Gabriel'in borusu:</b> $x \ge 1$ için $y = \tfrac1x$ grafiği $x$ ekseni etrafında dönüyor. Cismin hacminin sonlu, grafiğin altındaki alanın ise sınırsız olduğunu göster.</p></div>
+            <div class="b-sol"><p>$V = \pi \int_1^b \tfrac{1}{x^2}\,\mathrm{d}x = \pi\left(1 - \tfrac1b\right) \to \pi$. Alan $\int_1^b \tfrac1x\,\mathrm{d}x = \ln b \to \infty$. Boru $\pi$ litreyle doldurulabilir, ama kesiti boyanamaz. Bu, 5.3. bölümdeki Torricelli cismidir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,5" data-ph="Değer"><p class="b-q-text">$\int_1^\infty \tfrac{1}{x^3}\,\mathrm{d}x$?</p><div class="b-sol"><p>$\tfrac12 - \tfrac{1}{2b^2}$</p></div></div>
+        <div class="b-q" data-ans="0,368" data-tol="0.002" data-ph="P ≈"><p class="b-q-text">Örnek 4'teki LED lamba: virgülden sonra üç basamakla $P(T > 10.000)$?</p><div class="b-sol"><p>$\mathrm{e}^{-1}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$x = 1$'in sağındaki hangi alan sonludur?</p><div class="b-mc"><button>$\tfrac1x$'in altındaki</button><button>$\tfrac{1}{\sqrt x}$'in altındaki</button><button>$\tfrac{1}{x^{1{,}5}}$'in altındaki</button></div><div class="b-sol"><p>$r > 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Fonksiyon aileleri" data-toc-k="3" data-toc-short="3 Fonksiyon aileleri">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">3 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Fonksiyon aileleri ve yer eğrileri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$a$'nın her değeri için $f_a(x) = -x^2 + ax$ başka bir paraboldür. Hepsi orijinden geçer, çünkü $f_a(0) = 0$. Tepe noktaları
+                $\left(\tfrac a2, \tfrac{a^2}{4}\right)$'tedir. $x = \tfrac a2$, yani $a = 2x$ alınırsa $y = \tfrac{a^2}{4} = x^2$ olur: Tüm tepe noktaları temel parabolün üzerindedir.</p></div></div>
+            <div class="b-text"><p>Böyle bir aileye <b>fonksiyon ailesi</b>, $a$'ya da ailenin <b>parametresi</b> denir. Aile tek bir fonksiyon gibi incelenir; yalnızca $a$ sabit ama bilinmeyen bir sayı olarak hesaba katılır.
+                Çoğu zaman durum ayrımı gerekir: Bazı $a$ değerleri için ekstremum noktaları vardır, bazıları için yoktur. Tüm ekstremum noktalarının (ya da büküm noktalarının) üzerinde bulunduğu eğriye <b>yer eğrisi</b> denir.
+                Kaydırıcılı bir CAS keşfetmeye yardım eder, gerekçe ise hesaptan gelir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · FONKSİYON AİLELERİ</div>
+                <div class="b-text">
+                    <p><b>Ortak noktalar:</b> $a \neq b$ için $f_a(x) = f_b(x)$ denklemini çöz; çözümler parametreye bağlı değildir.</p>
+                    <p><b>Özel noktalar:</b> $x$'e göre türev al, $a$'yı bir sayı gibi düşün; $a$ için durumları ayır.</p>
+                    <p><b>Yer eğrisi:</b> $\big(x(a), y(a)\big)$ noktası; $x = x(a)$ denklemini $a$'ya göre çöz ve $y(a)$'da yerine koy.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Gösterim:</b> $f_a$, $x$'in bir fonksiyonudur; $a$ indisi ailenin hangi üyesinin kastedildiğini söyler. $f_a'$, $x$'e göre türevdir.</p>
+            <p class="b-note"><b>Parametreyi bulmak:</b> Koşulu yaz (nokta, eğim, alan) ve 11. sınıftaki koşullardan fonksiyon problemlerinde olduğu gibi $a$'ya göre çöz.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİR AİLE VE YER EĞRİSİ</div>
+        <p class="b-help" style="margin:0 0 12px">$a$ parametresini kaydır. Gri, ailenin diğer üyeleri; mor, tüm ekstremum noktalarının yer eğrisi.</p>
+        <div data-widget="schar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · KÜBİK BİR AİLE</div>
+            <div class="b-text"><p>$a > 0$ için $f_a(x) = x^3 - 3ax^2$ ailesinin ekstremum ve büküm noktalarını incele. Büküm noktaları hangi eğrinin üzerindedir?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x(x - 2a)$: yerel maksimum noktası $T(0, 0)$, yerel minimum noktası $D(2a, -4a^3)$. $f_a''(x) = 6x - 6a = 0$: büküm noktası $B(a, -2a^3)$.</p>
+                <p>$x = a$ yerine koy: <span class="b-res">büküm noktalarının yer eğrisi $y = -2x^3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · BİR ALANDAN PARAMETRE</div>
+            <div class="b-text"><p>$t > 0$ ile $f_t(x) = tx - x^2$ grafiği $x$ ekseniyle bir alan sınırlar. Hangi $t$ için alan $36$'dır?</p></div>
+            <div class="b-sol"><p>Kökler $0$ ve $t$: $\int_0^t (tx - x^2)\,\mathrm{d}x = \tfrac{t^3}{2} - \tfrac{t^3}{3} = \tfrac{t^3}{6}$.</p>
+                <p>$\tfrac{t^3}{6} = 36$: <span class="b-res">$t = 6$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f_a(x) = x^2 - 2ax$ fonksiyonunun tepe noktasını ve tüm tepe noktalarının yer eğrisini bul.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 2x - 2a = 0$: tepe noktası $(a, -a^2)$. Yer eğrisi $y = -x^2$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$a \neq 0$ olan $f_a(x) = a\,x\,(x - 2)$ grafiklerinin hepsinin ortak noktaları hangileridir?</p></div>
+            <div class="b-sol"><p>$(a - b)\,x\,(x - 2) = 0$: $(0, 0)$ ve $(2, 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_a(x) = x^3 - ax$ fonksiyonunun $a$'ya bağlı olarak kaç kökü vardır? $a > 0$ için ekstremum yerleri nerededir?</p></div>
+            <div class="b-sol"><p>$x(x^2 - a) = 0$: $a > 0$ için üç ($0$, $\pm\sqrt a$), $a \le 0$ için bir. Ekstremum yerleri: $3x^2 = a$, $x = \pm\sqrt{\tfrac a3}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a > 0$ ile $f_a(x) = \mathrm{e}^x - ax$ için yerel minimum noktasını ve yer eğrisini bul. Hangi $a$ için yerel minimum noktası $x$ eksenindedir?</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^x = a$: $D(\ln a, a - a\ln a)$. $a = \mathrm{e}^x$ ile: yer eğrisi $y = \mathrm{e}^x (1 - x)$. Eksende: $a(1 - \ln a) = 0$, <span class="b-res">$a = \mathrm{e}$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$a > 0$ ile $f_a(x) = x^2 - ax$ veriliyor. a) Hangi $a$ için yerel minimum noktası $x = 3$'tedir? b) Hangi $a$ için grafik $x$ ekseniyle $36$ alanını sınırlar? Ne dikkatini çekiyor?</p></div>
+            <div class="b-sol"><p>a) $x = 3$'te $2x - a = 0$: $a = 6$. b) Kökler $0$ ve $a$, alan $\tfrac{a^3}{6} = 36$: $a = 6$. Ailenin aynı üyesidir ve Örnek 6'daki $f_6$'nın $x$ eksenine göre yansımasıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">$x^2 - 2ax$'in tepe noktalarının yer eğrisi: $x = 2$'de $y$ değeri nedir?</p><div class="b-sol"><p>$y = -x^2$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="t ="><p class="b-q-text">Hangi $t > 0$ için $tx - x^2$ eksenle $36$ alanını sınırlar?</p><div class="b-sol"><p>$t^3 = 216$</p></div></div>
+        <div class="b-q" data-ans="2,72" data-tol="0.01" data-ph="a ≈"><p class="b-q-text">Hangi $a$ için $\mathrm{e}^x - ax$'in yerel minimum noktası $x$ eksenindedir?</p><div class="b-sol"><p>$a = \mathrm{e}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Doğru ve düzlem aileleri" data-toc-k="4" data-toc-short="4 Aileler">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">4</span>Doğru ve düzlem aileleri, bağlantılı problemler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$y = a(x - 2) + 1$: $x = 2$ için $a$ ne olursa olsun $y = 1$'dir. Bu ailenin tüm doğruları $(2, 1)$'den geçer, bir <b>doğru demeti</b> oluştururlar.
+                $y = 2x + a$'da ise eğim sabit kalır, parametre yalnızca öteler: bir <b>paralel doğrular ailesi</b>.</p></div></div>
+            <div class="b-text"><p>Uzayda parametre dayanak vektöründe ya da doğrultu vektöründedir. Tipik sorular: Hangi parametre için doğru bir noktadan geçer, bir vektöre ya da bir düzleme
+                diktir, belirli bir açı yapar, belirli bir uzaklıktadır? Her soru parametre için bir denklem verir.
+                Bağlantılı Abitur problemlerinde bu tür koşullar türevler, integraller ve olasılıklarla birlikte görülür.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DOĞRU AİLELERİ</div>
+                <div class="b-text">
+                    <p><b>Demet:</b> Tüm doğruların ortak bir noktası vardır. <b>Paralel doğrular ailesi:</b> Hepsinin doğrultusu aynıdır.</p>
+                    <p><b>Bir koşuldan parametre:</b> nokta testi, $\vec u_a \cdot \vec v = 0$ (dik), açı formülü, uzaklık formülü ya da değme (diskriminant $\Delta = 0$).</p>
+                    <p><b>Düzlem aileleri</b> $E_a$: Denklem tüm $a$ değerleri için aynı noktalarda sağlanıyorsa $a$'ya göre düzenlenir: Tüm $a$ için $a \cdot (\ldots) + (\ldots) = 0$, iki parantezin de $0$ olması demektir. Bu noktalar çoğu zaman ortak bir <b>taşıyıcı doğru</b> oluşturur (düzlem demeti).</p>
+                    <p><b>Hiç</b>, <b>bir</b> ya da <b>birden çok</b> çözüm olup olmadığını kontrol et ve hepsini yorumla.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Demetteki boşluk:</b> $y = a(x - 2) + 1$ ile $(2, 1)$'den geçen her doğru elde edilir; düşey $x = 2$ doğrusu hariç, çünkü onun eğimi yoktur.</p>
+            <p class="b-note"><b>Değmek:</b> Bir doğru bir parabole, kesişim denkleminin tam bir çözümü varsa değer. Diskriminant karar verir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DOĞRU AİLELERİ</div>
+        <p class="b-help" style="margin:0 0 12px">Demet, paraleller ya da doğru ve parabol seç ve parametreyi kaydır. Parabolde kesişim noktalarını kırmızı, altında da diskriminantı görürsün.</p>
+        <div data-widget="geradenschar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · DEĞMEK</div>
+            <div class="b-text"><p>$y = ax + 1$ ailesinin hangi doğruları $y = x^2 + 2$ parabolüne değer ve nerede?</p></div>
+            <div class="b-sol"><p>$x^2 + 2 = ax + 1$, yani $x^2 - ax + 1 = 0$. Tam bir çözüm: diskriminant $\Delta = a^2 - 4 = 0$, $a = \pm 2$.</p>
+                <p><span class="b-res">$y = 2x + 1$, $(1, 3)$'te; $y = -2x + 1$, $(-1, 3)$'te değer</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · UZAYDA BİR AİLE</div>
+            <div class="b-text"><p>$g_a\colon \vec x = (1, 2, 3) + t(1, a, 0)$. Hangi $a$ için $g_a$, $\vec v = (2, 1, 5)$'e diktir? Hangi $a$ değerleri için $g_a$, $x$ ekseniyle $45^\circ$ yapar?</p></div>
+            <div class="b-sol"><p>$(1, a, 0) \cdot (2, 1, 5) = 2 + a = 0$: $a = -2$. Açı: $\cos 45^\circ = \tfrac{1}{\sqrt{1 + a^2}}$, yani $a^2 = 1$.</p>
+                <p><span class="b-res">$a = -2$; $a = \pm 1$.</span> Tüm $g_a$ doğruları $(1, 2, 3)$'ten geçer ve $z = 3$ düzlemindedir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Aileleri betimle: a) $y = 2x + a$ &nbsp; b) $y = ax - 2a$ &nbsp; c) $\vec x = (a, 0, 0) + t(0, 1, 1)$</p></div>
+            <div class="b-sol"><p>a) eğimi $2$ olan paraleller &nbsp; b) $(2, 0)$'dan geçen demet &nbsp; c) $(0, 1, 1)$'e paraleller, hepsi $y = z$ düzleminde</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$y = ax + 1$ ailesinin hangi doğrusu $(2, 5)$'ten geçer?</p></div>
+            <div class="b-sol"><p>$5 = 2a + 1$: $a = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$y = ax + 2$ ailesinin hangi doğrusunun orijine uzaklığı en büyüktür? Uzaklık $d(a) = \dfrac{2}{\sqrt{1 + a^2}}$'dir.</p></div>
+            <div class="b-sol"><p>Payda $a = 0$ için en küçüktür: $d = 2$ ile $y = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hangi $a$ değerleri için $(1, a, a^2)$ doğrultu vektörü $(1, 1, -2)$'ye diktir?</p></div>
+            <div class="b-sol"><p>$1 + a - 2a^2 = 0$: $a = 1$ ya da $a = -\tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Göster: $y = ax - \tfrac{a^2}{4}$ ailesinin her doğrusu $y = x^2$ temel parabolüne değer. Değme noktası nerededir?</p></div>
+            <div class="b-sol"><p>$x^2 - ax + \tfrac{a^2}{4} = \left(x - \tfrac a2\right)^2 = 0$: tam bir çözüm, değme noktası $\left(\tfrac a2, \tfrac{a^2}{4}\right)$. Aile, parabolün tüm teğetlerinden oluşur.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$E_a\colon a x + y + z = 2a + 1$ düzlem ailesi veriliyor. Tüm düzlemlerin ortak bir doğru içerdiğini göster ve ailenin $P(0, 3, 0)$ noktasından geçen düzlemini bul.</p></div>
+            <div class="b-sol"><p>Tüm $a$ için $a(x - 2) + (y + z - 1) = 0$: $x = 2$ ve $y + z = 1$, yani $\vec x = (2, 0, 1) + t \cdot (0, 1, -1)$ doğrusu. $P$: $3 = 2a + 1$, $a = 1$: <span class="b-res">$E_1\colon x + y + z = 3$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">Hangi pozitif $a$ için $y = ax + 1$, $y = x^2 + 2$ parabolüne değer?</p><div class="b-sol"><p>$a^2 - 4 = 0$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="a ="><p class="b-q-text">Hangi $a$ için $(1, a, 0) \perp (2, 1, 5)$ olur?</p><div class="b-sol"><p>$2 + a = 0$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$y = a(x - 2) + 1$ doğruları şunu oluşturur …</p><div class="b-mc"><button>bir paralel doğrular ailesi.</button><button>$(2, 1)$'den geçen bir demet.</button><button>ortak noktası olmayan bir aile.</button></div><div class="b-sol"><p>$x = 2$ için $a$ düşer.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi $a$ için $f_a(x) = ax^2 - 1$ grafiği $(2, 3)$'ten geçer?</p></div>
+            <div class="b-sol"><p>$4a - 1 = 3$: $a = 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>5.3. bölümle ilişkilendir:</b> Hangi $a > 0$ için $f(x) = x^2$ ile $g(x) = ax$, $\tfrac43$ alanını sınırlar?</p></div>
+            <div class="b-sol"><p>Alan $\tfrac{a^3}{6} = \tfrac43$, yani $a^3 = 8$: $a = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>8.2. bölümle ilişkilendir:</b> Hangi $a$ değerleri için doğrultu vektörü $(1, 0, a)$ olan doğru $x$-$y$ düzlemiyle $45^\circ$'lik bir açı yapar?</p></div>
+            <div class="b-sol"><p>$\tfrac{|a|}{\sqrt{1 + a^2}} = \tfrac{1}{\sqrt2}$: $a = \pm 1$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Abitur tarzında:</b> $a > 0$ ile $f_a(x) = -x^2 + 2ax$ veriliyor. a) Yerel maksimum noktasını ve yer eğrisini bul. b) Hangi $a$ için grafik ile $x$ ekseni arasındaki alan $\tfrac{32}{3}$'tür? c) Hangi $a$ için orijindeki teğetin eğimi $4$'tür? b) ile karşılaştır.</p></div>
+            <div class="b-sol"><p>a) $T(a, a^2)$, yer eğrisi $y = x^2$. b) Kökler $0$ ve $2a$: $\tfrac{(2a)^3}{6} = \tfrac{32}{3}$, $a = 2$. c) $f_a'(0) = 2a = 4$: $a = 2$; b)'deki ile ailenin aynı üyesi.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Doğrulardan bir parabol" data-toc-k="X" data-toc-short="İp sanatı">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">HAYRETE DÜŞÜREN MATEMATİK</span></div>
+    <h2>Yalnızca doğrulardan bir parabol</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Bir dik açının iki kolu arasına iplik gerilirse, bir koldaki ilk noktayı öbür koldaki son noktayla, ikinciyi sondan bir öncekiyle birleştirerek ve böyle devam ederek,
+                her ip tek tek düz olduğu hâlde kıvrımlı bir eğri ortaya çıkar. Eğriye ipler yalnızca değer: O, doğru ailesinin <b>zarf eğrisidir</b>.</p>
+            <p>19. alıştırmayla bunu hesaplayabilirsin: $y = ax - \tfrac{a^2}{4}$ doğrularının hepsi temel parabole, her biri başka bir noktada değer. İp sanatı resmindeki eğri de
+                bir paraboldür. Kollar eksenlerde, ipler $(k, 0)$'dan $(0, c - k)$'ya: Zarf eğrisinin denklemi $\sqrt x + \sqrt y = \sqrt c$'dir; iki kez kare alınırsa
+                eksenlere eğik duran bir parabolün denklemi çıkar.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kendin hesapla:</b> $\sqrt x + \sqrt y = \sqrt c$'nin iki kez karesi alınınca $(x - y)^2 - 2c(x + y) + c^2 = 0$ elde edilir; simetri ekseni $y = x$ olan bir parabol.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>ÜÇ YOL</h4><p>formül, vektörel çarpım, integral; karışık alanları parçala</p></div>
+        <div><p>$(0, 0)$, $(4, 0)$, $(3, 3)$, $(0, 2)$ dörtgeni: $9$</p></div></div>
+    <div class="b-rueck"><div><h4>ORTAK NOKTALAR</h4><p>$a \neq b$ için $f_a(x) = f_b(x)$</p></div>
+        <div><p>$a\,x\,(x - 2)$: $(0, 0)$ ve $(2, 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>YER EĞRİSİ</h4><p>$x(a)$'yı $a$'ya göre çöz, $y(a)$'da yerine koy</p></div>
+        <div><p>$x^3 - 3ax^2$: büküm noktaları $y = -2x^3$ üzerinde</p></div></div>
+    <div class="b-rueck"><div><h4>PARAMETREYİ BULMAK</h4><p>koşulu $a$ için bir denklem olarak yaz</p></div>
+        <div><p>$tx - x^2$'nin alanı $36$: $t = 6$</p></div></div>
+    <div class="b-rueck"><div><h4>DOĞRU AİLELERİ</h4><p>demet, paraleller, diskriminantla değme</p></div>
+        <div><p>$y = ax + 1$, $a = \pm 2$ için $y = x^2 + 2$'ye değer</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="4/3" data-tol="0.01" data-ph="Alan"><p class="b-q-text">$\sqrt x$ ile $(0, 0)$'dan $(4, 2)$'ye giden kiriş arasındaki alan?</p><div class="b-sol"><p>$\tfrac{16}{3} - 4$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Hangi $a$ için $ax^2 - 1$, $(2, 3)$'ten geçer?</p><div class="b-sol"><p>$4a = 4$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$x^3 - 3ax^2$'nin büküm noktaları şunun üzerindedir …</p><div class="b-mc"><button>$y = -2x^3$</button><button>$y = x^2$</button><button>$x$ ekseni</button></div><div class="b-sol"><p>$B(a, -2a^3)$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="6/7" data-tol="0.005" data-ph="Çarpan"><p class="b-q-text">$2x + 3y + 6z = 12$ düzleminin iz üçgeni, $x$-$y$ düzlemine izdüşümde hangi çarpan kadar küçülür?</p><div class="b-sol"><p>$\tfrac{12}{14}$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">Hangi $a > 0$ için $-x^2 + 2ax$ ile eksen arasındaki alan $\tfrac{32}{3}$'tür?</p><div class="b-sol"><p>$\tfrac{(2a)^3}{6} = \tfrac{32}{3}$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-ph="a ="><p class="b-q-text">$1 + a - 2a^2 = 0$ denkleminin negatif çözümü?</p><div class="b-sol"><p>$a = \tfrac{1 \pm 3}{4}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-flaecheninhalte.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ALANLAR VE HACİMLER</span><span class="b-lab-what">Üç yol, sınırsız alanlar</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-scharen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">AİLELER</span><span class="b-lab-what">Fonksiyon, doğru ve düzlem aileleri</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-klausur2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">12/II YAZILI SINAVI</span><span class="b-lab-what">Abitur koşullarında deneme sınavı</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 12. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 9.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-tr/vektoren.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-tr/gy12lk.js"></script>
+</body>
+</html>

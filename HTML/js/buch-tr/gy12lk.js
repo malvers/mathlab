@@ -41,6 +41,9 @@ window.BuchTR && BuchTR.add('gy12lk', {
         // simpson (wb5): Keplersche Fassregel = Kepler'in fıçı kuralı, Simpsonregel = Simpson kuralı, Abbruchregel = durdurma kuralı
         'Anzahl der Streifen $n$ (gerade)': 'Şerit sayısı $n$ (çift)', 'Graph mit Parabelbögen über je zwei Streifen': 'Her iki şeridin üzerinde parabol yaylarıyla grafik',
         'Trapez': 'Yamuk',
+        // uneigentlich (lb9-2): unbegrenzte Fläche = sınırsız alan, Grenze = sınır, Grenzwert = limit
+        'Grenze': 'Sınır', 'obere Grenze $b$': 'üst sınır $b$',
+        'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'Kaydırılabilir bir sınıra kadar bir eğrinin altındaki alan',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
@@ -74,6 +77,10 @@ window.BuchTR && BuchTR.add('gy12lk', {
         // simpson (wb5)
         ['Abbruchregel „zwei Simpson-Werte unterscheiden sich um weniger als $10^{-6}$“: ', "Durdurma kuralı “iki Simpson değeri birbirinden $10^{-6}$'dan az farklıdır”: "],
         ['erst sehr spät erfüllt.', 'ancak çok geç sağlanır.'],
+        // uneigentlich (lb9-2)
+        [' (die Grenze liegt weit rechts außerhalb des Bildes)', ' (sınır resmin çok sağında, dışarıda kalıyor)'], ['Grenzwert: $', 'Limit: $'],
+        [': Die Fläche ist unbegrenzt, obwohl der Graph sich der Achse nähert.', ': Grafik eksene yaklaştığı hâlde alan sınırsızdır.'],
+        [': Die unbegrenzte Fläche hat einen endlichen Inhalt.', ': Sınırsız alanın büyüklüğü sonludur.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
