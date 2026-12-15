@@ -30,6 +30,8 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         // varignon3d (lb3-2): Mittenviereck = orta noktalar dörtgeni, räumliches Viereck = uzaysal dörtgen
         'eben': 'düzlemsel', 'räumlich': 'uzaysal', 'nicht konvex': 'dışbükey değil',
         'Ein Viereck im Raum mit dem Parallelogramm seiner Seitenmitten': 'Uzayda bir dörtgen ve kenar orta noktalarının oluşturduğu paralelkenar',
+        // ebenelim (lb3-3): Koordinatenform = koordinat denklemi, Durchstoßpunkt = kesişim noktası K (tr-3)
+        'Koordinatenform': 'Koordinat denklemi', 'Gerade und Ebene': 'Doğru ve düzlem', 'Eine Ebene im Raum mit ihrem Spurdreieck': 'Uzayda bir düzlem ve iz üçgeni',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
@@ -63,6 +65,13 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
         ['Die Ecken $A$, $B$, $C$, $D$ liegen in einer Ebene.', '$A$, $B$, $C$, $D$ köşeleri bir düzlemdedir.'],
         ['Die Ecken liegen <b>nicht</b> in einer Ebene: ein räumliches Viereck.', 'Köşeler bir düzlemde <b>değildir</b>: uzaysal bir dörtgen.'],
         [' Das Mittenviereck ist trotzdem immer ein ebenes <b>Parallelogramm</b>.', ' Orta noktalar dörtgeni yine de her zaman düzlemsel bir <b>paralelkenardır</b>.'],
+        // ebenelim (the sentences with numbers have their rules below)
+        ['$\\vec{u}$ und $\\vec{v}$ sind linear abhängig. Sie spannen keine Ebene auf.', '$\\vec{u}$ ve $\\vec{v}$ doğrusal bağımlıdır. Bir düzlem germezler.'],
+        ['Koordinatenweise: $', 'Koordinat koordinat: $'], ['$s$-Glieder $', '$s$ terimleri $'], ['Koordinatenform: <b>$', 'Koordinat denklemi: <b>$'], ['Koordinatenform $', 'Koordinat denklemi $'],
+        ['$: <b>$Q$ liegt nicht in $E$</b>.', '$: <b>$Q$, $E$ içinde değildir</b>.'],
+        ['Der Richtungsvektor $\\vec{w}$ darf nicht der Nullvektor sein.', '$\\vec{w}$ doğrultu vektörü sıfır vektörü olamaz.'],
+        ['Immer wahr: <b>$g$ liegt in $E$</b>.', 'Her zaman doğru: <b>$g$, $E$ içindedir</b>.'],
+        ['Ein Widerspruch: <b>$g$ ist parallel zu $E$</b> und hat keinen Punkt mit ihr gemeinsam.', "Bir çelişki: <b>$g$, $E$'ye paraleldir</b> ve onunla hiç ortak noktası yoktur."],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -76,5 +85,11 @@ window.BuchTR && BuchTR.add('gy11lk-vek', {
     const sep = /\{,\}/.test(a + b + c) ? ';\\ ' : ', ';
     return '(' + h.replace(/;\\,/g, ', ') + ') = (' + a + sep + b + sep + c + ')';
         }],
+        // ebenelim: the sentences with numbers in Turkish word order
+        [/Die Zeilen mit (.+?) und (\S+) multiplizieren und addieren\. Dann fallen die Parameter weg: \$r\$-Glieder \$/g, 'Satırları $1 ve $2 ile çarp ve topla. O zaman parametreler düşer: $$r$$ terimleri $$'],
+        [/\$\. Einsetzen von (\$Q\([^$]*\)\$): /g, '$$. $1 yerine konursa: '],
+        [/In der Parameterform gehört \$Q\$ zu (\$r = [^$]*\$) und (\$s = [^$]*\$)\./g, "Parametrik biçimde $$Q$$'ya $1 ve $2 karşılık gelir."],
+        [/(\$g\\colon \\vec\{x\} = [^$]*\$) in (\$[^$]*\$) einsetzen: \$/g, '$1 doğrusunu $2 düzleminde yerine koy: $$'],
+        [/Genau eine Lösung (\$t = [^$]*\$): <b>Durchstoßpunkt \$S\(/g, 'Tam olarak bir çözüm, $1: <b>kesişim noktası $$K('],
     ]
 });
