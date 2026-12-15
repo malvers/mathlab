@@ -130,6 +130,10 @@ window.BuchTR && BuchTR.add('os5', {
         'Die gefärbten Längen sind genau gleich: zwei Namen für dieselbe Zahl.': 'Boyalı uzunluklar tamamen eşit: aynı sayının iki farklı adı.',
         'Hier hilft das Bild: Der längere gefärbte Streifen gehört zum größeren Bruch. Genau nachrechnen kannst du das in Klasse 6, wenn du Brüche erweiterst.':
             'Burada şekil yardımcı olur: Daha uzun boyalı şerit, daha büyük kesre aittir. Bunu 6. sınıfta kesirleri genişletmeyi öğrenince tam olarak hesaplayabilirsin.',
+        // rundenos5: rounding decimals (en yakın tam sayıya, onda birliğe, yüzde birliğe); "Neue Zahl" is gy5's word
+        'auf Ganze': 'Tam sayıya', 'auf Zehntel': 'Onda birliğe', 'auf Hundertstel': 'Yüzde birliğe', 'Runden': 'Yuvarlama',
+        'Der Zahlenstrahl zeigt nur den Ausschnitt zwischen den beiden möglichen Ergebnissen, wie unter einer Lupe. Zieh den Punkt.':
+            'Sayı doğrusu, büyüteç altındaymış gibi yalnızca iki olası sonuç arasındaki parçayı gösterir. Noktayı sürükle.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -267,6 +271,17 @@ window.BuchTR && BuchTR.add('os5', {
                 [new RegExp('<b>Was fehlt zum Ganzen\\?</b> Bei A (?:fehlt|fehlen) (\\d+) (' + NK + '), bei B (\\d+) (' + NK + ')\\. (' + NK + ') sind kleiner, also fehlt bei ([AB]) weniger\\.'),
                     (m, a, ka, b, kb, kk, w) => "<b>Bütüne ne kadar eksik?</b> A'da " + a + ' tane ' + one(ka) + ", B'de " + b + ' tane ' + one(kb) + ' eksik. ' +
                         many(kk)[0].toUpperCase() + many(kk).slice(1) + ' daha küçük, yani ' + w + (w === 'A' ? "'da" : "'de") + ' daha az eksik.'],
+            ];
+        })(),
+        // rundenos5: the middle mark, the aria label, the sentence of the deciding digit
+        ...(() => {
+            const TO = { Ganze: 'tam sayıya', Zehntel: 'onda birliğe', Hundertstel: 'yüzde birliğe' }, OF = { Zehntel: 'onda birler', Hundertstel: 'yüzde birler', Tausendstel: 'binde birler' };
+            return [
+                [/(<text [^>]*>)Mitte ([\d ,]+)(<\/text>)/g, '$1Orta: $2$3'],
+                [/^Zahlenstrahl zwischen (.+) und (.+)$/, '$1 ile $2 arasındaki sayı doğrusu'],
+                [/Gerundet auf (Ganze|Zehntel|Hundertstel)\. Entscheidend ist die Ziffer der (Zehntel|Hundertstel|Tausendstel): /, (m, a, b) =>
+                    'En yakın ' + TO[a] + ' yuvarlandı. ' + OF[b][0].toUpperCase() + OF[b].slice(1) + ' basamağındaki rakam karar verir: '],
+                [/Die Null am Ende bleibt stehen: Sie zeigt, dass auf (Zehntel|Hundertstel) gerundet wurde\./, (m, a) => 'Sondaki sıfır silinmez: Sayının en yakın ' + TO[a] + ' yuvarlandığını gösterir.'],
             ];
         })(),
     ]
