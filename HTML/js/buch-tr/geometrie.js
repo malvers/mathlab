@@ -23,6 +23,11 @@ window.BuchTR && BuchTR.add('geometrie', {
         'Pythagoras': 'Pisagor', 'Kathetensatz': 'Dik kenar bağıntısı', 'Höhensatz': 'Yükseklik bağıntısı', 'Satz': 'Teorem', 'gleichschenklig': 'İkizkenar',
         'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
             '$C$ noktasını sürükle. Nokta $[AB]$ üzerindeki Thales çemberinde kalır; bu yüzden $C$\'deki açı her zaman diktir.',
+        // trigo (lb3-2): Gegenkathete / Ankathete = karşı / komşu dik kenar (short labels in the picture)
+        'Sinus': 'Sinüs', 'Kosinus': 'Kosinüs', 'Tangens': 'Tanjant', 'Verhältnis': 'Oran', 'Winkel $\\alpha$': 'Açı $\\alpha$', 'Hypotenuse $c$': 'Hipotenüs $c$',
+        'Gegenkathete a': 'Karşı a', 'Ankathete b': 'Komşu b', 'Hypotenuse c': 'Hipotenüs c',
+        // vieleck (lb3-2)
+        'Ecken verdoppeln': 'Köşeleri iki katına çıkar', 'Zurück auf 6': '6\'ya dön', 'Anzahl der Ecken $n$': 'Köşe sayısı $n$', 'innen': 'içte', 'außen': 'dışta',
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -51,6 +56,15 @@ window.BuchTR && BuchTR.add('geometrie', {
             'İki dik kenar üzerindeki karelerin alanları toplamı, hipotenüs üzerindeki karenin alanına tam olarak eşittir.'],
         ['Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.', 'Her dik kenar üzerindeki kare, altındaki dikdörtgen kadar büyüktür.'],
         ['Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.', 'Yüksekliğin karesi, hipotenüsün iki parçasından oluşan dikdörtgen kadar büyüktür.'],
+        // trigo (lb3-2)
+        ['Rechtwinkliges Dreieck mit Winkel alpha', 'Alfa açılı dik üçgen'], ['\\text{Gegenkathete}', '\\text{karşı dik kenar}'],
+        ['\\text{Ankathete}', '\\text{komşu dik kenar}'], ['\\text{Hypotenuse}', '\\text{hipotenüs}'],
+        ['Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.',
+            '$c$\'yi değiştir: Üçgen büyür ya da küçülür, üç oran aynı kalır. Yalnızca açıya bağlıdırlar.'],
+        // vieleck (lb3-2): the circumference u is Ç
+        ['Kreis mit einbeschriebenem und umbeschriebenem Vieleck', 'İçine ve dışına çokgen çizilmiş çember'],
+        ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', '$r = 1$ olan çember, yani $\\text{Ç} = 2\\pi$. Çevrenin yarısı:'],
+        ['Also $', 'Yani $'], ['$, Abstand $', '$, fark $'],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
