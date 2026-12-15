@@ -143,6 +143,7 @@ window.BuchTR && BuchTR.add('exponential', {
         // skizze
         ['Skizziere ohne Taschenrechner:', 'Hesap makinesi kullanmadan taslağını çiz:'],
         ['Jetzt die Punkte glatt verbinden und die Asymptoten beachten. So sieht der Graph aus.', 'Şimdi noktaları düzgünce birleştir ve asimptotlara dikkat et. Grafik böyle görünür.'],
+        [')$ und $(', ')$ ve $('],
         // book tr-22 mathegy11lk-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
