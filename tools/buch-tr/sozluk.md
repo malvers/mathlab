@@ -750,7 +750,32 @@ gets its German back after the global tr-1 rule `$O = ` → `$A = `, so the gy6 
 
 ## mathe8-tr (OS 8, block tr-17)
 
-Terms the book adds go here.
+Set by Harezmi (tr-17, 15.12.2026). "Oberschule", "Realschule", "Hauptschulabschluss", "Realschulabschluss" stay German and are explained once on
+the start page as mathe7-tr (grade 8 compared with the 8th grade of the ortaokul, LGS year); big numbers in self-checks typed without dots (said there).
+Ortaokul notation of mathegy6-tr (`\cdot`, `\div` for every division, ratios and map scales keep the colon 1 : 25.000, points (2, 5) / $(1{,}5;\ 0)$,
+lists with commas, %30, $\text{Ç}$, $[AB]$, $|AB|$), terms of mathegy7-tr / mathegy8-tr / mathe7-tr. **tr0 owner of os8**: its tr0 lines translate the
+helpers outside the widgets: the materials of zylinderos8 (the gy7 / os7 Turkish letter for letter), the three examples of tarifos8 (Telefon, Elektrik,
+Araç paylaşımı; Minuten = dakika as elsewhere) and of zaehlenos8 (Şifreli kilit, Menü, Kıyafet). Every os8 widget string is in tr-17.
+
+| What | German book | Turkish edition |
+|---|---|---|
+| terms | Term, Termwert, gleichartige Glieder zusammenfassen, Plus- / Minusklammer, ausmultiplizieren, ausklammern, gleichwertig | cebirsel ifade, ifadenin değeri, benzer terimleri toplamak, önünde artı / eksi olan parantez, çarpımı açmak, ortak paranteze almak, denk (also termwertos8, flaecheos8) |
+| equations | Äquivalenzumformung, $\mid :9$, $L = \{\,\}$, Formel umstellen nach $b$, Sachaufgabe, Altersaufgabe | denk dönüşüm, $\mid \div 9$, $\text{Ç} = \{\,\}$, formülde $b$'yi yalnız bırakmak, sözel problem, yaş problemi; $u = 2(a + b)$ → $\text{Ç} = 2(a + b)$, $\varrho$ → $d$ (özkütle) |
+| functions | Argument, Funktionswert, $D$, $W$, Wortvorschrift, Senkrechte, proportionale Funktion, Ursprungsgerade, Punktprobe, Nullstelle | **girdi** (Almanca *Argument*, said once), fonksiyon değeri, $T$, $G$, sözel kural, dikey doğru, doğru orantılı fonksiyon, orijinden geçen doğru, nokta testi $P(p, q)$ with $f(p) = q$ ($a$, $b$ are free), kök $x_0$ |
+| lines | $y = m \cdot x + n$, Steigung, y-Achsenabschnitt, Steigungsdreieck | the same letters: eğim $m$, $y$ eksenini kestiği nokta $n$ (as funktionen.js), eğim üçgeni (also linearos8; the canvas label "m = 2" stays) |
+| systems | Gleichsetzungs-, Einsetzungs-, Additionsverfahren, Schnittpunkt $S$, Tarif, Grundgebühr, ermäßigt | eşitleme, yerine koyma, yok etme yöntemi; kesişim noktası **$K$** (also lgsgrafos8), tarife, sabit ücret, tam / indirimli bilet; Fasanen und Hasen = sülünler ve tavşanlar |
+| circle | Kreis, Passante, Tangente, Sekante, Sehne, Satz des Thales, Kreiszahl, Umfang $u$, Kreisring $r_a$, $r_i$ | çember / daire, dışta kalan doğru, teğet, kesen, kiriş, Thales teoremi (Thales çemberi, karşıtı, hipotez, hüküm), pi sayısı, **$\text{Ç} = \pi \cdot d$** (the diameter keeps $d$ in lb3-1, where no density occurs), daire halkası $r_a$, $r_i$; Rosette = rozet, Blatt = yaprak |
+| cylinder | Kreiszylinder, Hohlzylinder, $A_G$, $A_M$, $O$, $\varrho$, Durchmesser | dik dairesel silindir, **içi boş silindir**, taban alanı $G$, yanal alan $A_y$ (inner $A_{yi}$), yüzey alanı $A$, özkütle $d$; the diameter **in words (çap)** in lb3-2, because $d$ is the density (as mathegy9-tr); also zylinderos8; ℓ → L, mL |
+| similarity | zentrische Streckung, Zentrum $Z$, Streckfaktor, Hauptähnlichkeitssatz, Kongruenz, sss … SsW, www | homoteti, merkez **$O$** (Almanca $Z$, said once), homoteti oranı $k$, AA benzerlik teoremi, eşlik / eş, KKK, KAK, AKA, KKA, AAA; Försterdreieck = ormancı üçgeni; Liliputaner = Liliputlu |
+| chance | Zufallsversuch, Baumdiagramm, Pfadregeln, mit / ohne Zurücklegen, Gegenereignis $\overline{E}$, Zählprinzip, Fakultät, Galtonbrett L/R, Wappen/Zahl W/Z, Doppelsechs | rastgele deney, ağaç diyagramı, dal kuralları (çarpma, toplama kuralı), geri koyarak / geri koymadan, tümleyen olay $E'$, çarpma yoluyla sayma, faktöriyel, Galton tahtası with arrows ←/→ for the paths, tura/yazı T/Y, düşeş; =RASTGELEARADA(1;6) |
+| word task | M, A, T, H → MATH | **K, A, R, E → KARE** (answers 24, 1/4, 1/24 unchanged) |
+| everyday maths | Kaltmiete, Nebenkosten, Warmmiete, Abschlag, Nachzahlung, Guthaben, Grundpreis, Arbeitspreis, Zählerstand, Verschnitt, Estrich, umbauter Raum, Rabatt, Skonto, Ratenkauf, Anzahlung, Faustregel | yalın kira (Almanca *Kaltmiete*, said once), yan giderler, toplam kira, avans, ek ödeme, alacak, sabit ücret, birim fiyat / tüketim bedeli, sayaç değeri, fire, şap, yapı hacmi, indirim, peşin ödeme indirimi, taksitle alım, peşinat, pratik kural; KDV with the German 19 % / 7 % (Turkey's %20 named once); interest $K$, $Z$, $\%p$ as mathe7-tr; „nach Adam Riese“ kept and explained |
+| bicycle | Zoll, Reifen, Felge, Kettenblatt, Ritzel, Übersetzung(sverhältnis) $i$, Trittfrequenz, Kurbelumdrehung, Gang, Rahmenhöhe, Schrittlänge, Hochrad, Laufmaschine, Radumfang $u$ | inç, lastik, jant, aynakol, arka dişli, vites oranı $i$, pedal frekansı, pedal turu, vites, kadro yüksekliği, iç bacak uzunluğu, yüksek tekerlekli bisiklet, koşu makinesi (Almanca *Laufmaschine*), tekerleğin çevresi $\text{Ç}$ (also fahrrados8, reifenos8); Steckbrief = kimlik kartı |
+| people | Lena, Tim, Mia, Max, Ana/Bea/Cleo, Lisa, Tom, Anna, Bea, Lea | Elif, Kerem, Selin (also wegzeit8), Mert, Ayşe/Banu/Ceren, Ece, Can, Ayşe, Defne, Ece |
+
+Rules this book put into shared modules: **gy8** (tr-17) streckung8's table on pages that also load gy6 (mathe8 lb4): gy6's word 'Bild' parks the
+header cell before the rules run, so the tr0 rule (\overline{ZA} → |OA|) and the tr-12 header rule stopped matching; two rules with the placeholder
+allowed in both cells repair it (the engine trap of wave 2).
 
 ## mathe9-tr (OS 9, block tr-18)
 
