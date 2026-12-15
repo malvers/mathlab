@@ -15,7 +15,7 @@ window.BUCH = {
         { file: 'lb1-1.html', lb: 'Öğrenme alanı 1', k: '1.1', title: 'Büyüme ve üstel fonksiyonlar',
           sub: 'Doğrusal, üstel, sınırlı, yinelemeli ve açık gösterim, parametreler ve regresyon', when: 'Ağustos · Eylül', ustd: 12 },
         { file: 'lb1-2.html', lb: 'Öğrenme alanı 1', k: '1.2', title: 'Periyodik olaylar ve sinüs fonksiyonu',
-          sub: 'Periyot, genlik, denge konumu, derece ve radyan, sinüs fonksiyonunun parametreleri', when: 'Eylül · Ekim', ustd: 10 },
+          sub: 'Periyot, genlik, orta doğru, derece ve radyan, sinüs fonksiyonunun parametreleri', when: 'Eylül · Ekim', ustd: 10 },
         { file: 'lb2-1.html', lb: 'Öğrenme alanı 2', k: '2.1', title: 'Rastgele değişkenler ve dal kuralları',
           sub: 'Olasılık dağılımları, çubuk grafik, “tam k”, “en az k”, “en çok k”', when: 'Kasım', ustd: 8 },
         { file: 'lb2-2.html', lb: 'Öğrenme alanı 2', k: '2.2', title: 'Beklenen değer ve adil oyunlar',

@@ -46,6 +46,7 @@ window.BuchTR && BuchTR.add('exponential', {
         ['$ am schnellsten, dann bremst ihn die Schranke. Eine einfache explizite Formel gibt es für diese schrittweise Rechnung nicht, man rechnet Schritt für Schritt, am besten mit einer Tabellenkalkulation.',
             '$ civarında büyür, sonra sınır onu yavaşlatır. Bu adım adım hesap için basit bir açık formül yoktur; adım adım, en iyisi bir elektronik tabloyla hesaplanır.'],
         [' <b>Achtung:</b> Bei so großem $k$ springt der Bestand über die Schranke und schwingt.', ' <b>Dikkat:</b> $k$ bu kadar büyük olunca miktar sınırın üstüne sıçrar ve salınım yapar.'],
+        [' % pro Schritt (Abnahme).', ' % (adım başına, azalma).'], [' % pro Schritt.', ' % (adım başına).'],
         // book tr-22 mathegy11lk-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
