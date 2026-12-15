@@ -19,6 +19,9 @@ window.BuchTR && BuchTR.add('gy8', {
             'Kapak resmi: bir merkezden büyütülen bir üçgen, a², iki kez ab ve b² parçalarından bir kare, kesişim noktalarıyla iki doğru ve bir ağaç diyagramı',
         // termbaum8 (Term = cebirsel ifade, Teilterm = alt ifade, Knoten = düğüm; sözlük mathegy8-tr)
         'Term': 'İfade', 'Wert für $x$': '$x$ için değer',
+        // binomformeln8 (binomische Formeln = özdeşlikler: 1. iki terimin toplamının karesi, 2. farkının karesi, 3. iki kare farkı)
+        '1. Formel': '1. özdeşlik', '2. Formel': '2. özdeşlik', '3. Formel': '3. özdeşlik', 'Binomische Formel': 'Özdeşlik',
+        'Binomische Formel als Flächenbild': 'Alan modeli olarak özdeşlik',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -31,6 +34,13 @@ window.BuchTR && BuchTR.add('gy8', {
         // termbaum8 (the sentences with the term in them are rules below)
         ['Gerechnet wird von unten nach oben.', 'Hesap aşağıdan yukarıya doğru yapılır.'],
         ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'Bir düğüme dokun: alt ifadesi parlar.'],
+        // binomformeln8
+        ['Das große Quadrat besteht aus vier Teilen: $a^2$, zweimal $ab$ und $b^2$. Wer nur $a^2 + b^2$ rechnet, vergisst die beiden blauen Rechtecke.',
+            'Büyük kare dört parçadan oluşur: $a^2$, iki kez $ab$ ve $b^2$. Yalnızca $a^2 + b^2$ hesaplayan, iki mavi dikdörtgeni unutur.'],
+        ['Vom Quadrat $a^2$ nimmst du die beiden roten Streifen $ab$ weg. Das grüne Eckquadrat $b^2$ steckt in beiden Streifen, du hast es also zweimal weggenommen. Einmal kommt es zurück: $+\\,b^2$.',
+            '$a^2$ karesinden iki kırmızı $ab$ şeridini çıkarırsın. Yeşil köşe karesi $b^2$ iki şeridin içinde de var, yani onu iki kez çıkarmış olursun. Bir kez geri gelir: $+\\,b^2$.'],
+        ['Aus dem Quadrat $a^2$ wird die Ecke $b^2$ herausgeschnitten. Das blaue Stück wird gedreht und rechts angelegt: Es entsteht ein Rechteck mit den Seiten $a + b$ und $a - b$.',
+            '$a^2$ karesinden $b^2$ köşesi kesilip çıkarılır. Mavi parça döndürülüp sağa eklenir: Kenarları $a + b$ ve $a - b$ olan bir dikdörtgen oluşur.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -48,6 +58,9 @@ window.BuchTR && BuchTR.add('gy8', {
         [/^[\s\S]*(?:Der Term \$|der Teilterm \$)[\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/(\d|\}|\)) : (?=\d|\(|\\tfrac|[a-z](?![a-z]))/g, '$1 \\div '))],
         // rueckwaerts8: the operation sign in the chain and in its inverse ("← : 2")
         [/(class="rw8-op[^"]*">(?:← )?):/g, '$1÷'],
+        // the operation behind the bar of an equation (the waage and the ungleichung of js/buch-gleichungen.js on pages with gy8 widgets,
+        // as gy7.js does on its pages): "\big|\\; :4" → "\big|\\; \div 4"
+        [/\\big\|\\; :/g, m => m.slice(0, -1) + '\\div '],
         // book tr-12 mathegy8-tr:
         // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
         // (toplam, fark, çarpım, bölüm, üslü ifade; the parts toplanan, eksilen / çıkan, çarpan, bölünen / bölen, taban / üs)
