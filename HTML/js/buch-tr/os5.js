@@ -14,6 +14,9 @@ window.BuchTR && BuchTR.add('os5', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
         // book tr-14 mathe5-tr:
+        // titelbildos5 (the cover of OS 5)
+        'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
+            'Kapak resmi: eğik görünümde bir küp ve açınımı, üçte ikisi boyalı bir daire, yansıtılmış bir kelebek, Babil çivi yazısıyla sayılar ve bir sayı doğrusu',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
