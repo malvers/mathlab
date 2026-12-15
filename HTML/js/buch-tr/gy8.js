@@ -14,6 +14,9 @@ window.BuchTR && BuchTR.add('gy8', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs gy8/*)
         // book tr-12 mathegy8-tr:
+        // titelbildgy8
+        'Titelbild: ein Dreieck wird von einem Zentrum aus gestreckt, ein Quadrat aus a², zweimal ab und b², zwei Geraden mit ihrem Schnittpunkt und ein Baumdiagramm':
+            'Kapak resmi: bir merkezden büyütülen bir üçgen, a², iki kez ab ve b² parçalarından bir kare, kesişim noktalarıyla iki doğru ve bir ağaç diyagramı',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
