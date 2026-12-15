@@ -25,6 +25,8 @@ window.BuchTR && BuchTR.add('gy8', {
         // gluecksrad8 (Glücksrad = çarkıfelek, Feld = dilim, Laplace-Versuch = Laplace deneyi; the counts are rules below)
         'Felder': 'Dilimler', 'ein Feld weniger': 'bir dilim eksik', 'ein Feld mehr': 'bir dilim fazla', 'gleich groß': 'eşit büyüklükte',
         'verschieden groß': 'farklı büyüklükte', 'Größe der Felder': 'Dilimlerin büyüklüğü', 'Drehen': 'Çevir',
+        // ziffern8 (coin: Wappen = tura T, Zahl = yazı Y; "Würfel" is the die here; the sentences with numbers are rules below)
+        'als Münze': 'para olarak', 'als Würfel': 'zar olarak', 'Lesart': 'Okuma biçimi', 'Neue Tabelle': 'Yeni tablo',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -50,6 +52,8 @@ window.BuchTR && BuchTR.add('gy8', {
         ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', 'Dilimler <b>farklı büyüklükte</b>: Bu bir Laplace deneyi <b>değildir</b>.'],
         ['$ wäre falsch.', '$ yanlış olurdu.'], ['Es zählt der Anteil am ganzen Rad: ', 'Önemli olan, bütün çark içindeki paydır: '],
         [' · Wahrscheinlichkeit $P(E)', ' · olasılık $P(E)'],
+        // ziffern8
+        ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', 'Çift rakam (0, 2, 4, 6, 8) = tura, tek rakam = yazı. Her rakam bir para atışıdır.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -99,6 +103,11 @@ window.BuchTR && BuchTR.add('gy8', {
         [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => 'Son çevirme: <b>' + f + '</b> numaralı dilim, $E$ ' + (n ? 'gerçekleşmedi.' : 'gerçekleşti.')],
         [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
             (m, a, b) => 'Çevrilme: $' + a + '$ kez · $E$ gerçekleşti: $' + b + '$ kez · göreli sıklık '],
+        // ziffern8: the coin count, the dice and the table of the dice reading (absolut / relativ as js/buch-tr/gy6.js, not loaded here)
+        [/Wappen: \$(\d+)\$ · Zahl: \$(\d+)\$ · relative Häufigkeit von Wappen: \$/g, (m, a, b) => 'Tura: $' + a + '$ · yazı: $' + b + '$ · turanın göreli sıklığı: $'],
+        [/Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen \(grau\)\. So entstehen (\d+) Würfe\./g,
+            "1'den 6'ya kadar rakamlar zarın üst yüzündeki sayılardır; 0, 7, 8 ve 9 atlanır (gri). Böylece $1 atış elde edilir."],
+        [/(<table class="b-table g-tab"><tr><th>)Augenzahl(?=<\/th>)/g, '$1Zardaki sayı'], [/<tr><td>absolut<\/td>/g, '<tr><td>mutlak</td>'], [/<tr><td>relativ<\/td>/g, '<tr><td>göreli</td>'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
