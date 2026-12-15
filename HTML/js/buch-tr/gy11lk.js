@@ -55,6 +55,8 @@ window.BuchTR && BuchTR.add('gy11lk', {
         'Dieses Bild braucht js/buch-vektoren.js.': 'Bu resim için js/buch-vektoren.js gerekir.', 'Drehachse:': 'Dönme ekseni:', 'Drehachse': 'Dönme ekseni',
         'x-Achse': 'x ekseni', 'y-Achse': 'y ekseni', 'z-Achse': 'z ekseni',
         'Ein Haus wird im Raum um eine Koordinatenachse gedreht': 'Uzayda bir ev bir koordinat ekseni etrafında döndürülüyor',
+        // fixpunkt (wb2): Fixpunkt = sabit nokta, anziehend / abstoßend = çekici / itici, Spinnennetz = örümcek ağı
+        'Funktion φ': 'Fonksiyon φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': 'Sabit nokta yinelemesi: φ grafiği ile y = x doğrusu arasında örümcek ağı',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -111,6 +113,20 @@ window.BuchTR && BuchTR.add('gy11lk', {
         ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$. Dönme ekseni boyunca koordinat aynı kalır, '], ['die beiden anderen werden wie in der Ebene gedreht.', 'diğer ikisi düzlemdeki gibi döndürülür.'],
         // verflechtung (lb2): the quantities under the boxes of the Gozinto graph ("12 ME"), ME = birim as in bgy13lk.js
         [' ME', ' birim'],
+        // fixpunkt
+        ['10 Schritte', '10 adım'],
+        ['Hier ist $\\varphi\'(x^*) = 0$: Die Folge konvergiert extrem schnell, die Zahl der richtigen Stellen verdoppelt sich etwa bei jedem Schritt (das ist das Newton-Verfahren für $x^2 - 2 = 0$).',
+    "Burada $\\varphi'(x^*) = 0$: Dizi son derece hızlı yakınsar, doğru basamak sayısı her adımda yaklaşık iki katına çıkar (bu, $x^2 - 2 = 0$ için Newton yöntemidir)."],
+        ['Wegen $|\\varphi\'(x^*)| < 1$ ist der Fixpunkt <b>anziehend</b>: Nahe bei $x^*$ schrumpft der Fehler bei jedem Schritt etwa um diesen Faktor.',
+    "$|\\varphi'(x^*)| < 1$ olduğundan sabit nokta <b>çekicidir</b>: $x^*$'ın yakınında hata her adımda yaklaşık bu çarpan kadar küçülür."],
+        [' Weil $\\varphi\' < 0$ ist, springt die Folge um den Fixpunkt herum (Spirale).', " $\\varphi' < 0$ olduğundan dizi sabit noktanın etrafında bir o yana bir bu yana sıçrar (sarmal)."],
+        [' Weil $\\varphi\' > 0$ ist, nähert sie sich von einer Seite (Treppe).', " $\\varphi' > 0$ olduğundan dizi tek taraftan yaklaşır (merdiven)."],
+        ['Hier ist $|\\varphi\'(x^*)| = 1$: Der Satz sagt nichts. Bei $\\varphi(x) = \\tfrac2x$ springt die Folge ewig zwischen zwei Werten hin und her, ein Zyklus.',
+    "Burada $|\\varphi'(x^*)| = 1$: Teorem hiçbir şey söylemez. $\\varphi(x) = \\tfrac2x$ için dizi sonsuza dek iki değer arasında gidip gelir: bir döngü."],
+        ['Wegen $|\\varphi\'(x^*)| > 1$ ist der Fixpunkt <b>abstoßend</b>: Selbst ganz nahe bei $x^*$ wächst der Fehler, die Folge läuft weg.',
+    "$|\\varphi'(x^*)| > 1$ olduğundan sabit nokta <b>iticidir</b>: $x^*$'a çok yakında bile hata büyür, dizi uzaklaşır."],
+        ['$ mit $\\varphi(x) = ', '$, $\\varphi(x) = '], ['$, Fixpunkt $x^* \\approx ', '$; sabit nokta $x^* \\approx '], ['$ (grün), $|\\varphi\'(x^*)| \\approx ', '$ (yeşil), $|\\varphi\'(x^*)| \\approx '],
+        ['\\text{sehr groß}', '\\text{çok büyük}'],
     ],
     rule: [
         // tr0: notation of the module, for every book
