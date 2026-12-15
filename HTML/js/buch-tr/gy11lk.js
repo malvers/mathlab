@@ -51,6 +51,10 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // ablnachdef (lb1-2): Schrittweite = adım genişliği (tr-8), Sekante = kesen, Tangente = teğet (the canvas label)
         'Schrittweite $h = 10^{-k}$': 'Adım genişliği $h = 10^{-k}$', '$a = e$ setzen': '$a = e$ al', 'Tangente': 'Teğet',
         'Graph von a hoch x mit Sekante durch (0|1) und Tangente': "a üssü x grafiği, (0, 1)'den geçen kesen ve teğet",
+        // drehraum (lb2): Drehachse = dönme ekseni, Drehmatrix = dönme matrisi (tr-5)
+        'Dieses Bild braucht js/buch-vektoren.js.': 'Bu resim için js/buch-vektoren.js gerekir.', 'Drehachse:': 'Dönme ekseni:', 'Drehachse': 'Dönme ekseni',
+        'x-Achse': 'x ekseni', 'y-Achse': 'y ekseni', 'z-Achse': 'z ekseni',
+        'Ein Haus wird im Raum um eine Koordinatenachse gedreht': 'Uzayda bir ev bir koordinat ekseni etrafında döndürülüyor',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -103,6 +107,10 @@ window.BuchTR && BuchTR.add('gy11lk', {
         ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$, yani $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. '],
         ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', '$a = e$ için limit tam olarak 1: $\\left(e^x\\right)\' = e^x$.'],
         ['Bei welcher Basis ist der Grenzwert genau 1?', 'Limit hangi tabanda tam olarak 1 olur?'],
+        // drehraum ("Drehung um die z-Achse um 90°:" has its rule below)
+        ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$. Dönme ekseni boyunca koordinat aynı kalır, '], ['die beiden anderen werden wie in der Ebene gedreht.', 'diğer ikisi düzlemdeki gibi döndürülür.'],
+        // verflechtung (lb2): the quantities under the boxes of the Gozinto graph ("12 ME"), ME = birim as in bgy13lk.js
+        [' ME', ' birim'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -128,5 +136,7 @@ window.BuchTR && BuchTR.add('gy11lk', {
     (m, a, b) => 'Mavi: ' + b + ' olan tüm ' + a + ' için $f(x)$ turuncu şeridin içinde. Uygun en büyük $\\delta$ burada yaklaşık '],
         // ablnachdef: "Für $a = 2$ geht der Quotient gegen $\ln a \approx 0{,}69315$" → "$a = 2$ için bölüm $\ln a \approx …$ değerine gider"
         [/Für (\$a = [^$]*\$) geht der Quotient gegen (\$\\ln a \\approx [^$]*)\$/g, (m, a, l) => a + ' için bölüm ' + l + '$ değerine gider'],
+        // drehraum: "Drehung um die z-Achse um 90°:" → "z ekseni etrafında 90° dönme:"
+        [/Drehung um die ([xyz])-Achse um (\d+)°:/g, '$1 ekseni etrafında $2° dönme:'],
     ]
 });
