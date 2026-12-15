@@ -39,6 +39,13 @@ window.BuchTR && BuchTR.add('gy7', {
         'Das Dreieck ist <b>spitzwinklig</b>: $U$ liegt <b>innerhalb</b> des Dreiecks.': 'Üçgen <b>dar açılıdır</b>: $O$ üçgenin <b>içindedir</b>.',
         'Der Inkreis berührt jede Seite. $I$ liegt immer innerhalb des Dreiecks.': 'İç teğet çember her kenara teğettir. $I$ her zaman üçgenin içindedir.',
         'Die drei Ecken liegen fast auf einer Geraden. Zieh eine Ecke weiter weg.': 'Üç köşe neredeyse aynı doğru üzerinde. Bir köşeyi daha uzağa sürükle.',
+        // kreiswinkel7 (Peripheriewinkel = çevre açı, Zentriwinkel = merkez açı, Sehnenviereck = kirişler dörtgeni; the theorems are phrases)
+        'Thales': 'Thales', 'Peripheriewinkel': 'Çevre açı', 'Sehnenviereck': 'Kirişler dörtgeni', 'Satz': 'Teorem', 'Zentriwinkel': 'Merkez açı',
+        'Beweisidee zeigen': 'İspat fikrini göster',
+        'Satz des Thales: Dreieck über dem Durchmesser': 'Thales teoremi: çap üzerindeki üçgen',
+        'Peripheriewinkel und Zentriwinkel über einem Kreisbogen': 'Bir çember yayını gören çevre açı ve merkez açı',
+        'Sehnenviereck mit seinen vier Winkeln': 'Dört açısıyla bir kirişler dörtgeni',
+        '$\\alpha$ bei $A$ und bei $C$': '$A$ ve $C$\'de $\\alpha$', '$\\beta$ bei $B$ und bei $C$': '$B$ ve $C$\'de $\\beta$',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -48,6 +55,29 @@ window.BuchTR && BuchTR.add('gy7', {
         // book tr-11 mathegy7-tr:
         // kreisgerade7: the first line of the output
         ['$r = 3\\,\\text{cm}$ · Abstand der Geraden vom Mittelpunkt: $d \\approx ', '$r = 3\\,\\text{cm}$ · doğrunun merkeze uzaklığı: $d \\approx '],
+        // kreiswinkel7: the theorems in bold and the proof ideas, one piece per line of the widget source; segments [MC], lengths |MA|
+        ['<b>Satz des Thales:</b> Liegt $C$ auf dem Kreis über dem Durchmesser $\\overline{AB}$, so ist der Winkel bei $C$ ein rechter Winkel.',
+            '<b>Thales teoremi:</b> $C$, çapı $[AB]$ olan çemberin üzerindeyse $C$\'deki açı bir dik açıdır.'],
+        ['Die Strecke $\\overline{MC}$ teilt das Dreieck in zwei <b>gleichschenklige</b> Dreiecke, denn $\\overline{MA} = \\overline{MB} = \\overline{MC} = r$. ',
+            '$[MC]$ doğru parçası üçgeni iki <b>ikizkenar</b> üçgene ayırır, çünkü $|MA| = |MB| = |MC| = r$. '],
+        ['Ihre Basiswinkel sind gleich: ', 'Taban açıları eşittir: '],
+        ['Winkelsumme: $\\alpha + \\beta + (\\alpha + \\beta) = 180^\\circ$, also $\\gamma = \\alpha + \\beta = 90^\\circ$.',
+            'İç açılar toplamı: $\\alpha + \\beta + (\\alpha + \\beta) = 180^\\circ$, öyleyse $\\gamma = \\alpha + \\beta = 90^\\circ$.'],
+        ['<b>Zentri-Peripheriewinkelsatz:</b> Der Zentriwinkel ist doppelt so groß wie jeder Peripheriewinkel über demselben Bogen. ',
+            '<b>Merkez açı ve çevre açı teoremi:</b> Merkez açı, aynı yayı gören her çevre açının iki katıdır. '],
+        ['<b>Peripheriewinkelsatz:</b> Alle Peripheriewinkel über demselben Bogen sind gleich groß. Zieh $P$ auf seinem Bogen hin und her.',
+            '<b>Çevre açı teoremi:</b> Aynı yayı gören bütün çevre açılar eşittir. $P$\'yi yayı üzerinde ileri geri sürükle.'],
+        ['Beweisidee: Der Durchmesser durch $P$ zerlegt die Figur in gleichschenklige Dreiecke mit der Spitze $M$. ',
+            'İspat fikri: $P$\'den geçen çap, şekli tepesi $M$ olan ikizkenar üçgenlere ayırır. '],
+        ['An jedem ist der Außenwinkel bei $M$ doppelt so groß wie ein Basiswinkel. Liegt $M$ nicht zwischen den Schenkeln, braucht der Beweis eine Fallunterscheidung.',
+            'Her birinde $M$\'deki dış açı bir taban açısının iki katıdır. $M$ kolların arasında değilse ispatta durumları ayırmak gerekir.'],
+        ['<b>Satz über die Gegenwinkel im Sehnenviereck:</b> In einem Viereck, dessen Ecken auf einem Kreis liegen, ergänzen sich gegenüberliegende Winkel zu $180^\\circ$.',
+            '<b>Kirişler dörtgeninde karşılıklı açılar teoremi:</b> Köşeleri bir çemberin üzerinde olan bir dörtgende karşılıklı açıların toplamı $180^\\circ$\'dir.'],
+        ['Beweisidee: Die vier Radien zerlegen das Viereck in vier gleichschenklige Dreiecke. Jeder Winkel des Vierecks besteht aus zwei Basiswinkeln. ',
+            'İspat fikri: Dört yarıçap dörtgeni dört ikizkenar üçgene ayırır. Dörtgenin her açısı iki taban açısından oluşur. '],
+        ['$\\alpha + \\gamma$ enthält jeden der vier verschiedenen Basiswinkel genau einmal, ebenso $\\beta + \\delta$. Beide Summen sind also gleich, zusammen $360^\\circ$, jede $180^\\circ$. ',
+            '$\\alpha + \\gamma$, dört farklı taban açısının her birini tam bir kez içerir, $\\beta + \\delta$ da öyle. Öyleyse iki toplam eşittir, birlikte $360^\\circ$, her biri $180^\\circ$. '],
+        ['(So einfach geht es, wenn $M$ im Viereck liegt.)', '($M$ dörtgenin içindeyse bu kadar kolaydır.)'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -60,6 +90,8 @@ window.BuchTR && BuchTR.add('gy7', {
         // the name in bold before the counts ("<b>Würfel</b> · Ecken", "<b>Würfel</b>: 6 Vierecke") - a parked word of another module too
         [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(?=<\/button><button type="button" data-v="(?:quader|oktaeder)">)/g, '$1Küp'],
         [/<b>Würfel<\/b>(?= · Ecken|: )/g, '<b>Küp</b>'],
+        // an angle named by three points: $\angle APB$ → $\widehat{APB}$ (as mathegy6-tr); phrase keys with such an angle are written with \widehat
+        [/\\angle ((?:[A-Z](?:_\d|_\{\d+\})?){3})(?![A-Za-z])/g, '\\widehat{$1}'],
         // book tr-11 mathegy7-tr:
         // kreisgerade7: the three cases in Turkish word order (the name of the line is the predicate at the end), the intersection
         // points K₁, K₂ (kesişim noktası, as tr-1), the chord [K₁K₂]
