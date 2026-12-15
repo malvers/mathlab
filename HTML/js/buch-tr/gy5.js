@@ -285,6 +285,8 @@ window.BuchTR && BuchTR.add('gy5', {
         [/, nur (\d+)° daneben!/, ', yalnızca $1° fark var!'], [/Gut, (\d+)° daneben\./, 'İyi, $1° fark var.'],
         [/(\d+)° daneben\. Vergleiche mit 90° und 180°: Wo liegt der Winkel dazwischen\?/, '$1° fark var. 90° ve 180° ile karşılaştır: Açı bunlara göre nerede?'],
         [/^Winkel von (\d+) Grad$/, '$1 derecelik açı'],
+        // winkel5: the vertex K (köşe, German S for Scheitel) - the label after the white vertex dot of this widget only
+        [/(r="5" fill="#e8edf5"\/><text class="g-pt"[^>]*>)S(<\/text>)/g, '$1K$2'],
         // winkelpaare5: "g und h sind (nicht) parallel."
         [/g und h sind (nicht )?parallel\./g, (m, n) => 'g ve h ' + (n ? 'paralel değildir.' : 'paraleldir.')],
         // koord5: the sentences around a point (the tr0 rule has already written it as (3, 4))
