@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 11 LK · Bölüm 1.2 · Değişim hızları ve türev kavramı | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Doğrusal yaklaşım, fark oranı ve diferansiyel oran, tanımla türev, türevlenebilirlik. Bölüm 1.2, etkileşimli ders kitabı Matematik · Gymnasium 11 · Leistungskurs: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.2 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.2 · ÖĞRENME ALANI 1 · EYLÜL</p>
+            <h1>Değişim hızları ve türev kavramı</h1>
+            <p class="b-hero-lead">Bir taş tam bu anda ne kadar hızlı düşüyor? Bir bakteri kültürü şu anda ne kadar hızlı büyüyor? Cevap bir
+                <b>anlık değişim hızıdır</b>: ortalama değişim hızlarının limiti. Grafikte bu, <b>teğetin</b> eğimidir ve teğet,
+                eğriye en iyi sokulabilen doğrudur. Leistungskurs'ta türevleri doğrudan <b>tanımdan</b> çıkarırsın,
+                $a^x$'in türevini de; bu sırada $e$ sayısıyla karşılaşırsın.</p>
+            <div class="b-chips"><span class="b-chip">10 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">4 LAB VE ALIŞTIRMA</span><span class="b-chip">TARİH</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-x+1","2*x-3"]' data-labels='["f","Teğet"]' data-lat="[2.2,-2.6]" data-x="-3,3.5" data-y="-3,4" data-pts="[[2,1]]" data-h="240" data-aria="Bir grafik ve onun (2, 1) noktasındaki teğeti"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>fark oranını</b> kesenin eğimi ve ortalama değişim hızı olarak yorumlamak</li>
+                <li><b>diferansiyel oranı</b> (fark oranının limitini) teğetin eğimi ve anlık değişim hızı olarak anlamak</li>
+                <li>bir fonksiyonu bir noktanın yakınında teğetiyle <b>doğrusal olarak yaklaşıklamak</b></li>
+                <li>türevleri $x^2$ ve $a^x$ için <b>tanımdan</b> bulmak, türev fonksiyonunu ve grafiğini kabaca çizmek ve <b>türevlenebilirliği</b> incelemek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">$(1, 2)$ ve $(3, 8)$ noktalarından geçen doğrunun eğimi kaçtır?</p><div class="b-sol"><p>$\tfrac{8 - 2}{3 - 1} = 3$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="Limit"><p class="b-q-text">$\lim\limits_{h \to 0} (6 + h)$ limitini bul.</p><div class="b-sol"><p>6</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(2 + h)^2$ neye eşittir?</p><div class="b-mc"><button>$4 + h^2$</button><button>$4 + 2h + h^2$</button><button>$4 + 4h + h^2$</button></div><div class="b-sol"><p>İki terimin toplamının karesi.</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Limit"><p class="b-q-text">$\lim\limits_{x \to 3} \tfrac{x^2 - 9}{x - 3} + 1$ değerini bul.</p><div class="b-sol"><p>$6 + 1 = 7$ (1.1. bölüm)</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DÜŞEN TAŞ</div>
+            <div class="b-text"><p>Bir taş $t$ saniyede yaklaşık $s(t) = 5t^2$ metre düşer.</p>
+                <ul><li>1 ile 2 saniye arasında, 1,9 ile 2 saniye arasında, 1,99 ile 2 saniye arasında ortalama ne kadar hızlıdır?</li><li>Tam 2 saniye sonra ne kadar hızlıdır?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">GRAFİĞE YAKINLAŞMAK</div>
+            <div class="b-text"><p>$y = x^2$ grafiğini grafik hesap makinesiyle çizin ve $(1, 1)$ noktasına giderek daha çok yakınlaşın.</p>
+                <ul><li>Birkaç yakınlaştırma adımından sonra ne görüyorsunuz? Gördüğünüz şeyin eğimi kaçtır?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">EĞİM LABORATUVARI</span><span class="b-lab-what">Eğim ve teğet</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">2ˣ, 0'DA NE KADAR DİK?</div>
+            <div class="b-text"><p>$h = 0{,}1$; 0,01; 0,001 için $\tfrac{2^h - 1}{h}$ değerini, aynısını $3^h$ için de hesaplayın.</p>
+                <ul><li>Bölümler hangi sayılara yaklaşıyor? Sonucun tam 1 çıktığı bir taban var mı?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Kesenden teğete" data-toc-k="1" data-toc-short="1 Teğet">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Kesenden teğete</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>1 ile 2 saniye arasında taş $s(2) - s(1) = 15$ m düşer, yani ortalama 15 m/s hızla. 2 ile $2 + h$ arasında hız
+                saniyede $\tfrac{5(2 + h)^2 - 20}{h} = 20 + 5h$ metredir. Zaman aralığı gittikçe kısalırsa bu sayı 20 m/s olan <b>anlık hıza</b> yaklaşır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · FARK ORANI VE DİFERANSİYEL ORAN</div>
+                <div class="b-text">
+                    <p><b>Fark oranı</b> $\dfrac{f(x_0 + h) - f(x_0)}{h}$, $(x_0, f(x_0))$ ve $(x_0 + h, f(x_0 + h))$ noktalarından geçen kesenin eğimidir: <b>ortalama değişim hızı</b>.</p>
+                    <p>$h \to 0$ için limiti varsa $f$'ye $x_0$ noktasında <b>türevlenebilir</b> denir ve $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$ <b>diferansiyel orandır</b>: teğetin eğimi ve <b>anlık değişim hızı</b>.</p>
+                    <p>$t(x) = f(x_0) + f'(x_0)(x - x_0)$ teğeti en iyi <b>doğrusal yaklaşımdır</b>: $f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h$ ve hata $h$'den daha hızlı küçülür.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Gösterimler:</b> $f'(x_0)$ (Lagrange) ve $\tfrac{\mathrm{d}f}{\mathrm{d}x}$ (Leibniz). Fizikçiler zamana göre türevler için bir nokta yazar: $\dot{s}$ (Newton).</p>
+            <p class="b-note"><b>Birimler:</b> Değişim hızının birimi “$x$ birimi başına $y$ birimi”dir: saniye başına metre, dakika başına derece, adet başına avro.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KESEN TEĞETE DÖNÜŞÜYOR</div>
+        <p class="b-help" style="margin:0 0 12px">İkinci noktayı birinciye doğru sürükle. Fark oranı teğetin eğimine yaklaşır.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ANLIK HIZ</div>
+            <div class="b-text"><p>$s(t) = 5t^2$ olan taşın 2 saniye sonraki hızını bul.</p></div>
+            <div class="b-sol"><p>$\dfrac{s(2 + h) - s(2)}{h} = \dfrac{20 + 20h + 5h^2 - 20}{h} = 20 + 5h$.</p>
+                <p>$h \to 0$ için limit: <span class="b-res">$s'(2) = 20$ m/s</span>, yani 72 km/h.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · DOĞRUSAL YAKLAŞIM</div>
+            <div class="b-text"><p>$\sqrt{4{,}1}$ değerini $f(x) = \sqrt{x}$ fonksiyonunun $x_0 = 4$'teki teğetiyle yaklaşık olarak hesapla. $f'(4) = \tfrac14$'tür.</p></div>
+            <div class="b-sol"><p>$\sqrt{4 + h} \approx 2 + \tfrac14 h$, $h = 0{,}1$ ile: $\sqrt{4{,}1} \approx 2{,}025$.</p>
+                <p>Tam değer $2{,}024\,846$: <span class="b-res">hata yalnızca yaklaşık $0{,}000\,15$</span>.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · YAKINDAN BAKINCA HER EĞRİ DÜZDÜR</div>
+        <p class="b-help" style="margin:0 0 12px">Pencereyi küçült. Eğri ve teğet birbirinden ayırt edilemez hâle gelir, hata $h$'nin küçülmesinden daha hızlı küçülür.</p>
+        <div data-widget="linapprox"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^3$ fonksiyonunun $[1, 3]$ ve $[1, 2]$ aralıklarındaki ortalama değişim hızını hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac{27 - 1}{2} = 13$ ve $\tfrac{8 - 1}{1} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir havuz dolduruluyor: 0, 2, 5 ve 10 dakika sonra içinde 0, 120, 270 ve 420 litre su var. Üç zaman aralığındaki ortalama giriş hızlarını hesapla. Ne dikkatini çekiyor?</p></div>
+            <div class="b-sol"><p>60 l/dk, 50 l/dk, 30 l/dk. Giriş zayıflıyor.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \tfrac1x$ fonksiyonunun $x_0 = 2$ noktasındaki anlık değişim hızını fark oranının limitiyle bul.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)h} = \dfrac{-1}{2(2 + h)} \to -\dfrac14$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Doğrusal yaklaşımla hesapla ve hesap makinesiyle karşılaştır: a) $e^x$'in 0'daki teğetiyle $e^{0{,}1}$ &nbsp; b) $\sin x$'in 0'daki teğetiyle $\sin 0{,}2$. Bağıl hataları ver.</p></div>
+            <div class="b-sol"><p>a) $1{,}105\,17$ yerine 1,1, bağıl hata yaklaşık $\%0{,}47$ &nbsp; b) $0{,}198\,67$ yerine 0,2, bağıl hata yaklaşık $\%0{,}67$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^2$ ve $x_0 = 1$ için göster: Teğetin hatası $f(1 + h) - t(1 + h)$, $h^2$'ye eşittir. $\lim\limits_{h \to 0} \tfrac{h^2}{h} = 0$ yaklaşımın kalitesi için ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$t(x) = 1 + 2(x - 1)$, yani $f(1 + h) - t(1 + h) = 1 + 2h + h^2 - 1 - 2h = h^2$. Hata, $h$'ye oranla istenildiği kadar küçüktür: $(1, 1)$'den geçen başka hiçbir doğru bu özelliğe sahip değildir; teğet en iyi doğrusal yaklaşımdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="m ="><p class="b-q-text">$f(x) = x^2$ grafiğinin $x = 1$ ve $x = 3$'teki noktalarından geçen kesenin eğimi kaçtır?</p><div class="b-sol"><p>$\tfrac{9 - 1}{2} = 4$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="m/s"><p class="b-q-text">$s(t) = 5t^2$. $s'(2)$ kaç m/s'dir?</p><div class="b-sol"><p>$20 + 5h \to 20$</p></div></div>
+        <div class="b-q" data-ans="2,025" data-tol="0.0005" data-ph="Sayı"><p class="b-q-text">$x_0 = 4$'teki teğet $\sqrt{4{,}1}$ için hangi yaklaşık değeri verir?</p><div class="b-sol"><p>$2 + \tfrac14 \cdot 0{,}1 = 2{,}025$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Tanımla türev" data-toc-k="2" data-toc-short="2 Tanım">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">5 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Tanımla türev</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Keşifteki bölümler 2 tabanı için yaklaşık 0,693'e, 3 tabanı için 1,099'a yaklaşır. Arada, limitin tam 1 olduğu
+                bir taban olmalı: Euler sayısı $e \approx 2{,}718$. 0,693 ve 1,099 sayıları $\ln 2$ ve $\ln 3$'tür.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · TANIMLA TÜREV FONKSİYONU</div>
+                <div class="b-text">
+                    <p>$f$'nin türevlenebilir olduğu her $x$ noktasına $f'(x)$ sayısı eşlenirse <b>türev fonksiyonu</b> $f'$ elde edilir: $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$</p>
+                    <p>$f(x) = x^2$: $\dfrac{(x + h)^2 - x^2}{h} = 2x + h \to 2x$, yani $f'(x) = 2x$.</p>
+                    <p>$f(x) = a^x$: $\dfrac{a^{x + h} - a^x}{h} = a^x \cdot \dfrac{a^h - 1}{h} \to a^x \cdot \ln a$, yani $\left(a^x\right)' = \ln a \cdot a^x$ ve $\left(e^x\right)' = e^x$.</p>
+                    <p><b>Türevlenebilir ⇒ sürekli</b>, ama tersi doğru değil: $|x|$ 0'da süreklidir, fark oranı orada soldan −1, sağdan 1'dir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>$f'$ grafiğini kabaca çizmek:</b> $f$'nin arttığı yerde $f' > 0$, azaldığı yerde $f' < 0$. $f$'nin yerel maksimum ve minimum noktaları $f'$'nin köklerine, en dik yerleri $f'$'nin ekstremum noktalarına dönüşür.</p>
+            <p class="b-note"><b>Neden $e$?</b> Üstel fonksiyon yalnızca $e$ tabanı için kendi türevidir. Bu yüzden $e^x$ fen bilimlerinde ve teknikte doğal seçimdir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · aˣ'İN TÜREVİ</div>
+        <p class="b-help" style="margin:0 0 12px">Tabanı değiştir ve $h$'yi küçült. Yeşil, $(0, 1)$'den geçen kesen; kesikli çizgi teğettir.</p>
+        <div data-widget="ablnachdef"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · TANIMA GÖRE</div>
+            <div class="b-text"><p>$f(x) = \tfrac1x$ fonksiyonunun türev fonksiyonunu tanımdan bul.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac1x}{h} = \dfrac{x - (x + h)}{x(x + h)h} = \dfrac{-1}{x(x + h)}$</p>
+                <p>$h \to 0$ için limit: tüm $x \neq 0$ için <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · TÜREVLENEBİLİR DEĞİL</div>
+            <div class="b-text"><p>$f(x) = |x|$ fonksiyonu 0 noktasında türevlenebilir mi?</p></div>
+            <div class="b-sol"><p>Sağdan: $h > 0$ için $\tfrac{|h|}{h} = 1$. Soldan: $h < 0$ için $\tfrac{|h|}{h} = -1$.</p>
+                <p>Tek yönlü limitler farklı: <span class="b-res">türevlenebilir değil</span>. Grafiğin 0'da bir kırığı var, ama sıçraması yok.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TÜREVİN GRAFİĞİ OLUŞUYOR</div>
+        <p class="b-help" style="margin:0 0 12px">Noktayı eğri boyunca sürükle. Teğetinin eğimi $f'$'nin grafiğini nokta nokta çizer.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Türev fonksiyonunu tanımdan bul: a) $f(x) = 3x^2$ &nbsp; b) $f(x) = x^3$ &nbsp; c) $f(x) = 5x - 2$</p></div>
+            <div class="b-sol"><p>a) $\tfrac{3(2xh + h^2)}{h} = 6x + 3h \to 6x$ &nbsp; b) $\tfrac{3x^2 h + 3xh^2 + h^3}{h} \to 3x^2$ &nbsp; c) $\tfrac{5h}{h} = 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$h = 0{,}001$ için $\tfrac{10^h - 1}{h}$ değerini hesapla ve $\ln 10$ ile karşılaştır. $10^x$'in türevini ver.</p></div>
+            <div class="b-sol"><p>$\approx 2{,}3052$, $\ln 10 \approx 2{,}3026$. $\left(10^x\right)' = \ln 10 \cdot 10^x$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \sqrt{x}$ fonksiyonunun türevini tanımdan al.</p></div>
+            <div class="b-hint"><p>1.1. bölümdeki gibi $\sqrt{x + h} + \sqrt{x}$ ile genişlet.</p></div>
+            <div class="b-sol"><p>$x > 0$ için $\dfrac{\sqrt{x + h} - \sqrt{x}}{h} = \dfrac{1}{\sqrt{x + h} + \sqrt{x}} \to \dfrac{1}{2\sqrt{x}}$. $\sqrt{x}$, 0'da türevlenebilir değildir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3 - 3x$ için $f'$'nin grafiğini $f'$'yi hesaplamadan kabaca çiz. Sonra $f'(x) = 3x^2 - 3$ ile kontrol et.</p></div>
+            <div class="b-sol"><p>$f$'nin $x = -1$'de bir yerel maksimum noktası, $x = 1$'de bir yerel minimum noktası var: $f'$'nin orada kökleri var, dışarıda pozitif, arada negatif ve yerel minimum noktası 0'da. Bu, $3x^2 - 3$ parabolüdür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x \leq 1$ için $f(x) = x^2$ ve $x > 1$ için $g(x) = 3x - 2$ birlikte bir $F$ fonksiyonu oluşturuyor. $F$, 1 noktasında sürekli mi? Türevlenebilir mi? $g(x) = 2x - 1$ alınırsa ne değişir?</p></div>
+            <div class="b-sol"><p>Sürekli: iki parça da 1 verir. Soldan eğim $2 \cdot 1 = 2$, sağdan 3: bir kırık var, yani türevlenebilir değil. $2x - 1$ ile değer ve eğim uyar: sürekli ve türevlenebilir; doğru, parabolün teğetidir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="f'(3) ="><p class="b-q-text">$f(x) = x^2$. $f'(3)$'ü hesapla.</p><div class="b-sol"><p>$2 \cdot 3 = 6$</p></div></div>
+        <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="Sayı"><p class="b-q-text">$h \to 0$ için $\tfrac{2^h - 1}{h}$ hangi sayıya yaklaşır (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$\ln 2 \approx 0{,}693$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Hangi ifade doğrudur?</p><div class="b-mc"><button>Her sürekli fonksiyon türevlenebilirdir.</button><button>Her türevlenebilir fonksiyon süreklidir.</button><button>$|x|$, 0'da türevlenebilirdir.</button></div><div class="b-sol"><p>Birinci ifadeye karşı örnek: $|x|$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar Et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = x^2$ grafiğine $(3, 9)$ noktasında çizilen teğetin denklemini bul.</p></div>
+            <div class="b-sol"><p>$f'(3) = 6$: $t(x) = 9 + 6(x - 3) = 6x - 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> Gerekçelendir: $f$, $x_0$ noktasında türevlenebilirse orada süreklidir.</p></div>
+            <div class="b-hint"><p>$f(x_0 + h) - f(x_0) = \dfrac{f(x_0 + h) - f(x_0)}{h} \cdot h$ yaz ve limit kurallarını kullan.</p></div>
+            <div class="b-sol"><p>$h \to 0$ için birinci çarpan $f'(x_0)$'a, ikincisi 0'a gider. Çarpım kuralına göre $f(x_0 + h) - f(x_0) \to f'(x_0) \cdot 0 = 0$, yani $f(x_0 + h) \to f(x_0)$: sürekli.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir bakteri kültürü $N(t) = 1000 \cdot 2^t$ kuralına göre büyüyor ($t$ saat cinsinden). 3 saat sonra ne kadar hızlı büyür? Sonucu $\ln 2$ ile ve ondalık sayı olarak ver.</p></div>
+            <div class="b-sol"><p>$N'(t) = 1000 \cdot \ln 2 \cdot 2^t$, $N'(3) = 8000 \ln 2 \approx 5545$ bakteri / saat.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x \leq 1$ için $F(x) = ax^2$ ve $x > 1$ için $F(x) = 2x + b$ olan fonksiyon hangi $a$ ve $b$ için 1 noktasında sürekli ve türevlenebilirdir?</p></div>
+            <div class="b-sol"><p>Eğim: $2a = 2$, yani $a = 1$. Değer: $a = 2 + b$, yani $b = -1$. O zaman $F(x) = x^2$ ve $2x - 1$ olur.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Diferansiyel hesabı kim buldu?" data-toc-k="X" data-toc-short="Newton ve Leibniz">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Diferansiyel hesabı kim buldu?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Isaac Newton kendi “fluksiyon hesabını” 1660'lı yıllarda geliştirdi. “Fluksiyonlar yöntemi” adlı incelemesi 1671'de hazırdı, ama onu yayımlamadı.
+                Gottfried Wilhelm Leibniz diferansiyel hesabı ondan bağımsız olarak buldu ve 1684'te Leipzig'de çıkan “Acta Eruditorum” dergisinde yayımladı;
+                bugün hâlâ kullandığımız $\mathrm{d}x$ ve $\tfrac{\mathrm{d}y}{\mathrm{d}x}$ sembolleriyle.</p>
+            <p>Bundan bilim tarihinin en sert öncelik kavgalarından biri çıktı. 1712'de başkanı Newton olan Royal Society konuyu inceledi. Raporu,
+                “Commercium epistolicum”, buluşu Newton'a verdi ve Leibniz'i kopya çekmekle suçladı; Newton raporun yazımına kendisi de katılmıştı. Bugün kabul edilen: Newton
+                daha önceydi, Leibniz bağımsız olarak aynı sonuca ulaştı ve ilk o yayımladı. Newton'un fluksiyonları ancak 1736'da, ölümünden dokuz yıl sonra çıktı.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynaklar:</b> G. W. Leibniz: “Nova methodus pro maximis et minimis”, Acta Eruditorum, Ekim 1684, s. 467–473 · I. Newton: “The Method of Fluxions and Infinite Series”, Londra 1736 (yazılışı 1671) · Royal Society: “Commercium epistolicum D. Johannis Collins et aliorum de analysi promota”, Londra 1712.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>FARK ORANI</h4><p>$\tfrac{f(x_0 + h) - f(x_0)}{h}$: kesenin eğimi, ortalama değişim hızı.</p></div>
+        <div><p>$[1, 3]$ aralığında $x^3$: 13</p></div></div>
+    <div class="b-rueck"><div><h4>DİFERANSİYEL ORAN</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$: teğetin eğimi, anlık değişim hızı.</p></div>
+        <div><p>$s(t) = 5t^2$: $s'(2) = 20$ m/s</p></div></div>
+    <div class="b-rueck"><div><h4>DOĞRUSAL YAKLAŞIM</h4><p>$f(x_0 + h) \approx f(x_0) + f'(x_0) h$, hata $h$'den daha hızlı küçülür.</p></div>
+        <div><p>$\sqrt{4{,}1} \approx 2{,}025$</p></div></div>
+    <div class="b-rueck"><div><h4>TANIMDAN</h4><p>$(x^2)' = 2x$, $\left(\tfrac1x\right)' = -\tfrac{1}{x^2}$, $(a^x)' = \ln a \cdot a^x$, $(e^x)' = e^x$</p></div>
+        <div><p>$\tfrac{2^h - 1}{h} \to \ln 2 \approx 0{,}693$</p></div></div>
+    <div class="b-rueck"><div><h4>TÜREVLENEBİLİRLİK</h4><p>Fark oranının tek yönlü limitleri eşit. Türevlenebilir ⇒ sürekli, tersi değil.</p></div>
+        <div><p>0'da $|x|$: kırık, türevlenebilir değil</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="7" data-ph="m ="><p class="b-q-text">$x^3$'ün $[1, 2]$ aralığındaki ortalama değişim hızı?</p><div class="b-sol"><p>$8 - 1 = 7$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="f'(2) ="><p class="b-q-text">$f(x) = 3x^2$. $f'(2)$'yi hesapla.</p><div class="b-sol"><p>$6 \cdot 2 = 12$</p></div></div>
+            <div class="b-q" data-ans="-1/4" data-ph="Kesir"><p class="b-q-text">$f(x) = \tfrac1x$. $f'(2)$'yi hesapla.</p><div class="b-sol"><p>$-\tfrac{1}{4}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="2,303" data-tol="0.001" data-ph="Sayı"><p class="b-q-text">$\tfrac{10^h - 1}{h}$ hangi sayıya yaklaşır (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$\ln 10 \approx 2{,}303$</p></div></div>
+            <div class="b-q" data-ans="5545" data-tol="1" data-ph="saat başına"><p class="b-q-text">$N(t) = 1000 \cdot 2^t$. $N'(3)$'ü hesapla (tam sayı).</p><div class="b-sol"><p>$8000 \ln 2 \approx 5545$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="b ="><p class="b-q-text">$x \leq 1$ için $ax^2$, $x > 1$ için $2x + b$; sürekli ve türevlenebilir. $b$ kaçtır?</p><div class="b-sol"><p>$a = 1$, $b = -1$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DEĞİŞİM HIZLARI</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-ableitung-definition.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TANIMLA TÜREV</span><span class="b-lab-what">Çözümlü 20 alıştırma</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TÜREV LABORATUVARI</span><span class="b-lab-what">Türevler ve teğetler</span></span></a>
+        <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">EĞİM LABORATUVARI</span><span class="b-lab-what">Eğim ve teğet</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 11. sınıf, Leistungskurs · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-tr/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-tr/gy11lk.js"></script>
+</body>
+</html>

@@ -48,6 +48,9 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // epsdelta (lb1-1): Streifen = şerit, Behauptung = iddia
         'Streifenbreite $\\varepsilon$': 'Şerit genişliği $\\varepsilon$',
         'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': 'Limitin etrafında epsilon genişliğinde yatay bir şerit ve noktanın etrafında delta genişliğinde dikey bir şerit olan grafik',
+        // ablnachdef (lb1-2): Schrittweite = adım genişliği (tr-8), Sekante = kesen, Tangente = teğet (the canvas label)
+        'Schrittweite $h = 10^{-k}$': 'Adım genişliği $h = 10^{-k}$', '$a = e$ setzen': '$a = e$ al', 'Tangente': 'Teğet',
+        'Graph von a hoch x mit Sekante durch (0|1) und Tangente': "a üssü x grafiği, (0, 1)'den geçen kesen ve teğet",
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -95,6 +98,11 @@ window.BuchTR && BuchTR.add('gy11lk', {
         ['Kein $\\delta$ passt:', 'Hiçbir $\\delta$ uymaz:'],
         ['So nah man der 0 von links auch kommt, dort ist $f(x) = -1$, also mindestens 2 vom behaupteten Grenzwert entfernt. Für $\\varepsilon < 2$ scheitert jede Wahl. Die Funktion hat bei 0 keinen Grenzwert, nur einseitige.',
     "0'a soldan ne kadar yaklaşılırsa yaklaşılsın orada $f(x) = -1$, yani iddia edilen limitten en az 2 uzakta. $\\varepsilon < 2$ için her seçim başarısız olur. Fonksiyonun 0'da limiti yok, yalnızca tek yönlü limitleri var."],
+        // ablnachdef ("Für $a = 2$ geht der Quotient gegen …" has its rule below)
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0, 1)$.', ": $h \\to 0$ için $\\dfrac{a^h - 1}{h}$ ifadesinin limitini, yani $(0, 1)$'deki eğimi bilmek yeterlidir."],
+        ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$, yani $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. '],
+        ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', '$a = e$ için limit tam olarak 1: $\\left(e^x\\right)\' = e^x$.'],
+        ['Bei welcher Basis ist der Grenzwert genau 1?', 'Limit hangi tabanda tam olarak 1 olur?'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -118,5 +126,7 @@ window.BuchTR && BuchTR.add('gy11lk', {
         // epsdelta: "Blau: Für alle $x \neq 1$ mit $|x - 1| < \delta$ liegt $f(x)$ im orangen Streifen. Das größte passende $\delta$ ist hier etwa"
         [/Blau: Für alle (\$x \\neq [^$]*\$) mit (\$\|x - [^$]*\| < \\delta\$) liegt \$f\(x\)\$ im orangen Streifen\. Das größte passende \$\\delta\$ ist hier etwa /g,
     (m, a, b) => 'Mavi: ' + b + ' olan tüm ' + a + ' için $f(x)$ turuncu şeridin içinde. Uygun en büyük $\\delta$ burada yaklaşık '],
+        // ablnachdef: "Für $a = 2$ geht der Quotient gegen $\ln a \approx 0{,}69315$" → "$a = 2$ için bölüm $\ln a \approx …$ değerine gider"
+        [/Für (\$a = [^$]*\$) geht der Quotient gegen (\$\\ln a \\approx [^$]*)\$/g, (m, a, l) => a + ' için bölüm ' + l + '$ değerine gider'],
     ]
 });
