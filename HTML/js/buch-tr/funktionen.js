@@ -122,6 +122,9 @@ window.BuchTR && BuchTR.add('funktionen', {
         'Nullstelle': 'Kök', 'Polstelle': 'Kutup noktası', 'Gemeinsame Punkte': 'Ortak noktalar',
         '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$, işaret değişimsiz', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$, işaret değişimli',
         'senkrecht $x = 0$, waagerecht $y = 0$': 'düşey $x = 0$, yatay $y = 0$',
+        // extremwert (lb1-4): Zielgröße = hedef büyüklük, Nebenbedingung = kısıt (as analysis.js); the aria "Aufgabe" as gy6.js writes it
+        'Aufgabe': 'İşlem', 'Seite $x$': 'Kenar $x$', 'Flächeninhalt in Abhängigkeit von x': 'x\'e bağlı alan', 'MAUER': 'DUVAR',
+        'A in m²': 'A (m²)', 'A in cm²': 'A (cm²)', 'x in m': 'x (m)', 'x in cm': 'x (cm)',
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
         // book tr-19 mathe10-tr:
@@ -208,6 +211,16 @@ window.BuchTR && BuchTR.add('funktionen', {
         // book tr-9 mathegy11-tr:
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
+        // extremwert (lb1-4; the aria-labels inside the svg tags are phrases)
+        ['Rechteckiges Gehege an einer Mauer mit 40 m Zaun', 'Bir duvarın kenarında 40 m çitle çevrilmiş dikdörtgen alan'],
+        ['Rechteck mit festem Umfang 24 cm', 'Çevresi sabit 24 cm olan dikdörtgen'],
+        ['Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.', 'Hedef büyüklük $A = x \\cdot (40 - 2x)$, kısıt: çit uzunluğu $x + (40 - 2x) + x = 40$.'],
+        ['Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.', 'Hedef büyüklük $A = x \\cdot y$, kısıt $2x + 2y = 24$, yani $y = 12 - x$.'],
+        ['Jetzt: $A(', 'Şu an: $A('], ['Scheitelpunktform: $A(x) = ', 'Tepe noktası biçimi: $A(x) = '],
+        ['Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.', 'Maksimum: $x = 10\\,\\text{m}$, genişlik $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.'],
+        ['Such die größte Fläche. Sie liegt am Scheitel der Parabel.', 'En büyük alanı bul. Parabolün tepe noktasındadır.'],
+        ['Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.', 'Maksimum: kenar uzunluğu $6\\,\\text{cm}$ olan kare, $A = 36\\,\\text{cm}^2$.'],
+        ['Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?', 'Çevresi $24\\,\\text{cm}$ olan hangi dikdörtgenin alanı en büyüktür?'],
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
         // book tr-19 mathe10-tr:

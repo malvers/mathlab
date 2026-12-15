@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 9 · Bölüm 1.4 · İkinci dereceden denklemler ve ekstremum değerler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Kök formülü, diskriminant, Vieta formülleri, tepe noktasıyla en büyük ve en küçük değer problemleri. Bölüm 1.4, etkileşimli ders kitabı Matematik · Gymnasium 9: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.4 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.4 · ÖĞRENME ALANI 1 · KASIM</p>
+            <h1>İkinci dereceden denklemler ve ekstremum değerler</h1>
+            <p class="b-hero-lead">Top ne zaman yere düşer? Bir çit en fazla ne kadar alan çevreler? Hangi fiyat en yüksek geliri getirir? Bu tür sorular
+                <b>ikinci dereceden denklemlere</b> ve bir parabolün <b>tepe noktasına</b> götürür. İkinci dereceden denklemleri grafikle, CAS ile,
+                <b>kök formülüyle</b> ve <b>Vieta formülleriyle</b> zihinden çözmeyi öğrenecek, en büyük ve en küçük değerleri yüksek matematik olmadan bulacaksın.</p>
+            <div class="b-chips"><span class="b-chip">16 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">1 LAB</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-5*x^2+20*x+25"]' data-labels='["h(t)"]' data-lat="[3.6]" data-x="-1.5,6" data-y="-8,52" data-pts="[[-1,0],[5,0],[2,45]]" data-xl="t (s)" data-yl="h (m)" data-h="240" data-aria="Tepe noktası ve iki kökü ile bir topun yörüngesi"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>ikinci dereceden fonksiyonların köklerini <b>grafikle</b> ve <b>CAS</b> ile bulmak ve yorumlamak</li>
+                <li>ikinci dereceden denklemleri <b>kök formülüyle</b> çözmek ve <b>diskriminantla</b> bütün durumları ayırmak</li>
+                <li>basit ikinci dereceden denklemleri <b>hesap makinesiz</b> çözmek, <b>Vieta formülleriyle</b> kontrol etmek</li>
+                <li><b>ekstremum problemlerini</b> tepe noktası yardımıyla çözmek ve sonucu durumla karşılaştırmak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="4" data-ph="r ="><p class="b-q-text">$y = (x - 4)^2 - 9$'un tepe noktasının $x$ koordinatı nedir?</p><div class="b-sol"><p>$T(4, -9)$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">$x^2 = 49$ denklemini hangi pozitif sayı sağlar?</p><div class="b-sol"><p>$x = 7$, ikinci çözüm $-7$'dir.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Bir $a \cdot b$ çarpımı ne zaman sıfırdır?</p><div class="b-mc"><button>yalnızca $a = b = 0$ ise</button><button>çarpanlardan en az biri sıfırsa</button><button>hiçbir zaman</button></div><div class="b-sol"><p>Bu, sıfır çarpım özelliğidir.</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="Sayı"><p class="b-q-text">Tamamla: $x^2 - 6x + \ldots = (x - 3)^2$</p><div class="b-sol"><p>$3^2 = 9$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">KULEDEN ATILAN TOP</div>
+            <div class="b-text"><p>25 m yüksekliğindeki bir kuleden bir top 20 m/s hızla dikey olarak yukarı atılıyor. Basitleştirilmiş olarak $h(t) = -5t^2 + 20t + 25$'tir.</p>
+                <ul><li>Grafiği CAS'a çizdirin. Top ne zaman en yüksektedir, ne zaman yere düşer?</li><li>$t$ ekseniyle ikinci kesişim noktası ne anlama gelir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İKİ SAYI ARANIYOR</div>
+            <div class="b-text"><p>İki sayının toplamı 7, çarpımı 12'dir.</p>
+                <ul><li>Deneyerek bulun. Toplamı 7, çarpımı 13 olan iki sayı da var mı? Toplamı 7, çarpımı 12,25 olan?</li><li>İki sayının her biri hangi denklemi sağlar?</li></ul></div>
+            <span class="b-pair">→ Konu 2 ve 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EN BÜYÜK AĞIL</div>
+            <div class="b-text"><p>Uzun bir duvarın kenarında 40 m çitle dikdörtgen bir ağıl çevrilecek. Duvar bir kenarı oluşturuyor.</p>
+                <ul><li>Farklı ölçüler deneyin ve alanı not edin. Hangi ölçüler en büyük alanı verir?</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOLLER</span><span class="b-lab-what">Tepe noktası ve kökler</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Grafikle ve CAS ile kökler" data-toc-k="1" data-toc-short="1 Kökler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">CAS İLE · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Grafikle ve CAS ile kökler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Top, $h(t) = 0$ olduğunda yere düşer. Grafikten $t = -1$ ve $t = 5$ kökleri okunur.
+                Duruma yalnızca $t = 5$ uyar: Top <b>5 saniye</b> sonra yere düşer. $-1$ çözümü parabole aittir, ama $t = 0$'da başlayan atışa ait değildir.</p></div></div>
+            <div class="b-text"><p>$f$ fonksiyonunun bir <b>kökü</b>, $f(x) = 0$ denkleminin bir <b>çözümüdür</b>. Kaç tane olduğu tepe noktası biçiminden bile görülür:
+                Kolları yukarı doğru bir parabolün tepe noktası $x$ ekseninin altındaysa parabol ekseni iki kez keser; üzerindeyse bir kez değer; üstündeyse hiç kesmez.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · İKİNCİ DERECEDEN FONKSİYONLARIN KÖKLERİ</div>
+                <div class="b-text">
+                    <p>$f$'nin kökleri $\Leftrightarrow$ $f(x) = 0$ denkleminin çözümleri $\Leftrightarrow$ grafiğin $x$ eksenini kestiği noktalar.</p>
+                    <p>$f(x) = a(x - r)^2 + k$, $a$ ile $k$'nin işaretleri farklıysa <b>iki</b>, $k = 0$ için <b>tek</b> köke sahiptir; $a$ ile $k$'nin işaretleri aynıysa <b>hiç</b> kökü yoktur.</p>
+                    <p>Tepe noktası biçiminden: $(x - r)^2 = -\tfrac{k}{a}$, yani $-\tfrac{k}{a} \geq 0$ ise $x = r \pm \sqrt{-\tfrac{k}{a}}$.</p>
+                    <p>Grafikten okunan kökler yaklaşık değerlerdir. CAS (<i>solve</i>, <i>zeros</i>) tam hesaplar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Gerçek hayat probleminde:</b> Her çözümü kontrol et. Negatif süreler, uzunluklar ya da adetler çoğu zaman elenir.</p>
+            <p class="b-note"><b>Simetri yardım eder:</b> Kökler tepe noktasına göre simetriktir. $-1$ ve $5$ için tepe noktası $t = 2$'dedir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DİKEY ATIŞ</div>
+        <p class="b-help" style="margin:0 0 12px">$g = 9{,}81\,\tfrac{\text{m}}{\text{s}^2}$ ile hesaplandı: $h(t) = h_0 + v_0\,t - \tfrac{g}{2}\,t^2$. Yere düşme anı pozitif köktür.</p>
+        <div data-widget="wurf"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · TEPE NOKTASI BİÇİMİNDEN</div>
+            <div class="b-text"><p>$f(x) = (x - 3)^2 - 4$'ün köklerini bul.</p></div>
+            <div class="b-sol"><p>$(x - 3)^2 = 4 \Rightarrow x - 3 = \pm 2$.</p>
+                <p><span class="b-res">$x_1 = 1$, $x_2 = 5$</span>, tepe noktası $T(3, -4)$'e göre simetrik.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · KAÇ TANE?</div>
+            <div class="b-text"><p>$g(x) = 2(x + 1)^2 + 3$ ve $h(x) = -(x - 2)^2 + 9$'un kaç kökü vardır?</p></div>
+            <div class="b-sol"><p>$g$: kolları yukarı doğru, tepe noktası eksenin üstünde: <span class="b-res">hiç</span>.</p>
+                <p>$h$: kolları aşağı doğru, tepe noktası eksenin üstünde: <span class="b-res">iki</span>, yani $2 \pm 3$: $-1$ ve $5$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Kökleri bul: a) $(x - 1)^2 - 9$ &nbsp; b) $(x + 2)^2$ &nbsp; c) $-(x - 4)^2 + 1$ &nbsp; d) $(x - 1)^2 + 2$</p></div>
+            <div class="b-sol"><p>a) $-2$ ve $4$ &nbsp; b) yalnızca $-2$ &nbsp; c) $3$ ve $5$ &nbsp; d) yok</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesap yapmadan fonksiyonun kaç kökü olduğunu söyle: a) $3(x - 5)^2 - 1$ &nbsp; b) $-0{,}5x^2 - 2$ &nbsp; c) $-(x + 7)^2 + 0{,}1$</p></div>
+            <div class="b-sol"><p>a) iki &nbsp; b) yok &nbsp; c) iki</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> $f(x) = 0{,}3x^2 - 1{,}2x - 2$'nin köklerini virgülden sonra iki basamağa kadar bul. Önce grafikten oku ve karşılaştır.</p></div>
+            <div class="b-sol"><p>$x_1 \approx -1{,}27$, $x_2 \approx 5{,}27$ (tam olarak: $2 \pm \sqrt{\tfrac{32}{3}}$).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir taş 20 m yükseklikten yatay olarak atılıyor. Yüksekliği $h(t) = 20 - 5t^2$'dir. Ne zaman yere çarpar? Neden yalnızca bir çözüm anlamlıdır?</p></div>
+            <div class="b-sol"><p>$5t^2 = 20 \Rightarrow t = \pm 2$. Yalnızca <span class="b-res">$t = 2$ s</span>, çünkü atış $t = 0$'da başlar.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Grafiğinin kolları aşağı doğru olan ve kökleri $-3$ ile $1$ olan bir ikinci dereceden fonksiyon yaz. Tepe noktası nerededir?</p></div>
+            <div class="b-sol"><p>Örneğin $f(x) = -(x + 3)(x - 1) = -(x + 1)^2 + 4$, tepe noktası $(-1, 4)$. Her negatif katı da uyar; tepe noktası her zaman $x = -1$'dedir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">$f(x) = (x - 3)^2 - 4$'ün büyük kökü nedir?</p><div class="b-sol"><p>$3 + 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = 2(x + 1)^2 + 3$'ün kaç kökü vardır?</p><div class="b-mc"><button>hiç</button><button>bir</button><button>iki</button></div><div class="b-sol"><p>$a > 0$ ve $k > 0$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="Saniye"><p class="b-q-text">$h(t) = 20 - 5t^2$. $h$ ne zaman $0$ olur?</p><div class="b-sol"><p>$t = 2$ s</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Kök formülü ve diskriminant" data-toc-k="2" data-toc-short="2 Formül">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Kök formülü ve durumları ayırmak</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$ax^2 + bx + c = 0$ ($a \neq 0$) denkleminde tam kareye tamamlama bir kez genel olarak yapılırsa her denklem için bir formül elde edilir:
+                $$\left(x + \tfrac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}$$
+                Paydadaki $4a^2$ her zaman pozitiftir; paydaki sayıya <b>diskriminant</b> $\Delta$ denir. $\Delta$ pozitifse karekök alınabilir ve iki çözüm çıkar. Sıfırsa yalnızca bir. Negatifse hiç.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KÖK FORMÜLÜ VE DİSKRİMİNANT</div>
+                <div class="b-text">
+                    <p>$ax^2 + bx + c = 0$ ($a \neq 0$) denkleminin diskriminantı $\Delta = b^2 - 4ac$, çözümleri $$x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$$</p>
+                    <p>$\Delta > 0$: <b>iki</b> farklı çözüm, $\Delta = 0$: <b>tek</b> çözüm (çift katlı kök) $x = -\tfrac{b}{2a}$, $\Delta < 0$: gerçek sayılarda <b>hiç</b> çözüm yok.</p>
+                    <p>$a = 1$ ise formül kısalır: $x^2 + bx + c = 0$ için $\Delta = b^2 - 4c$ ve $x_{1,2} = \dfrac{-b \pm \sqrt{\Delta}}{2}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>“Bir” mi, “tek” mi?</b> Matematikte “denklemin bir çözümü var” demek: en az bir çözümü var. Yalnızca bir tane olduğunu kastediyorsan “tek bir çözüm” ya da “tam bir çözüm” de.</p>
+            <p class="b-note"><b>İşaretler:</b> $x^2 - 2x - 8 = 0$'da $a = 1$, $b = -2$ ve $c = -8$'dir. Yani $-b = +2$ ve $\Delta = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİR PARABOL AİLESİ</div>
+        <p class="b-help" style="margin:0 0 12px">$a$ parametresini değiştir ve iki kökün ne zaman teke, sonra hiçe dönüştüğünü izle. Altında durumların ayrımı yazılıdır.</p>
+        <div data-widget="parabelschar" data-schar="q"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · FORMÜLLE</div>
+            <div class="b-text"><p>$x^2 - 2x - 8 = 0$ ve $3x^2 - 12x + 9 = 0$ denklemlerini çöz.</p></div>
+            <div class="b-sol"><p>$\Delta = 4 + 32 = 36$, $x_{1,2} = \dfrac{2 \pm 6}{2}$: <span class="b-res">$x_1 = 4$, $x_2 = -2$</span>.</p>
+                <p>$\Delta = 144 - 108 = 36$, $x_{1,2} = \dfrac{12 \pm 6}{6}$: <span class="b-res">$x_1 = 3$, $x_2 = 1$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BÜTÜN DURUMLAR</div>
+            <div class="b-text"><p>$x^2 + 4x + c = 0$ denkleminin hangi $c$ değerleri için iki, tek ya da hiç çözümü vardır?</p></div>
+            <div class="b-sol"><p>$\Delta = 16 - 4c$.</p>
+                <p><span class="b-res">$c < 4$: iki · $c = 4$: tek ($x = -2$) · $c > 4$: hiç</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Formülle çöz: a) $x^2 - 7x + 12 = 0$ &nbsp; b) $x^2 + 2x - 15 = 0$ &nbsp; c) $x^2 - 10x + 25 = 0$ &nbsp; d) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>a) $3$ ve $4$ &nbsp; b) $3$ ve $-5$ &nbsp; c) tek çözüm: $5$ &nbsp; d) hiç ($\Delta = 1 - 4 < 0$)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz: a) $2x^2 - 8x + 6 = 0$ &nbsp; b) $0{,}5x^2 + x - 4 = 0$ &nbsp; c) $-x^2 + 6x - 5 = 0$</p></div>
+            <div class="b-sol"><p>a) $x^2 - 4x + 3 = 0$: $1$ ve $3$ &nbsp; b) $x^2 + 2x - 8 = 0$: $2$ ve $-4$ &nbsp; c) $x^2 - 6x + 5 = 0$: $1$ ve $5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$x^2 - 6x + c = 0$ denkleminin hangi $c$ değerleri için a) tek bir çözümü, b) bir çözümü, c) hiç çözümü vardır?</p></div>
+            <div class="b-hint"><p>“Bir çözüm” demek: en az bir çözüm.</p></div>
+            <div class="b-sol"><p>$\Delta = 36 - 4c$. a) $c = 9$ &nbsp; b) $c \leq 9$ &nbsp; c) $c > 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> Bir dikdörtgenin uzunluğu genişliğinden 3 cm fazla ve alanı 40 cm²'dir. Bir denklem kur ve çöz.</p></div>
+            <div class="b-sol"><p>$x(x + 3) = 40 \Rightarrow x^2 + 3x - 40 = 0 \Rightarrow \Delta = 169$, $x_{1,2} = \dfrac{-3 \pm 13}{2}$. Yalnızca $x = 5$ anlamlıdır: <span class="b-res">5 cm'ye 8 cm</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x^2 + tx + 9 = 0$ denkleminin hangi $t$ değerleri için tek bir çözümü vardır? Her durumda bu çözüm nedir?</p></div>
+            <div class="b-sol"><p>$\Delta = t^2 - 36 = 0 \Rightarrow t = \pm 6$. $t = 6$ için $x = -3$, $t = -6$ için $x = 3$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$x^2 - 2x - 8 = 0$ denkleminin büyük çözümü nedir?</p><div class="b-sol"><p>$\tfrac{2 \pm 6}{2}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="c ="><p class="b-q-text">$x^2 + 4x + c = 0$ denkleminin hangi $c$ için tek bir çözümü vardır?</p><div class="b-sol"><p>$\Delta = 16 - 4c = 0$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$x^2 - 3x + 2 = 0$ denkleminin kaç çözümü vardır?</p><div class="b-mc"><button>hiç</button><button>tek</button><button>iki</button></div><div class="b-sol"><p>$\Delta = 9 - 8 > 0$: $1$ ve $2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Hesap makinesiz ve Vieta" data-toc-k="3" data-toc-short="3 Vieta">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">HESAP MAKİNESİZ · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Vieta formülleriyle zihinden çözmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Toplamı 7, çarpımı 12 olan iki sayı: $3$ ve $4$. Bunlar $x^2 - 7x + 12 = 0$ denklemini sağlar, çünkü $(x - 3)(x - 4) = x^2 - 7x + 12$.
+                Yani çözümlerin toplamı ve çarpımı denklemde zaten yazılıdır. Çarpım 12,25 olunca yalnızca bir sayı kalır, $3{,}5$; çarpım 13 olunca hiç kalmaz.</p></div></div>
+            <div class="b-text"><p>Birçok denklem formül olmadan daha hızlı çözülür: Karesiz bir $x$ terimi yoksa karekök alınır. $x$'siz sayı yoksa ortak paranteze alınır.
+                Çözümler tam sayıysa da Vieta ile zihinden bulunur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · VİETA FORMÜLLERİ VE ÖZEL DURUMLAR</div>
+                <div class="b-text">
+                    <p>$ax^2 + bx + c = 0$'ın çözümleri $x_1$ ve $x_2$ ise $x_1 + x_2 = -\tfrac{b}{a}$ ve $x_1 \cdot x_2 = \tfrac{c}{a}$'dır. $a = 1$ için: $x_1 + x_2 = -b$, $x_1 \cdot x_2 = c$, yani $x^2 + bx + c = (x - x_1)(x - x_2)$.</p>
+                    <p><b>Sabit terim yoksa:</b> $x^2 + bx = 0 \Rightarrow x(x + b) = 0 \Rightarrow x = 0$ ya da $x = -b$ (sıfır çarpım özelliği).</p>
+                    <p><b>$x$'li terim yoksa:</b> $m > 0$ için $x^2 = m \Rightarrow x = \pm\sqrt{m}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sağlama olarak Vieta:</b> Her hesaptan sonra kısaca kontrol et: Çözümlerin toplamı $-b$, çarpımı $c$ mi ($a = 1$ için)?</p>
+            <p class="b-note"><b>$x$'e bölme:</b> $x^2 = 5x$, $x$'e bölünürse $x = 5$ olur ve $x = 0$ çözümü kaybolur. Daha iyisi: $x(x - 5) = 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · ZİHİNDEN</div>
+            <div class="b-text"><p>$x^2 + x - 12 = 0$ denklemini Vieta formülleriyle çöz.</p></div>
+            <div class="b-sol"><p>Aranan: çarpım $-12$, toplam $-1$. Bir çarpan negatif: $-4 \cdot 3 = -12$ ve $-4 + 3 = -1$.</p>
+                <p><span class="b-res">$x_1 = -4$, $x_2 = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · TERSTEN</div>
+            <div class="b-text"><p>Çözümleri $2$ ve $-5$ olan bir ikinci dereceden denklem yaz.</p></div>
+            <div class="b-sol"><p>$-b = 2 + (-5) = -3$, yani $b = 3$; $c = 2 \cdot (-5) = -10$.</p>
+                <p><span class="b-res">$x^2 + 3x - 10 = 0$</span>, bu $(x - 2)(x + 5) = 0$ ile aynı anlama gelir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Formül kullanmadan çöz: a) $x^2 - 16 = 0$ &nbsp; b) $2x^2 + 6x = 0$ &nbsp; c) $(x - 2)(x + 7) = 0$ &nbsp; d) $x^2 = 5x$</p></div>
+            <div class="b-sol"><p>a) $\pm 4$ &nbsp; b) $2x(x + 3) = 0$: $0$ ve $-3$ &nbsp; c) $2$ ve $-7$ &nbsp; d) $x(x - 5) = 0$: $0$ ve $5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Vieta ile zihinden çöz: a) $x^2 - 5x + 6 = 0$ &nbsp; b) $x^2 + 6x + 8 = 0$ &nbsp; c) $x^2 - 2x - 15 = 0$ &nbsp; d) $x^2 + 4x - 21 = 0$</p></div>
+            <div class="b-sol"><p>a) $2$, $3$ &nbsp; b) $-2$, $-4$ &nbsp; c) $5$, $-3$ &nbsp; d) $3$, $-7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Çözümleri şunlar olan bir $x^2 + bx + c = 0$ denklemi yaz: a) $1$ ve $6$ &nbsp; b) $-3$ ve $-3$ &nbsp; c) $\tfrac12$ ve $-2$</p></div>
+            <div class="b-sol"><p>a) $x^2 - 7x + 6 = 0$ &nbsp; b) $x^2 + 6x + 9 = 0$ &nbsp; c) $x^2 + 1{,}5x - 1 = 0$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir dikdörtgenin çevresi 34 cm ve alanı 60 cm²'dir. Kenarları ne kadar uzundur? Hesap makinesi kullanmadan çöz.</p></div>
+            <div class="b-hint"><p>$a + b = 17$ ve $a \cdot b = 60$: tam olarak Vieta'nın koşulları.</p></div>
+            <div class="b-sol"><p>$a$ ve $b$, $x^2 - 17x + 60 = 0$ denklemini sağlar: $5 \cdot 12 = 60$ ve $5 + 12 = 17$. <span class="b-res">5 cm ve 12 cm</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$x^2 + bx + 12 = 0$ denkleminin bir çözümü $x_1 = 3$'tür. Kök formülünü kullanmadan ikinci çözümü ve $b$'yi bul.</p></div>
+            <div class="b-sol"><p>$x_1 \cdot x_2 = 12 \Rightarrow x_2 = 4$ ve $b = -(3 + 4) = -7$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">$x^2 + x - 12 = 0$ denkleminin küçük çözümü nedir?</p><div class="b-sol"><p>$-4$ ve $3$</p></div></div>
+        <div class="b-q" data-ans="-10" data-ph="c ="><p class="b-q-text">$x^2 + bx + c = 0$ denkleminin çözümleri $2$ ve $-5$'tir. $c$ kaçtır?</p><div class="b-sol"><p>$c = 2 \cdot (-5)$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">$x^2 = 5x$ denkleminin çözümleri $5$ ve …?</p><div class="b-sol"><p>$x(x - 5) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Ekstremum problemleri" data-toc-k="4" data-toc-short="4 Ekstremumlar">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">4</span>Ekstremum problemleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Duvar kenarındaki ağılda $x$, duvara dik iki kenarın uzunluğu olsun. Üçüncü kenar için $40 - 2x$ metre çit kalır.
+                Alan $A(x) = x(40 - 2x) = -2x^2 + 40x = -2(x - 10)^2 + 200$'dür. Tepe noktası maksimumu ele verir: $x = 10$ m'de alan <b>200 m²</b> ile en büyüktür.</p></div></div>
+            <div class="b-text"><p>Olabildiğince büyük ya da küçük olması gereken büyüklük bir değişkene ikinci dereceden bağlıysa en büyük ya da en küçük değeri <b>tepe noktasındadır</b>.
+                Onu tam kareye tamamlayarak ya da kökler arasındaki orta nokta olarak bulursun.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · EKSTREMUM PROBLEMLERİ</div>
+                <div class="b-text"><ol>
+                    <li>En büyük ya da en küçük olması gereken <b>hedef büyüklüğü</b> adlandır ve bir taslak çiz.</li>
+                    <li><b>Kısıtı</b> yaz ve onunla hedef büyüklüğü tek bir değişkenin fonksiyonu olarak ifade et.</li>
+                    <li>Değişkenin anlamlı <b>aralığını</b> belirt.</li>
+                    <li><b>Tepe noktasını</b> bul: $a < 0$ için maksimum, $a > 0$ için minimumdur.</li>
+                    <li>Sonucu <b>durumla karşılaştır</b> ve bir cevap cümlesi yaz.</li>
+                </ol></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Köklerin ortası:</b> $A(x) = x(40 - 2x)$, $x = 0$ ve $x = 20$ için sıfırdır. Tepe noktası tam ortada, $x = 10$'dadır.</p>
+            <p class="b-note"><b>Türev olmadan:</b> 11. sınıfta her fonksiyon için çalışan bir yöntem öğreneceksin. Paraboller için tepe noktası yeter.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · EN BÜYÜK ALAN</div>
+        <p class="b-help" style="margin:0 0 12px">$x$'i değiştir ve şekli ve grafiği izle. Gri nokta parabolün tepe noktasıdır.</p>
+        <div data-widget="extremwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · EN BÜYÜK ÇARPIM</div>
+            <div class="b-text"><p>İki sayının toplamı 20'dir. Çarpımları ne zaman en büyüktür?</p></div>
+            <div class="b-sol"><p>$P(x) = x(20 - x) = -x^2 + 20x = -(x - 10)^2 + 100$.</p>
+                <p><span class="b-res">İki sayı da 10'dur, çarpım 100'dür.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · EN İYİ FİYAT</div>
+            <div class="b-text"><p>Bir sinema 300 seyirciye 8 €'dan bilet satıyor. Her 0,50 €'luk indirim 30 seyirci daha getiriyor. Hangi fiyat en yüksek geliri getirir?</p></div>
+            <div class="b-sol"><p>$x$ indirimden sonra: $G(x) = (8 - 0{,}5x)(300 + 30x) = -15x^2 + 90x + 2400 = -15(x - 3)^2 + 2535$.</p>
+                <p><span class="b-res">Fiyat 6,50 €, 390 seyirci, gelir 2535 €</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çevresi 24 cm olan hangi dikdörtgenin alanı en büyüktür?</p></div>
+            <div class="b-sol"><p>$A(x) = x(12 - x) = -(x - 6)^2 + 36$: <span class="b-res">kenar uzunluğu 6 cm olan kare</span>, $A = 36$ cm².</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir top dikey olarak yukarı atılıyor: $h(t) = 20t - 5t^2$. Ne zaman en yüksektedir ve o zaman ne kadar yüksektedir?</p></div>
+            <div class="b-sol"><p>Kökler $0$ ve $4$, tepe noktası $t = 2$'de: $h(2) = 20$ m.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>60 cm uzunluğundaki bir telden bir dikdörtgen bükülüyor. Hangi ölçüler için alan en büyüktür? En küçük alan için neden anlamlı bir çözüm olmadığını gerekçelendir.</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - x) = -(x - 15)^2 + 225$: 15 cm × 15 cm'lik kare. Bir kenar 0'a yaklaşınca alan istenildiği kadar küçülür, en küçük gerçek bir dikdörtgen yoktur.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir bisiklet kiralama yeri 60 bisikleti günlüğü 12 €'dan kiralıyor. Fiyattaki her 1 €'luk artış 3 müşteriye mal oluyor. Hangi fiyat en yüksek geliri getirir?</p></div>
+            <div class="b-sol"><p>$G(x) = (12 + x)(60 - 3x) = -3x^2 + 24x + 720 = -3(x - 4)^2 + 768$: <span class="b-res">günlüğü 16 €, 48 bisiklet, 768 €</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Dik kenarları 6 cm ve 8 cm olan bir dik üçgenin içine, iki kenarı dik kenarlar üzerinde, bir köşesi hipotenüs üzerinde olan bir dikdörtgen yerleştiriliyor. Dikdörtgen en fazla ne kadar büyük olabilir?</p></div>
+            <div class="b-hint"><p>Dik kenarları eksenlerin üzerine koy. Hipotenüs o zaman $y = 6 - \tfrac34 x$ doğrusudur.</p></div>
+            <div class="b-sol"><p>$A(x) = x\left(6 - \tfrac34 x\right) = -\tfrac34(x - 4)^2 + 12$: 4 cm × 3 cm'lik dikdörtgen, <span class="b-res">$A = 12$ cm²</span>, tam olarak üçgenin alanının yarısı.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="200" data-ph="m²"><p class="b-q-text">$A(x) = x(40 - 2x)$'in en büyük değeri nedir?</p><div class="b-sol"><p>$-2(x - 10)^2 + 200$</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="Çarpım"><p class="b-q-text">İki sayının toplamı 20'dir. Çarpımları en fazla kaçtır?</p><div class="b-sol"><p>$10 \cdot 10$</p></div></div>
+        <div class="b-q" data-ans="6,5" data-ph="Avro"><p class="b-q-text">Hangi bilet fiyatı 8. örnekteki sinemaya en yüksek geliri getirir?</p><div class="b-sol"><p>$8 - 3 \cdot 0{,}5 = 6{,}50$ €</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesap makinesiz karışık alıştırma: a) $x^2 - 9x + 20 = 0$ &nbsp; b) $4x^2 - 25 = 0$ &nbsp; c) $x^2 + 8x + 16 = 0$ &nbsp; d) $3x^2 - 12x = 0$</p></div>
+            <div class="b-sol"><p>a) $4$, $5$ &nbsp; b) $\pm\tfrac52$ &nbsp; c) $-4$ &nbsp; d) $0$, $4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> $\sqrt{x + 6} = x$ köklü denklemini çöz ve sağlamasını yap.</p></div>
+            <div class="b-sol"><p>Kare almak: $x^2 - x - 6 = 0$, yani $x = 3$ ya da $x = -2$. Sağlama: $\sqrt{9} = 3$ ✓, $\sqrt{4} = 2 \neq -2$. <span class="b-res">$\text{Ç} = \{3\}$</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$y = x^2 - 2x - 3$ parabolü ile $y = x + 1$ doğrusunun kesişim noktalarını hesapla.</p></div>
+            <div class="b-sol"><p>$x^2 - 3x - 4 = 0 \Rightarrow x = 4$ ya da $x = -1$: $K_1(4, 5)$, $K_2(-1, 0)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Yarıçapı 5 cm olan bir çemberin içine bir dikdörtgen çizilecek. $x$ bir kenar ise alan için $A^2 = x^2(100 - x^2)$ olduğunu göster. Hangi $x$ için $A^2$ ve dolayısıyla $A$ en büyüktür?</p></div>
+            <div class="b-hint"><p>Köşegen çaptır. $u = x^2$ koy: $A^2 = u(100 - u)$, $u$'ya göre bir paraboldür.</p></div>
+            <div class="b-sol"><p>Öteki kenar $\sqrt{100 - x^2}$'dir (Pisagor, 3.1. bölüm). $u(100 - u) = -(u - 50)^2 + 2500$, maksimum $u = 50$'de: $x = \sqrt{50} \approx 7{,}07$ cm. En büyük dikdörtgen, $A = 50$ cm² olan bir karedir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: El-Harezmi bir kareyi nasıl tamamladı" data-toc-k="X" data-toc-short="El-Harezmi">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>El-Harezmi bir kareyi nasıl tamamladı</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>825 yılı dolaylarında bilgin Muhammed bin Musa el-Harezmi Bağdat'ta denklemlerle hesap üzerine bir ders kitabı yazdı. Başlığındaki bir sözcükten, <i>el-cebr</i>'den, Türkçedeki <b>cebir</b> sözcüğü (ve Avrupa dillerindeki “algebra”) türedi.
+                En ünlü örneği: “Bir kare ve onun on kökü otuz dokuz eder.” Bugün bunu $x^2 + 10x = 39$ diye yazarız.</p>
+            <p>El-Harezmi bunu bir resimle çözer. Kenarı $x$ olan bir kare çizer ve iki kenarına birer $5 \times x$ dikdörtgen koyar; ikisi birlikte $10x$ eder.
+                Şeklin alanı 39'dur. Köşede $5 \times 5$'lik bir kare eksiktir. O tamamlanınca alanı $39 + 25 = 64$, yani kenarı $8$ olan büyük bir kare oluşur.
+                Böylece $x + 5 = 8$ ve $x = 3$'tür. Tam kareye tamamlama tam olarak budur, yalnızca hesaplanmak yerine çizilmiştir. Negatif çözümleri bilmiyordu.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Muhammed bin Musa el-Harezmi, al-Kitāb al-muḫtaṣar fī ḥisāb al-ǧabr wa-l-muqābala, Bağdat, 825 dolayları.
+            İngilizce baskı: F. Rosen, The Algebra of Mohammed ben Musa, Londra 1831.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>KÖK = ÇÖZÜM</h4><p>$f$'nin kökleri $f(x) = 0$'ın çözümleridir. Gerçek hayat probleminde kontrol et.</p></div>
+        <div><p>$(x - 3)^2 - 4 = 0$: $1$ ve $5$</p></div></div>
+    <div class="b-rueck"><div><h4>KÖK FORMÜLÜ</h4><p>$x_{1,2} = \dfrac{-b \pm \sqrt{\Delta}}{2a}$</p></div>
+        <div><p>$x^2 - 2x - 8 = 0$: $\tfrac{2 \pm 6}{2}$</p></div></div>
+    <div class="b-rueck"><div><h4>DİSKRİMİNANT</h4><p>$\Delta = b^2 - 4ac$: $\Delta > 0$ iki, $\Delta = 0$ tek, $\Delta < 0$ hiç çözüm.</p></div>
+        <div><p>$x^2 + 4x + c$: $\Delta = 16 - 4c$</p></div></div>
+    <div class="b-rueck"><div><h4>VİETA</h4><p>$x_1 + x_2 = -\tfrac{b}{a}$, $x_1 \cdot x_2 = \tfrac{c}{a}$ · ortak paranteze al, karekök al</p></div>
+        <div><p>$x^2 + x - 12 = (x + 4)(x - 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>EKSTREMUM DEĞERLER</h4><p>Hedef fonksiyonu kur, tepe noktasını bul, durumla karşılaştır.</p></div>
+        <div><p>$x(40 - 2x)$: $x = 10$'da maksimum $200$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="-5" data-ph="x ="><p class="b-q-text">$x^2 + 2x - 15 = 0$ denkleminin küçük çözümü nedir?</p><div class="b-sol"><p>$-5 \cdot 3 = -15$, $-5 + 3 = -2$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="c ="><p class="b-q-text">$x^2 - 6x + c = 0$ denkleminin hangi $c$ için tek bir çözümü vardır?</p><div class="b-sol"><p>$\Delta = 36 - 4c = 0$</p></div></div>
+            <div class="b-q" data-ans="36" data-ph="cm²"><p class="b-q-text">Çevresi 24 cm olan bir dikdörtgenin en büyük alanı nedir?</p><div class="b-sol"><p>$6 \times 6$'lık kare</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · CAS İLE</div>
+            <div class="b-q" data-ans="5,27" data-tol="0.01" data-ph="x ="><p class="b-q-text">$0{,}3x^2 - 1{,}2x - 2$'nin büyük kökü nedir?</p><div class="b-sol"><p>$\approx 5{,}27$</p></div></div>
+            <div class="b-q" data-ans="768" data-ph="Avro"><p class="b-q-text">19. alıştırmadaki bisiklet kiralama yerinin en yüksek günlük geliri ne kadardır?</p><div class="b-sol"><p>$-3(x - 4)^2 + 768$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Saniye"><p class="b-q-text">$h(t) = -5t^2 + 20t + 25$ olan top ne zaman yere düşer?</p><div class="b-sol"><p>Kökler $-1$ ve $5$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">PARABOLLER</span><span class="b-lab-what">Tepe noktası, kökler, parametreler</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TOPLAMIN KARESİ</span><span class="b-lab-what">El-Harezmi gibi tam kareye tamamlama</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 9. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+</body>
+</html>
