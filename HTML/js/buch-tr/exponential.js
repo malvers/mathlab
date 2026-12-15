@@ -102,6 +102,8 @@ window.BuchTR && BuchTR.add('exponential', {
         'Skizze: charakteristische Punkte und Asymptoten': 'Taslak: karakteristik noktalar ve asimptotlar',
         'Überleg zuerst selbst: Welche Grundfunktion steckt darin? Wie ist sie verschoben oder gestreckt? Dann Schritt für Schritt aufdecken.':
             'Önce kendin düşün: İçinde hangi temel fonksiyon var? Nasıl ötelenmiş ya da uzatılmış? Sonra adım adım aç.',
+        // wachstumsmodell, expanwendung: the time units of MODELS and APPS (as js/buch-tr/funktionen.js 'Stunden': 'saat' and finanz.js 'Jahre': 'Yıl')
+        'Wochen': 'hafta', 'Minuten': 'dakika', 'Tage': 'gün', 'Jahre': 'Yıl',
         // book tr-22 mathegy11lk-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
