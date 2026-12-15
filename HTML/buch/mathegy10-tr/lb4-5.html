@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 10 · Bölüm 4.5 · Sayı dizileri ve limitler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Açık ve yinelemeli, monotonluk, sınırlar, limit, parametrik biçimde çember. Bölüm 4.5, etkileşimli ders kitabı Matematik · Gymnasium 10: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 4.5 · ÖĞRENME ALANI 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 4.5 · ÖĞRENME ALANI 4 · NİSAN</p>
+            <h1>Sayı dizileri ve limitler</h1>
+            <p class="b-hero-lead">Kibrit çöpü desenleri, yıldan yıla faizler, her adımda yarıya inen bir yol: Sırayla ortaya çıkan sayılar bir <b>sayı dizisi</b> oluşturur.
+                Dizileri açık ve yinelemeli olarak tanımlayacak, artıp artmadıklarını ve sınırlarının olup olmadığını inceleyecek ve analizin en önemli kavramına
+                çok yaklaşacaksın: <b>limite</b>. Son olarak bir $t$ parametresi koca bir çemberi tanımlar.</p>
+            <div class="b-chips"><span class="b-chip">6 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">4 LAB</span><span class="b-chip">ÜST SINIFLARA KÖPRÜ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["1+1/x"]' data-labels='["aₙ = 1 + 1/n"]' data-lat="[4.2]" data-x="-0.3,10.5" data-y="-0.2,2.4" data-hl="1" data-pts="[[1,2],[2,1.5],[3,1.3333],[4,1.25],[5,1.2],[6,1.1667],[7,1.1429],[8,1.125],[9,1.1111],[10,1.1]]" data-xl="n" data-yl="aₙ" data-h="240" data-aria="1 + 1/n dizisinin terimleri 1 limitine yaklaşıyor"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>sayı dizilerini</b> özel fonksiyonlar olarak anlamak ve <b>açık</b> (genel terimle) ve <b>yinelemeli</b> (indirgeme bağıntısıyla) olarak yazmak</li>
+                <li>aritmetik ve geometrik dizileri tanımak</li>
+                <li>dizilerin <b>monotonluğunu</b> ve <b>sınırlılığını</b> incelemek, dizileri elektronik tablo ya da CAS ile üretmek</li>
+                <li>bir dizinin <b>limitini</b> limitin çevresindeki bir şeritle görsel olarak tanımlamak ve çemberin <b>parametrik gösterimini</b> tanımak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="19" data-ph="Sayı"><p class="b-q-text">Nasıl devam eder? 3, 7, 11, 15, …</p><div class="b-sol"><p>Hep 4 eklenir: 19</p></div></div>
+            <div class="b-q" data-ans="162" data-ph="Sayı"><p class="b-q-text">Nasıl devam eder? 2, 6, 18, 54, …</p><div class="b-sol"><p>Hep 3 ile çarpılır: 162</p></div></div>
+            <div class="b-q" data-ans="0,001" data-ph="Sayı"><p class="b-q-text">$\tfrac{1}{1000}$'i ondalık sayı olarak yaz.</p><div class="b-sol"><p>$0{,}001$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Nasıl devam eder? 1, 1, 2, 3, 5, 8, …</p><div class="b-mc"><button>11</button><button>12</button><button>13</button></div><div class="b-sol"><p>Her sayı kendinden önceki iki sayının toplamıdır: $5 + 8 = 13$.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">KİBRİT ÇÖPÜ KARELERİ</div>
+            <div class="b-text"><p>Kibrit çöplerinden bir sıra hâlinde kareler diziliyor: Bir kare için 4 çöp, iki kare için 7, üç kare için 10 çöp gerekiyor.</p>
+                <ul><li>10 kare için kaç çöp, $n$ kare için kaç çöp gerekir?</li><li>Bir sayıdan bir sonrakine nasıl geçilir?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">VE SONRA 31 Mİ?</div>
+            <div class="b-text"><p>Bir çemberin üzerine $n$ nokta koyun ve her noktayı her noktayla birleştirin. Daire en fazla kaç bölgeye ayrılır? $n = 1, 2, 3, 4, 5$ için 1, 2, 4, 8, 16.</p>
+                <ul><li>6 nokta için sayıyı tahmin edin. Sonra çizin ve dikkatle sayın.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span>
+            <a class="b-lab" data-lab="kreisteilung" href="../../kreisteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DAİRENİN BÖLÜNMESİ</span><span class="b-lab-what">1, 2, 4, 8, 16, 31</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">HEP YARISI</div>
+            <div class="b-text"><p>Bir duvarın 2 m önünde duruyorsunuz ve her adımda kalan uzaklığın yarısı kadar ilerliyorsunuz.</p>
+                <ul><li>5 adımdan, 10 adımdan sonra duvardan ne kadar uzaktasınız? Hiç varır mısınız?</li><li>Toplam yolunuz ne kadar uzun?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Sayı dizileri" data-toc-k="1" data-toc-short="1 Diziler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Sayı dizileri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Kibritlerde her yeni kare için 3 çöp eklenir: <b>yinelemeli</b> olarak $a_1 = 4$, $a_{n+1} = a_n + 3$. $n$ kare için başlangıçta bir çöp
+                ve her kare için 3 çöp gerekir: <b>açık</b> olarak $a_n = 3n + 1$, yani 10 kare için 31 çöp. Dairenin bölünmesinde ise 1, 2, 4, 8, 16'dan sonra
+                32 değil 31 gelir: Birkaç terimden bir dizi kesin olarak tahmin edilemez.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SAYI DİZİLERİ</div>
+                <div class="b-text">
+                    <p>Bir <b>sayı dizisi</b>, $n \geq 1$ olan her doğal sayıya bir $a_n$ sayısını, yani $n$. <b>terimi</b> karşılık getirir. Tanım kümesi $\{1, 2, 3, \ldots\}$ olan bir fonksiyondur.</p>
+                    <p><b>Açık:</b> $a_n$, $n$'ye bağlı bir ifade olarak (genel terim). <b>Yinelemeli:</b> ilk terim ve $a_{n+1}$'in $a_n$'den nasıl elde edildiğini veren bir kural (indirgeme bağıntısı).</p>
+                    <p><b>Aritmetik:</b> $a_{n+1} = a_n + d$, yani $a_n = a_1 + (n - 1)d$ · <b>geometrik:</b> $a_{n+1} = q \cdot a_n$, yani $a_n = a_1 \cdot q^{n - 1}$ (ortak çarpan $q$; Türk kitaplarında çoğunlukla $r$)</p>
+                    <p><b>Monoton artan:</b> her $n$ için $a_{n+1} \geq a_n$ (kesin: $>$), azalan da buna göre. <b>Sınırlı:</b> her $n$ için $s \leq a_n \leq S$ olacak biçimde $s$ ve $S$ sayıları vardır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Elektronik tablo:</b> A1'e 1, A2'ye <code>=A1+1</code>, B1'e ilk terim, B2'ye indirgeme bağıntısı, örneğin <code>=B1+3</code>, sonra aşağı doğru çek.</p>
+            <p class="b-note"><b>Monotonluğu kontrol etmek:</b> $a_{n+1} - a_n$ farkını incele. Her $n$ için pozitifse dizi kesin artandır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ALTI DİZİ</div>
+        <p class="b-help" style="margin:0 0 12px">Bir dizi ve terim sayısını seç. Mor: varsa limit.</p>
+        <div data-widget="folge"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · MONOTONLUK VE SINIRLAR</div>
+            <div class="b-text"><p>$a_n = \tfrac{2n - 1}{n}$ dizisini incele.</p></div>
+            <div class="b-sol"><p>Terimler: 1; 1,5; 1,67; 1,75 … Yeniden yazarsak: $a_n = 2 - \tfrac1n$. $n$ büyüdükçe $\tfrac1n$ küçüldüğü için dizi kesin artandır.</p>
+                <p><span class="b-res">$1 \leq a_n < 2$</span>: alt sınır 1 (ilk terim), üst sınır 2.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · YİNELEMELİDEN AÇIĞA</div>
+            <div class="b-text"><p>Açık olarak yaz ve $a_{10}$'u hesapla: a) $a_1 = 5$, $a_{n+1} = a_n + 4$ &nbsp; b) $a_1 = 3$, $a_{n+1} = 2a_n$</p></div>
+            <div class="b-sol"><p>a) $d = 4$ olan aritmetik dizi: $a_n = 5 + (n - 1) \cdot 4 = 4n + 1$, $a_{10} = 41$.</p>
+                <p>b) $q = 2$ olan geometrik dizi: <span class="b-res">$a_n = 3 \cdot 2^{n - 1}$, $a_{10} = 1536$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İlk beş terimi hesapla: a) $a_n = n^2 - 1$ &nbsp; b) $a_n = (-1)^n \cdot n$ &nbsp; c) $a_1 = 2$, $a_{n+1} = 3a_n - 1$</p></div>
+            <div class="b-sol"><p>a) 0, 3, 8, 15, 24 &nbsp; b) −1, 2, −3, 4, −5 &nbsp; c) 2, 5, 14, 41, 122</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Aritmetik mi, geometrik mi, yoksa hiçbiri mi? Mümkünse açık bir formül yaz. a) 7, 12, 17, 22 &nbsp; b) 80, 40, 20, 10 &nbsp; c) 1, 4, 9, 16</p></div>
+            <div class="b-sol"><p>a) aritmetik, $a_n = 5n + 2$ &nbsp; b) geometrik, $a_n = 80 \cdot 0{,}5^{n - 1}$ &nbsp; c) hiçbiri, ama açık olarak $a_n = n^2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Monotonluğu ve sınırları incele: a) $a_n = 3 - \tfrac2n$ &nbsp; b) $a_n = 0{,}8^n$ &nbsp; c) $a_n = (-1)^n$</p></div>
+            <div class="b-sol"><p>a) kesin artan, $1 \leq a_n < 3$ &nbsp; b) kesin azalan, $0 < a_n \leq 0{,}8$ &nbsp; c) monoton değil, $-1$ ve $1$ ile sınırlı</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>1000 € %3 faizle değerlendiriliyor ve her yılın sonunda 100 € ekleniyor. Bakiyeler dizisini yinelemeli olarak yaz ve ilk üç yılı bir elektronik tabloyla hesapla.</p></div>
+            <div class="b-sol"><p>$K_0 = 1000$, $K_{n+1} = 1{,}03 \cdot K_n + 100$ (hücre: <code>=B2*1,03+100</code>): 1130,00 €; 1263,90 €; 1401,82 €</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Dairenin bölünmesi: $n$ noktada bölgelerin olası en büyük sayısı $a_n = 1 + \binom{n}{2} + \binom{n}{4}$'tür. Formülü $n = 1$'den 6'ya kadar kontrol et ve $a_7$'yi hesapla. Bundan dizileri tahmin etmek hakkında ne öğrenilir?</p></div>
+            <div class="b-sol"><p>1, 2, 4, 8, 16, 31 ve $a_7 = 1 + 21 + 35 = 57$. İlk beş terim $2^{n - 1}$'e de uyar, ama altıncısı uymaz. Bir sanı ispatlanmalıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="41" data-ph="a₁₀ ="><p class="b-q-text">$a_n = 4n + 1$. $a_{10}$'u hesapla.</p><div class="b-sol"><p>$41$</p></div></div>
+        <div class="b-q" data-ans="24" data-ph="a₄ ="><p class="b-q-text">$a_n = 3 \cdot 2^{n - 1}$. $a_4$'ü hesapla.</p><div class="b-sol"><p>$3 \cdot 8 = 24$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$a_n = 3 - \tfrac2n$ dizisi nasıl davranır?</p><div class="b-mc"><button>kesin artan</button><button>kesin azalan</button><button>monoton değil</button></div><div class="b-sol"><p>Gittikçe daha az çıkarılır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Limit ve parametrik gösterim" data-toc-k="2" data-toc-short="2 Limit">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Limit ve parametrik gösterim</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Duvarın önünde $n$ adımdan sonra $d_n = 2 \cdot 0{,}5^n$ metre uzaklık kalır: 5 adımdan sonra 6,25 cm, 10 adımdan sonra yaklaşık 2 mm. Asla varılmaz,
+                ama duvara önceden verilen her uzaklıktan daha fazla yaklaşılır. “Dizinin <b>limiti</b> 0'dır” denince tam olarak bu kastedilir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · LİMİT</div>
+                <div class="b-text">
+                    <p>Ne kadar dar olursa olsun her $g - \varepsilon < y < g + \varepsilon$ şeridinde bir $n_0$ indisinden sonraki <b>bütün</b> terimler bulunuyorsa dizinin <b>limiti</b> $g$'dir.
+                        $\lim\limits_{n \to \infty} a_n = g$ yazılır ve diziye <b>yakınsak</b> denir. Limiti olmayan dizilere ıraksak denir.</p>
+                    <p>Önemli limitler: $\tfrac1n \to 0$ ve $-1 < q < 1$ için $q^n \to 0$. Limiti 0 olan diziye <b>sıfıra giden dizi</b> denir.</p>
+                    <p><b>Çemberin parametrik gösterimi:</b> $0 \leq t < 2\pi$ olmak üzere $x = r\cos t$, $y = r\sin t$. $t$ parametresinin her değeri çemberin bir noktasını verir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Limit ve sınır:</b> Limiti olan bir dizi her zaman sınırlıdır. Ama bir sınır henüz limit değildir: $\tfrac1n$'nin alt sınırı $-7$, limiti 0'dır; $(-1)^n$ ise sınırlıdır ama hiç limiti yoktur.</p>
+            <p class="b-note"><b>İleri bakış:</b> 11. sınıfta limit, bir eğrinin bir noktadaki eğiminin hesaplandığı araca dönüşür.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · LİMİTİN ÇEVRESİNDEKİ ŞERİT</div>
+        <p class="b-help" style="margin:0 0 12px">Şeridi daralt. Yeşil terimler içeride, kırmızılar dışarıdadır. Turuncu çizgi $n_0$'ı gösterir.</p>
+        <div data-widget="epsilonschlauch"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · HANGİ TERİMDEN İTİBAREN?</div>
+            <div class="b-text"><p>$a_n = \tfrac{n + 1}{n}$ dizisinin limiti 1'dir. Hangi $n$'den itibaren terimler 1'den $0{,}01$'den daha az farklıdır?</p></div>
+            <div class="b-sol"><p>$\left|\tfrac{n + 1}{n} - 1\right| = \tfrac1n < 0{,}01 \iff n > 100$.</p>
+                <p><span class="b-res">$n_0 = 101$'den itibaren</span>. $\varepsilon = 0{,}001$ için $n_0 = 1001$ olurdu; her $\varepsilon$ için bir tane vardır.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · ÖTELENMİŞ BİR ÇEMBER</div>
+            <div class="b-text"><p>Merkezi $M(2, 1)$ ve yarıçapı 3 olan çemberin parametrik gösterimini yaz. $t = \tfrac{\pi}{2}$'ye hangi nokta karşılık gelir?</p></div>
+            <div class="b-sol"><p>$x = 2 + 3\cos t$, $y = 1 + 3\sin t$.</p>
+                <p>$t = \tfrac{\pi}{2}$: <span class="b-res">$(2, 4)$</span>, çemberin en üst noktası.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PARAMETRİK BİÇİMDE ÇEMBER</div>
+        <div data-widget="kreisparameter"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Limiti tahmin et: a) $\tfrac{1}{n^2}$ &nbsp; b) $5 + \tfrac1n$ &nbsp; c) $\tfrac{3n + 1}{n}$ &nbsp; d) $0{,}5^n$ &nbsp; e) $2^n$</p></div>
+            <div class="b-sol"><p>a) 0 &nbsp; b) 5 &nbsp; c) $3 + \tfrac1n \to 3$ &nbsp; d) 0 &nbsp; e) limit yok, dizi her sınırı aşar</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi $n$'den itibaren $\left|\tfrac{n + 1}{n} - 1\right| < 0{,}001$ olur?</p></div>
+            <div class="b-sol"><p>$\tfrac1n < 0{,}001 \iff n > 1000$, yani $n_0 = 1001$'den itibaren.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$a_n = 2 - 0{,}8^n$. Hangi $n$'den itibaren terimler 2 limitinden $0{,}01$'den daha az farklıdır?</p></div>
+            <div class="b-hint"><p>$0{,}8^n < 0{,}01$ eşitsizliğini 4.2. bölümdeki logaritmayla çöz.</p></div>
+            <div class="b-sol"><p>$n > \tfrac{\log 0{,}01}{\log 0{,}8} \approx 20{,}6$, yani $n_0 = 21$'den itibaren.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Merkezi orijin ve yarıçapı 5 olan çemberin parametrik gösterimini yaz ve $t = 0$, $t = \tfrac{\pi}{2}$ ve $t = \tfrac{\pi}{3}$'e ait noktaları hesapla.</p></div>
+            <div class="b-sol"><p>$x = 5\cos t$, $y = 5\sin t$: $(5, 0)$, $(0, 5)$, $(2{,}5;\ 4{,}33)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir koşucu (10 m/s), bir kaplumbağanın (1 m/s) 100 m gerisinden başlıyor. O, kaplumbağanın başlangıç noktasına varana kadar kaplumbağa 10 m ileridedir; oraya varana kadar 1 m ileride, ve böyle sürer gider. Koşucunun onu yakalayana kadar aldığı yol ne kadardır? Bir denklemle kontrol et.</p></div>
+            <div class="b-sol"><p>$100 + 10 + 1 + 0{,}1 + \ldots = 111{,}11\ldots$ m, yani $111\tfrac19$ m. Denklem: $10t = 100 + t \Rightarrow t = \tfrac{100}{9} \approx 11{,}11$ s, yol $\tfrac{1000}{9} \approx 111{,}11$ m. Sonsuz sayıda ara yol, ama sonlu bir toplam.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="g ="><p class="b-q-text">$a_n = \tfrac{3n + 1}{n}$ dizisinin limiti kaçtır?</p><div class="b-sol"><p>$3 + \tfrac1n \to 3$</p></div></div>
+        <div class="b-q" data-ans="101" data-ph="n₀ ="><p class="b-q-text">$a_n = \tfrac{n + 1}{n}$, $\varepsilon = 0{,}01$. Hangi $n$'den itibaren bütün terimler şeridin içindedir?</p><div class="b-sol"><p>$n > 100$: $n_0 = 101$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Hangi $q$ değerleri için $q^n$ sıfıra giden bir dizidir?</p><div class="b-mc"><button>$q > 1$ için</button><button>$-1 < q < 1$ için</button><button>yalnızca $q = 0$ için</button></div><div class="b-sol"><p>O zaman $|q|^n$ istenildiği kadar küçülür.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Fibonacci dizisini ($a_1 = a_2 = 1$, $a_{n+2} = a_{n+1} + a_n$) $a_{10}$'a kadar ve $\tfrac{a_{10}}{a_9}$ bölümünü hesapla.</p></div>
+            <div class="b-sol"><p>1, 1, 2, 3, 5, 8, 13, 21, 34, 55. $\tfrac{55}{34} \approx 1{,}618$, neredeyse altın oran $\tfrac{1 + \sqrt5}{2} \approx 1{,}618$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> Üstel büyümeyi hangi tür dizi tanımlar? $0 < k < 1$ olmak üzere $B_n = S - (S - B_0) \cdot (1 - k)^n$ sınırlı büyümesinin limiti nedir?</p></div>
+            <div class="b-sol"><p>Geometrik bir dizi. Sınırlı büyümede $(1 - k)^n$ sıfıra giden bir dizidir, yani $B_n \to S$: Sınır, limittir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\sqrt3$ için Heron yöntemi: $a_1 = 2$, $a_{n+1} = \tfrac12\left(a_n + \tfrac{3}{a_n}\right)$. $a_2$'den $a_4$'e kadar hesapla ve $\sqrt3$ ile karşılaştır.</p></div>
+            <div class="b-sol"><p>$a_2 = 1{,}75$, $a_3 \approx 1{,}732143$, $a_4 \approx 1{,}7320508$. $\sqrt3 \approx 1{,}7320508$: $a_4$ bile virgülden sonra yedi basamağa kadar tutar.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Kısmi toplamlar dizisi $s_n = 1 + \tfrac12 + \tfrac14 + \ldots + \tfrac{1}{2^{n - 1}}$, $s_n = 2 - \tfrac{1}{2^{n - 1}}$ biçiminde yazılabilir. Limiti nedir? Hangi $n$'den itibaren $s_n > 1{,}999$ olur?</p></div>
+            <div class="b-sol"><p>Limit 2. $\tfrac{1}{2^{n - 1}} < 0{,}001 \iff 2^{n - 1} > 1000 \iff n - 1 \geq 10$: $n = 11$'den itibaren.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Aşil ve kaplumbağa" data-toc-k="X" data-toc-short="Zenon">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">FELSEFE VE MATEMATİK</span></div>
+    <h2>Aşil ve kaplumbağa</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Yunan filozof Elealı Zenon, MÖ 5. yüzyılda iki bin yıldan uzun süre tartışılan bir bilmece kurdu: Hızlı Aşil, önde başlayan yavaş bir
+                kaplumbağayı asla yakalayamaz. Çünkü onun bulunduğu yere vardığında kaplumbağa çoktan biraz ilerlemiştir; bu böyle sürer gider,
+                sonsuz kez.</p>
+            <p>Aristoteles bu argümanı aktardı ve ona karşı çıktı. Diziler ve limitler matematiği yanılgının nerede olduğunu açıklar: Sonsuz sayıda ara yol
+                toplamda <b>sonlu</b> bir uzunluğa sahip olabilir. Alıştırma 10'da bu, $100 + 10 + 1 + \ldots = 111\tfrac19$ metredir ve ara süreler toplam $11\tfrac19$ saniye eder.
+                Ondan sonra Aşil öndedir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Aristoteles: “Fizik”, VI. kitap, 9. bölüm (239b); “Aşil” argümanı orada aktarılır ve çürütülür.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DİZİLER</h4><p>Açık: $a_n$ bir ifade olarak; yinelemeli: ilk terim ve kural.</p></div>
+        <div><p>Kibrit çöpleri: $a_n = 3n + 1$, $a_{n+1} = a_n + 3$</p></div></div>
+    <div class="b-rueck"><div><h4>ARİTMETİK VE GEOMETRİK</h4><p>$a_n = a_1 + (n - 1)d$; $a_n = a_1 \cdot q^{n - 1}$</p></div>
+        <div><p>$a_1 = 3$, $q = 2$: $a_{10} = 1536$</p></div></div>
+    <div class="b-rueck"><div><h4>MONOTONLUK VE SINIRLAR</h4><p>$a_{n+1} - a_n$ farkını incele. Sınırlar $s \leq a_n \leq S$.</p></div>
+        <div><p>$2 - \tfrac1n$: artan, $1 \leq a_n < 2$</p></div></div>
+    <div class="b-rueck"><div><h4>LİMİT</h4><p>Her $\varepsilon > 0$ için bir $n_0$'dan itibaren bütün terimler $g$'nin çevresindeki $\varepsilon$ şeridindedir.</p></div>
+        <div><p>$\tfrac{n + 1}{n} \to 1$, $\varepsilon = 0{,}01$ için $n_0 = 101$'den itibaren</p></div></div>
+    <div class="b-rueck"><div><h4>PARAMETRİK GÖSTERİM</h4><p>Çember: $x = r\cos t$, $y = r\sin t$, merkez kadar ötelenmiş.</p></div>
+        <div><p>$M(2, 1)$, $r = 3$: $x = 2 + 3\cos t$, $y = 1 + 3\sin t$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="102" data-ph="a₂₀ ="><p class="b-q-text">7, 12, 17, 22, … $a_{20}$'yi hesapla.</p><div class="b-sol"><p>$a_n = 5n + 2$, $a_{20} = 102$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="g ="><p class="b-q-text">$5 + \tfrac1n$ dizisinin limiti kaçtır?</p><div class="b-sol"><p>$5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$a_1 = 3$, $a_{n+1} = 2a_n$. Bu dizi nasıl verilmiştir?</p><div class="b-mc"><button>açık olarak</button><button>yinelemeli olarak</button><button>limit olarak</button></div><div class="b-sol"><p>Her terim bir öncekinden elde edilir.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="21" data-ph="n₀ ="><p class="b-q-text">$a_n = 2 - 0{,}8^n$, $\varepsilon = 0{,}01$. Hangi $n$'den itibaren bütün terimler şeridin içindedir?</p><div class="b-sol"><p>$n > 20{,}6$: $n_0 = 21$</p></div></div>
+            <div class="b-q" data-ans="1401,82" data-tol="0.01" data-ph="Avro"><p class="b-q-text">$K_0 = 1000$, $K_{n+1} = 1{,}03 \cdot K_n + 100$. $K_3$'ü hesapla (virgülden sonra iki basamak).</p><div class="b-sol"><p>1130,00 → 1263,90 → 1401,82</p></div></div>
+            <div class="b-q" data-ans="111,11" data-tol="0.01" data-ph="Metre"><p class="b-q-text">$100 + 10 + 1 + 0{,}1 + \ldots$: Bu sonsuz toplamın değeri nedir (virgülden sonra iki basamak)?</p><div class="b-sol"><p>$111{,}11\ldots = \tfrac{1000}{9}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fibonacci" href="../../fibonacci.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FIBONACCI</span><span class="b-lab-what">Yineleme ve altın oran</span></span></a>
+        <a class="b-lab" data-lab="collatz" href="../../collatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">COLLATZ</span><span class="b-lab-what">Esrarengiz bir yinelemeli dizi</span></span></a>
+        <a class="b-lab" data-lab="kreisteilung" href="../../tours/kreisteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TUR: VE SONRA 31</span><span class="b-lab-what">Dairenin bölünmesinde canlı bir tur</span></span></a>
+        <a class="b-lab" data-lab="lissajous" href="../../lissajous.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">LISSAJOUS</span><span class="b-lab-what">Parametrik biçimde eğriler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 10. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 4.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-folgen.js"></script>
+<script src="../../js/buch-tr/folgen.js"></script>
+</body>
+</html>
