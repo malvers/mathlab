@@ -20,7 +20,7 @@ window.BuchTR && BuchTR.add('os8', {
         '€ pro kWh': 'kWh başına €', 'Carsharing': 'Araç paylaşımı', 'Kilometer': 'kilometre', '€ pro km': 'km başına €',
         'Zahlenschloss': 'Şifreli kilit', '1. Ring': '1. halka', '2. Ring': '2. halka', '3. Ring': '3. halka', 'Kombinationen': 'kombinasyon',
         'Menü': 'Menü', 'Vorspeise': 'Başlangıç', 'Hauptgericht': 'Ana yemek', 'Nachtisch': 'Tatlı', 'Menüs': 'menü',
-        'Outfit': 'Kıyafet', 'T-Shirt': 'Tişört', 'Hose': 'Pantolon', 'Schuhe': 'Ayakkabı', 'Outfits': 'kıyafet',
+        'Outfit': 'Kıyafet', 'T-Shirt': 'Tişört', 'Hose': 'Pantolon', 'Schuhe': 'Ayakkabı', 'Outfits': 'kıyafet kombini',
         // book tr-17 mathe8-tr:
         // termwertos8 (Term = cebirsel ifade, Termwert = ifadenin değeri, gleichwertig = denk; the sentences with "Für $x = …$" are rules below)
         'Termpaar': 'İfade çifti', 'Einsetzen: $x$': 'Yerine koy: $x$',
@@ -64,6 +64,12 @@ window.BuchTR && BuchTR.add('os8', {
             'Yanal yüzey bir dikdörtgendir: genişliği taban çemberinin çevresi, yüksekliği silindirin yüksekliği kadardır.',
         'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':
             'Eğik görünümde taban dairesi basık bir elipse dönüşür. Görünmeyen çizgiler kesik çizgiyle çizilir.',
+        // zaehlenos8 (Zählprinzip = çarpma yoluyla sayma as mathegy8-tr, Anordnung = sıralama, Möglichkeit = seçenek; 'Art' as gy5; the examples are tr0 words)
+        'Anordnungen': 'Sıralamalar', 'Zählprinzip': 'Çarpma yoluyla sayma', 'Art': 'Tür', 'Anzahl der Personen $n$': 'Kişi sayısı $n$',
+        '1. Ring: Möglichkeiten': '1. halka: seçenek sayısı', '2. Ring: Möglichkeiten': '2. halka: seçenek sayısı', '3. Ring: Möglichkeiten': '3. halka: seçenek sayısı',
+        'Vorspeise: Möglichkeiten': 'Başlangıç: seçenek sayısı', 'Hauptgericht: Möglichkeiten': 'Ana yemek: seçenek sayısı', 'Nachtisch: Möglichkeiten': 'Tatlı: seçenek sayısı',
+        'T-Shirt: Möglichkeiten': 'Tişört: seçenek sayısı', 'Hose: Möglichkeiten': 'Pantolon: seçenek sayısı', 'Schuhe: Möglichkeiten': 'Ayakkabı: seçenek sayısı',
+        'Das sind zu viele, um sie alle aufzuschreiben. Bei 4 Personen sind es noch 24.': 'Hepsini yazmak için bunlar çok fazla. 4 kişide henüz 24 tanedir.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -116,6 +122,13 @@ window.BuchTR && BuchTR.add('os8', {
         ['$V = A_G \\cdot h$', '$V = G \\cdot h$'], ['$A_G = \\pi \\cdot r^2$', '$G = \\pi \\cdot r^2$'], ['$A_M = 2\\pi \\cdot r \\cdot h$', '$A_y = 2\\pi \\cdot r \\cdot h$'],
         ['$O = 2 A_G + A_M$', '$A = 2 G + A_y$'], ['$m = \\varrho \\cdot V$', '$m = d \\cdot V$'],
         ['Masse (Holz, $', 'Kütle (ahşap, $'], ['Masse (Aluminium, $', 'Kütle (alüminyum, $'], ['Masse (Stahl, $', 'Kütle (çelik, $'],
+        // zaehlenos8
+        ['Die Wahrscheinlichkeit, dass eine zufällige Sitzordnung genau die alphabetische ist: $', 'Rastgele bir oturma düzeninin tam olarak alfabetik olma olasılığı: $'],
+        ['Vorspeise: ', 'Başlangıç: '], ['Hauptgericht: ', 'Ana yemek: '], ['Nachtisch: ', 'Tatlı: '], ['T-Shirt: ', 'Tişört: '], ['Hose: ', 'Pantolon: '], ['Schuhe: ', 'Ayakkabı: '],
+        ['$ Kombinationen', '$ kombinasyon'], ['$ Menüs', '$ menü'], ['$ Outfits', '$ kıyafet kombini'],
+        ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
+            'Birinci adımdaki her seçim için ikinci adımın bütün seçenekleri, bu kombinasyonların her biri için de üçüncü adımın bütün seçenekleri vardır: Sayılar çarpılır.'],
+        [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Kombinasyonu tahmin eden kişi, ilk denemede şu olasılıkla tutturur: $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -148,5 +161,9 @@ window.BuchTR && BuchTR.add('os8', {
         // zylinderos8: the picture's label
         [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) cm und der Höhe ([\d,]+) cm/g,
             (m, k, r, h) => 'Yarıçapı ' + r + ' cm, yüksekliği ' + h + ' cm olan ' + (k === 'Hohlzylinder' ? 'içi boş silindir' : 'dik dairesel silindir')],
+        // zaehlenos8: "3 Personen auf 3 Plätzen: …" and the rings of the lock in the summary line "1. Ring: 10 · 2. Ring: 10 · …"
+        [/(\d+) Personen auf (\d+) Plätzen: Für den ersten Platz gibt es (\d+) Möglichkeiten, für den zweiten noch (\d+), und so weiter bis zum letzten Platz\./g,
+            '$1 kişi, $2 yer: Birinci yer için $3 seçenek, ikinci yer için $4 seçenek kalır ve son yere kadar böyle devam eder.'],
+        [/([123])\. Ring: /g, '$1. halka: '],
     ]
 });
