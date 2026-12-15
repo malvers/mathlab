@@ -155,7 +155,7 @@ window.BuchTR && BuchTR.add('gy8', {
         // streckung8 (homoteti): the centre is O (German Z) in the drawing, and the lengths of the table are written |OA|, |A'B'| as Turkish
         // ortaokul books write the length of a segment (sözlük mathegy6-tr: [AB] segment, |AB| length); tied to the picture and the table of the widget
         [/^<svg[^>]*aria-label="Zentrische Streckung des Dreiecks[\s\S]*$/, s => s.replace(/(<text class="g-pt"[^>]*>)Z(<\/text>)/g, '$1O$2')],
-        [/^[\s\S]*<th>Original<\/th><th>Bild<\/th><th>Verhältnis<\/th>[\s\S]*$/, s => s.replace(/\\overline\{([A-Z]+)\}/g, (m, p) => '|' + p.replace(/^Z/, 'O') + '|')],
+        [/^[\s\S]*<th>Original<\/th><th>Bild<\/th><th>(?:Verhältnis|\u0003\d+\u0004)<\/th>[\s\S]*$/, s => s.replace(/\\overline\{([A-Z]+)\}/g, (m, p) => '|' + p.replace(/^Z/, 'O') + '|')],
         // book tr-12 mathegy8-tr:
         // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
         // (toplam, fark, çarpım, bölüm, üslü ifade; the parts toplanan, eksilen / çıkan, çarpan, bölünen / bölen, taban / üs)
@@ -214,7 +214,8 @@ window.BuchTR && BuchTR.add('gy8', {
         [/(Eine <b>Vergrößerung<\/b>|<b>Eine Verkleinerung<\/b>): Jede Strecke wird \$([^$]*)\$-mal so lang, die Fläche \$k\^2 = ([^$]*)\$-mal so groß\./g,
             (m, w, a, b) => /Vergr/.test(w) ? '<b>Büyütme</b>: Her doğru parçası $' + a + '$ katına, alan $k^2 = ' + b + '$ katına çıkar.'
                 : '<b>Küçültme</b>: Her doğru parçası $' + a + '$ katına, alan $k^2 = ' + b + '$ katına iner.'],
-        [/<th>Original<\/th><th>Bild<\/th><th>Verhältnis<\/th>/g, '<th>Asıl şekil</th><th>Görüntü</th><th>Oran</th>'],
+        // (on pages that load geometrie its word "Verhältnis" → "Oran" has parked the third head cell before the rules run)
+        [/<th>Original<\/th><th>Bild<\/th><th>(?:Verhältnis|\u0003\d+\u0004)<\/th>/g, '<th>Asıl şekil</th><th>Görüntü</th><th>Oran</th>'],
         [/<td>Winkel bei \$A\$<\/td>/g, () => "<td>$A$'daki açı</td>"], [/<td>gleich<\/td>/g, '<td>aynı</td>'], [/<tr><td>Fläche<\/td>/g, '<tr><td>Alan</td>'],
         // aehnlich8: the table (klein, mittel, groß; the head "Seiten­verhältnis" has a soft hyphen) and the verdict with k
         [/<th>klein<\/th><th>mittel<\/th><th>groß<\/th>/g, '<th>küçük</th><th>orta</th><th>büyük</th>'],
