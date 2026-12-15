@@ -77,6 +77,8 @@ window.BuchTR && BuchTR.add('os5', {
         'Punkt vor Strich': 'Çarpma ve bölme önce', 'Punkt vor Strich, von links nach rechts': 'Çarpma ve bölme önce, soldan sağa',
         'von links nach rechts': 'Soldan sağa', 'die letzte Rechnung': 'Son işlem', 'Ergebnis': 'Sonuç',
         'Durch 0 kann man nicht teilen.': 'Sıfıra bölünemez.',
+        // MOTIF (bandos5): the three motifs
+        'Fahne': 'Bayrak', 'Schlüssel': 'Anahtar', 'Blume': 'Çiçek',
         // book tr-14 mathe5-tr:
         // titelbildos5 (the cover of OS 5)
         'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
@@ -147,6 +149,10 @@ window.BuchTR && BuchTR.add('os5', {
         'Die Zahlen zeigen, wie ein Spielwürfel beschriftet wäre: Gegenüberliegende Flächen haben dieselbe Farbe und ergeben zusammen 7.':
             'Sayılar bir oyun zarının nasıl numaralanacağını gösterir: Karşılıklı yüzler aynı renktedir ve toplamları 7 eder.',
         'Ein Würfel hat 6 Flächen, also besteht jedes Würfelnetz aus 6 Quadraten.': 'Bir küpün 6 yüzü vardır, yani her küp açınımı 6 kareden oluşur.',
+        // bandos5: şerit süslemeler (motif, öteleme, yansıma; "Bewegung" is gy5's word "Dönüşüm")
+        'Motiv': 'Motif', 'Verschieben': 'Ötele', 'Spiegeln, senkrechte Achsen': 'Yansıt, dikey eksenler', 'Spiegeln, waagerechte Achse': 'Yansıt, yatay eksen',
+        'Verschiebungspfeil': 'Öteleme oku',
+        'Alle Motive sind deckungsgleich: gleiche Form, gleiche Größe.': 'Bütün motifler eştir: aynı biçim, aynı büyüklük.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -302,6 +308,12 @@ window.BuchTR && BuchTR.add('os5', {
         [/<p>Wähle 6 Quadrate aus(?:, es fehlen noch (\d+))?\.<\/p>/, (m, k) => '<p>6 kare seç' + (k ? '; ' + k + ' kare daha eksik' : '') + '.</p>'],
         [/Das sind (\d+) Quadrate\. Ein Würfel hat nur 6 Flächen\./, 'Bunlar $1 kare. Bir küpün yalnızca 6 yüzü vardır.'],
         [/Gefunden: (\d+) von 11 verschiedenen Würfelnetzen\./, 'Bulunan: 11 farklı küp açınımından $1 tanesi.'],
+        // bandos5: the sentence under the band (a label that starts with <b> is no whole label for the engine)
+        [/<b>Verschiebung:<\/b> Jedes Motiv entsteht aus dem vorigen durch dieselbe Verschiebung nach rechts, um eine Kästchenbreite\. Alle Motive zeigen in dieselbe Richtung\./, '<b>Öteleme:</b> Her motif, bir öncekinden aynı ötelemeyle, bir kare genişliği kadar sağa kaydırılarak oluşur. Bütün motifler aynı yöne bakar.'],
+        [/<b>Spiegelung an senkrechten Achsen:<\/b> Jedes Motiv ist das Spiegelbild seines Nachbarn\. Die grünen Linien sind die Spiegelachsen\. Jedes zweite Motiv ist umgeklappt\./, '<b>Dikey eksenlere göre yansıma:</b> Her motif, komşusunun yansımasıdır. Yeşil çizgiler simetri eksenleridir. Her ikinci motif ters çevrilmiştir.'],
+        [/<b>Spiegelung an einer waagerechten Achse:<\/b> Die untere Reihe ist das Spiegelbild der oberen\. Oben und unten ist vertauscht, links und rechts nicht\./, '<b>Yatay bir eksene göre yansıma:</b> Alttaki sıra, üsttekinin yansımasıdır. Üst ile alt yer değiştirmiştir, sol ile sağ değiştirmemiştir.'],
+        // bandos5: the aria label with the motif
+        [/^Bandornament aus dem Motiv (Fahne|Schlüssel|Blume)$/, (m, k) => ({ 'Fahne': 'Bayrak', 'Schlüssel': 'Anahtar', 'Blume': 'Çiçek' })[k] + ' motifinden şerit süsleme'],
     ]
 });
 })();
