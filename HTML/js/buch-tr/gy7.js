@@ -96,6 +96,14 @@ window.BuchTR && BuchTR.add('gy7', {
         'In welchen Teil des Bildes gehört sie? Tippe auf einen Knopf oder ins Bild.': 'Resmin hangi bölümüne ait? Bir düğmeye ya da resme dokun.',
         'Die <b>ganzen</b> Zahlen $\\mathbb{Z}$ und die <b>gebrochenen</b> Zahlen $\\mathbb{Q}^+$ überlappen sich. Im Überlapp liegen die <b>natürlichen</b> Zahlen $\\mathbb{N}$. Alles zusammen liegt in den <b>rationalen</b> Zahlen $\\mathbb{Q}$.':
             '<b>Tam</b> sayılar $\\mathbb{Z}$ ile <b>kesirli</b> sayılar $\\mathbb{Q}^+$ kesişir. Ortak bölgede <b>doğal</b> sayılar $\\mathbb{N}$ bulunur. Hepsi birlikte <b>rasyonel</b> sayılar $\\mathbb{Q}$ içindedir.',
+        // vorzeichen7 (Potenz = üslü ifade, MEB; the switch "Potenzen" is a rule: analysis.js has the word "Potenzen" = Kuvvetler)
+        'Multiplizieren': 'Çarpma', 'Muster': 'Örüntü', 'erster Faktor': 'birinci çarpan', 'Nächste Zeile': 'Sonraki satır',
+        'positiv': 'pozitif', 'negativ': 'negatif', 'Die Ergebnisse auf der Zahlengeraden': 'Sayı doğrusunda sonuçlar',
+        'Wie geht das Muster weiter? Überlege, bevor du die nächste Zeile aufdeckst.': 'Örüntü nasıl devam ediyor? Sonraki satırı açmadan önce düşün.',
+        'Plus mal minus ergibt minus.': 'Artı çarpı eksi, eksi eder.', 'Minus mal minus ergibt plus. Minus mal plus ergibt minus.': 'Eksi çarpı eksi, artı eder. Eksi çarpı artı, eksi eder.',
+        'Gerader Exponent: positiv. Ungerader Exponent: negativ. Denn je zwei Minuszeichen heben sich auf.': 'Üs çift: pozitif. Üs tek: negatif. Çünkü her iki eksi işareti birbirini götürür.',
+        'Vorsicht: $-2^2 = -(2 \\cdot 2) = -4$, aber $(-2)^2 = 4$. Die Klammer entscheidet.': 'Dikkat: $-2^2 = -(2 \\cdot 2) = -4$, ama $(-2)^2 = 4$. Parantez belirler.',
+        'Start': 'Başlangıç',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -187,6 +195,10 @@ window.BuchTR && BuchTR.add('gy7', {
         [/SCHRITT (\d+) VON (\d+)/g, 'ADIM $1 / $2'],
         // zahlbereiche7: "Richtig: 3 von 5" (as zahlen.js)
         [/Richtig: (\d+) von (\d+)/g, 'Doğru: $2 denemeden $1'],
+        // vorzeichen7: the switch "Potenzen" (üslü ifadeler, MEB), the pattern sentence
+        [/(data-v="potenz">)(?:Potenzen|\u0003\d+\u0004)(?=<\/button>)/g, '$1Üslü ifadeler'],
+        [/Von Zeile zu Zeile wird das Ergebnis um 3 (kleiner|größer)\. Damit das Muster weitergeht, muss \$([^$]+)\$ sein\./g,
+            (m, w, f) => 'Satırdan satıra sonuç 3 ' + (w === 'kleiner' ? 'azalıyor' : 'artıyor') + '. Örüntünün devam etmesi için $' + f + '$ olmalıdır.'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
