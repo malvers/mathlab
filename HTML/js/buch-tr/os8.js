@@ -52,6 +52,18 @@ window.BuchTR && BuchTR.add('os8', {
         'Hilfslinien ein/aus': 'Yardımcı çizgiler açık/kapalı', 'Zweiter Ring ein/aus': 'İkinci halka açık/kapalı', 'Anzahl der Blätter $n$': 'Yaprak sayısı $n$',
         'Bei 6 Blättern passt alles genau: Der Radius lässt sich sechsmal auf der Kreislinie abtragen. Jeder Bogen um einen der Punkte geht durch den Mittelpunkt und die beiden Nachbarpunkte. Die Blätter berühren sich gerade.':
             'Altı yaprakta her şey tam oturur: Yarıçap çember üzerinde altı kez işaretlenebilir. Noktalardan birinin çevresindeki her yay merkezden ve iki komşu noktadan geçer. Yapraklar birbirine tam değer.',
+        // zylinderos8 (Kreiszylinder = dik dairesel silindir, Hohlzylinder = içi boş silindir, Mantel = yanal yüzey; the letters A_G, A_M, O, u, ϱ →
+        // G, A_y, A, Ç, d as the pages (sözlük mathegy6-tr, mathegy7-tr), phrases below; 'Körper', 'Darstellung', 'Schrägbild', 'Netz', 'Größe',
+        // 'Volumen', 'Radius $r$', 'Höhe $h$' repeat the words of gy5 … gy8 letter for letter: modules this page does not load)
+        'Kreiszylinder': 'Dik dairesel silindir', 'Hohlzylinder': 'İçi boş silindir', 'Körper': 'Cisim', 'Schrägbild': 'Eğik görünüm', 'Netz': 'Açınım',
+        'Material': 'Malzeme', 'Radius $r$': 'Yarıçap $r$', 'Innenradius $r_i$': 'İç yarıçap $r_i$', 'Höhe $h$': 'Yükseklik $h$',
+        'Mantel': 'Yanal yüzey', 'u = 2πr': 'Ç = 2πr', 'Größe': 'Büyüklük', 'Formel und Wert': 'Formül ve değer',
+        'Grundfläche (Kreisring)': 'Taban alanı (daire halkası)', 'Außenmantel': 'Dış yanal yüzey', 'Innenmantel': 'İç yanal yüzey',
+        'Grundfläche': 'Taban alanı', 'Oberfläche': 'Yüzey alanı', 'Volumen': 'Hacim',
+        'Der Mantel ist ein Rechteck: so breit wie der Umfang des Grundkreises, so hoch wie der Zylinder.':
+            'Yanal yüzey bir dikdörtgendir: genişliği taban çemberinin çevresi, yüksekliği silindirin yüksekliği kadardır.',
+        'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':
+            'Eğik görünümde taban dairesi basık bir elipse dönüşür. Görünmeyen çizgiler kesik çizgiyle çizilir.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -98,6 +110,12 @@ window.BuchTR && BuchTR.add('os8', {
             'Her yaprak, merkezden çember üzerindeki bir noktaya uzanan ve yarıçapı $r$ olan iki çember yayından oluşur. '],
         ['Weil jedes Blatt $60^\\circ$ breit ist, bleiben bei weniger als 6 Blättern Lücken.', 'Her yaprak $60^\\circ$ genişliğinde olduğu için 6\'dan az yaprakta boşluklar kalır.'],
         ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', 'Her yaprak $60^\\circ$ genişliğinde olduğu için 6\'dan fazla yaprakta yapraklar üst üste biner.'],
+        // zylinderos8: the formulas of the table with the Turkish letters, the mass row
+        ['$A_G = \\pi \\cdot (r^2 - r_i^2)$', '$G = \\pi \\cdot (r^2 - r_i^2)$'], ['$A_{M} = 2\\pi \\cdot r \\cdot h$', '$A_{y} = 2\\pi \\cdot r \\cdot h$'],
+        ['$A_{Mi} = 2\\pi \\cdot r_i \\cdot h$', '$A_{yi} = 2\\pi \\cdot r_i \\cdot h$'], ['$O = 2 A_G + A_M + A_{Mi}$', '$A = 2 G + A_y + A_{yi}$'],
+        ['$V = A_G \\cdot h$', '$V = G \\cdot h$'], ['$A_G = \\pi \\cdot r^2$', '$G = \\pi \\cdot r^2$'], ['$A_M = 2\\pi \\cdot r \\cdot h$', '$A_y = 2\\pi \\cdot r \\cdot h$'],
+        ['$O = 2 A_G + A_M$', '$A = 2 G + A_y$'], ['$m = \\varrho \\cdot V$', '$m = d \\cdot V$'],
+        ['Masse (Holz, $', 'Kütle (ahşap, $'], ['Masse (Aluminium, $', 'Kütle (alüminyum, $'], ['Masse (Stahl, $', 'Kütle (çelik, $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -127,5 +145,8 @@ window.BuchTR && BuchTR.add('os8', {
         // rosetteos8: the label of the picture and "Die Punkte teilen den Kreis in 5 gleiche Teile von je $72^\circ$. "
         [/Rosette mit (\d+) Blättern, mit dem Zirkel konstruiert/g, 'Pergelle çizilmiş $1 yapraklı rozet'],
         [/Die Punkte teilen den Kreis in (\d+) gleiche Teile von je \$([^$]+)\$\. /g, (m, n, a) => 'Noktalar çemberi her biri $' + a + '$ olan ' + n + ' eş parçaya böler. '],
+        // zylinderos8: the picture's label
+        [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) cm und der Höhe ([\d,]+) cm/g,
+            (m, k, r, h) => 'Yarıçapı ' + r + ' cm, yüksekliği ' + h + ' cm olan ' + (k === 'Hohlzylinder' ? 'içi boş silindir' : 'dik dairesel silindir')],
     ]
 });
