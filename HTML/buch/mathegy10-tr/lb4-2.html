@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 10 · Bölüm 4.2 · Logaritma fonksiyonları ve üstel denklemler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Grafik ve özellikler, üstel denklemler, ikiye katlanma süresi ve yarı ömür. Bölüm 4.2, etkileşimli ders kitabı Matematik · Gymnasium 10: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 4.2 · ÖĞRENME ALANI 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 4.2 · ÖĞRENME ALANI 4 · MART</p>
+            <h1>Logaritma fonksiyonları ve üstel denklemler</h1>
+            <p class="b-hero-lead">Desibel cinsinden ses şiddeti, Richter ölçeğinde depremler, bir buluntunun yaşı: Büyüklüklerin 10'un pek çok kuvvetine yayıldığı yerde logaritma yardım eder.
+                <b>Logaritma fonksiyonlarını</b> ve özelliklerini tanıyacak, büyüme ve azalmada ortaya çıkan <b>üstel denklemleri</b>
+                sonunda deneme yapmadan çözeceksin.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">3 LAB</span><span class="b-chip">DOĞA BİLİMLERİ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["log2(x)","log10(x)","log(x)/log(0.5)"]' data-labels='["log₂ x","log x","log₀,₅ x"]' data-lat="[5.4,6.6,5.6]" data-x="-0.6,8" data-y="-3.2,3.4" data-h="240" data-aria="Üç logaritma fonksiyonu: 2, 10 ve 0,5 tabanında"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>logaritma fonksiyonlarının</b> grafiğini ve özelliklerini tanımlamak: tanım kümesi, kök, asimptot, monotonluk</li>
+                <li><b>üstel fonksiyonla</b> ilişkiyi kullanmak ve parametrelerin etkisini tanımak</li>
+                <li><b>üstel denklemleri</b> logaritma alarak çözmek</li>
+                <li><b>ikiye katlanma süresini</b> ve <b>yarı ömrü</b> hesaplamak ve çözümleri bağlama göre kontrol etmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="Sayı"><p class="b-q-text">$\log_2 8$ değerini hesapla.</p><div class="b-sol"><p>$2^3 = 8$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="Sayı"><p class="b-q-text">$\log 1$ değerini hesapla.</p><div class="b-sol"><p>$10^0 = 1$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$2^x = 16$ denklemini çöz.</p><div class="b-sol"><p>$x = 4$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Hangi fonksiyon $y = 2^x$ fonksiyonunun tersidir?</p><div class="b-mc"><button>$y = \log_2 x$</button><button>$y = x^2$</button><button>$y = \sqrt{x}$</button></div><div class="b-sol"><p>Logaritma üs almayı tersine çevirir.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">GÜRÜLTÜ NE KADAR GÜRÜLTÜDÜR?</div>
+            <div class="b-text"><p>Bir konuşma yaklaşık 60 dB, bir hilti (pnömatik kırıcı) 90 dB. Ama kırıcının ses şiddeti bir buçuk katı değil, bin katıdır.</p>
+                <ul><li>Desibel ölçeğinin nasıl kurulduğunu araştırın. 10 dB fazlası ne demektir?</li><li>Neden alışılmış bir ölçek kullanılmaz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">YANSITILMIŞ GRAFİK</div>
+            <div class="b-text"><p>$-3 \leq x \leq 3$ için $y = 2^x$ fonksiyonunun grafiğini çizin ve onu $y = x$ doğrusuna göre yansıtın.</p>
+                <ul><li>Yansımadan noktalar okuyun. Bu hangi fonksiyondur? Eksenleri nerede keser, nerede biter?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">NE ZAMAN İKİ KATI OLUR?</div>
+            <div class="b-text"><p>Bir birikime yıllık %2, %3 ya da %6 faiz işletiliyor.</p>
+                <ul><li>Her durumda kaç yıl sonra iki katına çıkar? Hesap makinesiyle deneyin.</li><li>72'yi faiz oranına bölün. Ne dikkatinizi çekiyor?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÜSLÜ İFADE LABORATUVARI</span><span class="b-lab-what">Üslerle büyüme</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Logaritma fonksiyonları" data-toc-k="1" data-toc-short="1 Fonksiyonlar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Logaritma fonksiyonları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$y = 2^x$ grafiği $y = x$'e göre yansıtılınca $(0, 1)$ noktası $(1, 0)$, $(1, 2)$ noktası $(2, 1)$, $(3, 8)$ noktası $(8, 3)$ olur.
+                $y = 0$ yatay asimptotu $x = 0$ düşey asimptotuna dönüşür. Yansıma, $y = \log_2 x$ fonksiyonunun grafiğidir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · LOGARİTMA FONKSİYONLARI</div>
+                <div class="b-text">
+                    <p>$f(x) = \log_a x$ ($a > 0$, $a \neq 1$) fonksiyonu $y = a^x$ fonksiyonunun tersidir. Yalnızca $x > 0$ için tanımlıdır ve her gerçek değeri alır.</p>
+                    <p>Kök $x = 1$, $(a, 1)$ noktası; $y$ ekseni düşey <b>asimptottur</b>. $a > 1$ için $f$ kesin artan, $0 < a < 1$ için kesin azalandır.</p>
+                    <p>$\log_{1/a} x = -\log_a x$: $a$ ve $\tfrac1a$ tabanlı grafikler $x$ eksenine göre birbirinin simetriğidir.</p>
+                    <p>$f(x) = \log_a(x - d) + e$ için tanım kümesi $x > d$, asimptot $x = d$'dir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Yavaş ama sınırsız:</b> $\log_2 x$, 20'ye ancak bir milyonu aşınca ulaşır. Yine de bir noktada her sayıdan büyük olur.</p>
+            <p class="b-note"><b>Logaritmik ölçekler:</b> desibel, Richter ölçeği, pH değeri, yıldızların parlaklığı. Ölçekte bir adım, sabit bir <b>çarpan</b> demektir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · LOGARİTMA FONKSİYONU</div>
+        <p class="b-help" style="margin:0 0 12px">Tabanı ve ötelemeyi değiştir. Öteleme yokken, $y = x$'e göre yansıma olan üstel fonksiyonu da kesikli çizgiyle görürsün.</p>
+        <div data-widget="logfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÖZELLİKLERİ BULMAK</div>
+            <div class="b-text"><p>$f(x) = \log_2(x + 3) - 1$ fonksiyonunu incele.</p></div>
+            <div class="b-sol"><p>Tanım kümesi $x > -3$, asimptot $x = -3$. Kök: $\log_2(x + 3) = 1 \Rightarrow x + 3 = 2 \Rightarrow x = -1$.</p>
+                <p>$y$ ekseni: $f(0) = \log_2 3 - 1 \approx 0{,}58$. <span class="b-res">Kesin artan, kök $-1$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · DESİBEL</div>
+            <div class="b-text"><p>Ses düzeyi $L = 10 \cdot \log\tfrac{I}{I_0}$ dB'dir; burada $I_0$ duyulabilen en düşük şiddettir. Şiddet iki katına çıkınca düzey ne kadar artar?</p></div>
+            <div class="b-sol"><p>$10 \cdot \log\tfrac{2I}{I_0} = 10 \cdot \log 2 + 10 \cdot \log\tfrac{I}{I_0}$.</p>
+                <p>Önceden ne kadar gürültülü olursa olsun düzey <span class="b-res">$10 \cdot \log 2 \approx 3$ dB</span> artar.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$x = \tfrac14, \tfrac12, 1, 2, 4, 8$ için $y = \log_2 x$ fonksiyonunun değer tablosunu yap ve grafiğini çiz.</p></div>
+            <div class="b-sol"><p>$-2$, $-1$, $0$, $1$, $2$, $3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Tanım kümesini, kökü ve asimptotu yaz: a) $\log_3 x$ &nbsp; b) $\log(x - 2)$ &nbsp; c) $\log_2 x + 1$ &nbsp; d) $\log_{0{,}5} x$</p></div>
+            <div class="b-sol"><p>a) $x > 0$, $1$, $x = 0$ &nbsp; b) $x > 2$, $3$, $x = 2$ &nbsp; c) $x > 0$, $\tfrac12$, $x = 0$ &nbsp; d) $x > 0$, $1$, $x = 0$, azalan</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Taban değiştirerek $\log_{0{,}5} x = -\log_2 x$ olduğunu göster. Bu, grafikler için ne anlama gelir?</p></div>
+            <div class="b-sol"><p>$\log_{0{,}5} x = \tfrac{\log x}{\log 0{,}5} = \tfrac{\log x}{-\log 2} = -\log_2 x$. Grafikler $x$ eksenine göre birbirinin simetriğidir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir konuşma 60 dB, bir kırıcı 90 dB. Kırıcıda şiddet kaç kat büyüktür? Her biri 70 dB olan iki çim biçme makinesi aynı anda çalışıyor. Ses düzeyi ne olur?</p></div>
+            <div class="b-sol"><p>30 dB fazla: $10^{30/10} = 10^3$, yani bin kat. İki kat şiddet: $70 + 3 = 73$ dB, 140 dB değil.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Hangi $x$ değerleri için $\log_2 x > 10$ olur? Hangi $x$ için $\log_2 x = 20$ olur? Bu, logaritma fonksiyonunun büyümesi hakkında ne söyler?</p></div>
+            <div class="b-sol"><p>$x > 2^{10} = 1024$. $x = 2^{20} = 1.048.576$ için $\log_2 x = 20$. Fonksiyon son derece yavaş ama sınırsız büyür.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = \log(x - 2)$ fonksiyonunun kökü nerededir?</p><div class="b-sol"><p>$x - 2 = 1$, yani $x = 3$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">$f(x) = \log_2(x + 3) - 1$ fonksiyonunun kökü nerededir?</p><div class="b-sol"><p>$x + 3 = 2$, yani $x = -1$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = \log_a x$ hangi $x$ değerleri için tanımlıdır?</p><div class="b-mc"><button>bütün gerçek $x$ için</button><button>$x > 0$ için</button><button>$x \geq 1$ için</button></div><div class="b-sol"><p>Yalnızca pozitif sayıların logaritması vardır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Üstel denklemler" data-toc-k="2" data-toc-short="2 Denklemler">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Üstel denklemler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>2000 € %3 faizle duruyor. Ne zaman 3000 € olur? $2000 \cdot 1{,}03^t = 3000$'den $1{,}03^t = 1{,}5$, yani $t = \tfrac{\log 1{,}5}{\log 1{,}03} \approx 13{,}7$ çıkar.
+                Faiz yılda bir kez eklendiği için hedefe <b>14 yıl</b> sonra ulaşılır. 1.1. bölümde deneme gerektiren şey artık bir hesaptır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÜSTEL DENKLEMLERİ ÇÖZMEK</div>
+                <div class="b-text">
+                    <p><b>1.</b> Üslü ifadeyi bir tarafta yalnız bırak: $b^x = c$. <b>2.</b> Logaritma al: $x = \log_b c = \dfrac{\log c}{\log b}$. <b>3.</b> Sağlamayı ve bağlamı kontrol et.</p>
+                    <p>İki tarafta da üslü ifadeler varsa iki tarafın da logaritması alınır ve logaritma kurallarıyla $x$'e göre çözülür.</p>
+                    <p>$B(t) = B_0 \cdot q^t$ için <b>ikiye katlanma süresi</b>: $T_2 = \dfrac{\log 2}{\log q}$ · <b>yarı ömür</b>: $T_{1/2} = \dfrac{\log 0{,}5}{\log q}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>72 kuralı:</b> $\%p$ büyümede bir miktar yaklaşık $\tfrac{72}{p}$ adımda iki katına çıkar. Fazlası 5. bölümde.</p>
+            <p class="b-note"><b>Anlamlı yuvarlama:</b> Faiz yalnızca yılda bir eklenirse yukarı yuvarlanır. Sürekli bir bozunmada $9{,}3$ saat de olabilir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · HEDEFE NE ZAMAN ULAŞILIR?</div>
+        <p class="b-help" style="margin:0 0 12px">Bir durum seç ve hedef değeri sürükle. Denklem adım adım logaritmayla çözülür.</p>
+        <div data-widget="expanwendung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ÖNCE DÜZENLEMEK</div>
+            <div class="b-text"><p>$5 \cdot 2^x - 3 = 37$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>$5 \cdot 2^x = 40 \Rightarrow 2^x = 8$.</p>
+                <p><span class="b-res">$x = \log_2 8 = 3$</span>. Sağlama: $5 \cdot 8 - 3 = 37$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · RADYOKARBON YÖNTEMİ</div>
+            <div class="b-text"><p>Bir ahşap buluntuda başlangıçtaki karbon-14'ün yalnızca %30'u kalmış. Yarı ömür 5730 yıl. Ahşap kaç yaşındadır?</p></div>
+            <div class="b-sol"><p>$0{,}5^{t/5730} = 0{,}3 \Rightarrow \tfrac{t}{5730} = \tfrac{\log 0{,}3}{\log 0{,}5} \approx 1{,}737$.</p>
+                <p><span class="b-res">$t \approx 9950$ yıl</span>, yani yaklaşık 10.000 yıl.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesap makinesi kullanmadan çöz: a) $3^x = 81$ &nbsp; b) $10^x = 0{,}001$ &nbsp; c) $2^{x - 1} = 32$ &nbsp; d) $4^x = 8$</p></div>
+            <div class="b-hint"><p>d)'de iki tarafı da 2'nin kuvveti olarak yaz.</p></div>
+            <div class="b-sol"><p>a) $4$ &nbsp; b) $-3$ &nbsp; c) $x - 1 = 5$, $x = 6$ &nbsp; d) $2^{2x} = 2^3$, $x = 1{,}5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesap makinesiyle çöz: a) $7^x = 100$ &nbsp; b) $3 \cdot 1{,}2^x = 15$ &nbsp; c) $500 \cdot 0{,}9^x = 100$</p></div>
+            <div class="b-sol"><p>a) $x \approx 2{,}367$ &nbsp; b) $1{,}2^x = 5$, $x \approx 8{,}827$ &nbsp; c) $0{,}9^x = 0{,}2$, $x \approx 15{,}28$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Yıllık %2, %5 ve %7 büyümede ikiye katlanma süresini hesapla ve $\tfrac{72}{p}$ kuralıyla karşılaştır.</p></div>
+            <div class="b-sol"><p>$\tfrac{\log 2}{\log 1{,}02} \approx 35{,}0$, $\;14{,}2$, $\;10{,}2$ yıl. Kural: 36, 14,4 ve 10,3. Küçük faiz oranlarında çok iyi uyar.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Vücut, bir ilacın etken maddesinin (400 mg) her saat %20'sini parçalıyor. Ne zaman vücutta 50 mg'dan az kalır? Yarı ömür ne kadardır?</p></div>
+            <div class="b-sol"><p>$400 \cdot 0{,}8^t = 50 \Rightarrow 0{,}8^t = 0{,}125 \Rightarrow t \approx 9{,}3$ saat. Yarı ömür $\tfrac{\log 0{,}5}{\log 0{,}8} \approx 3{,}1$ saat.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>A bakteri kültürü $1000 \cdot 1{,}5^t$, B kültürü $5000 \cdot 1{,}2^t$ kuralına göre büyüyor ($t$ saat). İkisi ne zaman eşit büyüklükte olur?</p></div>
+            <div class="b-sol"><p>$1000 \cdot 1{,}5^t = 5000 \cdot 1{,}2^t \Rightarrow \left(\tfrac{1{,}5}{1{,}2}\right)^t = 5 \Rightarrow 1{,}25^t = 5 \Rightarrow t = \tfrac{\log 5}{\log 1{,}25} \approx 7{,}2$ saat</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">$2^{x - 1} = 32$ denklemini çöz.</p><div class="b-sol"><p>$x - 1 = 5$, $x = 6$</p></div></div>
+        <div class="b-q" data-ans="14,21" data-tol="0.01" data-ph="Yıl"><p class="b-q-text">Yıllık %5'te ikiye katlanma süresi (virgülden sonra iki basamak)?</p><div class="b-sol"><p>$\tfrac{\log 2}{\log 1{,}05} \approx 14{,}21$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$3 \cdot 1{,}2^x = 15$ denkleminde ilk adım nedir?</p><div class="b-mc"><button>hemen logaritma almak</button><button>3'e bölmek</button><button>$x$'i ortak paranteze almak</button></div><div class="b-sol"><p>Önce üslü ifadeyi yalnız bırak: $1{,}2^x = 5$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>pH değeri $\text{pH} = -\log c$'dir; burada $c$, mol/L cinsinden hidrojen iyonu derişimidir. pH 3'teki $c$, pH 5'tekinin kaç katıdır?</p></div>
+            <div class="b-sol"><p>$10^{-3} \div 10^{-5} = 100$: yüz kat daha asidik.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> 7,8 milyarlık dünya nüfusunun yılda %1 büyüdüğünü varsayalım. Ne zaman 10 milyar olurdu?</p></div>
+            <div class="b-sol"><p>$7{,}8 \cdot 1{,}01^t = 10 \Rightarrow t = \tfrac{\log(10/7{,}8)}{\log 1{,}01} \approx 25$ yıl.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$2^x = 3^{x - 1}$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>$x\log 2 = (x - 1)\log 3 \Rightarrow x(\log 3 - \log 2) = \log 3 \Rightarrow x = \tfrac{\log 3}{\log 1{,}5} \approx 2{,}71$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Basitleştirilmiş olarak bir depremin büyüklüğü (magnitüdü) $M = \log\tfrac{A}{A_0}$'dır; $A$ sismografın sapmasıdır. Magnitüd 7'deki sapma, magnitüd 5'tekinin kaç katıdır? Açığa çıkan enerji her magnitüd basamağında yaklaşık $10^{1{,}5}$ çarpanıyla artar. Bu kaç kat daha fazla enerji eder?</p></div>
+            <div class="b-sol"><p>Sapma: $10^2 = 100$ kat. Enerji: $\left(10^{1{,}5}\right)^2 = 10^3$, yani yaklaşık 1000 kat.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Richter ölçeği" data-toc-k="X" data-toc-short="Richter">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">JEOFİZİK</span></div>
+    <h2>Richter ölçeği</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1930'ların başında Pasadena'daki sismoloji laboratuvarında Güney Kaliforniya'daki bütün depremler bir katalogda toplanacaktı. O zamana kadar depremler yalnızca
+                sonuçlarına göre tanımlanıyordu, örneğin “camlar şıngırdar” ya da “evler çöker”. Sismolog Charles F. Richter, sismografların ölçüm eğrilerinden okunabilecek bir sayı istiyordu.</p>
+            <p>Sorun şuydu: Sapmalar minicikten devasaya, 10'un pek çok kuvvetine yayılıyordu. Richter bu yüzden en büyük sapmanın <b>logaritmasını</b> aldı.
+                “Magnitüd” adını meslektaşı Harry O. Wood önerdi. Richter ölçeği 1935'te yayımladı. Bugün sismologlar geliştirilmiş magnitüdler kullanıyor,
+                ama ilke aynı kaldı: bir basamak fazlası, on kat büyük bir sapma demektir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Charles F. Richter: “An Instrumental Earthquake Magnitude Scale”, Bulletin of the Seismological Society of America 25 (1935), Nr. 1, s. 1–32.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>LOGARİTMA FONKSİYONU</h4><p>$f(x) = \log_a x$: yalnızca $x > 0$ için, kök 1, asimptot $x = 0$.</p></div>
+        <div><p>$\log_2 x$: $(1, 0)$, $(2, 1)$, $(8, 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>MONOTONLUK VE PARAMETRELER</h4><p>$a > 1$ artan, $0 < a < 1$ azalan. $\log_a(x - d) + e$: asimptot $x = d$.</p></div>
+        <div><p>$\log_2(x + 3) - 1$: kök $-1$</p></div></div>
+    <div class="b-rueck"><div><h4>ÜSTEL DENKLEM</h4><p>Üslü ifadeyi yalnız bırak, logaritma al: $b^x = c \Rightarrow x = \tfrac{\log c}{\log b}$.</p></div>
+        <div><p>$3 \cdot 1{,}2^x = 15$: $x \approx 8{,}83$</p></div></div>
+    <div class="b-rueck"><div><h4>İKİYE KATLAMA VE YARILAMA</h4><p>$T_2 = \tfrac{\log 2}{\log q}$, $T_{1/2} = \tfrac{\log 0{,}5}{\log q}$</p></div>
+        <div><p>%5: $T_2 \approx 14{,}2$ yıl</p></div></div>
+    <div class="b-rueck"><div><h4>LOGARİTMİK ÖLÇEKLER</h4><p>Ölçekte bir adım sabit bir çarpandır.</p></div>
+        <div><p>+3 dB: iki kat şiddet · +1 magnitüd: on kat sapma</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="-2" data-ph="Sayı"><p class="b-q-text">$\log_2 \tfrac14$ değerini hesapla.</p><div class="b-sol"><p>$2^{-2} = \tfrac14$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = \log(x - 2)$ fonksiyonunun asimptotu hangisidir?</p><div class="b-mc"><button>$y = 0$</button><button>$x = 0$</button><button>$x = 2$</button></div><div class="b-sol"><p>2 birim sağa ötelenmiş.</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="x ="><p class="b-q-text">$4^x = 8$ denklemini çöz.</p><div class="b-sol"><p>$2^{2x} = 2^3$, $x = 1{,}5$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="2,367" data-tol="0.001" data-ph="x ="><p class="b-q-text">$7^x = 100$ denklemini çöz (virgülden sonra üç basamak).</p><div class="b-sol"><p>$\tfrac{2}{\log 7} \approx 2{,}367$</p></div></div>
+            <div class="b-q" data-ans="9953" data-tol="5" data-ph="Yıl"><p class="b-q-text">C-14'ün %30'u kalmış, yarı ömür 5730 yıl. Buluntu kaç yaşında (tam yıl)?</p><div class="b-sol"><p>$5730 \cdot \tfrac{\log 0{,}3}{\log 0{,}5} \approx 9953$ yıl</p></div></div>
+            <div class="b-q" data-ans="7,21" data-tol="0.01" data-ph="Saat"><p class="b-q-text">$1000 \cdot 1{,}5^t = 5000 \cdot 1{,}2^t$. $t$'yi hesapla (virgülden sonra iki basamak).</p><div class="b-sol"><p>$\tfrac{\log 5}{\log 1{,}25} \approx 7{,}21$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ÜSLÜ İFADE LABORATUVARI</span><span class="b-lab-what">Üsler ve büyüme</span></span></a>
+        <a class="b-lab" href="../mathe11-tr/lb3-6.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KİTAP BGY 11 · LOGARİTMA</span><span class="b-lab-what">Daha çok üstel denklem</span></span></a>
+        <a class="b-lab" href="../mathe11-tr/lb3-2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KİTAP BGY 11 · BÜYÜME</span><span class="b-lab-what">Büyüme ve azalma</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 10. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 4.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-tr/exponential.js"></script>
+</body>
+</html>

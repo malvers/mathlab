@@ -658,7 +658,34 @@ Terms the book adds go here.
 
 ## mathegy10-tr (GY 10, block tr-20)
 
-Terms the book adds go here.
+Set by Sinan (tr-20, 15.12.2026). Grade 10 compared with the 10th grade of the Anadolu lisesi on the start page; upper-secondary notation of
+section 1 (`\cdot`, (2, 5), (1,5; 2), [a, b], $T$ / $G$, `\log` for `\lg`, %30). No German chapter equals a published Turkish one, the terms of
+tr-1, tr-2, tr-6, tr-9 and mathegy6/7/8/9-tr were reused. **tr0 owner of folgen, komplex, trigonometrie** (mathe9, mathe10, pruefung load
+trigonometrie): its tr0 translates the helpers outside the widgets (Geo, MESS of messkurve, CASES of dreieckloeser with KKK/KAK/AKA/KKA, the unit
+rule `$ h</b>` → `$ sa</b>`, min → dk, Jahre → yıl); folgen tr0 the sequences SEQ/LIM and `\lg` → `\log`; komplex has no helpers. The widget
+strings of trigonometrie, exponential (wachstumsmodell, logfunktion, rechenschieber, verkettung, expanwendung, funktionsklassen, skizze), spiele
+(spielstreuung, fairesspiel), folgen and komplex are in the tr-20 blocks (exponential has no tr0 owner: its module helpers APPS, CLASSES, SK, MODELS
+are in tr-20 too). Other books loading these widgets should reuse them, not write a second Turkish.
+
+| What | German book | Turkish edition |
+|---|---|---|
+| growth | linear, exponentiell, beschränkt, logistisch; rekursiv / explizit; Bestand $B_n$, Schranke $S$ | doğrusal, üstel, sınırlı, lojistik; **yinelemeli** (bir önceki değerden) / **açık** (doğrudan formülle); miktar $B_n$, sınır $S$ (letters stay); büyüme çarpanı $q$, büyüme sabiti $k$ |
+| doubling time · half-life | $T_D$, $T_H$ | ikiye katlanma süresi **$T_2$** · yarı ömür **$T_{1/2}$** |
+| population in an example | $E(t)$ (Einwohner) | $N(t)$ (nüfus) |
+| sine | $a \cdot \sin(b(x - c)) + d$, Mittellage, Mittellinie, Gradmaß / Bogenmaß | the same parameter form as mathe11-tr and the widget `sinus`; Mittellage and Mittellinie both **orta doğru** (as funktionen.js); derece / radyan; Hoch-/Tiefpunkt of the sine = maksimum / minimum noktası |
+| triangles | Sinussatz, Kosinussatz, SSS/SWS/WSW/SSW/SWW/WWW, mehrdeutiger Fall, Umkreisradius $r$ | sinüs teoremi, kosinüs teoremi, **KKK/KAK/AKA/KKA/KAA/AAA** (also in `dreieckloeser`), iki çözümlü durum; the circumradius stays **$r$** as the canvas of `sinussatz` draws it (a word 'r' → 'R' would also hit the radius of geometrie's circles), said once: Turkish books write $R$ |
+| segments, points | $\overline{AB} = 2$ km, $A(0 \mid 0)$, Turmspitze $S$ | $\|AB\| = 2$ km, $A(0, 0)$, kulenin tepesi **$T$** |
+| pyramid, cone | $h_s$, $s$, $M$, $O$, Spitze $S$, Neigungswinkel, (halber) Öffnungswinkel | $h_y$, $s$ (yan ayrıt / ana doğru), $A_y$, $A$, tepe köşesi **$K$** (also in the picture of `pyramidekegel`), eğim açısı, (yarım) tepe açısı |
+| logarithm | $\lg$, $\log_a b$, $\ln$, Logarithmengesetze, Basiswechsel | `\log` (onluk logaritma; lb4-1 says once that German books write lg), $\log_a b$ “$a$ tabanına göre $b$'nin logaritması”, $\ln$; logaritma kuralları, taban değiştirme |
+| functions | Umkehrfunktion, umkehrbar, Waagerechten-Test, Verknüpfen, Verketten, innere / äußere Funktion, Steckbrief, Funktionsklasse | ters fonksiyon, tersi alınabilir (bire bir), yatay doğru testi, fonksiyonlarla işlemler, bileşke $(f \circ g)$, iç / dış fonksiyon, **kimlik kartı**, fonksiyon türü (polinom, rasyonel, köklü, üstel, logaritma, trigonometrik); algebraisch / transzendent = cebirsel / aşkın |
+| sequences | Zahlenfolge, Glied, explizit / rekursiv, arithmetisch / geometrisch ($q$), Schranke, beschränkt, Grenzwert $g$, Nullfolge, Schlauch, Parameterdarstellung | sayı dizisi, terim, açık (genel terim) / yinelemeli (indirgeme bağıntısı), aritmetik / geometrik dizi (ortak çarpan $q$, said once: Turkish books write $r$), alt / üst sınır, sınırlı, limit $g$, sıfıra giden dizi, şerit, parametrik gösterim |
+| tangent | Polstelle, Steigung in % | kutup noktası, %12 eğim, eğim açısı; `\tan^{-1}` key |
+| interest | $K$, $Z$, $p$, Zinsfaktor $q$, Raten- / Annuitätentilgung, RMZ, Dispo | as tr-6 (faiz çarpanı $q$, eşit anaparalı / eşit taksitli (annüite) ödeme, kalan borç, geri ödeme planı); Turkish Excel `DEVRESEL_ÖDEME`; kredili mevduat hesabı |
+| complex numbers | $\mathrm{i}$, Real- / Imaginärteil, Betrag, Argument, Gaußsche Zahlenebene, $x^2 + px + q$, $D = (\tfrac p2)^2 - q$ | sanal birim $\mathrm{i}$, gerçek / sanal kısım, mutlak değer, argüman, karmaşık düzlem (“Gauss düzlemi” said once); the page text rewritten to $\Delta = b^2 - 4ac$, $x_{1,2} = \tfrac{-b \pm \sqrt{-\Delta}\,\mathrm{i}}{2a}$ (answers unchanged); the widget `quadkomplex` shows $b$, $c$ and $\tfrac{\Delta}{4} = (\tfrac b2)^2 - c$ (as bgy13lk's `biquadratisch`) |
+| stochastics | Münze W/Z, Urne rot/blau, Pasch, Einsatz, Tombola | tura / yazı **T / Y**, kırmızı / mavi **K / M**, çift (iki zarda aynı sayı), oyun bedeli, çekiliş; Doppelsechs = düşeş |
+| everyday | Riesenrad, Gezeitenkalender, Tipi, Eiswaffel, Rechenschieber, Handyspiel | dönme dolap, gelgit takvimi, tipi çadırı, dondurma külahı, hesap cetveli, cep telefonu oyunu (Altea stays) |
+| people, places | Cheops, Gizeh, Thales von Milet, Diogenes Laertius, Zenon von Elea, Achilles | Keops, Gize, Miletli Thales, Diogenes Laertios, Elealı Zenon, Aşil; Napier, Briggs, Bürgi, Snellius, Petrie, Richter, Schwabe, Pacioli, Cardano stay |
+| chapter letter | Wahlbereich W | S (seçmeli alan, as tr-1) |
 
 ## mathegy5-tr (GY 5, block tr-21)
 

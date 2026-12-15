@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 10 · Bölüm 2.1 · Rastgele değişkenler ve dal kuralları | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Olasılık dağılımları, çubuk grafik, “tam k”, “en az k”, “en çok k”. Bölüm 2.1, etkileşimli ders kitabı Matematik · Gymnasium 10: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.1 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.1 · ÖĞRENME ALANI 2 · KASIM</p>
+            <h1>Rastgele değişkenler ve dal kuralları</h1>
+            <p class="b-hero-lead">İki zar atan biri, sonuç çiftiyle nadiren ilgilenir; çoğu zaman bir <b>sayıyla</b> ilgilenir: üst yüzlerdeki sayıların toplamı, kazanç, altıların sayısı.
+                Bu tür sayılara <b>rastgele değişken</b> denir. Olasılık dağılımlarını kuracak, ağaç diyagramları ve dal kurallarıyla hesap yapacak
+                ve olasılıkta “tam”, “en az” ve “en çok” ifadelerinin ne anlama geldiğini öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">3 LAB</span><span class="b-chip">OYUNLAR</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir <b>rastgele değişken</b> tanımlamak ve alabileceği değerleri bulmak</li>
+                <li>bir <b>olasılık dağılımı</b> kurmak ve onu tablo, çubuk grafik ya da histogram olarak göstermek</li>
+                <li>çok aşamalı deneylerin olasılıklarını <b>ağaç diyagramı</b>, <b>dal kuralları</b> ve <b>sayma</b> yoluyla hesaplamak</li>
+                <li>“tam $k$”, “en az $k$” ve “en çok $k$” gibi olayları dilde doğru ifade etmek ve hesaplamak, <b>tümleyen olay</b> üzerinden de</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="1/6" data-ph="ör. 1/6"><p class="b-q-text">Bir zarla altı atma olasılığı nedir?</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+            <div class="b-q" data-ans="1/4" data-ph="Kesir"><p class="b-q-text">Bir madeni para iki kez atılıyor. İki kez tura gelme olasılığı nedir?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac12 = \tfrac14$</p></div></div>
+            <div class="b-q" data-ans="5/6" data-ph="Kesir"><p class="b-q-text">Bir zarla altı <b>atmama</b> olasılığı nedir?</p><div class="b-sol"><p>$1 - \tfrac16 = \tfrac56$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Bir kırmızı ve bir mavi zar atıldığında kaç çıktı vardır?</p><div class="b-mc"><button>$12$</button><button>$21$</button><button>$36$</button></div><div class="b-sol"><p>$6 \cdot 6 = 36$ çift</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ZAR TOPLAMLARI</div>
+            <div class="b-text"><p>İki zarı yüz kez atın ve her seferinde üst yüzlerdeki sayıların toplamını not edin.</p>
+                <ul><li>Hangi toplam en sık, hangisi en seyrek geliyor? Neden?</li><li>Sıklıklarınızı bir sütun grafiği olarak çizin.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EN AZ BİR ALTI</div>
+            <div class="b-text"><p>$n$ atış içinde en az bir altı geleceğine bahse giriyorsunuz.</p>
+                <ul><li>Hangi $n$ değerinden itibaren bahis kârlı olur, yani kaybettiğinizden daha sık kazanırsınız? Önce tahmin edin, sonra deneyin.</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Ağaç diyagramları ve dal kuralları</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">TESTTE TAHMİN</div>
+            <div class="b-text"><p>Bir testte her biri 4 seçenekli 5 soru var, bunlardan tam biri doğru. Biri her şeyi rastgele işaretliyor.</p>
+                <ul><li>5 doğru ne kadar olası? Peki en az 3 doğru?</li><li>Kaç doğru cevap en olasıdır?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Rastgele değişkenler ve dağılımlar" data-toc-k="1" data-toc-short="1 Dağılımlar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Rastgele değişkenler ve dağılımlar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>İki zarın eş olasılıklı 36 çıktısı vardır, ama üst yüzlerdeki sayıların toplamı yalnızca 11 farklı değer alabilir. 7 toplamı altı yoldan oluşur:
+                (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) ve (6, 1); 2 toplamı ise yalnızca bir yoldan. Bu yüzden keşifte en sık 7 gelir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · RASTGELE DEĞİŞKEN VE DAĞILIM</div>
+                <div class="b-text">
+                    <p>Bir <b>rastgele değişken</b> $X$, bir rastgele deneyin her çıktısına bir gerçek sayı karşılık getirir.</p>
+                    <p>$X$'in <b>olasılık dağılımı</b>, her $x_i$ değeri için $P(X = x_i)$ olasılığını verir. Hepsinin toplamı $1$'dir.</p>
+                    <p>Gösterim: <b>tablo</b>, <b>çubuk grafik</b> ($x_i$'nin üstünde $P(X = x_i)$ uzunluğunda bir çubuk) ya da <b>histogram</b> (genişliği 1 olan sütunlar, alanları olasılıktır).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Gösterim:</b> $P(X = 7)$, “$X$'in 7 değerini alma olasılığı” diye okunur. $P(X \leq 3)$, 3'e kadar bütün değerleri bir araya toplar.</p>
+            <p class="b-note"><b>Kontrol:</b> Olasılıkların toplamı tam 1 etmiyorsa ya bir değer eksiktir ya da bir hesap hatası vardır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİR RASTGELE DEĞİŞKEN TANIMLAMAK</div>
+        <p class="b-help" style="margin:0 0 12px">Solda 36 çıktı (satır: birinci zar, sütun: ikinci zar). Her kutuda $X$'in değeri yazar. Sağda dağılım.</p>
+        <div data-widget="verteilung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÜÇ MADENİ PARA</div>
+            <div class="b-text"><p>Üç madeni para atılıyor, $X$ gelen turaların sayısı. Dağılımı kur.</p></div>
+            <div class="b-sol"><p>Eş olasılıklı 8 çıktı (T tura, Y yazı): YYY · TYY, YTY, YYT · TTY, TYT, YTT · TTT.</p>
+                <p><span class="b-res">$P(X = 0) = \tfrac18$, $P(X = 1) = \tfrac38$, $P(X = 2) = \tfrac38$, $P(X = 3) = \tfrac18$</span>, toplam $\tfrac88 = 1$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · RASTGELE DEĞİŞKEN OLARAK KAZANÇ</div>
+            <div class="b-text"><p>Bir çarkıfeleğin oyun bedeli 1 €. $\tfrac12$ olasılıkla hiçbir şey geri gelmez, $\tfrac14$ olasılıkla oyun bedeli, $\tfrac14$ olasılıkla 5 € ödenir. $X$ kazançtır.</p></div>
+            <div class="b-sol"><p>Kazanç = ödeme − oyun bedeli: $X$, $\tfrac12$, $\tfrac14$, $\tfrac14$ olasılıklarla $-1$, $0$ ve $4$ değerlerini alır.</p>
+                <p>Bir şey kazanmak: <span class="b-res">$P(X > 0) = P(X = 4) = \tfrac14$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>İki zar, $X$ üst yüzlerdeki sayıların toplamı. $P(X = 7)$, $P(X = 2)$ ve $P(X \geq 10)$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$, $\;\tfrac{1}{36}$, $\;\tfrac{3 + 2 + 1}{36} = \tfrac16$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$, iki zarda gelen sayılardan büyük olanı. Dağılımı kur (araç yardım eder).</p></div>
+            <div class="b-sol"><p>$P(X = k) = \tfrac{2k - 1}{36}$: $k = 1, \ldots, 6$ için $\tfrac{1}{36}$, $\tfrac{3}{36}$, $\tfrac{5}{36}$, $\tfrac{7}{36}$, $\tfrac{9}{36}$, $\tfrac{11}{36}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>3 kırmızı ve 2 mavi top bulunan bir torbadan geri koymadan iki top çekiliyor. $X$ kırmızı topların sayısı. Dağılımı kur.</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac25 \cdot \tfrac14 = \tfrac{1}{10}$, $P(X = 2) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$, $P(X = 1) = 1 - \tfrac{1}{10} - \tfrac{3}{10} = \tfrac{6}{10}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bu bir olasılık dağılımı mı? a) 1, 2, 3, 4 değerleri, olasılıklar 0,1; 0,35; 0,4; 0,2 &nbsp; b) aynı değerler, olasılıklar 0,25; 0,25; 0,3; 0,2</p></div>
+            <div class="b-sol"><p>a) Hayır, toplam $1{,}05$. &nbsp; b) Evet, bütün değerler 0 ile 1 arasında ve toplam 1.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$X$, iki zarda gelen sayılar arasındaki fark (büyük eksi küçük). Dağılımı kur. Hangi değer en olasıdır?</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac{6}{36}$, $P(X = 1) = \tfrac{10}{36}$, $P(X = 2) = \tfrac{8}{36}$, $P(X = 3) = \tfrac{6}{36}$, $P(X = 4) = \tfrac{4}{36}$, $P(X = 5) = \tfrac{2}{36}$. En olası değer <span class="b-res">1 farkıdır</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">İki zar: $P(\text{toplam} = 7)$ kaçtır?</p><div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="Kesir"><p class="b-q-text">Üç madeni para, $X$ = tura sayısı. $P(X = 2)$ kaçtır?</p><div class="b-sol"><p>TTY, TYT, YTT: $\tfrac38$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Hangi tablo bir olasılık dağılımıdır?</p><div class="b-mc"><button>$0{,}5$; $0{,}3$; $0{,}3$</button><button>$0{,}2$; $0{,}5$; $0{,}3$</button><button>$0{,}6$; $0{,}6$; $-0{,}2$</button></div><div class="b-sol"><p>Bütün değerler 0 ile 1 arasında ve toplam tam 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Dal kuralları ve sayma" data-toc-k="2" data-toc-short="2 Dal kuralları">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Dal kuralları ve sayma</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Dört atışta en az bir altı: Bu, ağaçta çok sayıda dal demektir. Tümleyeni ise tek bir daldır, “dört kez altı yok”,
+                olasılığı $\left(\tfrac56\right)^4 \approx 0{,}482$. Yani $P(\text{en az bir altı}) = 1 - 0{,}482 \approx 0{,}518$. Dört atıştan itibaren bahis kârlıdır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DAL KURALLARI VE SAYMA</div>
+                <div class="b-text">
+                    <p><b>Çarpma kuralı:</b> Bir dalın olasılığı, dal boyunca yazılı olasılıkların çarpımıdır.</p>
+                    <p><b>Toplama kuralı:</b> Bir olayın olasılığı, o olaya ait bütün dalların olasılıklarının toplamıdır.</p>
+                    <p><b>Sayma:</b> Bir olayın bütün dalları aynı olasılığa sahipse dal sayısı ile bir dalın olasılığı çarpılır. Başarı ya da başarısızlıkla biten $n$ aşamada tam $k$ başarılı $\binom{n}{k}$ dal vardır (grafik hesap makinesi: <code>nCr</code>).</p>
+                    <p>“en az $k$”: $P(X \geq k)$ · “en çok $k$”: $P(X \leq k)$ · “en az bir”: $1 - P(\text{hiç})$, yani <b>tümleyen olay</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Çeviri:</b> “2'den fazla” $X \geq 3$, “2'den az” $X \leq 1$, “2'den fazla değil” $X \leq 2$ demektir.</p>
+            <p class="b-note"><b>Geri koymadan</b> çekişte olasılıklar aşamadan aşamaya değişir, geri koyarak çekişte aynı kalır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · AĞAÇ DİYAGRAMI ATÖLYESİ</div>
+        <p class="b-help" style="margin:0 0 12px">Torbayı ayarla, geri koyarak ya da geri koymadan çekişi ve bir olayı seç. Uygun dallar parlar.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · TESTTE TAHMİN</div>
+            <div class="b-text"><p>5 soru, her biri 4 seçenekli, hepsi tahminle. $X$ doğru cevapların sayısı. $P(X = 3)$ ve $P(X \geq 3)$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>3 doğrulu bir dal: $0{,}25^3 \cdot 0{,}75^2 \approx 0{,}00879$. Böyle $\binom{5}{3} = 10$ dal vardır: $P(X = 3) \approx 0{,}0879$.</p>
+                <p>$P(X \geq 3) = 0{,}0879 + 5 \cdot 0{,}25^4 \cdot 0{,}75 + 0{,}25^5 \approx$ <span class="b-res">$0{,}104$</span>, yani %10'dan biraz fazla.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · TÜMLEYEN OLAY</div>
+            <div class="b-text"><p>On atışta en az bir altı gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Tümleyen olay: on kez altı yok, $\left(\tfrac56\right)^{10} \approx 0{,}162$.</p>
+                <p><span class="b-res">$P(X \geq 1) = 1 - \left(\tfrac56\right)^{10} \approx 0{,}838$</span>. Tümleyen olay olmadan on terim toplamak gerekirdi.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TAM k BAŞARI</div>
+        <p class="b-help" style="margin:0 0 12px">Tam $k$ başarılı bütün dalların olasılığı aynıdır. Yalnızca onları saymak gerekir.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir madeni para üç kez atılıyor. $P(\text{tam 2 kez tura})$, $P(\text{en az 1 kez tura})$ ve $P(\text{en çok 1 kez tura})$ olasılıklarını hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac38$, $\;1 - \tfrac18 = \tfrac78$, $\;\tfrac18 + \tfrac38 = \tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>3 kırmızı ve 2 mavi toplu torbadan <b>geri koyarak</b> iki kez çekiliyor. İki kırmızı ne kadar olası, iki farklı renk ne kadar olası?</p></div>
+            <div class="b-sol"><p>$\tfrac35 \cdot \tfrac35 = \tfrac{9}{25} = 0{,}36$; $2 \cdot \tfrac35 \cdot \tfrac25 = \tfrac{12}{25} = 0{,}48$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir basketbolcu serbest atışlarının %70'ini sayıya çeviriyor. Üç atış yapıyor. Tam iki isabet ne kadar olası, en az iki isabet ne kadar olası?</p></div>
+            <div class="b-sol"><p>$P(X = 2) = 3 \cdot 0{,}7^2 \cdot 0{,}3 = 0{,}441$; $P(X \geq 2) = 0{,}441 + 0{,}7^3 = 0{,}784$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>%90'dan büyük bir olasılıkla en az bir altı gelmesi için en az kaç kez zar atmak gerekir?</p></div>
+            <div class="b-hint"><p>$1 - \left(\tfrac56\right)^n > 0{,}9$, $\left(\tfrac56\right)^n < 0{,}1$ demektir. $n$ için değerler dene.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^{12} \approx 0{,}112$, $\left(\tfrac56\right)^{13} \approx 0{,}093$: <span class="b-res">13 kez</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir zar on kez atılıyor, $X$ altıların sayısı. $P(X \leq \ldots)$ ile yaz: a) 2'den fazla altı &nbsp; b) 4'ten az &nbsp; c) en az 2, ama en çok 5</p></div>
+            <div class="b-sol"><p>a) $1 - P(X \leq 2)$ &nbsp; b) $P(X \leq 3)$ &nbsp; c) $P(X \leq 5) - P(X \leq 1)$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="11/36" data-ph="Kesir"><p class="b-q-text">İki atışta en az bir altı gelme olasılığı nedir?</p><div class="b-sol"><p>$1 - \tfrac{25}{36} = \tfrac{11}{36}$</p></div></div>
+        <div class="b-q" data-ans="0,441" data-ph="Ondalık sayı"><p class="b-q-text">İsabet oranı %70, üç atış. Tam iki isabet ne kadar olası?</p><div class="b-sol"><p>$3 \cdot 0{,}49 \cdot 0{,}3 = 0{,}441$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">“En çok 2 başarı” şu demektir …</p><div class="b-mc"><button>$X \leq 2$</button><button>$X < 2$</button><button>$X \geq 2$</button></div><div class="b-sol"><p>0, 1 ya da 2 başarı: $X \leq 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir çekiliş torbasında 10 bilet var, bunların 2'si kazandırıyor. İki bilet çekiyorsun. En az bir ikramiye kazanma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$1 - \tfrac{8}{10} \cdot \tfrac79 = 1 - \tfrac{56}{90} = \tfrac{17}{45} \approx 0{,}378$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Rastgele üç kişi seçiliyor. En az ikisinin haftanın aynı gününde doğmuş olma olasılığı nedir? (Her gün eşit olasılıklı olsun.)</p></div>
+            <div class="b-sol"><p>Tümleyen olay “hepsi farklı”: $\tfrac77 \cdot \tfrac67 \cdot \tfrac57 = \tfrac{30}{49}$. Yani $1 - \tfrac{30}{49} = \tfrac{19}{49} \approx 0{,}388$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.1. bölümle ilişkilendir:</b> $P(n \text{ atışta hiç altı yok}) = \left(\tfrac56\right)^n$. Bu hangi büyüme modelidir? Bu olasılık ilk kez kaçıncı atıştan sonra $\tfrac12$'nin altına düşer?</p></div>
+            <div class="b-sol"><p>$\tfrac56$ çarpanlı üstel azalma. $\left(\tfrac56\right)^3 \approx 0{,}579$, $\left(\tfrac56\right)^4 \approx 0{,}482$: 4 atıştan sonra; şanssızlık serisinin “yarı ömrü”.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>3 kırmızı ve 2 mavi toplu torbadan geri koyarak üç kez çekiliyor. $X$ kırmızıların sayısı. Dağılımı kur ve bir çubuk grafik çiz.</p></div>
+            <div class="b-sol"><p>$P(X = k) = \binom{3}{k} \cdot 0{,}6^k \cdot 0{,}4^{3 - k}$: $k = 0, 1, 2, 3$ için $0{,}064$; $0{,}288$; $0{,}432$; $0{,}216$. Toplam 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Şövalye de Méré'nin problemi" data-toc-k="X" data-toc-short="De Méré">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Şövalye de Méré'nin problemi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Antoine Gombaud, Şövalye de Méré, 17. yüzyıl Paris'inde parasına oyun oynamayı severdi. Deneyimle şunu biliyordu: Bir zarla dört atışta en az bir altı
+                atılacağına bahse giren, uzun vadede kazanır. Buradan, “iki zarla 24 atışta en az bir düşeş” bahsinin de avantajlı olması gerektiği sonucunu çıkardı;
+                çünkü 4'ün 6'ya oranı, 24'ün 36'ya oranına eşittir. Ama bu bahiste kaybetti.</p>
+            <p>Blaise Pascal bu konuda 1654'te Pierre de Fermat'ya yazdı. Tümleyen olayla hesap hemen yapılır: $1 - \left(\tfrac56\right)^4 \approx 0{,}518$, ama
+                $1 - \left(\tfrac{35}{36}\right)^{24} \approx 0{,}491$. Birinci bahis kıl payı avantajlı, ikincisi kıl payı dezavantajlıdır. İkisinin mektuplaşması,
+                olasılık hesabının başlangıcı sayılır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Blaise Pascal'ın Pierre de Fermat'ya 29 Temmuz 1654 tarihli mektubu; Pascal'ın (Œuvres complètes) ve Fermat'nın (Œuvres, 2. cilt) eser baskılarında yer alır.</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · DE MÉRÉ'Yİ KENDİN OYNA</div>
+        <p class="b-help" style="margin:0 0 12px">“De Méré” seçeneğini seç ve bahsi bin kez çalıştır. Göreli sıklık $0{,}518$ civarında dengelenir.</p>
+        <div data-widget="simulation"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>RASTGELE DEĞİŞKEN</h4><p>Her çıktıya bir sayı karşılık getirir: üst yüzlerin toplamı, kazanç, başarı sayısı.</p></div>
+        <div><p>İki zar: $X$ = toplam, değerler 2'den 12'ye</p></div></div>
+    <div class="b-rueck"><div><h4>DAĞILIM</h4><p>Bütün $x_i$ değerleri $P(X = x_i)$ olasılıklarıyla, toplam 1. Tablo, çubuk grafik ya da histogram olarak.</p></div>
+        <div><p>Üç madeni para: $\tfrac18$, $\tfrac38$, $\tfrac38$, $\tfrac18$</p></div></div>
+    <div class="b-rueck"><div><h4>DAL KURALLARI</h4><p>Bir dal boyunca çarp, bir olayın dallarını topla.</p></div>
+        <div><p>Torba 3 kırmızı, 2 mavi, geri koymadan: $P(KK) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>SAYMA</h4><p>Eş olasılıklı dalları say: tam $k$ başarılı $\binom{n}{k}$ dal.</p></div>
+        <div><p>$P(X = 3) = 10 \cdot 0{,}25^3 \cdot 0{,}75^2 \approx 0{,}088$</p></div></div>
+    <div class="b-rueck"><div><h4>TAM, EN AZ, EN ÇOK</h4><p>$P(X = k)$, $P(X \geq k)$, $P(X \leq k)$. En az bir: $1 - P(\text{hiç})$.</p></div>
+        <div><p>$1 - \left(\tfrac56\right)^{10} \approx 0{,}838$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/36" data-ph="Kesir"><p class="b-q-text">İki zar: Toplamın 12 olma olasılığı nedir?</p><div class="b-sol"><p>Yalnızca (6, 6): $\tfrac{1}{36}$</p></div></div>
+            <div class="b-q" data-ans="3/4" data-ph="Kesir"><p class="b-q-text">İki para atışı: En çok bir kez tura gelme olasılığı nedir?</p><div class="b-sol"><p>$1 - P(TT) = 1 - \tfrac14 = \tfrac34$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">“$n$ atışta en az bir altı” en hızlı nasıl hesaplanır?</p><div class="b-mc"><button>$n \cdot \tfrac16$</button><button>$\left(\tfrac16\right)^n$</button><button>$1 - \left(\tfrac56\right)^n$</button></div><div class="b-sol"><p>“Hiç altı yok” tümleyen olayı üzerinden.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="0,784" data-ph="Ondalık sayı"><p class="b-q-text">İsabet oranı %70, üç atış: En az iki isabet ne kadar olası?</p><div class="b-sol"><p>$0{,}441 + 0{,}343 = 0{,}784$</p></div></div>
+            <div class="b-q" data-ans="0,518" data-tol="0.001" data-ph="virgülden sonra üç basamak"><p class="b-q-text">Dört atışta en az bir altı gelme olasılığı nedir (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0{,}518$</p></div></div>
+            <div class="b-q" data-ans="11/36" data-ph="Kesir"><p class="b-q-text">$X$, iki zarda gelen sayılardan büyük olanı. $P(X = 6)$ kaçtır?</p><div class="b-sol"><p>$\tfrac{2 \cdot 6 - 1}{36} = \tfrac{11}{36}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Ağaç diyagramları ve dal kuralları</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../tours/wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">TUR: DOKUZDA BEŞ</span><span class="b-lab-what">Zar oyununda canlı bir tur</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Çok sayıda dal, tek bir dağılım</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 10. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-tr/spiele.js"></script>
+</body>
+</html>

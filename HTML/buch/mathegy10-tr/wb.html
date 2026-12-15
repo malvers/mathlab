@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 10 · Bölüm S · Karmaşık sayılar | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Sanal birim, ℂ kümesinde işlemler, karmaşık düzlem, mutlak değer ve argüman. Bölüm S, etkileşimli ders kitabı Matematik · Gymnasium 10: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM S · SEÇMELİ ALAN</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM S · SEÇMELİ ALAN · MAYIS · HAZİRAN</p>
+            <h1>Karmaşık sayılar</h1>
+            <p class="b-hero-lead">$x^2 = -1$ denkleminin gerçek bir çözümü yoktur, çünkü hiçbir kare negatif değildir. Yine de $\mathrm{i}^2 = -1$ olan bir $\mathrm{i}$ sayısına izin veren, her ikinci dereceden
+                denklemin çözülebildiği yeni bir sayı kümesi elde eder: <b>karmaşık sayılar</b>. Onlarla hesap yapacak, onları <b>karmaşık düzlemde</b> noktalar ve oklar olarak
+                çizecek ve orada çarpmanın döndürmek anlamına geldiğini göreceksin.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">3 LAB</span><span class="b-chip">SAYI KÜMELERİ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2+1","x^2-1"]' data-labels='["x² + 1","x² − 1"]' data-lat="[1.35,1.6]" data-x="-3,3" data-y="-1.6,5" data-h="240" data-aria="x² − 1 parabolü x eksenini keser, x² + 1 parabolü kesmez"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>$x^2 = -1$ denkleminin neden bir <b>sayı kümesi genişletmesi</b> gerektirdiğini gerekçelendirmek</li>
+                <li><b>sanal birim</b> $\mathrm{i}$, gerçek kısım ve sanal kısımla çalışmak</li>
+                <li>karmaşık sayıları <b>toplamak, çıkarmak ve çarpmak</b>, eşleniğini almak</li>
+                <li>karmaşık sayıları <b>karmaşık düzlemde</b> göstermek, <b>mutlak değeri</b> ve <b>argümanı</b> bulmak ve gerçek çözümü olmayan ikinci dereceden denklemleri çözmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Hangi pozitif sayı $x^2 = 9$ denklemini çözer?</p><div class="b-sol"><p>$3$; öbür çözüm $-3$'tür.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$(3, 4)$ noktası orijinden ne kadar uzaktadır?</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(x + 3)(x - 3)$ nedir?</p><div class="b-mc"><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button><button>$x^2 - 9$</button></div><div class="b-sol"><p>İki kare farkı özdeşliği.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2 + 2x + 5 = 0$ denkleminin kaç gerçek çözümü vardır?</p><div class="b-mc"><button>iki</button><button>hiç</button><button>bir</button></div><div class="b-sol"><p>$\Delta = 4 - 20 = -16 < 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">HEP YENİ SAYILAR</div>
+            <div class="b-text"><p>$x + 5 = 2$ doğal sayılarda, $3x = 2$ tam sayılarda, $x^2 = 2$ rasyonel sayılarda çözülemez. Her seferinde sayı kümesi genişletildi.</p>
+                <ul><li>Hangi denklem gerçek sayılarda çözülemez? Yeni bir sayının bunun için neyi yapabilmesi gerekirdi?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">CARDANO'NUN SORUSU</div>
+            <div class="b-text"><p>10'u, çarpımları 40 olan iki parçaya ayır.</p>
+                <ul><li>Bir denklem kurun ve çözmeye çalışın. Ne ters gidiyor?</li><li>Yine de $\sqrt{-15}$ bir sayıymış gibi hesaba devam edin. Sağlama tutuyor mu?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">i İLE DÖNDÜRMEK</div>
+            <div class="b-text"><p>$\mathrm{i}^2 = -1$ olan bir $\mathrm{i}$ sayısının var olduğunu varsayalım.</p>
+                <ul><li>$\mathrm{i}^3$, $\mathrm{i}^4$, $\mathrm{i}^5$ … değerlerini hesaplayın. Ne dikkatinizi çekiyor?</li><li>$\mathrm{i}$, 0'ın bir birim üstündeyse 1, $\mathrm{i}$, $-1$, $-\mathrm{i}$ sayılarını nokta olarak çizin. $\mathrm{i}$ ile çarpmak ne yapar?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span>
+            <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">IMAGINARY NUMBERS</span><span class="b-lab-what">Karmaşık düzlemi keşfetmek</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Karmaşık sayılarla hesap" data-toc-k="1" data-toc-short="1 Hesap">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Karmaşık sayılarla hesap</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Cardano'nun sorusu $x(10 - x) = 40$'a, yani $x = 5 \pm \sqrt{-15}$ çözümlü $x^2 - 10x + 40 = 0$ denklemine götürür. Cesurca hesaba devam edilirse iki parçanın toplamı 10,
+                çarpımları $25 - (-15) = 40$ olur: Sağlama tutar. Yalnızca karesi negatif olan bir sayı gerekir. O zaman $\sqrt{-15} = \sqrt{15} \cdot \mathrm{i}$ olur.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KARMAŞIK SAYILAR</div>
+                <div class="b-text">
+                    <p><b>Sanal birim</b> $\mathrm{i}$, $\mathrm{i}^2 = -1$ ile tanımlanır.</p>
+                    <p>Bir <b>karmaşık sayı</b>, $a$ ve $b$ gerçek sayılar olmak üzere $z = a + b\,\mathrm{i}$ biçimindedir. $a = \mathrm{Re}(z)$ gerçek kısım, $b = \mathrm{Im}(z)$ sanal kısım adını alır. $b = 0$ ise $z$ gerçektir, bu yüzden $\mathbb{R} \subset \mathbb{C}$ geçerlidir.</p>
+                    <p>Cebirsel ifadelerdeki gibi hesaplanır ve $\mathrm{i}^2$ yerine $-1$ yazılır: $(a + b\mathrm{i}) \pm (c + d\mathrm{i}) = (a \pm c) + (b \pm d)\mathrm{i}$ ve $(a + b\mathrm{i})(c + d\mathrm{i}) = (ac - bd) + (ad + bc)\mathrm{i}$.</p>
+                    <p>$z = a + b\mathrm{i}$ sayısının <b>eşleniği</b> $\overline{z} = a - b\mathrm{i}$'dir. $z \cdot \overline{z} = a^2 + b^2$ geçerlidir, bu bir gerçek sayıdır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sanal, gerçek dışı demek değildir:</b> Karmaşık sayılara elektrik mühendisliğinde alternatif akım için, fizikte salınımlar ve dalgalar için ve kuantum mekaniğinde ihtiyaç duyulur.</p>
+            <p class="b-note"><b>Büyük ve küçük yok:</b> Karmaşık sayılar gerçek sayılar gibi büyüklüğe göre sıralanamaz.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KARMAŞIK DÜZLEMDE HESAP</div>
+        <p class="b-help" style="margin:0 0 12px">$z_1$ ve $z_2$'nin ok uçlarını sürükle ve işlemi seç. Toplamak, okları uç uca eklemektir.</p>
+        <div data-widget="komplex"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · TOPLAMAK VE ÇIKARMAK</div>
+            <div class="b-text"><p>$(3 + 2\mathrm{i}) + (1 - 5\mathrm{i})$ ve $(3 + 2\mathrm{i}) - (1 - 5\mathrm{i})$ işlemlerini hesapla.</p></div>
+            <div class="b-sol"><p>Gerçek kısımlar ve sanal kısımlar ayrı ayrı: $(3 + 1) + (2 - 5)\mathrm{i}$ ve $(3 - 1) + (2 + 5)\mathrm{i}$.</p>
+                <p><span class="b-res">$4 - 3\mathrm{i}$ ve $2 + 7\mathrm{i}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · ÇARPMAK</div>
+            <div class="b-text"><p>$(3 + 2\mathrm{i})(1 - 5\mathrm{i})$ ve $(2 + \mathrm{i})(2 - \mathrm{i})$ işlemlerini hesapla.</p></div>
+            <div class="b-sol"><p>$3 - 15\mathrm{i} + 2\mathrm{i} - 10\mathrm{i}^2 = 3 + 10 - 13\mathrm{i} = 13 - 13\mathrm{i}$.</p>
+                <p>İki kare farkı: $4 - \mathrm{i}^2 = 4 + 1 =$ <span class="b-res">$5$</span>, bir gerçek sayı, çünkü $2 - \mathrm{i}$, $2 + \mathrm{i}$'nin eşleniğidir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Gerçek kısmı ve sanal kısmı yaz: a) $4 - 7\mathrm{i}$ &nbsp; b) $5\mathrm{i}$ &nbsp; c) $-2$ &nbsp; d) $\tfrac{1 + 3\mathrm{i}}{2}$</p></div>
+            <div class="b-sol"><p>a) 4 ve $-7$ &nbsp; b) 0 ve 5 &nbsp; c) $-2$ ve 0 &nbsp; d) $\tfrac12$ ve $\tfrac32$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla: a) $(2 + 3\mathrm{i}) + (4 - \mathrm{i})$ &nbsp; b) $(5 - 2\mathrm{i}) - (3 - 6\mathrm{i})$ &nbsp; c) $3 \cdot (1 - 2\mathrm{i})$ &nbsp; d) $\mathrm{i} \cdot (4 + \mathrm{i})$</p></div>
+            <div class="b-sol"><p>a) $6 + 2\mathrm{i}$ &nbsp; b) $2 + 4\mathrm{i}$ &nbsp; c) $3 - 6\mathrm{i}$ &nbsp; d) $4\mathrm{i} + \mathrm{i}^2 = -1 + 4\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Hesapla: a) $(1 + \mathrm{i})^2$ &nbsp; b) $(2 - 3\mathrm{i})(4 + \mathrm{i})$ &nbsp; c) $(3 + 4\mathrm{i})(3 - 4\mathrm{i})$</p></div>
+            <div class="b-sol"><p>a) $1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$ &nbsp; b) $8 + 2\mathrm{i} - 12\mathrm{i} - 3\mathrm{i}^2 = 11 - 10\mathrm{i}$ &nbsp; c) $9 + 16 = 25$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\mathrm{i}^3$, $\mathrm{i}^4$, $\mathrm{i}^{10}$ ve $\mathrm{i}^{2027}$ değerlerini hesapla.</p></div>
+            <div class="b-hint"><p>Kuvvetler her dört adımda bir tekrar eder.</p></div>
+            <div class="b-sol"><p>$\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$, $\mathrm{i}^{10} = \mathrm{i}^2 = -1$, $\mathrm{i}^{2027} = \mathrm{i}^3 = -\mathrm{i}$ (çünkü $2027 = 4 \cdot 506 + 3$)</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bölmek: $\dfrac{5 + 5\mathrm{i}}{1 + 2\mathrm{i}}$ işlemini, paydanın eşleniğiyle genişleterek hesapla.</p></div>
+            <div class="b-sol"><p>$\dfrac{(5 + 5\mathrm{i})(1 - 2\mathrm{i})}{(1 + 2\mathrm{i})(1 - 2\mathrm{i})} = \dfrac{5 - 10\mathrm{i} + 5\mathrm{i} + 10}{5} = \dfrac{15 - 5\mathrm{i}}{5} = 3 - \mathrm{i}$. Sağlama: $(3 - \mathrm{i})(1 + 2\mathrm{i}) = 5 + 5\mathrm{i}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-7" data-ph="Im ="><p class="b-q-text">$4 - 7\mathrm{i}$ sayısının sanal kısmı kaçtır?</p><div class="b-sol"><p>$-7$ ($\mathrm{i}$ olmadan)</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="Sayı"><p class="b-q-text">$(2 + \mathrm{i})(2 - \mathrm{i})$ işlemini hesapla.</p><div class="b-sol"><p>$4 + 1 = 5$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Sanal birim için ne geçerlidir?</p><div class="b-mc"><button>$\mathrm{i}^2 = -1$</button><button>$\mathrm{i} = -1$</button><button>$\mathrm{i}^2 = 1$</button></div><div class="b-sol"><p>$\mathrm{i}$ böyle tanımlanır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Karmaşık düzlem" data-toc-k="2" data-toc-short="2 Düzlem">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Karmaşık düzlem</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Gerçek sayılar bir doğruyu doldurur. Karmaşık sayılar için ikinci bir yön gerekir: $3 + 2\mathrm{i}$, 3 birim sağda ve 2 birim yukarıdadır.
+                Keşifte 1, $\mathrm{i}$ ile çarpılınca $\mathrm{i}$'ye, sonra $-1$'e, $-\mathrm{i}$'ye ve yeniden 1'e sıçradı: her seferinde çeyrek tur.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · KARMAŞIK DÜZLEM</div>
+                <div class="b-text">
+                    <p>$z = a + b\mathrm{i}$ sayısı $(a, b)$ noktası ya da orijinden oraya giden bir ok olarak gösterilir. Yatay eksen <b>gerçek eksen</b>, düşey eksen <b>sanal eksendir</b>. Almanya'da bu düzleme Gauss düzlemi denir.</p>
+                    <p><b>Mutlak değer:</b> $|z| = \sqrt{a^2 + b^2}$, okun uzunluğu. <b>Argüman:</b> pozitif gerçek eksen ile ok arasındaki $\varphi$ açısı ($0^\circ \leq \varphi < 360^\circ$).</p>
+                    <p>$\overline{z}$, gerçek eksene göre yansımadır. $\mathrm{i}$ ile çarpmak, saat yönünün tersine $90^\circ$ döndürür.</p>
+                    <p><b>İkinci dereceden denklemler:</b> $ax^2 + bx + c = 0$ denkleminde diskriminant $\Delta = b^2 - 4ac < 0$ ise iki eşlenik karmaşık çözüm vardır: $x_{1,2} = \dfrac{-b \pm \sqrt{-\Delta}\,\mathrm{i}}{2a}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Argümanı hesaplamak:</b> $\tan\varphi = \tfrac{b}{a}$ bir açı verir, bölge karar verir: $-1 + \mathrm{i}$ sol üsttedir, yani $135^\circ$, $-45^\circ$ değil.</p>
+            <p class="b-note"><b>İleri bakış:</b> İki karmaşık sayı çarpılınca mutlak değerler çarpılır ve argümanlar toplanır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · OK OLARAK KARMAŞIK SAYI</div>
+        <p class="b-help" style="margin:0 0 12px">Ok ucunu sürükle. Mutlak değeri ve argümanı mı, $\mathrm{i}$ ile çarpımı mı, yoksa kareyi mi görmek istediğini seç.</p>
+        <div data-widget="zeiger"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · MUTLAK DEĞER VE ARGÜMAN</div>
+            <div class="b-text"><p>$3 + 4\mathrm{i}$ ve $-1 + \mathrm{i}$ sayılarının mutlak değerini ve argümanını bul.</p></div>
+            <div class="b-sol"><p>$|3 + 4\mathrm{i}| = \sqrt{9 + 16} = 5$, $\tan\varphi = \tfrac43$, $\varphi \approx 53{,}1^\circ$.</p>
+                <p>$|-1 + \mathrm{i}| = \sqrt2 \approx 1{,}41$, sol üstte: <span class="b-res">$\varphi = 135^\circ$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · BİR İKİNCİ DERECEDEN DENKLEM</div>
+            <div class="b-text"><p>$x^2 + 2x + 5 = 0$ denklemini $\mathbb{C}$ kümesinde çöz.</p></div>
+            <div class="b-sol"><p>$\Delta = 2^2 - 4 \cdot 1 \cdot 5 = -16$, yani $x_{1,2} = \dfrac{-2 \pm \sqrt{16}\,\mathrm{i}}{2} = -1 \pm 2\mathrm{i}$.</p>
+                <p>Sağlama: $(-1 + 2\mathrm{i})^2 + 2(-1 + 2\mathrm{i}) + 5 = (-3 - 4\mathrm{i}) + (-2 + 4\mathrm{i}) + 5 = 0$. <span class="b-res">$x = -1 \pm 2\mathrm{i}$</span></p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · PARABOL HAVALANINCA</div>
+        <p class="b-help" style="margin:0 0 12px">$x^2 + bx + c = 0$ denkleminde $b$ ve $c$'yi değiştir. Parabol $x$ eksenine artık değmediği anda çözümler sağda gerçek ekseni terk eder, hep birbirinin yansıması olarak.</p>
+        <div data-widget="quadkomplex"></div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Karmaşık düzlemde çiz: $2 + \mathrm{i}$, $-3\mathrm{i}$, $-1 - 2\mathrm{i}$, $4$ ve her birinin eşleniği.</p></div>
+            <div class="b-sol"><p>Noktalar $(2, 1)$, $(0, -3)$, $(-1, -2)$, $(4, 0)$. Eşlenikler: gerçek eksene göre yansıtılmış; $4$ yerinde kalır.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Mutlak değeri hesapla: a) $6 - 8\mathrm{i}$ &nbsp; b) $-5$ &nbsp; c) $2\mathrm{i}$ &nbsp; d) $1 + \mathrm{i}$</p></div>
+            <div class="b-sol"><p>a) 10 &nbsp; b) 5 &nbsp; c) 2 &nbsp; d) $\sqrt2 \approx 1{,}41$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Argümanı bul: a) $1 + \mathrm{i}$ &nbsp; b) $-2$ &nbsp; c) $-3\mathrm{i}$ &nbsp; d) $-1 - \sqrt3\,\mathrm{i}$</p></div>
+            <div class="b-sol"><p>a) $45^\circ$ &nbsp; b) $180^\circ$ &nbsp; c) $270^\circ$ &nbsp; d) sol altta, $\tan\varphi = \sqrt3$: $180^\circ + 60^\circ = 240^\circ$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$\mathbb{C}$ kümesinde çöz: a) $x^2 + 9 = 0$ &nbsp; b) $x^2 - 4x + 13 = 0$ &nbsp; c) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>a) $\pm 3\mathrm{i}$ &nbsp; b) $\Delta = 16 - 52 = -36$: $\tfrac{4 \pm 6\mathrm{i}}{2} = 2 \pm 3\mathrm{i}$ &nbsp; c) $\Delta = 1 - 4 = -3$: $\tfrac{-1 \pm \sqrt3\,\mathrm{i}}{2} \approx -0{,}5 \pm 0{,}866\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Vieta formüllerinin karmaşık çözümler için de geçerli olduğunu göster: $x^2 - 4x + 13 = 0$ için $x_1 + x_2 = -\tfrac{b}{a}$ ve $x_1 \cdot x_2 = \tfrac{c}{a}$. İki eşlenik sayının toplamının ve çarpımının neden gerçek olduğunu genel olarak gerekçelendir.</p></div>
+            <div class="b-sol"><p>$(2 + 3\mathrm{i}) + (2 - 3\mathrm{i}) = 4 = -\tfrac{b}{a}$ ve $(2 + 3\mathrm{i})(2 - 3\mathrm{i}) = 4 + 9 = 13 = \tfrac{c}{a}$. Genel olarak: $(a + b\mathrm{i}) + (a - b\mathrm{i}) = 2a$ ve $(a + b\mathrm{i})(a - b\mathrm{i}) = a^2 + b^2$, ikisi de gerçek.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="5" data-ph="|z| ="><p class="b-q-text">$|3 + 4\mathrm{i}|$ değerini hesapla.</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+        <div class="b-q" data-ans="135" data-ph="Derece"><p class="b-q-text">$-1 + \mathrm{i}$ sayısının argümanı kaç derecedir?</p><div class="b-sol"><p>Sol üstte: $135^\circ$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Im ="><p class="b-q-text">$x^2 - 4x + 13 = 0$. Çözümlerin pozitif sanal kısmı kaçtır?</p><div class="b-sol"><p>$x = 2 \pm 3\mathrm{i}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Cardano'nun sorusunu tamamen çöz: 10'u çarpımları 40 olan iki parçaya ayır ve sağlamasını yap.</p></div>
+            <div class="b-sol"><p>$x^2 - 10x + 40 = 0$, $\Delta = 100 - 160 = -60$: $x = \tfrac{10 \pm \sqrt{60}\,\mathrm{i}}{2} = 5 \pm \sqrt{15}\,\mathrm{i}$. Toplam 10, çarpım $25 + 15 = 40$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>3.1. bölümle ilişkilendir:</b> $(1 + \mathrm{i})^2$'yi hesapla ve mutlak değerini ve argümanını $1 + \mathrm{i}$'ninkilerle karşılaştır.</p></div>
+            <div class="b-sol"><p>$(1 + \mathrm{i})^2 = 2\mathrm{i}$. $|1 + \mathrm{i}| = \sqrt2$ ve $|2\mathrm{i}| = 2 = (\sqrt2)^2$; $45^\circ$'lik argüman $90^\circ$ olur: mutlak değerin karesi alınır, açı iki katına çıkar.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.2. bölümle ilişkilendir:</b> $n = 1, 2, 3, \ldots$ için $\mathrm{i}^n$ hangi değerleri alır? Bu ne bakımdan periyodik bir olaydır?</p></div>
+            <div class="b-sol"><p>$\mathrm{i}$, $-1$, $-\mathrm{i}$, $1$, $\mathrm{i}$, … periyot 4 ile. Karmaşık düzlemde nokta, birim çember üzerinde çeyrek turlarla dolaşır.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>4.5. bölümle ilişkilendir:</b> $c = \mathrm{i}$ ve $c = 1$ için $z_0 = 0$, $z_{n+1} = z_n^2 + c$ dizisinin ilk terimlerini hesapla. Hangisi sınırlı kalır?</p></div>
+            <div class="b-sol"><p>$c = \mathrm{i}$: $\mathrm{i}$, $-1 + \mathrm{i}$, $-\mathrm{i}$, $-1 + \mathrm{i}$, $-\mathrm{i}$, … sınırlı. $c = 1$: 1, 2, 5, 26, 677, … sınırsız. Dizinin sınırlı kaldığı bütün $c$ değerleri Mandelbrot kümesini oluşturur.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Cardano'nun sofistik sayıları" data-toc-k="X" data-toc-short="Cardano">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Cardano'nun sofistik sayıları</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1545'te İtalyan hekim ve matematikçi Gerolamo Cardano, denklem çözme üzerine bir kitap olan “Ars Magna”yı yayımladı. Kitapta 10'u çarpımları 40 olacak biçimde
+                iki parçaya ayırma sorusunu sorar. Önce bunun açıkça imkânsız olduğunu söyler, ama sonra yine de hesaplar: Parçalar
+                $5 + \sqrt{-15}$ ve $5 - \sqrt{-15}$'tir ve çarpımları $25 - (-15) = 40$'tır.</p>
+            <p>Cardano bu tür hesaplara “sofistik”, yani kılı kırk yaran der ve onların ince olduğu kadar yararsız olduğunu düşünürdü. Bir düzlemin noktaları olarak gösterimin
+                yerleşmesi neredeyse üç yüz yıl daha sürdü; bunda, düzlemin Almanya'da bugün adını taşıdığı Carl Friedrich Gauss'un da payı vardır. Bugün radyo sinyallerini işleyen
+                her akıllı telefonun içinde karmaşık sayılarla hesap vardır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Gerolamo Cardano: “Artis magnae, sive de regulis algebraicis liber unus” (Ars Magna), Nürnberg 1545, 37. bölüm.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>SANAL BİRİM</h4><p>$\mathrm{i}^2 = -1$; gerçek kısmı $a$, sanal kısmı $b$ olan karmaşık sayı $z = a + b\mathrm{i}$.</p></div>
+        <div><p>$\sqrt{-9} = 3\mathrm{i}$; $\mathrm{i}^4 = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>HESAP</h4><p>Cebirsel ifadelerdeki gibi; $\mathrm{i}^2$ yerine $-1$ yazılır.</p></div>
+        <div><p>$(3 + 2\mathrm{i})(1 - 5\mathrm{i}) = 13 - 13\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>EŞLENİK</h4><p>$\overline{z} = a - b\mathrm{i}$, $z \cdot \overline{z} = a^2 + b^2$, gerçek eksene göre yansıma.</p></div>
+        <div><p>$(2 + \mathrm{i})(2 - \mathrm{i}) = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>KARMAŞIK DÜZLEM</h4><p>$z$, $(a, b)$ noktası olarak. Mutlak değer $|z| = \sqrt{a^2 + b^2}$, argüman: pozitif gerçek eksenle yaptığı açı.</p></div>
+        <div><p>$|3 + 4\mathrm{i}| = 5$; $-1 + \mathrm{i}$: $135^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>İKİNCİ DERECEDEN DENKLEMLER</h4><p>$\Delta < 0$ ise: $x_{1,2} = \tfrac{-b \pm \sqrt{-\Delta}\,\mathrm{i}}{2a}$, iki eşlenik çözüm.</p></div>
+        <div><p>$x^2 + 2x + 5 = 0$: $x = -1 \pm 2\mathrm{i}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="6" data-ph="Re ="><p class="b-q-text">$(2 + 3\mathrm{i}) + (4 - \mathrm{i})$ sayısının gerçek kısmı kaçtır?</p><div class="b-sol"><p>$6 + 2\mathrm{i}$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="|z| ="><p class="b-q-text">$|6 - 8\mathrm{i}|$ değerini hesapla.</p><div class="b-sol"><p>$\sqrt{36 + 64} = 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Hangi sayı $3 + 2\mathrm{i}$'nin eşleniğidir?</p><div class="b-mc"><button>$-3 + 2\mathrm{i}$</button><button>$3 - 2\mathrm{i}$</button><button>$-3 - 2\mathrm{i}$</button></div><div class="b-sol"><p>Yalnızca sanal kısmın işareti değişir.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="11" data-ph="Re ="><p class="b-q-text">$(2 - 3\mathrm{i})(4 + \mathrm{i})$ sayısının gerçek kısmı kaçtır?</p><div class="b-sol"><p>$11 - 10\mathrm{i}$</p></div></div>
+            <div class="b-q" data-ans="240" data-tol="0.5" data-ph="Derece"><p class="b-q-text">$-1 - \sqrt3\,\mathrm{i}$ sayısının argümanı kaç derecedir?</p><div class="b-sol"><p>$240^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,866" data-tol="0.001" data-ph="Im ="><p class="b-q-text">$x^2 + x + 1 = 0$. Çözümlerin pozitif sanal kısmı kaçtır (virgülden sonra üç basamak)?</p><div class="b-sol"><p>$\tfrac{\sqrt3}{2} \approx 0{,}866$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">IMAGINARY NUMBERS</span><span class="b-lab-what">Gerçek kısım, sanal kısım, düzlem</span></span></a>
+        <a class="b-lab" data-lab="mandelbrot-deep" href="../../mandelbrot.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">FRAKTALLAR</span><span class="b-lab-what">Mandelbrot ve Julia kümeleri</span></span></a>
+        <a class="b-lab" href="../mathefos11-tr/exkurse.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KİTAP FOS 11 · KARMAŞIK SAYILAR</span><span class="b-lab-what">Karmaşık düzleme bir bakış daha</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 10. sınıf · Saksonya Gymnasium matematik öğretim programına göre seçmeli alan.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-zahlen.js"></script>
+<script src="../../js/buch-tr/zahlen.js"></script>
+<script src="../../js/buch-komplex.js"></script>
+<script src="../../js/buch-tr/komplex.js"></script>
+</body>
+</html>

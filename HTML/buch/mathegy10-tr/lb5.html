@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 10 · Bölüm 5 · Faiz hesabı | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Faiz ve bileşik faiz, kredi ve geri ödeme planı, bir kredinin gerçek maliyeti. Bölüm 5, etkileşimli ders kitabı Matematik · Gymnasium 10: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 5 · ÖĞRENME ALANI 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 5 · ÖĞRENME ALANI 5 · MAYIS</p>
+            <h1>Faiz hesabı</h1>
+            <p class="b-hero-lead">Bir hesapta duran para faizle büyür; borç alan da faiz öder. Bu kısa bölümde yüzde hesabını üstel büyümeyle
+                birleştiriyorsun: <b>faizi</b> ve <b>bileşik faizi</b> hesaplayacak, bir kredi için <b>geri ödeme planı</b> kuracak ve bir kredinin
+                gerçekte neye mal olduğunu bulacaksın.</p>
+            <div class="b-chips"><span class="b-chip">4 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">2 LAB</span><span class="b-chip">TÜKETİCİ EĞİTİMİ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["1000*1.05^x","1000+50*x"]' data-labels='["bileşik faiz","basit faiz"]' data-lat="[22,24]" data-x="-1,31" data-y="-150,4600" data-xl="Yıl" data-yl="€" data-h="240" data-aria="Yüzde 5 ile 1000 avro: basit faize karşı bileşik faiz"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>bir yıl ve bir yılın bölümleri için <b>faizi</b> hesaplamak</li>
+                <li><b>bileşik faizle</b> hesap yapmak: son sermayeyi, başlangıç sermayesini, faiz oranını ve vadeyi bulmak</li>
+                <li>eşit anaparalı ve eşit taksitli ödeme için bir <b>geri ödeme planı</b> kurmak, elektronik tabloyla da</li>
+                <li>teklifleri karşılaştırmak ve bir kredinin gerçekte neye mal olduğunu değerlendirmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="60" data-ph="Avro"><p class="b-q-text">2000 €'nun %3'ü ne kadardır?</p><div class="b-sol"><p>$2000 \cdot 0{,}03 = 60$ €</p></div></div>
+            <div class="b-q" data-ans="2060" data-ph="Avro"><p class="b-q-text">$2000 \cdot 1{,}03$ işlemini hesapla.</p><div class="b-sol"><p>$2060$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Yüzde"><p class="b-q-text">1500 €'nun 45 €'su yüzde kaçtır?</p><div class="b-sol"><p>$\tfrac{45}{1500} = 0{,}03 = \%3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$K_n = K_0 \cdot 1{,}03^n$ hangi büyümeyi tanımlar?</p><div class="b-mc"><button>doğrusal</button><button>üstel</button><button>sınırlı</button></div><div class="b-sol"><p>Her yıl aynı çarpan (1.1. bölüm).</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">DOĞUM HEDİYESİ</div>
+            <div class="b-text"><p>Büyükanne ve büyükbaba, torunları doğduğunda 1000 €'yu yıllık %3 faizle yatırıyor. Para 18. doğum gününe kadar duruyor.</p>
+                <ul><li>Faizler her yıl ödenirse o zaman ne kadar olur? Faizler hesapta kalıp onlara da faiz işlerse ne kadar olur?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">TAKSİTLE AKILLI TELEFON</div>
+            <div class="b-text"><p>Bir akıllı telefon 900 € ya da 41 €'luk 24 aylık taksitle ödeniyor.</p>
+                <ul><li>Taksitli alımda ne kadar fazla ödenir? Bu yüzde kaçtır?</li><li>Bu neden yine de yıllık faiz oranı değildir?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">72 SAYISI</div>
+            <div class="b-text"><p>72'yi bir faiz oranına bölün, örneğin 3'e, 6'ya ya da 9'a.</p>
+                <ul><li>Sonucu, bu faiz oranında bir sermayenin iki katına çıktığı süreyle karşılaştırın (hesap makinesi ya da 4.2. bölüm).</li><li>Neden tam olarak 72?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Faiz ve bileşik faiz" data-toc-k="1" data-toc-short="1 Bileşik faiz">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">2 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Faiz ve bileşik faiz</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Faizler ödenirse her yıl 30 € eklenir, 18 yıl sonra yani $1000 + 18 \cdot 30 = 1540$ €. Hesapta kalırlarsa
+                her yıl $1{,}03$ ile çarpılır: $1000 \cdot 1{,}03^{18} \approx 1702{,}43$ €. 160 €'yu aşan fark, faizin faizidir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · FAİZ VE BİLEŞİK FAİZ</div>
+                <div class="b-text">
+                    <p><b>Yıllık faiz:</b> $Z = K \cdot \tfrac{p}{100}$ · $m$ ay için: $Z = K \cdot \tfrac{p}{100} \cdot \tfrac{m}{12}$ ($K$ sermaye, $Z$ faiz, $p$ faiz oranı)</p>
+                    <p><b>Bileşik faiz:</b> Faizler hesapta kalırsa onlara da faiz işler: $$K_n = K_0 \cdot q^n \quad \text{faiz çarpanı } q = 1 + \tfrac{p}{100} \text{ ile}$$</p>
+                    <p>Düzenlemek: başlangıç sermayesi $K_0 = \tfrac{K_n}{q^n}$ · faiz çarpanı $q = \sqrt[n]{\tfrac{K_n}{K_0}}$ · vade $n = \tfrac{\log(K_n / K_0)}{\log q}$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>72 kuralı:</b> Bir sermaye $\%p$ faizle yaklaşık $\tfrac{72}{p}$ yılda iki katına çıkar. %6'da yani yaklaşık 12 yılda.</p>
+            <p class="b-note"><b>Tam yıllar:</b> Faizler yalnızca yıl sonunda eklenirse 7,4 yıl gibi hesaplanan bir vade 8 yıla yuvarlanır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · BİLEŞİK FAİZ</div>
+        <p class="b-help" style="margin:0 0 12px">Başlangıç sermayesini, faiz oranını ve vadeyi değiştir. Turuncu bileşik faizle, mavi basit faizle.</p>
+        <div data-widget="zins"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · SON SERMAYE</div>
+            <div class="b-text"><p>1000 € 18 yıl boyunca %3 ile yatırılıyor. Basit faizi ve bileşik faizi karşılaştır.</p></div>
+            <div class="b-sol"><p>Basit: $1000 + 18 \cdot 30 = 1540$ €. Bileşik faiz: $1000 \cdot 1{,}03^{18} \approx 1702{,}43$ €.</p>
+                <p>Bileşik faiz <span class="b-res">162,43 € daha fazla</span> getirir.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · VADE</div>
+            <div class="b-text"><p>%2,5 faizle 5000 €'nun 6000 €'ya çıkması ne kadar sürer?</p></div>
+            <div class="b-sol"><p>$5000 \cdot 1{,}025^n = 6000 \Rightarrow 1{,}025^n = 1{,}2 \Rightarrow n = \tfrac{\log 1{,}2}{\log 1{,}025} \approx 7{,}4$.</p>
+                <p>Faiz yılda bir eklenirse 6000 €'ya <span class="b-res">8 yıl sonra</span> ulaşılır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Faizi hesapla: a) %2 ile bir yıl için 2500 € &nbsp; b) %3,5 ile 4 ay için 800 €</p></div>
+            <div class="b-sol"><p>a) 50 € &nbsp; b) $800 \cdot 0{,}035 \cdot \tfrac{4}{12} \approx 9{,}33$ €</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>5000 € %4 bileşik faizle yatırılıyor. 5 yıl ve 10 yıl sonra ne kadar olur?</p></div>
+            <div class="b-sol"><p>$5000 \cdot 1{,}04^5 \approx 6083{,}26$ € ve $5000 \cdot 1{,}04^{10} \approx 7401{,}22$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>%3 ile 8 yıl sonra hesapta tam 10.000 € olması için hangi başlangıç sermayesi gerekir?</p></div>
+            <div class="b-sol"><p>$K_0 = \tfrac{10.000}{1{,}03^8} \approx 7894{,}09$ €</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>4000 € hangi faiz oranıyla 6 yılda 5000 €'ya çıkar?</p></div>
+            <div class="b-sol"><p>$q = \sqrt[6]{1{,}25} \approx 1{,}0379$, yani yaklaşık %3,79.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>10.000 € için 10 yıllık iki teklif var: A sabit %3 ile, B ilk beş yıl %2, son beş yıl %4 ile. Hangisi daha iyi? Önce tahmin et, sonra hesapla.</p></div>
+            <div class="b-sol"><p>A: $10.000 \cdot 1{,}03^{10} \approx 13.439{,}16$ €. B: $10.000 \cdot 1{,}02^5 \cdot 1{,}04^5 \approx 13.432{,}83$ €. İkisinin ortalaması da %3 olsa da A biraz daha iyidir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="50" data-ph="Avro"><p class="b-q-text">%2 ile 2500 € bir yılda ne kadar faiz getirir?</p><div class="b-sol"><p>$2500 \cdot 0{,}02 = 50$ €</p></div></div>
+        <div class="b-q" data-ans="6083,26" data-tol="0.01" data-ph="Avro"><p class="b-q-text">%4 bileşik faizle 5000 €: 5 yıl sonra ne kadar olur?</p><div class="b-sol"><p>$5000 \cdot 1{,}04^5 \approx 6083{,}26$ €</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">%2,5'te faiz çarpanı nedir?</p><div class="b-mc"><button>$2{,}5$</button><button>$0{,}025$</button><button>$1{,}025$</button></div><div class="b-sol"><p>$q = 1 + \tfrac{2{,}5}{100}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Kredi ve geri ödeme" data-toc-k="2" data-toc-short="2 Kredi">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">ELEKTRONİK TABLOYLA · 2 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Kredi ve geri ödeme</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Taksitli alımda $24 \cdot 41 = 984$ € ödenir, yani 84 € daha fazla, fiyatın %9'undan biraz fazlası. Ama tam tutar yalnızca başta borç alınmış olduğu ve borç her taksitle
+                azaldığı için yıllık faiz oranı, iki yıla yayılan %9'un düşündürdüğünden daha yüksektir. Bir kredinin tam olarak nasıl işlediğini bir <b>geri ödeme planı</b> gösterir.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · GERİ ÖDEME</div>
+                <div class="b-text">
+                    <p>Bir <b>kredide</b> her yıl <b>kalan borca</b> faiz ödenir ve bunun bir kısmı geri ödenir. Taksit = faiz + anapara ödemesi.</p>
+                    <p><b>Eşit anaparalı ödeme:</b> her yıl aynı anapara ödemesi $T = \tfrac{S_0}{n}$; faizler ve dolayısıyla taksitler küçülür.</p>
+                    <p><b>Eşit taksitli (annüite) ödeme:</b> her yıl aynı taksit $A$, yani <b>annüite</b>. Faiz payı azalır, anapara payı artar.</p>
+                    <p>Bir <b>geri ödeme planı</b> yıl yıl kalan borcu, faizi, anapara ödemesini ve taksiti gösterir. Kredinin maliyeti bütün faizlerin toplamıdır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Elektronik tablo:</b> B2'de kalan borç, faiz <code>=B2*6%</code>, anapara ödemesi <code>=Taksit-C2</code>, yeni kalan borç <code>=B2-D2</code>, sonra aşağı doğru çek.</p>
+            <p class="b-note"><b>Annüite:</b> $A = S_0 \cdot \dfrac{q^n (q - 1)}{q^n - 1}$. Formülü ezberlemen gerekmez; araç ve her elektronik tablo (DEVRESEL_ÖDEME fonksiyonu) onu hesaplar.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · GERİ ÖDEME PLANI</div>
+        <p class="b-help" style="margin:0 0 12px">Aynı kredi için eşit taksitli ve eşit anaparalı ödemeyi karşılaştır. Çubuklar her taksitin faiz ve anapara ödemesinden nasıl oluştuğunu gösterir.</p>
+        <div data-widget="tilgung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · EŞİT ANAPARALI ÖDEME</div>
+            <div class="b-text"><p>10.000 € %6 ile 5 yılda eşit anapara ödemeleriyle geri ödeniyor. Taksitleri yaz. Kredinin maliyeti nedir?</p></div>
+            <div class="b-sol"><p>Her yıl anapara ödemesi 2000 €. Kalan borca faiz: 600, 480, 360, 240 ve 120 €. Taksitler: 2600, 2480, 2360, 2240 ve 2120 €.</p>
+                <p>Maliyet: <span class="b-res">1800 € faiz</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · EŞİT TAKSİTLİ ÖDEME</div>
+            <div class="b-text"><p>Aynı kredi eşit taksitlerle: Annüite 2373,96 €. Geri ödeme planının ilk yılını kur ve maliyeti hesapla.</p></div>
+            <div class="b-sol"><p>1. yıl: faiz $10.000 \cdot 0{,}06 = 600$ €, anapara ödemesi $2373{,}96 - 600 = 1773{,}96$ €, kalan borç 8226,04 €.</p>
+                <p>Toplam $5 \cdot 2373{,}96 = 11.869{,}80$ €, yani <span class="b-res">yaklaşık 1869,80 € faiz</span>. Başta daha yavaş geri ödendiği için eşit anaparalı ödemedekinden fazla.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>%5 ile 6000 € için 3 yıllık eşit anaparalı ödemenin geri ödeme planını kur.</p></div>
+            <div class="b-sol"><p>Her yıl anapara ödemesi 2000 €. Faizler 300, 200, 100 €, taksitler 2300, 2200, 2100 €. Maliyet 600 €.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Akıllı telefon: hemen 900 € ya da 41 €'luk 24 taksit. Taksitli alımda kaç avro ve yüzde kaç fazla ödenir?</p></div>
+            <div class="b-sol"><p>984 €, yani 84 € fazla; bu, fiyatın yaklaşık %9,3'üdür.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Örnek 4'teki geri ödeme planını ikinci yıl için sürdür.</p></div>
+            <div class="b-sol"><p>Faiz $8226{,}04 \cdot 0{,}06 \approx 493{,}56$ €, anapara ödemesi $2373{,}96 - 493{,}56 = 1880{,}40$ €, kalan borç $8226{,}04 - 1880{,}40 = 6345{,}64$ € (sente yuvarlanmış).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>20.000 €'luk bir otomobil %7'lik bir krediyle 6 yılda eşit taksitlerle ödeniyor. Annüite 4195,92 €. Otomobil toplam kaça mal olur?</p></div>
+            <div class="b-sol"><p>$6 \cdot 4195{,}92 = 25.175{,}52$ €, yani 5175 €'dan biraz fazla faiz; satın alma fiyatının yaklaşık dörtte biri.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir vadesiz hesap 3 ay boyunca 1500 € ekside kalıyor; banka bunun için yıllık %12 faiz alıyor (kredili mevduat hesabı). Bu neye mal olur? %4'lük bir taksitli krediyle karşılaştır. Ne önerirsin?</p></div>
+            <div class="b-sol"><p>Kredili mevduat: $1500 \cdot 0{,}12 \cdot \tfrac{3}{12} = 45$ €. %4 ile yalnızca 15 € olurdu. Kredili mevduat kısa süreli sıkışıklıklar içindir; uzun vadede çok pahalıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1800" data-ph="Avro"><p class="b-q-text">%6 ile 10.000 €, 5 yılda eşit anaparalı ödeme. Toplam ne kadar faiz ödenir?</p><div class="b-sol"><p>$600 + 480 + 360 + 240 + 120 = 1800$ €</p></div></div>
+        <div class="b-q" data-ans="1773,96" data-tol="0.01" data-ph="Avro"><p class="b-q-text">Annüite 2373,96 €, kalan borç 10.000 €, %6. İlk yıldaki anapara ödemesi ne kadardır?</p><div class="b-sol"><p>$2373{,}96 - 600 = 1773{,}96$ €</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Eşit taksitli ödemede her yıl ne aynı kalır?</p><div class="b-mc"><button>taksit</button><button>anapara ödemesi</button><button>faiz</button></div><div class="b-sol"><p>Annüite. Faiz azalır, anapara ödemesi artar.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>72 kuralını %6 ve %4 için kontrol et: Bir sermaye gerçekte kaç yılda iki katına çıkar?</p></div>
+            <div class="b-sol"><p>%6: $\tfrac{\log 2}{\log 1{,}06} \approx 11{,}9$ yıl (kural: 12). %4: $\approx 17{,}7$ yıl (kural: 18).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Enflasyon:</b> Fiyatlar yılda %2 artıyor. Bugün onunla satın alınabilecek şeye göre ölçülürse 100 € 10 yıl sonra ne değerde olur?</p></div>
+            <div class="b-sol"><p>$\tfrac{100}{1{,}02^{10}} \approx 82{,}03$ €. Faiz olmadan para değer kaybeder.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>4.5. bölümle ilişkilendir:</b> Her yılın sonunda %3 faizli bir hesaba 1200 € yatırılıyor. Bakiyeleri yinelemeli bir dizi olarak yaz ve araçla (birikim planı) ya da bir tabloyla 10 yıl sonraki bakiyeyi hesapla.</p></div>
+            <div class="b-sol"><p>$K_0 = 0$, $K_{n+1} = 1{,}03 \cdot K_n + 1200$. 10 yıl sonra yaklaşık 13.756,66 €; bunun 12.000 €'su yatırılmış para.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Para %3 ile yatırılabiliyorsa hangisi daha iyi: şimdi 10.000 € mü, 4 yıl sonra 11.500 € mu? Bugünkü değerle $K_0 = \tfrac{K_n}{q^n}$ gerekçelendir.</p></div>
+            <div class="b-sol"><p>4 yıl sonraki 11.500 €'nun bugünkü değeri: $\tfrac{11.500}{1{,}03^4} \approx 10.217{,}60$ €. Bu 10.000 €'dan fazladır: Sonraki ödeme daha iyidir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Pacioli'nin 72 kuralı" data-toc-k="X" data-toc-short="72 kuralı">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">EKONOMİ TARİHİ</span></div>
+    <h2>Pacioli'nin 72 kuralı</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1494'te Venedik'te tüccarlar için kalın bir hesap kitabı yayımlandı: Fransisken keşişi Luca Pacioli'nin “Summa de arithmetica”sı. Kitap İtalyan ticaret kentlerinin
+                matematik bilgisini derliyor ve diğer şeylerin yanı sıra çift taraflı kayıt usulünün (muhasebenin) ilk basılı anlatımını içeriyordu.</p>
+            <p>Kitabın ortasında hiçbir gerekçe verilmeyen bir kural durur: Bir sermayenin kaç yılda iki katına çıktığını bilmek isteyen, 72'yi faiz oranına bölsün. %6'da 12 yıl eder.
+                Bugün bunu açıklayabiliyoruz: Tam ikiye katlanma süresi $\tfrac{\log 2}{\log(1 + p/100)}$'dür ve küçük faiz oranlarında bu değer $\tfrac{70}{p}$'ye yakındır.
+                72 alınır, çünkü 72; 2, 3, 4, 6, 8, 9 ve 12'ye tam bölünür. Pacioli kuralı türetmediğine göre, kural muhtemelen ondan önce de tüccarlar arasında biliniyordu.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Luca Pacioli: “Summa de arithmetica, geometria, proportioni et proportionalità”, Venedik 1494, yaprak 181, no. 44.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>FAİZ</h4><p>$Z = K \cdot \tfrac{p}{100}$, $m$ ay için $\tfrac{m}{12}$ ile çarp.</p></div>
+        <div><p>%3,5 ile 4 ay için 800 €: 9,33 €</p></div></div>
+    <div class="b-rueck"><div><h4>BİLEŞİK FAİZ</h4><p>$q = 1 + \tfrac{p}{100}$ ile $K_n = K_0 \cdot q^n$</p></div>
+        <div><p>$1000 \cdot 1{,}03^{18} \approx 1702{,}43$ €</p></div></div>
+    <div class="b-rueck"><div><h4>DÜZENLEMEK</h4><p>$K_0 = \tfrac{K_n}{q^n}$, $q = \sqrt[n]{\tfrac{K_n}{K_0}}$, $n = \tfrac{\log(K_n/K_0)}{\log q}$</p></div>
+        <div><p>%2,5 ile 5000 € → 6000 €: 8 yıl sonra</p></div></div>
+    <div class="b-rueck"><div><h4>GERİ ÖDEME</h4><p>Taksit = kalan borcun faizi + anapara ödemesi. Eşit anaparalı: aynı anapara ödemesi, annüite: aynı taksit.</p></div>
+        <div><p>%6 ile 5 yılda 10.000 €: 1800 € ya da 1869,80 € faiz</p></div></div>
+    <div class="b-rueck"><div><h4>BİR KREDİNİN MALİYETİ</h4><p>Bütün faizlerin toplamı. Kısa vade ve düşük faiz oranı para kazandırır.</p></div>
+        <div><p>%12'lik kredili mevduat, %4'lük bir krediden üç kat pahalıdır</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1,035" data-ph="q ="><p class="b-q-text">%3,5'te faiz çarpanı nedir?</p><div class="b-sol"><p>$1{,}035$</p></div></div>
+            <div class="b-q" data-ans="2000" data-ph="Avro"><p class="b-q-text">10.000 € 5 yılda eşit anapara ödemeleriyle geri ödeniyor. Yıllık anapara ödemesi ne kadardır?</p><div class="b-sol"><p>$\tfrac{10.000}{5} = 2000$ €</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="Yıl"><p class="b-q-text">%6'da bir sermaye yaklaşık kaç yılda iki katına çıkar (72 kuralı)?</p><div class="b-sol"><p>$\tfrac{72}{6} = 12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · DİJİTAL ARAÇLARLA</div>
+            <div class="b-q" data-ans="7894,09" data-tol="0.01" data-ph="Avro"><p class="b-q-text">Hangi başlangıç sermayesi %3 ile 8 yılda 10.000 €'ya çıkar?</p><div class="b-sol"><p>$\tfrac{10.000}{1{,}03^8} \approx 7894{,}09$ €</p></div></div>
+            <div class="b-q" data-ans="3,79" data-tol="0.01" data-ph="Yüzde"><p class="b-q-text">4000 € hangi faiz oranıyla 6 yılda 5000 €'ya çıkar (virgülden sonra iki basamak)?</p><div class="b-sol"><p>$\left(\sqrt[6]{1{,}25} - 1\right) \cdot 100 \approx 3{,}79$</p></div></div>
+            <div class="b-q" data-ans="82,03" data-tol="0.01" data-ph="Avro"><p class="b-q-text">Yılda %2 enflasyon: 100 € 10 yıl sonra ne değerde olur?</p><div class="b-sol"><p>$\tfrac{100}{1{,}02^{10}} \approx 82{,}03$ €</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA ALIŞTIRMA (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../mathefos11-tr/wb2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KİTAP FOS 11 · FİNANS MATEMATİĞİ</span><span class="b-lab-what">Birikim planları, eşit anaparalı ve eşit taksitli ödeme</span></span></a>
+        <a class="b-lab" href="../mathe11-tr/lb3-2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">KİTAP BGY 11 · BÜYÜME</span><span class="b-lab-what">Bileşik faiz ve büyüme</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 10. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 5.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-finanz.js"></script>
+<script src="../../js/buch-tr/finanz.js"></script>
+</body>
+</html>
