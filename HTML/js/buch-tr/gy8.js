@@ -27,6 +27,10 @@ window.BuchTR && BuchTR.add('gy8', {
         'verschieden groß': 'farklı büyüklükte', 'Größe der Felder': 'Dilimlerin büyüklüğü', 'Drehen': 'Çevir',
         // ziffern8 (coin: Wappen = tura T, Zahl = yazı Y; "Würfel" is the die here; the sentences with numbers are rules below)
         'als Münze': 'para olarak', 'als Würfel': 'zar olarak', 'Lesart': 'Okuma biçimi', 'Neue Tabelle': 'Yeni tablo',
+        // wegzeit8 (Mia → Selin, as sözlük mathegy7-tr; the distance s and the time t stay; "m cinsinden s" as js/buch-tr/integral.js)
+        'Zeit $t$ in min': 'Zaman $t$ (min)', 't in min': 'min cinsinden t', 's in m': 'm cinsinden s', 'Weg-Zeit-Diagramm des Schulwegs': 'Okul yolunun yol-zaman grafiği',
+        'Zuhause': 'Ev', 'Haltestelle': 'Durak', 'Schule': 'Okul',
+        'Der Schulweg als Strecke, der Punkt zeigt, wo Mia gerade ist': "Doğru parçası olarak okul yolu; nokta, Selin'in o an nerede olduğunu gösterir",
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -54,6 +58,10 @@ window.BuchTR && BuchTR.add('gy8', {
         [' · Wahrscheinlichkeit $P(E)', ' · olasılık $P(E)'],
         // ziffern8
         ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', 'Çift rakam (0, 2, 4, 6, 8) = tura, tek rakam = yazı. Her rakam bir para atışıdır.'],
+        // wegzeit8
+        ['Mia ist in der Schule angekommen.', 'Selin okula vardı.'], ['Der Graph steigt gleichmäßig.', 'Grafik düzgün biçimde yükselir.'],
+        ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', 'Grafik yataydır: Zaman ilerler, yol aynı kalır.'],
+        ['Hier steigt der Graph am steilsten.', 'Burada grafik en dik biçimde yükselir.'], ['Der Graph steigt flacher als beim ersten Fußweg.', 'Grafik, ilk yürüyüşe göre daha az dik yükselir.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -108,6 +116,11 @@ window.BuchTR && BuchTR.add('gy8', {
         [/Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen \(grau\)\. So entstehen (\d+) Würfe\./g,
             "1'den 6'ya kadar rakamlar zarın üst yüzündeki sayılardır; 0, 7, 8 ve 9 atlanır (gri). Böylece $1 atış elde edilir."],
         [/(<table class="b-table g-tab"><tr><th>)Augenzahl(?=<\/th>)/g, '$1Zardaki sayı'], [/<tr><td>absolut<\/td>/g, '<tr><td>mutlak</td>'], [/<tr><td>relativ<\/td>/g, '<tr><td>göreli</td>'],
+        // wegzeit8: "Nach $t = 5$ min ist Mia <span …>$400$ m</span> von zu Hause entfernt." and "Sie fährt mit dem Bus: $300$ m pro Minute. "
+        [/Nach \$t = ([^$]*)\$ min ist Mia (<span class="b-res">\$[^$]*\$ m<\/span>) von zu Hause entfernt\./g, (m, t, d) => '$t = ' + t + '$ min sonra Selin evden ' + d + ' uzaktadır.'],
+        [/Sie (geht zu Fuß zur Haltestelle|wartet an der Haltestelle|fährt mit dem Bus|geht das letzte Stück zur Schule)(?:: \$(\d+)\$ m pro Minute\. |\. )/g,
+            (m, d, v) => ({ 'geht zu Fuß zur Haltestelle': 'Durağa yürüyor', 'wartet an der Haltestelle': 'Durakta bekliyor', 'fährt mit dem Bus': 'Otobüsle gidiyor',
+                'geht das letzte Stück zur Schule': 'Okula kalan son parçayı yürüyor' })[d] + (v ? ': dakikada $' + v + '$ m. ' : '. ')],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
