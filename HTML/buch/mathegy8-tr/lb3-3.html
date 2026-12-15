@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 8 · Bölüm 3.3 · Doğrusal denklem sistemleri | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Grafikle ve hesapla çözmek, çözülebilirlik, modelleme. Bölüm 3.3, etkileşimli ders kitabı Matematik · Gymnasium 8: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 3.3 · ÖĞRENME ALANI 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 3.3 · ÖĞRENME ALANI 3 · MART</p>
+            <h1>Doğrusal denklem sistemleri</h1>
+            <p class="b-hero-lead">Bir kafeste sülünler ve tavşanlar var; toplam 35 baş ve 94 bacak. Her türden kaç hayvan var? İki bilinmeyen iki denklem ister.
+                <b>Doğrusal denklem sistemlerini</b> grafikle iki doğru olarak ve hesapla çözmeyi, <b>tek</b> çözümün, <b>hiç</b> çözümün ya da
+                <b>sonsuz sayıda</b> çözümün ne zaman olduğunu ve gerçek hayat problemlerinin bunlarla nasıl <b>modellendiğini</b> öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">MODELLEME</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-x+5","0.5*x+2"]' data-labels='["I","II"]' data-lat="[0.6,4.6]" data-x="-1,6" data-y="-1,6" data-pts="[[2,3]]" data-h="240" data-aria="İki doğru K(2, 3) noktasında kesişir"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>iki bilinmeyenli gerçek hayat problemlerini bir <b>denklem sistemine</b> çevirmek</li>
+                <li>denklem sistemlerini <b>grafikle</b> çözmek: iki doğru, bir kesişim noktası</li>
+                <li>denklem sistemlerini <b>hesapla</b> çözmek, hesap makinesi olmadan ve CAS ile</li>
+                <li>bütün <b>çözülebilirlik durumlarını</b> ayırt etmek, grafik ve hesap yöntemlerini değerlendirmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$3x - 2 = 10$ denklemini çöz.</p><div class="b-sol"><p>$3x = 12$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="y ="><p class="b-q-text">$y = 2x + 1$. $x = 2$'ye hangi $y$ karşılık gelir?</p><div class="b-sol"><p>$4 + 1$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="m ="><p class="b-q-text">$y = -x + 3$ doğrusunun eğimi?</p><div class="b-sol"><p>$x$'in önünde $-1$ var.</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Değer"><p class="b-q-text">$2x + y$ ifadesinde $x = 2$ ve $y = 3$ yaz.</p><div class="b-sol"><p>$4 + 3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">SİNEMA BİLETLERİ</div>
+            <div class="b-text"><p>Bir aile 2 yetişkin ve 3 genç için 39 € ödüyor. Başka bir aile 1 yetişkin ve 4 genç için 32 € ödüyor.</p>
+                <ul><li>Yetişkin bileti kaç avro, genç bileti kaç avro? Deneyerek bulabiliyor musunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">SÜLÜNLER VE TAVŞANLAR</div>
+            <div class="b-text"><p>Kafeste 35 baş ve 94 bacak var.</p>
+                <ul><li>Bir tabloyla düzenli olarak deneyin. Daha hızlı bir yol bulabiliyor musunuz? Bütün hayvanlar tavşan olsaydı ne olurdu?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İKİ DOĞRU</div>
+            <div class="b-text"><p>Bir kâğıda iki doğru çizin.</p>
+                <ul><li>Kaç ortak noktaları olabilir? Bütün durumları bulun ve her biri için bir örnek çizin.</li></ul></div>
+            <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DENKLEM SİSTEMLERİ</span><span class="b-lab-what">Doğruları sürükle, formülleri izle</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Grafikle çözmek" data-toc-k="1" data-toc-short="1 Grafikle">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Denklem sistemlerini grafikle çözmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir yetişkin (erişkin) bileti $e$ avro, bir genç bileti $g$ avro olsun. $2e + 3g = 39$ denkleminin birçok çözümü vardır, örneğin $e = 12, g = 5$ ya da $e = 15, g = 3$.
+                Bütün çözümleri birlikte bir doğru oluşturur. İkinci denklem $e + 4g = 32$ ikinci bir doğrudur. İki denklemi birden yalnızca <b>kesişim noktaları</b> sağlar.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DENKLEM SİSTEMLERİNİ GRAFİKLE ÇÖZMEK</div>
+                <div class="b-text">
+                    <p>İki denklemli ve iki bilinmeyenli bir <b>doğrusal denklem sistemi</b> şu biçimdedir:</p>
+                    <p>$\begin{aligned} \text{I:}&amp;\quad ax + by = c \\ \text{II:}&amp;\quad dx + ey = f \end{aligned}$</p>
+                    <p>Bir <b>çözüm</b>, <b>iki</b> denklemi de sağlayan bir sayı ikilisidir $(x, y)$.</p>
+                    <p><b>Grafikle:</b> iki denklemde de $y$'yi yalnız bırak, doğruları çiz, <b>kesişim noktasını</b> oku ve iki denklemde de <b>sağlama</b> yap.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Dört adımda modelleme:</b> 1. Bilinmeyenleri anlamlarıyla belirle. 2. İki denklem kur. 3. Çöz. 4. Gerçek durumda kontrol et ve cevapla.</p>
+            <p class="b-note"><b>Okumanın sınırları:</b> Kesişim noktası $(2{,}35; 2{,}85)$'te ise tam olarak okunamaz.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ DENKLEM, İKİ DOĞRU</div>
+        <p class="b-help" style="margin:0 0 12px">II. denklemdeki $a$, $b$ ve $c$'yi değiştir ve kesişim noktasını izle. Kesişim noktası olmayan ayarlar bulabilir misin?</p>
+        <div data-widget="geraden"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · OKUMAK</div>
+            <div class="b-text"><p>Grafikle çöz: I: $y = -x + 5$, II: $y = 0{,}5x + 2$.</p></div>
+            <div class="b-sol"><p>Doğrular, bölüm başındaki resimdeki gibi <span class="b-res">$K(2, 3)$</span>'te kesişir.</p>
+                <p>Sağlama: I: $-2 + 5 = 3$, II: $1 + 2 = 3$. Öyleyse $\text{Ç} = \{(2, 3)\}$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · SİNEMA BİLETLERİ</div>
+            <div class="b-text"><p>Keşiflerdeki sinema problemini grafikle çöz.</p></div>
+            <div class="b-sol"><p>$g$ yatay ve $e$ dikey eksende: I: $e = 19{,}5 - 1{,}5g$, II: $e = 32 - 4g$. Doğrular $g = 5$, $e = 12$'de kesişir.</p>
+                <p><span class="b-res">Yetişkinler 12 €, gençler 5 € öder.</span> Sağlama: $24 + 15 = 39$ ve $12 + 20 = 32$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Grafikle çöz ve sağlamasını yap: a) $y = 2x - 1$, $y = -x + 5$ &nbsp; b) $y = x + 1$, $y = -2x + 4$ &nbsp; c) $x + y = 6$, $x - y = 2$</p></div>
+            <div class="b-sol"><p>a) $(2, 3)$ &nbsp; b) $(1, 2)$ &nbsp; c) $y$ yalnız bırakılınca $y = -x + 6$ ve $y = x - 2$: $(4, 2)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$(3, -1)$, I: $2x + y = 5$, II: $x - 2y = 5$ sisteminin bir çözümü müdür?</p></div>
+            <div class="b-sol"><p>I: $6 - 1 = 5$, II: $3 + 2 = 5$. İkisi de doğru, öyleyse evet.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>A tarifesi aylık 10 € ve dakika başına 0,05 €, B tarifesi aylık 4 € ve dakika başına 0,15 € tutuyor. İki ücreti denklem olarak yaz, çiz ve ikisinin ne zaman aynı tuttuğunu oku.</p></div>
+            <div class="b-sol"><p>$k = 10 + 0{,}05t$ ve $k = 4 + 0{,}15t$. $6 = 0{,}1t$ olduğunda, yani 60 dakikada eşit (13 €). Daha çok konuşan için A daha iyidir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir dikdörtgenin çevresi 26 cm'dir. Uzun kenarı kısa kenarından 3 cm fazladır. Bir denklem sistemi kur ve grafikle çöz.</p></div>
+            <div class="b-sol"><p>$2a + 2b = 26$ ve $a = b + 3$. Kesişim noktası: $b = 5$, $a = 8$. Dikdörtgenin uzun kenarı 8 cm, kısa kenarı 5 cm'dir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$y = 0{,}7x + 1{,}2$ ve $y = -1{,}3x + 5{,}9$ doğrularının kesişim noktasını olabildiğince kesin oku. Bu neden zordur? Sonra hesapla.</p></div>
+            <div class="b-sol"><p>Okunan yaklaşık $(2{,}4; 2{,}8)$. Hesaplanan: $2x = 4{,}7$, $x = 2{,}35$ ve $y = 0{,}7 \cdot 2{,}35 + 1{,}2 = 2{,}845$. Kareli çizgilerin arasında yalnızca yaklaşık tahmin edilir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Örnek 1'deki kesişim noktasının x koordinatı?</p><div class="b-sol"><p>$K(2, 3)$</p></div></div>
+        <div class="b-q" data-ans="12" data-ph="Avro"><p class="b-q-text">Yetişkin sinema biletinin fiyatı?</p><div class="b-sol"><p>$e = 32 - 4 \cdot 5$</p></div></div>
+        <div class="b-q" data-ans="60" data-ph="Dakika"><p class="b-q-text">3. alıştırmadaki tarifeler kaç dakikada aynı tutar?</p><div class="b-sol"><p>$0{,}1t = 6$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Hesapla çözmek" data-toc-k="2" data-toc-short="2 Hesapla">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">CAS · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Denklem sistemlerini hesapla çözmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Sülünler $s$ ve tavşanlar $t$: I: $s + t = 35$ (başlar), II: $2s + 4t = 94$ (bacaklar). I'den $s = 35 - t$ çıkar. Bu II'de yerine konursa
+                tek bilinmeyenli bir denklem kalır: $2(35 - t) + 4t = 94$, yani $70 + 2t = 94$, $t = 12$ ve $s = 23$.</p></div></div>
+            <div class="b-text"><p>Bütün hesap yöntemlerinin fikri aynıdır: Bir bilinmeyen <b>yok edilir</b>, geriye zaten çözebildiğin birinci dereceden bir denklem kalır.
+                Üç yöntemin hepsine hâkim olman gerekmez. Birini seç ve onu sağlamca çalış.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · HESAPLA ÇÖZMEK</div>
+                <div class="b-text">
+                    <p><b>Yerine koyma yöntemi:</b> bir denklemde bir bilinmeyeni yalnız bırak ve diğer denklemde yerine koy.</p>
+                    <p><b>Eşitleme yöntemi:</b> iki denklemde de aynı bilinmeyeni yalnız bırak ve eşitle.</p>
+                    <p><b>Yok etme yöntemi:</b> denklemleri, toplanınca bir bilinmeyen yok olacak şekilde sayılarla çarp.</p>
+                    <p>Sonra ikinci bilinmeyeni hesapla, <b>iki</b> denklemde de <b>sağlama</b> yap ve çözüm kümesini yaz: $\text{Ç} = \{(x, y)\}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hangi yöntem?</b> Bir bilinmeyen zaten yalnızsa: yerine koy. İki denklem de $y = \ldots$ biçimindeyse: eşitle. Bir bilinmeyenin katsayılarının işaretleri zıtsa: topla.</p>
+            <p class="b-note"><b>CAS:</b> Küsuratlı sayılarda hesabı hesap makinesi yapar, örneğin <code>solve(1.7x+2.3y=9.1 and 0.4x-1.1y=-2.6,{x,y})</code> ile.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ADIM ADIM</div>
+        <p class="b-help" style="margin:0 0 12px">Bir yöntem seç ve adımları tek tek aç. Her adımı önce kendin hesapla. Sonunda iki doğruyu ve kesişim noktalarını görürsün.</p>
+        <div data-widget="lgs8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · YERİNE KOYMA</div>
+            <div class="b-text"><p>Çöz: I: $y = 3x - 1$, II: $2x + y = 9$.</p></div>
+            <div class="b-sol"><p>I'i II'de yerine koy: $2x + 3x - 1 = 9$, yani $5x = 10$ ve $x = 2$. Sonra $y = 3 \cdot 2 - 1 = 5$.</p>
+                <p>Sağlama: I: $5 = 6 - 1$, II: $4 + 5 = 9$. <span class="b-res">$\text{Ç} = \{(2, 5)\}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · YOK ETME</div>
+            <div class="b-text"><p>Çöz: I: $3x + 4y = 22$, II: $5x - 2y = 2$.</p></div>
+            <div class="b-sol"><p>II'yi 2 ile çarp: $10x - 4y = 4$. I ile topla: $13x = 26$, yani $x = 2$. I'de: $6 + 4y = 22$, $y = 4$.</p>
+                <p>II'de sağlama: $10 - 8 = 2$. <span class="b-res">$\text{Ç} = \{(2, 4)\}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Yerine koyma yöntemiyle çöz: a) $y = 2x$, $x + y = 12$ &nbsp; b) $x = 4 - y$, $3x + 2y = 10$ &nbsp; c) $y = x + 3$, $2x - y = 1$</p></div>
+            <div class="b-sol"><p>a) $3x = 12$: $(4, 8)$ &nbsp; b) $12 - 3y + 2y = 10$, $y = 2$: $(2, 2)$ &nbsp; c) $2x - x - 3 = 1$, $x = 4$: $(4, 7)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Eşitleme yöntemiyle çöz: a) $y = 3x - 5$, $y = x + 1$ &nbsp; b) $y = -2x + 7$, $y = 0{,}5x + 2$</p></div>
+            <div class="b-sol"><p>a) $3x - 5 = x + 1$, $x = 3$: $(3, 4)$ &nbsp; b) $-2{,}5x = -5$, $x = 2$: $(2, 3)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Yok etme yöntemiyle çöz: a) $x + y = 10$, $x - y = 4$ &nbsp; b) $2x + 3y = 12$, $4x - 3y = 6$ &nbsp; c) $3x + 2y = 7$, $2x + 5y = 12$</p></div>
+            <div class="b-hint"><p>c)'de I'i 2 ile, II'yi 3 ile çarparsın. Sonra çıkarırsın.</p></div>
+            <div class="b-sol"><p>a) $2x = 14$: $(7, 3)$ &nbsp; b) $6x = 18$, $x = 3$, $y = 2$: $(3, 2)$ &nbsp; c) $6x + 4y = 14$ ve $6x + 15y = 36$, yani $11y = 22$, $y = 2$, $x = 1$: $(1, 2)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir otoparkta arabalar ve motosikletler var; toplam 26 taşıt ve 84 tekerlek. Her türden kaç taşıt var?</p></div>
+            <div class="b-sol"><p>$a + m = 26$ ve $4a + 2m = 84$. $m = 26 - a$ ile: $4a + 52 - 2a = 84$, $a = 16$. Yani 16 araba ve 10 motosiklet.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> CAS ile çöz: $1{,}7x + 2{,}3y = 9{,}1$ ve $0{,}4x - 1{,}1y = -2{,}6$. İki basamağa yuvarlanmış değerlerle sağlama yap. Ne dikkatini çekiyor?</p></div>
+            <div class="b-sol"><p>CAS $x = \tfrac{13}{9} \approx 1{,}44$ ve $y = \tfrac{26}{9} \approx 2{,}89$ verir. Yuvarlanmış değerlerle sağlama yalnızca yaklaşık tutar: $1{,}7 \cdot 1{,}44 + 2{,}3 \cdot 2{,}89 = 9{,}095$. Tam kesirler daha kesindir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="12" data-ph="Tavşan"><p class="b-q-text">Kafeste kaç tavşan var?</p><div class="b-sol"><p>$2t = 24$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="y ="><p class="b-q-text">Örnek 3'te $y$?</p><div class="b-sol"><p>$3 \cdot 2 - 1$</p></div></div>
+        <div class="b-q" data-ans="16" data-ph="Araba"><p class="b-q-text">9. alıştırmada otoparkta kaç araba var?</p><div class="b-sol"><p>$2a = 32$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Çözülebilirlik ve modelleme" data-toc-k="3" data-toc-short="3 Çözülebilirlik">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Çözülebilirlik ve modelleme</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Düzlemdeki iki doğru bir noktada kesişebilir, paralel olarak yan yana durabilir ya da tam olarak üst üste çakışabilir.
+                Başka olasılık yoktur. Bu yüzden bir denklem sisteminin çözümlerinde de tam bu üç durum vardır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÜÇ DURUM</div>
+                <div class="b-text">
+                    <p>Doğrular <b>kesişir</b>: <b>tek</b> çözüm.</p>
+                    <p>Doğrular <b>paralel</b> ve farklıdır: çözüm <b>yok</b>, $\text{Ç} = \{\,\}$. Hesaplarken $0 = 4$ gibi bir çelişki çıkar.</p>
+                    <p>Doğrular <b>çakışıktır</b>: <b>sonsuz sayıda</b> çözüm. Hesaplarken $0 = 0$ gibi doğru bir önerme çıkar.</p>
+                    <p>Başka durum olmadığı için bu, <b>durumların eksiksiz bir ayrımıdır</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Grafikle mi, hesapla mı?</b> Resim hangi durumun söz konusu olduğunu hemen gösterir, ama kesin değildir. Hesap kesindir, ama hiçbir şey görülmez. En iyisi ikisini birlikte kullanmaktır.</p>
+            <p class="b-note"><b>İleri bakış:</b> Üç bilinmeyen üç denklem ister. Bunlar düzlemde doğrular yerine uzayda düzlemlerdir ve 11. sınıfta tanıyacağın Gauss eleme yöntemiyle çözülür.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ DOĞRUNUN BİRBİRİNE GÖRE DURUMU</div>
+        <p class="b-help" style="margin:0 0 12px">“Kesişen”, “paralel” ve “çakışık” örneklerini seç; eğimleri ve $y$ eksenini kestikleri yerleri karşılaştır. “Dik”, birbirine dik demektir; kesişmenin özel bir durumudur.</p>
+        <div data-widget="lage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · ÇÖZÜM YOK</div>
+            <div class="b-text"><p>Çöz: I: $2x + y = 3$, II: $4x + 2y = 10$.</p></div>
+            <div class="b-sol"><p>I'i 2 ile çarp: $4x + 2y = 6$. II'den çıkar: $0 = 4$, bir çelişki. <span class="b-res">$\text{Ç} = \{\,\}$</span></p>
+                <p>Resimde: $y = -2x + 3$ ve $y = -2x + 5$'in eğimleri aynı, $y$ eksenini kestikleri yerler farklıdır. Paraleldirler.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · İKİ MUM</div>
+            <div class="b-text"><p>Kırmızı bir mum 24 cm uzunluğunda ve saatte 2 cm eriyor. Beyaz bir mum 18 cm uzunluğunda ve saatte 1,5 cm eriyor. Bir gün aynı boyda olurlar mı?</p></div>
+            <div class="b-sol"><p>$k = 24 - 2t$ ve $b = 18 - 1{,}5t$. Aynı boy: $24 - 2t = 18 - 1{,}5t$, yani $t = 12$ ve $k = b = 0$.</p>
+                <p><span class="b-res">Ancak 12 saat sonra aynı boyda olurlar ve o zaman ikisi de bitmiştir.</span> Hesap doğrudur, cevap gerçek durumda kontrol edilmelidir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesaplamadan kaç çözüm olduğuna karar ver: a) $y = 2x + 1$, $y = 2x - 3$ &nbsp; b) $y = 2x + 1$, $y = -2x + 1$ &nbsp; c) $y = 2x + 1$, $2y = 4x + 2$</p></div>
+            <div class="b-sol"><p>a) yok, paralel &nbsp; b) tek, $(0, 1)$ &nbsp; c) sonsuz sayıda, ikisi aynı doğrudur</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hesapla çöz ve sonucu yorumla: a) $x + y = 4$, $2x + 2y = 8$ &nbsp; b) $x - y = 1$, $y = x + 2$</p></div>
+            <div class="b-sol"><p>a) II, I'in iki katıdır, geriye $0 = 0$ kalır: sonsuz sayıda çözüm &nbsp; b) $x - x - 2 = 1$ işleminden $-2 = 1$ çıkar: çözüm yok</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$c$'nin hangi değeri için $x + 2y = 5$, $2x + 4y = c$ sisteminin sonsuz sayıda çözümü vardır, hangi değerleri için hiç çözümü yoktur?</p></div>
+            <div class="b-sol"><p>$c = 10$ için II, I'in iki katıdır: sonsuz sayıda. Başka her $c$ için doğrular paraleldir: çözüm yok.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir spor kulübü yetişkinlerden aylık 15 €, gençlerden 8 € alıyor. 120 üyesi var ve ayda 1240 € topluyor. Kaç yetişkin üye var?</p></div>
+            <div class="b-sol"><p>$e + g = 120$ ve $15e + 8g = 1240$. $g = 120 - e$ ile: $7e + 960 = 1240$, $e = 40$. Yani 40 yetişkin ve 80 genç.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Grafik ve hesap yönteminin üstünlüklerini ve zayıflıklarını değerlendir. Bunun için $0{,}3x + 0{,}7y = 2{,}1$ ve $1{,}2x - 0{,}4y = 0{,}6$ sistemini iki yoldan da çöz.</p></div>
+            <div class="b-sol"><p>Hesaplanan: $x = 1{,}3125$, $y = 2{,}4375$. Grafikten yalnızca yaklaşık $(1{,}3; 2{,}4)$ okunur. Ama resim tek bir çözüm olduğunu hemen gösterir ve hesap için iyi bir kontroldür.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$y = 2x + 1$, $y = 2x - 3$ sisteminin kaç çözümü vardır?</p><div class="b-mc"><button>hiç</button><button>tek</button><button>sonsuz sayıda</button></div><div class="b-sol"><p>Eğim aynı, $y$ eksenini kestikleri yerler farklı.</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="c ="><p class="b-q-text">13. alıştırmada hangi $c$ için sonsuz sayıda çözüm vardır?</p><div class="b-sol"><p>$2 \cdot 5$</p></div></div>
+        <div class="b-q" data-ans="40" data-ph="Yetişkin"><p class="b-q-text">14. alıştırmadaki spor kulübünde kaç yetişkin var?</p><div class="b-sol"><p>$7e = 280$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Seçtiğin bir yöntemle çöz: a) $2x + y = 7$, $x - y = 2$ &nbsp; b) $3x - 2y = 4$, $x + 2y = 12$</p></div>
+            <div class="b-sol"><p>a) Toplama: $3x = 9$, $x = 3$, $y = 1$ &nbsp; b) Toplama: $4x = 16$, $x = 4$, $y = 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Meyve oranı %90 olan meyve suyuyla meyve oranı %40 olan meyve suyundan, meyve oranı %60 olan 10 litre karışım yapılacak. Her türden ne kadar gerekir?</p></div>
+            <div class="b-sol"><p>$a + b = 10$ ve $0{,}9a + 0{,}4b = 6$. $b = 10 - a$ ile: $0{,}5a + 4 = 6$, $a = 4$. Yani %90'lık sudan 4 L, %40'lık sudan 6 L.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki sayının toplamı 50, farkı 14'tür. Sayılar nedir?</p></div>
+            <div class="b-sol"><p>$x + y = 50$ ve $x - y = 14$: $2x = 64$, yani 32 ve 18.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir tekne akıntı yönünde 24 km'yi 2 saatte, akıntıya karşı aynı yolu 3 saatte gidiyor. Tekne durgun suda ne kadar hızlıdır, ırmak ne kadar hızlı akar?</p></div>
+            <div class="b-hint"><p>Akıntı yönünde teknenin ve ırmağın hızları toplanır, akıntıya karşı çıkarılır.</p></div>
+            <div class="b-sol"><p>$t + a = 12$ ve $t - a = 8$ (ikisi de km/h cinsinden). Yani tekne $t = 10$ km/h, akıntı $a = 2$ km/h.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Aynı kafesteki sülünler ve tavşanlar" data-toc-k="X" data-toc-short="Sunzi">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Aynı kafesteki sülünler ve tavşanlar</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Bölüm başındaki bilmece 1500 yıldan daha eskidir. 3. ile 5. yüzyıl arasında yazılan Usta Sun'un Çince hesap kitabı <i>Sunzi suanjing</i>'de geçer:
+                “Şimdi sülünler ve tavşanlar aynı kafesteler. Üstte 35 baş, altta 94 ayak var.”</p>
+            <p>O zamanlar denklem sistemleri bilinmiyordu. Kitap problemi güzel bir hileyle çözer: Ayakların sayısı yarıya bölünür ve 47 elde edilir.
+                Şimdi her sülün hayalen tek ayağının, her tavşan iki ayağının üstünde durur. 35 baş çıkarılınca her tavşana tam bir ayak kalır: 12 tavşan.
+                Geri kalan 23 hayvan sülündür.</p>
+            <p>2. konudaki denklem sistemin de aynı sonucu verir. Hile yalnızca tam bu bilmece için işe yarar, denklem sistemi ise bütün benzerleri için.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> Sunzi suanjing (Usta Sun'un hesap el kitabı), 3. cilt, Çin, 3. ile 5. yüzyıl arası.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>DENKLEM SİSTEMİ</h4><p>iki denklem, iki bilinmeyen; çözüm ikisini de sağlar</p></div>
+        <div><p>Sinema biletleri: $e = 12$, $g = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>GRAFİKLE</h4><p>iki doğru çiz, kesişim noktasını oku, sağlama yap</p></div>
+        <div><p>$K(2, 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>HESAPLA</h4><p>yerine koyma, eşitleme ya da yok etme</p></div>
+        <div><p>$s = 35 - t$, bacak denkleminde yerine</p></div></div>
+    <div class="b-rueck"><div><h4>ÜÇ DURUM</h4><p>kesişen: tek çözüm · paralel: çözüm yok · çakışık: sonsuz sayıda</p></div>
+        <div><p>$0 = 4$: çözüm yok</p></div></div>
+    <div class="b-rueck"><div><h4>MODELLEME</h4><p>bilinmeyenleri belirle, denklemler, çöz, gerçek durumda kontrol et</p></div>
+        <div><p>Tekne 10 km/h, akıntı 2 km/h</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$x + y = 6$, $x - y = 2$ sisteminin çözümünde $x$?</p><div class="b-sol"><p>$2x = 8$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$3x + 2y = 7$, $2x + 5y = 12$ sisteminin çözümünde $y$ (8 c alıştırması)?</p><div class="b-sol"><p>$11y = 22$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$x + y = 4$ ve $2x + 2y = 8$ sisteminin …</p><div class="b-mc"><button>çözümü yoktur</button><button>tek çözümü vardır</button><button>sonsuz sayıda çözümü vardır</button></div><div class="b-sol"><p>II, I'in iki katıdır.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · UYGULAMA</div>
+            <div class="b-q" data-ans="10" data-ph="km/h"><p class="b-q-text">Teknenin durgun sudaki hızı (19. alıştırma)?</p><div class="b-sol"><p>$\tfrac{12 + 8}{2}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Litre"><p class="b-q-text">17. alıştırmada %90'lık meyve suyundan kaç litre gerekir?</p><div class="b-sol"><p>$0{,}5a = 2$</p></div></div>
+            <div class="b-q" data-ans="2,35" data-ph="x ="><p class="b-q-text">5. alıştırmadaki kesişim noktasının x koordinatı?</p><div class="b-sol"><p>$\tfrac{4{,}7}{2}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">DENKLEM SİSTEMLERİ</span><span class="b-lab-what">Doğruları sürükle ve denklemleri izle</span></span></a>
+        <a class="b-lab" data-lab="ziffernraetsel" href="../../ziffernraetsel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">RAKAM BİLMECESİ</span><span class="b-lab-what">Birlikte geçerli olan daha çok koşul</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 8. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 3.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-tr/funktionen.js"></script>
+<script src="../../js/buch-lgs.js"></script>
+<script src="../../js/buch-tr/lgs.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-tr/gy8.js"></script>
+</body>
+</html>

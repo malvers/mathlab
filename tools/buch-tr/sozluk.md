@@ -565,7 +565,47 @@ umstellen7, and M, O, u, h_s → A_y, A, Ç, h_y in the data-calc output of schr
 
 ## mathegy8-tr (GY 8, block tr-12)
 
-Terms the book adds go here.
+Set by Akbulut (tr-12, 15.12.2026). Ortaokul notation of section mathegy6-tr (`\cdot`, `\div`, Ç, A, [AB] and |AB|, (2, 5)),
+grade 8 compared with the 8th grade of the ortaokul (LGS year) on the start page; "CAS" stays and is explained once (bilgisayar
+cebir sistemi, as the GY 11/12 books). **tr0 owner of gy8 and spiele** (mathe6 … mathe10, mathegy10, pruefung load them): the
+gy8 tr0 rules are tied to the markup of the gy8 widgets, so a ratio or a map scale (1 : 1000) of another widget keeps its colon:
+÷ in termbaum8 (node, term buttons, aria label; `\div` in the TeX of its sentences) and rueckwaerts8 (`rw8-op`), `\big|\; :4` →
+`\div 4` behind the equation bar (waage, ungleichung; the same rule as gy7.js), sets of whole numbers with commas
+`\{1, 2, 3\}` (a decimal comma keeps the semicolon), the centre of streckung8 **O** (German Z) and its table lengths `|OA|`,
+`|A'B'|`. The spiele tr0 lines translate the helpers outside the widgets: the random variables on two dice (Augensumme, Differenz,
+Maximum, Anzahl Sechsen and their sentences) and the three games of spielstreuung (yazı tura bahsi, çarkıfelek, piyango bileti).
+
+| What | German book | Turkish edition |
+|---|---|---|
+| Term · Teilterm · Rechenbaum · Knoten | Term, Rechenbaum | **cebirsel ifade** (kısaca ifade) · alt ifade · işlem ağacı · düğüm (also termbaum8) |
+| Summe, Differenz, Produkt, Quotient, Potenz; Summand, Minuend/Subtrahend, Faktor, Dividend/Divisor, Basis/Exponent | | toplam, fark, çarpım, bölüm, üslü ifade; toplanan, eksilen / çıkan, çarpan, bölünen / bölen, taban / üs ("bir toplamdır: en son toplama yapılır") |
+| Platzhalter, Unbekannte, Veränderliche · Name, Wert, Bedeutung | | yer tutucu, bilinmeyen, değişen büyüklük · ad, değer, anlam |
+| zusammenfassen · gleichartige Glieder · ausmultiplizieren · ausklammern · äquivalent | | benzer terimleri toplamak · benzer terimler · çarpımı açmak · ortak paranteze almak · denk (eşdeğer) |
+| binomische Formeln · Binom | 1., 2., 3. binomische Formel | **özdeşlikler**: 1. özdeşlik (iki terimin toplamının karesi), 2. (farkının karesi), 3. (iki kare farkı) · iki terimli (binom); also binomformeln8 |
+| lineare Gleichung · Ungleichung · Zahlenstrahl (offener Kreis, voller Punkt) | $L = \{3\}$ | birinci dereceden denklem · eşitsizlik · sayı doğrusu (içi boş daire, içi dolu nokta) · $\text{Ç} = \{3\}$ |
+| Zufallsversuch · Ergebnis · Ergebnismenge Ω · sicheres / unmögliches Ereignis | | rastgele deney · çıktı · örnek uzay Ω · kesin / imkânsız olay |
+| Vereinigung, Durchschnitt, Differenz, Gegenereignis | $\overline{A}$ | birleşim, kesişim, fark, tümleyen olay $A'$ |
+| Laplace-Versuch · Laplace-Regel · günstige / mögliche Ergebnisse | | Laplace deneyi (eş olasılıklı deney) · Laplace kuralı · istenen / olası çıktılar |
+| Glücksrad: Feld, gleich groß / verschieden groß | | çarkıfelek: dilim, eşit / farklı büyüklükte (gluecksrad8) |
+| coin W/Z · colours r/g/b · Skat: Herz, Bube | $\{W; Z\}$, $\{rb; rg\}$ | tura / yazı $\{T, Y\}$ · kırmızı k, sarı s, mavi m, yeşil y · 32 kartlık skat destesi: kupa, vale |
+| Urnenmodell · Pfadregeln (Produkt-, Summenregel) · Produktregel beim Zählen | | torba modeli · dal kuralları (çarpma, toplama kuralı) · çarpma yoluyla sayma; $4!$ “4 faktöriyel” |
+| Zufallszahl / -ziffer · strukturgleich · Monte-Carlo-Methode · Pseudozufall | | rastgele sayı / rakam · aynı yapıda · Monte Carlo yöntemi · sözde rastgelelik |
+| Ziegenproblem · Moderator · Sammelalbum, Tüte, Bild | | keçi problemi (as mathegy11-tr) · sunucu · çıkartma albümü, paket, çıkartma (sammel8) |
+| Senkrechten-Test · Zuordnungsvorschrift · Hoch- / Tiefpunkt | $H(-1 \mid 2)$, $T(1 \mid -2)$ | dikey doğru testi · eşleme kuralı · yerel maksimum noktası **$T$** / yerel minimum noktası **$D$** (tr-2 letters) |
+| Anstieg · y-Achsenabschnitt · Differenzenquotient · Steigungsdreieck | $y = mx + n$ | eğim $m$ · $y$ eksenini kestiği yer $n$ · fark oranı · eğim üçgeni |
+| Regressionsgerade · Methode der kleinsten Quadrate | `=STEIGUNG`, `=ACHSENABSCHNITT` | regresyon doğrusu · en küçük kareler yöntemi · Turkish Excel `=EĞİM`, `=KESMENOKTASI` |
+| Einsetzungs-, Gleichsetzungs-, Additionsverfahren | $L = \{(2 \mid 3)\}$ | yerine koyma, eşitleme, yok etme yöntemi (tr-6) · $\text{Ç} = \{(2, 3)\}$ (also lgs8) |
+| zentrische Streckung · Streckzentrum Z · Streckfaktor k | $\overline{ZP'} = \lvert k\rvert \cdot \overline{ZP}$ | **homoteti** · homoteti merkezi **$O$** · homoteti oranı $k$ · $\lvert OP'\rvert = \lvert k\rvert \cdot \lvert OP\rvert$ (also streckung8); GeoGebra `Dilate` |
+| Vergrößerung, Verkleinerung · winkel-, geraden-, parallelentreu | | büyütme, küçültme · açıları korur, doğruları doğrulara dönüştürür, paralelliği korur |
+| Strahlensätze | | temel orantı teoremi (said once: Turkish books call it Tales teoremi; mathegy7-tr's Thales teoremi is the circle) |
+| Ähnlichkeit · Hauptähnlichkeitssatz · kongruent · Stufenwinkel | | benzerlik · **AA benzerlik teoremi** · eş · yöndeş açılar |
+| Hilfsfigur · Försterdreieck · Daumensprung · Storchschnabel | | yardımcı şekil · ormancı üçgeni · başparmak sıçraması · pantograf (Almanca Storchschnabel) |
+| Vorwärts- / Rückwärtsarbeiten · Lösungsplan · Teilziel | | ileriye / geriye doğru çalışmak · çözüm planı · ara hedef; Pólya *How to Solve It* = “Nasıl Çözmeli?” |
+| DGS · CAS | | DGY (as mathegy7-tr) · CAS |
+| variables of the word problems | e, j (Kino) · f, h (Fasan, Hase) · r, w (Kerzen) · b, f (Boot, Fluss) | e (erişkin), g (genç) · s (sülün), t (tavşan) · k, b (kırmızı, beyaz) · t (tekne), a (akıntı); Hühner/Kaninchen x, y |
+| people | Mia, Lena, Tom, Tim, Max, Jonas, Lisa, Ben | Selin (also wegzeit8), Elif, Can, Kerem, Mert, Emre, Nehir, Burak |
+| places, persons | Deutscher Wetterdienst · Lotto 6 aus 49 | Meteoroloji Genel Müdürlüğü · Almanya'daki “49'dan 6” lotosu; Gauß → Gauss in the text (the source keeps Gauß), Plutarch → Plutarkhos, Diogenes Laertios |
+| lab names | TRANSFORMATIONEN (here, not KONGRUENZ) · BINOMISCHES LABOR · STATISTIK-LABOR | DÖNÜŞÜMLER · BİNOM LABORATUVARI · REGRESYON DOĞRUSU (as the other books) |
 
 ## mathegy9-tr (GY 9, block tr-13)
 

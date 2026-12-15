@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 8 · Bölüm 2.2 · Çok aşamalı deneyler ve sayma | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Torba modeli, ağaç diyagramı, dal kuralları, çarpma yoluyla sayma, simülasyon. Bölüm 2.2, etkileşimli ders kitabı Matematik · Gymnasium 8: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.2 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.2 · ÖĞRENME ALANI 2 · ARALIK</p>
+            <h1>Çok aşamalı deneyler ve sayma</h1>
+            <p class="b-hero-lead">İki kez zar atmak, otomattan üç sakız topu almak, bir şifreli kilidi açmak: Birçok rastgele deney birden çok aşamada gerçekleşir.
+                <b>Ağaç diyagramıyla</b> her şeyi gözden kaçırmazsın, <b>dal kurallarıyla</b> hesaplarsın, <b>çarpma yoluyla sayma</b> sayesinde her şeyi yazmadan sayarsın
+                ve <b>rastgele sayılarla</b> zar atma işini hesap makinesine bırakırsın.</p>
+            <div class="b-chips"><span class="b-chip">8 DERS SAATİ</span><span class="b-chip">2 KONU</span><span class="b-chip">AĞAÇ DİYAGRAMI</span><span class="b-chip">SİMÜLASYON</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>çok aşamalı rastgele deneyleri <b>torba modeliyle</b> anlatmak ve <b>ağaç diyagramında</b> göstermek</li>
+                <li>dallar için <b>çarpma kuralı</b> ve <b>toplama kuralı</b> ile, tümleyen olayı da kullanarak hesap yapmak</li>
+                <li><b>geri koyarak</b> ve <b>geri koymadan</b> çekmeyi ayırt etmek</li>
+                <li>olasılıkları <b>çarpma yoluyla</b> saymak ve bir rastgele deneyi <b>rastgele sayılarla</b> simüle etmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">$\tfrac12 \cdot \tfrac13$ işlemini yap.</p><div class="b-sol"><p>Pay ile pay, payda ile payda çarpılır.</p></div></div>
+            <div class="b-q" data-ans="7/12" data-ph="Kesir"><p class="b-q-text">$\tfrac14 + \tfrac13$ işlemini yap.</p><div class="b-sol"><p>$\tfrac{3}{12} + \tfrac{4}{12}$</p></div></div>
+            <div class="b-q" data-ans="2/5" data-ph="Kesir"><p class="b-q-text">Bir torbada 2 kırmızı ve 3 mavi top var. $P(\text{kırmızı})$?</p><div class="b-sol"><p>5 toptan 2'si</p></div></div>
+            <div class="b-q" data-ans="3/4" data-ph="Kesir"><p class="b-q-text">$P(\text{kırmızı}) = \tfrac14$. $P(\text{kırmızı değil})$ kaçtır?</p><div class="b-sol"><p>$1 - \tfrac14$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">İKİ SAKIZ TOPU</div>
+            <div class="b-text"><p>Bir poşette 3 kırmızı ve 2 mavi sakız topu var. Bakmadan art arda iki tane çekiyorsunuz ve birinciyi geri koymuyorsunuz.</p>
+                <ul><li>Hangisi daha olası: iki aynı renk mi, iki farklı renk mi? Önce tahmin edin, sonra 20 kez deneyin.</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ŞİFRELİ KİLİT</div>
+            <div class="b-text"><p>Bir bisiklet kilidinde 0'dan 9'a kadar rakamların yazılı olduğu 4 çark var.</p>
+                <ul><li>Kaç şifre vardır? Her şifre için 2 saniye harcayan biri ne kadar uğraşırdı?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">KIYAFET</div>
+            <div class="b-text"><p>Elif'in 3 tişörtü, 2 pantolonu ve 2 çift ayakkabısı var.</p>
+                <ul><li>Kaç farklı kıyafet kombinasyonu giyebilir? Hepsinin görüldüğü bir şekil çizin.</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Çivilerden bir ağaç diyagramı</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Ağaç diyagramı ve dal kuralları" data-toc-k="1" data-toc-short="1 Ağaç">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Ağaç diyagramı ve dal kuralları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Poşete ilk uzanışta $P(\text{kırmızı}) = \tfrac35$'tir. Birinci top kırmızıysa poşette 2 kırmızı ve 2 mavi kalır:
+                İkinci uzanışta $P(\text{kırmızı}) = \tfrac24$'tür. <b>Ağaç diyagramı</b> bütün olasılıkları aşama aşama gösterir ve her dalın üzerinde onun olasılığı yazar.</p></div></div>
+            <div class="b-text"><p>Birçok rastgele deney, bir <b>torbadan</b> top çekmek olarak canlandırılabilir. Top geri konursa olasılıklar her aşamada aynı kalır,
+                aşamalar <b>bağımsızdır</b>. Geri konmazsa ilk çekiş torbanın içeriğini değiştirir, aşamalar <b>bağımlıdır</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · DAL KURALLARI</div>
+                <div class="b-text">
+                    <p><b>Çarpma kuralı:</b> Bir yolun olasılığı, dallarındaki olasılıkların çarpımıdır: $P(\text{kırmızı, kırmızı}) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$.</p>
+                    <p><b>Toplama kuralı:</b> Bir olayın olasılığı, o olayın yollarının olasılıklarının toplamıdır: $P(\text{aynı renk}) = \tfrac{3}{10} + \tfrac{1}{10} = \tfrac25$.</p>
+                    <p>Her dallanma noktasında dalların toplamı $1$'dir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Zarın hafızası yoktur:</b> Altısız beş atıştan sonra bile altıncı atışta 6 gelmesi daha olası değildir. Atışlar bağımsızdır.</p>
+            <p class="b-note"><b>Kısa yol:</b> “En az bir kez” durumunda tümleyen olay “hiç” işe yarar. Çoğu zaman tek bir yolu vardır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · AĞAÇ DİYAGRAMI ATÖLYESİ</div>
+        <p class="b-help" style="margin:0 0 12px">Torbadaki topları ayarla, geri koyarak ya da geri koymadan çekmeyi ve bir olayı seç. Uygun yollar parlar, aşağıda hesap yazar.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · GERİ KOYMADAN</div>
+            <div class="b-text"><p>3 kırmızı ve 2 mavi sakız topu olan poşetten geri koymadan iki top çekiliyor. $P(\text{kırmızı, kırmızı})$, $P(\text{mavi, mavi})$ ve $P(\text{farklı renkler})$'i hesapla.</p></div>
+            <div class="b-sol"><p>$P(\text{kırmızı, kırmızı}) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$, $\;P(\text{mavi, mavi}) = \tfrac25 \cdot \tfrac14 = \tfrac{1}{10}$</p>
+                <p>Aynı renk: $\tfrac{4}{10}$. Öyleyse <span class="b-res">$P(\text{farklı}) = 1 - \tfrac25 = \tfrac35$</span>. Farklı renkler daha olasıdır.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · EN AZ BİR ALTI</div>
+            <div class="b-text"><p>Bir zar iki kez atılıyor. En az bir kez 6 gelme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>Tümleyen olay “hiç 6 gelmemesi”: tek bir yol, $\tfrac56 \cdot \tfrac56 = \tfrac{25}{36}$.</p>
+                <p><span class="b-res">$P(\text{en az bir altı}) = 1 - \tfrac{25}{36} = \tfrac{11}{36}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir madeni para üç kez atılıyor. Ağaç diyagramını çiz. $P(\text{üç kez tura})$ ve $P(\text{tam iki kez tura})$'yı hesapla.</p></div>
+            <div class="b-sol"><p>8 yolun her birinin olasılığı $\tfrac18$'dir. Üç kez tura: $\tfrac18$. Tam iki kez: $TTY$, $TYT$, $YTT$, yani $\tfrac38$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir torbada 4 kırmızı ve 1 beyaz top var. İki kez <b>geri koyarak</b> çekiliyor. $P(\text{kırmızı, kırmızı})$, $P(\text{ikisi de beyaz})$ ve $P(\text{tam bir beyaz})$'ı hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac45 \cdot \tfrac45 = \tfrac{16}{25}$, $\;\tfrac15 \cdot \tfrac15 = \tfrac{1}{25}$, $\;2 \cdot \tfrac45 \cdot \tfrac15 = \tfrac{8}{25}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Aynı torba, ama <b>geri koymadan</b>. Üç olasılığı yeniden hesapla. $P(\text{ikisi de beyaz})$ neden şimdi $0$'dır?</p></div>
+            <div class="b-sol"><p>$\tfrac45 \cdot \tfrac34 = \tfrac35$; ikisinin de beyaz olması imkânsızdır, yalnızca bir beyaz top var; tam bir beyaz: $\tfrac45 \cdot \tfrac14 + \tfrac15 \cdot \tfrac44 = \tfrac25$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir oyunda, $\tfrac14$ olasılıkla kazandıran bir çarkıfelek iki kez çevriliyor. En az bir kez kazanma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>$1 - \tfrac34 \cdot \tfrac34 = 1 - \tfrac{9}{16} = \tfrac{7}{16}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir basketbolcu serbest atışların %70'ini sayıya çeviriyor. Üç atış yapıyor. $P(\text{üç sayı})$ ve $P(\text{en az bir sayı})$'yı hesapla. Hesabında hangi varsayım var?</p></div>
+            <div class="b-sol"><p>$0{,}7^3 = 0{,}343$ ve $1 - 0{,}3^3 = 0{,}973$. Varsayım: Atışlar bağımsızdır; heyecan ya da yorgunluk rol oynamaz.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3/10" data-ph="Kesir"><p class="b-q-text">Örnek 1'de $P(\text{kırmızı, kırmızı})$?</p><div class="b-sol"><p>$\tfrac35 \cdot \tfrac24$</p></div></div>
+        <div class="b-q" data-ans="11/36" data-ph="Kesir"><p class="b-q-text">İki atışta $P(\text{en az bir altı})$?</p><div class="b-sol"><p>$1 - \tfrac{25}{36}$</p></div></div>
+        <div class="b-q" data-ans="0,343" data-ph="Ondalık gösterim"><p class="b-q-text">5. alıştırmada $P(\text{üç sayı})$?</p><div class="b-sol"><p>$0{,}7^3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Saymak ve simüle etmek" data-toc-k="2" data-toc-short="2 Sayma">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">CAS · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Saymak ve simüle etmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Şifreli kilitte birinci çark için 10 seçenek, sonraki her çark için yine 10 seçenek vardır. Toplam $10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$ şifre eder.
+                Deneme başına 2 saniyeyle hepsini denemek $20\,000$ saniyeye kadar sürer, beş buçuk saatten fazla. Şifreleri yazmak gerekmez, çarparız.</p></div></div>
+            <div class="b-text"><p>Bir torbadan çekerken topların geri konup konmadığı ve sıranın önemli olup olmadığı belirleyicidir. Geri koymadan her çekişte seçenek azalır.
+                Sıra önemli değilse yalnızca sırası farklı olan çıktılar tek bir çıktıda birleşir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÇARPMA YOLUYLA SAYMA</div>
+                <div class="b-text">
+                    <p>Bir işlemin $k$ aşaması varsa ve aşamalarda $n_1, n_2, \ldots, n_k$ seçenek bulunuyorsa toplam $n_1 \cdot n_2 \cdot \ldots \cdot n_k$ seçenek vardır.</p>
+                    <p><b>Geri koyarak</b>, sıra önemli: $n$ toptan $k$ kez çekmek $n \cdot n \cdot \ldots \cdot n = n^k$ verir.</p>
+                    <p><b>Geri koymadan</b>, sıra önemli: $k$ çarpanlı $n \cdot (n - 1) \cdot (n - 2) \cdot \ldots$</p>
+                    <p><b>Sıra önemli değilse</b> olası sıralamaların sayısına bölünür: 5'ten 2 tanesini sırasız seçmek $\tfrac{5 \cdot 4}{2} = 10$ verir.</p>
+                </div>
+            </div>
+            <div class="b-box b-methode">
+                <div class="b-box-title">YÖNTEM · RASTGELE SAYILARLA SİMÜLASYON</div>
+                <div class="b-text"><p>Bir rastgele deney rastgele sayılarla canlandırılabilir: zar → 1'den 6'ya kadar bir rastgele sayı, madeni para → 0 ya da 1.
+                    Örneğin CAS'ta <code>randInt(1,6)</code>, elektronik tabloda <code>=RASTGELEARADA(1;6)</code>.
+                    Çok sayıda tekrar, aranan olasılığı tahmin eden bir göreli sıklık verir.</p></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sıralamalar:</b> 3 şey $3 \cdot 2 \cdot 1 = 6$ farklı biçimde, 4 şey $4 \cdot 3 \cdot 2 \cdot 1 = 24$ farklı biçimde sıralanabilir. Kısaca $4!$ yazılır, “4 faktöriyel” diye okunur.</p>
+            <p class="b-note"><b>İleri bakış:</b> Aşağıdaki araç, ancak ileride ihtiyaç duyacağın adları ve formülleri de gösterir. Şimdilik önemli olan, bütün olasılıkların listesidir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TORBA MODELİ</div>
+        <p class="b-help" style="margin:0 0 12px">Topları ve çekiliş sayısını ayarla; geri koyarak ve geri koymadan, sıralı ve sırasız durumları karşılaştır. Listeyi say ve çarpma yoluyla kontrol et.</p>
+        <div data-widget="urne" data-n="4" data-k="2" data-ord="1" data-rep="0"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · RASTGELE RAKAMLARLA ZAR ATMAK</div>
+        <p class="b-help" style="margin:0 0 12px">Tablodaki her rakam rastgeledir. Rakamları madeni para ya da zar olarak oku ve sıklıkları olasılıklarla karşılaştır.</p>
+        <div data-widget="ziffern8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · SAYMAK</div>
+            <div class="b-text"><p>a) Rakamlar tekrar edebiliyorsa 1, 2, 3, 4, 5 rakamlarıyla kaç üç basamaklı sayı yazılabilir? b) Her rakam en çok bir kez kullanılabiliyorsa?
+                c) 5 kişiden kaç tane ikili takım oluşturulabilir?</p></div>
+            <div class="b-sol"><p>a) $5 \cdot 5 \cdot 5 =$ <span class="b-res">$125$</span> &nbsp; b) $5 \cdot 4 \cdot 3 =$ <span class="b-res">$60$</span></p>
+                <p>c) Sıralı $5 \cdot 4 = 20$ ikili vardır, ama Elif ile Can, Can ile Elif ile aynı takımdır: $\tfrac{20}{2} =$ <span class="b-res">$10$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · SİMÜLE ETMEK</div>
+            <div class="b-text"><p>İlk 6 gelene kadar ortalama kaç kez zar atmak gerekir? Yukarıdaki rastgele rakamlarla simüle et.</p></div>
+            <div class="b-sol"><p>Rakamları sırayla oku, 0, 7, 8 ve 9'u atla ve ilk 6'ya kadar atışları say. Sonra baştan başla.</p>
+                <p>Çok sayıda tekrar ortalama <span class="b-res">yaklaşık 6 atış</span> verir. Ama tek tek denemeler çok daha uzun sürebilir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir dondurmacıda 8 çeşit var. İki toplu bir külah için a) sıra önemliyse ve bir çeşit iki kez seçilebiliyorsa, b) iki farklı çeşit seçilecekse ve sıra önemli değilse kaç seçenek vardır?</p></div>
+            <div class="b-sol"><p>a) $8 \cdot 8 = 64$ &nbsp; b) $\tfrac{8 \cdot 7}{2} = 28$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir parola 4 küçük harften (26 harf) oluşuyor. Kaç parola vardır? 10 rakama da izin verilirse kaç tane olur?</p></div>
+            <div class="b-sol"><p>$26^4 = 456\,976$ ve $36^4 = 1\,679\,616$. Bir karakter fazlası bile çok şey değiştirir: $26^5 = 11\,881\,376$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>8 koşucunun katıldığı bir yarışta altın, gümüş ve bronz madalya veriliyor. Kaç farklı kürsü sıralaması vardır?</p></div>
+            <div class="b-sol"><p>$8 \cdot 7 \cdot 6 = 336$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> Almanya'daki “49'dan 6” lotosunda 6 sayı geri koymadan çekiliyor. Sıra önemliyse kaç seçenek vardır? Kupon doldururken sıra önemli değildir. Hangi sayıya bölmen gerekir?</p></div>
+            <div class="b-sol"><p>$49 \cdot 48 \cdot 47 \cdot 46 \cdot 45 \cdot 44 = 10\,068\,347\,520$. Çekilen 6 sayı $6! = 720$ farklı biçimde sıralanabilir: $\tfrac{10\,068\,347\,520}{720} = 13\,983\,816$ kupon.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Rastgele rakamlarla simüle et: 5 kişilik bir grupta en az ikisinin aynı ayda doğmuş olma olasılığı nedir? Bunun için rakamları ikişer ikişer oku ve yalnızca 01'den 12'ye kadar olanları kullan.
+            $1 - \tfrac{12 \cdot 11 \cdot 10 \cdot 9 \cdot 8}{12^5}$ hesabıyla karşılaştır.</p></div>
+            <div class="b-hint"><p>Kesir, beş kişinin de farklı aylarda doğmuş olma olasılığını verir.</p></div>
+            <div class="b-sol"><p>Hesap: $1 - \tfrac{95\,040}{248\,832} \approx 0{,}62$. 20 ile 30 tekrarla simülasyon çoğu zaman buna yakın çıkar. Yani beş kişilik grupların yarısından fazlasında ortak bir doğum ayı vardır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="10000" data-ph="Adet"><p class="b-q-text">0'dan 9'a kadar rakamlı 4 çarkı olan bir kilidin kaç şifresi vardır?</p><div class="b-sol"><p>$10^4$</p></div></div>
+        <div class="b-q" data-ans="336" data-ph="Adet"><p class="b-q-text">8. alıştırmadaki kürsü sıralamalarının sayısı?</p><div class="b-sol"><p>$8 \cdot 7 \cdot 6$</p></div></div>
+        <div class="b-q" data-ans="28" data-ph="Adet"><p class="b-q-text">6 b) alıştırmasında iki farklı çeşitli külahların sayısı?</p><div class="b-sol"><p>$\tfrac{8 \cdot 7}{2}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir torbada 2 kırmızı ve 3 yeşil top var. Üç kez geri koyarak çekiliyor. $P(\text{üç kez yeşil})$ ve $P(\text{en az bir kez kırmızı})$'yı hesapla.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac35\right)^3 = \tfrac{27}{125}$ ve $1 - \tfrac{27}{125} = \tfrac{98}{125}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Keşiflerdeki Elif'in kıyafetleri: 3 tişört, 2 pantolon, 2 çift ayakkabı. Kaç kombinasyon vardır? Sarı tişört kırmızı pantolona uymuyorsa kaç tane olur?</p></div>
+            <div class="b-sol"><p>$3 \cdot 2 \cdot 2 = 12$. Sarı-kırmızı birlikteliği iki çift ayakkabıyla da vardır, yani 2 tanesi düşer: 10 kombinasyon.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> Chevalier de Méré'nin bahsi (gezinti): 4 atışta en az bir 6 gelme olasılığını ve iki zarla 24 atışta en az bir kez çift altı gelme olasılığını hesapla.</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0{,}518$ ve $1 - \left(\tfrac{35}{36}\right)^{24} \approx 0{,}491$. Uzun vadede birinci bahis kazandırır, ikincisi az farkla kaybettirir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Elif ile Can “taş, kâğıt, makas” oynuyor, ikisi de rastgele seçiyor. İki aşamalı bir ağaç diyagramı çiz. Elif hangi olasılıkla kazanır, hangi olasılıkla beraberlik olur?</p></div>
+            <div class="b-sol"><p>Her birinin olasılığı $\tfrac19$ olan 9 eş olasılıklı yol vardır. Elif 3 yolda kazanır: $\tfrac13$. Beraberlik 3 yolda: $\tfrac13$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Chevalier de Méré'nin bahsi" data-toc-k="X" data-toc-short="De Méré">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Chevalier de Méré'nin bahsi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>17. yüzyıl Paris'inde Chevalier de Méré zar oyunlarında bahse girmeyi severdi. En sevdiği bahis şuydu: Bir zarla dört atışta en az bir kez 6 gelir.
+                Bununla uzun vadede para kazandı. Sonra iki zarla denedi. Çift altı, tek bir 6'dan altı kat daha seyrek gelir; bu yüzden şöyle düşündü: altı kat fazla atış,
+                4 yerine 24, aynı şansı verir. Ama bu kez kaybetti.</p>
+            <p>Matematikçi <b>Blaise Pascal</b>'a sordu, o da 1654 yazında bu konuda <b>Pierre de Fermat</b>'ya yazdı. Mektuplarında ikisi,
+                senin 13. alıştırmada hesapladığın şeyi hesapladı: Birinci bahis yaklaşık $0{,}518$, ikincisi ise yalnızca yaklaşık $0{,}491$ olasılıkla kazanır. De Méré'nin pratik kuralı yanlıştı.
+                Bu mektuplaşma, olasılık hesabının doğuşu sayılır.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> B. Pascal ile P. de Fermat arasındaki mektuplaşma, Temmuz–Ekim 1654, örneğin Pascal'ın 29 Temmuz 1654 tarihli Fermat'ya mektubu.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>TORBA MODELİ</h4><p>top çekmek, geri koyarak ya da geri koymadan</p></div>
+        <div><p>3 kırmızı, 2 mavi sakız topu</p></div></div>
+    <div class="b-rueck"><div><h4>YOLLAR İÇİN ÇARPMA KURALI</h4><p>bir yol boyunca çarp</p></div>
+        <div><p>$\tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>TOPLAMA KURALI</h4><p>uygun yolların olasılıklarını topla</p></div>
+        <div><p>$\tfrac{3}{10} + \tfrac{1}{10} = \tfrac25$</p></div></div>
+    <div class="b-rueck"><div><h4>TÜMLEYEN OLAY</h4><p>“en az bir kez” $= 1 - $ “hiç”</p></div>
+        <div><p>$1 - \tfrac{25}{36} = \tfrac{11}{36}$</p></div></div>
+    <div class="b-rueck"><div><h4>SAYMAK</h4><p>geri koyarak $n^k$, geri koymadan $n(n - 1)\ldots$, sırasızsa sıralamaların sayısına böl</p></div>
+        <div><p>Şifreli kilit: $10^4 = 10\,000$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/8" data-ph="Kesir"><p class="b-q-text">Üç para atışında $P(\text{üç kez tura})$?</p><div class="b-sol"><p>$\left(\tfrac12\right)^3$</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="Adet"><p class="b-q-text">1'den 5'e kadar rakamlarla, her rakam en çok bir kez kullanılarak kaç üç basamaklı sayı yazılır?</p><div class="b-sol"><p>$5 \cdot 4 \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="7/16" data-ph="Kesir"><p class="b-q-text">4. alıştırmada $P(\text{en az bir kazanç})$?</p><div class="b-sol"><p>$1 - \tfrac{9}{16}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · UYGULAMA</div>
+            <div class="b-q" data-ans="98/125" data-ph="Kesir"><p class="b-q-text">11. alıştırmada $P(\text{en az bir kez kırmızı})$?</p><div class="b-sol"><p>$1 - \tfrac{27}{125}$</p></div></div>
+            <div class="b-q" data-ans="13983816" data-ph="Adet"><p class="b-q-text">“49'dan 6” lotosunda kaç kupon vardır (9. alıştırma)?</p><div class="b-sol"><p>$\tfrac{10\,068\,347\,520}{720}$</p></div></div>
+            <div class="b-q" data-ans="0,518" data-ph="Ondalık gösterim"><p class="b-q-text">4 atışta en az bir 6 gelme olasılığı, üç basamakla?</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Her çivide sola ya da sağa</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">İki özel zarla kim kazanır?</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 8. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-tr/gy8.js"></script>
+</body>
+</html>

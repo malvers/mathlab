@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 8 · Bölüm 1.2 · Özdeşlikler ve denklemler | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Üç özdeşlik, birinci dereceden denklemler, CAS, eşitsizlikler. Bölüm 1.2, etkileşimli ders kitabı Matematik · Gymnasium 8: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 1.2 · ÖĞRENME ALANI 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 1.2 · ÖĞRENME ALANI 1 · EYLÜL</p>
+            <h1>Özdeşlikler ve denklemler</h1>
+            <p class="b-hero-lead">$49^2 = 2401$ neden zihinden hesaplanabilir? Çünkü $49 = 50 - 1$'dir. <b>Özdeşlikler</b> bu tür hileleri bir araca dönüştürür.
+                Ardından $x$ iki tarafta da olsa <b>birinci dereceden denklemleri</b> güvenle çözersin, zor durumlar için <b>CAS</b> kullanırsın
+                ve <b>eşitsizlikleri</b> tanırsın.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">ZİHİNDEN İŞLEM</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="binomformeln8" data-mode="1" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li>üç <b>özdeşliği</b> alanlarla gerekçelendirmek, ileriye ve geriye doğru uygulamak</li>
+                <li><b>birinci dereceden denklemleri</b> denk dönüşümlerle çözmek ve sağlamasını yapmak</li>
+                <li>bir denklemin <b>tek</b> çözümü mü olduğunu, <b>hiç</b> çözümü mü olmadığını, yoksa <b>sonsuz sayıda</b> çözümü mü olduğunu anlamak</li>
+                <li>daha karmaşık ifadeleri ve denklemleri <b>CAS</b> ile işlemek ve basit <b>eşitsizlikleri</b> çözmek</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="20" data-ph="c ="><p class="b-q-text">$(x + 4)(x + 5) = x^2 + 9x + c$. $c$ kaçtır?</p><div class="b-sol"><p>$4 \cdot 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$2x + 5 = 11$ denklemini çöz.</p><div class="b-sol"><p>$2x = 6$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="k ="><p class="b-q-text">$12x - 24 = k(x - 2)$. $k$ kaçtır?</p><div class="b-sol"><p>$12$'yi ortak paranteze al</p></div></div>
+            <div class="b-q" data-ans="40" data-ph="Sayı"><p class="b-q-text">$7^2 - 3^2$ işlemini yap.</p><div class="b-sol"><p>$49 - 9$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ZİHİN, HESAP MAKİNESİNE KARŞI</div>
+            <div class="b-text"><p>Biriniz hesap makinesiyle, biriniz zihinden hesaplasın: $51 \cdot 49$, $\;99^2$, $\;101^2$.</p>
+                <ul><li>Kim daha hızlı? Zihnin kazanmasını sağlayan bir hile bulabiliyor musunuz?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">EŞİT KOLLU TERAZİ</div>
+            <div class="b-text"><p>Solda 3 özdeş paket ve 4 kg, sağda 1 paket ve 10 kg var. Terazi dengede.</p>
+                <ul><li>Terazi devrilmeden neleri kaldırabilir ya da ekleyebilirsiniz?</li><li>Bir paket kaç kilogram?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">İKİ SPOR SALONU</div>
+            <div class="b-text"><p>A salonu aylık 20 € tutuyor. B salonu aylık 8 € ve her ziyaret için 3 € tutuyor.</p>
+                <ul><li>Kaç ziyarette B, kaç ziyarette A daha ucuzdur?</li></ul></div>
+            <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BİNOM LABORATUVARI</span><span class="b-lab-what">Alan olarak özdeşlikler</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Özdeşlikler" data-toc-k="1" data-toc-short="1 Özdeşlikler">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Üç özdeşlik</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Kare biçimindeki bir çiçek tarhının kenar uzunluğu $a$'dır. Tarh iki kenarından $b$ kadar genişletiliyor. Yeni alan $(a + b)^2$'dir.
+                Şekilde neyden oluştuğunu görürsün: eski tarh $a^2$, iki şerit $ab$ ve küçük köşe karesi $b^2$.</p></div></div>
+            <div class="b-text"><p><b>İki terimli</b> ifade (binom), $a + b$ gibi iki terimin toplamı ya da farkıdır. Bu tür iki terimliler çarpılınca üç kalıp ortaya çıkar;
+                bunlar o kadar sık gerekir ki ayrı bir adları vardır: özdeşlikler.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÖZDEŞLİKLER</div>
+                <div class="b-text">
+                    <p><b>1. özdeşlik</b> (iki terimin toplamının karesi): $(a + b)^2 = a^2 + 2ab + b^2$</p>
+                    <p><b>2. özdeşlik</b> (iki terimin farkının karesi): $(a - b)^2 = a^2 - 2ab + b^2$</p>
+                    <p><b>3. özdeşlik</b> (iki kare farkı): $(a + b)(a - b) = a^2 - b^2$</p>
+                    <p>Soldan sağa okursan çarpımı açarsın. Sağdan sola okursan çarpanlarına ayırırsın: $x^2 - 9 = (x + 3)(x - 3)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>En sık yapılan hata:</b> $(a + b)^2$, $a^2 + b^2$ değildir. $a = 3$, $b = 4$ ile sağlama: $49$, $25$ değildir.</p>
+            <p class="b-note"><b>Zihinden işlem:</b> $49^2 = (50 - 1)^2 = 2500 - 100 + 1 = 2401$ ve $51 \cdot 49 = (50 + 1)(50 - 1) = 2500 - 1 = 2499$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÜÇ ÖZDEŞLİK, ÜÇ ŞEKİL</div>
+        <p class="b-help" style="margin:0 0 12px">Bir özdeşlik seç ve $a$ ile $b$'yi değiştir. 2. ve 3. özdeşlikte $b$, $a$'dan küçük kalır.</p>
+        <div data-widget="binomformeln8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÇARPIMI AÇMAK</div>
+            <div class="b-text"><p>a) $(x + 5)^2$ &nbsp; b) $(3a - 2)^2$ &nbsp; c) $(2x + 7)(2x - 7)$</p></div>
+            <div class="b-sol"><p>a) $x^2 + 2 \cdot 5x + 25 =$ <span class="b-res">$x^2 + 10x + 25$</span></p>
+                <p>b) $(3a)^2 - 2 \cdot 3a \cdot 2 + 2^2 =$ <span class="b-res">$9a^2 - 12a + 4$</span> &nbsp; c) $(2x)^2 - 7^2 =$ <span class="b-res">$4x^2 - 49$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · GERİYE DOĞRU</div>
+            <div class="b-text"><p>Çarpım olarak yaz: a) $x^2 - 6x + 9$ &nbsp; b) $25 - y^2$ &nbsp; c) $4x^2 + 4x + 1$</p></div>
+            <div class="b-sol"><p>a) $9 = 3^2$ ve $6x = 2 \cdot 3x$: <span class="b-res">$(x - 3)^2$</span> &nbsp; b) <span class="b-res">$(5 + y)(5 - y)$</span> &nbsp; c) <span class="b-res">$(2x + 1)^2$</span></p>
+                <p>Her zaman çarpımı açarak kontrol et.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çarpımı aç: a) $(x + 3)^2$ &nbsp; b) $(y - 4)^2$ &nbsp; c) $(a + 6)(a - 6)$ &nbsp; d) $(2b + 1)^2$</p></div>
+            <div class="b-sol"><p>a) $x^2 + 6x + 9$ &nbsp; b) $y^2 - 8y + 16$ &nbsp; c) $a^2 - 36$ &nbsp; d) $4b^2 + 4b + 1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Akıllıca zihinden hesapla: a) $21^2$ &nbsp; b) $39^2$ &nbsp; c) $102 \cdot 98$ &nbsp; d) $65^2 - 35^2$</p></div>
+            <div class="b-sol"><p>a) $400 + 40 + 1 = 441$ &nbsp; b) $1600 - 80 + 1 = 1521$ &nbsp; c) $10\,000 - 4 = 9996$ &nbsp; d) $(65 + 35)(65 - 35) = 100 \cdot 30 = 3000$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Boşlukları doldur: a) $(x + \square)^2 = x^2 + 14x + \square$ &nbsp; b) $(\square - 3)^2 = 4a^2 - \square + 9$ &nbsp; c) $x^2 - \square = (x + 8)(x - 8)$</p></div>
+            <div class="b-sol"><p>a) $7$ ve $49$ &nbsp; b) $2a$ ve $12a$ &nbsp; c) $64$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Çarpanlarına ayır: a) $x^2 + 2x + 1$ &nbsp; b) $a^2 - 10a + 25$ &nbsp; c) $9x^2 - 16$ &nbsp; d) $2x^2 - 18$</p></div>
+            <div class="b-hint"><p>d)'de önce ortak çarpan 2'yi paranteze al.</p></div>
+            <div class="b-sol"><p>a) $(x + 1)^2$ &nbsp; b) $(a - 5)^2$ &nbsp; c) $(3x + 4)(3x - 4)$ &nbsp; d) $2(x^2 - 9) = 2(x + 3)(x - 3)$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Kare biçimindeki bir bahçenin kenar uzunluğu $a$'dır. Bir kenarı 2 m uzatılıyor, diğeri 2 m kısaltılıyor. Bahçe büyür mü, küçülür mü, yoksa aynı mı kalır? Bir özdeşlikle gerekçelendir.</p></div>
+            <div class="b-sol"><p>$(a + 2)(a - 2) = a^2 - 4$: Bahçe ne kadar büyük olursa olsun her zaman tam $4\,\text{m}^2$ küçülür.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2401" data-ph="Sayı"><p class="b-q-text">$49^2$'yi hesap makinesi olmadan hesapla.</p><div class="b-sol"><p>$2500 - 100 + 1$</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="b ="><p class="b-q-text">$(x + 5)^2 = x^2 + bx + 25$. $b$ kaçtır?</p><div class="b-sol"><p>$2 \cdot 5$</p></div></div>
+        <div class="b-q" data-ans="2499" data-ph="Sayı"><p class="b-q-text">$51 \cdot 49$ işlemini yap.</p><div class="b-sol"><p>$50^2 - 1^2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Birinci dereceden denklemler" data-toc-k="2" data-toc-short="2 Denklemler">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">HESAP MAKİNESİZ · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Birinci dereceden denklemler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Keşiflerdeki terazi: $3x + 4 = x + 10$. İki taraftan da bir paket kaldır: $2x + 4 = 10$. 4 kg kaldır: $2x = 6$.
+                İki tarafı da yarıya böl: $x = 3$. Bir paket 3 kg gelir. Solda ne yaparsan sağda da aynısını yaparsan terazi dengede kalır.</p></div></div>
+            <div class="b-text"><p>Bu tür adımlara <b>denk dönüşüm</b> denir: Çözüm kümesini değiştirmezler. $x$ parantez ya da çarpım içindeyse önce parantezleri açarsın.
+                Bazen bu sırada bir $x^2$ bile yok olur ve geriye birinci dereceden bir denklem kalır.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BİRİNCİ DERECEDEN DENKLEMLERİ ÇÖZMEK</div>
+                <div class="b-text"><ol>
+                    <li>Parantezleri aç ve her taraftaki benzer terimleri topla.</li>
+                    <li>İki tarafa da aynı sayıyı ya da terimi ekle veya çıkar; ta ki bütün $x$'ler bir tarafta, bütün sayılar diğer tarafta olana kadar.</li>
+                    <li>İki tarafı da $x$'in katsayısına böl (asla $0$'a değil).</li>
+                    <li>İlk denklemde <b>sağlama</b> yap ve çözüm kümesini yaz, örneğin $\text{Ç} = \{3\}$.</li>
+                </ol>
+                <p>Sonunda $6 = 6$ gibi doğru bir önerme kalırsa her sayı bir çözümdür. $6 = 5$ gibi yanlış bir önerme kalırsa çözüm yoktur: $\text{Ç} = \{\,\}$.</p></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>$\mathbb{Q}$ mu, $\mathbb{R}$ mi?</b> Etkileşimli hesaplayıcıda “her sayı bir çözümdür” durumunda $\mathbb{R}$ işareti, yani 9. sınıfta göreceğin gerçek sayılar yazar. O zamana kadar rasyonel sayılar $\mathbb{Q}$ yeterlidir.</p>
+            <p class="b-note"><b>Sağlama:</b> Hesap hatalarını hemen gösterir. Çözümü dönüştürülmüş bir denklemde değil, ilk denklemin <b>iki</b> tarafında da yerine koy.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · TERAZİ</div>
+        <p class="b-help" style="margin:0 0 12px">Bir dönüşüm yaz, örneğin <code>−3</code>, <code>÷4</code> ya da <code>−2x</code>, ve Enter'a bas. Amaç: $x$ bir tarafta yalnız kalsın.</p>
+        <div data-widget="waage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · İKİ TARAFTA DA x</div>
+            <div class="b-text"><p>Çöz: a) $3x - 4 = 5x$ &nbsp; b) $7 - 2(x - 1) = 3x + 4$</p></div>
+            <div class="b-sol"><p>a) $\big|\, -3x$: $-4 = 2x$, öyleyse <span class="b-res">$x = -2$</span>. Sağlama: $-6 - 4 = -10$ ve $5 \cdot (-2) = -10$.</p>
+                <p>b) $9 - 2x = 3x + 4$, $\;5 = 5x$, <span class="b-res">$x = 1$</span>. Sağlama: $7 - 0 = 7$ ve $3 + 4 = 7$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · KARE YOK OLUYOR</div>
+            <div class="b-text"><p>$(x + 2)(x + 3) = x^2$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>$x^2 + 5x + 6 = x^2 \;\big|\, -x^2$, öyleyse $5x + 6 = 0$ ve <span class="b-res">$x = -1{,}2$</span>.</p>
+                <p>Sağlama: $0{,}8 \cdot 1{,}8 = 1{,}44$ ve $(-1{,}2)^2 = 1{,}44$.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz ve sağlamasını yap: a) $4x + 7 = 31$ &nbsp; b) $5 - 3x = 17$ &nbsp; c) $2x + 9 = 5x - 3$ &nbsp; d) $\tfrac{x}{3} + 2 = 6$</p></div>
+            <div class="b-sol"><p>a) $x = 6$ &nbsp; b) $x = -4$ &nbsp; c) $12 = 3x$, $x = 4$ &nbsp; d) $\tfrac{x}{3} = 4$, $x = 12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz: a) $3(x - 2) = 2x + 1$ &nbsp; b) $4 - (x + 5) = 2x$ &nbsp; c) $6(x + 1) - 2(x - 3) = 0$</p></div>
+            <div class="b-sol"><p>a) $3x - 6 = 2x + 1$, $x = 7$ &nbsp; b) $-1 - x = 2x$, $x = -\tfrac13$ &nbsp; c) $4x + 12 = 0$, $x = -3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Çöz: a) $(x - 1)(x + 4) = x^2 + 8$ &nbsp; b) $(x + 3)^2 = (x - 1)^2$ &nbsp; c) $x(x - 5) = (x + 1)(x - 2)$</p></div>
+            <div class="b-sol"><p>a) $x^2 + 3x - 4 = x^2 + 8$, $x = 4$ &nbsp; b) $6x + 9 = -2x + 1$, $x = -1$ &nbsp; c) $-5x = -x - 2$, $x = 0{,}5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Tek çözüm mü, çözüm yok mu, yoksa sonsuz sayıda çözüm mü? a) $2(x + 3) = 2x + 6$ &nbsp; b) $2(x + 3) = 2x + 5$ &nbsp; c) $2(x + 3) = x + 6$</p></div>
+            <div class="b-sol"><p>a) $6 = 6$ her zaman doğrudur: sonsuz sayıda, her sayı &nbsp; b) $6 = 5$ yanlıştır: çözüm yok, $\text{Ç} = \{\,\}$ &nbsp; c) $x = 0$: tek çözüm, $\text{Ç} = \{0\}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Sayı bilmecesi: Bir sayının üç katına 12 eklenince, sayıdan 4 çıkarılıp sonucun beş katı alındığındaki değer elde ediliyor. Sayı kaçtır?</p></div>
+            <div class="b-hint"><p>Cümleyi parça parça çevir: “bir sayının üç katı” $3x$'tir.</p></div>
+            <div class="b-sol"><p>$3x + 12 = 5(x - 4)$, $\;3x + 12 = 5x - 20$, $\;32 = 2x$, $\;x = 16$. Sağlama: $48 + 12 = 60$ ve $5 \cdot 12 = 60$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$3x + 4 = x + 10$ denklemini çöz.</p><div class="b-sol"><p>$2x = 6$</p></div></div>
+        <div class="b-q" data-ans="-1,2" data-ph="x ="><p class="b-q-text">$(x + 2)(x + 3) = x^2$ denkleminin çözümü?</p><div class="b-sol"><p>$5x = -6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$2(x + 3) = 2x + 5$ denkleminin kaç çözümü vardır?</p><div class="b-mc"><button>tek</button><button>hiç</button><button>sonsuz sayıda</button></div><div class="b-sol"><p>Geriye $6 = 5$ kalır.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="CAS ve eşitsizlikler" data-toc-k="3" data-toc-short="3 Eşitsizlikler">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">CAS · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>CAS ve eşitsizlikler</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>B salonu $b$ ziyarette $8 + 3b$ avro tutar. $8 + 3b &lt; 20$ olduğu sürece, yani $3b &lt; 12$ ve $b &lt; 4$ iken A salonundan ucuzdur.
+                Tam 4 ziyarette ikisi de 20 € tutar. 5 ziyaretten itibaren A salonu daha avantajlıdır. Cevap tek bir sayı değil, bütün bir aralıktır.</p></div></div>
+            <div class="b-text"><p>Eşitsizlikleri neredeyse denklemler gibi çözersin. Tek bir tuzak var: <b>Negatif</b> bir sayıyla çarpar ya da bölersen işaret yön değiştirir.
+                $-2 &lt; 3$ önermesi $\cdot (-1)$ ile $2 &gt; -3$ olur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · EŞİTSİZLİKLER</div>
+                <div class="b-text">
+                    <p>$&lt;$, $\le$, $&gt;$ ya da $\ge$ içeren eşitsizlikler denklemler gibi dönüştürülür.</p>
+                    <p><b>Ama:</b> <b>Negatif</b> bir sayıyla çarpar ya da bölersen işaret yön değiştirir: $-2x &lt; 6 \;\big|\, \div (-2)$ işleminden $x &gt; -3$ çıkar.</p>
+                    <p>Çözüm kümesi çoğunlukla bir aralıktır: $\text{Ç} = \{\,x \mid x &gt; -3\,\}$. Sayı doğrusunda: $&lt;$ ve $&gt;$ için içi boş daire, $\le$ ve $\ge$ için içi dolu nokta.</p>
+                </div>
+            </div>
+            <div class="b-box b-methode">
+                <div class="b-box-title">YÖNTEM · CAS İLE İFADELER VE DENKLEMLER</div>
+                <div class="b-text"><p>Uzun ifadeler ve kesirli denklemler için CAS kullanırsın. Komutların adı hesap makinesine göre değişir, örneğin
+                    <code>expand</code> (çarpımı açmak), <code>factor</code> (çarpanlarına ayırmak), <code>comDenom</code> (tek bir kesir çizgisinde toplamak) ve <code>solve</code> (çözmek).
+                    Sonucu yine de bir sağlama ya da bir tahminle kontrol et.</p></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>İşaret neden yön değiştirir?</b> $2 &lt; 5$, ama $-2 &gt; -5$. $(-1)$ ile çarpmak her şeyi sıfır noktasına göre yansıtır; bu sırada küçük ile büyük yer değiştirir.</p>
+            <p class="b-note"><b>CAS'ta örnek:</b> <code>solve(x/3-(2x-1)/4=5/6,x)</code> komutu $x = -\tfrac72$ verir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · SAYI DOĞRUSUNDA EŞİTSİZLİKLER</div>
+        <p class="b-help" style="margin:0 0 12px">$a$'yı negatif yap ve işaretin ne zaman yön değiştirdiğini izle. Sağlama noktasını sayı doğrusu üzerinde sürükle.</p>
+        <div data-widget="ungleichung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · BİR EŞİTSİZLİK</div>
+            <div class="b-text"><p>$5 - 3x \ge 11$ eşitsizliğini çöz ve çözüm kümesini sayı doğrusunda göster.</p></div>
+            <div class="b-sol"><p>$-3x \ge 6 \;\big|\, \div (-3)$, işaret yön değiştirir: <span class="b-res">$x \le -2$</span>, yani $\text{Ç} = \{\,x \mid x \le -2\,\}$.</p>
+                <p>Sayı doğrusunda: $-2$'de içi dolu nokta, sola doğru ok. $x = -3$ ile sağlama: $5 + 9 = 14 \ge 11$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · CAS İLE</div>
+            <div class="b-text"><p>a) Tek kesir olarak yaz: $\tfrac{2}{a + 1} + \tfrac{3}{a - 1}$ &nbsp; b) $\tfrac{x}{3} - \tfrac{2x - 1}{4} = \tfrac{5}{6}$ denklemini çöz.</p></div>
+            <div class="b-sol"><p>a) CAS şunu verir: <span class="b-res">$\tfrac{5a + 1}{(a + 1)(a - 1)}$</span>. Elle: $\tfrac{2(a - 1) + 3(a + 1)}{(a + 1)(a - 1)}$.</p>
+                <p>b) 12 ile çarp: $4x - 3(2x - 1) = 10$, $\;-2x + 3 = 10$, <span class="b-res">$x = -3{,}5$</span>. CAS $-\tfrac72$ gösterir.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz ve sayı doğrusunda göster: a) $x + 4 &lt; 9$ &nbsp; b) $3x \ge -12$ &nbsp; c) $-2x &gt; 8$ &nbsp; d) $7 - x \le 2$</p></div>
+            <div class="b-sol"><p>a) $x &lt; 5$ &nbsp; b) $x \ge -4$ &nbsp; c) $x &lt; -4$ &nbsp; d) $-x \le -5$, öyleyse $x \ge 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$-3$, $0$, $2$, $5$ sayılarından hangileri $2x - 1 &lt; x + 3$ eşitsizliğini sağlar?</p></div>
+            <div class="b-sol"><p>Dönüştürünce $x &lt; 4$: $-3$, $0$ ve $2$ sayıları.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>C salonu aylık 12 € ve her ziyaret için 1,50 € tutuyor. Kaç ziyaretten itibaren 20 €'luk A salonu daha ucuzdur?</p></div>
+            <div class="b-sol"><p>$12 + 1{,}5b &gt; 20$, $\;1{,}5b &gt; 8$, $\;b &gt; 5{,}\overline{3}$. <b>6</b> ziyaretten itibaren A daha ucuzdur.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> CAS ile çarpımı aç ve $(x + 1)^3$ ile $(x + 1)^2 \cdot (x + 1)$'i karşılaştır. $x^2 + x - 12$'yi çarpanlarına ayır.</p></div>
+            <div class="b-sol"><p>İkisi de $x^3 + 3x^2 + 3x + 1$ verir. Ayrıca $x^2 + x - 12 = (x + 4)(x - 3)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Mert şunu iddia ediyor: “$a &lt; b$ ise $a^2 &lt; b^2$ de olur.” Bu doğru mu? Negatif sayılarla örnekleri incele.</p></div>
+            <div class="b-sol"><p>Hayır: $-3 &lt; 2$, ama $9 &gt; 4$. $a$ ve $b$'nin ikisi de negatif değilse önerme kesinlikle doğrudur. Negatif sayılarla yanlış olabilir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="-2" data-ph="Sayı"><p class="b-q-text">$5 - 3x \ge 11$ eşitsizliğinden $x \le \ldots$ çıkar?</p><div class="b-sol"><p>$-3x \ge 6$, işaret yön değiştirir</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Ziyaret"><p class="b-q-text">Kaç ziyaretten itibaren A salonu C salonundan daha ucuzdur (13. alıştırma)?</p><div class="b-sol"><p>$b &gt; 5{,}\overline{3}$</p></div></div>
+        <div class="b-q" data-ans="-3,5" data-ph="x ="><p class="b-q-text">Örnek 6'daki denklemin çözümü?</p><div class="b-sol"><p>$-\tfrac72$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Çöz: a) $(x + 4)^2 - x^2 = 40$ &nbsp; b) $(x - 3)(x + 3) = x^2 - 3x$</p></div>
+            <div class="b-sol"><p>a) $8x + 16 = 40$, $x = 3$ &nbsp; b) $x^2 - 9 = x^2 - 3x$, $3x = 9$, $x = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir sayının karesi, 3 fazlasının karesinden 21 küçüktür. Sayı kaçtır?</p></div>
+            <div class="b-sol"><p>$(x + 3)^2 - x^2 = 21$, $\;6x + 9 = 21$, $\;x = 2$. Sağlama: $25 - 4 = 21$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir dikdörtgenin uzun kenarı kısa kenarının iki katıdır. Kısa kenar 3 cm uzatılıp uzun kenar 2 cm kısaltılırsa alan $18\,\text{cm}^2$ artar. Dikdörtgenin boyutları nedir?</p></div>
+            <div class="b-sol"><p>$(b + 3)(2b - 2) = 2b^2 + 18$, $\;2b^2 + 4b - 6 = 2b^2 + 18$, $\;b = 6$. Dikdörtgenin kısa kenarı 6 cm, uzun kenarı 12 cm'dir. Sağlama: $9 \cdot 10 = 90 = 72 + 18$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>İlişkilendir:</b> Bir özdeşlikle göster: Aralarında 2 fark olan iki tek sayının çarpımı, aradaki sayının karesinden her zaman 1 küçüktür. Örnek: $7 \cdot 9 = 63 = 8^2 - 1$.</p></div>
+            <div class="b-sol"><p>Aradaki sayı $n$ ise iki sayı $n - 1$ ve $n + 1$'dir: $(n - 1)(n + 1) = n^2 - 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Eşittir için iki çizgi" data-toc-k="X" data-toc-short="Recorde">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>“Eşittir” için iki çizgi</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Eşittir işareti sanıldığından daha gençtir. 16. yüzyıla kadar hesap ustaları “eşittir” sözünü satır satır yazıyordu.
+                Galli hekim ve matematikçi <b>Robert Recorde</b> bundan bıkmıştı. 1557 tarihli hesap kitabı <i>The Whetstone of Witte</i>'de bunun yerine
+                iki paralel çizgi koydu: “bicause noe .2. thynges, can be moare equalle”, yani hiçbir iki şey bundan daha eşit olamayacağı için.</p>
+            <p>Onun çizgileri bizimkilerden çok daha uzundu ve işaret ancak yavaş yavaş yerleşti. Bugün bu bölümün her denkleminde yer alıyor
+                ve sonunda iki tarafta gerçekten aynı şey olmalı. İşte bunu sağlamayla kontrol edersin.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> R. Recorde: The Whetstone of Witte. London 1557.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>1. ÖZDEŞLİK</h4><p>$(a + b)^2 = a^2 + 2ab + b^2$</p></div>
+        <div><p>$21^2 = 400 + 40 + 1 = 441$</p></div></div>
+    <div class="b-rueck"><div><h4>2. ÖZDEŞLİK</h4><p>$(a - b)^2 = a^2 - 2ab + b^2$</p></div>
+        <div><p>$49^2 = 2500 - 100 + 1 = 2401$</p></div></div>
+    <div class="b-rueck"><div><h4>3. ÖZDEŞLİK</h4><p>$(a + b)(a - b) = a^2 - b^2$</p></div>
+        <div><p>$51 \cdot 49 = 2500 - 1 = 2499$</p></div></div>
+    <div class="b-rueck"><div><h4>DENKLEMLER</h4><p>iki tarafa da aynı işlemi uygula, sağlama yap; tek çözüm, çözüm yok ya da sonsuz sayıda çözüm</p></div>
+        <div><p>$3x + 4 = x + 10$: $x = 3$</p></div></div>
+    <div class="b-rueck"><div><h4>EŞİTSİZLİKLER</h4><p>negatif bir sayıyla çarpma ya da bölme: işaret yön değiştirir</p></div>
+        <div><p>$-2x &lt; 6$: $x &gt; -3$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="441" data-ph="Sayı"><p class="b-q-text">$21^2$'yi zihinden hesapla.</p><div class="b-sol"><p>$(20 + 1)^2$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">$3(x - 2) = 2x + 1$ denklemini çöz.</p><div class="b-sol"><p>$3x - 6 = 2x + 1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$-2x &lt; 6$ eşitsizliğinden … çıkar</p><div class="b-mc"><button>$x &lt; -3$</button><button>$x &gt; -3$</button><button>$x &gt; 3$</button></div><div class="b-sol"><p>$-2$'ye böl, işaret yön değiştirir.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · UYGULAMA</div>
+            <div class="b-q" data-ans="16" data-ph="Sayı"><p class="b-q-text">10. alıştırmadaki sayı bilmecesinin sayısı?</p><div class="b-sol"><p>$3x + 12 = 5(x - 4)$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="cm"><p class="b-q-text">18. alıştırmadaki dikdörtgenin kısa kenarı kaç cm?</p><div class="b-sol"><p>$4b = 24$</p></div></div>
+            <div class="b-q" data-ans="3000" data-ph="Sayı"><p class="b-q-text">$65^2 - 35^2$ işlemini yap.</p><div class="b-sol"><p>$100 \cdot 30$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">BİNOM LABORATUVARI</span><span class="b-lab-what">Bir toplamın karesi alan modeli olarak</span></span></a>
+        <a class="b-lab" data-lab="ziffernraetsel" href="../../ziffernraetsel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">RAKAM BİLMECESİ</span><span class="b-lab-what">Harflerin rakam olduğu denklemler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 8. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 1.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-gleichungen.js"></script>
+<script src="../../js/buch-tr/gleichungen.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-tr/gy8.js"></script>
+</body>
+</html>
