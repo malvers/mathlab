@@ -82,6 +82,15 @@ window.BuchTR && BuchTR.add('os8', {
         'Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern': 'Bir odanın üstten görünümü ve kapı ve pencereleriyle yan yana dört duvarı',
         'Bodenfläche': 'Zemin alanı', 'Wandfläche': 'Duvar alanı', 'Farbe (2 Anstriche)': 'Boya (2 kat)', 'Material zusammen': 'Toplam malzeme',
         'Luftraum des Zimmers': 'Odanın hava hacmi',
+        // fahrrados8 (Kettenblatt = aynakol, Ritzel = arka dişli, Trittfrequenz = pedal frekansı, Übersetzung = vites oranı, Kurbelumdrehung = pedal turu,
+        // Zoll = inç; u → Ç as the pages; 'Geschwindigkeit' as gy7)
+        'Reifengröße': 'Lastik ölçüsü', 'Kettenblatt vorn (Zähne)': 'Öndeki aynakol (diş)', 'Ritzel hinten (Zähne)': 'Arkadaki dişli (diş)',
+        'Trittfrequenz (pro Minute)': 'Pedal frekansı (dakikada)', 'Übersetzung': 'Vites oranı', 'Radumfang': 'Tekerleğin çevresi',
+        'Weg pro Kurbelumdrehung': 'Pedal turu başına yol', 'Geschwindigkeit': 'Hız', 'Kurbelumdrehungen pro km': 'Kilometre başına pedal turu',
+        'Vereinfacht ist hier der Raddurchmesser die Zollangabe mal $2{,}54\\,\\text{cm}$. Großes Kettenblatt und kleines Ritzel: schnell, aber schwer zu treten.':
+            'Burada basitleştirmek için tekerleğin çapı, inç değeri çarpı $2{,}54\\,\\text{cm}$ alınmıştır. Büyük aynakol ve küçük arka dişli: hızlı, ama pedal çevirmek zor.',
+        // reifenos8
+        'Reifen': 'Lastik', 'Reifenbreite': 'Lastik genişliği', 'Raddurchmesser': 'Tekerleğin çapı', 'in Zoll': 'inç olarak', 'Umdrehungen pro km': 'Kilometre başına tur',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -141,12 +150,16 @@ window.BuchTR && BuchTR.add('os8', {
         ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
             'Birinci adımdaki her seçim için ikinci adımın bütün seçenekleri, bu kombinasyonların her biri için de üçüncü adımın bütün seçenekleri vardır: Sayılar çarpılır.'],
         [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Kombinasyonu tahmin eden kişi, ilk denemede şu olasılıkla tutturur: $'],
-        // stromos8 (the amounts are "126{,}00\,\text{€}" in TeX)
+        // stromos8 (the amounts are TeX money, 126{,}00 €)
         ['<b>Nachzahlung</b>: $', '<b>Ek ödeme</b>: $'], ['$. Die Abschläge waren zu niedrig.', '$. Avanslar çok düşüktü.'],
         ['<b>Guthaben</b>: $', '<b>Alacak</b>: $'], ['$ werden zurückgezahlt.', '$ geri ödenir.'],
         [' Ein passender neuer Abschlag wäre etwa $', ' Uygun yeni bir aylık avans yaklaşık $'], ['\\,\\text{€}$ im Monat.', '\\,\\text{€}$ olurdu.'],
         // stromos8: the label inside the svg tag (a phrase, the word above covers a bare label)
         ['Balken: Jahreskosten aus Arbeitspreis und Grundpreis gegen die gezahlten Abschläge', 'Çubuklar: tüketim bedeli ve sabit ücretten oluşan yıllık masrafa karşı ödenen avanslar'],
+        // fahrrados8: the circumference Ç
+        ['$u = \\pi \\cdot ', '$\\text{Ç} = \\pi \\cdot '], ['$i \\cdot u \\approx ', '$i \\cdot \\text{Ç} \\approx '],
+        // reifenos8
+        ['Aufschrift auf dem Reifen: ', 'Lastiğin üzerindeki yazı: '], [' (Breite in mm, dann Felgendurchmesser in mm)', ' (önce mm olarak genişlik, sonra mm olarak jant çapı)'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -191,5 +204,15 @@ window.BuchTR && BuchTR.add('os8', {
         [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\text{L}$ → ' + n + " kova (5 L'lik)"],
         [/Annahmen: Laminat im Paket zu ([\d,]+) m² für 21,90 €, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
             (m, p) => 'Varsayımlar: paketi ' + p + " m² olan laminat parke 21,90 €, kapı 1,8 m², pencere 1,56 m², 1 L boya 7 m²'ye yeter, 5 L'lik kova 24,95 €. Paketler ve kovalar yalnızca tam satılır: Yukarı yuvarlanır."],
+        // fahrrados8: the chain drive and the labels in its picture
+        [/Kettenantrieb: Kettenblatt mit (\d+) Zähnen, Ritzel mit (\d+) Zähnen und das Hinterrad/g, 'Zincirli aktarma: $1 dişli aynakol, $2 dişli arka dişli ve arka tekerlek'],
+        [/>Kettenblatt (\d+)</g, '>Aynakol $1<'], [/>Ritzel (\d+)</g, '>Arka dişli $1<'],
+        // reifenos8: the wheel in the picture, the divisions as \div (the thousands with dots), the remark on the inch size (before the buttons below)
+        [/Laufrad mit Felge (\d+) mm und Reifen (\d+) mm breit/g, '$1 mm jantlı ve $2 mm genişliğinde lastikli tekerlek'],
+        [/\$(\d+) : 25\{,\}4 \\approx /g, '$$$1 \\div 25{,}4 \\approx '], [/\$1\\,000\\,000 : /g, '$1.000.000 \\div '],
+        [/Die Zollangabe ist eher ein Name: Ein „(\d+)-Zoll-Rad“ hat hier \$([\d{},]+)\$ Zoll\. Genauer ist die Millimeterangabe\./g,
+            (m, z, v) => 'İnç değeri bir ölçüden çok bir addır: Bir “' + z + ' inç tekerlek” burada $' + v + '$ inçtir. Milimetre değeri daha kesindir.'],
+        // fahrrados8, reifenos8: "28 Zoll" on the buttons
+        [/(\d+) Zoll\b/g, '$1 inç'],
     ]
 });
