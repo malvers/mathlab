@@ -70,6 +70,18 @@ window.BuchTR && BuchTR.add('os8', {
         'Vorspeise: Möglichkeiten': 'Başlangıç: seçenek sayısı', 'Hauptgericht: Möglichkeiten': 'Ana yemek: seçenek sayısı', 'Nachtisch: Möglichkeiten': 'Tatlı: seçenek sayısı',
         'T-Shirt: Möglichkeiten': 'Tişört: seçenek sayısı', 'Hose: Möglichkeiten': 'Pantolon: seçenek sayısı', 'Schuhe: Möglichkeiten': 'Ayakkabı: seçenek sayısı',
         'Das sind zu viele, um sie alle aufzuschreiben. Bei 4 Personen sind es noch 24.': 'Hepsini yazmak için bunlar çok fazla. 4 kişide henüz 24 tanedir.',
+        // stromos8 (Abschlag = avans, Nachzahlung = ek ödeme, Guthaben = alacak, Grundpreis = sabit ücret, Arbeitspreis = birim fiyat / tüketim bedeli)
+        'Verbrauch im Jahr': 'Yıllık tüketim', 'Arbeitspreis in ct/kWh': 'Birim fiyat (ct/kWh)', 'Grundpreis im Monat': 'Aylık sabit ücret',
+        'Abschlag im Monat': 'Aylık avans', 'Kosten': 'Masraf', 'gezahlt': 'ödenen',
+        'Balken: Jahreskosten aus Arbeitspreis und Grundpreis gegen die gezahlten Abschläge': 'Çubuklar: tüketim bedeli ve sabit ücretten oluşan yıllık masrafa karşı ödenen avanslar',
+        'Arbeitspreis': 'Tüketim bedeli', 'Grundpreis': 'Sabit ücret', 'Jahreskosten': 'Yıllık masraf', 'Abschläge': 'Avanslar',
+        'Kosten und Abschläge sind genau gleich.': 'Masraf ve avanslar tam olarak eşittir.',
+        // raumos8 (Verschnitt = fire; 'Länge $a$' as gleichungen, 'Breite $b$' as gy7: modules this page does not load)
+        'Länge $a$': 'Uzunluk $a$', 'Breite $b$': 'Genişlik $b$', 'Raumhöhe $h$': 'Oda yüksekliği $h$', 'Türen': 'Kapılar', 'Fenster': 'Pencereler',
+        'Verschnitt beim Boden': 'Zeminde fire',
+        'Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern': 'Bir odanın üstten görünümü ve kapı ve pencereleriyle yan yana dört duvarı',
+        'Bodenfläche': 'Zemin alanı', 'Wandfläche': 'Duvar alanı', 'Farbe (2 Anstriche)': 'Boya (2 kat)', 'Material zusammen': 'Toplam malzeme',
+        'Luftraum des Zimmers': 'Odanın hava hacmi',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -129,6 +141,12 @@ window.BuchTR && BuchTR.add('os8', {
         ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
             'Birinci adımdaki her seçim için ikinci adımın bütün seçenekleri, bu kombinasyonların her biri için de üçüncü adımın bütün seçenekleri vardır: Sayılar çarpılır.'],
         [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Kombinasyonu tahmin eden kişi, ilk denemede şu olasılıkla tutturur: $'],
+        // stromos8 (the amounts are "126{,}00\,\text{€}" in TeX)
+        ['<b>Nachzahlung</b>: $', '<b>Ek ödeme</b>: $'], ['$. Die Abschläge waren zu niedrig.', '$. Avanslar çok düşüktü.'],
+        ['<b>Guthaben</b>: $', '<b>Alacak</b>: $'], ['$ werden zurückgezahlt.', '$ geri ödenir.'],
+        [' Ein passender neuer Abschlag wäre etwa $', ' Uygun yeni bir aylık avans yaklaşık $'], ['\\,\\text{€}$ im Monat.', '\\,\\text{€}$ olurdu.'],
+        // stromos8: the label inside the svg tag (a phrase, the word above covers a bare label)
+        ['Balken: Jahreskosten aus Arbeitspreis und Grundpreis gegen die gezahlten Abschläge', 'Çubuklar: tüketim bedeli ve sabit ücretten oluşan yıllık masrafa karşı ödenen avanslar'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -165,5 +183,13 @@ window.BuchTR && BuchTR.add('os8', {
         [/(\d+) Personen auf (\d+) Plätzen: Für den ersten Platz gibt es (\d+) Möglichkeiten, für den zweiten noch (\d+), und so weiter bis zum letzten Platz\./g,
             '$1 kişi, $2 yer: Birinci yer için $3 seçenek, ikinci yer için $4 seçenek kalır ve son yere kadar böyle devam eder.'],
         [/([123])\. Ring: /g, '$1. halka: '],
+        // raumos8: the unrolled walls, the waste, the packs and tins (litres as L, the division as \div), the note with the prices
+        [/Wände abgewickelt: ([\d,]+) m lang, ([\d,]+) m hoch/g, 'Açılmış duvarlar: $1 m uzunluğunda, $2 m yüksekliğinde'],
+        [/mit (\d+)[  ]?% Verschnitt/g, '%$1 fire ile'],
+        [/ → (\d+) Pakete zu \$/g, ' → $1 paket, her biri $'],
+        [/\\text\{m\}\^2 : 7 \\approx /g, '\\text{m}^2 \\div 7 \\approx '],
+        [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\text{L}$ → ' + n + " kova (5 L'lik)"],
+        [/Annahmen: Laminat im Paket zu ([\d,]+) m² für 21,90 €, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
+            (m, p) => 'Varsayımlar: paketi ' + p + " m² olan laminat parke 21,90 €, kapı 1,8 m², pencere 1,56 m², 1 L boya 7 m²'ye yeter, 5 L'lik kova 24,95 €. Paketler ve kovalar yalnızca tam satılır: Yukarı yuvarlanır."],
     ]
 });
