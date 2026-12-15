@@ -13,9 +13,10 @@
 window.BuchTR && BuchTR.add('os7', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os7/*)
-        // the materials of dichteos7 (STOFF) and the tilings of parkettos7 (PARK; Parkett = süsleme, sözlük mathe7-tr; the four
-        // plain names Dreiecke, Quadrate, Sechsecke, Fünfecke are words of gy7.js)
-        'Holz': 'Ahşap', 'Eis': 'Buz', 'Aluminium': 'Alüminyum', 'Eisen': 'Demir', 'Gold': 'Altın',
+        // the materials of dichteos7 (STOFF) and the tilings of parkettos7 (PARK; Parkett = süsleme, sözlük mathe7-tr); Fichtenholz
+        // and the four plain names repeat the words of gy7.js letter for letter, so a page with os7 but without gy7 has them too
+        'Holz': 'Ahşap', 'Fichtenholz': 'Ladin ağacı', 'Eis': 'Buz', 'Aluminium': 'Alüminyum', 'Eisen': 'Demir', 'Gold': 'Altın',
+        'Dreiecke': 'Üçgenler', 'Quadrate': 'Kareler', 'Sechsecke': 'Altıgenler', 'Fünfecke': 'Beşgenler',
         'Achtecke und Quadrate': 'Sekizgenler ve kareler', 'Sechsecke und Dreiecke': 'Altıgenler ve üçgenler',
         // book tr-16 mathe7-tr:
         // titelbildos7
