@@ -34,6 +34,18 @@ window.BuchTR && BuchTR.add('os8', {
         'Graph einer proportionalen Funktion mit Steigungsdreieck': 'Eğim üçgeniyle doğru orantılı bir fonksiyonun grafiği',
         'Graph einer linearen Funktion mit Steigungsdreieck': 'Eğim üçgeniyle doğrusal bir fonksiyonun grafiği',
         'Der Graph ist eine Gerade durch den Ursprung $(0 \\mid 0)$.': 'Grafik, orijinden $(0, 0)$ geçen bir doğrudur.',
+        // lgsgrafos8 ('Nächster Schritt', 'Alle Schritte', 'Von vorn' as gy6, gy7, gy8; 'Beispiel 3' as gy12lk: the same Turkish, pages that do not load them)
+        'Gleichungssystem': 'Denklem sistemi', 'Nächster Schritt': 'Sonraki adım', 'Alle Schritte': 'Bütün adımlar', 'Von vorn': 'Baştan',
+        'Beispiel': 'Örnek', 'Beispiel 1': 'Örnek 1', 'Beispiel 2': 'Örnek 2', 'Beispiel 3': 'Örnek 3', 'Beispiel 4': 'Örnek 4', 'Beispiel 5': 'Örnek 5',
+        'Zwei Geraden eines Gleichungssystems im Koordinatensystem': 'Koordinat sisteminde bir denklem sisteminin iki doğrusu',
+        'Unendlich viele Lösungen.': 'Sonsuz sayıda çözüm.',
+        'Keine Lösung: $L = \\{\\,\\}$': 'Çözüm yok: $\\text{Ç} = \\{\\,\\}$',
+        // tarifos8 (Tarif = tarife, Grundgebühr = sabit ücret; the three examples are tr0 words)
+        'Tarif A: Grundgebühr': 'A tarifesi: sabit ücret', 'Tarif B: Grundgebühr': 'B tarifesi: sabit ücret',
+        'Tarif A: € pro Minute': 'A tarifesi: dakika başına €', 'Tarif B: € pro Minute': 'B tarifesi: dakika başına €',
+        'Tarif A: € pro kWh': 'A tarifesi: kWh başına €', 'Tarif B: € pro kWh': 'B tarifesi: kWh başına €',
+        'Tarif A: € pro km': 'A tarifesi: km başına €', 'Tarif B: € pro km': 'B tarifesi: km başına €',
+        'Kosten der Tarife A und B in Abhängigkeit vom Verbrauch': 'A ve B tarifelerinin kullanıma bağlı masrafları',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -54,6 +66,23 @@ window.BuchTR && BuchTR.add('os8', {
         ['Jede Stelle ist eine Nullstelle.', 'Her $x$ bir köktür.'], ['Es gibt keine Nullstelle.', 'Kök yoktur.'],
         ['Nullstelle (türkis): $0 = ', 'Kök (turkuaz): $0 = '], ['$, also $x_0 = ', '$, yani $x_0 = '],
         ['Schnittpunkt mit der y-Achse (weiß): $', '$y$ eksenini kestiği nokta (beyaz): $'],
+        // lgsgrafos8 (after the point rule of js/buch-tr.js the point is (0, n) already; the intersection is K, as tr-1)
+        ['<b>Schritt 1:</b> Beide Gleichungen nach $y$ umstellen: $y = ', '<b>1. adım:</b> İki denklemde de $y$\'yi yalnız bırak: $y = '],
+        ['$ und $y = ', '$ ve $y = '],
+        ['<b>Schritt 2:</b> Beide Geraden zeichnen: Start bei $(0, n)$, dann mit dem Steigungsdreieck weiter.',
+            '<b>2. adım:</b> İki doğruyu da çiz: $(0, n)$ noktasından başla, sonra eğim üçgeniyle devam et.'],
+        ['<b>Schritt 3:</b> Schnittpunkt ablesen: $S(', '<b>3. adım:</b> Kesişim noktasını oku: $K('], ['$. Probe: $', '$. Sağlama: $'],
+        ['<b>Schritt 3:</b> Beide Gleichungen beschreiben <b>dieselbe Gerade</b>. Jeder Punkt auf ihr erfüllt beide Gleichungen.',
+            '<b>3. adım:</b> İki denklem de <b>aynı doğruyu</b> gösterir. Bu doğru üzerindeki her nokta iki denklemi de sağlar.'],
+        ['<b>Schritt 3:</b> Gleiche Steigung, verschiedene y-Achsenabschnitte: Die Geraden sind <b>parallel</b> und schneiden sich nie.',
+            '<b>3. adım:</b> Eğimler aynı, y eksenini kestikleri noktalar farklı: Doğrular <b>paraleldir</b> ve hiç kesişmez.'],
+        // tarifos8
+        ['Tarif A: $y = ', 'A tarifesi: $y = '], ['Tarif B: $y = ', 'B tarifesi: $y = '],
+        ['($x$ in Minuten, $y$ in €)', '($x$ dakika, $y$ avro olarak)'], ['($x$ in kWh im Jahr, $y$ in €)', '($x$ yıllık kWh, $y$ avro olarak)'],
+        ['($x$ in Kilometer, $y$ in €)', '($x$ kilometre, $y$ avro olarak)'],
+        ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'İki tarife de birim başına aynı tutuyor, doğrular paraleldir. '],
+        ['Die Tarife sind gleich teuer.', 'Tarifeler aynı fiyattadır.'],
+        ['Gleichsetzen: $', 'Eşitle: $'], ['$ ergibt $x \\approx ', '$ denkleminden $x \\approx '],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -68,5 +97,13 @@ window.BuchTR && BuchTR.add('os8', {
         // linearos8: the trend sentence
         [/Der Graph <b>steigt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach oben\./g, 'Grafik <b>yükselir</b>: 1 birim sağa gidilince $1 birim yukarı çıkılır.'],
         [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'Grafik <b>alçalır</b>: 1 birim sağa gidilince $1 birim aşağı inilir.'],
+        // lgsgrafos8: "Genau eine Lösung: $L = \{(2 \mid 3)\}$" with Ç (gleichungen.js, which has that rule, is not loaded here)
+        [/(class="b-res">)Genau eine Lösung: \$L = /g, '$1Tam bir çözüm: $\\text{Ç} = '],
+        // tarifos8: the money after the formula and the verdicts ("Bis etwa 100 min …": the Turkish case ending after the unit)
+        [/\$\. Dann kosten beide etwa \$([^$]*)\$\./g, (m, v) => '$ çıkar. O zaman ikisi de yaklaşık $' + v + '$ tutar.'],
+        [/Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ([AB]) ist immer günstiger\./g, 'Doğrular pozitif bir kullanımda kesişmez: $1 tarifesi her zaman daha ucuzdur.'],
+        [/Tarif ([AB]) ist immer günstiger\./g, '$1 tarifesi her zaman daha ucuzdur.'],
+        [/Bis etwa ([\d.,]+) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
+            (m, x, u, a, b) => 'Yaklaşık ' + x + ({ min: ' dakikaya', kWh: " kWh'e", km: " km'ye" })[u] + ' kadar ' + a + ' tarifesi daha ucuz, daha fazlasında ' + b + ' tarifesi.'],
     ]
 });
