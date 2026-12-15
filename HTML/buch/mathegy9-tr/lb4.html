@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 9 · Bölüm 4 · Veri analizi | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Tepe değer, ortanca, aritmetik ortalama, yayılım, histogramlar, istatistik hileleri. Bölüm 4, etkileşimli ders kitabı Matematik · Gymnasium 9: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 4 · ÖĞRENME ALANI 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 4 · ÖĞRENME ALANI 4 · NİSAN</p>
+            <h1>Veri analizi</h1>
+            <p class="b-hero-lead">“Ortalama olarak”, “çoğu”, “%50 artış”: Verilerle ilgili sayılarla her gün karşılaşırsın ve hepsi dürüst niyetli değildir.
+                Hangi <b>merkezi eğilim ölçüsünün</b> hangi verilere uyduğunu, <b>yayılımın</b> nasıl ölçüldüğünü, <b>histogramların</b> nasıl oluştuğunu
+                ve grafiklerin hangi <b>hilelerle</b> verilerin verdiğinden fazlasını vaat ettiğini öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">12 DERS SAATİ</span><span class="b-chip">3 KONU</span><span class="b-chip">PROJE</span><span class="b-chip">ELEKTRONİK TABLO</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histogramm" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>tepe değeri</b>, <b>ortancayı</b> ve <b>aritmetik ortalamayı</b> bulmak ve ölçeğe uygun olanı seçmek</li>
+                <li><b>açıklığı</b>, <b>varyansı</b> ve <b>standart sapmayı</b> hesaplamak, elektronik tabloyla da</li>
+                <li>verileri <b>gruplara</b> ayırmak ve <b>histogram</b> çizmek</li>
+                <li>grafiklerdeki ve ifadelerdeki tipik <b>manipülasyonları</b> tanımak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="6" data-ph="Sayı"><p class="b-q-text">4, 5, 6, 9'un ortalamasını hesapla.</p><div class="b-sol"><p>$\tfrac{24}{4} = 6$</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="Yüzde"><p class="b-q-text">10, 40'ın yüzde kaçıdır?</p><div class="b-sol"><p>$\tfrac{10}{40} = \%25$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Sayı"><p class="b-q-text">2, 3, 7, 8, 11'in ortasında hangi sayı vardır?</p><div class="b-sol"><p>Beş sayının üçüncüsü: $7$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="Sayı"><p class="b-q-text">$(-3)^2$'yi hesapla.</p><div class="b-sol"><p>$9$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">SAYILARLA SINIFIMIZ</div>
+            <div class="b-text"><p>Sınıfta adsız olarak toplayın: dakika cinsinden okul yolu, kardeş sayısı, en sevilen ders, ayakkabı numarası.</p>
+                <ul><li>Her biri için sınıfınızda “tipik” olan ne? Her özellik için bir ortalama hesaplanabilir mi?</li><li>Biri 75 dakika yol giderse okul yolunun ortalamasına ne olur?</li></ul></div>
+            <span class="b-pair">→ Konu 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">AYNI ÖLÇÜDE SICAK MI?</div>
+            <div class="b-text"><p>İki şehrin yıllık ortalama sıcaklığı aynı, 11 °C'nin biraz üstü. Birinde ocak 6 °C, temmuz 17 °C, ötekinde −1 °C ve 23 °C.</p>
+                <ul><li>Nerede yaşamayı tercih ederdiniz? Ortalama neyi söylemiyor?</li></ul></div>
+            <span class="b-pair">→ Konu 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">GRAFİK DEDEKTİFLERİ</div>
+            <div class="b-text"><p>Gazetelerde, reklamlarda ya da sosyal medyada size tuhaf gelen bir grafik arayın.</p>
+                <ul><li>Grafik ne göstermek istiyor? Sayılar gerçekte ne gösteriyor? Dürüst biçimde nasıl çizilirdi?</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Sıklıklar nasıl biçim kazanır</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Merkezi eğilim ölçüleri" data-toc-k="1" data-toc-short="1 Ortalamalar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Tepe değer, ortanca ve aritmetik ortalama</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Dakika cinsinden dokuz okul yolu: 8, 12, 15, 15, 15, 18, 20, 25, 30. En sık 15 geçiyor, ortada 15 duruyor, ortalama $\tfrac{158}{9} \approx 17{,}6$'dır.
+                75 dakikalık onuncu bir kişi eklenince ortalama 23,3'e sıçrar. Ortadaki değer neredeyse değişmez: 16,5.</p></div></div>
+            <div class="b-text"><p>Hangi ölçünün anlamlı olduğu verinin türüne bağlıdır. <b>Sınıflama ölçeğinde</b> (en sevilen ders, göz rengi) yalnızca sayılabilir.
+                <b>Sıralama ölçeğinde</b> (derece, “çok iyi”den “kötü”ye) sıralanabilir. <b>Sayısal (metrik) ölçekte</b> (süre, uzunluk, para) hesap da yapılabilir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · ÜÇ MERKEZİ EĞİLİM ÖLÇÜSÜ</div>
+                <div class="b-text">
+                    <p><b>Tepe değer (mod):</b> en sık geçen değer. Her ölçek için, sınıflama ölçeği için de.</p>
+                    <p><b>Ortanca</b> (medyan): sıralanmış listenin ortasındaki değer; veri sayısı çiftse ortadaki iki değerin ortalaması. Sıralama ölçeğinden itibaren.</p>
+                    <p><b>Aritmetik ortalama:</b> $\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$. Yalnızca sayısal veriler için.</p>
+                    <p><b>Aykırı değerler</b> aritmetik ortalamayı çok, ortancayı neredeyse hiç kaydırmaz.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Sıklık tablosu:</b> $x_i$ değeri tam $h_i$ kez geçiyorsa $\bar{x} = \dfrac{h_1 x_1 + h_2 x_2 + \ldots}{n}$'dir.</p>
+            <p class="b-note"><b>Okul notları</b> aslında sıralama ölçeğindedir. Almanya'da notlar 1 (en iyi) ile 6 (en kötü) arasındadır; 1 ile 2 arasındaki fark, 4 ile 5 arasındakiyle aynı değildir. Not ortalaması yine de yaygındır, ama dikkatle okunmalıdır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÜÇ ÖLÇÜ</div>
+        <div data-widget="mittelwerte"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · BİR TABLODAN</div>
+            <div class="b-text"><p>Bir yazılı sınavın notları: 3 kez 1, 7 kez 2, 8 kez 3, 5 kez 4, 2 kez 5. Tepe değeri, ortancayı ve ortalamayı bul.</p></div>
+            <div class="b-sol"><p>$n = 25$. Tepe değer 3. Ortanca: 13. değer. 2'ye kadar 10 değer, 3'e kadar 18 değer var: ortanca 3.</p>
+                <p>$\bar{x} = \tfrac{3 + 14 + 24 + 20 + 10}{25} = \tfrac{71}{25} =$ <span class="b-res">$2{,}84$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · HANGİ ÖLÇÜ?</div>
+            <div class="b-text"><p>Hangi ölçü uyar: a) en sevilen ders, b) “çok iyi”den “kötü”ye memnuniyet, c) avro cinsinden harçlık?</p></div>
+            <div class="b-sol"><p>a) sınıflama: yalnızca <span class="b-res">tepe değer</span> &nbsp; b) sıralama: <span class="b-res">ortanca</span> ve tepe değer &nbsp; c) sayısal: üçü de, aykırı değerler varsa ortanca daha iyi.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Tepe değeri, ortancayı ve aritmetik ortalamayı bul: a) 3, 5, 5, 6, 8, 9 &nbsp; b) 12, 7, 9, 12, 15, 10, 12</p></div>
+            <div class="b-sol"><p>a) 5; $\tfrac{5 + 6}{2} = 5{,}5$; $\tfrac{36}{6} = 6$ &nbsp; b) sıralı 7, 9, 10, 12, 12, 12, 15: 12; 12; $\tfrac{77}{7} = 11$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi ölçek söz konusu, hangi ölçüler anlamlı? a) posta kodu &nbsp; b) spor şenliğindeki derece &nbsp; c) m cinsinden uzun atlama &nbsp; d) en sevilen müzik</p></div>
+            <div class="b-sol"><p>a) sınıflama (ad olarak sayılar): tepe değer &nbsp; b) sıralama: ortanca, tepe değer &nbsp; c) sayısal: hepsi &nbsp; d) sınıflama: tepe değer</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Küçük bir şirkette dokuz çalışan ayda 3000'er € kazanıyor, patron 30.000 €. Ortancayı ve ortalamayı hesapla. Şirket bir ilanda hangi değerle övünürdü?</p></div>
+            <div class="b-sol"><p>Ortanca 3000 €, ortalama $\tfrac{9 \cdot 3000 + 30.000}{10} = 5700$ €. İlan ortalamayı söylerdi, ama tipik olan ortancadır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Beş sayının ortalaması 8'dir. Dördü 6, 7, 9 ve 10'dur. Beşincisi kaçtır? Her sayıya 3 eklenirse ortalama nasıl değişir?</p></div>
+            <div class="b-sol"><p>Toplam $5 \cdot 8 = 40$, yani $40 - 32 = 8$. Ortalama $11$ olur, o da 3 artar.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Tepe değeri 4, ortancası 5 ve aritmetik ortalaması 6 olan beş tam sayıdan oluşan bir liste yaz.</p></div>
+            <div class="b-sol"><p>Örneğin 4, 4, 5, 8, 9: toplam 30, ortalama 6, ortanca 5, tepe değer 4. Birçok çözüm vardır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="5,5" data-ph="Ortanca"><p class="b-q-text">3, 5, 5, 6, 8, 9'un ortancası?</p><div class="b-sol"><p>$\tfrac{5 + 6}{2}$</p></div></div>
+        <div class="b-q" data-ans="2,84" data-ph="Ortalama"><p class="b-q-text">1. örnekteki not ortalaması?</p><div class="b-sol"><p>$\tfrac{71}{25}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Göz renginde hangi ölçü anlamlıdır?</p><div class="b-mc"><button>tepe değer</button><button>ortanca</button><button>aritmetik ortalama</button></div><div class="b-sol"><p>Sınıflama ölçeği</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Yayılım ölçüleri" data-toc-k="2" data-toc-short="2 Yayılım">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">ELEKTRONİK TABLO · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Açıklık, varyans ve standart sapma</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>İki şehrin de ortalaması 11,25 °C'dir. Deniz kıyısındaki şehirde aylık değerler yalnızca 6 °C ile 17 °C arasında, iç bölgede −1 °C ile 23 °C arasında değişir.
+                Tek başına bir ortalama verileri betimlemez. Verilerin onun çevresinde ne kadar <b>yayıldığını</b> da bilmek gerekir.</p></div></div>
+            <div class="b-text"><p>En basit büyüklük <b>açıklıktır</b>: en büyük ve en küçük değer arasındaki fark. Ama yalnızca iki değere bağlıdır.
+                Ortalamadan bütün farklara bakmak daha hassastır. Pozitif ve negatif farklar birbirini götüreceğinden kareleri alınır ve karelerin ortalaması bulunur.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · YAYILIM ÖLÇÜLERİ</div>
+                <div class="b-text">
+                    <p><b>Açıklık:</b> $R = x_{\max} - x_{\min}$</p>
+                    <p><b>Varyans:</b> $s^2 = \dfrac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2}{n}$, ortalamadan farkların karelerinin ortalaması</p>
+                    <p><b>Standart sapma:</b> $s = \sqrt{s^2}$. Verilerle aynı birimdedir.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Elektronik tablo:</b> <code>=ORTALAMA(A1:A12)</code>, <code>=VAR.P(A1:A12)</code> ve <code>=STDSAPMA.P(A1:A12)</code> buradaki gibi $n$'ye böler. <code>=STDSAPMA.S</code> $n - 1$'e böler ve biraz daha büyük değerler verir; Türkiye'deki ders kitapları çoğu zaman bunu kullanır.</p>
+            <p class="b-note"><b>Birimler:</b> Sıcaklık farkları kelvin (K) cinsinden verilir. 1 K, 1 °C ile aynı farktır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · AYNI ORTALAMA, FARKLI YAYILIM</div>
+        <p class="b-help" style="margin:0 0 12px">Sürgüyle B şehrinin yayılımını küçült ya da büyüt. Ortalama aynı kalır, açıklık ve standart sapma değişir.</p>
+        <div data-widget="streuung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · ELLE</div>
+            <div class="b-text"><p>4, 7, 7, 8, 9'un açıklığını, varyansını ve standart sapmasını hesapla.</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>$x_i$</th><td>4</td><td>7</td><td>7</td><td>8</td><td>9</td></tr>
+                <tr><th>$x_i - \bar{x}$</th><td>−3</td><td>0</td><td>0</td><td>1</td><td>2</td></tr><tr><th>$(x_i - \bar{x})^2$</th><td>9</td><td>0</td><td>0</td><td>1</td><td>4</td></tr></table></div>
+                <p>$\bar{x} = 7$, $R = 5$, $s^2 = \tfrac{14}{5} = 2{,}8$, <span class="b-res">$s \approx 1{,}67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · YORUMLAMAK</div>
+            <div class="b-text"><p>İki okçu ortalama 8'er halka vuruyor: Ayşe $s = 0{,}6$ ile, Defne $s = 2{,}1$ ile. Takıma kimi alırdın?</p></div>
+            <div class="b-sol"><p>Ortalama aynı, ama Ayşe çok daha düzenli vuruyor.</p>
+                <p><span class="b-res">Ayşe'nin sonuçları daha öngörülebilir.</span> Defne bazen daha iyi vuruyor, ama çoğu zaman belirgin biçimde daha kötü.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Açıklığı, varyansı ve standart sapmayı hesapla: a) 2, 4, 6, 8 &nbsp; b) 5, 5, 5, 5 &nbsp; c) 1, 2, 3, 4, 10</p></div>
+            <div class="b-sol"><p>a) $\bar{x} = 5$, $R = 6$, $s^2 = \tfrac{9 + 1 + 1 + 9}{4} = 5$, $s \approx 2{,}24$ &nbsp; b) hepsi $0$ &nbsp; c) $\bar{x} = 4$, $R = 9$, $s^2 = \tfrac{9 + 4 + 1 + 0 + 36}{5} = 10$, $s \approx 3{,}16$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir elektronik tablonun B2'den B13'e kadarki değerlerin ortalamasını, açıklığını ve standart sapmasını hesapladığı formülleri yaz.</p></div>
+            <div class="b-sol"><p><code>=ORTALAMA(B2:B13)</code> · <code>=MAK(B2:B13)-MİN(B2:B13)</code> · <code>=STDSAPMA.P(B2:B13)</code></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> İki şehrin sıcaklıkları için (deniz kıyısındaki şehir: 6, 6, 8, 10, 13, 15, 17, 17, 15, 12, 9, 7 · iç bölge: −1, 1, 6, 11, 16, 20, 23, 22, 17, 12, 6, 2) ortalamayı, açıklığı ve standart sapmayı hesapla.</p></div>
+            <div class="b-sol"><p>İkisinde de $\bar{x} = 11{,}25$ °C. Deniz: $R = 11$ K, $s \approx 3{,}96$ K. İç bölge: $R = 24$ K, $s \approx 8{,}07$ K.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir listede $\bar{x} = 20$ ve $s = 4$'tür. a) her değere 5 eklenirse, b) her değer iki katına çıkarılırsa ne değişir?</p></div>
+            <div class="b-sol"><p>a) $\bar{x} = 25$, $s = 4$ kalır: Bütün farklar aynı kalır. &nbsp; b) $\bar{x} = 40$, $s = 8$: Bütün farklar iki katına, varyans dört katına çıkar.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Farklar neden basitçe toplanmak yerine karesi alınarak kullanılır? 4, 7, 7, 8, 9 üzerinde $x_i - \bar{x}$ farklarının toplamının sıfır olduğunu göster ve bunun her zaman geçerli olduğunu gerekçelendir.</p></div>
+            <div class="b-sol"><p>$-3 + 0 + 0 + 1 + 2 = 0$. Genel olarak: $\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$. Kareler asla negatif değildir, bu yüzden birbirini götürmez.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2,8" data-ph="Varyans"><p class="b-q-text">4, 7, 7, 8, 9'un varyansı?</p><div class="b-sol"><p>$\tfrac{14}{5}$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Açıklık"><p class="b-q-text">2, 4, 6, 8'in açıklığı?</p><div class="b-sol"><p>$8 - 2$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="s ="><p class="b-q-text">Bir listede $s = 4$'tür. Her değer iki katına çıkarılıyor. Yeni standart sapma?</p><div class="b-sol"><p>$2 \cdot 4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Histogramlar ve manipülasyon" data-toc-k="3" data-toc-short="3 Histogramlar">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">PROJE · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Histogramlar ve istatistik manipülasyonları</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>40 boy ölçümünde neredeyse her değer yalnızca bir kez geçer. 40 sütunlu bir sütun grafiği hiçbir şey göstermez.
+                Değerler <b>gruplar</b> hâlinde toplanırsa, örneğin 150'den 155 cm'nin altına, 155'ten 160 cm'nin altına vb., dağılımın biçimi görünür olur:
+                ortada çok, kenarlarda az.</p></div></div>
+            <div class="b-text"><p><b>Histogram</b> her grubun üzerine bir sütun çizer. Gruplar boşluksuz biçimde birbirini izlediği için sütunlar birbirine değer.
+                Grupların seçimi resmi değiştirir. Bazı grafikler de resmi bilerek değiştirir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · HİSTOGRAMLAR VE TİPİK HİLELER</div>
+                <div class="b-text">
+                    <p><b>Gruplar</b> boşluksuz ve çakışmasız, çoğunlukla eşit genişlikte seçilir: $[150, 155)$, 150'den 155'in altına demektir. <b>Göreli sıklık</b>, bütün değerler içindeki paydır.</p>
+                    <p><b>Kesik eksen:</b> Eksen sıfırdan başlamazsa küçük farklar devasa görünür.</p>
+                    <p><b>Sütun yerine resim:</b> Bir resim yükseklik ve genişlik olarak büyürse alanı karesiyle büyür.</p>
+                    <p><b>Yanlış referans:</b> %4'ten %6'ya 2 <b>yüzde puandır</b>, ama %50'lik bir artıştır. Referanssız mutlak sayılar (“iki kat fazla vaka”) az şey söyler.</p>
+                    <p><b>Eğilimler ve nedenler:</b> İki nokta henüz bir eğilim değildir ve birlikte artan şeyler birbirine neden olmaz.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Pratik kural:</b> $n$ değer için yaklaşık $\sqrt{n}$ grup iyi bir başlangıçtır; 40 değer için yani 6 ile 7 arası.</p>
+            <p class="b-note"><b>Leylekler ve bebekler:</b> Avrupa ülkelerinde leylek çiftlerinin sayısı ile doğumların sayısı ilişkilidir. İkisi de ülkenin yüzölçümüyle büyür. Kaynak: R. Matthews, Storks Deliver Babies (p = 0.008), Teaching Statistics 22 (2000), s. 36–38.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · GRUP SEÇMEK</div>
+        <p class="b-help" style="margin:0 0 12px">Bir 9. sınıftan 40 boy ölçümü (uydurma değerler). Grup genişliğini ve ilk grubun başlangıcını değiştir.</p>
+        <div data-widget="histogramm"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ HİLE</div>
+        <p class="b-help" style="margin:0 0 12px">Eksenin başlangıcını yukarı çek ve küçük bir artışın nasıl büyük bir sıçramaya dönüştüğünü izle. Sonra “Sütun yerine resim”e geç.</p>
+        <div data-widget="achsentrick"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · BİR SIKLIK TABLOSU</div>
+            <div class="b-text"><p>Histogramdaki 40 boy ölçümü 150 cm'den başlayan 10 cm'lik gruplara ayrılıyor. Mutlak ve göreli sıklıkları ver.</p></div>
+            <div class="b-sol"><div class="b-table-wrap"><table class="b-table" style="min-width:0"><tr><th>Grup (cm)</th><td>$[150, 160)$</td><td>$[160, 170)$</td><td>$[170, 180)$</td><td>$[180, 190)$</td><td>$[190, 200)$</td></tr>
+                <tr><th>mutlak</th><td>5</td><td>17</td><td>13</td><td>4</td><td>1</td></tr><tr><th>göreli</th><td>%12,5</td><td class="b-hot">%42,5</td><td>%32,5</td><td>%10</td><td>%2,5</td></tr></table></div>
+                <p>Sağlama: Toplam 40 ya da %100'dür.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · YÜZDE Mİ, YÜZDE PUAN MI?</div>
+            <div class="b-text"><p>Bir parti bir ankette %4'ten %6'ya çıkıyor. Bir gazete “+%2”, öteki “+%50” yazıyor. Kim haklı?</p></div>
+            <div class="b-sol"><p>Pay <span class="b-res">2 yüzde puan</span> artıyor. Eski %4'e göre bu, $\tfrac{2}{4} =$ <span class="b-res">%50</span>'lik bir büyümedir.</p>
+                <p>“+%2” yanlış, “+%50” doğru, ama başlangıç değeri olmadan yanıltıcı.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Uzun atlama mesafelerini (m cinsinden) 3,0 m'den başlayan 0,5 m genişliğinde gruplara ayır ve bir histogram çiz: 3,2 · 3,8 · 4,1 · 3,5 · 4,6 · 4,0 · 3,9 · 4,4 · 3,1 · 4,2 · 3,7 · 4,9</p></div>
+            <div class="b-sol"><p>$[3{,}0;\ 3{,}5)$: 2 · $[3{,}5;\ 4{,}0)$: 4 · $[4{,}0;\ 4{,}5)$: 4 · $[4{,}5;\ 5{,}0)$: 2</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir sütun grafiği iki yılın cirosunu gösteriyor: 98 milyon € ve 103 milyon €. y ekseni 95'ten başlıyor. İkinci sütun kaç kat yüksek görünüyor? Ciro yüzde kaç artmış?</p></div>
+            <div class="b-sol"><p>Görünen yükseklikler 3 ve 8: Sütun neredeyse üç kat yüksek görünüyor. Gerçekte $\tfrac{103}{98} \approx 1{,}051$, yani yalnızca %5'ten biraz fazla.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>“A şehrinde 300 bisiklet hırsızlığı oldu, B şehrinde yalnızca 150. A iki kat tehlikeli.” Bunu değerlendirmek için hangi bilgi eksik? A'nın 600.000, B'nin 150.000 nüfusu var.</p></div>
+            <div class="b-sol"><p>Referans büyüklük eksik. 1000 kişi başına: A $0{,}5$, B $1{,}0$. Nüfusa göre B iki kat daha fazla etkileniyor.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir reklam afişi “2020'deki müşterilerimiz” için bir küp, “2025” için iki kat yüksek, geniş ve derin bir küp gösteriyor. Müşteri sayısı nasıl değişmiş, resim nasıl bir etki bırakıyor?</p></div>
+            <div class="b-sol"><p>Kastedilen iki katına çıkmaktır. Ama ikinci küpün hacmi sekiz kattır, $2^3 = 8$, ve çok daha büyük görünür.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>“İstatistik manipülasyonları” projesi:</b> Gruplar hâlinde medyadan bir grafik ya da istatistik arayın. Eksenleri, referans büyüklükleri, alanları, zaman aralığını ve kaynağı inceleyin.
+            Grafiği dürüst biçimde yeniden çizin ve ikisini beş dakikada sunun.</p></div>
+            <div class="b-sol"><p>Bir kontrol listesi: Eksen sıfırdan mı başlıyor? Referans büyüklük verilmiş mi? Alanlar değerlerle orantılı mı? Zaman aralığı ustaca mı seçilmiş? Verileri kim, neden topladı?</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="2" data-ph="Yüzde puan"><p class="b-q-text">%4'ten %6'ya: Pay kaç yüzde puan arttı?</p><div class="b-sol"><p>$6 - 4$</p></div></div>
+        <div class="b-q" data-ans="50" data-ph="Yüzde"><p class="b-q-text">Peki yüzde kaç?</p><div class="b-sol"><p>$\tfrac{2}{4}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="Çarpan"><p class="b-q-text">Bir resim iki kat yüksek ve iki kat geniş çiziliyor. Alanı kaç katına çıkar?</p><div class="b-sol"><p>$2 \cdot 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>169, 172, 165, 180, 174 için ortancayı, aritmetik ortalamayı ve açıklığı bul.</p></div>
+            <div class="b-sol"><p>Sıralı 165, 169, 172, 174, 180: ortanca 172, $\bar{x} = \tfrac{860}{5} = 172$, $R = 15$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki sınıf aynı yazılıya giriyor. 9-A: ortalama 2,8, $s = 0{,}5$. 9-B: ortalama 2,8, $s = 1{,}3$. İki sınıfın nasıl farklılaştığını anlat.</p></div>
+            <div class="b-sol"><p>Ortalama aynı, ama 9-A'da notlar birbirine yakın, 9-B'de çok iyi ve zayıf kâğıtlar çok.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>1.4. bölümle ilişkilendir:</b> Hangi $m$ sayısı için farkların kareleri toplamı $(4 - m)^2 + (7 - m)^2 + (7 - m)^2 + (8 - m)^2 + (9 - m)^2$ en küçüktür?</p></div>
+            <div class="b-hint"><p>Çarpım açılınca bu, $m$'ye göre kolları yukarı doğru bir paraboldür. Tepe noktası nerede?</p></div>
+            <div class="b-sol"><p>$5m^2 - 70m + 259 = 5(m - 7)^2 + 14$: $m = 7 = \bar{x}$ için en küçüktür. Ortalama, farkların kareleri toplamının en küçük olduğu noktadır ve $14$ değeri tam olarak $n \cdot s^2$'dir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir şirket şunu iddia ediyor: “Ürünümüzü satmaya başladığımızdan beri kazalar %30 azaldı.” Bunun ürünün işe yaradığını neden henüz kanıtlamadığına dair üç neden söyle.</p></div>
+            <div class="b-sol"><p>Örneğin: Başka nedenler aynı zamanda değişmiş olabilir (hava, yasalar, trafik). Zaman aralığı ustaca seçilmiş olabilir. Başlangıç sayıları ve referans büyüklük eksik. İlişki henüz neden değildir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: Florence Nightingale'in gülleri" data-toc-k="X" data-toc-short="Nightingale">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Florence Nightingale'in gülleri</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1854–1856 Kırım Savaşı'nda İngiliz hemşire Florence Nightingale, İstanbul'da, Üsküdar'daki Selimiye Kışlası hastanesinde bakımı yönetti. Titizlikle saydı:
+                Askerlerin çok daha fazlası yaralarından değil, kolera ve tifüs gibi önlenebilir hastalıklardan ölüyordu.</p>
+            <p>Tablo okumayan politikacıları ikna etmek için özel bir grafik icat etti: Her ay bir daire dilimidir, <b>alan</b> ölü sayısını gösterir,
+                nedenlere göre renklerle ayrılmıştır. Hastalıkların payının ne kadar büyük olduğu ve daha iyi hijyen koşullarından sonra nasıl küçüldüğü hemen görülüyordu.
+                Grafikleri ordunun sağlık hizmetinin yeniden düzenlenmesine yardım etti. 1858'de bugünkü Royal Statistical Society olan Statistical Society of London'a üye olan ilk kadın oldu.</p>
+            <p>Bir istatistik yanıltabilir, ama hayat da kurtarabilir.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> F. Nightingale: Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army. Londra 1858.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>MERKEZİ EĞİLİM ÖLÇÜLERİ</h4><p>Tepe değer (her ölçek) · ortanca (sıralamadan itibaren) · aritmetik ortalama (sayısal)</p></div>
+        <div><p>8, 12, 15, 15, 15, 18, 20, 25, 30: 15; 15; 17,6</p></div></div>
+    <div class="b-rueck"><div><h4>AYKIRI DEĞERLER</h4><p>aritmetik ortalamayı çok, ortancayı neredeyse hiç kaydırmaz</p></div>
+        <div><p>75 eklenince: ortalama 23,3, ortanca 16,5</p></div></div>
+    <div class="b-rueck"><div><h4>YAYILIM</h4><p>$R = x_{\max} - x_{\min}$ · $s^2 = \tfrac1n \sum (x_i - \bar{x})^2$ · $s = \sqrt{s^2}$</p></div>
+        <div><p>4, 7, 7, 8, 9: $s^2 = 2{,}8$</p></div></div>
+    <div class="b-rueck"><div><h4>HİSTOGRAM</h4><p>Gruplar boşluksuz, sütunlar bitişik, göreli sıklık = pay</p></div>
+        <div><p>$[160, 170)$: 40'tan 17 = %42,5</p></div></div>
+    <div class="b-rueck"><div><h4>HİLELERİ TANIMAK</h4><p>Eksen sıfırdan mı? Alanlar orantılı mı? Referans büyüklük? Yüzde mi, yüzde puan mı?</p></div>
+        <div><p>%4 → %6: 2 yüzde puan, +%50</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="12" data-ph="Ortanca"><p class="b-q-text">12, 7, 9, 12, 15, 10, 12'nin ortancası?</p><div class="b-sol"><p>sıralı: 7, 9, 10, <b>12</b>, 12, 12, 15</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Varyans"><p class="b-q-text">2, 4, 6, 8'in varyansı?</p><div class="b-sol"><p>$\tfrac{9 + 1 + 1 + 9}{4}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Hangi değer bir aykırı değere daha güçlü tepki verir?</p><div class="b-mc"><button>ortanca</button><button>aritmetik ortalama</button></div><div class="b-sol"><p>Aykırı değer bütün değeriyle toplama girer.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · ELEKTRONİK TABLOYLA</div>
+            <div class="b-q" data-ans="8,07" data-tol="0.01" data-ph="K"><p class="b-q-text">İç bölgedeki sıcaklıkların standart sapması (8. alıştırma)?</p><div class="b-sol"><p>$\approx 8{,}07$ K</p></div></div>
+            <div class="b-q" data-ans="5700" data-ph="Avro"><p class="b-q-text">3. alıştırmadaki şirketin ortalama maaşı?</p><div class="b-sol"><p>$\tfrac{57.000}{10}$</p></div></div>
+            <div class="b-q" data-ans="42,5" data-ph="Yüzde"><p class="b-q-text">5. örnekte $[160, 170)$ grubunun göreli sıklığı?</p><div class="b-sol"><p>$\tfrac{17}{40}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Kendiliğinden büyüyen bir histogram</span></span></a>
+        <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">REGRESYON DOĞRUSU</span><span class="b-lab-what">İleri bakış: nokta bulutlarında ilişkiler</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 9. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 4.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-daten.js"></script>
+<script src="../../js/buch-tr/daten.js"></script>
+</body>
+</html>
