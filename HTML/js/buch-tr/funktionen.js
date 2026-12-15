@@ -129,6 +129,8 @@ window.BuchTR && BuchTR.add('funktionen', {
         // book tr-18 mathe9-tr:
         // book tr-19 mathe10-tr:
         // book tr-20 mathegy10-tr:
+        // cover (chapter 4.4)
+        'Graphen der Grundfunktionen': 'Temel fonksiyonların grafikleri',
         // book tr-22 mathegy11lk-tr:
         // book tr-23 mathegy12lk-tr:
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
