@@ -569,7 +569,28 @@ Terms the book adds go here.
 
 ## mathegy9-tr (GY 9, block tr-13)
 
-Terms the book adds go here.
+Set by Arıkan (tr-13, 15.12.2026). Grade 9 compared with the 9th grade of the Anadolu lisesi on the start page; school notation of section 1
+and mathegy6-tr ($\text{Ç}$, $A$, $[AB]$, $|AB|$, (2, 5), `\div` for a division, thousands with a dot also in maths: $3.300.000$). "CAS" stays
+(explained once as bilgisayar cebir sistemi, as mathegy11-tr); rounds "TUR 2 · CAS İLE" / "HESAP MAKİNESİYLE". The widgets use the same words
+(blocks tr-13 in `funktionen.js`, `geometrie.js`, `daten.js`; rules tied to the markup of `spitzkoerper`, `histogramm`, `mittelwerte`, `goldenerschnitt`).
+
+| What | German book | Turkish edition |
+|---|---|---|
+| quadratic functions | Normalform $x^2 + px + q$, Scheitelpunktform $a(x - d)^2 + e$, $S(d \mid e)$, shifts $f(x - d) + e$ | **genel biçim** $ax^2 + bx + c$ (with $a = 1$: $x^2 + bx + c$), tepe noktası biçimi $a(x - r)^2 + k$, $T(r, k)$, shifts $f(x - r) + k$; the widget `parameter` keeps its $c$; placeholders `d =` / `e =` / `q =` → `r =` / `k =` / `c =` |
+| quadratic equations | p-q formula, $D = (\tfrac p2)^2 - q$ | **$\Delta = b^2 - 4ac$**, $x_{1,2} = \dfrac{-b \pm \sqrt{\Delta}}{2a}$; lb1-4 rewritten with $a, b, c$ (all answers unchanged): Örnek 3 with $\Delta = 36$, $\Delta = 16 - 4c$, $\Delta = 36 - 4c$, $\Delta = t^2 - 36$ |
+| Vieta | $x_1 + x_2 = -p$, $x_1 x_2 = q$ | Vieta formülleri $x_1 + x_2 = -\tfrac{b}{a}$, $x_1 x_2 = \tfrac{c}{a}$; for $a = 1$: $-b$, $c$; $x^2 = r$ → $x^2 = m$ ($r$ is the vertex) |
+| radicals | Wurzelgleichung, Scheinlösung, $L = \{\,\}$ | köklü denklem, **yabancı kök**, $\text{Ç} = \{\,\}$; $\sqrt[3]{\,}$ küpkök, $\sqrt[n]{\,}$ $n$. dereceden kök; Potenzgesetze = üs kuralları, Permanenzprinzip = kalıcılık ilkesi |
+| power functions | Potenzfunktion, Hyperbel, Polstelle mit / ohne VZW, Hochpunkt / Tiefpunkt | kuvvet fonksiyonu, hiperbol, işaret değişimli / değişimsiz kutup noktası, yerel maksimum / minimum noktası; Parabel $n$-ter Ordnung = $n$. dereceden parabol; reelle Zahlen = gerçek sayılar |
+| extreme values | Extremwertaufgabe, Zielgröße, Nebenbedingung, Einnahmen $E(x)$ | ekstremum problemi (en büyük ve en küçük değer problemleri), hedef büyüklük, kısıt (as analysis.js), gelir $G(x)$ |
+| circle | Umfang $u = \pi d$, Durchmesser $d$, Kreisring $r_a$, $r_i$ | çemberin uzunluğu $\text{Ç} = 2\pi r$; the diameter in words (**çap**), because $d$ is the density (özkütle, mathegy7-tr); daire halkası $\pi(R^2 - r^2)$; Kreisbogen $b$ = çember yayı $b$, Kreisausschnitt = daire dilimi, Mittelpunktswinkel = merkez açı |
+| solids | Mantel $M$, Oberfläche $O$, $\varrho$, Seitenhöhe $h_s$, Seitenkante $s$, Mantellinie $s$ | $A_y$, $A$, $d$, **$h_y$** (also in the picture of `spitzkoerper`: h with a subscript y), yan ayrıt $s$, ana doğru $s$ (as `koerper`); Kreiskegel = dik dairesel koni, Kreiszylinder = dik dairesel silindir; $V_Z$, $V_K$ → $V_S$, $V_K$ |
+| Pythagoras | Satzgruppe des Pythagoras, Höhensatz $h^2 = pq$, Kathetensatz $a^2 = cp$ | **Pisagor teoremi ve Öklid bağıntıları**: yükseklik bağıntısı, dik kenar bağıntısı (the German name said once); $p$, $q$, right angle at $C$ stay as the widget draws them; Hypotenusenabschnitte = hipotenüsün parçaları |
+| proof | Umkehrung, indirekter Beweis, „genau dann, wenn“, SSS | karşıt teorem, dolaylı ispat (olmayana ergi), ancak ve ancak, KKK; pythagoreische Tripel = Pisagor üçlüleri |
+| trigonometry | Gegenkathete, Ankathete, GAG-HHA, Höhen- / Tiefenwinkel, Steigung in % | karşı / komşu dik kenar (picture labels "Karşı a", "Komşu b"), a Turkish memory aid instead of GAG-HHA, yükselme / alçalma açısı, yüzde eğim; DEG / RAD stay |
+| statistics | Modalwert, Median, Mittelwerte, Spannweite $R$, Ausreißer, Nominal- / Ordinal- / metrische Skala, Klasse | tepe değer (mod), ortanca (medyan), merkezi eğilim ölçüleri, açıklık $R$, aykırı değer, sınıflama / sıralama / sayısal ölçek, **grup** (grup genişliği); intervals $[150, 160)$, $[3{,}0;\ 3{,}5)$; German school grades stay (1 best, 6 worst, said once) |
+| spreadsheet | MITTELWERT, VAR.P, STABW.N, STABW.S, MAX, MIN | Turkish Excel `ORTALAMA`, `VAR.P`, `STDSAPMA.P`, `STDSAPMA.S`, `MAK`, `MİN`; `=B2*1,03` keeps the comma; the variance divides by $n$ as in the German book (STDSAPMA.S and the $n - 1$ of Turkish textbooks named once) |
+| golden ratio | goldener Schnitt, goldene Zahl, Drittel-Regel, äußere Teilung, DIN A4 | altın oran, altın sayı $\Phi$, altın dikdörtgen / üçgen / sarmal, üçte bir kuralı, dıştan bölme, A4 |
+| people, places | Lisa, Anna, Bea · Lazarett bei Konstantinopel · Mietspiegel, Statistisches Landesamt | Elif, Ayşe, Defne · Üsküdar'daki Selimiye Kışlası hastanesi · belediye kira verileri, TÜİK; Euklid → Öklid, al-Chwarizmi → el-Harezmi (al-ǧabr → cebir), Archimedes → Arşimet, Cheops → Keops |
 
 ## mathe5-tr (OS 5, block tr-14)
 

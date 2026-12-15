@@ -71,7 +71,6 @@ window.BuchTR && BuchTR.add('geometrie', {
         // vieleck (lb3-2): the circumference u is Ç
         ['Kreis mit einbeschriebenem und umbeschriebenem Vieleck', 'İçine ve dışına çokgen çizilmiş çember'],
         ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', '$r = 1$ olan çember, yani $\\text{Ç} = 2\\pi$. Çevrenin yarısı:'],
-        ['Also $', 'Yani $'], ['$, Abstand $', '$, fark $'],
         // spitzkoerper (lb3-3): the aria of the picture
         ['Quadratische Pyramide im Schrägbild mit Hilfsdreieck', 'Yardımcı üçgeniyle eğik görünümde kare piramit'],
         ['Kreiskegel im Schrägbild mit Hilfsdreieck', 'Yardımcı üçgeniyle eğik görünümde dik dairesel koni'],
@@ -106,6 +105,8 @@ window.BuchTR && BuchTR.add('geometrie', {
             .replace(/ \+ M \\approx/g, ' + A_y \\approx').replace(/\$O = /g, () => '$A = ')],
         [/<svg viewBox="0 0 360 290" role="img" aria-label="(?:Quadratische Pyramide|Kreiskegel) im Schrägbild mit Hilfsdreieck">[\s\S]*?<\/svg>/g,
             m => m.replace(/>hₛ</g, '>h<tspan dy="4" font-size="75%">y</tspan><')],
+        // vieleck (lb3-2): "Also $3{,}1… < \\pi < 3{,}2…$, Abstand $…$" (a rule with context instead of the bare pieces 'Also $', '$, Abstand $')
+        [/Also \$([^$<]*) < \\pi < ([^$<]*)\$, Abstand \$/g, (m, lo, hi) => 'Yani $' + lo + ' < \\pi < ' + hi + '$, fark $'],
         // goldenerschnitt (wb): the golden rectangle ("Seiten $1{,}618 : 1$. …" and "Nach 5 Schnitten ist die lange Seite nur noch $…\,\%$ so lang. …")
         [/Seiten \$([^$]*) : 1\$\. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor \$\\Phi\$ verkleinert\./g,
             (m, r) => 'Kenarlar $' + r + ' : 1$. Kısa kenar üzerindeki kare kesilip çıkarılınca yine $\\Phi$ çarpanıyla küçülmüş bir altın dikdörtgen kalır.'],
