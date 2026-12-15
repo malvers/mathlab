@@ -29,6 +29,11 @@ window.BuchTR && BuchTR.add('os8', {
         'Faktor $a$': 'Çarpan $a$', 'Länge $b$': 'Uzunluk $b$', 'Länge $c$': 'Uzunluk $c$',
         'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)': 'Yüksekliği a olan, iki parçaya bölünmüş dikdörtgen: a çarpı (b artı c)',
         'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)': 'Yüksekliği a olan, iki parçaya bölünmüş dikdörtgen: a çarpı (b eksi c)',
+        // linearos8 (Steigung = eğim m, y-Achsenabschnitt = y eksenini kestiği nokta n, as funktionen.js; the canvas label "m = 2" stays)
+        'Steigung $m$': 'Eğim $m$', 'y-Achsenabschnitt $n$': '$y$ eksenini kestiği nokta $n$',
+        'Graph einer proportionalen Funktion mit Steigungsdreieck': 'Eğim üçgeniyle doğru orantılı bir fonksiyonun grafiği',
+        'Graph einer linearen Funktion mit Steigungsdreieck': 'Eğim üçgeniyle doğrusal bir fonksiyonun grafiği',
+        'Der Graph ist eine Gerade durch den Ursprung $(0 \\mid 0)$.': 'Grafik, orijinden $(0, 0)$ geçen bir doğrudur.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -44,6 +49,11 @@ window.BuchTR && BuchTR.add('os8', {
         ['Vom ganzen Rechteck $a \\cdot b$ wird der schraffierte Streifen $a \\cdot c$ abgezogen.', 'Bütün $a \\cdot b$ dikdörtgeninden taralı $a \\cdot c$ şeridi çıkarılır.'],
         ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', 'Bütün dikdörtgen, iki parçasının toplamı kadar büyüktür.'],
         [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', ' Parantezdeki her terim $a$ çarpanıyla çarpılır.'],
+        // linearos8
+        ['Der Graph verläuft <b>waagerecht</b>.', 'Grafik <b>yataydır</b>.'],
+        ['Jede Stelle ist eine Nullstelle.', 'Her $x$ bir köktür.'], ['Es gibt keine Nullstelle.', 'Kök yoktur.'],
+        ['Nullstelle (türkis): $0 = ', 'Kök (turkuaz): $0 = '], ['$, also $x_0 = ', '$, yani $x_0 = '],
+        ['Schnittpunkt mit der y-Achse (weiß): $', '$y$ eksenini kestiği nokta (beyaz): $'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -55,5 +65,8 @@ window.BuchTR && BuchTR.add('os8', {
         [/ Dass sie in (\d+) Zeilen? übereinstimmen, reicht nicht\./g, ' $1 satırda aynı olmaları yetmez.'],
         // flaecheos8: "Probe mit $x = 5$: $3 \cdot (5 + 2) = 21$ und $3 \cdot 5 + 6 = 21$."
         [/Probe mit \$x = ([^$]+)\$: (\$[^$]+\$) und (\$[^$]+\$)\./g, '$x = $1$ ile sağlama: $2 ve $3.'],
+        // linearos8: the trend sentence
+        [/Der Graph <b>steigt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach oben\./g, 'Grafik <b>yükselir</b>: 1 birim sağa gidilince $1 birim yukarı çıkılır.'],
+        [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'Grafik <b>alçalır</b>: 1 birim sağa gidilince $1 birim aşağı inilir.'],
     ]
 });
