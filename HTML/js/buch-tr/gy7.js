@@ -46,6 +46,40 @@ window.BuchTR && BuchTR.add('gy7', {
         'Peripheriewinkel und Zentriwinkel über einem Kreisbogen': 'Bir çember yayını gören çevre açı ve merkez açı',
         'Sehnenviereck mit seinen vier Winkeln': 'Dört açısıyla bir kirişler dörtgeni',
         '$\\alpha$ bei $A$ und bei $C$': '$A$ ve $C$\'de $\\alpha$', '$\\beta$ bei $B$ und bei $C$': '$B$ ve $C$\'de $\\beta$',
+        // konstruktion7 (the circle k stays k; the steps are whole list items; the step buttons as gy6.js, lgs.js)
+        'Tangenten von P': 'P\'den teğetler', 'Dreieck aus c, α, β': 'c, α, β ile üçgen', 'Tangenten an zwei Kreise': 'İki çembere teğetler',
+        'Konstruktion': 'Çizim', '◀ Zurück': '◀ Geri', 'Weiter ▶': 'İleri ▶', 'Alle Schritte': 'Bütün adımlar', 'Von vorn': 'Baştan', 'Nächster Schritt': 'Sonraki adım',
+        'Winkel $\\alpha$': '$\\alpha$ açısı', 'Winkel $\\beta$': '$\\beta$ açısı',
+        'Konstruktion der Tangenten von einem Punkt an einen Kreis': 'Bir noktadan bir çembere teğetlerin çizimi',
+        'Konstruktion eines Dreiecks aus einer Seite und zwei Winkeln': 'Bir kenar ve iki açıdan üçgen çizimi',
+        'Konstruktion der gemeinsamen Tangenten an zwei Kreise': 'İki çemberin ortak teğetlerinin çizimi',
+        'Gegeben sind ein Kreis $k$ um $M$ mit $r = 2$ cm und ein Punkt $P$ außerhalb von $k$.':
+            'Verilenler: $M$ merkezli, $r = 2$ cm yarıçaplı bir $k$ çemberi ve $k$\'nin dışında bir $P$ noktası.',
+        'Verbinde $M$ und $P$.': '$M$ ile $P$\'yi birleştir.',
+        'Konstruiere die Mittelsenkrechte von $\\overline{MP}$: zwei Kreisbögen um $M$ und $P$ mit demselben Radius. Sie schneidet $\\overline{MP}$ im Mittelpunkt $H$.':
+            '$[MP]$\'nin kenar orta dikmesini çiz: $M$ ve $P$ merkezli, aynı yarıçaplı iki çember yayı. Kenar orta dikme $[MP]$\'yi $H$ orta noktasında keser.',
+        'Zeichne den Kreis um $H$ durch $M$ und $P$, den Thaleskreis über $\\overline{MP}$.': '$H$ merkezli, $M$ ve $P$\'den geçen çemberi, yani $[MP]$ üzerindeki Thales çemberini çiz.',
+        'Er schneidet $k$ in $B_1$ und $B_2$. Nach dem Satz des Thales sind die Winkel $\\angle MB_1P$ und $\\angle MB_2P$ rechte Winkel.':
+            'Bu çember $k$\'yi $B_1$ ve $B_2$\'de keser. Thales teoremine göre $\\widehat{MB_1P}$ ve $\\widehat{MB_2P}$ açıları dik açılardır.',
+        'Die Geraden $PB_1$ und $PB_2$ stehen in $B_1$ und $B_2$ senkrecht auf dem Radius: Das sind die beiden Tangenten von $P$ an $k$.':
+            '$PB_1$ ve $PB_2$ doğruları $B_1$ ve $B_2$\'de yarıçapa diktir: Bunlar $P$\'den $k$\'ye çizilen iki teğettir.',
+        'Fertige eine Planfigur an und markiere, was gegeben ist: $c = 6$ cm, $\\alpha$ und $\\beta$. Das ist der Fall WSW.':
+            'Bir taslak şekil çiz ve verilenleri işaretle: $c = 6$ cm, $\\alpha$ ve $\\beta$. Bu AKA durumudur.',
+        'Zeichne die Strecke $\\overline{AB}$ mit $c = 6$ cm.': '$c = 6$ cm uzunluğundaki $[AB]$ doğru parçasını çiz.',
+        'Trage in $A$ den Winkel $\\alpha$ an.': '$A$\'da $\\alpha$ açısını çiz.', 'Trage in $B$ den Winkel $\\beta$ an.': '$B$\'de $\\beta$ açısını çiz.',
+        'Die freien Schenkel schneiden sich im Punkt $C$.': 'Serbest kollar $C$ noktasında kesişir.',
+        'Zeichne das Dreieck $ABC$. Probe: Miss $\\gamma$ und vergleiche mit $180^\\circ - \\alpha - \\beta$.':
+            '$ABC$ üçgenini çiz. Sağlama: $\\gamma$\'yı ölç ve $180^\\circ - \\alpha - \\beta$ ile karşılaştır.',
+        'Gegeben sind $k_1$ um $M_1$ mit $r_1 = 2$ cm und $k_2$ um $M_2$ mit $r_2 = 1$ cm. Gesucht sind die beiden gemeinsamen äußeren Tangenten.':
+            'Verilenler: $M_1$ merkezli, $r_1 = 2$ cm yarıçaplı $k_1$ ve $M_2$ merkezli, $r_2 = 1$ cm yarıçaplı $k_2$. İstenen: iki ortak dış teğet.',
+        'Zeichne den Hilfskreis $h$ um $M_1$ mit dem Radius $r_1 - r_2 = 1$ cm.': '$M_1$ merkezli, $r_1 - r_2 = 1$ cm yarıçaplı $h$ yardımcı çemberini çiz.',
+        'Konstruiere die Tangenten von $M_2$ an $h$ wie bei „Tangenten von P“: Der Thaleskreis über $\\overline{M_1M_2}$ schneidet $h$ in $T_1$ und $T_2$.':
+            '$M_2$\'den $h$\'ye teğetleri “P\'den teğetler”deki gibi çiz: $[M_1M_2]$ üzerindeki Thales çemberi $h$\'yi $T_1$ ve $T_2$\'de keser.',
+        'Verlängere $M_1T_1$ und $M_1T_2$ bis zum Kreis $k_1$: die Berührungspunkte $B_1$ und $B_2$.':
+            '$M_1T_1$ ve $M_1T_2$\'yi $k_1$ çemberine kadar uzat: $B_1$ ve $B_2$ değme noktaları.',
+        'Verschiebe die Hilfstangenten um $r_2$ nach außen: Die Parallelen durch $B_1$ und $B_2$ sind die gemeinsamen Tangenten. Sie berühren $k_2$ dort, wo der Radius senkrecht auf ihnen steht.':
+            'Yardımcı teğetleri $r_2$ kadar dışarı ötele: $B_1$ ve $B_2$\'den geçen paraleller ortak teğetlerdir. Bunlar $k_2$\'ye, yarıçapın kendilerine dik olduğu noktada teğettir.',
+        'Du kannst $P$ verschieben, in jedem Schritt.': 'Her adımda $P$\'yi kaydırabilirsin.', 'Du kannst $M_2$ verschieben, in jedem Schritt.': 'Her adımda $M_2$\'yi kaydırabilirsin.',
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -78,6 +112,9 @@ window.BuchTR && BuchTR.add('gy7', {
         ['$\\alpha + \\gamma$ enthält jeden der vier verschiedenen Basiswinkel genau einmal, ebenso $\\beta + \\delta$. Beide Summen sind also gleich, zusammen $360^\\circ$, jede $180^\\circ$. ',
             '$\\alpha + \\gamma$, dört farklı taban açısının her birini tam bir kez içerir, $\\beta + \\delta$ da öyle. Öyleyse iki toplam eşittir, birlikte $360^\\circ$, her biri $180^\\circ$. '],
         ['(So einfach geht es, wenn $M$ im Viereck liegt.)', '($M$ dörtgenin içindeyse bu kadar kolaydır.)'],
+        // konstruktion7: the warning after "$\alpha + \beta = 190^\circ$"
+        [': Die freien Schenkel schneiden sich nicht. Ein solches Dreieck gibt es nicht, denn die Winkelsumme im Dreieck beträgt $180^\\circ$.',
+            ': Serbest kollar kesişmez. Böyle bir üçgen yoktur, çünkü üçgende iç açıların toplamı $180^\\circ$\'dir.'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
@@ -112,6 +149,8 @@ window.BuchTR && BuchTR.add('gy7', {
             'Üç $1kenar orta dikme$2 bir $$O$$ noktasında kesişir. Bu nokta üç köşeye de eşit uzaklıktadır:'],
         [/Die drei (<span class="g-cy">)(?:Winkelhalbierenden|\u0003\d+\u0004)(<\/span>) schneiden sich in einem Punkt \$I\$\. Er hat von allen drei <b>Seiten<\/b> denselben Abstand:/g,
             'Üç $1açıortay$2 bir $$I$$ noktasında kesişir. Bu noktanın üç <b>kenara</b> uzaklığı aynıdır:'],
+        // konstruktion7: "SCHRITT 2 VON 5"
+        [/SCHRITT (\d+) VON (\d+)/g, 'ADIM $1 / $2'],
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
