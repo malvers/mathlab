@@ -110,6 +110,18 @@ window.BuchTR && BuchTR.add('funktionen', {
         // book tr-9 mathegy11-tr:
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
+        // potenzfunktion (lb1-2): kuvvet fonksiyonu; T, G; artan / azalan; kutup noktası işaret değişimli / değişimsiz
+        'Exponent': 'Üs', 'Verwandte zeigen': 'Akrabalarını göster', 'Graph einer Potenzfunktion': 'Bir kuvvet fonksiyonunun grafiği',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': 'yok, $f$ yalnızca $x \\geq 0$ için tanımlı',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': '$y$ eksenine göre simetrik, çünkü $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': 'orijine göre simetrik, çünkü $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': '$x \\geq 0$ için artan', 'steigt überall': 'her yerde artan',
+        'fällt für $x < 0$, steigt für $x > 0$': '$x < 0$ için azalan, $x > 0$ için artan',
+        'steigt für $x < 0$, fällt für $x > 0$': '$x < 0$ için artan, $x > 0$ için azalan',
+        'fällt für $x < 0$ und fällt für $x > 0$': '$x < 0$ için azalan ve $x > 0$ için azalan',
+        'Nullstelle': 'Kök', 'Polstelle': 'Kutup noktası', 'Gemeinsame Punkte': 'Ortak noktalar',
+        '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$, işaret değişimsiz', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$, işaret değişimli',
+        'senkrecht $x = 0$, waagerecht $y = 0$': 'düşey $x = 0$, yatay $y = 0$',
         // book tr-17 mathe8-tr:
         // book tr-18 mathe9-tr:
         // book tr-19 mathe10-tr:
