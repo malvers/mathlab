@@ -31,6 +31,11 @@ window.BuchTR && BuchTR.add('gy8', {
         'Zeit $t$ in min': 'Zaman $t$ (min)', 't in min': 'min cinsinden t', 's in m': 'm cinsinden s', 'Weg-Zeit-Diagramm des Schulwegs': 'Okul yolunun yol-zaman grafiği',
         'Zuhause': 'Ev', 'Haltestelle': 'Durak', 'Schule': 'Okul',
         'Der Schulweg als Strecke, der Punkt zeigt, wo Mia gerade ist': "Doğru parçası olarak okul yolu; nokta, Selin'in o an nerede olduğunu gösterir",
+        // lgs8 (Einsetzungs-, Gleichsetzungs-, Additionsverfahren = yerine koyma, eşitleme, yok etme yöntemi, sözlük mathefos11-tr;
+        // 'Alle Schritte', 'Verfahren' as js/buch-tr/gy7.js and gy12.js say them, not loaded on these pages)
+        'Einsetzungsverfahren': 'Yerine koyma yöntemi', 'Gleichsetzungsverfahren': 'Eşitleme yöntemi', 'Additionsverfahren': 'Yok etme yöntemi',
+        'Verfahren': 'Yöntem', 'Alle Schritte': 'Bütün adımlar', 'Neues Gleichungssystem': 'Yeni denklem sistemi',
+        'Die beiden Geraden des Gleichungssystems und ihr Schnittpunkt': 'Denklem sisteminin iki doğrusu ve kesişim noktaları',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -62,6 +67,14 @@ window.BuchTR && BuchTR.add('gy8', {
         ['Mia ist in der Schule angekommen.', 'Selin okula vardı.'], ['Der Graph steigt gleichmäßig.', 'Grafik düzgün biçimde yükselir.'],
         ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', 'Grafik yataydır: Zaman ilerler, yol aynı kalır.'],
         ['Hier steigt der Graph am steilsten.', 'Burada grafik en dik biçimde yükselir.'], ['Der Graph steigt flacher als beim ersten Fußweg.', 'Grafik, ilk yürüyüşe göre daha az dik yükselir.'],
+        // lgs8 (the steps with a variable or a number in them are rules below)
+        ['<b>Probe</b> in beiden Gleichungen, dann die Lösungsmenge.', 'İki denklemde de <b>sağlama</b>, sonra çözüm kümesi.'],
+        ['Klammer auflösen und zusammenfassen.', 'Parantezi aç ve benzer terimleri topla.'],
+        ['Löse beide Gleichungen nach $y$ auf.', "İki denklemde de $y$'yi yalnız bırak."],
+        ['Die rechten Seiten sind beide gleich $y$, also sind sie gleich: Gleichsetzen.', "Sağ tarafların ikisi de $y$'ye eşit, öyleyse birbirlerine eşittir: eşitle."],
+        ['Alle $x$ nach links, alle Zahlen nach rechts, dann teilen.', "Bütün $x$'leri sola, bütün sayıları sağa topla, sonra böl."],
+        ['Multipliziere so, dass die Zahlen vor $y$ entgegengesetzt gleich werden.', "$y$'nin katsayıları birbirinin zıt işaretlisi olacak şekilde çarp."],
+        ['Addiere die beiden Gleichungen: $y$ fällt weg.', 'İki denklemi topla: $y$ yok olur.'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -121,6 +134,21 @@ window.BuchTR && BuchTR.add('gy8', {
         [/Sie (geht zu Fuß zur Haltestelle|wartet an der Haltestelle|fährt mit dem Bus|geht das letzte Stück zur Schule)(?:: \$(\d+)\$ m pro Minute\. |\. )/g,
             (m, d, v) => ({ 'geht zu Fuß zur Haltestelle': 'Durağa yürüyor', 'wartet an der Haltestelle': 'Durakta bekliyor', 'fährt mit dem Bus': 'Otobüsle gidiyor',
                 'geht das letzte Stück zur Schule': 'Okula kalan son parçayı yürüyor' })[d] + (v ? ': dakikada $' + v + '$ m. ' : '. ')],
+        // lgs8: the solution set Ç (as js/buch-tr/gleichungen.js, which chapter 3.3 does not load) and the steps with a variable or a number
+        // ("$x$'i", "$y$'yi": the accusative suffix after the letter)
+        [/(<p class="lg8-m">)\$L = /g, (m, p) => p + '$\\text{Ç} = '],
+        ...(() => {
+            const acc = v => v === 'x' ? "$x$'i" : "$y$'yi";
+            return [
+                [/Löse Gleichung I nach \$([xy])\$ auf\./g, (m, v) => 'I. denklemde ' + acc(v) + ' yalnız bırak.'],
+                [/Setze das für \$([xy])\$ in Gleichung II ein\./g, (m, v) => 'Bunu II. denklemde $' + v + '$ yerine yaz.'],
+                [/Nach \$([xy])\$ auflösen\./g, (m, v) => acc(v) + ' yalnız bırak.'],
+                [/Setze \$([xy]) = (-?\d+)\$ in die umgestellte Gleichung ein\./g, (m, v, a) => '$' + v + ' = ' + a + '$ değerini düzenlenmiş denklemde yerine koy.'],
+                [/Setze \$([xy]) = (-?\d+)\$ in Gleichung I \(umgestellt\) ein\./g, (m, v, a) => '$' + v + ' = ' + a + '$ değerini düzenlenmiş I. denklemde yerine koy.'],
+                [/Setze \$([xy]) = (-?\d+)\$ in Gleichung I ein\./g, (m, v, a) => '$' + v + ' = ' + a + '$ değerini I. denklemde yerine koy.'],
+                [/Schritt (\d+) von (\d+): erst selbst überlegen, dann aufdecken\./g, 'Adım $1 / $2: önce kendin düşün, sonra aç.'],
+            ];
+        })(),
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
