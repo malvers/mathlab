@@ -1264,18 +1264,27 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
    page's own overlays - the curvature shading towards the fold and the light at the outer edge (.pg::after), the night
    scheme's blue (.pg.paper::before) - which would otherwise grey the pictures */
 .bn-fotos .ph-wall { position: relative; z-index: 7; }
-.ph-cn { position: absolute; inset: 0; pointer-events: none; }
-.ph-cn::before, .ph-cn::after, .ph-cn i::before, .ph-cn i::after { content: ''; position: absolute; z-index: 2; width: 12cqw; height: 12cqw;
+/* the album corners: ONE size on every print of the page (Doc, 14.12.2026: "die Ecken dürfen nicht so groß sein bei allen, wenn
+   die gezoomt sind. Die müssen eine Einheitsgröße haben. Ich schlage vor, die Größe vom Bild rechts unten."). They were 12 % of
+   their print's width, so a large or enlarged print had huge corners and a small one tiny ones. Now they are --ph-cn, in the
+   page's own unit (--u): they grow with the book (desk, phone, window size), never with the print. 3.4u is the size the corners
+   had on the small upright print at the bottom right of the automatic wall of three (19 px on the desk at 1512 x 945, 15 px on a
+   390 px phone). A registered length, so it is resolved on .bn-fotos against the page and handed down in px - inside a print cqw
+   would be the print's own width again. The overhang past the paper and the shadow keep their old share of the corner. */
+@property --ph-cn { syntax: '<length>'; inherits: true; initial-value: 16px; }
+.bn-fotos { --ph-cn: calc(var(--u) * 3.4); }
+.ph-cn { position: absolute; inset: 0; pointer-events: none; --cn-o: calc(var(--ph-cn) * -.1333); }
+.ph-cn::before, .ph-cn::after, .ph-cn i::before, .ph-cn i::after { content: ''; position: absolute; z-index: 2; width: var(--ph-cn); height: var(--ph-cn);
   background: linear-gradient(135deg, var(--cn-a) 0, var(--cn-b) 44%, #e2bd5c 44%, #a87b22 49%, transparent 49%);
-  filter: drop-shadow(0 .3cqw .3cqw rgba(0, 0, 0, .35)); }
+  filter: drop-shadow(0 calc(var(--ph-cn) * .025) calc(var(--ph-cn) * .025) rgba(0, 0, 0, .35)); }
 /* the corners' leather as two registered colours, so it can change colour smoothly: navy, red while arranging */
 @property --cn-a { syntax: '<color>'; inherits: true; initial-value: #2b4170; }
 @property --cn-b { syntax: '<color>'; inherits: true; initial-value: #16233f; }
 .ph-cn { --cn-a: #2b4170; --cn-b: #16233f; transition: --cn-a .3s ease, --cn-b .3s ease; }
-.ph-cn::before { left: -1.6cqw; top: -1.6cqw; }
-.ph-cn::after { right: -1.6cqw; top: -1.6cqw; transform: rotate(90deg); }
-.ph-cn i::before { right: -1.6cqw; bottom: -1.6cqw; transform: rotate(180deg); }
-.ph-cn i::after { left: -1.6cqw; bottom: -1.6cqw; transform: rotate(270deg); }
+.ph-cn::before { left: var(--cn-o); top: var(--cn-o); }
+.ph-cn::after { right: var(--cn-o); top: var(--cn-o); transform: rotate(90deg); }
+.ph-cn i::before { right: var(--cn-o); bottom: var(--cn-o); transform: rotate(180deg); }
+.ph-cn i::after { left: var(--cn-o); bottom: var(--cn-o); transform: rotate(270deg); }
 /* removing a print: a small brass-ringed disc with a drawn cross (two equal strokes, round ends - no letter), its middle on the
    middle of the print's upper edge, between the two upper album corners and clear of them (Doc, 05.12.2026: "ein ordentliches
    Kreuz, kein Buchstabe ... nicht zentriert. Und der Kreis ist nicht an der richtigen Stelle"). Part of the print, it turns
@@ -1301,11 +1310,12 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .ph-empty { flex: 1; min-height: 0; }
 .bn-fotos.has-fotos .ph-empty { display: none; }
 /* the foot of the back (Doc, 03.12.2026: "der Knopf unten ... in der Mitte zentriert in X"): three columns across the whole page
-   width - it reaches over the page margins (--il / --ir), so the middle column is the page's middle: the quiet status line
-   ("3 Fotos eingeklebt.") left, the brass plate in the exact middle, "Bearbeiten" (and "Abbrechen" while Google's window waits)
-   right. On the phone the status line has a row of its own above them. */
+   width - it reaches over the page margins (--il / --ir), so the middle column is the page's middle: the brass plate in the exact
+   middle ("Abbrechen" in its place while Google's window waits and the picked ones come in), "Bearbeiten" right. The quiet
+   status line ("3 Fotos eingeklebt.") stands above them, on every screen (Doc, 15.12.2026: "Das da unten sieht kraut und rübig
+   aus." - beside the plates it was squeezed into a narrow column and "Abbrechen" lay over the plate). */
 /* the bar keeps one height whatever the status says - the photo area above it, and with it an arranged wall, never moves: the
-   status line is a fixed box, its text centred in it and spilling over its edges if it is long */
+   status line lies above the bar, out of its flow */
 .ph-bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: calc(var(--u) * 1.6);
   margin: 1.2cqh calc(-1 * var(--ir)) 0 calc(-1 * var(--il)); height: max(40px, calc(var(--u) * 6.2)); }
 /* an arranged print may go down past the bar to the page's foot (wallFloor, Doc 05.12.2026: "der Platz für die Fotos nach unten
@@ -1318,8 +1328,13 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .bn-fotos.low .ph-plate.quiet { background: linear-gradient(180deg, #fbf6e8, #efe4c8); }
 .bn-fotos.low .ph-plate.quiet:hover:not([disabled]), .bn-fotos.low .ph-plate.quiet:focus-visible { background: linear-gradient(180deg, #fbefc8, #efdca8); }
 .bn-fotos.low .ph-st { text-shadow: 0 0 .3em #f7f0de, 0 0 .6em #f7f0de, 0 0 1em #f7f0de; }
-.ph-st { grid-column: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; overflow: visible;
-  margin-left: var(--il); font-size: calc(var(--u) * 2.3); line-height: 1.25; font-style: italic; color: var(--print-soft); text-align: left; }
+/* the status line: one calm line above the plates (two at most, balanced) in the book's small italic, centred on the page's
+   middle like the plate below it, on a slip of the page's paper, so it stays readable over a print; it never shares the plates'
+   row, so nothing there can overlap it (Doc, 15.12.2026: "kraut und rübig") */
+.ph-st { position: absolute; z-index: 8; left: 0; right: 0; bottom: 100%; box-sizing: border-box; width: fit-content; max-width: calc(100% - var(--il) - var(--ir));
+  margin: 0 auto .6cqh; padding: .25em .7em; border-radius: 4px; background: rgba(244, 236, 216, .94); pointer-events: none;
+  font-size: calc(var(--u) * 2.3); line-height: 1.3; font-style: italic; color: var(--print-soft); text-align: center; text-wrap: balance; }
+.ph-st:empty { display: none; }
 .ph-mid { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: max(2px, .45cqh); }
 /* a day without photos (Doc, 03.12.2026: "nur Fotos hinzufügen in die Mitte der Seite. Bam." - "der ist zu weit unten"): nothing
    but the plate, in the exact middle of the page's written area (the box inside the page margins, heading included), across the
@@ -1330,8 +1345,9 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .bn-fotos:not(.has-fotos):not(.ph-loading) .ph-bar { position: static; }
 .bn-fotos:not(.has-fotos):not(.ph-loading) .ph-mid { position: absolute; z-index: 10; top: 50%; left: calc(50% + (var(--ir) - var(--il)) / 2); translate: -50% -50%; }
 .bn-fotos:not(.has-fotos):not(.ph-loading) .ph-tools { position: absolute; top: calc(50% + max(48px, calc(var(--u) * 7.5))); left: 50%; translate: -50% 0; margin: 0; }
-.bn-fotos:not(.has-fotos):not(.ph-loading) .ph-st { position: absolute; top: calc(50% + max(26px, calc(var(--u) * 3.8))); left: 0; right: 0; bottom: auto; height: auto; display: block;
-  margin: 0; padding: 0; background: none; text-align: center; }
+/* its status just under the plate (whose height is the foot's one plate height, --ph-bh), centred on the page's middle as the plate is */
+.bn-fotos:not(.has-fotos):not(.ph-loading) .ph-st { top: calc(50% + var(--ph-bh) / 2 + max(6px, var(--u))); left: calc(var(--ir) - var(--il)); right: 0; bottom: auto;
+  max-width: 100%; margin: 0 auto; padding: 0; background: none; }
 .bn-fotos:not(.has-fotos) .ph-st:empty { display: none; }
 /* dragging files over an empty day: the glow around the plate, its words above it */
 .bn-fotos.drop:not(.has-fotos)::after { place-items: start center; padding-top: 9cqh; }
@@ -1343,32 +1359,31 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
   box-shadow: inset 0 0 0 max(1.5px, .35cqw) rgba(214, 166, 58, .75), inset 0 0 5cqw rgba(245, 194, 66, .35);
   font-family: var(--script); font-size: calc(var(--u) * 6 * var(--sk)); color: rgba(110, 70, 10, .85); }
 .ph-tools { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: calc(var(--u) * 1.2); margin-right: var(--ir); }
-/* the phone: the status floats just above the bar, over the foot of the photo area, on a slip of the page's paper */
-.stage.portrait .ph-st, .portrait-page .ph-st { position: absolute; left: var(--il); right: var(--ir); bottom: 100%; height: auto; display: block; margin: 0 0 .6cqh;
-  padding: .25em .5em; border-radius: 4px; background: rgba(244, 236, 216, .94); z-index: 8; pointer-events: none; }
-.stage.portrait .ph-st:empty, .portrait-page .ph-st:empty { display: none; }
-.ph-stop { border: max(1px, calc(var(--u) * .28)) solid rgba(176, 122, 20, .55); background: rgba(255, 255, 255, .35); color: var(--ink); border-radius: 999px; cursor: pointer;
-  padding: calc(var(--u) * 1.15) calc(var(--u) * 2.6); font: 700 calc(var(--u) * 1.75) / 1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.ph-stop:hover, .ph-stop:focus-visible { background: linear-gradient(180deg, #f7dd8a, #e2bd5c); border-color: #a87b22; color: #2b2a28; }
-.ph-stop[hidden] { display: none; }
-.stage.portrait .ph-stop { font-size: max(10px, calc(var(--u) * 1.75)); padding: max(7px, calc(var(--u) * 1.15)) max(12px, calc(var(--u) * 2.4)); }
-/* "Mit Google verbinden" / "Fotos hinzufügen" (and "Bearbeiten" / "Fertig", "Zurücksetzen"): the dark brass plate of "Musik
-   abspielen" (.brass-plate, the shared skin; Doc, 03.12.2026: "zu hell ... In diesem Stil bitte"), sized to the page. It gives
-   under the finger: a little brighter under the pointer, pressed into the page when pushed, a gold ring when reached by the
-   keyboard. */
-.ph-plate { flex: none; position: relative; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
-  padding: calc(var(--u) * 1.05) calc(var(--u) * 2.4) calc(var(--u) * 1) calc(var(--u) * 2.6); font-size: calc(var(--u) * 1.6); line-height: 1;
+/* "Mit Google verbinden" / "Fotos hinzufügen", "Abbrechen", "Bearbeiten" / "Fertig", "Zurücksetzen": the dark brass plate of
+   "Musik abspielen" (.brass-plate, the shared skin; Doc, 03.12.2026: "zu hell ... In diesem Stil bitte"), sized to the page. It
+   gives under the finger: a little brighter under the pointer, pressed into the page when pushed, a gold ring when reached by the
+   keyboard. All of them ONE size (Doc, 15.12.2026: "Das da unten sieht kraut und rübig aus."): the same height (--ph-bh),
+   letters (--ph-fs, spaced --ph-ls) and side padding (--ph-px), set once on the bar - the phone's values below - and the word
+   centred in its plate (the space the letter spacing leaves after the last letter evened out). */
+.ph-bar { --ph-bh: calc(var(--u) * 3.7); --ph-fs: calc(var(--u) * 1.5); --ph-px: calc(var(--u) * 2.3); --ph-ls: .2em; }
+.stage.portrait .ph-bar, .portrait-page .ph-bar { --ph-bh: max(30px, calc(var(--u) * 6.6)); --ph-fs: max(9px, calc(var(--u) * 1.6)); --ph-px: max(12px, calc(var(--u) * 2.2)); --ph-ls: .12em; }
+.ph-plate { flex: none; position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: var(--ph-bh);
+  border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
+  padding: 0 calc(var(--ph-px) - var(--ph-ls) / 2) 0 calc(var(--ph-px) + var(--ph-ls) / 2); font-size: var(--ph-fs); letter-spacing: var(--ph-ls); line-height: 1;
   transition: filter .15s, box-shadow .12s, translate .08s; }
+/* busy - Google's window open, the picked ones coming in (.busy, fotoBusy): "Abbrechen" takes the plate's place in the middle and
+   "Bearbeiten" waits; what is happening stands in the status line above */
+.ph-stop { display: none; }
+.bn-fotos.busy .ph-stop { display: inline-flex; }
+.bn-fotos.busy .ph-add, .bn-fotos.busy .ph-arr { display: none; }
 .ph-plate:hover:not([disabled]) { filter: brightness(1.14) saturate(1.08); }
 .ph-plate:focus-visible { outline: max(2px, calc(var(--u) * .3)) solid rgba(245, 194, 66, .95); outline-offset: max(2px, calc(var(--u) * .35)); }
 .ph-plate:active:not([disabled]) { translate: 0 max(1px, calc(var(--u) * .18)); filter: brightness(.95);
   box-shadow: inset 0 1px 0 rgba(255, 232, 168, .3), inset 0 calc(var(--u) * .3) calc(var(--u) * .5) rgba(0, 0, 0, .45), 0 0 0 1px rgba(32, 21, 5, .8), 0 1px 2px rgba(0, 0, 0, .4); }
 .ph-plate[disabled] { cursor: default; filter: saturate(.6) brightness(.9); opacity: .8; }
-/* "Bearbeiten" and "Zurücksetzen": the same brass, smaller; "Bearbeiten" only when there is something to arrange, "Zurücksetzen" only
-   while arranging */
-.ph-arr, .ph-reset { font-size: calc(var(--u) * 1.45); padding: calc(var(--u) * .85) calc(var(--u) * 1.9) calc(var(--u) * .8) calc(var(--u) * 2.1); }
+/* "Bearbeiten" only when there is something to arrange, "Zurücksetzen" only while arranging */
 .bn-fotos:not(.has-fotos) .ph-arr, .ph-reset, .bn-fotos.arr .ph-add { display: none; }
-.bn-fotos.arr .ph-reset { display: block; }
+.bn-fotos.arr .ph-reset { display: inline-flex; }
 /* the bar while editing (Doc, 05.12.2026: "das hier schöner bitte, der Text sieht nicht gut aus. Das Zurücksetzen könnte man
    weiter nach rechts bringen. Zu fertig."): "Zurücksetzen" and "Fertig" together on the right, "Fertig" last; the rest of the
    width for one calm hint in the book's small italic, left, on the plates' line - one line, or two balanced ones, never ragged.
@@ -1385,14 +1400,10 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .stage.portrait .ph-eh-s, .portrait-page .ph-eh-s { display: inline; }
 .stage.portrait .ph-eh, .portrait-page .ph-eh { font-size: max(10px, calc(var(--u) * 2)); margin: 0 calc(var(--u) * 1.6) 0 calc(var(--il) + var(--u) * 1); }
 .bn-fotos.low .ph-eh { text-shadow: 0 0 .3em #f7f0de, 0 0 .6em #f7f0de, 0 0 1em #f7f0de; }
-.stage.portrait .ph-plate, .portrait-page .ph-plate { font-size: max(9px, calc(var(--u) * 1.6)); letter-spacing: .14em;
-  padding: max(7px, calc(var(--u) * .95)) max(12px, calc(var(--u) * 2.1)) max(7px, calc(var(--u) * .9)) max(13px, calc(var(--u) * 2.3)); }
-.stage.portrait .ph-arr, .stage.portrait .ph-reset, .portrait-page .ph-arr, .portrait-page .ph-reset { font-size: max(8px, calc(var(--u) * 1.3)); letter-spacing: .06em;
-  padding: max(5px, calc(var(--u) * .7)) max(12px, calc(var(--u) * 1.9)); }
 /* the phone's foot is narrow: "Bearbeiten" / "Fertig" become a small square plate with an engraved sign (four arrows / a tick),
-   the word stays its name for screen readers and its title */
+   the word stays its name for screen readers and its title; as high as the other plates (--ph-bh) */
 .ph-arr .i { display: none; width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 -1px 0 rgba(22, 13, 2, .75)); }
-.stage.portrait .ph-arr, .portrait-page .ph-arr { width: max(30px, calc(var(--u) * 6.6)); height: max(30px, calc(var(--u) * 6.6)); padding: max(6px, calc(var(--u) * 1.3)); }
+.stage.portrait .ph-arr, .portrait-page .ph-arr { width: var(--ph-bh); padding: max(6px, calc(var(--u) * 1.3)); }
 .stage.portrait .ph-arr .t, .portrait-page .ph-arr .t { display: none; }
 .stage.portrait .ph-arr .ic-mv, .portrait-page .ph-arr .ic-mv { display: block; }
 .stage.portrait .bn-fotos.arr .ph-arr .ic-mv, .portrait-page .bn-fotos.arr .ph-arr .ic-mv { display: none; }
@@ -1457,7 +1468,8 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .ph-wall.arranging .ph-del { display: grid; }
 .ph-wall.arranging .ph-cell:focus { outline: none; }
 .ph-wall.arranging .ph-cell:focus-visible .ph { outline: max(1.5px, .45cqw) solid rgba(214, 166, 58, .95); outline-offset: 1.4cqw; }
-.ph-grip { display: none; position: absolute; z-index: 6; width: max(28px, 16cqw); height: max(28px, 16cqw); touch-action: none; }
+/* the grip follows the corner's one size (--ph-cn, Doc 14.12.2026: "Einheitsgröße"), a third larger than it, never under 28 px */
+.ph-grip { display: none; position: absolute; z-index: 6; width: max(28px, calc(var(--ph-cn) * 1.33)); height: max(28px, calc(var(--ph-cn) * 1.33)); touch-action: none; }
 .ph-wall.arranging .ph-grip { display: block; }
 .ph-grip[data-c="tl"] { left: 0; top: 0; translate: -38% -38%; cursor: nwse-resize; }
 .ph-grip[data-c="tr"] { right: 0; top: 0; translate: 38% -38%; cursor: nesw-resize; }
@@ -2926,14 +2938,14 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div class="ph-wall" data-n="0"></div>
       <!-- no photo yet: nothing but the plate in the middle (Doc, 03.12.2026: "nur Fotos hinzufügen in die Mitte der Seite. Bam.") -->
       <div class="ph-empty"></div>
-      <!-- the brass plate back at the foot, beside the status line (Doc, 03.12.2026: "doch nach unten. Da oben ist es jetzt too much
+      <!-- the brass plate back at the foot, the status line above it (Doc, 03.12.2026: "doch nach unten. Da oben ist es jetzt too much
            crowded") -->
       <!-- while editing: a calm hint on the left (long on a computer, short on a phone), "Zurücksetzen" right beside "Fertig"
            (Doc, 05.12.2026: "das hier schöner bitte, der Text sieht nicht gut aus. Das Zurücksetzen ... weiter nach rechts ... Zu fertig") -->
       <div class="ph-bar"><span class="ph-st" aria-live="polite"></span>
         <span class="ph-eh" aria-hidden="true"><span class="ph-eh-l"><i>Ziehen: verschieben&nbsp;·</i> <i>Ecken: Größe&nbsp;·</i> <i>Kanten: zuschneiden&nbsp;·</i> <i>Ring: drehen</i></span><span class="ph-eh-s"><i>Ziehen&nbsp;·</i> <i>Ecken&nbsp;·</i> <i>Kanten&nbsp;·</i> <i>Ring</i></span></span>
-        <span class="ph-mid"><button class="ph-add ph-plate brass-plate quiet" data-fotos-add>Fotos hinzufügen</button></span>
-        <span class="ph-tools"><button class="ph-stop" data-fotos-stop hidden>Abbrechen</button><button class="ph-reset ph-plate brass-plate quiet" data-fotos-reset>Zurücksetzen</button><button class="ph-arr ph-plate brass-plate quiet" data-fotos-arr aria-label="Bearbeiten" title="Bearbeiten"><span class="t">Bearbeiten</span><svg class="i ic-mv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.4 3.4h-2.3v4.9h-2.2V4.9H8.6zM12 22.5l-3.4-3.4h2.3v-4.9h2.2v4.9h2.3zM1.5 12l3.4-3.4v2.3h4.9v2.2H4.9v2.3zM22.5 12l-3.4 3.4v-2.3h-4.9v-2.2h4.9V8.6z"/></svg><svg class="i ic-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.9 12.1l-1.6 1.6 6.1 6.1L20.8 8.4l-1.6-1.6z"/></svg></button></span></div>
+        <span class="ph-mid"><button class="ph-add ph-plate brass-plate quiet" data-fotos-add>Fotos hinzufügen</button><button class="ph-stop ph-plate brass-plate quiet" data-fotos-stop>Abbrechen</button></span>
+        <span class="ph-tools"><button class="ph-reset ph-plate brass-plate quiet" data-fotos-reset>Zurücksetzen</button><button class="ph-arr ph-plate brass-plate quiet" data-fotos-arr aria-label="Bearbeiten" title="Bearbeiten"><span class="t">Bearbeiten</span><svg class="i ic-mv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.4 3.4h-2.3v4.9h-2.2V4.9H8.6zM12 22.5l-3.4-3.4h2.3v-4.9h2.2v4.9h2.3zM1.5 12l3.4-3.4v2.3h4.9v2.2H4.9v2.3zM22.5 12l-3.4 3.4v-2.3h-4.9v-2.2h4.9V8.6z"/></svg><svg class="i ic-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.9 12.1l-1.6 1.6 6.1 6.1L20.8 8.4l-1.6-1.6z"/></svg></button></span></div>
     </div>
   </div>
 </template>
@@ -6064,7 +6076,8 @@ ${edge}
   function paintFotos(day, glide) { $$('.leaf.p-abend[data-day="' + day + '"]').forEach(l => paintWall(l, day, glide)); }
   function paintWall(leaf, day, glide) {
     const back = leaf.querySelector('.bn-fotos'); if (!back) return;
-    const wall = back.querySelector('.ph-wall'), items = fotoCache.get(day) || [], plate = back.querySelector('.ph-add');
+    /* the plate that glides: the one in view in the middle ("Abbrechen" while busy) */
+    const wall = back.querySelector('.ph-wall'), items = fotoCache.get(day) || [], plate = [...back.querySelectorAll('.ph-mid .ph-plate')].find(p => p.offsetParent) || back.querySelector('.ph-add');
     const turn = glide && plate && back.classList.contains('has-fotos') !== items.length > 0 && back.offsetParent && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const r0 = turn ? plate.getBoundingClientRect() : null;
     back.classList.remove('ph-loading');
@@ -6120,13 +6133,17 @@ ${edge}
       if (!st.some(s => s.offsetParent && s.closest('.pg.show-back'))) toast(msg);
     }
   }
+  /* busy - Google's window open, the picked ones coming in: the back says so (.busy: "Abbrechen" in the plate's place, "Bearbeiten"
+     waits - see .ph-stop), and the status line says what it waits for until pickFotos has more to say (Doc, 15.12.2026: "Das da
+     unten sieht kraut und rübig aus." - the plate itself said it before, wide, with "Abbrechen" lying over it) */
   function fotoBusy(day, on) {
     $$('.leaf.p-abend[data-day="' + day + '"] .bn-fotos').forEach(b => {
-      const add = b.querySelector('.ph-add'), stop = b.querySelector('.ph-stop');
+      const add = b.querySelector('.ph-add');
+      b.classList.toggle('busy', on);
       add.disabled = on || (gLinked && (fotoCache.get(day) || []).length >= FOTO_MAX);
-      add.textContent = on ? 'Warte auf Google Fotos …' : addLabel();
-      stop.hidden = !on;
+      add.textContent = addLabel();
     });
+    if (on) fotoSay(day, 'Warte auf Google Fotos …', true);
   }
   /* the photo on the evening page: the pictures first (usually there already, the neighbours load ahead), so the turning sheet
      shows them on its back; Google's sign-in script comes now, so that a tap on "add" can open Google's window at once */
