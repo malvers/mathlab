@@ -22,6 +22,9 @@ window.BuchTR && BuchTR.add('gy8', {
         // binomformeln8 (binomische Formeln = özdeşlikler: 1. iki terimin toplamının karesi, 2. farkının karesi, 3. iki kare farkı)
         '1. Formel': '1. özdeşlik', '2. Formel': '2. özdeşlik', '3. Formel': '3. özdeşlik', 'Binomische Formel': 'Özdeşlik',
         'Binomische Formel als Flächenbild': 'Alan modeli olarak özdeşlik',
+        // gluecksrad8 (Glücksrad = çarkıfelek, Feld = dilim, Laplace-Versuch = Laplace deneyi; the counts are rules below)
+        'Felder': 'Dilimler', 'ein Feld weniger': 'bir dilim eksik', 'ein Feld mehr': 'bir dilim fazla', 'gleich groß': 'eşit büyüklükte',
+        'verschieden groß': 'farklı büyüklükte', 'Größe der Felder': 'Dilimlerin büyüklüğü', 'Drehen': 'Çevir',
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -41,6 +44,12 @@ window.BuchTR && BuchTR.add('gy8', {
             '$a^2$ karesinden iki kırmızı $ab$ şeridini çıkarırsın. Yeşil köşe karesi $b^2$ iki şeridin içinde de var, yani onu iki kez çıkarmış olursun. Bir kez geri gelir: $+\\,b^2$.'],
         ['Aus dem Quadrat $a^2$ wird die Ecke $b^2$ herausgeschnitten. Das blaue Stück wird gedreht und rechts angelegt: Es entsteht ein Rechteck mit den Seiten $a + b$ und $a - b$.',
             '$a^2$ karesinden $b^2$ köşesi kesilip çıkarılır. Mavi parça döndürülüp sağa eklenir: Kenarları $a + b$ ve $a - b$ olan bir dikdörtgen oluşur.'],
+        // gluecksrad8
+        ['Tippe Felder im Rad an: Sie bilden das Ereignis $E$ (gelb). Dann dreh das Rad.', 'Çarktaki dilimlere dokun: $E$ olayını oluştururlar (sarı). Sonra çarkı çevir.'],
+        ['Alle Felder sind gleich groß: ein <b>Laplace-Versuch</b>.', 'Bütün dilimler eşit büyüklükte: bir <b>Laplace deneyi</b>.'],
+        ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', 'Dilimler <b>farklı büyüklükte</b>: Bu bir Laplace deneyi <b>değildir</b>.'],
+        ['$ wäre falsch.', '$ yanlış olurdu.'], ['Es zählt der Anteil am ganzen Rad: ', 'Önemli olan, bütün çark içindeki paydır: '],
+        [' · Wahrscheinlichkeit $P(E)', ' · olasılık $P(E)'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:
@@ -61,6 +70,9 @@ window.BuchTR && BuchTR.add('gy8', {
         // the operation behind the bar of an equation (the waage and the ungleichung of js/buch-gleichungen.js on pages with gy8 widgets,
         // as gy7.js does on its pages): "\big|\\; :4" → "\big|\\; \div 4"
         [/\\big\|\\; :/g, m => m.slice(0, -1) + '\\div '],
+        // sets of whole numbers written by the widgets (gluecksrad8 …): Turkish schools separate the elements with commas, {1, 2, 3};
+        // a set with a decimal comma inside keeps its semicolon (sözlük, section 1)
+        [/\\\{((?:\d+|\\ldots)(?:; (?:\d+|\\ldots))+)\\\}/g, (m, l) => '\\{' + l.replace(/; /g, ', ') + '\\}'],
         // book tr-12 mathegy8-tr:
         // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
         // (toplam, fark, çarpım, bölüm, üslü ifade; the parts toplanan, eksilen / çıkan, çarpan, bölünen / bölen, taban / üs)
@@ -82,6 +94,11 @@ window.BuchTR && BuchTR.add('gy8', {
                 [/Rechenbaum des Terms ([^"<]*)/g, (m, t) => t + ' ifadesinin işlem ağacı'],
             ];
         })(),
+        // gluecksrad8: the aria label, the last spin and the counts
+        [/Glücksrad mit (\d+) Feldern/g, '$1 dilimli çarkıfelek'],
+        [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => 'Son çevirme: <b>' + f + '</b> numaralı dilim, $E$ ' + (n ? 'gerçekleşmedi.' : 'gerçekleşti.')],
+        [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
+            (m, a, b) => 'Çevrilme: $' + a + '$ kez · $E$ gerçekleşti: $' + b + '$ kez · göreli sıklık '],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
         // book tr-17 mathe8-tr:

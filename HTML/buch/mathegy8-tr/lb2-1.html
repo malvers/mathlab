@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik GY 8 · Bölüm 2.1 · Rastgele deneyler ve olasılık | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Çıktılar ve olaylar, Venn şemaları, göreli sıklık, eş olasılıklı (Laplace) deneyler. Bölüm 2.1, etkileşimli ders kitabı Matematik · Gymnasium 8: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">MATEMATİK · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Bölüm"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Bölümün içeriği">
+        <p class="b-toc-title">BÖLÜM 2.1 · ÖĞRENME ALANI 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Giriş" data-toc-k="G" data-toc-short="Giriş" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">BÖLÜM 2.1 · ÖĞRENME ALANI 2 · KASIM</p>
+            <h1>Rastgele deneyler ve olasılık</h1>
+            <p class="b-hero-lead">Bir zar, bir madeni para, bir çarkıfelek: Sırada ne geleceğini kimse bilemez. Yine de rastlantıyla hesap yapılabilir.
+                <b>Çıktıları</b> ve <b>olayları</b> düzgünce yazmayı, olayları <b>ve</b>, <b>veya</b> ve <b>değil</b> ile birleştirmeyi,
+                birçok denemeden <b>göreli sıklıkları</b> bulmayı ve Laplace deneylerinde <b>olasılıkları</b> hesaplamayı öğreneceksin.</p>
+            <div class="b-chips"><span class="b-chip">16 DERS SAATİ</span><span class="b-chip">4 KONU</span><span class="b-chip">DENEYLER</span><span class="b-chip">SİMÜLASYON</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="gluecksrad8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">BU BÖLÜMDE ÖĞRENECEKLERİN</div>
+            <div class="b-text"><ul>
+                <li><b>rastgele deneyleri</b> tanımak, örnek uzayı ve olayları <b>küme</b> olarak yazmak</li>
+                <li>olayları birleştirmek: <b>birleşim</b>, <b>kesişim</b>, <b>fark</b>, <b>tümleyen olay</b>, Venn şemaları</li>
+                <li><b>mutlak</b> ve <b>göreli sıklıkları</b> bulmak ve onlardan olasılığın nasıl doğduğunu anlamak</li>
+                <li><b>Laplace deneylerinde</b> (eş olasılıklı deneylerde) olasılıkları hesaplamak</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ÖN KONTROL: BUNLARI BİLİYOR MUSUN?</div>
+            <div class="b-q" data-ans="0,25" data-ph="Ondalık gösterim"><p class="b-q-text">$\tfrac14$'ü ondalık gösterimle yaz.</p><div class="b-sol"><p>$1 \div 4$</p></div></div>
+            <div class="b-q" data-ans="40" data-ph="Yüzde"><p class="b-q-text">8, 20'nin yüzde kaçıdır?</p><div class="b-sol"><p>$\tfrac{8}{20} = \tfrac{40}{100}$</p></div></div>
+            <div class="b-q" data-ans="3/5" data-ph="Kesir"><p class="b-q-text">$\tfrac{12}{20}$'yi olabildiğince sadeleştir.</p><div class="b-sol"><p>4 ile sadeleştir.</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="Adet"><p class="b-q-text">1'den 12'ye kadar kaç çift sayı vardır?</p><div class="b-sol"><p>2, 4, 6, 8, 10, 12</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Keşifler" data-toc-k="K" data-toc-short="Keşifler">
+    <div class="b-band"><span class="b-band-tag">KEŞİFLER</span><span class="b-band-sub">BAŞLANGIÇ İÇİN · GRUPÇA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ÇİFT Mİ, ASAL MI?</div>
+            <div class="b-text"><p>Bir çarkıfeleğin üzerinde 1'den 12'ye kadar sayıların yazılı olduğu 12 eş dilim var. Çift sayı gelirse Elif, asal sayı gelirse Can kazanıyor.</p>
+                <ul><li>Kimin şansı daha yüksek? 2 gelirse ne olur?</li></ul></div>
+            <span class="b-pair">→ Konu 2 ve 4</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">RAPTİYE YA DA LEGO PARÇASI</div>
+            <div class="b-text"><p>Bir raptiyeyi ya da bir Lego parçasını 50'şer kez atın ve hangi konumda kaç kez düştüğünü sayın. Bütün grupların sonuçlarını toplayın.</p>
+                <ul><li>Her konumun olasılığını ne kadar kesin söyleyebilirsiniz? Daha çok atışla tahminleriniz iyileşiyor mu?</li></ul></div>
+            <span class="b-pair">→ Konu 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ZAR HİLESİZ Mİ?</div>
+            <div class="b-text"><p>Biri, zarının hileli olduğunu iddia ediyor.</p>
+                <ul><li>Bunu nasıl kontrol ederdiniz? Kaç kez zar atmanız gerekirdi? Ne zaman iddiaya inanırdınız?</li></ul></div>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Elif hangi olasılıkla kazanır?</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Çıktılar ve olaylar" data-toc-k="1" data-toc-short="1 Olaylar">
+    <div class="b-band"><span class="b-band-tag">KONU 1</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">1</span>Rastgele deneyler, çıktılar ve olaylar</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Zar atınca 1, 2, 3, 4, 5 ya da 6 gelebilir. Bunlar olası <b>çıktılardır</b>. “Çift sayı gelir” bir <b>olaydır</b>:
+                2, 4 ya da 6 gelirse gerçekleşir. Hangi sayının gerçekten geleceğini kimse önceden söyleyemez. Bu, zar atmayı bir rastgele deney yapar.</p></div></div>
+            <div class="b-text"><p>Matematikçiler çıktıları ve olayları süslü parantez içinde <b>küme</b> olarak yazar. Bütün olası çıktıların kümesine
+                <b>örnek uzay</b> denir ve Yunan harfi $\Omega$ (omega) ile gösterilir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · RASTGELE DENEYLER</div>
+                <div class="b-text">
+                    <p>Bir <b>rastgele deneyin</b> birden çok olası <b>çıktısı</b> vardır ve hangisinin gerçekleşeceği önceden söylenemez. Deney aynı koşullarda tekrarlanabilir.</p>
+                    <p><b>Örnek uzay</b> $\Omega$ bütün çıktıları içerir; zarda $\Omega = \{1, 2, 3, 4, 5, 6\}$.</p>
+                    <p>Bir <b>olay</b>, $\Omega$'nın bir alt kümesidir; örneğin “çift sayı”: $E = \{2, 4, 6\}$. Çıktılarından biri gelirse olay <b>gerçekleşir</b>.</p>
+                    <p>$\Omega$'nın kendisine <b>kesin olay</b>, boş küme $\{\,\}$'ye <b>imkânsız olay</b> denir.</p>
+                    <p>$4 \in E$, “4, $E$'nin bir elemanıdır”; $\;3 \notin E$, “3, $E$'nin bir elemanı değildir” diye okunur.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Virgül ve noktalı virgül:</b> Kümelerde elemanlar virgülle ayrılır. Ondalık virgüllü sayılar varsa noktalı virgül kullanılır; böylece $\{1{,}5;\,2\}$ üç sayıyla karıştırılmaz.</p>
+            <p class="b-note"><b>Rastlantı yok:</b> Bir madeni parayı tura yüzü üstte olacak şekilde masaya koyarsan sonuç önceden bellidir. Bu bir rastgele deney değildir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · ÇARKIFELEKTE BİR OLAY</div>
+        <p class="b-help" style="margin:0 0 12px">Dilim sayısını ayarla ve $E$ olayına ait olmasını istediğin dilimlere dokun. Çarkı çevir: $E$ gerçekleşti mi?</p>
+        <div data-widget="gluecksrad8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 1 · ÖRNEK UZAYLAR</div>
+            <div class="b-text"><p>Örnek uzayı yaz: a) bir madeni para atmak &nbsp; b) kırmızı, sarı ve mavi renkli bir çarkıfeleği çevirmek &nbsp; c) iki madeni parayı art arda atmak</p></div>
+            <div class="b-sol"><p>a) Tura ve yazı için <span class="b-res">$\Omega = \{T, Y\}$</span> &nbsp; b) <span class="b-res">$\Omega = \{k, s, m\}$</span></p>
+                <p>c) <span class="b-res">$\Omega = \{TT, TY, YT, YY\}$</span>. $TY$ ve $YT$ farklı çıktılardır: Birinde tura önce, diğerinde sonra geldi.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 2 · OLAYLAR</div>
+            <div class="b-text"><p>Zar: Küme olarak yaz. $A$: “4'ten büyük”, $B$: “asal sayı”, $C$: “7 gelmesi”, $D$: “en çok 6”.</p></div>
+            <div class="b-sol"><p>$A = \{5, 6\}$, $\;B = \{2, 3, 5\}$, $\;C = \{\,\}$ <span class="b-res">imkânsızdır</span>, $\;D = \Omega$ <span class="b-res">kesindir</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bu bir rastgele deney mi? Gerekçelendir. a) zar atmak &nbsp; b) bir kura torbasından bir kura çekmek &nbsp; c) bir madeni parayı tura yüzü üstte koymak &nbsp; d) bir gazoz kapağı atmak</p></div>
+            <div class="b-sol"><p>a) evet &nbsp; b) evet &nbsp; c) hayır, sonuç önceden bellidir &nbsp; d) evet, iki konumun olasılığı eşit olmasa da</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir çarkıfelekte 1'den 10'a kadar dilimler var. Küme olarak yaz: a) çift sayı &nbsp; b) 3'e bölünebilen &nbsp; c) 10'dan büyük &nbsp; d) kare sayı</p></div>
+            <div class="b-sol"><p>a) $\{2, 4, 6, 8, 10\}$ &nbsp; b) $\{3, 6, 9\}$ &nbsp; c) $\{\,\}$ &nbsp; d) $\{1, 4, 9\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir torbada bir kırmızı, bir mavi ve bir yeşil top var. Birinciyi geri koymadan art arda iki top çekiyorsun. Örnek uzayı yaz.
+            Birinci topu geri koyarsan kaç çıktı olur?</p></div>
+            <div class="b-sol"><p>$\Omega = \{km, ky, mk, my, yk, ym\}$, yani 6 çıktı. Geri koyarak $kk$, $mm$, $yy$ de eklenir: 9 çıktı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Zar atmadaki olayları sözle anlat: a) $\{1, 3, 5\}$ &nbsp; b) $\{5, 6\}$ &nbsp; c) $\{1, 2, 3, 4, 5, 6\}$ &nbsp; d) $\{1, 4\}$</p></div>
+            <div class="b-sol"><p>a) tek sayı &nbsp; b) en az 5 &nbsp; c) herhangi bir sayı, kesin olay &nbsp; d) kare sayı</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$\Omega = \{T, Y\}$ olan para atışında kaç farklı olay vardır? Bütün alt kümeleri say. Zarda kaç tane vardır?</p></div>
+            <div class="b-hint"><p>Her çıktı bir olaya ya aittir ya değildir: her çıktı için iki seçenek.</p></div>
+            <div class="b-sol"><p>Para: $\{\,\}$, $\{T\}$, $\{Y\}$, $\{T, Y\}$, yani $4 = 2^2$. Zar: $2^6 = 64$ olay.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="4" data-ph="Adet"><p class="b-q-text">“İki madeni parayı art arda atmak” deneyinin kaç çıktısı vardır?</p><div class="b-sol"><p>$TT$, $TY$, $YT$, $YY$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Adet"><p class="b-q-text">Zarda “asal sayı” olayının kaç elemanı vardır?</p><div class="b-sol"><p>$\{2, 3, 5\}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Zarda “7 gelmesi” olayı …</p><div class="b-mc"><button>imkânsızdır</button><button>kesindir</button><button>bir çıktıdır</button></div><div class="b-sol"><p>Boş kümedir.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Olayları birleştirmek" data-toc-k="2" data-toc-short="2 Birleştirme">
+    <div class="b-band"><span class="b-band-tag">KONU 2</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">2</span>Olayları birleştirmek</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>1'den 12'ye kadar dilimleri olan çarkıfelekte $A$: “çift sayı”, $B$: “asal sayı” olsun. “$A$ veya $B$”: çift sayı ya da asal sayı gelir
+                ya da ikisi birden. “$A$ ve $B$”: ikisi aynı anda. Bunu yalnızca tek çift asal sayı olan 2 başarır.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · BİRLEŞTİRMELER</div>
+                <div class="b-text">
+                    <p>$A \cup B$ (<b>birleşim</b>, “$A$ veya $B$”): ikisinden en az biri gerçekleşir.</p>
+                    <p>$A \cap B$ (<b>kesişim</b>, “$A$ ve $B$”): ikisi de gerçekleşir.</p>
+                    <p>$A \setminus B$ (<b>fark</b>, “$A$ olup $B$ olmayan”): $A$ gerçekleşir, ama $B$ gerçekleşmez.</p>
+                    <p>$A'$ (<b>tümleyen olay</b>, “$A$ değil”): $A$'da olmayan bütün çıktılar.</p>
+                    <p>Günlük dilde “veya” çoğu zaman “ya … ya da” anlamına gelir. Matematikte “veya”, “ikisi birden” durumunu da kapsar.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Hatırlatıcı:</b> $\cup$, her şeyin içine girdiği bir kap gibidir. $\cap$, ikisinin ortak olarak sahip olduğu şeyin üstündeki bir çatı gibidir.</p>
+            <p class="b-note"><b>Venn şeması:</b> Olaylar, $\Omega$ için çizilen bir dikdörtgenin içinde daireler olarak gösterilir. Dairelerin çakıştığı yerde $A \cap B$ bulunur. Adını İngiliz John Venn'den alır.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · KÜME OLARAK OLAYLAR</div>
+        <p class="b-help" style="margin:0 0 12px">Bir şablon seç ya da $A$ ve $B$'yi kendin oluştur. Sonra birleştirmeleri dene ve hangi dilimlerin dahil olduğunu izle.</p>
+        <div data-widget="venn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 3 · BİRLEŞTİRMEK</div>
+            <div class="b-text"><p>1'den 12'ye çarkıfelek, $A = \{2, 4, 6, 8, 10, 12\}$ (çift), $B = \{2, 3, 5, 7, 11\}$ (asal sayı). $A \cup B$, $A \cap B$, $A \setminus B$ ve $B'$'yi bul.</p></div>
+            <div class="b-sol"><p><span class="b-res">10 elemanlı</span> $A \cup B = \{2, 3, 4, 5, 6, 7, 8, 10, 11, 12\}$, $\;A \cap B = \{2\}$</p>
+                <p>$A \setminus B = \{4, 6, 8, 10, 12\}$, $\;B' = \{1, 4, 6, 8, 9, 10, 12\}$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 4 · SÖZE ÇEVİRMEK</div>
+            <div class="b-text"><p>Zar, $A$: “çift”, $B$: “3'ten büyük”. $A' \cap B$ ne anlama gelir? Kümeyi yaz.</p></div>
+            <div class="b-sol"><p>“çift değil ve 3'ten büyük”, yani tek ve 3'ten büyük: <span class="b-res">$\{5\}$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\Omega = \{1, 2, \ldots, 10\}$, $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5, 6\}$. $A \cup B$, $A \cap B$, $A \setminus B$ ve $A'$'yü bul.</p></div>
+            <div class="b-sol"><p>$\{1, 2, 3, 4, 5, 6\}$, $\;\{3, 4\}$, $\;\{1, 2\}$, $\;\{5, 6, 7, 8, 9, 10\}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>“Çay mı istersin veya kahve mi?” – “Evet.” Bu cevap matematiksel olarak neden doğrudur?</p></div>
+            <div class="b-sol"><p>Matematikte “çay veya kahve”, en az biri isteniyorsa doğrudur. “Evet” tam olarak bunu söyler; yalnızca hangisi olduğunu söylemez.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Zar, $A$: “en az 5”, $B$: “tek”. Küme olarak yaz ve sözle anlat: a) $A \cap B$ &nbsp; b) $A \cup B$ &nbsp; c) $A'$ &nbsp; d) $A' \cap B'$</p></div>
+            <div class="b-sol"><p>a) $\{5\}$ &nbsp; b) $\{1, 3, 5, 6\}$ &nbsp; c) en çok 4: $\{1, 2, 3, 4\}$ &nbsp; d) ne en az 5 ne de tek: $\{2, 4\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>30 kişilik bir sınıfta 18 kişi bir çalgı çalıyor, 12 kişi bir kulüpte spor yapıyor, 7 kişi ikisini de yapıyor. Bir Venn şeması çiz. Kaç kişi ikisini de yapmıyor?</p></div>
+            <div class="b-sol"><p>Yalnızca çalgı: $18 - 7 = 11$, yalnızca spor: $12 - 7 = 5$, ikisi de: 7. Toplam 23, yani <b>7</b> kişi ikisini de yapmıyor.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Venn şemasıyla gerekçelendir: $(A \cup B)' = A' \cap B'$. Kuralı sözle ifade et.</p></div>
+            <div class="b-sol"><p>İki dairenin de dışında, tam olarak ne $A$'da ne de $B$'de olanlar bulunur. “($A$ veya $B$) değil”, “$A$ değil ve $B$ değil” ile aynıdır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="10" data-ph="Adet"><p class="b-q-text">Örnek 3'te $A \cup B$'nin kaç elemanı vardır?</p><div class="b-sol"><p>Yalnızca 1 ve 9 eksik.</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="Kişi"><p class="b-q-text">9. alıştırmada kaç kişi ikisini de yapmıyor?</p><div class="b-sol"><p>$30 - 23$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">“$A$ ve $B$” şöyle yazılır …</p><div class="b-mc"><button>$A \cup B$</button><button>$A \cap B$</button><button>$A \setminus B$</button></div><div class="b-sol"><p>Kesişim.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Sıklık ve olasılık" data-toc-k="3" data-toc-short="3 Sıklık">
+    <div class="b-band"><span class="b-band-tag">KONU 3</span><span class="b-band-sub">DENEYLER · 4 DERS SAATİ</span></div>
+    <h2><span class="b-no">3</span>Sıklık ve olasılık</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Bir raptiye sırtüstü ya da yan düşer. “Sırtüstü” konumunun olasılığı nedir? Bunu hesaplayamayız, çünkü raptiye simetrik değildir.
+                Denemek gerekir: çok sayıda atmak ve saymak.</p></div></div>
+            <div class="b-text"><p><b>Mutlak sıklık</b>, bir olayın kaç kez gerçekleştiğini söyler. Daha anlamlı olan, bütün denemeler içindeki pay, yani <b>göreli sıklıktır</b>.
+                Az sayıda denemede çılgınca bir aşağı bir yukarı sıçrar. Çok sayıda denemede sabit bir değerin çevresinde dengelenir. Bu değere olayın <b>olasılığı</b> denir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · SIKLIK VE OLASILIK</div>
+                <div class="b-text">
+                    <p><b>Mutlak sıklık</b> $H_n(E)$: $n$ denemede $E$'nin kaç kez gerçekleştiği.</p>
+                    <p><b>Göreli sıklık</b> $h_n(E) = \dfrac{H_n(E)}{n}$: kesir, ondalık gösterim ya da yüzde olarak pay.</p>
+                    <p>Çok sayıda denemede göreli sıklık <b>dengelenir</b>. Çevresinde salındığı değere <b>olasılık</b> $P(E)$ denir.</p>
+                    <p>Her zaman $0 \le P(E) \le 1$, $\;P(\Omega) = 1$ ve $P(\{\,\}) = 0$'dır.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Simetrik mi, değil mi?</b> Madeni para, zar ve eş dilimli çarkıfelekte bütün çıktılar eş olasılıklıdır. Raptiye, Lego parçası ya da gazoz kapağında yalnızca denemek işe yarar.</p>
+            <p class="b-note"><b>$P$</b>, Latince <i>probabilitas</i>, yani olasılık sözcüğünden gelir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · GÖRELİ SIKLIK DENGELENİYOR</div>
+        <p class="b-help" style="margin:0 0 12px">Madeni para ya da zar seç ve deneyi 1, 10, 100 ya da 1000 kez yap. Eğri hangi değerin çevresinde dengeleniyor?</p>
+        <div data-widget="simulation"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 5 · BİR LEGO PARÇASI</div>
+            <div class="b-text"><p>Bir Lego parçası 400 kez atıldı (örnek değerler). 236 kez çıkıntıları yukarı bakacak şekilde tabanının üstüne, 132 kez bir yanının üstüne ve 32 kez çıkıntılarının üstüne düştü.
+                Göreli sıklıkları bul ve olasılıkları tahmin et.</p></div>
+            <div class="b-sol"><p>$\tfrac{236}{400} = 0{,}59$, $\;\tfrac{132}{400} = 0{,}33$, $\;\tfrac{32}{400} = 0{,}08$. Toplamı $1$.</p>
+                <p>Tahmin: <span class="b-res">$P(\text{çıkıntılar yukarıda}) \approx 0{,}59$</span>. Daha çok atış tahmini daha güvenilir yapar.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 6 · ÜNLÜ PARA ATIŞLARI</div>
+            <div class="b-text"><p>Doğa bilimci Buffon 18. yüzyılda bir madeni parayı 4040 kez attı ve 2048 kez tura elde etti. İstatistikçi Karl Pearson 1900 dolaylarında 24&nbsp;000 kez bile attı ve 12&nbsp;012 kez tura elde etti. Göreli sıklıkları hesapla.</p></div>
+            <div class="b-sol"><p>Buffon: $\tfrac{2048}{4040} \approx 0{,}507$. Pearson: $\tfrac{12\,012}{24\,000} \approx 0{,}5005$.</p>
+                <p><span class="b-res">Atış arttıkça $0{,}5$'e yaklaşır.</span> Ama çok sayıda atışta bile tam $0{,}5$ çıkması bir rastlantıdır.</p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir zar 60 kez atıldı: 1 8 kez, 2 11 kez, 3 9 kez, 4 12 kez, 5 ve 6 ise 10'ar kez geldi. Göreli sıklıkları bul. Zar hileli mi?</p></div>
+            <div class="b-sol"><p>Yaklaşık $0{,}13$; $0{,}18$; $0{,}15$; $0{,}20$; $0{,}17$; $0{,}17$. 60 atışta $\tfrac16 \approx 0{,}17$ çevresinde böyle dalgalanmalar normaldir. Bu, zarın hileli olduğunu kanıtlamaz.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Hangi sayılar bir olasılık olamaz? $0{,}7$; $\;1{,}2$; $\;-0{,}1$; $\;\%100$; $\;\tfrac32$; $\;0$</p></div>
+            <div class="b-sol"><p>$1{,}2$, $-0{,}1$ ve $\tfrac32$: Olasılıklar her zaman $0$ ile $1$ arasında, yani $\%0$ ile $\%100$ arasındadır.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Raptiye ya da Lego parçasıyla deneyi yapın: Her grup 50 kez atsın. Her gruptan sonra o ana kadarki bütün atışların göreli sıklığını bir grafiğe işleyin. Ne gözlemliyorsunuz?</p></div>
+            <div class="b-sol"><p>Eğri önce çok dalgalanır, sonra sakinleşir. Çevresinde salındığı değer, olasılık için en iyi tahmindir.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir trafik sayımında 250 arabadan 35'i hız sınırını aştı. Sıradaki arabanın hız sınırını aşma olasılığını tahmin et. 1000 arabadan kaçının aşmasını beklersin?</p></div>
+            <div class="b-sol"><p>$\tfrac{35}{250} = 0{,}14$, yani 1000 arabadan yaklaşık $140$'ı.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Kerem bir madeni parayı 10 kez atıyor ve 7 kez tura elde ediyor. “Tura gelme olasılığı 0,7” diyor. Buna ne dersin?</p></div>
+            <div class="b-sol"><p>$0{,}7$ yalnızca 10 atıştaki göreli sıklıktır ve bu kadar az atışta çok dalgalanır. Hilesiz bir parada $P(T) = 0{,}5$'tir. İyi bir tahmini ancak çok sayıda atış verir.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="0,59" data-ph="Pay"><p class="b-q-text">Örnek 5'te “çıkıntılar yukarıda” için göreli sıklık?</p><div class="b-sol"><p>$\tfrac{236}{400}$</p></div></div>
+        <div class="b-q" data-ans="140" data-ph="Araba"><p class="b-q-text">1000 araba içinde kaç arabanın hız sınırını aşmasını beklersin (14. alıştırma)?</p><div class="b-sol"><p>$0{,}14 \cdot 1000$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Bir olasılık $1{,}2$ olabilir mi?</p><div class="b-mc"><button>evet</button><button>hayır</button></div><div class="b-sol"><p>En çok $1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Laplace deneyleri" data-toc-k="4" data-toc-short="4 Laplace">
+    <div class="b-band"><span class="b-band-tag">KONU 4</span><span class="b-band-sub">4 DERS SAATİ</span></div>
+    <h2><span class="b-no">4</span>Laplace deneyleri</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Hilesiz bir zarda hiçbir sayının diğerlerinden üstünlüğü yoktur. Her birinin olasılığı aynıdır, yani her biri $\tfrac16$.
+                “Çift sayı” için 6 çıktının 3'ü uygundur: $P = \tfrac36 = \tfrac12$. Burada zar atmaya gerek yok, hesaplayabiliriz.</p></div></div>
+            <div class="b-text"><p>Bütün çıktılar eş olasılıklıysa deneye <b>Laplace deneyi</b> denir. O zaman yalnızca sayarsın: istenen çıktılar bölü olası çıktılar.
+                İki zarda dikkat: 2'den 12'ye kadar zar toplamları eş olasılıklı <b>değildir</b>. Eş olasılıklı olanlar, birinci ve ikinci zardan oluşan 36 sıralı ikilidir.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">AKILDA TUT · LAPLACE KURALI</div>
+                <div class="b-text">
+                    <p>Bütün çıktıları <b>eş olasılıklı</b> olan bir rastgele deneye <b>Laplace deneyi</b> denir. O zaman:</p>
+                    <p>$P(E) = \dfrac{|E|}{|\Omega|} = \dfrac{E \text{ için istenen çıktıların sayısı}}{\text{tüm olası çıktıların sayısı}}$</p>
+                    <p><b>Tümleyen olay:</b> $P(E') = 1 - P(E)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Pierre-Simon Laplace</b> (1749–1827) bu kuralı 1812'de olasılık hesabı üzerine yazdığı büyük eseri “Théorie analytique des probabilités”de anlattı.</p>
+            <p class="b-note"><b>Laplace deneyi değil:</b> 1. konudaki çarkıfelekte “farklı büyüklükte” seçeneğine geç. O zaman dilimlerin sayısı değil, büyüklüğü önemlidir.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ETKİLEŞİMLİ · İKİ ZAR, 36 ÇIKTI</div>
+        <p class="b-help" style="margin:0 0 12px">Her kare, birinci ve ikinci zardan oluşan bir ikilidir; 36'sı da eş olasılıklıdır. “Zar toplamı”nda kal ve bir değere dokun: İstenen kareler parlar.
+            Diğer rastgele değişkenler 10. sınıfa bir ön bakıştır.</p>
+        <div data-widget="verteilung" data-start="sum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 7 · ÇARKIFELEK VE TORBA</div>
+            <div class="b-text"><p>a) 1'den 8'e kadar 8 eş dilimli çarkıfelek: $P(\text{5'ten büyük sayı})$? &nbsp; b) 3 kırmızı, 5 mavi ve 2 yeşil top bulunan torba: $P(\text{mavi değil})$?</p></div>
+            <div class="b-sol"><p>a) $E = \{6, 7, 8\}$: <span class="b-res">$P(E) = \tfrac38$</span></p>
+                <p>b) $P(\text{mavi}) = \tfrac{5}{10}$, yani <span class="b-res">$P(\text{mavi değil}) = 1 - \tfrac12 = \tfrac12$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ÖRNEK 8 · İKİ ZAR</div>
+            <div class="b-text"><p>Zar toplamının a) 7, b) en az 11, c) 7'den farklı olma olasılığı nedir?</p></div>
+            <div class="b-sol"><p>a) $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$: <span class="b-res">$\tfrac{6}{36} = \tfrac16$</span></p>
+                <p>b) $(5, 6), (6, 5), (6, 6)$: <span class="b-res">$\tfrac{3}{36} = \tfrac{1}{12}$</span> &nbsp; c) <span class="b-res">$1 - \tfrac16 = \tfrac56$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ALIŞTIRMALAR</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir zar atılıyor. Hesapla: a) $P(6)$ &nbsp; b) $P(\text{çift})$ &nbsp; c) $P(\text{en çok } 2)$ &nbsp; d) $P(\text{6 gelmemesi})$</p></div>
+            <div class="b-sol"><p>a) $\tfrac16$ &nbsp; b) $\tfrac12$ &nbsp; c) $\tfrac26 = \tfrac13$ &nbsp; d) $\tfrac56$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Laplace deneyi mi, değil mi? a) madeni para &nbsp; b) raptiye &nbsp; c) farklı büyüklükte dilimleri olan çarkıfelek &nbsp; d) iyi karıştırılmış bir desteden bir kart çekmek</p></div>
+            <div class="b-sol"><p>a) evet &nbsp; b) hayır &nbsp; c) hayır &nbsp; d) evet</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir kura torbasında 200 bilet var: 4 büyük ikramiye, 36 küçük ikramiye, geri kalanı boş. a) büyük ikramiye &nbsp; b) herhangi bir ikramiye &nbsp; c) boş bilet çekme olasılığı nedir?</p></div>
+            <div class="b-sol"><p>a) $\tfrac{4}{200} = 0{,}02$ &nbsp; b) $\tfrac{40}{200} = 0{,}2$ &nbsp; c) $1 - 0{,}2 = 0{,}8$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>İki zar: İkisinin de aynı sayıyı gösterme (çift gelme) olasılığı nedir? Zar toplamının asal sayı olma olasılığı nedir?</p></div>
+            <div class="b-hint"><p>2 ile 12 arasındaki asal sayılar: 2, 3, 5, 7, 11. Her biri için uygun kareleri say.</p></div>
+            <div class="b-sol"><p>Çift gelme: $\tfrac{6}{36} = \tfrac16$. Asal sayı: $1 + 2 + 4 + 6 + 2 = 15$ kare, yani $\tfrac{15}{36} = \tfrac{5}{12}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Keşiflerdeki çarkıfelekte 1'den 12'ye kadar dilimler var. Çift sayıda Elif, asal sayıda Can kazanıyor. İkisinin kazanma olasılığını hesapla.
+            İkisinin şansı eşit olsun diye kural nasıl değiştirilebilir?</p></div>
+            <div class="b-sol"><p>Elif: $\tfrac{6}{12} = \tfrac12$, Can: $\tfrac{5}{12}$. Örneğin Can 1'de de kazansın: O zaman 6 dilimi olur ve şansı eşitlenir. 2'de ikisi de kazanır.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">KENDİNİ DENE!</div>
+        <div class="b-q" data-ans="1/6" data-ph="Kesir"><p class="b-q-text">İki zarda $P(\text{zar toplamı } 7)$?</p><div class="b-sol"><p>$\tfrac{6}{36}$</p></div></div>
+        <div class="b-q" data-ans="5/6" data-ph="Kesir"><p class="b-q-text">Bir zarda $P(\text{6 gelmemesi})$?</p><div class="b-sol"><p>$1 - \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="0,8" data-ph="Ondalık gösterim"><p class="b-q-text">18. alıştırmada $P(\text{boş bilet})$?</p><div class="b-sol"><p>$\tfrac{160}{200}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Tekrar et · Derinleştir · İlişkilendir" data-toc-k="A" data-toc-short="Alıştırma">
+    <div class="b-band"><span class="b-band-tag">TEKRAR ET · DERİNLEŞTİR · İLİŞKİLENDİR</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Bir torbada 4 kırmızı, 6 sarı ve 10 beyaz top var. $P(\text{kırmızı})$, $P(\text{sarı veya beyaz})$ ve $P(\text{beyaz değil})$'i hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{20} = \tfrac15$, $\;\tfrac{16}{20} = \tfrac45$, $\;\tfrac{10}{20} = \tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>32 kartlık bir skat destesinden (Almanya'da yaygın bir kart oyunu; 4 takım, her takımda 7, 8, 9, 10, vale, kız, papaz, as) bir kart çekiliyor. $A$: kupa, $B$: vale. $P(A)$, $P(B)$, $P(A \cap B)$ ve $P(A \cup B)$'yi hesapla.</p></div>
+            <div class="b-sol"><p>$\tfrac{8}{32} = \tfrac14$, $\;\tfrac{4}{32} = \tfrac18$, $\;\tfrac{1}{32}$ (kupa vale), $\;\tfrac{8 + 4 - 1}{32} = \tfrac{11}{32}$: Kupa vale iki kez sayılmamalı.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Bir çarkıfeleğin iki dilimi var: merkez açısı $90^\circ$ olan kırmızı, $270^\circ$ olan mavi. Bu bir Laplace deneyi mi? $P(\text{kırmızı})$'yı yaz ve aynı olasılığı veren bir Laplace çarkıfeleği tarif et.</p></div>
+            <div class="b-sol"><p>Hayır, dilimler farklı büyüklükte. $P(\text{kırmızı}) = \tfrac{90}{360} = \tfrac14$. Biri kırmızı olan 4 eş dilimli bir Laplace çarkı aynı olasılığı verir.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Bir zar 600 kez atılıyor. Yaklaşık kaç kez 6 gelmesini beklersin? Nehir 140 kez 6 elde ediyor. Zarı hileli mi? Daha güvenle karar verebilmek için ne yapmalı?</p></div>
+            <div class="b-sol"><p>Yaklaşık $100$ kez. 140 tane 6, yaklaşık $0{,}23$'lük bir göreli sıklıktır: güçlü bir işaret, ama kanıt değil. Daha çok atış kararı daha güvenli yapar. Bunun kesin kurallarını 12. sınıfta öğreneceksin.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Gezinti: 10.000 para atışı" data-toc-k="X" data-toc-short="Kerrich">
+    <div class="b-band"><span class="b-band-tag">GEZİNTİ</span><span class="b-band-sub">TARİH</span></div>
+    <h2>Kampta on bin para atışı</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Matematikçi <b>John Kerrich</b>, İkinci Dünya Savaşı sırasında Danimarka'da tutuklandı ve Jutland'daki bir kampta tutuldu.
+                Çok vakti vardı ve bunu bir deney için kullandı: Bir madeni parayı <b>10.000 kez</b> attı ve her sonucu not etti.</p>
+            <p>İlk 100 atıştan sonra yalnızca 44 kez tura gelmişti, göreli sıklık $0{,}44$'tü. Ne kadar uzun attıysa eğri o kadar sakinleşti.
+                Sonunda 5067 kez tura ve 4933 kez yazı vardı, yani $0{,}5067$'lik bir göreli sıklık. Tam simülasyonda gördüğün gibi:
+                Göreli sıklık $0{,}5$ olasılığına yaklaşır, ama onu neredeyse hiçbir zaman tam olarak tutturmaz.</p>
+            <p>Savaştan sonra Kerrich atışlarını bir kitapta yayımladı. Sayıları bugün bile istatistik kitaplarında karşımıza çıkar.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Kaynak:</b> J. E. Kerrich: An Experimental Introduction to the Theory of Probability. Kopenhag 1946.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Özet" data-toc-k="Ö" data-toc-short="Özet">
+    <div class="b-band"><span class="b-band-tag">ÖZET</span><span class="b-band-sub">EN ÖNEMLİLER BİR BAKIŞTA</span></div>
+    <div class="b-rueck"><div><h4>ÖRNEK UZAY</h4><p>bir rastgele deneyin bütün olası çıktıları</p></div>
+        <div><p>Zar: $\Omega = \{1, 2, 3, 4, 5, 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>OLAY</h4><p>$\Omega$'nın alt kümesi, kesin olay ve imkânsız olay</p></div>
+        <div><p>çift: $\{2, 4, 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>BİRLEŞTİRMELER</h4><p>$\cup$ veya, $\cap$ ve, $\setminus$ olup olmayan, $A'$ değil</p></div>
+        <div><p>çift $\cap$ asal $= \{2\}$</p></div></div>
+    <div class="b-rueck"><div><h4>SIKLIK</h4><p>$h_n(E) = \tfrac{H_n(E)}{n}$ olasılığın çevresinde dengelenir</p></div>
+        <div><p>Pearson: $\tfrac{12\,012}{24\,000} \approx 0{,}5005$</p></div></div>
+    <div class="b-rueck"><div><h4>LAPLACE</h4><p>$P(E) = \tfrac{|E|}{|\Omega|}$, $\;P(E') = 1 - P(E)$</p></div>
+        <div><p>iki zar: $P(\text{toplam } 7) = \tfrac{6}{36}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Test" data-toc-k="T" data-toc-short="Test">
+    <div class="b-band"><span class="b-band-tag">TEST</span><span class="b-band-sub">İKİ TUR · ANINDA GERİ BİLDİRİM</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">TUR 1 · HESAP MAKİNESİZ</div>
+            <div class="b-q" data-ans="1/2" data-ph="Kesir"><p class="b-q-text">Zarda $P(\text{çift sayı})$?</p><div class="b-sol"><p>$\tfrac36$</p></div></div>
+            <div class="b-q" data-ans="1/12" data-ph="Kesir"><p class="b-q-text">İki zarda $P(\text{zar toplamı en az } 11)$?</p><div class="b-sol"><p>$\tfrac{3}{36}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">1'den 12'ye çarkıfelek, $A$: çift, $B$: asal sayı. $A \cap B$ …</p><div class="b-mc"><button>$\{2, 3\}$</button><button>$\{\,\}$</button><button>$\{2\}$</button></div><div class="b-sol"><p>Tek çift asal sayı.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">TUR 2 · UYGULAMA</div>
+            <div class="b-q" data-ans="5/12" data-ph="Kesir"><p class="b-q-text">İki zarda $P(\text{zar toplamı asal sayı})$ (19. alıştırma)?</p><div class="b-sol"><p>$\tfrac{15}{36}$</p></div></div>
+            <div class="b-q" data-ans="11/32" data-ph="Kesir"><p class="b-q-text">Skat destesinde $P(A \cup B)$ (22. alıştırma)?</p><div class="b-sol"><p>$\tfrac{8 + 4 - 1}{32}$</p></div></div>
+            <div class="b-q" data-ans="0,5067" data-tol="0.0001" data-ph="Ondalık gösterim"><p class="b-q-text">Kerrich'in tura için göreli sıklığı, virgülden sonra dört basamakla?</p><div class="b-sol"><p>$\tfrac{5067}{10\,000}$</p></div></div>
+        </div>
+    </div>
+    <h3>ÇEVRİMİÇİ DAHA FAZLA DENE (ALMANCA)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">GALTON TAHTASI</span><span class="b-lab-what">Bin top ve ortaya çıkan bir biçim</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ZAR OYUNU</span><span class="b-lab-what">Kendin yazdığın iki zar</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Matematik, Gymnasium 8. sınıf · Saksonya Gymnasium matematik öğretim programına göre öğrenme alanı 2.</p>
+    <p>Tüm metinler, alıştırmalar ve şekiller özgün içeriktir.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-tr.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-tr/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-tr/spiele.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-tr/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-tr/gy8.js"></script>
+</body>
+</html>
