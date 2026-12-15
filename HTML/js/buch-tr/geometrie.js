@@ -17,9 +17,6 @@ window.BuchTR && BuchTR.add('geometrie', {
         // book tr-11 mathegy7-tr:
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
-        // titelbildgy9 (start page)
-        'Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel':
-            'Kapak resmi: kenarları üzerindeki karelerle bir dik üçgen, sarmalıyla bir altın dikdörtgen, iki altıgen arasında bir çember ve bir parabol',
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
@@ -36,6 +33,9 @@ window.BuchTR && BuchTR.add('geometrie', {
         // book tr-11 mathegy7-tr:
         // book tr-12 mathegy8-tr:
         // book tr-13 mathegy9-tr:
+        // titelbildgy9 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel',
+            'Kapak resmi: kenarları üzerindeki karelerle bir dik üçgen, sarmalıyla bir altın dikdörtgen, iki altıgen arasında bir çember ve bir parabol'],
         // book tr-14 mathe5-tr:
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
