@@ -14,12 +14,20 @@ window.BuchTR && BuchTR.add('os6', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os6/*)
         // book tr-14 mathe5-tr:
+        // wuerfelbauos6: a solid of unit cubes (yapı planı, önden / sağdan görünüm; hacim, yüzey alanı)
+        'Treppe': 'Merdiven', 'Turm': 'Kule', 'Mauer': 'Duvar', 'Selbst bauen': 'Kendin yap', 'Körper': 'Cisim', 'vorne': 'ön',
+        'Körper aus Würfeln im Schrägbild': 'Küplerden oluşan cismin eğik görünümü', 'Bauplan: Draufsicht mit den Höhen': 'Yapı planı: yükseklikleriyle üstten görünüm',
+        'Bauplan': 'Yapı planı', 'von vorn': 'önden', 'von rechts': 'sağdan',
+        'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
+            "Yapı planında bir kareye dokun: Sayı, orada üst üste kaç küp durduğunu söyler (3'e kadar, sonra yine 0). Ayrıt uzunluğu 1 cm.",
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os6/*)
         // book tr-14 mathe5-tr:
+        // wuerfelbauos6
+        ['</b> Würfel · Volumen $', '</b> küp · hacim $'], ['$ · Oberfläche $', '$ · yüzey alanı $'],
         // book tr-15 mathe6-tr:
         // book tr-16 mathe7-tr:
     ],

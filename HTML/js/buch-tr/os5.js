@@ -134,6 +134,19 @@ window.BuchTR && BuchTR.add('os5', {
         'auf Ganze': 'Tam sayıya', 'auf Zehntel': 'Onda birliğe', 'auf Hundertstel': 'Yüzde birliğe', 'Runden': 'Yuvarlama',
         'Der Zahlenstrahl zeigt nur den Ausschnitt zwischen den beiden möglichen Ergebnissen, wie unter einer Lupe. Zieh den Punkt.':
             'Sayı doğrusu, büyüteç altındaymış gibi yalnızca iki olası sonuç arasındaki parçayı gösterir. Noktayı sürükle.',
+        // wuerfelnetzos5: küp açınımları (11 açınım), oyun zarı
+        'Zufälliges Netz': 'Rastgele açınım', 'Alles löschen': 'Hepsini sil',
+        'Tippe Quadrate an, um sie hinzuzufügen oder wegzunehmen. Sechs zusammenhängende Quadrate werden sofort geprüft.':
+            'Kare eklemek ya da çıkarmak için karelere dokun. Birbirine bağlı altı kare hemen kontrol edilir.',
+        'Die Quadrate hängen nicht alle zusammen.': 'Karelerin hepsi birbirine bağlı değil.',
+        'Jedes Quadrat muss mit einer ganzen Kante an ein anderes stoßen.': 'Her kare, bütün bir kenarıyla başka bir kareye değmeli.',
+        'Kein Würfelnetz.': 'Küp açınımı değil.',
+        'Beim Falten würden die rot markierten Quadrate aufeinanderliegen, und eine Fläche des Würfels bliebe offen.':
+            'Katlarken kırmızı işaretli kareler üst üste gelirdi ve küpün bir yüzü açık kalırdı.',
+        'Ein Würfelnetz!': 'Bir küp açınımı!',
+        'Die Zahlen zeigen, wie ein Spielwürfel beschriftet wäre: Gegenüberliegende Flächen haben dieselbe Farbe und ergeben zusammen 7.':
+            'Sayılar bir oyun zarının nasıl numaralanacağını gösterir: Karşılıklı yüzler aynı renktedir ve toplamları 7 eder.',
+        'Ein Würfel hat 6 Flächen, also besteht jedes Würfelnetz aus 6 Quadraten.': 'Bir küpün 6 yüzü vardır, yani her küp açınımı 6 kareden oluşur.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -284,6 +297,11 @@ window.BuchTR && BuchTR.add('os5', {
                 [/Die Null am Ende bleibt stehen: Sie zeigt, dass auf (Zehntel|Hundertstel) gerundet wurde\./, (m, a) => 'Sondaki sıfır silinmez: Sayının en yakın ' + TO[a] + ' yuvarlandığını gösterir.'],
             ];
         })(),
+        // wuerfelnetzos5: the counters and the aria label
+        [/^Gitter mit (\d+) ausgewählten Quadraten$/, '$1 karesi seçilmiş ızgara'],
+        [/<p>Wähle 6 Quadrate aus(?:, es fehlen noch (\d+))?\.<\/p>/, (m, k) => '<p>6 kare seç' + (k ? '; ' + k + ' kare daha eksik' : '') + '.</p>'],
+        [/Das sind (\d+) Quadrate\. Ein Würfel hat nur 6 Flächen\./, 'Bunlar $1 kare. Bir küpün yalnızca 6 yüzü vardır.'],
+        [/Gefunden: (\d+) von 11 verschiedenen Würfelnetzen\./, 'Bulunan: 11 farklı küp açınımından $1 tanesi.'],
     ]
 });
 })();
