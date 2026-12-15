@@ -153,6 +153,11 @@ window.BuchTR && BuchTR.add('os5', {
         'Motiv': 'Motif', 'Verschieben': 'Ötele', 'Spiegeln, senkrechte Achsen': 'Yansıt, dikey eksenler', 'Spiegeln, waagerechte Achse': 'Yansıt, yatay eksen',
         'Verschiebungspfeil': 'Öteleme oku',
         'Alle Motive sind deckungsgleich: gleiche Form, gleiche Größe.': 'Bütün motifler eştir: aynı biçim, aynı büyüklük.',
+        // zahlzeichenos5: çetele çubuğu and çetele tablosu (beşli demetler), Babil çivi yazısı (dikey çivi 1, köşeli çivi 10)
+        'Kerbholz und Strichliste': 'Çetele çubuğu ve çetele tablosu', 'Babylonische Keilschrift': 'Babil çivi yazısı', 'Zahlzeichen': 'Sayı işaretleri',
+        'Auf 0': '0 yap', 'eins weniger': 'bir eksik', 'eins mehr': 'bir fazla',
+        'Auf dem Kerbholz ist jede fünfte Kerbe länger. So muss man nicht jede einzelne Kerbe zählen, sondern nur die Bündel.':
+            'Çetele çubuğunda her beşinci çentik daha uzundur. Böylece her çentiği tek tek değil, yalnızca demetleri saymak gerekir.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -172,6 +177,10 @@ window.BuchTR && BuchTR.add('os5', {
         ['Noch keine Lösung gefunden.', 'Henüz çözüm bulunmadı.'], [' Eine Ungleichung hat oft viele Lösungen.', ' Bir eşitsizliğin çoğu zaman pek çok çözümü vardır.'],
         // teilbarkeitos5
         ['<b>Alle Teiler</b> (', '<b>Bütün bölenler</b> ('],
+        // zahlzeichenos5
+        ['Ein senkrechter Keil zählt 1, ein Winkelhaken 10. Jede Stelle nach links ist 60-mal so viel wert.',
+            'Bir dikey çivi 1, bir köşeli çivi 10 sayılır. Sola doğru her basamağın değeri bir öncekinin 60 katıdır.'],
+        [' Eine leere Stelle hatte lange kein eigenes Zeichen: Man sah nur eine Lücke.', ' Boş bir basamağın uzun süre kendi işareti yoktu: Yalnızca bir boşluk görünürdü.'],
     ],
     rule: [
         // tr0: notation of the module, for every book
@@ -314,6 +323,11 @@ window.BuchTR && BuchTR.add('os5', {
         [/<b>Spiegelung an einer waagerechten Achse:<\/b> Die untere Reihe ist das Spiegelbild der oberen\. Oben und unten ist vertauscht, links und rechts nicht\./, '<b>Yatay bir eksene göre yansıma:</b> Alttaki sıra, üsttekinin yansımasıdır. Üst ile alt yer değiştirmiştir, sol ile sağ değiştirmemiştir.'],
         // bandos5: the aria label with the motif
         [/^Bandornament aus dem Motiv (Fahne|Schlüssel|Blume)$/, (m, k) => ({ 'Fahne': 'Bayrak', 'Schlüssel': 'Anahtar', 'Blume': 'Çiçek' })[k] + ' motifinden şerit süsleme'],
+        // zahlzeichenos5: the aria labels and the bundles of five
+        [/^Kerbholz und Strichliste mit (\d+) Strichen$/, '$1 çizgili çetele çubuğu ve çetele tablosu'],
+        [/^Die Zahl ([\d ]+) in babylonischer Keilschrift$/, 'Babil çivi yazısıyla $1 sayısı'],
+        [/<p>(\d+) Fünferbündel(?: und (\d+) (?:einzelner Strich|einzelne Striche))?/, (m, b, r) => '<p>' + b + ' beşli demet' + (r ? ' ve ' + r + ' tek çizgi' : '')],
+        [/<p>(\d+) (?:einzelner Strich|einzelne Striche)/, '<p>$1 tek çizgi'],
     ]
 });
 })();
