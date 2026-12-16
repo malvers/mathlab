@@ -923,4 +923,37 @@ start page with the wording of `mathegy12-tr`. The widgets use the same words.
 
 ## pruefung-tr (Prüfungstraining, blocks tr-24 Abitur and tr-24b BLF/Vergleichsarbeit)
 
-Terms the book adds go here.
+Set by Tusi (tr-24, 16.12.2026; kapitel.js, start page, abi-*). Upper-secondary notation of section 1 ((2, 5), (1,5; 2), (1, 0, 2)
+in 3D, [a, b], (a, b), $T$ / $G$, %30, $\text{Ç}$, $P(B \,|\, A)$, `\log`), letters of tr-2 / tr-3 (maximum $T$, minimum $D$,
+büküm $B$; intersection $K$; apex $K$; ret bölgesi $R$). "Abitur", "BLF (Besondere Leistungsfeststellung)", "Vergleichsarbeit",
+"Berufliches Gymnasium", "Gymnasium", "Grundkurs" (GK), "Leistungskurs" (LK) stay German, explained once on the start page
+(Abitur compared with lise diploması + YKS as mathe12-tr). **The exam tasks keep the formal tone of the German exam ("Berechnen
+Sie") as Turkish written exams write it: the -iniz imperative ("Hesaplayınız", "Gösteriniz", "Belirtiniz"); everything else says
+"sen"** (start page: „Sorular sınav dilindedir, yani “hesaplayınız” biçimindedir“).
+
+| German | Turkish |
+|---|---|
+| Prüfungstraining · Prüfung · Prüfungsformat | sınav hazırlığı · sınav · sınav formatı |
+| Teil A · Teil B · Satz 1 (of a part A) | A kısmı · B kısmı · 1. set ("bölüm" is the chapter) |
+| Aufgabe (exam task) · Teilaufgabe · Pflicht- / Wahlaufgabe · Ankreuzaufgabe · Kurzaufgabe | soru (band "SORU 1", data-teile "Soru 1") · alt soru · zorunlu / seçmeli soru · çoktan seçmeli soru · kısa soru |
+| Bewertungseinheiten (BE) | puan ("25 puan", table head "puan") |
+| Anforderungsbereich (AFB I, II, III) | düzey I, II, III; bands "DÜZEY I · UYGULAMA", "DÜZEY II · İLİŞKİLENDİRME", "DÜZEY III · DEĞERLENDİRME"; the German word named once on the start page |
+| Operatoren: angeben, nennen · berechnen, bestimmen, ermitteln · zeigen, nachweisen · begründen · beurteilen · deuten · untersuchen | yönerge fiilleri: belirtiniz, yazınız · hesaplayınız, belirleyiniz, bulunuz · gösteriniz, kanıtlayınız · gerekçelendiriniz · değerlendiriniz · yorumlayınız · inceleyiniz |
+| Hilfsmittel · ohne / mit Hilfsmitteln · Formelsammlung · Tabellen- und Formelsammlung · Zeichengeräte · Geodreieck | yardımcı araçlar · yardımcı araçsız / yardımcı araçlarla · formül kitapçığı · tablo ve formül kitapçığı · çizim araçları · gönye |
+| Taschenrechner · GTR · CAS · MMS | hesap makinesi · grafik hesap makinesi · CAS (bilgisayar cebir sistemi) · MMS stays, explained once on the start page (mathematisches Mehrzwecksystem: grafik hesap makinesi ya da CAS) |
+| Generalprobe · Werkzeugkasten · Merkkasten · Falle · Strategie | genel prova · araç kutusu · “akılda tut” kutusu · tuzak · strateji |
+| Kennziffer · Lehrkraft · Notenskala · Note · Jahrgang | kod numarası · öğretmen · not ölçeği · not · yıl (sınav yılı) |
+| e-Funktion · Funktionenschar · Ortskurve · Extremwertaufgabe · Steckbriefaufgabe | e fonksiyonu · fonksiyon ailesi · yer eğrisi · optimizasyon problemi · koşullardan fonksiyon problemi |
+| Verflechtung · Rohstoffbedarf · Deckungsbeitrag · Technologiematrix · Leontief-Inverse | üretim zinciri · hammadde ihtiyacı · katkı payı · teknoloji matrisi · Leontief tersi (tr-5) |
+| Walmdach · Gerätehaus · Gewächshaus | kırma çatı · bahçe kulübesi · sera |
+| Peilen · Slipanlage · Tombola · Mensa · Raddampfer | kerteriz almak · tekne kızağı · çekiliş · yemekhane · çarklı vapur |
+
+Fixed headings of every chapter (toc letters in brackets): Giriş (G) · Araç kutusu (A, short "Araçlar") · Soru 1–3 (1–3) · Özet (Ö) ·
+Test (T); "BU BÖLÜM İÇİN GEREKENLER", "BUNLAR SORULUYOR", "ÖN KONTROL: BUNLARA İHTİYACIN VAR", "TEKRAR İÇİN", "FİKİR VE TUZAK", "AYNI
+FİKİRLER, YENİ SAYILAR", "TUR 1", "SORU 1 · …" (Özet headings), "AKILDA TUT · …", "ETKİLEŞİMLİ · …", "YÖNTEM · …", "STRATEJİ · …",
+"Tuzak:", kicker "BÖLÜM 2 · ABITUR · A KISMI · GK VE LK" (German capitals ABITUR, VERGLEICHSARBEIT, GYMNASIUM after wrap.py), "when":
+"GK ve LK", "Yalnız LK", "Grundkurs", "10. sınıf", "BGY 11. sınıf". Footer of every chapter: „Doc Alvers Mathe-Labor · Matematik Sınav
+Hazırlığı · Almanca kitabın Türkçe baskısı; 2021/22 ile 2024/25 arasındaki Saksonya Abitur ve BLF sınavlarının ve 11. sınıf
+Vergleichsarbeit sınavlarının soru tiplerine göre.“ / „Tüm metinler, sorular ve şekiller özgün içeriktir. Orijinal sınavlar burada yer
+almaz.“ **pruefung tr0** (`js/buch-tr/pruefung.js`): the data-teile words of beverteilung (A kısmı, Analiz, Geometri ya da cebir,
+Olasılık, Soru 1–3) and the buttons of pruefungsuhr (Başlat by a rule, Duraklat, Sıfırla).
