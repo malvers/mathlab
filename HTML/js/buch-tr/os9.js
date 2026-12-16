@@ -18,6 +18,9 @@ window.BuchTR && BuchTR.add('os9', {
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os9/*)
         // book tr-18 mathe9-tr:
+        // titelbildos9 (a phrase: the label sits inside the svg tag)
+        ['Titelbild: ein rechtwinkliges Dreieck mit Quadraten über den Seiten, eine Wurfparabel, ein Kegel und eine Kugel',
+            'Kapak resmi: kenarlarının üzerinde kareler olan bir dik üçgen, bir atış parabolü, bir koni ve bir küre'],
     ],
     rule: [
         // tr0: notation of the module, for every book
