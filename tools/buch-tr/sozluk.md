@@ -808,7 +808,29 @@ Open: the German lb2-3 shows the chip “2 LABS” but links only one lab (koerp
 
 ## mathe10-tr (OS 10, block tr-19)
 
-Terms the book adds go here.
+Set by Hayyam (tr-19, 16.12.2026). "Oberschule", "Realschule", "Hauptschulabschluss", "Realschulabschluss" explained once on the start page as
+mathe7-tr / mathe8-tr; grade 10 is the last year of the Oberschule and ends with the written **bitirme sınavı** (Almanca *Abschlussprüfung*, said
+once), compared with the 10th grade of the Anadolu lisesi. Wahlpflichtbereich 3 = **Seçmeli alan 3** (`k: 'S'`). Ortaokul / lise notation of
+mathegy6-tr … mathegy10-tr (`\cdot`, `\div` for every division, ratios and map scales keep the colon 1 : 500, points (2, 5) / $(1{,}5;\ 0)$, %30,
+thousands with a dot also in maths $17.247$, units h / min / L as section 1). No German chapter equals a published Turkish one (same.py ≤ 33 %).
+**tr0 owner of os10**: its tr0 lines translate the helpers outside the widgets (the materials of stumpfos10, Ahşap / Beton / Çelik as os7 / os8,
+and the four insurances of lohnos10). Every os10 widget string is in tr-19; a tr-19 rule writes the half edges of stumpfos10 as "a₁ ÷ 2".
+
+| What | German book | Turkish edition |
+|---|---|---|
+| triangles | Haus der Vierecke, Winkelsumme, Hilfslinie, Gegen- / Ankathete, Steigung $p\,\%$ | dörtgenler evi, iç açılar toplamı, yardımcı çizgi, karşı / komşu dik kenar, yüzde eğim $\%p$; Satteldach, First, Traufe, Giebel, Sparren = beşik çatı, mahya, saçak, kalkan, mertek |
+| laws of sines and cosines | Sinussatz, Kosinussatz, WSW / SWW / SsW, SSS / SWS, Bestimmungsdreieck, Umkreisradius $r$ | sinüs teoremi, kosinüs teoremi, AKA / KAA / KKA, KKK / KAK (as mathegy10-tr); merkez üçgeni (eş üçgenler), çevrel çemberin yarıçapı $r$ (as the vieleck widget and mathegy9-tr) |
+| areas | Flächenformel mit dem Sinus, Heron von Alexandria | sinüsle alan $A = \tfrac12 ab \sin\gamma$; İskenderiyeli Heron, Heron formülü |
+| power functions | Potenzfunktion, Normalparabel, Hyperbel, umgekehrt proportional, Quadrant | kuvvet fonksiyonu, temel parabol, hiperbol, ters orantılı, bölge (I. ve III. bölge) |
+| exponential | $y = c \cdot a^x$, Anfangswert, Wachstumsfaktor, Halbwertszeit $T$ | the German letters kept: başlangıç değeri $c$, büyüme çarpanı $a$ (lb2-2 says once that wachstumsmodell writes $q$ and $B_0$); yarı ömür **$T_{1/2}$**; Faustregel $\tfrac{70}{p}$ / $72 \div p$ = pratik kural |
+| sine | Bogenmaß, Einheitskreis, $y = a \cdot \sin(b \cdot x)$, Amplitude, Periode, Hoch- / Tiefpunkt, Effektivwert | radyan, birim çember, the German parameter form (the `sinus` widget draws $a$, $b$), genlik, periyot $p$, maksimum / minimum noktası, etkin değer; Gezeiten = gelgit, Hochwasser = kabarma |
+| chance | Zufallsgröße, Wahrscheinlichkeitsverteilung, Erwartungswert, Gewinnchance / Gewinnerwartung, fair, Einsatz, in Reihe / parallel | rastgele değişken $X$, olasılık dağılımı, beklenen değer $E(X)$, kazanma olasılığı / beklenen kazanç, adil, oyun bedeli (as spiele), seri / paralel bağlı; Pasch = çift, Doppelsechs = düşeş, Roulette = rulet |
+| money (lb4-1) | Lohnabrechnung, Brutto / Netto, Lohnsteuer, Sozialabgaben, Arbeitgeberanteil, Renten- / Kranken- / Pflege- / Arbeitslosenversicherung | ücret bordrosu, brüt / net ücret, **gelir vergisi**, **sosyal sigorta primleri**, **işveren payı**, emeklilik / sağlık / bakım / işsizlik sigortası (also lohnos10; the German payslip, said once on lb4-1) |
+| money, credit | Haushaltsplan, Kaufkraft, Warmmiete, Ratenkauf, Dispo, Schuldenfalle, Schuldnerberatung, Ausbildungsvergütung | bütçe planı, satın alma gücü, toplam kira (ısınma dahil), taksitli alım, kredili mevduat, borç tuzağı, borç danışma birimi, meslek eğitimi ücreti; interest $K$, $Z$, $p$ as mathe7-tr, Zinsjahr 365 days as the German text |
+| solids | Kegelstumpf, Pyramidenstumpf, Mantel $M$, Oberfläche $O$, Mantellinie $s$, $\rho$, Spitzkörper, Zerlegungsprinzip | kesik koni, kesik piramit, yanal alan $A_y$, yüzey alanı $A$, ana doğru $s$, özkütle $d$ ($m = V \cdot d$; the diameter in words, çap), sivri cisimler, parçalama ilkesi (also stumpfos10) |
+| problem solving | Problemlösen (verstehen, planen, rechnen, prüfen, antworten), Fermi-Frage, Grundgebühr, Lösungsformel | problem çözme (anlamak, planlamak, hesaplamak, kontrol etmek, cevaplamak), Fermi sorusu, sabit ücret, kök formülü ($\Delta$) |
+| surveying (wb) | Försterdreieck, Messrad, Peilstab, Daumensprung, Standlinie, Nivellieren, Messlatte, Höhenwinkel, Scheingenauigkeit | ormancı üçgeni, ölçüm tekerleği, nişan çubuğu, başparmak sıçraması, taban doğrusu, nivelman, mira, yükselme açısı, sahte kesinlik |
+| people, places | Lea, Anna, Ben; Chevalier de Méré, Ibn Challikan, Moskauer Papyrus, Thales von Milet, Diogenes Laertius | Ece, Ayşe, Burak; Antoine Gombaud (Chevalier de Méré), İbn Hallikân, Moskova Matematik Papirüsü, Miletli Thales, Diogenes Laertios; German places and sources (Großenhain, BSH, Patriotische Gesellschaft) stay |
 
 ## mathegy10-tr (GY 10, block tr-20)
 
