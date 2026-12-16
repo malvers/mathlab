@@ -13,11 +13,19 @@
 window.BuchTR && BuchTR.add('os10', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs os10/*)
+        // the materials of stumpfos10 (Holz = Ahşap, Stahl = Çelik as os7 / os8) and the four social insurances of lohnos10 (the German
+        // payslip, said on lb4-1 of mathe10-tr)
+        'Holz': 'Ahşap', 'Beton': 'Beton', 'Stahl': 'Çelik',
+        'Rentenversicherung': 'Emeklilik sigortası', 'Krankenversicherung': 'Sağlık sigortası', 'Pflegeversicherung': 'Bakım sigortası',
+        'Arbeitslosen\u00adversicherung': 'İşsizlik\u00adsigortası',
         // book tr-19 mathe10-tr:
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os10/*)
         // book tr-19 mathe10-tr:
+        // titelbildos10 (the start page; a phrase, because the label sits inside the svg string)
+        ['Titelbild: ein Dreieck mit den Winkeln α, β und γ, eine Sinuskurve, eine Exponentialkurve, ein Kegelstumpf und ein Würfel',
+            'Kapak: α, β ve γ açılarıyla bir üçgen, bir sinüs eğrisi, bir üstel eğri, bir kesik koni ve bir zar'],
     ],
     rule: [
         // tr0: notation of the module, for every book
