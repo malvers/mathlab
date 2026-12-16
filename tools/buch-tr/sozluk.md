@@ -779,7 +779,32 @@ allowed in both cells repair it (the engine trap of wave 2).
 
 ## mathe9-tr (OS 9, block tr-18)
 
-Terms the book adds go here.
+Set by Kaşgarlı (tr-18, 16.12.2026). "Oberschule", "Realschule", "Hauptschulabschluss", "Realschulabschluss" stay German and are explained once on the
+start page as mathe8-tr; grade 9 compared with the 9th grade of the lise (Anadolu lisesi), the Hauptschule track ends with the Hauptschulabschluss after
+this year. Ortaokul / lise notation of mathegy6-tr and mathegy9-tr (`\cdot`, `\div` for a division, ratios keep the colon 16 : 9, points (2, 5) /
+$(1{,}5;\ 2)$, %30, $\text{Ç}$, $[AB]$, $\|AB\|$, thousands with a dot). **tr0 owner of os9**: the module has no helpers outside its widgets, so its tr0
+lines stay empty; every os9 string is in the tr-18 block of `js/buch-tr/os9.js` (also the words that other modules have with the same Turkish –
+'Gegeben', 'Seite $a$', 'Radius', 'Volumen', 'Körper', 'Zylinder', 'Kegel', '$p$' / '$q$', 'Streckfaktor $a$', 'Wert' – because the os9 pages do not
+load those modules). No rule of this book is in a shared module.
+
+| What | German book | Turkish edition |
+|---|---|---|
+| Pythagoras | Hypotenuse, Katheten, Umkehrung, pythagoreische Zahlentripel $(3; 4; 5)$, Stützdreieck, Abstand $\overline{PQ}$ | hipotenüs, dik kenarlar, karşıt teorem, Pisagor üçlüleri $(3, 4, 5)$, **yardımcı üçgen**, uzaklık $\|PQ\|$ (also abstandos9); Zwölfknotenschnur = on iki düğümlü ip, Seilspanner = ip gerenler, Zoll = inç, Zollstock = katlanır metre, Thaleskreis = Thales çemberi, Hausgiebel = ev alnı (kalkan) |
+| sine, cosine, tangent | Gegenkathete, Ankathete, Seitenverhältnisse, Umkehrtaste, G durch H | karşı / komşu dik kenar (as mathegy9-tr), kenar oranları, ters tuş (SHIFT sin, 2nd sin), the short form “karşı bölü hipotenüs”; DEG stays; the excursion adds the Ottoman name of the sine, *ceyb* |
+| slope | Steigung in Prozent, Steigungswinkel, Höhen- / Tiefenwinkel, Augenhöhe | yüzde eğim, eğim açısı, yükselme / alçalma açısı, göz yüksekliği (also steigungos9) |
+| roof, ropes | Satteldach, First, Sparren, Traufe, Giebel, Spannseil, Hering, Böschung, Damm | beşik çatı, mahya, mertek, saçak, ev alnı, gergi halatı, çadır kazığı, şev, set (also dachos9; 'Dachfläche' = “Çatı yüzeyi” as vektoren.js) |
+| pyramid | Spitze $S$, Körperhöhe $h$, Seitenhöhe $h_s$, Seitenkante $s$, Grundkante, Mantel $M$, Oberfläche $O$, $\varrho$, Zweitafelbild (Grundriss, Aufriss, $S'$, $S''$) | tepe köşesi **$K$**, cisim yüksekliği $h$, yan yüz yüksekliği **$h_y$**, yan ayrıt $s$, taban ayrıtı, yanal alan $A_y$, yüzey alanı $A$, özkütle $d$, iki görünüm (üstten / önden görünüm, $K'$, $K''$); the base diagonal keeps **$d = a\sqrt2$** as the widget `pyramidekegel` writes it (the density $d$ comes later on the page, named özkütle) |
+| cone, sphere | Kreiskegel, Mantellinie $s$, Kreisausschnitt, Mittelpunktswinkel $\varphi$, Kubikwurzel, Halbkugel, $V_Z$, $V_H$, $A_G$ | dik dairesel koni, ana doğru $s$, daire dilimi, merkez açı $\varphi$, küpkök, yarım küre; in turmos9 and kugelos9 $V_S$ (silindir), $V_Y$ (yarım küre), the base area $G$ |
+| composite solids | zerlegen, ergänzen, Bohrung, umbauter Raum, Kegelstumpf, Litfaßsäule | ayırmak, tamamlamak, delik, yapı hacmi, kesik koni, ilan sütunu |
+| quadratic functions | Normalparabel, Scheitelpunkt $S$, $y = a x^2 + c$, Scheitelpunktform $y = (x + d)^2 + e$ with $S(-d \mid e)$, Normalform $x^2 + px + q$, quadratische Ergänzung, gestreckt / gestaucht, Hoch- / Tiefpunkt | temel parabol, tepe noktası **$T$**, $y = a x^2 + c$ unchanged, **tepe noktası biçimi $y = (x - r)^2 + k$ with $T(r, k)$** (lb3-1 rewritten, all answers unchanged), **genel biçim $x^2 + bx + c$**, tam kareye tamamlama, (dikey yönde) uzatılmış / daraltılmış, maksimum / minimum noktası; kolları yukarı / aşağı doğru |
+| widget parabelos9 | sliders $d$ (nach links, wenn positiv), $e$, $p$, $q$ | the $d$ slider keeps its value and is labelled **“$d = -r$ (pozitifse sola)”** (the page help texts say so), $e$ → $k$, $p$ / $q$ → $b$ / $c$; the form buttons $y = (x - r)^2 + k$, $y = x^2 + b x + c$; 'Verschiebung $c$' → “Öteleme $c$” by a rule tied to the slider label (analysis.js has a lower-case word for it) |
+| quadratic equations | inhaltlich lösen, $x^2 = r$, Lösungsformel (p-q), Diskriminante $D = (\tfrac p2)^2 - q$, Fallunterscheidung, $L = \{\,\}$, Berührpunkt | formülsüz çözmek, $x^2 = m$, **kök formülü $x_{1,2} = \tfrac{-b \pm \sqrt{\Delta}}{2a}$, $\Delta = b^2 - 4ac$** (lb3-2 rewritten, every $\Delta$ recomputed, answers unchanged; the frame example via $2x^2 + 25x - 58 = 0$, $\Delta = 1089$), durumlar, $\text{Ç} = \{\,\}$, değme noktası; Vieta $-\tfrac{b}{a}$, $\tfrac{c}{a}$; **quadglos9** shows $a = 1$, $b$, $c$ and $\Delta = 4D$ by a rule (as the Dutch edition does) |
+| golden ratio | goldener Schnitt, goldene Zahl $\Phi$, Teilungsverhältnis, goldenes Rechteck, Pentagramm, Fibonacci-Zahlen, Quotient | altın oran, altın sayı $\Phi$, bölme oranı, altın dikdörtgen, pentagram, Fibonacci sayıları / dizisi, bölüm (also fibonaccios9); the point $T$ of the widget stays; Leonardo von Pisa = Pisalı Leonardo; Bankkarte = banka kartı, Postkarte A6 = A6 kartpostal |
+| statistics | Mittelwert, Zentralwert, Modalwert, Spannweite, Ausreißer, Säulen- / Linien- / Kreisdiagramm, Urliste, Häufigkeitstabelle, Suggestivfrage, Rosendiagramm | aritmetik ortalama (the widgets say “Ortalama”), ortanca (medyan), tepe değer (mod), açıklık, aykırı değer, sütun / çizgi / daire grafiği, ham veri listesi, sıklık tablosu, yönlendirici soru, gül diyagramı; German grades said once in lb4 (1 the best); Lazarett in Scutari = Üsküdar'daki Selimiye Kışlası hastanesi (as mathegy9-tr) |
+| people, places | Lea, Erik; Anna, Ben, Cem, Dana; 9a, 9b; al-Chwarizmi, Archimedes, Cheops, Gizeh, Apollonios von Perge, Syrakus | Ece, Burak; Ayşe, Burak, Cem, Defne (as diagramm7); 9-A, 9-B; el-Harezmi (al-ǧabr → cebir), Arşimet, Keops, Gize, Pergeli Apollonios, Siraküza; Berliner Fernsehturm = Berlin Televizyon Kulesi |
+| chapter letter | Wahlpflichtbereich W | S (seçmeli alan) |
+
+Open: the German lb2-3 shows the chip “2 LABS” but links only one lab (koerper); all editions keep 2, the Turkish too (“2 LAB”).
 
 ## mathe10-tr (OS 10, block tr-19)
 
