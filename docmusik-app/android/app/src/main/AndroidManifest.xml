@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- the recording goes to https://api.audd.io/ -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 8-20 s from the microphone, only while the app is in front and only after a tap on "Erkennen" -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="true" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/keine_sicherung"
+        android:icon="@mipmap/ic_launcher"
+        android:label="DocMusik"
+        android:theme="@style/DocMusik">
+
+        <!-- rotation and window size changes reflow the same screen instead of rebuilding it, so a
+             running recording survives turning the phone -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

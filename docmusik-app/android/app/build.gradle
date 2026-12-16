@@ -1,0 +1,37 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'de.docalvers.docmusik'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'de.docalvers.docmusik'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // No secret here: the AudD token is pasted on the phone and lives only in the app's private storage.
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.all {
+            // LiveAuddTest is the only test that talks to AudD, and only when asked for:
+            //   ./gradlew testDebugUnitTest -PdocmusikLivePcm=<s16le mono 44.1 kHz file> [-PdocmusikLiveBadToken=1]
+            // the token itself is read by the test from ~/.config/audd/token, never passed on the command line
+            systemProperty 'docmusik.livePcm', project.findProperty('docmusikLivePcm') ?: ''
+            systemProperty 'docmusik.liveBadToken', project.findProperty('docmusikLiveBadToken') ?: ''
+            testLogging { events 'passed', 'skipped', 'failed'; showStandardStreams true }
+        }
+    }
+}
+
+dependencies {
+    // tests only - nothing of this ends up in the APK (org.json in android.jar is a stub on the JVM)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
