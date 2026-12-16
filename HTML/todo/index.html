@@ -221,19 +221,22 @@
         /* the date of a WV item: a small violet tag under its text - in the group and once it is due at the top */
         .mid { min-width: 0; }
         .mid > .txt { display: block; }
+        /* one line under the text, wrapping on a narrow phone: the WV tag, "von ...", and the item's dates */
+        .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: -5px 0 8px 2px; }
+        /* when an item was added / checked (Doc 16.12.2026: "dass jedes Item ein kleines Datum kriegt"): small, quiet, Arial */
+        .when { min-width: 0; font: 12px/16px Arial, sans-serif; letter-spacing: .01em; color: var(--muted); }
         .wv-tag {
-            display: inline-block; margin: -5px 0 8px 2px; padding: 0 6px; height: 20px; border-radius: 5px;
+            display: inline-block; padding: 0 6px; height: 20px; border-radius: 5px;
             border: 1px solid rgba(var(--wv), var(--btn-rim-a)); background: rgba(var(--wv), var(--pill-a));
             color: var(--ink-navy); font: 700 11px/18px Orbitron, sans-serif; letter-spacing: .06em; white-space: nowrap;
         }
         html.svp-light .wv-tag { color: var(--text); }
         /* an item of Doc's list the guest added: "von <Name>" (Doc's view) / "von dir" (hers) in her colour */
         .who-tag {
-            display: inline-block; margin: -5px 0 8px 2px; padding: 0 6px; height: 20px; border-radius: 5px;
+            display: inline-block; padding: 0 6px; height: 20px; border-radius: 5px;
             border: 1px solid rgb(var(--who-guest)); color: rgb(var(--who-guest));
             font: 700 11px/18px Orbitron, sans-serif; letter-spacing: .06em; white-space: nowrap;
         }
-        .wv-tag + .who-tag { margin-left: 6px; }
         html.svp-light .who-tag { color: var(--text); }
         /* whose an item is: a bar on its left edge in the owner's colour, in every view (Doc, 22.11.2026: "Bei [ihr] habt
            ihr vorne so eine Farbbar gemacht. Das können wir bei mir bitte auch machen"); checked: the bar fainter */
@@ -716,15 +719,32 @@
                 $('guestGate').hidden = false;
             }
 
-            /* an open WV item shows its date under the text; one still waiting has no grip (its group is ordered by date).
-               The mail button only on Doc's page and Doc's items (todo-mail mails him the row of table todo with that id);
-               with two lists every item carries its owner's bar (who-d / who-g), one she added to Doc's list a "von ..." tag */
+            /* when an item was added and when it was checked, as days in local time - "angelegt Mo 14.12. · erledigt Mi 16.12.",
+               both on one day "angelegt und erledigt Mi 16.12." (the year only when it is not this one). Every row of both
+               tables has created_at (not null default now() since 20261102_todo.sql), every checked one done_at, so the
+               old items show their real dates too. A part never breaks inside, a narrow phone breaks between the two */
+            const stampDay = s => (ms(s) ? isoDay(new Date(ms(s))) : '');
+            const keep = s => s.replace(/ /g, '\u00a0');
+            function whenLabel(x) {
+                const made = stampDay(x.created_at), done = x.done ? stampDay(x.done_at) : '';
+                if (done && done === made) return keep('angelegt und erledigt ' + dayLabel(done, true));
+                return [made && keep('angelegt ' + dayLabel(made, true)), done && keep('erledigt ' + dayLabel(done, true))]
+                    .filter(Boolean).join('\u00a0· ');
+            }
+            /* the line under the text: an open WV item's date tag, "von ..." for one she added to Doc's list, the dates */
+            function meta(x) {
+                const when = whenLabel(x);
+                const tags = (x.wv_date && !x.done ? `<span class="wv-tag">WV ${dayLabel(x.wv_date)}</span>` : '') +
+                    (x.list === 'doc' && x.shared_by && twoLists() ? `<span class="who-tag">von ${GUEST ? 'dir' : esc(guestName())}</span>` : '');
+                return tags || when ? `<div class="meta">${tags}${when ? `<span class="when">${when}</span>` : ''}</div>` : '';
+            }
+            /* every item shows its dates under the text, an open WV item its WV date; one still waiting has no grip (its
+               group is ordered by date). The mail button only on Doc's page and Doc's items (todo-mail mails him the row of
+               table todo with that id); with two lists every item carries its owner's bar (who-d / who-g) */
             const row = (x, t) =>
                 `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}">` +
                 `<button class="chk" type="button" aria-label="${x.done ? 'Wieder offen' : 'Abhaken'}">${x.done ? ICON_DONE : ICON_OPEN}</button>` +
-                `<div class="mid"><span class="txt">${esc(x.text)}</span>` +
-                (x.wv_date && !x.done ? `<span class="wv-tag">WV ${dayLabel(x.wv_date)}</span>` : '') +
-                (x.list === 'doc' && x.shared_by && twoLists() ? `<span class="who-tag">von ${GUEST ? 'dir' : esc(guestName())}</span>` : '') + '</div>' +
+                `<div class="mid"><span class="txt">${esc(x.text)}</span>` + meta(x) + '</div>' +
                 (x.done ? `<button class="del" type="button" aria-label="Löschen">${ICON_DEL}</button>`
                     : '<span class="acts">' + (!GUEST && x.list === 'doc' ? `<button class="mail" type="button" aria-label="Als Mail an mich" title="Als Mail an mich">${ICON_MAIL}</button>` : '') +
                       (waiting(x, t) ? '<span class="grip-gap"></span>' : `<button class="grip" type="button" aria-label="Verschieben">${ICON_GRIP}</button>`) + '</span>') +
