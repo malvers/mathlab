@@ -44,6 +44,10 @@ window.BuchTR && BuchTR.add('os10', {
         ['Oben und unten gleich groß: das ist ein Zylinder', 'Alt ve üst yüz eşit büyüklükte: bu bir silindir'],
         ['Oben und unten gleich groß: das ist ein Quader mit quadratischer Grundfläche', 'Alt ve üst yüz eşit büyüklükte: bu, tabanı kare olan bir dikdörtgenler prizması'],
         ['Holz (', 'Ahşap ('], ['Stahl (', 'Çelik ('], ['): Masse ', '): kütle '],
+        // the same sentences as the source pieces check.mjs sees (at run time the whole sentences and labels above match first)
+        [' im Achsenschnitt und als Körper', ': eksen kesiti ve cisim'],
+        ['Oben und unten gleich groß: das ist ein ', 'Alt ve üst yüz eşit büyüklükte: bu bir '], ['Zylinder', 'silindir'],
+        ['Quader mit quadratischer Grundfläche', 'tabanı kare olan dikdörtgenler prizması'],
         // lohnos10: the legend and the summary; the share of the deductions without a suffix after the percent ("brüt ücrete oranı %20,5")
         ['Netto', 'Net ücret'], ['Lohnsteuer', 'Gelir vergisi'], ['Sozialabgaben', 'Sosyal sigorta primleri'], ['Arbeitgeberanteil', 'İşveren payı'],
         ['gestrichelt: Ende des Bruttolohns ', 'kesikli çizgi: brüt ücretin sonu '],
