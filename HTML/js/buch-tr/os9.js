@@ -29,6 +29,10 @@ window.BuchTR && BuchTR.add('os9', {
         'Mehr als 100 % ist steiler als $45^\\circ$, das gibt es nur bei Treppen und Bergbahnen.': "%100'ün üzerindeki bir eğim $45^\\circ$'yi aşar; bu yalnızca merdivenlerde ve dağ trenlerinde olur.",
         'Die Prozentzahl wächst nicht im gleichen Maß wie der Winkel: Doppelte Prozent sind nicht doppelter Winkel.':
             'Yüzde, açıyla aynı ölçüde büyümez: Yüzdeyi iki katına çıkarmak açıyı iki katına çıkarmaz.',
+        // kugelos9 (Kugel = küre; 'Gegeben', 'Radius $r$' as above and in geometrie; the cylinder volume V_Z → V_S as mathegy9-tr)
+        'Radius gegeben': 'Yarıçap verilmiş', 'Volumen gegeben': 'Hacim verilmiş', 'Volumen $V$': 'Hacim $V$',
+        'Radius': 'Yarıçap', 'Oberfläche': 'Yüzey alanı', 'Volumen': 'Hacim', 'Zylinder darum': 'Çevresindeki silindir',
+        'Eine Kugel in einem Zylinder, der genau um sie passt': 'Çevresine tam oturan bir silindirin içinde bir küre',
         // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
         'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
         'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
@@ -51,6 +55,10 @@ window.BuchTR && BuchTR.add('os9', {
         ['Ganze Zahlen mit $a^2 + b^2 = c^2$ heißen pythagoreische Zahlentripel.', '$a^2 + b^2 = c^2$ eşitliğini sağlayan doğal sayılara Pisagor üçlüleri denir.'],
         // steigungos9
         ['Steigungswinkel: $', 'Eğim açısı: $'],
+        // kugelos9 (surface A, cylinder V_S)
+        ['$O = 4\\pi r^2', '$A = 4\\pi r^2'], ['$V_Z = \\pi r^2', '$V_S = \\pi r^2'],
+        ['Die Kugel füllt immer genau $\\tfrac{2}{3}$ des Zylinders, der um sie passt. Das hat Archimedes entdeckt.',
+            "Küre, çevresine oturan silindirin her zaman tam $\\tfrac{2}{3}$'sini doldurur. Bunu Arşimet keşfetti."],
         // rwdreieckos9
         ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
             "$\\alpha$'nın karşı dik kenarı $a$, komşu dik kenarı $b$, hipotenüs $c$'dir. Hesap makinesi DEG modundadır."],
