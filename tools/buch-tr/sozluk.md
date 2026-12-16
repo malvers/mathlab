@@ -1027,3 +1027,36 @@ Decided in the Abitur chapters (tr-24); the figures (inline SVG) carry the same 
 | Akku-Handleuchte · Akkuzelle · Ladezyklus · Bakterienkultur · Radon (Bq je m³) | şarjlı el feneri · pil hücresi · şarj döngüsü · bakteri kültürü · radon (metreküp başına Bq) |
 | Reinschriftbogen · 6 Uhr | temize çekme kâğıdı · saat 6 |
 | people | none in the Abitur chapters |
+
+**BLF and Vergleichsarbeit (Biruni, tr-24b, 16.12.2026).** The 9 blf-* and 9 va-* pages follow the terms and fixed headings of
+tr-24 above (A kısmı, soru, puan, DÜZEY I · UYGULAMA …, Araç kutusu, the -iniz imperative in the tasks, the footer). Upper-secondary
+notation of section 1 with `\div` for a division ($a^3 \div a^4$, $1080° \div 8$); ratios keep the colon ($3 : 12$); four-digit numbers
+plain ($4914$), longer ones with a dot ($240.000$, $169.810$); litres $\mathrm{L}$, $\mathrm{hL}$; the p-q steps rewritten to
+$\Delta = b^2 - 4ac$ (answers unchanged); German grades said once on blf-ueberblick (1 en iyi, 4 hâlâ geçer). No dictionary entry
+was needed: every widget of these pages was Turkish already (tr-12, tr-13, tr-20, tr-24 tr0).
+
+| German | Turkish |
+|---|---|
+| Scheitel $S$, $S'$ · $S_y$ · Schnittpunkt $S$ · Pyramidenspitze $S$ · Turmspitze $S$ | $T$, $T'$ · $K_y$ · $K$ · $K$ · kulenin tepesi $T$ (also the SVG labels); the roots as points keep $N$, $N_1$, $N_2$ |
+| $h_s$ · Kegelmantel $M = \pi r s$ · Mantellinie | $h_y$ · $A_y = \pi r s$ · ana doğru $s$ |
+| Gewinnlos / Niete $G$ / $N$ | kazanan bilet **K** / boş bilet **B** (trees of va-teila, va-stochastik) |
+| Frauenkirche / anderes Motiv $F$ / $A$ | $F$ / diğer motif **D** |
+| Mensa $M$ / zufrieden $Z$, $\overline{M}$ | yemekhanede düzenli yer **Y** / memnun **M**, $Y'$, $M'$; in the two SVG tables the drawn bar stays in place but is not drawn (`stroke="none"`, same geometry for geo.mjs), the apostrophe is in the label |
+| Engel / Bergmann $E$ / $B$ (Erzgebirge figures) | melek **M** / madenci **D** (M is taken; the caption names both) |
+| rote / blaue Kugel $r$ / $b$ · Erwachsene, ermäßigt, Kinder $e$, $r$, $k$ | $k$ / $m$ · erişkin $e$, indirimli $i$, çocuk $k$ |
+| Grundwert $G = \frac{W}{p}$ | ana değer $A = \frac{Y}{p}$ ($p$ as a decimal) |
+| Lostrommel · Losbude · Tombola des Schulfests | çekiliş kutusu · çekiliş standı · okul şenliği çekilişi |
+| Höhenwinkel · Öffnungswinkel (Kegel / Kamera) · Steigung in % · Peilung | yükselme açısı · tepe açısı / görüş açısı · yüzde eğim · kerteriz |
+| Riesenrad · Gondel · Einstieg · Springbrunnen · Düse · Wasserstrahl | dönme dolap · kabin · biniş yeri · fıskiye · fıskiye ağzı · su hüzmesi |
+| Gewächshaus · Folie · Glasdach · Eiswaffel · Turmdach · Kupferblech | sera · naylon · cam çatı · dondurma külahı · kule çatısı · bakır levha |
+| Brückenbogen · Stütze · Fahrbahn · Hochwasser · Bordwand · Ausflugsschiff | köprü kemeri · dikme · yol · taşkın · borda · gezi gemisi |
+| Slipanlage · Talsperre · Fahrmischer · Eimer · Boje · Anlegestelle · Bootsverleih | tekne kızağı · baraj · beton mikseri · kova · şamandıra · iskele · tekne kiralama |
+| Raddampfer · Futterküche · Eiweiß, Fett, Ballaststoffe · Tierärztin | çarklı vapur · yem mutfağı · protein, yağ, lif · veteriner hekim |
+| Cityrad · E-Bike · Lastenrad · Stellplatz | şehir bisikleti · elektrikli bisiklet · yük bisikleti · park yeri |
+| Glühwein · Schwibbogen · Weihnachtspyramide · Striezelmarkt | sıcak şarap (Glühwein) · mum kemeri (Schwibbogen) · Noel piramidi · Striezelmarkt (Noel pazarı, name kept) |
+| Freizeitbad · Rutsche · Chlorgehalt · Grundstück · Fahrradschloss · Skatblatt | su parkı · kaydırak · klor miktarı · arsa · bisiklet kilidi · 32 kartlık skat destesi (bir Alman kart oyunu) |
+| Schülervertretung · Stadtrat · Wanderkarte · Festung Königstein · Schloss Moritzburg | öğrenci meclisi · belediye meclisi üyesi · yürüyüş haritası · Königstein Kalesi · Moritzburg Şatosu |
+| headings | STRATEJİ · ÇOKTAN SEÇMELİ · SAATİN · 65 DAKİKA · AKILDA TUT · BÖYLE İLERLERSİN · AKILDA TUT · HESAP MAKİNESİZ BİLİNMESİ GEREKENLER; widget boxes PARABOL ATÖLYESİ, SİNÜS ATÖLYESİ, ÜÇGEN ÇÖZÜCÜ, KONİDEKİ ÜÇGEN, GAUSS ATÖLYESİ, AĞAÇ DİYAGRAMI ATÖLYESİ, DÖRT GÖZLÜ TABLO ANTRENÖRÜ, $a^x = b$ DENKLEMİNİ ÇÖZ |
+| SVG axis labels | x in m → x (m), t in min → t (dk), t in h → t (sa), T in °C → T (°C) |
+| links „ZUM WIEDERHOLEN“ | to the Turkish editions, the Turkish chapter title in capitals, „Matematik GY 9 · Bölüm 1.1“ |
+| people | Lena → Elif, Tom → Can |
