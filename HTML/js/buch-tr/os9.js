@@ -48,6 +48,9 @@ window.BuchTR && BuchTR.add('os9', {
         'Streckfaktor $a$': 'Uzatma çarpanı $a$', '$d$ (nach links, wenn positiv)': '$d = -r$ (pozitifse sola)',
         '$e$ (nach oben, wenn positiv)': '$k$ (pozitifse yukarı)', '$p$': '$b$', '$q$': '$c$',
         'Graph einer quadratischen Funktion mit Scheitelpunkt': 'Tepe noktasıyla ikinci dereceden bir fonksiyonun grafiği',
+        // quadglos9 (the p-q formula becomes the kök formülü with a = 1, b, c and Δ = b² - 4ac: rule below)
+        'Drei Parabeln mit zwei, einer und keiner Nullstelle': 'İki kökü, bir kökü ve hiç kökü olmayan üç parabol',
+        'Parabel y = x² + p x + q mit ihren Nullstellen': 'Kökleriyle birlikte y = x² + bx + c parabolü',
         // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
         'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
         'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
@@ -104,6 +107,20 @@ window.BuchTR && BuchTR.add('os9', {
         [/Wertebereich: \$y (\\geq|\\leq) ([^$]*)\$\. (Fallend|Steigend) für \$x &lt; ([^$]*)\$, (?:steigend|fallend) für \$x &gt; ([^$]*)\$\./,
             (m, rel, v, d, x1, x2) => 'Görüntü kümesi: $y ' + rel + ' ' + v + '$. $x &lt; ' + x1 + '$ için ' + (d === 'Fallend' ? 'azalan' : 'artan') +
                 ', $x &gt; ' + x2 + '$ için ' + (d === 'Fallend' ? 'artan' : 'azalan') + '.'],
+        // quadglos9: the Turkish kök formülü with a = 1, b = p, c = q and the discriminant Δ = b² - 4ac (= 4 × the German D) instead of
+        // the German p-q formula; the solutions x₁, x₂ stay as the widget computes them
+        [/ &nbsp; mit \$p = (-?\d+)\$, \$q = (-?\d+)\$<\/p><p style="margin:6px 0 0">\$x_\{1,2\} = [^$]*\$<\/p><p style="margin:6px 0 0"><b>(Zwei Lösungen|Genau eine Lösung|Keine Lösung)<\/b>, weil (?:die Diskriminante )?\$D = [^$]*\$ ist: ([\s\S]*)$/,
+            (m, p, q, k, rest) => {
+                const b = +p, c = +q, D = b * b - 4 * c, par = v => v < 0 ? '(' + v + ')' : String(v);
+                const head = ' &nbsp; ($a = 1$, $b = ' + b + '$, $c = ' + c + '$)</p><p style="margin:6px 0 0">$\\Delta = b^2 - 4ac = ' + par(b) + '^2 - 4 \\cdot 1 \\cdot ' + par(c) +
+                    ' = ' + D + '$</p><p style="margin:6px 0 0">$x_{1,2} = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a} = \\dfrac{' + (-b) + ' \\pm \\sqrt{' + D + '}}{2}$</p><p style="margin:6px 0 0">';
+                if (k === 'Zwei Lösungen') return head + '<b>İki çözüm</b>, çünkü diskriminant $\\Delta = ' + D + ' &gt; 0$: ' + rest;
+                if (k === 'Genau eine Lösung') return head + '<b>Tam bir çözüm</b>, çünkü $\\Delta = 0$: ' +
+                    rest.replace('. Der Scheitelpunkt liegt auf der x-Achse.', '. Tepe noktası x ekseni üzerindedir.');
+                return head + '<b>Çözüm yok</b>, çünkü $\\Delta = ' + D + ' &lt; 0$: ' +
+                    rest.replace('Aus einer negativen Zahl zieht man keine Wurzel. Die Parabel liegt ganz über der x-Achse.',
+                        'Negatif bir sayının karekökü alınamaz. Parabol tamamen x ekseninin üstündedir.');
+            }],
         // dachos9
         [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Eğimi $1 derece olan bir beşik çatının kesiti'],
         [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
