@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<!-- DocMusik - which song is playing right now? The phone twin of ~/bin/docmusik-erkennen (Doc, 16.12.2026: "dann brauchen
+     wir das unbedingt auf dem Phone").
+     Tap "Erkennen": ~12 s from the microphone (getUserMedia + MediaRecorder), turned into a mono 44.1 kHz WAV (WebAudio),
+     sent straight from the browser to https://api.audd.io/ (AudD answers with CORS "*"). Shows title, artist, album, release
+     date and links (YouTube search, Spotify, Apple Music, Deezer, lis.tn) and keeps every hit in this device's history.
+     The AudD token is NOT in this file and never in the repo: it is pasted once into the settings on the phone and lives
+     only in that browser's localStorage (key docmusik-audd-token). Nothing is ever downloaded from YouTube - only a search
+     link. Colours from svp-tokens.css (scheme key svp-theme like all of Doc's pages); Orbitron for headings, Arial to read. -->
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>DocMusik</title>
+    <!-- home screen app: Chrome menu > "Zum Startbildschirm hinzufügen" > Installieren; theme colour = navy --bg of svp-tokens.css -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#08142a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="DocMusik">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" href="icons/tab-icon-32.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="icons/tab-icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Central colour tokens (navy / grey / light schemes) shared with the svp pages -->
+    <link rel="stylesheet" href="../svp/svp-tokens.css">
+    <script>
+        /* follow the scheme chosen on the other pages (key svp-theme); storage may be blocked */
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('svp-theme'); } catch (e) { }
+            document.documentElement.classList.toggle('svp-light', t === 'light');
+            document.documentElement.classList.toggle('svp-grey', t === 'grey');
+        })();
+    </script>
+    <style>
+        :root {
+            --display: 'Orbitron', sans-serif; --read: Arial, Helvetica, sans-serif;
+            /* the big button: full house orange with navy letters, the same in every scheme (like --g-wichtig) */
+            --orange: rgb(var(--g-orange)); --on-orange: rgb(var(--g-wichtig-ink));
+            /* readable red for error text on the dark grounds (the house red 176,36,24 is too dark on navy) */
+            --alarm: #f06a55;
+            --dial: min(64vw, 250px);
+        }
+        html.svp-light { --alarm: rgb(176, 36, 24); }
+
+        html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+        /* Doc reads this on the phone: 18 px running text (memory: large type, rather scroll) */
+        body { font-family: var(--read); font-size: 18px; line-height: 1.5; color: var(--text); background: var(--bg);
+               padding: 0 16px max(36px, env(safe-area-inset-bottom)); }
+        .wrap { max-width: 560px; margin: 0 auto; }
+        h1, h2, .go { font-family: var(--display); }
+        button { cursor: pointer; font: inherit; }
+        [hidden] { display: none !important; }
+        a { color: var(--lambda); }
+
+        /* head: title left, gear right */
+        .top { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+               padding: max(14px, env(safe-area-inset-top)) 0 4px; }
+        .top h1 { font-size: 26px; font-weight: 900; letter-spacing: 1px; color: var(--head); }
+        .gear { background: none; border: 0; color: var(--muted); padding: 8px; border-radius: 10px; }
+        .gear[aria-expanded="true"] { color: var(--lambda); background: color-mix(in srgb, var(--lambda) 14%, transparent); }
+        .gear svg { width: 30px; height: 30px; display: block; fill: currentColor; }
+        h2 { font-size: 15px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--lambda);
+             margin-bottom: 10px; }
+
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 16px 0; }
+
+        /* ---------- the big button ---------- */
+        .stage { display: flex; flex-direction: column; align-items: center; padding: 20px 0 4px; }
+        .go { position: relative; width: var(--dial); aspect-ratio: 1; border-radius: 50%; border: 0;
+              background: var(--orange); color: var(--on-orange); font-size: clamp(20px, 6.4vw, 27px); font-weight: 900;
+              letter-spacing: 1px; box-shadow: 0 10px 30px var(--shadow); touch-action: manipulation;
+              -webkit-tap-highlight-color: transparent; transition: transform .12s, background .2s; }
+        .go:active { transform: scale(.97); }
+        .go .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none;
+                    opacity: 0; }
+        .go .ring circle { fill: none; stroke-width: 5; }
+        .go .ring .track { stroke: var(--line); }
+        .go .ring .prog { stroke: var(--orange); stroke-linecap: round; }
+        .go .face { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                    height: 100%; }
+        .go .count { font-size: inherit; line-height: 1.1; }
+        .go.busy .count { font-size: clamp(54px, 17vw, 80px); line-height: 1; }
+        .go .sub { font-family: var(--read); font-size: 17px; font-weight: 400; letter-spacing: 0; margin-top: 8px;
+                   color: var(--muted); }
+        /* listening and asking: the dial turns into a card with a progress ring; a tap cancels */
+        .go.busy { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 10px 30px var(--shadow); }
+        .go.busy .ring { opacity: 1; }
+        .go.asking .count { font-size: clamp(22px, 6.4vw, 28px); animation: pulse 1.2s ease-in-out infinite; }
+        @keyframes pulse { 50% { opacity: .45; } }
+
+        .meter { width: var(--dial); height: 10px; border-radius: 5px; background: var(--sunken); margin-top: 18px;
+                 overflow: hidden; visibility: hidden; }
+        .meter.on { visibility: visible; }
+        .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--phi), var(--orange));
+                   transition: width 70ms linear; }
+        .status { min-height: 1.5em; margin-top: 14px; text-align: center; max-width: 34em; }
+        .status.ok { color: var(--phi); }
+        .status.err { color: var(--alarm); }
+        .status small { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+
+        /* ---------- result ---------- */
+        .r-title { font-size: 26px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+        .r-artist { font-size: 20px; margin-top: 4px; overflow-wrap: anywhere; }
+        .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 14px; }
+        .facts dt { color: var(--muted); }
+        .facts dd { overflow-wrap: anywhere; }
+        .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .links a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px;
+                   border: 1px solid var(--line); background: var(--sunken); color: var(--text); text-decoration: none;
+                   font-size: 17px; }
+        .links a.yt { background: var(--orange); color: var(--on-orange); border-color: transparent; font-weight: 700; }
+
+        /* ---------- history ---------- */
+        .history { margin-top: 26px; }
+        .hist { list-style: none; }
+        .hist li { padding: 12px 0; border-top: 1px solid var(--row-line); }
+        .hist .when { font-size: 15px; color: var(--muted); }
+        .hist .song { overflow-wrap: anywhere; }
+        .hist .song b { font-weight: 700; }
+        .hist .hl { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; font-size: 16px; }
+        .hist .hl a { padding: 4px 0; }
+
+        /* ---------- settings ---------- */
+        .settings label { display: block; font-weight: 700; margin: 14px 0 6px; }
+        .settings label:first-of-type { margin-top: 0; }
+        .field { display: flex; gap: 8px; }
+        input, select { font: inherit; font-size: 18px; color: var(--text); background: var(--input-bg);
+                        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 48px; }
+        input { flex: 1; min-width: 0; }
+        .btn { font-weight: 700; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--orange);
+               color: var(--on-orange); }
+        .btn.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 400; }
+        .hint { color: var(--muted); font-size: 16px; margin-top: 8px; }
+        .hint.ok { color: var(--phi); }
+        .row-end { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <h1>DocMusik</h1>
+            <!-- gear: Material Symbols "settings" (Apache 2.0), the same as DocFit's -->
+            <button type="button" class="gear" id="gear" aria-label="Einstellungen" title="Einstellungen" aria-expanded="false"
+                aria-controls="settings">
+                <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m388-80-20-126q-19-7-40-19t-37-25l-118 54-93-164 108-79q-2-9-2.5-20.5T185-480q0-9 .5-20.5T188-521L80-600l93-164 118 54q16-13 37-25t40-18l20-127h184l20 126q19 7 40.5 18.5T669-710l118-54 93 164-108 77q2 10 2.5 21.5t.5 21.5q0 10-.5 21t-2.5 21l108 78-93 164-118-54q-16 13-36.5 25.5T592-206L572-80H388Zm48-60h88l14-112q33-8 62.5-25t53.5-41l106 46 40-72-94-69q4-17 6.5-33.5T715-480q0-17-2-33.5t-7-33.5l94-69-40-72-106 46q-23-26-52-43.5T538-708l-14-112h-88l-14 112q-34 7-63.5 24T306-642l-106-46-40 72 94 69q-4 17-6.5 33.5T245-480q0 17 2.5 33.5T254-413l-94 69 40 72 106-46q24 24 53.5 41t62.5 25l14 112Zm44-210q54 0 92-38t38-92q0-54-38-92t-92-38q-54 0-92 38t-38 92q0 54 38 92t92 38Zm0-130Z"/></svg>
+            </button>
+        </header>
+
+        <section class="card settings" id="settings" hidden>
+            <h2>Einstellungen</h2>
+            <label for="token">AudD-Token</label>
+            <form class="field" id="tokenForm" autocomplete="off">
+                <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                    inputmode="text" aria-describedby="tokenState">
+                <button type="submit" class="btn">Speichern</button>
+            </form>
+            <p class="hint" id="tokenState"></p>
+            <p class="hint">Der Token bleibt nur auf diesem Gerät (Browser-Speicher). Er steht nirgends im Code.
+                Token und Kontostand: <a href="https://dashboard.audd.io" target="_blank" rel="noopener">dashboard.audd.io</a></p>
+
+            <label for="secs">Zuhören</label>
+            <select id="secs">
+                <option value="8">8 Sekunden</option>
+                <option value="12">12 Sekunden</option>
+                <option value="16">16 Sekunden</option>
+                <option value="20">20 Sekunden</option>
+            </select>
+            <p class="hint" id="count"></p>
+
+            <div class="row-end">
+                <button type="button" class="btn quiet" id="tokenDelete">Token von diesem Gerät löschen</button>
+            </div>
+        </section>
+
+        <main>
+            <div class="stage">
+                <button type="button" class="go" id="go" aria-describedby="status">
+                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="track" cx="50" cy="50" r="46"></circle>
+                        <circle class="prog" id="prog" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100"
+                            stroke-dashoffset="100"></circle>
+                    </svg>
+                    <span class="face"><span class="count" id="goLabel">Erkennen</span><span class="sub" id="goSub"
+                            hidden></span></span>
+                </button>
+                <div class="meter" id="meter" aria-hidden="true"><i id="lvl"></i></div>
+                <p class="status" id="status" role="status" aria-live="polite"></p>
+            </div>
+
+            <section class="card result" id="result" hidden>
+                <h2>Erkannt</h2>
+                <p class="r-title" id="rTitle"></p>
+                <p class="r-artist" id="rArtist"></p>
+                <dl class="facts" id="rFacts"></dl>
+                <div class="links" id="rLinks"></div>
+            </section>
+
+            <section class="history">
+                <h2>Verlauf</h2>
+                <p class="hint" id="histEmpty">Noch nichts erkannt.</p>
+                <ol class="hist" id="hist"></ol>
+                <div class="row-end">
+                    <button type="button" class="btn quiet" id="histClear" hidden>Verlauf löschen</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <noscript><p class="status err">DocMusik braucht JavaScript.</p></noscript>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------- constants (same values as ~/bin/docmusik-erkennen) ---------- */
+            const AUDD_URL = 'https://api.audd.io/';
+            const AUDD_RETURN = 'apple_music,spotify,deezer';
+            const AUDD_MARKET = 'de';
+            const MAX_UPLOAD = 10 * 1024 * 1024;   // standard endpoint limit (error #400 above it)
+            const SILENCE_DB = -70;                 // loudest sample below this = nothing reached the mic
+            const WAV_RATE = 44100;                 // the format the Mac recorder sends successfully
+            const TIMEOUT_MS = 60000;
+            const HIST_MAX = 1000;
+            const SECS_ALLOWED = [8, 12, 16, 20];
+            // localStorage keys - the token is only ever stored here, on the device that pasted it
+            const K = { token: 'docmusik-audd-token', secs: 'docmusik-sekunden', hist: 'docmusik-verlauf', count: 'docmusik-anfragen' };
+
+            const $ = (id) => document.getElementById(id);
+            const ls = {
+                get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+                del(k) { try { localStorage.removeItem(k); } catch (e) { } }
+            };
+
+            class Fail extends Error {
+                constructor(message, detail) { super(message); this.detail = detail || ''; }
+            }
+
+            /* ---------- formatting ---------- */
+            const pad2 = (n) => String(n).padStart(2, '0');
+            function fmtStamp(ms) {
+                const d = new Date(ms);
+                const wd = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()];
+                return `${wd} ${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()} · ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+            }
+            function fmtRelease(s) {
+                if (!s) return '';
+                const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
+                return m ? `${m[3]}.${m[2]}.${m[1]}` : String(s);
+            }
+            const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : '';
+
+            /* ---------- status line ---------- */
+            function say(text, kind, detail) {
+                const el = $('status');
+                el.className = 'status' + (kind ? ' ' + kind : '');
+                el.textContent = text || '';
+                if (detail) {
+                    const s = document.createElement('small');
+                    s.textContent = detail.length > 180 ? detail.slice(0, 177) + '…' : detail;
+                    el.appendChild(s);
+                }
+            }
+
+            /* ---------- settings: token, duration, request counter ---------- */
+            const getToken = () => (ls.get(K.token) || '').trim();
+            function getSecs() {
+                const n = Number(ls.get(K.secs));
+                return SECS_ALLOWED.includes(n) ? n : 12;
+            }
+            function renderSettings() {
+                const t = getToken();
+                const st = $('tokenState');
+                st.className = 'hint' + (t ? ' ok' : '');
+                st.textContent = t ? `Token ist gespeichert (${t.length} Zeichen). Zum Ersetzen einfach einen neuen einfügen.`
+                    : 'Noch kein Token. Einmalig hier einfügen und speichern.';
+                $('token').placeholder = t ? 'gespeichert' : 'hier einfügen';
+                $('tokenDelete').hidden = !t;
+                $('secs').value = String(getSecs());
+                const n = Number(ls.get(K.count)) || 0;
+                $('count').textContent = `Anfragen von diesem Gerät bisher: ${n}`;
+            }
+            function openSettings(open) {
+                $('settings').hidden = !open;
+                $('gear').setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) renderSettings();
+            }
+            $('gear').addEventListener('click', () => openSettings($('settings').hidden));
+            $('tokenForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const v = $('token').value.trim();
+                $('token').value = '';
+                if (!v) { renderSettings(); return; }
+                if (/\s/.test(v) || v.length < 8) { say('Das sieht nicht wie ein AudD-Token aus – nicht gespeichert.', 'err'); return; }
+                if (!ls.set(K.token, v)) { say('Speichern ging nicht (Browser-Speicher gesperrt?).', 'err'); return; }
+                renderSettings();
+                openSettings(false);   // done once: the big button moves back to the top
+                say('Token gespeichert. Jetzt „Erkennen“ drücken.', 'ok');
+            });
+            $('tokenDelete').addEventListener('click', () => {
+                if (!confirm('AudD-Token von diesem Gerät löschen?')) return;
+                ls.del(K.token);
+                renderSettings();
+                say('Token gelöscht.');
+            });
+            $('secs').addEventListener('change', () => { ls.set(K.secs, $('secs').value); });
+
+            /* ---------- AudD ---------- */
+            function auddError(code, message) {
+                const d = message ? `AudD #${code}: ${message}` : `AudD #${code}`;
+                switch (code) {
+                    case 900: return new Fail('AudD: Token ungültig. Bitte in den Einstellungen neu einfügen.', d);
+                    case 901: return new Fail('AudD: kein Token angekommen bzw. Limit ohne Token erreicht.', d);
+                    case 903: return new Fail('AudD: Token ist gesperrt/deaktiviert. Im Dashboard nachsehen.', d);
+                    case 902: return new Fail('AudD: Kontingent aufgebraucht. Im Dashboard (dashboard.audd.io) Guthaben bzw. Abo prüfen.', d);
+                    case 904: case 905: return new Fail('AudD: diese Funktion ist mit dem Tarif nicht freigeschaltet.', d);
+                    case 300: return new Fail('AudD: Aufnahme zu kurz oder zu leise für einen Fingerabdruck.', d);
+                    case 400: return new Fail('AudD: Datei zu groß (über 10 MB).', d);
+                    case 500: return new Fail('AudD: ungültige Audiodatei.', d);
+                    case 700: case 701: case 702: return new Fail('AudD: keine Datei angekommen.', d);
+                    case 611: return new Fail('AudD: zu viele Anfragen, kurz warten.', d);
+                    case 19: case 31337: return new Fail('AudD: Anfrage blockiert.', d);
+                    default: return new Fail(`AudD-Fehler #${code}.`, d);
+                }
+            }
+
+            async function askAudd(blob, name, token, signal) {
+                if (blob.size > MAX_UPLOAD) throw new Fail(`Aufnahme zu groß für AudD (${(blob.size / 1048576).toFixed(1)} MB, max. 10 MB).`);
+                const form = new FormData();
+                form.append('api_token', token);
+                form.append('return', AUDD_RETURN);
+                form.append('market', AUDD_MARKET);
+                form.append('file', blob, name);
+                ls.set(K.count, String((Number(ls.get(K.count)) || 0) + 1));
+                let res;
+                try {
+                    res = await fetch(AUDD_URL, { method: 'POST', body: form, signal, cache: 'no-store' });
+                } catch (e) {
+                    if (signal.aborted) throw signal.reason instanceof Fail ? signal.reason : new Fail('Abgebrochen.');
+                    throw new Fail('Keine Verbindung zu AudD. Ist das Internet an?', `${e.name}: ${e.message}`);
+                }
+                if (res.status === 429) throw new Fail('AudD: zu viele Anfragen (HTTP 429), kurz warten.');
+                const text = await res.text();
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    throw new Fail(`AudD antwortet unverständlich (HTTP ${res.status}).`, text.slice(0, 200));
+                }
+            }
+
+            function interpret(body) {
+                if (!body || typeof body !== 'object') throw new Fail('AudD-Antwort ist leer.');
+                if (body.status === 'error') {
+                    const err = typeof body.error === 'object' && body.error ? body.error : { error_message: String(body.error || '') };
+                    throw auddError(Number(err.error_code) || 0, err.error_message || '');
+                }
+                if (body.status !== 'success') throw new Fail(`AudD: unerwarteter Status „${body.status}“.`);
+                const r = body.result;
+                if (!r || (Array.isArray(r) && r.length === 0)) return null;
+                return Array.isArray(r) ? r[0] : r;
+            }
+
+            // YouTube: only a search link (opens the YouTube app on the phone) - nothing is ever downloaded
+            const youtubeSearch = (artist, title) =>
+                'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${artist || ''} ${title || ''}`.trim());
+
+            function linksOf(r) {
+                const out = [['YouTube', youtubeSearch(r.artist, r.title)]];
+                const sp = r.spotify && r.spotify.external_urls && r.spotify.external_urls.spotify;
+                if (safeUrl(sp)) out.push(['Spotify', sp]);
+                if (r.apple_music && safeUrl(r.apple_music.url)) out.push(['Apple Music', r.apple_music.url]);
+                if (r.deezer && safeUrl(r.deezer.link)) out.push(['Deezer', r.deezer.link]);
+                if (safeUrl(r.song_link)) out.push(['lis.tn', r.song_link]);
+                return out;
+            }
+
+            /* ---------- audio: MediaRecorder blob -> mono 16-bit WAV ---------- */
+            function pickMime() {
+                if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+                return ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+                    .find((m) => MediaRecorder.isTypeSupported(m)) || '';
+            }
+            function extOf(mime) {
+                if (/mp4|aac/.test(mime)) return 'm4a';
+                if (/ogg/.test(mime)) return 'ogg';
+                return 'webm';
+            }
+
+            function wavBlob(samples, rate) {
+                const n = samples.length;
+                const buf = new ArrayBuffer(44 + n * 2);
+                const v = new DataView(buf);
+                const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+                str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE');
+                str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+                v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+                str(36, 'data'); v.setUint32(40, n * 2, true);
+                for (let i = 0, o = 44; i < n; i++, o += 2) {
+                    const s = Math.max(-1, Math.min(1, samples[i]));
+                    v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+                }
+                return new Blob([buf], { type: 'audio/wav' });
+            }
+
+            // Decodes whatever the recorder produced (webm/opus on Chrome Android), resamples to 44.1 kHz mono and
+            // normalises the peak to about -1 dBFS (at most +26 dB), so a quiet room recording still gives AudD a full signal.
+            async function toWav(blob) {
+                const ac = new OfflineAudioContext(1, 1, WAV_RATE);
+                const audio = await ac.decodeAudioData(await blob.arrayBuffer());
+                const n = audio.length;
+                const mono = new Float32Array(n);
+                for (let c = 0; c < audio.numberOfChannels; c++) {
+                    const ch = audio.getChannelData(c);
+                    for (let i = 0; i < n; i++) mono[i] += ch[i] / audio.numberOfChannels;
+                }
+                let peak = 0;
+                for (let i = 0; i < n; i++) { const a = Math.abs(mono[i]); if (a > peak) peak = a; }
+                const gain = peak > 0 ? Math.min(0.89 / peak, 20) : 1;
+                if (gain !== 1) for (let i = 0; i < n; i++) mono[i] *= gain;
+                return { blob: wavBlob(mono, WAV_RATE), peakDb: peak > 0 ? 20 * Math.log10(peak) : -Infinity, seconds: n / WAV_RATE };
+            }
+
+            /* ---------- the run: listen -> ask -> show ---------- */
+            let run = null;   // { cancel(), phase } while listening or asking
+
+            function setDial(phase, label, sub, progress) {
+                const go = $('go');
+                go.classList.toggle('busy', phase !== 'idle');
+                go.classList.toggle('asking', phase === 'ask');
+                $('goLabel').textContent = label;
+                $('goSub').hidden = !sub;
+                $('goSub').textContent = sub || '';
+                $('prog').setAttribute('stroke-dashoffset', String(100 - Math.max(0, Math.min(1, progress || 0)) * 100));
+                go.setAttribute('aria-label', phase === 'idle' ? 'Erkennen' : 'Abbrechen');
+                $('meter').classList.toggle('on', phase === 'rec');
+                if (phase !== 'rec') $('lvl').style.width = '0';
+            }
+
+            function micMessage(e) {
+                const n = e && e.name;
+                if (n === 'NotAllowedError' || n === 'SecurityError') {
+                    return 'Mikrofon nicht erlaubt. In Chrome: Symbol links neben der Adresse → Berechtigungen → Mikrofon → Zulassen.';
+                }
+                if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'Kein Mikrofon gefunden.';
+                if (n === 'NotReadableError' || n === 'AbortError') return 'Das Mikrofon ist belegt (läuft gerade eine andere App mit Mikrofon?).';
+                return 'Kein Mikrofon bzw. keine Aufnahme möglich.';
+            }
+
+            async function recognise() {
+                const token = getToken();
+                if (!token) {
+                    openSettings(true);
+                    say('Einmalig: AudD-Token in den Einstellungen einfügen und speichern.', 'err');
+                    $('token').focus();
+                    return;
+                }
+                if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    say('Das Mikrofon geht nur über https:// – bitte docalvers.de/docmusik/ öffnen.', 'err');
+                    return;
+                }
+                if (!window.MediaRecorder) { say('Dieser Browser kann nicht aufnehmen (MediaRecorder fehlt).', 'err'); return; }
+
+                const secs = getSecs();
+                const abort = new AbortController();
+                const me = { phase: 'rec', cancel: () => abort.abort(new Fail('Abgebrochen, Aufnahme verworfen.')) };
+                run = me;
+                let stream = null, actx = null, raf = 0, wake = null;
+                const cleanup = () => {
+                    cancelAnimationFrame(raf);
+                    if (stream) stream.getTracks().forEach((t) => t.stop());
+                    if (actx) actx.close().catch(() => { });
+                    stream = null; actx = null;
+                };
+                try {
+                    setDial('rec', String(secs), 'Mikro …', 0);
+                    say('Halte das Smartphone Richtung Lautsprecher.');
+                    try { wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) { wake = null; }
+                    try {
+                        // raw signal: echo cancellation, noise suppression and auto gain would eat the music
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
+                        });
+                    } catch (e) {
+                        throw new Fail(micMessage(e), `${e.name}: ${e.message}`);
+                    }
+                    if (abort.signal.aborted) throw abort.signal.reason;
+
+                    // level meter (AnalyserNode is pulled by Chrome without being connected to the speakers)
+                    let analyser = null, buf = null;
+                    try {
+                        actx = new AudioContext();
+                        if (actx.state === 'suspended') await actx.resume();
+                        analyser = actx.createAnalyser();
+                        analyser.fftSize = 2048;
+                        actx.createMediaStreamSource(stream).connect(analyser);
+                        buf = new Float32Array(analyser.fftSize);
+                    } catch (e) { analyser = null; }
+
+                    const mime = pickMime();
+                    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 128000 } : undefined);
+                    const chunks = [];
+                    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+                    const stopped = new Promise((resolve, reject) => {
+                        rec.onstop = resolve;
+                        rec.onerror = (e) => reject(new Fail('Die Aufnahme ist abgebrochen.', String(e.error || '')));
+                    });
+                    rec.start();
+                    say('Höre zu …');
+                    const t0 = performance.now();
+                    let loudest = -Infinity;
+
+                    await new Promise((resolve) => {
+                        const finish = () => { if (rec.state !== 'inactive') rec.stop(); resolve(); };
+                        abort.signal.addEventListener('abort', finish, { once: true });
+                        stream.getAudioTracks().forEach((t) => t.addEventListener('ended', finish, { once: true }));
+                        const tick = () => {
+                            const el = (performance.now() - t0) / 1000;
+                            if (analyser) {
+                                analyser.getFloatTimeDomainData(buf);
+                                let sum = 0;
+                                for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+                                const db = 10 * Math.log10(sum / buf.length + 1e-12);
+                                if (db > loudest) loudest = db;
+                                $('lvl').style.width = Math.max(0, Math.min(100, (db + 60) / 60 * 100)) + '%';
+                            }
+                            const left = Math.max(0, Math.ceil(secs - el));
+                            setDial('rec', String(left), 'Sekunden', el / secs);
+                            if (el > 4 && analyser && loudest < -55) say('Sehr leise – näher an den Lautsprecher.');
+                            if (el >= secs) { finish(); return; }
+                            raf = requestAnimationFrame(tick);
+                        };
+                        raf = requestAnimationFrame(tick);
+                    });
+                    await stopped;
+                    cleanup();
+                    if (abort.signal.aborted) throw abort.signal.reason;
+
+                    const raw = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
+                    if (raw.size < 1000) throw new Fail('Kein Ton aufgenommen.');
+
+                    let upload = raw, name = 'aufnahme.' + extOf(raw.type);
+                    try {
+                        const w = await toWav(raw);
+                        if (w.peakDb < SILENCE_DB) {
+                            throw new Fail('Die Aufnahme ist stumm – am Mikrofon kommt nichts an. Nichts an AudD geschickt (spart Kontingent).');
+                        }
+                        upload = w.blob; name = 'aufnahme.wav';
+                    } catch (e) {
+                        if (e instanceof Fail) throw e;
+                        // the recorder's own format still goes out; AudD reads most audio formats
+                        console.warn('DocMusik: WAV conversion failed, sending the recorder format', e);
+                    }
+
+                    me.phase = 'ask';
+                    setDial('ask', 'Frage AudD …', '', 1);
+                    say('');
+                    const timer = setTimeout(() => abort.abort(new Fail('AudD antwortet nicht (60 s). Später noch einmal versuchen.')), TIMEOUT_MS);
+                    let body;
+                    try { body = await askAudd(upload, name, token, abort.signal); } finally { clearTimeout(timer); }
+                    const r = interpret(body);
+                    if (!r) {
+                        say('Nichts erkannt. Tipp: näher an den Lautsprecher, lauter, oder in den Einstellungen länger zuhören.', 'err');
+                        return;
+                    }
+                    const entry = toEntry(r);
+                    addHistory(entry);
+                    showResult(entry);
+                    say('');
+                } catch (e) {
+                    if (e instanceof Fail) say(e.message, 'err', e.detail);
+                    else { console.error(e); say('Unerwarteter Fehler.', 'err', String(e && e.message || e)); }
+                } finally {
+                    cleanup();
+                    if (wake) wake.release().catch(() => { });
+                    if (run === me) run = null;
+                    setDial('idle', 'Erkennen', '', 0);
+                    if (!$('settings').hidden) renderSettings();   // request counter
+                }
+            }
+
+            $('go').addEventListener('click', () => {
+                if (run) { run.cancel(); return; }
+                recognise();
+            });
+
+            /* ---------- result + history ---------- */
+            function toEntry(r) {
+                return {
+                    t: Date.now(),
+                    title: String(r.title || ''), artist: String(r.artist || ''), album: String(r.album || ''),
+                    release: String(r.release_date || ''), label: String(r.label || ''), timecode: String(r.timecode || ''),
+                    links: linksOf(r)
+                };
+            }
+
+            function linkEl(name, url, cls) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.textContent = name;
+                if (cls) a.className = cls;
+                return a;
+            }
+
+            function showResult(e) {
+                $('rTitle').textContent = e.title || '(ohne Titel)';
+                $('rArtist').textContent = e.artist;
+                const dl = $('rFacts');
+                dl.textContent = '';
+                [['Album', e.album], ['Erschienen', fmtRelease(e.release)], ['Label', e.label], ['Stelle im Song', e.timecode]]
+                    .filter(([, v]) => v)
+                    .forEach(([k, v]) => {
+                        const dt = document.createElement('dt'); dt.textContent = k;
+                        const dd = document.createElement('dd'); dd.textContent = v;
+                        dl.append(dt, dd);
+                    });
+                const box = $('rLinks');
+                box.textContent = '';
+                e.links.forEach(([n, u]) => box.appendChild(linkEl(n, u, n === 'YouTube' ? 'yt' : '')));
+                $('result').hidden = false;
+                $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function loadHistory() {
+                try {
+                    const h = JSON.parse(ls.get(K.hist) || '[]');
+                    return Array.isArray(h) ? h.filter((x) => x && typeof x === 'object') : [];
+                } catch (e) { return []; }
+            }
+
+            function addHistory(e) {
+                const h = loadHistory();
+                h.unshift(e);   // newest first
+                if (h.length > HIST_MAX) h.length = HIST_MAX;
+                if (!ls.set(K.hist, JSON.stringify(h))) say('Verlauf konnte nicht gespeichert werden.', 'err');
+                renderHistory();
+            }
+
+            function renderHistory() {
+                const h = loadHistory();
+                const ol = $('hist');
+                ol.textContent = '';
+                h.forEach((e) => {
+                    const li = document.createElement('li');
+                    const when = document.createElement('div');
+                    when.className = 'when';
+                    when.textContent = fmtStamp(Number(e.t) || 0);
+                    const song = document.createElement('div');
+                    song.className = 'song';
+                    const b = document.createElement('b');
+                    b.textContent = e.title || '(ohne Titel)';
+                    song.appendChild(b);
+                    if (e.artist) song.append(' – ' + e.artist);
+                    const hl = document.createElement('div');
+                    hl.className = 'hl';
+                    (Array.isArray(e.links) ? e.links : []).forEach((l) => {
+                        if (Array.isArray(l) && safeUrl(l[1])) hl.appendChild(linkEl(String(l[0]), l[1]));
+                    });
+                    li.append(when, song, hl);
+                    ol.appendChild(li);
+                });
+                $('histEmpty').hidden = h.length > 0;
+                $('histClear').hidden = h.length === 0;
+            }
+
+            $('histClear').addEventListener('click', () => {
+                if (!confirm('Den ganzen Verlauf auf diesem Gerät löschen?')) return;
+                ls.del(K.hist);
+                renderHistory();
+            });
+
+            /* ---------- start ---------- */
+            renderHistory();
+            renderSettings();
+            if (!getToken()) {
+                openSettings(true);
+                say('Einmalig: AudD-Token in den Einstellungen einfügen und speichern.');
+            }
+        })();
+    </script>
+</body>
+
+</html>
