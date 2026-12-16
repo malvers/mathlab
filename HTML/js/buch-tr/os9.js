@@ -23,6 +23,17 @@ window.BuchTR && BuchTR.add('os9', {
         // rwdreieckos9 (Gegenkathete / Ankathete = karşı / komşu dik kenar; 'Gegeben' as gy6 and trigonometrie, 'Winkel $\\alpha$' is in geometrie)
         'Gegeben': 'Verilen', 'Rechtwinkliges Dreieck mit dem rechten Winkel bei C': "Dik açısı C'de olan dik üçgen",
         'Die Kathete $a$ muss kürzer sein als die Hypotenuse $c$.': '$a$ dik kenarı $c$ hipotenüsünden kısa olmalıdır.',
+        // steigungos9 (Steigung in Prozent = yüzde eğim, Steigungswinkel = eğim açısı; the percent sign moves in front by the engine)
+        'Steigung in Prozent': 'Yüzde eğim', '100 m waagerecht': '100 m yatay',
+        '100 % sind genau $45^\\circ$: Es geht so weit hoch wie nach vorn.': "%100 tam olarak $45^\\circ$'dir: Öne doğru ne kadar gidilirse yukarı da o kadar çıkılır.",
+        'Mehr als 100 % ist steiler als $45^\\circ$, das gibt es nur bei Treppen und Bergbahnen.': "%100'ün üzerindeki bir eğim $45^\\circ$'yi aşar; bu yalnızca merdivenlerde ve dağ trenlerinde olur.",
+        'Die Prozentzahl wächst nicht im gleichen Maß wie der Winkel: Doppelte Prozent sind nicht doppelter Winkel.':
+            'Yüzde, açıyla aynı ölçüde büyümez: Yüzdeyi iki katına çıkarmak açıyı iki katına çıkarmaz.',
+        // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
+        'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
+        'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
+        'Die Höhe teilt den Giebel in zwei gleiche rechtwinklige Dreiecke. Dachüberstände sind hier nicht mitgerechnet.':
+            'Yükseklik ev alnını iki eş dik üçgene ayırır. Saçak taşmaları burada hesaba katılmamıştır.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -38,6 +49,8 @@ window.BuchTR && BuchTR.add('os9', {
         ['Gleich: Nach der Umkehrung des Satzes von Pythagoras hat das Dreieck bei $C$ einen rechten Winkel.',
             "Eşit: Pisagor teoreminin karşıtına göre üçgenin $C$ köşesindeki açı dik açıdır."],
         ['Ganze Zahlen mit $a^2 + b^2 = c^2$ heißen pythagoreische Zahlentripel.', '$a^2 + b^2 = c^2$ eşitliğini sağlayan doğal sayılara Pisagor üçlüleri denir.'],
+        // steigungos9
+        ['Steigungswinkel: $', 'Eğim açısı: $'],
         // rwdreieckos9
         ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
             "$\\alpha$'nın karşı dik kenarı $a$, komşu dik kenarı $b$, hipotenüs $c$'dir. Hesap makinesi DEG modundadır."],
@@ -47,6 +60,11 @@ window.BuchTR && BuchTR.add('os9', {
         // book tr-18 mathe9-tr:
         // umkehros9: the triangle's label and the angle at C, in Turkish word order
         [/^Dreieck mit den Seiten (\d+), (\d+) und (\d+)$/, 'Kenarları $1, $2 ve $3 olan üçgen'],
+        // steigungos9: the sentence under the picture and the label of the triangle (the engine then writes %12)
+        [/\$(\d+)\\,\\%\$ Steigung: auf 100 m waagerecht (\d+) m höher, also /, (m, p, h) => '$' + p + '\\,\\%$ eğim: 100 m yatayda ' + h + ' m yükselme, yani '],
+        [/^Steigungsdreieck einer Straße mit (\d+) Prozent Steigung$/, (m, p) => '%' + p + ' eğimli bir yolun eğim üçgeni'],
+        // dachos9
+        [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Eğimi $1 derece olan bir beşik çatının kesiti'],
         [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
             (m, k, w) => "Eşit değil: $C$'deki açı $90^\\circ$'den " + (k === 'kleiner' ? 'küçüktür' : 'büyüktür') + ', yaklaşık $' + w + '$.'],
     ]
