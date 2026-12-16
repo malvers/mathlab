@@ -33,6 +33,14 @@ window.BuchTR && BuchTR.add('os9', {
         'Radius gegeben': 'Yarıçap verilmiş', 'Volumen gegeben': 'Hacim verilmiş', 'Volumen $V$': 'Hacim $V$',
         'Radius': 'Yarıçap', 'Oberfläche': 'Yüzey alanı', 'Volumen': 'Hacim', 'Zylinder darum': 'Çevresindeki silindir',
         'Eine Kugel in einem Zylinder, der genau um sie passt': 'Çevresine tam oturan bir silindirin içinde bir küre',
+        // turmos9 (Halbkugel = yarım küre; 'Zylinder', 'Kegel', 'Körper' as in gleichungen.js and trigonometrie.js, which this page does not load)
+        'Turm: Zylinder + Kegel': 'Kule: silindir + koni', 'Silo: Zylinder + Halbkugel': 'Silo: silindir + yarım küre', 'Körper': 'Cisim',
+        'Höhe des Zylinders $h$': 'Silindirin yüksekliği $h$', 'Höhe des Kegels $h_K$': 'Koninin yüksekliği $h_K$',
+        'Zylinder': 'Silindir', 'Kegel': 'Koni', 'Halbkugel': 'Yarım küre', 'Mantellinie': 'Ana doğru',
+        'Turm aus einem Zylinder mit einem Kegeldach': 'Silindir ve koni biçimli bir çatıdan oluşan kule',
+        'Silo aus einem Zylinder mit einer Halbkugel als Dach': 'Silindir ve çatı olarak bir yarım küreden oluşan silo',
+        'Zur Oberfläche gehören nur die Außenflächen: Der Deckkreis des Zylinders liegt innen und zählt nicht mit.':
+            'Yüzey alanına yalnızca dış yüzeyler girer: Silindirin üst tabanı içeride kalır ve hesaba katılmaz.',
         // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
         'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
         'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
@@ -59,6 +67,8 @@ window.BuchTR && BuchTR.add('os9', {
         ['$O = 4\\pi r^2', '$A = 4\\pi r^2'], ['$V_Z = \\pi r^2', '$V_S = \\pi r^2'],
         ['Die Kugel füllt immer genau $\\tfrac{2}{3}$ des Zylinders, der um sie passt. Das hat Archimedes entdeckt.',
             "Küre, çevresine oturan silindirin her zaman tam $\\tfrac{2}{3}$'sini doldurur. Bunu Arşimet keşfetti."],
+        // turmos9 (cylinder V_S, hemisphere V_Y, the base area G as in the Turkish pages)
+        ['V_Z = \\pi r^2 h', 'V_S = \\pi r^2 h'], ['V_H = \\tfrac{2}{3}', 'V_Y = \\tfrac{2}{3}'], ['A_G + 2\\pi r h', 'G + 2\\pi r h'],
         // rwdreieckos9
         ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
             "$\\alpha$'nın karşı dik kenarı $a$, komşu dik kenarı $b$, hipotenüs $c$'dir. Hesap makinesi DEG modundadır."],
@@ -71,6 +81,8 @@ window.BuchTR && BuchTR.add('os9', {
         // steigungos9: the sentence under the picture and the label of the triangle (the engine then writes %12)
         [/\$(\d+)\\,\\%\$ Steigung: auf 100 m waagerecht (\d+) m höher, also /, (m, p, h) => '$' + p + '\\,\\%$ eğim: 100 m yatayda ' + h + ' m yükselme, yani '],
         [/^Steigungsdreieck einer Straße mit (\d+) Prozent Steigung$/, (m, p) => '%' + p + ' eğimli bir yolun eğim üçgeni'],
+        // turmos9: the bold sums of the table (a word cannot start with <b>)
+        [/<td><b>(Volumen|Oberfläche)<\/b><\/td>/g, (m, w) => '<td><b>' + (w === 'Volumen' ? 'Hacim' : 'Yüzey alanı') + '</b></td>'],
         // dachos9
         [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Eğimi $1 derece olan bir beşik çatının kesiti'],
         [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
