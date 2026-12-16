@@ -20,6 +20,9 @@ window.BuchTR && BuchTR.add('os9', {
         'Seite $a$': 'Kenar $a$', 'Seite $b$': 'Kenar $b$', 'Seite $c$': 'Kenar $c$',
         'Kein Dreieck möglich': 'Üçgen oluşmaz', 'Aus diesen Seiten entsteht kein Dreieck.': 'Bu kenarlarla üçgen oluşmaz.',
         'Zwei Seiten zusammen müssen länger sein als die dritte.': 'Herhangi iki kenarın toplamı üçüncü kenardan uzun olmalıdır.',
+        // rwdreieckos9 (Gegenkathete / Ankathete = karşı / komşu dik kenar; 'Gegeben' as gy6 and trigonometrie, 'Winkel $\\alpha$' is in geometrie)
+        'Gegeben': 'Verilen', 'Rechtwinkliges Dreieck mit dem rechten Winkel bei C': "Dik açısı C'de olan dik üçgen",
+        'Die Kathete $a$ muss kürzer sein als die Hypotenuse $c$.': '$a$ dik kenarı $c$ hipotenüsünden kısa olmalıdır.',
     },
     phrase: [
         // tr0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -35,6 +38,9 @@ window.BuchTR && BuchTR.add('os9', {
         ['Gleich: Nach der Umkehrung des Satzes von Pythagoras hat das Dreieck bei $C$ einen rechten Winkel.',
             "Eşit: Pisagor teoreminin karşıtına göre üçgenin $C$ köşesindeki açı dik açıdır."],
         ['Ganze Zahlen mit $a^2 + b^2 = c^2$ heißen pythagoreische Zahlentripel.', '$a^2 + b^2 = c^2$ eşitliğini sağlayan doğal sayılara Pisagor üçlüleri denir.'],
+        // rwdreieckos9
+        ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
+            "$\\alpha$'nın karşı dik kenarı $a$, komşu dik kenarı $b$, hipotenüs $c$'dir. Hesap makinesi DEG modundadır."],
     ],
     rule: [
         // tr0: notation of the module, for every book
