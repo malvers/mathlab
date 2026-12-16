@@ -957,3 +957,26 @@ Hazırlığı · Almanca kitabın Türkçe baskısı; 2021/22 ile 2024/25 arası
 Vergleichsarbeit sınavlarının soru tiplerine göre.“ / „Tüm metinler, sorular ve şekiller özgün içeriktir. Orijinal sınavlar burada yer
 almaz.“ **pruefung tr0** (`js/buch-tr/pruefung.js`): the data-teile words of beverteilung (A kısmı, Analiz, Geometri ya da cebir,
 Olasılık, Soru 1–3) and the buttons of pruefungsuhr (Başlat by a rule, Duraklat, Sıfırla).
+
+Decided in the Abitur chapters (tr-24); the figures (inline SVG) carry the same letters and words, replaced label by label:
+
+| German | Turkish |
+|---|---|
+| Hochpunkt $H$ · Tiefpunkt $T$ · Wendepunkt $W$ | $T$ · $D$ · $B$ (tr-2), also in the SVG labels; a given point named $T(4 \mid -3)$ that turns out to be a minimum is $D(4, -3)$, the maximum it implies $T(0, 1)$ |
+| Spitze $S$ · Schnittpunkt $S$ · Schwerpunkt | tepe köşesi $K$ ($ABCDK$, $BCK$) · kesişim noktası $K$ · ağırlık merkezi |
+| Oberfläche $O(a)$ · Flächeneinheiten FE · Mengeneinheiten ME | yüzey alanı $A(a)$ (also the axis label) · birim kare · birim |
+| Halbwertszeit $T$ | yarı ömür $T_{1/2}$ (tr-20) |
+| Polynomdivision $(\ldots) : (x - 1)$ | $(\ldots) \div (x - 1)$ |
+| Einheitsmatrix $E$, $(E - A \mid E)$ | birim matris $I$, $(I - A \,\|\, I)$ (tr-5); $\operatorname{Var}(X)$ → $V(X)$ |
+| $R_i$, $Z_i$, $E_i$ · $M_{RZ}$, $M_{ZE}$, $M_{RE}$ · $re_{22}$ · $\vec k_v$, $\vec k_R$ | $H_i$, $A_i$, $S_i$ · $M_{HA}$, $M_{AS}$, $M_{HS}$ · $hs_{22}$ · $\vec k_d$, $\vec k_H$ (tr-5); product vector $\vec p$ |
+| Ablehnungsbereich $\overline{A} = \{0;\,\dots;\,39\}$ · Annahmebereich $A$ | ret bölgesi $R = \{0, \ldots, 39\}$ (tr-3) · kabul bölgesi (no letter) |
+| $P(X \leq 39 \mid p = 0{,}25)$ | “$p = 0{,}25$ için $P(X \leq 39)$” (no bar in the page text) |
+| Schüler $S$ / Grillstand $G$ | öğrenci $\text{Ö}$ (written `\text{Ö}` like `\text{Ç}`) / mangal standı $M$ |
+| App $E$ / Retoure $R$ | uygulama $U$ / geri gönderildi $G$ |
+| Maß $M$ / dicht $D$ / Funktion $F$ | boyutlar uygun $B$ / sızdırmaz $S$ / fonksiyon uygun $F$ |
+| rote / blaue Kugel $R$ / $B$ · Zulieferer $Z_i$ · schadhaft $S$ | kırmızı / mavi top $K$ / $M$ · tedarikçi $T_i$ · kusurlu $K$ (tr-4) |
+| Losbude · Los · Glücksrad · Einsatz · Auszahlung | piyango standı · bilet · çarkıfelek · oyun bedeli · ödeme (tr-2) |
+| Walmdach · Walmdreieck · First · Traufe · Pultdach · Gerätehaus · Zeltdach · Musikpavillon | kırma çatı · kırma üçgeni · mahya · saçak · tek eğimli çatı · bahçe kulübesi · çadır çatı · müzik köşkü |
+| Akku-Handleuchte · Akkuzelle · Ladezyklus · Bakterienkultur · Radon (Bq je m³) | şarjlı el feneri · pil hücresi · şarj döngüsü · bakteri kültürü · radon (metreküp başına Bq) |
+| Reinschriftbogen · 6 Uhr | temize çekme kâğıdı · saat 6 |
+| people | none in the Abitur chapters |
