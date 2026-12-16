@@ -56,6 +56,13 @@ window.BuchTR && BuchTR.add('os9', {
         'Quotienten benachbarter Fibonacci-Zahlen nähern sich der Zahl 1,618': 'Ardışık Fibonacci sayılarının bölümleri 1,618 sayısına yaklaşır',
         'Jede Zahl ist die Summe der beiden davor. Die Quotienten springen abwechselnd über und unter die grüne Linie $\\Phi \\approx 1{,}618$ und kommen ihr immer näher.':
             "Her sayı kendinden önceki iki sayının toplamıdır. Bölümler sırayla yeşil $\\Phi \\approx 1{,}618$ çizgisinin üstüne ve altına atlar ve ona gittikçe yaklaşır.",
+        // spannweiteos9 (Spannweite = açıklık, Zentralwert = ortanca, Ausreißer = aykırı değer; 'Spannweite', 'Mittelwert', 'Ausreißer weg',
+        // 'Streuung von B' are words of daten.js, which this page loads)
+        'Ausreißer zu A (5,8 m)': "A'ya aykırı değer ekle (5,8 m)", 'GRUPPE A': 'GRUP A', 'GRUPPE B': 'GRUP B',
+        'Weitsprungweiten zweier Gruppen mit Mittelwert und Spannweite': 'İki grubun uzun atlama uzaklıkları, ortalama ve açıklıkla birlikte',
+        'kleinster Wert': 'En küçük değer', 'größter Wert': 'En büyük değer', 'Zentralwert': 'Ortanca',
+        'Weiße Linie: Mittelwert. Die Klammer unter den Punkten reicht vom kleinsten bis zum größten Wert, ihre Länge ist die Spannweite. Ausgedachte Werte.':
+            'Beyaz çizgi: ortalama. Noktaların altındaki ayraç en küçük değerden en büyük değere kadar uzanır; uzunluğu açıklıktır. Uydurma değerler.',
         // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
         'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
         'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
