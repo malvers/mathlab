@@ -13,6 +13,13 @@
 window.BuchTR && BuchTR.add('pruefung', {
     word: {
         // tr0: the helpers of the module (outside every widget; check.mjs pruefung/*)
+        // beverteilung: the labels of data-teile in the overview and rehearsal chapters (kept German in the pages, the
+        // skeleton stays the same as in the German book); an exam task is a "soru", a part of the exam a "kısım"
+        'Teil A': 'A kısmı', 'Analysis': 'Analiz', 'Geometrie oder Algebra': 'Geometri ya da cebir', 'Stochastik': 'Olasılık',
+        'Aufgabe 1': 'Soru 1', 'Aufgabe 2': 'Soru 2', 'Aufgabe 3': 'Soru 3',
+        // pruefungsuhr: "Zurück" sets the clock back here (the shared word of js/buch-tr.js says "Geri al"; only the overview
+        // and rehearsal pages load this module, none of them an undo widget); "Start" is a rule below (gy7 has 'Başlangıç')
+        'Pause': 'Duraklat', 'Zurück': 'Sıfırla',
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -23,6 +30,8 @@ window.BuchTR && BuchTR.add('pruefung', {
     ],
     rule: [
         // tr0: notation of the module, for every book
+        // pruefungsuhr: the start button, in its markup and when the clock stops (go.textContent = 'Start')
+        [/(^|>)Start(?=<|$)/g, '$1Başlat'],
         // book tr-24 pruefung-tr (Abitur: start page, abi-*):
         // book tr-24b pruefung-tr (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
