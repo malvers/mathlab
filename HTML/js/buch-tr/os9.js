@@ -41,6 +41,13 @@ window.BuchTR && BuchTR.add('os9', {
         'Silo aus einem Zylinder mit einer Halbkugel als Dach': 'Silindir ve çatı olarak bir yarım küreden oluşan silo',
         'Zur Oberfläche gehören nur die Außenflächen: Der Deckkreis des Zylinders liegt innen und zählt nicht mit.':
             'Yüzey alanına yalnızca dış yüzeyler girer: Silindirin üst tabanı içeride kalır ve hesaba katılmaz.',
+        // parabelos9 (Normalparabel = temel parabol, Scheitelpunkt S = tepe noktası T; the vertex form y = (x - r)^2 + k with T(r, k):
+        // the slider keeps its value d = -r; the normal form y = x^2 + px + q is the genel biçim x^2 + bx + c, '$p$' / '$q$' as komplex.js;
+        // 'Streckfaktor $a$' as funktionen.js; 'Verschiebung $c$' is a rule below, analysis.js has a lower-case word for it)
+        'Form': 'Biçim', '$y = (x + d)^2 + e$': '$y = (x - r)^2 + k$', '$y = x^2 + p x + q$': '$y = x^2 + b x + c$',
+        'Streckfaktor $a$': 'Uzatma çarpanı $a$', '$d$ (nach links, wenn positiv)': '$d = -r$ (pozitifse sola)',
+        '$e$ (nach oben, wenn positiv)': '$k$ (pozitifse yukarı)', '$p$': '$b$', '$q$': '$c$',
+        'Graph einer quadratischen Funktion mit Scheitelpunkt': 'Tepe noktasıyla ikinci dereceden bir fonksiyonun grafiği',
         // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
         'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
         'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
@@ -69,6 +76,11 @@ window.BuchTR && BuchTR.add('os9', {
             "Küre, çevresine oturan silindirin her zaman tam $\\tfrac{2}{3}$'sini doldurur. Bunu Arşimet keşfetti."],
         // turmos9 (cylinder V_S, hemisphere V_Y, the base area G as in the Turkish pages)
         ['V_Z = \\pi r^2 h', 'V_S = \\pi r^2 h'], ['V_H = \\tfrac{2}{3}', 'V_Y = \\tfrac{2}{3}'], ['A_G + 2\\pi r h', 'G + 2\\pi r h'],
+        // parabelos9
+        ['$: Für $a = 0$ ist der Graph keine Parabel mehr, sondern eine waagerechte Gerade.', '$: $a = 0$ için grafik artık bir parabol değil, yatay bir doğrudur.'],
+        ['$ · Scheitelpunkt $S(', '$ · Tepe noktası $T('], [')$ (weiß)', ')$ (beyaz)'], ['Quadratische Ergänzung: $', 'Tam kareye tamamlama: $'],
+        ['Nullstellen (türkis): ', 'Kökler (turkuaz): '], ['genau eine, $x_0 = ', 'tam bir tane, $x_0 = '],
+        ['keine, die Parabel trifft die x-Achse nicht', 'yok, parabol x eksenini kesmiyor'],
         // rwdreieckos9
         ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
             "$\\alpha$'nın karşı dik kenarı $a$, komşu dik kenarı $b$, hipotenüs $c$'dir. Hesap makinesi DEG modundadır."],
@@ -83,6 +95,15 @@ window.BuchTR && BuchTR.add('os9', {
         [/^Steigungsdreieck einer Straße mit (\d+) Prozent Steigung$/, (m, p) => '%' + p + ' eğimli bir yolun eğim üçgeni'],
         // turmos9: the bold sums of the table (a word cannot start with <b>)
         [/<td><b>(Volumen|Oberfläche)<\/b><\/td>/g, (m, w) => '<td><b>' + (w === 'Volumen' ? 'Hacim' : 'Yüzey alanı') + '</b></td>'],
+        // parabelos9: the slider of c (analysis.js has 'Verschiebung $c$' as a lower-case word), opening and form, range and monotony
+        [/>Verschiebung \$c\$<\/label>/, () => '>Öteleme $c$</label>'],
+        [/Die Parabel ist nach (oben|unten) geöffnet und (so weit wie die Normalparabel|enger als die Normalparabel \(gestreckt\)|weiter als die Normalparabel \(gestaucht\))\. Der Scheitelpunkt ist ein <b>(Minimum|Maximum)<\/b>\./,
+            (m, o, f, x) => 'Parabolün kolları ' + (o === 'oben' ? 'yukarı' : 'aşağı') + ' doğrudur; parabol ' +
+                (f[0] === 's' ? 'temel parabol kadar geniştir' : f[0] === 'e' ? 'temel parabolden daha dardır (uzatılmış)' : 'temel parabolden daha geniştir (daraltılmış)') +
+                '. Tepe noktası bir <b>' + (x === 'Minimum' ? 'minimum' : 'maksimum') + '</b> noktasıdır.'],
+        [/Wertebereich: \$y (\\geq|\\leq) ([^$]*)\$\. (Fallend|Steigend) für \$x &lt; ([^$]*)\$, (?:steigend|fallend) für \$x &gt; ([^$]*)\$\./,
+            (m, rel, v, d, x1, x2) => 'Görüntü kümesi: $y ' + rel + ' ' + v + '$. $x &lt; ' + x1 + '$ için ' + (d === 'Fallend' ? 'azalan' : 'artan') +
+                ', $x &gt; ' + x2 + '$ için ' + (d === 'Fallend' ? 'artan' : 'azalan') + '.'],
         // dachos9
         [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Eğimi $1 derece olan bir beşik çatının kesiti'],
         [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
