@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <!-- DocMusik - which song is playing right now? The phone twin of ~/bin/docmusik-erkennen (Doc, 16.12.2026: "dann brauchen
      wir das unbedingt auf dem Phone").
-     Tap "Erkennen": ~12 s from the microphone (getUserMedia + MediaRecorder), turned into a mono 44.1 kHz WAV (WebAudio),
-     sent straight from the browser to https://api.audd.io/ (AudD answers with CORS "*"). Shows title, artist, album, release
-     date and links (YouTube search, Spotify, Apple Music, Deezer, lis.tn) and keeps every hit in this device's history.
+     Tap "Erkennen": ~12 s from the microphone (getUserMedia + MediaRecorder). The recorder's own file (webm/opus on
+     Chrome) is sent as is - the browser keeps the timing, no JS resampling, ~5x smaller than WAV on mobile data. ?wav in
+     the URL sends a mono 44.1 kHz WAV instead (for an A/B test). It goes straight from the browser to https://api.audd.io/
+     (AudD answers with CORS "*"). Shows title, artist, album, release date and links (YouTube search, Spotify, Apple
+     Music, Deezer, lis.tn) and keeps every hit in this device's history.
+     Diagnostics after every attempt: "Letzte Aufnahme anhören" plays exactly the bytes that were sent, and a line shows
+     the decoded length vs. the stopwatch, the mic rate, the peak level and whether the mic filters are really off.
      The AudD token is NOT in this file and never in the repo: it is pasted once into the settings on the phone and lives
-     only in that browser's localStorage (key docmusik-audd-token). Nothing is ever downloaded from YouTube - only a search
+     only in that browser's localStorage (key docmusik-audd-token). Its field is a plain text input masked by CSS, not
+     type=password and not in a <form>, so Chrome's password manager never offers to save it (Doc, 16.12.2026).
+     Nothing is ever downloaded from YouTube - only a search
      link. Colours from svp-tokens.css (scheme key svp-theme like all of Doc's pages); Orbitron for headings, Arial to read. -->
 <html lang="de">
 
@@ -133,12 +139,19 @@
         input, select { font: inherit; font-size: 18px; color: var(--text); background: var(--input-bg);
                         border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 48px; }
         input { flex: 1; min-width: 0; }
+        /* the token field is type=text (no password manager); the dots come from CSS */
+        input.masked { -webkit-text-security: disc; }
         .btn { font-weight: 700; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 0; background: var(--orange);
                color: var(--on-orange); }
         .btn.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 400; }
         .hint { color: var(--muted); font-size: 16px; margin-top: 8px; }
         .hint.ok { color: var(--phi); }
         .row-end { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+        /* ---------- diagnostics of the last recording ---------- */
+        .diag { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; text-align: center; }
+        .diag-text { font-size: 16px; color: var(--muted); max-width: 34em; }
+        .diag-text .warn { display: block; color: var(--alarm); }
     </style>
 </head>
 
@@ -155,12 +168,13 @@
 
         <section class="card settings" id="settings" hidden>
             <h2>Einstellungen</h2>
-            <label for="token">AudD-Token</label>
-            <form class="field" id="tokenForm" autocomplete="off">
-                <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-                    inputmode="text" aria-describedby="tokenState">
-                <button type="submit" class="btn">Speichern</button>
-            </form>
+            <label for="auddKey">AudD-Token</label>
+            <!-- no <form>, no type=password: otherwise Chrome / Google Password Manager offers to save it as a password -->
+            <div class="field">
+                <input id="auddKey" class="masked" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+                    spellcheck="false" inputmode="text" enterkeyhint="done" aria-describedby="tokenState">
+                <button type="button" class="btn" id="tokenSave">Speichern</button>
+            </div>
             <p class="hint" id="tokenState"></p>
             <p class="hint">Der Token bleibt nur auf diesem Gerät (Browser-Speicher). Er steht nirgends im Code.
                 Token und Kontostand: <a href="https://dashboard.audd.io" target="_blank" rel="noopener">dashboard.audd.io</a></p>
@@ -192,6 +206,11 @@
                 </button>
                 <div class="meter" id="meter" aria-hidden="true"><i id="lvl"></i></div>
                 <p class="status" id="status" role="status" aria-live="polite"></p>
+                <div class="diag" id="diag" hidden>
+                    <p class="diag-text" id="diagText"></p>
+                    <button type="button" class="btn quiet" id="playBtn">Letzte Aufnahme anhören</button>
+                    <audio id="lastAudio" preload="auto" hidden></audio>
+                </div>
             </div>
 
             <section class="card result" id="result" hidden>
@@ -226,6 +245,8 @@
             const MAX_UPLOAD = 10 * 1024 * 1024;   // standard endpoint limit (error #400 above it)
             const SILENCE_DB = -70;                 // loudest sample below this = nothing reached the mic
             const WAV_RATE = 44100;                 // the format the Mac recorder sends successfully
+            const SEND_WAV = /[?&]wav\b/.test(location.search);   // A/B switch: send WAV instead of the recorder's file
+            const DRIFT_MAX = 0.05;                 // decoded length vs. stopwatch: more than 5 % off = lost audio / wrong speed
             const TIMEOUT_MS = 60000;
             const HIST_MAX = 1000;
             const SECS_ALLOWED = [8, 12, 16, 20];
@@ -281,7 +302,7 @@
                 st.className = 'hint' + (t ? ' ok' : '');
                 st.textContent = t ? `Token ist gespeichert (${t.length} Zeichen). Zum Ersetzen einfach einen neuen einfügen.`
                     : 'Noch kein Token. Einmalig hier einfügen und speichern.';
-                $('token').placeholder = t ? 'gespeichert' : 'hier einfügen';
+                $('auddKey').placeholder = t ? 'gespeichert' : 'hier einfügen';
                 $('tokenDelete').hidden = !t;
                 $('secs').value = String(getSecs());
                 const n = Number(ls.get(K.count)) || 0;
@@ -293,16 +314,19 @@
                 if (open) renderSettings();
             }
             $('gear').addEventListener('click', () => openSettings($('settings').hidden));
-            $('tokenForm').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const v = $('token').value.trim();
-                $('token').value = '';
+            function saveToken() {
+                const v = $('auddKey').value.trim();
+                $('auddKey').value = '';
                 if (!v) { renderSettings(); return; }
                 if (/\s/.test(v) || v.length < 8) { say('Das sieht nicht wie ein AudD-Token aus – nicht gespeichert.', 'err'); return; }
                 if (!ls.set(K.token, v)) { say('Speichern ging nicht (Browser-Speicher gesperrt?).', 'err'); return; }
                 renderSettings();
                 openSettings(false);   // done once: the big button moves back to the top
                 say('Token gespeichert. Jetzt „Erkennen“ drücken.', 'ok');
+            }
+            $('tokenSave').addEventListener('click', saveToken);
+            $('auddKey').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); saveToken(); }
             });
             $('tokenDelete').addEventListener('click', () => {
                 if (!confirm('AudD-Token von diesem Gerät löschen?')) return;
@@ -409,9 +433,9 @@
                 return new Blob([buf], { type: 'audio/wav' });
             }
 
-            // Decodes whatever the recorder produced (webm/opus on Chrome Android), resamples to 44.1 kHz mono and
-            // normalises the peak to about -1 dBFS (at most +26 dB), so a quiet room recording still gives AudD a full signal.
-            async function toWav(blob) {
+            // Decodes whatever the recorder produced (webm/opus on Chrome Android) into mono at WAV_RATE. decodeAudioData
+            // resamples to the context rate, so `seconds` is the true length of the sound whatever rate the mic ran at.
+            async function decodeMono(blob) {
                 const ac = new OfflineAudioContext(1, 1, WAV_RATE);
                 const audio = await ac.decodeAudioData(await blob.arrayBuffer());
                 const n = audio.length;
@@ -422,10 +446,73 @@
                 }
                 let peak = 0;
                 for (let i = 0; i < n; i++) { const a = Math.abs(mono[i]); if (a > peak) peak = a; }
-                const gain = peak > 0 ? Math.min(0.89 / peak, 20) : 1;
-                if (gain !== 1) for (let i = 0; i < n; i++) mono[i] *= gain;
-                return { blob: wavBlob(mono, WAV_RATE), peakDb: peak > 0 ? 20 * Math.log10(peak) : -Infinity, seconds: n / WAV_RATE };
+                return { mono, peak, peakDb: peak > 0 ? 20 * Math.log10(peak) : -Infinity, seconds: n / WAV_RATE };
             }
+
+            // Only for ?wav: 44.1 kHz mono WAV, peak normalised to about -1 dBFS (at most +26 dB).
+            function toWav(d) {
+                const gain = d.peak > 0 ? Math.min(0.89 / d.peak, 20) : 1;
+                const out = gain === 1 ? d.mono : d.mono.map((s) => s * gain);
+                return wavBlob(out, WAV_RATE);
+            }
+
+            /* ---------- diagnostics: what exactly went out, and does its length match the stopwatch? ---------- */
+            const fmt1 = (x) => x.toFixed(1).replace('.', ',');
+            function typeLabel(mime) {
+                if (/wav/.test(mime)) return 'WAV';
+                if (/mp4|aac/.test(mime)) return 'MP4/AAC';
+                if (/ogg/.test(mime)) return 'Ogg/Opus';
+                return /opus/.test(mime) ? 'WebM/Opus' : 'WebM';
+            }
+            let lastUrl = '';
+            function hideDiag() {
+                const a = $('lastAudio');
+                a.pause();
+                $('diag').hidden = true;
+            }
+            // d: { blob, seconds, wall, rate, peakDb, sent, filtersOn }
+            function showDiag(d) {
+                const a = $('lastAudio');
+                a.pause();
+                if (lastUrl) URL.revokeObjectURL(lastUrl);
+                lastUrl = URL.createObjectURL(d.blob);
+                a.src = lastUrl;   // exactly the bytes that go (or would go) to AudD
+
+                const lines = [];
+                const len = d.seconds ? `${fmt1(d.seconds)} s` : 'Länge unbekannt';
+                lines.push([`Aufnahme: ${len} bei ${d.rate ? d.rate : '?'} Hz` + (d.wall ? ` (Stoppuhr ${fmt1(d.wall)} s)` : ''), '']);
+                const peak = Number.isFinite(d.peakDb) ? `Spitze ${String(Math.round(d.peakDb)).replace('-', '−')} dB` : 'Spitze ?';
+                const sent = d.sent ? `gesendet: ${typeLabel(d.blob.type)}, ${Math.round(d.blob.size / 1024)} KB` : 'nicht gesendet';
+                const filters = d.filtersOn === null ? '' : (d.filtersOn.length ? '' : ' · Mikro-Filter aus');
+                lines.push([`${peak} · ${sent}${filters}`, '']);
+                if (d.seconds && d.wall > 2 && Math.abs(d.seconds / d.wall - 1) > DRIFT_MAX) {
+                    lines.push([`Achtung: ${fmt1(d.seconds)} s Ton in ${fmt1(d.wall)} s Aufnahmezeit – Tempo bzw. Tonstücke stimmen nicht.`, 'warn']);
+                }
+                if (d.filtersOn && d.filtersOn.length) {
+                    lines.push([`Achtung: Mikro-Filter an (${d.filtersOn.join(', ')}) – die verschlucken Musik.`, 'warn']);
+                }
+                const box = $('diagText');
+                box.textContent = '';
+                lines.forEach(([t, cls]) => {
+                    const s = document.createElement('span');
+                    s.style.display = 'block';
+                    if (cls) s.className = cls;
+                    s.textContent = t;
+                    box.appendChild(s);
+                });
+                $('playBtn').textContent = 'Letzte Aufnahme anhören';
+                $('diag').hidden = false;
+            }
+            (function wirePlayer() {
+                const a = $('lastAudio');
+                const label = () => { $('playBtn').textContent = a.paused ? 'Letzte Aufnahme anhören' : 'Anhören stoppen'; };
+                ['play', 'pause', 'ended', 'emptied'].forEach((t) => a.addEventListener(t, label));
+                $('playBtn').addEventListener('click', () => {
+                    if (!lastUrl) return;
+                    if (!a.paused) { a.pause(); a.load(); return; }   // load() rewinds without seeking (recorder webm has no index)
+                    a.play().catch((e) => say('Abspielen ging nicht.', 'err', `${e.name}: ${e.message}`));
+                });
+            })();
 
             /* ---------- the run: listen -> ask -> show ---------- */
             let run = null;   // { cancel(), phase } while listening or asking
@@ -458,7 +545,7 @@
                 if (!token) {
                     openSettings(true);
                     say('Einmalig: AudD-Token in den Einstellungen einfügen und speichern.', 'err');
-                    $('token').focus();
+                    $('auddKey').focus();
                     return;
                 }
                 if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -479,6 +566,7 @@
                     stream = null; actx = null;
                 };
                 try {
+                    hideDiag();   // never play the last recording into the microphone
                     setDial('rec', String(secs), 'Mikro …', 0);
                     say('Halte das Smartphone Richtung Lautsprecher.');
                     try { wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) { wake = null; }
@@ -503,12 +591,21 @@
                         buf = new Float32Array(analyser.fftSize);
                     } catch (e) { analyser = null; }
 
+                    // what the mic really runs with (Chrome may ignore the constraints) - shown in the diagnostics
+                    const track = stream.getAudioTracks()[0];
+                    const ts = track && track.getSettings ? track.getSettings() : {};
+                    const micRate = ts.sampleRate || (actx ? actx.sampleRate : 0);
+                    const filtersOn = 'echoCancellation' in ts ? [['echoCancellation', 'Echo'], ['noiseSuppression', 'Rauschfilter'],
+                        ['autoGainControl', 'Pegelautomatik']].filter(([k]) => ts[k] === true).map(([, n]) => n) : null;
+
                     const mime = pickMime();
                     const rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 128000 } : undefined);
                     const chunks = [];
                     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+                    let tStart = 0, tStop = 0;   // stopwatch for the speed check
+                    rec.onstart = () => { tStart = performance.now(); };
                     const stopped = new Promise((resolve, reject) => {
-                        rec.onstop = resolve;
+                        rec.onstop = () => { tStop = performance.now(); resolve(); };
                         rec.onerror = (e) => reject(new Fail('Die Aufnahme ist abgebrochen.', String(e.error || '')));
                     });
                     rec.start();
@@ -545,17 +642,19 @@
                     const raw = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
                     if (raw.size < 1000) throw new Fail('Kein Ton aufgenommen.');
 
+                    const wall = tStart && tStop ? (tStop - tStart) / 1000 : 0;
+
+                    // Decode once: true length (speed check), peak (silence check), and the WAV for ?wav.
+                    // What goes out is the recorder's own file - the browser did the timing, AudD reads webm/opus.
+                    let dec = null;
+                    try { dec = await decodeMono(raw); } catch (e) { console.warn('DocMusik: could not decode the recording', e); }
                     let upload = raw, name = 'aufnahme.' + extOf(raw.type);
-                    try {
-                        const w = await toWav(raw);
-                        if (w.peakDb < SILENCE_DB) {
-                            throw new Fail('Die Aufnahme ist stumm – am Mikrofon kommt nichts an. Nichts an AudD geschickt (spart Kontingent).');
-                        }
-                        upload = w.blob; name = 'aufnahme.wav';
-                    } catch (e) {
-                        if (e instanceof Fail) throw e;
-                        // the recorder's own format still goes out; AudD reads most audio formats
-                        console.warn('DocMusik: WAV conversion failed, sending the recorder format', e);
+                    if (SEND_WAV && dec) { upload = toWav(dec); name = 'aufnahme.wav'; }
+                    const silent = !!dec && dec.peakDb < SILENCE_DB;
+                    showDiag({ blob: upload, seconds: dec ? dec.seconds : 0, wall, rate: upload === raw ? micRate : WAV_RATE,
+                        peakDb: dec ? dec.peakDb : NaN, sent: !silent, filtersOn });
+                    if (silent) {
+                        throw new Fail('Die Aufnahme ist stumm – am Mikrofon kommt nichts an. Nichts an AudD geschickt (spart Kontingent).');
                     }
 
                     me.phase = 'ask';
