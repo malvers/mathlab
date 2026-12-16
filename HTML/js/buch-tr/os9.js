@@ -51,6 +51,11 @@ window.BuchTR && BuchTR.add('os9', {
         // quadglos9 (the p-q formula becomes the kök formülü with a = 1, b, c and Δ = b² - 4ac: rule below)
         'Drei Parabeln mit zwei, einer und keiner Nullstelle': 'İki kökü, bir kökü ve hiç kökü olmayan üç parabol',
         'Parabel y = x² + p x + q mit ihren Nullstellen': 'Kökleriyle birlikte y = x² + bx + c parabolü',
+        // fibonaccios9 (Quotient = bölüm, 'Wert' as gy5.js)
+        'Anzahl der Fibonacci-Zahlen $n$': 'Fibonacci sayılarının sayısı $n$', 'Quotient': 'Bölüm', 'Wert': 'Değer',
+        'Quotienten benachbarter Fibonacci-Zahlen nähern sich der Zahl 1,618': 'Ardışık Fibonacci sayılarının bölümleri 1,618 sayısına yaklaşır',
+        'Jede Zahl ist die Summe der beiden davor. Die Quotienten springen abwechselnd über und unter die grüne Linie $\\Phi \\approx 1{,}618$ und kommen ihr immer näher.':
+            "Her sayı kendinden önceki iki sayının toplamıdır. Bölümler sırayla yeşil $\\Phi \\approx 1{,}618$ çizgisinin üstüne ve altına atlar ve ona gittikçe yaklaşır.",
         // dachos9 (Satteldach = beşik çatı, First = mahya, Sparren = mertek, Giebel = ev alnı; 'Dachfläche' as vektoren.js)
         'Hausbreite $b$': 'Ev genişliği $b$', 'Dachneigung $\\alpha$': 'Çatı eğimi $\\alpha$', 'Hauslänge $l$': 'Ev uzunluğu $l$',
         'Firsthöhe': 'Mahya yüksekliği', 'Sparrenlänge': 'Mertek uzunluğu', 'Dachfläche': 'Çatı yüzeyi',
@@ -84,6 +89,8 @@ window.BuchTR && BuchTR.add('os9', {
         ['$ · Scheitelpunkt $S(', '$ · Tepe noktası $T('], [')$ (weiß)', ')$ (beyaz)'], ['Quadratische Ergänzung: $', 'Tam kareye tamamlama: $'],
         ['Nullstellen (türkis): ', 'Kökler (turkuaz): '], ['genau eine, $x_0 = ', 'tam bir tane, $x_0 = '],
         ['keine, die Parabel trifft die x-Achse nicht', 'yok, parabol x eksenini kesmiyor'],
+        // fibonaccios9
+        ['Fibonacci-Zahlen: ', 'Fibonacci sayıları: '],
         // rwdreieckos9
         ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
             "$\\alpha$'nın karşı dik kenarı $a$, komşu dik kenarı $b$, hipotenüs $c$'dir. Hesap makinesi DEG modundadır."],
