@@ -33,7 +33,8 @@ import java.util.UUID;
  * The Bluetooth side of the scale: while the "Waage" tab is open it looks for a device whose name starts with
  * "Vitafit", connects, switches the notifications on and hands everything the scale says to a ScaleSession, whose
  * answers it writes back. After a result it lets go of the scale and, after a pause, looks again - the scale wakes up
- * only when somebody steps on it. No pairing: the scale talks to any phone that connects.
+ * only when somebody steps on it. No pairing: the scale talks to any phone that connects. Each result carries the
+ * scale's Bluetooth address (fixed per scale), so DocFit can tell Doc's scales apart (Scales) - nothing is logged of it.
  *
  * Android allows one GATT operation at a time, so writes go through a small queue. Everything runs on the main
  * thread; the Bluetooth callbacks only post into it.
@@ -222,7 +223,13 @@ final class ScaleLink {
 
     @SuppressLint("MissingPermission")
     private void connect(BluetoothDevice device) {
-        session = new ScaleSession();
+        String address;
+        try {
+            address = device.getAddress();   // the scale's own fixed address: which scale a result came from
+        } catch (SecurityException e) {
+            address = "";
+        }
+        session = new ScaleSession(address);
         setStatus(Status.CONNECTING, 0);
         try {
             gatt = device.connectGatt(context, false, gattCallback, BluetoothDevice.TRANSPORT_LE);

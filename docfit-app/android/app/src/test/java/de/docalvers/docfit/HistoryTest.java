@@ -186,4 +186,24 @@ public class HistoryTest {
         assertEquals(FitnessScore.of(w2019, p).score, f.get(0).value, 1e-9);
         assertEquals(FitnessScore.of(w2020, p).score, f.get(1).value, 1e-9);
     }
+
+    @Test
+    public void pointsCarryTheNameOfTheirScale() {
+        List<Weighings.Weighing> rows = Arrays.asList(
+                new Weighings.Weighing(T + DAY, 8460, 520, 0, 0, "AA:BB:CC:DD:EE:01"),
+                new Weighings.Weighing(T, 8500, 512));   // before 17.12.2026: no scale
+        History.ScaleName names = w -> w.hasScale() ? "Altea" : "";
+        List<History.Point> pts = History.series(rows, TileInfo.Key.WEIGHT, MAN, names);
+        assertNull(pts.get(0).where);
+        assertEquals("Altea", pts.get(1).where);
+        assertNull(History.series(rows, TileInfo.Key.WEIGHT, MAN).get(1).where);   // no names asked: none
+        List<History.Point> fit = History.fitness(rows, MAN, names);
+        assertEquals(2, fit.size());
+        assertNull(fit.get(0).where);
+        assertEquals("Altea", fit.get(1).where);
+        java.time.ZoneId z = java.time.ZoneId.of("Europe/Berlin");
+        String day = History.tipDay(pts.get(1).time, T, false, z);
+        assertEquals(day + " · Altea", History.tipHead(pts.get(1), T, false, z));
+        assertEquals(History.tipDay(pts.get(0).time, T, false, z), History.tipHead(pts.get(0), T, false, z));
+    }
 }

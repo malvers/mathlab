@@ -348,4 +348,34 @@ public class ScaleTest {
         assertEquals("DO 19.11.", ScaleTexts.whenShort(new Weighings.Weighing(c.getTimeInMillis(), 8000, 0)));
         assertEquals("", ScaleTexts.whenShort(null));
     }
+
+    @Test
+    public void aResultCarriesTheScalesAddress() {
+        ScaleSession s = new ScaleSession("aa:bb:cc:dd:ee:01");   // made up; Android may spell it either way
+        s.start();
+        s.onNotification(STABLE_8500, 2000);
+        s.onNotification(OHM_393, 3500);
+        Weighings.Weighing r = s.takeResult();
+        assertNotNull(r);
+        assertEquals("AA:BB:CC:DD:EE:01", r.scale);
+        // without one (and with something that is no address) the result has none
+        ScaleSession plain = new ScaleSession();
+        plain.onNotification(STABLE_8500, 2000);
+        plain.connectionLost(2500);
+        assertEquals("", plain.takeResult().scale);
+        ScaleSession odd = new ScaleSession("Vitafit Body Fat");
+        odd.onNotification(STABLE_8500, 2000);
+        odd.connectionLost(2500);
+        assertEquals("", odd.takeResult().scale);
+    }
+
+    @Test
+    public void theCardNamesTheScaleBehindTheMoment() {
+        Weighings.Weighing w = new Weighings.Weighing(1_795_000_000_000L, 8500, 0);
+        String plain = ScaleTexts.when(w);
+        assertEquals(plain + " · ALTEA", ScaleTexts.when(w, "Altea"));
+        assertEquals(plain, ScaleTexts.when(w, ""));
+        assertEquals(plain, ScaleTexts.when(w, null));
+        assertEquals("", ScaleTexts.when(null, "Altea"));
+    }
 }

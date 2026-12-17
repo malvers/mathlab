@@ -178,4 +178,66 @@ public class WeighingsTest {
         assertEquals(0, Weighings.shownIndex(rows, picked));             // the card falls back to the newest
         assertEquals(0, Weighings.shownIndex(new ArrayList<>(), picked));
     }
+
+    // ---------- which scale (17.12.2026) ----------
+
+    private static final String SCALE_A = "00:11:22:33:44:55", SCALE_B = "AA:BB:CC:DD:EE:01";
+
+    @Test
+    public void rowsFromBeforeTheScaleAddressLoadUnlabelled() throws Exception {
+        Weighings.Parsed p = Weighings.parse(OLD);
+        assertTrue(p.complete());
+        for (Weighings.Weighing w : p.rows) {
+            assertEquals("", w.scale);
+            assertFalse(w.hasScale());
+        }
+        // and they are written exactly as before: no "scale" key
+        JSONArray a = new JSONArray(Weighings.format(p.rows));
+        for (int i = 0; i < a.length(); i++) assertFalse(a.getJSONObject(i).has("scale"));
+        assertEquals(new JSONArray(OLD).toString(), a.toString());
+    }
+
+    @Test
+    public void theScaleSurvivesSavingAndReading() throws Exception {
+        List<Weighings.Weighing> rows = new ArrayList<>(Weighings.parse(OLD).rows);
+        rows.add(0, new Weighings.Weighing(T3 + 60_000, 8490, 505, 0, 0, SCALE_B));
+        rows.set(1, rows.get(1).withScale("00:11:22:33:44:55"));
+        rows.set(1, rows.get(1).withGirths(900, 1000));      // girths keep the scale
+        String saved = Weighings.format(rows);
+        Weighings.Parsed back = Weighings.parse(saved);
+        assertTrue(back.complete());
+        assertEquals(4, back.rows.size());
+        assertEquals(SCALE_B, back.rows.get(0).scale);
+        assertEquals(SCALE_A, back.rows.get(1).scale);
+        assertEquals(900, back.rows.get(1).waistMm);
+        assertEquals("", back.rows.get(2).scale);
+        JSONArray a = new JSONArray(saved);
+        assertEquals(SCALE_B, a.getJSONObject(0).getString("scale"));
+        assertFalse(a.getJSONObject(3).has("scale"));
+    }
+
+    @Test
+    public void aStrangeScaleValueCostsOnlyTheLabel() {
+        String json = "[{\"time\":" + T3 + ",\"centiKg\":8500,\"ohm\":512,\"scale\":null},"
+                + "{\"time\":" + T2 + ",\"centiKg\":8520,\"ohm\":0,\"scale\":42},"
+                + "{\"time\":" + T1 + ",\"centiKg\":8540,\"ohm\":0,\"scale\":\"Dresden\"}]";
+        Weighings.Parsed p = Weighings.parse(json);
+        assertTrue(p.complete());
+        assertEquals(3, p.rows.size());
+        for (Weighings.Weighing w : p.rows) assertFalse(w.hasScale());
+        // lower case as some stacks spell it: one spelling
+        assertEquals(SCALE_B, new Weighings.Weighing(T1, 8500, 0, 0, 0, "aa:bb:cc:dd:ee:01").scale);
+    }
+
+    @Test
+    public void completingAWeighInKeepsItsScale() {
+        Weighings.Weighing last = new Weighings.Weighing(T1, 8500, 0, 905, 0, SCALE_A);
+        Weighings.Weighing done = Weighings.completion(last, new Weighings.Weighing(T1 + 30_000, 8500, 512, 0, 0, SCALE_A));
+        assertEquals(SCALE_A, done.scale);
+        assertEquals(512, done.ohm);
+        assertEquals(905, done.waistMm);
+        // a newest one without an address takes that of the result completing it
+        Weighings.Weighing plain = new Weighings.Weighing(T1, 8500, 0);
+        assertEquals(SCALE_B, Weighings.completion(plain, new Weighings.Weighing(T1 + 30_000, 8500, 512, 0, 0, SCALE_B)).scale);
+    }
 }

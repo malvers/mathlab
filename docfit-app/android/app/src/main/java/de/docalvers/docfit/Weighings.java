@@ -23,7 +23,10 @@ import java.util.List;
  *
  * The stored text is a JSON array of {"time", "centiKg", "ohm"} plus "waistMm" / "hipMm" only where one was typed in -
  * so the rows saved before 20.11.2026 read as they are (no girths), and a row without them is written exactly as
- * before.
+ * before. Since 17.12.2026 a weigh-in from the scale also keeps the Bluetooth address of the scale it came from
+ * ("scale", e.g. "A1:B2:C3:D4:E5:F6"; Doc has one in Dresden and one in Altea): every Bluetooth scale has its own
+ * fixed address, the name Doc gives it lives in Scales, on the phone only. Rows from before, or synced in from the
+ * web, have none and stay unlabelled; a row without it is written exactly as before. No location is used.
  * A row that cannot be read is skipped, never the whole list; and before anything is written over a list that could
  * not be read completely, its text is kept once under its own key (KEY_KEPT), so no weigh-in on the phone gets lost.
  */
@@ -37,22 +40,38 @@ final class Weighings {
         final int centiKg, ohm;
         /** waist and hip circumference typed in by hand, in mm (= tenths of a cm), 0 = none */
         final int waistMm, hipMm;
+        /** the Bluetooth address of the scale it came from (Scales.address), "" = unknown (older rows, synced rows) */
+        final String scale;
 
         Weighing(long time, int centiKg, int ohm) {
-            this(time, centiKg, ohm, 0, 0);
+            this(time, centiKg, ohm, 0, 0, "");
         }
 
         Weighing(long time, int centiKg, int ohm, int waistMm, int hipMm) {
+            this(time, centiKg, ohm, waistMm, hipMm, "");
+        }
+
+        Weighing(long time, int centiKg, int ohm, int waistMm, int hipMm, String scale) {
             this.time = time;
             this.centiKg = centiKg;
             this.ohm = ohm;
             this.waistMm = Math.max(0, waistMm);
             this.hipMm = Math.max(0, hipMm);
+            this.scale = Scales.address(scale);
         }
 
         /** The same weigh-in with other girths (mm, 0 = none). */
         Weighing withGirths(int waistMm, int hipMm) {
-            return new Weighing(time, centiKg, ohm, waistMm, hipMm);
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale);
+        }
+
+        /** The same weigh-in from the scale with this Bluetooth address ("" = unknown). */
+        Weighing withScale(String address) {
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, address);
+        }
+
+        boolean hasScale() {
+            return !scale.isEmpty();
         }
 
         boolean hasWaist() {
@@ -120,8 +139,9 @@ final class Weighings {
 
     /**
      * Reads the stored list, newest first as stored; null or "" = no weigh-ins yet. Rows from before 20.11.2026 have no
-     * "waistMm" / "hipMm" (and the very first ones maybe no "ohm") - these then count as 0. A row without a time or a
-     * weight is skipped and counted, the others are kept.
+     * "waistMm" / "hipMm" (and the very first ones maybe no "ohm") - these then count as 0; rows from before 17.12.2026
+     * have no "scale" (and one that is no address counts as none) - the weigh-in itself is kept all the same. A row
+     * without a time or a weight is skipped and counted, the others are kept.
      */
     static Parsed parse(String json) {
         List<Weighing> rows = new ArrayList<>();
@@ -137,8 +157,9 @@ final class Weighings {
             JSONObject o = a.optJSONObject(i);
             try {
                 if (o == null) throw new JSONException("no object");
+                Object scale = o.opt("scale");
                 rows.add(new Weighing(o.getLong("time"), o.getInt("centiKg"), o.optInt("ohm", 0),
-                        o.optInt("waistMm", 0), o.optInt("hipMm", 0)));
+                        o.optInt("waistMm", 0), o.optInt("hipMm", 0), scale instanceof String ? (String) scale : ""));
             } catch (JSONException e) {
                 skipped++;
             }
@@ -146,13 +167,14 @@ final class Weighings {
         return new Parsed(rows, skipped, false);
     }
 
-    /** The text {@link #parse} reads back; "waistMm" / "hipMm" only in rows that have them. */
+    /** The text {@link #parse} reads back; "waistMm" / "hipMm" / "scale" only in rows that have them. */
     static String format(List<Weighing> rows) throws JSONException {
         JSONArray a = new JSONArray();
         for (Weighing w : rows) {
             JSONObject o = new JSONObject().put("time", w.time).put("centiKg", w.centiKg).put("ohm", w.ohm);
             if (w.hasWaist()) o.put("waistMm", w.waistMm);
             if (w.hasHip()) o.put("hipMm", w.hipMm);
+            if (w.hasScale()) o.put("scale", w.scale);
             a.put(o);
         }
         return a.toString();
@@ -169,11 +191,13 @@ final class Weighings {
 
     /**
      * The newest weigh-in {@code last} completed by {@code next}, or null: a repeat that brings the resistance the
-     * newest one was missing (also when an old row holds the scale's 65535 instead of 0).
+     * newest one was missing (also when an old row holds the scale's 65535 instead of 0). It keeps the scale of the
+     * newest one, or takes that of {@code next} where the newest one has none.
      */
     static Weighing completion(Weighing last, Weighing next) {
         return isRepeat(last, next) && !last.hasResistance() && next.hasResistance()
-                ? new Weighing(last.time, last.centiKg, next.ohm, last.waistMm, last.hipMm) : null;
+                ? new Weighing(last.time, last.centiKg, next.ohm, last.waistMm, last.hipMm,
+                last.hasScale() ? last.scale : next.scale) : null;
     }
 
     /**

@@ -17,22 +17,34 @@ import java.util.Locale;
 final class History {
     /**
      * One point: the moment of the weigh-in and the value as shown; {@code label} - when not null - is how the readout
-     * names it instead of the bare value (a counted set: "12 × 5 kg" for its 12 repetitions).
+     * names it instead of the bare value (a counted set: "12 × 5 kg" for its 12 repetitions); {@code where} - when not
+     * null - the name of the scale it came from, which the readout puts behind the day (Doc, 17.12.2026: Dresden and
+     * Altea).
      */
     static final class Point {
         final long time;
         final double value;
-        final String label;
+        final String label, where;
 
         Point(long time, double value) {
             this(time, value, null);
         }
 
         Point(long time, double value, String label) {
+            this(time, value, label, null);
+        }
+
+        Point(long time, double value, String label, String where) {
             this.time = time;
             this.value = value;
             this.label = label;
+            this.where = where == null || where.isEmpty() ? null : where;
         }
+    }
+
+    /** The name of the scale a weigh-in came from, "" (or null) for none - MainActivity asks Scales. */
+    interface ScaleName {
+        String of(Weighings.Weighing w);
     }
 
     /** How a chart writes one value of a series, without its unit ("80,0", "1:34", "8.000"). */
@@ -144,11 +156,16 @@ final class History {
 
     /** All weigh-ins that have the value, oldest first ({@code newestFirst} as Weighings keeps them). */
     static List<Point> series(List<Weighings.Weighing> newestFirst, TileInfo.Key k, Profile p) {
+        return series(newestFirst, k, p, null);
+    }
+
+    /** ... each point named by the scale it came from ({@code scale}; null = no names). */
+    static List<Point> series(List<Weighings.Weighing> newestFirst, TileInfo.Key k, Profile p, ScaleName scale) {
         List<Point> out = new ArrayList<>();
         for (int i = newestFirst.size() - 1; i >= 0; i--) {
             Weighings.Weighing w = newestFirst.get(i);
             double v = value(w, k, p);
-            if (!Double.isNaN(v)) out.add(new Point(w.time, v));
+            if (!Double.isNaN(v)) out.add(new Point(w.time, v, null, scale == null ? null : scale.of(w)));
         }
         return out;
     }
@@ -161,13 +178,26 @@ final class History {
      * body fat measured, an implausible one, an incomplete profile) are left out.
      */
     static List<Point> fitness(List<Weighings.Weighing> newestFirst, Profile p) {
+        return fitness(newestFirst, p, null);
+    }
+
+    /** ... each point named by the scale it came from ({@code scale}; null = no names). */
+    static List<Point> fitness(List<Weighings.Weighing> newestFirst, Profile p, ScaleName scale) {
         List<Point> out = new ArrayList<>();
         for (int i = newestFirst.size() - 1; i >= 0; i--) {
             Weighings.Weighing w = newestFirst.get(i);
             int score = FitnessScore.of(w, p).score;
-            if (score > 0) out.add(new Point(w.time, score, FitnessScore.label(score)));
+            if (score > 0) {
+                out.add(new Point(w.time, score, FitnessScore.label(score), scale == null ? null : scale.of(w)));
+            }
         }
         return out;
+    }
+
+    /** The first line of a point's readout: its day ({@link #tipDay}), and the scale's name behind it where known. */
+    static String tipHead(Point p, long now, boolean clock, ZoneId zone) {
+        String day = tipDay(p.time, now, clock, zone);
+        return p.where == null ? day : day + " · " + p.where;
     }
 
     /**

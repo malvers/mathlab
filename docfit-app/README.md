@@ -144,6 +144,16 @@ Doc, 19.11.2026: "ja, bau das in DocFit ein". The scale: "Vitafit Smart Body Fat
   the WHO. Values are placed as shown (one decimal, ratios cut). The tiles of a row are equally high; the reference is
   one line ("dass da immer nur eine Zeile steht"); a tile without a value shows no bar. Under it a note only when something is missing (no profile, no fat
   measured, an implausible resistance) - the method is under Einstellungen › Messmethode.
+- **Which scale** (Doc, 17.12.2026: a second Vitafit in Altea besides the one in Dresden - "Ja, bitte einbauen
+  lassen"): every Bluetooth scale has its own fixed address. A new weigh-in keeps it as `scale` in its row (only rows
+  from the scale have one; rows from before, or synced in from the web, stay without and unlabelled - no guessing).
+  The first result from an address DocFit has not seen asks once "Welche Waage ist das?" - tap "Dresden" / "Altea"
+  (those not given to another scale yet) or type a name; "Später" asks again with the next weigh-in. The names live in
+  the preferences (`scaleNames`, address -> name, `Scales`), never in the code, and are not synced: on the server a row
+  stays as before (no column, `SyncRows.applyWeighings` keeps the phone's address when a row comes back). The name
+  stands small in each row of MESSUNGEN, in the weight's pill ("… 07:12 UHR · ALTEA") and in a chart's readout
+  ("Do 17.12. · Altea"); Einstellungen › WAAGEN lists the scales with their weigh-ins, a tap names one anew. No
+  location is used. Tested in `ScalesTest`, `WeighingsTest`, `SyncPlanTest`, `ScaleTest`, `HistoryTest`.
 - "Profil" (next to MESSUNGEN): height, birth year, sex. Empty until Doc types them, stored only in the app's
   preferences - no personal value in this repository. Without a profile the app shows the weight alone.
 - Android 12+: "Geräte in der Nähe" (`BLUETOOTH_SCAN` with `neverForLocation`, `BLUETOOTH_CONNECT`), asked with a German
@@ -184,6 +194,12 @@ trend counts - weigh in under the same conditions (morning, barefoot, not right 
 
 Not yet checked on the real scale: that it really advertises as "Vitafit…", that the greeting and the confirmations
 are enough for it to send the resistance, and how plausible the values are for Doc.
+
+**Other Vitafit models** (checked 17.12.2026 for the scale ordered for Altea, possibly the silver "VT7018"): openScale's
+`VitafitVT701Handler` takes any device whose name starts with "Vitafit" (`supportFor`: `startsWith("Vitafit",
+ignoreCase = true)`, no model or UUID check before connecting; the VT701 advertises "Vitafit Body Fat", PR #1423) and
+names no other model; DocFit's `Vt701.isScaleName` is the same rule. A Vitafit without service 0xFFF0 is let go
+("a Vitafit without service 0xFFF0" in the log), nothing is stored. The vendor manual is titled "Model: VT701/7018".
 
 ## Fasten (Fasting)
 

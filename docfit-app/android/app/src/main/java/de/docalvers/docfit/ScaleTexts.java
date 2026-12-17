@@ -36,6 +36,37 @@ final class ScaleTexts {
         return (Times.day(w.time) + " · " + Times.clock(w.time) + " Uhr").toUpperCase(Locale.GERMAN);
     }
 
+    /**
+     * {@link #when} with the name of the scale behind it ("DO 17.12.2026 · 07:12 UHR · ALTEA"); without a name (an
+     * older weigh-in, an unnamed scale) exactly {@link #when}.
+     */
+    static String when(Weighings.Weighing w, String scaleName) {
+        String s = when(w);
+        String n = scaleName == null ? "" : scaleName.trim();
+        return s.isEmpty() || n.isEmpty() ? s : s + " · " + n.toUpperCase(Locale.GERMAN);
+    }
+
+    /** The question for a scale DocFit has not seen before (Doc, 17.12.2026), and for naming one anew. */
+    static final String NAME_TITLE = "Welche Waage ist das?", RENAME_TITLE = "Waage benennen";
+    static final String NAME_TEXT = "Diese Waage misst zum ersten Mal für DocFit. Wie soll sie heißen? Der Name steht "
+            + "dann klein bei jeder Messung von ihr.";
+    static final String RENAME_TEXT = "Der Name steht klein bei jeder Messung von dieser Waage. Leer lassen: keiner – "
+            + "dann fragt DocFit bei ihrer nächsten Messung wieder.";
+    /** "WAAGEN" in the settings without any scale known by its address yet */
+    static final String SCALES_NONE = "Noch keine Messung mit Waagen-Kennung. Ab der nächsten Messung merkt sich "
+            + "DocFit, von welcher Waage sie kommt.";
+
+    /** A scale in the settings: its name, or for one without "Ohne Namen …:E5:F6" (so two can be told apart). */
+    static String scaleTitle(String name, String address) {
+        return name == null || name.isEmpty() ? "Ohne Namen " + Scales.shortAddress(address) : name;
+    }
+
+    /** The line under it: "12 Messungen · zuletzt Do 17.12.2026" ({@code newest} null = none of them is left). */
+    static String scaleLine(int count, Weighings.Weighing newest) {
+        String n = count == 1 ? "1 Messung" : count + " Messungen";
+        return newest == null ? n : n + " · zuletzt " + Times.day(newest.time);
+    }
+
     /** A weigh-in that has a weight but nothing fat, water and muscle could be computed from. */
     static boolean weightOnly(Weighings.Weighing w) {
         return w != null && w.centiKg > 0 && !w.hasResistance();

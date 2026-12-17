@@ -254,6 +254,10 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // profile always point at the shown person's, so the whole tab draws whoever is chosen
     private static final String[] SLOTS = {"", "2"};
     private final Weighings[] lists = new Weighings[2];
+    /** the names of Doc's scales by their Bluetooth address (Doc, 17.12.2026: Dresden and Altea), on this phone only */
+    private Scales scales;
+    /** the open "Welche Waage ist das?", so a second result from the same scale does not ask twice */
+    private AlertDialog scaleNameDialog;
     private final Profile[] profiles = new Profile[2];
     private final String[] names = new String[2];
     private final TextView[] personChips = new TextView[2];
@@ -399,6 +403,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             last = LastRun.upgrade(shownDuration, entries.size() > 0 ? entries.get(0) : null);
             saveLast();
         }
+        scales = new Scales(this);
         for (int i = 0; i < SLOTS.length; i++) {
             lists[i] = new Weighings(this, SLOTS[i]);
             bpLists[i] = new Pressures(this, SLOTS[i]);
@@ -767,6 +772,44 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp.topMargin = dp(8);
         box.addView(remindRow, lp);
         box.addView(text("„Wiegen + Blutzucker nüchtern“ – nur solange ein Fasten läuft.", 12, MUTED, false));
+
+        // "Waagen": the scales DocFit knows by their address, a tap names one anew (Doc, 17.12.2026)
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(22);
+        box.addView(smallLabel("WAAGEN"), lp);
+        List<List<Weighings.Weighing>> every = new ArrayList<>();
+        for (Weighings l : lists) every.add(new ArrayList<>(l.all()));
+        List<String> known = Scales.known(scales.all(), every);
+        if (known.isEmpty()) {
+            box.addView(text(ScaleTexts.SCALES_NONE, 12, MUTED, false), topParams(6));
+        }
+        for (String a : known) {
+            LinearLayout r = new LinearLayout(this);
+            r.setOrientation(LinearLayout.HORIZONTAL);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(dp(14), dp(6), dp(14), dp(6));
+            GradientDrawable rg = round(0x00000000, 10);
+            rg.setStroke(Math.max(1, dp(1)), MUTED);
+            r.setBackground(rg);
+            LinearLayout words = new LinearLayout(this);
+            words.setOrientation(LinearLayout.VERTICAL);
+            words.addView(text(ScaleTexts.scaleTitle(scales.name(a), a), 15, TEXT, true));
+            words.addView(text(ScaleTexts.scaleLine(Scales.count(every, a), Scales.newest(every, a)), 12, MUTED, false));
+            r.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            ImageView pen = new ImageView(this);
+            pen.setImageResource(R.drawable.ic_edit);
+            pen.setColorFilter(pal.iconIdle);
+            r.addView(pen, new LinearLayout.LayoutParams(dp(24), dp(24)));
+            r.setContentDescription("Waage benennen");
+            r.setOnClickListener(v -> {
+                if (settingsDialog[0] != null) settingsDialog[0].dismiss();
+                askScaleName(a, true);
+            });
+            LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sl.topMargin = dp(8);
+            r.setMinimumHeight(dp(48));
+            box.addView(r, sl);
+        }
 
         TextView methodLabel = smallLabel("MESSMETHODE");
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1599,6 +1642,82 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         doneText = ScaleTexts.doneFor(names[who], added, w);
         refreshScale();
+        if (Scales.address(w.scale).isEmpty() || !scales.needsName(w.scale)) return;
+        askScaleName(w.scale, false);   // a scale DocFit has not seen yet: once, its name
+    }
+
+    /** The name of the scale a weigh-in came from, "" for none (an older weigh-in, an unnamed scale). */
+    private String scaleNameOf(Weighings.Weighing w) {
+        return w == null || !w.hasScale() ? "" : scales.name(w.scale);
+    }
+
+    /**
+     * "Welche Waage ist das?" (Doc, 17.12.2026): the name of the scale with this address - tap "Dresden" / "Altea"
+     * (those not given to another scale yet) or type one. "Später" leaves it unnamed, the next weigh-in from it asks
+     * again. {@code rename}: from the settings, for a scale already known (an empty name takes the name away).
+     */
+    private void askScaleName(String address, boolean rename) {
+        String a = Scales.address(address);
+        if (a.isEmpty()) return;
+        if (scaleNameDialog != null && scaleNameDialog.isShowing()) {
+            if (!rename) return;   // already asking
+            scaleNameDialog.dismiss();
+        }
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(24), dp(4), dp(24), dp(12));
+        TextView msg = text(rename ? ScaleTexts.RENAME_TEXT : ScaleTexts.NAME_TEXT, 15, TEXT, false);
+        msg.setLineSpacing(0, 1.2f);
+        box.addView(msg);
+        EditText field = new EditText(this);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Scales.MAX_NAME)});
+        field.setTypeface(orbitron);
+        field.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        field.setTextColor(TEXT);
+        field.setSingleLine(true);
+        field.setHint("Name");
+        field.setText(scales.name(a));
+        field.setSelection(field.getText().length());
+        List<String> offer = Scales.freeSuggestions(scales.all(), a);
+        if (!offer.isEmpty()) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int i = 0; i < offer.size(); i++) {
+                String word = offer.get(i);
+                TextView c = text(word, 14, TEXT, true);
+                c.setGravity(Gravity.CENTER);
+                c.setMaxLines(1);
+                paintPick(c, false);
+                c.setOnClickListener(v -> {
+                    field.setText(word);
+                    field.setSelection(word.length());
+                });
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+                cp.setMargins(i == 0 ? 0 : dp(4), 0, i == offer.size() - 1 ? 0 : dp(4), 0);
+                row.addView(c, cp);
+            }
+            box.addView(row, topParams(14));
+        }
+        box.addView(field, topParams(8));
+        AlertDialog d = dialog(rename ? ScaleTexts.RENAME_TITLE : ScaleTexts.NAME_TITLE).setView(box)
+                .setPositiveButton("Speichern", (x, y) -> {
+                    String n = Scales.cleanName(field.getText().toString());
+                    if (n.isEmpty() && !rename) return;   // nothing typed: as "Später"
+                    scales.setName(a, n);
+                    afterScaleNamed();
+                })
+                .setNegativeButton(rename ? "Abbrechen" : "Später", null)
+                .create();
+        scaleNameDialog = d;
+        show(d);
+    }
+
+    /** A scale got (or lost) its name: the labels in the list, on the card and in the course follow. */
+    private void afterScaleNamed() {
+        if (scaleAdapter != null) scaleAdapter.notifyDataSetChanged();
+        refreshScale();
+        if (tab == TAB_HIST) refreshHist();
     }
 
     private void refreshScale() {
@@ -1675,7 +1794,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             FitnessScore fit = FitnessScore.of(last, profile);
             resWeight.setText(Times.kg(last.kg()));
             resWeight.setTextColor(LAMBDA);
-            resWhen.setText(ScaleTexts.when(last));
+            resWhen.setText(ScaleTexts.when(last, scaleNameOf(last)));   // "… · 07:12 UHR · ALTEA"
             Calendar when = Calendar.getInstance();
             when.setTimeInMillis(last.time);
             int age = profile.ageIn(when.get(Calendar.YEAR));
@@ -1850,7 +1969,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         if (weighings.size() == 0) return;
         List<Weighings.Weighing> all = new ArrayList<>();
         for (int i = 0; i < weighings.size(); i++) all.add(weighings.get(i));
-        List<History.Point> points = History.fitness(all, profile);
+        List<History.Point> points = History.fitness(all, profile, this::scaleNameOf);
         if (points.isEmpty()) return;
         int score = FitnessScore.of(weighings.get(shownWeighing()), profile).score;
 
@@ -3273,7 +3392,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         for (int i = 0; i < weighings.size(); i++) all.add(weighings.get(i));
         Weighings.Weighing newest = all.isEmpty() ? null : all.get(0);
         // the fitness score over time, under the average bar of all the person's weigh-ins (Doc, 09.12.2026)
-        List<History.Point> fitAll = History.fitness(all, profile);
+        List<History.Point> fitAll = History.fitness(all, profile, this::scaleNameOf);
         List<History.Point> fitPts = Trends.since(fitAll, from);
         histCard("Fitness", fitPts, null, null, new ArrayList<>(), 0,
                 fitPts.isEmpty() ? "–" : FitnessScore.label((int) fitPts.get(fitPts.size() - 1).value), null,
@@ -3282,7 +3401,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         // fat and muscle side by side: both come from the scale's resistance (BodyComposition), zones as on the tiles
         for (TileInfo.Key k : new TileInfo.Key[]{TileInfo.Key.WEIGHT, TileInfo.Key.FAT, TileInfo.Key.MUSCLE,
                 TileInfo.Key.WAIST}) {
-            List<History.Point> pts = Trends.since(History.series(all, k, profile), from);
+            List<History.Point> pts = Trends.since(History.series(all, k, profile, this::scaleNameOf), from);
             int dec = History.decimals(k);
             String unit = History.unit(k);
             histCard(TileInfo.of(k).title, pts, null, newest == null ? null : History.scale(newest, k, profile),
@@ -4220,7 +4339,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         Ranges.Scale scale = History.scale(newest, key, profile);
         List<Weighings.Weighing> all = new ArrayList<>();
         for (int i = 0; i < weighings.size(); i++) all.add(weighings.get(i));
-        List<History.Point> points = History.series(all, key, profile);
+        List<History.Point> points = History.series(all, key, profile, this::scaleNameOf);
         int dec = History.decimals(key);
         String unit = History.unit(key);
 
@@ -4414,6 +4533,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         /** only in a weigh-in row (newScaleRow): the fitness score behind the date and the edit pencil, else null */
         final TextView score;
         final ImageView edit;
+        /** only in a weigh-in row: the name of the scale it came from, else null */
+        TextView where;
 
         Row(View v, TextView day, TextView sub, DigitsView value, TextView under) {
             this(v, day, sub, value, under, null, null);
@@ -5254,6 +5375,11 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         score.setPadding(dp(10), 0, dp(8), 0);
         top.addView(day, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         top.addView(score, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        // the name of the scale it came from, small, before the pencil (Doc, 17.12.2026: Dresden / Altea)
+        TextView where = text("", 12, MUTED, false);
+        where.setMaxLines(1);
+        where.setPadding(0, 0, dp(10), 0);
+        top.addView(where, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         ImageView edit = new ImageView(this);
         edit.setImageResource(R.drawable.ic_edit);
         edit.setColorFilter(pal.iconIdle);
@@ -5281,7 +5407,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             hit.inset(-grow, -grow);
             v.setTouchDelegate(new TouchDelegate(hit, edit));
         });
-        return new Row(v, day, sub, value, null, score, edit);
+        Row row = new Row(v, day, sub, value, null, score, edit);
+        row.where = where;
+        return row;
     }
 
     private final class ScaleAdapter extends RecyclerView.Adapter<Row> {
@@ -5319,6 +5447,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             int fit = FitnessScore.of(w, profile).score;
             r.score.setText(FitnessScore.label(fit));
             r.score.setTextColor(pal.scoreInk(fit));
+            String scaleName = scaleNameOf(w);   // older weigh-ins and unnamed scales: nothing
+            r.where.setText(scaleName);
+            r.where.setVisibility(scaleName.isEmpty() ? View.GONE : View.VISIBLE);
             // fat and waist - the values with a goal; water, muscle and hip in the tiles once the row is tapped
             List<String> parts = new ArrayList<>();
             if (!Double.isNaN(bc.fatPercent)) parts.add("Fett " + Times.one(bc.fatPercent, "%"));

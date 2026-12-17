@@ -268,6 +268,31 @@ public class SyncPlanTest {
     }
 
     @Test
+    public void theScaleOfAWeighInStaysOnThePhoneThroughASync() throws Exception {
+        String scale = "00:11:22:33:44:55";   // made up
+        String phone = "[{\"time\":" + T1 + ",\"centiKg\":8550,\"ohm\":0,\"scale\":\"" + scale + "\"}]";
+        // the scale is no column: the row the phone sends is the same as before 17.12.2026
+        Map<String, SyncRows.Row> rows = weighRows(phone, 0);
+        assertEquals(weighRows("[{\"time\":" + T1 + ",\"centiKg\":8550,\"ohm\":0}]", 0).get(String.valueOf(T1)).canon(),
+                rows.get(String.valueOf(T1)).canon());
+        // the waist typed on the web and the weigh-in moved to the other person: the address stays with it
+        SyncRows.Row web = SyncRows.row(SyncRows.WEIGHING, false, "measured_at", T1, "person", 1, "centi_kg", 8550,
+                "ohm", 0, "waist_mm", 900);
+        SyncRows.Row fresh = SyncRows.row(SyncRows.WEIGHING, false, "measured_at", T2, "person", 0, "centi_kg", 8500,
+                "ohm", 0);
+        Map<String, SyncRows.Row> put = new HashMap<>();
+        put.put(web.key, web);
+        put.put(fresh.key, fresh);
+        String[] out = SyncRows.applyWeighings(new String[]{phone, "[]"}, put, new HashSet<>());
+        Weighings.Weighing moved = Weighings.parse(out[1]).rows.get(0);
+        assertEquals(scale, moved.scale);
+        assertEquals(900, moved.waistMm);
+        Weighings.Weighing fromWeb = Weighings.parse(out[0]).rows.get(0);   // made on the web: no scale
+        assertEquals(T2, fromWeb.time);
+        assertEquals("", fromWeb.scale);
+    }
+
+    @Test
     public void anUnreadableWeighInListIsNeverWrittenOver() throws Exception {
         String broken = "[{\"time\":" + T1 + ",\"centiKg\":8550},{\"oops\":1}]";
         assertNull(SyncRows.applyWeighings(new String[]{broken, "[]"}, new HashMap<>(), new HashSet<>()));

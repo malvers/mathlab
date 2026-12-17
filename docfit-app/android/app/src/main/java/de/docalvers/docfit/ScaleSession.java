@@ -38,6 +38,17 @@ final class ScaleSession {
     private int kept = -1;           // the stable weight
     private long keptAt;
     private Weighings.Weighing result;
+    /** the Bluetooth address of the scale this session talks to (Scales.address), "" = unknown */
+    private final String scale;
+
+    ScaleSession() {
+        this("");
+    }
+
+    /** A session with the scale at this Bluetooth address: its result carries it (Doc, 17.12.2026: which scale). */
+    ScaleSession(String scale) {
+        this.scale = Scales.address(scale);
+    }
 
     Phase phase() {
         return phase;
@@ -101,7 +112,7 @@ final class ScaleSession {
 
     private void finish(int ohm, long now) {
         // the moment of the weigh-in is when the weight settled, not when the resistance came
-        result = new Weighings.Weighing(keptAt != 0 ? keptAt : now, kept, ohm);
+        result = new Weighings.Weighing(keptAt != 0 ? keptAt : now, kept, ohm, 0, 0, scale);
         phase = Phase.DONE;
     }
 }

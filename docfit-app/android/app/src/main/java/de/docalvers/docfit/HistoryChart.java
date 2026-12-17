@@ -367,7 +367,10 @@ final class HistoryChart extends View {
         return null;
     }
 
-    /** The readout of point {@code i}: the day, the value, [the second series' line,] the change from the one before. */
+    /**
+     * The readout of point {@code i}: the day (with the scale's name, if the point has one), the value, [the second
+     * series' line,] the change from the one before.
+     */
     private List<String> readout(int i) {
         List<String> out = new ArrayList<>();
         History.Point p = points.get(i), prev = i > 0 ? points.get(i - 1) : null;
@@ -376,7 +379,7 @@ final class HistoryChart extends View {
         boolean crowded = (prev != null && History.sameDay(prev.time, p.time, tz))
                 || (next != null && History.sameDay(next.time, p.time, tz));
         boolean pair = q != null && secondWord == null;
-        out.add(History.tipDay(p.time, System.currentTimeMillis(), crowded, tz));
+        out.add(History.tipHead(p, System.currentTimeMillis(), crowded, tz));   // "Do 17.12. · Altea"
         out.add(value(i));
         if (q != null && !pair) out.add(secondWord + " " + withUnit(of(q.value)));
         if (prev != null) {

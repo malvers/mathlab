@@ -9,6 +9,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -444,15 +445,19 @@ final class SyncRows {
      * Both people's weigh-ins with rows put in (each into the list of its person - a weigh-in moved to the other person
      * changes lists) and keys removed. Returns null when a list could not be read completely: then nothing is written
      * over it (the app keeps such a text aside; it must never be cut short by a sync).
+     * The scale a weigh-in came from (Weighings: its Bluetooth address) stays on the phone and is no column: a row put
+     * in for a weigh-in the phone has (girths typed on the web, moved to the other person) keeps the phone's address.
      */
     static String[] applyWeighings(String[] perSlot, Map<String, Row> put, Set<String> remove) throws JSONException {
         List<List<Weighings.Weighing>> lists = new ArrayList<>();
+        Map<String, String> scales = new HashMap<>();   // moment -> address, from every person's list
         for (String json : perSlot) {
             Weighings.Parsed p = Weighings.parse(json);
             if (!p.complete()) return null;
             List<Weighings.Weighing> l = new ArrayList<>();
             for (Weighings.Weighing w : p.rows) {
                 String k = String.valueOf(w.time);
+                if (w.hasScale()) scales.put(k, w.scale);
                 if (!put.containsKey(k) && !remove.contains(k)) l.add(w);
             }
             lists.add(l);
@@ -460,8 +465,9 @@ final class SyncRows {
         for (Row r : put.values()) {
             int person = (int) r.num("person");
             if (person < 0 || person >= lists.size()) continue;   // a person this phone does not know
+            String scale = scales.get(String.valueOf(r.num("measured_at")));
             Weighings.Weighing w = new Weighings.Weighing(r.num("measured_at"), (int) r.num("centi_kg"),
-                    (int) r.num("ohm"), (int) r.num("waist_mm"), (int) r.num("hip_mm"));
+                    (int) r.num("ohm"), (int) r.num("waist_mm"), (int) r.num("hip_mm"), scale == null ? "" : scale);
             List<Weighings.Weighing> l = lists.get(person);
             l.add(Weighings.indexFor(l, w.time), w);
         }
