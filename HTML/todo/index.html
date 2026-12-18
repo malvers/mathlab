@@ -146,6 +146,22 @@
         /* new items go to the other one's list ("Aufgabe für ..."): the entry card says so with that person's colour */
         #entry.to-doc { border-color: rgb(var(--who-doc)); }
         #entry.to-guest { border-color: rgb(var(--who-guest)); }
+        /* surprise mode (20261218_todo_private.sql, Doc 18.12.2026: "So ein Spezialmodus für Weihnachten ... Überraschung"):
+           a long press on one's own chip - new items are then seen only by the one who writes them. A slim banner says so,
+           the entry card takes the palette's red, the own chip carries a gift; such an item shows "🎁 nur du" under its
+           text (only its owner ever gets it from the database). The chips never select text or open a menu on a long press */
+        .who button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+        .surprise {
+            margin: 0 0 10px; padding: 4px 8px; border-radius: 8px;   /* one line on a 360px phone */
+            border: 1px solid rgba(var(--prio1), var(--btn-rim-a)); background: rgba(var(--prio1), .2);
+            font: 600 clamp(12px, 3.4vw, 13px)/1.35 Raleway, sans-serif; color: var(--text);
+        }
+        #entry.surprise-on { border-color: rgb(var(--prio1)); }
+        .gift-tag {
+            display: inline-block; padding: 0 6px; height: 20px; border-radius: 5px;
+            border: 1px solid rgb(var(--prio1)); background: rgba(var(--prio1), .2); color: var(--text);
+            font: 700 11px/18px Orbitron, sans-serif; letter-spacing: .06em; white-space: nowrap;
+        }
 
         /* sharing with one guest (20261122_todo_share.sql): the section under the gear and the one-time QR code, as in DocCal */
         .set-sep { border: 0; border-top: 1px solid var(--line); margin: 16px 0 14px; }
@@ -375,6 +391,8 @@
                     <button type="button" role="radio" data-view="other" aria-checked="false"></button>
                     <button type="button" role="radio" data-view="both" aria-checked="false" class="wt">Beide</button>
                 </div>
+                <!-- surprise mode on (a long press on one's own chip): new items only for the one who writes them -->
+                <div class="surprise" id="surpriseBar" hidden>🎁 Überraschung – nur du siehst neue Einträge</div>
                 <div class="row">
                     <!-- mic: Material Icons "mic" (Apache 2.0) -->
                     <button class="mic" id="micBtn" type="button" aria-label="Diktieren">
@@ -393,6 +411,12 @@
                         <button type="button" role="radio" data-theme="dark" aria-checked="false"><i style="background: rgb(8, 20, 42)"></i>Blau</button>
                         <button type="button" role="radio" data-theme="grey" aria-checked="false"><i style="background: rgb(26, 26, 28)"></i>Grau</button>
                         <button type="button" role="radio" data-theme="light" aria-checked="false"><i style="background: rgb(246, 248, 252)"></i>Hell</button>
+                    </div>
+                    <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
+                    <div id="surpriseSec" hidden>
+                        <hr class="set-sep">
+                        <span class="set-label">🎁 Überraschung</span>
+                        <p class="set-text" id="surpriseHelp"></p>
                     </div>
                     <!-- sharing with one guest: only once the database has todo_share (20261122_todo_share.sql) -->
                     <div id="shareSec" hidden>
@@ -525,6 +549,7 @@
             const DRAFT_KEY = GUEST ? 'todo-share-draft' : 'todo-draft';   // the text typed into the entry field
             const CACHE_KEY = 'todo-cache';   // last known list: shows at once, also without network (Doc's page)
             const VIEW_KEY = GUEST ? 'todo-share-view' : 'todo-view';      // me / the other one / "Beide", per device
+            const SURPRISE_KEY = GUEST ? 'todo-share-surprise' : 'todo-surprise';   // surprise mode on, per device
             const DONE_MAX = 100;             // checked items loaded (newest first)
             const PRIOS = [1, 2, 3];
 
@@ -551,6 +576,12 @@
             let sharedCol = false;   // Doc's page: todo.shared_by is asked for (it came with todo_share)
             let guestShare = null;   // the guest's page: { id, label } from todo_shared_rows
             let guestGone = false;   // the guest's page: the link no longer works (locked, or replaced by a newer QR code)
+            /* Surprises (20261218_todo_private.sql): an item with private = true is seen only by the owner of its list - the
+               database never hands it to the other one (Doc's: not in todo_shared_rows; hers: not readable with his login).
+               A surprise is always written into the writer's own list, so its owner is the one who wrote it. */
+            let privCol = true;      // Doc's page: ask for todo.private until a 400 says the column is not there yet (once per page load)
+            let privOk = false;      // the database knows private items (the SQL ran) - from the last load
+            let surprise = false;    // surprise mode chosen on this device: new items private (works only with privOk)
 
             const byId = key => items.find(x => x.key === key);
             const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -561,6 +592,7 @@
                 if (!PRIOS.includes(x.prio)) x.prio = 2;
                 if (typeof x.pos !== 'number') x.pos = -ms(x.created_at) / 1000;
                 if (!x.wv_date) x.wv_date = null;
+                x.private = x.private === true;   // absent before 20261218_todo_private.sql
                 x.list = list || (x.list === 'own' ? 'own' : 'doc');
                 x.key = (x.list === 'own' ? 'o' : 'd') + x.id;
                 return x;
@@ -569,7 +601,12 @@
             const twoLists = () => GUEST || !!share;
             const guestName = () => (GUEST ? guestShare && guestShare.label : share && share.label) || 'Gast';
             const shows = x => (!twoLists() ? x.list === 'doc' : view === 'both' || x.list === (view === 'me' ? ME : OTHER));
-            const target = () => (twoLists() && view === 'other' ? OTHER : ME);   // where a new item goes ("Beide": into my own)
+            // surprise mode in effect: chosen here, the database knows it, and there is someone to keep it from
+            const surpriseOn = () => surprise && privOk && twoLists();
+            // where a new item goes ("Beide": into my own; a surprise always into my own)
+            const target = () => (surpriseOn() ? ME : twoLists() && view === 'other' ? OTHER : ME);
+            // never keep the other one's private item, should one ever arrive (the database already leaves them out)
+            const notTheirSecret = x => !(x.private && x.list === OTHER);
             const byPos = (a, b) => a.pos - b.pos || ms(b.created_at) - ms(a.created_at) || b.id - a.id;
 
             /* Wiedervorlage (resubmission, Doc 19.11.): wv_date = the day an item comes back, as 'YYYY-MM-DD' in local time.
@@ -620,7 +657,7 @@
                 }
                 try {
                     localStorage.setItem(CACHE_KEY, JSON.stringify(items));
-                    localStorage.setItem(SHARE_KEY, JSON.stringify({ table: shareTable, row: share }));
+                    localStorage.setItem(SHARE_KEY, JSON.stringify({ table: shareTable, row: share, priv: privOk }));
                 } catch (e) { }
             }
             function saveDraft() { try { localStorage.setItem(DRAFT_KEY, $('text').value); } catch (e) { } }
@@ -672,7 +709,9 @@
 
             /* Doc's page: his items as always; todo.shared_by and the guest's list only once todo_share answered (before the
                SQL ran it is missing: the request fails quietly and nothing else changes). The guest's list loads alongside
-               when the share is known from the last visit, else right after. */
+               when the share is known from the last visit, else right after. todo.private / todo_guest.private are asked for
+               until a 400 says 20261218_todo_private.sql has not run yet - then the same request without them, surprises off.
+               The guest's private rows never come: the policy on todo_guest leaves them out for Doc's login. */
             async function load() {
                 if (GUEST) return guestLoad();
                 const cols = 'select=id,text,done,done_at,created_at,prio,pos,wv_date';
@@ -680,9 +719,19 @@
                     send(`${table}?${cols}${more}${where}&done=is.false&order=prio.asc,pos.asc`),
                     send(`${table}?${cols}${more}${where}&done=is.true&order=done_at.desc&limit=${DONE_MAX}`)
                 ]).then(([open, done]) => open.concat(done));
-                const mine = () => both('todo', sharedCol ? ',shared_by' : '', '')
-                    .catch(e => { if (!sharedCol || e.message !== 'HTTP 400') throw e; sharedCol = false; return both('todo', '', ''); });
-                const theirs = sh => both('todo_guest', '', `&share_id=eq.${sh.id}`).catch(() => null);
+                // the newest column first: a 400 = its SQL has not run yet, ask again without it
+                const mine = async () => {
+                    for (;;) {
+                        try { return await both('todo', (sharedCol ? ',shared_by' : '') + (privCol ? ',private' : ''), ''); }
+                        catch (e) {
+                            if (e.message !== 'HTTP 400' || (!privCol && !sharedCol)) throw e;
+                            if (privCol) privCol = false; else sharedCol = false;
+                        }
+                    }
+                };
+                const theirs = sh => both('todo_guest', privCol ? ',private' : '', `&share_id=eq.${sh.id}`)
+                    .catch(e => (privCol && e.message === 'HTTP 400' ? both('todo_guest', '', `&share_id=eq.${sh.id}`) : null))
+                    .catch(() => null);
                 const known = share;
                 const [doc, sh, own] = await Promise.all([
                     mine(),
@@ -696,17 +745,20 @@
                     share = sh[0] ? shareFrom(sh[0]) : null;
                     guestRows = !share ? [] : known && known.id === share.id ? own : await theirs(share);
                 }
+                privOk = privCol;
                 // no answer for the guest's list: keep the items of it we had
                 const kept = items.filter(x => x.list === 'own');
-                items = doc.map(x => norm(x, 'doc')).concat(guestRows ? guestRows.map(x => norm(x, 'own')) : kept);
+                items = doc.map(x => norm(x, 'doc')).concat(guestRows ? guestRows.map(x => norm(x, 'own')) : kept).filter(notTheirSecret);
                 cache();
             }
             const shareFrom = r => ({ id: r.id, label: r.label, active: !!r.token_sha256 });
 
             async function guestLoad() {
                 const d = await guestRpc('todo_shared_rows', {});
-                guestShare = { id: d.share && d.share.id, label: (d.share && d.share.label) || null };
-                items = (d.doc || []).map(x => norm(x, 'doc')).concat((d.own || []).map(x => norm(x, 'own')));
+                // "surprises": the database leaves Doc's private items out and takes hers (20261218_todo_private.sql)
+                guestShare = { id: d.share && d.share.id, label: (d.share && d.share.label) || null, surprises: !!(d.share && d.share.surprises) };
+                privOk = guestShare.surprises;
+                items = (d.doc || []).map(x => norm(x, 'doc')).concat((d.own || []).map(x => norm(x, 'own'))).filter(notTheirSecret);
                 cache();
             }
             /* the link no longer works (Doc locked it or showed a newer QR code): nothing of his list stays on this device */
@@ -731,10 +783,12 @@
                 return [made && keep('angelegt ' + dayLabel(made, true)), done && keep('erledigt ' + dayLabel(done, true))]
                     .filter(Boolean).join('\u00a0· ');
             }
-            /* the line under the text: an open WV item's date tag, "von ..." for one she added to Doc's list, the dates */
+            /* the line under the text: "🎁 nur du" for a surprise (only its owner ever has it), an open WV item's date tag,
+               "von ..." for one she added to Doc's list, the dates */
             function meta(x) {
                 const when = whenLabel(x);
-                const tags = (x.wv_date && !x.done ? `<span class="wv-tag">WV ${dayLabel(x.wv_date)}</span>` : '') +
+                const tags = (x.private ? '<span class="gift-tag" title="Überraschung – nur du siehst sie">🎁 nur du</span>' : '') +
+                    (x.wv_date && !x.done ? `<span class="wv-tag">WV ${dayLabel(x.wv_date)}</span>` : '') +
                     (x.list === 'doc' && x.shared_by && twoLists() ? `<span class="who-tag">von ${GUEST ? 'dir' : esc(guestName())}</span>` : '');
                 return tags || when ? `<div class="meta">${tags}${when ? `<span class="when">${when}</span>` : ''}</div>` : '';
             }
@@ -957,14 +1011,18 @@
                 if (!text) { status('Erst die Aufgabe eintippen.'); $('text').focus(); return; }
                 const fresh = wv ? { text, prio: 1, pos: wvPos(wv), wv_date: wv } : { text, prio, pos: topPos(prio) };
                 const list = target();   // the list chosen now, also if the choice changes while saving
+                if (surpriseOn()) fresh.private = true;   // surprise mode: into my own list (target), seen only by me
                 adding(true);
                 busy++;
                 try {
                     const rows = await store.insert(list, fresh);
                     if (!rows.length) throw new Error('nichts gespeichert');
-                    items.push(norm(rows[0], list));
+                    const made = norm(rows[0], list);
+                    items.push(made);
                     // a filter on another priority would hide the new item at once: show everything again
                     if (filter && filter !== (wv ? 'wv' : prio)) setFilter(0);
+                    // a surprise while the other one's list is shown: "Beide", so it does not vanish at once
+                    if (!shows(made)) setView('both');
                     $('text').value = '';
                     saveDraft();
                     status(wv ? wvSaid(wv) : '');
@@ -1166,11 +1224,13 @@
                the other one's list while that one is chosen (the entry card then says so: "Aufgabe für ...", framed in that
                person's colour). Doc may change the guest's items like his own (only the mail button stays his).
                With an item selected (its text tapped, gold frame) a person's chip moves it instead (moveTo). */
+            const myName = () => (GUEST ? (guestShare && guestShare.label) || 'Meine' : 'Doc');   // the own chip's name
             function paintView() {
                 const two = twoLists();
                 $('who').hidden = !two;
                 const [me, other] = $('who').children;
-                me.textContent = GUEST ? (guestShare && guestShare.label) || 'Meine' : 'Doc';
+                const gift = surpriseOn();
+                me.textContent = (gift ? '🎁 ' : '') + myName();
                 other.textContent = GUEST ? OWNER_LABEL : guestName();
                 me.className = GUEST ? 'wg' : 'wd';          // each person's chip in their colour: Doc gold, the guest green
                 other.className = GUEST ? 'wd' : 'wg';
@@ -1178,10 +1238,73 @@
                 const to = target();
                 $('entry').classList.toggle('to-doc', two && to !== ME && to === 'doc');
                 $('entry').classList.toggle('to-guest', two && to !== ME && to === 'own');
+                // surprise mode: the banner, the red frame, the gift in the field; how it works under the gear
+                $('surpriseBar').hidden = !gift;
+                $('entry').classList.toggle('surprise-on', gift);
+                me.title = privOk && two ? 'Lange drücken: Überraschung an/aus' : '';
+                $('surpriseSec').hidden = !(privOk && two);
+                $('surpriseHelp').textContent = 'Lange auf „' + myName() + '“ drücken: Neue Einträge siehst nur du, bis du wieder lange drückst. ' +
+                    'Eine Aufgabe antippen, dann lange drücken: nur diese eine (nochmal: aufheben).';
                 // short enough for a 360px phone ("Für Michi: was ist zu tun?" was cut off)
                 const forWhom = 'Aufgabe für ' + (GUEST ? OWNER_LABEL : guestName());
-                $('text').placeholder = to === ME ? 'Was ist zu tun?' : forWhom;
-                $('text').setAttribute('aria-label', to === ME ? 'Neue Aufgabe' : 'Neue ' + forWhom);
+                $('text').placeholder = to === ME ? (gift ? '🎁 Was ist zu tun?' : 'Was ist zu tun?') : forWhom;
+                $('text').setAttribute('aria-label', to === ME ? (gift ? 'Neue Überraschung' : 'Neue Aufgabe') : 'Neue ' + forWhom);
+            }
+
+            /* ---------- surprise mode (20261218_todo_private.sql) ----------
+               Doc, 18.12.2026: "wenn ich lange auf ‚Doc' drücke, beziehungsweise sie lange auf [ihren Namen] drückt, dass wir dann
+               nur selbst die Einträge sehen können ... Geschenkpapier kaufen, Schleife kaufen, dass sie das nicht sieht".
+               A long press on one's own chip switches it on or off (per device); with an item selected it marks or unmarks just
+               that item - the app's way of acting on a selected item (Prio buttons, WV, the chips). Only one's own list's
+               items; the database hides a private item from the other one and never moves it across. */
+            const LONG_MS = 550;
+            let pressTimer = 0, pressFired = false, pressAt = null;
+            function pressStart(e) {
+                pressFired = false;
+                clearTimeout(pressTimer);
+                const b = e.target.closest('button');
+                if (!b || b.dataset.view !== 'me' || e.button !== 0) return;
+                pressAt = [e.clientX, e.clientY];
+                pressTimer = setTimeout(() => {
+                    pressFired = true;   // the click that follows the release is not a tap
+                    pressAt = null;
+                    try { if (navigator.vibrate) navigator.vibrate(25); } catch (x) { }
+                    longPressMe();
+                }, LONG_MS);
+            }
+            function pressEnd() { clearTimeout(pressTimer); pressAt = null; }
+            function pressMove(e) { if (pressAt && Math.hypot(e.clientX - pressAt[0], e.clientY - pressAt[1]) > 10) pressEnd(); }
+
+            function longPressMe() {
+                if (!privOk) {
+                    status(GUEST ? 'Überraschungen gehen noch nicht – ' + OWNER_LABEL + ' muss die Datenbank erst aktualisieren.'
+                        : 'Überraschungen brauchen noch das SQL 20261218_todo_private.sql.', 'err');
+                    return;
+                }
+                if (editingId) togglePrivate(editingId);
+                else setSurprise(!surprise);
+            }
+            function setSurprise(on) {
+                surprise = on;
+                try { localStorage.setItem(SURPRISE_KEY, on ? '1' : ''); } catch (e) { }
+                paintView();
+                status(on ? 'Überraschung an – nochmal lange drücken schaltet sie aus.' : 'Überraschung aus – neue Einträge sehen wieder beide.');
+            }
+            /* the selected item becomes a surprise, or stops being one (that asks first: the other one will see it) */
+            async function togglePrivate(key) {
+                const span = $('lists').querySelector(`li[data-id="${key}"] .txt`);
+                if (span) span.blur();   // ends the selection; a changed text is saved first
+                const x = byId(key);
+                if (!x) return;
+                if (x.list !== ME) { status('Nur Aufgaben aus deiner eigenen Liste können eine Überraschung sein.', 'err'); return; }
+                if (!GUEST && x.shared_by) { status('Die hat ' + guestName() + ' eingetragen – sie bleibt für beide sichtbar.', 'err'); return; }
+                await textSaved;
+                if (!items.includes(x)) return;
+                const on = !x.private;
+                const other = GUEST ? OWNER_LABEL : guestName();
+                if (!on && !(await confirmBox('Überraschung aufheben?\n' + other + ' sieht „' + x.text + '“ dann auch.', 'Aufheben'))) return;
+                if (await write(() => { x.private = on; }, () => { x.private = !on; }, () => store.patch(x, { private: on })))
+                    status(on ? '🎁 Diese Aufgabe siehst jetzt nur du.' : 'Jetzt sieht ' + other + ' sie auch.');
             }
             /* a tap on a chip: with an item selected it moves the item (the view stays), else it chooses the view */
             function whoChip(v) {
@@ -1200,6 +1323,8 @@
                 const x = byId(key);
                 const to = v === 'me' ? ME : v === 'other' ? OTHER : null;
                 if (!x || !to || x.list === to) return;
+                // a surprise never goes into the other one's list (the database refuses it as well)
+                if (x.private) { status('Eine Überraschung bleibt in deiner Liste – erst aufheben (antippen, dann lange auf „' + myName() + '“).', 'err'); return; }
                 await textSaved;         // the database copies the row: the edited text must be in it
                 if (!items.includes(x)) return;
                 const pos = x.done || x.wv_date ? null : topIn(x.prio, x, to);
@@ -1375,7 +1500,7 @@
             /* the guest's page: "Zugang hier entfernen" - back only with a new QR code from Doc */
             async function forgetGuest() {
                 if (!(await confirmBox('Den Zugang zur Liste von ' + OWNER_LABEL + ' von diesem Gerät entfernen?\nZurück geht es nur mit einem neuen QR-Code von ' + OWNER_LABEL + '.', 'Entfernen'))) return;
-                try { [GUEST_TOKEN_KEY, GUEST_CACHE_KEY, GUEST_GONE_KEY, DRAFT_KEY, VIEW_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) { }
+                try { [GUEST_TOKEN_KEY, GUEST_CACHE_KEY, GUEST_GONE_KEY, DRAFT_KEY, VIEW_KEY, SURPRISE_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) { }
                 location.reload();
             }
 
@@ -1394,16 +1519,18 @@
                     if (guestGone) { guestLost(); return; }
                     try {
                         const c = JSON.parse(localStorage.getItem(GUEST_CACHE_KEY));
-                        if (c) { items = (c.items || []).map(x => norm(x)); guestShare = c.share || null; }
+                        if (c) { items = (c.items || []).map(x => norm(x)).filter(notTheirSecret); guestShare = c.share || null; }
+                        privOk = !!(guestShare && guestShare.surprises);
                     } catch (e) { items = []; }
                 } else {
-                    try { items = (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).map(x => norm(x)); } catch (e) { items = []; }
+                    try { items = (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).map(x => norm(x)).filter(notTheirSecret); } catch (e) { items = []; }
                     try {
                         const c = JSON.parse(localStorage.getItem(SHARE_KEY));
-                        if (c) { shareTable = !!c.table; share = c.row || null; sharedCol = shareTable; }
+                        if (c) { shareTable = !!c.table; share = c.row || null; sharedCol = shareTable; privOk = !!c.priv; }
                     } catch (e) { }
                 }
                 try { const v = localStorage.getItem(VIEW_KEY); if (['me', 'other', 'both'].includes(v)) view = v; } catch (e) { }
+                try { surprise = localStorage.getItem(SURPRISE_KEY) === '1'; } catch (e) { }
                 $('entry').hidden = false;
                 $('lists').hidden = false;
                 try { $('text').value = localStorage.getItem(DRAFT_KEY) || ''; } catch (e) { }
@@ -1434,8 +1561,16 @@
                 $('micBtn').onclick = dictate;
                 $('delAll').innerHTML = ICON_DEL;
                 $('delAll').onclick = removeDone;
-                $('who').addEventListener('pointerdown', e => e.preventDefault());   // typed text stays, the keyboard open
-                $('who').onclick = e => { const b = e.target.closest('button'); if (b) whoChip(b.dataset.view); };
+                // typed text stays, the keyboard open; a long press on the own chip = surprise mode (or the selected item)
+                $('who').addEventListener('pointerdown', e => { e.preventDefault(); pressStart(e); });
+                for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $('who').addEventListener(t, pressEnd);
+                $('who').addEventListener('pointermove', pressMove);
+                $('who').addEventListener('contextmenu', e => e.preventDefault());
+                $('who').onclick = e => {
+                    if (pressFired) { pressFired = false; return; }   // the release of a long press
+                    const b = e.target.closest('button');
+                    if (b) whoChip(b.dataset.view);
+                };
                 $('shareCreate').onclick = createShare;
                 $('shareLabel').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); createShare(); } });
                 $('shareQr').onclick = shareCode;
