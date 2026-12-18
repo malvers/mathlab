@@ -39,8 +39,9 @@ final class Song {
     static Song fromAudd(JSONObject r, long now) {
         String title = str(r, "title"), artist = str(r, "artist");
         List<String[]> links = new ArrayList<>();
-        // YouTube: only a search link (opens the YouTube app) - nothing is ever downloaded
-        links.add(new String[]{"YouTube", youtubeSearch(artist, title)});
+        // YouTube: the stored link is the search (the web page's shape, and the ⋯ menu's last resort); a tap in the
+        // app plays the song in the app's own player instead (MainActivity.playFrom) - nothing is ever downloaded
+        links.add(new String[]{YOUTUBE, youtubeSearch(artist, title)});
         JSONObject sp = r.optJSONObject("spotify");
         JSONObject spUrls = sp == null ? null : sp.optJSONObject("external_urls");
         addSafe(links, "Spotify", spUrls == null ? "" : str(spUrls, "spotify"));
@@ -113,8 +114,21 @@ final class Song {
 
     // ---------- formatting (same as the web page) ----------
 
+    /** The name of the YouTube link, in the history as on the web page. */
+    static final String YOUTUBE = "YouTube";
+
+    /** "Artist Title" - what YouTube is asked for, by the search link and by the app's video search alike. */
+    static String playQuery(String artist, String title) {
+        return ((artist == null ? "" : artist.trim()) + " " + (title == null ? "" : title.trim())).trim();
+    }
+
+    /** True for the YouTube link of an entry - played in the app on a tap instead of opening the search. */
+    static boolean isYoutube(String[] link) {
+        return link != null && link.length >= 2 && YOUTUBE.equals(link[0]);
+    }
+
     static String youtubeSearch(String artist, String title) {
-        String q = ((artist == null ? "" : artist) + " " + (title == null ? "" : title)).trim();
+        String q = playQuery(artist, title);
         // encodeURIComponent style: spaces as %20, which the YouTube app reads as well
         // (the Charset overload of URLEncoder.encode needs Android 13, hence the name)
         try {

@@ -7,7 +7,9 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -16,7 +18,10 @@ import android.graphics.drawable.RippleDrawable;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputType;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -45,8 +50,14 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * DocMusik - which song is playing right now? The native twin of docalvers.de/docmusik/ (HTML/docmusik/index.html):
@@ -54,14 +65,22 @@ import java.util.Locale;
  * instead of Chrome's filtered opus, because the web page recorded too poorly on the Pixel (Doc, 16.12.2026).
  *
  * Tap "Erkennen": 8/12/16/20 s are recorded, written as a 16-bit mono WAV and posted to https://api.audd.io/. The hit
- * shows title, artist, album, release date and links (YouTube search first - nothing is ever downloaded from
- * YouTube - then Spotify, Apple Music, Deezer, lis.tn) and goes to the history, newest first.
+ * shows title, artist, album, release date and links (YouTube first, then Spotify, Apple Music, Deezer, lis.tn) and
+ * goes to the history, newest first.
  * "Letzte Aufnahme anhören" plays exactly the WAV that was sent.
  *
- * The AudD token is pasted once into the settings and lives only in this app's private SharedPreferences (no backup,
- * see res/xml/keine_sicherung.xml). It is never in the code, never logged, never shown again.
+ * "▶ YouTube" (hit and history) plays the song right here, in the player bar at the bottom - one embedded YouTube
+ * player as on the Mac list page ({@link Player}): pause, "weiter", the next song of the history follows by itself,
+ * the playing row is marked. "Verlauf abspielen" plays the history from the newest song on, "Shuffle" all of it in
+ * random order. The exact video for "Artist Title" comes from the YouTube Data API ({@link YouTube}, with the key Doc
+ * pastes once into the settings) and is remembered per song ({@link VideoCache}); a link pasted in the ⋯ menu works
+ * without a key. Nothing is downloaded, and the player pauses when the app leaves the screen (YouTube's terms).
+ *
+ * The AudD token and the YouTube key are pasted once into the settings and live only in this app's private
+ * SharedPreferences (no backup, see res/xml/keine_sicherung.xml). They are never in the code, never logged, never
+ * shown again.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements Player.Listener {
     // Doc's palette, the values of HTML/svp/svp-tokens.css (navy scheme)
     static final int BG = 0xFF08142A, CARD = 0xFF0E244E, HEAD = 0xFFF8FBFF;
     static final int TEXT = 0xEBE1EBFA, MUTED = 0xA6AABEDC, LINE = 0x3878A0DC, ROW_LINE = 0x1F78A0DC;
@@ -76,6 +95,10 @@ public class MainActivity extends Activity {
     // app-private SharedPreferences; the token is only ever stored here
     private static final String PREFS = "docmusik";
     private static final String K_TOKEN = "audd-token", K_SECS = "sekunden", K_HIST = "verlauf", K_COUNT = "anfragen";
+    /** the YouTube Data API key (only ever in PREFS, like the token); the found videos live in their own file */
+    private static final String K_YT_KEY = "youtube-key", PREFS_YT = "docmusik-yt";
+    /** player states of the IFrame API */
+    private static final int ST_ENDED = 0, ST_PLAYING = 1, ST_PAUSED = 2, ST_BUFFERING = 3;
     private static final String LAST_WAV = "letzte-aufnahme.wav";
 
     private SharedPreferences prefs;
@@ -92,17 +115,64 @@ public class MainActivity extends Activity {
     private Views.Meter meter;
     private ScrollView scroll;
 
+    // YouTube key in the settings
+    private EditText ytField;
+    private TextView ytKeyState, ytDelete, ytCount;
+
+    // the player bar at the bottom and its ⋯ panel
+    private LinearLayout bar, barMenu, pasteRow, histPlay;
+    private FrameLayout videoBox;
+    private TextView pTitle, pArtist, pQueue, pState, pToggle, pNext, pMore, pInfo, pOpen, pOther;
+    private EditText pasteField;
+    private final Map<Long, View> histRows = new HashMap<>();
+
     // the running attempt: idle | rec | ask
     private String phase = "idle";
     private int runId;
     private Recorder recorder;
     private Audd.Request request;
-    private MediaPlayer player;
+    private MediaPlayer player;   // "Letzte Aufnahme anhören"
+
+    // the YouTube side (main thread only, except the lookups on their own thread)
+    private Player yt;
+    private VideoCache videos;
+    private Queue queue;
+    private Song playing;
+    private VideoCache.Entry playingVideo;
+    private volatile int ytGen;
+    private int ytState = -1, skips;
+    private boolean auto, visible;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService lookups = Executors.newSingleThreadExecutor();
+    private volatile YouTube.Request ytRequest;
+    private String certSha1;
+    private final Runnable startCheck = () -> {
+        if (playingVideo != null && ytState != ST_PLAYING && ytState != ST_BUFFERING && ytState != ST_PAUSED) {
+            pSay("Startet nicht? Einmal ins Video tippen.", ALARM);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        SharedPreferences yp = getSharedPreferences(PREFS_YT, MODE_PRIVATE);
+        videos = new VideoCache(new VideoCache.Store() {
+            @Override
+            public String get(String key) {
+                return yp.getString(key, null);
+            }
+
+            @Override
+            public void put(String key, String value) {
+                yp.edit().putString(key, value).apply();
+            }
+
+            @Override
+            public void remove(String key) {
+                yp.edit().remove(key).apply();
+            }
+        });
         display = getResources().getFont(R.font.orbitron);
         setContentView(build());
         renderHistory();
@@ -114,11 +184,24 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        visible = true;
+        if (yt != null) yt.onResume();
+    }
+
+    @Override
     protected void onStop() {
         super.onStop();
+        visible = false;
         // Android hands a background app nothing but silence from the microphone: stop rather than send that
         if (phase.equals("rec") && recorder != null) recorder.cancel();
         stopPlayback();
+        // YouTube plays only while it can be seen: off the screen it pauses (and does not move on by itself)
+        if (yt != null) {
+            yt.pause();
+            yt.onPause();
+        }
     }
 
     @Override
@@ -128,6 +211,13 @@ public class MainActivity extends Activity {
         if (recorder != null) recorder.cancel();
         if (request != null) request.cancel();
         stopPlayback();
+        ytGen++;
+        YouTube.Request r = ytRequest;
+        if (r != null) r.cancel();
+        lookups.shutdownNow();
+        main.removeCallbacksAndMessages(null);
+        if (yt != null) yt.destroy();
+        yt = null;
     }
 
     // ---------- the screen ----------
@@ -253,6 +343,20 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
         hp.topMargin = px(26);
         hist.addView(h2("Verlauf"));
+        // play the whole history in the app: in order (newest first) or shuffled
+        histPlay = new LinearLayout(this);
+        histPlay.setGravity(Gravity.CENTER_VERTICAL);
+        TextView playAll = button("▶ Verlauf abspielen", true);
+        playAll.setOnClickListener(v -> playHistory(false));
+        histPlay.addView(playAll, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView shuffle = button("Shuffle", false);
+        shuffle.setOnClickListener(v -> playHistory(true));
+        LinearLayout.LayoutParams shp = new LinearLayout.LayoutParams(-2, -2);
+        shp.leftMargin = px(10);
+        histPlay.addView(shuffle, shp);
+        LinearLayout.LayoutParams hpp = new LinearLayout.LayoutParams(-1, -2);
+        hpp.bottomMargin = px(6);
+        hist.addView(histPlay, hpp);
         histEmpty = text("Noch nichts erkannt.", 16, MUTED);
         hist.addView(histEmpty);
         histList = new LinearLayout(this);
@@ -267,7 +371,141 @@ public class MainActivity extends Activity {
         cp.topMargin = px(14);
         hist.addView(histClear, cp);
         col.addView(hist, hp);
-        return scroll;
+
+        // the screen: everything scrolls, the player bar stays at the bottom (only once something plays)
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(BG);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        root.addView(buildBar(), new LinearLayout.LayoutParams(-1, -2));
+        return root;
+    }
+
+    /**
+     * The player bar, as the Mac list page on a phone: the video tile left (200 x 200 dp, YouTube's minimum, nothing
+     * ever drawn over it), title / artist / place in the queue / state right, then pause, "weiter" and ⋯. The ⋯
+     * panel opens below, inside the bar - never as a popup over the video.
+     */
+    private View buildBar() {
+        bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.VERTICAL);
+        bar.setVisibility(View.GONE);
+        bar.setPadding(px(8), px(8), px(8), px(8));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(CARD);
+        android.graphics.drawable.LayerDrawable edge = new android.graphics.drawable.LayerDrawable(
+                new Drawable[]{bg, lineDrawable(LINE)});
+        edge.setLayerGravity(1, Gravity.TOP | Gravity.FILL_HORIZONTAL);
+        edge.setLayerHeight(1, Math.max(1, px(1)));
+        bar.setBackground(edge);
+        bar.setElevation(px(12));
+
+        LinearLayout top = new LinearLayout(this);
+        videoBox = new FrameLayout(this);
+        videoBox.setBackgroundColor(0xFF000000);
+        top.addView(videoBox, new LinearLayout.LayoutParams(px(200), px(200)));
+
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setPadding(px(10), px(2), 0, 0);
+        pTitle = text("", 18, LAMBDA);
+        pTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        pTitle.setMaxLines(3);
+        pTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        info.addView(pTitle);
+        pArtist = text("", 16, TEXT);
+        pArtist.setMaxLines(2);
+        pArtist.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        info.addView(pArtist);
+        pQueue = text("", 14, MUTED);
+        pQueue.setPadding(0, px(2), 0, 0);
+        info.addView(pQueue);
+        info.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout btns = new LinearLayout(this);
+        btns.setGravity(Gravity.CENTER_VERTICAL);
+        pToggle = barButton("❚❚", "Pause", true);
+        pToggle.setOnClickListener(v -> ytToggle());
+        btns.addView(pToggle, new LinearLayout.LayoutParams(px(48), px(44)));
+        pNext = barButton("⏭\uFE0E", "weiter", false);
+        pNext.setOnClickListener(v -> ytNext(false));
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(px(48), px(44));
+        np.leftMargin = px(6);
+        btns.addView(pNext, np);
+        pMore = barButton("⋯", "Mehr", false);
+        pMore.setOnClickListener(v -> barMenu(barMenu.getVisibility() != View.VISIBLE));
+        btns.addView(pMore, np);
+        info.addView(btns);
+        top.addView(info, new LinearLayout.LayoutParams(0, px(200), 1));
+        bar.addView(top);
+        // searching, errors, hints: full width under the video (the Mac page's .pstate)
+        pState = text("", 16, MUTED);
+        pState.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        pState.setVisibility(View.GONE);
+        pState.setPadding(px(2), px(8), px(2), 0);
+        bar.addView(pState, new LinearLayout.LayoutParams(-1, -2));
+
+        // ⋯ panel: which video, the next hit, a pasted link, the YouTube search as last resort, close
+        barMenu = new LinearLayout(this);
+        barMenu.setOrientation(LinearLayout.VERTICAL);
+        barMenu.setVisibility(View.GONE);
+        barMenu.setPadding(0, px(10), 0, 0);
+        pInfo = text("", 15, MUTED);
+        barMenu.addView(pInfo);
+        Views.Flow acts = new Views.Flow(this, px(8), px(8));
+        pOther = button("nächster Treffer", false);
+        pOther.setOnClickListener(v -> ytOtherHit());
+        acts.addView(pOther);
+        TextView paste = button("YouTube-Link einfügen", false);
+        paste.setOnClickListener(v -> showPaste(pasteRow.getVisibility() != View.VISIBLE));
+        acts.addView(paste);
+        TextView search = button("auf YouTube suchen ↗", false);
+        search.setOnClickListener(v -> {
+            if (playing != null) open(Song.youtubeSearch(playing.artist, playing.title));
+        });
+        acts.addView(search);
+        pOpen = button("Video auf YouTube ↗", false);
+        pOpen.setOnClickListener(v -> {
+            if (playingVideo != null && playingVideo.playable()) open(YouTube.watchUrl(playingVideo.id));
+        });
+        acts.addView(pOpen);
+        TextView close = button("Player schließen", false);
+        close.setOnClickListener(v -> ytClose());
+        acts.addView(close);
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, -2);
+        ap.topMargin = px(8);
+        barMenu.addView(acts, ap);
+
+        pasteRow = new LinearLayout(this);
+        pasteRow.setGravity(Gravity.CENTER_VERTICAL);
+        pasteRow.setVisibility(View.GONE);
+        pasteField = new EditText(this);
+        pasteField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        pasteField.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        pasteField.setHint("YouTube-Link oder ID");
+        pasteField.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        pasteField.setTextColor(TEXT);
+        pasteField.setHintTextColor(MUTED);
+        pasteField.setBackground(box(INPUT_BG, LINE, 10));
+        pasteField.setPadding(px(12), px(8), px(12), px(8));
+        pasteField.setMinHeight(px(46));
+        pasteField.setOnEditorActionListener((v, id, e) -> {
+            if (id == EditorInfo.IME_ACTION_DONE) {
+                usePasted();
+                return true;
+            }
+            return false;
+        });
+        pasteRow.addView(pasteField, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView take = button("übernehmen", true);
+        take.setOnClickListener(v -> usePasted());
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(-2, -2);
+        tp.leftMargin = px(8);
+        pasteRow.addView(take, tp);
+        LinearLayout.LayoutParams prp = new LinearLayout.LayoutParams(-1, -2);
+        prp.topMargin = px(10);
+        barMenu.addView(pasteRow, prp);
+        bar.addView(barMenu, new LinearLayout.LayoutParams(-1, -2));
+        return bar;
     }
 
     private View buildSettings() {
@@ -320,6 +558,66 @@ public class MainActivity extends Activity {
         where.setLinkTextColor(LAMBDA);
         where.setMovementMethod(LinkMovementMethod.getInstance());
         settings.addView(where);
+
+        // the YouTube Data API key: masked like the token, only in this app's storage
+        settings.addView(label("YouTube-Schlüssel (Abspielen in der App)", 14));
+        LinearLayout yfield = new LinearLayout(this);
+        yfield.setGravity(Gravity.CENTER_VERTICAL);
+        ytField = new EditText(this);
+        ytField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        ytField.setTransformationMethod(PasswordTransformationMethod.getInstance());
+        ytField.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        ytField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        ytField.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        ytField.setTextColor(TEXT);
+        ytField.setHintTextColor(MUTED);
+        ytField.setBackground(box(INPUT_BG, LINE, 10));
+        ytField.setPadding(px(12), px(10), px(12), px(10));
+        ytField.setMinHeight(px(48));
+        ytField.setOnEditorActionListener((v, id, e) -> {
+            if (id == EditorInfo.IME_ACTION_DONE) {
+                saveYtKey();
+                return true;
+            }
+            return false;
+        });
+        yfield.addView(ytField, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView ysave = button("Speichern", true);
+        ysave.setOnClickListener(v -> saveYtKey());
+        LinearLayout.LayoutParams ysp = new LinearLayout.LayoutParams(-2, -2);
+        ysp.leftMargin = px(8);
+        yfield.addView(ysave, ysp);
+        settings.addView(yfield, new LinearLayout.LayoutParams(-1, -2));
+        ytKeyState = hint("");
+        settings.addView(ytKeyState);
+        TextView yhow = hint("");
+        SpannableStringBuilder yh = new SpannableStringBuilder("Einmalig: ");
+        int ya = yh.length();
+        yh.append("console.cloud.google.com");
+        yh.setSpan(new URLSpan("https://console.cloud.google.com/apis/library/youtube.googleapis.com"), ya,
+                yh.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        yh.append(" → „YouTube Data API v3“ aktivieren → Anmeldedaten → API-Schlüssel erstellen → hier einfügen. "
+                + "Bleibt nur auf diesem Gerät. Jedes Lied wird einmal gesucht und dann gemerkt (100 Suchen am Tag "
+                + "kostenlos). Einschränken (empfohlen): API „YouTube Data API v3“, Android-App „" + getPackageName()
+                + "“, SHA-1 " + certSha1(true) + ".");
+        yhow.setText(yh);
+        yhow.setLinkTextColor(LAMBDA);
+        yhow.setMovementMethod(LinkMovementMethod.getInstance());
+        yhow.setTextIsSelectable(false);
+        settings.addView(yhow);
+        ytCount = hint("");
+        settings.addView(ytCount);
+        ytDelete = button("YouTube-Schlüssel löschen", false);
+        ytDelete.setOnClickListener(v -> confirm("YouTube-Schlüssel von diesem Gerät löschen? Schon gefundene Videos "
+                + "bleiben gemerkt.", () -> {
+            prefs.edit().remove(K_YT_KEY).apply();
+            renderSettings();
+            say("YouTube-Schlüssel gelöscht.", 0, null);
+        }));
+        LinearLayout.LayoutParams ydp = new LinearLayout.LayoutParams(-2, -2);
+        ydp.topMargin = px(10);
+        settings.addView(ytDelete, ydp);
 
         settings.addView(label("Zuhören", 14));
         Views.Flow row = new Views.Flow(this, px(8), px(8));
@@ -375,6 +673,72 @@ public class MainActivity extends Activity {
             styleButton(b, (Integer) b.getTag() == secs);
         }
         countLine.setText("Anfragen von diesem Gerät bisher: " + prefs.getInt(K_COUNT, 0));
+        String k = ytKey();
+        ytKeyState.setTextColor(k.isEmpty() ? MUTED : PHI);
+        ytKeyState.setText(k.isEmpty() ? "Noch kein Schlüssel – ohne ihn spielt nur ein über ⋯ eingefügter Link."
+                : "Schlüssel ist gespeichert (" + k.length() + " Zeichen). Zum Ersetzen einfach einen neuen einfügen.");
+        ytField.setHint(k.isEmpty() ? "hier einfügen" : "gespeichert");
+        ytDelete.setVisibility(k.isEmpty() ? View.GONE : View.VISIBLE);
+        int n = getSharedPreferences(PREFS_YT, MODE_PRIVATE).getAll().size();
+        ytCount.setText("Gemerkte Videos: " + n);
+    }
+
+    private String ytKey() {
+        String k = prefs.getString(K_YT_KEY, "");
+        return k == null ? "" : k.trim();
+    }
+
+    private void saveYtKey() {
+        String v = ytField.getText().toString().trim();
+        ytField.setText("");
+        if (v.isEmpty()) {
+            renderSettings();
+            return;
+        }
+        // Google API keys: "AIza" + 35 characters
+        if (!v.matches("AIza[0-9A-Za-z_-]{35}")) {
+            say("Das sieht nicht wie ein Google-API-Schlüssel aus (beginnt mit „AIza“, 39 Zeichen) – nicht gespeichert.",
+                    ALARM, null);
+            return;
+        }
+        if (!prefs.edit().putString(K_YT_KEY, v).commit()) {
+            say("Speichern ging nicht (App-Speicher voll?).", ALARM, null);
+            return;
+        }
+        renderSettings();
+        hideKeyboard();
+        say("YouTube-Schlüssel gespeichert. Jetzt spielt „▶ YouTube“ das Lied hier in der App.", PHI, null);
+    }
+
+    /**
+     * SHA-1 of this APK's signing certificate: sent as X-Android-Cert (with X-Android-Package), so a key restricted
+     * to this app works; with colons for the settings text. "" if Android does not tell.
+     */
+    @SuppressWarnings("deprecation")
+    private String certSha1(boolean colons) {
+        if (certSha1 == null) {
+            certSha1 = "";
+            try {
+                PackageManager pm = getPackageManager();
+                Signature[] sigs;
+                if (Build.VERSION.SDK_INT >= 28) {
+                    PackageInfo pi = pm.getPackageInfo(getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+                    sigs = pi.signingInfo == null ? null : pi.signingInfo.getApkContentsSigners();
+                } else {
+                    sigs = pm.getPackageInfo(getPackageName(), PackageManager.GET_SIGNATURES).signatures;
+                }
+                if (sigs != null && sigs.length > 0) {
+                    byte[] d = MessageDigest.getInstance("SHA-1").digest(sigs[0].toByteArray());
+                    StringBuilder b = new StringBuilder();
+                    for (byte x : d) b.append(String.format(Locale.ROOT, "%02X", x));
+                    certSha1 = b.toString();
+                }
+            } catch (Exception e) {
+                // no header then; an unrestricted key still works
+            }
+        }
+        if (!colons) return certSha1;
+        return certSha1.replaceAll("(..)(?!$)", "$1:");
     }
 
     private void openSettings(boolean open) {
@@ -445,6 +809,7 @@ public class MainActivity extends Activity {
     private void start(String token) {
         hideKeyboard();
         stopPlayback();   // never play the last recording into the microphone
+        if (yt != null && playing != null) yt.pause();   // nor the YouTube song
         diag.setVisibility(View.GONE);
         final int secs = secs();
         final int id = ++runId;
@@ -542,7 +907,7 @@ public class MainActivity extends Activity {
         request = null;
         dial.set("idle", "Erkennen", "", 0);
         meter.setVisibility(View.INVISIBLE);
-        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        keepScreen();
         if (settings.getVisibility() == View.VISIBLE) renderSettings();   // request counter
     }
 
@@ -604,6 +969,7 @@ public class MainActivity extends Activity {
         }
         File f = new File(getCacheDir(), LAST_WAV);
         if (!f.exists()) return;
+        if (yt != null && playing != null) yt.pause();
         MediaPlayer p = new MediaPlayer();
         try {
             p.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
@@ -655,8 +1021,8 @@ public class MainActivity extends Activity {
         }
         rLinks.removeAllViews();
         for (String[] l : e.links) {
-            TextView a = pill(l[0], l[0].equals("YouTube"));
-            a.setOnClickListener(v -> open(l[1]));
+            TextView a = pill(Song.isYoutube(l) ? PLAY_LABEL : l[0], Song.isYoutube(l));
+            wireLink(a, e, l);
             rLinks.addView(a);
         }
         result.setVisibility(View.VISIBLE);
@@ -666,12 +1032,15 @@ public class MainActivity extends Activity {
     private void renderHistory() {
         List<Song> h = Song.parseHistory(prefs.getString(K_HIST, ""));
         histList.removeAllViews();
+        histRows.clear();
         for (int i = 0; i < h.size() && i < HISTORY_SHOWN; i++) {
             Song e = h.get(i);
             LinearLayout li = new LinearLayout(this);
             li.setOrientation(LinearLayout.VERTICAL);
             li.setPadding(0, px(12), 0, px(12));
-            li.setBackground(topRule());
+            li.setTag(e);
+            histRows.put(e.t, li);
+            paintRow(li, same(e, playing));
             li.addView(text(Song.fmtStamp(e.t), 15, MUTED));
             SpannableStringBuilder s = new SpannableStringBuilder(e.title.isEmpty() ? "(ohne Titel)" : e.title);
             s.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -681,11 +1050,11 @@ public class MainActivity extends Activity {
             li.addView(song);
             Views.Flow hl = new Views.Flow(this, px(16), px(0));
             for (String[] l : e.links) {
-                TextView a = text(l[0], 16, LAMBDA);
+                TextView a = text(Song.isYoutube(l) ? PLAY_LABEL : l[0], 16, LAMBDA);
                 a.setPaintFlags(a.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
                 a.setPadding(0, px(6), 0, px(6));
                 a.setBackground(ripple(null));
-                a.setOnClickListener(v -> open(l[1]));
+                wireLink(a, e, l);
                 hl.addView(a);
             }
             LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
@@ -700,6 +1069,16 @@ public class MainActivity extends Activity {
         }
         histEmpty.setVisibility(h.isEmpty() ? View.VISIBLE : View.GONE);
         histClear.setVisibility(h.isEmpty() ? View.GONE : View.VISIBLE);
+        histPlay.setVisibility(h.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    /** The name the YouTube link shows in the app: it plays here instead of opening YouTube. */
+    private static final String PLAY_LABEL = "▶ YouTube";
+
+    /** A link of an entry: YouTube plays the song in the player bar (and the history on from it), the rest opens. */
+    private void wireLink(TextView a, Song e, String[] l) {
+        if (Song.isYoutube(l)) a.setOnClickListener(v -> playFrom(e));
+        else a.setOnClickListener(v -> open(l[1]));
     }
 
     private void open(String url) {
@@ -709,6 +1088,409 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             say("Kein Programm für diesen Link gefunden.", ALARM, url);
         }
+    }
+
+    // ---------- the YouTube player ----------
+
+    private static boolean same(Song a, Song b) {
+        return a != null && b != null && a.t == b.t && a.title.equals(b.title) && a.artist.equals(b.artist);
+    }
+
+    /** "Verlauf abspielen" (newest first) or "Shuffle" (all of it, random order). */
+    private void playHistory(boolean shuffle) {
+        List<Song> h = Song.parseHistory(prefs.getString(K_HIST, ""));
+        if (h.isEmpty()) return;
+        playQueue(shuffle ? Queue.shuffled(h, new Random()) : Queue.inOrder(h, 0), true);
+    }
+
+    /** "▶ YouTube" of a hit or a history row: this song now, then the history on from it. Again = pause/play. */
+    private void playFrom(Song e) {
+        if (same(e, playing) && playingVideo != null) {
+            ytToggle();
+            return;
+        }
+        List<Song> h = Song.parseHistory(prefs.getString(K_HIST, ""));
+        int at = -1;
+        for (int i = 0; i < h.size() && at < 0; i++) if (same(h.get(i), e)) at = i;
+        List<Song> one = new java.util.ArrayList<>();
+        one.add(e);
+        playQueue(at >= 0 ? Queue.inOrder(h, at) : Queue.inOrder(one, 0), false);
+    }
+
+    private void playQueue(Queue q, boolean auto) {
+        if (q.isEmpty()) return;
+        queue = q;
+        skips = 0;
+        playSong(q.current(), auto);
+    }
+
+    /**
+     * One song into the player: its remembered video at once, else one YouTube search (on the lookup thread).
+     * {@code auto} = part of "Verlauf abspielen" / "Shuffle" / "weiter": a song without a playable video is skipped.
+     */
+    private void playSong(Song s, boolean auto) {
+        final int gen = ++ytGen;
+        this.auto = auto;
+        main.removeCallbacks(startCheck);
+        stopPlayback();   // "Letzte Aufnahme anhören" never plays over the song
+        playing = s;
+        playingVideo = null;
+        ytState = -1;
+        bar.setVisibility(View.VISIBLE);
+        pTitle.setText(s.title.isEmpty() ? "(ohne Titel)" : s.title);
+        pArtist.setText(s.artist);
+        pArtist.setVisibility(s.artist.isEmpty() ? View.GONE : View.VISIBLE);
+        pQueue.setText(queue != null && queue.size() > 1 ? queue.label() : "");
+        pQueue.setVisibility(pQueue.getText().length() == 0 ? View.GONE : View.VISIBLE);
+        pInfo.setText("");
+        pSay("", 0);
+        barMenu(false);
+        paintToggle();
+        markPlaying();
+        ensurePlayer();
+        yt.pause();   // the previous song stops at once, even while the next one is still searched
+        keepScreen();
+
+        long now = System.currentTimeMillis();
+        VideoCache.Entry e = videos.get(s.artist, s.title);
+        if (e != null && e.playable()) {
+            startVideo(e);
+            return;
+        }
+        if (e != null && e.freshNone(now)) {
+            notPlayable("Auf YouTube nichts Abspielbares gefunden.", gen);
+            return;
+        }
+        String key = ytKey();
+        if (key.isEmpty()) {
+            pSay("Noch keine Video-Quelle: einmalig einen YouTube-Schlüssel in den Einstellungen (Zahnrad oben) "
+                    + "einfügen – oder unter ⋯ einen YouTube-Link einfügen.", ALARM);
+            barMenu(true);
+            return;
+        }
+        pSay("Suche das Video auf YouTube …", 0);
+        search(gen, s, key, false);
+    }
+
+    /** Looks the song up on the lookup thread; the answer only counts while the song is still the one wanted. */
+    private void search(int gen, Song s, String key, boolean again) {
+        final String pkg = getPackageName(), cert = certSha1(false);
+        lookups.execute(() -> {
+            if (gen != ytGen) return;   // already moved on: spend no search on it
+            VideoCache.Entry r;
+            try {
+                r = lookup(s, key, pkg, cert, again);
+            } catch (YouTube.Fail f) {
+                main.post(() -> {
+                    if (gen != ytGen) return;
+                    pInfo.setText(f.detail);
+                    pSay(f.getMessage(), ALARM);
+                    barMenu(true);
+                });
+                return;
+            }
+            main.post(() -> {
+                if (gen != ytGen) return;
+                if (r.playable()) startVideo(r);
+                else notPlayable(again ? "Kein weiterer Treffer auf YouTube." : "Auf YouTube nichts Abspielbares gefunden.", gen);
+            });
+        });
+    }
+
+    /**
+     * Lookup thread: the remembered video, or one search whose best hit is remembered for good. {@code again} = the
+     * known hits were all wrong: search once more, without them.
+     */
+    private VideoCache.Entry lookup(Song s, String key, String pkg, String cert, boolean again) throws YouTube.Fail {
+        VideoCache.Entry old = videos.get(s.artist, s.title);
+        if (!again && old != null && (old.playable() || old.freshNone(System.currentTimeMillis()))) return old;
+        YouTube.Request r = new YouTube.Request();
+        ytRequest = r;
+        try {
+            List<YouTube.Hit> hits = r.search(s.artist, s.title, key, pkg, cert);
+            VideoCache.Entry e = VideoCache.fromHits(hits, old == null ? null : old.bad, System.currentTimeMillis());
+            videos.put(s.artist, s.title, e);
+            return e;
+        } finally {
+            ytRequest = null;
+        }
+    }
+
+    /** The next song of the queue is looked up while this one plays, so "weiter" starts at once. */
+    private void prefetch() {
+        Song n = queue == null ? null : queue.peek(1);
+        String key = ytKey();
+        if (n == null || key.isEmpty()) return;
+        VideoCache.Entry c = videos.get(n.artist, n.title);
+        if (c != null && (c.playable() || c.freshNone(System.currentTimeMillis()))) return;
+        final int gen = ytGen;
+        final String pkg = getPackageName(), cert = certSha1(false);
+        lookups.execute(() -> {
+            if (gen != ytGen) return;
+            try {
+                lookup(n, key, pkg, cert, false);
+            } catch (YouTube.Fail ignored) {
+                // it shows when that song is reached
+            }
+        });
+    }
+
+    private void startVideo(VideoCache.Entry e) {
+        playingVideo = e;
+        pInfo.setText("Video: " + (e.info.isEmpty() ? YouTube.watchUrl(e.id) : e.info)
+                + (e.manual ? " (von dir eingefügt)" : ""));
+        pSay("", 0);
+        ensurePlayer();
+        // off the screen (a search that finished late, a skipped song) it is only cued and waits for ▶
+        yt.load(e.id, visible);
+        main.removeCallbacks(startCheck);
+        if (visible) main.postDelayed(startCheck, 8000);
+        prefetch();
+    }
+
+    /** No playable video for this song: in a running queue on to the next one (at most 3 in a row), else ask. */
+    private void notPlayable(String why, int gen) {
+        playingVideo = null;
+        if (auto && queue != null && queue.peek(1) != null && skips < 3) {
+            skips++;
+            pSay(why + " Weiter mit dem nächsten Lied …", ALARM);
+            main.postDelayed(() -> {
+                if (gen == ytGen) ytNext(true);
+            }, 2500);
+        } else {
+            pSay(why + " Unter ⋯ einen YouTube-Link einfügen?", ALARM);
+            barMenu(true);
+        }
+    }
+
+    private void ensurePlayer() {
+        if (yt != null) return;
+        yt = new Player(this, this);
+        videoBox.addView(yt.web, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    private void ytToggle() {
+        if (yt == null || playingVideo == null) return;
+        if (ytState == ST_PLAYING || ytState == ST_BUFFERING) {
+            yt.pause();
+        } else {
+            stopPlayback();
+            yt.play();
+        }
+    }
+
+    /** "weiter" or the end of a song: the next song of the queue; at its end the player stays on the last one. */
+    private void ytNext(boolean byItself) {
+        if (queue == null) return;
+        Song n = queue.advance();
+        if (n == null) {
+            pSay(queue.shuffled ? "Alle Lieder gespielt." : "Ende des Verlaufs.", 0);
+            return;
+        }
+        if (!byItself) skips = 0;
+        playSong(n, true);
+    }
+
+    /** "nächster Treffer": the playing video is the wrong one - the next stored hit, else one more search. */
+    private void ytOtherHit() {
+        if (playing == null) return;
+        long now = System.currentTimeMillis();
+        VideoCache.Entry e = playingVideo != null ? playingVideo : videos.get(playing.artist, playing.title);
+        if (e == null) e = new VideoCache.Entry("", "", null, null, false, now);
+        VideoCache.Entry n = VideoCache.next(e, now);
+        videos.put(playing.artist, playing.title, n);
+        barMenu(false);
+        if (n.playable()) {
+            pSay("Nächster Treffer …", 0);
+            startVideo(n);
+            return;
+        }
+        String key = ytKey();
+        if (key.isEmpty()) {
+            playingVideo = null;
+            pSay("Kein weiterer Treffer gespeichert – unter ⋯ den richtigen YouTube-Link einfügen.", ALARM);
+            return;
+        }
+        playingVideo = null;
+        auto = false;   // asked for this song: nothing found means ask, not skip
+        if (yt != null) yt.pause();
+        pSay("Suche weitere Treffer auf YouTube …", 0);
+        search(++ytGen, playing, key, true);
+    }
+
+    private void ytClose() {
+        ytGen++;
+        main.removeCallbacks(startCheck);
+        if (yt != null) yt.stop();
+        playing = null;
+        playingVideo = null;
+        queue = null;
+        ytState = -1;
+        barMenu(false);
+        hideKeyboard();
+        bar.setVisibility(View.GONE);
+        markPlaying();
+        keepScreen();
+    }
+
+    private void showPaste(boolean show) {
+        pasteRow.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (show) {
+            pasteField.setText("");
+            pasteField.requestFocus();
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.showSoftInput(pasteField, 0);
+        }
+    }
+
+    /** A pasted link or id becomes this song's video for good (a search never replaces it). */
+    private void usePasted() {
+        if (playing == null) return;
+        String id = YouTube.videoId(pasteField.getText().toString());
+        if (id == null) {
+            pSay("Das ist kein YouTube-Link (und keine Video-ID).", ALARM);
+            return;
+        }
+        VideoCache.Entry e = VideoCache.manual(id, System.currentTimeMillis());
+        videos.put(playing.artist, playing.title, e);
+        if (pasteField.getWindowToken() != null) {
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.hideSoftInputFromWindow(pasteField.getWindowToken(), 0);
+        }
+        barMenu(false);
+        ytGen++;   // a search still running for this song must not replace it
+        stopPlayback();
+        startVideo(e);
+    }
+
+    private void barMenu(boolean open) {
+        barMenu.setVisibility(open ? View.VISIBLE : View.GONE);
+        pMore.setTextColor(open ? LAMBDA : TEXT);
+        pMore.setBackground(ripple(box(BG, open ? LAMBDA : LINE, 10)));
+        boolean has = playingVideo != null && playingVideo.playable();
+        pOpen.setVisibility(has ? View.VISIBLE : View.GONE);
+        pInfo.setVisibility(pInfo.getText().length() == 0 ? View.GONE : View.VISIBLE);
+        if (!open) showPaste(false);
+    }
+
+    @Override
+    public void onPlayerReady() {
+        // a pending video is loaded by Player itself
+    }
+
+    @Override
+    public void onPlayerState(int st) {
+        ytState = st;
+        paintToggle();
+        keepScreen();
+        if (st == ST_PLAYING) {
+            skips = 0;
+            main.removeCallbacks(startCheck);
+            if (pState.getCurrentTextColor() == ALARM && pState.getText().toString().startsWith("Startet nicht")) {
+                pSay("", 0);
+            }
+        }
+        if (st == ST_ENDED && playing != null && playingVideo != null) ytNext(true);
+    }
+
+    /**
+     * 100 = video gone, 101/150 = its owner forbids embedding, 2/5 = bad id / player trouble: the next stored hit
+     * (never for a pasted video). 152/153 = YouTube refuses the player itself (missing app identity).
+     */
+    @Override
+    public void onPlayerError(int code) {
+        VideoCache.Entry e = playingVideo;
+        if (playing == null || e == null) return;
+        main.removeCallbacks(startCheck);
+        if (code == 152 || code == 153) {
+            pSay("YouTube lehnt den Player ab (Fehler " + code + ": Player-Konfiguration).", ALARM);
+            return;
+        }
+        if (!e.manual && (code == 2 || code == 5 || code == 100 || code == 101 || code == 150)) {
+            VideoCache.Entry n = VideoCache.next(e, System.currentTimeMillis());
+            videos.put(playing.artist, playing.title, n);
+            if (n.playable()) {
+                pSay("Dieses Video darf hier nicht laufen – nehme den nächsten Treffer …", 0);
+                startVideo(n);
+                return;
+            }
+            notPlayable("Dieses Lied lässt sich hier nicht abspielen (YouTube-Fehler " + code + ").", ytGen);
+            return;
+        }
+        pSay("Dieses Video lässt sich hier nicht abspielen (YouTube-Fehler " + code + ").", ALARM);
+        barMenu(true);
+    }
+
+    @Override
+    public void onPlayerApiFailed() {
+        pSay("Der YouTube-Player lädt nicht – Internet weg? Nochmal auf „▶ YouTube“ tippen.", ALARM);
+        main.removeCallbacks(startCheck);
+        playingVideo = null;
+        if (yt != null) {
+            videoBox.removeView(yt.web);
+            yt.destroy();
+            yt = null;   // the next song builds a new player
+        }
+        paintToggle();
+    }
+
+    private void pSay(String text, int color) {
+        pState.setText(text == null ? "" : text);
+        pState.setTextColor(color == 0 ? TEXT : color);
+        pState.setVisibility(text == null || text.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    private void paintToggle() {
+        boolean on = ytState == ST_PLAYING || ytState == ST_BUFFERING;
+        pToggle.setText(on ? "❚❚" : "▶");
+        pToggle.setContentDescription(on ? "Pause" : "Abspielen");
+    }
+
+    /** the playing row: gold left edge + a faint wash (the Mac list's .song.playing), the others their hairline */
+    private void markPlaying() {
+        for (View row : histRows.values()) paintRow(row, same((Song) row.getTag(), playing));
+    }
+
+    private void paintRow(View row, boolean on) {
+        if (!on) {
+            row.setBackground(topRule());
+            row.setPadding(0, px(12), 0, px(12));
+            return;
+        }
+        GradientDrawable wash = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0x1FF5C242, 0x0DF5C242, 0x00F5C242});
+        android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(
+                new Drawable[]{wash, lineDrawable(LAMBDA), lineDrawable(ROW_LINE)});
+        d.setLayerGravity(1, Gravity.START | Gravity.FILL_VERTICAL);
+        d.setLayerWidth(1, px(4));
+        d.setLayerGravity(2, Gravity.TOP | Gravity.FILL_HORIZONTAL);
+        d.setLayerHeight(2, Math.max(1, px(1)));
+        row.setBackground(d);
+        row.setPadding(px(12), px(12), 0, px(12));
+    }
+
+    /** The screen stays on while recording and while a song plays (off the screen YouTube would have to pause). */
+    private void keepScreen() {
+        boolean on = !phase.equals("idle") || (playing != null && (ytState == ST_PLAYING || ytState == ST_BUFFERING));
+        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    private TextView barButton(String s, String desc, boolean primary) {
+        TextView b = text(s, 19, primary ? ON_ORANGE : TEXT);
+        b.setGravity(Gravity.CENTER);
+        b.setIncludeFontPadding(false);
+        b.setContentDescription(desc);
+        b.setClickable(true);
+        b.setFocusable(true);
+        b.setBackground(ripple(primary ? box(LAMBDA, 0, 10) : box(BG, LINE, 10)));
+        return b;
+    }
+
+    private static GradientDrawable lineDrawable(int color) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        return g;
     }
 
     // ---------- status line ----------

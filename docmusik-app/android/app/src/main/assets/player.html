@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DocMusik's player page: ONE YouTube IFrame player (as on the Mac list page), filled by loadVideoById.
+     Loaded by Player.java with loadDataWithBaseURL("https://<app id>/"), so YouTube gets the app id as Referer and
+     origin (YouTube's "Required Minimum Functionality": embeds in a WebView must identify the app this way,
+     otherwise error 152/153). The tile is at least 200 x 200 (YouTube's minimum) and nothing is drawn over it. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #yt, iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div id="yt"></div>
+<script>
+  // DocMusik is the app's bridge (Player.java): ready(), state(n), error(n), apiFailed() - numbers only
+  var P = null, ok = false;
+  function tell(name, n) { try { DocMusik[name](n); } catch (e) { /* bridge gone: app is closing */ } }
+  function onYouTubeIframeAPIReady() {
+    P = new YT.Player('yt', {
+      width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0, fs: 0, iv_load_policy: 3, enablejsapi: 1, origin: '__ORIGIN__' },
+      events: {
+        onReady: function () { ok = true; tell('ready', 0); },
+        onStateChange: function (e) { tell('state', e.data); },
+        onError: function (e) { tell('error', e.data); }
+      }
+    });
+  }
+  // called by the app (evaluateJavascript); a video id is checked there (11 characters [A-Za-z0-9_-])
+  function load(id) { if (ok) P.loadVideoById(id); }
+  function cue(id) { if (ok) P.cueVideoById(id); }
+  function pause() { if (ok) P.pauseVideo(); }
+  function play() { if (ok) P.playVideo(); }
+  function stop() { if (ok) P.stopVideo(); }
+</script>
+<script src="https://www.youtube.com/iframe_api" onerror="tell('apiFailed', 0)"></script>
+</body>
+</html>

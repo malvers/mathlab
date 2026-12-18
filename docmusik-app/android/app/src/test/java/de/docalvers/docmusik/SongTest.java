@@ -53,6 +53,30 @@ public class SongTest {
     }
 
     @Test
+    public void youtubePlayQueryAndLinkDetection() throws Exception {
+        // what the app's video search asks YouTube for: "Artist Title", trimmed, missing parts left out
+        assertEquals("Rea Garvey & Imran Rivers", Song.playQuery(" Rea Garvey & Imran ", "Rivers "));
+        assertEquals("Rivers", Song.playQuery(null, "Rivers"));
+        assertEquals("Rea Garvey", Song.playQuery("Rea Garvey", ""));
+        assertEquals("", Song.playQuery(null, null));
+        // the search link (stored, fallback) asks for exactly the same words
+        assertEquals("https://www.youtube.com/results?search_query=Rea%20Garvey%20%26%20Imran%20Rivers",
+                Song.youtubeSearch(" Rea Garvey & Imran ", "Rivers "));
+
+        // an AudD hit and an old history entry both have their YouTube link first, recognised by name only
+        Song hit = Song.fromAudd(new JSONObject("{\"artist\":\"Rea Garvey\",\"title\":\"Rivers\","
+                + "\"spotify\":{\"external_urls\":{\"spotify\":\"https://open.spotify.com/track/x\"}}}"), 0);
+        assertTrue(Song.isYoutube(hit.links.get(0)));
+        assertTrue(!Song.isYoutube(hit.links.get(1)));
+        Song old = Song.parseHistory("[{\"t\":1,\"title\":\"T\",\"artist\":\"A\",\"links\":[[\"YouTube\","
+                + "\"https://www.youtube.com/results?search_query=A%20T\"]]}]").get(0);
+        assertTrue(Song.isYoutube(old.links.get(0)));
+        assertEquals("A T", Song.playQuery(old.artist, old.title));
+        assertTrue(!Song.isYoutube(null));
+        assertTrue(!Song.isYoutube(new String[]{"YouTube"}));
+    }
+
+    @Test
     public void formats() throws Exception {
         assertEquals("25.08.2003", Song.fmtRelease("2003-08-25"));
         assertEquals("2003", Song.fmtRelease("2003"));
