@@ -6,33 +6,49 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * What the player plays one after another: the history in its order (newest first) from a given song on, or all of
- * it shuffled. A snapshot - songs recognised while it plays do not join it. "weiter" and the end of a song move on;
- * at the end of the queue the player stops.
+ * What the player plays one after another: the history (or "Meine Liste", as shown) in its order from a given song
+ * on, or all of it shuffled. A snapshot - songs recognised while it plays do not join it. "weiter" and the end of a
+ * song move on; at the end of the queue the player stops.
  */
 final class Queue {
+    static final String HISTORY = "Verlauf", HISTORY_SHUFFLE = "Shuffle";
+    static final String LIST = "Meine Liste", LIST_SHUFFLE = "Zufall";
+
     final List<Song> songs;
     final boolean shuffled;
+    /** true = from "Meine Liste" (its hidden songs are skipped), false = from the history */
+    final boolean fromList;
     private int pos;
 
-    private Queue(List<Song> songs, boolean shuffled, int pos) {
+    private Queue(List<Song> songs, boolean shuffled, boolean fromList, int pos) {
         this.songs = songs;
         this.shuffled = shuffled;
+        this.fromList = fromList;
         this.pos = pos;
     }
 
     /** The history from {@code start} on, in its order ("Verlauf abspielen" = start 0, a tap on a song = its row). */
     static Queue inOrder(List<Song> history, int start) {
+        return inOrder(history, start, false);
+    }
+
+    /** {@code songs} from {@code start} on, in their order; {@code fromList} = "Meine Liste" as it is shown. */
+    static Queue inOrder(List<Song> songs, int start, boolean fromList) {
         List<Song> s = new ArrayList<>();
-        for (int i = Math.max(0, start); i < history.size(); i++) s.add(history.get(i));
-        return new Queue(s, false, 0);
+        for (int i = Math.max(0, start); i < songs.size(); i++) s.add(songs.get(i));
+        return new Queue(s, false, fromList, 0);
     }
 
     /** Every song of the history once, in random order (Fisher-Yates via Collections.shuffle). */
     static Queue shuffled(List<Song> history, Random rnd) {
-        List<Song> s = new ArrayList<>(history);
+        return shuffled(history, rnd, false);
+    }
+
+    /** Every one of {@code songs} once, in random order ("Shuffle" of the history, "Zufall" of the list). */
+    static Queue shuffled(List<Song> songs, Random rnd, boolean fromList) {
+        List<Song> s = new ArrayList<>(songs);
         Collections.shuffle(s, rnd);
-        return new Queue(s, true, 0);
+        return new Queue(s, true, fromList, 0);
     }
 
     boolean isEmpty() {
@@ -65,8 +81,15 @@ final class Queue {
         return songs.size();
     }
 
-    /** "Verlauf 3 / 27" or "Shuffle 3 / 27" */
+    /** "Verlauf 3 / 27", "Shuffle 3 / 27", "Meine Liste 3 / 455" or "Zufall 3 / 455" */
     String label() {
-        return (shuffled ? "Shuffle " : "Verlauf ") + place() + " / " + size();
+        String name = fromList ? (shuffled ? LIST_SHUFFLE : LIST) : (shuffled ? HISTORY_SHUFFLE : HISTORY);
+        return name + " " + place() + " / " + size();
+    }
+
+    /** what the bar says when the last song has played */
+    String endText() {
+        if (shuffled) return "Alle Lieder gespielt.";
+        return fromList ? "Ende der Liste." : "Ende des Verlaufs.";
     }
 }

@@ -10,12 +10,15 @@
         android:name="android.hardware.microphone"
         android:required="true" />
 
+    <!-- usesCleartextTraffic: "Meine Liste" comes from the Mac's liste-server.py over plain HTTP inside the WLAN.
+         The app only ever sends http:// to a private IPv4 address (Liste.normalizeMac); AudD and YouTube stay https. -->
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/keine_sicherung"
         android:icon="@mipmap/ic_launcher"
         android:label="DocMusic"
-        android:theme="@style/DocMusik">
+        android:theme="@style/DocMusik"
+        android:usesCleartextTraffic="true">
 
         <!-- rotation and window size changes reflow the same screen instead of rebuilding it, so a
              running recording survives turning the phone -->

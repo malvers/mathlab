@@ -22,9 +22,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
 import android.text.InputType;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.text.style.URLSpan;
@@ -35,10 +37,12 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TableLayout;
 import android.widget.TableRow;
@@ -50,7 +54,11 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -79,6 +87,13 @@ import java.util.concurrent.Executors;
  * The AudD token and the YouTube key are pasted once into the settings and live only in this app's private
  * SharedPreferences (no backup, see res/xml/keine_sicherung.xml). They are never in the code, never logged, never
  * shown again.
+ *
+ * The second tab "Meine Liste" is Doc's own list from the Mac ({@link Liste}: Shazam, Apple Music and DocMusic hits,
+ * the Mac page http://localhost:8770/): search (forgiving, as on the Mac), ▶ per song (then the list on from it),
+ * "▶ Liste abspielen", "Zufall" for what is shown, and ✕ to hide a song with "Rückgängig". The phone keeps its own
+ * copy in the app's private files and fetches it from liste-server.py in the same WLAN (automatically when the app
+ * comes to the front, or with "Liste vom Mac holen"); a ✕ waits on the phone until the Mac has it. Private: the list
+ * never goes to the internet.
  */
 public class MainActivity extends Activity implements Player.Listener {
     // Doc's palette, the values of HTML/svp/svp-tokens.css (navy scheme)
@@ -100,6 +115,11 @@ public class MainActivity extends Activity implements Player.Listener {
     /** player states of the IFrame API */
     private static final int ST_ENDED = 0, ST_PLAYING = 1, ST_PAUSED = 2, ST_BUFFERING = 3;
     private static final String LAST_WAV = "letzte-aufnahme.wav";
+    /** "Meine Liste": the Mac's address, the open tab, the ✕ / undo the Mac has not heard yet; the copy is a file */
+    private static final String K_MAC = "mac-adresse", K_TAB = "reiter-liste", K_PENDING = "liste-warteschlange";
+    private static final String LIST_FILE = "meine-liste.json";
+    /** coming to the front asks the Mac at most this often */
+    private static final long AUTO_FETCH_MS = 60_000;
 
     private SharedPreferences prefs;
     private Typeface display;   // Orbitron Bold (700); headings as on the web page
@@ -125,6 +145,29 @@ public class MainActivity extends Activity implements Player.Listener {
     private TextView pTitle, pArtist, pQueue, pState, pToggle, pNext, pMore, pInfo, pOpen, pOther;
     private EditText pasteField;
     private final Map<Long, View> histRows = new HashMap<>();
+
+    // the two tabs and "Meine Liste"
+    private TextView tabHist, tabList;
+    private FrameLayout listFrame;
+    private EditText listSearch, macField;
+    private TextView listCount, listState, listMsg, listClear, listEmpty, goneToggle, undoText, undoBtn, macState;
+    private LinearLayout listHead, goneList, undoBar;
+    private ListView listView;
+    private final RowAdapter rows = new RowAdapter();
+    private boolean listTab, goneOpen, fetching;
+    private Liste.Data liste = new Liste.Data(new ArrayList<>(), "", 0);
+    private Liste.Shown shown = new Liste.Shown(new ArrayList<>(), -1, 0);
+    /** the list's songs by the app's video key (main thread): hidden songs are skipped in a running list queue */
+    private Map<String, Liste.Item> listByKey = new HashMap<>();
+    private Liste.Pending pending = new Liste.Pending();
+    private Liste.Item undoItem;
+    private long lastFetchTry;
+    /** every talk with the Mac on one thread, one after another (an undo never overtakes its ✕) */
+    private final ExecutorService macIo = Executors.newSingleThreadExecutor();
+    private final Runnable undoHide = () -> {
+        undoItem = null;
+        if (undoBar != null) undoBar.setVisibility(View.GONE);
+    };
 
     // the running attempt: idle | rec | ask
     private String phase = "idle";
@@ -174,10 +217,14 @@ public class MainActivity extends Activity implements Player.Listener {
             }
         });
         display = getResources().getFont(R.font.orbitron);
+        pending = Liste.Pending.parse(prefs.getString(K_PENDING, ""));
         setContentView(build());
         renderHistory();
         renderSettings();
+        loadListe();
+        showTab(prefs.getBoolean(K_TAB, false));
         if (token().isEmpty()) {
+            showTab(false);
             openSettings(true);
             say("Einmalig: AudD-Token in den Einstellungen einfügen und speichern.", 0, null);
         }
@@ -188,6 +235,8 @@ public class MainActivity extends Activity implements Player.Listener {
         super.onStart();
         visible = true;
         if (yt != null) yt.onResume();
+        // coming to the front: the waiting ✕ go to the Mac and the list comes fresh from it (quietly)
+        if (System.currentTimeMillis() - lastFetchTry > AUTO_FETCH_MS) fetchListe(false);
     }
 
     @Override
@@ -215,6 +264,7 @@ public class MainActivity extends Activity implements Player.Listener {
         YouTube.Request r = ytRequest;
         if (r != null) r.cancel();
         lookups.shutdownNow();
+        macIo.shutdownNow();
         main.removeCallbacksAndMessages(null);
         if (yt != null) yt.destroy();
         yt = null;
@@ -222,16 +272,8 @@ public class MainActivity extends Activity implements Player.Listener {
 
     // ---------- the screen ----------
 
-    private View build() {
-        scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.setBackgroundColor(BG);
-        // no autofill on this screen: Google's password manager must never offer to keep the token
-        scroll.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
-
-        FrameLayout frame = new FrameLayout(this);
-        scroll.addView(frame, new ViewGroup.LayoutParams(-1, -2));
-        // one column, at most 560 dp wide and centred (the web's .wrap) - full width on the phone, calm on a tablet
+    /** One column, at most 560 dp wide (the web's .wrap) - full width on the phone, calm on a tablet. */
+    private LinearLayout column() {
         LinearLayout col = new LinearLayout(this) {
             @Override
             protected void onMeasure(int w, int h) {
@@ -241,6 +283,23 @@ public class MainActivity extends Activity implements Player.Listener {
             }
         };
         col.setOrientation(LinearLayout.VERTICAL);
+        return col;
+    }
+
+    private View build() {
+        // fixed on top: title + gear, then the two tabs "Verlauf" (recognise + history) and "Meine Liste"
+        FrameLayout headFrame = new FrameLayout(this);
+        LinearLayout headCol = column();
+        headCol.setPadding(px(16), 0, px(16), px(8));
+        headFrame.addView(headCol, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_HORIZONTAL));
+
+        scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(BG);
+
+        FrameLayout frame = new FrameLayout(this);
+        scroll.addView(frame, new ViewGroup.LayoutParams(-1, -2));
+        LinearLayout col = column();
         col.setPadding(px(16), 0, px(16), px(36));
         frame.addView(col, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_HORIZONTAL));
 
@@ -260,9 +319,26 @@ public class MainActivity extends Activity implements Player.Listener {
         gear.setContentDescription("Einstellungen");
         gear.setBackground(ripple(null));
         gear.setImageTintList(ColorStateList.valueOf(MUTED));
-        gear.setOnClickListener(v -> openSettings(settings.getVisibility() != View.VISIBLE));
+        gear.setOnClickListener(v -> {
+            // the settings live on the first tab: from "Meine Liste" the gear goes there and opens them
+            boolean open = listTab || settings.getVisibility() != View.VISIBLE;
+            if (listTab) showTab(false);
+            openSettings(open);
+            if (open) scroll.post(() -> scroll.smoothScrollTo(0, 0));
+        });
         top.addView(gear, new LinearLayout.LayoutParams(px(50), px(50)));
-        col.addView(top);
+        headCol.addView(top);
+
+        LinearLayout tabs = new LinearLayout(this);
+        tabHist = tab("Verlauf");
+        tabHist.setOnClickListener(v -> showTab(false));
+        tabs.addView(tabHist, new LinearLayout.LayoutParams(0, px(48), 1));
+        tabList = tab("Meine Liste");
+        tabList.setOnClickListener(v -> showTab(true));
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, px(48), 1);
+        tlp.leftMargin = px(8);
+        tabs.addView(tabList, tlp);
+        headCol.addView(tabs, new LinearLayout.LayoutParams(-1, -2));
 
         col.addView(buildSettings());
 
@@ -372,13 +448,600 @@ public class MainActivity extends Activity implements Player.Listener {
         hist.addView(histClear, cp);
         col.addView(hist, hp);
 
-        // the screen: everything scrolls, the player bar stays at the bottom (only once something plays)
+        // the screen: head + tabs on top, the open tab scrolls, the player bar stays at the bottom (once something
+        // plays) - the same bar for both tabs
+        FrameLayout content = new FrameLayout(this);
+        content.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        content.addView(buildList(), new FrameLayout.LayoutParams(-1, -1));
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        // no autofill on this screen: Google's password manager must never offer to keep the token
+        root.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+        root.addView(headFrame, new LinearLayout.LayoutParams(-1, -2));
+        root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(buildBar(), new LinearLayout.LayoutParams(-1, -2));
         return root;
+    }
+
+    // ---------- "Meine Liste" ----------
+
+    /**
+     * The list tab: the search field stays on top; count, "Liste vom Mac holen", the state line and the two play
+     * buttons scroll away with the list (ListView header), "Ausgeblendet (N)" follows the last song (footer). The
+     * rows are recycled, so 455 songs scroll and filter at once.
+     */
+    private View buildList() {
+        listFrame = new FrameLayout(this);
+        listFrame.setVisibility(View.GONE);
+        LinearLayout col = column();
+        col.setPadding(px(16), 0, px(16), 0);
+        listFrame.addView(col, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER_HORIZONTAL));
+
+        LinearLayout srow = new LinearLayout(this);
+        srow.setGravity(Gravity.CENTER_VERTICAL);
+        listSearch = new EditText(this);
+        // a filter field: no autocorrect replacing words while typing - the search itself forgives typos
+        listSearch.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_FILTER
+                | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        listSearch.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        listSearch.setHint("Suchen: Titel oder Interpret …");
+        listSearch.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
+        listSearch.setTextColor(TEXT);
+        listSearch.setHintTextColor(MUTED);
+        listSearch.setBackground(box(INPUT_BG, LINE, 10));
+        listSearch.setPadding(px(14), px(10), px(14), px(10));
+        listSearch.setMinHeight(px(50));
+        listSearch.setSingleLine(true);
+        listSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence c, int a, int b, int d) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence c, int a, int b, int d) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable e) {
+                listClear.setVisibility(e.length() == 0 ? View.GONE : View.VISIBLE);
+                applyFilter(true);
+            }
+        });
+        listSearch.setOnEditorActionListener((v, id, e) -> {
+            if (id == EditorInfo.IME_ACTION_SEARCH) {
+                hideKeyboard();
+                return true;
+            }
+            return false;
+        });
+        srow.addView(listSearch, new LinearLayout.LayoutParams(0, -2, 1));
+        listClear = button("leeren", false);
+        listClear.setVisibility(View.GONE);
+        listClear.setOnClickListener(v -> {
+            listSearch.setText("");
+            hideKeyboard();
+        });
+        LinearLayout.LayoutParams lcp = new LinearLayout.LayoutParams(-2, -2);
+        lcp.leftMargin = px(8);
+        srow.addView(listClear, lcp);
+        LinearLayout.LayoutParams srp = new LinearLayout.LayoutParams(-1, -2);
+        srp.topMargin = px(4);
+        col.addView(srow, srp);
+
+        listView = new ListView(this);
+        listView.setDivider(null);
+        listView.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        listView.setCacheColorHint(BG);
+        listView.setBackgroundColor(BG);
+        listView.setClipToPadding(false);
+        listView.setOnScrollListener(new android.widget.AbsListView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(android.widget.AbsListView v, int state) {
+                if (state == SCROLL_STATE_TOUCH_SCROLL) hideKeyboard();   // scrolling = done typing
+            }
+
+            @Override
+            public void onScroll(android.widget.AbsListView v, int first, int count, int total) {
+            }
+        });
+
+        // header: count + fetch, state, play buttons
+        listHead = new LinearLayout(this);
+        listHead.setOrientation(LinearLayout.VERTICAL);
+        listHead.setPadding(0, px(10), 0, px(4));
+        LinearLayout crow = new LinearLayout(this);
+        crow.setGravity(Gravity.CENTER_VERTICAL);
+        listCount = text("", 19, TEXT);
+        listCount.setTypeface(Typeface.DEFAULT_BOLD);
+        crow.addView(listCount, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView fetch = button("Liste vom Mac holen", false);
+        fetch.setOnClickListener(v -> fetchListe(true));
+        crow.addView(fetch, new LinearLayout.LayoutParams(-2, -2));
+        listHead.addView(crow, new LinearLayout.LayoutParams(-1, -2));
+        listMsg = text("", 16, TEXT);
+        listMsg.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        listMsg.setVisibility(View.GONE);
+        listMsg.setPadding(0, px(8), 0, 0);
+        listHead.addView(listMsg, new LinearLayout.LayoutParams(-1, -2));
+        listState = hint("");
+        listHead.addView(listState, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout prow = new LinearLayout(this);
+        prow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView playAll = button("▶ Liste abspielen", true);
+        playAll.setOnClickListener(v -> playList(0, false, true));
+        prow.addView(playAll, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView rnd = button("Zufall", false);
+        rnd.setContentDescription("Zufall: alle gezeigten Songs in zufälliger Reihenfolge");
+        rnd.setOnClickListener(v -> playList(0, true, true));
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-2, -2);
+        rp.leftMargin = px(10);
+        prow.addView(rnd, rp);
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, -2);
+        pp.topMargin = px(12);
+        listHead.addView(prow, pp);
+        listView.addHeaderView(listHead, null, false);
+
+        // footer: nothing found / no list yet, then "Ausgeblendet (N)" with "wiederherstellen"
+        LinearLayout foot = new LinearLayout(this);
+        foot.setOrientation(LinearLayout.VERTICAL);
+        foot.setPadding(0, px(6), 0, px(36));
+        listEmpty = text("", 17, MUTED);
+        listEmpty.setPadding(0, px(14), 0, px(6));
+        foot.addView(listEmpty, new LinearLayout.LayoutParams(-1, -2));
+        goneToggle = button("", false);
+        goneToggle.setOnClickListener(v -> {
+            goneOpen = !goneOpen;
+            renderGone();
+        });
+        LinearLayout.LayoutParams gtp = new LinearLayout.LayoutParams(-2, -2);
+        gtp.topMargin = px(18);
+        foot.addView(goneToggle, gtp);
+        goneList = new LinearLayout(this);
+        goneList.setOrientation(LinearLayout.VERTICAL);
+        foot.addView(goneList, new LinearLayout.LayoutParams(-1, -2));
+        listView.addFooterView(foot, null, false);
+        listView.setAdapter(rows);
+        col.addView(listView, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        // "„…“ ausgeblendet  [Rückgängig]" for 7 s under the list, above the player bar
+        undoBar = new LinearLayout(this);
+        undoBar.setGravity(Gravity.CENTER_VERTICAL);
+        undoBar.setVisibility(View.GONE);
+        undoBar.setBackground(box(CARD, LAMBDA, 10));
+        undoBar.setPadding(px(14), px(6), px(6), px(6));
+        undoText = text("", 17, TEXT);
+        undoText.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        undoText.setMaxLines(2);
+        undoText.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, -2, 1));
+        undoBtn = button("Rückgängig", true);
+        undoBtn.setOnClickListener(v -> {
+            Liste.Item it = undoItem;
+            if (it != null) restoreSong(it);
+        });
+        LinearLayout.LayoutParams ubp = new LinearLayout.LayoutParams(-2, -2);
+        ubp.leftMargin = px(8);
+        undoBar.addView(undoBtn, ubp);
+        LinearLayout.LayoutParams ubl = new LinearLayout.LayoutParams(-1, -2);
+        ubl.topMargin = px(6);
+        ubl.bottomMargin = px(8);
+        col.addView(undoBar, ubl);
+        return listFrame;
+    }
+
+    private TextView tab(String s) {
+        TextView t = text(s, 18, MUTED);
+        t.setGravity(Gravity.CENTER);
+        t.setClickable(true);
+        t.setFocusable(true);
+        return t;
+    }
+
+    private void styleTab(TextView t, boolean on) {
+        t.setTextColor(on ? ON_ORANGE : MUTED);
+        t.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        t.setBackground(ripple(on ? box(LAMBDA, 0, 10) : box(0, LINE, 10)));
+        t.setSelected(on);
+    }
+
+    private void showTab(boolean list) {
+        listTab = list;
+        prefs.edit().putBoolean(K_TAB, list).apply();
+        scroll.setVisibility(list ? View.GONE : View.VISIBLE);
+        listFrame.setVisibility(list ? View.VISIBLE : View.GONE);
+        styleTab(tabHist, !list);
+        styleTab(tabList, list);
+        hideKeyboard();
+        if (list) {
+            renderListState();
+            if (liste.songs.isEmpty()) fetchListe(false);   // nothing on the phone yet: ask the Mac right away
+        }
+    }
+
+    /** The phone's copy from the app's files, with the ✕ the Mac has not confirmed yet on top. */
+    private void loadListe() {
+        File f = new File(getFilesDir(), LIST_FILE);
+        if (f.exists()) {
+            try {
+                Liste.Data d = Liste.parse(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8), 0);
+                Liste.overlay(d, pending);
+                useListe(d);
+            } catch (IOException | org.json.JSONException e) {
+                listSay("Die gespeicherte Liste ist kaputt – bitte „Liste vom Mac holen“.", ALARM);
+            }
+        }
+        applyFilter(false);
+    }
+
+    /** written next to the old copy and then renamed, so a crash never leaves half a list */
+    private void saveListe() {
+        File f = new File(getFilesDir(), LIST_FILE), tmp = new File(getFilesDir(), LIST_FILE + ".tmp");
+        try {
+            Files.write(tmp.toPath(), liste.toJson().getBytes(StandardCharsets.UTF_8));
+            Files.move(tmp.toPath(), f.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException | org.json.JSONException e) {
+            listSay("Liste konnte auf dem Smartphone nicht gespeichert werden.", ALARM);
+        }
+    }
+
+    private void savePending() {
+        prefs.edit().putString(K_PENDING, pending.toJson()).apply();
+    }
+
+    private void useListe(Liste.Data d) {
+        liste = d;
+        listByKey = Liste.byVideoKey(d.songs);
+        Liste.seed(videos, d.songs, System.currentTimeMillis());   // the Mac's videos play without a search
+    }
+
+    private String macBase() {
+        String m = Liste.normalizeMac(prefs.getString(K_MAC, ""));
+        return m == null ? Liste.DEFAULT_MAC : m;
+    }
+
+    /**
+     * The waiting ✕ / undo to the Mac, then the whole list from it. {@code manual} = "Liste vom Mac holen": says what
+     * happens; the automatic try (app comes to the front) only speaks up when it brought something.
+     */
+    private void fetchListe(boolean manual) {
+        if (fetching) return;
+        fetching = true;
+        lastFetchTry = System.currentTimeMillis();
+        final String base = macBase();
+        if (manual) listSay("Hole die Liste vom Mac …", 0);
+        macIo.execute(() -> {
+            String json = null, err = null;
+            Liste.Client c = new Liste.Client(base);
+            try {
+                Liste.flush(c, pending);
+                json = c.fetchList();
+            } catch (Liste.MacFail f) {
+                err = f.getMessage();
+            } catch (IOException e) {
+                err = "Mac nicht erreichbar (" + base.replace("http://", "") + "). Mac an und im selben WLAN, "
+                        + "läuft dort liste-server.py?";
+            }
+            Liste.Data d = null;
+            if (json != null) {
+                try {
+                    d = Liste.parse(json, System.currentTimeMillis());
+                } catch (org.json.JSONException e) {
+                    err = "Die Antwort vom Mac ist keine DocMusic-Liste (Adresse in den Einstellungen prüfen).";
+                }
+            }
+            final Liste.Data got = d;
+            final String why = err;
+            main.post(() -> {
+                fetching = false;
+                if (isDestroyed()) return;
+                savePending();
+                if (got != null) {
+                    Liste.overlay(got, pending);   // here, on the main thread: a ✕ of the last seconds stays too
+                    int before = liste.visible();
+                    boolean first = liste.songs.isEmpty();
+                    useListe(got);
+                    saveListe();
+                    applyFilter(false);
+                    int now = got.visible();
+                    if (manual || first || now != before) {
+                        listSay(now + " Songs vom Mac geholt" + (now != before && !first
+                                ? " (" + (now > before ? "+" : "−") + Math.abs(now - before) + ")." : "."), PHI);
+                    }
+                } else if (manual) {
+                    listSay(why, ALARM);
+                }
+                renderListState();
+            });
+        });
+    }
+
+    /** The changes the Mac has not heard yet go out now (after a ✕ or an undo); quiet when it is away. */
+    private void syncSoon() {
+        final String base = macBase();
+        macIo.execute(() -> {
+            try {
+                Liste.flush(new Liste.Client(base), pending);
+            } catch (IOException | Liste.MacFail e) {
+                // stays in the queue: the next ✕, the next time the app comes to the front, or "Liste vom Mac holen"
+            }
+            main.post(() -> {
+                if (isDestroyed()) return;
+                savePending();
+                renderListState();
+            });
+        });
+    }
+
+    private void listSay(String text, int color) {
+        listMsg.setText(text == null ? "" : text);
+        listMsg.setTextColor(color == 0 ? TEXT : color);
+        listMsg.setVisibility(text == null || text.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    /** "Vom Mac geholt: Sa 19.12.2026 · 17:41 · 1 Änderung wartet auf den Mac" */
+    private void renderListState() {
+        StringBuilder b = new StringBuilder();
+        if (liste.fetched > 0) b.append("Vom Mac geholt: ").append(Song.fmtStamp(liste.fetched));
+        int n = pending.size();
+        if (n > 0) {
+            b.append(b.length() > 0 ? " · " : "").append(n).append(n == 1 ? " Änderung wartet" : " Änderungen warten")
+                    .append(" auf den Mac");
+        }
+        listState.setText(b);
+        listState.setVisibility(b.length() == 0 ? View.GONE : View.VISIBLE);
+    }
+
+    /** The search applied to the phone's copy; {@code toTop} = a new search starts at the first hit. */
+    private void applyFilter(boolean toTop) {
+        String q = listSearch.getText().toString();
+        shown = Liste.filter(liste.songs, q);
+        rows.rebuild();
+        boolean searching = !q.trim().isEmpty();
+        listCount.setText(liste.songs.isEmpty() ? "Noch keine Liste" : shown.count(searching));
+        if (liste.songs.isEmpty()) {
+            listEmpty.setText("Noch keine Liste auf diesem Smartphone. Mac und Smartphone ins selbe WLAN, auf dem Mac "
+                    + "läuft liste-server.py – dann oben „Liste vom Mac holen“. Die Liste bleibt auf dem Mac und "
+                    + "diesem Smartphone, nichts geht ins Internet.");
+            listEmpty.setVisibility(View.VISIBLE);
+        } else if (shown.songs.isEmpty()) {
+            listEmpty.setText(searching ? "Nichts gefunden." : "Alle Songs sind ausgeblendet.");
+            listEmpty.setVisibility(View.VISIBLE);
+        } else {
+            listEmpty.setVisibility(View.GONE);
+        }
+        renderGone();
+        renderListState();
+        if (toTop) listView.setSelection(0);
+    }
+
+    /** "Ausgeblendet (5)" and, when open, each hidden song with "wiederherstellen" (last hidden first). */
+    private void renderGone() {
+        List<Liste.Item> gone = liste.hidden();
+        goneToggle.setVisibility(gone.isEmpty() ? View.GONE : View.VISIBLE);
+        goneToggle.setText((goneOpen ? "▾ " : "▸ ") + "Ausgeblendet (" + gone.size() + ")");
+        goneList.removeAllViews();
+        if (!goneOpen) return;
+        for (Liste.Item it : gone) {
+            LinearLayout li = new LinearLayout(this);
+            li.setGravity(Gravity.CENTER_VERTICAL);
+            li.setPadding(0, px(10), 0, px(10));
+            li.setBackground(topRule());
+            LinearLayout txt = new LinearLayout(this);
+            txt.setOrientation(LinearLayout.VERTICAL);
+            txt.addView(text(it.title + (it.artist.isEmpty() ? "" : " – " + it.artist), 17, TEXT));
+            long ms = Liste.millis(it.removedAt);
+            if (ms > 0) txt.addView(text("ausgeblendet " + Song.fmtStamp(ms), 15, MUTED));
+            li.addView(txt, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView back = button("wiederherstellen", false);
+            back.setOnClickListener(v -> restoreSong(it));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-2, -2);
+            bp.leftMargin = px(8);
+            li.addView(back, bp);
+            goneList.addView(li, new LinearLayout.LayoutParams(-1, -2));
+        }
+    }
+
+    /** ✕: hidden at once on the phone, sent to the Mac (or kept until it is there), 7 s "Rückgängig". */
+    private void hideSong(Liste.Item it) {
+        if (it.removed) return;
+        it.removed = true;
+        it.removedAt = Liste.localIso(System.currentTimeMillis());
+        pending.want(it.key, true, it.removedAt);
+        savePending();
+        saveListe();
+        applyFilter(false);
+        undoItem = it;
+        undoText.setText("„" + it.title + "“ ausgeblendet");
+        undoBtn.setVisibility(View.VISIBLE);
+        undoBar.setVisibility(View.VISIBLE);
+        main.removeCallbacks(undoHide);
+        main.postDelayed(undoHide, 7000);
+        syncSoon();
+        // ✕ on the song that plays: in a list queue the next (shown) song follows, otherwise the player stops
+        if (playing != null && VideoCache.key(playing.artist, playing.title).equals(VideoCache.key(it.artist, it.title))) {
+            if (queue != null && queue.fromList && nextShown(1) > 0) ytNext(false);
+            else ytClose();
+        }
+    }
+
+    /** "Rückgängig" / "wiederherstellen": back in the list, on the phone at once and on the Mac. */
+    private void restoreSong(Liste.Item it) {
+        main.removeCallbacks(undoHide);
+        it.removed = false;
+        it.removedAt = "";
+        pending.want(it.key, false, "");
+        savePending();
+        saveListe();
+        applyFilter(false);
+        undoItem = null;
+        undoText.setText("„" + it.title + "“ ist wieder in der Liste");
+        undoBtn.setVisibility(View.GONE);
+        undoBar.setVisibility(View.VISIBLE);
+        main.postDelayed(undoHide, 3000);
+        syncSoon();
+    }
+
+    /** True for a song of a running list queue that Doc hid meanwhile (it is skipped). */
+    private boolean hiddenNow(Song s) {
+        if (queue == null || !queue.fromList || s == null) return false;
+        Liste.Item it = listByKey.get(VideoCache.key(s.artist, s.title));
+        return it != null && it.removed;
+    }
+
+    /** how many places ahead the next song of the queue is that is not hidden; 0 = none left */
+    private int nextShown(int from) {
+        if (queue == null) return 0;
+        for (int k = from; queue.peek(k) != null; k++) if (!hiddenNow(queue.peek(k))) return k;
+        return 0;
+    }
+
+    /**
+     * "▶ Liste abspielen" (start 0), "Zufall" (what is shown, in random order) or ▶ of a row (that song, then the
+     * list as shown on from it). {@code auto} = songs without a playable video are skipped.
+     */
+    private void playList(int start, boolean shuffle, boolean auto) {
+        List<Song> songs = new ArrayList<>();
+        for (Liste.Item it : shown.songs) songs.add(it.song());
+        if (songs.isEmpty()) return;
+        hideKeyboard();
+        playQueue(shuffle ? Queue.shuffled(songs, new Random(), true) : Queue.inOrder(songs, start, true), auto);
+    }
+
+    private boolean isPlaying(Liste.Item it) {
+        return playing != null && VideoCache.key(playing.artist, playing.title).equals(VideoCache.key(it.artist, it.title));
+    }
+
+    /**
+     * The rows of the list: a month heading ("Dezember 2026", as on the Mac page) before each month of the exact
+     * hits, "Ähnlich geschrieben" before the similar ones, then the songs - title, artist, when / how often / where
+     * from, ▶ and ✕.
+     */
+    private final class RowAdapter extends BaseAdapter {
+        private final List<Object> items = new ArrayList<>();
+
+        void rebuild() {
+            items.clear();
+            String month = null;
+            for (int i = 0; i < shown.songs.size(); i++) {
+                Liste.Item s = shown.songs.get(i);
+                if (i == shown.nearFrom) {
+                    items.add("Ähnlich geschrieben");
+                } else if (shown.nearFrom < 0 || i < shown.nearFrom) {
+                    String m = s.month();
+                    if (!m.equals(month)) items.add(m);
+                    month = m;
+                }
+                items.add(s);
+            }
+            notifyDataSetChanged();
+        }
+
+        @Override
+        public int getCount() {
+            return items.size();
+        }
+
+        @Override
+        public Object getItem(int i) {
+            return items.get(i);
+        }
+
+        @Override
+        public long getItemId(int i) {
+            return i;
+        }
+
+        @Override
+        public int getViewTypeCount() {
+            return 2;
+        }
+
+        @Override
+        public int getItemViewType(int i) {
+            return items.get(i) instanceof String ? 0 : 1;
+        }
+
+        @Override
+        public boolean areAllItemsEnabled() {
+            return false;
+        }
+
+        @Override
+        public boolean isEnabled(int i) {
+            return false;   // only the buttons in a row react, never the row itself
+        }
+
+        @Override
+        public View getView(int i, View old, ViewGroup parent) {
+            Object o = items.get(i);
+            if (o instanceof String) {
+                TextView h = old instanceof TextView ? (TextView) old : monthHead();
+                h.setText((String) o);
+                h.setTextColor(o.equals("Ähnlich geschrieben") ? MUTED : LAMBDA);
+                return h;
+            }
+            Liste.Item s = (Liste.Item) o;
+            View row = old instanceof LinearLayout ? old : songRow();
+            Object[] v = (Object[]) row.getTag();
+            ((TextView) v[0]).setText(s.title.isEmpty() ? "(ohne Titel)" : s.title);
+            TextView artist = (TextView) v[1];
+            artist.setText(s.artist);
+            artist.setVisibility(s.artist.isEmpty() ? View.GONE : View.VISIBLE);
+            ((TextView) v[2]).setText(s.when());
+            boolean on = isPlaying(s);
+            boolean sounding = on && (ytState == ST_PLAYING || ytState == ST_BUFFERING);
+            TextView play = (TextView) v[3];
+            play.setText(sounding ? "❚❚" : "▶︎");
+            play.setContentDescription((sounding ? "Pause: " : "Abspielen: ") + Song.playQuery(s.artist, s.title));
+            play.setOnClickListener(x -> {
+                if (isPlaying(s) && playingVideo != null) {
+                    ytToggle();
+                    return;
+                }
+                int at = shown.songs.indexOf(s);
+                if (at >= 0) playList(at, false, false);
+            });
+            TextView hide = (TextView) v[4];
+            hide.setContentDescription("Aus meiner Liste nehmen: " + Song.playQuery(s.artist, s.title));
+            hide.setOnClickListener(x -> hideSong(s));
+            paintRow(row, on);
+            return row;
+        }
+
+        private TextView monthHead() {
+            TextView h = text("", 17, LAMBDA);
+            h.setTypeface(display);
+            h.setLetterSpacing(0.05f);
+            h.setPadding(px(2), px(22), 0, px(6));
+            return h;
+        }
+
+        private View songRow() {
+            LinearLayout row = new LinearLayout(MainActivity.this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout txt = new LinearLayout(MainActivity.this);
+            txt.setOrientation(LinearLayout.VERTICAL);
+            TextView title = text("", 19, TEXT);
+            title.setTypeface(Typeface.DEFAULT_BOLD);
+            txt.addView(title);
+            TextView artist = text("", 17, TEXT);
+            txt.addView(artist);
+            TextView when = text("", 15, MUTED);
+            txt.addView(when);
+            row.addView(txt, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView play = barButton("▶︎", "Abspielen", true);
+            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(px(52), px(48));
+            pp.leftMargin = px(10);
+            row.addView(play, pp);
+            TextView hide = barButton("✕", "Aus meiner Liste nehmen", false);
+            hide.setTextColor(MUTED);
+            LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(px(44), px(48));
+            hp.leftMargin = px(8);
+            row.addView(hide, hp);
+            row.setTag(new Object[]{title, artist, when, play, hide});
+            return row;
+        }
     }
 
     /**
@@ -619,6 +1282,39 @@ public class MainActivity extends Activity implements Player.Listener {
         ydp.topMargin = px(10);
         settings.addView(ytDelete, ydp);
 
+        // "Meine Liste": where the Mac's liste-server.py answers in the WLAN (no secret, a private address only)
+        settings.addView(label("Mac-Adresse (Meine Liste)", 14));
+        LinearLayout mfield = new LinearLayout(this);
+        mfield.setGravity(Gravity.CENTER_VERTICAL);
+        macField = new EditText(this);
+        macField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        macField.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        macField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        macField.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        macField.setTextColor(TEXT);
+        macField.setHintTextColor(MUTED);
+        macField.setHint(Liste.DEFAULT_MAC);
+        macField.setBackground(box(INPUT_BG, LINE, 10));
+        macField.setPadding(px(12), px(10), px(12), px(10));
+        macField.setMinHeight(px(48));
+        macField.setSingleLine(true);
+        macField.setOnEditorActionListener((v, id, e) -> {
+            if (id == EditorInfo.IME_ACTION_DONE) {
+                saveMac();
+                return true;
+            }
+            return false;
+        });
+        mfield.addView(macField, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView msave = button("Speichern", true);
+        msave.setOnClickListener(v -> saveMac());
+        LinearLayout.LayoutParams msp = new LinearLayout.LayoutParams(-2, -2);
+        msp.leftMargin = px(8);
+        mfield.addView(msave, msp);
+        settings.addView(mfield, new LinearLayout.LayoutParams(-1, -2));
+        macState = hint("");
+        settings.addView(macState);
+
         settings.addView(label("Zuhören", 14));
         Views.Flow row = new Views.Flow(this, px(8), px(8));
         for (int n : SECS_ALLOWED) {
@@ -681,6 +1377,27 @@ public class MainActivity extends Activity implements Player.Listener {
         ytDelete.setVisibility(k.isEmpty() ? View.GONE : View.VISIBLE);
         int n = getSharedPreferences(PREFS_YT, MODE_PRIVATE).getAll().size();
         ytCount.setText("Gemerkte Videos: " + n);
+        String mac = macBase();
+        if (!macField.hasFocus()) macField.setText(mac);
+        macState.setText("Die App holt „Meine Liste“ von " + mac.replace("http://", "") + " – dort muss auf dem Mac "
+                + "liste-server.py laufen, Mac und Smartphone im selben WLAN. Die Liste bleibt auf dem Mac und "
+                + "diesem Smartphone, nichts geht ins Internet.");
+    }
+
+    private void saveMac() {
+        String v = macField.getText().toString().trim();
+        String m = v.isEmpty() ? Liste.DEFAULT_MAC : Liste.normalizeMac(v);
+        if (m == null) {
+            say("Das ist keine Adresse im eigenen WLAN (z. B. 192.168.43.136 oder http://192.168.43.136:8770) – "
+                    + "nicht gespeichert.", ALARM, null);
+            return;
+        }
+        prefs.edit().putString(K_MAC, m).apply();
+        macField.clearFocus();
+        hideKeyboard();
+        renderSettings();
+        say("Mac-Adresse gespeichert: " + m.replace("http://", "") + ".", PHI, null);
+        fetchListe(false);
     }
 
     private String ytKey() {
@@ -1163,6 +1880,8 @@ public class MainActivity extends Activity implements Player.Listener {
         }
         String key = ytKey();
         if (key.isEmpty()) {
+            // without a key only known videos play: a running queue goes on to the next song that has one
+            if (auto && skipToKnown()) return;
             pSay("Noch keine Video-Quelle: einmalig einen YouTube-Schlüssel in den Einstellungen (Zahnrad oben) "
                     + "einfügen – oder unter ⋯ einen YouTube-Link einfügen.", ALARM);
             barMenu(true);
@@ -1170,6 +1889,20 @@ public class MainActivity extends Activity implements Player.Listener {
         }
         pSay("Suche das Video auf YouTube …", 0);
         search(gen, s, key, false);
+    }
+
+    /** No YouTube key: the queue jumps to its next (shown) song whose video is already known; false if none. */
+    private boolean skipToKnown() {
+        if (queue == null) return false;
+        for (int k = 1; queue.peek(k) != null; k++) {
+            Song n = queue.peek(k);
+            VideoCache.Entry e = videos.get(n.artist, n.title);
+            if (hiddenNow(n) || e == null || !e.playable()) continue;
+            for (int i = 0; i < k; i++) queue.advance();
+            playSong(n, true);
+            return true;
+        }
+        return false;
     }
 
     /** Looks the song up on the lookup thread; the answer only counts while the song is still the one wanted. */
@@ -1218,7 +1951,8 @@ public class MainActivity extends Activity implements Player.Listener {
 
     /** The next song of the queue is looked up while this one plays, so "weiter" starts at once. */
     private void prefetch() {
-        Song n = queue == null ? null : queue.peek(1);
+        int k = nextShown(1);
+        Song n = k == 0 ? null : queue.peek(k);
         String key = ytKey();
         if (n == null || key.isEmpty()) return;
         VideoCache.Entry c = videos.get(n.artist, n.title);
@@ -1251,7 +1985,7 @@ public class MainActivity extends Activity implements Player.Listener {
     /** No playable video for this song: in a running queue on to the next one (at most 3 in a row), else ask. */
     private void notPlayable(String why, int gen) {
         playingVideo = null;
-        if (auto && queue != null && queue.peek(1) != null && skips < 3) {
+        if (auto && queue != null && nextShown(1) > 0 && skips < 3) {
             skips++;
             pSay(why + " Weiter mit dem nächsten Lied …", ALARM);
             main.postDelayed(() -> {
@@ -1279,14 +2013,19 @@ public class MainActivity extends Activity implements Player.Listener {
         }
     }
 
-    /** "weiter" or the end of a song: the next song of the queue; at its end the player stays on the last one. */
+    /**
+     * "weiter" or the end of a song: the next song of the queue (a list song Doc hid meanwhile is skipped); at its end
+     * the player stays on the last one.
+     */
     private void ytNext(boolean byItself) {
         if (queue == null) return;
-        Song n = queue.advance();
-        if (n == null) {
-            pSay(queue.shuffled ? "Alle Lieder gespielt." : "Ende des Verlaufs.", 0);
+        int k = nextShown(1);
+        if (k == 0) {
+            pSay(queue.endText(), 0);
             return;
         }
+        Song n = null;
+        for (int i = 0; i < k; i++) n = queue.advance();
         if (!byItself) skips = 0;
         playSong(n, true);
     }
@@ -1380,9 +2119,11 @@ public class MainActivity extends Activity implements Player.Listener {
 
     @Override
     public void onPlayerState(int st) {
+        boolean was = ytState == ST_PLAYING || ytState == ST_BUFFERING;
         ytState = st;
         paintToggle();
         keepScreen();
+        if (was != (st == ST_PLAYING || st == ST_BUFFERING)) rows.notifyDataSetChanged();
         if (st == ST_PLAYING) {
             skips = 0;
             main.removeCallbacks(startCheck);
@@ -1449,6 +2190,7 @@ public class MainActivity extends Activity implements Player.Listener {
     /** the playing row: gold left edge + a faint wash (the Mac list's .song.playing), the others their hairline */
     private void markPlaying() {
         for (View row : histRows.values()) paintRow(row, same((Song) row.getTag(), playing));
+        rows.notifyDataSetChanged();   // "Meine Liste": the gold edge and ▶ / ❚❚ of the playing row
     }
 
     private void paintRow(View row, boolean on) {

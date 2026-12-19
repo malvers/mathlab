@@ -63,6 +63,39 @@ new project -> "YouTube Data API v3" -> Enable -> Credentials -> Create credenti
 (this Mac's debug key: `81:82:25:CE:FD:4C:79:82:A9:2C:FD:E3:5B:76:2E:B9:3D:A4:52:EC`) - the app sends
 `X-Android-Package` / `X-Android-Cert` for that.
 
+## "Meine Liste" (Doc's own list, from the Mac)
+
+Doc, 19.12.2026: "… haben wir noch ewig und 3 Tage sowohl auf Apple Music als auch in Shazam rausgesucht, was meine
+Liste ist … Wie kann ich die jetzt abspielen? Ich sehe immer nur Verlauf." - so the app has two tabs under the title:
+**Verlauf** (recognise + history, as before) and **Meine Liste**.
+
+- **What it shows**: the list of the Mac page http://localhost:8770/ (Shazam, Apple Music and DocMusic hits), newest
+  first with the same month headings, "455 Songs" (while searching "12 von 455 Songs"). The search field stays on
+  top; it is the Mac page's forgiving search, ported 1:1 (`Liste.filter`): case and accents do not count, ß = ss,
+  similar sounds are equal (d/t, b/p, g/k, v/w/f, c/k/z, ph/f, ie/i, y/i, double letters) and small typos are fine;
+  exact hits first, the similar ones after them under "Ähnlich geschrieben".
+- **Playing**: ▶ in a row plays that song in the same player bar, then the list as shown on from it; "▶ Liste
+  abspielen" from the top, "Zufall" every shown song once in random order ("Meine Liste 3 / 455", "Zufall 3 / 455").
+  The videos the Mac already found (`youtube_id`, alternatives, bad ids) go into the app's video memory
+  (`Liste.seed`), so those songs play without a search; the others are searched once with the app's YouTube key and
+  remembered, as in the history. Without a key a running list jumps to the next song with a known video.
+- **✕**: hides the song at once, "„…“ ausgeblendet · Rückgängig" for 7 s; "Ausgeblendet (N)" under the last song
+  lists them with "wiederherstellen". A ✕ on the playing song moves on to the next one. The change goes to the Mac
+  (`POST /api/remove` / `/api/restore`, the same effect as the ✕ on the Mac page: `removed: true` in
+  docmusik-liste.json + docmusik-ausgeschlossen.json); when the Mac is not there it waits on the phone (`Liste.Pending`,
+  only the last wish per song) and goes out with the next ✕, the next time the app comes to the front, or "Liste vom
+  Mac holen".
+- **Getting the list**: the phone keeps its own copy (`files/meine-liste.json`, app-private, no backup, survives
+  updates). When the app comes to the front (at most once a minute) it sends the waiting ✕ and fetches
+  `GET /liste.json` from the Mac - quietly; "Liste vom Mac holen" does the same and says what happened. The Mac's
+  address is in the settings ("Mac-Adresse", default `http://192.168.43.136:8770`, private IPv4 addresses only; plain
+  HTTP inside the WLAN, hence `usesCleartextTraffic` - AudD and YouTube stay https).
+- **The Mac side** (`~/Documents/musik/skripte/liste-server.py`, not in git): since 19.12.2026 it listens on all
+  interfaces, but only the Mac itself gets the page and the YouTube endpoints. Another device (private address only,
+  Host = bare IP with the server's port, no Origin header) gets exactly `GET /liste.json`, `POST /api/remove` and
+  `POST /api/restore`; everything else is 403. No token: whoever is in the same WLAN could read the list and hide songs
+  (undo on the Mac page). The list itself is never in git and never on the internet.
+
 ## The token
 
 Pasted once into the settings (gear, masked password field; autofill is off for the screen, so no password manager
@@ -98,8 +131,13 @@ JVM tests of the WAV writer (header, byte order, ffprobe reads a 12 s file back)
 nothing found, every error text, the token never in an error), the multipart body, the history store, the YouTube
 query ("Artist Title", old history entries included), the queue ("Verlauf abspielen" order, a tap plays from that
 row on, Shuffle = every song exactly once), the YouTube search URL / answer parser / ranking / German errors without
-the key / pasted-link parser (fixtures, no network), and the video memory (key, next hit, bad ids, pasted links,
-"nothing found" for a day).
+the key / pasted-link parser (fixtures, no network), the video memory (key, next hit, bad ids, pasted links,
+"nothing found" for a day), and "Meine Liste" (`ListeTest`, a made-up five-song list: the server's answer and the
+app's own copy, the forgiving search with typos / accents / ß / similar sounds / exact-before-similar, "Zufall" =
+every shown song once, the ✕ / undo queue - last wish wins, a late confirmation never drops a newer undo, the waiting
+changes stay on a fresh list - the Mac's videos in the app's memory, private Mac addresses only, and the client
+against a tiny local stand-in of liste-server.py: no Origin header, JSON body, order kept, an unknown song dropped, a
+server error or no server keeps the queue).
 `LiveAuddTest` is the only one that talks to AudD and costs one request; it runs only when asked for:
 
     ./gradlew testDebugUnitTest --tests '*LiveAuddTest' -PdocmusikLivePcm=<s16le mono 44.1 kHz file>
