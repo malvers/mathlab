@@ -260,9 +260,9 @@
         ul.list li.who-g { --o: var(--who-guest); }
         ul.list li.who-d, ul.list li.who-g { box-shadow: inset 4px 0 0 rgb(var(--o)); }
         ul.list li.who-d.done, ul.list li.who-g.done { box-shadow: inset 4px 0 0 rgba(var(--o), .4); }
-        ul.list li.who-d:not(.done) button.chk, ul.list li.who-g:not(.done) button.chk { color: rgb(var(--o)); }
+        ul.list li.who-d:not(.done) > button.chk, ul.list li.who-g:not(.done) > button.chk { color: rgb(var(--o)); }
         /* on white the gold circle all but vanishes (it is a tap target): in Hell the circles stay neutral, the bar says whose */
-        html.svp-light ul.list li.who-d:not(.done) button.chk, html.svp-light ul.list li.who-g:not(.done) button.chk { color: var(--muted); }
+        html.svp-light ul.list li.who-d:not(.done) > button.chk, html.svp-light ul.list li.who-g:not(.done) > button.chk { color: var(--muted); }
 
         /* the date question of WV: three quick picks, a date field of its own, OK */
         .wv-what { margin: -10px 0 16px; font: 15px/1.4 Raleway, sans-serif; color: var(--muted);
@@ -330,12 +330,41 @@
             box-shadow: 0 8px 24px var(--shadow); cursor: grabbing;
         }
         button.chk:hover { color: var(--lambda); }
-        li.done button.chk { color: rgb(var(--tint)); }   /* light grey, not green: the green stood out too much (Doc 06.11.) */
+        li.done > button.chk { color: rgb(var(--tint)); }   /* light grey, not green: the green stood out too much (Doc 06.11.) */
         .txt { padding: 9px 2px; min-height: 44px; cursor: text; white-space: pre-wrap; overflow-wrap: anywhere; }
-        li.done .txt {   /* a thin, faint strike-through, so the text under it stays readable (Doc 05.11.) */
+        li.done > .mid .txt {   /* a thin, faint strike-through, so the text under it stays readable (Doc 05.11.) */
             color: var(--muted); text-decoration: line-through 1px rgba(var(--tint), .4);
         }
         .txt.editing { outline: 2px solid var(--lambda); border-radius: 8px; padding: 9px 8px; color: var(--text); text-decoration: none; }
+
+        /* sub-items (20261219_todo_parent.sql, Doc 19.12.2026: "das Ginger Ale ... unter Lidl schieben ... eine kleine
+           Hierarchie", "Einklappen und aufklappen ... mit Anzahl dahinter"): an item with sub-items carries "(n)" = its open
+           ones and a chevron after its text (a tap folds them in or out); they stand indented under it, open ones first,
+           behind a rule in the priority's colour */
+        .mid > .head { display: flex; align-items: flex-start; min-width: 0; }
+        .mid > .head > .txt { flex: 0 1 auto; min-width: 0; }
+        button.fold {
+            flex: 0 0 auto; height: 44px; min-width: 44px; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
+            display: inline-flex; align-items: center; color: var(--muted);
+            font: 18px/1.45 Raleway, sans-serif; font-variant-numeric: lining-nums; white-space: nowrap;
+        }
+        button.fold svg { width: 24px; height: 24px; fill: currentColor; transition: transform .2s ease; }
+        button.fold[aria-expanded="false"] svg { transform: rotate(-90deg); }
+        button.fold:hover { color: var(--text); }
+        ul.list.kids { grid-column: 1 / -1; margin: -4px 0 4px 28px; border-left: 2px solid rgba(var(--c-rgb), .55); }
+        ul.list.kids > li:first-child { border-top: 1px solid var(--line); }
+        @media (max-width: 480px) { ul.list.kids { margin-left: 20px; } }
+        /* held over the middle of an item for a moment: it lights up gold with "unter ..." - letting go puts the item there */
+        ul.list li.nest-target {
+            position: relative; border-radius: 10px; background: rgba(var(--prio2), .14);
+            box-shadow: inset 0 0 0 2px rgb(var(--prio2));
+        }
+        ul.list li.nest-target::after {
+            content: attr(data-nest); position: absolute; top: -11px; right: 8px; z-index: 1; max-width: calc(100% - 64px);
+            height: 22px; padding: 0 8px; border-radius: 6px; background: rgb(var(--prio2)); color: var(--ink-navy);
+            font: 700 12px/22px Orbitron, sans-serif; letter-spacing: .04em;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
+        }
 
         .gate { text-align: center; padding: 30px 16px; }
         .gate p { font: 15px/1.5 Raleway, sans-serif; color: var(--muted); margin: 0 0 18px; }
@@ -411,6 +440,12 @@
                         <button type="button" role="radio" data-theme="dark" aria-checked="false"><i style="background: rgb(8, 20, 42)"></i>Blau</button>
                         <button type="button" role="radio" data-theme="grey" aria-checked="false"><i style="background: rgb(26, 26, 28)"></i>Grau</button>
                         <button type="button" role="radio" data-theme="light" aria-checked="false"><i style="background: rgb(246, 248, 252)"></i>Hell</button>
+                    </div>
+                    <!-- sub-items, how it works: only once the database knows them (20261219_todo_parent.sql) -->
+                    <div id="kidsSec" hidden>
+                        <hr class="set-sep">
+                        <span class="set-label">Unterpunkte</span>
+                        <p class="set-text">Am Griff ziehen und kurz mitten auf einem Eintrag halten, bis „unter …“ leuchtet – loslassen. Wieder raus: herausziehen, oder antippen und 1, 2, 3 oder WV.</p>
                     </div>
                     <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
                     <div id="surpriseSec" hidden>
@@ -550,7 +585,9 @@
             const CACHE_KEY = 'todo-cache';   // last known list: shows at once, also without network (Doc's page)
             const VIEW_KEY = GUEST ? 'todo-share-view' : 'todo-view';      // me / the other one / "Beide", per device
             const SURPRISE_KEY = GUEST ? 'todo-share-surprise' : 'todo-surprise';   // surprise mode on, per device
+            const FOLD_KEY = GUEST ? 'todo-share-fold' : 'todo-fold';      // the items whose sub-items are folded in, per device
             const DONE_MAX = 100;             // checked items loaded (newest first)
+            const KIDS_MAX = 500;             // checked sub-items loaded besides (they stay under their item, also older ones)
             const PRIOS = [1, 2, 3];
 
             // Material Icons (Apache 2.0): "radio_button_unchecked", "check_circle", "delete"
@@ -559,6 +596,9 @@
             const ICON_DEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
             // Material Icons (Apache 2.0): "drag_indicator"
             const ICON_GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>';
+
+            // Material Icons (Apache 2.0): "expand_more" - the fold chevron of an item with sub-items
+            const ICON_FOLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>';
 
             // Material Icons (Apache 2.0): "mail_outline", "done"
             const ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>';
@@ -582,6 +622,12 @@
             let privCol = true;      // Doc's page: ask for todo.private until a 400 says the column is not there yet (once per page load)
             let privOk = false;      // the database knows private items (the SQL ran) - from the last load
             let surprise = false;    // surprise mode chosen on this device: new items private (works only with privOk)
+            /* Sub-items (20261219_todo_parent.sql): parent_id = the item this one stands under (Lidl <- Ginger Ale, Montag <- the
+               day's errands). One level, always in the parent's list; a sub-item has its parent's priority, no WV of its own,
+               and is a surprise whenever its parent is one - the database holds to that, tidy() shows it at once. */
+            let parentCol = true;    // Doc's page: ask for parent_id until a 400 says the column is not there yet (once per page load)
+            let nestOk = false;      // the database knows sub-items (the SQL ran) - from the last load
+            let folded = new Set();  // keys of the items shown with their sub-items folded in (default: unfolded)
 
             const byId = key => items.find(x => x.key === key);
             const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -593,6 +639,7 @@
                 if (typeof x.pos !== 'number') x.pos = -ms(x.created_at) / 1000;
                 if (!x.wv_date) x.wv_date = null;
                 x.private = x.private === true;   // absent before 20261218_todo_private.sql
+                x.parent_id = typeof x.parent_id === 'number' ? x.parent_id : null;   // absent before 20261219_todo_parent.sql
                 x.list = list || (x.list === 'own' ? 'own' : 'doc');
                 x.key = (x.list === 'own' ? 'o' : 'd') + x.id;
                 return x;
@@ -608,6 +655,28 @@
             // never keep the other one's private item, should one ever arrive (the database already leaves them out)
             const notTheirSecret = x => !(x.private && x.list === OTHER);
             const byPos = (a, b) => a.pos - b.pos || ms(b.created_at) - ms(a.created_at) || b.id - a.id;
+
+            /* the item x stands under: only while it is there - and open, or x checked too (an open sub-item of a checked
+               item shows as a plain one; checking an item sends its open ones back into the list anyway) */
+            const keyIn = (list, id) => (list === 'own' ? 'o' : 'd') + id;
+            function parentOf(x) {
+                if (x.parent_id === null) return null;
+                const p = byId(keyIn(x.list, x.parent_id));
+                return p && p !== x && p.parent_id === null && (!p.done || x.done) ? p : null;
+            }
+            const kidsOf = p => items.filter(y => y.list === p.list && y.parent_id === p.id && parentOf(y) === p);
+            // any row under it, also one shown elsewhere: such an item never goes under another one (one level)
+            const hasKids = p => items.some(y => y.list === p.list && y.parent_id === p.id);
+            /* what the database does to a sub-item, at once on the page: its parent's priority, no WV, a surprise with it */
+            function tidy() {
+                for (const x of items) {
+                    const p = parentOf(x);
+                    if (!p) continue;
+                    x.prio = p.prio;
+                    x.wv_date = null;
+                    if (p.private) x.private = true;
+                }
+            }
 
             /* Wiedervorlage (resubmission, Doc 19.11.): wv_date = the day an item comes back, as 'YYYY-MM-DD' in local time.
                Until then it waits in the section "Wiedervorlage" below Prio 3; from that day on it stands at the top of Prio 1
@@ -639,7 +708,7 @@
             /* where a new item goes in priority `prio`: above all others of it that are shown, but below the WV items on top
                ("Beide": above both lists' items - so it is also on top of its own list) */
             function topPos(prio, except) {
-                const group = items.filter(y => shows(y) && !y.done && y.prio === prio && !y.wv_date && y !== except);
+                const group = items.filter(y => shows(y) && !y.done && y.prio === prio && !y.wv_date && y !== except && !parentOf(y));
                 return group.length ? Math.min(...group.map(y => y.pos)) - 1 : 0;
             }
             let lastDay = '';   // the day of the last render: a new day moves the due WV items up
@@ -653,12 +722,19 @@
             function cache() {
                 if (GUEST) {   // the guest's copy for offline use - never Doc's keys, and nothing once the link is gone
                     if (!guestGone) try { localStorage.setItem(GUEST_CACHE_KEY, JSON.stringify({ items, share: guestShare })); } catch (e) { }
+                    if (!guestGone) saveFold();
                     return;
                 }
                 try {
                     localStorage.setItem(CACHE_KEY, JSON.stringify(items));
-                    localStorage.setItem(SHARE_KEY, JSON.stringify({ table: shareTable, row: share, priv: privOk }));
+                    localStorage.setItem(SHARE_KEY, JSON.stringify({ table: shareTable, row: share, priv: privOk, nest: nestOk }));
                 } catch (e) { }
+                saveFold();
+            }
+            /* the folded items of this device: only those still here with sub-items - a deleted or emptied one leaves nothing */
+            function saveFold() {
+                for (const k of folded) { const p = byId(k); if (!p || !hasKids(p)) folded.delete(k); }
+                try { localStorage.setItem(FOLD_KEY, JSON.stringify([...folded])); } catch (e) { }
             }
             function saveDraft() { try { localStorage.setItem(DRAFT_KEY, $('text').value); } catch (e) { } }
 
@@ -697,41 +773,53 @@
                 insert: (list, fresh) => guestRpc('todo_shared_save', { p_list: list, p_id: null, p_item: fresh }).then(r => (r ? [r] : [])),
                 patch: (x, next) => guestRpc('todo_shared_save', { p_list: x.list, p_id: x.id, p_item: next }).then(r => (r ? [r] : [])),
                 remove: (list, ids) => guestRpc('todo_shared_remove', { p_list: list, p_ids: ids }),
-                move: (x, pos) => guestRpc('todo_shared_move', { p_from: x.list, p_id: x.id, p_pos: pos })
+                // p_parent only when given: before 20261219_todo_parent.sql the function has no such argument
+                move: (x, pos, parent) => guestRpc('todo_shared_move', Object.assign({ p_from: x.list, p_id: x.id, p_pos: pos }, parent ? { p_parent: parent } : {}))
             } : {
                 insert: (list, fresh) => send(TABLE[list], 'POST', [list === 'own' ? Object.assign({ share_id: share.id }, fresh) : fresh]),
                 patch: (x, next) => send(`${TABLE[x.list]}?id=eq.${x.id}`, 'PATCH', next),
                 // one checked item (its bin) or all shown checked ones (the bin in the "Done" head)
                 remove: (list, ids, one) => send(one ? `${TABLE[list]}?id=eq.${ids[0]}` : `${TABLE[list]}?id=in.(${ids.join(',')})&done=is.true`, 'DELETE'),
-                // into the other list (20261122b_todo_move.sql): the moved item in its new list, or null
-                move: (x, pos) => send('rpc/todo_move', 'POST', { p_from: x.list, p_id: x.id, p_pos: pos })
+                // into the other list (20261122b_todo_move.sql): the moved item in its new list, or null; with `parent` under
+                // that item of the new list, an item's sub-items come along (20261219_todo_parent.sql: + "kids")
+                move: (x, pos, parent) => send('rpc/todo_move', 'POST', Object.assign({ p_from: x.list, p_id: x.id, p_pos: pos }, parent ? { p_parent: parent } : {}))
             };
 
             /* Doc's page: his items as always; todo.shared_by and the guest's list only once todo_share answered (before the
                SQL ran it is missing: the request fails quietly and nothing else changes). The guest's list loads alongside
                when the share is known from the last visit, else right after. todo.private / todo_guest.private are asked for
-               until a 400 says 20261218_todo_private.sql has not run yet - then the same request without them, surprises off.
-               The guest's private rows never come: the policy on todo_guest leaves them out for Doc's login. */
+               until a 400 says 20261218_todo_private.sql has not run yet - then the same request without them, surprises off;
+               parent_id the same way (20261219_todo_parent.sql, else no sub-items), with the checked sub-items besides the last
+               100 checked ones (they stay under their item). The guest's private rows never come: the policy on todo_guest
+               leaves them out for Doc's login. */
             async function load() {
                 if (GUEST) return guestLoad();
                 const cols = 'select=id,text,done,done_at,created_at,prio,pos,wv_date';
                 const both = (table, more, where) => Promise.all([
                     send(`${table}?${cols}${more}${where}&done=is.false&order=prio.asc,pos.asc`),
-                    send(`${table}?${cols}${more}${where}&done=is.true&order=done_at.desc&limit=${DONE_MAX}`)
-                ]).then(([open, done]) => open.concat(done));
+                    send(`${table}?${cols}${more}${where}&done=is.true&order=done_at.desc&limit=${DONE_MAX}`),
+                    /parent_id/.test(more) ? send(`${table}?${cols}${more}${where}&done=is.true&parent_id=not.is.null&order=done_at.desc&limit=${KIDS_MAX}`) : []
+                ]).then(([open, done, kids]) => {
+                    const seen = new Set(done.map(x => x.id));
+                    return open.concat(done, kids.filter(x => !seen.has(x.id)));
+                });
                 // the newest column first: a 400 = its SQL has not run yet, ask again without it
                 const mine = async () => {
                     for (;;) {
-                        try { return await both('todo', (sharedCol ? ',shared_by' : '') + (privCol ? ',private' : ''), ''); }
+                        try { return await both('todo', (sharedCol ? ',shared_by' : '') + (privCol ? ',private' : '') + (parentCol ? ',parent_id' : ''), ''); }
                         catch (e) {
-                            if (e.message !== 'HTTP 400' || (!privCol && !sharedCol)) throw e;
-                            if (privCol) privCol = false; else sharedCol = false;
+                            if (e.message !== 'HTTP 400' || (!parentCol && !privCol && !sharedCol)) throw e;
+                            if (parentCol) parentCol = false; else if (privCol) privCol = false; else sharedCol = false;
                         }
                     }
                 };
-                const theirs = sh => both('todo_guest', privCol ? ',private' : '', `&share_id=eq.${sh.id}`)
-                    .catch(e => (privCol && e.message === 'HTTP 400' ? both('todo_guest', '', `&share_id=eq.${sh.id}`) : null))
-                    .catch(() => null);
+                // the guest's list the same way: the newest column first; no answer at all = null (her items stay as they were)
+                const theirs = sh => {
+                    const tries = [...new Set([(privCol ? ',private' : '') + (parentCol ? ',parent_id' : ''), privCol ? ',private' : '', ''])];
+                    const go = k => both('todo_guest', tries[k], `&share_id=eq.${sh.id}`)
+                        .catch(e => (e.message === 'HTTP 400' && k + 1 < tries.length ? go(k + 1) : null));
+                    return go(0).catch(() => null);
+                };
                 const known = share;
                 const [doc, sh, own] = await Promise.all([
                     mine(),
@@ -746,6 +834,7 @@
                     guestRows = !share ? [] : known && known.id === share.id ? own : await theirs(share);
                 }
                 privOk = privCol;
+                nestOk = parentCol;
                 // no answer for the guest's list: keep the items of it we had
                 const kept = items.filter(x => x.list === 'own');
                 items = doc.map(x => norm(x, 'doc')).concat(guestRows ? guestRows.map(x => norm(x, 'own')) : kept).filter(notTheirSecret);
@@ -756,8 +845,10 @@
             async function guestLoad() {
                 const d = await guestRpc('todo_shared_rows', {});
                 // "surprises": the database leaves Doc's private items out and takes hers (20261218_todo_private.sql)
-                guestShare = { id: d.share && d.share.id, label: (d.share && d.share.label) || null, surprises: !!(d.share && d.share.surprises) };
+                guestShare = { id: d.share && d.share.id, label: (d.share && d.share.label) || null, surprises: !!(d.share && d.share.surprises),
+                               kids: !!(d.share && d.share.kids) };   // "kids": sub-items (20261219_todo_parent.sql)
                 privOk = guestShare.surprises;
+                nestOk = guestShare.kids;
                 items = (d.doc || []).map(x => norm(x, 'doc')).concat((d.own || []).map(x => norm(x, 'own'))).filter(notTheirSecret);
                 cache();
             }
@@ -794,15 +885,25 @@
             }
             /* every item shows its dates under the text, an open WV item its WV date; one still waiting has no grip (its
                group is ordered by date). The mail button only on Doc's page and Doc's items (todo-mail mails him the row of
-               table todo with that id); with two lists every item carries its owner's bar (who-d / who-g) */
-            const row = (x, t) =>
-                `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}">` +
-                `<button class="chk" type="button" aria-label="${x.done ? 'Wieder offen' : 'Abhaken'}">${x.done ? ICON_DONE : ICON_OPEN}</button>` +
-                `<div class="mid"><span class="txt">${esc(x.text)}</span>` + meta(x) + '</div>' +
-                (x.done ? `<button class="del" type="button" aria-label="Löschen">${ICON_DEL}</button>`
-                    : '<span class="acts">' + (!GUEST && x.list === 'doc' ? `<button class="mail" type="button" aria-label="Als Mail an mich" title="Als Mail an mich">${ICON_MAIL}</button>` : '') +
-                      (waiting(x, t) ? '<span class="grip-gap"></span>' : `<button class="grip" type="button" aria-label="Verschieben">${ICON_GRIP}</button>`) + '</span>') +
-                '</li>';
+               table todo with that id); with two lists every item carries its owner's bar (who-d / who-g).
+               An item with sub-items (`kids`, already in order) gets "(n)" = its open ones and the fold chevron after its text,
+               and their list under it (folded in: hidden) - a drop target of its own while it is unfolded */
+            function row(x, t, kids) {
+                const box = !!(kids && kids.length);
+                const shut = box && folded.has(x.key);
+                const open = box ? kids.filter(k => !k.done).length : 0;
+                const txt = `<span class="txt">${esc(x.text)}</span>`;
+                return `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}${box ? ' box' : ''}">` +
+                    `<button class="chk" type="button" aria-label="${x.done ? 'Wieder offen' : 'Abhaken'}">${x.done ? ICON_DONE : ICON_OPEN}</button>` +
+                    '<div class="mid">' + (box ? `<div class="head">${txt}<button class="fold" type="button" aria-expanded="${!shut}" ` +
+                        `aria-label="${open} offen – ${shut ? 'aufklappen' : 'zuklappen'}">(${open})${ICON_FOLD}</button></div>` : txt) + meta(x) + '</div>' +
+                    (x.done ? `<button class="del" type="button" aria-label="Löschen">${ICON_DEL}</button>`
+                        : '<span class="acts">' + (!GUEST && x.list === 'doc' ? `<button class="mail" type="button" aria-label="Als Mail an mich" title="Als Mail an mich">${ICON_MAIL}</button>` : '') +
+                          (waiting(x, t) ? '<span class="grip-gap"></span>' : `<button class="grip" type="button" aria-label="Verschieben">${ICON_GRIP}</button>`) + '</span>') +
+                    (box ? `<ul class="list kids" data-parent="${x.key}" aria-label="Unter ${esc(x.text)}"${shut ? ' hidden' : ''}>` +
+                        kids.map(k => row(k, t)).join('') + '</ul>' : '') +
+                    '</li>';
+            }
 
             /* The item as a mail to Doc himself, sent by the server at once - no mail app in between
                (supabase/functions/todo-mail: it reads the item with this login, so only Doc can mail his items) */
@@ -831,14 +932,20 @@
                 }
             }
 
-            /* Rows that change place slide there (FLIP): measure before, render, push back, let go */
+            /* Rows that change place slide there (FLIP): measure before, render, push back, let go. A sub-item is measured
+               against its item (which slides itself), every other row against the page */
+            const flipAt = li => {
+                const p = li.parentElement.closest('li[data-id]'), y = li.getBoundingClientRect().top;
+                return p ? [p.dataset.id, y - p.getBoundingClientRect().top] : ['', y];
+            };
             function render(flip = true) {
                 if (editingId || dragging) return;
+                tidy();
                 const box = $('lists');
                 const before = new Map();
                 for (const li of box.querySelectorAll('li[data-id]')) {
                     const r = li.getBoundingClientRect();
-                    if (r.height) before.set(li.dataset.id, r.top);   // rows of a hidden group have no place to slide from
+                    if (r.height) before.set(li.dataset.id, flipAt(li));   // rows of a hidden group have no place to slide from
                 }
 
                 // a filter shows one priority only, its checked items included - or only the checked items -
@@ -847,20 +954,30 @@
                 lastDay = t;
                 const shown = x => !filter || filter === 'done' || x.prio === filter;
                 const vis = items.filter(shows);   // me / the other one / "Beide"
-                const open = vis.filter(x => !x.done && !waiting(x, t));
+                // the sub-items go with their item, wherever it stands (filters follow the item): open ones first
+                const kids = new Map();
+                for (const x of vis) {
+                    const p = parentOf(x);
+                    if (p) (kids.get(p.key) || kids.set(p.key, []).get(p.key)).push(x);
+                }
+                for (const k of kids.values()) k.sort((a, b) => a.done - b.done || byPos(a, b));
+                const rows = list => list.map(x => row(x, t, kids.get(x.key))).join('');
+                const plain = vis.filter(x => !parentOf(x));
+                const open = plain.filter(x => !x.done && !waiting(x, t));
                 for (const p of PRIOS) {
                     const grp = $('p' + p).closest('.grp');
                     const list = open.filter(x => x.prio === p && (filter !== 'wv' || x.wv_date)).sort(byPos);
                     grp.hidden = filter === 'wv' ? !list.length : !!filter && p !== filter;
                     grp.querySelector('.grp-note').hidden = filter !== p;
-                    $('p' + p).innerHTML = list.map(x => row(x, t)).join('');
+                    $('p' + p).innerHTML = rows(list);
                 }
-                const wv = vis.filter(x => waiting(x, t)).sort((a, b) => a.wv_date.localeCompare(b.wv_date) || byPos(a, b));
+                const wv = plain.filter(x => waiting(x, t)).sort((a, b) => a.wv_date.localeCompare(b.wv_date) || byPos(a, b));
                 $('wvSec').hidden = !!filter && filter !== 'wv';   // always there like Prio 1-3, empty: "leer"
                 $('wvSec').querySelector('.grp-note').hidden = filter !== 'wv';
-                $('wv').innerHTML = wv.map(x => row(x, t)).join('');
-                const done = vis.filter(x => x.done && shown(x)).sort((a, b) => ms(b.done_at) - ms(a.done_at) || b.id - a.id);
-                $('done').innerHTML = done.map(x => row(x, t)).join('');
+                $('wv').innerHTML = rows(wv);
+                const done = plain.filter(x => x.done && shown(x)).sort((a, b) => ms(b.done_at) - ms(a.done_at) || b.id - a.id);
+                $('done').innerHTML = rows(done);
+                kidSorts();
                 $('doneSec').hidden = !done.length && filter !== 'done';
                 $('doneSec').querySelector('.grp-note').hidden = filter !== 'done';
 
@@ -868,8 +985,8 @@
                 const moved = [];
                 for (const li of box.querySelectorAll('li[data-id]')) {
                     if (!li.offsetParent) continue;   // in a hidden group
-                    const old = before.get(li.dataset.id);
-                    const dy = old === undefined ? 0 : old - li.getBoundingClientRect().top;
+                    const old = before.get(li.dataset.id), now = old && flipAt(li);
+                    const dy = !old || old[0] !== now[0] ? 0 : old[1] - now[1];
                     if (!dy) continue;
                     li.style.transition = 'none';
                     li.style.transform = `translateY(${dy}px)`;
@@ -905,20 +1022,46 @@
                 }
             }
 
+            /* several items changed in one write: each [item, its new values]; undo puts back exactly those values */
+            function writeAll(changes) {
+                const prev = changes.map(([y, n]) => Object.fromEntries(Object.keys(n).map(k => [k, y[k]])));
+                return write(() => changes.forEach(([y, n]) => Object.assign(y, n)),
+                    () => changes.forEach(([y], k) => Object.assign(y, prev[k])),
+                    async () => (await Promise.all(changes.map(([y, n]) => store.patch(y, n)))).flat());
+            }
+
+            /* Checking an item with open sub-items sends them back into the normal list (Doc 19.12.2026: "zurück in die normale
+               Liste"), in its priority where it stood, in their order; the checked ones stay with it. Unchecking reopens only
+               the item. A checked sub-item of a checked item, opened again, becomes a plain item on top of its priority */
             function toggle(id) {
                 const x = byId(id);
                 if (!x) return;
-                const prev = { done: x.done, done_at: x.done_at };
-                const next = { done: !x.done, done_at: x.done ? null : new Date().toISOString() };
-                write(() => Object.assign(x, next), () => Object.assign(x, prev),
-                    () => store.patch(x, next));
+                const changes = [[x, { done: !x.done, done_at: x.done ? null : new Date().toISOString() }]];
+                const p = parentOf(x);
+                if (x.done && p && p.done) Object.assign(changes[0][1], { parent_id: null, pos: topPos(x.prio, x) });
+                if (!x.done) {
+                    const open = kidsOf(x).filter(k => !k.done).sort(byPos);
+                    if (open.length) {
+                        const after = items.filter(y => y !== x && !y.done && y.prio === x.prio && !parentOf(y) && y.pos > x.pos).map(y => y.pos);
+                        const gap = (after.length ? Math.min(...after) : x.pos + open.length + 1) - x.pos;
+                        open.forEach((k, i) => changes.push([k, { parent_id: null, pos: x.pos + gap * (i + 1) / (open.length + 1) }]));
+                    }
+                }
+                writeAll(changes).then(ok => {
+                    if (ok && changes.length > 1) status(changes.length === 2 ? 'Der offene Unterpunkt steht wieder in der Liste.'
+                        : `Die ${changes.length - 1} offenen Unterpunkte stehen wieder in der Liste.`);
+                });
             }
 
+            /* a checked item goes with its checked sub-items; open ones stay as plain items (the database does the same) */
             function remove(id) {
                 const x = byId(id);
                 if (!x) return;
-                write(() => { items = items.filter(y => y !== x); }, () => { items.push(x); },
-                    () => store.remove(x.list, [x.id], true));
+                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
+                const gone = [x, ...under.filter(k => k.done)], freed = under.filter(k => !k.done);
+                write(() => { items = items.filter(y => !gone.includes(y)); freed.forEach(k => { k.parent_id = null; }); },
+                    () => { items.push(...gone); freed.forEach(k => { k.parent_id = x.id; }); },
+                    () => store.remove(x.list, gone.map(y => y.id), gone.length === 1));
             }
 
             /* Ask in the page's own dialog; Enter = yes, Escape or a tap beside it = no */
@@ -931,7 +1074,7 @@
                     const close = ok => {
                         $('dlg').hidden = true;
                         document.removeEventListener('keydown', key, true);
-                        $('dlgYes').onclick = $('dlgNo').onclick = $('dlg').onclick = null;
+                        $('dlgYes').onclick = $('dlgNo').onclick = $('dlg').onclick = $('dlg').onpointerdown = null;
                         done(ok);
                     };
                     const key = e => {
@@ -941,48 +1084,183 @@
                     document.addEventListener('keydown', key, true);
                     $('dlgYes').onclick = () => close(true);
                     $('dlgNo').onclick = () => close(false);
-                    $('dlg').onclick = e => { if (e.target === $('dlg')) close(false); };
+                    // a tap beside it = no, but only one that began there: lifting the finger after the long press that opened
+                    // it (a surprise lifted, its "Aufheben?") lands on the backdrop as a click and must not close it at once
+                    let downBeside = false;
+                    $('dlg').onpointerdown = e => { downBeside = e.target === $('dlg'); };
+                    $('dlg').onclick = e => { if (downBeside && e.target === $('dlg')) close(false); downBeside = false; };
                 });
             }
 
             /* the bin in the "Done" head: all checked items that are shown now (a Prio filter: only its own; "Beide": of
                both lists, each deleted in its own) */
             async function removeDone() {
-                const gone = items.filter(x => shows(x) && x.done && (!filter || filter === 'done' || x.prio === filter));
+                // what the "Done" box shows: the checked plain items with their checked sub-items (those under an open item stay)
+                const tops = items.filter(x => shows(x) && x.done && !parentOf(x) && (!filter || filter === 'done' || x.prio === filter));
+                const under = items.filter(y => y.parent_id !== null && tops.some(p => p.list === y.list && p.id === y.parent_id));
+                const gone = tops.concat(under.filter(k => k.done)), freed = under.filter(k => !k.done);
                 if (!gone.length) return;
                 const n = gone.length;
                 if (!(await confirmBox(n === 1 ? 'Die erledigte Aufgabe löschen?' : `Alle ${n} erledigten Aufgaben löschen?`, 'Löschen'))) return;
                 const lists = [...new Set(gone.map(x => x.list))];
-                write(() => { items = items.filter(x => !gone.includes(x)); }, () => { items.push(...gone); },
+                const was = freed.map(k => k.parent_id);
+                write(() => { items = items.filter(x => !gone.includes(x)); freed.forEach(k => { k.parent_id = null; }); },
+                    () => { items.push(...gone); freed.forEach((k, i) => { k.parent_id = was[i]; }); },
                     async () => (await Promise.all(lists.map(l => store.remove(l, gone.filter(x => x.list === l).map(x => x.id))))).flat());
             }
 
             /* An item was dropped: it takes the priority of the group it landed in and a pos between its
-               new neighbours. If two neighbours have no room left between them, the group is numbered anew. */
+               new neighbours. If two neighbours have no room left between them, the group is numbered anew.
+               Among the sub-items of an item it goes under that item (its priority, no WV), into a group it is a plain item
+               again; among the sub-items of the other one's item ("Beide") it moves into that list, under that item. */
             function dropped(evt) {
                 const x = byId(evt.item.dataset.id);
                 // nothing moved, or the item is gone meanwhile: just show the current list
                 if (!x || (evt.from === evt.to && evt.oldIndex === evt.newIndex)) { setTimeout(render, 0); return; }
-                const prio = Number(evt.to.dataset.prio);
-                const ids = [...evt.to.children].map(li => li.dataset.id);   // keys: in "Beide" items of both lists
+                const p = evt.to.dataset.parent ? byId(evt.to.dataset.parent) : null;
+                if (evt.to.dataset.parent && (!p || !nestOk || hasKids(x))) { setTimeout(render, 0); return; }
+                const prio = p ? p.prio : Number(evt.to.dataset.prio);
+                // keys (in "Beide" items of both lists); among sub-items only the open ones count, the checked stay below
+                const ids = [...evt.to.children].map(li => li.dataset.id).filter(k => k === x.key || (byId(k) && !byId(k).done));
                 const i = ids.indexOf(x.key);
                 const a = i > 0 ? byId(ids[i - 1]) : null;
                 const b = i < ids.length - 1 ? byId(ids[i + 1]) : null;
                 const pos = a && b ? (a.pos + b.pos) / 2 : a ? a.pos + 1 : b ? b.pos - 1 : 0;
+                if (p && p.list !== x.list) {
+                    // a surprise never moves into the other one's list
+                    if (x.private) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); setTimeout(render, 0); return; }
+                    setTimeout(() => putUnder(x, p, pos), 0);
+                    return;
+                }
                 // a due WV item dragged into another priority becomes a plain item of it (within Prio 1 it keeps its date)
-                const plain = x.wv_date && x.prio !== prio ? { wv_date: null } : {};
-                let changes = [[x, { prio, pos, ...plain }]];
+                const plain = x.wv_date && (p || x.prio !== prio) ? { wv_date: null } : {};
+                const under = p ? { parent_id: p.id } : x.parent_id !== null ? { parent_id: null } : {};
+                let changes = [[x, { prio, pos, ...plain, ...under }]];
                 if (a && b && !(a.pos < pos && pos < b.pos)) {
-                    changes = ids.map(byId).map((y, k) => [y, y === x ? { prio, pos: k, ...plain } : { prio, pos: k }])
+                    changes = ids.map(byId).map((y, k) => [y, y === x ? { prio, pos: k, ...plain, ...under } : { prio, pos: k }])
                         .filter(([y, n]) => y === x || y.pos !== n.pos);
                 }
-                const prev = changes.map(([y]) => ({ prio: y.prio, pos: y.pos, wv_date: y.wv_date }));
+                const news = p && parentOf(x) !== p;
                 // after Sortable has finished with its own DOM work
-                setTimeout(() => write(
-                    () => changes.forEach(([y, n]) => Object.assign(y, n)),
-                    () => changes.forEach(([y], k) => Object.assign(y, prev[k])),
-                    async () => (await Promise.all(changes.map(([y, n]) => store.patch(y, n)))).flat()
-                ), 0);
+                setTimeout(() => writeAll(changes).then(ok => { if (ok && news) status('Jetzt unter „' + p.text + '“.'); }), 0);
+            }
+
+            /* x under p, as its first open sub-item - or at `pos` - with p's priority, without a WV of its own (and a surprise
+               with p). Within one list a change of parent_id; into the other one's item a move into that list (todo_move) */
+            async function putUnder(x, p, pos) {
+                if (pos === undefined) {
+                    const first = kidsOf(p).filter(k => !k.done).sort(byPos)[0];
+                    pos = first ? first.pos - 1 : 0;
+                }
+                if (x.list !== p.list) {
+                    const made = await relist(x, p.list, pos, p);
+                    if (made) status('Jetzt unter „' + p.text + '“.');
+                    return;
+                }
+                const next = { parent_id: p.id, prio: p.prio, pos, wv_date: null };
+                if (await writeAll([[x, next]])) status('Jetzt unter „' + p.text + '“.');
+            }
+
+            /* ---------- putting an item under another one while dragging it ----------
+               Held for NEST_MS over the middle 40 % of another plain item's own row (not its sub-items), that row lights up
+               gold with "unter <Text>"; letting go puts the dragged item under it. Meanwhile Sortable does not move anything
+               (onMove), and its inverted swap zone leaves the middle of a row alone - reordering happens near the edges. */
+            const NEST_MS = 350;
+            let nest = null;      // { key, li, timer, armed }: the row the dragged item is held over
+            let dragKey = null, dragAt = null, dragTick = 0;
+            function dragStart(evt) {
+                dragging = true;
+                dragKey = evt.item.dataset.id;
+                dragTick = setInterval(() => { if (dragAt) nestOver(dragAt[0], dragAt[1]); }, 120);   // rows also move under a still finger (autoscroll)
+            }
+            function dragEnd(evt) {
+                dragging = false;
+                clearInterval(dragTick);
+                const n = nest && nest.armed ? nest : null;
+                clearNest();
+                dragKey = dragAt = null;
+                if (!n) { dropped(evt); return; }
+                const x = byId(evt.item.dataset.id), p = byId(n.key);
+                setTimeout(() => (x && p ? putUnder(x, p) : render()), 0);
+            }
+            function clearNest() {
+                if (!nest) return;
+                clearTimeout(nest.timer);
+                nest.li.classList.remove('nest-target');
+                nest.li.removeAttribute('data-nest');
+                nest = null;
+            }
+            function nestOver(cx, cy) {
+                if (!dragging || !dragKey) return;
+                dragAt = [cx, cy];
+                const el = document.elementFromPoint(cx, cy);
+                let li = el && el.closest('#lists li[data-id]');
+                // a plain item of a priority or of Wiedervorlage, not the dragged one; only over the middle of its own row
+                if (li && (li.dataset.id === dragKey || !li.parentElement.matches('#p1, #p2, #p3, #wv'))) li = null;
+                if (li && !inMiddle(li, cy)) li = null;
+                const key = li ? li.dataset.id : null;
+                if (nest && nest.key === key) return;
+                clearNest();
+                if (key) nest = { key, li, armed: false, timer: setTimeout(armNest, NEST_MS) };
+            }
+            /* the row's own part (an item with sub-items: above them) - its middle 40 % is for "unter ..." */
+            function ownRow(li) {
+                const r = li.getBoundingClientRect();
+                const sub = li.querySelector(':scope > ul.kids:not([hidden])');
+                return { top: r.top, bottom: sub ? sub.getBoundingClientRect().top : r.bottom, box: !!sub };
+            }
+            function inMiddle(li, y) {
+                const o = ownRow(li), h = o.bottom - o.top;
+                return y > o.top + h * .3 && y < o.bottom - h * .3;
+            }
+            /* may Sortable put the dragged item beside this plain item now? Not over the middle of its row; and Sortable
+               measures an item with sub-items as a whole, so below the upper 30 % of its own row (where "unter ..." and its
+               sub-items begin) it would count as its upper edge - there nothing moves either */
+            function mayPass(li, y) {
+                if (!nestOk || !li.parentElement || !li.parentElement.matches('#p1, #p2, #p3, #wv')) return true;
+                const o = ownRow(li), h = o.bottom - o.top;
+                if (o.box) return !(y > o.top + h * .3 && y < o.bottom);
+                return !inMiddle(li, y);
+            }
+            function armNest() {
+                const x = byId(dragKey), p = nest && byId(nest.key);
+                if (!x || !p || p.done) return;
+                if (!nestOk) {
+                    status(GUEST ? 'Unterpunkte gehen noch nicht – ' + OWNER_LABEL + ' muss die Datenbank erst aktualisieren.'
+                        : 'Unterpunkte brauchen noch das SQL 20261219_todo_parent.sql.', 'err');
+                    return;
+                }
+                if (hasKids(x)) { status('„' + x.text + '“ hat selbst Unterpunkte – nur eine Ebene.', 'err'); return; }
+                if (x.private && x.list !== p.list) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); return; }
+                nest.armed = true;
+                nest.li.classList.add('nest-target');
+                nest.li.dataset.nest = 'unter ' + p.text;
+                try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { }
+            }
+
+            /* Sortable for the groups and for every list of sub-items (made anew with each render, the old ones let go).
+               A list of sub-items takes no item that has sub-items itself (one level) */
+            const sortOpts = kids => ({
+                group: kids ? { name: 'todo', put: (to, from, el) => !el.querySelector('ul.kids') } : 'todo',
+                handle: '.grip', draggable: 'li[data-id]', animation: 150,
+                forceFallback: true, fallbackClass: 'drag-fly', ghostClass: 'drag-gap',
+                invertSwap: true, invertedSwapThreshold: .6,   // the outer 30 % of a row reorder, its middle is for "unter ..."
+                scrollSensitivity: 70, scrollSpeed: 14,
+                onStart: dragStart, onEnd: dragEnd,
+                // nothing moves while "unter ..." is lit, nor where mayPass says no
+                onMove: (evt, e) => !(nest && nest.armed) && !(evt.related && e && typeof e.clientY === 'number' && !mayPass(evt.related, e.clientY))
+            });
+            let kidSortables = [];
+            function kidSorts() {
+                for (const k of kidSortables) k.destroy();
+                kidSortables = !window.Sortable ? [] : [...$('lists').querySelectorAll('ul.list.open ul.kids')].map(ul => window.Sortable.create(ul, sortOpts(true)));
+            }
+
+            /* the chevron: fold an item's sub-items in or out (per device) */
+            function fold(key) {
+                if (folded.has(key)) folded.delete(key); else folded.add(key);
+                saveFold();
+                render(false);
             }
 
             // the Prio buttons, WV and Enter add: never twice at once
@@ -1042,11 +1320,12 @@
                 const span = $('lists').querySelector(`li[data-id="${id}"] .txt`);
                 if (span) span.blur();   // ends the edit (saves the text), editingId = null
                 const x = byId(id);
-                // a WV item (waiting or due) becomes a plain item of that priority, also of Prio 1
-                if (!x || (x.prio === prio && !x.wv_date)) return;
+                // a WV item (waiting or due) becomes a plain item of that priority, also of Prio 1; so does a sub-item
+                if (!x || (x.prio === prio && !x.wv_date && x.parent_id === null)) return;
                 const next = { prio, pos: topPos(prio, x) };
                 if (x.wv_date) next.wv_date = null;
-                const prev = { prio: x.prio, pos: x.pos, wv_date: x.wv_date };
+                if (x.parent_id !== null) next.parent_id = null;
+                const prev = { prio: x.prio, pos: x.pos, wv_date: x.wv_date, parent_id: x.parent_id };
                 // a filter on another priority would hide the item at once: show everything again
                 if ((PRIOS.includes(filter) && filter !== prio) || filter === 'wv') setFilter(0);
                 write(() => Object.assign(x, next), () => Object.assign(x, prev),
@@ -1055,12 +1334,14 @@
 
             const wvSaid = day => `Wiedervorlage am ${dayLabel(day, true)}`;
 
-            /* The item `id` comes back on `day`: Prio 1 with the WV pos; a checked item is open again */
+            /* The item `id` comes back on `day`: Prio 1 with the WV pos; a checked item is open again. A sub-item becomes a
+               plain item for that; an item with sub-items takes them along (Montag on WV Montag: the whole list comes back) */
             async function setWv(id, day) {
                 const x = byId(id);
                 if (!x) return;
                 const next = { prio: 1, pos: wvPos(day), wv_date: day, done: false, done_at: null };
-                const prev = { prio: x.prio, pos: x.pos, wv_date: x.wv_date, done: x.done, done_at: x.done_at };
+                if (x.parent_id !== null) next.parent_id = null;
+                const prev = { prio: x.prio, pos: x.pos, wv_date: x.wv_date, done: x.done, done_at: x.done_at, parent_id: x.parent_id };
                 if (filter && filter !== 'wv') setFilter(0);
                 if (await write(() => Object.assign(x, next), () => Object.assign(x, prev),
                     () => store.patch(x, next))) status(wvSaid(day));
@@ -1243,6 +1524,7 @@
                 $('entry').classList.toggle('surprise-on', gift);
                 me.title = privOk && two ? 'Lange drücken: Überraschung an/aus' : '';
                 $('surpriseSec').hidden = !(privOk && two);
+                $('kidsSec').hidden = !nestOk;
                 $('surpriseHelp').textContent = 'Lange auf „' + myName() + '“ drücken: Neue Einträge siehst nur du, bis du wieder lange drückst. ' +
                     'Eine Aufgabe antippen, dann lange drücken: nur diese eine (nochmal: aufheben).';
                 // short enough for a 360px phone ("Für Michi: was ist zu tun?" was cut off)
@@ -1298,12 +1580,21 @@
                 if (!x) return;
                 if (x.list !== ME) { status('Nur Aufgaben aus deiner eigenen Liste können eine Überraschung sein.', 'err'); return; }
                 if (!GUEST && x.shared_by) { status('Die hat ' + guestName() + ' eingetragen – sie bleibt für beide sichtbar.', 'err'); return; }
+                // under a surprise an item is one as well (20261219_todo_parent.sql): only the item above can lift it
+                const p = parentOf(x);
+                if (x.private && p && p.private) { status('Steht unter der Überraschung „' + p.text + '“ – erst die aufheben.', 'err'); return; }
                 await textSaved;
                 if (!items.includes(x)) return;
                 const on = !x.private;
                 const other = GUEST ? OWNER_LABEL : guestName();
-                if (!on && !(await confirmBox('Überraschung aufheben?\n' + other + ' sieht „' + x.text + '“ dann auch.', 'Aufheben'))) return;
-                if (await write(() => { x.private = on; }, () => { x.private = !on; }, () => store.patch(x, { private: on })))
+                // the sub-items go with it, both ways (the database does the same)
+                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
+                const was = under.map(k => k.private);
+                const also = under.length === 1 ? ' und ihren Unterpunkt' : under.length ? ` und ihre ${under.length} Unterpunkte` : '';
+                if (!on && !(await confirmBox('Überraschung aufheben?\n' + other + ' sieht „' + x.text + '“' + also + ' dann auch.', 'Aufheben'))) return;
+                if (await write(() => { x.private = on; under.forEach(k => { k.private = on; }); },
+                    () => { x.private = !on; under.forEach((k, i) => { k.private = was[i]; }); },
+                    () => store.patch(x, { private: on })))
                     status(on ? '🎁 Diese Aufgabe siehst jetzt nur du.' : 'Jetzt sieht ' + other + ' sie auch.');
             }
             /* a tap on a chip: with an item selected it moves the item (the view stays), else it chooses the view */
@@ -1327,20 +1618,36 @@
                 if (x.private) { status('Eine Überraschung bleibt in deiner Liste – erst aufheben (antippen, dann lange auf „' + myName() + '“).', 'err'); return; }
                 await textSaved;         // the database copies the row: the edited text must be in it
                 if (!items.includes(x)) return;
+                // a sub-item goes as a plain item, on top of its priority there; an item with sub-items takes them along
                 const pos = x.done || x.wv_date ? null : topIn(x.prio, x, to);
                 const name = to === ME ? null : GUEST ? OWNER_LABEL : guestName();
+                const made = await relist(x, to, pos, null);
+                if (made) status(name ? 'Zu ' + name + ' verschoben.' : 'In deine Liste verschoben.');
+            }
+            /* x into list `to` (todo_move / todo_shared_move): at pos (null = as it was), under `parent` of that list or plain.
+               Its sub-items come along with new ids - a surprise among them stays behind as a plain item, as in the database.
+               Returns the item in its new list, or null (said in the status line) */
+            async function relist(x, to, pos, parent) {
+                await textSaved;
+                if (!items.includes(x)) return null;
+                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
                 busy++;
                 try {
-                    const r = await store.move(x, pos);
+                    const r = await store.move(x, pos, parent ? parent.id : null);
                     if (!r) throw new Error('nicht mehr da');
-                    items = items.filter(y => y !== x);
-                    items.push(norm(r, to));
-                    status(name ? 'Zu ' + name + ' verschoben.' : 'In deine Liste verschoben.');
+                    const { kids: moved = [], ...it } = r;
+                    for (const k of under) if (k.private) k.parent_id = null;
+                    items = items.filter(y => y !== x && !(under.includes(y) && !y.private));
+                    const made = norm(it, to);
+                    items.push(made, ...moved.map(k => norm(k, to)));
+                    if (folded.delete(x.key)) folded.add(made.key);   // a new id: the fold goes with it
+                    return made;
                 } catch (e) {
                     status(e.message === 'HTTP 404'
                         ? (GUEST ? 'Verschieben geht noch nicht – ' + OWNER_LABEL + ' muss die Datenbank erst aktualisieren.'
                             : 'Verschieben braucht noch das SQL 20261122b_todo_move.sql.')
                         : 'Nicht verschoben (' + e.message + ') – bitte nochmal.', 'err');
+                    return null;
                 } finally {
                     busy--;
                     render();
@@ -1349,7 +1656,7 @@
             }
             /* on top of priority `prio` for an item moving into list `to`: above that list's items and above all shown ones */
             function topIn(prio, except, to) {
-                const group = items.filter(y => (shows(y) || y.list === to) && !y.done && y.prio === prio && !y.wv_date && y !== except);
+                const group = items.filter(y => (shows(y) || y.list === to) && !y.done && y.prio === prio && !y.wv_date && y !== except && !parentOf(y));
                 return group.length ? Math.min(...group.map(y => y.pos)) - 1 : 0;
             }
             function setView(v) {
@@ -1500,7 +1807,7 @@
             /* the guest's page: "Zugang hier entfernen" - back only with a new QR code from Doc */
             async function forgetGuest() {
                 if (!(await confirmBox('Den Zugang zur Liste von ' + OWNER_LABEL + ' von diesem Gerät entfernen?\nZurück geht es nur mit einem neuen QR-Code von ' + OWNER_LABEL + '.', 'Entfernen'))) return;
-                try { [GUEST_TOKEN_KEY, GUEST_CACHE_KEY, GUEST_GONE_KEY, DRAFT_KEY, VIEW_KEY, SURPRISE_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) { }
+                try { [GUEST_TOKEN_KEY, GUEST_CACHE_KEY, GUEST_GONE_KEY, DRAFT_KEY, VIEW_KEY, SURPRISE_KEY, FOLD_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) { }
                 location.reload();
             }
 
@@ -1521,16 +1828,18 @@
                         const c = JSON.parse(localStorage.getItem(GUEST_CACHE_KEY));
                         if (c) { items = (c.items || []).map(x => norm(x)).filter(notTheirSecret); guestShare = c.share || null; }
                         privOk = !!(guestShare && guestShare.surprises);
+                        nestOk = !!(guestShare && guestShare.kids);
                     } catch (e) { items = []; }
                 } else {
                     try { items = (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).map(x => norm(x)).filter(notTheirSecret); } catch (e) { items = []; }
                     try {
                         const c = JSON.parse(localStorage.getItem(SHARE_KEY));
-                        if (c) { shareTable = !!c.table; share = c.row || null; sharedCol = shareTable; privOk = !!c.priv; }
+                        if (c) { shareTable = !!c.table; share = c.row || null; sharedCol = shareTable; privOk = !!c.priv; nestOk = !!c.nest; }
                     } catch (e) { }
                 }
                 try { const v = localStorage.getItem(VIEW_KEY); if (['me', 'other', 'both'].includes(v)) view = v; } catch (e) { }
                 try { surprise = localStorage.getItem(SURPRISE_KEY) === '1'; } catch (e) { }
+                try { folded = new Set(JSON.parse(localStorage.getItem(FOLD_KEY)) || []); } catch (e) { folded = new Set(); }
                 $('entry').hidden = false;
                 $('lists').hidden = false;
                 try { $('text').value = localStorage.getItem(DRAFT_KEY) || ''; } catch (e) { }
@@ -1599,16 +1908,15 @@
                     if (e.target.closest('.chk')) toggle(id);
                     else if (e.target.closest('.del')) remove(id);
                     else if (e.target.closest('.mail')) { const x = byId(id); if (x && x.list === 'doc') mail(x.id, e.target.closest('.mail')); }
+                    else if (e.target.closest('.fold')) fold(id);
                     else if (e.target.closest('.txt')) edit(li);
                 });
-                // the grip drags an item up or down, also into another priority (the checked ones stay put)
-                if (window.Sortable) for (const p of PRIOS) window.Sortable.create($('p' + p), {
-                    group: 'todo', handle: '.grip', draggable: 'li[data-id]', animation: 150,
-                    forceFallback: true, fallbackClass: 'drag-fly', ghostClass: 'drag-gap',
-                    scrollSensitivity: 70, scrollSpeed: 14,
-                    onStart: () => { dragging = true; },
-                    onEnd: evt => { dragging = false; dropped(evt); }
-                });
+                // the grip drags an item up or down, also into another priority (the checked ones stay put), under another
+                // item (held over its middle) or among its sub-items; the lists of sub-items get theirs with every render
+                if (window.Sortable) for (const p of PRIOS) window.Sortable.create($('p' + p), sortOpts(false));
+                // where the finger (or mouse) is while an item is dragged: over the middle of a row for "unter ..."
+                document.addEventListener('pointermove', e => { if (dragging) nestOver(e.clientX, e.clientY); }, { passive: true });
+                document.addEventListener('touchmove', e => { if (dragging && e.touches[0]) nestOver(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
                 // back in the foreground (phone) or focused again (Mac): fetch what the other device changed
                 document.addEventListener('visibilitychange', () => {
                     const can = GUEST ? !guestGone : auth.hasSession();
