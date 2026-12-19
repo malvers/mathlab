@@ -1,11 +1,11 @@
-# DocMusik (Android)
+# DocMusic (Android)
 
 Which song is playing right now? The native twin of docalvers.de/docmusik/ (`HTML/docmusik/index.html`) and of
 `~/bin/docmusik-erkennen` on the Mac: same screen, same German words, same AudD request and error texts.
 Doc, 16.12.2026, after listening to what the web page had sent: "die Qualität war zugegebenermaßen zu schlecht" -
 so the phone records natively now.
 
-Package `de.docalvers.docmusik`, label "DocMusik", plain Java + Android SDK (copied from `docruf-app`), no libraries.
+Package `de.docalvers.docmusik`, label "DocMusic", plain Java + Android SDK (copied from `docruf-app`), no libraries.
 
 ## What it does
 

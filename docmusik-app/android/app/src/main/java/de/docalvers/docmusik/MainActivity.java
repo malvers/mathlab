@@ -248,7 +248,7 @@ public class MainActivity extends Activity implements Player.Listener {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.setPadding(0, px(14), 0, px(4));
-        TextView h1 = text("DocMusik", 26, HEAD);
+        TextView h1 = text("DocMusic", 26, HEAD);
         h1.setTypeface(display);
         h1.getPaint().setFakeBoldText(true);   // the web's weight 900
         h1.setLetterSpacing(0.04f);
@@ -802,7 +802,7 @@ public class MainActivity extends Activity implements Player.Listener {
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
             recognise();
         } else {
-            say("Mikrofon nicht erlaubt. Einstellungen → Apps → DocMusik → Berechtigungen → Mikrofon → Zulassen.", ALARM, null);
+            say("Mikrofon nicht erlaubt. Einstellungen → Apps → DocMusic → Berechtigungen → Mikrofon → Zulassen.", ALARM, null);
         }
     }
 

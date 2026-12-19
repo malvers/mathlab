@@ -127,7 +127,7 @@ final class Recorder {
                     AudioRecordingConfiguration cfg = rec.getActiveRecordingConfiguration();
                     if (cfg != null && cfg.isClientSilenced()) {
                         throw new Audd.Fail("Das Mikrofon ist belegt (läuft gerade eine andere App mit Mikrofon?).",
-                                "Android liefert DocMusik nur Stille");
+                                "Android liefert DocMusic nur Stille");
                     }
                 }
             }
