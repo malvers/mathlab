@@ -22,6 +22,10 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // grenzwert (lb1-1): Grenzwert = границя, waagerechte / senkrechte Asymptote = горизонтальна / вертикальна асимптота,
+        // Loch = виколота точка («дірка»), Annäherung = наближення
+        'Annäherung, Schritt $k$': 'Наближення, крок $k$', 'Graph mit Annäherung an einen Grenzwert': 'Графік із наближенням до границі',
+        'Annäherung:': 'Наближення:', 'Richtung': 'Напрям',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -37,6 +41,16 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // grenzwert (lb1-1)
+        ['$x$ links', '$x$ зліва'], ['$x$ rechts', '$x$ справа'],
+        ['links gegen $-\\infty$, rechts gegen $+\\infty$: kein Grenzwert, senkrechte Asymptote $x = 1$',
+            'зліва прямує до $-\\infty$, справа — до $+\\infty$: границі немає, вертикальна асимптота $x = 1$'],
+        ['wächst über alle Grenzen: $f(x) \\to \\infty$, kein Grenzwert', 'необмежено зростає: $f(x) \\to \\infty$, границі немає'],
+        ['An der Stelle $x = 1$ ist $f$ nicht definiert, der Graph hat dort ein Loch. Der Grenzwert existiert trotzdem: Kürzen gibt $',
+            'У точці $x = 1$ функція $f$ не визначена, графік має там виколоту точку («дірку»). Проте границя існує: після скорочення маємо $'],
+        ['Bei $x = 0$ ist $f$ nicht definiert. Die Werte kommen trotzdem beliebig nah an 1 heran.', 'При $x = 0$ функція $f$ не визначена. Проте значення як завгодно близько підходять до 1.'],
+        ['Der Graph pendelt um die $x$-Achse, die Ausschläge werden immer kleiner.', 'Графік коливається навколо осі $x$, і розмах коливань стає дедалі меншим.'],
+        ['Waagerechte Asymptote: $y = ', 'Горизонтальна асимптота: $y = '],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -52,6 +66,8 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // grenzwert (lb1-1): "$f(x) = …$ für $x \to 1$" → "$f(x) = …$ при $x \to 1$"
+        [/(<p style="margin:0 0 8px">)(\$[^$]*\$) für (\$[^$]*\$)(<\/p>)/g, '$1$2 при $3$4'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ 1.1 · Границі й неперервність | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Поведінка на нескінченності, границя в точці, теореми про границі, неперервність. Розділ 1.1 інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.1 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.1 · ТЕМАТИЧНИЙ БЛОК 1 · СЕРПЕНЬ · ВЕРЕСЕНЬ</p>
+            <h1>Границі й неперервність</h1>
+            <p class="b-hero-lead">Гарячий чай охолоджується, але ніколи не стає холоднішим за кімнату. Ліки поступово зникають із крові. Колонія бактерій росте,
+                доки їй вистачає місця. Такі процеси прямують до певної <b>границі</b>. Ти навчишся знаходити границі функцій — на нескінченності й у точці —
+                і дізнаєшся, що означає, що функція <b>неперервна</b>. Це фундамент усього диференціального числення.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["20+70*exp(-0.1*x)"]' data-labels='["T(t)"]' data-lat="[6]" data-x="0,60" data-y="0,100" data-hl="20" data-pts="[[0,90]]" data-xl="t, хв" data-yl="T, °C" data-h="240" data-aria="Крива охолодження чаю, що наближається до кімнатної температури 20 градусів"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>визначати <b>поведінку на нескінченності</b> цілих раціональних, дробово-раціональних і показникових функцій</li>
+                <li>записувати <b>горизонтальні асимптоти</b> й пояснювати їхній зміст у прикладній задачі</li>
+                <li>обчислювати <b>лівосторонні й правосторонні границі</b> в точці, зокрема в точках, де функція не визначена</li>
+                <li>застосовувати <b>теореми про границі</b></li>
+                <li>з’ясовувати, чи <b>неперервна</b> функція в точці, і розпізнавати точки розриву</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="0,001" data-ph="Число"><p class="b-q-text">Запиши $\dfrac{1}{1000}$ у вигляді десяткового дробу.</p><div class="b-sol"><p>0,001</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Як записати $x^2 - 9$ у вигляді добутку?</p><div class="b-mc"><button>$(x - 3)^2$</button><button>$(x - 3)(x + 3)$</button><button>$(x - 9)(x + 1)$</button></div><div class="b-sol"><p>Формула різниці квадратів.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="Число"><p class="b-q-text">До якого числа наближається послідовність $a_n = 20 + \dfrac{70}{n}$ при великих $n$?</p><div class="b-sol"><p>До 20, бо $\dfrac{70}{n}$ стає як завгодно малим.</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Що відбувається з $2^{-x}$, коли $x$ стає дедалі більшим?</p><div class="b-mc"><button>Стає як завгодно малим, але лишається додатним.</button><button>Стає від’ємним.</button><button>Необмежено зростає.</button></div><div class="b-sol"><p>$2^{-x} = \dfrac{1}{2^x}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ЯКИМ ХОЛОДНИМ СТАНЕ ЧАЙ?</div>
+            <div class="b-text"><p>Чай має температуру 90 °C, кімната — 20 °C. Модель температури через $t$ хвилин: $T(t) = 20 + 70 \cdot e^{-0{,}1t}$.</p>
+                <ul><li>Обчисліть $T(10)$, $T(30)$, $T(60)$ і $T(120)$. Що ви помічаєте?</li><li>Чи матиме чай колись рівно 20 °C? Чи стане він холоднішим?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДІРКА В ГРАФІКУ</div>
+            <div class="b-text"><p>Дано функцію $f(x) = \dfrac{x^2 - 4}{x - 2}$.</p>
+                <ul><li>Заповніть таблицю значень для $x = 1{,}9$; $1{,}99$; $1{,}999$ і $x = 2{,}1$; $2{,}01$; $2{,}001$.</li><li>Що відбувається при $x = 2$? Побудуйте графік.</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ХТО РОСТЕ НАЙШВИДШЕ?</div>
+            <div class="b-text"><p>Порівняйте $x^3$, $x^{10}$ і $2^x$ для $x = 10$, $50$, $100$.</p>
+                <ul><li>Хто перемагає в довгостроковій перспективі? Хто лідирує на початку?</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СТЕПЕНІВ</span><span class="b-lab-what">Степеневі функції та їхні графіки</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Поведінка на нескінченності" data-toc-k="1" data-toc-short="1 Нескінченність">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Поведінка на нескінченності</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Через 10 хвилин чай має температуру $T(10) \approx 45{,}8$ °C, через 30 хвилин — $23{,}5$ °C, через годину — $20{,}2$ °C.
+                Доданок $70 \cdot e^{-0{,}1t}$ стає дедалі меншим, але лишається додатним. Отже, температура як завгодно близько наближається до 20, але не досягає цього значення.
+                Записують $\lim\limits_{t \to \infty} T(t) = 20$, а пряму $T = 20$ називають <b>горизонтальною асимптотою</b>.</p></div></div>
+            <div class="b-text"><p>Для поведінки функції при дуже великих (або дуже малих) $x$ важить лише те, що «перемагає наприкінці».
+                У цілої раціональної функції це доданок із найвищим степенем, у дробу — порівняння степенів чисельника й знаменника,
+                а показникова функція зростає швидше за будь-який степінь.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ГРАНИЦІ ПРИ x → ±∞</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to \infty} f(x) = g$ означає: значення функції як завгодно близько підходять до числа $g$, якщо тільки $x$ досить велике. Тоді $y = g$ — <b>горизонтальна асимптота</b>.</p>
+                    <p><b>Ціла раціональна функція:</b> вирішує доданок із найвищим степенем: $f(x) \to \pm\infty$. Приклад: $-2x^4 + x \to -\infty$ при $x \to \pm\infty$.</p>
+                    <p><b>Дробово-раціональна функція</b> $\dfrac{a_n x^n + \ldots}{b_m x^m + \ldots}$: степінь чисельника менший — границя 0 · степені рівні — границя $\dfrac{a_n}{b_m}$ · степінь чисельника більший — скінченної границі немає.</p>
+                    <p><b>Показникова функція:</b> $e^{-x} \to 0$ при $x \to \infty$; $e^x$ зростає швидше за будь-який степінь, тому $x^n e^{-x} \to 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Прийом:</b> у дробу поділи чисельник і знаменник на найвищий степінь знаменника: $\dfrac{2x^2 - 5}{x^2 + 1} = \dfrac{2 - \frac{5}{x^2}}{1 + \frac{1}{x^2}} \to \dfrac{2}{1}$.</p>
+            <p class="b-note"><b>Границі немає:</b> $\sin x$ весь час коливається між −1 і 1, тож не наближається до жодного сталого числа. І «$\to \infty$» — це не границя у вузькому сенсі, а лише спосіб висловлюватися.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПО СЛІДУ ГРАНИЦІ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й напрямок «$x \to \infty$». Повзунком ти крок за кроком ідеш далі назовні: таблиця показує, як значення функції наближаються до границі.</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ДРОБОВО-РАЦІОНАЛЬНА ФУНКЦІЯ</div>
+            <div class="b-text"><p>Знайди $\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$ і горизонтальну асимптоту.</p></div>
+            <div class="b-sol"><p>Ділимо на $x$: $\dfrac{6 + \frac{1}{x}}{2 - \frac{3}{x}} \to \dfrac{6}{2} = 3$.</p>
+                <p><span class="b-res">Границя 3, асимптота $y = 3$</span>; при $x \to -\infty$ так само.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ОБМЕЖЕНЕ ЗРОСТАННЯ</div>
+            <div class="b-text"><p>Чисельність популяції зростає за законом $N(t) = \dfrac{500}{1 + 9e^{-0{,}5t}}$. До чого вона прямує? Якою вона була на початку?</p></div>
+            <div class="b-sol"><p>$e^{-0{,}5t} \to 0$, тому знаменник прямує до 1: <span class="b-res">$N(t) \to 500$</span>.</p>
+                <p>На початку: $N(0) = \dfrac{500}{10} = 50$. Чисельність зростає від 50 майже до 500; межу 500 називають <b>межею насичення</b>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди границю при $x \to \infty$: а) $\dfrac{3x + 1}{x}$ &nbsp; б) $\dfrac{4x}{x^2 + 1}$ &nbsp; в) $\dfrac{2x^2 - 5}{x^2 + 1}$ &nbsp; г) $5 - 2e^{-x}$</p></div>
+            <div class="b-sol"><p>а) 3 &nbsp; б) 0 &nbsp; в) 2 &nbsp; г) 5</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Як поводяться функції при $x \to \infty$ і $x \to -\infty$? а) $x^3 - 100x^2$ &nbsp; б) $-2x^4 + x$ &nbsp; в) $e^x$</p></div>
+            <div class="b-sol"><p>а) $+\infty$ і $-\infty$ відповідно &nbsp; б) обидва рази $-\infty$ &nbsp; в) $+\infty$ і границя 0 відповідно</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Запиши всі горизонтальні асимптоти: а) $f(x) = 2 + \dfrac{1}{x^2}$ &nbsp; б) $g(x) = \dfrac{x}{x + 1}$ &nbsp; в) $h(x) = \dfrac{x^2}{x + 1}$</p></div>
+            <div class="b-hint"><p>У в) степінь чисельника більший за степінь знаменника.</p></div>
+            <div class="b-sol"><p>а) $y = 2$ &nbsp; б) $y = 1$ &nbsp; в) немає, $h(x)$ за модулем необмежено зростає</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Концентрація діючої речовини в крові дорівнює $c(t) = \dfrac{8t}{t^2 + 4}$ (у мг/л, $t$ у годинах). Що відбувається з часом? Яка вона через 2 години?</p></div>
+            <div class="b-sol"><p>$c(t) \to 0$, речовина виводиться з організму. $c(2) = \dfrac{16}{8} = 2$ мг/л.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Запиши дробово-раціональну функцію, графік якої при $x \to \pm\infty$ має асимптоту $y = -3$ і яка при $x = 0$ набуває значення 1.</p></div>
+            <div class="b-hint"><p>Шукай у вигляді $f(x) = \dfrac{-3x^2 + b}{x^2 + 1}$.</p></div>
+            <div class="b-sol"><p>Наприклад, $f(x) = \dfrac{-3x^2 + 1}{x^2 + 1}$: старші коефіцієнти дають $\dfrac{-3}{1}$, і $f(0) = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to \infty} \dfrac{6x + 1}{2x - 3}$.</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to \infty} x \cdot e^{-x}$.</p><div class="b-sol"><p>0: показникова функція перемагає.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Яка функція при $x \to \infty$ має границю 500?</p><div class="b-mc"><button>$500 \cdot e^{0{,}1x}$</button><button>$500x$</button><button>$\dfrac{500}{1 + 9e^{-x}}$</button></div><div class="b-sol"><p>Знаменник прямує до 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Границя в точці, неперервність" data-toc-k="2" data-toc-short="2 Неперервність">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Границя в точці й неперервність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Функція $f(x) = \dfrac{x^2 - 4}{x - 2}$ не визначена при $x = 2$, бо там виходить $\dfrac{0}{0}$. Але таблиця значень показує:
+                і зліва ($1{,}9$; $1{,}99$; $1{,}999$), і справа ($2{,}1$; $2{,}01$; $2{,}001$) значення функції як завгодно близько підходять до 4.
+                Причина: при $x \neq 2$ маємо $\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$. Графік — пряма $y = x + 2$ із <b>виколотою точкою</b> («діркою», нім. Loch) $(2; 4)$.</p></div></div>
+            <div class="b-text"><p>Для границі в точці $x_0$ важить не $f(x_0)$, а лише значення поблизу цієї точки.
+                До точки наближаються зліва й справа. Якщо обидві границі збігаються й дорівнюють значенню функції, функція в цій точці <b>неперервна</b>:
+                наочно — графік у цьому місці можна намалювати, не відриваючи олівця від паперу.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ГРАНИЦЯ В ТОЧЦІ, НЕПЕРЕРВНІСТЬ</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to x_0} f(x) = g$, якщо лівостороння й правостороння границі існують і обидві дорівнюють $g$.</p>
+                    <p><b>Теореми про границі:</b> якщо існують $\lim f = a$ і $\lim g = b$, то $\lim (f \pm g) = a \pm b$, $\lim (f \cdot g) = a \cdot b$ і $\lim \dfrac{f}{g} = \dfrac{a}{b}$ при $b \neq 0$.</p>
+                    <p>Функцію $f$ називають <b>неперервною</b> в точці $x_0$, якщо $f(x_0)$ визначено і $\lim\limits_{x \to x_0} f(x) = f(x_0)$.</p>
+                    <p><b>Точки розриву:</b> стрибки (нім. Sprungstelle; односторонні границі різні), полюси (нім. Polstelle; значення необмежено зростають за модулем), «дірки» — усувні розриви (нім. Lücke; границя існує, але не дорівнює значенню функції або $f(x_0)$ не визначено).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Практичне правило:</b> цілі раціональні функції, $e^x$, $\sin x$ і $\sqrt{x}$ (при $x \geq 0$) неперервні всюди. Щоб знайти границю, тут можна просто підставити.</p>
+            <p class="b-note"><b>Злам дозволено:</b> $|x|$ має в нулі злам, але неперервна. Неперервна не означає гладка.</p>
+            <p class="b-note"><b>З CAS:</b> limit(f(x), x, 2) дає границю; з додатковим параметром «зліва» або «справа» — також односторонні границі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДІРКИ, ПОЛЮСИ Й СТРИБКИ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери $\dfrac{x^2 - 1}{x - 1}$ або $\dfrac{2x + 1}{x - 1}$ і наближайся до точки 1. Де границя існує, а де — ні?</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · СКОРОЧЕННЯ</div>
+            <div class="b-text"><p>Знайди $\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$.</p></div>
+            <div class="b-sol"><p>Підстановка дає $\dfrac{0}{0}$. Розкладемо на множники: $x^3 + 1 = (x + 1)(x^2 - x + 1)$.</p>
+                <p>При $x \neq -1$ лишається $x^2 - x + 1$, отже, <span class="b-res">границя $(-1)^2 + 1 + 1 = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЗРОБИТИ НЕПЕРЕРВНОЮ</div>
+            <div class="b-text"><p>$f(x) = x + a$ при $x < 1$ і $f(x) = 2x$ при $x \geq 1$. При якому $a$ функція $f$ неперервна в точці 1?</p></div>
+            <div class="b-sol"><p>Справа й у самій точці: $f(1) = 2$. Зліва: $\lim\limits_{x \to 1^-} (x + a) = 1 + a$.</p>
+                <p>Неперервна, якщо $1 + a = 2$: <span class="b-res">$a = 1$</span>. При будь-якому іншому $a$ графік робить стрибок.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди: а) $\lim\limits_{x \to 2} (x^2 + 1)$ &nbsp; б) $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$ &nbsp; в) $\lim\limits_{x \to 0} \dfrac{x^2 + 2x}{x}$ &nbsp; г) $\lim\limits_{x \to 4} \sqrt{x}$</p></div>
+            <div class="b-sol"><p>а) 5 &nbsp; б) 6 &nbsp; в) 2 &nbsp; г) 2</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Відомо, що $\lim\limits_{x \to x_0} f(x) = 3$ і $\lim\limits_{x \to x_0} g(x) = -2$. Знайди границю а) $f \cdot g$ &nbsp; б) $2f - g$ &nbsp; в) $\dfrac{f}{g}$.</p></div>
+            <div class="b-sol"><p>а) −6 &nbsp; б) 8 &nbsp; в) $-\dfrac{3}{2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Дослідь $f(x) = \dfrac{1}{x}$ і $g(x) = \dfrac{1}{(x - 3)^2}$ у точках, де вони не визначені: як поводяться значення зліва й справа?</p></div>
+            <div class="b-sol"><p>$f$: зліва $\to -\infty$, справа $\to +\infty$ (полюс зі зміною знака). $g$: з обох боків $\to +\infty$ (полюс без зміни знака).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Паркування коштує 2 € за кожну розпочату годину. Накресли ескіз функції «тривалість паркування → ціна» для перших чотирьох годин. Де вона має розриви?</p></div>
+            <div class="b-sol"><p>Східчаста функція: 2 € до 1 год включно, потім 4 € і т. д. Стрибки при 1, 2 і 3 годинах.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Знайди $\lim\limits_{h \to 0} \dfrac{(2 + h)^2 - 4}{h}$. Що означає результат для графіка $y = x^2$ у точці 2?</p></div>
+            <div class="b-hint"><p>Розкрий дужки й поділи на $h$.</p></div>
+            <div class="b-sol"><p>$\dfrac{4h + h^2}{h} = 4 + h \to 4$. Це кутовий коефіцієнт дотичної до параболи $y = x^2$ у точці $(2; 4)$: саме про це йдеться в розділі 1.2.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to 2} \dfrac{x^2 - 4}{x - 2}$.</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">При якому $a$ функція $f(x) = x + a$ ($x < 1$), $f(x) = 2x$ ($x \geq 1$) неперервна?</p><div class="b-sol"><p>$a = 1$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Яка функція має розрив при $x = 0$?</p><div class="b-mc"><button>$f(x) = 1$ при $x < 0$, $f(x) = 2$ при $x \geq 0$</button><button>$f(x) = |x|$</button><button>$f(x) = e^x$</button></div><div class="b-sol"><p>Функція-стрибок має різні односторонні границі.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши точки, де функція $f(x) = \dfrac{2x + 1}{x - 1}$ не визначена, а також її вертикальні й горизонтальні асимптоти.</p></div>
+            <div class="b-sol"><p>Не визначена при $x = 1$ — там полюс, вертикальна асимптота $x = 1$, горизонтальна асимптота $y = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із 10 класом:</b> послідовності $a_n = \dfrac{n + 1}{n}$ відповідає функція $f(x) = \dfrac{x + 1}{x}$. Знайди границю послідовності й обґрунтуй її за допомогою функції.</p></div>
+            <div class="b-sol"><p>$a_n = 1 + \dfrac{1}{n} \to 1$; так само $f(x) \to 1$ при $x \to \infty$. Послідовності — це функції на множині натуральних чисел.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Таблиця значень $\dfrac{\sin x}{x}$ при $x = 0{,}1$; $0{,}01$; $0{,}001$ дає приблизно $0{,}9983$; $0{,}99998$; $0{,}9999998$. Яке твоє припущення для $x \to 0$? Чи неперервна функція в нулі?</p></div>
+            <div class="b-sol"><p>Границя 1. У нулі функція не визначена, тому там не неперервна; якщо покласти $f(0) = 1$, вона стає неперервною (усувний розрив).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Чай охолоджується за законом $T(t) = 20 + 70e^{-0{,}1t}$. Через який час він буде лише на 1 °C теплішим за кімнату? Розв’яжи за допомогою логарифма з 10 класу.</p></div>
+            <div class="b-sol"><p>$70e^{-0{,}1t} = 1 \Rightarrow t = \dfrac{\ln 70}{0{,}1} \approx 42{,}5$ хвилини.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Ахіллес і черепаха" data-toc-k="Е" data-toc-short="Ахіллес">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ФІЛОСОФІЯ Й ІСТОРІЯ</span></div>
+    <h2>Ахіллес і черепаха</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Грецький філософ Зенон Елейський близько 450 р. до н. е. стверджував: швидкий Ахіллес ніколи не наздожене повільного бігуна, який має фору.
+                Адже коли Ахіллес добіжить до місця, звідки стартував інший, той уже трохи попереду; коли Ахіллес добіжить і до цього місця, інший знову трохи попереду, і так далі — нескінченно багато разів.</p>
+            <p>Границі розв’язують цю загадку. Ахіллес біжить зі швидкістю 10 м/с, черепаха — 1 м/с, її фора — 100 м. Відрізки шляху дорівнюють 100 м, 10 м, 1 м, 0,1 м, …
+                Їхня сума $100 + 10 + 1 + 0{,}1 + \ldots = 111{,}1\ldots = \dfrac{1000}{9}$ м — скінченна. Через $\dfrac{100}{9} \approx 11{,}1$ секунди Ахіллес наздоганяє черепаху.
+                Нескінченно багато кроків разом можуть дати скінченну відстань і скінченний час.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> праці Зенона втрачено. Його аргумент переказує Аристотель у «Фізиці», книга VI, розділ 9 (239b). Там ідеться лише про повільнішого бігуна; черепаха з’явилася тільки в пізніших переказах.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>НА НЕСКІНЧЕННОСТІ</h4><p>Ціла раціональна функція: вирішує найвищий степінь. Дріб: порівняй степені. $e^x$ перемагає будь-який степінь.</p></div>
+        <div><p>$\dfrac{2x^2 - 5}{x^2 + 1} \to 2$ · $x e^{-x} \to 0$</p></div></div>
+    <div class="b-rueck"><div><h4>АСИМПТОТИ</h4><p>Горизонтальна: $y = g$, якщо границя дорівнює $g$. Вертикальна: $x = x_0$ у полюсі.</p></div>
+        <div><p>$\dfrac{2x + 1}{x - 1}$: $y = 2$ і $x = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ГРАНИЦЯ В ТОЧЦІ</h4><p>Наближайся зліва й справа; при $\tfrac{0}{0}$ спочатку скороти.</p></div>
+        <div><p>$\dfrac{x^2 - 9}{x - 3} = x + 3 \to 6$</p></div></div>
+    <div class="b-rueck"><div><h4>ТЕОРЕМИ ПРО ГРАНИЦІ</h4><p>Сума, добуток і частка (знаменник не дорівнює 0) границь.</p></div>
+        <div><p>$f \to 3$, $g \to -2$: $f \cdot g \to -6$</p></div></div>
+    <div class="b-rueck"><div><h4>НЕПЕРЕРВНІСТЬ</h4><p>$\lim\limits_{x \to x_0} f(x) = f(x_0)$. Розриви: стрибок, полюс, «дірка».</p></div>
+        <div><p>Тариф паркування: стрибки щоповної години</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="2" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to \infty} \dfrac{4x^2 - x}{2x^2 + 3}$.</p><div class="b-sol"><p>2</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to 5} \dfrac{x^2 - 25}{x - 5}$.</p><div class="b-sol"><p>$x + 5 \to 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Як поводиться $f(x) = x^3$ при $x \to -\infty$?</p><div class="b-mc"><button>$f(x) \to \infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>Непарний показник: знак зберігається.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="20" data-ph="°C"><p class="b-q-text">До якої температури наближається $T(t) = 20 + 70e^{-0{,}1t}$?</p><div class="b-sol"><p>20 °C</p></div></div>
+            <div class="b-q" data-ans="42,5" data-tol="0.1" data-ph="Хвилини"><p class="b-q-text">Коли $T(t) = 21$? (з точністю до десятих)</p><div class="b-sol"><p>$t = 10 \ln 70 \approx 42{,}5$ хв</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to -1} \dfrac{x^3 + 1}{x + 1}$.</p><div class="b-sol"><p>3</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-grenzwerte-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРАНИЦІ НА НЕСКІНЧЕННОСТІ</span><span class="b-lab-what">Асимптоти й поведінка з часом, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-grenzwert-stetigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРАНИЦЯ Й НЕПЕРЕРВНІСТЬ</span><span class="b-lab-what">Теореми про границі, дірки, стрибки, 20 вправ</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>
