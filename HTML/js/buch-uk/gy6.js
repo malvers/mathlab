@@ -158,6 +158,11 @@ window.BuchUK && BuchUK.add('gy6', {
         'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Kreis': 'Круг', 'Streifen': 'Смужка', 'Bild': 'Рисунок',
         // vorrang6, probieren6 (the gy5 / gy7 buttons, same Ukrainian, for pages without those modules)
         'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
+        // linien6: the buttons and the bold name above the explanation (the module's LIN table; the points keep U, I, H, S as the widget draws them)
+        'Mittelsenkrechten': 'Серединні перпендикуляри', 'Winkelhalbierende': 'Бісектриси', 'Höhen': 'Висоти', 'Seitenhalbierende': 'Медіани', 'Linien': 'Лінії',
+        // dreisatz6: the geometrie unit rule (uk-5) turns "3 kg" into "3 кг" before the words are tried, so the uk-2 keys are repeated in their converted form
+        '3 кг Äpfel kosten 7,50 €. Wie viel kosten 5 кг?': '3 кг яблук коштують 7,50 €. Скільки коштують 5 кг?',
+        '5 кг Äpfel kosten 12,50 €.': '5 кг яблук коштують 12,50 €.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -280,6 +285,22 @@ window.BuchUK && BuchUK.add('gy6', {
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
         // titelbildgy6 (the cover of GY 6; a phrase, as the covers of os6/os8)
+        // linien6: the aria label and the explanations
+        ['Dreieck mit seinen Mittelsenkrechten', 'Трикутник із серединними перпендикулярами'], ['Dreieck mit seinen Winkelhalbierende', 'Трикутник із бісектрисами'],
+        ['Dreieck mit seinen Höhen', 'Трикутник із висотами'], ['Dreieck mit seinen Seitenhalbierende', 'Трикутник із медіанами'],
+        ['Jeder Punkt der Mittelsenkrechten ist von den beiden Ecken gleich weit entfernt. Ihr Schnittpunkt $U$ ist von <b>allen drei Ecken</b> gleich weit entfernt: der Mittelpunkt des Umkreises.',
+            'Кожна точка серединного перпендикуляра рівновіддалена від двох вершин. Точка перетину $U$ рівновіддалена від <b>усіх трьох вершин</b>: це центр описаного кола.'],
+        [' Bei einem stumpfwinkligen Dreieck liegt $U$ außerhalb.', ' У тупокутному трикутнику $U$ лежить зовні.'],
+        [' Beim rechtwinkligen Dreieck liegt $U$ genau auf der längsten Seite.', ' У прямокутному трикутнику $U$ лежить точно на найдовшій стороні.'],
+        [' Bei einem spitzwinkligen Dreieck liegt $U$ innen.', ' У гострокутному трикутнику $U$ лежить усередині.'],
+        ['Jeder Punkt einer Winkelhalbierenden ist von den beiden Schenkeln gleich weit entfernt. Ihr Schnittpunkt $I$ ist von <b>allen drei Seiten</b> gleich weit entfernt: der Mittelpunkt des Inkreises. Er liegt immer innen.',
+            'Кожна точка бісектриси рівновіддалена від двох сторін кута. Точка перетину бісектрис $I$ рівновіддалена від <b>усіх трьох сторін</b>: це центр вписаного кола. Він завжди лежить усередині.'],
+        ['Eine Höhe ist das Lot von einer Ecke auf die gegenüberliegende Seite. Die drei Höhen schneiden sich in einem Punkt $H$.',
+            'Висота — це перпендикуляр, опущений з вершини на протилежну сторону. Три висоти перетинаються в одній точці $H$.'],
+        [' Beim stumpfwinkligen Dreieck liegt $H$ außerhalb: Man muss die Seiten verlängern (gestrichelt).', ' У тупокутному трикутнику $H$ лежить зовні: сторони треба продовжити (штрихова лінія).'],
+        [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' У прямокутному трикутнику $H$ — це вершина прямого кута.'],
+        ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
+            'Медіана сполучає вершину із серединою протилежної сторони. Точка перетину медіан $S$ — центр ваги: трикутник із картону можна втримати в цій точці на вістрі голки.'],
         ['Titelbild: ein Kreis mit drei farbigen Achteln, die Primzahlen bis 30 als leuchtende Punkte, ein Dreieck mit seinen drei Winkeln und der Parallelen durch die Spitze, ein Dreiecksprisma im Schrägbild',
             'Обкладинка: круг із трьома кольоровими восьмими частинами, прості числа до 30 у вигляді яскравих точок, трикутник із трьома кутами й паралельною прямою через вершину, трикутна призма на об’ємному рисунку'],
     ],
@@ -358,5 +379,9 @@ window.BuchUK && BuchUK.add('gy6', {
         }],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
+        // linien6: the line under the buttons, "· Schnittpunkt $U$: Umkreismittelpunkt" (U, I, H, S stay as the picture draws them)
+        [/ · Schnittpunkt \$([UIHS])\$: (Umkreismittelpunkt|Inkreismittelpunkt|Höhenschnittpunkt|Schwerpunkt)/g, (m, p, w) => ' · точка перетину $' + p + '$: ' +
+            ({ 'Umkreismittelpunkt': 'центр описаного кола', 'Inkreismittelpunkt': 'центр вписаного кола', 'Höhenschnittpunkt': 'точка перетину висот',
+                'Schwerpunkt': 'центр ваги' })[w]],
     ]
 });
