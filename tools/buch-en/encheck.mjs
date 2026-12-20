@@ -7,6 +7,7 @@
 // (<book>-sw, package SW0, decimal point as in English: a decimal comma on a canvas is wrong there too), and a Portuguese,
 // Dutch or Turkish one (<book>-pt, -nl, -tr, package arch3: decimal comma; ö and ü are Dutch and Turkish letters there).
 // The button "Türkçe baskı" on every BGY 11 start page is not German.
+// A Chinese edition (<book>-zh, package ZH0, 20.12.2026): decimal point as in English, so a decimal comma on a canvas is wrong.
 // needs the local server (python3 serve.py, http://localhost:8765; PORT=… to change)
 import pw from '../../videopipeline/node_modules/playwright/index.js';
 import fs from 'fs';
@@ -18,7 +19,7 @@ const given = args.filter(a => !a.startsWith('--'));
 const files = given.length ? given : fs.readdirSync(new URL('../../HTML/buch/' + book + '/', import.meta.url)).filter(f => f.endsWith('.html') && f !== 'druck.html').sort();
 const browser = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const LANG = book.endsWith('-es') ? 'es' : book.endsWith('-it') ? 'it' : book.endsWith('-fr') ? 'fr' : book.endsWith('-sw') ? 'sw' :
-  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : 'en';
+  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-zh') ? 'zh' : 'en';
 // Every language: the Saxon places of the training book (Prüfungstraining, 28.11.2026) - Görlitz, Königstein, Kriebstein,
 // Bastei, Lilienstein - are names, not German words (in capitals too: the review headings are set in upper case)
 // Spanish: the names of the other editions, names and titles quoted on purpose (Graßmann, mathe12-es 5.1), and Spanish words
@@ -32,7 +33,7 @@ const ALLOW_FR = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(
 const ALLOW_SW = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(?:, ein neuer Zweig der Mathematik)?|Süßen|Mücke|Müngsten|Franz Xaver von Zach|Edition allemande|Toleo la Kijerumani|Deutsche Ausgabe|English edition|Edición española|Edizione italiana|Édition française|Türkçe baskı|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Möbius|Schütz|Müller/g;
 // Portuguese, Dutch, Turkish (package arch3): the same names and photo credits, the buttons of the other editions
 const ALLOW_PT = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(?:, ein neuer Zweig der Mathematik)?|Süßen|Mücke|Müngsten|Franz Xaver von Zach|English edition|Edición española|Edizione italiana|Édition française|Toleo la Kiswahili|Edição portuguesa|Nederlandse editie|Türkçe baskı|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Möbius|Schütz|Müller/g;
-const ALLOW = ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
+const ALLOW = ['pt', 'nl', 'tr', 'zh'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
 const GERMAN_DE = /[äöüÄÖÜß]|\b(der|die|das|und|nicht|ist|mit|von|für|auf|eine?|einer|wird|sind|oder|zum|zur|bei|wie|auch|noch|nach|aus|Lösung|Aufgabe|Ergebnis|Zeile|Schritt|Funktion|Gerade|Seite|Zurück|Neue|keine|Anzahl|Summe|Wahrscheinlichkeit)\b/;
 // French: word boundaries that know accented letters (\b alone finds "mit" in "extrémités" and "der" in "procéder")
 // Swahili: "bei" is a Swahili word (bei ya tiketi, the price of the ticket)
@@ -84,7 +85,7 @@ for (const f of files) {
         .filter(v => GERMAN.test(v.replace(ALLOW, '')));
       const cv = [...window.__cv].filter(v => GERMAN.test(v) || (src.en && /\d,\d/.test(v)));
       return { kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
-    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw' });
+    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw' || LANG === 'zh' });
     const bad = r.kerr || r.raw$.length || r.empty.length || r.sw > w + 1 || errs.length;
     console.log((bad ? 'XX ' : 'ok ') + f + ' @' + w, JSON.stringify({ kerr: r.kerr, raw$: r.raw$, empty: r.empty, sw: r.sw, wide: r.wide }), errs.slice(0, 3).join(' | ').slice(0, 300));
     if (w === 1280) {

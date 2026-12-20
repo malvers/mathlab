@@ -36,6 +36,10 @@
 //                                                     tools/buch-pt/known.json …); there "das" (pt), "die", "wie", "des",
 //                                                     "noch" (nl) are no German words, ö and ü are Dutch (coördinaat) and
 //                                                     Turkish letters, and the word boundaries know accented letters
+//        node tools/buch-en/check.mjs --lang zh [book-zh …]   the same for the Chinese editions (package ZH0, 20.12.2026:
+//                                                     HTML/buch/*-zh/ with <html lang="zh-CN">, js/buch-zh.js,
+//                                                     js/buch-zh/<module>.js, tools/buch-zh/known.json; no word list,
+//                                                     a Latin word is German unless a Chinese dictionary has it)
 import fs from 'fs';
 import vm from 'vm';
 import path from 'path';
@@ -45,8 +49,10 @@ const ROOT = process.env.BUCH_EN_ROOT ? path.resolve(process.env.BUCH_EN_ROOT) +
 const args = process.argv.slice(2);
 // the language of the editions: en (default) or es (package ES0, 12.10.2026)
 const LANG = args.includes('--lang') ? args.splice(args.indexOf('--lang'), 2)[1] : 'en';
-if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
-const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish' }[LANG];
+if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'zh'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
+const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish', zh: 'Chinese' }[LANG];
+// the lang attribute of the pages (Chinese names its region: zh-CN)
+const HTML_LANG = { zh: 'zh-CN' }[LANG] || LANG;
 const KNOWN = new URL(LANG === 'en' ? 'known.json' : '../buch-' + LANG + '/known.json', import.meta.url).pathname;
 const accept = args.includes('--accept');
 const books = args.filter(a => !a.startsWith('--'));
@@ -71,7 +77,7 @@ function attrs(src) {
 }
 const MODULE = /<script src="\.\.\/\.\.\/js\/buch-([a-z0-9-]+)\.js"><\/script>/g;
 const DICT = new RegExp('<script src="\\.\\./\\.\\./js/buch-' + LANG + '/([a-z0-9-]+)\\.js"></script>', 'g');
-const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'druck']);
+const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'zh', 'druck']);
 
 // the widgets of every module: W('name', …) up to its closing bracket; everything outside them are the helpers
 const modules = {};
@@ -166,7 +172,7 @@ function engine(dicts) {
         if (fs.existsSync(f)) vm.runInContext(read(f), ctx, { filename: 'buch-' + LANG + '/' + d + '.js' });
     }
     return (engines[key] = LANG === 'en' ? ctx.BuchEN : LANG === 'it' ? ctx.BuchIT : LANG === 'fr' ? ctx.BuchFR : LANG === 'sw' ? ctx.BuchSW :
-        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : ctx.BuchES);
+        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : LANG === 'zh' ? ctx.BuchZH : ctx.BuchES);
 }
 
 // what counts as German: umlauts, frequent small words, typical words of the widgets - outside of tags and maths
@@ -197,7 +203,7 @@ const visible = s => s.replace(/<[^>]*>/g, t => ' ' + [...t.matchAll(/\s(?:title
 // Spanish: the words of /usr/share/dict/spanish if there is one; else none, and only the Spanish dictionaries count
 // Italian the same with /usr/share/dict/italian, French with /usr/share/dict/french
 const WORDLIST = LANG === 'en' ? '/usr/share/dict/words' : LANG === 'it' ? '/usr/share/dict/italian' : LANG === 'fr' ? '/usr/share/dict/french' : LANG === 'sw' ? '/usr/share/dict/swahili' :
-    LANG === 'pt' ? '/usr/share/dict/portuguese' : LANG === 'nl' ? '/usr/share/dict/dutch' : LANG === 'tr' ? '/usr/share/dict/turkish' : '/usr/share/dict/spanish';
+    LANG === 'pt' ? '/usr/share/dict/portuguese' : LANG === 'nl' ? '/usr/share/dict/dutch' : LANG === 'tr' ? '/usr/share/dict/turkish' : LANG === 'zh' ? '/usr/share/dict/chinese' : '/usr/share/dict/spanish';
 const ENGLISH = fs.existsSync(WORDLIST) ? new Set(read(WORDLIST).toLowerCase().split('\n')) : LANG === 'en' ? null : new Set();
 const SAFE = new Set('orbitron raleway rgba hsla svg viewbox katex px em rem nbsp xmidymid pagerank anscombe dresden gauss jordan monty hall use strict'.split(' '));
 function englishWords(B) {
@@ -244,7 +250,7 @@ for (const book of BOOKS) {
         nPages++;
         const where = book + '/' + page;
         const en = read(enDir + page);
-        if (!en.includes('<html lang="' + LANG + '"')) bad(where, 'is not <html lang="' + LANG + '">');
+        if (!en.includes('<html lang="' + HTML_LANG + '"')) bad(where, 'is not <html lang="' + HTML_LANG + '">');
         // 1. answers and structure
         if (!fs.existsSync(deDir + page)) bad(where, 'has no German twin ' + path.relative(ROOT, deDir + page));
         else {
