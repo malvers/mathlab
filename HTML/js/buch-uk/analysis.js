@@ -27,6 +27,11 @@ window.BuchUK && BuchUK.add('analysis', {
         'Potenzen': 'Степені', 'Summen': 'Суми', 'Wurzeln und Brüche': 'Корені й дроби', 'Lineare Verkettung': 'Лінійний аргумент',
         'Gemischt': 'Усі разом', 'Aufgabenart': 'Тип завдання', 'Lösung': 'Розв’язання', 'Neue Aufgabe': 'Нове завдання',
         'z. B. x^3/3 - 2x oder -cos(2x)/2': 'напр. x^3/3 - 2x або -cos(2x)/2',
+        // abstandmin (lb8-1): Abstandsfunktion = функція відстані, Lotfußpunkt = основа перпендикуляра
+        'Gerade': 'Пряма', 'Parabel': 'Парабола', 'Wurzelkurve': 'Графік кореня', 'Kurve:': 'Крива:', '$x$-Koordinate von $Q$': 'Координата $x$ точки $Q$',
+        'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'Перетягни точку P. Повзунок рухає Q по кривій, а внизу відстань d(x) то зростає, то зменшується.',
+        'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Крива, точка P і точка Q на кривій із відстанню між ними',
+        'Abstandsfunktion d(x) mit ihrem Minimum': 'Функція відстані d(x) з її мінімумом',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -77,6 +82,11 @@ window.BuchUK && BuchUK.add('analysis', {
         ['Das kann ich nicht lesen. Schreibe zum Beispiel ', 'Не можу це прочитати. Напиши, наприклад, '],
         ['<b>Richtig!</b> $F(x) = ', '<b>Правильно!</b> $F(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Ще ні. Для перевірки знайди похідну своєї відповіді. Підказка: '],
+        // abstandmin (lb8-1)
+        ['Jetzt: $x = ', 'Зараз: $x = '], ['$ · am kleinsten bei $x \\approx ', '$ · найменша при $x \\approx '], ['$P$ liegt auf der Kurve, der Abstand ist $0$.', '$P$ лежить на кривій, відстань дорівнює $0$.'],
+        ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'Найкоротший відрізок (зелений) перпендикулярний до дотичної: кут $\\approx '],
+        ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Тому цю точку називають також основою перпендикуляра.'],
+        ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Мінімум лежить на межі проміжку, там відрізок не обов’язково перпендикулярний до дотичної.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
