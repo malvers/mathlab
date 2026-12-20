@@ -24,6 +24,9 @@ window.BuchUK && BuchUK.add('gleichungen', {
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
+        // ungleichung (Relationszeichen = знак нерівності, Zahlenstrahl = координатна пряма, Probe = точка перевірки)
+        'Relationszeichen': 'Знак нерівності', '$a$ (Zahl vor dem $x$)': '$a$ (число перед $x$)', '$c$ (rechte Seite)': '$c$ (права частина)',
+        'Probe': 'Перевірка',
         // book uk-11 mathegy9-uk:
         // book uk-13 mathe11-uk:
         // book uk-18 mathefos11-uk:
@@ -57,6 +60,10 @@ window.BuchUK && BuchUK.add('gleichungen', {
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
+        // ungleichung (the aria label of an SVG only matches as a phrase)
+        ['Zahlenstrahl mit der Lösungsmenge', 'Координатна пряма з множиною розв’язків'],
+        ['durch eine negative Zahl: Das Zeichen dreht sich um!', 'ділення на від’ємне число: знак змінюється на протилежний!'],
+        ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', 'Пересувай <b>точку перевірки</b> вздовж координатної прямої. $x = '],
         // book uk-11 mathegy9-uk:
         // book uk-13 mathe11-uk:
         // book uk-18 mathefos11-uk:
@@ -68,6 +75,15 @@ window.BuchUK && BuchUK.add('gleichungen', {
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
+        // ungleichung: the sentences around the spans (spans are parked while the pieces run, so these are rules), the solution
+        // set as an interval x ∈ (−∞; 5/2) as the Ukrainian textbooks write it (notatsiia.md), the test point
+        [/<span class="ug-op">heißt \$/g, () => '<span class="ug-op">означає $'],
+        [/Das stimmt für jede Zahl: <span class="b-res">\$L = \\mathbb\{R\}\$<\/span>/g, () => 'Це виконується для будь-якого числа: <span class="b-res">$x \\in (-\\infty;\\, +\\infty)$</span>'],
+        [/Das stimmt für keine Zahl: <span class="b-res">\$L = \\\{\\,\\\}\$<\/span>/g, () => 'Це не виконується для жодного числа: <span class="b-res">розв’язків немає</span>'],
+        [/<span class="b-res">\$L = \\\{\\, x \\in \\mathbb\{R\} \\mid x (<|>|\\le|\\ge) ([^$]*?) \\,\\\}\$<\/span>/g,
+            (m, r, v) => '<span class="b-res">$x \\in ' + ({ '<': '(-\\infty;\\, ' + v + ')', '\\le': '(-\\infty;\\, ' + v + ']', '>': '(' + v + ';\\, +\\infty)', '\\ge': '[' + v + ';\\, +\\infty)' })[r] + '$</span>'],
+        [/\$ ist <b class="ug-yes">wahr<\/b>: Die Zahl gehört zur Lösungsmenge\./g, () => '$ — <b class="ug-yes">правильно</b>: число належить до множини розв’язків.'],
+        [/\$ ist <b class="ug-no">falsch<\/b>: Die Zahl gehört nicht dazu\./g, () => '$ — <b class="ug-no">неправильно</b>: це число до неї не належить.'],
         // book uk-11 mathegy9-uk:
         // book uk-13 mathe11-uk:
         // book uk-18 mathefos11-uk:

@@ -66,6 +66,9 @@ window.BuchUK && BuchUK.add('gy8', {
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // binomformeln8 (binomische Formeln = формули скороченого множення: квадрат суми, квадрат різниці, різниця квадратів)
+        '1. Formel': 'Формула 1', '2. Formel': 'Формула 2', '3. Formel': 'Формула 3', 'Binomische Formel': 'Формула скороченого множення',
+        'Länge $a$': 'Довжина $a$', 'Länge $b$': 'Довжина $b$',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
@@ -131,6 +134,14 @@ window.BuchUK && BuchUK.add('gy8', {
         // titelbildgy8 (an aria label on an SVG only matches as a phrase)
         ['Titelbild: ein Dreieck wird von einem Zentrum aus gestreckt, ein Quadrat aus a², zweimal ab und b², zwei Geraden mit ihrem Schnittpunkt und ein Baumdiagramm',
             'Обкладинка: трикутник, збільшений гомотетією з центра, квадрат із частин a², двічі ab і b², дві прямі з точкою перетину та дерево ймовірностей'],
+        // binomformeln8 (the colours of the picture: LAM yellow a², CY light blue ab, PHI green b², red strips)
+        ['Binomische Formel als Flächenbild', 'Формула скороченого множення у вигляді площ'],
+        ['Das große Quadrat besteht aus vier Teilen: $a^2$, zweimal $ab$ und $b^2$. Wer nur $a^2 + b^2$ rechnet, vergisst die beiden blauen Rechtecke.',
+            'Великий квадрат складається з чотирьох частин: $a^2$, двічі $ab$ і $b^2$. Хто рахує лише $a^2 + b^2$, той забуває про два блакитні прямокутники.'],
+        ['Vom Quadrat $a^2$ nimmst du die beiden roten Streifen $ab$ weg. Das grüne Eckquadrat $b^2$ steckt in beiden Streifen, du hast es also zweimal weggenommen. Einmal kommt es zurück: $+\\,b^2$.',
+            'Від квадрата $a^2$ ти забираєш дві червоні смуги $ab$. Зелений кутовий квадрат $b^2$ є в обох смугах, тож його забрано двічі. Один раз його треба повернути: $+\\,b^2$.'],
+        ['Aus dem Quadrat $a^2$ wird die Ecke $b^2$ herausgeschnitten. Das blaue Stück wird gedreht und rechts angelegt: Es entsteht ein Rechteck mit den Seiten $a + b$ und $a - b$.',
+            'Із квадрата $a^2$ вирізають кут $b^2$. Блакитну частину повертають і прикладають праворуч: виходить прямокутник зі сторонами $a + b$ і $a - b$.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
