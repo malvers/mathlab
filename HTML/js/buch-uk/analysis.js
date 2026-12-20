@@ -163,14 +163,14 @@ window.BuchUK && BuchUK.add('analysis', {
         ['Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor',
             'Обкладинка: площа під кривою з трапеціями, гістограма з червоною критичною областю, пряма, що перетинає площину, з кутом між ними та вектором нормалі'],
         // the task rules of ableiten and integrieren (module helpers, check.mjs analysis/*)
-        ['Potenzregel $(x^n)\' = n\\,x^{n-1}$ und Faktorregel: Der Faktor bleibt stehen.', 'Похідна степеня $(x^n)\' = n\\,x^{n-1}$ і сталий множник: множник залишається.'],
-        ['Summenregel: Jeder Summand wird einzeln abgeleitet. Ein konstanter Summand fällt weg.', 'Похідна суми: кожен доданок диференціюють окремо. Сталий доданок зникає.'],
-        ['Die Potenzregel gilt auch für rationale Exponenten: ', 'Формула похідної степеня діє й для раціональних показників: '],
+        ['Potenzregel $(x^n)\' = n\\,x^{n-1}$ und Faktorregel: Der Faktor bleibt stehen.', 'Правило для степеня $(x^n)\' = n\\,x^{n-1}$ і правило сталого множника: множник лишається.'],
+        ['Summenregel: Jeder Summand wird einzeln abgeleitet. Ein konstanter Summand fällt weg.', 'Правило суми: похідну кожного доданка знаходять окремо. Сталий доданок зникає.'],
+        ['Die Potenzregel gilt auch für rationale Exponenten: ', 'Правило для степеня справджується й для раціональних показників: '],
         ['$ und $(\\sin x)\' = \\cos x$.', '$ і $(\\sin x)\' = \\cos x$.'],
-        ['Summenregel; $\\mathrm{e}^x$ bleibt beim Ableiten $\\mathrm{e}^x$.', 'Похідна суми; під час диференціювання $\\mathrm{e}^x$ залишається $\\mathrm{e}^x$.'],
+        ['Summenregel; $\\mathrm{e}^x$ bleibt beim Ableiten $\\mathrm{e}^x$.', 'Правило суми; похідна $\\mathrm{e}^x$ дорівнює $\\mathrm{e}^x$.'],
         ['$(\\sin x)\' = \\cos x$, und $(c \\cdot x)\' = c$.', '$(\\sin x)\' = \\cos x$, а $(c \\cdot x)\' = c$.'],
         ['Produktregel $(u \\cdot v)\' = u\'v + uv\'$ mit $u = ', 'Похідна добутку $(u \\cdot v)\' = u\'v + uv\'$, де $u = '],
-        ['Produktregel mit $u = ', 'Похідна добутку, де $u = '],
+        ['Produktregel mit $u = ', 'Правило добутку, де $u = '],
         ['Potenzregel rückwärts: Exponent um 1 erhöhen, durch den neuen Exponenten teilen, ', 'Похідна степеня навпаки: показник збільшити на 1 і поділити на новий показник, '],
         ['Summen- und Faktorregel: Jeder Summand wird einzeln integriert, ein Faktor bleibt stehen. Eine Konstante $a$ hat die Stammfunktion $ax$.',
             'Правило суми й сталого множника: кожен доданок інтегрують окремо, множник залишається. Стала $a$ має первісну $ax$.'],
@@ -191,7 +191,7 @@ window.BuchUK && BuchUK.add('analysis', {
         ['aria-label="Gehege an einer Mauer"', 'aria-label="Вольєр біля стіни"'], ['font:13px Raleway,sans-serif">Mauer<', 'font:13px Raleway,sans-serif">Стіна<'],
         // integrieren (lb5-1)
         ['Bestimme eine Stammfunktion: $f(x) = ', 'Знайди первісну: $f(x) = '],
-        ['Das kann ich nicht lesen. Schreibe zum Beispiel ', 'Не можу це прочитати. Напиши, наприклад, '],
+        ['Das kann ich nicht lesen. Schreibe zum Beispiel ', 'Цього я не можу прочитати. Напиши, наприклад, '],
         ['<b>Richtig!</b> $F(x) = ', '<b>Правильно!</b> $F(x) = '],
         ['Noch nicht. Leite deine Lösung zur Probe ab. Tipp: ', 'Ще ні. Для перевірки знайди похідну своєї відповіді. Підказка: '],
         // abstandmin (lb8-1)
@@ -214,10 +214,10 @@ window.BuchUK && BuchUK.add('analysis', {
         ['zwei Schnittpunkte.', 'дві точки перетину.'], ['kein gemeinsamer Punkt.', 'спільних точок немає.'],
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'рівно одна точка, пряма <b>дотикається</b> до параболи в $x = '], ['$. Das passiert für $a = \\pm 2$.', '$. Так буває при $a = \\pm 2$.'],
         // kurve (abi)
-        ['Hochpunkt $H', 'точка максимуму $H'], ['Tiefpunkt $T', 'точка мінімуму $T'], ['keine Extrempunkte', 'точок екстремуму немає'],
-        [' · Sattelpunkt bei $x = ', ' · точка перегину з горизонтальною дотичною при $x = '], ['Wendepunkt $W', 'Точка перегину $W'],
-        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am kleinsten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт дотичної найменший.'],
-        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am größten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт дотичної найбільший.'],
+        ['Hochpunkt $H', 'Точка максимуму $H'], ['Tiefpunkt $T', 'Точка мінімуму $T'], ['keine Extrempunkte', 'точок екстремуму немає'],
+        [' · Sattelpunkt bei $x = ', ' · сідлова точка при $x = '], ['Wendepunkt $W', 'Точка перегину $W'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am kleinsten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт найменший.'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am größten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт найбільший.'],
         ['Für $a = 0$ ist $f$ eine Parabel (oder Gerade) ohne Wendepunkt.', 'При $a = 0$ функція $f$ — парабола (або пряма) без точки перегину.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:

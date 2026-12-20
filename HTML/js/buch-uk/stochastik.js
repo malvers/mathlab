@@ -176,7 +176,7 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['Ist in Wahrheit $p = ', 'Якщо насправді $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (фіолетовий), то $H_0$ з імовірністю $\\beta \\approx '],
         ['$ fälschlich beibehalten (Fehler 2. Art).', '$ помилково приймають (помилка другого роду).'],
         // binomial (lb6)
-        ['$X$ ist binomialverteilt mit $n = ', '$X$ має біноміальний розподіл з $n = '], ['$ und $p = ', '$ і $p = '],
+        ['$X$ ist binomialverteilt mit $n = ', '$X$ має біноміальний розподіл із $n = '], ['$ und $p = ', '$ і $p = '],
         ['Erwartungswert $\\mu = n \\cdot p = ', 'Математичне сподівання $\\mu = n \\cdot p = '],
         ['$ · Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$ · середнє квадратичне відхилення $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
         // book uk-22 mathegy11lk-uk:

@@ -120,16 +120,16 @@ window.BuchUK && BuchUK.add('vektoren', {
         [' (spitz: das Skalarprodukt ist positiv)', ' (гострий: скалярний добуток додатний)'], [' (parallel, gleiche Richtung)', ' (паралельні, однаковий напрямок)'],
         // kreuzprodukt (lb7-1): the area S (German A), Flächeneinheiten = квадратні одиниці
         ['$\\vec{u}$ und $\\vec{v}$ sind parallel: Das Vektorprodukt ist der Nullvektor, sie spannen keine Fläche auf.', '$\\vec{u}$ і $\\vec{v}$ паралельні: векторний добуток — нульовий вектор, фігури вони не утворюють.'],
-        ['Probe: $(\\vec{u} \\times \\vec{v})', 'Перевірка: $(\\vec{u} \\times \\vec{v})'], ['$ und $(\\vec{u} \\times \\vec{v}) \\circ \\vec{v} = ', '$ і $(\\vec{u} \\times \\vec{v}) \\circ \\vec{v} = '],
+        ['Probe: $(\\vec{u} \\times \\vec{v})', 'Перевірка: $(\\vec{u} \\times \\vec{v})'], ['$ und $(\\vec{u} \\times \\vec{v}) \\cdot \\vec{v} = ', '$ і $(\\vec{u} \\times \\vec{v}) \\cdot \\vec{v} = '],
         ['$: Das Vektorprodukt steht senkrecht auf beiden Vektoren', '$: векторний добуток перпендикулярний до обох векторів'], [' (im Bild verkürzt gezeichnet)', ' (на рисунку зображено вкороченим)'],
         ['Dreieck: $A = \\tfrac12\\,|', 'Трикутник: $S = \\tfrac12\\,|'], ['Parallelogramm: $A = |', 'Паралелограм: $S = |'], [' Flächeneinheiten', ' кв. од.'],
         // ebene3d (lb7-1, lb7-2)
-        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ і $\\vec{v}$ паралельні, площини вони не задають.'],
-        ['Normalenvektor $\\vec{n} = \\vec{u} \\times \\vec{v} = ', 'Вектор нормалі $\\vec{n} = \\vec{u} \\times \\vec{v} = '], ['$ · Koordinatenform: $', '$ · загальне рівняння: $'],
-        ['Spurpunkte mit den Achsen: ', 'Точки перетину з осями: '], ['Punktprobe: $', 'Підстановка точки: $'], ['. Abstand $\\approx ', '. Відстань $\\approx '],
-        ['$\\vec{n} \\circ \\vec{w} = 0$: Die Gerade ist parallel zur Ebene ', '$\\vec{n} \\circ \\vec{w} = 0$: пряма паралельна площині '],
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ і $\\vec{v}$ паралельні, вони не задають площини.'],
+        ['Normalenvektor $\\vec{n} = \\vec{u} \\times \\vec{v} = ', 'Вектор нормалі $\\vec{n} = \\vec{u} \\times \\vec{v} = '], ['$ · Koordinatenform: $', '$ · координатна форма: $'],
+        ['Spurpunkte mit den Achsen: ', 'Точки перетину з осями: '], ['Punktprobe: $', 'Перевірка точки: $'], ['. Abstand $\\approx ', '. Відстань $\\approx '],
+        ['$\\vec{n} \\cdot \\vec{w} = 0$: Die Gerade ist parallel zur Ebene ', '$\\vec{n} \\cdot \\vec{w} = 0$: пряма паралельна площині '],
         ['und liegt in ihr.', 'і лежить у ній.'], ['und schneidet sie nicht.', 'і не перетинає її.'],
-        ['Einsetzen von $g$ in $E$: $t = ', 'Підставляємо $g$ в $E$: $t = '], ['$, Schnittpunkt $S(', '$, точка перетину $S('],
+        ['Einsetzen von $g$ in $E$: $t = ', 'Підстановка $g$ в $E$: $t = '], ['$, Schnittpunkt $S(', '$, точка перетину $S('],
         ['$ · Schnittwinkel: $\\sin \\varphi = ', '$ · кут між прямою й площиною: $\\sin \\varphi = '],
         // winkel3d (lb7-2)
         ['Die Richtungsvektoren sind parallel: Die Geraden sind parallel oder identisch, sie schneiden sich nicht unter einem Winkel.', 'Напрямні вектори колінеарні: прямі паралельні або збігаються, кута перетину немає.'],
@@ -157,9 +157,9 @@ window.BuchUK && BuchUK.add('vektoren', {
         // raum3d (lb7-3)
         [' Mittelpunkt M zeigen', ' Показати середину M'], ['Ortsvektoren $\\vec{OA} = ', 'Радіус-вектори $\\vec{OA} = '], ['$ · Verbindungsvektor $\\vec{AB} = ', '$ · вектор $\\vec{AB} = '],
         ['Länge: $|\\vec{AB}| = \\sqrt{', 'Довжина: $|\\vec{AB}| = \\sqrt{'], ['Mittelpunkt: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, also $', 'Середина: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, отже, $'],
-        ['Subtrahieren heißt: den Gegenvektor $-\\vec{b}$ anhängen.', 'Відняти означає додати протилежний вектор $-\\vec{b}$.'],
-        ['Addieren heißt: $\\vec{b}$ an die Spitze von $\\vec{a}$ hängen. Die Summe ist die Diagonale des Parallelogramms.', 'Додати означає відкласти $\\vec{b}$ від кінця $\\vec{a}$. Сума — діагональ паралелограма.'],
-        ['Ein negativer Faktor dreht die Richtung um.', 'Від’ємний множник змінює напрямок на протилежний.'], ['Mit $r = 0$ entsteht der Nullvektor.', 'При $r = 0$ виходить нульовий вектор.'],
+        ['Subtrahieren heißt: den Gegenvektor $-\\vec{b}$ anhängen.', 'Віднімати означає приєднати протилежний вектор $-\\vec{b}$.'],
+        ['Addieren heißt: $\\vec{b}$ an die Spitze von $\\vec{a}$ hängen. Die Summe ist die Diagonale des Parallelogramms.', 'Додавати означає відкласти $\\vec{b}$ від кінця $\\vec{a}$. Сума — це діагональ паралелограма.'],
+        ['Ein negativer Faktor dreht die Richtung um.', 'Від’ємний множник змінює напрям на протилежний.'], ['Mit $r = 0$ entsteht der Nullvektor.', 'При $r = 0$ виходить нульовий вектор.'],
         [' Die Länge wird mit $|r| = ', ' Довжина множиться на $|r| = '], ['$ multipliziert: $|r \\cdot \\vec{a}| \\approx ', '$: $|r \\cdot \\vec{a}| \\approx '],
         // lot3d (lb7-3, lb8-1)
         [' Spiegelpunkt P′ zeigen', ' Показати симетричну точку P′'], ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · перпендикуляр $l\\colon \\vec{x} = '],
