@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 11 · 第 3.1 章 · 函数及其性质 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="定义域、零点、单调性、对称性。第 3.1 章，互动教科书《数学 · Berufliches Gymnasium 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.1 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.1 章 · 学习领域 3 · 9月底</p>
+            <h1>函数及其性质</h1>
+            <p class="b-hero-lead">停车费取决于停车时长，气温取决于时刻，刹车距离取决于车速。这样的依赖关系
+                用<b>函数</b>来描述。在这里，你将学习本学年所有函数的共同语言：
+                定义域、零点、单调性、对称性等。</p>
+            <div class="b-chips"><span class="b-chip">5 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">2 个实验室</span><span class="b-chip">互动</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-x"]' data-labels='["f"]' data-lat="[2.6]" data-x="-3.5,3.5" data-y="-2.5,2.5" data-pts="[[-2,0],[0,0],[2,0]]" data-h="240" data-aria="有三个零点、关于原点对称的函数图象"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>说明什么是<b>函数</b>，并能在文字描述、数值表、解析式和图象之间<b>相互转换</b></li>
+                <li>写出<b>定义域和值域</b></li>
+                <li>确定<b>零点</b>、<b>单调性</b>和<b>对称性</b></li>
+                <li>识别<b>周期性</b>和<b>渐近性质</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="7" data-ph="数"><p class="b-q-text">把 $x = 3$ 代入 $2x + 1$。</p><div class="b-sol"><p>$2 \times 3 + 1 = 7$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">点 $P(2, 5)$ 在直线 $y = 2x + 1$ 上吗？</p>
+                <div class="b-mc"><button>在</button><button>不在</button></div><div class="b-sol"><p>$2 \times 2 + 1 = 5$，所以在。</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">解方程 $3x - 6 = 0$。</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="数"><p class="b-q-text">计算 $(-3)^2$。</p><div class="b-sol"><p>$(-3) \cdot (-3) = 9$。如果没有括号，$-3^2 = -9$。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">停车场</div>
+            <div class="b-text"><p>第一小时收费 2 欧元，此后每开始一个新的小时收 1.50 欧元。每天最多收 10 欧元。</p>
+                <ul><li>制作一张从 0.5 h 到 8 h 的表格，并画出函数的图象。它是什么样子的？</li>
+                    <li>每个停车时长都恰好对应一个价格吗？每个价格都恰好对应一个停车时长吗？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">谁对应谁？</div>
+            <div class="b-text"><p>可以把你们班上的每个人对应到他的生日。也可以试着反过来：把每个日期对应到一个人。</p>
+                <ul><li>这样会出现什么问题？再找一些只在一个方向上“行得通”的对应关系。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">电话画图</div>
+            <div class="b-text"><p>一个人能看到导入部分上方的图象，另一个人看不到。第一个人只用语言描述，第二个人来画。</p>
+                <ul><li>哪些词最有帮助？把它们收集起来。这些就是学习单元 2 中的性质。</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="函数的概念与表示" data-toc-k="1" data-toc-short="1 函数概念">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">1</span>什么是函数？</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在一个夏日，每隔三小时测量一次气温：</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:520px">
+                    <tr><th>时刻</th><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td></tr>
+                    <tr><th>°C</th><td>14</td><td>19</td><td>25</td><td>27</td><td>24</td><td>18</td></tr></table></div>
+                <p>每个时刻都恰好对应一个气温。反过来却不一定：18 °C、19 °C 或 24 °C 在早上和晚上都可能出现。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 函数</div>
+                <div class="b-text">
+                    <p><b>函数</b> $f$ 使集合 $D$ 中的每一个 $x$ 都有<b>唯一确定</b>的 $y$ 与之对应。记作 $y = f(x)$，$f(x)$ 叫作 $x$ 处的<b>函数值</b>。</p>
+                    <p>$D$ 叫作<b>定义域</b>，所有函数值组成的集合叫作<b>值域</b> $W$。</p>
+                    <p>函数可以用<b>文字描述</b>、<b>数值表</b>、<b>解析式</b>（函数表达式）或<b>图象</b>来表示。</p>
+                </div>
+            </div>
+            <div class="b-text"><p><b>竖直线检验：</b>一条曲线是函数的图象，当且仅当每一条竖直直线与它至多有一个交点。
+                圆通不过这个检验：$x = 0$ 对应两个点。</p></div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>记法：</b>$f: x \mapsto x^2$ 读作“$f$ 把 $x$ 对应到 $x^2$”。等价的写法：$f(x) = x^2$。</p>
+            <p class="b-note"><b>实验室：</b>“坐标系”测试器可以训练读点和描点。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 停车场</div>
+            <div class="b-text"><p>为探究中的停车场列出数值表。如果最多停车 24 小时，定义域和值域分别是什么？</p></div>
+            <div class="b-sol">
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                    <tr><th>停车时长至</th><td>1 h</td><td>2 h</td><td>3 h</td><td>4 h</td><td>5 h</td><td>6 h</td><td>超过 6 h</td></tr>
+                    <tr><th>价格</th><td>2.00</td><td>3.50</td><td>5.00</td><td>6.50</td><td>8.00</td><td>9.50</td><td>10.00</td></tr></table></div>
+                <p>解：$D$：所有满足 $0 < t \leq 24$ 的停车时长（单位：h）。$W = \{2, 3.5, 5, 6.5, 8, 9.5, 10\}$。函数的图象呈<b>阶梯状</b>。</p>
+            </div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 从文字到解析式</div>
+            <div class="b-text"><p>一位手艺人上门服务收 45 欧元路费，每工作一小时收 38 欧元。写出工作时间不超过 8 小时的解析式、数值表和值域。</p></div>
+            <div class="b-sol">
+                <p>解：$K(t) = 45 + 38t$，其中 $0 \leq t \leq 8$。</p>
+                <p>$K(0) = 45$，$K(2) = 121$，$K(4) = 197$，$K(8) = 349$。值域：$45 \leq K \leq 349$（单位：欧元）。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="coordinatensystemtester" href="../../coordinatensystemtester.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">坐标系</span><span class="b-lab-what">读点和描点，配有绘图工具</span></span></a>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>下列对应关系是函数吗？a) 人 → 身高 &nbsp; b) 正数 → 它的平方根 &nbsp; c) 数 → 它的平方 &nbsp; d) 汽车 → 车牌号</p></div>
+            <div class="b-sol"><p>a) 是 &nbsp; b) 不是，$9 \mapsto 3$ 且 $9 \mapsto -3$ &nbsp; c) 是 &nbsp; d) 是，每辆汽车恰有一个车牌号</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>已知 $f(x) = x^2 - 3x$。计算 $f(0)$、$f(2)$ 和 $f(-1)$。点 $P(4, 4)$ 在函数的图象上吗？</p></div>
+            <div class="b-sol"><p>$f(0) = 0$，$f(2) = -2$，$f(-1) = 4$。$f(4) = 16 - 12 = 4$，所以<span class="b-res">在</span>。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>对 $g(x) = 2^x$ 列出从 $x = -2$ 到 $x = 3$ 的数值表，并画出函数的图象。写出 $D$ 和 $W$。</p></div>
+            <div class="b-sol"><p>$0.25, 0.5, 1, 2, 4, 8$。$D = \mathbb{R}$，$W = \{y \mid y > 0\}$：函数的图象始终在 $x$ 轴上方。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>以原点为圆心、半径为 2 的圆的方程为 $x^2 + y^2 = 4$。为什么它不是函数的图象？哪两个函数分别描述上半圆和下半圆？</p></div>
+            <div class="b-sol"><p>$x = 0$ 对应 $y = 2$ 和 $y = -2$。上半圆：$y = \sqrt{4 - x^2}$，下半圆：$y = -\sqrt{4 - x^2}$，两者都有 $-2 \leq x \leq 2$。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>把每个正整数 $n \geq 1$ 对应到它的因数个数。这是一个函数吗？计算 $f(12)$ 和 $f(7)$。哪些数的函数值为 2？</p></div>
+            <div class="b-sol"><p>是，每个数都有确定的因数个数。$f(12) = 6$（1、2、3、4、6、12），$f(7) = 2$。函数值为 2 的恰好是所有<b>质数</b>。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="10" data-ph="数"><p class="b-q-text">已知 $f(x) = 3x - 2$。计算 $f(4)$。</p><div class="b-sol"><p>$12 - 2 = 10$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">哪条曲线<b>不是</b>函数的图象？</p>
+            <div class="b-mc"><button>抛物线 $y = x^2$</button><button>水平直线 $y = 3$</button><button>竖直直线 $x = 3$</button></div>
+            <div class="b-sol"><p>$x = 3$ 对应无穷多个 $y$ 值。</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">正数 $x$ 取何值时，$f(x) = x^2 + 1$ 的值为 10？</p><div class="b-sol"><p>$x^2 = 9$，取正值：$x = 3$。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="函数的性质" data-toc-k="2" data-toc-short="2 性质">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>函数的性质</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>把导入部分中的图象描述得足够精确，让别人能在电话里把它画出来。
+                它在哪里与 $x$ 轴相交？在哪里上升，在哪里下降？左右两边看起来一样吗？</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 函数的性质</div>
+                <div class="b-text">
+                    <p><b>零点：</b>满足 $f(x_0) = 0$ 的 $x_0$。在零点处，函数的图象与 $x$ 轴相交或相切。</p>
+                    <p><b>单调性：</b>如果在某区间上由 $x_1 < x_2$ 可得 $f(x_1) \leq f(x_2)$，则称 $f$ 在该区间上<b>单调递增</b>；如果可得 $f(x_1) \geq f(x_2)$，则称 $f$ <b>单调递减</b>。</p>
+                    <p><b>对称性：</b>如果对所有 $x$ 都有 $f(-x) = f(x)$，则函数的图象<b>关于 $y$ 轴对称</b>（偶函数）。如果 $f(-x) = -f(x)$，则图象<b>关于原点对称</b>（奇函数）。</p>
+                    <p><b>周期性：</b>如果对所有 $x$ 都有 $f(x + p) = f(x)$，则 $f$ 是以 $p$ 为周期的<b>周期函数</b>。</p>
+                    <p><b>渐近线：</b>函数的图象无限接近的一条直线。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>记忆窍门：</b>像 $x^2$、$x^4$ 这样的偶数次幂使图象关于 $y$ 轴对称，像 $x$、$x^3$ 这样的奇数次幂使图象关于原点对称。</p>
+            <p class="b-note"><b>GeoGebra：</b><code>Root(f)</code> 给出零点，在绘图区可以看到函数的图象。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 函数侦探</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个函数，先自己思考它的每一个性质，然后再揭晓答案。</p>
+        <div data-widget="detektiv"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 零点与对称性</div>
+            <div class="b-text"><p>研究 $f(x) = x^3 - 4x$ 的零点和对称性。</p></div>
+            <div class="b-sol">
+                <p>解：提取公因式：$x(x^2 - 4) = x(x - 2)(x + 2) = 0$。零点：<span class="b-res">$x = -2$，$x = 0$，$x = 2$</span>。</p>
+                <p>$f(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -f(x)$：图象关于原点对称。（导入部分中的图象是 $\tfrac14 f$ 的图象。）</p>
+            </div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 渐近线</div>
+            <div class="b-text"><p>研究函数 $g(x) = \tfrac{1}{x - 2} + 1$。</p></div>
+            <div class="b-sol">
+                <p>解：不能除以 $0$：$D = \mathbb{R} \setminus \{2\}$。竖直渐近线 $x = 2$，水平渐近线 $y = 1$。</p>
+                <p>零点：$\tfrac{1}{x - 2} = -1 \Rightarrow x - 2 = -1 \Rightarrow$ <span class="b-res">$x = 1$</span>。</p>
+            </div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">例 4 的图象</div>
+        <div data-widget="graph" data-fns='["1/(x-2)+1","1"]' data-labels='["g",""]' data-lat="[3.2]" data-x="-3,7" data-y="-4,5" data-pts="[[1,0]]" data-aria="渐近线为 x = 2 和 y = 1 的函数图象"></div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求零点：a) $f(x) = 2x - 8$ &nbsp; b) $f(x) = x^2 - 9$ &nbsp; c) $f(x) = (x + 1)(x - 5)$</p></div>
+            <div class="b-sol"><p>a) $x = 4$ &nbsp; b) $x = \pm 3$ &nbsp; c) $x = -1$ 和 $x = 5$（积为零时，至少有一个因数为零）</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>判断对称性：a) $f(x) = x^4 - x^2$ &nbsp; b) $f(x) = x^3 + x$ &nbsp; c) $f(x) = x^2 + x$</p></div>
+            <div class="b-sol"><p>a) $f(-x) = f(x)$：关于 $y$ 轴对称 &nbsp; b) $f(-x) = -f(x)$：关于原点对称 &nbsp; c) $f(-x) = x^2 - x$，既不等于 $f(x)$ 也不等于 $-f(x)$：不具有这两种对称性</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>描述 $f(x) = (x - 2)^2$ 的单调性，并写出值域。</p></div>
+            <div class="b-sol"><p>当 $x \leq 2$ 时单调递减，当 $x \geq 2$ 时单调递增。最低点为 $(2, 0)$，所以 $W = \{y \mid y \geq 0\}$。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>举出自然界或技术中的三个周期性过程，并分别估计它们的周期。</p></div>
+            <div class="b-sol"><p>例如：白昼长度（一年）、潮涨潮落（约 12 h 25 min）、心跳（约 0.8 s）、电网电压（50 Hz 时为 0.02 s）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>咖啡按 $T(t) = 20 + 60 \times 0.9^t$ 冷却（$t$ 的单位为 min，$T$ 的单位为 °C）。写出渐近线、$t \geq 0$ 时的值域和单调性，并解释渐近线的含义。</p></div>
+            <div class="b-sol"><p>渐近线 $y = 20$：咖啡的温度逐渐接近室温。$W$：$20 < T \leq 80$。$T$ 单调递减。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>写出一个满足以下条件的函数：$D = \mathbb{R} \setminus \{0\}$，没有零点，图象关于 $y$ 轴对称。</p></div>
+            <div class="b-sol"><p>例如 $f(x) = \tfrac{1}{x^2}$ 或 $f(x) = \tfrac{1}{x^2} + 1$。答案不唯一。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 16$ 的正零点是多少？</p><div class="b-sol"><p>$x^2 = 16$，取正值：$x = 4$。</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = x^3 - x$ 的图象具有怎样的对称性？</p>
+            <div class="b-mc"><button>关于 $y$ 轴对称</button><button>关于原点对称</button><button>不对称</button></div>
+            <div class="b-sol"><p>$f(-x) = -x^3 + x = -f(x)$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="数"><p class="b-q-text">$f(x) = \sqrt{x - 3}$ 的定义域中最小的数是多少？</p><div class="b-sol"><p>根号下不能是负数：$x - 3 \geq 0$，所以 $x \geq 3$。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>写出 $D$ 和 $W$：a) $f(x) = x^2 + 2$ &nbsp; b) $f(x) = \tfrac{1}{x}$ &nbsp; c) $f(x) = \sin x$</p></div>
+            <div class="b-sol"><p>a) $D = \mathbb{R}$，$W$：$y \geq 2$ &nbsp; b) $D = W = \mathbb{R} \setminus \{0\}$ &nbsp; c) $D = \mathbb{R}$，$W$：$-1 \leq y \leq 1$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>画出具有下列性质的函数图象的草图：零点为 $-1$ 和 $3$，当 $x \leq 1$ 时递增，当 $x \geq 1$ 时递减，最大值为 4。</p></div>
+            <div class="b-sol"><p>一条开口向下、顶点为 $(1, 4)$ 的抛物线，例如 $f(x) = -(x - 1)^2 + 4$。检验：$f(-1) = f(3) = 0$。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与第 2 章的联系：</b>通过展开证明 $-(x - 1)^2 + 4 = -x^2 + 2x + 3$，并由第二种形式求零点。</p></div>
+            <div class="b-sol"><p>$-(x^2 - 2x + 1) + 4 = -x^2 + 2x + 3$。零点：$-x^2 + 2x + 3 = -(x - 3)(x + 1) = 0$，所以 $x = 3$ 和 $x = -1$。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一个函数的图象能否既关于 $y$ 轴对称<b>又</b>关于原点对称？说明理由。</p></div>
+            <div class="b-sol"><p>那样就有 $f(x) = f(-x) = -f(x)$，所以对所有 $x$ 都有 $f(x) = 0$。只有零函数同时具有这两种对称性。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：不是函数的曲线" data-toc-k="X" data-toc-short="曲线">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">延伸思考</span></div>
+    <h2>不是函数图象的曲线</h2>
+    <div class="b-text">
+        <p>圆、心形、蝴蝶，甚至蝙蝠侠的标志都可以用方程来描述，但它们都通不过竖直线检验。
+            数学家把它们称为<b>隐式曲线</b>：方程不是 $y = f(x)$ 的形式，而是 $x$ 与 $y$ 之间的一个关系式，例如 $x^2 + y^2 = 4$。</p>
+        <p>作图时，通常把这样的曲线拆分成几个函数的图象，就像把圆拆成上半圆和下半圆一样。
+            在实验室中你可以看到，许多函数片段是怎样拼成一个完整的标志的。</p>
+    </div>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="batman" href="../../batman.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">蝙蝠侠</span><span class="b-lab-what">隐式曲线：用方程拼出的标志</span></span></a>
+        <a class="b-lab" data-lab="heart3d" href="../../heart3d.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">3D 心形</span><span class="b-lab-what">空间中的心形公式</span></span></a>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>函数</h4><p>对 $D$ 中的每一个 $x$，都有唯一确定的 $y = f(x)$ 与之对应。可以用文字、数值表、解析式或图象表示。</p></div>
+        <div><p>$f(x) = x^2 - 3x$：$f(2) = -2$ · 用竖直线检验图象</p></div></div>
+    <div class="b-rueck"><div><h4>定义域与值域</h4><p>允许取的 $x$ 值和可能取到的 $y$ 值。禁止：除以 0、对负数开平方。</p></div>
+        <div><p>$\tfrac{1}{x - 2}$：$D = \mathbb{R} \setminus \{2\}$ · $\sqrt{x - 3}$：$x \geq 3$</p></div></div>
+    <div class="b-rueck"><div><h4>零点</h4><p>$f(x_0) = 0$。利用提取公因式和积为零的性质。</p></div>
+        <div><p>$x^3 - 4x = x(x - 2)(x + 2)$：$x \in \{-2, 0, 2\}$</p></div></div>
+    <div class="b-rueck"><div><h4>单调性</h4><p>递增：$x$ 越大，$y$ 越大（或相等）。递减则相反。</p></div>
+        <div><p>$(x - 2)^2$：当 $x \leq 2$ 时递减，当 $x \geq 2$ 时递增</p></div></div>
+    <div class="b-rueck"><div><h4>对称性</h4><p>$f(-x) = f(x)$：关于 $y$ 轴对称 · $f(-x) = -f(x)$：关于原点对称</p></div>
+        <div><p>$x^4 - x^2$ 关于 $y$ 轴对称 · $x^3 + x$ 关于原点对称</p></div></div>
+    <div class="b-rueck"><div><h4>周期与渐近线</h4><p>$f(x + p) = f(x)$ · 函数图象无限接近的直线。</p></div>
+        <div><p>$\sin x$：周期 $2\pi$ · $20 + 60 \times 0.9^t$：渐近线 $y = 20$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="-6" data-ph="数"><p class="b-q-text">已知 $f(x) = x^2 - 5x$。计算 $f(2)$。</p><div class="b-sol"><p>$4 - 10 = -6$</p></div></div>
+            <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">$f(x) = 2x + 6$ 的零点是多少？</p><div class="b-sol"><p>$2x = -6 \Rightarrow x = -3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = x^4 + 2$ 的图象具有怎样的对称性？</p>
+                <div class="b-mc"><button>关于 $y$ 轴对称</button><button>关于原点对称</button><button>不对称</button></div>
+                <div class="b-sol"><p>只含偶数次幂（$2 = 2x^0$ 也是）：$f(-x) = f(x)$。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">哪个数不属于 $f(x) = \tfrac{3}{x - 5}$ 的定义域？</p><div class="b-sol"><p>$x = 5$，此时分母为 0。</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="个数"><p class="b-q-text">$f(x) = (x - 1)^2 (x + 4)$ 有几个零点？</p><div class="b-sol"><p>两个：$x = 1$（图象与 $x$ 轴相切）和 $x = -4$。</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="y ="><p class="b-q-text">$T(t) = 20 + 50 \times 0.8^t$ 的图象有一条水平渐近线 $y = c$。$c$ 等于多少？</p><div class="b-sol"><p>$0.8^t$ 可以无限小，所以 $T$ 无限接近 20。</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs"><a class="b-lab" href="../../mathetest11-funktionen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">函数的概念</span><span class="b-lab-what">20 道题，即时反馈</span></span></a></div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 11 年级 · 学习领域 3，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
