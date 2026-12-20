@@ -105,6 +105,11 @@ window.BuchUK && BuchUK.add('os5', {
         'Motiv': 'Мотив', 'Bewegung': 'Рух', 'Verschieben': 'Перенесення', 'Spiegeln, senkrechte Achsen': 'Симетрія, вертикальні осі',
         'Spiegeln, waagerechte Achse': 'Симетрія, горизонтальна вісь', 'Verschiebungspfeil': 'Стрілка перенесення',
         'Alle Motive sind deckungsgleich: gleiche Form, gleiche Größe.': 'Усі мотиви рівні: однакова форма, однаковий розмір.',
+        // zahlzeichenos5: бирка й таблиця підрахунку, вавилонський клинопис
+        'Kerbholz und Strichliste': 'Бирка й таблиця підрахунку', 'Babylonische Keilschrift': 'Вавилонський клинопис', 'Zahlzeichen': 'Знаки чисел',
+        'Auf 0': 'До 0', 'eins weniger': 'на один менше', 'eins mehr': 'на один більше',
+        'Auf dem Kerbholz ist jede fünfte Kerbe länger. So muss man nicht jede einzelne Kerbe zählen, sondern nur die Bündel.':
+            'На бирці кожна п’ята зарубка довша. Тож не треба лічити кожну зарубку окремо — лише п’ятірки.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -154,6 +159,10 @@ window.BuchUK && BuchUK.add('os5', {
             '<b>Симетрія відносно вертикальних осей:</b> кожен мотив — дзеркальне відображення сусіднього. Зелені лінії — осі симетрії. Кожен другий мотив перевернутий.'],
         ['<b>Spiegelung an einer waagerechten Achse:</b> Die untere Reihe ist das Spiegelbild der oberen. Oben und unten ist vertauscht, links und rechts nicht.',
             '<b>Симетрія відносно горизонтальної осі:</b> нижній ряд — дзеркальне відображення верхнього. Верх і низ помінялися місцями, а лівий і правий бік — ні.'],
+        // zahlzeichenos5
+        ['Ein senkrechter Keil zählt 1, ein Winkelhaken 10. Jede Stelle nach links ist 60-mal so viel wert.',
+            'Вертикальний клин означає 1, кутовий клин — 10. Кожен розряд ліворуч «важить» у 60 разів більше.'],
+        [' Eine leere Stelle hatte lange kein eigenes Zeichen: Man sah nur eine Lücke.', ' Для порожнього розряду довго не було окремого знака: видно було лише проміжок.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -308,5 +317,11 @@ window.BuchUK && BuchUK.add('os5', {
         [/Gefunden: (\d+) von 11 verschiedenen Würfelnetzen\./, 'Знайдено: $1 з 11 різних розгорток куба.'],
         // bandos5: the aria label with the motif
         [/^Bandornament aus dem Motiv (Fahne|Schlüssel|Blume)$/, (m, k) => 'Орнамент-стрічка з мотиву «' + ({ 'Fahne': 'прапорець', 'Schlüssel': 'ключ', 'Blume': 'квітка' })[k] + '»'],
+        // zahlzeichenos5: п’ятірки й окремі риски (plural forms), the aria labels
+        [/(\d+) Fünferbündel/g, (m, n) => n + ' ' + BuchUK.plural(n, 'п’ятірка', 'п’ятірки', 'п’ятірок')],
+        [/ und (\d+) (?:einzelner Strich|einzelne Striche)/g, (m, r) => ' і ' + r + ' ' + BuchUK.plural(r, 'окрема риска', 'окремі риски', 'окремих рисок')],
+        [/<p>(\d+) (?:einzelner Strich|einzelne Striche)/g, (m, r) => '<p>' + r + ' ' + BuchUK.plural(r, 'окрема риска', 'окремі риски', 'окремих рисок')],
+        [/^Kerbholz und Strichliste mit (\d+) Strichen$/, (m, n) => 'Бирка й таблиця підрахунку: ' + n + ' ' + BuchUK.plural(n, 'риска', 'риски', 'рисок')],
+        [/^Die Zahl (\d+) in babylonischer Keilschrift$/, 'Число $1 вавилонським клинописом'],
     ]
 });

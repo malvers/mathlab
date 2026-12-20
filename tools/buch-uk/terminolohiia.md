@@ -273,3 +273,13 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Faltprobe, Spiegelprobe | перевірка згинанням, перевірка дзеркалом |
 | Spiegelschrift | дзеркальне письмо |
 | symmetric words (OTTO, ANNA) | kept in Latin capitals («латинськими літерами»), Ukrainian examples added (ВІЗ, НІС, КІНО) |
+| Wahlbereich (kicker, toc) | БЛОК ЗА ВИБОРОМ; chapter k «В» |
+| Strichliste, Kerbholz, Kerbe, Fünferbündel | таблиця підрахунку, бирка, зарубка, п’ятірка |
+| bündeln | групувати |
+| Keilschrift, Keil, Winkelhaken | клинопис, клин, кутовий клин |
+| Sechzigersystem, Stellenwertsystem | шістдесяткова система, позиційна система |
+| Hieroglyphen: Strich, Fessel, Seil, Lotus | ієрогліфи: риска, пута, мотузка, лотос |
+| römische Zahlen | римські числа (римські цифри) |
+| Rechenpfennig, Rechentisch, Linie, Zwischenraum | лічильний жетон, лічильний стіл, лінія, проміжок |
+| Adam Ries | Адам Різе (Adam Ries) |
+| Babylonier, Ägypter, Römer | вавилоняни, єгиптяни, римляни |

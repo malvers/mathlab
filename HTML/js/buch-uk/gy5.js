@@ -122,6 +122,24 @@ window.BuchUK && BuchUK.add('gy5', {
         'Beispiel': 'Приклад', 'Muster-Werkstatt': 'Майстерня візерунків',
         'Tippe auf Kästchen, um sie zu färben. Die gespiegelten Kästchen färben sich von selbst mit.':
             'Натискай на клітинки, щоб зафарбувати їх. Симетричні клітинки зафарбовуються самі.',
+        // zahlschrift5: єгипетські знаки, римські цифри, цифри майя, двійкова система
+        'Ägypten': 'Єгипет', 'Rom': 'Рим', 'Maya': 'Майя', 'Zweiersystem': 'Двійкова система', 'Zahlschrift': 'Запис чисел',
+        'eins weniger': 'на один менше', 'eins mehr': 'на один більше',
+        'Jedes Zeichen wird so oft hingeschrieben, wie es gebraucht wird. Die Reihenfolge ist egal, eine Null braucht man nicht. Strich 1, Fessel 10, Seil 100, Lotus 1000.':
+            'Кожен знак пишуть стільки разів, скільки потрібно. Порядок не важливий, нуль не потрібен. Риска — 1, пута — 10, мотузка — 100, лотос — 1000.',
+        'I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen: IV = 4, XC = 90, CM = 900.':
+            'I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Якщо менший знак стоїть перед більшим, його віднімають: IV = 4, XC = 90, CM = 900.',
+        'Die Maya zählten mit Zwanzigern. Punkt = 1, Strich = 5. Von unten nach oben ist jede Stufe zwanzigmal so viel wert. Für eine leere Stufe hatten sie ein Zeichen für die Null, die Muschel.':
+            'Майя лічили двадцятками. Крапка = 1, риска = 5. Знизу вгору кожен ярус «важить» у двадцять разів більше. Для порожнього ярусу в них був знак нуля — мушля.',
+        'Im Zweiersystem gibt es nur die Ziffern 0 und 1. Jede Stelle ist doppelt so viel wert wie die rechts daneben. So rechnen Computer.':
+            'У двійковій системі є лише цифри 0 і 1. Кожен розряд «важить» удвічі більше, ніж сусідній праворуч. Так обчислюють комп’ютери.',
+        // linien5: лічильна дошка Адама Різе з лініями й жетонами; викласти, додати, згрупувати
+        'erste Zahl': 'перше число', 'zweite Zahl': 'друге число', 'Legen': 'Викласти', 'Dazulegen': 'Додати', 'Bündeln': 'Згрупувати',
+        'Alles bündeln': 'Згрупувати все', 'Linienbrett mit Rechenpfennigen': 'Лічильна дошка з лініями й жетонами',
+        'Fertig gebündelt. Jetzt kann man das Ergebnis ablesen.': 'Усе згруповано. Тепер можна зчитати результат.',
+        'Rot markiert: Hier muss noch gebündelt werden.': 'Позначено червоним: тут ще треба згрупувати.',
+        'Fünf Pfennige auf einer Linie werden zu einem Pfennig im Feld darüber, zwei Pfennige in einem Feld zu einem auf der nächsten Linie. So rechnete man vor 500 Jahren.':
+            'П’ять жетонів на лінії замінюють одним жетоном у полі над нею, два жетони в полі — одним на наступній лінії. Так обчислювали 500 років тому.',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -295,6 +313,13 @@ window.BuchUK && BuchUK.add('gy5', {
             }],
         [/Nicht ganz\. (?=Це )/, 'Не зовсім. '],
         [/^Farbe (\d)$/, 'Колір $1'],
+        // zahlschrift5: the aria label; linien5: the messages of the board
+        [/^Die Zahl (\d+) in (aegypten|rom|maya|binaer)$/, (m, v, k) => 'Число ' + v + ' ' +
+            ({ 'aegypten': 'єгипетськими знаками', 'rom': 'римськими цифрами', 'maya': 'цифрами майя', 'binaer': 'у двійковій системі' })[k]],
+        [/Fünf Pfennige auf der Linie ([\d\u202f ]+) werden zu einem im Feld ([\d\u202f ]+)\./, 'П’ять жетонів на лінії $1 замінюють одним у полі $2.'],
+        [/Zwei Pfennige im Feld ([\d\u202f ]+) werden zu einem auf der Linie ([\d\u202f ]+)\./, 'Два жетони в полі $1 замінюють одним на лінії $2.'],
+        [/<p>([\d\u202f ]+) ist gelegt\.<\/p>/, '<p>Число $1 викладено.</p>'],
+        [/<p>([\d\u202f ]+) dazugelegt\. Jetzt muss gebündelt werden\.<\/p>/, '<p>Додано $1. Тепер треба згрупувати.</p>'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]
