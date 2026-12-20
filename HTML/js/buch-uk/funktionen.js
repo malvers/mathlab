@@ -91,6 +91,24 @@ window.BuchUK && BuchUK.add('funktionen', {
         'Zeitraum': 'Проміжок часу', 'Lineares und exponentielles Wachstum': 'Лінійне й показникове зростання',
         'linear': 'лінійно', 'exponentiell': 'показниково', 'linear:': 'лінійно:', 'exponentiell:': 'показниково:',
         // book uk-12 mathegy10-uk:
+        // wachstum (lb1-1): the presets, the sliders and the plot
+        'Sparen': 'Заощадження', 'Kernzerfall': 'Радіоактивний розпад', 'Eigene Werte': 'Власні значення',
+        'Lineares und exponentielles Wachstum': 'Лінійне й експоненціальне зростання', 'Startwert $a$': 'Початкове значення $a$',
+        'linear: Änderung $m$ pro Schritt': 'лінійна: зміна $m$ за крок', 'exponentiell: Faktor $q$': 'показникова: множник $q$', 'Zeitraum': 'Проміжок часу',
+        // regression (lb1-1): the four data sets, axes and messages ('Jahr' as in trigonometrie)
+        'Kerze': 'Свічка', 'Brenndauer in h': 'Час горіння, год', 'Länge in cm': 'Довжина, см', 'Bremsweg': 'Гальмівний шлях',
+        'Tempo in km/h': 'Швидкість, км/год', 'Bremsweg in m': 'Гальмівний шлях, м', 'Abkühlen': 'Охолодження', 'Zeit in min': 'Час, хв',
+        'ΔT in °C': 'ΔT, °C', 'Weltbevölkerung': 'Населення світу', 'Jahr': 'Рік', 'Mrd. Menschen': 'Млрд людей', 'Messreihe': 'Ряд вимірювань',
+        'Messpunkte und Regressionskurve': 'Точки вимірювань і крива регресії', 'Messpunkte lassen sich verschieben': 'Точки вимірювань можна пересувати',
+        'Für ein exponentielles Modell müssen die Werte positiv sein.': 'Для показникової моделі всі значення мають бути додатними.',
+        // tageslaenge (lb1-2): slider, axes, aria ('Stunden' as in exponential)
+        'Tag des Jahres': 'День року', 't in Tagen': 't, дні', 'Stunden': 'години', 'Tageslänge in Dresden': 'Тривалість дня в Дрездені',
+        // umkehr, expgleichung (lb4-1): обернена функція, основа, права частина
+        'Funktion und Umkehrfunktion, gespiegelt an y = x': 'Функція й обернена функція, відображені відносно y = x',
+        'Basis $a$': 'Основа $a$', 'rechte Seite $b$': 'права частина $b$', 'Lösen': 'Розв’язати',
+        'Die Basis muss positiv und von 1 verschieden sein.': 'Основа має бути додатною й не дорівнювати 1.',
+        // graphquiz (lb4-4)
+        'Graph, zu dem der Term gesucht ist': 'Графік, до якого треба знайти формулу', 'Nächster Graph': 'Наступний графік',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -181,6 +199,24 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['$ — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', '$ — на кожному кроці множимо на <b>той самий множник</b>'],
         [', das sind ', ', це '], [' % pro Schritt. ', ' % за крок. '], ['Verdopplungszeit: $', 'Час подвоєння: $'], ['Halbwertszeit: $', 'Період напіврозпаду: $'],
         // book uk-12 mathegy10-uk:
+        // wachstum: the two sentences under the plot (the endings with the time unit are rules)
+        ['einfache Zinsen (30 € pro Jahr)', 'прості відсотки (30 € на рік)'], ['Zinseszins (3 % pro Jahr)', 'складні відсотки (3 % на рік)'],
+        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'лінійно: щодня на 6,25 відсоткового пункту менше'],
+        ['Jod-131: Halbwertszeit 8 Tage', 'йод-131: період напіврозпаду 8 днів'],
+        [' — in jedem Schritt geht <b>gleich viel</b> weg', ' — на кожному кроці віднімається <b>та сама величина</b>'],
+        [' — in jedem Schritt kommt <b>gleich viel</b> hinzu.', ' — на кожному кроці додається <b>та сама величина</b>.'],
+        [' — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', ' — на кожному кроці множимо на <b>той самий множник</b>'],
+        // regression: the result lines
+        ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — кількість років від 1950'],
+        ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(дуже добре підходить)'], ['(passt gut)', '(добре підходить)'],
+        ['(passt mäßig)', '(підходить посередньо)'], ['Wann ist die Kerze abgebrannt?', 'Коли свічка згорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
+        ['Temperaturunterschied nach 45 min?', 'Різниця температур через 45 хв?'], ['Prognose für 2050?', 'Прогноз на 2050 рік?'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
+        // umkehr: the point and its mirror image (the points with a semicolon by the point rule of js/buch-uk.js)
+        [' · Der Punkt $P(', ' · Точка $P('], [')$ auf $f$ wird zum Punkt $P\'(', ')$ на графіку $f$ переходить у точку $P\'('], [')$ auf $f^{-1}$.', ')$ на графіку $f^{-1}$.'],
+        // expgleichung: the check (the sentence without a solution is a rule)
+        ['Probe: $', 'Перевірка: $'],
+        // cover (lb4-4): the aria-label of the hero picture
+        ['Graphen der Grundfunktionen', 'Графіки основних функцій'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -246,6 +282,25 @@ window.BuchUK && BuchUK.add('funktionen', {
         [/(^|>)(\d+) (Jahre|Tage|Schritte)(?=$|<)/g, (m, a, v, u) => a + v + ' ' +
             { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків') }[u]],
         // book uk-12 mathegy10-uk:
+        // wachstum: the time unit of the presets (Jahre, Tage, Schritte) with the Ukrainian plural, in the slider and in both sentences;
+        // the labels of the preset "Eigene Werte" in their coloured spans
+        [/^(\d+) (Jahre|Tage|Schritte)$/, (m, n, u) => n + ' ' + BuchUK.plural(n, ...({ Jahre: ['рік', 'роки', 'років'], Tage: ['день', 'дні', 'днів'], Schritte: ['крок', 'кроки', 'кроків'] })[u])],
+        [/\. Nach \$([^$]*)\$ (Jahre|Tage|Schritte)n wäre alles verbraucht\./g, (m, x, u) => '. Через $' + x + '$ ' +
+            BuchUK.plural(x.replace('{,}', ','), ...({ Jahre: ['рік', 'роки', 'років', 'року'], Tage: ['день', 'дні', 'днів', 'дня'], Schritte: ['крок', 'кроки', 'кроків', 'кроку'] })[u]).replace(/[аеєиіїоуюя]$/, '$& в').replace(/[^в]$/, '$& у') + 'се було б вичерпано.'],
+        [/, das sind ([+−])([\d,]+) % pro Schritt\. (Verdopplungszeit|Halbwertszeit): \$([^$]*)\$ (Jahre|Tage|Schritte)\./g, (m, s, p, w, x, u) => ', тобто ' + s + p + ' % за крок. ' +
+            (w === 'Verdopplungszeit' ? 'Час подвоєння' : 'Період напіврозпаду') + ': $' + x + '$ ' +
+            BuchUK.plural(x.replace('{,}', ','), ...({ Jahre: ['рік', 'роки', 'років', 'року'], Tage: ['день', 'дні', 'днів', 'дня'], Schritte: ['крок', 'кроки', 'кроків', 'кроку'] })[u]) + '.'],
+        [/>linear:<\/span>/g, '>лінійна модель:</span>'], [/>exponentiell:<\/span>/g, '>показникова модель:</span>'],
+        // tageslaenge: the date of the slider ("21. Jun" → «21 червня») and the sentence under the plot
+        [/^(\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)$/, (m, d, mo) => d + ' ' + ({ Jan: 'січня', Feb: 'лютого', 'Mär': 'березня', Apr: 'квітня', Mai: 'травня',
+            Jun: 'червня', Jul: 'липня', Aug: 'серпня', Sep: 'вересня', Okt: 'жовтня', Nov: 'листопада', Dez: 'грудня' })[mo]],
+        [/\$ · am (\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez): <b>(\d+) h (\d+) min<\/b> Tageslicht/g, (m, d, mo, h, mi) => '$ · ' + d + ' ' + ({ Jan: 'січня',
+            Feb: 'лютого', 'Mär': 'березня', Apr: 'квітня', Mai: 'травня', Jun: 'червня', Jul: 'липня', Aug: 'серпня', Sep: 'вересня', Okt: 'жовтня', Nov: 'листопада',
+            Dez: 'грудня' })[mo] + ': <b>' + h + ' год ' + mi + ' хв</b> світлового дня'],
+        // expgleichung: "Keine Lösung: $2^x$ ist immer positiv, kann also nie $-3$ werden."
+        [/Keine Lösung: \$([^$]*)\^x\$ ist immer positiv, kann also nie \$([^$]*)\$ werden\./g, (m, a, b) => 'Розв’язків немає: $' + a + '^x$ завжди додатне, тому ніколи не дорівнює $' + b + '$.'],
+        // graphquiz: the score "3 richtig" → «Правильно: 3»
+        [/^(\d+) richtig$/, 'Правильно: $1'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:

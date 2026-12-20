@@ -25,6 +25,8 @@ window.BuchUK && BuchUK.add('zahlen', {
         'Kleinster Bereich:': 'Найменша множина:', 'Nächste Zahl': 'Наступне число', 'DIE ZAHL': 'ЧИСЛО', 'Richtig!': 'Правильно!',
         'In welchen <b>kleinsten</b> Zahlenbereich gehört sie? Tippe auf einen Knopf oder ins Bild.': 'До якої <b>найменшої</b> числової множини воно належить? Натисни кнопку або торкнися рисунка.',
         // book uk-12 mathegy10-uk:
+        // komplex (wb): Rechenart = дія, Betrag = модуль
+        'Rechenart': 'Дія', 'Gaußsche Zahlenebene mit zwei komplexen Zahlen als Pfeile': 'Комплексна площина з двома комплексними числами у вигляді стрілок', 'Ergebnis': 'Результат',
         // book uk-18 mathefos11-uk:
     },
     phrase: [
@@ -44,6 +46,10 @@ window.BuchUK && BuchUK.add('zahlen', {
         ['. Damit liegt sie auch in jedem größeren Bereich.', '. Отже, воно належить і кожній більшій множині.'],
         ['. Tipp: ', '. Підказка: '], ['Lässt sie sich als Bruch schreiben?', 'Чи можна записати його у вигляді дробу?'], ['Rechne sie zuerst aus.', 'Спочатку обчисли його.'],
         // book uk-12 mathegy10-uk:
+        // komplex: the conjugate in TeX, the modulus and the note under the product
+        ['\\quad\\text{(an der reellen Achse gespiegelt)}', '\\quad\\text{(відображення відносно дійсної осі)}'], ['$ · Betrag $|z_1| = \\sqrt{', '$ · модуль $|z_1| = \\sqrt{'],
+        ['Wegen $\\mathrm{i}^2 = -1$ wird aus dem letzten Summanden eine reelle Zahl. Die Beträge multiplizieren sich, die Winkel addieren sich.',
+            'Оскільки $\\mathrm{i}^2 = -1$, останній доданок стає дійсним числом. Модулі перемножуються, а кути додаються.'],
         // book uk-18 mathefos11-uk:
     ],
     rule: [
