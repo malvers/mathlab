@@ -100,8 +100,9 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // the units of all widgets of the page in Cyrillic (notatsiia.md), as the gy5 rules of uk-1: "24 cm²" → "24 см²",
-        // "\text{ cm}^2" → "\text{ см}^2", also l, ml, kg, g, t and km/h
-        [/(\d) (mm|cm|dm|km|m|ml|l|kg)([²³]?)(?![A-Za-zÄÖÜäöüß²³/])/g, (m, d, u, p) => d + ' ' + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м', 'ml': 'мл', 'l': 'л', 'kg': 'кг' })[u] + p],
+        // "\text{ cm}^2" → "\text{ см}^2", in TeX also l, ml, kg, g, t and km/h
+        // (never l or ml here, and never before a number: an SVG path "M62 222 l16 -6" must stay as it is)
+        [/(\d) (mm|cm|dm|km|m|kg)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м', 'kg': 'кг' })[u] + p],
         [/\\text\{(\\?,? ?)(mm|cm|dm|km|m|ml|l|kg|g|t|km\/h|m\/s)\}/g, (m, s, u) => '\\text{' + s + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м',
             'ml': 'мл', 'l': 'л', 'kg': 'кг', 'g': 'г', 't': 'т', 'km/h': 'км/год', 'm/s': 'м/с' })[u] + '}'],
         // goldenerschnitt: the golden rectangle and the number of cuts with the Ukrainian plural

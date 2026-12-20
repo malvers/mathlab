@@ -32,6 +32,17 @@ window.BuchUK && BuchUK.add('gy7', {
         'Drei gleiche Pyramiden ergeben einen Würfel': 'Три однакові піраміди утворюють куб',
         'Der Würfel hat die Kantenlänge $a$. Alle drei Pyramiden haben ihre Spitze in derselben Würfelecke. Jede hat ein Quadrat mit $G = a^2$ als Grundfläche und die Höhe $h = a$.':
             'Ребро куба має довжину $a$. Усі три піраміди мають вершину в одній і тій самій вершині куба. Основа кожної — квадрат площею $S_\\text{осн} = a^2$, а висота $h = a$.',
+        // diagramm7 (Säulen-, Linien-, Kreisdiagramm = стовпчаста, лінійна, кругова діаграма; the voters of the class election get
+        // Ukrainian names as in lb4: Анна, Богдан, Віктор, Дарина)
+        'zu Fuß': 'Пішки', 'Fahrrad': 'Велосипед', 'Bus, Bahn': 'Автобус, поїзд', 'Auto': 'Авто',
+        'Anna': 'Анна', 'Ben': 'Богдан', 'Cem': 'Віктор', 'Dana': 'Дарина', 'Antworten': 'Відповіді', 'Stimmen': 'Голоси', 'cm': 'см',
+        'Säulendiagramm': 'Стовпчаста', 'Liniendiagramm': 'Лінійна', 'Kreisdiagramm': 'Кругова', 'Diagramm': 'Діаграма',
+        'Woche': 'Тиждень', 'Anteil': 'Частка', 'Winkel': 'Кут', 'weniger': 'менше', 'mehr': 'більше',
+        'Ein Liniendiagramm passt hier nicht: Die Kategorien haben keine Reihenfolge, und zwischen ihnen gibt es keine Zwischenwerte.':
+            'Лінійна діаграма тут не підходить: категорії не мають порядку, і між ними немає проміжних значень.',
+        'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':
+            'Кругова діаграма тут не підходить: вона показує частки цілого. Висоти за окремі тижні разом не утворюють змістовного цілого.',
+        'Das Liniendiagramm passt: Es zeigt, wie sich ein Wert im Lauf der Zeit verändert.': 'Лінійна діаграма підходить: вона показує, як величина змінюється з часом.',
         // book uk-9 mathegy7-uk:
     },
     phrase: [
@@ -60,6 +71,9 @@ window.BuchUK && BuchUK.add('gy7', {
         // drittel7
         ['Drei gleiche Pyramiden füllen den Würfel: $3 \\cdot V_{\\text{Pyramide}} = a^3$, also ', 'Три однакові піраміди заповнюють куб: $3 \\cdot V_{\\text{піраміди}} = a^3$, отже, '],
         ['$V_{\\text{Pyramide}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$', '$V_{\\text{піраміди}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot S_\\text{осн} \\cdot h$'],
+        // diagramm7: the titles of the data sets (also inside <b> and in the label of the picture)
+        ['Wie kommst du zur Schule? Umfrage in einer Klasse', 'Як ти добираєшся до школи? Опитування в класі'],
+        ['Klassensprecherwahl: Stimmen', 'Вибори старости класу: голоси'], ['Höhe einer Sonnenblume, jede Woche gemessen', 'Висота соняшника, виміряна щотижня'],
         // book uk-9 mathegy7-uk:
     ],
     rule: [
@@ -86,6 +100,12 @@ window.BuchUK && BuchUK.add('gy7', {
                     (m, k, n) => 'Усі грані — однакові правильні ' + N[k][1] + ', у кожній вершині сходяться ' + n + ' ' + BuchUK.plural(n, 'грань', 'грані', 'граней') + '.'],
             ];
         })(),
+        // diagramm7: the label of the picture and the sum under the table with the Ukrainian plural
+        [/^(.+) als (Säulendiagramm|Liniendiagramm|Kreisdiagramm)$/, (m, t, k) => ({ 'Säulendiagramm': 'Стовпчаста діаграма', 'Liniendiagramm': 'Лінійна діаграма',
+            'Kreisdiagramm': 'Кругова діаграма' })[k] + ': ' + t],
+        [/Zusammen: (\d+) (Antworten|Stimmen) = 100 % = 360°\. Im Kreisdiagramm gehören zu 1 % genau 3,6°\./, (m, n, u) => 'Разом: ' + n + ' ' +
+            (u === 'Antworten' ? BuchUK.plural(n, 'відповідь', 'відповіді', 'відповідей') : BuchUK.plural(n, 'голос', 'голоси', 'голосів')) +
+            ' = 100 % = 360°. На круговій діаграмі 1 % відповідає рівно 3,6°.'],
         // book uk-9 mathegy7-uk:
     ]
 });

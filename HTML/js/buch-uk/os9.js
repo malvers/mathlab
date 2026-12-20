@@ -63,6 +63,13 @@ window.BuchUK && BuchUK.add('os9', {
         'Quotienten benachbarter Fibonacci-Zahlen nähern sich der Zahl 1,618': 'Частки сусідніх чисел Фібоначчі наближаються до числа 1,618',
         'Jede Zahl ist die Summe der beiden davor. Die Quotienten springen abwechselnd über und unter die grüne Linie $\\Phi \\approx 1{,}618$ und kommen ihr immer näher.':
             'Кожне число — сума двох попередніх. Частки по черзі стрибають то вище, то нижче за зелену лінію $\\Phi \\approx 1{,}618$ і підходять до неї дедалі ближче.',
+        // spannweiteos9 (Spannweite = розмах, Zentralwert = медіана; the groups А and Б as in lb4)
+        'Ausreißer zu A (5,8 m)': 'Викид до групи А (5,8 м)', 'Ausreißer weg': 'Прибрати викид', 'Streuung von B': 'Розсіяння групи Б',
+        'GRUPPE A': 'ГРУПА А', 'GRUPPE B': 'ГРУПА Б', 'kleinster Wert': 'найменше значення', 'größter Wert': 'найбільше значення',
+        'Mittelwert': 'Середнє', 'Zentralwert': 'Медіана', 'Spannweite': 'Розмах',
+        'Weitsprungweiten zweier Gruppen mit Mittelwert und Spannweite': 'Результати стрибків у довжину двох груп із середнім і розмахом',
+        'Weiße Linie: Mittelwert. Die Klammer unter den Punkten reicht vom kleinsten bis zum größten Wert, ihre Länge ist die Spannweite. Ausgedachte Werte.':
+            'Біла лінія: середнє арифметичне. Дужка під точками тягнеться від найменшого до найбільшого значення, її довжина — розмах. Значення вигадані.',
         // book writes the forms y = (x + d)² + e and y = x² + px + q, «зведений вигляд»)
         'Form': 'Вигляд', 'Graph einer quadratischen Funktion mit Scheitelpunkt': 'Графік квадратичної функції з вершиною',
         'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung $c$': 'Зсув $c$',
@@ -132,5 +139,7 @@ window.BuchUK && BuchUK.add('os9', {
         [/Wertebereich: \$y (\\geq|\\leq) ([^$]*)\$\. (Fallend|Steigend) für \$x &lt; ([^$]*)\$, (?:steigend|fallend) für \$x &gt; ([^$]*)\$\./,
             (m, rel, v, d, x1, x2) => 'Множина значень: $y ' + rel + ' ' + v + '$. Функція ' + (d === 'Fallend' ? 'спадає' : 'зростає') + ' при $x &lt; ' + x1 + '$ і ' +
                 (d === 'Fallend' ? 'зростає' : 'спадає') + ' при $x &gt; ' + x2 + '$.'],
+        // spannweiteos9: the bold row of the table and the column heads А, Б (only these coloured heads: a word 'B' would hit point labels)
+        [/<td><b>Spannweite<\/b><\/td>/g, '<td><b>Розмах</b></td>'], [/(<th style="color:[^"]*">)A(<\/th>)/g, '$1А$2'], [/(<th style="color:[^"]*">)B(<\/th>)/g, '$1Б$2'],
     ]
 });
