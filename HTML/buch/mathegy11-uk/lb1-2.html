@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ 1.2 · Швидкість зміни й похідна | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Січна й дотична, різницеве відношення й похідна в точці, похідна функція. Розділ 1.2 інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1 · ВЕРЕСЕНЬ</p>
+            <h1>Швидкість зміни й похідна</h1>
+            <p class="b-hero-lead">Наскільки швидко летить камінь, що падає, рівно через дві секунди після того, як його відпустили? Наскільки швидко зростає температура о 14:00? Секундоміром
+                завжди вимірюють лише середні значення за певний проміжок часу. Якщо спрямувати цей проміжок до нуля, середня швидкість зміни стає <b>миттєвою швидкістю зміни</b>, а січна — <b>дотичною</b>.
+                Цю ідею Ньютона й Лейбніца називають <b>похідною</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*x^2","20*x-15","20*x-20"]' data-labels='["s(t)","січна","дотична"]' data-lat="[3.6,0.9,3.3]" data-x="0,4" data-y="0,80" data-pts="[[1,5],[3,45],[2,20]]" data-xl="t, с" data-yl="s, м" data-h="240" data-aria="Графік залежності шляху від часу для каменя, що падає, із січною та дотичною"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>тлумачити <b>різницеве відношення</b> як кутовий коефіцієнт січної та як середню швидкість зміни</li>
+                <li>розуміти <b>похідну в точці</b> (границю різницевого відношення) як кутовий коефіцієнт дотичної та як миттєву швидкість зміни</li>
+                <li>обчислювати похідні граничним переходом $h \to 0$</li>
+                <li>знаходити <b>похідну функцію</b> для $f(x) = x^2$ за означенням</li>
+                <li>за графіком функції будувати ескіз графіка її похідної</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="3" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має пряма, що проходить через точки $(1; 2)$ і $(4; 11)$?</p><div class="b-sol"><p>$k = \dfrac{11 - 2}{4 - 1} = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Чому дорівнює $(x + h)^2$?</p><div class="b-mc"><button>$x^2 + h^2$</button><button>$x^2 + xh + h^2$</button><button>$x^2 + 2xh + h^2$</button></div><div class="b-sol"><p>Формула квадрата суми.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{h \to 0} (4 + h)$.</p><div class="b-sol"><p>4</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="км/год"><p class="b-q-text">Потяг проїжджає 90 км за 1,5 години. Яка його середня швидкість?</p><div class="b-sol"><p>60 км/год</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">КАМІНЬ ПАДАЄ</div>
+            <div class="b-text"><p>Камінь падає за законом $s(t) = 5t^2$ ($s$ у м, $t$ у с).</p>
+                <ul><li>Обчисліть середню швидкість між $t = 2$ і $t = 3$, потім між 2 і $2{,}1$, потім між 2 і $2{,}01$.</li><li>Яку швидкість має камінь рівно при $t = 2$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">НАХИЛ ПАРАБОЛИ</div>
+            <div class="b-text"><p>Прикладіть лінійку до параболи $y = x^2$ так, щоб отримати дотичні при $x = -2$, $-1$, $0$, $1$, $2$, і виміряйте їхні кутові коефіцієнти.</p>
+                <ul><li>Нанесіть кутові коефіцієнти над відповідними $x$. Яку закономірність ви бачите?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">УХИЛ НА МІСЦЕВОСТІ</div>
+            <div class="b-text"><p>Дорожній знак показує «ухил 12 %».</p>
+                <ul><li>Що це означає як кутовий коефіцієнт? Чи всюди дорога однаково крута?</li></ul></div>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ НАХИЛУ</span><span class="b-lab-what">Трикутник нахилу й кутовий коефіцієнт</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Від січної до дотичної" data-toc-k="1" data-toc-short="1 Дотична">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Від січної до дотичної</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Між $t = 2$ і $t = 3$ пройдений каменем шлях зростає від 20 м до 45 м, отже, у середньому $\dfrac{45 - 20}{1} = 25$ м/с.
+                Між 2 і 2,1 це $\dfrac{22{,}05 - 20}{0{,}1} = 20{,}5$ м/с, між 2 і 2,01 — уже $20{,}05$ м/с. У загальному вигляді, із проміжком часу $h$:
+                $\dfrac{5(2 + h)^2 - 20}{h} = \dfrac{20h + 5h^2}{h} = 20 + 5h$. При $h \to 0$ лишається <b>миттєва швидкість</b> 20 м/с.</p></div></div>
+            <div class="b-text"><p>Геометрично кожне середнє значення — це кутовий коефіцієнт <b>січної</b>, що проходить через дві точки графіка. Якщо друга точка підходить дедалі ближче, січна повертається й стає <b>дотичною</b>.
+                Її кутовий коефіцієнт — миттєва швидкість зміни.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · РІЗНИЦЕВЕ ВІДНОШЕННЯ Й ПОХІДНА</div>
+                <div class="b-text">
+                    <p><b>Різницеве відношення</b> (середня швидкість зміни, кутовий коефіцієнт січної; нім. Differenzenquotient): $\dfrac{f(x_0 + h) - f(x_0)}{h}$, на $[a;\,b]$ також $\dfrac{f(b) - f(a)}{b - a}$.</p>
+                    <p><b>Похідна в точці</b> (миттєва швидкість зміни, кутовий коефіцієнт дотичної; нім. Differentialquotient): $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p>Якщо ця границя існує, функцію $f$ називають <b>диференційовною</b> в точці $x_0$, а $f'(x_0)$ — <b>похідною</b> функції $f$ у точці $x_0$.</p>
+                    <p><b>Дотична</b> в точці $P(x_0; f(x_0))$ має рівняння $t(x) = f'(x_0)\,(x - x_0) + f(x_0)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Одиниці:</b> швидкість зміни має одиницю «одиниця $y$ на одиницю $x$»: м/с, °C/год, € за штуку.</p>
+            <p class="b-note"><b>Позначення:</b> $f'(x_0)$ за Лагранжем, $\dfrac{dy}{dx}$ за Лейбніцем, $\dot{s}$ за Ньютоном — переважно у фізиці для похідних за часом.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СІЧНА СТАЄ ДОТИЧНОЮ</div>
+        <p class="b-help" style="margin:0 0 12px">Посувай точку $Q$ до точки $P$. Різницеве відношення наближається до кутового коефіцієнта дотичної.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · МЕТОДОМ h</div>
+            <div class="b-text"><p>Знайди похідну функції $f(x) = x^3$ у точці $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$(1 + h)^3 = 1 + 3h + 3h^2 + h^3$, отже, $\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.</p>
+                <p>При $h \to 0$: <span class="b-res">$f'(1) = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · РІВНЯННЯ ДОТИЧНОЇ</div>
+            <div class="b-text"><p>Запиши рівняння дотичної до графіка $f(x) = x^2$ у точці $P(1; 1)$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^2 - 1}{h} = 2 + h \to 2$, отже, $f'(1) = 2$.</p>
+                <p>$t(x) = 2(x - 1) + 1$: <span class="b-res">$t(x) = 2x - 1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди середню швидкість зміни: а) $f(x) = x^2$ на $[1;\,3]$ &nbsp; б) $f(x) = x^3$ на $[0;\,2]$ &nbsp; в) $f(x) = \sqrt{x}$ на $[1;\,4]$ &nbsp; г) $f(x) = \dfrac{1}{x}$ на $[1;\,2]$</p></div>
+            <div class="b-sol"><p>а) 4 &nbsp; б) 4 &nbsp; в) $\dfrac{1}{3}$ &nbsp; г) $-\dfrac{1}{2}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>О 6:00 термометр показує 12 °C, о 10:00 — 20 °C. Знайди середню швидкість зміни з одиницею вимірювання. Що вона каже про температуру о 8:00?</p></div>
+            <div class="b-sol"><p>2 °C за годину. Про 8:00 вона нічого певного не каже; лише за рівномірного зростання було б 16 °C.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Методом h знайди миттєву швидкість зміни функції $f(x) = x^2$ при $x_0 = -2$ і функції $g(x) = 3x + 1$ при $x_0 = 5$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(-2 + h)^2 - 4}{h} = -4 + h \to -4$. Для $g$ різницеве відношення завжди дорівнює 3, отже, $g'(5) = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>М’яч летить за законом $h(t) = 20t - 5t^2$ ($h$ у м, $t$ у с). Наскільки швидко він піднімається при $t = 1$? Коли він найвище?</p></div>
+            <div class="b-hint"><p>У найвищій точці миттєва швидкість дорівнює нулю.</p></div>
+            <div class="b-sol"><p>$\dfrac{h(1 + k) - h(1)}{k} = 10 - 5k \to 10$ м/с. У загальному вигляді похідна дорівнює $20 - 10t$ і дорівнює нулю при $t = 2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: для параболи $f(x) = x^2$ січна, що проходить через точки з абсцисами $a$ і $b$, паралельна дотичній у точці з абсцисою $\dfrac{a + b}{2}$.</p></div>
+            <div class="b-sol"><p>Кутовий коефіцієнт січної $\dfrac{b^2 - a^2}{b - a} = a + b$. Кутовий коефіцієнт дотичної в середині: $2 \cdot \dfrac{a + b}{2} = a + b$. Вони рівні, отже, прямі паралельні.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="20" data-ph="м/с"><p class="b-q-text">Яка середня швидкість каменя $s(t) = 5t^2$ між $t = 1$ і $t = 3$?</p><div class="b-sol"><p>$\dfrac{45 - 5}{2} = 20$ м/с</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Кутовий коефіцієнт"><p class="b-q-text">Різницеве відношення функції $f(x) = x^2$ при $x_0 = 3$ дорівнює $6 + h$. Чому дорівнює $f'(3)$?</p><div class="b-sol"><p>6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Що геометрично означає похідна в точці?</p><div class="b-mc"><button>кутовий коефіцієнт січної</button><button>кутовий коефіцієнт дотичної</button><button>значення функції</button></div><div class="b-sol"><p>Границя кутових коефіцієнтів січних.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Похідна функція" data-toc-k="2" data-toc-short="2 f′">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Похідна функція</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Дотичні до параболи $y = x^2$ при $x = -2$, $-1$, $0$, $1$, $2$ мають кутові коефіцієнти $-4$, $-2$, $0$, $2$, $4$. Закономірність: кутовий коефіцієнт $= 2x$.
+                Це можна довести відразу для кожного $x$:
+                $\dfrac{(x + h)^2 - x^2}{h} = \dfrac{2xh + h^2}{h} = 2x + h \to 2x$.</p></div></div>
+            <div class="b-text"><p>Якщо кожному $x$ поставити у відповідність кутовий коефіцієнт $f'(x)$, виникає нова функція — <b>похідна функція</b> $f'$. Її графік одразу показує,
+                де $f$ зростає ($f' > 0$), де $f$ спадає ($f' < 0$) і де дотична горизонтальна ($f' = 0$).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОХІДНА ФУНКЦІЯ</div>
+                <div class="b-text">
+                    <p>Функцію $f': x \mapsto f'(x)$ називають <b>похідною функцією</b> (коротко: похідною) функції $f$. Знаходження похідної називають <b>диференціюванням</b>.</p>
+                    <p>За означенням: $(x^2)' = 2x$ · $(x^3)' = 3x^2$ · $(kx + b)' = k$ · $(c)' = 0$ · $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p>
+                    <p><b>Ескіз графіка $f'$:</b> точки максимуму й мінімуму $f$ → нулі $f'$. Де $f$ зростає, графік $f'$ лежить вище осі $x$; де $f$ спадає — нижче.</p>
+                    <p>У точці <b>зламу</b> (напр. $|x|$ у нулі) функція $f$ не диференційовна.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Зсув нічого не змінює:</b> $x^2$ і $x^2 + 5$ мають однакову похідну $2x$, бо зсув угору не змінює жодного кутового коефіцієнта.</p>
+            <p class="b-note"><b>Думка навпаки:</b> яка функція має похідну $4x^3$? Наприклад, $x^4$. Ця операція, обернена до диференціювання, з’явиться ще в розділі 1.3 і в 12 класі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВИНИКАЄ ГРАФІК ПОХІДНОЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Тягни точку вздовж графіка $f$. Кутовий коефіцієнт у ній точка за точкою наноситься як графік $f'$.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗА ОЗНАЧЕННЯМ</div>
+            <div class="b-text"><p>Знайди похідну функції $f(x) = \dfrac{1}{x}$.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac{1}{x}}{h} = \dfrac{x - (x + h)}{h \cdot x(x + h)} = -\dfrac{1}{x(x + h)}$.</p>
+                <p>При $h \to 0$: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>, від’ємна на обох вітках.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЕСКІЗ ГРАФІКА f′</div>
+            <div class="b-text"><p>$f$ — функція третього степеня з точкою максимуму при $x = -1$ і точкою мінімуму при $x = 1$. Побудуй ескіз $f'$.</p></div>
+            <div class="b-sol"><p>Нулі $f'$ при $-1$ і $1$. Між ними $f$ спадає: $f' < 0$. Зовні $f$ зростає: $f' > 0$.</p>
+                <p><span class="b-res">$f'$ — парабола з вітками вгору</span> і нулями $-1$ і $1$, наприклад $f'(x) = 3x^2 - 3$ для $f(x) = x^3 - 3x$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Користуючись тим, що $f'(x) = 2x$, знайди: а) кутовий коефіцієнт параболи $y = x^2$ при $x = 3$ &nbsp; б) точку, у якій кутовий коефіцієнт дорівнює 4 &nbsp; в) точку, у якій дотична паралельна прямій $y = -6x + 1$.</p></div>
+            <div class="b-sol"><p>а) 6 &nbsp; б) $x = 2$, точка $(2; 4)$ &nbsp; в) $2x = -6$, отже, $x = -3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши рівняння дотичної до графіка $f(x) = x^2$ при $x_0 = -1$.</p></div>
+            <div class="b-sol"><p>$f(-1) = 1$, $f'(-1) = -2$: $t(x) = -2(x + 1) + 1 = -2x - 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди похідну $f(x) = x^3$ за означенням. Різницеве відношення дорівнює $3x^2 + 3xh + h^2$.</p></div>
+            <div class="b-sol"><p>При $h \to 0$ доданки $3xh$ і $h^2$ зникають: $f'(x) = 3x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Графік $f'$ — горизонтальна пряма $y = 3$. Що ти знаєш про $f$? А якщо $f'$ — зростаюча пряма, що проходить через $(2; 0)$?</p></div>
+            <div class="b-sol"><p>$f$ — пряма з кутовим коефіцієнтом 3. У другому випадку $f$ — парабола з вітками вгору й вершиною при $x = 2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Обґрунтуй за допомогою односторонніх границь різницевого відношення, що функція $f(x) = |x|$ не диференційовна в точці 0.</p></div>
+            <div class="b-sol"><p>$\dfrac{|h|}{h} = 1$ при $h > 0$ і $-1$ при $h < 0$. Односторонні границі різні, дотичної немає.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="6" data-ph="Кутовий коефіцієнт"><p class="b-q-text">Чому дорівнює кутовий коефіцієнт графіка $f(x) = x^2$ при $x = 3$?</p><div class="b-sol"><p>$f'(3) = 6$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">У якій точці графік $f(x) = x^2$ має кутовий коефіцієнт $-6$?</p><div class="b-sol"><p>$2x = -6$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f$ має при $x_0$ точку максимуму. Що можна сказати про $f'$?</p><div class="b-mc"><button>Нуль, у якому знак змінюється з плюса на мінус</button><button>Нуль, у якому знак змінюється з мінуса на плюс</button><button>Точка максимуму</button></div><div class="b-sol"><p>Спочатку $f$ зростає, потім спадає.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Витрати на виробництво дорівнюють $K(x) = 0{,}5x^2 + 10$ (у €). Наскільки швидко вони в середньому зростають між 10 і 20 штуками? А рівно при 10 штуках?</p></div>
+            <div class="b-sol"><p>$\dfrac{210 - 60}{10} = 15$ € за штуку. Миттєво: $K'(x) = x$, отже, 10 € за штуку.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> поясни, чому похідну в точці не можна обчислити, просто підставивши $h = 0$.</p></div>
+            <div class="b-sol"><p>При $h = 0$ виходить $\dfrac{0}{0}$. Спочатку треба спростити (скоротити), а потім знайти границю — так само, як із «дірками» в розділі 1.1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Автомобіль їде годину із середньою швидкістю 80 км/год. Що відомо напевно, а що — ні?</p></div>
+            <div class="b-sol"><p>Напевно: 80 км за годину. Не напевно: швидкість у певний момент часу. Але в якийсь момент спідометр покаже рівно 80 км/год, якщо автомобіль не «стрибає».</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Середня швидкість зміни $f$ на $[a;\,b]$ дорівнює 0. Чи випливає з цього, що $f$ там стала? Наведи контрприклад.</p></div>
+            <div class="b-sol"><p>Ні. $f(x) = x^2$ на $[-1;\,1]$: $f(-1) = f(1)$, але між ними $f$ спадає й зростає.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Ньютон проти Лейбніца" data-toc-k="Е" data-toc-short="Ньютон — Лейбніц">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Ньютон проти Лейбніца</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Ісаак Ньютон розробив свій «метод флюксій» ще в 1665 і 1666 роках у Кембриджі й близько 1671 року докладно його записав, але не опублікував.
+                Готфрід Вільгельм Лейбніц знайшов власний шлях і опублікував його в жовтні 1684 року в лейпцизькому журналі «Acta Eruditorum» під назвою «Nova Methodus pro Maximis et Minimis» —
+                «новий метод для максимумів і мінімумів».</p>
+            <p>Так почалася одна з найзапекліших суперечок про першість в історії науки. Сьогодні вважають так: Ньютон був першим, Лейбніц знайшов свій метод незалежно й першим його опублікував.
+                Прижилися насамперед позначення Лейбніца: $\dfrac{dy}{dx}$ для похідної і знак $\int$ для інтеграла.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> G. W. Leibniz, «Nova Methodus pro Maximis et Minimis», Acta Eruditorum, жовтень 1684, с. 467–473. Працю Ньютона про флюксії 1671 року надрукували лише після його смерті — англійською 1736 року в перекладі Джона Колсона.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>СЕРЕДНЯ ШВИДКІСТЬ ЗМІНИ</h4><p>Різницеве відношення, кутовий коефіцієнт січної.</p></div>
+        <div><p>$x^2$ на $[1;\,3]$: $\dfrac{9 - 1}{2} = 4$</p></div></div>
+    <div class="b-rueck"><div><h4>МИТТЄВА ШВИДКІСТЬ ЗМІНИ</h4><p>Похідна в точці $f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$, кутовий коефіцієнт дотичної.</p></div>
+        <div><p>$5t^2$ при $t = 2$: $20 + 5h \to 20$</p></div></div>
+    <div class="b-rueck"><div><h4>ДОТИЧНА</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>$x^2$ при 1: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ПОХІДНА ФУНКЦІЯ</h4><p>Кожному $x$ ставимо у відповідність кутовий коефіцієнт.</p></div>
+        <div><p>$(x^2)' = 2x$, $(x^3)' = 3x^2$, $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>ГРАФІК f′</h4><p>Екстремуми $f$ → нулі $f'$; $f$ зростає ↔ $f' > 0$.</p></div>
+        <div><p>Кубічна з максимумом і мінімумом → парабола</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="5" data-ph="Швидкість зміни"><p class="b-q-text">Середня швидкість зміни функції $f(x) = x^2 + 1$ на $[1;\,4]$?</p><div class="b-sol"><p>$\dfrac{17 - 2}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="f′(1) ="><p class="b-q-text">Знайди $f'(1)$ для $f(x) = x^3$.</p><div class="b-sol"><p>$3 + 3h + h^2 \to 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Яка пряма дотикається до $y = x^2$ у точці $(1; 1)$?</p><div class="b-mc"><button>$y = x$</button><button>$y = 2x + 1$</button><button>$y = 2x - 1$</button></div><div class="b-sol"><p>Кутовий коефіцієнт 2, проходить через $(1; 1)$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="10" data-ph="м/с"><p class="b-q-text">Наскільки швидко піднімається м’яч $h(t) = 20t - 5t^2$ при $t = 1$?</p><div class="b-sol"><p>10 м/с</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="€ за штуку"><p class="b-q-text">Середня зміна витрат $K(x) = 0{,}5x^2 + 10$ між 10 і 20 штуками?</p><div class="b-sol"><p>15</p></div></div>
+            <div class="b-q" data-ans="-0,25" data-ph="f′(2) ="><p class="b-q-text">Знайди $f'(2)$ для $f(x) = \dfrac{1}{x}$.</p><div class="b-sol"><p>$-\dfrac{1}{4}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ШВИДКІСТЬ ЗМІНИ</span><span class="b-lab-what">Січна, дотична, метод h, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ableitungsfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПОХІДНА ФУНКЦІЯ</span><span class="b-lab-what">Похідна за означенням, графік f′, 20 вправ</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ ПОХІДНИХ</span><span class="b-lab-what">Досліджуй похідні</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>

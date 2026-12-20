@@ -26,6 +26,13 @@ window.BuchUK && BuchUK.add('analysis', {
         // Loch = виколота точка («дірка»), Annäherung = наближення
         'Annäherung, Schritt $k$': 'Наближення, крок $k$', 'Graph mit Annäherung an einen Grenzwert': 'Графік із наближенням до границі',
         'Annäherung:': 'Наближення:', 'Richtung': 'Напрям',
+        // sekante, ableitungsgraph (lb1-2): Sekante = січна, Tangente = дотична, Steigung = кутовий коефіцієнт, f′ = «f штрих»
+        'Abstand $h$ von $P$ zu $Q$': 'Відстань $h$ від $P$ до $Q$', 'Tangente zeigen': 'Показати дотичну', 'Tangente ausblenden': 'Сховати дотичну',
+        'Sekante durch P und Q nähert sich der Tangente': 'Січна через P і Q наближається до дотичної',
+        'Ganzen Graphen von f′ zeigen': 'Показати весь графік f′', 'Spur löschen': 'Стерти слід',
+        'Oben: f mit Tangente. Ziehe den Punkt P. Unten: Jede Tangentensteigung wird zu einem Punkt des Graphen von f′.':
+            'Угорі: f із дотичною. Тягни точку P. Унизу: кожен кутовий коефіцієнт дотичної стає точкою графіка f′.',
+        'Graph von f mit Tangente': 'Графік f із дотичною', 'Graph der Ableitung f Strich': 'Графік похідної f штрих',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -51,6 +58,10 @@ window.BuchUK && BuchUK.add('analysis', {
         ['Bei $x = 0$ ist $f$ nicht definiert. Die Werte kommen trotzdem beliebig nah an 1 heran.', 'При $x = 0$ функція $f$ не визначена. Проте значення як завгодно близько підходять до 1.'],
         ['Der Graph pendelt um die $x$-Achse, die Ausschläge werden immer kleiner.', 'Графік коливається навколо осі $x$, і розмах коливань стає дедалі меншим.'],
         ['Waagerechte Asymptote: $y = ', 'Горизонтальна асимптота: $y = '],
+        // sekante, ableitungsgraph (lb1-2)
+        ['$ mit $h = ', '$ при $h = '], ['Sekantensteigung (Differenzenquotient): $', 'Кутовий коефіцієнт січної (різницеве відношення): $'],
+        ['Tangentensteigung: $f', 'Кутовий коефіцієнт дотичної: $f'], ['· Für $h \\to 0$ wird aus der Sekante die Tangente.', '· При $h \\to 0$ січна стає дотичною.'],
+        ['· Mach $h$ kleiner.', '· Зменш $h$.'], ['$ · Steigung in $P', '$ · кутовий коефіцієнт у точці $P'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
