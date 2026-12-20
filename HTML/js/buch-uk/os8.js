@@ -24,6 +24,13 @@ window.BuchUK && BuchUK.add('os8', {
         'Menü': 'Комплексний обід', 'Vorspeise': 'Закуска', 'Hauptgericht': 'Основна страва', 'Nachtisch': 'Десерт', 'Menüs': 'варіантів обіду',
         'Outfit': 'Комплект одягу', 'T-Shirt': 'Футболка', 'Hose': 'Штани', 'Schuhe': 'Взуття', 'Outfits': 'комплектів',
         // book uk-4 mathe8-uk:
+        // termwertos8 (Term = вираз, Termwert = значення виразу, gleichwertig = тотожно рівні; the sentences with "Für $x = …$" are rules below)
+        'Termpaar': 'Пара виразів', 'Einsetzen: $x$': 'Підстав: $x$',
+        // flaecheos8 ('Term' as gy8, for a page without gy8)
+        'Term': 'Вираз', 'Darstellung': 'Подання', 'mit Zahlen': 'з числами', 'mit x': 'з x',
+        'Faktor $a$': 'Множник $a$', 'Länge $b$': 'Довжина $b$', 'Länge $c$': 'Довжина $c$',
+        'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)': 'Прямокутник висотою a, поділений на дві частини: a помножити на (b плюс c)',
+        'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)': 'Прямокутник висотою a, поділений на дві частини: a помножити на (b мінус c)',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -31,9 +38,24 @@ window.BuchUK && BuchUK.add('os8', {
         // titelbildos8 (a phrase: the label sits inside the svg tag)
         ['Titelbild: zwei sich schneidende Geraden, ein Kreiszylinder im Schrägbild, eine zentrische Streckung, ein Baumdiagramm und ein Kettenblatt',
             'Обкладинка: дві прямі, що перетинаються, циліндр на об’ємному рисунку, гомотетія, дерево ймовірностей і передня зірочка велосипеда'],
+        // termwertos8
+        ['In allen Zeilen derselbe Wert. Die Tabelle beweist es nicht, aber eine Umformung zeigt: Die Terme sind <b>gleichwertig</b>.',
+            'У всіх рядках те саме значення. Таблиця цього не доводить, але перетворення показує: вирази <b>тотожно рівні</b>.'],
+        // flaecheos8
+        ['Ausmultiplizieren: ', 'Розкриття дужок: '], ['Ausklammern, von rechts nach links gelesen: $', 'Винесення за дужки (читаємо справа наліво): $'],
+        ['Vom ganzen Rechteck $a \\cdot b$ wird der schraffierte Streifen $a \\cdot c$ abgezogen.', 'Від усього прямокутника $a \\cdot b$ віднімають заштриховану смужку $a \\cdot c$.'],
+        ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', 'Площа всього прямокутника дорівнює сумі площ двох його частин.'],
+        [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', ' Кожен доданок у дужках множать на множник $a$.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
         // book uk-4 mathe8-uk:
+        // termwertos8: "Für $x = …$ ist $3(x + 2) = …$" / "und $…$." on the second line, the verdict and "Dass sie in 3 Zeilen übereinstimmen, reicht nicht."
+        [/Für \$x = ([^$]+)\$ sind die Werte verschieden: Die Terme sind <b>nicht gleichwertig<\/b>\./g, 'При $x = $1$ значення різні: вирази <b>не є тотожно рівними</b>.'],
+        [/ Dass sie in (\d+) Zeilen? übereinstimmen, reicht nicht\./g, (m, n) => ' Того, що вони збігаються в ' + n + ' ' + BuchUK.plural(n, 'рядку', 'рядках', 'рядках') + ', недостатньо.'],
+        [/Für \$x = ([^$]+)\$ ist \$/g, 'При $x = $1$ маємо $'],
+        [/(<p style="margin:4px 0 0">)und \$/g, '$1і $'],
+        // flaecheos8: "Probe mit $x = 5$: $3 \cdot (5 + 2) = 21$ und $3 \cdot 5 + 6 = 21$."
+        [/Probe mit \$x = ([^$]+)\$: (\$[^$]+\$) und (\$[^$]+\$)\./g, 'Перевірка при $x = $1$: $2 і $3.'],
     ]
 });

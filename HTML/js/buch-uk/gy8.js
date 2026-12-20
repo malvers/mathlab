@@ -20,6 +20,8 @@ window.BuchUK && BuchUK.add('gy8', {
         'Rückwärts: ein Schritt': 'Назад: один крок', 'Alle Schritte': 'Усі кроки', 'Startzahl': 'Початкове число', 'Richtig!': 'Правильно!',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // termbaum8 (Term = вираз, Teilterm = частина виразу, Knoten = вузол; the sentences with the term in them are rules below)
+        'Term': 'Вираз', 'Wert für $x$': 'Значення $x$',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -33,6 +35,9 @@ window.BuchUK && BuchUK.add('gy8', {
             'Спробуй число в першій клітинці або обчислюй у зворотному порядку: кожну дію замінюють оберненою — додавання відніманням, множення діленням.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // termbaum8
+        ['Gerechnet wird von unten nach oben.', 'Обчислюють знизу вгору.'],
+        ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'Натисни на вузол — і його частина виразу засвітиться.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -48,6 +53,20 @@ window.BuchUK && BuchUK.add('gy8', {
         [/Rückwärts von \$([^$]*)\$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>/g, (m, e) => 'У зворотному порядку від $' + e + '$, оберненими діями: початкове число — <b>'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$." and the selected node
+        // (сума, різниця, добуток, частка, степінь; доданки, зменшуване і від’ємник, множники, ділене і дільник, основа і показник степеня)
+        [/Der Term \$([^$]*)\$ ist eine? <b>(Summe|Differenz|Produkt|Quotient|Potenz)<\/b>: Zuletzt wird (?:addiert|subtrahiert|multipliziert|dividiert|potenziert)\. /g,
+            (m, t, k) => 'Вираз $' + t + '$ — це <b>' + ({ Summe: 'сума', Differenz: 'різниця', Produkt: 'добуток', Quotient: 'частка', Potenz: 'степінь' })[k] +
+            '</b>: останньою виконують дію ' + ({ Summe: 'додавання', Differenz: 'віднімання', Produkt: 'множення', Quotient: 'ділення', Potenz: 'піднесення до степеня' })[k] + '. '],
+        [/(Summanden|Minuend und Subtrahend|Faktoren|Dividend und Divisor): \$([^$]*)\$ und \$([^$]*)\$\./g,
+            (m, p, a, b) => ({ 'Summanden': 'Доданки', 'Minuend und Subtrahend': 'Зменшуване і від’ємник', 'Faktoren': 'Множники', 'Dividend und Divisor': 'Ділене і дільник' })[p] + ': $' + a + '$ і $' + b + '$.'],
+        [/Basis \$([^$]*)\$, Exponent \$([^$]*)\$\./g, (m, a, b) => 'Основа $' + a + '$, показник степеня $' + b + '$.'],
+        [/Für \$x = ([^$]*)\$ hat er den Wert /g, (m, v) => 'При $x = ' + v + '$ його значення '],
+        [/Ausgewählt: der Teilterm \$([^$]*)\$, eine? (Summe|Differenz|Produkt|Quotient|Potenz) mit dem Wert \$([^$]*)\$\./g,
+            (m, t, k, v) => 'Вибрано частину виразу $' + t + '$: ' + ({ Summe: 'сума', Differenz: 'різниця', Produkt: 'добуток', Quotient: 'частка', Potenz: 'степінь' })[k] + ' зі значенням $' + v + '$.'],
+        [/Ausgewählt: die Variable \$x\$ mit dem Wert \$([^$]*)\$\./g, (m, v) => 'Вибрано змінну $x$ зі значенням $' + v + '$.'],
+        [/Ausgewählt: die Zahl \$([^$]*)\$\./g, (m, v) => 'Вибрано число $' + v + '$.'],
+        [/Rechenbaum des Terms ([^"<]*)/g, (m, t) => 'Дерево обчислення виразу ' + t],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
