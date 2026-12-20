@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 9 · Розділ 1.2 · Степеневі функції | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Цілі й раціональні показники, симетрія, нулі й точки розриву, асимптоти. Розділ 1.2 інтерактивного підручника Математика · Gymnasium 9: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1 · ВЕРЕСЕНЬ</p>
+            <h1>Степеневі функції</h1>
+            <p class="b-hero-lead">Площа квадрата зростає як $a^2$, об’єм куба — як $a^3$, а освітленість від лампи спадає як $\tfrac{1}{r^2}$.
+                За всім цим стоять <b>степеневі функції</b>. Ти познайомишся з їхніми графіками, визначатимеш <b>симетрію</b>, <b>область визначення</b> й <b>множину значень</b>
+                і знаходитимеш <b>нулі функції</b>, <b>точки розриву</b> й <b>асимптоти</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2","x^3","1/x"]' data-labels='["x²","x³","1/x"]' data-lat="[1.75,1.3,2]" data-x="-2.5,2.5" data-y="-3,3" data-pts="[[1,1],[-1,1],[-1,-1]]" data-h="240" data-aria="Графіки функцій x², x³ і 1/x"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>будувати ескізи графіків $f(x) = x^n$ для натуральних, від’ємних і дробових показників</li>
+                <li>за показником визначати <b>область визначення</b>, <b>множину значень</b> і <b>симетрію</b></li>
+                <li>висувати гіпотези за допомогою CAS і обґрунтовувати їх за формулою функції</li>
+                <li>знаходити <b>нулі функції</b>, <b>точки розриву</b>, горизонтальні й вертикальні <b>асимптоти</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="9" data-ph="f(−3) ="><p class="b-q-text">$f(x) = x^2$. Обчисли $f(-3)$.</p><div class="b-sol"><p>$(-3)^2 = 9$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Яка точка лежить на графіку $y = x^3$?</p><div class="b-mc"><button>$(2; 6)$</button><button>$(-2; 8)$</button><button>$(-2; -8)$</button></div><div class="b-sol"><p>$(-2)^3 = -8$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="Число"><p class="b-q-text">Обчисли $2^{-2}$.</p><div class="b-sol"><p>$\tfrac{1}{4} = 0{,}25$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Число"><p class="b-q-text">Обчисли $9^{\frac12}$.</p><div class="b-sol"><p>$\sqrt{9} = 3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">РОДИНА ГРАФІКІВ</div>
+            <div class="b-text"><p>Побудуйте в одній системі координат графіки $y = x$, $y = x^2$, $y = x^3$ і $y = x^4$ для $-1{,}5 \leq x \leq 1{,}5$.</p>
+                <ul><li>Через які точки проходять усі чотири графіки?</li><li>Що спільного мають графіки з парним показником, а що — з непарним?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ПРИЇХАТИ ШВИДШЕ</div>
+            <div class="b-text"><p>Щоб проїхати 120 км зі швидкістю $v$, потрібен час $t = \tfrac{120}{v}$ (у годинах, $v$ у км/год).</p>
+                <ul><li>Складіть таблицю значень для $v = 10, 20, 30, 60, 120, 240$. Що відбувається, якщо їхати вдвічі швидше?</li><li>Що відбувається для дуже малих і для дуже великих $v$?</li></ul></div>
+            <span class="b-pair">→ Пункти 2 і 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ГІПОТЕЗИ З CAS</div>
+            <div class="b-text"><p>Нехай ваша CAS побудує графіки $y = x^{\frac12}$, $y = x^{\frac13}$ і $y = x^{\frac32}$.</p>
+                <ul><li>Чому ліворуч від осі $y$ чогось бракує?</li><li>Де графіки лежать вище, а де нижче від прямої $y = x$? Сформулюйте гіпотезу.</li></ul></div>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СТЕПЕНІВ</span><span class="b-lab-what">Степеневі функції та функція «корінь»</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Натуральні показники" data-toc-k="1" data-toc-short="1 xⁿ">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Степеневі функції з натуральними показниками</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Квадрат зі стороною $a$ має площу $S(a) = a^2$, куб — об’єм $V(a) = a^3$.
+                Якщо подвоїти $a$, площа збільшиться вчетверо, а об’єм — у вісім разів. Обидві функції степеневі, лише з різними показниками.</p></div></div>
+            <div class="b-text"><p>Функцію $f(x) = x^n$ називають <b>степеневою функцією</b>. Від того, парне чи непарне $n$, залежить форма графіка:
+                для парного $n$ маємо $(-x)^n = x^n$, для непарного $(-x)^n = -x^n$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · $f(x) = x^n$, ДЕ $n \in \mathbb{N}$, $n \geq 1$</div>
+                <div class="b-text">
+                    <p>Область визначення $D(f) = \mathbb{R}$. Усі графіки проходять через точки $(0; 0)$ і $(1; 1)$.</p>
+                    <p><b>$n$ парне:</b> графік <b>симетричний відносно осі $y$</b>, $f(-x) = f(x)$, множина значень $E(f) = [0; +\infty)$, проходить через $(-1; 1)$.</p>
+                    <p><b>$n$ непарне:</b> графік <b>симетричний відносно початку координат</b>, $f(-x) = -f(x)$, множина значень $E(f) = \mathbb{R}$, проходить через $(-1; -1)$.</p>
+                    <p>Що більше $n$, то положистіше йде графік для $|x| < 1$ і то крутіше — для $|x| > 1$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Назви:</b> графік $y = x^2$ — це парабола (у німецьких підручниках «Normalparabel»), графіки $y = x^n$ з $n \geq 2$ називають параболами $n$-го степеня.
+                Область визначення в німецьких підручниках позначають $D$ («Definitionsbereich»), а множину значень — $W$ («Wertebereich»).</p>
+            <p class="b-note"><b>Як перевірити симетрію:</b> підстав $-x$. Якщо вийде $f(x)$, графік симетричний відносно осі $y$; якщо $-f(x)$ — відносно початку координат.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СТЕПЕНЕВІ ФУНКЦІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери показник. Кнопка «Показати споріднені» додає графіки з показником того самого виду. Білі точки спільні для всіх цих графіків.</p>
+        <div data-widget="potenzfunktion" data-n="3"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ЗНАЧЕННЯ Й СИМЕТРІЯ</div>
+            <div class="b-text"><p>Для $f(x) = x^4$ обчисли значення $f(-2)$ і $f(0{,}5)$ та обґрунтуй симетрію.</p></div>
+            <div class="b-sol"><p>$f(-2) = 16$, $f(0{,}5) = 0{,}0625 = \tfrac{1}{16}$.</p>
+                <p>$f(-x) = (-x)^4 = x^4 = f(x)$: <span class="b-res">симетричний відносно осі $y$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · У ЗВОРОТНОМУ НАПРЯМКУ</div>
+            <div class="b-text"><p>При якому $x$ функція $f(x) = x^3$ набуває значення $-64$? А при яких $x$ функція $g(x) = x^4$ набуває значення $81$?</p></div>
+            <div class="b-sol"><p>$x^3 = -64$: <span class="b-res">$x = -4$</span>. $x^4 = 81$: <span class="b-res">$x = \pm 3$</span>.</p>
+                <p>Для парного показника кожному додатному значенню відповідають два значення $x$, симетричні відносно осі $y$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи лежать точки на графіку $f(x) = x^5$? $A(2; 32)$, $B(-1; 1)$, $C\!\left(\tfrac12; \tfrac{1}{32}\right)$, $D(-2; -32)$</p></div>
+            <div class="b-sol"><p>$A$ — так, $B$ — ні ($(-1)^5 = -1$), $C$ — так, $D$ — так.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Для $y = x^6$ і $y = x^7$ вкажи множину значень, симетрію та спільні точки з графіком $y = x^2$.</p></div>
+            <div class="b-sol"><p>$x^6$: $y \geq 0$, симетричний відносно осі $y$, спільні точки $(-1; 1)$, $(0; 0)$, $(1; 1)$.
+                $x^7$: $\mathbb{R}$, симетричний відносно початку координат, спільні точки з $x^2$: $(0; 0)$ і $(1; 1)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Для яких $x$ виконується $x^4 < x^2$? Обґрунтуй за допомогою графіків.</p></div>
+            <div class="b-sol"><p>Для $0 < |x| < 1$, тобто $-1 < x < 1$ і $x \neq 0$. Там $x^2 < 1$ і $x^4 = x^2 \cdot x^2 < x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ребро куба потроїли. Як зміняться площа поверхні й об’єм? А якщо ребро збільшиться лише на 10 %?</p></div>
+            <div class="b-sol"><p>Площа поверхні $\cdot 9$, об’єм $\cdot 27$. При $+10\,\%$: $1{,}1^2 = 1{,}21$, тобто площа поверхні $+21\,\%$; $1{,}1^3 = 1{,}331$, тобто об’єм $+33{,}1\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи в загальному вигляді: для непарного $n$ маємо $(-x)^n = -x^n$. Виведи звідси, що графік симетричний відносно початку координат.</p></div>
+            <div class="b-sol"><p>$(-x)^n = (-1)^n x^n$, і $(-1)^n = -1$ для непарного $n$. Якщо точка $(x; y)$ лежить на графіку, то й точка $(-x; -y)$: це центральна симетрія відносно початку координат.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-8" data-ph="f(−2) ="><p class="b-q-text">$f(x) = x^3$. Обчисли $f(-2)$.</p><div class="b-sol"><p>$(-2)^3 = -8$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Яка множина значень функції $f(x) = x^4$?</p><div class="b-mc"><button>$y \geq 0$</button><button>$\mathbb{R}$</button><button>$y > 0$</button></div><div class="b-sol"><p>Показник парний, і значення $0^4 = 0$ функція набуває.</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Кількість"><p class="b-q-text">Скільки спільних точок мають графіки $y = x^2$ і $y = x^4$?</p><div class="b-sol"><p>$(-1; 1)$, $(0; 0)$ і $(1; 1)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Від’ємні й раціональні показники" data-toc-k="2" data-toc-short="2 Гіперболи">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">З CAS · 4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Від’ємні й раціональні показники</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Час у дорозі $t = \tfrac{120}{v} = 120 \cdot v^{-1}$ зменшується вдвічі, якщо їхати вдвічі швидше. Його графік — <b>гіпербола</b>:
+                для малих $v$ він дедалі ближче підходить до осі $t$, а для великих $v$ — до осі $v$, але ніколи їх не досягає.</p></div></div>
+            <div class="b-text"><p>Завдяки властивостям степенів із розділу 1.1 можна розглядати як функції й степені з від’ємними та дробовими показниками.
+                Із дробовим показником функція визначена лише для $x \geq 0$, бо корінь означений лише для невід’ємних чисел.</p>
+                <p>Якщо додати степеневі функції з натуральними показниками, можливо, з множниками перед ними, отримаємо <b>многочлен</b>, наприклад $2x^3 - x + 4$.
+                    Найбільший показник називають <b>степенем</b> многочлена. Многочлени ще називають цілими раціональними функціями.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВІД’ЄМНІ Й РАЦІОНАЛЬНІ ПОКАЗНИКИ</div>
+                <div class="b-text">
+                    <p>$f(x) = x^{-n} = \dfrac{1}{x^n}$ ($n \in \mathbb{N}$): $D(f) = \mathbb{R} \setminus \{0\}$, графік — <b>гіпербола</b>, що проходить через $(1; 1)$.</p>
+                    <p>$n$ парне: симетрія відносно осі $y$, $E(f) = (0; +\infty)$ · $n$ непарне: симетрія відносно початку координат, $E(f) = \mathbb{R} \setminus \{0\}$.</p>
+                    <p>$f(x) = x^{\frac{p}{q}} = \sqrt[q]{x^p}$: визначена для $x \geq 0$ (з від’ємним показником — для $x > 0$), симетрії немає, проходить через $(1; 1)$.</p>
+                    <p>$y = x^{\frac12} = \sqrt{x}$ для $x \geq 0$ — обернена функція до $y = x^2$: її графік — права вітка параболи, відображена відносно прямої $y = x$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Хто вище?</b> Для $0 < x < 1$ більший степінь із <b>меншим</b> показником: $0{,}25^{\frac12} = 0{,}5$, але $0{,}25^2 = 0{,}0625$. Для $x > 1$ навпаки.</p>
+            <p class="b-note"><b>У CAS</b> вводять $x^{(1/3)}$ з дужками. Без дужок калькулятор обчислить $\tfrac{x^1}{3}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВІД ГІПЕРБОЛИ ДО КОРЕНЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Порівняй $x^{-1}$ з $x^{-2}$, а $x^{\frac12}$ — з $x^{\frac13}$ і $x^{\frac32}$. Для від’ємних показників рисунок показує асимптоти червоним.</p>
+        <div data-widget="potenzfunktion" data-n="-2"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ГІПЕРБОЛА</div>
+            <div class="b-text"><p>Для $f(x) = x^{-2}$ обчисли значення $f(0{,}5)$, $f(-2)$ і $f(10)$. Що ти помічаєш?</p></div>
+            <div class="b-sol"><p>$f(0{,}5) = \tfrac{1}{0{,}25} = 4$, $f(-2) = \tfrac14$, $f(10) = \tfrac{1}{100}$.</p>
+                <p>Поблизу $0$ значення стають дуже великими, для великих $|x|$ — дуже малими, і вони <span class="b-res">завжди додатні</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ДРОБОВІ ПОКАЗНИКИ</div>
+            <div class="b-text"><p>Обчисли $f(4)$ для $f(x) = x^{\frac32}$ і $g(9)$ для $g(x) = x^{-\frac12}$.</p></div>
+            <div class="b-sol"><p>$4^{\frac32} = \left(\sqrt{4}\right)^3 = 8$ &nbsp; · &nbsp; $9^{-\frac12} = \dfrac{1}{\sqrt{9}} = \dfrac{1}{3}$</p>
+                <p><span class="b-res">$f(4) = 8$, $g(9) = \tfrac13$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши у вигляді степеня й укажи область визначення: а) $\dfrac{1}{x^3}$ &nbsp; б) $\sqrt{x}$ &nbsp; в) $\dfrac{1}{\sqrt{x}}$ &nbsp; г) $\sqrt[3]{x^2}$</p></div>
+            <div class="b-sol"><p>а) $x^{-3}$, $\mathbb{R} \setminus \{0\}$ &nbsp; б) $x^{\frac12}$, $x \geq 0$ &nbsp; в) $x^{-\frac12}$, $x > 0$ &nbsp; г) $x^{\frac23}$, $x \geq 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли $f(4)$ для а) $f(x) = x^{\frac12}$ &nbsp; б) $f(x) = x^{-1}$ &nbsp; в) $f(x) = x^{\frac32}$ &nbsp; г) $f(x) = x^{-2}$</p></div>
+            <div class="b-sol"><p>а) $2$ &nbsp; б) $\tfrac14$ &nbsp; в) $8$ &nbsp; г) $\tfrac{1}{16}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Заповни для $t(v) = \tfrac{120}{v}$ таблицю для $v = 30, 60, 90, 120$ км/год. Скільки часу можна заощадити, якщо їхати 120 км/год замість 90 км/год?</p></div>
+            <div class="b-sol"><p>$t = 4$; $2$; $1\tfrac13$; $1$ година. Від 90 до 120 км/год заощаджуємо $\tfrac13$ год, тобто 20 хвилин. А від 30 до 60 км/год — аж 2 години.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> Для яких $x$ графік $y = x^{\frac13}$ лежить вище від графіка $y = x^{\frac12}$? Перевір свою гіпотезу для $x = 0{,}064$ і $x = 64$.</p></div>
+            <div class="b-sol"><p>Для $0 < x < 1$. $0{,}064^{\frac13} = 0{,}4$ і $0{,}064^{\frac12} \approx 0{,}25$. А от $64^{\frac13} = 4 < 8 = 64^{\frac12}$. Обидва графіки перетинаються в точках $(0; 0)$ і $(1; 1)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Чи є $f(x) = 3x^4 - 2x + 1$ степеневою функцією? Многочленом? Якого він степеня? А чи є $g(x) = x + \tfrac{1}{x}$ многочленом?</p></div>
+            <div class="b-sol"><p>$f$ не є степеневою функцією (це сума), але це <span class="b-res">многочлен четвертого степеня</span>. $g$ не є многочленом, бо $\tfrac1x = x^{-1}$ має від’ємний показник.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="f(0,5) ="><p class="b-q-text">$f(x) = x^{-2}$. Обчисли $f(0{,}5)$.</p><div class="b-sol"><p>$\tfrac{1}{0{,}25} = 4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яка область визначення функції $f(x) = x^{\frac12}$?</p><div class="b-mc"><button>$\mathbb{R}$</button><button>$x \geq 0$</button><button>$x > 0$</button></div><div class="b-sol"><p>$x^{\frac12} = \sqrt{x}$, а $\sqrt{0} = 0$ допустимо.</p></div></div>
+        <div class="b-q" data-ans="27" data-ph="f(9) ="><p class="b-q-text">$f(x) = x^{\frac32}$. Обчисли $f(9)$.</p><div class="b-sol"><p>$\left(\sqrt{9}\right)^3 = 27$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Нулі, точки розриву, асимптоти" data-toc-k="3" data-toc-short="3 Асимптоти">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Нулі функції, точки розриву й асимптоти</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо зсунути гіперболу $y = \tfrac{1}{x^2}$ на 4 вниз, отримаємо $f(x) = \tfrac{1}{x^2} - 4$.
+                Поблизу $x = 0$ графік необмежено зростає, а для великих $|x|$ він тулиться до прямої $y = -4$.
+                І він перетинає вісь $x$ там, де $\tfrac{1}{x^2} = 4$, тобто при $x = \pm\tfrac12$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ХАРАКТЕРНІ ТОЧКИ Й ЛІНІЇ</div>
+                <div class="b-text">
+                    <p><b>Нуль функції:</b> таке значення $x_0$, що $f(x_0) = 0$. Там графік перетинає вісь $x$ або дотикається до неї в точці $(x_0; 0)$.
+                        <b>Точка перетину з віссю $y$</b> $(0; f(0))$ існує лише тоді, коли $0$ належить області визначення.</p>
+                    <p><b>Точка розриву</b> (нім. Polstelle): таке значення $x_p$, яке не належить області визначення і поблизу якого значення функції за модулем необмежено зростають.
+                        Пряма $x = x_p$ — <b>вертикальна асимптота</b>. Якщо графік там змінює знак, кажуть про точку розриву зі зміною знака.</p>
+                    <p><b>Горизонтальна асимптота:</b> пряма $y = c$, до якої графік як завгодно близько наближається при $x \to +\infty$ або $x \to -\infty$.</p>
+                    <p><b>Локальний екстремум:</b> точка максимуму (мінімуму), значення функції в якій більше (менше), ніж усі значення поблизу неї.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Читай так:</b> $x \to +\infty$ означає «$x$ прямує до плюс нескінченності», тобто $x$ стає дедалі більшим.</p>
+            <p class="b-note"><b>З CAS:</b> нулі — командою <i>zeros</i> або <i>solve</i>, екстремуми на графіку — функціями «Minimum» і «Maximum». Завжди звіряй із графіком, чи підходить результат.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · $f(x) = \tfrac{1}{x^2} - 4$</div>
+        <p class="b-help" style="margin:0 0 12px">Нулі в точках $\pm\tfrac12$, точка розриву без зміни знака в $0$ (вертикальна асимптота — вісь $y$), горизонтальна асимптота $y = -4$.</p>
+        <div data-widget="graph" data-fns='["1/x^2-4","-4"]' data-labels='["f","y = −4"]' data-lat="[1.3,2.4]" data-x="-3,3" data-y="-5.5,4" data-pts="[[-0.5,0],[0.5,0]]" data-h="300" data-aria="Графік функції 1/x² − 4 з горизонтальною асимптотою"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · БЕЗ ТОЧКИ РОЗРИВУ</div>
+            <div class="b-text"><p>Дослідь функцію $f(x) = x^3 - 8$: нулі, точка перетину з віссю $y$, точки розриву й асимптоти.</p></div>
+            <div class="b-sol"><p>$x^3 = 8 \Rightarrow x = 2$. $f(0) = -8$. $D(f) = \mathbb{R}$, тому немає ні точки розриву, ні асимптоти.</p>
+                <p><span class="b-res">Нуль $2$, точка перетину $(0; -8)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · З ТОЧКОЮ РОЗРИВУ</div>
+            <div class="b-text"><p>Дослідь функцію $f(x) = \tfrac{1}{x} - 2$.</p></div>
+            <div class="b-sol"><p>$\tfrac1x = 2 \Rightarrow x = \tfrac12$. $0 \notin D(f)$, точки перетину з віссю $y$ немає.</p>
+                <p><span class="b-res">Нуль $\tfrac12$, точка розриву $0$ зі зміною знака, асимптоти $x = 0$ і $y = -2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди нулі функції й точку перетину з віссю $y$: а) $x^2 - 9$ &nbsp; б) $x^3 + 1$ &nbsp; в) $x^4 - 16$ &nbsp; г) $2\sqrt{x} - 6$</p></div>
+            <div class="b-sol"><p>а) $\pm 3$, $(0; -9)$ &nbsp; б) $-1$, $(0; 1)$ &nbsp; в) $\pm 2$, $(0; -16)$ &nbsp; г) $\sqrt{x} = 3$, отже, $9$; $(0; -6)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Укажи точку розриву й асимптоти: а) $\tfrac{1}{x}$ &nbsp; б) $\tfrac{1}{x^2} + 1$ &nbsp; в) $\tfrac{1}{x^3} - 2$</p></div>
+            <div class="b-sol"><p>а) $0$ зі зміною знака; $x = 0$, $y = 0$ &nbsp; б) $0$ без зміни знака; $x = 0$, $y = 1$ &nbsp; в) $0$ зі зміною знака; $x = 0$, $y = -2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Побудуй ескіз графіка $f(x) = \tfrac{1}{x^2} - 1$ з асимптотами й нулями. Для яких $x$ виконується $f(x) > 0$?</p></div>
+            <div class="b-sol"><p>Нулі $\pm 1$, асимптоти $x = 0$ і $y = -1$. $f(x) > 0$ для $-1 < x < 1$, $x \neq 0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> Побудуй графік $f(x) = x^4 - 2x^2$ і знайди за ним нулі й локальні екстремуми. Підтвердь нулі, винісши спільний множник за дужки.</p></div>
+            <div class="b-sol"><p>$x^2(x^2 - 2) = 0$: нулі $0$ і $\pm\sqrt{2} \approx \pm 1{,}41$. Точки мінімуму $(\pm 1; -1)$, точка максимуму $(0; 0)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Наведи приклад функції з точкою розриву без зміни знака в $x = 0$ і горизонтальною асимптотою $y = 3$, яка а) не має нулів, б) має два нулі.</p></div>
+            <div class="b-sol"><p>а) $f(x) = \tfrac{1}{x^2} + 3$ &nbsp; б) $f(x) = -\tfrac{1}{x^2} + 3$ з нулями $\pm\tfrac{1}{\sqrt3} \approx \pm 0{,}58$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Де нуль функції $f(x) = x^3 - 27$?</p><div class="b-sol"><p>$x^3 = 27$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">Яка горизонтальна асимптота графіка $f(x) = \tfrac{1}{x^2} - 4$? Укажи $c$ у рівнянні $y = c$.</p><div class="b-sol"><p>$y = -4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яка точка розриву функції $f(x) = \tfrac{1}{x^2}$?</p><div class="b-mc"><button>$0$ зі зміною знака</button><button>$0$ без зміни знака</button><button>немає</button></div><div class="b-sol"><p>Ліворуч і праворуч від $0$ значення додатні.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Які графіки симетричні відносно осі $y$, які — відносно початку координат, а які не мають жодної з цих симетрій? $x^6$, $x^{-3}$, $x^{\frac12}$, $x^7$, $x^{-4}$</p></div>
+            <div class="b-sol"><p>Відносно осі $y$: $x^6$, $x^{-4}$. Відносно початку координат: $x^{-3}$, $x^7$. Жодної: $x^{\frac12}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Освітленість від лампи зменшується обернено пропорційно квадрату відстані: $E(r) = 400 \cdot r^{-2}$ ($E$ у люксах, $r$ у м). Обчисли $E$ для 2 м і 4 м. На якій відстані $E = 16$ лк?</p></div>
+            <div class="b-sol"><p>$E(2) = 100$ лк, $E(4) = 25$ лк. $400 \cdot r^{-2} = 16 \Rightarrow r^2 = 25 \Rightarrow$ <span class="b-res">$r = 5$ м</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> розв’яжи а) $x^{-2} = 16$ &nbsp; б) $x^{\frac32} = 27$ &nbsp; в) $x^{-3} = -\tfrac18$</p></div>
+            <div class="b-sol"><p>а) $x^2 = \tfrac{1}{16}$, $x = \pm\tfrac14$ &nbsp; б) $x = 27^{\frac23} = 9$ &nbsp; в) $x^3 = -8$, $x = -2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У яких точках перетинаються графіки $y = x^n$ і $y = x^m$ для натуральних чисел $n > m \geq 1$? Розглянь окремо випадки, коли $n - m$ парне і коли непарне.</p></div>
+            <div class="b-sol"><p>$x^n = x^m \Leftrightarrow x^m\,(x^{n-m} - 1) = 0$: завжди $(0; 0)$ і $(1; 1)$. Якщо $n - m$ парне, то ще й $x = -1$, тобто $\left(-1; (-1)^m\right)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: чому не буває велетнів" data-toc-k="Е" data-toc-short="Велетні">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">БІОЛОГІЯ Й ІСТОРІЯ</span></div>
+    <h2>Чому не буває велетнів</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Велетень, удесятеро більший за людину й побудований у тих самих пропорціях: якими міцними мали б бути його кістки? Його вага зростає разом з об’ємом,
+                тобто в $10^3 = 1000$ разів. Але міцність кістки залежить від площі її поперечного перерізу, а вона зростає лише в $10^2 = 100$ разів.
+                Кожен квадратний сантиметр кістки мав би витримувати вдесятеро більше. Велетень зламав би собі ноги на першому ж кроці.</p>
+            <p>Галілео Галілей описав цей <b>закон квадрата й куба</b> 1638 року: великим тваринам потрібні непропорційно товсті кістки.
+                Тому нога слона виглядає зовсім інакше, ніж нога газелі. І тому мурахи можуть нести вантаж, у багато разів важчий за них самих.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> Galileo Galilei: Discorsi e dimostrazioni matematiche intorno a due nuove scienze, Лейден 1638, день другий.
+            J. B. S. Haldane: On Being the Right Size. Harper's Magazine, березень 1926.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ПАРНИЙ ПОКАЗНИК</h4><p>Симетрія відносно осі $y$, графік проходить через $(-1; 1)$ і $(1; 1)$.</p></div>
+        <div><p>$x^4$: $E(f) = [0; +\infty)$ · $x^{-2}$: $E(f) = (0; +\infty)$</p></div></div>
+    <div class="b-rueck"><div><h4>НЕПАРНИЙ ПОКАЗНИК</h4><p>Симетрія відносно початку координат, графік проходить через $(-1; -1)$ і $(1; 1)$.</p></div>
+        <div><p>$x^3$: $E(f) = \mathbb{R}$ · $x^{-1}$: $E(f) = \mathbb{R} \setminus \{0\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ДРОБОВИЙ ПОКАЗНИК</h4><p>Визначена лише для $x \geq 0$, симетрії немає.</p></div>
+        <div><p>$x^{\frac12} = \sqrt{x}$, $4^{\frac32} = 8$</p></div></div>
+    <div class="b-rueck"><div><h4>НУЛІ ФУНКЦІЇ</h4><p>Розв’язати $f(x) = 0$. Точка перетину з віссю $y$: $(0; f(0))$.</p></div>
+        <div><p>$x^3 - 8 = 0 \Rightarrow x = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>ТОЧКИ РОЗРИВУ Й АСИМПТОТИ</h4><p>Вертикальна асимптота — у точці розриву, горизонтальна асимптота — при $x \to \pm\infty$.</p></div>
+        <div><p>$\tfrac1x - 2$: $x = 0$, $y = -2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="4" data-ph="f(0,25) ="><p class="b-q-text">$f(x) = x^{-1}$. Обчисли $f(0{,}25)$.</p><div class="b-sol"><p>$\tfrac{1}{0{,}25} = 4$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Який додатний нуль функції $f(x) = x^4 - 81$?</p><div class="b-sol"><p>$x^4 = 81$, $x = \pm 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Яку симетрію має графік функції $f(x) = x^5$?</p><div class="b-mc"><button>відносно осі $y$</button><button>відносно початку координат</button><button>жодної</button></div><div class="b-sol"><p>Показник непарний: $f(-x) = -f(x)$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З CAS</div>
+            <div class="b-q" data-ans="4,64" data-tol="0.01" data-ph="x ="><p class="b-q-text">Розв’яжи рівняння $x^{1{,}5} = 10$ з точністю до сотих.</p><div class="b-sol"><p>$x = 10^{\frac23} \approx 4{,}64$</p></div></div>
+            <div class="b-q" data-ans="44,4" data-tol="0.1" data-ph="лк"><p class="b-q-text">$E(r) = 400 \cdot r^{-2}$. Яка освітленість на відстані 3 м?</p><div class="b-sol"><p>$\tfrac{400}{9} \approx 44{,}4$ лк</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="y ="><p class="b-q-text">Яку ординату $y$ мають точки мінімуму функції $f(x) = x^4 - 2x^2$?</p><div class="b-sol"><p>$f(\pm 1) = 1 - 2 = -1$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СТЕПЕНІВ</span><span class="b-lab-what">Порівняння степеневих функцій і функції «корінь»</span></span></a>
+        <a class="b-lab" data-lab="coordinatensystemtester" href="../../coordinatensystemtester.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СИСТЕМА КООРДИНАТ</span><span class="b-lab-what">Тягни осі, масштабуй, читай графіки</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 9 клас · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+</body>
+</html>
