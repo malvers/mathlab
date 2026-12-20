@@ -15,11 +15,22 @@
 window.BuchUK && BuchUK.add('os8', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
+        // the materials of zylinderos8 (RHO), the three examples of tarifos8 (TARIFE: Handy = мобільний зв’язок, Carsharing = каршеринг)
+        // and of zaehlenos8 (ZAEHL: Zahlenschloss = кодовий замок, Ring = диск, Menü = комплексний обід, Outfit = комплект одягу)
+        'Holz': 'Деревина', 'Aluminium': 'Алюміній', 'Stahl': 'Сталь',
+        'Handy': 'Мобільний зв’язок', 'Minuten': 'хвилини', '€ pro Minute': '€ за хвилину', 'Strom': 'Електроенергія', 'kWh im Jahr': 'кВт·год на рік',
+        '€ pro kWh': '€ за кВт·год', 'Carsharing': 'Каршеринг', 'Kilometer': 'кілометри', '€ pro km': '€ за км',
+        'Zahlenschloss': 'Кодовий замок', '1. Ring': '1-й диск', '2. Ring': '2-й диск', '3. Ring': '3-й диск', 'Kombinationen': 'комбінацій',
+        'Menü': 'Комплексний обід', 'Vorspeise': 'Закуска', 'Hauptgericht': 'Основна страва', 'Nachtisch': 'Десерт', 'Menüs': 'варіантів обіду',
+        'Outfit': 'Комплект одягу', 'T-Shirt': 'Футболка', 'Hose': 'Штани', 'Schuhe': 'Взуття', 'Outfits': 'комплектів',
         // book uk-4 mathe8-uk:
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
         // book uk-4 mathe8-uk:
+        // titelbildos8 (a phrase: the label sits inside the svg tag)
+        ['Titelbild: zwei sich schneidende Geraden, ein Kreiszylinder im Schrägbild, eine zentrische Streckung, ein Baumdiagramm und ein Kettenblatt',
+            'Обкладинка: дві прямі, що перетинаються, циліндр на об’ємному рисунку, гомотетія, дерево ймовірностей і передня зірочка велосипеда'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
