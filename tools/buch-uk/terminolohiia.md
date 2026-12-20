@@ -808,3 +808,62 @@ Gymnasium 8 added:
 | Krug, Händeschütteln | глек, рукостискання |
 | strukturgleich, Monte-Carlo-Methode, Pseudozufall | структурно рівноцінний, метод Монте-Карло, псевдовипадковість |
 | Ziegenproblem, Moderator, Sammelalbum, Tüte | задача про кіз, ведучий, альбом із наліпками, пакетик |
+
+## uk-11 mathegy9-uk
+
+Book uk-11 (GY 9, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5 and uk-6 above; what Gymnasium 9 added:
+
+- **Start page:** GY 9 ≈ 9 клас; the chip «CAS» stays, explained once («система комп’ютерної алгебри», англ. computer algebra system);
+  the Wahlbereich is «В» (wb) as in mathegy5-uk/mathegy6-uk; round 2 «З CAS», «З КАЛЬКУЛЯТОРОМ», «З ЕЛЕКТРОННОЮ ТАБЛИЦЕЮ».
+- **Roots:** Radizieren = добування кореня, $\sqrt[n]{a}$ = (арифметичний) корінь $n$-го степеня, kubische Wurzel = кубічний корінь;
+  Wurzelgleichung = ірраціональне рівняння, Scheinlösung = сторонній корінь, Definitionsmenge = область допустимих значень;
+  Permanenzprinzip = принцип перманентності. $L = \{11\}$ → «Відповідь: 11.», $L = \{\,\}$ → «коренів немає» (the German $L = \{\,\}$ named once in lb1-1).
+- **Functions:** $D(f)$, $E(f)$ in the text with intervals $[0; +\infty)$ (German $D$, $W$ named once in lb1-2); the widget potenzfunktion keeps
+  «Множина значень $y \geq 0$». Polstelle = точка розриву (зі зміною / без зміни знака; «Polstelle» named once), Polynom = многочлен, Grad = степінь.
+- **Parameters / parabolas:** strecken / stauchen / verschieben / spiegeln = розтягувати / стискати / зсувати / відображати; the widget
+  sentence «Графік відображено …, розтягнуто …, зсунуто на 3 ліворуч» uses impersonal forms (no gender agreement). The forms keep the widget's
+  $a$, $d$, $e$: Scheitelpunktform $a(x - d)^2 + e$ = запис через вершину, Normalform $x^2 + px + q$ = зведений вигляд, allgemeine Form = загальний
+  вигляд (the widget parabel's «Normalform» for $ax^2 + bx + c$ is shown as «Загальний вигляд», as the help text says); the Ukrainian $y = a(x - m)^2 + n$
+  named once (lb1-3).
+- **Quadratic equations:** the German $D = (p/2)^2 - q$ stays (as uk-5), lb1-4 says once that Ukrainian books call $b^2 - 4ac$ the discriminant
+  ($p^2 - 4q = 4D$); «має корінь» (= at least one) vs «має рівно один корінь» for the German «eine» / «genau eine Lösung».
+  Extremwertaufgabe = задача на найбільше й найменше значення, Zielgröße = цільова величина, Nebenbedingung = додаткова умова.
+  The area of the Pferch keeps the widget's letter $A$ in lb1-4 (said once); everywhere else S.
+- **Circle:** довжина кола $C$, площа круга $S$, дуга $l$, сектор $S$ (German $u$, $A$, $b$ named once in lb2), also in the widget kreisteil by phrases;
+  cylinder/cone/sphere $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$, sphere $S = 4\pi r^2$ (German $G$, $M$, $O$ named once), also in koerper.
+- **Pythagoras group:** Höhensatz / Kathetensatz = теорема про висоту / теорема про катет (widget «Про висоту», «Про катет»), Hypotenusenabschnitte
+  $p$, $q$ = проєкції катетів на гіпотенузу (Ukrainian $a_c$, $b_c$ named once); indirekter Beweis = доведення від супротивного, Umkehrung = обернена
+  теорема, «genau dann, wenn» = «тоді й лише тоді, коли»; Satzgruppe des Pythagoras named once.
+- **Statistics:** Varianz = дисперсія $s^2$, Standardabweichung = середнє квадратичне (стандартне) відхилення $s$, Spannweite = розмах $R$, Klasse
+  (Histogramm) = інтервал (групування), Nominal-/Ordinal-/metrische Skala = номінальна / порядкова / кількісна (метрична) шкала,
+  Prozentpunkte = відсоткові пункти, Kelvin = К; the towns of the widget streuung keep the Latin A, B (its slider label by a rule, because
+  spannweiteos9 of uk-5 has the same German label for its group Б). Spreadsheet functions: the German Excel names with the English ones in brackets.
+
+| German | Ukrainian |
+|---|---|
+| Potenzieren, Radizieren, Potenzwert | піднесення до степеня, добування кореня, значення степеня |
+| Wurzelgleichung, Scheinlösung, Probe | ірраціональне рівняння, сторонній корінь, перевірка |
+| Potenzfunktion, Parabel n-ter Ordnung, Hyperbel | степенева функція, парабола $n$-го степеня, гіпербола |
+| Polstelle (mit / ohne Vorzeichenwechsel), Asymptote | точка розриву (зі зміною / без зміни знака), асимптота |
+| Grundfunktion, Symmetriepunkt | базова функція, центр симетрії |
+| Kettenlinie | ланцюгова лінія |
+| Lösungsformel, Fallunterscheidung, Nullproduktsatz | формула коренів, розгляд випадків, умова рівності добутку нулю |
+| Zahlglied, x-Glied | вільний член, член з $x$ |
+| Pferch, Mauer, Einnahmen | загін, стіна, виручка |
+| Kreisbogen, Kreisausschnitt, Kreisring, Mittelpunktswinkel | дуга кола, круговий сектор, кільце, центральний кут |
+| Unterlegscheibe, Rasensprenger | шайба, дощувач |
+| Höhensatz, Kathetensatz, Hypotenusenabschnitt | теорема про висоту, теорема про катет, проєкція катета на гіпотенузу |
+| Raumdiagonale, Sehne, Lot | діагональ (паралелепіпеда), хорда, перпендикуляр |
+| Ankathete, Gegenkathete, Gradmaß, Umkehrtaste | прилеглий катет, протилежний катет, градусна міра, обернена клавіша |
+| Steigungswinkel, Höhenwinkel, Gleitpfad, Standlinie | кут підйому, кут піднесення, глісада, базис |
+| regelmäßiges n-Eck, Umkreisradius, Grenzwert | правильний $n$-кутник, радіус описаного кола, границя |
+| Seitenhöhe, Seitenkante, Mantellinie | апофема, бічне ребро, твірна |
+| Landvermessung, Messrad, Winkelmesser | вимірювання на місцевості, мірне колесо, кутомір |
+| Modalwert, Median, Spannweite, Varianz, Standardabweichung | мода, медіана, розмах, дисперсія, середнє квадратичне відхилення |
+| Klasse (Histogramm), Klassenbreite | інтервал, ширина інтервалу |
+| Prozentpunkt, Bezugsgröße | відсотковий пункт, база порівняння |
+| Tabellenkalkulation, nach unten ziehen, absoluter Bezug | електронна таблиця, протягнути вниз, абсолютне посилання |
+| Kaltmiete, Nebenkosten, WG-Zimmer, Mietspiegel | орендна плата без комунальних, комунальні платежі, кімната в спільній квартирі, довідник орендних цін (German words named once) |
+| Rechenuhr, Staffelwalze | лічильний годинник, ступінчастий валик |
+| goldener Schnitt, goldene Zahl, goldenes Rechteck / Dreieck | золотий переріз, золоте число, золотий прямокутник / трикутник |
+| äußere Teilung, Pentagramm, Drittel-Regel | зовнішній поділ, пентаграма, правило третин |

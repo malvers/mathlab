@@ -15,19 +15,45 @@
 window.BuchUK && BuchUK.add('zahlen', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs zahlen/*)
+        // schaltung (the circuits are helpers of the module: CIRCUITS); Wechselschaltung = схема з прохідними вимикачами (сходова клітка)
+        'Reihe (UND)': 'Послідовне (І)', 'Parallel (ODER)': 'Паралельне (АБО)', 'Wechselschaltung': 'Прохідні вимикачі',
+        'Die Lampe leuchtet nur, wenn <b>beide</b> Schalter geschlossen sind.': 'Лампа світить лише тоді, коли <b>обидва</b> вимикачі замкнені.',
+        'Die Lampe leuchtet, wenn <b>mindestens einer</b> der Schalter geschlossen ist.': 'Лампа світить, коли замкнений <b>хоча б один</b> вимикач.',
+        'Treppenhaus: Jeder der beiden Schalter kann die Lampe ein- und ausschalten. Sie leuchtet, wenn beide Schalter <b>gleich</b> stehen.': 'Сходова клітка: кожен із двох вимикачів може вмикати й вимикати лампу. Вона світить, коли обидва вимикачі стоять <b>однаково</b>.',
         // book uk-11 mathegy9-uk:
+        // zahlenbereiche (числові множини; the answers by the rules below)
+        'Kleinster Bereich:': 'Найменша множина:', 'Nächste Zahl': 'Наступне число', 'DIE ZAHL': 'ЧИСЛО', 'Richtig!': 'Правильно!',
+        'In welchen <b>kleinsten</b> Zahlenbereich gehört sie? Tippe auf einen Knopf oder ins Bild.': 'До якої <b>найменшої</b> числової множини воно належить? Натисни кнопку або торкнися рисунка.',
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs zahlen/*)
+        // zahlenbereiche: why a number belongs to its set (helpers NUMS, SET_NAME)
+        ['eine natürliche Zahl', 'натуральне число'], ['eine negative ganze Zahl', 'від’ємне ціле число'],
+        ['ein Bruch, der keine ganze Zahl ist', 'дріб, який не є цілим числом'], ['periodisch: ', 'періодичний дріб: '],
+        ['$ ist irrational: nicht abbrechend und nicht periodisch', '$ — ірраціональне число: нескінченний неперіодичний дріб'],
+        ['$ ist irrational', '$ — ірраціональне число'],
+        ['nicht abbrechend und nicht periodisch, also irrational', 'нескінченний неперіодичний дріб, отже, ірраціональне число'],
+        ['$5$ ist keine Quadratzahl, also ist $\\sqrt{5}$ irrational', '$5$ не є квадратом натурального числа, тому $\\sqrt{5}$ — ірраціональне число'],
+        ['der Betrag: ', 'модуль: '],
+        ['natürliche Zahlen', 'натуральні числа'], ['ganze Zahlen', 'цілі числа'], ['rationale Zahlen', 'раціональні числа'], ['reelle Zahlen', 'дійсні числа'],
         // book uk-11 mathegy9-uk:
+        // zahlenbereiche: the aria-label of the svg (a phrase), the pieces of the answers
+        ['Zahlenbereiche als ineinander liegende Mengen: N in Z in Q in R', 'Числові множини, вкладені одна в одну: N у Z, Z у Q, Q у R'],
+        ['. Damit liegt sie auch in jedem größeren Bereich.', '. Отже, воно належить і кожній більшій множині.'],
+        ['. Tipp: ', '. Підказка: '], ['Lässt sie sich als Bruch schreiben?', 'Чи можна записати його у вигляді дробу?'], ['Rechne sie zuerst aus.', 'Спочатку обчисли його.'],
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs zahlen/*)
         // book uk-11 mathegy9-uk:
+        // zahlenbereiche: "Richtig: 3 von 5" and the Ukrainian word order of the answers (die Zahl → «число», neuter)
+        [/Richtig: (\d+) von (\d+)/g, 'Правильно: $1 із $2'],
+        [/\$ liegt in \$(\\mathbb\{[NZQR]\})\$: /g, (m, k) => '$ належить множині $' + k + '$: '],
+        [/Sie liegt zwar in \$(\\mathbb\{[NZQR]\})\$, aber es gibt einen <b>kleineren<\/b> Bereich\./g, (m, k) => 'Воно справді належить множині $' + k + '$, але є <b>менша</b> множина.'],
+        [/^Nein, \$(.+?)\$ gehört nicht zu den (natürliche|ganze|rationale|reelle) Zahlen\./, (m, x, k) => 'Ні, $' + x + '$ не є ' + { 'natürliche': 'натуральним', 'ganze': 'цілим', 'rationale': 'раціональним', 'reelle': 'дійсним' }[k] + ' числом.'],
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
     ]

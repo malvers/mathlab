@@ -66,6 +66,30 @@ window.BuchUK && BuchUK.add('funktionen', {
         '$g$: Anstieg $m_1$': '$g$: кутовий коефіцієнт $m_1$', '$g$: Achsenabschnitt $n_1$': '$g$: перетин з віссю y, $n_1$',
         '$h$: Anstieg $m_2$': '$h$: кутовий коефіцієнт $m_2$', '$h$: Achsenabschnitt $n_2$': '$h$: перетин з віссю y, $n_2$',
         // book uk-11 mathegy9-uk:
+        // parameter (Grundfunktion = базова функція; the sentence "Der Graph ist …" by the rules below)
+        'Grundfunktion': 'Базова функція', 'Grundfunktion und veränderte Funktion': 'Базова функція й змінена функція',
+        'Das ist die Grundfunktion selbst.': 'Це сама базова функція.',
+        // parabel (Scheitelpunktform = запис через вершину; the widget's "Normalform" a·x² + b·x + c is the загальний вигляд of the page)
+        'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung nach rechts $d$': 'Зсув праворуч $d$', 'Verschiebung nach oben $e$': 'Зсув угору $e$',
+        'Für $a = 0$ ist der Graph keine Parabel, sondern eine Gerade.': 'При $a = 0$ графік — не парабола, а пряма.',
+        // parabelschar (Funktionenschar = сім’я функцій; the cases of SCHAREN are helpers of uk-4)
+        'Funktionenschar': 'Сім’я функцій', 'Parameter': 'Параметр',
+        // extremwert (the area keeps the widget's letter A, the chapter text says so; Zielgröße = цільова величина, Nebenbedingung = додаткова умова)
+        'Aufgabe': 'Завдання', 'Seite $x$': 'Сторона $x$', 'Flächeninhalt in Abhängigkeit von x': 'Площа залежно від x', 'MAUER': 'СТІНА',
+        'x in m': 'x, м', 'x in cm': 'x, см', 'A in m²': 'A, м²', 'A in cm²': 'A, см²',
+        'Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.': 'Цільова величина $A = x \\cdot (40 - 2x)$, додаткова умова: довжина паркану $x + (40 - 2x) + x = 40$.',
+        'Scheitelpunktform: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$': 'Запис через вершину: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$',
+        'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'Максимум: $x = 10\\,\\text{м}$, ширина $20\\,\\text{м}$, $A = 200\\,\\text{м}^2$.',
+        'Such die größte Fläche. Sie liegt am Scheitel der Parabel.': 'Знайди найбільшу площу. Вона — у вершині параболи.',
+        'Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.': 'Цільова величина $A = x \\cdot y$, додаткова умова $2x + 2y = 24$, тобто $y = 12 - x$.',
+        'Scheitelpunktform: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$': 'Запис через вершину: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$',
+        'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'Максимум: квадрат зі стороною $6\\,\\text{см}$, $A = 36\\,\\text{см}^2$.',
+        'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'Який прямокутник із периметром $24\\,\\text{см}$ має найбільшу площу?',
+        // wachstum (linear / exponentiell = лінійне / показникове зростання; the time units with plurals by the rules below)
+        'Sparen': 'Заощадження', 'Kernzerfall': 'Радіоактивний розпад', 'Eigene Werte': 'Власні значення',
+        'Startwert $a$': 'Початкове значення $a$', 'linear: Änderung $m$ pro Schritt': 'лінійно: зміна $m$ за крок', 'exponentiell: Faktor $q$': 'показниково: множник $q$',
+        'Zeitraum': 'Проміжок часу', 'Lineares und exponentielles Wachstum': 'Лінійне й показникове зростання',
+        'linear': 'лінійно', 'exponentiell': 'показниково', 'linear:': 'лінійно:', 'exponentiell:': 'показниково:',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -134,6 +158,28 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['<br>Gleichsetzen: $', '<br>Прирівнюємо: $'], ['$ ergibt $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = ', '$ дає $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = '],
         ['parallel zur $x$-Achse', 'паралельна осі $x$'],
         // book uk-11 mathegy9-uk:
+        // parameter: the slider labels "$c \cdot f(x)$: strecken in $y$-Richtung", c = 0 in f(c·x)
+        [': strecken in $y$-Richtung', ': розтяг уздовж осі $y$'], [': verschieben in $y$-Richtung', ': зсув уздовж осі $y$'],
+        [': stauchen in $x$-Richtung', ': стиск уздовж осі $x$'], [': verschieben in $x$-Richtung', ': зсув уздовж осі $x$'],
+        ['mit $c = 0$ ist $g(x) = f(0)$ konstant', 'при $c = 0$ функція $g(x) = f(0)$ стала'],
+        // parabel: the aria-label of the plot, the lines under the graph
+        ['Parabel mit verschiebbarem Scheitelpunkt', 'Парабола з вершиною, яку можна пересувати'],
+        ['eine (doppelte) Nullstelle: $x = ', 'один (подвійний) нуль: $x = '], ['Nullstellen: $x_1 = ', 'Нулі: $x_1 = '],
+        ['Scheitelpunktform: $f(x) = ', 'Запис через вершину: $f(x) = '], ['$ · Scheitel $S(', '$ · вершина $S('],
+        ['Normalform: $f(x) = ', 'Загальний вигляд: $f(x) = '],
+        // parabelschar: the aria-label of the plot, the line under it
+        ['Schar von Parabeln mit einem hervorgehobenen Mitglied', 'Сім’я парабол із виділеним представником'],
+        ['$ für $', '$ для $'], ['Nullstellen: $', 'Нулі: $'], [' · Scheitel $(', ' · вершина $('],
+        // extremwert: the aria-labels of the two pictures
+        ['Rechteckiges Gehege an einer Mauer mit 40 m Zaun', 'Прямокутний загін біля стіни з 40 м паркану'],
+        ['Rechteck mit festem Umfang 24 cm', 'Прямокутник зі сталим периметром 24 см'],
+        // wachstum: the two models of the examples and the sentences under the graph
+        ['einfache Zinsen (30 € pro Jahr)', 'прості відсотки (30 € на рік)'], ['Zinseszins (3 % pro Jahr)', 'складні відсотки (3 % на рік)'],
+        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'лінійно: щодня на 6,25 відсоткового пункту менше'], ['Jod-131: Halbwertszeit 8 Tage', 'йод-131: період напіврозпаду 8 днів'],
+        ['$ — in jedem Schritt ', '$ — на кожному кроці '], ['geht <b>gleich viel</b> weg', 'віднімається <b>та сама величина</b>'],
+        ['kommt <b>gleich viel</b> hinzu.', 'додається <b>та сама величина</b>.'],
+        ['$ — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', '$ — на кожному кроці множимо на <b>той самий множник</b>'],
+        [', das sind ', ', це '], [' % pro Schritt. ', ' % за крок. '], ['Verdopplungszeit: $', 'Час подвоєння: $'], ['Halbwertszeit: $', 'Період напіврозпаду: $'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -175,6 +221,30 @@ window.BuchUK && BuchUK.add('funktionen', {
         // lage: the point of intersection (the engine has already written S(1; 2)) and the angle between the lines
         [/\$, also <span class="b-res">(\$S\([^$]*\)\$)<\/span> · Schnittwinkel \$/g, (m, s) => '$, отже, <span class="b-res">' + s + '</span> · кут між прямими $'],
         // book uk-11 mathegy9-uk:
+        // parameter: "Der Graph ist …" with impersonal forms (відображено, розтягнуто, зсунуто), so no gender agreement is needed
+        [/(<p style="margin:0">)Der Graph ist (?=gespiegelt|in \$[xy]\$-Richtung|um \$|mit \$c = 0)/g, '$1Графік '],
+        [/gespiegelt an der \$([xy])\$-Achse und mit \$([^$]+)\$ (gestreckt|gestaucht)/g,
+            (m, ax, f, w) => 'відображено відносно осі $' + ax + '$ і ' + (w === 'gestreckt' ? 'розтягнуто' : 'стиснуто') + ' з коефіцієнтом $' + f + '$'],
+        [/gespiegelt an der \$([xy])\$-Achse, in \$x\$-Richtung mit Faktor (\$[^$]+\$)/g,
+            (m, ax, f) => 'відображено відносно осі $' + ax + '$ і змінено вздовж осі $x$ з коефіцієнтом ' + f],
+        [/gespiegelt an der \$([xy])\$-Achse/g, (m, ax) => 'відображено відносно осі $' + ax + '$'],
+        [/in \$([xy])\$-Richtung mit Faktor (\$[^$]+\$) (gestreckt|gestaucht)/g,
+            (m, ax, f, w) => (w === 'gestreckt' ? 'розтягнуто' : 'стиснуто') + ' вздовж осі $' + ax + '$ з коефіцієнтом ' + f],
+        [/um \$([^$]+)\$ nach (links|rechts|oben|unten) verschoben/g,
+            (m, c, d) => 'зсунуто на $' + c + '$ ' + { links: 'ліворуч', rechts: 'праворуч', oben: 'угору', unten: 'униз' }[d]],
+        // parabel: no zeros
+        [/keine Nullstellen: Der Scheitel liegt (über|unter) der \$x\$-Achse und die Parabel ist nach (oben|unten) geöffnet\./g,
+            (m, l, o) => 'нулів немає: вершина лежить ' + (l === 'über' ? 'вище' : 'нижче') + ' від осі $x$, а вітки параболи напрямлені ' + (o === 'oben' ? 'вгору' : 'вниз') + '.'],
+        // extremwert: "Jetzt: A(6) = 6 · 28 = 168 m²" and the slider value "6 m" with Cyrillic units
+        [/Jetzt: \$A\(([^$]*)\\,\\text\{(c?m)\}\^2\$/g, (m, t, u) => 'Зараз: $A(' + t + '\\,\\text{' + (u === 'cm' ? 'см' : 'м') + '}^2$'],
+        [/(^|>)(\d+(?:,\d+)?) (c?m)(?=$|<)/g, (m, a, n, u) => a + n + ' ' + (u === 'cm' ? 'см' : 'м')],
+        // wachstum: years, days and steps after a number with the Ukrainian plural (slider value, "Nach $16$ Tagen wäre alles verbraucht.", "Halbwertszeit: $8$ Tage.")
+        [/\. Nach \$([^$]*)\$ (Jahre|Tage|Schritte)n wäre alles verbraucht\./g, (m, v, u) => '. Через $' + v + '$ ' +
+            { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років', 'року'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів', 'дня'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків', 'кроку') }[u] + ' усе було б вичерпано.'],
+        [/(: \$([^$]*)\$ )(Jahre|Tage|Schritte)\./g, (m, a, v, u) => a +
+            { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років', 'року'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів', 'дня'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків', 'кроку') }[u] + '.'],
+        [/(^|>)(\d+) (Jahre|Tage|Schritte)(?=$|<)/g, (m, a, v, u) => a + v + ' ' +
+            { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків') }[u]],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
