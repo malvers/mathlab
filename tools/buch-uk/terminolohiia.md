@@ -180,3 +180,15 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Nachdenken (Runde 2) | ПОМІРКУЙ |
 | Merkhilfe | Щоб запам’ятати |
 | Kopierpapier (Paket) | папір для принтера (пачка) |
+| schriftlich rechnen, halbschriftlich | обчислювати письмово / в стовпчик, з проміжними записами |
+| Übertrag (Addition), gemerkte Ziffer (Multiplikation) | перенесення («запиши 4, а 1 перенеси в наступний стовпчик»), «2 запам’ятай» |
+| Ergänzen / Entbündeln (Subtraktion) | доповнення / розмінювання («займаємо 1 десяток») |
+| Teilprodukt | неповний добуток |
+| herunterholen (Division) | знести (цифру) |
+| Rest (in a result: 142 Rest 6) | остача; 142 (ост. 6) |
+| Überschlag, Probe, Umkehraufgabe | прикидка, перевірка, обернена дія |
+| Term (grade 5) | числовий вираз (вираз) |
+| Vorrangregeln, Punkt vor Strich, Klammer zuerst | порядок дій; множення й ділення раніше за додавання й віднімання (widget: «· і : перед + і −»), спочатку дужки |
+| Vertauschungs-, Verbindungs-, Verteilungsgesetz | переставний, сполучний, розподільний закон |
+| geschickt rechnen | обчислювати зручним способом (спритно) |
+| Rechengeschichte | задача-історія |
