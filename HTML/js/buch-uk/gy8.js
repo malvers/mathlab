@@ -271,5 +271,8 @@ window.BuchUK && BuchUK.add('gy8', {
             (m, n) => 'Цифри від 1 до 6 — це кількість очок, 0, 7, 8 і 9 пропускаємо (сірі). Так виходить ' + n + ' ' + BuchUK.plural(n, 'кидок', 'кидки', 'кидків') + '.'],
         [/(<table class="b-table g-tab"><tr><th>)Augenzahl(?=<\/th>)/g, '$1Кількість очок'], [/<tr><td>absolut<\/td>/g, '<tr><td>абсолютна частота</td>'],
         [/<tr><td>relativ<\/td>/g, '<tr><td>відносна частота</td>'],
+        // streckung8: "Bild" in the head of the table (the words "Original" and "Verhältnis" are already parked as whole labels when the rules run,
+        // so the uk0 and uk-4 rules for the whole head no longer match on pages without a word for "Bild")
+        [/<th>Bild<\/th>(?=<th>(?:Verhältnis|\u0003\d+\u0004)<\/th>)/g, '<th>Образ</th>'],
     ]
 });
