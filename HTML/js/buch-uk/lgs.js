@@ -24,6 +24,10 @@ window.BuchUK && BuchUK.add('lgs', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // gauss (lb2): Zeilenumformung = перетворення рядків, Stufenform = східчастий вигляд, Pivot = ведучий елемент; rows I, II, III
+        'Ausführen': 'Виконати', 'Nächster Schritt': 'Наступний крок', 'Neues LGS': 'Нова система',
+        'Zeile + k · Zeile': 'рядок + k · рядок', 'Zeile · k': 'рядок · k', 'tauschen': 'поміняти місцями', 'Zielzeile': 'Рядок, що змінюється', 'zweite Zeile': 'Другий рядок', 'Faktor k': 'Множник k',
+        'Ziel I': 'змінити I', 'Ziel II': 'змінити II', 'Ziel III': 'змінити III', 'mit I': 'з I', 'mit II': 'з II', 'mit III': 'з III',
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -44,6 +48,14 @@ window.BuchUK && BuchUK.add('lgs', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // gauss (lb2)
+        ['Fertig: $x = ', 'Готово: $x = '],
+        ['Stufenform erreicht. Jetzt kannst du von unten nach oben einsetzen oder mit „Nächster Schritt“ weiter umformen (Gauß-Jordan).',
+            'Східчастий вигляд отримано. Тепер можна підставляти знизу вгору або перетворювати далі кнопкою «Наступний крок» (метод Гаусса — Жордана).'],
+        ['Wähle eine Umformung und führe sie aus, oder lass dir mit „Nächster Schritt“ helfen.', 'Вибери перетворення й виконай його або скористайся підказкою «Наступний крок».'],
+        ['Wähle zwei verschiedene Zeilen.', 'Вибери два різні рядки.'], ['Gib für $k$ eine Zahl ein, z. B. -2 oder 1/3.', 'Введи число для $k$, напр. -2 або 1/3.'],
+        ['Mit $0$ multiplizieren ist keine Äquivalenzumformung.', 'Множення на $0$ — не рівносильне перетворення.'],
+        ['Eine Zeile zu sich selbst zu addieren ändert die Lösungsmenge. Wähle eine andere Zeile.', 'Якщо додати рядок до самого себе, зміниться множина розв’язків. Вибери інший рядок.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -57,6 +69,9 @@ window.BuchUK && BuchUK.add('lgs', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // gauss (lb2): "In Spalte 2 gibt es keinen Pivot mehr: …"
+        [/In Spalte (\d) gibt es keinen Pivot mehr: Das LGS hat keine oder unendlich viele Lösungen\./g,
+            'У стовпці $1 більше немає ведучого елемента: система не має розв’язків або має їх безліч.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):

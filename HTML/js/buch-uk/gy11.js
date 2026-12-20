@@ -21,6 +21,11 @@ window.BuchUK && BuchUK.add('gy11', {
         // kettenregel (lb1-3): Kettenregel = похідна складеної функції, äußere / innere Funktion = зовнішня / внутрішня функція
         'Äußere Funktion u(z)': 'Зовнішня функція u(z)', 'Innere Funktion v(x)': 'Внутрішня функція v(x)',
         'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Складена функція з дотичною в точці, яку можна пересувати',
+        // matrixprodukt (lb2): Typ (m,n) = розмір m × n, verkettet = узгоджені; drehmatrix: Drehmatrix = матриця повороту
+        'Typen der Matrizen': 'Розміри матриць', 'Reihenfolge': 'Порядок', 'Neue Zahlen': 'Нові числа', 'nicht definiert': 'не визначено',
+        '(2,2) · (2,2)': '(2 × 2) · (2 × 2)', '(2,3) · (3,1)': '(2 × 3) · (3 × 1)', '(2,3) · (3,2)': '(2 × 3) · (3 × 2)', '(3,3) · (3,1)': '(3 × 3) · (3 × 1)',
+        'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Фігуру повертають навколо початку координат матрицею повороту',
+        'Drehwinkel $\\varphi$': 'Кут повороту $\\varphi$',
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -38,6 +43,12 @@ window.BuchUK && BuchUK.add('gy11', {
         ['$: Dort ist $f$ nicht definiert oder nicht differenzierbar. Zieh den Punkt weiter.', '$: там $f$ не визначена або не диференційовна. Тягни точку далі.'],
         ["$, also $f'(x_0) \\approx ", "$, отже, $f'(x_0) \\approx "],
         ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Перевірка за різницевим відношенням ($h = 0{,}0001$): $'],
+        // matrixprodukt (lb2): the sentences with a type are rules (m × n)
+        ['$ ist nicht definiert.', '$ не визначено.'], ['$ ergibt hier zufällig dasselbe.', '$ випадково дає тут те саме.'],
+        ['$ ergibt andere Zahlen.', '$ дає інші числа.'], ['Andersherum: ', 'Навпаки: '],
+        [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' Переставний закон для матриць загалом не виконується.'],
+        // drehmatrix (lb2)
+        ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Поворот навколо початку координат — проти годинникової стрілки.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -47,6 +58,15 @@ window.BuchUK && BuchUK.add('gy11', {
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-20 mathegy11-uk:
+        // matrixprodukt (lb2): the type (2,3) becomes the size 2 × 3; columns and rows with Ukrainian plurals
+        [/<p style="margin:0">\$([AB])\$ hat den Typ \$\((\d),(\d)\)\$, \$([AB])\$ den Typ \$\((\d),(\d)\)\$\. [AB] hat (\d) Spalten, [AB] aber (\d) Zeilen: Die Matrizen sind in dieser Reihenfolge nicht verkettet, das Produkt gibt es nicht\.<\/p>/g,
+            (m, p, a, b, q, c, d, sp, ze) => '<p style="margin:0">Матриця $' + p + '$ має розмір $' + a + ' \\times ' + b + '$, матриця $' + q + '$ — розмір $' + c + ' \\times ' + d + '$. У $' + p + '$ ' +
+                sp + ' ' + BuchUK.plural(+sp, 'стовпець', 'стовпці', 'стовпців') + ', а в $' + q + '$ — ' + ze + ' ' + BuchUK.plural(+ze, 'рядок', 'рядки', 'рядків') + ': у такому порядку матриці не узгоджені, добутку не існує.</p>'],
+        [/<p style="margin:0 0 6px">Typen: \$\((\d),(\d)\) \\cdot \((\d),(\d)\) = \((\d),(\d)\)\$ · Klick auf ein Feld des Ergebnisses\.<\/p>/g,
+            (m, a, b, c, d, e, f) => '<p style="margin:0 0 6px">Розміри: $(' + a + ' \\times ' + b + ') \\cdot (' + c + ' \\times ' + d + ') = ' + e + ' \\times ' + f + '$ · Клацни на клітинку результату.</p>'],
+        [/<p style="margin:0">Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g,
+            (m, i, p, j, q) => '<p style="margin:0">Рядок ' + i + ' матриці $' + p + '$, помножений на стовпець ' + j + ' матриці $' + q + '$: '],
+        [/\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, (m, a, b) => '$ має розмір $' + a + ' \\times ' + b + '$, тобто це щось зовсім інше.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
