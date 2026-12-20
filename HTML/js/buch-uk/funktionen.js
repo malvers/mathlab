@@ -16,6 +16,12 @@ window.BuchUK && BuchUK.add('funktionen', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs funktionen/*)
         // book uk-4 mathe8-uk:
+        // the funktionen helpers outside every widget that check.mjs counts for every page with funktionen (CURVES of the vertical line test,
+        // EXT of extremwert): 'Betrag' (модуль) is a rule on its seg button, because "Betrag" is also an amount of money
+        'Parabel': 'Парабола', 'Liegende Spitze': 'Лежачий кут', 'Liegende Parabel': 'Лежача парабола', 'Wurzel': 'Корінь', 'Hyperbel': 'Гіпербола',
+        'Zaun an der Mauer': 'Паркан біля стіни', 'Rechteck mit Umfang 24 cm': 'Прямокутник із периметром 24 см',
+        // gerade
+        'Gerade durch zwei verschiebbare Punkte': 'Пряма через дві точки, які можна пересувати',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -38,6 +44,24 @@ window.BuchUK && BuchUK.add('funktionen', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs funktionen/*)
         // book uk-4 mathe8-uk:
+        // the helpers: the reasons of CURVES and the cases of SCHAREN (the point (0; -4) after the point rule of js/buch-uk.js; the
+        // discriminant of x² + px + q as the Ukrainian D/4)
+        ['Rechts von $x = -1$ trifft jede senkrechte Gerade die Kurve zweimal: Zu $x = 1$ gehören $y = 2$ und $y = -2$.',
+            'Праворуч від $x = -1$ кожна вертикальна пряма перетинає криву двічі: значенню $x = 1$ відповідають $y = 2$ і $y = -2$.'],
+        ['zwei Nullstellen $x = 1 \\pm \\sqrt{1 - a}$', 'два нулі $x = 1 \\pm \\sqrt{1 - a}$'], ['eine (doppelte) Nullstelle $x = 1$', 'один (подвійний) нуль $x = 1$'],
+        ['keine Nullstelle', 'нулів немає'], ['Diskriminante: $x^2 - 2x + a = 0$ hat $D = 1 - a$.', 'Дискримінант: для рівняння $x^2 - 2x + a = 0$ маємо $\\tfrac{D}{4} = 1 - a$.'],
+        ['zwei Nullstellen $x = 0$ und $x = -a$', 'два нулі $x = 0$ і $x = -a$'], ['eine doppelte Nullstelle $x = 0$', 'один подвійний нуль $x = 0$'],
+        ['Ausklammern: $x^2 + ax = x(x + a) = 0$. Die Scheitel $S\\left(-\\tfrac{a}{2}; -\\tfrac{a^2}{4}\\right)$ liegen alle auf der Parabel $y = -x^2$ (gestrichelt).',
+            'Виносимо за дужки: $x^2 + ax = x(x + a) = 0$. Вершини $S\\left(-\\tfrac{a}{2}; -\\tfrac{a^2}{4}\\right)$ усі лежать на параболі $y = -x^2$ (штрихова лінія).'],
+        ['zwei Nullstellen $x = \\pm \\tfrac{2}{\\sqrt{k}}$', 'два нулі $x = \\pm \\tfrac{2}{\\sqrt{k}}$'],
+        ['keine Parabel, sondern die Gerade $y = -4$: keine Nullstelle', 'не парабола, а пряма $y = -4$: нулів немає'],
+        ['nach unten geöffnet mit dem Scheitel $(0; -4)$: keine Nullstelle', 'вітки напрямлені вниз, вершина $(0; -4)$: нулів немає'],
+        ['$kx^2 = 4$ hat nur für $k > 0$ Lösungen. Der Fall $k = 0$ muss extra betrachtet werden, weil dann das $x^2$ verschwindet.',
+            'Рівняння $kx^2 = 4$ має розв’язки лише при $k > 0$. Випадок $k = 0$ треба розглянути окремо, бо тоді $x^2$ зникає.'],
+        // gerade
+        ['Beide Punkte liegen senkrecht übereinander. Die Gerade $x = ', 'Обидві точки лежать одна над одною. Пряма $x = '], ['$ ist <b>kein</b> Funktionsgraph.', '$ <b>не є</b> графіком функції.'],
+        ['Steigung $m = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{', 'Кутовий коефіцієнт $m = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{'], ['Achsenabschnitt $n = ', 'Перетин з віссю y: $n = '],
+        ['$ (weißer Punkt)', '$ (біла точка)'], [' · Nullstelle $x_0 = -\\tfrac{n}{m} = ', ' · нуль функції $x_0 = -\\tfrac{n}{m} = '], [' · waagerechte Gerade', ' · горизонтальна пряма'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -60,6 +84,11 @@ window.BuchUK && BuchUK.add('funktionen', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs funktionen/*)
         // book uk-4 mathe8-uk:
+        // the helpers: "Betrag" (the curve y = |x| − 1) on its seg button
+        [/(data-v="betrag">)Betrag(?=<)/g, '$1Модуль'],
+        // the reason of "Liegende Parabel" as a rule: the header rule "Zu …" of js/buch-uk.js would change its start before the phrases run
+        [/Zu \$x = 2\$ gehören \$y = 2\$ und \$y = -2\$\. Eine Funktion ordnet jedem \$x\$ aber genau ein \$y\$ zu\./g,
+            () => 'Значенню $x = 2$ відповідають $y = 2$ і $y = -2$. А функція кожному $x$ ставить у відповідність рівно одне $y$.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
