@@ -55,6 +55,9 @@
         'Stimme anhalten': 'Зупинити голос', 'Frage senden': 'Надіслати запитання', 'Passwort': 'Пароль',
         'Passwort – wird auf diesem Gerät gemerkt': 'Пароль — запам’ятовується на цьому пристрої', 'Passwort bestätigen': 'Підтвердити пароль',
         'Das Passwort gilt nicht mehr.': 'Пароль більше не дійсний.',
+        // Solita's right-click menu (js/solita-frage.js); "Brain" and "Model" stay as in every edition
+        'Vorlesen': 'Читати вголос', 'Kopieren': 'Копіювати', 'Leeren': 'Очистити', 'Solitas Stimme': 'Голос Solita',
+        'Docs Stimme': 'Голос Doc',
         // the colour scheme button in the header (js/farbschema.js): its label names the next scheme
         'Blau': 'Синя', 'Grau': 'Сіра', 'Hell': 'Світла', 'Farbschema Blau einschalten': 'Увімкнути синю колірну схему',
         'Farbschema Grau einschalten': 'Увімкнути сіру колірну схему', 'Farbschema Hell einschalten': 'Увімкнути світлу колірну схему'
@@ -95,7 +98,8 @@
         [/Deine Frage an (Solita|Doc)/g, 'Твоє запитання до $1'],
         [/Einmal das Passwort, dann kann (Solita|Doc) antworten\./g, 'Один раз введи пароль, і $1 зможе відповісти.'],
         // the AI marks in Solita's field (js/solita-frage.js): "Es antwortet Claude Haiku und DeepSeek"
-        [/^Es antwortet (.+)$/, (m, w) => 'Відповідає: ' + w.replace(/ und /g, ' і ')]
+        [/^Es antwortet (.+)$/, (m, w) => 'Відповідає: ' + w.replace(/ und /g, ' і ')],
+        [/^Vorlesen ist aus – Rechtsklick auf (.+) schaltet es ein\.$/, 'Читання вголос вимкнено — клацни правою кнопкою на $1, щоб увімкнути.']
     ];
     // after the pieces: nothing for Ukrainian (Turkish moves the percent sign here)
     const POST = [];
