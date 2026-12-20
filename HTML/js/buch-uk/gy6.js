@@ -115,6 +115,10 @@ window.BuchUK && BuchUK.add('gy6', {
             'Третій кут і так відомий: $\\gamma = 180^\\circ - \\alpha - \\beta$. Бракує довжини.',
         // seitenwinkel6: три палички
         'Dreieck aus drei Stäben': 'Трикутник із трьох паличок', 'Die Stäbe ergeben kein Dreieck': 'Із паличок не складається трикутник',
+        // flaeche6: дельтоїд (German Drachenviereck); g (основа) and h (висота) stay, as the picture draws them; the area S is a rule
+        'Trapez': 'Трапеція', 'Drachenviereck': 'Дельтоїд',
+        'Grundseite $g$': 'Основа $g$', 'Höhe $h$': 'Висота $h$', 'Diagonale $e$': 'Діагональ $e$', 'Diagonale $f$': 'Діагональ $f$',
+        'Zerlegen und verschieben': 'Розрізати й перекласти',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -203,6 +207,17 @@ window.BuchUK && BuchUK.add('gy6', {
             'Дві коротші палички разом рівно такої довжини, як найдовша: вони лягають на неї пласко. Це не трикутник.'],
         ['Die beiden kürzeren Stäbe reichen nicht bis zueinander, egal wie man sie dreht.', 'Дві коротші палички не дістають одна до одної, хоч як їх повертай.'],
         [' <b>Dreiecksungleichung:</b> Zwei Seiten zusammen müssen immer länger sein als die dritte.', ' <b>Нерівність трикутника:</b> дві сторони разом завжди мають бути довшими за третю.'],
+        // flaeche6: the picture's name and the four explanations
+        ['Parallelogramm: zerlegen und verschieben', 'Паралелограм: розрізаємо й перекладаємо'], ['Dreieck: zerlegen und verschieben', 'Трикутник: розрізаємо й перекладаємо'],
+        ['Trapez: zerlegen und verschieben', 'Трапеція: розрізаємо й перекладаємо'], ['Drachenviereck: zerlegen und verschieben', 'Дельтоїд: розрізаємо й перекладаємо'],
+        ['Das abgeschnittene Dreieck rückt nach rechts. Aus dem Parallelogramm wird ein Rechteck mit derselben Grundseite und derselben Höhe.',
+            'Відрізаний трикутник зсувається праворуч. Паралелограм перетворюється на прямокутник із тією самою основою й тією самою висотою.'],
+        ['Eine Kopie des Dreiecks dreht sich um die Mitte einer Seite. Zusammen ergeben beide ein Parallelogramm. Das Dreieck ist die Hälfte davon.',
+            'Копія трикутника повертається навколо середини однієї зі сторін. Разом вони утворюють паралелограм. Трикутник — його половина.'],
+        ['Eine Kopie des Trapezes dreht sich um die Mitte eines Schenkels. Zusammen ergeben beide ein Parallelogramm mit der Grundseite $a + c$.',
+            'Копія трапеції повертається навколо середини бічної сторони. Разом вони утворюють паралелограм з основою $a + c$.'],
+        ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.',
+            'Чотири трикутники дельтоїда відкидаються назовні. Вони заповнюють рівно половину прямокутника, сторони якого — дві діагоналі.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -251,6 +266,8 @@ window.BuchUK && BuchUK.add('gy6', {
         // seitenwinkel6: the largest angle lies opposite the longest side
         [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
             (m, s1, w, s2) => 'Навпроти <span class="g-lam">найдовшої сторони $' + s1 + '$</span> лежить <span class="g-lam">найбільший кут $' + w + '$</span>, навпроти <span class="g-cy">найкоротшої $' + s2 + '$</span> — найменший. '],
+        // flaeche6: the area S (German A) in the four formulas, as the page writes it
+        [/<br>\$A = (?=g \\cdot h|\\tfrac12 \\cdot)/g, () => '<br>$S = '],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
