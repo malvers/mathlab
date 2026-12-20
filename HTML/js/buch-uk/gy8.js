@@ -28,6 +28,10 @@ window.BuchUK && BuchUK.add('gy8', {
         'Zeit $t$ in min': 'Час $t$, хв', 't in min': 't, хв', 's in m': 's, м', 'Weg-Zeit-Diagramm des Schulwegs': 'Графік руху: шлях до школи',
         'Zuhause': 'Дім', 'Haltestelle': 'Зупинка', 'Schule': 'Школа',
         'Der Schulweg als Strecke, der Punkt zeigt, wo Mia gerade ist': 'Шлях до школи як відрізок; точка показує, де зараз Марічка',
+        // lgs8 (Einsetzungs-, Gleichsetzungs-, Additionsverfahren = спосіб підстановки, порівняння, додавання; 'Alle Schritte' is the uk-2 word)
+        'Einsetzungsverfahren': 'Спосіб підстановки', 'Gleichsetzungsverfahren': 'Спосіб порівняння', 'Additionsverfahren': 'Спосіб додавання',
+        'Verfahren': 'Спосіб', 'Nächster Schritt': 'Наступний крок', 'Neues Gleichungssystem': 'Нова система рівнянь',
+        'Die beiden Geraden des Gleichungssystems und ihr Schnittpunkt': 'Дві прямі системи рівнянь і точка їх перетину',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -48,6 +52,14 @@ window.BuchUK && BuchUK.add('gy8', {
         ['Mia ist in der Schule angekommen.', 'Марічка прийшла до школи.'], ['Der Graph steigt gleichmäßig.', 'Графік рівномірно піднімається.'],
         ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', 'Графік іде горизонтально: час минає, а відстань не змінюється.'],
         ['Hier steigt der Graph am steilsten.', 'Тут графік піднімається найкрутіше.'], ['Der Graph steigt flacher als beim ersten Fußweg.', 'Графік піднімається положистіше, ніж на першій ділянці пішки.'],
+        // lgs8 (the steps with a variable or a number in them are rules below)
+        ['<b>Probe</b> in beiden Gleichungen, dann die Lösungsmenge.', '<b>Перевірка</b> в обох рівняннях, потім відповідь.'],
+        ['Klammer auflösen und zusammenfassen.', 'Розкрий дужки й зведи подібні доданки.'],
+        ['Löse beide Gleichungen nach $y$ auf.', 'З обох рівнянь вирази $y$.'],
+        ['Die rechten Seiten sind beide gleich $y$, also sind sie gleich: Gleichsetzen.', 'Обидві праві частини дорівнюють $y$, отже, вони рівні між собою: прирівняй їх.'],
+        ['Alle $x$ nach links, alle Zahlen nach rechts, dann teilen.', 'Усі доданки з $x$ — ліворуч, усі числа — праворуч, потім поділи.'],
+        ['Multipliziere so, dass die Zahlen vor $y$ entgegengesetzt gleich werden.', 'Помнож так, щоб коефіцієнти при $y$ стали протилежними числами.'],
+        ['Addiere die beiden Gleichungen: $y$ fällt weg.', 'Додай обидва рівняння: $y$ зникає.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -85,6 +97,15 @@ window.BuchUK && BuchUK.add('gy8', {
                 'geht das letzte Stück zur Schule': 'Вона йде пішки останню ділянку до школи' })[d] + (v ? ': $' + v + '$ м за хвилину. ' : '. ')],
         // wegzeit8: the slider value "3 min" (a digit before the unit, so no SVG coordinate can match)
         [/(\d) min(?![A-Za-zÄÖÜäöüß])/g, '$1 хв'],
+        // lgs8: the answer instead of the solution set (notatsiia.md), the steps with a variable or a number
+        [/(<p class="lg8-m">)\$L = \\\{\(([^$]*?)\)\\\}\$/g, '$1Відповідь: $$($2)$$'],
+        [/Löse Gleichung I nach \$([xy])\$ auf\./g, 'З рівняння I вирази $$$1$$.'],
+        [/Setze das für \$([xy])\$ in Gleichung II ein\./g, 'Підстав отриманий вираз замість $$$1$$ у рівняння II.'],
+        [/Nach \$([xy])\$ auflösen\./g, 'Знайди $$$1$$.'],
+        [/Setze \$([xy]) = (-?\d+)\$ in die umgestellte Gleichung ein\./g, 'Підстав $$$1 = $2$$ у перетворене рівняння.'],
+        [/Setze \$([xy]) = (-?\d+)\$ in Gleichung I \(umgestellt\) ein\./g, 'Підстав $$$1 = $2$$ у перетворене рівняння I.'],
+        [/Setze \$([xy]) = (-?\d+)\$ in Gleichung I ein\./g, 'Підстав $$$1 = $2$$ у рівняння I.'],
+        [/Schritt (\d+) von (\d+): erst selbst überlegen, dann aufdecken\./g, 'Крок $1 з $2: спочатку поміркуй, потім відкрий.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:

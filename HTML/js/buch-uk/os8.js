@@ -35,6 +35,19 @@ window.BuchUK && BuchUK.add('os8', {
         'Steigung $m$': 'Кутовий коефіцієнт $m$', 'y-Achsenabschnitt $n$': 'Перетин з віссю $y$: $n$',
         'Graph einer proportionalen Funktion mit Steigungsdreieck': 'Графік прямої пропорційності з трикутником нахилу',
         'Graph einer linearen Funktion mit Steigungsdreieck': 'Графік лінійної функції з трикутником нахилу',
+        // lgsgrafos8 ('Nächster Schritt' as gy7, gy8; 'Von vorn' as gy7: the same Ukrainian for a page without them)
+        'Gleichungssystem': 'Система рівнянь', 'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
+        'Zwei Geraden eines Gleichungssystems im Koordinatensystem': 'Дві прямі системи рівнянь у системі координат',
+        'Unendlich viele Lösungen.': 'Безліч розв’язків.',
+        // tarifos8 (Tarif = тариф, Grundgebühr = фіксована плата; the tariffs keep the Latin A and B of the lines on the canvas; the units of the x axis)
+        'Tarif A: Grundgebühr': 'Тариф A: фіксована плата', 'Tarif B: Grundgebühr': 'Тариф B: фіксована плата',
+        'Tarif A: € pro Minute': 'Тариф A: € за хвилину', 'Tarif B: € pro Minute': 'Тариф B: € за хвилину',
+        'Tarif A: € pro kWh': 'Тариф A: € за кВт·год', 'Tarif B: € pro kWh': 'Тариф B: € за кВт·год',
+        'Tarif A: € pro km': 'Тариф A: € за км', 'Tarif B: € pro km': 'Тариф B: € за км',
+        'Kosten der Tarife A und B in Abhängigkeit vom Verbrauch': 'Вартість тарифів A і B залежно від споживання',
+        'min': 'хв', 'kWh': 'кВт·год', 'km': 'км',
+        // lgsgrafos8, tarifos8, zaehlenos8: the seg labels
+        'Beispiel': 'Приклад', 'Beispiel 1': 'Приклад 1', 'Beispiel 2': 'Приклад 2', 'Beispiel 3': 'Приклад 3', 'Beispiel 4': 'Приклад 4', 'Beispiel 5': 'Приклад 5',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -56,6 +69,23 @@ window.BuchUK && BuchUK.add('os8', {
         ['Nullstelle (türkis): $0 = ', 'Нуль функції (бірюзова точка): $0 = '], ['$, also $x_0 = ', '$, тобто $x_0 = '],
         ['Schnittpunkt mit der y-Achse (weiß): $', 'Точка перетину з віссю y (біла): $'],
         ['Der Graph ist eine Gerade durch den Ursprung $(0; 0)$.', 'Графік — пряма, що проходить через початок координат $(0; 0)$.'],
+        // lgsgrafos8 (after the point rule of js/buch-uk.js the point is (0; n) already)
+        ['<b>Schritt 1:</b> Beide Gleichungen nach $y$ umstellen: $y = ', '<b>Крок 1:</b> з обох рівнянь вирази $y$: $y = '], ['$ und $y = ', '$ і $y = '],
+        ['<b>Schritt 2:</b> Beide Geraden zeichnen: Start bei $(0; n)$, dann mit dem Steigungsdreieck weiter.',
+            '<b>Крок 2:</b> побудуй обидві прямі: почни в точці $(0; n)$, далі — за трикутником нахилу.'],
+        ['<b>Schritt 3:</b> Schnittpunkt ablesen: $S(', '<b>Крок 3:</b> знайди за рисунком точку перетину: $S('], ['$. Probe: $', '$. Перевірка: $'],
+        ['<b>Schritt 3:</b> Beide Gleichungen beschreiben <b>dieselbe Gerade</b>. Jeder Punkt auf ihr erfüllt beide Gleichungen.',
+            '<b>Крок 3:</b> обидва рівняння задають <b>одну й ту саму пряму</b>. Кожна точка на ній задовольняє обидва рівняння.'],
+        ['<b>Schritt 3:</b> Gleiche Steigung, verschiedene y-Achsenabschnitte: Die Geraden sind <b>parallel</b> und schneiden sich nie.',
+            '<b>Крок 3:</b> кутові коефіцієнти однакові, а точки перетину з віссю y різні: прямі <b>паралельні</b> й ніколи не перетинаються.'],
+        ['Keine Lösung: $L = \\{\\,\\}$', 'Розв’язків немає.'],
+        // tarifos8
+        ['Tarif A: $y = ', 'Тариф A: $y = '], ['Tarif B: $y = ', 'тариф B: $y = '],
+        ['($x$ in Minuten, $y$ in €)', '($x$ у хвилинах, $y$ у €)'], ['($x$ in kWh im Jahr, $y$ in €)', '($x$ у кВт·год на рік, $y$ у €)'],
+        ['($x$ in Kilometer, $y$ in €)', '($x$ у кілометрах, $y$ у €)'],
+        ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'Обидва тарифи коштують однаково за одиницю, прямі паралельні. '],
+        ['Die Tarife sind gleich teuer.', 'Тарифи коштують однаково.'],
+        ['Gleichsetzen: $', 'Прирівнюємо: $'], ['$ ergibt $x \\approx ', '$ дає $x \\approx '],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -70,5 +100,13 @@ window.BuchUK && BuchUK.add('os8', {
         // linearos8: the trend sentence
         [/Der Graph <b>steigt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach oben\./g, 'Графік <b>зростає</b>: якщо пройти 1 праворуч, він піднімається на $1.'],
         [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'Графік <b>спадає</b>: якщо пройти 1 праворуч, він опускається на $1.'],
+        // lgsgrafos8: one solution as the answer (notatsiia.md), after the point rule: "$L = \{(2; 3)\}$" → "$(2; 3)$"
+        [/(class="b-res">)Genau eine Lösung: \$L = \\\{\(([^$]*?)\)\\\}\$/g, '$1Один розв’язок: $$($2)$$'],
+        // tarifos8: the money after the formula and the verdicts ("Bis etwa 100 min …" with the Cyrillic unit)
+        [/\$\. Dann kosten beide etwa \$([^$]*)\$\./g, '$$. Тоді обидва коштують приблизно $$$1$$.'],
+        [/Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ([AB]) ist immer günstiger\./g, 'При додатному споживанні прямі не перетинаються: тариф $1 завжди дешевший.'],
+        [/Tarif ([AB]) ist immer günstiger\./g, 'Тариф $1 завжди дешевший.'],
+        [/Bis etwa ([\d.,\u202f\u00a0 ]+?) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
+            (m, x, u, a, b) => 'Приблизно до ' + x + ' ' + ({ min: 'хв', kWh: 'кВт·год', km: 'км' })[u] + ' дешевший тариф ' + a + ', а понад це — тариф ' + b + '.'],
     ]
 });
