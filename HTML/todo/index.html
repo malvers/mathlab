@@ -55,8 +55,9 @@
             --btn-a: .75;
             --btn-rim-a: 1;
             --pill-a: .75;
+            --kid-tint: .13;   /* the sub-items' background: the card with this much of the priority's colour */
         }
-        html.svp-light { --btn-a: .3; --btn-rim-a: .85; --pill-a: .38; }   /* Hell stays as Doc approved it */
+        html.svp-light { --btn-a: .3; --btn-rim-a: .85; --pill-a: .38; --kid-tint: .09; }   /* Hell stays as Doc approved it */
         html.svp-light .prio button:not([aria-pressed="true"]),
         html.svp-light .prio button.pd,
         html.svp-light .pill { color: var(--text); }
@@ -353,6 +354,11 @@
         button.fold:hover { color: var(--text); }
         ul.list.kids { grid-column: 1 / -1; margin: -4px 0 4px 28px; border-left: 2px solid rgba(var(--c-rgb), .55); }
         ul.list.kids > li:first-child { border-top: 1px solid var(--line); }
+        /* the sub-items on a background of their own: the card, lightly tinted with the priority's colour
+           (Doc 20.12.2026: "die Unterordner noch ein bisschen in einer anderen Hintergrundfarbe") */
+        ul.list.kids > li:not(.drag-fly):not(.nest-target) {
+            background: linear-gradient(rgba(var(--c-rgb), var(--kid-tint)), rgba(var(--c-rgb), var(--kid-tint))), var(--card);
+        }
         @media (max-width: 480px) { ul.list.kids { margin-left: 20px; } }
         /* held over the middle of an item for a moment: it lights up gold with "unter ..." - letting go puts the item there */
         ul.list li.nest-target {
