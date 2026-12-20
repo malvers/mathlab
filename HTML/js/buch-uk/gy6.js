@@ -151,6 +151,8 @@ window.BuchUK && BuchUK.add('gy6', {
         // vierecke6: the nominative of the node "gleichschenkliges Trapez" (used by the sentence rule above, here as a whole label too)
         'gleichschenklige Trapez': 'рівнобічна трапеція',
         // book uk-4 mathe8-uk:
+        // the gy6 helpers outside every widget that check.mjs counts for every page with gy6 (vierecke6, linien6; as the os6 words)
+        'Parallelogramm': 'Паралелограм', 'Quadrat': 'Квадрат', 'Rechteck': 'Прямокутник',
         // book uk-8 mathegy6-uk:
     },
     phrase: [

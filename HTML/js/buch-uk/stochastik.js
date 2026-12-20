@@ -16,6 +16,23 @@ window.BuchUK && BuchUK.add('stochastik', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs stochastik/*)
         // book uk-4 mathe8-uk:
+        // the stochastik helpers outside every widget (treeSVG, the event sets of VOPS / VPRE; check.mjs stochastik/*)
+        'Baumdiagramm': 'Дерево ймовірностей',
+        // baum (Urne = урна, Zug = вибір, mit / ohne Zurücklegen = з поверненням / без повернення; 'Rot' as gy6, the engine's 'Blau' is 'Синя';
+        // the tree letters R/B → Ч/С are rules below)
+        'Rot': 'Червона', 'eine rote Kugel weniger': 'на одну червону кульку менше', 'eine rote Kugel mehr': 'на одну червону кульку більше',
+        'eine blaue Kugel weniger': 'на одну синю кульку менше', 'eine blaue Kugel mehr': 'на одну синю кульку більше',
+        'Anzahl der Züge': 'Кількість виборів', '2 Züge': '2 вибори', '3 Züge': '3 вибори', 'Ziehen': 'Вибір',
+        'ohne Zurücklegen': 'без повернення', 'mit Zurücklegen': 'з поверненням', 'Urne:': 'Урна:',
+        'Ereignis wählen:': 'Вибери подію:', 'Ereignis': 'Подія', 'Baumdiagramm der Urne': 'Дерево ймовірностей для урни', 'unmöglich': 'неможливо',
+        'beide Rot': 'обидві червоні', 'alle Rot': 'усі червоні', 'genau einmal Rot': 'рівно одна червона', 'mindestens einmal Rot': 'щонайменше одна червона',
+        'keinmal Rot': 'жодної червоної', 'beide gleich': 'обидві однакові', 'alle gleich': 'усі однакові', 'leeren': 'очистити',
+        // simulation (Wappen = герб, the coin letters W/Z → Г/Ч; "Würfel" is a rule on its seg button: in gy7 the word is the cube)
+        'Münze': 'Монета', 'Zwei Würfel': 'Два кубики', 'Urne': 'Урна', 'Wappen': 'герб', 'Sechs': 'шістка', 'Augensumme 7': 'сума очок 7',
+        'beide rot (3 rot, 2 blau, ohne Zurücklegen)': 'обидві червоні (3 червоні, 2 сині, без повернення)',
+        'mindestens eine Sechs in vier Würfen': 'щонайменше одна шістка за чотири кидки', 'Zufallsversuch': 'Випадковий експеримент', 'Durchführen:': 'Провести:',
+        'Relative Häufigkeit in Abhängigkeit von der Anzahl der Versuche': 'Відносна частота залежно від кількості спроб',
+        'VERSUCHE n': 'СПРОБИ n', 'TREFFER': 'УСПІХИ', 'REL. HÄUFIGKEIT': 'ВІДН. ЧАСТОТА', 'WAHRSCHEINLICHKEIT': 'ЙМОВІРНІСТЬ', 'De Méré': 'Де Мере',
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:
@@ -36,6 +53,16 @@ window.BuchUK && BuchUK.add('stochastik', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs stochastik/*)
         // book uk-4 mathe8-uk:
+        // the helpers: the events of VOPS / VPRE
+        ['$A$ oder $B$ (oder beide)', '$A$ або $B$ (або обидві)'], ['$A$ und $B$', '$A$ і $B$'], ['weder $A$ noch $B$', 'ні $A$, ні $B$'],
+        ['nicht $A$ und nicht $B$', 'не $A$ і не $B$'], ['nicht $A$ oder nicht $B$', 'не $A$ або не $B$'], ['nicht beide', 'не обидві'], ['nicht $A$', 'не $A$'],
+        ['gerade · Vielfaches von 3', 'парне · кратне 3'], ['Primzahl · größer als 6', 'просте · більше за 6'],
+        // baum, simulation
+        ['Klicke auf die Enden der Pfade (rechts im Baum) oder wähle oben ein Ereignis. ', 'Натисни на кінці шляхів (праворуч у дереві) або вибери подію вгорі. '],
+        ['Das Buch rechnet dir die Pfadregeln vor.', 'Підручник покаже тобі обчислення за правилами для гілок.'],
+        ['<b>1. Pfadregel</b> (multiplizieren entlang des Pfades):', '<b>1-ше правило</b> (множимо вздовж шляху):'],
+        ['<b>2. Pfadregel</b> (Pfade addieren):', '<b>2-ге правило</b> (додаємо шляхи):'],
+        ['Ereignis: <b>', 'Подія: <b>'], ['Zuletzt: ', 'Останні: '], ['Noch kein Versuch – starte mit +1 oder +10.', 'Ще жодної спроби — почни з +1 або +10.'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:
@@ -56,6 +83,14 @@ window.BuchUK && BuchUK.add('stochastik', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs stochastik/*)
         // book uk-4 mathe8-uk:
+        // the letters in the trees: R/B (rot/blau) → Ч/С (червона/синя), the ends of the paths and "$P(\text{RB}) = …$" (notatsiia.md: letters from Ukrainian words)
+        [/(font-weight:700">)([RB])(<\/(?:text|tspan)>)/g, (m, a, l, b) => a + (l === 'R' ? 'Ч' : 'С') + b],
+        [/(<text x="10" y="20">)([RB]{2,3})(<\/text>)/g, (m, a, k, b) => a + k.replace(/[RB]/g, l => (l === 'R' ? 'Ч' : 'С')) + b],
+        [/\\text\{([RB]+)\}/g, (m, k) => '\\text{' + k.replace(/[RB]/g, l => (l === 'R' ? 'Ч' : 'С')) + '}'],
+        // simulation: the die on its seg button, the coin W/Z → Г/Ч (герб/число), the urn's results RB → ЧС
+        [/(data-x="wuerfel">)Würfel(?=<)/g, '$1Кубик'],
+        [/(margin-right:10px">)W</g, '$1Г<'], [/(margin-right:10px">)Z</g, '$1Ч<'],
+        [/(margin-right:10px">)([RB]{2})</g, (m, a, k) => a + k.replace(/[RB]/g, l => (l === 'R' ? 'Ч' : 'С')) + '<'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:

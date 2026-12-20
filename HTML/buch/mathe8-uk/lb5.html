@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика OS 8 · Розділ 5 · Випадкові події | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Моделювання, дерево ймовірностей і правила для гілок, з поверненням і без повернення, комбінаторний підрахунок. Розділ 5 інтерактивного підручника Математика · Oberschule 8: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · OBERSCHULE 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 5 · ТЕМАТИЧНИЙ БЛОК 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 5 · ТЕМАТИЧНИЙ БЛОК 5 · КВІТЕНЬ</p>
+            <h1>Випадкові події</h1>
+            <p class="b-hero-lead">Скільки пакетиків із наліпками треба купити, щоб заповнити альбом? Яка ймовірність двічі поспіль виграти на колесі фортуни?
+                Скільки варіантів має кодовий замок? Деякі запитання розв’язують обчисленням, а інші найшвидше перевірити, тисячу разів провівши експеримент на комп’ютері.
+                Ти навчишся і того, й іншого: <b>моделювати</b> випадкові експерименти та знаходити ймовірності за допомогою <b>дерева ймовірностей</b>, <b>правил для гілок</b> і вдалого <b>підрахунку</b>.</p>
+            <div class="b-chips"><span class="b-chip">14 ГОД.</span><span class="b-chip">4 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="gluecksrad8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li><b>моделювати</b> випадкові експерименти за допомогою випадкових чисел і пояснювати відносні частоти</li>
+                <li>зображати багатоетапні випадкові експерименти <b>деревом ймовірностей</b> і обчислювати за <b>правилами для гілок</b></li>
+                <li>розрізняти вибір <b>з поверненням і без повернення</b>, використовувати <b>протилежну подію</b></li>
+                <li>підраховувати варіанти за <b>правилом добутку</b> і за допомогою $n!$</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1/2" data-ph="Дріб"><p class="b-q-text">Яка ймовірність випадіння парного числа на гральному кубику?</p><div class="b-sol"><p>$\tfrac{3}{6} = \tfrac{1}{2}$</p></div></div>
+            <div class="b-q" data-ans="75" data-ph="%"><p class="b-q-text">Скільки відсотків становить $\tfrac{3}{4}$?</p><div class="b-sol"><p>75 %</p></div></div>
+            <div class="b-q" data-ans="1/6" data-ph="Дріб"><p class="b-q-text">Обчисли $\tfrac{1}{2} \cdot \tfrac{1}{3}$.</p><div class="b-sol"><p>$\tfrac{1}{6}$</p></div></div>
+            <div class="b-q" data-ans="0,46" data-ph="Десятковий дріб"><p class="b-q-text">Монету підкинули 50 разів, герб випав 23 рази. Яка відносна частота?</p><div class="b-sol"><p>$\tfrac{23}{50} = 0{,}46$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">АЛЬБОМ ДЛЯ НАЛІПОК</div>
+            <div class="b-text"><p>Маленький альбом має 6 наліпок, у кожному пакетику випадково одна з них. Змоделюйте це гральним кубиком: кидайте, доки кожне число не випаде хоча б раз.</p>
+                <ul><li>Скільки разів довелося кидати? Зберіть результати всього класу й обчисліть середнє арифметичне.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВИЙМАЄМО ДВІ КУЛЬКИ</div>
+            <div class="b-text"><p>У мішечку 3 червоні й 2 сині кульки. Вийміть послідовно дві кульки, не повертаючи першої.</p>
+                <ul><li>Як часто обидві червоні? Проведіть по 50 спроб у кожній групі. А якщо першу кульку повертати?</li></ul></div>
+            <span class="b-pair">→ Пункти 2 і 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЛАВКА</div>
+            <div class="b-text"><p>Скількома способами двоє, троє, четверо людей можуть сісти на лавку?</p>
+                <ul><li>Запишіть усі варіанти. Чи знайдете ви закономірність, не записуючи всього?</li></ul></div>
+            <span class="b-pair">→ Пункт 4</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Моделюємо випадкові експерименти" data-toc-k="1" data-toc-short="1 Моделювання">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Моделюємо випадкові експерименти</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Скільки пакетиків потрібно для альбому, обчислити важко. Але це можна відтворити: гральний кубик замінює пакетики.
+                Хто зробить це дуже багато разів, отримає добру оцінку. Це називають <b>моделюванням</b> (симуляцією).</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЧАСТОТА І МОДЕЛЮВАННЯ</div>
+                <div class="b-text">
+                    <p>У <b>випадковому експерименті</b> можливі кілька результатів, і який із них настане, передбачити не можна. <b>Подія</b> об’єднує результати, наприклад «парне число».</p>
+                    <p><b>Відносна частота</b> = кількість успіхів : кількість спроб</p>
+                    <p><b>Закон великих чисел:</b> при дуже великій кількості спроб відносна частота стабілізується поблизу ймовірності.</p>
+                    <p><b>Моделювання:</b> експеримент замінюють простим випадковим пристроєм, наприклад кубиком, монетою або випадковими числами, і проводять його дуже багато разів.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Випадкові числа:</b> клавіша Ran# калькулятора або в електронній таблиці =RANDBETWEEN(1;6) (у німецькій версії =ZUFALLSBEREICH(1;6)).</p>
+            <p class="b-note"><b>Класична ймовірність:</b> якщо всі результати рівноможливі, то $P(E) = \dfrac{\text{кількість сприятливих результатів}}{\text{кількість усіх результатів}}$ (у німецьких підручниках «Laplace-Versuch»).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЗАКОН ВЕЛИКИХ ЧИСЕЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери експеримент і проведи його 10, 100 і 1000 разів. Спочатку відносна частота сильно коливається, а потім стабілізується.</p>
+        <div data-widget="simulation"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КОЛИ АЛЬБОМ ЗАПОВНЕНО?</div>
+        <p class="b-help" style="margin:0 0 12px">Купуй пакетик за пакетиком або одразу змоделюй тисячу альбомів.</p>
+        <div data-widget="sammel8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ВІДНОСНА ЧАСТОТА</div>
+            <div class="b-text"><p>Гральний кубик підкинули 600 разів, шістка випала 94 рази. Порівняй відносну частоту з імовірністю.</p></div>
+            <div class="b-sol"><p>$\tfrac{94}{600} \approx 0{,}157 = 15{,}7\,\%$. Імовірність дорівнює $\tfrac{1}{6} \approx 16{,}7\,\%$.</p>
+                <p><span class="b-res">Значення близькі, але майже ніколи не збігаються точно.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ПЛАНУЄМО МОДЕЛЮВАННЯ</div>
+            <div class="b-text"><p>У лотерейному кіоску виграє кожен п’ятий квиток. Як часто серед 10 квитків буде щонайменше два виграші? Сплануй моделювання.</p></div>
+            <div class="b-sol"><p>Генеруй випадкові числа від 1 до 5, число 1 означає виграш. Кожні 10 чисел — одна серія. Перевір, чи є серед них щонайменше дві одиниці. Повтори це 1000 разів.</p>
+                <p><span class="b-res">Частка серій із щонайменше двома виграшами є оцінкою ймовірності.</span> Вона становить приблизно 62 %.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Монету підкинули 200 разів, герб випав 108 разів. Обчисли відносну частоту й порівняй з імовірністю.</p></div>
+            <div class="b-sol"><p>$\tfrac{108}{200} = 0{,}54$. Імовірність дорівнює $0{,}5$. Відхилення на 4 відсоткові пункти при 200 підкиданнях — цілком звичайне.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Як можна змоделювати гральним кубиком: а) підкидання монети &nbsp; б) подію з імовірністю $\tfrac{1}{3}$ &nbsp; в) подію з імовірністю $\tfrac{1}{4}$?</p></div>
+            <div class="b-sol"><p>а) парне число = герб &nbsp; б) 1 або 2 = успіх &nbsp; в) якщо випало 5 або 6, кидати знову, інакше 1 — успіх (1 із 4 рівноможливих чисел).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Клас багато разів повторював випадковий експеримент: після 10 спроб — 4 успіхи, після 100 спроб — 31, після 1000 спроб — 334. Яку ймовірність ти припускаєш? Чому 10 спроб недостатньо?</p></div>
+            <div class="b-sol"><p>0,4, потім 0,31, потім 0,334: імовірно $\tfrac{1}{3}$. При 10 спробах відносна частота ще сильно коливається.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Для альбому з 6 наліпками моделювання дало в середньому 14,6 пакетика. Можна довести, що в середньому потрібно $6 \cdot \left(1 + \tfrac{1}{2} + \tfrac{1}{3} + \tfrac{1}{4} + \tfrac{1}{5} + \tfrac{1}{6}\right)$ пакетиків. Обчисли й порівняй.</p></div>
+            <div class="b-sol"><p>Вираз у дужках дорівнює 2,45, помножене на 6 — 14,7. Моделювання дуже близьке до цього.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У квадрат зі стороною 1 випадково потрапляють 1000 точок. 786 із них лежать у чверті круга радіуса 1 з центром в одній з вершин. Оціни звідси $\pi$ і поясни, чому це працює.</p></div>
+            <div class="b-sol"><p>Чверть круга має площу $\tfrac{\pi}{4}$, квадрат — площу 1. Отже, частка влучень приблизно дорівнює $\tfrac{\pi}{4}$: $\pi \approx 4 \cdot 0{,}786 = 3{,}144$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,18" data-ph="Десятковий дріб"><p class="b-q-text">За 50 кидків шістка випала 9 разів. Яка відносна частота?</p><div class="b-sol"><p>$\tfrac{9}{50} = 0{,}18$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Що стверджує закон великих чисел?</p><div class="b-mc"><button>Після шести кидків шістка випаде напевно.</button><button>При багатьох спробах відносна частота близька до ймовірності.</button><button>Після багатьох програшів виграш стає ймовірнішим.</button></div><div class="b-sol"><p>Кубик не має пам’яті. Лише при дуже великій кількості спроб відносна частота стабілізується.</p></div></div>
+        <div class="b-q" data-ans="3,16" data-ph="π ≈"><p class="b-q-text">Із 1000 випадкових точок у квадраті 790 лежать у чверті круга. Яку оцінку $\pi$ це дає?</p><div class="b-sol"><p>$4 \cdot 0{,}79 = 3{,}16$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Дерево ймовірностей і правила для гілок" data-toc-k="2" data-toc-short="2 Дерево">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Дерево ймовірностей і правила для гілок</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Колесо фортуни крутять двічі. На першому етапі є два або три результати, на другому — для кожного з них знову ті самі.
+                <b>Дерево ймовірностей</b> наочно показує всі шляхи, а на кожній гілці записано її ймовірність.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛА ДЛЯ ГІЛОК</div>
+                <div class="b-text">
+                    <p><b>Багатоетапний випадковий експеримент</b> складається з кількох випадкових експериментів, проведених один за одним. У дереві ймовірностей сума ймовірностей гілок, що виходять з однієї точки, дорівнює 1.</p>
+                    <p><b>Правило множення (1-ше правило):</b> імовірність шляху дорівнює добутку ймовірностей уздовж цього шляху.</p>
+                    <p><b>Правило додавання (2-ге правило):</b> імовірність події дорівнює сумі ймовірностей усіх шляхів, що їй відповідають.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Перевірка:</b> сума ймовірностей усіх шляхів дорівнює 1.</p>
+            <p class="b-note"><b>Дошка Гальтона:</b> кулька біля кожного цвяха з імовірністю $\tfrac{1}{2}$ падає ліворуч або праворуч. Кожен ряд — це один етап.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МАЙСТЕРНЯ ДЕРЕВ ЙМОВІРНОСТЕЙ</div>
+        <p class="b-help" style="margin:0 0 12px">Спочатку вибери «з поверненням». Вибери подію або натискай на кінці шляхів: імовірності множаться й додаються.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ДВА КИДКИ КУБИКА</div>
+            <div class="b-text"><p>Гральний кубик підкидають двічі. Яка ймовірність двох шісток? Яка ймовірність рівно однієї шістки?</p></div>
+            <div class="b-sol"><p>Етапи: шістка з імовірністю $\tfrac{1}{6}$, не шістка — $\tfrac{5}{6}$. Дві шістки: $\tfrac{1}{6} \cdot \tfrac{1}{6} = \tfrac{1}{36}$.</p>
+                <p>Рівно одна шістка: два шляхи, $\tfrac{1}{6} \cdot \tfrac{5}{6} + \tfrac{5}{6} \cdot \tfrac{1}{6} = \tfrac{10}{36} = \tfrac{5}{18}$.</p>
+                <p><span class="b-res">$P(\text{дві шістки}) = \tfrac{1}{36} \approx 2{,}8\,\%$, $\;P(\text{рівно одна}) = \tfrac{5}{18} \approx 27{,}8\,\%$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · КОЛЕСО ФОРТУНИ</div>
+            <div class="b-text"><p>Колесо фортуни показує червоний колір з імовірністю $\tfrac{1}{2}$, синій — $\tfrac{1}{3}$, жовтий — $\tfrac{1}{6}$. Його крутять двічі. Яка ймовірність двічі отримати той самий колір?</p></div>
+            <div class="b-sol"><p>Три шляхи: $\tfrac{1}{2} \cdot \tfrac{1}{2} + \tfrac{1}{3} \cdot \tfrac{1}{3} + \tfrac{1}{6} \cdot \tfrac{1}{6} = \tfrac{9}{36} + \tfrac{4}{36} + \tfrac{1}{36} = \tfrac{14}{36}$</p>
+                <p><span class="b-res">$P = \tfrac{7}{18} \approx 38{,}9\,\%$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Монету підкидають тричі. Накресли дерево ймовірностей. Яка ймовірність тричі отримати герб, а яка — рівно двічі?</p></div>
+            <div class="b-sol"><p>8 рівноможливих шляхів. Тричі герб: $\tfrac{1}{8}$. Рівно двічі (ГГЧ, ГЧГ, ЧГГ): $\tfrac{3}{8}$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>В урні 4 червоні й 1 синя кулька. Двічі виймають кульку з поверненням. Обчисли $P(\text{обидві червоні})$, $P(\text{обидві сині})$ і $P(\text{різні кольори})$.</p></div>
+            <div class="b-sol"><p>$\tfrac{16}{25}$, $\tfrac{1}{25}$ і $\tfrac{4}{25} + \tfrac{4}{25} = \tfrac{8}{25}$. Перевірка: $16 + 1 + 8 = 25$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Леся влучає в отвір футбольної мішені при кожному ударі з імовірністю 0,3. Вона б’є двічі. Яка ймовірність, що вона влучить двічі, а яка — що щонайменше один раз?</p></div>
+            <div class="b-sol"><p>Двічі: $0{,}3 \cdot 0{,}3 = 0{,}09$. Щонайменше раз: $0{,}09 + 0{,}21 + 0{,}21 = 0{,}51$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Дошка Гальтона має 3 ряди цвяхів, під ними 4 комірки. Яка ймовірність, що кулька потрапить у крайню ліву комірку, а яка — у другу зліва?</p></div>
+            <div class="b-sol"><p>Крайня ліва — лише шлях ЛЛЛ: $\tfrac{1}{8}$. Друга комірка: один раз праворуч, три шляхи (ПЛЛ, ЛПЛ, ЛЛП): $\tfrac{3}{8}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Імовірність двічі отримати червоний колір при двох обертах колеса фортуни має становити 0,36. Якою має бути частка червоного? Який кут має червоний сектор?</p></div>
+            <div class="b-sol"><p>$p \cdot p = 0{,}36$, тобто $p = 0{,}6$. Кут: $0{,}6 \cdot 360^\circ = 216^\circ$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1/36" data-ph="Дріб"><p class="b-q-text">Яка ймовірність двох шісток при двох кидках?</p><div class="b-sol"><p>$\tfrac{1}{6} \cdot \tfrac{1}{6} = \tfrac{1}{36}$</p></div></div>
+        <div class="b-q" data-ans="0,36" data-ph="Десятковий дріб"><p class="b-q-text">В урні 3 червоні й 2 сині кульки, двічі виймають з поверненням. Яка ймовірність, що обидві червоні? Відповідь запиши десятковим дробом.</p><div class="b-sol"><p>$\tfrac{3}{5} \cdot \tfrac{3}{5} = \tfrac{9}{25} = 0{,}36$</p></div></div>
+        <div class="b-q" data-ans="0,5" data-ph="Десятковий дріб"><p class="b-q-text">Монету підкидають двічі. Яка ймовірність рівно одного герба?</p><div class="b-sol"><p>$\tfrac{1}{4} + \tfrac{1}{4} = 0{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="З поверненням і без повернення" data-toc-k="3" data-toc-short="3 Повернення">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Залежні чи незалежні: з поверненням і без повернення</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У мішечку 3 червоні й 2 сині кульки. Якщо першу червону кульку не повернути, то під час другого вибору серед 4 кульок лише 2 червоні.
+                Імовірності другого етапу залежать від першого вибору.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОВЕРНЕННЯ І ПРОТИЛЕЖНА ПОДІЯ</div>
+                <div class="b-text">
+                    <p><b>З поверненням:</b> на кожному етапі ті самі ймовірності. Вибори <b>незалежні</b> один від одного.</p>
+                    <p><b>Без повернення:</b> після кожного вибору змінюються кількість і склад. Імовірності наступного етапу <b>залежать</b> від попереднього результату.</p>
+                    <p><b>Протилежна подія:</b> $P(\overline{E}) = 1 - P(E)$. Особливо зручно для «щонайменше один раз»: $P(\text{щонайменше раз}) = 1 - P(\text{жодного разу})$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Без повернення</b> — це, наприклад, карткові ігри, лото й лотерейні квитки з відра.</p>
+            <p class="b-note"><b>Без пам’яті:</b> кубик не знає, що випало раніше. Кидки завжди незалежні.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · БЕЗ ПОВЕРНЕННЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Порівняй числа на гілках другого етапу: без повернення і з поверненням. Змінюй також кількість кульок.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ДВІ ЧЕРВОНІ КУЛЬКИ</div>
+            <div class="b-text"><p>3 червоні й 2 сині кульки, дві виймають без повернення. Яка ймовірність, що обидві червоні? Порівняй із вибором з поверненням.</p></div>
+            <div class="b-sol"><p>Без повернення: $\tfrac{3}{5} \cdot \tfrac{2}{4} = \tfrac{6}{20} = \tfrac{3}{10} = 0{,}3$. З поверненням: $\tfrac{3}{5} \cdot \tfrac{3}{5} = \tfrac{9}{25} = 0{,}36$.</p>
+                <p><span class="b-res">Без повернення «обидві червоні» менш імовірно: 30 % замість 36 %.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ЩОНАЙМЕНШЕ ОДНА ШІСТКА</div>
+            <div class="b-text"><p>Яка ймовірність щонайменше однієї шістки за чотири кидки?</p></div>
+            <div class="b-sol"><p>Протилежна подія: жодної шістки, $\left(\tfrac{5}{6}\right)^4 = \tfrac{625}{1296}$. Отже, $1 - \tfrac{625}{1296} = \tfrac{671}{1296} \approx 0{,}518$.</p>
+                <p><span class="b-res">Трохи більше ніж 50 %. Без протилежної події довелося б додавати 15 шляхів.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>У мішечку 2 червоні й 3 зелені кульки. Дві виймають без повернення. Обчисли $P(\text{обидві червоні})$, $P(\text{обидві зелені})$ і $P(\text{різні кольори})$.</p></div>
+            <div class="b-sol"><p>$\tfrac{2}{5} \cdot \tfrac{1}{4} = \tfrac{1}{10}$, $\;\tfrac{3}{5} \cdot \tfrac{2}{4} = \tfrac{3}{10}$, $\;1 - \tfrac{1}{10} - \tfrac{3}{10} = \tfrac{6}{10}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши ймовірність протилежної події. а) випаде шістка &nbsp; б) у лотерейному кіоску з 20 % виграшних квитків витягнути виграшний квиток &nbsp; в) подія з $P(E) = 0{,}07$</p></div>
+            <div class="b-sol"><p>а) $\tfrac{5}{6}$ (не шістка) &nbsp; б) $0{,}8$ (невиграшний квиток) &nbsp; в) $0{,}93$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У відрі 4 виграшні й 16 невиграшних квитків. Ти витягаєш два квитки. Яка ймовірність, що обидва виграшні? Яка ймовірність щонайменше одного виграшу?</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{20} \cdot \tfrac{3}{19} = \tfrac{12}{380} \approx 0{,}032$. Щонайменше один виграш: $1 - \tfrac{16}{20} \cdot \tfrac{15}{19} = 1 - \tfrac{240}{380} = \tfrac{140}{380} \approx 0{,}368$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Яка ймовірність щонайменше однієї шістки за три кидки?</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac{5}{6}\right)^3 = 1 - \tfrac{125}{216} = \tfrac{91}{216} \approx 0{,}421$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Скільки разів щонайменше треба кинути кубик, щоб імовірність щонайменше однієї шістки перевищила 90 %? Спробуй на калькуляторі.</p></div>
+            <div class="b-sol"><p>Шукаємо $\left(\tfrac{5}{6}\right)^n &lt; 0{,}1$. $\left(\tfrac{5}{6}\right)^{12} \approx 0{,}112$, $\left(\tfrac{5}{6}\right)^{13} \approx 0{,}093$. Отже, щонайменше 13 разів.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,1" data-ph="Десятковий дріб"><p class="b-q-text">3 червоні й 2 сині кульки, дві без повернення. Яка ймовірність, що обидві сині?</p><div class="b-sol"><p>$\tfrac{2}{5} \cdot \tfrac{1}{4} = \tfrac{1}{10}$</p></div></div>
+        <div class="b-q" data-ans="0,65" data-ph="Десятковий дріб"><p class="b-q-text">$P(E) = 0{,}35$. Чому дорівнює ймовірність протилежної події?</p><div class="b-sol"><p>$1 - 0{,}35 = 0{,}65$</p></div></div>
+        <div class="b-q" data-ans="0,875" data-ph="Десятковий дріб"><p class="b-q-text">Монету підкидають тричі. Яка ймовірність щонайменше одного герба?</p><div class="b-sol"><p>$1 - \tfrac{1}{8} = \tfrac{7}{8} = 0{,}875$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Комбінаторний підрахунок" data-toc-k="4" data-toc-short="4 Підрахунок">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 4</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">4</span>Комбінаторний підрахунок</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Велосипедний замок має три диски з цифрами від 0 до 9. Для кожної цифри на першому диску є 10 на другому, для кожної такої пари — знову 10 на третьому.
+                Це $10 \cdot 10 \cdot 10 = 1000$ варіантів. Хто вгадує, має з першої спроби шанс $\tfrac{1}{1000}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛО ДОБУТКУ І ФАКТОРІАЛ</div>
+                <div class="b-text">
+                    <p><b>Правило добутку</b> («Zählprinzip»): якщо вибір складається з кількох кроків, що мають $n_1$, $n_2$, $n_3$, … варіантів, то загалом є $n_1 \cdot n_2 \cdot n_3 \cdot \ldots$ варіантів.</p>
+                    <p><b>Перестановки:</b> $n$ різних предметів можна впорядкувати $n! = n \cdot (n - 1) \cdot \ldots \cdot 2 \cdot 1$ способами; читають «$n$ факторіал». Наприклад, $3! = 6$, $4! = 24$, $5! = 120$.</p>
+                    <p>Якщо всі варіанти рівноможливі, то кожен окремий із них має ймовірність $\dfrac{1}{\text{кількість варіантів}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Калькулятор:</b> клавіша $x!$ обчислює факторіал.</p>
+            <p class="b-note"><b>Факторіали швидко ростуть:</b> $10! = 3\,628\,800$. Стільки варіантів розсадження є вже для десяти осіб.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВПОРЯДКОВУЄМО Й ЛІЧИМО</div>
+        <p class="b-help" style="margin:0 0 12px">У режимі «Перестановки» видно всі варіанти розсадження для чотирьох осіб. У режимі «Правило добутку» ти змінюєш кількість варіантів на кожному кроці.</p>
+        <div data-widget="zaehlenos8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 7 · PIN-КОД</div>
+            <div class="b-text"><p>PIN-код складається з чотирьох цифр від 0 до 9. Скільки існує PIN-кодів? Яка ймовірність, що хтось вгадає його за три спроби?</p></div>
+            <div class="b-sol"><p>$10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$. Три різні спроби влучають з імовірністю $\tfrac{3}{10\,000} = 0{,}03\,\%$.</p>
+                <p><span class="b-res">10 000 PIN-кодів, шанс вгадати мізерний.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 8 · РОЗСАДЖЕННЯ</div>
+            <div class="b-text"><p>П’ятеро людей випадково сідають на п’ять стільців. Скільки є варіантів розсадження? Яка ймовірність, що вони сидітимуть точно за абеткою?</p></div>
+            <div class="b-sol"><p>Перший стілець — 5 варіантів, другий — 4, потім 3, 2, 1: $5! = 120$.</p>
+                <p><span class="b-res">120 варіантів розсадження, за абеткою — з імовірністю $\tfrac{1}{120}$.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Їдальня пропонує 3 закуски, 4 основні страви й 2 десерти. Скільки різних комплексних обідів по одній страві кожного виду існує?</p></div>
+            <div class="b-sol"><p>$3 \cdot 4 \cdot 2 = 24$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли $4!$, $6!$ і $7!$.</p></div>
+            <div class="b-sol"><p>$24$, $720$, $5040$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Чотири бігунки фінішують. Скільки можливих порядків фінішу? Скільки варіантів лише для золота й срібла?</p></div>
+            <div class="b-sol"><p>$4! = 24$ порядки. Золото й срібло: $4 \cdot 3 = 12$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Замок валізи має 4 диски з цифрами від 0 до 9. Скільки часу щонайбільше займе перебір усіх комбінацій, якщо на одну потрібно 2 секунди?</p></div>
+            <div class="b-sol"><p>$10\,000 \cdot 2\,\text{с} = 20\,000\,\text{с} \approx 5{,}6$ години.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>З літер К, І, Н, О випадково складають «слово», використовуючи кожну літеру рівно один раз. Скільки існує слів? Яка ймовірність, що слово починається з К? Яка ймовірність, що це слово КІНО?</p></div>
+            <div class="b-sol"><p>$4! = 24$ слова. З К починаються $3! = 6$ із них: $\tfrac{6}{24} = \tfrac{1}{4}$. КІНО: $\tfrac{1}{24}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="120" data-ph="Число"><p class="b-q-text">Обчисли $5!$.</p><div class="b-sol"><p>$5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Комплектів"><p class="b-q-text">Скільки комплектів одягу можна скласти з 3 футболок і 2 штанів?</p><div class="b-sol"><p>$3 \cdot 2 = 6$</p></div></div>
+        <div class="b-q" data-ans="0,001" data-ph="Десятковий дріб"><p class="b-q-text">Замок має 3 диски по 10 цифр. Яка ймовірність вгадати комбінацію з першої спроби?</p><div class="b-sol"><p>$\tfrac{1}{1000} = 0{,}001$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Підкидають два гральні кубики. Яка ймовірність суми очок 12, а яка — суми очок 7?</p></div>
+            <div class="b-sol"><p>Сума 12 — лише 6 і 6: $\tfrac{1}{36}$. Сума 7 — 1+6, 2+5, 3+4, 4+3, 5+2, 6+1: $\tfrac{6}{36} = \tfrac{1}{6}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із відсотками:</b> два дні поспіль дощ іде щодня з імовірністю 20 %, незалежно один від одного. Яка ймовірність, що обидва дні будуть сухими?</p></div>
+            <div class="b-sol"><p>$0{,}8 \cdot 0{,}8 = 0{,}64 = 64\,\%$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Дошка Гальтона має 4 ряди і 5 комірок. Яка ймовірність, що кулька потрапить у крайню праву комірку? А в середню (двічі ліворуч, двічі праворуч)?</p></div>
+            <div class="b-sol"><p>Крайня права: $\left(\tfrac{1}{2}\right)^4 = \tfrac{1}{16}$. Середня: 6 шляхів (ЛЛПП, ЛПЛП, ЛППЛ, ПЛЛП, ПЛПЛ, ППЛЛ): $\tfrac{6}{16} = \tfrac{3}{8}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Зустрічаються троє людей. Яка ймовірність, що всі вони мають дні народження в різні дні? Рахуй 365 днів.</p></div>
+            <div class="b-sol"><p>Друга людина з імовірністю $\tfrac{364}{365}$ має інший день, ніж перша, третя з імовірністю $\tfrac{363}{365}$ — інший, ніж обидві: $\tfrac{364}{365} \cdot \tfrac{363}{365} \approx 0{,}992$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: суперечка 1654 року" data-toc-k="Е" data-toc-short="Де Мере">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Суперечка 1654 року</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Французький дворянин <b>шевальє де Мере</b> любив битися об заклад, граючи в кості. Його перший заклад: за чотири кидки випаде щонайменше одна шістка.
+                На тривалий час він вигравав, бо ймовірність дорівнює $1 - \left(\tfrac{5}{6}\right)^4 \approx 51{,}8\,\%$.</p>
+            <p>Його другий заклад: за 24 кидки двох кубиків щонайменше раз випаде дві шістки. Він думав, що це так само вигідно. Але на тривалий час він програвав:
+                $1 - \left(\tfrac{35}{36}\right)^{24} \approx 49{,}1\,\%$. Він запитав математика <b>Блеза Паскаля</b>. Той 1654 року листувався про це з <b>П’єром Ферма</b>,
+                і з цих листів постала теорія ймовірностей.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> листування Б. Паскаля і П. Ферма, літо 1654 року (Œuvres de Fermat, том 2). Числа перераховано за допомогою протилежної події.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МОДЕЛЮВАННЯ</h4><p>випадковий пристрій замість експерименту, дуже багато повторень; відносна частота наближає ймовірність</p></div>
+        <div><p>94 шістки за 600 кидків: 15,7 %</p></div></div>
+    <div class="b-rueck"><div><h4>ПРАВИЛА ДЛЯ ГІЛОК</h4><p>уздовж шляху множити, шляхи однієї події додавати</p></div>
+        <div><p>рівно одна шістка за два кидки: $\tfrac{10}{36}$</p></div></div>
+    <div class="b-rueck"><div><h4>ПОВЕРНЕННЯ · ПРОТИЛЕЖНА ПОДІЯ</h4><p>без повернення ймовірності змінюються; $P(\overline{E}) = 1 - P(E)$</p></div>
+        <div><p>$\tfrac{3}{5} \cdot \tfrac{2}{4} = 0{,}3$</p></div></div>
+    <div class="b-rueck"><div><h4>ПІДРАХУНОК</h4><p>кількості варіантів на кроках перемножити; $n$ предметів упорядкувати: $n!$</p></div>
+        <div><p>замок: 1000, $5! = 120$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="1/4" data-ph="Дріб"><p class="b-q-text">Монету підкидають двічі. Яка ймовірність двічі отримати число?</p><div class="b-sol"><p>$\tfrac{1}{2} \cdot \tfrac{1}{2} = \tfrac{1}{4}$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="Число"><p class="b-q-text">Скількома способами 4 людини можуть стати в ряд?</p><div class="b-sol"><p>$4! = 24$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">За якого вибору ймовірності змінюються від кроку до кроку?</p><div class="b-mc"><button>без повернення</button><button>з поверненням</button></div><div class="b-sol"><p>Без повернення змінюється вміст урни.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · ПОМІРКУЙ</div>
+            <div class="b-q" data-ans="0,6" data-ph="Десятковий дріб"><p class="b-q-text">У мішечку 2 червоні й 3 сині кульки. Дві виймають без повернення. Яка ймовірність, що вони різних кольорів?</p><div class="b-sol"><p>$\tfrac{2}{5} \cdot \tfrac{3}{4} + \tfrac{3}{5} \cdot \tfrac{2}{4} = \tfrac{6}{20} + \tfrac{6}{20} = 0{,}6$</p></div></div>
+            <div class="b-q" data-ans="0,75" data-ph="Десятковий дріб"><p class="b-q-text">Яка ймовірність щонайменше одного герба при двох підкиданнях монети?</p><div class="b-sol"><p>$1 - \tfrac{1}{4} = 0{,}75$</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="Число"><p class="b-q-text">Із 5 учнів обирають старосту класу, заступника й скарбника, кожен обіймає щонайбільше одну посаду. Скільки існує варіантів?</p><div class="b-sol"><p>$5 \cdot 4 \cdot 3 = 60$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Сотні кульок — правила для гілок у дії</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА В КУБИКИ</span><span class="b-lab-what">Два кубики з власними написами: хто частіше виграє?</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Oberschule, 8 клас, напрям Realschule · тематичний блок 5 за саксонською навчальною програмою Oberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали. Емодзі: Apple, через emoji-data від iamcal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-uk/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-uk/gy8.js"></script>
+<script src="../../js/buch-os8.js"></script>
+<script src="../../js/buch-uk/os8.js"></script>
+</body>
+</html>

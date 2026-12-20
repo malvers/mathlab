@@ -418,3 +418,75 @@ Book uk-3 (OS 7, Realschulbildungsgang, 20.12.2026). Keeps every decision of uk-
 | Dichte, Masse, Messbecher, Hohlkörper | густина, маса, мірний стакан, порожнисте тіло |
 | Parkett, Kachel, Schablone, Verschiebung, Drehung | паркет, плитка, шаблон, паралельне перенесення, поворот |
 | platonische Körper | правильні многогранники (платонові тіла) |
+
+## uk-4 mathe8-uk
+
+Book uk-4 (OS 8, Realschule track, 20.12.2026). Keeps every decision of uk-1 and uk-2; what grade 8 added:
+
+- **Linear functions keep the widgets' letters:** $y = m \cdot x + n$ (кутовий коефіцієнт $m$, $n$ = ордината точки перетину з віссю y),
+  because linearos8, gerade and lgsgrafos8 draw "m = 2" on the canvas and label their sliders $m$, $n$; lb2-1 and lb2-2 say once that
+  Ukrainian textbooks write $y = kx$ and $y = kx + b$. Proportional function = пряма пропорційність.
+- **Domain / range:** $D(f)$ область визначення, $E(f)$ множина значень (German «Definitionsbereich» $D$, «Wertebereich» $W$ named once).
+- **Solution sets as answers:** «Відповідь: $(2; 3)$.», «рівняння не має коренів», «безліч коренів / розв’язків»; lb2-3 names the
+  German $L = \{(2; 3)\}$ once; the widgets waage, lgsgrafos8 and lgs8 say it the same way by phrases and rules.
+- **Circle:** довжина кола $C$ (German $u$ named once), площа круга $S$, кільце with the widget's $r_a$, $r_i$ (außen / innen named
+  once); Satz des Thales = теорема Фалеса with the remark that Ukrainian books call it «вписаний кут, що спирається на діаметр».
+- **Cylinder:** $S_\text{осн}$, $S_\text{біч}$, $S_\text{вн}$ (inner lateral surface), $S_\text{повн}$; density $\varrho$ («ро»).
+- **Similarity:** zentrische Streckung = гомотетія with the widget's centre $Z$ and коефіцієнт $k$; Hauptähnlichkeitssatz = ознака
+  подібності за двома кутами; Kongruenz = рівність фігур with ССС, СКС, КСК, ССК (German sss, sws, wsw, SsW named once).
+- **Probability:** дерево ймовірностей, правило множення / додавання (1-ше / 2-ге правило для гілок), з поверненням / без повернення,
+  протилежна подія, правило добутку («Zählprinzip»), факторіал; tree letters R/B → Ч/С, coin W/Z → Г/Ч, Galton paths Л/П.
+- **Tariffs:** in tarifos8 the tariffs keep the Latin A and B of the canvas lines (the chapter text says А/Б elsewhere).
+- **Everyday maths:** the German words a child meets in letters and ads named once: Kaltmiete, Nebenkosten, Warmmiete, Abschlag,
+  Mehrwertsteuer (ПДВ), Skonto, Verschnitt, Zinseszins, Auszubildende.
+
+| German | Ukrainian |
+|---|---|
+| Term, Termwert, gleichwertig | вираз, значення виразу, тотожно рівні (вирази) |
+| gleichartige Glieder, zusammenfassen | подібні доданки, зводити подібні доданки |
+| Plusklammer / Minusklammer | плюс / мінус перед дужками |
+| ausmultiplizieren / ausklammern | розкрити дужки (помножити на суму) / винести (спільний множник) за дужки |
+| Rechenbaum, Teilterm, Knoten | дерево обчислення виразу, частина виразу, вузол |
+| Äquivalenzumformung | рівносильне перетворення |
+| keine / unendlich viele Lösungen | коренів немає / безліч коренів |
+| Formel umstellen (nach b) | виразити (b) з формули |
+| Sachaufgabe, Altersaufgabe, Zahlenrätsel | текстова задача, задача на вік, числова загадка |
+| Funktion, eindeutig / eineindeutig / mehrdeutig | функція, однозначна / взаємно однозначна / багатозначна |
+| Argument, Funktionswert | аргумент, значення функції |
+| Steigung, Steigungsdreieck | кутовий коефіцієнт, трикутник нахилу |
+| y-Achsenabschnitt | перетин з віссю y (число $n$) |
+| Nullstelle, Punktprobe | нуль функції, перевірка точки |
+| Gleichsetzungs-, Einsetzungs-, Additionsverfahren | спосіб порівняння, спосіб підстановки, спосіб додавання |
+| Tarif, Grundgebühr (Tarif) | тариф, фіксована / абонентська плата |
+| Sehne, Sekante, Tangente, Passante | хорда, січна, дотична, пряма, що не перетинає коло («Passante») |
+| Thaleskreis | коло Фалеса |
+| Peripheriewinkel, Zentriwinkel, Sehnenviereck | вписаний кут, центральний кут, вписаний чотирикутник |
+| Kreiszahl π, Kreisring | число π, кільце |
+| Rosette, Blatt (der Rosette) | розетка, пелюстка |
+| Kreiszylinder, Hohlzylinder, Mantel | циліндр, порожнистий циліндр, бічна поверхня |
+| Litfaßsäule | афішна тумба |
+| zentrische Streckung, Streckfaktor, Bildpunkt | гомотетія, коефіцієнт гомотетії, точка-образ |
+| Ähnlichkeitsfaktor | коефіцієнт подібності |
+| Försterdreieck, Stab (Schatten) | трикутник лісника, жердина |
+| Zufallsversuch, Ereignis, Treffer | випадковий експеримент, подія, успіх |
+| Gesetz der großen Zahlen, Simulation | закон великих чисел, моделювання |
+| Laplace-Versuch | класична ймовірність (рівноможливі результати) |
+| Baumdiagramm, Pfad, Pfadregel | дерево ймовірностей, шлях, правило для гілок |
+| mit / ohne Zurücklegen, Urne, Zug | з поверненням / без повернення, урна, вибір |
+| Gegenereignis | протилежна подія |
+| Zählprinzip, Anordnung, Fakultät | правило добутку, перестановка, факторіал |
+| Galtonbrett, Losbude, Niete | дошка Гальтона, лотерейний кіоск, невиграшний квиток |
+| Sammelalbum, Tüte, Bild | альбом для наліпок, пакетик, наліпка |
+| Zahlenschloss, Ring | кодовий замок, диск |
+| Kaltmiete, Nebenkosten, Warmmiete | орендна плата без комунальних, комунальні платежі, повна орендна плата |
+| Abschlag, Nachzahlung, Guthaben | авансовий платіж, доплата, переплата |
+| Grundpreis, Arbeitspreis (Strom) | абонентська плата, ціна за кВт·год |
+| Mehrwertsteuer, brutto / netto | податок на додану вартість (ПДВ), брутто / нетто |
+| Verschnitt, umbauter Raum, Fassungsvermögen | відходи, будівельний об’єм, місткість |
+| Rabatt, Skonto, Ratenkauf, Anzahlung | знижка, Skonto (знижка за швидку оплату), купівля в розстрочку, перший внесок |
+| Zinsen, Zinseszins, einfache Verzinsung | відсотки, складні відсотки, прості відсотки |
+| Zoll | дюйм |
+| Kettenblatt, Ritzel, Übersetzung(sverhältnis) | передня зірочка, задня зірочка, передаточне число |
+| Trittfrequenz, Kurbelumdrehung | частота обертання педалей (каденс), оберт педалей |
+| Radumfang, Rahmenhöhe, Schrittlänge | довжина кола колеса, висота рами, довжина ноги (по внутрішньому шву) |
+| Laufmaschine, Hochrad | «машина для бігу» (біговел), велосипед із великим переднім колесом |

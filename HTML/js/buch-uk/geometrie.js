@@ -19,6 +19,9 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-2 mathe6-uk:
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // vieleck (Archimedes: вписаний і описаний многокутник)
+        'Ecken verdoppeln': 'Подвоїти кількість вершин', 'Zurück auf 6': 'Знову 6', 'Anzahl der Ecken $n$': 'Кількість вершин $n$',
+        'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'Коло із вписаним і описаним многокутниками', 'innen': 'усередині', 'außen': 'зовні',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
@@ -35,6 +38,8 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-2 mathe6-uk:
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // vieleck (the circumference C as the chapter text)
+        ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', 'Коло з $r = 1$, тобто $C = 2\\pi$. Половина периметра:'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
@@ -51,6 +56,8 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-2 mathe6-uk:
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // vieleck: "Also $3{,}10583 < \pi < 3{,}21539$, Abstand $0{,}10956$."
+        [/Also \$([^$]*)\$, Abstand \$([^$]*)\$\./g, 'Отже, $$$1$$, різниця $$$2$$.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:

@@ -22,6 +22,11 @@ window.BuchUK && BuchUK.add('finanz', {
         'mit Zinseszins &nbsp;': 'зі складними відсотками &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'прості відсотки (на відсотки відсотків не нараховують)',
         'doppeltes Startkapital': 'подвоєний початковий капітал',
         // book uk-4 mathe8-uk:
+        // zins (Zinseszins = складні відсотки, einfache Verzinsung = прості відсотки; the letters K_0, p, n, q as in the chapter text)
+        'Startkapital $K_0$ in €': 'Початковий вклад $K_0$, €', 'Zinssatz $p$': 'Відсоткова ставка $p$', 'Laufzeit $n$': 'Строк $n$',
+        'Jahre': 'Роки', 'Kapital in €': 'Вклад, €', 'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Вклад рік за роком: складні й прості відсотки',
+        'mit Zinseszins &nbsp;': 'складні відсотки &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'прості відсотки (на відсотки відсотки не нараховують)',
+        'doppeltes Startkapital': 'подвоєний початковий вклад',
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
@@ -32,6 +37,8 @@ window.BuchUK && BuchUK.add('finanz', {
         // zins
         ['Zinseszins: $', 'Складні відсотки: $'], ['Einfache Verzinsung: $', 'Прості відсотки: $'],
         // book uk-4 mathe8-uk:
+        // zins
+        ['Zinseszins: $', 'Складні відсотки: $'], ['Einfache Verzinsung: $', 'Прості відсотки: $'],
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
@@ -45,6 +52,11 @@ window.BuchUK && BuchUK.add('finanz', {
         [/Verdopplung nach \$n = (\\dfrac\{\\ln 2\}\{\\ln q\} \\approx )([\d{},]+)\$ Jahren \(Faustregel \$/g, (m, f, v) => 'Подвоєння через $n = ' + f + v + '$ ' +
             (/,/.test(v) ? 'року' : BuchUK.plural(v, 'рік', 'роки', 'років')) + ' (практичне правило $'],
         // book uk-4 mathe8-uk:
+        // zins: the slider "20 J.", the gain of the compound interest, the doubling time (через 23,4 року)
+        [/^(\d+) J\.$/, '$1 р.'],
+        [/ · Zinseszins bringt <b>([^<]*)<\/b> mehr/g, (m, v) => ' · складні відсотки дають на <b>' + v.replace(/(\d)\.(?=\d{3})/g, '$1\u202f') + '</b> більше'],
+        [/Verdopplung nach \$n = \\dfrac\{\\ln 2\}\{\\ln q\} \\approx ([^$]*)\$ Jahren \(Faustregel \$72 : p \\approx ([^$]*)\$\)/g,
+            'Подвоєння через $$n = \\dfrac{\\ln 2}{\\ln q} \\approx $1$$ року (правило «72»: $$72 : p \\approx $2$$)'],
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
