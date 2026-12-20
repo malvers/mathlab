@@ -17,18 +17,30 @@ window.BuchUK && BuchUK.add('gy12', {
         // uk0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book uk-17 mathe13lk-uk:
         // book uk-21 mathegy12-uk:
+        // summen (lb5-2, wb5): Untersumme / Obersumme = нижня / верхня сума (letters U, O kept), Streifen = смуга
+        'Rechtecke links': 'Ліві прямокутники', 'Rechtecke rechts': 'Праві прямокутники', 'Rechtecke Mitte': 'Середні прямокутники', 'Trapeze': 'Трапеції',
+        'Verfahren': 'Спосіб', 'Näherung': 'Наближення', 'Anzahl der Streifen $n$': 'Кількість смуг $n$', 'Streifen unter einem Funktionsgraphen': 'Смуги під графіком функції',
         // book uk-23 mathegy12lk-uk:
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book uk-17 mathe13lk-uk:
         // book uk-21 mathegy12-uk:
+        // summen (lb5-2, wb5)
+        ['Untersumme (grün) $U_{', 'Нижня сума (зелена) $U_{'], ['$ · Obersumme (rot, darüber) $O_{', '$ · верхня сума (червона, над нею) $O_{'], ['$ · Unterschied $', '$ · різниця $'],
+        ['Dazwischen liegt immer $', 'Між ними завжди лежить $'],
+        ['$. Je mehr Streifen, desto näher rücken $U_n$ und $O_n$ zusammen; ihr gemeinsamer Grenzwert ist das Integral.', '$. Що більше смуг, то ближче $U_n$ і $O_n$ одна до одної; їхня спільна границя — інтеграл.'],
+        [' mit $n = ', ' при $n = '], ['$ · genauer Wert $', '$ · точне значення $'], [' (ohne Stammfunktion, nur numerisch)', ' (без первісної, лише чисельно)'],
+        ['Hier ist das Verfahren schon exakt.', 'Тут метод уже дає точне значення.'],
+        ['Doppelt so viele Streifen: Der Fehler wird etwa um den Faktor $', 'Удвічі більше смуг: похибка зменшується приблизно в $'], ['$ kleiner.</p>', '$ раза.</p>'],
         // book uk-23 mathegy12lk-uk:
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy12/*)
         // book uk-17 mathe13lk-uk:
         // book uk-21 mathegy12-uk:
+        // summen: the table head (never a bare word for "Fehler")
+        [/<th>Fehler<\/th>/g, '<th>Похибка</th>'],
         // book uk-23 mathegy12lk-uk:
     ]
 });

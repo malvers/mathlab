@@ -23,6 +23,15 @@ window.BuchUK && BuchUK.add('integral', {
         'Konstante $C$': 'Стала $C$', 'Schar von Stammfunktionen': 'Сім’я первісних', 'Die Funktion f': 'Функція f',
         'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
             'Угорі: первісні F + C (вибрана — яскрава). Перетягни точку. Унизу: f. Кутовий коефіцієнт дотичної до F у точці точно дорівнює значенню функції f(x₀).',
+        // bestand (lb5-2): Bestand = величина, Änderungsrate = швидкість зміни, Zuflussrate = швидкість притоку
+        'Wassertank': 'Бак із водою', 'Zuflussrate in l/min': 'Швидкість притоку, л/хв', 'Wasser in l': 'Вода, л', 'Autofahrt': 'Поїздка автомобілем',
+        'v in m/s': 'v, м/с', 's in m': 's, м', 'Zeit $t$': 'Час $t$',
+        'Bis $t = 6$ fließt Wasser zu, danach läuft es ab (negative Änderungsrate). Der Bestand ist bei $t = 6$ am größten.':
+            'До $t = 6$ вода надходить, потім витікає (від’ємна швидкість зміни). Води найбільше при $t = 6$.',
+        'Die Fläche unter dem Geschwindigkeitsgraphen ist der zurückgelegte Weg.': 'Площа під графіком швидкості — це пройдений шлях.',
+        'Änderungsrate mit Fläche': 'Швидкість зміни з площею', 'Rekonstruierter Bestand': 'Відновлена величина',
+        // integral (lb5-2)
+        'Bestimmtes Integral zwischen zwei Grenzen': 'Визначений інтеграл між двома межами',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -37,6 +46,13 @@ window.BuchUK && BuchUK.add('integral', {
         // stammfunktion (lb5-1)
         ['$ · Stammfunktionen $F(x) = ', '$ · первісні $F(x) = '], [' + C$, denn $F\'(x) = f(x)$.', ' + C$, бо $F\'(x) = f(x)$.'],
         ['Bei $x_0 = ', 'При $x_0 = '], ['$: Steigung von $F$ $= f(', '$: кутовий коефіцієнт дотичної до $F$ $= f('], ['$, egal welches $C$.', '$ за будь-якого $C$.'],
+        // bestand (lb5-2)
+        ['$ · Anfangsbestand $', '$ · початкове значення $'], ['Bestand nach $t = ', 'Значення в момент $t = '],
+        // integral (lb5-2): the area is S in the Ukrainian text (German A)
+        ['Teilstücke zwischen den Nullstellen: ', 'Частини між нулями функції: '],
+        ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Площа між графіком і віссю $x$: $S \\approx '],
+        [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · Інтеграл менший, бо площі під віссю (червоні) враховуються зі знаком «мінус».'],
+        [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Увага: $a > b$ змінює знак.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -48,6 +64,8 @@ window.BuchUK && BuchUK.add('integral', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-21 mathegy12-uk:
+        // bestand: the units in TeX and on the time slider (l, m, min, s)
+        [/\\text\{(l|m)\}/g, (m, u) => '\\text{' + ({ l: 'л', m: 'м' })[u] + '}'], [/^([\d,]+) (min|s)$/, (m, v, u) => v + ' ' + ({ min: 'хв', s: 'с' })[u]],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
