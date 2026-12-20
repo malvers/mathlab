@@ -589,3 +589,42 @@ Book uk-6 (OS 10, Realschule track, 20.12.2026). Keeps every decision of uk-1, u
 | Försterdreieck, Messrad, Peilstab, Daumensprung | трикутник лісника, мірне колесо, візирна жердина, «стрибок» великого пальця |
 | Strahlensatz, Höhenwinkel, Nivellieren, Messlatte | теорема про пропорційні відрізки, кут піднесення, нівелювання, рейка |
 | Fermi-Aufgabe, Überschlag, Scheingenauigkeit | задача Фермі, прикидка, уявна точність |
+
+## uk-7 mathegy5-uk
+
+Book uk-7 (GY 5, 20.12.2026). Keeps every decision of uk-1 and uk-2 above; what Gymnasium 5 added:
+
+- **Gymnasium** stays as the school name, explained once on the start page (Saxony grades 5–12, ends with the Abitur; GY 5 ≈
+  5 клас; upper grades ≈ профільна старша школа). A bus stop "Gymnasium" in a timetable (lb5) is «Гімназія» (a place name).
+- **Divisibility:** $3 \mid 12$ kept from the German book, the Ukrainian $12 \mathrel{\vdots} 3$ («12 ділиться на 3») named once
+  (lb1-3); the divisor set keeps $T_{12}$ («T — від нім. Teiler») with semicolons $\{1;\ 2;\ 3\}$ as mathe6-uk.
+- **Points** in the text $P(3; 5)$; lb3-1 names the German $P(3 \mid 5)$ once. Direction pairs also with a semicolon (2; 1).
+- **Area / perimeter / surface:** S, P, S (German A, u named once in lb4-1, O in lb4-2), as uk-1.
+- **Reading decimals:** «три цілих сорок сім сотих», the German digit-by-digit reading named once (lb2-2), as uk-1.
+- **Written division:** the German layout of the book (quotient after «=») kept, the Ukrainian «кутом» named once (lb1-2).
+- **Symmetric letters/words** (lb3-2) stay Latin with «латинськими літерами»; МАМА, ТАТО added as Ukrainian examples.
+- **Reflection** as a motion = відображення, «(осьова симетрія)» added once, because the widget spiegel5 says «Осьова симетрія».
+
+| German | Ukrainian |
+|---|---|
+| Zehnerbruch | дріб зі знаменником 10, 100, 1000 (German word named once in lb2-2) |
+| auf einen Zehnerbruch erweitern | звести до знаменника 10, 100 або 1000 |
+| Kommaverschiebung, das Komma rückt | перенесення коми, кома переноситься (на 1, 2, 3 цифри праворуч / ліворуч) |
+| Mittelwert, Durchschnitt, arithmetisches Mittel | середнє арифметичне (середнє значення); German words named once (lb2-3) |
+| Komma unter Komma | кома під комою |
+| Stufenwinkel, Wechselwinkel, Nebenwinkel, Scheitelwinkel | відповідні, різносторонні, суміжні, вертикальні кути (as uk-2) |
+| Symmetriezentrum, punktsymmetrisch | центр симетрії, центрально-симетричний (має центральну симетрію) |
+| Bildfigur, Umlaufsinn, umklappen | образ, напрям обходу, перевернути |
+| Schrägbild (verkürzt, gestrichelt) | об’ємний рисунок (ребра углиб скорочені, невидимі — штриховими лініями) |
+| Grundriss, Vorderansicht, Seitenansicht | вигляд згори, вигляд спереду, вигляд збоку |
+| Körpernetz, Kantenmodell, Klebelasche | розгортка, каркасна модель, клапан для склеювання |
+| Hohlmaße, Hektoliter | міри місткості, гектолітр (гл) |
+| Fermi-Aufgabe | задача Фермі |
+| Fahrplan, Fahrzeit | розклад руху, час у дорозі |
+| Additionssystem / Stellenwertsystem | непозиційна (адитивна) система / позиційна система |
+| Zweiersystem, Fünfersystem, Zwanzigersystem | двійкова, п’ятіркова, двадцяткова система |
+| Rechenpfennig, Linienbrett, bündeln | лічильний жетон, лічильна дошка з лініями, групувати |
+| Stufe (Maya) | ступінь (ярус) |
+| Muschel (Maya-Null) | мушля |
+| Schullandheim | шкільний табір («Schullandheim» named once, lb1-2) |
+| Kopfrechnen (Runde 1) / mit Stift und Papier (Runde 2) | УСНИЙ РАХУНОК / З ОЛІВЦЕМ І ПАПЕРОМ |
