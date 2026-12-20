@@ -60,7 +60,7 @@ window.BuchUK && BuchUK.add('os5', {
         // zehnerpotenzos5: степені числа 10, показник степеня, відокремити нулі; the screen of a calculator
         'Zehnerpotenzen': 'Степені числа 10', 'Nullen abtrennen': 'Відокремити нулі', 'Ansicht': 'Вигляд', 'Hochzahl': 'Показник степеня',
         'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.':
-            'Введи, будь ласка, натуральне число, у якому не більше ніж 15 цифр, наприклад 4 700 000.',
+            'Введи, будь ласка, натуральне число, у якому не більше ніж 15 цифр, наприклад 4 700 000.',
         'Die Zahl hat keine Endnull. Hier kann man keine Zehnerpotenz abtrennen.': 'Число не закінчується нулем. Тут не можна відокремити степінь числа 10.',
         'Vor dem Malpunkt steht keine Endnull mehr: Das ist die kürzeste Schreibweise.': 'Перед знаком множення вже немає нулів у кінці: це найкоротший запис.',
         'So zeigt ein Taschenrechner mit 10 Stellen die Zahl:': 'Так це число показує калькулятор із 10 розрядами:',
@@ -75,7 +75,7 @@ window.BuchUK && BuchUK.add('os5', {
         'Nimm eine größere Zahl.': 'Візьми більше число.', 'Nimm eine kleinere Zahl.': 'Візьми менше число.',
         'erfüllt die Ungleichung.': 'задовольняє нерівність.', 'erfüllt sie nicht.': 'не задовольняє її.',
         // teilbarkeitos5: ознаки подільності, сума цифр, дільники, просте / складене число
-        'Zufallszahl': 'Випадкове число', 'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Введи, будь ласка, натуральне число від 1 до 999 999 999.',
+        'Zufallszahl': 'Випадкове число', 'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Введи, будь ласка, натуральне число від 1 до 999 999 999.',
         'Die 1 hat nur einen Teiler. Sie ist keine Primzahl.': 'Число 1 має лише один дільник. Воно не є простим.',
         // bruchteilos5: частина від цілого, групи
         'Das Ganze lässt sich nur in gleich große Gruppen teilen, wenn es ein Vielfaches des Nenners ist. Darum springt es in Schritten.':
