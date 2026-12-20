@@ -294,3 +294,70 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Rechenpfennig, Rechentisch, Linie, Zwischenraum | лічильний жетон, лічильний стіл, лінія, проміжок |
 | Adam Ries | Адам Різе (Adam Ries) |
 | Babylonier, Ägypter, Römer | вавилоняни, єгиптяни, римляни |
+
+## uk-2 mathe6-uk
+
+Book uk-2 (OS 6, 20.12.2026). Keeps every decision of uk-1 above; what grade 6 added:
+
+- **Gebrochene Zahl = дробове число** (звичайний або десятковий дріб); ℕ with 0 as in the German school (said once in lb1-1 and in
+  the reason of mengen6), ℚ⁺ «дробові числа». Mengendiagramm = діаграма множин.
+- **Periodic decimals** keep the German overline $0{,}\overline{3}$ (the widget bruchbild6 draws it); lb1-1 says once that
+  Ukrainian textbooks write 0,(3).
+- **Erweitern** = розширити (дріб) on 3, «зведення до нового знаменника» named once; vollständig kürzen = скоротити до
+  нескоротного дробу; Hauptnenner = найменший спільний знаменник.
+- **Dreisatz** = зведення до одиниці (the German word «Dreisatz» and the old «тройне правило» named once; Regel de tri stays).
+- **Angles**: Nebenwinkel суміжні, Scheitelwinkel вертикальні, Stufenwinkel відповідні, Wechselwinkel (внутрішні) різносторонні
+  кути (widget: «Різносторонні кути»); Innenwinkelsatz = теорема про суму кутів трикутника.
+- **Congruence**: ознаки рівності ССС, СКС, КСК, ССК (German sss, sws, wsw, SsW named once in lb3-1), ККК is none; also in the
+  widget konstruktion6 (words + rules).
+- **Area letters**: S, P as uk-1; the base of a parallelogram/triangle keeps the widgets' $g$ («основа $g$», from Grundseite,
+  named once); trapezoid $a$, $c$ основи, diagonals $e$, $f$ stay. flaeche6 writes $S = …$ by a rule.
+- **Prisms**: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$, $P_\text{осн}$ (German G, M, O, u named once in lb4); prisma6
+  writes them by phrases and draws S with the subscripts осн / біч in the pictures (rule on `g-area`).
+- **Coin** герб / число; die гральний кубик («Кубик» in zufall6 by a rule, "Würfel" is also the cube); Glücksrad колесо фортуни
+  with the sectors in the feminine (червона / синя / зелена частина), because the engine's word 'Blau' is 'Синя'.
+- **Ich-sentences of widgets** in the present tense (rueckwaerts8: «Я задумую число й обчислюю: …»), no gendered past.
+
+| German | Ukrainian |
+|---|---|
+| gebrochene Zahl, Menge, Element, Teilmenge | дробове число, множина, елемент, підмножина |
+| geschweifte Klammern, Mengendiagramm | фігурні дужки, діаграма множин |
+| erweitern mit 3, auf den Nenner 20 erweitern | розширити на 3, звести до знаменника 20 |
+| vollständig gekürzt | нескоротний (дріб) |
+| endlich / periodisch, Periode, Periodenstrich | скінченний / періодичний (десятковий дріб), період, риска над періодом |
+| gleichnamig / ungleichnamig | з однаковими / різними знаменниками (однойменні) |
+| Hauptnenner | найменший спільний знаменник |
+| Kehrwert | обернене число |
+| Nachkommastellen | знаки після коми |
+| Überschlag | прикидка |
+| Rechenvorteil, geschickt rechnen | зручний спосіб, обчислювати зручним способом |
+| Verhältnisgleichung | пропорція |
+| Umkehraufgabe, Probe | обернена дія, перевірка |
+| Zuordnung: eindeutig, eineindeutig, mehrdeutig | відповідність: однозначна, взаємно однозначна, багатозначна |
+| Ausgangsmenge, Zielmenge, Pfeildarstellung | вихідна множина, цільова множина, стрілкова діаграма |
+| Wertetabelle, Graph, Wortform | таблиця значень, графік, словами |
+| direkt / indirekt proportional, quotientengleich, produktgleich | прямо / обернено пропорційна, однакова частка, однаковий добуток |
+| Dreisatz, auf die Einheit schließen | зведення до одиниці |
+| Grundgebühr (Taxi) | плата за посадку |
+| Nebenwinkel, Scheitelwinkel, Stufenwinkel, Wechselwinkel | суміжні, вертикальні, відповідні, (внутрішні) різносторонні кути |
+| spitz-, recht-, stumpfwinklig; gleichschenklig, gleichseitig | гостро-, прямо-, тупокутний; рівнобедрений, рівносторонній |
+| Basiswinkel, Schenkel, Spitze | кути при основі, бічні сторони, вершина |
+| Kongruenzsatz sss, sws, wsw, SsW; www | ознака рівності ССС, СКС, КСК, ССК; ККК |
+| Dreiecksungleichung, Planfigur | нерівність трикутника, рисунок-ескіз |
+| Grundseite g, Höhe h | основа $g$, висота $h$ |
+| Drachenviereck, Raute, Trapez | дельтоїд, ромб, трапеція |
+| zerlegen / ergänzen | розбити / доповнити (розбиття / доповнення) |
+| Vielflächner, Ecken, Kanten, Flächen | многогранник, вершини, ребра, грані |
+| Grundriss, Vorderansicht, Seitenansicht | вигляд згори (план), вигляд спереду, вигляд збоку |
+| Kavalierperspektive | косокутна проєкція |
+| Mantel, Grundfläche G, Oberfläche O | бічна поверхня $S_\text{біч}$, площа основи $S_\text{осн}$, площа повної поверхні $S_\text{повн}$ |
+| Zylinder, Kegel, Kugel, Pyramide, Prisma | циліндр, конус, куля, піраміда, призма |
+| systematisch probieren, rückwärts arbeiten, auf Bekanntes zurückführen | систематичний добір, міркування від кінця, зведення до відомого |
+| Zufallsversuch, Ergebnis, Strichliste | випадковий експеримент, результат, таблиця підрахунку |
+| absolute / relative Häufigkeit, Chance | абсолютна / відносна частота, ймовірність |
+| Kopf / Zahl (Münze), Glücksrad, Augensumme | герб / число, колесо фортуни, сума очок |
+| wenn – dann, je – desto, Umkehrung, Gegenbeispiel | якщо — то, чим — тим, обернене твердження, контрприклад |
+| Tangram, Soma-Würfel, Schiebepuzzle, Turm von Hanoi, Nim | танграм, кубик Сома, «п’ятнашки», Ханойська вежа, гра нім |
+| Scheiben, Stab, Züge; Hölzer; Steine | диски, стрижень, ходи; сірники; фішки |
+| fair (Spiel) | чесна (гра) |
+| Grundpreis | ціна за одиницю («Grundpreis» named once) |

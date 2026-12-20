@@ -51,7 +51,7 @@ window.BuchUK && BuchUK.add('gy6', {
         'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Щоб поділити на дріб, множать на обернене до нього число.',
         // vorrang6: the five sums and the steps (a step after «Зараз:» starts in lower case); «· і : перед + і −» as the pilot's widget
         'Punkt vor Strich': '· і : перед + і −', 'Klammern zuerst': 'Спочатку дужки', 'Mit Komma': 'З комою',
-        'Von links nach rechts': 'Зліва направо', 'Rechenvorteil': 'Зручний спосіб', 'Aufgabe': 'Вправа', 'Fertig.': 'Готово.',
+        'Von links nach rechts': 'Зліва направо', 'Rechenvorteil': 'Зручний спосіб', 'Aufgabe': 'Завдання', 'Fertig.': 'Готово.',
         'Fertig. Mit der Klammer kommt etwas anderes heraus als ohne.': 'Готово. З дужками виходить інший результат, ніж без них.',
         'Fertig. Wer von links rechnet, erhält falsch $6$.': 'Готово. Хто обчислює просто зліва направо, помилково отримує $6$.',
         'Jetzt die Strichrechnung.': 'додавання.',
