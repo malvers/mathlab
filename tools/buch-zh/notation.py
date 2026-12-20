@@ -36,9 +36,9 @@ def math(m):
     m = re.sub(r'(\d)\{,\}(\d)', r'\1.\2', m)
     # points: every \mid inside round brackets → a comma (a set \{x \mid …\} has no round bracket around its bar)
     # - but a row of an augmented matrix keeps its bar: (0 \;\; 0 \;\; 0 \mid c), (A \mid \vec{b})
-    # and a conditional probability P(K \mid T^+) keeps it too (a P in front, no number inside)
+    # and a conditional probability P(K \mid T^+), P(M_2 \mid F) keeps it too (a P in front, an event inside: a capital, \text, \overline)
     m = POINT.sub(lambda g: g.group(0) if re.search(r'\\;|\\vec|\\begin|&', g.group(1)) or
-                  (g.string[max(0, g.start() - 1):g.start()] == 'P' and not re.search(r'\d', g.group(1))) else
+                  (g.string[max(0, g.start() - 1):g.start()] == 'P' and re.search(r'[A-Z]|\\text|\\overline', g.group(1))) else
                   '(' + ', '.join(re.split(r' ?\\mid(?![A-Za-z]) ?', g.group(1))) + ')', m)
     # intervals: an open end gets a round bracket
     def iv(g):
@@ -54,6 +54,10 @@ def math(m):
     m = re.sub(r'(\d|\))\s*\\cdot\s*(?=\d|\\[td]?frac)', r'\1 \\times ', m)
     # ÷ in a transformation step: \big|\; :2 → \big|\; \div 2
     m = re.sub(r'(\\big\|\\?;?\s*):\s*', r'\1\\div ', m)
+    # variance and binomial coefficient as Chinese textbooks write them (人教A版): V(X) → D(X), \binom{n}{k} → C_n^k
+    m = re.sub(r'(?<![A-Za-z\\])V\(X\)', 'D(X)', m)
+    m = re.sub(r'\\[td]?binom\{([^{}]*)\}\{([^{}]*)\}', r'\\mathrm{C}_{\1}^{\2}', m)
+    m = re.sub(r'\\[td]?binom\s*(\w)(\w)', r'\\mathrm{C}_{\1}^{\2}', m)
     # percent without a space
     m = re.sub(r'(\d)\s*\\,\s*\\%', r'\1\\%', m)
     return m

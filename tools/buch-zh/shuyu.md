@@ -22,6 +22,8 @@ speaker yet: the open questions are at the end.
 | \| :2 (transformation) | \| ÷2 | `\div` |
 | f(x) = a(x − d)² + e, S(d \| e) | f(x) = a(x − h)² + k，顶点 S(h, k) | vertex form as in China (only the quadratic chapter and its tasks; parameters elsewhere keep their letters) |
 | lg, ln, log_a | lg, ln, log_a | the same in China |
+| V(X) (Varianz) | D(X)（方差） | 人教A版; E(X) and σ stay |
+| $\binom{n}{k}$ | $\mathrm{C}_n^k$ | combinations / binomial coefficient (组合数) |
 | sin, cos, tan | sin, cos, tan | the same |
 | Lösungsformel (abc) | 求根公式, Δ = b² − 4ac | discriminant Δ |
 | 2 € | 2 欧元 | money stays in euros, written in words |

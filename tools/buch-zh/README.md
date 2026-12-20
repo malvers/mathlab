@@ -2,7 +2,9 @@
 
 Package ZH0 (20.12.2026) built the architecture for Chinese `zh` as a sibling of the Turkish, Portuguese and Dutch ones
 (`tools/buch-tr/README.md`, commit d06055cb1) and of Swahili for the numbers (`tools/buch-sw/README.md`). The first book is
-BGY 11 (`HTML/buch/mathe11-zh/`, block `zh-1`). **A pilot, not public:** no bookshelf entry (BOOK_LANGS in index.html),
+BGY 11 (`HTML/buch/mathe11-zh/`, block `zh-1`, complete); BGY 12 (`HTML/buch/mathe12-zh/`, block `zh-2`) has its first six
+chapters (lb1-1 … lb2-3; `kapitel.js` lists only these, the start page says so; the dictionaries `analysis` and `stochastik`
+already cover every BGY 12 widget except `vektoren`). **A pilot, not public:** no bookshelf entry (BOOK_LANGS in index.html),
 no preview cards (make-og), no page pictures; Doc decides whether Chinese goes online. The German book is the single
 source. Terms and notation: `shuyu.md` (术语表).
 
@@ -38,8 +40,9 @@ source. Terms and notation: `shuyu.md` (术语表).
   header words in Chinese ("报告错误", 问 Solita); the notation rules above in RULE and POST.
 - **`js/buch.js`:** `Buch.lang` = … `| 'zh'`, `Buch.t(de, en, es, it, fr, sw, pt, nl, tr, zh)`, the tenth word; `Buch.dot`
   true; "第 3.2 章" on the chapter cards.
-- **Dictionaries:** `js/buch-zh/<module>.js` for funktionen, gleichungen, lgs, numerik, stochastik; a `zh0` part and the
-  block `// book zh-1 mathe11-zh:` (the keys are those of `tr0` and `tr-1` of the Turkish dictionaries).
+- **Dictionaries:** `js/buch-zh/<module>.js` for funktionen, gleichungen, lgs, numerik, stochastik, analysis; a `zh0` part and
+  the blocks `// book zh-1 mathe11-zh:` and `// book zh-2 mathe12-zh:` (the keys are those of `tr0`, `tr-1`, `tr-2` of the Turkish
+  dictionaries). Stochastics: D(X) for the variance and C_n^k for the binomial coefficient (人教A版), also in the widgets.
 - **Speech:** the error report dictates in `zh-CN`, the finish word is "我说完了". **Foreword:** `js/buch-gruss.js`, block `zh`.
 - **Photos:** `js/buch-fotos.js` has `zh` alt texts for the photos of BGY 11.
 - **Link previews:** `tools/og-preview/make-og.mjs` has Chinese card words (`zh_CN`); no cards made (pilot).
