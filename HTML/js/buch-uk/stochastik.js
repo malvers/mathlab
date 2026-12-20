@@ -153,6 +153,8 @@ window.BuchUK && BuchUK.add('stochastik', {
         // pascal (lb4-2): the aria label of the SVG (a phrase, uk-8)
         ['Pascalsches Dreieck bis zur Zeile ', 'Трикутник Паскаля до рядка '], ['Summenregel (grün umrandet): $', 'Правило суми (у зеленій рамці): $'],
         ['Symmetrie (gestrichelt): $', 'Симетрія (пунктир): $'], ['Die Mitte der Zeile: $', 'Середина рядка: $'], ['$ ist hier sein eigenes Spiegelbild.', '$ тут симетричне саме собі.'],
+        // zufallsgroesse (lb4-2): the fair game, as uk-6 in spiele.js (not loaded here)
+        ['Das Spiel ist <b>fair</b>.', 'Гра <b>справедлива</b>.'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
