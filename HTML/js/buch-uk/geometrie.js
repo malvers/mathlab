@@ -52,6 +52,8 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // kreisteil (Mittelpunktswinkel = центральний кут; the letters of the Ukrainian school: дуга l, сектор S, довжина кола C)
+        'Mittelpunktswinkel $\\alpha$': 'Центральний кут $\\alpha$', 'Kreisbogen': 'Дуга кола', 'Kreisausschnitt': 'Круговий сектор',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -97,6 +99,13 @@ window.BuchUK && BuchUK.add('geometrie', {
         // titelbildgy9 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel',
             'Обкладинка: прямокутний трикутник із квадратами на його сторонах, золотий прямокутник зі спіраллю, коло між двома шестикутниками й парабола'],
+        // kreisteil: the aria-label, the lines under the picture with l, S, C instead of the German b, A, u
+        ['Kreis mit Kreisausschnitt und Kreisbogen', 'Коло з круговим сектором і дугою'],
+        ['Anteil am Vollkreis: $\\tfrac{\\alpha}{360^\\circ} = ', 'Частка повного круга: $\\tfrac{\\alpha}{360^\\circ} = '],
+        [' $b = \\tfrac{\\alpha}{360^\\circ} \\cdot 2\\pi r \\approx ', ' $l = \\tfrac{\\alpha}{360^\\circ} \\cdot 2\\pi r \\approx '],
+        [' $A = \\tfrac{\\alpha}{360^\\circ} \\cdot \\pi r^2 \\approx ', ' $S = \\tfrac{\\alpha}{360^\\circ} \\cdot \\pi r^2 \\approx '],
+        ['Zieh am Ende des Bogens. Zum Vergleich der ganze Kreis: $u \\approx ', 'Тягни за кінець дуги. Для порівняння весь круг: $C \\approx '],
+        ['$, $A \\approx ', '$, $S \\approx '],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],

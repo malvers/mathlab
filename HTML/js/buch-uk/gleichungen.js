@@ -25,6 +25,8 @@ window.BuchUK && BuchUK.add('gleichungen', {
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // koerper (Kegel = конус; the areas S_біч, S_повн of the Ukrainian school instead of the German M, O, as the chapter text)
+        'Zylinder': 'Циліндр', 'Kegel': 'Конус', 'Kugel': 'Куля', 'Radius $r$ in cm': 'Радіус $r$, см', 'Höhe $h$ in cm': 'Висота $h$, см',
         // book uk-13 mathe11-uk:
         // book uk-18 mathefos11-uk:
     },
@@ -58,6 +60,11 @@ window.BuchUK && BuchUK.add('gleichungen', {
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // koerper: the aria-label, the formulas under the picture (the units are Cyrillic already by the geometrie rule of uk-5)
+        ['Skizze des Körpers', 'Ескіз тіла'],
+        ['M = 2\\pi r h \\approx ', 'S_\\text{біч} = 2\\pi r h \\approx '], ['O = 2\\pi r^2 + 2\\pi r h \\approx ', 'S_\\text{повн} = 2\\pi r^2 + 2\\pi r h \\approx '],
+        ['Mantellinie $s = \\sqrt{r^2 + h^2} \\approx ', 'Твірна $s = \\sqrt{r^2 + h^2} \\approx '], ['O = \\pi r^2 + \\pi r s \\approx ', 'S_\\text{повн} = \\pi r^2 + \\pi r s \\approx '],
+        ['O = 4 \\pi r^2 \\approx ', 'S = 4 \\pi r^2 \\approx '],
         // book uk-13 mathe11-uk:
         // book uk-18 mathefos11-uk:
     ],
