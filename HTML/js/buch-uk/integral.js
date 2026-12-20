@@ -19,6 +19,10 @@ window.BuchUK && BuchUK.add('integral', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-21 mathegy12-uk:
+        // stammfunktion (lb5-1): Stammfunktion = первісна, Schar = сім’я, Steigung = кутовий коефіцієнт (нахил)
+        'Konstante $C$': 'Стала $C$', 'Schar von Stammfunktionen': 'Сім’я первісних', 'Die Funktion f': 'Функція f',
+        'Oben: Stammfunktionen F + C (die gewählte hell). Ziehe den Punkt. Unten: f. Die Steigung von F im Punkt ist genau der Funktionswert f(x₀).':
+            'Угорі: первісні F + C (вибрана — яскрава). Перетягни точку. Унизу: f. Кутовий коефіцієнт дотичної до F у точці точно дорівнює значенню функції f(x₀).',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -30,6 +34,9 @@ window.BuchUK && BuchUK.add('integral', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-21 mathegy12-uk:
+        // stammfunktion (lb5-1)
+        ['$ · Stammfunktionen $F(x) = ', '$ · первісні $F(x) = '], [' + C$, denn $F\'(x) = f(x)$.', ' + C$, бо $F\'(x) = f(x)$.'],
+        ['Bei $x_0 = ', 'При $x_0 = '], ['$: Steigung von $F$ $= f(', '$: кутовий коефіцієнт дотичної до $F$ $= f('], ['$, egal welches $C$.', '$ за будь-якого $C$.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
