@@ -154,6 +154,8 @@ window.BuchUK && BuchUK.add('gy6', {
         // the gy6 helpers outside every widget that check.mjs counts for every page with gy6 (vierecke6, linien6; as the os6 words)
         'Parallelogramm': 'Паралелограм', 'Quadrat': 'Квадрат', 'Rechteck': 'Прямокутник',
         // book uk-8 mathegy6-uk:
+        // bruchbild6: the GY 6 pages load gy6 without gy5, so the gy5 words of uk-1 are repeated here (same Ukrainian)
+        'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Kreis': 'Круг', 'Streifen': 'Смужка', 'Bild': 'Рисунок',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
