@@ -49,6 +49,19 @@ window.BuchUK && BuchUK.add('gy6', {
         'Wie oft passt der zweite Bruch in den ersten?': 'Скільки разів другий дріб уміщується в першому?',
         'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'Чисельник множимо на чисельник, знаменник — на знаменник. Якщо спочатку скоротити, буде менше роботи.',
         'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Щоб поділити на дріб, множать на обернене до нього число.',
+        // vorrang6: the five sums and the steps (a step after «Зараз:» starts in lower case); «· і : перед + і −» as the pilot's widget
+        'Punkt vor Strich': '· і : перед + і −', 'Klammern zuerst': 'Спочатку дужки', 'Mit Komma': 'З комою',
+        'Von links nach rechts': 'Зліва направо', 'Rechenvorteil': 'Зручний спосіб', 'Aufgabe': 'Вправа', 'Fertig.': 'Готово.',
+        'Fertig. Mit der Klammer kommt etwas anderes heraus als ohne.': 'Готово. З дужками виходить інший результат, ніж без них.',
+        'Fertig. Wer von links rechnet, erhält falsch $6$.': 'Готово. Хто обчислює просто зліва направо, помилково отримує $6$.',
+        'Jetzt die Strichrechnung.': 'додавання.',
+        'Distributivgesetz: $\\tfrac25$ ausklammern.': 'розподільний закон: виносимо $\\tfrac25$ за дужки.',
+        // probieren6: систематичний добір, підстановка
+        'Einsetzen': 'Підстав', 'Alle Werte prüfen': 'Перевірити всі значення',
+        'Zahlenstrahl: grün erfüllt, rot nicht': 'Числовий промінь: зелене підходить, червоне — ні',
+        'Passt.': 'Підходить.', 'Passt nicht.': 'Не підходить.',
+        'Probe: Einsetzen ergibt eine wahre Aussage.': 'Перевірка: після підстановки виходить правильна рівність.',
+        'Die linke Seite ist zu klein.': 'Ліва частина замала.', 'Die linke Seite ist zu groß.': 'Ліва частина завелика.',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -71,6 +84,13 @@ window.BuchUK && BuchUK.add('gy6', {
         ['Hauptnenner: $', 'Найменший спільний знаменник: $'], ['$ (das kleinste gemeinsame Vielfache von $', '$ (найменше спільне кратне чисел $'],
         ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
             '$: скільки разів «ніщо» вміщується в чомусь? На це запитання немає відповіді. На $0$ ніколи не ділять.'],
+        // vorrang6
+        ['<b>Jetzt:</b> ', '<b>Зараз:</b> '], ['Punktrechnung zuerst: $', 'спочатку множення: $'], ['Hauptnenner 4: $', 'найменший спільний знаменник 4: $'],
+        ['Die Klammer zuerst: $', 'спочатку дужки: $'], ['Punkt vor Strich: $', 'множення раніше за віднімання: $'],
+        ['Zwei Punktrechnungen: die linke zuerst. $', 'ділення й множення: спочатку те, що ліворуч. $'],
+        ['Fertig. Ohne Ausklammern: $', 'Готово. Без винесення за дужки: $'], ['$, mehr Arbeit.', '$ — більше роботи.'],
+        // probieren6: "$x = 2$: $… = …$, і $… < …$"
+        [', und $', ', і $'], ['Es passen: ', 'Підходять: '], ['Bisher passt keiner.', 'Поки що не підходить жодне.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -95,6 +115,10 @@ window.BuchUK && BuchUK.add('gy6', {
             '<span class="g-phi">Зеленим</span> зафарбовано $' + k + '$ ' + BuchUK.plural(k, 'клітинку', 'клітинки', 'клітинок') + ' із $' + n + '$. Це $' + a + '$ від $' + b + '$.'],
         [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$\./g, (m, a, k, b) =>
             '$' + a + '$ уміщується в $' + b + '$ $' + k + '$ ' + (/^\d+$/.test(k) ? BuchUK.plural(k, 'раз', 'рази', 'разів') : 'раза') + '.'],
+        // probieren6: the inequalities and the count of the values tried
+        [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist\./g, (m, r, x) =>
+            'Шукаємо всі числа, для яких ліва частина ' + (r === 'kleiner' ? 'менша від ' : 'більша за ') + x + '.'],
+        [/Geprüft: (\d+) von (\d+) Werten\. /g, (m, k, n) => 'Перевірено: ' + k + ' з ' + n + ' значень. '],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
