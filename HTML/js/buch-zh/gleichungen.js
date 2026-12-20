@@ -37,7 +37,8 @@ window.BuchZH && BuchZH.add('gleichungen', {
     rule: [
         // zh0: notation of the module, for every book
         // zh0: the solution set in words, as Chinese textbooks write it: $L = \mathbb{R}$ → 解集为 $\mathbb{R}$, $L = \{\,\}$ → 解集为 $\varnothing$
-        [/\$L = \\\{\\,\\\}\$/g, () => '解集为 $\\varnothing$'], [/\$L = (?=\\mathbb\{R\}|\\\{)/g, () => '解集为 $'],
+        [/\$L = \\\{\\,\\\}\$\.?/g, () => '解集为 $\\varnothing$。'], [/\$L = \\mathbb\{R\}\$\.?/g, () => '解集为 $\\mathbb{R}$。'],
+        [/\$L = (?=\\mathbb\{R\}|\\\{)/g, () => '解集为 $'],
         // book zh-1 mathe11-zh:
         // koerper: the volume, the lateral area M and the surface area O get their Chinese names in front (the letters stay,
         // as in the chapter text: 侧面积 M, 表面积 O)

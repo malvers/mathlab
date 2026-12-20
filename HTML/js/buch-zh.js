@@ -93,8 +93,9 @@
         // the AI marks in Solita's field (js/solita-frage.js): "Es antwortet Claude Haiku und DeepSeek"
         [/^Es antwortet (.+)$/, (m, w) => '回答：' + w.replace(/ und /g, ' 和 ')]
     ];
-    // after the pieces: percent without a space ("30 %" → "30%", "30\,\%" → "30\%"), euros in words ("2 €" → "2 欧元")
-    const POST = [[/(\d) %/g, '$1%'], [/\\,\\%/g, '\\%'], [/(\d) ?€/g, '$1 欧元']];
+    // after the pieces: percent without a space ("30 %" → "30%", "30\,\%" → "30\%"), euros in words ("2 €" → "2 欧元"),
+    // and a word joiner between a formula and the full-width sign after it (，。： never start a line: tools/buch-zh/notation.py tidy)
+    const POST = [[/(\d) %/g, '$1%'], [/\\,\\%/g, '\\%'], [/(\d) ?€/g, '$1 欧元'], [/\$(?=[，。：；？！）、”])/g, '$\u2060']];
 
     // ---------- the module files ----------
     const DICTS = [];

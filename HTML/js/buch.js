@@ -174,7 +174,26 @@
         if (!el) return;
         if (typeof window.renderMathInElement === 'function') {
             try { window.renderMathInElement(el, MATH_OPTS); } catch (e) { dbg('katex ' + e.message); }
+            if (ZH) glue(el);
         }
+    }
+    // Chinese editions (package ZH0): a formula is an atomic box for the line breaker, so a ，。： right after it may start
+    // the next line, which Chinese typography never does (避头尾); a short formula and the full-width signs after it go
+    // into one unbreakable span (.b-glue in js/buch.css). Long formulas stay breakable.
+    function glue(root) {
+        root.querySelectorAll('.katex').forEach(k => {
+            if (k.closest('.katex-display, .b-glue')) return;
+            const p = k.parentElement;
+            const box = p && !p.className && p.childElementCount === 1 && p.tagName === 'SPAN' ? p : k;
+            const n = box.nextSibling, tex = k.querySelector('annotation');
+            if (!n || n.nodeType !== 3 || (tex && tex.textContent.length > 40)) return;
+            const m = /^\u2060?[，。：；？！）、”]+/.exec(n.data);
+            if (!m) return;
+            const w = document.createElement('span');
+            w.className = 'b-glue';
+            box.before(w); w.appendChild(box); w.appendChild(document.createTextNode(m[0]));
+            n.data = n.data.slice(m[0].length);
+        });
     }
     window.addEventListener('katex-ready', () => math(document.querySelector('.b-main')));
 

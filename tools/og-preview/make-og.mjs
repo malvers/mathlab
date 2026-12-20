@@ -140,6 +140,11 @@ const BOOK_WORDS = {
     tr: { tagline: (n) => `Etkileşimli ders kitabı / ${n} bölüm`, coverAlt: 'etkileşimli ders kitabının kapağı', chapter: 'Bölüm',
         chapterAlt: 'etkileşimli ders kitabından önizleme', locale: 'tr_TR',
         desc: (c, B) => `${c.sub}. Bölüm ${c.k}, etkileşimli ders kitabı ${B.title}: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.` },
+    // the Chinese pilot edition (package ZH0, 20.12.2026, Mainland China); desc as tools/buch-en/wrap.py --lang zh writes it;
+    // no cards made yet (pilot, not public); the card title "第 3.3 章：二次函数与一元二次方程" (chapterSuffix, a full-width colon without a space)
+    zh: { tagline: (n) => `互动教科书 / 共 ${n} 章`, coverAlt: '互动教科书的封面', chapter: '第', chapterSuffix: ' 章',
+        chapterAlt: '互动教科书预览', locale: 'zh_CN', colon: '：', tight: true,
+        desc: (c, B) => `${c.sub}。第 ${c.k} 章，互动教科书《${B.title}》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。` },
 };
 
 // The textbooks (HTML/buch/<book>/): a card for the cover page and one per chapter. The texts come from the
@@ -164,8 +169,8 @@ function readBooks() {
             description: B.description || B.title, alt: B.title + ' \u2014 ' + W.coverAlt });
         for (const c of B.chapters) {
             out.push({ id: `buch-${b}-${c.file.replace(/\.html$/, '')}`, href: `buch/${b}/${c.file}`, lang,
-                title: `${W.chapter} ${c.k}${W.colon || ':'} ${c.title}`, tagline: `${B.short || B.title} / ${c.lb}`,
-                description: W.desc(c, B), alt: `${W.chapter} ${c.k}${W.colon || ':'} ${c.title} \u2014 ${W.chapterAlt}` });
+                title: `${W.chapter} ${c.k}${W.chapterSuffix || ''}${W.colon || ':'}${W.tight ? '' : ' '}${c.title}`, tagline: `${B.short || B.title} / ${c.lb}`,
+                description: W.desc(c, B), alt: `${W.chapter} ${c.k}${W.chapterSuffix || ''}${W.colon || ':'}${W.tight ? '' : ' '}${c.title} \u2014 ${W.chapterAlt}` });
         }
     }
     return out;

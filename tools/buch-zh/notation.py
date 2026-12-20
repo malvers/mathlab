@@ -10,6 +10,9 @@
         (\\big|\\; :2 → \\big|\\; \\div 2), percent without a space (30 % → 30%, 30\\,\\% → 30\\%), and the conditional
         probability P_{A}(B) → P(B \\mid A). Sets keep their bar: \\{x \\mid x > 0\\}.
         Only the words are left to translate.
+    python3 tools/buch-zh/notation.py tidy <chapter-zh.html> [...]
+        takes out the line breaks of the source inside Chinese paragraphs (a browser shows them as a space) and binds
+        ，。： etc. to the formula before them (a word joiner U+2060), so that they never start a line.
     python3 tools/buch-zh/notation.py check <chapter-zh.html> [...]
         what the rules above would still change in a translated page (each one is a notation left over), German left
         in the visible text (umlauts, „ “, frequent German words) and Latin punctuation right after a Chinese character.
@@ -67,32 +70,35 @@ def thousands(g):
     return d + out
 
 
-def text(t):
+def text(t, german=True):
+    # the German thousands dot first (1.682 is a number of four digits in German), then the decimal comma; a translated
+    # page (german=False) writes decimal points, so 1.516 is a decimal there and the thousands rule stays out
+    if german:
+        t = re.sub(r'(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?![\d.,])', thousands, t)
     t = re.sub(r'(\d),(\d)', r'\1.\2', t)
-    t = re.sub(r'(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?![\d.])', thousands, t)
     t = re.sub(r'(\d)[ \u00a0\u202f]%', r'\1%', t)
     t = re.sub(r'\((\d+) ?\| ?(\d+)\)', r'(\1, \2)', t)
     return t
 
 
-def mixed(s):
+def mixed(s, german=True):
     """a text with $…$ and $$…$$ inside"""
-    out, i, n = [], 0, len(s)
+    out = []
     parts = re.split(r'(\$\$[\s\S]*?\$\$|(?<!\\)\$(?:\\\$|[^$])+?(?<!\\)\$)', s)
     for k, p in enumerate(parts):
-        out.append(math(p) if k % 2 else text(p))
+        out.append(math(p) if k % 2 else text(p, german))
     return ''.join(out)
 
 
-def convert(html):
+def convert(html, german=True):
     parts = re.split(r'(<[A-Za-z/!][^>]*>)', html)
     for k in range(len(parts)):
         p = parts[k]
         if k % 2:
-            parts[k] = re.sub(r'(\s(?:' + '|'.join(TEXT_ATTRS) + r')=")([^"]*)(")', lambda g: g.group(1) + mixed(g.group(2)) + g.group(3), p) \
+            parts[k] = re.sub(r'(\s(?:' + '|'.join(TEXT_ATTRS) + r')=")([^"]*)(")', lambda g: g.group(1) + mixed(g.group(2), german) + g.group(3), p) \
                 if not p.startswith(('<script', '<style')) else p
         else:
-            parts[k] = mixed(p)
+            parts[k] = mixed(p, german)
     return ''.join(parts)
 
 
@@ -100,6 +106,47 @@ def main_of(page):
     a = page.index('<main class="b-main">') + len('<main class="b-main">')
     b = page.index('</footer>') + len('</footer>')
     return page[a:b]
+
+
+# ---------- tidy: no space from a line break between Chinese characters ----------
+# Chrome turns a line break of the source into a space, also between two Chinese characters ("一千次。 书中"); CSS Text 3
+# would drop it, no browser does yet. So the line breaks inside a Chinese paragraph go, where a Chinese character or a
+# full-width sign stands on both sides, or a full-width sign on one side; between Chinese and a formula, a number or a
+# Latin word the space stays. <pre>, <code>, <script>, <style> and <textarea> keep every line.
+CJKP = '\u3000-\u303f\u3400-\u9fff\uff00-\uffef\u201c\u201d'
+FW = '\u3000-\u303f\uff00-\uffef\u201c\u201d'
+
+
+def tidy(html):
+    parts = re.split(r'(<[A-Za-z/!][^>]*>)', html)
+    keep, texts = 0, []
+    for k, p in enumerate(parts):
+        if k % 2:
+            m = re.match(r'<(/?)(pre|code|script|style|textarea)\b', p)
+            if m:
+                keep += -1 if m.group(1) else 1
+        elif keep <= 0:
+            texts.append(k)
+    def joinable(a, b):
+        return bool(a and b and ((re.match('[' + CJKP + ']', a) and re.match('[' + CJKP + ']', b)) or
+                                 re.match('[' + FW + ']', a) or re.match('[' + FW + ']', b)))
+    vis = [(k, parts[k]) for k in texts]
+    for n, (k, t) in enumerate(vis):
+        t = re.sub(r'([' + CJKP + r'])[ \t]*\n\s*(?=[' + CJKP + '])', r'\1', t)
+        t = re.sub(r'([' + FW + r'])[ \t]*\n\s*(?=\S)', r'\1', t)
+        t = re.sub(r'(?<=\S)[ \t]*\n\s*([' + FW + '])', r'\1', t)
+        prev = next((parts[j].rstrip()[-1:] for j, _ in reversed(vis[:n]) if parts[j].strip()), '')
+        nxt = next((x.lstrip()[:1] for j, x in vis[n + 1:] if x.strip()), '')
+        if t.strip():
+            if '\n' in t[:len(t) - len(t.lstrip())] and joinable(prev, t.lstrip()[:1]):
+                t = t.lstrip()
+            if '\n' in t[len(t.rstrip()):] and joinable(t.rstrip()[-1:], nxt):
+                t = t.rstrip()
+        # a formula is an atomic box for the line breaker, after which even ，。： may start a line (UAX 14: LB20 before
+        # LB21): a word joiner U+2060 between the closing $ and the full-width sign keeps them together
+        t = re.sub(r'\$(?=[，。：；？！）、”])', '$\u2060', t)
+        parts[k] = t
+    return ''.join(parts)
 
 
 # ---------- check ----------
@@ -119,13 +166,15 @@ def check(path):
     page = open(path, encoding='utf-8').read()
     main = main_of(page)
     bad = []
-    conv = convert(main)
+    conv = convert(main, german=False)
     if conv != main:
         a, b = re.split(r'(?<=[>$])', main), re.split(r'(?<=[>$])', conv)
         import difflib
         for op in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
             if op[0] != 'equal':
                 bad.append('notation: ' + ''.join(a[op[1]:op[2]])[:120].strip() + '  →  ' + ''.join(b[op[3]:op[4]])[:120].strip())
+    if tidy(main) != main:
+        bad.append('spacing: a line break between Chinese characters shows as a space (notation.py tidy)')
     if '{,}' in main:
         bad.append('notation: {,} left')
     vis = visible(page)
@@ -151,6 +200,15 @@ if __name__ == '__main__':
         print('%s/%s → %s (%d characters)' % (book, ch, out, len(res)))
         for l in left[:20]:
             print('  semicolon left: ' + l[:120])
+    elif len(sys.argv) >= 3 and sys.argv[1] == 'tidy':
+        for p in sys.argv[2:]:
+            page = open(p, encoding='utf-8').read()
+            a = page.index('<main class="b-main">') + len('<main class="b-main">')
+            b = page.index('</footer>') + len('</footer>')
+            new = page[:a] + tidy(page[a:b]) + page[b:]
+            if new != page:
+                open(p, 'w', encoding='utf-8').write(new)
+            print(('tidied ' if new != page else 'ok ') + os.path.relpath(p, HTML))
     elif len(sys.argv) >= 3 and sys.argv[1] == 'check':
         total = 0
         for p in sys.argv[2:]:

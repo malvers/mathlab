@@ -99,7 +99,7 @@ window.BuchZH && BuchZH.add('funktionen', {
         [' — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', '——每一步都乘以<b>同一个因子</b>'],
         [' — in jedem Schritt ', '——每一步'], ['geht <b>gleich viel</b> weg', '<b>减少同样多</b>'],
         ['kommt <b>gleich viel</b> hinzu.', '<b>增加同样多</b>。'],
-        ['linear', '线性'], ['exponentiell', '指数'],
+        ['linear', '线性'], ['exponentiell', '指数'], ['linear:', '线性：'], ['exponentiell:', '指数：'],
         // gerade
         ['Beide Punkte liegen senkrecht übereinander. Die Gerade $x = ', '两个点在同一条竖直线上。直线 $x = '],
         ['$ ist <b>kein</b> Funktionsgraph.', '$ <b>不是</b>函数的图象。'],

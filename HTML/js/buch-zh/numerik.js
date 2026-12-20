@@ -36,6 +36,7 @@ window.BuchZH && BuchZH.add('numerik', {
         // the buttons "+1 000 Punkte" (a narrow space as the widget writes it, kept as the thousands space) → "+1 000 个点"
         [/\+(\d[\d\s\u00a0\u202f]*) Punkte(?=<|$)/g, (m, n) => '+' + n + ' 个点'],
         // mc-flaeche "Von $500$ Punkten liegen $160$ unter der Parabel. Rechteck: …"
-        [/Von \$(\d+)\$ Punkten liegen \$(\d+)\$ unter der Parabel\. Rechteck: /g, (m, n, k) => '$' + n + '$ 个点中有 $' + k + '$ 个落在抛物线下方。矩形：'],
+        [/Von \$(\d+)\$ Punkten liegen \$(\d+)\$ unter der Parabel\. Rechteck: (\$[^$]*\$)\. /g,
+            (m, n, k, r) => '$' + n + '$ 个点中有 $' + k + '$ 个落在抛物线下方。矩形：' + r + '。'],
     ]
 });

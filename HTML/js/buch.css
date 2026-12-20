@@ -38,6 +38,14 @@ body.b-book {
     -webkit-text-size-adjust: 100%;
 }
 body.b-book *, body.b-book *::before, body.b-book *::after { box-sizing: border-box; }
+/* Chinese editions (package ZH0, 20.12.2026, <html lang="zh-CN">): Orbitron, Raleway and the Lab figures have no Chinese,
+ * so every Chinese character comes from the system's CJK face, behind the Latin faces - PingFang SC and Hiragino Sans GB
+ * (Apple), Microsoft YaHei (Windows), Noto Sans SC / Noto Sans CJK SC / Source Han Sans SC (Android, Linux); no webfont
+ * (a Chinese one weighs several MB). line-break: strict keeps 。，、 and the closing brackets away from the start of a line. */
+:root:lang(zh) { --lab-schrift: 'Lab Ziffern', Raleway, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif; }
+body.b-book:lang(zh) { line-break: strict; word-break: normal; }
+/* a short formula and the ，。： after it, glued by js/buch.js (glue) so that the sign never starts a line */
+.b-glue { white-space: nowrap; }
 
 /* scrollbars as on index.html (webkit and Firefox kept apart, see reference_scrollbar_cross_browser) */
 html::-webkit-scrollbar, .b-scroll::-webkit-scrollbar { width: 11px; height: 11px; }
