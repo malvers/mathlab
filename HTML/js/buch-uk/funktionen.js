@@ -117,6 +117,10 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // ganzrational (lb1-4): Vielfachheit = кратність (нуля), Linearfaktor = лінійний множник
+        'Faktor $a$': 'Множник $a$', 'Ganzrationale Funktion mit verschiebbaren Nullstellen': 'Ціла раціональна функція з рухомими нулями',
+        'Zieh die Nullstellen auf der $x$-Achse. Vielfachheit 0 nimmt den Linearfaktor heraus.': 'Тягни нулі вздовж осі $x$. Кратність 0 прибирає лінійний множник.',
+        'Vielfachheit': 'Кратність', 'Vielfachheit kleiner': 'Зменшити кратність', 'Vielfachheit größer': 'Збільшити кратність',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -225,6 +229,13 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // ganzrational (lb1-4)
+        ['kein Vorzeichenwechsel, der Graph <b>berührt</b> die $x$-Achse', 'знак не змінюється, графік <b>дотикається</b> до осі $x$'],
+        ['Vorzeichenwechsel, der Graph schneidet die $x$-Achse <b>flach</b> (Sattelpunkt)', 'знак змінюється, графік перетинає вісь $x$ <b>полого</b> (сідлова точка)'],
+        ['Vorzeichenwechsel, der Graph <b>schneidet</b> die $x$-Achse', 'знак змінюється, графік <b>перетинає</b> вісь $x$'],
+        ['$ · Grad $', '$ · степінь $'], ['Für $x \\to +\\infty$ geht $f(x) \\to ', 'При $x \\to +\\infty$ маємо $f(x) \\to '],
+        ['$, für $x \\to -\\infty$ geht $f(x) \\to ', '$, при $x \\to -\\infty$ маємо $f(x) \\to '],
+        ['Es entscheidet nur der Summand mit der höchsten Potenz: $', 'Вирішує лише доданок із найвищим степенем: $'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -309,6 +320,9 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // ganzrational (lb1-4): "$x = 1$: doppelt → …" → "$x = 1$: кратність 2 → …"
+        [/\$: (einfach|doppelt|dreifach|vierfach|fünffach|sechsfach|siebenfach|achtfach|neunfach) → /g,
+            (m, w) => '$: кратність ' + (['einfach', 'doppelt', 'dreifach', 'vierfach', 'fünffach', 'sechsfach', 'siebenfach', 'achtfach', 'neunfach'].indexOf(w) + 1) + ' → '],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:

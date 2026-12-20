@@ -39,6 +39,17 @@ window.BuchUK && BuchUK.add('analysis', {
         'Neue Aufgabe': 'Нове завдання',
         // tangente (lb1-3): Normale = нормаль, Berührpunkt = точка дотику (the widget keeps m_t, m_n)
         'Tangente und Normale an einen Graphen': 'Дотична й нормаль до графіка',
+        // kurve (lb1-4): Hochpunkt / Tiefpunkt / Wendepunkt / Sattelpunkt = точка максимуму / мінімуму / перегину / сідлова точка;
+        // the letters H, T, W on the canvas stay (German initials, named once in lb1-4)
+        '$a$ (vor $x^3$)': '$a$ (коефіцієнт при $x^3$)', '$b$ (vor $x^2$)': '$b$ (коефіцієнт при $x^2$)', '$c$ (vor $x$)': '$c$ (коефіцієнт при $x$)',
+        'Zeige auch:': 'Показати також:', 'nur f': 'лише f', 'f′ und f″': 'f′ і f″', 'Ableitungen zeigen': 'Показати похідні',
+        'Graph einer Funktion dritten Grades mit Extrem- und Wendepunkten': 'Графік функції третього степеня з точками екстремуму й перегину',
+        'Intervall': 'Проміжок', 'konstant': 'стала', 'steigt ↗': 'зростає ↗', 'fällt ↘': 'спадає ↘',
+        // bruchfunktion (lb1-4): Polstelle = полюс, (hebbare) Lücke = «дірка» (усувний розрив), Zählergrad = степінь чисельника
+        'Lücke': 'Дірка', 'ohne Vorzeichenwechsel': 'Без зміни знака', 'schiefe Asymptote': 'Похила асимптота',
+        'Beispiele:': 'Приклади:', 'Zähler:': 'Чисельник:', 'Nenner:': 'Знаменник:', 'Grad 0': 'Степінь 0', 'Grad 1': 'Степінь 1', 'Grad 2': 'Степінь 2',
+        'Grad des Zählers': 'Степінь чисельника', 'Grad des Nenners': 'Степінь знаменника', 'Faktor $k$': 'Множник $k$',
+        'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Графік дробово-раціональної функції з полюсами, «дірками» й асимптотами',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -86,6 +97,24 @@ window.BuchUK && BuchUK.add('analysis', {
         // tangente (lb1-3)
         ['$ · Berührpunkt $P', '$ · точка дотику $P'], ['Tangente: $', 'Дотична: $'],
         ['Normale (senkrecht zur Tangente, $m_n = -\\tfrac{1}{m_t}$): $', 'Нормаль (перпендикулярна до дотичної, $m_n = -\\tfrac{1}{m_t}$): $'],
+        // kurve (lb1-4)
+        ['Hochpunkt $H', 'Точка максимуму $H'], ['Tiefpunkt $T', 'Точка мінімуму $T'], ['keine Extrempunkte', 'точок екстремуму немає'],
+        [' · Sattelpunkt bei $x = ', ' · сідлова точка при $x = '], ['Wendepunkt $W', 'Точка перегину $W'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am kleinsten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт найменший.'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am größten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт найбільший.'],
+        ['Für $a = 0$ ist $f$ eine Parabel (oder Gerade) ohne Wendepunkt.', 'При $a = 0$ функція $f$ — парабола (або пряма) без точки перегину.'],
+        // bruchfunktion (lb1-4)
+        ['Nullstelle des Zählers $z_', 'Нуль чисельника $z_'], ['Nullstelle des Nenners $p_', 'Нуль знаменника $p_'],
+        ['Nach dem Kürzen steht kein $x$ mehr im Nenner: Der Graph ist ', 'Після скорочення в знаменнику вже немає $x$: графік — '],
+        ['eine waagerechte Gerade', 'горизонтальна пряма'], ['eine Gerade', 'пряма'],
+        ['Zählergrad kleiner als Nennergrad: waagerechte Asymptote $y = 0$, die $x$-Achse.', 'Степінь чисельника менший за степінь знаменника: горизонтальна асимптота $y = 0$, тобто вісь $x$.'],
+        ['Zählergrad gleich Nennergrad: waagerechte Asymptote $y = ', 'Степені чисельника й знаменника рівні: горизонтальна асимптота $y = '],
+        ['$ (Quotient der Leitkoeffizienten).', '$ (частка старших коефіцієнтів).'],
+        ['Zählergrad um 1 größer: Polynomdivision ergibt $f(x) = ', 'Степінь чисельника на 1 більший: ділення многочленів дає $f(x) = '],
+        ['}$, schiefe Asymptote $y = ', '}$, похила асимптота $y = '], ['Kürzen: $f(x) = ', 'Після скорочення: $f(x) = '], ['$ für $x \\neq ', '$ при $x \\neq '],
+        ['$ · hebbare Lücken', '$ · усувні розриви («дірки»)'], ['$ · hebbare Lücke', '$ · усувний розрив («дірка»)'],
+        ['Nullstellen: ', 'Нулі: '], [' · Polstellen: ', ' · полюси: '],
+        ['$ mit Vorzeichenwechsel', '$ зі зміною знака'], ['$ ohne Vorzeichenwechsel', '$ без зміни знака'], [' (senkrechte Asymptote)', ' (вертикальна асимптота)'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -105,6 +134,13 @@ window.BuchUK && BuchUK.add('analysis', {
         [/(<p style="margin:0 0 8px">)(\$[^$]*\$) für (\$[^$]*\$)(<\/p>)/g, '$1$2 при $3$4'],
         // ableiten (lb1-3): "· 3 von 5 gelöst" → "· розв’язано 3 з 5"
         [/ · (\d+) von (\d+) gelöst/g, (m, a, b) => ' · розв’язано ' + a + ' з ' + b],
+        // bruchfunktion (lb1-4): the preset button "Polstelle" is «Полюс» here, because GY 11 tells poles, jumps and holes apart
+        // (funktionen.js has the word «Точка розриву» of grades 9–10). The whole labels are replaced before the rules and parked as
+        // \u0003n\u0004, so the rule swaps the parked label right after data-p="pol" (harmless if the engine changes: then «Точка розриву»)
+        [/(data-p="pol">)(?:Polstelle|\u0003\d+\u0004)(?=<)/g, '$1Полюс'],
+        // bruchfunktion (lb1-4): "… mit einem Loch.", "Nullstellen: keine", "Polstellen: keine" (the rules run before the phrases)
+        [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' з виколотими точками.' : ' з виколотою точкою.'],
+        [/Nullstellen: keine(?![a-zäöüß])/g, 'Нулі: немає'], [/Polstellen: keine(?![a-zäöüß])/g, 'полюси: немає'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
