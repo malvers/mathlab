@@ -15,14 +15,39 @@
 window.BuchUK && BuchUK.add('os9', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
+        // rwdreieckos9: the choices of the given pieces (RWD, outside the widget)
+        '$c$ und $\\alpha$': '$c$ і $\\alpha$', '$b$ und $\\alpha$': '$b$ і $\\alpha$', '$a$ und $\\alpha$': '$a$ і $\\alpha$',
+        '$a$ und $b$': '$a$ і $b$', '$a$ und $c$': '$a$ і $c$',
         // book uk-5 mathe9-uk:
+        // abstandos9 (the distance PQ as Ukrainian textbooks write a length; the points get their semicolon from the engine)
+        'Zwei verschiebbare Punkte und ihr Abstand als Hypotenuse': 'Дві рухомі точки й відстань між ними як гіпотенуза',
+        // umkehros9 (Umkehrung = обернена теорема, pythagoreische Zahlentripel = піфагорові трійки)
+        'Seite $a$': 'Сторона $a$', 'Seite $b$': 'Сторона $b$', 'Seite $c$': 'Сторона $c$',
+        'Kein Dreieck möglich': 'Трикутник неможливий', 'Aus diesen Seiten entsteht kein Dreieck.': 'З таких сторін трикутник не утвориться.',
+        'Zwei Seiten zusammen müssen länger sein als die dritte.': 'Будь-які дві сторони разом мають бути довшими за третю.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
         // book uk-5 mathe9-uk:
+        // titelbildos9 (a phrase: the label sits inside the svg tag)
+        ['Titelbild: ein rechtwinkliges Dreieck mit Quadraten über den Seiten, eine Wurfparabel, ein Kegel und eine Kugel',
+            'Обкладинка: прямокутний трикутник із квадратами на сторонах, парабола кидка, конус і куля'],
+        // abstandos9
+        ['\\overline{PQ} = \\sqrt{\\Delta x^2', 'PQ = \\sqrt{\\Delta x^2'],
+        ['Die Strecke ist die Hypotenuse eines rechtwinkligen Dreiecks, die Katheten laufen parallel zu den Achsen.',
+            'Відрізок — це гіпотенуза прямокутного трикутника, катети паралельні осям.'],
+        // umkehros9
+        ['$ und $c^2 = ', '$ і $c^2 = '],
+        ['Gleich: Nach der Umkehrung des Satzes von Pythagoras hat das Dreieck bei $C$ einen rechten Winkel.',
+            'Дорівнює: за теоремою, оберненою до теореми Піфагора, кут трикутника при вершині $C$ прямий.'],
+        ['Ganze Zahlen mit $a^2 + b^2 = c^2$ heißen pythagoreische Zahlentripel.', 'Натуральні числа, для яких $a^2 + b^2 = c^2$, називають піфагоровими трійками.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
         // book uk-5 mathe9-uk:
+        // umkehros9: the triangle's label and the angle at C
+        [/^Dreieck mit den Seiten (\d+), (\d+) und (\d+)$/, 'Трикутник зі сторонами $1, $2 і $3'],
+        [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
+            (m, k, w) => 'Не дорівнює: кут при вершині $C$ ' + (k === 'kleiner' ? 'менший' : 'більший') + ' за $90^\\circ$, а саме приблизно $' + w + '$.'],
     ]
 });

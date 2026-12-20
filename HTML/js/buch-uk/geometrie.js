@@ -20,6 +20,11 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // pythagoras (Kathetensatz / Höhensatz = the metric relations a² = c · p and h² = p · q, «теорема про катет / про висоту»)
+        'Pythagoras': 'Піфагор', 'Kathetensatz': 'Про катет', 'Höhensatz': 'Про висоту', 'Satz': 'Теорема', 'gleichschenklig': 'рівнобедрений',
+        'Rechtwinkliges Dreieck mit Quadraten über den Seiten': 'Прямокутний трикутник із квадратами на сторонах',
+        'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
+            'Тягни точку $C$. Вона залишається на колі з діаметром $AB$ (коло Фалеса), тому кут при вершині $C$ завжди прямий.',
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
@@ -36,6 +41,13 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // pythagoras
+        ['Die beiden Kathetenquadrate haben zusammen genau den Flächeninhalt des Hypotenusenquadrats.',
+            'Квадрати на катетах разом мають рівно таку саму площу, як квадрат на гіпотенузі.'],
+        ['$ und $c \\cdot p', '$ і $c \\cdot p'], ['$ und $c \\cdot q', '$ і $c \\cdot q'], ['$ und $p \\cdot q', '$ і $p \\cdot q'],
+        ['Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.', 'Кожен квадрат на катеті має таку саму площу, як прямокутник під ним.'],
+        ['Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.',
+            'Квадрат на висоті має таку саму площу, як прямокутник зі сторонами, що дорівнюють двом відрізкам гіпотенузи.'],
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
@@ -52,6 +64,11 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // the units of all widgets of the page in Cyrillic (notatsiia.md), as the gy5 rules of uk-1: "24 cm²" → "24 см²",
+        // "\text{ cm}^2" → "\text{ см}^2", also l, ml, kg, g, t and km/h
+        [/(\d) (mm|cm|dm|km|m|ml|l|kg)([²³]?)(?![A-Za-zÄÖÜäöüß²³/])/g, (m, d, u, p) => d + ' ' + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м', 'ml': 'мл', 'l': 'л', 'kg': 'кг' })[u] + p],
+        [/\\text\{(\\?,? ?)(mm|cm|dm|km|m|ml|l|kg|g|t|km\/h|m\/s)\}/g, (m, s, u) => '\\text{' + s + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м',
+            'ml': 'мл', 'l': 'л', 'kg': 'кг', 'g': 'г', 't': 'т', 'km/h': 'км/год', 'm/s': 'м/с' })[u] + '}'],
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
