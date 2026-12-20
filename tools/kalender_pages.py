@@ -28,6 +28,8 @@ FILES = {
     'kalender/kalender-wetter.js': 'kalender-wetter.js',  # the weather bubbles on the days
     'js/wetter-daten.js': 'js/wetter-daten.js',      # forecast, icons, the sentence per day (shared with DocWetter)
     'kalender/manifest.webmanifest': 'manifest.webmanifest',
+    'kalender/sw.js': 'sw.js',                        # offline shell; its "../" paths end at the mirror's root
+    'js/fast-offline-worker.js': 'js/fast-offline-worker.js',  # the strategy of sw.js (shared helper, importScripts)
     'svp/svp-auth.js': 'svp/svp-auth.js',
     'svp/svp-gate.js': 'svp/svp-gate.js',
     'svp/svp-tokens.css': 'svp/svp-tokens.css',      # the colours of Hell and Grau
