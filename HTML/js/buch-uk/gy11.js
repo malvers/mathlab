@@ -27,6 +27,8 @@ window.BuchUK && BuchUK.add('gy11', {
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-20 mathegy11-uk:
+        // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung', 'Обкладинка: січні, що наближаються до дотичної, дотичні методу Ньютона на шляху до нуля функції, площина, яку протинає пряма, і стовпчики біноміального розподілу'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
