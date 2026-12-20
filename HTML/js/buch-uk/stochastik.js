@@ -76,7 +76,7 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-10 mathegy8-uk:
         // venn (the aria label of an SVG only matches as a phrase)
         ['Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.',
-            'Колесо фортуни має 12 однакових секторів: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Вибери шаблон або сам склади $A$ і $B$: вибери подію, а потім натискай на числа.'],
+            'Колесо фортуни має 12 однакових секторів: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Вибери шаблон або склади $A$ і $B$ самостійно: вибери подію, а потім натискай на числа.'],
         ['Mengendiagramm der Ereignisse A und B', 'Діаграма Венна для подій A і B'], ['Additionssatz: $P(A \\cup B)', 'Теорема додавання: $P(A \\cup B)'],
         [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ і $B$ <b>несумісні</b> ($A \\cap B = \\emptyset$), нічого не пораховано двічі.'],
         ['Gegenereignis: $P(\\overline{A})', 'Протилежна подія: $P(\\overline{A})'],
