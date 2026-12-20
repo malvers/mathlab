@@ -41,6 +41,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         // bernoulli-baum (lb2-1): Treffer = успіх, Niete = невдача; the tree letters T/N → У/Н (rule below), \binom → C_n^k (notatsiia.md)
         'Stufen $n$:': 'Етапи $n$:', 'Anzahl der Stufen': 'Кількість етапів', 'Trefferwahrscheinlichkeit $p$': 'Ймовірність успіху $p$',
         'Genau $k$ Treffer:': 'Рівно $k$ успіхів:', 'Anzahl der Treffer': 'Кількість успіхів',
+        // zufallsgroesse (lb2-2): Erwartungswert = математичне сподівання M(X), Varianz V(X) → D(X) as uk-6; 'Würfel' is a rule on its seg button
+        'Drei Münzen': 'Три монети', 'Einsatz': 'Ставка', 'Spielen:': 'Зіграти:', 'SPIELE n': 'ІГРИ n', 'MITTELWERT': 'СЕРЕДНЄ', 'ERWARTUNGSWERT': 'М. СПОДІВАННЯ',
+        'LETZTE': 'ОСТАННІ',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -73,6 +76,14 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-12 mathegy10-uk:
         // bernoulli-baum: the aria-label of the tree (an SVG attribute: a phrase, uk-8)
         ['Baumdiagramm einer Bernoulli-Kette', 'Дерево ймовірностей схеми Бернуллі'],
+        // zufallsgroesse: the help line "$X$ = …" with the games' rules, the result lines
+        ['$X$ = Augenzahl.', '$X$ — число очок.'], ['$X$ = Anzahl Wappen.', '$X$ — кількість гербів.'], ['$X$ = Augensumme zweier Würfel.', '$X$ — сума очок двох кубиків.'],
+        ['$X$ = Gewinn = Auszahlung − Einsatz.', '$X$ — виграш = виплата − ставка.'], ['$X$ = Gewinn bei 1 € Einsatz.', '$X$ — виграш при ставці 1 €.'],
+        [' Auszahlungen 0 €, 1 €, 2 €, 10 € mit den Wahrscheinlichkeiten $\\tfrac12$, $\\tfrac14$, $\\tfrac18$, $\\tfrac18$.', ' Виплати 0 €, 1 €, 2 €, 10 € з імовірностями $\\tfrac12$, $\\tfrac14$, $\\tfrac18$, $\\tfrac18$.'],
+        [' Du setzt 1 € auf eine Zahl, dann werden drei Würfel geworfen. Für jeden Würfel mit deiner Zahl bekommst du 1 € Gewinn, sonst ist der Einsatz weg.',
+            ' Ти ставиш 1 € на одне число, потім кидають три кубики. За кожен кубик із твоїм числом ти отримуєш 1 € виграшу, інакше ставка пропадає.'],
+        ['Erwartungswert: $', 'Математичне сподівання: $'], ['Varianz: $V(X) = \\sum', 'Дисперсія: $D(X) = \\sum'],
+        ['$ · Standardabweichung: $\\sigma = \\sqrt{V(X)} \\approx ', '$ · середнє квадратичне відхилення: $\\sigma = \\sqrt{D(X)} \\approx '],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -109,6 +120,10 @@ window.BuchUK && BuchUK.add('stochastik', {
         [/^(<svg class="st-tree"[^>]*aria-label="Baumdiagramm einer Bernoulli-Kette">)([\s\S]*)$/, (m, head, body) => head + body
             .replace(/(font-weight:700">)([TN])(<\/text>)/g, (x, a, l, b) => a + (l === 'T' ? 'У' : 'Н') + b)
             .replace(/(<text x="10" y="20">)([TN]+)(<\/text>)/g, (x, a, k, b) => a + k.replace(/[TN]/g, l => (l === 'T' ? 'У' : 'Н')) + b)],
+        // zufallsgroesse: the die on its seg button, and "Auf lange Sicht verlierst du im Mittel 0,25 € pro Spiel."
+        [/(data-v="wuerfel">)Würfel(?=<)/g, '$1Кубик'],
+        [/ · Auf lange Sicht <b>(verlierst|gewinnst)<\/b> du im Mittel (\$[^$]*\$) € pro Spiel\./g, (m, w, x) => ' · На довгій дистанції ти в середньому <b>' +
+            (w === 'verlierst' ? 'програєш' : 'виграєш') + '</b> ' + x + ' € за гру.'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
