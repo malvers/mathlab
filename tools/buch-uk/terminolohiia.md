@@ -927,3 +927,56 @@ Book uk-12 (GY 10, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6 a
 | Ratenkauf, Monatsrate | купівля в розстрочку, щомісячний внесок |
 | Inflation | інфляція |
 | Zahlbereichserweiterung | розширення числової множини |
+
+## uk-21 mathegy12-uk
+
+Book uk-21 (GY 12, Grundkurs, 20.12.2026). Keeps the decisions of uk-1 … uk-12 above and the upper-school table (section 4); what Gymnasium 12 added:
+
+- **Start page:** «Gymnasium · базовий курс», 12 клас; Grundkurs / Leistungskurs named once (базовий / поглиблений курс); Abitur explained once («випускні іспити,
+  що разом приблизно відповідають НМТ і атестату … дають право вступати до університету в Німеччині»); GY 12 ≈ «випускний клас української старшої школи».
+  Chips «11 РОЗДІЛІВ», «84 ГОДИНИ + БЛОК ЗА ВИБОРОМ»; chapter chips «3 ІНТЕРАКТИВИ», «1 ЛАБОРАТОРІЯ». Wahlbereich k «В» (as uk-12), Abitur chapter k «А», lb «Abitur».
+- **Integration (lb5-1 … lb5-3):** Stammfunktion = первісна, unbestimmtes / bestimmtes Integral = невизначений / визначений інтеграл, Integrationskonstante = стала
+  інтегрування, Grundintegrale = основні інтеграли, Potenzregel = інтеграл (похідна) степеня, Faktor- / Summenregel = сталий множник / інтеграл суми, lineare Verkettung =
+  функція від лінійного аргументу $f(ax + b)$ (widget seg «Лінійний аргумент»), Kettenregel = похідна складеної функції, innere Ableitung = похідна внутрішньої функції.
+  Bestand = величина, Änderungsrate = швидкість зміни, rekonstruierter Bestand = відновлена величина; Ober- / Untersumme = верхня / нижня сума with the German letters
+  $O_n$, $U_n$ (named once in lb5-2); orientierter Flächeninhalt = орієнтована площа; Hauptsatz = основна теорема (формула Ньютона — Лейбніца, said once);
+  Integralfunktion = інтеграл зі змінною верхньою межею; Integrand = підінтегральна функція, Integrationsgrenze = межа інтегрування; Schnittstelle = (абсциса) точки
+  перетину, Differenzfunktion = функція-різниця. **Area $S$** in the text and, by phrases, in the widgets integral, zwischenflaeche, flaeche, kreuzprodukt (German $A$ named
+  once in the Merke of lb5-3); Flächeneinheiten = кв. од.
+- **Numerical integration (wb5):** Rechteck- / Trapezverfahren = метод прямокутників / трапецій, Mittelpunktsregel = формула середніх прямокутників, Stützstellen = вузли,
+  Fehler = похибка; links- / rechtsgekrümmt = опуклий униз / угору; Sehne = хорда; Keplersche Fassregel = формула Кеплера для бочок («формула Сімпсона» said once);
+  spreadsheet SUMME = СУМ (German / English names once).
+- **Statistics (lb6):** beurteilende Statistik = математична статистика, Stichprobe = вибірка, Grundgesamtheit = генеральна сукупність, Stichprobenumfang = обсяг вибірки,
+  Stichprobenmittel / -varianz = вибіркове середнє / вибіркова дисперсія, Hochrechnung = перенесення на генеральну сукупність, Streuung = розкид; Signifikanztest = критерій
+  значущості, einseitig / zweiseitig, links- / rechtsseitig = однобічний / двобічний, лівобічний / правобічний; Nullhypothese = нульова гіпотеза, Testgröße = статистика
+  критерію, Ablehnungsbereich = критична область ($K$ in the text; the widget keeps its $\overline{A}$), Signifikanzniveau = рівень значущості, kritischer Wert = критичне
+  значення, Fehler 1. / 2. Art = помилка першого / другого роду, signifikant = статистично значущий; $M(X)$ for $E(X)$ (named once in the check-in), $C_8^4$ for $\binom84$;
+  sets of the region with semicolons in the widget too (rule). Galtonbrett = дошка Гальтона.
+- **Vectors (lb7-1 … lb8-1):** Skalarprodukt keeps the German $\circ$ (the Ukrainian $\cdot$ named once), Vektorprodukt = векторний добуток, Normalenvektor = вектор
+  нормалі, Normalenform = нормальне рівняння, Koordinatenform = загальне рівняння площини, Stützvektor = радіус-вектор точки, Spannvektor = напрямний вектор, Spurpunkte =
+  точки перетину з осями («сліди» named once), Spurdreieck = трикутник, який площина відтинає від координатних площин, Achsenabschnittsform = рівняння у відрізках;
+  Schnittwinkel = кут між прямими / прямою й площиною / площинами, windschief = мимобіжні, Innenwinkel an einer Kante = двогранний кут; Lotgerade = перпендикуляр
+  (пряма, перпендикулярна до площини), Lotfußpunkt = основа перпендикуляра, Hessesche Normalform = нормальне рівняння Гессе, Lösungsplan = план розв’язування;
+  Abstandsfunktion = функція відстані, Spiegeln an E = симетрія відносно площини (будувати симетричну точку), Spiegelpunkt = симетрична точка, Spiegelebene =
+  площина симетрії. Points with semicolons everywhere, also in the widget input rows «A ( 2 ; 1 ; 3 )» (rule on `vk-par`); lines keep $g\colon \vec x = \ldots + t\vec u$.
+  Solids: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$ for the German $G$, $M$, $O$ in the widget pyramide (phrases).
+- **Families (lb8-2):** Funktionenschar = сім’я функцій, Geradenschar = сім’я прямих, Büschel = пучок прямих, Parallelenschar = сім’я паралельних прямих, Ortskurve =
+  геометричне місце точок (German word named once), Hüllkurve = обвідна, Fadenbild = нитяний малюнок (ізонитка), Steckbriefaufgaben = задачі на відновлення функції за
+  «паспортом».
+- **Abitur (abi):** Gebiet = галузь, Checkliste = чек-лист, Prüfungsaufgabe = екзаменаційне завдання, hilfsmittelfreier Teil = частина без допоміжних засобів, Folgefehler =
+  наслідкові помилки, Ziegenproblem = задача Монті Голла; the GY 11 trainings and «Konsultation» stay German («(німецькою)»).
+
+| German | Ukrainian |
+|---|---|
+| Zuflussrate, Wassertank, Tacho | швидкість притоку, бак, спідометр |
+| Fahrstuhl, Ortsschild | ліфт, табличка з назвою населеного пункту |
+| Freibad | відкритий басейн |
+| Kanalquerschnitt, Blattgold | поперечний переріз каналу, сусальне золото |
+| Glockenkurve | дзвоноподібна крива |
+| Wahlabend, Stimmbezirk, Hochrechnung | вечір виборів, виборча дільниця, прогноз (перенесення результату) |
+| Saatgut, keimen | насіння, проростати (схожість) |
+| Sonnensegel, Mast | тент від сонця, щогла |
+| Drohne, Leuchtturm, Bande (Billard) | дрон, маяк, борт |
+| Satteldach, First | двосхилий дах, гребінь |
+| Seked, Königselle, Handbreit | секед, царський лікоть, долоня |
+| Quaternionen | кватерніони |
