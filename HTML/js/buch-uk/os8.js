@@ -83,6 +83,15 @@ window.BuchUK && BuchUK.add('os8', {
         'Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern': 'План кімнати і її чотири стіни поруч, із дверима й вікнами',
         'Bodenfläche': 'Площа підлоги', 'Wandfläche': 'Площа стін', 'Farbe (2 Anstriche)': 'Фарба (2 шари)', 'Material zusammen': 'Матеріали разом',
         'Luftraum des Zimmers': 'Об’єм повітря в кімнаті',
+        // fahrrados8 (Kettenblatt = передня зірочка, Ritzel = задня зірочка, Übersetzung = передаточне число i, Trittfrequenz = частота обертання педалей,
+        // Kurbelumdrehung = оберт педалей, Zoll = дюйм; u → C as the pages; 'Geschwindigkeit' as gy7)
+        'Reifengröße': 'Розмір шини', 'Kettenblatt vorn (Zähne)': 'Передня зірочка (зубці)', 'Ritzel hinten (Zähne)': 'Задня зірочка (зубці)',
+        'Trittfrequenz (pro Minute)': 'Частота обертання педалей (за хвилину)', 'Übersetzung': 'Передаточне число', 'Radumfang': 'Довжина кола колеса',
+        'Weg pro Kurbelumdrehung': 'Шлях за оберт педалей', 'Geschwindigkeit': 'Швидкість', 'Kurbelumdrehungen pro km': 'Обертів педалей на км',
+        'Vereinfacht ist hier der Raddurchmesser die Zollangabe mal $2{,}54\\,\\text{cm}$. Großes Kettenblatt und kleines Ritzel: schnell, aber schwer zu treten.':
+            'Для спрощення тут діаметр колеса дорівнює розміру в дюймах, помноженому на $2{,}54\\,\\text{см}$. Велика передня зірочка й мала задня: швидко, але важко крутити педалі.',
+        // reifenos8
+        'Reifen': 'Шина', 'Reifenbreite': 'Ширина шини', 'Raddurchmesser': 'Діаметр колеса', 'in Zoll': 'у дюймах', 'Umdrehungen pro km': 'Обертів на км',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -144,6 +153,10 @@ window.BuchUK && BuchUK.add('os8', {
         ['<b>Nachzahlung</b>: $', '<b>Доплата</b>: $'], ['$. Die Abschläge waren zu niedrig.', '$. Авансові платежі були замалими.'],
         ['<b>Guthaben</b>: $', '<b>Переплата</b>: $'], ['$ werden zurückgezahlt.', '$ повертають.'],
         [' Ein passender neuer Abschlag wäre etwa $', ' Відповідний новий авансовий платіж — приблизно $'], ['\\,\\text{€}$ im Monat.', '\\,\\text{€}$ на місяць.'],
+        // fahrrados8: the circumference C
+        ['$u = \\pi \\cdot ', '$C = \\pi \\cdot '], ['$i \\cdot u \\approx ', '$i \\cdot C \\approx '],
+        // reifenos8
+        ['Aufschrift auf dem Reifen: ', 'Напис на шині: '], [' (Breite in mm, dann Felgendurchmesser in mm)', ' (спочатку ширина в мм, потім діаметр обода в мм)'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -196,5 +209,16 @@ window.BuchUK && BuchUK.add('os8', {
         [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\text{л}$ → ' + n + ' ' + BuchUK.plural(n, 'відро', 'відра', 'відер') + ' по 5 л'],
         [/Annahmen: Laminat im Paket zu ([\d,]+) [mм]² für 21,90 €, Tür 1,8 [mм]², Fenster 1,56 [mм]², 1 ℓ Farbe reicht für 7 [mм]², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
             (m, p) => 'Припущення: ламінат в упаковках по ' + p + ' м² за 21,90 €, двері 1,8 м², вікно 1,56 м², 1 л фарби вистачає на 7 м², відро на 5 л — 24,95 €. Упаковки й відра продають лише цілими: округлюємо в більший бік.'],
+        // fahrrados8: the chain drive and the labels in its picture, the TeX units h and min of the speed
+        [/Kettenantrieb: Kettenblatt mit (\d+) Zähnen, Ritzel mit (\d+) Zähnen und das Hinterrad/g,
+            (m, a, b) => 'Ланцюгова передача: передня зірочка з ' + a + ' ' + BuchUK.plural(a, 'зубцем', 'зубцями', 'зубцями') + ', задня — з ' + b + ' ' + BuchUK.plural(b, 'зубцем', 'зубцями', 'зубцями') + ' і заднє колесо'],
+        [/>Kettenblatt (\d+)</g, '>Передня зірочка $1<'], [/>Ritzel (\d+)</g, '>Задня зірочка $1<'],
+        [/\\text\{(h|min)\}/g, (m, u) => '\\text{' + ({ h: 'год', min: 'хв' })[u] + '}'],
+        // reifenos8: the wheel in the picture (the unit rule above may have written мм already), the remark on the inch size (before the buttons below)
+        [/Laufrad mit Felge (\d+) (?:mm|мм) und Reifen (\d+) (?:mm|мм) breit/g, 'Колесо з ободом $1 мм і шиною завширшки $2 мм'],
+        [/Die Zollangabe ist eher ein Name: Ein „(\d+)-Zoll-Rad“ hat hier \$([^$]*)\$ Zoll\. Genauer ist die Millimeterangabe\./g,
+            (m, z, v) => 'Розмір у дюймах — це радше назва: «' + z + '-дюймове колесо» тут має $' + v + '$ дюйма. Точніше — розмір у міліметрах.'],
+        // fahrrados8, reifenos8: "28 Zoll" on the buttons (28 дюймів, 24 дюйми)
+        [/(\d+) Zoll\b/g, (m, n) => n + ' ' + BuchUK.plural(n, 'дюйм', 'дюйми', 'дюймів')],
     ]
 });
