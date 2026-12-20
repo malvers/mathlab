@@ -45,6 +45,26 @@ window.BuchUK && BuchUK.add('funktionen', {
         '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$, без зміни знака', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$, зі зміною знака',
         'senkrecht $x = 0$, waagerecht $y = 0$': 'вертикальна $x = 0$, горизонтальна $y = 0$',
         // book uk-10 mathegy8-uk:
+        // funktion (Senkrechten-Test = тест вертикальної прямої; the sentences with numbers are rules below)
+        'Kurve': 'Крива', 'keine Funktion': 'не функція', 'Ist die Kurve der Graph einer Funktion?': 'Чи є крива графіком функції?',
+        // detektiv (the cells of its table; Definitionsbereich, Wertebereich, Monotonie, Symmetrie, Asymptoten, keine are uk-6 words)
+        'fallend für $x \\leq 0$, steigend für $x \\geq 0$': 'спадає при $x \\leq 0$, зростає при $x \\geq 0$',
+        'achsensymmetrisch zur $y$-Achse': 'симетрична відносно осі $y$', 'überall steigend': 'зростає на всій області визначення',
+        'punktsymmetrisch zum Ursprung': 'симетрична відносно початку координат',
+        'fallend auf $x < 0$ und fallend auf $x > 0$': 'спадає при $x < 0$ і спадає при $x > 0$',
+        '$x = 0$ (senkrecht) und $y = 0$ (waagerecht)': '$x = 0$ (вертикальна) і $y = 0$ (горизонтальна)', '$y = 0$ für $x \\to -\\infty$': '$y = 0$ при $x \\to -\\infty$',
+        '$x = k \\cdot \\pi$ mit $k \\in \\mathbb{Z}$': '$x = k \\cdot \\pi$, де $k \\in \\mathbb{Z}$', 'abwechselnd steigend und fallend': 'по черзі зростає й спадає',
+        'ja, Periode $2\\pi$': 'так, період $2\\pi$', '$x = -2$ und $x = 2$': '$x = -2$ і $x = 2$', '$x = 0$ (doppelt)': '$x = 0$ (подвійний)',
+        'Nullstellen': 'Нулі функції', 'Periodisch?': 'Періодична?', 'Alle aufdecken': 'Відкрити все', 'nein': 'ні',
+        'aufdecken': 'відкрити',
+        // regression (Regressionsgerade = пряма регресії, Messreihe = ряд вимірювань; 'linear', 'quadratisch', 'exponentiell', 'Modell' are engine words)
+        'Kerze': 'Свічка', 'Brenndauer in h': 'Час горіння, год', 'Länge in cm': 'Довжина, см', 'Bremsweg': 'Гальмівний шлях', 'Tempo in km/h': 'Швидкість, км/год',
+        'Bremsweg in m': 'Гальмівний шлях, м', 'Abkühlen': 'Охолодження', 'Zeit in min': 'Час, хв', 'ΔT in °C': 'ΔT, °C', 'Weltbevölkerung': 'Населення Землі',
+        'Jahr': 'Рік', 'Mrd. Menschen': 'млрд людей', 'Messreihe': 'Ряд вимірювань',
+        // lage (the seg buttons show the keys of PRE; Achsenabschnitt = точка перетину з віссю y as uk-4)
+        'schneidend': 'перетинаються', 'orthogonal': 'перпендикулярні', 'parallel': 'паралельні', 'identisch': 'збігаються',
+        '$g$: Anstieg $m_1$': '$g$: кутовий коефіцієнт $m_1$', '$g$: Achsenabschnitt $n_1$': '$g$: перетин з віссю y, $n_1$',
+        '$h$: Anstieg $m_2$': '$h$: кутовий коефіцієнт $m_2$', '$h$: Achsenabschnitt $n_2$': '$h$: перетин з віссю y, $n_2$',
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
@@ -88,6 +108,31 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['$ im Bogenmaß · ', '$ у радіанній мірі · '], ['Amplitude $|a| = ', 'Амплітуда $|a| = '], [' · Periode $p = ', ' · період $p = '],
         ['$ · Mittellinie $y = ', '$ · середня лінія $y = '], ['$ · Wertebereich $', '$ · множина значень $'],
         // book uk-10 mathegy8-uk:
+        // funktion, detektiv (aria labels of the plots only match as phrases)
+        ['Zieh den türkisen Punkt unten: Die senkrechte Gerade wandert mit. Wie oft trifft sie die Kurve?',
+            'Пересувай бірюзову точку внизу: вертикальна пряма рухається разом із нею. Скільки разів вона перетинає криву?'],
+        ['Kurve mit verschiebbarer senkrechter Gerade', 'Крива з вертикальною прямою, яку можна пересувати'],
+        ['Entscheide mit den Knöpfen. Danach siehst du Definitions- und Wertebereich.', 'Виріши за допомогою кнопок. Потім ти побачиш область визначення й множину значень.'],
+        ['Graph der gewählten Funktion', 'Графік вибраної функції'],
+        // regression (the unit rule of gy8 has already written "45 хв" when gy8 is loaded: both keys)
+        ['Wann ist die Kerze abgebrannt?', 'Коли свічка догорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
+        ['Temperaturunterschied nach 45 min?', 'Різниця температур через 45 хв?'], ['Temperaturunterschied nach 45 хв?', 'Різниця температур через 45 хв?'],
+        ['Prognose für 2050?', 'Прогноз на 2050 рік?'], ['Messpunkte und Regressionskurve', 'Точки вимірювань і крива регресії'],
+        ['Messpunkte lassen sich verschieben', 'Точки вимірювань можна пересувати'],
+        ['Für ein exponentielles Modell müssen die Werte positiv sein.', 'Для показникової моделі значення мають бути додатними.'],
+        ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — роки від 1950'],
+        ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(підходить дуже добре)'], ['(passt gut)', '(підходить добре)'],
+        ['(passt mäßig)', '(підходить посередньо)'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
+        // lage
+        ['Zwei Geraden und ihre Lage zueinander', 'Дві прямі та їхнє взаємне розташування'],
+        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.',
+            'Однакові кутові коефіцієнти й однакові точки перетину з віссю y: прямі <b>збігаються</b>. Усі точки спільні.'],
+        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.',
+            'Однакові кутові коефіцієнти $m_1 = m_2$, різні точки перетину з віссю y: прямі <b>паралельні</b>. Точки перетину немає.'],
+        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$: прямі <b>перпендикулярні</b>.'],
+        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', 'Різні кутові коефіцієнти: прямі <b>перетинаються</b>.'],
+        ['<br>Gleichsetzen: $', '<br>Прирівнюємо: $'], ['$ ergibt $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = ', '$ дає $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = '],
+        ['parallel zur $x$-Achse', 'паралельна осі $x$'],
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
@@ -120,6 +165,15 @@ window.BuchUK && BuchUK.add('funktionen', {
         [/(\d) m\/s(?![A-Za-z])/g, '$1 м/с'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // funktion: the hits of the vertical line (Ukrainian plural), the verdict (b with a class is parked for the pieces), D and W as D(f), E(f)
+        [/\$ · Bei \$x = ([^$]*)\$ trifft die Senkrechte die Kurve <b>(gar nicht|genau einmal|(\d+)-mal)<\/b>((?:: \$y = [^$]*\$(?: und \$y = [^$]*\$)*)?)\./g,
+            (m, x, w, n, ys) => '$ · При $x = ' + x + '$ вертикальна пряма ' + (w === 'gar nicht' ? '<b>не перетинає</b> криву' : w === 'genau einmal' ? 'перетинає криву <b>рівно один раз</b>' :
+                'перетинає криву <b>' + n + ' ' + BuchUK.plural(n, 'раз', 'рази', 'разів') + '</b>') + ys.replace(/\$ und \$/g, '$ і $') + '.'],
+        [/<b class="ug-yes">Richtig\.<\/b> /g, '<b class="ug-yes">Правильно.</b> '], [/<b class="ug-no">Nicht ganz\.<\/b> /g, '<b class="ug-no">Не зовсім.</b> '],
+        [/Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion\. <span class="b-res">\$D = ([^$]*)\$, \$W = ([^$]*)\$<\/span>/g,
+            (m, d, w) => 'Кожна вертикальна пряма перетинає криву щонайбільше один раз: це функція. <span class="b-res">$D(f) = ' + d + '$, $E(f) = ' + w + '$</span>'],
+        // lage: the point of intersection (the engine has already written S(1; 2)) and the angle between the lines
+        [/\$, also <span class="b-res">(\$S\([^$]*\)\$)<\/span> · Schnittwinkel \$/g, (m, s) => '$, отже, <span class="b-res">' + s + '</span> · кут між прямими $'],
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:

@@ -16,6 +16,8 @@ window.BuchUK && BuchUK.add('lgs', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs lgs/*)
         // book uk-10 mathegy8-uk:
+        // geraden (Lösung = розв’язок; 'Beispiel' is an engine word)
+        'eine Lösung': 'один розв’язок', 'keine Lösung': 'розв’язків немає', 'unendlich viele': 'безліч розв’язків',
         // book uk-13 mathe11-uk:
         // book uk-15 mathe13-uk:
         // book uk-17 mathe13lk-uk:
@@ -29,6 +31,13 @@ window.BuchUK && BuchUK.add('lgs', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs lgs/*)
         // book uk-10 mathegy8-uk:
+        // geraden (the aria label of the plot only matches as a phrase)
+        ['Gleichung I ist fest: $x + y = 4$. Verändere Gleichung II: $a\\,x + b\\,y = c$.', 'Рівняння I незмінне: $x + y = 4$. Змінюй рівняння II: $a\\,x + b\\,y = c$.'],
+        ['Zwei Geraden', 'Дві прямі'], ['Gleichung II lautet $0 = 0$, sie schränkt nichts ein.', 'Рівняння II має вигляд $0 = 0$, воно нічого не обмежує.'],
+        ['Gleichung II lautet $0 = ', 'Рівняння II має вигляд $0 = '], ['$: ein Widerspruch, keine Lösung.', '$ — суперечність, розв’язків немає.'],
+        ['<b>Genau eine Lösung</b>: Die Geraden schneiden sich in $S(', '<b>Один розв’язок</b>: прямі перетинаються в точці $S('],
+        ['<b>Unendlich viele Lösungen</b>: Beide Gleichungen beschreiben dieselbe Gerade.', '<b>Безліч розв’язків</b>: обидва рівняння задають ту саму пряму.'],
+        ['<b>Keine Lösung</b>: Die Geraden sind parallel und verschieden.', '<b>Розв’язків немає</b>: прямі паралельні й різні.'],
         // book uk-13 mathe11-uk:
         // book uk-15 mathe13-uk:
         // book uk-17 mathe13lk-uk:

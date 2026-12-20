@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 8 · Розділ 3.2 · Лінійні функції | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Кутовий коефіцієнт і різницеве відношення, нулі функції, рівняння прямих, лінійна регресія. Розділ 3.2 інтерактивного підручника Математика · Gymnasium 8: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 3.2 · ТЕМАТИЧНИЙ БЛОК 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 3.2 · ТЕМАТИЧНИЙ БЛОК 3 · СІЧЕНЬ · ЛЮТИЙ</p>
+            <h1>Лінійні функції</h1>
+            <p class="b-hero-lead">Таксі коштує 4 € за посадку і 2 € за кілометр. Свічка щогодини стає коротшою приблизно на 1,6 см. Коли величина рівномірно зростає або спадає,
+                її графік — <b>пряма</b>. Ти дізнаєшся, як <b>кутовий коефіцієнт</b> і <b>точка перетину з віссю y</b> задають пряму, як знаходити <b>нулі функції</b> і
+                <b>рівняння прямих</b> і як калькулятор проводить через точки вимірювань <b>пряму регресії</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">CAS</span><span class="b-chip">РЕГРЕСІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.5*x+1","2*x-3","-x+4"]' data-labels='["f","g","h"]' data-lat="[4.5,3.2,-1.5]" data-x="-3,6" data-y="-3,6" data-pts="[[0,1],[0,-3],[0,4]]" data-h="240" data-aria="Три прямі з різними кутовими коефіцієнтами й різними точками перетину з віссю y"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>пов’язувати формулу $y = mx + n$ і графік <b>лінійної функції</b></li>
+                <li>обчислювати <b>кутовий коефіцієнт</b> через різницеве відношення й описувати вплив $m$ і $n$</li>
+                <li>знаходити <b>нулі функції</b> графічно й аналітично, складати <b>рівняння прямих</b>, зокрема за допомогою алгоритму в CAS</li>
+                <li>знаходити <b>пряму регресії</b> для результатів вимірювань і критично її оцінювати</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="7" data-ph="f(3) ="><p class="b-q-text">$f(x) = 2x + 1$. Обчисли $f(3)$.</p><div class="b-sol"><p>$6 + 1$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Розв’яжи $3x - 6 = 0$.</p><div class="b-sol"><p>$3x = 6$</p></div></div>
+            <div class="b-q" data-ans="-1,5" data-ph="x ="><p class="b-q-text">Розв’яжи $2x + 3 = 0$.</p><div class="b-sol"><p>$2x = -3$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Число"><p class="b-q-text">Обчисли $\tfrac{9 - 3}{4 - 2}$.</p><div class="b-sol"><p>$\tfrac62$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ДВА ТАКСІ</div>
+            <div class="b-text"><p>Таксі А: 4 € за посадку і 2 € за км. Таксі Б: без плати за посадку, 2,50 € за км.</p>
+                <ul><li>Нанесіть витрати для обох таксі в одну систему координат. Що означають числа на рисунку? Коли ви візьмете яке таксі?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЗНАК КРУТОГО ПІДЙОМУ</div>
+            <div class="b-text"><p>На дорожньому знаку написано «12 %».</p>
+                <ul><li>Що це означає? На скільки метрів піднімаєшся на 1 км, якщо міряти по горизонталі?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">СВІЧКА</div>
+            <div class="b-text"><p>Запаліть свічку й вимірюйте її довжину кожні 10 хвилин.</p>
+                <ul><li>Чи лежать точки на одній прямій? Коли свічка догорить?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛІНІЯ ТРЕНДУ</span><span class="b-lab-what">Пряма через точки вимірювань</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Формула, графік і кутовий коефіцієнт" data-toc-k="1" data-toc-short="1 Коефіцієнт">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Формула, графік і кутовий коефіцієнт</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Таксі А коштує $k(x) = 2x + 4$ євро за $x$ кілометрів. Кожен кілометр коштує на 2 € більше: на графіку крок на 1 праворуч означає підйом на 2 вгору.
+                Це <b>кутовий коефіцієнт</b> $m = 2$. За 0 км уже платиш 4 €: у цьому місці пряма перетинає вісь y, $n = 4$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЛІНІЙНІ ФУНКЦІЇ</div>
+                <div class="b-text">
+                    <p>$f(x) = mx + n$ називають <b>лінійною функцією</b>, її графік — <b>пряма</b>. (В українських підручниках пишуть $y = kx + b$.)</p>
+                    <p>$m$ — <b>кутовий коефіцієнт</b>: якщо пройти на $1$ праворуч, графік піднімається на $m$ угору, а при $m &lt; 0$ опускається вниз.</p>
+                    <p>Для двох точок $P_1(x_1; y_1)$ і $P_2(x_2; y_2)$ маємо $m = \dfrac{y_2 - y_1}{x_2 - x_1} = \dfrac{\Delta y}{\Delta x}$ (<b>різницеве відношення</b>, трикутник нахилу).</p>
+                    <p>$n$ — <b>ордината точки перетину з віссю y</b>: пряма проходить через $(0; n)$.</p>
+                    <p>$m &gt; 0$: зростає · $m &lt; 0$: спадає · $m = 0$: горизонтальна. Що більший модуль $m$, то крутіша пряма.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Відсотки на знаках:</b> підйом 12 % означає $m = 0{,}12$: 12 м висоти на 100 м по горизонталі, тобто 120 м на 1 км.</p>
+            <p class="b-note"><b>Пряма пропорційність:</b> якщо $n = 0$, пряма проходить через початок координат. Удвічі більше кілометрів — удвічі дорожче, як у таксі Б.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КУТОВИЙ КОЕФІЦІЄНТ ЗА ДВОМА ТОЧКАМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Пересувай обидві точки. Зелений трикутник нахилу показує $\Delta x$ і $\Delta y$, а під ним стоять кутовий коефіцієнт, рівняння й нуль функції.</p>
+        <div data-widget="gerade"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · БУДУЄМО</div>
+            <div class="b-text"><p>Побудуй графік функції $f(x) = -\tfrac12 x + 3$.</p></div>
+            <div class="b-sol"><p>Починаємо з $(0; 3)$ на осі y. $m = -\tfrac12$: 2 праворуч, 1 вниз. Виходить $(2; 2)$, $(4; 1)$ і $(6; 0)$.</p>
+                <p><span class="b-res">Пряма через $(0; 3)$ і $(6; 0)$</span>, спадна, нуль функції в 6.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ОБЧИСЛЮЄМО КУТОВИЙ КОЕФІЦІЄНТ</div>
+            <div class="b-text"><p>Пряма проходить через $A(1; 2)$ і $B(5; 8)$. Обчисли її кутовий коефіцієнт.</p></div>
+            <div class="b-sol"><p>$m = \dfrac{8 - 2}{5 - 1} = \dfrac{6}{4} =$ <span class="b-res">$1{,}5$</span></p>
+                <p>На 4 кроки праворуч припадає 6 угору, отже, на один крок — 1,5.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Назви кутовий коефіцієнт і точку перетину з віссю y та побудуй графік: а) $y = 3x - 2$ &nbsp; б) $y = -2x + 1$ &nbsp; в) $y = \tfrac14 x$ &nbsp; г) $y = 4$</p></div>
+            <div class="b-sol"><p>а) $m = 3$, $n = -2$ &nbsp; б) $m = -2$, $n = 1$ &nbsp; в) $m = \tfrac14$, $n = 0$ &nbsp; г) $m = 0$, $n = 4$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли кутовий коефіцієнт прямої, що проходить через а) $P(0; 1)$, $Q(2; 7)$ &nbsp; б) $P(-1; 4)$, $Q(3; -4)$ &nbsp; в) $P(2; 5)$, $Q(6; 5)$</p></div>
+            <div class="b-sol"><p>а) $\tfrac{6}{2} = 3$ &nbsp; б) $\tfrac{-8}{4} = -2$ &nbsp; в) $0$, пряма горизонтальна</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Склади рівняння для обох таксі з досліджень. За скількох кілометрів обидва коштують однаково? Яке таксі ти візьмеш на 5 км, а яке на 12 км?</p></div>
+            <div class="b-sol"><p>$a(x) = 2x + 4$ і $b(x) = 2{,}5x$. Однаково: $0{,}5x = 4$, тобто за 8 км (20 €). На 5 км вигідніше Б (12,50 € замість 14 €), на 12 км — А (28 € замість 30 €).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Як зміниться графік $y = 2x + 1$, якщо а) збільшити $n$ до 4, б) змінити $m$ на $-2$, в) зменшити $m$ до $0{,}5$?</p></div>
+            <div class="b-sol"><p>а) паралельно зміститься на 3 вгору &nbsp; б) відобразиться симетрично відносно осі y, тепер спадна &nbsp; в) стане положистішою, точка $(0; 1)$ залишиться</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Знак показує спуск 8 %. Велодоріжка веде 2,5 км (по горизонталі) униз. Скільки метрів висоти втрачаєш? Задай функцію для висоти, якщо доріжка починається на висоті 420 м.</p></div>
+            <div class="b-sol"><p>$0{,}08 \cdot 2500\,\text{м} = 200$ м. Висота через $x$ метрів: $h(x) = 420 - 0{,}08x$. Наприкінці доріжки ти на висоті 220 м.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,5" data-ph="m ="><p class="b-q-text">Кутовий коефіцієнт прямої, що проходить через $A(1; 2)$ і $B(5; 8)$?</p><div class="b-sol"><p>$\tfrac64$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="км"><p class="b-q-text">За скількох кілометрів таксі А і Б коштують однаково?</p><div class="b-sol"><p>$2x + 4 = 2{,}5x$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="m ="><p class="b-q-text">Кутовий коефіцієнт прямої, що проходить через $P(-1; 4)$ і $Q(3; -4)$?</p><div class="b-sol"><p>$\tfrac{-8}{4}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Нулі функції й рівняння прямих" data-toc-k="2" data-toc-short="2 Рівняння">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">CAS · 4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Нулі функції й рівняння прямих</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Свічка завдовжки 20 см щогодини згоряє на 1,6 см: $\ell(t) = 20 - 1{,}6t$. Коли вона догорить?
+                Шукаємо <b>нуль функції</b>: $20 - 1{,}6t = 0$, тобто $t = 12{,}5$ години. На рисунку це точка, у якій пряма перетинає горизонтальну вісь.</p></div></div>
+            <div data-widget="graph" data-fns='["20-1.6*x"]' data-labels='["ℓ"]' data-lat="[3]" data-x="0,14" data-y="0,22" data-pts="[[0,20],[12.5,0]]" data-xl="t, год" data-yl="ℓ, см" data-h="220" data-aria="Довжина свічки рівномірно зменшується від 20 см до 0 за 12,5 години"></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НУЛЬ ФУНКЦІЇ Й РІВНЯННЯ ПРЯМОЇ</div>
+                <div class="b-text">
+                    <p><b>Нуль функції:</b> із $mx + n = 0$ отримуємо $x_0 = -\dfrac{n}{m}$ (при $m \neq 0$).</p>
+                    <p><b>Точка й кутовий коефіцієнт:</b> якщо відомі $P(x_1; y_1)$ і $m$, то $n = y_1 - m \cdot x_1$.</p>
+                    <p><b>Дві точки:</b> спочатку обчисли $m = \dfrac{y_2 - y_1}{x_2 - x_1}$, потім $n$, як вище.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Перевірка:</b> підстав обидві точки в знайдене рівняння. Обидві мають йому задовольняти.</p>
+            <p class="b-note"><b>Графічно:</b> нуль функції можна зчитати з графіка, але лише приблизно. Обчислення точніше.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">МЕТОД · АЛГОРИТМ ДЛЯ ПРЯМОЇ ЧЕРЕЗ ДВІ ТОЧКИ</div>
+        <div class="b-text"><p>Алгоритм — це послідовність кроків, яку може виконати комп’ютер. Словами:</p></div>
+        <pre class="b-pre"><code>Вхід: x1, y1, x2, y2
+Якщо x1 = x2:
+    Вивести "вертикальна пряма, не функція"
+Інакше:
+    m := (y2 - y1) / (x2 - x1)
+    n := y1 - m * x1
+    Вивести "y = m*x + n"</code></pre>
+        <div class="b-text"><p>У CAS ти записуєш це як невелику програму з умовою «якщо». Перевір її на точках, пряму через які ти вже знаєш.</p></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · НУЛЬ ФУНКЦІЇ</div>
+            <div class="b-text"><p>Знайди нуль функції $f(x) = 3x - 4{,}5$ аналітично й зроби перевірку.</p></div>
+            <div class="b-sol"><p>$3x - 4{,}5 = 0$, $\;3x = 4{,}5$, <span class="b-res">$x_0 = 1{,}5$</span>. Перевірка: $f(1{,}5) = 4{,}5 - 4{,}5 = 0$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПРЯМА ЧЕРЕЗ ДВІ ТОЧКИ</div>
+            <div class="b-text"><p>Пряма проходить через $A(2; 1)$ і $B(6; 7)$. Знайди її рівняння.</p></div>
+            <div class="b-sol"><p>$m = \tfrac{7 - 1}{6 - 2} = 1{,}5$ і $n = 1 - 1{,}5 \cdot 2 = -2$, отже, <span class="b-res">$y = 1{,}5x - 2$</span>.</p>
+                <p>Перевірка за $B$: $1{,}5 \cdot 6 - 2 = 7$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли нулі функцій: а) $f(x) = 4x - 8$ &nbsp; б) $g(x) = -3x + 6$ &nbsp; в) $h(x) = \tfrac12 x + 2$ &nbsp; г) $k(x) = 5$</p></div>
+            <div class="b-sol"><p>а) $2$ &nbsp; б) $2$ &nbsp; в) $-4$ &nbsp; г) немає, пряма горизонтальна й лежить вище від осі x</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди рівняння прямої а) з $m = 2$ через $P(1; 5)$ &nbsp; б) з $m = -3$ через $P(2; -1)$ &nbsp; в) через $A(0; 4)$ і $B(2; 0)$</p></div>
+            <div class="b-sol"><p>а) $n = 5 - 2 = 3$: $y = 2x + 3$ &nbsp; б) $n = -1 + 6 = 5$: $y = -3x + 5$ &nbsp; в) $m = -2$, $n = 4$: $y = -2x + 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Акумулятор смартфона о 8:00 показує 100 %, а об 11:00 — 64 %. Припусти, що він розряджається рівномірно. Склади функцію. Коли він розрядиться повністю?</p></div>
+            <div class="b-sol"><p>$t$ — у годинах від 8:00: $m = \tfrac{64 - 100}{3} = -12$, отже, $a(t) = 100 - 12t$. Розрядиться при $t = \tfrac{100}{12} \approx 8{,}3$, тобто близько 16:20.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> Запиши алгоритм із рамки «Метод» як програму для свого CAS. Перевір її на $A(2; 1)$, $B(6; 7)$ і на $A(3; 1)$, $B(3; 5)$.</p></div>
+            <div class="b-sol"><p>Перша перевірка: $y = 1{,}5x - 2$. Друга перевірка: обидві точки лежать одна над одною, програма повідомляє «вертикальна пряма, не функція».</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Чи лежать точки $A(-2; -7)$, $B(1; -1)$ і $C(4; 5)$ на одній прямій? Обґрунтуй двома різними способами.</p></div>
+            <div class="b-sol"><p>Спосіб 1: кутовий коефіцієнт від $A$ до $B$ дорівнює $\tfrac63 = 2$, від $B$ до $C$ — теж $\tfrac63 = 2$. Спосіб 2: пряма через $A$ і $B$ — це $y = 2x - 3$, а $C$ задовольняє $2 \cdot 4 - 3 = 5$. Так.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="12,5" data-ph="годин"><p class="b-q-text">Через скільки годин догорить свічка зі вступу до пункту?</p><div class="b-sol"><p>$20 : 1{,}6$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="n ="><p class="b-q-text">Точка перетину з віссю y ($n$) прямої через $A(2; 1)$ і $B(6; 7)$?</p><div class="b-sol"><p>$1 - 1{,}5 \cdot 2$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">Нуль функції $h(x) = \tfrac12 x + 2$?</p><div class="b-sol"><p>$\tfrac12 x = -2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Лінійна регресія" data-toc-k="3" data-toc-short="3 Регресія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">CAS · ЕЛЕКТРОННІ ТАБЛИЦІ · 4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Лінійна регресія</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Справжні результати вимірювань майже ніколи не лежать точно на прямій: ніхто не вимірює абсолютно точно, а дійсність не цілком рівномірна.
+                І все ж часто видно, що точки лежать <b>приблизно</b> на прямій. Пряму, яка підходить найкраще, називають <b>прямою регресії</b>.</p></div></div>
+            <div class="b-text"><p>Калькулятор знаходить її так, щоб вертикальні відстані від точок до прямої разом були якомога меншими. Точніше: сума
+                <b>квадратів</b> цих відстаней стає якомога меншою. Цей спосіб називають методом найменших квадратів.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЛІНІЙНА РЕГРЕСІЯ</div>
+                <div class="b-text">
+                    <p>Якщо точки вимірювань лежать приблизно на прямій, калькулятор знаходить <b>пряму регресії</b> $y = mx + n$.</p>
+                    <p>Прогнози <b>між</b> результатами вимірювань зазвичай добрі, а далеко <b>поза</b> ними часто хибні.</p>
+                    <p>Зв’язок «що більше …, то більше …» ще не доводить <b>причини</b>.</p>
+                </div>
+            </div>
+            <div class="b-box b-methode">
+                <div class="b-box-title">МЕТОД · РЕГРЕСІЯ НА КАЛЬКУЛЯТОРІ</div>
+                <div class="b-text"><p><b>Електронна таблиця:</b> результати вимірювань у два стовпці, вставити точкову діаграму, вибрати «Додати лінію тренду» і «Показувати рівняння на діаграмі».
+                    Або формулами: <code>=SLOPE(B2:B8;A2:A8)</code> і <code>=INTERCEPT(B2:B8;A2:A8)</code> (у німецькій версії — STEIGUNG і ACHSENABSCHNITT).</p>
+                    <p><b>CAS:</b> внести значення у два списки й вибрати лінійну регресію, часто вона називається <code>LinRegMx</code>. Калькулятор видає $m$ і $n$.</p></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Чому квадрати?</b> Відстані вгору й униз під час додавання взаємно знищувалися б. Квадрати ніколи не бувають від’ємними, а великі відхилення важать особливо сильно.</p>
+            <p class="b-note"><b>Наскільки добре підходить?</b> Завжди дивись на рисунок. Якщо точки лежать на дузі, а не на прямій, лінійна модель не підходить.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПРЯМА ЧЕРЕЗ ТОЧКИ ВИМІРЮВАНЬ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери ряд вимірювань «Свічка» і модель «лінійна». Пересувай окремі точки й спостерігай, як реагує пряма. Інші моделі ти вивчатимеш у 9 і 10 класах.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · СВІЧКА</div>
+            <div class="b-text"><p>Виміряні довжини свічки в см через 0–6 годин: 20; 18,4; 16,9; 15,2; 13,8; 12,1; 10,6. Знайди пряму регресії. Коли свічка догорить за цією моделлю?</p></div>
+            <div class="b-sol"><p>Калькулятор дає <span class="b-res">$\ell(t) \approx -1{,}57t + 20{,}0$</span>.</p>
+                <p>Нуль функції: $t \approx \tfrac{20{,}0}{1{,}57} \approx 12{,}7$ години. Прогноз досить надійний, бо точки дуже добре лежать на прямій.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ЩО БІЛЬШЕ, ТО …?</div>
+            <div class="b-text"><p>У місті влітку зростають продажі морозива й кількість нещасних випадків на воді. Пряма регресії підходить добре. Чи означає це, що їсти морозиво небезпечно?</p></div>
+            <div class="b-sol"><p><span class="b-res">Ні.</span> Обидві величини залежать від температури: у спекотні дні їдять більше морозива й більше купаються.</p>
+                <p>Пряма, яка добре підходить, показує зв’язок, але не причину.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>До пружинного динамометра підвішують тягарці. Маса в г: 0; 50; 100; 150; 200. Довжина в см: 10,0; 12,1; 13,9; 16,0; 18,1.
+            Нанеси точки, на око проведи через них пряму й запиши її рівняння.</p></div>
+            <div class="b-sol"><p>Приблизно $\ell = 0{,}04m + 10$, де $m$ — у грамах: на кожні 100 г пружина видовжується приблизно на 4 см.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> Знайди за допомогою CAS або електронної таблиці пряму регресії для вправи 11. Яку довжину ти очікуєш при 120 г, а яку при 2 кг? Наскільки надійні обидва прогнози?</p></div>
+            <div class="b-sol"><p>$\ell \approx 0{,}0402m + 10{,}0$. При 120 г приблизно 14,8 см: між результатами вимірювань, добре. При 2 кг вийшло б 90,4 см: далеко поза ними, пружина давно була б розтягнута.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Для зросту $h$ (у см) і розміру взуття $s$ десяти підлітків отримали пряму регресії $s = 0{,}3h - 13$. Який розмір взуття ти очікуєш при зрості 170 см? Що каже пряма про немовля завдовжки 50 см?</p></div>
+            <div class="b-sol"><p>$0{,}3 \cdot 170 - 13 = 38$. Для 50 см вийшов би розмір взуття 2. Це нісенітниця: 50 см лежить далеко поза виміряними значеннями.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>«Що більше пожежників гасить пожежу, то більша шкода». Що неправильно у висновку «пожежники завдають шкоди»?</p></div>
+            <div class="b-sol"><p>Великі пожежі призводять і до більшої кількості рятувальників, і до більшої шкоди. Розмір пожежі — спільна причина.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> Кілька світових рекордів у бігу на 100 м серед чоловіків: 1968 — 9,95 с; 1983 — 9,93 с; 1991 — 9,86 с; 1999 — 9,79 с; 2008 — 9,69 с; 2009 — 9,58 с.
+            Знайди пряму регресії, де $x$ — рік. У якому році рекорд за цією моделлю становив би 0 секунд? Чого тебе це вчить?</p></div>
+            <div class="b-sol"><p>Приблизно $y \approx -0{,}00835x + 26{,}43$: близько 0,08 с швидше за десятиліття. 0 секунд припало б приблизно на 3167 рік. Це нісенітниця: модель діє лише поблизу даних.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="годин"><p class="b-q-text">Через скільки годин догорить свічка з прикладу 5 за прямою регресії? Один знак після коми.</p><div class="b-sol"><p>$\tfrac{20{,}0}{1{,}57}$</p></div></div>
+        <div class="b-q" data-ans="38" data-ph="Розмір"><p class="b-q-text">Розмір взуття при зрості 170 см у вправі 13?</p><div class="b-sol"><p>$51 - 13$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Чи можна використовувати пряму для пружини з вправи 12 при 2 кг?</p><div class="b-mc"><button>так</button><button>ні</button></div><div class="b-sol"><p>Далеко поза результатами вимірювань.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Установи відповідність між $y = 2x - 1$, $\;y = -x + 2$, $\;y = 0{,}5x$, $\;y = 3$ і описами «горизонтальна», «через початок координат», «спадна», «піднімається на 2 за крок праворуч».</p></div>
+            <div class="b-sol"><p>$2x - 1$: піднімається на 2 · $-x + 2$: спадна · $0{,}5x$: через початок координат · $3$: горизонтальна</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ванну рівномірно спорожнюють. Через 2 хвилини в ній ще 140 л, через 5 хвилин — 80 л. Скільки води було на початку і коли ванна спорожніє?</p></div>
+            <div class="b-sol"><p>$m = \tfrac{80 - 140}{3} = -20$ літрів за хвилину, $V(t) = 180 - 20t$. На початку 180 л, спорожніє через 9 хвилин.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Перевір, чи лежить $P(4; 9)$ на прямій, що проходить через $A(-1; -1)$ і $B(2; 5)$.</p></div>
+            <div class="b-sol"><p>$m = \tfrac63 = 2$, $n = -1 + 2 = 1$, отже, $y = 2x + 1$. При $x = 4$: $y = 9$. Так, $P$ лежить на прямій.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Зв’язок із розділом 1.2:</b> при яких $x$ пряма $y = 3x - 4$ лежить вище від прямої $y = x + 2$? Розв’яжи як нерівність і поясни результат на рисунку.</p></div>
+            <div class="b-sol"><p>$3x - 4 &gt; x + 2$ дає $x &gt; 3$. Прямі перетинаються в $S(3; 5)$, праворуч від цієї точки вище лежить крутіша пряма.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Гаусс і загублена планета" data-toc-k="Е" data-toc-short="Гаусс">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Гаусс і загублена планета</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1 січня 1801 року астроном <b>Джузеппе Піацці</b> в Палермо відкрив нове небесне тіло — <b>Цереру</b>. Він зміг спостерігати її лише кілька тижнів,
+                а потім вона зникла в сяйві Сонця. Де вона з’явиться знову? За кількома неточними вимірюваннями цього не міг сказати ніхто.</p>
+            <p>24-річний <b>Карл Фрідріх Гаусс</b> із Брауншвейга обчислив її орбіту. 31 грудня 1801 року астроном Франц Ксавер фон Цах знову знайшов Цереру в Готі
+                майже точно там, де передбачив Гаусс, а наступного дня — і Генріх Ольберс у Бремені. Гаусс за одну ніч став знаменитим.</p>
+            <p>Інструмент із тих часів сьогодні є в кожному калькуляторі: <b>метод найменших квадратів</b>. Адрієн-Марі Лежандр опублікував його 1805 року,
+                а Гаусс 1809 року докладно описав його у своїй книжці про рух небесних тіл. Саме так твій калькулятор знаходить пряму регресії.
+                До речі, Цереру сьогодні зараховують до карликових планет.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> C. F. Gauß: Theoria motus corporum coelestium in sectionibus conicis solem ambientium. Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ПРЯМА</h4><p>$f(x) = mx + n$: $m$ — кутовий коефіцієнт, $n$ — точка перетину з віссю y</p></div>
+        <div><p>Таксі: $k(x) = 2x + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>РІЗНИЦЕВЕ ВІДНОШЕННЯ</h4><p>$m = \tfrac{\Delta y}{\Delta x} = \tfrac{y_2 - y_1}{x_2 - x_1}$</p></div>
+        <div><p>$A(1; 2)$, $B(5; 8)$: $m = 1{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>НУЛЬ ФУНКЦІЇ</h4><p>$mx + n = 0$, $\;x_0 = -\tfrac{n}{m}$</p></div>
+        <div><p>Свічка $20 - 1{,}6t$: 12,5 год</p></div></div>
+    <div class="b-rueck"><div><h4>СКЛАСТИ РІВНЯННЯ</h4><p>$m$ за двома точками, потім $n = y_1 - m x_1$</p></div>
+        <div><p>$y = 1{,}5x - 2$</p></div></div>
+    <div class="b-rueck"><div><h4>РЕГРЕСІЯ</h4><p>найкраща пряма через точки вимірювань, не далеко за межі даних</p></div>
+        <div><p>Пружина при 2 кг: нісенітниця</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="-0,5" data-ph="m ="><p class="b-q-text">Кутовий коефіцієнт прямої $y = -\tfrac12 x + 3$?</p><div class="b-sol"><p>Число перед $x$.</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">Нуль функції $y = -\tfrac12 x + 3$?</p><div class="b-sol"><p>$\tfrac12 x = 3$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="n ="><p class="b-q-text">Точка перетину з віссю y ($n$) прямої з $m = -3$ через $P(2; -1)$?</p><div class="b-sol"><p>$-1 + 6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · ЗАСТОСУВАННЯ</div>
+            <div class="b-q" data-ans="9" data-ph="хвилин"><p class="b-q-text">Через скільки хвилин спорожніє ванна з вправи 17?</p><div class="b-sol"><p>$180 : 20$</p></div></div>
+            <div class="b-q" data-ans="200" data-ph="метрів"><p class="b-q-text">Скільки метрів висоти втрачаєш у вправі 5?</p><div class="b-sol"><p>$0{,}08 \cdot 2500$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Починаючи з якого $x$ пряма $y = 3x - 4$ лежить вище від $y = x + 2$ (вправа 19)?</p><div class="b-sol"><p>$2x &gt; 6$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛІНІЯ ТРЕНДУ</span><span class="b-lab-what">Проводь прямі регресії самостійно</span></span></a>
+        <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ НАХИЛУ</span><span class="b-lab-what">Погляд уперед: нахил кривої</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 8 клас · тематичний блок 3 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-uk/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-uk/gy8.js"></script>
+</body>
+</html>

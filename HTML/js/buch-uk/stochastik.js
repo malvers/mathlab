@@ -37,6 +37,17 @@ window.BuchUK && BuchUK.add('stochastik', {
         // histo-hero (lb3)
         'Histogramm einer Wahrscheinlichkeitsverteilung': 'Гістограма розподілу ймовірностей', 'Histogramm einer Binomialverteilung': 'Гістограма біноміального розподілу',
         // book uk-10 mathegy8-uk:
+        // venn (Vereinigung = об’єднання, Durchschnitt = переріз, unvereinbar = несумісні; the events of VOPS / VPRE are uk-4 phrases)
+        'Vorlage': 'Шаблон', 'Ereignis bearbeiten': 'Яку подію змінювати', '$A$ bearbeiten': 'Змінювати $A$', '$B$ bearbeiten': 'Змінювати $B$',
+        'Verknüpfung': 'Дія', 'Verknüpfung:': 'Дія:', 'unvereinbar': 'несумісні',
+        // urne (Urne = урна, Zug = вибір as uk-4; Variation / Permutation / Kombination = розміщення / перестановка / комбінація; the examples are rules)
+        'Kugeln $n$': 'Кульки $n$', 'Ziehungen $k$': 'Вибори $k$', 'n kleiner': 'зменшити n', 'n größer': 'збільшити n', 'k kleiner': 'зменшити k',
+        'k größer': 'збільшити k', 'mit Reihenfolge': 'з урахуванням порядку', 'ohne Reihenfolge': 'без урахування порядку', 'Reihenfolge': 'Порядок',
+        'Zurücklegen': 'Повернення', 'Einmal ziehen': 'Витягнути один раз', 'URNE': 'УРНА',
+        // ziegen (Ziegenproblem = задача про кіз, Moderator = ведучий; no gendered past for «ти»: «Вибір змінено»; the doors with numbers are rules)
+        'Neues Spiel': 'Нова гра', 'Strategie': 'Стратегія', 'Spiele': 'Ігри', 'Autos': 'Автомобілі', 'Gewinnquote': 'Частка виграшів',
+        'du: bleiben': 'ти: залишаєшся', 'du: wechseln': 'ти: змінюєш', 'Rechner: bleiben': 'комп’ютер: залишається', 'Rechner: wechseln': 'комп’ютер: змінює',
+        '1000 Spiele vom Rechner spielen lassen': 'Нехай комп’ютер зіграє 1000 ігор',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -67,6 +78,27 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['Ereignis: <b>', 'Подія: <b>'], ['Zuletzt: ', 'Останні: '], ['Noch kein Versuch – starte mit +1 oder +10.', 'Ще жодної спроби — почни з +1 або +10.'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // venn (the aria label of an SVG only matches as a phrase)
+        ['Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.',
+            'Колесо фортуни має 12 однакових секторів: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Вибери шаблон або склади $A$ і $B$ самостійно: вибери подію, а потім натискай на числа.'],
+        ['Mengendiagramm der Ereignisse A und B', 'Діаграма Венна для подій A і B'], ['Additionssatz: $P(A \\cup B)', 'Теорема додавання: $P(A \\cup B)'],
+        [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ і $B$ <b>несумісні</b> ($A \\cap B = \\emptyset$), нічого не пораховано двічі.'],
+        ['Gegenereignis: $P(\\overline{A})', 'Протилежна подія: $P(\\overline{A})'],
+        ['Die Zahlen, die in beiden Ereignissen liegen.', 'Числа, які належать до обох подій.'],
+        ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$: події <b>несумісні</b>, вони не можуть відбутися разом.'],
+        ['Regel von de Morgan: $', 'Закон де Моргана: $'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. Вибери другу частину й порівняй: це та сама множина.'],
+        // urne
+        ['Variation mit Wiederholung', 'Розміщення з повтореннями'], ['Permutation (alle Kugeln, mit Reihenfolge)', 'Перестановка (усі кульки, з урахуванням порядку)'],
+        ['Variation ohne Wiederholung', 'Розміщення без повторень'], ['Kombination ohne Wiederholung', 'Комбінація без повторень'],
+        ['Kombination mit Wiederholung', 'Комбінація з повтореннями'], ['</b> · Beispiel: ', '</b> · приклад: '],
+        ['Gezogen: <b>', 'Витягнуто: <b>'], ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', 'Результати як упорядковані набори $(\\ldots)$: порядок важливий.'],
+        ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', 'Результати як множини $\\{\\ldots\\}$: порядок не важливий.'],
+        [' Genau dafür gibt es die Formel.', ' Саме для цього й існує формула.'],
+        // baum-hero (an aria label: only as a phrase)
+        ['Baumdiagramm: zwei Kugeln ohne Zurücklegen', 'Дерево ймовірностей: дві кульки без повернення'],
+        // ziegen
+        ['Hinter einer Tür steht ein Auto, hinter den anderen beiden je eine Ziege. Wähle eine Tür.', 'За одними дверима стоїть автомобіль, за двома іншими — по козі. Вибери двері.'],
+        ['Gewonnen – das Auto! ', 'Виграш — автомобіль! '], ['Leider eine Ziege. ', 'На жаль, коза. '], ['Du hast gewechselt.', 'Вибір змінено.'], ['Du bist geblieben.', 'Вибір не змінено.'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -95,6 +127,20 @@ window.BuchUK && BuchUK.add('stochastik', {
         [/(margin-right:10px">)([RB]{2})</g, (m, a, k) => a + k.replace(/[RB]/g, l => (l === 'R' ? 'Ч' : 'С')) + '<'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // urne: the examples with their numbers (Ukrainian plural), the count with C_n^k instead of \binom (notatsiia.md; only in this widget's line),
+        // the German thousands dot of toLocaleString('de-DE') as a narrow space
+        [/ein Zahlenschloss mit (\d+) Rädern zu je (\d+) Ziffern/g, (m, k, n) => 'кодовий замок із ' + k + ' ' + BuchUK.plural(k, 'диском', 'дисками', 'дисками') + ' по ' + n + ' ' + BuchUK.plural(n, 'цифрі', 'цифри', 'цифр')],
+        [/(\d+) Personen stellen sich in eine Reihe/g, (m, n) => n + ' ' + BuchUK.plural(n, 'людина стає', 'людини стають', 'людей стають') + ' в ряд'],
+        [/ein Siegerpodest: (\d+) von (\d+) Startern auf die Plätze 1 bis (\d+)/g, (m, k, n, p) => 'п’єдестал пошани: ' + k + ' з ' + n + ' учасників на місця від 1 до ' + p],
+        [/Lotto: (\d+) aus (\d+) Zahlen, die Reihenfolge der Ziehung zählt nicht/g, (m, k, n) => 'лото: ' + k + ' з ' + n + ' чисел, порядок витягування не важливий'],
+        [/(\d+) Kugeln Eis aus (\d+) Sorten, eine Sorte darf mehrfach vorkommen/g, (m, k, n) => k + ' ' + BuchUK.plural(k, 'кулька', 'кульки', 'кульок') + ' морозива з ' + n + ' сортів, сорт може повторюватися'],
+        [/Anzahl der Möglichkeiten: <span class="b-res">\$([^$]*)\$/g, (m, t) => 'Кількість можливостей: <span class="b-res">$' + t.replace(/\\binom\{([^{}]+)\}\{([^{}]+)\}/g, (b, n, k) => 'C_{' + n + '}^{' + k + '}') + '$'],
+        [/(\d{1,3}(?:\.\d{3})*) Möglichkeiten sind zu viele zum Auflisten\./g, (m, n) => n.replace(/\./g, '\u202f') + ' можливостей — забагато, щоб перелічити.'],
+        // ziegen: the doors with their numbers (the aria label and the plate), the host's sentence and the two buttons
+        [/aria-label="Tür (\d)"><span class="st-door-no">TÜR (\d)</g, 'aria-label="Двері $1"><span class="st-door-no">ДВЕРІ $2<'],
+        [/Der Moderator weiß, wo das Auto steht, und öffnet Tür (\d): eine Ziege\. Bleibst du oder wechselst du\?/g,
+            'Ведучий знає, де стоїть автомобіль, і відчиняє двері $1: там коза. Ти залишаєшся чи змінюєш вибір?'],
+        [/(data-act="stay">)Bei Tür (\d) bleiben</g, '$1Залишитися біля дверей $2<'], [/(data-act="swap" data-to="\d">)Zu Tür (\d) wechseln</g, '$1Перейти до дверей $2<'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:

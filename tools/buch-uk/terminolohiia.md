@@ -738,3 +738,73 @@ of kreisgerade7 / kreiswinkel7), uk-7 and uk-8 above; what Gymnasium 7 added:
 | Eulerscher Polyedersatz | теорема Ейлера для многогранників |
 | Moskauer mathematischer Papyrus, YBC 7289 | Московський математичний папірус, табличка YBC 7289 |
 | Gaspard Monge, Géométrie descriptive | Гаспар Монж, нарисна геометрія |
+
+## uk-10 mathegy8-uk
+
+Book uk-10 (GY 8, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-4 (OS 8 shares most widgets of js/buch-gy8.js), uk-7 and uk-8; what
+Gymnasium 8 added:
+
+- **Start page:** GY 8 ≈ 8 клас; the mark **CAS** stays (explained once: система комп’ютерної алгебри, from English); the Wahlbereich is «В»
+  (wb), kicker «РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 3».
+- **Terms:** Term = вираз, Struktur = будова, Art des Terms = вид виразу; Variable as Platzhalter / Unbekannte / Veränderliche = заповнювач /
+  невідоме / змінна величина, Name / Wert / Bedeutung = назва / значення / зміст; äquivalent = тотожно рівні. The word forms of the German
+  «das Dreifache der Summe» as Ukrainian textbooks say them: «потроєна сума $x$ і $4$», «добуток числа 3 і суми …».
+- **Binomische Formeln = формули скороченого множення:** Formel 1 / 2 / 3 = «Формула 1 (квадрат суми)», «Формула 2 (квадрат різниці)»,
+  «Формула 3 (різниця квадратів)» (also the widget binomformeln8), Binom = двочлен; the German name named once in lb1-2.
+- **Solution sets:** «Відповідь: $3$», «Відповідь: $(2; 3)$», «коренів / розв’язків немає», «безліч розв’язків» (German $L = \{3\}$, $L = \{(2 \mid 3)\}$,
+  $L = \{\,\}$ named once); inequalities as intervals: множина розв’язків $\{x \,|\, x > -3\}$ = $(-3; +\infty)$, the widget ungleichung writes
+  $x \in (-\infty;\, s)$ by a rule. Zahlenstrahl (inequalities) = координатна пряма.
+- **Probability:** Ergebnismenge = множина результатів, Ereignis tritt ein = подія відбувається, sicheres / unmögliches Ereignis = вірогідна /
+  неможлива подія, Vereinigung / Durchschnitt / Differenz = об’єднання / переріз / різниця, unvereinbar = несумісні, Laplace-Versuch =
+  експеримент Лапласа (класичне означення ймовірності; the gluecksrad8 sentences of uk-4 say «класична ймовірність»), Pfadregeln = правило
+  множення / правило додавання (для шляхів), Produktregel (counting) = правило добутку, Urnenmodell = модель урни; urne: Variation /
+  Permutation / Kombination = розміщення / перестановка / комбінація (з повтореннями / без повторень), the count with $C_n^k$ instead of
+  \binom (rule tied to urne). Coin Г / Ч, colours ч / ж / с / з inside `\text{}`.
+- **Functions:** D(f), E(f) (German D, W named once), Hoch- / Tiefpunkt = точка максимуму / мінімуму with the German letters $H$, $T$ kept (named
+  once), Senkrechten-Test = тест вертикальної прямої, Nullstelle = нуль функції, achsen- / punktsymmetrisch = симетрична відносно осі y /
+  відносно початку координат.
+- **Linear functions:** $y = mx + n$ as uk-4 (widget letters; $y = kx + b$ named once), Anstieg = кутовий коефіцієнт, y-Achsenabschnitt =
+  (ордината) точки перетину з віссю y, Differenzenquotient = різницеве відношення, Steigungsdreieck = трикутник нахилу, Regressionsgerade =
+  пряма регресії, Methode der kleinsten Quadrate = метод найменших квадратів, Bestimmtheitsmaß = коефіцієнт детермінації; spreadsheet
+  functions in English (SLOPE, INTERCEPT, RANDBETWEEN) with the German names once.
+- **LGS:** Einsetzungs- / Gleichsetzungs- / Additionsverfahren = спосіб підстановки / порівняння / додавання (uk-4), Lösbarkeit = кількість
+  розв’язків, vollständige Fallunterscheidung = повний розгляд випадків; lage: schneidend / parallel / identisch / orthogonal = перетинаються /
+  паралельні / збігаються / перпендикулярні. Variables of German words renamed: дорослі $d$, підлітки $p$ (e, j), кролики $k$ (Hasen h),
+  boat and river $x$, $y$.
+- **Dilation and similarity:** zentrische Streckung = гомотетія (German named once), Streckzentrum $Z$, Streckfaktor = коефіцієнт гомотетії
+  $k$, winkel- / geraden- / parallelentreu = зберігає кути / переводить прямі в прямі / зберігає паралельність, Strahlensätze = теорема про
+  пропорційні відрізки, area $S' = k^2 S$ (German $A$ named once), lengths with the German overline $\overline{ZP}$ kept (Ukrainian $ZP$ named once);
+  Hauptähnlichkeitssatz = ознака подібності за двома кутами, kongruent = рівні, Hilfsfigur = допоміжна фігура, Storchschnabel = пантограф
+  («лелечий дзьоб»).
+- **Strategies:** Vorwärts- / Rückwärtsarbeiten = міркування від початку / від кінця, Lösungsplan = план розв’язування (зрозуміти, спланувати,
+  виконати, озирнутися назад), Teilziel = проміжна мета; the puzzles «Я задумую число …» in the present tense (uk-2).
+- **Simulation:** strukturgleich = структурно рівноцінний, Monte-Carlo-Methode = метод Монте-Карло, Ziegenproblem = задача про кіз (Moderator
+  = ведучий; «Вибір змінено» instead of a gendered past), Sammelalbum = альбом із наліпками, Pseudozufall = псевдовипадковість.
+
+| German | Ukrainian |
+|---|---|
+| Platzhalter, Unbekannte, Veränderliche | заповнювач, невідоме, змінна величина |
+| Malpunkt, Rechenausdruck | знак множення, запис обчислення |
+| Binom, binomische Formeln | двочлен, формули скороченого множення |
+| Balkenwaage, Paket | важільні терези, пакунок |
+| Fitnessstudio, Besuch | фітнес-клуб, відвідування |
+| Ergebnismenge, Teilmenge, leere Menge | множина результатів, підмножина, порожня множина |
+| Vereinigung, Durchschnitt, Differenz, unvereinbar | об’єднання, переріз, різниця, несумісні |
+| Legostein (Noppen), Reißzwecke, Kronkorken | деталь LEGO (шипи), канцелярська кнопка, кришка від пляшки |
+| Lostrommel, Hauptgewinn, Niete | лотерейний барабан, головний виграш, невиграшний квиток |
+| Skatblatt, Herz, Bube | колода для скату, чирва, валет |
+| Kaugummikugel, Zahlenschloss (Rädchen) | кулька жуйки, кодовий замок (диск) |
+| Siegerpodest, Lotto 6 aus 49 | п’єдестал пошани, лото «6 з 49» |
+| Senkrechten-Test, Klimadiagramm, Bildfahrplan | тест вертикальної прямої, кліматограма, графічний розклад руху |
+| Steigungsschild (12 %), Gefälle | знак крутого підйому, спуск |
+| Regressionsgerade, Trendlinie, Bestimmtheitsmaß | пряма регресії, лінія тренду, коефіцієнт детермінації |
+| Federkraftmesser, Massestück | пружинний динамометр, тягарець |
+| Fasane und Hasen | фазани й кролики |
+| Streckzentrum, Streckfaktor, Bildpunkt, Bildstrecke | центр гомотетії, коефіцієнт гомотетії, точка-образ, відрізок-образ |
+| Gummiband-Vergrößerer, Schattentheater | збільшувач із гумок, тіньовий театр |
+| Hauptähnlichkeitssatz, Hilfsfigur | ознака подібності за двома кутами, допоміжна фігура |
+| Fahnenmast, Daumensprung | флагшток, стрибок великого пальця |
+| Vorwärts- / Rückwärtsarbeiten, Teilziel | міркування від початку / від кінця, проміжна мета |
+| Krug, Händeschütteln | глек, рукостискання |
+| strukturgleich, Monte-Carlo-Methode, Pseudozufall | структурно рівноцінний, метод Монте-Карло, псевдовипадковість |
+| Ziegenproblem, Moderator, Sammelalbum, Tüte | задача про кіз, ведучий, альбом із наліпками, пакетик |
