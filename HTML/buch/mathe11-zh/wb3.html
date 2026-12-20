@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 11 · 第 W 章 · 数值方法与模拟 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="二分法、面积的近似计算、蒙特卡洛方法。第 W 章，互动教科书《数学 · Berufliches Gymnasium 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">选修领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">选修章 · 选修领域 3 · 5月 · 6月</p>
+            <h1>数值方法与模拟</h1>
+            <p class="b-hero-lead">许多方程无法精确求解，许多面积也无法精确计算。因此计算机采用<b>数值</b>计算：
+                一小步一小步地逼近解，需要多精确就算到多精确。在这里，你将认识三种方法——每台计算器、
+                每个模拟程序、每家工程设计公司都在使用它们——并亲手为它们编写小程序。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">编程</span><span class="b-chip">信息素养</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-x-2"]' data-labels='["f"]' data-lat="[1.9]" data-x="-0.5,2.5" data-y="-3,5" data-pts="[[1.5214,0]]" data-h="240" data-aria="零点约为 1.52 的函数的图象"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>用<b>二分法</b>以任意精度求零点</li>
+                <li>用<b>矩形和梯形</b>近似计算函数图象下方的面积</li>
+                <li>用<b>蒙特卡洛方法</b>借助随机性估计面积</li>
+                <li>把这些方法写成小<b>程序</b>或电子表格</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="-2" data-ph="数"><p class="b-q-text">已知 $f(x) = x^3 - x - 2$，求 $f(1)$。</p><div class="b-sol"><p>$1 - 1 - 2 = -2$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="数"><p class="b-q-text">已知 $f(x) = x^3 - x - 2$，求 $f(2)$。</p><div class="b-sol"><p>$8 - 2 - 2 = 4$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-tol="0.001" data-ph="数"><p class="b-q-text">区间 $[1, 2]$ 的中点是多少？</p><div class="b-sol"><p>$\tfrac{1 + 2}{2} = 1.5$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="面积"><p class="b-q-text">一个梯形的两条平行边分别为 4 和 8，高为 2。它的面积是多少？</p><div class="b-sol"><p>$\tfrac{4 + 8}{2} \cdot 2 = 12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">猜数游戏</div>
+            <div class="b-text"><p>一个人心里想一个 1 到 1000 之间的整数。其他人来猜，他只回答“比这个大”或“比这个小”。</p>
+                <ul><li>用什么策略猜的次数最少？最多需要猜几次？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">数方格</div>
+            <div class="b-text"><p>在方格纸上画出 $y = x^2$ 从 $x = 0$ 到 $x = 2$ 的图象（1 cm = 2 格）。</p>
+                <ul><li>通过数方格估计曲线下方的面积。怎样才能估得更准？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">撒米粒</div>
+            <div class="b-text"><p>画一个正方形，在里面画一个四分之一圆。把一把米均匀地撒在上面，数一数圆内和圆外的米粒。</p>
+                <ul><li>这个比与 $\pi$ 有什么关系？</li></ul></div>
+            <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">随机落点求 π</span><span class="b-lab-what">飞镖如雨点般落入正方形，估计 π</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="零点：二分法" data-toc-k="1" data-toc-short="1 二分法">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>对半分，求零点</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对于 $f(x) = x^3 - x - 2$，没有简单的求根公式。但是：$f(1) = -2 < 0$，$f(2) = 4 > 0$。
+                函数的图象是一条连续不断的曲线，所以它一定在 1 和 2 之间穿过 $x$ 轴。</p></div></div>
+            <div class="b-text"><p>检查中点：$f(1.5) = 3.375 - 1.5 - 2 = -0.125 < 0$。所以变号发生在 1.5 和 2 之间。再取中点，再检查，如此继续。
+                每一步区间的长度都缩小一半。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 二分法</div>
+                <div class="b-text">
+                    <p>如果 $f$ 的图象连续不断（没有跳跃），且 $f(a)$ 与 $f(b)$ 异号，那么在区间 $[a, b]$ 内至少有一个零点。</p>
+                    <ol><li>计算中点 $m = \tfrac{a + b}{2}$。</li>
+                        <li>若 $f(m)$ 与 $f(a)$ 同号，则令 $a := m$，否则令 $b := m$。</li>
+                        <li>重复以上步骤，直到 $b - a$ 足够小。</li></ol>
+                    <p>$n$ 步之后，区间长度只有 $\tfrac{b - a}{2^n}$。所以十步就能使它缩小到原来的一千分之一以下。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>猜数游戏：</b>用对半分的方法，1 到 1000 之间的任何数最多猜 10 次就能找到，因为 $2^{10} = 1024$。</p>
+            <p class="b-note"><b>展望：</b>牛顿法快得多，但需要用到导数——这是 12 年级的内容。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 二分法</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个函数，一步一步地把区间对半分。蓝色直线是区间的端点，白色的点是中点。</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">方法 · 程序</div>
+        <div class="b-text"><p>用 JavaScript 编写（可在任何浏览器的控制台中运行，按 F12）：</p></div>
+<pre class="b-pre"><code>const f = x => x ** 3 - x - 2;
+let a = 1, b = 2;
+while (b - a > 1e-6) {
+  const m = (a + b) / 2;
+  if (Math.sign(f(m)) === Math.sign(f(a))) a = m; else b = m;
+}
+console.log((a + b) / 2);   // 1.5213797…</code></pre>
+        <div class="b-text"><p>用电子表格：分别为 $a$、$b$、$m$ 和 $f(m)$ 设一列。在下一行用 <code>=IF(…)</code> 判断替换哪个端点，然后向下拖动。</p></div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>对 $f(x) = x^2 - 2$ 在 $[1, 2]$ 上手算三步二分法。这样逼近的是哪个数？</p></div>
+            <div class="b-sol"><p>$m = 1.5$：$f > 0$ → $[1, 1.5]$ · $m = 1.25$：$f < 0$ → $[1.25, 1.5]$ · $m = 1.375$：$f < 0$ → $[1.375, 1.5]$。逼近的是 $\sqrt2 \approx 1.414$。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>要把 $[0, 1]$ 中的一个零点限定在精度 $0.001$ 以内，需要多少步？</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{2^n} \leq 0.001 \Rightarrow 2^n \geq 1000 \Rightarrow n = 10$。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用上面的互动工具求方程 $\cos x = x$ 的解（精确到三位小数）。</p></div>
+            <div class="b-sol"><p>$\cos x - x$ 的零点：$x \approx 0.739$。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>函数 $2^x - 3x$ 有两个零点。为它们分别找出所在区间，并用数值方法求出第二个零点。</p></div>
+            <div class="b-sol"><p>$f(0) = 1$，$f(1) = -1$：第一个零点在 $[0, 1]$ 内（$\approx 0.458$）。$f(3) = -1$，$f(4) = 4$：第二个零点在 $[3, 4]$ 内，约为 $3.31$。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>为什么二分法对 $[-1, 1]$ 上的 $f(x) = \tfrac1x$ 失效，尽管 $f(-1) < 0 < f(1)$？对 $[-1, 1]$ 上的 $f(x) = x^2$ 又为什么失效？</p></div>
+            <div class="b-sol"><p>$\tfrac1x$ 在 $0$ 处断开，根本没有零点，不满足“连续不断”这个条件。$x^2$ 虽然有零点，但没有变号：$f(-1) = f(1) = 1 > 0$。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1,521" data-tol="0.002" data-ph="x ≈"><p class="b-q-text">$x^3 - x - 2$ 的零点是多少（精确到三位小数）？</p><div class="b-sol"><p>$x \approx 1.521$</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="次数"><p class="b-q-text">长度为 1 的区间对半分多少次后，长度小于 $0.001$？</p><div class="b-sol"><p>$2^{10} = 1024 > 1000$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="面积的数值计算" data-toc-k="2" data-toc-short="2 面积">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">2</span>用窄条逼近面积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$y = x^2$ 的图象下方、$x = 0$ 与 $x = 2$ 之间的面积是多少？对于这样的曲线，没有现成的面积公式。
+                因此把这块面积分割成许多<b>窄条</b>，再用矩形或梯形代替每一个窄条。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 窄条法</div>
+                <div class="b-text">
+                    <p>把 $[a, b]$ 分成 $n$ 个等宽的窄条，每条宽 $h = \tfrac{b - a}{n}$。</p>
+                    <p><b>矩形：</b>高 = 每个窄条左端点（或中点）处的函数值。把所有矩形的面积相加。</p>
+                    <p><b>梯形：</b>每个窄条用一个梯形代替，梯形两条平行边的长是两个端点处的函数值：$A \approx \tfrac{h}{2}\big(f(x_0) + 2f(x_1) + \ldots + 2f(x_{n-1}) + f(x_n)\big)$。</p>
+                    <p>窄条越多，结果越精确。中点矩形和梯形比端点矩形精确得多。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>展望：</b>精确值叫作积分，$\int_0^2 x^2\,dx = \tfrac83$。积分学是 13 年级的重要内容。</p></aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 窄条工作台</div>
+        <p class="b-help" style="margin:0 0 12px">选择函数、方法和窄条的个数。右边显示近似值、精确值和误差。</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">例 1 · 四个窄条</div>
+        <div class="b-text"><p>用 $n = 4$ 个窄条计算 $y = x^2$ 在 $[0, 2]$ 上的图象下方的面积：分别用左端点矩形、中点矩形和梯形。</p></div>
+        <div class="b-sol"><p>解：$h = 0.5$。左端点：$0.5 \cdot (0 + 0.25 + 1 + 2.25) = 1.75$。
+            中点：$0.5 \cdot (0.0625 + 0.5625 + 1.5625 + 3.0625) = 2.625$。
+            梯形：$0.25 \cdot (0 + 2 \times 0.25 + 2 \times 1 + 2 \times 2.25 + 4) = 2.75$。</p>
+            <p>精确值：$\tfrac83 \approx 2.667$。误差：$-0.917$ · $-0.042$ · $+0.083$。</p></div>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">积分反应堆</span><span class="b-lab-what">黎曼和与近似方法</span></span></a></div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>结合图解释：对于 $y = x^2$，为什么用左端点矩形算出的面积总是偏小。</p></div>
+            <div class="b-sol"><p>函数单调递增，在每个窄条的左端点处函数值最小，所以每个矩形都完全在曲线下方。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用梯形法计算 $x^2$ 在 $[0, 2]$ 上的面积，需要多少个窄条才能使误差小于 0.01？用互动工具试一试。</p></div>
+            <div class="b-sol"><p>$n = 10$ 时误差为 $0.013$，从 $n = 12$ 起误差小于 $0.01$。误差大约按 $\tfrac{1}{n^2}$ 减小。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>用互动工具求一段正弦曲线（从 $0$ 到 $\pi$）下方的面积。精确值是多少？</p></div>
+            <div class="b-sol"><p>近似值越来越接近 2。这段正弦曲线下方的面积恰好是 2。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>为梯形法编写一个小程序（电子表格或 JavaScript），用它以 $n = 100$ 计算 $y = \sqrt{x}$ 在 $[0, 4]$ 上的图象下方的面积。</p></div>
+            <div class="b-sol"><p>结果约为 $5.33$，精确值 $\tfrac{16}{3} \approx 5.333$。用 JavaScript：<code>let s = 0; for (let i = 0; i &lt; n; i++) s += (f(a+i*h) + f(a+(i+1)*h)) / 2 * h;</code></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2,75" data-tol="0.001" data-ph="A ≈"><p class="b-q-text">用梯形法、4 个窄条计算 $x^2$ 在 $[0, 2]$ 上的面积，结果是多少？</p><div class="b-sol"><p>$2.75$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">窄条个数相同时，哪种方法通常最不精确？</p><div class="b-mc"><button>中点矩形</button><button>端点矩形</button><button>梯形</button></div><div class="b-sol"><p>端点矩形。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="蒙特卡洛方法" data-toc-k="3" data-toc-short="3 蒙特卡洛">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">3 课时</span></div>
+    <h2><span class="b-no">3</span>用随机性求面积：蒙特卡洛方法</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>向一个包含所求区域的矩形中随机投点。落在该区域内的点所占的比例，大约等于该区域面积占矩形面积的比例。
+                这听起来像赌博，效果却出奇地好。</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 蒙特卡洛方法</div>
+                <div class="b-text">
+                    <p>$$A \approx \frac{\text{落在区域内的点数}}{\text{所有点数}} \cdot A_{\text{矩形}}$$</p>
+                    <p>和所有模拟一样，结果是一个<b>估计值</b>（见第 1 章）。精度提高得很慢：精度每提高一位，大约需要 100 倍的点数。</p>
+                    <p>这种方法的优势在于处理复杂形状和高维问题，在这些情况下窄条法几乎行不通。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>名称：</b>这种方法于 20 世纪 40 年代诞生于洛斯阿拉莫斯，并以蒙特卡洛的赌场命名。</p></aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 抛物线下方的面积</div>
+        <p class="b-help" style="margin:0 0 12px">在 $2 \times 4$ 的矩形中随机投点：位于 $y = x^2$ 下方的点为黄色，上方的为灰色。</p>
+        <div data-widget="mc-flaeche"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">方法 · 七行代码估计 $\pi$</div>
+<pre class="b-pre"><code>const n = 1000000;
+let hits = 0;
+for (let i = 0; i &lt; n; i++) {
+  const x = Math.random(), y = Math.random();
+  if (x * x + y * y &lt; 1) hits++;      // 在四分之一圆内
+}
+console.log(4 * hits / n);              // 约为 3.14…</code></pre>
+        <div class="b-text"><p>四分之一圆的面积为 $\tfrac{\pi}{4}$，单位正方形的面积为 1。所以落在圆内的点所占的比例是 $\tfrac{\pi}{4}$ 的估计值。</p></div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>在 $2 \times 4$ 的矩形中随机投 1000 个点，其中 338 个在 $y = x^2$ 下方。估计的面积是多少？误差有多大？</p></div>
+            <div class="b-sol"><p>$\tfrac{338}{1000} \cdot 8 = 2.704$。精确值 $\tfrac83 \approx 2.667$，误差约为 $0.04$。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>分别取 $n = 100$、$10\,000$ 和 $1\,000\,000$ 运行估计 $\pi$ 的程序。每次大约有几位数字正确？</p></div>
+            <div class="b-sol"><p>100 个点时常常只有 3 正确，10 000 个点时多半是 $3.1$，一百万个点时多半是 $3.14$。点数增加到 100 倍，大约多一位正确数字。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>比较用蒙特卡洛方法和梯形法求 $x^2$ 的图象下方的面积：计算 100 步时，哪种方法更精确？什么情况下你仍会选择蒙特卡洛方法？</p></div>
+            <div class="b-sol"><p>梯形法，$n = 100$：误差约为 $0.0001$。蒙特卡洛方法，100 个点：误差通常为 $0.2$ 到 $0.4$。对于难以分割成窄条的形状，或者高维空间中的体积，蒙特卡洛方法更合适。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3,2" data-tol="0.001" data-ph="π ≈"><p class="b-q-text">单位正方形中的 1000 个点里，有 800 个在四分之一圆内。由此得到 $\pi$ 的估计值是多少？</p><div class="b-sol"><p>$4 \times 0.8 = 3.2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">精度要提高一位，大约需要多少个点？</p><div class="b-mc"><button>原来的 100 倍</button><button>原来的 2 倍</button><button>原来的 10 倍</button></div><div class="b-sol"><p>误差按 $\tfrac{1}{\sqrt{n}}$ 减小。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：希尔伯特旅馆" data-toc-k="X" data-toc-short="希尔伯特旅馆">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">无穷大</span></div>
+    <h2>希尔伯特旅馆</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>一家旅馆有无穷多个房间，编号为 1，2，3，……所有房间都住满了。这时来了一位新客人。前台请每位客人从 $n$ 号房间搬到 $n + 1$ 号房间。
+                尽管原来客满，1 号房间却空了出来。</p>
+            <p>接着来了一辆载着无穷多位客人的大巴。这次每位客人从 $n$ 号房间搬到 $2n$ 号房间。所有奇数号房间都空了出来——有无穷多个。</p>
+            <p>可见，无限集合不能像有限集合那样计数：偶数和自然数一样多，因为 $n \mapsto 2n$ 让它们一一对应。
+                但格奥尔格·康托尔还证明了：实数比自然数<b>更多</b>。无穷和无穷并不一样大。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>大卫·希尔伯特于 1924 年在一次讲座中提出了这个思想实验。它因乔治·伽莫夫的书《从一到无穷大》（1947）而广为人知。</p></aside>
+    </div>
+    <div class="b-box b-check" data-check="hilbert">
+        <div class="b-box-title">一起想一想</div>
+        <div class="b-q" data-ans="7" data-ph="房间号"><p class="b-q-text">客满的旅馆又来了 3 位新客人。原来住在 4 号房间的客人要搬到几号房间？</p><div class="b-sol"><p>每个人都往后挪 3 间：从 $n$ 号搬到 $n + 3$ 号，所以是 7 号房间。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>二分法</h4><p>找到变号区间，把区间对半分，保留发生变号的那一半。$n$ 步后区间长度：$\tfrac{b - a}{2^n}$。</p></div><div><p>$x^3 - x - 2 = 0$：$x \approx 1.5214$</p></div></div>
+    <div class="b-rueck"><div><h4>窄条法</h4><p>矩形（端点或中点）或梯形，宽 $h = \tfrac{b - a}{n}$。窄条越多，越精确。</p></div><div><p>$x^2$ 在 $[0, 2]$ 上，$n = 4$：$1.75$ · $2.625$ · $2.75$（精确值 $2.667$）</p></div></div>
+    <div class="b-rueck"><div><h4>蒙特卡洛方法</h4><p>命中比例 × 矩形面积。得到估计值，误差约为 $\tfrac{1}{\sqrt{n}}$。</p></div><div><p>$\pi \approx 4 \times \tfrac{\text{命中数}}{n}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">即时反馈</span></div>
+    <div class="b-box b-check" data-check="test1">
+        <div class="b-box-title">测验</div>
+        <div class="b-q" data-ans="1,25" data-tol="0.001" data-ph="m ="><p class="b-q-text">对 $x^2 - 2$ 用二分法：第一步之后区间为 $[1, 1.5]$。下一步检查哪个中点？</p><div class="b-sol"><p>$1.25$</p></div></div>
+        <div class="b-q" data-ans="1,75" data-tol="0.001" data-ph="A ≈"><p class="b-q-text">用左端点矩形、4 个窄条计算 $x^2$ 在 $[0, 2]$ 上的面积，结果是多少？</p><div class="b-sol"><p>$0.5 \cdot (0 + 0.25 + 1 + 2.25) = 1.75$</p></div></div>
+        <div class="b-q" data-ans="2,4" data-tol="0.001" data-ph="A ≈"><p class="b-q-text">在面积为 8 的矩形中随机投 1000 个点，其中 300 个命中。估计的面积是多少？</p><div class="b-sol"><p>$0.3 \times 8 = 2.4$</p></div></div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-numerik.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">数值方法</span><span class="b-lab-what">二分法与面积</span></span></a>
+        <a class="b-lab" href="../../mathetest11-montecarlo.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">蒙特卡洛</span><span class="b-lab-what">用随机性求面积和 π</span></span></a>
+        <a class="b-lab" href="../../mathetest11-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">无穷大</span><span class="b-lab-what">希尔伯特旅馆、康托尔</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Berufliches Gymnasium 11 年级 · 选修领域 3，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-zh/numerik.js"></script>
+</body>
+</html>
