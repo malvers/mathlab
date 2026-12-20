@@ -67,6 +67,17 @@ window.BuchUK && BuchUK.add('gy7', {
         // umstellen7 (the perimeter P and the area S as uk-1, the base area S_осн as uk-2: rules below; the buttons "nach $b$" show only the letter)
         'Rechteck': 'Прямокутник', 'Umfang': 'Периметр', 'Geschwindigkeit': 'Швидкість', 'Pyramide': 'Піраміда', 'Formel': 'Формула', 'Dichte': 'Густина',
         'Quader': 'Прямокутний паралелепіпед', '⇄ Seiten tauschen': '⇄ Поміняти частини місцями', 'umstellen nach': 'виразити',
+        // the solids of BODY and the 3D stage Stage7 (module helpers; "Würfel" = куб here, the die of zufall6 is a rule of uk-2)
+        'Würfel': 'Куб', 'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда', 'Pyramidenstumpf': 'Зрізана піраміда',
+        'Tetraeder': 'Тетраедр', 'Oktaeder': 'Октаедр', 'Dodekaeder': 'Додекаедр', 'Ikosaeder': 'Ікосаедр', 'Körper in 3D': 'Тривимірне тіло',
+        'Ziehen zum Drehen': 'Перетягни, щоб повернути', 'Dreiecksprisma': 'Трикутна призма', 'Sechseckprisma': 'Шестикутна призма',
+        // schraegbild7 (Schrägbild = об’ємний рисунок, Zweitafelbild = дві проєкції: Aufriss / Grundriss = вигляд спереду / вигляд згори,
+        // Rissachse = вісь проєкцій x12, Ordnungslinie = лінія зв’язку, wahre Länge = справжня довжина)
+        'Schrägbild': 'Об’ємний рисунок', 'Zweitafelbild': 'Дві проєкції', 'Wahre Länge': 'Справжня довжина', 'Darstellung': 'Зображення', 'Körper': 'Тіло',
+        'Quadr. Pyramide': 'Чотирикутна піраміда', 'Kante $b$': 'Ребро $b$', 'Deckkante $b$': 'Ребро верхньої основи $b$', 'Grundkante $a$': 'Ребро основи $a$',
+        'Höhe $h$': 'Висота $h$', 'AUFRISS': 'ВИГЛЯД СПЕРЕДУ', 'GRUNDRISS': 'ВИГЛЯД ЗГОРИ',
+        // faltnetz7
+        'Falten': 'Складання', '▶ Zusammenfalten': '▶ Скласти', '◀ Auffalten': '◀ Розгорнути', 'Ein Netz faltet sich zu einem Körper': 'Розгортка складається в тіло',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -96,6 +107,16 @@ window.BuchUK && BuchUK.add('gy7', {
             '<b>Об’єднання:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ містить усі числа, які лежать хоча б в одній із двох множин. Це ще не вся множина $\\mathbb{Q}$: $-\\tfrac12$ не лежить у жодній із них.'],
         // umstellen7: the end of the steps and the check with numbers
         ['Fertig. Mit Zahlen: ', 'Готово. З числами: '], ['. Probe: ', '. Перевірка: '], ['Stahl, $', 'Сталь, $'], ['Wasser, $', 'Вода, $'],
+        // schraegbild7: the counts under the name of the solid, the representations
+        [' · Ecken $', ' · вершини: $'], ['$ · Kanten $', '$ · ребра: $'], ['$ · Flächen $', '$ · грані: $'],
+        ['<b>Schrägbild:</b> Kanten, die nach hinten gehen, zeichnest du unter $45^\\circ$ und auf die <b>Hälfte</b> verkürzt. Alle anderen Kanten haben ihre wahre Länge. Verdeckte Kanten sind gestrichelt.',
+            '<b>Об’ємний рисунок:</b> ребра, що йдуть углиб, проводь під кутом $45^\\circ$ і скорочуй <b>удвічі</b>. Усі інші ребра мають справжню довжину. Невидимі ребра — штрихові.'],
+        ['<b>Aufriss</b> (oben): der Körper von vorn. <b>Grundriss</b> (unten): von oben. Zusammengehörige Punkte liegen auf einer <b>Ordnungslinie</b> senkrecht zur Rissachse $x_{12}$. ',
+            '<b>Вигляд спереду</b> (угорі): тіло спереду. <b>Вигляд згори</b> (унизу): тіло згори. Відповідні точки лежать на <b>лінії зв’язку</b>, перпендикулярній до осі проєкцій $x_{12}$. '],
+        ['Bezeichnung: $A\'$ im Grundriss, $A\'\'$ im Aufriss.', 'Позначення: $A\'$ на вигляді згори, $A\'\'$ на вигляді спереду.'],
+        ['Gemessen: $\\overline{SB} \\approx ', 'Виміряно: $\\overline{SB} \\approx '],
+        // faltnetz7: Euler with the Ukrainian letters В, Р, Г (вершини, ребра, грані)
+        ['Ecken $e = ', 'Вершини: $\\text{В} = '], ['$ · Kanten $k = ', '$ · ребра: $\\text{Р} = '], ['$ · Flächen $f = ', '$ · грані: $\\text{Г} = '],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -135,6 +156,21 @@ window.BuchUK && BuchUK.add('gy7', {
         [/(<button type="button" data-v="G">)nach \$G\$(<\/button>)/g, '$1$$S_\\text{осн}$$$2'],
         [/(<button type="button" data-v="[A-Za-z]">)nach (\$[A-Za-z]\$)(<\/button>)/g, '$1$2$3'],
         [/^[\s\S]*class="um7-row[\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/\bA\b/g, 'S').replace(/\bu\b/g, 'P').replace(/\bG\b/g, 'S_\\text{осн}'))],
+        // schraegbild7: the true length (wahre Länge) of the lateral edge, the aria "Quader im Schrägbild"
+        [/Die Seitenkante (<span class="g-cy">)\$\\overline\{SB\}\$(<\/span>) liegt schräg im Raum\. In beiden Rissen erscheint sie <b>verkürzt<\/b>\. Drehe sie im Grundriss um \$S'\$, bis sie parallel zur Rissachse liegt: \$B_0'\$\. /g,
+            'Бічне ребро $1$$\\overline{SB}$$$2 розташоване в просторі похило. На обох виглядах воно здається <b>коротшим</b>. Поверни його на вигляді згори навколо $$S\'$$, доки воно не стане паралельним до осі проєкцій: $$B_0\'$$. '],
+        [/Die Ordnungslinie führt zu \$B_0''\$\. Die Strecke (<span class="g-lam">)\$\\overline\{S''B_0''\}\$(<\/span>) zeigt die <b>wahre Länge<\/b>\./g,
+            'Лінія зв’язку веде до $$B_0\'\'$$. Відрізок $1$$\\overline{S\'\'B_0\'\'}$$$2 має <b>справжню довжину</b>.'],
+        [/^(.+) im (Schrägbild|Zweitafelbild)$/, (m, b, v) => ({ 'Würfel': 'Куб', 'Quader': 'Прямокутний паралелепіпед', 'Dreiecksprisma': 'Трикутна призма',
+            'Sechseckprisma': 'Шестикутна призма', 'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда',
+            'Pyramidenstumpf': 'Зрізана піраміда' }[b] || b) + (v === 'Schrägbild' ? ': об’ємний рисунок' : ': дві проєкції')],
+        // faltnetz7: "6 Vierecke", "2 Dreiecke, 3 Vierecke" after the name with the Ukrainian plural, Euler В − Р + Г
+        [/(\d+) (Dreiecke?|Vierecke?|Fünfecke?|Sechsecke?)(?=, |<\/p>)/g, (m, n, w) => {
+            const F = { Dreieck: ['трикутник', 'трикутники', 'трикутників'], Viereck: ['чотирикутник', 'чотирикутники', 'чотирикутників'],
+                Fünfeck: ['п’ятикутник', 'п’ятикутники', 'п’ятикутників'], Sechseck: ['шестикутник', 'шестикутники', 'шестикутників'] }[w.replace(/e$/, '')];
+            return n + ' ' + BuchUK.plural(n, F[0], F[1], F[2]);
+        }],
+        [/\$e - k \+ f = /g, '$$\\text{В} - \\text{Р} + \\text{Г} = '],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:

@@ -146,6 +146,8 @@ window.BuchUK && BuchUK.add('gy6', {
             'Торкнися чотирикутника в домі. Що нижче, те загальніше; що вище, те має більше властивостей.',
         // flaeche6: the name of its switch (a word of gy5.js on the pages of grade 6)
         'Figur': 'Фігура',
+        // prisma6: the switch Schrägbild / Netz (Netz = розгортка; a word of gy5.js on the pages of grade 6)
+        'Netz': 'Розгортка',
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     },
