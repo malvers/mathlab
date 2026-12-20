@@ -37,6 +37,18 @@ window.BuchUK && BuchUK.add('gy6', {
         '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$ лежить між 4 і 5.',
         '$\\mathbb{N}$: die natürlichen Zahlen $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: die gebrochenen Zahlen, also alle Zahlen, die man als Bruch $\\tfrac{p}{q}$ schreiben kann.<br>Jede natürliche Zahl ist auch eine gebrochene Zahl: $\\mathbb{N} \\subset \\mathbb{Q}^+$.':
             '$\\mathbb{N}$: натуральні числа $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: дробові числа, тобто всі числа, які можна записати дробом $\\tfrac{p}{q}$.<br>Кожне натуральне число є також дробовим: $\\mathbb{N} \\subset \\mathbb{Q}^+$.',
+        // bruchop6: the four operations (плюс, мінус as gy5; «помножити», «поділити» as one reads "2 помножити на 3")
+        'mal': 'помножити', 'durch': 'поділити', 'Rechenart': 'Дія',
+        'Zähler 1': 'Чисельник 1', 'Nenner 1': 'Знаменник 1', 'Zähler 2': 'Чисельник 2', 'Nenner 2': 'Знаменник 2',
+        'Das Ergebnis wäre kleiner als null.': 'Результат був би меншим від нуля.',
+        'Für das Bild sind die Zahlen zu groß.': 'Для рисунка числа завеликі.',
+        'Das Bild zeigt nur Brüche bis 1.': 'Рисунок показує лише дроби до 1.',
+        'Mal null ist null.': 'Добуток із нулем дорівнює нулю.', 'Durch null kann man nicht teilen.': 'На нуль ділити не можна.',
+        '1. Bruch': '1-й дріб', '2. Bruch': '2-й дріб', 'Ergebnis': 'Результат',
+        'Streifenbild der Rechnung': 'Обчислення на смужках', 'Rechteckbild: ein Teil von einem Teil': 'Прямокутник: частина від частини',
+        'Wie oft passt der zweite Bruch in den ersten?': 'Скільки разів другий дріб уміщується в першому?',
+        'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'Чисельник множимо на чисельник, знаменник — на знаменник. Якщо спочатку скоротити, буде менше роботи.',
+        'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.': 'Щоб поділити на дріб, множать на обернене до нього число.',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -53,6 +65,12 @@ window.BuchUK && BuchUK.add('gy6', {
         ['$. Auf 10, 100, 1000 … kann man nicht erweitern: Die Dezimalzahl ist <b>periodisch</b>.', '$. До 10, 100, 1000 … розширити не можна: десятковий дріб <b>періодичний</b>.'],
         // mengen6: "$5 \\in \\mathbb{Q}^+$ і $5 \\in \\mathbb{N}$", "…, але $x \\notin \\mathbb{N}$"
         ['$ und $', '$ і $'], [', aber $', ', але $'],
+        // bruchop6
+        ['$: Bei den gebrochenen Zahlen geht diese Subtraktion nicht. Negative Zahlen lernst du in Klasse 7 kennen.',
+            '$: серед дробових чисел таке віднімання неможливе. Від’ємні числа ти вивчатимеш у 7 класі.'],
+        ['Hauptnenner: $', 'Найменший спільний знаменник: $'], ['$ (das kleinste gemeinsame Vielfache von $', '$ (найменше спільне кратне чисел $'],
+        ['$: Wie oft passt nichts in etwas? Diese Frage hat keine Antwort. Durch $0$ teilt man nie.',
+            '$: скільки разів «ніщо» вміщується в чомусь? На це запитання немає відповіді. На $0$ ніколи не ділять.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -70,6 +88,13 @@ window.BuchUK && BuchUK.add('gy6', {
         [/Zahl (\d+) von (\d+): Wohin gehört <b>/g, (m, i, n) => 'Число ' + i + ' з ' + n + ': куди належить <b>'],
         [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig\./g, (m, k, n) => 'Усі числа розподілено, ' + k + ' з ' + n + ' — правильно з першої спроби.'],
         [/Alle Zahlen sind einsortiert\./g, 'Усі числа розподілено.'],
+        // bruchop6: the steps of the sums, the green cells of the product (accusative plural), the division "вміщується … 3 рази"
+        [/Erst gleichnamig machen, dann die Zähler (addieren|subtrahieren)\. Der Nenner bleibt\./g,
+            (m, v) => 'Спочатку звести до спільного знаменника, потім ' + (v === 'addieren' ? 'додати' : 'відняти') + ' чисельники. Знаменник залишається тим самим.'],
+        [/<span class="g-phi">[^<]*<\/span>: \$(\d+)\$ von \$(\d+)\$ Kästchen\. Das ist \$([^$]*)\$ von \$([^$]*)\$\./g, (m, k, n, a, b) =>
+            '<span class="g-phi">Зеленим</span> зафарбовано $' + k + '$ ' + BuchUK.plural(k, 'клітинку', 'клітинки', 'клітинок') + ' із $' + n + '$. Це $' + a + '$ від $' + b + '$.'],
+        [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$\./g, (m, a, k, b) =>
+            '$' + a + '$ уміщується в $' + b + '$ $' + k + '$ ' + (/^\d+$/.test(k) ? BuchUK.plural(k, 'раз', 'рази', 'разів') : 'раза') + '.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
