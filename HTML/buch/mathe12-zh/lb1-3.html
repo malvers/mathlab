@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 12 · 第 1.3 章 · 二项分布 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="n 重伯努利试验、组合数、累积概率。第 1.3 章，互动教科书《数学 · Berufliches Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.3 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.3 章 · 学习领域 1 · 10月 · 11月</p>
+            <h1>二项分布</h1>
+            <p class="b-hero-lead">成功或失败，一次又一次，彼此独立：靠猜来作答的选择题测验；售出的机票比座位还多的航空公司；混有几个次品的一批货物。这一切背后都是<b>同一种</b>分布。用一个公式和一张直方图，你就能回答“至多出现两个错误的概率有多大？”这样的问题。</p>
+            <div class="b-chips"><span class="b-chip">20 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">1 个实验室</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.35" data-lo="5" data-hi="9"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>识别<b>伯努利试验</b>和<b>n 重伯努利试验</b></li>
+                <li>用<b>阶乘</b>和<b>组合数</b>计算路径的条数</li>
+                <li>用<b>伯努利公式</b>计算单个概率和<b>累积</b>概率，也可以借助表格和计算器</li>
+                <li>运用<b>期望</b> $n \cdot p$ 和<b>标准差</b>，并解释直方图</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="1/8" data-tol="0.0005" data-ph="P ="><p class="b-q-text">把一枚硬币掷三次，三次都正面朝上的概率是多少？</p><div class="b-sol"><p>$\left(\tfrac12\right)^3 = \tfrac18$</p></div></div>
+            <div class="b-q" data-ans="0,5177" data-tol="0.002" data-ph="P ="><p class="b-q-text">掷四次骰子，至少掷出一次 6 点的概率是多少？</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0.518$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="数"><p class="b-q-text">把四本书并排摆放，共有多少种不同的摆法？</p><div class="b-sol"><p>$4 \times 3 \times 2 \times 1 = 24$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="μ ="><p class="b-q-text">如果 $X$ 以各 0.5 的概率取值 4 和 8，那么期望是多少？</p><div class="b-sol"><p>$2 + 4 = 6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">猜题测验</div>
+            <div class="b-text"><p>一份测验有 10 道题，每题有 4 个选项，其中恰有一个正确。你们全凭随机勾选。</p>
+                <ul><li>你们预计能答对几道？答对 5 道或更多的概率有多大？</li><li>模拟一下：每人掷一个正四面体骰子或者抽卡片。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1 和 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">超售</div>
+            <div class="b-text"><p>一架飞机有 100 个座位。根据经验，订票的乘客中有 95% 会到场。航空公司售出了 103 张机票。</p>
+                <ul><li>这样做有什么好处，又有什么坏处？</li><li>怎样计算乘客被拒绝登机的情况有多频繁？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">高尔顿板</div>
+            <div class="b-text"><p>小球穿过一排排钉子，每碰到一个钉子就向左或向右继续下落。</p>
+                <ul><li>大多数小球落在哪些格子里？</li><li>通往每个格子的路径各有多少条？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1 和 3</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="n 重伯努利试验" data-toc-k="1" data-toc-short="1 伯努利">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">6 课时</span></div>
+    <h2><span class="b-no">1</span>n 重伯努利试验与伯努利公式</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>把一枚骰子掷五次，<b>恰好两次</b>掷出 6 点的概率是多少？</p></div></div>
+            <div class="b-text">
+                <p>恰好有两个 6 点的一条路径，例如 66NNN（N 表示不是 6 点），其概率为 $\left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^3$⁠。这样的路径有多少条？需要从 5 次投掷中选出 2 次作为 6 点：66NNN、6N6NN、…、NNN66，共有 10 种可能。所以 $P(X = 2) = 10 \times \tfrac{1}{36} \cdot \tfrac{125}{216} \approx 0.161$⁠。</p>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · n 重伯努利试验与二项分布</div>
+                <div class="b-text">
+                    <p><b>伯努利试验</b>恰好有两个结果：成功（概率为 $p$⁠）和失败（概率为 $1 - p$⁠）。<b>$n$ 重伯努利试验</b>由 $n$ 次相互独立且 $p$ 保持不变的重复试验组成。</p>
+                    <p><b>组合数</b> $\mathrm{C}_{n}^{k} = \dfrac{n!}{k! \cdot (n - k)!}$ 表示恰好有 $k$ 次成功的路径条数，其中 $n! = 1 \times 2 \cdot \ldots \cdot n$⁠，$0! = 1$⁠。</p>
+                    <p><b>伯努利公式：</b>对于成功的次数 $X$⁠，有 $$P(X = k) = \mathrm{C}_{n}^{k} \cdot p^k \cdot (1 - p)^{n - k}.$$
+                        这时称 $X$ 服从参数为 $n$ 和 $p$ 的<b>二项分布</b>，记作 $X \sim B(n, p)$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>计算器：</b>在计算器上，$\mathrm{C}_{n}^{k}$ 通常叫作 nCr，二项分布叫作 binompdf（单个概率）和 binomcdf（累积概率）。</p>
+            <p class="b-note"><b>不放回地抽取</b>不是 $n$ 重伯努利试验，因为每抽一次 $p$ 都会改变。但当总数很大时，它近似于 $n$ 重伯努利试验。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 恰好有 k 次成功的所有路径</div>
+        <p class="b-help" style="margin:0 0 12px">选择试验的次数、成功的次数 $k$ 和 $p$（成功记作 T，失败记作 N）。被点亮的路径会被计数：其条数就是 $\mathrm{C}_{n}^{k}$⁠。</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 猜题测验</div>
+            <div class="b-text"><p>10 道题，每题 4 个选项，其中一个正确，全凭猜测作答。恰好答对 3 道的概率是多少？一道也没答对的概率呢？</p></div>
+            <div class="b-sol"><p>解：$n = 10$⁠，$p = 0.25$⁠：$P(X = 3) = \mathrm{C}_{10}^{3} \cdot 0.25^3 \times 0.75^7 = 120 \times 0.015625 \times 0.1335 \approx 0.250$</p>
+                <p>$P(X = 0) = 0.75^{10} \approx 0.056$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 组合数</div>
+            <div class="b-text"><p>计算 $\mathrm{C}_{5}^{2}$⁠、$\mathrm{C}_{7}^{3}$ 和 $\mathrm{C}_{49}^{6}$⁠。最后一个数表示什么？</p></div>
+            <div class="b-sol"><p>解：$\mathrm{C}_{5}^{2} = \tfrac{5 \times 4}{2 \times 1} = 10$⁠，$\mathrm{C}_{7}^{3} = \tfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$⁠，$\mathrm{C}_{49}^{6} = 13\,983\,816$⁠：这是德国彩票“49 选 6”中所有可能的投注方式的种数。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>下列是 $n$ 重伯努利试验吗？如果是，给出 $n$ 和 $p$⁠。a) 掷 20 次骰子，成功：6 点 &nbsp; b) 从 5 张奖券中不放回地抽出 3 张 &nbsp; c) 检查 50 个零件，次品率为 2%</p></div>
+            <div class="b-sol"><p>a) 是，$n = 20$⁠，$p = \tfrac16$ &nbsp; b) 不是，$p$ 会改变 &nbsp; c) 是（近似地，在大批量生产时），$n = 50$⁠，$p = 0.02$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算 $\mathrm{C}_{6}^{2}$⁠、$\mathrm{C}_{8}^{4}$ 和 $\mathrm{C}_{10}^{0}$⁠。</p></div>
+            <div class="b-sol"><p>15、70、1</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>把一枚硬币掷 10 次，恰好 5 次正面朝上的概率是多少？为什么这个概率其实并不大？</p></div>
+            <div class="b-sol"><p>$\mathrm{C}_{10}^{5} \cdot 0.5^{10} = \tfrac{252}{1024} \approx 0.246$⁠。“恰好 5 次”只是 11 个可能取值中的一个，相邻的 4 和 6 的概率几乎一样大。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>掷 12 次骰子，恰好掷出两次 6 点的概率是多少？</p></div>
+            <div class="b-sol"><p>$\mathrm{C}_{12}^{2} \cdot \left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^{10} = 66 \times \tfrac{1}{36} \cdot 0.1615 \approx 0.296$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>用路径说明为什么 $\mathrm{C}_{n}^{k} = \mathrm{C}_{n}^{n - k}$ 成立。这对于 $p = 0.5$ 的二项分布意味着什么？</p></div>
+            <div class="b-sol"><p>选定了 $k$ 个成功的位置，也就确定了 $n - k$ 个失败的位置。因此当 $p = 0.5$ 时，$P(X = k) = P(X = n - k)$⁠：直方图是对称的。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="35" data-ph="数"><p class="b-q-text">计算 $\mathrm{C}_{7}^{3}$⁠。</p><div class="b-sol"><p>$\tfrac{7 \times 6 \times 5}{6} = 35$</p></div></div>
+        <div class="b-q" data-ans="0,441" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 3$⁠，$p = 0.3$⁠。计算 $P(X = 1)$⁠。</p><div class="b-sol"><p>$3 \times 0.3 \times 0.7^2 = 0.441$</p></div></div>
+        <div class="b-q" data-ans="0,1536" data-tol="0.0005" data-ph="P ="><p class="b-q-text">$n = 4$⁠，$p = 0.2$⁠。计算 $P(X = 2)$⁠。</p><div class="b-sol"><p>$6 \times 0.04 \times 0.64 = 0.1536$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="累积概率" data-toc-k="2" data-toc-short="2 累积">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">8 课时</span></div>
+    <h2><span class="b-no">2</span>至多、至少、介于之间</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一批 50 个元件，如果其中<b>至多 2 个</b>有缺陷，就接收这批货。机器生产的次品率为 2%。一批货被接收的概率有多大？</p></div></div>
+            <div class="b-text"><p>所求的是 $P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)$⁠，其中 $n = 50$⁠，$p = 0.02$⁠。这样的和称为<b>累积</b>概率。可以用计算器（binomcdf）计算，也可以从表中查出。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 累积概率</div>
+                <div class="b-text">
+                    <p>$P(X \le k) = \sum\limits_{i=0}^{k} \mathrm{C}_{n}^{i} \cdot p^i \cdot (1 - p)^{n - i}$</p>
+                    <p>“至少 $k$⁠”：$P(X \ge k) = 1 - P(X \le k - 1)$ · “多于 $k$⁠”：$P(X > k) = 1 - P(X \le k)$ · “少于 $k$⁠”：$P(X < k) = P(X \le k - 1)$</p>
+                    <p>“介于 $a$ 和 $b$ 之间”（包括两端）：$P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>注意“至少”：</b>$P(X \ge 3) = 1 - P(X \le 2)$⁠，而不是 $1 - P(X \le 3)$⁠。3 本身属于“至少 3”。</p>
+            <p class="b-note"><b>检验：</b>画出所指的那些柱。下面的互动工具会把它们涂成金色。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 二项分布</div>
+        <p class="b-help" style="margin:0 0 12px">设置 $n$ 和 $p$⁠，并选择要计算的内容。金色的柱是要相加的部分。红色：期望；虚线：$\mu \pm \sigma$⁠。</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 一批货物</div>
+            <div class="b-text"><p>$n = 50$⁠，$p = 0.02$⁠。这批货被接收的概率是多少？完全没有次品的概率是多少？</p></div>
+            <div class="b-sol"><p>解：$P(X \le 2) \approx 0.922$⁠。大约 92% 的货物会被接收。</p>
+                <p>$P(X = 0) = 0.98^{50} \approx 0.364$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 超售</div>
+            <div class="b-text"><p>103 张机票，100 个座位，每位乘客相互独立地以 95% 的概率到场。座位不够的概率是多少？</p></div>
+            <div class="b-sol"><p>解：$X$⁠：到场的人数，$n = 103$⁠，$p = 0.95$⁠。$P(X > 100) = 1 - P(X \le 100) \approx 0.106$⁠。<span class="b-res">答：大约每十个航班中就有一个</span>需要给乘客改签。如果只售 102 张机票，这一概率只有 3% 多一点。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$X$ 服从二项分布，$n = 20$⁠，$p = 0.3$⁠。用互动工具或计算器计算 $P(X = 6)$⁠、$P(X \le 6)$⁠、$P(X \ge 8)$ 和 $P(4 \le X \le 8)$⁠。</p></div>
+            <div class="b-sol"><p>$0.192$⁠；$0.608$⁠；$0.228$⁠；$0.780$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>转化为用 $X \le$ 表示的概率：a) “至少 4” &nbsp; b) “多于 4” &nbsp; c) “少于 4” &nbsp; d) “至多 4”</p></div>
+            <div class="b-sol"><p>a) $1 - P(X \le 3)$ &nbsp; b) $1 - P(X \le 4)$ &nbsp; c) $P(X \le 3)$ &nbsp; d) $P(X \le 4)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>在例 1 的猜题测验中，至少答对 5 道才能及格。靠猜及格的概率是多少？</p></div>
+            <div class="b-sol"><p>$P(X \ge 5) = 1 - P(X \le 4) \approx 0.078$⁠。大约 8% 的人能靠猜及格。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>某型号的智能手机中有 10% 存在电池故障。一个班里有 20 人使用这种型号。一部也没有故障的概率是多少？至少一部有故障呢？至多两部有故障呢？</p></div>
+            <div class="b-sol"><p>$0.9^{20} \approx 0.122$⁠；$1 - 0.122 = 0.878$⁠；$P(X \le 2) \approx 0.677$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>至少要掷多少次骰子，才能以至少 90% 的概率掷出至少一次 6 点？</p></div>
+            <div class="b-hint"><p>解不等式 $1 - \left(\tfrac56\right)^n \ge 0.9$⁠，可以用 11 年级学过的对数，也可以逐个尝试。</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^n \le 0.1 \Rightarrow n \ge \dfrac{\ln 0.1}{\ln \frac56} \approx 12.6$⁠。<span class="b-res">答：至少要掷 13 次。</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,1719" data-tol="0.0005" data-ph="P ="><p class="b-q-text">$n = 10$⁠，$p = 0.5$⁠。计算 $P(X \le 3)$⁠。</p><div class="b-sol"><p>$\tfrac{1 + 10 + 45 + 120}{1024} = \tfrac{176}{1024} \approx 0.1719$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">“至少 7 次成功”等于……</p>
+            <div class="b-mc"><button>$1 - P(X \le 7)$</button><button>$P(X \le 7)$</button><button>$1 - P(X \le 6)$</button></div>
+            <div class="b-sol"><p>“至少 7 次”的对立事件是“至多 6 次”。</p></div></div>
+        <div class="b-q" data-ans="0,8784" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 20$⁠，$p = 0.1$⁠。$P(X \ge 1)$ 是多少？</p><div class="b-sol"><p>$1 - 0.9^{20} \approx 0.878$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="期望与直方图" data-toc-k="3" data-toc-short="3 μ 与 σ">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">6 课时</span></div>
+    <h2><span class="b-no">3</span>期望、标准差与直方图的形状</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>掷 60 次骰子，预计大约会掷出 10 次 6 点。但结果偏离多少时才应该起疑心呢？</p></div></div>
+            <div class="b-text"><p>对于二项分布，不必通过冗长的求和来计算期望和方差：每一次试验为期望贡献 $p$⁠，为方差贡献 $p(1 - p)$⁠。对于 $n$ 次试验，就得到简单的公式。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 二项分布的特征数</div>
+                <div class="b-text">
+                    <p>$\mu = E(X) = n \cdot p$ &nbsp; · &nbsp; $D(X) = n \cdot p \cdot (1 - p)$ &nbsp; · &nbsp; $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$</p>
+                    <p>直方图在 $\mu$ 处或 $\mu$ 附近取得最大值。$n$ 越大，直方图越宽越平，但相对于 $n$ 来说越来越窄。$p = 0.5$ 时它是对称的，$p$ 较小时右偏，$p$ 较大时左偏。</p>
+                    <p>经验法则：若 $\sigma > 3$⁠，则约 68% 的取值落在区间 $[\mu - \sigma, \mu + \sigma]$ 内。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>根号 n 法则：</b>试验次数变为原来的四倍，$\sigma$ 变为原来的两倍，而<b>相对</b>离散程度 $\tfrac{\sigma}{n}$ 则减半。</p>
+            <p class="b-note"><b>在上面的互动工具中</b>，虚线表示 $\mu - \sigma$ 和 $\mu + \sigma$⁠。改变 $n$ 并观察。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 掷 60 次骰子</div>
+            <div class="b-text"><p>$X$⁠：掷 60 次骰子时 6 点出现的次数。计算 $\mu$ 和 $\sigma$⁠。</p></div>
+            <div class="b-sol"><p>解：$\mu = 60 \times \tfrac16 = 10$⁠，$\sigma = \sqrt{60 \times \tfrac16 \times \tfrac56} = \sqrt{8.33} \approx 2.89$⁠。大约 7 到 13 次的结果完全正常。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 掷 100 次硬币</div>
+            <div class="b-text"><p>$X$⁠：掷 100 次硬币时正面朝上的次数。计算 $\mu$⁠、$\sigma$ 和 $P(45 \le X \le 55)$⁠。</p></div>
+            <div class="b-sol"><p>解：$\mu = 50$⁠，$\sigma = \sqrt{25} = 5$⁠，$P(45 \le X \le 55) \approx 0.729$⁠。这与经验法则吻合得很好。</p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">二项分布从天而降</span></span></a>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>在下列情况下计算 $\mu$ 和 $\sigma$⁠：a) $n = 50$⁠，$p = 0.1$ &nbsp; b) $n = 20$⁠，$p = 0.3$ &nbsp; c) $n = 400$⁠，$p = 0.5$⁠。</p></div>
+            <div class="b-sol"><p>a) $5$⁠；$\sqrt{4.5} \approx 2.12$ &nbsp; b) $6$⁠；$\sqrt{4.2} \approx 2.05$ &nbsp; c) $200$⁠；$10$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>在互动工具中设置 $n = 20$⁠，比较 $p = 0.1$⁠、$p = 0.5$ 和 $p = 0.9$ 时的直方图。描述它们的位置和形状。</p></div>
+            <div class="b-sol"><p>$p = 0.1$⁠：最大值在 2 处，右偏。$p = 0.5$⁠：关于 10 对称。$p = 0.9$⁠：是 $p = 0.1$ 时的镜像，最大值在 18 处，左偏。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一枚硬币据说是均匀的。掷 100 次，正面朝上 62 次。这还在区间 $[\mu - 2\sigma, \mu + 2\sigma]$ 内吗？你能得出什么结论？</p></div>
+            <div class="b-sol"><p>$[50 - 10, 50 + 10] = [40, 60]$⁠。62 在区间之外。对于一枚均匀的硬币来说这很不寻常，应该进一步检验这枚硬币。但仅凭这一点还不能证明什么。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>当 $n$ 固定时，$p$ 为多少时方差 $n \cdot p \cdot (1 - p)$ 最大？不用求导，说明理由。</p></div>
+            <div class="b-sol"><p>$p(1 - p) = p - p^2$ 的图象是开口向下的抛物线，零点为 0 和 1，顶点在 $p = 0.5$ 处。此时不确定性最大。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="12" data-ph="μ ="><p class="b-q-text">$n = 40$⁠，$p = 0.3$⁠。$\mu$ 是多少？</p><div class="b-sol"><p>$40 \times 0.3 = 12$</p></div></div>
+        <div class="b-q" data-ans="3" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">$n = 100$⁠，$p = 0.1$⁠。$\sigma$ 是多少？</p><div class="b-sol"><p>$\sqrt{100 \times 0.1 \times 0.9} = \sqrt9 = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$n = 30$⁠，$p = 0.5$ 时的直方图是什么样的？</p>
+            <div class="b-mc"><button>关于 15 对称</button><button>右偏</button><button>左偏</button></div>
+            <div class="b-sol"><p>当 $p = 0.5$ 时，$P(X = k) = P(X = 30 - k)$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>一名篮球运动员罚球的命中率为 70%。他罚球 10 次。预计命中几次？他全部命中的概率是多少？</p></div>
+            <div class="b-sol"><p>$\mu = 7$⁠；$0.7^{10} \approx 0.028$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>调查 15 个人，已知总人口中有 40% 的人知道某种产品。计算 $P(X = 6)$⁠、$P(X \le 4)$ 和 $P(X \ge 9)$⁠。</p></div>
+            <div class="b-sol"><p>$0.207$⁠；$0.217$⁠；$0.095$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与第 1.2 章联系：</b>在猜题测验中，每答对一题得 1 分，每答错一题扣 $\tfrac13$ 分。靠猜答题，预计得分是多少？</p></div>
+            <div class="b-sol"><p>每道题：$1 \times 0.25 - \tfrac13 \times 0.75 = 0$⁠。平均来说，猜题毫无收益，正是为此才设置了扣分。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>某航空公司的航班有 100 个座位，预计订票乘客中有 95% 会到场。它希望座位不够的航班至多占 5%。最多可以售出多少张机票？用互动工具求解。</p></div>
+            <div class="b-sol"><p>售出 102 张时：$P(X > 100) \approx 0.034$⁠，售出 103 张时已达 $\approx 0.106$⁠。<span class="b-res">答：至多售出 102 张机票。</span></p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：高尔顿板" data-toc-k="X" data-toc-short="高尔顿板">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">看得见、摸得着的二项分布</span></div>
+    <h2>高尔顿板</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>英国博物学家弗朗西斯·高尔顿（Francis Galton）制作了一块钉有许多排钉子的木板。从上方落下的小球在每个钉子处随机地向左或向右弹开，最后落入下方的格子里，每次都会形成同样的钟形。</p>
+            <p>用二项分布来解释：如果有 $n$ 排钉子，那么每个小球的下落就是一个 $n$ 重伯努利试验，$p = 0.5$⁠，“向右”算作成功。到达第 $k$ 号格子的路径有 $\mathrm{C}_{n}^{k}$ 条。有 10 排钉子时，约有 $\mathrm{C}_{10}^{5} \cdot 0.5^{10} \approx 24.6\%$ 的小球落在中间的格子里，而最外侧的两个格子各自只接住将近 0.1% 的小球。</p>
+            <p>高尔顿把他的板称为“Quincunx”（梅花形排列），并用它来解释为什么自然界中的许多特征都有相似的分布。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>资料来源：</b>Francis Galton: Natural Inheritance. Macmillan, London 1889.</p></aside>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">高尔顿板</span><span class="b-lab-what">让小球落下并计数</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>n 重伯努利试验</h4><p>$n$ 次相互独立的重复试验，每次成功的概率都是 $p$⁠。</p></div>
+        <div><p>掷 20 次骰子，成功：6 点</p></div></div>
+    <div class="b-rueck"><div><h4>组合数</h4><p>$\mathrm{C}_{n}^{k} = \dfrac{n!}{k!\,(n - k)!}$⁠：恰好有 $k$ 次成功的路径条数。</p></div>
+        <div><p>$\mathrm{C}_{5}^{2} = 10$ · $\mathrm{C}_{49}^{6} = 13\,983\,816$</p></div></div>
+    <div class="b-rueck"><div><h4>伯努利公式</h4><p>$P(X = k) = \mathrm{C}_{n}^{k}\, p^k\, (1 - p)^{n - k}$</p></div>
+        <div><p>猜题测验：$P(X = 3) \approx 0.250$</p></div></div>
+    <div class="b-rueck"><div><h4>累积概率</h4><p>$P(X \ge k) = 1 - P(X \le k - 1)$ · $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$</p></div>
+        <div><p>一批货物：$P(X \le 2) \approx 0.922$</p></div></div>
+    <div class="b-rueck"><div><h4>特征数</h4><p>$\mu = np$⁠，$\sigma = \sqrt{np(1 - p)}$</p></div>
+        <div><p>掷 60 次骰子：$\mu = 10$⁠，$\sigma \approx 2.89$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="10" data-ph="数"><p class="b-q-text">计算 $\mathrm{C}_{5}^{3}$⁠。</p><div class="b-sol"><p>$\mathrm{C}_{5}^{3} = \mathrm{C}_{5}^{2} = 10$</p></div></div>
+            <div class="b-q" data-ans="0,2734" data-tol="0.0005" data-ph="P ="><p class="b-q-text">把一枚硬币掷 8 次，恰好 4 次正面朝上的概率是多少？</p><div class="b-sol"><p>$70 \times 0.5^8 = \tfrac{70}{256} \approx 0.2734$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="μ ="><p class="b-q-text">$n = 60$⁠，$p = 0.25$⁠。期望是多少？</p><div class="b-sol"><p>$60 \times 0.25 = 15$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="0,0781" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 10$⁠，$p = 0.25$⁠。$P(X \ge 5)$ 是多少？</p><div class="b-sol"><p>$1 - P(X \le 4) \approx 0.078$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">下列哪种情形<b>不是</b> n 重伯努利试验？</p>
+                <div class="b-mc"><button>把一枚硬币掷 10 次</button><button>从一副扑克牌中不放回地抽 3 张，成功：抽到 A</button><button>掷 20 次骰子，成功：偶数点</button></div>
+                <div class="b-sol"><p>不放回时，每抽一次 $p$ 都会改变。</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="σ ="><p class="b-q-text">$n = 64$⁠，$p = 0.5$⁠。$\sigma$ 是多少？</p><div class="b-sol"><p>$\sqrt{64 \times 0.25} = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-bernoulli.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">n 重伯努利试验</span><span class="b-lab-what">伯努利公式、累积概率</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-kombination-variation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">排列组合</span><span class="b-lab-what">阶乘与组合数</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Berufliches Gymnasium 12 年级 · 学习领域 1，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+</body>
+</html>
