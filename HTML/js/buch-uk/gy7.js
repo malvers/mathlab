@@ -137,6 +137,17 @@ window.BuchUK && BuchUK.add('gy7', {
             'Кругова діаграма тут не підходить: вона показує частки цілого. Висоти за окремі тижні разом не утворюють змістовного цілого.',
         'Das Liniendiagramm passt: Es zeigt, wie sich ein Wert im Lauf der Zeit verändert.': 'Лінійна діаграма підходить: вона показує, як величина змінюється з часом.',
         // book uk-9 mathegy7-uk:
+        // dreieckkreise7 (Umkreis = описане коло, Inkreis = вписане коло; the centres keep the widget's U and I, the radii r and ρ, as uk-8;
+        // the sentences with the coloured lines and the aria label "Kreis" of the switch are rules)
+        'Umkreis': 'Описане коло', 'Inkreis': 'Вписане коло', 'Dreieck mit Umkreis': 'Трикутник з описаним колом', 'Dreieck mit Inkreis': 'Трикутник із вписаним колом',
+        'Zieh an den Ecken. In der Nähe von $90^\\circ$ rastet der Winkel an der gezogenen Ecke als rechter Winkel ein.':
+            'Пересувай вершини. Поблизу $90^\\circ$ кут при вершині, яку ти пересуваєш, фіксується як прямий.',
+        'Das Dreieck ist <b>rechtwinklig</b>: $U$ liegt genau in der Mitte der längsten Seite. Das ist der Satz des Thales von der anderen Seite gesehen.':
+            'Трикутник <b>прямокутний</b>: $U$ лежить точно на середині найдовшої сторони. Це теорема Фалеса, побачена з іншого боку.',
+        'Das Dreieck ist <b>stumpfwinklig</b>: $U$ liegt <b>außerhalb</b> des Dreiecks.': 'Трикутник <b>тупокутний</b>: $U$ лежить <b>поза</b> трикутником.',
+        'Das Dreieck ist <b>spitzwinklig</b>: $U$ liegt <b>innerhalb</b> des Dreiecks.': 'Трикутник <b>гострокутний</b>: $U$ лежить <b>усередині</b> трикутника.',
+        'Der Inkreis berührt jede Seite. $I$ liegt immer innerhalb des Dreiecks.': 'Вписане коло дотикається до кожної сторони. $I$ завжди лежить усередині трикутника.',
+        'Die drei Ecken liegen fast auf einer Geraden. Zieh eine Ecke weiter weg.': 'Три вершини лежать майже на одній прямій. Відсунь одну вершину далі.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
@@ -358,5 +369,11 @@ window.BuchUK && BuchUK.add('gy7', {
             (u === 'Antworten' ? BuchUK.plural(n, 'відповідь', 'відповіді', 'відповідей') : BuchUK.plural(n, 'голос', 'голоси', 'голосів')) +
             ' = 100 % = 360°. На круговій діаграмі 1 % відповідає рівно 3,6°.'],
         // book uk-9 mathegy7-uk:
+        // dreieckkreise7: the aria label of the switch, the sentences with the coloured lines
+        [/^Kreis$/, 'Коло'],
+        [/Die drei (<span class="g-cy">)(?:Mittelsenkrechten|\u0003\d+\u0004)(<\/span>) schneiden sich in einem Punkt \$U\$\. Er ist von allen drei Ecken gleich weit entfernt:/g,
+            'Три $1серединні перпендикуляри$2 перетинаються в одній точці $$U$$. Вона рівновіддалена від усіх трьох вершин:'],
+        [/Die drei (<span class="g-cy">)(?:Winkelhalbierenden|\u0003\d+\u0004)(<\/span>) schneiden sich in einem Punkt \$I\$\. Er hat von allen drei <b>Seiten<\/b> denselben Abstand:/g,
+            'Три $1бісектриси$2 перетинаються в одній точці $$I$$. Вона віддалена від усіх трьох <b>сторін</b> на ту саму відстань:'],
     ]
 });
