@@ -65,6 +65,11 @@ window.BuchUK && BuchUK.add('funktionen', {
         'Scheitelpunktform: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$': 'Запис через вершину: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$',
         'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'Максимум: квадрат зі стороною $6\\,\\text{см}$, $A = 36\\,\\text{см}^2$.',
         'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'Який прямокутник із периметром $24\\,\\text{см}$ має найбільшу площу?',
+        // wachstum (linear / exponentiell = лінійне / показникове зростання; the time units with plurals by the rules below)
+        'Sparen': 'Заощадження', 'Kernzerfall': 'Радіоактивний розпад', 'Eigene Werte': 'Власні значення',
+        'Startwert $a$': 'Початкове значення $a$', 'linear: Änderung $m$ pro Schritt': 'лінійно: зміна $m$ за крок', 'exponentiell: Faktor $q$': 'показниково: множник $q$',
+        'Zeitraum': 'Проміжок часу', 'Lineares und exponentielles Wachstum': 'Лінійне й показникове зростання',
+        'linear': 'лінійно', 'exponentiell': 'показниково', 'linear:': 'лінійно:', 'exponentiell:': 'показниково:',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -123,6 +128,13 @@ window.BuchUK && BuchUK.add('funktionen', {
         // extremwert: the aria-labels of the two pictures
         ['Rechteckiges Gehege an einer Mauer mit 40 m Zaun', 'Прямокутний загін біля стіни з 40 м паркану'],
         ['Rechteck mit festem Umfang 24 cm', 'Прямокутник зі сталим периметром 24 см'],
+        // wachstum: the two models of the examples and the sentences under the graph
+        ['einfache Zinsen (30 € pro Jahr)', 'прості відсотки (30 € на рік)'], ['Zinseszins (3 % pro Jahr)', 'складні відсотки (3 % на рік)'],
+        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'лінійно: щодня на 6,25 відсоткового пункту менше'], ['Jod-131: Halbwertszeit 8 Tage', 'йод-131: період напіврозпаду 8 днів'],
+        ['$ — in jedem Schritt ', '$ — на кожному кроці '], ['geht <b>gleich viel</b> weg', 'віднімається <b>та сама величина</b>'],
+        ['kommt <b>gleich viel</b> hinzu.', 'додається <b>та сама величина</b>.'],
+        ['$ — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', '$ — на кожному кроці множимо на <b>той самий множник</b>'],
+        [', das sind ', ', це '], [' % pro Schritt. ', ' % за крок. '], ['Verdopplungszeit: $', 'Час подвоєння: $'], ['Halbwertszeit: $', 'Період напіврозпаду: $'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -172,6 +184,13 @@ window.BuchUK && BuchUK.add('funktionen', {
         // extremwert: "Jetzt: A(6) = 6 · 28 = 168 m²" and the slider value "6 m" with Cyrillic units
         [/Jetzt: \$A\(([^$]*)\\,\\text\{(c?m)\}\^2\$/g, (m, t, u) => 'Зараз: $A(' + t + '\\,\\text{' + (u === 'cm' ? 'см' : 'м') + '}^2$'],
         [/(^|>)(\d+(?:,\d+)?) (c?m)(?=$|<)/g, (m, a, n, u) => a + n + ' ' + (u === 'cm' ? 'см' : 'м')],
+        // wachstum: years, days and steps after a number with the Ukrainian plural (slider value, "Nach $16$ Tagen wäre alles verbraucht.", "Halbwertszeit: $8$ Tage.")
+        [/\. Nach \$([^$]*)\$ (Jahre|Tage|Schritte)n wäre alles verbraucht\./g, (m, v, u) => '. Через $' + v + '$ ' +
+            { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років', 'року'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів', 'дня'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків', 'кроку') }[u] + ' усе було б вичерпано.'],
+        [/(: \$([^$]*)\$ )(Jahre|Tage|Schritte)\./g, (m, a, v, u) => a +
+            { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років', 'року'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів', 'дня'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків', 'кроку') }[u] + '.'],
+        [/(^|>)(\d+) (Jahre|Tage|Schritte)(?=$|<)/g, (m, a, v, u) => a + v + ' ' +
+            { Jahre: BuchUK.plural(v.replace(/[{}]/g, ''), 'рік', 'роки', 'років'), Tage: BuchUK.plural(v.replace(/[{}]/g, ''), 'день', 'дні', 'днів'), Schritte: BuchUK.plural(v.replace(/[{}]/g, ''), 'крок', 'кроки', 'кроків') }[u]],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
