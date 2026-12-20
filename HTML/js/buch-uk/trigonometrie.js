@@ -15,6 +15,24 @@
 window.BuchUK && BuchUK.add('trigonometrie', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs trigonometrie/*)
+        // Geo (the canvas of the triangle widgets)
+        'Geometrische Figur': 'Геометрична фігура', 'Dreieck': 'Трикутник',
+        // messkurve (MESS): the four measurements and their axes; Mittellage = середня лінія (as the sinus widget writes it)
+        'Ebbe und Flut': 'Приплив і відплив', 'Riesenrad': 'Колесо огляду', 'EKG': 'ЕКГ', 'Sonnenflecken': 'Сонячні плями',
+        't in h': 't, год', 't in min': 't, хв', 't in s': 't, с', 'Jahr': 'Рік', 'Jahre': 'Роки',
+        'Wasserstand in m': 'Рівень води, м', 'Höhe in m': 'Висота, м', 'Spannung in mV': 'Напруга, мВ', 'Fleckenzahl': 'Кількість плям',
+        'Wasserstand an einem Pegel an der Nordsee, bezogen auf das mittlere Niveau (vereinfachte Werte).':
+            'Рівень води на водомірному посту Північного моря відносно середнього рівня (спрощені значення).',
+        'Höhe einer Gondel über dem Boden: Das Rad hat 50 m Durchmesser, die Achse liegt 27 m hoch, eine Umdrehung dauert 20 Minuten.':
+            'Висота кабінки над землею: діаметр колеса 50 м, вісь розташована на висоті 27 м, один оберт триває 20 хвилин.',
+        'Ein Elektrokardiogramm zeichnet die elektrische Spannung am Herzen auf (vereinfachte Kurve). Periodisch, aber keine Sinuskurve.':
+            'Електрокардіограма записує електричну напругу серця (спрощена крива). Вона періодична, але це не синусоїда.',
+        'Monatsmittel der Sonnenflecken als geglättetes Modell mit dem Zyklus von etwa 11 Jahren (vereinfachte Werte, nicht die Messreihe).':
+            'Середня місячна кількість сонячних плям як згладжена модель із циклом приблизно 11 років (спрощені значення, а не справжній ряд вимірювань).',
+        // dreieckloeser (CASES): the Ukrainian cases ССС, СКС, КСК, ССК (gy6 of uk-2) and the sliders ('Winkel $\\alpha$' is in geometrie)
+        'SSS': 'ССС', 'SWS': 'СКС', 'WSW': 'КСК', 'SSW': 'ССК',
+        'Seite $a$': 'Сторона $a$', 'Seite $b$': 'Сторона $b$', 'Seite $c$': 'Сторона $c$', 'Winkel $\\beta$': 'Кут $\\beta$',
+        'Winkel $\\alpha$ (gegenüber von $a$)': 'Кут $\\alpha$ (навпроти $a$)',
         // book uk-5 mathe9-uk:
         // pyramidekegel (Seitenhöhe = апофема, Seitenkante = бічне ребро, Mantellinie = твірна s as the widget writes it,
         // Öffnungswinkel = кут розхилу конуса; 'Quadratische Pyramide', 'Körper', 'Grundkante $a$', 'Höhe $h$' as in gy7)
@@ -30,6 +48,10 @@ window.BuchUK && BuchUK.add('trigonometrie', {
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs trigonometrie/*)
+        // dreieckloeser (CASES): what is given, after "Дано: "
+        ['drei Seiten', 'три сторони'], ['zwei Seiten und der eingeschlossene Winkel', 'дві сторони й кут між ними'],
+        ['eine Seite und die beiden anliegenden Winkel', 'сторона й два прилеглі до неї кути'],
+        ['zwei Seiten und ein Winkel, der einer der Seiten gegenüberliegt', 'дві сторони й кут, що лежить навпроти однієї з них'],
         // book uk-5 mathe9-uk:
         // pyramidekegel
         ['Seitenhöhe $h_s = \\sqrt{h^2', 'Апофема $h_s = \\sqrt{h^2'], ['Neigungswinkel der Seitenfläche: $', 'Кут нахилу бічної грані: $'],
@@ -46,6 +68,9 @@ window.BuchUK && BuchUK.add('trigonometrie', {
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs trigonometrie/*)
+        // messkurve: the unit after the distance of the markers (MESS: h, min, s, Jahre; two decimals → року) and after the amplitude (m, mV)
+        [/\$ (h|min|s|Jahre)<\/b>/g, (m, u) => '$ ' + ({ h: 'год', min: 'хв', s: 'с', Jahre: 'року' })[u] + '</b>'],
+        [/\$ (m|mV)<\/p>/g, (m, u) => '$ ' + ({ m: 'м', mV: 'мВ' })[u] + '</p>'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
