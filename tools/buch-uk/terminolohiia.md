@@ -677,3 +677,63 @@ Book uk-8 (GY 6, 20.12.2026). Keeps every decision of uk-1, uk-2 and uk-7 above;
 | zusammengesetzte Zahl, Primfaktorzerlegung, Faktorbaum | складене число, розкладання на прості множники, дерево множників |
 | ggT, kgV, euklidischer Algorithmus | НСД, НСК, алгоритм Евкліда |
 | vollkommene / befreundete Zahlen, Mersenne-Zahlen | досконалі / дружні числа, числа Мерсенна |
+
+## uk-12 mathegy10-uk
+
+Book uk-12 (GY 10, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6 and uk-7/uk-8 above; what Gymnasium 10 added:
+
+- **Start page:** GY 10 ≈ 10 клас; after it two upper grades (11, 12) towards the Abitur, «як профільна старша школа (ліцей)»; chips
+  «13 РОЗДІЛІВ», «112 ГОДИН»; the Wahlbereich is «В» (wb), its band «БЛОК ЗА ВИБОРОМ». Round 2 / LE bands «mit Hilfsmitteln» =
+  «З ЦИФРОВИМИ ЗАСОБАМИ» (terminology table), «ohne Hilfsmittel» = «БЕЗ КАЛЬКУЛЯТОРА»; GTR = графічний калькулятор (GTR named once in lb1-1),
+  CAS = система комп’ютерної алгебри (CAS).
+- **Growth (lb1-1):** as uk-6: Bestand = величина, Schranke = межа $S$, Anfangswert = початкове значення, Wachstumsfaktor = множник зростання;
+  rekursiv / explizit = рекурентно / явно; beschränktes / logistisches Wachstum = обмежене / логістичне зростання; Regression = регресія,
+  Bestimmtheitsmaß = коефіцієнт детермінації; Verdopplungszeit = час подвоєння $T_D$, Halbwertszeit = період напіврозпаду $T_H$ (letters kept).
+- **Sine (lb1-2):** Mittellage = середня лінія, Gradmaß / Bogenmaß = градусна / радіанна міра, Frequenz = частота (Гц), gedämpfte Schwingung =
+  загасаючі коливання; Riesenrad = оглядове колесо (кабінка), Ebbe / Flut, Hoch- / Niedrigwasser = відплив / приплив, повна / мала вода.
+- **Random variables (lb2-1, lb2-2):** Pfadregeln = правила для гілок (правило множення уздовж гілки, правило додавання гілок, as the stochastik
+  widgets say «1-ше / 2-ге правило»), Treffer / Niete = успіх / невдача (the Bernoulli tree letters T/N → У/Н by a rule), $\binom{n}{k}$ = $C_n^k$ in
+  the text and in bernoulli-baum (rule); Stabdiagramm = стовпчаста діаграма; «genau / mindestens / höchstens» = «рівно / щонайменше / щонайбільше»,
+  «mindestens einer» = «хоча б один»; Erwartungswert $M(X)$, Varianz $D(X)$ (German $E(X)$, $V(X)$ named once in lb2-2, the widgets by rules), as uk-6.
+  Wappen / Zahl = герб Г / число Ч; Tombola = благодійна лотерея; zufallsgroesse: «Würfel» on its seg button by a rule (cube vs die).
+- **Triangles (lb3-1, lb3-2):** area $S$ (German $A$ named once), the cases КСК, ССК, СКС, ССС, СКК, ККК (German WSW … named once in the Merke of lb3-1);
+  Lösungsplan = план розв’язування, Vermessung = вимірювання на місцевості, Standlinie = базис; solids as uk-5: апофема $h_s$, бічне ребро / твірна $s$,
+  $S_\text{біч}$, $S_\text{осн}$ (German $G$, $M$ named once in lb3-2), Öffnungswinkel = кут розхилу.
+- **Inverse, logarithm (lb4-1, lb4-2):** umkehrbar = оборотна, Umkehrfunktion = обернена функція, Winkelhalbierende $y = x$ = бісектриса $y = x$;
+  Logarithmengesetze = властивості логарифмів, Basiswechsel = перехід до іншої основи, Zehnerlogarithmus = десятковий логарифм, natürlicher Logarithmus
+  = натуральний логарифм, eulersche Zahl = число Ейлера; Exponentialgleichung = показникове рівняння, logarithmieren = логарифмувати; Rechenschieber =
+  логарифмічна лінійка (Zunge = движок, Läufer = бігунок); $D(f)$, $E(f)$ for $D$, $W$.
+- **Composition, tangent (lb4-3):** Verknüpfen = дії з функціями, Verketten = складена функція (композиція), innere / äußere Funktion = внутрішня /
+  зовнішня функція; Polstelle = точка розриву (as uk-6); Steigung of a road = ухил (у відсотках), Steigungswinkel = кут нахилу; the slope of a line is
+  $k$ with $\tan\alpha = k$ (German $m$ named once); the hero graph label «tg».
+- **Overview (lb4-4):** Funktionsklassen as the exponential uk0 helpers: ціла раціональна, дробово-раціональна, функція з коренем, показникова,
+  логарифмічна, тригонометрична; Steckbrief = «паспорт» функції (German word named once); Grundfunktion = основна функція; skizzieren = будувати ескіз.
+- **Sequences (lb4-5):** Folge = послідовність, Glied = член, arithmetische / geometrische Folge = арифметична / геометрична прогресія, monoton
+  steigend = зростаюча, beschränkt = обмежена, Grenzwert = границя, konvergent / divergent = збіжна / розбіжна, Nullfolge = нескінченно мала
+  послідовність, Schlauch (ε-Streifen) = смуга, Parameterdarstellung = параметричне задання; set of indices $\{1; 2; 3; \ldots\}$.
+- **Interest (lb5):** Zinsrechnung = відсотки за вкладами й кредитами, einfache Zinsen / Zinseszins = прості / складні відсотки, Zinsfaktor = множник $q$,
+  Laufzeit = строк, Tilgungsplan = графік погашення, Ratentilgung = диференційоване погашення, Annuität(entilgung) = ануїтет (ануїтетне погашення),
+  Restschuld = залишок боргу, Barwert = теперішня вартість, Dispo = овердрафт (German word named once), Faustregel 72 = правило 72; spreadsheet
+  function RMZ = ПЛТ (named once).
+- **Complex numbers (wb):** imaginäre Einheit = уявна одиниця $\mathrm{i}$, Realteil / Imaginärteil = дійсна / уявна частина ($\mathrm{Re}$, $\mathrm{Im}$
+  kept), konjugiert = спряжене, Gaußsche Zahlenebene = комплексна площина (площина Гаусса), Betrag = модуль, Argument = аргумент; the discriminant
+  stays the German $D = (p/2)^2 - q$ (the widget quadkomplex writes it), «$b^2 - 4ac = 4D$» said once in the Merke, as uk-5.
+
+| German | Ukrainian |
+|---|---|
+| Messreihe, Messpunkte | ряд вимірювань, точки вимірювань |
+| Gerücht, Seerose, Schachbrett | чутка, латаття, шахова дошка |
+| Gezeitenkalender, Pegel | календар припливів, водомірний пост |
+| Glücksspiel, Einsatz, Auszahlung, Gewinn | азартна гра, ставка, виплата, виграш |
+| Lostrommel, Los, Niete | лотерейний барабан, квиток, квиток без виграшу |
+| Leuchtturm, anpeilen | маяк, візувати |
+| Höhenwinkel, Augenhöhe | кут піднесення, висота очей |
+| Dezibel, Schallpegel, Richterskala, Magnitude | децибел (дБ), рівень звуку, шкала Ріхтера, магнітуда |
+| Radiokarbonmethode | радіовуглецевий метод |
+| Mehrwertsteuer, Rabatt | податок на додану вартість, знижка |
+| Steckbrief, Funktionsklasse | «паспорт» функції, клас функцій |
+| Streichholz, Kreisteilung | сірник, поділ кола |
+| Heron-Verfahren | метод Герона |
+| Ratenkauf, Monatsrate | купівля в розстрочку, щомісячний внесок |
+| Inflation | інфляція |
+| Zahlbereichserweiterung | розширення числової множини |
