@@ -53,6 +53,11 @@ window.BuchUK && BuchUK.add('os9', {
         'Silo aus einem Zylinder mit einer Halbkugel als Dach': 'Силос із циліндра з півкулею як дахом',
         'Zur Oberfläche gehören nur die Außenflächen: Der Deckkreis des Zylinders liegt innen und zählt nicht mit.':
             'До площі поверхні належать лише зовнішні поверхні: верхня основа циліндра лежить усередині й не враховується.',
+        // parabelos9 (Normalparabel = парабола y = x², Scheitelpunkt S = вершина S; the sliders keep d, e and p, q as the German
+        // book writes the forms y = (x + d)² + e and y = x² + px + q, «зведений вигляд»)
+        'Form': 'Вигляд', 'Graph einer quadratischen Funktion mit Scheitelpunkt': 'Графік квадратичної функції з вершиною',
+        'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung $c$': 'Зсув $c$',
+        '$d$ (nach links, wenn positiv)': '$d$ (ліворуч, якщо додатне)', '$e$ (nach oben, wenn positiv)': '$e$ (угору, якщо додатне)',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -79,6 +84,12 @@ window.BuchUK && BuchUK.add('os9', {
         // turmos9
         ['V_Z = \\pi r^2 h', 'V_\\text{ц} = \\pi r^2 h'], ['V_K = \\tfrac{1}{3}', 'V_\\text{к} = \\tfrac{1}{3}'], ['V_H = \\tfrac{2}{3}', 'V_\\text{пк} = \\tfrac{2}{3}'],
         ['A_G + 2\\pi r h', 'S_\\text{осн} + 2\\pi r h'],
+        // parabelos9
+        ['Quadratische Ergänzung: $', 'Виділення повного квадрата: $'],
+        ['$: Für $a = 0$ ist der Graph keine Parabel mehr, sondern eine waagerechte Gerade.', '$: при $a = 0$ графік уже не парабола, а горизонтальна пряма.'],
+        ['$ · Scheitelpunkt $S(', '$ · вершина $S('], [')$ (weiß)', ')$ (біла точка)'],
+        ['Nullstellen (türkis): ', 'Нулі функції (бірюзові точки): '], ['genau eine, $x_0 = ', 'рівно один, $x_0 = '],
+        ['keine, die Parabel trifft die x-Achse nicht', 'немає, парабола не перетинає вісь x'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -94,5 +105,13 @@ window.BuchUK && BuchUK.add('os9', {
         [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Поперечний переріз двосхилого даху з нахилом $1°'],
         // turmos9: the bold sums of the table (a word cannot start with <b>)
         [/<td><b>(Volumen|Oberfläche)<\/b><\/td>/g, (m, w) => '<td><b>' + (w === 'Volumen' ? 'Об’єм' : 'Площа поверхні') + '</b></td>'],
+        // parabelos9: opening and width, minimum or maximum, the range and the monotony in Ukrainian word order
+        [/Die Parabel ist nach (oben|unten) geöffnet und (so weit wie die Normalparabel|enger als die Normalparabel \(gestreckt\)|weiter als die Normalparabel \(gestaucht\))\. Der Scheitelpunkt ist ein <b>(Minimum|Maximum)<\/b>\./,
+            (m, o, f, x) => 'Вітки параболи напрямлені ' + (o === 'oben' ? 'вгору' : 'вниз') + ', і вона ' +
+                (f[0] === 's' ? 'така сама завширшки, як парабола $y = x^2$' : f[0] === 'e' ? 'вужча за параболу $y = x^2$ (розтягнута)' : 'ширша за параболу $y = x^2$ (стиснута)') +
+                '. Вершина — точка <b>' + (x === 'Minimum' ? 'мінімуму' : 'максимуму') + '</b>.'],
+        [/Wertebereich: \$y (\\geq|\\leq) ([^$]*)\$\. (Fallend|Steigend) für \$x &lt; ([^$]*)\$, (?:steigend|fallend) für \$x &gt; ([^$]*)\$\./,
+            (m, rel, v, d, x1, x2) => 'Множина значень: $y ' + rel + ' ' + v + '$. Функція ' + (d === 'Fallend' ? 'спадає' : 'зростає') + ' при $x &lt; ' + x1 + '$ і ' +
+                (d === 'Fallend' ? 'зростає' : 'спадає') + ' при $x &gt; ' + x2 + '$.'],
     ]
 });
