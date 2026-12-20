@@ -225,3 +225,14 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Rabatt | знижка |
 | ct (Cent) | цент (written out: 3 центи, 25 центів) |
 | Ausblick auf Klasse 6 (link to mathe6) | ПОГЛЯД УПЕРЕД: 6 КЛАС (link to ../mathe6-uk/) |
+| Durchschnitt, Notendurchschnitt, Mittelwert | середнє арифметичне, середня оцінка, середнє (German grades 1 = best … 6 explained once) |
+| vervielfachen, teilen (Dezimalzahlen) | множити, ділити (на 10, 100, 1000; на одноцифрове число) |
+| Das Komma wandert | кома переміщується (переноситься) |
+| Wechselgeld | решта |
+| Größe = Maßzahl · Einheit, umrechnen | величина = числове значення · одиниця вимірювання, переводити (в інші одиниці) |
+| Vorsätze Kilo, Dezi, Zenti, Milli | префікси кіло-, деци-, санти-, мілі- |
+| Einheitentreppe | сходинки одиниць |
+| d (Tag) as a unit | доба; symbol in widgets «доб.» (no Ukrainian unit symbol) |
+| Umrechnungszahl | «сусідні одиниці відрізняються в 100 разів» |
+| Elle, Fuß, Zoll | лікоть, фут, дюйм |
+| Lkw, Palette | вантажівка, піддон |

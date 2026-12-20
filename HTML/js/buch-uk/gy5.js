@@ -56,6 +56,24 @@ window.BuchUK && BuchUK.add('gy5', {
             'Вводь дроби на зразок 3/4 або десяткові дроби на зразок 0,7, а також числа, більші за 1, — до 3.',
         'Zahlenstrahl mit zwei Zahlen': 'Числовий промінь із двома числами',
         'Bitte zwei Zahlen zwischen 0 und 3 eingeben, zum Beispiel 3/4 oder 0,7.': 'Введи, будь ласка, два числа від 0 до 3, наприклад 3/4 або 0,7.',
+        // einheiten5: сходинки одиниць (довжина, маса, час, площа, об’єм); the unit symbols in Cyrillic are a rule
+        'Länge': 'Довжина', 'Masse': 'Маса', 'Zeit': 'Час', 'Fläche': 'Площа', 'Volumen': 'Об’єм', 'Größe': 'Величина', 'Wert': 'Значення',
+        'von Einheit': 'з одиниці', 'in Einheit': 'в одиницю', 'in': 'в',
+        'Bitte eine Zahl eingeben, zum Beispiel 3,5.': 'Введи, будь ласка, число, наприклад 3,5.',
+        'Gleiche Einheit, nichts zu tun.': 'Та сама одиниця — нічого перетворювати не треба.',
+        'Bei Flächen ist die Umrechnungszahl immer 100.': 'Для одиниць площі сусідні одиниці завжди відрізняються в 100 разів.',
+        'Bei Volumen ist die Umrechnungszahl immer 1000.': 'Для одиниць об’єму сусідні одиниці завжди відрізняються в 1000 разів.',
+        'Achtung: Bei der Zeit gibt es keine Zehnerschritte.': 'Увага: одиниці часу відрізняються не в 10 разів.',
+        // komma5: кома переміщується
+        'Neu': 'Спочатку',
+        'Beim Multiplizieren mit 10 rückt jede Ziffer eine Stelle nach links, beim Dividieren nach rechts. Man sagt kurz: Das Komma wandert.':
+            'Під час множення на 10 кожна цифра зсувається на один розряд ліворуч, під час ділення — праворуч. Коротко кажуть: кома переміщується.',
+        'nicht möglich: Die Ziffern würden aus der Tafel fallen.': 'неможливо: цифри вийшли б за межі таблиці.',
+        // mittel5: середнє арифметичне як вирівнювання
+        'Ausgleichen': 'Вирівняти', 'Neue Werte': 'Нові значення', 'Mittelwert': 'Середнє', 'Säulen mit dem Mittelwert': 'Стовпчики із середнім значенням',
+        'Zieh die Säulen höher oder niedriger. „Ausgleichen“ verteilt alles gerecht: Jede Säule bekommt gleich viel.':
+            'Тягни стовпчики вгору або вниз. «Вирівняти» розподіляє все чесно: кожен стовпчик отримує однаково.',
+        'Was über der Linie war (gestrichelt grau), füllt genau die Lücken (gelb).': 'Те, що було над лінією (сірий пунктир), точно заповнює проміжки (жовті).',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -75,6 +93,14 @@ window.BuchUK && BuchUK.add('gy5', {
         // bruchstrahl5
         ['$ und $', '$ і $'], ['. Jetzt vergleicht man nur die Zähler: ', '. Тепер порівнюємо лише чисельники: '], ['Als Dezimalzahlen: ', 'Десятковими дробами: '],
         ['. Weiter rechts auf dem Zahlenstrahl heißt größer.', '. Що правіше на числовому промені, то більше число.'],
+        // einheiten5
+        ['Rechnung: ', 'Обчислення: '],
+        ['Treppe hinunter zur kleineren Einheit: Die Maßzahl wird größer, man <b>multipliziert</b>.',
+            'Сходинками вниз до меншої одиниці: числове значення збільшується, тому <b>множимо</b>.'],
+        ['Treppe hinauf zur größeren Einheit: Die Maßzahl wird kleiner, man <b>dividiert</b>.',
+            'Сходинками вгору до більшої одиниці: числове значення зменшується, тому <b>ділимо</b>.'],
+        // mittel5
+        ['Mittelwert ', 'Середнє арифметичне '], ['Summe: ', 'Сума: '], ['Geteilt durch die Anzahl: ', 'Ділимо на кількість: '],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ],
@@ -127,9 +153,9 @@ window.BuchUK && BuchUK.add('gy5', {
             return t.replace(/(<th[^>]*>)(Mrd|HM|ZM|M|HT|ZT|T|H|Z|E)(<\/th>)/g, (m, a, k, b) => a + P[k] + b);
         }],
         [/<table class="g5-sw g5-sw-dez">([\s\S]*?)<\/table>/g, (m, body) => {
-            const P = { T: 'Т', H: 'С', Z: 'Д', E: 'О', z: 'д', h: 'с', t: 'т' };
+            const P = { ZT: 'ДТ', T: 'Т', H: 'С', Z: 'Д', E: 'О', z: 'д', h: 'с', t: 'т' };
             const n = [0, 0];
-            body = body.replace(/(<th[^>]*>)(T|H|Z|E|z|h|t)(<\/th>)/g, (x, a, k, b) => { n[/^[THZE]$/.test(k) ? 0 : 1]++; return a + P[k] + b; });
+            body = body.replace(/(<th[^>]*>)(ZT|T|H|Z|E|z|h|t)(<\/th>)/g, (x, a, k, b) => { n[/^(ZT|[THZE])$/.test(k) ? 0 : 1]++; return a + P[k] + b; });
             const g = (c, w) => c ? '<th colspan="' + c + '">' + w + '</th>' : '';
             return '<table class="g5-sw g5-sw-dez"><tr class="g5-sw-g">' + g(n[0], 'ЦІЛА ЧАСТИНА') + g(n[1], 'ПІСЛЯ КОМИ') + '</tr>' + body + '</table>';
         }],
@@ -152,6 +178,21 @@ window.BuchUK && BuchUK.add('gy5', {
         // bruchstrahl5
         [/^Zahl ([AB])$/, 'Число $1'],
         [/Auf denselben Nenner (\d+) gebracht: /, 'Зводимо до спільного знаменника $1: '],
+        // einheiten5: the units in Cyrillic (notatsiia.md) in the options, on the staircase and after the numbers of the result; the day
+        // has no Ukrainian symbol: «доб.»
+        ...(() => {
+            const U = { 'km': 'км', 'm': 'м', 'dm': 'дм', 'cm': 'см', 'mm': 'мм', 't': 'т', 'kg': 'кг', 'g': 'г', 'mg': 'мг', 'd': 'доб.', 'h': 'год', 'min': 'хв',
+                's': 'с', 'km²': 'км²', 'ha': 'га', 'a': 'а', 'm²': 'м²', 'dm²': 'дм²', 'cm²': 'см²', 'mm²': 'мм²', 'm³': 'м³', 'dm³': 'дм³', 'cm³': 'см³', 'mm³': 'мм³' };
+            const K = '(' + Object.keys(U).sort((a, b) => b.length - a.length).join('|') + ')';
+            return [
+                [new RegExp('(<option value="\\d+">)' + K + '(</option>)', 'g'), (m, a, u, b) => a + U[u] + b],
+                [/<svg[^>]*aria-label="Einheitentreppe [^"]*"[\s\S]*?<\/svg>/g, s => s.replace(new RegExp('(<text class="g-pt"[^>]*>)' + K + '(</text>)', 'g'), (m, a, u, b) => a + U[u] + b)],
+                [/^Einheitentreppe (Länge|Masse|Zeit|Fläche|Volumen)$/, (m, k) => 'Сходинки одиниць: ' +
+                    ({ 'Länge': 'довжина', 'Masse': 'маса', 'Zeit': 'час', 'Fläche': 'площа', 'Volumen': 'об’єм' })[k]],
+                [new RegExp('(<p class="g5-big">[^<$]*\\d) ' + K + '( [=≈] [^<$]*\\d) ' + K + '</p>', 'g'), (m, a, u, b, v) => a + ' ' + U[u] + b + ' ' + U[v] + '</p>'],
+            ];
+        })(),
+        // komma5: the column letters of the table (ДТ = десятки тисяч), the heads ЦІЛА ЧАСТИНА | ПІСЛЯ КОМИ come from the table rule above
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]
