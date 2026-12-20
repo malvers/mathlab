@@ -150,6 +150,8 @@ window.BuchUK && BuchUK.add('gy5', {
         // book uk-7 mathegy5-uk:
         'Titelbild: ein Quader aus Einheitswürfeln, ein Kreis mit drei Achteln, ein Winkel mit Skala, ein gespiegelter Drachen, ein Zahlenstrahl und Maya-Ziffern':
             'Обкладинка: прямокутний паралелепіпед з одиничних кубиків, круг із трьома восьмими, кут зі шкалою, відображений дельтоїд, числовий промінь і цифри майя',
+        // zahlschrift5, linien5: the label of the number slider
+        'Zahl': 'Число',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy5/*)
