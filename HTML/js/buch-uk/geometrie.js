@@ -30,6 +30,11 @@ window.BuchUK && BuchUK.add('geometrie', {
         'Winkel $\\alpha$': 'Кут $\\alpha$', 'Hypotenuse $c$': 'Гіпотенуза $c$',
         'Gegenkathete a': 'Протилежний катет a', 'Ankathete b': 'Прилеглий катет b', 'Hypotenuse c': 'Гіпотенуза c',
         'Rechtwinkliges Dreieck mit Winkel alpha': 'Прямокутний трикутник із кутом альфа',
+        // spitzkoerper (Hilfsdreieck = допоміжний трикутник; the words of gy7 / trigonometrie again, for pages without them)
+        'Kreiskegel': 'Конус', 'Seitenhöhe': 'Апофема', 'Seitenkante': 'Бічне ребро', 'Hilfsdreieck': 'Допоміжний трикутник',
+        'Quadratische Pyramide': 'Чотирикутна піраміда', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Höhe $h$': 'Висота $h$', 'Radius $r$': 'Радіус $r$',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'Об’ємний рисунок правильної чотирикутної піраміди з допоміжним трикутником',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'Об’ємний рисунок конуса з допоміжним трикутником',
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
@@ -57,6 +62,11 @@ window.BuchUK && BuchUK.add('geometrie', {
         ['\\text{Gegenkathete}', '\\text{протилежний катет}'], ['\\text{Ankathete}', '\\text{прилеглий катет}'], ['\\text{Hypotenuse}', '\\text{гіпотенуза}'],
         ['Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.',
             'Зміни $c$: трикутник стає більшим або меншим, а три відношення залишаються тими самими. Вони залежать лише від кута.'],
+        // spitzkoerper: the areas S_осн, S_біч, S_повн (German G, M, O)
+        ['$G = a^2 = ', '$S_\\text{осн} = a^2 = '], ['$M = 4 \\cdot \\tfrac12 a\\,h_s \\approx ', '$S_\\text{біч} = 4 \\cdot \\tfrac12 a\\,h_s \\approx '],
+        ['$O = G + M \\approx ', '$S_\\text{повн} = S_\\text{осн} + S_\\text{біч} \\approx '], ['$V = \\tfrac13\\,G\\,h \\approx ', '$V = \\tfrac13\\,S_\\text{осн}\\,h \\approx '],
+        ['$G = \\pi r^2 \\approx ', '$S_\\text{осн} = \\pi r^2 \\approx '], ['$M = \\pi r s \\approx ', '$S_\\text{біч} = \\pi r s \\approx '],
+        ['$O = \\pi r^2 + \\pi r s \\approx ', '$S_\\text{повн} = \\pi r^2 + \\pi r s \\approx '],
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:

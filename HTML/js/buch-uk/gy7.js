@@ -18,6 +18,20 @@ window.BuchUK && BuchUK.add('gy7', {
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // schraegbild7, faltnetz7, drittel7 for the pyramids (Schrägbild = рисунок (косокутна проєкція), Zweitafelbild = креслення у двох
+        // проєкціях, Aufriss / Grundriss = вигляд спереду / згори, Ordnungslinie = лінія зв’язку; the bodies as gy6 of uk-2)
+        'Fichtenholz': 'Ялина', 'Glas': 'Скло', 'Stahl': 'Сталь', 'Schrägbild': 'Об’ємний рисунок', 'Zweitafelbild': 'Дві проєкції', 'Wahre Länge': 'Справжня довжина',
+        'Darstellung': 'Зображення', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Kante $b$': 'Ребро $b$', 'Höhe $h$': 'Висота $h$', 'Stoff': 'Матеріал',
+        'Deckkante $b$': 'Ребро верхньої основи $b$', 'Breite $b$': 'Ширина $b$',
+        'Würfel': 'Куб', 'Quader': 'Прямокутний паралелепіпед', 'Dreiecksprisma': 'Трикутна призма', 'Sechseckprisma': 'Шестикутна призма',
+        'Quadr. Pyramide': 'Чотирикутна піраміда', 'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда',
+        'Pyramidenstumpf': 'Зрізана піраміда', 'Tetraeder': 'Тетраедр', 'Oktaeder': 'Октаедр', 'Dodekaeder': 'Додекаедр', 'Ikosaeder': 'Ікосаедр',
+        'AUFRISS': 'ВИГЛЯД СПЕРЕДУ', 'GRUNDRISS': 'ВИГЛЯД ЗГОРИ', 'Ziehen zum Drehen': 'Тягни, щоб повернути', 'Körper in 3D': 'Тіло в 3D',
+        'Falten': 'Складання', '▶ Zusammenfalten': '▶ Скласти', '◀ Auffalten': '◀ Розгорнути', 'Ein Netz faltet sich zu einem Körper': 'Розгортка складається в тіло',
+        'Zusammenschieben': 'Зсування', '▶ Zusammenschieben': '▶ Зсунути', '◀ Auseinander': '◀ Розсунути',
+        'Drei gleiche Pyramiden ergeben einen Würfel': 'Три однакові піраміди утворюють куб',
+        'Der Würfel hat die Kantenlänge $a$. Alle drei Pyramiden haben ihre Spitze in derselben Würfelecke. Jede hat ein Quadrat mit $G = a^2$ als Grundfläche und die Höhe $h = a$.':
+            'Ребро куба має довжину $a$. Усі три піраміди мають вершину в одній і тій самій вершині куба. Основа кожної — квадрат площею $S_\\text{осн} = a^2$, а висота $h = a$.',
         // book uk-9 mathegy7-uk:
     },
     phrase: [
@@ -25,6 +39,27 @@ window.BuchUK && BuchUK.add('gy7', {
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // schraegbild7 (the areas S_осн, S_біч, S_повн and the density ρ as in the Ukrainian pages, German G, M, O, ϱ)
+        [' · Ecken $', ' · вершини $'], ['$ · Kanten $', '$ · ребра $'], ['$ · Flächen $', '$ · грані $'], ['Ecken $e = ', 'Вершини $e = '],
+        ['<b>Schrägbild:</b> Kanten, die nach hinten gehen, zeichnest du unter $45^\\circ$ und auf die <b>Hälfte</b> verkürzt. Alle anderen Kanten haben ihre wahre Länge. Verdeckte Kanten sind gestrichelt.',
+            '<b>Об’ємний рисунок:</b> ребра, що йдуть углиб, проводь під кутом $45^\\circ$ і скорочуй <b>удвічі</b>. Усі інші ребра мають справжню довжину. Невидимі ребра — штрихові.'],
+        ["<b>Aufriss</b> (oben): der Körper von vorn. <b>Grundriss</b> (unten): von oben. Zusammengehörige Punkte liegen auf einer <b>Ordnungslinie</b> senkrecht zur Rissachse $x_{12}$. Bezeichnung: $A'$ im Grundriss, $A''$ im Aufriss.",
+            "<b>Вигляд спереду</b> (угорі): тіло спереду. <b>Вигляд згори</b> (унизу): тіло згори. Відповідні точки лежать на <b>лінії зв’язку</b>, перпендикулярній до осі проєкцій $x_{12}$. Позначення: $A'$ на вигляді згори, $A''$ на вигляді спереду."],
+        ['Die Seitenkante ', 'Бічне ребро '],
+        [" liegt schräg im Raum. In beiden Rissen erscheint sie <b>verkürzt</b>. Drehe sie im Grundriss um $S'$, bis sie parallel zur Rissachse liegt: $B_0'$. Die Ordnungslinie führt zu $B_0''$. Die Strecke ",
+            " лежить у просторі похило. На обох проєкціях воно <b>скорочене</b>. Поверни його на вигляді згори навколо $S'$, поки воно не стане паралельним осі проєкцій: $B_0'$. Лінія зв’язку веде до $B_0''$. Відрізок "],
+        [' zeigt die <b>wahre Länge</b>.', ' показує <b>справжню довжину</b>.'], ['Gemessen: $', 'Виміряно: $'],
+        ['$h_s$ ist die Höhe einer Seitenfläche, hier gemessen: $h_s \\approx ', '$h_s$ — апофема (висота бічної грані), тут виміряно: $h_s \\approx '],
+        ['$V = V_{\\text{groß}} - V_{\\text{klein}}$: Ergänze den Stumpf zur ganzen Pyramide (Höhe $', '$V = V_{\\text{вел}} - V_{\\text{мал}}$: доповни зрізану піраміду до повної (висота $'],
+        ['$ cm) und ziehe die kleine Spitze ab.', '$ см) і відніми малу піраміду біля вершини.'],
+        ['Die vier Seitenflächen sind Trapeze mit der Höhe $h_s \\approx ', 'Чотири бічні грані — трапеції з висотою $h_s \\approx '],
+        ['$G = a \\cdot b$ · $M = u \\cdot h$ · $O = 2G + M$ · $V = G \\cdot h$',
+            '$S_\\text{осн} = a \\cdot b$ · $S_\\text{біч} = P_\\text{осн} \\cdot h$ · $S_\\text{повн} = 2S_\\text{осн} + S_\\text{біч}$ · $V = S_\\text{осн} \\cdot h$'],
+        ['$M = u \\cdot h$ · $O = 2G + M$ · $V = G \\cdot h$', '$S_\\text{біч} = P_\\text{осн} \\cdot h$ · $S_\\text{повн} = 2S_\\text{осн} + S_\\text{біч}$ · $V = S_\\text{осн} \\cdot h$'],
+        ['$G \\approx ', '$S_\\text{осн} \\approx '], ['$M \\approx ', '$S_\\text{біч} \\approx '], ['$O \\approx ', '$S_\\text{повн} \\approx '], ['\\varrho', '\\rho'],
+        // drittel7
+        ['Drei gleiche Pyramiden füllen den Würfel: $3 \\cdot V_{\\text{Pyramide}} = a^3$, also ', 'Три однакові піраміди заповнюють куб: $3 \\cdot V_{\\text{піраміди}} = a^3$, отже, '],
+        ['$V_{\\text{Pyramide}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot G \\cdot h$', '$V_{\\text{піраміди}} = \\tfrac13 \\cdot a^2 \\cdot a = \\tfrac13 \\cdot S_\\text{осн} \\cdot h$'],
         // book uk-9 mathegy7-uk:
     ],
     rule: [
@@ -32,6 +67,25 @@ window.BuchUK && BuchUK.add('gy7', {
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // schraegbild7 and faltnetz7: the body in bold and in the picture's label, the material of the mass, the pyramid's formulas
+        ...(() => {
+            const B = { 'Würfel': 'Куб', 'Quader': 'Прямокутний паралелепіпед', 'Dreiecksprisma': 'Трикутна призма', 'Sechseckprisma': 'Шестикутна призма',
+                'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда', 'Pyramidenstumpf': 'Зрізана піраміда',
+                'Tetraeder': 'Тетраедр', 'Oktaeder': 'Октаедр', 'Dodekaeder': 'Додекаедр', 'Ikosaeder': 'Ікосаедр' };
+            const K = '(' + Object.keys(B).join('|') + ')';
+            const N = { 'Dreieck': ['трикутник', 'трикутники', 'трикутників'], 'Viereck': ['чотирикутник', 'чотирикутники', 'чотирикутників'],
+                'Fünfeck': ['п’ятикутник', 'п’ятикутники', 'п’ятикутників'], 'Sechseck': ['шестикутник', 'шестикутники', 'шестикутників'] };
+            return [
+                [new RegExp('<b>' + K + '</b>', 'g'), (m, k) => '<b>' + B[k] + '</b>'],
+                [new RegExp('^' + K + ' im (Schrägbild|Zweitafelbild)$'), (m, k, w) => (w === 'Schrägbild' ? 'Об’ємний рисунок: ' : 'Креслення у двох проєкціях: ') + B[k].toLowerCase()],
+                [/Masse aus (Fichtenholz|Glas|Stahl) \(\$\\varrho = /, (m, s) => 'Маса ' + ({ 'Fichtenholz': 'з ялини', 'Glas': 'зі скла', 'Stahl': 'зі сталі' })[s] + ' ($\\rho = '],
+                [/\$M = (\d) \\cdot \\tfrac12 \\cdot a \\cdot h_s\$ · \$O = G \+ M\$ · \$V = \\tfrac13 \\cdot G \\cdot h\$/,
+                    (m, n) => '$S_\\text{біч} = ' + n + ' \\cdot \\tfrac12 \\cdot a \\cdot h_s$ · $S_\\text{повн} = S_\\text{осн} + S_\\text{біч}$ · $V = \\tfrac13 \\cdot S_\\text{осн} \\cdot h$'],
+                [/(\d+) (Dreieck|Viereck|Fünfeck|Sechseck)e?(?=, |<\/p>)/g, (m, n, k) => n + ' ' + BuchUK.plural(n, ...N[k])],
+                [/Alle Flächen sind gleiche regelmäßige (Dreieck|Viereck|Fünfeck|Sechseck)e, an jeder Ecke stoßen (\d+) zusammen\./,
+                    (m, k, n) => 'Усі грані — однакові правильні ' + N[k][1] + ', у кожній вершині сходяться ' + n + ' ' + BuchUK.plural(n, 'грань', 'грані', 'граней') + '.'],
+            ];
+        })(),
         // book uk-9 mathegy7-uk:
     ]
 });
