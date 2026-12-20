@@ -128,6 +128,9 @@ window.BuchUK && BuchUK.add('gy8', {
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // titelbildgy8 (an aria label on an SVG only matches as a phrase)
+        ['Titelbild: ein Dreieck wird von einem Zentrum aus gestreckt, ein Quadrat aus a², zweimal ab und b², zwei Geraden mit ihrem Schnittpunkt und ein Baumdiagramm',
+            'Обкладинка: трикутник, збільшений гомотетією з центра, квадрат із частин a², двічі ab і b², дві прямі з точкою перетину та дерево ймовірностей'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
