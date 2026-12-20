@@ -25,6 +25,11 @@ window.BuchUK && BuchUK.add('geometrie', {
         'Rechtwinkliges Dreieck mit Quadraten über den Seiten': 'Прямокутний трикутник із квадратами на сторонах',
         'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
             'Тягни точку $C$. Вона залишається на колі з діаметром $AB$ (коло Фалеса), тому кут при вершині $C$ завжди прямий.',
+        // trigo (Gegenkathete / Ankathete = протилежний / прилеглий катет; tan is written tg by the engine and the KaTeX macro)
+        'Sinus': 'Синус', 'Kosinus': 'Косинус', 'Tangens': 'Тангенс', 'Verhältnis': 'Відношення',
+        'Winkel $\\alpha$': 'Кут $\\alpha$', 'Hypotenuse $c$': 'Гіпотенуза $c$',
+        'Gegenkathete a': 'Протилежний катет a', 'Ankathete b': 'Прилеглий катет b', 'Hypotenuse c': 'Гіпотенуза c',
+        'Rechtwinkliges Dreieck mit Winkel alpha': 'Прямокутний трикутник із кутом альфа',
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
@@ -48,6 +53,10 @@ window.BuchUK && BuchUK.add('geometrie', {
         ['Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.', 'Кожен квадрат на катеті має таку саму площу, як прямокутник під ним.'],
         ['Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.',
             'Квадрат на висоті має таку саму площу, як прямокутник зі сторонами, що дорівнюють двом відрізкам гіпотенузи.'],
+        // trigo
+        ['\\text{Gegenkathete}', '\\text{протилежний катет}'], ['\\text{Ankathete}', '\\text{прилеглий катет}'], ['\\text{Hypotenuse}', '\\text{гіпотенуза}'],
+        ['Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.',
+            'Зміни $c$: трикутник стає більшим або меншим, а три відношення залишаються тими самими. Вони залежать лише від кута.'],
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:

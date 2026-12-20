@@ -25,6 +25,9 @@ window.BuchUK && BuchUK.add('os9', {
         'Seite $a$': 'Сторона $a$', 'Seite $b$': 'Сторона $b$', 'Seite $c$': 'Сторона $c$',
         'Kein Dreieck möglich': 'Трикутник неможливий', 'Aus diesen Seiten entsteht kein Dreieck.': 'З таких сторін трикутник не утвориться.',
         'Zwei Seiten zusammen müssen länger sein als die dritte.': 'Будь-які дві сторони разом мають бути довшими за третю.',
+        // rwdreieckos9 ('Winkel $\\alpha$' is in geometrie, 'Seite $a$' … above)
+        'Gegeben': 'Дано', 'Rechtwinkliges Dreieck mit dem rechten Winkel bei C': 'Прямокутний трикутник із прямим кутом при вершині C',
+        'Die Kathete $a$ muss kürzer sein als die Hypotenuse $c$.': 'Катет $a$ має бути коротшим за гіпотенузу $c$.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -41,6 +44,9 @@ window.BuchUK && BuchUK.add('os9', {
         ['Gleich: Nach der Umkehrung des Satzes von Pythagoras hat das Dreieck bei $C$ einen rechten Winkel.',
             'Дорівнює: за теоремою, оберненою до теореми Піфагора, кут трикутника при вершині $C$ прямий.'],
         ['Ganze Zahlen mit $a^2 + b^2 = c^2$ heißen pythagoreische Zahlentripel.', 'Натуральні числа, для яких $a^2 + b^2 = c^2$, називають піфагоровими трійками.'],
+        // rwdreieckos9
+        ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
+            'Протилежний катет кута $\\alpha$ — $a$, прилеглий — $b$, гіпотенуза — $c$. Калькулятор налаштовано на градуси (DEG).'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
