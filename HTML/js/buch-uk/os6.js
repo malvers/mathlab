@@ -32,6 +32,9 @@ window.BuchUK && BuchUK.add('os6', {
         // uk0: the helpers of the module (outside every widget; check.mjs os6/*)
         // book uk-1 mathe5-uk:
         // book uk-2 mathe6-uk:
+        // titelbildos6 (the cover)
+        ['Titelbild: ein Tangram-Quadrat aus sieben Teilen, ein Kreis mit drei farbigen Vierteln, ein Zahlenstrahl, der Turm von Hanoi und ein Körper aus Würfeln',
+            'Обкладинка: квадрат танграму із семи частин, круг із трьома кольоровими чвертями, числовий промінь, Ханойська вежа й тіло з кубиків'],
         // book uk-3 mathe7-uk:
     ],
     rule: [
