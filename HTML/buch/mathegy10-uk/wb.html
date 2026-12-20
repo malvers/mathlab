@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 10 · Розділ В · Комплексні числа | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Уявна одиниця, дії в ℂ, комплексна площина, модуль і аргумент. Розділ В інтерактивного підручника Математика · Gymnasium 10: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ · ТРАВЕНЬ · ЧЕРВЕНЬ</p>
+            <h1>Комплексні числа</h1>
+            <p class="b-hero-lead">Рівняння $x^2 = -1$ не має дійсних розв’язків, бо жоден квадрат не буває від’ємним. Але якщо все ж допустити число $\mathrm{i}$ з $\mathrm{i}^2 = -1$, отримаємо нову
+                числову множину, у якій розв’язне будь-яке квадратне рівняння: <b>комплексні числа</b>. Ти рахуватимеш із ними, зображатимеш їх точками й стрілками на
+                <b>комплексній площині</b> і побачиш, що множення там означає поворот.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">3 ЛАБОРАТОРІЇ</span><span class="b-chip">ЧИСЛОВІ МНОЖИНИ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2+1","x^2-1"]' data-labels='["x² + 1","x² − 1"]' data-lat="[1.35,1.6]" data-x="-3,3" data-y="-1.6,5" data-h="240" data-aria="Парабола x² − 1 перетинає вісь x, а парабола x² + 1 — ні"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>обґрунтовувати, чому $x^2 = -1$ вимагає <b>розширення числової множини</b></li>
+                <li>працювати з <b>уявною одиницею</b> $\mathrm{i}$, дійсною та уявною частинами</li>
+                <li><b>додавати, віднімати й множити</b> комплексні числа, знаходити спряжені</li>
+                <li>зображати комплексні числа на <b>комплексній площині</b>, знаходити <b>модуль</b> і <b>аргумент</b> та розв’язувати квадратні рівняння, що не мають дійсних розв’язків</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Яке додатне число є розв’язком рівняння $x^2 = 9$?</p><div class="b-sol"><p>$3$, другий розв’язок — $-3$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Число"><p class="b-q-text">На якій відстані від початку координат лежить точка $(3; 4)$?</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Чому дорівнює $(x + 3)(x - 3)$?</p><div class="b-mc"><button>$x^2 + 9$</button><button>$x^2 - 6x + 9$</button><button>$x^2 - 9$</button></div><div class="b-sol"><p>Формула різниці квадратів.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Скільки дійсних розв’язків має $x^2 + 2x + 5 = 0$?</p><div class="b-mc"><button>два</button><button>жодного</button><button>один</button></div><div class="b-sol"><p>$D = 1 - 5 = -4 < 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">УСЕ НОВІ Й НОВІ ЧИСЛА</div>
+            <div class="b-text"><p>$x + 5 = 2$ не має розв’язків серед натуральних чисел, $3x = 2$ — серед цілих, $x^2 = 2$ — серед раціональних чисел. Щоразу числову множину розширювали.</p>
+                <ul><li>Яке рівняння не має розв’язків серед дійсних чисел? Що мало б уміти нове число, щоб це змінити?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЗАДАЧА КАРДАНО</div>
+            <div class="b-text"><p>Розклади 10 на дві частини, добуток яких дорівнює 40.</p>
+                <ul><li>Складіть рівняння й спробуйте його розв’язати. Що йде не так?</li><li>Усе одно рахуйте далі з $\sqrt{-15}$, наче це число. Чи справджується перевірка?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ПОВОРОТ ЗА ДОПОМОГОЮ i</div>
+            <div class="b-text"><p>Припустімо, існує число $\mathrm{i}$, для якого $\mathrm{i}^2 = -1$.</p>
+                <ul><li>Обчисліть $\mathrm{i}^3$, $\mathrm{i}^4$, $\mathrm{i}^5$ … Що ви помічаєте?</li><li>Позначте 1, $\mathrm{i}$, $-1$, $-\mathrm{i}$ точками, якщо $\mathrm{i}$ лежить на одиницю вище від 0. Що робить множення на $\mathrm{i}$?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+            <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">УЯВНІ ЧИСЛА</span><span class="b-lab-what">Дослідіть комплексну площину</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Дії з комплексними числами" data-toc-k="1" data-toc-short="1 Дії">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Дії з комплексними числами</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Задача Кардано приводить до $x(10 - x) = 40$, тобто $x^2 - 10x + 40 = 0$ з $x = 5 \pm \sqrt{-15}$. Якщо сміливо рахувати далі, сума двох частин дорівнює 10, а
+                їхній добуток — $25 - (-15) = 40$: перевірка справджується. Потрібне лише число, квадрат якого від’ємний. Тоді $\sqrt{-15} = \sqrt{15} \cdot \mathrm{i}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · КОМПЛЕКСНІ ЧИСЛА</div>
+                <div class="b-text">
+                    <p><b>Уявну одиницю</b> $\mathrm{i}$ задають рівністю $\mathrm{i}^2 = -1$.</p>
+                    <p><b>Комплексне число</b> має вигляд $z = a + b\,\mathrm{i}$ з дійсними $a$ і $b$. $a = \mathrm{Re}(z)$ називають дійсною частиною, $b = \mathrm{Im}(z)$ — уявною частиною. При $b = 0$ число $z$ дійсне, тому $\mathbb{R} \subset \mathbb{C}$.</p>
+                    <p>Рахують, як із виразами, і замінюють $\mathrm{i}^2$ на $-1$: $(a + b\mathrm{i}) \pm (c + d\mathrm{i}) = (a \pm c) + (b \pm d)\mathrm{i}$ і $(a + b\mathrm{i})(c + d\mathrm{i}) = (ac - bd) + (ad + bc)\mathrm{i}$.</p>
+                    <p><b>Спряженим</b> до $z = a + b\mathrm{i}$ є число $\overline{z} = a - b\mathrm{i}$. Виконується $z \cdot \overline{z} = a^2 + b^2$ — дійсне число.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Уявне не означає несправжнє:</b> комплексні числа потрібні в електротехніці для змінного струму, у фізиці — для коливань і хвиль, а також у квантовій механіці.</p>
+            <p class="b-note"><b>Ні більше, ні менше:</b> комплексні числа не можна впорядкувати за величиною, як дійсні.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДІЇ НА КОМПЛЕКСНІЙ ПЛОЩИНІ</div>
+        <p class="b-help" style="margin:0 0 12px">Перетягуй кінці стрілок $z_1$ і $z_2$ і вибери дію. Додавання — це прикладання стрілок одна до одної.</p>
+        <div data-widget="komplex"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ДОДАВАННЯ Й ВІДНІМАННЯ</div>
+            <div class="b-text"><p>Обчисли $(3 + 2\mathrm{i}) + (1 - 5\mathrm{i})$ і $(3 + 2\mathrm{i}) - (1 - 5\mathrm{i})$.</p></div>
+            <div class="b-sol"><p>Дійсні й уявні частини окремо: $(3 + 1) + (2 - 5)\mathrm{i}$ і $(3 - 1) + (2 + 5)\mathrm{i}$.</p>
+                <p><span class="b-res">$4 - 3\mathrm{i}$ і $2 + 7\mathrm{i}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · МНОЖЕННЯ</div>
+            <div class="b-text"><p>Обчисли $(3 + 2\mathrm{i})(1 - 5\mathrm{i})$ і $(2 + \mathrm{i})(2 - \mathrm{i})$.</p></div>
+            <div class="b-sol"><p>$3 - 15\mathrm{i} + 2\mathrm{i} - 10\mathrm{i}^2 = 3 + 10 - 13\mathrm{i} = 13 - 13\mathrm{i}$.</p>
+                <p>Формула різниці квадратів: $4 - \mathrm{i}^2 = 4 + 1 =$ <span class="b-res">$5$</span> — дійсне число, бо $2 - \mathrm{i}$ спряжене до $2 + \mathrm{i}$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши дійсну й уявну частини: а) $4 - 7\mathrm{i}$ &nbsp; б) $5\mathrm{i}$ &nbsp; в) $-2$ &nbsp; г) $\tfrac{1 + 3\mathrm{i}}{2}$</p></div>
+            <div class="b-sol"><p>а) 4 і $-7$ &nbsp; б) 0 і 5 &nbsp; в) $-2$ і 0 &nbsp; г) $\tfrac12$ і $\tfrac32$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $(2 + 3\mathrm{i}) + (4 - \mathrm{i})$ &nbsp; б) $(5 - 2\mathrm{i}) - (3 - 6\mathrm{i})$ &nbsp; в) $3 \cdot (1 - 2\mathrm{i})$ &nbsp; г) $\mathrm{i} \cdot (4 + \mathrm{i})$</p></div>
+            <div class="b-sol"><p>а) $6 + 2\mathrm{i}$ &nbsp; б) $2 + 4\mathrm{i}$ &nbsp; в) $3 - 6\mathrm{i}$ &nbsp; г) $4\mathrm{i} + \mathrm{i}^2 = -1 + 4\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли: а) $(1 + \mathrm{i})^2$ &nbsp; б) $(2 - 3\mathrm{i})(4 + \mathrm{i})$ &nbsp; в) $(3 + 4\mathrm{i})(3 - 4\mathrm{i})$</p></div>
+            <div class="b-sol"><p>а) $1 + 2\mathrm{i} + \mathrm{i}^2 = 2\mathrm{i}$ &nbsp; б) $8 + 2\mathrm{i} - 12\mathrm{i} - 3\mathrm{i}^2 = 11 - 10\mathrm{i}$ &nbsp; в) $9 + 16 = 25$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли $\mathrm{i}^3$, $\mathrm{i}^4$, $\mathrm{i}^{10}$ і $\mathrm{i}^{2027}$.</p></div>
+            <div class="b-hint"><p>Степені повторюються кожні чотири кроки.</p></div>
+            <div class="b-sol"><p>$\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$, $\mathrm{i}^{10} = \mathrm{i}^2 = -1$, $\mathrm{i}^{2027} = \mathrm{i}^3 = -\mathrm{i}$ (бо $2027 = 4 \cdot 506 + 3$)</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Ділення: обчисли $\dfrac{5 + 5\mathrm{i}}{1 + 2\mathrm{i}}$, помноживши чисельник і знаменник на число, спряжене до знаменника.</p></div>
+            <div class="b-sol"><p>$\dfrac{(5 + 5\mathrm{i})(1 - 2\mathrm{i})}{(1 + 2\mathrm{i})(1 - 2\mathrm{i})} = \dfrac{5 - 10\mathrm{i} + 5\mathrm{i} + 10}{5} = \dfrac{15 - 5\mathrm{i}}{5} = 3 - \mathrm{i}$. Перевірка: $(3 - \mathrm{i})(1 + 2\mathrm{i}) = 5 + 5\mathrm{i}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-7" data-ph="Im ="><p class="b-q-text">Чому дорівнює уявна частина числа $4 - 7\mathrm{i}$?</p><div class="b-sol"><p>$-7$ (без $\mathrm{i}$)</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="Число"><p class="b-q-text">Обчисли $(2 + \mathrm{i})(2 - \mathrm{i})$.</p><div class="b-sol"><p>$4 + 1 = 5$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Що справджується для уявної одиниці?</p><div class="b-mc"><button>$\mathrm{i}^2 = -1$</button><button>$\mathrm{i} = -1$</button><button>$\mathrm{i}^2 = 1$</button></div><div class="b-sol"><p>Саме так задано $\mathrm{i}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Комплексна площина" data-toc-k="2" data-toc-short="2 Площина">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Комплексна площина</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Дійсні числа заповнюють пряму. Для комплексних чисел потрібен другий напрям: $3 + 2\mathrm{i}$ лежить на 3 праворуч і на 2 вгору.
+                У дослідженні 1 при множенні на $\mathrm{i}$ переходила в $\mathrm{i}$, потім у $-1$, $-\mathrm{i}$ і знову в 1: щоразу поворот на чверть оберту.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · КОМПЛЕКСНА ПЛОЩИНА (ПЛОЩИНА ГАУССА)</div>
+                <div class="b-text">
+                    <p>Число $z = a + b\mathrm{i}$ зображають точкою $(a; b)$ або стрілкою з початку координат у цю точку. Горизонтально лежить <b>дійсна вісь</b>, вертикально — <b>уявна вісь</b>.</p>
+                    <p><b>Модуль:</b> $|z| = \sqrt{a^2 + b^2}$ — довжина стрілки. <b>Аргумент:</b> кут $\varphi$ між додатним напрямом дійсної осі й стрілкою ($0^\circ \leq \varphi < 360^\circ$).</p>
+                    <p>$\overline{z}$ — це відображення відносно дійсної осі. Множення на $\mathrm{i}$ повертає на $90^\circ$ проти годинникової стрілки.</p>
+                    <p><b>Квадратні рівняння:</b> якщо для $x^2 + px + q = 0$ дискримінант $D = \left(\tfrac{p}{2}\right)^2 - q < 0$ (звичний $b^2 - 4ac$ дорівнює $4D$ і має той самий знак), то є два комплексно спряжені розв’язки $x_{1,2} = -\tfrac{p}{2} \pm \sqrt{-D}\,\mathrm{i}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Як знайти аргумент:</b> $\tan\varphi = \tfrac{b}{a}$ дає кут, але вирішує чверть: $-1 + \mathrm{i}$ лежить ліворуч угорі, отже, $135^\circ$, а не $-45^\circ$.</p>
+            <p class="b-note"><b>Погляд уперед:</b> при множенні двох комплексних чисел їхні модулі перемножуються, а аргументи додаються.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КОМПЛЕКСНЕ ЧИСЛО ЯК СТРІЛКА</div>
+        <p class="b-help" style="margin:0 0 12px">Перетягуй кінець стрілки. Вибери, що показати: модуль і аргумент, добуток на $\mathrm{i}$ чи квадрат.</p>
+        <div data-widget="zeiger"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · МОДУЛЬ І АРГУМЕНТ</div>
+            <div class="b-text"><p>Знайди модуль і аргумент чисел $3 + 4\mathrm{i}$ і $-1 + \mathrm{i}$.</p></div>
+            <div class="b-sol"><p>$|3 + 4\mathrm{i}| = \sqrt{9 + 16} = 5$, $\tan\varphi = \tfrac43$, $\varphi \approx 53{,}1^\circ$.</p>
+                <p>$|-1 + \mathrm{i}| = \sqrt2 \approx 1{,}41$, ліворуч угорі: <span class="b-res">$\varphi = 135^\circ$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · КВАДРАТНЕ РІВНЯННЯ</div>
+            <div class="b-text"><p>Розв’яжи $x^2 + 2x + 5 = 0$ у $\mathbb{C}$.</p></div>
+            <div class="b-sol"><p>$D = 1 - 5 = -4$, отже, $x_{1,2} = -1 \pm \sqrt{4}\,\mathrm{i} = -1 \pm 2\mathrm{i}$.</p>
+                <p>Перевірка: $(-1 + 2\mathrm{i})^2 + 2(-1 + 2\mathrm{i}) + 5 = (-3 - 4\mathrm{i}) + (-2 + 4\mathrm{i}) + 5 = 0$. <span class="b-res">$x = -1 \pm 2\mathrm{i}$</span></p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КОЛИ ПАРАБОЛА ВІДРИВАЄТЬСЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй $p$ і $q$. Щойно парабола перестає перетинати вісь $x$, розв’язки праворуч сходять із дійсної осі — завжди симетрично.</p>
+        <div data-widget="quadkomplex"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Познач на комплексній площині $2 + \mathrm{i}$, $-3\mathrm{i}$, $-1 - 2\mathrm{i}$, $4$ і для кожного числа — спряжене до нього.</p></div>
+            <div class="b-sol"><p>Точки $(2; 1)$, $(0; -3)$, $(-1; -2)$, $(4; 0)$. Спряжені: відображення відносно дійсної осі, $4$ залишається на місці.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли модуль: а) $6 - 8\mathrm{i}$ &nbsp; б) $-5$ &nbsp; в) $2\mathrm{i}$ &nbsp; г) $1 + \mathrm{i}$</p></div>
+            <div class="b-sol"><p>а) 10 &nbsp; б) 5 &nbsp; в) 2 &nbsp; г) $\sqrt2 \approx 1{,}41$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди аргумент: а) $1 + \mathrm{i}$ &nbsp; б) $-2$ &nbsp; в) $-3\mathrm{i}$ &nbsp; г) $-1 - \sqrt3\,\mathrm{i}$</p></div>
+            <div class="b-sol"><p>а) $45^\circ$ &nbsp; б) $180^\circ$ &nbsp; в) $270^\circ$ &nbsp; г) ліворуч унизу, $\tan\varphi = \sqrt3$: $180^\circ + 60^\circ = 240^\circ$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи в $\mathbb{C}$: а) $x^2 + 9 = 0$ &nbsp; б) $x^2 - 4x + 13 = 0$ &nbsp; в) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>а) $\pm 3\mathrm{i}$ &nbsp; б) $D = 4 - 13 = -9$: $2 \pm 3\mathrm{i}$ &nbsp; в) $D = \tfrac14 - 1 = -\tfrac34$: $-\tfrac12 \pm \tfrac{\sqrt3}{2}\mathrm{i} \approx -0{,}5 \pm 0{,}866\mathrm{i}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Покажи, що теорема Вієта справджується й для комплексних розв’язків: для $x^2 - 4x + 13 = 0$ маємо $x_1 + x_2 = -p$ і $x_1 \cdot x_2 = q$. Обґрунтуй у загальному вигляді, чому сума й добуток двох спряжених чисел дійсні.</p></div>
+            <div class="b-sol"><p>$(2 + 3\mathrm{i}) + (2 - 3\mathrm{i}) = 4 = -p$ і $(2 + 3\mathrm{i})(2 - 3\mathrm{i}) = 4 + 9 = 13 = q$. Загалом: $(a + b\mathrm{i}) + (a - b\mathrm{i}) = 2a$ і $(a + b\mathrm{i})(a - b\mathrm{i}) = a^2 + b^2$ — обидва дійсні.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="5" data-ph="|z| ="><p class="b-q-text">Обчисли $|3 + 4\mathrm{i}|$.</p><div class="b-sol"><p>$\sqrt{9 + 16} = 5$</p></div></div>
+        <div class="b-q" data-ans="135" data-ph="°"><p class="b-q-text">Чому дорівнює аргумент числа $-1 + \mathrm{i}$?</p><div class="b-sol"><p>Ліворуч угорі: $135^\circ$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Im ="><p class="b-q-text">$x^2 - 4x + 13 = 0$. Чому дорівнює додатна уявна частина розв’язків?</p><div class="b-sol"><p>$x = 2 \pm 3\mathrm{i}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи задачу Кардано повністю: розклади 10 на дві частини з добутком 40 і зроби перевірку.</p></div>
+            <div class="b-sol"><p>$x^2 - 10x + 40 = 0$, $D = 25 - 40 = -15$: $x = 5 \pm \sqrt{15}\,\mathrm{i}$. Сума 10, добуток $25 + 15 = 40$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 3.1:</b> обчисли $(1 + \mathrm{i})^2$ і порівняй модуль і аргумент із модулем і аргументом числа $1 + \mathrm{i}$.</p></div>
+            <div class="b-sol"><p>$(1 + \mathrm{i})^2 = 2\mathrm{i}$. $|1 + \mathrm{i}| = \sqrt2$ і $|2\mathrm{i}| = 2 = (\sqrt2)^2$, аргумент $45^\circ$ стає $90^\circ$: модуль підноситься до квадрата, кут подвоюється.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.2:</b> яких значень набуває $\mathrm{i}^n$ для $n = 1, 2, 3, \ldots$? У якому сенсі це періодичний процес?</p></div>
+            <div class="b-sol"><p>$\mathrm{i}$, $-1$, $-\mathrm{i}$, $1$, $\mathrm{i}$, … з періодом 4. На комплексній площині точка рухається по одиничному колу поворотами на чверть оберту.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Зв’язок із розділом 4.5:</b> обчисли перші члени послідовності $z_0 = 0$, $z_{n+1} = z_n^2 + c$ для $c = \mathrm{i}$ і для $c = 1$. Яка з них залишається обмеженою?</p></div>
+            <div class="b-sol"><p>$c = \mathrm{i}$: $\mathrm{i}$, $-1 + \mathrm{i}$, $-\mathrm{i}$, $-1 + \mathrm{i}$, $-\mathrm{i}$, … обмежена. $c = 1$: 1, 2, 5, 26, 677, … необмежена. Усі $c$, для яких послідовність залишається обмеженою, утворюють множину Мандельброта.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: софістичні числа Кардано" data-toc-k="Е" data-toc-short="Кардано">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Софістичні числа Кардано</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1545 року італійський лікар і математик Джероламо Кардано опублікував «Ars Magna» («Велике мистецтво») — книгу про розв’язування рівнянь. У ній він ставить задачу
+                розкласти 10 на дві частини так, щоб їхній добуток дорівнював 40. Спершу він називає її очевидно неможливою, але потім усе ж рахує: частини дорівнюють
+                $5 + \sqrt{-15}$ і $5 - \sqrt{-15}$, а їхній добуток — $25 - (-15) = 40$.</p>
+            <p>Кардано називав такі обчислення «софістичними», тобто хитромудрими, і вважав їх настільки ж тонкими, наскільки й марними. Минуло ще майже триста років, доки утвердилося зображення
+                комплексних чисел точками площини, зокрема завдяки Карлові Фрідріху Гауссу, на честь якого цю площину називають і сьогодні. Нині в кожному смартфоні, що обробляє радіосигнали,
+                працюють обчислення з комплексними числами.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Gerolamo Cardano: „Artis magnae, sive de regulis algebraicis liber unus“ (Ars Magna), Нюрнберг 1545, розділ 37.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>УЯВНА ОДИНИЦЯ</h4><p>$\mathrm{i}^2 = -1$, комплексне число $z = a + b\mathrm{i}$ з дійсною частиною $a$ і уявною частиною $b$.</p></div>
+        <div><p>$\sqrt{-9} = 3\mathrm{i}$; $\mathrm{i}^4 = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ДІЇ</h4><p>Як із виразами, $\mathrm{i}^2$ замінити на $-1$.</p></div>
+        <div><p>$(3 + 2\mathrm{i})(1 - 5\mathrm{i}) = 13 - 13\mathrm{i}$</p></div></div>
+    <div class="b-rueck"><div><h4>СПРЯЖЕНЕ ЧИСЛО</h4><p>$\overline{z} = a - b\mathrm{i}$, $z \cdot \overline{z} = a^2 + b^2$, відображення відносно дійсної осі.</p></div>
+        <div><p>$(2 + \mathrm{i})(2 - \mathrm{i}) = 5$</p></div></div>
+    <div class="b-rueck"><div><h4>КОМПЛЕКСНА ПЛОЩИНА</h4><p>$z$ як точка $(a; b)$. Модуль $|z| = \sqrt{a^2 + b^2}$, аргумент — кут із додатним напрямом дійсної осі.</p></div>
+        <div><p>$|3 + 4\mathrm{i}| = 5$; $-1 + \mathrm{i}$: $135^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>КВАДРАТНІ РІВНЯННЯ</h4><p>При $D < 0$: $x_{1,2} = -\tfrac{p}{2} \pm \sqrt{-D}\,\mathrm{i}$, два спряжені розв’язки.</p></div>
+        <div><p>$x^2 + 2x + 5 = 0$: $x = -1 \pm 2\mathrm{i}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="6" data-ph="Re ="><p class="b-q-text">Чому дорівнює дійсна частина суми $(2 + 3\mathrm{i}) + (4 - \mathrm{i})$?</p><div class="b-sol"><p>$6 + 2\mathrm{i}$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="|z| ="><p class="b-q-text">Обчисли $|6 - 8\mathrm{i}|$.</p><div class="b-sol"><p>$\sqrt{36 + 64} = 10$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Яке число спряжене до $3 + 2\mathrm{i}$?</p><div class="b-mc"><button>$-3 + 2\mathrm{i}$</button><button>$3 - 2\mathrm{i}$</button><button>$-3 - 2\mathrm{i}$</button></div><div class="b-sol"><p>Знак змінює лише уявна частина.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="11" data-ph="Re ="><p class="b-q-text">Чому дорівнює дійсна частина добутку $(2 - 3\mathrm{i})(4 + \mathrm{i})$?</p><div class="b-sol"><p>$11 - 10\mathrm{i}$</p></div></div>
+            <div class="b-q" data-ans="240" data-tol="0.5" data-ph="°"><p class="b-q-text">Чому дорівнює аргумент числа $-1 - \sqrt3\,\mathrm{i}$?</p><div class="b-sol"><p>$240^\circ$</p></div></div>
+            <div class="b-q" data-ans="0,866" data-tol="0.001" data-ph="Im ="><p class="b-q-text">$x^2 + x + 1 = 0$. Чому дорівнює додатна уявна частина розв’язків (три знаки після коми)?</p><div class="b-sol"><p>$\tfrac{\sqrt3}{2} \approx 0{,}866$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="imaginarynumbers" href="../../imaginarynumbers/index.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">УЯВНІ ЧИСЛА</span><span class="b-lab-what">Дійсна частина, уявна частина, площина</span></span></a>
+        <a class="b-lab" data-lab="mandelbrot-deep" href="../../mandelbrot.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ФРАКТАЛИ</span><span class="b-lab-what">Множини Мандельброта й Жюліа</span></span></a>
+        <a class="b-lab" href="../mathefos11/exkurse.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПІДРУЧНИК FOS 11 · КОМПЛЕКСНІ ЧИСЛА (НІМЕЦЬКОЮ)</span><span class="b-lab-what">Ще один погляд на комплексну площину</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 10 клас · блок за вибором за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-zahlen.js"></script>
+<script src="../../js/buch-uk/zahlen.js"></script>
+<script src="../../js/buch-komplex.js"></script>
+<script src="../../js/buch-uk/komplex.js"></script>
+</body>
+</html>
