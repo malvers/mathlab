@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 11 · 第 3.2 章 · 增长与衰减 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="一次函数与指数函数。第 3.2 章，互动教科书《数学 · Berufliches Gymnasium 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.2 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.2 章 · 学习领域 3 · 10月 · 11月</p>
+            <h1>增长与衰减</h1>
+            <p class="b-hero-lead">储蓄账户、燃烧的蜡烛、放射性碘、世界人口：有些量每次增加<b>同样多</b>，
+                有些量每次乘以<b>同样的因子</b>。这种差别起初看起来很小，随着时间的推移却变得极其巨大。
+                在这里，你将学习两种最重要的模型：一次函数和指数函数。</p>
+            <div class="b-chips"><span class="b-chip">10 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">3 个实验室</span><span class="b-chip">可持续发展教育</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["1000+50*x","1000*1.04^x"]' data-labels='["每年 + 50 欧元","每年 + 4%"]' data-lat="[22,24]" data-x="-1,32" data-y="0,3500" data-pts="[[12,1600]]" data-xl="年" data-yl="欧元" data-h="240" data-aria="线性储蓄与指数储蓄的比较"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>建立<b>一次函数</b> $f(x) = mx + n$，并在实际问题中<b>解释</b>斜率和纵截距的含义</li>
+                <li>用<b>指数函数</b> $f(x) = a \cdot q^x$ 作为增长和衰减的模型</li>
+                <li>进行<b>复利</b>、<b>半衰期</b>和<b>倍增时间</b>的计算</li>
+                <li><b>批判性地评价</b>预测未来的模型</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="2" data-ph="m ="><p class="b-q-text">一条直线经过 $(0, 1)$ 和 $(2, 5)$。它的斜率是多少？</p><div class="b-sol"><p>$\tfrac{5 - 1}{2 - 0} = 2$</p></div></div>
+            <div class="b-q" data-ans="210" data-ph="数"><p class="b-q-text">计算 $200 \times 1.05$。</p><div class="b-sol"><p>$210$，比 200 多 5%。</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="数"><p class="b-q-text">$2^0$ 等于多少？</p><div class="b-sol"><p>任何数（0 除外）的 0 次幂都等于 1。</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="数"><p class="b-q-text">取 80 的一半，再取所得结果的一半。</p><div class="b-sol"><p>$80 \times 0.5 \times 0.5 = 20$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">两种储蓄计划</div>
+            <div class="b-text"><p>两种计划都从 1000 欧元开始。计划 A 每年增加 50 欧元，计划 B 每年按当时账户余额的 4% 计息。</p>
+                <ul><li>10 年后哪个计划更好？30 年后呢？</li><li>从哪一年起 B 超过 A？导入部分的图给出了答案。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1 和 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">麦粒的传说</div>
+            <div class="b-text"><p>国际象棋的一位发明者想要这样的奖赏：第一格放一粒麦子，第二格放两粒，第三格放四粒，依此类推，每一格都是前一格的两倍。</p>
+                <ul><li>第 10 格、第 20 格、第 64 格上各有多少粒？先估计一下。</li><li>如果一粒麦子重 0.05 g，这些麦子有多重？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">用骰子模拟衰变</div>
+            <div class="b-text"><p>掷 60 颗骰子。所有掷出 6 的骰子“衰变”并被拿走。把剩下的骰子再掷一次，如此继续下去。</p>
+                <ul><li>每掷一次后记录剩余骰子的个数，并画出变化过程。</li><li>大约掷多少次后骰子会少掉一半？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="一次函数" data-toc-k="1" data-toc-short="1 线性">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">5 课时</span></div>
+    <h2><span class="b-no">1</span>线性增长：解释直线</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>一支长 20 cm 的蜡烛每小时燃烧 1.5 cm。4 小时后它有多长？什么时候烧完？</p></div></div>
+            <div class="b-text">
+                <p>蜡烛每小时缩短<b>同样多</b>。它的长度是时间的<b>一次函数</b>：
+                    $L(t) = 20 - 1.5t$。4 小时后 $L(4) = 14$ cm。当 $L(t) = 0$ 时蜡烛烧完，即 $t = \tfrac{20}{1.5} \approx 13.3$ 小时后。</p>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 一次函数</div>
+                <div class="b-text">
+                    <p>$f(x) = m x + n$。它的图象是一条直线。</p>
+                    <p><b>斜率</b> $m = \dfrac{y_2 - y_1}{x_2 - x_1}$：$x$ 增加 1 时 $y$ 的变化量。<b>纵截距</b> $n = f(0)$：初始值。</p>
+                    <p><b>线性增长：</b>在相等的间隔内总是增加<b>同样多</b>（当 $m < 0$ 时：减少同样多）。相邻函数值的<b>差</b>是常数。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>解释单位：</b>在 $L(t) = 20 - 1.5t$ 中，$m = -1.5$ 的单位是 cm/h（厘米每小时），$n = 20$ 的单位是 cm。</p>
+            <p class="b-note"><b>经济：</b>采用直线法折旧时，设备的账面价值每年减少同样多。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 过两点的直线</div>
+        <p class="b-help" style="margin:0 0 12px">拖动两个点。绿色的斜率三角形显示 $\Delta x$ 和 $\Delta y$。</p>
+        <div data-widget="gerade"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 过两点的直线</div>
+            <div class="b-text"><p>求过 $P(1, 3)$ 和 $Q(4, 9)$ 的直线。</p></div>
+            <div class="b-sol"><p>解：$m = \tfrac{9 - 3}{4 - 1} = 2$。代入 $P$：$3 = 2 \times 1 + n \Rightarrow n = 1$。<span class="b-res">$f(x) = 2x + 1$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 折旧</div>
+            <div class="b-text"><p>一台公司笔记本电脑价值 2400 欧元，按 8 年直线折旧。写出账面价值 $W(t)$。$m$ 和 $n$ 分别表示什么？</p></div>
+            <div class="b-sol"><p>解：$W(t) = 2400 - 300t$，$0 \leq t \leq 8$。$n = 2400$ 欧元是购置价格，$m = -300$（欧元/年）是每年的价值损失。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>写出 $f(x) = -2x + 5$ 的斜率、纵截距和零点。</p></div>
+            <div class="b-sol"><p>$m = -2$，$n = 5$，零点 $x_0 = 2.5$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求过 $A(-1, 4)$ 和 $B(3, -4)$ 的直线。</p></div>
+            <div class="b-sol"><p>$m = \tfrac{-4 - 4}{3 - (-1)} = -2$，$4 = -2 \cdot (-1) + n \Rightarrow n = 2$。$f(x) = -2x + 2$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>某电价套餐的费用为 $K(x) = 0.29x + 12.90$（单位：欧元/月，$x$ 的单位为 kWh）。解释这两个数的含义。一个月用电 250 kWh 要付多少钱？</p></div>
+            <div class="b-sol"><p>每月基本费 12.90 欧元，每 kWh 0.29 欧元。$K(250) = 72.50 + 12.90 = 85.40$ 欧元。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一台机器价值 48 000 欧元，6 年后账面价值还有 12 000 欧元。建立直线折旧的函数。账面价值何时为 0？</p></div>
+            <div class="b-sol"><p>$m = \tfrac{12\,000 - 48\,000}{6} = -6000$。$W(t) = 48\,000 - 6000t$，$t = 8$ 年时 $W(t) = 0$。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>蜡烛 A 长 24 cm，每小时燃烧 2 cm；蜡烛 B 长 18 cm，每小时燃烧 1.2 cm。两支蜡烛同时点燃。它们什么时候一样长？</p></div>
+            <div class="b-sol"><p>$24 - 2t = 18 - 1.2t \Rightarrow 6 = 0.8t \Rightarrow t = 7.5$。7.5 小时后两支蜡烛都是 <span class="b-res">9 cm</span> 长。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="2" data-ph="m ="><p class="b-q-text">过 $(0, 2)$ 和 $(4, 10)$ 的直线的斜率是多少？</p><div class="b-sol"><p>$\tfrac{8}{4} = 2$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$f(x) = 3x - 12$ 的零点是多少？</p><div class="b-sol"><p>$x = 4$</p></div></div>
+        <div class="b-q" data-ans="2400" data-ph="欧元"><p class="b-q-text">一台价值 3600 欧元的设备在 6 年内直线折旧到 0。2 年后它的账面价值是多少？</p><div class="b-sol"><p>每年 600 欧元：$3600 - 1200 = 2400$ 欧元</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="指数函数" data-toc-k="2" data-toc-short="2 指数">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">5 课时</span></div>
+    <h2><span class="b-no">2</span>指数增长与指数衰减</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在储蓄计划 B 中，钱每年增长 4%，即乘以<b>因子</b> 1.04。一年后是 1040 欧元，
+                两年后是 $1000 \times 1.04^2 = 1081.60$ 欧元。$n$ 年后是多少？</p></div></div>
+            <div class="b-text"><p>$n$ 年后的账户余额为 $K(n) = 1000 \times 1.04^n$。自变量出现在<b>指数</b>上，因此这样的函数叫作<b>指数函数</b>。
+                由于利息也会再产生利息，所以称为<b>复利</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 指数函数</div>
+                <div class="b-text">
+                    <p>$f(x) = a \cdot q^x$，其中 $a$ 为初始值，<b>增长因子</b> $q > 0$，$q \neq 1$。</p>
+                    <p>$q > 1$：每一步<b>增长</b> $p\,\% = (q - 1) \times 100\%$ · $0 < q < 1$：每一步<b>衰减</b> $(1 - q) \times 100\%$。</p>
+                    <p><b>指数增长：</b>在相等的间隔内总是乘以<b>同一个因子</b>。相邻函数值的<b>商</b>是常数。</p>
+                    <p><b>半衰期</b> $T_{1/2}$：只剩下一半所需的时间。<b>倍增时间</b>：总量翻一番所需的时间。</p>
+                    <p><b>复利：</b>$K_n = K_0 \cdot \left(1 + \tfrac{p}{100}\right)^n$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>经验法则：</b>倍增时间 $\approx \tfrac{72}{p}$ 年。利率为 3% 时约为 24 年。</p>
+            <p class="b-note"><b>图象：</b>所有 $a \cdot q^x$ 的图象都与 $y$ 轴交于 $a$，并以 $x$ 轴为渐近线。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 线性与指数的较量</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个例子，改变初始值、增量和因子。注意最后谁领先。</p>
+        <div data-widget="wachstum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 复利</div>
+            <div class="b-text"><p>5000 欧元按 2.5% 的年利率计息 10 年。存款余额是多少？</p></div>
+            <div class="b-sol"><p>解：$K_{10} = 5000 \times 1.025^{10} \approx 6400.42$ 欧元。如果不计复利（每年 125 欧元），只有 6250 欧元。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 半衰期</div>
+            <div class="b-text"><p>放射性碘-131 的半衰期为 8 天。100 mg 碘-131 经过 24 天后还剩多少？它每天减少百分之几？</p></div>
+            <div class="b-sol"><p>解：24 天是 3 个半衰期：$100 \times 0.5^3 = 12.5$ mg。</p>
+                <p>每天的因子：$q = 0.5^{1/8} \approx 0.917$，即<span class="b-res">每天减少约 8.3%</span>。模型：$m(t) = 100 \times 0.5^{t/8}$。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-ausblick">
+        <div class="b-box-title">可持续发展 · 事物能永远增长下去吗？</div>
+        <div class="b-text">
+            <p>1972 年，麻省理工学院（MIT）的一个研究小组受罗马俱乐部委托，发表了研究报告《增长的极限》。其核心观点是：
+                在一个有限的世界里，人口、生产和资源消耗不可能长期保持指数增长。</p>
+            <p>因此，现实中的增长过程迟早会放缓。在数学上，这用<b>有限增长</b>或<b>逻辑斯谛增长</b>来描述。
+                讨论一下：今天你们在哪里会遇到指数增长？在哪里它是人们希望的，在哪里它是危险的？</p>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">幂实验室</span><span class="b-lab-what">指数、增长、曲线</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">传染模拟</span><span class="b-lab-what">先是指数增长，然后放缓</span></span></a>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>是增长还是衰减？每一步变化百分之几？a) $f(x) = 1.07^x$ &nbsp; b) $f(x) = 0.85^x$ &nbsp; c) $f(x) = 2 \times 1.5^x$</p></div>
+            <div class="b-sol"><p>a) 增长 7% &nbsp; b) 衰减 15% &nbsp; c) 增长 50%，初始值为 2</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>是线性的、指数的，还是都不是？检查相邻函数值的差和商。</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:420px">
+                    <tr><th>$x$</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+                    <tr><th>a)</th><td>3</td><td>6</td><td>12</td><td>24</td></tr>
+                    <tr><th>b)</th><td>3</td><td>6</td><td>9</td><td>12</td></tr>
+                    <tr><th>c)</th><td>80</td><td>40</td><td>20</td><td>10</td></tr>
+                    <tr><th>d)</th><td>1</td><td>2</td><td>4</td><td>7</td></tr></table></div></div>
+            <div class="b-sol"><p>a) 指数的，$q = 2$ &nbsp; b) 线性的，$m = 3$ &nbsp; c) 指数的，$q = 0.5$ &nbsp; d) 都不是：差为 1、2、3，商为 2、2、1.75</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>2000 欧元按 3% 的年利率计息。5 年后是多少？大约多少年后钱会翻一番？用互动工具或表格试一试。</p></div>
+            <div class="b-sol"><p>$2000 \times 1.03^5 \approx 2318.55$ 欧元。大约 23.4 年后翻一番，即 <span class="b-res">24 年</span>后。经验法则 $72 \div 3 = 24$ 与之吻合。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>铯-137 的半衰期约为 30 年。90 年后还剩下原有量的百分之几？它每年减少百分之几？</p></div>
+            <div class="b-sol"><p>90 年 = 3 个半衰期：12.5%。每年：$q = 0.5^{1/30} \approx 0.9772$，即每年约减少 2.3%。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>解决麦粒的传说：第 64 格上有多少粒麦子？如果每粒重 0.05 g，它们有多重？</p></div>
+            <div class="b-hint"><p>第 $n$ 格上有 $2^{n-1}$ 粒。</p></div>
+            <div class="b-sol"><p>$2^{63} \approx 9.2 \times 10^{18}$ 粒，约为 $4.6 \times 10^{17}$ g $= 4.6 \times 10^{11}$ t，即约 4600 亿吨。
+                全世界每年收获的小麦不到 10 亿吨，这相当于几百年的收成——仅仅是最后一格。</p>
+                <p>这个传说最早见于 13 世纪阿拉伯学者伊本·赫里康（Ibn Challikan）的记载。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>在良好的条件下，细菌每 20 分钟数量翻一番。由一个细菌开始，24 小时后会有多少个？这说明了模型的什么问题？</p></div>
+            <div class="b-sol"><p>72 次倍增：$2^{72} \approx 4.7 \times 10^{21}$。这么多细菌会重达许多吨。实际上养分和空间会耗尽，
+                指数模型只在短时间内成立。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="562,43" data-tol="0.01" data-ph="欧元"><p class="b-q-text">500 欧元按 4% 的年利率计息 3 年。存款余额是多少（精确到分）？</p><div class="b-sol"><p>$500 \times 1.04^3 = 562.43$ 欧元</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="克"><p class="b-q-text">某物质的半衰期为 5 天。80 g 该物质经过 15 天后还剩多少克？</p><div class="b-sol"><p>$80 \times 0.5^3 = 10$ g</p></div></div>
+        <div class="b-q" data-ans="0,8" data-tol="0.0001" data-ph="q ="><p class="b-q-text">每年减少 20% 对应的因子 $q$ 是多少？</p><div class="b-sol"><p>$q = 1 - 0.2 = 0.8$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>一辆汽车每年贬值 15%，新车价格为 30 000 欧元。写出 $t$ 年后的价值，并计算 5 年后的价值。</p></div>
+            <div class="b-sol"><p>$W(t) = 30\,000 \times 0.85^t$，$W(5) \approx 13\,311$ 欧元。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>解决探究“两种储蓄计划”：计划 B 在哪一年超过计划 A？</p></div>
+            <div class="b-sol"><p>11 年后：A 为 1550 欧元，B 为 1539.45 欧元。12 年后：A 为 1600 欧元，B 为 1601.03 欧元。B 在<span class="b-res">第 12 年</span>超过 A，此后领先优势扩大得越来越快。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>在骰子探究中，每掷一次后大约剩下 $\tfrac56$ 的骰子。建立表示骰子个数的函数。大约掷多少次后剩下一半？</p></div>
+            <div class="b-sol"><p>$N(k) = 60 \cdot \left(\tfrac56\right)^k$。$N(3) \approx 34.7$，$N(4) \approx 28.9$：半衰期略小于 4 次（更精确地约为 3.8 次）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p><b>与第 3.1 章的联系：</b>写出 $f(x) = 3 \times 0.5^x$ 的定义域、值域、单调性和渐近线。$f$ 有零点吗？</p></div>
+            <div class="b-sol"><p>$D = \mathbb{R}$，$W$：$y > 0$，单调递减，当 $x \to \infty$ 时以 $y = 0$ 为渐近线。没有零点，因为 $0.5^x$ 永远不等于 0。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：斐波那契" data-toc-k="X" data-toc-short="斐波那契">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">兔子与黄金分割</span></div>
+    <h2>斐波那契的兔子</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>比萨的列奥纳多，人称斐波那契，在 1202 年的算术书《计算之书》（Liber Abaci）中提出了一个关于兔子的问题：一对小兔子一个月后性成熟，
+                此后每个月生一对新的小兔子，新兔子也同样如此。随着时间的推移，一共会有多少对兔子？</p>
+            <p>由此得到数列 $1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144,\ \ldots$ 每个数都是前两个数之和。</p>
+            <p>用每个数除以它前面的数，商会越来越接近<b>黄金分割比</b> $\varphi = \tfrac{1 + \sqrt5}{2} \approx 1.618$：
+                $\tfrac{89}{55} \approx 1.6182$，$\tfrac{144}{89} \approx 1.6180$。所以从长远看，这个数列几乎以因子 $\varphi$ 呈<b>指数</b>增长。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>比萨的列奥纳多，《计算之书》（Liber Abaci，1202），第 12 章。</p></aside>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="fibonacci" href="../../fibonacci.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">斐波那契</span><span class="b-lab-what">黄金分割与生物的生长</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>一次函数</h4><p>$f(x) = mx + n$ · $m = \tfrac{y_2 - y_1}{x_2 - x_1}$ · $n = f(0)$。差相等。</p></div>
+        <div><p>蜡烛：$L(t) = 20 - 1.5t$ · 折旧：$W(t) = 2400 - 300t$</p></div></div>
+    <div class="b-rueck"><div><h4>指数函数</h4><p>$f(x) = a \cdot q^x$ · $q > 1$ 增长，$0 < q < 1$ 衰减。商相等。</p></div>
+        <div><p>$1000 \times 1.04^n$ · $100 \times 0.5^{t/8}$</p></div></div>
+    <div class="b-rueck"><div><h4>百分数与因子</h4><p>$+p\,\%$：$q = 1 + \tfrac{p}{100}$ · $-p\,\%$：$q = 1 - \tfrac{p}{100}$</p></div>
+        <div><p>$+7\% \to 1.07$ · $-15\% \to 0.85$</p></div></div>
+    <div class="b-rueck"><div><h4>半衰期与倍增时间</h4><p>经过一个半衰期剩下一半，经过两个剩下四分之一，经过三个剩下八分之一。</p></div>
+        <div><p>碘-131：8 天 · 经验法则：倍增时间 $\approx \tfrac{72}{p}$ 年</p></div></div>
+    <div class="b-rueck"><div><h4>模型评价</h4><p>在现实中，指数增长只在有限的时间内成立。</p></div>
+        <div><p>细菌、麦粒、《增长的极限》</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="-3" data-ph="m ="><p class="b-q-text">过 $(1, 5)$ 和 $(3, -1)$ 的直线的斜率是多少？</p><div class="b-sol"><p>$\tfrac{-1 - 5}{3 - 1} = -3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">某个量每年增长 3%。哪个式子符合？</p>
+                <div class="b-mc"><button>$f(t) = 100 + 3t$</button><button>$f(t) = 100 \times 1.03^t$</button><button>$f(t) = 100 \times 0.03^t$</button></div>
+                <div class="b-sol"><p>每年都乘以相同的因子 1.03。</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="百分比"><p class="b-q-text">经过两个半衰期后还剩下百分之几？</p><div class="b-sol"><p>$0.5 \times 0.5 = 0.25$，即 25%。</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="13310" data-tol="1" data-ph="欧元"><p class="b-q-text">10 000 欧元每年增长 10%，持续 3 年。那时有多少钱？</p><div class="b-sol"><p>$10\,000 \times 1.1^3 = 13\,310$ 欧元</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="天"><p class="b-q-text">64 mg 某物质经过 18 天后还剩 8 mg。半衰期是多长？</p><div class="b-sol"><p>$64 \to 32 \to 16 \to 8$：18 天内经过了 3 个半衰期，所以半衰期为 6 天。</p></div></div>
+            <div class="b-q" data-ans="1500" data-ph="欧元"><p class="b-q-text">某设备按直线折旧：$W(t) = 6000 - 750t$。6 年后它的价值是多少？</p><div class="b-sol"><p>$6000 - 4500 = 1500$ 欧元</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-linear.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">一次函数</span><span class="b-lab-what">解释斜率和纵截距</span></span></a>
+        <a class="b-lab" href="../../mathetest11-exponential.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">指数函数</span><span class="b-lab-what">复利、半衰期</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 11 年级 · 学习领域 3，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
