@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика OS 10 · Розділ 3 · Випадкові величини й математичне сподівання | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Розподіл імовірностей, математичне сподівання, справедливі ігри, моделювання й ризик. Розділ 3 інтерактивного підручника Математика · Oberschule 10: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · OBERSCHULE 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 3 · ТЕМАТИЧНИЙ БЛОК 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 3 · ТЕМАТИЧНИЙ БЛОК 3 · ГРУДЕНЬ · СІЧЕНЬ</p>
+            <h1>Випадкові величини й математичне сподівання</h1>
+            <p class="b-hero-lead">Чи варто крутити колесо фортуни на різдвяному ярмарку? Чи вартує своїх грошей продовження гарантії? У випадкових експериментах часто цікавить <b>число</b>:
+                сума очок, виграш у євро, кількість успіхів. Такі числа називають <b>випадковими величинами</b>. Їхнє <b>математичне сподівання</b> підказує,
+                на що можна розраховувати в довгостроковій перспективі.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">МАТЕМАТИЧНЕ СПОДІВАННЯ</span><span class="b-chip">МОДЕЛЮВАННЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>описувати випадкові величини й подавати їхній <b>розподіл імовірностей</b> таблицею та діаграмою</li>
+                <li>обчислювати й тлумачити <b>математичне сподівання</b></li>
+                <li>розрізняти <b>шанс виграшу</b> й <b>очікуваний виграш</b>, розпізнавати справедливі ігри</li>
+                <li><b>моделювати</b> випадкові експерименти й оцінювати ризики</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1/6" data-ph="P ="><p class="b-q-text">Імовірність випадання шістки на одному кубику?</p><div class="b-sol"><p>Один випадок із шести.</p></div></div>
+            <div class="b-q" data-ans="1/4" data-ph="P ="><p class="b-q-text">Двічі герб при двох підкиданнях монети?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac12$</p></div></div>
+            <div class="b-q" data-ans="36" data-ph="Кількість"><p class="b-q-text">Скільки результатів можливо, якщо кинути два кубики?</p><div class="b-sol"><p>$6 \cdot 6$</p></div></div>
+            <div class="b-q" data-ans="12,5" data-ph="%"><p class="b-q-text">$\tfrac18$ у відсотках?</p><div class="b-sol"><p>$1 : 8 = 0{,}125$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">СУМА ОЧОК</div>
+            <div class="b-text"><p>Киньте 50 разів два кубики й записуйте суму очок.</p>
+                <ul><li>Яка сума випадає найчастіше? Обґрунтуйте за допомогою таблиці всіх 36 пар.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КОЛЕСО ФОРТУНИ</div>
+            <div class="b-text"><p>Одне обертання коштує 1 €. Колесо має шість рівних секторів: на одному виграш 4 €, на інших — нічого.</p>
+                <ul><li>Зіграйте 30 раундів (з гральним кубиком). Скільки ви виграли або програли? Чого ви очікуєте за 600 раундів?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Випадкові величини й розподіли" data-toc-k="1" data-toc-short="1 Розподіл">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Випадкові величини та їхній розподіл</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо кинути два кубики, можливі 36 рівноймовірних пар. Сума очок ставить кожній парі у відповідність число: пара $(3, 4)$ отримує 7.
+                Сума 7 виходить із шести пар, а сума 2 — лише з однієї. Тому $P(\text{сума } 7) = \tfrac{6}{36}$, а $P(\text{сума } 2) = \tfrac{1}{36}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИПАДКОВА ВЕЛИЧИНА</div>
+                <div class="b-text">
+                    <p><b>Випадкова величина</b> $X$ ставить у відповідність кожному результату випадкового експерименту число: суму очок, кількість успіхів, виграш у євро.</p>
+                    <p>Її <b>розподіл імовірностей</b> показує, з якою ймовірністю $X$ набуває кожного значення, — у вигляді таблиці або стовпчастої діаграми.
+                        Сума всіх імовірностей дорівнює 1.</p>
+                    <p>Багатоетапні експерименти: <b>правило множення</b> (уздовж гілки множать), <b>правило додавання</b> (гілки, що ведуть до того самого значення, додають).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Протилежна подія:</b> «принаймні один раз» найшвидше обчислюють як 1 мінус «жодного разу».</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · РОЗПОДІЛИ ПРИ КИДАННІ ДВОХ КУБИКІВ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери випадкову величину. Торкнися клітинки таблиці або стовпчика: відповідні пари кубиків підсвітяться.</p>
+        <div data-widget="verteilung" data-start="sum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · КІЛЬКІСТЬ ШІСТОК</div>
+            <div class="b-text"><p>Кубик кидають двічі, $X$ — кількість шісток. Запиши розподіл.</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac{25}{36}$, $\;P(X = 1) = 2 \cdot \tfrac16 \cdot \tfrac56 = \tfrac{10}{36}$, $\;P(X = 2) = \tfrac{1}{36}$. <span class="b-res">Сума 1</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · БЕЗ ПОВЕРНЕННЯ</div>
+            <div class="b-text"><p>В урні 3 червоні й 2 сині кулі. Виймають дві кулі без повернення. Яка ймовірність, що обидві червоні?</p></div>
+            <div class="b-sol"><p>$\tfrac35 \cdot \tfrac24 =$ <span class="b-res">$\tfrac{3}{10}$</span>. З поверненням було б $\tfrac{9}{25}$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Два кубики: обчисли $P(\text{сума } 8)$ і $P(\text{дубль})$.</p></div>
+            <div class="b-sol"><p>$\tfrac{5}{36}$ і $\tfrac{6}{36} = \tfrac16$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ набуває значень 0, 1, 2, причому $P(X = 0) = 0{,}2$ і $P(X = 1) = 0{,}5$. Чому дорівнює $P(X = 2)$?</p></div>
+            <div class="b-sol"><p>$1 - 0{,}2 - 0{,}5 = 0{,}3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Монету підкидають тричі, $X$ — кількість гербів. Запиши розподіл.</p></div>
+            <div class="b-sol"><p>$\tfrac18$, $\tfrac38$, $\tfrac38$, $\tfrac18$ для 0, 1, 2, 3.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Яка ймовірність, що за два кидки випаде принаймні одна шістка?</p></div>
+            <div class="b-sol"><p>$1 - \tfrac{25}{36} = \tfrac{11}{36}$. Не $\tfrac16 + \tfrac16$, бо тоді дві шістки рахуються двічі.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$Y$ — більше з двох чисел, що випали на двох кубиках. Знайди $P(Y = 6)$ і $P(Y = 1)$.</p></div>
+            <div class="b-sol"><p>$P(Y = 6) = 1 - \tfrac{25}{36} = \tfrac{11}{36}$, $P(Y = 1) = \tfrac{1}{36}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="5/36" data-ph="P ="><p class="b-q-text">Сума очок 8 на двох кубиках?</p><div class="b-sol"><p>П’ять пар.</p></div></div>
+        <div class="b-q" data-ans="10/36" data-ph="P ="><p class="b-q-text">Рівно одна шістка за два кидки?</p><div class="b-sol"><p>Дві гілки.</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="P ="><p class="b-q-text">Рівно два герби за три підкидання монети?</p><div class="b-sol"><p>Три гілки, кожна з імовірністю $\tfrac18$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Математичне сподівання й справедливі ігри" data-toc-k="2" data-toc-short="2 Сподівання">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Математичне сподівання й справедливі ігри</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>На колесі фортуни ти в одному випадку з шести виграєш 3 € (4 € виплати мінус 1 € ставки), інакше програєш 1 €.
+                За 600 раундів це приблизно 100 виграшів і 500 програшів: $100 \cdot 3 - 500 \cdot 1 = -200$ €. Отже, за раунд ти в середньому програєш близько 33 центів.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МАТЕМАТИЧНЕ СПОДІВАННЯ</div>
+                <div class="b-text">
+                    <p>$M(X) = x_1 \cdot P(X = x_1) + x_2 \cdot P(X = x_2) + \ldots$ — кожне значення помножити на його ймовірність і все додати. (У німецьких підручниках: $E(X)$, «Erwartungswert».)</p>
+                    <p>Математичне сподівання — це <b>середнє значення в довгостроковій перспективі</b>. В окремому експерименті воно часто взагалі не трапляється.</p>
+                    <p>Гра <b>справедлива</b>, якщо математичне сподівання виграшу дорівнює нулю: очікувана виплата = ставка.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Шанс — це не сподівання:</b> 90 % шансу виграти 1 €, але 10 % ризику програти 20 €: $M = 0{,}9 - 2 = -1{,}10$ €.</p>
+            <p class="b-note"><b>Рулетка:</b> 37 чисел, ставка на одне число приносить 36 €. $M = \tfrac{36}{37} - 1 \approx -2{,}7$ цента на кожен євро.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СКЛАДАЄМО СПРАВЕДЛИВУ ГРУ</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй ставку й виплати, поки математичне сподівання виграшу не дорівнюватиме нулю.</p>
+        <div data-widget="fairesspiel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · КОЛЕСО ФОРТУНИ</div>
+            <div class="b-text"><p>Колесо з імовірністю $\tfrac12$ не виплачує нічого, з імовірністю $\tfrac14$ — 2 €, з імовірністю $\tfrac14$ — 4 €. Одне обертання коштує 2 €. Чи справедлива гра?</p></div>
+            <div class="b-sol"><p>Очікувана виплата $0 + 0{,}5 + 1 = 1{,}50$ €, виграш <span class="b-res">$-0{,}50$ € за обертання</span>: гра несправедлива.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · РОБИМО ГРУ СПРАВЕДЛИВОЮ</div>
+            <div class="b-text"><p>Ставка 1 €, кубик кидають один раз, гроші виплачують лише за шістку. Якою має бути виплата, щоб гра була справедливою?</p></div>
+            <div class="b-sol"><p>$A \cdot \tfrac16 = 1$ €, отже, <span class="b-res">$A = 6$ €</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли математичне сподівання кількості очок на правильному кубику.</p></div>
+            <div class="b-sol"><p>$\tfrac{1 + 2 + \ldots + 6}{6} = 3{,}5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ набуває значень 0, 10 і 20 з імовірностями 0,5, 0,3 і 0,2. Обчисли $M(X)$.</p></div>
+            <div class="b-sol"><p>$0 + 3 + 4 = 7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У лотереї 1000 квитків по 2 €: один виграш 500 €, десять — по 50 € і сто — по 5 €. Обчисли очікувану виплату й виграш на один квиток.</p></div>
+            <div class="b-sol"><p>$1500 : 1000 = 1{,}50$ €, виграш $-0{,}50$ € на квиток.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ставка 1 €, монету підкидають двічі, за два герби виплачують 3 €. Обчисли очікуваний виграш. Яка виплата була б справедливою?</p></div>
+            <div class="b-sol"><p>$3 \cdot \tfrac14 - 1 = -0{,}25$ €. Справедливо — 4 €.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Гра А: 60 % шансу виграти 1 €, інакше програш 2 €. Гра Б: 10 % шансу виграти 15 €, інакше програш 2 €. Яка гра краща, а яка ризикованіша?</p></div>
+            <div class="b-sol"><p>А: $0{,}6 - 0{,}8 = -0{,}20$ €. Б: $1{,}5 - 1{,}8 = -0{,}30$ €. А вигідніша в довгостроковій перспективі, у Б результати коливаються сильніше.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3,5" data-ph="M ="><p class="b-q-text">Математичне сподівання кількості очок на кубику?</p><div class="b-sol"><p>$21 : 6$</p></div></div>
+        <div class="b-q" data-ans="-0,5" data-ph="€"><p class="b-q-text">Очікуваний виграш у прикладі 3 в євро?</p><div class="b-sol"><p>$1{,}50 - 2$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="€"><p class="b-q-text">Справедлива виплата у вправі 9 в євро?</p><div class="b-sol"><p>$A \cdot \tfrac14 = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Моделювання й ризик" data-toc-k="3" data-toc-short="3 Моделювання">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Моделювання й ризик</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Не кожен випадковий експеримент легко обчислити. Тоді допомагає <b>моделювання</b>: комп’ютер генерує випадкові числа,
+                тисячі разів повторює експеримент, а відносні частоти дають <b>оцінки</b> ймовірностей.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МОДЕЛЮВАННЯ Й РИЗИК</div>
+                <div class="b-text">
+                    <p><b>Моделювати:</b> вибирати випадкові числа так, щоб кожен результат мав правильну ймовірність, — напр., цифри 0, 1, 2 для події з імовірністю 30 %.</p>
+                    <p><b>Закон великих чисел:</b> за великої кількості повторень відносна частота наближається до ймовірності.</p>
+                    <p><b>Ризик</b> збитку: імовірність, помножена на розмір збитку, тобто очікуваний збиток.</p>
+                    <p><b>Елементи:</b> при послідовному з’єднанні мають працювати всі ($p^n$). При паралельному система виходить з ладу лише тоді, коли відмовляють усі.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Моделюємо два кубики:</b> додаємо два випадкові числа від 1 до 6, а не беремо одне випадкове число від 2 до 12, бо суми не рівноймовірні.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ОДНАКОВЕ СПОДІВАННЯ, РІЗНИЙ РИЗИК</div>
+        <p class="b-help" style="margin:0 0 12px">Дві гри з однаковим математичним сподіванням: змоделюй багато раундів і порівняй, наскільки сильно коливаються виграші.</p>
+        <div data-widget="spielstreuung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ГІРЛЯНДА</div>
+            <div class="b-text"><p>20 лампочок з’єднано послідовно, кожна працює з імовірністю 99 %. Яка ймовірність, що гірлянда світититься?</p></div>
+            <div class="b-sol"><p>$0{,}99^{20} \approx$ <span class="b-res">0,818</span>, тобто лише приблизно у 82 % випадків.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · СТРАХУВАТИ ЧИ НІ?</div>
+            <div class="b-text"><p>Смартфон коштує 400 € і з імовірністю 5 % на рік ламається. Страховка коштує 60 € на рік.</p></div>
+            <div class="b-sol"><p>Очікуваний збиток $400 \cdot 0{,}05 =$ <span class="b-res">20 €</span>. У середньому страховка не вигідна — але хто не зміг би оплатити ремонт, той купує безпеку.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Під час 200 моделювань подія відбулася 38 разів. Запиши відносну частоту. Чи це ймовірність?</p></div>
+            <div class="b-sol"><p>$0{,}19$ — це оцінка, а не точна ймовірність.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Як за допомогою випадкових цифр від 0 до 9 змоделювати подію з імовірністю 70 %?</p></div>
+            <div class="b-sol"><p>Подія відбувається при семи з десяти цифр, напр., від 0 до 6.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Два насоси працюють паралельно, кожен відмовляє з імовірністю 10 %. Яка ймовірність, що установка вийде з ладу? А якби їх з’єднали послідовно?</p></div>
+            <div class="b-sol"><p>Паралельно: $0{,}1^2 = 1\,\%$. Послідовно: $1 - 0{,}9^2 = 19\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Прилад виходить з ладу з імовірністю 2 % на рік. Яка ймовірність, що він пропрацює три роки? Яка ймовірність, що за два роки він принаймні раз зламається?</p></div>
+            <div class="b-sol"><p>$0{,}98^3 \approx 94{,}1\,\%$. $1 - 0{,}98^2 \approx 4\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Шевальє де Мере бився об заклад, що за чотири кидки випаде принаймні одна шістка. Обчисли ймовірність його виграшу. Чому $4 \cdot \tfrac16$ — неправильно?</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 51{,}8\,\%$. При $4 \cdot \tfrac16$ кидки з кількома шістками рахувалися б кілька разів.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,19" data-ph="h ="><p class="b-q-text">Відносна частота з вправи 11?</p><div class="b-sol"><p>$38 : 200$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="%"><p class="b-q-text">Імовірність відмови паралельного з’єднання у вправі 13 у відсотках?</p><div class="b-sol"><p>$0{,}1 \cdot 0{,}1$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="€"><p class="b-q-text">Очікуваний збиток у прикладі 6 в євро?</p><div class="b-sol"><p>$400 \cdot 0{,}05$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Кубик кидають 600 разів. Скільки шісток ти очікуєш? Чому рівно 100 буває досить рідко?</p></div>
+            <div class="b-sol"><p>Приблизно 100. Кількість випадково коливається навколо 100, а рівно 100 — лише одне значення з багатьох.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У рулетці з 37 числами 18 червоних. Хто ставить 1 € на червоне й виграє, отримує 2 €. Обчисли очікуваний виграш.</p></div>
+            <div class="b-sol"><p>$2 \cdot \tfrac{18}{37} - 1 \approx -0{,}027$ €: різницю створює зелений нуль.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ремонт за 120 € знадобиться з імовірністю 15 %, продовження гарантії коштує 25 €. Чи вигідне воно в середньому?</p></div>
+            <div class="b-sol"><p>Очікуваний збиток 18 € &lt; 25 €: у середньому ні.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Зв’язок із тематичним блоком 4:</b> страхова компанія має 10 000 клієнтів, у кожного з імовірністю 1 % трапляється збиток на 500 €. Який внесок їй потрібен щонайменше? Чому вона бере більше?</p></div>
+            <div class="b-sol"><p>Очікуваний збиток 5 € на клієнта, загалом 50 000 €. До цього додаються витрати на адміністрування, коливання й прибуток.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Паскаль і Ферма" data-toc-k="Е" data-toc-short="Паскаль">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Гравець і два листи</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Французький дворянин <b>Антуан Гомбо</b>, на прізвисько шевальє де Мере, був пристрасним гравцем. Серед іншого він запитав математика <b>Блеза Паскаля</b>,
+                як справедливо поділити ставку, якщо гру доводиться перервати достроково.</p>
+            <p>1654 року Паскаль листувався про це з <b>П’єром Ферма</b>. Їхня ідея: обчислити, скільки кожен гравець у середньому виграв би, якби гра тривала далі.
+                Це листування вважають народженням теорії ймовірностей — і математичне сподівання було в ній від самого початку.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> листування Паскаля й Ферма 1654 року; за K. Devlin: The Unfinished Game. Basic Books 2008.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВИПАДКОВА ВЕЛИЧИНА</h4><p>кожному результату — число, сума ймовірностей розподілу дорівнює 1</p></div>
+        <div><p>Сума очок 7: $\tfrac{6}{36}$</p></div></div>
+    <div class="b-rueck"><div><h4>МАТЕМАТИЧНЕ СПОДІВАННЯ</h4><p>значення, помножені на ймовірності, і додані</p></div>
+        <div><p>Кубик: 3,5</p></div></div>
+    <div class="b-rueck"><div><h4>СПРАВЕДЛИВА ГРА</h4><p>очікуваний виграш дорівнює нулю</p></div>
+        <div><p>Ставка 1 €, $P = \tfrac16$: виплата 6 €</p></div></div>
+    <div class="b-rueck"><div><h4>МОДЕЛЮВАННЯ, РИЗИК</h4><p>відносна частота оцінює $P$, ризик = $P$ на збиток</p></div>
+        <div><p>Послідовно: $0{,}99^{20} \approx 0{,}82$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="11/36" data-ph="P ="><p class="b-q-text">Принаймні одна шістка за два кидки?</p><div class="b-sol"><p>$1 - \tfrac{25}{36}$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="M ="><p class="b-q-text">$M(X)$ у вправі 7?</p><div class="b-sol"><p>$3 + 4$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Коли гра справедлива?</p><div class="b-mc"><button>коли виграєш у 50 % випадків</button><button>коли ставка мала</button><button>коли очікуваний виграш дорівнює нулю</button></div><div class="b-sol"><p>У довгостроковій перспективі ніхто не виграє.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З КАЛЬКУЛЯТОРОМ</div>
+            <div class="b-q" data-ans="-0,33" data-tol="0.005" data-ph="€"><p class="b-q-text">Очікуваний виграш на колесі фортуни з початку пункту 2 (ставка 1 €, $\tfrac16$ на 4 €), з двома знаками після коми?</p><div class="b-sol"><p>$3 \cdot \tfrac16 - \tfrac56$</p></div></div>
+            <div class="b-q" data-ans="51,8" data-tol="0.05" data-ph="%"><p class="b-q-text">Імовірність виграшу де Мере у відсотках, з одним знаком після коми?</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4$</p></div></div>
+            <div class="b-q" data-ans="94,1" data-tol="0.05" data-ph="%"><p class="b-q-text">Три роки без поломок при 2 % на рік, у відсотках з одним знаком після коми?</p><div class="b-sol"><p>$0{,}98^3$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА В КУБИКИ</span><span class="b-lab-what">Кидай, рахуй, оцінюй імовірності</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Кульки падають випадково — і утворюють візерунок</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Oberschule, 10 клас, напрям Realschule · тематичний блок 3 за саксонською навчальною програмою Oberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-uk/spiele.js"></script>
+</body>
+</html>
