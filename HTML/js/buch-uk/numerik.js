@@ -21,6 +21,9 @@ window.BuchUK && BuchUK.add('numerik', {
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
         // book uk-21 mathegy12-uk:
+        // flaeche (wb5): Rechteck- / Trapezverfahren = метод прямокутників / трапецій, Streifen = смуга
+        'x² auf [0; 2]': 'x² на [0; 2]', '√x auf [0; 4]': '√x на [0; 4]', 'sin x auf [0; π]': 'sin x на [0; π]',
+        'Flächeninhalt mit Streifen angenähert': 'Площа, наближена смугами',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
     },
@@ -32,6 +35,8 @@ window.BuchUK && BuchUK.add('numerik', {
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
         // book uk-21 mathegy12-uk:
+        // flaeche (wb5)
+        ['$ · genauer Wert $', '$ · точне значення $'], ['$ · Fehler $', '$ · похибка $'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
     ],
@@ -43,6 +48,8 @@ window.BuchUK && BuchUK.add('numerik', {
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
         // book uk-21 mathegy12-uk:
+        // flaeche (wb5): the whole start of the sentence, the area S (German A)
+        [/(?:Näherung mit|Наближення при) \$n = (\d+)\$: \$A \\approx /g, 'Наближення при $n = $1$: $S \\approx '],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
     ]

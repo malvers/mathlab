@@ -41,6 +41,9 @@ window.BuchUK && BuchUK.add('gy12', {
         // book uk-21 mathegy12-uk:
         // summen: the table head (never a bare word for "Fehler")
         [/<th>Fehler<\/th>/g, '<th>Похибка</th>'],
+        // summen (wb5): the method name at the start of the sentence ("Trapeze mit $n = 4$: …")
+        [/(Rechtecke links|Rechtecke rechts|Rechtecke Mitte|Trapeze) (?:mit|при) \$n = /g, (m, k) => ({ 'Rechtecke links': 'Ліві прямокутники', 'Rechtecke rechts': 'Праві прямокутники',
+            'Rechtecke Mitte': 'Середні прямокутники', 'Trapeze': 'Трапеції' })[k] + ' при $n = '],
         // book uk-23 mathegy12lk-uk:
     ]
 });
