@@ -192,3 +192,16 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Vertauschungs-, Verbindungs-, Verteilungsgesetz | переставний, сполучний, розподільний закон |
 | geschickt rechnen | обчислювати зручним способом (спритно) |
 | Rechengeschichte | задача-історія |
+| Potenz, Grundzahl, Hochzahl; "zehn hoch sechs" | степінь, основа степеня, показник степеня; «десять у шостому степені» |
+| Zehnerpotenz, abgetrennte Zehnerpotenz, Endnull | степінь числа 10, відокремлений степінь числа 10, нуль у кінці |
+| Quadratzahl; "vier Quadrat" | квадрат (натурального) числа; «чотири в квадраті» |
+| Quadratwurzel, Wurzel ziehen, quadrieren | квадратний корінь, добування кореня, піднесення до квадрата |
+| Plättchen | плитка |
+| Lösung (Gleichung) / Lösung (Ungleichung) | корінь рівняння / розв’язок нерівності |
+| durch Probieren, systematisches Probieren | добором, систематичний добір |
+| Teilbarkeitsregel, teilbar durch 3 | ознака подільності, ділиться на 3 |
+| Quersumme | сума цифр (German word named once: «Quersumme») |
+| Primzahl, keine Primzahl (n > 1) | просте число, складене число |
+| Primzahlzwillinge | числа-близнюки |
+| Sieb des Eratosthenes | решето Ератосфена |
+| zweistellig, dreistellig, sechsstellig | двоцифрове, трицифрове, шестицифрове (always «-цифрове», never «-значне») |

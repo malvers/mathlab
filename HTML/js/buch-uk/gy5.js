@@ -29,6 +29,21 @@ window.BuchUK && BuchUK.add('gy5', {
         'Mitte': 'Середина',
         'Zieh den Punkt. Liegt er genau in der Mitte oder rechts davon, wird aufgerundet, sonst abgerundet.':
             'Перетягни точку. Якщо вона точно посередині або правіше, округлюємо в більший бік, інакше — в менший.',
+        // sieb5: решето Ератосфена, закреслити, розклад на прості множники
+        'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
+        'Tippe auf eine Zahl: Du siehst alle ihre Teiler und ihre Zerlegung in Primfaktoren.':
+            'Натисни на число: ти побачиш усі його дільники й розклад на прості множники.',
+        'Starte das Sieb mit „Nächster Schritt“.': 'Запусти решето кнопкою «Наступний крок».',
+        'Die 1 ist <b>keine Primzahl</b>: Sie hat nur einen einzigen Teiler.': 'Число 1 <b>не є простим</b>: у нього лише один дільник.',
+        'Die 2 ist die erste Primzahl. Alle ihre Vielfachen 4, 6, 8, … sind gestrichen.': 'Число 2 — перше просте число. Усі кратні йому числа 4, 6, 8, … закреслено.',
+        'Die 3 ist die nächste Primzahl. Ihre Vielfachen 6, 9, 12, … sind gestrichen.': 'Число 3 — наступне просте число. Кратні йому числа 6, 9, 12, … закреслено.',
+        'Die 5 ist die nächste Primzahl. Gestrichen: 10, 15, 20, …': 'Число 5 — наступне просте число. Закреслено: 10, 15, 20, …',
+        'Die 7 ist die nächste Primzahl. Neu gestrichen: 49, 77, 91 und die anderen Vielfachen.':
+            'Число 7 — наступне просте число. Нові закреслені: 49, 77, 91 та інші кратні 7.',
+        'Fertig! Die nächste Zahl wäre 11, aber 11 · 11 = 121 liegt schon über 100. Alle übrigen Zahlen sind <b>Primzahlen</b>: Es sind 25 Stück.':
+            'Готово! Наступним було б число 11, але 11 · 11 = 121 — це вже більше за 100. Усі незакреслені числа — <b>прості</b>: їх 25.',
+        'Die 1 hat nur sich selbst als Teiler.': 'Число 1 має лише один дільник — саме себе.',
+        'Zerlegung in Primfaktoren': 'Розклад на прості множники',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -105,6 +120,10 @@ window.BuchUK && BuchUK.add('gy5', {
             ({ 'Zehner': 'десятків', 'Hunderter': 'сотень', 'Tausender': 'тисяч', 'Zehntausender': 'десятків тисяч',
                 'Hunderttausender': 'сотень тисяч', 'Millionen': 'мільйонів' })[p] + '. Вирішує цифра праворуч від цього розряду: '],
         [/^Zahlenstrahl mit der Zahl (.+) zwischen (.+) und (.+)$/, 'Числовий промінь із числом $1 між $2 і $3'],
+        // sieb5: the divisors of the tapped number (дільник, дільники, дільників), "N — просте число"
+        [/<b>Teiler von (\d+):<\/b> (.*?) \((\d+) Stück\)/, (m, n, l, k) => '<b>Дільники числа ' + n + ':</b> ' + l + ' (' + k + ' ' +
+            BuchUK.plural(k, 'дільник', 'дільники', 'дільників') + ')'],
+        [/(\d+) ist eine Primzahl<\/span>: genau zwei Teiler, 1 und (\d+)\./, '$1 — просте число</span>: рівно два дільники, 1 і $2.'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]

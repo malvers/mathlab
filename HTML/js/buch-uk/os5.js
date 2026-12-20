@@ -53,6 +53,26 @@ window.BuchUK && BuchUK.add('os5', {
             'Можна вводити натуральні числа, + − · : і дужки. Замість · можна набрати *, замість : — /.',
         'Das ist kein vollständiger Term. Prüfe Zahlen, Rechenzeichen und Klammern.': 'Це не повний вираз. Перевір числа, знаки дій і дужки.',
         'Unterstrichen ist, was als Nächstes gerechnet wird.': 'Підкреслено те, що обчислюємо наступним.',
+        // zehnerpotenzos5: степені числа 10, показник степеня, відокремити нулі; the screen of a calculator
+        'Zehnerpotenzen': 'Степені числа 10', 'Nullen abtrennen': 'Відокремити нулі', 'Ansicht': 'Вигляд', 'Hochzahl': 'Показник степеня',
+        'Bitte eine natürliche Zahl mit höchstens 15 Stellen eingeben, zum Beispiel 4 700 000.':
+            'Введи, будь ласка, натуральне число, у якому не більше ніж 15 цифр, наприклад 4 700 000.',
+        'Die Zahl hat keine Endnull. Hier kann man keine Zehnerpotenz abtrennen.': 'Число не закінчується нулем. Тут не можна відокремити степінь числа 10.',
+        'Vor dem Malpunkt steht keine Endnull mehr: Das ist die kürzeste Schreibweise.': 'Перед знаком множення вже немає нулів у кінці: це найкоротший запис.',
+        'So zeigt ein Taschenrechner mit 10 Stellen die Zahl:': 'Так це число показує калькулятор із 10 розрядами:',
+        'Anzeige des Taschenrechners': 'Екран калькулятора', 'Die Zahl passt in die Anzeige.': 'Число вміщується на екрані.',
+        // quadratos5: піднесення до квадрата, добування кореня, плитки
+        'Quadrieren': 'Піднесення до квадрата', 'Wurzel ziehen': 'Добування кореня', 'Richtung': 'Напрям', 'Seitenlänge n': 'Довжина сторони n',
+        'Anzahl Plättchen': 'Кількість плиток', 'Bitte eine Zahl von 1 bis 440 eingeben.': 'Введи, будь ласка, число від 1 до 440.',
+        '1 Reihe mit 1 Plättchen ergibt ein Quadrat aus 1 Plättchen.': '1 ряд з 1 плитки утворює квадрат з 1 плитки.',
+        // probierenos5: підстав, корінь рівняння, розв’язки нерівності
+        'Aufgabe': 'Завдання', 'Einsetzen': 'Підстав', 'Alle Zahlen prüfen': 'Перевірити всі числа',
+        'Zahlenstrahl mit den eingesetzten Zahlen': 'Числовий промінь із підставленими числами', 'stimmt!': 'правильно!',
+        'Nimm eine größere Zahl.': 'Візьми більше число.', 'Nimm eine kleinere Zahl.': 'Візьми менше число.',
+        'erfüllt die Ungleichung.': 'задовольняє нерівність.', 'erfüllt sie nicht.': 'не задовольняє її.',
+        // teilbarkeitos5: ознаки подільності, сума цифр, дільники, просте / складене число
+        'Zufallszahl': 'Випадкове число', 'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Введи, будь ласка, натуральне число від 1 до 999 999 999.',
+        'Die 1 hat nur einen Teiler. Sie ist keine Primzahl.': 'Число 1 має лише один дільник. Воно не є простим.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -77,6 +97,19 @@ window.BuchUK && BuchUK.add('os5', {
         // book uk-1 mathe5-uk:
         // zahlenstrahlos5
         ['Richtig: ', 'Правильно: '],
+        // zehnerpotenzos5
+        ['Alle Schreibweisen: ', 'Усі способи запису: '], ['Die Zahl ist zu lang. Der Rechner zeigt ', 'Число задовге. Калькулятор показує '],
+        // quadratos5
+        ['Umgekehrt: ', 'Навпаки: '], ['$, denn $', '$, бо $'], ['$ ist zu klein, $', '$ — замало, $'], ['$ ist zu groß. ', '$ — забагато. '],
+        // probierenos5
+        ['Einsetzen: ', 'Підставляємо: '], [' ist zu klein.', ' — замало.'], [' ist zu groß.', ' — забагато.'],
+        ['. Mit der Umkehraufgabe geht es direkt: ', '. Оберненою дією — одразу: '], ['Alle Lösungen: ', 'Усі розв’язки: '],
+        [', … und jede größere Zahl.', ', … і кожне більше число.'], ['Bisher gefundene Lösungen: ', 'Уже знайдені розв’язки: '],
+        ['Noch keine Lösung gefunden.', 'Розв’язків ще не знайдено.'], [' Eine Ungleichung hat oft viele Lösungen.', ' Нерівність часто має багато розв’язків.'],
+        // teilbarkeitos5
+        ['Quersumme ', 'Сума цифр '], ['Durch 2 und durch 3 teilbar.', 'Ділиться на 2 і на 3.'],
+        ['Durch 2, aber nicht durch 3 teilbar.', 'Ділиться на 2, але не ділиться на 3.'], ['Durch 3, aber nicht durch 2 teilbar.', 'Ділиться на 3, але не ділиться на 2.'],
+        ['Weder durch 2 noch durch 3 teilbar.', 'Не ділиться ні на 2, ні на 3.'], ['<b>Alle Teiler</b> (', '<b>Усі дільники</b> ('],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -143,5 +176,41 @@ window.BuchUK && BuchUK.add('os5', {
         [/<p class="g5-dim">Die Zahl liegt zwischen ([\d\u202f ]+) und ([\d\u202f ]+)\.<\/p>/, '<p class="g5-dim">Число лежить між $1 і $2.</p>'],
         // schriftlichos5: the step counter
         [/<p class="g5-dim">Schritt (\d+) von (\d+)<\/p>/g, '<p class="g5-dim">Крок $1 з $2</p>'],
+        // zehnerpotenzos5: "Показник степеня 6 означає: 6 множників 10, тобто 6 нулів. Це <b>мільйон</b>."; the zeros still to split off
+        ...(() => {
+            const P = (n, a, b, c) => BuchUK.plural(n, a, b, c);
+            const TEN = { 'eins': 'один', 'zehn': 'десять', 'hundert': 'сто', 'tausend': 'тисяча', 'zehntausend': 'десять тисяч', 'hunderttausend': 'сто тисяч',
+                'eine Million': 'мільйон', 'zehn Millionen': 'десять мільйонів', 'hundert Millionen': 'сто мільйонів', 'eine Milliarde': 'мільярд',
+                'zehn Milliarden': 'десять мільярдів', 'hundert Milliarden': 'сто мільярдів', 'eine Billion': 'трильйон' };
+            return [
+                [/Die Hochzahl (\d+) sagt: \d+ Faktor(?:en)? 10, also (eine Null|\d+ Nullen)\. Das ist <b>([^<]+)<\/b>\./, (m, n, z, w) =>
+                    'Показник степеня ' + n + ' означає: ' + n + ' ' + P(n, 'множник', 'множники', 'множників') + ' 10, тобто ' + n + ' ' +
+                    P(n, 'нуль', 'нулі', 'нулів') + '. Це <b>' + (TEN[w] || w) + '</b>.'],
+                [/Du kannst noch (\d+) Nullen? mehr abtrennen\./, (m, n) => 'Можна відокремити ще ' + n + ' ' + P(n, 'нуль', 'нулі', 'нулів') + '.'],
+                [/: Rücke das Komma um (\d+) Stellen nach rechts, dann hast du die Zahl\./, (m, n) => ': перенеси кому на ' + n + ' ' +
+                    P(n, 'розряд', 'розряди', 'розрядів') + ' праворуч — і матимеш це число.'],
+                // quadratos5: rows and tiles (ряд, ряди, рядів; плитка), the aria label of the picture
+                [/^(\d+) mal \d+ Plättchen(?: und (\d+) weitere)?$/, (m, n, e) => 'Квадрат із плиток ' + n + ' на ' + n + (e ? ' і ще ' + e + ' ' + BuchUK.plural(e, 'плитка', 'плитки', 'плиток') : '')],
+                [/(\d+) Reihen mit je \d+ Plättchen ergeben ein Quadrat aus (\d+) Plättchen\./, (m, n, v) => n + ' ' + P(n, 'ряд', 'ряди', 'рядів') + ' по ' + n + ' ' +
+                    P(n, 'плитці', 'плитки', 'плиток') + ' утворюють квадрат із ' + v + ' ' + P(v, 'плитки', 'плиток', 'плиток') + '.'],
+                [/(\d+) ist eine Quadratzahl: Die Plättchen bilden ein Quadrat mit der Seite (\d+)\./, '$1 — квадрат натурального числа: плитки утворюють квадрат зі стороною $2.'],
+                [/(\d+) ist keine Quadratzahl\./, '$1 — не квадрат натурального числа.'],
+                [/Es bleiben (\d+) Plättchen übrig, zum nächsten Quadrat fehlen (\d+)\./, 'Зайвих плиток: $1, до наступного квадрата бракує $2.'],
+                [/(\\sqrt\{[^}]*\}\$) liegt zwischen (\d+) und (\d+)\./, '$1 лежить між $2 і $3.'],
+                // probierenos5: the root of an equation, the number of solutions of an inequality
+                [/<p>Lösung: \$/g, () => '<p>Корінь рівняння: $'],
+                [/ \((\d+) Zahlen\)\./, (m, n) => ' (' + n + ' ' + P(n, 'число', 'числа', 'чисел') + ').'],
+                // teilbarkeitos5: the rule heads and the reasons
+                [/<b>durch (\d+)( nicht)?:<\/b>/g, (m, d, no) => '<b>' + (no ? 'не ділиться на ' : 'ділиться на ') + d + ':</b>'],
+                [/Die letzte Ziffer (\d) ist (un)?gerade\./, (m, d, un) => 'Остання цифра ' + d + ' — ' + (un ? 'непарна.' : 'парна.')],
+                [/Die letzten zwei Ziffern bilden (\d+), das ist (nicht )?durch 4 teilbar\./, (m, z, no) => 'Дві останні цифри утворюють число ' + z +
+                    ', воно ' + (no ? 'не ' : '') + 'ділиться на 4.'],
+                [/Die letzte Ziffer ist (\d)(\.|, nicht 0 oder 5\.|, nicht 0\.)/g, (m, d, e) => 'Остання цифра — ' + d +
+                    (e === '.' ? '.' : e.indexOf('5') > 0 ? ', а не 0 чи 5.' : ', а не 0.')],
+                [/ ist (nicht )?durch (\d+) teilbar\./g, (m, no, d) => ' ' + (no ? 'не ' : '') + 'ділиться на ' + d + '.'],
+                [/([\d\u202f ]+) ist eine Primzahl: genau zwei Teiler\./, '$1 — просте число: рівно два дільники.'],
+                [/<p class="g5-dim">([\d\u202f ]+) ist keine Primzahl\.<\/p>/, '<p class="g5-dim">$1 — складене число.</p>'],
+            ];
+        })(),
     ]
 });
