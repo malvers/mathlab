@@ -16,6 +16,11 @@ window.BuchUK && BuchUK.add('finanz', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs finanz/*)
         // book uk-3 mathe7-uk:
+        // zins (капітал K, відсоткова ставка p, строк n; складні / прості відсотки)
+        'Startkapital $K_0$ in €': 'Початковий капітал $K_0$, €', 'Zinssatz $p$': 'Відсоткова ставка $p$', 'Laufzeit $n$': 'Строк $n$',
+        'Jahre': 'Роки', 'Kapital in €': 'Капітал, €', 'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Капітал рік за роком: складні й прості відсотки',
+        'mit Zinseszins &nbsp;': 'зі складними відсотками &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'прості відсотки (на відсотки відсотків не нараховують)',
+        'doppeltes Startkapital': 'подвоєний початковий капітал',
         // book uk-4 mathe8-uk:
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
@@ -24,6 +29,8 @@ window.BuchUK && BuchUK.add('finanz', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs finanz/*)
         // book uk-3 mathe7-uk:
+        // zins
+        ['Zinseszins: $', 'Складні відсотки: $'], ['Einfache Verzinsung: $', 'Прості відсотки: $'],
         // book uk-4 mathe8-uk:
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
@@ -32,6 +39,11 @@ window.BuchUK && BuchUK.add('finanz', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs finanz/*)
         // book uk-3 mathe7-uk:
+        // zins: the slider "20 J." with the Ukrainian plural, the gain of the compound interest, the doubling time (a fraction takes «року»)
+        [/^(\d+) J\.$/, (m, n) => n + ' ' + BuchUK.plural(n, 'рік', 'роки', 'років')],
+        [/\$ € · Zinseszins bringt <b>([^<]+)<\/b> mehr/g, '$$ € · складні відсотки дають на <b>$1</b> більше'],
+        [/Verdopplung nach \$n = (\\dfrac\{\\ln 2\}\{\\ln q\} \\approx )([\d{},]+)\$ Jahren \(Faustregel \$/g, (m, f, v) => 'Подвоєння через $n = ' + f + v + '$ ' +
+            (/,/.test(v) ? 'року' : BuchUK.plural(v, 'рік', 'роки', 'років')) + ' (практичне правило $'],
         // book uk-4 mathe8-uk:
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
