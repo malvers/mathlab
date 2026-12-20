@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 12 · 第 1.1 章 · 条件概率 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="树状图、四格表、事件的相互独立性。第 1.1 章，互动教科书《数学 · Berufliches Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.1 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.1 章 · 学习领域 1 · 8月 · 9月</p>
+            <h1>条件概率</h1>
+            <p class="b-hero-lead">一项医学检测的结果呈阳性，那么真的患病的把握有多大？乘公交车上学的人更常迟到，这是偶然吗？一旦<b>知道了某些信息</b>，概率就会改变。在本章中，你将利用这些信息进行计算，并检验两个事件什么时候真正<b>互不相干</b>。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">衔接 11 年级</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>由树状图和四格表求<b>条件概率</b> $P(A \mid B)$</li>
+                <li><b>反转</b>树状图：由 $P(B \mid A)$ 求 $P(A \mid B)$</li>
+                <li>检验事件的<b>相互独立性</b>，并把它与<b>互斥</b>区分开</li>
+                <li>在实际情境中<b>解释</b>结果，例如医学检测</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="1/36" data-tol="0.0005" data-ph="P ="><p class="b-q-text">同时掷两枚骰子，两枚都掷出 6 点的概率是多少？</p><div class="b-sol"><p>路径乘法法则：$\tfrac16 \times \tfrac16 = \tfrac{1}{36}$</p></div></div>
+            <div class="b-q" data-ans="0,65" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$P(A) = 0.35$⁠。$P(\overline{A})$ 是多少？</p><div class="b-sol"><p>$1 - 0.35 = 0.65$</p></div></div>
+            <div class="b-q" data-ans="3/10" data-tol="0.0005" data-ph="P ="><p class="b-q-text">袋子里有 3 个红球和 2 个蓝球，不放回地依次摸出两个球。两个都是红球的概率是多少？</p><div class="b-sol"><p>$\tfrac35 \times \tfrac24 = \tfrac{6}{20} = \tfrac{3}{10}$</p></div></div>
+            <div class="b-q" data-ans="0,6" data-tol="0.0001" data-ph="比例"><p class="b-q-text">200 名受访者中有 120 人具有某种特征。这一比例用小数表示是多少？</p><div class="b-sol"><p>$\tfrac{120}{200} = 0.6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">呈阳性的检测结果</div>
+            <div class="b-text"><p>某种疾病的患病率为 2%。一种检测能查出 90% 的患者，但对 5% 的健康人也会呈阳性。</p>
+                <ul><li>估一估：检测呈阳性的人真正患病的概率有多大？</li><li>以 10 000 人为例算一算。结果让你们吃惊吗？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">公交车与迟到</div>
+            <div class="b-text"><p>在你们班里调查：谁乘公交车上学？谁这周至少迟到过一次？</p>
+                <ul><li>把回答填入四格表。</li><li>乘公交车的人比其他人更常迟到吗？你们怎样用数据说明？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1 和 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">骰子会“记住”什么吗？</div>
+            <div class="b-text"><p>同时掷两枚骰子。$A$⁠：第一枚骰子掷出 6 点。$B$⁠：点数之和为 7。</p>
+                <ul><li>如果你们已经知道 $A$ 发生了，$B$ 的可能性会变大吗？</li><li>如果把点数之和 7 换成 8 呢？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="条件概率" data-toc-k="1" data-toc-short="1 条件概率">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>在某个条件下的概率</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>某学校调查了 250 名学生：你乘公交车上学吗（$B$⁠）？你这周迟到过吗（$V$⁠）？</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:420px">
+                    <tr><th></th><th>$V$</th><th>$\overline{V}$</th><th>合计</th></tr>
+                    <tr><th>$B$</th><td>30</td><td>120</td><td>150</td></tr>
+                    <tr><th>$\overline{B}$</th><td>10</td><td>90</td><td>100</td></tr>
+                    <tr><th>合计</th><td>40</td><td>210</td><td>250</td></tr></table></div></div></div>
+            <div class="b-text">
+                <p>总共有 $\tfrac{40}{250} = 16\%$ 的人迟到。如果<b>只看乘公交车的人</b>，迟到的比例是 $\tfrac{30}{150} = 20\%$⁠，其他人中只有 $\tfrac{10}{100} = 10\%$⁠。条件“乘公交车上学”把样本空间缩小到 150 人。</p>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 条件概率</div>
+                <div class="b-text">
+                    <p>在事件 $B$ 发生的<b>条件下</b>（其中 $P(B) > 0$⁠），事件 $A$ 发生的概率为
+                        $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}.$$</p>
+                    <p>变形后得到<b>乘法公式</b> $P(A \cap B) = P(B) \cdot P(A \mid B)$⁠。树状图第二层上标注的正是这些条件概率。</p>
+                    <p>注意：一般情况下，$P(A \mid B)$ 与 $P(B \mid A)$ <b>不相等</b>。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>记号：</b>$P(A \mid B)$ 读作“在 $B$ 发生的条件下 $A$ 发生的概率”，竖线右边写的是条件。</p>
+            <p class="b-note"><b>反转树状图：</b>由一张四格表可以画出两个树状图，一个先分 $B$⁠，一个先分 $V$⁠。两者描述的是同样的四个交事件的概率。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 快速检测</div>
+        <p class="b-help" style="margin:0 0 12px">设置这种疾病的患病率以及检测的准确程度。观察检测呈阳性的人中有多少真正患病。</p>
+        <div data-widget="schnelltest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 公交车与迟到</div>
+            <div class="b-text"><p>利用上面的表求 $P(V \mid B)$ 和 $P(B \mid V)$⁠，并解释这两个数的含义。</p></div>
+            <div class="b-sol"><p>解：$P(V \mid B) = \tfrac{30}{150} = 0.2$⁠：乘公交车的人中有 20% 迟到。</p>
+                <p>$P(B \mid V) = \tfrac{30}{40} = 0.75$⁠：迟到的人中有 75% 乘公交车。<span class="b-res">两个不同的问题，两个不同的答案。</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 呈阳性的检测结果</div>
+            <div class="b-text"><p>患病（$K$⁠）的人占 2%。该检测能查出 90% 的患者，对 5% 的健康人会误报阳性（检测呈阳性记作 $+$⁠）。求 $P(K \mid +)$⁠。</p></div>
+            <div class="b-sol"><p>解：$P(K \cap +) = 0.02 \times 0.9 = 0.018$⁠，$P(\overline{K} \cap +) = 0.98 \times 0.05 = 0.049$⁠，所以 $P(+) = 0.067$⁠。</p>
+                <p>$P(K \mid +) = \dfrac{0.018}{0.067} \approx 0.269$⁠。<span class="b-res">答：检测呈阳性的人中，只有略多于四分之一真正患病。</span>原因是：健康的人比患病的人多得多。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>300 名受访者中有 120 人戴眼镜（$B$⁠）。戴眼镜的人中有 45 人、不戴眼镜的人中有 54 人每天阅读（$L$⁠）。列出四格表，并计算 $P(L)$⁠、$P(L \mid B)$ 和 $P(B \mid L)$⁠。</p></div>
+            <div class="b-sol"><p>$B$⁠：45 | 75 | 120 · $\overline{B}$⁠：54 | 126 | 180 · 合计：99 | 201 | 300。</p>
+                <p>$P(L) = \tfrac{99}{300} = 0.33$⁠，$P(L \mid B) = \tfrac{45}{120} = 0.375$⁠，$P(B \mid L) = \tfrac{45}{99} \approx 0.455$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>在树状图中，$P(A) = 0.6$⁠，$P(B \mid A) = 0.3$⁠，$P(B \mid \overline{A}) = 0.5$⁠。计算 $P(B)$ 和 $P(A \mid B)$⁠。</p></div>
+            <div class="b-sol"><p>$P(B) = 0.6 \times 0.3 + 0.4 \times 0.5 = 0.18 + 0.2 = 0.38$⁠，$P(A \mid B) = \tfrac{0.18}{0.38} \approx 0.474$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>机器 M1 生产全部零件的 70%，其中 2% 有缺陷。机器 M2 生产 30%，其中 5% 有缺陷。现有一个零件有缺陷，它来自 M2 的概率是多少？</p></div>
+            <div class="b-sol"><p>记“零件有缺陷”为 $F$⁠：$P(F) = 0.7 \times 0.02 + 0.3 \times 0.05 = 0.014 + 0.015 = 0.029$⁠，$P(M_2 \mid F) = \tfrac{0.015}{0.029} \approx 0.517$⁠。虽然 M2 生产的零件较少，但一半以上的次品来自 M2。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>已知 $P(A) = 0.4$⁠，$P(B \mid A) = 0.25$⁠，$P(B) = 0.3$⁠。填写四格表，并画出反转的树状图（先分 $B$⁠）。$P(A \mid B)$ 和 $P(A \mid \overline{B})$ 各是多少？</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = 0.1$⁠，$P(A \cap \overline{B}) = 0.3$⁠，$P(\overline{A} \cap B) = 0.2$⁠，$P(\overline{A} \cap \overline{B}) = 0.4$⁠。</p>
+                <p>$P(A \mid B) = \tfrac{0.1}{0.3} = \tfrac13$⁠，$P(A \mid \overline{B}) = \tfrac{0.3}{0.7} \approx 0.429$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>由例 2 可知，检测呈阳性的人患病的概率只有约 26.9%。此人再做一次同类的、相互独立的检测，结果又呈阳性。现在他患病的概率是多少？</p></div>
+            <div class="b-hint"><p>把 0.269 作为 $K$ 新的初始概率，像例 2 那样计算。</p></div>
+            <div class="b-sol"><p>$\dfrac{0.269 \times 0.9}{0.269 \times 0.9 + 0.731 \times 0.05} = \dfrac{0.2421}{0.2421 + 0.03655} \approx 0.869$⁠。<span class="b-res">两次检测都呈阳性后约为 87%。</span>因此，快速检测呈阳性后通常要再做一次检测来确认。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,6" data-tol="0.0001" data-ph="P ="><p class="b-q-text">50 人中有 20 人养狗，养狗的人中有 12 人每天慢跑。一个养狗的人每天慢跑的概率是多少？</p><div class="b-sol"><p>$\tfrac{12}{20} = 0.6$</p></div></div>
+        <div class="b-q" data-ans="0,4" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$P(A) = 0.5$⁠，$P(A \cap B) = 0.2$⁠。$P(B \mid A)$ 是多少？</p><div class="b-sol"><p>$\tfrac{0.2}{0.5} = 0.4$</p></div></div>
+        <div class="b-q" data-ans="0,29" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$P(A) = 0.3$⁠，$P(B \mid A) = 0.5$⁠，$P(B \mid \overline{A}) = 0.2$⁠。$P(B)$ 是多少？</p><div class="b-sol"><p>$0.3 \times 0.5 + 0.7 \times 0.2 = 0.15 + 0.14 = 0.29$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="事件的相互独立性" data-toc-k="2" data-toc-short="2 独立性">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>事件的相互独立性</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>掷一枚骰子。$A$⁠：掷出偶数点。$B$⁠：点数不超过 2。如果你知道掷出的点数不超过 2，掷出偶数点的机会会改变吗？</p></div></div>
+            <div class="b-text"><p>$P(A) = \tfrac12$⁠。在条件 $B = \{1, 2\}$ 下只有 2 是偶数，所以 $P(A \mid B) = \tfrac12$⁠。关于 $B$ 的信息没有改变 $A$ 的概率。这样的事件称为<b>独立</b>的。公交车与迟到的情形则不同：$P(V \mid B) = 0.2$⁠，而 $P(V) = 0.16$⁠。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 独立性</div>
+                <div class="b-text">
+                    <p>两个事件 $A$ 和 $B$ 称为<b>相互独立</b>，是指它们满足 $$P(A \cap B) = P(A) \cdot P(B).$$</p>
+                    <p>当 $P(B) > 0$ 时，这等价于 $P(A \mid B) = P(A)$⁠。否则称 $A$ 与 $B$ <b>不独立</b>。</p>
+                    <p><b>互斥</b>的含义则不同：$A \cap B = \emptyset$⁠，即两个事件不可能同时发生。$P(A) > 0$ 且 $P(B) > 0$ 的互斥事件一定<b>不独立</b>。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>在树状图中：</b>如果第二层两个分支上 $B$ 的概率相同，即 $P(B \mid A) = P(B \mid \overline{A})$⁠，那么 $A$ 与 $B$ 相互独立。</p>
+            <p class="b-note"><b>不独立不等于有因果关系：</b>不独立说明两者之间存在关联，但不能说明原因是什么。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 独立还是不独立？</div>
+        <p class="b-help" style="margin:0 0 12px">改变 $P(A)$⁠、$P(B)$ 和 $P(A \cap B)$⁠。在单位正方形中，左列是 $B$⁠，右列是 $\overline{B}$⁠。金色部分分别表示其中 $A$ 所占的比例。</p>
+        <div data-widget="unabhaengig"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 公交车与迟到</div>
+            <div class="b-text"><p>学习单元 1 中的 $B$（乘公交车）与 $V$（迟到）相互独立吗？</p></div>
+            <div class="b-sol"><p>解：$P(B) \cdot P(V) = 0.6 \times 0.16 = 0.096$⁠，但 $P(B \cap V) = \tfrac{30}{250} = 0.12$⁠。<span class="b-res">答：不独立。</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 点数之和为 7</div>
+            <div class="b-text"><p>掷两枚骰子。$A$⁠：第一枚掷出 6 点。$B$⁠：点数之和为 7。$A$ 与 $B$ 相互独立吗？</p></div>
+            <div class="b-sol"><p>解：$P(A) = \tfrac16$⁠，$P(B) = \tfrac{6}{36} = \tfrac16$⁠，$P(A \cap B) = P(\{(6, 1)\}) = \tfrac{1}{36} = \tfrac16 \times \tfrac16$⁠。<span class="b-res">答：相互独立。</span>不论第一枚骰子掷出几点，第二枚骰子都恰好有一个点数能使和为 7。</p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">骰子游戏</span><span class="b-lab-what">树状图与路径法则</span></span></a>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>已知 $P(A) = 0.4$⁠，$P(B) = 0.5$⁠。在下列情况下 $A$ 与 $B$ 是否相互独立？a) $P(A \cap B) = 0.2$ &nbsp; b) $P(A \cap B) = 0.25$</p></div>
+            <div class="b-sol"><p>$P(A) \cdot P(B) = 0.2$⁠。a) 相互独立 &nbsp; b) 不独立</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>掷一枚骰子：$A$ =“掷出 1 点”，$B$ =“掷出 6 点”。这两个事件互斥吗？相互独立吗？</p></div>
+            <div class="b-sol"><p>互斥，因为两者不可能同时发生。$P(A \cap B) = 0 \neq \tfrac16 \times \tfrac16$⁠，所以不独立：知道掷出了 6 点，就能确定没有掷出 1 点。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$A$ 与 $B$ 相互独立，$P(A) = 0.3$⁠，$P(B) = 0.6$⁠。用概率填写四格表。</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = 0.18$⁠，$P(A \cap \overline{B}) = 0.12$⁠，$P(\overline{A} \cap B) = 0.42$⁠，$P(\overline{A} \cap \overline{B}) = 0.28$⁠。每一格都是它所在行与列的边缘值之积。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>掷两枚骰子：$A$ =“点数之和为 8”，$B$ =“第一枚掷出 6 点”。检验它们是否相互独立，并与例 4 比较。</p></div>
+            <div class="b-sol"><p>$P(A) = \tfrac{5}{36}$⁠，$P(B) = \tfrac16$⁠，$P(A \cap B) = P(\{(6, 2)\}) = \tfrac{1}{36} = \tfrac{6}{216}$⁠，但 $P(A) \cdot P(B) = \tfrac{5}{216}$⁠。不独立：第一枚掷出 1 点时，和不可能为 8；掷出 6 点时则有可能。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>两台水泵相互独立地发生故障，故障概率均为 5%。在下列情况下系统失效的概率是多少：a) 只要有一台水泵工作就够了；b) 两台水泵都必须工作？为什么这里“相互独立”的假设值得怀疑？</p></div>
+            <div class="b-sol"><p>a) 两台都出故障：$0.05^2 = 0.0025$ &nbsp; b) 至少一台出故障：$1 - 0.95^2 = 0.0975$⁠。</p>
+                <p>一个共同的原因（停电、洪水）常常会使两台水泵同时瘫痪。这时故障就不独立了，a) 的结果过于乐观。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,2" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$A$ 与 $B$ 相互独立，$P(A) = 0.5$⁠，$P(B) = 0.4$⁠。$P(A \cap B)$ 是多少？</p><div class="b-sol"><p>$0.5 \times 0.4 = 0.2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$P(A) = 0.2$⁠，$P(B) = 0.3$⁠，$P(A \cap B) = 0.1$⁠。那么 $A$ 与 $B$……</p>
+            <div class="b-mc"><button>相互独立</button><button>不独立</button><button>互斥</button></div>
+            <div class="b-sol"><p>$0.2 \times 0.3 = 0.06 \neq 0.1$</p></div></div>
+        <div class="b-q" data-ans="0,05" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$A$ 与 $B$ 相互独立，$P(A) = 0.25$⁠，$P(B) = 0.8$⁠。$P(A \cap \overline{B})$ 是多少？</p><div class="b-sol"><p>$A$ 与 $\overline{B}$ 也相互独立：$0.25 \times 0.2 = 0.05$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">训练 · 补全四格表</div>
+        <div data-widget="vierfeld-trainer"></div>
+    </div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>某年级有 120 名学生，其中 48 人选修信息技术（$I$⁠），这 48 人中有 30 人也参加了戏剧社（$T$⁠）。参加戏剧社的共有 50 人。计算 $P(T \mid I)$ 和 $P(I \mid T)$⁠。$I$ 与 $T$ 相互独立吗？</p></div>
+            <div class="b-sol"><p>$P(T \mid I) = \tfrac{30}{48} = 0.625$⁠，$P(I \mid T) = \tfrac{30}{50} = 0.6$⁠。$P(I) \cdot P(T) = 0.4 \times \tfrac{5}{12} \approx 0.167$⁠，但 $P(I \cap T) = 0.25$⁠：不独立。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>所有电子邮件中有 40% 是垃圾邮件。“中奖”一词出现在 30% 的垃圾邮件中，但只出现在 2% 的其他邮件中。某封邮件含有“中奖”一词，它是垃圾邮件的概率是多少？</p></div>
+            <div class="b-sol"><p>$\dfrac{0.4 \times 0.3}{0.4 \times 0.3 + 0.6 \times 0.02} = \dfrac{0.12}{0.132} \approx 0.909$⁠。简单的垃圾邮件过滤器就是这样工作的。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与 11 年级联系：</b>在三门问题中，你选择 1 号门，主持人打开了后面是山羊的 3 号门。用条件概率说明为什么换门获胜的概率为 $\tfrac23$⁠。</p></div>
+            <div class="b-sol"><p>如果汽车在 2 号门后（概率为 $\tfrac13$⁠），主持人必须打开 3 号门。如果汽车在 1 号门后（$\tfrac13$⁠），主持人只以 $\tfrac12$ 的概率打开 3 号门。$P(\text{车在 2 号门后} \mid \text{开 3 号门}) = \dfrac{\frac13 \times 1}{\frac13 \times 1 + \frac13 \times \frac12} = \tfrac23$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>证明：如果 $A$ 与 $B$ 相互独立，那么 $A$ 与 $\overline{B}$ 也相互独立。</p></div>
+            <div class="b-sol"><p>$P(A \cap \overline{B}) = P(A) - P(A \cap B) = P(A) - P(A) \cdot P(B) = P(A) \cdot (1 - P(B)) = P(A) \cdot P(\overline{B})$⁠。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：萨莉·克拉克案" data-toc-k="X" data-toc-short="克拉克案">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">错误地假设独立时</span></div>
+    <h2>萨莉·克拉克案</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1999 年，英格兰律师萨莉·克拉克（Sally Clark）被判有罪，因为她的两个儿子都在出生后不久死亡。一位儿科医生作为专家证人作证说，在像她这样的家庭中，婴儿猝死的概率约为 8543 分之一。对于两起死亡，他把概率相乘：$\left(\tfrac{1}{8543}\right)^2 \approx \tfrac{1}{73\,000\,000}$⁠。</p>
+            <p>相乘的前提是两起死亡<b>相互独立</b>。然而共同的遗传因素或家庭因素会使第二起死亡的可能性明显增大。此外还有第二个错误：即使在假设无罪的情况下出现这些数据的概率很小，它也不是无罪的概率。$P(\text{数据} \mid \text{无罪})$ 与 $P(\text{无罪} \mid \text{数据})$ 是两回事，就像 $P(V \mid B)$ 和 $P(B \mid V)$ 一样。</p>
+            <p>2001 年，英国皇家统计学会公开指出了这些错误。2003 年，该判决被撤销。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>资料来源：</b>Royal Statistical Society（英国皇家统计学会）就萨莉·克拉克案发表的声明，2001 年 10 月 23 日；Court of Appeal（英格兰上诉法院），R v Clark [2003] EWCA Crim 1020。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>条件概率</h4><p>$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$⁠，样本空间缩小为 $B$⁠。</p></div>
+        <div><p>公交车：$P(V \mid B) = \tfrac{30}{150} = 0.2$ · $P(B \mid V) = \tfrac{30}{40} = 0.75$</p></div></div>
+    <div class="b-rueck"><div><h4>乘法公式与树状图</h4><p>$P(A \cap B) = P(A) \cdot P(B \mid A)$⁠。树状图的第二层：条件概率。</p></div>
+        <div><p>由同一张四格表画出反转的树状图</p></div></div>
+    <div class="b-rueck"><div><h4>相互独立</h4><p>$P(A \cap B) = P(A) \cdot P(B)$⁠，等价于 $P(A \mid B) = P(A)$⁠。</p></div>
+        <div><p>第一枚骰子掷出 6 点与点数之和为 7：相互独立</p></div></div>
+    <div class="b-rueck"><div><h4>互斥 ≠ 独立</h4><p>$A \cap B = \emptyset$⁠。若两个事件的概率都为正，则一定不独立。</p></div>
+        <div><p>掷一枚骰子时的“1 点”和“6 点”</p></div></div>
+    <div class="b-rueck"><div><h4>解释结果</h4><p>罕见疾病的阳性检测结果常常是假阳性。</p></div>
+        <div><p>2% 患病，90% / 5%：$P(K \mid +) \approx 27\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="0,3" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$P(A \cap B) = 0.12$⁠，$P(B) = 0.4$⁠。$P(A \mid B)$ 是多少？</p><div class="b-sol"><p>$\tfrac{0.12}{0.4} = 0.3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$A$ 与 $B$ 互斥，且两者的概率都为正。那么它们……</p>
+                <div class="b-mc"><button>相互独立</button><button>不独立</button><button>视具体数值而定</button></div>
+                <div class="b-sol"><p>$P(A \cap B) = 0$⁠，但 $P(A) \cdot P(B) > 0$⁠。</p></div></div>
+            <div class="b-q" data-ans="0,75" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$P(A) = 0.5$⁠，$P(B \mid A) = 0.6$⁠，$P(B \mid \overline{A}) = 0.2$⁠。$P(A \mid B)$ 是多少？</p><div class="b-sol"><p>$P(B) = 0.3 + 0.1 = 0.4$⁠，$P(A \mid B) = \tfrac{0.3}{0.4} = 0.75$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="0,8" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$A$⁠、$B$ 相互独立，$P(A) = 0.6$⁠，$P(B) = 0.5$⁠。$P(A \cup B)$ 是多少？</p><div class="b-sol"><p>$0.6 + 0.5 - 0.6 \times 0.5 = 0.8$</p></div></div>
+            <div class="b-q" data-ans="0,4706" data-tol="0.005" data-ph="P ="><p class="b-q-text">10% 的人患病。某检测能查出 80% 的患者，对 10% 的健康人会误报阳性。$P(K \mid +)$ 是多少？</p><div class="b-sol"><p>$\dfrac{0.08}{0.08 + 0.09} = \tfrac{8}{17} \approx 0.471$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">已知 $P(A) = 0.3$⁠，$P(A \mid B) = 0.3$⁠。那么 $A$ 与 $B$……</p>
+                <div class="b-mc"><button>相互独立</button><button>不独立</button><button>互斥</button></div>
+                <div class="b-sol"><p>条件 $B$ 不改变 $A$ 的概率。</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-vierfeldertafel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">四格表</span><span class="b-lab-what">条件概率</span></span></a>
+        <a class="b-lab" href="../../mathetest11-baumdiagramme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">树状图</span><span class="b-lab-what">多步随机试验</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Berufliches Gymnasium 12 年级 · 学习领域 1，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+</body>
+</html>
