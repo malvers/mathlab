@@ -148,6 +148,38 @@ window.BuchUK && BuchUK.add('gy7', {
         'Das Dreieck ist <b>spitzwinklig</b>: $U$ liegt <b>innerhalb</b> des Dreiecks.': 'Трикутник <b>гострокутний</b>: $U$ лежить <b>усередині</b> трикутника.',
         'Der Inkreis berührt jede Seite. $I$ liegt immer innerhalb des Dreiecks.': 'Вписане коло дотикається до кожної сторони. $I$ завжди лежить усередині трикутника.',
         'Die drei Ecken liegen fast auf einer Geraden. Zieh eine Ecke weiter weg.': 'Три вершини лежать майже на одній прямій. Відсунь одну вершину далі.',
+        // konstruktion7 (Planfigur = рисунок-ескіз, Thaleskreis = коло Фалеса, the case WSW = КСК as uk-2; the steps are whole list items;
+        // the step buttons 'Alle Schritte', 'Von vorn' are words of the uk-3 block above, 'Winkel $\\alpha$' is in geometrie)
+        'Tangenten von P': 'Дотичні з точки P', 'Dreieck aus c, α, β': 'Трикутник за c, α, β', 'Tangenten an zwei Kreise': 'Дотичні до двох кіл',
+        'Konstruktion': 'Побудова', '◀ Zurück': '◀ Назад', 'Weiter ▶': 'Далі ▶', 'Winkel $\\beta$': 'Кут $\\beta$', 'c = 6 cm': 'c = 6 см',
+        'Konstruktion der Tangenten von einem Punkt an einen Kreis': 'Побудова дотичних до кола з точки',
+        'Konstruktion eines Dreiecks aus einer Seite und zwei Winkeln': 'Побудова трикутника за стороною і двома кутами',
+        'Konstruktion der gemeinsamen Tangenten an zwei Kreise': 'Побудова спільних дотичних до двох кіл',
+        'Gegeben sind ein Kreis $k$ um $M$ mit $r = 2$ cm und ein Punkt $P$ außerhalb von $k$.': 'Дано коло $k$ із центром $M$ і $r = 2$ см та точку $P$ поза колом $k$.',
+        'Verbinde $M$ und $P$.': 'Сполучи $M$ і $P$.',
+        'Konstruiere die Mittelsenkrechte von $\\overline{MP}$: zwei Kreisbögen um $M$ und $P$ mit demselben Radius. Sie schneidet $\\overline{MP}$ im Mittelpunkt $H$.':
+            'Побудуй серединний перпендикуляр до $\\overline{MP}$: дві дуги з центрами $M$ і $P$ однакового радіуса. Він перетинає $\\overline{MP}$ у середині $H$.',
+        'Zeichne den Kreis um $H$ durch $M$ und $P$, den Thaleskreis über $\\overline{MP}$.': 'Проведи коло з центром $H$ через $M$ і $P$ — коло Фалеса над $\\overline{MP}$.',
+        'Er schneidet $k$ in $B_1$ und $B_2$. Nach dem Satz des Thales sind die Winkel $\\angle MB_1P$ und $\\angle MB_2P$ rechte Winkel.':
+            'Воно перетинає $k$ у точках $B_1$ і $B_2$. За теоремою Фалеса кути $\\angle MB_1P$ і $\\angle MB_2P$ прямі.',
+        'Die Geraden $PB_1$ und $PB_2$ stehen in $B_1$ und $B_2$ senkrecht auf dem Radius: Das sind die beiden Tangenten von $P$ an $k$.':
+            'Прямі $PB_1$ і $PB_2$ перпендикулярні до радіусів у точках $B_1$ і $B_2$: це дві дотичні з точки $P$ до кола $k$.',
+        'Fertige eine Planfigur an und markiere, was gegeben ist: $c = 6$ cm, $\\alpha$ und $\\beta$. Das ist der Fall WSW.':
+            'Зроби рисунок-ескіз і познач, що дано: $c = 6$ см, $\\alpha$ і $\\beta$. Це випадок КСК (сторона і два прилеглі кути).',
+        'Zeichne die Strecke $\\overline{AB}$ mit $c = 6$ cm.': 'Накресли відрізок $\\overline{AB}$ завдовжки $c = 6$ см.',
+        'Trage in $A$ den Winkel $\\alpha$ an.': 'Побудуй при вершині $A$ кут $\\alpha$.', 'Trage in $B$ den Winkel $\\beta$ an.': 'Побудуй при вершині $B$ кут $\\beta$.',
+        'Die freien Schenkel schneiden sich im Punkt $C$.': 'Вільні сторони кутів перетинаються в точці $C$.',
+        'Zeichne das Dreieck $ABC$. Probe: Miss $\\gamma$ und vergleiche mit $180^\\circ - \\alpha - \\beta$.':
+            'Накресли трикутник $ABC$. Перевірка: виміряй $\\gamma$ і порівняй із $180^\\circ - \\alpha - \\beta$.',
+        'Gegeben sind $k_1$ um $M_1$ mit $r_1 = 2$ cm und $k_2$ um $M_2$ mit $r_2 = 1$ cm. Gesucht sind die beiden gemeinsamen äußeren Tangenten.':
+            'Дано коло $k_1$ із центром $M_1$ і $r_1 = 2$ см та коло $k_2$ із центром $M_2$ і $r_2 = 1$ см. Треба побудувати дві спільні зовнішні дотичні.',
+        'Zeichne den Hilfskreis $h$ um $M_1$ mit dem Radius $r_1 - r_2 = 1$ cm.': 'Проведи допоміжне коло $h$ із центром $M_1$ і радіусом $r_1 - r_2 = 1$ см.',
+        'Konstruiere die Tangenten von $M_2$ an $h$ wie bei „Tangenten von P“: Der Thaleskreis über $\\overline{M_1M_2}$ schneidet $h$ in $T_1$ und $T_2$.':
+            'Побудуй дотичні з точки $M_2$ до кола $h$, як у задачі «Дотичні з точки P»: коло Фалеса над $\\overline{M_1M_2}$ перетинає $h$ у точках $T_1$ і $T_2$.',
+        'Verlängere $M_1T_1$ und $M_1T_2$ bis zum Kreis $k_1$: die Berührungspunkte $B_1$ und $B_2$.': 'Продовж $M_1T_1$ і $M_1T_2$ до кола $k_1$: це точки дотику $B_1$ і $B_2$.',
+        'Verschiebe die Hilfstangenten um $r_2$ nach außen: Die Parallelen durch $B_1$ und $B_2$ sind die gemeinsamen Tangenten. Sie berühren $k_2$ dort, wo der Radius senkrecht auf ihnen steht.':
+            'Перенеси допоміжні дотичні на $r_2$ назовні: паралельні їм прямі через $B_1$ і $B_2$ — це спільні дотичні. Вони дотикаються до $k_2$ там, де радіус перпендикулярний до них.',
+        'Du kannst $P$ verschieben, in jedem Schritt.': 'Точку $P$ можна пересувати на кожному кроці.', 'Du kannst $M_2$ verschieben, in jedem Schritt.': 'Точку $M_2$ можна пересувати на кожному кроці.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
@@ -251,6 +283,9 @@ window.BuchUK && BuchUK.add('gy7', {
         // titelbildgy7 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: ein Kreis mit rechtwinkligem Dreieck über dem Durchmesser, eine Pyramide im Schrägbild, ein Ikosaeder, ein Kreisdiagramm und eine Zahlengerade mit einer Zahl und ihrer Gegenzahl',
             'Обкладинка: коло з прямокутним трикутником, що спирається на діаметр, піраміда на об’ємному рисунку, ікосаедр, кругова діаграма й координатна пряма з числом і протилежним до нього числом'],
+        // konstruktion7: the warning after "$\alpha + \beta = 190^\circ$"
+        [': Die freien Schenkel schneiden sich nicht. Ein solches Dreieck gibt es nicht, denn die Winkelsumme im Dreieck beträgt $180^\\circ$.',
+            ': вільні сторони кутів не перетинаються. Такого трикутника не існує, бо сума кутів трикутника дорівнює $180^\\circ$.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
@@ -375,5 +410,7 @@ window.BuchUK && BuchUK.add('gy7', {
             'Три $1серединні перпендикуляри$2 перетинаються в одній точці $$U$$. Вона рівновіддалена від усіх трьох вершин:'],
         [/Die drei (<span class="g-cy">)(?:Winkelhalbierenden|\u0003\d+\u0004)(<\/span>) schneiden sich in einem Punkt \$I\$\. Er hat von allen drei <b>Seiten<\/b> denselben Abstand:/g,
             'Три $1бісектриси$2 перетинаються в одній точці $$I$$. Вона віддалена від усіх трьох <b>сторін</b> на ту саму відстань:'],
+        // konstruktion7: "SCHRITT 2 VON 5"
+        [/SCHRITT (\d+) VON (\d+)/g, 'КРОК $1 З $2'],
     ]
 });
