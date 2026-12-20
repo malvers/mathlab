@@ -94,6 +94,9 @@ window.BuchUK && BuchUK.add('geometrie', {
         // book uk-9 mathegy7-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // titelbildgy9 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel',
+            'Обкладинка: прямокутний трикутник із квадратами на його сторонах, золотий прямокутник зі спіраллю, коло між двома шестикутниками й парабола'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
