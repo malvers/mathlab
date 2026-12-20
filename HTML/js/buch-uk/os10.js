@@ -21,6 +21,9 @@ window.BuchUK && BuchUK.add('os10', {
         'Rentenversicherung': 'Пенсійне страхування', 'Krankenversicherung': 'Медичне страхування', 'Pflegeversicherung': 'Страхування на випадок догляду',
         'Arbeitslosen\u00adversicherung': 'Страхування на випадок безробіття',
         // book uk-6 mathe10-uk:
+        // stumpfos10 (lb4-2): зрізаний конус / зрізана піраміда, нижній / верхній радіус і ребро; 'Körper' and 'Höhe $h$' are in geometrie
+        'Kegelstumpf': 'Зрізаний конус', 'Pyramidenstumpf': 'Зрізана піраміда', 'Material': 'Матеріал',
+        'Radius unten $R$': 'Нижній радіус $R$', 'Radius oben $r$': 'Верхній радіус $r$', 'Kante unten $a_1$': 'Нижнє ребро $a_1$', 'Kante oben $a_2$': 'Верхнє ребро $a_2$',
         // lohnos10 (lb4-1): the German payslip, Lohnsteuer = податок на заробітну плату, Sozialabgaben = соціальні внески, Arbeitgeberanteil = частка роботодавця
         'Bruttolohn im Monat': 'Зарплата брутто на місяць', 'Lohnsteuer (angenommen)': 'Податок на зарплату (припущення)',
         'Posten': 'Стаття', 'Prozentsatz': 'Ставка', 'Betrag im Monat': 'Сума на місяць', 'Lohnsteuer': 'Податок на зарплату', 'Nettolohn': 'Зарплата нетто',
@@ -28,6 +31,20 @@ window.BuchUK && BuchUK.add('os10', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os10/*)
         // book uk-6 mathe10-uk:
+        // stumpfos10: the picture label, the volume as a difference, the slant height and the lateral area S_біч (German M), S_1, S_2 (German G_1, G_2)
+        ['Kegelstumpf im Achsenschnitt und als Körper', 'Зрізаний конус: осьовий переріз і тіло'], ['Pyramidenstumpf im Achsenschnitt und als Körper', 'Зрізана піраміда: осьовий переріз і тіло'],
+        ['\\bigl(G_1 + \\sqrt{G_1 G_2} + G_2\\bigr)', '\\bigl(S_1 + \\sqrt{S_1 S_2} + S_2\\bigr)'],
+        ['Als Differenz: ', 'Як різниця: '], ['ganzer Kegel', 'увесь конус'], ['ganze Pyramide', 'уся піраміда'], [' (Höhe $', ' (висота $'],
+        [' minus abgeschnittene Spitze ', ' мінус відрізана верхівка '], ['Mantellinie $s = ', 'Твірна $s = '],
+        ['$ cm, Mantel $M = \\pi s (R + r)', '$ см, бічна поверхня $S_\\text{біч} = \\pi s (R + r)'],
+        ['Oben und unten gleich groß: das ist ein Zylinder', 'Верхня й нижня основи однакові: це циліндр'],
+        ['Oben und unten gleich groß: das ist ein Quader mit quadratischer Grundfläche', 'Верхня й нижня основи однакові: це прямокутний паралелепіпед із квадратною основою'],
+        [', $V = G \\cdot h$.', ', $V = S_\\text{осн} \\cdot h$.'],
+        ['Holz (', 'Дерево ('], ['Beton (', 'Бетон ('], ['Stahl (', 'Сталь ('], ['$ g/cm³): Masse $', '$ г/см³): маса $'], ['$ г/см³): Masse $', '$ г/см³): маса $'],
+        // the same sentences as the source pieces check.mjs sees (at run time the whole sentences and labels above match first)
+        [' im Achsenschnitt und als Körper', ': осьовий переріз і тіло'],
+        ['Oben und unten gleich groß: das ist ein ', 'Верхня й нижня основи однакові: це '], ['Zylinder', 'циліндр'],
+        ['Quader mit quadratischer Grundfläche', 'прямокутний паралелепіпед із квадратною основою'],
         // lohnos10: the bar (svg label), the legend under it and the summary
         ['Bruttolohn aufgeteilt in Netto, Lohnsteuer und Sozialabgaben, rechts der gestrichelten Linie der Anteil des Arbeitgebers',
             'Зарплата брутто, поділена на нетто, податок і соціальні внески; праворуч від штрихової лінії — частка роботодавця'],
@@ -45,5 +62,8 @@ window.BuchUK && BuchUK.add('os10', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os10/*)
         // book uk-6 mathe10-uk:
+        // stumpfos10: the units after a formula ("$ cm³", "$ g") and on the sliders ("5,0 cm"), never inside the svg
+        [/\$ (g\/cm³|cm³|cm²|cm|g)(?=[ <)])/g, (m, u) => '$ ' + ({ 'g/cm³': 'г/см³', 'cm³': 'см³', 'cm²': 'см²', 'cm': 'см', 'g': 'г' })[u]],
+        [/^(\d+(?:,\d+)?) cm$/, '$1 см'],
     ]
 });
