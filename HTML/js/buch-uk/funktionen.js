@@ -63,6 +63,8 @@ window.BuchUK && BuchUK.add('funktionen', {
         'Funktion und Umkehrfunktion, gespiegelt an y = x': 'Функція й обернена функція, відображені відносно y = x',
         'Basis $a$': 'Основа $a$', 'rechte Seite $b$': 'права частина $b$', 'Lösen': 'Розв’язати',
         'Die Basis muss positiv und von 1 verschieden sein.': 'Основа має бути додатною й не дорівнювати 1.',
+        // graphquiz (lb4-4)
+        'Graph, zu dem der Term gesucht ist': 'Графік, до якого треба знайти формулу', 'Nächster Graph': 'Наступний графік',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -122,6 +124,8 @@ window.BuchUK && BuchUK.add('funktionen', {
         [' · Der Punkt $P(', ' · Точка $P('], [')$ auf $f$ wird zum Punkt $P\'(', ')$ на графіку $f$ переходить у точку $P\'('], [')$ auf $f^{-1}$.', ')$ на графіку $f^{-1}$.'],
         // expgleichung: the check (the sentence without a solution is a rule)
         ['Probe: $', 'Перевірка: $'],
+        // cover (lb4-4): the aria-label of the hero picture
+        ['Graphen der Grundfunktionen', 'Графіки основних функцій'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -171,6 +175,8 @@ window.BuchUK && BuchUK.add('funktionen', {
             Dez: 'грудня' })[mo] + ': <b>' + h + ' год ' + mi + ' хв</b> світлового дня'],
         // expgleichung: "Keine Lösung: $2^x$ ist immer positiv, kann also nie $-3$ werden."
         [/Keine Lösung: \$([^$]*)\^x\$ ist immer positiv, kann also nie \$([^$]*)\$ werden\./g, (m, a, b) => 'Розв’язків немає: $' + a + '^x$ завжди додатне, тому ніколи не дорівнює $' + b + '$.'],
+        // graphquiz: the score "3 richtig" → «Правильно: 3»
+        [/^(\d+) richtig$/, 'Правильно: $1'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:

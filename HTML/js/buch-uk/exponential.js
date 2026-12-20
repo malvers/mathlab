@@ -59,6 +59,27 @@ window.BuchUK && BuchUK.add('exponential', {
         '400 mg eines Wirkstoffs, der Körper baut pro Stunde 20 % ab.': '400 мг діючої речовини, організм щогодини виводить 20 %.',
         '500 Bakterien, die Anzahl verdoppelt sich alle 3 Stunden.': '500 бактерій, їхня кількість подвоюється кожні 3 години.',
         't in Jahre': 't, роки', 't in Stunden': 't, год', 'in €': 'у €', 'in %': 'у %', 'in mg': 'у мг',
+        // SK of skizze (uk-12): the steps of the six sketches (whole labels after the step number; the points written with a semicolon)
+        'Grundfunktion $2^x$, um 4 nach <b>unten</b> verschoben: waagerechte Asymptote $y = -4$.': 'Основна функція $2^x$, зсунута на 4 <b>униз</b>: горизонтальна асимптота $y = -4$.',
+        'Schnittpunkt mit der $y$-Achse: $f(0) = 1 - 4 = -3$.': 'Точка перетину з віссю $y$: $f(0) = 1 - 4 = -3$.',
+        'Nullstelle: $2^x = 4 \\Rightarrow x = 2$.': 'Нуль функції: $2^x = 4 \\Rightarrow x = 2$.',
+        'Ein Punkt mehr: $f(3) = 8 - 4 = 4$. Streng monoton steigend.': 'Ще одна точка: $f(3) = 8 - 4 = 4$. Функція строго зростає.',
+        'Scheitelpunktform: Scheitel $S(1 \\mid 4)$, nach <b>unten</b> geöffnet, so breit wie die Normalparabel.': 'Запис через вершину: вершина $S(1; 4)$, вітки напрямлені <b>вниз</b>, ширина така сама, як у параболи $y = x^2$.',
+        'Nullstellen: $(x - 1)^2 = 4 \\Rightarrow x - 1 = \\pm 2$, also $x = -1$ und $x = 3$.': 'Нулі функції: $(x - 1)^2 = 4 \\Rightarrow x - 1 = \\pm 2$, отже, $x = -1$ і $x = 3$.',
+        'Schnittpunkt mit der $y$-Achse: $f(0) = -1 + 4 = 3$, gespiegelt an $x = 1$ auch $(2 \\mid 3)$.': 'Точка перетину з віссю $y$: $f(0) = -1 + 4 = 3$, а симетрично відносно $x = 1$ — ще й $(2; 3)$.',
+        'Grundfunktion $\\tfrac1x$, um 2 nach rechts verschoben: <b>Polstelle</b> $x = 2$ mit senkrechter Asymptote.': 'Основна функція $\\tfrac1x$, зсунута на 2 праворуч: <b>точка розриву</b> $x = 2$ з вертикальною асимптотою.',
+        'Um 1 nach oben verschoben: waagerechte Asymptote $y = 1$.': 'Зсув на 1 угору: горизонтальна асимптота $y = 1$.',
+        'Nullstelle: $\\tfrac{1}{x - 2} = -1 \\Rightarrow x - 2 = -1 \\Rightarrow x = 1$.': 'Нуль функції: $\\tfrac{1}{x - 2} = -1 \\Rightarrow x - 2 = -1 \\Rightarrow x = 1$.',
+        '$y$-Achse: $f(0) = -\\tfrac12 + 1 = \\tfrac12$; rechts der Polstelle zum Beispiel $f(3) = 2$.': 'Вісь $y$: $f(0) = -\\tfrac12 + 1 = \\tfrac12$; праворуч від точки розриву, наприклад, $f(3) = 2$.',
+        'Grundfunktion $\\log_2 x$, um 1 nach <b>links</b> verschoben: Definitionsbereich $x > -1$, senkrechte Asymptote $x = -1$.': 'Основна функція $\\log_2 x$, зсунута на 1 <b>ліворуч</b>: область визначення $x > -1$, вертикальна асимптота $x = -1$.',
+        'Nullstelle: $x + 1 = 1 \\Rightarrow x = 0$. Sie ist zugleich der Schnittpunkt mit der $y$-Achse.': 'Нуль функції: $x + 1 = 1 \\Rightarrow x = 0$. Це водночас і точка перетину з віссю $y$.',
+        'Weitere Punkte an Zweierpotenzen: $f(1) = 1$, $f(3) = 2$, $f(7) = 3$.': 'Ще точки там, де $x + 1$ — степінь двійки: $f(1) = 1$, $f(3) = 2$, $f(7) = 3$.',
+        'Mittellinie $y = 1$, Amplitude 2: Die Werte liegen zwischen $-1$ und $3$.': 'Середня лінія $y = 1$, амплітуда 2: значення лежать між $-1$ і $3$.',
+        'Periode $2\\pi$ wie beim Sinus. Hochpunkt bei $\\tfrac{\\pi}{2}$, Tiefpunkt bei $\\tfrac{3\\pi}{2}$.': 'Період $2\\pi$, як у синуса. Точка максимуму при $\\tfrac{\\pi}{2}$, точка мінімуму при $\\tfrac{3\\pi}{2}$.',
+        'Auf der Mittellinie bei $0$, $\\pi$ und $2\\pi$.': 'На середній лінії — при $0$, $\\pi$ і $2\\pi$.',
+        'Ausklammern: $x(x^2 - 4) = x(x - 2)(x + 2)$, Nullstellen $-2$, $0$ und $2$.': 'Виносимо за дужки: $x(x^2 - 4) = x(x - 2)(x + 2)$, нулі $-2$, $0$ і $2$.',
+        'Nur ungerade Exponenten: <b>punktsymmetrisch</b> zum Ursprung. Für große $x$ entscheidet $x^3$: rechts nach oben, links nach unten.': 'Лише непарні показники: <b>симетрія</b> відносно початку координат. Для великих $x$ усе вирішує $x^3$: праворуч угору, ліворуч униз.',
+        'Zwei Punkte: $f(1) = -3$ und, symmetrisch, $f(-1) = 3$.': 'Дві точки: $f(1) = -3$ і, симетрично, $f(-1) = 3$.',
         // book uk-6 mathe10-uk:
         // funktionsklassen (lb2-3)
         'Funktionsklasse': 'Клас функцій', 'Typische Graphen der gewählten Funktionsklasse': 'Типові графіки вибраного класу функцій',
@@ -77,6 +98,12 @@ window.BuchUK && BuchUK.add('exponential', {
         // verkettung (lb4-3): Verknüpfung = дія з функціями, Verkettung = складена функція (композиція)
         'Funktion f': 'Функція f', 'Funktion g': 'Функція g', 'Verknüpfung:': 'Дія:', 'Verknüpfung': 'Дія', 'Zwei Funktionen und ihre Verknüpfung': 'Дві функції та результат дії з ними',
         'Ergebnis': 'Результат',
+        // skizze (lb4-4): the buttons, the head and the two fixed sentences ('Nächster Schritt' as gy5 / gy7)
+        'Nächster Schritt': 'Наступний крок', 'Graph zeigen': 'Показати графік', 'Andere Funktion': 'Інша функція',
+        'Skizze: charakteristische Punkte und Asymptoten': 'Ескіз: характерні точки й асимптоти', 'Skizziere ohne Taschenrechner:': 'Побудуй ескіз без калькулятора:',
+        'Jetzt die Punkte glatt verbinden und die Asymptoten beachten. So sieht der Graph aus.': 'Тепер плавно з’єднай точки й зважай на асимптоти. Ось такий вигляд має графік.',
+        'Überleg zuerst selbst: Welche Grundfunktion steckt darin? Wie ist sie verschoben oder gestreckt? Dann Schritt für Schritt aufdecken.':
+            'Спершу подумай самостійно: яка основна функція тут захована? Як її зсунуто чи розтягнуто? Потім відкривай крок за кроком.',
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -142,6 +169,8 @@ window.BuchUK && BuchUK.add('exponential', {
             BuchUK.plural(x.replace('{,}', ','), ...(u === 'Jahre' ? ['рік', 'роки', 'років', 'року'] : ['година', 'години', 'годин', 'години'])) + '</p>'],
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
+        // skizze: "(Funktion 1 von 6)"
+        [/\(Funktion (\d+) von (\d+)\)/g, '(функція $1 з $2)'],
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
