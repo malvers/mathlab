@@ -23,10 +23,10 @@ window.BuchUK && BuchUK.add('finanz', {
         'doppeltes Startkapital': 'подвоєний початковий капітал',
         // book uk-4 mathe8-uk:
         // zins (Zinseszins = складні відсотки, einfache Verzinsung = прості відсотки; the letters K_0, p, n, q as in the chapter text)
-        'Startkapital $K_0$ in €': 'Початковий вклад $K_0$, €', 'Zinssatz $p$': 'Відсоткова ставка $p$', 'Laufzeit $n$': 'Строк $n$',
-        'Jahre': 'Роки', 'Kapital in €': 'Вклад, €', 'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Вклад рік за роком: складні й прості відсотки',
+        'Startkapital $K_0$ in €': 'Початковий капітал $K_0$, €', 'Zinssatz $p$': 'Відсоткова ставка $p$', 'Laufzeit $n$': 'Строк $n$',
+        'Jahre': 'Роки', 'Kapital in €': 'Капітал, €', 'Kapital Jahr für Jahr: Zinseszins und einfache Verzinsung': 'Капітал рік за роком: складні й прості відсотки',
         'mit Zinseszins &nbsp;': 'складні відсотки &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'прості відсотки (на відсотки відсотки не нараховують)',
-        'doppeltes Startkapital': 'подвоєний початковий вклад',
+        'doppeltes Startkapital': 'подвоєний початковий капітал',
         // book uk-6 mathe10-uk:
         // tilgung (lb4-1): Annuitätendarlehen = ануїтетний кредит, Ratentilgung = диференційоване погашення, Tilgung = погашення, Rate = платіж
         'Annuitätendarlehen': 'Ануїтетний кредит', 'Ratentilgung': 'Диференційоване погашення', 'Sparplan': 'План заощаджень',

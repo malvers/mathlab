@@ -8,8 +8,9 @@
  * translates what they write at the moment they write it: innerHTML, insertAdjacentHTML, textContent, title, aria-label,
  * placeholder and canvas text. js/buch.js itself has its Ukrainian words inline (Buch.t(de, en, es, it, fr, sw, pt, nl, tr,
  * uk), Buch.lang === 'uk'). A copy and not a shared core: the other engines stay byte for byte as they are; the engine part
- * below ("the module files" up to the end) is the same code as in js/buch-tr.js, only the guard of tr() differs (no
- * percent and narrow-space rules: Ukrainian writes 30 % and 1 000 like the German widgets).
+ * below ("the module files" up to the end) is the same code as in js/buch-tr.js, only the start of tr() differs (no
+ * percent and narrow-space rules: Ukrainian writes 30 % and 1 000 like the German widgets; a bare "5.000" of the money
+ * sliders becomes "5 000").
  *
  * The words of each widget module are in their own file, js/buch-uk/<module>.js for js/buch-<module>.js, which the
  * Ukrainian page loads right after the module and which registers itself with BuchUK.add(name, { word, phrase, rule }).
@@ -174,13 +175,21 @@
         // whole labels: the text between two tags, and the words in title, aria-label, placeholder, alt
         return s.split(SPLIT).map(part => {
             if (part[0] === '<') return part.replace(ATTR, (all, a, v, b) => a + plain(v) + b);
-            const w = word(part); return w != null ? w : part;
+            const w = word(part); return w != null ? w : THOU.test(part) ? thou(part) : part;
         }).join('');
     }
 
+    // Ukrainian only: one number with German thousands dots ("5.000", "10.000,00 €", "2.400 %") → narrow no-break spaces;
+    // for a whole string (tr) and for the text between two tags (html: the cells of a table)
+    const THOU = /^\s*[-−]?\d{1,3}(?:\.\d{3})+(?:,\d+)?\s*(?:€|%)?\s*$/;
+    const thou = s => s.length < 40 ? s.replace(/\.(?=\d{3}(?!\d))/g, '\u202f') : s;
     // remembered: a widget draws the same labels again and again
     const memo = { p: new Map(), h: new Map() };
     function tr(s, kind) {
+        // Ukrainian only: a bare number with German thousands dots, as the money sliders write it with toLocaleString('de-DE')
+        // ("5.000", "10.000 €", "2.400,50 €"), gets the narrow no-break space of Ukrainian (5 000) - only a whole short string
+        // of one number with at most € or %, so an SVG path or a decimal point is never touched
+        if (typeof s === 'string' && THOU.test(s)) return thou(s);
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
         if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\]/.test(s)) return s;
         if (dirty) compile();
