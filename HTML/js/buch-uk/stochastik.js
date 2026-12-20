@@ -44,6 +44,10 @@ window.BuchUK && BuchUK.add('stochastik', {
         'Kugeln $n$': 'Кульки $n$', 'Ziehungen $k$': 'Вибори $k$', 'n kleiner': 'зменшити n', 'n größer': 'збільшити n', 'k kleiner': 'зменшити k',
         'k größer': 'збільшити k', 'mit Reihenfolge': 'з урахуванням порядку', 'ohne Reihenfolge': 'без урахування порядку', 'Reihenfolge': 'Порядок',
         'Zurücklegen': 'Повернення', 'Einmal ziehen': 'Витягнути один раз', 'URNE': 'УРНА',
+        // ziegen (Ziegenproblem = задача про кіз, Moderator = ведучий; no gendered past for «ти»: «Вибір змінено»; the doors with numbers are rules)
+        'Neues Spiel': 'Нова гра', 'Strategie': 'Стратегія', 'Spiele': 'Ігри', 'Autos': 'Автомобілі', 'Gewinnquote': 'Частка виграшів',
+        'du: bleiben': 'ти: залишаєшся', 'du: wechseln': 'ти: змінюєш', 'Rechner: bleiben': 'комп’ютер: залишається', 'Rechner: wechseln': 'комп’ютер: змінює',
+        '1000 Spiele vom Rechner spielen lassen': 'Нехай комп’ютер зіграє 1000 ігор',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -92,6 +96,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         [' Genau dafür gibt es die Formel.', ' Саме для цього й існує формула.'],
         // baum-hero (an aria label: only as a phrase)
         ['Baumdiagramm: zwei Kugeln ohne Zurücklegen', 'Дерево ймовірностей: дві кульки без повернення'],
+        // ziegen
+        ['Hinter einer Tür steht ein Auto, hinter den anderen beiden je eine Ziege. Wähle eine Tür.', 'За одними дверима стоїть автомобіль, за двома іншими — по козі. Вибери двері.'],
+        ['Gewonnen – das Auto! ', 'Виграш — автомобіль! '], ['Leider eine Ziege. ', 'На жаль, коза. '], ['Du hast gewechselt.', 'Вибір змінено.'], ['Du bist geblieben.', 'Вибір не змінено.'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -129,6 +136,11 @@ window.BuchUK && BuchUK.add('stochastik', {
         [/(\d+) Kugeln Eis aus (\d+) Sorten, eine Sorte darf mehrfach vorkommen/g, (m, k, n) => k + ' ' + BuchUK.plural(k, 'кулька', 'кульки', 'кульок') + ' морозива з ' + n + ' сортів, сорт може повторюватися'],
         [/Anzahl der Möglichkeiten: <span class="b-res">\$([^$]*)\$/g, (m, t) => 'Кількість можливостей: <span class="b-res">$' + t.replace(/\\binom\{([^{}]+)\}\{([^{}]+)\}/g, (b, n, k) => 'C_{' + n + '}^{' + k + '}') + '$'],
         [/(\d{1,3}(?:\.\d{3})*) Möglichkeiten sind zu viele zum Auflisten\./g, (m, n) => n.replace(/\./g, '\u202f') + ' можливостей — забагато, щоб перелічити.'],
+        // ziegen: the doors with their numbers (the aria label and the plate), the host's sentence and the two buttons
+        [/aria-label="Tür (\d)"><span class="st-door-no">TÜR (\d)</g, 'aria-label="Двері $1"><span class="st-door-no">ДВЕРІ $2<'],
+        [/Der Moderator weiß, wo das Auto steht, und öffnet Tür (\d): eine Ziege\. Bleibst du oder wechselst du\?/g,
+            'Ведучий знає, де стоїть автомобіль, і відчиняє двері $1: там коза. Ти залишаєшся чи змінюєш вибір?'],
+        [/(data-act="stay">)Bei Tür (\d) bleiben</g, '$1Залишитися біля дверей $2<'], [/(data-act="swap" data-to="\d">)Zu Tür (\d) wechseln</g, '$1Перейти до дверей $2<'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:

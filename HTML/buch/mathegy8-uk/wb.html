@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 8 · Розділ В · Моделювання за допомогою випадкових чисел | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Випадкові числа, метод Монте-Карло, задача про кіз, альбом із наліпками. Розділ В інтерактивного підручника Математика · Gymnasium 8: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 3 · ТРАВЕНЬ · ЧЕРВЕНЬ</p>
+            <h1>Моделювання за допомогою випадкових чисел</h1>
+            <p class="b-hero-lead">Скільки пакетиків треба купити, щоб заповнити альбом із наліпками? Чи варто в задачі про кіз змінювати двері? Чому дорівнює $\pi$?
+                Деякі запитання важко обчислити, але легко перевірити на досліді — і до того ж тисячу разів за секунду. Ти навчишся отримувати <b>випадкові числа</b>,
+                будувати <b>структурно рівноцінні</b> випадкові експерименти й моделювати <b>методом Монте-Карло</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">МОНТЕ-КАРЛО</span><span class="b-chip">ЗАДАЧА ПРО КІЗ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="mcpi8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>отримувати <b>випадкові числа</b> за допомогою кубиків, колеса фортуни, урн, таблиць і калькулятора</li>
+                <li>будувати, проводити й аналізувати <b>структурно рівноцінні</b> випадкові експерименти</li>
+                <li>відповідати за допомогою моделювання на запитання, які важко обчислити: $\pi$, задача про кіз, альбом із наліпками</li>
+                <li>отримати <b>уявлення</b> про те, де сьогодні використовують моделювання</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1/6" data-ph="Дріб"><p class="b-q-text">$P(6)$ для кубика?</p><div class="b-sol"><p>Одне із шести чисел.</p></div></div>
+            <div class="b-q" data-ans="0,25" data-ph="Десятковий дріб"><p class="b-q-text">Яку частку становлять 250 із 1000?</p><div class="b-sol"><p>$\tfrac{250}{1000}$</p></div></div>
+            <div class="b-q" data-ans="3,14" data-ph="Десятковий дріб"><p class="b-q-text">Запиши $\pi$ з двома знаками після коми.</p><div class="b-sol"><p>$\pi = 3{,}14159\ldots$</p></div></div>
+            <div class="b-q" data-ans="1/3" data-ph="Дріб"><p class="b-q-text">За одними з трьох дверей — виграш. З якою ймовірністю ти влучиш у правильні двері, якщо вибираєш навмання?</p><div class="b-sol"><p>Одні з трьох.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">КРАПЛІ ДОЩУ</div>
+            <div class="b-text"><p>Накресліть квадрат, а в ньому — чверть круга з центром в одній вершині. Кидайте рисові зернятка навмання на аркуш і рахуйте, скільки їх потрапило в чверть круга, а скільки — у квадрат.</p>
+                <ul><li>Як це відношення пов’язане з $\pi$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЛИХОМАНКА КОЛЕКЦІОНЕРА</div>
+            <div class="b-text"><p>Альбом має 6 наліпок, у кожному пакетику одна. Відтворіть це кубиком: скільки разів треба кинути кубик, доки кожне число не випаде принаймні раз?</p>
+                <ul><li>Зберіть результати всього класу. Скільки кидків потрібно в середньому?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ТРИ СТАКАНЧИКИ</div>
+            <div class="b-text"><p>Під одним із трьох стаканчиків лежить монета. Одна людина знає, під яким. Ви вибираєте стаканчик, а тоді вона піднімає інший, порожній. Ви залишаєтеся при своєму виборі чи змінюєте його?</p>
+                <ul><li>Зіграйте 20 раундів зі зміною вибору й 20 без зміни. Що ви помічаєте?</li></ul></div>
+            <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЧИСЛО π НАВМАННЯ</span><span class="b-lab-what">Точки дощем падають у квадрат</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Випадкові числа й Монте-Карло" data-toc-k="1" data-toc-short="1 Монте-Карло">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">CAS · 4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Випадкові числа й структурно рівноцінні експерименти</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Гральний кубик — це генератор випадкових чисел від 1 до 6. Колесо фортуни з 10 секторами дає цифри від 0 до 9.
+                Калькулятор генерує такі числа за лічені секунди. Так можна відтворити будь-який випадковий експеримент, що має таку саму <b>будову</b>:
+                монета поводиться так само, як «випадкова цифра парна».</p></div></div>
+            <div class="b-text"><p>Так можна оцінити навіть $\pi$. Чверть круга радіусом 1 має площу $\tfrac{\pi}{4} \approx 0{,}785$, а квадрат навколо неї — площу 1.
+                Якщо дуже багато точок випадково падають у квадрат, то приблизно $\tfrac{\pi}{4}$ з них потрапляє в чверть круга. Помноживши на 4, отримуємо оцінку для $\pi$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МОДЕЛЮВАННЯ</div>
+                <div class="b-text">
+                    <p>Для випадкового експерименту будують <b>структурно рівноцінний</b> експеримент: стільки ж результатів із тими самими ймовірностями, але його легше провести.</p>
+                    <p><b>Випадкові числа</b> дають кубик, колесо фортуни, урна, таблиці й калькулятор, у CAS, наприклад, <code>randInt(1,6)</code>, в електронній таблиці <code>=RANDBETWEEN(1;6)</code>.</p>
+                    <p>Багато повторень дають <b>відносну частоту</b>, яка оцінює шукану ймовірність. Це називають <b>методом Монте-Карло</b>.</p>
+                    <p>Більше повторень роблять оцінку надійнішою, але ніколи — абсолютно точною.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Псевдовипадковість:</b> комп’ютер не вміє кидати кубик. Він обчислює числа за формулою, і вони виглядають такими безладними, ніби випадкові.</p>
+            <p class="b-note"><b>Площа круга:</b> круг радіусом $r$ має площу $\pi r^2$. Докладніше — у 9 класі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВИПАДКОВІ ЦИФРИ ЯК МОНЕТА Й КУБИК</div>
+        <p class="b-help" style="margin:0 0 12px">Читай таблицю як монету або як кубик. Кнопка «Нова таблиця» дає нові випадкові цифри.</p>
+        <div data-widget="ziffern8"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · π З ДОЩУ</div>
+        <p class="b-help" style="margin:0 0 12px">Нехай точки випадково падають у квадрат. Жовті точки лежать у чверті круга. Скільки точок потрібно для двох правильних знаків після коми?</p>
+        <div data-widget="mcpi8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · СТРУКТУРНО РІВНОЦІННІ</div>
+            <div class="b-text"><p>Побудуй за допомогою випадкових цифр від 0 до 9 структурно рівноцінні експерименти: а) монета &nbsp; б) кубик &nbsp; в) кидок у баскетболі, який влучає з імовірністю 70 %</p></div>
+            <div class="b-sol"><p>а) парна цифра — герб, непарна — число &nbsp; б) використовувати цифри від 1 до 6, а 0, 7, 8, 9 пропускати</p>
+                <p>в) <span class="b-res">цифри від 0 до 6 — влучання, від 7 до 9 — промах</span>, бо 7 із 10 цифр — це 70 %.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ОЦІНЮЄМО π</div>
+            <div class="b-text"><p>Із 1000 випадкових точок у квадраті 791 лежить у чверті круга. Яке наближення для $\pi$ отримуємо?</p></div>
+            <div class="b-sol"><p>Частка $\tfrac{791}{1000} = 0{,}791 \approx \tfrac{\pi}{4}$, отже, <span class="b-res">$\pi \approx 4 \cdot 0{,}791 = 3{,}164$</span>.</p>
+                <p>Уже другий знак після коми ще неправильний. Для більшої точності потрібно дуже багато точок.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Як змоделювати за допомогою випадкових цифр а) колесо фортуни з 5 однаковими секторами, б) місяць народження людини, в) пенальті, який влучає з імовірністю $\tfrac34$?</p></div>
+            <div class="b-sol"><p>а) цифри від 0 до 4, решту пропускати (або по дві цифри на сектор) &nbsp; б) пари цифр від 01 до 12, решту пропускати &nbsp; в) цифри 1, 2, 3 — влучання, 4 — промах, усі інші пропускати</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Змоделюй за таблицею вище 50 підкидань монети. Скільки разів випадає герб? Порівняйте результати всього класу.</p></div>
+            <div class="b-sol"><p>Здебільшого від 20 до 30. Усі результати разом лежать набагато ближче до $0{,}5$, ніж окремі.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У «дощі для π» спочатку випусти 100, а потім 10 000 точок і щоразу запиши наближення. Повтори це тричі. Скільки знаків $\pi$ приблизно правильні?</p></div>
+            <div class="b-sol"><p>При 100 точках часто правильна лише 3, при 10 000 точок здебільшого 3,1. Метод Монте-Карло простий, але повільний.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Стрілець влучає з імовірністю 40 %. Змоделюй за допомогою випадкових цифр 20 разів по 5 пострілів і порахуй, скільки разів він влучає принаймні двічі. Порівняй із результатом обчислення, приблизно $0{,}66$.</p></div>
+            <div class="b-sol"><p>Цифри від 0 до 3 — влучання, від 4 до 9 — промах. З 20 повторень приблизно 13 успішні, але значення помітно коливаються.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> Напиши програму, яка 1000 разів кидає два кубики й рахує, скільки разів сума очок дорівнює 7. Порівняй із класичною ймовірністю з розділу 2.1.</p></div>
+            <div class="b-sol"><p>Цикл на 1000 повторень: <code>a:=randInt(1,6)</code>, <code>b:=randInt(1,6)</code>, якщо <code>a+b=7</code>, то збільшити лічильник на 1. Результат здебільшого між 140 і 190, очікується приблизно $\tfrac16 \cdot 1000 \approx 167$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3,164" data-ph="Десятковий дріб"><p class="b-q-text">Яке наближення для $\pi$ виходить у прикладі 2?</p><div class="b-sol"><p>$4 \cdot 0{,}791$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="Кількість"><p class="b-q-text">Скільки з цифр від 0 до 9 означають «влучання» для гравця, який влучає з імовірністю 70 %?</p><div class="b-sol"><p>70 % від 10</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Випадкові цифри від 0 до 9 мають відтворити чесну монету. Яке правило структурно рівноцінне?</p><div class="b-mc"><button>від 0 до 3 — герб, інакше число</button><button>парна — герб, непарна — число</button><button>0 — герб, інакше число</button></div><div class="b-sol"><p>По п’ять цифр для кожного боку.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Моделювання на практиці" data-toc-k="2" data-toc-short="2 Практика">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Моделювання на практиці</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Троє дверей: за одними стоїть автомобіль, за двома іншими — по козі. Ти вибираєш двері. Ведучий, який знає, де стоїть автомобіль,
+                відчиняє інші двері з козою й питає: «Хочеш змінити вибір?» Більшість людей каже: «Байдуже, тепер шанси 50 на 50». Моделювання показує зовсім інше.</p></div></div>
+            <div class="b-text"><p>Хто змінює вибір, виграє тоді й лише тоді, коли перший вибір був <b>неправильним</b>. Так буває у двох випадках із трьох. Хто залишається, виграє лише тоді, коли перший вибір був правильним:
+                в одному випадку з трьох. Отже, зміна вибору подвоює шанси на виграш.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НАВІЩО МОДЕЛЮЮТЬ</div>
+                <div class="b-text">
+                    <p>Якщо експеримент задорогий, занебезпечний, задовгий або його важко обчислити, його відтворюють на комп’ютері.</p>
+                    <p><b>Модель</b> визначає, що важливе і які ймовірності діють. Результат не кращий за модель.</p>
+                    <p>Моделювання дає <b>оцінки</b>. Більше повторень роблять їх точнішими.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Моделювання сьогодні:</b> прогнози погоди, поширення хвороб, тренажери для навчання пілотів, захист від катастроф і планування дорожнього руху.</p>
+            <p class="b-note"><b>На стадіоні:</b> якої довжини будуть черги біля входу, якщо кожну десяту людину ретельно перевірятимуть? Таке заздалегідь випробовують у моделюванні.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЗАДАЧА ПРО КІЗ</div>
+        <p class="b-help" style="margin:0 0 12px">Зіграй кілька раундів самостійно, зі зміною вибору й без неї. Потім нехай тисячу ігор зіграє комп’ютер.</p>
+        <div data-widget="ziegen"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · АЛЬБОМ ІЗ НАЛІПКАМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Відкривай пакетик за пакетиком або заповни одразу тисячу альбомів. Скільки пакетиків потрібно в середньому і наскільки це коливається?</p>
+        <div data-widget="sammel8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗАДАЧА ПРО КІЗ ІЗ КУБИКОМ</div>
+            <div class="b-text"><p>Змоделюй кубиком: 1 або 2 означає «автомобіль за дверима 1», 3 або 4 — «за дверима 2», 5 або 6 — «за дверима 3». Ти завжди вибираєш двері 1. Коли ти виграєш, якщо змінюєш вибір?</p></div>
+            <div class="b-sol"><p>Якщо автомобіль за дверима 2 або 3 (кубик показує від 3 до 6), ведучий відчиняє інші двері з козою, і зміна вибору виграє.</p>
+                <p><span class="b-res">$P(\text{виграш зі зміною вибору}) = \tfrac46 = \tfrac23$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · АЛЬБОМ ІЗ НАЛІПКАМИ</div>
+            <div class="b-text"><p>Альбом має 10 наліпок. Моделювання з 1000 альбомами дає в середньому приблизно 29 пакетиків. Що це означає для того, хто купує 10 пакетиків?</p></div>
+            <div class="b-sol"><p>З 10 пакетиками альбом майже ніколи не буде заповнений. У середньому потрібно майже втричі більше пакетиків, ніж наліпок, а приблизно в кожному двадцятому випадку — навіть понад 50.</p>
+                <p><span class="b-res">Обмінюватися вигідно.</span> Наприкінці бракує лише кількох наліпок, і майже кожен пакетик приносить повтор.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Зіграйте в задачу про кіз у підручнику по 30 разів зі зміною вибору й без неї. Порівняйте свої відносні частоти з $\tfrac23$ і $\tfrac13$.</p></div>
+            <div class="b-sol"><p>Зі зміною вибору зазвичай виходить близько $0{,}67$, без зміни — близько $0{,}33$. При лише 30 іграх значення ще помітно коливаються.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Назви три галузі, у яких сьогодні використовують комп’ютерне моделювання, і для однієї з них опиши, що моделюють.</p></div>
+            <div class="b-sol"><p>Наприклад, погода (як рухаються повітря, тепло й волога), медицина (як хвороба поширюється від людини до людини), авіатренажер (як літак реагує на команди керування), дорожній рух, клімат, краш-тести.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Альбом має 6 наліпок. Змоделюй 10 заповнених альбомів кубиком або в підручнику. Яке середнє значення виходить? Порівняй з теоретичним значенням $6 \cdot \left(1 + \tfrac12 + \tfrac13 + \tfrac14 + \tfrac15 + \tfrac16\right) = 14{,}7$.</p></div>
+            <div class="b-sol"><p>Для 10 альбомів середнє здебільшого між 11 і 19. Що більше альбомів, то ближче до 14,7.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Біля входу на стадіон кожну людину з імовірністю 10 % перевіряють ретельно (2 хвилини), інакше — коротко (20 секунд). Скільки часу в середньому витрачає контролер на одну людину?
+            Як змоделювати за допомогою випадкових цифр, якої довжини буде черга?</p></div>
+            <div class="b-sol"><p>$0{,}1 \cdot 120 + 0{,}9 \cdot 20 = 12 + 18 = 30$ секунд. Моделювання: цифра 0 означає ретельну перевірку, від 1 до 9 — коротку. Додатково кубиком визначають, скільки людей приходить щохвилини, і ведуть облік черги.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Варіант із 4 дверима й одним автомобілем: після твого вибору ведучий відчиняє одні двері з козою. Ти можеш навмання перейти до одних із двох інших зачинених дверей. Чи вигідно це? Змоделюй або обчисли.</p></div>
+            <div class="b-sol"><p>Без зміни: $\tfrac14$. Зі зміною: перший вибір неправильний з імовірністю $\tfrac34$, тоді автомобіль за одними з двох інших дверей, і ти влучаєш у них з імовірністю $\tfrac12$: $\tfrac34 \cdot \tfrac12 = \tfrac38$. Змінювати вибір вигідно.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2/3" data-ph="Дріб"><p class="b-q-text">З якою ймовірністю виграєш у задачі про кіз, якщо змінюєш вибір?</p><div class="b-sol"><p>Якщо перший вибір був неправильним.</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="секунд"><p class="b-q-text">Середній час перевірки на одну людину у вправі 9?</p><div class="b-sol"><p>$12 + 18$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="Дріб"><p class="b-q-text">Ймовірність виграшу зі зміною вибору при 4 дверях (вправа 10)?</p><div class="b-sol"><p>$\tfrac34 \cdot \tfrac12$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>У тесті 10 запитань «так — ні», і хтось лише вгадує. Як змоделювати за допомогою випадкових цифр, як часто при цьому принаймні 7 відповідей правильні?</p></div>
+            <div class="b-sol"><p>Парна цифра — правильно, непарна — неправильно. Кожні 10 цифр — один тест. Програти багато тестів і порахувати, як часто серед них принаймні 7 парних цифр.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Коли кубик моделюють випадковими цифрами, 0, 7, 8 і 9 пропускають. Скільки цифр у середньому потрібно на 100 кидків? Чому?</p></div>
+            <div class="b-sol"><p>Придатні лише 6 із 10 цифр, отже, потрібно приблизно $\tfrac{100}{0{,}6} \approx 167$ цифр.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Поясни тому, хто не вірить у задачу про кіз, ці $\tfrac23$ на прикладі 100 дверей: ти вибираєш одні, ведучий відчиняє 98 дверей із козами. Ти зміниш вибір?</p></div>
+            <div class="b-sol"><p>Твої двері мають ймовірність $\tfrac{1}{100}$. Одні двері, які ведучий залишив із 99, мають $\tfrac{99}{100}$. Змінюй вибір!</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: казино дає назву" data-toc-k="Е" data-toc-short="Монте-Карло">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Монте-Карло: казино дає назву</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>У 1940-х роках математик <b>Станіслав Улам</b> і його колеги в Лос-Аламосі в США працювали над задачами, яких ніхто не міг обчислити.
+                Улам, розкладаючи пасьянс, придумав: замість того щоб довго обчислювати шанси на успіх пасьянсу, можна просто дуже багато разів його розкласти й порахувати —
+                найкраще за допомогою однієї з нових обчислювальних машин.</p>
+            <p>Оскільки метод грається з випадком, він отримав назву славетного казино в Монако. 1949 року <b>Ніколас Метрополіс</b> і Улам опублікували
+                статтю «The Monte Carlo Method». Сьогодні моделювання методом Монте-Карло використовують у прогнозах погоди, у медицині й у зображеннях анімаційних фільмів.</p>
+            <p>Задача про кіз також прославилася завдяки моделюванню. Коли оглядачка Мерилін вос Савант 1990 року порадила в американському журналі змінювати вибір,
+                вона отримала тисячі обурених листів, багато з них — від людей із науковим ступенем. Лише перевірка обчисленнями й дослідами переконала більшість.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> N. Metropolis, S. Ulam: The Monte Carlo Method. Journal of the American Statistical Association 44 (1949), с. 335–341.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВИПАДКОВІ ЧИСЛА</h4><p>кубик, колесо фортуни, урна, таблиця, калькулятор</p></div>
+        <div><p><code>randInt(1,6)</code></p></div></div>
+    <div class="b-rueck"><div><h4>СТРУКТУРНО РІВНОЦІННИЙ</h4><p>стільки ж результатів із тими самими ймовірностями</p></div>
+        <div><p>Монета: цифра парна чи непарна</p></div></div>
+    <div class="b-rueck"><div><h4>МОНТЕ-КАРЛО</h4><p>повторювати дуже багато разів, відносна частота оцінює ймовірність</p></div>
+        <div><p>$\pi \approx 4 \cdot$ частка в чверті круга</p></div></div>
+    <div class="b-rueck"><div><h4>ЗАДАЧА ПРО КІЗ</h4><p>зміна вибору виграє з імовірністю $\tfrac23$</p></div>
+        <div><p>100 дверей: $\tfrac{99}{100}$</p></div></div>
+    <div class="b-rueck"><div><h4>МОДЕЛІ</h4><p>не кращі за свої припущення</p></div>
+        <div><p>Альбом на 10 наліпок: приблизно 29 пакетиків</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="1/3" data-ph="Дріб"><p class="b-q-text">Ймовірність виграшу в задачі про кіз, якщо не змінювати вибору?</p><div class="b-sol"><p>Перший вибір був правильним.</p></div></div>
+            <div class="b-q" data-ans="0,785" data-tol="0.002" data-ph="Десятковий дріб"><p class="b-q-text">Яку частку точок ти очікуєш у чверті круга? Три знаки після коми.</p><div class="b-sol"><p>$\tfrac{\pi}{4}$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Який експеримент структурно рівноцінний підкиданню чесної монети?</p><div class="b-mc"><button>випадкова цифра парна чи непарна</button><button>кубик показує 6 чи ні</button><button>кнопка падає на спинку чи на бік</button></div><div class="b-sol"><p>Два результати з імовірністю $\tfrac12$ кожен.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · ЗАСТОСУВАННЯ</div>
+            <div class="b-q" data-ans="167" data-tol="1" data-ph="цифр"><p class="b-q-text">Скільки випадкових цифр потрібно в середньому на 100 кидків (вправа 12)?</p><div class="b-sol"><p>$\tfrac{100}{0{,}6}$</p></div></div>
+            <div class="b-q" data-ans="14,7" data-tol="0.05" data-ph="пакетиків"><p class="b-q-text">Теоретичне середнє значення для альбому з 6 наліпками (вправа 8)?</p><div class="b-sol"><p>$6 \cdot 2{,}45$</p></div></div>
+            <div class="b-q" data-ans="99/100" data-ph="Дріб"><p class="b-q-text">Ймовірність виграшу зі зміною вибору при 100 дверях?</p><div class="b-sol"><p>Перший вибір майже напевно неправильний.</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЧИСЛО π НАВМАННЯ</span><span class="b-lab-what">π із тисяч випадкових точок</span></span></a>
+        <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МОДЕЛЮВАННЯ ІНФЕКЦІЇ</span><span class="b-lab-what">Як поширюється хвороба</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Випадок у великому масштабі</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 8 клас · блок за вибором за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-uk/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-uk/gy8.js"></script>
+</body>
+</html>

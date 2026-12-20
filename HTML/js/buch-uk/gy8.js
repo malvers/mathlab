@@ -146,6 +146,10 @@ window.BuchUK && BuchUK.add('gy8', {
             'Із квадрата $a^2$ вирізають кут $b^2$. Блакитну частину повертають і прикладають праворуч: виходить прямокутник зі сторонами $a + b$ і $a - b$.'],
         // ziffern8
         ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', 'Парна цифра (0, 2, 4, 6, 8) — герб, непарна — число. Кожна цифра — одне підкидання монети.'],
+        // mcpi8 (Viertelkreis = чверть круга; the aria label of the canvas only matches as a phrase; the counts are rules below)
+        ['Zufallspunkte in einem Quadrat, Treffer im Viertelkreis gelb', 'Випадкові точки в квадраті, точки в чверті круга — жовті'],
+        ['Der Viertelkreis bedeckt $\\tfrac{\\pi}{4}$ des Quadrats, also ist ', 'Чверть круга займає $\\tfrac{\\pi}{4}$ квадрата, отже, '],
+        ['(Abweichung $', '(відхилення $'], ['Noch keine Punkte. Lass es regnen!', 'Точок ще немає. Нехай іде дощ!'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
@@ -277,5 +281,8 @@ window.BuchUK && BuchUK.add('gy8', {
         // gulliver8: the rows "Oberfläche", "Volumen" of its table (the os8 words are not loaded on GY pages), and k = 1 after the uk-4 sentence rule
         [/<tr><td>Oberfläche<\/td>/g, '<tr><td>Площа поверхні</td>'], [/<tr><td>Volumen<\/td>/g, '<tr><td>Об’єм</td>'],
         [/Усі довжини збільшуються в \$1\$ раз, кожна площа — у \$1\^2 = 1\$ раз, об’єм — у \$1\^3 = 1\$ раз\./g, 'При $$k = 1$$ довжини, площі й об’єм не змінюються.'],
+        // mcpi8: the buttons "+100 Punkte" ("+1 000" with a narrow space; 100, 1000, 10 000 all take «точок») and the counts
+        [/\+(\d[\d\s\u202f\u00a0]*?) Punkte</g, '+$1 точок<'],
+        [/Von \$([^$]*)\$ Punkten liegen \$([^$]*)\$ im Viertelkreis, das ist der Anteil \$/g, (m, a, b) => 'З $' + a + '$ точок у чверті круга лежать $' + b + '$, тобто частка дорівнює $'],
     ]
 });
