@@ -677,3 +677,64 @@ Book uk-8 (GY 6, 20.12.2026). Keeps every decision of uk-1, uk-2 and uk-7 above;
 | zusammengesetzte Zahl, Primfaktorzerlegung, Faktorbaum | складене число, розкладання на прості множники, дерево множників |
 | ggT, kgV, euklidischer Algorithmus | НСД, НСК, алгоритм Евкліда |
 | vollkommene / befreundete Zahlen, Mersenne-Zahlen | досконалі / дружні числа, числа Мерсенна |
+
+## uk-9 mathegy7-uk
+
+Book uk-9 (GY 7, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-3 (OS 7: percent, rational numbers, prisms), uk-4 (circle words
+of kreisgerade7 / kreiswinkel7), uk-7 and uk-8 above; what Gymnasium 7 added:
+
+- **Circle and line:** Passante = пряма, що не перетинає коло (widget button «Поза колом»), Tangente = дотична, Sekante = січна, Sehne =
+  хорда; the German Tangente / Sekante / Passante named once with their Latin / French roots (lb1-1).
+- **Umkreis / Inkreis** = описане / вписане коло; the centres keep the widget's $U$ and $I$ and the radii $r$ and $\varrho$ of the German
+  book (as uk-8 kept U, I, H, S); lb1-1 says once that Ukrainian textbooks write $O$, $R$ and $r$. dreieckkreise7 translated in gy7 (uk-9).
+- **Thales:** теорема Фалеса + обернена теорема, Thaleskreis = коло Фалеса (named once), with the remark of mathe8-uk that Ukrainian books
+  call it «вписаний кут, що спирається на діаметр». Peripheriewinkel / Zentriwinkel / Sehnenviereck = вписаний / центральний кут /
+  вписаний чотирикутник (German names once, lb1-2); Zentri-Peripheriewinkelsatz = теорема про вписаний кут, Peripheriewinkelsatz = наслідок.
+- **Logic:** Satz = теорема, Definition = означення, Voraussetzung / Behauptung = умова / висновок, Umkehrung = обернена теорема (обернене
+  твердження), «genau dann, wenn» = «тоді й лише тоді, коли», direkter Beweis = пряме доведення, Allaussage = твердження про всі об’єкти,
+  Existenzaussage = твердження про існування, Gegenbeispiel = контрприклад.
+- **Constructions:** Konstruktionsplan = план побудови, Bestimmungs- / Beweisaufgabe = задача на обчислення / на доведення, Vorwärts- /
+  Rückwärtsarbeiten = міркування від умови / від кінця, Rückführen = зведення до відомого, Hilfskreis = допоміжне коло; konstruktion7 in
+  gy7 (uk-9), its step counter «КРОК 2 З 5», the case WSW = КСК. Pappos = Папп Александрійський, Pólya = Дьордь Пойа («Як розв’язувати задачу»).
+- **Equations:** answers as «Відповідь: 6.» / «Відповідь: −3; 1.», «коренів немає», «коренем є будь-яке раціональне число»; Lösungsmenge
+  $L$ named once (lb2-3) with $L = \{6\}$, $L = \{\,\}$, $L = \mathbb{Q}$ as the German form. Formulas with $S$ (area) and $P$ (perimeter) as
+  umstellen7 shows them (German $A$, $u$ named once). Density $\rho$ in lb2-3 and lb3-2 as the widgets write it (German $\varrho$).
+- **Percent:** as uk-3 (ціле $G$, частина $W$, відсоток $p\,\%$, German names once in lb2-4); Steigerung um / auf = збільшення на / до (the widget
+  prozent7 says «підвищення на / до»), Prozentpunkte = відсоткові пункти, Skonto named once; the class election keeps the widget's voters
+  Анна, Богдан, Віктор, Дарина.
+- **Solids:** Schrägbild = об’ємний рисунок (косокутна проєкція), Zweitafelbild = креслення у двох проєкціях («Дві проєкції» in the widget),
+  Aufriss / Grundriss = вигляд спереду (фронтальна проєкція) / вигляд згори (горизонтальна проєкція), Rissachse $x_{12}$ = вісь проєкцій,
+  Ordnungslinie = лінія зв’язку, Rissebene = площина проєкцій, wahre Länge / Größe = справжня довжина / величина; the German names once (lb3-1).
+  Areas $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$, $P_\text{осн}$ (German $G$, $M$, $O$, $u$ named once in lb3-2), $h_s$ = апофема.
+- **Euler:** $\text{В} - \text{Р} + \text{Г} = 2$ as faltnetz7 (German $e - k + f = 2$ named once in wb); konvexes Polyeder = опуклий многогранник.
+
+| German | Ukrainian |
+|---|---|
+| Passante, Tangente, Sekante, Sehne, Berührungspunkt | пряма, що не перетинає коло, дотична, січна, хорда, точка дотику |
+| Abstand (Punkt–Gerade), Lot, Lotfußpunkt | відстань (від точки до прямої), перпендикуляр, основа перпендикуляра |
+| Umkreis, Inkreis, Umkreismittelpunkt | описане коло, вписане коло, центр описаного кола |
+| Mittelsenkrechte, Winkelhalbierende | серединний перпендикуляр, бісектриса |
+| Thaleskreis, Umkehrung | коло Фалеса, обернена теорема |
+| Peripheriewinkel (Umfangswinkel), Zentriwinkel (Mittelpunktswinkel) | вписаний кут, центральний кут |
+| Sehnenviereck, Gegenwinkel | вписаний чотирикутник, протилежні кути |
+| Satz, Definition, Voraussetzung, Behauptung | теорема, означення, умова, висновок |
+| Allaussage, Existenzaussage, Gegenbeispiel | твердження про всі об’єкти, твердження про існування, контрприклад |
+| Fallunterscheidung | розгляд випадків |
+| Konstruktionsaufgabe, Planfigur, Konstruktionsplan, Lösbarkeit | задача на побудову, рисунок-ескіз, план побудови, кількість розв’язків |
+| gemeinsame äußere Tangenten, Hilfskreis, Hilfstangente | спільні зовнішні дотичні, допоміжне коло, допоміжна дотична |
+| Bestimmungsaufgabe, Beweisaufgabe | задача на обчислення, задача на доведення |
+| Vorwärtsarbeiten, Rückwärtsarbeiten, Analysis, Synthesis | міркування від умови, міркування від кінця, аналіз, синтез |
+| Vorzeichen, Rechenzeichen | знак числа, знак дії |
+| Lösungsmenge, Äquivalenzumformung | множина коренів (German $L$ once), рівносильне перетворення |
+| Steigerung um / auf, Senkung um / auf | збільшення на / до, зменшення на / до |
+| Prozentpunkte, ermäßigter Steuersatz | відсоткові пункти, знижена ставка податку |
+| Zweitafelbild, Aufriss, Grundriss, Rissachse | креслення у двох проєкціях, вигляд спереду, вигляд згори, вісь проєкцій |
+| Ordnungslinie, Rissebene, Grundriss- / Aufrissebene | лінія зв’язку, площина проєкцій, горизонтальна / фронтальна площина проєкцій |
+| wahre Länge, wahre Größe | справжня довжина, справжня величина |
+| Seitenhöhe $h_s$, Seitenkante, Grundkante, Deckkante | апофема $h_s$, бічне ребро, ребро основи, ребро верхньої основи |
+| Pyramidenstumpf, Rückführprinzip | зрізана піраміда, зведення до відомого |
+| Balkendiagramm, Bildsymbol, abgeschnittene Achse | смугова діаграма, піктограма, обрізана вісь |
+| Polyeder, reguläres Polyeder, platonische Körper | многогранник, правильний многогранник, платонові тіла |
+| Eulerscher Polyedersatz | теорема Ейлера для многогранників |
+| Moskauer mathematischer Papyrus, YBC 7289 | Московський математичний папірус, табличка YBC 7289 |
+| Gaspard Monge, Géométrie descriptive | Гаспар Монж, нарисна геометрія |
