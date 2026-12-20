@@ -549,3 +549,43 @@ Book uk-5 (OS 9, Realschule track, 20.12.2026). Keeps every decision of uk-1 and
 | absolute / relative Häufigkeit, Häufigkeitstabelle | абсолютна / відносна частота, таблиця частот |
 | Klassensprecherwahl | вибори старости класу |
 | Klasse 9a, 9b | 9-А, 9-Б клас |
+
+## uk-6 mathe10-uk
+
+Book uk-6 (OS 10, Realschule track, 20.12.2026). Keeps every decision of uk-1, uk-2 and uk-5; what grade 10 added:
+
+- **Start page:** OS 10 ≈ 10 клас, the final year with the Realschulabschluss; chips «11 РОЗДІЛІВ», «80 ГОДИН + БЛОК ЗА ВИБОРОМ»,
+  «НАВЧАЛЬНА ПРОГРАМА САКСОНІЇ»; the Wahlpflichtbereich is «В» (wb) as in mathe9-uk.
+- **Plane figures:** area $S$ (German $A$), diagonals of rhombus and kite $d_1$, $d_2$ (German $e$, $f$), both named once in lb1-1;
+  Haus der Vierecke = будинок чотирикутників («Haus der Vierecke» named once); Heron with the half perimeter $p$ (German $s$).
+  The dreiecksflaeche widget writes $S$ by a phrase.
+- **Triangles:** Sinussatz / Kosinussatz = теорема синусів / косинусів; the cases of dreieckloeser ССС, СКС, КСК, ССК (gy6 of uk-2),
+  the Rückblick «WSW, SWW, SsW» = КСК, СКК, ССК; tan as `\tan` (tg), the calculator keys $\sin^{-1}$ … as in mathe9-uk.
+- **Functions:** Potenzfunktion = степенева функція, Polstelle = точка розриву, Exponentialfunktion = показникова функція (the growth
+  «експоненціальне зростання»), Wachstumsfaktor = множник зростання, Halbwertszeit = період напіврозпаду, Bogenmaß = радіанна міра,
+  Mittellinie / Mittellage = середня лінія, Hoch- / Tiefpunkt = точка максимуму / мінімуму; lb4-3 writes $y = kx + b$ (German
+  $y = mx + n$ named once).
+- **Random variables:** Erwartungswert = математичне сподівання $M(X)$ (German $E(X)$ named once in lb3; the spiele widgets by a rule),
+  $V(X)$ → $D(X)$, Standardabweichung = середнє квадратичне відхилення $\sigma$; Pasch = дубль, Einsatz = ставка, Auszahlung = виплата,
+  faires Spiel = справедлива гра.
+- **Money:** брутто / нетто, Lohnabrechnung = розрахунковий листок, Lohnsteuer = податок на заробітну плату, Sozialabgaben = соціальні
+  внески, Arbeitgeberanteil = частка роботодавця, Dispo = овердрафт, effektiver Jahreszins = ефективна річна ставка; the German words a
+  child meets (Ausbildungsvergütung, Lohnabrechnung, Bruttolohn, Nettolohn, Warmmiete, Schuldnerberatung, Dispo, Sparkasse) named once.
+- **Solids:** $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$ (German $G$, $M$, $O$ named once in lb4-2), frustum with $S_1$, $S_2$ (German
+  $G_1$, $G_2$), also in stumpfos10 by phrases; Mantellinie = твірна $s$.
+
+| German | Ukrainian |
+|---|---|
+| Haus der Vierecke, Drachenviereck | будинок чотирикутників, дельтоїд |
+| gleichschenkliges Trapez, Schenkel, Basiswinkel | рівнобічна трапеція, бічна сторона, кути при основі |
+| Hilfslinie, Giebel, First, Sparren, Traufe | додаткова (допоміжна) лінія, фронтон, гребінь даху, крокви, карниз |
+| Standlinie, Vermessungssäule | базис, геодезична колона |
+| Bestimmungsdreieck, Mittelpunktswinkel, Umkreisradius | рівні трикутники з центра, центральний кут, радіус описаного кола |
+| Asymptote, Hyperbelast | асимптота, вітка гіперболи |
+| Anfangswert, Bestand, Schranke | початкове значення, величина, межа |
+| Annuitätendarlehen, Ratentilgung, Sparplan, Restschuld | ануїтетний кредит, диференційоване погашення, план заощаджень, залишок боргу |
+| Ratenkauf, Ratenkredit, Schuldenfalle | купівля в розстрочку, споживчий кредит, боргова пастка |
+| Kegelstumpf, Pyramidenstumpf, Spitzkörper | зрізаний конус, зрізана піраміда, загострені тіла |
+| Försterdreieck, Messrad, Peilstab, Daumensprung | трикутник лісника, мірне колесо, візирна жердина, «стрибок» великого пальця |
+| Strahlensatz, Höhenwinkel, Nivellieren, Messlatte | теорема про пропорційні відрізки, кут піднесення, нівелювання, рейка |
+| Fermi-Aufgabe, Überschlag, Scheingenauigkeit | задача Фермі, прикидка, уявна точність |
