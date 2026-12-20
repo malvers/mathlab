@@ -16,6 +16,13 @@ window.BuchUK && BuchUK.add('daten', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs daten/*)
         // book uk-3 mathe7-uk:
+        // achsentrick (Säulendiagramm = стовпчаста діаграма)
+        'Abgeschnittene Achse': 'Обрізана вісь', 'Bild statt Balken': 'Малюнок замість стовпчиків', 'Achse beginnt bei': 'Вісь починається з', 'Trick': 'Прийом',
+        'Säulendiagramm Mitglieder eines Sportvereins': 'Стовпчаста діаграма: члени спортивного клубу',
+        'Zwei Geldsymbole, das zweite doppelt so hoch und doppelt so breit': 'Два знаки грошей, другий удвічі вищий і вдвічі ширший',
+        'Die Achse beginnt nicht bei null. Bei Säulen täuscht das immer, denn das Auge vergleicht ihre Höhen. In Liniendiagrammen ist ein späterer Achsenbeginn üblich, dann aber mit deutlichem Bruchzeichen.':
+            'Вісь починається не з нуля. Для стовпчиків це завжди вводить в оману, бо око порівнює їхні висоти. На лінійних діаграмах вісь часто починають не з нуля, але тоді з чітким знаком розриву.',
+        'Achse ab null: Die Höhen sind ehrlich vergleichbar.': 'Вісь від нуля: висоти можна чесно порівнювати.',
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
@@ -25,6 +32,12 @@ window.BuchUK && BuchUK.add('daten', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs daten/*)
         // book uk-3 mathe7-uk:
+        // achsentrick
+        ['Tatsächlich: $', 'Насправді: $'],
+        ['Der Umsatz hat sich <b>verdoppelt</b>. Das rechte Bild ist doppelt so hoch, aber auch doppelt so breit.',
+            'Виторг <b>подвоївся</b>. Правий малюнок удвічі вищий, але й удвічі ширший.'],
+        ['Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.',
+            'Око порівнює площі: $2 \\cdot 2 = 4$, тож малюнок здається <b>учетверо</b> більшим. А намальований як тіло — навіть у $2^3 = 8$ разів.'],
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
@@ -34,6 +47,11 @@ window.BuchUK && BuchUK.add('daten', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs daten/*)
         // book uk-3 mathe7-uk:
+        // achsentrick: "Die letzte Säule <b>wirkt</b> 3,7-mal so hoch" (a fraction takes «раза»), "also ein Plus von 6,1 %", "100 Mio. €"
+        [/Mitglieder eines Sportvereins\. Die letzte Säule <b>wirkt<\/b> ([\d,]+)-mal so hoch wie die erste\./g, (m, v) =>
+            'Члени спортивного клубу. Останній стовпчик <b>здається</b> в ' + v + ' ' + (/,/.test(v) ? 'раза' : BuchUK.plural(v, 'раз', 'рази', 'разів')) + ' вищим за перший.'],
+        [/\$, also ein Plus von ([\d,]+) %\./g, '$$, тобто зростання на $1 %.'],
+        [/(\d+) Mio\. €/g, '$1 млн €'],
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:

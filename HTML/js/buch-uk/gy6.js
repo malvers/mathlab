@@ -129,6 +129,27 @@ window.BuchUK && BuchUK.add('gy6', {
         'Säulendiagramm der relativen Häufigkeiten': 'Стовпчаста діаграма відносних частот',
         'absolut': 'абсолютна', 'relativ': 'відносна', 'in %': 'у %',
         // book uk-3 mathe7-uk:
+        // kreisdiagramm6: the survey «Як ти добираєшся до школи?»
+        'zu Fuß': 'пішки', 'Fahrrad': 'велосипед', 'Bus oder Bahn': 'автобус або поїзд', 'Auto': 'автомобіль', 'Anteil': 'Частка', 'Winkel': 'Кут', 'zusammen': 'разом',
+        // vierecke6 (Haus der Vierecke = дім чотирикутників; the node "gleichschenkliges / Trapez" in two lines and the sentence "Jedes … ist auch …"
+        // are rules below; Quadrat, Parallelogramm (os6.js), Trapez, Drachenviereck (gy6.js uk-2), Rechteck (gy7.js) are words of other blocks)
+        'Quadrat': 'Квадрат', 'Raute': 'Ромб', 'Viereck': 'Чотирикутник', 'Parallelogramm': 'Паралелограм', 'Rechteck': 'Прямокутник',
+        'gleichschenkliges Trapez': 'Рівнобічна трапеція', 'Haus der Vierecke': 'Дім чотирикутників',
+        'parallele Seiten': 'паралельні сторони', 'gleich lange Seiten': 'рівні сторони', 'rechte Winkel': 'прямі кути', 'Symmetrieachsen': 'осі симетрії',
+        'Diagonalen halbieren sich': 'діагоналі діляться навпіл', 'Diagonalen senkrecht': 'діагоналі перпендикулярні', 'Diagonalen gleich lang': 'діагоналі рівні',
+        '2 Paare': '2 пари', '1 Paar': '1 пара', 'alle vier': 'усі чотири', 'je zwei gegenüber': 'протилежні попарно', 'keine nötig': 'не потрібні',
+        'keins nötig': 'не потрібно', 'die beiden Schenkel': 'дві бічні сторони', 'je zwei benachbarte': 'сусідні попарно',
+        'nur eine die andere': 'лише одна ділить іншу', 'mindestens 1': 'щонайменше 1', 'ja': 'так', 'nein': 'ні',
+        'Das <b>Viereck</b> steht ganz unten: Es braucht nur vier Ecken und vier Seiten, sonst nichts.':
+            '<b>Чотирикутник</b> стоїть у самому низу: йому потрібні лише чотири вершини й чотири сторони, більше нічого.',
+        'Tipp auf ein Viereck im Haus. Was weiter unten steht, ist allgemeiner, was weiter oben steht, hat mehr Eigenschaften.':
+            'Торкнися чотирикутника в домі. Що нижче, те загальніше; що вище, те має більше властивостей.',
+        // flaeche6: the name of its switch (a word of gy5.js on the pages of grade 6)
+        'Figur': 'Фігура',
+        // prisma6: the switch Schrägbild / Netz (Netz = розгортка; a word of gy5.js on the pages of grade 6)
+        'Netz': 'Розгортка',
+        // vierecke6: the nominative of the node "gleichschenkliges Trapez" (used by the sentence rule above, here as a whole label too)
+        'gleichschenklige Trapez': 'рівнобічна трапеція',
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     },
@@ -242,6 +263,13 @@ window.BuchUK && BuchUK.add('gy6', {
         [' (Rot ist das halbe Rad, Blau ein Drittel, Grün ein Sechstel)', ' (червона частина — половина колеса, синя — третина, зелена — шоста частина)'],
         ['. Je mehr Versuche, desto näher kommen die Säulen meistens heran.', '. Чим більше експериментів, тим ближче до неї зазвичай підходять стовпчики.'],
         // book uk-3 mathe7-uk:
+        // kreisdiagramm6: picture, survey, the angle sentence, the aria labels of the steppers ("zu Fuß kleiner")
+        ['Kreisdiagramm: Wie kommst du zur Schule?', 'Кругова діаграма: як ти добираєшся до школи?'],
+        ['Umfrage in einer Klasse: Wie kommst du zur Schule?', 'Опитування в класі: як ти добираєшся до школи?'],
+        ['Winkel = Anteil · 360°. ', 'Кут = частка · 360°. '], ['Eine Person entspricht hier $', 'Тут одній людині відповідає $'],
+        ['zu Fuß größer', 'пішки — більше'], ['zu Fuß kleiner', 'пішки — менше'], ['Fahrrad größer', 'велосипед — більше'], ['Fahrrad kleiner', 'велосипед — менше'],
+        ['Bus oder Bahn größer', 'автобус або поїзд — більше'], ['Bus oder Bahn kleiner', 'автобус або поїзд — менше'], ['Auto größer', 'автомобіль — більше'],
+        ['Auto kleiner', 'автомобіль — менше'],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     ],
@@ -303,6 +331,21 @@ window.BuchUK && BuchUK.add('gy6', {
         [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(<\/button><button type="button" data-v="rad">)/g, '$1Кубик$2'],
         [/>(\d+) Versuche</g, (m, n) => '>' + n + ' ' + BuchUK.plural(n, 'експеримент', 'експерименти', 'експериментів') + '<'],
         // book uk-3 mathe7-uk:
+        // kreisdiagramm6: the two table heads that are not plain words
+        [/<th>Anzahl<\/th>/g, '<th>Кількість</th>'], [/<th>Prozent<\/th>/g, '<th>Відсоток</th>'],
+        // vierecke6: the node "рівнобічна / трапеція" in two lines (Trapez is already a word: \u0003…\u0004), and
+        // "Jedes <b>Quadrat</b> ist auch ein Rechteck, eine Raute, …" → "Кожен <b>квадрат</b> є також прямокутником, ромбом, … і чотирикутником."
+        [/>gleichschenkliges(<\/text><text class="g6-nodetxt"[^>]*>)(?:Trapez|\u0003\d+\u0004)(?=<\/text>)/g, '>Рівнобічна$1трапеція'],
+        [/Jede[s]? <b>([^<]+)<\/b> ist auch ([^<]+)\./g, (m, s, list) => {
+            const NOM = { 'Quadrat': ['квадрат', 'm'], 'Rechteck': ['прямокутник', 'm'], 'Raute': ['ромб', 'm'], 'Parallelogramm': ['паралелограм', 'm'],
+                'gleichschenklige Trapez': ['рівнобічна трапеція', 'f'], 'Drachenviereck': ['дельтоїд', 'm'], 'Trapez': ['трапеція', 'f'], 'Viereck': ['чотирикутник', 'm'] };
+            const INS = { 'Quadrat': 'квадратом', 'Rechteck': 'прямокутником', 'Raute': 'ромбом', 'Parallelogramm': 'паралелограмом',
+                'gleichschenkliges Trapez': 'рівнобічною трапецією', 'Drachenviereck': 'дельтоїдом', 'Trapez': 'трапецією', 'Viereck': 'чотирикутником' };
+            const n = NOM[s] || [s, 'm'];
+            const items = list.split(', ').map(x => INS[x.replace(/^eine? /, '')] || x.replace(/^eine? /, ''));
+            const last = items.pop();
+            return (n[1] === 'f' ? 'Кожна' : 'Кожен') + ' <b>' + n[0] + '</b> є також ' + (items.length ? items.join(', ') + ' і ' : '') + last + '.';
+        }],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     ]

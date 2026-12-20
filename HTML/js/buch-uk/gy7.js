@@ -16,6 +16,75 @@ window.BuchUK && BuchUK.add('gy7', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
         // book uk-3 mathe7-uk:
+        // prozent7 (Grundwert = ціле G, Prozentwert = частина W, Prozentsatz = відсоток p %, terminolohiia uk-3; the sentences with numbers are rules)
+        'Grundwert $G$': 'Ціле $G$', 'Prozentsatz $p\\,\\%$': 'Відсоток $p\\,\\%$', 'Änderung um': 'Зміна на',
+        'Danach um denselben Prozentsatz zurück': 'Потім назад на той самий відсоток', 'Balken vor und nach der Änderung': 'Смуги до і після зміни',
+        'Die drei Grundaufgaben:<br>$W = p\\,\\% \\cdot G$ · $p\\,\\% = \\dfrac{W}{G}$ · $G = \\dfrac{W}{p\\,\\%}$':
+            'Три основні задачі:<br>$W = p\\,\\% \\cdot G$ · $p\\,\\% = \\dfrac{W}{G}$ · $G = \\dfrac{W}{p\\,\\%}$',
+        'Neuer Wert:': 'Нове значення:',
+        // diagramm7 (стовпчаста / лінійна / кругова діаграма; the class election with Ukrainian names)
+        'Wie kommst du zur Schule? Umfrage in einer Klasse': 'Як ти добираєшся до школи? Опитування в класі', 'Antworten': 'Відповіді', 'zu Fuß': 'пішки',
+        'Fahrrad': 'велосипед', 'Bus, Bahn': 'автобус, поїзд', 'Auto': 'автомобіль', 'Klassensprecherwahl: Stimmen': 'Вибори старости класу: голоси', 'Stimmen': 'Голоси',
+        'Anna': 'Анна', 'Ben': 'Богдан', 'Cem': 'Семен', 'Dana': 'Дарина',
+        'Höhe einer Sonnenblume, jede Woche gemessen': 'Висота соняшника, виміряна щотижня',
+        'Säulendiagramm': 'Стовпчаста діаграма', 'Liniendiagramm': 'Лінійна діаграма', 'Kreisdiagramm': 'Кругова діаграма', 'Diagramm': 'Діаграма',
+        'Woche': 'Тиждень', 'Winkel': 'Кут', 'Anteil': 'Частка', 'weniger': 'менше', 'mehr': 'більше', 'cm': 'см',
+        'Ein Liniendiagramm passt hier nicht: Die Kategorien haben keine Reihenfolge, und zwischen ihnen gibt es keine Zwischenwerte.':
+            'Лінійна діаграма тут не підходить: категорії не мають порядку, і між ними немає проміжних значень.',
+        'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':
+            'Кругова діаграма тут не підходить: вона показує частки одного цілого. Висоти за окремі тижні разом не утворюють змістовного цілого.',
+        'Das Liniendiagramm passt: Es zeigt, wie sich ein Wert im Lauf der Zeit verändert.': 'Лінійна діаграма підходить: вона показує, як величина змінюється з часом.',
+        // zahlengerade7 (Zahlengerade = координатна пряма, Betrag = модуль, Gegenzahl = протилежне число)
+        'Gegenzahlen': 'Протилежні числа', 'Addieren': 'Додавання', 'Subtrahieren': 'Віднімання', 'Rechenart': 'Дія',
+        'erste Zahl $a$': 'перше число $a$', 'zweite Zahl $b$': 'друге число $b$',
+        'Zieh die Punkte $a$ und $b$ auf der Zahlengeraden. Sie rasten in halben Schritten ein.': 'Перетягуй точки $a$ і $b$ на координатній прямій. Вони зупиняються з кроком $\\tfrac12$.',
+        'Zahlengerade mit rationalen Zahlen': 'Координатна пряма з раціональними числами', 'Rechnen als Bewegung auf der Zahlengeraden': 'Обчислення як рух по координатній прямій',
+        'Betrag:': 'Модуль:', ', der Abstand von der Null · Gegenzahl:': ', відстань від нуля · протилежне число:', ', gespiegelt an der Null': ', симетричне відносно нуля',
+        'Eine positive Zahl addieren: nach rechts. Eine negative Zahl addieren: nach links.': 'Додати додатне число — рух праворуч. Додати від’ємне число — рух ліворуч.',
+        'Start': 'Початок',
+        // zahlbereiche7 (ℕ with 0 as in the German school, ℚ⁺ = дробові числа, as uk-2)
+        'Wohin gehört die Zahl?': 'Куди належить число?', 'Nächste Zahl': 'Наступне число', 'DIE ZAHL': 'ЧИСЛО',
+        '$\\mathbb{Z}$, aber nicht $\\mathbb{N}$': '$\\mathbb{Z}$, але не $\\mathbb{N}$', '$\\mathbb{Q}^+$, aber nicht $\\mathbb{N}$': '$\\mathbb{Q}^+$, але не $\\mathbb{N}$',
+        'nur $\\mathbb{Q}$': 'лише $\\mathbb{Q}$', 'Nur das Bild': 'Лише рисунок', 'Teilmengen': 'Підмножини', 'Schnittmenge': 'Переріз', 'Vereinigung': 'Об’єднання', 'Mengen': 'Множини',
+        'rationale Zahlen': 'раціональні числа', 'ganze Zahlen': 'цілі числа', 'gebrochene Zahlen': 'дробові числа', 'natürliche': 'натуральні',
+        'Mengendiagramm: natürliche, ganze, gebrochene und rationale Zahlen': 'Діаграма множин: натуральні, цілі, дробові й раціональні числа',
+        'In welchen Teil des Bildes gehört sie? Tippe auf einen Knopf oder ins Bild.': 'До якої частини рисунка воно належить? Торкнися кнопки або рисунка.',
+        'Die <b>ganzen</b> Zahlen $\\mathbb{Z}$ und die <b>gebrochenen</b> Zahlen $\\mathbb{Q}^+$ überlappen sich. Im Überlapp liegen die <b>natürlichen</b> Zahlen $\\mathbb{N}$. Alles zusammen liegt in den <b>rationalen</b> Zahlen $\\mathbb{Q}$.':
+            '<b>Цілі</b> числа $\\mathbb{Z}$ і <b>дробові</b> числа $\\mathbb{Q}^+$ перекриваються. У спільній частині лежать <b>натуральні</b> числа $\\mathbb{N}$. Усе разом лежить у множині <b>раціональних</b> чисел $\\mathbb{Q}$.',
+        // vorzeichen7 (Vorzeichenregeln = правила знаків, Potenz = степінь; the switch "Potenzen" is a rule below)
+        'Multiplizieren': 'Множення', 'Muster': 'Закономірність', 'erster Faktor': 'перший множник', 'Nächste Zeile': 'Наступний рядок',
+        'positiv': 'додатне', 'negativ': 'від’ємне', 'Die Ergebnisse auf der Zahlengeraden': 'Результати на координатній прямій',
+        'Wie geht das Muster weiter? Überlege, bevor du die nächste Zeile aufdeckst.': 'Як продовжується закономірність? Поміркуй, перш ніж відкрити наступний рядок.',
+        'Plus mal minus ergibt minus.': 'Плюс на мінус дає мінус.', 'Minus mal minus ergibt plus. Minus mal plus ergibt minus.': 'Мінус на мінус дає плюс. Мінус на плюс дає мінус.',
+        'Gerader Exponent: positiv. Ungerader Exponent: negativ. Denn je zwei Minuszeichen heben sich auf.':
+            'Парний показник — додатне. Непарний показник — від’ємне. Бо кожні два мінуси взаємно знищуються.',
+        'Vorsicht: $-2^2 = -(2 \\cdot 2) = -4$, aber $(-2)^2 = 4$. Die Klammer entscheidet.': 'Обережно: $-2^2 = -(2 \\cdot 2) = -4$, але $(-2)^2 = 4$. Усе вирішують дужки.',
+        // the step buttons of vorzeichen7 and umstellen7 (the same words as gy5.js and os5.js, not loaded on these pages)
+        'Von vorn': 'Спочатку', 'Nächster Schritt': 'Наступний крок', 'Alle Schritte': 'Усі кроки',
+        // waagebild7
+        'Eine Waage im Gleichgewicht: links drei Kisten x und zwei Gewichte, rechts eine Kiste x und sechs Gewichte':
+            'Терези в рівновазі: ліворуч три коробки x і дві гирі, праворуч одна коробка x і шість гир',
+        // umstellen7 (the perimeter P and the area S as uk-1, the base area S_осн as uk-2: rules below; the buttons "nach $b$" show only the letter)
+        'Rechteck': 'Прямокутник', 'Umfang': 'Периметр', 'Geschwindigkeit': 'Швидкість', 'Pyramide': 'Піраміда', 'Formel': 'Формула', 'Dichte': 'Густина',
+        'Quader': 'Прямокутний паралелепіпед', '⇄ Seiten tauschen': '⇄ Поміняти частини місцями', 'umstellen nach': 'виразити',
+        // the solids of BODY and the 3D stage Stage7 (module helpers; "Würfel" = куб here, the die of zufall6 is a rule of uk-2)
+        'Würfel': 'Куб', 'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда', 'Pyramidenstumpf': 'Зрізана піраміда',
+        'Tetraeder': 'Тетраедр', 'Oktaeder': 'Октаедр', 'Dodekaeder': 'Додекаедр', 'Ikosaeder': 'Ікосаедр', 'Körper in 3D': 'Тривимірне тіло',
+        'Ziehen zum Drehen': 'Перетягни, щоб повернути', 'Dreiecksprisma': 'Трикутна призма', 'Sechseckprisma': 'Шестикутна призма',
+        // schraegbild7 (Schrägbild = об’ємний рисунок, Zweitafelbild = дві проєкції: Aufriss / Grundriss = вигляд спереду / вигляд згори,
+        // Rissachse = вісь проєкцій x12, Ordnungslinie = лінія зв’язку, wahre Länge = справжня довжина)
+        'Schrägbild': 'Об’ємний рисунок', 'Zweitafelbild': 'Дві проєкції', 'Wahre Länge': 'Справжня довжина', 'Darstellung': 'Зображення', 'Körper': 'Тіло',
+        'Quadr. Pyramide': 'Чотирикутна піраміда', 'Kante $b$': 'Ребро $b$', 'Deckkante $b$': 'Ребро верхньої основи $b$', 'Grundkante $a$': 'Ребро основи $a$',
+        'Höhe $h$': 'Висота $h$', 'AUFRISS': 'ВИГЛЯД СПЕРЕДУ', 'GRUNDRISS': 'ВИГЛЯД ЗГОРИ',
+        // faltnetz7
+        'Falten': 'Складання', '▶ Zusammenfalten': '▶ Скласти', '◀ Auffalten': '◀ Розгорнути', 'Ein Netz faltet sich zu einem Körper': 'Розгортка складається в тіло',
+        // eckenwinkel7 (regular polygons around one vertex; the polygon names Dreiecke … Sechsecke are words of os7.js)
+        'Vieleck': 'Многокутник', 'Anzahl an der Ecke': 'Кількість при вершині', 'flach': 'площина',
+        'Spalten: wie viele Vielecke an einer Ecke. Genau fünf Felder haben ein Häkchen: Es gibt genau fünf platonische Körper.':
+            'Стовпці: скільки многокутників при одній вершині. Рівно п’ять клітинок мають галочку: існує рівно п’ять правильних многогранників (платонових тіл).',
+        'Dreiecke': 'Трикутники', 'Quadrate': 'Квадрати', 'Fünfecke': 'П’ятикутники', 'Sechsecke': 'Шестикутники',
+        // schraegbild7 with data-calc (the materials of the mass)
+        'Glas': 'Скло', 'Stahl': 'Сталь',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -23,6 +92,48 @@ window.BuchUK && BuchUK.add('gy7', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
         // book uk-3 mathe7-uk:
+        // prozent7: the check and the way back
+        ['Probe: $', 'Перевірка: $'], ['Zurückrechnen auf den Grundwert: $', 'Назад до цілого: $'],
+        // zahlengerade7: order, distance, and adding as a move
+        ['b$, denn $', 'b$, бо $'], [' liegt weiter <b>links</b>.', ' лежить <b>лівіше</b>.'], ['Abstand von $a$ und $b$: $', 'Відстань між $a$ і $b$: $'],
+        ['Start bei $', 'Початок у точці $'], ['$, dann $', '$, потім на $'], ['nach <b>rechts</b>', '<b>праворуч</b>'], ['nach <b>links</b>', '<b>ліворуч</b>'],
+        ['$ gar nicht.', '$ — тобто залишаємося на місці.'],
+        ['Eine Zahl subtrahieren heißt ihre <b>Gegenzahl addieren</b>. ', 'Відняти число — це <b>додати протилежне до нього число</b>. '],
+        ['Minus mal minus: Wer $', 'Мінус на мінус: хто віднімає $'], ['$ abzieht, geht nach rechts.', '$, той рухається праворуч.'],
+        // zahlbereiche7: why a number belongs to its set, the hint and the set operations
+        ['<b>Richtig!</b> $', '<b>Правильно!</b> $'], ['eine natürliche Zahl', 'натуральне число'], [', also natürlich', ', отже, натуральне'],
+        ['der Betrag von $-4$ ist $4$', 'модуль числа $-4$ дорівнює $4$'], ['ganz und negativ', 'ціле й від’ємне'], ['ein Bruch ohne Minuszeichen', 'дріб без знака «мінус»'],
+        ['zwischen 2 und 3, nicht ganz', 'між 2 і 3, не ціле'], ['negativ und nicht ganz', 'від’ємне й не ціле'],
+        ['Noch nicht. Tipp: ', 'Ще ні. Підказка: '], ['Hat die Zahl ein Minuszeichen, wenn du sie ausrechnest?', 'Чи має число знак «мінус», якщо його обчислити?'],
+        ['Rechne die Zahl zuerst aus. Ist sie ganz?', 'Спочатку обчисли число. Воно ціле?'],
+        ['<b>Teilmenge:</b> $\\mathbb{N} \\subset \\mathbb{Z}$, $\\mathbb{N} \\subset \\mathbb{Q}^+$, $\\mathbb{Z} \\subset \\mathbb{Q}$ und $\\mathbb{Q}^+ \\subset \\mathbb{Q}$. Jede natürliche Zahl ist auch eine ganze Zahl, aber nicht umgekehrt: $-3 \\in \\mathbb{Z}$, aber $-3 \\notin \\mathbb{N}$.',
+            '<b>Підмножина:</b> $\\mathbb{N} \\subset \\mathbb{Z}$, $\\mathbb{N} \\subset \\mathbb{Q}^+$, $\\mathbb{Z} \\subset \\mathbb{Q}$ і $\\mathbb{Q}^+ \\subset \\mathbb{Q}$. Кожне натуральне число є також цілим, але не навпаки: $-3 \\in \\mathbb{Z}$, але $-3 \\notin \\mathbb{N}$.'],
+        ['<b>Schnittmenge:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Das sind die Zahlen, die in beiden Mengen liegen: ganz <b>und</b> ohne Minuszeichen.',
+            '<b>Переріз:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Це числа, які лежать в обох множинах: цілі <b>й</b> без знака «мінус».'],
+        ['<b>Vereinigungsmenge:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ enthält alle Zahlen, die in mindestens einer der beiden Mengen liegen. Das ist noch nicht ganz $\\mathbb{Q}$: $-\\tfrac12$ liegt in keiner von beiden.',
+            '<b>Об’єднання:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ містить усі числа, які лежать хоча б в одній із двох множин. Це ще не вся множина $\\mathbb{Q}$: $-\\tfrac12$ не лежить у жодній із них.'],
+        // umstellen7: the end of the steps and the check with numbers
+        ['Fertig. Mit Zahlen: ', 'Готово. З числами: '], ['. Probe: ', '. Перевірка: '], ['Stahl, $', 'Сталь, $'], ['Wasser, $', 'Вода, $'],
+        // schraegbild7: the counts under the name of the solid, the representations
+        [' · Ecken $', ' · вершини: $'], ['$ · Kanten $', '$ · ребра: $'], ['$ · Flächen $', '$ · грані: $'],
+        ['<b>Schrägbild:</b> Kanten, die nach hinten gehen, zeichnest du unter $45^\\circ$ und auf die <b>Hälfte</b> verkürzt. Alle anderen Kanten haben ihre wahre Länge. Verdeckte Kanten sind gestrichelt.',
+            '<b>Об’ємний рисунок:</b> ребра, що йдуть углиб, проводь під кутом $45^\\circ$ і скорочуй <b>удвічі</b>. Усі інші ребра мають справжню довжину. Невидимі ребра — штрихові.'],
+        ['<b>Aufriss</b> (oben): der Körper von vorn. <b>Grundriss</b> (unten): von oben. Zusammengehörige Punkte liegen auf einer <b>Ordnungslinie</b> senkrecht zur Rissachse $x_{12}$. ',
+            '<b>Вигляд спереду</b> (угорі): тіло спереду. <b>Вигляд згори</b> (унизу): тіло згори. Відповідні точки лежать на <b>лінії зв’язку</b>, перпендикулярній до осі проєкцій $x_{12}$. '],
+        ['Bezeichnung: $A\'$ im Grundriss, $A\'\'$ im Aufriss.', 'Позначення: $A\'$ на вигляді згори, $A\'\'$ на вигляді спереду.'],
+        ['Gemessen: $\\overline{SB} \\approx ', 'Виміряно: $\\overline{SB} \\approx '],
+        // faltnetz7: Euler with the Ukrainian letters В, Р, Г (вершини, ребра, грані)
+        ['Ecken $e = ', 'Вершини: $\\text{В} = '], ['$ · Kanten $k = ', '$ · ребра: $\\text{Р} = '], ['$ · Flächen $f = ', '$ · грані: $\\text{Г} = '],
+        // eckenwinkel7
+        ['Jeder Innenwinkel: $', 'Кожен внутрішній кут: $'], ['^\\circ$ · an der Ecke: $', '^\\circ$ · при вершині: $'],
+        ['Weniger als $360^\\circ$: Klappt man die Lücke zu, entsteht eine räumliche Ecke. ', 'Менше ніж $360^\\circ$: якщо закрити проміжок, утвориться вершина тіла. '],
+        ['Genau $360^\\circ$: Die Vielecke liegen flach in der Ebene, ein Parkett. Eine Ecke eines Körpers entsteht nicht.',
+            'Рівно $360^\\circ$: многокутники лежать пласко на площині — це паркет. Вершина тіла не утворюється.'],
+        ['Mehr als $360^\\circ$: Die Vielecke überlappen sich. Daraus lässt sich keine Ecke falten.', 'Більше ніж $360^\\circ$: многокутники накладаються. Скласти з них вершину неможливо.'],
+        // schraegbild7 with data-calc: the height of a lateral face h_s (апофема), the frustum as a big minus a small pyramid
+        ['$h_s$ ist die Höhe einer Seitenfläche, hier gemessen: $h_s \\approx ', '$h_s$ — висота бічної грані (апофема), тут виміряно: $h_s \\approx '],
+        [': Ergänze den Stumpf zur ganzen Pyramide (Höhe $', ': доповни зрізану піраміду до повної (висота $'], ['$ cm) und ziehe die kleine Spitze ab.', '$ см) і відніми малу верхню піраміду.'],
+        ['Die vier Seitenflächen sind Trapeze mit der Höhe $h_s \\approx ', 'Чотири бічні грані — трапеції з висотою $h_s \\approx '],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -30,6 +141,71 @@ window.BuchUK && BuchUK.add('gy7', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
         // book uk-3 mathe7-uk:
+        // prozent7: the hundred square, the bars, the values (G, W, p %), increase and decrease "на" / "до", the way back
+        [/(\d+) von 100 Feldern/g, '$1 зі 100 клітинок'],
+        [/^Hunderterfeld mit (\d+) gefärbten Feldern( und Prozentstreifen)?$/, (m, n, s) => 'Поле зі 100 клітинок, зафарбовано ' + n + (s ? ', і смуга відсотків' : '')],
+        [/>vorher 100 % · /g, '>було 100 % · '], [/>nachher (\d+) % · /g, '>стало $1 % · '], [/>zurück (\d+) % · /g, '>назад $1 % · '],
+        [/Grundwert \$G = ([^$]+)\$ · Prozentsatz \$p\\,\\% = ([^$]+)\$/g, 'Ціле $$G = $1$$ · відсоток $$p\\,\\% = $2$$'],
+        [/Prozentwert (<span class="g-lam">)\$W = (\d+)\\,\\% \\text\{ von \} /g, 'Частина $1$$W = $2\\,\\% \\text{ від } '],
+        [/(Steigerung|Senkung) um \$(\d+)\\,\\%\$ heißt (?:Steigerung|Senkung) <b>auf<\/b> \$(\d+)\\,\\%\$\. Der Faktor ist \$/g, (m, k, a, b) =>
+            (k === 'Steigerung' ? 'Підвищення' : 'Зниження') + ' на $' + a + '\\,\\%$ означає ' + (k === 'Steigerung' ? 'підвищення' : 'зниження') +
+            ' <b>до</b> $' + b + '\\,\\%$. Множник дорівнює $'],
+        [/Danach um \$(\d+)\\,\\%\$ (senken|erhöhen): /g, (m, p, v) => 'Потім ' + (v === 'senken' ? 'знизити' : 'підвищити') + ' на $' + p + '\\,\\%$: '],
+        [/<b class="g-warn">Nicht<\/b> der alte Wert! Die zweiten \$(\d+)\\,\\%\$ beziehen sich auf einen anderen Grundwert\./g,
+            'Це <b class="g-warn">не</b> старе значення! Другі $$$1\\,\\%$$ беруть від іншого цілого.'],
+        // diagramm7: the aria "<title> als Säulendiagramm" and the line under the table
+        [/^(.+) als (Säulendiagramm|Liniendiagramm|Kreisdiagramm)$/, (m, t, c) => ({ 'Wie kommst du zur Schule? Umfrage in einer Klasse': 'Як ти добираєшся до школи? Опитування в класі',
+            'Klassensprecherwahl: Stimmen': 'Вибори старости класу, голоси', 'Höhe einer Sonnenblume, jede Woche gemessen': 'Висота соняшника, виміряна щотижня' }[t] || t) +
+            ': ' + ({ Säulendiagramm: 'стовпчаста діаграма', Liniendiagramm: 'лінійна діаграма', Kreisdiagramm: 'кругова діаграма' }[c])],
+        [/Zusammen: (\d+) (Antworten|Stimmen) = 100 % = 360°\. Im Kreisdiagramm gehören zu 1 % genau 3,6°\./g, (m, n, u) => 'Разом: ' + n + ' ' +
+            (u === 'Antworten' ? BuchUK.plural(n, 'відповідь', 'відповіді', 'відповідей') : BuchUK.plural(n, 'голос', 'голоси', 'голосів')) +
+            ' = 100 % = 360°. На круговій діаграмі 1 % відповідає рівно 3,6°.'],
+        // zahlbereiche7: "Richtig: 3 von 5"
+        [/Richtig: (\d+) von (\d+)/g, 'Правильно: $1 із $2'],
+        // vorzeichen7: the switch "Potenzen" (степені), the pattern sentence
+        [/(data-v="potenz">)(?:Potenzen|\u0003\d+\u0004)(?=<\/button>)/g, '$1Степені'],
+        [/Von Zeile zu Zeile wird das Ergebnis um 3 (kleiner|größer)\. Damit das Muster weitergeht, muss \$([^$]+)\$ sein\./g,
+            (m, w, f) => 'Від рядка до рядка результат ' + (w === 'kleiner' ? 'зменшується' : 'збільшується') + ' на 3. Щоб закономірність продовжувалася, має бути $' + f + '$.'],
+        // umstellen7: the instruction, the buttons "nach $b$" → "$b$" (G → S_осн), and in its steps the letters of the Ukrainian textbooks:
+        // area S (German A), perimeter P (German u), base area S_осн (German G); tied to the rows "um7-row" of this widget
+        [/Die Formel \$([^$]+)\$ nach \$([^$]+)\$ umstellen: auf <b>beiden<\/b> Seiten dasselbe tun, bis \$([^$]+)\$ allein steht\./g,
+            'Вирази з формули $$$1$$ змінну $$$2$$: виконуй те саме з <b>обома</b> частинами, доки $$$3$$ не залишиться сама.'],
+        [/(<button type="button" data-v="G">)nach \$G\$(<\/button>)/g, '$1$$S_\\text{осн}$$$2'],
+        [/(<button type="button" data-v="[A-Za-z]">)nach (\$[A-Za-z]\$)(<\/button>)/g, '$1$2$3'],
+        [/^[\s\S]*class="um7-row[\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/\bA\b/g, 'S').replace(/\bu\b/g, 'P').replace(/\bG\b/g, 'S_\\text{осн}'))],
+        // schraegbild7: the true length (wahre Länge) of the lateral edge, the aria "Quader im Schrägbild"
+        [/Die Seitenkante (<span class="g-cy">)\$\\overline\{SB\}\$(<\/span>) liegt schräg im Raum\. In beiden Rissen erscheint sie <b>verkürzt<\/b>\. Drehe sie im Grundriss um \$S'\$, bis sie parallel zur Rissachse liegt: \$B_0'\$\. /g,
+            'Бічне ребро $1$$\\overline{SB}$$$2 розташоване в просторі похило. На обох виглядах воно здається <b>коротшим</b>. Поверни його на вигляді згори навколо $$S\'$$, доки воно не стане паралельним до осі проєкцій: $$B_0\'$$. '],
+        [/Die Ordnungslinie führt zu \$B_0''\$\. Die Strecke (<span class="g-lam">)\$\\overline\{S''B_0''\}\$(<\/span>) zeigt die <b>wahre Länge<\/b>\./g,
+            'Лінія зв’язку веде до $$B_0\'\'$$. Відрізок $1$$\\overline{S\'\'B_0\'\'}$$$2 має <b>справжню довжину</b>.'],
+        [/^(.+) im (Schrägbild|Zweitafelbild)$/, (m, b, v) => ({ 'Würfel': 'Куб', 'Quader': 'Прямокутний паралелепіпед', 'Dreiecksprisma': 'Трикутна призма',
+            'Sechseckprisma': 'Шестикутна призма', 'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда',
+            'Pyramidenstumpf': 'Зрізана піраміда' }[b] || b) + (v === 'Schrägbild' ? ': об’ємний рисунок' : ': дві проєкції')],
+        // faltnetz7: "6 Vierecke", "2 Dreiecke, 3 Vierecke" after the name with the Ukrainian plural, Euler В − Р + Г
+        [/(\d+) (Dreiecke?|Vierecke?|Fünfecke?|Sechsecke?)(?=, |<\/p>)/g, (m, n, w) => {
+            const F = { Dreieck: ['трикутник', 'трикутники', 'трикутників'], Viereck: ['чотирикутник', 'чотирикутники', 'чотирикутників'],
+                Fünfeck: ['п’ятикутник', 'п’ятикутники', 'п’ятикутників'], Sechseck: ['шестикутник', 'шестикутники', 'шестикутників'] }[w.replace(/e$/, '')];
+            return n + ' ' + BuchUK.plural(n, F[0], F[1], F[2]);
+        }],
+        [/\$e - k \+ f = /g, '$$\\text{В} - \\text{Р} + \\text{Г} = '],
+        // eckenwinkel7: "So ist das <b>Ikosaeder</b> gebaut.", the gap, the aria "5 regelmäßige 3-Ecke an einer Ecke" with the Ukrainian plural
+        [/So ist (?:der|das) <b>([^<]+)<\/b> gebaut\./g, (m, s) => 'Так побудовано <b>' + ({ 'Tetraeder': 'тетраедр', 'Würfel': 'куб', 'Oktaeder': 'октаедр',
+            'Dodekaeder': 'додекаедр', 'Ikosaeder': 'ікосаедр' }[s] || s) + '</b>.'],
+        [/>Lücke (\d+)°</g, '>Проміжок $1°<'],
+        [/^(\d+) regelmäßige (\d+)-Ecke an einer Ecke$/, (m, n, k) => {
+            const F = { 3: ['правильний трикутник', 'правильні трикутники', 'правильних трикутників'], 4: ['квадрат', 'квадрати', 'квадратів'],
+                5: ['правильний п’ятикутник', 'правильні п’ятикутники', 'правильних п’ятикутників'], 6: ['правильний шестикутник', 'правильні шестикутники', 'правильних шестикутників'] }[k];
+            return n + ' ' + (F ? BuchUK.plural(n, F[0], F[1], F[2]) : k + '-кутників') + ' при одній вершині';
+        }],
+        // schraegbild7 with data-calc (the output ends with "Masse aus …"): the letters of the Ukrainian textbooks S_осн, S_біч, S_повн, P_осн
+        // (German G, M, O, u, as uk-2 prisma6), V_вел / V_мал, and the material of the mass
+        [/^[\s\S]*Masse aus [\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/(?<![A-Za-z\\])G(?![A-Za-z])/g, 'S_\\text{осн}').replace(/(?<![A-Za-z\\])M(?![A-Za-z])/g, 'S_\\text{біч}')
+            .replace(/(?<![A-Za-z\\])O(?![A-Za-z])/g, 'S_\\text{повн}').replace(/(?<![A-Za-z\\])u(?![A-Za-z])/g, 'P_\\text{осн}')
+            .replace(/\\text\{groß\}/g, '\\text{вел}').replace(/\\text\{klein\}/g, '\\text{мал}'))],
+        [/Masse aus (Fichtenholz|Glas|Stahl) \(/g, (m, s) => 'Маса, якщо тіло ' + ({ Fichtenholz: 'з ялини', Glas: 'зі скла', Stahl: 'зі сталі' }[s]) + ' ('],
+        // faltnetz7 with data-set="platon": the sentence about the regular solids
+        [/Alle Flächen sind gleiche regelmäßige (Dreiecke|Vierecke|Fünfecke|Sechsecke), an jeder Ecke stoßen (\d+) zusammen\./g, (m, w, n) => 'Усі грані — однакові ' +
+            ({ Dreiecke: 'правильні трикутники', Vierecke: 'квадрати', Fünfecke: 'правильні п’ятикутники', Sechsecke: 'правильні шестикутники' }[w]) + ', у кожній вершині їх сходиться ' + n + '.'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:

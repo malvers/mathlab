@@ -361,3 +361,60 @@ Book uk-2 (OS 6, 20.12.2026). Keeps every decision of uk-1 above; what grade 6 a
 | Scheiben, Stab, Züge; Hölzer; Steine | диски, стрижень, ходи; сірники; фішки |
 | fair (Spiel) | чесна (гра) |
 | Grundpreis | ціна за одиницю («Grundpreis» named once) |
+
+## uk-3 mathe7-uk
+
+Book uk-3 (OS 7, Realschulbildungsgang, 20.12.2026). Keeps every decision of uk-1 and uk-2; what grade 7 added:
+
+- **Percent names:** Grundwert $G$ = **ціле**, Prozentwert $W$ = **частина**, Prozentsatz $p\,\%$ = **відсоток** (the letters G, W
+  stay; the German words named once in lb1-1); die drei Grundaufgaben = три основні задачі на відсотки; Dreisatz = зведення до одиниці (uk-2).
+  Also in prozent7 (words and rules). vermehrter / verminderter Grundwert = збільшене / зменшене значення (German named once).
+- **Interest:** Zinsen = відсотки, Zinssatz = відсоткова ставка, Kapital $K$ = капітал, Zinsjahr = банківський рік (360 днів),
+  Zinseszins = складні відсотки, einfache Verzinsung = прості відсотки, 72er-Regel = правило 72, Tagesgeld = накопичувальний рахунок,
+  Dispokredit = овердрафт, Girokonto = поточний рахунок; Mehrwertsteuer = ПДВ (податок на додану вартість; MwSt. named once), netto / brutto
+  kept; Skonto = знижка за швидку оплату (Skonto named once). Days with BuchUK.plural (1 день, 2 дні, 5 днів) in tageszinsos7.
+- **Numbers:** Zahlengerade = координатна пряма, Gegenzahl = протилежне число, Betrag = модуль, Quadrant = координатна чверть («у II чверті»,
+  Roman numerals without a dot), Zahlbereiche = числові множини (ℕ with 0 as uk-1, ℚ⁺ дробові числа as uk-2); Vorzeichenregeln = правила
+  знаків; Spiegelpunkt = симетрична точка. Points $P(3; 5)$ also in the text.
+- **Probability:** Zufallsversuch = випадковий експеримент (uk-2), Ergebnismenge $\Omega$ = множина результатів, Ereignis = подія,
+  Gegenereignis = протилежна подія, sicheres Ereignis = вірогідна подія, Laplace-Versuch = експеримент Лапласа (рівноможливі результати),
+  Urliste = первинний список, Pasch = дубль, Glücksrad-Feld = сектор; coin results Г / Ч inside `\text{}`.
+- **Terms and equations:** Term = вираз, Termwert = значення виразу, Äquivalenzumformung = рівносильне перетворення, Probe = перевірка,
+  Verhältnisgleichung = пропорція, Formel umstellen = виразити змінну з формули; in umstellen7 the letters S (A), P (u), S_осн (G) by a rule
+  tied to its rows; termbaum8 sentences with the instrumental case («Вираз … є сумою: останньою дією є додавання»).
+- **Quadrilaterals:** Haus der Vierecke = дім чотирикутників, Planfigur = рисунок-ескіз (uk-2), Konstruktionsbeschreibung = опис побудови,
+  gleichschenkliges Trapez = рівнобічна трапеція, inhaltsgleich / zerlegungsgleich = рівновеликі / рівноскладені, n-Eck = n-кутник,
+  Satz von Pick = формула Піка (I, R kept); vierecke6 «Кожен <b>квадрат</b> є також прямокутником, ромбом … і чотирикутником» by a rule.
+- **Prisms:** Schrägbild = об’ємний рисунок (косокутна проєкція), Zweitafelbild = дві проєкції, Aufriss / Grundriss = вигляд спереду /
+  вигляд згори, Ordnungslinie = лінія зв’язку, Rissachse = вісь проєкцій, wahre Länge = справжня довжина; $S_\text{осн}$, $S_\text{біч}$,
+  $S_\text{повн}$, $P_\text{осн}$ as uk-2 (also schraegbild7 data-calc); Euler $\text{В} - \text{Р} + \text{Г}$ in faltnetz7; Dichte = густина $\varrho$.
+- **Tilings:** Parkett(ierung) = паркет, Kachel = плитка, Schablone = шаблон, M. C. Escher = М. К. Ешер.
+- **Units in the widgets:** the pages of grade 7 do not load gy5, so os7.js (block uk-3) has the Cyrillic unit rules (digit + cm/m/…,
+  `\text{cm|g|kg|h|min|l…}`) for every widget on the page.
+
+| German | Ukrainian |
+|---|---|
+| Grundwert, Prozentwert, Prozentsatz | ціле, частина, відсоток |
+| vermehrter / verminderter Grundwert, Faktor | збільшене / зменшене значення, множник |
+| Rabatt, Skonto, Mehrwertsteuer, netto, brutto | знижка, знижка за швидку оплату, ПДВ, нетто, брутто |
+| Zinsen, Zinssatz, Kapital, Jahreszinsen, Tageszinsen | відсотки, відсоткова ставка, капітал, річні відсотки, відсотки за кілька днів |
+| Zinseszins, einfache Verzinsung, Faustregel, 72er-Regel | складні відсотки, прості відсотки, практичне правило, правило 72 |
+| Tabellenkalkulation, Zelle, nach unten ziehen | електронна таблиця, клітинка, протягнути вниз |
+| Zufallsversuch, Ergebnis, Ergebnismenge, Ereignis | випадковий експеримент, результат, множина результатів, подія |
+| Laplace-Versuch, Gegenereignis, sicheres / unmögliches Ereignis | експеримент Лапласа, протилежна подія, вірогідна / неможлива подія |
+| Urliste, Strichliste, absolute / relative Häufigkeit, Simulation | первинний список, таблиця підрахунку, абсолютна / відносна частота, моделювання |
+| Achsentrick, abgeschnittene Achse | фокус із віссю, обрізана вісь |
+| Zahlengerade, Gegenzahl, Betrag, Vorzeichen | координатна пряма, протилежне число, модуль, знак (числа) |
+| Quadrant, Ursprung, spiegeln an der x-Achse | координатна чверть, початок координат, симетрія відносно осі x |
+| ganze / gebrochene / rationale Zahlen | цілі / дробові / раціональні числа |
+| Term, Termwert, Variable, Rechenbaum | вираз, значення виразу, змінна, дерево обчислення |
+| Äquivalenzumformung, Probe, Verhältnisgleichung, Formel umstellen | рівносильне перетворення, перевірка, пропорція, виразити змінну з формули |
+| Haus der Vierecke, Planfigur, Konstruktionsbeschreibung | дім чотирикутників, рисунок-ескіз, опис побудови |
+| gleichschenkliges Trapez, Raute, Drachenviereck | рівнобічна трапеція, ромб, дельтоїд |
+| inhaltsgleich, zerlegungsgleich, Winkelsumme, Innenwinkel | рівновеликі, рівноскладені, сума кутів, внутрішній кут |
+| Giebel, Satteldach, umbauter Raum | фронтон, двосхилий дах, об’єм будівлі |
+| Schrägbild, Zweitafelbild, Aufriss, Grundriss, Ordnungslinie | об’ємний рисунок, дві проєкції, вигляд спереду, вигляд згори, лінія зв’язку |
+| Grund- und Deckfläche, Mantel, Oberfläche | нижня й верхня основи, бічна поверхня, площа повної поверхні |
+| Dichte, Masse, Messbecher, Hohlkörper | густина, маса, мірний стакан, порожнисте тіло |
+| Parkett, Kachel, Schablone, Verschiebung, Drehung | паркет, плитка, шаблон, паралельне перенесення, поворот |
+| platonische Körper | правильні многогранники (платонові тіла) |
