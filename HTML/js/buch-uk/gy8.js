@@ -22,6 +22,8 @@ window.BuchUK && BuchUK.add('gy8', {
         // book uk-4 mathe8-uk:
         // termbaum8 (Term = вираз, Teilterm = частина виразу, Knoten = вузол; the sentences with the term in them are rules below)
         'Term': 'Вираз', 'Wert für $x$': 'Значення $x$',
+        // rueckwaerts8 on pages without gy5: 'Neues Rätsel' as the gy5 word (Нова загадка)
+        'Neues Rätsel': 'Нова загадка',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
