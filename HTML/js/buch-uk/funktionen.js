@@ -61,6 +61,10 @@ window.BuchUK && BuchUK.add('funktionen', {
         'Kerze': 'Свічка', 'Brenndauer in h': 'Час горіння, год', 'Länge in cm': 'Довжина, см', 'Bremsweg': 'Гальмівний шлях', 'Tempo in km/h': 'Швидкість, км/год',
         'Bremsweg in m': 'Гальмівний шлях, м', 'Abkühlen': 'Охолодження', 'Zeit in min': 'Час, хв', 'ΔT in °C': 'ΔT, °C', 'Weltbevölkerung': 'Населення Землі',
         'Jahr': 'Рік', 'Mrd. Menschen': 'млрд людей', 'Messreihe': 'Ряд вимірювань',
+        // lage (the seg buttons show the keys of PRE; Achsenabschnitt = точка перетину з віссю y as uk-4)
+        'schneidend': 'перетинаються', 'orthogonal': 'перпендикулярні', 'parallel': 'паралельні', 'identisch': 'збігаються',
+        '$g$: Anstieg $m_1$': '$g$: кутовий коефіцієнт $m_1$', '$g$: Achsenabschnitt $n_1$': '$g$: перетин з віссю y, $n_1$',
+        '$h$: Anstieg $m_2$': '$h$: кутовий коефіцієнт $m_2$', '$h$: Achsenabschnitt $n_2$': '$h$: перетин з віссю y, $n_2$',
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
@@ -119,6 +123,16 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — роки від 1950'],
         ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(підходить дуже добре)'], ['(passt gut)', '(підходить добре)'],
         ['(passt mäßig)', '(підходить посередньо)'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
+        // lage
+        ['Zwei Geraden und ihre Lage zueinander', 'Дві прямі та їхнє взаємне розташування'],
+        ['Gleicher Anstieg und gleicher Achsenabschnitt: <b>identisch</b>. Jeder Punkt ist gemeinsam.',
+            'Однакові кутові коефіцієнти й однакові точки перетину з віссю y: прямі <b>збігаються</b>. Усі точки спільні.'],
+        ['Gleicher Anstieg $m_1 = m_2$, verschiedene Achsenabschnitte: <b>parallel</b>. Es gibt keinen Schnittpunkt.',
+            'Однакові кутові коефіцієнти $m_1 = m_2$, різні точки перетину з віссю y: прямі <b>паралельні</b>. Точки перетину немає.'],
+        ['$: Die Geraden sind <b>orthogonal</b> (senkrecht zueinander).', '$: прямі <b>перпендикулярні</b>.'],
+        ['Verschiedene Anstiege: Die Geraden <b>schneiden</b> sich.', 'Різні кутові коефіцієнти: прямі <b>перетинаються</b>.'],
+        ['<br>Gleichsetzen: $', '<br>Прирівнюємо: $'], ['$ ergibt $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = ', '$ дає $x = \\dfrac{n_2 - n_1}{m_1 - m_2} = '],
+        ['parallel zur $x$-Achse', 'паралельна осі $x$'],
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
@@ -158,6 +172,8 @@ window.BuchUK && BuchUK.add('funktionen', {
         [/<b class="ug-yes">Richtig\.<\/b> /g, '<b class="ug-yes">Правильно.</b> '], [/<b class="ug-no">Nicht ganz\.<\/b> /g, '<b class="ug-no">Не зовсім.</b> '],
         [/Jede senkrechte Gerade trifft die Kurve höchstens einmal: eine Funktion\. <span class="b-res">\$D = ([^$]*)\$, \$W = ([^$]*)\$<\/span>/g,
             (m, d, w) => 'Кожна вертикальна пряма перетинає криву щонайбільше один раз: це функція. <span class="b-res">$D(f) = ' + d + '$, $E(f) = ' + w + '$</span>'],
+        // lage: the point of intersection (the engine has already written S(1; 2)) and the angle between the lines
+        [/\$, also <span class="b-res">(\$S\([^$]*\)\$)<\/span> · Schnittwinkel \$/g, (m, s) => '$, отже, <span class="b-res">' + s + '</span> · кут між прямими $'],
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
