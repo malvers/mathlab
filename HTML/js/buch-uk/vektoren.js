@@ -33,6 +33,12 @@ window.BuchUK && BuchUK.add('vektoren', {
         'Welche Fläche?': 'Яка фігура?',
         'Ebene und Normalenvektor': 'Площина й вектор нормалі', 'Liegt der Punkt in E?': 'Чи лежить точка в E?', 'Gerade schneidet Ebene': 'Пряма перетинає площину',
         'Was wird gezeigt?': 'Що показати?', '$Q$ liegt in $E$': '$Q$ лежить в $E$', '$Q$ liegt nicht in $E$': '$Q$ не лежить в $E$',
+        // winkel3d, pyramide (lb7-2): Schnittwinkel = кут між прямими / площинами, Innenwinkel = двогранний кут, G, M, O → S_осн, S_біч, S_повн (phrases)
+        'Gerade – Gerade': 'Пряма — пряма', 'Gerade – Ebene': 'Пряма — площина', 'Ebene – Ebene': 'Площина — площина', 'spitz': 'гострий',
+        'stumpfe Vektoren': 'вектори з тупим кутом', 'senkrecht': 'перпендикулярні', 'schräg': 'похила', 'Dach und Boden': 'Дах і підлога', 'Welcher Winkel?': 'Який кут?',
+        'Der Nullvektor hat keine Richtung, er liefert keinen Winkel.': 'Нульовий вектор не має напрямку, тож кута він не дає.',
+        'Pyramide': 'Піраміда', 'Prisma (schief möglich)': 'Призма (можна похилу)', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Höhe $h$': 'Висота $h$',
+        'Verschiebung der Spitze in $x$': 'Зсув вершини по $x$',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -63,6 +69,29 @@ window.BuchUK && BuchUK.add('vektoren', {
         ['und liegt in ihr.', 'і лежить у ній.'], ['und schneidet sie nicht.', 'і не перетинає її.'],
         ['Einsetzen von $g$ in $E$: $t = ', 'Підставляємо $g$ в $E$: $t = '], ['$, Schnittpunkt $S(', '$, точка перетину $S('],
         ['$ · Schnittwinkel: $\\sin \\varphi = ', '$ · кут між прямою й площиною: $\\sin \\varphi = '],
+        // winkel3d (lb7-2)
+        ['Die Richtungsvektoren sind parallel: Die Geraden sind parallel oder identisch, sie schneiden sich nicht unter einem Winkel.', 'Напрямні вектори колінеарні: прямі паралельні або збігаються, кута перетину немає.'],
+        ['Die Vektoren selbst schließen $', 'Самі вектори утворюють кут $'], ['$ ein, also einen stumpfen Winkel. Die Geraden bilden den spitzen Nebenwinkel $180^\\circ - ', '$, тобто тупий. Прямі утворюють гострий суміжний кут $180^\\circ - '],
+        ['$; dafür steht der Betrag im Zähler.', '$; для цього в чисельнику стоїть модуль.'],
+        ['Das Skalarprodukt ist $0$: Die Geraden schneiden sich senkrecht.', 'Скалярний добуток дорівнює $0$: прямі перпендикулярні.'],
+        ['Das Skalarprodukt ist positiv, der Winkel zwischen den Vektoren ist schon spitz.', 'Скалярний добуток додатний, кут між векторами вже гострий.'],
+        ['Winkel zwischen $\\vec{u}$ und dem Normalenvektor: $\\cos\\alpha = ', 'Кут між $\\vec{u}$ і вектором нормалі: $\\cos\\alpha = '],
+        ['Der Winkel zur Ebene ergänzt ihn zu $90^\\circ$: $\\sin\\varphi = ', 'Кут із площиною доповнює його до $90^\\circ$: $\\sin\\varphi = '],
+        ['. Das Skalarprodukt ist $0$: $g$ ist parallel zu $E$ oder liegt in $E$.', '. Скалярний добуток дорівнює $0$: $g$ паралельна $E$ або лежить в $E$.'],
+        ['. $\\vec{u}$ ist ein Vielfaches von $\\vec{n}$: $g$ steht senkrecht auf $E$.', '. $\\vec{u}$ колінеарний до $\\vec{n}$: $g$ перпендикулярна до $E$.'],
+        ['. Gelb gestrichelt: die Projektion von $g$ in die Ebene.', '. Жовта штрихова лінія — проєкція $g$ на площину.'],
+        ['Die Normalenvektoren sind parallel: Die Ebenen sind parallel oder identisch.', 'Вектори нормалі колінеарні: площини паралельні або збігаються.'],
+        ['Weiß: die Schnittgerade $s$ mit dem Richtungsvektor $\\vec{n}_1 \\times \\vec{n}_2 = ', 'Біла пряма — пряма перетину $s$ із напрямним вектором $\\vec{n}_1 \\times \\vec{n}_2 = '],
+        ['$. Gemessen wird der Winkel senkrecht zu ihr, zwischen den beiden farbigen Linien in den Ebenen.', '$. Кут вимірюють перпендикулярно до неї, між двома кольоровими лініями в площинах.'],
+        // pyramide (lb7-2): S_осн, S_біч, S_повн for the German G, M, O (notatsiia.md)
+        ['Grundfläche $G = ', 'Площа основи $S_\\text{осн} = '], ['$, Spitze $S(', '$, вершина $S('], ['$, Höhe $h = ', '$, висота $h = '], ['$ (rot)', '$ (червона)'],
+        ['Volumen $V = \\tfrac13 \\cdot G \\cdot h \\approx ', 'Об’єм $V = \\tfrac13 \\cdot S_\\text{осн} \\cdot h \\approx '],
+        ['$ · Mantel (4 Dreiecke, je $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx ', '$ · бічна поверхня $S_\\text{біч}$ (4 трикутники, кожен $\\tfrac12 |\\vec{a} \\times \\vec{b}|$) $\\approx '],
+        ['Oberfläche $O = G + M \\approx ', 'Повна поверхня $S_\\text{повн} = S_\\text{осн} + S_\\text{біч} \\approx '],
+        ['$ · Verschiebst du die Spitze waagerecht, bleibt das Volumen gleich, der Mantel nicht.', '$ · Якщо пересувати вершину горизонтально, об’єм не змінюється, а бічна поверхня — змінюється.'],
+        ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$, зсув верхньої основи $\\vec{w} = '], ['Volumen $V = G \\cdot h = ', 'Об’єм $V = S_\\text{осн} \\cdot h = '],
+        ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$ (принцип Кавальєрі: і для похилої) · бічна поверхня $S_\\text{біч}$ (4 паралелограми, кожен $|\\vec{a} \\times \\vec{w}|$) $\\approx '],
+        ['Oberfläche $O = 2G + M \\approx ', 'Повна поверхня $S_\\text{повн} = 2S_\\text{осн} + S_\\text{біч} \\approx '],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
