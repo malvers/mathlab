@@ -148,6 +148,8 @@ window.BuchUK && BuchUK.add('gy5', {
             'Потягни точку на прямій s, щоб повернути її. Після «Нахилити h» прямі g і h уже не паралельні.',
         'Zwei Geraden g und h, geschnitten von s': 'Дві прямі g і h, які перетинає пряма s',
         // book uk-7 mathegy5-uk:
+        'Titelbild: ein Quader aus Einheitswürfeln, ein Kreis mit drei Achteln, ein Winkel mit Skala, ein gespiegelter Drachen, ein Zahlenstrahl und Maya-Ziffern':
+            'Обкладинка: прямокутний паралелепіпед з одиничних кубиків, круг із трьома восьмими, кут зі шкалою, відображений дельтоїд, числовий промінь і цифри майя',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy5/*)
