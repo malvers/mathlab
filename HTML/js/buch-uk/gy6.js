@@ -160,6 +160,8 @@ window.BuchUK && BuchUK.add('gy6', {
         'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
         // prisma6: the switch Schrägbild / Netz ('Schrägbild' is a word of gy5.js, which the GY 6 pages do not load; same Ukrainian)
         'Schrägbild': 'Об’ємний рисунок',
+        // bruchop6: the operation switch ('plus', 'minus' are words of gy5.js, which the GY 6 pages do not load; same Ukrainian)
+        'plus': 'плюс', 'minus': 'мінус',
         // sieb6 and primfaktor6 (ggT = НСД, kgV = НСК, notatsiia.md; 'Alle Schritte' as gy7 / gy8 / os5)
         'Nächste Primzahl': 'Наступне просте число', 'Alle Schritte': 'Усі кроки',
         '1 ist keine Primzahl: Sie hat nur einen Teiler. Tipp auf „Nächste Primzahl“.': '1 не є простим числом: воно має лише один дільник. Натисни «Наступне просте число».',
