@@ -207,9 +207,9 @@ window.BuchUK && BuchUK.add('funktionen', {
         [' — in jedem Schritt kommt <b>gleich viel</b> hinzu.', ' — на кожному кроці додається <b>та сама величина</b>.'],
         [' — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', ' — на кожному кроці множимо на <b>той самий множник</b>'],
         // regression: the result lines
-        ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — кількість років від 1950'],
-        ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(дуже добре підходить)'], ['(passt gut)', '(добре підходить)'],
-        ['(passt mäßig)', '(підходить посередньо)'], ['Wann ist die Kerze abgebrannt?', 'Коли свічка згорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
+        ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — роки від 1950'],
+        ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(підходить дуже добре)'], ['(passt gut)', '(підходить добре)'],
+        ['(passt mäßig)', '(підходить посередньо)'], ['Wann ist die Kerze abgebrannt?', 'Коли свічка догорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
         ['Temperaturunterschied nach 45 min?', 'Різниця температур через 45 хв?'], ['Prognose für 2050?', 'Прогноз на 2050 рік?'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
         // umkehr: the point and its mirror image (the points with a semicolon by the point rule of js/buch-uk.js)
         [' · Der Punkt $P(', ' · Точка $P('], [')$ auf $f$ wird zum Punkt $P\'(', ')$ на графіку $f$ переходить у точку $P\'('], [')$ auf $f^{-1}$.', ')$ на графіку $f^{-1}$.'],

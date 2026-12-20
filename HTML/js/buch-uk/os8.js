@@ -187,7 +187,7 @@ window.BuchUK && BuchUK.add('os8', {
         [/Die (\d+) Stücke bilden fast ein Rechteck\. Seine Höhe ist fast der Radius \$r\$ \(hier \$([^$]*)\\,\\%\$ von \$r\$\), /g,
             (m, n, p) => n + ' ' + BuchUK.plural(n, 'частина утворює', 'частини утворюють', 'частин утворюють') + ' майже прямокутник. Його висота майже дорівнює радіусу $r$ (тут $' + p + '\\,\\%$ від $r$), '],
         // zylinderos8: the picture's label (before the unit rules below)
-        [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) cm und der Höhe ([\d,]+) cm/g,
+        [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) (?:cm|см) und der Höhe ([\d,]+) (?:cm|см)/g,
             (m, k, r, h) => (k === 'Hohlzylinder' ? 'Порожнистий циліндр' : 'Циліндр') + ' з радіусом ' + r + ' см і висотою ' + h + ' см'],
         // the units of the os8 widgets in Cyrillic (notatsiia.md): "3,0 cm" on the sliders, "\text{cm}^2", "\text{kg}", "\tfrac{\text{g}}{\text{cm}^3}" (never before a digit: an SVG path "1 m5 5" must stay)
         [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß²³\d.,])/g, (m, d, u, p) => d + ' ' + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м' })[u] + p],
