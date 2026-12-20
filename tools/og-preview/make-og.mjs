@@ -139,7 +139,10 @@ const BOOK_WORDS = {
         desc: (c, B) => `${c.sub}. Hoofdstuk ${c.k} van het interactieve leerboek ${B.title}: uitleg, voorbeelden, opgaven op drie niveaus, zelftoetsen en labs om uit te proberen.` },
     tr: { tagline: (n) => `Etkileşimli ders kitabı / ${n} bölüm`, coverAlt: 'etkileşimli ders kitabının kapağı', chapter: 'Bölüm',
         chapterAlt: 'etkileşimli ders kitabından önizleme', locale: 'tr_TR',
-        desc: (c, B) => `${c.sub}. Bölüm ${c.k}, etkileşimli ders kitabı ${B.title}: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.` },
+        desc: (c, B) => `${c.sub}. Bölüm ${c.k}, etkileşimli ders kitabı ${B.title}: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.` },    // the Ukrainian editions (package UK0, 20.12.2026); desc as tools/buch-en/wrap.py --lang uk writes it
+    uk: { tagline: (n) => `Інтерактивний підручник / розділів: ${n}`, coverAlt: 'обкладинка інтерактивного підручника', chapter: 'Розділ',
+        chapterAlt: 'фрагмент інтерактивного підручника', locale: 'uk_UA',
+        desc: (c, B) => `${c.sub}. Розділ ${c.k} інтерактивного підручника ${B.title}: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.` },
 };
 
 // The textbooks (HTML/buch/<book>/): a card for the cover page and one per chapter. The texts come from the
@@ -155,7 +158,7 @@ function readBooks() {
         const B = win.BUCH;
         if (!B || !B.chapters) continue;
         // the English, Spanish, Italian, French, Swahili, Portuguese, Dutch and Turkish editions (kapitel.js lang: 'en' / 'es' / 'it' / 'fr' /
-        // 'sw' / 'pt' / 'nl' / 'tr') get their card texts
+        // 'sw' / 'pt' / 'nl' / 'tr' / 'uk') get their card texts
         // in their own language
         // (Doc, 12.10.2026: "Bitte stell sicher, dass alle Bücher auch eine Vorschau haben")
         const lang = B.lang || 'de';

@@ -23,6 +23,8 @@ reads a decimal comma and a decimal point in data-ans alike.
 --lang pt | nl | tr (package arch3, 08.11.2026): the same for a Portuguese (Portugal), Dutch or Turkish edition -
 HTML/buch/<book>-pt/ (-nl/, -tr/), js/buch-pt.js (buch-nl.js, buch-tr.js) and js/buch-<lang>/<module>.js, header and
 title in that language; numbers keep the decimal comma as in German. Turkish capitals with the dotted İ.
+--lang uk (package UK0, 20.12.2026): the same for a Ukrainian edition - HTML/buch/<book>-uk/, js/buch-uk.js and
+js/buch-uk/<module>.js, header and title in Ukrainian; numbers keep the decimal comma as in German.
 """
 import sys, os, re, json, subprocess, html.parser, difflib
 
@@ -33,7 +35,7 @@ out_dir = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
 if out_dir: args.remove(out_dir)
 LANG = sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else 'en'
 if '--lang' in sys.argv: args.remove(LANG)
-assert LANG in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr'), 'unknown language ' + LANG
+assert LANG in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk'), 'unknown language ' + LANG
 book, name, src = args
 name = name[:-5] if name.endswith('.html') else name
 DE_DIR = os.path.join(HTML, 'buch', book)
@@ -73,6 +75,11 @@ WORDS = {
            'title': '%s · Bölüm %s · %s | Doc Alvers Mathe-Labor',
            'desc': '%s. Bölüm %s, etkileşimli ders kitabı %s: açıklamalar, örnekler, üç düzeyde alıştırmalar, öz değerlendirme testleri ve denemek için laboratuvarlar.',
            'langname': 'Turkish'},
+    # package UK0 (20.12.2026); desc as tools/og-preview/make-og.mjs writes it
+    'uk': {'Kapitel': 'Розділ', 'Inhalt des Kapitels': 'Зміст розділу', 'CHAPTER': 'РОЗДІЛ %s · ',
+           'title': '%s · Розділ %s · %s | Doc Alvers Mathe-Labor',
+           'desc': '%s. Розділ %s інтерактивного підручника %s: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.',
+           'langname': 'Ukrainian'},
 }[LANG]
 # capitals: Turkish writes i → İ and ı → I (Python's upper() knows no language)
 up = (lambda t: t.replace('i', 'İ').replace('ı', 'I').upper()) if LANG == 'tr' else (lambda t: t.upper())
@@ -118,7 +125,7 @@ made = []
 def dictionary(m):
     mod = m.group(1)
     src_js = os.path.join(HTML, 'js', 'buch-%s.js' % mod)
-    if mod in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'druck') or not os.path.exists(src_js) or not re.search(r"^[ \t]*W\('", open(src_js, encoding='utf-8').read(), re.M):
+    if mod in ('en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'druck') or not os.path.exists(src_js) or not re.search(r"^[ \t]*W\('", open(src_js, encoding='utf-8').read(), re.M):
         return m.group(0)
     f = os.path.join(HTML, 'js', 'buch-' + LANG, mod + '.js')
     if not os.path.exists(f) and LANG == 'sw':
@@ -134,10 +141,10 @@ def dictionary(m):
             " */\n"
             "window.BuchSW && BuchSW.add('%s', {\n    word: {\n    },\n    phrase: [\n    ],\n    rule: []\n});\n" % (mod, mod, mod, mod))
         made.append(f)
-    if not os.path.exists(f) and LANG in ('es', 'it', 'fr', 'pt', 'nl', 'tr'):
+    if not os.path.exists(f) and LANG in ('es', 'it', 'fr', 'pt', 'nl', 'tr', 'uk'):
         # Spanish (ES0), Italian (IT0), French (FR0), Portuguese, Dutch, Turkish (arch3): the same stub, numbers keep their German form
         L, E = {'es': ('Spanish', 'BuchES'), 'it': ('Italian', 'BuchIT'), 'fr': ('French', 'BuchFR'),
-                'pt': ('Portuguese', 'BuchPT'), 'nl': ('Dutch', 'BuchNL'), 'tr': ('Turkish', 'BuchTR')}[LANG]
+                'pt': ('Portuguese', 'BuchPT'), 'nl': ('Dutch', 'BuchNL'), 'tr': ('Turkish', 'BuchTR'), 'uk': ('Ukrainian', 'BuchUK')}[LANG]
         os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w', encoding='utf-8').write(
             "/* js/buch-%s/%s.js — %s for the widgets of js/buch-%s.js.\n"

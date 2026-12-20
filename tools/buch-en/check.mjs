@@ -36,6 +36,9 @@
 //                                                     tools/buch-pt/known.json …); there "das" (pt), "die", "wie", "des",
 //                                                     "noch" (nl) are no German words, ö and ü are Dutch (coördinaat) and
 //                                                     Turkish letters, and the word boundaries know accented letters
+//        node tools/buch-en/check.mjs --lang uk [book-uk …]   the same for the Ukrainian editions (package UK0, 20.12.2026:
+//                                                     HTML/buch/*-uk/, js/buch-uk.js, js/buch-uk/<module>.js,
+//                                                     tools/buch-uk/known.json); every Latin word that is no name is suspect
 import fs from 'fs';
 import vm from 'vm';
 import path from 'path';
@@ -45,8 +48,8 @@ const ROOT = process.env.BUCH_EN_ROOT ? path.resolve(process.env.BUCH_EN_ROOT) +
 const args = process.argv.slice(2);
 // the language of the editions: en (default) or es (package ES0, 12.10.2026)
 const LANG = args.includes('--lang') ? args.splice(args.indexOf('--lang'), 2)[1] : 'en';
-if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
-const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish' }[LANG];
+if (!['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk'].includes(LANG)) { console.log('✗ unknown language ' + LANG); process.exit(1); }
+const NAME = { en: 'English', es: 'Spanish', it: 'Italian', fr: 'French', sw: 'Swahili', pt: 'Portuguese', nl: 'Dutch', tr: 'Turkish', uk: 'Ukrainian' }[LANG];
 const KNOWN = new URL(LANG === 'en' ? 'known.json' : '../buch-' + LANG + '/known.json', import.meta.url).pathname;
 const accept = args.includes('--accept');
 const books = args.filter(a => !a.startsWith('--'));
@@ -71,7 +74,7 @@ function attrs(src) {
 }
 const MODULE = /<script src="\.\.\/\.\.\/js\/buch-([a-z0-9-]+)\.js"><\/script>/g;
 const DICT = new RegExp('<script src="\\.\\./\\.\\./js/buch-' + LANG + '/([a-z0-9-]+)\\.js"></script>', 'g');
-const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'druck']);
+const NOT_WIDGETS = new Set(['en', 'es', 'it', 'fr', 'sw', 'pt', 'nl', 'tr', 'uk', 'druck']);
 
 // the widgets of every module: W('name', …) up to its closing bracket; everything outside them are the helpers
 const modules = {};
@@ -166,7 +169,7 @@ function engine(dicts) {
         if (fs.existsSync(f)) vm.runInContext(read(f), ctx, { filename: 'buch-' + LANG + '/' + d + '.js' });
     }
     return (engines[key] = LANG === 'en' ? ctx.BuchEN : LANG === 'it' ? ctx.BuchIT : LANG === 'fr' ? ctx.BuchFR : LANG === 'sw' ? ctx.BuchSW :
-        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : ctx.BuchES);
+        LANG === 'pt' ? ctx.BuchPT : LANG === 'nl' ? ctx.BuchNL : LANG === 'tr' ? ctx.BuchTR : LANG === 'uk' ? ctx.BuchUK : ctx.BuchES);
 }
 
 // what counts as German: umlauts, frequent small words, typical words of the widgets - outside of tags and maths
@@ -197,13 +200,13 @@ const visible = s => s.replace(/<[^>]*>/g, t => ' ' + [...t.matchAll(/\s(?:title
 // Spanish: the words of /usr/share/dict/spanish if there is one; else none, and only the Spanish dictionaries count
 // Italian the same with /usr/share/dict/italian, French with /usr/share/dict/french
 const WORDLIST = LANG === 'en' ? '/usr/share/dict/words' : LANG === 'it' ? '/usr/share/dict/italian' : LANG === 'fr' ? '/usr/share/dict/french' : LANG === 'sw' ? '/usr/share/dict/swahili' :
-    LANG === 'pt' ? '/usr/share/dict/portuguese' : LANG === 'nl' ? '/usr/share/dict/dutch' : LANG === 'tr' ? '/usr/share/dict/turkish' : '/usr/share/dict/spanish';
+    LANG === 'pt' ? '/usr/share/dict/portuguese' : LANG === 'nl' ? '/usr/share/dict/dutch' : LANG === 'tr' ? '/usr/share/dict/turkish' : LANG === 'uk' ? '/usr/share/dict/ukrainian' : '/usr/share/dict/spanish';
 const ENGLISH = fs.existsSync(WORDLIST) ? new Set(read(WORDLIST).toLowerCase().split('\n')) : LANG === 'en' ? null : new Set();
 const SAFE = new Set('orbitron raleway rgba hsla svg viewbox katex px em rem nbsp xmidymid pagerank anscombe dresden gauss jordan monty hall use strict'.split(' '));
 function englishWords(B) {
     const set = new Set();
     const add = v => String(v).toLowerCase().split(LANG === 'it' ? /[^a-zäöüßàèéìíòóùú]+/ : LANG === 'fr' ? /[^a-zäöüßàâæçéèêëîïôœùûÿ]+/ :
-        LANG === 'pt' ? /[^a-zäöüßàáâãçéêíóôõú]+/ : LANG === 'nl' ? /[^a-zäöüßáàéèëêíïóòôúûü]+/ : LANG === 'tr' ? /[^a-zäöüßçğıîâûş]+/ : /[^a-zäöüßáéíóúñ]+/).forEach(w => w && set.add(w));
+        LANG === 'pt' ? /[^a-zäöüßàáâãçéêíóôõú]+/ : LANG === 'nl' ? /[^a-zäöüßáàéèëêíïóòôúûü]+/ : LANG === 'tr' ? /[^a-zäöüßçğıîâûş]+/ : LANG === 'uk' ? /[^a-zäöüßа-яіїєґ’'-]+/ : /[^a-zäöüßáéíóúñ]+/).forEach(w => w && set.add(w));
     for (const d of B.dicts) { Object.values(d.word).forEach(add); d.phrase.forEach(([, en]) => add(en)); }
     return set;
 }
@@ -217,7 +220,7 @@ function looksGerman(r, s) {
     // Spanish: accented letters belong to the word ("Parábola" is one word, not "Par" + "bola")
     const words = v.match(LANG === 'en' ? /[A-Za-zÄÖÜäöüß]{3,}/g : LANG === 'it' ? /[A-Za-zÄÖÜäöüßàèéìíòóùúÀÈÉÌÍÒÓÙÚ]{3,}/g :
         LANG === 'fr' ? /[A-Za-zÄÖÜäöüßàâæçéèêëîïôœùûÿÀÂÆÇÉÈÊËÎÏÔŒÙÛŸ]{3,}/g : LANG === 'pt' ? /[A-Za-zÄÖÜäöüßàáâãçéêíóôõúÀÁÂÃÇÉÊÍÓÔÕÚ]{3,}/g :
-        LANG === 'nl' ? /[A-Za-zÄÖÜäöüßáàéèëêíïóòôúûÁÉËÍÏÓÚ]{3,}/g : LANG === 'tr' ? /[A-Za-zÄÖÜäöüßçğıİîâûşÇĞÎÂÛŞ]{3,}/g : /[A-Za-zÄÖÜäöüßáéíóúñÁÉÍÓÚÑ]{3,}/g) || [];
+        LANG === 'nl' ? /[A-Za-zÄÖÜäöüßáàéèëêíïóòôúûÁÉËÍÏÓÚ]{3,}/g : LANG === 'tr' ? /[A-Za-zÄÖÜäöüßçğıİîâûşÇĞÎÂÛŞ]{3,}/g : LANG === 'uk' ? /(?<![\p{L}])[A-Za-zÄÖÜäöüß]{3,}(?![\p{L}])/gu : /[A-Za-zÄÖÜäöüßáéíóúñÁÉÍÓÚÑ]{3,}/g) || [];
     // one lowercase word on its own is a key, a class or a value inside the widget ("wurf", "b-ctrls", "oben"), not text
     if (words.length < 2 && !/[A-ZÄÖÜ]/.test(v)) return false;
     // one identifier: "baum-hero", "AnB", "b_go"

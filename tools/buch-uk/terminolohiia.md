@@ -1,0 +1,145 @@
+# Термінологія · the terms of the Ukrainian editions
+
+Package UK0 (20.12.2026). One term per German word for all 24 books; the notation is in `notatsiia.md`. A book that
+needs a term that is missing adds it **in its own block at the end** (`## uk-<n> <book>-uk`), never changes one above
+without saying so in its report. Terms as in the Ukrainian school textbooks (НУШ, grades 5–11).
+
+## 1 Structure of the book
+
+| German | Ukrainian |
+|---|---|
+| Kapitel | розділ ("РОЗДІЛ 3.1", "Почни з розділу 1.1 →") |
+| Lernbereich / Wahlbereich / Wahlpflicht | тематичний блок / блок за вибором / обов’язковий блок за вибором ("ТЕМАТИЧНИЙ БЛОК 3") |
+| USTD. (Unterrichtsstunden) | ГОД. ("7 ГОД.", chip "100 ГОДИН + БЛОК ЗА ВИБОРОМ") |
+| Lerneinheit(en) | пункт ("ПУНКТ 1", chip "2 ПУНКТИ", "→ Пункт 1", "→ Пункти 1 і 2") |
+| LABS / Lab | ЛАБОРАТОРІЇ / лабораторія ("2 ЛАБОРАТОРІЇ") |
+| INTERAKTIV | ІНТЕРАКТИВ |
+| Auftakt (toc-k A) | Вступ (toc-k **В**) |
+| Erkundungen (E) · zum Einstieg · in Gruppen | Дослідження (**Д**) · ДЛЯ ПОЧАТКУ · У ГРУПАХ |
+| Das lernst du in diesem Kapitel | ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ |
+| Check-in: Das kannst du schon? | ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ? |
+| Merke | ЗАПАМ’ЯТАЙ |
+| Beispiel 1 | ПРИКЛАД 1 |
+| Methode · Ausblick · Projekt | МЕТОД · ПОГЛЯД УПЕРЕД · ПРОЄКТ |
+| Aufgaben | ВПРАВИ |
+| Aufgabe 3 (in a sentence) | вправа 3 |
+| Teste dich! | ПЕРЕВІР СЕБЕ! |
+| Wiederholen · Vertiefen · Vernetzen (W, short "Üben") | ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ (toc-k **П**, short "Вправи") |
+| Vernetzen mit Kapitel 2 | зв’язок із розділом 2 |
+| Exkursion (X) · zum Weiterdenken | ЕКСКУРС (toc-k **Е**) · ДЛЯ ДОПИТЛИВИХ |
+| Rückblick (R) · das Wichtigste auf einen Blick | ОГЛЯД (toc-k **О**) · НАЙГОЛОВНІШЕ КОРОТКО |
+| Test (T) · zwei Runden · Rückmeldung sofort | ТЕСТ (**Т**) · ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ |
+| Runde 1 / 2 | РАУНД 1 / 2 |
+| ohne Hilfsmittel / mit Hilfsmitteln | БЕЗ КАЛЬКУЛЯТОРА / З ЦИФРОВИМИ ЗАСОБАМИ |
+| Mehr üben online | БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ) |
+| 20 Aufgaben mit Rückmeldung | 20 вправ із перевіркою |
+| Grundlage · Mittel · Anspruchsvoll | Базовий · Середній · Високий (рівень) |
+| Tipp · Lösung · Ergebnis · Prüfen | Підказка · Розв’язання · Відповідь · Перевірити |
+| Titelseite · Inhalt · So arbeitest du mit dem Buch | Обкладинка · Зміст · Як працювати з підручником |
+| Interaktives Lehrbuch | ІНТЕРАКТИВНИЙ ПІДРУЧНИК |
+| Klasse 5 / Jahrgangsstufe 11 | 5 клас / 11 клас |
+| Schuljahr 2026/27 | 2026/27 НАВЧАЛЬНИЙ РІК |
+| Sachsen | САКСОНІЯ |
+| Lehrplan | навчальна програма |
+| Klausur / Leistungskurs / Grundkurs | контрольна робота / поглиблений курс (Leistungskurs) / базовий курс |
+| Deutsche Ausgabe (button) | Німецьке видання |
+| (edition button of this language) | Українське видання |
+
+## 2 Grades 5–6 (Oberschule, Gymnasium)
+
+| German | Ukrainian |
+|---|---|
+| natürliche Zahl, Stellenwerttafel, Zahlenstrahl | натуральне число, таблиця розрядів, числовий промінь |
+| Einer, Zehner, Hunderter, Tausender, Million, Milliarde | одиниці, десятки, сотні, тисячі, мільйон, мільярд |
+| runden, überschlagen, schätzen | округлювати, оцінювати (прикидка), оцінити наближено |
+| schriftlich addieren / subtrahieren / multiplizieren / dividieren | додавання / віднімання / множення / ділення в стовпчик |
+| Summe, Differenz, Produkt, Quotient | сума, різниця, добуток, частка |
+| Summand, Minuend, Subtrahend, Faktor, Dividend, Divisor | доданок, зменшуване, від’ємник, множник, ділене, дільник |
+| Rest | остача |
+| Rechengesetze: Kommutativ-, Assoziativ-, Distributivgesetz | закони дій: переставний, сполучний, розподільний закон |
+| Punkt vor Strich, Klammern zuerst | порядок дій: спочатку дужки, потім множення й ділення, потім додавання й віднімання |
+| Potenz, Basis, Exponent, Quadratzahl | степінь, основа, показник степеня, квадрат числа |
+| Term, Variable, Gleichung, Ungleichung | вираз, змінна, рівняння, нерівність |
+| Lösung einer Gleichung, durch Probieren lösen | корінь рівняння, розв’язати добором |
+| Teiler, Vielfaches, Teilbarkeitsregeln | дільник, кратне, ознаки подільності |
+| Primzahl, zusammengesetzte Zahl, Primfaktorzerlegung | просте число, складене число, розклад на прості множники |
+| ggT, kgV | НСД (найбільший спільний дільник), НСК (найменше спільне кратне) |
+| Bruch, Zähler, Nenner, Bruchstrich | дріб (звичайний дріб), чисельник, знаменник, риска дробу |
+| echter / unechter Bruch, gemischte Zahl | правильний / неправильний дріб, мішане число |
+| erweitern, kürzen, gleichnamig | зводити до спільного знаменника (розширювати), скорочувати, з однаковими знаменниками |
+| Kehrwert | обернене число |
+| Dezimalbruch, Zehntel, Hundertstel, Tausendstel | десятковий дріб, десята, сота, тисячна |
+| periodischer Dezimalbruch | періодичний десятковий дріб |
+| Prozent, Anteil | відсоток, частка |
+| Größen: Länge, Masse, Zeit, Geld | величини: довжина, маса, час, гроші |
+| Maßstab | масштаб |
+| Durchschnitt (arithmetisches Mittel) | середнє арифметичне |
+| Koordinatensystem, x-Achse, Ursprung | система координат, вісь x (вісь абсцис), початок координат |
+| Gerade, Strahl, Strecke | пряма, промінь, відрізок |
+| parallel, senkrecht | паралельні, перпендикулярні |
+| Winkel: spitz, recht, stumpf, gestreckt, überstumpf, Vollwinkel | кут: гострий, прямий, тупий, розгорнутий, більший за розгорнутий, повний |
+| Scheitel, Schenkel, Geodreieck | вершина кута, сторони кута, транспортир-косинець (Geodreieck) |
+| Rechteck, Quadrat, Würfel, Quader | прямокутник, квадрат, куб, прямокутний паралелепіпед |
+| Umfang, Flächeninhalt, Oberfläche, Volumen | периметр, площа, площа поверхні, об’єм |
+| Netz, Schrägbild | розгортка, зображення в косокутній проєкції (рисунок) |
+| Achsensymmetrie, Punktsymmetrie, Verschiebung, Drehung | осьова симетрія, центральна симетрія, паралельне перенесення, поворот |
+| Spiegelachse, kongruent | вісь симетрії, рівні (фігури) |
+| Kreis, Mittelpunkt, Radius, Durchmesser | коло (круг), центр, радіус, діаметр |
+| Dreieck, Viereck, Parallelogramm, Trapez, Raute, Drachen | трикутник, чотирикутник, паралелограм, трапеція, ромб, дельтоїд |
+| Strichliste, Häufigkeit, Diagramm (Säulen-, Kreis-) | таблиця підрахунку, частота, діаграма (стовпчаста, кругова) |
+| Zufallsexperiment, Wahrscheinlichkeit | випадковий експеримент, ймовірність |
+
+## 3 Grades 7–10
+
+| German | Ukrainian |
+|---|---|
+| rationale Zahl, negative Zahl, Betrag, Gegenzahl | раціональне число, від’ємне число, модуль, протилежне число |
+| Zuordnung, proportional, antiproportional | відповідність (залежність), пряма пропорційність, обернена пропорційність |
+| Dreisatz | задача на пропорцію (зведення до одиниці) |
+| Grundwert, Prozentwert, Prozentsatz | ціле (основа), частина (відсоткове значення), відсоток (відсоткова ставка) |
+| Zinsen, Zinssatz, Kapital, Zinseszins | відсотки (прибуток), відсоткова ставка, капітал (вклад), складні відсотки |
+| Term umformen, ausmultiplizieren, ausklammern | перетворити вираз, розкрити дужки, винести за дужки |
+| binomische Formeln | формули скороченого множення |
+| lineare Funktion, Steigung, y-Achsenabschnitt, Nullstelle | лінійна функція, кутовий коефіцієнт, точка перетину з віссю y, нуль функції |
+| lineares Gleichungssystem (LGS) | система лінійних рівнянь |
+| Einsetzungs-, Gleichsetzungs-, Additionsverfahren | спосіб підстановки, спосіб порівняння, спосіб додавання |
+| Quadratwurzel, irrationale Zahl, reelle Zahl | квадратний корінь, ірраціональне число, дійсне число |
+| quadratische Funktion, Parabel, Scheitelpunkt, Normalparabel | квадратична функція, парабола, вершина параболи, парабола $y = x^2$ |
+| quadratische Gleichung, Diskriminante | квадратне рівняння, дискримінант |
+| Satz des Pythagoras, Kathete, Hypotenuse | теорема Піфагора, катет, гіпотенуза |
+| Satz des Thales, Strahlensatz | теорема Фалеса (про кут, що спирається на діаметр), теорема про пропорційні відрізки |
+| ähnlich, Ähnlichkeitsfaktor | подібні, коефіцієнт подібності |
+| Sinus, Kosinus, Tangens, Einheitskreis | синус, косинус, тангенс, одиничне коло |
+| Sinussatz, Kosinussatz | теорема синусів, теорема косинусів |
+| Prisma, Zylinder, Pyramide, Kegel, Kugel | призма, циліндр, піраміда, конус, куля (сфера) |
+| Mantelfläche, Grundfläche | площа бічної поверхні, площа основи |
+| Potenzfunktion, Exponentialfunktion, Logarithmus | степенева функція, показникова функція, логарифм |
+| Wachstum, Zerfall, Halbwertszeit, Verdopplungszeit | зростання, спадання (розпад), період напіврозпаду, час подвоєння |
+| Folge, arithmetische / geometrische Folge | послідовність, арифметична / геометрична прогресія |
+| Baumdiagramm, Pfadregel, Vierfeldertafel | дерево ймовірностей, правило множення (уздовж гілки), таблиця 2 × 2 (чотирипільна таблиця) |
+| Laplace-Experiment, relative Häufigkeit | класична ймовірність (рівноможливі наслідки), відносна частота |
+| Boxplot, Median, Quartil, Spannweite | діаграма розмаху (boxplot), медіана, квартиль, розмах |
+
+## 4 Upper school (BGY, GY 11–12, FOS)
+
+| German | Ukrainian |
+|---|---|
+| Ableitung, Ableitungsfunktion, differenzierbar | похідна, похідна функція, диференційовна |
+| Tangente, Normale, Sekante | дотична, нормаль, січна |
+| Monotonie, Extrempunkt, Hochpunkt, Tiefpunkt, Wendepunkt | монотонність, точка екстремуму, точка максимуму, точка мінімуму, точка перегину |
+| Krümmung, linksgekrümmt / rechtsgekrümmt | опуклість, опукла вниз / опукла вгору |
+| Stammfunktion, Integral, bestimmtes Integral | первісна, інтеграл, визначений інтеграл |
+| Grenzwert | границя |
+| Kurvendiskussion | дослідження функції |
+| Vektor, Ortsvektor, Skalarprodukt, Kreuzprodukt | вектор, радіус-вектор, скалярний добуток, векторний добуток |
+| Geradengleichung, Ebene, Normalenvektor | рівняння прямої, площина, вектор нормалі |
+| Matrix, Einheitsmatrix, Determinante | матриця, одинична матриця, визначник |
+| Zufallsgröße, Erwartungswert, Varianz, Standardabweichung | випадкова величина, математичне сподівання, дисперсія, середнє квадратичне відхилення |
+| Binomialverteilung, Bernoulli-Kette | біноміальний розподіл, схема Бернуллі |
+| Normalverteilung | нормальний розподіл |
+| Hypothesentest, Signifikanzniveau | перевірка гіпотез, рівень значущості |
+| bedingte Wahrscheinlichkeit, unabhängig | умовна ймовірність, незалежні (події) |
+
+## Book blocks
+
+Every book adds its own terms below its own heading (`## uk-1 mathe5-uk`, …), at the end of this file.
