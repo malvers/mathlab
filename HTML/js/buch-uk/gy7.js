@@ -51,6 +51,16 @@ window.BuchUK && BuchUK.add('gy7', {
         'In welchen Teil des Bildes gehört sie? Tippe auf einen Knopf oder ins Bild.': 'До якої частини рисунка воно належить? Торкнися кнопки або рисунка.',
         'Die <b>ganzen</b> Zahlen $\\mathbb{Z}$ und die <b>gebrochenen</b> Zahlen $\\mathbb{Q}^+$ überlappen sich. Im Überlapp liegen die <b>natürlichen</b> Zahlen $\\mathbb{N}$. Alles zusammen liegt in den <b>rationalen</b> Zahlen $\\mathbb{Q}$.':
             '<b>Цілі</b> числа $\\mathbb{Z}$ і <b>дробові</b> числа $\\mathbb{Q}^+$ перекриваються. У спільній частині лежать <b>натуральні</b> числа $\\mathbb{N}$. Усе разом лежить у множині <b>раціональних</b> чисел $\\mathbb{Q}$.',
+        // vorzeichen7 (Vorzeichenregeln = правила знаків, Potenz = степінь; the switch "Potenzen" is a rule below)
+        'Multiplizieren': 'Множення', 'Muster': 'Закономірність', 'erster Faktor': 'перший множник', 'Nächste Zeile': 'Наступний рядок',
+        'positiv': 'додатне', 'negativ': 'від’ємне', 'Die Ergebnisse auf der Zahlengeraden': 'Результати на координатній прямій',
+        'Wie geht das Muster weiter? Überlege, bevor du die nächste Zeile aufdeckst.': 'Як продовжується закономірність? Поміркуй, перш ніж відкрити наступний рядок.',
+        'Plus mal minus ergibt minus.': 'Плюс на мінус дає мінус.', 'Minus mal minus ergibt plus. Minus mal plus ergibt minus.': 'Мінус на мінус дає плюс. Мінус на плюс дає мінус.',
+        'Gerader Exponent: positiv. Ungerader Exponent: negativ. Denn je zwei Minuszeichen heben sich auf.':
+            'Парний показник — додатне. Непарний показник — від’ємне. Бо кожні два мінуси взаємно знищуються.',
+        'Vorsicht: $-2^2 = -(2 \\cdot 2) = -4$, aber $(-2)^2 = 4$. Die Klammer entscheidet.': 'Обережно: $-2^2 = -(2 \\cdot 2) = -4$, але $(-2)^2 = 4$. Усе вирішують дужки.',
+        // the step buttons of vorzeichen7 and umstellen7 (the same words as gy5.js and os5.js, not loaded on these pages)
+        'Von vorn': 'Спочатку', 'Nächster Schritt': 'Наступний крок', 'Alle Schritte': 'Усі кроки',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -106,6 +116,10 @@ window.BuchUK && BuchUK.add('gy7', {
             ' = 100 % = 360°. На круговій діаграмі 1 % відповідає рівно 3,6°.'],
         // zahlbereiche7: "Richtig: 3 von 5"
         [/Richtig: (\d+) von (\d+)/g, 'Правильно: $1 із $2'],
+        // vorzeichen7: the switch "Potenzen" (степені), the pattern sentence
+        [/(data-v="potenz">)(?:Potenzen|\u0003\d+\u0004)(?=<\/button>)/g, '$1Степені'],
+        [/Von Zeile zu Zeile wird das Ergebnis um 3 (kleiner|größer)\. Damit das Muster weitergeht, muss \$([^$]+)\$ sein\./g,
+            (m, w, f) => 'Від рядка до рядка результат ' + (w === 'kleiner' ? 'зменшується' : 'збільшується') + ' на 3. Щоб закономірність продовжувалася, має бути $' + f + '$.'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
