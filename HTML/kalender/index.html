@@ -19,6 +19,9 @@
     <script src="../js/solita-listen.js"></script>
     <!-- occurrences, reminders, .ics import, quick entry - shared with the reminder watcher on the Mac -->
     <script src="kalender-core.js"></script>
+    <!-- the weather of the next 14 days on the days (kalender-wetter.js), from the module DocWetter uses -->
+    <script src="../js/wetter-daten.js"></script>
+    <script src="kalender-wetter.js"></script>
     <!-- the colour schemes Blau / Hell / Grau of the Stoffverteilungsplan (key svp-theme), like the To-do app -->
     <link rel="stylesheet" href="../svp/svp-tokens.css">
     <!-- the nature photo behind the page, the SVP's (js/natur-bild.js picks it); the calendar's glass is below -->
@@ -429,6 +432,51 @@
         .day-head .brief { flex: none; width: 28px; height: 28px; margin: 0 -9px 0 -5px; padding: 5px; border: 0; border-radius: 6px; background: transparent; }
         .day-head .brief:focus-visible { outline: 2px solid var(--lambda); outline-offset: -2px; }
         @media print { .brief { display: none; } }
+        /* the weather of the 14 forecast days (kalender-wetter.js): icon, highest temperature, rain from 20 % - in the week
+           under the date, in the month at the top right of the cell (on the phone only the icon, under the date); a tap
+           opens the day's weather. Rain from 50 % in the shared cyan. */
+        /* inline: only as wide as its content - a block would reach under the arrow beside Sunday and take its taps */
+        .wx { position: relative; display: inline-flex; vertical-align: top; align-items: center; justify-content: center; gap: 2px; height: 18px; margin: 3px 0 0; cursor: pointer;
+            font: 700 11px/16px Orbitron, sans-serif; letter-spacing: 0; text-transform: none; color: var(--text); white-space: nowrap; }
+        .wx-none { visibility: hidden; cursor: default; }   /* a day without forecast keeps the line (bubble(d, true)) */
+        .wx::after { content: ''; position: absolute; inset: -4px -2px; }   /* a larger target, unseen */
+        .wx img { width: 22px; height: 22px; margin: -3px 0; flex: none; }
+        .wx-r { margin-left: 2px; color: var(--muted); font-weight: 500; }
+        .wx-r:empty { display: none; }
+        .wx.wet .wx-r { color: var(--cyan); font-weight: 700; }
+        @media (hover: hover) { .wx:hover .wx-t { color: var(--lambda); } }
+        @container (max-width: 79px) {
+            /* a narrow column: the rain under icon and temperature, its line kept even when empty */
+            .wk-dayname .wx { display: inline-grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 1px; height: 30px; }
+            .wk-dayname .wx img { width: 18px; height: 18px; margin: 0; }
+            .wk-dayname .wx-r { display: block; grid-column: 1 / -1; height: 12px; margin: 0; font-size: 10px; line-height: 12px; text-align: center; }
+        }
+        .mo-cell { position: relative; }
+        .mo-cell .wx { position: absolute; top: 5px; right: 4px; margin: 0; }
+        @media (max-width: 640px) {
+            .mo-cell .wx { position: relative; top: auto; right: auto; margin: -2px auto 0; }
+            .mo-cell .wx img { width: 16px; height: 16px; margin: 0; }
+            .mo-cell .wx-t, .mo-cell .wx-r { display: none; }
+        }
+        .wx-pop {
+            position: fixed; z-index: 50; width: min(300px, calc(100vw - 16px)); padding: 12px 14px 12px; border-radius: 14px;
+            background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 40px var(--shadow); color: var(--text);
+            font: 15px/1.4 Raleway, sans-serif;
+        }
+        .wx-pop[hidden] { display: none; }
+        .wx-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); }
+        .wx-pop-head b { font: 700 13px Orbitron, sans-serif; letter-spacing: .04em; color: var(--text); }
+        .wx-x { width: 32px; height: 32px; margin: -6px -8px -6px 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+        .wx-pop-main { display: flex; align-items: center; gap: 8px; margin: 2px 0 4px; }
+        .wx-pop-main img { width: 56px; height: 56px; margin: -6px -4px -6px -8px; }
+        .wx-pop-t { font: 700 20px Orbitron, sans-serif; }
+        .wx-pop-sum { margin: 4px 0 8px; }
+        .wx-pop dl { margin: 0 0 10px; display: grid; gap: 2px; font-size: 14px; }
+        .wx-pop dl div { display: flex; gap: 8px; }
+        .wx-pop dt { flex: 0 0 52px; color: var(--muted); }
+        .wx-pop dd { margin: 0; }
+        .wx-pop a { color: var(--lambda); font: 700 12px Orbitron, sans-serif; letter-spacing: .04em; text-decoration: none; }
+        @media print { .wx, .wx-pop { display: none; } }
         .wk-allday { min-height: 6px; }
         /* the line under the day names (and under the all-day row): like the table's lines and from the table edge, and
            it stays put while the hours scroll beneath it - scrolled up it is the 0:00 line (Doc, 07.11.2026: "Die oben
@@ -1327,6 +1375,15 @@
                 <button type="button" role="radio" data-theme="grey" aria-checked="false"><i style="background: rgb(26, 26, 28)"></i>Grau</button>
                 <button type="button" role="radio" data-theme="light" aria-checked="false"><i style="background: rgb(246, 248, 252)"></i>Hell</button>
             </div>
+            <hr class="set-sep">
+            <!-- the place of the weather on the days (kalender-wetter.js): the position if the browser allows it, else Dresden -->
+            <span class="set-label">Wetter</span>
+            <div class="seg" id="wxSeg" role="radiogroup" aria-label="Ort des Wetters">
+                <button type="button" role="radio" data-ort="auto" aria-checked="false">Standort</button>
+                <button type="button" role="radio" data-ort="altea" aria-checked="false">Altea</button>
+                <button type="button" role="radio" data-ort="dresden" aria-checked="false">Dresden</button>
+            </div>
+            <p class="set-text" id="wxNote" hidden></p>
             <hr class="set-sep">
             <!-- guest mode only: never the guest's name (the share's label) - the page is "Kalender von Michi" (OWNER_LABEL,
                  set by init) -->
@@ -2252,7 +2309,7 @@
                 const h0 = 0, H = 24;   // the whole day; fitWeek opens the box at 8:00
                 shownOcc = new Map();
                 let html = '<div class="wk-head">' + STEP_BTN(-1, `<div class="head-zoom">${ZOOM_IN('Stunden größer', 'Stunden kleiner')}</div>`) + vis.map(d =>
-                    `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b></button>`).join('') + STEP_BTN(1) + '</div>';
+                    `<button type="button" class="wk-dayname${K.sameDay(d, now) ? ' today' : ''}${d.getDay() % 6 === 0 ? ' weekend' : ''}" data-add="${K.ymd(d)}" aria-label="Termin am ${esc(longDay(d))}"><span class="dn">${briefMark(d, now)}${dayName(d.getDay())}</span><b>${d.getDate()}</b>${KalWetter.bubble(d, true)}</button>`).join('') + STEP_BTN(1) + '</div>';
                 if (allday.length || vis.some(d => K.schoolHolidaySN(d))) {
                     const heres = vis.map(d => allday.filter(o => o.start < K.addDays(d, 1) && o.end > d));
                     const fer = vis.map(d => !!K.schoolHolidaySN(d));   // a school holiday's bar takes the cell's first line
@@ -2683,7 +2740,7 @@
                     // the row's calendar week in the left column, where the week has its hours (Doc: "als Y-Maßstab sind die Kalenderwochen")
                     if (d.getDay() === cols[0]) html += `<div class="mo-kw"><span class="mo-kw-n" aria-hidden="true">${K.isoWeek(d)}</span></div>`;
                     html += `<button type="button" class="mo-cell${d.getDay() === cols[0] ? ' row1' : ''}${cls}" data-day="${K.ymd(d)}" aria-label="${esc(longDay(d))}${isHoliday(d) ? ', ' + esc(holidayNames(d)) : ''}${nApp ? ', ' + nApp + ' Termin' + (nApp > 1 ? 'e' : '') : ''}${school ? ', ' + LESSON_WORD : ''}">` +
-                        `<span class="n">${d.getDate()}</span>${bar}<span class="evs">` +
+                        `<span class="n">${d.getDate()}</span>${KalWetter.bubble(d)}${bar}<span class="evs">` +
                         // data-key only for the search's outline - the chips take no taps (pointer-events: none), the cell does
                         slots.slice(0, nShow).map(o => o.line ? o.line : rems.length > 1 && o === rems[0]
                             ? `<span class="chip cr" data-keys="${esc(rems.map(r => r.key).join(' '))}">${ICON_BELL}<b class="rem-n">${rems.length}</b>Erinnerungen</span>`
@@ -4179,6 +4236,8 @@
                 }
                 try { applyTheme(localStorage.getItem('svp-theme')); } catch (e) { applyTheme('dark'); }
                 $('themeSeg').onclick = e => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.theme); };
+                // the weather on the days: drawn again when a forecast comes in (only the week and the month show it)
+                KalWetter.init(() => { if (!$('main').hidden && view !== 'agenda') render(); });
                 $('gearBtn').onclick = () => showSettings($('settings').hidden);
                 /* a newer DocCal on the server: the page loads itself again (Doc, 09.12.2026: "der Kalender soll selbst
                    laden" - an open tab kept showing a version from before the last push). Its own address, fetched past
@@ -4443,6 +4502,8 @@
                     if (e.target.closest('a.svp-pill')) return;   // the lesson's SVP: the link opens, not the row's info box
                     const brief = e.target.closest('[data-brief]');   // the day's morning briefing, in a tab of its own
                     if (brief) { window.open(BRIEF_BASE + brief.dataset.brief, '_blank', 'noopener'); return; }
+                    const wx = e.target.closest('[data-wx]');   // a day's weather bubble: the day's weather beside it
+                    if (wx) { KalWetter.open(wx); return; }
                     const mnu = e.target.closest('[data-menu]');   // a hamburger: the view menu (a second press closes it, MENUS)
                     if (mnu) { showHideMenuFrom(mnu, e.detail === 0); return; }
                     const stp = e.target.closest('[data-step]');

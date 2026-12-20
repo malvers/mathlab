@@ -25,6 +25,8 @@ PROJECT = 'doc-kalender'
 FILES = {
     'kalender/index.html': 'index.html',
     'kalender/kalender-core.js': 'kalender-core.js',  # occurrences, import, quick entry (shared with the Mac's watcher)
+    'kalender/kalender-wetter.js': 'kalender-wetter.js',  # the weather bubbles on the days
+    'js/wetter-daten.js': 'js/wetter-daten.js',      # forecast, icons, the sentence per day (shared with DocWetter)
     'kalender/manifest.webmanifest': 'manifest.webmanifest',
     'svp/svp-auth.js': 'svp/svp-auth.js',
     'svp/svp-gate.js': 'svp/svp-gate.js',
@@ -48,6 +50,12 @@ FILES = {
 for _f in sorted(os.listdir(os.path.join(ROOT, 'decks', 'natur'))):
     if _f.endswith('.webp'):
         FILES['decks/natur/' + _f] = 'decks/natur/' + _f
+
+# the weather icons (Meteocons, MIT) - js/wetter-daten.js takes them from ../img/meteocons/ beside its own folder
+for _sub in ('', 'anim/'):
+    for _f in sorted(os.listdir(os.path.join(ROOT, 'img', 'meteocons', _sub))):
+        if _f.endswith('.svg') or (not _sub and _f in ('LICENSE', 'README.md')):
+            FILES['img/meteocons/' + _sub + _f] = 'img/meteocons/' + _sub + _f
 
 # the page sits one level deeper in forloop (HTML/kalender/) than in the mirror (its root)
 REWRITE = {
