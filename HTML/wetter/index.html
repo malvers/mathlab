@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#08142a">
+    <title>DocWetter</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/tab-icon-32.png" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="icons/tab-icon.svg">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        /* The colour schemes Blau / Grau / Hell of the Stoffverteilungsplan and DocDo, under the same key (svp-theme).
+           Put on before the first paint, like svp-gate.js does it - that file is not loaded here (no login). */
+        try {
+            const t = localStorage.getItem('svp-theme');
+            if (t === 'light') document.documentElement.classList.add('svp-light');
+            if (t === 'grey') document.documentElement.classList.add('svp-grey');
+        } catch (e) { }
+    </script>
+    <!-- the shared colour tokens (Blau = :root, Hell = html.svp-light, Grau = html.svp-grey) -->
+    <link rel="stylesheet" href="../svp/svp-tokens.css">
+    <!-- the weather data, icons and the sentence per day - shared with DocCal -->
+    <script src="../js/wetter-daten.js"></script>
+    <style>
+        /* Orbitron (SIL OFL 1.1, fonts/OFL.txt) is served from here, so the app also looks right without a connection */
+        @font-face { font-family: Orbitron; src: url(fonts/orbitron-500.ttf) format('truetype'); font-weight: 500; font-display: swap; }
+        @font-face { font-family: Orbitron; src: url(fonts/orbitron-700.ttf) format('truetype'); font-weight: 700; font-display: swap; }
+
+        /* --- plain standalone page like DocDo, no lab shell CSS --- */
+        :root {
+            /* rain = the shared cyan (svp-tokens.css --g-cyan), temperature = lambda; as r, g, b to carry an alpha */
+            --rain-rgb: 90, 190, 230;
+            --temp-rgb: 245, 194, 66;
+        }
+        /* on white both need a darker step to stay visible as marks (>= 3:1) */
+        html.svp-light { --rain-rgb: 28, 118, 158; --temp-rgb: 190, 130, 10; }
+
+        html, body { background: var(--bg); color: var(--text); }
+        html { scrollbar-gutter: stable; }
+        body {
+            font: 16px/1.4 Arial, Helvetica, sans-serif;
+            padding: 0 16px max(32px, env(safe-area-inset-bottom));
+            -webkit-tap-highlight-color: transparent;
+        }
+        @media (max-width: 480px) { body { padding-left: 8px; padding-right: 8px; } }
+        .wrap { max-width: 720px; margin: 0 auto; padding-top: max(10px, env(safe-area-inset-top)); }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        button { font: inherit; color: inherit; }
+
+        /* --- places: GPS, the two favourites, own ones, "+" --- */
+        .places { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+        .places::-webkit-scrollbar { display: none; }
+        .chip {
+            flex: 0 0 auto; height: 40px; padding: 0 14px; border-radius: 20px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            background: transparent; border: 1px solid var(--line); color: var(--text);
+            font: 700 13px Orbitron, Arial, sans-serif; letter-spacing: .04em; white-space: nowrap;
+        }
+        .chip svg { width: 16px; height: 16px; fill: currentColor; flex: 0 0 auto; }
+        .chip[aria-pressed="true"] { background: var(--lambda); border-color: var(--lambda); color: var(--bg); }
+        .chip.add { width: 40px; padding: 0; justify-content: center; font-size: 20px; }
+        .chip.add[aria-expanded="true"] { background: rgba(var(--tint), .18); }
+
+        /* --- place search (optional third place and more) --- */
+        .search { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 0 0 10px; }
+        .search input {
+            width: 100%; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--input-bg);
+            color: var(--text); padding: 0 12px; font: 17px Arial, sans-serif;
+        }
+        .search input:focus { outline: 2px solid var(--lambda); outline-offset: 0; border-color: transparent; }
+        .res button, .mine button.pick {
+            display: block; width: 100%; text-align: left; padding: 10px 8px; background: none; border: 0; cursor: pointer;
+            border-top: 1px solid var(--row-line); font: 16px Arial, sans-serif;
+        }
+        .res button:first-child { border-top: 0; }
+        .res small, .mine small { color: var(--muted); font-size: 14px; }
+        .res .hint, .mine .hint { padding: 10px 8px 4px; color: var(--muted); font-size: 14px; }
+        .mine { margin-top: 8px; }
+        .mine .row { display: flex; align-items: center; border-top: 1px solid var(--row-line); }
+        .mine .row button.pick { border-top: 0; flex: 1 1 auto; }
+        .mine .row button.del {
+            flex: 0 0 auto; height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+            background: transparent; border: 1px solid var(--line); font: 14px Arial, sans-serif;
+        }
+
+        /* --- now: place, current weather, the rest of today in one sentence --- */
+        .now { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+        .now-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .now-top > div { min-width: 0; }
+        h1.place {
+            margin: 0; font: 700 clamp(18px, 5.4vw, 24px)/1.2 Orbitron, Arial, sans-serif; letter-spacing: .03em; color: var(--head);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .place-sub { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .stand { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+        button.refresh {
+            width: 40px; height: 40px; border-radius: 10px; cursor: pointer; padding: 0; display: grid; place-items: center;
+            background: transparent; border: 1px solid var(--line);
+        }
+        button.refresh svg { width: 22px; height: 22px; fill: currentColor; }
+        button.refresh.busy svg { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .now-main { display: flex; align-items: center; gap: 10px; margin-top: 4px; min-height: 76px; }
+        .now-main img { width: 88px; height: 88px; margin: -8px -8px -8px -12px; flex: 0 0 auto; }
+        .now-temp { font: 700 46px/1 Orbitron, Arial, sans-serif; letter-spacing: .01em; flex: 0 0 auto; }
+        .now-txt { min-width: 0; }
+        .now-desc { font-size: 18px; }
+        .now-sub { font-size: 14px; color: var(--muted); }
+        .now-sum { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--row-line); font-size: 16px; }
+        .now-sum b { font-family: Orbitron, Arial, sans-serif; font-size: 13px; letter-spacing: .04em; margin-right: 4px; }
+        .loading { color: var(--muted); padding: 18px 0 8px; }
+
+        .note { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 15px; border: 1px solid var(--line); background: var(--panel-soft); }
+        .note.old { border-color: var(--edit-line); background: var(--edit-fill); }
+        .note:empty { display: none; }
+
+        /* --- one row per day --- */
+        ul.days { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+        .day { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+        /* Saturday and Sunday: the day's name in the accent and a thin stripe on the left */
+        .day.we { box-shadow: inset 3px 0 0 var(--lambda); }
+        .day.we .dname { color: var(--lambda); }
+        button.sum {
+            position: relative; display: grid; width: 100%; min-height: 62px; cursor: pointer; text-align: left;
+            grid-template-columns: 74px 42px 62px minmax(0, 1fr); column-gap: 8px; align-items: center;
+            padding: 8px 26px 8px 12px; background: none; border: 0;
+        }
+        button.sum::after {
+            /* the hint that a row opens: a small chevron, turned when open */
+            content: ''; position: absolute; right: 11px; top: 50%; width: 7px; height: 7px; margin-top: -5px;
+            border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); opacity: .7;
+        }
+        .day.open button.sum::after { transform: rotate(-135deg); margin-top: -1px; }
+        .dname { font: 700 14px/1.25 Orbitron, Arial, sans-serif; letter-spacing: .02em; white-space: nowrap; }
+        .ddate { font-size: 13px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+        .dicon { width: 48px; height: 48px; margin: -4px -3px; }
+        .rp { font: 700 17px/1.15 Orbitron, Arial, sans-serif; white-space: nowrap; }
+        .rp.dry { color: var(--muted); font-weight: 500; }
+        .rp.wet { color: rgb(var(--rain-rgb)); }
+        .mm { font-size: 13px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+        .tline { display: flex; align-items: center; gap: 6px; }
+        .tmin, .tmax { font: 700 15px/1.2 Orbitron, Arial, sans-serif; white-space: nowrap; flex: 0 0 auto; min-width: 30px; }
+        .tmin { color: var(--muted); font-weight: 500; text-align: right; }
+        .tbar { position: relative; flex: 1 1 auto; min-width: 24px; height: 6px; border-radius: 3px; background: rgba(var(--tint), .16); }
+        .tbar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; min-width: 6px; }
+        .wline { display: block; font-size: 13px; line-height: 1.3; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wline .gust { color: var(--lambda); }
+        .sun { display: none; font-size: 14px; color: var(--muted); white-space: nowrap; }
+        .sun b { color: var(--text); font-weight: 700; }
+        @media (min-width: 600px) {
+            button.sum { grid-template-columns: 104px 52px 84px minmax(0, 1fr) 76px; column-gap: 14px; padding: 8px 34px 8px 16px; }
+            .dname { font-size: 15px; }
+            .dicon { width: 54px; height: 54px; }
+            .rp { font-size: 19px; }
+            .sun { display: block; text-align: right; }
+        }
+
+        /* --- the opened day: summary, facts, hourly chart, hours as a list --- */
+        .more { padding: 2px 12px 12px; border-top: 1px solid var(--row-line); }
+        .day:not(.open) .more { display: none; }
+        .dsum { font-size: 17px; margin: 10px 0 6px; }
+        .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--muted); margin: 4px 0 2px; }
+        .facts span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+        .facts img { width: 30px; height: 30px; margin: -6px -3px; }
+        .facts b { color: var(--text); font-weight: 700; }
+        .chart { position: relative; margin: 8px -4px 0; }
+        .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+        .chart .c-grid { stroke: var(--line); stroke-width: 1; }
+        .chart .c-lab { fill: var(--muted); font: 11px Arial, sans-serif; }
+        .chart .c-val { fill: var(--text); font: 700 12px Arial, sans-serif; }
+        .chart .c-night { fill: var(--sunken); }
+        .chart .c-temp { fill: none; stroke: rgb(var(--temp-rgb)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .chart .c-wash0 { stop-color: rgb(var(--temp-rgb)); stop-opacity: .16; }
+        .chart .c-wash1 { stop-color: rgb(var(--temp-rgb)); stop-opacity: 0; }
+        .chart .past { opacity: .4; }
+        .chart .c-bar { fill: rgb(var(--rain-rgb)); }
+        .chart .c-now { stroke: var(--lambda); stroke-width: 1.5; }
+        .chart .c-cross { stroke: var(--muted); stroke-width: 1; }
+        .chart .c-dot { fill: rgb(var(--temp-rgb)); stroke: var(--card); stroke-width: 2; }
+        .chart .c-arrow { fill: var(--muted); }
+        .chart .c-hit { fill: transparent; cursor: crosshair; }
+        .tip {
+            position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1;
+            background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px;
+            font-size: 13px; line-height: 1.35; white-space: nowrap; box-shadow: 0 6px 20px var(--shadow);
+        }
+        .tip[hidden] { display: none; }
+        details.hours { margin-top: 8px; }
+        details.hours summary {
+            cursor: pointer; padding: 8px 0; color: var(--muted);
+            font: 700 12px Orbitron, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+        }
+        table.ht { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+        table.ht th { text-align: left; font-weight: 400; color: var(--muted); padding: 2px 4px; font-size: 13px; }
+        table.ht td { padding: 2px 4px; border-top: 1px solid var(--row-line); white-space: nowrap; }
+        table.ht td img { width: 30px; height: 30px; display: block; margin: -3px 0; }
+        table.ht tr.past td { opacity: .5; }
+
+        /* --- footer: colour scheme and the sources --- */
+        footer { margin: 22px 0 0; display: grid; gap: 12px; justify-items: center; text-align: center; font-size: 13px; color: var(--muted); }
+        footer a { color: inherit; }
+        .seg { display: flex; gap: 8px; }
+        .seg button {
+            height: 40px; padding: 0 14px; border-radius: 10px; cursor: pointer;
+            background: transparent; border: 1px solid var(--line); font: 700 12px Orbitron, Arial, sans-serif; letter-spacing: .04em;
+        }
+        .seg button[aria-checked="true"] { background: var(--lambda); border-color: var(--lambda); color: var(--bg); }
+
+        @media (prefers-reduced-motion: reduce) { button.refresh.busy svg { animation: none; } }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h2 class="sr-only">DocWetter</h2>
+        <nav class="places" id="places" aria-label="Orte"></nav>
+        <div class="search" id="search" hidden>
+            <input id="q" type="search" placeholder="Ort suchen …" autocomplete="off" enterkeyhint="search" aria-label="Ort suchen">
+            <div class="res" id="res"></div>
+            <div class="mine" id="mine"></div>
+        </div>
+        <section class="now" id="now" aria-live="polite"></section>
+        <p class="note" id="geoNote" role="status"></p>
+        <p class="note" id="note" role="status"></p>
+        <ul class="days" id="days"></ul>
+        <footer>
+            <div class="seg" id="themeSeg" role="radiogroup" aria-label="Farbschema">
+                <button type="button" role="radio" data-theme="dark">Blau</button>
+                <button type="button" role="radio" data-theme="grey">Grau</button>
+                <button type="button" role="radio" data-theme="light">Hell</button>
+            </div>
+            <p>Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
+                Icons: <a href="https://github.com/basmilius/weather-icons" target="_blank" rel="noopener">Meteocons</a> von Bas Milius (MIT) ·
+                Ortsnamen: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener">BigDataCloud</a></p>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+            /* DocWetter: 14 days, one row each, rain first; tap a day for its hours. The data side (forecast, icons, the
+               sentence per day, places, cache) is the shared js/wetter-daten.js, which DocCal uses as well. Nothing is
+               stored anywhere but this browser's localStorage: the chosen place, own places, the last position and the
+               last good forecast per place (shown when offline). */
+
+            const W = window.WetterDaten;
+            const { deg, pct, mm, kmh, dirName, hhmm, NNBSP, WD, WD_LONG, fmt1 } = W.fmt;
+            const $ = id => document.getElementById(id);
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const pad = n => String(n).padStart(2, '0');
+            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+            const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const KEY = { sel: 'wetter-sel', places: 'wetter-places', here: 'wetter-here' };
+            const FAVS = W.PLACES;
+            const MAX_OWN = 8;
+            const REFRESH_AFTER = 10 * 60 * 1000;   // a forecast this old is fetched again when the app comes back
+
+            const state = {
+                sel: W.store.get(KEY.sel, 'here'),
+                own: W.store.get(KEY.places, []).filter(p => p && p.id && isFinite(p.lat) && isFinite(p.lon)),
+                here: W.store.get(KEY.here, null),   // { lat, lon, name, sub, at }
+                data: null,        // { at, raw }
+                mode: 'loading',   // loading | cache (shown while fetching) | fresh | old (fetch failed, cache shown) | error
+                err: '',
+                busy: false,
+                open: null,        // date (YYYY-MM-DD) of the opened day
+                geoNote: '',
+            };
+
+            function places() { return FAVS.concat(state.own); }
+            function currentPlace() {
+                if (state.sel === 'here') {
+                    const h = state.here;
+                    if (!h) return null;
+                    return { id: 'here', name: h.name || (coord(h.lat, 'N', 'S') + ' ' + coord(h.lon, 'O', 'W')),
+                        sub: ['Mein Standort', h.sub].filter(Boolean).join(' · '), lat: h.lat, lon: h.lon };
+                }
+                return places().find(p => p.id === state.sel) || FAVS[0];
+            }
+            const coord = (v, pos, neg) => fmt1.format(Math.abs(v)) + '°' + (v >= 0 ? pos : neg);
+
+            function whenText(ts) {
+                const d = new Date(ts), now = new Date();
+                const t = pad(d.getHours()) + ':' + pad(d.getMinutes());
+                const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+                if (ts >= day0) return 'heute, ' + t;
+                if (ts >= day0 - 864e5) return 'gestern, ' + t;
+                return WD[d.getDay()] + ' ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '., ' + t;
+            }
+            const standText = () => state.busy ? 'aktualisiere …' : state.data ? 'Stand ' + whenText(state.data.at).replace('heute, ', '') : '';
+
+            // --- rendering ---
+            const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+            const REFRESH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>';
+
+            function renderPlaces() {
+                const chip = (id, label) => '<button type="button" class="chip" data-id="' + esc(id) + '" aria-pressed="' + (state.sel === id) + '">' + label + '</button>';
+                $('places').innerHTML = [chip('here', PIN + 'Hier')].concat(places().map(p => chip(p.id, esc(p.name))),
+                    ['<button type="button" class="chip add" id="addBtn" aria-label="Ort hinzufügen" aria-expanded="' + !$('search').hidden + '">+</button>']).join('');
+            }
+
+            let model = null;
+            function render() {
+                renderPlaces();
+                const p = currentPlace();
+                model = state.data ? W.build(state.data.raw) : null;
+                const days = model ? model.days : [];
+
+                // the note above the list: offline, old or no data
+                const note = $('note');
+                note.className = 'note';
+                if (state.mode === 'old' && state.data) {
+                    note.classList.add('old');
+                    note.textContent = (state.err === 'offline' ? 'Keine Verbindung' : 'Wetterdienst gerade nicht erreichbar') +
+                        ' – das ist die Vorhersage von ' + whenText(state.data.at) + '.';
+                } else if (state.mode === 'error') {
+                    note.classList.add('old');
+                    note.textContent = (state.err === 'offline' ? 'Keine Verbindung' : 'Wetterdienst gerade nicht erreichbar (' + state.err + ')') +
+                        ' und für diesen Ort noch keine gespeicherte Vorhersage. Bitte gleich noch einmal ↻ tippen.';
+                } else note.textContent = '';
+                $('geoNote').textContent = state.geoNote;
+
+                // the now card
+                let html = '<div class="now-top"><div><h1 class="place">' + esc(p ? p.name : 'Mein Standort') + '</h1>' +
+                    '<div class="place-sub">' + esc(p ? p.sub || '' : 'Suche Standort …') + '</div></div>' +
+                    '<div class="stand"><span id="stand">' + esc(standText()) + '</span><button type="button" class="refresh' + (state.busy ? ' busy' : '') +
+                    '" id="refresh" aria-label="Aktualisieren">' + REFRESH + '</button></div></div>';
+                if (days.length) {
+                    const nv = W.now(state.data.raw, model);
+                    html += '<div class="now-main"><img src="' + W.icon(nv.code, nv.isDay, !REDUCED) + '" alt="">' +
+                        '<div class="now-temp">' + deg(nv.t) + '</div><div class="now-txt"><div class="now-desc">' + esc(W.cap(W.words(nv.code))) + '</div>' +
+                        '<div class="now-sub">' + (nv.feel != null ? 'gefühlt ' + deg(nv.feel) + ' · ' : '') + 'Wind ' + kmh(nv.wind) + ' ' + dirName(nv.dir) + '</div></div></div>';
+                    // the rest of today in one sentence; late in the evening tomorrow instead
+                    const late = model.nowH >= 19 && days[1];
+                    const sum = late ? W.summary(days[1], 0) : W.summary(days[0], model.nowH);
+                    if (sum) html += '<div class="now-sum"><b>' + (late ? 'MORGEN' : 'HEUTE') + '</b>' + esc(sum) + '</div>';
+                } else if (state.mode === 'loading' || state.busy) {
+                    html += '<div class="loading">Lade das Wetter …</div>';
+                }
+                $('now').innerHTML = html;
+
+                // the days
+                if (!days.length) { $('days').innerHTML = ''; return; }
+                const ts = days.flatMap(d => [d.tmin, d.tmax]).filter(v => v != null);
+                const gmin = Math.min(...ts), gmax = Math.max(...ts);
+                $('days').innerHTML = days.map(d => dayRow(d, gmin, gmax)).join('');
+                if (state.open && model.byDate[state.open]) openDay(state.open, false);
+                else state.open = null;
+            }
+
+            function dayLabel(d) {
+                const date = d.date.slice(8, 10) + '.' + d.date.slice(5, 7) + '.';
+                if (d.idx === 0) return ['Heute', WD[d.wd] + ' ' + date];
+                if (d.idx === 1) return ['Morgen', WD[d.wd] + ' ' + date];
+                return [WD[d.wd], date];
+            }
+
+            function dayRow(d, gmin, gmax) {
+                const [name, date] = dayLabel(d);
+                const pp = d.pp;
+                const rpClass = pp == null || pp < 20 ? 'dry' : pp >= 50 ? 'wet' : '';
+                const span = Math.max(1, gmax - gmin);
+                const has = d.tmin != null && d.tmax != null;
+                const left = has ? (d.tmin - gmin) / span * 100 : 0, width = has ? (d.tmax - d.tmin) / span * 100 : 0;
+                const bar = has ? 'left:' + left.toFixed(1) + '%;width:' + width.toFixed(1) + '%;background:linear-gradient(90deg,' +
+                    W.tempColor(d.tmin) + ',' + W.tempColor(d.tmax) + ')' : 'display:none';
+                // the wind line: the mean wind, or the gusts once they matter (>= 50 km/h)
+                const wind = d.gust != null && d.gust >= 50
+                    ? '<span class="gust">Böen ' + kmh(d.gust) + '</span> ' + dirName(d.dir)
+                    : 'Wind ' + kmh(d.wind) + ' ' + dirName(d.dir);
+                const label = WD_LONG[d.wd] + ', ' + date + ': ' + W.words(d.look) + ', Regen ' + (pp == null ? 'unbekannt' : pp + ' Prozent') +
+                    (mm(d.mm) ? ', ' + mm(d.mm) : '') + ', ' + deg(d.tmin) + ' bis ' + deg(d.tmax) + ', Wind ' + kmh(d.wind) +
+                    (d.gust != null && d.gust >= 50 ? ', Böen ' + kmh(d.gust) : '');
+                return '<li class="day' + (d.wd === 0 || d.wd === 6 ? ' we' : '') + '" data-date="' + d.date + '">' +
+                    '<button type="button" class="sum" aria-expanded="false" aria-label="' + esc(label) + '">' +
+                    '<span><span class="dname">' + name + '</span><br><span class="ddate">' + date + '</span></span>' +
+                    '<img class="dicon" src="' + W.icon(d.look, true) + '" alt="">' +
+                    '<span><span class="rp ' + rpClass + '">' + pct(pp) + '</span><br><span class="mm">' + (mm(d.mm) || '&nbsp;') + '</span></span>' +
+                    '<span><span class="tline"><span class="tmin">' + deg(d.tmin) + '</span><span class="tbar"><i style="' + bar + '"></i></span>' +
+                    '<span class="tmax">' + deg(d.tmax) + '</span></span><span class="wline">' + wind + '</span></span>' +
+                    '<span class="sun">Sonne<br><b>' + W.fmt.hours(d.sunshine) + '</b></span>' +
+                    '</button><div class="more"></div></li>';
+            }
+
+            // --- the opened day ---
+            let chartObserver = null;
+            function openDay(date, scroll) {
+                if (chartObserver) { chartObserver.disconnect(); chartObserver = null; }
+                state.open = date;
+                const day = model.byDate[date];
+                for (const li of $('days').children) {
+                    const on = li.dataset.date === date;
+                    li.classList.toggle('open', on);
+                    li.querySelector('button.sum').setAttribute('aria-expanded', String(on));
+                    const more = li.querySelector('.more');
+                    if (!on) { more.innerHTML = ''; continue; }
+                    more.innerHTML = detailHTML(day);
+                    const box = more.querySelector('.chart');
+                    drawChart(box, day);
+                    let lastW = box.clientWidth;
+                    chartObserver = new ResizeObserver(() => {
+                        if (Math.abs(box.clientWidth - lastW) < 2) return;
+                        lastW = box.clientWidth;
+                        drawChart(box, day);
+                    });
+                    chartObserver.observe(box);
+                    if (scroll) requestAnimationFrame(() => li.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }));
+                }
+            }
+            function closeDay() {
+                if (chartObserver) { chartObserver.disconnect(); chartObserver = null; }
+                state.open = null;
+                for (const li of $('days').children) {
+                    li.classList.remove('open');
+                    li.querySelector('button.sum').setAttribute('aria-expanded', 'false');
+                    li.querySelector('.more').innerHTML = '';
+                }
+            }
+
+            function detailHTML(day) {
+                const isToday = day.idx === 0;
+                const sum = W.summary(day, isToday ? model.nowH : 0);
+                const fact = (iconName, text) => '<span>' + (iconName ? '<img src="' + W.uiIcon(iconName) + '" alt="">' : '') + text + '</span>';
+                const facts = [];
+                if (day.sunrise) facts.push(fact('sunrise', 'auf <b>' + hhmm(day.sunrise) + '</b>'));
+                if (day.sunset) facts.push(fact('sunset', 'unter <b>' + hhmm(day.sunset) + '</b>'));
+                if (day.sunshine != null) facts.push(fact('clear-day', 'Sonne <b>' + W.fmt.hours(day.sunshine) + '</b>'));
+                if (day.mm != null) facts.push(fact('raindrop', 'Regen <b>' + (mm(day.mm) || '0' + NNBSP + 'mm') + '</b>'));
+                if (day.gust != null) facts.push(fact('', 'Böen <b>' + kmh(day.gust) + '</b> ' + dirName(day.dir)));
+                if (day.uv != null) facts.push(fact('uv-index', 'UV <b>' + Math.round(day.uv) + '</b>'));
+                const rows = day.hours.map(h => {
+                    const c = W.hourCode(h);
+                    return '<tr' + (isToday && h.hour < model.nowH ? ' class="past"' : '') + '><td>' + pad(h.hour) + ':00</td><td><img src="' + W.icon(c, h.isDay) +
+                        '" alt="' + esc(W.words(c)) + '"></td><td>' + deg(h.t) + '</td><td>' + pct(h.pp) + '</td><td>' + (mm(h.mm) || '–') + '</td><td>' +
+                        (h.wind == null ? '–' : Math.round(h.wind) + (h.gust != null ? ' (' + Math.round(h.gust) + ')' : '') + ' ' + dirName(h.dir)) + '</td></tr>';
+                }).join('');
+                return (sum ? '<p class="dsum">' + esc(sum) + '</p>' : '') +
+                    '<div class="facts">' + facts.join('') + '</div>' +
+                    '<div class="chart" role="img" aria-label="Verlauf über den Tag: Temperatur, Regenwahrscheinlichkeit und Wind je Stunde. Die Werte stehen auch in der Liste darunter."></div>' +
+                    '<details class="hours"><summary>Stunden als Liste</summary><table class="ht"><thead><tr><th>Uhr</th><th></th><th>Temp.</th><th>Regen</th><th>Menge</th><th>Wind (Böen) km/h</th></tr></thead><tbody>' +
+                    rows + '</tbody></table></details>';
+            }
+
+            // Fritsch-Carlson monotone cubic through the points: a smooth curve that never overshoots the hourly values
+            const f1 = v => Math.round(v * 10) / 10;
+            function smoothPath(pts) {
+                const n = pts.length;
+                if (n < 2) return '';
+                const dx = [], m = [], t = [];
+                for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+                t[0] = m[0]; t[n - 1] = m[n - 2];
+                for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+                for (let i = 0; i < n - 1; i++) {
+                    if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+                    const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+                    if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+                }
+                let d = 'M' + f1(pts[0][0]) + ',' + f1(pts[0][1]);
+                for (let i = 0; i < n - 1; i++) {
+                    const h = dx[i] / 3;
+                    d += 'C' + f1(pts[i][0] + h) + ',' + f1(pts[i][1] + t[i] * h) + ' ' + f1(pts[i + 1][0] - h) + ',' +
+                        f1(pts[i + 1][1] - t[i + 1] * h) + ' ' + f1(pts[i + 1][0]) + ',' + f1(pts[i + 1][1]);
+                }
+                return d;
+            }
+
+            // The hourly course as two panels on one time axis (never two y-scales in one panel): the temperature as a
+            // line, below it the rain probability as columns; weather icons every 3 hours above, wind below, night shaded.
+            // Today: what is past is drawn faint, a line marks now.
+            function drawChart(box, day) {
+                const Wd = Math.max(280, Math.round(box.clientWidth));
+                const L = 32, R = 6;
+                const pw = Wd - L - R, step = pw / 24;
+                const ICON = Math.min(40, Math.floor(step * 3) - 2);
+                const tTop = ICON + 20, tH = Wd >= 560 ? 120 : 96;
+                const rTop = tTop + tH + 26, rH = Wd >= 560 ? 64 : 52;
+                const axY = rTop + rH + 15, windY = axY + 22, H = windY + 14;
+                const X = hr => L + hr * step;
+                const hs = day.hours;
+                const nowX = day.idx === 0 ? X(model.nowH + model.nowM / 60) : null;
+                const past = hr => nowX != null && X(hr + 1) <= nowX;   // the whole hour lies before now
+                const out = [];
+
+                // night: before sunrise and after sunset
+                const frac = iso => iso ? +iso.slice(11, 13) + +iso.slice(14, 16) / 60 : null;
+                const sr = frac(day.sunrise), ss = frac(day.sunset), nTop = tTop - 6, nH = rTop + rH - nTop;
+                if (sr != null) out.push('<rect class="c-night" x="' + f1(X(0)) + '" y="' + nTop + '" width="' + f1(X(sr) - X(0)) + '" height="' + nH + '"/>');
+                if (ss != null) out.push('<rect class="c-night" x="' + f1(X(ss)) + '" y="' + nTop + '" width="' + f1(X(24) - X(ss)) + '" height="' + nH + '"/>');
+
+                // temperature panel
+                const ts = hs.map(h => h.t).filter(v => v != null);
+                let lo = Math.floor(Math.min(...ts)) - 1, hi = Math.ceil(Math.max(...ts)) + 1;
+                if (hi - lo < 6) { const mid = Math.round((hi + lo) / 2); lo = mid - 3; hi = mid + 3; }
+                const tick = [1, 2, 5, 10, 20].find(s => (hi - lo) / s <= 4) || 20;
+                const yT = v => tTop + tH - (v - lo) / (hi - lo) * tH;
+                for (let v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) {
+                    const y = f1(yT(v)) + .5;
+                    out.push('<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + y + '" y2="' + y + '"/>');
+                    out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + deg(v) + '</text>');
+                }
+                const pts = hs.filter(h => h.t != null).map(h => [X(h.hour + 0.5), yT(h.t)]);
+                const line = smoothPath(pts);
+                if (line) {
+                    // a wash under the line that fades out downwards; the past part of the line faint (clipped twice)
+                    out.push('<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="c-wash0"/><stop offset="1" class="c-wash1"/></linearGradient>' +
+                        (nowX != null ? '<clipPath id="cPast"><rect x="0" y="0" width="' + f1(nowX) + '" height="' + H + '"/></clipPath>' +
+                            '<clipPath id="cNext"><rect x="' + f1(nowX) + '" y="0" width="' + f1(Wd - nowX) + '" height="' + H + '"/></clipPath>' : '') + '</defs>');
+                    const area = '<path fill="url(#wash)" d="' + line + 'L' + f1(pts[pts.length - 1][0]) + ',' + (tTop + tH) + 'L' + f1(pts[0][0]) + ',' + (tTop + tH) + 'Z"';
+                    if (nowX != null) {
+                        out.push(area + ' clip-path="url(#cNext)"/>', '<path class="c-temp" clip-path="url(#cNext)" d="' + line + '"/>');
+                        out.push('<path class="c-temp past" clip-path="url(#cPast)" d="' + line + '"/>');
+                    } else out.push(area + '/>', '<path class="c-temp" d="' + line + '"/>');
+                }
+                // label only the warmest and the coldest hour (today: of the hours still to come)
+                const withT = hs.filter(h => h.t != null && !past(h.hour));
+                if (withT.length) {
+                    const hot = withT.reduce((a, b) => b.t > a.t ? b : a), cold = withT.reduce((a, b) => b.t < a.t ? b : a);
+                    const lx = h => clamp(X(h.hour + 0.5), L + 14, Wd - R - 14);
+                    out.push('<text class="c-val" x="' + f1(lx(hot)) + '" y="' + f1(yT(hot.t) - 8) + '" text-anchor="middle">' + deg(hot.t) + '</text>');
+                    if (cold !== hot && cold.t < hot.t) out.push('<text class="c-val" x="' + f1(lx(cold)) + '" y="' + f1(Math.min(yT(cold.t) + 17, tTop + tH + 14)) + '" text-anchor="middle">' + deg(cold.t) + '</text>');
+                }
+
+                // rain panel: probability 0-100 %
+                const base = rTop + rH;
+                [50, 100].forEach(v => {
+                    const y = f1(base - v / 100 * rH) + .5;
+                    out.push('<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + y + '" y2="' + y + '"/>');
+                    out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '%</text>');
+                });
+                out.push('<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + (base + .5) + '" y2="' + (base + .5) + '"/>');
+                const bw = Math.min(24, step - 2);
+                hs.forEach(h => {
+                    if (!h.pp) return;
+                    const bh = h.pp / 100 * rH, x = X(h.hour) + (step - bw) / 2, top = base - bh, r = Math.min(3, bw / 2, bh);
+                    out.push('<path class="c-bar' + (past(h.hour) ? ' past' : '') + '" d="M' + f1(x) + ',' + base + 'V' + f1(top + r) + 'Q' + f1(x) + ',' + f1(top) + ' ' +
+                        f1(x + r) + ',' + f1(top) + 'H' + f1(x + bw - r) + 'Q' + f1(x + bw) + ',' + f1(top) + ' ' + f1(x + bw) + ',' + f1(top + r) + 'V' + base + 'Z"/>');
+                });
+                // the wettest hour still to come gets its amount
+                const wettest = hs.filter(h => !past(h.hour)).reduce((a, b) => (b.mm || 0) > (a ? a.mm || 0 : 0) ? b : a, null);
+                if (wettest && wettest.mm >= 0.2) {
+                    const x = clamp(X(wettest.hour + 0.5), L + 22, Wd - R - 22);
+                    // above the tallest column under the label (it is about three columns wide)
+                    const under = hs.filter(h => Math.abs(h.hour - wettest.hour) <= 1).reduce((a, h) => Math.max(a, h.pp || 0), 0);
+                    const y = Math.max(base - under / 100 * rH - 5, rTop - 8);
+                    out.push('<text class="c-val" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="middle">' + mm(wettest.mm) + '</text>');
+                }
+
+                // weather icons every 3 hours (the wettest hour of the block if it rains, else its middle), wind below
+                for (let b = 0; b < 8; b++) {
+                    const block = hs.filter(h => h.hour >= b * 3 && h.hour < b * 3 + 3);
+                    if (!block.length) continue;
+                    const wet = block.filter(h => h.code >= 51 && (h.pp == null || h.pp >= 50));
+                    const h = wet.length ? wet.reduce((a, c) => c.code > a.code ? c : a) : block[Math.floor(block.length / 2)];
+                    const cx = X(b * 3 + 1.5), gone = past(b * 3 + 2) ? ' opacity=".45"' : '';
+                    out.push('<image href="' + W.icon(W.hourCode(h), h.isDay) + '" x="' + f1(cx - ICON / 2) + '" y="2" width="' + ICON + '" height="' + ICON + '"' + gone + '/>');
+                    const wmax = block.reduce((a, c) => (c.wind || 0) > (a.wind || 0) ? c : a);
+                    if (wmax.wind != null) {
+                        // the arrow points where the wind blows to
+                        const rot = ((wmax.dir || 0) + 180) % 360;
+                        out.push('<path class="c-arrow" transform="translate(' + f1(cx - 9) + ' ' + (windY - 4) + ') rotate(' + Math.round(rot) + ')" d="M0,-6L4.5,5L0,2.5L-4.5,5Z"/>');
+                        out.push('<text class="c-lab" x="' + f1(cx - 2) + '" y="' + windY + '">' + Math.round(wmax.wind) + '</text>');
+                    }
+                }
+                for (let hr = 3; hr < 24; hr += 3) out.push('<text class="c-lab" x="' + f1(X(hr)) + '" y="' + axY + '" text-anchor="middle">' + hr + '</text>');
+                out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + axY + '" text-anchor="end">Uhr</text>');
+                out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + windY + '" text-anchor="end">km/h</text>');
+                if (nowX != null) out.push('<line class="c-now" x1="' + f1(nowX) + '" x2="' + f1(nowX) + '" y1="' + nTop + '" y2="' + base + '"/>');
+
+                // hover / touch: a crosshair with the hour's values
+                out.push('<g class="hover" visibility="hidden"><line class="c-cross" y1="' + nTop + '" y2="' + base + '"/><circle class="c-dot" r="4.5"/></g>');
+                out.push('<rect class="c-hit" x="' + L + '" y="0" width="' + pw + '" height="' + H + '"/>');
+
+                box.innerHTML = '<svg viewBox="0 0 ' + Wd + ' ' + H + '" width="' + Wd + '" height="' + H + '" aria-hidden="true">' + out.join('') + '</svg><div class="tip" hidden></div>';
+                const svg = box.firstChild, tip = box.lastChild, hov = svg.querySelector('.hover');
+                const cross = hov.firstChild, dot = hov.lastChild;
+                function show(e) {
+                    const rect = svg.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) * (Wd / rect.width);
+                    const hr = clamp(Math.floor((x - L) / step), 0, 23);
+                    const h = hs.find(q => q.hour === hr);
+                    if (!h) return;
+                    const cx = X(hr + 0.5);
+                    cross.setAttribute('x1', f1(cx)); cross.setAttribute('x2', f1(cx));
+                    if (h.t != null) { dot.setAttribute('cx', f1(cx)); dot.setAttribute('cy', f1(yT(h.t))); dot.style.display = ''; } else dot.style.display = 'none';
+                    hov.setAttribute('visibility', 'visible');
+                    tip.innerHTML = '<b>' + hr + ' Uhr</b> · ' + esc(W.words(W.hourCode(h))) + '<br>' + deg(h.t) + ' · Regen ' + pct(h.pp) +
+                        (mm(h.mm) ? ' · ' + mm(h.mm) : '') + '<br>Wind ' + kmh(h.wind) + ' ' + dirName(h.dir) + (h.gust != null ? ', Böen ' + Math.round(h.gust) : '');
+                    tip.hidden = false;
+                    const tw = tip.offsetWidth, scale = rect.width / Wd;
+                    tip.style.transform = 'translateX(' + Math.round(clamp(cx * scale - tw / 2, 0, rect.width - tw)) + 'px)';
+                }
+                function hide() { hov.setAttribute('visibility', 'hidden'); tip.hidden = true; }
+                svg.addEventListener('pointermove', show);
+                svg.addEventListener('pointerdown', show);
+                svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+            }
+
+            // --- loading ---
+            let seq = 0;
+            function setBusy(on) {
+                state.busy = on;
+                const b = $('refresh');
+                if (b) b.classList.toggle('busy', on);
+                const s = $('stand');
+                if (s) s.textContent = standText();
+            }
+
+            async function load() {
+                const my = ++seq;
+                state.geoNote = '';
+                if (state.sel === 'here') {
+                    if (!state.here) { state.data = null; state.mode = 'loading'; render(); }
+                    try {
+                        const pos = await W.locate();
+                        if (my !== seq) return;
+                        const prev = state.here;
+                        const moved = !prev || Math.abs(prev.lat - pos.lat) > 0.015 || Math.abs(prev.lon - pos.lon) > 0.015;
+                        state.here = { lat: pos.lat, lon: pos.lon, name: moved ? '' : prev.name, sub: moved ? '' : prev.sub, at: Date.now() };
+                        W.store.set(KEY.here, state.here);
+                        if (!state.here.name) {
+                            W.placeName(pos.lat, pos.lon).then(r => {
+                                if (!state.here || state.here.lat !== pos.lat || state.here.lon !== pos.lon) return;
+                                state.here.name = r.name; state.here.sub = r.sub;
+                                W.store.set(KEY.here, state.here);
+                                if (state.sel === 'here') render();
+                            }).catch(() => { });
+                        }
+                    } catch (e) {
+                        if (my !== seq) return;
+                        const denied = e && e.code === 1;
+                        if (!state.here) {
+                            // never had a position: the first favourite instead, and why
+                            state.sel = FAVS[0].id;
+                            W.store.set(KEY.sel, state.sel);
+                            state.geoNote = denied
+                                ? 'Standort nicht freigegeben – darum ' + FAVS[0].name + '. Freigeben: im Browser beim Schloss neben der Adresse › Standort.'
+                                : 'Standort gerade nicht ermittelbar – darum ' + FAVS[0].name + '.';
+                        } else {
+                            state.geoNote = 'Standort gerade nicht ermittelbar – das ist der zuletzt bekannte (' + whenText(state.here.at) + ').';
+                        }
+                    }
+                }
+                const p = currentPlace();
+                if (!p) return;
+                const cached = W.cache.get(p.lat, p.lon);
+                if (cached && W.build(cached.raw).days.length) { state.data = cached; state.mode = 'cache'; }
+                else { state.data = null; state.mode = 'loading'; }
+                state.busy = true;
+                render();
+                try {
+                    const raw = await W.fetchForecast(p.lat, p.lon);
+                    if (my !== seq) return;
+                    state.data = W.cache.set(p.lat, p.lon, raw);
+                    state.mode = 'fresh'; state.err = '';
+                } catch (e) {
+                    if (my !== seq) return;
+                    state.err = e && e.server ? e.message : 'offline';
+                    state.mode = state.data ? 'old' : 'error';
+                }
+                state.busy = false;
+                render();
+            }
+
+            function select(id) {
+                if (id === state.sel && state.mode !== 'error') return;
+                state.sel = id;
+                state.open = null;
+                W.store.set(KEY.sel, id);
+                load();
+            }
+
+            // --- place search ---
+            let qTimer = 0, qSeq = 0, lastResults = [];
+            function renderMine() {
+                $('mine').innerHTML = state.own.length
+                    ? '<div class="hint">Eigene Orte</div>' + state.own.map(p => '<div class="row"><button type="button" class="pick" data-id="' + esc(p.id) + '">' + esc(p.name) +
+                        ' <small>' + esc(p.sub || '') + '</small></button><button type="button" class="del" data-del="' + esc(p.id) + '">entfernen</button></div>').join('')
+                    : '';
+            }
+            function toggleSearch(open) {
+                $('search').hidden = !open;
+                $('addBtn').setAttribute('aria-expanded', String(open));
+                if (open) { $('q').value = ''; $('res').innerHTML = ''; renderMine(); $('q').focus(); }
+            }
+            async function search(q) {
+                const my = ++qSeq;
+                if (q.trim().length < 2) { $('res').innerHTML = ''; return; }
+                try {
+                    const found = await W.searchPlaces(q);
+                    if (my !== qSeq) return;
+                    lastResults = found;
+                    $('res').innerHTML = found.length
+                        ? found.map((r, i) => '<button type="button" data-res="' + i + '">' + esc(r.name) + ' <small>' + esc(r.sub) + '</small></button>').join('')
+                        : '<div class="hint">Nichts gefunden.</div>';
+                } catch (e) {
+                    if (my === qSeq) $('res').innerHTML = '<div class="hint">Suche gerade nicht möglich (keine Verbindung?).</div>';
+                }
+            }
+
+            // --- events ---
+            $('places').addEventListener('click', e => {
+                const b = e.target.closest('button');
+                if (!b) return;
+                if (b.id === 'addBtn') { toggleSearch($('search').hidden); return; }
+                select(b.dataset.id);
+            });
+            $('q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => search(e.target.value), 300); });
+            $('q').addEventListener('keydown', e => { if (e.key === 'Escape') toggleSearch(false); });
+            $('res').addEventListener('click', e => {
+                const b = e.target.closest('button[data-res]');
+                if (!b) return;
+                const p = lastResults[+b.dataset.res];
+                if (!places().some(x => x.id === p.id)) {
+                    state.own.push(p);
+                    if (state.own.length > MAX_OWN) state.own.shift();
+                    W.store.set(KEY.places, state.own);
+                }
+                toggleSearch(false);
+                select(p.id);
+            });
+            $('mine').addEventListener('click', e => {
+                const del = e.target.closest('button[data-del]'), pick = e.target.closest('button.pick');
+                if (del) {
+                    state.own = state.own.filter(p => p.id !== del.dataset.del);
+                    W.store.set(KEY.places, state.own);
+                    renderMine();
+                    if (state.sel === del.dataset.del) select(FAVS[0].id); else renderPlaces();
+                } else if (pick) { toggleSearch(false); select(pick.dataset.id); }
+            });
+            $('now').addEventListener('click', e => { if (e.target.closest('#refresh')) load(); });
+            $('days').addEventListener('click', e => {
+                const b = e.target.closest('button.sum');
+                if (!b) return;
+                const date = b.parentNode.dataset.date;
+                if (state.open === date) closeDay(); else openDay(date, true);
+            });
+
+            // back in the app after a while: the new hour (maybe a new day), and fresh data if it is old
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState !== 'visible') return;
+                if (!state.data || Date.now() - state.data.at > REFRESH_AFTER) load(); else render();
+            });
+            addEventListener('online', () => { if (state.mode === 'old' || state.mode === 'error') load(); });
+
+            // colour scheme, stored under the shared key
+            const THEMES = ['dark', 'grey', 'light'];
+            function applyTheme(t) {
+                const theme = THEMES.includes(t) ? t : 'dark';
+                const root = document.documentElement;
+                root.classList.toggle('svp-light', theme === 'light');
+                root.classList.toggle('svp-grey', theme === 'grey');
+                for (const b of $('themeSeg').children) b.setAttribute('aria-checked', String(b.dataset.theme === theme));
+                const meta = document.querySelector('meta[name=theme-color]');
+                if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
+                try { localStorage.setItem('svp-theme', theme); } catch (e) { }
+            }
+            $('themeSeg').addEventListener('click', e => { const b = e.target.closest('button[data-theme]'); if (b) applyTheme(b.dataset.theme); });
+            try { applyTheme(localStorage.getItem('svp-theme')); } catch (e) { applyTheme('dark'); }
+
+            // the app shell from the cache when offline (network first, see sw.js)
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                navigator.serviceWorker.register('sw.js').catch(() => { });
+            }
+
+            load();
+        })();
+    </script>
+</body>
+
+</html>
