@@ -109,7 +109,7 @@
             '<dl>' + row('Regen', pct(day.pp) + (mm(day.mm) ? ' · ' + mm(day.mm) : '')) +
             row('Wind', kmh(day.wind) + ' ' + dirName(day.dir) + (day.gust != null ? ' · Böen ' + Math.round(day.gust) : '')) +
             row('Sonne', 'auf ' + hhmm(day.sunrise) + ' · unter ' + hhmm(day.sunset) + ' · ' + W.fmt.hours(day.sunshine)) + '</dl>' +
-            '<a href="' + APP + '?ort=' + encodeURIComponent(ort) + '&tag=' + day.date + '" target="_blank" rel="noopener">mehr in DocWetter ›</a>';
+            '<a href="' + APP + '?ort=' + encodeURIComponent(ort) + '&tag=' + day.date + '" target="_blank" rel="noopener">mehr in DocWeather ›</a>';
         pop.dataset.date = day.date;
         pop.hidden = false;
         // below the bubble, or above it when there is no room; never past the screen's edges
