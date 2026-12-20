@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ 4.2 · Біноміальний розподіл | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Схема Бернуллі, біноміальний коефіцієнт, накопичені ймовірності, математичне сподівання й розсіювання. Розділ 4.2 інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 4.2 · ТЕМАТИЧНИЙ БЛОК 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 4.2 · ТЕМАТИЧНИЙ БЛОК 4 · ТРАВЕНЬ · ЧЕРВЕНЬ</p>
+            <h1>Біноміальний розподіл</h1>
+            <p class="b-hero-lead">Скільки зі 100 лампочок браковані? Скільки правильних відповідей можна вгадати? Скільки з 20 насінин проростуть? Щоразу випробування з двома наслідками
+                незалежно повторюють кілька разів — це <b>схема Бернуллі</b> (нім. Bernoulli-Kette). Кількість успіхів має <b>біноміальний розподіл</b>. Ти навчишся обчислювати ці ймовірності,
+                працювати з «щонайбільше» й «щонайменше» та за допомогою математичного сподівання й середнього квадратичного відхилення говорити, що є типовим.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>розпізнавати <b>випробування Бернуллі</b> і <b>схеми Бернуллі</b></li>
+                <li>за допомогою <b>факторіала</b> й <b>біноміального коефіцієнта</b> рахувати шляхи й виводити формулу для ймовірності окремого значення</li>
+                <li>обчислювати <b>ймовірності окремих значень</b> і <b>накопичені ймовірності</b>, зокрема зі знаком суми</li>
+                <li>обчислювати <b>математичне сподівання</b>, <b>дисперсію</b> й <b>середнє квадратичне відхилення</b> та тлумачити їх за гістограмою</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="0,125" data-ph="Число"><p class="b-q-text">Обчисли $0{,}5^3$.</p><div class="b-sol"><p>0,125</p></div></div>
+            <div class="b-q" data-ans="3/8" data-ph="Дріб"><p class="b-q-text">Три кидання монети: яка ймовірність, що герб випаде рівно двічі?</p><div class="b-sol"><p>Три шляхи, кожен по $\tfrac{1}{8}$.</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="Число"><p class="b-q-text">$P(X \leq 2) = 0{,}5$. Чому дорівнює $P(X \geq 3)$?</p><div class="b-sol"><p>Протилежна подія: 0,5</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Яке математичне сподівання кількості очок при одному киданні кубика?</p><div class="b-mc"><button>3</button><button>6</button><button>3,5</button></div><div class="b-sol"><p>$\tfrac{1 + 2 + \ldots + 6}{6} = 3{,}5$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ТЕСТ НАВГАД</div>
+            <div class="b-text"><p>Тест має 5 запитань, до кожного 4 відповіді, рівно одна з них правильна. Хтось позначає відповіді навмання.</p>
+                <ul><li>Скільки всього шляхів? Скільки з них ведуть рівно до 2 правильних відповідей? Яка ймовірність цього?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДОШКА ГАЛЬТОНА</div>
+            <div class="b-text"><p>Кульки падають крізь кілька рядів цвяхів і на кожному цвяху відскакують ліворуч або праворуч.</p>
+                <ul><li>У які комірки потрапляє найбільше кульок? Чому?</li></ul></div>
+            <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Кульки, цвяхи й крива-дзвін</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЩО Є ТИПОВИМ?</div>
+            <div class="b-text"><p>Ви кидаєте кубик 60 разів і рахуєте шістки.</p>
+                <ul><li>Скільки їх ви очікуєте? Зберіть результати всього класу: наскільки сильно вони розкидані?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Схеми Бернуллі й біноміальний коефіцієнт" data-toc-k="1" data-toc-short="1 Бернуллі">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Схеми Бернуллі й біноміальний коефіцієнт</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У тесті навгад кожне запитання — це випробування з двома наслідками: правильно (успіх, $p = \tfrac{1}{4}$) або неправильно. Шлях рівно з 2 успіхами, наприклад «правильно, правильно, неправильно, неправильно, неправильно»,
+                має ймовірність $\left(\tfrac{1}{4}\right)^2 \cdot \left(\tfrac{3}{4}\right)^3$. Кожен шлях із 2 успіхами має ту саму ймовірність, важить лише кількість шляхів:
+                із 5 запитань вибирають 2 «успішні», і це можна зробити $C_5^2 = 10$ способами. Отже, $P = 10 \cdot \tfrac{1}{16} \cdot \tfrac{27}{64} \approx 0{,}264$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · СХЕМА БЕРНУЛЛІ Й БІНОМІАЛЬНИЙ КОЕФІЦІЄНТ</div>
+                <div class="b-text">
+                    <p><b>Випробування Бернуллі</b> має рівно два наслідки: успіх з імовірністю $p$ і невдачу з імовірністю $1 - p$. <b>Схема Бернуллі з $n$ випробувань</b> — це $n$-кратне незалежне повторення з тим самим $p$.</p>
+                    <p><b>Факторіал:</b> $n! = 1 \cdot 2 \cdot \ldots \cdot n$, $0! = 1$. <b>Біноміальний коефіцієнт:</b> $C_n^k = \dfrac{n!}{k! \cdot (n - k)!}$ (у німецьких підручниках $\binom{n}{k}$, «n über k») рахує шляхи рівно з $k$ успіхами.</p>
+                    <p><b>Формула Бернуллі:</b> для кількості $X$ успіхів $$P(X = k) = C_n^k \cdot p^k \cdot (1 - p)^{n - k}$$</p>
+                    <p>Кажуть, що $X$ має <b>біноміальний розподіл</b> із параметрами $n$ і $p$; пишуть також $B_{n;\,p}(k)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Симетрія:</b> $C_n^k = C_n^{n - k}$, бо вибрати 2 успіхи — те саме, що вибрати 3 невдачі.</p>
+            <p class="b-note"><b>Не схема Бернуллі:</b> витягування без повернення з маленької урни, бо $p$ змінюється. Для великих сукупностей (партії товару, населення) все одно рахують наближено за біноміальним розподілом.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДЕРЕВО СХЕМИ БЕРНУЛЛІ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери $n$ і $k$: усі шляхи рівно з $k$ успіхами підсвічуються. Їхня кількість — біноміальний коефіцієнт.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ДВІ ШІСТКИ</div>
+            <div class="b-text"><p>Кубик кидають тричі. Яка ймовірність рівно двох шісток?</p></div>
+            <div class="b-sol"><p>$n = 3$, $p = \tfrac{1}{6}$, $k = 2$: $C_3^2 \cdot \left(\tfrac{1}{6}\right)^2 \cdot \tfrac{5}{6} = 3 \cdot \tfrac{5}{216}$.</p>
+                <p><span class="b-res">$\tfrac{15}{216} = \tfrac{5}{72} \approx 0{,}069$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · БІНОМІАЛЬНІ КОЕФІЦІЄНТИ</div>
+            <div class="b-text"><p>Обчисли $C_{10}^3$ і $C_{20}^{18}$.</p></div>
+            <div class="b-sol"><p>$C_{10}^3 = \dfrac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120$.</p>
+                <p><span class="b-res">$C_{20}^{18} = C_{20}^2 = \dfrac{20 \cdot 19}{2} = 190$</span>.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТРИКУТНИК ПАСКАЛЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Кожне число — сума двох чисел над ним. Так утворюються всі біноміальні коефіцієнти.</p>
+        <div data-widget="pascal"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $5!$ &nbsp; б) $C_5^2$ &nbsp; в) $C_6^2$ &nbsp; г) $C_7^3$ &nbsp; д) $C_n^0$ і $C_n^n$</p></div>
+            <div class="b-sol"><p>а) 120 &nbsp; б) 10 &nbsp; в) 15 &nbsp; г) 35 &nbsp; д) обидва 1</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Схема Бернуллі чи ні? а) посіяти 10 насінин: проросте чи ні &nbsp; б) тричі без повернення з 3 червоних і 2 синіх кульок &nbsp; в) кинути кубик 20 разів: шістка чи ні</p></div>
+            <div class="b-sol"><p>а) так (наближено незалежні) &nbsp; б) ні &nbsp; в) так, $n = 20$, $p = \tfrac{1}{6}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У тесті навгад (5 запитань, $p = \tfrac{1}{4}$): яка ймовірність, що все неправильно, рівно одна відповідь правильна, усе правильно?</p></div>
+            <div class="b-sol"><p>$\left(\tfrac{3}{4}\right)^5 \approx 0{,}237$; $5 \cdot \tfrac{1}{4} \cdot \left(\tfrac{3}{4}\right)^4 \approx 0{,}396$; $\left(\tfrac{1}{4}\right)^5 \approx 0{,}001$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Із 7 осіб обирають комісію з 3. Скільки є можливостей? А скільки, якщо Олена точно входить до неї?</p></div>
+            <div class="b-sol"><p>$C_7^3 = 35$; з Оленою: решту 2 обирають із 6, тобто $C_6^2 = 15$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Виведи формулу Бернуллі для $n = 4$, $k = 2$: випиши всі шляхи рівно з двома успіхами й обґрунтуй множник і степені.</p></div>
+            <div class="b-sol"><p>УУНН, УНУН, УННУ, НУУН, НУНУ, ННУУ (У — успіх, Н — невдача): 6 шляхів $= C_4^2$, кожен з імовірністю $p^2(1 - p)^2$. Отже, $P(X = 2) = 6p^2(1 - p)^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="10" data-ph="Кількість"><p class="b-q-text">Скільки шляхів рівно з 2 успіхами має схема з 5 випробувань?</p><div class="b-sol"><p>$C_5^2 = 10$</p></div></div>
+        <div class="b-q" data-ans="5/72" data-ph="Дріб"><p class="b-q-text">Яка ймовірність рівно двох шісток за три кидання?</p><div class="b-sol"><p>$\tfrac{5}{72}$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Чому дорівнює $0!$?</p><div class="b-mc"><button>0</button><button>1</button><button>не визначено</button></div><div class="b-sol"><p>За домовленістю $0! = 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Імовірності окремих значень і накопичені" data-toc-k="2" data-toc-short="2 Накопичені">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">З CAS · 4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Імовірності окремих значень і накопичені ймовірності</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Із 10 насінин зі схожістю 0,9 проростуть усі з імовірністю $0{,}9^{10} \approx 0{,}349$, рівно 9 — з імовірністю $10 \cdot 0{,}9^9 \cdot 0{,}1 \approx 0{,}387$.
+                Але садівник радше запитає: яка ймовірність, що проросте <b>щонайменше</b> 8? Для цього додають імовірності окремих значень:
+                $P(X \geq 8) = P(X = 8) + P(X = 9) + P(X = 10) \approx 0{,}194 + 0{,}387 + 0{,}349 = 0{,}930$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НАКОПИЧЕНІ ЙМОВІРНОСТІ</div>
+                <div class="b-text">
+                    <p><b>Накопичена ймовірність:</b> $P(X \leq k) = \displaystyle\sum_{i=0}^{k} C_n^i\, p^i (1 - p)^{n - i}$</p>
+                    <p>«щонайбільше $k$»: $X \leq k$ · «менше ніж $k$»: $X \leq k - 1$ · «щонайменше $k$»: $X \geq k$, обчислюють як $1 - P(X \leq k - 1)$ · «більше ніж $k$»: $X \geq k + 1$</p>
+                    <p>«від $a$ до $b$» (включно): $P(a \leq X \leq b) = P(X \leq b) - P(X \leq a - 1)$</p>
+                    <p><b>Гістограма</b> показує над кожним $k$ стовпчик висотою $P(X = k)$; при $p = 0{,}5$ вона симетрична, при малих $p$ — крута ліворуч і з довгим «хвостом» праворуч.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Найпоширеніша помилка:</b> $P(X \geq 3) = 1 - P(X \leq 3)$ — неправильно, бо 3 належить до «щонайменше 3». Правильно: $1 - P(X \leq 2)$.</p>
+            <p class="b-note"><b>Із CAS:</b> є окремі команди для $P(X = k)$ (binomPdf) і $P(X \leq k)$ (binomCdf). Спочатку переклади умову мовою формул, потім вводь.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · БІНОМІАЛЬНИЙ РОЗПОДІЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $n$ і $p$ та познач області: $P(X = k)$, $P(X \leq k)$, $P(X \geq k)$ або $P(a \leq X \leq b)$. Показано також $\mu$ і $\sigma$.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЩОНАЙМЕНШЕ ТРИ ПРАВИЛЬНІ</div>
+            <div class="b-text"><p>Тест навгад із 5 запитань ($p = \tfrac{1}{4}$): яка ймовірність скласти його, якщо треба щонайменше 3 правильні відповіді?</p></div>
+            <div class="b-sol"><p>$P(X \geq 3) = C_5^3\tfrac{9}{1024} + C_5^4\tfrac{3}{1024} + \tfrac{1}{1024} = \tfrac{90 + 15 + 1}{1024}$.</p>
+                <p><span class="b-res">$\tfrac{106}{1024} \approx 0{,}104$</span>: вгадувати не варто.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЩОНАЙБІЛЬШЕ ОДИН</div>
+            <div class="b-text"><p>20 % людей — шульги. Яка ймовірність, що в групі з 10 осіб шульга щонайбільше один?</p></div>
+            <div class="b-sol"><p>$P(X \leq 1) = 0{,}8^{10} + 10 \cdot 0{,}2 \cdot 0{,}8^9 \approx 0{,}107 + 0{,}268$.</p>
+                <p><span class="b-res">$\approx 0{,}376$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ має біноміальний розподіл із $n = 5$, $p = 0{,}2$. Обчисли $P(X = 0)$, $P(X = 1)$, $P(X \leq 1)$ і $P(X \geq 1)$.</p></div>
+            <div class="b-sol"><p>0,32768; 0,4096; 0,73728; 0,67232</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши формулами для $n = 10$: а) більше ніж 3 &nbsp; б) менше ніж 3 &nbsp; в) щонайменше 2, але щонайбільше 5</p></div>
+            <div class="b-sol"><p>а) $1 - P(X \leq 3)$ &nbsp; б) $P(X \leq 2)$ &nbsp; в) $P(X \leq 5) - P(X \leq 1)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$n = 10$, $p = 0{,}5$. Обчисли $P(X = 5)$ і $P(X \geq 9)$. Чому $P(X = 4) = P(X = 6)$?</p></div>
+            <div class="b-sol"><p>$\tfrac{252}{1024} \approx 0{,}246$; $\tfrac{11}{1024} \approx 0{,}011$; симетрія при $p = 0{,}5$ і $C_{10}^4 = C_{10}^6$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>5 % деталей у великій партії браковані. Перевіряють 20. Знайди за допомогою CAS: щонайбільше одна бракована, щонайменше дві браковані.</p></div>
+            <div class="b-sol"><p>$P(X \leq 1) \approx 0{,}736$; $P(X \geq 2) \approx 0{,}264$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Освіта для сталого розвитку: схожість насіння 90 %. Скільки насінин щонайменше треба посіяти, щоб з імовірністю щонайменше 99 % проросло щонайменше 20? Спробуй за допомогою CAS.</p></div>
+            <div class="b-sol"><p>Для $n = 26$ маємо $P(X \geq 20) \approx 0{,}988$, для $n = 27$ — приблизно $0{,}996$: щонайменше 27 насінин.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,104" data-tol="0.001" data-ph="Ймовірність"><p class="b-q-text">Тест навгад: $P(X \geq 3)$ з точністю до тисячних?</p><div class="b-sol"><p>0,104</p></div></div>
+        <div class="b-q" data-ans="0,387" data-tol="0.001" data-ph="Ймовірність"><p class="b-q-text">10 насінин, $p = 0{,}9$: $P(X = 9)$?</p><div class="b-sol"><p>$0{,}9^9 \approx 0{,}387$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Як обчислюють «щонайменше 3»?</p><div class="b-mc"><button>$1 - P(X \leq 3)$</button><button>$1 - P(X \leq 2)$</button><button>$P(X \leq 3)$</button></div><div class="b-sol"><p>Протилежна подія «щонайбільше 2».</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Математичне сподівання й розсіювання" data-toc-k="3" data-toc-short="3 M і σ">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Математичне сподівання, дисперсія й середнє квадратичне відхилення</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>За 60 кидань очікують $60 \cdot \tfrac{1}{6} = 10$ шісток. Але в класі трапляються й 7, 12 чи 14. Наскільки результати зазвичай відхиляються від математичного сподівання,
+                вимірює <b>середнє квадратичне відхилення</b>. Для величин із біноміальним розподілом є прості формули, тут $\sigma = \sqrt{60 \cdot \tfrac{1}{6} \cdot \tfrac{5}{6}} \approx 2{,}9$:
+                результати приблизно від 7 до 13 — цілком звичайні.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ХАРАКТЕРИСТИКИ БІНОМІАЛЬНОГО РОЗПОДІЛУ</div>
+                <div class="b-text">
+                    <p><b>Математичне сподівання:</b> $M(X) = \mu = n \cdot p$ · <b>дисперсія:</b> $D(X) = n \cdot p \cdot (1 - p)$ · <b>середнє квадратичне відхилення:</b> $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$ (у німецьких підручниках $E(X)$ і $V(X)$)</p>
+                    <p>$M(X)$ — це середнє значення з часом, а не гарантований результат. $\sigma$ вимірює розсіювання навколо $M(X)$ і має ту саму одиницю, що й $X$.</p>
+                    <p>На гістограмі найвищий стовпчик розташований біля $\mu$; що більше $\sigma$, то ширший розподіл. За сталого $n$ розсіювання найбільше при $p = 0{,}5$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Зі зростанням n:</b> якщо $n$ збільшити вчетверо, $\mu$ збільшиться вчетверо, а $\sigma$ — лише вдвічі. Відносно математичного сподівання розсіювання зменшується: це закон великих чисел.</p>
+            <p class="b-note"><b>Навпаки:</b> із $M(X) = 6$ і $D(X) = 4{,}2$ випливає $1 - p = 0{,}7$, отже, $p = 0{,}3$ і $n = 20$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МАТЕМАТИЧНЕ СПОДІВАННЯ Й РОЗСІЮВАННЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Випадкова величина зі стовпчастою діаграмою, $M(X)$, $D(X)$ і $\sigma$. Запусти її тисячу разів: середнє значення результатів наближається до $M(X)$.</p>
+        <div data-widget="zufallsgroesse"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · КОНТРОЛЬ ЯКОСТІ</div>
+            <div class="b-text"><p>2 % деталей браковані. Скільки бракованих очікують серед 1000? Чому дорівнює $\sigma$?</p></div>
+            <div class="b-sol"><p>$\mu = 1000 \cdot 0{,}02 = 20$.</p>
+                <p><span class="b-res">$\sigma = \sqrt{1000 \cdot 0{,}02 \cdot 0{,}98} = \sqrt{19{,}6} \approx 4{,}43$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · σ-ОКІЛ</div>
+            <div class="b-text"><p>Монету кидають 100 разів. У яких межах зазвичай лежить кількість гербів?</p></div>
+            <div class="b-sol"><p>$\mu = 50$, $\sigma = \sqrt{25} = 5$.</p>
+                <p><span class="b-res">$[\mu - \sigma;\,\mu + \sigma] = [45;\,55]$</span>; там лежать приблизно дві третини всіх результатів.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди $\mu$, $D(X)$ і $\sigma$: а) $n = 50$, $p = 0{,}2$ &nbsp; б) $n = 400$, $p = 0{,}5$ &nbsp; в) 20 запитань із 4 відповідями, відповіді навмання</p></div>
+            <div class="b-sol"><p>а) 10; 8; $\approx 2{,}83$ &nbsp; б) 200; 100; 10 &nbsp; в) 5; 3,75; $\approx 1{,}94$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Що означає $M(X) = 10$ для 60 кидань? Чи рівно 10 — найімовірніший результат, і яка його ймовірність?</p></div>
+            <div class="b-sol"><p>У середньому за багато серій — 10 шісток. Так, 10 найімовірніше, але $P(X = 10) \approx 0{,}137$ — мала ймовірність.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Випадкова величина з біноміальним розподілом має $n = 40$ і $M(X) = 12$. Знайди $p$ і $\sigma$.</p></div>
+            <div class="b-sol"><p>$p = 0{,}3$, $\sigma = \sqrt{40 \cdot 0{,}3 \cdot 0{,}7} = \sqrt{8{,}4} \approx 2{,}90$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>На виборах партію підтримують 30 %. В опитуванні беруть участь 500 осіб. У яких межах зазвичай лежить кількість її прихильників ($\mu \pm \sigma$)?</p></div>
+            <div class="b-sol"><p>$\mu = 150$, $\sigma = \sqrt{105} \approx 10{,}2$: приблизно від 140 до 160, тобто від 28 % до 32 %.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: за сталого $n$ дисперсія $D(X) = n \cdot p(1 - p)$ найбільша при $p = 0{,}5$. Скористайся похідною з тематичного блоку 1.</p></div>
+            <div class="b-sol"><p>$v(p) = n(p - p^2)$, $v'(p) = n(1 - 2p) = 0 \Rightarrow p = 0{,}5$, $v''(p) = -2n < 0$: максимум.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="20" data-ph="μ"><p class="b-q-text">Очікувана кількість бракованих серед 1000 при 2 %?</p><div class="b-sol"><p>20</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="σ"><p class="b-q-text">$\sigma$ для 100 кидань монети?</p><div class="b-sol"><p>5</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$n$ збільшують учетверо. Що станеться з $\sigma$?</p><div class="b-mc"><button>Вона подвоїться.</button><button>Вона збільшиться вчетверо.</button><button>Вона не зміниться.</button></div><div class="b-sol"><p>$\sqrt{4} = 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Кубик кидають шість разів. Яка ймовірність рівно однієї шістки? Чому результат дорівнює $\left(\tfrac{5}{6}\right)^5$?</p></div>
+            <div class="b-sol"><p>$6 \cdot \tfrac{1}{6} \cdot \left(\tfrac{5}{6}\right)^5 = \left(\tfrac{5}{6}\right)^5 \approx 0{,}402$: множник 6 скорочується з $\tfrac{1}{6}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 4.1:</b> розв’яжи задачу «хоча б одна шістка за чотири кидання» один раз через протилежну подію, а другий — як $P(X \geq 1)$ біноміального розподілу.</p></div>
+            <div class="b-sol"><p>Обидва способи: $1 - \left(\tfrac{5}{6}\right)^4 = 1 - P(X = 0) \approx 0{,}518$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Авіакомпанія продає 105 квитків на 100 місць, бо в середньому 5 % пасажирів не з’являються. Яка ймовірність, що рейс буде перепродано? Знайди $P(X \geq 101)$ для $n = 105$, $p = 0{,}95$ за допомогою CAS.</p></div>
+            <div class="b-sol"><p>Приблизно 0,39: без резерву рейс майже в 4 випадках із 10 перепродано.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Знайди для $n = 10$, $p = 0{,}3$ імовірність, що $X$ лежить у $\sigma$-околі $\mu$. Порівняй із «приблизно двома третинами».</p></div>
+            <div class="b-sol"><p>$\mu = 3$, $\sigma \approx 1{,}45$: проміжок $[1{,}55;\,4{,}45]$, тобто $X \in \{2;\,3;\,4\}$. $P \approx 0{,}233 + 0{,}267 + 0{,}200 = 0{,}700$, трохи більше за дві третини.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Золота теорема Бернуллі" data-toc-k="Е" data-toc-short="Бернуллі">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Золота теорема Бернуллі</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Базельський математик Якоб Бернуллі близько двадцяти років працював над запитанням, як за спостереженнями робити висновки про ймовірності.
+                Його головна праця «Ars Conjectandi» («Мистецтво припущень») вийшла лише 1713 року, через вісім років після його смерті, її видав його племінник Ніколаус.
+                У ній є не лише формула для схем Бернуллі, а й його «золота теорема»: перший закон великих чисел.
+                Що частіше повторюють експеримент, то надійніше відносна частота лежить близько до ймовірності.</p>
+            <p>Це добре видно на <b>дошці Гальтона</b>. Френсіс Гальтон звелів побудувати її 1873 року: кульки на кожному ряді цвяхів випадково відскакують ліворуч або праворуч — схема Бернуллі з $p = 0{,}5$.
+                Кількість шляхів до комірки — біноміальний коефіцієнт, і кульки утворюють криву у формі дзвона. Гальтон описав цей пристрій 1889 року в книжці «Natural Inheritance».</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> J. Bernoulli, «Ars Conjectandi», Basel 1713, частина IV. F. Galton, «Natural Inheritance», London: Macmillan 1889, с. 63–70.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>СХЕМА БЕРНУЛЛІ</h4><p>$n$ незалежних повторень, два наслідки, те саме $p$.</p></div>
+        <div><p>Тест навгад: $n = 5$, $p = \tfrac{1}{4}$</p></div></div>
+    <div class="b-rueck"><div><h4>БІНОМІАЛЬНИЙ КОЕФІЦІЄНТ</h4><p>$C_n^k = \tfrac{n!}{k!(n - k)!}$ рахує шляхи з $k$ успіхами.</p></div>
+        <div><p>$C_5^2 = 10$</p></div></div>
+    <div class="b-rueck"><div><h4>ФОРМУЛА БЕРНУЛЛІ</h4><p>$P(X = k) = C_n^k\, p^k (1 - p)^{n - k}$</p></div>
+        <div><p>дві шістки за три кидання: $\tfrac{5}{72}$</p></div></div>
+    <div class="b-rueck"><div><h4>НАКОПИЧЕНІ</h4><p>«щонайменше $k$» = $1 - P(X \leq k - 1)$.</p></div>
+        <div><p>Тест навгад $X \geq 3$: 0,104</p></div></div>
+    <div class="b-rueck"><div><h4>ХАРАКТЕРИСТИКИ</h4><p>$\mu = np$, $\sigma = \sqrt{np(1 - p)}$</p></div>
+        <div><p>100 кидань монети: $50 \pm 5$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="56" data-ph="Число"><p class="b-q-text">Обчисли $C_8^3$.</p><div class="b-sol"><p>56</p></div></div>
+            <div class="b-q" data-ans="0,3456" data-tol="0.0001" data-ph="Ймовірність"><p class="b-q-text">$n = 5$, $p = 0{,}4$: $P(X = 2)$?</p><div class="b-sol"><p>$10 \cdot 0{,}16 \cdot 0{,}216 = 0{,}3456$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="μ"><p class="b-q-text">$n = 5$, $p = 0{,}4$: математичне сподівання?</p><div class="b-sol"><p>2</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="0,376" data-tol="0.001" data-ph="Ймовірність"><p class="b-q-text">Шульги (20 %), група з 10 осіб: щонайбільше один?</p><div class="b-sol"><p>0,376</p></div></div>
+            <div class="b-q" data-ans="4,43" data-tol="0.01" data-ph="σ"><p class="b-q-text">$\sigma$ для $n = 1000$, $p = 0{,}02$?</p><div class="b-sol"><p>4,43</p></div></div>
+            <div class="b-q" data-ans="27" data-ph="Насінини"><p class="b-q-text">Скільки насінин потрібно, щоб з імовірністю 99 % проросло щонайменше 20 ($p = 0{,}9$)?</p><div class="b-sol"><p>27</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-bernoulli.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СХЕМИ БЕРНУЛЛІ</span><span class="b-lab-what">Факторіал, біноміальний коефіцієнт, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-binomialverteilung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЙМОВІРНОСТІ ОКРЕМИХ ЗНАЧЕНЬ</span><span class="b-lab-what">$P(X = k)$ і гістограми, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-kumuliert.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">НАКОПИЧЕНІ ЙМОВІРНОСТІ</span><span class="b-lab-what">щонайбільше, щонайменше, від і до, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-erwartungswert-sigma.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МАТЕМАТИЧНЕ СПОДІВАННЯ Й σ</span><span class="b-lab-what">Тлумачення характеристик, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОНТРОЛЬНА РОБОТА 11/II</span><span class="b-lab-what">Вектори, прямі, площини й біноміальний розподіл, 20 вправ</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">БІНОМ НЬЮТОНА</span><span class="b-lab-what">Досліджуй біноміальні коефіцієнти</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · тематичний блок 4 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+</body>
+</html>

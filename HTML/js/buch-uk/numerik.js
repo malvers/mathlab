@@ -20,6 +20,9 @@ window.BuchUK && BuchUK.add('numerik', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // bisektion (wb2): Bisektion = метод бісекції (поділу навпіл), Startintervall = початковий проміжок
+        'Bisektionsverfahren': 'Метод бісекції', 'Intervall halbieren': 'Поділити проміжок навпіл', '5 Schritte': '5 кроків',
+        'Schritt': 'Крок', 'Mitte $m$': 'Середина $m$', 'Breite': 'Ширина',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -31,6 +34,8 @@ window.BuchUK && BuchUK.add('numerik', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // bisektion (wb2)
+        ['$ · Startintervall $', '$ · початковий проміжок $'], ['$ mit $f(', '$, де $f('], ['$ und $f(', '$ і $f('],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:

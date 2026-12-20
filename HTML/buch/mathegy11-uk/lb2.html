@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ 2 · Матриці | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Запис матриць, множення, метод Гаусса — Жордана, повороти. Розділ 2 інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2 · ТЕМАТИЧНИЙ БЛОК 2 · ЛИСТОПАД · ГРУДЕНЬ</p>
+            <h1>Матриці</h1>
+            <p class="b-hero-lead">Розв’язувати вручну систему з трьома невідомими — легко помилитися. Якщо записати лише числа в прямокутну таблицю — <b>матрицю</b>, —
+                виходить алгоритм, який може виконати будь-який комп’ютер: <b>метод Гаусса — Жордана</b>. Але матриці вміють більше: їх можна множити, ними можна повертати фігури
+                й відстежувати потоки матеріалів на заводі. А ще вони знадобляться тобі вже в наступному розділі, щоб будувати функції на замовлення.</p>
+            <div class="b-chips"><span class="b-chip">6 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["(5-x)/2","3*x-1"]' data-labels='["x + 2y = 5","3x − y = 1"]' data-lat="[-2.5,2.1]" data-x="-3.5,4" data-y="-2,5" data-pts="[[1,2]]" data-h="240" data-aria="Дві прямі, що перетинаються в точці (1; 2) — розв’язку системи рівнянь"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>записувати системи лінійних рівнянь у <b>матричному вигляді</b> $A \cdot \vec{x} = \vec{b}$</li>
+                <li>називати <b>розмір</b> матриці й множити <b>узгоджені матриці</b></li>
+                <li>показувати на прикладах, що <b>переставний закон</b> для матриць не виконується</li>
+                <li>розв’язувати системи <b>методом Гаусса — Жордана</b> й з’ясовувати, чи мають вони розв’язки</li>
+                <li>отримати уявлення про <b>повороти</b> й <b>виробничі ланцюги</b> (нім. Verflechtung) за допомогою матриць</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Розв’яжи систему $x + y = 5$, $x - y = 1$. Чому дорівнює $x$?</p><div class="b-sol"><p>Додаємо: $2x = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">А чому дорівнює $y$?</p><div class="b-sol"><p>$y = 5 - 3 = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Що геометрично означає розв’язок системи двох лінійних рівнянь із двома невідомими?</p><div class="b-mc"><button>точку перетину двох прямих</button><button>кутовий коефіцієнт прямої</button><button>відстань між двома точками</button></div><div class="b-sol"><p>Кожне рівняння задає пряму.</p></div></div>
+            <div class="b-q" data-ans="11" data-ph="Число"><p class="b-q-text">Обчисли $1 \cdot 3 + 2 \cdot 4$.</p><div class="b-sol"><p>11</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ФАБРИКА МЮСЛІ</div>
+            <div class="b-text"><p>Фірма змішує два сорти мюслі. Для однієї партії «Спорт» потрібно 2 кг вівсяних пластівців і 1 кг горіхів, для «Фрукт» — 1 кг пластівців і 3 кг горіхів.</p>
+                <ul><li>Скільки пластівців і горіхів потрібно для 10 партій «Спорт» і 20 партій «Фрукт»?</li><li>Як обчислити це за схемою «таблиця, помножена на стовпець»?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВАЖЛИВІ ЛИШЕ ЧИСЛА</div>
+            <div class="b-text"><p>Дано систему $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$.</p>
+                <ul><li>Розв’яжіть систему. На кожному кроці записуйте лише числа. Що змінюється, а що лишається незмінним?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">СИСТЕМИ РІВНЯНЬ У ЛАБОРАТОРІЇ</div>
+            <div class="b-text"><p>Перевірте в лабораторії, коли два рівняння мають один розв’язок, не мають розв’язків або мають їх безліч.</p></div>
+            <a class="b-lab" data-lab="gleichungssysteme" href="../../gleichungssysteme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СИСТЕМ РІВНЯНЬ</span><span class="b-lab-what">Розв’язування й кількість розв’язків</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Матриці та їх множення" data-toc-k="1" data-toc-short="1 Добуток">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Матриці та їх множення</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для 10 партій «Спорт» і 20 партій «Фрукт» фабриці мюслі потрібно $2 \cdot 10 + 1 \cdot 20 = 40$ кг пластівців і $1 \cdot 10 + 3 \cdot 20 = 70$ кг горіхів.
+                Кожен рядок таблиці витрат «множать» на стовпець кількостей:
+                $$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} \cdot \begin{pmatrix} 10 \\ 20 \end{pmatrix} = \begin{pmatrix} 40 \\ 70 \end{pmatrix}$$
+                Так само можна записати будь-яку систему лінійних рівнянь: $2x + y = 40$, $x + 3y = 70$ — це $A \cdot \vec{x} = \vec{b}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МАТРИЦІ</div>
+                <div class="b-text">
+                    <p><b>Матриця</b> <b>розміру</b> $m \times n$ має $m$ рядків і $n$ стовпців; $a_{ij}$ стоїть у рядку $i$, стовпці $j$ (у німецьких підручниках: Typ $(m,n)$).</p>
+                    <p>Систему лінійних рівнянь записують як $A \cdot \vec{x} = \vec{b}$ з <b>матрицею коефіцієнтів</b> $A$; <b>розширена матриця</b> — це $(A \mid \vec{b})$.</p>
+                    <p><b>Добуток:</b> $A \cdot B$ визначено лише тоді, коли в $A$ стільки стовпців, скільки в $B$ рядків (узгоджені матриці). $(m \times n) \cdot (n \times k)$ дає $m \times k$.
+                        Елемент $c_{ij}$ — це «рядок $i$ матриці $A$, помножений на стовпець $j$ матриці $B$».</p>
+                    <p>Загалом $A \cdot B \neq B \cdot A$. <b>Одинична матриця</b> $E$ задовольняє $E \cdot \vec{x} = \vec{x}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Рядок на стовпець:</b> лівим вказівним пальцем веди вздовж рядка, правим — униз по стовпцю, перемножуй пари й додавай.</p>
+            <p class="b-note"><b>Змінної бракує:</b> у $2x - z = 1$ немає $y$, тож у матриці на цьому місці стоїть 0.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · РЯДОК НА СТОВПЕЦЬ</div>
+        <p class="b-help" style="margin:0 0 12px">Клацни на клітинку результату: рядок і стовпець підсвічуються, а під ними з’являється обчислення. Порівняй $A \cdot B$ і $B \cdot A$ та спробуй різні розміри.</p>
+        <div data-widget="matrixprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · МАТРИЦЯ НА ВЕКТОР</div>
+            <div class="b-text"><p>Обчисли $\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$2 \cdot 1 + 0 \cdot 2 + 1 \cdot 3 = 5$; $1 \cdot 1 + 3 \cdot 2 + (-1) \cdot 3 = 4$.</p>
+                <p><span class="b-res">$\begin{pmatrix} 5 \\ 4 \end{pmatrix}$</span>, розміри $(2 \times 3) \cdot (3 \times 1) = 2 \times 1$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · НЕ ПЕРЕСТАВНЕ</div>
+            <div class="b-text"><p>$A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$. Обчисли $A \cdot B$ і $B \cdot A$.</p></div>
+            <div class="b-sol"><p>$A \cdot B = \begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix}$, $B \cdot A = \begin{pmatrix} 1 & 2 \\ 3 & 7 \end{pmatrix}$.</p>
+                <p><span class="b-res">$A \cdot B \neq B \cdot A$</span>: один контрприклад спростовує переставний закон.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши в матричному вигляді: а) $x + 2y = 5$, $3x - y = 1$ &nbsp; б) $x + y + z = 6$, $2x - z = 1$, $y + 3z = 4$</p></div>
+            <div class="b-sol"><p>а) $\begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix} \vec{x} = \begin{pmatrix} 5 \\ 1 \end{pmatrix}$ &nbsp; б) $\begin{pmatrix} 1 & 1 & 1 \\ 2 & 0 & -1 \\ 0 & 1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 6 \\ 1 \\ 4 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Якого розміру добуток — чи його не визначено? а) $(2 \times 3) \cdot (3 \times 4)$ &nbsp; б) $(3 \times 2) \cdot (3 \times 2)$ &nbsp; в) $(1 \times 3) \cdot (3 \times 1)$</p></div>
+            <div class="b-sol"><p>а) $2 \times 4$ &nbsp; б) не визначено &nbsp; в) $1 \times 1$, одне-єдине число</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли $A^2 = A \cdot A$ для $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ і висунь припущення щодо $A^n$.</p></div>
+            <div class="b-sol"><p>$A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$; імовірно, $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Перевір, чи є $(1;\,2;\,-1)$ розв’язком системи $\begin{pmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \end{pmatrix} \vec{x} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$1 + 2 - 1 = 2$ і $2 - 2 - 3 = -3$: так.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Знайди дві матриці $A$ і $B$ розміру $2 \times 2$, обидві відмінні від нульової, для яких $A \cdot B = 0$. Що це означає порівняно з діями над числами?</p></div>
+            <div class="b-sol"><p>Наприклад, $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$. Для матриць умова рівності добутку нулю не діє.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="70" data-ph="кг горіхів"><p class="b-q-text">Скільки кілограмів горіхів потрібно фабриці мюслі для 10 партій «Спорт» і 20 партій «Фрукт»?</p><div class="b-sol"><p>$1 \cdot 10 + 3 \cdot 20 = 70$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="c₂₂ ="><p class="b-q-text">Який елемент стоїть унизу праворуч у $B \cdot A$ з прикладу 2?</p><div class="b-sol"><p>$3 \cdot 2 + 1 \cdot 1 = 7$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Якого розміру добуток $(2 \times 3) \cdot (3 \times 2)$?</p><div class="b-mc"><button>$3 \times 3$</button><button>$2 \times 2$</button><button>не визначено</button></div><div class="b-sol"><p>Зовнішні числа: $2 \times 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Гаусс — Жордан, повороти, виробничі ланцюги" data-toc-k="2" data-toc-short="2 Гаусс — Жордан">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Метод Гаусса — Жордана та його застосування</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Під час розв’язування системи $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ змінюються лише числа. З розширеною матрицею:
+                $$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array}\right)$$
+                Наприкінці ліворуч стоїть одинична матриця, праворуч — розв’язок $x = 1$, $y = 2$, $z = 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОД ГАУССА — ЖОРДАНА</div>
+                <div class="b-text">
+                    <p><b>Дозволені перетворення рядків:</b> поміняти два рядки місцями · помножити рядок на число, відмінне від 0 · додати до одного рядка кратне іншого.</p>
+                    <p><b>Гаусс:</b> отримати нулі під діагоналлю (східчастий вигляд). <b>Жордан:</b> також нулі над діагоналлю й одиниці на діагоналі (ліворуч одинична матриця).</p>
+                    <p><b>Кількість розв’язків:</b> рядок $(0 \; 0 \; 0 \mid c)$ з $c \neq 0$: розв’язків немає · рядок $(0 \; 0 \; 0 \mid 0)$, а решта без суперечностей: безліч розв’язків · можна дійти до одиничної матриці: рівно один розв’язок.</p>
+                    <p><b>Матриця повороту</b> навколо початку координат: $D = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}$, образ точки $P' = D \cdot P$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Без калькулятора</b> ти розв’язуєш системи з не більше ніж трьома невідомими й простими числами. У CAS команда для зведеного східчастого вигляду (rref) одразу дає кінцеву матрицю.</p>
+            <p class="b-note"><b>Перевірка:</b> підстав розв’язок в усі початкові рівняння. Так помітиш помилки, допущені в обчисленнях.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ГАУСС — ЖОРДАН КРОК ЗА КРОКОМ</div>
+        <p class="b-help" style="margin:0 0 12px">Виконуй власні перетворення рядків або попроси показати наступний крок, доки ліворуч не з’явиться одинична матриця.</p>
+        <div data-widget="gauss"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЦІНИ КВИТКІВ</div>
+            <div class="b-text"><p>2 дорослі й 3 дитини платять 31 €, 1 дорослий і 2 дитини — 18 €. Скільки коштують квитки?</p></div>
+            <div class="b-sol"><p>Нехай $x$ — ціна квитка для дорослого, $y$ — для дитини. $\left(\begin{array}{cc|c} 2 & 3 & 31 \\ 1 & 2 & 18 \end{array}\right)$; $\text{I} - 2 \cdot \text{II}$: $(0 \; -1 \mid -5)$, отже, $y = 5$.</p>
+                <p>Тоді $x = 18 - 10 = 8$: <span class="b-res">дорослий 8 €, дитячий 5 €</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПОВОРОТ НА 90°</div>
+            <div class="b-text"><p>Поверни точку $Q(2; 1)$ навколо початку координат за допомогою $D = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$D \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \cdot 2 - 1 \cdot 1 \\ 1 \cdot 2 + 0 \cdot 1 \end{pmatrix}$</p>
+                <p><span class="b-res">$Q'(-1; 2)$</span>: чверть оберту проти годинникової стрілки ($\cos 90° = 0$, $\sin 90° = 1$).</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПОВОРОТ МАТРИЦЕЮ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай кут повороту. Фігуру повертають навколо початку координат матрицею $D(\varphi)$, а для точки $P(3; 1)$ під рисунком показано обчислення.</p>
+        <div data-widget="drehmatrix"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи методом Гаусса — Жордана: а) $2x + 3y = 12$, $4x - y = 10$ &nbsp; б) $x + y + z = 6$, $y + z = 5$, $z = 3$</p></div>
+            <div class="b-sol"><p>а) $x = 3$, $y = 2$ &nbsp; б) $x = 1$, $y = 2$, $z = 3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Скільки розв’язків має система? а) $x + y = 2$, $2x + 2y = 4$ &nbsp; б) $x + y = 2$, $2x + 2y = 5$ &nbsp; в) кінцева матриця з рядком $(0 \; 0 \; 0 \mid 5)$</p></div>
+            <div class="b-sol"><p>а) безліч &nbsp; б) жодного &nbsp; в) жодного</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Сума трьох чисел дорівнює 14. Перше вдвічі більше за друге, третє на 2 більше за друге. Запиши систему у вигляді матриці й розв’яжи її.</p></div>
+            <div class="b-sol"><p>$x - 2y = 0$, $-y + z = 2$, $x + y + z = 14$: $x = 6$, $y = 3$, $z = 5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Фабрика мюслі має 40 кг пластівців і 70 кг горіхів. Скільки партій кожного сорту вона може виготовити, якщо використати все?</p></div>
+            <div class="b-sol"><p>$2x + y = 40$, $x + 3y = 70$: 10 партій «Спорт» і 20 партій «Фрукт». Це обернена задача до пункту 1.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: двічі повернути на 90° — те саме, що один раз на 180°. Обчисли для цього $D_{90°} \cdot D_{90°}$.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = D_{180°}$: кожна точка відображається симетрично відносно початку координат.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="5" data-ph="€"><p class="b-q-text">Скільки коштує дитячий квиток у прикладі 3?</p><div class="b-sol"><p>5 €</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="z ="><p class="b-q-text">Розв’яжи систему $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$. Чому дорівнює $z$?</p><div class="b-sol"><p>$z = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Що означає рядок $(0 \; 0 \; 0 \mid 5)$?</p><div class="b-mc"><button>розв’язків немає</button><button>безліч розв’язків</button><button>$z = 5$</button></div><div class="b-sol"><p>$0 = 5$ — суперечність.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли $2 \cdot \begin{pmatrix} 1 & -1 \\ 0 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & -1 \\ -1 & 8 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.5:</b> парабола $y = ax^2 + bx + c$ проходить через $(0; 1)$, $(1; 2)$ і $(2; 5)$. Склади систему рівнянь і розв’яжи її.</p></div>
+            <div class="b-sol"><p>$c = 1$, $a + b + c = 2$, $4a + 2b + c = 5$: $a = 1$, $b = 0$, $c = 1$, отже, $y = x^2 + 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>CAS показує кінцеву матрицю $\left(\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\ 0 & 1 & -1 & 1 \end{array}\right)$. Запиши множину розв’язків.</p></div>
+            <div class="b-sol"><p>$z$ — довільне: $x = 3 - 2z$, $y = 1 + z$, отже, безліч розв’язків $(3 - 2t;\,1 + t;\,t)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Фірма виготовляє із сировини $R_1$, $R_2$ проміжні продукти $Z_1$, $Z_2$, а з них — кінцевий продукт. Для $Z_1$ потрібно 2 $R_1$ і 1 $R_2$, для $Z_2$ — 1 $R_1$ і 2 $R_2$; один кінцевий продукт потребує 3 $Z_1$ і 1 $Z_2$. Скільки сировини потрібно для одного кінцевого продукту?</p></div>
+            <div class="b-sol"><p>$\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}$: 7 одиниць $R_1$ і 5 одиниць $R_2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Лічильні палички в стародавньому Китаї" data-toc-k="Е" data-toc-short="Фанчен">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Лічильні палички в стародавньому Китаї</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Метод, який ми називаємо на честь Гаусса, набагато старший за Гаусса. У китайській класичній праці «Математика в дев’яти книгах» (Цзючжан суаньшу) восьма книга
+                має назву «Фанчен» — «прямокутне розташування». Вона містить 18 задач на системи лінійних рівнянь. Обчислювачі викладали коефіцієнти бамбуковими паличками стовпцями на лічильній дошці
+                й віднімали кратні одних стовпців від інших, доки не виходив східчастий вигляд: по суті, метод виключення.</p>
+            <p>Слово «матриця» (латиною «утроба», «те, у чому щось зароджується») запровадив лише 1850 року англійський математик Джеймс Джозеф Сильвестр.
+                Його друг Артур Келі невдовзі дослідив, як виконувати дії з матрицями, і показав, що їхнє множення не переставне.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> датування «Дев’яти книг» непевне; найдавніша збережена версія — коментар Лю Хуея 263 року. R. Hart, «The Chinese Roots of Linear Algebra», Johns Hopkins University Press 2011. Про Сильвестра: MacTutor History of Mathematics, St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МАТРИЧНИЙ ЗАПИС</h4><p>$A \cdot \vec{x} = \vec{b}$, розширена матриця $(A \mid \vec{b})$.</p></div>
+        <div><p>$2x + y = 40$, $x + 3y = 70$</p></div></div>
+    <div class="b-rueck"><div><h4>ДОБУТОК</h4><p>Рядок на стовпець; $(m \times n) \cdot (n \times k) = m \times k$.</p></div>
+        <div><p>$(2 \times 3) \cdot (3 \times 1) = 2 \times 1$</p></div></div>
+    <div class="b-rueck"><div><h4>НЕ ПЕРЕСТАВНЕ</h4><p>Загалом $A \cdot B \neq B \cdot A$.</p></div>
+        <div><p>Приклад 2</p></div></div>
+    <div class="b-rueck"><div><h4>ГАУСС — ЖОРДАН</h4><p>Перетворення рядків до одиничної матриці; рядок-суперечність: розв’язків немає.</p></div>
+        <div><p>$(1;\,2;\,3)$</p></div></div>
+    <div class="b-rueck"><div><h4>ЗАСТОСУВАННЯ</h4><p>Матриця повороту $D(\varphi)$, витрати через проміжні продукти (виробничий ланцюг).</p></div>
+        <div><p>$D_{90°}$: $(2; 1) \to (-1; 2)$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="7" data-ph="Елемент"><p class="b-q-text">Обчисли верхній елемент добутку $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix}$.</p><div class="b-sol"><p>$1 + 6 = 7$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Розв’яжи систему $2x + 3y = 12$, $4x - y = 10$. Чому дорівнює $x$?</p><div class="b-sol"><p>$x = 3$, $y = 2$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Яке перетворення не дозволене?</p><div class="b-mc"><button>Поміняти рядки місцями</button><button>Додати кратне рядка</button><button>Помножити рядок на 0</button></div><div class="b-sol"><p>Тоді одне рівняння втрачається.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="20" data-ph="Партії"><p class="b-q-text">40 кг пластівців, 70 кг горіхів: скільки партій «Фрукт»?</p><div class="b-sol"><p>20</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="R₁"><p class="b-q-text">Скільки одиниць $R_1$ потрібно для одного кінцевого продукту в задачі про виробничий ланцюг?</p><div class="b-sol"><p>7</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="x′ ="><p class="b-q-text">Точку $(2; 1)$ повертають на 90°. Яка абсциса її образу?</p><div class="b-sol"><p>$(-1; 2)$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-matrizen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МАТРИЦІ</span><span class="b-lab-what">Запис, розмір, множення, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-gauss-jordan.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МЕТОД ГАУССА — ЖОРДАНА</span><span class="b-lab-what">Розв’язування й кількість розв’язків, 20 вправ</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · тематичний блок 2 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-lgs.js"></script>
+<script src="../../js/buch-uk/lgs.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-uk/gy11.js"></script>
+</body>
+</html>

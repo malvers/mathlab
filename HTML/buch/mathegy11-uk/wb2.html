@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ В · Чисельні методи | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Графічне розв’язування рівнянь, метод поділу навпіл, метод Ньютона. Розділ В інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">БЛОК ЗА ВИБОРОМ 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">БЛОК ЗА ВИБОРОМ 2 · СІЧЕНЬ · ЛЮТИЙ</p>
+            <h1>Чисельні методи</h1>
+            <p class="b-hero-lead">Рівняння $e^x = 3 - x$ здається безневинним, але жодне перетворення не приводить до $x = \ldots$. У техніці й природничих науках такі рівняння — звичайна справа.
+                Калькулятор однаково їх розв’язує, і робить це <b>наближеними методами</b>: він ділить проміжки навпіл (<b>метод бісекції</b>) або йде вздовж дотичних (<b>метод Ньютона</b>),
+                доки розв’язок не стане точним до потрібного знака. Ти дізнаєшся, як це працює, коли щось іде не так і який метод коли підходить.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">CAS</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(x)","3-x"]' data-labels='["eˣ","3 − x"]' data-lat="[1.35,-1.3]" data-x="-1.5,2.5" data-y="-0.5,5" data-pts="[[0.7921,2.2079]]" data-h="240" data-aria="Графіки e в степені x і 3 мінус x перетинаються приблизно при x, що дорівнює 0,79"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>розв’язувати рівняння <b>графічно</b> й тлумачити розв’язки як абсциси точок перетину</li>
+                <li>застосовувати <b>метод бісекції</b> й оцінювати його точність</li>
+                <li>виводити й застосовувати <b>метод Ньютона</b> та розпізнавати, коли він не працює</li>
+                <li><b>оцінювати</b>, наскільки придатні алгебраїчні, графічні й чисельні методи</li>
+                <li>використовувати списки й рекурентні формули в CAS</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="-2" data-ph="h(0) ="><p class="b-q-text">Обчисли $h(0)$ для $h(x) = e^x + x - 3$.</p><div class="b-sol"><p>$1 + 0 - 3 = -2$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="Середина"><p class="b-q-text">Де лежить середина проміжку $[1;\,2]$?</p><div class="b-sol"><p>1,5</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="f′(3) ="><p class="b-q-text">Обчисли $f'(3)$ для $f(x) = x^2 - 2$.</p><div class="b-sol"><p>$f'(x) = 2x$, отже, 6</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Де пряма $y = 4x - 2$ перетинає вісь $x$?</p><div class="b-mc"><button>при $x = 0{,}5$</button><button>при $x = -2$</button><button>при $x = 2$</button></div><div class="b-sol"><p>$4x - 2 = 0$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ВГАДАЙ ЧИСЛО</div>
+            <div class="b-text"><p>Один гравець задумує число від 1 до 1000, а другий може запитувати лише: «Воно більше за …?»</p>
+                <ul><li>За якої стратегії потрібно найменше запитань? Скільки їх щонайбільше?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">СКІЛЬКИ РОЗВ’ЯЗКІВ?</div>
+            <div class="b-text"><p>Побудуйте графіки $x^2$ і $2^x$ в одній системі координат, також для від’ємних $x$.</p>
+                <ul><li>Скільки розв’язків має рівняння $x^2 = 2^x$? Які з них можна вгадати?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДОТИЧНІ ЯК ДОРОГОВКАЗИ</div>
+            <div class="b-text"><p>Проведіть дотичну до графіка $f(x) = x^2 - 2$ у точці $(2; 2)$.</p>
+                <ul><li>Де вона перетинає вісь $x$? Повторіть те саме звідти. До якого числа ви наближаєтеся?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Графічний розв’язок і бісекція" data-toc-k="1" data-toc-short="1 Бісекція">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Графічне розв’язування рівнянь, бісекція</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Під час вгадування числа кожне вдале запитання ділить діапазон навпіл: 1000, 500, 250, … Після 10 запитань лишається одне число, бо $2^{10} = 1024$.
+                Так само знаходять розв’язок рівняння $e^x = 3 - x$: його записують як нуль функції $h(x) = e^x + x - 3$. Маємо $h(0) = -2 < 0$ і $h(1) = e - 2 \approx 0{,}72 > 0$.
+                Неперервний графік мусить десь між ними перетнути вісь $x$. Ділимо навпіл: $h(0{,}5) \approx -0{,}85$, отже, нуль лежить на $[0{,}5;\,1]$, і так далі.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ГРАФІЧНИЙ СПОСІБ І БІСЕКЦІЯ</div>
+                <div class="b-text">
+                    <p><b>Графічно:</b> розв’язки рівняння $f(x) = g(x)$ — це абсциси точок перетину графіків. Ескіз показує їхню кількість і приблизне розташування.</p>
+                    <p><b>Зміна знака:</b> якщо $h$ неперервна на $[a;\,b]$ і $h(a) \cdot h(b) < 0$, то $h$ має на $(a;\,b)$ щонайменше один нуль.</p>
+                    <p><b>Бісекція</b> (метод поділу навпіл): обчисли середину $m = \tfrac{a + b}{2}$; залиш той підпроміжок, на якому знак змінюється; повтори. Після $n$ кроків проміжок має довжину $\tfrac{b - a}{2^n}$.</p>
+                    <p>Бісекція завжди працює, якщо знак змінюється, але повільно: приблизно три кроки на один десятковий знак.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Сліпа пляма:</b> у нуля кратності 2, як у $(x - 1)^2$, знак не змінюється. Бісекція його не знаходить.</p>
+            <p class="b-note"><b>Із CAS:</b> таблиця значень із малим кроком (обчислення списку) одразу показує зміну знака. Наприклад, між 1,6 і 1,7 вираз $x^3 - 2x - 1$ змінює знак із мінуса на плюс.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПОДІЛ ПРОМІЖКУ НАВПІЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Ділі проміжок навпіл крок за кроком. Таблиця показує, як швидко зменшується ширина.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ДВА КРОКИ</div>
+            <div class="b-text"><p>Поділи двічі навпіл для $h(x) = x^3 + x - 1$ на $[0;\,1]$.</p></div>
+            <div class="b-sol"><p>$h(0) = -1$, $h(1) = 1$. $h(0{,}5) = -0{,}375$: далі з $[0{,}5;\,1]$.</p>
+                <p>$h(0{,}75) \approx 0{,}17$: <span class="b-res">нуль на $[0{,}5;\,0{,}75]$</span>, насправді приблизно 0,682.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · СКІЛЬКИ КРОКІВ?</div>
+            <div class="b-text"><p>Початковий проміжок має довжину 1. Скільки кроків потрібно для точності 0,001?</p></div>
+            <div class="b-sol"><p>Потрібно $\tfrac{1}{2^n} < 0{,}001$, тобто $2^n > 1000$.</p>
+                <p>$2^9 = 512$, $2^{10} = 1024$: <span class="b-res">10 кроків</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи графічно: а) $x^2 = x + 2$ &nbsp; б) $x^2 = 2^x$ &nbsp; в) $\ln x = 2 - x$ (з точністю до десятих)</p></div>
+            <div class="b-sol"><p>а) $-1$ і $2$ &nbsp; б) $2$, $4$ і приблизно $-0{,}77$ &nbsp; в) приблизно $1{,}6$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>На якому проміжку довжиною 1 лежить розв’язок? а) $\cos x = x$ &nbsp; б) $\ln x = 2 - x$ &nbsp; в) $x^3 - 2x - 1 = 0$ (додатний розв’язок)</p></div>
+            <div class="b-sol"><p>а) $[0;\,1]$ &nbsp; б) $[1;\,2]$ &nbsp; в) $[1;\,2]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Виконай три кроки бісекції для $h(x) = e^x + x - 3$ на $[0;\,1]$. Запиши кінцевий проміжок.</p></div>
+            <div class="b-sol"><p>$h(0{,}5) < 0$ → $[0{,}5;\,1]$; $h(0{,}75) \approx -0{,}13$ → $[0{,}75;\,1]$; $h(0{,}875) \approx 0{,}27$ → $[0{,}75;\,0{,}875]$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Скільки кроків бісекції потрібно, щоб зменшити проміжок довжиною 1 до довжини, меншої за 0,01? А меншої за $10^{-6}$?</p></div>
+            <div class="b-sol"><p>7 кроків ($2^7 = 128$); 20 кроків ($2^{20} \approx 1{,}05$ мільйона).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Поясни, чому бісекція для $h(x) = \dfrac{1}{x}$ на $[-1;\,1]$ «знаходить» результат, хоча $h$ не має нулів.</p></div>
+            <div class="b-sol"><p>$h(-1) < 0 < h(1)$, але $h$ не неперервна в нулі (полюс). Умову «неперервна» порушено; метод прямує до полюса.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,125" data-ph="Довжина"><p class="b-q-text">$[2;\,3]$ тричі ділять навпіл. Якої довжини тоді проміжок?</p><div class="b-sol"><p>$\tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Кількість"><p class="b-q-text">Скільки розв’язків має рівняння $x^2 = 2^x$?</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Що потрібно бісекції на старті?</p><div class="b-mc"><button>похідна</button><button>неперервна функція зі зміною знака</button><button>початкове значення поблизу розв’язку</button></div><div class="b-sol"><p>$h(a) \cdot h(b) < 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Метод Ньютона" data-toc-k="2" data-toc-short="2 Ньютон">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Метод Ньютона</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Дотична до графіка $f(x) = x^2 - 2$ у точці $(2; 2)$ має кутовий коефіцієнт 4: $t(x) = 4x - 6$. Вона перетинає вісь $x$ при $1{,}5$.
+                Дотична в точці $(1{,}5; 0{,}25)$ перетинає вісь при $1{,}4167$, наступна — при $1{,}41422$. Після трьох кроків збігаються п’ять знаків числа $\sqrt{2} \approx 1{,}414\,21$.
+                Ідея: поблизу точки дотику дотична добре наближає графік, а її нуль легко обчислити.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОД НЬЮТОНА</div>
+                <div class="b-text">
+                    <p>Починаючи з початкового значення $x_0$: $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$</p>
+                    <p><b>Виведення:</b> дотична $t(x) = f(x_n) + f'(x_n)(x - x_n)$; розв’яжи $t(x) = 0$ відносно $x$.</p>
+                    <p><b>Перевага:</b> поблизу простого нуля кількість правильних знаків приблизно подвоюється з кожним кроком.</p>
+                    <p><b>Межі:</b> $f$ має бути диференційовною, при $f'(x_n) = 0$ метод зупиняється, невдале початкове значення веде до іншого нуля, у цикл або геть. Зупинка, коли $|x_{n+1} - x_n| < \varepsilon$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Герон:</b> для $f(x) = x^2 - a$ метод Ньютона перетворюється на прадавнє правило добування кореня $x_{n+1} = \tfrac{1}{2}\left(x_n + \tfrac{a}{x_n}\right)$.</p>
+            <p class="b-note"><b>У CAS:</b> задай послідовність рекурентно, наприклад $x_{n+1} = x_n - \dfrac{x_n^2 - 2}{2x_n}$ з $x_0 = 1$, і виведи список її членів.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МЕТОД НЬЮТОНА</div>
+        <p class="b-help" style="margin:0 0 12px">Пересувай початкове значення по осі $x$ і йди крок за кроком. Спробуй для $x^3 - 2x + 2$ початкове значення 0: що відбувається?</p>
+        <div data-widget="newton"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ДВА КРОКИ</div>
+            <div class="b-text"><p>Метод Ньютона для $f(x) = x^3 - x - 1$ з $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 1$. $x_1 = 1 - \dfrac{-1}{2} = 1{,}5$.</p>
+                <p>$x_2 = 1{,}5 - \dfrac{0{,}875}{5{,}75} \approx 1{,}348$; <span class="b-res">розв’язок приблизно 1,3247</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЦИКЛ</div>
+            <div class="b-text"><p>Метод Ньютона для $f(x) = x^3 - 2x + 2$ з $x_0 = 0$.</p></div>
+            <div class="b-sol"><p>$x_1 = 0 - \dfrac{2}{-2} = 1$, $x_2 = 1 - \dfrac{1}{1} = 0$, $x_3 = 1$, …</p>
+                <p><span class="b-res">Послідовність без кінця перескакує між 0 і 1</span>. З $x_0 = -2$ усе вдається: нуль приблизно $-1{,}77$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли два кроки методу Ньютона: а) $f(x) = x^2 - 2$, $x_0 = 1$ &nbsp; б) $f(x) = e^x + x - 3$, $x_0 = 1$</p></div>
+            <div class="b-sol"><p>а) $1{,}5$; $1{,}4167$ &nbsp; б) $0{,}807$; $0{,}7921$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли за Героном один крок для $\sqrt{10}$, починаючи з $x_0 = 3$, і порівняй із калькулятором.</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{2}\left(3 + \tfrac{10}{3}\right) = \tfrac{19}{6} \approx 3{,}1667$; $\sqrt{10} \approx 3{,}1623$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи $\cos x = x$ методом Ньютона з $x_0 = 1$ з точністю до чотирьох знаків після коми. Скільки кроків бісекції знадобилося б на $[0;\,1]$ для такої самої точності?</p></div>
+            <div class="b-sol"><p>$0{,}7504$; $0{,}7391$; $0{,}7391$: розв’язок $0{,}7391$ після трьох кроків. Бісекція: приблизно 14 кроків.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Чому метод Ньютона для $f(x) = x^2 - 4x + 5$ не працює за будь-якого початкового значення? Обґрунтуй також графічно.</p></div>
+            <div class="b-sol"><p>$f(x) = (x - 2)^2 + 1 > 0$: нулів немає. Послідовність безладно стрибає туди й назад; при $x_n = 2$ навіть $f'(x_n) = 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Оціни три шляхи для $x^3 + x - 1 = 0$: алгебраїчний, графічний, чисельний. Що дає кожен із них?</p></div>
+            <div class="b-sol"><p>Алгебраїчно формула хоч і є, але складна; графічно: один розв’язок приблизно 0,7; чисельно (метод Ньютона з 1): 0,75; 0,686; 0,6823 — з будь-якою точністю.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,5" data-ph="x₁ ="><p class="b-q-text">Метод Ньютона для $x^2 - 2$ з $x_0 = 1$: чому дорівнює $x_1$?</p><div class="b-sol"><p>1,5</p></div></div>
+        <div class="b-q" data-ans="0,75" data-tol="0.001" data-ph="x₁ ="><p class="b-q-text">Метод Ньютона для $\cos x - x$ з $x_0 = 1$: $x_1$ з точністю до сотих?</p><div class="b-sol"><p>0,75</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Коли метод Ньютона напевно зупиняється?</p><div class="b-mc"><button>коли $f(x_n) > 0$</button><button>після п’яти кроків</button><button>коли $f'(x_n) = 0$</button></div><div class="b-sol"><p>Горизонтальна дотична без нуля.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши як задачу про нулі функції й укажи початковий проміжок: а) $e^x = 3 - x$ &nbsp; б) $\ln x = 2 - x$ &nbsp; в) $\cos x = x$</p></div>
+            <div class="b-sol"><p>а) $e^x + x - 3$, $[0;\,1]$ &nbsp; б) $\ln x + x - 2$, $[1;\,2]$ &nbsp; в) $\cos x - x$, $[0;\,1]$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.4:</b> точки екстремуму функції $f(x) = x^4 - 3x^2 + x$ — це нулі $f'(x) = 4x^3 - 6x + 1$. Знайди їх методом Ньютона з точністю до трьох знаків після коми.</p></div>
+            <div class="b-sol"><p>Початкові значення з ескізу, напр. $-1{,}3$; $0{,}2$; $1{,}1$: нулі приблизно $-1{,}301$; $0{,}170$; $1{,}131$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Покажи: якщо $x_n$ лежить точно в нулі функції, то $x_{n+1} = x_n$. Що це означає для методу?</p></div>
+            <div class="b-sol"><p>$f(x_n) = 0$, тож нічого не віднімається. Нуль — нерухома точка: послідовність там зупиняється.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Для $f(x) = \sqrt[3]{x}$ метод Ньютона за будь-якого початкового значення $x_0 \neq 0$ «тікає». Обчисли $x_1$ у загальному вигляді й поясни.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac{1}{3}x^{-\frac{2}{3}}$, $x_1 = x_0 - \dfrac{x_0^{1/3}}{\frac{1}{3}x_0^{-2/3}} = x_0 - 3x_0 = -2x_0$. Відстань до нуля подвоюється з кожним кроком.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Хто винайшов метод Ньютона?" data-toc-k="Е" data-toc-short="Ньютон">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Хто винайшов метод Ньютона?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Ісаак Ньютон 1669 року описав у праці «De analysi» наближений метод розв’язування рівнянь, але надрукували її лише 1711 року. Уперше публічно його метод з’явився 1685 року в підручнику алгебри Джона Валліса.
+                Проте Ньютон рахував інакше, ніж ми: на кожному кроці він заново перетворював рівняння й не користувався похідними.</p>
+            <p>Джозеф Рафсон 1690 року зробив із цього формулу, яку можна застосовувати знову й знову, а Томас Сімпсон 1740 року описав метод за допомогою флюксій,
+                тобто похідної, — так, як ми знаємо його сьогодні. Тому історик науки Нік Коллерстром назвав приписування методу Ньютонові «стійким міфом».
+                А ідея для квадратних коренів ще набагато давніша: так рахував уже Герон Александрійський у I столітті.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> N. Kollerstrom, «Thomas Simpson and ‘Newton’s method of approximation’: an enduring myth», British Journal for the History of Science 25 (1992), с. 347–354.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ГРАФІЧНО</h4><p>Розв’язки = абсциси точок перетину; ескіз показує кількість і розташування.</p></div>
+        <div><p>$x^2 = 2^x$: три розв’язки</p></div></div>
+    <div class="b-rueck"><div><h4>ЗМІНА ЗНАКА</h4><p>Неперервна й $h(a) \cdot h(b) < 0$: між ними є нуль.</p></div>
+        <div><p>$e^x + x - 3$ на $[0;\,1]$</p></div></div>
+    <div class="b-rueck"><div><h4>БІСЕКЦІЯ</h4><p>Ділення навпіл; довжина після $n$ кроків $\tfrac{b - a}{2^n}$.</p></div>
+        <div><p>10 кроків: коротше за 0,001</p></div></div>
+    <div class="b-rueck"><div><h4>НЬЮТОН</h4><p>$x_{n+1} = x_n - \tfrac{f(x_n)}{f'(x_n)}$; швидко, але залежить від початкового значення.</p></div>
+        <div><p>$\sqrt{2}$: 1; 1,5; 1,4167; 1,41422</p></div></div>
+    <div class="b-rueck"><div><h4>ОЦІНЮВАННЯ</h4><p>Алгебраїчно — точно, графічно — огляд, чисельно — з будь-якою точністю.</p></div>
+        <div><p>Цикл для $x^3 - 2x + 2$ з 0</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="7" data-ph="Кроки"><p class="b-q-text">Скільки кроків бісекції роблять проміжок довжиною 1 коротшим за 0,01?</p><div class="b-sol"><p>$2^7 = 128$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-ph="x₁ ="><p class="b-q-text">Метод Ньютона для $x^3 - x - 1$ з $x_0 = 1$: $x_1$?</p><div class="b-sol"><p>1,5</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Яка умова потрібна методу Ньютона, але не бісекції?</p><div class="b-mc"><button>Диференційовність</button><button>Неперервність</button><button>Зміна знака</button></div><div class="b-sol"><p>Формула містить $f'$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="0,792" data-tol="0.001" data-ph="x ="><p class="b-q-text">Розв’яжи $e^x = 3 - x$ з точністю до тисячних.</p><div class="b-sol"><p>0,792</p></div></div>
+            <div class="b-q" data-ans="0,739" data-tol="0.001" data-ph="x ="><p class="b-q-text">Розв’яжи $\cos x = x$ з точністю до тисячних.</p><div class="b-sol"><p>0,739</p></div></div>
+            <div class="b-q" data-ans="1,325" data-tol="0.001" data-ph="x ="><p class="b-q-text">Розв’яжи $x^3 - x - 1 = 0$ з точністю до тисячних.</p><div class="b-sol"><p>1,325</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-bisektion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">БІСЕКЦІЯ</span><span class="b-lab-what">графічний спосіб, поділ проміжків навпіл, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-newton-verfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МЕТОД НЬЮТОНА</span><span class="b-lab-what">Дотичні, збіжність, невдачі, 20 вправ</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · блок за вибором 2 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-uk/numerik.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-uk/gy11.js"></script>
+</body>
+</html>

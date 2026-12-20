@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ 1.5 · Функції на замовлення | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Функції за заданими умовами, задачі на найбільше й найменше значення, регресія. Розділ 1.5 інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.5 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.5 · ТЕМАТИЧНИЙ БЛОК 1 · ГРУДЕНЬ · СІЧЕНЬ</p>
+            <h1>Функції на замовлення</h1>
+            <p class="b-hero-lead">Гірка має починатися й закінчуватися горизонтально, міст — перекидатися через річку елегантною дугою, коробка з невеликої кількості картону — вміщувати якомога більше.
+                Тепер ти перевертаєш запитання: замість того щоб досліджувати задану функцію, ти <b>будуєш</b> потрібну функцію за умовами,
+                шукаєш <b>оптимум</b> і знаходиш для результатів вимірювань найкращу модель за допомогою <b>регресії</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3/8-0.75*x^2+4"]' data-labels='["гірка"]' data-lat="[2.2]" data-x="-0.5,4.6" data-y="-0.6,4.8" data-pts="[[0,4],[4,0],[2,2]]" data-xl="x, м" data-yl="y, м" data-h="240" data-aria="Профіль гірки, горизонтальний угорі й унизу, з точкою перегину посередині"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>перекладати властивості графіка мовою <b>умов</b> і знаходити цілі раціональні функції за допомогою системи рівнянь</li>
+                <li>без калькулятора — до трьох невідомих, із CAS — і більше</li>
+                <li>розв’язувати <b>задачі на екстремум</b> із цільовою функцією, додатковою умовою й областю визначення</li>
+                <li>знаходити рівняння функцій за допомогою <b>регресії</b> й оцінювати якість моделі</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">Знайди $f'(2)$ для $f(x) = x^3$.</p><div class="b-sol"><p>$3 \cdot 4 = 12$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Розв’яжи систему $a + b = 2$, $2a + b = 3$. Чому дорівнює $a$?</p><div class="b-sol"><p>Віднімаємо: $a = 1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Що виконується в точці максимуму диференційовної функції?</p><div class="b-mc"><button>$f(x) = 0$</button><button>$f'(x) = 0$</button><button>$f''(x) = 0$</button></div><div class="b-sol"><p>Горизонтальна дотична.</p></div></div>
+            <div class="b-q" data-ans="25" data-ph="см²"><p class="b-q-text">Яку площу має квадрат із периметром 20 см?</p><div class="b-sol"><p>Сторона 5 см, площа 25 см²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ІДЕАЛЬНА ГІРКА</div>
+            <div class="b-text"><p>Гірка починається на висоті 4 м і закінчується на 4 м далі на землі; угорі й унизу вона має йти горизонтально, щоб з’їжджати без ривка.</p>
+                <ul><li>Чи вистачить параболи? Скільки у вас умов і скільки потрібно невідомих?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">НАЙБІЛЬША КОРОБКА</div>
+            <div class="b-text"><p>Із картону розміром 12 см × 12 см ви вирізаєте на кутах квадрати й загинаєте краї догори.</p>
+                <ul><li>Зробіть коробки з висотою бортика 1, 2, 3, 4 см і обчисліть об’єм. Яка з них найбільша?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВИМІРЮВАННЯ З ТЕНДЕНЦІЄЮ</div>
+            <div class="b-text"><p>Чашка кави охолоджується. Ви вимірюєте температуру кожні 5 хвилин.</p>
+                <ul><li>Який тип функції підходить: лінійна, квадратична, показникова? Як це розпізнати?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛІНІЯ ТРЕНДУ</span><span class="b-lab-what">найкраща пряма через точки вимірювань</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Функції за умовами" data-toc-k="1" data-toc-short="1 Умови">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Цілі раціональні функції за умовами</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Парабола має лише три невідомі, а гірка дає чотири умови: $f(0) = 4$, $f'(0) = 0$, $f(4) = 0$, $f'(4) = 0$.
+                Отже, потрібна функція третього степеня $f(x) = ax^3 + bx^2 + cx + d$. Перші дві умови одразу дають $d = 4$ і $c = 0$.
+                Із двох інших: $64a + 16b + 4 = 0$ і $48a + 8b = 0$, отже, $b = -6a$, $-32a + 4 = 0$: $a = \tfrac{1}{8}$, $b = -\tfrac{3}{4}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ФУНКЦІЇ ЗА УМОВАМИ</div>
+                <div class="b-text">
+                    <p>Ціла раціональна функція $n$-го степеня має $n + 1$ коефіцієнтів; потрібно $n + 1$ незалежних умов (у німецьких школах такі задачі називають Steckbriefaufgaben).</p>
+                    <p>Точка $P(x_0; y_0)$: $f(x_0) = y_0$ · екстремум при $x_0$: $f'(x_0) = 0$ · точка перегину при $x_0$: $f''(x_0) = 0$ · кутовий коефіцієнт $k$ при $x_0$: $f'(x_0) = k$ · дотик до осі $x$: $f(x_0) = 0$ і $f'(x_0) = 0$.</p>
+                    <p><b>Симетрія економить невідомі:</b> симетрія відносно початку координат — лише непарні степені; відносно осі $y$ — лише парні.</p>
+                    <p>Отриману систему лінійних рівнянь розв’язуєш методом Гаусса — Жордана (розділ 2), від чотирьох невідомих — за допомогою CAS. Наостанок перевір усі умови.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Без зламу:</b> два відрізки кривої переходять один в одний без зламу, якщо в точці стику збігаються значення функції й кутовий коефіцієнт.</p>
+            <p class="b-note"><b>Замало умов</b> дає цілу сім’ю функцій, забагато суперечливих — жодної.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ФУНКЦІЯ ЗА УМОВАМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери тип умов і тягни точки. Віджет складає систему рівнянь і показує розв’язок.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТРИ ТОЧКИ</div>
+            <div class="b-text"><p>Парабола проходить через $(1; 2)$, $(-1; 6)$ і $(2; 3)$.</p></div>
+            <div class="b-sol"><p>$a + b + c = 2$, $a - b + c = 6$, $4a + 2b + c = 3$. Перше мінус друге: $2b = -4$, $b = -2$.</p>
+                <p>$a + c = 4$ і $4a + c = 7$: $a = 1$, $c = 3$. <span class="b-res">$f(x) = x^2 - 2x + 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ІЗ СИМЕТРІЄЮ</div>
+            <div class="b-text"><p>Графік функції третього степеня симетричний відносно початку координат і має точку максимуму $H(1; 2)$.</p></div>
+            <div class="b-sol"><p>Шукаємо у вигляді $f(x) = ax^3 + cx$: $f(1) = a + c = 2$, $f'(1) = 3a + c = 0$.</p>
+                <p>$2a = -2$: <span class="b-res">$f(x) = -x^3 + 3x$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши рівняннями для $f(x) = ax^3 + bx^2 + cx + d$: а) Графік проходить через початок координат. б) При $x = 2$ є екстремум. в) $W(1; 3)$ — точка перегину.</p></div>
+            <div class="b-sol"><p>а) $d = 0$ &nbsp; б) $12a + 4b + c = 0$ &nbsp; в) $a + b + c + d = 3$ і $6a + 2b = 0$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди параболу, що проходить через $(0; 3)$, $(1; 0)$ і $(3; 0)$, а також параболу з вершиною $S(2; 1)$, що проходить через $(0; 5)$.</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 3$ і $(x - 2)^2 + 1 = x^2 - 4x + 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Арка мосту має проліт 40 м і висоту 10 м посередині. Знайди відповідну параболу. Яка висота арки на відстані 5 м від основи?</p></div>
+            <div class="b-sol"><p>$f(x) = -\tfrac{1}{40}x^2 + 10$ при $x \in [-20;\,20]$. При $x = 15$: $f(15) = 4{,}375$ м.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Функція третього степеня має нулі 0, 1 і 2, а її графік проходить через $(3; 6)$. Знайди її, шукаючи у вигляді добутку лінійних множників.</p></div>
+            <div class="b-sol"><p>$f(x) = a \cdot x(x - 1)(x - 2)$ з $6a = 6$: $f(x) = x(x - 1)(x - 2)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Графік функції четвертого степеня симетричний відносно осі $y$, має при $x = 1$ точку мінімуму з $f(1) = 0$ і перетинає вісь $y$ у точці 1. Знайди функцію й перевір умови за допомогою CAS.</p></div>
+            <div class="b-sol"><p>Шукаємо у вигляді $ax^4 + cx^2 + e$: $e = 1$, $a + c + 1 = 0$, $4a + 2c = 0$, отже, $c = -2a$, $-a + 1 = 0$: $f(x) = x^4 - 2x^2 + 1 = (x^2 - 1)^2$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,125" data-ph="a ="><p class="b-q-text">Який коефіцієнт $a$ має функція гірки?</p><div class="b-sol"><p>$a = \tfrac{1}{8}$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="Кількість"><p class="b-q-text">Скільки умов потрібно для функції третього степеня?</p><div class="b-sol"><p>4</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Яка умова відповідає словам «точка перегину при $x = 0$»?</p><div class="b-mc"><button>$f(0) = 0$</button><button>$f'(0) = 0$</button><button>$f''(0) = 0$</button></div><div class="b-sol"><p>Необхідна умова перегину.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Задачі на екстремум" data-toc-k="2" data-toc-short="2 Оптимум">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Задачі на екстремум</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Коробка з картону 12 см із висотою бортика $x$ має об’єм $V(x) = x(12 - 2x)^2$. Змістовно $0 < x < 6$.
+                Із $V'(x) = (12 - 2x)(12 - 6x) = 0$ в області визначення випливає $x = 2$. На кінцях $V = 0$, отже, $x = 2$ дає максимум:
+                $V(2) = 2 \cdot 8^2 = 128$ см³.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПЛАН РОЗВ’ЯЗУВАННЯ ЗАДАЧ НА ЕКСТРЕМУМ</div>
+                <div class="b-text">
+                    <p>1. Рисунок, познач змінні. 2. <b>Цільова функція</b>: величина, яка має набути найбільшого чи найменшого значення.</p>
+                    <p>3. <b>Додаткова умова</b>: пов’язує змінні, щоб цільова функція залежала лише від однієї з них.</p>
+                    <p>4. <b>Область визначення</b> — із змісту задачі. 5. Екстремум за $f' = 0$ і достатньою умовою, порівняй <b>значення на кінцях</b>.</p>
+                    <p>6. Відповідь: усі шукані величини з одиницями.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Типові результати:</b> за сталого периметра найбільшу площу має квадрат, за сталої суми ребер найбільший об’єм має куб. Симетричні розв’язки часто оптимальні.</p>
+            <p class="b-note"><b>Із CAS</b> можна побудувати графік цільової функції й прочитати максимум. Обґрунтувати його все одно треба.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ОПТИМІЗАЦІЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Коробка, банка чи паркан: змінюй змінну й спостерігай за цільовою функцією. Де оптимум і що каже $f' = 0$?</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ПАРКАН БІЛЯ СТІНИ</div>
+            <div class="b-text"><p>40 м паркану мають огородити біля стіни прямокутну клумбу (паркан із трьох боків). Якою найбільшою може бути її площа?</p></div>
+            <div class="b-sol"><p>Додаткова умова $x + 2y = 40$, цільова функція $A(y) = (40 - 2y)\,y$ при $0 < y < 20$ (площу тут, як у віджеті, позначено $A$).</p>
+                <p>$A'(y) = 40 - 4y = 0 \Rightarrow y = 10$, $x = 20$: <span class="b-res">$A = 200$ м²</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПРЯМОКУТНИК ПІД ПАРАБОЛОЮ</div>
+            <div class="b-text"><p>Під графіком $f(x) = 9 - x^2$ лежить прямокутник із вершинами $(\pm u; 0)$ і $(\pm u; f(u))$. Коли його площа найбільша?</p></div>
+            <div class="b-sol"><p>$S(u) = 2u(9 - u^2) = 18u - 2u^3$, $S'(u) = 18 - 6u^2 = 0 \Rightarrow u = \sqrt{3}$.</p>
+                <p><span class="b-res">$S = 12\sqrt{3} \approx 20{,}8$</span> квадратних одиниць; $S''(u) = -12u < 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Сума двох додатних чисел дорівнює 10. Яким найбільшим може бути їхній добуток? Два числа відрізняються на 8: яким найменшим може бути їхній добуток?</p></div>
+            <div class="b-sol"><p>25 (при 5 і 5); $-16$ (при $-4$ і $4$)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Прибуток описує функція $G(x) = -2x^2 + 120x - 1000$. За якої кількості він найбільший?</p></div>
+            <div class="b-sol"><p>$G'(x) = -4x + 120 = 0$: 30 штук, $G(30) = 800$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Із листа металу завширшки 30 см згинають ринву з прямокутним перерізом. Якої висоти мають бути бортики, щоб стікало якомога більше води?</p></div>
+            <div class="b-sol"><p>$S(x) = x(30 - 2x)$, максимум при $x = 7{,}5$ см, $S = 112{,}5$ см².</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Прямокутний паралелепіпед із квадратною основою має суму довжин усіх ребер 48 см. Знайди найбільший об’єм.</p></div>
+            <div class="b-sol"><p>$8a + 4h = 48$, $V(a) = a^2(12 - 2a)$, $V'(a) = 24a - 6a^2 = 0$: $a = 4$, $h = 4$, $V = 64$ см³.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Банка має вміщувати 1 літр. За якого радіуса на неї піде найменше жерсті? Покажи, що тоді висота дорівнює діаметру.</p></div>
+            <div class="b-hint"><p>$h = \dfrac{1000}{\pi r^2}$, площа поверхні $S(r) = 2\pi r^2 + \dfrac{2000}{r}$.</p></div>
+            <div class="b-sol"><p>$S'(r) = 4\pi r - \dfrac{2000}{r^2} = 0 \Rightarrow r^3 = \dfrac{500}{\pi}$, $r \approx 5{,}42$ см. Тоді $h = \dfrac{1000}{\pi r^2} = 2r$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="128" data-ph="см³"><p class="b-q-text">Найбільший об’єм коробки з картону 12 см?</p><div class="b-sol"><p>128 см³</p></div></div>
+        <div class="b-q" data-ans="200" data-ph="м²"><p class="b-q-text">Найбільша площа клумби з 40 м паркану біля стіни?</p><div class="b-sol"><p>200 м²</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Навіщо перевіряють значення на кінцях?</p><div class="b-mc"><button>бо там $f' = 0$</button><button>бо глобальний екстремум може бути на кінці</button><button>бо там цільову функцію не визначено</button></div><div class="b-sol"><p>$f' = 0$ знаходить лише локальні екстремуми всередині.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Регресія" data-toc-k="3" data-toc-short="3 Регресія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">З CAS · 4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Рівняння функцій за допомогою регресії</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Справжні результати вимірювань ніколи не лежать точно на кривій. Замість того щоб силоміць шукати функцію, яка проходить через усі точки, шукають функцію вибраного типу,
+                яка <b>загалом найкраще</b> підходить. CAS робить це <b>методом найменших квадратів</b>: він добирає параметри так, щоб сума квадратів відхилень
+                (залишків) була якомога меншою. Але тип функції ти маєш вибрати й обґрунтувати сам.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · РЕГРЕСІЯ</div>
+                <div class="b-text">
+                    <p><b>Вибір типу:</b> однакові різниці → лінійна · однакові різниці різниць → квадратична · однакові частки → показникова · періодичність → синус · наближення до границі → обмежене зростання.</p>
+                    <p><b>Залишок</b> (нім. Residuum): виміряне значення мінус значення моделі. Регресія робить суму квадратів залишків найменшою.</p>
+                    <p><b>Коефіцієнт детермінації</b> $r^2$ між 0 і 1: що ближче до 1, то краще модель описує дані.</p>
+                    <p><b>Межі:</b> модель справджується лише в межах даних; прогнози далеко за ними (екстраполяція) ризиковані.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Надмірна підгонка:</b> через 5 точок завжди проходить графік функції четвертого степеня. Але він повторює кожне коливання вимірювань і дико хитається між ними. Добра модель показує тенденцію.</p>
+            <p class="b-note"><b>Із CAS:</b> введи результати вимірювань у два списки, вибери тип регресії, прочитай рівняння й $r^2$, побудуй модель разом із точками.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · РЕГРЕСІЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери лінійну, квадратичну або показникову регресію й тягни точки вимірювань. Як змінюються рівняння і якість?</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · РОЗПІЗНАЙ ТИП</div>
+            <div class="b-text"><p>Чисельність популяції в послідовні роки становить 200, 240, 288. Яка модель підходить?</p></div>
+            <div class="b-sol"><p>$\dfrac{240}{200} = \dfrac{288}{240} = 1{,}2$: однакові частки, отже, показникова.</p>
+                <p><span class="b-res">$N(t) = 200 \cdot 1{,}2^t$</span>, зростання на 20 % за рік.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ОХОЛОДЖЕННЯ</div>
+            <div class="b-text"><p>Кава в кімнаті з температурою 20 °C: який тип моделі підходить і чому просто $a \cdot e^{-kt}$ — неправильно?</p></div>
+            <div class="b-sol"><p>Температура наближається до 20 °C, а не до 0 °C. Отже, $T(t) = 20 + a \cdot e^{-kt}$.</p>
+                <p><span class="b-res">Регресія для значень $T - 20$</span>, а потім знову додати 20.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Яка функція підходить точно? а) $(1; 3)$, $(2; 5)$, $(3; 7)$ &nbsp; б) $(0; 2)$, $(1; 6)$, $(2; 18)$ &nbsp; в) $(0; 1)$, $(1; 2)$, $(2; 5)$, $(3; 10)$</p></div>
+            <div class="b-sol"><p>а) $y = 2x + 1$ &nbsp; б) $y = 2 \cdot 3^x$ &nbsp; в) $y = x^2 + 1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Регресія дає $y = 1{,}5x + 2$ з $r^2 = 0{,}98$. Що модель прогнозує для $x = 10$? Що означає $r^2$?</p></div>
+            <div class="b-sol"><p>17; дані лежать дуже близько до прямої.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розпад описує функція $N(t) = 100 \cdot 0{,}5^{\frac{t}{8}}$ ($t$ у днях). Знайди період напіврозпаду й $N(24)$.</p></div>
+            <div class="b-sol"><p>8 днів; $N(24) = 100 \cdot 0{,}5^3 = 12{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Дитина від 2 до 10 років росте майже лінійно — на 6 см за рік. Чому ця модель непридатна для зросту в 40 років?</p></div>
+            <div class="b-sol"><p>Екстраполяція: ріст припиняється. Лінійна модель прогнозує понад 2,5 м.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Результати вимірювань: $t$ у хв: 0, 5, 10, 15, 20; $T$ у °C: 85, 62, 46, 36, 29. Знайди за допомогою CAS модель $T(t) = 20 + a \cdot e^{-kt}$ і оціни, коли кава матиме 25 °C.</p></div>
+            <div class="b-hint"><p>Показникова регресія для значень $T - 20$: 65, 42, 26, 16, 9.</p></div>
+            <div class="b-sol"><p>Приблизно $T(t) \approx 20 + 65e^{-0{,}1t}$. $65e^{-0{,}1t} = 5$ дає $t \approx 26$ хвилин.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="48" data-ph="y ="><p class="b-q-text">Яке значення дає $y = 3 \cdot 2^x$ при $x = 4$?</p><div class="b-sol"><p>48</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="%"><p class="b-q-text">На скільки відсотків за рік зростає чисельність 200, 240, 288?</p><div class="b-sol"><p>20 %</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Що таке залишок?</p><div class="b-mc"><button>виміряне значення мінус значення моделі</button><button>початкове значення моделі</button><button>кутовий коефіцієнт прямої регресії</button></div><div class="b-sol"><p>Відхилення в одній точці.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = ax^2 + bx + c$ задовольняє $f(0) = 2$, $f'(0) = 3$ і $f(1) = 4$. Знайди $f$.</p></div>
+            <div class="b-sol"><p>$c = 2$, $b = 3$, $a + 5 = 4$: $f(x) = -x^2 + 3x + 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.4:</b> покажи, що функція гірки $f(x) = \tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$ найкрутіша при $x = 2$. Яка там крутизна гірки?</p></div>
+            <div class="b-sol"><p>$f''(x) = \tfrac{3}{4}x - \tfrac{3}{2} = 0$ при $x = 2$; $f'(2) = 1{,}5 - 3 = -1{,}5$: ухил 150 %, приблизно 56°.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За ціни $p(x) = 100 - 2x$ € за штуку продають $x$ штук. За якої кількості виручка найбільша?</p></div>
+            <div class="b-sol"><p>$E(x) = x(100 - 2x)$, максимум при $x = 25$, $E = 1250$ €.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Дві дороги, $y = 0$ при $x \leq 0$ і $y = x - 4$ при $x \geq 4$, треба сполучити між $x = 0$ і $x = 4$ без зламу параболою. Знайди її.</p></div>
+            <div class="b-sol"><p>$f(0) = 0$, $f'(0) = 0$, $f(4) = 0$, $f'(4) = 1$: чотири умови, параболи не вистачає. З $ax^3 + bx^2$: $64a + 16b = 0$, $48a + 8b = 1$: $a = \tfrac{1}{16}$, $b = -\tfrac{1}{4}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Гаусс знову знаходить планету" data-toc-k="Е" data-toc-short="Церера">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">АСТРОНОМІЯ Й ІСТОРІЯ</span></div>
+    <h2>Гаусс знову знаходить планету</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1 січня 1801 року астроном Джузеппе П’яцці в Палермо відкрив нове небесне тіло — карликову планету Цереру. Він зміг стежити за нею близько 40 днів,
+                а потім Церера зникла в сяйві Сонця. За небагатьма неточними спостереженнями 24-річний Карл Фрідріх Гаусс обчислив орбіту так точно,
+                що наприкінці 1801 року Цереру знайшли майже точно там, де він передбачив.</p>
+            <p>Одним із його інструментів був <b>метод найменших квадратів</b>: вибрати орбіту так, щоб сума квадратів відхилень від вимірювань була найменшою.
+                Проте першим 1805 року його опублікував Адрієн-Марі Лежандр у Парижі. Гаусс описав метод 1809 року й написав, що користується ним ще з 1795 року. Так виникла суперечка про першість.
+                Кожна регресія в CAS досі ґрунтується на цій ідеї.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> A.-M. Legendre, «Nouvelles méthodes pour la détermination des orbites des comètes», Paris 1805, додаток. C. F. Gauß, «Theoria motus corporum coelestium», Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>УМОВИ</h4><p>Точка → $f$, екстремум → $f' = 0$, точка перегину → $f'' = 0$; для степеня $n$ потрібно $n + 1$ умов.</p></div>
+        <div><p>Гірка: $\tfrac{1}{8}x^3 - \tfrac{3}{4}x^2 + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>СИМЕТРІЯ</h4><p>Відносно початку координат: лише непарні степені; відносно осі $y$: лише парні.</p></div>
+        <div><p>$H(1; 2)$: $-x^3 + 3x$</p></div></div>
+    <div class="b-rueck"><div><h4>ЗАДАЧІ НА ЕКСТРЕМУМ</h4><p>Цільова функція, додаткова умова, область визначення, $f' = 0$, кінці проміжку.</p></div>
+        <div><p>Коробка: $x = 2$, $V = 128$ см³</p></div></div>
+    <div class="b-rueck"><div><h4>РЕГРЕСІЯ</h4><p>Обґрунтовано вибери тип, найменші квадрати, витлумач $r^2$.</p></div>
+        <div><p>200, 240, 288: $200 \cdot 1{,}2^t$</p></div></div>
+    <div class="b-rueck"><div><h4>МЕЖІ</h4><p>Моделі справджуються лише в межах даних; без надмірної підгонки.</p></div>
+        <div><p>Ріст дитини</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="-2" data-ph="b ="><p class="b-q-text">Парабола через $(1; 2)$, $(-1; 6)$, $(2; 3)$: чому дорівнює $b$?</p><div class="b-sol"><p>$f(x) = x^2 - 2x + 3$</p></div></div>
+            <div class="b-q" data-ans="81" data-ph="см²"><p class="b-q-text">Найбільша площа прямокутника з периметром 36 см?</p><div class="b-sol"><p>Квадрат зі стороною 9 см</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Який вигляд функції відповідає умові «симетрія відносно початку координат, третій степінь»?</p><div class="b-mc"><button>$ax^3 + bx^2$</button><button>$ax^3 + d$</button><button>$ax^3 + cx$</button></div><div class="b-sol"><p>Лише непарні степені.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="5,42" data-tol="0.01" data-ph="см"><p class="b-q-text">Радіус однолітрової банки, на яку йде найменше жерсті (з точністю до сотих)?</p><div class="b-sol"><p>$\sqrt[3]{\tfrac{500}{\pi}} \approx 5{,}42$</p></div></div>
+            <div class="b-q" data-ans="12,5" data-tol="0.01" data-ph="N(24)"><p class="b-q-text">$N(t) = 100 \cdot 0{,}5^{t/8}$: чому дорівнює $N(24)$?</p><div class="b-sol"><p>12,5</p></div></div>
+            <div class="b-q" data-ans="1250" data-ph="€"><p class="b-q-text">Найбільша виручка при $p(x) = 100 - 2x$?</p><div class="b-sol"><p>1250 €</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ФУНКЦІЇ ЗА УМОВАМИ</span><span class="b-lab-what">Переклад умов, системи рівнянь, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-extremwertprobleme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЗАДАЧІ НА ЕКСТРЕМУМ</span><span class="b-lab-what">Цільова функція й додаткова умова, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">РЕГРЕСІЯ</span><span class="b-lab-what">Тип моделі, якість, межі, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ka1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОНТРОЛЬНА РОБОТА 11/I</span><span class="b-lab-what">Диференціальне числення й матриці впереміш, 20 вправ</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>

@@ -927,3 +927,66 @@ Book uk-12 (GY 10, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6 a
 | Ratenkauf, Monatsrate | купівля в розстрочку, щомісячний внесок |
 | Inflation | інфляція |
 | Zahlbereichserweiterung | розширення числової множини |
+
+## uk-20 mathegy11-uk
+
+Book uk-20 (GY 11, Grundkurs, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6, uk-11 and uk-12 above; the upper-school
+tone of the brief (calmer, still «ти»). What Gymnasium 11 added:
+
+- **Start page:** GY 11 ≈ 11 клас, but the Abitur needs a 12th year; Grundkurs = базовий курс, Leistungskurs = поглиблений курс (both German
+  words named once), Abitur explained once («випускні іспити … приблизно як атестат і НМТ в Україні разом»); CAS = система комп’ютерної
+  алгебри; chips «12 РОЗДІЛІВ», «108 ГОДИН + БЛОК ЗА ВИБОРОМ»; the Wahlbereich 2 is «В» (wb2), kicker «БЛОК ЗА ВИБОРОМ 2».
+- **Limits (lb1-1):** Grenzwert = границя, links-/rechtsseitig = лівостороння / правостороння, Grenzwertsätze = теореми про границі,
+  stetig = неперервна, Unstetigkeitsstelle = точка розриву. Because GY 11 tells the kinds apart: Sprungstelle = стрибок, **Polstelle = полюс**
+  (not «точка розриву» as in grades 9–10, where it is the only kind), Lücke / Loch = «дірка», виколота точка, hebbare Lücke = усувний розрив
+  (the German words named once in the Merke). funktionen.js keeps its word 'Polstelle' = «Точка розриву»; the bruchfunktion button gets
+  «Полюс» by a rule in analysis.js (see the comment there). waagerechte / senkrechte / schiefe Asymptote = горизонтальна / вертикальна / похила.
+- **Derivative (lb1-2, lb1-3):** Differenzenquotient = різницеве відношення, Differentialquotient = похідна в точці (границя різницевого
+  відношення; both German words named once), mittlere / lokale Änderungsrate = середня / миттєва швидкість зміни, Anstieg / Steigung =
+  кутовий коефіцієнт (slope $k$, German $m$ kept only where a widget writes $m_t$, $m_n$, $m$), Ableitungsfunktion = похідна функція,
+  h-Methode = метод h, differenzierbar = диференційовна, Knick = злам. Potenz-/Faktor-/Summen-/Produktregel = правило для степеня /
+  сталого множника / суми / добутку, Kettenregel = похідна складеної функції (правило для складеної функції; «nachdifferenzieren» named once),
+  innere / äußere Funktion = внутрішня / зовнішня, Quotientenregel = правило для частки, Normale = нормаль, Berührpunkt = точка дотику.
+- **Curves (lb1-4):** Hoch-/Tief-/Wende-/Sattelpunkt = точка максимуму / мінімуму / перегину, сідлова точка; the **letters H, T, W stay** (the
+  widgets draw them; named once in lb1-4 as the German initials). links-/rechtsgekrümmt = опукла вниз / вгору, notwendige / hinreichende
+  Bedingung = необхідна / достатня умова, Vielfachheit = кратність («нуль кратності 2»), achsen-/punktsymmetrisch = симетрія відносно осі $y$ /
+  початку координат; $D(f)$, $E(f)$ in the text (the widget's $D$ stays). Stückkosten = витрати на один виріб, Gewinnschwelle = поріг
+  рентабельності, Gewinngrenze = межа прибутковості.
+- **Functions made to measure (lb1-5):** Steckbriefaufgabe = функція за умовами (German word named once), Ansatz = «шукаємо у вигляді»,
+  Extremwertproblem = задача на екстремум, Zielfunktion = цільова функція, Nebenbedingung = додаткова умова (as uk-11), Residuum = залишок,
+  Bestimmtheitsmaß = коефіцієнт детермінації, Methode der kleinsten Quadrate = метод найменших квадратів, Überanpassung = надмірна підгонка.
+  Areas are $S$ (the tin's surface too: the optimieren widget's $O$ becomes $S$ by a rule); the pen at the wall keeps the widget's $A$
+  (funktionen.js: 'A in m²' = 'A, м²', as uk-11 decided for the Pferch; said once in Example 3).
+- **Matrices (lb2):** Typ $(m,n)$ = розмір $m \times n$ (German named once; the matrixprodukt widget writes $2 \times 3$ by rules),
+  verkettet = узгоджені, Koeffizientenmatrix / erweiterte Matrix = матриця коефіцієнтів / розширена матриця, Einheitsmatrix = одинична матриця $E$,
+  Zeilenumformung = перетворення рядків (rows I, II, III as the gauss widget), Stufenform = східчастий вигляд, Pivot = ведучий елемент,
+  Gauß-Jordan-Verfahren = метод Гаусса — Жордана, Drehmatrix = матриця повороту, Verflechtung = виробничий ланцюг.
+- **Numerics (wb2):** Bisektion = метод бісекції (поділу навпіл), Newton-Verfahren = метод Ньютона, Startwert = початкове значення,
+  Fixpunkt = нерухома точка, Heron-Verfahren = правило Герона.
+- **Vectors, lines, planes (lb3-1 … lb3-3):** points and row vectors with semicolons $A(1; 2; 3)$, $(3;\,-2;\,2)$; columns stay. Ortsvektor =
+  радіус-вектор, Verbindungsvektor = вектор $\overrightarrow{AB}$ («кінець мінус початок»), Betrag = довжина (модуль), Gegenvektor =
+  протилежний вектор, Nullvektor $\vec{o}$ (Ukrainian $\vec{0}$ named once), Linearkombination, kollinear, komplanar = лінійна комбінація,
+  колінеарні, компланарні; Teilungspunkt = точка поділу, Schwerpunkt = центр мас. Stützvektor = опорний вектор, Richtungsvektor =
+  напрямний вектор, Spannvektoren = напрямні вектори площини, Parameterform = параметричне рівняння (the Ukrainian coordinate-wise habit
+  named once in lb3-2), Punktprobe = перевірка точки, Spurpunkt = слід прямої / точка перетину з віссю ($S_{xy}$, $S_x$ stay),
+  identisch / parallel / schneidend / windschief = збігаються / паралельні / перетинаються / мимобіжні, Koordinatenform = координатна форма
+  (Ukrainian «загальне рівняння $Ax + By + Cz + D = 0$» named once), Achsenabschnittsform = рівняння у відрізках, Durchstoßpunkt = точка
+  перетину прямої з площиною, Normalenvektor = вектор нормалі. The scalar product is written $\cdot$ (a rule turns the widgets' $\circ$).
+- **Stochastics (lb4-1, lb4-2):** Pfadregeln = правила для гілок (1-ше / 2-ге правило, as uk-12), Pfad = шлях, Urnenmodell = модель урни,
+  Vierfeldertafel = таблиця 2 × 2 (German named once), stochastisch unabhängig = незалежні, unvereinbar = несумісні; events from Ukrainian
+  words in $\text{…}$ ($\text{С}$ спорт, $\text{М}$ музика); Bernoulli-Kette = схема Бернуллі, Treffer / Niete = успіх / невдача (У/Н),
+  Fakultät = факторіал, $\binom{n}{k}$ = $C_n^k$ (text and the binomial / pascal widgets by rules; «n über k» named once), kumuliert =
+  накопичена ймовірність, $M(X)$, $D(X)$, $\sigma$ (German $E(X)$, $V(X)$ named once; the zufallsgroesse rule $E(X) \to M(X)$ is repeated in
+  stochastik.js because this book does not load spiele.js), σ-Umgebung = σ-окіл, Galtonbrett = дошка Гальтона.
+
+| German | Ukrainian |
+|---|---|
+| Sättigungsgrenze, beschränktes Wachstum | межа насичення, обмежене зростання |
+| Treppenfunktion, Parktarif | східчаста функція, тариф паркування |
+| Fluxionsrechnung, Prioritätsstreit | метод флюксій, суперечка про першість |
+| höhere Ableitungen, Fallbeschleunigung | похідні вищих порядків, прискорення вільного падіння |
+| Rutsche, Brückenbogen, Regenrinne | гірка, арка мосту, ринва |
+| Ausschuss (Gremium), Linkshänder | комісія, шульга |
+| Halbkreisflugregel, Flugfläche, Flugsicherung | правило півкіл, ешелон польоту, диспетчери (служба руху) |
+| Ray Casting | кидання променів (ray casting) |
+| Überbuchung, Keimwahrscheinlichkeit | перепродаж квитків, схожість насіння |
