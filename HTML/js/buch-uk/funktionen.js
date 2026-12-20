@@ -57,6 +57,10 @@ window.BuchUK && BuchUK.add('funktionen', {
         'ja, Periode $2\\pi$': 'так, період $2\\pi$', '$x = -2$ und $x = 2$': '$x = -2$ і $x = 2$', '$x = 0$ (doppelt)': '$x = 0$ (подвійний)',
         'Nullstellen': 'Нулі функції', 'Periodisch?': 'Періодична?', 'Alle aufdecken': 'Відкрити все', 'nein': 'ні',
         'aufdecken': 'відкрити',
+        // regression (Regressionsgerade = пряма регресії, Messreihe = ряд вимірювань; 'linear', 'quadratisch', 'exponentiell', 'Modell' are engine words)
+        'Kerze': 'Свічка', 'Brenndauer in h': 'Час горіння, год', 'Länge in cm': 'Довжина, см', 'Bremsweg': 'Гальмівний шлях', 'Tempo in km/h': 'Швидкість, км/год',
+        'Bremsweg in m': 'Гальмівний шлях, м', 'Abkühlen': 'Охолодження', 'Zeit in min': 'Час, хв', 'ΔT in °C': 'ΔT, °C', 'Weltbevölkerung': 'Населення Землі',
+        'Jahr': 'Рік', 'Mrd. Menschen': 'млрд людей', 'Messreihe': 'Ряд вимірювань',
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
@@ -106,6 +110,15 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['Kurve mit verschiebbarer senkrechter Gerade', 'Крива з вертикальною прямою, яку можна пересувати'],
         ['Entscheide mit den Knöpfen. Danach siehst du Definitions- und Wertebereich.', 'Виріши за допомогою кнопок. Потім ти побачиш область визначення й множину значень.'],
         ['Graph der gewählten Funktion', 'Графік вибраної функції'],
+        // regression (the unit rule of gy8 has already written "45 хв" when gy8 is loaded: both keys)
+        ['Wann ist die Kerze abgebrannt?', 'Коли свічка догорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
+        ['Temperaturunterschied nach 45 min?', 'Різниця температур через 45 хв?'], ['Temperaturunterschied nach 45 хв?', 'Різниця температур через 45 хв?'],
+        ['Prognose für 2050?', 'Прогноз на 2050 рік?'], ['Messpunkte und Regressionskurve', 'Точки вимірювань і крива регресії'],
+        ['Messpunkte lassen sich verschieben', 'Точки вимірювань можна пересувати'],
+        ['Für ein exponentielles Modell müssen die Werte positiv sein.', 'Для показникової моделі значення мають бути додатними.'],
+        ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — роки від 1950'],
+        ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(підходить дуже добре)'], ['(passt gut)', '(підходить добре)'],
+        ['(passt mäßig)', '(підходить посередньо)'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
