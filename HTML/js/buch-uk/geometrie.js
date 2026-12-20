@@ -35,6 +35,14 @@ window.BuchUK && BuchUK.add('geometrie', {
         'Quadratische Pyramide': 'Чотирикутна піраміда', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Höhe $h$': 'Висота $h$', 'Radius $r$': 'Радіус $r$',
         'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'Об’ємний рисунок правильної чотирикутної піраміди з допоміжним трикутником',
         'Kreiskegel im Schrägbild mit Hilfsdreieck': 'Об’ємний рисунок конуса з допоміжним трикутником',
+        // goldenerschnitt (Goldener Schnitt = золотий переріз, Pentagramm = пентаграма)
+        'Strecke teilen': 'Поділ відрізка', 'Goldenes Rechteck': 'Золотий прямокутник', 'Pentagramm': 'Пентаграма', 'Ansicht': 'Вигляд',
+        'Golden teilen': 'Золотий поділ', 'Quadrate abschneiden': 'Відрізати квадрати', 'Seite': 'Сторона',
+        'Strecke AB mit Teilungspunkt T': 'Відрізок AB з точкою поділу T', 'Goldenes Rechteck, in Quadrate zerlegt, mit Spirale': 'Золотий прямокутник, розбитий на квадрати, зі спіраллю',
+        'Regelmäßiges Fünfeck mit Pentagramm': 'Правильний п’ятикутник із пентаграмою',
+        'Ganzes : größerer Teil': 'увесь : більша частина', 'größerer : kleinerer Teil': 'більша : менша частина',
+        'größerer Teil': 'більша частина', 'kleinerer Teil': 'менша частина',
+        'Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.': 'Тягни точку $T$, доки обидва відношення не стануть рівними.',
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
@@ -67,6 +75,14 @@ window.BuchUK && BuchUK.add('geometrie', {
         ['$O = G + M \\approx ', '$S_\\text{повн} = S_\\text{осн} + S_\\text{біч} \\approx '], ['$V = \\tfrac13\\,G\\,h \\approx ', '$V = \\tfrac13\\,S_\\text{осн}\\,h \\approx '],
         ['$G = \\pi r^2 \\approx ', '$S_\\text{осн} = \\pi r^2 \\approx '], ['$M = \\pi r s \\approx ', '$S_\\text{біч} = \\pi r s \\approx '],
         ['$O = \\pi r^2 + \\pi r s \\approx ', '$S_\\text{повн} = \\pi r^2 + \\pi r s \\approx '],
+        // goldenerschnitt
+        ['$\\overline{AB} = 10$ · größerer Teil $', '$AB = 10$ · більша частина $'], ['$ · kleinerer Teil $', '$ · менша частина $'],
+        ['$\\tfrac{\\text{Ganzes}}{\\text{größerer Teil}} \\approx ', '$\\tfrac{\\text{увесь}}{\\text{більша частина}} \\approx '],
+        ['$ &nbsp; $\\tfrac{\\text{größerer Teil}}{\\text{kleinerer Teil}} \\approx ', '$ &nbsp; $\\tfrac{\\text{більша частина}}{\\text{менша частина}} \\approx '],
+        ['Beide Verhältnisse sind gleich: goldener Schnitt, $', 'Обидва відношення рівні: золотий переріз, $'],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ і діагональ $d$ правильного п’ятикутника: $'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'Кожну діагональ інша діагональ ділить у золотому перерізі: '],
+        [' $= \\Phi$, und der größere Teil ist genau so lang wie die Seite.', ' $= \\Phi$, а більша частина має таку саму довжину, як сторона.'],
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:
@@ -88,6 +104,11 @@ window.BuchUK && BuchUK.add('geometrie', {
         [/(\d) (mm|cm|dm|km|m|ml|l|kg)([²³]?)(?![A-Za-zÄÖÜäöüß²³/])/g, (m, d, u, p) => d + ' ' + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м', 'ml': 'мл', 'l': 'л', 'kg': 'кг' })[u] + p],
         [/\\text\{(\\?,? ?)(mm|cm|dm|km|m|ml|l|kg|g|t|km\/h|m\/s)\}/g, (m, s, u) => '\\text{' + s + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м',
             'ml': 'мл', 'l': 'л', 'kg': 'кг', 'g': 'г', 't': 'т', 'km/h': 'км/год', 'm/s': 'м/с' })[u] + '}'],
+        // goldenerschnitt: the golden rectangle and the number of cuts with the Ukrainian plural
+        [/Seiten \$([^$]*) : 1\$\. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor \$\\Phi\$ verkleinert\./,
+            (m, x) => 'Сторони $' + x + ' : 1$. Якщо відрізати квадрат на короткій стороні, знову залишиться золотий прямокутник, зменшений у $\\Phi$ разів.'],
+        [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch (\$[^$]*\$) so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./,
+            (m, n, v) => 'Після ' + n + ' ' + BuchUK.plural(n, 'розрізу', 'розрізів', 'розрізів') + ' довга сторона становить лише ' + v + ' початкової. Чверті кіл утворюють <b>золоту спіраль</b>.'],
         // book uk-6 mathe10-uk:
         // book uk-7 mathegy5-uk:
         // book uk-8 mathegy6-uk:

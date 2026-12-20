@@ -58,6 +58,11 @@ window.BuchUK && BuchUK.add('os9', {
         // calls it, lb3-2 says once that the usual b² - 4ac is 4D)
         'Drei Parabeln mit zwei, einer und keiner Nullstelle': 'Три параболи: із двома нулями, з одним нулем і без нулів',
         'Parabel y = x² + p x + q mit ihren Nullstellen': 'Парабола y = x² + p x + q та її нулі',
+        // fibonaccios9 (Quotient = частка)
+        'Anzahl der Fibonacci-Zahlen $n$': 'Кількість чисел Фібоначчі $n$', 'Quotient': 'Частка', 'Wert': 'Значення',
+        'Quotienten benachbarter Fibonacci-Zahlen nähern sich der Zahl 1,618': 'Частки сусідніх чисел Фібоначчі наближаються до числа 1,618',
+        'Jede Zahl ist die Summe der beiden davor. Die Quotienten springen abwechselnd über und unter die grüne Linie $\\Phi \\approx 1{,}618$ und kommen ihr immer näher.':
+            'Кожне число — сума двох попередніх. Частки по черзі стрибають то вище, то нижче за зелену лінію $\\Phi \\approx 1{,}618$ і підходять до неї дедалі ближче.',
         // book writes the forms y = (x + d)² + e and y = x² + px + q, «зведений вигляд»)
         'Form': 'Вигляд', 'Graph einer quadratischen Funktion mit Scheitelpunkt': 'Графік квадратичної функції з вершиною',
         'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung $c$': 'Зсув $c$',
@@ -102,6 +107,8 @@ window.BuchUK && BuchUK.add('os9', {
         ['<b>Keine Lösung</b>, weil $D = ', '<b>Коренів немає</b>, бо $D = '],
         [' &lt; 0$ ist: Aus einer negativen Zahl zieht man keine Wurzel. Die Parabel liegt ganz über der x-Achse.',
             ' &lt; 0$: квадратний корінь із від’ємного числа не добувається. Парабола лежить повністю над віссю x.'],
+        // fibonaccios9
+        ['Fibonacci-Zahlen: ', 'Числа Фібоначчі: '],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
