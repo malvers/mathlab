@@ -39,6 +39,17 @@ window.BuchUK && BuchUK.add('daten', {
         'Achse ab null: Die Höhen sind ehrlich vergleichbar.': 'Вісь із нуля: висоти можна чесно порівнювати.',
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
+        // streuung (Streuung = розсіяння, Varianz = дисперсія, Spannweite = розмах; the towns keep the widget's Latin A and B, as the chapter text)
+        'Stadt am Meer': 'Місто біля моря', 'Stadt im Binnenland': 'Місто в глибині материка',
+        'A · STADT AM MEER': 'A · МІСТО БІЛЯ МОРЯ', 'B · STADT IM BINNENLAND': 'B · МІСТО В ГЛИБИНІ МАТЕРИКА',
+        'Monatsmittel in °C': 'Середня за місяць, °C', 'Spannweite': 'Розмах', 'Varianz $s^2$': 'Дисперсія $s^2$',
+        'Gleiches Jahresmittel, ganz anderes Klima. Der helle Streifen reicht von $\\bar{x} - s$ bis $\\bar{x} + s$. Modellwerte, keine Messdaten.':
+            'Однакова середньорічна температура, зовсім різний клімат. Світла смуга тягнеться від $\\bar{x} - s$ до $\\bar{x} + s$. Модельні значення, а не результати вимірювань.',
+        // histogramm (Klasse = інтервал групування)
+        'absolute Häufigkeit': 'абсолютна частота', 'relative Häufigkeit': 'відносна частота', 'Häufigkeit': 'Частота',
+        'Klassenbreite': 'Ширина інтервалу', 'Erste Klasse ab': 'Перший інтервал від', 'Körpergröße in cm': 'Зріст, см',
+        'Sehr schmale Klassen zeigen fast nur Einzelwerte, sehr breite verwischen alles. Dazwischen erkennt man die Form der Verteilung.':
+            'Дуже вузькі інтервали показують майже лише окремі значення, дуже широкі все розмивають. Між ними видно форму розподілу.',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -61,6 +72,9 @@ window.BuchUK && BuchUK.add('daten', {
             'Око порівнює площі: $2 \\cdot 2 = 4$, тож малюнок здається <b>учетверо</b> більшим. А намальований як тіло — навіть у $2^3 = 8$ разів.'],
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
+        // streuung, histogramm: the aria-labels of the pictures
+        ['Zwei Datenreihen mit gleichem Mittelwert und unterschiedlicher Streuung', 'Два ряди даних з однаковим середнім і різним розсіянням'],
+        ['Histogramm der Körpergrößen', 'Гістограма зросту'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
@@ -81,6 +95,13 @@ window.BuchUK && BuchUK.add('daten', {
         [/Tatsächlich: (\$[^$]*\$), also ein Plus von ([\d,]+) %\./, (m, q, p) => 'Насправді: ' + q + ', тобто зростання на ' + p + ' %.'],
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
+        // streuung: kelvin in Cyrillic in the table cells ("11 K", "15,69 K²"); histogramm: the slider values "5 cm" and the line under the picture
+        [/(\d) K(²?)(?=<|$)/g, '$1 К$2'],
+        // streuung: the slider label by a rule, because spannweiteos9 (os9, uk-5) has the same German label for its group Б
+        [/(<label for="b-r\d+">)Streuung von B(?=<\/label>)/g, '$1Розсіяння міста B'],
+        [/(^|>)(\d+(?:,\d+)?) cm(?=$|<)/g, '$1$2 см'],
+        [/(\d+) Klassen der Breite (\d+) cm · häufigste Klasse (\$[^$]*\$) mit (\d+) von (\d+) Werten \(([^)]*)\)/g,
+            (m, n, w, iv, c, all, p) => n + ' ' + BuchUK.plural(n, 'інтервал', 'інтервали', 'інтервалів') + ' завширшки ' + w + ' см · найчастіший інтервал ' + iv + ': ' + c + ' із ' + all + ' значень (' + p + ')'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
