@@ -89,6 +89,32 @@ window.BuchUK && BuchUK.add('gy6', {
         '5 kg Äpfel kosten 12,50 €.': '5 кг яблук коштують 12,50 €.', '3 Pumpen brauchen 8 Stunden.': '3 насосам потрібно 8 годин.',
         '8 Hefte kosten 6,40 €.': '8 зошитів коштують 6,40 €.', 'Für 8 Kaninchen reicht das Futter 15 Tage.': '8 кроликам корму вистачить на 15 днів.',
         'Schritt 1: Schreib auf, was du weißt.': 'Крок 1: запиши, що тобі відомо.', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': 'Крок 3: перейди від одиниці до шуканої кількості.',
+        // winkelsumme6: внутрішні кути, рисунок до доведення
+        'Dreieck': 'Трикутник', 'Beweisfigur': 'Рисунок до доведення', 'Ansicht': 'Вигляд',
+        'Dreieck mit seinen Innenwinkeln': 'Трикутник і його внутрішні кути',
+        'Dreieck mit seinen Innenwinkeln und der Parallelen durch C': 'Трикутник, його внутрішні кути й паралельна пряма через C',
+        'Zieh an den Ecken. Die Winkel ändern sich, ihre Summe bleibt. Die Werte sind auf ganze Grad gerundet.':
+            'Тягни за вершини. Кути змінюються, а їхня сума — ні. Значення округлено до цілих градусів.',
+        // konstruktion6: the Ukrainian criteria ССС, СКС, КСК, ССК (С сторона, К кут; ССК = two sides and the angle opposite the larger one, German SsW), ККК
+        'sss': 'ССС', 'sws': 'СКС', 'wsw': 'КСК', 'SsW': 'ССК', 'www': 'ККК', 'Gegeben': 'Дано',
+        'Seite $a$': 'Сторона $a$', 'Seite $b$': 'Сторона $b$', 'Seite $c$': 'Сторона $c$',
+        'Winkel $\\alpha$': 'Кут $\\alpha$', 'Winkel $\\beta$': 'Кут $\\beta$', 'Seite $a$ gegenüber $\\alpha$': 'Сторона $a$ навпроти $\\alpha$',
+        'Genau ein Dreieck.': 'Рівно один трикутник.', 'Kein Dreieck.': 'Трикутника не існує.', 'Zwei Dreiecke.': 'Два трикутники.',
+        'Unendlich viele Dreiecke.': 'Безліч трикутників.',
+        'Die Kreise um $A$ mit $r = b$ und um $B$ mit $r = a$ schneiden sich oberhalb von $c$ in genau einem Punkt.':
+            'Кола з центром $A$ і радіусом $r = b$ та з центром $B$ і радіусом $r = a$ перетинаються над $c$ рівно в одній точці.',
+        'Auf dem Schenkel von $\\alpha$ trägt man $b$ ab. Der Endpunkt ist $C$.': 'На стороні кута $\\alpha$ відкладають $b$. Кінець відрізка — точка $C$.',
+        'Der Kreis um $B$ schneidet den Schenkel zweimal. Die Angaben legen das Dreieck nicht fest.':
+            'Коло з центром $B$ перетинає сторону кута двічі. Ці дані не задають трикутник однозначно.',
+        'Die gegenüberliegende Seite $a$ ist die größere: $a \\geq c$.': 'Протилежна сторона $a$ більша: $a \\geq c$.',
+        'Der Kreis berührt den Schenkel nur.': 'Коло лише дотикається до сторони кута.',
+        'Der Kreis um $B$ erreicht den Schenkel nicht.': 'Коло з центром $B$ не дістає до сторони кута.',
+        'Alle haben dieselbe Form, aber verschiedene Größen. Drei Winkel legen kein Dreieck fest.':
+            'Усі мають однакову форму, але різні розміри. Три кути не задають трикутник.',
+        'Den dritten Winkel kennt man ohnehin: $\\gamma = 180^\\circ - \\alpha - \\beta$. Es fehlt eine Länge.':
+            'Третій кут і так відомий: $\\gamma = 180^\\circ - \\alpha - \\beta$. Бракує довжини.',
+        // seitenwinkel6: три палички
+        'Dreieck aus drei Stäben': 'Трикутник із трьох паличок', 'Die Stäbe ergeben kein Dreieck': 'Із паличок не складається трикутник',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -151,6 +177,32 @@ window.BuchUK && BuchUK.add('gy6', {
         ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', 'Пряма пропорційність: з обома сторонами виконують ту саму дію з тим самим числом.'],
         ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
             'Обернена пропорційність: праворуч виконують протилежну дію. «: 4» ліворуч стає «· 4» праворуч.'],
+        // winkelsumme6
+        ["Die gestrichelte Linie ist parallel zu $\\overline{AB}$. $\\alpha'$ und $\\alpha$ sind Wechselwinkel an Parallelen, also gleich groß. Ebenso $\\beta'$ und $\\beta$. ",
+            "Пунктирна пряма паралельна $\\overline{AB}$. $\\alpha'$ і $\\alpha$ — різносторонні кути при паралельних прямих, тому вони рівні. Так само $\\beta'$ і $\\beta$. "],
+        ["Zusammen mit $\\gamma$ bilden $\\alpha'$ und $\\beta'$ einen gestreckten Winkel: $180^\\circ$.", "Разом із $\\gamma$ кути $\\alpha'$ і $\\beta'$ утворюють розгорнутий кут: $180^\\circ$."],
+        // konstruktion6: the criteria, the sentences with a computed number
+        ['<b>Kongruenzsatz sss:</b> Wenn zwei Dreiecke in allen drei Seiten übereinstimmen, dann sind sie kongruent.',
+            '<b>Ознака рівності ССС:</b> якщо три сторони одного трикутника відповідно дорівнюють трьом сторонам іншого, то такі трикутники рівні.'],
+        ['<b>Kongruenzsatz sws:</b> Wenn zwei Dreiecke in zwei Seiten und dem eingeschlossenen Winkel übereinstimmen, dann sind sie kongruent.',
+            '<b>Ознака рівності СКС:</b> якщо дві сторони й кут між ними одного трикутника відповідно дорівнюють двом сторонам і куту між ними іншого, то такі трикутники рівні.'],
+        ['<b>Kongruenzsatz wsw:</b> Wenn zwei Dreiecke in einer Seite und den beiden anliegenden Winkeln übereinstimmen, dann sind sie kongruent.',
+            '<b>Ознака рівності КСК:</b> якщо сторона й два прилеглі до неї кути одного трикутника відповідно дорівнюють стороні й двом прилеглим до неї кутам іншого, то такі трикутники рівні.'],
+        ['<b>Kongruenzsatz SsW:</b> Wenn zwei Dreiecke in zwei Seiten und dem Winkel übereinstimmen, der der <b>größeren</b> Seite gegenüberliegt, dann sind sie kongruent.',
+            '<b>Ознака рівності ССК:</b> якщо дві сторони одного трикутника й кут навпроти <b>більшої</b> з них відповідно дорівнюють двом сторонам і такому самому куту іншого, то такі трикутники рівні.'],
+        ['Die freien Schenkel der Winkel schneiden sich in $C$. ', 'Вільні сторони кутів перетинаються в точці $C$. '],
+        ['. Für $\\gamma$ bleibt nichts übrig, die Schenkel laufen auseinander.', '. Для $\\gamma$ нічого не залишається, сторони кутів розходяться.'],
+        ['$\\alpha + \\beta$ ist schon $', '$\\alpha + \\beta$ уже дорівнює $'],
+        ['Die Kreise berühren sich nur auf der längsten Seite.', 'Кола лише дотикаються на найдовшій стороні.'],
+        ['Die Kreise treffen sich nicht.', 'Кола не перетинаються.'],
+        // seitenwinkel6
+        ['Alle Seiten gleich lang: alle Winkel $60^\\circ$. ', 'Усі сторони рівні: усі кути по $60^\\circ$. '],
+        ['Zwei Seiten sind gleich lang: Das Dreieck ist gleichschenklig, und die Basiswinkel sind gleich groß.',
+            'Дві сторони рівні: трикутник рівнобедрений, і кути при основі рівні.'],
+        ['Die beiden kürzeren Stäbe sind zusammen genau so lang wie der längste: Sie liegen flach auf ihm. Das ist kein Dreieck.',
+            'Дві коротші палички разом рівно такої довжини, як найдовша: вони лягають на неї пласко. Це не трикутник.'],
+        ['Die beiden kürzeren Stäbe reichen nicht bis zueinander, egal wie man sie dreht.', 'Дві коротші палички не дістають одна до одної, хоч як їх повертай.'],
+        [' <b>Dreiecksungleichung:</b> Zwei Seiten zusammen müssen immer länger sein als die dritte.', ' <b>Нерівність трикутника:</b> дві сторони разом завжди мають бути довшими за третю.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -193,6 +245,12 @@ window.BuchUK && BuchUK.add('gy6', {
         [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage|kg|h)</g, (m, n, u) => '>' + n + ' ' + ({ 'kg': 'кг', 'h': 'год' }[u] ||
             BuchUK.plural(n, ...({ 'Pumpen': ['насос', 'насоси', 'насосів'], 'Hefte': ['зошит', 'зошити', 'зошитів'], 'Kaninchen': ['кролик', 'кролики', 'кроликів'],
                 'Tage': ['день', 'дні', 'днів'] })[u])) + '<'],
+        // konstruktion6: the sentence with the two lengths (the gy5 unit rule has already made "cm" Cyrillic), the picture's aria label
+        [/Die beiden kürzeren Seiten sind zusammen ([\d,]+) (?:cm|см) lang, die längste ([\d,]+) (?:cm|см)\. /g, 'Дві коротші сторони разом мають довжину $1 см, а найдовша — $2 см. '],
+        [/^Konstruktion aus (sss|sws|wsw|SsW|www)$/, (m, k) => 'Побудова за ' + ({ sss: 'ССС', sws: 'СКС', wsw: 'КСК', SsW: 'ССК', www: 'ККК' })[k]],
+        // seitenwinkel6: the largest angle lies opposite the longest side
+        [/Der <span class="g-lam">längsten Seite \$([abc])\$<\/span> liegt der <span class="g-lam">größte Winkel \$(\\[a-z]+)\$<\/span> gegenüber, der <span class="g-cy">kürzesten \$([abc])\$<\/span> der kleinste\. /g,
+            (m, s1, w, s2) => 'Навпроти <span class="g-lam">найдовшої сторони $' + s1 + '$</span> лежить <span class="g-lam">найбільший кут $' + w + '$</span>, навпроти <span class="g-cy">найкоротшої $' + s2 + '$</span> — найменший. '],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:

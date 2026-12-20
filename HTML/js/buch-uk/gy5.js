@@ -141,6 +141,12 @@ window.BuchUK && BuchUK.add('gy5', {
         'Fünf Pfennige auf einer Linie werden zu einem Pfennig im Feld darüber, zwei Pfennige in einem Feld zu einem auf der nächsten Linie. So rechnete man vor 500 Jahren.':
             'П’ять жетонів на лінії замінюють одним жетоном у полі над нею, два жетони в полі — одним на наступній лінії. Так обчислювали 500 років тому.',
         // book uk-2 mathe6-uk:
+        // winkelpaare5 (mathe6 lb3-1): вертикальні, суміжні, відповідні, (внутрішні) різносторонні кути
+        'Scheitelwinkel': 'Вертикальні кути', 'Nebenwinkel': 'Суміжні кути', 'Stufenwinkel': 'Відповідні кути', 'Wechselwinkel': 'Різносторонні кути',
+        'Winkelpaar': 'Пара кутів', 'Anderes Paar': 'Інша пара', 'h kippen': 'Нахилити h',
+        'Zieh am Punkt auf der Geraden s, um sie zu drehen. Mit „h kippen“ sind g und h nicht mehr parallel.':
+            'Потягни точку на прямій s, щоб повернути її. Після «Нахилити h» прямі g і h уже не паралельні.',
+        'Zwei Geraden g und h, geschnitten von s': 'Дві прямі g і h, які перетинає пряма s',
         // book uk-7 mathegy5-uk:
     },
     phrase: [
@@ -177,6 +183,17 @@ window.BuchUK && BuchUK.add('gy5', {
         // spiegel5
         ['Spiegelachse ', 'Вісь симетрії '], ['schräg durch ', 'похила через точку '],
         // book uk-2 mathe6-uk:
+        // winkelpaare5: the rule under the picture
+        ['Scheitelwinkel liegen sich am selben Schnittpunkt gegenüber. Sie sind <b>immer gleich groß</b>.',
+            'Вертикальні кути лежать один навпроти одного при тій самій точці перетину. Вони <b>завжди рівні</b>.'],
+        ['Nebenwinkel liegen am selben Schnittpunkt nebeneinander und bilden zusammen einen gestreckten Winkel: Sie ergänzen sich <b>immer zu 180°</b>.',
+            'Суміжні кути лежать поруч при тій самій точці перетину й разом утворюють розгорнутий кут: їхня сума <b>завжди 180°</b>.'],
+        ['Stufenwinkel liegen an verschiedenen Schnittpunkten auf derselben Seite von s und derselben Seite der Geraden. ',
+            'Відповідні кути лежать при різних точках перетину з того самого боку від s і з того самого боку від прямих. '],
+        ['Wechselwinkel liegen an verschiedenen Schnittpunkten auf verschiedenen Seiten von s und zwischen den Geraden. ',
+            'Різносторонні кути лежать при різних точках перетину по різні боки від s і між прямими. '],
+        ['An <b>parallelen</b> Geraden sind sie <b>gleich groß</b>.', 'При <b>паралельних</b> прямих вони <b>рівні</b>.'],
+        ['Weil g und h <b>nicht parallel</b> sind, sind sie verschieden groß.', 'Оскільки g і h <b>не паралельні</b>, ці кути різні.'],
         // book uk-7 mathegy5-uk:
     ],
     rule: [
@@ -321,6 +338,8 @@ window.BuchUK && BuchUK.add('gy5', {
         [/<p>([\d\u202f ]+) ist gelegt\.<\/p>/, '<p>Число $1 викладено.</p>'],
         [/<p>([\d\u202f ]+) dazugelegt\. Jetzt muss gebündelt werden\.<\/p>/, '<p>Додано $1. Тепер треба згрупувати.</p>'],
         // book uk-2 mathe6-uk:
+        // winkelpaare5: "g und h sind (nicht) parallel."
+        [/g und h sind (nicht )?parallel\./g, (m, n) => 'Прямі g і h ' + (n ? 'не паралельні.' : 'паралельні.')],
         // book uk-7 mathegy5-uk:
     ]
 });
