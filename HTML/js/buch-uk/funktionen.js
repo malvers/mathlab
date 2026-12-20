@@ -52,6 +52,19 @@ window.BuchUK && BuchUK.add('funktionen', {
         // parabel (Scheitelpunktform = запис через вершину; the widget's "Normalform" a·x² + b·x + c is the загальний вигляд of the page)
         'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung nach rechts $d$': 'Зсув праворуч $d$', 'Verschiebung nach oben $e$': 'Зсув угору $e$',
         'Für $a = 0$ ist der Graph keine Parabel, sondern eine Gerade.': 'При $a = 0$ графік — не парабола, а пряма.',
+        // parabelschar (Funktionenschar = сім’я функцій; the cases of SCHAREN are helpers of uk-4)
+        'Funktionenschar': 'Сім’я функцій', 'Parameter': 'Параметр',
+        // extremwert (the area keeps the widget's letter A, the chapter text says so; Zielgröße = цільова величина, Nebenbedingung = додаткова умова)
+        'Aufgabe': 'Завдання', 'Seite $x$': 'Сторона $x$', 'Flächeninhalt in Abhängigkeit von x': 'Площа залежно від x', 'MAUER': 'СТІНА',
+        'x in m': 'x, м', 'x in cm': 'x, см', 'A in m²': 'A, м²', 'A in cm²': 'A, см²',
+        'Zielgröße $A = x \\cdot (40 - 2x)$, Nebenbedingung: Zaunlänge $x + (40 - 2x) + x = 40$.': 'Цільова величина $A = x \\cdot (40 - 2x)$, додаткова умова: довжина паркану $x + (40 - 2x) + x = 40$.',
+        'Scheitelpunktform: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$': 'Запис через вершину: $A(x) = -2x^2 + 40x = -2(x - 10)^2 + 200$',
+        'Maximum: $x = 10\\,\\text{m}$, Breite $20\\,\\text{m}$, $A = 200\\,\\text{m}^2$.': 'Максимум: $x = 10\\,\\text{м}$, ширина $20\\,\\text{м}$, $A = 200\\,\\text{м}^2$.',
+        'Such die größte Fläche. Sie liegt am Scheitel der Parabel.': 'Знайди найбільшу площу. Вона — у вершині параболи.',
+        'Zielgröße $A = x \\cdot y$, Nebenbedingung $2x + 2y = 24$, also $y = 12 - x$.': 'Цільова величина $A = x \\cdot y$, додаткова умова $2x + 2y = 24$, тобто $y = 12 - x$.',
+        'Scheitelpunktform: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$': 'Запис через вершину: $A(x) = -x^2 + 12x = -(x - 6)^2 + 36$',
+        'Maximum: das Quadrat mit $6\\,\\text{cm}$ Seitenlänge, $A = 36\\,\\text{cm}^2$.': 'Максимум: квадрат зі стороною $6\\,\\text{см}$, $A = 36\\,\\text{см}^2$.',
+        'Welches Rechteck mit Umfang $24\\,\\text{cm}$ hat die größte Fläche?': 'Який прямокутник із периметром $24\\,\\text{см}$ має найбільшу площу?',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -104,6 +117,12 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['eine (doppelte) Nullstelle: $x = ', 'один (подвійний) нуль: $x = '], ['Nullstellen: $x_1 = ', 'Нулі: $x_1 = '],
         ['Scheitelpunktform: $f(x) = ', 'Запис через вершину: $f(x) = '], ['$ · Scheitel $S(', '$ · вершина $S('],
         ['Normalform: $f(x) = ', 'Загальний вигляд: $f(x) = '],
+        // parabelschar: the aria-label of the plot, the line under it
+        ['Schar von Parabeln mit einem hervorgehobenen Mitglied', 'Сім’я парабол із виділеним представником'],
+        ['$ für $', '$ для $'], ['Nullstellen: $', 'Нулі: $'], [' · Scheitel $(', ' · вершина $('],
+        // extremwert: the aria-labels of the two pictures
+        ['Rechteckiges Gehege an einer Mauer mit 40 m Zaun', 'Прямокутний загін біля стіни з 40 м паркану'],
+        ['Rechteck mit festem Umfang 24 cm', 'Прямокутник зі сталим периметром 24 см'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -150,6 +169,9 @@ window.BuchUK && BuchUK.add('funktionen', {
         // parabel: no zeros
         [/keine Nullstellen: Der Scheitel liegt (über|unter) der \$x\$-Achse und die Parabel ist nach (oben|unten) geöffnet\./g,
             (m, l, o) => 'нулів немає: вершина лежить ' + (l === 'über' ? 'вище' : 'нижче') + ' від осі $x$, а вітки параболи напрямлені ' + (o === 'oben' ? 'вгору' : 'вниз') + '.'],
+        // extremwert: "Jetzt: A(6) = 6 · 28 = 168 m²" and the slider value "6 m" with Cyrillic units
+        [/Jetzt: \$A\(([^$]*)\\,\\text\{(c?m)\}\^2\$/g, (m, t, u) => 'Зараз: $A(' + t + '\\,\\text{' + (u === 'cm' ? 'см' : 'м') + '}^2$'],
+        [/(^|>)(\d+(?:,\d+)?) (c?m)(?=$|<)/g, (m, a, n, u) => a + n + ' ' + (u === 'cm' ? 'см' : 'м')],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:

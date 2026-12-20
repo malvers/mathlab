@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 9 · Розділ 1.4 · Квадратні рівняння й найбільші та найменші значення | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Формула коренів, дискримінант, теорема Вієта, задачі на найбільше й найменше значення через вершину параболи. Розділ 1.4 інтерактивного підручника Математика · Gymnasium 9: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 9</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.4 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.4 · ТЕМАТИЧНИЙ БЛОК 1 · ЛИСТОПАД</p>
+            <h1>Квадратні рівняння й найбільші та найменші значення</h1>
+            <p class="b-hero-lead">Коли м’яч упаде на землю? Яку найбільшу площу може обгородити паркан? Яка ціна принесе найбільшу виручку? Такі запитання ведуть
+                до <b>квадратних рівнянь</b> і до <b>вершини</b> параболи. Ти навчишся розв’язувати квадратні рівняння графічно, за допомогою CAS, за
+                <b>формулою коренів</b> і усно за <b>теоремою Вієта</b>, а також знаходитимеш максимуми й мінімуми без жодної вищої математики.</p>
+            <div class="b-chips"><span class="b-chip">16 ГОД.</span><span class="b-chip">4 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-5*x^2+20*x+25"]' data-labels='["h(t)"]' data-lat="[3.6]" data-x="-1.5,6" data-y="-8,52" data-pts="[[-1,0],[5,0],[2,45]]" data-xl="t, с" data-yl="h, м" data-h="240" data-aria="Траєкторія м’яча з вершиною і двома нулями"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>знаходити нулі квадратичних функцій <b>графічно</b> й за допомогою <b>CAS</b> та тлумачити їх</li>
+                <li>розв’язувати квадратні рівняння за <b>формулою коренів</b> і розглядати всі випадки за допомогою <b>дискримінанта</b></li>
+                <li>розв’язувати прості квадратні рівняння <b>без калькулятора</b> й перевіряти себе за <b>теоремою Вієта</b></li>
+                <li>розв’язувати <b>задачі на найбільше й найменше значення</b> через вершину параболи й перевіряти результат за змістом задачі</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="4" data-ph="d ="><p class="b-q-text">Яка абсциса $x$ вершини параболи $y = (x - 4)^2 - 9$?</p><div class="b-sol"><p>$S(4; -9)$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="x ="><p class="b-q-text">Яке додатне число є коренем рівняння $x^2 = 49$?</p><div class="b-sol"><p>$x = 7$, другий корінь — $-7$.</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Коли добуток $a \cdot b$ дорівнює нулю?</p><div class="b-mc"><button>лише коли $a = b = 0$</button><button>коли хоча б один множник дорівнює нулю</button><button>ніколи</button></div><div class="b-sol"><p>Це умова рівності добутку нулю.</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="Число"><p class="b-q-text">Доповни: $x^2 - 6x + \ldots = (x - 3)^2$</p><div class="b-sol"><p>$3^2 = 9$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">М’ЯЧ ІЗ ВЕЖІ</div>
+            <div class="b-text"><p>З вежі заввишки 25 м м’яч кидають вертикально вгору зі швидкістю 20 м/с. Спрощено $h(t) = -5t^2 + 20t + 25$.</p>
+                <ul><li>Нехай CAS побудує графік. Коли м’яч найвище, а коли падає на землю?</li><li>Що означає друга точка перетину з віссю $t$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ШУКАЄМО ДВА ЧИСЛА</div>
+            <div class="b-text"><p>Два числа мають суму 7 і добуток 12.</p>
+                <ul><li>Знайдіть їх добором. Чи існують два числа із сумою 7 і добутком 13? Із сумою 7 і добутком 12,25?</li><li>Яке рівняння задовольняє кожне з двох чисел?</li></ul></div>
+            <span class="b-pair">→ Пункти 2 і 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">НАЙБІЛЬШИЙ ЗАГІН</div>
+            <div class="b-text"><p>Із 40 м паркану біля довгої стіни треба обгородити прямокутний загін для овець. Стіна утворює одну сторону.</p>
+                <ul><li>Спробуйте різні розміри й запишіть площу. Які розміри дають найбільшу площу?</li></ul></div>
+            <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПАРАБОЛИ</span><span class="b-lab-what">Вершина й нулі функції</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Нулі графічно й за допомогою CAS" data-toc-k="1" data-toc-short="1 Нулі">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">З CAS · 4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Нулі функції графічно й за допомогою CAS</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>М’яч падає на землю, коли $h(t) = 0$. На графіку видно нулі $t = -1$ і $t = 5$.
+                Ситуації відповідає лише $t = 5$: м’яч падає через <b>5 секунд</b>. Корінь $-1$ належить параболі, але не кидку, який починається лише при $t = 0$.</p></div></div>
+            <div class="b-text"><p><b>Нуль</b> функції $f$ — це <b>корінь</b> рівняння $f(x) = 0$. Скільки їх, видно вже із запису через вершину:
+                якщо вершина параболи з вітками вгору лежить нижче від осі $x$, парабола перетинає вісь двічі; якщо на осі — дотикається до неї один раз; якщо вище — не перетинає зовсім.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НУЛІ КВАДРАТИЧНИХ ФУНКЦІЙ</div>
+                <div class="b-text">
+                    <p>Нулі функції $f$ $\Leftrightarrow$ корені рівняння $f(x) = 0$ $\Leftrightarrow$ точки перетину графіка з віссю $x$.</p>
+                    <p>$f(x) = a(x - d)^2 + e$ має <b>два</b> нулі, якщо $a$ і $e$ мають різні знаки, <b>рівно один</b> при $e = 0$ і <b>жодного</b>, якщо $a$ і $e$ мають однакові знаки.</p>
+                    <p>Із запису через вершину: $(x - d)^2 = -\tfrac{e}{a}$, отже, $x = d \pm \sqrt{-\tfrac{e}{a}}$, якщо $-\tfrac{e}{a} \geq 0$.</p>
+                    <p>Нулі, прочитані з графіка, — наближені. CAS (<i>solve</i>, <i>zeros</i>) обчислює точно.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У текстовій задачі:</b> перевіряй кожен корінь. Від’ємний час, від’ємна довжина чи кількість штук часто відпадають.</p>
+            <p class="b-note"><b>Симетрія допомагає:</b> нулі лежать симетрично відносно вершини. Для $-1$ і $5$ вершина при $t = 2$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КИДОК ВЕРТИКАЛЬНО ВГОРУ</div>
+        <p class="b-help" style="margin:0 0 12px">Обчислено з $g = 9{,}81\,\tfrac{\text{м}}{\text{с}^2}$: $h(t) = h_0 + v_0\,t - \tfrac{g}{2}\,t^2$. Момент падіння на землю — додатний нуль функції.</p>
+        <div data-widget="wurf"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ІЗ ЗАПИСУ ЧЕРЕЗ ВЕРШИНУ</div>
+            <div class="b-text"><p>Знайди нулі функції $f(x) = (x - 3)^2 - 4$.</p></div>
+            <div class="b-sol"><p>$(x - 3)^2 = 4 \Rightarrow x - 3 = \pm 2$.</p>
+                <p><span class="b-res">$x_1 = 1$, $x_2 = 5$</span>, симетрично відносно вершини $S(3; -4)$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · СКІЛЬКИ?</div>
+            <div class="b-text"><p>Скільки нулів мають функції $g(x) = 2(x + 1)^2 + 3$ і $h(x) = -(x - 2)^2 + 9$?</p></div>
+            <div class="b-sol"><p>$g$: вітки вгору, вершина вище від осі: <span class="b-res">жодного</span>.</p>
+                <p>$h$: вітки вниз, вершина вище від осі: <span class="b-res">два</span>, а саме $2 \pm 3$, тобто $-1$ і $5$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди нулі функції: а) $(x - 1)^2 - 9$ &nbsp; б) $(x + 2)^2$ &nbsp; в) $-(x - 4)^2 + 1$ &nbsp; г) $(x - 1)^2 + 2$</p></div>
+            <div class="b-sol"><p>а) $-2$ і $4$ &nbsp; б) лише $-2$ &nbsp; в) $3$ і $5$ &nbsp; г) немає</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Без обчислень укажи, скільки нулів має функція: а) $3(x - 5)^2 - 1$ &nbsp; б) $-0{,}5x^2 - 2$ &nbsp; в) $-(x + 7)^2 + 0{,}1$</p></div>
+            <div class="b-sol"><p>а) два &nbsp; б) жодного &nbsp; в) два</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> Знайди нулі функції $f(x) = 0{,}3x^2 - 1{,}2x - 2$ з точністю до сотих. Спочатку прочитай їх із графіка й порівняй.</p></div>
+            <div class="b-sol"><p>$x_1 \approx -1{,}27$, $x_2 \approx 5{,}27$ (точно: $2 \pm \sqrt{\tfrac{32}{3}}$).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Камінь кидають горизонтально з висоти 20 м. Його висота $h(t) = 20 - 5t^2$. Коли він упаде на землю? Чому має сенс лише один корінь?</p></div>
+            <div class="b-sol"><p>$5t^2 = 20 \Rightarrow t = \pm 2$. Лише <span class="b-res">$t = 2$ с</span>, бо кидок починається при $t = 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Наведи приклад квадратичної функції, графік якої має вітки, напрямлені вниз, і нулі $-3$ та $1$. Де лежить її вершина?</p></div>
+            <div class="b-sol"><p>Наприклад, $f(x) = -(x + 3)(x - 1) = -(x + 1)^2 + 4$, вершина $(-1; 4)$. Підходить і будь-яке від’ємне кратне; вершина завжди при $x = -1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">Який більший нуль функції $f(x) = (x - 3)^2 - 4$?</p><div class="b-sol"><p>$3 + 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Скільки нулів має функція $f(x) = 2(x + 1)^2 + 3$?</p><div class="b-mc"><button>жодного</button><button>один</button><button>два</button></div><div class="b-sol"><p>$a > 0$ і $e > 0$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="с"><p class="b-q-text">$h(t) = 20 - 5t^2$. Коли $h = 0$?</p><div class="b-sol"><p>$t = 2$ с</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Формула коренів і дискримінант" data-toc-k="2" data-toc-short="2 Формула">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Формула коренів і розгляд випадків</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо один раз виділити повний квадрат у загальному вигляді, отримаємо формулу для кожного рівняння $x^2 + px + q = 0$:
+                $$\left(x + \tfrac{p}{2}\right)^2 = \left(\tfrac{p}{2}\right)^2 - q$$
+                Праворуч стоїть <b>дискримінант</b> $D$. Якщо він додатний, можна добути корінь і отримати два корені рівняння. Якщо дорівнює нулю — лише один. Якщо від’ємний — жодного.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ФОРМУЛА КОРЕНІВ І ДИСКРИМІНАНТ</div>
+                <div class="b-text">
+                    <p>Рівняння $x^2 + px + q = 0$ має корені $$x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$$</p>
+                    <p>Для $D = \left(\tfrac{p}{2}\right)^2 - q$: $D > 0$ — <b>два</b> корені, $D = 0$ — <b>рівно один</b> корінь $x = -\tfrac{p}{2}$, $D < 0$ — <b>жодного</b> дійсного кореня.</p>
+                    <p>Для $ax^2 + bx + c = 0$ спочатку поділи на $a$ або одразу $x_{1,2} = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+                        В українських підручниках дискримінантом називають саме $b^2 - 4ac$; для $x^2 + px + q$ це $p^2 - 4q = 4D$, тож знак той самий.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>«Має корінь» чи «має рівно один корінь»?</b> У математиці «рівняння має корінь» означає: принаймні один. Хто має на увазі, що корінь лише один, каже «рівно один».</p>
+            <p class="b-note"><b>Знаки:</b> у рівнянні $x^2 - 2x - 8 = 0$ маємо $p = -2$ і $q = -8$. Отже, $-\tfrac{p}{2} = 1$ і $-q = +8$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СІМ’Я ПАРАБОЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй параметр $a$ і спостерігай, коли з двох нулів стає один, а потім жодного. Нижче — розгляд випадків.</p>
+        <div data-widget="parabelschar" data-schar="q"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗА ФОРМУЛОЮ</div>
+            <div class="b-text"><p>Розв’яжи рівняння $x^2 - 2x - 8 = 0$ і $3x^2 - 12x + 9 = 0$.</p></div>
+            <div class="b-sol"><p>$x_{1,2} = 1 \pm \sqrt{1 + 8} = 1 \pm 3$: <span class="b-res">$x_1 = 4$, $x_2 = -2$</span>.</p>
+                <p>Ділимо на 3: $x^2 - 4x + 3 = 0$, $x_{1,2} = 2 \pm \sqrt{4 - 3}$: <span class="b-res">$x_1 = 3$, $x_2 = 1$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПОВНИЙ РОЗГЛЯД ВИПАДКІВ</div>
+            <div class="b-text"><p>Для яких $c$ рівняння $x^2 + 4x + c = 0$ має два корені, рівно один корінь або не має коренів?</p></div>
+            <div class="b-sol"><p>$D = 4 - c$.</p>
+                <p><span class="b-res">$c < 4$: два · $c = 4$: рівно один ($x = -2$) · $c > 4$: жодного</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи за формулою: а) $x^2 - 7x + 12 = 0$ &nbsp; б) $x^2 + 2x - 15 = 0$ &nbsp; в) $x^2 - 10x + 25 = 0$ &nbsp; г) $x^2 + x + 1 = 0$</p></div>
+            <div class="b-sol"><p>а) $3$ і $4$ &nbsp; б) $3$ і $-5$ &nbsp; в) рівно один: $5$ &nbsp; г) коренів немає ($D = \tfrac14 - 1 < 0$)</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи: а) $2x^2 - 8x + 6 = 0$ &nbsp; б) $0{,}5x^2 + x - 4 = 0$ &nbsp; в) $-x^2 + 6x - 5 = 0$</p></div>
+            <div class="b-sol"><p>а) $x^2 - 4x + 3 = 0$: $1$ і $3$ &nbsp; б) $x^2 + 2x - 8 = 0$: $2$ і $-4$ &nbsp; в) $x^2 - 6x + 5 = 0$: $1$ і $5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Для яких $c$ рівняння $x^2 - 6x + c = 0$ а) має рівно один корінь, б) має корінь, в) не має коренів?</p></div>
+            <div class="b-hint"><p>«Має корінь» означає: принаймні один.</p></div>
+            <div class="b-sol"><p>$D = 9 - c$. а) $c = 9$ &nbsp; б) $c \leq 9$ &nbsp; в) $c > 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="b-cas">CAS</span> Прямокутник на 3 см довший, ніж ширший, і має площу 40 см². Склади рівняння й розв’яжи його.</p></div>
+            <div class="b-sol"><p>$x(x + 3) = 40 \Rightarrow x^2 + 3x - 40 = 0 \Rightarrow x = -1{,}5 \pm 6{,}5$. Має сенс лише $x = 5$: <span class="b-res">5 см на 8 см</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Для яких $t$ рівняння $x^2 + tx + 9 = 0$ має рівно один корінь? Який це корінь у кожному випадку?</p></div>
+            <div class="b-sol"><p>$\tfrac{t^2}{4} - 9 = 0 \Rightarrow t = \pm 6$. Для $t = 6$ маємо $x = -3$, для $t = -6$ маємо $x = 3$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">Який більший корінь рівняння $x^2 - 2x - 8 = 0$?</p><div class="b-sol"><p>$1 \pm 3$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="c ="><p class="b-q-text">При якому $c$ рівняння $x^2 + 4x + c = 0$ має рівно один корінь?</p><div class="b-sol"><p>$D = 4 - c = 0$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Скільки коренів має рівняння $x^2 - 3x + 2 = 0$?</p><div class="b-mc"><button>жодного</button><button>рівно один</button><button>два</button></div><div class="b-sol"><p>$D = 2{,}25 - 2 > 0$: $1$ і $2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Без калькулятора й теорема Вієта" data-toc-k="3" data-toc-short="3 Вієт">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">БЕЗ КАЛЬКУЛЯТОРА · 4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Розв’язуємо усно за теоремою Вієта</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Два числа із сумою 7 і добутком 12 — це $3$ і $4$. Вони є коренями рівняння $x^2 - 7x + 12 = 0$, бо $(x - 3)(x - 4) = x^2 - 7x + 12$.
+                Отже, сума й добуток коренів уже «записані» в рівнянні. Для добутку 12,25 є лише одне число, $3{,}5$, а для добутку 13 — жодного.</p></div></div>
+            <div class="b-text"><p>Багато рівнянь швидше розв’язати без формули: якщо немає члена з $x$ у першому степені, добувають корінь. Якщо немає вільного члена, виносять $x$ за дужки.
+                А цілі корені можна знайти усно за теоремою Вієта.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ТЕОРЕМА ВІЄТА Й ОКРЕМІ ВИПАДКИ</div>
+                <div class="b-text">
+                    <p>Якщо рівняння $x^2 + px + q = 0$ має корені $x_1$ і $x_2$, то $x_1 + x_2 = -p$ і $x_1 \cdot x_2 = q$, а отже, $x^2 + px + q = (x - x_1)(x - x_2)$.</p>
+                    <p><b>Без вільного члена:</b> $x^2 + px = 0 \Rightarrow x(x + p) = 0 \Rightarrow x = 0$ або $x = -p$ (добуток дорівнює нулю, коли хоча б один множник дорівнює нулю).</p>
+                    <p><b>Без члена з $x$:</b> $x^2 = r \Rightarrow x = \pm\sqrt{r}$ для $r > 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Вієт як перевірка:</b> після кожного розв’язання швидко перевір: чи дорівнює сума коренів $-p$, а добуток — $q$?</p>
+            <p class="b-note"><b>Не діли на $x$:</b> якщо $x^2 = 5x$ поділити на $x$, вийде $x = 5$, і корінь $x = 0$ загубиться. Краще: $x(x - 5) = 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · УСНО</div>
+            <div class="b-text"><p>Розв’яжи рівняння $x^2 + x - 12 = 0$ за теоремою Вієта.</p></div>
+            <div class="b-sol"><p>Шукаємо: добуток $-12$, сума $-1$. Один множник від’ємний: $-4 \cdot 3 = -12$ і $-4 + 3 = -1$.</p>
+                <p><span class="b-res">$x_1 = -4$, $x_2 = 3$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · У ЗВОРОТНОМУ НАПРЯМКУ</div>
+            <div class="b-text"><p>Склади квадратне рівняння з коренями $2$ і $-5$.</p></div>
+            <div class="b-sol"><p>$-p = 2 + (-5) = -3$, отже, $p = 3$; $q = 2 \cdot (-5) = -10$.</p>
+                <p><span class="b-res">$x^2 + 3x - 10 = 0$</span>, що рівносильно $(x - 2)(x + 5) = 0$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи без формули: а) $x^2 - 16 = 0$ &nbsp; б) $2x^2 + 6x = 0$ &nbsp; в) $(x - 2)(x + 7) = 0$ &nbsp; г) $x^2 = 5x$</p></div>
+            <div class="b-sol"><p>а) $\pm 4$ &nbsp; б) $2x(x + 3) = 0$: $0$ і $-3$ &nbsp; в) $2$ і $-7$ &nbsp; г) $x(x - 5) = 0$: $0$ і $5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи усно за теоремою Вієта: а) $x^2 - 5x + 6 = 0$ &nbsp; б) $x^2 + 6x + 8 = 0$ &nbsp; в) $x^2 - 2x - 15 = 0$ &nbsp; г) $x^2 + 4x - 21 = 0$</p></div>
+            <div class="b-sol"><p>а) $2$, $3$ &nbsp; б) $-2$, $-4$ &nbsp; в) $5$, $-3$ &nbsp; г) $3$, $-7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Склади рівняння $x^2 + px + q = 0$ з коренями: а) $1$ і $6$ &nbsp; б) $-3$ і $-3$ &nbsp; в) $\tfrac12$ і $-2$</p></div>
+            <div class="b-sol"><p>а) $x^2 - 7x + 6 = 0$ &nbsp; б) $x^2 + 6x + 9 = 0$ &nbsp; в) $x^2 + 1{,}5x - 1 = 0$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Прямокутник має периметр 34 см і площу 60 см². Які довжини його сторін? Розв’яжи без калькулятора.</p></div>
+            <div class="b-hint"><p>$a + b = 17$ і $a \cdot b = 60$: саме умови теореми Вієта.</p></div>
+            <div class="b-sol"><p>$a$ і $b$ — корені рівняння $x^2 - 17x + 60 = 0$: $5 \cdot 12 = 60$ і $5 + 12 = 17$. <span class="b-res">5 см і 12 см</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Рівняння $x^2 + px + 12 = 0$ має корінь $x_1 = 3$. Знайди другий корінь і $p$, не користуючись формулою коренів.</p></div>
+            <div class="b-sol"><p>$x_1 \cdot x_2 = 12 \Rightarrow x_2 = 4$, і $p = -(3 + 4) = -7$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">Який менший корінь рівняння $x^2 + x - 12 = 0$?</p><div class="b-sol"><p>$-4$ і $3$</p></div></div>
+        <div class="b-q" data-ans="-10" data-ph="q ="><p class="b-q-text">Рівняння $x^2 + px + q = 0$ має корені $2$ і $-5$. Чому дорівнює $q$?</p><div class="b-sol"><p>$q = 2 \cdot (-5)$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="x ="><p class="b-q-text">Рівняння $x^2 = 5x$ має корені $5$ і …?</p><div class="b-sol"><p>$x(x - 5) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Задачі на найбільше й найменше значення" data-toc-k="4" data-toc-short="4 Екстремуми">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 4</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">4</span>Задачі на найбільше й найменше значення</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Нехай для загону біля стіни $x$ — довжина двох сторін, перпендикулярних до стіни. На третю сторону залишається $40 - 2x$ метрів паркану.
+                Площа (тут, як і на рисунку, позначаємо її $A$) дорівнює $A(x) = x(40 - 2x) = -2x^2 + 40x = -2(x - 10)^2 + 200$. Вершина показує максимум: при $x = 10$ м площа найбільша — <b>200 м²</b>.</p></div></div>
+            <div class="b-text"><p>Якщо величина, яка має стати якомога більшою чи меншою, квадратично залежить від однієї змінної, то її найбільше чи найменше значення — у <b>вершині</b>.
+                Її знаходять виділенням повного квадрата або як середину між нулями.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЗАДАЧІ НА НАЙБІЛЬШЕ Й НАЙМЕНШЕ ЗНАЧЕННЯ</div>
+                <div class="b-text"><ol>
+                    <li>Назвати <b>цільову величину</b>, яка має набути найбільшого чи найменшого значення, і зробити рисунок.</li>
+                    <li>Записати <b>додаткову умову</b> і за її допомогою виразити цільову величину як функцію однієї змінної.</li>
+                    <li>Указати <b>проміжок</b> допустимих значень змінної.</li>
+                    <li>Знайти <b>вершину</b>: для $a < 0$ це максимум, для $a > 0$ — мінімум.</li>
+                    <li><b>Перевірити результат за змістом задачі</b> й записати відповідь реченням.</li>
+                </ol></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Середина між нулями:</b> $A(x) = x(40 - 2x)$ дорівнює нулю при $x = 0$ і $x = 20$. Вершина лежить рівно посередині, при $x = 10$.</p>
+            <p class="b-note"><b>Без похідної:</b> в 11 класі ти вивчиш спосіб для будь-яких функцій. Для парабол досить вершини.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НАЙБІЛЬША ПЛОЩА</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй $x$ і спостерігай за рисунком і графіком. Сіра точка — вершина параболи.</p>
+        <div data-widget="extremwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 7 · НАЙБІЛЬШИЙ ДОБУТОК</div>
+            <div class="b-text"><p>Два числа мають суму 20. Коли їхній добуток найбільший?</p></div>
+            <div class="b-sol"><p>$P(x) = x(20 - x) = -x^2 + 20x = -(x - 10)^2 + 100$.</p>
+                <p><span class="b-res">Обидва числа дорівнюють 10, добуток дорівнює 100.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 8 · НАЙКРАЩА ЦІНА</div>
+            <div class="b-text"><p>Кінотеатр продає квитки по 8 € для 300 глядачів. Кожне зниження ціни на 0,50 € приводить на 30 глядачів більше. Яка ціна дасть найбільшу виручку?</p></div>
+            <div class="b-sol"><p>Після $x$ знижень: $E(x) = (8 - 0{,}5x)(300 + 30x) = -15x^2 + 90x + 2400 = -15(x - 3)^2 + 2535$.</p>
+                <p><span class="b-res">Ціна 6,50 €, 390 глядачів, виручка 2535 €</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Який прямокутник із периметром 24 см має найбільшу площу?</p></div>
+            <div class="b-sol"><p>$A(x) = x(12 - x) = -(x - 6)^2 + 36$: <span class="b-res">квадрат зі стороною 6 см</span>, $A = 36$ см².</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>М’яч кидають вертикально вгору: $h(t) = 20t - 5t^2$. Коли він найвище і на якій висоті?</p></div>
+            <div class="b-sol"><p>Нулі $0$ і $4$, вершина при $t = 2$: $h(2) = 20$ м.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>З дроту завдовжки 60 см згинають прямокутник. За яких розмірів площа найбільша? Поясни, чому для найменшої площі немає змістовного розв’язку.</p></div>
+            <div class="b-sol"><p>$A(x) = x(30 - x) = -(x - 15)^2 + 225$: квадрат 15 см × 15 см. Площа стає як завгодно малою, коли одна сторона прямує до 0, а найменшого справжнього прямокутника не існує.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Пункт прокату здає 60 велосипедів по 12 € за день. Кожне підвищення ціни на 1 € коштує 3 клієнтів. Яка ціна дасть найбільшу виручку?</p></div>
+            <div class="b-sol"><p>$E(x) = (12 + x)(60 - 3x) = -3x^2 + 24x + 720 = -3(x - 4)^2 + 768$: <span class="b-res">16 € за день, 48 велосипедів, 768 €</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У прямокутний трикутник із катетами 6 см і 8 см вписують прямокутник: дві його сторони лежать на катетах, одна вершина — на гіпотенузі. Якою найбільшою може бути його площа?</p></div>
+            <div class="b-hint"><p>Поклади катети на осі координат. Тоді гіпотенуза — це пряма $y = 6 - \tfrac34 x$.</p></div>
+            <div class="b-sol"><p>$A(x) = x\left(6 - \tfrac34 x\right) = -\tfrac34(x - 4)^2 + 12$: прямокутник 4 см × 3 см, <span class="b-res">$A = 12$ см²</span> — рівно половина площі трикутника.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="200" data-ph="м²"><p class="b-q-text">Яка найбільша площа $A(x) = x(40 - 2x)$?</p><div class="b-sol"><p>$-2(x - 10)^2 + 200$</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="Добуток"><p class="b-q-text">Два числа мають суму 20. Яким найбільшим може бути їхній добуток?</p><div class="b-sol"><p>$10 \cdot 10$</p></div></div>
+        <div class="b-q" data-ans="6,5" data-ph="євро"><p class="b-q-text">Яка ціна квитка дасть кінотеатру з прикладу 8 найбільшу виручку?</p><div class="b-sol"><p>$8 - 3 \cdot 0{,}5 = 6{,}50$ €</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Змішані вправи без калькулятора: а) $x^2 - 9x + 20 = 0$ &nbsp; б) $4x^2 - 25 = 0$ &nbsp; в) $x^2 + 8x + 16 = 0$ &nbsp; г) $3x^2 - 12x = 0$</p></div>
+            <div class="b-sol"><p>а) $4$, $5$ &nbsp; б) $\pm\tfrac52$ &nbsp; в) $-4$ &nbsp; г) $0$, $4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> розв’яжи ірраціональне рівняння $\sqrt{x + 6} = x$ і виконай перевірку.</p></div>
+            <div class="b-sol"><p>Підносимо до квадрата: $x^2 - x - 6 = 0$, отже, $x = 3$ або $x = -2$. Перевірка: $\sqrt{9} = 3$ ✓, $\sqrt{4} = 2 \neq -2$. <span class="b-res">Відповідь: $3$.</span></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди точки перетину параболи $y = x^2 - 2x - 3$ з прямою $y = x + 1$.</p></div>
+            <div class="b-sol"><p>$x^2 - 3x - 4 = 0 \Rightarrow x = 4$ або $x = -1$: $S_1(4; 5)$, $S_2(-1; 0)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У коло радіуса 5 см треба вписати прямокутник. Доведи: для його площі $A^2 = x^2(100 - x^2)$, якщо $x$ — одна сторона. При якому $x$ значення $A^2$, а отже, і $A$ найбільше?</p></div>
+            <div class="b-hint"><p>Діагональ — це діаметр. Заміни $u = x^2$: $A^2 = u(100 - u)$ — парабола відносно $u$.</p></div>
+            <div class="b-sol"><p>Друга сторона дорівнює $\sqrt{100 - x^2}$ (теорема Піфагора, розділ 3.1). $u(100 - u) = -(u - 50)^2 + 2500$, максимум при $u = 50$: $x = \sqrt{50} \approx 7{,}07$ см. Найбільший прямокутник — квадрат із $A = 50$ см².</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: як аль-Хорезмі доповнював квадрат" data-toc-k="Е" data-toc-short="аль-Хорезмі">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Як аль-Хорезмі доповнював квадрат</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Близько 825 року вчений Мухаммад ібн Муса аль-Хорезмі написав у Багдаді підручник про обчислення з рівняннями. З одного слова його назви, <i>аль-джабр</i>, виникло наше слово <b>алгебра</b>.
+                Його найвідоміший приклад: «Квадрат і десять його коренів дорівнюють тридцяти дев’яти». Сьогодні ми пишемо $x^2 + 10x = 39$.</p>
+            <p>Аль-Хорезмі розв’язує його за допомогою рисунка. Він креслить квадрат зі стороною $x$ і прикладає до двох його сторін по прямокутнику $5 \times x$ — разом це $10x$.
+                Фігура має площу 39. У куті бракує квадрата $5 \times 5$. Якщо його доповнити, вийде великий квадрат із площею $39 + 25 = 64$, тобто зі стороною $8$.
+                Отже, $x + 5 = 8$ і $x = 3$. Це і є виділення повного квадрата, тільки накреслене, а не обчислене. Від’ємних коренів він не знав.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Muhammad ibn Musa al-Chwarizmi, al-Kitāb al-muḫtaṣar fī ḥisāb al-ǧabr wa-l-muqābala, Багдад, близько 825.
+            Англійське видання: F. Rosen, The Algebra of Mohammed ben Musa, London 1831.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>НУЛЬ = КОРІНЬ</h4><p>Нулі функції $f$ — це корені рівняння $f(x) = 0$. У текстовій задачі — перевіряти.</p></div>
+        <div><p>$(x - 3)^2 - 4 = 0$: $1$ і $5$</p></div></div>
+    <div class="b-rueck"><div><h4>ФОРМУЛА КОРЕНІВ</h4><p>$x_{1,2} = -\tfrac{p}{2} \pm \sqrt{\left(\tfrac{p}{2}\right)^2 - q}$</p></div>
+        <div><p>$x^2 - 2x - 8 = 0$: $1 \pm 3$</p></div></div>
+    <div class="b-rueck"><div><h4>ДИСКРИМІНАНТ</h4><p>$D > 0$ — два корені, $D = 0$ — рівно один, $D < 0$ — жодного.</p></div>
+        <div><p>$x^2 + 4x + c$: $D = 4 - c$</p></div></div>
+    <div class="b-rueck"><div><h4>ВІЄТ</h4><p>$x_1 + x_2 = -p$, $x_1 \cdot x_2 = q$ · винесення за дужки, добування кореня</p></div>
+        <div><p>$x^2 + x - 12 = (x + 4)(x - 3)$</p></div></div>
+    <div class="b-rueck"><div><h4>НАЙБІЛЬШЕ Й НАЙМЕНШЕ ЗНАЧЕННЯ</h4><p>Скласти цільову функцію, знайти вершину, перевірити за змістом задачі.</p></div>
+        <div><p>$x(40 - 2x)$: максимум $200$ при $x = 10$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="-5" data-ph="x ="><p class="b-q-text">Який менший корінь рівняння $x^2 + 2x - 15 = 0$?</p><div class="b-sol"><p>$-5 \cdot 3 = -15$, $-5 + 3 = -2$</p></div></div>
+            <div class="b-q" data-ans="9" data-ph="c ="><p class="b-q-text">При якому $c$ рівняння $x^2 - 6x + c = 0$ має рівно один корінь?</p><div class="b-sol"><p>$D = 9 - c = 0$</p></div></div>
+            <div class="b-q" data-ans="36" data-ph="см²"><p class="b-q-text">Яка найбільша площа прямокутника з периметром 24 см?</p><div class="b-sol"><p>Квадрат $6 \times 6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З CAS</div>
+            <div class="b-q" data-ans="5,27" data-tol="0.01" data-ph="x ="><p class="b-q-text">Який більший нуль функції $0{,}3x^2 - 1{,}2x - 2$?</p><div class="b-sol"><p>$\approx 5{,}27$</p></div></div>
+            <div class="b-q" data-ans="768" data-ph="євро"><p class="b-q-text">Якою найбільшою може бути денна виручка прокату велосипедів із вправи 19?</p><div class="b-sol"><p>$-3(x - 4)^2 + 768$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="с"><p class="b-q-text">Коли впаде м’яч із $h(t) = -5t^2 + 20t + 25$?</p><div class="b-sol"><p>Нулі $-1$ і $5$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="parabellabor" href="../../parabellabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПАРАБОЛИ</span><span class="b-lab-what">Вершина, нулі, параметри</span></span></a>
+        <a class="b-lab" data-lab="binomischeslabor" href="../../binomischeslabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КВАДРАТ СУМИ</span><span class="b-lab-what">Виділення повного квадрата, як в аль-Хорезмі</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 9 клас · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+</body>
+</html>
