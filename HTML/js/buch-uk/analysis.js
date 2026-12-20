@@ -36,6 +36,10 @@ window.BuchUK && BuchUK.add('analysis', {
         'Funktionenschar': 'Сім’я функцій', 'Funktionenschar mit Ortskurve': 'Сім’я функцій із геометричним місцем точок екстремуму', 'Parameter $a$': 'Параметр $a$',
         'Büschel': 'Пучок', 'Parallelen': 'Паралельні', 'Gerade und Parabel': 'Пряма й парабола', 'Geradenschar': 'Сім’я прямих',
         'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Сім’я прямих із виділеною прямою для вибраного параметра',
+        // kurve (abi): Funktionsuntersuchung = дослідження функції, Sattelpunkt = точка перегину з горизонтальною дотичною
+        '$a$ (vor $x^3$)': '$a$ (при $x^3$)', '$b$ (vor $x^2$)': '$b$ (при $x^2$)', '$c$ (vor $x$)': '$c$ (при $x$)', 'Zeige auch:': 'Показати також:',
+        'nur f': 'лише f', 'f′ und f″': 'f′ і f″', 'Ableitungen zeigen': 'Показати похідні', 'Intervall': 'Проміжок', 'konstant': 'стала', 'steigt ↗': 'зростає ↗', 'fällt ↘': 'спадає ↘',
+        'Graph einer Funktion dritten Grades mit Extrem- und Wendepunkten': 'Графік функції третього степеня з точками екстремуму й перегину',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -105,6 +109,12 @@ window.BuchUK && BuchUK.add('analysis', {
         ['Schnitt mit $y = x^2 + 2$: $x^2 - ', 'Перетин з $y = x^2 + 2$: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$, дискримінант $a^2 - 4 = '],
         ['zwei Schnittpunkte.', 'дві точки перетину.'], ['kein gemeinsamer Punkt.', 'спільних точок немає.'],
         ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'рівно одна точка, пряма <b>дотикається</b> до параболи в $x = '], ['$. Das passiert für $a = \\pm 2$.', '$. Так буває при $a = \\pm 2$.'],
+        // kurve (abi)
+        ['Hochpunkt $H', 'точка максимуму $H'], ['Tiefpunkt $T', 'точка мінімуму $T'], ['keine Extrempunkte', 'точок екстремуму немає'],
+        [' · Sattelpunkt bei $x = ', ' · точка перегину з горизонтальною дотичною при $x = '], ['Wendepunkt $W', 'Точка перегину $W'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am kleinsten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт дотичної найменший.'],
+        ['$: Dort ist $f\'\'(x) = 0$ und die Steigung am größten.', '$: там $f\'\'(x) = 0$, а кутовий коефіцієнт дотичної найбільший.'],
+        ['Für $a = 0$ ist $f$ eine Parabel (oder Gerade) ohne Wendepunkt.', 'При $a = 0$ функція $f$ — парабола (або пряма) без точки перегину.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
