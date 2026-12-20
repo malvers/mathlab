@@ -57,6 +57,8 @@ window.BuchUK && BuchUK.add('funktionen', {
         'ΔT in °C': 'ΔT, °C', 'Weltbevölkerung': 'Населення світу', 'Jahr': 'Рік', 'Mrd. Menschen': 'Млрд людей', 'Messreihe': 'Ряд вимірювань',
         'Messpunkte und Regressionskurve': 'Точки вимірювань і крива регресії', 'Messpunkte lassen sich verschieben': 'Точки вимірювань можна пересувати',
         'Für ein exponentielles Modell müssen die Werte positiv sein.': 'Для показникової моделі всі значення мають бути додатними.',
+        // tageslaenge (lb1-2): slider, axes, aria ('Stunden' as in exponential)
+        'Tag des Jahres': 'День року', 't in Tagen': 't, дні', 'Stunden': 'години', 'Tageslänge in Dresden': 'Тривалість дня в Дрездені',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -153,6 +155,12 @@ window.BuchUK && BuchUK.add('funktionen', {
             (w === 'Verdopplungszeit' ? 'Час подвоєння' : 'Період напіврозпаду') + ': $' + x + '$ ' +
             BuchUK.plural(x.replace('{,}', ','), ...({ Jahre: ['рік', 'роки', 'років', 'року'], Tage: ['день', 'дні', 'днів', 'дня'], Schritte: ['крок', 'кроки', 'кроків', 'кроку'] })[u]) + '.'],
         [/>linear:<\/span>/g, '>лінійна модель:</span>'], [/>exponentiell:<\/span>/g, '>показникова модель:</span>'],
+        // tageslaenge: the date of the slider ("21. Jun" → «21 червня») and the sentence under the plot
+        [/^(\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)$/, (m, d, mo) => d + ' ' + ({ Jan: 'січня', Feb: 'лютого', 'Mär': 'березня', Apr: 'квітня', Mai: 'травня',
+            Jun: 'червня', Jul: 'липня', Aug: 'серпня', Sep: 'вересня', Okt: 'жовтня', Nov: 'листопада', Dez: 'грудня' })[mo]],
+        [/\$ · am (\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez): <b>(\d+) h (\d+) min<\/b> Tageslicht/g, (m, d, mo, h, mi) => '$ · ' + d + ' ' + ({ Jan: 'січня',
+            Feb: 'лютого', 'Mär': 'березня', Apr: 'квітня', Mai: 'травня', Jun: 'червня', Jul: 'липня', Aug: 'серпня', Sep: 'вересня', Okt: 'жовтня', Nov: 'листопада',
+            Dez: 'грудня' })[mo] + ': <b>' + h + ' год ' + mi + ' хв</b> світлового дня'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
