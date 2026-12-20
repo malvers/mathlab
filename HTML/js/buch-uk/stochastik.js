@@ -37,6 +37,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         // histo-hero (lb3)
         'Histogramm einer Wahrscheinlichkeitsverteilung': 'Гістограма розподілу ймовірностей', 'Histogramm einer Binomialverteilung': 'Гістограма біноміального розподілу',
         // book uk-10 mathegy8-uk:
+        // venn (Vereinigung = об’єднання, Durchschnitt = переріз, unvereinbar = несумісні; the events of VOPS / VPRE are uk-4 phrases)
+        'Vorlage': 'Шаблон', 'Ereignis bearbeiten': 'Яку подію змінювати', '$A$ bearbeiten': 'Змінювати $A$', '$B$ bearbeiten': 'Змінювати $B$',
+        'Verknüpfung': 'Дія', 'Verknüpfung:': 'Дія:', 'unvereinbar': 'несумісні',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -67,6 +70,15 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['Ereignis: <b>', 'Подія: <b>'], ['Zuletzt: ', 'Останні: '], ['Noch kein Versuch – starte mit +1 oder +10.', 'Ще жодної спроби — почни з +1 або +10.'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // venn (the aria label of an SVG only matches as a phrase)
+        ['Ein Glücksrad hat 12 gleich große Felder: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Wähle eine Vorlage oder stell $A$ und $B$ selbst zusammen: Ereignis wählen, dann Zahlen antippen.',
+            'Колесо фортуни має 12 однакових секторів: $\\Omega = \\{1; 2; \\ldots; 12\\}$. Вибери шаблон або сам склади $A$ і $B$: вибери подію, а потім натискай на числа.'],
+        ['Mengendiagramm der Ereignisse A und B', 'Діаграма Венна для подій A і B'], ['Additionssatz: $P(A \\cup B)', 'Теорема додавання: $P(A \\cup B)'],
+        [' · $A$ und $B$ sind <b>unvereinbar</b> ($A \\cap B = \\emptyset$), es wird nichts doppelt gezählt.', ' · $A$ і $B$ <b>несумісні</b> ($A \\cap B = \\emptyset$), нічого не пораховано двічі.'],
+        ['Gegenereignis: $P(\\overline{A})', 'Протилежна подія: $P(\\overline{A})'],
+        ['Die Zahlen, die in beiden Ereignissen liegen.', 'Числа, які належать до обох подій.'],
+        ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$: події <b>несумісні</b>, вони не можуть відбутися разом.'],
+        ['Regel von de Morgan: $', 'Закон де Моргана: $'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. Вибери другу частину й порівняй: це та сама множина.'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:

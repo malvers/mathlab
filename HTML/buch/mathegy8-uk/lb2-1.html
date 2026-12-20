@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 8 · Розділ 2.1 · Випадкові експерименти та ймовірність | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Результати й події, діаграми Венна, відносна частота, експерименти Лапласа. Розділ 2.1 інтерактивного підручника Математика · Gymnasium 8: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.1 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.1 · ТЕМАТИЧНИЙ БЛОК 2 · ЛИСТОПАД</p>
+            <h1>Випадкові експерименти та ймовірність</h1>
+            <p class="b-hero-lead">Гральний кубик, монета, колесо фортуни: що випаде наступним, не знає ніхто. І все ж із випадком можна рахувати.
+                Ти навчишся охайно записувати <b>результати</b> й <b>події</b>, сполучати події словами <b>і</b>, <b>або</b> та <b>не</b>,
+                знаходити <b>відносні частоти</b> за багатьма спробами й обчислювати <b>ймовірності</b> в експериментах Лапласа.</p>
+            <div class="b-chips"><span class="b-chip">16 ГОД.</span><span class="b-chip">4 ПУНКТИ</span><span class="b-chip">ЕКСПЕРИМЕНТИ</span><span class="b-chip">МОДЕЛЮВАННЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="gluecksrad8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>розпізнавати <b>випадкові експерименти</b> й записувати множину результатів і події у вигляді <b>множин</b></li>
+                <li>сполучати події: <b>об’єднання</b>, <b>переріз</b>, <b>різниця</b>, <b>протилежна подія</b>, діаграми Венна</li>
+                <li>знаходити <b>абсолютні</b> й <b>відносні частоти</b> і розуміти, як із них виникає ймовірність</li>
+                <li>обчислювати ймовірності в <b>експериментах Лапласа</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="0,25" data-ph="Десятковий дріб"><p class="b-q-text">Запиши $\tfrac14$ у вигляді десяткового дробу.</p><div class="b-sol"><p>$1 : 4$</p></div></div>
+            <div class="b-q" data-ans="40" data-ph="Відсотки"><p class="b-q-text">Скільки відсотків становлять 8 від 20?</p><div class="b-sol"><p>$\tfrac{8}{20} = \tfrac{40}{100}$</p></div></div>
+            <div class="b-q" data-ans="3/5" data-ph="Дріб"><p class="b-q-text">Скороти $\tfrac{12}{20}$ якомога більше.</p><div class="b-sol"><p>Скороти на 4.</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="Кількість"><p class="b-q-text">Скільки парних чисел є від 1 до 12?</p><div class="b-sol"><p>2, 4, 6, 8, 10, 12</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ПАРНЕ ЧИ ПРОСТЕ?</div>
+            <div class="b-text"><p>Колесо фортуни має 12 однакових секторів із числами від 1 до 12. Олена виграє, якщо випаде парне число, Тарас — якщо просте.</p>
+                <ul><li>У кого кращі шанси? Що відбувається, коли випадає 2?</li></ul></div>
+            <span class="b-pair">→ Пункти 2 і 4</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КНОПКА ЧИ ДЕТАЛЬ LEGO</div>
+            <div class="b-text"><p>Киньте канцелярську кнопку або деталь LEGO по 50 разів і порахуйте, як часто вона як падає. Зберіть результати всіх груп.</p>
+                <ul><li>Наскільки впевнено ви можете сказати, яка ймовірність кожного положення? Чи стають ваші оцінки кращими, коли кидків більше?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЧИ ЧЕСНИЙ КУБИК?</div>
+            <div class="b-text"><p>Хтось стверджує, що його гральний кубик підроблений.</p>
+                <ul><li>Як би ви це перевірили? Скільки разів довелося б кидати кубик? Коли б ви повірили цьому твердженню?</li></ul></div>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА З КУБИКАМИ</span><span class="b-lab-what">Яка ймовірність виграшу?</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Результати й події" data-toc-k="1" data-toc-short="1 Події">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Випадкові експерименти, результати й події</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Коли кидають гральний кубик, може випасти 1, 2, 3, 4, 5 або 6. Це можливі <b>результати</b>. «Випадає парне число» — це <b>подія</b>:
+                вона відбувається, якщо випадає 2, 4 або 6. Яке число випаде насправді, не може передбачити ніхто. Тому кидання кубика — випадковий експеримент.</p></div></div>
+            <div class="b-text"><p>Математики записують результати й події у вигляді <b>множин</b> у фігурних дужках. Множину всіх можливих результатів називають
+                <b>множиною результатів</b> і позначають грецькою буквою $\Omega$ (омега).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИПАДКОВІ ЕКСПЕРИМЕНТИ</div>
+                <div class="b-text">
+                    <p><b>Випадковий експеримент</b> має кілька можливих <b>результатів</b>, і не можна передбачити, який із них настане. Його можна повторювати за однакових умов.</p>
+                    <p><b>Множина результатів</b> $\Omega$ містить усі результати; для кубика $\Omega = \{1; 2; 3; 4; 5; 6\}$.</p>
+                    <p><b>Подія</b> — це підмножина множини $\Omega$, наприклад «парне число»: $E = \{2; 4; 6\}$. Вона <b>відбувається</b>, якщо випадає один із її результатів.</p>
+                    <p>Саму $\Omega$ називають <b>вірогідною подією</b>, порожню множину $\{\,\}$ — <b>неможливою подією</b>.</p>
+                    <p>$4 \in E$ означає «4 є елементом $E$», $\;3 \notin E$ означає «3 не є елементом $E$».</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Крапка з комою:</b> у множинах числа відокремлюють крапкою з комою. Так $\{1{,}5;\,2\}$ не сплутаєш із трьома числами.</p>
+            <p class="b-note"><b>Не випадковість:</b> якщо покласти монету на стіл гербом догори, результат відомий заздалегідь. Це не випадковий експеримент.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПОДІЯ НА КОЛЕСІ ФОРТУНИ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай кількість секторів і натисни на сектори, які мають належати до твоєї події $E$. Закрути колесо: подія $E$ відбулася?</p>
+        <div data-widget="gluecksrad8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · МНОЖИНИ РЕЗУЛЬТАТІВ</div>
+            <div class="b-text"><p>Запиши множину результатів: а) підкинути монету &nbsp; б) закрутити колесо фортуни з червоним, жовтим і синім кольорами &nbsp; в) підкинути дві монети одну за одною</p></div>
+            <div class="b-sol"><p>а) <span class="b-res">$\Omega = \{\text{Г}; \text{Ч}\}$</span> — герб і число &nbsp; б) <span class="b-res">$\Omega = \{\text{ч}; \text{ж}; \text{с}\}$</span></p>
+                <p>в) <span class="b-res">$\Omega = \{\text{ГГ}; \text{ГЧ}; \text{ЧГ}; \text{ЧЧ}\}$</span>. $\text{ГЧ}$ і $\text{ЧГ}$ — різні результати: одного разу герб випав першим, іншого — другим.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ПОДІЇ</div>
+            <div class="b-text"><p>Гральний кубик: запиши у вигляді множини. $A$: «більше за 4», $B$: «просте число», $C$: «випало 7 очок», $D$: «не більше за 6».</p></div>
+            <div class="b-sol"><p>$A = \{5; 6\}$, $\;B = \{2; 3; 5\}$, $\;C = \{\,\}$ — <span class="b-res">неможлива</span>, $\;D = \Omega$ — <span class="b-res">вірогідна</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи це випадковий експеримент? Обґрунтуй. а) кинути гральний кубик &nbsp; б) витягнути квиток із лотерейного барабана &nbsp; в) покласти монету гербом догори &nbsp; г) підкинути кришку від пляшки</p></div>
+            <div class="b-sol"><p>а) так &nbsp; б) так &nbsp; в) ні, результат відомий заздалегідь &nbsp; г) так, хоча обидва положення не однаково ймовірні</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Колесо фортуни має сектори від 1 до 10. Запиши у вигляді множини: а) парне число &nbsp; б) ділиться на 3 &nbsp; в) більше за 10 &nbsp; г) квадрат натурального числа</p></div>
+            <div class="b-sol"><p>а) $\{2; 4; 6; 8; 10\}$ &nbsp; б) $\{3; 6; 9\}$ &nbsp; в) $\{\,\}$ &nbsp; г) $\{1; 4; 9\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>В урні лежать червона, синя й зелена кульки. Ти витягуєш дві кульки одну за одною, не повертаючи першу. Запиши множину результатів.
+            Скільки результатів буде, якщо першу кульку повернути?</p></div>
+            <div class="b-sol"><p>$\Omega = \{\text{чс}; \text{чз}; \text{сч}; \text{сз}; \text{зч}; \text{зс}\}$, тобто 6 результатів. З поверненням додаються $\text{чч}$, $\text{сс}$, $\text{зз}$: 9 результатів.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Опиши словами події під час кидання кубика: а) $\{1; 3; 5\}$ &nbsp; б) $\{5; 6\}$ &nbsp; в) $\{1; 2; 3; 4; 5; 6\}$ &nbsp; г) $\{1; 4\}$</p></div>
+            <div class="b-sol"><p>а) непарне число &nbsp; б) не менше за 5 &nbsp; в) будь-яке число, вірогідна подія &nbsp; г) квадрат натурального числа</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Скільки різних подій є під час підкидання монети з $\Omega = \{\text{Г}; \text{Ч}\}$? Перелічи всі підмножини. А скільки їх для кубика?</p></div>
+            <div class="b-hint"><p>Кожен результат або належить до події, або ні: дві можливості для кожного результату.</p></div>
+            <div class="b-sol"><p>Монета: $\{\,\}$, $\{\text{Г}\}$, $\{\text{Ч}\}$, $\{\text{Г}; \text{Ч}\}$, тобто $4 = 2^2$. Кубик: $2^6 = 64$ події.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="Кількість"><p class="b-q-text">Скільки результатів має експеримент «підкинути дві монети одну за одною»?</p><div class="b-sol"><p>$\text{ГГ}$, $\text{ГЧ}$, $\text{ЧГ}$, $\text{ЧЧ}$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Кількість"><p class="b-q-text">Скільки елементів має подія «просте число» для кубика?</p><div class="b-sol"><p>$\{2; 3; 5\}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Подія «випало 7 очок» для кубика …</p><div class="b-mc"><button>неможлива</button><button>вірогідна</button><button>це результат</button></div><div class="b-sol"><p>Це порожня множина.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Дії над подіями" data-toc-k="2" data-toc-short="2 Дії">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Дії над подіями</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>На колесі фортуни із секторами від 1 до 12 подія $A$ — «парне число», а $B$ — «просте число». «$A$ або $B$» означає: випадає парне число, або просте,
+                або обидва водночас. «$A$ і $B$» означає: обидва водночас. Це вдається лише числу 2 — єдиному парному простому числу.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДІЇ НАД ПОДІЯМИ</div>
+                <div class="b-text">
+                    <p>$A \cup B$ (<b>об’єднання</b>, «$A$ або $B$»): відбувається принаймні одна з двох подій.</p>
+                    <p>$A \cap B$ (<b>переріз</b>, «$A$ і $B$»): відбуваються обидві події.</p>
+                    <p>$A \setminus B$ (<b>різниця</b>, «$A$ без $B$»): $A$ відбувається, а $B$ — ні.</p>
+                    <p>$\overline{A}$ (<b>протилежна подія</b>, «не $A$»): усі результати, які не належать до $A$.</p>
+                    <p>У повсякденні «або» часто означає «або …, або …». У математиці «або» включає й випадок «обидва».</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Щоб запам’ятати:</b> $\cup$ схоже на чашку, у яку потрапляє все. $\cap$ схоже на дах над тим, що спільне для обох.</p>
+            <p class="b-note"><b>Діаграма Венна:</b> події — це круги в прямокутнику, який зображає $\Omega$. Там, де круги перекриваються, лежить $A \cap B$. Названа на честь англійця Джона Венна.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПОДІЇ ЯК МНОЖИНИ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери шаблон або сам склади $A$ і $B$. Потім спробуй дії над подіями й поспостерігай, які сектори до них належать.</p>
+        <div data-widget="venn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ДІЇ НАД ПОДІЯМИ</div>
+            <div class="b-text"><p>Колесо фортуни від 1 до 12, $A = \{2; 4; 6; 8; 10; 12\}$ (парні), $B = \{2; 3; 5; 7; 11\}$ (прості). Знайди $A \cup B$, $A \cap B$, $A \setminus B$ і $\overline{B}$.</p></div>
+            <div class="b-sol"><p>$A \cup B = \{2; 3; 4; 5; 6; 7; 8; 10; 11; 12\}$ — <span class="b-res">10 елементів</span>, $\;A \cap B = \{2\}$</p>
+                <p>$A \setminus B = \{4; 6; 8; 10; 12\}$, $\;\overline{B} = \{1; 4; 6; 8; 9; 10; 12\}$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПЕРЕКЛАДАЄМО СЛОВАМИ</div>
+            <div class="b-text"><p>Кубик, $A$: «парне», $B$: «більше за 3». Що означає $\overline{A} \cap B$? Запиши множину.</p></div>
+            <div class="b-sol"><p>«не парне і більше за 3», тобто непарне й більше за 3: <span class="b-res">$\{5\}$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$\Omega = \{1; 2; \ldots; 10\}$, $A = \{1; 2; 3; 4\}$, $B = \{3; 4; 5; 6\}$. Знайди $A \cup B$, $A \cap B$, $A \setminus B$ і $\overline{A}$.</p></div>
+            <div class="b-sol"><p>$\{1; 2; 3; 4; 5; 6\}$, $\;\{3; 4\}$, $\;\{1; 2\}$, $\;\{5; 6; 7; 8; 9; 10\}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>«Хочеш чаю чи кави?» — «Так». Чому ця відповідь математично правильна?</p></div>
+            <div class="b-sol"><p>У математиці «чай або кава» є правдою, якщо хочеться принаймні одного з них. Саме це й каже «так», лише не видає, чого саме.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Кубик, $A$: «не менше за 5», $B$: «непарне». Запиши у вигляді множини й опиши словами: а) $A \cap B$ &nbsp; б) $A \cup B$ &nbsp; в) $\overline{A}$ &nbsp; г) $\overline{A} \cap \overline{B}$</p></div>
+            <div class="b-sol"><p>а) $\{5\}$ &nbsp; б) $\{1; 3; 5; 6\}$ &nbsp; в) не більше за 4: $\{1; 2; 3; 4\}$ &nbsp; г) ні не менше за 5, ні непарне: $\{2; 4\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У класі з 30 учнів 18 грають на музичному інструменті, 12 займаються спортом у клубі, 7 — і те, і те. Накресли діаграму Венна. Скільки учнів не робить ні того, ні того?</p></div>
+            <div class="b-sol"><p>Лише інструмент: $18 - 7 = 11$, лише спорт: $12 - 7 = 5$, обидва: 7. Разом 23, отже, <b>7</b> учнів не роблять ні того, ні того.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Обґрунтуй за діаграмою Венна: $\overline{A \cup B} = \overline{A} \cap \overline{B}$. Сформулюй це правило словами.</p></div>
+            <div class="b-sol"><p>Поза обома кругами лежить саме те, що не належить ні до $A$, ні до $B$. «Не ($A$ або $B$)» — те саме, що «не $A$ і не $B$».</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="10" data-ph="Кількість"><p class="b-q-text">Скільки елементів має $A \cup B$ у прикладі 3?</p><div class="b-sol"><p>Бракує лише 1 і 9.</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="учнів"><p class="b-q-text">Скільки учнів у вправі 9 не роблять ні того, ні того?</p><div class="b-sol"><p>$30 - 23$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">«$A$ і $B$» записують …</p><div class="b-mc"><button>$A \cup B$</button><button>$A \cap B$</button><button>$A \setminus B$</button></div><div class="b-sol"><p>Це переріз.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Частота й ймовірність" data-toc-k="3" data-toc-short="3 Частота">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">ЕКСПЕРИМЕНТИ · 4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Частота й ймовірність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Канцелярська кнопка падає на спинку або на бік. Яка ймовірність «на спинку»? Обчислити її не можна, бо кнопка не симетрична.
+                Доводиться перевіряти на досліді: кидати дуже багато разів і рахувати.</p></div></div>
+            <div class="b-text"><p><b>Абсолютна частота</b> показує, скільки разів відбулася подія. Інформативніша частка від усіх спроб — <b>відносна частота</b>.
+                За малої кількості спроб вона дико стрибає. За великої кількості спроб вона коливається навколо сталого значення. Це значення називають <b>ймовірністю</b> події.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЧАСТОТА Й ЙМОВІРНІСТЬ</div>
+                <div class="b-text">
+                    <p><b>Абсолютна частота</b> $H_n(E)$: скільки разів подія $E$ відбулася за $n$ спроб.</p>
+                    <p><b>Відносна частота</b> $h_n(E) = \dfrac{H_n(E)}{n}$: частка — звичайним дробом, десятковим дробом або у відсотках.</p>
+                    <p>За великої кількості спроб відносна частота <b>стабілізується</b>. Значення, навколо якого вона коливається, називають <b>ймовірністю</b> $P(E)$.</p>
+                    <p>Завжди $0 \le P(E) \le 1$, $\;P(\Omega) = 1$ і $P(\{\,\}) = 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Симетричний чи ні?</b> Для монети, кубика й колеса фортуни з однаковими секторами всі результати рівноможливі. Для кнопки, деталі LEGO чи кришки від пляшки допомагає лише дослід.</p>
+            <p class="b-note"><b>$P$</b> походить від латинського <i>probabilitas</i> — ймовірність.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВІДНОСНА ЧАСТОТА СТАБІЛІЗУЄТЬСЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери монету або кубик і проведи експеримент 1, 10, 100 або 1000 разів. До якого значення наближається крива?</p>
+        <div data-widget="simulation"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ДЕТАЛЬ LEGO</div>
+            <div class="b-text"><p>Деталь LEGO кинули 400 разів (приклад даних). 236 разів вона впала на основу шипами догори, 132 рази — на бік і 32 рази — на шипи.
+                Знайди відносні частоти й оціни ймовірності.</p></div>
+            <div class="b-sol"><p>$\tfrac{236}{400} = 0{,}59$, $\;\tfrac{132}{400} = 0{,}33$, $\;\tfrac{32}{400} = 0{,}08$. Разом $1$.</p>
+                <p>Оцінка: <span class="b-res">$P(\text{шипами догори}) \approx 0{,}59$</span>. Більше кидків роблять оцінку надійнішою.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ЗНАМЕНИТІ ПІДКИДАННЯ МОНЕТИ</div>
+            <div class="b-text"><p>Природознавець Бюффон у XVIII столітті підкинув монету 4040 разів і 2048 разів отримав герб. Статистик Карл Пірсон близько 1900 року підкинув її навіть 24 000 разів і 12 012 разів отримав герб. Обчисли відносні частоти.</p></div>
+            <div class="b-sol"><p>Бюффон: $\tfrac{2048}{4040} \approx 0{,}507$. Пірсон: $\tfrac{12\,012}{24\,000} \approx 0{,}5005$.</p>
+                <p><span class="b-res">Більше кидків — ближче до $0{,}5$.</span> Але рівно $0{,}5$ навіть за дуже великої кількості кидків — випадковість.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Кубик кинули 60 разів: 1 випала 8 разів, 2 — 11 разів, 3 — 9 разів, 4 — 12 разів, 5 і 6 — по 10 разів. Знайди відносні частоти. Чи підроблений кубик?</p></div>
+            <div class="b-sol"><p>Приблизно $0{,}13$; $0{,}18$; $0{,}15$; $0{,}20$; $0{,}17$; $0{,}17$. Такі коливання навколо $\tfrac16 \approx 0{,}17$ за 60 кидків — це нормально. Доказом підробки це не є.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Які числа не можуть бути ймовірністю? $0{,}7$; $\;1{,}2$; $\;-0{,}1$; $\;100\,\%$; $\;\tfrac32$; $\;0$</p></div>
+            <div class="b-sol"><p>$1{,}2$, $-0{,}1$ і $\tfrac32$: ймовірність завжди лежить між $0$ і $1$, тобто між $0\,\%$ і $100\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Проведіть експеримент із кнопкою або деталлю LEGO: кожна група кидає 50 разів. Після кожної групи нанесіть на діаграму відносну частоту всіх дотеперішніх кидків. Що ви помічаєте?</p></div>
+            <div class="b-sol"><p>Спочатку крива сильно коливається, а потім заспокоюється. Значення, навколо якого вона коливається, — найкраща оцінка ймовірності.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Під час підрахунку транспорту 35 з 250 автомобілів перевищили швидкість. Оціни ймовірність того, що наступний автомобіль перевищить швидкість. Скільки таких автомобілів ти очікуєш серед 1000?</p></div>
+            <div class="b-sol"><p>$\tfrac{35}{250} = 0{,}14$, отже, приблизно $140$ з 1000 автомобілів.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Тимофій підкидає монету 10 разів і 7 разів отримує герб. Він каже: «Ймовірність герба дорівнює 0,7». Що ти на це скажеш?</p></div>
+            <div class="b-sol"><p>$0{,}7$ — це лише відносна частота за 10 кидків, а вона за такої малої кількості кидків сильно коливається. Для чесної монети $P(\text{Г}) = 0{,}5$. Лише дуже багато кидків дають хорошу оцінку.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,59" data-ph="Частка"><p class="b-q-text">Відносна частота для «шипами догори» в прикладі 5?</p><div class="b-sol"><p>$\tfrac{236}{400}$</p></div></div>
+        <div class="b-q" data-ans="140" data-ph="автомобілів"><p class="b-q-text">Скільки автомобілів із перевищенням швидкості ти очікуєш серед 1000 (вправа 14)?</p><div class="b-sol"><p>$0{,}14 \cdot 1000$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Чи може ймовірність дорівнювати $1{,}2$?</p><div class="b-mc"><button>так</button><button>ні</button></div><div class="b-sol"><p>Щонайбільше $1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Експерименти Лапласа" data-toc-k="4" data-toc-short="4 Лаплас">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 4</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">4</span>Експерименти Лапласа</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У чесного кубика жодна кількість очок не має переваги. Кожна має однакову ймовірність, тобто по $\tfrac16$.
+                Для «парного числа» підходять 3 із 6 результатів: $P = \tfrac36 = \tfrac12$. Тут не треба кидати — тут можна обчислювати.</p></div></div>
+            <div class="b-text"><p>Якщо всі результати рівноможливі, експеримент називають <b>експериментом Лапласа</b> (в українських підручниках — класичне означення ймовірності). Тоді просто рахують: сприятливі результати поділити на можливі.
+                Обережно з двома кубиками: суми очок від 2 до 12 <b>не</b> рівноможливі. Рівноможливі 36 пар із першого й другого кубика.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛО ЛАПЛАСА</div>
+                <div class="b-text">
+                    <p>Випадковий експеримент, у якому всі результати <b>рівноможливі</b>, називають <b>експериментом Лапласа</b>. Тоді:</p>
+                    <p>$P(E) = \dfrac{|E|}{|\Omega|} = \dfrac{\text{кількість результатів, сприятливих для } E}{\text{кількість усіх можливих результатів}}$</p>
+                    <p><b>Протилежна подія:</b> $P(\overline{E}) = 1 - P(E)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>П’єр-Симон Лаплас</b> (1749–1827) описав це правило 1812 року у своїй великій праці з теорії ймовірностей «Théorie analytique des probabilités».</p>
+            <p class="b-note"><b>Не експеримент Лапласа:</b> перемкни колесо фортуни з пункту 1 на «різні». Тоді важить розмір секторів, а не їхня кількість.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДВА КУБИКИ, 36 РЕЗУЛЬТАТІВ</div>
+        <p class="b-help" style="margin:0 0 12px">Кожна клітинка — це пара з першого й другого кубика, усі 36 рівноможливі. Залиш «Сума очок» і вибери значення: сприятливі клітинки підсвітяться.
+            Інші випадкові величини — погляд уперед на 10 клас.</p>
+        <div data-widget="verteilung" data-start="sum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 7 · КОЛЕСО ФОРТУНИ Й УРНА</div>
+            <div class="b-text"><p>а) Колесо фортуни з 8 однаковими секторами від 1 до 8: $P(\text{число більше за } 5)$? &nbsp; б) Урна з 3 червоними, 5 синіми й 2 зеленими кульками: $P(\text{не синя})$?</p></div>
+            <div class="b-sol"><p>а) $E = \{6; 7; 8\}$: <span class="b-res">$P(E) = \tfrac38$</span></p>
+                <p>б) $P(\text{синя}) = \tfrac{5}{10}$, отже, <span class="b-res">$P(\text{не синя}) = 1 - \tfrac12 = \tfrac12$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 8 · ДВА КУБИКИ</div>
+            <div class="b-text"><p>З якою ймовірністю сума очок а) дорівнює 7, б) не менша за 11, в) не дорівнює 7?</p></div>
+            <div class="b-sol"><p>а) $(1; 6), (2; 5), (3; 4), (4; 3), (5; 2), (6; 1)$: <span class="b-res">$\tfrac{6}{36} = \tfrac16$</span></p>
+                <p>б) $(5; 6), (6; 5), (6; 6)$: <span class="b-res">$\tfrac{3}{36} = \tfrac{1}{12}$</span> &nbsp; в) <span class="b-res">$1 - \tfrac16 = \tfrac56$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Кидають гральний кубик. Обчисли а) $P(6)$ &nbsp; б) $P(\text{парне})$ &nbsp; в) $P(\text{не більше за } 2)$ &nbsp; г) $P(\text{не } 6)$</p></div>
+            <div class="b-sol"><p>а) $\tfrac16$ &nbsp; б) $\tfrac12$ &nbsp; в) $\tfrac26 = \tfrac13$ &nbsp; г) $\tfrac56$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Експеримент Лапласа чи ні? а) монета &nbsp; б) канцелярська кнопка &nbsp; в) колесо фортуни з різними за розміром секторами &nbsp; г) витягнути карту з добре перетасованої колоди</p></div>
+            <div class="b-sol"><p>а) так &nbsp; б) ні &nbsp; в) ні &nbsp; г) так</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У лотерейному барабані 200 квитків: 4 головні виграші, 36 дрібних виграшів, решта — невиграшні квитки. Яка ймовірність а) головного виграшу &nbsp; б) будь-якого виграшу &nbsp; в) невиграшного квитка?</p></div>
+            <div class="b-sol"><p>а) $\tfrac{4}{200} = 0{,}02$ &nbsp; б) $\tfrac{40}{200} = 0{,}2$ &nbsp; в) $1 - 0{,}2 = 0{,}8$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Два кубики: з якою ймовірністю на обох однакове число (дубль)? З якою ймовірністю сума очок — просте число?</p></div>
+            <div class="b-hint"><p>Прості числа від 2 до 12: 2, 3, 5, 7, 11. Для кожного порахуй відповідні клітинки.</p></div>
+            <div class="b-sol"><p>Дубль: $\tfrac{6}{36} = \tfrac16$. Просте число: $1 + 2 + 4 + 6 + 2 = 15$ клітинок, отже, $\tfrac{15}{36} = \tfrac{5}{12}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Колесо фортуни з досліджень має сектори від 1 до 12. Олена виграє, якщо випаде парне число, Тарас — якщо просте. Обчисли ймовірності виграшу обох.
+            Як можна змінити правило, щоб у них були однакові шанси?</p></div>
+            <div class="b-sol"><p>Олена: $\tfrac{6}{12} = \tfrac12$, Тарас: $\tfrac{5}{12}$. Наприклад, Тарас виграє й тоді, коли випаде 1: тоді в нього 6 секторів і такі самі шанси. Коли випадає 2, виграють обоє.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1/6" data-ph="Дріб"><p class="b-q-text">$P(\text{сума очок } 7)$ для двох кубиків?</p><div class="b-sol"><p>$\tfrac{6}{36}$</p></div></div>
+        <div class="b-q" data-ans="5/6" data-ph="Дріб"><p class="b-q-text">$P(\text{не } 6)$ для одного кубика?</p><div class="b-sol"><p>$1 - \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="0,8" data-ph="Десятковий дріб"><p class="b-q-text">$P(\text{невиграшний квиток})$ у вправі 18?</p><div class="b-sol"><p>$\tfrac{160}{200}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>В урні 4 червоні, 6 жовтих і 10 білих кульок. Обчисли $P(\text{червона})$, $P(\text{жовта або біла})$ і $P(\text{не біла})$.</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{20} = \tfrac15$, $\;\tfrac{16}{20} = \tfrac45$, $\;\tfrac{10}{20} = \tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>З колоди для гри в скат із 32 карт (4 масті, у кожній 7, 8, 9, 10, валет, дама, король, туз) витягують одну карту. $A$: чирва, $B$: валет. Обчисли $P(A)$, $P(B)$, $P(A \cap B)$ і $P(A \cup B)$.</p></div>
+            <div class="b-sol"><p>$\tfrac{8}{32} = \tfrac14$, $\;\tfrac{4}{32} = \tfrac18$, $\;\tfrac{1}{32}$ (валет чирва), $\;\tfrac{8 + 4 - 1}{32} = \tfrac{11}{32}$: валета чирву не можна рахувати двічі.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Колесо фортуни має два сектори: червоний із центральним кутом $90^\circ$ і синій із кутом $270^\circ$. Чи це експеримент Лапласа? Знайди $P(\text{червоний})$ і опиши колесо Лапласа з такою самою ймовірністю.</p></div>
+            <div class="b-sol"><p>Ні, сектори різні за розміром. $P(\text{червоний}) = \tfrac{90}{360} = \tfrac14$. Таку саму ймовірність має колесо Лапласа з 4 однаковими секторами, з яких один червоний.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Кубик кидають 600 разів. Скільки приблизно разів ти очікуєш шістку? Ліза отримує 140 шісток. Чи підроблений її кубик? Що їй слід зробити, щоб вирішити впевненіше?</p></div>
+            <div class="b-sol"><p>Приблизно $100$ разів. 140 шісток — це відносна частота приблизно $0{,}23$: вагомий натяк, але не доказ. Більше кидків роблять рішення впевненішим. Точні правила для цього ти вивчатимеш у 12 класі.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: 10 000 підкидань монети" data-toc-k="Е" data-toc-short="Керрич">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Десять тисяч підкидань монети в таборі</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Математика <b>Джона Керрича</b> під час Другої світової війни затримали в Данії й утримували в таборі в Ютландії.
+                Часу в нього було багато, і він використав його для експерименту: підкинув монету <b>10 000 разів</b> і записав кожен результат.</p>
+            <p>Після перших 100 кидків герб випав лише 44 рази, відносна частота становила $0{,}44$. Що довше він кидав, то спокійнішою ставала крива.
+                Наприкінці було 5067 гербів і 4933 числа — відносна частота $0{,}5067$. Саме так, як ти бачиш у симуляції:
+                відносна частота наближається до ймовірності $0{,}5$, але майже ніколи не влучає в неї точно.</p>
+            <p>Після війни Керрич опублікував свої кидки в книжці. Його числа досі трапляються в підручниках зі статистики.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> J. E. Kerrich: An Experimental Introduction to the Theory of Probability. Kopenhagen 1946.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МНОЖИНА РЕЗУЛЬТАТІВ</h4><p>усі можливі результати випадкового експерименту</p></div>
+        <div><p>Кубик: $\Omega = \{1; 2; 3; 4; 5; 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ПОДІЯ</h4><p>підмножина $\Omega$, вірогідна й неможлива події</p></div>
+        <div><p>парне: $\{2; 4; 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ДІЇ НАД ПОДІЯМИ</h4><p>$\cup$ або, $\cap$ і, $\setminus$ без, $\overline{A}$ не</p></div>
+        <div><p>парне $\cap$ просте $= \{2\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ЧАСТОТА</h4><p>$h_n(E) = \tfrac{H_n(E)}{n}$ стабілізується біля ймовірності</p></div>
+        <div><p>Пірсон: $\tfrac{12\,012}{24\,000} \approx 0{,}5005$</p></div></div>
+    <div class="b-rueck"><div><h4>ЛАПЛАС</h4><p>$P(E) = \tfrac{|E|}{|\Omega|}$, $\;P(\overline{E}) = 1 - P(E)$</p></div>
+        <div><p>два кубики: $P(\text{сума } 7) = \tfrac{6}{36}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="1/2" data-ph="Дріб"><p class="b-q-text">$P(\text{парна кількість очок})$ для кубика?</p><div class="b-sol"><p>$\tfrac36$</p></div></div>
+            <div class="b-q" data-ans="1/12" data-ph="Дріб"><p class="b-q-text">$P(\text{сума очок не менша за } 11)$ для двох кубиків?</p><div class="b-sol"><p>$\tfrac{3}{36}$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Колесо фортуни від 1 до 12, $A$: парне, $B$: просте. $A \cap B$ — це …</p><div class="b-mc"><button>$\{2; 3\}$</button><button>$\{\,\}$</button><button>$\{2\}$</button></div><div class="b-sol"><p>Єдине парне просте число.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · ЗАСТОСУВАННЯ</div>
+            <div class="b-q" data-ans="5/12" data-ph="Дріб"><p class="b-q-text">$P(\text{сума очок — просте число})$ для двох кубиків (вправа 19)?</p><div class="b-sol"><p>$\tfrac{15}{36}$</p></div></div>
+            <div class="b-q" data-ans="11/32" data-ph="Дріб"><p class="b-q-text">$P(A \cup B)$ для колоди карт (вправа 22)?</p><div class="b-sol"><p>$\tfrac{8 + 4 - 1}{32}$</p></div></div>
+            <div class="b-q" data-ans="0,5067" data-tol="0.0001" data-ph="Десятковий дріб"><p class="b-q-text">Відносна частота герба в Керрича з чотирма знаками після коми?</p><div class="b-sol"><p>$\tfrac{5067}{10\,000}$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Тисяча кульок — і з’являється форма</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА З КУБИКАМИ</span><span class="b-lab-what">Два кубики з власними написами</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 8 клас · тематичний блок 2 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-uk/spiele.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-uk/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-uk/gy8.js"></script>
+</body>
+</html>
