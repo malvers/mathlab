@@ -189,16 +189,18 @@
         return { t: h.t, feel: null, code: hourCode(h), isDay: h.isDay, wind: h.wind, dir: h.dir };
     }
 
-    // The daily weather code is the worst of the day: a 10 % drizzle hour makes a rain icon. When the day stays dry after
-    // all (under 0.3 mm and under 50 %), its look follows the sunshine - the rain probability still stands beside it;
-    // a "bedeckt" day with many hours of sun shows sun and clouds.
+    // The daily weather code is the worst hour of all 24: a 10 % drizzle hour makes a rain icon, an overcast evening after
+    // sunset makes a "bedeckt" day. So a dry day (or a rain code that stays under 0.3 mm and under 50 %) is drawn from its
+    // daytime sky - the share of daylight with sunshine - never darker than its code says. Open-Meteo counts sunshine from
+    // 120 W/m2 of direct light, so a cloudless winter day reaches about 0.9 of the daylight: from 0.8 it is "klar".
+    // A real chance of a shower (from 20 % or a measurable amount) keeps a cloud on the sun; the probability stands beside it.
     function dayCode(d) {
         const c = d.code;
         const ratio = d.daylight ? (d.sunshine || 0) / d.daylight : 0;
-        const sunny = ratio >= 0.6 ? 1 : ratio >= 0.3 ? 2 : 3;
-        if (c >= 51 && (d.pp == null || d.pp < 50) && (d.mm || 0) < 0.3) return sunny;
-        if (c === 3 && ratio >= 0.3) return sunny;
-        if (c === 2 && ratio >= 0.7) return 1;
+        let sky = ratio >= 0.8 ? 0 : ratio >= 0.6 ? 1 : ratio >= 0.3 ? 2 : 3;
+        if (sky === 0 && ((d.pp || 0) >= 20 || (d.mm || 0) >= 0.1)) sky = 1;
+        if (c >= 51 && (d.pp == null || d.pp < 50) && (d.mm || 0) < 0.3) return sky;
+        if (c != null && c <= 3) return Math.min(c, sky);
         return c;
     }
     // an hour's look: a rain code with little probability and no rain is drawn as clouds
