@@ -46,6 +46,12 @@ window.BuchUK && BuchUK.add('funktionen', {
         'senkrecht $x = 0$, waagerecht $y = 0$': 'вертикальна $x = 0$, горизонтальна $y = 0$',
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // parameter (Grundfunktion = базова функція; the sentence "Der Graph ist …" by the rules below)
+        'Grundfunktion': 'Базова функція', 'Grundfunktion und veränderte Funktion': 'Базова функція й змінена функція',
+        'Das ist die Grundfunktion selbst.': 'Це сама базова функція.',
+        // parabel (Scheitelpunktform = запис через вершину; the widget's "Normalform" a·x² + b·x + c is the загальний вигляд of the page)
+        'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung nach rechts $d$': 'Зсув праворуч $d$', 'Verschiebung nach oben $e$': 'Зсув угору $e$',
+        'Für $a = 0$ ist der Graph keine Parabel, sondern eine Gerade.': 'При $a = 0$ графік — не парабола, а пряма.',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -89,6 +95,15 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['$ · Mittellinie $y = ', '$ · середня лінія $y = '], ['$ · Wertebereich $', '$ · множина значень $'],
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // parameter: the slider labels "$c \cdot f(x)$: strecken in $y$-Richtung", c = 0 in f(c·x)
+        [': strecken in $y$-Richtung', ': розтяг уздовж осі $y$'], [': verschieben in $y$-Richtung', ': зсув уздовж осі $y$'],
+        [': stauchen in $x$-Richtung', ': стиск уздовж осі $x$'], [': verschieben in $x$-Richtung', ': зсув уздовж осі $x$'],
+        ['mit $c = 0$ ist $g(x) = f(0)$ konstant', 'при $c = 0$ функція $g(x) = f(0)$ стала'],
+        // parabel: the aria-label of the plot, the lines under the graph
+        ['Parabel mit verschiebbarem Scheitelpunkt', 'Парабола з вершиною, яку можна пересувати'],
+        ['eine (doppelte) Nullstelle: $x = ', 'один (подвійний) нуль: $x = '], ['Nullstellen: $x_1 = ', 'Нулі: $x_1 = '],
+        ['Scheitelpunktform: $f(x) = ', 'Запис через вершину: $f(x) = '], ['$ · Scheitel $S(', '$ · вершина $S('],
+        ['Normalform: $f(x) = ', 'Загальний вигляд: $f(x) = '],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -121,6 +136,20 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
+        // parameter: "Der Graph ist …" with impersonal forms (відображено, розтягнуто, зсунуто), so no gender agreement is needed
+        [/(<p style="margin:0">)Der Graph ist (?=gespiegelt|in \$[xy]\$-Richtung|um \$|mit \$c = 0)/g, '$1Графік '],
+        [/gespiegelt an der \$([xy])\$-Achse und mit \$([^$]+)\$ (gestreckt|gestaucht)/g,
+            (m, ax, f, w) => 'відображено відносно осі $' + ax + '$ і ' + (w === 'gestreckt' ? 'розтягнуто' : 'стиснуто') + ' з коефіцієнтом $' + f + '$'],
+        [/gespiegelt an der \$([xy])\$-Achse, in \$x\$-Richtung mit Faktor (\$[^$]+\$)/g,
+            (m, ax, f) => 'відображено відносно осі $' + ax + '$ і змінено вздовж осі $x$ з коефіцієнтом ' + f],
+        [/gespiegelt an der \$([xy])\$-Achse/g, (m, ax) => 'відображено відносно осі $' + ax + '$'],
+        [/in \$([xy])\$-Richtung mit Faktor (\$[^$]+\$) (gestreckt|gestaucht)/g,
+            (m, ax, f, w) => (w === 'gestreckt' ? 'розтягнуто' : 'стиснуто') + ' вздовж осі $' + ax + '$ з коефіцієнтом ' + f],
+        [/um \$([^$]+)\$ nach (links|rechts|oben|unten) verschoben/g,
+            (m, c, d) => 'зсунуто на $' + c + '$ ' + { links: 'ліворуч', rechts: 'праворуч', oben: 'угору', unten: 'униз' }[d]],
+        // parabel: no zeros
+        [/keine Nullstellen: Der Scheitel liegt (über|unter) der \$x\$-Achse und die Parabel ist nach (oben|unten) geöffnet\./g,
+            (m, l, o) => 'нулів немає: вершина лежить ' + (l === 'über' ? 'вище' : 'нижче') + ' від осі $x$, а вітки параболи напрямлені ' + (o === 'oben' ? 'вгору' : 'вниз') + '.'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
