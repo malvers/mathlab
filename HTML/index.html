@@ -2038,7 +2038,7 @@
         </div>
     </div>
 
-    <!-- Language switcher (flags only): role="button" + Tab/Enter/Space -->
+    <!-- Language switcher (flags only): role="button" + Tab/Enter/Space. No Kenyan flag: Swahili is not offered for now (Doc, 20.12.2026) -->
     <div class="index-lang-switcher" role="toolbar" aria-label="Sprache / Language">
         <span role="button" tabindex="0" data-lang="de" onclick="setLanguage('de')" class="lang-flag" title="Deutsch">🇩🇪</span>
         <span role="button" tabindex="0" data-lang="es" onclick="setLanguage('es')" class="lang-flag" title="Español">🇪🇸</span>
@@ -2047,7 +2047,6 @@
         <span role="button" tabindex="0" data-lang="fr" onclick="setLanguage('fr')" class="lang-flag" title="Français">🇫🇷</span>
         <span role="button" tabindex="0" data-lang="pt" onclick="setLanguage('pt')" class="lang-flag" title="Português">🇵🇹</span>
         <span role="button" tabindex="0" data-lang="nl" onclick="setLanguage('nl')" class="lang-flag" title="Nederlands">🇳🇱</span>
-        <span role="button" tabindex="0" data-lang="sw" onclick="setLanguage('sw')" class="lang-flag" title="Kiswahili">🇰🇪</span>
         <span role="button" tabindex="0" data-lang="tr" onclick="setLanguage('tr')" class="lang-flag" title="Türkçe">🇹🇷</span>
     </div>
 
@@ -2701,13 +2700,16 @@
         }
 
         /* The editions of every book by language: folder HTML/buch/<book>[-<lang>]/, cover resources/og/buch-<book>[-<lang>]-cover.jpg
-           (German without a suffix). Add the language here when an edition goes live. */
+           (German without a suffix). Add the language here when an edition goes live.
+           The Swahili editions of BGY 11 - 13 and LK (buch/<book>-sw/) stay online under their URLs but are no longer offered
+           (Doc, 20.12.2026: "Swahili lassen wir erstmal weg ... die kenianische Flagge oben raus, überall") - put 'sw' back
+           here, in the flag row above and in js/i18n.js to offer them again. */
         const BOOK_LANGS = {
-            mathe11: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe12: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe13: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe12lk: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
-            mathe13lk: ['de', 'en', 'es', 'fr', 'it', 'sw', 'pt', 'nl', 'tr'],
+            mathe11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
+            mathe12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
+            mathe13: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
+            mathe12lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
+            mathe13lk: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
             mathefos11: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
             mathefos12: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
             mathe5: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
@@ -2814,8 +2816,9 @@
                 tour.classList.add('book-one-tour');
                 frag.appendChild(tour);
             }
-            // the Swahili tile (bookSw) is no longer shown: the Kenyan flag above switches the book cards to the Swahili editions
-            // like every other language (Doc, 08.11.2026: "Swahili machen wir das genauso. Da ist ja noch oben jetzt die Sonderkachel")
+            // the Swahili tile (bookSw) is no longer shown: the Kenyan flag above switched the book cards to the Swahili editions
+            // like every other language (Doc, 08.11.2026: "Swahili machen wir das genauso. Da ist ja noch oben jetzt die Sonderkachel");
+            // since 20.12.2026 neither the flag nor the Swahili editions are offered (see BOOK_LANGS)
             const ref = box.querySelector('.card[data-lab-id="lehrbuch-mathe11"]');   // the Making of is as high as a book card
             if (bookKinoFit) bookKinoFit.disconnect();
             if (ref && window.ResizeObserver) {

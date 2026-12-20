@@ -29,7 +29,6 @@ Kihispania 🇪🇸
 Kifaransa 🇫🇷
 Kiitaliano 🇮🇹
 Kireno 🇵🇹
-Kiswahili 🇰🇪
 Kiholanzi 🇳🇱
 Kituruki 🇹🇷
 

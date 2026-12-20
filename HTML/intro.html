@@ -1162,13 +1162,17 @@
     <script src="js/labs-icons.js"></script>
     <script src="js/labs-config.js"></script>
     <script>
-        /** Intro dramaturgy language — same codes as CyberI18n (de, en, es, fr, it, pt, nl, sw, tr). */
+        /** Intro dramaturgy language — same codes as CyberI18n.LANGS (de, en, es, fr, it, pt, nl, tr).
+         *  Swahili is not offered for now (Doc, 20.12.2026): ?lang=sw or a stored sw plays the English intro
+         *  (same fallback as CyberI18n.WITHDRAWN_LANGS); intro_sw.js stays in place. */
         window.resolveIntroDramaturgieLang = function () {
-            var SUPPORTED = { de: 1, en: 1, es: 1, fr: 1, it: 1, pt: 1, nl: 1, sw: 1, tr: 1 };
+            var SUPPORTED = { de: 1, en: 1, es: 1, fr: 1, it: 1, pt: 1, nl: 1, tr: 1 };
+            var WITHDRAWN = { sw: 'en' };
             function normalize(tag) {
                 if (!tag) return '';
                 var s = String(tag).trim().replace(/_/g, '-').toLowerCase();
                 var two = s.slice(0, 2);
+                if (WITHDRAWN[two]) two = WITHDRAWN[two];
                 return SUPPORTED[two] ? two : '';
             }
             try {
@@ -3118,7 +3122,7 @@
 
         /** Supported intro languages (?lang=…) — keep in sync with resolveIntroDramaturgieLang `SUPPORTED`. */
         function getCwIntroNumlanguagesCount() {
-            return 9;
+            return 8;   // 9 until 20.12.2026, Swahili withdrawn
         }
 
         function parseCwSections(text) {
@@ -3340,7 +3344,7 @@
             try {
                 if (typeof window.syncIntroPlayOverlayLine === 'function') window.syncIntroPlayOverlayLine();
             } catch (e1) {}
-            var bundleUrl = 'intro-dramaturgy/intro_' + lang + '.js?v=21';
+            var bundleUrl = 'intro-dramaturgy/intro_' + lang + '.js?v=22';
 
             function applyLoaded() {
                 var inline =

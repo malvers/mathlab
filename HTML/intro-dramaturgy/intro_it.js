@@ -29,7 +29,6 @@ spagnolo 🇪🇸
 francese 🇫🇷
 italiano 🇮🇹
 portoghese 🇵🇹
-swahili 🇰🇪
 olandese 🇳🇱
 turco 🇹🇷
 

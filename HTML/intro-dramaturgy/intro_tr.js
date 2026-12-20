@@ -29,7 +29,6 @@ Almanca 🇩🇪
 Fransızca 🇫🇷
 İtalyanca 🇮🇹
 Portekizce 🇵🇹
-Kiswahili 🇰🇪
 Hollandaca 🇳🇱
 Türkçe 🇹🇷
 

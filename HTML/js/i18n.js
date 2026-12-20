@@ -1,6 +1,6 @@
 /**
  * CYBER-LABOR GLOBAL i18n DICTIONARY — CORE
- * Languages: DE, EN, ES, FR, IT, PT, NL, SW, TR
+ * Languages: DE, EN, ES, FR, IT, PT, NL, TR (SW dictionaries kept, not offered since 20.12.2026 - see WITHDRAWN_LANGS)
  * The bootstrap at the end of THIS file resolves the language (URL/localStorage,
  * no dictionaries needed) and then document.writes ONLY the active language's
  * dictionary (i18n-<lang>.js) — pages do NOT list dictionary <script> tags anymore.
@@ -14,6 +14,17 @@ const CyberI18n = {
 
     translations: {},
 
+    /** Languages offered to visitors (index flag row, mini-rail cycle in js/ui.js, ?lang=). */
+    LANGS: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
+
+    /**
+     * Withdrawn languages → the language they fall back to. Their dictionaries stay in place, but a ?lang= or a stored
+     * cyber-lab-lang of such a language opens the fallback instead. Swahili (sw) is not offered for now (Doc, 20.12.2026:
+     * "Swahili lassen wir erstmal weg ... die kenianische Flagge oben raus, überall"); to offer it again move 'sw' back
+     * into LANGS (and CyberUI.CYBER_LANG_ORDER / CYBER_LANG_FLAGS, the flag row of index.html, BOOK_LANGS there,
+     * resolveIntroDramaturgieLang in intro.html).
+     */
+    WITHDRAWN_LANGS: { sw: 'en' },
 
     /**
      * Keep the document root lang attribute aligned with CyberI18n.current.
@@ -34,11 +45,13 @@ const CyberI18n = {
 
     /** URL ?lang= → localStorage cyber-lab-lang → Standard de (keine Browser-Sprache, damit Erstbesuch konsistent DE). */
     resolveLanguageFromEnvironment: function () {
-        const supported = ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'sw', 'tr'];
+        const supported = this.LANGS;
+        const withdrawn = this.WITHDRAWN_LANGS;
         const norm = function (s) {
             if (s == null || s === '') return '';
             const t = String(s).trim().replace(/_/g, '-').toLowerCase();
-            return t.length >= 2 ? t.slice(0, 2) : '';
+            const two = t.length >= 2 ? t.slice(0, 2) : '';
+            return withdrawn[two] || two;   // e.g. ?lang=sw or a stored sw → en
         };
         try {
             const urlParams = new URLSearchParams(window.location.search);

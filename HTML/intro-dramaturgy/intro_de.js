@@ -1,7 +1,8 @@
 /**
  * Reference dramaturgy (German). Maintain narrative content only in this file.
  * Translations: intro-dramaturgy/intro_<lang>.js — sync after edits here.
- * Open intro: ?lang=en (also es, fr, it, pt, nl, sw, tr). Standard DE / gespeicherte Sprache (cyber-lab-lang).
+ * Open intro: ?lang=en (also es, fr, it, pt, nl, tr). Standard DE / gespeicherte Sprache (cyber-lab-lang).
+ * Swahili (intro_sw.js) is not offered since 20.12.2026: ?lang=sw plays the English intro (see intro.html).
  *
  * In dramaturgy text only: line «#notranslate» = following section (until next #)
  * is not translated / copied from this file for other languages (same as a # section break).
@@ -43,7 +44,6 @@ spanisch 🇪🇸
 französisch 🇫🇷
 italienisch 🇮🇹
 portugiesisch 🇵🇹
-kiswahili 🇰🇪
 niederländisch 🇳🇱
 türkisch 🇹🇷
 

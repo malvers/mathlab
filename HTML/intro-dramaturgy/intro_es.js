@@ -29,7 +29,6 @@ español 🇪🇸
 francés 🇫🇷
 italiano 🇮🇹
 portugués 🇵🇹
-suajili 🇰🇪
 neerlandés 🇳🇱
 turco 🇹🇷
 

@@ -57,8 +57,9 @@ class CyberUI {
         this.installAppScreenshot();
     }
 
-    /** Supported lab languages — order when cycling on click */
-    static CYBER_LANG_ORDER = ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'sw', 'tr'];
+    /** Supported lab languages — order when cycling on click (same set as CyberI18n.LANGS in js/i18n.js).
+     *  Swahili (sw) is not offered for now (Doc, 20.12.2026): no Kenyan flag here, a stored sw falls back to en there. */
+    static CYBER_LANG_ORDER = ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'];
 
     static CYBER_LANG_FLAGS = {
         de: '🇩🇪',
@@ -68,7 +69,6 @@ class CyberUI {
         it: '🇮🇹',
         pt: '🇵🇹',
         nl: '🇳🇱',
-        sw: '🇰🇪',
         tr: '🇹🇷',
     };
 
