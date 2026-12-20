@@ -271,6 +271,17 @@
                 geoNote: '',
             };
 
+            // a link from DocCal's weather (kalender-wetter.js): ?ort=hier|altea|dresden&tag=YYYY-MM-DD - that place, that day open
+            (function fromLink() {
+                const q = new URLSearchParams(location.search);
+                const ort = q.get('ort'), tag = q.get('tag');
+                if (!ort && !tag) return;
+                const id = ort === 'hier' ? 'here' : ort;
+                if (id === 'here' || FAVS.some(p => p.id === id)) { state.sel = id; W.store.set(KEY.sel, id); }
+                if (/^\d{4}-\d{2}-\d{2}$/.test(tag || '')) { state.open = tag; state.scrollOpen = true; }
+                try { history.replaceState(null, '', location.pathname); } catch (e) { }   // a reload starts plain again
+            })();
+
             function places() { return FAVS.concat(state.own); }
             function currentPlace() {
                 if (state.sel === 'here') {
@@ -348,7 +359,7 @@
                 const ts = days.flatMap(d => [d.tmin, d.tmax]).filter(v => v != null);
                 const gmin = Math.min(...ts), gmax = Math.max(...ts);
                 $('days').innerHTML = days.map(d => dayRow(d, gmin, gmax)).join('');
-                if (state.open && model.byDate[state.open]) openDay(state.open, false);
+                if (state.open && model.byDate[state.open]) { openDay(state.open, !!state.scrollOpen); state.scrollOpen = false; }
                 else state.open = null;
             }
 

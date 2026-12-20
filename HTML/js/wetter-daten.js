@@ -190,12 +190,13 @@
     }
 
     // The daily weather code is the worst of the day: a 10 % drizzle hour makes a rain icon. When the day stays dry after
-    // all, its look follows the sunshine; a "bedeckt" day with many hours of sun shows sun and clouds.
+    // all (under 0.3 mm and under 50 %), its look follows the sunshine - the rain probability still stands beside it;
+    // a "bedeckt" day with many hours of sun shows sun and clouds.
     function dayCode(d) {
         const c = d.code;
         const ratio = d.daylight ? (d.sunshine || 0) / d.daylight : 0;
         const sunny = ratio >= 0.6 ? 1 : ratio >= 0.3 ? 2 : 3;
-        if (c >= 51 && (d.pp == null || d.pp < 25) && (d.mm || 0) < 0.3) return sunny;
+        if (c >= 51 && (d.pp == null || d.pp < 50) && (d.mm || 0) < 0.3) return sunny;
         if (c === 3 && ratio >= 0.3) return sunny;
         if (c === 2 && ratio >= 0.7) return 1;
         return c;
