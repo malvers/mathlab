@@ -158,12 +158,23 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
   самоперевірок у тебе вже розв’язано", "Спочатку спробуй самостійно", never "сам/сама").
 - Four-digit numbers in the text without a space (9999, 4500), as notatsiia.md says; the widgets of gy5/os5 write
   them with a narrow space (grp: "4 600") - left as they are.
+- Thousands groups in the text with the narrow no-break space U+202F, as the German book writes them (4 026 599; a plain
+  space lets "70 000" break at the line end); placeholders keep plain spaces like the German ones ("напр. 1 200 000").
+- Area S, perimeter P, surface area S, volume V in the text and, by gy5 rules, in the widgets rechteck5/quader5 (German A, u,
+  O); the German letters are named once in lb3-2. Units in the widgets in Cyrillic by gy5 rules (digit + space + cm/m/…,
+  `\text{ cm}`, the unit staircase einheiten5); a day has no Ukrainian unit symbol: «доб.».
+- German words a child meets in class are named once in brackets: Punkt vor Strich, Quersumme, drei Komma vier sieben,
+  Geodreieck, Milliarde/Billion; German grades 1 (best) … 6 explained once (lb2-3).
+- Sister books: links to ../mathe6-uk/ where the chapter is lb1-1 (done first by uk-2); ../mathe6/lb4.html stays German
+  (heading «СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)»).
+- Static tables keep Latin letters only for Roman numerals and symmetric words (OTTO, ANNA), with «латинськими літерами».
 
 | German | Ukrainian |
 |---|---|
 | Stellenwerttafel, Stelle, Dreiergruppe | таблиця розрядів, розряд (місце), клас (по три цифри справа наліво) |
 | HM ZM M HT ZT T H Z E (table heads) | МІЛЬЙОНИ · ТИСЯЧІ · ОДИНИЦІ, in every class С Д О (сотні, десятки, одиниці) |
 | T H Z E, z h t (decimal table) | Т С Д О, д с т (десяті, соті, тисячні); heads ЦІЛА ЧАСТИНА · ПІСЛЯ КОМИ |
+| ZT (komma5) | ДТ (десятки тисяч) |
 | Zehnersystem | десяткова система числення |
 | Vorgänger, Nachfolger | попереднє число, наступне число |
 | Strich (am Zahlenstrahl), Einteilung, Schritt | поділка ("біля 4-ї поділки"), ціна поділки, крок |
