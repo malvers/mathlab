@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 12 · 第 2.3 章 · 求导法则 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="幂、和与常数因子的求导法则，eˣ 与 sin x，简单的积。第 2.3 章，互动教科书《数学 · Berufliches Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.3 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.3 章 · 学习领域 2 · 1月</p>
+            <h1>求导法则</h1>
+            <p class="b-hero-lead">每次都去计算差商的极限，实在太费事了。幸好有一些<b>法则</b>，借助它们，几乎任何函数的导数都可以在几秒钟内写出来，而且不借助工具。在这里，你将学习其中最重要的法则，从幂法则到积的法则，还会认识唯一一个求导后保持不变的函数。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">不借助工具</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3","3*x^2"]' data-labels='["f(x) = x³","f′(x) = 3x²"]' data-lat="[1.55,-2.2]" data-x="-2.6,2.6" data-y="-4,6" data-h="240" data-aria="x 的三次方的图象及其导函数的图象"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>运用<b>幂法则、常数因子法则与和的法则</b>，也包括根式和分式</li>
+                <li>求 $\mathrm{e}^x$⁠、$\sin x$ 和 $\cos x$ 的导数</li>
+                <li>用<b>积的法则</b>求像 $x \cdot \mathrm{e}^x$ 这样的简单的积的导数</li>
+                <li>在实际应用中把导数解释为<b>变化率</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="r ="><p class="b-q-text">把 $\sqrt{x}$ 写成 $x^r$ 的形式。$r$ 等于多少？</p><div class="b-sol"><p>$\sqrt{x} = x^{\frac12}$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="r ="><p class="b-q-text">把 $\tfrac{1}{x^2}$ 写成 $x^r$ 的形式。$r$ 等于多少？</p><div class="b-sol"><p>$x^{-2}$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="指数"><p class="b-q-text">$x^3 \cdot x^2 = x^{?}$</p><div class="b-sol"><p>指数相加：$x^5$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="f'(5) ="><p class="b-q-text">由第 2.2 章：$f(x) = x^2$ 的导数为 $f'(x) = 2x$⁠。$f'(5)$ 等于多少？</p><div class="b-sol"><p>10</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">一个规律</div>
+            <div class="b-text"><p>你们已经知道：$(x^2)' = 2x$⁠，$(x^3)' = 3x^2$⁠。</p>
+                <ul><li>猜想 $(x^4)'$ 和 $(x^{10})'$⁠。</li><li>用 1 处的差商检验你们关于 $x^4$ 的猜想。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">伸缩与平移</div>
+            <div class="b-text"><p>$g(x) = 3x^2$ 的图象的陡峭程度是 $f(x) = x^2$ 的三倍。$h(x) = x^2 + 5$ 的图象只是平移了。</p>
+                <ul><li>这对 $g'$ 和 $h'$ 意味着什么？</li><li>表述两条法则。</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">忠实的函数</div>
+            <div class="b-text"><p>精确地画出 $f(x) = 2^x$ 和 $g(x) = 3^x$ 的图象，并量出它们在 0 处的切线斜率。</p>
+                <ul><li>底数为 2 时斜率小于 1，底数为 3 时大于 1。在 2 和 3 之间，是否有一个底数，使斜率恰好为 1？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="幂法则、常数因子法则、和的法则" data-toc-k="1" data-toc-short="1 幂函数">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>幂法则、常数因子法则与和的法则</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$(x^2)' = 2x$⁠，$(x^3)' = 3x^2$⁠，用差商还可以求得 $(x^4)' = 4x^3$⁠。指数作为因子移到前面，并且减小 1。</p></div></div>
+            <div class="b-text"><p>如果把一个函数乘以一个因子进行伸缩，所有的斜率都乘以这个因子。如果把它向上平移，斜率完全不变。而和的变化快慢等于各个加项的变化快慢之和。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 求导法则</div>
+                <div class="b-text">
+                    <p><b>幂法则：</b>$(x^n)' = n \cdot x^{n - 1}$ &nbsp; · &nbsp; <b>常数：</b>$(c)' = 0$</p>
+                    <p><b>常数因子法则：</b>$(c \cdot f(x))' = c \cdot f'(x)$ &nbsp; · &nbsp; <b>和的法则：</b>$(f(x) + g(x))' = f'(x) + g'(x)$</p>
+                    <p>这样，每个多项式函数都可以逐项求导：$(a_n x^n + \ldots + a_1 x + a_0)' = n\,a_n x^{n-1} + \ldots + a_1$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>括号：</b>像 $(2x - 1)(x + 3)$ 这样的积或像 $(x + 2)^2$ 这样的平方，要先展开，再求导。</p>
+            <p class="b-note"><b>一次函数：</b>$(mx + n)' = m$⁠。这与第 2.2 章的结果一致。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 求导练习器</div>
+        <p class="b-help" style="margin:0 0 12px">求导并输入你的结果，例如 <code>6x^2 - 2</code>、<code>1/(2sqrt(x))</code>、<code>e^x + cos x</code>。系统会在多个点处检验，写法不限。</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 逐项求导</div>
+            <div class="b-text"><p>求 $f(x) = 4x^5 - 3x^2 + 7x - 2$ 的导数。</p></div>
+            <div class="b-sol"><p>解：<span class="b-res">$f'(x) = 20x^4 - 6x + 7$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 先展开</div>
+            <div class="b-text"><p>求 $f(x) = (x + 2)^2$ 的导数。</p></div>
+            <div class="b-sol"><p>解：$f(x) = x^2 + 4x + 4$⁠，所以 <span class="b-res">$f'(x) = 2x + 4$</span>。走捷径时要小心：$(2x + 2)^2 = 4x^2 + 8x + 4$ 的导数是 $8x + 8$⁠，而不是 $2(2x + 2)$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求导：a) $x^7$ &nbsp; b) $5x^4$ &nbsp; c) $-2x^3$ &nbsp; d) $\tfrac12 x^2$ &nbsp; e) $9$</p></div>
+            <div class="b-sol"><p>a) $7x^6$ &nbsp; b) $20x^3$ &nbsp; c) $-6x^2$ &nbsp; d) $x$ &nbsp; e) $0$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = x^3 - 6x^2 + 2$⁠。求 $f'(x)$ 和 $f'(2)$⁠。</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x$⁠，$f'(2) = 12 - 24 = -12$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>求 $f(x) = (2x - 1)(x + 3)$ 的导数。</p></div>
+            <div class="b-sol"><p>$f(x) = 2x^2 + 5x - 3$⁠，$f'(x) = 4x + 5$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = x^2 - 4x$ 的图象在哪一点处的斜率为 2？在哪一点处切线是水平的？</p></div>
+            <div class="b-sol"><p>$2x - 4 = 2 \Rightarrow x = 3$⁠；$2x - 4 = 0 \Rightarrow x = 2$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>用差商证明 $(x^3)' = 3x^2$⁠。</p></div>
+            <div class="b-sol"><p>$\dfrac{(x + h)^3 - x^3}{h} = \dfrac{3x^2h + 3xh^2 + h^3}{h} = 3x^2 + 3xh + h^2 \to 3x^2$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="12" data-ph="f'(1) ="><p class="b-q-text">$f(x) = 2x^6$⁠。$f'(1)$ 等于多少？</p><div class="b-sol"><p>$f'(x) = 12x^5$⁠，$f'(1) = 12$</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="f'(2) ="><p class="b-q-text">$f(x) = x^3 - 5x + 4$⁠。$f'(2)$ 等于多少？</p><div class="b-sol"><p>$3 \times 4 - 5 = 7$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">$f(x) = x^2 + 6x$ 在哪里有水平切线？</p><div class="b-sol"><p>$2x + 6 = 0 \Rightarrow x = -3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="根式与分式" data-toc-k="2" data-toc-short="2 根式">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">2</span>有理数指数幂与负指数幂</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在第 2.2 章中，$f(x) = \tfrac1x$ 在 1 处的导数是 $-1$⁠。如果写成 $\tfrac1x = x^{-1}$⁠，这与幂法则一致吗？</p></div></div>
+            <div class="b-text"><p>$(x^{-1})' = -1 \cdot x^{-2} = -\tfrac{1}{x^2}$⁠，所以在 1 处为 $-1$⁠。一致。幂法则不仅对自然数指数成立。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 适用于所有指数的幂法则</div>
+                <div class="b-text">
+                    <p>对每个实数 $r$⁠，都有（当 $x > 0$ 时）：$(x^r)' = r \cdot x^{r - 1}$⁠。</p>
+                    <p>$\left(\sqrt{x}\right)' = \left(x^{\frac12}\right)' = \tfrac12 x^{-\frac12} = \dfrac{1}{2\sqrt{x}}$ &nbsp; · &nbsp; $\left(\dfrac1x\right)' = -\dfrac{1}{x^2}$ &nbsp; · &nbsp; $\left(\dfrac{1}{x^2}\right)' = -\dfrac{2}{x^3}$</p>
+                    <p>步骤：先把根式和分式写成幂的形式，再求导，最后写回原来的形式。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>注意：</b>$\sqrt{x}$ 在 $x = 0$ 处不可导，那里的切线是竖直的。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 根式与分式</div>
+            <div class="b-text"><p>求 $f(x) = 6\sqrt{x} - \dfrac{2}{x}$ 的导数。</p></div>
+            <div class="b-sol"><p>解：$f(x) = 6x^{\frac12} - 2x^{-1}$⁠，所以 $f'(x) = 3x^{-\frac12} + 2x^{-2} = $ <span class="b-res">$\dfrac{3}{\sqrt{x}} + \dfrac{2}{x^2}$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 分数指数</div>
+            <div class="b-text"><p>求 $f(x) = x\sqrt{x}$ 的导数。</p></div>
+            <div class="b-sol"><p>解：$x \cdot x^{\frac12} = x^{\frac32}$⁠，所以 $f'(x) = \tfrac32 x^{\frac12} = $ <span class="b-res">$\tfrac32 \sqrt{x}$</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求导：a) $x^{-3}$ &nbsp; b) $\dfrac{4}{x}$ &nbsp; c) $8\sqrt{x}$ &nbsp; d) $x^{\frac13}$</p></div>
+            <div class="b-sol"><p>a) $-3x^{-4}$ &nbsp; b) $-\tfrac{4}{x^2}$ &nbsp; c) $\tfrac{4}{\sqrt{x}}$ &nbsp; d) $\tfrac13 x^{-\frac23}$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>计算 $f(x) = \sqrt{x}$ 在 1、4 和 100 处的斜率。你观察到了什么？</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac{1}{2\sqrt{x}}$⁠：$0.5$⁠，$0.25$⁠，$0.05$⁠。图象越来越平缓。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>不用商的求导法则，求 $f(x) = \dfrac{x^2 + 1}{x}$ 的导数。</p></div>
+            <div class="b-sol"><p>$f(x) = x + x^{-1}$⁠，$f'(x) = 1 - \tfrac{1}{x^2}$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,25" data-tol="0.0001" data-ph="f'(4) ="><p class="b-q-text">$f(x) = \sqrt{x}$⁠。$f'(4)$ 等于多少？</p><div class="b-sol"><p>$\tfrac{1}{2 \times 2} = 0.25$</p></div></div>
+        <div class="b-q" data-ans="-1/9" data-tol="0.0005" data-ph="f'(3) ="><p class="b-q-text">$f(x) = \tfrac1x$⁠。$f'(3)$ 等于多少？</p><div class="b-sol"><p>$-\tfrac19$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="eˣ、sin x 与积" data-toc-k="3" data-toc-short="3 eˣ、sin">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>指数函数 eˣ、正弦与余弦、简单的积</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对于 $2^x$⁠，在 0 处的斜率约为 0.69；对于 $3^x$⁠，约为 1.10。当底数为 $\mathrm{e} \approx 2.718$ 时，斜率恰好为 1。不仅如此：函数 $\mathrm{e}^x$ 在每一点处的斜率都恰好等于它的函数值。</p></div></div>
+            <div class="b-text"><p>在第 2.2 章用图象求导时，由正弦曲线得到了余弦曲线。对余弦求导，得到的是关于 $x$ 轴对称的正弦曲线。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 指数函数 eˣ、正弦、积的法则</div>
+                <div class="b-text">
+                    <p>$(\mathrm{e}^x)' = \mathrm{e}^x$ &nbsp; · &nbsp; $(\sin x)' = \cos x$ &nbsp; · &nbsp; $(\cos x)' = -\sin x$</p>
+                    <p><b>积的法则：</b>$(u \cdot v)' = u' \cdot v + u \cdot v'$</p>
+                    <p>积的导数<b>不是</b>导数的积：$(x \cdot x)' = 2x$⁠，但 $1 \times 1 = 1$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>弧度制：</b>只有当 $x$ 用弧度制度量时，$(\sin x)' = \cos x$ 才成立。要把计算器设为 RAD。</p>
+            <p class="b-note"><b>借助 CAS</b>，你也可以对任意其他函数求导，例如用来检验结果。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">图示 · 正弦及其导数</div>
+        <p class="b-help" style="margin:0 0 12px">金色：$\sin x$⁠，青色：$\cos x$⁠。在正弦有极大值点或极小值点的地方，余弦为 0。</p>
+        <div data-widget="graph" data-fns='["sin(x)","cos(x)"]' data-labels='["sin x","cos x"]' data-lat="[1.2,5.9]" data-pi data-x="-0.5,7" data-y="-1.5,1.5" data-h="240" data-aria="正弦与余弦"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 和</div>
+            <div class="b-text"><p>求 $f(x) = 3\mathrm{e}^x - 2\sin x + x^2$ 的导数。</p></div>
+            <div class="b-sol"><p>解：<span class="b-res">$f'(x) = 3\mathrm{e}^x - 2\cos x + 2x$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 积</div>
+            <div class="b-text"><p>求下列函数的导数：a) $f(x) = x \cdot \mathrm{e}^x$ &nbsp; b) $g(x) = (3x - 1) \cdot \sin x$⁠。</p></div>
+            <div class="b-sol"><p>解：a) $u = x$⁠，$v = \mathrm{e}^x$⁠：$f'(x) = 1 \cdot \mathrm{e}^x + x \cdot \mathrm{e}^x = (1 + x)\,\mathrm{e}^x$</p>
+                <p>b) $u = 3x - 1$⁠，$v = \sin x$⁠：$g'(x) = 3\sin x + (3x - 1)\cos x$</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求导：a) $5\mathrm{e}^x$ &nbsp; b) $\sin x + \cos x$ &nbsp; c) $\mathrm{e}^x - x^3$ &nbsp; d) $4\cos x$</p></div>
+            <div class="b-sol"><p>a) $5\mathrm{e}^x$ &nbsp; b) $\cos x - \sin x$ &nbsp; c) $\mathrm{e}^x - 3x^2$ &nbsp; d) $-4\sin x$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$f(x) = \mathrm{e}^x$ 的图象在 0、1 和 $-2$ 处的斜率各是多少？</p></div>
+            <div class="b-sol"><p>$1$⁠；$\mathrm{e} \approx 2.718$⁠；$\mathrm{e}^{-2} \approx 0.135$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>用积的法则求导：a) $x^2 \cdot \mathrm{e}^x$ &nbsp; b) $x \cdot \sin x$ &nbsp; c) $(2x + 1) \cdot \mathrm{e}^x$</p></div>
+            <div class="b-sol"><p>a) $(x^2 + 2x)\,\mathrm{e}^x$ &nbsp; b) $\sin x + x\cos x$ &nbsp; c) $2\mathrm{e}^x + (2x + 1)\mathrm{e}^x = (2x + 3)\,\mathrm{e}^x$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = \sin x$ 在 $[0, 2\pi]$ 中的哪些点处有水平切线？</p></div>
+            <div class="b-sol"><p>当 $x = \tfrac{\pi}{2}$ 和 $x = \tfrac{3\pi}{2}$ 时，$\cos x = 0$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$x$ 取何值时，$f(x) = x \cdot \mathrm{e}^x$ 有水平切线？说明为什么这样的点只有一个。</p></div>
+            <div class="b-sol"><p>$(1 + x)\,\mathrm{e}^x = 0$⁠。因为总有 $\mathrm{e}^x > 0$⁠，所以必有 $1 + x = 0$⁠：只有 $x = -1$⁠。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="1" data-ph="f'(0) ="><p class="b-q-text">$f(x) = \mathrm{e}^x$⁠。$f'(0)$ 等于多少？</p><div class="b-sol"><p>$\mathrm{e}^0 = 1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="f'(0) ="><p class="b-q-text">$f(x) = x \cdot \mathrm{e}^x + \sin x$⁠。$f'(0)$ 等于多少？</p><div class="b-sol"><p>$f'(x) = (1 + x)\mathrm{e}^x + \cos x$⁠，$f'(0) = 1 + 1 = 2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$(\cos x)'$ 等于什么？</p>
+            <div class="b-mc"><button>$\sin x$</button><button>$-\sin x$</button><button>$-\cos x$</button></div>
+            <div class="b-sol"><p>关于 $x$ 轴对称的正弦曲线。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>一辆汽车在刹车，它的路程为 $s(t) = 20t - 2t^2$（单位：m，s）。它在 0 s 和 3 s 时的速度各是多少？什么时候停下来？</p></div>
+            <div class="b-sol"><p>$v(t) = s'(t) = 20 - 4t$⁠：20 m/s 和 8 m/s。当 $v(t) = 0$ 时停下，即 5 s 后。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>一个细菌培养物按 $N(t) = 500 \cdot \mathrm{e}^t$ 增长（$t$ 的单位为小时）。计算 2 小时后的增长速度。它与 $N(2)$ 相比有什么特点？</p></div>
+            <div class="b-sol"><p>$N'(t) = 500\,\mathrm{e}^t$⁠，$N'(2) \approx 3695$ 个细菌每小时，与 $N(2)$ 恰好一样多：增长速度与现有数量成正比。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>联系 11 年级：</b>对于正弦函数 $f(x) = 2\sin x$⁠：最大斜率是多少？在哪些点处取得？</p></div>
+            <div class="b-sol"><p>$f'(x) = 2\cos x$⁠，所以最大为 2，在 $x = 0, \pm 2\pi, \ldots$ 处取得（即图象向上穿过 $x$ 轴的点）。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>求一个函数 $f$⁠，使 $f'(x) = 6x^2 - \cos x$⁠，并且 $f(0) = 3$⁠。</p></div>
+            <div class="b-sol"><p>$f(x) = 2x^3 - \sin x + 3$⁠。检验：$f'(x) = 6x^2 - \cos x$⁠，$f(0) = 3$⁠。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：数 e" data-toc-k="X" data-toc-short="数 e">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">一个来自利息计算的数</span></div>
+    <h2>欧拉数 e</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1690 年，雅各布·伯努利提出了一个问题：1 塔勒按年利率 100% 计息，如果利息不是每年结算一次，而是每半年、每月、每天，甚至每一瞬间都结算一次，会怎样？每半年结算一次得到 $\left(1 + \tfrac12\right)^2 = 2.25$⁠，每月结算一次约得 $\left(1 + \tfrac{1}{12}\right)^{12} \approx 2.613$⁠，每天结算一次约得 $\left(1 + \tfrac{1}{365}\right)^{365} \approx 2.715$⁠。</p>
+            <p>这些值在增大，但不会无限增大。它们趋于一个数，后来莱昂哈德·欧拉用 $\mathrm{e}$ 来表示它：$\mathrm{e} = \lim\limits_{n \to \infty} \left(1 + \tfrac1n\right)^n = 2.718\,281\,828\ldots$</p>
+            <p>正因为 $\mathrm{e}^x$ 恰好是它自己的导数，它成为自然界、技术和经济中描述增长与衰减的最重要的函数。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>Jakob Bernoulli: Quaestiones nonnullae de usuris. Acta Eruditorum, 1690。Leonhard Euler: Mechanica, 圣彼得堡 1736。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>幂法则</h4><p>$(x^r)' = r \cdot x^{r - 1}$⁠，适用于所有指数。</p></div>
+        <div><p>$(x^7)' = 7x^6$ · $(\sqrt{x})' = \tfrac{1}{2\sqrt{x}}$ · $(\tfrac1x)' = -\tfrac{1}{x^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>常数因子法则与和的法则</h4><p>常数因子保留，各加项分别求导，常数项求导后为 0。</p></div>
+        <div><p>$(4x^5 - 3x^2 + 7x - 2)' = 20x^4 - 6x + 7$</p></div></div>
+    <div class="b-rueck"><div><h4>指数函数 eˣ 与正弦</h4><p>$(\mathrm{e}^x)' = \mathrm{e}^x$ · $(\sin x)' = \cos x$ · $(\cos x)' = -\sin x$</p></div>
+        <div><p>用弧度制！</p></div></div>
+    <div class="b-rueck"><div><h4>积的法则</h4><p>$(u \cdot v)' = u'v + uv'$</p></div>
+        <div><p>$(x\,\mathrm{e}^x)' = (1 + x)\,\mathrm{e}^x$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="-8" data-ph="f'(1) ="><p class="b-q-text">$f(x) = -2x^4 + 3$⁠。$f'(1)$ 等于多少？</p><div class="b-sol"><p>$-8x^3$ 在 1 处：$-8$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.0001" data-ph="f'(9) ="><p class="b-q-text">$f(x) = 3\sqrt{x}$⁠。$f'(9)$ 等于多少？</p><div class="b-sol"><p>$\tfrac{3}{2\sqrt9} = 0.5$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="f'(π) ="><p class="b-q-text">$f(x) = \sin x$⁠。$f'(\pi)$ 等于多少？</p><div class="b-sol"><p>$\cos \pi = -1$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="13" data-ph="f'(2) ="><p class="b-q-text">$f(x) = (x + 1)(2x + 3)$⁠。$f'(2)$ 等于多少？</p><div class="b-sol"><p>$f(x) = 2x^2 + 5x + 3$⁠，$f'(x) = 4x + 5$⁠，$f'(2) = 13$</p></div></div>
+            <div class="b-q" data-ans="-0,25" data-tol="0.0001" data-ph="f'(2) ="><p class="b-q-text">$f(x) = \tfrac{1}{x}$⁠。$f'(2)$ 等于多少？</p><div class="b-sol"><p>$-\tfrac14$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="f'(0) ="><p class="b-q-text">$f(x) = (2x + 1) \cdot \mathrm{e}^x$⁠。$f'(0)$ 等于多少？</p><div class="b-sol"><p>$f'(x) = (2x + 3)\,\mathrm{e}^x$⁠，$f'(0) = 3$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">求导法则</span><span class="b-lab-what">幂法则、和的法则、常数因子法则</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">微分实验室</span><span class="b-lab-what">函数及其导数</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 12 年级 · 学习领域 2，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>
