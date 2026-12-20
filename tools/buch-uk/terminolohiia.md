@@ -143,3 +143,40 @@ without saying so in its report. Terms as in the Ukrainian school textbooks (Н�
 ## Book blocks
 
 Every book adds its own terms below its own heading (`## uk-1 mathe5-uk`, …), at the end of this file.
+
+## uk-1 mathe5-uk
+
+Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grades 5–6 should share:
+
+- **Natural numbers with 0.** The German school counts 0 as a natural number, the Ukrainian one starts at 1. The answers
+  stay German (0 is the smallest natural number); lb1-1 says it once in the Einstieg: «в українських підручниках
+  натуральні числа починаються з 1, а в німецьких, як і в цьому, до них належить і 0».
+- **Billion = трильйон.** German Milliarde = мільярд (10⁹), German Billion = **трильйон** (10¹²), never «більйон»; lb1-1
+  has a note for children who learn the German words (Milliarde, Billion, English billion, trillion).
+- **Sub-items** with Cyrillic letters а) б) в) г) д) е) (ґ skipped), as in the Ukrainian textbooks; "bei b)" → «у б)».
+- **No gendered past forms for the pupil** (розв’язав/розв’язала): present, imperative or impersonal ("скільки
+  самоперевірок у тебе вже розв’язано", "Спочатку спробуй самостійно", never "сам/сама").
+- Four-digit numbers in the text without a space (9999, 4500), as notatsiia.md says; the widgets of gy5/os5 write
+  them with a narrow space (grp: "4 600") - left as they are.
+
+| German | Ukrainian |
+|---|---|
+| Stellenwerttafel, Stelle, Dreiergruppe | таблиця розрядів, розряд (місце), клас (по три цифри справа наліво) |
+| HM ZM M HT ZT T H Z E (table heads) | МІЛЬЙОНИ · ТИСЯЧІ · ОДИНИЦІ, in every class С Д О (сотні, десятки, одиниці) |
+| T H Z E, z h t (decimal table) | Т С Д О, д с т (десяті, соті, тисячні); heads ЦІЛА ЧАСТИНА · ПІСЛЯ КОМИ |
+| Zehnersystem | десяткова система числення |
+| Vorgänger, Nachfolger | попереднє число, наступне число |
+| Strich (am Zahlenstrahl), Einteilung, Schritt | поділка ("біля 4-ї поділки"), ціна поділки, крок |
+| Ausschnitt (des Zahlenstrahls) | частина (променя) |
+| runden auf Tausender, Rundungsstelle | округлити до тисяч, розряд, до якого округлюють |
+| aufrunden, abrunden | округлити в більший бік, у менший бік |
+| ≈ "ungefähr" | приблизно дорівнює |
+| schätzen, Schätzung, Überschlag | оцінювати / прикидка, оцінка, прикидка |
+| sechsstellige Zahl | шестицифрове число |
+| Ziffernkarten | картки з цифрами |
+| indisch-arabische Ziffern | індо-арабські цифри |
+| Leonardo von Pisa | Леонардо Пізанський (Фібоначчі) |
+| Mehr ausprobieren (labs at the end) | СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ) |
+| Nachdenken (Runde 2) | ПОМІРКУЙ |
+| Merkhilfe | Щоб запам’ятати |
+| Kopierpapier (Paket) | папір для принтера (пачка) |

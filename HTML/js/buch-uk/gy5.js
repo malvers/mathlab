@@ -16,18 +16,95 @@ window.BuchUK && BuchUK.add('gy5', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs gy5/*)
         // book uk-1 mathe5-uk:
+        // stellenwert5: таблиця розрядів with the class heads МЛРД, МІЛЬЙОНИ, ТИСЯЧІ, ОДИНИЦІ (the column letters С Д О are a rule)
+        'MRD.': 'МЛРД', 'MILLIONEN': 'МІЛЬЙОНИ', 'TAUSENDER': 'ТИСЯЧІ', 'EINER': 'ОДИНИЦІ',
+        'Zufallszahl': 'Випадкове число', 'Alles auf 0': 'Усе на 0', 'plus': 'плюс', 'minus': 'мінус',
+        'Tippe auf ▲ oder ▼, um eine Ziffer zu ändern. Jede Stelle ist zehnmal so viel wert wie die Stelle rechts daneben.':
+            'Натискай ▲ або ▼, щоб змінити цифру. Одиниця кожного розряду в десять разів більша за одиницю сусіднього розряду праворуч.',
+        'Eine natürliche Zahl, keine Stelle nach dem Komma.': 'Натуральне число: після коми цифр немає.',
+        // zahlenstrahl5: the places as nominative plurals (десятки, сотні …, as the os5 steps "Десятки:"), округлити в більший /
+        // менший бік
+        'Zehner': 'Десятки', 'Hunderter': 'Сотні', 'Tausender': 'Тисячі', 'Zehntausender': 'Десятки тисяч',
+        'Hunderttausender': 'Сотні тисяч', 'Millionen': 'Мільйони', 'Runden auf': 'Округлити до розряду', 'Neue Zahl': 'Нове число',
+        'Mitte': 'Середина',
+        'Zieh den Punkt. Liegt er genau in der Mitte oder rechts davon, wird aufgerundet, sonst abgerundet.':
+            'Перетягни точку. Якщо вона точно посередині або правіше, округлюємо в більший бік, інакше — в менший.',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy5/*)
         // book uk-1 mathe5-uk:
+        // stellenwert5 (the number in words is the uk0 rule)
+        ['Als Zehnerbruch: ', 'Звичайним дробом: '],
+        // zahlenstrahl5
+        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'Якщо це 5, 6, 7, 8 або 9, округлюємо <b>в більший бік</b>.'],
+        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Якщо це 0, 1, 2, 3 або 4, округлюємо <b>в менший бік</b>.'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy5/*)
+        // the numbers in words of the helper wort() (stellenwert5) as Ukrainian writes them: чотири мільйони двадцять шість
+        // тисяч п’ятсот дев’яносто дев’ять (тисяча is feminine: одна тисяча, дві тисячі; мільйон, мільярд masculine, the plural
+        // forms by BuchUK.plural); a decimal number is read the Ukrainian school way, «три цілих сорок сім тисячних» for 3,047
+        ...(() => {
+            const ONES = ['', 'один', 'два', 'три', 'чотири', 'п’ять', 'шість', 'сім', 'вісім', 'дев’ять', 'десять', 'одинадцять', 'дванадцять',
+                'тринадцять', 'чотирнадцять', 'п’ятнадцять', 'шістнадцять', 'сімнадцять', 'вісімнадцять', 'дев’ятнадцять'];
+            const TENS = ['', '', 'двадцять', 'тридцять', 'сорок', 'п’ятдесят', 'шістдесят', 'сімдесят', 'вісімдесят', 'дев’яносто'];
+            const HUND = ['', 'сто', 'двісті', 'триста', 'чотириста', 'п’ятсот', 'шістсот', 'сімсот', 'вісімсот', 'дев’ятсот'];
+            // 1 … 999; fem: одна, дві (before тисяча, ціла, десята)
+            const u1000 = (n, fem) => {
+                const r = n % 100, w = [HUND[Math.floor(n / 100)]];
+                if (r < 20) w.push(ONES[r]); else w.push(TENS[Math.floor(r / 10)], ONES[r % 10]);
+                const s = w.filter(Boolean).join(' ');
+                return fem ? s.replace(/(^| )один$/, '$1одна').replace(/(^| )два$/, '$1дві') : s;
+            };
+            const P = (n, a, b, c) => BuchUK.plural(n, a, b, c);
+            const words = (n, fem) => {
+                if (!n) return 'нуль';
+                const g = [0, 1, 2, 3].map(k => Math.floor(n / Math.pow(1000, k)) % 1000), p = [];
+                if (g[3]) p.push(u1000(g[3]) + ' ' + P(g[3], 'мільярд', 'мільярди', 'мільярдів'));
+                if (g[2]) p.push(u1000(g[2]) + ' ' + P(g[2], 'мільйон', 'мільйони', 'мільйонів'));
+                if (g[1]) p.push(u1000(g[1], true) + ' ' + P(g[1], 'тисяча', 'тисячі', 'тисяч'));
+                if (g[0]) p.push(u1000(g[0], fem));
+                return p.join(' ');
+            };
+            const num = s => +s.replace(/[\s.\u202f\u00a0]/g, '');
+            const G = '\\d[\\d\\u202f\\u00a0 ]*';
+            return [
+                [new RegExp('(<p class="g5-big">)(' + G + ')(</p><p class="g5-word">)[^<]*'), (m, a, n, b) => a + n + b + words(num(n))],
+                [new RegExp('(<p class="g5-big">)(' + G + '(?:,\\d+)?)(</p>[\\s\\S]*?<p class="g5-dim">)Gesprochen: [^<]*'), (m, a, n, b) => {
+                    const [i, f = ''] = n.split(','), ip = num(i), fp = +f;
+                    return a + n + b + 'Читаємо: ' + (f && fp
+                        ? words(ip, true) + ' ' + P(ip, 'ціла', 'цілих', 'цілих') + ' ' + words(fp, true) + ' ' +
+                            P(fp, ...[['десята', 'десятих', 'десятих'], ['сота', 'сотих', 'сотих'], ['тисячна', 'тисячних', 'тисячних']][f.length - 1])
+                        : words(ip));
+                }],
+            ];
+        })(),
         // book uk-1 mathe5-uk:
+        // stellenwert5: the column letters С Д О (сотні, десятки, одиниці) in every class, as Ukrainian tables write them; the
+        // tables with a comma (stellenwert5 dezimal) get Т С Д О | д с т (тисячі … одиниці | десяті, соті, тисячні) and a row of
+        // heads ЦІЛА ЧАСТИНА | ПІСЛЯ КОМИ - only inside these tables
+        [/<table class="g5-sw">[\s\S]*?<\/table>/g, t => {
+            const P = { Mrd: 'О', HM: 'С', ZM: 'Д', M: 'О', HT: 'С', ZT: 'Д', T: 'О', H: 'С', Z: 'Д', E: 'О' };
+            return t.replace(/(<th[^>]*>)(Mrd|HM|ZM|M|HT|ZT|T|H|Z|E)(<\/th>)/g, (m, a, k, b) => a + P[k] + b);
+        }],
+        [/<table class="g5-sw g5-sw-dez">([\s\S]*?)<\/table>/g, (m, body) => {
+            const P = { T: 'Т', H: 'С', Z: 'Д', E: 'О', z: 'д', h: 'с', t: 'т' };
+            const n = [0, 0];
+            body = body.replace(/(<th[^>]*>)(T|H|Z|E|z|h|t)(<\/th>)/g, (x, a, k, b) => { n[/^[THZE]$/.test(k) ? 0 : 1]++; return a + P[k] + b; });
+            const g = (c, w) => c ? '<th colspan="' + c + '">' + w + '</th>' : '';
+            return '<table class="g5-sw g5-sw-dez"><tr class="g5-sw-g">' + g(n[0], 'ЦІЛА ЧАСТИНА') + g(n[1], 'ПІСЛЯ КОМИ') + '</tr>' + body + '</table>';
+        }],
+        [/Das sind (\d+) Stellen\./, (m, n) => 'У цьому числі ' + n + ' ' + BuchUK.plural(n, 'цифра', 'цифри', 'цифр') + '.'],
+        [/Das ist 1 Stelle\./, 'У цьому числі 1 цифра.'],
+        // zahlenstrahl5: округлено до десятків, сотень …
+        [/Gerundet auf (Zehner|Hunderter|Tausender|Zehntausender|Hunderttausender|Millionen)\. Entscheidend ist die Ziffer rechts davon: /, (m, p) => 'Округлено до ' +
+            ({ 'Zehner': 'десятків', 'Hunderter': 'сотень', 'Tausender': 'тисяч', 'Zehntausender': 'десятків тисяч',
+                'Hunderttausender': 'сотень тисяч', 'Millionen': 'мільйонів' })[p] + '. Вирішує цифра праворуч від цього розряду: '],
+        [/^Zahlenstrahl mit der Zahl (.+) zwischen (.+) und (.+)$/, 'Числовий промінь із числом $1 між $2 і $3'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]

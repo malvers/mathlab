@@ -16,13 +16,38 @@ window.BuchUK && BuchUK.add('os5', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
         // book uk-1 mathe5-uk:
+        // titelbildos5 (the cover of OS 5)
+        'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
+            'Обкладинка: куб на рисунку та його розгортка, круг із двома зафарбованими третинами, відображений метелик, вавилонські числа клинописом і числовий промінь',
+        // zahlenstrahlos5: числовий промінь, поділка (the step from mark to mark), попереднє / наступне число
+        'Erkunden': 'Дослідження', 'Ablesen': 'Зчитування', 'Modus': 'Режим', 'Einteilung': 'Ціна поділки',
+        'Welche Zahl ist markiert?': 'Яке число позначено?', 'Zahl': 'Число', 'Neue Aufgabe': 'Нове завдання',
+        'Zähle die Striche ab der linken Zahl. Wie groß ist ein Schritt von Strich zu Strich?':
+            'Лічи поділки від лівого числа. Чому дорівнює крок від поділки до поділки?',
+        'Zieh den Punkt über den Zahlenstrahl. Je weiter rechts, desto größer die Zahl.':
+            'Перетягуй точку по числовому променю. Що правіше точка, то більше число.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
+        // askRow: the feedback after "Перевірити" (" richtig" is the shared phrase of js/buch-uk.js)
+        [' noch nicht', ' ще ні'],
         // book uk-1 mathe5-uk:
+        // zahlenstrahlos5
+        ['Richtig: ', 'Правильно: '],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
         // book uk-1 mathe5-uk:
+        // zahlenstrahlos5: the step buttons ("Schritt 1 000" → "Крок 1 000"), the aria label, the sentences (крок, кроки, кроків)
+        [/(<button type="button" data-v="\d+">)Schritt ([\d\u202f ]+)(?=<\/button>)/g, '$1Крок $2'],
+        [/^Zahlenstrahl von (.+) bis (.+)$/, 'Числовий промінь від $1 до $2'],
+        [/Von ([\d\u202f ]+) bis ([\d\u202f ]+) sind es 10 Schritte, einer ist ([\d\u202f ]+) groß\./, 'Від $1 до $2 — 10 кроків, один крок дорівнює $3.'],
+        [/<p>Links steht ([\d\u202f ]+), rechts ([\d\u202f ]+)\. Dazwischen liegen 10 gleich große Schritte\.<\/p>/,
+            '<p>Ліворуч стоїть $1, праворуч — $2. Між ними 10 однакових кроків.</p>'],
+        [/<p>Ein Schritt von Strich zu Strich ist <b>([\d\u202f ]+)<\/b>\. Der Punkt liegt (\d+) Schritte? rechts von ([\d\u202f ]+)\.<\/p>/,
+            (m, s, k, a) => '<p>Крок від поділки до поділки дорівнює <b>' + s + '</b>. Точка лежить на ' + k + ' ' +
+                BuchUK.plural(k, 'крок', 'кроки', 'кроків') + ' праворуч від ' + a + '.</p>'],
+        [/<p class="g5-dim">Vorgänger ([^,<]+), Nachfolger ([^<]+)\.<\/p>/, '<p class="g5-dim">Попереднє число: $1, наступне: $2.</p>'],
+        [/<p class="g5-dim">Die Zahl liegt zwischen ([\d\u202f ]+) und ([\d\u202f ]+)\.<\/p>/, '<p class="g5-dim">Число лежить між $1 і $2.</p>'],
     ]
 });
