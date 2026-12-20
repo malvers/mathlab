@@ -361,3 +361,62 @@ Book uk-2 (OS 6, 20.12.2026). Keeps every decision of uk-1 above; what grade 6 a
 | Scheiben, Stab, Züge; Hölzer; Steine | диски, стрижень, ходи; сірники; фішки |
 | fair (Spiel) | чесна (гра) |
 | Grundpreis | ціна за одиницю («Grundpreis» named once) |
+
+## uk-5 mathe9-uk
+
+Book uk-5 (OS 9, Realschule track, 20.12.2026). Keeps every decision of uk-1 and uk-2; what grade 9 added:
+
+- **Start page:** the two tracks of the Oberschule are explained once (from class 7 Hauptschule / Realschule; this book = напрям
+  Realschule, chip «НАПРЯМ REALSCHULE»); OS 9 ≈ 9 клас. The chapter k of the Wahlpflichtbereich is «В» as in mathe6-uk (wb).
+- **Trigonometry:** Gegenkathete / Ankathete = протилежний / прилеглий катет; tan is written `\tan` (renders tg) and «tg» in the
+  text, the calculator key stays «tan» / «SHIFT sin»; the inverse keys keep the German book's $\sin^{-1}$, $\tan^{-1}$ (calculator
+  notation), lb1-2 says once that upper grades write arcsin, arccos, arctg.
+- **Slopes and angles:** Steigung (in Prozent) = ухил (у відсотках), Steigungswinkel = кут підйому, Höhenwinkel / Tiefenwinkel =
+  кут піднесення / кут зниження, Neigungswinkel = кут нахилу.
+- **Solids:** the areas as uk-2: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$ (German G, M, O named once in lb2-1), also in the widgets
+  schraegbild7, spitzkoerper, pyramidekegel, turmos9 by phrases; the sphere's surface $S = 4\pi r^2$ (kugelos9 by a phrase);
+  density ρ (`\rho`, the widgets' `\varrho` by a phrase). The letters of the German book stay where they are no area: $h_s$ (апофема),
+  $s$ (бічне ребро; for the cone the widgets' $s$ = твірна, «в українських підручниках часто $l$» said once), $h_K$.
+- **Schrägbild = об’ємний рисунок** (косокутна проєкція), as gy5 of uk-1; Zweitafelbild = креслення у двох проєкціях (widget button
+  «Дві проєкції»), Grundriss / Aufriss = вигляд згори / вигляд спереду, Ordnungslinie = лінія зв’язку, Rissachse = вісь проєкцій,
+  wahre Länge = справжня довжина. Quadratische Pyramide = правильна чотирикутна піраміда (widget buttons «Чотирикутна піраміда»).
+- **Quadratic functions:** Normalparabel = парабола $y = x^2$ («Normalparabel» named once); Scheitelpunkt $S$ = вершина $S$;
+  the forms keep the German letters because the widget parabelos9 has sliders d, e and p, q: Scheitelpunktform $y = (x + d)^2 + e$ =
+  «запис через вершину» (lb3-1 names the Ukrainian $y = (x - m)^2 + n$ once), Normalform $y = x^2 + px + q$ = зведений вигляд;
+  quadratische Ergänzung = виділення повного квадрата; Wertebereich = множина значень, Monotonie = зростає / спадає, Nullstelle = нуль
+  функції; gestreckt / gestaucht = розтягнута / стиснута, nach oben geöffnet = вітки напрямлені вгору.
+- **Quadratic equations:** Lösung = корінь; Lösungsformel = формула коренів зведеного квадратного рівняння (p-q formula). The German
+  **Diskriminante $D = (p/2)^2 - q$ stays** (the tasks and quadglos9 use it); lb3-2 says once that the usual $b^2 - 4ac$ is $p^2 - 4q = 4D$
+  (same sign). $L = \{\ldots\}$ → «Відповідь: −5; 5», множина коренів $\{-12; 12\}$, «коренів немає» / $\varnothing$ ($L = \{\,\}$ named once).
+- **Statistics:** Mittelwert = середнє арифметичне (widget label «Середнє»), Zentralwert = медіана, Modalwert = мода, Spannweite =
+  розмах, Ausreißer = викид, Streuung = розсіяння, Urliste = первинний список, Säulen- / Linien- / Kreisdiagramm = стовпчаста / лінійна /
+  кругова діаграма, Suggestivfrage = навідне запитання. Groups A / B = група А / Б (spannweiteos9 heads by a rule). German grades 1–6 named
+  once in lb4.
+
+| German | Ukrainian |
+|---|---|
+| Hypotenuse, Kathete, Satz des Pythagoras, Umkehrung | гіпотенуза, катет, теорема Піфагора, обернена теорема |
+| pythagoreische Zahlentripel | піфагорові трійки |
+| Zwölfknotenschnur, Seilspanner | мотузка з дванадцятьма вузлами, «натягувачі мотузки» (гарпедонапти) |
+| Stützdreieck | допоміжний трикутник |
+| Kathetensatz, Höhensatz (widget pythagoras) | «Про катет», «Про висоту» (метричні співвідношення) |
+| Thaleskreis | коло, побудоване на гіпотенузі як на діаметрі (коло Фалеса, «Thaleskreis» named once) |
+| Zoll, Zollstock | дюйм, складаний метр |
+| Leiter, Spannseil, Hering, Mast | драбина, трос-розтяжка, кілок, щогла |
+| Satteldach, First, Sparren, Giebel, Traufe, Dachüberstand | двосхилий дах, гребінь, крокви, фронтон, карниз, звис даху |
+| Rampe, Böschung, Damm | пандус, укіс, дамба |
+| Zahnradbahn, Zahnstange | зубчаста залізниця, зубчаста рейка |
+| Grundfläche, Seitenfläche, Spitze, Mantel, Oberfläche | основа, бічна грань, вершина, бічна поверхня, (повна) поверхня |
+| Körperhöhe, Seitenhöhe, Seitenkante, Grundkante | висота піраміди, апофема, бічне ребро, ребро основи |
+| Pyramidenstumpf, Kegelstumpf | зрізана піраміда, зрізаний конус |
+| Kreiskegel, Mantellinie, Kreisausschnitt, Mittelpunktswinkel | конус (прямий круговий), твірна, круговий сектор, центральний кут |
+| Öffnungswinkel (Kegel) | кут розхилу |
+| Kugel, Halbkugel, Kubikwurzel | куля (поверхня — сфера), півкуля, кубічний корінь |
+| zerlegen / ergänzen (Körper) | розбиття / доповнення |
+| Bohrung, Werkstück, Litfaßsäule, umbauter Raum | отвір, деталь, афішна тумба, будівельний об’єм |
+| Goldener Schnitt, goldene Zahl Φ, goldenes Rechteck | золотий переріз, золоте число Φ, золотий прямокутник |
+| Teilungsverhältnis, golden teilen | відношення поділу, поділити в золотому перерізі (widget «Золотий поділ») |
+| Pentagramm, Fibonacci-Folge, Quotient | пентаграма, послідовність Фібоначчі, частка |
+| absolute / relative Häufigkeit, Häufigkeitstabelle | абсолютна / відносна частота, таблиця частот |
+| Klassensprecherwahl | вибори старости класу |
+| Klasse 9a, 9b | 9-А, 9-Б клас |
