@@ -32,6 +32,10 @@ window.BuchUK && BuchUK.add('analysis', {
         'Zieh den Punkt P. Der Schieber bewegt Q auf der Kurve, unten wächst und schrumpft der Abstand d(x).': 'Перетягни точку P. Повзунок рухає Q по кривій, а внизу відстань d(x) то зростає, то зменшується.',
         'Kurve, Punkt P und der Punkt Q auf der Kurve mit ihrem Abstand': 'Крива, точка P і точка Q на кривій із відстанню між ними',
         'Abstandsfunktion d(x) mit ihrem Minimum': 'Функція відстані d(x) з її мінімумом',
+        // schar, geradenschar (lb8-2): Funktionenschar = сім’я функцій, Ortskurve = геометричне місце точок, Geradenbüschel = пучок прямих
+        'Funktionenschar': 'Сім’я функцій', 'Funktionenschar mit Ortskurve': 'Сім’я функцій із геометричним місцем точок екстремуму', 'Parameter $a$': 'Параметр $a$',
+        'Büschel': 'Пучок', 'Parallelen': 'Паралельні', 'Gerade und Parabel': 'Пряма й парабола', 'Geradenschar': 'Сім’я прямих',
+        'Geradenschar mit der hervorgehobenen Geraden für den gewählten Parameter': 'Сім’я прямих із виділеною прямою для вибраного параметра',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -87,6 +91,20 @@ window.BuchUK && BuchUK.add('analysis', {
         ['Die kürzeste Strecke (grün) steht senkrecht auf der Tangente: Winkel $\\approx ', 'Найкоротший відрізок (зелений) перпендикулярний до дотичної: кут $\\approx '],
         ['^\\circ$. Deshalb heißt der Punkt auch Lotfußpunkt.', '^\\circ$. Тому цю точку називають також основою перпендикуляра.'],
         ['Das Minimum liegt am Rand des Bereichs, dort muss die Strecke nicht senkrecht auf der Tangente stehen.', 'Мінімум лежить на межі проміжку, там відрізок не обов’язково перпендикулярний до дотичної.'],
+        // schar (lb8-2)
+        ['Für $a \\le 0$ gibt es keine Extrempunkte: $f_a\'(x) = 3x^2 - a$ hat dann keine Nullstelle mit Vorzeichenwechsel.', 'Для $a \\le 0$ точок екстремуму немає: тоді $f_a\'(x) = 3x^2 - a$ не має нулів, у яких змінюється знак.'],
+        ['Jede Parabel der Schar geht durch den Ursprung, denn $f_a(0) = 0$ für alle $a$.', 'Кожна парабола сім’ї проходить через початок координат, бо $f_a(0) = 0$ для всіх $a$.'],
+        [' Ortskurve der Extrempunkte zeigen', ' Показати геометричне місце точок екстремуму'], ['Hochpunkt $(', 'точка максимуму $('], ['Tiefpunkt $(', 'точка мінімуму $('],
+        ['$ · keine Extrempunkte', '$ · точок екстремуму немає'], ['Ortskurve aller Extrempunkte (violett): $', 'Геометричне місце всіх точок екстремуму (фіолетове): $'],
+        // geradenschar (lb8-2): the point rule has already made (2 \mid 1) into (2; 1)
+        ['Alle Geraden gehen durch $(2; 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
+            'Усі прямі проходять через $(2; 1)$: при $x = 2$ параметр $a$ зникає. Параметр — це кутовий коефіцієнт, але однієї прямої бракує: вертикальної $x = 2$.'],
+        ['Alle Geraden gehen durch $(2 \\mid 1)$: Für $x = 2$ fällt $a$ heraus. Der Parameter ist die Steigung, eine Gerade fehlt aber: die senkrechte $x = 2$.',
+            'Усі прямі проходять через $(2; 1)$: при $x = 2$ параметр $a$ зникає. Параметр — це кутовий коефіцієнт, але однієї прямої бракує: вертикальної $x = 2$.'],
+        ['Die Steigung ist immer $0{,}5$: Die Geraden sind parallel und haben keinen gemeinsamen Punkt. Der Parameter verschiebt sie.', 'Кутовий коефіцієнт завжди дорівнює $0{,}5$: прямі паралельні й не мають спільної точки. Параметр їх зсуває.'],
+        ['Schnitt mit $y = x^2 + 2$: $x^2 - ', 'Перетин з $y = x^2 + 2$: $x^2 - '], ['x + 1 = 0$, Diskriminante $a^2 - 4 = ', 'x + 1 = 0$, дискримінант $a^2 - 4 = '],
+        ['zwei Schnittpunkte.', 'дві точки перетину.'], ['kein gemeinsamer Punkt.', 'спільних точок немає.'],
+        ['genau ein Punkt, die Gerade <b>berührt</b> die Parabel in $x = ', 'рівно одна точка, пряма <b>дотикається</b> до параболи в $x = '], ['$. Das passiert für $a = \\pm 2$.', '$. Так буває при $a = \\pm 2$.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
