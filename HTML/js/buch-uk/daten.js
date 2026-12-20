@@ -24,6 +24,19 @@ window.BuchUK && BuchUK.add('daten', {
             'Вісь починається не з нуля. Для стовпчиків це завжди вводить в оману, бо око порівнює їхні висоти. На лінійних діаграмах вісь часто починають не з нуля, але тоді з чітким знаком розриву.',
         'Achse ab null: Die Höhen sind ehrlich vergleichbar.': 'Вісь від нуля: висоти можна чесно порівнювати.',
         // book uk-5 mathe9-uk:
+        // mittelwerte (Mittelwert = середнє арифметичне, short «Середнє» in the picture; Median = медіана, Modalwert = мода, Ausreißer = викид)
+        'Ausreißer dazu (75 min)': 'Додати викид (75 хв)', 'Ausreißer weg': 'Прибрати викид', 'Fahrzeit in min': 'Час у дорозі, хв',
+        'Median': 'Медіана', 'Mittelwert': 'Середнє', 'Modalwert': 'Мода',
+        'Punktdiagramm der Fahrzeiten mit Median und Mittelwert': 'Точкова діаграма часу в дорозі з медіаною й середнім',
+        'Zieh die Punkte. Ein einzelner weiter Weg verschiebt den Mittelwert deutlich, den Median kaum.':
+            'Тягни точки. Одна-єдина довга дорога помітно зсуває середнє арифметичне, а медіану — майже ні.',
+        // achsentrick
+        'Abgeschnittene Achse': 'Обрізана вісь', 'Bild statt Balken': 'Малюнок замість стовпчика', 'Trick': 'Хитрість', 'Achse beginnt bei': 'Вісь починається з',
+        'Säulendiagramm Mitglieder eines Sportvereins': 'Стовпчаста діаграма: члени спортивного клубу',
+        'Zwei Geldsymbole, das zweite doppelt so hoch und doppelt so breit': 'Два символи грошей, другий удвічі вищий і вдвічі ширший',
+        'Die Achse beginnt nicht bei null. Bei Säulen täuscht das immer, denn das Auge vergleicht ihre Höhen. In Liniendiagrammen ist ein späterer Achsenbeginn üblich, dann aber mit deutlichem Bruchzeichen.':
+            'Вісь починається не з нуля. Зі стовпчиками це завжди вводить в оману, бо око порівнює їхні висоти. На лінійних діаграмах пізніший початок осі звичний, але тоді з чітким знаком розриву.',
+        'Achse ab null: Die Höhen sind ehrlich vergleichbar.': 'Вісь із нуля: висоти можна чесно порівнювати.',
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -39,6 +52,13 @@ window.BuchUK && BuchUK.add('daten', {
         ['Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.',
             'Око порівнює площі: $2 \\cdot 2 = 4$, тож малюнок здається <b>учетверо</b> більшим. А намальований як тіло — навіть у $2^3 = 8$ разів.'],
         // book uk-5 mathe9-uk:
+        // mittelwerte
+        ['Geordnet ($n = ', 'Упорядковано ($n = '], ['keiner (jeder Wert kommt nur einmal vor)', 'немає (кожне значення трапляється лише раз)'],
+        // achsentrick
+        ['Der Umsatz hat sich <b>verdoppelt</b>. Das rechte Bild ist doppelt so hoch, aber auch doppelt so breit.',
+            'Виторг <b>подвоївся</b>. Правий малюнок удвічі вищий, але й удвічі ширший.'],
+        ['Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.',
+            'Око порівнює площі: $2 \\cdot 2 = 4$, малюнок здається <b>учетверо</b> більшим. А якщо намалювати його об’ємним тілом, то навіть у $2^3 = 8$ разів.'],
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -53,6 +73,12 @@ window.BuchUK && BuchUK.add('daten', {
         [/\$, also ein Plus von ([\d,]+) %\./g, '$$, тобто зростання на $1 %.'],
         [/(\d+) Mio\. €/g, '$1 млн €'],
         // book uk-5 mathe9-uk:
+        // mittelwerte: minutes in Cyrillic, "und" between several modes
+        [/(\d) und (?=[\d und]*\d min)/g, '$1 і '], [/(\d|\$) min(?![A-Za-z])/g, '$1 хв'],
+        // achsentrick: how many times higher the last column looks, and the real increase
+        [/Mitglieder eines Sportvereins\. Die letzte Säule <b>wirkt<\/b> ([\d,]+)-mal so hoch wie die erste\./, (m, n) => 'Члени спортивного клубу. Останній стовпчик <b>здається</b> у ' + n + ' ' +
+            BuchUK.plural(n, 'раз', 'рази', 'разів', 'раза') + ' вищим за перший.'],
+        [/Tatsächlich: (\$[^$]*\$), also ein Plus von ([\d,]+) %\./, (m, q, p) => 'Насправді: ' + q + ', тобто зростання на ' + p + ' %.'],
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
