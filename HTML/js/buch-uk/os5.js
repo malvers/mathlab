@@ -84,6 +84,10 @@ window.BuchUK && BuchUK.add('os5', {
         'Die gefärbten Längen sind genau gleich: zwei Namen für dieselbe Zahl.': 'Зафарбовані довжини однакові: це два записи одного й того самого числа.',
         'Hier hilft das Bild: Der längere gefärbte Streifen gehört zum größeren Bruch. Genau nachrechnen kannst du das in Klasse 6, wenn du Brüche erweiterst.':
             'Тут допоможе рисунок: довша зафарбована смужка належить більшому дробу. Точно перевірити це ти зможеш у 6 класі, коли зводитимеш дроби до спільного знаменника.',
+        // rundenos5: округлення десяткових дробів до цілих, десятих, сотих (лупа)
+        'auf Ganze': 'до цілих', 'auf Zehntel': 'до десятих', 'auf Hundertstel': 'до сотих', 'Runden': 'Округлення', 'Neue Zahl': 'Нове число',
+        'Der Zahlenstrahl zeigt nur den Ausschnitt zwischen den beiden möglichen Ergebnissen, wie unter einer Lupe. Zieh den Punkt.':
+            'Числовий промінь показує лише частину між двома можливими результатами, як під лупою. Перетягни точку.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -121,6 +125,9 @@ window.BuchUK && BuchUK.add('os5', {
         ['Quersumme ', 'Сума цифр '], ['Durch 2 und durch 3 teilbar.', 'Ділиться на 2 і на 3.'],
         ['Durch 2, aber nicht durch 3 teilbar.', 'Ділиться на 2, але не ділиться на 3.'], ['Durch 3, aber nicht durch 2 teilbar.', 'Ділиться на 3, але не ділиться на 2.'],
         ['Weder durch 2 noch durch 3 teilbar.', 'Не ділиться ні на 2, ні на 3.'], ['<b>Alle Teiler</b> (', '<b>Усі дільники</b> ('],
+        // rundenos5 (the same pieces as zahlenstrahl5 in gy5.js)
+        ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'Якщо це 5, 6, 7, 8 або 9, округлюємо <b>в більший бік</b>.'],
+        ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Якщо це 0, 1, 2, 3 або 4, округлюємо <b>в менший бік</b>.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -261,5 +268,12 @@ window.BuchUK && BuchUK.add('os5', {
         [/1\. Teile das Ganze in (\d+) gleich große Gruppen: /, (m, n) => '1. Поділи ціле на ' + n + ' ' +
             BuchUK.plural(n, 'однакову групу', 'однакові групи', 'однакових груп') + ': '],
         [/2\. Nimm (\d+) Gruppen?: /, (m, z) => '2. Візьми ' + z + ' ' + BuchUK.plural(z, 'групу', 'групи', 'груп') + ': '],
+        // rundenos5: округлено до десятих, вирішує цифра сотих; the middle mark and the aria label
+        [/Gerundet auf (Ganze|Zehntel|Hundertstel)\. Entscheidend ist die Ziffer der (Zehntel|Hundertstel|Tausendstel): /, (m, a, b) => 'Округлено до ' +
+            ({ 'Ganze': 'цілих', 'Zehntel': 'десятих', 'Hundertstel': 'сотих' })[a] + '. Вирішує цифра ' + ({ 'Zehntel': 'десятих', 'Hundertstel': 'сотих', 'Tausendstel': 'тисячних' })[b] + ': '],
+        [/Die Null am Ende bleibt stehen: Sie zeigt, dass auf (Ganze|Zehntel|Hundertstel) gerundet wurde\./, (m, a) => 'Нуль у кінці залишаємо: він показує, що число округлено до ' +
+            ({ 'Ganze': 'цілих', 'Zehntel': 'десятих', 'Hundertstel': 'сотих' })[a] + '.'],
+        [/>Mitte ([\d\u202f ,]+)</g, '>Середина $1<'],
+        [/^Zahlenstrahl zwischen (.+) und (.+)$/, 'Числовий промінь між $1 і $2'],
     ]
 });

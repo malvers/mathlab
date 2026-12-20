@@ -215,3 +215,13 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Klasse 5b | 5-Б клас |
 | Klassenstufe | паралель |
 | Papyrus Rhind, Ahmose | папірус Ринда, писар Ахмес |
+| Zehnerbruch | дріб зі знаменником 10, 100, 1000 (звичайний дріб) |
+| Dezimalzahl, Komma, Stelle nach dem Komma | десятковий дріб, кома, цифра (розряд) після коми |
+| Zehntel, Hundertstel, Tausendstel (places) | десяті, соті, тисячні; «3 десятих», «4 сотих» |
+| "drei Komma vier sieben" (reading 3,47) | «три цілих сорок сім сотих» (the Ukrainian reading; the German one named once) |
+| auf Zehntel runden | округлити до десятих |
+| Prozent, "von Hundert", Prozentschreibweise | відсоток, «сота частина», запис у відсотках |
+| Hunderterfeld | поле зі 100 клітинок |
+| Rabatt | знижка |
+| ct (Cent) | цент (written out: 3 центи, 25 центів) |
+| Ausblick auf Klasse 6 (link to mathe6) | ПОГЛЯД УПЕРЕД: 6 КЛАС (link to ../mathe6-uk/) |
