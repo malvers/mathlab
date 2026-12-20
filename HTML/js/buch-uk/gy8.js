@@ -36,7 +36,7 @@ window.BuchUK && BuchUK.add('gy8', {
         'Streckfaktor $k$': 'Коефіцієнт $k$', 'gleich': 'однаковий', 'Fläche': 'Площа',
         'Winkel bei $A$': 'Кут при $A$',
         // aehnlich8 (the head "Seiten­verhältnis" has a soft hyphen)
-        'Ein Beispiel zeigen': 'Показати приклад', 'Zurücksetzen': 'Скинути', 'gegeben': 'дано', 'dein Dreieck': 'твій трикутник',
+        'Ein Beispiel zeigen': 'Показати приклад', 'gegeben': 'дано', 'dein Dreieck': 'твій трикутник',
         'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': 'Даний трикутник і другий трикутник для порівняння',
         'klein': 'малий', 'mittel': 'середній', 'groß': 'великий', 'Winkel, gegeben': 'Кути, дано', 'Winkel bei dir': 'Твої кути', 'Seiten\u00adverhältnis': 'Відношення сторін',
         // gulliver8 ('Oberfläche', 'Volumen' are the os8 words of the same page; 'Einheitswürfel', a single cube here, is a rule: gy5 has the plural word)
@@ -46,6 +46,14 @@ window.BuchUK && BuchUK.add('gy8', {
         'Schattenmethode': 'Метод тіні', 'Försterdreieck': 'Трикутник лісника', 'Methode': 'Метод', 'Sonnenhöhe': 'Висота Сонця', 'Abstand $d$ zum Baum': 'Відстань $d$ до дерева',
         'Höhe ausrechnen': 'Обчислити висоту', 'Neuer Baum': 'Нове дерево', 'Stab 2 m': 'Жердина 2 м',
         'Baum und Stab mit ihren Schatten': 'Дерево й жердина з їхніми тінями', 'Höhenmessung mit dem Försterdreieck': 'Вимірювання висоти трикутником лісника',
+        // gluecksrad8 (Glücksrad = колесо фортуни, Feld = сектор, Laplace-Versuch = класична ймовірність)
+        'Felder': 'Сектори', 'ein Feld weniger': 'на один сектор менше', 'ein Feld mehr': 'на один сектор більше', 'gleich groß': 'однакові', 'verschieden groß': 'різні',
+        'Größe der Felder': 'Розмір секторів', 'Drehen': 'Крутити',
+        'Tippe Felder im Rad an: Sie bilden das Ereignis $E$ (gelb). Dann dreh das Rad.': 'Натискай на сектори колеса: вони утворюють подію $E$ (жовті). Потім крутни колесо.',
+        // sammel8 (Bild = наліпка, Tüte = пакетик)
+        'Größe des Albums': 'Розмір альбому', 'Eine Tüte öffnen': 'Відкрити пакетик', 'Bis das Album voll ist': 'Доки альбом не заповниться', '1000 Alben': '1000 альбомів',
+        'Neues Album': 'Новий альбом', 'Mittelwert': 'Середнє', 'Anzahl der Tüten bis zum vollen Album': 'Кількість пакетиків до повного альбому',
+        'Histogramm: wie viele Tüten 1000 Alben gebraucht haben': 'Гістограма: скільки пакетиків знадобилося для 1000 альбомів',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -94,6 +102,11 @@ window.BuchUK && BuchUK.add('gy8', {
             'У Джонатана Свіфта математики імператора рахують саме так і щодня дають йому їжу для 1724 ліліпутів — на чотири менше, ніж $12^3$.'],
         // schatten8
         ['Deine Peillinie geht über die Spitze hinweg: Geh näher heran.', 'Твоя лінія візування проходить над верхівкою: підійди ближче.'],
+        // gluecksrad8
+        ['Alle Felder sind gleich groß: ein <b>Laplace-Versuch</b>. ', 'Усі сектори однакові: <b>класична ймовірність</b> (рівноможливі результати). '],
+        ['Es zählt der Anteil am ganzen Rad: ', 'Важить частка від усього колеса: '], [' · Wahrscheinlichkeit $P(E) \\approx ', ' · ймовірність $P(E) \\approx '],
+        // sammel8
+        ['Man kann es auch ausrechnen, mit Mitteln aus der Oberstufe: $', 'Це можна й обчислити — засобами старших класів: $'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -170,6 +183,23 @@ window.BuchUK && BuchUK.add('gy8', {
         [/Du siehst den Baum in \$([^$]*)\$ m Höhe, unter der Spitze: Geh weiter zurück\./g, 'Ти бачиш дерево на висоті $$$1$$ м, нижче від верхівки: відійди далі.'],
         // the TeX units of the gy8 widgets in Cyrillic (after the sentence rules above, which still see the German \text{m})
         [/\\text\{( ?)(mm|cm|dm|km|m|kg|g)\}/g, (m, s, u) => '\\text{' + s + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м', kg: 'кг', g: 'г' })[u] + '}'],
+        // gluecksrad8: the aria label, the unequal fields, the last spin and the counts
+        [/Glücksrad mit (\d+) Feldern/g, (m, n) => 'Колесо фортуни з ' + n + ' ' + BuchUK.plural(n, 'сектором', 'секторами', 'секторами')],
+        [/Die Felder sind <b>verschieden groß<\/b>: Das ist <b>kein<\/b> Laplace-Versuch\. (\$\\tfrac\{\|E\|\}\{\|\\Omega\|\} = \\tfrac\{\d+\}\{\d+\}\$) wäre falsch\. /g,
+            'Сектори <b>різні</b>: це <b>не</b> класична ймовірність. $1 було б неправильно. '],
+        [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => 'Останній оберт: сектор <b>' + f + '</b>, подія $E$ ' + (n ? 'не відбулася.' : 'відбулася.')],
+        [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
+            (m, a, b) => 'Обертів: $' + a + '$ · подія $E$ відбулася $' + b + '$ ' + BuchUK.plural(+b.replace(/\D/g, ''), 'раз', 'рази', 'разів') + ' · відносна частота '],
+        // sammel8: the album sizes on the buttons, the slots' titles, the state line, the 1000 albums
+        [/(data-v="\d+">)(\d+) Bilder(?=<)/g, (m, a, n) => a + n + ' ' + BuchUK.plural(n, 'наліпка', 'наліпки', 'наліпок')],
+        [/^Bild (\d+)$/, 'Наліпка $1'],
+        [/Geöffnet: \$(\d+)\$ Tüten · im Album: \$(\d+)\$ von \$(\d+)\$ Bildern · doppelt: \$(\d+)\$/g,
+            (m, p, g, n, d) => 'Відкрито: $' + p + '$ ' + BuchUK.plural(p, 'пакетик', 'пакетики', 'пакетиків') + ' · в альбомі: $' + g + '$ з $' + n + '$ наліпок · повторів: $' + d + '$'],
+        [/<b class="g-ok">Voll!<\/b>/g, '<b class="g-ok">Заповнено!</b>'],
+        [/Jede Tüte enthält ein Bild\. Alle (\d+) Bilder sind gleich häufig\. Wie viele Tüten brauchst du, bis das Album voll ist\?/g,
+            'У кожному пакетику одна наліпка. Усі $1 наліпок трапляються однаково часто. Скільки пакетиків тобі знадобиться, щоб заповнити альбом?'],
+        [/1000 Alben: Im Mittel brauchte man (<span class="b-res">\$[^$]*\$) Tüten<\/span> \(am wenigsten \$(\d+)\$, am meisten \$(\d+)\$\)\. /g,
+            '1000 альбомів: у середньому знадобилося $1 пакетика</span> (найменше $$$2$$, найбільше $$$3$$). '],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:

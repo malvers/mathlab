@@ -65,6 +65,12 @@ window.BuchUK && BuchUK.add('os8', {
             'Бічна поверхня — це прямокутник: його ширина дорівнює довжині кола основи, а висота — висоті циліндра.',
         'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':
             'На об’ємному рисунку коло основи стає пласким еліпсом. Невидимі лінії — штрихові.',
+        // zaehlenos8 (Zählprinzip = правило добутку, Anordnung = перестановка, Möglichkeit = варіант; the examples are uk0 words)
+        'Anordnungen': 'Перестановки', 'Zählprinzip': 'Правило добутку', 'Art': 'Вид', 'Anzahl der Personen $n$': 'Кількість осіб $n$',
+        '1. Ring: Möglichkeiten': '1-й диск: варіанти', '2. Ring: Möglichkeiten': '2-й диск: варіанти', '3. Ring: Möglichkeiten': '3-й диск: варіанти',
+        'Vorspeise: Möglichkeiten': 'Закуска: варіанти', 'Hauptgericht: Möglichkeiten': 'Основна страва: варіанти', 'Nachtisch: Möglichkeiten': 'Десерт: варіанти',
+        'T-Shirt: Möglichkeiten': 'Футболка: варіанти', 'Hose: Möglichkeiten': 'Штани: варіанти', 'Schuhe: Möglichkeiten': 'Взуття: варіанти',
+        'Das sind zu viele, um sie alle aufzuschreiben. Bei 4 Personen sind es noch 24.': 'Їх забагато, щоб усі записати. Для 4 осіб їх ще 24.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -116,6 +122,12 @@ window.BuchUK && BuchUK.add('os8', {
         ['$V = A_G \\cdot h$', '$V = S_\\text{осн} \\cdot h$'], ['$A_G = \\pi \\cdot r^2$', '$S_\\text{осн} = \\pi \\cdot r^2$'], ['$A_M = 2\\pi \\cdot r \\cdot h$', '$S_\\text{біч} = 2\\pi \\cdot r \\cdot h$'],
         ['$O = 2 A_G + A_M$', '$S_\\text{повн} = 2 S_\\text{осн} + S_\\text{біч}$'],
         ['Masse (Holz, $', 'Маса (деревина, $'], ['Masse (Aluminium, $', 'Маса (алюміній, $'], ['Masse (Stahl, $', 'Маса (сталь, $'],
+        // zaehlenos8
+        ['Die Wahrscheinlichkeit, dass eine zufällige Sitzordnung genau die alphabetische ist: $', 'Імовірність того, що випадкове розсадження буде саме за абеткою: $'],
+        ['Vorspeise: ', 'Закуска: '], ['Hauptgericht: ', 'Основна страва: '], ['Nachtisch: ', 'Десерт: '], ['T-Shirt: ', 'Футболка: '], ['Hose: ', 'Штани: '], ['Schuhe: ', 'Взуття: '],
+        ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
+            'Для кожного вибору на першому кроці є всі варіанти другого, а для кожної такої комбінації — усі варіанти третього: кількості перемножують.'],
+        [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Хто вгадує комбінацію, з першої спроби влучає з імовірністю $'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -151,5 +163,13 @@ window.BuchUK && BuchUK.add('os8', {
         // the units of the os8 widgets in Cyrillic (notatsiia.md): "3,0 cm" on the sliders, "\text{cm}^2", "\text{kg}", "\tfrac{\text{g}}{\text{cm}^3}" (never before a digit: an SVG path "1 m5 5" must stay)
         [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß²³\d.,])/g, (m, d, u, p) => d + ' ' + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м' })[u] + p],
         [/\\text\{( ?)(mm|cm|dm|km|m|kg|g)\}/g, (m, s, u) => '\\text{' + s + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м', kg: 'кг', g: 'г' })[u] + '}'],
+        // zaehlenos8: "3 Personen auf 3 Plätzen: …", the rings in the summary line, the number with its noun ("1000 комбінацій", "24 варіанти обіду")
+        [/(\d+) Personen auf (\d+) Plätzen: Für den ersten Platz gibt es (\d+) Möglichkeiten, für den zweiten noch (\d+), und so weiter bis zum letzten Platz\./g,
+            (m, a, b, c, d) => a + ' ' + BuchUK.plural(a, 'особа', 'особи', 'осіб') + ' на ' + b + ' ' + BuchUK.plural(b, 'місці', 'місцях', 'місцях') + ': для першого місця є ' + c + ' ' +
+                BuchUK.plural(c, 'варіант', 'варіанти', 'варіантів') + ', для другого — ще ' + d + ' і так далі до останнього місця.'],
+        [/([123])\. Ring: /g, '$1-й диск: '],
+        [/ = ([^$]+)\$ (Kombinationen|Menüs|Outfits)/g, (m, x, w) => { const n = +x.replace(/[^\d]/g, ''); return ' = ' + x + '$ ' + ({
+            Kombinationen: BuchUK.plural(n, 'комбінація', 'комбінації', 'комбінацій'), Menüs: BuchUK.plural(n, 'варіант обіду', 'варіанти обіду', 'варіантів обіду'),
+            Outfits: BuchUK.plural(n, 'комплект', 'комплекти', 'комплектів') })[w]; }],
     ]
 });
