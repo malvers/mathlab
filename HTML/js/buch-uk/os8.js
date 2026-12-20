@@ -48,6 +48,12 @@ window.BuchUK && BuchUK.add('os8', {
         'min': 'хв', 'kWh': 'кВт·год', 'km': 'км',
         // lgsgrafos8, tarifos8, zaehlenos8: the seg labels
         'Beispiel': 'Приклад', 'Beispiel 1': 'Приклад 1', 'Beispiel 2': 'Приклад 2', 'Beispiel 3': 'Приклад 3', 'Beispiel 4': 'Приклад 4', 'Beispiel 5': 'Приклад 5',
+        // rosetteos8 (Rosette = розетка, Blatt = пелюстка)
+        'Hilfslinien ein/aus': 'Допоміжні лінії: увімк./вимк.', 'Zweiter Ring ein/aus': 'Друге кільце: увімк./вимк.', 'Anzahl der Blätter $n$': 'Кількість пелюсток $n$',
+        'Bei 6 Blättern passt alles genau: Der Radius lässt sich sechsmal auf der Kreislinie abtragen. Jeder Bogen um einen der Punkte geht durch den Mittelpunkt und die beiden Nachbarpunkte. Die Blätter berühren sich gerade.':
+            'При 6 пелюстках усе збігається точно: радіус можна відкласти по колу рівно шість разів. Кожна дуга навколо однієї з точок проходить через центр і дві сусідні точки. Пелюстки якраз торкаються одна одної.',
+        // kreisflaecheos8 (u → C as the chapter text; the label of the picture as a word)
+        'Anzahl der Stücke $n$': 'Кількість частин $n$', 'u : 2 = π · r': 'C : 2 = π · r',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -86,6 +92,13 @@ window.BuchUK && BuchUK.add('os8', {
         ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'Обидва тарифи коштують однаково за одиницю, прямі паралельні. '],
         ['Die Tarife sind gleich teuer.', 'Тарифи коштують однаково.'],
         ['Gleichsetzen: $', 'Прирівнюємо: $'], ['$ ergibt $x \\approx ', '$ дає $x \\approx '],
+        // rosetteos8
+        ['Jedes Blatt besteht aus zwei Kreisbögen mit dem Radius $r$ vom Mittelpunkt zu einem Punkt auf der Kreislinie. ', 'Кожна пелюстка складається з двох дуг радіуса $r$ від центра до точки на колі. '],
+        ['Weil jedes Blatt $60^\\circ$ breit ist, bleiben bei weniger als 6 Blättern Lücken.', 'Оскільки кожна пелюстка має ширину $60^\\circ$, при менш ніж 6 пелюстках залишаються проміжки.'],
+        ['Weil jedes Blatt $60^\\circ$ breit ist, überlappen sich die Blätter bei mehr als 6.', 'Оскільки кожна пелюстка має ширину $60^\\circ$, при більш ніж 6 пелюстках вони накладаються одна на одну.'],
+        // kreisflaecheos8
+        ['seine Länge ist der halbe Umfang $\\dfrac{u}{2} = \\pi \\cdot r$. Je mehr Stücke, desto genauer stimmt es:', 'а довжина — половині довжини кола: $\\dfrac{C}{2} = \\pi \\cdot r$. Що більше частин, то точніше це справджується:'],
+        ['$A = r \\cdot \\pi \\cdot r = \\pi \\cdot r^2$', '$S = r \\cdot \\pi \\cdot r = \\pi \\cdot r^2$'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -108,5 +121,12 @@ window.BuchUK && BuchUK.add('os8', {
         [/Tarif ([AB]) ist immer günstiger\./g, 'Тариф $1 завжди дешевший.'],
         [/Bis etwa ([\d.,\u202f\u00a0 ]+?) (min|хв|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
             (m, x, u, a, b) => 'Приблизно до ' + x + ' ' + ({ min: 'хв', 'хв': 'хв', kWh: 'кВт·год', km: 'км' })[u] + ' дешевший тариф ' + a + ', а понад це — тариф ' + b + '.'],
+        // rosetteos8: the label of the picture and "Die Punkte teilen den Kreis in 5 gleiche Teile von je $72^\circ$. "
+        [/Rosette mit (\d+) Blättern, mit dem Zirkel konstruiert/g, (m, n) => 'Розетка з ' + n + ' ' + BuchUK.plural(n, 'пелюсткою', 'пелюстками', 'пелюстками') + ', побудована циркулем'],
+        [/Die Punkte teilen den Kreis in (\d+) gleiche Teile von je \$([^$]+)\$\. /g, (m, n, a) => 'Точки ділять коло на ' + n + ' ' + BuchUK.plural(n, 'рівну частину', 'рівні частини', 'рівних частин') + ' по $' + a + '$. '],
+        // kreisflaecheos8: the label of the picture and the sentence with the number of pieces
+        [/Ein Kreis in (\d+) Stücke geschnitten und die Stücke abwechselnd nebeneinandergelegt/g, (m, n) => 'Круг, розрізаний на ' + n + ' ' + BuchUK.plural(n, 'частину', 'частини', 'частин') + '; частини покладено поруч по черзі'],
+        [/Die (\d+) Stücke bilden fast ein Rechteck\. Seine Höhe ist fast der Radius \$r\$ \(hier \$([^$]*)\\,\\%\$ von \$r\$\), /g,
+            (m, n, p) => n + ' ' + BuchUK.plural(n, 'частина утворює', 'частини утворюють', 'частин утворюють') + ' майже прямокутник. Його висота майже дорівнює радіусу $r$ (тут $' + p + '\\,\\%$ від $r$), '],
     ]
 });
