@@ -76,6 +76,15 @@ window.BuchUK && BuchUK.add('stochastik', {
         'Augensumme': 'Сума очок', 'Glücksrad': 'Колесо фортуни', 'Zufallsgröße': 'Випадкова величина',
         'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'Розподіл імовірностей у вигляді стовпчастої діаграми',
         // book uk-21 mathegy12-uk:
+        // stichprobe, signifikanztest, binomial (lb6): Grundgesamtheit = генеральна сукупність, Stichprobe = вибірка, Nullhypothese = нульова гіпотеза,
+        // Ablehnungsbereich = критична область, Signifikanzniveau = рівень значущості, Fehler 2. Art = помилка другого роду, Treffer = успіх
+        'Anteil in der Grundgesamtheit $p$': 'Частка в генеральній сукупності $p$', 'Stichprobenumfang $n$': 'Обсяг вибірки $n$', 'Stichproben ziehen:': 'Узяти вибірки:',
+        'Verteilung der relativen Häufigkeiten vieler Stichproben': 'Розподіл відносних частот багатьох вибірок', 'Noch keine Stichprobe gezogen.': 'Ще не взято жодної вибірки.',
+        'Nullhypothese $p_0$': 'Нульова гіпотеза $p_0$', 'Test:': 'Критерій:', 'linksseitig': 'лівобічний', 'rechtsseitig': 'правобічний', 'zweiseitig': 'двобічний',
+        'Art des Tests': 'Вид критерію', 'Signifikanzniveau $\\alpha$:': 'Рівень значущості $\\alpha$:', 'Signifikanzniveau': 'Рівень значущості',
+        'Beobachtete Trefferzahl $k$': 'Спостережена кількість успіхів $k$',
+        'Binomialverteilung unter der Nullhypothese mit Ablehnungsbereich': 'Біноміальний розподіл за нульової гіпотези з критичною областю',
+        'Anzahl der Versuche $n$': 'Кількість випробувань $n$', 'Was wird berechnet?': 'Що обчислюємо?', 'Histogramm der Binomialverteilung': 'Гістограма біноміального розподілу',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -156,6 +165,20 @@ window.BuchUK && BuchUK.add('stochastik', {
         // zufallsgroesse (lb4-2): the fair game, as uk-6 in spiele.js (not loaded here)
         ['Das Spiel ist <b>fair</b>.', 'Гра <b>справедлива</b>.'],
         // book uk-21 mathegy12-uk:
+        // stichprobe (lb6)
+        ['$ (gold)', '$ (золотиста)'], ['Mittelwert der $h$: $', 'Середнє значення $h$: $'], ['$ · Standardabweichung der $h$: $', '$ · середнє квадратичне відхилення $h$: $'],
+        ['Theorie: $\\sqrt{', 'Теорія: $\\sqrt{'], ['$. Viermal so großes $n$ halbiert die Streuung.', '$. Учетверо більше $n$ удвічі зменшує розкид.'],
+        // signifikanztest (lb6)
+        ['Fehler 2. Art zeigen: wahres $p$ =', 'Показати помилку другого роду: справжнє $p$ ='], ['$ gegen $H_1\\colon ', '$ проти $H_1\\colon '],
+        ['Ablehnungsbereich (rot): $\\overline{A} = ', 'Критична область (червона): $\\overline{A} = '], ['$ · tatsächliche Irrtumswahrscheinlichkeit $\\approx ', '$ · фактична ймовірність помилки $\\approx '],
+        ['Beobachtet $k = ', 'Спостережено $k = '], ['$H_0$ wird nicht abgelehnt.', '$H_0$ не відхиляють.'], ['$H_0$ wird abgelehnt.', '$H_0$ відхиляють.'],
+        [' Das Ergebnis ist signifikant.', ' Результат статистично значущий.'], [' Das beweist aber nicht, dass $H_0$ stimmt.', ' Але це не доводить, що $H_0$ правильна.'],
+        ['Ist in Wahrheit $p = ', 'Якщо насправді $p = '], ['$ (violett), wird $H_0$ mit $\\beta \\approx ', '$ (фіолетовий), то $H_0$ з імовірністю $\\beta \\approx '],
+        ['$ fälschlich beibehalten (Fehler 2. Art).', '$ помилково приймають (помилка другого роду).'],
+        // binomial (lb6)
+        ['$X$ ist binomialverteilt mit $n = ', '$X$ має біноміальний розподіл з $n = '], ['$ und $p = ', '$ і $p = '],
+        ['Erwartungswert $\\mu = n \\cdot p = ', 'Математичне сподівання $\\mu = n \\cdot p = '],
+        ['$ · Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$ · середнє квадратичне відхилення $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -221,6 +244,12 @@ window.BuchUK && BuchUK.add('stochastik', {
         // zufallsgroesse (lb4-2): the expected value M(X) as in the chapter text (German E(X)); the same rule as uk-6 in spiele.js, which this page does not load
         [/\$E\(X\) = /g, '$M(X) = '],
         // book uk-21 mathegy12-uk:
+        // stichprobe: the count of samples with the Ukrainian plural ("1 вибірка обсягом 50 · остання: …")
+        [/([\d\u202f\u00a0 .]+) Stichproben? vom Umfang (\d+) · letzte: \$h = /g, (m, c, n) => c + ' ' + BuchUK.plural(+c.replace(/\D/g, ''), 'вибірка', 'вибірки', 'вибірок') + ' обсягом ' + n + ' · остання: $h = '],
+        // signifikanztest: the rejection region with semicolons {0; …; 39}
+        [/\\\{(\d+), \\ldots, (\d+)\\\}/g, '\\{$1;\\ \\ldots;\\ $2\\}'],
+        // binomial: C_n^k instead of \binom in the Bernoulli formula (notatsiia.md; only before "\cdot <p>^{")
+        [/\\binom\{(\d+)\}\{(i|\d+)\} \\cdot (\d+(?:\{,\}\d+)?)\^\{/g, 'C_{$1}^{$2} \\cdot $3^{'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
