@@ -154,6 +154,24 @@ window.BuchUK && BuchUK.add('gy6', {
         // the gy6 helpers outside every widget that check.mjs counts for every page with gy6 (vierecke6, linien6; as the os6 words)
         'Parallelogramm': 'Паралелограм', 'Quadrat': 'Квадрат', 'Rechteck': 'Прямокутник',
         // book uk-8 mathegy6-uk:
+        // bruchbild6: the GY 6 pages load gy6 without gy5, so the gy5 words of uk-1 are repeated here (same Ukrainian)
+        'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Kreis': 'Круг', 'Streifen': 'Смужка', 'Bild': 'Рисунок',
+        // vorrang6, probieren6 (the gy5 / gy7 buttons, same Ukrainian, for pages without those modules)
+        'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
+        // prisma6: the switch Schrägbild / Netz ('Schrägbild' is a word of gy5.js, which the GY 6 pages do not load; same Ukrainian)
+        'Schrägbild': 'Об’ємний рисунок',
+        // bruchop6: the operation switch ('plus', 'minus' are words of gy5.js, which the GY 6 pages do not load; same Ukrainian)
+        'plus': 'плюс', 'minus': 'мінус',
+        // sieb6 and primfaktor6 (ggT = НСД, kgV = НСК, notatsiia.md; 'Alle Schritte' as gy7 / gy8 / os5)
+        'Nächste Primzahl': 'Наступне просте число', 'Alle Schritte': 'Усі кроки',
+        '1 ist keine Primzahl: Sie hat nur einen Teiler. Tipp auf „Nächste Primzahl“.': '1 не є простим числом: воно має лише один дільник. Натисни «Наступне просте число».',
+        'Vielfache von 2': 'кратні 2', 'von 3': '3', 'von 5': '5', 'von 7': '7',
+        'ggT': 'НСД', 'kgV': 'НСК',
+        // linien6: the buttons and the bold name above the explanation (the module's LIN table; the points keep U, I, H, S as the widget draws them)
+        'Mittelsenkrechten': 'Серединні перпендикуляри', 'Winkelhalbierende': 'Бісектриси', 'Höhen': 'Висоти', 'Seitenhalbierende': 'Медіани', 'Linien': 'Лінії',
+        // dreisatz6: the geometrie unit rule (uk-5) turns "3 kg" into "3 кг" before the words are tried, so the uk-2 keys are repeated in their converted form
+        '3 кг Äpfel kosten 7,50 €. Wie viel kosten 5 кг?': '3 кг яблук коштують 7,50 €. Скільки коштують 5 кг?',
+        '5 кг Äpfel kosten 12,50 €.': '5 кг яблук коштують 12,50 €.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -275,6 +293,35 @@ window.BuchUK && BuchUK.add('gy6', {
         ['Auto kleiner', 'автомобіль — менше'],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
+        // titelbildgy6 (the cover of GY 6; a phrase, as the covers of os6/os8)
+        // sieb6: the picture's name
+        ['Sieb des Eratosthenes: die Zahlen von 1 bis 100', 'Решето Ератосфена: числа від 1 до 100'],
+        // primfaktor6: the two inputs, the prime case, the explanation and the hint for a wrong input
+        ['Zahl $a$ ', 'Число $a$ '], ['Zahl $b$ ', 'Число $b$ '],
+        ['$ ist eine <b>Primzahl</b>.', '$ — <b>просте число</b>.'],
+        ['Der ggT besteht aus den Primfaktoren, die in <b>beiden</b> Zerlegungen vorkommen. Das kgV enthält jeden Primfaktor so oft, wie er <b>höchstens</b> vorkommt. ',
+            'НСД складається з простих множників, які є в <b>обох</b> розкладах. НСК містить кожен простий множник стільки разів, скільки він трапляється <b>щонайбільше</b>. '],
+        ['Damit kürzt man: $', 'Так скорочують дріб: $'],
+        ['Die beiden Zahlen haben keinen gemeinsamen Teiler außer 1.', 'Ці два числа не мають спільних дільників, крім 1.'],
+        ['Gib für $a$ eine natürliche Zahl von 2 bis 9999 ein.', 'Введи для $a$ натуральне число від 2 до 9999.'],
+        // linien6: the aria label and the explanations
+        ['Dreieck mit seinen Mittelsenkrechten', 'Трикутник із серединними перпендикулярами'], ['Dreieck mit seinen Winkelhalbierende', 'Трикутник із бісектрисами'],
+        ['Dreieck mit seinen Höhen', 'Трикутник із висотами'], ['Dreieck mit seinen Seitenhalbierende', 'Трикутник із медіанами'],
+        ['Jeder Punkt der Mittelsenkrechten ist von den beiden Ecken gleich weit entfernt. Ihr Schnittpunkt $U$ ist von <b>allen drei Ecken</b> gleich weit entfernt: der Mittelpunkt des Umkreises.',
+            'Кожна точка серединного перпендикуляра рівновіддалена від двох вершин. Точка перетину $U$ рівновіддалена від <b>усіх трьох вершин</b>: це центр описаного кола.'],
+        [' Bei einem stumpfwinkligen Dreieck liegt $U$ außerhalb.', ' У тупокутному трикутнику $U$ лежить зовні.'],
+        [' Beim rechtwinkligen Dreieck liegt $U$ genau auf der längsten Seite.', ' У прямокутному трикутнику $U$ лежить точно на найдовшій стороні.'],
+        [' Bei einem spitzwinkligen Dreieck liegt $U$ innen.', ' У гострокутному трикутнику $U$ лежить усередині.'],
+        ['Jeder Punkt einer Winkelhalbierenden ist von den beiden Schenkeln gleich weit entfernt. Ihr Schnittpunkt $I$ ist von <b>allen drei Seiten</b> gleich weit entfernt: der Mittelpunkt des Inkreises. Er liegt immer innen.',
+            'Кожна точка бісектриси рівновіддалена від двох сторін кута. Точка перетину бісектрис $I$ рівновіддалена від <b>усіх трьох сторін</b>: це центр вписаного кола. Він завжди лежить усередині.'],
+        ['Eine Höhe ist das Lot von einer Ecke auf die gegenüberliegende Seite. Die drei Höhen schneiden sich in einem Punkt $H$.',
+            'Висота — це перпендикуляр, опущений з вершини на протилежну сторону. Три висоти перетинаються в одній точці $H$.'],
+        [' Beim stumpfwinkligen Dreieck liegt $H$ außerhalb: Man muss die Seiten verlängern (gestrichelt).', ' У тупокутному трикутнику $H$ лежить зовні: сторони треба продовжити (штрихова лінія).'],
+        [' Beim rechtwinkligen Dreieck ist $H$ die Ecke mit dem rechten Winkel.', ' У прямокутному трикутнику $H$ — це вершина прямого кута.'],
+        ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
+            'Медіана сполучає вершину із серединою протилежної сторони. Точка перетину медіан $S$ — центр ваги: трикутник із картону можна втримати в цій точці на вістрі голки.'],
+        ['Titelbild: ein Kreis mit drei farbigen Achteln, die Primzahlen bis 30 als leuchtende Punkte, ein Dreieck mit seinen drei Winkeln und der Parallelen durch die Spitze, ein Dreiecksprisma im Schrägbild',
+            'Обкладинка: круг із трьома кольоровими восьмими частинами, прості числа до 30 у вигляді яскравих точок, трикутник із трьома кутами й паралельною прямою через вершину, трикутна призма на об’ємному рисунку'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
@@ -351,5 +398,18 @@ window.BuchUK && BuchUK.add('gy6', {
         }],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
+        // sieb6: the message after a step (the prime, the first multiple, how many, the list) with the Ukrainian plural, the count line and the end
+        [/Die \$(\d+)\$ ist nicht gestrichen, also eine Primzahl\. Gestrichen werden ihre Vielfachen ab \$(\d+) \\cdot (\d+) = (\d+)\$: (\d+) Zahlen \(([^)]*)\)\.( Kleinere Vielfache wie \$(\d+)\$ waren schon weg\.)?/g,
+            (m, p, a, b, c, n, list, more, w) => 'Число $' + p + '$ не викреслене, отже, воно просте. Викреслюємо його кратні, починаючи з $' + a + ' \\cdot ' + b + ' = ' + c + '$: ' +
+                n + ' ' + BuchUK.plural(n, 'число', 'числа', 'чисел') + ' (' + list + ').' + (more ? ' Менші кратні, як-от $' + w + '$, уже викреслено.' : '')],
+        [/Schon \$([^$]*)\$ ist größer als 100\. Alles, was noch übrig ist, ist eine Primzahl\. <b>Fertig: 25 Primzahlen bis 100\.<\/b>/g,
+            (m, x) => 'Уже $' + x + '$ більше за 100. Усі числа, що залишилися, прості. <b>Готово: 25 простих чисел до 100.</b>'],
+        [/Gefunden: (\d+) Primzahlen\. Gestrichen: /g, (m, n) => 'Знайдено простих чисел: ' + n + '. Викреслено: '],
+        // primfaktor6: the name of the tree (НСД(a, b) keeps the comma: the math is masked while the rules run - engine wish)
+        [/Faktorbaum von (\d+)/g, (m, n) => 'Дерево множників числа ' + n],
+        // linien6: the line under the buttons, "· Schnittpunkt $U$: Umkreismittelpunkt" (U, I, H, S stay as the picture draws them)
+        [/ · Schnittpunkt \$([UIHS])\$: (Umkreismittelpunkt|Inkreismittelpunkt|Höhenschnittpunkt|Schwerpunkt)/g, (m, p, w) => ' · точка перетину $' + p + '$: ' +
+            ({ 'Umkreismittelpunkt': 'центр описаного кола', 'Inkreismittelpunkt': 'центр вписаного кола', 'Höhenschnittpunkt': 'точка перетину висот',
+                'Schwerpunkt': 'центр ваги' })[w]],
     ]
 });

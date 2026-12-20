@@ -628,3 +628,52 @@ Book uk-7 (GY 5, 20.12.2026). Keeps every decision of uk-1 and uk-2 above; what 
 | Muschel (Maya-Null) | мушля |
 | Schullandheim | шкільний табір («Schullandheim» named once, lb1-2) |
 | Kopfrechnen (Runde 1) / mit Stift und Papier (Runde 2) | УСНИЙ РАХУНОК / З ОЛІВЦЕМ І ПАПЕРОМ |
+
+## uk-8 mathegy6-uk
+
+Book uk-8 (GY 6, 20.12.2026). Keeps every decision of uk-1, uk-2 and uk-7 above; what Gymnasium 6 added:
+
+- **Proportionality:** $y = k \cdot x$ with коефіцієнт пропорційності $k$ (the German $m$ is not shown by proportional6), the «$k$-Fache»
+  of the German Merke as «збільшити в $n$ разів»; indirect $y = c : x$. Dreisatz = зведення до одиниці, the German «Dreisatz» («три
+  речення») and «тройне правило» named once (lb2-2), as uk-2.
+- **Points** $(4; 6)$, $A(1; 2)$ in the text (the German book writes $(4|6)$, $A(1|2)$ without `\mid`, so no engine rule touches them).
+- **Special lines** (lb3-2): серединний перпендикуляр, бісектриса, висота, медіана; центр описаного / вписаного кола, точка перетину
+  висот, центр ваги. The points keep the widget's letters $U$, $I$, $H$, $S$ (named once as German initials); linien6 translated in
+  the gy6 block uk-8.
+- **Theorems:** означення / теорема, умова / висновок, форма «якщо …, то …», пряме доведення; Innenwinkelsatz = теорема про суму кутів
+  трикутника, Basiswinkelsatz = теорема про кути при основі, Seiten-Winkel-Beziehung = співвідношення між сторонами й кутами.
+- **Haus der Vierecke** = дім чотирикутників (as vierecke6 of uk-2); Rückführprinzip = принцип зведення до відомого.
+- **Area letters:** S, P and the base $g$ (German A, u named once in lb3-3); prisms $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$,
+  $P_\text{осн}$ (German G, M, O, u named once in lb4), as uk-2.
+- **Pick's theorem:** $S = \text{В} + \tfrac{\text{Г}}{2} - 1$ (В — вузли всередині, Г — на межі) instead of the German $I$, $R$.
+- **НСД / НСК** in the text with a semicolon, НСД$(84;\ 360)$; the widget primfaktor6 still writes НСД$(360, 84)$ with a comma
+  (its maths is masked while the module rules run).
+- **Twin primes** as pairs $(3; 5)$; plain enumerations of whole numbers keep the comma (2, 3, 5, 7).
+
+| German | Ukrainian |
+|---|---|
+| Wertepaar, Quotientengleichheit, Produktgleichheit | пара значень, однакова частка, однаковий добуток |
+| Proportionalitätsfaktor | коефіцієнт пропорційності |
+| Grundgebühr (Taxi) | плата за посадку |
+| Pfeildarstellung, Wortform | стрілкова діаграма, словами |
+| Reißzwecke (auf dem Rücken / auf der Seite) | канцелярська кнопка (на спинку / на бік) |
+| Definition, Satz, Voraussetzung, Behauptung, direkter Beweis | означення, теорема, умова, висновок, пряме доведення |
+| Innenwinkelsatz, Außenwinkel | теорема про суму кутів трикутника, зовнішній кут |
+| Planfigur, Konstruktionsbeschreibung, Lösbarkeit | рисунок-ескіз, опис побудови, кількість розв’язків |
+| dynamische Geometriesoftware (DGS) | програма динамічної геометрії |
+| Basiswinkelsatz, Schenkel, Basis | теорема про кути при основі, бічні сторони, основа |
+| Dreiecksungleichung | нерівність трикутника |
+| Mittelsenkrechte, Winkelhalbierende, Höhe, Seitenhalbierende | серединний перпендикуляр, бісектриса, висота, медіана |
+| Umkreis, Inkreis, Höhenschnittpunkt, Schwerpunkt | описане коло, вписане коло, точка перетину висот, центр ваги |
+| errichten, halbieren, das Lot fällen | будувати (перпендикуляр), ділити навпіл, опускати перпендикуляр |
+| Euler-Gerade | пряма Ейлера |
+| Haus der Vierecke, Systematisieren | дім чотирикутників, систематизація |
+| Deich, Giebel, Satteldach, umbauter Raum | дамба, фронтон, двосхилий дах, об’єм будівлі |
+| Kavalierperspektive | косокутна проєкція (German word named once, lb4) |
+| Körpernetz, Mantel, Klebelasche | розгортка, бічна поверхня, клапан для склеювання |
+| eulerscher Polyedersatz | теорема Ейлера для многогранників |
+| Flächenanteil, Volumenanteil, Höhenanteil | частка площі, частка об’єму, частка висоти |
+| Kreisdiagramm, Kreisausschnitt | кругова діаграма, сектор |
+| zusammengesetzte Zahl, Primfaktorzerlegung, Faktorbaum | складене число, розкладання на прості множники, дерево множників |
+| ggT, kgV, euklidischer Algorithmus | НСД, НСК, алгоритм Евкліда |
+| vollkommene / befreundete Zahlen, Mersenne-Zahlen | досконалі / дружні числа, числа Мерсенна |
