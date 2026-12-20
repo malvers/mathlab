@@ -119,6 +119,9 @@ window.BuchUK && BuchUK.add('gy6', {
         'Trapez': 'Трапеція', 'Drachenviereck': 'Дельтоїд',
         'Grundseite $g$': 'Основа $g$', 'Höhe $h$': 'Висота $h$', 'Diagonale $e$': 'Діагональ $e$', 'Diagonale $f$': 'Діагональ $f$',
         'Zerlegen und verschieben': 'Розрізати й перекласти',
+        // prisma6: об’ємний рисунок, розгортка; the letters S_осн, S_біч, S_повн, P_осн of the Ukrainian textbooks (German G, M, O, u) are phrases and rules
+        'Dreiecksprisma': 'Трикутна призма', 'Quader': 'Прямокутний паралелепіпед', 'Trapezprisma': 'Призма з трапецією', 'Sechseckprisma': 'Шестикутна призма',
+        'Prisma': 'Призма', 'Grundkante $a$': 'Ребро основи $a$', 'Höhe $h$ des Prismas': 'Висота призми $h$',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -218,6 +221,15 @@ window.BuchUK && BuchUK.add('gy6', {
             'Копія трапеції повертається навколо середини бічної сторони. Разом вони утворюють паралелограм з основою $a + c$.'],
         ['Die vier Dreiecke im Drachen klappen nach außen. Sie füllen das Rechteck aus den beiden Diagonalen genau zur Hälfte.',
             'Чотири трикутники дельтоїда відкидаються назовні. Вони заповнюють рівно половину прямокутника, сторони якого — дві діагоналі.'],
+        // prisma6: the four result lines (the gy5 unit rule has already made \text{cm} Cyrillic), the explanations
+        ['Grundfläche $G ', 'Площа основи $S_\\text{осн} '], ['$, Umfang der Grundfläche $u ', '$, периметр основи $P_\\text{осн} '],
+        ['Mantel $M = u \\cdot h ', 'Бічна поверхня $S_\\text{біч} = P_\\text{осн} \\cdot h '],
+        ['Oberfläche $O = 2 \\cdot G + M ', 'Повна поверхня $S_\\text{повн} = 2 \\cdot S_\\text{осн} + S_\\text{біч} '],
+        ['Volumen $V = G \\cdot h ', 'Об’єм $V = S_\\text{осн} \\cdot h '],
+        ['Kavalierperspektive: Die Grundfläche liegt vorn in wahrer Größe. Die Kanten nach hinten laufen unter $45^\\circ$ und sind halb so lang. Verdeckte Kanten sind gestrichelt.',
+            'Косокутна проєкція: основа спереду в натуральну величину. Ребра, що йдуть углиб, проведено під кутом $45^\\circ$, і вони вдвічі коротші. Невидимі ребра — штрихові.'],
+        ['Das Netz besteht aus den beiden Grundflächen und dem Mantel. Der Mantel ist ein Rechteck: so breit wie der Umfang $u$, so hoch wie $h$.',
+            'Розгортка складається з двох основ і бічної поверхні. Бічна поверхня — прямокутник: його ширина дорівнює периметру основи $P_\\text{осн}$, а висота — $h$.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -268,6 +280,14 @@ window.BuchUK && BuchUK.add('gy6', {
             (m, s1, w, s2) => 'Навпроти <span class="g-lam">найдовшої сторони $' + s1 + '$</span> лежить <span class="g-lam">найбільший кут $' + w + '$</span>, навпроти <span class="g-cy">найкоротшої $' + s2 + '$</span> — найменший. '],
         // flaeche6: the area S (German A) in the four formulas, as the page writes it
         [/<br>\$A = (?=g \\cdot h|\\tfrac12 \\cdot)/g, () => '<br>$S = '],
+        // prisma6: the names in the two pictures' labels ("Netz des Quaders" - the genitive s is part of the source), S_осн and S_біч in the pictures
+        [/(Dreiecksprisma|Quader|Trapezprisma|Sechseckprisma) im Schrägbild: Grundfläche vorn in wahrer Größe, Tiefe unter 45 Grad und halb so lang/g, (m, k) =>
+            ({ 'Dreiecksprisma': 'Трикутна призма', 'Quader': 'Прямокутний паралелепіпед', 'Trapezprisma': 'Призма з трапецією', 'Sechseckprisma': 'Шестикутна призма' })[k] +
+            ' на об’ємному рисунку: основа спереду в натуральну величину, глибина під кутом 45 градусів і вдвічі коротша'],
+        [/Netz des (Dreiecksprisma|Quader|Trapezprisma|Sechseckprisma)s: zwei Grundflächen und der Mantel aus Rechtecken/g, (m, k) => 'Розгортка ' +
+            ({ 'Dreiecksprisma': 'трикутної призми', 'Quader': 'прямокутного паралелепіпеда', 'Trapezprisma': 'призми з трапецією', 'Sechseckprisma': 'шестикутної призми' })[k] +
+            ': дві основи й бічна поверхня з прямокутників'],
+        [/(<text class="g-area"[^>]*>)([GM])(<\/text>)/g, (m, a, l, b) => a + 'S<tspan font-size="65%" dy="4">' + (l === 'G' ? 'осн' : 'біч') + '</tspan>' + b],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
