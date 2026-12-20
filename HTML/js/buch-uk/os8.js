@@ -71,6 +71,18 @@ window.BuchUK && BuchUK.add('os8', {
         'Vorspeise: Möglichkeiten': 'Закуска: варіанти', 'Hauptgericht: Möglichkeiten': 'Основна страва: варіанти', 'Nachtisch: Möglichkeiten': 'Десерт: варіанти',
         'T-Shirt: Möglichkeiten': 'Футболка: варіанти', 'Hose: Möglichkeiten': 'Штани: варіанти', 'Schuhe: Möglichkeiten': 'Взуття: варіанти',
         'Das sind zu viele, um sie alle aufzuschreiben. Bei 4 Personen sind es noch 24.': 'Їх забагато, щоб усі записати. Для 4 осіб їх ще 24.',
+        // stromos8 (Abschlag = авансовий платіж, Nachzahlung = доплата, Guthaben = переплата, Grundpreis = абонентська плата, Arbeitspreis = ціна за кВт·год)
+        'Verbrauch im Jahr': 'Споживання за рік', 'Arbeitspreis in ct/kWh': 'Ціна за кВт·год, центи', 'Grundpreis im Monat': 'Абонентська плата на місяць',
+        'Abschlag im Monat': 'Авансовий платіж на місяць', 'Kosten': 'Витрати', 'gezahlt': 'сплачено',
+        'Balken: Jahreskosten aus Arbeitspreis und Grundpreis gegen die gezahlten Abschläge': 'Стовпці: річні витрати (спожита енергія й абонентська плата) і сплачені авансові платежі',
+        'Arbeitspreis': 'Спожита енергія', 'Grundpreis': 'Абонентська плата', 'Jahreskosten': 'Річні витрати', 'Abschläge': 'Авансові платежі',
+        'Kosten und Abschläge sind genau gleich.': 'Витрати й авансові платежі точно однакові.',
+        // raumos8 (Verschnitt = відходи; 'Länge $b$' is the flaecheos8 word above)
+        'Länge $a$': 'Довжина $a$', 'Breite $b$': 'Ширина $b$', 'Raumhöhe $h$': 'Висота кімнати $h$', 'Türen': 'Двері', 'Fenster': 'Вікна',
+        'Verschnitt beim Boden': 'Відходи для підлоги',
+        'Grundriss eines Zimmers und seine vier Wände nebeneinander, mit Türen und Fenstern': 'План кімнати і її чотири стіни поруч, із дверима й вікнами',
+        'Bodenfläche': 'Площа підлоги', 'Wandfläche': 'Площа стін', 'Farbe (2 Anstriche)': 'Фарба (2 шари)', 'Material zusammen': 'Матеріали разом',
+        'Luftraum des Zimmers': 'Об’єм повітря в кімнаті',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -128,6 +140,10 @@ window.BuchUK && BuchUK.add('os8', {
         ['Für jede Wahl im ersten Schritt gibt es alle Möglichkeiten des zweiten, für jede dieser Kombinationen alle des dritten: Die Anzahlen werden multipliziert.',
             'Для кожного вибору на першому кроці є всі варіанти другого, а для кожної такої комбінації — усі варіанти третього: кількості перемножують.'],
         [' Wer die Kombination rät, trifft beim ersten Versuch mit der Wahrscheinlichkeit $', ' Хто вгадує комбінацію, з першої спроби влучає з імовірністю $'],
+        // stromos8 (the amounts are TeX money, 126{,}00 €)
+        ['<b>Nachzahlung</b>: $', '<b>Доплата</b>: $'], ['$. Die Abschläge waren zu niedrig.', '$. Авансові платежі були замалими.'],
+        ['<b>Guthaben</b>: $', '<b>Переплата</b>: $'], ['$ werden zurückgezahlt.', '$ повертають.'],
+        [' Ein passender neuer Abschlag wäre etwa $', ' Відповідний новий авансовий платіж — приблизно $'], ['\\,\\text{€}$ im Monat.', '\\,\\text{€}$ на місяць.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -171,5 +187,14 @@ window.BuchUK && BuchUK.add('os8', {
         [/ = ([^$]+)\$ (Kombinationen|Menüs|Outfits)/g, (m, x, w) => { const n = +x.replace(/[^\d]/g, ''); return ' = ' + x + '$ ' + ({
             Kombinationen: BuchUK.plural(n, 'комбінація', 'комбінації', 'комбінацій'), Menüs: BuchUK.plural(n, 'варіант обіду', 'варіанти обіду', 'варіантів обіду'),
             Outfits: BuchUK.plural(n, 'комплект', 'комплекти', 'комплектів') })[w]; }],
+        // stromos8: the slider value "2.500 kWh"
+        [/(\d) kWh(?![A-Za-z])/g, '$1 кВт·год'],
+        // raumos8: the unrolled walls, the waste, the packs and tins, the note with the prices (the unit rule above may have written м already)
+        [/Wände abgewickelt: ([\d,]+) [mм] lang, ([\d,]+) [mм] hoch/g, 'Розгорнуті стіни: довжина $1 м, висота $2 м'],
+        [/(<td>)mit (\d+)[  ]?% Verschnitt(<\/td>)/g, '$1з $2 % на відходи$3'],
+        [/ → (\d+) Pakete zu \$/g, (m, n) => ' → ' + n + ' ' + BuchUK.plural(n, 'упаковка', 'упаковки', 'упаковок') + ' по $'],
+        [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '\\,\\text{л}$ → ' + n + ' ' + BuchUK.plural(n, 'відро', 'відра', 'відер') + ' по 5 л'],
+        [/Annahmen: Laminat im Paket zu ([\d,]+) [mм]² für 21,90 €, Tür 1,8 [mм]², Fenster 1,56 [mм]², 1 ℓ Farbe reicht für 7 [mм]², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
+            (m, p) => 'Припущення: ламінат в упаковках по ' + p + ' м² за 21,90 €, двері 1,8 м², вікно 1,56 м², 1 л фарби вистачає на 7 м², відро на 5 л — 24,95 €. Упаковки й відра продають лише цілими: округлюємо в більший бік.'],
     ]
 });
