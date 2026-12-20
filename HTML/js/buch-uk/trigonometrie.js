@@ -108,6 +108,11 @@ window.BuchUK && BuchUK.add('trigonometrie', {
         // titelbildgy10 (start page): the aria-label of the cover
         ['Titelbild: eine Sinuswelle, eine Exponentialkurve, ein allgemeines Dreieck mit Umkreis und eine Zahlenfolge, die sich ihrem Grenzwert nähert',
             'Обкладинка: синусоїда, крива показникової функції, довільний трикутник з описаним колом і числова послідовність, що наближається до своєї границі'],
+        // tangensfunktion (lb4-3): the two aria-labels (the Geo one is an SVG: phrases, uk-8) and the sentence under the plots; Polstelle = точка розриву
+        ['Einheitskreis mit Tangente an der Stelle 1', 'Одиничне коло з дотичною в точці 1'], ['Graph der Tangensfunktion mit Polstellen', 'Графік функції тангенс із точками розриву'],
+        ['^\\circ$: Hier ist $\\cos\\alpha = 0$. Der Radius läuft parallel zur Tangente, $\\tan\\alpha$ ist <b>nicht definiert</b>. Der Graph hat eine <b>Polstelle</b>.',
+            '^\\circ$: тут $\\cos\\alpha = 0$. Радіус паралельний дотичній, $\\tan\\alpha$ <b>не визначений</b>. Графік має <b>точку розриву</b>.'],
+        ['$ · Am Kreis: die Länge des Abschnitts auf der Tangente bei $x = 1$', '$ · На колі: довжина відрізка на дотичній у точці $x = 1$'], [' (nach unten, also negativ)', ' (униз, тобто від’ємна)'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],

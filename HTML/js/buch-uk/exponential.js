@@ -74,6 +74,9 @@ window.BuchUK && BuchUK.add('exponential', {
         'Verschiebung $d$ nach rechts': 'Зсув $d$ праворуч', 'Verschiebung $e$ nach oben': 'Зсув $e$ угору', 'Logarithmusfunktion mit Asymptote': 'Логарифмічна функція з асимптотою',
         'Die Basis $a = 1$ ist nicht erlaubt: $1^y$ ist immer $1$, man kann also nicht nach $y$ auflösen.': 'Основа $a = 1$ недопустима: $1^y$ завжди дорівнює $1$, тож розв’язати відносно $y$ не можна.',
         'senkrechte Asymptote': 'вертикальна асимптота',
+        // verkettung (lb4-3): Verknüpfung = дія з функціями, Verkettung = складена функція (композиція)
+        'Funktion f': 'Функція f', 'Funktion g': 'Функція g', 'Verknüpfung:': 'Дія:', 'Verknüpfung': 'Дія', 'Zwei Funktionen und ihre Verknüpfung': 'Дві функції та результат дії з ними',
+        'Ergebnis': 'Результат',
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -88,6 +91,8 @@ window.BuchUK && BuchUK.add('exponential', {
         // what the rules leave)
         ['Wann ist das Kapital auf', 'Коли капітал досягне'], ['Wann ist der Anteil auf', 'Коли частка зменшиться до'], ['Wann sind nur noch', 'Коли залишиться лише'],
         ['Wann sind es', 'Коли їх буде'],
+        // FN of verkettung (uk-12): the two domain notes, alone or before " Darum muss man prüfen …" (phrases, so they also work in a sentence)
+        ['Unter der Wurzel darf keine negative Zahl stehen.', 'Під коренем не може стояти від’ємне число.'], ['Ein Nenner darf nicht null werden.', 'Знаменник не може дорівнювати нулю.'],
         // book uk-6 mathe10-uk:
         // wachstumsmodell
         ['rekursiv: $B_0 = ', 'рекурентно: $B_0 = '], ['explizit: $', 'явно: $'],
@@ -113,6 +118,12 @@ window.BuchUK && BuchUK.add('exponential', {
         ['Definitionsbereich $x > ', 'Область визначення $x > '], ['$ · Wertebereich: alle reellen Zahlen · ', '$ · множина значень: усі дійсні числа · '],
         ['Nullstelle: $', 'Нуль функції: $'], ['$ · weiße Punkte: $(', '$ · білі точки: $('], [')$ und $(', ')$ і $('],
         [' · Gespiegelt an $y = x$ wird daraus die Exponentialfunktion $y = ', ' · Відображення відносно $y = x$ дає показникову функцію $y = '],
+        // verkettung: the notes under the plot
+        ['Innere Funktion: $', 'Внутрішня функція: $'], ['$, äußere Funktion: $', '$, зовнішня функція: $'], ['$. Man setzt die innere in die äußere ein.', '$. Внутрішню функцію підставляють у зовнішню.'],
+        [' Darum muss man prüfen, für welche $x$ die innere Funktion einen erlaubten Wert liefert.', ' Тому треба перевірити, для яких $x$ внутрішня функція дає допустиме значення.'],
+        ['Beim Quotienten fallen außerdem alle Stellen weg, an denen $g(x) = 0$ ist.', 'Для частки, крім того, вилучають усі точки, у яких $g(x) = 0$.'],
+        ['Der Definitionsbereich ist der Bereich, in dem <b>beide</b> Funktionen definiert sind.', 'Область визначення — це множина, на якій визначені <b>обидві</b> функції.'],
+        ['Im Allgemeinen ist $f(g(x)) \\neq g(f(x))$: Probier die andere Reihenfolge.', 'Загалом $f(g(x)) \\neq g(f(x))$: спробуй інший порядок.'],
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
