@@ -52,6 +52,13 @@ window.BuchUK && BuchUK.add('exponential', {
         'Sinus und Kosinus: alle reellen Zahlen; Tangens: ohne $\\tfrac{\\pi}{2} + k\\pi$': 'синус і косинус: усі дійсні числа; тангенс: крім $\\tfrac{\\pi}{2} + k\\pi$',
         'Sinus und Kosinus: $-1 \\leq y \\leq 1$; Tangens: alle reellen Zahlen': 'синус і косинус: $-1 \\leq y \\leq 1$; тангенс: усі дійсні числа',
         'Schwingungen, Gezeiten, Tageslänge': 'коливання, припливи, тривалість дня',
+        // APPS of expanwendung (uk-12): the four situations, their sentences and axes ('Sparen' as in funktionen, 'Anzahl' as above)
+        'Sparen': 'Заощадження', 'Medikament': 'Ліки', 'Bakterien': 'Бактерії', 'Jahre': 'Роки',
+        '2000 € werden mit 3 % pro Jahr verzinst.': '2000 € вкладено під 3 % річних.',
+        'Kohlenstoff-14 zerfällt mit einer Halbwertszeit von 5730 Jahren.': 'Вуглець-14 розпадається з періодом напіврозпаду 5730 років.',
+        '400 mg eines Wirkstoffs, der Körper baut pro Stunde 20 % ab.': '400 мг діючої речовини, організм щогодини виводить 20 %.',
+        '500 Bakterien, die Anzahl verdoppelt sich alle 3 Stunden.': '500 бактерій, їхня кількість подвоюється кожні 3 години.',
+        't in Jahre': 't, роки', 't in Stunden': 't, год', 'in €': 'у €', 'in %': 'у %', 'in mg': 'у мг',
         // book uk-6 mathe10-uk:
         // funktionsklassen (lb2-3)
         'Funktionsklasse': 'Клас функцій', 'Typische Graphen der gewählten Funktionsklasse': 'Типові графіки вибраного класу функцій',
@@ -61,6 +68,12 @@ window.BuchUK && BuchUK.add('exponential', {
         // book uk-12 mathegy10-uk:
         // rechenschieber (lb4-1): логарифмічна лінійка, Zunge = движок, Läufer = бігунок
         'Faktor $a$': 'Множник $a$', 'Faktor $b$': 'Множник $b$',
+        // expanwendung (lb4-2): the seg, the plot and the slider
+        'Sachverhalt': 'Ситуація', 'Wachstums- oder Zerfallskurve mit Zielwert': 'Крива зростання або розпаду з цільовим значенням', 'Zielwert $Z$': 'Цільове значення $Z$',
+        // logfunktion (lb4-2)
+        'Verschiebung $d$ nach rechts': 'Зсув $d$ праворуч', 'Verschiebung $e$ nach oben': 'Зсув $e$ угору', 'Logarithmusfunktion mit Asymptote': 'Логарифмічна функція з асимптотою',
+        'Die Basis $a = 1$ ist nicht erlaubt: $1^y$ ist immer $1$, man kann also nicht nach $y$ auflösen.': 'Основа $a = 1$ недопустима: $1^y$ завжди дорівнює $1$, тож розв’язати відносно $y$ не можна.',
+        'senkrechte Asymptote': 'вертикальна асимптота',
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -71,6 +84,10 @@ window.BuchUK && BuchUK.add('exponential', {
         // CLASSES of funktionsklassen: the two rows with <b>
         ['<b>Polstellen</b> mit senkrechten Asymptoten, oft eine waagerechte Asymptote', '<b>точки розриву</b> з вертикальними асимптотами, часто є горизонтальна асимптота'],
         ['<b>periodisch</b>: Periode $2\\pi$ bei Sinus und Kosinus, $\\pi$ beim Tangens', '<b>періодичні</b>: період $2\\pi$ у синуса й косинуса, $\\pi$ у тангенса'],
+        // APPS of expanwendung (uk-12): the starts of the four questions (the whole questions are rules below; these pieces only cover
+        // what the rules leave)
+        ['Wann ist das Kapital auf', 'Коли капітал досягне'], ['Wann ist der Anteil auf', 'Коли частка зменшиться до'], ['Wann sind nur noch', 'Коли залишиться лише'],
+        ['Wann sind es', 'Коли їх буде'],
         // book uk-6 mathe10-uk:
         // wachstumsmodell
         ['rekursiv: $B_0 = ', 'рекурентно: $B_0 = '], ['explizit: $', 'явно: $'],
@@ -91,6 +108,11 @@ window.BuchUK && BuchUK.add('exponential', {
             ' · Оскільки $a \\cdot b > 10$, тут над $a$ стоїть <b>правий</b> індекс, і зчитують $\\tfrac{a \\cdot b}{10}$: $a \\cdot b = '],
         ['Längen auf der Skala sind Logarithmen: $\\lg ', 'Довжини на шкалі — це логарифми: $\\lg '],
         ['$. Aus dem Addieren der Längen wird ein Multiplizieren der Zahlen.', '$. Додавання довжин перетворюється на множення чисел.'],
+        // logfunktion: the three result lines (the points with a semicolon by the point rule of js/buch-uk.js)
+        ['streng monoton <b>steigend</b> ($a > 1$)', 'строго <b>зростає</b> ($a > 1$)'], ['streng monoton <b>fallend</b> ($0 < a < 1$)', 'строго <b>спадає</b> ($0 < a < 1$)'],
+        ['Definitionsbereich $x > ', 'Область визначення $x > '], ['$ · Wertebereich: alle reellen Zahlen · ', '$ · множина значень: усі дійсні числа · '],
+        ['Nullstelle: $', 'Нуль функції: $'], ['$ · weiße Punkte: $(', '$ · білі точки: $('], [')$ und $(', ')$ і $('],
+        [' · Gespiegelt an $y = x$ wird daraus die Exponentialfunktion $y = ', ' · Відображення відносно $y = x$ дає показникову функцію $y = '],
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -98,6 +120,15 @@ window.BuchUK && BuchUK.add('exponential', {
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs exponential/*)
+        // APPS of expanwendung (uk-12): the questions "Wann ist das Kapital auf 3000 €?" … (German thousands dots → narrow spaces), the slider
+        // value "50 mg" and the time unit at the end of the solution with the Ukrainian plural
+        [/Wann ist das Kapital auf ([^?<]+)\?/g, (m, z) => 'Коли капітал досягне ' + z.replace(/\./g, '\u202f') + '?'],
+        [/Wann ist der Anteil auf ([^?<]+)\?/g, (m, z) => 'Коли частка зменшиться до ' + z.replace(/\./g, '\u202f') + '?'],
+        [/Wann sind nur noch ([^?<]+) mg übrig\?/g, (m, z) => 'Коли залишиться лише ' + z.replace(/\./g, '\u202f') + ' мг?'],
+        [/Wann sind es ([^?<]+)\?/g, (m, z) => 'Коли їх буде ' + z.replace(/\./g, '\u202f') + '?'],
+        [/^(\d[\d.]*) mg$/, (m, z) => z.replace(/\./g, '\u202f') + ' мг'],
+        [/\\approx ([-\d{},]+)\$ (Jahre|Stunden)<\/p>/g, (m, x, u) => '\\approx ' + x + '$ ' +
+            BuchUK.plural(x.replace('{,}', ','), ...(u === 'Jahre' ? ['рік', 'роки', 'років', 'року'] : ['година', 'години', 'годин', 'години'])) + '</p>'],
         // book uk-6 mathe10-uk:
         // book uk-12 mathegy10-uk:
         // book uk-20 mathegy11-uk:
