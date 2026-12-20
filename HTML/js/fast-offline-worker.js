@@ -13,11 +13,19 @@
      ms (default 3000) the cached copy is served; the network request keeps running in the background and refreshes the
      cache when it answers late. A network error falls back at once. HTML and its code stay of the same version.
    - everything else (fonts, icons, images): stale-while-revalidate - the cached copy at once, refreshed in the background.
+   - libraries and fonts from public CDNs (`cdn`, default: Google Fonts, cdnjs, jsDelivr, unpkg): from the cache at
+     once, refreshed in the background; not cached yet and no answer within `timeout`: an error, so a render-blocking
+     <script>/<link> in the head cannot hold the page (the request goes on and is stored for the next open). Absolute
+     CDN addresses in `shell` are precached.
    - once the network failed or timed out, the next file requests (the page's CSS and JS right after the cached HTML)
      go to the cache straight away for `downFor` ms (default 30000) instead of waiting another `timeout` each; any
      answer from the network ends that. Pages themselves always try the network first.
    - install precaches `shell` (each file on its own, one missing file does not stop the install) and takes over at once;
      activate deletes the app's older caches (names starting with `prefix`). Bump `cache` with each change of sw.js.
+   - never touched: other origins (Supabase, APIs, maps), requests with an Authorization header, range requests (audio),
+     the local server's own endpoints (/__live/, /__briefing/, ...), and nothing at all on Doc's own dev server
+     (localhost:8765, the tailnet *.ts.net), so live reload sees every change there. Responses marked no-store or
+     private are not stored.
    No dependencies, no page-side code. */
 (function () {
     'use strict';
@@ -30,14 +38,19 @@
         const HARD = opt.hardTimeout || 30000;         // a background request that hangs longer is aborted
         const DOWN_FOR = opt.downFor || 30000;         // after a failure the cache answers first for this long
         const FRESH = opt.fresh || /(\/|\.(html?|m?js|css|json|webmanifest))$/i;
-        let downUntil = 0;                            // the network failed or hung recently
+        const CDN = opt.cdn || /^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com)$/;
+        const ORIGIN = self.location.origin;
+        let downUntil = 0;                            // the app's own server failed or hung recently
 
         const sleep = ms => new Promise(r => setTimeout(r, ms));
 
         // a response that came through a redirect cannot answer a navigation from the cache (Chrome rejects it), so it
-        // is stored as a plain copy; opaque, partial and error responses are not stored at all
+        // is stored as a plain copy; partial and error responses are not stored, opaque ones only from a CDN
         async function store(key, res) {
-            if (!res || !res.ok || res.type !== 'basic' || res.status === 206) return;
+            const cdn = new URL(key).origin !== ORIGIN;
+            if (!res || res.status === 206) return;
+            if (!(res.ok && (res.type === 'basic' || (cdn && res.type === 'cors')) || (cdn && res.type === 'opaque'))) return;
+            if (/no-store|private/i.test(res.headers.get('cache-control') || '')) return;
             const copy = res.redirected
                 ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
                 : res;
@@ -53,12 +66,16 @@
             return u.href;
         }
 
-        async function fromCache(req) {
-            const o = { ignoreVary: true };
-            let hit = await caches.match(keyOf(req), o) || await caches.match(req.url, Object.assign({ ignoreSearch: true }, o));
+        // only this app's own cache (on docalvers.de several apps share the origin)
+        async function fromCache(req, exact) {
+            const c = await caches.open(CACHE), o = { ignoreVary: true };
+            let hit = await c.match(keyOf(req), o) || (!exact && await c.match(req.url, Object.assign({ ignoreSearch: true }, o)));
             if (!hit && req.mode === 'navigate') {
-                // an unknown page of the app: its start page (the shell's first entry, usually "./")
-                for (const u of SHELL) { if (FRESH.test(new URL(u).pathname)) { hit = await caches.match(u, o); if (hit) break; } }
+                // an unknown page of the app: its start page (the shell's first own page, usually "./")
+                for (const u of SHELL) {
+                    const url = new URL(u);
+                    if (url.origin === ORIGIN && FRESH.test(url.pathname)) { hit = await c.match(u, o); if (hit) break; }
+                }
             }
             return hit || null;
         }
@@ -68,12 +85,13 @@
             const ctl = new AbortController();
             const t = setTimeout(() => ctl.abort(), HARD);
             let stored = Promise.resolve();
+            const own = new URL(req.url).origin === ORIGIN;
             const net = fetch(req, { signal: ctl.signal }).then(res => {
-                downUntil = 0;
+                if (own) downUntil = 0;
                 stored = store(keyOf(req), res.clone()).catch(() => { });
                 return res;
             }, err => {
-                downUntil = Date.now() + DOWN_FOR;
+                if (own) downUntil = Date.now() + DOWN_FOR;
                 throw err;
             }).finally(() => clearTimeout(t));
             event.waitUntil(net.then(() => stored, () => { }));
@@ -109,6 +127,15 @@
             return fromNetwork(event, req);
         }
 
+        // a CDN file: the cached copy at once (refreshed in the background); else the network, but at most `timeout` ms
+        async function cdnFirst(event, req) {
+            const hit = await fromCache(req, true);
+            const net = fromNetwork(event, req);
+            if (hit) { net.catch(() => { }); return hit; }
+            const first = await Promise.race([net.then(res => ({ res }), () => ({})), sleep(TIMEOUT).then(() => ({}))]);
+            return first.res || Response.error();
+        }
+
         self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE)
                 .then(() => Promise.all(SHELL.map(u => fetch(new Request(u, { cache: 'reload' }))
@@ -122,11 +149,17 @@
                 .then(() => self.clients.claim()));
         });
 
+        const DEV = self.location.port === '8765' || /\.ts\.net$/.test(self.location.hostname);
+
         self.addEventListener('fetch', e => {
             const req = e.request;
-            if (req.method !== 'GET' || req.headers.has('range')) return;
+            if (DEV || req.method !== 'GET' || req.headers.has('range') || req.headers.has('authorization')) return;
             const url = new URL(req.url);
-            if (url.origin !== self.location.origin) return;
+            if (url.origin !== ORIGIN) {
+                if (url.protocol === 'https:' && CDN.test(url.hostname)) e.respondWith(cdnFirst(e, req));
+                return;
+            }
+            if (url.pathname.startsWith('/__')) return;
             if (req.mode === 'navigate' || FRESH.test(url.pathname)) e.respondWith(networkFirst(e, req));
             else e.respondWith(staleWhileRevalidate(e, req));
         });
