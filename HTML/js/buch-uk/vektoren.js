@@ -39,6 +39,13 @@ window.BuchUK && BuchUK.add('vektoren', {
         'Der Nullvektor hat keine Richtung, er liefert keinen Winkel.': 'Нульовий вектор не має напрямку, тож кута він не дає.',
         'Pyramide': 'Піраміда', 'Prisma (schief möglich)': 'Призма (можна похилу)', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Höhe $h$': 'Висота $h$',
         'Verschiebung der Spitze in $x$': 'Зсув вершини по $x$',
+        // raum3d, lot3d (lb7-3): Lotgerade = перпендикуляр (пряма, перпендикулярна до площини), Lotfußpunkt = основа перпендикуляра,
+        // Spiegelpunkt = симетрична точка, Mittelpunkt (einer Strecke) = середина
+        'Punkte und Verbindungsvektor': 'Точки й вектор між ними', 'Summe und Differenz': 'Сума й різниця', 'Vielfaches': 'Добуток на число',
+        'Summe oder Differenz': 'Сума чи різниця', 'Faktor $r$': 'Множник $r$',
+        'Punkt über E': 'Точка над E', 'Ursprung': 'Початок координат', 'Punkt unter E': 'Точка під E', 'Punkt in E': 'Точка в E',
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': 'Стала $d$ у $\\vec{n} \\circ \\vec{x} = d$',
+        'Der Normalenvektor darf nicht der Nullvektor sein.': 'Вектор нормалі не може бути нульовим.',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -92,6 +99,19 @@ window.BuchUK && BuchUK.add('vektoren', {
         ['$, Verschiebung der Deckfläche $\\vec{w} = ', '$, зсув верхньої основи $\\vec{w} = '], ['Volumen $V = G \\cdot h = ', 'Об’єм $V = S_\\text{осн} \\cdot h = '],
         ['$ (Prinzip von Cavalieri: auch schief) · Mantel (4 Parallelogramme, je $|\\vec{a} \\times \\vec{w}|$) $\\approx ', '$ (принцип Кавальєрі: і для похилої) · бічна поверхня $S_\\text{біч}$ (4 паралелограми, кожен $|\\vec{a} \\times \\vec{w}|$) $\\approx '],
         ['Oberfläche $O = 2G + M \\approx ', 'Повна поверхня $S_\\text{повн} = 2S_\\text{осн} + S_\\text{біч} \\approx '],
+        // raum3d (lb7-3)
+        [' Mittelpunkt M zeigen', ' Показати середину M'], ['Ortsvektoren $\\vec{OA} = ', 'Радіус-вектори $\\vec{OA} = '], ['$ · Verbindungsvektor $\\vec{AB} = ', '$ · вектор $\\vec{AB} = '],
+        ['Länge: $|\\vec{AB}| = \\sqrt{', 'Довжина: $|\\vec{AB}| = \\sqrt{'], ['Mittelpunkt: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, also $', 'Середина: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, отже, $'],
+        ['Subtrahieren heißt: den Gegenvektor $-\\vec{b}$ anhängen.', 'Відняти означає додати протилежний вектор $-\\vec{b}$.'],
+        ['Addieren heißt: $\\vec{b}$ an die Spitze von $\\vec{a}$ hängen. Die Summe ist die Diagonale des Parallelogramms.', 'Додати означає відкласти $\\vec{b}$ від кінця $\\vec{a}$. Сума — діагональ паралелограма.'],
+        ['Ein negativer Faktor dreht die Richtung um.', 'Від’ємний множник змінює напрямок на протилежний.'], ['Mit $r = 0$ entsteht der Nullvektor.', 'При $r = 0$ виходить нульовий вектор.'],
+        [' Die Länge wird mit $|r| = ', ' Довжина множиться на $|r| = '], ['$ multipliziert: $|r \\cdot \\vec{a}| \\approx ', '$: $|r \\cdot \\vec{a}| \\approx '],
+        // lot3d (lb7-3, lb8-1)
+        [' Spiegelpunkt P′ zeigen', ' Показати симетричну точку P′'], ['$ · Lotgerade $l\\colon \\vec{x} = ', '$ · перпендикуляр $l\\colon \\vec{x} = '],
+        ['$l$ in $E$ einsetzen: $', 'Підставляємо $l$ в $E$: $'], ['$, also $t = ', '$, отже, $t = '], ['$ · Lotfußpunkt $F(', '$ · основа перпендикуляра $F('],
+        ['$t = 0$: Der Punkt $P$ liegt selbst in der Ebene, sein Abstand ist $0$.', '$t = 0$: точка $P$ сама лежить у площині, її відстань дорівнює $0$.'],
+        ['Abstand: $|\\vec{PF}| = |t| \\cdot |\\vec{n}| = ', 'Відстань: $|\\vec{PF}| = |t| \\cdot |\\vec{n}| = '], ['$ · ohne Lotfußpunkt: $\\dfrac{|', '$ · без основи перпендикуляра: $\\dfrac{|'],
+        ['Spiegelpunkt: $t$ verdoppeln, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, also $P\'(', 'Симетрична точка: подвоїти $t$, $\\vec{OP\'} = \\vec{OP} + 2t \\cdot \\vec{n}$, отже, $P\'('],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
