@@ -17,6 +17,9 @@ window.BuchUK && BuchUK.add('funktionen', {
         // uk0: the helpers of the module (outside every widget; check.mjs funktionen/*)
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // wurf (senkrechter Wurf = кидок вертикально вгору)
+        'Abwurfhöhe $h_0$': 'Висота кидка $h_0$', 'Abwurfgeschwindigkeit $v_0$': 'Початкова швидкість $v_0$',
+        't in s': 't, с', 'h in m': 'h, м', 'Höhe beim senkrechten Wurf': 'Висота під час кидка вертикально вгору',
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
@@ -61,6 +64,11 @@ window.BuchUK && BuchUK.add('funktionen', {
         // uk0: the helpers of the module (outside every widget; check.mjs funktionen/*)
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
+        // wurf: the sentence under the graph with the seconds in Cyrillic (the unit rule of geometrie may already have written м),
+        // and the speed of the slider
+        [/Höchster Punkt nach \$t_S = \\tfrac\{v_0\}\{g\} \\approx ([^$]*)\\,\\text\{s\}\$ in \$([^$]*)\\,\\text\{[mм]\}\$ Höhe\. Aufprall nach \$([^$]*)\\,\\text\{s\}\$\./,
+            (m, t, h, tl) => 'Найвища точка через $t_S = \\tfrac{v_0}{g} \\approx ' + t + '\\,\\text{с}$ на висоті $' + h + '\\,\\text{м}$. Падіння на землю через $' + tl + '\\,\\text{с}$.'],
+        [/(\d) m\/s(?![A-Za-z])/g, '$1 м/с'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:

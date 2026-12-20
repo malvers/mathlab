@@ -54,6 +54,10 @@ window.BuchUK && BuchUK.add('os9', {
         'Zur Oberfläche gehören nur die Außenflächen: Der Deckkreis des Zylinders liegt innen und zählt nicht mit.':
             'До площі поверхні належать лише зовнішні поверхні: верхня основа циліндра лежить усередині й не враховується.',
         // parabelos9 (Normalparabel = парабола y = x², Scheitelpunkt S = вершина S; the sliders keep d, e and p, q as the German
+        // quadglos9 (the German p-q formula = формула коренів зведеного квадратного рівняння; D = (p/2)² - q as the German book
+        // calls it, lb3-2 says once that the usual b² - 4ac is 4D)
+        'Drei Parabeln mit zwei, einer und keiner Nullstelle': 'Три параболи: із двома нулями, з одним нулем і без нулів',
+        'Parabel y = x² + p x + q mit ihren Nullstellen': 'Парабола y = x² + p x + q та її нулі',
         // book writes the forms y = (x + d)² + e and y = x² + px + q, «зведений вигляд»)
         'Form': 'Вигляд', 'Graph einer quadratischen Funktion mit Scheitelpunkt': 'Графік квадратичної функції з вершиною',
         'Streckfaktor $a$': 'Коефіцієнт $a$', 'Verschiebung $c$': 'Зсув $c$',
@@ -90,6 +94,14 @@ window.BuchUK && BuchUK.add('os9', {
         ['$ · Scheitelpunkt $S(', '$ · вершина $S('], [')$ (weiß)', ')$ (біла точка)'],
         ['Nullstellen (türkis): ', 'Нулі функції (бірюзові точки): '], ['genau eine, $x_0 = ', 'рівно один, $x_0 = '],
         ['keine, die Parabel trifft die x-Achse nicht', 'немає, парабола не перетинає вісь x'],
+        // quadglos9
+        ['$ &nbsp; mit $p = ', '$ &nbsp; де $p = '],
+        ['<b>Zwei Lösungen</b>, weil die Diskriminante $D = ', '<b>Два корені</b>, бо дискримінант $D = '], [' &gt; 0$ ist: $x_1 ', ' &gt; 0$: $x_1 '],
+        ['<b>Genau eine Lösung</b>, weil $D = 0$ ist: $x = ', '<b>Рівно один корінь</b>, бо $D = 0$: $x = '],
+        ['$. Der Scheitelpunkt liegt auf der x-Achse.', '$. Вершина параболи лежить на осі x.'],
+        ['<b>Keine Lösung</b>, weil $D = ', '<b>Коренів немає</b>, бо $D = '],
+        [' &lt; 0$ ist: Aus einer negativen Zahl zieht man keine Wurzel. Die Parabel liegt ganz über der x-Achse.',
+            ' &lt; 0$: квадратний корінь із від’ємного числа не добувається. Парабола лежить повністю над віссю x.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
