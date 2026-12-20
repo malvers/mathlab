@@ -236,3 +236,16 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Umrechnungszahl | «сусідні одиниці відрізняються в 100 разів» |
 | Elle, Fuß, Zoll | лікоть, фут, дюйм |
 | Lkw, Palette | вантажівка, піддон |
+| Koordinatensystem, Ursprung, x-Achse, y-Achse | система координат, початок координат, вісь x, вісь y; points $P(3; 5)$ also in the text |
+| Gitterpunkt, Kästchen | вузол сітки, клітинка |
+| Strecke, Strahl, Gerade; Anfangspunkt, Endpunkt | відрізок, промінь, пряма; початок, кінець |
+| parallel, senkrecht (zueinander), schneiden | паралельні, перпендикулярні, перетинаються |
+| waagerecht, senkrecht (Lage im Bild) | горизонтальний, вертикальний |
+| Scheitelpunkt, Schenkel (Winkel) | вершина кута, сторони кута |
+| Grad, Vollwinkel, Nullwinkel | градус, повний кут, нульовий кут |
+| überstumpfer Winkel | кут, більший за розгорнутий (no Ukrainian school term) |
+| Geodreieck | транспортир-косинець (Geodreieck); the German name kept once |
+| Schiffe versenken | «Морський бій» |
+| Drachen (Viereck) | дельтоїд |
+| um 3 Uhr, um halb zwei | о 3:00, о пів на другу (1:30) |
+| Rechter Winkel: Viertelkreis mit Punkt | in Ukraine a small square; both named once |

@@ -74,6 +74,21 @@ window.BuchUK && BuchUK.add('gy5', {
         'Zieh die Säulen höher oder niedriger. „Ausgleichen“ verteilt alles gerecht: Jede Säule bekommt gleich viel.':
             'Тягни стовпчики вгору або вниз. «Вирівняти» розподіляє все чесно: кожен стовпчик отримує однаково.',
         'Was über der Linie war (gestrichelt grau), füllt genau die Lücken (gelb).': 'Те, що було над лінією (сірий пунктир), точно заповнює проміжки (жовті).',
+        // winkel5: вимірювання та оцінювання кутів, сторони кута, проти годинникової стрілки; the kinds of angle are a rule
+        'Messen': 'Вимірювання', 'Schätzen': 'Оцінювання', 'Modus': 'Режим', 'Deine Schätzung': 'Твоя оцінка', 'Schätzung in Grad': 'Оцінка в градусах',
+        'Neuer Winkel': 'Новий кут', 'Ausgezeichnet': 'Чудово', 'Bitte eine Zahl eingeben.': 'Введи, будь ласка, число.',
+        'Zieh am Ende des zweiten Schenkels. Gemessen wird gegen den Uhrzeigersinn, vom liegenden Schenkel aus.':
+            'Тягни за кінець другої сторони кута. Кут вимірюють проти годинникової стрілки, від горизонтальної сторони.',
+        'Wie groß ist dieser Winkel? Schätze, ohne zu messen, und tippe auf „Prüfen“.': 'Яка величина цього кута? Оціни без вимірювання й натисни «Перевірити».',
+        // koord5: система координат, вузли сітки, паралельні й перпендикулярні прямі
+        'Geraden ein/aus': 'Прямі: показати / сховати', 'Finde den Punkt': 'Знайди точку',
+        'Zieh die Punkte. Sie rasten auf den Gitterpunkten ein. Erst nach rechts (x), dann nach oben (y).':
+            'Перетягуй точки. Вони «прилипають» до вузлів сітки. Спочатку праворуч (x), потім угору (y).',
+        'Koordinatensystem mit vier Punkten': 'Система координат із чотирма точками',
+        'g ∥ h: Die Geraden sind <b>parallel</b>, sie schneiden sich nie.': 'g ∥ h: прямі <b>паралельні</b>, вони ніколи не перетинаються.',
+        'g ⊥ h: Die Geraden stehen <b>senkrecht</b> aufeinander.': 'g ⊥ h: прямі <b>перпендикулярні</b>.',
+        'g und h sind weder parallel noch senkrecht. Versuche, sie parallel oder senkrecht zu stellen.':
+            'g і h не паралельні й не перпендикулярні. Спробуй розташувати їх паралельно або перпендикулярно.',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -101,6 +116,11 @@ window.BuchUK && BuchUK.add('gy5', {
             'Сходинками вгору до більшої одиниці: числове значення зменшується, тому <b>ділимо</b>.'],
         // mittel5
         ['Mittelwert ', 'Середнє арифметичне '], ['Summe: ', 'Сума: '], ['Geteilt durch die Anzahl: ', 'Ділимо на кількість: '],
+        // winkel5
+        ['Deine Schätzung: ', 'Твоя оцінка: '],
+        // koord5
+        [' geht durch A und B, ', ' проходить через A і B, '], [' durch C und D.', ' — через C і D.'],
+        ['Getroffen! A liegt auf ', 'Влучно! A лежить у точці '], ['<b>Aufgabe:</b> Zieh A auf den Punkt ', '<b>Завдання:</b> перетягни A в точку '],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ],
@@ -144,6 +164,9 @@ window.BuchUK && BuchUK.add('gy5', {
                 }],
             ];
         })(),
+        // points in the plain text of the widgets (koord5, spiegel5): A(2 | 1) → A(2; 1), as Ukrainian schools write them (the TeX points
+        // $P(2 \mid 3)$ are the rule of js/buch-uk.js)
+        [/\(([-−]?\d+(?:,\d+)?) \| ([-−]?\d+(?:,\d+)?)\)/g, '($1; $2)'],
         // book uk-1 mathe5-uk:
         // stellenwert5: the column letters С Д О (сотні, десятки, одиниці) in every class, as Ukrainian tables write them; the
         // tables with a comma (stellenwert5 dezimal) get Т С Д О | д с т (тисячі … одиниці | десяті, соті, тисячні) and a row of
@@ -193,6 +216,21 @@ window.BuchUK && BuchUK.add('gy5', {
             ];
         })(),
         // komma5: the column letters of the table (ДТ = десятки тисяч), the heads ЦІЛА ЧАСТИНА | ПІСЛЯ КОМИ come from the table rule above
+        // winkel5: the kinds of angle (гострий, прямий, тупий, розгорнутий, повний; нульовий; більший за розгорнутий), the tip for big angles,
+        // the feedback on the estimate, the aria label
+        ...(() => {
+            const K = { 'Nullwinkel': 'нульовий кут', 'spitzer Winkel': 'гострий кут', 'rechter Winkel': 'прямий кут', 'stumpfer Winkel': 'тупий кут',
+                'gestreckter Winkel': 'розгорнутий кут', 'überstumpfer Winkel': 'кут, більший за розгорнутий', 'Vollwinkel': 'повний кут' };
+            const A = '(' + Object.keys(K).join('|') + ')';
+            return [
+                [new RegExp('<p>Ein <b>' + A + '</b>', 'g'), (m, k) => '<p>Це <b>' + K[k] + '</b>'],
+                [new RegExp('Es ist ein ' + A + '\\.', 'g'), (m, k) => 'Це ' + K[k] + '.'],
+                [/Tipp zum Messen: Miss den Rest bis zum Vollwinkel, (\d+)°, und rechne 360° − (\d+)°\./, 'Порада: виміряй решту до повного кута, $1°, і обчисли 360° − $2°.'],
+                [/, nur (\d+)° daneben!/, ', помилка лише $1°!'], [/Gut, (\d+)° daneben\./, 'Добре, помилка $1°.'],
+                [/(\d+)° daneben\. Vergleiche mit 90° und 180°: Wo liegt der Winkel dazwischen\?/, 'Помилка $1°. Порівняй із 90° і 180°: де між ними лежить цей кут?'],
+                [/^Winkel von (\d+) Grad$/, 'Кут $1°'],
+            ];
+        })(),
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]
