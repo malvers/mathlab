@@ -97,7 +97,8 @@ window.BuchUK && BuchUK.add('os7', {
         // (the pages of mathe7 do not load gy5, whose rule does this for grades 5 and 6)
         [/(\d+) (?:cm|см) mal (\d+) (?:cm|см) mal (\d+) (?:cm|см)/g, '$1 см × $2 см × $3 см'],
         [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß²³])/g, (m, d, u, p) => d + ' ' + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м' })[u] + p],
-        [/\\text\{( ?)(mm|cm|dm|km|m|g|kg|ml)\}/g, (m, s, u) => '\\text{' + s + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м', 'g': 'г', 'kg': 'кг', 'ml': 'мл' })[u] + '}'],
+        [/\\text\{( ?)(mm|cm|dm|km|m|g|kg|ml|l|h|min)\}/g, (m, s, u) => '\\text{' + s + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м', 'g': 'г', 'kg': 'кг',
+            'ml': 'мл', 'l': 'л', 'h': 'год', 'min': 'хв' })[u] + '}'],
         // quadrantos7: the point in the label of the picture, P(3 | 2) → P(3; 2)
         [/Koordinatensystem mit vier Quadranten, Punkt P\((-?\d+) \| (-?\d+)\)/g, 'Система координат із чотирма чвертями, точка P($1; $2)'],
     ]

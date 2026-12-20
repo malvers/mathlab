@@ -22,6 +22,8 @@ window.BuchUK && BuchUK.add('gy8', {
         // gluecksrad8 (Glücksrad = колесо фортуни, Feld = сектор, Laplace-Versuch = експеримент Лапласа; the counts are rules below)
         'Felder': 'Сектори', 'ein Feld weniger': 'на один сектор менше', 'ein Feld mehr': 'на один сектор більше', 'gleich groß': 'однакові',
         'verschieden groß': 'різні за розміром', 'Größe der Felder': 'Розмір секторів', 'Drehen': 'Закрутити',
+        // termbaum8 (Term = вираз, Teilterm = частина виразу, Knoten = вузол; the sentences with the term in them are rules below)
+        'Term': 'Вираз', 'Wert für $x$': 'Значення $x$',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
@@ -41,6 +43,9 @@ window.BuchUK && BuchUK.add('gy8', {
         ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', 'Сектори <b>різні за розміром</b>: це <b>не</b> експеримент Лапласа.'],
         ['$ wäre falsch.', '$ — було б неправильно.'], ['Es zählt der Anteil am ganzen Rad: ', 'Важить частка від усього колеса: '],
         [' · Wahrscheinlichkeit $P(E)', ' · ймовірність $P(E)'],
+        // termbaum8
+        ['Gerechnet wird von unten nach oben.', 'Обчислюють знизу вгору.'],
+        ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'Торкнися вузла — і його частина виразу підсвітиться.'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
@@ -61,6 +66,26 @@ window.BuchUK && BuchUK.add('gy8', {
         [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => 'Останнє обертання: сектор <b>' + f + '</b>, подія $E$ ' + (n ? 'не відбулася.' : 'відбулася.')],
         [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
             (m, a, b) => 'Обертань: $' + a + '$ · подія $E$ відбулася: $' + b + '$ · відносна частота '],
+        // termbaum8: "Der Term $3x + 4$ ist eine <b>Summe</b>: Zuletzt wird addiert. Summanden: $3x$ und $4$.", the value, the selected node, the aria
+        // (сума, різниця, добуток, частка, степінь; доданки, зменшуване й від’ємник, множники, ділене й дільник, основа й показник)
+        ...(() => {
+            const IS = { Summe: 'сумою', Differenz: 'різницею', Produkt: 'добутком', Quotient: 'часткою', Potenz: 'степенем' };
+            const NOM = { Summe: 'сума', Differenz: 'різниця', Produkt: 'добуток', Quotient: 'частка', Potenz: 'степінь' };
+            const LAST = { Summe: 'додавання', Differenz: 'віднімання', Produkt: 'множення', Quotient: 'ділення', Potenz: 'піднесення до степеня' };
+            return [
+                [/Der Term \$([^$]*)\$ ist eine? <b>(Summe|Differenz|Produkt|Quotient|Potenz)<\/b>: Zuletzt wird (?:addiert|subtrahiert|multipliziert|dividiert|potenziert)\. /g,
+                    (m, t, k) => 'Вираз $' + t + '$ є <b>' + IS[k] + '</b>: останньою дією є ' + LAST[k] + '. '],
+                [/(Summanden|Minuend und Subtrahend|Faktoren|Dividend und Divisor): \$([^$]*)\$ und \$([^$]*)\$\./g,
+                    (m, p, a, b) => ({ 'Summanden': 'Доданки', 'Minuend und Subtrahend': 'Зменшуване й від’ємник', 'Faktoren': 'Множники', 'Dividend und Divisor': 'Ділене й дільник' })[p] + ': $' + a + '$ і $' + b + '$.'],
+                [/Basis \$([^$]*)\$, Exponent \$([^$]*)\$\./g, (m, a, b) => 'Основа $' + a + '$, показник $' + b + '$.'],
+                [/Für \$x = ([^$]*)\$ hat er den Wert /g, (m, v) => 'При $x = ' + v + '$ його значення дорівнює '],
+                [/Ausgewählt: der Teilterm \$([^$]*)\$, eine? (Summe|Differenz|Produkt|Quotient|Potenz) mit dem Wert \$([^$]*)\$\./g,
+                    (m, t, k, v) => 'Вибрано: частина виразу $' + t + '$ — ' + NOM[k] + ' зі значенням $' + v + '$.'],
+                [/Ausgewählt: die Variable \$x\$ mit dem Wert \$([^$]*)\$\./g, (m, v) => 'Вибрано: змінна $x$ зі значенням $' + v + '$.'],
+                [/Ausgewählt: die Zahl \$([^$]*)\$\./g, (m, v) => 'Вибрано: число $' + v + '$.'],
+                [/Rechenbaum des Terms ([^"<]*)/g, (m, t) => 'Дерево обчислення виразу ' + t],
+            ];
+        })(),
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:

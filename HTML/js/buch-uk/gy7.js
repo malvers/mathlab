@@ -61,6 +61,12 @@ window.BuchUK && BuchUK.add('gy7', {
         'Vorsicht: $-2^2 = -(2 \\cdot 2) = -4$, aber $(-2)^2 = 4$. Die Klammer entscheidet.': 'Обережно: $-2^2 = -(2 \\cdot 2) = -4$, але $(-2)^2 = 4$. Усе вирішують дужки.',
         // the step buttons of vorzeichen7 and umstellen7 (the same words as gy5.js and os5.js, not loaded on these pages)
         'Von vorn': 'Спочатку', 'Nächster Schritt': 'Наступний крок', 'Alle Schritte': 'Усі кроки',
+        // waagebild7
+        'Eine Waage im Gleichgewicht: links drei Kisten x und zwei Gewichte, rechts eine Kiste x und sechs Gewichte':
+            'Терези в рівновазі: ліворуч три коробки x і дві гирі, праворуч одна коробка x і шість гир',
+        // umstellen7 (the perimeter P and the area S as uk-1, the base area S_осн as uk-2: rules below; the buttons "nach $b$" show only the letter)
+        'Rechteck': 'Прямокутник', 'Umfang': 'Периметр', 'Geschwindigkeit': 'Швидкість', 'Pyramide': 'Піраміда', 'Formel': 'Формула', 'Dichte': 'Густина',
+        'Quader': 'Прямокутний паралелепіпед', '⇄ Seiten tauschen': '⇄ Поміняти частини місцями', 'umstellen nach': 'виразити',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -88,6 +94,8 @@ window.BuchUK && BuchUK.add('gy7', {
             '<b>Переріз:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Це числа, які лежать в обох множинах: цілі <b>й</b> без знака «мінус».'],
         ['<b>Vereinigungsmenge:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ enthält alle Zahlen, die in mindestens einer der beiden Mengen liegen. Das ist noch nicht ganz $\\mathbb{Q}$: $-\\tfrac12$ liegt in keiner von beiden.',
             '<b>Об’єднання:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ містить усі числа, які лежать хоча б в одній із двох множин. Це ще не вся множина $\\mathbb{Q}$: $-\\tfrac12$ не лежить у жодній із них.'],
+        // umstellen7: the end of the steps and the check with numbers
+        ['Fertig. Mit Zahlen: ', 'Готово. З числами: '], ['. Probe: ', '. Перевірка: '], ['Stahl, $', 'Сталь, $'], ['Wasser, $', 'Вода, $'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -120,6 +128,13 @@ window.BuchUK && BuchUK.add('gy7', {
         [/(data-v="potenz">)(?:Potenzen|\u0003\d+\u0004)(?=<\/button>)/g, '$1Степені'],
         [/Von Zeile zu Zeile wird das Ergebnis um 3 (kleiner|größer)\. Damit das Muster weitergeht, muss \$([^$]+)\$ sein\./g,
             (m, w, f) => 'Від рядка до рядка результат ' + (w === 'kleiner' ? 'зменшується' : 'збільшується') + ' на 3. Щоб закономірність продовжувалася, має бути $' + f + '$.'],
+        // umstellen7: the instruction, the buttons "nach $b$" → "$b$" (G → S_осн), and in its steps the letters of the Ukrainian textbooks:
+        // area S (German A), perimeter P (German u), base area S_осн (German G); tied to the rows "um7-row" of this widget
+        [/Die Formel \$([^$]+)\$ nach \$([^$]+)\$ umstellen: auf <b>beiden<\/b> Seiten dasselbe tun, bis \$([^$]+)\$ allein steht\./g,
+            'Вирази з формули $$$1$$ змінну $$$2$$: виконуй те саме з <b>обома</b> частинами, доки $$$3$$ не залишиться сама.'],
+        [/(<button type="button" data-v="G">)nach \$G\$(<\/button>)/g, '$1$$S_\\text{осн}$$$2'],
+        [/(<button type="button" data-v="[A-Za-z]">)nach (\$[A-Za-z]\$)(<\/button>)/g, '$1$2$3'],
+        [/^[\s\S]*class="um7-row[\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/\bA\b/g, 'S').replace(/\bu\b/g, 'P').replace(/\bG\b/g, 'S_\\text{осн}'))],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
