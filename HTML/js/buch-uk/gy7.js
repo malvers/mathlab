@@ -78,6 +78,11 @@ window.BuchUK && BuchUK.add('gy7', {
         'Höhe $h$': 'Висота $h$', 'AUFRISS': 'ВИГЛЯД СПЕРЕДУ', 'GRUNDRISS': 'ВИГЛЯД ЗГОРИ',
         // faltnetz7
         'Falten': 'Складання', '▶ Zusammenfalten': '▶ Скласти', '◀ Auffalten': '◀ Розгорнути', 'Ein Netz faltet sich zu einem Körper': 'Розгортка складається в тіло',
+        // eckenwinkel7 (regular polygons around one vertex; the polygon names Dreiecke … Sechsecke are words of os7.js)
+        'Vieleck': 'Многокутник', 'Anzahl an der Ecke': 'Кількість при вершині', 'flach': 'площина',
+        'Spalten: wie viele Vielecke an einer Ecke. Genau fünf Felder haben ein Häkchen: Es gibt genau fünf platonische Körper.':
+            'Стовпці: скільки многокутників при одній вершині. Рівно п’ять клітинок мають галочку: існує рівно п’ять правильних многогранників (платонових тіл).',
+        'Dreiecke': 'Трикутники', 'Quadrate': 'Квадрати', 'Fünfecke': 'П’ятикутники', 'Sechsecke': 'Шестикутники',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -117,6 +122,12 @@ window.BuchUK && BuchUK.add('gy7', {
         ['Gemessen: $\\overline{SB} \\approx ', 'Виміряно: $\\overline{SB} \\approx '],
         // faltnetz7: Euler with the Ukrainian letters В, Р, Г (вершини, ребра, грані)
         ['Ecken $e = ', 'Вершини: $\\text{В} = '], ['$ · Kanten $k = ', '$ · ребра: $\\text{Р} = '], ['$ · Flächen $f = ', '$ · грані: $\\text{Г} = '],
+        // eckenwinkel7
+        ['Jeder Innenwinkel: $', 'Кожен внутрішній кут: $'], ['^\\circ$ · an der Ecke: $', '^\\circ$ · при вершині: $'],
+        ['Weniger als $360^\\circ$: Klappt man die Lücke zu, entsteht eine räumliche Ecke. ', 'Менше ніж $360^\\circ$: якщо закрити проміжок, утвориться вершина тіла. '],
+        ['Genau $360^\\circ$: Die Vielecke liegen flach in der Ebene, ein Parkett. Eine Ecke eines Körpers entsteht nicht.',
+            'Рівно $360^\\circ$: многокутники лежать пласко на площині — це паркет. Вершина тіла не утворюється.'],
+        ['Mehr als $360^\\circ$: Die Vielecke überlappen sich. Daraus lässt sich keine Ecke falten.', 'Більше ніж $360^\\circ$: многокутники накладаються. Скласти з них вершину неможливо.'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -171,6 +182,15 @@ window.BuchUK && BuchUK.add('gy7', {
             return n + ' ' + BuchUK.plural(n, F[0], F[1], F[2]);
         }],
         [/\$e - k \+ f = /g, '$$\\text{В} - \\text{Р} + \\text{Г} = '],
+        // eckenwinkel7: "So ist das <b>Ikosaeder</b> gebaut.", the gap, the aria "5 regelmäßige 3-Ecke an einer Ecke" with the Ukrainian plural
+        [/So ist (?:der|das) <b>([^<]+)<\/b> gebaut\./g, (m, s) => 'Так побудовано <b>' + ({ 'Tetraeder': 'тетраедр', 'Würfel': 'куб', 'Oktaeder': 'октаедр',
+            'Dodekaeder': 'додекаедр', 'Ikosaeder': 'ікосаедр' }[s] || s) + '</b>.'],
+        [/>Lücke (\d+)°</g, '>Проміжок $1°<'],
+        [/^(\d+) regelmäßige (\d+)-Ecke an einer Ecke$/, (m, n, k) => {
+            const F = { 3: ['правильний трикутник', 'правильні трикутники', 'правильних трикутників'], 4: ['квадрат', 'квадрати', 'квадратів'],
+                5: ['правильний п’ятикутник', 'правильні п’ятикутники', 'правильних п’ятикутників'], 6: ['правильний шестикутник', 'правильні шестикутники', 'правильних шестикутників'] }[k];
+            return n + ' ' + (F ? BuchUK.plural(n, F[0], F[1], F[2]) : k + '-кутників') + ' при одній вершині';
+        }],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
