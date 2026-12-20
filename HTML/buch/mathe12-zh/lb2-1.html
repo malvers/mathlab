@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 12 · 第 2.1 章 · 极限 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="无穷远处的变化趋势、渐近线、连续性。第 2.1 章，互动教科书《数学 · Berufliches Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 2.1 章 · 学习领域 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 2.1 章 · 学习领域 2 · 11月 · 12月</p>
+            <h1>极限</h1>
+            <p class="b-hero-lead">一杯热咖啡会慢慢变凉，但永远不会低于室温。一条曲线越来越贴近一条直线，却永远碰不到它。一个函数在某一点处有一个“洞”，可人们仍然清楚地知道它在那里要去向哪里。<b>极限</b>描述的是不断接近某个值时会发生什么。它是整个微分学的基础。</p>
+            <div class="b-chips"><span class="b-chip">8 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">导数的基础</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["(2*x+1)/(x-1)"]' data-labels='["f"]' data-lat="[5]" data-hl="2" data-x="-6,8" data-y="-6,9" data-h="240" data-aria="有一条水平渐近线和一条竖直渐近线的函数图象"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>研究函数<b>在无穷大处的变化趋势</b>，写出<b>水平渐近线</b></li>
+                <li>研究函数<b>在某一点处的极限</b>，包括左极限和右极限</li>
+                <li>区分<b>极点</b>（竖直渐近线）和<b>可去间断点</b></li>
+                <li>理解<b>连续性</b>的含义</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="0,001" data-tol="0.000001" data-ph="数"><p class="b-q-text">$\tfrac{1}{1000}$ 写成小数是多少？</p><div class="b-sol"><p>$0.001$</p></div></div>
+            <div class="b-q" data-ans="0,125" data-tol="0.0001" data-ph="数"><p class="b-q-text">计算 $2^{-3}$⁠。</p><div class="b-sol"><p>$\tfrac{1}{2^3} = \tfrac18 = 0.125$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">当 $x$ 取何值时，$\tfrac{1}{x - 2}$ 没有意义？</p><div class="b-sol"><p>当 $x = 2$ 时，分母为 0。</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="数"><p class="b-q-text">把 $\tfrac{x^2 - 9}{x - 3}$ 约分，再代入 $x = 3$⁠。</p><div class="b-sol"><p>$\tfrac{(x - 3)(x + 3)}{x - 3} = x + 3$⁠，所以 $x = 3$ 时值为 6。</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">咖啡</div>
+            <div class="b-text"><p>一杯咖啡在 $t$ 分钟后的温度可以用 $T(t) = 20 + 60 \times 0.9^t$（单位：°C）来描述。</p>
+                <ul><li>计算 $T(0)$⁠、$T(10)$⁠、$T(30)$⁠、$T(60)$⁠。</li><li>咖啡永远达不到哪个温度？20 表示什么？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">越来越接近 1</div>
+            <div class="b-text"><p>把 0.9、0.99、0.999 和 1.1、1.01、1.001 分别代入 $f(x) = \tfrac{x^2 - 1}{x - 1}$⁠。</p>
+                <ul><li>你们观察到了什么？$x = 1$ 时会怎样？</li><li>画出函数的图象。它在 1 处是什么样子的？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">包裹邮费</div>
+            <div class="b-text"><p>一家快递公司的收费标准：2 kg 以内 5 欧元，5 kg 以内 7 欧元，10 kg 以内 10 欧元。</p>
+                <ul><li>画出价格随重量变化的图象。</li><li>图象在哪些地方“跳跃”？一个恰好 2 kg 的包裹要多少钱？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="无穷大处的变化趋势" data-toc-k="1" data-toc-short="1 无穷大">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>无穷大处的变化趋势</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对于咖啡，$T(60) = 20 + 60 \times 0.9^{60} \approx 20.11$⁠。等待的时间越长，$0.9^t$ 就越小，$T(t)$ 就与 20 任意接近。</p></div></div>
+            <div class="b-text"><p>记作 $\lim\limits_{t \to \infty} T(t) = 20$（读作“当 $t$ 趋于无穷大时，$T(t)$ 的极限是 20”）。直线 $y = 20$ 叫作<b>水平渐近线</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 无穷大处的极限</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to \infty} f(x) = g$ 的意思是：只要 $x$ 足够大，$f(x)$ 就与 $g$ 任意接近。这时 $y = g$ 是一条<b>水平渐近线</b>。</p>
+                    <p>次数不低于 1 的<b>多项式函数</b>，当 $x \to \pm\infty$ 时的变化趋势与它的最高次项相同，它们趋于 $+\infty$ 或 $-\infty$⁠。</p>
+                    <p><b>分式函数</b> $\tfrac{Z(x)}{N(x)}$⁠：分子次数小于分母次数 → 极限为 0。次数相等 → 极限为最高次项系数之比。分子次数更大 → 没有水平渐近线。</p>
+                    <p>此外，当 $x \to \infty$ 时，$\tfrac1x \to 0$⁠，$\mathrm{e}^{-x} \to 0$⁠，并且当 $0 < q < 1$ 时 $q^x \to 0$⁠。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>技巧：</b>分子和分母同时除以分母的最高次幂。当 $x \to \infty$ 时，像 $\tfrac{1}{x}$ 或 $\tfrac{3}{x^2}$ 这样的项都趋于 0。</p>
+            <p class="b-note"><b>渐近线</b>（Asymptote）一词来自希腊语，意思是“不重合的”。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 一步一步求极限</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个函数和逼近的方向。每走一步 $k$⁠，$x$ 要么向外扩大到原来的 10 倍，要么与该点的距离缩小到原来的十分之一。</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 次数相同</div>
+            <div class="b-text"><p>求 $\lim\limits_{x \to \infty} \dfrac{3x^2 + 1}{x^2 + 2}$⁠。</p></div>
+            <div class="b-sol"><p>解：分子和分母同时除以 $x^2$⁠：$\dfrac{3 + \frac{1}{x^2}}{1 + \frac{2}{x^2}} \to \dfrac{3 + 0}{1 + 0} = 3$⁠。<span class="b-res">水平渐近线为 $y = 3$⁠。</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 多项式函数</div>
+            <div class="b-text"><p>当 $x \to \infty$ 和 $x \to -\infty$ 时，$f(x) = -2x^3 + 5x^2 + 1$ 的变化趋势如何？</p></div>
+            <div class="b-sol"><p>解：起决定作用的是 $-2x^3$⁠：当 $x \to \infty$ 时，$f(x) \to -\infty$⁠；当 $x \to -\infty$ 时，$f(x) \to +\infty$⁠。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求 $x \to \infty$ 时的极限：a) $5 - \tfrac1x$ &nbsp; b) $3 \times 0.5^x$ &nbsp; c) $\dfrac{4x + 1}{2x - 3}$ &nbsp; d) $x^3 - 100x^2$</p></div>
+            <div class="b-sol"><p>a) 5 &nbsp; b) 0 &nbsp; c) 2 &nbsp; d) $+\infty$（$x$ 很大时 $x^3$ 占优势）</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>对于 $f(x) = \tfrac{x + 1}{x}$⁠，计算 $f(10)$⁠、$f(100)$ 和 $f(1000)$⁠。$f$ 趋于哪个值？</p></div>
+            <div class="b-sol"><p>$1.1$⁠，$1.01$⁠，$1.001$⁠。极限为 1，因为 $\tfrac{x + 1}{x} = 1 + \tfrac1x$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>探究“咖啡”：计算 $T(10)$⁠。多少分钟后咖啡的温度低于 30 °C？</p></div>
+            <div class="b-sol"><p>$T(10) = 20 + 60 \times 0.9^{10} \approx 40.9$ °C。$60 \times 0.9^t < 10 \Rightarrow 0.9^t < \tfrac16 \Rightarrow t > \tfrac{\ln(1/6)}{\ln 0.9} \approx 17.01$⁠，所以刚过 17 分钟之后。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>如果有水平渐近线，写出它：a) $\dfrac{6x^2}{2x^2 + 5}$ &nbsp; b) $\dfrac{x + 4}{x^2 + 1}$ &nbsp; c) $\dfrac{x^3}{x + 1}$</p></div>
+            <div class="b-sol"><p>a) $y = 3$ &nbsp; b) $y = 0$ &nbsp; c) 没有，分子次数更大</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>写出一个分式函数，使它的图象有水平渐近线 $y = -3$ 和竖直渐近线 $x = 2$⁠。</p></div>
+            <div class="b-sol"><p>例如 $f(x) = \dfrac{-3x}{x - 2}$ 或 $f(x) = -3 + \dfrac{1}{x - 2}$⁠。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="5" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to \infty} \dfrac{5x^2 - x}{x^2 + 4}$⁠。</p><div class="b-sol"><p>次数相同：$\tfrac51 = 5$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to \infty} \dfrac{7}{x + 1}$⁠。</p><div class="b-sol"><p>分母无限增大：0</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to \infty} \left(4 + 2\mathrm{e}^{-x}\right)$⁠。</p><div class="b-sol"><p>$\mathrm{e}^{-x} \to 0$⁠，所以极限为 4</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="某一点处的极限、连续性" data-toc-k="2" data-toc-short="2 某点处">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>某一点处的极限与连续性</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \tfrac{x^2 - 1}{x - 1}$ 在 $x = 1$ 处没有定义。但是 $f(0.999) = 1.999$ 和 $f(1.001) = 2.001$ 这两个值表明：$f(x)$ 从两侧都趋近于 2。</p></div></div>
+            <div class="b-text"><p>当 $x \neq 1$ 时，$f(x) = \tfrac{(x - 1)(x + 1)}{x - 1} = x + 1$⁠。它的图象是直线 $y = x + 1$⁠，在 $(1, 2)$ 处有一个<b>洞</b>（空心点）。$g(x) = \tfrac{1}{x - 1}$ 则不同：当 $x \to 1$ 时，函数值的绝对值无限增大，直线 $x = 1$ 是一条<b>竖直渐近线</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 某一点处的极限与连续性</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{x \to a} f(x) = g$ 的意思是：只要 $x$ 足够接近 $a$⁠，$f(x)$ 就与 $g$ 任意接近，而且无论 $x$ 是<b>从左侧还是从右侧</b>接近 $a$⁠。</p>
+                    <p><b>极点：</b>当 $x \to a$ 时，$|f(x)|$ 无限增大；$x = a$ 是竖直渐近线，函数值在两侧可能变号，也可能不变号。<b>可去间断点：</b>$f(a)$ 没有定义，但极限存在。</p>
+                    <p>如果 $f(a)$ 有定义，并且 $\lim\limits_{x \to a} f(x) = f(a)$⁠，就称 $f$ 在点 $a$ 处<b>连续</b>。直观地说：在那里画图象时不用抬笔。多项式函数、$\mathrm{e}^x$ 和 $\sin x$ 处处连续。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>左极限、右极限：</b>如果从左侧和从右侧得到的值不同，那么在这一点处极限不存在，例如包裹邮费。</p>
+            <p class="b-note"><b>在上面的互动工具中</b>，你可以找到一个极点（第一个函数的 $x \to 1$⁠）和两个可去间断点。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">图示 · 两侧变号与不变号的极点</div>
+        <p class="b-help" style="margin:0 0 12px">金色：$f(x) = \tfrac{1}{x - 2}$ 在 $x = 2$ 处从 $-\infty$ 变到 $+\infty$⁠。青色：$g(x) = \tfrac{1}{(x - 2)^2}$ 从两侧都趋于 $+\infty$⁠。</p>
+        <div data-widget="graph" data-fns='["1/(x-2)","1/((x-2)^2)"]' data-labels='["f","g"]' data-lat="[3.4,0.6]" data-x="-2,6" data-y="-5,6" data-h="280" data-aria="x = 2 处的两个极点"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 可去间断点还是极点？</div>
+            <div class="b-text"><p>研究 $f(x) = \dfrac{x^2 - 4}{x - 2}$ 和 $g(x) = \dfrac{x + 2}{x - 2}$ 在 $x = 2$ 处的情况。</p></div>
+            <div class="b-sol"><p>解：当 $x \neq 2$ 时，$f(x) = x + 2$⁠：可去间断点，$\lim\limits_{x \to 2} f(x) = 4$⁠。</p>
+                <p>对于 $g$⁠，分子趋于 4，分母趋于 0：两侧变号的极点，竖直渐近线为 $x = 2$⁠。</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · 包裹邮费</div>
+            <div class="b-text"><p>快递公司的价格函数在 2 kg 处连续吗？</p></div>
+            <div class="b-sol"><p>解：从左侧（略小于 2 kg）：5 欧元。从右侧（略大于 2 kg）：7 欧元。两个单侧极限不相等：<span class="b-res">极限不存在，所以不连续。</span>图象在这里发生跳跃。</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>找出函数没有定义的点，并判断其类型：a) $\dfrac{3}{x + 4}$ &nbsp; b) $\dfrac{x^2 - 9}{x + 3}$ &nbsp; c) $\dfrac{1}{x^2}$</p></div>
+            <div class="b-sol"><p>a) $x = -4$⁠：两侧变号的极点 &nbsp; b) $x = -3$⁠：可去间断点，极限为 $-6$ &nbsp; c) $x = 0$⁠：两侧不变号的极点</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>求 $\lim\limits_{x \to 2} (x^2 + 3x)$ 和 $\lim\limits_{x \to 0} \dfrac{x^2 + 5x}{x}$⁠。</p></div>
+            <div class="b-sol"><p>函数连续，所以直接代入：$4 + 6 = 10$⁠。约分：$x + 5 \to 5$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>$f(x) = \dfrac{|x|}{x}$（$x \neq 0$⁠）。计算 $f(0.1)$⁠、$f(-0.1)$⁠、$f(0.001)$⁠、$f(-0.001)$⁠。$f$ 在 0 处有极限吗？</p></div>
+            <div class="b-sol"><p>当 $x > 0$ 时，$f(x) = 1$⁠；当 $x < 0$ 时，$f(x) = -1$⁠。左侧为 $-1$⁠，右侧为 $1$⁠：极限不存在。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$c$ 取何值时，$f(x) = \begin{cases} x^2 & \text{当 } x \le 1 \\ 2x + c & \text{当 } x > 1 \end{cases}$ 在 1 处连续？</p></div>
+            <div class="b-sol"><p>从左侧得到 $1^2 = 1$⁠，从右侧得到 $2 + c$⁠。当 $c = -1$ 时两者相等。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="6" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$⁠。</p><div class="b-sol"><p>$x + 3 \to 6$</p></div></div>
+        <div class="b-q" data-ans="-5" data-ph="x ="><p class="b-q-text">$f(x) = \dfrac{1}{x + 5}$ 在哪一点处有极点？</p><div class="b-sol"><p>$x = -5$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">$f(x) = \dfrac{1}{x^2}$ 在 0 处是什么情况？</p>
+            <div class="b-mc"><button>可去间断点</button><button>两侧变号的极点</button><button>两侧不变号的极点</button></div>
+            <div class="b-sol"><p>两侧都有 $x^2 > 0$⁠，所以从左侧和右侧都有 $f(x) \to +\infty$⁠。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>写出函数 $f(x) = \dfrac{2x - 1}{x + 1}$ 的图象的所有渐近线。</p></div>
+            <div class="b-sol"><p>水平渐近线 $y = 2$⁠，竖直渐近线 $x = -1$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>某种药物在血液中的浓度为 $c(t) = \dfrac{8t}{t^2 + 4}$（$t$ 的单位为小时）。求 $\lim\limits_{t \to \infty} c(t)$⁠，并解释其意义。</p></div>
+            <div class="b-sol"><p>分子次数小于分母次数：极限为 0。从长远看，药物会被完全代谢掉。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>联系 11 年级：</b>1000 个碘-131 原子核经过 $t$ 天后还剩 $N(t) = 1000 \times 0.5^{t/8}$ 个。求 $t \to \infty$ 时的极限。按计算，什么时候剩下的原子核不到一个？</p></div>
+            <div class="b-sol"><p>极限为 0。$0.5^{t/8} < 0.001 \Rightarrow t > 8 \times \tfrac{\ln 0.001}{\ln 0.5} \approx 79.7$ 天。不过，对于这么小的数目，这个模型只能给出一个平均值。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>$f(x) = \dfrac{x^2 + x}{x}$ 在 0 处没有定义。$f(0)$ 应该怎样规定，才能使 $f$ 处处连续？</p></div>
+            <div class="b-sol"><p>当 $x \neq 0$ 时，$f(x) = x + 1$⁠，所以令 $f(0) := 1$⁠。这叫作<b>连续延拓</b>。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：阿基里斯与乌龟" data-toc-k="X" data-toc-short="阿基里斯">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">无穷多步，有限的终点</span></div>
+    <h2>阿基里斯与乌龟</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>公元前 5 世纪，古希腊哲学家埃利亚的芝诺声称：跑得飞快的阿基里斯永远追不上先出发的乌龟。因为当他跑到乌龟原来所在的位置时，乌龟已经又向前爬了一段；他再跑到那里，乌龟又向前爬了一些，如此无穷多次。</p>
+            <p>用极限可以解开这个谜。如果阿基里斯的速度是乌龟的两倍，乌龟领先 1 米，那么他依次跑
+                $1 + \tfrac12 + \tfrac14 + \tfrac18 + \ldots$ 米。这无穷多段路程的<b>极限</b>是 2：跑完 2 米时，他就追上了乌龟。</p>
+            <p>所以，无穷多步加起来可以是一段有限的路程和一段有限的时间。每一个极限中都蕴含着这个想法。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>由亚里士多德记载，《物理学》第六卷第 9 章（239b）。</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>无穷大处</h4><p>$\lim\limits_{x \to \infty} f(x) = g$⁠：水平渐近线 $y = g$⁠。</p></div>
+        <div><p>$\tfrac{3x^2 + 1}{x^2 + 2} \to 3$ · $20 + 60 \times 0.9^t \to 20$</p></div></div>
+    <div class="b-rueck"><div><h4>分式函数</h4><p>分子次数 &lt; 分母次数：0 · 相等：系数之比 · 更大：没有水平渐近线。</p></div>
+        <div><p>$\tfrac{6x^2}{2x^2 + 5} \to 3$</p></div></div>
+    <div class="b-rueck"><div><h4>某一点处</h4><p>左右两侧的值相同。极点：竖直渐近线。可去间断点：极限存在。</p></div>
+        <div><p>$\tfrac{x^2 - 1}{x - 1}$⁠：在 1 处为可去间断点，极限为 2</p></div></div>
+    <div class="b-rueck"><div><h4>连续性</h4><p>$\lim\limits_{x \to a} f(x) = f(a)$⁠：画图时不用抬笔。</p></div>
+        <div><p>包裹邮费：有跳跃，不连续</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="2" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to \infty} \dfrac{6x + 1}{3x - 2}$⁠。</p><div class="b-sol"><p>$\tfrac63 = 2$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to \infty} \dfrac{1}{x^3}$⁠。</p><div class="b-sol"><p>0</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="极限"><p class="b-q-text">求 $\lim\limits_{x \to 4} \dfrac{x^2 - 16}{x - 4}$⁠。</p><div class="b-sol"><p>$x + 4 \to 8$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">当 $x \to \infty$ 时，$f(x) = \dfrac{2x^3 + 1}{x^2 + 1}$ 的变化趋势如何？</p>
+                <div class="b-mc"><button>$f(x) \to 2$</button><button>$f(x) \to 0$</button><button>$f(x) \to \infty$</button></div>
+                <div class="b-sol"><p>分子次数更大，$f(x)$ 的变化大致与 $2x$ 相同。</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">$f(x) = \dfrac{x + 1}{x - 6}$ 的竖直渐近线在哪里？</p><div class="b-sol"><p>$x = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="c ="><p class="b-q-text">当 $x \le 2$ 时 $f(x) = x^2$⁠，当 $x > 2$ 时 $f(x) = x + c$⁠。$c$ 取何值时 $f$ 连续？</p><div class="b-sol"><p>$4 = 2 + c \Rightarrow c = 2$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-grenzwerte.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">极限</span><span class="b-lab-what">无穷大处和某一点处的极限</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 12 年级 · 学习领域 2，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-zh/analysis.js"></script>
+</body>
+</html>
