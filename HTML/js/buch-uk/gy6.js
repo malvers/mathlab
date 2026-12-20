@@ -158,6 +158,8 @@ window.BuchUK && BuchUK.add('gy6', {
         'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Kreis': 'Круг', 'Streifen': 'Смужка', 'Bild': 'Рисунок',
         // vorrang6, probieren6 (the gy5 / gy7 buttons, same Ukrainian, for pages without those modules)
         'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
+        // prisma6: the switch Schrägbild / Netz ('Schrägbild' is a word of gy5.js, which the GY 6 pages do not load; same Ukrainian)
+        'Schrägbild': 'Об’ємний рисунок',
         // linien6: the buttons and the bold name above the explanation (the module's LIN table; the points keep U, I, H, S as the widget draws them)
         'Mittelsenkrechten': 'Серединні перпендикуляри', 'Winkelhalbierende': 'Бісектриси', 'Höhen': 'Висоти', 'Seitenhalbierende': 'Медіани', 'Linien': 'Лінії',
         // dreisatz6: the geometrie unit rule (uk-5) turns "3 kg" into "3 кг" before the words are tried, so the uk-2 keys are repeated in their converted form
