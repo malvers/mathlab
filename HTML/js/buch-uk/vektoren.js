@@ -21,6 +21,16 @@ window.BuchUK && BuchUK.add('vektoren', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // the 3D stage and the coordinate inputs (module helpers, needed by every page with a 3D widget): points with semicolons, also the
+        // bars between the inputs "( 2 | -1 | 1 )"
+        'Räumliches Koordinatensystem': 'Система координат у просторі', 'Ziehen zum Drehen': 'Тягни, щоб повернути', 'Beispiele:': 'Приклади:', '|': ';',
+        // raum-hero, raum3d (lb3-1): Ortsvektor = радіус-вектор, Verbindungsvektor = вектор AB, Betrag = довжина (модуль), Mittelpunkt = середина M,
+        // Nullvektor = нульовий вектор, Vielfaches = добуток на число
+        'Räumliches Koordinatensystem mit einem Punkt und seinem Ortsvektor': 'Система координат у просторі з точкою та її радіус-вектором',
+        'Punkte und Verbindungsvektor': 'Точки й вектор між ними', 'Summe und Differenz': 'Сума й різниця', 'Vielfaches': 'Добуток на число',
+        'Was wird gezeigt?': 'Що показати?', 'Mittelpunkt M zeigen': 'Показати середину M', 'Summe oder Differenz': 'Сума чи різниця', 'Faktor $r$': 'Множник $r$',
+        // viereck3d (lb3-1): Raute = ромб, Viereck = чотирикутник
+        'Parallelogramm': 'Паралелограм', 'Rechteck': 'Прямокутник', 'Raute': 'Ромб', 'Quadrat': 'Квадрат', 'Trapez': 'Трапеція',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -35,6 +45,23 @@ window.BuchUK && BuchUK.add('vektoren', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // raum3d (lb3-1)
+        ['Ortsvektoren $\\vec{OA} = ', 'Радіус-вектори $\\vec{OA} = '], ['$ · Verbindungsvektor $\\vec{AB}', '$ · вектор $\\vec{AB}'],
+        ['Länge: $|\\vec{AB}|', 'Довжина: $|\\vec{AB}|'],
+        ['Mittelpunkt: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, also $', 'Середина: $\\vec{OM} = \\tfrac12\\,(\\vec{OA} + \\vec{OB})$, отже, $'],
+        ['Subtrahieren heißt: den Gegenvektor $-\\vec{b}$ anhängen.', 'Віднімати означає приєднати протилежний вектор $-\\vec{b}$.'],
+        ['Addieren heißt: $\\vec{b}$ an die Spitze von $\\vec{a}$ hängen. Die Summe ist die Diagonale des Parallelogramms.',
+            'Додавати означає відкласти $\\vec{b}$ від кінця $\\vec{a}$. Сума — це діагональ паралелограма.'],
+        ['Ein negativer Faktor dreht die Richtung um.', 'Від’ємний множник змінює напрям на протилежний.'], ['Mit $r = 0$ entsteht der Nullvektor.', 'При $r = 0$ виходить нульовий вектор.'],
+        [' Die Länge wird mit $|r| = ', ' Довжина множиться на $|r| = '], ['$ multipliziert: $|r', '$: $|r'],
+        // viereck3d (lb3-1): "$ABCD$ ist ein <b>Quadrat</b>" → "$ABCD$ — <b>квадрат</b>"
+        ['$ und $|\\vec{AD}| \\approx ', '$ і $|\\vec{AD}| \\approx '], ['$: benachbarte Seiten gleich lang', '$: сусідні сторони рівні'],
+        ['$: rechter Winkel bei $A$', '$: прямий кут при вершині $A$'], ['$: Diagonalen senkrecht zueinander', '$: діагоналі перпендикулярні'],
+        ['$: gegenüberliegende Seiten parallel und gleich lang', '$: протилежні сторони паралельні й рівні'],
+        ['kein ebenes Viereck: Die vier Punkte liegen nicht in einer Ebene.', 'не плоский чотирикутник: чотири точки не лежать в одній площині.'],
+        ['ein <b>Quadrat</b>', '<b>квадрат</b>'], ['ein <b>Rechteck</b>', '<b>прямокутник</b>'], ['eine <b>Raute</b>', '<b>ромб</b>'],
+        ['ein <b>Parallelogramm</b>', '<b>паралелограм</b>'], ['ein <b>Trapez</b> (ein Paar paralleler Seiten)', '<b>трапеція</b> (одна пара паралельних сторін)'],
+        ['ein allgemeines Viereck', 'довільний чотирикутник'], ['$ABCD$ ist ', '$ABCD$ — '],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -49,6 +76,11 @@ window.BuchUK && BuchUK.add('vektoren', {
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // the coordinate inputs: aria-label "Vektor a, x-Koordinate" / "Punkt A, y-Koordinate"
+        [/^(Vektor|Punkt) (\S+), ([xyz])-Koordinate$/, (m, w, n, ax) => (w === 'Vektor' ? 'Вектор ' : 'Точка ') + n + ', координата ' + ax],
+        // the scalar product is a · b in Ukrainian books, German a ∘ b (viereck3d): every " \circ " between two terms; degrees "^\circ" have no
+        // space before and stay
+        [/ \\circ /g, ' \\cdot '],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
