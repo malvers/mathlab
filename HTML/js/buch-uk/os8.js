@@ -31,6 +31,10 @@ window.BuchUK && BuchUK.add('os8', {
         'Faktor $a$': 'Множник $a$', 'Länge $b$': 'Довжина $b$', 'Länge $c$': 'Довжина $c$',
         'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b plus c)': 'Прямокутник висотою a, поділений на дві частини: a помножити на (b плюс c)',
         'Rechteck mit der Höhe a, aufgeteilt in zwei Teile: a mal (b minus c)': 'Прямокутник висотою a, поділений на дві частини: a помножити на (b мінус c)',
+        // linearos8 (Steigung = кутовий коефіцієнт m, y-Achsenabschnitt = перетин з віссю y n: the letters of the widget, the canvas label "m = 2" stays)
+        'Steigung $m$': 'Кутовий коефіцієнт $m$', 'y-Achsenabschnitt $n$': 'Перетин з віссю $y$: $n$',
+        'Graph einer proportionalen Funktion mit Steigungsdreieck': 'Графік прямої пропорційності з трикутником нахилу',
+        'Graph einer linearen Funktion mit Steigungsdreieck': 'Графік лінійної функції з трикутником нахилу',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -46,6 +50,12 @@ window.BuchUK && BuchUK.add('os8', {
         ['Vom ganzen Rechteck $a \\cdot b$ wird der schraffierte Streifen $a \\cdot c$ abgezogen.', 'Від усього прямокутника $a \\cdot b$ віднімають заштриховану смужку $a \\cdot c$.'],
         ['Das ganze Rechteck ist so groß wie seine beiden Teile zusammen.', 'Площа всього прямокутника дорівнює сумі площ двох його частин.'],
         [' Jeder Summand in der Klammer wird mit dem Faktor $a$ multipliziert.', ' Кожен доданок у дужках множать на множник $a$.'],
+        // linearos8 (after the point rule of js/buch-uk.js the point is (0; 0) already)
+        ['Der Graph verläuft <b>waagerecht</b>.', 'Графік іде <b>горизонтально</b>.'],
+        ['Jede Stelle ist eine Nullstelle.', 'Кожне значення $x$ є нулем функції.'], ['Es gibt keine Nullstelle.', 'Нулів функція не має.'],
+        ['Nullstelle (türkis): $0 = ', 'Нуль функції (бірюзова точка): $0 = '], ['$, also $x_0 = ', '$, тобто $x_0 = '],
+        ['Schnittpunkt mit der y-Achse (weiß): $', 'Точка перетину з віссю y (біла): $'],
+        ['Der Graph ist eine Gerade durch den Ursprung $(0; 0)$.', 'Графік — пряма, що проходить через початок координат $(0; 0)$.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -57,5 +67,8 @@ window.BuchUK && BuchUK.add('os8', {
         [/(<p style="margin:4px 0 0">)und \$/g, '$1і $'],
         // flaecheos8: "Probe mit $x = 5$: $3 \cdot (5 + 2) = 21$ und $3 \cdot 5 + 6 = 21$."
         [/Probe mit \$x = ([^$]+)\$: (\$[^$]+\$) und (\$[^$]+\$)\./g, 'Перевірка при $x = $1$: $2 і $3.'],
+        // linearos8: the trend sentence
+        [/Der Graph <b>steigt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach oben\./g, 'Графік <b>зростає</b>: якщо пройти 1 праворуч, він піднімається на $1.'],
+        [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'Графік <b>спадає</b>: якщо пройти 1 праворуч, він опускається на $1.'],
     ]
 });

@@ -130,6 +130,8 @@ window.BuchUK && BuchUK.add('gy6', {
         'absolut': 'абсолютна', 'relativ': 'відносна', 'in %': 'у %',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
+        // the gy6 helpers outside every widget that check.mjs counts for every page with gy6 (vierecke6, linien6; as the os6 words)
+        'Parallelogramm': 'Паралелограм', 'Quadrat': 'Квадрат', 'Rechteck': 'Прямокутник',
         // book uk-8 mathegy6-uk:
     },
     phrase: [

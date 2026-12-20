@@ -24,6 +24,10 @@ window.BuchUK && BuchUK.add('gy8', {
         'Term': 'Вираз', 'Wert für $x$': 'Значення $x$',
         // rueckwaerts8 on pages without gy5: 'Neues Rätsel' as the gy5 word (Нова загадка)
         'Neues Rätsel': 'Нова загадка',
+        // wegzeit8 (Mia → Марічка as the chapter text; the distance s and the time t stay, units in Cyrillic)
+        'Zeit $t$ in min': 'Час $t$, хв', 't in min': 't, хв', 's in m': 's, м', 'Weg-Zeit-Diagramm des Schulwegs': 'Графік руху: шлях до школи',
+        'Zuhause': 'Дім', 'Haltestelle': 'Зупинка', 'Schule': 'Школа',
+        'Der Schulweg als Strecke, der Punkt zeigt, wo Mia gerade ist': 'Шлях до школи як відрізок; точка показує, де зараз Марічка',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -40,6 +44,10 @@ window.BuchUK && BuchUK.add('gy8', {
         // termbaum8
         ['Gerechnet wird von unten nach oben.', 'Обчислюють знизу вгору.'],
         ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'Натисни на вузол — і його частина виразу засвітиться.'],
+        // wegzeit8
+        ['Mia ist in der Schule angekommen.', 'Марічка прийшла до школи.'], ['Der Graph steigt gleichmäßig.', 'Графік рівномірно піднімається.'],
+        ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', 'Графік іде горизонтально: час минає, а відстань не змінюється.'],
+        ['Hier steigt der Graph am steilsten.', 'Тут графік піднімається найкрутіше.'], ['Der Graph steigt flacher als beim ersten Fußweg.', 'Графік піднімається положистіше, ніж на першій ділянці пішки.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -69,6 +77,14 @@ window.BuchUK && BuchUK.add('gy8', {
         [/Ausgewählt: die Variable \$x\$ mit dem Wert \$([^$]*)\$\./g, (m, v) => 'Вибрано змінну $x$ зі значенням $' + v + '$.'],
         [/Ausgewählt: die Zahl \$([^$]*)\$\./g, (m, v) => 'Вибрано число $' + v + '$.'],
         [/Rechenbaum des Terms ([^"<]*)/g, (m, t) => 'Дерево обчислення виразу ' + t],
+        // wegzeit8: "Nach $t = 5$ min ist Mia <span …>$400$ m</span> von zu Hause entfernt." and "Sie fährt mit dem Bus: $300$ m pro Minute. ", the slider value "3 min"
+        [/Nach \$t = ([^$]*)\$ min ist Mia <span class="b-res">\$([^$]*)\$ m<\/span> von zu Hause entfernt\./g,
+            (m, t, d) => 'Через $t = ' + t + '$ хв Марічка перебуває на відстані <span class="b-res">$' + d + '$ м</span> від дому.'],
+        [/Sie (geht zu Fuß zur Haltestelle|wartet an der Haltestelle|fährt mit dem Bus|geht das letzte Stück zur Schule)(?:: \$(\d+)\$ m pro Minute\. |\. )/g,
+            (m, d, v) => ({ 'geht zu Fuß zur Haltestelle': 'Вона йде пішки до зупинки', 'wartet an der Haltestelle': 'Вона чекає на зупинці', 'fährt mit dem Bus': 'Вона їде автобусом',
+                'geht das letzte Stück zur Schule': 'Вона йде пішки останню ділянку до школи' })[d] + (v ? ': $' + v + '$ м за хвилину. ' : '. ')],
+        // wegzeit8: the slider value "3 min" (a digit before the unit, so no SVG coordinate can match)
+        [/(\d) min(?![A-Za-zÄÖÜäöüß])/g, '$1 хв'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
