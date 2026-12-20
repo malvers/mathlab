@@ -44,6 +44,18 @@ window.BuchUK && BuchUK.add('gy5', {
             'Готово! Наступним було б число 11, але 11 · 11 = 121 — це вже більше за 100. Усі незакреслені числа — <b>прості</b>: їх 25.',
         'Die 1 hat nur sich selbst als Teiler.': 'Число 1 має лише один дільник — саме себе.',
         'Zerlegung in Primfaktoren': 'Розклад на прості множники',
+        // bruch5: круг, прямокутник, смужка; розширити (помножити чисельник і знаменник), скоротити; правильний / неправильний дріб,
+        // мішане число
+        'Kreis': 'Круг', 'Rechteck': 'Прямокутник', 'Streifen': 'Смужка', 'Bild': 'Рисунок', 'weniger': 'менше', 'mehr': 'більше',
+        'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Erweitern mit 2': 'Розширити на 2', 'mit 3': 'на 3', 'Kürzen': 'Скоротити',
+        'Null Teile: der Bruch hat den Wert 0.': 'Нуль частин: дріб дорівнює 0.',
+        'Ein <b>echter Bruch</b>: weniger als ein Ganzes.': '<b>Правильний дріб</b>: менше від цілого.',
+        'Genau <b>ein Ganzes</b>.': 'Рівно <b>одне ціле</b>.', 'Der Bruch lässt sich nicht weiter kürzen.': 'Дріб уже нескоротний.',
+        // bruchstrahl5
+        'Gib Brüche wie 3/4 oder Dezimalzahlen wie 0,7 ein, auch Zahlen größer als 1 bis 3.':
+            'Вводь дроби на зразок 3/4 або десяткові дроби на зразок 0,7, а також числа, більші за 1, — до 3.',
+        'Zahlenstrahl mit zwei Zahlen': 'Числовий промінь із двома числами',
+        'Bitte zwei Zahlen zwischen 0 und 3 eingeben, zum Beispiel 3/4 oder 0,7.': 'Введи, будь ласка, два числа від 0 до 3, наприклад 3/4 або 0,7.',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -55,6 +67,14 @@ window.BuchUK && BuchUK.add('gy5', {
         // zahlenstrahl5
         ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'Якщо це 5, 6, 7, 8 або 9, округлюємо <b>в більший бік</b>.'],
         ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Якщо це 0, 1, 2, 3 або 4, округлюємо <b>в менший бік</b>.'],
+        // bruch5
+        ['Ein <b>unechter Bruch</b>: mehr als ein Ganzes', '<b>Неправильний дріб</b>: більше за ціле'], [', als gemischte Zahl $', ', у вигляді мішаного числа $'],
+        ['Als Dezimalzahl: ', 'Десятковим дробом: '], [' · in Prozent: ', ' · у відсотках: '], ['Als Dezimalzahl ungefähr ', 'Десятковим дробом приблизно '],
+        ['. Der Nenner hat einen anderen Primfaktor als 2 und 5, deshalb hört die Dezimalzahl nicht auf.',
+            '. Знаменник має простий множник, відмінний від 2 і 5, тому десятковий дріб нескінченний.'],
+        // bruchstrahl5
+        ['$ und $', '$ і $'], ['. Jetzt vergleicht man nur die Zähler: ', '. Тепер порівнюємо лише чисельники: '], ['Als Dezimalzahlen: ', 'Десятковими дробами: '],
+        ['. Weiter rechts auf dem Zahlenstrahl heißt größer.', '. Що правіше на числовому промені, то більше число.'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ],
@@ -124,6 +144,14 @@ window.BuchUK && BuchUK.add('gy5', {
         [/<b>Teiler von (\d+):<\/b> (.*?) \((\d+) Stück\)/, (m, n, l, k) => '<b>Дільники числа ' + n + ':</b> ' + l + ' (' + k + ' ' +
             BuchUK.plural(k, 'дільник', 'дільники', 'дільників') + ')'],
         [/(\d+) ist eine Primzahl<\/span>: genau zwei Teiler, 1 und (\d+)\./, '$1 — просте число</span>: рівно два дільники, 1 і $2.'],
+        // bruch5: the aria label of the picture, a whole number of wholes, the reduced fraction
+        [/^(Kreis|Streifen|Rechteck)bild des Bruchs (\d+)\/(\d+)$/, (m, f, z, n) => ({ 'Kreis': 'Круг', 'Streifen': 'Смужка', 'Rechteck': 'Прямокутник' })[f] +
+            ' для дробу ' + z + '/' + n],
+        [/, genau (\d+) Ganze\./, ', тобто рівно $1.'],
+        [/Kürzen mit (\d+) ergibt (\$[^$]*\$)\./, 'Якщо скоротити на $1, вийде $2.'],
+        // bruchstrahl5
+        [/^Zahl ([AB])$/, 'Число $1'],
+        [/Auf denselben Nenner (\d+) gebracht: /, 'Зводимо до спільного знаменника $1: '],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]

@@ -29,6 +29,8 @@ window.BuchUK && BuchUK.add('os5', {
         'Durch 0 kann man nicht teilen.': 'На 0 ділити не можна.', 'Ergebnis': 'Результат',
         'Zehner': 'Десятки', 'Hunderter': 'Сотні', 'Tausender': 'Тисячі', 'Zehntausender': 'Десятки тисяч', 'Hunderttausender': 'Сотні тисяч',
         'Millionen': 'Мільйони',
+        // stepper (bruchteilos5, halbesos5): чисельник, знаменник, ціле
+        'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Ganzes': 'Ціле',
         // book uk-1 mathe5-uk:
         // titelbildos5 (the cover of OS 5)
         'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
@@ -73,6 +75,15 @@ window.BuchUK && BuchUK.add('os5', {
         // teilbarkeitos5: ознаки подільності, сума цифр, дільники, просте / складене число
         'Zufallszahl': 'Випадкове число', 'Bitte eine natürliche Zahl von 1 bis 999 999 999 eingeben.': 'Введи, будь ласка, натуральне число від 1 до 999 999 999.',
         'Die 1 hat nur einen Teiler. Sie ist keine Primzahl.': 'Число 1 має лише один дільник. Воно не є простим.',
+        // bruchteilos5: частина від цілого, групи
+        'Das Ganze lässt sich nur in gleich große Gruppen teilen, wenn es ein Vielfaches des Nenners ist. Darum springt es in Schritten.':
+            'Ціле можна поділити на однакові групи, лише якщо воно кратне знаменнику. Тому воно змінюється стрибками.',
+        'Alle Gruppen: Das ist das Ganze.': 'Усі групи: це ціле.', 'Genau die Hälfte.': 'Рівно половина.',
+        // halbesos5: порівняння дробів без обчислень
+        'Zwei Bruchstreifen untereinander, mit der Marke für ein Halbes': 'Дві смужки дробів одна під одною з позначкою половини',
+        'Die gefärbten Längen sind genau gleich: zwei Namen für dieselbe Zahl.': 'Зафарбовані довжини однакові: це два записи одного й того самого числа.',
+        'Hier hilft das Bild: Der längere gefärbte Streifen gehört zum größeren Bruch. Genau nachrechnen kannst du das in Klasse 6, wenn du Brüche erweiterst.':
+            'Тут допоможе рисунок: довша зафарбована смужка належить більшому дробу. Точно перевірити це ти зможеш у 6 класі, коли зводитимеш дроби до спільного знаменника.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -162,6 +173,37 @@ window.BuchUK && BuchUK.add('os5', {
                 [/([\d\u202f ]+) : ([\d\u202f ]+) geht nicht ohne Rest auf\. Wähle andere Zahlen\./g, '$1 : $2 не ділиться без остачі. Вибери інші числа.'],
             ];
         })(),
+        // stepper: the aria labels of − and + ("Zähler A kleiner" → "Зменшити чисельник A")
+        [/^(Zähler|Nenner|Ganzes)( [AB])? (kleiner|größer)$/, (m, w, ab, d) => (d === 'kleiner' ? 'Зменшити ' : 'Збільшити ') +
+            ({ 'Zähler': 'чисельник', 'Nenner': 'знаменник', 'Ganzes': 'ціле' })[w] + (ab || '')],
+        // NTH (halbesos5): the names of the parts as Ukrainian says them, «п’яті частини», and the denominator they stand for
+        ...(() => {
+            const P = (n, a, b, c) => BuchUK.plural(n, a, b, c);
+            const NAME = { 'Ganze': 'цілі', 'Halbe': 'половини', 'Drittel': 'третини', 'Viertel': 'чверті', 'Fünftel': 'п’яті частини', 'Sechstel': 'шості частини',
+                'Siebtel': 'сьомі частини', 'Achtel': 'восьмі частини', 'Neuntel': 'дев’яті частини', 'Zehntel': 'десяті частини', 'Elftel': 'одинадцяті частини',
+                'Zwölftel': 'дванадцяті частини' };
+            const DEN = { 'Ganze': 1, 'Halbe': 2, 'Drittel': 3, 'Viertel': 4, 'Fünftel': 5, 'Sechstel': 6, 'Siebtel': 7, 'Achtel': 8, 'Neuntel': 9, 'Zehntel': 10,
+                'Elftel': 11, 'Zwölftel': 12 };
+            const N = '(' + Object.keys(NAME).join('|') + ')';
+            const up = s => s[0].toUpperCase() + s.slice(1);
+            const CMP = { 'weniger als': 'менше від', 'mehr als': 'більше за', 'genau': 'дорівнює' };
+            return [
+                [new RegExp('<b>Gleicher Nenner:</b> Beide Male sind es ' + N + ', also gleich große Stücke\\. Es kommt nur darauf an, wie viele: '), (m, x) =>
+                    '<b>Однакові знаменники:</b> в обох дробах це ' + NAME[x] + ', тобто частини однакового розміру. Важливо лише, скільки їх: '],
+                [new RegExp('<b>Gleicher Zähler:</b> Beide Male sind es (\\d+) Stücke?\\. ' + N + ' sind größer als ' + N + ': Je größer der Nenner, desto kleiner die Stücke\\.'),
+                    (m, k, x, y) => '<b>Однакові чисельники:</b> в обох дробах ' + k + ' ' + P(k, 'частина', 'частини', 'частин') + '. ' + up(NAME[x]) + ' більші за ' + NAME[y] +
+                        ': що більший знаменник, то менші частини.'],
+                [/<b>Vergleich mit 1:<\/b> /, '<b>Порівняння з 1:</b> '],
+                [/\$ ist (weniger als|mehr als|genau) ein Ganzes/g, (m, c) => '$ ' + ({ 'weniger als': 'менше від 1', 'mehr als': 'більше за 1', 'genau': 'дорівнює 1' })[c]],
+                [/<b>Vergleich mit einem Halben:<\/b> /, '<b>Порівняння з половиною:</b> '],
+                [/\$ ist (weniger als|mehr als|genau) ein Halbes/g, (m, c) => '$ ' + ({ 'weniger als': 'менше від половини', 'mehr als': 'більше за половину', 'genau': 'дорівнює половині' })[c]],
+                [/, denn (\d+) ist (weniger als|mehr als|genau) die Hälfte von (\d+)\./, (m, a, c, n) => ', бо ' + a + ' ' +
+                    ({ 'weniger als': 'менше від половини числа', 'mehr als': 'більше за половину числа', 'genau': 'дорівнює половині числа' })[c] + ' ' + n + '.'],
+                [new RegExp('<b>Was fehlt zum Ganzen\\?</b> Bei A (?:fehlt|fehlen) (\\d+) ' + N + ', bei B (\\d+) ' + N + '\\. ' + N + ' sind kleiner, also fehlt bei ([AB]) weniger\\.'),
+                    (m, a, x, b, y, z, w) => '<b>Скільки бракує до цілого?</b> В A бракує $\\tfrac{' + a + '}{' + DEN[x] + '}$, у B — $\\tfrac{' + b + '}{' + DEN[y] + '}$. ' +
+                        up(NAME[z]) + ' менші, тож ' + (w === 'A' ? 'в A' : 'у B') + ' бракує менше.'],
+            ];
+        })(),
         // book uk-1 mathe5-uk:
         // zahlenstrahlos5: the step buttons ("Schritt 1 000" → "Крок 1 000"), the aria label, the sentences (крок, кроки, кроків)
         [/(<button type="button" data-v="\d+">)Schritt ([\d\u202f ]+)(?=<\/button>)/g, '$1Крок $2'],
@@ -212,5 +254,12 @@ window.BuchUK && BuchUK.add('os5', {
                 [/<p class="g5-dim">([\d\u202f ]+) ist keine Primzahl\.<\/p>/, '<p class="g5-dim">$1 — складене число.</p>'],
             ];
         })(),
+        // bruchteilos5: "$\tfrac23$ від 24 — це 16", поділи ціле на 3 однакові групи, візьми 2 групи
+        [/^(\d+) von (\d+) Gruppen zu je (\d+) (?:ist|sind) gefärbt$/, 'Зафарбовано $1 з $2 груп по $3'],
+        [/(\$\\tfrac\{\d+\}\{\d+\}\$) von (\d+) sind (\d+)\./g, '$1 від $2 — це $3.'],
+        [/(\$\\tfrac\{\d+\}\{\d+\}\$) von (\d+)/g, '$1 від $2'],
+        [/1\. Teile das Ganze in (\d+) gleich große Gruppen: /, (m, n) => '1. Поділи ціле на ' + n + ' ' +
+            BuchUK.plural(n, 'однакову групу', 'однакові групи', 'однакових груп') + ': '],
+        [/2\. Nimm (\d+) Gruppen?: /, (m, z) => '2. Візьми ' + z + ' ' + BuchUK.plural(z, 'групу', 'групи', 'груп') + ': '],
     ]
 });

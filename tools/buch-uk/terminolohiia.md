@@ -205,3 +205,13 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Primzahlzwillinge | числа-близнюки |
 | Sieb des Eratosthenes | решето Ератосфена |
 | zweistellig, dreistellig, sechsstellig | двоцифрове, трицифрове, шестицифрове (always «-цифрове», never «-значне») |
+| Bruch, Bruchteil von Größen | дріб, частина від цілого (від величини): $\tfrac23$ від 24 |
+| drei Achtel, zwei Drittel, ein Halbes, ein Viertel | три восьмих, дві третіх (дві третини), половина, чверть (одна четверта) |
+| Halbe, Drittel, Viertel, Fünftel … (the parts) | половини, третини, чверті, п’яті частини, шості частини … |
+| Stammbruch | одиничний дріб (дріб із чисельником 1) |
+| echter / unechter Bruch, gemischte Zahl | правильний / неправильний дріб, мішане число |
+| erweitern mit 2, kürzen mit 2 (widget buttons) | розширити на 2, скоротити на 2; «Дріб уже нескоротний» |
+| Vergleich mit einem Halben | порівняння з половиною |
+| Klasse 5b | 5-Б клас |
+| Klassenstufe | паралель |
+| Papyrus Rhind, Ahmose | папірус Ринда, писар Ахмес |
