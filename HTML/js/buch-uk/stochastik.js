@@ -68,6 +68,13 @@ window.BuchUK && BuchUK.add('stochastik', {
         'Anzahlen': 'Кількості', 'Wahrscheinlichkeiten': 'Ймовірності', 'Neue Tafel': 'Нова таблиця', 'Darstellung': 'Подання',
         'A und B': 'A і B', 'A und nicht B': 'A і не B', 'nicht A und B': 'не A і B', 'nicht A und nicht B': 'не A і не B',
         'A gesamt': 'A разом', 'nicht A gesamt': 'не A разом', 'B gesamt': 'B разом', 'nicht B gesamt': 'не B разом', 'gesamt': 'Разом',
+        // binomial, pascal (lb4-2): Bernoulli-Kette = схема Бернуллі, Trefferwahrscheinlichkeit = імовірність успіху, Pascalsches Dreieck = трикутник Паскаля;
+        // \binom → C_n^k in the result lines of these two widgets (rules below, notatsiia.md)
+        'Anzahl der Versuche $n$': 'Кількість випробувань $n$', 'Trefferwahrscheinlichkeit $p$': 'Імовірність успіху $p$', 'Was wird berechnet?': 'Що обчислюємо?',
+        'Histogramm der Binomialverteilung': 'Гістограма біноміального розподілу', '$n$ (Zeile)': '$n$ (рядок)', '$k$ (Stelle)': '$k$ (місце)',
+        // zufallsgroesse (lb4-2): the words uk-6 / uk-12 have in spiele.js (not loaded here), with the same Ukrainian; "Chuck-a-luck" stays a name
+        'Augensumme': 'Сума очок', 'Glücksrad': 'Колесо фортуни', 'Zufallsgröße': 'Випадкова величина',
+        'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'Розподіл імовірностей у вигляді стовпчастої діаграми',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -139,6 +146,13 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach unten.', '<b>Залежні:</b> $B$ зменшує ймовірність $A$.'],
         // vierfeld-trainer (lb4-1)
         [' alles richtig', ' усе правильно'],
+        // binomial (lb4-2)
+        ['$X$ ist binomialverteilt mit $n = ', '$X$ має біноміальний розподіл із $n = '], ['$ und $p = ', '$ і $p = '],
+        ['Erwartungswert $\\mu = n \\cdot p = ', 'Математичне сподівання $\\mu = n \\cdot p = '],
+        ['$ · Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$ · середнє квадратичне відхилення $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
+        // pascal (lb4-2): the aria label of the SVG (a phrase, uk-8)
+        ['Pascalsches Dreieck bis zur Zeile ', 'Трикутник Паскаля до рядка '], ['Summenregel (grün umrandet): $', 'Правило суми (у зеленій рамці): $'],
+        ['Symmetrie (gestrichelt): $', 'Симетрія (пунктир): $'], ['Die Mitte der Zeile: $', 'Середина рядка: $'], ['$ ist hier sein eigenes Spiegelbild.', '$ тут симетричне саме собі.'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -195,6 +209,15 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-20 mathegy11-uk:
         // vierfeld-trainer (lb4-1): "3 von 5 richtig" → "правильно 3 з 5"
         [/ (\d+) von (\d+) richtig$/, ' правильно $1 з $2'],
+        // binomial (lb4-2): \binom{n}{k} → C_n^k in "P(X = 6) = \binom{20}{6} \cdot …" and "P(X \le 6) = \sum_{i=0}^{6} \binom{20}{i} \cdot …"
+        [/(P\(X (?:=|\\le) \d+\) = (?:\\sum_\{i=0\}\^\{\d+\} )?)\\binom\{(\d+)\}\{(\d+|i)\}/g, '$1C_{$2}^{$3}'],
+        // pascal (lb4-2): every \binom of its result lines → C_n^k; "So viele Möglichkeiten gibt es, $2$ aus $5$ auszuwählen." and the symmetry sentence
+        [/^[\s\S]*(?:So viele Möglichkeiten gibt es|Summenregel \(grün umrandet\)|Symmetrie \(gestrichelt\)|Die Mitte der Zeile)[\s\S]*$/,
+            s => s.replace(/\\binom\{(\d+)\}\{(\d+)\}/g, 'C_{$1}^{$2}')],
+        [/: So viele Möglichkeiten gibt es, \$(\d+)\$ aus \$(\d+)\$ auszuwählen\./g, (m, k, n) => ': стільки є способів вибрати $' + k + '$ з $' + n + '$.'],
+        [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$, бо вибрати $' + k + '$ — те саме, що відкинути $' + r + '$.'],
+        // zufallsgroesse (lb4-2): the expected value M(X) as in the chapter text (German E(X)); the same rule as uk-6 in spiele.js, which this page does not load
+        [/\$E\(X\) = /g, '$M(X) = '],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
