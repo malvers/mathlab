@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 10 · Розділ 4.1 · Обернена функція й логарифм | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Оборотність, відображення відносно прямої y = x, логарифм, властивості логарифмів. Розділ 4.1 інтерактивного підручника Математика · Gymnasium 10: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 4.1 · ТЕМАТИЧНИЙ БЛОК 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 4.1 · ТЕМАТИЧНИЙ БЛОК 4 · СІЧЕНЬ · ЛЮТИЙ</p>
+            <h1>Обернена функція й логарифм</h1>
+            <p class="b-hero-lead">Скільки років мине, поки вклад подвоїться? Скільки разів треба подвоїти 1, щоб перевищити мільярд? Такі запитання обертають
+                функцію: значення функції відоме, а шукають аргумент. Ти навчишся <b>обертати</b> функції й познайомишся з <b>логарифмом</b> —
+                оберненою до показникової функцією, яка перетворює множення на додавання.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["2^x","log2(x)","x"]' data-labels='["2ˣ","log₂ x","y = x"]' data-lat="[1.6,3.1,-2.6]" data-x="-3.5,4.5" data-y="-3,4.5" data-equal data-h="240" data-aria="Показникова функція 2 у степені x і обернена до неї функція — логарифм за основою 2, відображена відносно прямої y = x"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>перевіряти, чи є функція <b>оборотною</b>, і міняти місцями область визначення й множину значень</li>
+                <li>будувати графік <b>оберненої функції</b> як відображення відносно бісектриси $y = x$ і знаходити її формулу, розв’язуючи рівняння</li>
+                <li>розуміти <b>логарифм</b> як дію, обернену до піднесення до степеня, читати й записувати його, зокрема $\lg$ і $\ln$</li>
+                <li>виводити <b>властивості логарифмів</b> із властивостей степенів, перетворювати за ними вирази й переходити до іншої основи</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">За якого $x$ виконується $2^x = 32$?</p><div class="b-sol"><p>$2^5 = 32$, отже, $x = 5$</p></div></div>
+            <div class="b-q" data-ans="0,01" data-ph="Число"><p class="b-q-text">Обчисли $10^{-2}$.</p><div class="b-sol"><p>$\tfrac{1}{100} = 0{,}01$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">За якого $x$ виконується $2x + 1 = 7$?</p><div class="b-sol"><p>$x = \tfrac{7 - 1}{2} = 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Яка властивість степенів правильна?</p><div class="b-mc"><button>$a^m \cdot a^n = a^{m + n}$</button><button>$a^m \cdot a^n = a^{m \cdot n}$</button><button>$a^m \cdot a^n = a^{m - n}$</button></div><div class="b-sol"><p>Однакові основи: показники додають.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ТУДИ Й НАЗАД</div>
+            <div class="b-text"><p>У США температуру вимірюють у градусах Фаренгейта: $F = 1{,}8 \cdot C + 32$, де $C$ — температура в градусах Цельсія.</p>
+                <ul><li>Як перевести 98,6 °F у градуси Цельсія? Складіть формулу для зворотного шляху.</li><li>Чи завжди можна за площею квадрата знайти його сторону? А з $y = x^2$ завжди знайти $x$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">СКІЛЬКИ РАЗІВ ПОДВОЇТИ?</div>
+            <div class="b-text"><p>Почніть з 1 і подвоюйте знову й знову.</p>
+                <ul><li>Після скількох кроків ви перевищите 1000, мільйон, мільярд? Що ви помічаєте?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СТЕПЕНІВ</span><span class="b-lab-what">Зрозуміти показники степеня</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">МНОЖЕННЯ ЧЕРЕЗ ДОДАВАННЯ</div>
+            <div class="b-text"><p>Складіть таблицю степенів двійки від $2^1$ до $2^{20}$.</p>
+                <ul><li>Обчисліть $32 \cdot 1024$ і $65\,536 : 256$, не множачи й не ділячи. Лише за таблицею!</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Обернення функцій" data-toc-k="1" data-toc-short="1 Обернення">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Обернення функцій</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Розв’язавши $F = 1{,}8\,C + 32$ відносно $C$, отримуємо $C = \tfrac{F - 32}{1{,}8}$, і 98,6 °F — це рівно 37 °C, температура тіла.
+                А от із квадратом зворотний шлях вдається лише тому, що довжини сторін додатні: $y = x^2 = 9$ має два розв’язки, $3$ і $-3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОБЕРНЕНА ФУНКЦІЯ</div>
+                <div class="b-text">
+                    <p>Функцію $f$ називають <b>оборотною</b>, якщо кожного свого значення вона набуває лише в <b>одній</b> точці. Так буває, наприклад, коли $f$ строго монотонна.</p>
+                    <p><b>Обернена функція</b> $f^{-1}$ ставить у відповідність кожному $y$ те $x$, для якого $f(x) = y$. Область визначення й множина значень міняються ролями.</p>
+                    <p><b>Формула:</b> розв’язати $y = f(x)$ відносно $x$, потім поміняти місцями $x$ і $y$. <b>Графік:</b> відображення відносно бісектриси $y = x$.</p>
+                    <p>Необоротні функції стають оборотними на меншій області визначення: $y = x^2$ при $x \geq 0$ має обернену функцію $y = \sqrt{x}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Тест горизонтальної прямої:</b> якщо кожна горизонтальна пряма перетинає графік щонайбільше один раз, функція оборотна.</p>
+            <p class="b-note"><b>У системі CAS:</b> <code>solve(y=2x-4, x)</code> розв’язує відносно $x$, потім поміняй місцями $x$ і $y$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ФУНКЦІЯ Й ОБЕРНЕНА ФУНКЦІЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й перетягни точку на $f$. Її відображення відносно $y = x$ лежить на $f^{-1}$.</p>
+        <div data-widget="umkehr"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ЛІНІЙНА ФУНКЦІЯ</div>
+            <div class="b-text"><p>Знайди функцію, обернену до $f(x) = 2x - 4$.</p></div>
+            <div class="b-sol"><p>$y = 2x - 4 \;\Rightarrow\; x = \tfrac{y + 4}{2} = 0{,}5y + 2$. Міняємо місцями: $f^{-1}(x) = 0{,}5x + 2$.</p>
+                <p>Перевірка: $f(5) = 6$ і <span class="b-res">$f^{-1}(6) = 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ОБМЕЖЕНА ОБЛАСТЬ</div>
+            <div class="b-text"><p>Знайди функцію, обернену до $f(x) = (x - 1)^2 + 2$ при $x \geq 1$.</p></div>
+            <div class="b-sol"><p>При $x \geq 1$ функція $f$ строго зростає, її значення $y \geq 2$. $(x - 1)^2 = y - 2 \Rightarrow x = 1 + \sqrt{y - 2}$ (лише плюс, бо $x \geq 1$).</p>
+                <p><span class="b-res">$f^{-1}(x) = 1 + \sqrt{x - 2}$ при $x \geq 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди обернену функцію: а) $f(x) = 3x + 6$ &nbsp; б) $f(x) = -x + 5$ &nbsp; в) $f(x) = \tfrac{x}{4}$</p></div>
+            <div class="b-sol"><p>а) $f^{-1}(x) = \tfrac{x - 6}{3}$ &nbsp; б) $f^{-1}(x) = -x + 5$, функція обернена сама до себе &nbsp; в) $f^{-1}(x) = 4x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи оборотна функція на всій множині $\mathbb{R}$ (відповідно при $x \neq 0$)? а) $x^3$ &nbsp; б) $x^2$ &nbsp; в) $2^x$ &nbsp; г) $\sin x$ &nbsp; д) $\tfrac1x$</p></div>
+            <div class="b-sol"><p>а) так &nbsp; б) ні &nbsp; в) так &nbsp; г) ні, вона періодична &nbsp; д) так, вона обернена сама до себе</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Запиши область визначення й множину значень функції $f(x) = \sqrt{x + 3}$ і знайди обернену функцію.</p></div>
+            <div class="b-sol"><p>$D(f)$: $x \geq -3$, $E(f)$: $y \geq 0$. $x = y^2 - 3$, отже, $f^{-1}(x) = x^2 - 3$ при $x \geq 0$ (області помінялися місцями).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Переведи 98,6 °F у градуси Цельсія. За якої температури обидві шкали показують однакове число?</p></div>
+            <div class="b-sol"><p>$C = \tfrac{98{,}6 - 32}{1{,}8} = 37$ °C. Однаково: $C = 1{,}8\,C + 32 \Rightarrow C = -40$. При $-40$ градусах шкали Цельсія й Фаренгейта збігаються.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Обґрунтуй: якщо графіки строго зростаючої функції й оберненої до неї перетинаються, то точка перетину лежить на прямій $y = x$. Знайди її для $f(x) = 2x - 4$.</p></div>
+            <div class="b-sol"><p>Точка, симетрична точці перетину, теж є точкою перетину. Для зростаючих функцій залишається лише точка, яка під час відображення залишається на місці, тобто точка на прямій $y = x$. $2x - 4 = x \Rightarrow x = 4$: точка перетину $(4; 4)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="5" data-ph="Число"><p class="b-q-text">$f(x) = 2x - 4$. Обчисли $f^{-1}(6)$.</p><div class="b-sol"><p>$0{,}5 \cdot 6 + 2 = 5$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="Число"><p class="b-q-text">$f(x) = \sqrt{x + 3}$. Обчисли $f^{-1}(2)$.</p><div class="b-sol"><p>$2^2 - 3 = 1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Як утворюється графік оберненої функції?</p><div class="b-mc"><button>відображенням відносно осі $x$</button><button>відображенням відносно осі $y$</button><button>відображенням відносно прямої $y = x$</button></div><div class="b-sol"><p>$x$ і $y$ міняються ролями.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Логарифм" data-toc-k="2" data-toc-short="2 Логарифм">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Логарифм</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Після 10 подвоєнь маємо 1024, тобто трохи більше ніж 1000. Рівно 1000 вийде для показника між 9 і 10 — розв’язку рівняння $2^x = 1000$.
+                Це число має назву: <b>логарифм</b> числа 1000 за основою 2, $\log_2 1000 \approx 9{,}97$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЛОГАРИФМ</div>
+                <div class="b-text">
+                    <p>Для $a > 0$, $a \neq 1$ і $b > 0$ число $\log_a b$ — це таке $x$, що $a^x = b$: $$\log_a b = x \iff a^x = b$$ Читають: «логарифм числа $b$ за основою $a$». Це показник степеня, до якого треба піднести $a$, щоб отримати $b$.</p>
+                    <p>Завжди $\log_a 1 = 0$, $\log_a a = 1$, $\log_a a^x = x$ і $a^{\log_a b} = b$.</p>
+                    <p>Особливі основи: $\lg b = \log_{10} b$ (десятковий логарифм) і $\ln b = \log_e b$ — <b>натуральний логарифм</b> за основою $e \approx 2{,}718$ (число Ейлера).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Лише додатні числа:</b> $a^x$ завжди додатне, тому $\log_a 0$ і $\log_a(-5)$ не існують.</p>
+            <p class="b-note"><b>Калькулятор:</b> клавіші LOG і LN обчислюють $\lg$ і $\ln$. Інші основи: $\log_a b = \tfrac{\lg b}{\lg a}$ (пункт 3).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · a У СТЕПЕНІ x ДОРІВНЮЄ b</div>
+        <p class="b-help" style="margin:0 0 12px">Введи основу й праву частину. Калькулятор розв’язує рівняння за допомогою логарифма й робить перевірку.</p>
+        <div data-widget="expgleichung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-text"><p>Обчисли $\log_2 32$, $\log_3 81$, $\lg 0{,}001$, $\log_5 \sqrt5$ і $\log_2 1$.</p></div>
+            <div class="b-sol"><p>$2^5 = 32$, $3^4 = 81$, $10^{-3} = 0{,}001$, $5^{1/2} = \sqrt5$, $2^0 = 1$.</p>
+                <p><span class="b-res">$5$, $4$, $-3$, $\tfrac12$, $0$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПОКАЗНИКОВЕ РІВНЯННЯ</div>
+            <div class="b-text"><p>Розв’яжи $2^x = 1000$.</p></div>
+            <div class="b-sol"><p>$x = \log_2 1000 = \tfrac{\lg 1000}{\lg 2} = \tfrac{3}{0{,}30103} \approx 9{,}966$.</p>
+                <p>Перевірка: $2^{9{,}966} \approx 1000$. Дослідження з відповіддю «трохи менше ніж 10» було правильним: <span class="b-res">$x \approx 9{,}97$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли без калькулятора: $\log_2 64$, $\log_2 \tfrac18$, $\lg 100\,000$, $\log_3 1$, $\log_7 7$, $\log_4 2$.</p></div>
+            <div class="b-sol"><p>$6$, $-3$, $5$, $0$, $1$, $\tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши як логарифм: $3^4 = 81$, $10^{-2} = 0{,}01$. Запиши як степінь: $\log_2 16 = 4$, $\log_{10} 1000 = 3$.</p></div>
+            <div class="b-sol"><p>$\log_3 81 = 4$, $\lg 0{,}01 = -2$; $2^4 = 16$, $10^3 = 1000$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи за допомогою калькулятора: а) $3^x = 50$ &nbsp; б) $1{,}05^x = 2$ &nbsp; в) $0{,}8^x = 0{,}1$</p></div>
+            <div class="b-sol"><p>а) $x = \tfrac{\lg 50}{\lg 3} \approx 3{,}561$ &nbsp; б) $x \approx 14{,}21$ &nbsp; в) $x \approx 10{,}32$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Між якими цілими числами лежить а) $\log_2 100$ &nbsp; б) $\lg 3500$ &nbsp; в) $\log_3 0{,}5$? Обґрунтуй без калькулятора.</p></div>
+            <div class="b-sol"><p>а) між 6 і 7, бо $64 < 100 < 128$ &nbsp; б) між 3 і 4 &nbsp; в) між $-1$ і $0$, бо $\tfrac13 < 0{,}5 < 1$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Поясни результат дослідження: щоб перевищити 1000, мільйон і мільярд, потрібно 10, 20 і 30 подвоєнь.</p></div>
+            <div class="b-sol"><p>$2^{10} = 1024 \approx 10^3$, отже, $\log_2 10 \approx \tfrac{10}{3} \approx 3{,}32$. Кожен крок «у тисячу разів» коштує приблизно 10 подвоєнь: $\log_2 10^6 \approx 19{,}9$, $\log_2 10^9 \approx 29{,}9$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="6" data-ph="Число"><p class="b-q-text">Обчисли $\log_2 64$.</p><div class="b-sol"><p>$2^6 = 64$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="Число"><p class="b-q-text">Обчисли $\lg 0{,}01$.</p><div class="b-sol"><p>$10^{-2} = 0{,}01$</p></div></div>
+        <div class="b-q" data-ans="14,21" data-tol="0.01" data-ph="x ="><p class="b-q-text">Розв’яжи $1{,}05^x = 2$ (два знаки після коми).</p><div class="b-sol"><p>$\tfrac{\lg 2}{\lg 1{,}05} \approx 14{,}21$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Властивості логарифмів" data-toc-k="3" data-toc-short="3 Властивості">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Властивості логарифмів</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$32 \cdot 1024 = 2^5 \cdot 2^{10} = 2^{15} = 32\,768$: замість множити, додають показники, а показники — це логарифми за основою 2.
+                Так само ділення перетворюється на віднімання: $65\,536 : 256 = 2^{16 - 8} = 256$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВЛАСТИВОСТІ ЛОГАРИФМІВ</div>
+                <div class="b-text">
+                    <p>Для $u, v > 0$ і будь-якого дійсного числа $r$:</p>
+                    <p>$\log_a(u \cdot v) = \log_a u + \log_a v$; $\log_a \tfrac{u}{v} = \log_a u - \log_a v$; $\log_a\left(u^r\right) = r \cdot \log_a u$</p>
+                    <p><b>Перехід до іншої основи:</b> $\log_a b = \dfrac{\log_c b}{\log_c a}$, наприклад $\log_a b = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Часта помилка:</b> $\lg(u + v)$ розкласти <b>не можна</b>. Властивості стосуються добутків, часток і степенів.</p>
+            <p class="b-note"><b>Підказка для пам’яті:</b> це властивості степенів, прочитані з іншого боку: $a^m \cdot a^n = a^{m + n}$ стає $\log(u v) = \log u + \log v$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЛОГАРИФМІЧНА ЛІНІЙКА</div>
+        <p class="b-help" style="margin:0 0 12px">До 1970-х років так рахували інженерки й інженери. На шкалах відстані — це логарифми: прикласти два відрізки один до одного означає помножити.</p>
+        <div data-widget="rechenschieber"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ВИВЕСТИ ЛОГАРИФМ ДОБУТКУ</div>
+            <div class="b-text"><p>Покажи, що $\log_a(u \cdot v) = \log_a u + \log_a v$.</p></div>
+            <div class="b-sol"><p>Нехай $m = \log_a u$ і $n = \log_a v$, тобто $u = a^m$ і $v = a^n$. Тоді $u \cdot v = a^m \cdot a^n = a^{m + n}$.</p>
+                <p>Логарифмуємо: <span class="b-res">$\log_a(u \cdot v) = m + n = \log_a u + \log_a v$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ПЕРЕТВОРЕННЯ ВИРАЗІВ</div>
+            <div class="b-text"><p>Розклади $\lg(1000x^2)$ і $\log_2 \tfrac{8}{x}$. Спрости $2\lg 5 + \lg 4$.</p></div>
+            <div class="b-sol"><p>$\lg(1000x^2) = \lg 1000 + 2\lg x = 3 + 2\lg x$; $\log_2 \tfrac8x = 3 - \log_2 x$ (для $x > 0$)</p>
+                <p><span class="b-res">$2\lg 5 + \lg 4 = \lg(25 \cdot 4) = \lg 100 = 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли за властивостями: а) $\log_6 4 + \log_6 9$ &nbsp; б) $\log_2 40 - \log_2 5$ &nbsp; в) $\lg 5 + \lg 20$ &nbsp; г) $\log_3 9^5$</p></div>
+            <div class="b-sol"><p>а) $\log_6 36 = 2$ &nbsp; б) $\log_2 8 = 3$ &nbsp; в) $\lg 100 = 2$ &nbsp; г) $5 \cdot 2 = 10$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розклади (усі змінні додатні): а) $\lg(x^3 y)$ &nbsp; б) $\log_2 \tfrac{4x}{y}$ &nbsp; в) $\ln\sqrt{x}$</p></div>
+            <div class="b-sol"><p>а) $3\lg x + \lg y$ &nbsp; б) $2 + \log_2 x - \log_2 y$ &nbsp; в) $\tfrac12 \ln x$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли, перейшовши до іншої основи: а) $\log_2 10$ &nbsp; б) $\log_5 200$ &nbsp; в) $\log_{0{,}5} 8$</p></div>
+            <div class="b-sol"><p>а) $\tfrac{1}{\lg 2} \approx 3{,}322$ &nbsp; б) $\tfrac{\lg 200}{\lg 5} \approx 3{,}292$ &nbsp; в) $-3$, бо $0{,}5^{-3} = 8$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Правильно чи неправильно (для додатних $a$, $b$, $u$)? а) $\lg(a + b) = \lg a + \lg b$ &nbsp; б) $\lg(a^2) = 2\lg a$ &nbsp; в) $(\lg a)^2 = 2\lg a$ &nbsp; г) $\log_a \tfrac1u = -\log_a u$</p></div>
+            <div class="b-sol"><p>а) неправильно, наприклад $\lg 2 \neq \lg 1 + \lg 1 = 0$ &nbsp; б) правильно &nbsp; в) неправильно, для $a = 10$ маємо $(\lg 10)^2 = 1$, але $2\lg 10 = 2$ &nbsp; г) правильно</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Скільки цифр має число $2^{100}$? А $3^{200}$?</p></div>
+            <div class="b-hint"><p>Число, у якого $\lg z$ лежить між 30 і 31, лежить між $10^{30}$ і $10^{31}$.</p></div>
+            <div class="b-sol"><p>$\lg 2^{100} = 100 \cdot \lg 2 \approx 30{,}1$: <span class="b-res">31 цифра</span>. $\lg 3^{200} = 200 \cdot \lg 3 \approx 95{,}4$: 96 цифр.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2" data-ph="Число"><p class="b-q-text">Обчисли $\log_6 4 + \log_6 9$.</p><div class="b-sol"><p>$\log_6 36 = 2$</p></div></div>
+        <div class="b-q" data-ans="31" data-ph="Цифри"><p class="b-q-text">Скільки цифр має $2^{100}$?</p><div class="b-sol"><p>$100 \cdot \lg 2 \approx 30{,}1$: 31 цифра</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яке перетворення правильне?</p><div class="b-mc"><button>$\lg(u + v) = \lg u + \lg v$</button><button>$\lg(u \cdot v) = \lg u + \lg v$</button><button>$\lg(u \cdot v) = \lg u \cdot \lg v$</button></div><div class="b-sol"><p>Логарифм добутку.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши функції, обернені до $f(x) = 10^x$ і $g(x) = 2^x$. Для кожної пари зобрази обидва графіки ескізом в одній системі координат.</p></div>
+            <div class="b-sol"><p>$f^{-1}(x) = \lg x$, $g^{-1}(x) = \log_2 x$. Щоразу відображення відносно $y = x$, логарифмічні криві проходять через точку $(1; 0)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> період напіврозпаду йоду-131 — 8 днів. Через скільки днів залишиться лише 10 %?</p></div>
+            <div class="b-sol"><p>$0{,}5^{t/8} = 0{,}1 \Rightarrow \tfrac{t}{8} = \tfrac{\lg 0{,}1}{\lg 0{,}5} \approx 3{,}32 \Rightarrow t \approx 26{,}6$ дня</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Відомо, що $\lg 2 \approx 0{,}301$ і $\lg 3 \approx 0{,}477$. Обчисли без калькулятора $\lg 6$, $\lg 12$, $\lg 1{,}5$ і $\lg 0{,}5$.</p></div>
+            <div class="b-sol"><p>$\lg 6 = 0{,}778$, $\lg 12 = \lg 4 + \lg 3 = 1{,}079$, $\lg 1{,}5 = \lg 3 - \lg 2 = 0{,}176$, $\lg 0{,}5 = -0{,}301$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Розв’яжи $2^{x + 1} = 5^x$.</p></div>
+            <div class="b-sol"><p>Логарифмуємо: $(x + 1)\lg 2 = x \lg 5 \Rightarrow x(\lg 5 - \lg 2) = \lg 2 \Rightarrow x = \tfrac{\lg 2}{\lg 2{,}5} \approx 0{,}756$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: дивовижні таблиці Непера" data-toc-k="Е" data-toc-short="Непер">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Дивовижні таблиці Непера</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Близько 1600 року астрономи й мореплавці рахували з багатоцифровими числами, і кожне множення забирало час і приносило помилки. Шотландський землевласник Джон Непер
+                двадцять років шукав вихід. 1614 року він опублікував «Опис дивовижної таблиці логарифмів» — таблиці, за допомогою яких множення можна було
+                замінити додаванням. Швейцарський годинникар Йост Бюргі незалежно від нього мав схожу ідею.</p>
+            <p>Генрі Бріггс поїхав до Единбурга, щоб зустрітися з Непером, і запропонував основу 10. 1624 року вийшли його таблиці десяткових логарифмів. Йоганн Кеплер обчислив
+                за допомогою логарифмів Рудольфінські таблиці руху планет (1627). А аж до появи калькулятора логарифми ховалися в кожній логарифмічній лінійці.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> John Napier: „Mirifici Logarithmorum Canonis Descriptio“, Edinburgh 1614 · Henry Briggs: „Arithmetica Logarithmica“, London 1624.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ОБЕРНЕНА ФУНКЦІЯ</h4><p>Функція оборотна, якщо кожне значення трапляється лише один раз. Розв’язати відносно $x$, поміняти $x$ і $y$, відобразити графік відносно $y = x$.</p></div>
+        <div><p>$f(x) = 2x - 4$: $f^{-1}(x) = 0{,}5x + 2$</p></div></div>
+    <div class="b-rueck"><div><h4>ЛОГАРИФМ</h4><p>$\log_a b = x \iff a^x = b$, лише для $b > 0$.</p></div>
+        <div><p>$\log_2 32 = 5$, $\lg 0{,}001 = -3$</p></div></div>
+    <div class="b-rueck"><div><h4>LG І LN</h4><p>$\lg = \log_{10}$, $\ln = \log_e$, де $e \approx 2{,}718$.</p></div>
+        <div><p>$\lg 1000 = 3$, $\ln e = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ВЛАСТИВОСТІ</h4><p>$\log(uv) = \log u + \log v$, $\log\tfrac{u}{v} = \log u - \log v$, $\log u^r = r\log u$</p></div>
+        <div><p>$2\lg 5 + \lg 4 = \lg 100 = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>ПЕРЕХІД ДО ІНШОЇ ОСНОВИ</h4><p>$\log_a b = \tfrac{\lg b}{\lg a}$ — так розв’язують $a^x = b$ на калькуляторі.</p></div>
+        <div><p>$2^x = 1000$: $x \approx 9{,}97$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="5" data-ph="Число"><p class="b-q-text">Обчисли $\log_2 32$.</p><div class="b-sol"><p>$2^5 = 32$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="Число"><p class="b-q-text">$f(x) = 3x + 6$. Обчисли $f^{-1}(0)$.</p><div class="b-sol"><p>$\tfrac{0 - 6}{3} = -2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Чому дорівнює $\log_a 1$ для будь-якої допустимої основи $a$?</p><div class="b-mc"><button>$0$</button><button>$1$</button><button>$a$</button></div><div class="b-sol"><p>$a^0 = 1$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="3,561" data-tol="0.001" data-ph="x ="><p class="b-q-text">Розв’яжи $3^x = 50$ (три знаки після коми).</p><div class="b-sol"><p>$\tfrac{\lg 50}{\lg 3} \approx 3{,}561$</p></div></div>
+            <div class="b-q" data-ans="3,292" data-tol="0.001" data-ph="Число"><p class="b-q-text">Обчисли $\log_5 200$ (три знаки після коми).</p><div class="b-sol"><p>$\tfrac{\lg 200}{\lg 5} \approx 3{,}292$</p></div></div>
+            <div class="b-q" data-ans="96" data-ph="Цифри"><p class="b-q-text">Скільки цифр має $3^{200}$?</p><div class="b-sol"><p>$200 \cdot \lg 3 \approx 95{,}4$: 96 цифр</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СТЕПЕНІВ</span><span class="b-lab-what">Показники степеня й зростання</span></span></a>
+        <a class="b-lab" href="../mathe11/lb3-6.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПІДРУЧНИК BGY 11 · ЛОГАРИФМ (НІМЕЦЬКОЮ)</span><span class="b-lab-what">Обернені функції й логарифм</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 10 клас · тематичний блок 4 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-uk/exponential.js"></script>
+</body>
+</html>

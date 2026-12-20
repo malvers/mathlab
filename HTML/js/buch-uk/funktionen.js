@@ -59,6 +59,10 @@ window.BuchUK && BuchUK.add('funktionen', {
         'Für ein exponentielles Modell müssen die Werte positiv sein.': 'Для показникової моделі всі значення мають бути додатними.',
         // tageslaenge (lb1-2): slider, axes, aria ('Stunden' as in exponential)
         'Tag des Jahres': 'День року', 't in Tagen': 't, дні', 'Stunden': 'години', 'Tageslänge in Dresden': 'Тривалість дня в Дрездені',
+        // umkehr, expgleichung (lb4-1): обернена функція, основа, права частина
+        'Funktion und Umkehrfunktion, gespiegelt an y = x': 'Функція й обернена функція, відображені відносно y = x',
+        'Basis $a$': 'Основа $a$', 'rechte Seite $b$': 'права частина $b$', 'Lösen': 'Розв’язати',
+        'Die Basis muss positiv und von 1 verschieden sein.': 'Основа має бути додатною й не дорівнювати 1.',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -114,6 +118,10 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(дуже добре підходить)'], ['(passt gut)', '(добре підходить)'],
         ['(passt mäßig)', '(підходить посередньо)'], ['Wann ist die Kerze abgebrannt?', 'Коли свічка згорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
         ['Temperaturunterschied nach 45 min?', 'Різниця температур через 45 хв?'], ['Prognose für 2050?', 'Прогноз на 2050 рік?'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
+        // umkehr: the point and its mirror image (the points with a semicolon by the point rule of js/buch-uk.js)
+        [' · Der Punkt $P(', ' · Точка $P('], [')$ auf $f$ wird zum Punkt $P\'(', ')$ на графіку $f$ переходить у точку $P\'('], [')$ auf $f^{-1}$.', ')$ на графіку $f^{-1}$.'],
+        // expgleichung: the check (the sentence without a solution is a rule)
+        ['Probe: $', 'Перевірка: $'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -161,6 +169,8 @@ window.BuchUK && BuchUK.add('funktionen', {
         [/\$ · am (\d+)\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez): <b>(\d+) h (\d+) min<\/b> Tageslicht/g, (m, d, mo, h, mi) => '$ · ' + d + ' ' + ({ Jan: 'січня',
             Feb: 'лютого', 'Mär': 'березня', Apr: 'квітня', Mai: 'травня', Jun: 'червня', Jul: 'липня', Aug: 'серпня', Sep: 'вересня', Okt: 'жовтня', Nov: 'листопада',
             Dez: 'грудня' })[mo] + ': <b>' + h + ' год ' + mi + ' хв</b> світлового дня'],
+        // expgleichung: "Keine Lösung: $2^x$ ist immer positiv, kann also nie $-3$ werden."
+        [/Keine Lösung: \$([^$]*)\^x\$ ist immer positiv, kann also nie \$([^$]*)\$ werden\./g, (m, a, b) => 'Розв’язків немає: $' + a + '^x$ завжди додатне, тому ніколи не дорівнює $' + b + '$.'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:

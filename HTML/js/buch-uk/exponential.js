@@ -59,6 +59,8 @@ window.BuchUK && BuchUK.add('exponential', {
         'Bestand Schritt für Schritt': 'Величина крок за кроком', 'Anfangsbestand $B_0$': 'Початкове значення $B_0$', 'Schranke $S$': 'Межа $S$',
         'Anzahl der Schritte': 'Кількість кроків', 'Die <b>Differenz</b> aufeinanderfolgender Werte ist konstant.': '<b>Різниця</b> сусідніх значень стала.',
         // book uk-12 mathegy10-uk:
+        // rechenschieber (lb4-1): логарифмічна лінійка, Zunge = движок, Läufer = бігунок
+        'Faktor $a$': 'Множник $a$', 'Faktor $b$': 'Множник $b$',
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -81,6 +83,14 @@ window.BuchUK && BuchUK.add('exponential', {
             '$, потім її гальмує межа. Простої явної формули для такого покрокового обчислення немає: рахують крок за кроком, найкраще в електронній таблиці.'],
         [' <b>Achtung:</b> Bei so großem $k$ springt der Bestand über die Schranke und schwingt.', ' <b>Увага:</b> при такому великому $k$ величина перескакує через межу й коливається.'],
         // book uk-12 mathegy10-uk:
+        // rechenschieber: the aria-label of the SVG (a phrase, uk-8) and the two result lines
+        ['Rechenschieber: verschiebbare Zunge über einer festen Skala', 'Логарифмічна лінійка: рухомий движок над нерухомою шкалою'],
+        ['Der Anfang der oberen Skala steht über $a = ', 'Початок верхньої шкали стоїть над $a = '], ['$, der Läufer über $b = ', '$, бігунок — над $b = '],
+        ['$ auf der oberen Skala. Unten liest man ab: <b>$', '$ на верхній шкалі. Унизу зчитуємо: <b>$'],
+        [' · Weil $a \\cdot b > 10$ ist, steht hier der <b>rechte</b> Index über $a$, man liest $\\tfrac{a \\cdot b}{10}$ ab: $a \\cdot b = ',
+            ' · Оскільки $a \\cdot b > 10$, тут над $a$ стоїть <b>правий</b> індекс, і зчитують $\\tfrac{a \\cdot b}{10}$: $a \\cdot b = '],
+        ['Längen auf der Skala sind Logarithmen: $\\lg ', 'Довжини на шкалі — це логарифми: $\\lg '],
+        ['$. Aus dem Addieren der Längen wird ein Multiplizieren der Zahlen.', '$. Додавання довжин перетворюється на множення чисел.'],
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
