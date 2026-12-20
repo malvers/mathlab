@@ -122,6 +122,12 @@ window.BuchUK && BuchUK.add('gy6', {
         // prisma6: об’ємний рисунок, розгортка; the letters S_осн, S_біч, S_повн, P_осн of the Ukrainian textbooks (German G, M, O, u) are phrases and rules
         'Dreiecksprisma': 'Трикутна призма', 'Quader': 'Прямокутний паралелепіпед', 'Trapezprisma': 'Призма з трапецією', 'Sechseckprisma': 'Шестикутна призма',
         'Prisma': 'Призма', 'Grundkante $a$': 'Ребро основи $a$', 'Höhe $h$ des Prismas': 'Висота призми $h$',
+        // zufall6: випадковий експеримент, монета (герб / число), гральний кубик (a rule: "Würfel" is also the cube), колесо фортуни;
+        // the sectors in the feminine as the engine's 'Blau': 'Синя' (червона / синя / зелена частина)
+        'Münze': 'Монета', 'Glücksrad': 'Колесо фортуни', 'Versuch': 'Експеримент', 'Kopf': 'Герб', 'Zahl': 'Число', 'Rot': 'Червона', 'Grün': 'Зелена',
+        '1-mal': '1 раз', '10-mal': '10 разів', '100-mal': '100 разів', 'Löschen': 'Очистити',
+        'Säulendiagramm der relativen Häufigkeiten': 'Стовпчаста діаграма відносних частот',
+        'absolut': 'абсолютна', 'relativ': 'відносна', 'in %': 'у %',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -230,6 +236,11 @@ window.BuchUK && BuchUK.add('gy6', {
             'Косокутна проєкція: основа спереду в натуральну величину. Ребра, що йдуть углиб, проведено під кутом $45^\\circ$, і вони вдвічі коротші. Невидимі ребра — штрихові.'],
         ['Das Netz besteht aus den beiden Grundflächen und dem Mantel. Der Mantel ist ein Rechteck: so breit wie der Umfang $u$, so hoch wie $h$.',
             'Розгортка складається з двох основ і бічної поверхні. Бічна поверхня — прямокутник: його ширина дорівнює периметру основи $P_\\text{осн}$, а висота — $h$.'],
+        // zufall6
+        ['Relative Häufigkeit = absolute Häufigkeit : Anzahl der Versuche. Die gestrichelte Linie zeigt die Chance',
+            'Відносна частота = абсолютна частота : кількість експериментів. Пунктирна лінія показує ймовірність'],
+        [' (Rot ist das halbe Rad, Blau ein Drittel, Grün ein Sechstel)', ' (червона частина — половина колеса, синя — третина, зелена — шоста частина)'],
+        ['. Je mehr Versuche, desto näher kommen die Säulen meistens heran.', '. Чим більше експериментів, тим ближче до неї зазвичай підходять стовпчики.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -288,6 +299,9 @@ window.BuchUK && BuchUK.add('gy6', {
             ({ 'Dreiecksprisma': 'трикутної призми', 'Quader': 'прямокутного паралелепіпеда', 'Trapezprisma': 'призми з трапецією', 'Sechseckprisma': 'шестикутної призми' })[k] +
             ': дві основи й бічна поверхня з прямокутників'],
         [/(<text class="g-area"[^>]*>)([GM])(<\/text>)/g, (m, a, l, b) => a + 'S<tspan font-size="65%" dy="4">' + (l === 'G' ? 'осн' : 'біч') + '</tspan>' + b],
+        // zufall6: the die (a rule: "Würfel" is also the cube of other books), the number of trials
+        [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(<\/button><button type="button" data-v="rad">)/g, '$1Кубик$2'],
+        [/>(\d+) Versuche</g, (m, n) => '>' + n + ' ' + BuchUK.plural(n, 'експеримент', 'експерименти', 'експериментів') + '<'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
