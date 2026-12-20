@@ -38,6 +38,9 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
         // book uk-21 mathegy12-uk:
+        // titelbildgy12 (start page)
+        ['Titelbild: eine Fläche unter einer Kurve mit Trapezen, ein Histogramm mit rotem Ablehnungsbereich, eine Gerade durch eine Ebene mit ihrem Schnittwinkel und dem Normalenvektor',
+            'Обкладинка: площа під кривою з трапеціями, гістограма з червоною критичною областю, пряма, що перетинає площину, з кутом між ними та вектором нормалі'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
