@@ -26,6 +26,8 @@ window.BuchUK && BuchUK.add('gy11', {
         '(2,2) · (2,2)': '(2 × 2) · (2 × 2)', '(2,3) · (3,1)': '(2 × 3) · (3 × 1)', '(2,3) · (3,2)': '(2 × 3) · (3 × 2)', '(3,3) · (3,1)': '(3 × 3) · (3 × 1)',
         'Eine Figur wird mit einer Drehmatrix um den Ursprung gedreht': 'Фігуру повертають навколо початку координат матрицею повороту',
         'Drehwinkel $\\varphi$': 'Кут повороту $\\varphi$',
+        // newton (wb2): Newton-Verfahren = метод Ньютона, Startwert = початкове значення
+        'Nächster Schritt': 'Наступний крок', '5 Schritte': '5 кроків', 'Die Folge läuft weg: anderer Startwert.': 'Послідовність «тікає»: вибери інше початкове значення.',
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -49,6 +51,12 @@ window.BuchUK && BuchUK.add('gy11', {
         [' Das Kommutativgesetz gilt für Matrizen im Allgemeinen nicht.', ' Переставний закон для матриць загалом не виконується.'],
         // drehmatrix (lb2)
         ['$ · Gedreht wird um den Ursprung gegen den Uhrzeigersinn.', '$ · Поворот навколо початку координат — проти годинникової стрілки.'],
+        // newton (wb2)
+        ['Newton-Verfahren: Tangenten führen zur Nullstelle', 'Метод Ньютона: дотичні ведуть до нуля функції'],
+        ["$ und $f'(x) = ", "$ і $f'(x) = "],
+        ["$. Iteration: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.",
+            "$. Ітерація: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Початкове значення пересувай білою точкою на осі $x$."],
+        ['Die Folge läuft weg: anderer Startwert.', 'Послідовність «тікає»: вибери інше початкове значення.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -67,6 +75,9 @@ window.BuchUK && BuchUK.add('gy11', {
         [/<p style="margin:0">Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g,
             (m, i, p, j, q) => '<p style="margin:0">Рядок ' + i + ' матриці $' + p + '$, помножений на стовпець ' + j + ' матриці $' + q + '$: '],
         [/\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, (m, a, b) => '$ має розмір $' + a + ' \\times ' + b + '$, тобто це щось зовсім інше.'],
+        // newton (wb2): "Bei $x_{3}$ ist $f'(x) = 0$: …"
+        [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab\./g,
+            (m, n) => "При $x_{" + n + "}$ маємо $f'(x) = 0$: дотична горизонтальна, метод зупиняється."],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
