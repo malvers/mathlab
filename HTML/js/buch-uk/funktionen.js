@@ -47,6 +47,16 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
+        // wachstum (lb1-1): the presets, the sliders and the plot
+        'Sparen': 'Заощадження', 'Kernzerfall': 'Радіоактивний розпад', 'Eigene Werte': 'Власні значення',
+        'Lineares und exponentielles Wachstum': 'Лінійне й експоненціальне зростання', 'Startwert $a$': 'Початкове значення $a$',
+        'linear: Änderung $m$ pro Schritt': 'лінійна: зміна $m$ за крок', 'exponentiell: Faktor $q$': 'показникова: множник $q$', 'Zeitraum': 'Проміжок часу',
+        // regression (lb1-1): the four data sets, axes and messages ('Jahr' as in trigonometrie)
+        'Kerze': 'Свічка', 'Brenndauer in h': 'Час горіння, год', 'Länge in cm': 'Довжина, см', 'Bremsweg': 'Гальмівний шлях',
+        'Tempo in km/h': 'Швидкість, км/год', 'Bremsweg in m': 'Гальмівний шлях, м', 'Abkühlen': 'Охолодження', 'Zeit in min': 'Час, хв',
+        'ΔT in °C': 'ΔT, °C', 'Weltbevölkerung': 'Населення світу', 'Jahr': 'Рік', 'Mrd. Menschen': 'Млрд людей', 'Messreihe': 'Ряд вимірювань',
+        'Messpunkte und Regressionskurve': 'Точки вимірювань і крива регресії', 'Messpunkte lassen sich verschieben': 'Точки вимірювань можна пересувати',
+        'Für ein exponentielles Modell müssen die Werte positiv sein.': 'Для показникової моделі всі значення мають бути додатними.',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -90,6 +100,18 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
+        // wachstum: the two sentences under the plot (the endings with the time unit are rules)
+        ['einfache Zinsen (30 € pro Jahr)', 'прості відсотки (30 € на рік)'], ['Zinseszins (3 % pro Jahr)', 'складні відсотки (3 % на рік)'],
+        ['linear: jeden Tag 6,25 Prozentpunkte weniger', 'лінійно: щодня на 6,25 відсоткового пункту менше'],
+        ['Jod-131: Halbwertszeit 8 Tage', 'йод-131: період напіврозпаду 8 днів'],
+        [' — in jedem Schritt geht <b>gleich viel</b> weg', ' — на кожному кроці віднімається <b>та сама величина</b>'],
+        [' — in jedem Schritt kommt <b>gleich viel</b> hinzu.', ' — на кожному кроці додається <b>та сама величина</b>.'],
+        [' — in jedem Schritt wird mit <b>demselben Faktor</b> multipliziert', ' — на кожному кроці множимо на <b>той самий множник</b>'],
+        // regression: the result lines
+        ['Regressionsfunktion: $', 'Функція регресії: $'], [' &nbsp;mit $x$ = Jahre seit 1950', ' &nbsp;де $x$ — кількість років від 1950'],
+        ['Bestimmtheitsmaß $R^2 = ', 'Коефіцієнт детермінації $R^2 = '], ['(passt sehr gut)', '(дуже добре підходить)'], ['(passt gut)', '(добре підходить)'],
+        ['(passt mäßig)', '(підходить посередньо)'], ['Wann ist die Kerze abgebrannt?', 'Коли свічка згорить?'], ['Bremsweg bei 150 km/h?', 'Гальмівний шлях при 150 км/год?'],
+        ['Temperaturunterschied nach 45 min?', 'Різниця температур через 45 хв?'], ['Prognose für 2050?', 'Прогноз на 2050 рік?'], [' Das Modell sagt: $f(', ' Модель дає: $f('],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -122,6 +144,15 @@ window.BuchUK && BuchUK.add('funktionen', {
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
+        // wachstum: the time unit of the presets (Jahre, Tage, Schritte) with the Ukrainian plural, in the slider and in both sentences;
+        // the labels of the preset "Eigene Werte" in their coloured spans
+        [/^(\d+) (Jahre|Tage|Schritte)$/, (m, n, u) => n + ' ' + BuchUK.plural(n, ...({ Jahre: ['рік', 'роки', 'років'], Tage: ['день', 'дні', 'днів'], Schritte: ['крок', 'кроки', 'кроків'] })[u])],
+        [/\. Nach \$([^$]*)\$ (Jahre|Tage|Schritte)n wäre alles verbraucht\./g, (m, x, u) => '. Через $' + x + '$ ' +
+            BuchUK.plural(x.replace('{,}', ','), ...({ Jahre: ['рік', 'роки', 'років', 'року'], Tage: ['день', 'дні', 'днів', 'дня'], Schritte: ['крок', 'кроки', 'кроків', 'кроку'] })[u]).replace(/[аеєиіїоуюя]$/, '$& в').replace(/[^в]$/, '$& у') + 'се було б вичерпано.'],
+        [/, das sind ([+−])([\d,]+) % pro Schritt\. (Verdopplungszeit|Halbwertszeit): \$([^$]*)\$ (Jahre|Tage|Schritte)\./g, (m, s, p, w, x, u) => ', тобто ' + s + p + ' % за крок. ' +
+            (w === 'Verdopplungszeit' ? 'Час подвоєння' : 'Період напіврозпаду') + ': $' + x + '$ ' +
+            BuchUK.plural(x.replace('{,}', ','), ...({ Jahre: ['рік', 'роки', 'років', 'року'], Tage: ['день', 'дні', 'днів', 'дня'], Schritte: ['крок', 'кроки', 'кроків', 'кроку'] })[u]) + '.'],
+        [/>linear:<\/span>/g, '>лінійна модель:</span>'], [/>exponentiell:<\/span>/g, '>показникова модель:</span>'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
