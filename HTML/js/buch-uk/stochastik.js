@@ -63,6 +63,11 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // unabhaengig, vierfeld-trainer (lb4-1): stochastisch unabhängig = незалежні, unvereinbar = несумісні, Vierfeldertafel = таблиця 2 × 2
+        'Unabhängig machen': 'Зробити незалежними', 'Unvereinbar machen': 'Зробити несумісними',
+        'Anzahlen': 'Кількості', 'Wahrscheinlichkeiten': 'Ймовірності', 'Neue Tafel': 'Нова таблиця', 'Darstellung': 'Подання',
+        'A und B': 'A і B', 'A und nicht B': 'A і не B', 'nicht A und B': 'не A і B', 'nicht A und nicht B': 'не A і не B',
+        'A gesamt': 'A разом', 'nicht A gesamt': 'не A разом', 'B gesamt': 'B разом', 'nicht B gesamt': 'не B разом', 'gesamt': 'Разом',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -124,6 +129,16 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // unabhaengig (lb4-1): the aria label of the square (an SVG attribute: a phrase, uk-8)
+        ['Einheitsquadrat: Anteil von A in B und in nicht B', 'Одиничний квадрат: частка A в B і в не-B'], ['$ und $P(A \\cap B) = ', '$ і $P(A \\cap B) = '],
+        ['<b>Unabhängig:</b> Ob $B$ eintritt oder nicht, der Anteil von $A$ bleibt gleich. Im Quadrat liegt die Grenze in beiden Spalten auf gleicher Höhe.',
+            '<b>Незалежні:</b> настає $B$ чи ні, частка $A$ лишається тією самою. У квадраті межа в обох стовпцях на однаковій висоті.'],
+        ['<b>Unvereinbar</b> ($A \\cap B = \\emptyset$) und damit <b>abhängig</b>: Wenn $B$ eintritt, kann $A$ nicht mehr eintreten.',
+            '<b>Несумісні</b> ($A \\cap B = \\emptyset$), а отже, <b>залежні</b>: якщо настає $B$, то $A$ вже не може настати.'],
+        ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach oben.', '<b>Залежні:</b> $B$ збільшує ймовірність $A$.'],
+        ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach unten.', '<b>Залежні:</b> $B$ зменшує ймовірність $A$.'],
+        // vierfeld-trainer (lb4-1)
+        [' alles richtig', ' усе правильно'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -178,6 +193,8 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:
+        // vierfeld-trainer (lb4-1): "3 von 5 richtig" → "правильно 3 з 5"
+        [/ (\d+) von (\d+) richtig$/, ' правильно $1 з $2'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
