@@ -34,6 +34,23 @@ window.BuchUK && BuchUK.add('gy7', {
         'Ein Kreisdiagramm passt hier nicht: Es zeigt Anteile an einem Ganzen. Die Höhen der einzelnen Wochen ergeben zusammen kein sinnvolles Ganzes.':
             'Кругова діаграма тут не підходить: вона показує частки одного цілого. Висоти за окремі тижні разом не утворюють змістовного цілого.',
         'Das Liniendiagramm passt: Es zeigt, wie sich ein Wert im Lauf der Zeit verändert.': 'Лінійна діаграма підходить: вона показує, як величина змінюється з часом.',
+        // zahlengerade7 (Zahlengerade = координатна пряма, Betrag = модуль, Gegenzahl = протилежне число)
+        'Gegenzahlen': 'Протилежні числа', 'Addieren': 'Додавання', 'Subtrahieren': 'Віднімання', 'Rechenart': 'Дія',
+        'erste Zahl $a$': 'перше число $a$', 'zweite Zahl $b$': 'друге число $b$',
+        'Zieh die Punkte $a$ und $b$ auf der Zahlengeraden. Sie rasten in halben Schritten ein.': 'Перетягуй точки $a$ і $b$ на координатній прямій. Вони зупиняються з кроком $\\tfrac12$.',
+        'Zahlengerade mit rationalen Zahlen': 'Координатна пряма з раціональними числами', 'Rechnen als Bewegung auf der Zahlengeraden': 'Обчислення як рух по координатній прямій',
+        'Betrag:': 'Модуль:', ', der Abstand von der Null · Gegenzahl:': ', відстань від нуля · протилежне число:', ', gespiegelt an der Null': ', симетричне відносно нуля',
+        'Eine positive Zahl addieren: nach rechts. Eine negative Zahl addieren: nach links.': 'Додати додатне число — рух праворуч. Додати від’ємне число — рух ліворуч.',
+        'Start': 'Початок',
+        // zahlbereiche7 (ℕ with 0 as in the German school, ℚ⁺ = дробові числа, as uk-2)
+        'Wohin gehört die Zahl?': 'Куди належить число?', 'Nächste Zahl': 'Наступне число', 'DIE ZAHL': 'ЧИСЛО',
+        '$\\mathbb{Z}$, aber nicht $\\mathbb{N}$': '$\\mathbb{Z}$, але не $\\mathbb{N}$', '$\\mathbb{Q}^+$, aber nicht $\\mathbb{N}$': '$\\mathbb{Q}^+$, але не $\\mathbb{N}$',
+        'nur $\\mathbb{Q}$': 'лише $\\mathbb{Q}$', 'Nur das Bild': 'Лише рисунок', 'Teilmengen': 'Підмножини', 'Schnittmenge': 'Переріз', 'Vereinigung': 'Об’єднання', 'Mengen': 'Множини',
+        'rationale Zahlen': 'раціональні числа', 'ganze Zahlen': 'цілі числа', 'gebrochene Zahlen': 'дробові числа', 'natürliche': 'натуральні',
+        'Mengendiagramm: natürliche, ganze, gebrochene und rationale Zahlen': 'Діаграма множин: натуральні, цілі, дробові й раціональні числа',
+        'In welchen Teil des Bildes gehört sie? Tippe auf einen Knopf oder ins Bild.': 'До якої частини рисунка воно належить? Торкнися кнопки або рисунка.',
+        'Die <b>ganzen</b> Zahlen $\\mathbb{Z}$ und die <b>gebrochenen</b> Zahlen $\\mathbb{Q}^+$ überlappen sich. Im Überlapp liegen die <b>natürlichen</b> Zahlen $\\mathbb{N}$. Alles zusammen liegt in den <b>rationalen</b> Zahlen $\\mathbb{Q}$.':
+            '<b>Цілі</b> числа $\\mathbb{Z}$ і <b>дробові</b> числа $\\mathbb{Q}^+$ перекриваються. У спільній частині лежать <b>натуральні</b> числа $\\mathbb{N}$. Усе разом лежить у множині <b>раціональних</b> чисел $\\mathbb{Q}$.',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -43,6 +60,24 @@ window.BuchUK && BuchUK.add('gy7', {
         // book uk-3 mathe7-uk:
         // prozent7: the check and the way back
         ['Probe: $', 'Перевірка: $'], ['Zurückrechnen auf den Grundwert: $', 'Назад до цілого: $'],
+        // zahlengerade7: order, distance, and adding as a move
+        ['b$, denn $', 'b$, бо $'], [' liegt weiter <b>links</b>.', ' лежить <b>лівіше</b>.'], ['Abstand von $a$ und $b$: $', 'Відстань між $a$ і $b$: $'],
+        ['Start bei $', 'Початок у точці $'], ['$, dann $', '$, потім на $'], ['nach <b>rechts</b>', '<b>праворуч</b>'], ['nach <b>links</b>', '<b>ліворуч</b>'],
+        ['$ gar nicht.', '$ — тобто залишаємося на місці.'],
+        ['Eine Zahl subtrahieren heißt ihre <b>Gegenzahl addieren</b>. ', 'Відняти число — це <b>додати протилежне до нього число</b>. '],
+        ['Minus mal minus: Wer $', 'Мінус на мінус: хто віднімає $'], ['$ abzieht, geht nach rechts.', '$, той рухається праворуч.'],
+        // zahlbereiche7: why a number belongs to its set, the hint and the set operations
+        ['<b>Richtig!</b> $', '<b>Правильно!</b> $'], ['eine natürliche Zahl', 'натуральне число'], [', also natürlich', ', отже, натуральне'],
+        ['der Betrag von $-4$ ist $4$', 'модуль числа $-4$ дорівнює $4$'], ['ganz und negativ', 'ціле й від’ємне'], ['ein Bruch ohne Minuszeichen', 'дріб без знака «мінус»'],
+        ['zwischen 2 und 3, nicht ganz', 'між 2 і 3, не ціле'], ['negativ und nicht ganz', 'від’ємне й не ціле'],
+        ['Noch nicht. Tipp: ', 'Ще ні. Підказка: '], ['Hat die Zahl ein Minuszeichen, wenn du sie ausrechnest?', 'Чи має число знак «мінус», якщо його обчислити?'],
+        ['Rechne die Zahl zuerst aus. Ist sie ganz?', 'Спочатку обчисли число. Воно ціле?'],
+        ['<b>Teilmenge:</b> $\\mathbb{N} \\subset \\mathbb{Z}$, $\\mathbb{N} \\subset \\mathbb{Q}^+$, $\\mathbb{Z} \\subset \\mathbb{Q}$ und $\\mathbb{Q}^+ \\subset \\mathbb{Q}$. Jede natürliche Zahl ist auch eine ganze Zahl, aber nicht umgekehrt: $-3 \\in \\mathbb{Z}$, aber $-3 \\notin \\mathbb{N}$.',
+            '<b>Підмножина:</b> $\\mathbb{N} \\subset \\mathbb{Z}$, $\\mathbb{N} \\subset \\mathbb{Q}^+$, $\\mathbb{Z} \\subset \\mathbb{Q}$ і $\\mathbb{Q}^+ \\subset \\mathbb{Q}$. Кожне натуральне число є також цілим, але не навпаки: $-3 \\in \\mathbb{Z}$, але $-3 \\notin \\mathbb{N}$.'],
+        ['<b>Schnittmenge:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Das sind die Zahlen, die in beiden Mengen liegen: ganz <b>und</b> ohne Minuszeichen.',
+            '<b>Переріз:</b> $\\mathbb{Z} \\cap \\mathbb{Q}^+ = \\mathbb{N}$. Це числа, які лежать в обох множинах: цілі <b>й</b> без знака «мінус».'],
+        ['<b>Vereinigungsmenge:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ enthält alle Zahlen, die in mindestens einer der beiden Mengen liegen. Das ist noch nicht ganz $\\mathbb{Q}$: $-\\tfrac12$ liegt in keiner von beiden.',
+            '<b>Об’єднання:</b> $\\mathbb{Z} \\cup \\mathbb{Q}^+$ містить усі числа, які лежать хоча б в одній із двох множин. Це ще не вся множина $\\mathbb{Q}$: $-\\tfrac12$ не лежить у жодній із них.'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -69,6 +104,8 @@ window.BuchUK && BuchUK.add('gy7', {
         [/Zusammen: (\d+) (Antworten|Stimmen) = 100 % = 360°\. Im Kreisdiagramm gehören zu 1 % genau 3,6°\./g, (m, n, u) => 'Разом: ' + n + ' ' +
             (u === 'Antworten' ? BuchUK.plural(n, 'відповідь', 'відповіді', 'відповідей') : BuchUK.plural(n, 'голос', 'голоси', 'голосів')) +
             ' = 100 % = 360°. На круговій діаграмі 1 % відповідає рівно 3,6°.'],
+        // zahlbereiche7: "Richtig: 3 von 5"
+        [/Richtig: (\d+) von (\d+)/g, 'Правильно: $1 із $2'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
