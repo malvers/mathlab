@@ -21,10 +21,23 @@ window.BuchUK && BuchUK.add('os10', {
         'Rentenversicherung': 'Пенсійне страхування', 'Krankenversicherung': 'Медичне страхування', 'Pflegeversicherung': 'Страхування на випадок догляду',
         'Arbeitslosen\u00adversicherung': 'Страхування на випадок безробіття',
         // book uk-6 mathe10-uk:
+        // lohnos10 (lb4-1): the German payslip, Lohnsteuer = податок на заробітну плату, Sozialabgaben = соціальні внески, Arbeitgeberanteil = частка роботодавця
+        'Bruttolohn im Monat': 'Зарплата брутто на місяць', 'Lohnsteuer (angenommen)': 'Податок на зарплату (припущення)',
+        'Posten': 'Стаття', 'Prozentsatz': 'Ставка', 'Betrag im Monat': 'Сума на місяць', 'Lohnsteuer': 'Податок на зарплату', 'Nettolohn': 'Зарплата нетто',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os10/*)
         // book uk-6 mathe10-uk:
+        // lohnos10: the bar (svg label), the legend under it and the summary
+        ['Bruttolohn aufgeteilt in Netto, Lohnsteuer und Sozialabgaben, rechts der gestrichelten Linie der Anteil des Arbeitgebers',
+            'Зарплата брутто, поділена на нетто, податок і соціальні внески; праворуч від штрихової лінії — частка роботодавця'],
+        ['gestrichelt: Ende des Bruttolohns ', 'штрихова лінія: кінець зарплати брутто '],
+        ['Alle Sätze sind angenommen und vereinfacht. Abzüge zusammen ', 'Усі ставки припущені й спрощені. Відрахування разом: '], [' €, das sind ', ' €, це '],
+        [' % des Bruttolohns. ', ' % зарплати брутто. '],
+        ['Der Betrieb zahlt die Sozialabgaben noch einmal als Arbeitgeberanteil: Die Stelle kostet ihn ', 'Підприємство ще раз сплачує соціальні внески як частку роботодавця: це робоче місце коштує йому '],
+        [' € im Monat.', ' € на місяць.'],
+        // the legend pieces (whole labels and sentences above match first)
+        ['Netto', 'Нетто'], ['Lohnsteuer', 'Податок на зарплату'], ['Sozialabgaben', 'Соціальні внески'], ['Arbeitgeberanteil', 'Частка роботодавця'],
         // titelbildos10 (the start page; a phrase, because the label sits inside the svg string)
         ['Titelbild: ein Dreieck mit den Winkeln α, β und γ, eine Sinuskurve, eine Exponentialkurve, ein Kegelstumpf und ein Würfel',
             'Обкладинка: трикутник із кутами α, β і γ, синусоїда, графік показникової функції, зрізаний конус і гральний кубик'],
