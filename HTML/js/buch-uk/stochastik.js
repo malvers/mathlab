@@ -40,6 +40,10 @@ window.BuchUK && BuchUK.add('stochastik', {
         // venn (Vereinigung = об’єднання, Durchschnitt = переріз, unvereinbar = несумісні; the events of VOPS / VPRE are uk-4 phrases)
         'Vorlage': 'Шаблон', 'Ereignis bearbeiten': 'Яку подію змінювати', '$A$ bearbeiten': 'Змінювати $A$', '$B$ bearbeiten': 'Змінювати $B$',
         'Verknüpfung': 'Дія', 'Verknüpfung:': 'Дія:', 'unvereinbar': 'несумісні',
+        // urne (Urne = урна, Zug = вибір as uk-4; Variation / Permutation / Kombination = розміщення / перестановка / комбінація; the examples are rules)
+        'Kugeln $n$': 'Кульки $n$', 'Ziehungen $k$': 'Вибори $k$', 'n kleiner': 'зменшити n', 'n größer': 'збільшити n', 'k kleiner': 'зменшити k',
+        'k größer': 'збільшити k', 'mit Reihenfolge': 'з урахуванням порядку', 'ohne Reihenfolge': 'без урахування порядку', 'Reihenfolge': 'Порядок',
+        'Zurücklegen': 'Повернення', 'Einmal ziehen': 'Витягнути один раз', 'URNE': 'УРНА',
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -79,6 +83,15 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['Die Zahlen, die in beiden Ereignissen liegen.', 'Числа, які належать до обох подій.'],
         ['$A \\cap B = \\emptyset$: Die Ereignisse sind <b>unvereinbar</b>, sie können nicht zusammen eintreten.', '$A \\cap B = \\emptyset$: події <b>несумісні</b>, вони не можуть відбутися разом.'],
         ['Regel von de Morgan: $', 'Закон де Моргана: $'], ['$. Wähle die andere Seite und vergleiche: Es ist dieselbe Menge.', '$. Вибери другу частину й порівняй: це та сама множина.'],
+        // urne
+        ['Variation mit Wiederholung', 'Розміщення з повтореннями'], ['Permutation (alle Kugeln, mit Reihenfolge)', 'Перестановка (усі кульки, з урахуванням порядку)'],
+        ['Variation ohne Wiederholung', 'Розміщення без повторень'], ['Kombination ohne Wiederholung', 'Комбінація без повторень'],
+        ['Kombination mit Wiederholung', 'Комбінація з повтореннями'], ['</b> · Beispiel: ', '</b> · приклад: '],
+        ['Gezogen: <b>', 'Витягнуто: <b>'], ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', 'Результати як упорядковані набори $(\\ldots)$: порядок важливий.'],
+        ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', 'Результати як множини $\\{\\ldots\\}$: порядок не важливий.'],
+        [' Genau dafür gibt es die Formel.', ' Саме для цього й існує формула.'],
+        // baum-hero (an aria label: only as a phrase)
+        ['Baumdiagramm: zwei Kugeln ohne Zurücklegen', 'Дерево ймовірностей: дві кульки без повернення'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
@@ -107,6 +120,15 @@ window.BuchUK && BuchUK.add('stochastik', {
         [/(margin-right:10px">)([RB]{2})</g, (m, a, k) => a + k.replace(/[RB]/g, l => (l === 'R' ? 'Ч' : 'С')) + '<'],
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // urne: the examples with their numbers (Ukrainian plural), the count with C_n^k instead of \binom (notatsiia.md; only in this widget's line),
+        // the German thousands dot of toLocaleString('de-DE') as a narrow space
+        [/ein Zahlenschloss mit (\d+) Rädern zu je (\d+) Ziffern/g, (m, k, n) => 'кодовий замок із ' + k + ' ' + BuchUK.plural(k, 'диском', 'дисками', 'дисками') + ' по ' + n + ' ' + BuchUK.plural(n, 'цифрі', 'цифри', 'цифр')],
+        [/(\d+) Personen stellen sich in eine Reihe/g, (m, n) => n + ' ' + BuchUK.plural(n, 'людина стає', 'людини стають', 'людей стають') + ' в ряд'],
+        [/ein Siegerpodest: (\d+) von (\d+) Startern auf die Plätze 1 bis (\d+)/g, (m, k, n, p) => 'п’єдестал пошани: ' + k + ' з ' + n + ' учасників на місця від 1 до ' + p],
+        [/Lotto: (\d+) aus (\d+) Zahlen, die Reihenfolge der Ziehung zählt nicht/g, (m, k, n) => 'лото: ' + k + ' з ' + n + ' чисел, порядок витягування не важливий'],
+        [/(\d+) Kugeln Eis aus (\d+) Sorten, eine Sorte darf mehrfach vorkommen/g, (m, k, n) => k + ' ' + BuchUK.plural(k, 'кулька', 'кульки', 'кульок') + ' морозива з ' + n + ' сортів, сорт може повторюватися'],
+        [/Anzahl der Möglichkeiten: <span class="b-res">\$([^$]*)\$/g, (m, t) => 'Кількість можливостей: <span class="b-res">$' + t.replace(/\\binom\{([^{}]+)\}\{([^{}]+)\}/g, (b, n, k) => 'C_{' + n + '}^{' + k + '}') + '$'],
+        [/(\d{1,3}(?:\.\d{3})*) Möglichkeiten sind zu viele zum Auflisten\./g, (m, n) => n.replace(/\./g, '\u202f') + ' можливостей — забагато, щоб перелічити.'],
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:

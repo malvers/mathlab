@@ -69,6 +69,8 @@ window.BuchUK && BuchUK.add('gy8', {
         // binomformeln8 (binomische Formeln = формули скороченого множення: квадрат суми, квадрат різниці, різниця квадратів)
         '1. Formel': 'Формула 1', '2. Formel': 'Формула 2', '3. Formel': 'Формула 3', 'Binomische Formel': 'Формула скороченого множення',
         'Länge $a$': 'Довжина $a$', 'Länge $b$': 'Довжина $b$',
+        // ziffern8 (coin: Wappen = герб Г, Zahl = число Ч; "Würfel" is the die here; the sentences with numbers are rules below)
+        'als Münze': 'як монету', 'als Würfel': 'як кубик', 'Lesart': 'Як читати', 'Neue Tabelle': 'Нова таблиця',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
@@ -142,6 +144,8 @@ window.BuchUK && BuchUK.add('gy8', {
             'Від квадрата $a^2$ ти забираєш дві червоні смуги $ab$. Зелений кутовий квадрат $b^2$ є в обох смугах, тож його забрано двічі. Один раз його треба повернути: $+\\,b^2$.'],
         ['Aus dem Quadrat $a^2$ wird die Ecke $b^2$ herausgeschnitten. Das blaue Stück wird gedreht und rechts angelegt: Es entsteht ein Rechteck mit den Seiten $a + b$ und $a - b$.',
             'Із квадрата $a^2$ вирізають кут $b^2$. Блакитну частину повертають і прикладають праворуч: виходить прямокутник зі сторонами $a + b$ і $a - b$.'],
+        // ziffern8
+        ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', 'Парна цифра (0, 2, 4, 6, 8) — герб, непарна — число. Кожна цифра — одне підкидання монети.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
@@ -261,5 +265,11 @@ window.BuchUK && BuchUK.add('gy8', {
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
+        // ziffern8: the coin count, the dice and the table of the dice reading (absolut / relativ tied to the row, gy6 is not loaded)
+        [/Wappen: \$(\d+)\$ · Zahl: \$(\d+)\$ · relative Häufigkeit von Wappen: \$/g, (m, a, b) => 'Герб: $' + a + '$ · число: $' + b + '$ · відносна частота герба: $'],
+        [/Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen \(grau\)\. So entstehen (\d+) Würfe\./g,
+            (m, n) => 'Цифри від 1 до 6 — це кількість очок, 0, 7, 8 і 9 пропускаємо (сірі). Так виходить ' + n + ' ' + BuchUK.plural(n, 'кидок', 'кидки', 'кидків') + '.'],
+        [/(<table class="b-table g-tab"><tr><th>)Augenzahl(?=<\/th>)/g, '$1Кількість очок'], [/<tr><td>absolut<\/td>/g, '<tr><td>абсолютна частота</td>'],
+        [/<tr><td>relativ<\/td>/g, '<tr><td>відносна частота</td>'],
     ]
 });
