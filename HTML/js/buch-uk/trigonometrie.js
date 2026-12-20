@@ -42,6 +42,17 @@ window.BuchUK && BuchUK.add('trigonometrie', {
         'Schrägbild einer quadratischen Pyramide mit einem rechtwinkligen Dreieck': 'Об’ємний рисунок правильної чотирикутної піраміди з прямокутним трикутником',
         'Schrägbild eines Kegels mit einem rechtwinkligen Dreieck': 'Об’ємний рисунок конуса з прямокутним трикутником',
         // book uk-6 mathe10-uk:
+        // sinussatz, kosinussatz: the circumradius stays r as the widget draws it
+        'Höhe $h_c$': 'Висота $h_c$', 'Umkreis': 'Описане коло', 'Hilfslinie': 'Допоміжна лінія', 'Dreieck mit verschiebbaren Ecken': 'Трикутник із рухомими вершинами',
+        'Dreieck mit Quadraten über den drei Seiten': 'Трикутник із квадратами на трьох сторонах',
+        // dreieckloeser ('Gegeben' = 'Дано' as gy6 / os9); the step tags as text and in capitals
+        'Gegeben': 'Дано', 'Das berechnete Dreieck': 'Обчислений трикутник',
+        'Kosinussatz': 'Теорема косинусів', 'Sinussatz': 'Теорема синусів', 'Winkelsumme': 'Сума кутів',
+        'KOSINUSSATZ': 'ТЕОРЕМА КОСИНУСІВ', 'SINUSSATZ': 'ТЕОРЕМА СИНУСІВ', 'WINKELSUMME': 'СУМА КУТІВ',
+        'Kein Dreieck: Jede Seite muss kürzer sein als die beiden anderen zusammen (Dreiecksungleichung).':
+            'Трикутника не існує: кожна сторона має бути меншою за суму двох інших (нерівність трикутника).',
+        // dreiecksflaeche
+        'eingeschlossener Winkel $\\gamma$': 'Кут між ними $\\gamma$', 'Dreieck aus zwei Seiten und dem eingeschlossenen Winkel': 'Трикутник за двома сторонами й кутом між ними',
         // book uk-12 mathegy10-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -62,6 +73,30 @@ window.BuchUK && BuchUK.add('trigonometrie', {
         ['$ · Öffnungswinkel $2\\delta', '$ · кут розхилу $2\\delta'], ['$ · Mantel $M = \\pi r s', '$ · бічна поверхня $S_\\text{біч} = \\pi r s'],
         ['$ · Oberfläche $O = \\pi r^2 + \\pi r s', '$ · повна поверхня $S_\\text{повн} = \\pi r^2 + \\pi r s'],
         // book uk-6 mathe10-uk:
+        // sinussatz
+        ['Die Höhe aus zwei Richtungen: ', 'Висота двома способами: '], ['$ und $h_c = ', '$ і $h_c = '],
+        ['$. Gleichsetzen und teilen ergibt $\\tfrac{a}{\\sin\\alpha} = \\tfrac{b}{\\sin\\beta}$.', '$. Прирівнюємо й ділимо: $\\tfrac{a}{\\sin\\alpha} = \\tfrac{b}{\\sin\\beta}$.'],
+        ['Alle drei Quotienten sind so groß wie der <b>Durchmesser des Umkreises</b>: $2r = ', 'Усі три частки дорівнюють <b>діаметру описаного кола</b>: $2r = '],
+        // kosinussatz
+        ['$: Der Korrekturterm ist null, es bleibt der <b>Satz des Pythagoras</b> $c^2 = a^2 + b^2$.', '$: поправка дорівнює нулю, залишається <b>теорема Піфагора</b> $c^2 = a^2 + b^2$.'],
+        [', das Quadrat über $c$ ist <b>kleiner</b> als die beiden anderen zusammen.', ', квадрат на стороні $c$ <b>менший</b> за суму двох інших.'],
+        [', das Quadrat über $c$ ist <b>größer</b> als die beiden anderen zusammen.', ', квадрат на стороні $c$ <b>більший</b> за суму двох інших.'],
+        [' Zieh $C$, bis der Winkel genau $90^\\circ$ hat.', ' Потягни $C$, поки кут не стане рівно $90^\\circ$.'],
+        // dreieckloeser
+        ['Gegeben: ', 'Дано: '],
+        ['. Die Bezeichnungen sind die üblichen: $a$ liegt $A$ gegenüber, $\\alpha$ liegt bei $A$.', '. Позначення звичайні: сторона $a$ лежить навпроти вершини $A$, кут $\\alpha$ — при вершині $A$.'],
+        ['Kein Dreieck: Die beiden Winkel sind zusammen schon $', 'Трикутника не існує: сума двох кутів уже дорівнює $'], ['^\\circ$, für $\\gamma$ bleibt nichts übrig.', '^\\circ$, для $\\gamma$ нічого не залишається.'],
+        ['\\text{ zu groß, }', '\\text{ завеликий, }'],
+        [' > 1$ ist unmöglich: Die Seite $a$ ist zu kurz, sie erreicht die andere Schenkellinie gar nicht. <b>Kein Dreieck.</b>', ' > 1$ неможливо: сторона $a$ закоротка, вона взагалі не досягає другої сторони кута. <b>Трикутника не існує.</b>'],
+        ['<b>Zwei Dreiecke</b> passen zu den Angaben: Die Seite $a$ schneidet die Schenkellinie zweimal. Das ist der mehrdeutige Fall von SSW (der gegebene Winkel liegt der <b>kürzeren</b> Seite gegenüber).',
+            'Умову задовольняють <b>два трикутники</b>: сторона $a$ двічі перетинає другу сторону кута. Це неоднозначний випадок ССК (відомий кут лежить навпроти <b>меншої</b> сторони).'],
+        ['Genau <b>ein</b> Dreieck: Der Winkel liegt der <b>längeren</b> (oder gleich langen) Seite gegenüber, dann ist SSW eindeutig.',
+            'Рівно <b>один</b> трикутник: кут лежить навпроти <b>більшої</b> (або рівної) сторони, тоді ССК дає єдиний розв’язок.'],
+        ['Genau <b>ein</b> Dreieck: Hier berührt $a$ die Schenkellinie nur, das Dreieck ist rechtwinklig.', 'Рівно <b>один</b> трикутник: тут $a$ лише дотикається до другої сторони кута, трикутник прямокутний.'],
+        // dreiecksflaeche: the area S as in the chapter text (German A)
+        ['Höhe $h = ', 'Висота $h = '], ['<p style="margin:0">$A = \\tfrac12', '<p style="margin:0">$S = \\tfrac12'], ['$ Flächeneinheiten', '$ кв. од.'],
+        [' · Bei $90^\\circ$ ist die Fläche am größten.', ' · При $90^\\circ$ площа найбільша.'], [' · Derselbe Flächeninhalt bei $', ' · Така сама площа при $'],
+        ['^\\circ$, denn $', '^\\circ$, бо $'],
         // book uk-12 mathegy10-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
