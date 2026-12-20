@@ -148,6 +148,8 @@ window.BuchUK && BuchUK.add('gy6', {
         'Figur': 'Фігура',
         // prisma6: the switch Schrägbild / Netz (Netz = розгортка; a word of gy5.js on the pages of grade 6)
         'Netz': 'Розгортка',
+        // vierecke6: the nominative of the node "gleichschenkliges Trapez" (used by the sentence rule above, here as a whole label too)
+        'gleichschenklige Trapez': 'рівнобічна трапеція',
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     },

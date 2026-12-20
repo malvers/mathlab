@@ -15,6 +15,9 @@
 window.BuchUK && BuchUK.add('gy8', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
+        // the names of termbaum8 (TNAME): сума, різниця, добуток, частка, степінь and their parts (the sentences are rules of block uk-3)
+        'Differenz': 'Різниця', 'Produkt': 'Добуток', 'Quotient': 'Частка', 'Potenz': 'Степінь', 'Summanden': 'Доданки', 'Faktoren': 'Множники',
+        'Minuend und Subtrahend': 'Зменшуване й від’ємник', 'Dividend und Divisor': 'Ділене й дільник', 'Basis und Exponent': 'Основа й показник',
         // book uk-2 mathe6-uk:
         // rueckwaerts8 ('Neues Rätsel' is the gy5 word Нова загадка): міркування від кінця, обернені дії
         'Rückwärts: ein Schritt': 'Назад: один крок', 'Alle Schritte': 'Усі кроки', 'Startzahl': 'Початкове число', 'Richtig!': 'Правильно!',
