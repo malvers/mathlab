@@ -274,5 +274,8 @@ window.BuchUK && BuchUK.add('gy8', {
         // streckung8: "Bild" in the head of the table (the words "Original" and "Verhältnis" are already parked as whole labels when the rules run,
         // so the uk0 and uk-4 rules for the whole head no longer match on pages without a word for "Bild")
         [/<th>Bild<\/th>(?=<th>(?:Verhältnis|\u0003\d+\u0004)<\/th>)/g, '<th>Образ</th>'],
+        // gulliver8: the rows "Oberfläche", "Volumen" of its table (the os8 words are not loaded on GY pages), and k = 1 after the uk-4 sentence rule
+        [/<tr><td>Oberfläche<\/td>/g, '<tr><td>Площа поверхні</td>'], [/<tr><td>Volumen<\/td>/g, '<tr><td>Об’єм</td>'],
+        [/Усі довжини збільшуються в \$1\$ раз, кожна площа — у \$1\^2 = 1\$ раз, об’єм — у \$1\^3 = 1\$ раз\./g, 'При $$k = 1$$ довжини, площі й об’єм не змінюються.'],
     ]
 });
