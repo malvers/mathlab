@@ -33,6 +33,12 @@ window.BuchUK && BuchUK.add('analysis', {
         'Oben: f mit Tangente. Ziehe den Punkt P. Unten: Jede Tangentensteigung wird zu einem Punkt des Graphen von f′.':
             'Угорі: f із дотичною. Тягни точку P. Унизу: кожен кутовий коефіцієнт дотичної стає точкою графіка f′.',
         'Graph von f mit Tangente': 'Графік f із дотичною', 'Graph der Ableitung f Strich': 'Графік похідної f штрих',
+        // ableiten (lb1-3): ableiten = знайти похідну («Знайди похідну»), Potenzen = степені, Wurzeln = корені, Produkte = добутки
+        'Potenzen': 'Степені', 'Summen': 'Суми', 'Wurzeln und Brüche': 'Корені й дроби', 'eˣ und sin x': 'eˣ і sin x', 'Produkte': 'Добутки',
+        'Gemischt': 'Змішано', 'Aufgabenart': 'Тип вправи', 'z. B. 6x^2 - 2 oder cos x': 'напр. 6x^2 - 2 або cos x', 'Lösung': 'Розв’язання',
+        'Neue Aufgabe': 'Нове завдання',
+        // tangente (lb1-3): Normale = нормаль, Berührpunkt = точка дотику (the widget keeps m_t, m_n)
+        'Tangente und Normale an einen Graphen': 'Дотична й нормаль до графіка',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -62,6 +68,24 @@ window.BuchUK && BuchUK.add('analysis', {
         ['$ mit $h = ', '$ при $h = '], ['Sekantensteigung (Differenzenquotient): $', 'Кутовий коефіцієнт січної (різницеве відношення): $'],
         ['Tangentensteigung: $f', 'Кутовий коефіцієнт дотичної: $f'], ['· Für $h \\to 0$ wird aus der Sekante die Tangente.', '· При $h \\to 0$ січна стає дотичною.'],
         ['· Mach $h$ kleiner.', '· Зменш $h$.'], ['$ · Steigung in $P', '$ · кутовий коефіцієнт у точці $P'],
+        // ableiten (lb1-3): the tips of the derivative tasks (module helpers TASKS, whole sentences; Potenz-/Faktor-/Summen-/Produktregel =
+        // правило для степеня / сталого множника / суми / добутку)
+        ['Potenzregel $(x^n)\' = n\\,x^{n-1}$ und Faktorregel: Der Faktor bleibt stehen.', 'Правило для степеня $(x^n)\' = n\\,x^{n-1}$ і правило сталого множника: множник лишається.'],
+        ['Summenregel: Jeder Summand wird einzeln abgeleitet. Ein konstanter Summand fällt weg.', 'Правило суми: похідну кожного доданка знаходять окремо. Сталий доданок зникає.'],
+        ['$\\sqrt{x} = x^{\\frac12}$, also $(\\sqrt{x})\' = \\tfrac12 x^{-\\frac12} = \\dfrac{1}{2\\sqrt{x}}$.', '$\\sqrt{x} = x^{\\frac12}$, отже, $(\\sqrt{x})\' = \\tfrac12 x^{-\\frac12} = \\dfrac{1}{2\\sqrt{x}}$.'],
+        ['$\\tfrac{1}{x} = x^{-1}$, also $(x^{-1})\' = -x^{-2} = -\\dfrac{1}{x^2}$.', '$\\tfrac{1}{x} = x^{-1}$, отже, $(x^{-1})\' = -x^{-2} = -\\dfrac{1}{x^2}$.'],
+        ['Die Potenzregel gilt auch für rationale Exponenten: ', 'Правило для степеня справджується й для раціональних показників: '],
+        ['$\\tfrac{1}{x^2} = x^{-2}$, also $(x^{-2})\' = -2x^{-3}$.', '$\\tfrac{1}{x^2} = x^{-2}$, отже, $(x^{-2})\' = -2x^{-3}$.'],
+        ['$(\\mathrm{e}^x)\' = \\mathrm{e}^x$ und $(\\sin x)\' = \\cos x$.', '$(\\mathrm{e}^x)\' = \\mathrm{e}^x$ і $(\\sin x)\' = \\cos x$.'],
+        ['Summenregel; $\\mathrm{e}^x$ bleibt beim Ableiten $\\mathrm{e}^x$.', 'Правило суми; похідна $\\mathrm{e}^x$ дорівнює $\\mathrm{e}^x$.'],
+        ['$(\\sin x)\' = \\cos x$, und $(c \\cdot x)\' = c$.', '$(\\sin x)\' = \\cos x$, а $(c \\cdot x)\' = c$.'],
+        ['Produktregel $(u \\cdot v)\' = u\'v + uv\'$ mit ', 'Правило добутку $(u \\cdot v)\' = u\'v + uv\'$, де '], ['Produktregel mit $u = ', 'Правило добутку, де $u = '],
+        // ableiten (lb1-3): the widget
+        ['Leite ab: $f(x) = ', 'Знайди похідну: $f(x) = '], ['Das kann ich nicht lesen. Schreibe zum Beispiel ', 'Цього я не можу прочитати. Напиши, наприклад, '],
+        ['<b>Richtig!</b>', '<b>Правильно!</b>'], ['Noch nicht. Tipp: ', 'Ще ні. Підказка: '],
+        // tangente (lb1-3)
+        ['$ · Berührpunkt $P', '$ · точка дотику $P'], ['Tangente: $', 'Дотична: $'],
+        ['Normale (senkrecht zur Tangente, $m_n = -\\tfrac{1}{m_t}$): $', 'Нормаль (перпендикулярна до дотичної, $m_n = -\\tfrac{1}{m_t}$): $'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -79,6 +103,8 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-20 mathegy11-uk:
         // grenzwert (lb1-1): "$f(x) = …$ für $x \to 1$" → "$f(x) = …$ при $x \to 1$"
         [/(<p style="margin:0 0 8px">)(\$[^$]*\$) für (\$[^$]*\$)(<\/p>)/g, '$1$2 при $3$4'],
+        // ableiten (lb1-3): "· 3 von 5 gelöst" → "· розв’язано 3 з 5"
+        [/ · (\d+) von (\d+) gelöst/g, (m, a, b) => ' · розв’язано ' + a + ' з ' + b],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:

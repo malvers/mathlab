@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 · Розділ 1.3 · Правила диференціювання | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Похідна степеня, сталого множника й суми, eˣ, ln x і sin x, похідна добутку й складеної функції. Розділ 1.3 інтерактивного підручника Математика · Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.3 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.3 · ТЕМАТИЧНИЙ БЛОК 1 · ВЕРЕСЕНЬ · ЖОВТЕНЬ</p>
+            <h1>Правила диференціювання</h1>
+            <p class="b-hero-lead">Обчислювати кожну похідну через границю різницевого відношення було б виснажливо. На щастя, вистачає кількох <b>правил</b>: за допомогою правил для степеня, сталого множника й суми
+                ти за секунди знайдеш похідну будь-якої цілої раціональної функції, а за <b>правилом добутку</b> й <b>правилом для складеної функції</b> — і похідні складніших функцій. До них додаються три особливі
+                функції: $e^x$, що збігається зі своєю похідною, $\ln x$ і $\sin x$.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">ТРЕНАЖЕР</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(x)","x+1","sin(x)"]' data-labels='["eˣ","дотична","sin x"]' data-lat="[1.3,2.2,-2.4]" data-x="-3.5,2.5" data-y="-1.5,4.5" data-pts="[[0,1]]" data-h="240" data-aria="Показникова функція з дотичною в точці (0; 1) і функція синус"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>застосовувати <b>правила для степеня, сталого множника й суми</b>, зокрема для раціональних і від’ємних показників, і виводити одне з правил</li>
+                <li>знати похідні $e^x$, $\ln x$, $\sin x$ і $\cos x$</li>
+                <li>знаходити похідні добутків за <b>правилом добутку</b> і складених функцій за <b>правилом для складеної функції</b></li>
+                <li>складати рівняння дотичних і тлумачити похідні в прикладних задачах</li>
+                <li>отримати <b>перше уявлення</b> про операцію, обернену до диференціювання</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Як записати $\sqrt{x}$ у вигляді степеня?</p><div class="b-mc"><button>$x^2$</button><button>$x^{\frac{1}{2}}$</button><button>$x^{-2}$</button></div><div class="b-sol"><p>Корінь = показник $\tfrac{1}{2}$.</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Як записати $\dfrac{1}{x^3}$ у вигляді степеня?</p><div class="b-mc"><button>$x^3$</button><button>$-x^3$</button><button>$x^{-3}$</button></div><div class="b-sol"><p>Від’ємний показник.</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="f′(4) ="><p class="b-q-text">Відомо, що $(x^2)' = 2x$. Чому дорівнює кутовий коефіцієнт графіка $x^2$ при $x = 4$?</p><div class="b-sol"><p>8</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="Число"><p class="b-q-text">Чому дорівнює $e^0$?</p><div class="b-sol"><p>1</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ЗАКОНОМІРНОСТІ В ПОХІДНИХ</div>
+            <div class="b-text"><p>Із розділу 1.2 ви знаєте $(x^2)' = 2x$ і $(x^3)' = 3x^2$.</p>
+                <ul><li>Висловіть припущення щодо $(x^4)'$ і $(x^{10})'$. Перевірте за допомогою CAS.</li><li>Чи підходить ця закономірність і до $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ФУНКЦІЯ, ЩО ДОРІВНЮЄ СВОЇЙ ПОХІДНІЙ</div>
+            <div class="b-text"><p>Побудуйте за допомогою CAS графіки $2^x$, $3^x$ і знайдіть кутовий коефіцієнт цих графіків при $x = 0$.</p>
+                <ul><li>Для якої основи між 2 і 3 кутовий коефіцієнт у нулі дорівнює рівно 1?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЗУБЧАСТІ КОЛЕСА</div>
+            <div class="b-text"><p>Зубчасте колесо A обертається вдвічі швидше за B, а B — утричі швидше за C.</p>
+                <ul><li>У скільки разів A обертається швидше за C? Що це має спільного зі «складеними» функціями?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Правила для степеня, сталого множника й суми" data-toc-k="1" data-toc-short="1 Степені">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">БЕЗ КАЛЬКУЛЯТОРА · 4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Правила для степеня, сталого множника й суми</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Закономірність впадає в око: $(x^2)' = 2x$, $(x^3)' = 3x^2$, $(x^4)' = 4x^3$. Показник степеня переходить уперед як множник і зменшується на 1.
+                І $\tfrac{1}{x} = x^{-1}$ теж підходить: $-1 \cdot x^{-2} = -\tfrac{1}{x^2}$. Це <b>правило для степеня</b> справджується навіть для дробових показників, як-от $\sqrt{x} = x^{\frac{1}{2}}$.</p></div></div>
+            <div class="b-text"><p>Ще два правила безпосередньо випливають із теорем про границі: сталий множник лишається, а похідна суми дорівнює сумі похідних доданків.
+                <b>Виведення правила суми:</b> $\dfrac{(u + v)(x + h) - (u + v)(x)}{h} = \dfrac{u(x + h) - u(x)}{h} + \dfrac{v(x + h) - v(x)}{h} \to u'(x) + v'(x)$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПЕРШІ ПРАВИЛА ДИФЕРЕНЦІЮВАННЯ</div>
+                <div class="b-text">
+                    <p><b>Похідна степеня:</b> $(x^r)' = r \cdot x^{r - 1}$ для кожного раціонального числа $r$ · <b>Стала:</b> $(c)' = 0$</p>
+                    <p><b>Сталий множник:</b> $(c \cdot f)' = c \cdot f'$ · <b>Похідна суми:</b> $(u + v)' = u' + v'$</p>
+                    <p>Часто трапляються: $\left(\sqrt{x}\right)' = \dfrac{1}{2\sqrt{x}}$ · $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$ · $\left(\dfrac{1}{x^2}\right)' = -\dfrac{2}{x^3}$</p>
+                    <p><b>Похідні вищих порядків:</b> $f''$ — похідна від $f'$, $f'''$ — похідна від $f''$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Спочатку перетвори:</b> $\dfrac{x^2 + 4}{x} = x + 4x^{-1}$ і $x^2(x + 1) = x^3 + x^2$ після цього можна диференціювати почленно.</p>
+            <p class="b-note"><b>Навпаки:</b> яка функція має похідну $3x^2$? $x^3$, але також $x^3 + 5$. У фізиці: із $v(t) = 2t$ отримуємо шлях $s(t) = t^2$, якщо починаємо з $s(0) = 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТРЕНАЖЕР ПОХІДНИХ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери «Степені», «Суми» або «Корені й дроби» і введи похідну, наприклад <code>6x^2 - 2</code>. Тренажер перевіряє твою відповідь у багатьох точках.</p>
+        <div data-widget="ableiten"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ПОЧЛЕННО</div>
+            <div class="b-text"><p>Знайди похідні: $f(x) = 2x^3 - 4x^2 + x - 9$ і $g(x) = \dfrac{x^2 + 4}{x}$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 6x^2 - 8x + 1$, стала зникає.</p>
+                <p>$g(x) = x + 4x^{-1}$: <span class="b-res">$g'(x) = 1 - \dfrac{4}{x^2}$</span>, зовсім без правила для частки.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ДОТИЧНА</div>
+            <div class="b-text"><p>Запиши рівняння дотичної до графіка $f(x) = x^3$ у точці $x_0 = 2$.</p></div>
+            <div class="b-sol"><p>$f(2) = 8$, $f'(x) = 3x^2$, $f'(2) = 12$.</p>
+                <p>$t(x) = 12(x - 2) + 8$: <span class="b-res">$t(x) = 12x - 16$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди похідні: а) $x^7$ &nbsp; б) $5x^4$ &nbsp; в) $\dfrac{3}{x}$ &nbsp; г) $x^{\frac{2}{3}}$ &nbsp; д) $\dfrac{1}{\sqrt{x}}$</p></div>
+            <div class="b-sol"><p>а) $7x^6$ &nbsp; б) $20x^3$ &nbsp; в) $-\dfrac{3}{x^2}$ &nbsp; г) $\dfrac{2}{3}x^{-\frac{1}{3}}$ &nbsp; д) $-\dfrac{1}{2}x^{-\frac{3}{2}}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>У яких точках графік $f(x) = x^3 - 3x$ має горизонтальну дотичну?</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 3 = 0 \Rightarrow x = \pm 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Камінь падає за законом $s(t) = 4{,}9t^2$. Знайди $v(t) = s'(t)$ і $a(t) = s''(t)$. Яку швидкість він має через 2 секунди?</p></div>
+            <div class="b-sol"><p>$v(t) = 9{,}8t$, $a(t) = 9{,}8$ (прискорення вільного падіння). $v(2) = 19{,}6$ м/с.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Виведи правило для степеня при $n = 3$: обчисли $\dfrac{(x + h)^3 - x^3}{h}$ і знайди границю.</p></div>
+            <div class="b-sol"><p>$(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$, отже, $3x^2 + 3xh + h^2 \to 3x^2$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Запиши дві різні функції $F$, для яких $F'(x) = x^2 - 4x$. Яка з них проходить через початок координат?</p></div>
+            <div class="b-sol"><p>$F(x) = \dfrac{1}{3}x^3 - 2x^2 + c$, напр. $c = 0$ (через початок координат) і $c = 1$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,25" data-ph="f′(4) ="><p class="b-q-text">Чому дорівнює кутовий коефіцієнт графіка $f(x) = \sqrt{x}$ при $x = 4$?</p><div class="b-sol"><p>$\dfrac{1}{2 \cdot 2} = \dfrac{1}{4}$</p></div></div>
+        <div class="b-q" data-ans="-16" data-ph="b ="><p class="b-q-text">Дотична до $x^3$ при $x_0 = 2$ має рівняння $y = 12x + b$. Чому дорівнює $b$?</p><div class="b-sol"><p>$-16$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Чому дорівнює $f''(x)$ для $f(x) = x^4$?</p><div class="b-mc"><button>$12x^2$</button><button>$4x^3$</button><button>$16x^2$</button></div><div class="b-sol"><p>$f'(x) = 4x^3$, $f''(x) = 12x^2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="eˣ, ln x, sin x і правило добутку" data-toc-k="2" data-toc-short="2 Добуток">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">БЕЗ КАЛЬКУЛЯТОРА · 4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>$e^x$, $\ln x$, $\sin x$ і правило добутку</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Графік $2^x$ має при $x = 0$ кутовий коефіцієнт $0{,}69$, графік $3^x$ — $1{,}10$. Між ними лежить основа з кутовим коефіцієнтом рівно 1: <b>число Ейлера</b> $e \approx 2{,}718$.
+                Для $e^x$ кутовий коефіцієнт у кожній точці дорівнює значенню функції: $(e^x)' = e^x$. Обернена до неї функція $\ln x$ має похідну $\tfrac{1}{x}$.</p></div></div>
+            <div class="b-text"><p>На графіку синусоїди (у радіанній мірі) видно: там, де $\sin x$ зростає найкрутіше, при $x = 0$, кутовий коефіцієнт дорівнює 1; у точках максимуму він дорівнює 0.
+                Саме так поводиться $\cos x$. Для добутків не досить знайти похідні множників окремо: $(x \cdot x)' = 2x$, але $1 \cdot 1 = 1$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОСОБЛИВІ ФУНКЦІЇ, ПРАВИЛО ДОБУТКУ</div>
+                <div class="b-text">
+                    <p>$(e^x)' = e^x$ · $(\ln x)' = \dfrac{1}{x}$ при $x > 0$ · $(\sin x)' = \cos x$ · $(\cos x)' = -\sin x$</p>
+                    <p><b>Похідна добутку:</b> $(u \cdot v)' = u' \cdot v + u \cdot v'$</p>
+                    <p>Приклад: $(x \cdot e^x)' = 1 \cdot e^x + x \cdot e^x = (1 + x)\,e^x$</p>
+                    <p>Без <b>правила для частки</b> базовий курс без калькулятора обходиться. Дроби записують як добуток із від’ємним показником або диференціюють за допомогою CAS.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Радіанна міра:</b> правило $(\sin x)' = \cos x$ справджується лише в радіанній мірі. Налаштуй CAS на RAD.</p>
+            <p class="b-note"><b>Пастка:</b> $(e^x)' = x \cdot e^{x-1}$ — неправильно. Правило для степеня діє лише тоді, коли $x$ стоїть в основі, а не в показнику.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДОТИЧНА Й НОРМАЛЬ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери $e^x$ і тягни точку дотику. Спостерігай: кутовий коефіцієнт дотичної завжди дорівнює значенню функції.</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ПРАВИЛО ДОБУТКУ</div>
+            <div class="b-text"><p>Знайди похідні: $f(x) = x^2 \sin x$ і $g(x) = x \ln x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x \sin x + x^2 \cos x$.</p>
+                <p>$g'(x) = 1 \cdot \ln x + x \cdot \dfrac{1}{x}$, отже, <span class="b-res">$g'(x) = \ln x + 1$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ГОРИЗОНТАЛЬНА ДОТИЧНА</div>
+            <div class="b-text"><p>Де графік $f(x) = (x - 2)\,e^x$ має горизонтальну дотичну?</p></div>
+            <div class="b-sol"><p>$f'(x) = 1 \cdot e^x + (x - 2)\,e^x = (x - 1)\,e^x$.</p>
+                <p>$e^x$ ніколи не дорівнює нулю, отже, <span class="b-res">$x = 1$</span>, у точці $(1; -e)$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди похідні: а) $3e^x - 2\ln x$ &nbsp; б) $5 + 2\sin x$ &nbsp; в) $x e^x$ &nbsp; г) $3x^2 e^x$</p></div>
+            <div class="b-sol"><p>а) $3e^x - \dfrac{2}{x}$ &nbsp; б) $2\cos x$ &nbsp; в) $(1 + x)e^x$ &nbsp; г) $(3x^2 + 6x)e^x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши рівняння дотичної до графіка $\ln x$ у точці $(1; 0)$ і знайди кутовий коефіцієнт синусоїди при $x = \pi$.</p></div>
+            <div class="b-sol"><p>$t(x) = x - 1$; $\cos \pi = -1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди похідні: а) $\sin x \cdot \cos x$ &nbsp; б) $x^3 \ln x$ &nbsp; в) $\dfrac{e^x}{x}$, записане як $e^x \cdot x^{-1}$</p></div>
+            <div class="b-sol"><p>а) $\cos^2 x - \sin^2 x$ &nbsp; б) $3x^2 \ln x + x^2$ &nbsp; в) $\dfrac{e^x}{x} - \dfrac{e^x}{x^2} = \dfrac{e^x(x - 1)}{x^2}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Однокласник обчислює $(x \cdot e^x)' = 1 \cdot e^x$. Поясни помилку й виправ її.</p></div>
+            <div class="b-sol"><p>Він знайшов похідні множників окремо. Правильно за правилом добутку: $e^x + x e^x$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи за правилом добутку: для $f(x) = x^n \cdot x$ знову виходить правило для степеня для $x^{n+1}$, якщо воно справджується для $x^n$.</p></div>
+            <div class="b-sol"><p>$f'(x) = n x^{n-1} \cdot x + x^n \cdot 1 = (n + 1)x^n$. Так правило для степеня доводять крок за кроком для всіх натуральних $n$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">У якій точці графік $f(x) = x e^x$ має горизонтальну дотичну?</p><div class="b-sol"><p>$(1 + x)e^x = 0 \Rightarrow x = -1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="f′(0) ="><p class="b-q-text">Чому дорівнює $f'(0)$ для $f(x) = 5 + 2\sin x$?</p><div class="b-sol"><p>$2\cos 0 = 2$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яку похідну має $x \ln x$?</p><div class="b-mc"><button>$\dfrac{1}{x}$</button><button>$\ln x + 1$</button><button>$\ln x$</button></div><div class="b-sol"><p>Правило добутку.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Похідна складеної функції" data-toc-k="3" data-toc-short="3 Складена">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">БЕЗ КАЛЬКУЛЯТОРА Й З ЦИФРОВИМИ ЗАСОБАМИ · 4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Похідна складеної функції</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо A обертається вдвічі швидше за B, а B — утричі швидше за C, то A обертається вшестеро швидше за C. Для складених функцій швидкості зміни
+                <b>перемножуються</b>. Для $f(x) = (3x + 1)^4$ спочатку обчислюють $3x + 1$ (внутрішня функція), а потім підносять до четвертого степеня (зовнішня функція).
+                Зовнішня функція змінюється зі швидкістю $4z^3$, внутрішня — зі швидкістю 3, разом $f'(x) = 4(3x + 1)^3 \cdot 3 = 12(3x + 1)^3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОХІДНА СКЛАДЕНОЇ ФУНКЦІЇ</div>
+                <div class="b-text">
+                    <p>Якщо $f(x) = u\bigl(v(x)\bigr)$ із внутрішньою функцією $v$ і зовнішньою функцією $u$, то $$f'(x) = u'\bigl(v(x)\bigr) \cdot v'(x)$$</p>
+                    <p>Коротко: <b>похідна зовнішньої функції, помножена на похідну внутрішньої</b> (нім. Kettenregel, «nachdifferenzieren»).</p>
+                    <p>$\left(e^{kx}\right)' = k\,e^{kx}$ · $\bigl(\sin(ax + b)\bigr)' = a\cos(ax + b)$ · $\bigl(\ln(ax + b)\bigr)' = \dfrac{a}{ax + b}$</p>
+                    <p>Без калькулятора: прості складені функції та їхні добутки, як-от $3x^2 \cdot e^{2x - 1}$ або $\ln(3x - 5)$; із цифровими засобами — будь-які функції.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Спочатку знайди внутрішню:</b> що калькулятор обчислює першим? Це і є внутрішня функція. Для $e^{x^2}$ це $x^2$, для $\sqrt{4x + 1}$ — $4x + 1$.</p>
+            <p class="b-note"><b>Перевірка:</b> у $(x^2 + 1)^2$ можна й розкрити дужки: похідна $x^4 + 2x^2 + 1$ дорівнює $4x^3 + 4x = 4x(x^2 + 1)$ — так само, як за правилом для складеної функції.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КОНСТРУКТОР СКЛАДЕНИХ ФУНКЦІЙ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери зовнішню й внутрішню функції. Віджет складає $f(x) = u(v(x))$ і її похідну. Тягни точку: правило для складеної функції й різницеве відношення дають однаковий кутовий коефіцієнт.</p>
+        <div data-widget="kettenregel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · З НАВЧАЛЬНОЇ ПРОГРАМИ</div>
+            <div class="b-text"><p>Знайди похідну: $f(x) = 3x^2 \cdot e^{2x - 1}$.</p></div>
+            <div class="b-sol"><p>Правило добутку з $u = 3x^2$, $u' = 6x$ і $v = e^{2x - 1}$, $v' = 2e^{2x - 1}$ (похідна складеної функції).</p>
+                <p>$f'(x) = 6x\,e^{2x - 1} + 6x^2 e^{2x - 1}$ = <span class="b-res">$6x(1 + x)\,e^{2x - 1}$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · РОЗПАД РЕЧОВИНИ</div>
+            <div class="b-text"><p>Діюча речовина розкладається за законом $A(t) = 100\,e^{-0{,}2t}$ ($A$ у мг, $t$ у год). Наскільки швидко змінюється її кількість на початку і через 5 годин?</p></div>
+            <div class="b-sol"><p>$A'(t) = 100 \cdot (-0{,}2)\,e^{-0{,}2t} = -20\,e^{-0{,}2t}$.</p>
+                <p>$A'(0) = -20$ мг/год, <span class="b-res">$A'(5) = -20e^{-1} \approx -7{,}4$ мг/год</span>: розпад сповільнюється.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди похідні: а) $e^{2x}$ &nbsp; б) $(3x + 1)^4$ &nbsp; в) $\sin(2x + 1)$ &nbsp; г) $\ln(3x - 5)$ &nbsp; д) $e^{-0{,}5x}$</p></div>
+            <div class="b-sol"><p>а) $2e^{2x}$ &nbsp; б) $12(3x + 1)^3$ &nbsp; в) $2\cos(2x + 1)$ &nbsp; г) $\dfrac{3}{3x - 5}$ &nbsp; д) $-0{,}5\,e^{-0{,}5x}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Назви внутрішню й зовнішню функції та знайди похідну: а) $e^{x^2}$ &nbsp; б) $\sqrt{4x + 1}$ &nbsp; в) $\cos(x^2)$</p></div>
+            <div class="b-sol"><p>а) $2x\,e^{x^2}$ &nbsp; б) $\dfrac{2}{\sqrt{4x + 1}}$ &nbsp; в) $-2x\sin(x^2)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди похідні: а) $\dfrac{1}{2x + 1}$ &nbsp; б) $x^2 \sin(2x)$ &nbsp; в) $\ln(x^2 + 1)$</p></div>
+            <div class="b-sol"><p>а) $-\dfrac{2}{(2x + 1)^2}$ &nbsp; б) $2x\sin(2x) + 2x^2\cos(2x)$ &nbsp; в) $\dfrac{2x}{x^2 + 1}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Запиши рівняння дотичної до графіка $f(x) = e^{2x}$ у точці 0. Де графік $g(x) = e^{3x}$ має кутовий коефіцієнт 3?</p></div>
+            <div class="b-sol"><p>$t(x) = 2x + 1$. $3e^{3x} = 3 \Rightarrow x = 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>При якому числі $k$ графік $f(x) = e^{kx}$ має в точці 0 дотичну $y = -0{,}5x + 1$? Поясни зміст $k$ у задачі про розпад.</p></div>
+            <div class="b-sol"><p>$f(0) = 1$ підходить, $f'(0) = k = -0{,}5$. На початку кількість речовини зменшується на половину свого значення за одиницю часу (відносна швидкість спадання).</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="6" data-ph="f′(1) ="><p class="b-q-text">Чому дорівнює $f'(1)$ для $f(x) = (2x - 1)^3$?</p><div class="b-sol"><p>$6(2x - 1)^2$, при 1: 6</p></div></div>
+        <div class="b-q" data-ans="-20" data-ph="мг/год"><p class="b-q-text">Чому дорівнює $A'(0)$ для $A(t) = 100e^{-0{,}2t}$?</p><div class="b-sol"><p>−20</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Яку похідну має $\sin(3x)$?</p><div class="b-mc"><button>$\cos(3x)$</button><button>$-3\cos(3x)$</button><button>$3\cos(3x)$</button></div><div class="b-sol"><p>Похідна внутрішньої функції дорівнює 3.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Установи відповідність між функціями та похідними: $x^4$, $\sqrt{x}$, $e^{2x}$, $\ln x$ ↔ $\dfrac{1}{x}$, $4x^3$, $2e^{2x}$, $\dfrac{1}{2\sqrt{x}}$.</p></div>
+            <div class="b-sol"><p>$x^4 \to 4x^3$, $\sqrt{x} \to \dfrac{1}{2\sqrt{x}}$, $e^{2x} \to 2e^{2x}$, $\ln x \to \dfrac{1}{x}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.2:</b> перевір $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$ у точці 4 за допомогою різницевого відношення при $h = 0{,}01$.</p></div>
+            <div class="b-sol"><p>$\dfrac{\sqrt{4{,}01} - 2}{0{,}01} \approx 0{,}2498$, правило дає $0{,}25$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Коливання описує функція $s(t) = 3\sin(2t)$ (у см, $t$ у с). Знайди швидкість $v(t) = s'(t)$ і її найбільше значення за модулем.</p></div>
+            <div class="b-sol"><p>$v(t) = 6\cos(2t)$, найбільше значення за модулем 6 см/с (під час проходження положення рівноваги).</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи за правилами для складеної функції й добутку: графік $f(x) = x\,e^{-x}$ має рівно одну точку з горизонтальною дотичною. Яку?</p></div>
+            <div class="b-sol"><p>$f'(x) = e^{-x} - x e^{-x} = (1 - x)e^{-x} = 0 \Rightarrow x = 1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Перший підручник математичного аналізу" data-toc-k="Е" data-toc-short="Лопіталь">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Перший підручник математичного аналізу</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Через кілька років після публікації Лейбніца французький маркіз Гійом де Лопіталь захотів опанувати нове числення. Він брав уроки в молодого базельського математика
+                Йоганна Бернуллі й навіть платив йому за те, щоб той повідомляв йому нові результати. 1696 року в Парижі вийшов друком — спершу без імені автора —
+                «Analyse des infiniment petits»: перший підручник диференціального числення.</p>
+            <p>Книжка пояснює дотичні, максимуми й мінімуми, точки перегину й кривину, тобто саме те, що ти вивчаєш у цьому й наступному розділах.
+                Наскільки багато в ній від Бернуллі, з’ясувалося лише у XX столітті, коли в Базелі знову знайшли копію лекцій Бернуллі.
+                Одне правило для обчислення границь досі носить ім’я Лопіталя, хоча Бернуллі вважав його своїм.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> R. E. Bradley, S. J. Petrilli, C. E. Sandifer: «L’Hôpital’s Analyse des infiniments petits. An Annotated Translation with Source Material by Johann Bernoulli», Birkhäuser 2015.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>СТЕПІНЬ, МНОЖНИК, СУМА</h4><p>$(x^r)' = r x^{r-1}$, сталі зникають, множники лишаються, суми — почленно.</p></div>
+        <div><p>$(2x^3 - 4x^2 + x)' = 6x^2 - 8x + 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ОСОБЛИВІ ФУНКЦІЇ</h4><p>$e^x \to e^x$, $\ln x \to \tfrac{1}{x}$, $\sin x \to \cos x$, $\cos x \to -\sin x$</p></div>
+        <div><p>Дотична до $e^x$ у точці 0: $y = x + 1$</p></div></div>
+    <div class="b-rueck"><div><h4>ПРАВИЛО ДОБУТКУ</h4><p>$(uv)' = u'v + uv'$</p></div>
+        <div><p>$(x e^x)' = (1 + x)e^x$</p></div></div>
+    <div class="b-rueck"><div><h4>СКЛАДЕНА ФУНКЦІЯ</h4><p>Похідна зовнішньої, помножена на похідну внутрішньої.</p></div>
+        <div><p>$\bigl(\ln(3x - 5)\bigr)' = \dfrac{3}{3x - 5}$</p></div></div>
+    <div class="b-rueck"><div><h4>НАВПАКИ</h4><p>Шукаємо $F$ із $F' = f$; стала лишається довільною.</p></div>
+        <div><p>$F' = 3x^2$: $F = x^3 + c$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="12" data-ph="f′(2) ="><p class="b-q-text">Знайди $f'(2)$ для $f(x) = x^3 - 3x^2 + 12x$.</p><div class="b-sol"><p>$3x^2 - 6x + 12$ при 2: 12</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">Де графік $(x - 2)e^x$ має горизонтальну дотичну?</p><div class="b-sol"><p>$x = 1$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Яку похідну має $\ln(2x + 1)$?</p><div class="b-mc"><button>$\dfrac{2}{2x + 1}$</button><button>$\dfrac{1}{2x + 1}$</button><button>$\dfrac{1}{2x}$</button></div><div class="b-sol"><p>Похідна складеної функції.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="-7,36" data-tol="0.02" data-ph="мг/год"><p class="b-q-text">$A(t) = 100e^{-0{,}2t}$: чому дорівнює $A'(5)$ (з точністю до сотих)?</p><div class="b-sol"><p>$-20e^{-1} \approx -7{,}36$</p></div></div>
+            <div class="b-q" data-ans="19,6" data-tol="0.01" data-ph="м/с"><p class="b-q-text">$s(t) = 4{,}9t^2$: яку швидкість має камінь через 2 с?</p><div class="b-sol"><p>19,6 м/с</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="см/с"><p class="b-q-text">$s(t) = 3\sin(2t)$: найбільша швидкість?</p><div class="b-sol"><p>6 см/с</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-ableitungsregeln.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПРАВИЛА ДИФЕРЕНЦІЮВАННЯ</span><span class="b-lab-what">Степінь, сталий множник і сума, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-e-ln-sin-produktregel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">eˣ, ln x, sin x · ПРАВИЛО ДОБУТКУ</span><span class="b-lab-what">особливі функції й добутки, 20 вправ</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-kettenregel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СКЛАДЕНА ФУНКЦІЯ</span><span class="b-lab-what">Складені функції та їхні добутки, 20 вправ</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, базовий курс · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-uk/gy11.js"></script>
+</body>
+</html>

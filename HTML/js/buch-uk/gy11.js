@@ -18,6 +18,9 @@ window.BuchUK && BuchUK.add('gy11', {
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-20 mathegy11-uk:
+        // kettenregel (lb1-3): Kettenregel = похідна складеної функції, äußere / innere Funktion = зовнішня / внутрішня функція
+        'Äußere Funktion u(z)': 'Зовнішня функція u(z)', 'Innere Funktion v(x)': 'Внутрішня функція v(x)',
+        'Verkettete Funktion mit Tangente an einem verschiebbaren Punkt': 'Складена функція з дотичною в точці, яку можна пересувати',
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
@@ -29,6 +32,12 @@ window.BuchUK && BuchUK.add('gy11', {
         // book uk-20 mathegy11-uk:
         // titelbildgy11 (start page; a phrase, so that the aria-label inside the svg tag is reached)
         ['Titelbild: Sekanten, die sich einer Tangente nähern, Tangenten des Newton-Verfahrens auf dem Weg zu einer Nullstelle, eine Ebene, die von einer Geraden durchstoßen wird, und die Balken einer Binomialverteilung', 'Обкладинка: січні, що наближаються до дотичної, дотичні методу Ньютона на шляху до нуля функції, площина, яку протинає пряма, і стовпчики біноміального розподілу'],
+        // kettenregel (lb1-3)
+        ['$ &nbsp;·&nbsp; außen $u(z) = ', '$ &nbsp;·&nbsp; зовнішня $u(z) = '], ['$, innen $v(x) = ', '$, внутрішня $v(x) = '],
+        ['An der Stelle $x_0 = ', 'У точці $x_0 = '], ['$ ist $v(x_0) = ', '$ маємо $v(x_0) = '],
+        ['$: Dort ist $f$ nicht definiert oder nicht differenzierbar. Zieh den Punkt weiter.', '$: там $f$ не визначена або не диференційовна. Тягни точку далі.'],
+        ["$, also $f'(x_0) \\approx ", "$, отже, $f'(x_0) \\approx "],
+        ['$. Kontrolle mit dem Differenzenquotienten ($h = 0{,}0001$): $', '$. Перевірка за різницевим відношенням ($h = 0{,}0001$): $'],
         // book uk-22 mathegy11lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
