@@ -9201,5 +9201,12 @@ ${edge}
   if (GUEST || (auth && auth.hasSession())) start(); else $('#gate').hidden = false;
 })();
 </script>
+    <script>
+        // the app shell from the cache when the network fails or hangs for 3 s (see sw.js, js/fast-offline-worker.js);
+        // updateViaCache 'none': the update check also looks past the HTTP cache at the shared helper
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { });
+        }
+    </script>
 </body>
 </html>

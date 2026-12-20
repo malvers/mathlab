@@ -39,6 +39,8 @@ PROJECT = 'doc-tagebuch'
 # forloop path (relative to HTML/) -> path in the mirror
 FILES = {
     'tagebuch/index.html': 'index.html',
+    'tagebuch/sw.js': 'sw.js',                            # offline shell (fast fallback to the cache, see the file)
+    'js/fast-offline-worker.js': 'js/fast-offline-worker.js',   # the strategy of sw.js (shared helper, importScripts)
     'tagebuch/sprueche.json': 'sprueche.json',            # thought of the day, the sheets with an author
     'tagebuch/sprueche-tag.json': 'sprueche-tag.json',    # thought of the day, one for every day of the year
     'tagebuch/sondertage.js': 'sondertage.js',            # the fixed special days (Oct 31, Dec 31), imported only then
@@ -68,6 +70,7 @@ DIRS = {
 REWRITE = {
     'index.html': [('../svp/', 'svp/', True), ('../js/', 'js/', True),
                    ('../resources/favicon.svg', 'icons/grateful-favicon.svg', False)],   # the house lambda -> the app's own tab icon
+    'sw.js': [('../svp/', 'svp/', True), ('../js/', 'js/', True)],
 }
 
 THEME = '#08142a'      # --bg of svp/svp-tokens.css, like the other Doc apps
