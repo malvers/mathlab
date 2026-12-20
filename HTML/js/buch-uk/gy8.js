@@ -15,6 +15,7 @@
 window.BuchUK && BuchUK.add('gy8', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
+        'Original': 'Оригінал',   // streckung8 table head; 'Bild' there comes from the word of gy5/gy6 when they are loaded, else from the rule below
         // the names of termbaum8 (TNAME): сума, різниця, добуток, частка, степінь and their parts (the sentences are rules of block uk-3)
         'Differenz': 'Різниця', 'Produkt': 'Добуток', 'Quotient': 'Частка', 'Potenz': 'Степінь', 'Summanden': 'Доданки', 'Faktoren': 'Множники',
         'Minuend und Subtrahend': 'Зменшуване й від’ємник', 'Dividend und Divisor': 'Ділене й дільник', 'Basis und Exponent': 'Основа й показник',
