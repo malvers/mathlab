@@ -27,6 +27,23 @@ window.BuchUK && BuchUK.add('funktionen', {
         'Abwurfhöhe $h_0$': 'Висота кидка $h_0$', 'Abwurfgeschwindigkeit $v_0$': 'Початкова швидкість $v_0$',
         't in s': 't, с', 'h in m': 'h, м', 'Höhe beim senkrechten Wurf': 'Висота під час кидка вертикально вгору',
         // book uk-6 mathe10-uk:
+        // einheitskreis, sinus (lb2-3): радіанна міра, середня лінія, множина значень
+        'Abspielen': 'Відтворити', 'Anhalten': 'Зупинити', 'Winkel $\\alpha$': 'Кут $\\alpha$', 'Einheitskreis und Sinuskurve': 'Одиничне коло й синусоїда',
+        'Amplitude $a$': 'Амплітуда $a$', 'Faktor $b$ (Periode $\\tfrac{2\\pi}{b}$)': 'Множник $b$ (період $\\tfrac{2\\pi}{b}$)',
+        'Verschiebung $c$ nach rechts': 'Зсув $c$ праворуч', 'Verschiebung $d$ nach oben': 'Зсув $d$ угору', 'Sinusfunktion mit Parametern': 'Функція синус із параметрами',
+        // potenzfunktion (lb2-1): степенева функція; D(f) область визначення, E(f) множина значень; Polstelle = точка розриву
+        'Exponent': 'Показник', 'Verwandte zeigen': 'Показати споріднені', 'Graph einer Potenzfunktion': 'Графік степеневої функції',
+        'Definitionsbereich': 'Область визначення', 'Wertebereich': 'Множина значень', 'Symmetrie': 'Симетрія', 'Nullstelle': 'Нуль функції',
+        'keine': 'немає', 'Polstelle': 'Точка розриву', 'Asymptoten': 'Асимптоти', 'Monotonie': 'Монотонність', 'Gemeinsame Punkte': 'Спільні точки',
+        'keine, $f$ ist nur für $x \\geq 0$ definiert': 'немає, $f$ визначена лише для $x \\geq 0$',
+        'achsensymmetrisch zur $y$-Achse, denn $f(-x) = f(x)$': 'симетрична відносно осі $y$, бо $f(-x) = f(x)$',
+        'punktsymmetrisch zum Ursprung, denn $f(-x) = -f(x)$': 'симетрична відносно початку координат, бо $f(-x) = -f(x)$',
+        'steigt für $x \\geq 0$': 'зростає для $x \\geq 0$', 'steigt überall': 'зростає на всій області визначення',
+        'fällt für $x < 0$, steigt für $x > 0$': 'спадає для $x < 0$, зростає для $x > 0$',
+        'steigt für $x < 0$, fällt für $x > 0$': 'зростає для $x < 0$, спадає для $x > 0$',
+        'fällt für $x < 0$ und fällt für $x > 0$': 'спадає для $x < 0$ і спадає для $x > 0$',
+        '$x = 0$, ohne Vorzeichenwechsel': '$x = 0$, без зміни знака', '$x = 0$, mit Vorzeichenwechsel': '$x = 0$, зі зміною знака',
+        'senkrecht $x = 0$, waagerecht $y = 0$': 'вертикальна $x = 0$, горизонтальна $y = 0$',
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:
@@ -67,6 +84,9 @@ window.BuchUK && BuchUK.add('funktionen', {
         ['$ (weißer Punkt)', '$ (біла точка)'], [' · Nullstelle $x_0 = -\\tfrac{n}{m} = ', ' · нуль функції $x_0 = -\\tfrac{n}{m} = '], [' · waagerechte Gerade', ' · горизонтальна пряма'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
+        // einheitskreis, sinus
+        ['$ im Bogenmaß · ', '$ у радіанній мірі · '], ['Amplitude $|a| = ', 'Амплітуда $|a| = '], [' · Periode $p = ', ' · період $p = '],
+        ['$ · Mittellinie $y = ', '$ · середня лінія $y = '], ['$ · Wertebereich $', '$ · множина значень $'],
         // book uk-10 mathegy8-uk:
         // book uk-11 mathegy9-uk:
         // book uk-12 mathegy10-uk:

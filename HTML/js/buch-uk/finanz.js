@@ -28,6 +28,14 @@ window.BuchUK && BuchUK.add('finanz', {
         'mit Zinseszins &nbsp;': 'складні відсотки &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'прості відсотки (на відсотки відсотки не нараховують)',
         'doppeltes Startkapital': 'подвоєний початковий вклад',
         // book uk-6 mathe10-uk:
+        // tilgung (lb4-1): Annuitätendarlehen = ануїтетний кредит, Ratentilgung = диференційоване погашення, Tilgung = погашення, Rate = платіж
+        'Annuitätendarlehen': 'Ануїтетний кредит', 'Ratentilgung': 'Диференційоване погашення', 'Sparplan': 'План заощаджень',
+        'Kredit $S_0$ in €': 'Кредит $S_0$, €', 'Sparrate je Jahr $R$ in €': 'Внесок за рік $R$, €', 'Jahr': 'Рік',
+        'Zahlungen Jahr für Jahr als gestapelte Säulen': 'Платежі рік за роком у вигляді складених стовпчиків',
+        'Kapital am Anfang': 'Капітал на початку', 'Zinsen': 'Відсотки', 'Einzahlung': 'Внесок', 'Kapital am Ende': 'Капітал у кінці',
+        'Restschuld am Anfang': 'Залишок боргу на початку', 'Tilgung': 'Погашення', 'Rate': 'Платіж', 'Restschuld am Ende': 'Залишок боргу в кінці',
+        'eingezahlt &nbsp;': 'внесено &nbsp;', 'Zinsen (Kapital am Jahresende)': 'відсотки (капітал наприкінці року)', 'Zinsen &nbsp;': 'відсотки &nbsp;',
+        'Tilgung (zusammen: die Rate)': 'погашення (разом: платіж)',
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
     },
@@ -40,6 +48,13 @@ window.BuchUK && BuchUK.add('finanz', {
         // zins
         ['Zinseszins: $', 'Складні відсотки: $'], ['Einfache Verzinsung: $', 'Прості відсотки: $'],
         // book uk-6 mathe10-uk:
+        // tilgung
+        ['Endkapital: $', 'Кінцевий капітал: $'], ['Eingezahlt: ', 'Внесено: '], [' · Zinsen: <b>', ' · відсотки: <b>'],
+        ['</b> (Einzahlung jeweils am Jahresende)', '</b> (внесок щоразу наприкінці року)'],
+        ['Annuität (jedes Jahr gleich): $', 'Ануїтет (щороку однаковий): $'],
+        ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'Відсотки щороку меншають, погашення зростає. Відсотки загалом: <b>'],
+        ['Tilgung (jedes Jahr gleich): $', 'Погашення (щороку однакове): $'], [' · erste Rate ', ' · перший платіж '], [', letzte Rate ', ', останній платіж '],
+        ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'Платіж зменшується, бо зменшується залишок боргу, а з ним і відсотки. Відсотки загалом: <b>'],
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
     ],

@@ -15,7 +15,49 @@
 window.BuchUK && BuchUK.add('exponential', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs exponential/*)
+        // MODELS of wachstumsmodell: the four models (модель … лінійна / показникова as js/buch-uk.js), examples, sliders and axes;
+        // the letters B, d, q, k, S stay
+        'beschränkt': 'обмежена', 'logistisch': 'логістична',
+        'Sparschwein: 50 € am Anfang, jede Woche kommen 20 € dazu.': 'Скарбничка: спочатку 50 €, щотижня додається 20 €.',
+        'Bakterienkultur: 200 Bakterien, jede Stunde 30 % mehr.': 'Колонія бактерій: 200 бактерій, щогодини на 30 % більше.',
+        'Ein Getränk aus dem Kühlschrank (6 °C) erwärmt sich auf Raumtemperatur (22 °C). Pro Minute schrumpft der Abstand zur Raumtemperatur um 15 %.':
+            'Напій із холодильника (6 °C) нагрівається до кімнатної температури (22 °C). Щохвилини різниця з кімнатною температурою зменшується на 15 %.',
+        'Ein Gerücht an einer Schule mit 800 Schülerinnen und Schülern: Am Anfang kennen es 10.': 'Чутка в школі, де навчається 800 учениць і учнів: спочатку її знають 10.',
+        'Wochen': 'тижні', 'Stunden': 'години', 'Minuten': 'хвилини', 'Tage': 'дні',
+        'Betrag in €': 'Сума, €', 'Anzahl': 'Кількість', 'Temperatur in °C': 'Температура, °C', 'kennen es': 'знають чутку',
+        'Zunahme $d$ pro Schritt': 'Приріст $d$ за крок', 'Wachstumsfaktor $q$': 'Множник зростання $q$',
+        'Anteil $k$ des Abstands pro Schritt': 'Частка $k$ різниці за крок', 'Wachstumskonstante $k$': 'Стала зростання $k$',
+        // CLASSES of funktionsklassen: the classes (функція … ціла раціональна) and the rows of the table
+        'ganzrational': 'ціла раціональна', 'gebrochenrational': 'дробово-раціональна', 'logarithmisch': 'логарифмічна', 'trigonometrisch': 'тригонометрична',
+        'Term': 'Вираз', 'Nullstellen': 'Нулі функції', 'Verlauf': 'Поведінка графіка', 'Besonderheit': 'Особливість', 'Asymptote': 'Асимптота',
+        'Nullstelle und Asymptote': 'Нуль функції й асимптота', 'Definitionsbereich': 'Область визначення', 'Wertebereich': 'Множина значень', 'Symmetrie': 'Симетрія',
+        '$a_n x^n + \\ldots + a_1 x + a_0$, zum Beispiel $x^2$ oder $x^3 - 3x$': '$a_n x^n + \\ldots + a_1 x + a_0$, наприклад $x^2$ або $x^3 - 3x$',
+        'alle reellen Zahlen': 'усі дійсні числа', 'höchstens $n$ Stück (Grad $n$)': 'не більше ніж $n$ (степінь $n$)',
+        'für große $|x|$ bestimmt der Summand mit dem höchsten Exponenten den Verlauf, keine Asymptoten': 'для великих $|x|$ поведінку графіка визначає доданок із найбільшим показником, асимптот немає',
+        'nur gerade Exponenten: achsensymmetrisch zur $y$-Achse, nur ungerade: punktsymmetrisch zum Ursprung': 'лише парні показники: симетрія відносно осі $y$, лише непарні: симетрія відносно початку координат',
+        'ein Bruch mit $x$ im Nenner, zum Beispiel $\\tfrac{1}{x}$ oder $\\tfrac{2}{x - 1} + 1$': 'дріб зі змінною $x$ у знаменнику, наприклад $\\tfrac{1}{x}$ або $\\tfrac{2}{x - 1} + 1$',
+        'alle reellen Zahlen außer den Nullstellen des Nenners': 'усі дійсні числа, крім нулів знаменника',
+        'Fahrzeit $t = \\tfrac{s}{v}$ bei fester Strecke': 'час у дорозі $t = \\tfrac{s}{v}$ при сталій відстані',
+        '$\\sqrt{x}$, verschoben oder gestreckt': '$\\sqrt{x}$, зсунута або розтягнута', '$x \\geq 0$ (beim Grundtyp)': '$x \\geq 0$ (для основного виду)',
+        '$y \\geq 0$ (beim Grundtyp)': '$y \\geq 0$ (для основного виду)',
+        'Umkehrfunktion von $y = x^2$ für $x \\geq 0$, keine Asymptote': 'обернена функція до $y = x^2$ для $x \\geq 0$, асимптоти немає',
+        '$a \\cdot b^x$ mit $b > 0$, $b \\neq 1$': '$a \\cdot b^x$, де $b > 0$, $b \\neq 1$',
+        '$y > 0$ (für $a > 0$), also keine Nullstelle': '$y > 0$ (для $a > 0$), отже, нулів немає',
+        'die $x$-Achse, alle Graphen $b^x$ gehen durch $(0 \\mid 1)$': 'вісь $x$, усі графіки $b^x$ проходять через точку $(0; 1)$',
+        'Wachstum und Zerfall, Zinseszins': 'зростання й розпад, складні відсотки',
+        '$\\log_a x$ mit $a > 0$, $a \\neq 1$': '$\\log_a x$, де $a > 0$, $a \\neq 1$',
+        'Nullstelle $x = 1$, senkrechte Asymptote: die $y$-Achse': 'нуль функції $x = 1$, вертикальна асимптота — вісь $y$',
+        'Richterskala, Dezibel, pH-Wert': 'шкала Ріхтера, децибели, показник pH',
+        '$\\sin x$, $\\cos x$, $\\tan x$, auch $a \\cdot \\sin(b(x - c)) + d$': '$\\sin x$, $\\cos x$, $\\tan x$, а також $a \\cdot \\sin(b(x - c)) + d$',
+        'Sinus und Kosinus: alle reellen Zahlen; Tangens: ohne $\\tfrac{\\pi}{2} + k\\pi$': 'синус і косинус: усі дійсні числа; тангенс: крім $\\tfrac{\\pi}{2} + k\\pi$',
+        'Sinus und Kosinus: $-1 \\leq y \\leq 1$; Tangens: alle reellen Zahlen': 'синус і косинус: $-1 \\leq y \\leq 1$; тангенс: усі дійсні числа',
+        'Schwingungen, Gezeiten, Tageslänge': 'коливання, припливи, тривалість дня',
         // book uk-6 mathe10-uk:
+        // funktionsklassen (lb2-3)
+        'Funktionsklasse': 'Клас функцій', 'Typische Graphen der gewählten Funktionsklasse': 'Типові графіки вибраного класу функцій',
+        // wachstumsmodell (lb2-2): Bestand = величина, Schranke = межа S
+        'Bestand Schritt für Schritt': 'Величина крок за кроком', 'Anfangsbestand $B_0$': 'Початкове значення $B_0$', 'Schranke $S$': 'Межа $S$',
+        'Anzahl der Schritte': 'Кількість кроків', 'Die <b>Differenz</b> aufeinanderfolgender Werte ist konstant.': '<b>Різниця</b> сусідніх значень стала.',
         // book uk-12 mathegy10-uk:
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:
@@ -24,7 +66,20 @@ window.BuchUK && BuchUK.add('exponential', {
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs exponential/*)
+        // CLASSES of funktionsklassen: the two rows with <b>
+        ['<b>Polstellen</b> mit senkrechten Asymptoten, oft eine waagerechte Asymptote', '<b>точки розриву</b> з вертикальними асимптотами, часто є горизонтальна асимптота'],
+        ['<b>periodisch</b>: Periode $2\\pi$ bei Sinus und Kosinus, $\\pi$ beim Tangens', '<b>періодичні</b>: період $2\\pi$ у синуса й косинуса, $\\pi$ у тангенса'],
         // book uk-6 mathe10-uk:
+        // wachstumsmodell
+        ['rekursiv: $B_0 = ', 'рекурентно: $B_0 = '], ['explizit: $', 'явно: $'],
+        ['Der <b>Quotient</b> aufeinanderfolgender Werte ist konstant: ', '<b>Частка</b> сусідніх значень стала: '], ['Der Bestand bleibt gleich.', 'Величина не змінюється.'],
+        [' % pro Schritt (Abnahme).', ' % за крок (спадання).'], [' % pro Schritt.', ' % за крок.'],
+        ['Der <b>Abstand zur Schranke</b> schrumpft mit dem Faktor $1 - k = ', '<b>Різниця до межі</b> зменшується з множником $1 - k = '],
+        ['$, der Bestand kommt $S$ immer näher, ohne sie zu überschreiten.', '$, величина дедалі ближче підходить до $S$, але не перевищує її.'],
+        ['Am Anfang wächst der Bestand fast exponentiell, in der Nähe von $\\tfrac{S}{2} = ', 'Спочатку величина зростає майже експоненціально, найшвидше — біля $\\tfrac{S}{2} = '],
+        ['$ am schnellsten, dann bremst ihn die Schranke. Eine einfache explizite Formel gibt es für diese schrittweise Rechnung nicht, man rechnet Schritt für Schritt, am besten mit einer Tabellenkalkulation.',
+            '$, потім її гальмує межа. Простої явної формули для такого покрокового обчислення немає: рахують крок за кроком, найкраще в електронній таблиці.'],
+        [' <b>Achtung:</b> Bei so großem $k$ springt der Bestand über die Schranke und schwingt.', ' <b>Увага:</b> при такому великому $k$ величина перескакує через межу й коливається.'],
         // book uk-12 mathegy10-uk:
         // book uk-20 mathegy11-uk:
         // book uk-22 mathegy11lk-uk:

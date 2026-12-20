@@ -34,6 +34,8 @@ window.BuchUK && BuchUK.add('stochastik', {
         'Relative Häufigkeit in Abhängigkeit von der Anzahl der Versuche': 'Відносна частота залежно від кількості спроб',
         'VERSUCHE n': 'СПРОБИ n', 'TREFFER': 'УСПІХИ', 'REL. HÄUFIGKEIT': 'ВІДН. ЧАСТОТА', 'WAHRSCHEINLICHKEIT': 'ЙМОВІРНІСТЬ', 'De Méré': 'Де Мере',
         // book uk-6 mathe10-uk:
+        // histo-hero (lb3)
+        'Histogramm einer Wahrscheinlichkeitsverteilung': 'Гістограма розподілу ймовірностей', 'Histogramm einer Binomialverteilung': 'Гістограма біноміального розподілу',
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:
         // book uk-13 mathe11-uk:
