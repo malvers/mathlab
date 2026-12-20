@@ -343,5 +343,15 @@ window.BuchUK && BuchUK.add('gy5', {
         // winkelpaare5: "g und h sind (nicht) parallel."
         [/g und h sind (nicht )?parallel\./g, (m, n) => 'Прямі g і h ' + (n ? 'не паралельні.' : 'паралельні.')],
         // book uk-7 mathegy5-uk:
+        // einheiten5: a unit rule of another block turns the first unit of the result line (3,5 km²) into Cyrillic before the
+        // uk-1 rule above can match the whole line, so the second one stayed Latin ("= 350 ha"); convert what is left, only
+        // inside the result paragraph and only right after a number
+        ...(() => {
+            const U = { 'km': 'км', 'm': 'м', 'dm': 'дм', 'cm': 'см', 'mm': 'мм', 't': 'т', 'kg': 'кг', 'g': 'г', 'mg': 'мг', 'd': 'доб.', 'h': 'год', 'min': 'хв',
+                's': 'с', 'km²': 'км²', 'ha': 'га', 'a': 'а', 'm²': 'м²', 'dm²': 'дм²', 'cm²': 'см²', 'mm²': 'мм²', 'm³': 'м³', 'dm³': 'дм³', 'cm³': 'см³', 'mm³': 'мм³' };
+            const K = '(' + Object.keys(U).sort((a, b) => b.length - a.length).join('|') + ')';
+            const R = new RegExp('(\\d) ' + K + '(?= [=≈]|</p>)', 'g');
+            return [[/<p class="g5-big">[^<$]*<\/p>/g, s => s.replace(R, (m, d, u) => d + ' ' + U[u])]];
+        })(),
     ]
 });
