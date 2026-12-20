@@ -45,6 +45,14 @@ window.BuchUK && BuchUK.add('os9', {
         'Eine Kugel in einem Zylinder, der genau um sie passt': 'Куля в описаному навколо неї циліндрі',
         'Die Kugel füllt immer genau $\\tfrac{2}{3}$ des Zylinders, der um sie passt. Das hat Archimedes entdeckt.':
             'Куля завжди заповнює рівно $\\tfrac{2}{3}$ описаного навколо неї циліндра. Це відкрив Архімед.',
+        // turmos9 (Halbkugel = півкуля; the volumes V_ц, V_к, V_пк and the base S_осн in Cyrillic subscripts)
+        'Turm: Zylinder + Kegel': 'Вежа: циліндр + конус', 'Silo: Zylinder + Halbkugel': 'Силос: циліндр + півкуля',
+        'Höhe des Zylinders $h$': 'Висота циліндра $h$', 'Höhe des Kegels $h_K$': 'Висота конуса $h_K$',
+        'Zylinder': 'Циліндр', 'Kegel': 'Конус', 'Halbkugel': 'Півкуля', 'Mantellinie': 'Твірна', 'Körper': 'Тіло',
+        'Turm aus einem Zylinder mit einem Kegeldach': 'Вежа з циліндра й конічного даху',
+        'Silo aus einem Zylinder mit einer Halbkugel als Dach': 'Силос із циліндра з півкулею як дахом',
+        'Zur Oberfläche gehören nur die Außenflächen: Der Deckkreis des Zylinders liegt innen und zählt nicht mit.':
+            'До площі поверхні належать лише зовнішні поверхні: верхня основа циліндра лежить усередині й не враховується.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -68,6 +76,9 @@ window.BuchUK && BuchUK.add('os9', {
         ['Steigungswinkel: $', 'Кут підйому: $'],
         // kugelos9
         ['$O = 4\\pi r^2', '$S = 4\\pi r^2'], ['$V_Z = \\pi r^2', '$V_\\text{ц} = \\pi r^2'],
+        // turmos9
+        ['V_Z = \\pi r^2 h', 'V_\\text{ц} = \\pi r^2 h'], ['V_K = \\tfrac{1}{3}', 'V_\\text{к} = \\tfrac{1}{3}'], ['V_H = \\tfrac{2}{3}', 'V_\\text{пк} = \\tfrac{2}{3}'],
+        ['A_G + 2\\pi r h', 'S_\\text{осн} + 2\\pi r h'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -81,5 +92,7 @@ window.BuchUK && BuchUK.add('os9', {
         [/^Steigungsdreieck einer Straße mit (\d+) Prozent Steigung$/, (m, p) => 'Прямокутний трикутник ухилу дороги: ' + p + ' %'],
         // dachos9
         [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Поперечний переріз двосхилого даху з нахилом $1°'],
+        // turmos9: the bold sums of the table (a word cannot start with <b>)
+        [/<td><b>(Volumen|Oberfläche)<\/b><\/td>/g, (m, w) => '<td><b>' + (w === 'Volumen' ? 'Об’єм' : 'Площа поверхні') + '</b></td>'],
     ]
 });
