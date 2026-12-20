@@ -275,6 +275,9 @@ window.BuchUK && BuchUK.add('gy6', {
         ['Auto kleiner', 'автомобіль — менше'],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
+        // titelbildgy6 (the cover of GY 6; a phrase, as the covers of os6/os8)
+        ['Titelbild: ein Kreis mit drei farbigen Achteln, die Primzahlen bis 30 als leuchtende Punkte, ein Dreieck mit seinen drei Winkeln und der Parallelen durch die Spitze, ein Dreiecksprisma im Schrägbild',
+            'Обкладинка: круг із трьома кольоровими восьмими частинами, прості числа до 30 у вигляді яскравих точок, трикутник із трьома кутами й паралельною прямою через вершину, трикутна призма на об’ємному рисунку'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
