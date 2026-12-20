@@ -102,11 +102,11 @@ window.BuchUK && BuchUK.add('os8', {
         [/Der Graph <b>fällt<\/b>: Geht man 1 nach rechts, geht es ([\d,]+) nach unten\./g, 'Графік <b>спадає</b>: якщо пройти 1 праворуч, він опускається на $1.'],
         // lgsgrafos8: one solution as the answer (notatsiia.md), after the point rule: "$L = \{(2; 3)\}$" → "$(2; 3)$"
         [/(class="b-res">)Genau eine Lösung: \$L = \\\{\(([^$]*?)\)\\\}\$/g, '$1Один розв’язок: $$($2)$$'],
-        // tarifos8: the money after the formula and the verdicts ("Bis etwa 100 min …" with the Cyrillic unit)
+        // tarifos8: the money after the formula and the verdicts ("Bis etwa 100 min …" with the Cyrillic unit; the gy8 rule may have written хв already)
         [/\$\. Dann kosten beide etwa \$([^$]*)\$\./g, '$$. Тоді обидва коштують приблизно $$$1$$.'],
         [/Die Geraden schneiden sich nicht bei positivem Verbrauch: Tarif ([AB]) ist immer günstiger\./g, 'При додатному споживанні прямі не перетинаються: тариф $1 завжди дешевший.'],
         [/Tarif ([AB]) ist immer günstiger\./g, 'Тариф $1 завжди дешевший.'],
-        [/Bis etwa ([\d.,\u202f\u00a0 ]+?) (min|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
-            (m, x, u, a, b) => 'Приблизно до ' + x + ' ' + ({ min: 'хв', kWh: 'кВт·год', km: 'км' })[u] + ' дешевший тариф ' + a + ', а понад це — тариф ' + b + '.'],
+        [/Bis etwa ([\d.,\u202f\u00a0 ]+?) (min|хв|kWh|km) ist Tarif ([AB]) günstiger, darüber Tarif ([AB])\./g,
+            (m, x, u, a, b) => 'Приблизно до ' + x + ' ' + ({ min: 'хв', 'хв': 'хв', kWh: 'кВт·год', km: 'км' })[u] + ' дешевший тариф ' + a + ', а понад це — тариф ' + b + '.'],
     ]
 });
