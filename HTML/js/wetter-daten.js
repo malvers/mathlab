@@ -23,7 +23,8 @@
     const API = 'https://api.open-meteo.com/v1/forecast';
     const DAILY = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,' +
         'wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunshine_duration,daylight_duration,sunrise,sunset,uv_index_max';
-    const HOURLY = 'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day';
+    const HOURLY = 'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day,' +
+        'direct_normal_irradiance';
     const CURRENT = 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_gusts_10m,wind_direction_10m';
     const DAYS = 14;
 
@@ -80,7 +81,14 @@
         kmh: v => v == null ? '–' : Math.round(v) + NNBSP + 'km/h',
         dirName: d => d == null ? '' : DIRS[Math.round(d / 45) % 8],
         hhmm: iso => iso ? iso.slice(11, 16) : '–',
-        hours: s => s == null ? '–' : fmt1.format(s / 3600) + NNBSP + 'h',
+        // hours of sunshine: whole hours with "ca." - a forecast is not good to the tenth of an hour
+        hours(s) {
+            if (s == null) return '–';
+            const h = s / 3600;
+            if (h < 0.25) return '0' + NNBSP + 'h';
+            if (h < 0.5) return '<' + NNBSP + '1' + NNBSP + 'h';
+            return 'ca.' + NNBSP + Math.round(h) + NNBSP + 'h';
+        },
     };
 
     // --- fetching ---
@@ -163,6 +171,7 @@
                 hour: +H.time[j].slice(11, 13), t: v(H.temperature_2m, j), pp: v(H.precipitation_probability, j),
                 mm: v(H.precipitation, j), code: v(H.weather_code, j), wind: v(H.wind_speed_10m, j),
                 gust: v(H.wind_gusts_10m, j), dir: v(H.wind_direction_10m, j), isDay: v(H.is_day, j) !== 0,
+                dni: v(H.direct_normal_irradiance, j),
             }));
             const day = {
                 date, wd: new Date(date + 'T12:00:00Z').getUTCDay(), idx: days.length, hours,
@@ -172,6 +181,10 @@
                 sunshine: v(D.sunshine_duration, i), daylight: v(D.daylight_duration, i),
                 sunrise: v(D.sunrise, i), sunset: v(D.sunset, i), uv: v(D.uv_index_max, i),
             };
+            // our own sunshine estimate replaces Open-Meteo's; a cached forecast from before has no direct light and keeps theirs
+            day.sunshineModel = day.sunshine;
+            const est = sunshine(day, raw.latitude);
+            if (est) { day.sunshine = est.sun; day.sunMax = est.max; } else { day.sunMax = day.daylight == null ? null : 0.92 * day.daylight; }
             day.look = dayCode(day);
             days.push(day);
         });
@@ -189,15 +202,67 @@
         return { t: h.t, feel: null, code: hourCode(h), isDay: h.isDay, wind: h.wind, dir: h.dir };
     }
 
+    // --- sunshine ---
+    // Open-Meteo's daily sunshine_duration counts whole model steps (1 h, further out 3 h) whose direct light passes
+    // 120 W/m2, so it is nearly all or nothing: 8.7 h on a day with a few clouds, or a flat 3.0 h from ECMWF on every day.
+    // Here each hour counts by how much of the clear-sky direct light the model lets through: an hour at 60 % of the clear
+    // sky is about 36 minutes of sun (a cloud either hides the sun or it does not). Only the part of the hour in which a
+    // clear sky would give 120 W/m2 (the WMO threshold) can count, so a cloudless December day in Altea comes to about 9 h.
+    const rad = Math.PI / 180;
+    // the sun's height (degrees) at a local clock time of a day: noon is midway between sunrise and sunset, so the time zone
+    // and summer time need no care; the declination from the day of the year (Cooper, good to about half a degree)
+    function sunElevation(lat, decl, t, noon) {
+        const s = Math.sin(lat * rad) * Math.sin(decl) + Math.cos(lat * rad) * Math.cos(decl) * Math.cos((t - noon) * 15 * rad);
+        return Math.asin(Math.max(-1, Math.min(1, s))) / rad;
+    }
+    // direct normal light under a clear sky (Meinel, with Kasten-Young air mass), W/m2
+    function clearDNI(e) {
+        if (e <= 0) return 0;
+        const z = 90 - e;
+        const am = 1 / (Math.cos(z * rad) + 0.50572 * Math.pow(96.07995 - z, -1.6364));
+        return 1353 * Math.pow(0.7, Math.pow(am, 0.678));
+    }
+    const clock = iso => +iso.slice(11, 13) + iso.slice(14, 16) / 60;
+    // { sun, max } in seconds: the expected sunshine and the most a cloudless day could give; null without the hourly data
+    function sunshine(day, lat) {
+        if (lat == null || !day.sunrise || !day.sunset || !day.hours.some(h => h.dni != null)) return null;
+        const noon = (clock(day.sunrise) + clock(day.sunset)) / 2;
+        const n = Math.round((Date.parse(day.date) - Date.UTC(+day.date.slice(0, 4), 0, 1)) / 864e5) + 1;
+        const decl = 23.45 * rad * Math.sin(2 * Math.PI * (284 + n) / 365);
+        let sun = 0, max = 0, known = 0;
+        day.hours.forEach(h => {
+            // the radiation of hour h is the mean of the hour before it: look at the clear sky in twelve 5-minute steps
+            let pot = 0, cs = 0;
+            for (let k = 0; k < 12; k++) {
+                const c = clearDNI(sunElevation(lat, decl, h.hour - 1 + (k + 0.5) / 12, noon));
+                cs += c / 12;
+                if (c > 120) pot += 1 / 12;
+            }
+            if (!pot) return;
+            max += pot;
+            if (h.dni == null) return;
+            known += pot;
+            // the models' clear sky is a little clearer than Meinel's: from 90 % of it the hour counts as fully sunny
+            sun += pot * Math.min(1, h.dni / (0.9 * cs));
+        });
+        // an hour without data counts like the known ones; with less than half of the day known there is no estimate
+        if (!max || known < max / 2) return null;
+        return { sun: sun * max / known * 3600, max: max * 3600 };
+    }
+    // the share of the possible sunshine (0 ... 1)
+    const sunRatio = d => d.sunMax ? Math.min(1, (d.sunshine || 0) / d.sunMax) : 0;
+
     // The daily weather code is the worst hour of all 24: a 10 % drizzle hour makes a rain icon, an overcast evening after
     // sunset makes a "bedeckt" day. So a dry day (or a rain code that stays under 0.3 mm and under 50 %) is drawn from its
-    // daytime sky - the share of daylight with sunshine - never darker than its code says. Open-Meteo counts sunshine from
-    // 120 W/m2 of direct light, so a cloudless winter day reaches about 0.9 of the daylight: from 0.8 it is "klar".
+    // daytime sky, never darker than its code says: half from the share of the possible sunshine (from 0.8 "klar"), half
+    // from the model's own hourly sky in daylight (a thin veil of cirrus lets the sun through, but it is not a clear sky).
     // A real chance of a shower (from 20 % or a measurable amount) keeps a cloud on the sun; the probability stands beside it.
     function dayCode(d) {
         const c = d.code;
-        const ratio = d.daylight ? (d.sunshine || 0) / d.daylight : 0;
+        const ratio = sunRatio(d);
         let sky = ratio >= 0.8 ? 0 : ratio >= 0.6 ? 1 : ratio >= 0.3 ? 2 : 3;
+        const lit = d.hours.filter(h => h.isDay && h.code != null);
+        if (lit.length) sky = Math.round((sky + lit.reduce((s, h) => s + Math.min(3, hourCode(h)), 0) / lit.length) / 2);
         if (sky === 0 && ((d.pp || 0) >= 20 || (d.mm || 0) >= 0.1)) sky = 1;
         if (c >= 51 && (d.pp == null || d.pp < 50) && (d.mm || 0) < 0.3) return sky;
         if (c != null && c <= 3) return Math.min(c, sky);
@@ -228,7 +293,7 @@
         if (!wetH.length) {
             const night = fromHour ? [] : day.hours.filter(h => h.hour < 6 && isWet(h));
             const pmax = Math.max(0, ...hs.map(h => h.pp || 0));
-            const ratio = day.daylight ? (day.sunshine || 0) / day.daylight : 0;
+            const ratio = sunRatio(day);
             if (night.length) s = 'Nachts ' + rainWord(night.map(h => h.code)) + ', tagsüber trocken';
             else if (pmax >= 30) s = 'Meist trocken, Schauer möglich (bis ' + fmt.pct(pmax) + ')';
             else if (day.look === 45 || day.look === 48) s = 'Trocken, neblig';
