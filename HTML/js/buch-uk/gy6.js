@@ -62,6 +62,20 @@ window.BuchUK && BuchUK.add('gy6', {
         'Passt.': 'Підходить.', 'Passt nicht.': 'Не підходить.',
         'Probe: Einsetzen ergibt eine wahre Aussage.': 'Перевірка: після підстановки виходить правильна рівність.',
         'Die linke Seite ist zu klein.': 'Ліва частина замала.', 'Die linke Seite ist zu groß.': 'Ліва частина завелика.',
+        // pfeile6: Ukrainian names for the pupils (Lena → Олена, Tom → Тарас, Max → Максим); однозначна / взаємно однозначна / багатозначна
+        'Schüler → Vorname': 'Учень → ім’я', 'Vorname → Schüler': 'Ім’я → учень', 'Schüler → Sitzplatz': 'Учень → місце',
+        'Zahl → Teiler': 'Число → дільники', 'Zahl → Doppeltes': 'Число → подвоєне', 'Zahl → Rest bei : 3': 'Число → остача від ділення на 3',
+        'Lena Berg': 'Олена Бондар', 'Tom Klein': 'Тарас Коваль', 'Lena Roth': 'Олена Ткач', 'Max Vogel': 'Максим Мельник', 'Lena': 'Олена', 'Max': 'Максим', 'Tom': 'Тарас',
+        'Zuordnung': 'Відповідність', 'Platz 1': 'Місце 1', 'Platz 2': 'Місце 2', 'Platz 3': 'Місце 3', 'Platz 4': 'Місце 4',
+        'Welche Art von Zuordnung ist das?': 'Який це вид відповідності?',
+        'mehrdeutig': 'багатозначна', 'eindeutig': 'однозначна', 'eineindeutig': 'взаємно однозначна',
+        'Richtig:': 'Правильно:', 'Nicht ganz.': 'Не зовсім.',
+        // darstellung6: словами, таблиця, рівняння; the axis labels with the unit after a comma (Час, год)
+        'Kerze': 'Свічка', 'Temperatur': 'Температура', 'Fahrradverleih': 'Прокат велосипедів', 'Zeile wählen': 'Пара значень',
+        'Zeit in h': 'Час, год', 'Höhe in cm': 'Висота, см', 'Uhrzeit': 'Час доби', 'Temperatur in °C': 'Температура, °C',
+        'Leihzeit in h': 'Час прокату, год', 'Preis in €': 'Ціна, €',
+        'Wortform:': 'Словами:', 'Tabelle:': 'Таблиця:', 'Gleichung:': 'Рівняння:',
+        'Keine. Die Temperatur kann man nur messen, nicht ausrechnen.': 'Немає. Температуру можна лише виміряти, а не обчислити.',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -91,6 +105,24 @@ window.BuchUK && BuchUK.add('gy6', {
         ['Fertig. Ohne Ausklammern: $', 'Готово. Без винесення за дужки: $'], ['$, mehr Arbeit.', '$ — більше роботи.'],
         // probieren6: "$x = 2$: $… = …$, і $… < …$"
         [', und $', ', і $'], ['Es passen: ', 'Підходять: '], ['Bisher passt keiner.', 'Поки що не підходить жодне.'],
+        // pfeile6: the picture's aria label (the names of the six maps in lower case), the reasons
+        ['Pfeildarstellung: ', 'Стрілкова діаграма: '],
+        ['Schüler → Vorname', 'учень → ім’я'], ['Vorname → Schüler', 'ім’я → учень'], ['Schüler → Sitzplatz', 'учень → місце'],
+        ['Zahl → Teiler', 'число → дільники'], ['Zahl → Doppeltes', 'число → подвоєне'], ['Zahl → Rest bei : 3', 'число → остача від ділення на 3'],
+        ['Von jedem Element links geht genau ein Pfeil aus, und rechts kommt bei jedem genau ein Pfeil an. Auch rückwärts ist die Zuordnung eindeutig.',
+            'Від кожного елемента ліворуч виходить рівно одна стрілка, і до кожного елемента праворуч приходить рівно одна стрілка. У зворотному напрямку відповідність теж однозначна.'],
+        ['Von jedem Element links geht genau ein Pfeil aus. ', 'Від кожного елемента ліворуч виходить рівно одна стрілка. '],
+        ['<b>mehrdeutig:</b> von einem Element gehen mehrere Pfeile aus. <b>eindeutig:</b> von jedem genau einer. <b>eineindeutig:</b> eindeutig, und auch rückwärts eindeutig.',
+            '<b>багатозначна:</b> від якогось елемента виходить кілька стрілок. <b>однозначна:</b> від кожного — рівно одна. <b>взаємно однозначна:</b> однозначна, і в зворотному напрямку теж однозначна.'],
+        // darstellung6
+        ['An einem Herbsttag wird alle zwei Stunden die Temperatur gemessen.', 'Осіннього дня кожні дві години вимірюють температуру.'],
+        ['Ein Fahrrad kostet 3 € pro Stunde Leihzeit.', 'Прокат велосипеда коштує 3 € за годину.'],
+        ['Diagramm: ', 'Діаграма: '], ['Gewählt: ', 'Вибрано: '],
+        ['Die Kerze brennt gleichmäßig, auch zwischen den vollen Stunden. Darum darf man die Punkte mit einer Linie verbinden.',
+            'Свічка горить рівномірно, також і між повними годинами. Тому точки можна з’єднати лінією.'],
+        ['Die gestrichelte Linie verbindet nur die Messpunkte. Was dazwischen geschah, weiß man nicht genau.',
+            'Пунктир лише з’єднує точки вимірювань. Що було між ними, точно не відомо.'],
+        ['Abgerechnet wird nur nach ganzen Stunden, darum gibt es nur einzelne Punkte.', 'Платять лише за цілі години, тому є тільки окремі точки.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -119,6 +151,16 @@ window.BuchUK && BuchUK.add('gy6', {
         [/Gesucht sind alle Zahlen, für die die linke Seite (kleiner|größer) als (\$[^$]*\$) ist\./g, (m, r, x) =>
             'Шукаємо всі числа, для яких ліва частина ' + (r === 'kleiner' ? 'менша від ' : 'більша за ') + x + '.'],
         [/Geprüft: (\d+) von (\d+) Werten\. /g, (m, k, n) => 'Перевірено: ' + k + ' з ' + n + ' значень. '],
+        // pfeile6: the type and the reasons ("Від «Олена» виходять 2 стрілки"), with the Ukrainian name of Lena
+        [/Die Zuordnung ist (mehrdeutig|eindeutig, aber nicht eineindeutig|eineindeutig)\. /g, (m, k) => 'Відповідність ' +
+            ({ 'mehrdeutig': 'багатозначна', 'eindeutig, aber nicht eineindeutig': 'однозначна, але не взаємно однозначна', 'eineindeutig': 'взаємно однозначна' })[k] + '. '],
+        [/Von „([^“]+)“ gehen (\d+) Pfeile aus\./g, (m, x, n) => 'Від «' + ({ 'Lena': 'Олена' }[x] || x) + '» ' +
+            BuchUK.plural(n, 'виходить', 'виходять', 'виходить') + ' ' + n + ' ' + BuchUK.plural(n, 'стрілка', 'стрілки', 'стрілок') + '.'],
+        [/Bei „([^“]+)“ kommen aber (\d+) Pfeile an, rückwärts ist die Zuordnung also nicht eindeutig\./g, (m, x, n) => 'Але до «' + ({ 'Lena': 'Олена' }[x] || x) + '» ' +
+            BuchUK.plural(n, 'приходить', 'приходять', 'приходить') + ' ' + n + ' ' + BuchUK.plural(n, 'стрілка', 'стрілки', 'стрілок') + ', тож у зворотному напрямку відповідність не однозначна.'],
+        // darstellung6: the candle (the gy5 unit rule has already made "cm" Cyrillic), "Gewählt: Uhrzeit 12 → Temperatur 14." (the table heads are the words above)
+        [/Eine Kerze ist 20 (?:cm|см) hoch\. Jede Stunde brennt sie 2,5 (?:cm|см) herunter\./g, 'Свічка має висоту 20 см. Щогодини вона згоряє на 2,5 см.'],
+        [/Gewählt: Uhrzeit (\S+) → Temperatur /g, 'Gewählt: час $1 → температура '],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
