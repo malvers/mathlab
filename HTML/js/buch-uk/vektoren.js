@@ -35,6 +35,9 @@ window.BuchUK && BuchUK.add('vektoren', {
         // Spurpunkt = слід прямої (S_xy stays), identisch / parallel / schneidend / windschief = збігаються / паралельні / перетинаються / мимобіжні
         'Parameter $t$': 'Параметр $t$',
         'identisch': 'збігаються', 'parallel': 'паралельні', 'schneidend': 'перетинаються', 'windschief': 'мимобіжні',
+        // ebene3d (lb3-3): Spannvektoren = напрямні вектори площини, Koordinatenform = координатна форма (загальне рівняння),
+        // Normalenvektor = вектор нормалі (a look ahead to grade 12), Schnittpunkt S stays
+        'Ebene und Normalenvektor': 'Площина й вектор нормалі', 'Liegt der Punkt in E?': 'Чи лежить точка в E?', 'Gerade schneidet Ebene': 'Пряма перетинає площину',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -80,6 +83,13 @@ window.BuchUK && BuchUK.add('vektoren', {
         ['$: <b>schneidend</b> im Punkt $S(', '$: прямі <b>перетинаються</b> в точці $S('],
         ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
             'Не паралельні, і система рівнянь не має розв’язків: прямі <b>мимобіжні</b>. Найкоротша відстань (червоний пунктир) $\\approx '],
+        // ebene3d (lb3-3)
+        ['$\\vec{u}$ und $\\vec{v}$ sind parallel, sie spannen keine Ebene auf.', '$\\vec{u}$ і $\\vec{v}$ паралельні, вони не задають площини.'],
+        ['Normalenvektor $\\vec{n} = ', 'Вектор нормалі $\\vec{n} = '], ['$ · Koordinatenform: $', '$ · координатна форма: $'],
+        ['Spurpunkte mit den Achsen: ', 'Точки перетину з осями: '], ['Punktprobe: $', 'Перевірка точки: $'], ['$: <b>$Q$ liegt in $E$</b>.', '$: <b>$Q$ лежить в $E$</b>.'],
+        ['$: <b>$Q$ liegt nicht in $E$</b>. Abstand $\\approx ', '$: <b>$Q$ не лежить в $E$</b>. Відстань $\\approx '],
+        [': Die Gerade ist parallel zur Ebene ', ': пряма паралельна площині '], ['und liegt in ihr.', 'і лежить у ній.'], ['und schneidet sie nicht.', 'і не перетинає її.'],
+        ['Einsetzen von $g$ in $E$: $t = ', 'Підстановка $g$ в $E$: $t = '], ['$, Schnittpunkt $S(', '$, точка перетину $S('], [' · Schnittwinkel: $', ' · кут між прямою й площиною: $'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
