@@ -129,6 +129,8 @@ window.BuchUK && BuchUK.add('gy6', {
         'Säulendiagramm der relativen Häufigkeiten': 'Стовпчаста діаграма відносних частот',
         'absolut': 'абсолютна', 'relativ': 'відносна', 'in %': 'у %',
         // book uk-3 mathe7-uk:
+        // kreisdiagramm6: the survey «Як ти добираєшся до школи?»
+        'zu Fuß': 'пішки', 'Fahrrad': 'велосипед', 'Bus oder Bahn': 'автобус або поїзд', 'Auto': 'автомобіль', 'Anteil': 'Частка', 'Winkel': 'Кут', 'zusammen': 'разом',
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     },
@@ -242,6 +244,13 @@ window.BuchUK && BuchUK.add('gy6', {
         [' (Rot ist das halbe Rad, Blau ein Drittel, Grün ein Sechstel)', ' (червона частина — половина колеса, синя — третина, зелена — шоста частина)'],
         ['. Je mehr Versuche, desto näher kommen die Säulen meistens heran.', '. Чим більше експериментів, тим ближче до неї зазвичай підходять стовпчики.'],
         // book uk-3 mathe7-uk:
+        // kreisdiagramm6: picture, survey, the angle sentence, the aria labels of the steppers ("zu Fuß kleiner")
+        ['Kreisdiagramm: Wie kommst du zur Schule?', 'Кругова діаграма: як ти добираєшся до школи?'],
+        ['Umfrage in einer Klasse: Wie kommst du zur Schule?', 'Опитування в класі: як ти добираєшся до школи?'],
+        ['Winkel = Anteil · 360°. ', 'Кут = частка · 360°. '], ['Eine Person entspricht hier $', 'Тут одній людині відповідає $'],
+        ['zu Fuß größer', 'пішки — більше'], ['zu Fuß kleiner', 'пішки — менше'], ['Fahrrad größer', 'велосипед — більше'], ['Fahrrad kleiner', 'велосипед — менше'],
+        ['Bus oder Bahn größer', 'автобус або поїзд — більше'], ['Bus oder Bahn kleiner', 'автобус або поїзд — менше'], ['Auto größer', 'автомобіль — більше'],
+        ['Auto kleiner', 'автомобіль — менше'],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     ],
@@ -303,6 +312,8 @@ window.BuchUK && BuchUK.add('gy6', {
         [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(<\/button><button type="button" data-v="rad">)/g, '$1Кубик$2'],
         [/>(\d+) Versuche</g, (m, n) => '>' + n + ' ' + BuchUK.plural(n, 'експеримент', 'експерименти', 'експериментів') + '<'],
         // book uk-3 mathe7-uk:
+        // kreisdiagramm6: the two table heads that are not plain words
+        [/<th>Anzahl<\/th>/g, '<th>Кількість</th>'], [/<th>Prozent<\/th>/g, '<th>Відсоток</th>'],
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
     ]
