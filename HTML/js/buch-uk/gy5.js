@@ -89,6 +89,19 @@ window.BuchUK && BuchUK.add('gy5', {
         'g ⊥ h: Die Geraden stehen <b>senkrecht</b> aufeinander.': 'g ⊥ h: прямі <b>перпендикулярні</b>.',
         'g und h sind weder parallel noch senkrecht. Versuche, sie parallel oder senkrecht zu stellen.':
             'g і h не паралельні й не перпендикулярні. Спробуй розташувати їх паралельно або перпендикулярно.',
+        // quader5: прямокутний паралелепіпед, об’ємний рисунок, розгортка, одиничні кубики; the faces of the net
+        'Schrägbild': 'Об’ємний рисунок', 'Netz': 'Розгортка', 'Einheitswürfel': 'Одиничні кубики', 'Ansicht': 'Вигляд',
+        'Länge a (cm)': 'Довжина a (см)', 'Breite b (cm)': 'Ширина b (см)', 'Höhe c (cm)': 'Висота c (см)',
+        'hinten': 'ззаду', 'oben': 'зверху', 'vorn': 'спереду', 'unten': 'знизу', 'links': 'ліворуч', 'rechts': 'праворуч',
+        'Gegenüberliegende Flächen haben dieselbe Farbe: Sie sind gleich groß.': 'Протилежні грані мають однаковий колір: вони рівні.',
+        'Alle Kanten gleich lang: ein Würfel.': 'Усі ребра однакові: це куб.',
+        // rechteck5: площа S і периметр P (the letters are a rule), розбиття або доповнення
+        'Zusammengesetzte Figur': 'Складена фігура', 'Figur': 'Фігура', 'Zerlegen': 'Розбиття', 'Ergänzen': 'Доповнення', 'Weg': 'Спосіб',
+        'Zieh an der Ecke. Ein Kästchen ist 1 cm lang und 1 cm breit, also 1 cm² groß.': 'Тягни за вершину. Клітинка має довжину 1 см і ширину 1 см, тобто площу 1 см².',
+        'Ein Quadrat: alle vier Seiten gleich lang.': 'Квадрат: усі чотири сторони однакові.', 'Zerlegen in zwei Rechtecke:': 'Розбиваємо на два прямокутники:',
+        'Zum großen Rechteck ergänzen und das fehlende Stück abziehen:': 'Доповнюємо до великого прямокутника й віднімаємо зайвий шматок:',
+        'Erstaunlich: Der Umfang ist so groß wie beim ganzen Rechteck, weil die Stufe genauso lang ist wie die fehlenden Seiten.':
+            'Дивовижно: периметр такий самий, як у цілого прямокутника, бо «сходинка» має таку саму довжину, як відсутні сторони.',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -121,6 +134,8 @@ window.BuchUK && BuchUK.add('gy5', {
         // koord5
         [' geht durch A und B, ', ' проходить через A і B, '], [' durch C und D.', ' — через C і D.'],
         ['Getroffen! A liegt auf ', 'Влучно! A лежить у точці '], ['<b>Aufgabe:</b> Zieh A auf den Punkt ', '<b>Завдання:</b> перетягни A в точку '],
+        // quader5
+        ['Alle 12 Kanten zusammen: ', 'Усі 12 ребер разом: '],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ],
@@ -231,6 +246,22 @@ window.BuchUK && BuchUK.add('gy5', {
                 [/^Winkel von (\d+) Grad$/, 'Кут $1°'],
             ];
         })(),
+        // the lengths, areas and volumes of the widgets in Cyrillic (notatsiia.md): "24 cm²" → "24 см²", "\text{ cm}^2" → "\text{ см}^2"
+        [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß²³])/g, (m, d, u, p) => d + ' ' + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м' })[u] + p],
+        [/\\text\{( ?)(mm|cm|dm|km|m)\}/g, (m, s, u) => '\\text{' + s + ({ 'mm': 'мм', 'cm': 'см', 'dm': 'дм', 'km': 'км', 'm': 'м' })[u] + '}'],
+        // rechteck5 and quader5: the area S (German A), the perimeter P (German u) and the surface area S (German O) as Ukrainian textbooks
+        // write them; the volume V stays
+        [/<p class="g5-big">A = /g, '<p class="g5-big">S = '], [/\$A = a \\cdot b = /g, '$$S = a \\cdot b = '],
+        [/<p class="g5-big">u = /g, '<p class="g5-big">P = '], [/\$u = 2 \\cdot a \+ 2 \\cdot b = /g, '$$P = 2 \\cdot a + 2 \\cdot b = '],
+        [/<p class="g5-big">O = /g, '<p class="g5-big">S = '], [/\$O = 2 \\cdot \(ab \+ ac \+ bc\)/g, '$$S = 2 \\cdot (ab + ac + bc)'],
+        [/^Rechteck aus (\d+) Einheitsquadraten$/, (m, n) => 'Прямокутник із ' + n + ' ' + BuchUK.plural(n, 'одиничного квадрата', 'одиничних квадратів', 'одиничних квадратів')],
+        [/<p>Das ist 1 Reihe mit (\d+) Kästchen\.<\/p>/, (m, a) => '<p>Це 1 ряд з ' + a + ' ' + BuchUK.plural(a, 'клітинки', 'клітинок', 'клітинок') + '.</p>'],
+        [/<p>Das sind (\d+) Reihen mit je (\d+) Kästchen\.<\/p>/, (m, b, a) => '<p>Це ' + b + ' ' + BuchUK.plural(b, 'ряд', 'ряди', 'рядів') + ' по ' + a + ' ' +
+            BuchUK.plural(a, 'клітинці', 'клітинки', 'клітинок') + '.</p>'],
+        [/<p>Zusammen (\d+) (cm²|см²)<\/p>/, '<p>Разом $1 см²</p>'],
+        [/^Quader (\d+) mal (\d+) mal (\d+)$/, 'Прямокутний паралелепіпед $1 × $2 × $3'],
+        [/(\d+) Schicht(?:en)? mit je (\d+) · (\d+) = (\d+) Würfeln\./g, (m, c, a, b, n) => c + ' ' + BuchUK.plural(c, 'шар', 'шари', 'шарів') + ' по ' + a + ' · ' + b +
+            ' = ' + n + ' ' + BuchUK.plural(n, 'кубику', 'кубики', 'кубиків') + '.'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]

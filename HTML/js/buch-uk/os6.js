@@ -15,7 +15,16 @@
 window.BuchUK && BuchUK.add('os6', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs os6/*)
+        // TANS (tangramos6): the names of the seven tans (lower case as in German, the square and the parallelogram as words of gy6)
+        'großes Dreieck': 'великий трикутник', 'mittleres Dreieck': 'середній трикутник', 'kleines Dreieck': 'малий трикутник', 'Quadrat': 'Квадрат',
+        'Parallelogramm': 'Паралелограм',
         // book uk-1 mathe5-uk:
+        // wuerfelbauos6: тіло з кубиків, план споруди (вигляд згори з висотами), вигляд спереду / справа; об’єм, площа поверхні
+        'Treppe': 'Сходинки', 'Turm': 'Вежа', 'Mauer': 'Стіна', 'Selbst bauen': 'Своя споруда', 'Körper': 'Тіло', 'vorne': 'спереду',
+        'Körper aus Würfeln im Schrägbild': 'Тіло з кубиків на об’ємному рисунку', 'Bauplan: Draufsicht mit den Höhen': 'План: вигляд згори з висотами',
+        'Bauplan': 'План', 'von vorn': 'вигляд спереду', 'von rechts': 'вигляд справа', 'Neu': 'Спочатку',
+        'Tippe im Bauplan auf ein Feld: Die Zahl sagt, wie viele Würfel dort übereinander stehen (bis 3, dann wieder 0). Kantenlänge 1 cm.':
+            'Натисни на клітинку плану: число показує, скільки кубиків там стоїть один на одному (до 3, потім знову 0). Довжина ребра 1 см.',
         // book uk-2 mathe6-uk:
         // book uk-3 mathe7-uk:
     },
@@ -28,6 +37,9 @@ window.BuchUK && BuchUK.add('os6', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os6/*)
         // book uk-1 mathe5-uk:
+        // wuerfelbauos6: "<b>7</b> кубиків · об’єм $7\text{ см}^3$ · площа поверхні $30\text{ см}^2$"
+        [/<b>(\d+)<\/b> Würfel · Volumen \$/g, (m, n) => '<b>' + n + '</b> ' + BuchUK.plural(n, 'кубик', 'кубики', 'кубиків') + ' · об’єм $'],
+        [/\$ · Oberfläche \$/g, '$$ · площа поверхні $$'], [/\\text\{ ?cm\}/g, '\\text{ см}'],
         // book uk-2 mathe6-uk:
         // book uk-3 mathe7-uk:
     ]

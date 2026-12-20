@@ -249,3 +249,16 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Drachen (Viereck) | дельтоїд |
 | um 3 Uhr, um halb zwei | о 3:00, о пів на другу (1:30) |
 | Rechter Winkel: Viertelkreis mit Punkt | in Ukraine a small square; both named once |
+| Würfel, Kante, Ecke, Fläche (eines Körpers) | куб, ребро, вершина, грань |
+| Quader | прямокутний паралелепіпед |
+| Schrägbild, Verzerrungswinkel, Verkürzungsverhältnis | об’ємний рисунок (косокутна проєкція), кут нахилу, коефіцієнт скорочення |
+| Vollmodell, Kantenmodell | суцільна модель, каркасна модель |
+| Würfelnetz, Kreuznetz, Klebelasche | розгортка куба, розгортка-хрест, клапан для склеювання |
+| Grundfläche, Deckfläche (ABCD, EFGH) | нижня основа, верхня основа |
+| Umfang u, Flächeninhalt A, Oberfläche O, Volumen V | периметр P, площа S, площа поверхні S, об’єм V (also in the widgets, by rules; the German letters named once) |
+| zerlegen / ergänzen (Flächen) | розбити / доповнити |
+| Einheitsquadrat, Einheitswürfel | одиничний квадрат, одиничний кубик |
+| a (Ar), ha | а (ар, «сотка»), га |
+| Hohlmaße, Liter | міри місткості, літр |
+| Bauplan, von vorn, von rechts | план (вигляд згори з висотами), вигляд спереду, вигляд справа |
+| Spielwürfel, Augenzahl | гральний кубик, кількість точок |

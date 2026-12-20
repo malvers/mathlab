@@ -88,6 +88,17 @@ window.BuchUK && BuchUK.add('os5', {
         'auf Ganze': 'до цілих', 'auf Zehntel': 'до десятих', 'auf Hundertstel': 'до сотих', 'Runden': 'Округлення', 'Neue Zahl': 'Нове число',
         'Der Zahlenstrahl zeigt nur den Ausschnitt zwischen den beiden möglichen Ergebnissen, wie unter einer Lupe. Zieh den Punkt.':
             'Числовий промінь показує лише частину між двома можливими результатами, як під лупою. Перетягни точку.',
+        // wuerfelnetzos5: розгортка куба, грані, гральний кубик
+        'Zufälliges Netz': 'Випадкова розгортка', 'Alles löschen': 'Очистити все',
+        'Tippe Quadrate an, um sie hinzuzufügen oder wegzunehmen. Sechs zusammenhängende Quadrate werden sofort geprüft.':
+            'Натискай на квадрати, щоб додати або прибрати їх. Шість з’єднаних квадратів перевіряються одразу.',
+        'Ein Würfel hat 6 Flächen, also besteht jedes Würfelnetz aus 6 Quadraten.': 'Куб має 6 граней, тому кожна розгортка куба складається з 6 квадратів.',
+        'Die Quadrate hängen nicht alle zusammen.': 'Не всі квадрати з’єднані між собою.',
+        'Jedes Quadrat muss mit einer ganzen Kante an ein anderes stoßen.': 'Кожен квадрат має прилягати до іншого цілою стороною.',
+        'Beim Falten würden die rot markierten Quadrate aufeinanderliegen, und eine Fläche des Würfels bliebe offen.':
+            'Якщо скласти, червоні квадрати лягли б один на одного, а одна грань куба лишилася б відкритою.',
+        'Die Zahlen zeigen, wie ein Spielwürfel beschriftet wäre: Gegenüberliegende Flächen haben dieselbe Farbe und ergeben zusammen 7.':
+            'Числа показують, як були б позначені грані грального кубика: протилежні грані мають однаковий колір і разом дають 7.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -128,6 +139,8 @@ window.BuchUK && BuchUK.add('os5', {
         // rundenos5 (the same pieces as zahlenstrahl5 in gy5.js)
         ['Bei 5, 6, 7, 8 oder 9 wird <b>aufgerundet</b>.', 'Якщо це 5, 6, 7, 8 або 9, округлюємо <b>в більший бік</b>.'],
         ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Якщо це 0, 1, 2, 3 або 4, округлюємо <b>в менший бік</b>.'],
+        // wuerfelnetzos5
+        ['<b>Kein Würfelnetz.</b>', '<b>Це не розгортка куба.</b>'], ['<b>Ein Würfelnetz!</b>', '<b>Це розгортка куба!</b>'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -275,5 +288,10 @@ window.BuchUK && BuchUK.add('os5', {
             ({ 'Ganze': 'цілих', 'Zehntel': 'десятих', 'Hundertstel': 'сотих' })[a] + '.'],
         [/>Mitte ([\d\u202f ,]+)</g, '>Середина $1<'],
         [/^Zahlenstrahl zwischen (.+) und (.+)$/, 'Числовий промінь між $1 і $2'],
+        // wuerfelnetzos5: the count of squares (квадрат, квадрати, квадратів), the aria label, the nets found
+        [/<p>Wähle 6 Quadrate aus(?:, es fehlen noch (\d+))?\.<\/p>/, (m, k) => '<p>Вибери 6 квадратів' + (k ? ', бракує ще ' + k : '') + '.</p>'],
+        [/Das sind (\d+) Quadrate\. Ein Würfel hat nur 6 Flächen\./, 'Це $1 квадратів. А куб має лише 6 граней.'],
+        [/^Gitter mit (\d+) ausgewählten Quadraten$/, (m, n) => 'Сітка, на якій вибрано ' + n + ' ' + BuchUK.plural(n, 'квадрат', 'квадрати', 'квадратів')],
+        [/Gefunden: (\d+) von 11 verschiedenen Würfelnetzen\./, 'Знайдено: $1 з 11 різних розгорток куба.'],
     ]
 });
