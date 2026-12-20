@@ -58,7 +58,7 @@ window.BuchUK && BuchUK.add('daten', {
         ['Der Umsatz hat sich <b>verdoppelt</b>. Das rechte Bild ist doppelt so hoch, aber auch doppelt so breit.',
             'Виторг <b>подвоївся</b>. Правий малюнок удвічі вищий, але й удвічі ширший.'],
         ['Das Auge vergleicht Flächen: $2 \\cdot 2 = 4$, das Bild wirkt <b>viermal</b> so groß. Als Körper gezeichnet sogar $2^3 = 8$-mal.',
-            'Око порівнює площі: $2 \\cdot 2 = 4$, малюнок здається <b>учетверо</b> більшим. А якщо намалювати його об’ємним тілом, то навіть у $2^3 = 8$ разів.'],
+            'Око порівнює площі: $2 \\cdot 2 = 4$, тож малюнок здається <b>учетверо</b> більшим. А намальований як тіло — навіть у $2^3 = 8$ разів.'],
         // book uk-9 mathegy7-uk:
         // book uk-11 mathegy9-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):

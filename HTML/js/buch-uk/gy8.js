@@ -86,7 +86,7 @@ window.BuchUK && BuchUK.add('gy8', {
         // book uk-4 mathe8-uk:
         // termbaum8
         ['Gerechnet wird von unten nach oben.', 'Обчислюють знизу вгору.'],
-        ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'Натисни на вузол — і його частина виразу засвітиться.'],
+        ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'Торкнися вузла — і його частина виразу підсвітиться.'],
         // wegzeit8
         ['Mia ist in der Schule angekommen.', 'Марічка прийшла до школи.'], ['Der Graph steigt gleichmäßig.', 'Графік рівномірно піднімається.'],
         ['Der Graph verläuft waagerecht: Die Zeit läuft, der Weg bleibt gleich.', 'Графік іде горизонтально: час минає, а відстань не змінюється.'],
@@ -130,6 +130,7 @@ window.BuchUK && BuchUK.add('gy8', {
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy8/*)
+        [/<th>Original<\/th><th>Bild<\/th>/g, '<th>Оригінал</th><th>Образ</th>'],
         // book uk-2 mathe6-uk:
         // rueckwaerts8: the puzzle in words in the present tense (no gendered past for the speaker: «Я задумую число …»), the try, the backward solution
         [/Ich denke mir eine Zahl und rechne: (.+?)\. Heraus kommt \$([^$]*)\$\. Welche Zahl war es\?/g, (m, ops, e) => 'Я задумую число й обчислюю: ' +

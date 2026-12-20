@@ -44,15 +44,15 @@ window.BuchUK && BuchUK.add('gleichungen', {
         ['Teile durch die Zahl vor dem $x$: ', 'Поділи на число перед $x$: '],
         // book uk-4 mathe8-uk:
         // waage (the whole sentences with L = ℝ and L = { }: «будь-яке число є коренем», «коренів немає», as the chapter text)
-        ['Gelöst: $x = ', 'Розв’язано: $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. Зроби перевірку: підстав значення в перший рядок.'],
-        ['Beide Seiten sind gleich: Jede Zahl ist Lösung, $L = \\mathbb{R}$.', 'Обидві частини однакові: будь-яке число є коренем.'],
+        ['Gelöst: $x = ', 'Розв’язано: $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. Зроби перевірку: підстав це значення в перший рядок.'],
+        ['Beide Seiten sind gleich: Jede Zahl ist Lösung, $L = \\mathbb{R}$.', 'Обидві частини однакові: коренем є будь-яке число.'],
         ['Widerspruch: Es gibt keine Lösung, $L = \\{\\,\\}$.', 'Суперечність: рівняння не має коренів.'],
-        ['Schreib die Umformung, die du auf <b>beide</b> Seiten anwenden willst.', 'Запиши перетворення, яке хочеш виконати з <b>обома</b> частинами.'],
+        ['Schreib die Umformung, die du auf <b>beide</b> Seiten anwenden willst.', 'Запиши перетворення, яке хочеш застосувати до <b>обох</b> частин.'],
         ['Das verstehe ich nicht. Beispiele: ', 'Не розумію. Приклади: '], ['Hinter dem Rechenzeichen fehlt eine Zahl.', 'Після знака дії бракує числа.'],
         ['Mit $x$ multiplizieren oder durch $x$ teilen ist keine sichere Umformung, $x$ könnte $0$ sein.', 'Множити на $x$ або ділити на $x$ ризиковано: $x$ може дорівнювати $0$.'],
         ['Durch $0$ darf man nicht teilen.', 'Ділити на $0$ не можна.'],
-        ['Mit $0$ multiplizieren macht aus jeder Gleichung $0 = 0$, dabei geht die Information verloren.', 'Множення на $0$ перетворює будь-яке рівняння на $0 = 0$, і вся інформація втрачається.'],
-        ['Bring alle $x$ auf eine Seite: ', 'Перенеси всі доданки з $x$ в одну частину: '], ['Bring die Zahl auf die andere Seite: ', 'Перенеси число в іншу частину: '],
+        ['Mit $0$ multiplizieren macht aus jeder Gleichung $0 = 0$, dabei geht die Information verloren.', 'Множення на $0$ перетворює будь-яке рівняння на $0 = 0$, і вся інформація губиться.'],
+        ['Bring alle $x$ auf eine Seite: ', 'Перенеси всі $x$ в одну частину: '], ['Bring die Zahl auf die andere Seite: ', 'Перенеси число в іншу частину: '],
         ['Teile durch die Zahl vor dem $x$: ', 'Поділи на число перед $x$: '],
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:

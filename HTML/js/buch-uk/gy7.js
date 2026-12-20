@@ -73,7 +73,7 @@ window.BuchUK && BuchUK.add('gy7', {
         'Ziehen zum Drehen': 'Перетягни, щоб повернути', 'Dreiecksprisma': 'Трикутна призма', 'Sechseckprisma': 'Шестикутна призма',
         // schraegbild7 (Schrägbild = об’ємний рисунок, Zweitafelbild = дві проєкції: Aufriss / Grundriss = вигляд спереду / вигляд згори,
         // Rissachse = вісь проєкцій x12, Ordnungslinie = лінія зв’язку, wahre Länge = справжня довжина)
-        'Schrägbild': 'Об’ємний рисунок', 'Zweitafelbild': 'Дві проєкції', 'Wahre Länge': 'Справжня довжина', 'Darstellung': 'Зображення', 'Körper': 'Тіло',
+        'Schrägbild': 'Об’ємний рисунок', 'Zweitafelbild': 'Дві проєкції', 'Wahre Länge': 'Справжня довжина', 'Darstellung': 'Подання', 'Körper': 'Тіло',
         'Quadr. Pyramide': 'Чотирикутна піраміда', 'Kante $b$': 'Ребро $b$', 'Deckkante $b$': 'Ребро верхньої основи $b$', 'Grundkante $a$': 'Ребро основи $a$',
         'Höhe $h$': 'Висота $h$', 'AUFRISS': 'ВИГЛЯД СПЕРЕДУ', 'GRUNDRISS': 'ВИГЛЯД ЗГОРИ',
         // faltnetz7
@@ -114,7 +114,7 @@ window.BuchUK && BuchUK.add('gy7', {
         // schraegbild7, faltnetz7, drittel7 for the pyramids (Schrägbild = рисунок (косокутна проєкція), Zweitafelbild = креслення у двох
         // проєкціях, Aufriss / Grundriss = вигляд спереду / згори, Ordnungslinie = лінія зв’язку; the bodies as gy6 of uk-2)
         'Fichtenholz': 'Ялина', 'Glas': 'Скло', 'Stahl': 'Сталь', 'Schrägbild': 'Об’ємний рисунок', 'Zweitafelbild': 'Дві проєкції', 'Wahre Länge': 'Справжня довжина',
-        'Darstellung': 'Зображення', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Kante $b$': 'Ребро $b$', 'Höhe $h$': 'Висота $h$', 'Stoff': 'Матеріал',
+        'Darstellung': 'Подання', 'Körper': 'Тіло', 'Grundkante $a$': 'Ребро основи $a$', 'Kante $b$': 'Ребро $b$', 'Höhe $h$': 'Висота $h$', 'Stoff': 'Матеріал',
         'Deckkante $b$': 'Ребро верхньої основи $b$', 'Breite $b$': 'Ширина $b$',
         'Würfel': 'Куб', 'Quader': 'Прямокутний паралелепіпед', 'Dreiecksprisma': 'Трикутна призма', 'Sechseckprisma': 'Шестикутна призма',
         'Quadr. Pyramide': 'Чотирикутна піраміда', 'Quadratische Pyramide': 'Чотирикутна піраміда', 'Dreieckspyramide': 'Трикутна піраміда',
@@ -127,7 +127,7 @@ window.BuchUK && BuchUK.add('gy7', {
             'Ребро куба має довжину $a$. Усі три піраміди мають вершину в одній і тій самій вершині куба. Основа кожної — квадрат площею $S_\\text{осн} = a^2$, а висота $h = a$.',
         // diagramm7 (Säulen-, Linien-, Kreisdiagramm = стовпчаста, лінійна, кругова діаграма; the voters of the class election get
         // Ukrainian names as in lb4: Анна, Богдан, Віктор, Дарина)
-        'zu Fuß': 'Пішки', 'Fahrrad': 'Велосипед', 'Bus, Bahn': 'Автобус, поїзд', 'Auto': 'Авто',
+        'zu Fuß': 'пішки', 'Fahrrad': 'велосипед', 'Bus, Bahn': 'автобус, поїзд', 'Auto': 'автомобіль',
         'Anna': 'Анна', 'Ben': 'Богдан', 'Cem': 'Віктор', 'Dana': 'Дарина', 'Antworten': 'Відповіді', 'Stimmen': 'Голоси', 'cm': 'см',
         'Säulendiagramm': 'Стовпчаста', 'Liniendiagramm': 'Лінійна', 'Kreisdiagramm': 'Кругова', 'Diagramm': 'Діаграма',
         'Woche': 'Тиждень', 'Anteil': 'Частка', 'Winkel': 'Кут', 'weniger': 'менше', 'mehr': 'більше',
@@ -185,7 +185,7 @@ window.BuchUK && BuchUK.add('gy7', {
         ['Die vier Seitenflächen sind Trapeze mit der Höhe $h_s \\approx ', 'Чотири бічні грані — трапеції з висотою $h_s \\approx '],
         // book uk-4 mathe8-uk:
         // umstellen7: the end of the steps and the check with numbers
-        ['Fertig. Mit Zahlen: ', 'Готово. На числах: '], ['. Probe: ', '. Перевірка: '], ['Stahl, $', 'Сталь, $'], ['Wasser, $', 'Вода, $'],
+        ['Fertig. Mit Zahlen: ', 'Готово. З числами: '], ['. Probe: ', '. Перевірка: '], ['Stahl, $', 'Сталь, $'], ['Wasser, $', 'Вода, $'],
         // kreisgerade7
         [' Die Sekante geht durch $M$: Die Sehne ist ein Durchmesser.', ' Січна проходить через $M$: хорда є діаметром.'],
         // kreiswinkel7 (Zentri-Peripheriewinkelsatz = теорема про вписаний кут, Peripheriewinkelsatz = її наслідок)
@@ -213,7 +213,7 @@ window.BuchUK && BuchUK.add('gy7', {
         ['(So einfach geht es, wenn $M$ im Viereck liegt.)', '(Так просто це, якщо $M$ лежить усередині чотирикутника.)'],
         // book uk-5 mathe9-uk:
         // schraegbild7 (the areas S_осн, S_біч, S_повн and the density ρ as in the Ukrainian pages, German G, M, O, ϱ)
-        [' · Ecken $', ' · вершини $'], ['$ · Kanten $', '$ · ребра $'], ['$ · Flächen $', '$ · грані $'], ['Ecken $e = ', 'Вершини $e = '],
+        [' · Ecken $', ' · вершини: $'], ['$ · Kanten $', '$ · ребра: $'], ['$ · Flächen $', '$ · грані: $'], ['Ecken $e = ', 'Вершини: $\\text{В} = '],
         ['<b>Schrägbild:</b> Kanten, die nach hinten gehen, zeichnest du unter $45^\\circ$ und auf die <b>Hälfte</b> verkürzt. Alle anderen Kanten haben ihre wahre Länge. Verdeckte Kanten sind gestrichelt.',
             '<b>Об’ємний рисунок:</b> ребра, що йдуть углиб, проводь під кутом $45^\\circ$ і скорочуй <b>удвічі</b>. Усі інші ребра мають справжню довжину. Невидимі ребра — штрихові.'],
         ["<b>Aufriss</b> (oben): der Körper von vorn. <b>Grundriss</b> (unten): von oben. Zusammengehörige Punkte liegen auf einer <b>Ordnungslinie</b> senkrecht zur Rissachse $x_{12}$. Bezeichnung: $A'$ im Grundriss, $A''$ im Aufriss.",
@@ -222,9 +222,9 @@ window.BuchUK && BuchUK.add('gy7', {
         [" liegt schräg im Raum. In beiden Rissen erscheint sie <b>verkürzt</b>. Drehe sie im Grundriss um $S'$, bis sie parallel zur Rissachse liegt: $B_0'$. Die Ordnungslinie führt zu $B_0''$. Die Strecke ",
             " лежить у просторі похило. На обох проєкціях воно <b>скорочене</b>. Поверни його на вигляді згори навколо $S'$, поки воно не стане паралельним осі проєкцій: $B_0'$. Лінія зв’язку веде до $B_0''$. Відрізок "],
         [' zeigt die <b>wahre Länge</b>.', ' показує <b>справжню довжину</b>.'], ['Gemessen: $', 'Виміряно: $'],
-        ['$h_s$ ist die Höhe einer Seitenfläche, hier gemessen: $h_s \\approx ', '$h_s$ — апофема (висота бічної грані), тут виміряно: $h_s \\approx '],
+        ['$h_s$ ist die Höhe einer Seitenfläche, hier gemessen: $h_s \\approx ', '$h_s$ — висота бічної грані (апофема), тут виміряно: $h_s \\approx '],
         ['$V = V_{\\text{groß}} - V_{\\text{klein}}$: Ergänze den Stumpf zur ganzen Pyramide (Höhe $', '$V = V_{\\text{вел}} - V_{\\text{мал}}$: доповни зрізану піраміду до повної (висота $'],
-        ['$ cm) und ziehe die kleine Spitze ab.', '$ см) і відніми малу піраміду біля вершини.'],
+        ['$ cm) und ziehe die kleine Spitze ab.', '$ см) і відніми малу верхню піраміду.'],
         ['Die vier Seitenflächen sind Trapeze mit der Höhe $h_s \\approx ', 'Чотири бічні грані — трапеції з висотою $h_s \\approx '],
         ['$G = a \\cdot b$ · $M = u \\cdot h$ · $O = 2G + M$ · $V = G \\cdot h$',
             '$S_\\text{осн} = a \\cdot b$ · $S_\\text{біч} = P_\\text{осн} \\cdot h$ · $S_\\text{повн} = 2S_\\text{осн} + S_\\text{біч}$ · $V = S_\\text{осн} \\cdot h$'],

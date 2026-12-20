@@ -17,7 +17,7 @@ window.BuchUK && BuchUK.add('os8', {
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
         // the materials of zylinderos8 (RHO), the three examples of tarifos8 (TARIFE: Handy = мобільний зв’язок, Carsharing = каршеринг)
         // and of zaehlenos8 (ZAEHL: Zahlenschloss = кодовий замок, Ring = диск, Menü = комплексний обід, Outfit = комплект одягу)
-        'Holz': 'Деревина', 'Aluminium': 'Алюміній', 'Stahl': 'Сталь',
+        'Holz': 'Дерево', 'Aluminium': 'Алюміній', 'Stahl': 'Сталь',
         'Handy': 'Мобільний зв’язок', 'Minuten': 'хвилини', '€ pro Minute': '€ за хвилину', 'Strom': 'Електроенергія', 'kWh im Jahr': 'кВт·год на рік',
         '€ pro kWh': '€ за кВт·год', 'Carsharing': 'Каршеринг', 'Kilometer': 'кілометри', '€ pro km': '€ за км',
         'Zahlenschloss': 'Кодовий замок', '1. Ring': '1-й диск', '2. Ring': '2-й диск', '3. Ring': '3-й диск', 'Kombinationen': 'комбінацій',
@@ -60,7 +60,7 @@ window.BuchUK && BuchUK.add('os8', {
         'Material': 'Матеріал', 'Radius $r$': 'Радіус $r$', 'Innenradius $r_i$': 'Внутрішній радіус $r_i$', 'Höhe $h$': 'Висота $h$',
         'Mantel': 'Бічна поверхня', 'u = 2πr': 'C = 2πr', 'Größe': 'Величина', 'Formel und Wert': 'Формула і значення',
         'Grundfläche (Kreisring)': 'Основа (кільце)', 'Außenmantel': 'Зовнішня бічна поверхня', 'Innenmantel': 'Внутрішня бічна поверхня',
-        'Grundfläche': 'Площа основи', 'Oberfläche': 'Площа повної поверхні', 'Volumen': 'Об’єм',
+        'Grundfläche': 'Площа основи', 'Oberfläche': 'Площа поверхні', 'Volumen': 'Об’єм',
         'Der Mantel ist ein Rechteck: so breit wie der Umfang des Grundkreises, so hoch wie der Zylinder.':
             'Бічна поверхня — це прямокутник: його ширина дорівнює довжині кола основи, а висота — висоті циліндра.',
         'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':

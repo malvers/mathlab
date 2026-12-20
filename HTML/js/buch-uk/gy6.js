@@ -157,6 +157,7 @@ window.BuchUK && BuchUK.add('gy6', {
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
+        ['Äpfel: 1 кг kostet 2,50 €', 'Яблука: 1 кг коштує 2,50 €'],
         // book uk-2 mathe6-uk:
         // bruchbild6
         ['Bruch: $', 'Дріб: $'], ['Dezimalzahl: $', 'Десятковий дріб: $'], ['Prozent: $', 'У відсотках: $'],

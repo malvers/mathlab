@@ -26,7 +26,7 @@ window.BuchUK && BuchUK.add('os7', {
         // tageszinsos7: K капітал, Z відсотки, p % відсоткова ставка (terminolohiia uk-3); the days are rules below
         'Kapital $K$': 'Капітал $K$', 'Zinssatz $p\\,\\%$': 'Відсоткова ставка $p\\,\\%$', 'Tage $t$': 'Кількість днів $t$', 'Jahr': 'Рік',
         // dichteos7
-        'Stoff': 'Речовина', 'Länge $a$': 'Довжина $a$', 'Breite $b$': 'Ширина $b$', 'Höhe $c$': 'Висота $c$',
+        'Stoff': 'Матеріал', 'Länge $a$': 'Довжина $a$', 'Breite $b$': 'Ширина $b$', 'Höhe $c$': 'Висота $c$',
         // quadrantos7 (Quadrant = координатна чверть)
         'nur P': 'лише P', 'an der x-Achse': 'відносно осі x', 'an der y-Achse': 'відносно осі y', 'am Ursprung': 'відносно початку координат',
         'Spiegeln': 'Відобразити',
