@@ -50,6 +50,16 @@ window.BuchUK && BuchUK.add('analysis', {
         'Beispiele:': 'Приклади:', 'Zähler:': 'Чисельник:', 'Nenner:': 'Знаменник:', 'Grad 0': 'Степінь 0', 'Grad 1': 'Степінь 1', 'Grad 2': 'Степінь 2',
         'Grad des Zählers': 'Степінь чисельника', 'Grad des Nenners': 'Степінь знаменника', 'Faktor $k$': 'Множник $k$',
         'Graph einer gebrochenrationalen Funktion mit Polstellen, Lücken und Asymptoten': 'Графік дробово-раціональної функції з полюсами, «дірками» й асимптотами',
+        // steckbrief (lb1-5): Funktion aus Bedingungen = функція за умовами («Steckbrief»), Ansatz = «шукаємо у вигляді»
+        'Parabel durch 3 Punkte': 'Парабола через 3 точки', 'Kubisch: Extrempunkt + 2 Punkte': 'Кубічна: точка екстремуму + 2 точки',
+        'Kubisch: Wendepunkt mit Tangente + Punkt': 'Кубічна: точка перегину з дотичною + точка', 'Bedingungen': 'Умови',
+        'Steigung im Wendepunkt $m$': 'Кутовий коефіцієнт у точці перегину $m$', 'Funktion aus Bedingungen': 'Функція за умовами',
+        // optimieren (lb1-5): Zielfunktion = цільова функція, Nebenbedingung = додаткова умова; the surface of the tin is S (German O, by a rule),
+        // the pen keeps the widget's A as in mathegy9-uk (funktionen: 'A in m²' = 'A, м²')
+        'Schachtel': 'Коробка', 'Dose': 'Банка', 'Problem': 'Задача', 'Zielfunktion': 'Цільова функція', 'Lösung mit der Ableitung': 'Розв’язання за допомогою похідної',
+        'x in cm': 'x, см', 'V in cm³': 'V, см³', 'r in cm': 'r, см', 'O in cm²': 'S, см²', 'x in m': 'x, м',
+        'Karton mit ausgeschnittenen Ecken': 'Картон із вирізаними кутами', 'Zylindrische Dose': 'Циліндрична банка', 'Gehege an einer Mauer': 'Загін біля стіни',
+        'Mauer': 'Стіна', '30 cm': '30 см', '20 cm': '20 см',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -115,6 +125,22 @@ window.BuchUK && BuchUK.add('analysis', {
         ['$ · hebbare Lücken', '$ · усувні розриви («дірки»)'], ['$ · hebbare Lücke', '$ · усувний розрив («дірка»)'],
         ['Nullstellen: ', 'Нулі: '], [' · Polstellen: ', ' · полюси: '],
         ['$ mit Vorzeichenwechsel', '$ зі зміною знака'], ['$ ohne Vorzeichenwechsel', '$ без зміни знака'], [' (senkrechte Asymptote)', ' (вертикальна асимптота)'],
+        // steckbrief (lb1-5)
+        ['Lösung: $f(x) = ', 'Розв’язок: $f(x) = '], ['Ansatz: $f(x) = ', 'Шукаємо у вигляді: $f(x) = '],
+        ['Achtung: Bei $E$ ist $f\'\'(x) = 0$, das ist ein Sattelpunkt, kein Extrempunkt.', 'Увага: у точці $E$ маємо $f\'\'(x) = 0$, це сідлова точка, а не точка екстремуму.'],
+        ['Probe: $f\'\'(', 'Перевірка: $f\'\'('], ['< 0$, also ein Hochpunkt.', '< 0$, отже, це точка максимуму.'], ['> 0$, also ein Tiefpunkt.', '> 0$, отже, це точка мінімуму.'],
+        ['Mit diesen Bedingungen hat das Gleichungssystem keine eindeutige Lösung. Zwei Punkte mit gleichem $x$?',
+            'За цих умов система рівнянь не має єдиного розв’язку. Дві точки з однаковим $x$?'],
+        // optimieren (lb1-5): the three tasks and the sentences after the result (the result sentence itself is a rule)
+        ['Aus einem Karton von 30 cm × 20 cm werden an den Ecken Quadrate mit der Seite $x$ ausgeschnitten und die Ränder hochgeklappt. Für welches $x$ wird das Volumen der offenen Schachtel am größten?',
+            'Із картону розміром 30 см × 20 см на кутах вирізають квадрати зі стороною $x$ і загинають краї догори. За якого $x$ об’єм відкритої коробки найбільший?'],
+        ['Eine zylindrische Dose soll 1 Liter fassen ($V = \\pi r^2 h = 1000\\,\\text{cm}^3$). Für welchen Radius $r$ braucht man am wenigsten Blech?',
+            'Циліндрична банка має вміщувати 1 літр ($V = \\pi r^2 h = 1000\\,\\text{см}^3$). За якого радіуса $r$ на неї піде найменше жерсті?'],
+        ['Mit 60 m Zaun soll an einer Mauer ein rechteckiges Gehege abgesteckt werden. Die Mauer bildet eine Seite. Wie groß wird die Fläche höchstens?',
+            '60 м паркану мають огородити біля стіни прямокутний загін. Стіна утворює одну сторону. Якою найбільшою може бути площа?'],
+        [' Die zweite Lösung $x \\approx ', ' Другий корінь $x \\approx '], ['$ liegt außerhalb von $0 < x < 10$.', '$ лежить поза проміжком $0 < x < 10$.'],
+        [' Dann ist $h = ', ' Тоді $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '\\,\\text{см} = 2r$: найкраща банка має однакові висоту й ширину.'],
+        [' Die Seite parallel zur Mauer ist dann $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.', ' Сторона, паралельна стіні, тоді має довжину $60 - 2 \\cdot 15 = 30\\,\\text{м}$.'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -141,6 +167,17 @@ window.BuchUK && BuchUK.add('analysis', {
         // bruchfunktion (lb1-4): "… mit einem Loch.", "Nullstellen: keine", "Polstellen: keine" (the rules run before the phrases)
         [/ mit (Löchern|einem Loch)\./g, (m, w) => w === 'Löchern' ? ' з виколотими точками.' : ' з виколотою точкою.'],
         [/Nullstellen: keine(?![a-zäöüß])/g, 'Нулі: немає'], [/Polstellen: keine(?![a-zäöüß])/g, 'полюси: немає'],
+        // optimieren (lb1-5): the surface of the tin (German O) is S, the pen keeps A; units in Cyrillic; only the
+        // sentences of this widget (the formulas with their own numbers, "Bei $x = …$:", "… ergibt … mit … (Maximum).")
+        [/\$O(\(r\) = 2\\pi r\^2|'\(r\) = 4\\pi r)/g, '$S$1'],
+        [/>Bei \$([a-z]) = ([^$]*)\\,\\text\{(cm|m)\}\$: \$([VOA]) \\approx /g,
+            (m, v, x, u, q) => '>При $' + v + ' = ' + x + '\\,\\text{' + (u === 'cm' ? 'см' : 'м') + '}$: $' + (q === 'O' ? 'S' : q) + ' \\approx '],
+        [/(<p style="margin:8px 0 0">\$[^$]*\$) ergibt \$([a-z]) \\approx ([^$]*)\\,\\text\{(cm|m)\}\$ mit \$([VOA]) \\approx ([^$]*)\$ \((Maximum|Minimum)\)\./g,
+            (m, a, v, x, u, q, y, k) => a + ' дає $' + v + ' \\approx ' + x + '\\,\\text{' + (u === 'cm' ? 'см' : 'м') + '}$, при цьому $' + (q === 'O' ? 'S' : q) + ' \\approx ' + y +
+                '$ (' + (k === 'Maximum' ? 'максимум' : 'мінімум') + ').'],
+        // the value of the slider ("2,5 cm") and the labels of the sketch ("r = 3 cm, h = 35,37 cm", "44 m", "x = 8 m")
+        [/^(\d+(?:,\d+)?) (cm|m)$/, (m, n, u) => n + ' ' + (u === 'cm' ? 'см' : 'м')],
+        [/>r = (\d+(?:,\d+)?) cm, h = (\d+(?:,\d+)?) cm</g, '>r = $1 см, h = $2 см<'], [/>(x = )?(\d+(?:,\d+)?) m</g, '>$1$2 м<'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
