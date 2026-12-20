@@ -32,6 +32,20 @@ window.BuchUK && BuchUK.add('gy8', {
         'Einsetzungsverfahren': 'Спосіб підстановки', 'Gleichsetzungsverfahren': 'Спосіб порівняння', 'Additionsverfahren': 'Спосіб додавання',
         'Verfahren': 'Спосіб', 'Nächster Schritt': 'Наступний крок', 'Neues Gleichungssystem': 'Нова система рівнянь',
         'Die beiden Geraden des Gleichungssystems und ihr Schnittpunkt': 'Дві прямі системи рівнянь і точка їх перетину',
+        // streckung8 (zentrische Streckung = гомотетія, Streckfaktor = коефіцієнт гомотетії k; the centre keeps the widget's Z)
+        'Streckfaktor $k$': 'Коефіцієнт $k$', 'gleich': 'однаковий', 'Fläche': 'Площа',
+        'Winkel bei $A$': 'Кут при $A$',
+        // aehnlich8 (the head "Seiten­verhältnis" has a soft hyphen)
+        'Ein Beispiel zeigen': 'Показати приклад', 'Zurücksetzen': 'Скинути', 'gegeben': 'дано', 'dein Dreieck': 'твій трикутник',
+        'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': 'Даний трикутник і другий трикутник для порівняння',
+        'klein': 'малий', 'mittel': 'середній', 'groß': 'великий', 'Winkel, gegeben': 'Кути, дано', 'Winkel bei dir': 'Твої кути', 'Seiten\u00adverhältnis': 'Відношення сторін',
+        // gulliver8 ('Oberfläche', 'Volumen' are the os8 words of the same page; 'Einheitswürfel', a single cube here, is a rule: gy5 has the plural word)
+        'k = 12 (Gulliver)': 'k = 12 (Гуллівер)', 'Streckfaktor': 'Коефіцієнт подібності', 'großer Würfel': 'великий куб',
+        'Faktor': 'Коефіцієнт', 'Kantenlänge': 'Довжина ребра',
+        // schatten8 (Försterdreieck = трикутник лісника, Stab = жердина)
+        'Schattenmethode': 'Метод тіні', 'Försterdreieck': 'Трикутник лісника', 'Methode': 'Метод', 'Sonnenhöhe': 'Висота Сонця', 'Abstand $d$ zum Baum': 'Відстань $d$ до дерева',
+        'Höhe ausrechnen': 'Обчислити висоту', 'Neuer Baum': 'Нове дерево', 'Stab 2 m': 'Жердина 2 м',
+        'Baum und Stab mit ihren Schatten': 'Дерево й жердина з їхніми тінями', 'Höhenmessung mit dem Försterdreieck': 'Вимірювання висоти трикутником лісника',
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -60,6 +74,26 @@ window.BuchUK && BuchUK.add('gy8', {
         ['Alle $x$ nach links, alle Zahlen nach rechts, dann teilen.', 'Усі доданки з $x$ — ліворуч, усі числа — праворуч, потім поділи.'],
         ['Multipliziere so, dass die Zahlen vor $y$ entgegengesetzt gleich werden.', 'Помнож так, щоб коефіцієнти при $y$ стали протилежними числами.'],
         ['Addiere die beiden Gleichungen: $y$ fällt weg.', 'Додай обидва рівняння: $y$ зникає.'],
+        // streckung8
+        ['Mit $k = 0$ fallen alle Bildpunkte auf $Z$: Das Bild ist nur noch ein Punkt.', 'При $k = 0$ усі точки-образи потрапляють у $Z$: образ — це лише точка.'],
+        ['Mit $k = 1$ bleibt jeder Punkt, wo er ist.', 'При $k = 1$ кожна точка залишається на місці.'],
+        ['Mit $k = -1$ ist die Streckung eine Punktspiegelung an $Z$.', 'При $k = -1$ гомотетія — це центральна симетрія відносно $Z$.'],
+        [' Alle Winkel bleiben gleich.', ' Усі кути зберігаються.'],
+        ['Zieh an $Z$, $A$, $B$ und $C$. Die gestrichelten Strahlen beginnen in $Z$ und gehen durch Punkt und Bildpunkt.',
+            'Пересувай $Z$, $A$, $B$ і $C$. Штрихові промені починаються в $Z$ і проходять через точку та її образ.'],
+        // aehnlich8
+        ['Die drei Punkte liegen auf einer Geraden: Das ist kein Dreieck.', 'Три точки лежать на одній прямій: це не трикутник.'],
+        [' Mit $k = 1$ sind die Dreiecke sogar kongruent.', ' При $k = 1$ трикутники навіть рівні.'], ['Noch nicht ähnlich: ', 'Ще не подібні: '],
+        ['Nur ein Winkel stimmt.', 'Збігається лише один кут.'], ['Kein Winkel stimmt.', 'Жоден кут не збігається.'], [' Die Seitenverhältnisse sind verschieden.', ' Відношення сторін різні.'],
+        ['Zieh die gelben Ecken auf die Gitterpunkte. Schaffst du ein Dreieck, das ähnlich zum gegebenen ist, aber anders liegt?',
+            'Перетягуй жовті вершини у вузли сітки. Чи вдасться тобі побудувати трикутник, подібний до даного, але розташований інакше?'],
+        // gulliver8
+        ['Gulliver ist 12-mal so groß wie ein Liliputaner. Seine Haut hat also die $144$-fache Fläche, sein Körper das $1728$-fache Volumen. ',
+            'Гуллівер у 12 разів вищий за ліліпута. Отже, площа його шкіри в $144$ рази більша, а об’єм тіла — у $1728$ разів більший. '],
+        ['Bei Jonathan Swift rechnen die Mathematiker des Kaisers genau so und geben ihm jeden Tag Essen für 1724 Liliputaner, vier weniger als $12^3$.',
+            'У Джонатана Свіфта математики імператора рахують саме так і щодня дають йому їжу для 1724 ліліпутів — на чотири менше, ніж $12^3$.'],
+        // schatten8
+        ['Deine Peillinie geht über die Spitze hinweg: Geh näher heran.', 'Твоя лінія візування проходить над верхівкою: підійди ближче.'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
@@ -106,6 +140,36 @@ window.BuchUK && BuchUK.add('gy8', {
         [/Setze \$([xy]) = (-?\d+)\$ in Gleichung I \(umgestellt\) ein\./g, 'Підстав $$$1 = $2$$ у перетворене рівняння I.'],
         [/Setze \$([xy]) = (-?\d+)\$ in Gleichung I ein\./g, 'Підстав $$$1 = $2$$ у рівняння I.'],
         [/Schritt (\d+) von (\d+): erst selbst überlegen, dann aufdecken\./g, 'Крок $1 з $2: спочатку поміркуй, потім відкрий.'],
+        // streckung8: the aria label, the sentences with k
+        // streckung8: the head of the table as a rule ("Bild" is Рисунок in gy5; here the image of a mapping, образ)
+        [/<th>Original<\/th><th>Bild<\/th><th>Verhältnis<\/th>/g, '<th>Фігура</th><th>Образ</th><th>Відношення</th>'],
+        // gulliver8: the single unit cube in the picture and in the head of the table (gy5 has the plural word "Одиничні кубики")
+        [/(class="g8-lab"[^>]*>)Einheitswürfel(?=<)/g, '$1Одиничний кубик'], [/<th>Einheitswürfel<\/th>/g, '<th>Одиничний кубик</th>'],
+        [/Zentrische Streckung des Dreiecks ABC am Zentrum Z mit dem Faktor ([^"<]*)/g, 'Гомотетія трикутника ABC з центром Z і коефіцієнтом $1'],
+        [/Bei negativem \$k\$ liegt jeder Bildpunkt auf der anderen Seite von \$Z\$\. Die Bildstrecken sind \$\|k\| = ([^$]*)\$-mal so lang\./g,
+            'При від’ємному $$k$$ кожна точка-образ лежить по інший бік від $$Z$$. Кожен відрізок-образ дорівнює відрізку, помноженому на $$|k| = $1$$.'],
+        [/(Eine <b>Vergrößerung<\/b>|<b>Eine Verkleinerung<\/b>): Jede Strecke wird \$([^$]*)\$-mal so lang, die Fläche \$k\^2 = ([^$]*)\$-mal so groß\./g,
+            (m, w, a, b) => (/Vergr/.test(w) ? '<b>Збільшення</b>' : '<b>Зменшення</b>') + ': кожен відрізок множиться на $' + a + '$, а площа — на $k^2 = ' + b + '$.'],
+        // aehnlich8: the verdict with k
+        [/<b class="g-ok">Ähnlich!<\/b> Alle Winkel stimmen überein, und alle Seiten sind mit demselben Faktor \$k \\approx ([^$]*)\$ gestreckt\./g,
+            '<b class="g-ok">Подібні!</b> Усі кути збігаються, і всі сторони помножено на той самий коефіцієнт $$k \\approx $1$$.'],
+        // gulliver8: the picture's label and the sentence for k = 1 … 5 (у 2 рази, у 8 разів)
+        [/Ein Einheitswürfel und ein Würfel aus (\d+) hoch drei Einheitswürfeln/g, 'Одиничний кубик і куб із $1³ одиничних кубиків'],
+        [/Alle Längen werden \$(\d+)\$-mal so groß, jede Fläche \$(\d+)\^2 = (\d+)\$-mal so groß, das Volumen \$(\d+)\^3 = (\d+)\$-mal so groß\./g,
+            (m, k, a, a2, b, b3) => 'Усі довжини збільшуються в $' + k + '$ ' + BuchUK.plural(k, 'раз', 'рази', 'разів') + ', кожна площа — у $' + a + '^2 = ' + a2 + '$ ' +
+                BuchUK.plural(a2, 'раз', 'рази', 'разів') + ', об’єм — у $' + b + '^3 = ' + b3 + '$ ' + BuchUK.plural(b3, 'раз', 'рази', 'разів') + '.'],
+        // schatten8: the shadow method and the forester's triangle (the metres in Cyrillic)
+        [/Gemessen: Der Stab ist \$2\$ m hoch, sein Schatten ist \$s \\approx ([^$]*)\$ m lang\. Der Schatten des Baums ist \$S \\approx ([^$]*)\$ m lang\./g,
+            'Виміряно: жердина має висоту $$2$$ м, її тінь — $$s \\approx $1$$ м. Тінь дерева — $$S \\approx $2$$ м.'],
+        [/Die Sonnenstrahlen fallen parallel ein\. Das blaue und das gelbe Dreieck sind deshalb ähnlich: /g, 'Сонячні промені падають паралельно. Тому синій і жовтий трикутники подібні: '],
+        [/(<span class="b-res">\$H = [^$]*\$) m<\/span>\. Tatsächlich ist der Baum \$([^$]*)\$ m hoch\./g, '$1 м</span>. Насправді висота дерева $$$2$$ м.'],
+        [/Du hältst ein gleichschenklig-rechtwinkliges Dreieck vor das Auge \(Augenhöhe \$1\{,\}6\$ m\) und peilst an seiner langen Seite entlang\. Diese Linie steigt unter \$45\^\\circ\$: /g,
+            'Ти тримаєш рівнобедрений прямокутний трикутник біля ока (висота очей $$1{,}6$$ м) і дивишся вздовж його довгої сторони. Ця лінія піднімається під кутом $$45^\\circ$$: '],
+        [/Auf \$d = ([^$]*)\$ m steigt sie um \$([^$]*)\$ m\./g, 'на відстані $$d = $1$$ м вона піднімається на $$$2$$ м.'],
+        [/<b class="g-ok">Treffer!<\/b> Du siehst genau die Spitze\. (<span class="b-res">\$H = d \+ 1\{,\}6\\,\\text\{m\} = [^$]*\$) m<\/span>/g, '<b class="g-ok">Влучно!</b> Ти бачиш саме верхівку. $1 м</span>'],
+        [/Du siehst den Baum in \$([^$]*)\$ m Höhe, unter der Spitze: Geh weiter zurück\./g, 'Ти бачиш дерево на висоті $$$1$$ м, нижче від верхівки: відійди далі.'],
+        // the TeX units of the gy8 widgets in Cyrillic (after the sentence rules above, which still see the German \text{m})
+        [/\\text\{( ?)(mm|cm|dm|km|m|kg|g)\}/g, (m, s, u) => '\\text{' + s + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м', kg: 'кг', g: 'г' })[u] + '}'],
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
