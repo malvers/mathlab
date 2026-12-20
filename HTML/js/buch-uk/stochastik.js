@@ -38,6 +38,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         'Histogramm einer Wahrscheinlichkeitsverteilung': 'Гістограма розподілу ймовірностей', 'Histogramm einer Binomialverteilung': 'Гістограма біноміального розподілу',
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:
+        // bernoulli-baum (lb2-1): Treffer = успіх, Niete = невдача; the tree letters T/N → У/Н (rule below), \binom → C_n^k (notatsiia.md)
+        'Stufen $n$:': 'Етапи $n$:', 'Anzahl der Stufen': 'Кількість етапів', 'Trefferwahrscheinlichkeit $p$': 'Ймовірність успіху $p$',
+        'Genau $k$ Treffer:': 'Рівно $k$ успіхів:', 'Anzahl der Treffer': 'Кількість успіхів',
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -68,6 +71,8 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:
+        // bernoulli-baum: the aria-label of the tree (an SVG attribute: a phrase, uk-8)
+        ['Baumdiagramm einer Bernoulli-Kette', 'Дерево ймовірностей схеми Бернуллі'],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
@@ -96,6 +101,14 @@ window.BuchUK && BuchUK.add('stochastik', {
         // book uk-6 mathe10-uk:
         // book uk-10 mathegy8-uk:
         // book uk-12 mathegy10-uk:
+        // bernoulli-baum: the two result lines with C_n^k instead of \binom, and the letters of the tree T/N (Treffer/Niete) → У/Н
+        // (успіх/невдача), only inside this tree
+        [/Pfade mit genau (\d+) Treffern: \$\\binom\{(\d+)\}\{(\d+)\} = (\d+)\$ · jeder hat die Wahrscheinlichkeit \$/g, (m, k, n, k2, c) => 'Гілок рівно з ' + k + ' ' +
+            BuchUK.plural(k, 'успіхом', 'успіхами', 'успіхами') + ': $C_{' + n + '}^{' + k2 + '} = ' + c + '$ · кожна має ймовірність $'],
+        [/Formel von Bernoulli: \$P\(X = (\d+)\) = \\binom\{(\d+)\}\{(\d+)\}/g, 'Формула Бернуллі: $P(X = $1) = C_{$2}^{$3}'],
+        [/^(<svg class="st-tree"[^>]*aria-label="Baumdiagramm einer Bernoulli-Kette">)([\s\S]*)$/, (m, head, body) => head + body
+            .replace(/(font-weight:700">)([TN])(<\/text>)/g, (x, a, l, b) => a + (l === 'T' ? 'У' : 'Н') + b)
+            .replace(/(<text x="10" y="20">)([TN]+)(<\/text>)/g, (x, a, k, b) => a + k.replace(/[TN]/g, l => (l === 'T' ? 'У' : 'Н')) + b)],
         // book uk-13 mathe11-uk:
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:

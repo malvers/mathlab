@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 10 · Розділ 2.1 · Випадкові величини й правила для гілок | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Розподіли ймовірностей, стовпчаста діаграма, «рівно k», «щонайменше k», «щонайбільше k». Розділ 2.1 інтерактивного підручника Математика · Gymnasium 10: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.1 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.1 · ТЕМАТИЧНИЙ БЛОК 2 · ЛИСТОПАД</p>
+            <h1>Випадкові величини й правила для гілок</h1>
+            <p class="b-hero-lead">Хто кидає два кубики, той рідко цікавиться самою парою — найчастіше важить <b>число</b>: сума очок, виграш, кількість шісток.
+                Такі числа називають <b>випадковими величинами</b>. Ти складатимеш їхній розподіл імовірностей, рахуватимеш за деревами ймовірностей і правилами для гілок
+                та дізнаєшся, що в теорії ймовірностей означають «рівно», «щонайменше» і «щонайбільше».</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">3 ЛАБОРАТОРІЇ</span><span class="b-chip">ІГРИ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>задавати <b>випадкову величину</b> й знаходити її можливі значення</li>
+                <li>складати <b>розподіл імовірностей</b> і подавати його таблицею, стовпчастою діаграмою або гістограмою</li>
+                <li>обчислювати ймовірності багатоетапних експериментів за <b>деревом імовірностей</b>, <b>правилами для гілок</b> і <b>підрахунком</b></li>
+                <li>чітко формулювати й обчислювати події на кшталт «рівно $k$», «щонайменше $k$» і «щонайбільше $k$», зокрема через <b>протилежну подію</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1/6" data-ph="напр. 1/6"><p class="b-q-text">Яка ймовірність випадіння шістки на одному кубику?</p><div class="b-sol"><p>$\tfrac16$</p></div></div>
+            <div class="b-q" data-ans="1/4" data-ph="Дріб"><p class="b-q-text">Монету підкидають двічі. Яка ймовірність, що обидва рази випаде герб?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac12 = \tfrac14$</p></div></div>
+            <div class="b-q" data-ans="5/6" data-ph="Дріб"><p class="b-q-text">Яка ймовірність, що на одному кубику <b>не</b> випаде шістка?</p><div class="b-sol"><p>$1 - \tfrac16 = \tfrac56$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Скільки наслідків має кидання червоного й синього кубиків?</p><div class="b-mc"><button>$12$</button><button>$21$</button><button>$36$</button></div><div class="b-sol"><p>$6 \cdot 6 = 36$ пар</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">СУМИ ОЧОК</div>
+            <div class="b-text"><p>Киньте два кубики сто разів і щоразу записуйте суму очок.</p>
+                <ul><li>Яка сума випадає найчастіше, а яка найрідше? Чому?</li><li>Зобразіть свої частоти стовпчастою діаграмою.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЩОНАЙМЕНШЕ ОДНА ШІСТКА</div>
+            <div class="b-text"><p>Ви закладаєтеся, що за $n$ кидків випаде щонайменше одна шістка.</p>
+                <ul><li>Починаючи з якого $n$ парі вигідне, тобто ви частіше виграєте, ніж програєте? Спершу оцініть, потім перевірте.</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+            <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА В КУБИКИ</span><span class="b-lab-what">Дерево ймовірностей і правила для гілок</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВГАДУВАННЯ В ТЕСТІ</div>
+            <div class="b-text"><p>У тесті 5 запитань, до кожного 4 відповіді, з яких рівно одна правильна. Хтось позначає всі відповіді навмання.</p>
+                <ul><li>Яка ймовірність 5 правильних відповідей? А щонайменше 3?</li><li>Яка кількість правильних відповідей найімовірніша?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Випадкові величини й розподіли" data-toc-k="1" data-toc-short="1 Розподіли">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Випадкові величини й розподіли</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Два кубики мають 36 рівноможливих наслідків, але лише 11 можливих сум очок. Сума 7 утворюється шістьма способами:
+                (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) і (6, 1), а сума 2 — лише одним. Тому в дослідженні 7 випадає найчастіше.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИПАДКОВА ВЕЛИЧИНА Й РОЗПОДІЛ</div>
+                <div class="b-text">
+                    <p><b>Випадкова величина</b> $X$ ставить у відповідність кожному наслідку випадкового експерименту дійсне число.</p>
+                    <p><b>Розподіл імовірностей</b> величини $X$ указує для кожного значення $x_i$ ймовірність $P(X = x_i)$. Разом вони дають $1$.</p>
+                    <p>Його подають <b>таблицею</b>, <b>стовпчастою діаграмою</b> (над $x_i$ — відрізок завдовжки $P(X = x_i)$) або <b>гістограмою</b> (стовпчики завширшки 1, їхня площа — це ймовірність).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Запис:</b> $P(X = 7)$ читають «ймовірність того, що $X$ набуває значення 7». $P(X \leq 3)$ об’єднує всі значення до 3.</p>
+            <p class="b-note"><b>Перевірка:</b> якщо сума ймовірностей не дорівнює рівно 1, то бракує якогось значення або є помилка в обчисленнях.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЗАДАЙ ВИПАДКОВУ ВЕЛИЧИНУ</div>
+        <p class="b-help" style="margin:0 0 12px">Ліворуч 36 наслідків (рядок — перший кубик, стовпчик — другий). У кожній клітинці записано значення $X$. Праворуч — розподіл.</p>
+        <div data-widget="verteilung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТРИ МОНЕТИ</div>
+            <div class="b-text"><p>Підкидають три монети, $X$ — кількість гербів. Склади розподіл.</p></div>
+            <div class="b-sol"><p>8 рівноможливих наслідків (Г — герб, Ч — число): ЧЧЧ · ГЧЧ, ЧГЧ, ЧЧГ · ГГЧ, ГЧГ, ЧГГ · ГГГ.</p>
+                <p><span class="b-res">$P(X = 0) = \tfrac18$, $P(X = 1) = \tfrac38$, $P(X = 2) = \tfrac38$, $P(X = 3) = \tfrac18$</span>, разом $\tfrac88 = 1$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ВИГРАШ ЯК ВИПАДКОВА ВЕЛИЧИНА</div>
+            <div class="b-text"><p>Гра на колесі фортуни коштує 1 € ставки. З імовірністю $\tfrac12$ не повертається нічого, з імовірністю $\tfrac14$ — ставка, з імовірністю $\tfrac14$ — 5 €. $X$ — виграш.</p></div>
+            <div class="b-sol"><p>Виграш = виплата − ставка: $X$ набуває значень $-1$, $0$ і $4$ з імовірностями $\tfrac12$, $\tfrac14$, $\tfrac14$.</p>
+                <p>Щось виграти: <span class="b-res">$P(X > 0) = P(X = 4) = \tfrac14$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Два кубики, $X$ — сума очок. Обчисли $P(X = 7)$, $P(X = 2)$ і $P(X \geq 10)$.</p></div>
+            <div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$, $\;\tfrac{1}{36}$, $\;\tfrac{3 + 2 + 1}{36} = \tfrac16$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$X$ — більше з двох чисел очок на кубиках. Склади розподіл (інтерактив допоможе).</p></div>
+            <div class="b-sol"><p>$P(X = k) = \tfrac{2k - 1}{36}$: $\tfrac{1}{36}$, $\tfrac{3}{36}$, $\tfrac{5}{36}$, $\tfrac{7}{36}$, $\tfrac{9}{36}$, $\tfrac{11}{36}$ для $k = 1, \ldots, 6$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Із урни, у якій 3 червоні й 2 сині кульки, виймають дві без повернення. $X$ — кількість червоних. Склади розподіл.</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac25 \cdot \tfrac14 = \tfrac{1}{10}$, $P(X = 2) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$, $P(X = 1) = 1 - \tfrac{1}{10} - \tfrac{3}{10} = \tfrac{6}{10}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Чи є це розподілом імовірностей? а) значення 1, 2, 3, 4 з імовірностями 0,1; 0,35; 0,4; 0,2 &nbsp; б) ті самі значення з імовірностями 0,25; 0,25; 0,3; 0,2</p></div>
+            <div class="b-sol"><p>а) Ні, сума дорівнює $1{,}05$. &nbsp; б) Так, усі ймовірності лежать між 0 і 1, а їхня сума дорівнює 1.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$X$ — різниця чисел очок на двох кубиках (більше мінус менше). Склади розподіл. Яке значення найімовірніше?</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac{6}{36}$, $P(X = 1) = \tfrac{10}{36}$, $P(X = 2) = \tfrac{8}{36}$, $P(X = 3) = \tfrac{6}{36}$, $P(X = 4) = \tfrac{4}{36}$, $P(X = 5) = \tfrac{2}{36}$. Найімовірніша <span class="b-res">різниця 1</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1/6" data-ph="Дріб"><p class="b-q-text">Два кубики: чому дорівнює $P(\text{сума очок} = 7)$?</p><div class="b-sol"><p>$\tfrac{6}{36} = \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="Дріб"><p class="b-q-text">Три монети, $X$ — кількість гербів. Чому дорівнює $P(X = 2)$?</p><div class="b-sol"><p>ГГЧ, ГЧГ, ЧГГ: $\tfrac38$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яка таблиця є розподілом імовірностей?</p><div class="b-mc"><button>$0{,}5$; $0{,}3$; $0{,}3$</button><button>$0{,}2$; $0{,}5$; $0{,}3$</button><button>$0{,}6$; $0{,}6$; $-0{,}2$</button></div><div class="b-sol"><p>Усі значення між 0 і 1, а сума — рівно 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Правила для гілок і підрахунок" data-toc-k="2" data-toc-short="2 Гілки">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Правила для гілок і підрахунок</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Щонайменше одна шістка за чотири кидки — це дуже багато гілок дерева. Протилежна подія — одна-єдина гілка «чотири рази не шістка»
+                з імовірністю $\left(\tfrac56\right)^4 \approx 0{,}482$. Отже, $P(\text{щонайменше одна шістка}) = 1 - 0{,}482 \approx 0{,}518$. Починаючи з чотирьох кидків, парі вигідне.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛА ДЛЯ ГІЛОК І ПІДРАХУНОК</div>
+                <div class="b-text">
+                    <p><b>Правило множення (уздовж гілки):</b> ймовірність гілки дорівнює добутку ймовірностей уздовж цієї гілки.</p>
+                    <p><b>Правило додавання (гілок):</b> ймовірність події дорівнює сумі ймовірностей усіх гілок, що до неї належать.</p>
+                    <p><b>Підрахунок:</b> якщо всі гілки події мають однакову ймовірність, множать кількість гілок на ймовірність однієї гілки. При $n$ етапах з успіхом або невдачею є $C_n^k$ гілок рівно з $k$ успіхами (на графічному калькуляторі: <code>nCr</code>).</p>
+                    <p>«щонайменше $k$»: $P(X \geq k)$ · «щонайбільше $k$»: $P(X \leq k)$ · «хоча б один»: $1 - P(\text{жодного})$, це <b>протилежна подія</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Переклад умови:</b> «більше ніж 2» означає $X \geq 3$, «менше ніж 2» — $X \leq 1$, «не більше ніж 2» — $X \leq 2$.</p>
+            <p class="b-note"><b>Без повернення</b> ймовірності змінюються від етапу до етапу, з поверненням — залишаються тими самими.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МАЙСТЕРНЯ ДЕРЕВА ЙМОВІРНОСТЕЙ</div>
+        <p class="b-help" style="margin:0 0 12px">Налаштуй урну, вибери з поверненням чи без і подію. Відповідні гілки підсвічуються.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ВГАДУВАННЯ В ТЕСТІ</div>
+            <div class="b-text"><p>5 запитань, до кожного 4 відповіді, усе навмання. $X$ — кількість правильних відповідей. Обчисли $P(X = 3)$ і $P(X \geq 3)$.</p></div>
+            <div class="b-sol"><p>Одна гілка з 3 успіхами: $0{,}25^3 \cdot 0{,}75^2 \approx 0{,}00879$. Таких гілок $C_5^3 = 10$: $P(X = 3) \approx 0{,}0879$.</p>
+                <p>$P(X \geq 3) = 0{,}0879 + 5 \cdot 0{,}25^4 \cdot 0{,}75 + 0{,}25^5 \approx$ <span class="b-res">$0{,}104$</span>, тобто трохи більше ніж 10 %.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПРОТИЛЕЖНА ПОДІЯ</div>
+            <div class="b-text"><p>Яка ймовірність, що за десять кидків випаде хоча б одна шістка?</p></div>
+            <div class="b-sol"><p>Протилежна подія: десять разів не шістка, $\left(\tfrac56\right)^{10} \approx 0{,}162$.</p>
+                <p><span class="b-res">$P(X \geq 1) = 1 - \left(\tfrac56\right)^{10} \approx 0{,}838$</span>. Без протилежної події довелося б додавати десять доданків.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · РІВНО k УСПІХІВ</div>
+        <p class="b-help" style="margin:0 0 12px">Усі гілки рівно з $k$ успіхами мають однакову ймовірність. Їх треба лише полічити.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Монету підкидають тричі. Обчисли $P(\text{рівно 2 рази герб})$, $P(\text{щонайменше 1 раз герб})$ і $P(\text{щонайбільше 1 раз герб})$.</p></div>
+            <div class="b-sol"><p>$\tfrac38$, $\;1 - \tfrac18 = \tfrac78$, $\;\tfrac18 + \tfrac38 = \tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Урна з 3 червоними й 2 синіми кульками, двічі виймають кульку <b>з</b> поверненням. Яка ймовірність двох червоних, а яка — двох кульок різного кольору?</p></div>
+            <div class="b-sol"><p>$\tfrac35 \cdot \tfrac35 = \tfrac{9}{25} = 0{,}36$; $2 \cdot \tfrac35 \cdot \tfrac25 = \tfrac{12}{25} = 0{,}48$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Баскетболістка влучає 70 % штрафних кидків. Вона кидає тричі. Яка ймовірність рівно двох влучань, а яка — щонайменше двох?</p></div>
+            <div class="b-sol"><p>$P(X = 2) = 3 \cdot 0{,}7^2 \cdot 0{,}3 = 0{,}441$; $P(X \geq 2) = 0{,}441 + 0{,}7^3 = 0{,}784$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Скільки разів щонайменше треба кинути кубик, щоб з імовірністю понад 90 % випала хоча б одна шістка?</p></div>
+            <div class="b-hint"><p>$1 - \left(\tfrac56\right)^n > 0{,}9$ означає $\left(\tfrac56\right)^n < 0{,}1$. Перебери значення $n$.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^{12} \approx 0{,}112$, $\left(\tfrac56\right)^{13} \approx 0{,}093$: <span class="b-res">13 разів</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Кубик кидають десять разів, $X$ — кількість шісток. Запиши через $P(X \leq \ldots)$: а) більше ніж 2 шістки &nbsp; б) менше ніж 4 &nbsp; в) щонайменше 2, але щонайбільше 5</p></div>
+            <div class="b-sol"><p>а) $1 - P(X \leq 2)$ &nbsp; б) $P(X \leq 3)$ &nbsp; в) $P(X \leq 5) - P(X \leq 1)$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="11/36" data-ph="Дріб"><p class="b-q-text">Яка ймовірність, що за два кидки випаде хоча б одна шістка?</p><div class="b-sol"><p>$1 - \tfrac{25}{36} = \tfrac{11}{36}$</p></div></div>
+        <div class="b-q" data-ans="0,441" data-ph="Десятковий дріб"><p class="b-q-text">Влучність 70 %, три кидки. Яка ймовірність рівно двох влучань?</p><div class="b-sol"><p>$3 \cdot 0{,}49 \cdot 0{,}3 = 0{,}441$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">«Щонайбільше 2 успіхи» означає …</p><div class="b-mc"><button>$X \leq 2$</button><button>$X < 2$</button><button>$X \geq 2$</button></div><div class="b-sol"><p>0, 1 або 2 успіхи: $X \leq 2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>У лотерейному барабані 10 квитків, 2 з них виграшні. Ти витягаєш два квитки. Яка ймовірність хоча б одного виграшу?</p></div>
+            <div class="b-sol"><p>$1 - \tfrac{8}{10} \cdot \tfrac79 = 1 - \tfrac{56}{90} = \tfrac{17}{45} \approx 0{,}378$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Навмання вибирають трьох людей. Яка ймовірність, що щонайменше двоє з них народилися в один і той самий день тижня? (Вважай усі дні тижня рівноможливими.)</p></div>
+            <div class="b-sol"><p>Протилежна подія «усі різні»: $\tfrac77 \cdot \tfrac67 \cdot \tfrac57 = \tfrac{30}{49}$. Отже, $1 - \tfrac{30}{49} = \tfrac{19}{49} \approx 0{,}388$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> $P(\text{жодної шістки за } n \text{ кидків}) = \left(\tfrac56\right)^n$. Яка це модель зростання? Після скількох кидків ця ймовірність уперше стане меншою за $\tfrac12$?</p></div>
+            <div class="b-sol"><p>Експоненціальне спадання з множником $\tfrac56$. $\left(\tfrac56\right)^3 \approx 0{,}579$, $\left(\tfrac56\right)^4 \approx 0{,}482$: після 4 кидків — це «період напіврозпаду» невдачі.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Із урни з 3 червоними й 2 синіми кульками тричі виймають кульку з поверненням. $X$ — кількість червоних. Склади розподіл і побудуй стовпчасту діаграму.</p></div>
+            <div class="b-sol"><p>$P(X = k) = C_3^k \cdot 0{,}6^k \cdot 0{,}4^{3 - k}$: $0{,}064$; $0{,}288$; $0{,}432$; $0{,}216$ для $k = 0, 1, 2, 3$. Сума 1.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: задача шевальє де Мере" data-toc-k="Е" data-toc-short="Де Мере">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Задача шевальє де Мере</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Антуан Гомбо, шевальє де Мере, у Парижі XVII століття охоче грав на гроші. З досвіду він знав: якщо закластися, що за чотири кидки одного кубика випаде хоча б
+                одна шістка, то на довгій дистанції виграєш. Звідси він зробив висновок, що й парі «хоча б один дубль шісток за 24 кидки двох кубиків» має бути вигідним,
+                адже 4 відноситься до 6 так само, як 24 до 36. Але на цьому парі він програвав.</p>
+            <p>Блез Паскаль 1654 року написав про це П’єру Ферма. Через протилежну подію все обчислюється швидко: $1 - \left(\tfrac56\right)^4 \approx 0{,}518$, але
+                $1 - \left(\tfrac{35}{36}\right)^{24} \approx 0{,}491$. Перше парі ледь вигідне, друге — ледь невигідне. Листування цих двох учених вважають
+                початком теорії ймовірностей.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> лист Блеза Паскаля П’єрові Ферма від 29 липня 1654 року, надрукований у зібраннях творів Паскаля (Œuvres complètes) і Ферма (Œuvres, том 2).</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЗІГРАЙ ЯК ДЕ МЕРЕ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери «Де Мере» й запусти парі тисячу разів. Відносна частота встановиться біля $0{,}518$.</p>
+        <div data-widget="simulation"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВИПАДКОВА ВЕЛИЧИНА</h4><p>Ставить у відповідність кожному наслідку число: суму очок, виграш, кількість успіхів.</p></div>
+        <div><p>Два кубики: $X$ — сума очок, значення від 2 до 12</p></div></div>
+    <div class="b-rueck"><div><h4>РОЗПОДІЛ</h4><p>Усі значення $x_i$ з $P(X = x_i)$, разом 1. Таблицею, стовпчастою діаграмою або гістограмою.</p></div>
+        <div><p>Три монети: $\tfrac18$, $\tfrac38$, $\tfrac38$, $\tfrac18$</p></div></div>
+    <div class="b-rueck"><div><h4>ПРАВИЛА ДЛЯ ГІЛОК</h4><p>Уздовж гілки множать, гілки однієї події додають.</p></div>
+        <div><p>Урна: 3 червоні, 2 сині, без повернення: $P(\text{ЧЧ}) = \tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$</p></div></div>
+    <div class="b-rueck"><div><h4>ПІДРАХУНОК</h4><p>Рівноймовірні гілки підраховують: $C_n^k$ гілок рівно з $k$ успіхами.</p></div>
+        <div><p>$P(X = 3) = 10 \cdot 0{,}25^3 \cdot 0{,}75^2 \approx 0{,}088$</p></div></div>
+    <div class="b-rueck"><div><h4>РІВНО, ЩОНАЙМЕНШЕ, ЩОНАЙБІЛЬШЕ</h4><p>$P(X = k)$, $P(X \geq k)$, $P(X \leq k)$. Хоча б один: $1 - P(\text{жодного})$.</p></div>
+        <div><p>$1 - \left(\tfrac56\right)^{10} \approx 0{,}838$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="1/36" data-ph="Дріб"><p class="b-q-text">Два кубики: яка ймовірність суми очок 12?</p><div class="b-sol"><p>Лише (6, 6): $\tfrac{1}{36}$</p></div></div>
+            <div class="b-q" data-ans="3/4" data-ph="Дріб"><p class="b-q-text">Монету підкидають двічі: яка ймовірність, що герб випаде щонайбільше один раз?</p><div class="b-sol"><p>$1 - P(\text{ГГ}) = 1 - \tfrac14 = \tfrac34$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Як найшвидше обчислити «хоча б одна шістка за $n$ кидків»?</p><div class="b-mc"><button>$n \cdot \tfrac16$</button><button>$\left(\tfrac16\right)^n$</button><button>$1 - \left(\tfrac56\right)^n$</button></div><div class="b-sol"><p>Через протилежну подію «жодної шістки».</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="0,784" data-ph="Десятковий дріб"><p class="b-q-text">Влучність 70 %, три кидки: яка ймовірність щонайменше двох влучань?</p><div class="b-sol"><p>$0{,}441 + 0{,}343 = 0{,}784$</p></div></div>
+            <div class="b-q" data-ans="0,518" data-tol="0.001" data-ph="три знаки після коми"><p class="b-q-text">Яка ймовірність хоча б однієї шістки за чотири кидки (три знаки після коми)?</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0{,}518$</p></div></div>
+            <div class="b-q" data-ans="11/36" data-ph="Дріб"><p class="b-q-text">$X$ — більше з двох чисел очок на кубиках. Чому дорівнює $P(X = 6)$?</p><div class="b-sol"><p>$\tfrac{2 \cdot 6 - 1}{36} = \tfrac{11}{36}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА В КУБИКИ</span><span class="b-lab-what">Дерево ймовірностей і правила для гілок</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../tours/wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЕКСКУРСІЯ: П’ЯТЬ ІЗ ДЕВ’ЯТИ</span><span class="b-lab-what">Інтерактивна екскурсія до гри в кубики</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Багато гілок — один розподіл</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 10 клас · тематичний блок 2 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-spiele.js"></script>
+<script src="../../js/buch-uk/spiele.js"></script>
+</body>
+</html>
