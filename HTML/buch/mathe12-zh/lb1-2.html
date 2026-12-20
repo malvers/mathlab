@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 12 · 第 1.2 章 · 随机变量 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="概率分布、期望、方差、公平游戏。第 1.2 章，互动教科书《数学 · Berufliches Gymnasium 12》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 1.2 章 · 学习领域 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 1.2 章 · 学习领域 1 · 9月</p>
+            <h1>随机变量</h1>
+            <p class="b-hero-lead">学校节日上的幸运转盘、游乐场里的骰子游戏、自行车保险：每个随机试验背后都有<b>数</b>——奖金、损失、个数。在这里，你将学习用这些数进行计算。<b>期望</b>告诉你从长远看会得到什么，<b>标准差</b>告诉你结果的波动有多大。</p>
+            <div class="b-chips"><span class="b-chip">12 课时</span><span class="b-chip">3 个学习单元</span><span class="b-chip">评判博彩游戏</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>确定一个<b>随机变量</b>，并用表格和条形图给出它的<b>概率分布</b></li>
+                <li>把“恰好”“至多”“至少”转化为概率</li>
+                <li>计算并解释<b>期望</b>、<b>方差</b>和<b>标准差</b></li>
+                <li>判断一个游戏是否<b>公平</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-ans="5" data-ph="数"><p class="b-q-text">计算 2、4、6 和 8 的平均数。</p><div class="b-sol"><p>$\tfrac{2 + 4 + 6 + 8}{4} = 5$</p></div></div>
+            <div class="b-q" data-ans="3/8" data-tol="0.0005" data-ph="分数"><p class="b-q-text">计算 $\tfrac14 + \tfrac18$⁠。</p><div class="b-sol"><p>$\tfrac28 + \tfrac18 = \tfrac38$</p></div></div>
+            <div class="b-q" data-ans="1/4" data-tol="0.0005" data-ph="P ="><p class="b-q-text">同时掷两枚硬币，两枚都正面朝上的概率是多少？</p><div class="b-sol"><p>$\tfrac12 \times \tfrac12 = \tfrac14$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="数"><p class="b-q-text">计算 $0.5 \times 4 + 0.5 \cdot (-2)$⁠。</p><div class="b-sol"><p>$2 - 1 = 1$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">学校节日上的幸运转盘</div>
+            <div class="b-text"><p>赌注 2 欧元。转盘的一半什么也得不到，四分之一得 1 欧元，八分之一得 2 欧元，八分之一得 10 欧元。</p>
+                <ul><li>你们会玩吗？估一估：班费能从中赚到钱吗？</li><li>设想有 800 人玩，总共要付出多少奖金？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">两个游戏，同一个期望</div>
+            <div class="b-text"><p>游戏 A：掷硬币，你赢 1 欧元或输 1 欧元。游戏 B：你有 1% 的概率赢 99 欧元，否则输 1 欧元。</p>
+                <ul><li>两个游戏平均各能赢多少？</li><li>尽管如此，它们有什么不同？</li></ul></div>
+            <span class="b-pair">→ 学习单元 3</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">数一数点数之和</div>
+            <div class="b-text"><p>把两枚骰子掷 50 次，每次记下点数之和。</p>
+                <ul><li>哪个和出现得最多？为什么？</li><li>计算你们 50 个和的平均数。你们预计是多少？</li></ul></div>
+            <span class="b-pair">→ 学习单元 1 和 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="随机变量与概率分布" data-toc-k="1" data-toc-short="1 分布">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">1</span>随机变量与概率分布</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>掷三枚硬币，共有 8 种等可能的结果，从“正正正”到“反反反”。我们只关心：<b>正面朝上几次？</b></p></div></div>
+            <div class="b-text">
+                <p>数 $X$ =“正面朝上的次数”取决于随机因素，可以取值 0、1、2、3。数一数各种结果，得到：</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:440px">
+                    <tr><th>$x_i$</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+                    <tr><th>$P(X = x_i)$</th><td>$\tfrac18$</td><td>$\tfrac38$</td><td>$\tfrac38$</td><td>$\tfrac18$</td></tr></table></div>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 随机变量</div>
+                <div class="b-text">
+                    <p><b>随机变量</b> $X$ 把随机试验的每一个结果对应到一个实数。</p>
+                    <p>$X$ 的<b>概率分布</b>（分布列）给出每个取值 $x_i$ 对应的概率 $P(X = x_i)$⁠，所有这些概率之和为 1。可以用表格、<b>条形图</b>或直方图表示。</p>
+                    <p>“恰好 $k$⁠”：$P(X = k)$ · “至多 $k$⁠”：$P(X \le k)$ · “至少 $k$⁠”：$P(X \ge k) = 1 - P(X \le k - 1)$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>离散型</b>随机变量是指只取一个个可以一一列举的值的随机变量，例如个数或金额。</p>
+            <p class="b-note"><b>对立事件：</b>“至少一个”几乎总是通过 $1 - P(\text{一个也没有})$ 来计算。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">图示 · 两枚骰子的点数之和</div>
+        <p class="b-help" style="margin:0 0 12px">柱的高度是 $P(X = k)$⁠，从和为 2 和 12 时的 $\tfrac{1}{36}$ 到和为 7 时的 $\tfrac{6}{36}$⁠。</p>
+        <div data-widget="histo-hero" data-w="1,2,3,4,5,6,5,4,3,2,1" data-x0="2" data-lo="7" data-hi="7" data-step="1"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 1 · 点数之和</div>
+            <div class="b-text"><p>$X$ 是两枚骰子的点数之和。计算 $P(X = 7)$⁠、$P(X \le 4)$ 和 $P(X \ge 10)$⁠。</p></div>
+            <div class="b-sol"><p>解：$P(X = 7) = \tfrac{6}{36} = \tfrac16$ · $P(X \le 4) = \tfrac{1 + 2 + 3}{36} = \tfrac16$ · $P(X \ge 10) = \tfrac{3 + 2 + 1}{36} = \tfrac16$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 2 · 不放回地抽取</div>
+            <div class="b-text"><p>袋子里有 3 个红球和 2 个蓝球，不放回地摸出两个球。$X$ = 摸到红球的个数。写出 $X$ 的分布。</p></div>
+            <div class="b-sol"><p>解：$P(X = 0) = \tfrac25 \times \tfrac14 = \tfrac{1}{10}$⁠，$P(X = 2) = \tfrac35 \times \tfrac24 = \tfrac{3}{10}$⁠，$P(X = 1) = 1 - \tfrac{1}{10} - \tfrac{3}{10} = \tfrac{6}{10}$</p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>掷四枚硬币，$X$ = 正面朝上的次数。写出概率分布。</p></div>
+            <div class="b-hint"><p>共有 16 种结果。其中恰好两次正面朝上的有几种？</p></div>
+            <div class="b-sol"><p>$P(X = 0) = \tfrac{1}{16}$⁠，$P(X = 1) = \tfrac{4}{16}$⁠，$P(X = 2) = \tfrac{6}{16}$⁠，$P(X = 3) = \tfrac{4}{16}$⁠，$P(X = 4) = \tfrac{1}{16}$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>补全缺少的概率，并计算 $P(X \ge 2)$⁠。</p>
+                <div class="b-table-wrap"><table class="b-table" style="min-width:0;max-width:360px"><tr><th>$x_i$</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+                    <tr><th>$P(X = x_i)$</th><td>0.1</td><td>0.3</td><td>?</td><td>0.2</td></tr></table></div></div>
+            <div class="b-sol"><p>$1 - 0.1 - 0.3 - 0.2 = 0.4$⁠，$P(X \ge 2) = 0.4 + 0.2 = 0.6$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>把一枚骰子掷两次，$X$ 是两个点数中较大的一个。求 $X$ 的分布。</p></div>
+            <div class="b-sol"><p>$P(X = k) = \tfrac{2k - 1}{36}$⁠，即 $k = 1, \ldots, 6$ 时依次为 $\tfrac{1}{36}, \tfrac{3}{36}, \tfrac{5}{36}, \tfrac{7}{36}, \tfrac{9}{36}, \tfrac{11}{36}$⁠。理由：两次点数都不超过 $k$ 的情况有 $k^2$ 种，都不超过 $k - 1$ 的有 $(k - 1)^2$ 种，两者之差为 $2k - 1$⁠。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一个幸运转盘有三个扇形，圆心角分别为 180°、120° 和 60°，分别支付 0 欧元、2 欧元和 5 欧元。写出奖金的分布，并画出条形图。</p></div>
+            <div class="b-sol"><p>$P(0) = \tfrac{180}{360} = \tfrac12$⁠，$P(2) = \tfrac{120}{360} = \tfrac13$⁠，$P(5) = \tfrac{60}{360} = \tfrac16$</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="3/8" data-tol="0.0005" data-ph="P ="><p class="b-q-text">掷三枚硬币，$X$ = 正面朝上的次数。$P(X = 2)$ 是多少？</p><div class="b-sol"><p>正正反、正反正、反正正：$\tfrac38$</p></div></div>
+        <div class="b-q" data-ans="0,3" data-tol="0.0001" data-ph="P ="><p class="b-q-text">一个分布的各个取值的概率依次为 0.25、0.35、?、0.1。缺少的概率是多少？</p><div class="b-sol"><p>$1 - 0.7 = 0.3$</p></div></div>
+        <div class="b-q" data-ans="1/12" data-tol="0.0005" data-ph="P ="><p class="b-q-text">掷两枚骰子，$X$ = 点数之和。$P(X \ge 11)$ 是多少？</p><div class="b-sol"><p>$\tfrac{2 + 1}{36} = \tfrac{1}{12}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="期望" data-toc-k="2" data-toc-short="2 期望">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">2</span>期望</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>学校节日上的幸运转盘有 800 人玩。大约 400 人什么也得不到，200 人各得 1 欧元，100 人各得 2 欧元，100 人各得 10 欧元。总共是 $200 + 200 + 1000 = 1400$ 欧元，所以平均每局 $\tfrac{1400}{800} = 1.75$ 欧元。</p></div></div>
+            <div class="b-text"><p>不需要那 800 人，直接由分布也能得到同样的结果：$0 \times \tfrac12 + 1 \times \tfrac14 + 2 \times \tfrac18 + 10 \times \tfrac18 = 1.75$⁠。赌注为 2 欧元时，平均每局要输 25 欧分，班费从中赚钱。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 期望</div>
+                <div class="b-text">
+                    <p>若 $X$ 的取值为 $x_1, \ldots, x_n$⁠，则 $X$ 的<b>期望</b>为
+                        $$E(X) = \mu = x_1 \cdot P(X = x_1) + x_2 \cdot P(X = x_2) + \ldots + x_n \cdot P(X = x_n).$$</p>
+                    <p>它是<b>长期平均值</b>：试验进行很多次时，各次结果的平均数接近 $E(X)$⁠。</p>
+                    <p>如果 $X$ 表示<b>净收益</b>（奖金减去赌注），那么当 $E(X) = 0$ 时，称这个游戏是<b>公平</b>的。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>不一定是可能的取值：</b>掷骰子点数的期望是 3.5。这个点数永远掷不出来，它是一个平均值。</p>
+            <p class="b-note"><b>重心：</b>把条形图的各个柱想象成跷跷板上的重物，那么支点就在 $\mu$ 处。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 随机变量及其特征数</div>
+        <p class="b-help" style="margin:0 0 12px">选择一个例子，然后玩 10 次、100 次或 1000 次，把你各局结果的平均数与期望进行比较。</p>
+        <div data-widget="zufallsgroesse"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 3 · 骰子</div>
+            <div class="b-text"><p>计算一枚骰子点数的期望。</p></div>
+            <div class="b-sol"><p>解：$E(X) = (1 + 2 + 3 + 4 + 5 + 6) \times \tfrac16 = \tfrac{21}{6} = 3.5$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 4 · Chuck-a-luck</div>
+            <div class="b-text"><p>你在一个点数上押 1 欧元，然后掷三枚骰子。每有一枚骰子掷出你押的点数，你就赢 1 欧元；如果一枚也没有，赌注就输掉了。这个游戏公平吗？</p></div>
+            <div class="b-sol"><p>解：一枚也不相同：$\left(\tfrac56\right)^3 = \tfrac{125}{216}$⁠，一枚相同：$3 \times \tfrac16 \cdot \left(\tfrac56\right)^2 = \tfrac{75}{216}$⁠，两枚：$\tfrac{15}{216}$⁠，三枚：$\tfrac{1}{216}$⁠。</p>
+                <p>$E(X) = \dfrac{-125 + 75 + 2 \times 15 + 3 \times 1}{216} = -\dfrac{17}{216} \approx -0.079$⁠。<span class="b-res">答：不公平，平均每局损失将近 8 欧分。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>已知分布 $x_i$⁠：0、1、2、3，$P(X = x_i)$⁠：0.1、0.3、0.4、0.2。计算 $E(X)$⁠。</p></div>
+            <div class="b-sol"><p>$0 + 0.3 + 0.8 + 0.6 = 1.7$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算掷三枚硬币时正面朝上次数的期望，并解释结果。</p></div>
+            <div class="b-sol"><p>$0 \times \tfrac18 + 1 \times \tfrac38 + 2 \times \tfrac38 + 3 \times \tfrac18 = \tfrac{12}{8} = 1.5$⁠。平均来说，掷三次会有 1.5 次正面朝上。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>要把学校节日上的幸运转盘改成公平的游戏。a) 赌注应该是多少？b) 赌注仍为 2 欧元，那么原来 10 欧元的扇形应支付多少？</p></div>
+            <div class="b-sol"><p>a) 1.75 欧元 &nbsp; b) $0.25 + 0.25 + \tfrac{a}{8} = 2 \Rightarrow a = 12$ 欧元</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>某抽奖活动以每张 2 欧元的价格出售 1000 张奖券。设有 500 欧元的奖 1 个、50 欧元的奖 10 个、5 欧元的奖 100 个。计算一张奖券净收益的期望。</p></div>
+            <div class="b-sol"><p>平均奖金为 $\tfrac{500 + 500 + 500}{1000} = 1.5$ 欧元，净收益为 $1.5 - 2 = -0.5$ 欧元。抽奖活动收入 500 欧元。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>一辆价值 800 欧元的自行车每年被盗的概率为 3%。每年的保费多少才算公平？某保险公司收取 39 欧元。为什么仍有很多人投保？</p></div>
+            <div class="b-sol"><p>公平的保费为 $800 \times 0.03 = 24$ 欧元。15 欧元的差额用于支付保险公司的成本和利润。人们支付一笔小而确定的金额，来防范一笔大而不太可能发生的损失。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="0,2" data-tol="0.0001" data-ph="E(X) ="><p class="b-q-text">$X$ 以概率 0.6 取 $-1$⁠，以概率 0.4 取 $2$⁠。计算 $E(X)$⁠。</p><div class="b-sol"><p>$-0.6 + 0.8 = 0.2$</p></div></div>
+        <div class="b-q" data-ans="3,5" data-tol="0.0001" data-ph="欧元"><p class="b-q-text">一个骰子游戏按掷出的点数支付相应数目的欧元。赌注多少才公平？</p><div class="b-sol"><p>$E(X) = 3.5$ 欧元</p></div></div>
+        <div class="b-q" data-ans="0,4" data-tol="0.0001" data-ph="P ="><p class="b-q-text">$X$ 只取 0 和 5 两个值，且 $E(X) = 2$⁠。$P(X = 5)$ 是多少？</p><div class="b-sol"><p>$5p = 2 \Rightarrow p = 0.4$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="方差与标准差" data-toc-k="3" data-toc-short="3 方差">
+    <div class="b-band"><span class="b-band-tag">学习单元 3</span><span class="b-band-sub">4 课时</span></div>
+    <h2><span class="b-no">3</span>方差与标准差</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>在游戏 A 中，你以相同的概率赢或输 1 欧元。在游戏 B 中，你有 1% 的概率赢 99 欧元，否则输 1 欧元。两者的期望都是 0。尽管如此，游戏 B 给人的感觉完全不同。</p></div></div>
+            <div class="b-text"><p>区别在于<b>离散程度</b>：游戏 A 中每个结果都与期望相差 1 欧元；游戏 B 中大多相差 1 欧元，但偶尔会相差 99 欧元。我们用与期望的<b>偏差的平方</b>的平均值来度量离散程度。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 方差与标准差</div>
+                <div class="b-text">
+                    <p><b>方差：</b>$D(X) = (x_1 - \mu)^2 \cdot P(X = x_1) + \ldots + (x_n - \mu)^2 \cdot P(X = x_n)$</p>
+                    <p><b>标准差：</b>$\sigma = \sqrt{D(X)}$⁠。它与 $X$ 的单位相同，表示各取值与期望<b>通常</b>相差多少。</p>
+                    <p>游戏 A：$D(X) = 1$⁠，$\sigma = 1$ · 游戏 B：$D(X) = 99^2 \times 0.01 + (-1)^2 \times 0.99 = 99$⁠，$\sigma \approx 9.95$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>计算技巧：</b>用 $D(X) = E(X^2) - \mu^2$ 往往更快，即“平方的平均减去平均的平方”。</p>
+            <p class="b-note"><b>风险：</b>在金融领域，标准差被用来衡量一项投资的风险。</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 5 · 骰子</div>
+            <div class="b-text"><p>计算一枚骰子点数的方差和标准差。</p></div>
+            <div class="b-sol"><p>解：由 $\mu = 3.5$ 得 $D(X) = \tfrac16 \left(2.5^2 + 1.5^2 + 0.5^2 + 0.5^2 + 1.5^2 + 2.5^2\right) = \tfrac{17.5}{6} \approx 2.917$⁠，$\sigma \approx 1.708$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">例 6 · 两台灌装机</div>
+            <div class="b-text"><p>灌装机 1 以概率 0.1、0.8、0.1 分别灌装 498 g、500 g、502 g。灌装机 2 以概率 0.2、0.6、0.2 分别灌装 495 g、500 g、505 g。哪台更精确？</p></div>
+            <div class="b-sol"><p>解：两台都有 $\mu = 500$ g。$\sigma_1 = \sqrt{4 \times 0.1 + 4 \times 0.1} = \sqrt{0.8} \approx 0.89$ g，$\sigma_2 = \sqrt{25 \times 0.2 \times 2} = \sqrt{10} \approx 3.16$ g。<span class="b-res">答：灌装机 1 的波动更小，更精确。</span></p></div>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>计算掷三枚硬币时正面朝上次数的 $D(X)$ 和 $\sigma$（$\mu = 1.5$⁠）。</p></div>
+            <div class="b-sol"><p>$D(X) = 2.25 \times \tfrac18 + 0.25 \times \tfrac38 + 0.25 \times \tfrac38 + 2.25 \times \tfrac18 = \tfrac68 = 0.75$⁠，$\sigma \approx 0.866$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$X$ 以概率 0.25、0.5、0.25 分别取 0、2、4。计算 $\mu$⁠、$D(X)$ 和 $\sigma$⁠。</p></div>
+            <div class="b-sol"><p>$\mu = 2$⁠，$D(X) = 4 \times 0.25 + 0 + 4 \times 0.25 = 2$⁠，$\sigma = \sqrt2 \approx 1.414$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>把 Chuck-a-luck（例 4）与入门中的游戏 A 进行比较：计算 Chuck-a-luck 净收益的标准差。用上面的互动工具检验。</p></div>
+            <div class="b-sol"><p>$E(X^2) = \tfrac{125 + 75 + 4 \times 15 + 9}{216} = \tfrac{269}{216} \approx 1.2454$⁠，$D(X) = 1.2454 - 0.0787^2 \approx 1.239$⁠，$\sigma \approx 1.113$ 欧元</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>以骰子为例，证明用 $D(X) = E(X^2) - \mu^2$ 得到的结果与用定义得到的相同。</p></div>
+            <div class="b-sol"><p>$E(X^2) = \tfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \tfrac{91}{6} \approx 15.167$⁠，减去 $3.5^2 = 12.25$⁠，得 $\tfrac{35}{12} \approx 2.917$⁠。与例 5 相同。</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-ans="5" data-ph="σ ="><p class="b-q-text">$X$ 以各 0.5 的概率取 0 和 10。$\sigma$ 是多少？</p><div class="b-sol"><p>$\mu = 5$⁠，$D(X) = 25$⁠，$\sigma = 5$</p></div></div>
+        <div class="b-q" data-ans="1,5" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">$D(X) = 2.25$⁠。标准差是多少？</p><div class="b-sol"><p>$\sqrt{2.25} = 1.5$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">两个游戏的期望相同，游戏 A 的 $\sigma = 2$ 欧元，游戏 B 的 $\sigma = 8$ 欧元。哪个游戏风险更大？</p>
+            <div class="b-mc"><button>游戏 A</button><button>游戏 B</button><button>两者相同</button></div>
+            <div class="b-sol"><p>游戏 B 的结果通常比期望偏离得多得多。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="复习 · 深化 · 联系" data-toc-k="W" data-toc-short="综合练习">
+    <div class="b-band"><span class="b-band-tag">复习 · 深化 · 联系</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>不用长篇计算，说明两枚骰子点数之和的期望为 7。</p></div>
+            <div class="b-sol"><p>分布关于 7 对称。或者：每枚骰子的期望都是 3.5，而期望可以相加。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>从长远看，玩 216 局 Chuck-a-luck 会输掉多少欧元？玩 1000 局呢？</p></div>
+            <div class="b-sol"><p>216 局：约 17 欧元。1000 局：$1000 \times \tfrac{17}{216} \approx 78.70$ 欧元。</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>与第 1.1 章联系：</b>袋子里有 3 个红球和 2 个蓝球，你不放回地摸出两个球。每摸到一个红球得 1 欧元，赌注为 1 欧元。这个游戏公平吗？</p></div>
+            <div class="b-sol"><p>由例 2：$E(\text{奖金}) = 0 \times 0.1 + 1 \times 0.6 + 2 \times 0.3 = 1.2$ 欧元。平均净收益为 $+0.20$ 欧元：对玩家有利。公平的赌注应为 1.20 欧元。</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>骰子游戏：掷出 6 点时你赢 $a$ 欧元，否则输 1 欧元。$a$ 为多少时游戏公平？此时 $\sigma$ 是多少？</p></div>
+            <div class="b-sol"><p>$\tfrac{a}{6} - \tfrac56 = 0 \Rightarrow a = 5$⁠。$D(X) = 25 \times \tfrac16 + 1 \times \tfrac56 = 5$⁠，$\sigma = \sqrt5 \approx 2.24$ 欧元。</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：圣彼得堡游戏" data-toc-k="X" data-toc-short="圣彼得堡">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">期望为无穷大的游戏</span></div>
+    <h2>圣彼得堡游戏</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>反复掷一枚硬币，直到第一次出现反面为止。如果这发生在第 $k$ 次，你就得到 $2^k$ 欧元。也就是说，以 $\tfrac12$ 的概率得 2 欧元，以 $\tfrac14$ 的概率得 4 欧元，以 $\tfrac18$ 的概率得 8 欧元，依此类推。</p>
+            <p>期望为 $2 \times \tfrac12 + 4 \times \tfrac14 + 8 \times \tfrac18 + \ldots = 1 + 1 + 1 + \ldots$⁠，即<b>无穷大</b>。尽管如此，几乎没有人愿意付超过 20 欧元的赌注。为什么？</p>
+            <p>1713 年，尼古拉一世·伯努利（Nikolaus I. Bernoulli）在给皮埃尔·雷蒙·德·蒙莫尔（Pierre Rémond de Montmort）的一封信中提出了这个问题。他的堂弟丹尼尔·伯努利（Daniel Bernoulli）在 1738 年给出了回答：人们评价金钱时看的不是金额本身，而是它的<b>效用</b>，而效用的增长比金额慢。此外，世界上没有哪个庄家付得起那些罕见的长串所带来的巨额奖金。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>资料来源：</b>Daniel Bernoulli: Specimen theoriae novae de mensura sortis. Commentarii Academiae Scientiarum Imperialis Petropolitanae 5 (1738).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>随机变量</h4><p>把每个结果对应到一个数。分布：所有的 $P(X = x_i)$⁠，其和为 1。</p></div>
+        <div><p>掷三枚硬币时正面朝上的次数：$\tfrac18, \tfrac38, \tfrac38, \tfrac18$</p></div></div>
+    <div class="b-rueck"><div><h4>期望</h4><p>$E(X) = \mu = \sum x_i \cdot P(X = x_i)$⁠，即长期平均值。</p></div>
+        <div><p>骰子：3.5 · 幸运转盘：1.75 欧元</p></div></div>
+    <div class="b-rueck"><div><h4>公平游戏</h4><p>净收益的期望等于 0。</p></div>
+        <div><p>Chuck-a-luck：$-\tfrac{17}{216}$ 欧元，不公平</p></div></div>
+    <div class="b-rueck"><div><h4>方差与标准差</h4><p>$D(X) = \sum (x_i - \mu)^2 \cdot P(X = x_i)$⁠，$\sigma = \sqrt{D(X)}$</p></div>
+        <div><p>骰子：$D(X) \approx 2.917$⁠，$\sigma \approx 1.708$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">两轮 · 即时反馈</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">第一轮</div>
+            <div class="b-q" data-ans="2,1" data-tol="0.0001" data-ph="E(X) ="><p class="b-q-text">$X$ 以概率 0.2、0.5、0.3 分别取 1、2、3。计算 $E(X)$⁠。</p><div class="b-sol"><p>$0.2 + 1 + 0.9 = 2.1$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">一个游戏称为公平的，是指……</p>
+                <div class="b-mc"><button>赢的可能性比输的大</button><button>净收益的期望为 0</button><button>标准差为 0</button></div>
+                <div class="b-sol"><p>从长远看，谁也不赢。</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="σ ="><p class="b-q-text">$X$ 以各 0.5 的概率取 0 和 4。$\sigma$ 是多少？</p><div class="b-sol"><p>$\mu = 2$⁠，$D(X) = 4$⁠，$\sigma = 2$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">第二轮</div>
+            <div class="b-q" data-ans="0,35" data-tol="0.0001" data-ph="P ="><p class="b-q-text">一个分布的概率依次为 0.2、0.15、?、0.3。缺少的概率是多少？</p><div class="b-sol"><p>$1 - 0.65 = 0.35$</p></div></div>
+            <div class="b-q" data-ans="-0,2" data-tol="0.0001" data-ph="欧元"><p class="b-q-text">赌注 1 欧元。以 0.1 的概率支付 8 欧元，否则什么也没有。净收益的期望是多少？</p><div class="b-sol"><p>$0.8 - 1 = -0.2$ 欧元</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="D(X) ="><p class="b-q-text">$X$ 以各 0.5 的概率取 $-2$ 和 $2$⁠。计算 $D(X)$⁠。</p><div class="b-sol"><p>$\mu = 0$⁠，$D(X) = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-stochastik-uebung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">概率综合练习</span><span class="b-lab-what">分布与期望</span></span></a>
+        <a class="b-lab" href="../../mathetest11-simulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">模拟</span><span class="b-lab-what">长期平均值</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学，Berufliches Gymnasium 12 年级 · 学习领域 1，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-zh/stochastik.js"></script>
+</body>
+</html>
