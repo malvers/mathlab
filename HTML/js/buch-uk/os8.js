@@ -54,6 +54,17 @@ window.BuchUK && BuchUK.add('os8', {
             'При 6 пелюстках усе збігається точно: радіус можна відкласти по колу рівно шість разів. Кожна дуга навколо однієї з точок проходить через центр і дві сусідні точки. Пелюстки якраз торкаються одна одної.',
         // kreisflaecheos8 (u → C as the chapter text; the label of the picture as a word)
         'Anzahl der Stücke $n$': 'Кількість частин $n$', 'u : 2 = π · r': 'C : 2 = π · r',
+        // zylinderos8 (Kreiszylinder = циліндр, Hohlzylinder = порожнистий циліндр, Mantel = бічна поверхня; the letters A_G, A_M, A_Mi, O, u →
+        // S_осн, S_біч, S_вн, S_повн, C as the chapter texts (uk-2), phrases below; the same words as gy5 / os6 for 'Körper', 'Schrägbild', 'Netz', 'Volumen', 'Größe')
+        'Kreiszylinder': 'Циліндр', 'Hohlzylinder': 'Порожнистий циліндр', 'Körper': 'Тіло', 'Schrägbild': 'Об’ємний рисунок', 'Netz': 'Розгортка',
+        'Material': 'Матеріал', 'Radius $r$': 'Радіус $r$', 'Innenradius $r_i$': 'Внутрішній радіус $r_i$', 'Höhe $h$': 'Висота $h$',
+        'Mantel': 'Бічна поверхня', 'u = 2πr': 'C = 2πr', 'Größe': 'Величина', 'Formel und Wert': 'Формула і значення',
+        'Grundfläche (Kreisring)': 'Основа (кільце)', 'Außenmantel': 'Зовнішня бічна поверхня', 'Innenmantel': 'Внутрішня бічна поверхня',
+        'Grundfläche': 'Площа основи', 'Oberfläche': 'Площа повної поверхні', 'Volumen': 'Об’єм',
+        'Der Mantel ist ein Rechteck: so breit wie der Umfang des Grundkreises, so hoch wie der Zylinder.':
+            'Бічна поверхня — це прямокутник: його ширина дорівнює довжині кола основи, а висота — висоті циліндра.',
+        'Im Schrägbild wird der Grundkreis zur flachen Ellipse. Verdeckte Linien sind gestrichelt.':
+            'На об’ємному рисунку коло основи стає пласким еліпсом. Невидимі лінії — штрихові.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -99,6 +110,12 @@ window.BuchUK && BuchUK.add('os8', {
         // kreisflaecheos8
         ['seine Länge ist der halbe Umfang $\\dfrac{u}{2} = \\pi \\cdot r$. Je mehr Stücke, desto genauer stimmt es:', 'а довжина — половині довжини кола: $\\dfrac{C}{2} = \\pi \\cdot r$. Що більше частин, то точніше це справджується:'],
         ['$A = r \\cdot \\pi \\cdot r = \\pi \\cdot r^2$', '$S = r \\cdot \\pi \\cdot r = \\pi \\cdot r^2$'],
+        // zylinderos8: the formulas of the table with the Ukrainian letters, the mass row
+        ['$A_G = \\pi \\cdot (r^2 - r_i^2)$', '$S_\\text{осн} = \\pi \\cdot (r^2 - r_i^2)$'], ['$A_{M} = 2\\pi \\cdot r \\cdot h$', '$S_\\text{біч} = 2\\pi \\cdot r \\cdot h$'],
+        ['$A_{Mi} = 2\\pi \\cdot r_i \\cdot h$', '$S_\\text{вн} = 2\\pi \\cdot r_i \\cdot h$'], ['$O = 2 A_G + A_M + A_{Mi}$', '$S_\\text{повн} = 2 S_\\text{осн} + S_\\text{біч} + S_\\text{вн}$'],
+        ['$V = A_G \\cdot h$', '$V = S_\\text{осн} \\cdot h$'], ['$A_G = \\pi \\cdot r^2$', '$S_\\text{осн} = \\pi \\cdot r^2$'], ['$A_M = 2\\pi \\cdot r \\cdot h$', '$S_\\text{біч} = 2\\pi \\cdot r \\cdot h$'],
+        ['$O = 2 A_G + A_M$', '$S_\\text{повн} = 2 S_\\text{осн} + S_\\text{біч}$'],
+        ['Masse (Holz, $', 'Маса (деревина, $'], ['Masse (Aluminium, $', 'Маса (алюміній, $'], ['Masse (Stahl, $', 'Маса (сталь, $'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os8/*)
@@ -128,5 +145,11 @@ window.BuchUK && BuchUK.add('os8', {
         [/Ein Kreis in (\d+) Stücke geschnitten und die Stücke abwechselnd nebeneinandergelegt/g, (m, n) => 'Круг, розрізаний на ' + n + ' ' + BuchUK.plural(n, 'частину', 'частини', 'частин') + '; частини покладено поруч по черзі'],
         [/Die (\d+) Stücke bilden fast ein Rechteck\. Seine Höhe ist fast der Radius \$r\$ \(hier \$([^$]*)\\,\\%\$ von \$r\$\), /g,
             (m, n, p) => n + ' ' + BuchUK.plural(n, 'частина утворює', 'частини утворюють', 'частин утворюють') + ' майже прямокутник. Його висота майже дорівнює радіусу $r$ (тут $' + p + '\\,\\%$ від $r$), '],
+        // zylinderos8: the picture's label (before the unit rules below)
+        [/(Hohlzylinder|Kreiszylinder) mit dem Radius ([\d,]+) cm und der Höhe ([\d,]+) cm/g,
+            (m, k, r, h) => (k === 'Hohlzylinder' ? 'Порожнистий циліндр' : 'Циліндр') + ' з радіусом ' + r + ' см і висотою ' + h + ' см'],
+        // the units of the os8 widgets in Cyrillic (notatsiia.md): "3,0 cm" on the sliders, "\text{cm}^2", "\text{kg}", "\tfrac{\text{g}}{\text{cm}^3}" (never before a digit: an SVG path "1 m5 5" must stay)
+        [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß²³\d.,])/g, (m, d, u, p) => d + ' ' + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м' })[u] + p],
+        [/\\text\{( ?)(mm|cm|dm|km|m|kg|g)\}/g, (m, s, u) => '\\text{' + s + ({ mm: 'мм', cm: 'см', dm: 'дм', km: 'км', m: 'м', kg: 'кг', g: 'г' })[u] + '}'],
     ]
 });
