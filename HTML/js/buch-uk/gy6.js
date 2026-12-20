@@ -76,6 +76,19 @@ window.BuchUK && BuchUK.add('gy6', {
         'Leihzeit in h': 'Час прокату, год', 'Preis in €': 'Ціна, €',
         'Wortform:': 'Словами:', 'Tabelle:': 'Таблиця:', 'Gleichung:': 'Рівняння:',
         'Keine. Die Temperatur kann man nur messen, nicht ausrechnen.': 'Немає. Температуру можна лише виміряти, а не обчислити.',
+        // proportional6: прямо / обернено пропорційна; the axis labels with the unit after a comma
+        'direkt proportional': 'прямо пропорційна', 'indirekt proportional': 'обернено пропорційна', 'keins von beiden': 'жодна з двох',
+        'Äpfel': 'Яблука', 'Kuchen': 'Пиріг', 'Taxi': 'Таксі',
+        'Masse in kg': 'Маса, кг', 'Personen': 'Кількість осіб', 'Stück pro Person': 'Шматків на особу', 'Strecke in km': 'Відстань, км',
+        // dreisatz6: зведення до одиниці (the amounts with their unit, "4 Pumpen" → "4 насоси", are a rule below)
+        'Pumpen': 'Насоси', 'Hefte': 'Зошити', 'Futter': 'Корм', 'Antwort:': 'Відповідь:',
+        '3 kg Äpfel kosten 7,50 €. Wie viel kosten 5 kg?': '3 кг яблук коштують 7,50 €. Скільки коштують 5 кг?',
+        '4 Pumpen leeren ein Becken in 6 Stunden. Wie lange brauchen 3 Pumpen?': '4 насоси викачують воду з басейну за 6 годин. Скільки часу потрібно 3 насосам?',
+        '5 Hefte kosten 4 €. Wie viel kosten 8 Hefte?': '5 зошитів коштують 4 €. Скільки коштують 8 зошитів?',
+        'Ein Futtervorrat reicht für 12 Kaninchen 10 Tage. Wie lange reicht er für 8 Kaninchen?': 'Запасу корму вистачає 12 кроликам на 10 днів. На скільки днів його вистачить 8 кроликам?',
+        '5 kg Äpfel kosten 12,50 €.': '5 кг яблук коштують 12,50 €.', '3 Pumpen brauchen 8 Stunden.': '3 насосам потрібно 8 годин.',
+        '8 Hefte kosten 6,40 €.': '8 зошитів коштують 6,40 €.', 'Für 8 Kaninchen reicht das Futter 15 Tage.': '8 кроликам корму вистачить на 15 днів.',
+        'Schritt 1: Schreib auf, was du weißt.': 'Крок 1: запиши, що тобі відомо.', 'Schritt 3: Rechne auf die gesuchte Menge hoch.': 'Крок 3: перейди від одиниці до шуканої кількості.',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -123,6 +136,21 @@ window.BuchUK && BuchUK.add('gy6', {
         ['Die gestrichelte Linie verbindet nur die Messpunkte. Was dazwischen geschah, weiß man nicht genau.',
             'Пунктир лише з’єднує точки вимірювань. Що було між ними, точно не відомо.'],
         ['Abgerechnet wird nur nach ganzen Stunden, darum gibt es nur einzelne Punkte.', 'Платять лише за цілі години, тому є тільки окремі точки.'],
+        // proportional6
+        ['Graph der Zuordnung ', 'Графік відповідності: '],
+        ['Äpfel: 1 kg kostet 2,50 €', 'Яблука: 1 кг коштує 2,50 €'], ['24 Stück Kuchen werden gerecht verteilt', '24 шматки пирога ділять порівну'],
+        ['Taxi: 3 € Grundgebühr und 2 € pro km', 'Таксі: 3 € за посадку і 2 € за км'], ['. Zieh den gelben Punkt.', '. Потягни жовту точку.'],
+        ['Der Quotient $y : x$ ist immer $2{,}5$: <b>direkt proportional</b>. Der Graph ist eine Gerade durch den Ursprung.',
+            'Частка $y : x$ завжди дорівнює $2{,}5$: <b>пряма пропорційність</b>. Графік — пряма, що проходить через початок координат.'],
+        ['Das Produkt $x \\cdot y$ ist immer $24$: <b>indirekt proportional</b>. Doppelt so viele Personen, halb so viel Kuchen.',
+            'Добуток $x \\cdot y$ завжди дорівнює $24$: <b>обернена пропорційність</b>. Удвічі більше людей — удвічі менше пирога кожному.'],
+        ['Je mehr Kilometer, desto teurer. Aber der Quotient ändert sich: <b>nicht proportional</b>. Die Gerade geht nicht durch den Ursprung.',
+            'Чим більше кілометрів, тим дорожче. Але частка змінюється: <b>не пропорційна</b>. Пряма не проходить через початок координат.'],
+        // dreisatz6
+        ['Schritt 2: Rechne auf eins zurück. ', 'Крок 2: зведи до одиниці. '],
+        ['direkt proportional: Beide Seiten werden mit derselben Zahl gerechnet.', 'Пряма пропорційність: з обома сторонами виконують ту саму дію з тим самим числом.'],
+        ['indirekt proportional: Rechts wird umgekehrt gerechnet. Aus „: 4“ links wird „· 4“ rechts.',
+            'Обернена пропорційність: праворуч виконують протилежну дію. «: 4» ліворуч стає «· 4» праворуч.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -161,6 +189,10 @@ window.BuchUK && BuchUK.add('gy6', {
         // darstellung6: the candle (the gy5 unit rule has already made "cm" Cyrillic), "Gewählt: Uhrzeit 12 → Temperatur 14." (the table heads are the words above)
         [/Eine Kerze ist 20 (?:cm|см) hoch\. Jede Stunde brennt sie 2,5 (?:cm|см) herunter\./g, 'Свічка має висоту 20 см. Щогодини вона згоряє на 2,5 см.'],
         [/Gewählt: Uhrzeit (\S+) → Temperatur /g, 'Gewählt: час $1 → температура '],
+        // dreisatz6: the amounts with their unit and the Ukrainian plural ("4 насоси", "1 зошит", "120 днів", "6 год", "3 кг")
+        [/>([\d.,]+) (Pumpen|Hefte|Kaninchen|Tage|kg|h)</g, (m, n, u) => '>' + n + ' ' + ({ 'kg': 'кг', 'h': 'год' }[u] ||
+            BuchUK.plural(n, ...({ 'Pumpen': ['насос', 'насоси', 'насосів'], 'Hefte': ['зошит', 'зошити', 'зошитів'], 'Kaninchen': ['кролик', 'кролики', 'кроликів'],
+                'Tage': ['день', 'дні', 'днів'] })[u])) + '<'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
