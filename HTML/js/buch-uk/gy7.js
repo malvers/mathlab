@@ -83,6 +83,8 @@ window.BuchUK && BuchUK.add('gy7', {
         'Spalten: wie viele Vielecke an einer Ecke. Genau fünf Felder haben ein Häkchen: Es gibt genau fünf platonische Körper.':
             'Стовпці: скільки многокутників при одній вершині. Рівно п’ять клітинок мають галочку: існує рівно п’ять правильних многогранників (платонових тіл).',
         'Dreiecke': 'Трикутники', 'Quadrate': 'Квадрати', 'Fünfecke': 'П’ятикутники', 'Sechsecke': 'Шестикутники',
+        // schraegbild7 with data-calc (the materials of the mass)
+        'Glas': 'Скло', 'Stahl': 'Сталь',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -128,6 +130,10 @@ window.BuchUK && BuchUK.add('gy7', {
         ['Genau $360^\\circ$: Die Vielecke liegen flach in der Ebene, ein Parkett. Eine Ecke eines Körpers entsteht nicht.',
             'Рівно $360^\\circ$: многокутники лежать пласко на площині — це паркет. Вершина тіла не утворюється.'],
         ['Mehr als $360^\\circ$: Die Vielecke überlappen sich. Daraus lässt sich keine Ecke falten.', 'Більше ніж $360^\\circ$: многокутники накладаються. Скласти з них вершину неможливо.'],
+        // schraegbild7 with data-calc: the height of a lateral face h_s (апофема), the frustum as a big minus a small pyramid
+        ['$h_s$ ist die Höhe einer Seitenfläche, hier gemessen: $h_s \\approx ', '$h_s$ — висота бічної грані (апофема), тут виміряно: $h_s \\approx '],
+        [': Ergänze den Stumpf zur ganzen Pyramide (Höhe $', ': доповни зрізану піраміду до повної (висота $'], ['$ cm) und ziehe die kleine Spitze ab.', '$ см) і відніми малу верхню піраміду.'],
+        ['Die vier Seitenflächen sind Trapeze mit der Höhe $h_s \\approx ', 'Чотири бічні грані — трапеції з висотою $h_s \\approx '],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
@@ -191,6 +197,15 @@ window.BuchUK && BuchUK.add('gy7', {
                 5: ['правильний п’ятикутник', 'правильні п’ятикутники', 'правильних п’ятикутників'], 6: ['правильний шестикутник', 'правильні шестикутники', 'правильних шестикутників'] }[k];
             return n + ' ' + (F ? BuchUK.plural(n, F[0], F[1], F[2]) : k + '-кутників') + ' при одній вершині';
         }],
+        // schraegbild7 with data-calc (the output ends with "Masse aus …"): the letters of the Ukrainian textbooks S_осн, S_біч, S_повн, P_осн
+        // (German G, M, O, u, as uk-2 prisma6), V_вел / V_мал, and the material of the mass
+        [/^[\s\S]*Masse aus [\s\S]*$/, s => s.replace(/\$[^$]*\$/g, t => t.replace(/(?<![A-Za-z\\])G(?![A-Za-z])/g, 'S_\\text{осн}').replace(/(?<![A-Za-z\\])M(?![A-Za-z])/g, 'S_\\text{біч}')
+            .replace(/(?<![A-Za-z\\])O(?![A-Za-z])/g, 'S_\\text{повн}').replace(/(?<![A-Za-z\\])u(?![A-Za-z])/g, 'P_\\text{осн}')
+            .replace(/\\text\{groß\}/g, '\\text{вел}').replace(/\\text\{klein\}/g, '\\text{мал}'))],
+        [/Masse aus (Fichtenholz|Glas|Stahl) \(/g, (m, s) => 'Маса, якщо тіло ' + ({ Fichtenholz: 'з ялини', Glas: 'зі скла', Stahl: 'зі сталі' }[s]) + ' ('],
+        // faltnetz7 with data-set="platon": the sentence about the regular solids
+        [/Alle Flächen sind gleiche regelmäßige (Dreiecke|Vierecke|Fünfecke|Sechsecke), an jeder Ecke stoßen (\d+) zusammen\./g, (m, w, n) => 'Усі грані — однакові ' +
+            ({ Dreiecke: 'правильні трикутники', Vierecke: 'квадрати', Fünfecke: 'правильні п’ятикутники', Sechsecke: 'правильні шестикутники' }[w]) + ', у кожній вершині їх сходиться ' + n + '.'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-9 mathegy7-uk:
