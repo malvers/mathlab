@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学 11 · 第 3.5 章 · 回归 | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="用数字工具分析测量数据。第 3.5 章，互动教科书《数学 · Berufliches Gymnasium 11》：讲解、例题、三个难度的练习、自我检测，还有可以动手尝试的实验室。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">数学 · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="章节"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="本章内容">
+        <p class="b-toc-title">第 3.5 章 · 学习领域 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="导入" data-toc-k="A" data-toc-short="导入" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">第 3.5 章 · 学习领域 3 · 12月</p>
+            <h1>回归：由测量数据得到函数</h1>
+            <p class="b-hero-lead">在实验室、在经济领域、在体育运动中：人们测量数据，并寻找与之最吻合的函数。
+                这叫作<b>回归</b>。计算机几秒钟就能找到这条曲线。真正的工作仍然要由你来完成：
+                选择正确的模型，并批判性地检验它说明了什么。</p>
+            <div class="b-chips"><span class="b-chip">5 课时</span><span class="b-chip">2 个学习单元</span><span class="b-chip">2 个实验室</span><span class="b-chip">借助工具</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.00989*x^2+0.0129*x-0.267"]' data-labels='["回归曲线"]' data-lat="[120]" data-x="0,160" data-y="0,260" data-pts="[[30,9.5],[50,24],[70,50],[90,80],[110,122],[130,168]]" data-xl="km/h" data-yl="m" data-h="240" data-aria="刹车距离与二次回归曲线"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">本章学习目标</div>
+            <div class="b-text"><ul>
+                <li>借助数字工具为测量数据求<b>线性</b>、<b>二次</b>或<b>指数</b>回归函数</li>
+                <li><b>有理有据地选择</b>合适的模型</li>
+                <li>做出预测，并认识到预测的局限（<b>模型评价</b>）</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">课前检测：这些你已经会了吗？</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">数值 $2, 6, 18, 54$ 的增长是……</p><div class="b-mc"><button>线性的</button><button>指数的</button><button>二次的</button></div><div class="b-sol"><p>每次都乘以相同的因子 3。</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="数"><p class="b-q-text">$3$、$5$ 和 $7$ 的平均数是多少？</p><div class="b-sol"><p>$15 \div 3 = 5$</p></div></div>
+            <div class="b-q" data-ans="-1,5" data-tol="0.001" data-ph="m ="><p class="b-q-text">一支蜡烛开始时长 20 cm，2 h 后还剩 17 cm。斜率是多少（cm/h）？</p><div class="b-sol"><p>$\tfrac{17 - 20}{2} = -1.5$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="探究" data-toc-k="E" data-toc-short="探究">
+    <div class="b-band"><span class="b-band-tag">探究</span><span class="b-band-sub">入门 · 分组活动</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">用直尺画直线</div>
+            <div class="b-text"><p>把学习单元 1 中蜡烛的测量数据画在坐标系中，用直尺画出最吻合的直线。</p>
+                <ul><li>比较你们画的直线。谁是“对”的？怎样才能准确地规定“最吻合”？</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">拟合直线</span><span class="b-lab-what">最吻合的那条直线</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">测量冷却过程</div>
+            <div class="b-text"><p>用温度计每隔 5 分钟测量一杯茶的温度，持续半小时。同时记下室温。</p>
+                <ul><li>哪个模型合适：线性、二次还是指数？哪个模型在一小时后仍然合理？</li></ul></div>
+            <span class="b-pair">→ 学习单元 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="回归计算" data-toc-k="1" data-toc-short="1 回归">
+    <div class="b-band"><span class="b-band-tag">学习单元 1</span><span class="b-band-sub">借助工具 · 3 课时</span></div>
+    <h2><span class="b-no">1</span>最吻合的函数</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>每小时测量一次蜡烛的长度：20 · 18.4 · 16.9 · 15.2 · 13.8 · 12.1 · 10.6 cm。这些点几乎、但并不完全在一条直线上。
+                哪条直线最好？</p></div></div>
+            <div class="b-text"><p>计算机选择这样的函数：使测量点与曲线之间<b>距离的平方</b>之和最小
+                （最小二乘法）。对于蜡烛，它给出 $f(t) \approx -1.568\,t + 19.99$。蜡烛大约 $12.7$ 小时后烧完。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 回归</div>
+                <div class="b-text">
+                    <p><b>回归函数</b>是在选定类型的函数中与测量数据最吻合的那个函数。</p>
+                    <p><b>线性</b> $f(x) = mx + n$ · <b>二次</b> $f(x) = ax^2 + bx + c$ · <b>指数</b> $f(x) = a \cdot q^x$</p>
+                    <p><b>决定系数</b> $R^2$ 介于 0 和 1 之间。越接近 1，函数对测量数据的描述就越好。</p>
+                    <p><b>步骤：</b>输入测量数据 · 观察散点图 · 有理有据地选择函数类型 · 进行回归计算 · 解释并检验结果。</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>GeoGebra：</b>把点输入为列表 <code>L = {(0, 20), (1, 18.4), …}</code>，然后使用 <code>FitLine(L)</code>、<code>FitPoly(L, 2)</code> 或 <code>FitExp(L)</code>（英文命令在任何语言界面下都可用）。</p>
+            <p class="b-note"><b>图形计算器：</b>把数值输入列表，在统计菜单中选择 LinReg、QuadReg 或 ExpReg。</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 回归实验室</div>
+        <p class="b-help" style="margin:0 0 12px">选择一组测量数据和一个模型。测量点可以拖动，曲线会立即重新计算。虚线标出预测的位置。</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">例 1 · 刹车距离</div>
+        <div class="b-text"><p>测得的刹车距离：30 km/h：9.5 m · 50：24 m · 70：50 m · 90：80 m · 110：122 m · 130：168 m。哪个模型合适？车速为 150 km/h 时刹车距离是多少？</p></div>
+        <div class="b-sol">
+            <p>解：线性：$R^2 \approx 0.968$，但这些点明显位于一条曲线上。二次：$f(v) \approx 0.00989\,v^2 + 0.013\,v - 0.27$，$R^2 \approx 0.9997$。
+                这在物理上也说得通：动能随速度的平方增长。</p>
+            <p>预测：$f(150) \approx 224$ m。驾校经验公式 $\left(\tfrac{v}{10}\right)^2 = 225$ m 给出几乎相同的结果。</p>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>在回归实验室中求蜡烛数据的线性回归。解释斜率和纵截距的含义。</p></div>
+            <div class="b-sol"><p>$f(t) \approx -1.568t + 19.99$：初始长度约为 20 cm，蜡烛每小时燃烧约 1.57 cm。</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>下列情况分别适合哪种回归类型？a) 利率固定时的账户余额 &nbsp; b) 有基本费和单价时的费用 &nbsp; c) 抛出的球的高度随时间的变化</p></div>
+            <div class="b-sol"><p>a) 指数 &nbsp; b) 线性 &nbsp; c) 二次</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在实验室中，把蜡烛数据中的某一个点向上拖动很远（一个“测量误差”）。直线和 $R^2$ 会怎样变化？</p></div>
+            <div class="b-sol"><p>直线向离群点倾斜，$R^2$ 明显下降。由于距离要取平方，离群点的影响很大。因此一定要检查测量误差。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>把蜡烛的测量数据输入 GeoGebra 或图形计算器，并把结果与实验室的结果比较。用方程算出蜡烛何时长 5 cm。</p></div>
+            <div class="b-sol"><p>结果相同。$-1.568t + 19.99 = 5 \Rightarrow t \approx 9.6$ h。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">哪个决定系数表示拟合效果最好？</p><div class="b-mc"><button>$R^2 = 0.62$</button><button>$R^2 = 0.93$</button><button>$R^2 = 0.998$</button></div><div class="b-sol"><p>越接近 1 越好。</p></div></div>
+        <div class="b-q" data-ans="224" data-tol="2" data-ph="米"><p class="b-q-text">按例 1 的二次模型，车速为 150 km/h 时刹车距离是多少（取整数米）？</p><div class="b-sol"><p>$f(150) \approx 224$ m</p></div></div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="小时"><p class="b-q-text">按 $f(t) = -1.568t + 19.99$，蜡烛多少小时后烧完（保留一位小数）？</p><div class="b-sol"><p>$t = 19.99 \div 1.568 \approx 12.7$ h</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="批判性地检验模型" data-toc-k="2" data-toc-short="2 模型评价">
+    <div class="b-band"><span class="b-band-tag">学习单元 2</span><span class="b-band-sub">2 课时</span></div>
+    <h2><span class="b-no">2</span>批判性地检验模型</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>对于正在冷却的茶，二次模型和指数模型拟合得一样好：两者都有 $R^2 \approx 0.9995$。
+                45 分钟后，指数模型预测茶与室温相差 6.8 °C，二次模型预测相差 17.6 °C。哪个是对的？</p></div></div>
+            <div class="b-text"><p>二次曲线大约在 36 分钟时有一个最低点，此后又上升：茶会自己变热。这在物理上是荒谬的。
+                所以仅有很高的 $R^2$ 是不够的。模型还必须符合<b>实际情境</b>。</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">要点 · 模型评价</div>
+                <div class="b-text">
+                    <p><b>内插</b>（在测量数据范围内预测）通常是可靠的。<b>外推</b>（远远超出测量数据范围）是不确定的。</p>
+                    <p>对每个模型都要问：函数类型符合实际情况吗？$x$ 很大或很小时会怎样？有没有离群点？是否只测量了很短的一段时间？</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>展望：</b>还有其他模型，例如幂函数、有饱和上限的逻辑斯谛增长，或用于周期数据的正弦回归。</p></aside>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">例 2 · 世界人口</div>
+        <div class="b-text"><p>世界人口（单位：十亿）：1950：2.50 · 1960：3.02 · 1970：3.70 · 1980：4.44 · 1990：5.32 · 2000：6.15 · 2010：6.99 · 2020：7.84。
+            在回归实验室中比较各模型（测量数据“世界人口”）。它们对 2050 年的预测是什么？</p></div>
+        <div class="b-sol">
+            <p>解：指数：$R^2 \approx 0.986$，2050 年的预测约为 <b>13.7</b> 十亿 · 线性：$R^2 \approx 0.995$，约为 <b>10.1</b> 十亿 · 二次：$R^2 \approx 0.999$，约为 <b>11.0</b> 十亿。</p>
+            <p>出人意料的是：大约从 1970 年起，人口增长更接近线性而不是指数，增长率在下降。联合国预计 2050 年世界人口约为 9.7 十亿。
+                任何简单的模型都无法预见出生率、教育和富裕程度的变化。</p>
+        </div>
+    </div>
+
+    <h3>练习</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>以蜡烛为例，说明内插与外推的区别。</p></div>
+            <div class="b-sol"><p>2.5 h 后的长度（在两次测量之间）：内插，可靠。20 h 后的长度：外推，模型给出负的长度，毫无意义。</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>在实验室中对茶的数据测试所有三个模型。哪个最适合用来预测一小时后的情况？说明理由。</p></div>
+            <div class="b-sol"><p>指数模型：温差减小得越来越慢，并趋近于 0。线性模型会降到 0 以下，二次模型会重新上升。</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>某公司过去 4 年的营业额每年增长 30%，并用指数模型推算未来 20 年的情况。对此作出评价。</p></div>
+            <div class="b-sol"><p>$1.3^{20} \approx 190$：营业额将增长到原来的将近 200 倍。市场是有限的，还会出现竞争。四年的数据不足以支撑 20 年的预测。</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">自我检测</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">远远超出测量数据范围的预测叫作……</p><div class="b-mc"><button>外推</button><button>内插</button><button>回归</button></div><div class="b-sol"><p>外推，而且它是不确定的。</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">两个模型的 $R^2$ 几乎相同。你根据什么来决定？</p><div class="b-mc"><button>根据小数点后更大的数字</button><button>根据哪个模型符合实际情况</button><button>根据更简单的计算过程</button></div><div class="b-sol"><p>由实际情境决定。</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="阅读与拓展：安斯库姆四重奏" data-toc-k="X" data-toc-short="安斯库姆">
+    <div class="b-band"><span class="b-band-tag">阅读与拓展</span><span class="b-band-sub">永远先看一看</span></div>
+    <h2>四组数据，一条直线</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>统计学家弗朗西斯·安斯库姆于 1973 年提出了四组数据，它们的回归直线几乎相同，都是 $y \approx 3 + 0.5x$，$R^2$ 也都约为 $0.67$。
+                但只要看一眼它们的图，就会发现它们完全不同：一组是散点云，一组是一条曲线，一组是带有离群点的直线，还有一组几乎只有一个 $x$ 值。</p>
+            <p>启示：像 $R^2$ 这样的数字永远不能代替对数据本身的观察。</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>出处：</b>F. J. Anscombe, “Graphs in Statistical Analysis”, The American Statistician 27 (1973)，第 17–21 页。</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">互动 · 安斯库姆四重奏</div>
+        <div data-widget="anscombe"></div>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="kovarianz" href="../../kovarianz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">协方差</span><span class="b-lab-what">散点图中的相关关系</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="本章小结" data-toc-k="R" data-toc-short="小结">
+    <div class="b-band"><span class="b-band-tag">本章小结</span><span class="b-band-sub">要点一览</span></div>
+    <div class="b-rueck"><div><h4>回归</h4><p>在选定类型的函数中与测量数据最吻合的函数（最小二乘法）。</p></div><div><p>蜡烛：$f(t) \approx -1.568t + 19.99$</p></div></div>
+    <div class="b-rueck"><div><h4>选择模型</h4><p>增量相同：线性 · 因子相同：指数 · 运动、面积、能量：通常是二次</p></div><div><p>刹车距离：二次，冷却：指数</p></div></div>
+    <div class="b-rueck"><div><h4>决定系数</h4><p>$0 \leq R^2 \leq 1$，接近 1 表示拟合得好。但这并不能证明模型是正确的。</p></div><div><p>安斯库姆：四幅图，同一个 $R^2$</p></div></div>
+    <div class="b-rueck"><div><h4>模型评价</h4><p>内插通常可靠，外推不确定。始终要问：模型符合实际情况吗？</p></div><div><p>2050 年的世界人口：因模型而异，为 10 至 14 十亿</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="测验" data-toc-k="T" data-toc-short="测验">
+    <div class="b-band"><span class="b-band-tag">测验</span><span class="b-band-sub">即时反馈</span></div>
+    <div class="b-box b-check" data-check="test1">
+        <div class="b-box-title">测验 · 借助工具</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">在相等间隔下测得的数值 $100, 80, 64, 51.2$ 最符合……</p><div class="b-mc"><button>线性模型</button><button>指数模型</button><button>二次模型</button></div><div class="b-sol"><p>每次都乘以相同的因子 0.8。</p></div></div>
+        <div class="b-q" data-ans="6,8" data-tol="0.1" data-ph="°C"><p class="b-q-text">茶的指数模型为 $f(t) \approx 70.7 \times 0.9494^t$。它预测 45 分钟后的温差是多少？</p><div class="b-sol"><p>$70.7 \times 0.9494^{45} \approx 6.8$ °C</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">一个 $R^2 = 0.999$ 的模型预测出的蜡烛长度为负数。这是怎么回事？</p><div class="b-mc"><button>计算错误</button><button>蜡烛坏了。</button><button>超出有效范围的外推</button></div><div class="b-sol"><p>这个模型只在蜡烛还存在时才有效。</p></div></div>
+    </div>
+    <h3>在线练习（德语）</h3>
+    <div class="b-labs"><a class="b-lab" href="../../mathetest11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">回归</span><span class="b-lab-what">20 道题，即时反馈</span></span></a></div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · 数学 · Berufliches Gymnasium 11 年级 · 学习领域 3，依据萨克森州 Berufliches Gymnasium 数学教学大纲。</p>
+    <p>世界人口：根据联合国《世界人口展望 2022》（World Population Prospects 2022）四舍五入后的数值。蜡烛、刹车距离和茶的数据为示例数据。所有文字、练习和插图均为原创内容。</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-zh.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-zh/funktionen.js"></script>
+</body>
+</html>
