@@ -156,6 +156,8 @@ window.BuchUK && BuchUK.add('gy6', {
         // book uk-8 mathegy6-uk:
         // bruchbild6: the GY 6 pages load gy6 without gy5, so the gy5 words of uk-1 are repeated here (same Ukrainian)
         'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Kreis': 'Круг', 'Streifen': 'Смужка', 'Bild': 'Рисунок',
+        // vorrang6, probieren6 (the gy5 / gy7 buttons, same Ukrainian, for pages without those modules)
+        'Nächster Schritt': 'Наступний крок', 'Von vorn': 'Спочатку',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
