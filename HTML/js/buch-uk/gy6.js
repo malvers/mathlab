@@ -16,6 +16,27 @@ window.BuchUK && BuchUK.add('gy6', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book uk-2 mathe6-uk:
+        // bruchbild6: чисельник, знаменник (the words of gy5), скінченний / періодичний десятковий дріб
+        'Der Bruch ist eine natürliche Zahl.': 'Дріб є натуральним числом.',
+        // mengen6: ℕ (with 0, as in German schools - said once) and ℚ⁺ «дробові числа»; the reasons of the twelve numbers
+        'Mengendiagramm: die natürlichen Zahlen liegen innerhalb der gebrochenen Zahlen': 'Діаграма множин: натуральні числа лежать усередині дробових чисел',
+        'Richtig.': 'Правильно.', 'Noch nicht.': 'Ще ні.', 'Noch einmal': 'Ще раз',
+        'Rechne den Wert aus: Ist das eine ganze Zahl ohne Rest?': 'Обчисли значення: чи це ціле число без остачі?',
+        'Liegt die Zahl vielleicht zwischen zwei natürlichen Zahlen?': 'А може, число лежить між двома натуральними числами?',
+        'in $\\mathbb{N}$ (und damit auch in $\\mathbb{Q}^+$)': 'у $\\mathbb{N}$ (а отже, і в $\\mathbb{Q}^+$)',
+        'nur in $\\mathbb{Q}^+$': 'лише в $\\mathbb{Q}^+$',
+        '5 ist eine natürliche Zahl, und jede natürliche Zahl ist auch eine gebrochene Zahl: $5 = \\tfrac51$.':
+            '5 — натуральне число, а кожне натуральне число є також дробовим: $5 = \\tfrac51$.',
+        '$\\tfrac34$ liegt zwischen 0 und 1. Das ist keine natürliche Zahl.': '$\\tfrac34$ лежить між 0 і 1. Це не натуральне число.',
+        '$0{,}5 = \\tfrac12$ liegt zwischen 0 und 1.': '$0{,}5 = \\tfrac12$ лежить між 0 і 1.',
+        '$\\tfrac{12}{4} = 3$. Der Bruch sieht nur anders aus als die 3.': '$\\tfrac{12}{4} = 3$. Дріб лише записаний інакше, ніж 3.',
+        'In der Schule zählt die 0 zu den natürlichen Zahlen.': 'У німецькій школі 0 належить до натуральних чисел (в українських підручниках натуральні числа починаються з 1).',
+        '$2{,}5$ liegt zwischen 2 und 3.': '$2{,}5$ лежить між 2 і 3.',
+        '$\\tfrac13 = 0{,}\\overline{3}$ liegt zwischen 0 und 1.': '$\\tfrac13 = 0{,}\\overline{3}$ лежить між 0 і 1.',
+        '$4{,}0 = 4$. Die Null nach dem Komma ändert nichts.': '$4{,}0 = 4$. Нуль після коми нічого не змінює.',
+        '$\\tfrac92 = 4{,}5$ liegt zwischen 4 und 5.': '$\\tfrac92 = 4{,}5$ лежить між 4 і 5.',
+        '$\\mathbb{N}$: die natürlichen Zahlen $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: die gebrochenen Zahlen, also alle Zahlen, die man als Bruch $\\tfrac{p}{q}$ schreiben kann.<br>Jede natürliche Zahl ist auch eine gebrochene Zahl: $\\mathbb{N} \\subset \\mathbb{Q}^+$.':
+            '$\\mathbb{N}$: натуральні числа $0, 1, 2, 3, \\dots$<br>$\\mathbb{Q}^+$: дробові числа, тобто всі числа, які можна записати дробом $\\tfrac{p}{q}$.<br>Кожне натуральне число є також дробовим: $\\mathbb{N} \\subset \\mathbb{Q}^+$.',
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -23,6 +44,15 @@ window.BuchUK && BuchUK.add('gy6', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book uk-2 mathe6-uk:
+        // bruchbild6
+        ['Bruch: $', 'Дріб: $'], ['Dezimalzahl: $', 'Десятковий дріб: $'], ['Prozent: $', 'У відсотках: $'],
+        ['Der gekürzte Nenner ', 'Знаменник нескоротного дробу '],
+        [' hat nur die Primfaktoren 2 und 5. Erweitern mit $', ' не має простих множників, крім 2 і 5. Розширюємо на $'],
+        ['. Die Dezimalzahl <b>bricht ab</b>.', '. Десятковий дріб <b>скінченний</b>.'],
+        ['$ enthält den Primfaktor $', '$ має простий множник $'],
+        ['$. Auf 10, 100, 1000 … kann man nicht erweitern: Die Dezimalzahl ist <b>periodisch</b>.', '$. До 10, 100, 1000 … розширити не можна: десятковий дріб <b>періодичний</b>.'],
+        // mengen6: "$5 \\in \\mathbb{Q}^+$ і $5 \\in \\mathbb{N}$", "…, але $x \\notin \\mathbb{N}$"
+        ['$ und $', '$ і $'], [', aber $', ', але $'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
@@ -30,6 +60,16 @@ window.BuchUK && BuchUK.add('gy6', {
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy6/*)
         // book uk-2 mathe6-uk:
+        // the aria labels of the steppers: "Zähler kleiner" → "Зменшити чисельник", "erster Nenner größer" → "Збільшити перший знаменник"
+        [/^(erster |zweiter )?(Zähler|Nenner)( [12])? (kleiner|größer)$/, (m, o, w, k, d) => (d === 'kleiner' ? 'Зменшити ' : 'Збільшити ') +
+            (o ? (o === 'erster ' ? 'перший ' : 'другий ') : '') + (w === 'Zähler' ? 'чисельник' : 'знаменник') + (k || '')],
+        // bruchbild6: the picture's name and the sentence for zero parts
+        [/Bild des Bruches (\d+) durch (\d+)/g, (m, z, n) => 'Рисунок дробу ' + z + '/' + n],
+        [/Null Teile von (\d+) sind nichts: \$0\$\./g, (m, n) => 'Нуль частин із ' + n + ' — це нічого: $0$.'],
+        // mengen6: the question and the end
+        [/Zahl (\d+) von (\d+): Wohin gehört <b>/g, (m, i, n) => 'Число ' + i + ' з ' + n + ': куди належить <b>'],
+        [/Alle Zahlen sind einsortiert, (\d+) von (\d+) gleich beim ersten Versuch richtig\./g, (m, k, n) => 'Усі числа розподілено, ' + k + ' з ' + n + ' — правильно з першої спроби.'],
+        [/Alle Zahlen sind einsortiert\./g, 'Усі числа розподілено.'],
         // book uk-3 mathe7-uk:
         // book uk-4 mathe8-uk:
         // book uk-8 mathegy6-uk:
