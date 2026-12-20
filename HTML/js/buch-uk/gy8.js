@@ -19,6 +19,9 @@ window.BuchUK && BuchUK.add('gy8', {
         // rueckwaerts8 ('Neues Rätsel' is the gy5 word Нова загадка): міркування від кінця, обернені дії
         'Rückwärts: ein Schritt': 'Назад: один крок', 'Alle Schritte': 'Усі кроки', 'Startzahl': 'Початкове число', 'Richtig!': 'Правильно!',
         // book uk-3 mathe7-uk:
+        // gluecksrad8 (Glücksrad = колесо фортуни, Feld = сектор, Laplace-Versuch = експеримент Лапласа; the counts are rules below)
+        'Felder': 'Сектори', 'ein Feld weniger': 'на один сектор менше', 'ein Feld mehr': 'на один сектор більше', 'gleich groß': 'однакові',
+        'verschieden groß': 'різні за розміром', 'Größe der Felder': 'Розмір секторів', 'Drehen': 'Закрутити',
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
@@ -32,6 +35,12 @@ window.BuchUK && BuchUK.add('gy8', {
         ['Probier eine Zahl im ersten Kästchen, oder rechne rückwärts: Jede Rechnung wird durch ihre Umkehrung ersetzt, plus durch minus, mal durch geteilt.',
             'Спробуй число в першій клітинці або обчислюй у зворотному порядку: кожну дію замінюють оберненою — додавання відніманням, множення діленням.'],
         // book uk-3 mathe7-uk:
+        // gluecksrad8
+        ['Tippe Felder im Rad an: Sie bilden das Ereignis $E$ (gelb). Dann dreh das Rad.', 'Торкайся секторів колеса: вони утворюють подію $E$ (жовті). Потім закрути колесо.'],
+        ['Alle Felder sind gleich groß: ein <b>Laplace-Versuch</b>.', 'Усі сектори однакові: це <b>експеримент Лапласа</b>.'],
+        ['Die Felder sind <b>verschieden groß</b>: Das ist <b>kein</b> Laplace-Versuch.', 'Сектори <b>різні за розміром</b>: це <b>не</b> експеримент Лапласа.'],
+        ['$ wäre falsch.', '$ — було б неправильно.'], ['Es zählt der Anteil am ganzen Rad: ', 'Важить частка від усього колеса: '],
+        [' · Wahrscheinlichkeit $P(E)', ' · ймовірність $P(E)'],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:
@@ -47,6 +56,11 @@ window.BuchUK && BuchUK.add('gy8', {
         [/Mit \$([^$]*)\$ kommt \$([^$]*)\$ heraus\. /g, (m, a, b) => 'З $' + a + '$ виходить $' + b + '$. '],
         [/Rückwärts von \$([^$]*)\$ aus, mit den Umkehrrechnungen: Die Startzahl ist <b>/g, (m, e) => 'У зворотному порядку від $' + e + '$, оберненими діями: початкове число — <b>'],
         // book uk-3 mathe7-uk:
+        // gluecksrad8: the aria label, the last spin and the counts
+        [/Glücksrad mit (\d+) Feldern/g, (m, n) => 'Колесо фортуни з ' + n + ' ' + BuchUK.plural(n, 'сектором', 'секторами', 'секторами')],
+        [/Zuletzt: Feld <b>(\d+)<\/b>, \$E\$ ist (nicht )?eingetreten\./g, (m, f, n) => 'Останнє обертання: сектор <b>' + f + '</b>, подія $E$ ' + (n ? 'не відбулася.' : 'відбулася.')],
+        [/Gedreht: \$([^$]*)\$-mal · \$E\$ eingetreten: \$([^$]*)\$-mal · relative Häufigkeit /g,
+            (m, a, b) => 'Обертань: $' + a + '$ · подія $E$ відбулася: $' + b + '$ · відносна частота '],
         // book uk-4 mathe8-uk:
         // book uk-5 mathe9-uk:
         // book uk-6 mathe10-uk:

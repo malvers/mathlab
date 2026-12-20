@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика OS 7 · Розділ 2 · Елементи теорії ймовірностей і статистики | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Випадкові експерименти, результати й події, частоти й моделювання, ймовірність, критичне читання статистики. Розділ 2 інтерактивного підручника Математика · Oberschule 7: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · OBERSCHULE 7</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2 · ТЕМАТИЧНИЙ БЛОК 2 · ЛИСТОПАД</p>
+            <h1>Елементи теорії ймовірностей і статистики</h1>
+            <p class="b-hero-lead">Завтра з імовірністю 70 % піде дощ. Професіонал забиває пенальті приблизно в трьох випадках із чотирьох. А в газеті росте стовпчик, який майже не виріс.
+                У цьому розділі ти точно описуватимеш <b>випадкові експерименти</b>, підраховуватимеш <b>частоти</b>, моделюватимеш на комп’ютері,
+                оцінюватимеш <b>ймовірності</b> — і <b>критично</b> читатимеш діаграми.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="gluecksrad8" data-hero></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>описувати випадкові експерименти через <b>результат</b>, <b>множину результатів</b> і <b>подію</b></li>
+                <li>записувати дані в <b>первинний список</b> і <b>таблицю підрахунку</b>, обчислювати абсолютні й відносні частоти, <b>моделювати</b></li>
+                <li>оцінювати <b>ймовірності</b>, а для рівноможливих результатів — обчислювати їх</li>
+                <li>помічати, коли діаграма <b>спотворює</b> дійсність</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="6" data-ph="Кількість"><p class="b-q-text">Скільки можливих результатів має кидок грального кубика?</p><div class="b-sol"><p>1, 2, 3, 4, 5, 6</p></div></div>
+            <div class="b-q" data-ans="0,3" data-ph="Десятковий дріб"><p class="b-q-text">15 із 50 у вигляді десяткового дробу?</p><div class="b-sol"><p>$\tfrac{15}{50} = \tfrac{3}{10}$</p></div></div>
+            <div class="b-q" data-ans="40" data-ph="%"><p class="b-q-text">$\tfrac{2}{5}$ у відсотках?</p><div class="b-sol"><p>$\tfrac{40}{100}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ВИПАДКОВО ЧИ НІ?</div>
+            <div class="b-text"><p>Зберіть приклади: кидання кубика, витягування лотерейного квитка, натискання вимикача світла, день народження нової однокласниці, запізнення автобуса.</p>
+                <ul><li>У яких випадках результат заздалегідь невідомий? Які результати можливі?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДЕТАЛЬ LEGO</div>
+            <div class="b-text"><p>🧱 Киньте деталь LEGO 100 разів. Вона може впасти на одну з шести сторін.</p>
+                <ul><li>Ведіть таблицю підрахунку. Чи падає деталь на кожну сторону однаково часто? Що ви очікуєте для 1000 кидків?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДЕТЕКТИВИ ДІАГРАМ</div>
+            <div class="b-text"><p>Знайдіть діаграми в газетах і рекламі.</p>
+                <ul><li>Чи починається кожна вісь із 0? Чи здаються відмінності більшими або меншими, ніж вони є насправді?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Випадкові експерименти" data-toc-k="1" data-toc-short="1 Випадковість">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Випадкові експерименти, результати, події</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p><b>Випадковий експеримент</b> має кілька можливих результатів, і заздалегідь невідомо, який із них настане. Кидання кубика — випадковий експеримент, натискання вимикача — ні.
+                Усе, що може вийти, записують у вигляді множини.</p></div></div>
+            <div class="b-text"><p>Множину всіх можливих результатів називають <b>множиною результатів</b> $\Omega$ (омега). Для кубика $\Omega = \{1;\, 2;\, 3;\, 4;\, 5;\, 6\}$.
+                Якщо об’єднати кілька результатів, отримаємо <b>подію</b> $E$, наприклад «парне число»: $E = \{2;\, 4;\, 6\}$.</p>
+                <p>Не всі результати мусять бути однаково ймовірними. Монета майже однаково часто падає гербом і числом, а деталь LEGO — набагато частіше на широкий бік, ніж на вузький.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИПАДКОВИЙ ЕКСПЕРИМЕНТ</div>
+                <div class="b-text">
+                    <p><b>Випадковий експеримент:</b> кілька можливих результатів, результат заздалегідь невідомий</p>
+                    <p><b>Множина результатів</b> $\Omega$: усі можливі результати · <b>подія</b> $E$: підмножина множини $\Omega$</p>
+                    <p><b>Експеримент Лапласа:</b> усі результати рівноможливі, наприклад у чесного кубика</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Протилежна подія:</b> «непарне число» — подія, протилежна до події «парне число». Разом вони дають $\Omega$.</p>
+            <p class="b-note"><b>П’єр-Симон Лаплас</b> (1749–1827) описав ймовірність для рівноможливих випадків як частку сприятливих випадків.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КОЛЕСО ФОРТУНИ</div>
+        <p class="b-help" style="margin:0 0 12px">Торкайся секторів: вони утворюють подію. Закрути колесо й підраховуй. Перемкни на «різні за розміром»: тоді це вже не експеримент Лапласа.</p>
+        <div data-widget="gluecksrad8"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · МНОЖИНА РЕЗУЛЬТАТІВ</div>
+            <div class="b-text"><p>Монету підкидають двічі. Запиши $\Omega$ і подію «рівно один раз герб» (Г — герб, Ч — число).</p></div>
+            <div class="b-sol"><p>$\Omega = \{\text{ГГ};\, \text{ГЧ};\, \text{ЧГ};\, \text{ЧЧ}\}$, $E = \{\text{ГЧ};\, \text{ЧГ}\}$</p>
+                <p><span class="b-res">4 результати, 2 з них належать до E</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЛАПЛАС ЧИ НІ?</div>
+            <div class="b-text"><p>а) чесний кубик &nbsp; б) канцелярська кнопка: на голівку чи на бік &nbsp; в) квиток із барабана зі 100 однаковими квитками</p></div>
+            <div class="b-sol"><p>а) так &nbsp; б) ні, форма несиметрична &nbsp; в) так, кожен квиток має однакові шанси</p>
+                <p><span class="b-res">а і в — експерименти Лапласа</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи це випадковий експеримент? а) витягування карти з перетасованої колоди &nbsp; б) обчислення $3 \cdot 4$ &nbsp; в) обертання колеса фортуни &nbsp; г) читання часу на годиннику</p></div>
+            <div class="b-sol"><p>а) так &nbsp; б) ні &nbsp; в) так &nbsp; г) ні</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Кубик: запиши у вигляді множини. а) просте число &nbsp; б) більше за 4 &nbsp; в) ділиться на 3 &nbsp; г) менше від 7</p></div>
+            <div class="b-sol"><p>а) $\{2;\, 3;\, 5\}$ &nbsp; б) $\{5;\, 6\}$ &nbsp; в) $\{3;\, 6\}$ &nbsp; г) $\{1;\, 2;\, 3;\, 4;\, 5;\, 6\} = \Omega$, вірогідна подія</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У торбинці лежать 3 червоні, 2 зелені й 1 жовта кулька. Витягують одну. Запиши $\Omega$. Чи рівноможливі результати «червона», «зелена», «жовта»?</p></div>
+            <div class="b-sol"><p>$\Omega = \{\text{червона};\, \text{зелена};\, \text{жовта}\}$. Ні: червона кулька втричі ймовірніша, ніж жовта. Якщо пронумерувати всі 6 кульок, вийде експеримент Лапласа із 6 результатами.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Кидають два кубики — червоний і синій. Скільки результатів має $\Omega$? Скільки з них належить до події «дубль» (на обох кубиках однаково)?</p></div>
+            <div class="b-sol"><p>$6 \cdot 6 = 36$ результатів. Дубль: (1; 1), (2; 2), …, (6; 6), тобто 6.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="Кількість"><p class="b-q-text">Монету підкидають двічі: скільки результатів має $\Omega$?</p><div class="b-sol"><p>ГГ, ГЧ, ЧГ, ЧЧ</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Кількість"><p class="b-q-text">Кубик: скільки результатів має подія «просте число»?</p><div class="b-sol"><p>2, 3, 5</p></div></div>
+        <div class="b-q" data-ans="36" data-ph="Кількість"><p class="b-q-text">Два кубики: скільки всього результатів?</p><div class="b-sol"><p>$6 \cdot 6 = 36$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Частоти й моделювання" data-toc-k="2" data-toc-short="2 Частота">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Частоти й моделювання</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Хто багато разів повторює експеримент, записує результати по черзі: це <b>первинний список</b> (німецькою «Urliste»), наприклад 3, 6, 1, 1, 4, …
+                Наочніше — у <b>таблиці підрахунку</b> або звичайній таблиці.</p></div></div>
+            <div class="b-text"><p><b>Абсолютна частота</b> показує, скільки разів випав результат. <b>Відносна частота</b> — це частка від усіх експериментів. Лише вона дає змогу порівнювати серії експериментів різної довжини.</p>
+                <p>Замість того щоб самому кидати кубик 1000 разів, експеримент можна <b>змоделювати</b>: калькулятори й комп’ютери створюють випадкові числа. В електронній таблиці функція <b>=RANDBETWEEN(1;6)</b> (у німецькому Excel — =ZUFALLSBEREICH(1;6)) дає число на кубику.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЧАСТОТИ</div>
+                <div class="b-text">
+                    <p><b>абсолютна частота</b> $H$: скільки разів настав результат</p>
+                    <p><b>відносна частота</b> $h = \dfrac{H}{n}$ ($n$ — кількість експериментів) · усі разом дають $1 = 100\,\%$</p>
+                    <p><b>Моделювання:</b> відтворення випадкового експерименту за допомогою випадкових чисел</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Калькулятор:</b> у багатьох калькуляторах є клавіша «Ran#» або «RanInt» для випадкових чисел.</p>
+            <p class="b-note"><b>Багато експериментів:</b> у довгих серіях відносні частоти коливаються щораз менше.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МОДЕЛЮВАННЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Нехай комп’ютер кине 10 або 100 разів. Порівняй відносні частоти з пунктирною лінією.</p>
+        <div data-widget="zufall6"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ВІД ПЕРВИННОГО СПИСКУ ДО ТАБЛИЦІ</div>
+            <div class="b-text"><p>Первинний список 20 кидків: 3, 6, 1, 1, 4, 2, 6, 5, 3, 6, 2, 4, 6, 1, 5, 3, 6, 2, 4, 6. Скільки разів випала 6?</p></div>
+            <div class="b-sol"><p>6 випала 6 разів. Відносна частота $\tfrac{6}{20} = 0{,}3 = 30\,\%$ — помітно більше, ніж $\tfrac16$, але 20 кидків — це мало.</p>
+                <p><span class="b-res">H = 6, h = 30 %</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПОРІВНЮЄМО ДВІ СЕРІЇ</div>
+            <div class="b-text"><p>Група А: кнопка 52 рази впала на голівку з 80 кидків. Група Б: 120 разів на голівку з 200 кидків. Чи узгоджуються ці результати?</p></div>
+            <div class="b-sol"><p>А: $\tfrac{52}{80} = 0{,}65$, Б: $\tfrac{120}{200} = 0{,}6$. Обидва значення близькі.</p>
+                <p><span class="b-res">65 % і 60 %</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Підрахуй у первинному списку з прикладу 3 усі числа очок і склади таблицю частот. Перевір: чи дають абсолютні частоти разом 20?</p></div>
+            <div class="b-sol"><p>1: 3 · 2: 3 · 3: 3 · 4: 3 · 5: 2 · 6: 6. Сума 20 ✓</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>За 250 кидків деталь LEGO 115 разів упала на широкий бік. Запиши відносну частоту звичайним дробом, десятковим дробом і у відсотках.</p></div>
+            <div class="b-sol"><p>$\tfrac{115}{250} = \tfrac{23}{50} = 0{,}46 = 46\,\%$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Об’єднай серії з прикладу 4. Яка загальна відносна частота результату «на голівку»?</p></div>
+            <div class="b-sol"><p>$\tfrac{52 + 120}{80 + 200} = \tfrac{172}{280} \approx 0{,}614 \approx 61\,\%$. Не можна брати середнє арифметичне 65 % і 60 %!</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Як за допомогою випадкових чисел від 1 до 6 змоделювати а) підкидання монети &nbsp; б) колесо фортуни, яке наполовину червоне, на третину синє й на шосту частину зелене?</p></div>
+            <div class="b-sol"><p>а) 1, 2, 3 → герб; 4, 5, 6 → число. &nbsp; б) 1, 2, 3 → червоний; 4, 5 → синій; 6 → зелений.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Змоделюй за допомогою інтерактиву тричі поспіль по 100 кидків. Наскільки сильно коливається відносна частота шістки? Чого ти очікуєш для 10 000 кидків?</p></div>
+            <div class="b-sol"><p>Для 100 кидків вона здебільшого лежить приблизно між 10 % і 24 %. Для 10 000 кидків вона коливається значно менше й дуже близька до $\tfrac16 \approx 16{,}7\,\%$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,46" data-ph="Десятковий дріб"><p class="b-q-text">115 із 250 як відносна частота (десятковий дріб)?</p><div class="b-sol"><p>$115 : 250 = 0{,}46$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="%"><p class="b-q-text">6 шісток за 20 кидків: відносна частота у %?</p><div class="b-sol"><p>$\tfrac{6}{20} = 0{,}3$</p></div></div>
+        <div class="b-q" data-ans="65" data-ph="%"><p class="b-q-text">52 із 80 у відсотках?</p><div class="b-sol"><p>$\tfrac{52}{80} = 0{,}65$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Ймовірність і критичне читання статистики" data-toc-k="3" data-toc-short="3 Критично">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Ймовірність і критичне читання статистики</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У чесного кубика кожне число рівноможливе. Кажуть: <b>ймовірність</b> випадання 6 дорівнює $\tfrac16$.
+                Для деталі LEGO це не обчислиш — але можна оцінити: відносна частота після багатьох кидків є добрим <b>наближеним значенням</b> ймовірності.</p></div></div>
+            <div class="b-text"><p>В <b>експерименті Лапласа</b> рахують так: ймовірність = кількість сприятливих результатів поділити на кількість усіх результатів. В інших випадках її оцінюють за відносною частотою довгої серії експериментів.</p>
+                <p>Діаграми теж можуть вводити в оману. Якщо вісь починається не з 0, маленькі відмінності здаються величезними. Якщо малюнок збільшується у висоту <b>і</b> в ширину, він здається набагато більшим, ніж є насправді число.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЙМОВІРНІСТЬ</div>
+                <div class="b-text">
+                    <p><b>Лаплас:</b> $P(E) = \dfrac{\text{кількість сприятливих результатів}}{\text{кількість усіх результатів}}$</p>
+                    <p><b>Інакше:</b> відносна частота багатьох експериментів як наближене значення · $0 \le P(E) \le 1$</p>
+                    <p><b>Перевіряй діаграми:</b> звідки починається вісь? Чи рівномірні поділки? Чи збільшується малюнок у двох напрямках?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Неможлива й вірогідна подія:</b> «випаде 7» має ймовірність 0, «випаде не більше ніж 6» — ймовірність 1.</p>
+            <p class="b-note"><b>Медіа:</b> діаграма ніколи не відображає дійсність абсолютно точно. Завжди запитуй, хто її зробив і навіщо.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ФОКУС ІЗ ВІССЮ</div>
+        <p class="b-help" style="margin:0 0 12px">Пересунь початок осі до 0 і назад: як змінюється враження? Перемкни також на «Малюнок замість стовпчиків».</p>
+        <div data-widget="achsentrick"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ЛАПЛАС</div>
+            <div class="b-text"><p>Яка ймовірність того, що на чесному кубику випаде число, більше за 4?</p></div>
+            <div class="b-sol"><p>Сприятливі результати: 5 і 6, тобто 2 із 6.</p>
+                <p><span class="b-res">$P = \tfrac{2}{6} = \tfrac13 \approx 33\,\%$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ОБРІЗАНА ВІСЬ</div>
+            <div class="b-text"><p>Фірма А продає 520 велосипедів, фірма Б — 500. На діаграмі вісь починається з 480. Наскільки більшим здається стовпчик фірми А?</p></div>
+            <div class="b-sol"><p>Видно 40 і 20 — стовпчик А здається вдвічі вищим. Насправді це лише на $\tfrac{20}{500} = 4\,\%$ більше.</p>
+                <p><span class="b-res">здається вдвічі більшим, а більший на 4 %</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чесний кубик: обчисли ймовірність того, що випаде а) парне число &nbsp; б) 1 або 2 &nbsp; в) не 6 &nbsp; г) 7</p></div>
+            <div class="b-sol"><p>а) $\tfrac12$ &nbsp; б) $\tfrac13$ &nbsp; в) $\tfrac56$ &nbsp; г) 0</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>У лотерейному барабані 200 квитків, із них 30 виграшних. Яка ймовірність виграшу?</p></div>
+            <div class="b-sol"><p>$\tfrac{30}{200} = 0{,}15 = 15\,\%$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За 1000 кидків деталь LEGO 462 рази впала на широкий бік. Оціни ймовірність. Скільки разів ти очікуєш широкий бік за 50 кидків?</p></div>
+            <div class="b-sol"><p>$P \approx 0{,}46$. За 50 кидків — приблизно 23 рази.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Газета показує кількість членів спортивного клубу: 2024 року їх було 300, 2025 року — 330. Вісь починається з 290. У скільки разів вищим здається другий стовпчик порівняно з першим і на скільки відсотків більше членів насправді?</p></div>
+            <div class="b-sol"><p>Видно 10 і 40: учетверо вищий. Насправді на $\tfrac{30}{300} = 10\,\%$ більше.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У рекламному буклеті виторг зображено мішками з грошима. Виторг подвоївся, а другий мішок намальовано вдвічі вищим і вдвічі ширшим. У скільки разів більшим він здається?</p></div>
+            <div class="b-sol"><p>Площа більша в $2 \cdot 2 = 4$ рази. Мішок здається вчетверо більшим, хоча виторг лише подвоївся.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1/3" data-ph="Дріб"><p class="b-q-text">Чесний кубик: ймовірність числа, більшого за 4?</p><div class="b-sol"><p>$\tfrac{2}{6} = \tfrac13$</p></div></div>
+        <div class="b-q" data-ans="15" data-ph="%"><p class="b-q-text">30 виграшних серед 200 квитків: ймовірність виграшу у %?</p><div class="b-sol"><p>$\tfrac{30}{200} = 0{,}15$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="%"><p class="b-q-text">520 замість 500: на скільки відсотків більше?</p><div class="b-sol"><p>$\tfrac{20}{500} = 0{,}04$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Із літер німецького слова MATHEMATIK («математика») навмання витягують одну. Яка ймовірність витягти A? А голосну?</p></div>
+            <div class="b-sol"><p>10 літер, A — 2 рази: $\tfrac{2}{10} = \tfrac15$. Голосні A, E, A, I: $\tfrac{4}{10} = \tfrac25$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Прогноз погоди каже: «Ймовірність дощу 70 %». А дощу так і не було. Чи був прогноз неправильним?</p></div>
+            <div class="b-sol"><p>Не обов’язково. 70 % означає: приблизно в 7 із 10 таких днів іде дощ. В інші 3 дні сухо. Чи добрий прогноз, видно лише за багато днів.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Два кубики: яка сума очок найімовірніша? Поясни за допомогою 36 результатів і запиши її ймовірність.</p></div>
+            <div class="b-sol"><p>Сума 7: (1; 6), (2; 5), (3; 4), (4; 3), (5; 2), (6; 1), тобто $\tfrac{6}{36} = \tfrac16$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: як брехати за допомогою статистики" data-toc-k="Е" data-toc-short="Статистика">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">МЕДІА</span></div>
+    <h2>Як брехати за допомогою статистики</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1954 року американський журналіст <b>Даррелл Гафф</b> написав тоненьку книжку із зухвалою назвою «How to Lie with Statistics» («Як брехати за допомогою статистики»). У ній він показав, як за допомогою правильних чисел створити хибне враження.</p>
+            <p>Два прийоми з цієї книжки ти вже знаєш: діаграму «Gee-Whiz» («Ого!»), у якій вісь починається не з 0, і малюнок, що збільшується у двох напрямках. Гафф також пояснив, чому завжди варто запитувати:
+                хто рахував? Скільки людей опитали? Чого бракує на діаграмі?</p>
+            <p>Книжка стала однією з найпопулярніших книжок про статистику. Її мета була не навчити брехати, а навчити <b>розпізнавати</b> обман.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Darrell Huff, «How to Lie with Statistics», рисунки Ірвінга Ґейса, Нью-Йорк 1954.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВИПАДКОВИЙ ЕКСПЕРИМЕНТ</h4><p>множина результатів $\Omega$, подія $E$</p></div>
+        <div><p>$\Omega = \{1;\, \ldots;\, 6\}$, $E = \{2;\, 4;\, 6\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ЧАСТОТИ</h4><p>абсолютна $H$, відносна $h = H : n$</p></div>
+        <div><p>$\tfrac{6}{20} = 30\,\%$</p></div></div>
+    <div class="b-rueck"><div><h4>МОДЕЛЮВАННЯ</h4><p>випадкові числа відтворюють експеримент</p></div>
+        <div><p>1–3 герб, 4–6 число</p></div></div>
+    <div class="b-rueck"><div><h4>ЙМОВІРНІСТЬ</h4><p>Лаплас: сприятливі поділити на всі · інакше оцінити</p></div>
+        <div><p>$P(\text{більше за } 4) = \tfrac13$</p></div></div>
+    <div class="b-rueck"><div><h4>КРИТИЧНЕ ЧИТАННЯ</h4><p>Вісь із 0? Малюнок у двох напрямках?</p></div>
+        <div><p>520 замість 500: лише на 4 % більше</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="1/2" data-ph="Дріб"><p class="b-q-text">Чесний кубик: ймовірність парного числа?</p><div class="b-sol"><p>$\tfrac36 = \tfrac12$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="Кількість"><p class="b-q-text">Два кубики: скільки результатів є дублями?</p><div class="b-sol"><p>від (1; 1) до (6; 6)</p></div></div>
+            <div class="b-q" data-ans="0,6" data-ph="Десятковий дріб"><p class="b-q-text">120 із 200 як відносна частота?</p><div class="b-sol"><p>$120 : 200 = 0{,}6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · ПОМІРКУЙ</div>
+            <div class="b-q" data-ans="5/6" data-ph="Дріб"><p class="b-q-text">Чесний кубик: ймовірність події «не 6»?</p><div class="b-sol"><p>$\tfrac56$</p></div></div>
+            <div class="b-q" data-ans="23" data-ph="Кількість"><p class="b-q-text">$P \approx 0{,}46$: скільки разів приблизно за 50 кидків?</p><div class="b-sol"><p>$50 \cdot 0{,}46 = 23$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="%"><p class="b-q-text">330 членів замість 300: на скільки відсотків більше?</p><div class="b-sol"><p>$\tfrac{30}{300} = 0{,}1$</p></div></div>
+        </div>
+    </div>
+    <h3>СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Кидай кульки й підраховуй</span></span></a>
+        <a class="b-lab" data-lab="wuerfelspiel" href="../../wuerfelspiel.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРА З КУБИКАМИ</span><span class="b-lab-what">Хто виграє з двома особливими кубиками?</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Oberschule, 7 клас, напрям Realschule · тематичний блок 2 за саксонською навчальною програмою Oberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали. Емодзі: Apple, через emoji-data від iamcal.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-uk/geometrie.js"></script>
+<script src="../../js/buch-gy6.js"></script>
+<script src="../../js/buch-uk/gy6.js"></script>
+<script src="../../js/buch-gy7.js"></script>
+<script src="../../js/buch-uk/gy7.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-uk/gy8.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-daten.js"></script>
+<script src="../../js/buch-uk/daten.js"></script>
+<script src="../../js/buch-finanz.js"></script>
+<script src="../../js/buch-uk/finanz.js"></script>
+<script src="../../js/buch-gleichungen.js"></script>
+<script src="../../js/buch-uk/gleichungen.js"></script>
+<script src="../../js/buch-os6.js"></script>
+<script src="../../js/buch-uk/os6.js"></script>
+<script src="../../js/buch-os7.js"></script>
+<script src="../../js/buch-uk/os7.js"></script>
+</body>
+</html>
