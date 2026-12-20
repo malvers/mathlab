@@ -32,6 +32,9 @@ window.BuchUK && BuchUK.add('integral', {
         'Änderungsrate mit Fläche': 'Швидкість зміни з площею', 'Rekonstruierter Bestand': 'Відновлена величина',
         // integral (lb5-2)
         'Bestimmtes Integral zwischen zwei Grenzen': 'Визначений інтеграл між двома межами',
+        // zwischenflaeche (lb5-3): Schnittstelle = (абсциса) точки перетину
+        'Parabel und Gerade': 'Парабола і пряма', 'Kubik und Parabel': 'Кубічна парабола й парабола', 'Sinus und Kosinus': 'Синус і косинус',
+        'Funktionen': 'Функції', 'Fläche zwischen zwei Graphen': 'Площа між двома графіками', 'Zu wenige Schnittstellen im Bild.': 'Замало точок перетину на рисунку.',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
@@ -53,6 +56,9 @@ window.BuchUK && BuchUK.add('integral', {
         ['Flächeninhalt zwischen Graph und $x$-Achse: $A \\approx ', 'Площа між графіком і віссю $x$: $S \\approx '],
         [' · Das Integral ist kleiner, weil Flächen unter der Achse (rot) negativ zählen.', ' · Інтеграл менший, бо площі під віссю (червоні) враховуються зі знаком «мінус».'],
         [' · Achtung: $a > b$ dreht das Vorzeichen.', ' · Увага: $a > b$ змінює знак.'],
+        // zwischenflaeche (lb5-3): the area S (German A); the whole sentence as a phrase, else the header rule "^Zu " hits it
+        ['$ · Schnittstellen: ', '$ · точки перетину: '], ['$A = \\left|\\int_{', '$S = \\left|\\int_{'],
+        ['Zu wenige Schnittstellen im Bild.', 'Замало точок перетину на рисунку.'],
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
