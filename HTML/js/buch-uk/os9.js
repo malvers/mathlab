@@ -39,6 +39,12 @@ window.BuchUK && BuchUK.add('os9', {
         'Firsthöhe': 'Висота гребеня', 'Sparrenlänge': 'Довжина крокви', 'Dachfläche': 'Площа даху',
         'Die Höhe teilt den Giebel in zwei gleiche rechtwinklige Dreiecke. Dachüberstände sind hier nicht mitgerechnet.':
             'Висота ділить фронтон на два рівні прямокутні трикутники. Звиси даху тут не враховано.',
+        // kugelos9 (Kugel = куля, its surface S = 4πr² as Ukrainian textbooks write the area of a sphere; the cylinder V_ц)
+        'Radius gegeben': 'Дано радіус', 'Volumen gegeben': 'Дано об’єм', 'Volumen $V$': 'Об’єм $V$',
+        'Radius': 'Радіус', 'Oberfläche': 'Площа поверхні', 'Volumen': 'Об’єм', 'Zylinder darum': 'Описаний циліндр',
+        'Eine Kugel in einem Zylinder, der genau um sie passt': 'Куля в описаному навколо неї циліндрі',
+        'Die Kugel füllt immer genau $\\tfrac{2}{3}$ des Zylinders, der um sie passt. Das hat Archimedes entdeckt.':
+            'Куля завжди заповнює рівно $\\tfrac{2}{3}$ описаного навколо неї циліндра. Це відкрив Архімед.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -60,6 +66,8 @@ window.BuchUK && BuchUK.add('os9', {
             'Протилежний катет кута $\\alpha$ — $a$, прилеглий — $b$, гіпотенуза — $c$. Калькулятор налаштовано на градуси (DEG).'],
         // steigungos9
         ['Steigungswinkel: $', 'Кут підйому: $'],
+        // kugelos9
+        ['$O = 4\\pi r^2', '$S = 4\\pi r^2'], ['$V_Z = \\pi r^2', '$V_\\text{ц} = \\pi r^2'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
