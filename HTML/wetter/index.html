@@ -772,9 +772,10 @@
             $('themeSeg').addEventListener('click', e => { const b = e.target.closest('button[data-theme]'); if (b) applyTheme(b.dataset.theme); });
             try { applyTheme(localStorage.getItem('svp-theme')); } catch (e) { applyTheme('dark'); }
 
-            // the app shell from the cache when offline (network first, see sw.js)
+            // the app shell from the cache when the network fails or hangs for 3 s (see sw.js); updateViaCache 'none': the
+            // update check also looks past the HTTP cache at the shared helper js/fast-offline-worker.js
             if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-                navigator.serviceWorker.register('sw.js').catch(() => { });
+                navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { });
             }
 
             load();

@@ -27,6 +27,7 @@ FILES = {
     'wetter/index.html': 'index.html',
     'wetter/manifest.webmanifest': 'manifest.webmanifest',
     'wetter/sw.js': 'sw.js',                          # offline shell; its "../" paths end at the mirror's root
+    'js/fast-offline-worker.js': 'js/fast-offline-worker.js',  # the strategy of sw.js (shared helper, importScripts)
     'svp/svp-tokens.css': 'svp/svp-tokens.css',      # the colours of Blau, Hell and Grau
     'js/wetter-daten.js': 'js/wetter-daten.js',      # forecast, icons, the sentence per day (shared with DocCal)
     'wetter/fonts/orbitron-500.ttf': 'fonts/orbitron-500.ttf',
