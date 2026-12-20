@@ -237,6 +237,9 @@ window.BuchUK && BuchUK.add('gy7', {
         ['Wie kommst du zur Schule? Umfrage in einer Klasse', 'Як ти добираєшся до школи? Опитування в класі'],
         ['Klassensprecherwahl: Stimmen', 'Вибори старости класу: голоси'], ['Höhe einer Sonnenblume, jede Woche gemessen', 'Висота соняшника, виміряна щотижня'],
         // book uk-9 mathegy7-uk:
+        // titelbildgy7 (start page; a phrase, so that the aria-label inside the svg tag is reached)
+        ['Titelbild: ein Kreis mit rechtwinkligem Dreieck über dem Durchmesser, eine Pyramide im Schrägbild, ein Ikosaeder, ein Kreisdiagramm und eine Zahlengerade mit einer Zahl und ihrer Gegenzahl',
+            'Обкладинка: коло з прямокутним трикутником, що спирається на діаметр, піраміда на об’ємному рисунку, ікосаедр, кругова діаграма й координатна пряма з числом і протилежним до нього числом'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy7/*)
