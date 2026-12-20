@@ -28,6 +28,17 @@ window.BuchUK && BuchUK.add('os9', {
         // rwdreieckos9 ('Winkel $\\alpha$' is in geometrie, 'Seite $a$' … above)
         'Gegeben': 'Дано', 'Rechtwinkliges Dreieck mit dem rechten Winkel bei C': 'Прямокутний трикутник із прямим кутом при вершині C',
         'Die Kathete $a$ muss kürzer sein als die Hypotenuse $c$.': 'Катет $a$ має бути коротшим за гіпотенузу $c$.',
+        // steigungos9 (Steigung in Prozent = ухил у відсотках, Steigungswinkel = кут підйому)
+        'Steigung in Prozent': 'Ухил у відсотках', '100 m waagerecht': '100 м по горизонталі',
+        '100 % sind genau $45^\\circ$: Es geht so weit hoch wie nach vorn.': '100 % — це рівно $45^\\circ$: дорога піднімається на стільки ж, на скільки просувається вперед.',
+        'Mehr als 100 % ist steiler als $45^\\circ$, das gibt es nur bei Treppen und Bergbahnen.': 'Ухил понад 100 % крутіший за $45^\\circ$ — таке буває лише на сходах і гірських залізницях.',
+        'Die Prozentzahl wächst nicht im gleichen Maß wie der Winkel: Doppelte Prozent sind nicht doppelter Winkel.':
+            'Відсоток зростає не так, як кут: подвоєні відсотки — це не подвоєний кут.',
+        // dachos9 (Satteldach = двосхилий дах, First = гребінь, Sparren = крокви, Giebel = фронтон)
+        'Hausbreite $b$': 'Ширина будинку $b$', 'Dachneigung $\\alpha$': 'Нахил даху $\\alpha$', 'Hauslänge $l$': 'Довжина будинку $l$',
+        'Firsthöhe': 'Висота гребеня', 'Sparrenlänge': 'Довжина крокви', 'Dachfläche': 'Площа даху',
+        'Die Höhe teilt den Giebel in zwei gleiche rechtwinklige Dreiecke. Dachüberstände sind hier nicht mitgerechnet.':
+            'Висота ділить фронтон на два рівні прямокутні трикутники. Звиси даху тут не враховано.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -47,6 +58,8 @@ window.BuchUK && BuchUK.add('os9', {
         // rwdreieckos9
         ['Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.',
             'Протилежний катет кута $\\alpha$ — $a$, прилеглий — $b$, гіпотенуза — $c$. Калькулятор налаштовано на градуси (DEG).'],
+        // steigungos9
+        ['Steigungswinkel: $', 'Кут підйому: $'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os9/*)
@@ -55,5 +68,10 @@ window.BuchUK && BuchUK.add('os9', {
         [/^Dreieck mit den Seiten (\d+), (\d+) und (\d+)$/, 'Трикутник зі сторонами $1, $2 і $3'],
         [/Nicht gleich: Der Winkel bei \$C\$ ist (kleiner|größer) als \$90\^\\circ\$, nämlich etwa \$([^$]*)\$\./,
             (m, k, w) => 'Не дорівнює: кут при вершині $C$ ' + (k === 'kleiner' ? 'менший' : 'більший') + ' за $90^\\circ$, а саме приблизно $' + w + '$.'],
+        // steigungos9: the sentence under the picture (the unit rule of geometrie has already written м) and the label of the triangle
+        [/\$(\d+)\\,\\%\$ Steigung: auf 100 [mм] waagerecht (\d+) [mм] höher, also /, (m, p, h) => 'Ухил $' + p + '\\,\\%$: на 100 м по горизонталі підйом на ' + h + ' м, отже, '],
+        [/^Steigungsdreieck einer Straße mit (\d+) Prozent Steigung$/, (m, p) => 'Прямокутний трикутник ухилу дороги: ' + p + ' %'],
+        // dachos9
+        [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, 'Поперечний переріз двосхилого даху з нахилом $1°'],
     ]
 });
