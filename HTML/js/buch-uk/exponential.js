@@ -53,6 +53,8 @@ window.BuchUK && BuchUK.add('exponential', {
         'Sinus und Kosinus: $-1 \\leq y \\leq 1$; Tangens: alle reellen Zahlen': 'синус і косинус: $-1 \\leq y \\leq 1$; тангенс: усі дійсні числа',
         'Schwingungen, Gezeiten, Tageslänge': 'коливання, припливи, тривалість дня',
         // book uk-6 mathe10-uk:
+        // funktionsklassen (lb2-3)
+        'Funktionsklasse': 'Клас функцій', 'Typische Graphen der gewählten Funktionsklasse': 'Типові графіки вибраного класу функцій',
         // wachstumsmodell (lb2-2): Bestand = величина, Schranke = межа S
         'Bestand Schritt für Schritt': 'Величина крок за кроком', 'Anfangsbestand $B_0$': 'Початкове значення $B_0$', 'Schranke $S$': 'Межа $S$',
         'Anzahl der Schritte': 'Кількість кроків', 'Die <b>Differenz</b> aufeinanderfolgender Werte ist konstant.': '<b>Різниця</b> сусідніх значень стала.',

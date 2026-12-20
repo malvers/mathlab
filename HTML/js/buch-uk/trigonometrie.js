@@ -16,7 +16,7 @@ window.BuchUK && BuchUK.add('trigonometrie', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs trigonometrie/*)
         // Geo (the canvas of the triangle widgets)
-        'Geometrische Figur': 'Геометрична фігура', 'Dreieck': 'Трикутник',
+        'Geometrische Figur': 'Геометрична фігура', 'Dreieck': 'Трикутник', 'Winkel $\\alpha$': 'Кут $\\alpha$',
         // messkurve (MESS): the four measurements and their axes; Mittellage = середня лінія (as the sinus widget writes it)
         'Ebbe und Flut': 'Приплив і відплив', 'Riesenrad': 'Колесо огляду', 'EKG': 'ЕКГ', 'Sonnenflecken': 'Сонячні плями',
         't in h': 't, год', 't in min': 't, хв', 't in s': 't, с', 'Jahr': 'Рік', 'Jahre': 'Роки',
@@ -29,7 +29,7 @@ window.BuchUK && BuchUK.add('trigonometrie', {
             'Електрокардіограма записує електричну напругу серця (спрощена крива). Вона періодична, але це не синусоїда.',
         'Monatsmittel der Sonnenflecken als geglättetes Modell mit dem Zyklus von etwa 11 Jahren (vereinfachte Werte, nicht die Messreihe).':
             'Середня місячна кількість сонячних плям як згладжена модель із циклом приблизно 11 років (спрощені значення, а не справжній ряд вимірювань).',
-        // dreieckloeser (CASES): the Ukrainian cases ССС, СКС, КСК, ССК (gy6 of uk-2) and the sliders ('Winkel $\\alpha$' is in geometrie)
+        // dreieckloeser (CASES): the Ukrainian cases ССС, СКС, КСК, ССК (gy6 of uk-2) and the sliders ('Winkel $\\alpha$' at the top, for pages without geometrie)
         'SSS': 'ССС', 'SWS': 'СКС', 'WSW': 'КСК', 'SSW': 'ССК',
         'Seite $a$': 'Сторона $a$', 'Seite $b$': 'Сторона $b$', 'Seite $c$': 'Сторона $c$', 'Winkel $\\beta$': 'Кут $\\beta$',
         'Winkel $\\alpha$ (gegenüber von $a$)': 'Кут $\\alpha$ (навпроти $a$)',
@@ -42,6 +42,9 @@ window.BuchUK && BuchUK.add('trigonometrie', {
         'Schrägbild einer quadratischen Pyramide mit einem rechtwinkligen Dreieck': 'Об’ємний рисунок правильної чотирикутної піраміди з прямокутним трикутником',
         'Schrägbild eines Kegels mit einem rechtwinkligen Dreieck': 'Об’ємний рисунок конуса з прямокутним трикутником',
         // book uk-6 mathe10-uk:
+        // messkurve ('Mittellage' = середня лінія as the sinus widget)
+        'Messreihe': 'Ряд вимірювань', 'Marker auf zwei Hochpunkte': 'Маркери на дві точки максимуму', 'Messkurve mit zwei verschiebbaren Markern': 'Крива вимірювань із двома рухомими маркерами',
+        'Mittellage': 'середня лінія',
         // sinussatz, kosinussatz: the circumradius stays r as the widget draws it
         'Höhe $h_c$': 'Висота $h_c$', 'Umkreis': 'Описане коло', 'Hilfslinie': 'Допоміжна лінія', 'Dreieck mit verschiebbaren Ecken': 'Трикутник із рухомими вершинами',
         'Dreieck mit Quadraten über den drei Seiten': 'Трикутник із квадратами на трьох сторонах',
@@ -73,6 +76,10 @@ window.BuchUK && BuchUK.add('trigonometrie', {
         ['$ · Öffnungswinkel $2\\delta', '$ · кут розхилу $2\\delta'], ['$ · Mantel $M = \\pi r s', '$ · бічна поверхня $S_\\text{біч} = \\pi r s'],
         ['$ · Oberfläche $O = \\pi r^2 + \\pi r s', '$ · повна поверхня $S_\\text{повн} = \\pi r^2 + \\pi r s'],
         // book uk-6 mathe10-uk:
+        // messkurve
+        ['Abstand der Marker: <b>$', 'Відстань між маркерами: <b>$'],
+        ['</b> · Liegen beide Marker auf benachbarten Hochpunkten, ist das die <b>Periode</b>.', '</b> · Якщо обидва маркери стоять на сусідніх точках максимуму, це і є <b>період</b>.'],
+        ['Größter Wert $', 'Найбільше значення $'], ['$, kleinster Wert $', '$, найменше значення $'], [' · Amplitude $', ' · амплітуда $'],
         // sinussatz
         ['Die Höhe aus zwei Richtungen: ', 'Висота двома способами: '], ['$ und $h_c = ', '$ і $h_c = '],
         ['$. Gleichsetzen und teilen ergibt $\\tfrac{a}{\\sin\\alpha} = \\tfrac{b}{\\sin\\beta}$.', '$. Прирівнюємо й ділимо: $\\tfrac{a}{\\sin\\alpha} = \\tfrac{b}{\\sin\\beta}$.'],
