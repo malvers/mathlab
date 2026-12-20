@@ -105,6 +105,9 @@ window.BuchUK && BuchUK.add('trigonometrie', {
         [' · Bei $90^\\circ$ ist die Fläche am größten.', ' · При $90^\\circ$ площа найбільша.'], [' · Derselbe Flächeninhalt bei $', ' · Така сама площа при $'],
         ['^\\circ$, denn $', '^\\circ$, бо $'],
         // book uk-12 mathegy10-uk:
+        // titelbildgy10 (start page): the aria-label of the cover
+        ['Titelbild: eine Sinuswelle, eine Exponentialkurve, ein allgemeines Dreieck mit Umkreis und eine Zahlenfolge, die sich ihrem Grenzwert nähert',
+            'Обкладинка: синусоїда, крива показникової функції, довільний трикутник з описаним колом і числова послідовність, що наближається до своєї границі'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
