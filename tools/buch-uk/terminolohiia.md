@@ -262,3 +262,14 @@ Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grade
 | Hohlmaße, Liter | міри місткості, літр |
 | Bauplan, von vorn, von rechts | план (вигляд згори з висотами), вигляд спереду, вигляд справа |
 | Spielwürfel, Augenzahl | гральний кубик, кількість точок |
+| achsensymmetrisch, Symmetrieachse | симетричний відносно осі, вісь симетрії |
+| Geradenspiegelung, spiegeln (an einer Geraden), Spiegelachse s | симетрія відносно прямої (осьова симетрія), відобразити відносно прямої, вісь симетрії s |
+| Original, Bild, Bildpunkt P′ ("P Strich") | фігура, образ, точка-образ P′ («P штрих») |
+| umgeklappt, Umlaufsinn | перевернутий, напрям обходу |
+| Verschiebung, Verschiebungspfeil, Verschiebungsweite | паралельне перенесення, стрілка перенесення, відстань перенесення |
+| Drehung, Drehwinkel, Drehzentrum Z | поворот, кут повороту, центр повороту Z |
+| deckungsgleich | рівні (фігури) |
+| Ornament, Bandornament, Motiv | орнамент, орнамент-стрічка, мотив |
+| Faltprobe, Spiegelprobe | перевірка згинанням, перевірка дзеркалом |
+| Spiegelschrift | дзеркальне письмо |
+| symmetric words (OTTO, ANNA) | kept in Latin capitals («латинськими літерами»), Ukrainian examples added (ВІЗ, НІС, КІНО) |

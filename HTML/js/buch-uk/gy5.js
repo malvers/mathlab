@@ -102,6 +102,26 @@ window.BuchUK && BuchUK.add('gy5', {
         'Zum großen Rechteck ergänzen und das fehlende Stück abziehen:': 'Доповнюємо до великого прямокутника й віднімаємо зайвий шматок:',
         'Erstaunlich: Der Umfang ist so groß wie beim ganzen Rechteck, weil die Stufe genauso lang ist wie die fehlenden Seiten.':
             'Дивовижно: периметр такий самий, як у цілого прямокутника, бо «сходинка» має таку саму довжину, як відсутні сторони.',
+        // spiegel5: осьова симетрія, паралельне перенесення, поворот навколо точки Z, загадка; точка-образ, образ фігури
+        'Spiegelung': 'Осьова симетрія', 'Verschiebung': 'Перенесення', 'Drehung': 'Поворот', 'Rätsel': 'Загадка', 'Bewegung': 'Рух',
+        'Achse senkrecht': 'Вісь вертикальна', 'waagerecht': 'горизонтальна', 'schräg': 'похила', 'Achse': 'Вісь', 'Drehwinkel': 'Кут повороту',
+        'Neues Rätsel': 'Нова загадка', 'Figur und Bildfigur im Koordinatensystem': 'Фігура та її образ у системі координат',
+        'Zieh an der Spiegelachse. Jeder Bildpunkt liegt auf der Senkrechten zur Achse, gleich weit von ihr entfernt.':
+            'Тягни вісь симетрії. Кожна точка-образ лежить на перпендикулярі до осі на тій самій відстані від неї, що й точка.',
+        'Zieh an der Pfeilspitze: Jeder Punkt wird um denselben Pfeil verschoben.': 'Тягни за вістря стрілки: кожна точка зсувається так само, як показує стрілка.',
+        'Stell den Drehwinkel ein. Gedreht wird gegen den Uhrzeigersinn um den Punkt Z.': 'Вибери кут повороту. Фігуру повертають проти годинникової стрілки навколо точки Z.',
+        'Welche Bewegung bringt die gelbe Figur auf die grüne?': 'Який рух переводить жовту фігуру в зелену?',
+        'Die Bildfigur ist gleich groß, aber <b>umgeklappt</b>: Der Umlaufsinn A → B → C → D dreht sich um.':
+            'Образ має такий самий розмір, але він <b>перевернутий</b>: напрям обходу A → B → C → D змінюється на протилежний.',
+        'Jeder Punkt bleibt gleich weit von Z entfernt. Die Figur wird nicht umgeklappt.': 'Кожна точка залишається на тій самій відстані від Z. Фігура не перевертається.',
+        'Tippe auf deine Antwort.': 'Натисни на свою відповідь.',
+        'Tipp: Ist die Figur umgeklappt, ist es eine Spiegelung. Zeigen alle Seiten in dieselbe Richtung wie vorher, ist es eine Verschiebung.':
+            'Підказка: якщо фігура перевернута, це осьова симетрія. Якщо всі сторони напрямлені так само, як раніше, це паралельне перенесення.',
+        // symmetrie5: майстерня візерунків (симетрія відносно осі й відносно точки)
+        'Achse waagerecht': 'Вісь горизонтальна', 'zwei Achsen': 'дві осі', 'Punkt': 'Точка', 'Symmetrie': 'Симетрія', 'Leeren': 'Очистити',
+        'Beispiel': 'Приклад', 'Muster-Werkstatt': 'Майстерня візерунків',
+        'Tippe auf Kästchen, um sie zu färben. Die gespiegelten Kästchen färben sich von selbst mit.':
+            'Натискай на клітинки, щоб зафарбувати їх. Симетричні клітинки зафарбовуються самі.',
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     },
@@ -136,6 +156,8 @@ window.BuchUK && BuchUK.add('gy5', {
         ['Getroffen! A liegt auf ', 'Влучно! A лежить у точці '], ['<b>Aufgabe:</b> Zieh A auf den Punkt ', '<b>Завдання:</b> перетягни A в точку '],
         // quader5
         ['Alle 12 Kanten zusammen: ', 'Усі 12 ребер разом: '],
+        // spiegel5
+        ['Spiegelachse ', 'Вісь симетрії '], ['schräg durch ', 'похила через точку '],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ],
@@ -262,6 +284,17 @@ window.BuchUK && BuchUK.add('gy5', {
         [/^Quader (\d+) mal (\d+) mal (\d+)$/, 'Прямокутний паралелепіпед $1 × $2 × $3'],
         [/(\d+) Schicht(?:en)? mit je (\d+) · (\d+) = (\d+) Würfeln\./g, (m, c, a, b, n) => c + ' ' + BuchUK.plural(c, 'шар', 'шари', 'шарів') + ' по ' + a + ' · ' + b +
             ' = ' + n + ' ' + BuchUK.plural(n, 'кубику', 'кубики', 'кубиків') + '.'],
+        // spiegel5: the shift (на 2 праворуч і на 1 угору), the turn about Z, the answer of the quiz; the colour swatches of symmetrie5
+        [/Jeder Punkt wandert (\d+) nach (links|rechts) und (\d+) nach (unten|oben)\./, (m, x, h, y, v) => 'Кожна точка зсувається на ' + x + ' ' +
+            (h === 'links' ? 'ліворуч' : 'праворуч') + ' і на ' + y + ' ' + (v === 'unten' ? 'вниз' : 'угору') + '.'],
+        [/Drehung um Z(\([^)]*\)) um (\d+)°\./, 'Поворот навколо точки Z$1 на $2°.'],
+        [/(Richtig|Nicht ganz\.), es ist (eine Spiegelung|eine Verschiebung|eine Drehung)\.|Es ist (eine Spiegelung|eine Verschiebung|eine Drehung)\./g,
+            (m, a, x, y) => {
+                const NM = { 'eine Spiegelung': 'осьова симетрія', 'eine Verschiebung': 'паралельне перенесення', 'eine Drehung': 'поворот' };
+                return x ? 'Правильно, це ' + NM[x] + '.' : 'Це ' + NM[y] + '.';
+            }],
+        [/Nicht ganz\. (?=Це )/, 'Не зовсім. '],
+        [/^Farbe (\d)$/, 'Колір $1'],
         // book uk-2 mathe6-uk:
         // book uk-7 mathegy5-uk:
     ]

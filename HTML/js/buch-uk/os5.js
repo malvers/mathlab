@@ -31,6 +31,8 @@ window.BuchUK && BuchUK.add('os5', {
         'Millionen': 'Мільйони',
         // stepper (bruchteilos5, halbesos5): чисельник, знаменник, ціле
         'Zähler': 'Чисельник', 'Nenner': 'Знаменник', 'Ganzes': 'Ціле',
+        // MOTIF (bandos5): the three motifs
+        'Fahne': 'Прапорець', 'Schlüssel': 'Ключ', 'Blume': 'Квітка',
         // book uk-1 mathe5-uk:
         // titelbildos5 (the cover of OS 5)
         'Titelbild: ein Würfel im Schrägbild und sein Netz, ein Kreis mit zwei farbigen Dritteln, ein gespiegelter Schmetterling, babylonische Keilschrift-Zahlen und ein Zahlenstrahl':
@@ -99,6 +101,10 @@ window.BuchUK && BuchUK.add('os5', {
             'Якщо скласти, червоні квадрати лягли б один на одного, а одна грань куба лишилася б відкритою.',
         'Die Zahlen zeigen, wie ein Spielwürfel beschriftet wäre: Gegenüberliegende Flächen haben dieselbe Farbe und ergeben zusammen 7.':
             'Числа показують, як були б позначені грані грального кубика: протилежні грані мають однаковий колір і разом дають 7.',
+        // bandos5: орнамент-стрічка, паралельне перенесення, симетрія відносно осей; рівні (deckungsgleich) фігури
+        'Motiv': 'Мотив', 'Bewegung': 'Рух', 'Verschieben': 'Перенесення', 'Spiegeln, senkrechte Achsen': 'Симетрія, вертикальні осі',
+        'Spiegeln, waagerechte Achse': 'Симетрія, горизонтальна вісь', 'Verschiebungspfeil': 'Стрілка перенесення',
+        'Alle Motive sind deckungsgleich: gleiche Form, gleiche Größe.': 'Усі мотиви рівні: однакова форма, однаковий розмір.',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -141,6 +147,13 @@ window.BuchUK && BuchUK.add('os5', {
         ['Bei 0, 1, 2, 3 oder 4 wird <b>abgerundet</b>.', 'Якщо це 0, 1, 2, 3 або 4, округлюємо <b>в менший бік</b>.'],
         // wuerfelnetzos5
         ['<b>Kein Würfelnetz.</b>', '<b>Це не розгортка куба.</b>'], ['<b>Ein Würfelnetz!</b>', '<b>Це розгортка куба!</b>'],
+        // bandos5
+        ['<b>Verschiebung:</b> Jedes Motiv entsteht aus dem vorigen durch dieselbe Verschiebung nach rechts, um eine Kästchenbreite. Alle Motive zeigen in dieselbe Richtung.',
+            '<b>Паралельне перенесення:</b> кожен мотив отримують із попереднього тим самим перенесенням праворуч на ширину клітинки. Усі мотиви напрямлені однаково.'],
+        ['<b>Spiegelung an senkrechten Achsen:</b> Jedes Motiv ist das Spiegelbild seines Nachbarn. Die grünen Linien sind die Spiegelachsen. Jedes zweite Motiv ist umgeklappt.',
+            '<b>Симетрія відносно вертикальних осей:</b> кожен мотив — дзеркальне відображення сусіднього. Зелені лінії — осі симетрії. Кожен другий мотив перевернутий.'],
+        ['<b>Spiegelung an einer waagerechten Achse:</b> Die untere Reihe ist das Spiegelbild der oberen. Oben und unten ist vertauscht, links und rechts nicht.',
+            '<b>Симетрія відносно горизонтальної осі:</b> нижній ряд — дзеркальне відображення верхнього. Верх і низ помінялися місцями, а лівий і правий бік — ні.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs os5/*)
@@ -293,5 +306,7 @@ window.BuchUK && BuchUK.add('os5', {
         [/Das sind (\d+) Quadrate\. Ein Würfel hat nur 6 Flächen\./, 'Це $1 квадратів. А куб має лише 6 граней.'],
         [/^Gitter mit (\d+) ausgewählten Quadraten$/, (m, n) => 'Сітка, на якій вибрано ' + n + ' ' + BuchUK.plural(n, 'квадрат', 'квадрати', 'квадратів')],
         [/Gefunden: (\d+) von 11 verschiedenen Würfelnetzen\./, 'Знайдено: $1 з 11 різних розгорток куба.'],
+        // bandos5: the aria label with the motif
+        [/^Bandornament aus dem Motiv (Fahne|Schlüssel|Blume)$/, (m, k) => 'Орнамент-стрічка з мотиву «' + ({ 'Fahne': 'прапорець', 'Schlüssel': 'ключ', 'Blume': 'квітка' })[k] + '»'],
     ]
 });
