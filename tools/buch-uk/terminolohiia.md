@@ -143,3 +143,221 @@ without saying so in its report. Terms as in the Ukrainian school textbooks (Н�
 ## Book blocks
 
 Every book adds its own terms below its own heading (`## uk-1 mathe5-uk`, …), at the end of this file.
+
+## uk-1 mathe5-uk
+
+Book uk-1 (OS 5, the pilot, 20.12.2026). Decisions that the other books of grades 5–6 should share:
+
+- **Natural numbers with 0.** The German school counts 0 as a natural number, the Ukrainian one starts at 1. The answers
+  stay German (0 is the smallest natural number); lb1-1 says it once in the Einstieg: «в українських підручниках
+  натуральні числа починаються з 1, а в німецьких, як і в цьому, до них належить і 0».
+- **Billion = трильйон.** German Milliarde = мільярд (10⁹), German Billion = **трильйон** (10¹²), never «більйон»; lb1-1
+  has a note for children who learn the German words (Milliarde, Billion, English billion, trillion).
+- **Sub-items** with Cyrillic letters а) б) в) г) д) е) (ґ skipped), as in the Ukrainian textbooks; "bei b)" → «у б)».
+- **No gendered past forms for the pupil** (розв’язав/розв’язала): present, imperative or impersonal ("скільки
+  самоперевірок у тебе вже розв’язано", "Спочатку спробуй самостійно", never "сам/сама").
+- Four-digit numbers in the text without a space (9999, 4500), as notatsiia.md says; the widgets of gy5/os5 write
+  them with a narrow space (grp: "4 600") - left as they are.
+- Thousands groups in the text with the narrow no-break space U+202F, as the German book writes them (4 026 599; a plain
+  space lets "70 000" break at the line end); placeholders keep plain spaces like the German ones ("напр. 1 200 000").
+- Area S, perimeter P, surface area S, volume V in the text and, by gy5 rules, in the widgets rechteck5/quader5 (German A, u,
+  O); the German letters are named once in lb3-2. Units in the widgets in Cyrillic by gy5 rules (digit + space + cm/m/…,
+  `\text{ cm}`, the unit staircase einheiten5); a day has no Ukrainian unit symbol: «доб.».
+- German words a child meets in class are named once in brackets: Punkt vor Strich, Quersumme, drei Komma vier sieben,
+  Geodreieck, Milliarde/Billion; German grades 1 (best) … 6 explained once (lb2-3).
+- Sister books: links to ../mathe6-uk/ where the chapter is lb1-1 (done first by uk-2); ../mathe6/lb4.html stays German
+  (heading «СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ)»).
+- Static tables keep Latin letters only for Roman numerals and symmetric words (OTTO, ANNA), with «латинськими літерами».
+
+| German | Ukrainian |
+|---|---|
+| Stellenwerttafel, Stelle, Dreiergruppe | таблиця розрядів, розряд (місце), клас (по три цифри справа наліво) |
+| HM ZM M HT ZT T H Z E (table heads) | МІЛЬЙОНИ · ТИСЯЧІ · ОДИНИЦІ, in every class С Д О (сотні, десятки, одиниці) |
+| T H Z E, z h t (decimal table) | Т С Д О, д с т (десяті, соті, тисячні); heads ЦІЛА ЧАСТИНА · ПІСЛЯ КОМИ |
+| ZT (komma5) | ДТ (десятки тисяч) |
+| Zehnersystem | десяткова система числення |
+| Vorgänger, Nachfolger | попереднє число, наступне число |
+| Strich (am Zahlenstrahl), Einteilung, Schritt | поділка ("біля 4-ї поділки"), ціна поділки, крок |
+| Ausschnitt (des Zahlenstrahls) | частина (променя) |
+| runden auf Tausender, Rundungsstelle | округлити до тисяч, розряд, до якого округлюють |
+| aufrunden, abrunden | округлити в більший бік, у менший бік |
+| ≈ "ungefähr" | приблизно дорівнює |
+| schätzen, Schätzung, Überschlag | оцінювати / прикидка, оцінка, прикидка |
+| sechsstellige Zahl | шестицифрове число |
+| Ziffernkarten | картки з цифрами |
+| indisch-arabische Ziffern | індо-арабські цифри |
+| Leonardo von Pisa | Леонардо Пізанський (Фібоначчі) |
+| Mehr ausprobieren (labs at the end) | СПРОБУЙ ЩЕ ОНЛАЙН (НІМЕЦЬКОЮ) |
+| Nachdenken (Runde 2) | ПОМІРКУЙ |
+| Merkhilfe | Щоб запам’ятати |
+| Kopierpapier (Paket) | папір для принтера (пачка) |
+| schriftlich rechnen, halbschriftlich | обчислювати письмово / в стовпчик, з проміжними записами |
+| Übertrag (Addition), gemerkte Ziffer (Multiplikation) | перенесення («запиши 4, а 1 перенеси в наступний стовпчик»), «2 запам’ятай» |
+| Ergänzen / Entbündeln (Subtraktion) | доповнення / розмінювання («займаємо 1 десяток») |
+| Teilprodukt | неповний добуток |
+| herunterholen (Division) | знести (цифру) |
+| Rest (in a result: 142 Rest 6) | остача; 142 (ост. 6) |
+| Überschlag, Probe, Umkehraufgabe | прикидка, перевірка, обернена дія |
+| Term (grade 5) | числовий вираз (вираз) |
+| Vorrangregeln, Punkt vor Strich, Klammer zuerst | порядок дій; множення й ділення раніше за додавання й віднімання (widget: «· і : перед + і −»), спочатку дужки |
+| Vertauschungs-, Verbindungs-, Verteilungsgesetz | переставний, сполучний, розподільний закон |
+| geschickt rechnen | обчислювати зручним способом (спритно) |
+| Rechengeschichte | задача-історія |
+| Potenz, Grundzahl, Hochzahl; "zehn hoch sechs" | степінь, основа степеня, показник степеня; «десять у шостому степені» |
+| Zehnerpotenz, abgetrennte Zehnerpotenz, Endnull | степінь числа 10, відокремлений степінь числа 10, нуль у кінці |
+| Quadratzahl; "vier Quadrat" | квадрат (натурального) числа; «чотири в квадраті» |
+| Quadratwurzel, Wurzel ziehen, quadrieren | квадратний корінь, добування кореня, піднесення до квадрата |
+| Plättchen | плитка |
+| Lösung (Gleichung) / Lösung (Ungleichung) | корінь рівняння / розв’язок нерівності |
+| durch Probieren, systematisches Probieren | добором, систематичний добір |
+| Teilbarkeitsregel, teilbar durch 3 | ознака подільності, ділиться на 3 |
+| Quersumme | сума цифр (German word named once: «Quersumme») |
+| Primzahl, keine Primzahl (n > 1) | просте число, складене число |
+| Primzahlzwillinge | числа-близнюки |
+| Sieb des Eratosthenes | решето Ератосфена |
+| zweistellig, dreistellig, sechsstellig | двоцифрове, трицифрове, шестицифрове (always «-цифрове», never «-значне») |
+| Bruch, Bruchteil von Größen | дріб, частина від цілого (від величини): $\tfrac23$ від 24 |
+| drei Achtel, zwei Drittel, ein Halbes, ein Viertel | три восьмих, дві третіх (дві третини), половина, чверть (одна четверта) |
+| Halbe, Drittel, Viertel, Fünftel … (the parts) | половини, третини, чверті, п’яті частини, шості частини … |
+| Stammbruch | одиничний дріб (дріб із чисельником 1) |
+| echter / unechter Bruch, gemischte Zahl | правильний / неправильний дріб, мішане число |
+| erweitern mit 2, kürzen mit 2 (widget buttons) | розширити на 2, скоротити на 2; «Дріб уже нескоротний» |
+| Vergleich mit einem Halben | порівняння з половиною |
+| Klasse 5b | 5-Б клас |
+| Klassenstufe | паралель |
+| Papyrus Rhind, Ahmose | папірус Ринда, писар Ахмес |
+| Zehnerbruch | дріб зі знаменником 10, 100, 1000 (звичайний дріб) |
+| Dezimalzahl, Komma, Stelle nach dem Komma | десятковий дріб, кома, цифра (розряд) після коми |
+| Zehntel, Hundertstel, Tausendstel (places) | десяті, соті, тисячні; «3 десятих», «4 сотих» |
+| "drei Komma vier sieben" (reading 3,47) | «три цілих сорок сім сотих» (the Ukrainian reading; the German one named once) |
+| auf Zehntel runden | округлити до десятих |
+| Prozent, "von Hundert", Prozentschreibweise | відсоток, «сота частина», запис у відсотках |
+| Hunderterfeld | поле зі 100 клітинок |
+| Rabatt | знижка |
+| ct (Cent) | цент (written out: 3 центи, 25 центів) |
+| Ausblick auf Klasse 6 (link to mathe6) | ПОГЛЯД УПЕРЕД: 6 КЛАС (link to ../mathe6-uk/) |
+| Durchschnitt, Notendurchschnitt, Mittelwert | середнє арифметичне, середня оцінка, середнє (German grades 1 = best … 6 explained once) |
+| vervielfachen, teilen (Dezimalzahlen) | множити, ділити (на 10, 100, 1000; на одноцифрове число) |
+| Das Komma wandert | кома переміщується (переноситься) |
+| Wechselgeld | решта |
+| Größe = Maßzahl · Einheit, umrechnen | величина = числове значення · одиниця вимірювання, переводити (в інші одиниці) |
+| Vorsätze Kilo, Dezi, Zenti, Milli | префікси кіло-, деци-, санти-, мілі- |
+| Einheitentreppe | сходинки одиниць |
+| d (Tag) as a unit | доба; symbol in widgets «доб.» (no Ukrainian unit symbol) |
+| Umrechnungszahl | «сусідні одиниці відрізняються в 100 разів» |
+| Elle, Fuß, Zoll | лікоть, фут, дюйм |
+| Lkw, Palette | вантажівка, піддон |
+| Koordinatensystem, Ursprung, x-Achse, y-Achse | система координат, початок координат, вісь x, вісь y; points $P(3; 5)$ also in the text |
+| Gitterpunkt, Kästchen | вузол сітки, клітинка |
+| Strecke, Strahl, Gerade; Anfangspunkt, Endpunkt | відрізок, промінь, пряма; початок, кінець |
+| parallel, senkrecht (zueinander), schneiden | паралельні, перпендикулярні, перетинаються |
+| waagerecht, senkrecht (Lage im Bild) | горизонтальний, вертикальний |
+| Scheitelpunkt, Schenkel (Winkel) | вершина кута, сторони кута |
+| Grad, Vollwinkel, Nullwinkel | градус, повний кут, нульовий кут |
+| überstumpfer Winkel | кут, більший за розгорнутий (no Ukrainian school term) |
+| Geodreieck | транспортир-косинець (Geodreieck); the German name kept once |
+| Schiffe versenken | «Морський бій» |
+| Drachen (Viereck) | дельтоїд |
+| um 3 Uhr, um halb zwei | о 3:00, о пів на другу (1:30) |
+| Rechter Winkel: Viertelkreis mit Punkt | in Ukraine a small square; both named once |
+| Würfel, Kante, Ecke, Fläche (eines Körpers) | куб, ребро, вершина, грань |
+| Quader | прямокутний паралелепіпед |
+| Schrägbild, Verzerrungswinkel, Verkürzungsverhältnis | об’ємний рисунок (косокутна проєкція), кут нахилу, коефіцієнт скорочення |
+| Vollmodell, Kantenmodell | суцільна модель, каркасна модель |
+| Würfelnetz, Kreuznetz, Klebelasche | розгортка куба, розгортка-хрест, клапан для склеювання |
+| Grundfläche, Deckfläche (ABCD, EFGH) | нижня основа, верхня основа |
+| Umfang u, Flächeninhalt A, Oberfläche O, Volumen V | периметр P, площа S, площа поверхні S, об’єм V (also in the widgets, by rules; the German letters named once) |
+| zerlegen / ergänzen (Flächen) | розбити / доповнити |
+| Einheitsquadrat, Einheitswürfel | одиничний квадрат, одиничний кубик |
+| a (Ar), ha | а (ар, «сотка»), га |
+| Hohlmaße, Liter | міри місткості, літр |
+| Bauplan, von vorn, von rechts | план (вигляд згори з висотами), вигляд спереду, вигляд справа |
+| Spielwürfel, Augenzahl | гральний кубик, кількість точок |
+| achsensymmetrisch, Symmetrieachse | симетричний відносно осі, вісь симетрії |
+| Geradenspiegelung, spiegeln (an einer Geraden), Spiegelachse s | симетрія відносно прямої (осьова симетрія), відобразити відносно прямої, вісь симетрії s |
+| Original, Bild, Bildpunkt P′ ("P Strich") | фігура, образ, точка-образ P′ («P штрих») |
+| umgeklappt, Umlaufsinn | перевернутий, напрям обходу |
+| Verschiebung, Verschiebungspfeil, Verschiebungsweite | паралельне перенесення, стрілка перенесення, відстань перенесення |
+| Drehung, Drehwinkel, Drehzentrum Z | поворот, кут повороту, центр повороту Z |
+| deckungsgleich | рівні (фігури) |
+| Ornament, Bandornament, Motiv | орнамент, орнамент-стрічка, мотив |
+| Faltprobe, Spiegelprobe | перевірка згинанням, перевірка дзеркалом |
+| Spiegelschrift | дзеркальне письмо |
+| symmetric words (OTTO, ANNA) | kept in Latin capitals («латинськими літерами»), Ukrainian examples added (ВІЗ, НІС, КІНО) |
+| Wahlbereich (kicker, toc) | БЛОК ЗА ВИБОРОМ; chapter k «В» |
+| Strichliste, Kerbholz, Kerbe, Fünferbündel | таблиця підрахунку, бирка, зарубка, п’ятірка |
+| bündeln | групувати |
+| Keilschrift, Keil, Winkelhaken | клинопис, клин, кутовий клин |
+| Sechzigersystem, Stellenwertsystem | шістдесяткова система, позиційна система |
+| Hieroglyphen: Strich, Fessel, Seil, Lotus | ієрогліфи: риска, пута, мотузка, лотос |
+| römische Zahlen | римські числа (римські цифри) |
+| Rechenpfennig, Rechentisch, Linie, Zwischenraum | лічильний жетон, лічильний стіл, лінія, проміжок |
+| Adam Ries | Адам Різе (Adam Ries) |
+| Babylonier, Ägypter, Römer | вавилоняни, єгиптяни, римляни |
+
+## uk-2 mathe6-uk
+
+Book uk-2 (OS 6, 20.12.2026). Keeps every decision of uk-1 above; what grade 6 added:
+
+- **Gebrochene Zahl = дробове число** (звичайний або десятковий дріб); ℕ with 0 as in the German school (said once in lb1-1 and in
+  the reason of mengen6), ℚ⁺ «дробові числа». Mengendiagramm = діаграма множин.
+- **Periodic decimals** keep the German overline $0{,}\overline{3}$ (the widget bruchbild6 draws it); lb1-1 says once that
+  Ukrainian textbooks write 0,(3).
+- **Erweitern** = розширити (дріб) on 3, «зведення до нового знаменника» named once; vollständig kürzen = скоротити до
+  нескоротного дробу; Hauptnenner = найменший спільний знаменник.
+- **Dreisatz** = зведення до одиниці (the German word «Dreisatz» and the old «тройне правило» named once; Regel de tri stays).
+- **Angles**: Nebenwinkel суміжні, Scheitelwinkel вертикальні, Stufenwinkel відповідні, Wechselwinkel (внутрішні) різносторонні
+  кути (widget: «Різносторонні кути»); Innenwinkelsatz = теорема про суму кутів трикутника.
+- **Congruence**: ознаки рівності ССС, СКС, КСК, ССК (German sss, sws, wsw, SsW named once in lb3-1), ККК is none; also in the
+  widget konstruktion6 (words + rules).
+- **Area letters**: S, P as uk-1; the base of a parallelogram/triangle keeps the widgets' $g$ («основа $g$», from Grundseite,
+  named once); trapezoid $a$, $c$ основи, diagonals $e$, $f$ stay. flaeche6 writes $S = …$ by a rule.
+- **Prisms**: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$, $P_\text{осн}$ (German G, M, O, u named once in lb4); prisma6
+  writes them by phrases and draws S with the subscripts осн / біч in the pictures (rule on `g-area`).
+- **Coin** герб / число; die гральний кубик («Кубик» in zufall6 by a rule, "Würfel" is also the cube); Glücksrad колесо фортуни
+  with the sectors in the feminine (червона / синя / зелена частина), because the engine's word 'Blau' is 'Синя'.
+- **Ich-sentences of widgets** in the present tense (rueckwaerts8: «Я задумую число й обчислюю: …»), no gendered past.
+
+| German | Ukrainian |
+|---|---|
+| gebrochene Zahl, Menge, Element, Teilmenge | дробове число, множина, елемент, підмножина |
+| geschweifte Klammern, Mengendiagramm | фігурні дужки, діаграма множин |
+| erweitern mit 3, auf den Nenner 20 erweitern | розширити на 3, звести до знаменника 20 |
+| vollständig gekürzt | нескоротний (дріб) |
+| endlich / periodisch, Periode, Periodenstrich | скінченний / періодичний (десятковий дріб), період, риска над періодом |
+| gleichnamig / ungleichnamig | з однаковими / різними знаменниками (однойменні) |
+| Hauptnenner | найменший спільний знаменник |
+| Kehrwert | обернене число |
+| Nachkommastellen | знаки після коми |
+| Überschlag | прикидка |
+| Rechenvorteil, geschickt rechnen | зручний спосіб, обчислювати зручним способом |
+| Verhältnisgleichung | пропорція |
+| Umkehraufgabe, Probe | обернена дія, перевірка |
+| Zuordnung: eindeutig, eineindeutig, mehrdeutig | відповідність: однозначна, взаємно однозначна, багатозначна |
+| Ausgangsmenge, Zielmenge, Pfeildarstellung | вихідна множина, цільова множина, стрілкова діаграма |
+| Wertetabelle, Graph, Wortform | таблиця значень, графік, словами |
+| direkt / indirekt proportional, quotientengleich, produktgleich | прямо / обернено пропорційна, однакова частка, однаковий добуток |
+| Dreisatz, auf die Einheit schließen | зведення до одиниці |
+| Grundgebühr (Taxi) | плата за посадку |
+| Nebenwinkel, Scheitelwinkel, Stufenwinkel, Wechselwinkel | суміжні, вертикальні, відповідні, (внутрішні) різносторонні кути |
+| spitz-, recht-, stumpfwinklig; gleichschenklig, gleichseitig | гостро-, прямо-, тупокутний; рівнобедрений, рівносторонній |
+| Basiswinkel, Schenkel, Spitze | кути при основі, бічні сторони, вершина |
+| Kongruenzsatz sss, sws, wsw, SsW; www | ознака рівності ССС, СКС, КСК, ССК; ККК |
+| Dreiecksungleichung, Planfigur | нерівність трикутника, рисунок-ескіз |
+| Grundseite g, Höhe h | основа $g$, висота $h$ |
+| Drachenviereck, Raute, Trapez | дельтоїд, ромб, трапеція |
+| zerlegen / ergänzen | розбити / доповнити (розбиття / доповнення) |
+| Vielflächner, Ecken, Kanten, Flächen | многогранник, вершини, ребра, грані |
+| Grundriss, Vorderansicht, Seitenansicht | вигляд згори (план), вигляд спереду, вигляд збоку |
+| Kavalierperspektive | косокутна проєкція |
+| Mantel, Grundfläche G, Oberfläche O | бічна поверхня $S_\text{біч}$, площа основи $S_\text{осн}$, площа повної поверхні $S_\text{повн}$ |
+| Zylinder, Kegel, Kugel, Pyramide, Prisma | циліндр, конус, куля, піраміда, призма |
+| systematisch probieren, rückwärts arbeiten, auf Bekanntes zurückführen | систематичний добір, міркування від кінця, зведення до відомого |
+| Zufallsversuch, Ergebnis, Strichliste | випадковий експеримент, результат, таблиця підрахунку |
+| absolute / relative Häufigkeit, Chance | абсолютна / відносна частота, ймовірність |
+| Kopf / Zahl (Münze), Glücksrad, Augensumme | герб / число, колесо фортуни, сума очок |
+| wenn – dann, je – desto, Umkehrung, Gegenbeispiel | якщо — то, чим — тим, обернене твердження, контрприклад |
+| Tangram, Soma-Würfel, Schiebepuzzle, Turm von Hanoi, Nim | танграм, кубик Сома, «п’ятнашки», Ханойська вежа, гра нім |
+| Scheiben, Stab, Züge; Hölzer; Steine | диски, стрижень, ходи; сірники; фішки |
+| fair (Spiel) | чесна (гра) |
+| Grundpreis | ціна за одиницю («Grundpreis» named once) |
