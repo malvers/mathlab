@@ -31,6 +31,10 @@ window.BuchUK && BuchUK.add('vektoren', {
         'Was wird gezeigt?': 'Що показати?', 'Mittelpunkt M zeigen': 'Показати середину M', 'Summe oder Differenz': 'Сума чи різниця', 'Faktor $r$': 'Множник $r$',
         // viereck3d (lb3-1): Raute = ромб, Viereck = чотирикутник
         'Parallelogramm': 'Паралелограм', 'Rechteck': 'Прямокутник', 'Raute': 'Ромб', 'Quadrat': 'Квадрат', 'Trapez': 'Трапеція',
+        // gerade3d, geradenlage (lb3-2): Stützvektor = опорний вектор, Richtungsvektor = напрямний вектор, Punktprobe = перевірка точки,
+        // Spurpunkt = слід прямої (S_xy stays), identisch / parallel / schneidend / windschief = збігаються / паралельні / перетинаються / мимобіжні
+        'Parameter $t$': 'Параметр $t$',
+        'identisch': 'збігаються', 'parallel': 'паралельні', 'schneidend': 'перетинаються', 'windschief': 'мимобіжні',
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -62,6 +66,20 @@ window.BuchUK && BuchUK.add('vektoren', {
         ['ein <b>Quadrat</b>', '<b>квадрат</b>'], ['ein <b>Rechteck</b>', '<b>прямокутник</b>'], ['eine <b>Raute</b>', '<b>ромб</b>'],
         ['ein <b>Parallelogramm</b>', '<b>паралелограм</b>'], ['ein <b>Trapez</b> (ein Paar paralleler Seiten)', '<b>трапеція</b> (одна пара паралельних сторін)'],
         ['ein allgemeines Viereck', 'довільний чотирикутник'], ['$ABCD$ ist ', '$ABCD$ — '],
+        // gerade3d (lb3-2)
+        ['Der Richtungsvektor darf nicht der Nullvektor sein.', 'Напрямний вектор не може бути нульовим.'],
+        ['Punktprobe für $Q(', 'Перевірка точки $Q('], ['Alle Zeilen liefern $t = ', 'Усі рядки дають $t = '], ['$, also <b>$Q \\in g$</b>.', '$, отже, <b>$Q \\in g$</b>.'],
+        ['Die Zeilen liefern verschiedene Werte für $t$, also <b>$Q \\notin g$</b>.', 'Рядки дають різні значення $t$, отже, <b>$Q \\notin g$</b>.'],
+        ['Spurpunkte: ', 'Сліди: '],
+        // geradenlage (lb3-2)
+        ['Richtungsvektoren dürfen nicht der Nullvektor sein.', 'Напрямні вектори не можуть бути нульовими.'],
+        ['Die Richtungsvektoren sind parallel ($\\vec{v} = ', 'Напрямні вектори паралельні ($\\vec{v} = '],
+        ['Der Stützpunkt $Q$ liegt auf $g$: <b>identisch</b>.', 'Опорна точка $Q$ лежить на $g$: прямі <b>збігаються</b>.'],
+        ['Der Stützpunkt $Q$ liegt nicht auf $g$: <b>echt parallel</b>.', 'Опорна точка $Q$ не лежить на $g$: прямі <b>паралельні</b> (і різні).'],
+        ['Nicht parallel. Gleichsetzen ergibt $t = ', 'Не паралельні. Прирівнювання дає $t = '],
+        ['$: <b>schneidend</b> im Punkt $S(', '$: прямі <b>перетинаються</b> в точці $S('],
+        ['Nicht parallel und das Gleichungssystem hat keine Lösung: <b>windschief</b>. Kürzester Abstand (rot gestrichelt) $\\approx ',
+            'Не паралельні, і система рівнянь не має розв’язків: прямі <b>мимобіжні</b>. Найкоротша відстань (червоний пунктир) $\\approx '],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
@@ -81,6 +99,8 @@ window.BuchUK && BuchUK.add('vektoren', {
         // the scalar product is a · b in Ukrainian books, German a ∘ b (viereck3d): every " \circ " between two terms; degrees "^\circ" have no
         // space before and stay
         [/ \\circ /g, ' \\cdot '],
+        // gerade3d (lb3-2): "Spurpunkte: keine" (the rules run before the phrases)
+        [/Spurpunkte: keine(?![a-zäöüß])/g, 'Сліди: немає'],
         // book uk-21 mathegy12-uk:
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:
