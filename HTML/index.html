@@ -1911,6 +1911,43 @@
             }
         }
 
+        /* Phones and tablets: below ~900px the centred flag bar ran into the round buttons at the top (A, music, clock,
+           QR, mail, fullscreen) and its flags got tiny (Doc, 21.12.2026: "mach die Flaggen auf dem Smartphone sichtbar").
+           Here the flags get their own full-width row right under the buttons: one centred line, each flag a 40px-high
+           touch target up to 44px wide that shrinks evenly when the screen is narrow (about 38px at 360px), and the masthead
+           starts below that row. Wide screens keep the layout above unchanged. Declared after the flag rules on purpose:
+           their padding and font-size are !important, so these overrides must come later. */
+        @media (max-width: 959px) {
+            .index-lang-switcher {
+                /* button row: safe-area top + 40px buttons (38px + border), then a 6px gap */
+                top: calc(max(10px, env(safe-area-inset-top, 0px)) + 46px);
+                left: 0;
+                transform: none;
+                width: 100%;
+                max-width: 100%;
+                min-height: 0;
+                justify-content: center;
+                gap: 0;
+                padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+                /* all flags fit in the row, so no scroll container: the active flag's glow may spill over freely */
+                overflow: visible;
+            }
+
+            .index-lang-switcher .lang-flag {
+                flex: 0 1 44px;
+                min-width: 0;
+                height: 40px;
+                padding: 0 !important;
+                font-size: 1.4rem !important;
+            }
+
+            /* masthead below the flag row: button row (46px) + flag row (40px) + the 10vh the hero is pulled up by
+               (translateY(-10vh) above), so title and sub-pages never slide under the flags, whatever the screen height */
+            body.cyber-hub.index-mission {
+                padding-top: calc(max(10px, env(safe-area-inset-top, 0px)) + 86px + 10vh);
+            }
+        }
+
         .contact-modal-legal {
             margin: 18px 0 0;
             padding-top: 14px;
