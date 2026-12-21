@@ -38,6 +38,10 @@ window.BuchUK && BuchUK.add('gy11lk', {
         'Graph von a hoch x mit Sekante durch (0|1) und Tangente': 'Графік a в степені x із січною через (0; 1) і дотичною',
         // produktregel (lb1-3): Produktregel = похідна добутку (правило для добутку), Zuwachs = приріст, Streifen = смуга, Ecke = кутик
         'Zuwachs $h$ von $x$': 'Приріст $h$ аргументу $x$',
+        // randextrema (lb1-4): globale Extrema = найбільше й найменше значення на проміжку, lokal = локальний, Rand = кінець проміжку
+        'Funktionsgraph mit einem Intervall, seinen lokalen und globalen Extrema': 'Графік функції з проміжком, локальними екстремумами, найбільшим і найменшим значеннями',
+        'linker Rand $a$': 'Лівий кінець $a$', 'rechter Rand $b$': 'Правий кінець $b$', 'lokales Maximum': 'локальний максимум',
+        'lokales Minimum': 'локальний мінімум', 'Rand': 'кінець', 'Art': 'Вид', 'Globales Maximum': 'Найбільше значення', 'globales Minimum': 'найменше значення',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -80,6 +84,13 @@ window.BuchUK && BuchUK.add('gy11lk', {
         ['Für $h \\to 0$ geht die Ecke $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ gegen $0 \\cdot v\'$, übrig bleibt $u\\,v\' + u\'\\,v = ',
             'При $h \\to 0$ кутик $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ прямує до $0 \\cdot v\'$, і залишається $u\\,v\' + u\'\\,v = '],
         ['$: die <b>Produktregel</b>.', '$: це <b>правило для добутку</b>.'],
+        // randextrema
+        ['$ auf $[', '$ на $['],
+        [']$. Kandidaten: die Stellen mit $f\'(x) = 0$ und Vorzeichenwechsel im Inneren, dazu die beiden Ränder.',
+            ']$. Кандидати: точки всередині, де $f\'(x) = 0$ і $f\'$ змінює знак, а також обидва кінці.'],
+        [' auf dem Intervall. ', ' на проміжку. '],
+        ['Ein globales Extremum liegt am <b>Rand</b>: Dort ist $f\'$ nicht null.', 'Одне з цих значень досягається на <b>кінці</b> проміжку: там $f\'$ не дорівнює нулю.'],
+        ['Hier liegen beide globalen Extrema im Inneren.', 'Тут обидва значення досягаються всередині проміжку.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
