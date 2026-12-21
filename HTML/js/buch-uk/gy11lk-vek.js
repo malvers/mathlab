@@ -29,6 +29,11 @@ window.BuchUK && BuchUK.add('gy11lk-vek', {
         // varignon3d (lb3-2): Mittenviereck = чотирикутник із середин сторін, räumliches Viereck = просторовий чотирикутник
         'eben': 'плоский', 'räumlich': 'просторовий', 'nicht konvex': 'неопуклий',
         'Ein Viereck im Raum mit dem Parallelogramm seiner Seitenmitten': 'Чотирикутник у просторі й паралелограм із середин його сторін',
+        // ebenenlage (lb3-3): Schnittgerade = пряма перетину, Spurgerade = слід площини, Dach = дах (the saddle roof of the page)
+        'Dach': 'Дах', 'Spurgerade': 'Слід', 'Zwei Ebenen im Raum und ihre Schnittgerade': 'Дві площини в просторі та їхня пряма перетину',
+        // ebenelim (lb3-3): Koordinatenform = координатна форма, Spurdreieck = трикутник слідів
+        'Koordinatenform': 'Координатна форма', 'Gerade und Ebene': 'Пряма й площина',
+        'Eine Ebene im Raum mit ihrem Spurdreieck': 'Площина в просторі та трикутник, який вона відтинає на координатних площинах',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
@@ -57,10 +62,33 @@ window.BuchUK && BuchUK.add('gy11lk-vek', {
         ['Die Ecken liegen <b>nicht</b> in einer Ebene: ein räumliches Viereck.', 'Вершини <b>не</b> лежать в одній площині: це просторовий чотирикутник.'],
         [' Das Mittenviereck ist trotzdem immer ein ebenes <b>Parallelogramm</b>.', ' Чотирикутник із середин сторін однаково завжди є плоским <b>паралелограмом</b>.'],
         [' Das Mittenviereck ist trotzdem immer ein ebenes <b>Паралелограм</b>.', ' Чотирикутник із середин сторін однаково завжди є плоским <b>паралелограмом</b>.'],
+        // ebenelim (the sentences with numbers have their rules below; the rules run before the phrases)
+        ['$\\vec{u}$ und $\\vec{v}$ sind linear abhängig. Sie spannen keine Ebene auf.', '$\\vec{u}$ і $\\vec{v}$ лінійно залежні. Вони не задають площини.'],
+        ['$s$-Glieder $', 'члени з $s$: $'], ['Koordinatenform: <b>$', 'Координатна форма: <b>$'], ['Koordinatenform $', 'Координатна форма $'],
+        ['$: <b>$Q$ liegt in $E$</b>.', '$: <b>$Q$ лежить в $E$</b>.'], ['$: <b>$Q$ liegt nicht in $E$</b>.', '$: <b>$Q$ не лежить в $E$</b>.'],
+        ['Der Richtungsvektor $\\vec{w}$ darf nicht der Nullvektor sein.', 'Напрямний вектор $\\vec{w}$ не може бути нульовим вектором.'],
+        ['Immer wahr: <b>$g$ liegt in $E$</b>.', 'Завжди істинно: <b>$g$ лежить в $E$</b>.'],
+        ['Ein Widerspruch: <b>$g$ ist parallel zu $E$</b> und hat keinen Punkt mit ihr gemeinsam.', 'Суперечність: <b>$g$ паралельна $E$</b> і не має з нею спільних точок.'],
+        // ebenenlage ("identisch" / "parallel" inside <b> are turned by the words of vektoren.js first, so the converted keys too)
+        ['Mindestens ein Koeffizient von $x$, $y$, $z$ muss ungleich null sein, sonst ist es keine Ebene.', 'Щонайменше один із коефіцієнтів при $x$, $y$, $z$ має бути відмінним від нуля, інакше це не площина.'],
+        ['Beide Gleichungen sind gleichwertig: <b>identisch</b>.', 'Обидва рівняння рівносильні: площини <b>збігаються</b>.'], ['Beide Gleichungen sind gleichwertig: <b>збігаються</b>.', 'Обидва рівняння рівносильні: площини <b>збігаються</b>.'],
+        ['Das System hat keine Lösung: <b>parallel</b> und verschieden.', 'Система не має розв’язків: площини <b>паралельні</b> й різні.'], ['Das System hat keine Lösung: <b>паралельні</b> und verschieden.', 'Система не має розв’язків: площини <b>паралельні</b> й різні.'],
+        ['Die linken Seiten sind keine Vielfachen: Die Ebenen <b>schneiden</b> sich in einer Geraden. ', 'Ліві частини не пропорційні: площини <b>перетинаються</b> по прямій. '],
+        ['Gelöst: $', 'Розв’язок: $'], ['Schnittgerade: ', 'Пряма перетину: '], ['. Ganzzahliger Richtungsvektor: $', '. Напрямний вектор із цілими координатами: $'],
+        ['Koordinatenweise: $', 'Покоординатно: $'], ['$, also $', '$, отже, $'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk-vek/*)
         // book uk-17 mathe13lk-uk:
         // book uk-22 mathegy11lk-uk:
+        // ebenelim: the sentences with numbers in Ukrainian word order
+        [/Die Zeilen mit (.+?) und (\S+) multiplizieren und addieren\. Dann fallen die Parameter weg: \$r\$-Glieder \$/g, 'Помнож рядки на $1 і $2 та додай. Тоді параметри зникають: члени з $$r$$: $$'],
+        [/\$\. Einsetzen von (\$Q\([^$]*\)\$): /g, '$$. Підставляємо $1: '],
+        [/In der Parameterform gehört \$Q\$ zu (\$r = [^$]*\$) und (\$s = [^$]*\$)\./g, 'У параметричному рівнянні точці $$Q$$ відповідають $1 і $2.'],
+        [/(\$g\\colon \\vec\{x\} = [^$]*\$) in (\$[^$]*\$) einsetzen: \$/g, 'Підставляємо $1 у $2: $$'],
+        [/Genau eine Lösung (\$t = [^$]*\$): <b>Durchstoßpunkt \$S\(/g, 'Рівно один розв’язок $1: <b>точка перетину $$S('],
+        // ebenenlage: the factor sentence and the free variable in Ukrainian word order
+        [/Die linke Seite von \$E_2\$ ist das ([^ ]+)-Fache der linken Seite von \$E_1\$\. Rechts: /g, 'Ліва частина $$E_2$$ дорівнює лівій частині $$E_1$$, помноженій на $1. Праворуч: '],
+        [/Freie Variable \$([xyz]) = t\$, übrig bleibt für \$([xyz])\$ und \$([xyz])\$: /g, 'Вільна змінна $$$1 = t$$, для $$$2$$ і $$$3$$ залишається: '],
     ]
 });
