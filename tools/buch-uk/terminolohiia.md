@@ -1043,3 +1043,30 @@ Book uk-21 (GY 12, Grundkurs, 20.12.2026). Keeps the decisions of uk-1 … uk-12
 | Satteldach, First | двосхилий дах, гребінь |
 | Seked, Königselle, Handbreit | секед, царський лікоть, долоня |
 | Quaternionen | кватерніони |
+
+## uk-22 mathegy11lk-uk
+
+Book uk-22 (GY 11, Leistungskurs, 21.12.2026). Keeps every decision of uk-20 (GY 11) and uk-21 (GY 12); where an LK unit is word for word a GY 11 unit,
+the Ukrainian of uk-20 was taken over unchanged. What the Leistungskurs added:
+
+- **Start page:** «Gymnasium · поглиблений курс», chips «13 РОЗДІЛІВ», «136 ГОДИН + БЛОК ЗА ВИБОРОМ»; chapter chips «3 СТОРІНКИ ВПРАВ» (Übungsseiten),
+  «ДОВЕДЕННЯ» (Beweisen); lab cards of the mathetest pages «20 вправ із розв’язаннями».
+- **Limits (lb1-1):** ε-Definition = означення мовою ε (ε-δ); bestimmt divergent = прямує до нескінченності (German named once); Zwischenwertsatz =
+  теорема про проміжне значення; Einschließung = принцип двосторонньої оцінки; Nahtstelle / Übergangsstelle = точка стику; slope of the oblique asymptote $y = kx + b$.
+- **Derivative (lb1-2, lb1-3):** lineare Approximation = лінійне наближення, Ausschnitt (widget) = вікно, Schrittweite = крок; Umkehrung des Differenzierens =
+  обернена дія (первісна); Potenz-/Faktor-/Summenregel = похідна степеня / сталий множник / похідна суми.
+- **Curves (lb1-4):** globale Extrema = найбільше й найменше значення на проміжку (German named once), Rand = кінець проміжку; Ortskurve = геометричне місце точок;
+  H, T, W stay (named once as German initials).
+- **Matrices (lb2):** Typ $(m,n)$ = розмір $m \times n$ everywhere in the text; ME (Mengeneinheit) = од.; Gozinto-Graph = граф Гозінто (граф виробничих зв’язків);
+  Zartbitter / Vollmilch = чорний / молочний шоколад; Kommutativ- / Assoziativgesetz = переставний / сполучний закон.
+- **Numerics (wb2):** Fixpunktiteration = метод простої ітерації (ітерація нерухомої точки), anziehend / abstoßend = притягувальна / відштовхувальна,
+  kontrahierend = стискне відображення, Satz von Banach = теорема Банаха про нерухому точку; Spinnennetz = павутиння; Mittelwertsatz = теорема Лагранжа.
+- **Space (lb3-1 … lb3-3):** Kugel (surface) = сфера, Kugelgleichung = рівняння сфери, Zylinder- / Kugelkoordinaten = циліндричні / сферичні координати,
+  Länge / Breite = довгота / широта; geschlossener Vektorzug = замкнений ланцюжок векторів, Koeffizientenvergleich = порівняння коефіцієнтів,
+  Schwerpunkt = центр мас, Seitenhalbierende = медіана, Basis / Dimension = базис / вимірність; parameterfreie Form = рівняння без параметра;
+  Streichen / Einfallen (geology) = простягання / падіння пласта. Points and row vectors with semicolons; the zero vector stays $\vec{o}$.
+- **Stochastics (lb4-1, lb4-2):** $C_n^k$ for $\binom{n}{k}$ in the whole text (the German notation named once in lb4-1), $M$, $D$ for $E$, $V$ (named once in lb4-2);
+  urn colours ч / с in $\text{…}$ (червона / синя), coins Г / Ч; the letters of the German tasks ($K$ krank, $D$, $M_1$, $R_1$, $G$, $S$) stay and are explained
+  once; Additionssatz = теорема додавання, Multiplikationssatz = теорема множення, totale Wahrscheinlichkeit = формула повної ймовірності,
+  Satz von Bayes = формула Байєса, Basisrate = базова частота, natürliche Häufigkeiten = природні частоти, Ziegenproblem = задача Монті Голла;
+  Skat = скат, Herz / Bube = чирва / валет, Lotto „6 aus 49“ = лото «6 із 49».
