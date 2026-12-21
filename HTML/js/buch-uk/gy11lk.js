@@ -36,6 +36,8 @@ window.BuchUK && BuchUK.add('gy11lk', {
         // ablnachdef (lb1-2): Schrittweite = крок, Sekante = січна, Tangente = дотична (the canvas label)
         'Schrittweite $h = 10^{-k}$': 'Крок $h = 10^{-k}$', 'Tangente': 'Дотична', '$a = e$ setzen': 'Узяти $a = e$',
         'Graph von a hoch x mit Sekante durch (0|1) und Tangente': 'Графік a в степені x із січною через (0; 1) і дотичною',
+        // produktregel (lb1-3): Produktregel = похідна добутку (правило для добутку), Zuwachs = приріст, Streifen = смуга, Ecke = кутик
+        'Zuwachs $h$ von $x$': 'Приріст $h$ аргументу $x$',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -71,6 +73,13 @@ window.BuchUK && BuchUK.add('gy11lk', {
         ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$, отже, $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. '],
         ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', 'Для $a = e$ границя дорівнює рівно 1: $\\left(e^x\\right)\' = e^x$.'],
         ['Bei welcher Basis ist der Grenzwert genau 1?', 'За якої основи границя дорівнює рівно 1?'],
+        // produktregel: the SVG aria-label (only as a phrase) and the sentences
+        ['Rechteck mit den Seiten u und v und seinem Zuwachs aus zwei Streifen und einer Ecke', 'Прямокутник зі сторонами u і v та його приріст із двох смуг і кутика'],
+        ['$ bei $x = 1{,}5$. Wächst $x$ um $h$, wächst die Fläche $u \\cdot v$ um zwei Streifen und eine Ecke:',
+            '$ при $x = 1{,}5$. Якщо $x$ збільшується на $h$, площа $u \\cdot v$ збільшується на дві смуги й кутик:'],
+        ['Für $h \\to 0$ geht die Ecke $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ gegen $0 \\cdot v\'$, übrig bleibt $u\\,v\' + u\'\\,v = ',
+            'При $h \\to 0$ кутик $\\Delta u \\cdot \\tfrac{\\Delta v}{h}$ прямує до $0 \\cdot v\'$, і залишається $u\\,v\' + u\'\\,v = '],
+        ['$: die <b>Produktregel</b>.', '$: це <b>правило для добутку</b>.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
