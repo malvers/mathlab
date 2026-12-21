@@ -20,7 +20,7 @@ window.BuchUK && BuchUK.add('gy12lk', {
         // book uk-17 mathe13lk-uk:
         // book uk-23 mathegy12lk-uk:
         // normalverteilung and moivre (lb6): Dichte = щільність, Verteilungsfunktion = функція розподілу, Säule = стовпчик
-        'Erwartungswert $\\mu$': 'Математичне сподівання $\\mu$', 'Standardabweichung $\\sigma$': 'Середнє квадратичне відхилення $\\sigma$', '$\\sigma$-Regeln': 'Правила $\\sigma$',
+        'ml': 'мл', 'Erwartungswert $\\mu$': 'Математичне сподівання $\\mu$', 'Standardabweichung $\\sigma$': 'Середнє квадратичне відхилення $\\sigma$', '$\\sigma$-Regeln': 'Правила $\\sigma$',
         'Verteilungsfunktion': 'Функція розподілу', 'Ansicht': 'Вигляд', 'Histogramm': 'Гістограма', 'standardisiert': 'стандартизовано',
         'Dichtefunktion der Normalverteilung mit markierter Fläche': 'Щільність нормального розподілу з позначеною площею',
         'erfüllt': 'виконується', 'nicht erfüllt': 'не виконується',
@@ -53,7 +53,9 @@ window.BuchUK && BuchUK.add('gy12lk', {
         // the cover (an aria-label: a phrase, not a word)
         ['Titelbild: ein Rotationskörper mit Kreisscheiben, ein Binomialhistogramm unter der Glockenkurve, zwei windschiefe Geraden mit ihrem kürzesten Verbindungsstück',
         'Обкладинка: тіло обертання з дисками, гістограма біноміального розподілу під дзвоноподібною кривою, дві мимобіжні прямі з найкоротшим відрізком між ними'],
-        // normalverteilung and moivre (lb6)
+        // normalverteilung and moivre (lb6); the view button "Dichte" is a probability density here (щільність), not the Dichte = густина of
+        // gy7, so it is a phrase and not a word
+        ['Dichte', 'Щільність'],
         [' mit $\\mu = ', ', де $\\mu = '], ['$ und $\\sigma = ', '$ і $\\sigma = '],
         ['Standardisieren: $Z = \\dfrac{X - \\mu}{\\sigma}$ ist standardnormalverteilt.', 'Стандартизація: $Z = \\dfrac{X - \\mu}{\\sigma}$ має стандартний нормальний розподіл.'],
         ['. Das ist die gelbe Fläche.', '. Це жовта площа.'], ['. Das ist der gelbe Anstieg der Verteilungsfunktion.', '. Це жовтий приріст функції розподілу.'],
@@ -93,8 +95,8 @@ window.BuchUK && BuchUK.add('gy12lk', {
         // uk0: the helpers of the module (outside every widget; check.mjs gy12lk/*)
         // book uk-17 mathe13lk-uk:
         // book uk-23 mathegy12lk-uk:
-        // normalverteilung: the view button "Dichte" is a probability density here (щільність), not the Dichte = густина of gy7
-        [/^Dichte$/, 'Щільність'],
+        // normalverteilung: the unit of the filling machine (data-unit="ml") only inside \text{…}, never in plain text
+        [/\\text\{ml\}/g, '\\text{мл}'],
         // rotation: "$f(x) = …$ auf $[-2;\ 2]$ dreht sich um die $x$-Achse: "
         [/\$ auf \$\[([^\]$]*)\]\$ dreht sich um die \$x\$-Achse: /g, '$$ на $$[$1]$$ обертається навколо осі $$x$$: '],
         // rotation: "Summe der 12 Kreisscheiben (Radius in der Mitte jedes Streifens): "
