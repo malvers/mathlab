@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 LK · Розділ 1.2 · Швидкість зміни й поняття похідної | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Лінійне наближення, різницеве відношення й похідна в точці, похідна за означенням, диференційовність. Розділ 1.2 інтерактивного підручника Математика · Gymnasium 11 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1 · ВЕРЕСЕНЬ</p>
+            <h1>Швидкість зміни й поняття похідної</h1>
+            <p class="b-hero-lead">Наскільки швидко падає камінь саме в цю мить? Наскільки швидко росте колонія бактерій просто зараз? Відповідь — це
+                <b>миттєва швидкість зміни</b>: границя середніх швидкостей зміни. На графіку це кутовий коефіцієнт <b>дотичної</b>, а дотична —
+                найкраща пряма, яка може пригорнутися до кривої. У поглибленому курсі ти виводиш похідні безпосередньо <b>за означенням</b>,
+                зокрема похідну $a^x$, і так натрапляєш на число $e$.</p>
+            <div class="b-chips"><span class="b-chip">10 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">4 ЛАБОРАТОРІЇ Й ТРЕНУВАННЯ</span><span class="b-chip">ІСТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-x+1","2*x-3"]' data-labels='["f","дотична"]' data-lat="[2.2,-2.6]" data-x="-3,3.5" data-y="-3,4" data-pts="[[2,1]]" data-h="240" data-aria="Графік функції з дотичною в точці (2; 1)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>тлумачити <b>різницеве відношення</b> як кутовий коефіцієнт січної та як середню швидкість зміни</li>
+                <li>розуміти <b>похідну в точці</b> (границю різницевого відношення) як кутовий коефіцієнт дотичної та як миттєву швидкість зміни</li>
+                <li><b>лінійно наближати</b> функцію поблизу точки її дотичною</li>
+                <li>знаходити похідні <b>за означенням</b> для $x^2$ і для $a^x$, будувати ескіз похідної функції та її графіка й перевіряти <b>диференційовність</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="3" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має пряма, що проходить через точки $(1; 2)$ і $(3; 8)$?</p><div class="b-sol"><p>$\tfrac{8 - 2}{3 - 1} = 3$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{h \to 0} (6 + h)$.</p><div class="b-sol"><p>6</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Чому дорівнює $(2 + h)^2$?</p><div class="b-mc"><button>$4 + h^2$</button><button>$4 + 2h + h^2$</button><button>$4 + 4h + h^2$</button></div><div class="b-sol"><p>Формула квадрата суми.</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Границя"><p class="b-q-text">Знайди $\lim\limits_{x \to 3} \tfrac{x^2 - 9}{x - 3} + 1$.</p><div class="b-sol"><p>$6 + 1 = 7$ (розділ 1.1)</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">КАМІНЬ ПАДАЄ</div>
+            <div class="b-text"><p>За $t$ секунд камінь пролітає приблизно $s(t) = 5t^2$ метрів.</p>
+                <ul><li>Яка його середня швидкість між 1 і 2 секундами, між 1,9 і 2 секундами, між 1,99 і 2 секундами?</li><li>Яка його швидкість рівно через 2 секунди?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">НАБЛИЖАЄМО ГРАФІК</div>
+            <div class="b-text"><p>Побудуйте $y = x^2$ на графічному калькуляторі й дедалі сильніше збільшуйте масштаб навколо точки $(1; 1)$.</p>
+                <ul><li>Що ви бачите після кількох кроків збільшення? Який кутовий коефіцієнт має те, що ви бачите?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ НАХИЛУ</span><span class="b-lab-what">Кутовий коефіцієнт і дотична</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">НАСКІЛЬКИ КРУТИЙ 2ˣ У ТОЧЦІ 0?</div>
+            <div class="b-text"><p>Обчисліть $\tfrac{2^h - 1}{h}$ для $h = 0{,}1$; 0,01; 0,001 і те саме для $3^h$.</p>
+                <ul><li>До яких чисел прямують ці частки? Чи існує основа, за якої виходить рівно 1?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Від січної до дотичної" data-toc-k="1" data-toc-short="1 Дотична">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Від січної до дотичної</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Між 1 і 2 секундами камінь пролітає $s(2) - s(1) = 15$ м, тобто в середньому 15 м/с. Між 2 і $2 + h$ це
+                $\tfrac{5(2 + h)^2 - 20}{h} = 20 + 5h$ метрів за секунду. Якщо проміжок часу стає дедалі коротшим, це число наближається до <b>миттєвої швидкості</b> 20 м/с.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · РІЗНИЦЕВЕ ВІДНОШЕННЯ Й ПОХІДНА</div>
+                <div class="b-text">
+                    <p><b>Різницеве відношення</b> (нім. «Differenzenquotient») $\dfrac{f(x_0 + h) - f(x_0)}{h}$ — це кутовий коефіцієнт січної через $(x_0; f(x_0))$ і $(x_0 + h; f(x_0 + h))$, тобто <b>середня швидкість зміни</b>.</p>
+                    <p>Якщо існує його границя при $h \to 0$, функцію $f$ називають <b>диференційовною</b> в точці $x_0$, а $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$ — це <b>похідна в точці</b> (нім. «Differentialquotient»): кутовий коефіцієнт дотичної й <b>миттєва швидкість зміни</b>.</p>
+                    <p>Дотична $t(x) = f(x_0) + f'(x_0)(x - x_0)$ — найкраще <b>лінійне наближення</b>: $f(x_0 + h) \approx f(x_0) + f'(x_0) \cdot h$, і похибка зменшується швидше, ніж $h$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Позначення:</b> $f'(x_0)$ (Лагранж) і $\tfrac{\mathrm{d}f}{\mathrm{d}x}$ (Лейбніц). Фізики позначають похідні за часом крапкою: $\dot{s}$ (Ньютон).</p>
+            <p class="b-note"><b>Одиниці:</b> швидкість зміни має одиницю «одиниця $y$ на одиницю $x$»: метри за секунду, градуси за хвилину, євро за штуку.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СІЧНА СТАЄ ДОТИЧНОЮ</div>
+        <p class="b-help" style="margin:0 0 12px">Тягни другу точку до першої. Різницеве відношення наближається до кутового коефіцієнта дотичної.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · МИТТЄВА ШВИДКІСТЬ</div>
+            <div class="b-text"><p>Знайди швидкість каменя з $s(t) = 5t^2$ через 2 секунди.</p></div>
+            <div class="b-sol"><p>$\dfrac{s(2 + h) - s(2)}{h} = \dfrac{20 + 20h + 5h^2 - 20}{h} = 20 + 5h$.</p>
+                <p>Границя при $h \to 0$: <span class="b-res">$s'(2) = 20$ м/с</span>, тобто 72 км/год.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЛІНІЙНЕ НАБЛИЖЕННЯ</div>
+            <div class="b-text"><p>Обчисли наближено $\sqrt{4{,}1}$ за допомогою дотичної до $f(x) = \sqrt{x}$ у точці $x_0 = 4$. Відомо, що $f'(4) = \tfrac14$.</p></div>
+            <div class="b-sol"><p>$\sqrt{4 + h} \approx 2 + \tfrac14 h$, з $h = 0{,}1$: $\sqrt{4{,}1} \approx 2{,}025$.</p>
+                <p>Точне значення $2{,}024\,846$: <span class="b-res">похибка лише близько $0{,}000\,15$</span>.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЗБЛИЗЬКА КОЖНА КРИВА ПРЯМА</div>
+        <p class="b-help" style="margin:0 0 12px">Зменшуй вікно. Криву й дотичну вже не відрізнити, а похибка зменшується швидше, ніж $h$.</p>
+        <div data-widget="linapprox"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли середню швидкість зміни функції $f(x) = x^3$ на $[1;\, 3]$ і на $[1;\, 2]$.</p></div>
+            <div class="b-sol"><p>$\tfrac{27 - 1}{2} = 13$ і $\tfrac{8 - 1}{1} = 7$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Басейн наповнюють: через 0, 2, 5 і 10 хвилин у ньому 0, 120, 270 і 420 літрів. Обчисли середню швидкість притоку на трьох проміжках часу. Що ти помічаєш?</p></div>
+            <div class="b-sol"><p>60 л/хв, 50 л/хв, 30 л/хв. Приток слабшає.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди миттєву швидкість зміни функції $f(x) = \tfrac1x$ у точці $x_0 = 2$ як границю різницевого відношення.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{2 + h} - \frac12}{h} = \dfrac{2 - (2 + h)}{2(2 + h)h} = \dfrac{-1}{2(2 + h)} \to -\dfrac14$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Наближ лінійно й порівняй із калькулятором: а) $e^{0{,}1}$ за допомогою дотичної до $e^x$ у точці 0 &nbsp; б) $\sin 0{,}2$ за допомогою дотичної до $\sin x$ у точці 0. Вкажи відносні похибки.</p></div>
+            <div class="b-sol"><p>а) 1,1 замість $1{,}105\,17$, відносна похибка близько $0{,}47\,\%$ &nbsp; б) 0,2 замість $0{,}198\,67$, відносна похибка близько $0{,}67\,\%$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Покажи для $f(x) = x^2$ і $x_0 = 1$: похибка дотичної $f(1 + h) - t(1 + h)$ дорівнює $h^2$. Що означає $\lim\limits_{h \to 0} \tfrac{h^2}{h} = 0$ для якості наближення?</p></div>
+            <div class="b-sol"><p>$t(x) = 1 + 2(x - 1)$, отже, $f(1 + h) - t(1 + h) = 1 + 2h + h^2 - 1 - 2h = h^2$. Похибка як завгодно мала порівняно з $h$: жодна інша пряма через $(1; 1)$ не має цієї властивості, дотична — найкраще лінійне наближення.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має січна до $f(x) = x^2$ через точки з $x = 1$ і $x = 3$?</p><div class="b-sol"><p>$\tfrac{9 - 1}{2} = 4$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="м/с"><p class="b-q-text">$s(t) = 5t^2$. Чому дорівнює $s'(2)$ у м/с?</p><div class="b-sol"><p>$20 + 5h \to 20$</p></div></div>
+        <div class="b-q" data-ans="2,025" data-tol="0.0005" data-ph="Число"><p class="b-q-text">Яке наближене значення $\sqrt{4{,}1}$ дає дотична в точці $x_0 = 4$?</p><div class="b-sol"><p>$2 + \tfrac14 \cdot 0{,}1 = 2{,}025$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Похідна за означенням" data-toc-k="2" data-toc-short="2 Означення">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Похідна за означенням</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Частки з дослідження прямують приблизно до 0,693 для основи 2 і до 1,099 для основи 3. Між ними має бути основа,
+                за якої границя дорівнює рівно 1: число Ейлера $e \approx 2{,}718$. Числа 0,693 і 1,099 — це $\ln 2$ і $\ln 3$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОХІДНА ФУНКЦІЯ ЗА ОЗНАЧЕННЯМ</div>
+                <div class="b-text">
+                    <p>Якщо кожній точці $x$, у якій $f$ диференційовна, поставити у відповідність число $f'(x)$, отримаємо <b>похідну функцію</b> $f'$: $$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$</p>
+                    <p>$f(x) = x^2$: $\dfrac{(x + h)^2 - x^2}{h} = 2x + h \to 2x$, отже, $f'(x) = 2x$.</p>
+                    <p>$f(x) = a^x$: $\dfrac{a^{x + h} - a^x}{h} = a^x \cdot \dfrac{a^h - 1}{h} \to a^x \cdot \ln a$, отже, $\left(a^x\right)' = \ln a \cdot a^x$ і $\left(e^x\right)' = e^x$.</p>
+                    <p><b>Диференційовна ⇒ неперервна</b>, але не навпаки: $|x|$ у точці 0 неперервна, а різницеве відношення там ліворуч дорівнює −1, праворуч 1.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Ескіз графіка $f'$:</b> де $f$ зростає, там $f' > 0$, де $f$ спадає, там $f' < 0$. Точки максимуму й мінімуму $f$ стають нулями $f'$, а найкрутіші місця — точками екстремуму $f'$.</p>
+            <p class="b-note"><b>Чому саме $e$?</b> Лише для основи $e$ показникова функція є власною похідною. Тому $e^x$ — природний вибір у природничих науках і техніці.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПОХІДНА aˣ</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй основу й зменшуй $h$. Зелена — січна через $(0; 1)$, штрихова — дотична.</p>
+        <div data-widget="ablnachdef"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗА ОЗНАЧЕННЯМ</div>
+            <div class="b-text"><p>Знайди похідну функцію для $f(x) = \tfrac1x$ за означенням.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac1x}{h} = \dfrac{x - (x + h)}{x(x + h)h} = \dfrac{-1}{x(x + h)}$</p>
+                <p>Границя при $h \to 0$: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span> для всіх $x \neq 0$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · НЕ ДИФЕРЕНЦІЙОВНА</div>
+            <div class="b-text"><p>Чи диференційовна функція $f(x) = |x|$ у точці 0?</p></div>
+            <div class="b-sol"><p>Праворуч: $\tfrac{|h|}{h} = 1$ для $h > 0$. Ліворуч: $\tfrac{|h|}{h} = -1$ для $h < 0$.</p>
+                <p>Односторонні границі різні: <span class="b-res">не диференційовна</span>. Графік має в точці 0 злам, але не стрибок.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВИНИКАЄ ГРАФІК ПОХІДНОЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Тягни точку вздовж кривої. Кутовий коефіцієнт її дотичної точка за точкою малює графік $f'$.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди похідну функцію за означенням: а) $f(x) = 3x^2$ &nbsp; б) $f(x) = x^3$ &nbsp; в) $f(x) = 5x - 2$</p></div>
+            <div class="b-sol"><p>a) $\tfrac{3(2xh + h^2)}{h} = 6x + 3h \to 6x$ &nbsp; b) $\tfrac{3x^2 h + 3xh^2 + h^3}{h} \to 3x^2$ &nbsp; c) $\tfrac{5h}{h} = 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли $\tfrac{10^h - 1}{h}$ для $h = 0{,}001$ і порівняй з $\ln 10$. Запиши похідну $10^x$.</p></div>
+            <div class="b-sol"><p>$\approx 2{,}3052$, $\ln 10 \approx 2{,}3026$. $\left(10^x\right)' = \ln 10 \cdot 10^x$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди похідну $f(x) = \sqrt{x}$ за означенням.</p></div>
+            <div class="b-hint"><p>Домнож на $\sqrt{x + h} + \sqrt{x}$, як у розділі 1.1.</p></div>
+            <div class="b-sol"><p>$\dfrac{\sqrt{x + h} - \sqrt{x}}{h} = \dfrac{1}{\sqrt{x + h} + \sqrt{x}} \to \dfrac{1}{2\sqrt{x}}$ для $x > 0$. У точці 0 функція $\sqrt{x}$ не диференційовна.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Побудуй для $f(x) = x^3 - 3x$ ескіз графіка $f'$, не обчислюючи $f'$. Потім перевір за допомогою $f'(x) = 3x^2 - 3$.</p></div>
+            <div class="b-sol"><p>$f$ має точку максимуму при $x = -1$ і точку мінімуму при $x = 1$: там $f'$ має нулі, ззовні додатна, між ними від’ємна, з мінімумом у 0. Це парабола $3x^2 - 3$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f(x) = x^2$ для $x \leq 1$ і $g(x) = 3x - 2$ для $x > 1$ разом утворюють функцію $F$. Чи неперервна $F$ у точці 1? Чи диференційовна? Що зміниться, якщо взяти $g(x) = 2x - 1$?</p></div>
+            <div class="b-sol"><p>Неперервна: обидві частини дають 1. Ліворуч кутовий коефіцієнт $2 \cdot 1 = 2$, праворуч 3: злам, отже, не диференційовна. З $2x - 1$ збігаються і значення, і кутовий коефіцієнт: функція неперервна й диференційовна, пряма — дотична до параболи.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="6" data-ph="f'(3) ="><p class="b-q-text">$f(x) = x^2$. Обчисли $f'(3)$.</p><div class="b-sol"><p>$2 \cdot 3 = 6$</p></div></div>
+        <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="Число"><p class="b-q-text">До якого числа прямує $\tfrac{2^h - 1}{h}$ при $h \to 0$ (три знаки після коми)?</p><div class="b-sol"><p>$\ln 2 \approx 0{,}693$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яке твердження правильне?</p><div class="b-mc"><button>Кожна неперервна функція диференційовна.</button><button>Кожна диференційовна функція неперервна.</button><button>$|x|$ диференційовна в точці 0.</button></div><div class="b-sol"><p>Контрприклад до першого твердження: $|x|$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши рівняння дотичної до $f(x) = x^2$ у точці $(3; 9)$.</p></div>
+            <div class="b-sol"><p>$f'(3) = 6$: $t(x) = 9 + 6(x - 3) = 6x - 9$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> обґрунтуй: якщо $f$ диференційовна в точці $x_0$, то $f$ там неперервна.</p></div>
+            <div class="b-hint"><p>Запиши $f(x_0 + h) - f(x_0) = \dfrac{f(x_0 + h) - f(x_0)}{h} \cdot h$ і скористайся теоремами про границі.</p></div>
+            <div class="b-sol"><p>При $h \to 0$ перший множник прямує до $f'(x_0)$, другий — до 0. За теоремою про границю добутку $f(x_0 + h) - f(x_0) \to f'(x_0) \cdot 0 = 0$, тобто $f(x_0 + h) \to f(x_0)$: неперервна.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Колонія бактерій росте за законом $N(t) = 1000 \cdot 2^t$ ($t$ у годинах). Наскільки швидко вона росте через 3 години? Запиши відповідь через $\ln 2$ і десятковим дробом.</p></div>
+            <div class="b-sol"><p>$N'(t) = 1000 \cdot \ln 2 \cdot 2^t$, $N'(3) = 8000 \ln 2 \approx 5545$ бактерій за годину.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>За яких $a$ і $b$ функція $F(x) = ax^2$ для $x \leq 1$ і $F(x) = 2x + b$ для $x > 1$ неперервна й диференційовна в точці 1?</p></div>
+            <div class="b-sol"><p>Кутовий коефіцієнт: $2a = 2$, отже, $a = 1$. Значення: $a = 2 + b$, отже, $b = -1$. Тоді $F(x) = x^2$ і $2x - 1$ відповідно.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: хто винайшов диференціальне числення?" data-toc-k="Е" data-toc-short="Ньютон і Лейбніц">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Хто винайшов диференціальне числення?</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Ісаак Ньютон розробив свій «метод флюксій» у 1660-х роках. Його трактат «Метод флюксій» був готовий 1671 року, але він його не опублікував.
+                Готфрід Вільгельм Лейбніц відкрив диференціальне числення незалежно від нього й опублікував його 1684 року в лейпцизькому журналі «Acta Eruditorum»
+                з позначеннями $\mathrm{d}x$ і $\tfrac{\mathrm{d}y}{\mathrm{d}x}$, якими ми користуємося й досі.</p>
+            <p>З цього виникла одна з найзапекліших суперечок про першість в історії науки. 1712 року питання розглядало Лондонське королівське товариство, президентом якого був Ньютон. Його звіт,
+                «Commercium epistolicum», приписав винахід Ньютонові й звинуватив Лейбніца в списуванні; Ньютон сам брав участь у написанні звіту. Сьогодні вважають: Ньютон був
+                першим, Лейбніц дійшов до цього незалежно й опублікував першим. «Флюксії» Ньютона вийшли друком лише 1736 року, через дев’ять років після його смерті.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> G. W. Leibniz: «Nova methodus pro maximis et minimis», Acta Eruditorum, жовтень 1684, с. 467–473 · I. Newton: «The Method of Fluxions and Infinite Series», London 1736 (написано 1671) · Royal Society: «Commercium epistolicum D. Johannis Collins et aliorum de analysi promota», London 1712.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>РІЗНИЦЕВЕ ВІДНОШЕННЯ</h4><p>$\tfrac{f(x_0 + h) - f(x_0)}{h}$: кутовий коефіцієнт січної, середня швидкість зміни.</p></div>
+        <div><p>$x^3$ на $[1;\, 3]$: 13</p></div></div>
+    <div class="b-rueck"><div><h4>ПОХІДНА В ТОЧЦІ</h4><p>$f'(x_0) = \lim\limits_{h \to 0} \tfrac{f(x_0 + h) - f(x_0)}{h}$: кутовий коефіцієнт дотичної, миттєва швидкість зміни.</p></div>
+        <div><p>$s(t) = 5t^2$: $s'(2) = 20$ m/s</p></div></div>
+    <div class="b-rueck"><div><h4>ЛІНІЙНЕ НАБЛИЖЕННЯ</h4><p>$f(x_0 + h) \approx f(x_0) + f'(x_0) h$, похибка зменшується швидше, ніж $h$.</p></div>
+        <div><p>$\sqrt{4{,}1} \approx 2{,}025$</p></div></div>
+    <div class="b-rueck"><div><h4>ЗА ОЗНАЧЕННЯМ</h4><p>$(x^2)' = 2x$, $\left(\tfrac1x\right)' = -\tfrac{1}{x^2}$, $(a^x)' = \ln a \cdot a^x$, $(e^x)' = e^x$</p></div>
+        <div><p>$\tfrac{2^h - 1}{h} \to \ln 2 \approx 0{,}693$</p></div></div>
+    <div class="b-rueck"><div><h4>ДИФЕРЕНЦІЙОВНІСТЬ</h4><p>Односторонні границі різницевого відношення рівні. Диференційовна ⇒ неперервна, але не навпаки.</p></div>
+        <div><p>$|x|$ у точці 0: злам, не диференційовна</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="7" data-ph="k ="><p class="b-q-text">Середня швидкість зміни $x^3$ на $[1;\, 2]$?</p><div class="b-sol"><p>$8 - 1 = 7$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="f'(2) ="><p class="b-q-text">$f(x) = 3x^2$. Обчисли $f'(2)$.</p><div class="b-sol"><p>$6 \cdot 2 = 12$</p></div></div>
+            <div class="b-q" data-ans="-1/4" data-ph="Дріб"><p class="b-q-text">$f(x) = \tfrac1x$. Обчисли $f'(2)$.</p><div class="b-sol"><p>$-\tfrac{1}{4}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="2,303" data-tol="0.001" data-ph="Число"><p class="b-q-text">До якого числа прямує $\tfrac{10^h - 1}{h}$ (три знаки після коми)?</p><div class="b-sol"><p>$\ln 10 \approx 2{,}303$</p></div></div>
+            <div class="b-q" data-ans="5545" data-tol="1" data-ph="за годину"><p class="b-q-text">$N(t) = 1000 \cdot 2^t$. Обчисли $N'(3)$ (ціле число).</p><div class="b-sol"><p>$8000 \ln 2 \approx 5545$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="b ="><p class="b-q-text">$ax^2$ для $x \leq 1$, $2x + b$ для $x > 1$, неперервна й диференційовна. Чому дорівнює $b$?</p><div class="b-sol"><p>$a = 1$, $b = -1$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ШВИДКІСТЬ ЗМІНИ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-ableitung-definition.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПОХІДНА ЗА ОЗНАЧЕННЯМ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ ПОХІДНИХ</span><span class="b-lab-what">Похідні й дотичні</span></span></a>
+        <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ НАХИЛУ</span><span class="b-lab-what">Кутовий коефіцієнт і дотична</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, поглиблений курс · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-uk/gy11lk.js"></script>
+</body>
+</html>
