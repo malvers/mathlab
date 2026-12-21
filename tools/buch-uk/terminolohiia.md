@@ -1043,3 +1043,35 @@ Book uk-21 (GY 12, Grundkurs, 20.12.2026). Keeps the decisions of uk-1 … uk-12
 | Satteldach, First | двосхилий дах, гребінь |
 | Seked, Königselle, Handbreit | секед, царський лікоть, долоня |
 | Quaternionen | кватерніони |
+
+## uk-23 mathegy12lk-uk
+
+Book uk-23 (GY 12, Leistungskurs, 21.12.2026). Built on the Ukrainian GY 12 (uk-21): every chapter that the German LK shares with the Grundkurs keeps
+the uk-21 wording, only the LK additions are new. Keeps all decisions of uk-21 and section 4; what the Leistungskurs added:
+
+- **Start page / kapitel.js:** title «Математика · Gymnasium 12 · Leistungskurs» (the German course name kept like «Gymnasium»), sub «Gymnasium · поглиблений
+  курс», «Leistungskurs» named once in the text; chips «12 РОЗДІЛІВ», «105 ГОДИН + БЛОК ЗА ВИБОРОМ»; Wahlbereich k «В», Abitur k «А», lb «Abitur».
+- **Integration:** Kettenregel rückwärts = «похідна складеної функції навпаки» (the Ukrainian «інтегрування заміною змінної / підстановкою» named once in the Merke of
+  lb5-1), lineare Substitution = лінійна підстановка; Beweis des Hauptsatzes = доведення основної теореми; physikalische Größen = фізичні величини (Arbeit = робота,
+  Ladung = заряд, Federkonstante = жорсткість, J → Дж, N/m → Н/м, Ah → А·год); Rotationskörper = тіло обертання, Kreisscheibe = диск, Mantellinie = твірна,
+  Kegelstumpf = зрізаний конус, Hohlkörper = порожнисте тіло; Keplersche Fassregel = формула Кеплера для бочок, Simpsonregel = формула Сімпсона, Abbruchregel = правило
+  зупинки; unbegrenzte Fläche = необмежена фігура (невласний інтеграл named once), Polstelle = полюс (uk-20), Exponentialverteilung = показниковий розподіл, Lebensdauer =
+  тривалість роботи, Gabriels Horn = ріг Гавриїла. Area stays $S$; the widget uneigentlich writes $A$, two rules make it $S$.
+- **Normal distribution (lb6):** stetige Zufallsgröße = неперервна випадкова величина, Dichte(funktion) = щільність (розподілу) — in gy12lk a phrase, because gy7 has the
+  word Dichte = густина; Verteilungsfunktion = функція розподілу, Glockenkurve = дзвоноподібна крива (Гаусса), Standardisieren = стандартизація, σ-Regeln = правила σ,
+  Stetigkeitskorrektur = поправка на неперервність, Satz von de Moivre-Laplace = теорема Муавра — Лапласа, Laplace-Bedingung = умова Лапласа; $M(X)$, $D(X)$ with the German
+  $E(X)$, $V(X)$ named once in the Merke; $C_{100}^{50}$ for $\binom{100}{50}$; $N(\mu;\ \sigma^2)$ unchanged; the filling machine's «ml» becomes «мл» only inside \text{…}.
+- **Vectors (lb8-1 … lb9-1):** Hessesche Normalform = нормальне рівняння Гессе (HNF = рівняння Гессе), Abstand mit Vorzeichen = відстань зі знаком, Normaleneinheitsvektor =
+  одиничний вектор нормалі, Aufpunkt = опорна точка, Hilfsebene = допоміжна площина, Lotfußpunkte windschiefer Geraden = основи спільного перпендикуляра, Trägergerade =
+  вісь (пучка площин), Ebenenschar = сім’я площин; points with semicolons $P(4; 0; 4)$ in the text (the German $\mid$ replaced by hand). Sehwinkel = кут огляду, Additionstheorem
+  = формула тангенса різниці.
+- **Abitur:** sub-items f), g) of the stochastics task = е), є) (uk-21 lettering а б в г д); events Б (бракована) and С (сигнал) in \text{…}; Satz von Bayes = формула Баєса.
+
+| German | Ukrainian |
+|---|---|
+| Abfüllanlage, Füllmenge | лінія для розливу, об’єм напою |
+| Brötchen, Bäckerei | булочки, пекарня |
+| Statue, Sockel, Gemälde | статуя, п’єдестал, картина |
+| Anzeigetafel, Rugby-Pfosten | інформаційне табло, стійки воріт (регбі) |
+| Seil, Mast | трос, щогла |
+| Zehnmarkschein | банкнота в 10 німецьких марок |
