@@ -47,6 +47,12 @@ window.BuchUK && BuchUK.add('gy11lk', {
         'Ein Haus wird im Raum um eine Koordinatenachse gedreht': 'Будиночок обертається в просторі навколо координатної осі',
         // verflechtung (lb2): Verflechtung = виробничий ланцюг, ME (Mengeneinheit) = од., Rohstoff / Zwischen- / Endprodukt = сировина / проміжний / кінцевий продукт
         'Tafeln „Classic“ $e_1$': 'Плитки «Classic» $e_1$', 'Boxen „Mix“ $e_2$': 'Коробки «Mix» $e_2$',
+        // rettung (lb1-5): Rettungsschwimmerin = рятувальниця, Lot = перпендикуляр, Brechungsgesetz = закон заломлення (Снелліуса)
+        'Tempo im Sand $v_1$ (m/s)': 'Швидкість на піску $v_1$ (м/с)', 'Tempo im Wasser $v_2$ (m/s)': 'Швидкість у воді $v_2$ (м/с)',
+        'Strand und Wasser: der Weg der Rettungsschwimmerin von A über den Punkt P an der Wasserlinie zum Schwimmer B':
+            'Пляж і вода: шлях рятувальниці від A через точку P на лінії води до плавця B',
+        'Die Zeit T in Abhängigkeit vom Punkt x, an dem sie ins Wasser geht': 'Час T залежно від точки x, у якій вона заходить у воду',
+        'Sand': 'Пісок', 'Wasser': 'Вода', 'T in s': 'T, с',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -102,6 +108,12 @@ window.BuchUK && BuchUK.add('gy11lk', {
         ['Gozinto-Graph: drei Rohstoffe, zwei Zwischenprodukte, zwei Endprodukte, an den Pfeilen die benötigten Mengen', 'Граф Гозінто: три види сировини, два проміжні продукти, два кінцеві продукти, біля стрілок — потрібні кількості'],
         ['Zwischenprodukte: $\\vec{z} = B \\cdot \\vec{e} = ', 'Проміжні продукти: $\\vec{z} = B \\cdot \\vec{e} = '], ['Rohstoffe: $\\vec{r} = A \\cdot \\vec{z} = ', 'Сировина: $\\vec{r} = A \\cdot \\vec{z} = '],
         ['In einem Schritt: $C = A \\cdot B = ', 'Одним кроком: $C = A \\cdot B = '], ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ показує витрати сировини на одиницю кінцевого продукту, а $C \\cdot \\vec{e} = '],
+        // rettung
+        ['Bei $x = ', 'При $x = '], ['$ m braucht sie ', '$ м їй потрібно '], [' s, am schnellsten ist sie bei <b>$x \\approx ', ' с, найшвидше — при <b>$x \\approx '],
+        ['$ m</b> mit ', '$ м</b>: '], [' s (grün).', ' с (зелена точка).'],
+        ['Winkel zum Lot: im Sand $\\alpha = ', 'Кути з перпендикуляром: на піску $\\alpha = '], ['$, im Wasser $\\beta = ', '$, у воді $\\beta = '],
+        ['$. Im Optimum ist $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: ', '$. В оптимумі $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: '],
+        ['$ und $\\dfrac{\\sin ', '$ і $\\dfrac{\\sin '], ['$, das Brechungsgesetz.', '$ — закон заломлення.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
