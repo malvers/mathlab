@@ -77,6 +77,7 @@ window.BuchUK && BuchUK.add('gy12lk', {
         ['$: Die Geraden sind parallel. Dann ist ihr Abstand der Abstand des Punktes $Q$ von $g$: $d ', '$: прямі паралельні. Тоді відстань між ними дорівнює відстані від точки $Q$ до $g$: $d '],
         [', sie sind identisch.', ', вони збігаються.'], ['$ steht auf beiden Geraden senkrecht, $', '$ перпендикулярний до обох прямих, $'],
         // integralfunktion
+        ['An der Stelle $x = ', 'У точці $x = '],
         [' (x links von a: das Integral zählt rückwärts)', ' (x лівіше від a: інтеграл рахує у зворотному напрямі)'],
         ['Die pinke Tangente an $I$ hat die Steigung $', 'Рожева дотична до $I$ має кутовий коефіцієнт $'], ['$, und das ist genau $f(', '$, і це точно $f('],
         [')$. Das ist der Hauptsatz: $I_a\'(x) = f(x)$.', ')$. Це і є основна теорема: $I_a\'(x) = f(x)$.'],
@@ -101,8 +102,6 @@ window.BuchUK && BuchUK.add('gy12lk', {
         // abstand3d: intersection point S, skew lines with the feet F and G
         [/\. Abstand \$0\$: Die Geraden <b>schneiden<\/b> sich in \$S\(([^)]*)\)\$\./g, '. Відстань $$0$$: прямі <b>перетинаються</b> в точці $$S($1)$$.'],
         [/\. <b>Windschief<\/b>; das kürzeste Verbindungsstück \(pink\) verbindet \$F\(([^)]*)\)\$ und \$G\(([^)]*)\)\$\./g, '. <b>Мимобіжні</b>; найкоротший відрізок (рожевий) сполучає $$F($1)$$ і $$G($2)$$.'],
-        // integralfunktion: "An der Stelle $x = 2$: "
-        [/An der Stelle \$x = ([^$]*)\$: /g, 'У точці $$x = $1$$: '],
         // simpson (wb5): "Simpson mit $n = 4$: ", the error ratios and the stopping rule
         [/\. Simpson mit \$n = (\d+)\$: /g, '. За Сімпсоном при $$n = $1$$: '],
         [/Doppelt so viele Streifen: Trapezfehler etwa durch \$([^$]*)\$, Simpsonfehler etwa durch \$([^$]*)\$ geteilt\. /g,
