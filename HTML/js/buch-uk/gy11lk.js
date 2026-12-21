@@ -42,6 +42,11 @@ window.BuchUK && BuchUK.add('gy11lk', {
         'Funktionsgraph mit einem Intervall, seinen lokalen und globalen Extrema': 'Графік функції з проміжком, локальними екстремумами, найбільшим і найменшим значеннями',
         'linker Rand $a$': 'Лівий кінець $a$', 'rechter Rand $b$': 'Правий кінець $b$', 'lokales Maximum': 'локальний максимум',
         'lokales Minimum': 'локальний мінімум', 'Rand': 'кінець', 'Art': 'Вид', 'Globales Maximum': 'Найбільше значення', 'globales Minimum': 'найменше значення',
+        // drehraum (lb2): Drehachse = вісь повороту, Drehmatrix = матриця повороту
+        'Dieses Bild braucht js/buch-vektoren.js.': 'Для цього рисунка потрібен js/buch-vektoren.js.', 'Drehachse:': 'Вісь повороту:', 'Drehachse': 'Вісь повороту', 'x-Achse': 'вісь x', 'y-Achse': 'вісь y', 'z-Achse': 'вісь z',
+        'Ein Haus wird im Raum um eine Koordinatenachse gedreht': 'Будиночок обертається в просторі навколо координатної осі',
+        // verflechtung (lb2): Verflechtung = виробничий ланцюг, ME (Mengeneinheit) = од., Rohstoff / Zwischen- / Endprodukt = сировина / проміжний / кінцевий продукт
+        'Tafeln „Classic“ $e_1$': 'Плитки «Classic» $e_1$', 'Boxen „Mix“ $e_2$': 'Коробки «Mix» $e_2$',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -91,6 +96,12 @@ window.BuchUK && BuchUK.add('gy11lk', {
         [' auf dem Intervall. ', ' на проміжку. '],
         ['Ein globales Extremum liegt am <b>Rand</b>: Dort ist $f\'$ nicht null.', 'Одне з цих значень досягається на <b>кінці</b> проміжку: там $f\'$ не дорівнює нулю.'],
         ['Hier liegen beide globalen Extrema im Inneren.', 'Тут обидва значення досягаються всередині проміжку.'],
+        // drehraum ("Drehung um die z-Achse um 90°:" has its rule below)
+        ['$. Die Koordinate längs der Drehachse bleibt gleich, ', '$. Координата вздовж осі повороту не змінюється, '], ['die beiden anderen werden wie in der Ebene gedreht.', 'а дві інші повертаються, як на площині.'],
+        // verflechtung (the order sentence and the quantities under the boxes have their rules below; the node letters R, Z, E stay as on the page)
+        ['Gozinto-Graph: drei Rohstoffe, zwei Zwischenprodukte, zwei Endprodukte, an den Pfeilen die benötigten Mengen', 'Граф Гозінто: три види сировини, два проміжні продукти, два кінцеві продукти, біля стрілок — потрібні кількості'],
+        ['Zwischenprodukte: $\\vec{z} = B \\cdot \\vec{e} = ', 'Проміжні продукти: $\\vec{z} = B \\cdot \\vec{e} = '], ['Rohstoffe: $\\vec{r} = A \\cdot \\vec{z} = ', 'Сировина: $\\vec{r} = A \\cdot \\vec{z} = '],
+        ['In einem Schritt: $C = A \\cdot B = ', 'Одним кроком: $C = A \\cdot B = '], ['$ gibt den Rohstoffbedarf je Endprodukt an, und $C \\cdot \\vec{e} = ', '$ показує витрати сировини на одиницю кінцевого продукту, а $C \\cdot \\vec{e} = '],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -101,5 +112,12 @@ window.BuchUK && BuchUK.add('gy11lk', {
         [/<b>Stetig an der Stelle ([^:<]+):/g, '<b>Неперервна в точці $1:'],
         // ablnachdef: "Für $a = 2$ geht der Quotient gegen $\ln a \approx …$" → «Для $a = 2$ частка прямує до $\ln a \approx …$»
         [/Für \$a = ([^$]*)\$ geht der Quotient gegen \$/g, 'Для $$a = $1$$ частка прямує до $$'],
+        // drehraum: "Drehung um die z-Achse um 90°:" → «Поворот навколо осі z на 90°:»
+        [/Drehung um die ([xyz])-Achse um (\d+)°:/g, 'Поворот навколо осі $1 на $2°:'],
+        // verflechtung: the order sentence with the Ukrainian plural, the quantities under the boxes ("12 ME" → «12 од.»)
+        [/Für ([\d.]+) Tafeln und ([\d.]+) Boxen braucht man <b>([\d.]+) ME Kakao, ([\d.]+) ME Zucker und ([\d.]+) ME Milch<\/b>\./g, (m, a, b, c, d, e) =>
+            'На ' + a + ' ' + BuchUK.plural(+a.replace(/\./g, ''), 'плитку', 'плитки', 'плиток') + ' та ' + b + ' ' + BuchUK.plural(+b.replace(/\./g, ''), 'коробку', 'коробки', 'коробок') +
+            ' потрібно <b>' + c + ' од. какао, ' + d + ' од. цукру й ' + e + ' од. молока</b>.'],
+        [/(<text class="lk-gz-qty"[^>]*>)([\d.]+) ME<\/text>/g, '$1$2 од.</text>'],
     ]
 });
