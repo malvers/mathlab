@@ -41,7 +41,7 @@ window.BuchUK && BuchUK.add('gy12lk', {
         'Graph der Integralfunktion mit Tangente': 'Графік інтеграла зі змінною верхньою межею з дотичною',
         // simpson (wb5): Keplersche Fassregel = формула Кеплера для бочок, Simpsonregel = формула Сімпсона, Abbruchregel = правило зупинки
         'Anzahl der Streifen $n$ (gerade)': 'Кількість смуг $n$ (парна)', 'Graph mit Parabelbögen über je zwei Streifen': 'Графік з дугами парабол над кожними двома смугами',
-        'Trapez': 'Трапеція',
+        'Trapez': 'Трапеція', 'Simpson': 'Сімпсон',
         // uneigentlich (lb9-2): unbegrenzte Fläche = необмежена фігура, Grenze = межа, Grenzwert = границя
         'Grenze': 'Межа', 'obere Grenze $b$': 'верхня межа $b$',
         'Fläche unter einer Kurve bis zu einer verschiebbaren Grenze': 'Площа під кривою до рухомої межі',
