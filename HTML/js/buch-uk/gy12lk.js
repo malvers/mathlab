@@ -97,6 +97,8 @@ window.BuchUK && BuchUK.add('gy12lk', {
         // book uk-23 mathegy12lk-uk:
         // normalverteilung: the unit of the filling machine (data-unit="ml") only inside \text{…}, never in plain text
         [/\\text\{ml\}/g, '\\text{мл}'],
+        // hesse2d: the widget writes "= 0$ mit $|n_0| = 1$" with a space; the Ukrainian comma goes right after the formula
+        [/\$ mit \$\|\\vec n_0\| = 1\$\./g, '$$, де $$|\\vec n_0| = 1$$.'],
         // rotation: "$f(x) = …$ auf $[-2;\ 2]$ dreht sich um die $x$-Achse: "
         [/\$ auf \$\[([^\]$]*)\]\$ dreht sich um die \$x\$-Achse: /g, '$$ на $$[$1]$$ обертається навколо осі $$x$$: '],
         // rotation: "Summe der 12 Kreisscheiben (Radius in der Mitte jedes Streifens): "
