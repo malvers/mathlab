@@ -30,6 +30,12 @@ window.BuchUK && BuchUK.add('gy11lk', {
         'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': 'Графік із горизонтальною смугою ширини епсилон навколо границі й вертикальною смугою ширини дельта навколо точки',
         // stetigkeit (lb1-1): stetig = неперервна, Sprungstelle = стрибок, hebbare Unstetigkeit = усувний розрив, Übergangsstelle = точка стику
         'Abschnittsweise definierte Funktion mit Übergangsstelle': 'Кусково задана функція з точкою стику',
+        // linapprox (lb1-2): lineare Approximation = лінійне наближення, Ausschnitt = вікно
+        'Ausschnitt: halbe Breite $r$': 'Вікно: половина ширини $r$',
+        'Funktionsgraph und Tangente in einem Ausschnitt, der sich verkleinern lässt': 'Графік функції й дотична у вікні, яке можна зменшувати',
+        // ablnachdef (lb1-2): Schrittweite = крок, Sekante = січна, Tangente = дотична (the canvas label)
+        'Schrittweite $h = 10^{-k}$': 'Крок $h = 10^{-k}$', 'Tangente': 'Дотична', '$a = e$ setzen': 'Узяти $a = e$',
+        'Graph von a hoch x mit Sekante durch (0|1) und Tangente': 'Графік a в степені x із січною через (0; 1) і дотичною',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -53,6 +59,18 @@ window.BuchUK && BuchUK.add('gy11lk', {
         ['<b>Sprungstelle:</b> Die einseitigen Grenzwerte sind verschieden, der Graph springt um ', '<b>Стрибок:</b> односторонні границі різні, графік стрибає на '],
         ['. Stetig wird $f$ nur für $', '. Неперервною $f$ стає лише за $'], ['<b>Hebbare Unstetigkeit:</b> Der Grenzwert ', '<b>Усувний розрив:</b> границя '],
         [' existiert, aber der Funktionswert ist ', ' існує, але значення функції дорівнює '], ['. Mit $b = ', '. За $b = '], ['$ wird die Lücke geschlossen.', '$ «дірка» закривається.'],
+        // linapprox (the separable verb "weicht … ab" as three pieces)
+        ['$, Tangente in $x_0 = ', '$, дотична в точці $x_0 = '], ['$, also $f(x_0 + h)', '$, тобто $f(x_0 + h)'],
+        ['Am Rand des Ausschnitts ($h = \\pm', 'На краю вікна ($h = \\pm'], ['$) weicht die Tangente höchstens um ', '$) дотична відхиляється щонайбільше на '],
+        [' ab, das sind ', ', тобто на '],
+        [' pro Einheit von $h$. Verkleinere $r$: Der Fehler schrumpft schneller als $h$, die Kurve sieht im Kleinen aus wie ihre Tangente.',
+            ' на одиницю $h$. Зменш $r$: похибка зменшується швидше, ніж $h$, і зблизька крива виглядає як її дотична.'],
+        // ablnachdef ("Für $a = 2$ geht der Quotient gegen …" has its rule below)
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0; 1)$.', ': досить знати границю $\\dfrac{a^h - 1}{h}$ при $h \\to 0$, тобто кутовий коефіцієнт у точці $(0; 1)$.'],
+        [': Es genügt, den Grenzwert von $\\dfrac{a^h - 1}{h}$ für $h \\to 0$ zu kennen, den Anstieg in $(0 \\mid 1)$.', ': досить знати границю $\\dfrac{a^h - 1}{h}$ при $h \\to 0$, тобто кутовий коефіцієнт у точці $(0; 1)$.'],
+        ['$, also $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. ', '$, отже, $\\left(a^x\\right)\' = \\ln a \\cdot a^x$. '],
+        ['Für $a = e$ ist der Grenzwert genau 1: $\\left(e^x\\right)\' = e^x$.', 'Для $a = e$ границя дорівнює рівно 1: $\\left(e^x\\right)\' = e^x$.'],
+        ['Bei welcher Basis ist der Grenzwert genau 1?', 'За якої основи границя дорівнює рівно 1?'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -61,5 +79,7 @@ window.BuchUK && BuchUK.add('gy11lk', {
         // book uk-22 mathegy11lk-uk:
         // stetigkeit: "<b>Stetig an der Stelle 1:</b>" → "<b>Неперервна в точці 1:</b>"
         [/<b>Stetig an der Stelle ([^:<]+):/g, '<b>Неперервна в точці $1:'],
+        // ablnachdef: "Für $a = 2$ geht der Quotient gegen $\ln a \approx …$" → «Для $a = 2$ частка прямує до $\ln a \approx …$»
+        [/Für \$a = ([^$]*)\$ geht der Quotient gegen \$/g, 'Для $$a = $1$$ частка прямує до $$'],
     ]
 });
