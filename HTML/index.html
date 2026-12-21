@@ -358,6 +358,43 @@
             text-transform: uppercase;
         }
 
+        /* The lab count after the tagline ("mit 136 Mathe-Laboren") stays in one piece; on wide screens it sits on the
+           tagline's line or moves to the next one as a whole. */
+        .subtitle .subtitle-count {
+            white-space: nowrap;
+        }
+
+        /* The author's name never splits: if the line has to wrap on a narrow phone it breaks before "Dr."
+           ("GOOD VIBES von" / "Dr. Michael R. Alvers") instead of leaving "Alvers" alone on a second line. */
+        .author-attribution .author-name {
+            white-space: nowrap;
+        }
+
+        /* Phones (Doc, 21.12.2026: in Ukrainian at 390px the subtitle was cut off on the right after
+           "... ЛАБОРАТОРІЙ: 1"): the unbreakable count was wider than the screen in es, fr, it, pt, tr and uk.
+           Up to 720px the count gets a line of its own under the tagline and may wrap between words, but never next
+           to the number (.subtitle-num); a leading separator ("· " in uk) would then open that line, so it is hidden
+           here. Balanced lines keep the wrapped tagline and count looking even instead of ragged. Wider screens are
+           unchanged. */
+        @media (max-width: 720px) {
+            body.cyber-hub > header .subtitle {
+                text-wrap: balance;
+            }
+
+            .subtitle .subtitle-count {
+                display: block;
+                white-space: normal;
+            }
+
+            .subtitle .subtitle-num {
+                white-space: nowrap;
+            }
+
+            .subtitle .subtitle-sep {
+                display: none;
+            }
+        }
+
         /* --- PLANET FLYBY EFFECT (ULTRA CRAZY) --- */
         /* Behind fixed UI so hero/scan/cards stay unobstructed */
         #planet-overlay {
@@ -2190,7 +2227,7 @@
             <h1 id="header-title">Doc <span onclick="toggleAdminMode(event)" style="cursor: default; user-select: none;">A</span>lvers
                 Mathe-Labor</h1>
             <div class="subtitle" id="dynamic-subtitle">DAS INTERAKTIVE MATHEMATIK-UNIVERSUM</div>
-            <div class="author-attribution" id="header-author">GOOD VIBES von Dr. Michael R. Alvers</div>
+            <div class="author-attribution" id="header-author">GOOD VIBES von <span class="author-name">Dr. Michael R. Alvers</span></div>
         </div>
     </header>
 
@@ -3031,14 +3068,35 @@
                     : 'DAS INTERAKTIVE MATHEMATIK-UNIVERSUM';
             /* the number is back (Doc, 26.10.2026: "schreibt man dann noch dahinter mit wie viel Mathe-Laboren",
                books, apps and tours counted - it was dropped on 26.08.2026); always LABS_DATA.length, so it stays right */
-            const more = (typeof CyberI18n !== 'undefined' && typeof CyberI18n.getOr === 'function'
+            let more = typeof CyberI18n !== 'undefined' && typeof CyberI18n.getOr === 'function'
                 ? CyberI18n.getOr('index.header.subtitle_count', 'MIT {n} MATHE-LABOREN')
-                : 'MIT {n} MATHE-LABOREN').replace('{n}', count);
-            /* "mit 126 Mathe-Laboren" stays in one piece - on a phone it gets a line of its own */
+                : 'MIT {n} MATHE-LABOREN';
+            /* "mit 126 Mathe-Laboren" stays in one piece - on a phone it gets a line of its own (.subtitle-count) */
             subtitle.textContent = tagline + ' ';
             const countSpan = document.createElement('span');
-            countSpan.style.whiteSpace = 'nowrap';
-            countSpan.textContent = more;
+            countSpan.className = 'subtitle-count';
+            /* a leading separator ("· " in uk) gets its own span, so phones can hide it when the count opens a line */
+            const sep = more.match(/^\s*·\s*/);
+            if (sep) {
+                const sepSpan = document.createElement('span');
+                sepSpan.className = 'subtitle-sep';
+                sepSpan.textContent = sep[0];
+                countSpan.appendChild(sepSpan);
+                more = more.slice(sep[0].length);
+            }
+            /* where the count may wrap (phones), the number never stands alone on a line: it is glued to the word
+               before and after it (.subtitle-num), e.g. "MIT 136 MATHE-LABOREN", "ЛАБОРАТОРІЙ: 136" */
+            const num = more.match(/(\S+\s+)?\{n\}(\s+\S+)?/);
+            if (num) {
+                const numSpan = document.createElement('span');
+                numSpan.className = 'subtitle-num';
+                numSpan.textContent = num[0].replace('{n}', count);
+                countSpan.appendChild(document.createTextNode(more.slice(0, num.index)));
+                countSpan.appendChild(numSpan);
+                countSpan.appendChild(document.createTextNode(more.slice(num.index + num[0].length)));
+            } else {
+                countSpan.appendChild(document.createTextNode(more));
+            }
             subtitle.appendChild(countSpan);
             fitSubtitle();
         }
@@ -3429,7 +3487,9 @@
              h1.childNodes[0].nodeValue = (CyberI18n.getOr('index.header.title', "Doc Alvers ")).replace("Mathe-Labor", "");
         } */
         updateToolCount();
-        if (document.getElementById('header-author')) document.getElementById('header-author').innerHTML = CyberI18n.get('index.header.author');
+        /* the name in its own span (.author-name), so a narrow phone breaks the line before "Dr.", never inside the name */
+        if (document.getElementById('header-author')) document.getElementById('header-author').innerHTML = CyberI18n.get('index.header.author')
+            .replace('Dr. Michael R. Alvers', '<span class="author-name">Dr. Michael R. Alvers</span>');
         
         // Views
         if (document.getElementById('view-btn-back')) document.getElementById('view-btn-back').title = CyberI18n.get('index.view.back_title');
