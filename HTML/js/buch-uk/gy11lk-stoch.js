@@ -22,12 +22,15 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
         // geburtstag (lb4-1): Geburtstagsproblem = парадокс днів народження
         'Personen $n$': 'Кількість осіб $n$',
         'Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen': 'Ймовірність принаймні двох однакових днів народження залежно від кількості осіб',
+        // umkehrbaum (lb4-2): Baumdiagramm = дерево ймовірностей, umgekehrter Baum = обернене дерево, natürliche Häufigkeiten = природні частоти
+        'Dieses Bild braucht js/buch-stochastik.js.': 'Для цього рисунка потрібен js/buch-stochastik.js.', 'von 10 000': 'із 10 000',
+        'Baumdiagramm: erst A, dann B': 'Дерево ймовірностей: спочатку A, потім B', 'Umgekehrtes Baumdiagramm: erst B, dann A': 'Обернене дерево: спочатку B, потім A',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
         // the pieces of the example names (the legend of umkehrbaum)
         ['kein Spam', 'не спам'], ['enthält „Gratis“', 'містить «Безкоштовно»'], ['ohne „Gratis“', 'без «Безкоштовно»'], ['Maschine 1', 'верстат 1'],
-        ['Maschine 2', 'верстат 2'], ['in Ordnung', 'справний'],
+        ['Maschine 2', 'верстат 2'], ['in Ordnung', 'справна'],
         // book uk-16 mathe12lk-uk:
         // book uk-22 mathegy11lk-uk:
         // geburtstag ("Alle 23 Geburtstage verschieden: $" and the simulation sentence have their rules below)
@@ -35,6 +38,10 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
         ['$ günstige von $365^{', '$ сприятливих із $365^{'],
         ['}$ gleich wahrscheinlichen Ergebnissen, also $P(\\text{alle verschieden}) \\approx ', '}$ однаково ймовірних наслідків, отже, $P(\\text{усі різні}) \\approx '],
         ['$P(\\text{mindestens zwei gleich}) = 1 - ', '$P(\\text{принаймні двоє однакові}) = 1 - '],
+        // umkehrbaum (the legend and "In Zahlen: …" have their rules below)
+        ['Der erste Baum liefert Zähler und Nenner, der umgekehrte Baum zeigt das Ergebnis an seinem oberen Ast hinter $B$.',
+            'Перше дерево дає чисельник і знаменник, а обернене показує результат на своїй верхній гілці після $B$.'],
+        ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$: за умови $B$ нічого обчислити не можна.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -43,5 +50,18 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
         // geburtstag: the number of persons without a plural form, the simulation sentence in Ukrainian word order
         [/Alle (\d+) Geburtstage verschieden: \$/g, 'Усі дні народження різні ($$n = $1$$): $$'],
         [/ In 1000 simulierten Klassen hatten (\S+) einen doppelten Geburtstag\./g, ' Із 1000 змодельованих класів у $1 був спільний день народження.'],
+        // umkehrbaum: the legend "$A$: krank, $\overline{A}$: gesund, $B$: positiv, $\overline{B}$: negativ." with the names of the three examples
+        [/\$A\$: (.+?), \$\\overline\{A\}\$: (.+?), \$B\$: (.+?), \$\\overline\{B\}\$: (.+?)\.$/, (m, a, na, b, nb) => {
+            const T = { 'krank': 'хворий', 'gesund': 'здоровий', 'positiv': 'позитивний', 'negativ': 'негативний', 'Spam': 'спам', 'kein Spam': 'не спам',
+                'enthält „Gratis“': 'містить «Безкоштовно»', 'ohne „Gratis“': 'без «Безкоштовно»', 'Maschine 1': 'верстат 1', 'Maschine 2': 'верстат 2',
+                'defekt': 'бракована', 'in Ordnung': 'справна' }, t = x => T[x] || x;
+            return '$A$: ' + t(a) + ', $\\overline{A}$: ' + t(na) + ', $B$: ' + t(b) + ', $\\overline{B}$: ' + t(nb) + '.';
+        }],
+        // umkehrbaum: "In Zahlen: Von 680 Fällen mit „positiv“ sind 190 „krank“." - a Ukrainian sentence for each of the three examples
+        [/In Zahlen: Von (\d[\d.\s\u00a0\u202f]*?) Fällen mit „(.+?)“ sind (\d[\d.\s\u00a0\u202f]*?) „(.+?)“\./g, (m, all, b, hit, a) => {
+            const T = { 'positiv': 'позитивних результатів', 'enthält „Gratis“': 'листів зі словом «Безкоштовно»', 'defekt': 'бракованих деталей' }[b];
+            const W = { 'krank': 'у хворих', 'Spam': 'спам', 'Maschine 1': 'з верстата 1' }[a];
+            return T && W ? 'У числах: із ' + all + ' ' + T + ' ' + hit + ' — ' + W + '.' : 'У числах: із ' + all + ' випадків «' + b + '» ' + hit + ' — «' + a + '».';
+        }],
     ]
 });
