@@ -106,6 +106,8 @@ window.BuchUK && BuchUK.add('gy12lk', {
         // abstand3d: intersection point S, skew lines with the feet F and G
         [/\. Abstand \$0\$: Die Geraden <b>schneiden<\/b> sich in \$S\(([^)]*)\)\$\./g, '. Відстань $$0$$: прямі <b>перетинаються</b> в точці $$S($1)$$.'],
         [/\. <b>Windschief<\/b>; das kürzeste Verbindungsstück \(pink\) verbindet \$F\(([^)]*)\)\$ und \$G\(([^)]*)\)\$\./g, '. <b>Мимобіжні</b>; найкоротший відрізок (рожевий) сполучає $$F($1)$$ і $$G($2)$$.'],
+        // uneigentlich (lb9-2): the area is S in the Ukrainian text (uk-21), the widget writes A in its rows and its limit
+        [/\$: \$A \\approx /g, '$$: $$S \\approx '], [/\\to (0|\\infty)\} A = /g, '\\to $1} S = '],
         // simpson (wb5): "Simpson mit $n = 4$: ", the error ratios and the stopping rule
         [/\. Simpson mit \$n = (\d+)\$: /g, '. За Сімпсоном при $$n = $1$$: '],
         [/Doppelt so viele Streifen: Trapezfehler etwa durch \$([^$]*)\$, Simpsonfehler etwa durch \$([^$]*)\$ geteilt\. /g,
