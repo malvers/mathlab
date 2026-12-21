@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 12 LK · Розділ 9.1 · Екстремальні відстані, кути й симетрії | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Функція відстані, точка й крива, найбільший кут огляду, симетрія відносно точки й площини, найкоротші шляхи. Розділ 9.1 інтерактивного підручника Математика · Gymnasium 12 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 9.1 · ТЕМАТИЧНИЙ БЛОК 9</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 9.1 · ТЕМАТИЧНИЙ БЛОК 9 · ЛЮТИЙ · БЕРЕЗЕНЬ</p>
+            <h1>Екстремальні відстані, кути й симетрії</h1>
+            <p class="b-hero-lead">Тут зустрічаються математичний аналіз і геометрія. Наскільки близько корабель підійде до маяка? Яка точка кривої найближча до заданої точки?
+                Ти складатимеш <b>функцію відстані</b> й знаходитимеш її мінімум за допомогою похідної. Потім <b>симетрично відображатимеш</b> точки відносно площин, змінюватимеш напрямок променів світла
+                й знаходитимеш найкоротші шляхи за допомогою дзеркального прийому.</p>
+            <div class="b-chips"><span class="b-chip">10 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">3 ІНТЕРАКТИВИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^2"]' data-labels='["f"]' data-lat="[1.7]" data-x="-2.6,2.6" data-y="-0.6,4" data-pts="[[0,2],[1.2247,1.5],[-1.2247,1.5]]" data-h="240" data-aria="Парабола y = x², точка на осі y і дві точки кривої, найближчі до неї"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>складати <b>функцію відстані</b> й знаходити її мінімум за допомогою похідної</li>
+                <li>обчислювати відстань від точки до <b>прямої</b> і до <b>кривої</b> та пояснювати результат як перпендикуляр</li>
+                <li>будувати точки, <b>симетричні</b> відносно <b>площин</b>, точок і прямих, і знаходити площину симетрії двох точок</li>
+                <li>застосовувати симетрію для <b>променів світла</b> й <b>найкоротших шляхів</b></li>
+                <li>знаходити <b>екстремальні кути</b>, наприклад найбільший кут огляду</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">Де функція $h(t) = 3t^2 - 12t + 14$ має точку мінімуму?</p><div class="b-sol"><p>$h'(t) = 6t - 12 = 0$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="d ="><p class="b-q-text">Яка відстань між точками $(1; 1)$ і $(4; 5)$?</p><div class="b-sol"><p>$\sqrt{9 + 16}$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="t ="><p class="b-q-text">Перпендикуляр з $P(4; 3; 2)$ на $2x + y + 2z = 6$: який параметр відповідає основі перпендикуляра?</p><div class="b-sol"><p>$15 + 9t = 6$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Функція має в точці $x_0$ мінімум. Тоді напевно …</p><div class="b-mc"><button>$f(x_0) = 0$</button><button>$f''(x_0) = 0$</button><button>$f'(x_0) = 0$ (якщо $x_0$ — внутрішня точка)</button></div><div class="b-sol"><p>Необхідна умова</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">НАЙБЛИЖЧЕ</div>
+            <div class="b-text"><p>Точка $P(0; 2)$ лежить над вершиною параболи $y = x^2$.</p>
+                <ul><li>Чи вершина — це точка кривої, найближча до $P$? Спробуйте кілька точок $(x; x^2)$.</li><li>Складіть функцію $d(x)$ для відстані й схематично побудуйте її графік.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КУРС КОРАБЛЯ</div>
+            <div class="b-text"><p>Корабель вирушає з $(0; 0)$ і щогодини проходить $3$ км на схід і $4$ км на північ. Маяк стоїть у точці $(10; 0)$.</p>
+                <ul><li>Де корабель через $t$ годин? Яка тоді відстань від нього до маяка?</li><li>Коли він найближче до маяка?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДЗЕРКАЛЬНИЙ ПРИЙОМ</div>
+            <div class="b-text"><p>Собака з точки $A$ має спочатку підбігти до річки, що тече прямо, а потім — до своєї миски в точці $B$; обидві точки — з одного боку річки.</p>
+                <ul><li>У якому місці берега їй варто напитися, щоб шлях був найкоротшим? Спробуйте на папері.</li><li>Побудуйте точку, симетричну $A$ відносно берега. Що ви помічаєте?</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВЕКТОРИ</span><span class="b-lab-what">Векторна алгебра в 11 розділах</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Екстремальні відстані" data-toc-k="1" data-toc-short="1 Найменші відстані">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Найменші відстані на площині й у просторі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Чи вершина параболи $y = x^2$ найближча до точки $P(0; 2)$? Відстань до неї дорівнює $2$. Але точка кривої $(1; 1)$ розташована лише на відстані $\sqrt{1 + 1} \approx 1{,}41$.
+                Щоб знайти справді найближчу, відстань записують як функцію від $x$ і шукають її мінімум.</p></div></div>
+            <div class="b-text"><p>Для точки кривої $Q(x; f(x))$ маємо $d(x) = \sqrt{(x - x_P)^2 + (f(x) - y_P)^2}$. Оскільки корінь строго зростає, функція $d(x)^2$ має ту саму точку мінімуму,
+                а без кореня її набагато легше диференціювати. Так само з прямою в просторі: кожній точці прямої відповідає параметр $t$, і відстань стає функцією від $t$.</p>
+                <p>У точці мінімуму відрізок, що сполучає точки, <b>перпендикулярний</b> до прямої або до дотичної до кривої: найближча точка — це <b>основа перпендикуляра</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЕКСТРЕМАЛЬНІ ВІДСТАНІ</div>
+                <div class="b-text">
+                    <p>1. Склади <b>функцію відстані</b>: $d(t)^2 = |\vec{PQ_t}|^2$ для точки $Q_t$ прямої або кривої.</p>
+                    <p>2. Знайди похідну $d^2$, розв’яжи $\big(d^2\big)' = 0$, перевір мінімум (і на кінцях проміжку).</p>
+                    <p>3. $d_{\min} = \sqrt{d(t_0)^2}$. Перевірка: $\vec{PQ}_{t_0}$ перпендикулярний до напрямного вектора або до дотичної.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Квадратична функція відстані:</b> для прямих $d(t)^2$ — парабола відносно $t$ з вітками вгору. Її вершина і є мінімумом, навіть похідна не потрібна.</p>
+            <p class="b-note"><b>Рухомі об’єкти:</b> якщо обидві точки залежать від часу, $d(t)$ — відстань у момент $t$. Мінімум показує, наскільки близько вони зійдуться і коли.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НАЙБЛИЖЧА ТОЧКА</div>
+        <p class="b-help" style="margin:0 0 12px">Угорі крива й точка $P$, унизу функція відстані $d(x)$. Пересувай $Q$ повзунком, перетягни $P$ в інше місце й зміни криву. Зеленою штриховою лінією показано найкоротший відрізок.</p>
+        <div data-widget="abstandmin"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТОЧКА Й ПРЯМА В ПРОСТОРІ</div>
+            <div class="b-text"><p>Яка відстань від $P(1; 2; 3)$ до прямої $g\colon \vec x = t \cdot (1;\ 1;\ 1)$?</p></div>
+            <div class="b-sol"><p>$d(t)^2 = (t - 1)^2 + (t - 2)^2 + (t - 3)^2 = 3t^2 - 12t + 14$, вершина при $t = 2$: $d^2 = 2$.</p>
+                <p><span class="b-res">$d = \sqrt2$</span>, основа перпендикуляра $F(2; 2; 2)$. Перевірка: $\vec{PF} = (1;\ 0;\ -1)$, $\circ\,(1;\ 1;\ 1) = 0$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ТОЧКА Й ПАРАБОЛА</div>
+            <div class="b-text"><p>Які точки параболи $y = x^2$ найближчі до $P(0; 2)$?</p></div>
+            <div class="b-sol"><p>$d(x)^2 = x^2 + (x^2 - 2)^2 = x^4 - 3x^2 + 4$, похідна $4x^3 - 6x = 0$: $x = 0$ або $x^2 = 1{,}5$.</p>
+                <p>$d(0)^2 = 4$, $d(\pm\sqrt{1{,}5})^2 = 1{,}75$: <span class="b-res">$(\pm\sqrt{1{,}5}; 1{,}5)$ з $d \approx 1{,}32$</span>. Вершина — точка локального максимуму $d$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Яка відстань від початку координат до прямої $y = 2x + 1$? Запиши також основу перпендикуляра.</p></div>
+            <div class="b-sol"><p>$d(x)^2 = x^2 + (2x + 1)^2 = 5x^2 + 4x + 1$, вершина при $x = -0{,}4$: $F(-0{,}4; 0{,}2)$, $d = \tfrac{1}{\sqrt5} \approx 0{,}45$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Яка відстань а) від $P(3; 0; 0)$ до осі $y$, б) від $Q(2; 3; 1)$ до осі $x$?</p></div>
+            <div class="b-sol"><p>а) $3$ &nbsp; б) основа перпендикуляра $(2; 0; 0)$, $d = \sqrt{9 + 1} = \sqrt{10} \approx 3{,}16$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Дві точки рухаються: $A_t(t; 0; 0)$ і $B_t(0; 6 - t; 0)$. Коли й наскільки близько вони зійдуться?</p></div>
+            <div class="b-sol"><p>$d(t)^2 = t^2 + (6 - t)^2$, мінімум при $t = 3$: $d = \sqrt{18} = 3\sqrt2 \approx 4{,}24$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Корабель вирушає з $(0; 0)$ і щогодини зміщується на $(3;\ 4)$ км. Коли він найближче до маяка $L(10; 0)$ і наскільки близько?</p></div>
+            <div class="b-sol"><p>$d(t)^2 = (3t - 10)^2 + (4t)^2 = 25t^2 - 60t + 100$, вершина при $t = 1{,}2$: через $72$ хв, $d = \sqrt{64} = 8$ км.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Яка точка графіка $f(x) = \sqrt{x}$ найближча до $(2{,}5; 0)$? Покажи, що там відрізок, який сполучає точки, перпендикулярний до дотичної.</p></div>
+            <div class="b-sol"><p>$d(x)^2 = (x - 2{,}5)^2 + x = x^2 - 4x + 6{,}25$, мінімум при $x = 2$: $(2; \sqrt2)$, $d = 1{,}5$. Кутовий коефіцієнт дотичної $\tfrac{1}{2\sqrt2}$, відрізка $\tfrac{\sqrt2}{-0{,}5} = -2\sqrt2$; добуток $-1$ ✔</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,41" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">Відстань від $(1; 2; 3)$ до прямої $t \cdot (1;\ 1;\ 1)$ з точністю до сотих?</p><div class="b-sol"><p>$\sqrt2$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="км"><p class="b-q-text">Наскільки близько корабель із вправи 4 підійде до маяка?</p><div class="b-sol"><p>$d^2 = 64$</p></div></div>
+        <div class="b-q" data-ans="1,5" data-ph="d ="><p class="b-q-text">Найменша відстань від $(2{,}5; 0)$ до графіка $\sqrt{x}$?</p><div class="b-sol"><p>$d^2 = 2{,}25$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Симетрії" data-toc-k="2" data-toc-short="2 Симетрія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Симетрія точок відносно площин</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Твоє відображення в дзеркалі стоїть так само далеко за дзеркалом, як ти перед ним, а пряма, що сполучає тебе з відображенням, перпендикулярна до дзеркала.
+                Саме так будують точку, симетричну точці $P$ відносно площини $E$: основа перпендикуляра $F$ — <b>середина</b> відрізка між $P$ і його образом $P'$.</p></div></div>
+            <div class="b-text"><p>Отже, як у розділі 8.3, знаходять основу перпендикуляра за допомогою перпендикулярної прямої й проходять шлях від $P$ до $F$ двічі. Для параметра перпендикуляра це означає:
+                $F$ відповідає $t_0$, а $P'$ — $2t_0$. Промінь світла дзеркало відбиває так, що складова його напрямку, перпендикулярна до дзеркала, змінює знак.
+                А хто шукає найкоротший шлях від $A$ через площину до $B$, будує точку, симетричну $A$: прямий відрізок від $A'$ до $B$ показує шлях.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · СИМЕТРІЯ ВІДНОСНО ПЛОЩИНИ</div>
+                <div class="b-text">
+                    <p>1. Перетни перпендикулярну пряму $\vec x = \vec p + t \cdot \vec n$ з $E$: параметр $t_0$, основа перпендикуляра $F$.</p>
+                    <p>2. <b>Симетрична точка:</b> $\vec{OP'} = \vec{OP} + 2\,\vec{PF} = \vec p + 2t_0 \cdot \vec n$. Перевірка: $F$ — середина відрізка $PP'$.</p>
+                    <p><b>Відносно точки $Z$:</b> $\vec{OP'} = 2\,\vec{OZ} - \vec{OP}$ · <b>Площина симетрії</b> точок $A$ і $B$: вектор нормалі $\vec{AB}$, проходить через середину $AB$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Координатні площини:</b> відносно $z = 0$ змінює знак лише $z$: $(x; y; z) \to (x; y; -z)$. Відносно $x = y$ координати $x$ і $y$ міняються місцями.</p>
+            <p class="b-note"><b>Двічі відобразити</b> відносно тієї самої площини — означає повернутися у вихідну точку. Точки площини залишаються на місці.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПЕРПЕНДИКУЛЯР І СИМЕТРИЧНА ТОЧКА</div>
+        <p class="b-help" style="margin:0 0 12px">Увімкни симетричну точку $P'$. Змінюй точку й площину: $F$ завжди залишається серединою між $P$ і $P'$.</p>
+        <div data-widget="lot3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · СИМЕТРИЧНА ТОЧКА</div>
+            <div class="b-text"><p>Побудуй точку, симетричну $P(3; 4; 5)$ відносно площини $E\colon x + y + z = 3$.</p></div>
+            <div class="b-sol"><p>Перпендикуляр $(3 + t; 4 + t; 5 + t)$: $12 + 3t = 3$, $t_0 = -3$, отже, $F(0; 1; 2)$.</p>
+                <p>$P' = P + 2t_0 \cdot \vec n$: <span class="b-res">$P'(-3; -2; -1)$</span>. Перевірка: середина $P$ і $P'$ — це $(0; 1; 2) = F$ ✔</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · НАЙКОРОТШИЙ ШЛЯХ ЧЕРЕЗ ПЛОЩИНУ</div>
+            <div class="b-text"><p>Промінь світла має потрапити з $A(0; 0; 1)$ через дзеркало в площині $z = 0$ до $B(4; 0; 3)$. Де він падає на дзеркало і яка довжина його шляху?</p></div>
+            <div class="b-sol"><p>Симетрична точка $A'(0; 0; -1)$. Кожен шлях через дзеркало такий самий завдовжки, як шлях від $A'$ до $B$; найкоротший — відрізок.</p>
+                <p>$A'B\colon (0;\ 0;\ -1) + s(4;\ 0;\ 4)$ перетинає $z = 0$ при $s = \tfrac14$: <span class="b-res">$(1; 0; 0)$, шлях $|\vec{A'B}| = 4\sqrt2 \approx 5{,}66$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Побудуй точку, симетричну $P(1; 2; 3)$, а) відносно площини $z = 0$ &nbsp; б) відносно площини $x = 0$ &nbsp; в) відносно початку координат &nbsp; г) відносно точки $Z(2; 2; 2)$.</p></div>
+            <div class="b-sol"><p>а) $(1; 2; -3)$ &nbsp; б) $(-1; 2; 3)$ &nbsp; в) $(-1; -2; -3)$ &nbsp; г) $(3; 2; 1)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Побудуй точку, симетричну початку координат відносно площини $2x + y + 2z = 9$.</p></div>
+            <div class="b-sol"><p>Перпендикуляр $t \cdot (2;\ 1;\ 2)$: $9t = 9$, $t_0 = 1$, $F(2; 1; 2)$, $P'(4; 2; 4)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Відносно якої площини треба відобразити $A(1; 2; 3)$, щоб отримати $B(3; 4; 1)$?</p></div>
+            <div class="b-sol"><p>Вектор нормалі $\vec{AB} = (2;\ 2;\ -2)$, коротше $(1;\ 1;\ -1)$, середина $(2; 3; 2)$: $x + y - z = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Промінь світла в напрямку $(1;\ 0;\ 0)$ падає на дзеркало в площині $x + y = 2$. У якому напрямку він рухатиметься далі?</p></div>
+            <div class="b-hint"><p>Від напрямного вектора $\vec v$ відніми подвоєну складову в напрямку одиничного вектора нормалі $\vec n_0$: $\vec v' = \vec v - 2(\vec v \circ \vec n_0)\,\vec n_0$.</p></div>
+            <div class="b-sol"><p>$\vec n_0 = \tfrac{1}{\sqrt2}(1;\ 1;\ 0)$, $\vec v \circ \vec n_0 = \tfrac{1}{\sqrt2}$: $\vec v' = (1;\ 0;\ 0) - (1;\ 1;\ 0) = (0;\ -1;\ 0)$. Промінь повертає на $90^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Більярдна куля лежить у точці $A(1; 2)$ і має, відбившись від борту $y = 0$, влучити в кулю в точці $B(5; 3)$. У якому місці вона має вдаритися об борт і яка довжина її шляху?</p></div>
+            <div class="b-sol"><p>$A'(1; -2)$, відрізок $A'B$ перетинає $y = 0$ у точці $(2{,}6; 0)$. Шлях $|\vec{A'B}| = \sqrt{16 + 25} = \sqrt{41} \approx 6{,}40$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">Точку $P(3; 4; 5)$ відображають симетрично відносно $x + y + z = 3$. Яка координата $x$ точки $P'$?</p><div class="b-sol"><p>$3 + 2 \cdot (-3)$</p></div></div>
+        <div class="b-q" data-ans="5,66" data-tol="0.01" data-ph="Довжина"><p class="b-q-text">Довжина найкоротшого шляху світла з прикладу 4 з точністю до сотих?</p><div class="b-sol"><p>$4\sqrt2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">У симетрії відносно площини основа перпендикуляра $F$ …</p><div class="b-mc"><button>середина відрізка між $P$ і $P'$.</button><button>збігається з $P'$.</button><button>початок координат.</button></div><div class="b-sol"><p>$\vec{OP'} = \vec{OP} + 2\vec{PF}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Екстремальні кути" data-toc-k="3" data-toc-short="3 Кути">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Екстремальні кути: звідки видно найбільше?</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Картина має висоту $2$ м, її нижній край висить на $1$ м вище від рівня твоїх очей. Якщо стати просто перед нею, ти бачиш її круто знизу, якщо стати далеко — вона здається маленькою.
+                Десь посередині вона видна під <b>найбільшим кутом огляду</b>. Те саме запитання виникає під час удару по воротах з краю поля і для камери біля гоночної траси.</p></div></div>
+            <div class="b-text"><p>Якщо стояти на відстані $x$ від стіни, верхній край видно під кутом $\beta$, де $\tan\beta = \tfrac{a + h}{x}$, а нижній — під кутом $\alpha$, де $\tan\alpha = \tfrac ax$.
+                Кут огляду $\varphi = \beta - \alpha$. Оскільки тангенс на $(0^\circ;\ 90^\circ)$ зростає, $\varphi$ найбільший саме там, де найбільший $\tan\varphi$. За формулою тангенса різниці
+                $\tan(\beta - \alpha) = \tfrac{\tan\beta - \tan\alpha}{1 + \tan\beta \tan\alpha}$ отримуємо дробово-раціональну функцію, максимум якої знаходять за допомогою похідної.
+                У просторі кут обчислюють через скалярний добуток, а екстремум шукають за допомогою CAS.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НАЙБІЛЬШИЙ КУТ ОГЛЯДУ</div>
+                <div class="b-text">
+                    <p>Відрізок довжиною $h$, що починається на висоті $a$ над рівнем очей: $\tan\varphi(x) = \dfrac{h\,x}{x^2 + a(a + h)}$.</p>
+                    <p>$\big(\tan\varphi\big)'(x) = \dfrac{h\,\big(a(a + h) - x^2\big)}{\big(x^2 + a(a + h)\big)^2} = 0$ дає найкращу відстань $x = \sqrt{a\,(a + h)}$ — середнє геометричне висот.</p>
+                    <p>Загалом: записати <b>кут</b> як функцію параметра (через тангенс або скалярний добуток), потім знайти екстремум, як у пункті 1, і перевірити значення на кінцях.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Регіомонтан</b> 1471 року в листі до ерфуртського професора Крістіана Родера запитав, з якої точки на землі вертикально підвішений стрижень видно найбільшим. Це вважають першою задачею на екстремум з часів античності. Джерело: Mathematical Association of America, Convergence; MacTutor, „Regiomontanus“.</p>
+            <p class="b-note"><b>Геометрично:</b> найкраще місце — це точка, у якій коло, що проходить через обидва кінці відрізка, дотикається до землі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · КУТ ОГЛЯДУ ЯК ФУНКЦІЯ ВІДСТАНІ</div>
+        <p class="b-help" style="margin:0 0 12px">Картина з $h = 2$ м, нижній край на $a = 1$ м вище від рівня очей: кут огляду $\varphi$ у градусах залежно від відстані $x$ у м. Максимум — при $x = \sqrt3 \approx 1{,}73$ м, $\varphi = 30^\circ$.</p>
+        <div data-widget="graph" data-fns='["(atan(3/x)-atan(1/x))*180/PI"]' data-labels='["φ"]' data-lat="[5.5]" data-x="-0.4,8" data-y="-3,36" data-pts="[[1.732,30]]" data-xl="x" data-yl="φ" data-h="240" data-aria="Кут огляду в градусах залежно від відстані до стіни: швидко зростає до 30 градусів при 1,73 метра, а потім повільно спадає"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · КАРТИНА</div>
+            <div class="b-text"><p>$a = 1$, $h = 2$. Знайди найкращу відстань і найбільший кут огляду.</p></div>
+            <div class="b-sol"><p>$\tan\varphi = \dfrac{2x}{x^2 + 3}$, похідна дорівнює нулю при $x^2 = 3$: $x = \sqrt3 \approx 1{,}73$ м. Знак змінюється з $+$ на $-$: максимум.</p>
+                <p>$\tan\varphi = \tfrac{2\sqrt3}{6} = \tfrac{1}{\sqrt3}$: <span class="b-res">$\varphi = 30^\circ$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · СТАТУЯ НА П’ЄДЕСТАЛІ</div>
+            <div class="b-text"><p>Статуя заввишки $3$ м стоїть на п’єдесталі заввишки $4$ м, очі — на висоті $1{,}6$ м. Де найкраще стати?</p></div>
+            <div class="b-sol"><p>$a = 4 - 1{,}6 = 2{,}4$, $h = 3$: $x = \sqrt{2{,}4 \cdot 5{,}4} = \sqrt{12{,}96} = 3{,}6$ м.</p>
+                <p><span class="b-res">$3{,}6$ м перед п’єдесталом</span>, кут огляду $\arctan\tfrac{5{,}4}{3{,}6} - \arctan\tfrac{2{,}4}{3{,}6} \approx 56{,}3^\circ - 33{,}7^\circ = 22{,}6^\circ$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Інформаційне табло має висоту $1$ м, його нижній край висить на $3$ м вище від рівня очей. Знайди найкращу відстань.</p></div>
+            <div class="b-sol"><p>$x = \sqrt{3 \cdot 4} = \sqrt{12} \approx 3{,}46$ м</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Виведи формулу $\tan\varphi(x) = \tfrac{h x}{x^2 + a(a + h)}$ за формулою тангенса різниці й підтверди похідну з рамки «Запам’ятай» за правилом для частки.</p></div>
+            <div class="b-sol"><p>$\tfrac{\frac{a + h}{x} - \frac ax}{1 + \frac{a(a + h)}{x^2}} = \tfrac{h/x}{(x^2 + a(a + h))/x^2} = \tfrac{hx}{x^2 + a(a + h)}$. Правило для частки: $\tfrac{h(x^2 + a(a + h)) - hx \cdot 2x}{(\ldots)^2} = \tfrac{h(a(a + h) - x^2)}{(\ldots)^2}$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Регбі:</b> після спроби гравець може відійти назад по лінії, перпендикулярній до лінії воріт. Лінія проходить на $15$ м убік від середини воріт, стійки стоять на відстані $5{,}6$ м одна від одної. З якої відстані він бачить ворота під найбільшим кутом?</p></div>
+            <div class="b-sol"><p>Стійки лежать на $15 - 2{,}8 = 12{,}2$ м і $17{,}8$ м убік: $a = 12{,}2$, $a + h = 17{,}8$. $x = \sqrt{12{,}2 \cdot 17{,}8} \approx 14{,}7$ м, кут приблизно $10{,}8^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Камера рухається по осі $x$: $P(t; 0; 0)$. Під яким кутом $\varphi(t)$ вона бачить відрізок від $A(0; 2; 1)$ до $B(0; 2; 5)$? При якому $t$ цей кут найбільший?</p></div>
+            <div class="b-hint"><p>$\cos\varphi = \tfrac{\vec{PA} \circ \vec{PB}}{|\vec{PA}| \cdot |\vec{PB}|}$. Кут найбільший там, де $\cos^2\varphi$ найменший. Познач $u = t^2$.</p></div>
+            <div class="b-sol"><p>$\cos^2\varphi = \tfrac{(t^2 + 9)^2}{(t^2 + 5)(t^2 + 29)}$. З $u = t^2$ і правилом для частки (або CAS): мінімум при $u = 1$, тобто <span class="b-res">$t = \pm 1$</span>, $\cos^2\varphi = \tfrac59$, $\varphi \approx 41{,}8^\circ$. При $t = 0$ маємо $41{,}6^\circ$: максимум пологий.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3,6" data-ph="x ="><p class="b-q-text">Найкраща відстань перед статуєю з прикладу 6 у м?</p><div class="b-sol"><p>$\sqrt{2{,}4 \cdot 5{,}4}$</p></div></div>
+        <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="x ≈"><p class="b-q-text">Найкраща відстань для $a = 3$, $h = 1$? Два знаки після коми.</p><div class="b-sol"><p>$\sqrt{12}$</p></div></div>
+        <div class="b-q" data-ans="30" data-ph="φ у °"><p class="b-q-text">Найбільший кут огляду для $a = 1$, $h = 2$ у градусах?</p><div class="b-sol"><p>$\tan\varphi = \tfrac{1}{\sqrt3}$</p></div></div>
+    </div>
+</section>
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Побудуй точку, симетричну $P(1; 3; 5)$ відносно площини $x = y$.</p></div>
+            <div class="b-sol"><p>Поміняти місцями $x$ і $y$: $(3; 1; 5)$. Основа перпендикуляра $(2; 2; 5)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 8.3:</b> відстань від початку координат до $2x + y + 2z = 9$ дорівнює $3$. Яка відстань від нього до його образу? Перевір за вправою 7.</p></div>
+            <div class="b-sol"><p>Подвоєна відстань: $6$. $|(4;\ 2;\ 4)| = \sqrt{36} = 6$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Побудуй пряму, симетричну прямій $g\colon \vec x = (0;\ 0;\ 2) + t(1;\ 0;\ 1)$ відносно площини $z = 0$.</p></div>
+            <div class="b-sol"><p>Відобразимо дві точки: $(0; 0; 2) \to (0; 0; -2)$ і $(1; 0; 3) \to (1; 0; -3)$: $g'\colon \vec x = (0;\ 0;\ -2) + t(1;\ 0;\ -1)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Яка відстань від $P(4; 0; 0)$ до прямої, що проходить через $O$ і має напрямний вектор $(1;\ 1;\ 0)$? Побудуй точку, симетричну $P$ відносно цієї прямої.</p></div>
+            <div class="b-sol"><p>$d(t)^2 = (t - 4)^2 + t^2$, мінімум при $t = 2$: $F(2; 2; 0)$, $d = 2\sqrt2$. Симетрична точка $2F - P = (0; 4; 0)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: світло вибирає найкоротший шлях" data-toc-k="Е" data-toc-short="Герон">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Світло вибирає найкоротший шлях</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Чому для дзеркала «кут падіння дорівнює куту відбиття»? Герон Александрійський дав відповідь ще в I столітті — її можна перевірити обчисленням у прикладі 4:
+                у своїй <i>Катоптриці</i>, книжці про дзеркала, він показав, що закон відбиття випливає з одного-єдиного припущення. Шлях світла від предмета через дзеркало
+                до ока є <b>якомога коротшим</b>. Дзеркальний прийом одразу робить це очевидним: найкоротший шлях від $A'$ до $B$ — пряма, і на ній обидва кути рівні.</p>
+            <p>Понад 1500 років по тому П’єр Ферма узагальнив цю ідею. У листі від 1 січня 1662 року він припустив, що світло вибирає шлях <b>найменшого часу</b>.
+                Так він пояснив і заломлення світла під час переходу з повітря у воду. Цей принцип Ферма й досі належить до основ оптики.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Вікіпедія (англійською), стаття „Fermat's principle“; про час життя Герона й «Катоптрику»: MacTutor History of Mathematics, біографія „Heron of Alexandria“.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ФУНКЦІЯ ВІДСТАНІ</h4><p>мінімізувати $d(t)^2$, корінь — лише наприкінці</p></div>
+        <div><p>$P(1; 2; 3)$, $g\colon t(1;\ 1;\ 1)$: $d = \sqrt2$</p></div></div>
+    <div class="b-rueck"><div><h4>ТОЧКА Й КРИВА</h4><p>$d(x)^2 = (x - x_P)^2 + (f(x) - y_P)^2$</p></div>
+        <div><p>$P(0; 2)$, $y = x^2$: $d \approx 1{,}32$</p></div></div>
+    <div class="b-rueck"><div><h4>ПЕРПЕНДИКУЛЯР</h4><p>У точці мінімуму $PQ$ перпендикулярний до прямої або дотичної.</p></div>
+        <div><p>$\sqrt{x}$ і $(2{,}5; 0)$: кутові коефіцієнти $\tfrac{1}{2\sqrt2}$ і $-2\sqrt2$</p></div></div>
+    <div class="b-rueck"><div><h4>СИМЕТРІЯ</h4><p>$\vec{OP'} = \vec p + 2t_0 \vec n$, $F$ — середина</p></div>
+        <div><p>$(3; 4; 5)$ відносно $x + y + z = 3$: $(-3; -2; -1)$</p></div></div>
+    <div class="b-rueck"><div><h4>НАЙКОРОТШИЙ ШЛЯХ</h4><p>відобразити $A$, відрізок $A'B$</p></div>
+        <div><p>через $z = 0$: шлях $4\sqrt2$, точка $(1; 0; 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>НАЙБІЛЬШИЙ КУТ ОГЛЯДУ</h4><p>Максимізувати $\tan\varphi = \tfrac{hx}{x^2 + a(a + h)}$</p></div>
+        <div><p>найкраща відстань $x = \sqrt{a(a + h)}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="3" data-ph="t ="><p class="b-q-text">Коли $A_t(t; 0; 0)$ і $B_t(0; 6 - t; 0)$ найближчі одна до одної?</p><div class="b-sol"><p>Вершина параболи $2t^2 - 12t + 36$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="z ="><p class="b-q-text">$O$ відображено симетрично відносно $2x + y + 2z = 9$: координата $z$ образу?</p><div class="b-sol"><p>$P'(4; 2; 4)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Чому мінімізують $d^2$, а не $d$?</p><div class="b-mc"><button>$d^2$ завжди менше.</button><button>Та сама точка мінімуму, але легше диференціювати.</button><button>Бо $d$ може бути від’ємним.</button></div><div class="b-sol"><p>Корінь строго монотонний.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="1,32" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">Найменша відстань від $P(0; 2)$ до параболи $y = x^2$?</p><div class="b-sol"><p>$\sqrt{1{,}75}$</p></div></div>
+            <div class="b-q" data-ans="2,6" data-ph="x ="><p class="b-q-text">Більярд із вправи 10: за якого $x$ куля вдаряється об борт?</p><div class="b-sol"><p>Перетнути відрізок $A'B$ з $y = 0$</p></div></div>
+            <div class="b-q" data-ans="2,83" data-tol="0.01" data-ph="d ≈"><p class="b-q-text">Відстань від $(4; 0; 0)$ до прямої $t(1;\ 1;\ 0)$?</p><div class="b-sol"><p>$2\sqrt2$</p></div></div>
+            <div class="b-q" data-ans="14,7" data-tol="0.05" data-ph="x ≈"><p class="b-q-text">Регбі: стійки на $12{,}2$ м і $17{,}8$ м убік. Найкраща відстань у м, один знак після коми?</p><div class="b-sol"><p>$\sqrt{12{,}2 \cdot 17{,}8}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-extremale-abstaende.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЕКСТРЕМАЛЬНІ ВІДСТАНІ</span><span class="b-lab-what">Найменші й найбільші відстані та кути</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-spiegelung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СИМЕТРІЯ</span><span class="b-lab-what">Точка відносно площини, найкоротші шляхи</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 12 клас, поглиблений курс · тематичний блок 9 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-uk/vektoren.js"></script>
+</body>
+</html>
