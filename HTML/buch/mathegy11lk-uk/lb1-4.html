@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 LK · Розділ 1.4 · Дослідження функцій | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Монотонність, екстремуми, опуклість і точки перегину, симетрія, полюси, похилі асимптоти. Розділ 1.4 інтерактивного підручника Математика · Gymnasium 11 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.4 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.4 · ТЕМАТИЧНИЙ БЛОК 1 · ЛИСТОПАД</p>
+            <h1>Дослідження функцій</h1>
+            <p class="b-hero-lead">За першою й другою похідною ти читаєш графік функції, не будуючи його: де він зростає і спадає, де має
+                точки максимуму й мінімуму, як він опуклий і де змінює опуклість. У поглибленому курсі ти чітко розрізняєш <b>необхідні</b> й
+                <b>достатні</b> умови, знаходиш також <b>найбільші й найменші</b> значення на кінцях проміжку й досліджуєш дробово-раціональні функції з полюсами та <b>похилими асимптотами</b>.</p>
+            <div class="b-chips"><span class="b-chip">14 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">3 СТОРІНКИ ВПРАВ</span><span class="b-chip">ДОСЛІДЖЕННЯ ФУНКЦІЇ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-3*x^2+4","-3*x+5"]' data-labels='["f","дотична в точці перегину"]' data-lat="[3.05,-0.7]" data-x="-1.6,3.4" data-y="-1.2,5.8" data-pts="[[0,4],[2,0],[1,2],[-1,0]]" data-h="240" data-aria="Графік функції третього степеня з точками максимуму, мінімуму, перегину й дотичною в точці перегину"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>обґрунтовувати <b>монотонність</b> за допомогою першої похідної й записувати проміжки у вигляді інтервалів або множин</li>
+                <li>знаходити локальні екстремуми й <b>найбільше та найменше значення</b>, зокрема на кінцях проміжку, і розрізняти необхідні й достатні умови</li>
+                <li>досліджувати <b>опуклість</b>, точки перегину, нулі й симетрію та доводити симетрію</li>
+                <li>знаходити полюси, «дірки» й <b>асимптоти</b> дробово-раціональних функцій, похилі асимптоти — діленням многочленів</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="-2" data-ph="f'(1) ="><p class="b-q-text">$f(x) = x^2 - 4x$. Чому дорівнює $f'(1)$?</p><div class="b-sol"><p>$f'(x) = 2x - 4$, отже, $f'(1) = -2$ (розділ 1.3)</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Похідна на деякому проміжку всюди додатна. Що робить там графік?</p><div class="b-mc"><button>Він зростає.</button><button>Він спадає.</button><button>Він горизонтальний.</button></div><div class="b-sol"><p>Дотичні мають додатний кутовий коефіцієнт: графік зростає.</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Розв’яжи $3x^2 - 12 = 0$. Запиши додатний корінь.</p><div class="b-sol"><p>$x^2 = 4$, отже, $x = \pm 2$.</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">З чим збігається $\tfrac{x^2 - 1}{x - 1}$ для $x \neq 1$?</p><div class="b-mc"><button>$x + 1$</button><button>$x - 1$</button><button>$x$</button></div><div class="b-sol"><p>$x^2 - 1 = (x - 1)(x + 1)$, потім скоротити.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">НАЙВИЩА ТОЧКА, АЛЕ ДЕ?</div>
+            <div class="b-text"><p>Побудуйте в CAS графік $f(x) = x^3 - 3x$ для $-2 \le x \le 3$.</p>
+                <ul><li>Де графік має горизонтальну дотичну? Чи там найвища точка зображення?</li><li>Що зміниться, якщо розглядати лише $-2 \le x \le 1{,}5$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДЕ КРИВА ПЕРЕХИЛЯЄТЬСЯ?</div>
+            <div class="b-text"><p>Ви їдете на велосипеді S-подібним поворотом. Спочатку кермуєте ліворуч, потім праворуч.</p>
+                <ul><li>У якому місці кермо на мить стоїть прямо?</li><li>Як це пов’язано зі зміною кутового коефіцієнта, тобто з $f''$?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">МАЙЖЕ ПРЯМА</div>
+            <div class="b-text"><p>$f(x) = \tfrac{x^2 + 1}{x}$.</p>
+                <ul><li>Обчисліть $f(10)$, $f(100)$ і $f(1000)$. До якої прямої дедалі ближче підходить графік?</li><li>Запишіть $f(x)$ як суму двох дробів. Чому це не випадково? Що відбувається при $x = 0$?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Монотонність і екстремуми" data-toc-k="1" data-toc-short="1 Екстремуми">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Монотонність і екстремуми</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Графік $f(x) = x^3 - 3x$ має при $x = -1$ горизонтальну дотичну й там точку максимуму з $f(-1) = 2$. У її <b>околі</b> це найвища точка.
+                Але на всьому проміжку $[-2;\, 3]$ правий кінець з $f(3) = 18$ значно вищий. Отже, треба розрізняти <b>локальні</b> екстремуми й <b>найбільше та найменше значення</b> на проміжку, а на кінці
+                проміжку дотична зовсім не мусить бути горизонтальною.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МОНОТОННІСТЬ І ЕКСТРЕМУМИ</div>
+                <div class="b-text">
+                    <p><b>Ознака монотонності:</b> якщо $f'(x) > 0$ для всіх $x$ проміжку $I$, то $f$ на $I$ <b>строго зростає</b>. Якщо $f'(x) < 0$, то $f$ <b>строго спадає</b>.</p>
+                    <p><b>Необхідна умова:</b> якщо диференційовна функція $f$ має у внутрішній точці $x_E$ локальний екстремум, то $f'(x_E) = 0$.</p>
+                    <p><b>Достатні умови:</b> $f'(x_E) = 0$ і $f'$ у точці $x_E$ змінює знак: з $+$ на $-$ — точка максимуму, з $-$ на $+$ — точка мінімуму.
+                        Або: $f'(x_E) = 0$ і $f''(x_E) < 0$ — точка максимуму; $f''(x_E) > 0$ — точка мінімуму.</p>
+                    <p><b>Найбільше й найменше значення</b> на $[a;\, b]$ (нім. «globale Extrema»): порівняй значення функції в усіх точках локального екстремуму <b>і на кінцях</b> $a$ та $b$. На $\mathbb{R}$ замість кінців досліджуй поведінку при $x \to \pm\infty$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Чому необхідна?</b> У точці максимуму $f(x_E + h) - f(x_E) \le 0$. Тому різницеве відношення для $h > 0$ дорівнює $\le 0$, а для $h < 0$ — $\ge 0$. Обидві границі дорівнюють $f'(x_E)$, отже, $f'(x_E) = 0$.</p>
+            <p class="b-note"><b>Не достатня:</b> $f(x) = x^3$ має $f'(0) = 0$, але не має екстремуму, бо $f'$ не змінює знак. Це <b>сідлова точка</b>.</p>
+            <p class="b-note"><b>Позначення:</b> $(-\infty;\, 1]$ — те саме, що $\{x \in \mathbb{R} \,|\, x \le 1\}$. Кругла дужка означає, що кінець проміжку до нього не належить.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЛОКАЛЬНИЙ ЧИ НАЙБІЛЬШИЙ?</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й зсувай кінці проміжку. Таблиця порівнює всіх кандидатів: точки локального екстремуму й обидва кінці.</p>
+        <div data-widget="randextrema"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ЛОКАЛЬНІ ЕКСТРЕМУМИ Й НАЙБІЛЬШЕ ЗНАЧЕННЯ</div>
+            <div class="b-text"><p>Знайди локальні екстремуми, найбільше й найменше значення функції $f(x) = x^3 - 3x$ на проміжку $[-2;\, 3]$ і вкажи проміжки монотонності.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$ має нулі −1 і 1. З $f''(x) = 6x$: $f''(-1) = -6 < 0$, отже, точка максимуму $H(-1; 2)$; $f''(1) = 6 > 0$, отже, точка мінімуму $T(1; -2)$ (літери H і T — від нім. Hochpunkt і Tiefpunkt).</p>
+                <p>$f$ зростає на $[-2;\, -1]$, спадає на $[-1;\, 1]$ і зростає на $[1;\, 3]$.</p>
+                <p>Кінці: $f(-2) = -2$, $f(3) = 18$. <span class="b-res">Найбільше значення 18 при $x = 3$, найменше значення −2 при $x = -2$ і $x = 1$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · МОНОТОННІСТЬ З ПОКАЗНИКОВОЮ ФУНКЦІЄЮ</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = x \cdot e^{-x}$ на монотонність і знайди її найбільше та найменше значення на $\mathbb{R}$.</p></div>
+            <div class="b-sol"><p>Правила для добутку й складеної функції: $f'(x) = e^{-x} - x e^{-x} = (1 - x)\,e^{-x}$. Оскільки $e^{-x} > 0$, знак $f'$ збігається зі знаком $1 - x$.</p>
+                <p>$f$ строго зростає на $(-\infty;\, 1]$ і строго спадає на $[1;\, +\infty)$. Зміна знака з $+$ на $-$: точка максимуму $H\left(1; \tfrac1e\right)$.</p>
+                <p><span class="b-res">$\tfrac1e \approx 0{,}368$ — найбільше значення.</span> Найменшого значення немає, бо $f(x) \to -\infty$ при $x \to -\infty$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Вкажи проміжки монотонності й точки екстремуму функції $f(x) = x^3 - 12x$, використовуючи запис проміжків.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12 = 0$ при $x = \pm 2$. $f$ зростає на $(-\infty;\, -2]$, спадає на $[-2;\, 2]$, зростає на $[2;\, +\infty)$. $H(-2; 16)$, $T(2; -16)$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Для $f(x) = x^4$ і $g(x) = x^3$ маємо $f'(0) = g'(0) = 0$ і $f''(0) = g''(0) = 0$. Визнач за зміною знака, яка з функцій має в точці 0 екстремум.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x^3$ у точці 0 змінює знак з $-$ на $+$: точка мінімуму $(0; 0)$. $g'(x) = 3x^2 \ge 0$ знак не змінює: екстремуму немає, сідлова точка. Оскільки $f'' = 0$, ознака за $f''$ тут нічого не вирішує.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди найбільше й найменше значення функції $f(x) = x^3 - 3x^2$ на $[-1;\, 4]$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x(x - 2)$: кандидати 0 і 2 всередині, а також кінці. $f(-1) = -4$, $f(0) = 0$, $f(2) = -4$, $f(4) = 16$.
+                Найбільше значення 16 при $x = 4$, найменше значення −4 при $x = -1$ і при $x = 2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Досліди функцію $f(x) = x^2 e^{-x}$ на монотонність, локальні екстремуми, найбільше й найменше значення на $\mathbb{R}$.</p></div>
+            <div class="b-sol"><p>$f'(x) = (2x - x^2)\,e^{-x} = x(2 - x)\,e^{-x}$. $f$ спадає на $(-\infty;\, 0]$, зростає на $[0;\, 2]$, спадає на $[2;\, +\infty)$. $T(0; 0)$, $H(2; 4e^{-2}) \approx (2; 0{,}541)$.
+                Оскільки $f(x) \ge 0$, 0 — найменше значення. Найбільшого значення немає: $f(x) \to \infty$ при $x \to -\infty$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Задано сім’ю функцій $f_a(x) = x^3 - a x$, $a \in \mathbb{R}$. За яких $a$ функція $f_a$ має точки екстремуму? Знайди їх і покажи, що всі точки екстремуму лежать на графіку $y = -2x^3$.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x^2 - a = 0 \iff x^2 = \tfrac a3$. Лише для $a > 0$ є два розв’язки зі зміною знака; для $a = 0$ точка $(0; 0)$ сідлова, для $a < 0$ функція $f_a$ строго зростає.</p>
+                <p>$x_E = \pm\sqrt{a/3}$, $f_a(x_E) = x_E^3 - a x_E$. З $a = 3x_E^2$ маємо $f_a(x_E) = x_E^3 - 3x_E^3 = -2x_E^3$. Це <b>геометричне місце</b> точок екстремуму (нім. «Ortskurve»).</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 27x$. У якій точці лежить точка мінімуму?</p><div class="b-sol"><p>$f'(x) = 3x^2 - 27 = 0$ при $\pm 3$; $f''(3) = 18 > 0$.</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="Значення"><p class="b-q-text">$f(x) = x^2 - 4x$ на $[0;\, 5]$. Чому дорівнює найбільше значення?</p><div class="b-sol"><p>$f(0) = 0$, $f(2) = -4$ (точка мінімуму), $f(5) = 5$: найбільше значення 5 на кінці.</p></div></div>
+        <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = x\,e^{-2x}$ має максимум?</p><div class="b-sol"><p>$f'(x) = (1 - 2x)\,e^{-2x} = 0$ при $x = \tfrac12$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Опуклість, точки перегину й симетрія" data-toc-k="2" data-toc-short="2 Опуклість">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Опуклість, точки перегину й симетрія</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У S-подібному повороті ти спочатку кермуєш ліворуч, потім праворуч. На лівому повороті кутовий коефіцієнт дотичної зростає, $f'$ зростає, отже, $f'' > 0$.
+                На правому повороті він зменшується, $f'' < 0$. Мить, коли кермо стоїть прямо, — це <b>точка перегину</b>: там $f''$ змінює знак, а дотична найкрутіша або найпологіша.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОПУКЛІСТЬ, ТОЧКИ ПЕРЕГИНУ, СИМЕТРІЯ</div>
+                <div class="b-text">
+                    <p><b>Опуклість:</b> якщо $f''(x) > 0$ на $I$, то графік там <b>опуклий униз</b>; якщо $f''(x) < 0$, він <b>опуклий угору</b>.</p>
+                    <p><b>Точка перегину</b> $x_W$: там змінюється напрям опуклості. Необхідно $f''(x_W) = 0$. Достатньо $f''(x_W) = 0$ зі зміною знака $f''$ або $f''(x_W) = 0$ і $f'''(x_W) \neq 0$.
+                        Точку перегину з горизонтальною дотичною називають <b>сідловою точкою</b>. (Літера W — від нім. Wendepunkt.)</p>
+                    <p><b>Симетрія:</b> якщо $f(-x) = f(x)$ для всіх $x$, графік симетричний відносно осі $y$; якщо $f(-x) = -f(x)$, він симетричний відносно початку координат.
+                        Відносно точки $P(a; b)$ він симетричний, якщо $f(a + h) + f(a - h) = 2b$ для всіх $h$.</p>
+                    <p><b>Нулі:</b> винести за дужки, зробити заміну, вгадати один нуль і відокремити його діленням многочленів або скористатися CAS.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Многочлени:</b> лише парні показники — симетрія відносно осі $y$. Лише непарні показники — симетрія відносно початку координат.</p>
+            <p class="b-note"><b>Обережно:</b> $f(x) = x^4$ має $f''(0) = 0$, але не має точки перегину, бо $f''(x) = 12x^2$ не змінює знак.</p>
+            <p class="b-note"><b>Кратність:</b> у нулі кратності 2 графік дотикається до осі $x$, у нулі кратності 1 або 3 — перетинає її.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДОСЛІДЖЕННЯ ФУНКЦІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай коефіцієнти функції третього степеня й увімкни $f'$ і $f''$. Подивися, де нуль має $f'$, а де $f''$.</p>
+        <div data-widget="kurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ПОВНЕ ДОСЛІДЖЕННЯ</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = x^3 - 3x^2 + 4$: симетрія, нулі, екстремуми, точка перегину, опуклість і дотична в точці перегину.</p></div>
+            <div class="b-sol"><p><b>Симетрія:</b> є і парні, і непарні показники, тому немає симетрії ні відносно осі $y$, ні відносно початку координат.</p>
+                <p><b>Нулі:</b> $f(-1) = 0$. Ділення многочленів: $f(x) = (x + 1)(x^2 - 4x + 4) = (x + 1)(x - 2)^2$. Простий нуль −1, нуль кратності 2 у точці 2.</p>
+                <p><b>Екстремуми:</b> $f'(x) = 3x^2 - 6x = 3x(x - 2)$, $f''(x) = 6x - 6$. $f''(0) = -6$: $H(0; 4)$; $f''(2) = 6$: $T(2; 0)$.</p>
+                <p><b>Точка перегину:</b> $f''(x) = 0$ при $x = 1$, $f'''(x) = 6 \neq 0$: $W(1; 2)$. Опукла вгору на $(-\infty;\, 1]$, опукла вниз на $[1;\, +\infty)$.</p>
+                <p><b>Дотична в точці перегину:</b> $f'(1) = -3$, отже, <span class="b-res">$y = -3(x - 1) + 2 = -3x + 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ДОВЕДЕННЯ: СИМЕТРІЯ ВІДНОСНО ТОЧКИ ПЕРЕГИНУ</div>
+            <div class="b-text"><p>Доведи: кожна функція $f(x) = ax^3 + bx^2 + cx + d$ з $a \neq 0$ має рівно одну точку перегину, і її графік симетричний відносно цієї точки.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6ax + 2b = 0$ лише при $x_W = -\tfrac{b}{3a}$, і $f'''(x) = 6a \neq 0$. Отже, точка перегину рівно одна.</p>
+                <p>Для будь-яких $x$ і $h$ за формулами скороченого множення маємо:</p>
+                <p>$f(x + h) + f(x - h)$<br>$= a(2x^3 + 6xh^2) + b(2x^2 + 2h^2) + 2cx + 2d$<br>$= 2f(x) + h^2\,(6ax + 2b) = 2f(x) + h^2 f''(x)$.</p>
+                <p>У точці $x_W$ маємо $f''(x_W) = 0$, отже, <span class="b-res">$f(x_W + h) + f(x_W - h) = 2f(x_W)$</span>: симетрія відносно $W$. У прикладі 3: $f(1 + h) + f(1 - h) = 4$.</p></div>
+        </div>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НУЛІ ТА ЇХНЯ КРАТНІСТЬ</div>
+        <p class="b-help" style="margin:0 0 12px">Тягни нулі й змінюй їхню кратність. Де графік дотикається до осі, а де перетинає її?</p>
+        <div data-widget="ganzrational"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди точку перегину функції $f(x) = x^3 + 3x^2 - 1$ і рівняння дотичної в точці перегину.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x + 6 = 0$ при $x = -1$, $f'''(x) = 6 \neq 0$. $W(-1; 1)$. $f'(-1) = 3 - 6 = -3$: $y = -3(x + 1) + 1 = -3x - 2$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Яку симетрію має графік? Обґрунтуй за допомогою $f(-x)$. а) $x^4 - 3x^2 + 1$ &nbsp; б) $x^3 - 2x$ &nbsp; в) $x^3 + x^2$ &nbsp; г) $x \sin x$ &nbsp; д) $\tfrac{x}{x^2 + 1}$</p></div>
+            <div class="b-sol"><p>а) $f(-x) = f(x)$: симетрія відносно осі $y$ &nbsp; б) $f(-x) = -f(x)$: симетрія відносно початку координат &nbsp; в) $f(-x) = -x^3 + x^2$, ні те, ні інше &nbsp;
+                г) $(-x)\sin(-x) = x \sin x$: симетрія відносно осі $y$ &nbsp; д) $\tfrac{-x}{x^2 + 1} = -f(x)$: симетрія відносно початку координат</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Де графік функції $f(x) = x^4 - 6x^2$ опуклий униз, а де вгору? Вкажи точки перегину.</p></div>
+            <div class="b-sol"><p>$f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1)$. Опуклий угору на $[-1;\, 1]$, опуклий униз на $(-\infty;\, -1]$ і $[1;\, +\infty)$. Точки перегину $(-1; -5)$ і $(1; -5)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди всі нулі функції $f(x) = x^3 - 2x^2 - 5x + 6$ без допоміжних засобів.</p></div>
+            <div class="b-sol"><p>Підбираємо серед дільників 6: $f(1) = 0$. Ділення многочленів: $f(x) = (x - 1)(x^2 - x - 6) = (x - 1)(x - 3)(x + 2)$. Нулі −2, 1 і 3.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$f_a(x) = x^4 + a x^3$, $a \neq 0$. Покажи, що графік має в початку координат сідлову точку й рівно одну іншу точку перегину. На якій кривій лежать ці інші точки перегину?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 4x^3 + 3ax^2$, $f_a''(x) = 12x^2 + 6ax = 6x(2x + a)$. У точці 0 $f_a' = 0$, а $f_a''$ змінює знак (простий нуль): сідлова точка.
+                Друга точка перегину $x_W = -\tfrac a2$. З $a = -2x_W$: $f_a(x_W) = x_W^4 - 2x_W^4 = -x_W^4$. Геометричне місце точок: $y = -x^4$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 6x^2 + 1$. У якій точці лежить точка перегину?</p><div class="b-sol"><p>$f''(x) = 6x - 12 = 0$ при 2.</p></div></div>
+        <div class="b-q" data-ans="-12" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має там дотична в точці перегину?</p><div class="b-sol"><p>$f'(x) = 3x^2 - 12x$, $f'(2) = 12 - 24 = -12$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="Кількість"><p class="b-q-text">Скільки точок перегину має $f(x) = x^4$?</p><div class="b-sol"><p>Жодної: $f''(x) = 12x^2 \ge 0$ ніколи не змінює знак.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Полюси й асимптоти" data-toc-k="3" data-toc-short="3 Асимптоти">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Полюси й асимптоти</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = \tfrac{x^2 + 1}{x} = x + \tfrac1x$. Для великих $|x|$ дріб $\tfrac1x$ стає крихітним, і графік пригортається до прямої $y = x$ — це <b>похила асимптота</b>.
+                При $x = 0$ знаменник дорівнює нулю, а чисельник — ні: значення функції необмежено зростають за модулем, там <b>полюс</b> (нім. «Polstelle»).</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОЛЮСИ Й АСИМПТОТИ</div>
+                <div class="b-text">
+                    <p>Для $f(x) = \tfrac{p(x)}{q(x)}$ з многочленами $p$ і $q$ маємо $D(f) = \{x \in \mathbb{R} \,|\, q(x) \neq 0\}$.</p>
+                    <p><b>Полюс:</b> $q(x_0) = 0$ і $p(x_0) \neq 0$ (після скорочення). Графік має вертикальну асимптоту $x = x_0$. Якщо $x_0$ — нуль знаменника непарної кратності, $f$ там змінює знак, якщо парної — ні.</p>
+                    <p><b>Усувна «дірка»:</b> $p(x_0) = q(x_0) = 0$, і після скорочення $x_0$ уже не є нулем знаменника.</p>
+                    <p><b>Поведінка при $x \to \pm\infty$:</b> степінь чисельника менший за степінь знаменника — асимптота $y = 0$. Степені однакові — $y = \tfrac{a_n}{b_n}$ (частка старших коефіцієнтів).
+                        Степінь чисельника на 1 більший — <b>ділення многочленів</b> $f(x) = kx + b + \tfrac{r(x)}{q(x)}$ дає похилу асимптоту $y = kx + b$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У CAS:</b> ділення многочленів з остачею виконує, наприклад, команда <code>propFrac</code> (TI-Nspire). Скорочення — команда <code>factor</code>.</p>
+            <p class="b-note"><b>Розміщення відносно асимптоти:</b> знак дробу-остачі $\tfrac{r(x)}{q(x)}$ показує, чи лежить графік над асимптотою, чи під нею.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДРОБОВО-РАЦІОНАЛЬНІ ФУНКЦІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери приклад і змінюй нулі чисельника й знаменника. Асимптоти показано штриховими лініями, у прикладі «похила асимптота» — і похилу.</p>
+        <div data-widget="bruchfunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ПОХИЛА АСИМПТОТА</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = \tfrac{x^2 - x - 2}{x - 3}$: область визначення, нулі, полюс, асимптоти й екстремуми.</p></div>
+            <div class="b-sol"><p>$D(f) = \mathbb{R} \setminus \{3\}$. Чисельник $(x - 2)(x + 1)$: нулі −1 і 2. У точці 3 чисельник дорівнює $4 \neq 0$: полюс зі зміною знака, асимптота $x = 3$.</p>
+                <p>Ділення многочленів: $(x^2 - x - 2) : (x - 3) = x + 2$, остача 4, отже, $f(x) = x + 2 + \tfrac{4}{x - 3}$. <span class="b-res">Похила асимптота $y = x + 2$</span>; для $x > 3$ графік лежить над нею, для $x < 3$ — під нею.</p>
+                <p>$f'(x) = 1 - \tfrac{4}{(x - 3)^2} = 0 \iff (x - 3)^2 = 4$: $H(1; 1)$ і $T(5; 9)$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · «ДІРКА» ЧИ ПОЛЮС?</div>
+            <div class="b-text"><p>Досліди функцію $g(x) = \tfrac{x^2 - 1}{x^2 - 3x + 2}$ у нулях знаменника й при $x \to \pm\infty$.</p></div>
+            <div class="b-sol"><p>Розкладаємо на множники: $g(x) = \tfrac{(x - 1)(x + 1)}{(x - 1)(x - 2)}$, $D(g) = \mathbb{R} \setminus \{1;\, 2\}$. Для $x \neq 1$ маємо $g(x) = \tfrac{x + 1}{x - 2}$.</p>
+                <p>При $x = 1$: <span class="b-res">усувна «дірка»</span>, графік має виколоту точку $\left(1; \tfrac{2}{-1}\right) = (1; -2)$. При $x = 2$: полюс зі зміною знака.</p>
+                <p>Степені однакові, старші коефіцієнти 1 і 1: горизонтальна асимптота $y = 1$. Нуль: $x = -1$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$f(x) = \tfrac{x + 1}{x^2 - 4}$. Вкажи $D(f)$, нулі, полюси й асимптоти.</p></div>
+            <div class="b-sol"><p>$D(f) = \mathbb{R} \setminus \{-2;\, 2\}$. Нуль −1. Полюси $\pm 2$, обидва зі зміною знака. Степінь чисельника 1 &lt; степеня знаменника 2: асимптота $y = 0$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Виконай ділення многочленів $(2x^2 + 3x - 1) : (x + 2)$ і вкажи похилу асимптоту функції $f(x) = \tfrac{2x^2 + 3x - 1}{x + 2}$.</p></div>
+            <div class="b-sol"><p>$2x^2 + 3x - 1 = (2x - 1)(x + 2) + 1$, отже, $f(x) = 2x - 1 + \tfrac{1}{x + 2}$. Похила асимптота $y = 2x - 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = \tfrac{x^2 - 9}{x^2 - x - 6}$. Де «дірка», а де полюс? Яким значенням можна закрити «дірку»?</p></div>
+            <div class="b-sol"><p>$f(x) = \tfrac{(x - 3)(x + 3)}{(x - 3)(x + 2)}$. «Дірка» в точці 3, значення $\tfrac{6}{5} = 1{,}2$. Полюс у точці −2 зі зміною знака, асимптота $y = 1$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Покажи, що $f(x) = \tfrac{x + 1}{(x - 1)^2}$ має в точці 1 полюс без зміни знака. Як поводиться $f$ ліворуч і праворуч від нього?</p></div>
+            <div class="b-sol"><p>Нуль знаменника кратності 2, чисельник у точці 1 дорівнює $2 > 0$. Знаменник додатний ліворуч і праворуч: $f(x) \to +\infty$ при $x \to 1$ з обох боків.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Шукаємо функцію $f(x) = x + \tfrac{c}{x - 2}$ з нулем −1. Знайди $c$, запиши $f$ одним дробом і вкажи всі нулі, полюс і асимптоти.</p></div>
+            <div class="b-sol"><p>$f(-1) = -1 + \tfrac{c}{-3} = 0$, отже, $c = -3$. $f(x) = \tfrac{x(x - 2) - 3}{x - 2} = \tfrac{x^2 - 2x - 3}{x - 2} = \tfrac{(x - 3)(x + 1)}{x - 2}$.
+                Нулі −1 і 3, полюс 2 зі зміною знака, асимптоти $x = 2$ і $y = x$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1" data-ph="n ="><p class="b-q-text">$h(x) = \tfrac{x^2 + 1}{x - 1}$ має похилу асимптоту $y = x + n$. Чому дорівнює $n$?</p><div class="b-sol"><p>$x^2 + 1 = (x - 1)(x + 1) + 2$, отже, $h(x) = x + 1 + \tfrac{2}{x - 1}$.</p></div></div>
+        <div class="b-q" data-ans="0,8" data-ph="Значення"><p class="b-q-text">$k(x) = \tfrac{x^2 - 4}{x^2 + x - 6}$. Яким значенням закривають «дірку» в точці 2?</p><div class="b-sol"><p>$\tfrac{(x - 2)(x + 2)}{(x - 2)(x + 3)} = \tfrac{x + 2}{x + 3}$, у точці 2: $\tfrac45 = 0{,}8$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="Кількість"><p class="b-q-text">Скільки вертикальних асимптот має $\tfrac{x + 3}{x^3 - x}$?</p><div class="b-sol"><p>$x^3 - x = x(x - 1)(x + 1)$, чисельник у жодній із цих точок не дорівнює нулю: три полюси.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Повністю досліди функцію $f(x) = \tfrac14 x^4 - 2x^2$: симетрія, нулі, екстремуми, точки перегину. Побудуй ескіз графіка.</p></div>
+            <div class="b-sol"><p>Лише парні показники: симетрія відносно осі $y$. $f(x) = x^2\left(\tfrac14 x^2 - 2\right)$: нуль кратності 2 у точці 0, а також $\pm 2\sqrt2 \approx \pm 2{,}83$.
+                $f'(x) = x^3 - 4x = x(x - 2)(x + 2)$: $H(0; 0)$, $T(\pm 2; -4)$. $f''(x) = 3x^2 - 4 = 0$ при $\pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$: точки перегину $\left(\pm\tfrac{2}{\sqrt3}; -\tfrac{20}{9}\right)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Зв’язок з економікою:</b> витрати підприємства становлять $K(x) = x^3 - 6x^2 + 15x + 10$ (у тисячах євро, $x$ у тоннах). Покажи, що $K$ строго зростає.
+                За якого обсягу витрати зростають найповільніше? Що означає точка перегину?</p></div>
+            <div class="b-sol"><p>$K'(x) = 3x^2 - 12x + 15 = 3\left((x - 2)^2 + 1\right) > 0$: строго зростає. $K''(x) = 6x - 12 = 0$ при $x = 2$, точка перегину $(2; 24)$.
+                Там граничні витрати $K'(2) = 3$ найменші: до 2 т кожна наступна тонна дешевшає, після — дорожчає.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди найбільше й найменше значення функції $f(x) = \tfrac{x}{x^2 + 1}$ на $\mathbb{R}$. Скористайся симетрією й поведінкою при $x \to \pm\infty$.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac{(x^2 + 1) - 2x^2}{(x^2 + 1)^2} = \tfrac{1 - x^2}{(x^2 + 1)^2}$: $H\left(1; \tfrac12\right)$, $T\left(-1; -\tfrac12\right)$ (симетрія відносно початку координат). При $x \to \pm\infty$ маємо $f(x) \to 0$.
+                Отже, $\tfrac12$ — найбільше значення, а $-\tfrac12$ — найменше.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: функція $f(x) = ax^3 + bx^2 + cx + d$ з $a \neq 0$ має дві точки екстремуму, якщо $b^2 > 3ac$, сідлову точку, якщо $b^2 = 3ac$, а інакше не має горизонтальної дотичної.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3ax^2 + 2bx + c$ має дискримінант $4b^2 - 12ac = 4(b^2 - 3ac)$. Додатний: два прості нулі $f'$ зі зміною знака, отже, два екстремуми.
+                Нуль: один нуль кратності 2, $f'$ не змінює знак, і там $f'' = 0$: сідлова точка. Від’ємний: $f'$ не має нулів.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: винні бочки Кеплера" data-toc-k="Е" data-toc-short="Винні бочки">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Винні бочки Кеплера</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Восени 1613 року Йоганн Кеплер купував у Лінці вино для свого другого весілля. Торговець визначав місткість кожної бочки одним вимірюванням: він просовував палицю
+                навскіс крізь отвір для чопа посередині до протилежного нижнього краю й зчитував довжину $d$. Як ще була зроблена бочка, на ціну не впливало.
+                Кеплерові це видалося підозрілим, і він написав про це цілу книжку.</p>
+            <p>Розгляньмо циліндричну бочку висотою $h$ і радіусом $r$. За теоремою Піфагора $d^2 = \left(\tfrac h2\right)^2 + (2r)^2$, отже, $r^2 = \tfrac14\left(d^2 - \tfrac{h^2}{4}\right)$ і
+                $V(h) = \pi r^2 h = \tfrac{\pi}{4}\left(d^2 h - \tfrac{h^3}{4}\right)$. З $V'(h) = \tfrac{\pi}{4}\left(d^2 - \tfrac{3h^2}{4}\right) = 0$ випливає $h = \tfrac{2d}{\sqrt3}$:
+                за сталого $d$ бочка вміщує найбільше, коли її висота в $\sqrt2$ раза більша за діаметр.</p>
+            <p>Кеплер помітив, що австрійські бочки були зроблені приблизно так, а головне: <b>поблизу максимуму об’єм майже не змінюється.</b> Якщо бочка на 10 % вища або нижча
+                за ідеальну, вона втрачає лише близько 1,5 % місткості. Це саме горизонтальна дотична, $V'(h) = 0$, — більш ніж за 50 років до того, як Ньютон і Лейбніц винайшли похідну.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Johannes Kepler: «Nova stereometria doliorum vinariorum» (Нова стереометрія винних бочок), Linz 1615.</p>
+            <p class="b-note"><b>Перевір обчисленням:</b> з $d = 1$ маємо $V(h_{\max}) \approx 0{,}605$ і $V(1{,}1\,h_{\max}) \approx 0{,}595$.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МОНОТОННІСТЬ</h4><p>$f' > 0$ на $I$: строго зростає; $f' < 0$: строго спадає.</p></div>
+        <div><p>$x\,e^{-x}$ зростає на $(-\infty;\, 1]$, спадає на $[1;\, +\infty)$</p></div></div>
+    <div class="b-rueck"><div><h4>ЕКСТРЕМУМИ</h4><p>Необхідно $f'(x_E) = 0$; достатньо зміни знака $f'$ або $f''(x_E) \neq 0$. Найбільше й найменше значення: порівнюй і кінці.</p></div>
+        <div><p>$x^3 - 3x$ на $[-2;\, 3]$: найбільше значення на кінці $f(3) = 18$</p></div></div>
+    <div class="b-rueck"><div><h4>ОПУКЛІСТЬ І ТОЧКА ПЕРЕГИНУ</h4><p>$f'' > 0$: опукла вниз; точка перегину: $f''(x_W) = 0$ зі зміною знака або $f'''(x_W) \neq 0$.</p></div>
+        <div><p>$x^3 - 3x^2 + 4$: $W(1; 2)$, дотична в точці перегину $y = -3x + 5$</p></div></div>
+    <div class="b-rueck"><div><h4>СИМЕТРІЯ Й НУЛІ</h4><p>$f(-x) = f(x)$: симетрія відносно осі $y$; $f(-x) = -f(x)$: симетрія відносно початку координат. Підбір і ділення многочленів.</p></div>
+        <div><p>Кожна функція третього степеня симетрична відносно своєї точки перегину.</p></div></div>
+    <div class="b-rueck"><div><h4>ПОЛЮСИ Й АСИМПТОТИ</h4><p>Полюс, усувна «дірка»; асимптота — за степенями, похила — діленням многочленів.</p></div>
+        <div><p>$\tfrac{x^2 - x - 2}{x - 3} = x + 2 + \tfrac{4}{x - 3}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="3" data-ph="y ="><p class="b-q-text">$f(x) = x^3 - 3x + 1$. Яку ординату має точка максимуму?</p><div class="b-sol"><p>$f'(x) = 3x^2 - 3$, точка максимуму при −1: $f(-1) = -1 + 3 + 1 = 3$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = x^3 - 9x^2 + 2$ має точку перегину?</p><div class="b-sol"><p>$f''(x) = 6x - 18 = 0$ при 3.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="n ="><p class="b-q-text">$f(x) = \tfrac{x^2 + 3x}{x - 1}$ має похилу асимптоту $y = x + n$. Чому дорівнює $n$?</p><div class="b-sol"><p>$x^2 + 3x = (x - 1)(x + 4) + 4$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="-0,184" data-tol="0.001" data-ph="Значення"><p class="b-q-text">Чому дорівнює найменше значення функції $f(x) = x^2 \ln x$ для $x > 0$ (три знаки після коми)?</p><div class="b-sol"><p>$f'(x) = x(2\ln x + 1) = 0$ при $x = e^{-1/2}$, $f = -\tfrac{1}{2e} \approx -0{,}184$</p></div></div>
+            <div class="b-q" data-ans="0,707" data-tol="0.001" data-ph="x ="><p class="b-q-text">У якій додатній точці $e^{-x^2}$ має точку перегину (три знаки після коми)?</p><div class="b-sol"><p>$f''(x) = (4x^2 - 2)\,e^{-x^2} = 0$ при $x = \tfrac{1}{\sqrt2} \approx 0{,}707$</p></div></div>
+            <div class="b-q" data-ans="1,732" data-tol="0.001" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = \tfrac{x^3}{x^2 - 1}$ для $x > 1$ має мінімум (три знаки після коми)?</p><div class="b-sol"><p>$f'(x) = \tfrac{x^2(x^2 - 3)}{(x^2 - 1)^2} = 0$ при $x = \sqrt3 \approx 1{,}732$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-monotonie-extrema.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МОНОТОННІСТЬ І ЕКСТРЕМУМИ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-wendepunkte-symmetrie.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ТОЧКИ ПЕРЕГИНУ Й СИМЕТРІЯ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-polstellen-asymptoten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПОЛЮСИ Й АСИМПТОТИ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ ПОХІДНИХ</span><span class="b-lab-what">Похідні й дотичні</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, поглиблений курс · тематичний блок 1 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-uk/gy11lk.js"></script>
+</body>
+</html>
