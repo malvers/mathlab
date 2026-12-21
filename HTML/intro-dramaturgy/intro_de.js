@@ -46,6 +46,7 @@ italienisch 🇮🇹
 portugiesisch 🇵🇹
 niederländisch 🇳🇱
 türkisch 🇹🇷
+ukrainisch 🇺🇦
 
 #
 // es werden alle screenshots gezeigt

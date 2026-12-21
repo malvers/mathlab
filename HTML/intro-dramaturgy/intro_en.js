@@ -31,6 +31,7 @@ Italian 🇮🇹
 Portuguese 🇵🇹
 Dutch 🇳🇱
 Turkish 🇹🇷
+Ukrainian 🇺🇦
 
 #
 // all screenshots are shown

@@ -31,6 +31,7 @@ italiano 🇮🇹
 português 🇵🇹
 holandês 🇳🇱
 turco 🇹🇷
+ucraniano 🇺🇦
 
 #
 // todas as capturas de ecrã são mostradas

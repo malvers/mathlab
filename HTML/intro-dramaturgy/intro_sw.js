@@ -31,6 +31,7 @@ Kiitaliano 🇮🇹
 Kireno 🇵🇹
 Kiholanzi 🇳🇱
 Kituruki 🇹🇷
+Kiukreni 🇺🇦
 
 #
 // picha zote za skrini zinaonyeshwa

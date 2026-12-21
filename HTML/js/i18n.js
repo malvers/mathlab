@@ -1,6 +1,6 @@
 /**
  * CYBER-LABOR GLOBAL i18n DICTIONARY — CORE
- * Languages: DE, EN, ES, FR, IT, PT, NL, TR (SW dictionaries kept, not offered since 20.12.2026 - see WITHDRAWN_LANGS)
+ * Languages: DE, EN, ES, FR, IT, PT, NL, TR, UK (SW dictionaries kept, not offered since 20.12.2026 - see WITHDRAWN_LANGS)
  * The bootstrap at the end of THIS file resolves the language (URL/localStorage,
  * no dictionaries needed) and then document.writes ONLY the active language's
  * dictionary (i18n-<lang>.js) — pages do NOT list dictionary <script> tags anymore.
@@ -15,7 +15,7 @@ const CyberI18n = {
     translations: {},
 
     /** Languages offered to visitors (index flag row, mini-rail cycle in js/ui.js, ?lang=). */
-    LANGS: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'],
+    LANGS: ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk'],   // uk since 21.12.2026 (Doc: "Startseite ins Ukrainische übersetzen und Flagge rein")
 
     /**
      * Withdrawn languages → the language they fall back to. Their dictionaries stay in place, but a ?lang= or a stored
@@ -191,11 +191,16 @@ const CyberI18n = {
         var src = document.currentScript && document.currentScript.src;
         var base = src ? src.replace(/i18n\.js.*$/, '') : 'js/';
         var lang = CyberI18n.current || 'de';
-        // i18n-nl.js builds on a structuredClone of the EN dictionary (see its header) —
-        // for nl the EN file must therefore load first.
-        var files = lang === 'nl' ? ['i18n-en.js', 'i18n-nl.js'] : ['i18n-' + lang + '.js'];
+        // i18n-nl.js and i18n-uk.js build on a structuredClone of the EN dictionary (see their headers) —
+        // for nl and uk the EN file must therefore load first.
+        var files = (lang === 'nl' || lang === 'uk') ? ['i18n-en.js', 'i18n-' + lang + '.js'] : ['i18n-' + lang + '.js'];
         for (var i = 0; i < files.length; i++) {
             document.write('<script src="' + base + files[i] + '"><\/script>');
+        }
+        // Orbitron has no Cyrillic: in Ukrainian every Orbitron heading takes those letters from Tektur (one central
+        // stylesheet, see its header); the other languages never load it
+        if (lang === 'uk') {
+            document.write('<link rel="stylesheet" id="orbitron-cyrillic-css" href="' + base + 'orbitron-cyrillic.css">');
         }
     } catch (e) {
         console.warn('i18n dictionary load failed:', e);

@@ -31,6 +31,7 @@ Fransızca 🇫🇷
 Portekizce 🇵🇹
 Hollandaca 🇳🇱
 Türkçe 🇹🇷
+Ukraynaca 🇺🇦
 
 #
 // tüm ekran görüntüleri gösterilir

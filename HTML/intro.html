@@ -1162,11 +1162,11 @@
     <script src="js/labs-icons.js"></script>
     <script src="js/labs-config.js"></script>
     <script>
-        /** Intro dramaturgy language — same codes as CyberI18n.LANGS (de, en, es, fr, it, pt, nl, tr).
+        /** Intro dramaturgy language — same codes as CyberI18n.LANGS (de, en, es, fr, it, pt, nl, tr, uk).
          *  Swahili is not offered for now (Doc, 20.12.2026): ?lang=sw or a stored sw plays the English intro
          *  (same fallback as CyberI18n.WITHDRAWN_LANGS); intro_sw.js stays in place. */
         window.resolveIntroDramaturgieLang = function () {
-            var SUPPORTED = { de: 1, en: 1, es: 1, fr: 1, it: 1, pt: 1, nl: 1, tr: 1 };
+            var SUPPORTED = { de: 1, en: 1, es: 1, fr: 1, it: 1, pt: 1, nl: 1, tr: 1, uk: 1 };
             var WITHDRAWN = { sw: 'en' };
             function normalize(tag) {
                 if (!tag) return '';
@@ -1216,6 +1216,7 @@
             nl: { play: 'PLAY', seconds: '60 seconden' },
             sw: { play: 'PLAY', seconds: '60 sekunde' },
             tr: { play: 'PLAY', seconds: '60 saniye' },
+            uk: { play: 'PLAY', seconds: '60 секунд' },
         };
         window.syncIntroPlayOverlayLine = function () {
             try {
@@ -3122,7 +3123,7 @@
 
         /** Supported intro languages (?lang=…) — keep in sync with resolveIntroDramaturgieLang `SUPPORTED`. */
         function getCwIntroNumlanguagesCount() {
-            return 8;   // 9 until 20.12.2026, Swahili withdrawn
+            return 9;   // 9 until 20.12.2026 with Swahili, 8 after it was withdrawn, 9 again with Ukrainian (21.12.2026)
         }
 
         function parseCwSections(text) {
@@ -3344,7 +3345,16 @@
             try {
                 if (typeof window.syncIntroPlayOverlayLine === 'function') window.syncIntroPlayOverlayLine();
             } catch (e1) {}
-            var bundleUrl = 'intro-dramaturgy/intro_' + lang + '.js?v=22';
+            var bundleUrl = 'intro-dramaturgy/intro_' + lang + '.js?v=23';
+            // Orbitron has no Cyrillic: the Ukrainian intro takes those letters from Tektur (js/orbitron-cyrillic.css,
+            // the same face the books and the site use); other languages never load the file
+            if (lang === 'uk' && !document.getElementById('orbitron-cyrillic-css')) {
+                var cyr = document.createElement('link');
+                cyr.id = 'orbitron-cyrillic-css';
+                cyr.rel = 'stylesheet';
+                cyr.href = 'js/orbitron-cyrillic.css';
+                document.head.appendChild(cyr);
+            }
 
             function applyLoaded() {
                 var inline =

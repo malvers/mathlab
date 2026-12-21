@@ -699,7 +699,7 @@
         const qLang = urlParams.get('lang');
         if (qLang) {
             const L = String(qLang).toLowerCase();
-            if (CyberI18n && ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'].includes(L) && CyberI18n.translations[L]) {
+            if (CyberI18n && (CyberI18n.LANGS || ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk']).includes(L) && CyberI18n.translations[L]) {
                 CyberI18n.current = L;
                 try {
                     localStorage.setItem('cyber-lab-lang', L);
@@ -716,7 +716,7 @@
             }
             if (!href || /^https?:\/\//i.test(href)) return href;
             const L = typeof CyberI18n !== 'undefined' ? CyberI18n.current : '';
-            if (!L || !['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr'].includes(L)) return href;
+            if (!L || !(CyberI18n.LANGS || ['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'tr', 'uk']).includes(L)) return href;
             return href + (href.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(L);
         }
 

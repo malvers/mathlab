@@ -31,6 +31,7 @@ italiano 🇮🇹
 portoghese 🇵🇹
 olandese 🇳🇱
 turco 🇹🇷
+ucraino 🇺🇦
 
 #
 // vengono mostrate tutte le schermate
