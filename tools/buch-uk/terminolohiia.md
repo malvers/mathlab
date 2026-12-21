@@ -1070,6 +1070,12 @@ the Ukrainian of uk-20 was taken over unchanged. What the Leistungskurs added:
   once; Additionssatz = теорема додавання, Multiplikationssatz = теорема множення, totale Wahrscheinlichkeit = формула повної ймовірності,
   Satz von Bayes = формула Байєса, Basisrate = базова частота, natürliche Häufigkeiten = природні частоти, Ziegenproblem = задача Монті Голла;
   Skat = скат, Herz / Bube = чирва / валет, Lotto „6 aus 49“ = лото «6 із 49».
+- **Binomial distribution (lb4-3):** as uk-20: Bernoulli-Kette = схема Бернуллі з $n$ випробувань (German named once in the Merke, with «довжина» for
+  Länge), Treffer / Niete = успіх / невдача (paths У/Н), Formel von Bernoulli = формула Бернуллі, Einzelwahrscheinlichkeit = ймовірність окремого значення,
+  kumuliert = накопичена, Summenzeichen = знак суми, höchstens / mindestens / zwischen = щонайбільше / щонайменше / від … до, binomischer Lehrsatz =
+  формула бінома Ньютона, Galtonbrett = дошка Гальтона (Nagelreihe = ряд цвяхів, Fach = комірка), fairer Würfel = чесний кубик, Umgebung = окіл,
+  de Moivre–Laplace = наближення Муавра — Лапласа; «(drei / zwei / vier Nachkommastellen)» = «з точністю до тисячних / сотих / десятитисячних»;
+  Ars Conjectandi = «Мистецтво припущень», goldenes Theorem = «золота теорема»; Imker / Bienenvolk = пасічник / бджолина сім’я, Varroamilbe = кліщ варроа.
 
 ## uk-23 mathegy12lk-uk
 

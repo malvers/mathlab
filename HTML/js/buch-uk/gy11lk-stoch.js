@@ -25,6 +25,9 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
         // umkehrbaum (lb4-2): Baumdiagramm = дерево ймовірностей, umgekehrter Baum = обернене дерево, natürliche Häufigkeiten = природні частоти
         'Dieses Bild braucht js/buch-stochastik.js.': 'Для цього рисунка потрібен js/buch-stochastik.js.', 'von 10 000': 'із 10 000',
         'Baumdiagramm: erst A, dann B': 'Дерево ймовірностей: спочатку A, потім B', 'Umgekehrtes Baumdiagramm: erst B, dann A': 'Обернене дерево: спочатку B, потім A',
+        // galton (lb4-3): Galtonbrett = дошка Гальтона, Nagelreihe = ряд цвяхів, Fach = комірка, Kugel = кулька
+        'Nagelreihen $n$': 'Ряди цвяхів $n$', 'nach rechts mit $p$': 'праворуч з імовірністю $p$',
+        'Relative Häufigkeiten der Fächer im Vergleich mit der Binomialverteilung': 'Відносні частоти комірок у порівнянні з біноміальним розподілом',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -42,6 +45,13 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
         ['Der erste Baum liefert Zähler und Nenner, der umgekehrte Baum zeigt das Ergebnis an seinem oberen Ast hinter $B$.',
             'Перше дерево дає чисельник і знаменник, а обернене показує результат на своїй верхній гілці після $B$.'],
         ['$: Unter der Bedingung $B$ lässt sich nichts ausrechnen.', '$: за умови $B$ нічого обчислити не можна.'],
+        // galton (the aria label and the count of balls have their rules below)
+        ['Mittleres Fach $', 'Середній номер комірки $'], ['$, Erwartungswert $n \\cdot p = ', '$, математичне сподівання $n \\cdot p = '],
+        ['Lass Kugeln fallen: Jede trifft $n$ Nägel und springt jedes Mal mit $p$ nach rechts.',
+            'Випускай кульки: кожна вдаряється об $n$ цвяхів і щоразу з імовірністю $p$ відскакує праворуч.'],
+        // galton: fallbacks of the two rules below for the source pieces (the rules see the whole sentence first)
+        ['Galtonbrett mit ', 'Дошка Гальтона з '], [' Nagelreihen', ' рядами цвяхів'],
+        [' Kugeln. Balken: relative Häufigkeit je Fach, Punkte: $P(X = k)$ für $X \\sim B(', ' кульок. Стовпчики: відносна частота кожної комірки, точки: $P(X = k)$ для $X \\sim B('],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk-stoch/*)
@@ -63,5 +73,9 @@ window.BuchUK && BuchUK.add('gy11lk-stoch', {
             const W = { 'krank': 'у хворих', 'Spam': 'спам', 'Maschine 1': 'з верстата 1' }[a];
             return T && W ? 'У числах: із ' + all + ' ' + T + ' ' + hit + ' — ' + W + '.' : 'У числах: із ' + all + ' випадків «' + b + '» ' + hit + ' — «' + a + '».';
         }],
+        // galton: the board in the aria label ("з 1 рядом / з 8 рядами цвяхів") and the count of balls with its plural (1 кулька, 2 кульки, 5 кульок)
+        [/Galtonbrett mit (\d+) Nagelreihen/g, (m, k) => 'Дошка Гальтона з ' + k + ' ' + BuchUK.plural(k, 'рядом', 'рядами', 'рядами') + ' цвяхів'],
+        [/(\d[\d.\s\u00a0\u202f]*?) Kugeln\. Balken: relative Häufigkeit je Fach, Punkte: \$P\(X = k\)\$ für \$/g, (m, c) =>
+            c + ' ' + BuchUK.plural(c.replace(/\./g, ''), 'кулька', 'кульки', 'кульок') + '. Стовпчики: відносна частота кожної комірки, точки: $P(X = k)$ для $'],
     ]
 });
