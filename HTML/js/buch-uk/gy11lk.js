@@ -25,6 +25,11 @@ window.BuchUK && BuchUK.add('gy11lk', {
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-22 mathegy11lk-uk:
+        // epsdelta (lb1-1): Streifen = смуга, Behauptung = твердження
+        'Streifenbreite $\\varepsilon$': 'Ширина смуги $\\varepsilon$',
+        'Graph mit einem waagerechten Streifen der Breite Epsilon um den Grenzwert und einem senkrechten Streifen der Breite Delta um die Stelle': 'Графік із горизонтальною смугою ширини епсилон навколо границі й вертикальною смугою ширини дельта навколо точки',
+        // stetigkeit (lb1-1): stetig = неперервна, Sprungstelle = стрибок, hebbare Unstetigkeit = усувний розрив, Übergangsstelle = точка стику
+        'Abschnittsweise definierte Funktion mit Übergangsstelle': 'Кусково задана функція з точкою стику',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -33,11 +38,28 @@ window.BuchUK && BuchUK.add('gy11lk', {
         // book uk-22 mathegy11lk-uk:
         // titelbildgy11lk (start page): an SVG aria-label only matches as a phrase
         ['Titelbild: eine Kurve mit Tangente, der Epsilon-Delta-Streifen um einen Punkt und eine Fixpunktiteration als Spinnennetz', 'Обкладинка: крива з дотичною, епсилон-дельта-смуга навколо точки й ітерація нерухомої точки у вигляді павутиння'],
+        // epsdelta: the sentences in Ukrainian word order (the condition after «для яких»)
+        ['$, Behauptung: $', '$, твердження: $'], ['$. Orange: alle $y$ mit $|y - ', '$. Помаранчева смуга: усі $y$, для яких $|y - '],
+        ['Blau: Für alle $x \\neq ', 'Синя смуга: для всіх $x \\neq '], ['$ mit $|x - ', '$, для яких $|x - '],
+        ['| < \\delta$ liegt $f(x)$ im orangen Streifen. Das größte passende $\\delta$ ist hier etwa <b>$', '| < \\delta$, значення $f(x)$ лежить у помаранчевій смузі. Найбільше відповідне $\\delta$ тут приблизно <b>$'],
+        [' (exakt: $', ' (точно: $'],
+        ['. Mach $\\varepsilon$ kleiner: Es gibt immer noch ein $\\delta > 0$. Genau das heißt „Grenzwert“.', '. Зменш $\\varepsilon$: відповідне $\\delta > 0$ однаково існує. Саме це й означає «границя».'],
+        ['Kein $\\delta$ passt:', 'Жодне $\\delta$ не підходить:'],
+        ['So nah man der 0 von links auch kommt, dort ist $f(x) = -1$, also mindestens 2 vom behaupteten Grenzwert entfernt. Für $\\varepsilon < 2$ scheitert jede Wahl. Die Funktion hat bei 0 keinen Grenzwert, nur einseitige.',
+            'Хоч як близько підійти до 0 ліворуч, там $f(x) = -1$, тобто до заявленої границі щонайменше 2. Для $\\varepsilon < 2$ жоден вибір не вдається. У точці 0 функція не має границі, лише односторонні.'],
+        // stetigkeit ("<b>Stetig an der Stelle 1:</b>" has its rule below)
+        [':</b> linksseitiger Grenzwert, rechtsseitiger Grenzwert und Funktionswert stimmen überein. Der Graph lässt sich ohne Absetzen zeichnen.',
+            ':</b> лівостороння границя, правостороння границя й значення функції збігаються. Графік можна намалювати, не відриваючи олівця.'],
+        ['<b>Sprungstelle:</b> Die einseitigen Grenzwerte sind verschieden, der Graph springt um ', '<b>Стрибок:</b> односторонні границі різні, графік стрибає на '],
+        ['. Stetig wird $f$ nur für $', '. Неперервною $f$ стає лише за $'], ['<b>Hebbare Unstetigkeit:</b> Der Grenzwert ', '<b>Усувний розрив:</b> границя '],
+        [' existiert, aber der Funktionswert ist ', ' існує, але значення функції дорівнює '], ['. Mit $b = ', '. За $b = '], ['$ wird die Lücke geschlossen.', '$ «дірка» закривається.'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-22 mathegy11lk-uk:
+        // stetigkeit: "<b>Stetig an der Stelle 1:</b>" → "<b>Неперервна в точці 1:</b>"
+        [/<b>Stetig an der Stelle ([^:<]+):/g, '<b>Неперервна в точці $1:'],
     ]
 });
