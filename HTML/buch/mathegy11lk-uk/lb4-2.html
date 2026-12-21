@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 LK · Розділ 4.2 · Умовна ймовірність і формула Байєса | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Умовна ймовірність, формула Байєса на дереві й у таблиці 2 × 2, незалежність подій. Розділ 4.2 інтерактивного підручника Математика · Gymnasium 11 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 4.2 · ТЕМАТИЧНИЙ БЛОК 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 4.2 · ТЕМАТИЧНИЙ БЛОК 4 · ТРАВЕНЬ</p>
+            <h1>Умовна ймовірність і формула Байєса</h1>
+            <p class="b-hero-lead">Експрес-тест позитивний. Наскільки ймовірно, що ти справді хворієш? Відповідь часто напрочуд мала, і щоб її зрозуміти, треба розрізняти дві речі:
+                ймовірність позитивного результату <b>за умови</b>, що людина хвора, і ймовірність хвороби <b>за умови</b> позитивного результату.
+                За допомогою <b>формули Байєса</b> ти перевертаєш дерево ймовірностей, а за допомогою поняття <b>незалежності</b> перевіряєш, чи взагалі пов’язані дві ознаки.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">2 СТОРІНКИ ВПРАВ</span><span class="b-chip">БАЙЄС</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>означати <b>умовні ймовірності</b>, зчитувати їх із дерева й таблиці 2 × 2 і розрізняти $P_A(B)$ та $P_B(A)$</li>
+                <li>виводити й застосовувати <b>формулу повної ймовірності</b> й <b>формулу Байєса</b>, зокрема з природними частотами</li>
+                <li><b>перевертати</b> дерево ймовірностей і критично тлумачити результати тестів</li>
+                <li>перевіряти й обґрунтовувати <b>незалежність</b> подій і випадкових величин</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="0,18" data-ph="P ="><p class="b-q-text">У таблиці 2 × 2 $P(A) = 0{,}3$ і $P(A \cap B) = 0{,}12$. Чому дорівнює $P(A \cap \overline{B})$?</p><div class="b-sol"><p>Сума рядка: $0{,}3 - 0{,}12 = 0{,}18$ (розділ 4.1)</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="P ="><p class="b-q-text">Урна з 3 червоними й 2 синіми кульками, без повернення. Перша кулька була червона. Яка ймовірність, що й друга червона?</p><div class="b-sol"><p>Залишилося 2 червоні з 4 кульок: $\tfrac24 = 0{,}5$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">У дереві «спочатку $A$, потім $B$»: як обчислити $P(A \cap B)$?</p><div class="b-mc"><button>$P(A) + P(B)$</button><button>$P(A) \cdot P(B)$, завжди</button><button>$P(A)$ на гілку до $B$ після $A$</button></div><div class="b-sol"><p>1-ше правило для гілок: уздовж шляху множимо. Друга гілка діє за умови $A$.</p></div></div>
+            <div class="b-q" data-ans="1/36" data-ph="P ="><p class="b-q-text">Два кубики: яка ймовірність двох шісток?</p><div class="b-sol"><p>$\tfrac16 \cdot \tfrac16 = \tfrac{1}{36}$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ПРИНАЙМНІ ОДИН ГЕРБ</div>
+            <div class="b-text"><p>Дві монети кидають, не показуючи. Хтось дивиться й каже: «Принаймні на одній — герб».</p>
+                <ul><li>Яка тепер ймовірність, що на обох герб? Проголосуйте: $\tfrac12$, $\tfrac13$ чи $\tfrac14$?</li><li>Перевірте 40 подвійними кидками. Які кидки ви взагалі враховуєте?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ПОЗИТИВНИЙ ТЕСТ</div>
+            <div class="b-text"><p>Хворобу має 1 людина зі 100. Тест розпізнає 90 % хворих, але спрацьовує й у 9 % здорових. Тест людини позитивний.</p>
+                <ul><li>Оцініть: наскільки ймовірно, що вона хвора?</li><li>Порахуйте для 1000 осіб: скільки хворих, скільки з них із позитивним тестом, скільки здорових із позитивним тестом?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЧИ ЦЕ ПОВ’ЯЗАНО?</div>
+            <div class="b-text"><p>Кидають кубик. $G$: кількість очок парна. $V$: вона щонайменше 4. $Z$: вона щонайбільше 2.</p>
+                <ul><li>Чи змінює знання «$G$ настала» ймовірність $V$? А ймовірність $Z$?</li><li>Порівняйте щоразу $P(G \cap V)$ з $P(G) \cdot P(V)$.</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Умовна ймовірність" data-toc-k="1" data-toc-short="1 Умовна">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Умовна ймовірність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Із 200 учениць і учнів автобусом їздять 90, тобто $45\,\%$. Але з 80 тих, хто живе за містом, — 60, тобто $75\,\%$.
+                Додаткова інформація «живе за містом» перетворює 200 на меншу множину з 80. Ймовірність, яку в ній обчислюють, називають <b>умовною</b>.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · УМОВНА ЙМОВІРНІСТЬ</div>
+                <div class="b-text">
+                    <p>Для $P(A) > 0$ число $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$ називають <b>ймовірністю $B$ за умови $A$</b> (пишуть також $P(B \,|\, A)$).</p>
+                    <p><b>Теорема множення:</b> $P(A \cap B) = P(A) \cdot P_A(B)$. Це 1-ше правило для гілок: гілки другого етапу несуть умовні ймовірності.</p>
+                    <p><b>Таблиця 2 × 2:</b> $P_A(B)$ — це клітинка $A \cap B$, поділена на <b>суму рядка</b> $P(A)$; $P_B(A)$ — та сама клітинка, поділена на <b>суму стовпця</b> $P(B)$.</p>
+                    <p>За сталої умови всі правила діють далі, наприклад $P_A(B) + P_A(\overline{B}) = 1$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Не плутай:</b> $P_{\text{хворий}}(\text{позитивний})$ описує тест, а $P_{\text{позитивний}}(\text{хворий})$ цікавить людину, яку тестують. Ці ймовірності можуть дуже різнитися.</p>
+            <p class="b-note"><b>Лаплас з умовою:</b> для однаково ймовірних наслідків $P_A(B) = \tfrac{|A \cap B|}{|A|}$: рахують лише всередині $A$.</p>
+            <p class="b-note"><b>Задача Монті Голла</b> (нім. «Ziegenproblem», задача про кіз): уперше поставлена 1975 року Стівом Селвіном у журналі The American Statistician, прославилася завдяки колонці Мерилін вос Савант у журналі Parade від 9 вересня 1990 року. Тисячі читачів у листах вважали її правильну відповідь хибною.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+                <div class="b-box-title">ІНТЕРАКТИВ · ЗАДАЧА МОНТІ ГОЛЛА</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери двері. Ведучий знає, де автомобіль, і відчиняє інші двері, за якими коза. Залишишся чи зміниш вибір? Потім дай комп’ютерові зіграти тисячу разів.</p>
+        <div data-widget="ziegen"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · РЯДОК І СТОВПЕЦЬ</div>
+            <div class="b-text"><p>Таблиця 2 × 2 з розділу 4.1, приклад 4: $A$ — живе за містом, $B$ — їздить автобусом; $|A \cap B| = 60$, $|A| = 80$, $|B| = 90$, $|\overline{A} \cap B| = 30$, $|\overline{A}| = 120$ із 200.
+                Обчисли $P_A(B)$, $P_B(A)$ і $P_{\overline{A}}(B)$.</p></div>
+            <div class="b-sol"><p>$P_A(B) = \tfrac{60}{80} = 0{,}75$ (рядок $A$), $P_B(A) = \tfrac{60}{90} \approx 0{,}667$ (стовпець $B$), $P_{\overline{A}}(B) = \tfrac{30}{120} = 0{,}25$.</p>
+                <p><span class="b-res">Хто живе за містом, їздить автобусом утричі частіше за інших.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ДУБЛЬ ЗА УМОВИ</div>
+            <div class="b-text"><p>Два кубики разом показують 8 очок. Яка ймовірність дубля? І навпаки, яка ймовірність суми 8, якщо відомо, що випав дубль?</p></div>
+            <div class="b-sol"><p>Сума 8: $(2; 6), (3; 5), (4; 4), (5; 3), (6; 2)$. Серед них один дубль: $P_{\text{сума 8}}(\text{дубль}) = \tfrac15$.</p>
+                <p>Серед 6 дублів лише $(4; 4)$ має суму 8: <span class="b-res">$P_{\text{дубль}}(\text{сума 8}) = \tfrac16$.</span> Якщо поміняти умову й подію місцями, результат змінюється.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Відомо, що $P(A) = 0{,}4$ і $P(A \cap B) = 0{,}1$. Обчисли $P_A(B)$ і $P_A(\overline{B})$.</p></div>
+            <div class="b-sol"><p>$P_A(B) = \tfrac{0{,}1}{0{,}4} = 0{,}25$ і $P_A(\overline{B}) = 1 - 0{,}25 = 0{,}75$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>З урни з 4 червоними й 6 білими кульками дві витягають без повернення. Запиши умовну ймовірність «друга червона, якщо перша червона» й обчисли $P(\text{обидві червоні})$.</p></div>
+            <div class="b-sol"><p>$P_{R_1}(R_2) = \tfrac39 = \tfrac13$ ($R_i$ — $i$-та кулька червона), отже, $P(R_1 \cap R_2) = \tfrac{4}{10} \cdot \tfrac13 = \tfrac{2}{15}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи дослідження «Принаймні один герб» за означенням. Чому відповідь не $\tfrac12$?</p></div>
+            <div class="b-sol"><p>$A$: принаймні один герб $= \{\text{ГГ}, \text{ГЧ}, \text{ЧГ}\}$ (Г — герб, Ч — число) з $P(A) = \tfrac34$; $P(A \cap \{\text{ГГ}\}) = \tfrac14$. Отже, $P_A(\text{ГГ}) = \tfrac{1/4}{3/4} = \tfrac13$.
+                $\tfrac12$ було б правильно, якби було відомо, що герб показує <b>певна</b> монета.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За результатами опитування $60\,\%$ користуються стримінговим сервісом ($S$), $45\,\%$ слухають подкасти ($Q$), $30\,\%$ — і те, й інше. Обчисли $P_S(Q)$, $P_Q(S)$ і $P_{\overline{S}}(Q)$ та поясни результат.</p></div>
+            <div class="b-sol"><p>$P_S(Q) = \tfrac{0{,}3}{0{,}6} = 0{,}5$, $P_Q(S) = \tfrac{0{,}3}{0{,}45} = \tfrac23$, $P_{\overline{S}}(Q) = \tfrac{0{,}15}{0{,}4} = 0{,}375$.
+                Хто користується стримінгом, частіше слухає подкасти, ніж той, хто не користується.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: для $P(A) > 0$ маємо $P_A(B) + P_A(\overline{B}) = 1$. Покажи також, що $P_A$ сама задовольняє три аксіоми Колмогорова, якщо розглядати лише події в $A$.</p></div>
+            <div class="b-sol"><p>$A \cap B$ і $A \cap \overline{B}$ несумісні, а їхнє об’єднання — $A$, отже, $P(A \cap B) + P(A \cap \overline{B}) = P(A)$; ділимо на $P(A)$.
+                (K1): частка невід’ємних чисел. (K2): $P_A(A) = 1$. (K3): для несумісних $B$, $C$ несумісні й $A \cap B$ та $A \cap C$; сума переходить на частку.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,4" data-ph="P ="><p class="b-q-text">$P(A) = 0{,}5$ і $P(A \cap B) = 0{,}2$. Чому дорівнює $P_A(B)$?</p><div class="b-sol"><p>$\tfrac{0{,}2}{0{,}5} = 0{,}4$</p></div></div>
+        <div class="b-q" data-ans="1/3" data-ph="P ="><p class="b-q-text">Кубик показує парне число. Яка ймовірність, що це 6?</p><div class="b-sol"><p>Множина наслідків $\{2; 4; 6\}$: $\tfrac13$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="P ="><p class="b-q-text">$P(B) = 0{,}4$ і $P(A \cap B) = 0{,}1$. Чому дорівнює $P_B(A)$?</p><div class="b-sol"><p>$\tfrac{0{,}1}{0{,}4} = 0{,}25$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Формула Байєса" data-toc-k="2" data-toc-short="2 Байєс">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Формула Байєса</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Експрес-тест розпізнає $95\,\%$ хворих і помилково спрацьовує в $5\,\%$ здорових; $2\,\%$ тих, кого тестують, хворі. Отже, відомі $P(K)$, $P_K(+)$ і $P_{\overline{K}}(+)$ ($K$ — хворий, від нім. krank).
+                Але людина, яку тестують, хоче знати $P_+(K)$. Для цього дерево треба <b>перевернути</b>: спочатку результат тесту, потім — хворий чи здоровий.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОВНА ЙМОВІРНІСТЬ І ФОРМУЛА БАЙЄСА</div>
+                <div class="b-text">
+                    <p><b>Формула повної ймовірності:</b> $P(B) = P(A) \cdot P_A(B) + P(\overline{A}) \cdot P_{\overline{A}}(B)$ — сума двох шляхів, що закінчуються в $B$.</p>
+                    <p><b>Формула Байєса:</b> $P_B(A) = \dfrac{P(A) \cdot P_A(B)}{P(A) \cdot P_A(B) + P(\overline{A}) \cdot P_{\overline{A}}(B)}$.</p>
+                    <p><b>Обернене дерево:</b> чотири ймовірності шляхів $P(A \cap B), \ldots$ не змінюються. Перший етап — $P(B)$ і $P(\overline{B})$, другий — умовні ймовірності $P_B(A) = \tfrac{P(A \cap B)}{P(B)}$ тощо.</p>
+                    <p><b>Природні частоти:</b> якщо рахувати з 10 000 осіб замість відсотків, формула перетворюється на підрахунок: позитивні хворі, поділені на всіх позитивних.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Базова частота важить:</b> якщо хвороба рідкісна, здорових значно більше, ніж хворих. Тоді більшість позитивних результатів припадає на здорових — навіть за доброго тесту.</p>
+            <p class="b-note"><b>Лікарі на іспиті:</b> Герд Гігеренцер запропонував 160 гінекологиням і гінекологам таку задачу про мамографію. Найчастішою відповіддю було $90\,\%$, а правильно — близько $10\,\%$. З природними частотами найчастіша відповідь була точно правильною.
+                Джерело: G. Gigerenzer et al.: «Helping Doctors and Patients Make Sense of Health Statistics», Psychological Science in the Public Interest 8 (2007), с. 53–96.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПЕРЕВЕРТАЄМО ДЕРЕВО</div>
+        <p class="b-help" style="margin:0 0 12px">Перше дерево показує «спочатку $A$, потім $B$», друге — той самий випадковий експеримент навпаки: «спочатку $B$, потім $A$». Таблиця 2 × 2 поєднує обидва. Змінюй три ймовірності або вибери приклад.</p>
+        <div data-widget="umkehrbaum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЕКСПРЕС-ТЕСТ</div>
+            <div class="b-text"><p>$P(K) = 0{,}02$, $P_K(+) = 0{,}95$, $P_{\overline{K}}(+) = 0{,}05$. Обчисли $P_+(K)$ за формулою Байєса й для 10 000 осіб.</p></div>
+            <div class="b-sol"><p>$P(+) = 0{,}02 \cdot 0{,}95 + 0{,}98 \cdot 0{,}05 = 0{,}019 + 0{,}049 = 0{,}068$, отже, $P_+(K) = \tfrac{0{,}019}{0{,}068} \approx 0{,}279$.</p>
+                <p>Для 10 000 осіб: 200 хворих, із них 190 позитивних; 9800 здорових, із них 490 позитивних. <span class="b-res">Із 680 позитивних хворі лише 190, близько $28\,\%$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ДВА ВЕРСТАТИ</div>
+            <div class="b-text"><p>Верстат 1 виготовляє $60\,\%$ деталей із $3\,\%$ браку, верстат 2 — решту з $6\,\%$ браку. Деталь бракована. З якого верстата вона ймовірніше?</p></div>
+            <div class="b-sol"><p>$P(D) = 0{,}6 \cdot 0{,}03 + 0{,}4 \cdot 0{,}06 = 0{,}018 + 0{,}024 = 0{,}042$.</p>
+                <p>$P_D(M_1) = \tfrac{0{,}018}{0{,}042} = \tfrac37 \approx 0{,}43$ ($D$ — бракована, $M_i$ — верстат $i$). <span class="b-res">Бракована деталь імовірніше з верстата 2 ($\tfrac47 \approx 0{,}57$),</span> хоча верстат 2 виробляє менше.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Урна $U_1$ містить 3 червоні й 1 синю кульку, урна $U_2$ — 1 червону й 3 сині. Монета визначає урну, потім витягають одну кульку. Обчисли $P(\text{червона})$ і $P_{\text{червона}}(U_1)$.</p></div>
+            <div class="b-sol"><p>$P(\text{червона}) = \tfrac12 \cdot \tfrac34 + \tfrac12 \cdot \tfrac14 = \tfrac12$ і $P_{\text{червона}}(U_1) = \tfrac{3/8}{1/2} = \tfrac34$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи дослідження «Позитивний тест»: $1\,\%$ хворі, тест розпізнає $90\,\%$ хворих і позитивний у $9\,\%$ здорових. Обчисли $P_+(K)$.</p></div>
+            <div class="b-sol"><p>$P(+) = 0{,}01 \cdot 0{,}9 + 0{,}99 \cdot 0{,}09 = 0{,}009 + 0{,}0891 = 0{,}0981$, отже, $P_+(K) = \tfrac{0{,}009}{0{,}0981} \approx 0{,}092$. Із 1000 осіб: 9 позитивних хворих і близько 89 позитивних здорових.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Людина з позитивним тестом із попередньої вправи робить другий незалежний тест того самого типу, і він знову позитивний. Наскільки ймовірно тепер, що вона хвора?</p></div>
+            <div class="b-sol"><p>Нова апріорна ймовірність $P(K) \approx 0{,}0917$. Тоді $P_+(K) = \tfrac{0{,}0917 \cdot 0{,}9}{0{,}0917 \cdot 0{,}9 + 0{,}9083 \cdot 0{,}09} \approx \tfrac{0{,}0826}{0{,}1643} \approx 0{,}50$.
+                Формулу Байєса можна застосовувати повторно: сьогоднішній результат — це завтрашня апріорна ймовірність.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Спам-фільтр знає: $30\,\%$ листів — спам. Слово «Безкоштовно» (нім. «Gratis») трапляється в $40\,\%$ спам-листів і в $1\,\%$ інших. Лист містить «Безкоштовно». Наскільки ймовірно, що це спам?</p></div>
+            <div class="b-sol"><p>$P(G) = 0{,}3 \cdot 0{,}4 + 0{,}7 \cdot 0{,}01 = 0{,}12 + 0{,}007 = 0{,}127$, отже, $P_G(S) = \tfrac{0{,}12}{0{,}127} \approx 0{,}945$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи формулу Байєса з означення умовної ймовірності й теореми множення.</p></div>
+            <div class="b-sol"><p>$P_B(A) = \tfrac{P(A \cap B)}{P(B)}$. У чисельнику $P(A \cap B) = P(A) \cdot P_A(B)$. У знаменнику $B$ розпадається на несумісні частини $A \cap B$ і $\overline{A} \cap B$,
+                отже, $P(B) = P(A) \cdot P_A(B) + P(\overline{A}) \cdot P_{\overline{A}}(B)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,26" data-ph="P(B) ="><p class="b-q-text">$P(A) = 0{,}1$, $P_A(B) = 0{,}8$, $P_{\overline{A}}(B) = 0{,}2$. Чому дорівнює $P(B)$?</p><div class="b-sol"><p>$0{,}08 + 0{,}9 \cdot 0{,}2 = 0{,}26$</p></div></div>
+        <div class="b-q" data-ans="0,308" data-ph="P ="><p class="b-q-text">З тими самими числами: чому дорівнює $P_B(A)$ (три знаки після коми)?</p><div class="b-sol"><p>$\tfrac{0{,}08}{0{,}26} \approx 0{,}308$</p></div></div>
+        <div class="b-q" data-ans="0,517" data-ph="P ="><p class="b-q-text">Верстат 1 виготовляє $70\,\%$ деталей із $2\,\%$ браку, верстат 2 — решту з $5\,\%$. Наскільки ймовірно, що бракована деталь із верстата 2?</p><div class="b-sol"><p>$\tfrac{0{,}3 \cdot 0{,}05}{0{,}7 \cdot 0{,}02 + 0{,}3 \cdot 0{,}05} = \tfrac{0{,}015}{0{,}029} \approx 0{,}517$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Незалежність подій" data-toc-k="3" data-toc-short="3 Незалежність">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Незалежність подій</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для кубика $P(V) = P(\text{щонайменше 4}) = \tfrac12$. Якщо відомо, що випало парне число, з 2, 4, 6 залишаються 4 і 6: $P_G(V) = \tfrac23$. Знання про $G$ змінює шанси $V$.
+                А для $Z = \{1; 2\}$ маємо $P(Z) = \tfrac13$ і $P_G(Z) = \tfrac13$. Тут $G$ нічого не каже про $Z$: ці дві події <b>незалежні</b>.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НЕЗАЛЕЖНІСТЬ</div>
+                <div class="b-text">
+                    <p>Дві події $A$ і $B$ називають <b>незалежними</b>, якщо $P(A \cap B) = P(A) \cdot P(B)$. Для $P(A) > 0$ це рівносильно $P_A(B) = P(B)$.</p>
+                    <p>Якщо $A$ і $B$ незалежні, то незалежні й $A$ та $\overline{B}$, $\overline{A}$ та $B$, а також $\overline{A}$ та $\overline{B}$.</p>
+                    <p>Дві <b>випадкові величини</b> $X$ і $Y$ називають незалежними, якщо $P(X = x \text{ і } Y = y) = P(X = x) \cdot P(Y = y)$ для <b>всіх</b> значень $x$ і $y$.</p>
+                    <p>Для незалежних випадкових величин $M(X \cdot Y) = M(X) \cdot M(Y)$ і $D(X + Y) = D(X) + D(Y)$ (математичне сподівання й дисперсія; у німецьких підручниках $E$ і $V$). Цим користується розділ 4.3 для біноміального розподілу.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Незалежні — не те саме, що несумісні:</b> несумісні події з $P(A), P(B) > 0$ завжди залежні, бо $P(A \cap B) = 0 \neq P(A) \cdot P(B)$. Хто знає, що настала $A$, знає напевно: $B$ — ні.</p>
+            <p class="b-note"><b>На дереві:</b> незалежність означає, що другий етап після $A$ і після $\overline{A}$ має ті самі ймовірності.</p>
+            <p class="b-note"><b>Припущення моделі:</b> кидки кубика чи витягання з поверненням вважають незалежними. У реальних даних це треба перевіряти, і малі відхилення там нормальні.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НЕЗАЛЕЖНІ ЧИ НІ?</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $P(A)$, $P(B)$ і $P(A \cap B)$. Таблиця 2 × 2 й одиничний квадрат показують, коли $P(A \cap B) = P(A) \cdot P(B)$.</p>
+        <div data-widget="unabhaengig"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ПЕРЕВІРЯЄМО ТАБЛИЦЮ 2 × 2</div>
+            <div class="b-text"><p>Із 200 осіб 50 носять окуляри ($B$), 20 — шульги ($L$), 5 — і те, й інше. Чи незалежні в цій групі ознаки «окуляри» й «шульга»?</p></div>
+            <div class="b-sol"><p>$P(B \cap L) = \tfrac{5}{200} = 0{,}025$ і $P(B) \cdot P(L) = 0{,}25 \cdot 0{,}1 = 0{,}025$.</p>
+                <p><span class="b-res">Рівні, отже, незалежні:</span> серед тих, хто носить окуляри, частка шульг $\tfrac{5}{50} = 10\,\%$ — така сама, як загалом.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · НЕЗАЛЕЖНІ ВИПАДКОВІ ВЕЛИЧИНИ</div>
+            <div class="b-text"><p>Кидають дві монети. $X_1$ і $X_2$ — кількість гербів на першій і на другій монеті, $Y = X_1 + X_2$. Чи незалежні $X_1$ і $X_2$? А $X_1$ і $Y$?</p></div>
+            <div class="b-sol"><p>Для всіх чотирьох пар $(a; b)$ маємо $P(X_1 = a, X_2 = b) = \tfrac14 = \tfrac12 \cdot \tfrac12$: незалежні.</p>
+                <p>Але $P(X_1 = 1, Y = 0) = 0$, тоді як $P(X_1 = 1) \cdot P(Y = 0) = \tfrac12 \cdot \tfrac14 = \tfrac18$. <span class="b-res">$X_1$ і $Y$ залежні:</span> сума містить першу монету.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Відомо, що $P(A) = 0{,}5$, $P(B) = 0{,}3$ і $P(A \cap B) = 0{,}15$. Чи незалежні $A$ і $B$?</p></div>
+            <div class="b-sol"><p>Так, $0{,}5 \cdot 0{,}3 = 0{,}15$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Дві деталі виходять з ладу незалежно одна від одної; вони працюють з імовірностями $0{,}95$ і $0{,}9$. Яка надійність послідовного з’єднання (потрібні обидві) і паралельного (досить однієї)?</p></div>
+            <div class="b-sol"><p>Послідовне: $0{,}95 \cdot 0{,}9 = 0{,}855$. Паралельне: $1 - 0{,}05 \cdot 0{,}1 = 0{,}995$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Доведи: якщо $A$ і $B$ незалежні, то незалежні й $A$ та $\overline{B}$.</p></div>
+            <div class="b-sol"><p>$P(A \cap \overline{B}) = P(A) - P(A \cap B) = P(A) - P(A) \cdot P(B) = P(A)\,\big(1 - P(B)\big) = P(A) \cdot P(\overline{B})$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Кубик кидають двічі. $X$ — кількість очок при першому кидку, $Y$ — сума очок. Покажи, що $X$ і $Y$ залежні.</p></div>
+            <div class="b-sol"><p>$P(X = 1, Y = 12) = 0$, але $P(X = 1) \cdot P(Y = 12) = \tfrac16 \cdot \tfrac{1}{36} \neq 0$. Досить одного контрприкладу.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Дві монети: $A$ «на першій герб», $B$ «на другій герб», $C$ «на обох те саме». Покажи: будь-які дві з трьох подій незалежні, але $P(A \cap B \cap C) \neq P(A) \cdot P(B) \cdot P(C)$.</p></div>
+            <div class="b-sol"><p>Усі три мають імовірність $\tfrac12$, і кожен попарний перетин — це $\{\text{ГГ}\}$: $P(A \cap B) = P(A \cap C) = P(B \cap C) = \tfrac14 = \tfrac12 \cdot \tfrac12$. Але й $A \cap B \cap C = \{\text{ГГ}\}$ має ймовірність $\tfrac14 \neq \tfrac18$.
+                Отже, попарна незалежність ще не означає, що всі три події незалежні в сукупності.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,2" data-ph="P ="><p class="b-q-text">$A$ і $B$ незалежні, $P(A) = 0{,}4$ і $P(B) = 0{,}5$. Чому дорівнює $P(A \cap B)$?</p><div class="b-sol"><p>$0{,}4 \cdot 0{,}5 = 0{,}2$</p></div></div>
+        <div class="b-q" data-ans="0,72" data-ph="P ="><p class="b-q-text">$A$ і $B$ незалежні, $P(A) = 0{,}3$ і $P(B) = 0{,}6$. Чому дорівнює $P(A \cup B)$?</p><div class="b-sol"><p>$0{,}3 + 0{,}6 - 0{,}18 = 0{,}72$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="P(B) ="><p class="b-q-text">$P(A) = 0{,}4$ і $P(A \cap B) = 0{,}1$. За якого $P(B)$ події $A$ і $B$ незалежні?</p><div class="b-sol"><p>$0{,}4 \cdot P(B) = 0{,}1$, отже, $P(B) = 0{,}25$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Сигналізація спрацьовує під час проникнення з імовірністю $99\,\%$, а без проникнення протягом ночі — з імовірністю $0{,}5\,\%$. Ймовірність проникнення протягом ночі — $0{,}01\,\%$.
+            Сигналізація спрацювала. Наскільки ймовірне проникнення?</p></div>
+            <div class="b-sol"><p>$\dfrac{0{,}0001 \cdot 0{,}99}{0{,}0001 \cdot 0{,}99 + 0{,}9999 \cdot 0{,}005} = \dfrac{0{,}000099}{0{,}0050985} \approx 0{,}019$. Майже кожне спрацювання хибне, бо проникнення трапляються дуже рідко.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Розв’яжи задачу Монті Голла за формулою Байєса: ти вибираєш двері 1, ведучий відчиняє двері 3, за якими коза. Якщо він має на вибір двоє дверей із козами, він вибирає навмання.
+            Наскільки ймовірно, що автомобіль за дверима 2?</p></div>
+            <div class="b-sol"><p>$A_i$: автомобіль за дверима $i$, кожна з імовірністю $\tfrac13$. $M_3$: ведучий відчиняє двері 3. $P_{A_1}(M_3) = \tfrac12$, $P_{A_2}(M_3) = 1$, $P_{A_3}(M_3) = 0$, отже, $P(M_3) = \tfrac16 + \tfrac13 = \tfrac12$.
+                $P_{M_3}(A_2) = \tfrac{1/3}{1/2} = \tfrac23$: зміна вибору подвоює шанс виграти.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Два кубики: $X$ і $Y$ — кількості очок. Підтверди обчисленням, що $M(X \cdot Y) = M(X) \cdot M(Y)$, і поясни, чому для $X$ і $X$ це не виконується.</p></div>
+            <div class="b-sol"><p>$M(X \cdot Y) = \tfrac{1}{36}\sum_{x, y} x y = \tfrac{1}{36} \cdot 21 \cdot 21 = 12{,}25 = 3{,}5^2$. Для $X \cdot X$: $M(X^2) = \tfrac{91}{6} \approx 15{,}17 \neq 12{,}25$, бо $X$ не є незалежною від самої себе.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У таблиці 2 × 2 $P(A) = 0{,}5$ і $P(B) = 0{,}4$. У яких межах може лежати $P(A \cap B)$? За якого значення $A$ і $B$ незалежні?</p></div>
+            <div class="b-sol"><p>Усі клітинки щонайменше 0: $P(A \cap B) \le 0{,}4$, а $P(\overline{A} \cap \overline{B}) = 1 - 0{,}9 + P(A \cap B) \ge 0$ виконується завжди. Отже, $0 \le P(A \cap B) \le 0{,}4$; незалежні для $0{,}2$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: спадщина Байєса" data-toc-k="Е" data-toc-short="Байєс">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Теорема з посмертних паперів</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Томас Байєс був пастором у Танбридж-Веллсі в Англії й помер у квітні 1761 року. Свою знамениту ідею він так і не опублікував. Серед його паперів друг Річард Прайс знайшов статтю,
+                опрацював її, написав до неї вступ і додаток і в грудні 1763 року представив Лондонському королівському товариству.</p>
+            <p>Байєс поставив питання, на яке доти ніхто чітко не відповів: спостерігають лише <b>наслідки</b>, наприклад, як часто настає подія. Що з цього можна сказати про невідому <b>причину</b> —
+                про саму ймовірність? Він думав про кульки, що котяться по столу, і рахував від результату назад. Ця «обернена ймовірність» — саме перевертання дерева з пункту 2.</p>
+            <p>Незалежно від нього кілька років потому до тієї самої ідеї дійшов П’єр-Симон Лаплас і зробив її відомою. Сьогодні ця формула працює в спам-фільтрах, медичній діагностиці й машинному навчанні.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Thomas Bayes, Richard Price: «An Essay towards Solving a Problem in the Doctrine of Chances», Philosophical Transactions of the Royal Society 53 (1763), с. 370–418.</p>
+            <p class="b-note"><b>Перевір обчисленням:</b> з числами експрес-тесту з прикладу 3 другий незалежний позитивний тест підвищує ймовірність хвороби приблизно з $28\,\%$ до приблизно $88\,\%$.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>УМОВНА ЙМОВІРНІСТЬ</h4><p>$P_A(B) = \tfrac{P(A \cap B)}{P(A)}$; у таблиці — клітинка, поділена на суму рядка чи стовпця.</p></div>
+        <div><p>Автобус за умови «за містом»: $\tfrac{60}{80} = 0{,}75$</p></div></div>
+    <div class="b-rueck"><div><h4>ТЕОРЕМА МНОЖЕННЯ</h4><p>$P(A \cap B) = P(A) \cdot P_A(B)$: 1-ше правило для гілок.</p></div>
+        <div><p>Дві червоні без повернення: $\tfrac{4}{10} \cdot \tfrac39$</p></div></div>
+    <div class="b-rueck"><div><h4>ПОВНА ЙМОВІРНІСТЬ</h4><p>$P(B) = P(A)\,P_A(B) + P(\overline{A})\,P_{\overline{A}}(B)$.</p></div>
+        <div><p>Позитивний: $0{,}019 + 0{,}049 = 0{,}068$</p></div></div>
+    <div class="b-rueck"><div><h4>ФОРМУЛА БАЙЄСА</h4><p>$P_B(A) = \tfrac{P(A)\,P_A(B)}{P(B)}$; обернене дерево, природні частоти.</p></div>
+        <div><p>$P_+(K) \approx 0{,}279$: 190 із 680 позитивних</p></div></div>
+    <div class="b-rueck"><div><h4>НЕЗАЛЕЖНІСТЬ</h4><p>$P(A \cap B) = P(A) \cdot P(B)$; для випадкових величин — для всіх пар значень.</p></div>
+        <div><p>Парне й щонайбільше 2: $\tfrac16 = \tfrac12 \cdot \tfrac13$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="0,6" data-ph="P ="><p class="b-q-text">$P(A) = 0{,}5$ і $P(A \cap B) = 0{,}3$. Чому дорівнює $P_A(B)$?</p><div class="b-sol"><p>$\tfrac{0{,}3}{0{,}5} = 0{,}6$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="P(B) ="><p class="b-q-text">$P(A) = 0{,}5$, $P_A(B) = 0{,}8$, $P_{\overline{A}}(B) = 0{,}2$. Чому дорівнює $P(B)$?</p><div class="b-sol"><p>$0{,}4 + 0{,}1 = 0{,}5$</p></div></div>
+            <div class="b-q" data-ans="0,8" data-ph="P ="><p class="b-q-text">З тими самими числами: чому дорівнює $P_B(A)$?</p><div class="b-sol"><p>$\tfrac{0{,}4}{0{,}5} = 0{,}8$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="0,165" data-tol="0.001" data-ph="P ="><p class="b-q-text">$0{,}5\,\%$ населення хворі; тест розпізнає $98\,\%$ хворих і позитивний у $2{,}5\,\%$ здорових. Чому дорівнює $P_+(K)$ (три знаки після коми)?</p><div class="b-sol"><p>$\tfrac{0{,}005 \cdot 0{,}98}{0{,}005 \cdot 0{,}98 + 0{,}995 \cdot 0{,}025} = \tfrac{0{,}0049}{0{,}029775} \approx 0{,}165$</p></div></div>
+            <div class="b-q" data-ans="0,0298" data-tol="0.0001" data-ph="P(+) ="><p class="b-q-text">З тими самими числами: яка частка всіх протестованих має позитивний тест (чотири знаки після коми)?</p><div class="b-sol"><p>$P(+) = 0{,}005 \cdot 0{,}98 + 0{,}995 \cdot 0{,}025 = 0{,}029775 \approx 0{,}0298$</p></div></div>
+            <div class="b-q" data-ans="0,12" data-ph="P ="><p class="b-q-text">$A$ і $B$ незалежні, $P(A) = 0{,}4$ і $P(\overline{B}) = 0{,}7$. Чому дорівнює $P(A \cap B)$?</p><div class="b-sol"><p>$P(B) = 0{,}3$, отже, $0{,}4 \cdot 0{,}3 = 0{,}12$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-bedingt-bayes.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">УМОВНА ЙМОВІРНІСТЬ І ФОРМУЛА БАЙЄСА</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-unabhaengigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">НЕЗАЛЕЖНІСТЬ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, поглиблений курс · тематичний блок 4 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-gy11lk-stoch.js"></script>
+<script src="../../js/buch-uk/gy11lk-stoch.js"></script>
+</body>
+</html>
