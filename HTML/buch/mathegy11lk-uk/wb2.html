@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика GY 11 LK · Розділ В · Чисельні методи | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Графічне розв’язування, метод поділу навпіл, метод Ньютона, метод простої ітерації, теорема Банаха. Розділ В інтерактивного підручника Математика · Gymnasium 11 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · GYMNASIUM 11 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 2 · СІЧЕНЬ</p>
+            <h1>Чисельні методи</h1>
+            <p class="b-hero-lead">Рівняння $\cos x = x$ має рівно один розв’язок, але жодна формула його не дає. Його можна лише <b>наблизити</b> — зате як завгодно точно:
+                поділом проміжку навпіл, дотичними за Ньютоном або раз у раз натискаючи $\cos$. У поглибленому курсі ти з’ясовуєш, <b>чому</b> метод
+                збігається, як швидко і коли він дає збій, — аж до теореми, яку Стефан Банах довів 1922 року.</p>
+            <div class="b-chips"><span class="b-chip">10 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">3 СТОРІНКИ ВПРАВ</span><span class="b-chip">CAS</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["cos(x)","x"]' data-labels='["cos x","y = x"]' data-lat="[2.2,1.25]" data-x="-0.5,2.6" data-y="-0.6,1.5" data-pts="[[0.739,0.739]]" data-h="240" data-aria="Графіки cos x і y = x перетинаються приблизно в точці 0,739"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>розв’язувати рівняння <b>графічно</b> й знаходити початкові значення</li>
+                <li>впевнено застосовувати <b>метод бісекції</b> і <b>метод Ньютона</b>, зокрема за допомогою рекурсії або списків у CAS</li>
+                <li>знати загальний <b>ітераційний метод</b> $x_{n+1} = \varphi(x_n)$ і його умову збіжності $|\varphi'| < 1$</li>
+                <li>оцінювати, коли доречний алгебраїчний, графічний чи чисельний метод</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1" data-ph="Число"><p class="b-q-text">$f(x) = x^3 + x - 1$. Чому дорівнює $f(1)$?</p><div class="b-sol"><p>$1 + 1 - 1 = 1$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f$ неперервна, $f(0) < 0$ і $f(1) > 0$. Що з цього випливає?</p><div class="b-mc"><button>$f$ має нуль на $(0;\, 1)$.</button><button>$f$ має там рівно два нулі.</button><button>Нічого.</button></div><div class="b-sol"><p>Графік мусить перетнути вісь $x$ (розділ 1.1, неперервність).</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має дотична до $y = x^2 - 3$ у точці $x = -1$?</p><div class="b-sol"><p>$f'(x) = 2x$, отже, −2.</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">Де пряма $y = 2x - 1$ перетинає вісь $x$?</p><div class="b-sol"><p>$2x - 1 = 0$, $x = \tfrac12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ВГАДАЙ ЧИСЛО</div>
+            <div class="b-text"><p>Хтось загадує число від 1 до 1000 і каже лише «більше» або «менше».</p>
+                <ul><li>За якою стратегією ви знайдете його найшвидше? Скільки запитань знадобиться щонайбільше?</li><li>Як та сама ідея допомагає з рівнянням $x^3 + x - 1 = 0$?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ФОКУС ІЗ КАЛЬКУЛЯТОРОМ</div>
+            <div class="b-text"><p>Увімкніть на калькуляторі радіани, введіть будь-яке число й раз у раз натискайте <code>cos</code>.</p>
+                <ul><li>Що відбувається? Чи залежить результат від початкового числа?</li><li>Спробуйте те саме з <code>x²</code> замість <code>cos</code> — один раз почавши з 0,9, а один раз — з 1,1.</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДОТИЧНІ ЯК ДОРОГОВКАЗИ</div>
+            <div class="b-text"><p>Побудуйте великий графік $y = x^2 - 2$. Проведіть дотичну в точці $x = 2$ і з’ясуйте, де вона перетинає вісь $x$.</p>
+                <ul><li>Повторіть це в новій точці. Наскільки ви близько до $\sqrt2$?</li><li>Коли такий спосіб міг би не спрацювати?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Графічний розв’язок і бісекція" data-toc-k="1" data-toc-short="1 Бісекція">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Графічне розв’язування й метод бісекції</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Під час гри «вгадай число» кожне запитання ділить діапазон навпіл: після 10 запитань із 1000 чисел залишається одне, бо $2^{10} = 1024$.
+                Так само з $f(x) = x^3 + x - 1$: $f(0) = -1 < 0$ і $f(1) = 1 > 0$, між ними лежить нуль. Перевіряють середину й залишають ту половину, на кінцях якої $f$ має різні знаки.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ГРАФІЧНИЙ СПОСІБ І БІСЕКЦІЯ</div>
+                <div class="b-text">
+                    <p><b>Графічно:</b> розв’язки рівняння $g(x) = h(x)$ — це абсциси точок перетину графіків $g$ і $h$, або нулі функції $f = g - h$. Так дізнаються кількість розв’язків і початкові значення.</p>
+                    <p><b>Теорема про проміжне значення:</b> якщо $f$ неперервна на $[a;\, b]$, а $f(a)$ і $f(b)$ мають різні знаки, то $f$ має нуль на $(a;\, b)$.</p>
+                    <p><b>Метод бісекції (поділу навпіл):</b> обчисли $m = \tfrac{a + b}{2}$. Якщо $f(a)$ і $f(m)$ мають різні знаки, новий проміжок — $[a;\, m]$, інакше $[m;\, b]$.
+                        Після $n$ кроків довжина проміжку дорівнює $\tfrac{b - a}{2^n}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Повільно, але надійно:</b> метод бісекції завжди збігається, якщо виконано умови. Але за крок він дає лише один двійковий знак — для трьох десяткових знаків потрібно близько десяти кроків.</p>
+            <p class="b-note"><b>У CAS:</b> у таблиці поруч стоять $a$, $b$, $m$ і $f(m)$. За допомогою умов (<code>when</code>) будують наступний рядок.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДІЛИМО ПРОМІЖКИ НАВПІЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й ділі проміжок навпіл крок за кроком. Таблиця показує, як проміжок навколо нуля зменшується.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТРИ КРОКИ</div>
+            <div class="b-text"><p>Виконай для $f(x) = x^3 + x - 1$ на $[0;\, 1]$ три кроки методу бісекції.</p></div>
+            <div class="b-sol"><p>$m = 0{,}5$: $f(0{,}5) = -0{,}375 < 0$, новий проміжок $[0{,}5;\, 1]$.</p>
+                <p>$m = 0{,}75$: $f(0{,}75) \approx 0{,}172 > 0$, новий проміжок $[0{,}5;\, 0{,}75]$.</p>
+                <p>$m = 0{,}625$: $f(0{,}625) \approx -0{,}131 < 0$, <span class="b-res">новий проміжок $[0{,}625;\, 0{,}75]$</span>. Нуль дорівнює $0{,}6823\ldots$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ДЕ МЕТОД БІСЕКЦІЇ ДАЄ ЗБІЙ</div>
+            <div class="b-text"><p>Застосуй метод бісекції: а) $f(x) = (x - 1)^2$ на $[0;\, 3]$ &nbsp; б) $g(x) = \tfrac{1}{x - 1}$ на $[0;\, 3]$. Що йде не так?</p></div>
+            <div class="b-sol"><p>а) $f(0) = 1 > 0$ і $f(3) = 4 > 0$: зміни знака немає, метод навіть не стартує, хоча в точці 1 є нуль (кратності 2).</p>
+                <p>б) $g(0) = -1 < 0$, $g(3) = \tfrac12 > 0$. Метод працює й приходить до 1, але там <b>полюс</b>, а не нуль.
+                    <span class="b-res">Порушено умову «неперервна на $[a;\, b]$».</span> Спочатку подумай, а потім доручай обчислення.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи графічно $e^x = 3 - x$. Скільки розв’язків? На якому проміжку довжиною 1 лежить розв’язок? Знайди його за допомогою CAS із трьома знаками після коми.</p></div>
+            <div class="b-sol"><p>$e^x$ зростає, $3 - x$ спадає: рівно одна точка перетину. $f(x) = e^x + x - 3$: $f(0) = -2$, $f(1) \approx 0{,}72$. Розв’язок $x \approx 0{,}792$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Виконай для $f(x) = x^3 - 2x - 5$ на $[2;\, 3]$ три кроки методу бісекції.</p></div>
+            <div class="b-sol"><p>$f(2) = -1$, $f(3) = 16$. $f(2{,}5) = 5{,}625$: $[2;\, 2{,}5]$. $f(2{,}25) \approx 1{,}89$: $[2;\, 2{,}25]$. $f(2{,}125) \approx 0{,}35$: $[2;\, 2{,}125]$. Нуль дорівнює $2{,}0946\ldots$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Скільки щонайменше кроків методу бісекції потрібно на $[1;\, 2]$, щоб проміжок став коротшим за 0,001? А за $10^{-6}$?</p></div>
+            <div class="b-sol"><p>$2^{-n} < 0{,}001 \iff 2^n > 1000$: $n = 10$. Для $10^{-6}$: $2^n > 10^6$, $n > \tfrac{6}{\lg 2} \approx 19{,}9$, отже, 20 кроків.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^3 - 3x + 1$. З’ясуй графічно, скільки нулів має $f$, і вкажи для кожного початковий проміжок довжиною 1 зі зміною знака.</p></div>
+            <div class="b-sol"><p>Три нулі. $f(-2) = -1$, $f(-1) = 3$, $f(0) = 1$, $f(1) = -1$, $f(2) = 3$: проміжки $[-2;\, -1]$, $[0;\, 1]$ і $[1;\, 2]$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: якщо після $n$ кроків методу бісекції взяти за наближення середину проміжку, то похибка становить щонайбільше $\tfrac{b - a}{2^{n + 1}}$.</p></div>
+            <div class="b-sol"><p>За теоремою про проміжне значення в кожному проміжку $[a_n;\, b_n]$ лежить нуль $x^*$, і $b_n - a_n = \tfrac{b - a}{2^n}$. Середина віддалена від будь-якої точки проміжку щонайбільше на половину його довжини: $|m_n - x^*| \le \tfrac{b - a}{2^{n + 1}}$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,5" data-ph="a ="><p class="b-q-text">Метод бісекції для $x^2 - 3$ на $[1;\, 2]$: де починається проміжок після першого кроку?</p><div class="b-sol"><p>$f(1{,}5) = -0{,}75 < 0$, отже, $[1{,}5;\, 2]$.</p></div></div>
+        <div class="b-q" data-ans="7" data-ph="Кроки"><p class="b-q-text">Скільки кроків потрібно, щоб зменшити проміжок довжиною 1 до довжини, меншої за 0,01?</p><div class="b-sol"><p>$2^7 = 128 > 100$, а $2^6 = 64$ замало.</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Що потрібно методу бісекції на $[a;\, b]$?</p><div class="b-mc"><button>лише зміна знака</button><button>лише неперервність</button><button>неперервність і зміна знака</button></div><div class="b-sol"><p>І те, й інше, інакше, як у прикладі 2, потрапиш у полюс або метод навіть не стартує.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Метод Ньютона" data-toc-k="2" data-toc-short="2 Ньютон">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Метод Ньютона</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Поблизу нуля графік схожий на свою дотичну (розділ 1.2). Тож замість кривої беруть дотичну й обчислюють її нуль — для цього є формула.
+                Дотична в точці $x_n$: $y = f(x_n) + f'(x_n)(x - x_n)$. Вона перетинає вісь $x$ у точці $x = x_n - \tfrac{f(x_n)}{f'(x_n)}$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОД НЬЮТОНА</div>
+                <div class="b-text">
+                    <p>Від початкового значення $x_0$: $\displaystyle x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.</p>
+                    <p>Якщо почати досить близько до простого нуля, метод збігається дуже швидко: кількість правильних знаків приблизно <b>подвоюється</b> на кожному кроці (квадратична збіжність).</p>
+                    <p><b>Метод може дати збій:</b> якщо $f'(x_n) = 0$ (горизонтальна дотична) або початкове значення невдале (послідовність перескакує до іншого нуля, утікає або потрапляє в цикл).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У CAS:</b> введи рекурсію $x_{n+1} = x_n - f(x_n)/f'(x_n)$ з початковим значенням і виведи послідовність у таблиці.</p>
+            <p class="b-note"><b>Зупинка:</b> обчислення припиняють, коли два наближення вже не відрізняються в потрібних знаках, і перевіряють $f(x_n) \approx 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДОТИЧНИМИ ДО НУЛЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Тягни початкове значення й іди крок за кроком. Для $x^3 - 2x + 2$ спробуй почати з 0.</p>
+        <div data-widget="newton"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗНАКИ ПОДВОЮЮТЬСЯ</div>
+            <div class="b-text"><p>Обчисли $\sqrt2$ методом Ньютона для $f(x) = x^2 - 2$, початок $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$x_{n+1} = x_n - \tfrac{x_n^2 - 2}{2x_n} = \tfrac12\left(x_n + \tfrac{2}{x_n}\right)$ — давнє правило Герона.</p>
+                <p>$x_1 = 1{,}5$; $x_2 = 1{,}41\underline{6}\,667$; $x_3 = 1{,}41421\underline{5}\,686$; $x_4 = 1{,}41421356237\underline{4}\,69$.</p>
+                <p><span class="b-res">Правильних знаків: 1, 3, 6, 12</span>. Порівняно з $\sqrt2 = 1{,}414\,213\,562\,373\,095\ldots$ їх кількість на кожному кроці подвоюється.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЦИКЛ</div>
+            <div class="b-text"><p>Застосуй метод Ньютона до $f(x) = x^3 - 2x + 2$ — один раз з $x_0 = 0$, один раз з $x_0 = -2$.</p></div>
+            <div class="b-sol"><p>$x_{n+1} = x_n - \tfrac{x_n^3 - 2x_n + 2}{3x_n^2 - 2}$. Початок 0: $x_1 = 0 - \tfrac{2}{-2} = 1$, $x_2 = 1 - \tfrac{1}{1} = 0$ і так далі: <b>цикл</b> $0, 1, 0, 1, \ldots$</p>
+                <p>Початок −2: $x_1 = -1{,}8$, $x_2 \approx -1{,}76995$, $x_3 \approx -1{,}769293$. <span class="b-res">Нуль дорівнює −1,7693.</span> Усе вирішує початкове значення.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли методом Ньютона два наближення $\sqrt5$ з $f(x) = x^2 - 5$ і $x_0 = 2$ — без допоміжних засобів, звичайними дробами.</p></div>
+            <div class="b-sol"><p>$x_1 = 2 - \tfrac{-1}{4} = \tfrac94 = 2{,}25$; $x_2 = \tfrac94 - \tfrac{1/16}{9/2} = \tfrac94 - \tfrac{1}{72} = \tfrac{161}{72} \approx 2{,}23611$. Точно: 2,23607.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи $x^3 - 2x - 5 = 0$ методом Ньютона, початок $x_0 = 2$. Порівняй із вправою 2.</p></div>
+            <div class="b-sol"><p>$x_1 = 2 - \tfrac{-1}{10} = 2{,}1$; $x_2 \approx 2{,}094568$; $x_3 \approx 2{,}094551$. Після двох кроків метод Ньютона точніший за три кроки методу бісекції.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи $\cos x = x$ методом Ньютона, початок $x_0 = 1$. Скільки кроків тобі потрібно для шести знаків після коми?</p></div>
+            <div class="b-sol"><p>$f(x) = \cos x - x$, $f'(x) = -\sin x - 1$. $x_1 \approx 0{,}750364$, $x_2 \approx 0{,}739113$, $x_3 \approx 0{,}739085$: три кроки.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За яких початкових значень метод Ньютона для $f(x) = x^3 - 3x$ одразу зупиняється? Що відбувається з $x_0 = 1$?</p></div>
+            <div class="b-sol"><p>Якщо $f'(x_0) = 3x_0^2 - 3 = 0$, тобто $x_0 = \pm 1$: дотична горизонтальна й не перетинає вісь $x$. $x_0 = 1$ — саме таке початкове значення.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Покажи: метод Ньютона для $f(x) = \tfrac1x - a$ ($a > 0$) має вигляд $x_{n+1} = x_n(2 - a x_n)$. Чому це зручно для комп’ютера? Обчисли так $\tfrac17$ з $x_0 = 0{,}1$.</p></div>
+            <div class="b-sol"><p>$f'(x) = -\tfrac{1}{x^2}$: $x - \tfrac{1/x - a}{-1/x^2} = x + x^2\left(\tfrac1x - a\right) = 2x - ax^2$. Ділення тут немає, лише множення: так ділять деякі процесори.
+                $x_1 = 0{,}13$, $x_2 = 0{,}1417$, $x_3 \approx 0{,}142848$, $\tfrac17 = 0{,}142857\ldots$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,75" data-ph="x₁ ="><p class="b-q-text">Метод Ньютона для $x^2 - 3$ з $x_0 = 2$: чому дорівнює $x_1$?</p><div class="b-sol"><p>$2 - \tfrac14 = 1{,}75$</p></div></div>
+        <div class="b-q" data-ans="10/3" data-ph="x₁ ="><p class="b-q-text">Метод Ньютона для $x^3 - 8$ з $x_0 = 1$: чому дорівнює $x_1$?</p><div class="b-sol"><p>$1 - \tfrac{-7}{3} = \tfrac{10}{3}$. Далеко від цілі: початок невдалий, але послідовність однаково приходить до 2.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Коли метод Ньютона зупиняється?</p><div class="b-mc"><button>коли $f(x_n) = 1$</button><button>коли $f'(x_n) = 0$</button><button>коли $x_n$ від’ємне</button></div><div class="b-sol"><p>Тоді дотична горизонтальна, і довелося б ділити на 0.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Нерухомі точки й теорема Банаха" data-toc-k="3" data-toc-short="3 Нерухомі точки">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Нерухомі точки й теорема Банаха</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Хто раз у раз натискає <code>cos</code>, приходить до $0{,}739085\ldots$, хоч із чого почни. Це число вже не змінюється: $\cos(0{,}739085) = 0{,}739085$.
+                Воно — <b>нерухома точка</b> функції $\cos$ і розв’язок рівняння $\cos x = x$. А з $x^2$ число 0,9 незабаром стає 0, а 1,1 — чимось величезним, хоча 1 — нерухома точка. У чому річ?</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОД ПРОСТОЇ ІТЕРАЦІЇ</div>
+                <div class="b-text">
+                    <p>Рівняння записують у вигляді $x = \varphi(x)$ і обчислюють $x_{n+1} = \varphi(x_n)$. Якщо послідовність збігається, то до <b>нерухомої точки</b> $x^* = \varphi(x^*)$.</p>
+                    <p><b>Умова збіжності:</b> якщо $\varphi$ відображає проміжок $I = [a;\, b]$ у себе і $|\varphi'(x)| \le L < 1$ для всіх $x \in I$, то $\varphi$ має на $I$ рівно одну нерухому точку,
+                        і послідовність збігається до неї з будь-якого початкового значення з $I$. При цьому $|x_n - x^*| \le \tfrac{L^n}{1 - L}\,|x_1 - x_0|$.</p>
+                    <p>Якщо $|\varphi'(x^*)| > 1$, нерухома точка <b>відштовхувальна</b>: ітерація її не знаходить.</p>
+                    <p>Це окремий випадок <b>теореми Банаха про нерухому точку</b> (1922) для стискних відображень (принцип стискних відображень).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Чому $|\varphi'| < 1$?</b> Поблизу $x^*$ маємо $x_{n+1} - x^* = \varphi(x_n) - \varphi(x^*) \approx \varphi'(x^*)\,(x_n - x^*)$. На кожному кроці похибка приблизно множиться на $\varphi'(x^*)$.</p>
+            <p class="b-note"><b>Метод Ньютона — теж ітерація нерухомої точки:</b> $\varphi(x) = x - \tfrac{f(x)}{f'(x)}$. У простому нулі $\varphi'(x^*) = 0$, тому він такий швидкий.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПАВУТИННЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Угору до графіка $\varphi$, горизонтально до прямої $y = x$, знову вертикально до графіка: так виглядає $x_{n+1} = \varphi(x_n)$. Тягни початкове значення й порівняй шість функцій.</p>
+        <div data-widget="fixpunkt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · cos x = x</div>
+            <div class="b-text"><p>Покажи за умовою збіжності, що $x_{n+1} = \cos x_n$ збігається для будь-якого початку з $[0;\, 1]$. Скільки кроків для трьох знаків гарантує оцінка похибки?</p></div>
+            <div class="b-sol"><p>$\cos$ спадає на $[0;\, 1]$ від 1 до $\cos 1 \approx 0{,}540$: $[0;\, 1]$ відображається в себе. $|\varphi'(x)| = \sin x \le \sin 1 \approx 0{,}841 = L < 1$.</p>
+                <p>З $x_0 = 1$, $x_1 \approx 0{,}540$: $\tfrac{0{,}841^n}{0{,}159} \cdot 0{,}460 \le 0{,}001$ від <span class="b-res">$n = 47$</span>.
+                    Насправді досить 15 кроків: оцінка обережна, бо всюди рахує з найгіршим $L$, а поблизу $x^*$ маємо $|\varphi'| \approx 0{,}67$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ТРИ ШЛЯХИ ДО √2</div>
+            <div class="b-text"><p>Рівняння $x^2 = 2$ можна по-різному записати у вигляді $x = \varphi(x)$. Порівняй $\varphi_1(x) = \tfrac2x$, $\varphi_2(x) = x - \tfrac{x^2 - 2}{4}$ і $\varphi_3(x) = \tfrac12\left(x + \tfrac2x\right)$.</p></div>
+            <div class="b-sol"><p>$\varphi_1'(\sqrt2) = -\tfrac{2}{2} = -1$: висновку немає, і справді виходить цикл $1, 2, 1, 2, \ldots$</p>
+                <p>$\varphi_2'(\sqrt2) = 1 - \tfrac{\sqrt2}{2} \approx 0{,}29$: збіжність, похибка за крок зменшується приблизно до третини (1,25; 1,359; 1,397; 1,409; …).</p>
+                <p>$\varphi_3'(\sqrt2) = \tfrac12 - \tfrac{1}{2} = 0$: <span class="b-res">це метод Ньютона, і він із великим відривом найшвидший.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Виконай чотири ітерації $\varphi(x) = \sqrt{x + 2}$ з $x_0 = 0$. До якої нерухомої точки прямує послідовність? Підтверди її алгебраїчно.</p></div>
+            <div class="b-sol"><p>1,414; 1,848; 1,962; 1,990. $x = \sqrt{x + 2} \Rightarrow x^2 - x - 2 = 0 \Rightarrow x = 2$ (розв’язок −1 відпадає, бо корінь не буває від’ємним).</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди нерухомі точки $\varphi(x) = x^2 - 2$ і визнач, притягувальні вони чи відштовхувальні.</p></div>
+            <div class="b-sol"><p>$x^2 - x - 2 = 0$: $x = 2$ і $x = -1$. $\varphi'(2) = 4$, $\varphi'(-1) = -2$: обидві відштовхувальні.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Рівняння $x^3 + x - 1 = 0$ (розв’язок 0,6823) можна записати як $x = \tfrac{1}{1 + x^2}$ або як $x = 1 - x^3$. Яка форма придатна для ітерації? Обґрунтуй за допомогою $\varphi'$.</p></div>
+            <div class="b-sol"><p>$\varphi_1(x) = \tfrac{1}{1 + x^2}$: $\varphi_1'(x^*) = -\tfrac{2x^*}{(1 + x^{*2})^2} \approx -0{,}64$, притягувальна. $\varphi_2(x) = 1 - x^3$: $\varphi_2'(x^*) = -3x^{*2} \approx -1{,}40$, відштовхувальна. Отже, перша форма.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Оціни, який метод ти обереш, і обґрунтуй: а) $x^2 - 5x + 6 = 0$ &nbsp; б) $x^5 - x - 1 = 0$ &nbsp; в) $e^{-x} = x$ &nbsp; г) $\sin x = \tfrac{x}{2}$, усі розв’язки</p></div>
+            <div class="b-sol"><p>а) алгебраїчно, за формулою коренів квадратного рівняння: точно 2 і 3. &nbsp; б) формули немає, чисельно (метод Ньютона). &nbsp; в) метод простої ітерації з $\varphi(x) = e^{-x}$, бо $|\varphi'| < 1$ поблизу розв’язку 0,567. &nbsp;
+                г) спочатку графічно: три розв’язки, 0 і $\pm 1{,}8955$; потім метод Ньютона з початковими значеннями з рисунка.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: якщо $|\varphi(x) - \varphi(y)| \le L\,|x - y|$ з $L < 1$ для всіх $x, y \in I$, то $\varphi$ має на $I$ щонайбільше одну нерухому точку. (З $|\varphi'| \le L$ ця нерівність випливає за теоремою Лагранжа про середнє значення.)</p></div>
+            <div class="b-sol"><p>Якщо $x^*$ і $y^*$ — нерухомі точки, то $|x^* - y^*| = |\varphi(x^*) - \varphi(y^*)| \le L\,|x^* - y^*|$. Якби $x^* \neq y^*$, можна було б поділити на $|x^* - y^*| > 0$ і отримати $1 \le L$ — суперечність. Отже, $x^* = y^*$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="6" data-ph="x* ="><p class="b-q-text">Яку нерухому точку має $\varphi(x) = \tfrac12 x + 3$?</p><div class="b-sol"><p>$x = \tfrac12 x + 3 \iff x = 6$</p></div></div>
+        <div class="b-q" data-ans="0,25" data-ph="φ′(2) ="><p class="b-q-text">Чому дорівнює $\varphi'(x^*)$ для $\varphi(x) = \sqrt{x + 2}$ у нерухомій точці $x^* = 2$?</p><div class="b-sol"><p>$\tfrac{1}{2\sqrt{4}} = \tfrac14$, притягувальна.</p></div></div>
+        <div class="b-q" data-ans="0,540" data-tol="0.001" data-ph="x₂ ="><p class="b-q-text">$x_{n+1} = \cos x_n$ з $x_0 = 0$. Чому дорівнює $x_2$ (три знаки після коми)?</p><div class="b-sol"><p>$x_1 = \cos 0 = 1$, $x_2 = \cos 1 \approx 0{,}540$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.5:</b> рятувальниця має розв’язати $T'(x) = 0$. Знайди розв’язок методом Ньютона в CAS, початок $x_0 = 40$.</p></div>
+            <div class="b-sol"><p>З $T'(x) = \tfrac{x}{6\sqrt{900 + x^2}} - \tfrac{50 - x}{2\sqrt{400 + (50 - x)^2}}$ і похідною $T''$ з CAS послідовність за кілька кроків збігається до $x \approx 44{,}26$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Для методу Ньютона $\varphi(x) = x - \tfrac{f(x)}{f'(x)}$. Покажи за правилом для частки $\left(\tfrac uv\right)' = \tfrac{u'v - uv'}{v^2}$, що $\varphi'(x) = \tfrac{f(x)\,f''(x)}{f'(x)^2}$, і зроби висновок, що $\varphi'(x^*) = 0$ у простому нулі.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac{f}{f'}\right)' = \tfrac{f'^2 - f f''}{f'^2} = 1 - \tfrac{f f''}{f'^2}$, отже, $\varphi' = 1 - 1 + \tfrac{f f''}{f'^2}$. У простому нулі $f(x^*) = 0$ і $f'(x^*) \neq 0$, отже, $\varphi'(x^*) = 0$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи $e^{-x} = x$ трьома способами: графічно, трьома кроками методу бісекції на $[0;\, 1]$ і методом простої ітерації $x_{n+1} = e^{-x_n}$ з $x_0 = 0{,}5$. Порівняй, скільки роботи потрібно.</p></div>
+            <div class="b-sol"><p>Точка перетину приблизно 0,57. Метод бісекції з $f(x) = e^{-x} - x$: $[0{,}5;\, 1]$, $[0{,}5;\, 0{,}75]$, $[0{,}5;\, 0{,}625]$. Ітерація: 0,607; 0,545; 0,580; 0,560; … до 0,5671,
+                притягувальна, бо $|\varphi'(x^*)| = e^{-x^*} = x^* \approx 0{,}57$. Обидва методи наближаються приблизно однаково швидко, метод Ньютона був би значно швидшим.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>За яких $c > 0$ послідовність $x_{n+1} = x_n - c\,(x_n^2 - 2)$ збігається до $\sqrt2$, якщо почати досить близько? За якого $c$ найшвидше?</p></div>
+            <div class="b-sol"><p>$\varphi'(x) = 1 - 2cx$, $\varphi'(\sqrt2) = 1 - 2\sqrt2\,c$. Умова $|1 - 2\sqrt2\,c| < 1 \iff 0 < c < \tfrac{1}{\sqrt2} \approx 0{,}707$. Найшвидше, коли $\varphi'(\sqrt2) = 0$: $c = \tfrac{1}{2\sqrt2} \approx 0{,}354$. У прикладі 6 було $c = 0{,}25$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Стефан Банах і Шотландська кав’ярня" data-toc-k="Е" data-toc-short="Банах">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Стефан Банах і Шотландська кав’ярня</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Стефан Банах, народжений 1892 року в Кракові, вивчав математику здебільшого самостійно. 1916 року математик Гуго Штейнгауз випадково почув у парку, як двоє молодих людей розмовляють про інтеграл Лебега,
+                і заговорив до них. Одним із них був Банах. Штейнгауз підтримував його, і 1920 року Банах подав у Львові свою докторську дисертацію, так і не закінчивши університетського навчання.</p>
+            <p>З цієї праці походить теорема з пункту 3, але в значно загальнішій формі: відображення, яке зменшує всі відстані щонайменше в стале число разів ($L < 1$),
+                має рівно одну нерухому точку, і ітерація знаходить її з будь-якого початку. Сьогодні так доводять, що диференціальні рівняння мають розв’язок, що пошукові системи можуть обчислити рейтинг сторінок, і багато іншого.</p>
+            <p>Банах і його колеги найохочіше працювали у Шотландській кав’ярні у Львові. Свої відкриті задачі вони записували в товстий зошит — «Шотландську книгу» — і призначали нагороди,
+                від пляшки вина до живої гуски. Банах пережив німецьку окупацію як годувальник вошей в інституті, де виготовляли вакцину від висипного тифу, і помер у серпні 1945 року.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Stefan Banach: «Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales», Fundamenta Mathematicae 3 (1922), с. 133–181.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ГРАФІЧНО</h4><p>Точки перетину $g$ і $h$ або нулі $g - h$: кількість розв’язків і початкові значення.</p></div>
+        <div><p>$e^x = 3 - x$: один розв’язок, приблизно 0,79</p></div></div>
+    <div class="b-rueck"><div><h4>МЕТОД БІСЕКЦІЇ</h4><p>Неперервність і зміна знака; після $n$ кроків довжина $\tfrac{b - a}{2^n}$. Надійно, але повільно.</p></div>
+        <div><p>Точність $10^{-6}$ на $[1;\, 2]$: 20 кроків</p></div></div>
+    <div class="b-rueck"><div><h4>МЕТОД НЬЮТОНА</h4><p>$x_{n+1} = x_n - \tfrac{f(x_n)}{f'(x_n)}$; знаки подвоюються; збій при $f' = 0$, циклах, невдалому початку.</p></div>
+        <div><p>$\sqrt2$: 1, 3, 6, 12 правильних знаків</p></div></div>
+    <div class="b-rueck"><div><h4>МЕТОД ПРОСТОЇ ІТЕРАЦІЇ</h4><p>$x_{n+1} = \varphi(x_n)$; $I$ у себе і $|\varphi'| \le L < 1$: рівно одна нерухома точка, збіжність з будь-якого початку (Банах).</p></div>
+        <div><p>$\cos$ на $[0;\, 1]$: $L = \sin 1 \approx 0{,}84$, $x^* = 0{,}739$</p></div></div>
+    <div class="b-rueck"><div><h4>ВИБІР МЕТОДУ</h4><p>Точно, якщо є формула; інакше спочатку графічний огляд, потім чисельно.</p></div>
+        <div><p>$|\varphi'(x^*)| > 1$: відштовхувальна, перетвори рівняння</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="0,125" data-ph="Довжина"><p class="b-q-text">Проміжок довжиною 4 ділять навпіл п’ять разів. Яка тоді його довжина?</p><div class="b-sol"><p>$\tfrac{4}{32} = 0{,}125$</p></div></div>
+            <div class="b-q" data-ans="19/6" data-ph="x₁ ="><p class="b-q-text">Метод Ньютона для $x^2 - 10$ з $x_0 = 3$: чому дорівнює $x_1$ (звичайним дробом)?</p><div class="b-sol"><p>$3 - \tfrac{-1}{6} = \tfrac{19}{6}$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="x* ="><p class="b-q-text">Яку нерухому точку має $\varphi(x) = \tfrac14 x + 3$?</p><div class="b-sol"><p>$\tfrac34 x = 3$, $x = 4$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="0,682" data-tol="0.001" data-ph="x ="><p class="b-q-text">Розв’яжи $x^3 + x - 1 = 0$ (три знаки після коми).</p><div class="b-sol"><p>$x \approx 0{,}682$</p></div></div>
+            <div class="b-q" data-ans="0,567" data-tol="0.001" data-ph="x ="><p class="b-q-text">Розв’яжи $e^{-x} = x$ (три знаки після коми).</p><div class="b-sol"><p>$x \approx 0{,}567$</p></div></div>
+            <div class="b-q" data-ans="1,895" data-tol="0.001" data-ph="x ="><p class="b-q-text">Який додатний розв’язок має $\sin x = \tfrac{x}{2}$ (три знаки після коми)?</p><div class="b-sol"><p>Метод Ньютона з початком 2: $x \approx 1{,}895$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-bisektion-newton.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МЕТОД БІСЕКЦІЇ Й МЕТОД НЬЮТОНА</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-iterationsverfahren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ІТЕРАЦІЙНІ МЕТОДИ</span><span class="b-lab-what">20 вправ із розв’язаннями</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Gymnasium, 11 клас, поглиблений курс · блок за вибором 2 за саксонською навчальною програмою Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-uk/numerik.js"></script>
+<script src="../../js/buch-gy11.js"></script>
+<script src="../../js/buch-uk/gy11.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-uk/gy11lk.js"></script>
+</body>
+</html>

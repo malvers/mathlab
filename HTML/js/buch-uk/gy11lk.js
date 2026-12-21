@@ -53,6 +53,8 @@ window.BuchUK && BuchUK.add('gy11lk', {
             'Пляж і вода: шлях рятувальниці від A через точку P на лінії води до плавця B',
         'Die Zeit T in Abhängigkeit vom Punkt x, an dem sie ins Wasser geht': 'Час T залежно від точки x, у якій вона заходить у воду',
         'Sand': 'Пісок', 'Wasser': 'Вода', 'T in s': 'T, с',
+        // fixpunkt (wb2): Fixpunkt = нерухома точка, anziehend / abstoßend = притягувальна / відштовхувальна, Spinnennetz = павутиння
+        'Funktion φ': 'Функція φ', 'Fixpunktiteration: Spinnennetz zwischen dem Graphen von φ und der Geraden y = x': 'Ітерація нерухомої точки: павутиння між графіком φ і прямою y = x',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
@@ -114,6 +116,20 @@ window.BuchUK && BuchUK.add('gy11lk', {
         ['Winkel zum Lot: im Sand $\\alpha = ', 'Кути з перпендикуляром: на піску $\\alpha = '], ['$, im Wasser $\\beta = ', '$, у воді $\\beta = '],
         ['$. Im Optimum ist $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: ', '$. В оптимумі $\\dfrac{\\sin\\alpha}{v_1} = \\dfrac{\\sin\\beta}{v_2}$: '],
         ['$ und $\\dfrac{\\sin ', '$ і $\\dfrac{\\sin '], ['$, das Brechungsgesetz.', '$ — закон заломлення.'],
+        // fixpunkt
+        ['10 Schritte', '10 кроків'],
+        ['Hier ist $\\varphi\'(x^*) = 0$: Die Folge konvergiert extrem schnell, die Zahl der richtigen Stellen verdoppelt sich etwa bei jedem Schritt (das ist das Newton-Verfahren für $x^2 - 2 = 0$).',
+            'Тут $\\varphi\'(x^*) = 0$: послідовність збігається надзвичайно швидко, кількість правильних знаків приблизно подвоюється на кожному кроці (це метод Ньютона для $x^2 - 2 = 0$).'],
+        ['Wegen $|\\varphi\'(x^*)| < 1$ ist der Fixpunkt <b>anziehend</b>: Nahe bei $x^*$ schrumpft der Fehler bei jedem Schritt etwa um diesen Faktor.',
+            'Оскільки $|\\varphi\'(x^*)| < 1$, нерухома точка <b>притягувальна</b>: поблизу $x^*$ похибка на кожному кроці приблизно множиться на це число.'],
+        [' Weil $\\varphi\' < 0$ ist, springt die Folge um den Fixpunkt herum (Spirale).', ' Оскільки $\\varphi\' < 0$, послідовність перескакує з одного боку нерухомої точки на інший (спіраль).'],
+        [' Weil $\\varphi\' > 0$ ist, nähert sie sich von einer Seite (Treppe).', ' Оскільки $\\varphi\' > 0$, вона наближається з одного боку (сходинки).'],
+        ['Hier ist $|\\varphi\'(x^*)| = 1$: Der Satz sagt nichts. Bei $\\varphi(x) = \\tfrac2x$ springt die Folge ewig zwischen zwei Werten hin und her, ein Zyklus.',
+            'Тут $|\\varphi\'(x^*)| = 1$: теорема нічого не каже. Для $\\varphi(x) = \\tfrac2x$ послідовність без кінця перескакує між двома значеннями — це цикл.'],
+        ['Wegen $|\\varphi\'(x^*)| > 1$ ist der Fixpunkt <b>abstoßend</b>: Selbst ganz nahe bei $x^*$ wächst der Fehler, die Folge läuft weg.',
+            'Оскільки $|\\varphi\'(x^*)| > 1$, нерухома точка <b>відштовхувальна</b>: навіть зовсім близько до $x^*$ похибка зростає, і послідовність утікає.'],
+        ['$ mit $\\varphi(x) = ', '$ з $\\varphi(x) = '], ['$, Fixpunkt $x^* \\approx ', '$, нерухома точка $x^* \\approx '], ['$ (grün), $|\\varphi\'(x^*)| \\approx ', '$ (зелена), $|\\varphi\'(x^*)| \\approx '],
+        ['\\text{sehr groß}', '\\text{дуже велике}'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs gy11lk/*)
