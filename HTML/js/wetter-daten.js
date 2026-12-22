@@ -355,8 +355,9 @@
     // the ensemble API takes these model names; its answer names them with the `ens` suffixes above (asked 22.12.2026)
     const ENS_ASK = 'ecmwf_ifs025,ecmwf_aifs025_ensemble,google_weathernext2_ensemble,icon_seamless,gfs_seamless';
     const ENS_API = 'https://ensemble-api.open-meteo.com/v1/ensemble';
-    // the proxy's address (no key in it - the keys live there as secrets); empty until it is deployed
-    const EXTRA_API = '';
+    // the proxy's address (no key in it - the keys live there as secrets). Not reachable or no key there: those rows are
+    // simply missing (the answer's sources say 'none' / 'expired' / 'error')
+    const EXTRA_API = 'https://fyfhxzyymmurlaenmzse.supabase.co/functions/v1/wetter-extra';
 
     // a quantile of a sorted array (linear between neighbours)
     function quant(a, p) {
@@ -459,7 +460,7 @@
             // Google has no main run: its row shows the middle of its 64 runs. AEMET and meteoblue bring their own chance
             // of rain; AEMET's amounts only reach about 3 days (mm null after that)
             return { name: m.name, sub: m.sub, tmax: d ? d.tmax : e.t50, mm: d ? (d.mm == null ? null : d.mm) : e.m50,
-                pw: e ? e.pw : d && d.pw != null ? d.pw : null, median: !d };
+                pw: e ? e.pw : d && d.pw != null ? d.pw : null, median: !d, own: !!m.extra };
         }).filter(Boolean);
         const es = Object.values(E);
         let ens = null, det = null;

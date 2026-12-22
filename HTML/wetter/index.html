@@ -526,7 +526,8 @@
                 const lv = n => '<svg class="bars lv' + n + '" viewBox="0 0 13 10" aria-hidden="true">' + BARS + '</svg>';
                 return head + line + odd + apart +
                     '<table class="mt"><thead><tr><th>Modell</th><th>Höchst</th><th>Regen</th><th>Chance</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-                    '<p class="legend">' + lv(0) + 'sicher · ' + lv(1) + 'eher sicher · ' + lv(2) + 'unsicher. Regen in mm, Chance = Anteil der Läufe mit Regen.</p>' +
+                    '<p class="legend">' + lv(0) + 'sicher · ' + lv(1) + 'eher sicher · ' + lv(2) + 'unsicher. Regen in mm, Chance = Anteil der Läufe mit Regen' +
+                    (c.rows.some(r => r.own) ? ' (' + c.rows.filter(r => r.own).map(r => esc(r.name)).join(', ') + ': eigene Wahrscheinlichkeit)' : '') + '.</p>' +
                     '<details class="how"><summary>So wird gerechnet</summary><p class="legend">' +
                     (e ? e.n + ' Ensembles mit zusammen ' + e.runs + ' Läufen (jedes Modell viele Male mit leicht anderen Startwerten gerechnet). ' +
                         '<b>Sicher</b>: 8 von 10 Läufen liegen beim Höchstwert höchstens ' + one(T.temp[0]) + '° auseinander, und Regen (ab 1' + NNBSP + 'mm) bringen höchstens ' +
