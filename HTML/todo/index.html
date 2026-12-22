@@ -356,8 +356,13 @@
         ul.list.kids > li:first-child { border-top: 1px solid var(--line); }
         /* the sub-items on a background of their own: the card, lightly tinted with the priority's colour
            (Doc 20.12.2026: "die Unterordner noch ein bisschen in einer anderen Hintergrundfarbe") */
-        ul.list.kids > li:not(.drag-fly):not(.nest-target) {
+        ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no) {
             background: linear-gradient(rgba(var(--c-rgb), var(--kid-tint)), rgba(var(--c-rgb), var(--kid-tint))), var(--card);
+        }
+        /* the third level (20261222_todo_three_levels.sql: Montag -> Einkaufen -> Milch): indented once more, a little more
+           of the colour */
+        ul.list.kids ul.list.kids > li:not(.drag-fly):not(.nest-target):not(.nest-no) {
+            background: linear-gradient(rgba(var(--c-rgb), calc(var(--kid-tint) * 1.6)), rgba(var(--c-rgb), calc(var(--kid-tint) * 1.6))), var(--card);
         }
         @media (max-width: 480px) { ul.list.kids { margin-left: 20px; } }
         /* held over the middle of an item for a moment: it lights up gold with "unter ..." - letting go puts the item there */
@@ -365,12 +370,20 @@
             position: relative; border-radius: 10px; background: rgba(var(--prio2), .14);
             box-shadow: inset 0 0 0 2px rgb(var(--prio2));
         }
-        ul.list li.nest-target::after {
+        ul.list li.nest-target::after, ul.list li.nest-no::after {
             content: attr(data-nest); position: absolute; top: -11px; right: 8px; z-index: 1; max-width: calc(100% - 64px);
             height: 22px; padding: 0 8px; border-radius: 6px; background: rgb(var(--prio2)); color: var(--ink-navy);
             font: 700 12px/22px Orbitron, sans-serif; letter-spacing: .04em;
             overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
         }
+        /* held over an item it may not go under (three levels at most, or a surprise into the other one's list): red with
+           "höchstens 3 Ebenen" / "geht nicht" - letting go there changes nothing; the status line only speaks after letting
+           go, so nothing shifts under the finger */
+        ul.list li.nest-no {
+            position: relative; border-radius: 10px; background: rgba(var(--prio1), .12);
+            box-shadow: inset 0 0 0 2px rgb(var(--prio1));
+        }
+        ul.list li.nest-no::after { background: rgb(var(--prio1)); color: var(--ink-light); }
 
         .gate { text-align: center; padding: 30px 16px; }
         .gate p { font: 15px/1.5 Raleway, sans-serif; color: var(--muted); margin: 0 0 18px; }
@@ -451,7 +464,7 @@
                     <div id="kidsSec" hidden>
                         <hr class="set-sep">
                         <span class="set-label">Unterpunkte</span>
-                        <p class="set-text">Am Griff ziehen und kurz mitten auf einem Eintrag halten, bis „unter …“ leuchtet – loslassen. Wieder raus: herausziehen, oder antippen und 1, 2, 3 oder WV.</p>
+                        <p class="set-text">Am Griff ziehen und kurz mitten auf einem Eintrag halten, bis „unter …“ leuchtet – loslassen. Bis zu drei Ebenen, z. B. Montag → Einkaufen → Milch. Wieder raus: herausziehen, oder antippen und 1, 2, 3 oder WV.</p>
                     </div>
                     <!-- surprise mode, how it works: only with two lists and once the database knows it (20261218_todo_private.sql) -->
                     <div id="surpriseSec" hidden>
@@ -629,8 +642,11 @@
             let privOk = false;      // the database knows private items (the SQL ran) - from the last load
             let surprise = false;    // surprise mode chosen on this device: new items private (works only with privOk)
             /* Sub-items (20261219_todo_parent.sql): parent_id = the item this one stands under (Lidl <- Ginger Ale, Montag <- the
-               day's errands). One level, always in the parent's list; a sub-item has its parent's priority, no WV of its own,
-               and is a surprise whenever its parent is one - the database holds to that, tidy() shows it at once. */
+               day's errands), always in the parent's list; a sub-item has its parent's priority, no WV of its own, and is a
+               surprise whenever its parent is one - the database holds to that, tidy() shows it at once.
+               Three levels (20261222_todo_three_levels.sql, Doc 22.12.2026: "Montag einkaufen und dann unter Einkaufen noch
+               die einzelnen Punkte"): Montag -> Einkaufen -> Milch, never deeper. */
+            const LEVELS = 3;
             let parentCol = true;    // Doc's page: ask for parent_id until a 400 says the column is not there yet (once per page load)
             let nestOk = false;      // the database knows sub-items (the SQL ran) - from the last load
             let folded = new Set();  // keys of the items shown with their sub-items folded in (default: unfolded)
@@ -663,25 +679,69 @@
             const byPos = (a, b) => a.pos - b.pos || ms(b.created_at) - ms(a.created_at) || b.id - a.id;
 
             /* the item x stands under: only while it is there - and open, or x checked too (an open sub-item of a checked
-               item shows as a plain one; checking an item sends its open ones back into the list anyway) */
+               item shows as a plain one; checking an item sends its open ones up a level anyway) - and only within the
+               three levels (a row that would stand deeper, or in a loop, shows as a plain one) */
             const keyIn = (list, id) => (list === 'own' ? 'o' : 'd') + id;
-            function parentOf(x) {
+            function shownUnder(x) {
                 if (x.parent_id === null) return null;
                 const p = byId(keyIn(x.list, x.parent_id));
-                return p && p !== x && p.parent_id === null && (!p.done || x.done) ? p : null;
+                return p && p !== x && (!p.done || x.done) ? p : null;
+            }
+            function parentOf(x) {
+                const p = shownUnder(x);
+                let up = p, n = 1;
+                while (up && n <= LEVELS) { if (up === x) return null; up = shownUnder(up); n++; }
+                return n > LEVELS ? null : p;
             }
             const kidsOf = p => items.filter(y => y.list === p.list && y.parent_id === p.id && parentOf(y) === p);
-            // any row under it, also one shown elsewhere: such an item never goes under another one (one level)
+            // any row under it, also one shown elsewhere (a fold is kept for it)
             const hasKids = p => items.some(y => y.list === p.list && y.parent_id === p.id);
-            /* what the database does to a sub-item, at once on the page: its parent's priority, no WV, a surprise with it */
+            /* As the database counts (its guard): p's level by parent_id (1 = a plain item), also through a checked one or
+               one not loaded here; and the levels x brings along - itself 1, with sub-items 2, with sub-items of those 3 */
+            function dbLevel(p) {
+                let n = 1;
+                for (let y = p; y && y.parent_id !== null && n <= LEVELS; n++) y = byId(keyIn(y.list, y.parent_id));
+                return n;
+            }
+            function levelsIn(x, seen = [x]) {
+                let n = 1;
+                for (const k of items) if (k.list === x.list && k.parent_id === x.id && !seen.includes(k) && seen.length <= LEVELS)
+                    n = Math.max(n, 1 + levelsIn(k, seen.concat(k)));
+                return n;
+            }
+            // is p x itself or one of the rows under x?
+            function within(p, x) {
+                for (let y = p, n = 0; y && n <= LEVELS; y = y.parent_id === null ? null : byId(keyIn(y.list, y.parent_id)), n++)
+                    if (y === x) return true;
+                return false;
+            }
+            /* may x go under p? null = yes, else why not (said in the status line). Into the other one's list x leaves its
+               own, so only p's levels count there as well */
+            function nestBlock(x, p) {
+                if (x.list === p.list && within(p, x)) return '„' + x.text + '“ kann nicht unter sich selbst.';
+                if (dbLevel(p) + levelsIn(x) > LEVELS)
+                    return 'Höchstens drei Ebenen – „' + x.text + '“ passt nicht unter „' + p.text + '“.';
+                return null;
+            }
+            /* what the database does to a sub-item, at once on the page: its parent's priority, no WV, a surprise with it
+               (top down: a second pass for the third level) */
             function tidy() {
-                for (const x of items) {
+                for (let pass = 1; pass < LEVELS; pass++) for (const x of items) {
                     const p = parentOf(x);
                     if (!p) continue;
                     x.prio = p.prio;
                     x.wv_date = null;
                     if (p.private) x.private = true;
                 }
+            }
+            /* every row under x (any level), and with what is under them */
+            function rowsUnder(x) {
+                const out = [];
+                for (let i = -1; i < out.length; i++) {
+                    const y = i < 0 ? x : out[i];
+                    for (const k of items) if (k.list === x.list && k.parent_id === y.id && k !== x && !out.includes(k)) out.push(k);
+                }
+                return out;
             }
 
             /* Wiedervorlage (resubmission, Doc 19.11.): wv_date = the day an item comes back, as 'YYYY-MM-DD' in local time.
@@ -892,9 +952,11 @@
             /* every item shows its dates under the text, an open WV item its WV date; one still waiting has no grip (its
                group is ordered by date). The mail button only on Doc's page and Doc's items (todo-mail mails him the row of
                table todo with that id); with two lists every item carries its owner's bar (who-d / who-g).
-               An item with sub-items (`kids`, already in order) gets "(n)" = its open ones and the fold chevron after its text,
+               An item with sub-items (`under`: key -> its sub-items, already in order) gets "(n)" = its open ones directly
+               under it (what unfolding shows; a sub-item with sub-items counts its own) and the fold chevron after its text,
                and their list under it (folded in: hidden) - a drop target of its own while it is unfolded */
-            function row(x, t, kids) {
+            function row(x, t, under) {
+                const kids = under && under.get(x.key);
                 const box = !!(kids && kids.length);
                 const shut = box && folded.has(x.key);
                 const open = box ? kids.filter(k => !k.done).length : 0;
@@ -907,7 +969,7 @@
                         : '<span class="acts">' + (!GUEST && x.list === 'doc' ? `<button class="mail" type="button" aria-label="Als Mail an mich" title="Als Mail an mich">${ICON_MAIL}</button>` : '') +
                           (waiting(x, t) ? '<span class="grip-gap"></span>' : `<button class="grip" type="button" aria-label="Verschieben">${ICON_GRIP}</button>`) + '</span>') +
                     (box ? `<ul class="list kids" data-parent="${x.key}" aria-label="Unter ${esc(x.text)}"${shut ? ' hidden' : ''}>` +
-                        kids.map(k => row(k, t)).join('') + '</ul>' : '') +
+                        kids.map(k => row(k, t, under)).join('') + '</ul>' : '') +
                     '</li>';
             }
 
@@ -967,7 +1029,7 @@
                     if (p) (kids.get(p.key) || kids.set(p.key, []).get(p.key)).push(x);
                 }
                 for (const k of kids.values()) k.sort((a, b) => a.done - b.done || byPos(a, b));
-                const rows = list => list.map(x => row(x, t, kids.get(x.key))).join('');
+                const rows = list => list.map(x => row(x, t, kids)).join('');
                 const plain = vis.filter(x => !parentOf(x));
                 const open = plain.filter(x => !x.done && !waiting(x, t));
                 for (const p of PRIOS) {
@@ -1037,36 +1099,55 @@
             }
 
             /* Checking an item with open sub-items sends them back into the normal list (Doc 19.12.2026: "zurück in die normale
-               Liste"), in its priority where it stood, in their order; the checked ones stay with it. Unchecking reopens only
-               the item. A checked sub-item of a checked item, opened again, becomes a plain item on top of its priority */
+               Liste") - one level up, to where the item stood: a plain item's into its priority, a sub-item's under its own
+               item (Einkaufen checked: the forgotten Milch stays on Montag's list) - in their order, right after it; the
+               checked ones stay with it. Unchecking reopens only the item. A checked sub-item of a checked item, opened again,
+               goes under the next open item above (on top of its open sub-items), or else is a plain item on top of its
+               priority */
             function toggle(id) {
                 const x = byId(id);
                 if (!x) return;
                 const changes = [[x, { done: !x.done, done_at: x.done ? null : new Date().toISOString() }]];
                 const p = parentOf(x);
-                if (x.done && p && p.done) Object.assign(changes[0][1], { parent_id: null, pos: topPos(x.prio, x) });
+                if (x.done && p && p.done) {
+                    let home = parentOf(p);
+                    while (home && home.done) home = parentOf(home);
+                    const first = home && kidsOf(home).filter(k => !k.done).sort(byPos)[0];
+                    Object.assign(changes[0][1], home ? { parent_id: home.id, pos: first ? first.pos - 1 : 0 } : { parent_id: null, pos: topPos(x.prio, x) });
+                }
+                const up = parentOf(x);
                 if (!x.done) {
                     const open = kidsOf(x).filter(k => !k.done).sort(byPos);
                     if (open.length) {
-                        const after = items.filter(y => y !== x && !y.done && y.prio === x.prio && !parentOf(y) && y.pos > x.pos).map(y => y.pos);
+                        const sibs = up ? kidsOf(up).filter(y => !y.done) : items.filter(y => !y.done && y.prio === x.prio && !parentOf(y));
+                        const after = sibs.filter(y => y !== x && y.pos > x.pos).map(y => y.pos);
                         const gap = (after.length ? Math.min(...after) : x.pos + open.length + 1) - x.pos;
-                        open.forEach((k, i) => changes.push([k, { parent_id: null, pos: x.pos + gap * (i + 1) / (open.length + 1) }]));
+                        open.forEach((k, i) => changes.push([k, { parent_id: up ? up.id : null, pos: x.pos + gap * (i + 1) / (open.length + 1) }]));
                     }
                 }
                 writeAll(changes).then(ok => {
-                    if (ok && changes.length > 1) status(changes.length === 2 ? 'Der offene Unterpunkt steht wieder in der Liste.'
-                        : `Die ${changes.length - 1} offenen Unterpunkte stehen wieder in der Liste.`);
+                    if (!ok || changes.length < 2) return;
+                    const n = changes.length - 1;
+                    status(up ? (n === 1 ? 'Der offene Unterpunkt steht jetzt unter „' + up.text + '“.' : `Die ${n} offenen Unterpunkte stehen jetzt unter „${up.text}“.`)
+                        : n === 1 ? 'Der offene Unterpunkt steht wieder in der Liste.' : `Die ${n} offenen Unterpunkte stehen wieder in der Liste.`);
                 });
             }
 
-            /* a checked item goes with its checked sub-items; open ones stay as plain items (the database does the same) */
+            /* a checked item goes with its checked sub-items and theirs; an open one stays as a plain item, with what is under
+               it (the database does the same: its foreign key) */
+            function goneWith(tops) {
+                const gone = [...tops], freed = [];
+                for (let i = 0; i < gone.length; i++)
+                    for (const k of items) if (k.list === gone[i].list && k.parent_id === gone[i].id && !gone.includes(k) && !freed.includes(k))
+                        (k.done ? gone : freed).push(k);
+                return { gone, freed, was: freed.map(k => k.parent_id) };
+            }
             function remove(id) {
                 const x = byId(id);
                 if (!x) return;
-                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
-                const gone = [x, ...under.filter(k => k.done)], freed = under.filter(k => !k.done);
+                const { gone, freed, was } = goneWith([x]);
                 write(() => { items = items.filter(y => !gone.includes(y)); freed.forEach(k => { k.parent_id = null; }); },
-                    () => { items.push(...gone); freed.forEach(k => { k.parent_id = x.id; }); },
+                    () => { items.push(...gone); freed.forEach((k, i) => { k.parent_id = was[i]; }); },
                     () => store.remove(x.list, gone.map(y => y.id), gone.length === 1));
             }
 
@@ -1103,13 +1184,11 @@
             async function removeDone() {
                 // what the "Done" box shows: the checked plain items with their checked sub-items (those under an open item stay)
                 const tops = items.filter(x => shows(x) && x.done && !parentOf(x) && (!filter || filter === 'done' || x.prio === filter));
-                const under = items.filter(y => y.parent_id !== null && tops.some(p => p.list === y.list && p.id === y.parent_id));
-                const gone = tops.concat(under.filter(k => k.done)), freed = under.filter(k => !k.done);
+                const { gone, freed, was } = goneWith(tops);
                 if (!gone.length) return;
                 const n = gone.length;
                 if (!(await confirmBox(n === 1 ? 'Die erledigte Aufgabe löschen?' : `Alle ${n} erledigten Aufgaben löschen?`, 'Löschen'))) return;
                 const lists = [...new Set(gone.map(x => x.list))];
-                const was = freed.map(k => k.parent_id);
                 write(() => { items = items.filter(x => !gone.includes(x)); freed.forEach(k => { k.parent_id = null; }); },
                     () => { items.push(...gone); freed.forEach((k, i) => { k.parent_id = was[i]; }); },
                     async () => (await Promise.all(lists.map(l => store.remove(l, gone.filter(x => x.list === l).map(x => x.id))))).flat());
@@ -1117,14 +1196,19 @@
 
             /* An item was dropped: it takes the priority of the group it landed in and a pos between its
                new neighbours. If two neighbours have no room left between them, the group is numbered anew.
-               Among the sub-items of an item it goes under that item (its priority, no WV), into a group it is a plain item
-               again; among the sub-items of the other one's item ("Beide") it moves into that list, under that item. */
+               Among the sub-items of an item it goes under that item (its priority, no WV) - if it fits into the three levels -,
+               into a group it is a plain item again; among the sub-items of the other one's item ("Beide") it moves into that
+               list, under that item. */
             function dropped(evt) {
                 const x = byId(evt.item.dataset.id);
                 // nothing moved, or the item is gone meanwhile: just show the current list
                 if (!x || (evt.from === evt.to && evt.oldIndex === evt.newIndex)) { setTimeout(render, 0); return; }
                 const p = evt.to.dataset.parent ? byId(evt.to.dataset.parent) : null;
-                if (evt.to.dataset.parent && (!p || !nestOk || hasKids(x))) { setTimeout(render, 0); return; }
+                if (evt.to.dataset.parent && (!p || !nestOk || nestBlock(x, p))) {
+                    if (p && nestOk) status(nestBlock(x, p), 'err');
+                    setTimeout(render, 0);
+                    return;
+                }
                 const prio = p ? p.prio : Number(evt.to.dataset.prio);
                 // keys (in "Beide" items of both lists); among sub-items only the open ones count, the checked stay below
                 const ids = [...evt.to.children].map(li => li.dataset.id).filter(k => k === x.key || (byId(k) && !byId(k).done));
@@ -1168,11 +1252,15 @@
             }
 
             /* ---------- putting an item under another one while dragging it ----------
-               Held for NEST_MS over the middle 40 % of another plain item's own row (not its sub-items), that row lights up
-               gold with "unter <Text>"; letting go puts the dragged item under it. Meanwhile Sortable does not move anything
-               (onMove), and its inverted swap zone leaves the middle of a row alone - reordering happens near the edges. */
+               Held for NEST_MS over the middle 40 % of another open item's own row (not its sub-items) - a plain one or a
+               sub-item, never one under the dragged item - that row lights up gold with "unter <Text>"; letting go puts the
+               dragged item under it. Where it would not fit into the three levels, the row lights up red instead, and
+               letting go right there puts nothing anywhere (not beside it either: it goes back where it was) - the status
+               line says why.
+               Meanwhile Sortable does not move anything (onMove), and its inverted swap zone leaves the middle of a row
+               alone - reordering happens near the edges. */
             const NEST_MS = 350;
-            let nest = null;      // { key, li, timer, armed }: the row the dragged item is held over
+            let nest = null;      // { key, li, timer, armed, blocked }: the row the dragged item is held over
             let dragKey = null, dragAt = null, dragTick = 0;
             function dragStart(evt) {
                 dragging = true;
@@ -1182,9 +1270,10 @@
             function dragEnd(evt) {
                 dragging = false;
                 clearInterval(dragTick);
-                const n = nest && nest.armed ? nest : null;
+                const n = nest && nest.armed ? nest : null, no = nest && nest.blocked;
                 clearNest();
                 dragKey = dragAt = null;
+                if (no) { status(no, 'err'); setTimeout(render, 0); return; }   // held over a row that said no: back where it was
                 if (!n) { dropped(evt); return; }
                 const x = byId(evt.item.dataset.id), p = byId(n.key);
                 setTimeout(() => (x && p ? putUnder(x, p) : render()), 0);
@@ -1192,7 +1281,7 @@
             function clearNest() {
                 if (!nest) return;
                 clearTimeout(nest.timer);
-                nest.li.classList.remove('nest-target');
+                nest.li.classList.remove('nest-target', 'nest-no');
                 nest.li.removeAttribute('data-nest');
                 nest = null;
             }
@@ -1201,8 +1290,9 @@
                 dragAt = [cx, cy];
                 const el = document.elementFromPoint(cx, cy);
                 let li = el && el.closest('#lists li[data-id]');
-                // a plain item of a priority or of Wiedervorlage, not the dragged one; only over the middle of its own row
-                if (li && (li.dataset.id === dragKey || !li.parentElement.matches('#p1, #p2, #p3, #wv'))) li = null;
+                // an item of a priority or of Wiedervorlage (also a sub-item there), not the dragged one nor one under it;
+                // only over the middle of its own row
+                if (li && (!holdable(li) || li.closest(`li[data-id="${dragKey}"]`))) li = null;
                 if (li && !inMiddle(li, cy)) li = null;
                 const key = li ? li.dataset.id : null;
                 if (nest && nest.key === key) return;
@@ -1219,11 +1309,14 @@
                 const o = ownRow(li), h = o.bottom - o.top;
                 return y > o.top + h * .3 && y < o.bottom - h * .3;
             }
-            /* may Sortable put the dragged item beside this plain item now? Not over the middle of its row; and Sortable
+            /* a row one may hold another item over: in the open groups or Wiedervorlage, at any level */
+            const holdable = li => !!li.parentElement && (li.parentElement.matches('#p1, #p2, #p3, #wv') ||
+                (li.parentElement.matches('ul.kids') && !!li.parentElement.closest('#p1, #p2, #p3, #wv')));
+            /* may Sortable put the dragged item beside this item now? Not over the middle of its row; and Sortable
                measures an item with sub-items as a whole, so below the upper 30 % of its own row (where "unter ..." and its
                sub-items begin) it would count as its upper edge - there nothing moves either */
             function mayPass(li, y) {
-                if (!nestOk || !li.parentElement || !li.parentElement.matches('#p1, #p2, #p3, #wv')) return true;
+                if (!nestOk || !holdable(li)) return true;
                 const o = ownRow(li), h = o.bottom - o.top;
                 if (o.box) return !(y > o.top + h * .3 && y < o.bottom);
                 return !inMiddle(li, y);
@@ -1236,8 +1329,13 @@
                         : 'Unterpunkte brauchen noch das SQL 20261219_todo_parent.sql.', 'err');
                     return;
                 }
-                if (hasKids(x)) { status('„' + x.text + '“ hat selbst Unterpunkte – nur eine Ebene.', 'err'); return; }
-                if (x.private && x.list !== p.list) { status('Eine Überraschung bleibt in deiner Liste.', 'err'); return; }
+                const why = nestBlock(x, p) || (x.private && x.list !== p.list ? 'Eine Überraschung bleibt in deiner Liste.' : null);
+                if (why) {
+                    nest.blocked = why;
+                    nest.li.classList.add('nest-no');
+                    nest.li.dataset.nest = /^Höchstens/.test(why) ? 'höchstens 3 Ebenen' : 'geht nicht';
+                    return;
+                }
                 nest.armed = true;
                 nest.li.classList.add('nest-target');
                 nest.li.dataset.nest = 'unter ' + p.text;
@@ -1245,16 +1343,17 @@
             }
 
             /* Sortable for the groups and for every list of sub-items (made anew with each render, the old ones let go).
-               A list of sub-items takes no item that has sub-items itself (one level) */
+               A list of sub-items takes only an item that fits under its item (three levels at most) */
+            const fitsIn = (to, el) => { const x = byId(el.dataset.id), p = byId(to.el.dataset.parent); return !!(x && p && !nestBlock(x, p)); };
             const sortOpts = kids => ({
-                group: kids ? { name: 'todo', put: (to, from, el) => !el.querySelector('ul.kids') } : 'todo',
+                group: kids ? { name: 'todo', put: (to, from, el) => fitsIn(to, el) } : 'todo',
                 handle: '.grip', draggable: 'li[data-id]', animation: 150,
                 forceFallback: true, fallbackClass: 'drag-fly', ghostClass: 'drag-gap',
                 invertSwap: true, invertedSwapThreshold: .6,   // the outer 30 % of a row reorder, its middle is for "unter ..."
                 scrollSensitivity: 70, scrollSpeed: 14,
                 onStart: dragStart, onEnd: dragEnd,
-                // nothing moves while "unter ..." is lit, nor where mayPass says no
-                onMove: (evt, e) => !(nest && nest.armed) && !(evt.related && e && typeof e.clientY === 'number' && !mayPass(evt.related, e.clientY))
+                // nothing moves while "unter ..." is lit or a row has said no, nor where mayPass says no
+                onMove: (evt, e) => !(nest && (nest.armed || nest.blocked)) && !(evt.related && e && typeof e.clientY === 'number' && !mayPass(evt.related, e.clientY))
             });
             let kidSortables = [];
             function kidSorts() {
@@ -1593,8 +1692,8 @@
                 if (!items.includes(x)) return;
                 const on = !x.private;
                 const other = GUEST ? OWNER_LABEL : guestName();
-                // the sub-items go with it, both ways (the database does the same)
-                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
+                // the rows under it go with it, all levels, both ways (the database does the same)
+                const under = rowsUnder(x);
                 const was = under.map(k => k.private);
                 const also = under.length === 1 ? ' und ihren Unterpunkt' : under.length ? ` und ihre ${under.length} Unterpunkte` : '';
                 if (!on && !(await confirmBox('Überraschung aufheben?\n' + other + ' sieht „' + x.text + '“' + also + ' dann auch.', 'Aufheben'))) return;
@@ -1631,22 +1730,32 @@
                 if (made) status(name ? 'Zu ' + name + ' verschoben.' : 'In deine Liste verschoben.');
             }
             /* x into list `to` (todo_move / todo_shared_move): at pos (null = as it was), under `parent` of that list or plain.
-               Its sub-items come along with new ids - a surprise among them stays behind as a plain item, as in the database.
-               Returns the item in its new list, or null (said in the status line) */
+               The rows under it come along with new ids, all levels - a surprise among them stays behind as a plain item with
+               what is under it, as in the database. Returns the item in its new list, or null (said in the status line) */
             async function relist(x, to, pos, parent) {
                 await textSaved;
                 if (!items.includes(x)) return null;
-                const under = items.filter(y => y.list === x.list && y.parent_id === x.id);
+                // what leaves with x, and the surprises that stay (each a plain item then, its own rows still under it)
+                const tree = [x], left = [];
+                for (let i = 0; i < tree.length; i++)
+                    for (const k of items) if (k.list === x.list && k.parent_id === tree[i].id && !tree.includes(k) && !left.includes(k))
+                        (k.private ? left : tree).push(k);
                 busy++;
                 try {
                     const r = await store.move(x, pos, parent ? parent.id : null);
                     if (!r) throw new Error('nicht mehr da');
                     const { kids: moved = [], ...it } = r;
-                    for (const k of under) if (k.private) k.parent_id = null;
-                    items = items.filter(y => y !== x && !(under.includes(y) && !y.private));
+                    for (const k of left) k.parent_id = null;
+                    items = items.filter(y => !tree.includes(y));
                     const made = norm(it, to);
-                    items.push(made, ...moved.map(k => norm(k, to)));
+                    items.push(made);
                     if (folded.delete(x.key)) folded.add(made.key);   // a new id: the fold goes with it
+                    // the rows that came along: "was" = their old id, so a folded sub-item stays folded too
+                    for (const { was, ...k } of moved) {
+                        const m = norm(k, to);
+                        items.push(m);
+                        if (typeof was === 'number' && folded.delete(keyIn(x.list, was))) folded.add(m.key);
+                    }
                     return made;
                 } catch (e) {
                     status(e.message === 'HTTP 404'
