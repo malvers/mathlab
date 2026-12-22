@@ -333,6 +333,163 @@
         return 'rgb(' + T_STOPS[T_STOPS.length - 1][1] + ')';
     }
 
+    // --- how sure is the forecast? Ensembles first, the models' main runs side by side as the second check ---
+    // Doc, 22.12.2026: "wie sicher ist die Vorhersage, die wir machen?" The forecast above is Open-Meteo's best_match
+    // (one model mix per place). Here the same day from five ensembles (each model run 31 to 64 times from slightly
+    // changed starting values) and from the models' main runs: when they agree, the forecast is sure; when they lie
+    // far apart, it is not. Asked AFTER the forecast (never delays it) and cached per place like it.
+    // id: the main run (forecast API) · ens: the ensemble's key suffix in the ensemble API's answer · extra: a row from
+    // our own proxy (supabase/functions/wetter-extra, holds the keys of AEMET and meteoblue) - left out while it has none
+    const MODELS = [
+        { id: 'ecmwf_ifs', ens: 'ecmwf_ifs025_ensemble', name: 'ECMWF', sub: 'Europa' },
+        { id: 'ecmwf_aifs025_single', ens: 'ecmwf_aifs025_ensemble', name: 'ECMWF KI', sub: 'AIFS' },
+        { id: null, ens: 'google_weathernext2_ensemble', name: 'Google', sub: 'WeatherNext 2' },
+        { id: 'icon_seamless', ens: 'icon_seamless_eps', name: 'ICON', sub: 'DWD' },
+        { id: 'ukmo_seamless', ens: null, name: 'Met Office', sub: 'UK' },
+        { id: 'meteofrance_seamless', ens: null, name: 'Météo-France', sub: 'Arpège' },
+        { id: 'gem_seamless', ens: null, name: 'GEM', sub: 'Kanada' },
+        { id: 'gfs_seamless', ens: 'ncep_gefs_seamless', name: 'GFS', sub: 'USA' },
+        { extra: 'aemet', name: 'AEMET', sub: 'Spanien' },
+        { extra: 'meteoblue', name: 'meteoblue', sub: 'Schweiz' },
+    ];
+    // the ensemble API takes these model names; its answer names them with the `ens` suffixes above (asked 22.12.2026)
+    const ENS_ASK = 'ecmwf_ifs025,ecmwf_aifs025_ensemble,google_weathernext2_ensemble,icon_seamless,gfs_seamless';
+    const ENS_API = 'https://ensemble-api.open-meteo.com/v1/ensemble';
+    // the proxy's address (no key in it - the keys live there as secrets); empty until it is deployed
+    const EXTRA_API = '';
+
+    // a quantile of a sorted array (linear between neighbours)
+    function quant(a, p) {
+        if (!a.length) return null;
+        const k = (a.length - 1) * p, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
+        return a[f] + (a[c] - a[f]) * (k - f);
+    }
+    const k1 = v => Math.round(v * 10) / 10;
+    // the main runs -> { 'YYYY-MM-DD': { modelId: { tmax, mm } } }
+    function detDays(raw) {
+        const D = raw.daily, out = {};
+        D.time.forEach((date, i) => {
+            const day = out[date] = {};
+            MODELS.forEach(m => {
+                if (!m.id) return;
+                const g = k => { const a = D[k + '_' + m.id]; return a && a[i] != null ? a[i] : null; };
+                const tmax = g('temperature_2m_max'), mm = g('precipitation_sum');
+                if (tmax != null && mm != null) day[m.id] = { tmax, mm };
+            });
+        });
+        return out;
+    }
+    // the ensembles, boiled down at once (the raw answer is ~85 kB): per day and ensemble the number of runs, the
+    // 10/50/90 % quantiles of the highest temperature and of the rain amount, and the share of runs with rain
+    const ENS_RX = /^(temperature_2m_max|precipitation_sum)(?:_member\d+)?_(.+)$/;
+    function ensDays(raw) {
+        const D = raw.daily, out = {};
+        D.time.forEach((date, i) => {
+            const by = {};
+            for (const k in D) {
+                const m = ENS_RX.exec(k), v = D[k][i];
+                if (!m || v == null) continue;
+                const s = by[m[2]] = by[m[2]] || { t: [], r: [] };
+                (m[1] === 'precipitation_sum' ? s.r : s.t).push(v);
+            }
+            const day = out[date] = {};
+            for (const key in by) {
+                const t = by[key].t.sort((a, b) => a - b), r = by[key].r.sort((a, b) => a - b);
+                if (t.length < 10 || r.length < 10) continue;
+                day[key] = { n: t.length, t10: k1(quant(t, .1)), t50: k1(quant(t, .5)), t90: k1(quant(t, .9)),
+                    pw: Math.round(r.filter(v => v >= SURE.wetMM).length / r.length * 100) / 100,
+                    m10: k1(quant(r, .1)), m50: k1(quant(r, .5)), m90: k1(quant(r, .9)) };
+            }
+        });
+        return out;
+    }
+    // all asked at once, after the forecast; a part that fails keeps its cached copy (or stays away).
+    // -> { det: { at, days }, ens: { at, days }, extra: { at, days } }; the proxy answers { days: { date: { aemet: { tmax, mm } } } }
+    const sureKey = (lat, lon) => 'wetter-sure:' + lat.toFixed(2) + ',' + lon.toFixed(2);
+    const sureCache = { get: (lat, lon) => store.get(sureKey(lat, lon), null) };
+    async function fetchSure(lat, lon) {
+        const q = '?latitude=' + lat + '&longitude=' + lon + '&timezone=auto&forecast_days=' + DAYS + '&daily=temperature_2m_max,precipitation_sum';
+        const [det, ens, extra] = await Promise.allSettled([
+            getJSON(API + q + '&models=' + MODELS.filter(m => m.id).map(m => m.id).join(','), 15000),
+            getJSON(ENS_API + q + '&models=' + ENS_ASK, 15000),
+            EXTRA_API ? getJSON(EXTRA_API + '?lat=' + lat + '&lon=' + lon, 15000) : Promise.reject(new Error('no proxy')),
+        ]);
+        const old = sureCache.get(lat, lon) || {};
+        const ok = r => r.status === 'fulfilled' && r.value && (r.value.days || (r.value.daily && r.value.daily.time));
+        const out = {
+            det: ok(det) ? { at: Date.now(), days: detDays(det.value) } : old.det || null,
+            ens: ok(ens) ? { at: Date.now(), days: ensDays(ens.value) } : old.ens || null,
+            extra: ok(extra) ? { at: Date.now(), days: extra.value.days } : old.extra || null,
+        };
+        if (!ok(det) && !ok(ens)) throw (det.reason || ens.reason);
+        store.set(sureKey(lat, lon), out);
+        return out;
+    }
+
+    // The thresholds (also named in the app's legend). Each check gives 0 (agree), 1 (roughly) or 2 (far apart);
+    // the worst one is the day's level: 0 "sicher", 1 "eher sicher", 2 "unsicher".
+    const SURE = {
+        wetMM: 1,              // "rain" = at least 1 mm on the day (less is a few drops)
+        temp: [2.5, 5],        // highest temperature, width in deg C (ensembles: 10-90 % band; main runs: lowest to highest)
+        rain: [[10, 90], [35, 65]],   // ensembles, % of runs with rain: <= 10 or >= 90 sure, <= 35 or >= 65 roughly, between: a coin toss
+        agree: 0.7,            // main runs: all on the same side (rain / dry) sure, at least 70 % of them roughly
+        amount: 2,             // rain likely (>= 50 %): amount band (10-90 %) wider than max(2 mm, median) -> at most "eher sicher"
+        fromDay: 7,            // main runs alone: from the 8th day on never better than "eher sicher" (few models, agreement by chance)
+        minEns: 3, minDet: 3,  // fewer ensembles / main runs: that check says nothing
+    };
+    const SURE_WORD = ['sicher', 'eher sicher', 'unsicher'];
+    const band = (w, lim) => w <= lim[0] ? 0 : w <= lim[1] ? 1 : 2;
+
+    // One day -> { level, word, ens, det, rows } or null. The ensembles decide (their spread grows with the lead time
+    // by itself); main runs far apart lower the result by one step (the second check). The ensembles are combined by
+    // averaging their quantiles, so each counts once however many runs it has. Parts fetched more than 3 h before
+    // `minAt` (ms, the forecast's time) are left out: a fresh forecast is never rated with yesterday's runs.
+    // `shown` (optional, the day as the app shows it: { tmax, mm }) is checked against the ensembles too: a headline of
+    // 32 mm on a day when 14 % of the runs bring rain is itself unsure (e.outlier = 'rain'). Not for the temperature: the
+    // ensembles are coarse (25 km) and run cooler on the coast than the fine models shown, that would be no real outlier.
+    function confidence(sure, date, idx, minAt, shown) {
+        if (!sure) return null;
+        const part = p => p && p.at >= (minAt || 0) - 3 * 3600e3 && p.days && p.days[date] ? p.days[date] : {};
+        const E = part(sure.ens), Dd = part(sure.det), X = part(sure.extra);
+        const rows = MODELS.map(m => {
+            let d = (m.id && Dd[m.id]) || (m.extra && X[m.extra]);
+            const e = m.ens && E[m.ens];
+            if (!d || d.tmax == null) d = null;
+            if (!d && !e) return null;
+            // Google has no main run: its row shows the middle of its 64 runs. AEMET and meteoblue bring their own chance
+            // of rain; AEMET's amounts only reach about 3 days (mm null after that)
+            return { name: m.name, sub: m.sub, tmax: d ? d.tmax : e.t50, mm: d ? (d.mm == null ? null : d.mm) : e.m50,
+                pw: e ? e.pw : d && d.pw != null ? d.pw : null, median: !d };
+        }).filter(Boolean);
+        const es = Object.values(E);
+        let ens = null, det = null;
+        if (es.length >= SURE.minEns) {
+            const avg = k => es.reduce((s, x) => s + x[k], 0) / es.length;
+            const e = { n: es.length, runs: es.reduce((s, x) => s + x.n, 0), t10: avg('t10'), t90: avg('t90'), pw: avg('pw'),
+                m10: avg('m10'), m50: avg('m50'), m90: avg('m90') };
+            const p = e.pw * 100;
+            const lr = p <= SURE.rain[0][0] || p >= SURE.rain[0][1] ? 0 : p <= SURE.rain[1][0] || p >= SURE.rain[1][1] ? 1 : 2;
+            const la = e.pw >= 0.5 && e.m90 - e.m10 > Math.max(SURE.amount, e.m50) ? 1 : 0;
+            e.level = Math.max(band(e.t90 - e.t10, SURE.temp), lr, la);
+            // the shown day against the runs: rain shown that few runs bring (under 35 %), or dry shown when most do (over 65 %)
+            if (shown && shown.mm != null && (shown.mm >= SURE.wetMM ? p < SURE.rain[1][0] : p > SURE.rain[1][1])) { e.outlier = 'rain'; e.level = 2; }
+            ens = e;
+        }
+        // the second check: every row (main runs, Google's middle, AEMET, meteoblue) as one model each
+        const dr = rows.filter(r => r.mm != null);   // rain: rows with an amount; temperature: all rows
+        if (dr.length >= SURE.minDet) {
+            const tx = rows.map(r => r.tmax), mms = dr.map(r => r.mm), n = dr.length;
+            const wet = dr.filter(r => r.mm >= SURE.wetMM).length, share = Math.max(wet, n - wet) / n;
+            const d = { n, tLo: Math.min(...tx), tHi: Math.max(...tx), wet, mmLo: Math.min(...mms), mmHi: Math.max(...mms) };
+            d.level = Math.max(band(d.tHi - d.tLo, SURE.temp), share === 1 ? 0 : share >= SURE.agree ? 1 : 2);
+            if (!ens && idx >= SURE.fromDay) d.level = Math.max(d.level, 1);
+            det = d;
+        }
+        if (!ens && !det) return null;
+        const level = ens ? Math.max(ens.level, det ? det.level - 1 : 0) : det.level;
+        return { level, word: SURE_WORD[level], ens, det, rows };
+    }
+
     // the browser's position, rounded to about 1 km
     function locate(opts) {
         return new Promise((resolve, reject) => {
@@ -346,5 +503,6 @@
     window.WetterDaten = {
         PLACES, ICONS, words, cap, iconName, icon, uiIcon, fmt, fetchForecast, placeName, searchPlaces, locate,
         store, cache, build, now, dayCode, hourCode, rainWord, summary, tempColor, r2,
+        MODELS, SURE, fetchSure, sureCache, confidence,
     };
 })();

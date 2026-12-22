@@ -199,6 +199,32 @@
         table.ht td img { width: 30px; height: 30px; display: block; margin: -3px 0; }
         table.ht tr.past td { opacity: .5; }
 
+        /* --- how sure: three bars like a signal (3 sicher, 2 eher sicher, 1 unsicher) in the row, the models when open --- */
+        .bars { display: inline-block; width: 13px; height: 10px; margin-left: 5px; vertical-align: 0; color: var(--muted); }
+        .bars rect { fill: currentColor; opacity: .28; }
+        .bars.lv0 rect, .bars.lv1 rect:nth-child(-n+2), .bars.lv2 rect:first-child { opacity: 1; }
+        .bars.lv2 { color: var(--lambda); }
+        .sure { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--row-line); }
+        .sure:empty { display: none; }
+        .sure h3 {
+            margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font: 700 12px Orbitron, Arial, sans-serif;
+            letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+        }
+        .sure h3 .bars { width: 16px; height: 12px; margin: 0; }
+        .sure h3 b { color: var(--text); font-family: Arial, sans-serif; font-size: 15px; letter-spacing: 0; text-transform: none; }
+        .sure p { margin: 2px 0 6px; font-size: 15px; }
+        table.mt { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+        table.mt th { font-weight: 400; color: var(--muted); padding: 2px 4px; font-size: 13px; text-align: right; }
+        table.mt th:first-child, table.mt td:first-child { text-align: left; }
+        table.mt td { padding: 3px 4px; border-top: 1px solid var(--row-line); white-space: nowrap; text-align: right; }
+        table.mt td small { color: var(--muted); font-size: 12px; }
+        table.mt td.wet { color: rgb(var(--rain-rgb)); font-weight: 700; }
+        table.mt td.no { color: var(--muted); }
+        .legend { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+        .legend .bars { margin: 0 3px 0 0; }
+        .legend b { color: var(--text); }
+        details.how summary { cursor: pointer; padding: 6px 0 0; font-size: 13px; color: var(--muted); }
+
         /* --- footer: colour scheme and the sources --- */
         footer { margin: 22px 0 0; display: grid; gap: 12px; justify-items: center; text-align: center; font-size: 13px; color: var(--muted); }
         footer a { color: inherit; }
@@ -235,6 +261,11 @@
             <p>Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
                 Icons: <a href="https://github.com/basmilius/weather-icons" target="_blank" rel="noopener">Meteocons</a> von Bas Milius (MIT) ·
                 Ortsnamen: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener">BigDataCloud</a></p>
+            <!-- the "Sicherheit" of a day: models of ECMWF (CC BY), DWD, NOAA, Met Office (CC BY-SA), Météo-France, ECCC and Google,
+                 all through Open-Meteo; Google's real-time data asks for its own notice (terms of 03.09.2026, section 4 b) -->
+            <p>Sicherheit: Modelle von ECMWF, DWD, NOAA, Met Office, Météo-France, ECCC und Google über Open-Meteo ·
+                Google WeatherNext: © 2024-6 Google LLC, experimentelle Daten, nicht für den Einsatz im Ernstfall geprüft
+                (<a href="https://storage.googleapis.com/weathernext-public/terms-of-use.pdf" target="_blank" rel="noopener">Nutzungsbedingungen</a>)</p>
         </footer>
     </div>
 
@@ -264,6 +295,7 @@
                 own: W.store.get(KEY.places, []).filter(p => p && p.id && isFinite(p.lat) && isFinite(p.lon)),
                 here: W.store.get(KEY.here, null),   // { lat, lon, name, sub, at }
                 data: null,        // { at, raw }
+                sure: null,        // how sure: ensembles + main runs of the current place (W.fetchSure), loaded after the forecast
                 mode: 'loading',   // loading | cache (shown while fetching) | fresh | old (fetch failed, cache shown) | error
                 err: '',
                 busy: false,
@@ -370,6 +402,18 @@
                 return [WD[d.wd], date];
             }
 
+            // how sure the day is (null while the models are not there yet, or when they are older than the forecast)
+            const sureOf = d => state.data ? W.confidence(state.sure, d.date, d.idx, state.data.at, d) : null;
+            const BARS = '<rect x="0" y="6" width="3" height="4" rx=".5"/><rect x="5" y="3" width="3" height="7" rx=".5"/><rect x="10" y="0" width="3" height="10" rx=".5"/>';
+            const bars = c => c ? '<svg class="bars lv' + c.level + '" viewBox="0 0 13 10" aria-hidden="true">' + BARS + '</svg>' : '';
+
+            function dayLabelText(d) {
+                const [, date] = dayLabel(d), pp = d.pp, c = sureOf(d);
+                return WD_LONG[d.wd] + ', ' + date + ': ' + W.words(d.look) + ', Regen ' + (pp == null ? 'unbekannt' : pp + ' Prozent') +
+                    (mm(d.mm) ? ', ' + mm(d.mm) : '') + ', ' + deg(d.tmin) + ' bis ' + deg(d.tmax) + ', Wind ' + kmh(d.wind) +
+                    (d.gust != null && d.gust >= 50 ? ', Böen ' + kmh(d.gust) : '') + (c ? ', Vorhersage ' + c.word : '');
+            }
+
             function dayRow(d, gmin, gmax) {
                 const [name, date] = dayLabel(d);
                 const pp = d.pp;
@@ -383,12 +427,10 @@
                 const wind = d.gust != null && d.gust >= 50
                     ? '<span class="gust">Böen ' + kmh(d.gust) + '</span> ' + dirName(d.dir)
                     : 'Wind ' + kmh(d.wind) + ' ' + dirName(d.dir);
-                const label = WD_LONG[d.wd] + ', ' + date + ': ' + W.words(d.look) + ', Regen ' + (pp == null ? 'unbekannt' : pp + ' Prozent') +
-                    (mm(d.mm) ? ', ' + mm(d.mm) : '') + ', ' + deg(d.tmin) + ' bis ' + deg(d.tmax) + ', Wind ' + kmh(d.wind) +
-                    (d.gust != null && d.gust >= 50 ? ', Böen ' + kmh(d.gust) : '');
+                const label = dayLabelText(d);
                 return '<li class="day' + (d.wd === 0 || d.wd === 6 ? ' we' : '') + '" data-date="' + d.date + '">' +
                     '<button type="button" class="sum" aria-expanded="false" aria-label="' + esc(label) + '">' +
-                    '<span><span class="dname">' + name + '</span><br><span class="ddate">' + date + '</span></span>' +
+                    '<span><span class="dname">' + name + '</span><br><span class="ddate">' + date + '<span class="conf">' + bars(sureOf(d)) + '</span></span></span>' +
                     '<img class="dicon" src="' + W.icon(d.look, true) + '" alt="">' +
                     '<span><span class="rp ' + rpClass + '">' + pct(pp) + '</span><br><span class="mm">' + (mm(d.mm) || '&nbsp;') + '</span></span>' +
                     '<span><span class="tline"><span class="tmin">' + deg(d.tmin) + '</span><span class="tbar"><i style="' + bar + '"></i></span>' +
@@ -452,8 +494,59 @@
                 return (sum ? '<p class="dsum">' + esc(sum) + '</p>' : '') +
                     '<div class="facts">' + facts.join('') + '</div>' +
                     '<div class="chart" role="img" aria-label="Verlauf über den Tag: Temperatur, Regenwahrscheinlichkeit und Wind je Stunde. Die Werte stehen auch in der Liste darunter."></div>' +
+                    '<section class="sure" aria-label="Wie sicher ist die Vorhersage?">' + sureHTML(day) + '</section>' +
                     '<details class="hours"><summary>Stunden als Liste</summary><table class="ht"><thead><tr><th>Uhr</th><th></th><th>Temp.</th><th>Regen</th><th>Menge</th><th>Wind (Böen) km/h</th></tr></thead><tbody>' +
                     rows + '</tbody></table></details>';
+            }
+
+            // How sure: one line from the ensembles, the models side by side, and what the bars mean. Empty without data.
+            const one = v => fmt1.format(v);
+            const amount = v => v < 0.05 ? '0' : v >= 10 ? String(Math.round(v)) : one(v);
+            function sureHTML(day) {
+                const c = sureOf(day);
+                if (!c) return '';
+                const T = W.SURE, e = c.ens, d = c.det;
+                const parts = [];
+                if (e) {
+                    parts.push('Höchstwert wohl ' + deg(e.t10) + ' bis ' + deg(e.t90),
+                        e.pw < 0.005 ? 'kein Lauf bringt Regen' : 'Regen in ' + pct(e.pw * 100) + ' der Läufe');
+                    if (e.pw >= 0.5) parts.push('Menge ' + amount(e.m10) + '–' + amount(e.m90) + NNBSP + 'mm');
+                }
+                const head = '<h3>' + bars(c) + 'Sicherheit <b>' + esc(c.word) + '</b></h3>';
+                const line = e ? '<p>' + parts.join(' · ') + '.</p>' : '';
+                // the row above is an outlier against the runs
+                const odd = !e || !e.outlier ? '' : '<p>Vorsicht, die Zeile oben (' + (mm(day.mm) || 'trocken') + ') ist ein Ausreißer: ' +
+                    (day.mm >= T.wetMM ? 'nur ' : '') + pct(e.pw * 100) + ' der Läufe bringen Regen.</p>';
+                // a hint when the main runs disagree more than the ensembles show
+                const apart = d && e && d.level > e.level ? '<p>Die Hauptläufe liegen weiter auseinander (' +
+                    deg(d.tLo) + ' bis ' + deg(d.tHi) + ', ' + d.wet + ' von ' + d.n + ' mit Regen).</p>' : '';
+                const rows = c.rows.map(r => '<tr><td>' + esc(r.name) + ' <small>' + esc(r.sub) + (r.median ? ', Mitte' : '') + '</small></td>' +
+                    '<td>' + deg(r.tmax) + '</td><td class="' + (r.mm != null && r.mm >= T.wetMM ? 'wet' : 'no') + '">' + (r.mm != null && r.mm >= 0.05 ? amount(r.mm) : '–') + '</td>' +
+                    '<td' + (r.pw == null ? ' class="no">–' : '>' + pct(r.pw * 100)) + '</td></tr>').join('');
+                const lv = n => '<svg class="bars lv' + n + '" viewBox="0 0 13 10" aria-hidden="true">' + BARS + '</svg>';
+                return head + line + odd + apart +
+                    '<table class="mt"><thead><tr><th>Modell</th><th>Höchst</th><th>Regen</th><th>Chance</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+                    '<p class="legend">' + lv(0) + 'sicher · ' + lv(1) + 'eher sicher · ' + lv(2) + 'unsicher. Regen in mm, Chance = Anteil der Läufe mit Regen.</p>' +
+                    '<details class="how"><summary>So wird gerechnet</summary><p class="legend">' +
+                    (e ? e.n + ' Ensembles mit zusammen ' + e.runs + ' Läufen (jedes Modell viele Male mit leicht anderen Startwerten gerechnet). ' +
+                        '<b>Sicher</b>: 8 von 10 Läufen liegen beim Höchstwert höchstens ' + one(T.temp[0]) + '° auseinander, und Regen (ab 1' + NNBSP + 'mm) bringen höchstens ' +
+                        T.rain[0][0] + ' oder mindestens ' + T.rain[0][1] + NNBSP + '% der Läufe. <b>Unsicher</b>: mehr als ' + T.temp[1] + '° auseinander oder Regen in ' +
+                        T.rain[1][0] + ' bis ' + T.rain[1][1] + NNBSP + '% der Läufe. Liegen die Hauptläufe der Tabelle weiter auseinander, gilt eine Stufe weniger.'
+                        : 'Die Hauptläufe der Modelle in der Tabelle: höchstens ' + one(T.temp[0]) + '° auseinander und alle einig bei Regen ja/nein = sicher.') +
+                    ' Google: Mitte seiner 64 Läufe. Daten über Open-Meteo.</p></details>';
+            }
+
+            // the models arrived after the forecast: bars in the rows, the section of the opened day - nothing else redrawn
+            function paintSure() {
+                if (!model) return;
+                for (const li of $('days').children) {
+                    const d = model.byDate[li.dataset.date];
+                    if (!d) continue;
+                    li.querySelector('.conf').innerHTML = bars(sureOf(d));
+                    li.querySelector('button.sum').setAttribute('aria-label', dayLabelText(d));
+                    const box = li.querySelector('.more .sure');
+                    if (box) box.innerHTML = sureHTML(d);
+                }
             }
 
             // Fritsch-Carlson monotone cubic through the points: a smooth curve that never overshoots the hourly values
@@ -658,6 +751,7 @@
                 const p = currentPlace();
                 if (!p) return;
                 const cached = W.cache.get(p.lat, p.lon);
+                state.sure = W.sureCache.get(p.lat, p.lon);   // shown only where it is as new as the forecast (W.confidence)
                 if (cached && W.build(cached.raw).days.length) { state.data = cached; state.mode = 'cache'; }
                 else { state.data = null; state.mode = 'loading'; }
                 state.busy = true;
@@ -674,6 +768,10 @@
                 }
                 state.busy = false;
                 render();
+                // then, without holding anything up: how sure the days are (ensembles and main runs)
+                if (state.mode === 'fresh') {
+                    W.fetchSure(p.lat, p.lon).then(s => { if (my === seq) { state.sure = s; paintSure(); } }).catch(() => { });
+                }
             }
 
             function select(id) {

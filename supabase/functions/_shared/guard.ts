@@ -47,10 +47,11 @@ function deny(msg: string, status: number, extra: Record<string, string> = {}): 
   });
 }
 
-function originAllowed(origin: string | null): boolean {
+function originAllowed(origin: string | null, extraHosts: string[] = []): boolean {
   if (!origin) return false;
   try {
-    return ALLOWED_HOSTS.has(new URL(origin).hostname);
+    const host = new URL(origin).hostname;
+    return ALLOWED_HOSTS.has(host) || extraHosts.includes(host);
   } catch {
     return false;            /* 'null' (file://) and garbage land here */
   }
@@ -90,15 +91,16 @@ export interface GuardOpts {
   maxBytes?: number;      /* reject a bigger payload before reading it */
   limit?: number;         /* requests per window and IP */
   windowMs?: number;      /* default 5 min */
+  extraHosts?: string[];  /* further own hosts for this function only (an app's Cloudflare mirror, e.g. doc-wetter.pages.dev) */
 }
 
 /* Run FIRST in the handler, right after the OPTIONS preflight. Returns a Response to send back when
    the request must be refused, or null when it may proceed. */
 export function guard(req: Request, opts: GuardOpts = {}): Response | null {
-  const { maxBytes = 1_000_000, limit = 120, windowMs = 5 * 60_000 } = opts;
+  const { maxBytes = 1_000_000, limit = 120, windowMs = 5 * 60_000, extraHosts = [] } = opts;
 
   const origin = req.headers.get('origin');
-  if (origin ? !originAllowed(origin) : !carriesOurKey(req)) {
+  if (origin ? !originAllowed(origin, extraHosts) : !carriesOurKey(req)) {
     return deny('nicht autorisiert — diese Funktion beantwortet nur Anfragen von docalvers.de', 403);
   }
 
