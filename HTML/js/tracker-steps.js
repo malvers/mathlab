@@ -11,6 +11,13 @@
 //
 // The host (js/tracker-app-record.js → setTrkState) reports every track state via TrackerSteps.state(); the
 // recording's start is kept in localStorage so a reload in the middle of a walk keeps counting from the same start.
+//
+// Permissions (Doc, 22.12.2026: "da werden die Schritte oben rechts gar nicht mitgezählt. Wieso nie?" → "ja,
+// Tracker-App bauen, mit Berechtigungsabfrage"): from the fixed app build on (plugin status api ≥ 2, APK 1.2) the
+// tracker asks ONCE by itself, with a short word first (uiConfirm, js/tracker-app-menus.js), for what is missing -
+// "Körperliche Aktivitäten" and Health Connect's "Schritte lesen". Declined: never again by itself. While a
+// permission is missing and there is no number, the tile reads "?" over "TIPPEN"; a tap asks Android once more, after
+// that it opens the page where the permission is given by hand (Android shows its dialogs only once or twice).
 (function () {
     'use strict';
 
@@ -26,10 +33,13 @@
 
     const POLL_MS = 2000;                    // a native read is cheap; Health Connect itself is re-read once a minute
     const FROM_KEY = 'tracker_steps_from';   // { from, name } of the running recording — survives a reload
-    const LBL_TODAY = 'HEUTE', LBL_TOUR = 'TOUR';
+    const LBL_TODAY = 'HEUTE', LBL_TOUR = 'TOUR', LBL_TAP = 'TIPPEN';
+    const ASKED_KEY = 'tracker_steps_asked';     // the one ask by itself is done (answered either way)
+    const SYS_KEY = 'tracker_steps_sys_asked';   // Android's / Health Connect's dialogs came once → then the settings
+    const ASK_DELAY_MS = 1500;                   // the ask by itself a moment after the page is up
 
     let plugin = null;      // Capacitor.Plugins.Steps, null in the browser
-    let perms = null;       // the plugin's last status { sensor, activity, healthSupported, health }
+    let perms = null;       // the plugin's last status { sensor, activity, healthSupported, health, api (fixed build: 2) }
     let from = null;        // start of the running recording (epoch ms); null = idle → today
     let prevState = 'idle';
     let timer = null, busy = false;
@@ -51,6 +61,17 @@
         try { if (o) localStorage.setItem(FROM_KEY, JSON.stringify(o)); else localStorage.removeItem(FROM_KEY); }
         catch (e) { /* private mode / storage full: the start is then only kept in memory */ }
     }
+    function flag(key) {
+        try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+    }
+    function setFlag(key) {
+        try { localStorage.setItem(key, '1'); } catch (e) { /* storage off: asked again next time, no harm */ }
+    }
+
+    // The app build with the fixed plugin (api 2): only there asking helps - before, the number stayed a dash anyway.
+    function fixedBuild() { return !!(perms && perms.api >= 2); }
+    // A permission the number needs is missing: the sensors' or Health Connect's.
+    function missing() { return !!(perms && (!perms.activity || (perms.healthSupported && !perms.health))); }
 
     // Track state from the host: idle → today; recording/paused → since the recording's start.
     //   info = { startTime, firstTime, name } — startTime is exact on a fresh START (idle → recording); after a
@@ -84,16 +105,19 @@
         const tile = $('steps-stat'), val = $('trk-steps'), lbl = $('trk-steps-lbl-t');
         if (!tile || !val) return;
         const tour = from != null;
-        if (lbl) lbl.textContent = tour ? LBL_TOUR : LBL_TODAY;
-        const missing = perms && perms.healthSupported && !perms.health;
+        const ask = n < 0 && fixedBuild() && missing();   // no number because a permission is missing: say so
+        if (lbl) lbl.textContent = ask ? LBL_TAP : (tour ? LBL_TOUR : LBL_TODAY);
         let tip;
         if (n >= 0) {
             val.textContent = formatSteps(n);
             tip = (tour ? 'Schritte seit Start: ' : 'Schritte heute: ') + n.toLocaleString('de-DE');
+        } else if (ask) {
+            val.textContent = '?';
+            tip = 'Schritte: tippen, um sie freizugeben';
         } else {
             val.textContent = '–';
             tip = tour ? 'Schritte seit Start' : 'Schritte heute';
-            if (missing) tip += ' – tippen, um Health Connect freizugeben';
+            if (perms && perms.healthSupported && !perms.health) tip += ' – tippen, um Health Connect freizugeben';
         }
         tile.title = tip;
         tile.setAttribute('aria-label', tip);
@@ -126,13 +150,40 @@
         if (f !== from) tick();   // the mode changed during the read: ask at once for the new start
     }
 
-    // A tap on the tile while a permission is missing → Android's / Health Connect's dialog (Doc answers it).
+    // Android's / Health Connect's dialogs for what is missing (Doc answers them). In the fixed build only the first
+    // time - Android shows them once or twice, then no more -, after that the page to give it by hand; the new
+    // state comes back via visibilitychange → status() when Doc returns from there.
+    async function askSystem() {
+        if (fixedBuild() && flag(SYS_KEY) && typeof plugin.openSettings === 'function') {
+            try { await plugin.openSettings(); } catch (e) { /* no such page: nothing to do */ }
+            return;
+        }
+        if (fixedBuild()) setFlag(SYS_KEY);
+        try { perms = await plugin.requestPermissions(); } catch (e) { /* declined: the tile keeps its hint */ }
+    }
+
+    // A tap on the tile while a permission is missing → ask (Doc answers it); otherwise read again at once.
     async function onTap() {
         if (!plugin || !perms) return;
-        const needs = !perms.activity || (perms.healthSupported && !perms.health);
-        if (!needs) { tick(); return; }
-        try { perms = await plugin.requestPermissions(); } catch (e) { /* declined: the tile keeps its dash */ }
+        if (missing()) await askSystem();
         tick();
+    }
+
+    // The ask by itself: once ever, a short word first - "Nicht jetzt" leaves it at the "TIPPEN" on the tile.
+    function autoAsk() {
+        if (!plugin || !fixedBuild() || !missing() || flag(ASKED_KEY)) return;
+        // not into a hidden page or over another dialog: a little later
+        if (document.hidden || document.querySelector('.ui-modal-ov')) { setTimeout(autoAsk, 3000); return; }
+        setFlag(ASKED_KEY);
+        const what = [];
+        if (!perms.activity) what.push('„Körperliche Aktivitäten“');
+        if (perms.healthSupported && !perms.health) what.push('„Schritte lesen“ in Health Connect');
+        const text = 'Schritte oben rechts: Damit der Tracker sie zählt, braucht er einmal deine Freigabe für '
+            + what.join(' und ') + '. Die Zahl bleibt auf dem Smartphone.';
+        const word = typeof uiConfirm === 'function'
+            ? uiConfirm(text, { okText: 'Weiter', cancelText: 'Nicht jetzt' })
+            : Promise.resolve(true);
+        word.then(ok => (ok ? askSystem() : null)).catch(() => { }).then(tick);
     }
 
     async function init() {
@@ -146,10 +197,11 @@
         paint(-1);
         tick();
         timer = setInterval(tick, POLL_MS);
+        setTimeout(autoAsk, ASK_DELAY_MS);
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) return;
-            plugin.status().then(s => { perms = s; }).catch(() => { });  // a permission given in the settings meanwhile
-            tick();
+            // a permission given in the settings meanwhile: the new state first, then the number
+            plugin.status().then(s => { perms = s; }).catch(() => { }).then(tick);
         });
     }
 
