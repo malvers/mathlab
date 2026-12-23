@@ -237,11 +237,17 @@
         .grip-gap { width: 44px; }
         /* the date of a WV item: a small violet tag under its text - in the group and once it is due at the top */
         .mid { min-width: 0; }
-        .mid > .txt { display: block; }
-        /* one line under the text, wrapping on a narrow phone: the WV tag, "von ...", and the item's dates */
+        /* one line under the text, only for tags, wrapping on a narrow phone: the WV tag, "von ..." */
         .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: -5px 0 8px 2px; }
-        /* when an item was added / checked (Doc 16.12.2026: "dass jedes Item ein kleines Datum kriegt"): small, quiet, Arial */
-        .when { min-width: 0; font: 12px/16px Arial, sans-serif; letter-spacing: .01em; color: var(--muted); }
+        /* when an item was added / checked (Doc 16.12.2026: "dass jedes Item ein kleines Datum kriegt"): small, quiet, Arial,
+           right after the text on its baseline (Doc 23.12.2026: "das Datum in die gleiche Zeile") - it takes no width of
+           its own, so on a phone a text wraps no sooner than without it; a long text carries it along to its last line.
+           Hidden while the text is edited */
+        .when {
+            display: inline-block;
+            font: 12px/16px Arial, sans-serif; letter-spacing: .01em; color: var(--muted); white-space: nowrap;
+        }
+        .line:has(.txt.editing) > .when { display: none; }
         .wv-tag {
             display: inline-block; padding: 0 6px; height: 20px; border-radius: 5px;
             border: 1px solid rgba(var(--wv), var(--btn-rim-a)); background: rgba(var(--wv), var(--pill-a));
@@ -301,7 +307,8 @@
         ul.list.done:empty::before { content: 'leer'; display: block; padding: 11px 4px; font: 15px Raleway, sans-serif; color: var(--muted); }
         ul.list li {
             display: grid; grid-template-columns: 44px 1fr auto; align-items: start; gap: 6px;
-            padding: 4px 0; border-top: 1px solid var(--line); background: var(--card);
+            padding: 2px 0;   /* with the date beside the text a row is about 2/3 as high (Doc 23.12.2026), taps stay 44 px */
+            border-top: 1px solid var(--line); background: var(--card);
             font: 18px/1.45 Raleway, sans-serif; font-variant-numeric: lining-nums;
         }
         ul.list li:first-child { border-top: 0; }
@@ -325,6 +332,14 @@
         button.mail:hover { color: var(--text); }
         button.mail:disabled { opacity: .45; cursor: progress; }
         button.mail.sent { color: var(--phi); }
+        /* a phone: the buttons a little narrower (still 44 px high, 32 px wide at the least), so a short text and its
+           date stay in one line */
+        @media (max-width: 480px) {
+            ul.list li { grid-template-columns: 38px 1fr auto; gap: 4px; }
+            button.chk { width: 38px; }
+            button.grip, .grip-gap { width: 36px; }
+            button.mail { width: 32px; }
+        }
         ul.list li.drag-gap { opacity: .3; }                 /* where the item will land */
         ul.list li.drag-fly {                                /* the item under the finger */
             background: var(--card); border: 1px solid var(--line); border-radius: 10px;
@@ -332,23 +347,31 @@
         }
         button.chk:hover { color: var(--lambda); }
         li.done > button.chk { color: rgb(var(--tint)); }   /* light grey, not green: the green stood out too much (Doc 06.11.) */
-        .txt { padding: 9px 2px; min-height: 44px; cursor: text; white-space: pre-wrap; overflow-wrap: anywhere; }
+        /* the item's line: its text, (n) + chevron for one with sub-items, its date - all in one flow; a tap on it edits
+           the text (44 px high at the least, the tap target of before) */
+        .line { padding: 9px 0 9px 2px; min-height: 44px; cursor: text; overflow-wrap: anywhere; word-spacing: 3px; }
+        .line > * { word-spacing: normal; }   /* the wider space only between the parts: none at the start of a wrapped line */
+        .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
         li.done > .mid .txt {   /* a thin, faint strike-through, so the text under it stays readable (Doc 05.11.) */
             color: var(--muted); text-decoration: line-through 1px rgba(var(--tint), .4);
         }
-        .txt.editing { outline: 2px solid var(--lambda); border-radius: 8px; padding: 9px 8px; color: var(--text); text-decoration: none; }
+        /* while edited a box of its own (an empty inline text would lose the caret) */
+        .txt.editing {
+            display: inline-block; min-width: 3em; max-width: 100%; vertical-align: top; margin: -3px 0 -3px -6px;
+            outline: 2px solid var(--lambda); border-radius: 8px; padding: 3px 6px; color: var(--text); text-decoration: none;
+        }
 
         /* sub-items (20261219_todo_parent.sql, Doc 19.12.2026: "das Ginger Ale ... unter Lidl schieben ... eine kleine
            Hierarchie", "Einklappen und aufklappen ... mit Anzahl dahinter"): an item with sub-items carries "(n)" = its open
            ones and a chevron after its text (a tap folds them in or out); they stand indented under it, open ones first,
            behind a rule in the priority's colour */
-        .mid > .head { display: flex; align-items: flex-start; min-width: 0; }
-        .mid > .head > .txt { flex: 0 1 auto; min-width: 0; }
+        /* "(n)" + chevron in the text's line, on its baseline; the tap target reaches 44 px high and a bit to both sides */
         button.fold {
-            flex: 0 0 auto; height: 44px; min-width: 44px; padding: 0 2px; border: 0; background: transparent; cursor: pointer;
-            display: inline-flex; align-items: center; color: var(--muted);
+            position: relative; height: 26px; margin-left: 4px; padding: 0; border: 0; background: transparent; cursor: pointer;
+            display: inline-flex; align-items: center; vertical-align: baseline; color: var(--muted);
             font: 18px/1.45 Raleway, sans-serif; font-variant-numeric: lining-nums; white-space: nowrap;
         }
+        button.fold::before { content: ''; position: absolute; inset: -9px -8px; }
         button.fold svg { width: 24px; height: 24px; fill: currentColor; transition: transform .2s ease; }
         button.fold[aria-expanded="false"] svg { transform: rotate(-90deg); }
         button.fold:hover { color: var(--text); }
@@ -928,28 +951,31 @@
                 $('guestGate').hidden = false;
             }
 
-            /* when an item was added and when it was checked, as days in local time - "angelegt Mo 14.12. · erledigt Mi 16.12.",
-               both on one day "angelegt und erledigt Mi 16.12." (the year only when it is not this one). Every row of both
+            /* when an item was added and when it was checked, as days in local time, just the dates (Doc 23.12.2026: "dieses
+               angelegt kann weg ... ist ja eigentlich logisch"): open "Mi 23.12.", checked "Mo 14.12. → Mi 16.12.", both on
+               one day only "Mi 16.12." - the tick says the rest (the year only when it is not this one). Every row of both
                tables has created_at (not null default now() since 20261102_todo.sql), every checked one done_at, so the
-               old items show their real dates too. A part never breaks inside, a narrow phone breaks between the two */
+               old items show their real dates too. The label never breaks inside */
             const stampDay = s => (ms(s) ? isoDay(new Date(ms(s))) : '');
             const keep = s => s.replace(/ /g, '\u00a0');
             function whenLabel(x) {
                 const made = stampDay(x.created_at), done = x.done ? stampDay(x.done_at) : '';
-                if (done && done === made) return keep('angelegt und erledigt ' + dayLabel(done, true));
-                return [made && keep('angelegt ' + dayLabel(made, true)), done && keep('erledigt ' + dayLabel(done, true))]
-                    .filter(Boolean).join('\u00a0· ');
+                return keep([made, done !== made && done].filter(Boolean).map(d => dayLabel(d, true)).join(' → '));
             }
-            /* the line under the text: "🎁 nur du" for a surprise (only its owner ever has it), an open WV item's date tag,
-               "von ..." for one she added to Doc's list, the dates */
+            /* the date right after the text, in its line (Doc 23.12.2026: "das Datum in die gleiche Zeile") */
+            function when(x) {
+                const s = whenLabel(x);
+                return s ? `<span class="when">${s}</span>` : '';
+            }
+            /* the line under the text, only when there is something for it: "🎁 nur du" for a surprise (only its owner ever
+               has it), an open WV item's date tag, "von ..." for one she added to Doc's list */
             function meta(x) {
-                const when = whenLabel(x);
                 const tags = (x.private ? '<span class="gift-tag" title="Überraschung – nur du siehst sie">🎁 nur du</span>' : '') +
                     (x.wv_date && !x.done ? `<span class="wv-tag">WV ${dayLabel(x.wv_date)}</span>` : '') +
                     (x.list === 'doc' && x.shared_by && twoLists() ? `<span class="who-tag">von ${GUEST ? 'dir' : esc(guestName())}</span>` : '');
-                return tags || when ? `<div class="meta">${tags}${when ? `<span class="when">${when}</span>` : ''}</div>` : '';
+                return tags ? `<div class="meta">${tags}</div>` : '';
             }
-            /* every item shows its dates under the text, an open WV item its WV date; one still waiting has no grip (its
+            /* every item shows its dates right of its text, an open WV item its WV date under it; one still waiting has no grip (its
                group is ordered by date). The mail button only on Doc's page and Doc's items (todo-mail mails him the row of
                table todo with that id); with two lists every item carries its owner's bar (who-d / who-g).
                An item with sub-items (`under`: key -> its sub-items, already in order) gets "(n)" = its open ones directly
@@ -960,11 +986,12 @@
                 const box = !!(kids && kids.length);
                 const shut = box && folded.has(x.key);
                 const open = box ? kids.filter(k => !k.done).length : 0;
-                const txt = `<span class="txt">${esc(x.text)}</span>`;
+                const txt = `<span class="txt">${esc(x.text)}</span>`, date = when(x);
                 return `<li data-id="${x.key}" class="${x.done ? 'done' : ''}${twoLists() ? (x.list === 'own' ? ' who-g' : ' who-d') : ''}${box ? ' box' : ''}">` +
                     `<button class="chk" type="button" aria-label="${x.done ? 'Wieder offen' : 'Abhaken'}">${x.done ? ICON_DONE : ICON_OPEN}</button>` +
-                    '<div class="mid">' + (box ? `<div class="head">${txt}<button class="fold" type="button" aria-expanded="${!shut}" ` +
-                        `aria-label="${open} offen – ${shut ? 'aufklappen' : 'zuklappen'}">(${open})${ICON_FOLD}</button></div>` : txt) + meta(x) + '</div>' +
+                    '<div class="mid"><div class="line">' + txt + (box ? `<button class="fold" type="button" aria-expanded="${!shut}" ` +
+                        `aria-label="${open} offen – ${shut ? 'aufklappen' : 'zuklappen'}">(${open})${ICON_FOLD}</button>` : '') + (date && ' ' + date) + '</div>' +
+                        meta(x) + '</div>' +
                     (x.done ? `<button class="del" type="button" aria-label="Löschen">${ICON_DEL}</button>`
                         : '<span class="acts">' + (!GUEST && x.list === 'doc' ? `<button class="mail" type="button" aria-label="Als Mail an mich" title="Als Mail an mich">${ICON_MAIL}</button>` : '') +
                           (waiting(x, t) ? '<span class="grip-gap"></span>' : `<button class="grip" type="button" aria-label="Verschieben">${ICON_GRIP}</button>`) + '</span>') +
@@ -2024,7 +2051,7 @@
                     else if (e.target.closest('.del')) remove(id);
                     else if (e.target.closest('.mail')) { const x = byId(id); if (x && x.list === 'doc') mail(x.id, e.target.closest('.mail')); }
                     else if (e.target.closest('.fold')) fold(id);
-                    else if (e.target.closest('.txt')) edit(li);
+                    else if (e.target.closest('.line')) edit(li);   // the text or the free room of its line
                 });
                 // the grip drags an item up or down, also into another priority (the checked ones stay put), under another
                 // item (held over its middle) or among its sub-items; the lists of sub-items get theirs with every render
