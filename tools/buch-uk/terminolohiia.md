@@ -994,6 +994,23 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   kept), Einheitsvektor = одиничний вектор, Nullvektor $\vec{0}$ = нульовий вектор, kollinear = колінеарні, resultierende Kraft = рівнодійна сила,
   Gewichtskraft = сила тяжіння, über Grund = відносно землі, Quader = прямокутний паралелепіпед, Raumdiagonale = діагональ паралелепіпеда (куба),
   Dachstuhl = кроквяна конструкція даху; Graßmann = Германн Грассман, «Ausdehnungslehre» = «Учення про лінійну протяжність» (as uk-20).
+- **Scalar product (lb5-2):** written $\vec{a} \cdot \vec{b}$ as uk-20 (the German $\circ$ named once in the Merke), because the uk-20 rule in vektoren.js turns
+  the widgets' $\circ$ into $\cdot$ on every page that loads vektoren.js (uk-21 kept $\circ$ in its text: the orchestrator may want to align); orthogonal =
+  перпендикулярні (ортогональні), spitz / stumpf = гострий / тупий, Schatten = «тінь» (проєкція), Raute = ромб, Viereck = чотирикутник; work $A = \vec{F}
+  \cdot \vec{s}$ (Ukrainian physics letter for the German $W$), J = Дж; First / Sparren / Traufe = гребінь / кроква / звис; Satz des Thales = теорема
+  Фалеса; Kosinus-Ähnlichkeit = косинусна подібність, Suchmaschine = пошукова система; calculator $\cos^{-1}$, DEG stay.
+
+| German | Ukrainian |
+|---|---|
+| Schnelltest, Sensitivität, Spezifität | експрес-тест, чутливість, специфічність |
+| Klassenkasse, Tombola, Versicherungsprämie | класна каса, благодійна лотерея, страховий внесок |
+| Rate-Test, überbucht, Lieferung | тест навгад, перепродано, партія (деталей) |
+| Paketporto, Paketdienst | вартість пересилання посилки, служба доставки |
+| Achterbahn, Verkaufsschlager | американські гірки, хіт продажів |
+| Radtour, Höhenprofil, Schanze | велопохід, профіль висоти, лижний трамплін |
+| Grenzkosten, Freizeitpark | граничні витрати, парк розваг |
+| Schachtel, Dose, Blech | коробка, банка, жерсть |
+| Schlitten, Seil, Dachstuhl | санчата, мотузка (трос), кроквяна конструкція даху |
 
 ## uk-15 mathe13-uk
 
