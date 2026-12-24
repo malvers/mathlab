@@ -1254,6 +1254,55 @@ button.td-box:focus-visible i { outline: max(1.5px, calc(var(--u) * .25)) solid 
 .stage.portrait .td-lbl { font-size: max(11px, calc(var(--u) * 2.2 * var(--tdk))); }
 .stage.portrait .td-tag { font-size: max(12px, calc(var(--u) * 2.4 * var(--tdk))); }
 /* the tab: lit while the mode is on - the gold of a selected tab (.sel belongs to the pages that are open, see markTabs) */
+/* the line to add (today and the days to come - there a WV of that day): the microphone, the field, the three priorities */
+.td-add { display: flex; align-items: center; gap: calc(var(--u) * 1.2); min-height: var(--jr-pitch); margin-bottom: calc(var(--jr-pitch) * .25);
+  border-bottom: 1px solid rgba(60, 95, 150, .3); }
+.td-add[hidden] { display: none; }
+.td-side .td-mic { position: static; flex: none; width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); opacity: .72; }
+.td-in, .td-etx, .td-kin { flex: 1; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; box-shadow: none;
+  font: 500 calc(var(--u) * 5 * var(--tdk)) / var(--jr-pitch) var(--hand); color: var(--pen); caret-color: var(--ypsi-ink); }
+.td-in::placeholder, .td-kin::placeholder { color: rgba(109, 98, 80, .62); font: italic 400 calc(var(--u) * 2.6) var(--read); }
+.stage.typed .td-in, .stage.typed .td-etx, .stage.typed .td-kin { font: 400 calc(var(--u) * 3.2 * var(--tdk)) / var(--jr-pitch) var(--read); color: var(--ink); }
+.td-ps, .td-tp { flex: none; display: flex; gap: calc(var(--u) * .8); }
+.td-add.wv .td-ps { display: none; }
+.td-pb { flex: none; width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); padding: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  border: max(1px, calc(var(--u) * .18)) solid rgb(var(--tdp)); background: rgba(var(--tdp), .14); color: var(--print); font: 700 calc(var(--u) * 1.8) / 1 var(--display); }
+.td-pb[data-p="1"] { --tdp: 176, 36, 24; }
+.td-pb[data-p="2"] { --tdp: 245, 194, 66; }
+.td-pb[data-p="3"] { --tdp: 121, 158, 49; }
+.td-pb:hover, .td-pb.on { background: rgba(var(--tdp), .5); }
+/* an item being edited lifts off the page on a sheet, its tools under its text */
+.td-it.ed .td-tx { cursor: text; }
+.td-it.editing { position: relative; z-index: 1; margin: calc(var(--u) * .5) calc(var(--u) * -1); padding: 0 calc(var(--u) * 1); border-radius: calc(var(--u) * .8);
+  background: rgba(250, 244, 228, .97); box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.4) rgba(40, 25, 10, .22); }
+.td-ed { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.td-tools { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * .9); padding: calc(var(--u) * .3) 0 calc(var(--u) * 1.2); }
+.td-tools > button, .td-wvl { font: 500 calc(var(--u) * 1.7) / 1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ochre); }
+.td-tools > button { padding: calc(var(--u) * .9) calc(var(--u) * 1.4); border: 1px solid rgba(176, 122, 20, .45); border-radius: 999px; background: rgba(255, 250, 235, .7);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.td-tools > button:hover { border-color: var(--ochre); }
+.td-tools .td-del { color: var(--ypsi-ink); border-color: rgba(163, 48, 31, .4); }
+.td-tools .td-del.armed { background: var(--ypsi-ink); color: #fff6e0; }
+.td-wvl { display: inline-flex; align-items: center; gap: calc(var(--u) * .6); }
+.td-date { font: 400 calc(var(--u) * 2.2) var(--read); color: var(--ink); border: 1px solid rgba(176, 122, 20, .45); border-radius: calc(var(--u) * .6);
+  background: rgba(255, 250, 235, .7); padding: calc(var(--u) * .3) calc(var(--u) * .6); }
+.td-new .td-box i { opacity: .5; }
+/* carried over (Bullet Journal's "migrated"): still open at the end of a day gone by - the arrow instead of the cup, grey, and
+   where it went ("→ Fr"). A first proposal, Doc wants to think about the marking (24.12.2026): it is this one class, .td-it.moved,
+   with its mark .td-mig and its note .td-to */
+.td-it.moved .td-tx { color: var(--print-soft); text-shadow: none; }
+.td-mig { font: 700 calc(var(--u) * 3.6 * var(--tdk)) / var(--jr-pitch) var(--display); color: var(--print-soft); }
+.td-tag.td-to { font-style: normal; font-family: var(--display); font-size: calc(var(--u) * 1.6 * var(--tdk)); letter-spacing: .1em; }
+/* the phone: Doc's large print in the fields too (16 px at least, or Android zooms in), thumb-sized buttons */
+.stage.portrait .td-in, .stage.portrait .td-etx, .stage.portrait .td-kin { font-size: max(18px, calc(var(--u) * 5.4 * var(--tdk))); }
+.stage.portrait.typed .td-in, .stage.portrait.typed .td-etx, .stage.portrait.typed .td-kin { font-size: max(18px, calc(var(--u) * 3.6 * var(--tdk))); }
+.stage.portrait .td-in::placeholder, .stage.portrait .td-kin::placeholder { font-size: 16px; }
+.stage.portrait .td-pb { width: 30px; height: 30px; font-size: 12px; }
+.stage.portrait .td-side .td-mic { width: 26px; height: 26px; }
+.stage.portrait .td-tools > button, .stage.portrait .td-wvl { font-size: 11px; }
+.stage.portrait .td-tools > button { min-height: 32px; padding: 0 12px; }
+.stage.portrait .td-date { font-size: 16px; }
+.stage.portrait .td-mig { font-size: max(16px, calc(var(--u) * 4 * var(--tdk))); }
 #todoBtn[hidden] { display: none; }
 /* the phone: the tab hangs from the foot of the book, in the middle (the ribbon ends on the left), the same leather and gold
    turned upside down - the tabs on top have room for "Inhalt" beside the five days only */
@@ -4218,7 +4267,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* StPageFlip prevents mousedown on everything except a/button - let fields and controls keep their events */
   /* select too: without it the flip library ate the press on the birthday's "Tag" and "Monat" and the list opened only now
      and then (Doc, 02.12.2026: "Tag Monat lassen sich nicht doll clicken") */
-  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .gdw .photo, .mic, input, select, .jr-grip, .td-body')) e.stopPropagation(); };
+  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .gdw .photo, .mic, input, select, .jr-grip, .td-side')) e.stopPropagation(); };
   document.addEventListener('mousedown', keepEvent, true);
   document.addEventListener('touchstart', keepEvent, { capture: true, passive: true });
   /* A press anywhere outside the writing leaves the field, as Escape does (Doc, 30.11.2026: "Wenn ich irgendwo hinklicke,
@@ -4230,7 +4279,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
      the microphone and the clock do not take it on a press either (they are buttons). Saving runs on every keystroke
      already (input -> afterChange), so leaving is just the blur, the same as Escape's. */
   const WRITING = 'textarea, input, select, [contenteditable]:not([contenteditable="false"])';
-  const KEEP_FOCUS = WRITING + ', .fld, .mic, .ring, .emo-pick';   /* .emo-pick: the smileys go into the field being written in */
+  const KEEP_FOCUS = WRITING + ', .fld, .mic, .ring, .emo-pick, .td-keep';   /* .td-keep: the tools of a to-do being edited */   /* .emo-pick: the smileys go into the field being written in */
   const leaveField = () => { const a = document.activeElement; if (a && a.matches && a.matches(WRITING)) a.blur(); };
   let leaveTap = null;
   document.addEventListener('pointerdown', e => {
@@ -4243,7 +4292,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     if (t && e.isPrimary && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 12) leaveField();
   }, { capture: true, passive: true });
   document.addEventListener('pointercancel', () => { leaveTap = null; }, { capture: true, passive: true });
-  document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.mic, .ring')) e.preventDefault(); }, true);
+  document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.mic, .ring, .td-keep button')) e.preventDefault(); }, true);
 
   /* ---------- smileys (Doc, 10.12.2026: "Macht mir bitte im Tagebuch auf rechte Maus ein Panel mit den wichtigsten Smileys,
      dass ich Smileys eintragen kann. Rechte Maus bzw. lange drücken auf dem Phone.") ----------
@@ -5936,9 +5985,9 @@ ${edge}
     if (!leaf || matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); artAgain(); return; }
     /* one side of the sheet: the page with its front or its back up, in a bare copy of its leaf, so the page's own styles
        (left / right page, morning / evening) still apply; the fields keep what is written in them */
-    const side = (back, cls) => {
+    const side = (back, face) => {
       const l = leaf.cloneNode(false), c = pg.cloneNode(true);
-      l.removeAttribute('style'); l.classList.add('tf-face', cls);
+      l.removeAttribute('style'); l.classList.add('tf-face', face);
       c.classList.remove('turning', 'lifted'); c.classList.toggle(cls, back);
       const from = pg.querySelectorAll('textarea, input'), to = c.querySelectorAll('textarea, input');
       from.forEach((x, i) => { if (to[i]) { to[i].value = x.value; to[i].checked = x.checked; } });
@@ -5963,6 +6012,7 @@ ${edge}
       if (done) return; done = true;
       if (fl.isConnected) { fl.remove(); settle(); }   /* gone already: the book was turned on meanwhile */
       pg.classList.remove('turning', 'lifted');
+      if (todo) todoPage(leaf);   /* the tab pressed again while it turned: the page as the mode is now */
       artAgain();
     };
     sheet.addEventListener('animationend', e => { if (e.target === sheet && e.animationName === 'tf-spin') end(); });
@@ -7177,14 +7227,21 @@ ${edge}
     goPage(b.dataset.go);
   }));
   /* ---------- DocDo's to-dos on the day pages (Doc, 24.12.2026: "Wäre natürlich total cool, wenn man diese To-Dos gleich ins
-     Tagebuch übernehmen würde. Dass man da irgendwie eine Taste macht, oben mit To-Dos und dann kommen halt die To-Dos") ----------
-     The tab "To-Dos" (on the desk on top beside "Mein Jahr", on the phone at the book's foot) is a mode, like the photos': on, every morning page shows the to-dos of its day instead of the
-     morning questions - the page in view turns over to them as the quill turns it to its note, the others are turned already
-     when the book comes to them; pressed again (or Escape) they all turn back. Kept in this browser (TODO_KEY).
-     A day's page (one page per day, its date on top): today the open items by priority with their sub-items under them, the WV
-     items due, what was ticked today; a day gone by what was ticked and what was added that day; a day to come the WV items
-     due then; a day with nothing says so quietly. Today's can be ticked, and unticked under "Heute erledigt" - DocDo's own
-     request and rules (js/docdo-data.js), so DocDo shows it at once. Adding, editing, sorting stay in DocDo (the link at the foot).
+     Tagebuch übernehmen würde. Dass man da irgendwie eine Taste macht, oben mit To-Dos und dann kommen halt die To-Dos";
+     the same evening: "das soll der einzige Ort sein, wo ich To-Dos machen können möchte") ----------
+     The tab "To-Dos" (on the desk on top beside "Mein Jahr", on the phone at the book's foot) is a mode, like the photos': on,
+     every morning page shows the to-dos of its day instead of the morning questions - the page in view turns over to them as
+     the quill turns it to its note, the others are turned already when the book comes to them; pressed again (or Escape) they
+     all turn back. Kept in this browser (TODO_KEY).
+     A day's page (one page per day, its date on top):
+     - today: a line to add ("Was ist zu tun?", Enter = Prio 2, or one of the three priorities; the microphone dictates), the
+       WV items due, the open items by priority with their sub-items, what was ticked today. A tick checks (or reopens) an item;
+       a tap on a text edits it in place (Enter keeps it, Escape leaves it) with its tools under it: another priority, a
+       sub-item, a WV date or none, delete;
+     - a day to come: its WV items, the same way, and the line adds one for that day;
+     - a day gone by, read only: what was ticked that day, and what was still open at its end - carried over to the next day
+       (Bullet Journal's "migrated": ›, grey, "→ Fr"); an item added that day says "neu". All of it from created_at / done_at.
+     Every write is DocDo's own request with its rules (js/docdo-data.js), so DocDo shows it at once.
      Only Doc's own book with his login: never in a guest's book, a book given by name or the ?gast=1 view (no tab, no request),
      never a surprise (private - the module leaves them out: the book may be shown to the one he shares it with). */
   const TODO_KEY = 'tagebuch-todos', TODO_CACHE = 'tagebuch-todos-cache';
@@ -7194,11 +7251,18 @@ ${edge}
   let todoMode = false;
   try { todoMode = todoAllowed && localStorage.getItem(TODO_KEY) === '1'; } catch (e) { }
   let todos = null, todoAt = 0, todoLoading = null, todoBusy = 0, todoPop = 0;
+  let todoEd = null;    /* { id, side }: the item whose text is being edited - that page's list is not painted again meanwhile */
+  let todoKid = null;   /* { id, side }: the item a new sub-item is being typed under */
+  let todoHold = 0;     /* a press on an edited item's tools: its field losing the focus then is no "done" */
   const todoBtn = $('#todoBtn');
   if (todoBtn) todoBtn.hidden = !todoAllowed;
   /* DocDo beside the book (on docalvers.de and here: its folder), else its own app */
   const TODO_URL = /\/tagebuch\//.test(location.pathname) ? '../todo/' : 'https://doc-todo.pages.dev/';
   const nowDay = () => iso(new Date());
+  const tms = s => (s ? Date.parse(s) : 0);
+  const todoById = id => (todos || []).find(y => y.id === id);
+  /* the book's own morning pages - never the copies a turning sheet flies (.tflip, outside #flipHost) */
+  const todoLeaves = () => $$('#flipHost .leaf.p-morgen[data-filled]');
   /* the last known list at once (also without network), then the database's */
   if (todoAllowed) try { const c = JSON.parse(localStorage.getItem(TODO_CACHE)); if (Array.isArray(c)) todos = c; } catch (e) { }
   function todoCacheSave() { try { localStorage.setItem(TODO_CACHE, JSON.stringify(todos || [])); } catch (e) { } }
@@ -7215,65 +7279,117 @@ ${edge}
   }
 
   const todoDate = s => { const d = dateOf(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.'; };
-  /* one line: the cup (a button only where it can be ticked), the text, before it the items it stands under (o.path, in lists
-     without the tree), after it a WV date gone by (o.wv) or "neu" (o.neu); o.lv = its level under its item (1 = a plain one) */
-  function todoRow(x, o) {
-    const box = o.tick
-      ? '<button class="td-box" type="button" aria-label="' + (x.done ? 'Wieder offen: ' : 'Abhaken: ') + esc(x.text) + '"><i></i></button>'
-      : '<span class="td-box" aria-hidden="true"><i></i></span>';
-    const tags = (o.wv ? ' <span class="td-tag wv">WV ' + todoDate(x.wv_date) + '</span>' : '') + (o.neu ? ' <span class="td-tag">neu</span>' : '');
-    return '<li class="td-it' + (x.done ? ' done' : '') + (o.lv > 1 ? ' lv' + o.lv : '') + (todoPop === x.id ? ' pop' : '') + '" data-id="' + x.id + '">' + box +
-      '<span class="td-tx">' + (o.path ? '<span class="td-up">' + esc(o.path) + ' › </span>' : '') + esc(x.text) + tags + '</span></li>';
+  const todoWhen = s => WD2[dateOf(s).getDay()] + ' ' + todoDate(s);
+  /* an edited item's tools: the priorities (its own lit), a sub-item (within the three levels), a WV date or none, delete -
+     a ticked one has delete only */
+  function todoTools(x) {
+    const open = !x.done, b = (act, label, cls) => '<button type="button" data-act="' + act + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + label + '</button>';
+    const plainIn = p => x.prio === p && !x.wv_date && x.parent_id === null;
+    return '<div class="td-tools td-keep">' +
+      (open ? '<span class="td-tp">' + DD.PRIOS.map(p => '<button type="button" class="td-pb' + (plainIn(p) ? ' on' : '') + '" data-act="p' + p + '" data-p="' + p + '" aria-label="Prio ' + p + '">' + p + '</button>').join('') + '</span>' : '') +
+      (open && DD.level(todos, x) < DD.LEVELS ? b('kid', '+ Unterpunkt') : '') +
+      (open ? '<label class="td-wvl">WV <input class="td-date" type="date" data-act="wv" value="' + (x.wv_date || '') + '" min="' + nowDay() + '"></label>' + (x.wv_date ? b('nowv', 'ohne WV') : '') : '') +
+      b('del', 'Löschen', 'td-del') + '</div>';
   }
-  /* what a day shows: { meta, empty, parts: [{ label, p, n, rows }] } */
+  /* one line: the cup (a button where it can be ticked; on a day gone by the mark of an item carried over), the text - before
+     it the items it stands under (o.path), after it a WV date gone by (o.wv), "neu" (o.neu), where it went (o.to); o.lv = its
+     level (1 = a plain one), o.edit = its text can be tapped to edit it */
+  function todoRow(x, o) {
+    const editing = o.edit && todoEd && todoEd.id === x.id;
+    const box = o.moved ? '<span class="td-box td-mig" aria-hidden="true">›</span>'
+      : o.tick ? '<button class="td-box" type="button" aria-label="' + (x.done ? 'Wieder offen: ' : 'Abhaken: ') + esc(x.text) + '"><i></i></button>'
+      : '<span class="td-box" aria-hidden="true"><i></i></span>';
+    const tags = (o.wv ? ' <span class="td-tag wv">WV ' + todoDate(x.wv_date) + '</span>' : '') + (o.neu ? ' <span class="td-tag">neu</span>' : '') +
+      (o.to ? ' <span class="td-tag td-to">→ ' + o.to + '</span>' : '');
+    const cls = 'td-it' + (x.done && !o.moved ? ' done' : '') + (o.moved ? ' moved' : '') + (o.lv > 1 ? ' lv' + o.lv : '') + (todoPop === x.id ? ' pop' : '') +
+      (o.edit ? ' ed' : '') + (editing ? ' editing' : '');
+    const mid = editing
+      ? '<div class="td-ed"><input class="td-etx" type="text" enterkeyhint="done" maxlength="500" autocomplete="off" autocapitalize="sentences" aria-label="Aufgabe" value="' + esc(x.text) + '">' + todoTools(x) + '</div>'
+      : '<span class="td-tx">' + (o.path ? '<span class="td-up">' + esc(o.path) + ' › </span>' : '') + esc(x.text) + tags + '</span>';
+    return '<li class="' + cls + '" data-id="' + x.id + '">' + box + mid + '</li>';
+  }
+  /* the line a new sub-item is typed into, under its item's sub-items */
+  const todoKidRow = lv => '<li class="td-it td-new lv' + lv + '"><span class="td-box" aria-hidden="true"><i></i></span><div class="td-ed">' +
+    '<input class="td-kin" type="text" enterkeyhint="done" maxlength="500" autocomplete="off" autocapitalize="sentences" placeholder="Unterpunkt …" aria-label="Neuer Unterpunkt"></div></li>';
+  /* the lines of a list that are items (not the line a new sub-item is typed into) */
+  const todoCount = rows => rows.filter(r => !r.startsWith('<li class="td-it td-new')).length;
+  /* what a day shows: { meta, empty, parts: [{ label, p, rows }] } */
   function todoDay(day) {
     const list = todos || [], now = nowDay(), T = DD.tree(list), byId = new Map(list.map(x => [x.id, x]));
     const path = x => { const up = []; for (let p = byId.get(x.parent_id), n = 0; p && n < DD.LEVELS; p = byId.get(p.parent_id), n++) up.unshift(p.text); return up.join(' › '); };
-    const doneOn = list.filter(x => x.done && DD.dayOf(x.done_at) === day).sort((a, b) => Date.parse(b.done_at) - Date.parse(a.done_at) || b.id - a.id);
+    const doneOn = list.filter(x => x.done && DD.dayOf(x.done_at) === day).sort((a, b) => tms(b.done_at) - tms(a.done_at) || b.id - a.id);
+    /* an open item with its open sub-items under it, as in DocDo (unfolded), ticked and edited in place */
+    const nest = (x, lv, wv) => {
+      const rows = [todoRow(x, { tick: true, edit: true, lv, wv })].concat(...T.kidsOf(x).filter(k => !k.done).sort(DD.byPos).map(k => nest(k, lv + 1)));
+      if (todoKid && todoKid.id === x.id) rows.push(todoKidRow(Math.min(lv + 1, DD.LEVELS)));
+      return rows;
+    };
+    const plain = list.filter(x => !x.done && !T.parentOf(x));
     const parts = [];
     if (day === now) {
-      /* an open item with its open sub-items under it, as in DocDo (unfolded) */
-      const nest = (x, lv, wv) => [todoRow(x, { tick: true, lv, wv })].concat(...T.kidsOf(x).filter(k => !k.done).sort(DD.byPos).map(k => nest(k, lv + 1)));
-      const plain = list.filter(x => !x.done && !T.parentOf(x));
       const due = plain.filter(x => DD.due(x, day)).sort((a, b) => a.wv_date.localeCompare(b.wv_date) || DD.byPos(a, b));
       if (due.length) parts.push({ label: 'Wiedervorlage', rows: [].concat(...due.map(x => nest(x, 1, x.wv_date < day))) });
       for (const p of DD.PRIOS) {
         const g = plain.filter(x => x.prio === p && !x.wv_date).sort(DD.byPos);
         if (g.length) parts.push({ label: 'Prio ' + p, p, rows: [].concat(...g.map(x => nest(x, 1))) });
       }
-      const open = parts.reduce((n, s) => n + s.rows.length, 0);
-      if (doneOn.length) parts.push({ label: 'Heute erledigt', rows: doneOn.map(x => todoRow(x, { tick: true, lv: 1, path: path(x) })) });
+      const open = parts.reduce((n, s) => n + todoCount(s.rows), 0);
+      if (doneOn.length) parts.push({ label: 'Heute erledigt', rows: doneOn.map(x => todoRow(x, { tick: true, edit: true, lv: 1, path: path(x) })) });
       return { meta: open + ' offen · ' + doneOn.length + ' erledigt', empty: 'Alles erledigt.', parts };
     }
     if (day < now) {
-      const made = list.filter(x => DD.dayOf(x.created_at) === day), madeIds = new Set(made.map(x => x.id)), doneIds = new Set(doneOn.map(x => x.id));
-      if (doneOn.length) parts.push({ label: 'Erledigt', rows: doneOn.map(x => todoRow(x, { lv: 1, path: path(x), neu: madeIds.has(x.id) })) });
-      const rest = made.filter(x => !doneIds.has(x.id)).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.id - b.id);
-      if (rest.length) parts.push({ label: 'Neu', rows: rest.map(x => todoRow(x, { lv: 1, path: path(x) })) });
-      return { meta: doneOn.length + ' erledigt · ' + made.length + ' neu', empty: 'An diesem Tag nichts.', parts };
+      /* still open at the end of that day: added by then, not ticked by then (ticked later, or not yet), not parked on a later WV */
+      const end = dateOf(day); end.setHours(23, 59, 59, 999);
+      const endMs = end.getTime(), made = new Set(list.filter(x => DD.dayOf(x.created_at) === day).map(x => x.id));
+      if (doneOn.length) parts.push({ label: 'Erledigt', rows: doneOn.map(x => todoRow(x, { lv: 1, path: path(x), neu: made.has(x.id) })) });
+      const to = WD2[dateOf(addDays(day, 1)).getDay()];
+      const moved = list.filter(x => tms(x.created_at) <= endMs && (!x.done || tms(x.done_at) > endMs) && !(x.wv_date && x.wv_date > day))
+        .sort((a, b) => a.prio - b.prio || tms(a.created_at) - tms(b.created_at) || a.id - b.id);
+      if (moved.length) parts.push({ label: 'Weitergeschoben', rows: moved.map(x => todoRow(x, { lv: 1, path: path(x), neu: made.has(x.id), moved: true, to })) });
+      return { meta: doneOn.length + ' erledigt · ' + moved.length + ' weitergeschoben', empty: 'An diesem Tag nichts.', parts };
     }
-    const wv = list.filter(x => !x.done && x.wv_date === day).sort(DD.byPos);
-    if (wv.length) parts.push({ label: 'Wiedervorlage', rows: wv.map(x => todoRow(x, { lv: 1, path: path(x) })) });
-    return { meta: wv.length === 1 ? '1 Wiedervorlage' : wv.length + ' Wiedervorlagen', empty: 'Nichts vor.', parts };
+    const wv = plain.filter(x => x.wv_date === day).sort(DD.byPos);
+    if (wv.length) parts.push({ label: 'Wiedervorlage', rows: [].concat(...wv.map(x => nest(x, 1))) });
+    const n = wv.length;
+    return { meta: n === 1 ? '1 Wiedervorlage' : n + ' Wiedervorlagen', empty: 'Nichts vor.', parts };
   }
-  /* the page: the heading as on the front (TO-DOS, the date, the count), the lists, the foot with the way to DocDo */
-  function todoPaint(side, day) {
-    const D = todos ? todoDay(day) : null;
-    const body = !D ? '<p class="td-none">' + (todoOk() ? 'Die To-Dos kommen …' : 'Für die To-Dos bitte anmelden.') + '</p>'
+  /* the page: the heading as on the front (TO-DOS, the date, the count), the line to add (today and the days to come), the
+     lists, the foot with the way to DocDo. Built once, then only its parts change - the line being typed in stays as it is;
+     the list stays too while one of its items is edited or gets a sub-item (force: paint it anyway) */
+  function todoPaint(side, day, force) {
+    if (!side.firstElementChild) {
+      side.innerHTML = '<div class="hd"></div>' +
+        '<div class="td-add" hidden><button class="mic td-mic" type="button" aria-label="Diktieren">' + MIC + '</button>' +
+        '<input class="td-in" type="text" enterkeyhint="done" maxlength="500" autocomplete="off" autocapitalize="sentences" aria-label="Neue Aufgabe">' +
+        '<span class="td-ps td-keep">' + DD.PRIOS.map(p => '<button type="button" class="td-pb" data-p="' + p + '" aria-label="In Prio ' + p + '" title="In Prio ' + p + '">' + p + '</button>').join('') + '</span></div>' +
+        '<div class="td-body"></div><div class="ft"><a class="td-open" href="' + TODO_URL + '">DocDo öffnen</a><span>To-Dos</span></div>';
+    }
+    const D = todos ? todoDay(day) : null, now = nowDay();
+    const hd = '<div class="nm">TO-DOS<i class="td-cup" aria-hidden="true"></i></div><div class="dt">' + longDate(day).replace(/ \d{4}$/, '') +
+      '</div><div class="mt">' + (D ? D.meta : 'DocDo') + '</div>';
+    const head = side.querySelector('.hd');
+    if (head._html !== hd) { head.innerHTML = hd; head._html = hd; }
+    const add = side.querySelector('.td-add'), inp = add.querySelector('.td-in');
+    add.hidden = !(D && todoOk() && day >= now);
+    add.classList.toggle('wv', day > now);
+    const ph = day > now ? 'Was steht an diesem Tag an?' : 'Was ist zu tun?';
+    if (inp.placeholder !== ph) inp.placeholder = ph;
+    if (!force && ((todoEd && todoEd.side === side) || (todoKid && todoKid.side === side))) return;
+    const html = !D ? '<p class="td-none">' + (todoOk() ? 'Die To-Dos kommen …' : 'Für die To-Dos bitte anmelden.') + '</p>'
       : !D.parts.length ? '<p class="td-none">' + D.empty + '</p>'
-      : D.parts.map(s => '<div class="td-lbl"' + (s.p ? ' data-p="' + s.p + '"' : '') + '>' + s.label + ' <b>(' + s.rows.length + ')</b></div><ul class="td-list">' + s.rows.join('') + '</ul>').join('');
-    const html = '<div class="hd"><div class="nm">TO-DOS<i class="td-cup" aria-hidden="true"></i></div><div class="dt">' + longDate(day).replace(/ \d{4}$/, '') +
-      '</div><div class="mt">' + (D ? D.meta : 'DocDo') + '</div></div><div class="td-body">' + body + '</div>' +
-      '<div class="ft"><a class="td-open" href="' + TODO_URL + '">DocDo öffnen</a><span>To-Dos</span></div>';
-    if (side._html === html) return;
-    const old = side.querySelector('.td-body'), top = old ? old.scrollTop : 0;
-    side.innerHTML = html; side._html = html;
-    if (top) side.querySelector('.td-body').scrollTop = top;
+      : D.parts.map(s => '<div class="td-lbl"' + (s.p ? ' data-p="' + s.p + '"' : '') + '>' + s.label + ' <b>(' + todoCount(s.rows) + ')</b></div><ul class="td-list">' + s.rows.join('') + '</ul>').join('');
+    const body = side.querySelector('.td-body');
+    if (body._html === html && !force) return;
+    const top = body.scrollTop;
+    body.innerHTML = html; body._html = html;
+    if (top) body.scrollTop = top;
+    side._fit = '';
+    todoFit(side);
   }
   /* a morning page as the mode wants it: its to-dos painted and up, or its front - not while it is turning */
   function todoPage(leaf) {
     const pg = leaf && leaf.querySelector('.pg'), side = pg && pg.querySelector('.td-side'), day = leaf && leaf.dataset.day;
-    if (!side || !day) return;
+    if (!side || !day || leaf.closest('.tflip')) return;
     const on = todoMode && todoOk();
     if (on) todoPaint(side, day);
     if (pg.classList.contains('turning')) return;
@@ -7281,21 +7397,47 @@ ${edge}
     side.setAttribute('aria-hidden', String(!on));
   }
   function todoSync() {
-    $$('.leaf.p-morgen[data-filled]').forEach(todoPage);
+    todoLeaves().forEach(todoPage);
     stage.classList.toggle('note-open', !!$$('.pg.show-back, .pg.show-todo').length);
     todoTab();
   }
   function todoRepaint() { todoSync(); todoFitAll(); }
-  /* a long list gets a smaller hand first, down to 72 %, then it scrolls (only a page in view can be measured; no state used
-     here, growAll calls it from the start) */
+  /* A long list gets a smaller hand first, down to 72 %, then it scrolls, its last line fading while there is more below.
+     Measured on a copy of the page off to the side, at the size of the book's pages - so a page has its size before it is
+     ever seen: in the turn, in a page flip (Doc, 24.12.2026: "das Umklappen ... funktioniert noch nicht richtig") */
+  let todoRuler = null;
+  function todoRef() { const g = $$('#flipHost .leaf .pg').find(p => p.offsetWidth > 0 && p.offsetHeight > 0); return g ? [g.offsetWidth, g.offsetHeight] : null; }
+  function todoFit(side, ref) {
+    const pg = side.parentElement, leaf = pg && pg.closest('.leaf'), wh = ref || todoRef();
+    if (!leaf || !wh || !side.querySelector('.td-body')) return;
+    const key = wh.join('x') + (stage.classList.contains('typed') ? 't' : 'h') + mode;
+    if (side._fit === key) return;
+    if (!todoRuler) {
+      todoRuler = document.createElement('div');
+      todoRuler.setAttribute('aria-hidden', 'true');
+      todoRuler.style.cssText = 'position:absolute;left:-10000px;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;';
+      $('#bookwrap').appendChild(todoRuler);
+    }
+    const l = leaf.cloneNode(false), c = document.createElement('div'), s = side.cloneNode(true);
+    l.classList.remove('tf-face');
+    l.style.cssText = 'position:absolute;left:0;top:0;display:block;width:' + wh[0] + 'px;height:' + wh[1] + 'px;';
+    c.className = 'pg paper show-todo';
+    c.appendChild(s); l.appendChild(c); todoRuler.appendChild(l);
+    const body = s.querySelector('.td-body');
+    let k = 1;
+    s.style.setProperty('--tdk', '1');
+    while (k > .72 && body.scrollHeight > body.clientHeight + 1) { k = Math.round((k - .04) * 100) / 100; s.style.setProperty('--tdk', String(k)); }
+    l.remove();
+    side.style.setProperty('--tdk', String(k));
+    side._fit = key;
+  }
   function todoFitAll() {
-    document.querySelectorAll('.pg.show-todo > .td-side').forEach(side => {
+    const ref = todoRef();
+    document.querySelectorAll('#flipHost .td-side').forEach(side => {
+      if (!side.firstElementChild) return;
+      if (ref) todoFit(side, ref);
       const body = side.querySelector('.td-body');
-      if (!body || !body.clientHeight) return;
-      let k = 1;
-      side.style.setProperty('--tdk', '1');
-      while (k > .72 && body.scrollHeight > body.clientHeight + 1) { k = Math.round((k - .04) * 100) / 100; side.style.setProperty('--tdk', String(k)); }
-      todoMore(body);
+      if (body && body.clientHeight) todoMore(body);
     });
   }
   /* more below: the last line fades out until the list is scrolled to its end */
@@ -7311,13 +7453,14 @@ ${edge}
      turns to the open day's morning page - on the phone also from its thought or its evening */
   function todoSet(on) {
     if (on && !todoOk()) { toast('Für die To-Dos bitte anmelden.'); return; }
+    if (!on) { todoEd = null; todoKid = null; }
     todoMode = on;
     try { localStorage.setItem(TODO_KEY, on ? '1' : '0'); } catch (e) { }
     todoTab();
     const here = SEQ[mode][idx] || {}, day = DAYPAGE.has(here.kind) ? here.key : '';
     const inView = l => { const r = l.getBoundingClientRect(); return r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; };
-    const leaf = $$('.leaf.p-morgen[data-filled]').find(inView);
-    $$('.leaf.p-morgen[data-filled]').forEach(l => { if (l !== leaf) todoPage(l); });
+    const leaf = todoLeaves().find(inView);
+    todoLeaves().forEach(l => { if (l !== leaf) todoPage(l); });
     if (leaf) {
       if (on) todoPaint(leaf.querySelector('.td-side'), leaf.dataset.day);
       turnNote(leaf.querySelector('.pg'), on, 'show-todo');
@@ -7327,29 +7470,199 @@ ${edge}
     }
     if (on) todoLoad(true);
   }
-  /* a tick on today's page: at once on the page, then DocDo's request; on failure back as it was */
-  async function todoTick(id) {
-    const x = (todos || []).find(y => y.id === id);
-    if (!x || !todoOk()) return;
-    const changes = DD.toggleChanges(todos, x);
+
+  /* ---- writing (DocDo's requests, js/docdo-data.js): at once on the page, then to the database; on failure back as it was ---- */
+  async function todoWrite(changes) {
     const before = changes.map(([y, n]) => Object.fromEntries(Object.keys(n).map(k => [k, y[k]])));
     changes.forEach(([y, n]) => Object.assign(y, n));
-    todoPop = x.done ? x.id : 0;
     todoBusy++;
     todoRepaint();
-    todoPop = 0;
-    try {
-      await DD.save(auth, changes);
-      todoAt = Date.now(); todoCacheSave();
-      const n = changes.length - 1;
-      if (n) toast(n === 1 ? 'Der offene Unterpunkt steht jetzt eine Ebene höher.' : 'Die ' + n + ' offenen Unterpunkte stehen jetzt eine Ebene höher.');
-    } catch (e) {
-      changes.forEach(([y], i) => Object.assign(y, before[i]));
-      todoRepaint();
-      toast('Nicht gespeichert (' + e.message + ') – bitte nochmal.');
-    } finally { todoBusy--; }
+    try { await DD.save(auth, changes); todoAt = Date.now(); todoCacheSave(); return true; }
+    catch (e) { changes.forEach(([y], i) => Object.assign(y, before[i])); todoRepaint(); toast('Nicht gespeichert (' + e.message + ') – bitte nochmal.'); return false; }
+    finally { todoBusy--; }
   }
+  /* a tick (DocDo's toggle: a checked item's open sub-items go one level up) */
+  async function todoTick(id) {
+    const x = todoById(id);
+    if (!x || !todoOk()) return;
+    if (todoEd) await todoEditEnd(true);
+    const changes = DD.toggleChanges(todos, x);
+    todoPop = x.done ? 0 : x.id;
+    const ok = todoWrite(changes);
+    todoPop = 0;
+    const n = changes.length - 1;
+    if (await ok && n) toast(n === 1 ? 'Der offene Unterpunkt steht jetzt eine Ebene höher.' : 'Die ' + n + ' offenen Unterpunkte stehen jetzt eine Ebene höher.');
+  }
+  /* the line to add: today into priority `prio` (Enter: 2, as in DocDo), on a day to come as a WV of that day */
+  async function todoAdd(side, prio) {
+    const inp = side.querySelector('.td-in'), day = side.closest('.leaf').dataset.day, now = nowDay();
+    if (todoEar && todoEar.active && todoEarIn === inp) todoEar.stop();
+    const text = inp.value.replace(/\s+/g, ' ').trim();
+    if (!text) { inp.focus({ preventScroll: true }); return; }
+    if (!todoOk() || !todos || side._adding || day < now) return;
+    side._adding = true; todoBusy++;
+    try {
+      const made = await DD.insert(auth, day > now ? DD.freshWv(text, day) : DD.freshItem(todos, text, prio));
+      todos.push(made); todoCacheSave();
+      if (inp.value.replace(/\s+/g, ' ').trim() === text) inp.value = '';
+      todoRepaint();
+      if (day > now) toast('Wiedervorlage am ' + todoWhen(day));
+    } catch (e) { toast('Nicht gespeichert (' + e.message + ') – der Text bleibt stehen.'); }
+    finally { side._adding = false; todoBusy--; }
+  }
+  /* a tap on a text: it becomes a field, its tools under it */
+  function todoEditStart(side, id) {
+    if (todoEd) todoEditEnd(true);
+    todoKid = null;
+    todoEd = { id, side };
+    todoPaint(side, side.closest('.leaf').dataset.day, true);
+    const inp = side.querySelector('.td-etx');
+    if (!inp) { todoEd = null; return; }
+    inp.focus({ preventScroll: true });
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+    const body = side.querySelector('.td-body'), li = inp.closest('li');
+    if (body && li && li.offsetTop + li.offsetHeight > body.scrollTop + body.clientHeight) body.scrollTop = li.offsetTop + li.offsetHeight - body.clientHeight;
+  }
+  /* the edit ends: its text kept (save) or left as it was, with `extra` changes in the same write */
+  function todoEditEnd(save, extra) {
+    const e = todoEd;
+    if (!e) return Promise.resolve(true);
+    const inp = e.side.querySelector('.td-etx'), x = todoById(e.id);
+    todoEd = null;
+    const text = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
+    const next = Object.assign({}, save && x && text && text !== x.text ? { text } : {}, extra || {});
+    if (x && Object.keys(next).length) return todoWrite([[x, next]]);
+    todoRepaint();
+    return Promise.resolve(true);
+  }
+  /* the tools of the edited item */
+  function todoAct(side, el) {
+    const act = el.dataset.act, x = todoEd && todoById(todoEd.id);
+    if (!x) return;
+    if (/^p[123]$/.test(act)) { todoEditEnd(true, DD.reprio(todos, x, +act[1]) || {}); return; }
+    if (act === 'wv') {
+      const v = el.value;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= nowDay()) { todoEditEnd(true, DD.setWv(x, v)); toast('Wiedervorlage am ' + todoWhen(v)); }
+      return;
+    }
+    if (act === 'nowv') { todoEditEnd(true, DD.reprio(todos, x, x.prio) || {}); return; }
+    if (act === 'kid') {
+      todoEditEnd(true).then(() => {
+        todoKid = { id: x.id, side };
+        todoPaint(side, side.closest('.leaf').dataset.day, true);
+        const k = side.querySelector('.td-kin'); if (k) k.focus({ preventScroll: true });
+      });
+      return;
+    }
+    if (act === 'del') {
+      if (!el.classList.contains('armed')) { el.classList.add('armed'); el.textContent = 'Wirklich löschen?'; return; }
+      todoEd = null;
+      todoDelete(x);
+    }
+  }
+  /* a new sub-item: Enter adds it and the line stays for the next one; Escape or leaving it empty ends it */
+  async function todoAddKid() {
+    const k = todoKid, inp = k && k.side.querySelector('.td-kin'), p = k && todoById(k.id);
+    const text = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
+    if (!k) return;
+    if (!text || !p) { todoKidEnd(); return; }
+    if (inp.disabled) return;
+    inp.disabled = true; todoBusy++;
+    try {
+      const made = await DD.insert(auth, DD.freshKid(todos, p, text));
+      todos.push(made); todoCacheSave();
+      todoPaint(k.side, k.side.closest('.leaf').dataset.day, true);
+      const again = k.side.querySelector('.td-kin'); if (again) again.focus({ preventScroll: true });
+    } catch (e) { inp.disabled = false; toast('Nicht gespeichert (' + e.message + ') – bitte nochmal.'); }
+    finally { todoBusy--; }
+  }
+  function todoKidEnd() { const k = todoKid; todoKid = null; if (k) todoRepaint(); }
+  /* delete (DocDo's DELETE): the item with its checked sub-items; its open ones stay as plain items */
+  async function todoDelete(x) {
+    const { gone, freed } = DD.goneWith(todos, x), was = freed.map(k => k.parent_id);
+    todos = todos.filter(y => !gone.includes(y));
+    freed.forEach(k => { k.parent_id = null; });
+    todoBusy++;
+    todoRepaint();
+    try { await DD.remove(auth, gone.map(y => y.id)); todoCacheSave(); toast('Gelöscht: „' + x.text + '“'); }
+    catch (e) { todos.push(...gone); freed.forEach((k, i) => { k.parent_id = was[i]; }); todoRepaint(); toast('Nicht gelöscht (' + e.message + ') – bitte nochmal.'); }
+    finally { todoBusy--; }
+  }
+  /* dictation into the line to add, as in DocDo (the shared engine js/solita-listen.js; the book's own fields keep theirs) */
+  let todoEar = null, todoEarIn = null, todoEarBase = '';
+  function todoHeard(t) {
+    if (!todoEarIn || !t) return;
+    const v = todoEarBase ? todoEarBase + ' ' + t : t.charAt(0).toUpperCase() + t.slice(1);
+    todoEarIn.value = v.replace(/\s+/g, ' ').trimStart();
+  }
+  function todoDictate(btn) {
+    const inp = btn.parentElement.querySelector('input');
+    if (todoEar && todoEar.active) { const same = todoEarIn === inp; todoEar.stop(); if (same) return; }
+    if (!window.SolitaListen) { toast('Diktieren ist hier nicht geladen.'); return; }
+    stopDictation();   /* the book's own fields' dictation */
+    if (!todoEar) todoEar = window.SolitaListen({
+      lang: 'de-DE',
+      onState: s => {
+        $$('.td-mic').forEach(m => m.classList.toggle('rec', s === 'listening' && m.parentElement.querySelector('input') === todoEarIn));
+        if (s === 'unsupported') toast('Dieser Browser kann nicht diktieren.');
+      },
+      onPartial: todoHeard,
+      onFinal: todoHeard
+    });
+    todoEarIn = inp;
+    todoEarBase = inp.value.replace(/\s+$/, '');
+    todoEar.start();
+  }
+
   if (todoBtn) todoBtn.addEventListener('click', () => todoSet(!todoMode));
+  document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.td-keep')) todoHold = Date.now(); }, true);
+  document.addEventListener('click', e => {
+    const t = e.target, side = t.closest && t.closest('#flipHost .td-side');
+    if (!side) return;
+    const tick = t.closest('button.td-box');
+    if (tick) { const li = tick.closest('.td-it'); if (li) todoTick(+li.dataset.id); return; }
+    const pb = t.closest('.td-add .td-pb');
+    if (pb) { todoAdd(side, +pb.dataset.p); return; }
+    const mic = t.closest('.td-mic');
+    if (mic) { todoDictate(mic); return; }
+    const act = t.closest('.td-tools button[data-act]');
+    if (act) { todoAct(side, act); return; }
+    const tx = t.closest('.td-it.ed:not(.editing) .td-tx');
+    if (tx) todoEditStart(side, +tx.closest('.td-it').dataset.id);
+  });
+  document.addEventListener('change', e => { const d = e.target.closest && e.target.closest('#flipHost .td-side .td-date'); if (d) todoAct(d.closest('.td-side'), d); });
+  /* the fields' own keys first: Enter adds or keeps, Escape leaves - never the book's keys (Escape would end the mode) */
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (!t.matches || !t.matches('.td-side input')) return;
+    e.stopPropagation();
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      if (t.classList.contains('td-in')) todoAdd(t.closest('.td-side'), 2);
+      else if (t.classList.contains('td-etx')) todoEditEnd(true);
+      else if (t.classList.contains('td-kin')) todoAddKid();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      if (t.classList.contains('td-etx') || t.classList.contains('td-date')) todoEditEnd(false);
+      else if (t.classList.contains('td-kin')) todoKidEnd();
+      else t.blur();
+    }
+  }, true);
+  /* leaving an edited item (a tap elsewhere): its text is kept, as in DocDo; its tools keep it open */
+  document.addEventListener('focusout', e => {
+    const t = e.target;
+    if (!t.classList) return;
+    if (t.classList.contains('td-etx') || t.classList.contains('td-date')) setTimeout(() => {
+      if (!todoEd || Date.now() - todoHold < 700) return;
+      const li = todoEd.side.querySelector('.td-it.editing');
+      if (li && li.contains(document.activeElement)) return;
+      todoEditEnd(true);
+    }, 0);
+    if (t.classList.contains('td-kin')) setTimeout(() => {
+      if (!todoKid || Date.now() - todoHold < 700 || document.activeElement === t) return;
+      if (!t.value.trim()) todoKidEnd();
+    }, 0);
+  });
   /* on top beside "Mein Jahr" on the desk; on the phone, where the top has room for "Inhalt" only, at the book's foot */
   function todoPlace() {
     const home = PHONE.matches ? $('#regFoot') : $('#regToc');
@@ -7357,19 +7670,15 @@ ${edge}
   }
   todoPlace();
   if (PHONE.addEventListener) PHONE.addEventListener('change', todoPlace); else PHONE.addListener(todoPlace);
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('.td-side button.td-box');
-    const li = b && b.closest('.td-it');
-    if (li) todoTick(+li.dataset.id);
-  });
   /* after the book is built (start): the list when the mode is on; fresh again when the book comes back to the front, and a
      new day moves "today" on */
   function todoStart() {
     if (!todoAllowed) return;
     todoTab();
-    if (todoMode) { todoRepaint(); todoLoad(true); }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && todoMode) todoLoad(); });
-    window.addEventListener('focus', () => { if (todoMode) todoLoad(); });
+    if (todoMode) todoRepaint();
+    todoLoad(true);   /* also with the mode off: the first turn to the to-dos shows them at once */
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && todoMode && !todoEd && !todoKid) todoLoad(); });
+    window.addEventListener('focus', () => { if (todoMode && !todoEd && !todoKid) todoLoad(); });
     let day = nowDay();
     setInterval(() => { if (todoMode && nowDay() !== day) { day = nowDay(); todoRepaint(); } }, 60e3);
   }

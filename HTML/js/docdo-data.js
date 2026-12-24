@@ -1,20 +1,26 @@
 /* DocDo's data for other pages (Doc, 24.12.2026: "Wäre natürlich total cool, wenn man diese To-Dos gleich ins Tagebuch
-   übernehmen würde"). Doc's own list only - table todo (supabase/migrations/20261102_todo.sql and after), read and written
-   with his login through svp-auth.js (window.svpAuth: its publishable key and his session; nothing of either lives here).
+   übernehmen würde" - and the same evening: the diary is to be the only place where he makes to-dos). Doc's own list only -
+   table todo (supabase/migrations/20261102_todo.sql and after), read and written with his login through svp-auth.js
+   (window.svpAuth: its publishable key and his session; nothing of either lives here).
    The same PostgREST requests and the same rules as DocDo itself (HTML/todo/index.html):
    - sub-items (parent_id), at most three levels; an item shows under its parent only while that one is open, or both are
-     checked (shownUnder / parentOf there),
+     checked (shownUnder / parentOf there); a sub-item has its parent's priority (the database holds to that),
    - checking an item sends its open sub-items one level up, right after it; reopening a checked sub-item of a checked item
      puts it under the next open item above, or on top of its priority (toggle there),
-   - a Wiedervorlage (wv_date) is due from its day on, until then it waits.
+   - a new item goes on top of its priority (topPos), a Wiedervorlage is Prio 1 with a pos far above the rest (wvPos) and due
+     from its day on; another priority makes a WV item or a sub-item a plain item of that priority (reprio, setWv there),
+   - deleting is DocDo's DELETE (no soft delete there): the item goes with its checked sub-items, its open ones stay as plain
+     items (the database's foreign key does the same).
    Never the guest's list (todo_guest), never a surprise (private = true): pages that show these rows may be seen by others.
-   window.docdoData = { LEVELS, PRIOS, load, save, tree, toggleChanges, byPos, dayOf, due, waiting } */
+   window.docdoData = { LEVELS, PRIOS, load, save, insert, remove, tree, toggleChanges, reprio, setWv, freshItem, freshWv,
+                        freshKid, goneWith, level, byPos, topPos, wvPos, dayOf, due, waiting } */
 (function () {
     'use strict';
     const LEVELS = 3;
     const PRIOS = [1, 2, 3];
     // the newest columns first: a 400 = their SQL has not run yet, ask again without them (as DocDo does)
     const COLS = ['id,text,done,done_at,created_at,prio,pos,wv_date,private,parent_id', 'id,text,done,done_at,created_at,prio,pos,wv_date'];
+    const WV_BASE = -1e12;   // the pos of other items: small numbers or about -1.8e9 (-epoch seconds)
 
     const ms = s => (s ? Date.parse(s) : 0);   // server and client write the timestamps differently (+00:00 / Z)
     const pad = n => String(n).padStart(2, '0');
@@ -24,6 +30,7 @@
     const due = (x, day) => !x.done && !!x.wv_date && x.wv_date <= day;
     const waiting = (x, day) => !x.done && !!x.wv_date && x.wv_date > day;
     const byPos = (a, b) => a.pos - b.pos || ms(b.created_at) - ms(a.created_at) || b.id - a.id;
+    const wvPos = s => { const [y, m, d] = s.split('-').map(Number); return WV_BASE + Date.UTC(y, m - 1, d) / 864e5; };
 
     /* a row as DocDo keeps it: priority 2 and its age as order when it has none, no WV, no parent */
     function norm(x) {
@@ -64,6 +71,18 @@
         if (rows.length < changes.length) throw new Error('nichts gespeichert');
         return rows;
     }
+    /* a new row (freshItem / freshWv / freshKid): the stored one back, or it throws */
+    async function insert(auth, fresh) {
+        const rows = await send(auth, 'todo', 'POST', [fresh]);
+        if (!rows.length) throw new Error('nichts gespeichert');
+        return norm(rows[0]);
+    }
+    /* rows by id (goneWith says which) */
+    async function remove(auth, ids) {
+        const rows = await send(auth, 'todo?id=in.(' + ids.join(',') + ')', 'DELETE');
+        if (!rows.length) throw new Error('nichts gelöscht');
+        return rows;
+    }
 
     /* who stands under whom in `items` (one list): DocDo's shownUnder / parentOf / kidsOf */
     function tree(items) {
@@ -82,6 +101,27 @@
         const kidsOf = p => items.filter(y => y.parent_id === p.id && parentOf(y) === p);
         return { parentOf, kidsOf };
     }
+    /* x's level as the database counts it (1 = a plain item), through checked items too (DocDo's dbLevel) */
+    function level(items, x) {
+        const byId = new Map(items.map(y => [y.id, y]));
+        let n = 1;
+        for (let y = x; y && y.parent_id !== null && n <= LEVELS; n++) y = byId.get(y.parent_id);
+        return n;
+    }
+    /* on top of priority `prio`, below the WV items there (DocDo's topPos) */
+    function topPos(items, prio, except) {
+        const { parentOf } = tree(items);
+        const group = items.filter(y => !y.done && y.prio === prio && !y.wv_date && y !== except && !parentOf(y));
+        return group.length ? Math.min(...group.map(y => y.pos)) - 1 : 0;
+    }
+
+    /* new rows as DocDo makes them: a plain one on top of its priority, a WV one, a sub-item at the end of its item's list */
+    const freshItem = (items, text, prio) => { prio = PRIOS.includes(prio) ? prio : 2; return { text, prio, pos: topPos(items, prio) }; };
+    const freshWv = (text, day) => ({ text, prio: 1, pos: wvPos(day), wv_date: day });
+    function freshKid(items, p, text) {
+        const sibs = items.filter(y => y.parent_id === p.id);
+        return { text, prio: p.prio, parent_id: p.id, pos: sibs.length ? Math.max(...sibs.map(y => y.pos)) + 1 : 0 };
+    }
 
     /* what ticking (or unticking) x changes - DocDo's toggle: [[item, new values], ...], x first */
     function toggleChanges(items, x) {
@@ -92,12 +132,7 @@
             let home = parentOf(p);
             while (home && home.done) home = parentOf(home);
             const first = home && kidsOf(home).filter(k => !k.done).sort(byPos)[0];
-            if (home) Object.assign(changes[0][1], { parent_id: home.id, pos: first ? first.pos - 1 : 0 });
-            else {
-                // on top of its priority, below the WV items there (DocDo's topPos)
-                const group = items.filter(y => !y.done && y.prio === x.prio && !y.wv_date && y !== x && !parentOf(y));
-                Object.assign(changes[0][1], { parent_id: null, pos: group.length ? Math.min(...group.map(y => y.pos)) - 1 : 0 });
-            }
+            Object.assign(changes[0][1], home ? { parent_id: home.id, pos: first ? first.pos - 1 : 0 } : { parent_id: null, pos: topPos(items, x.prio, x) });
         }
         const up = parentOf(x);
         if (!x.done) {
@@ -111,6 +146,28 @@
         }
         return changes;
     }
+    /* x into priority `prio`, on top of it: a WV item or a sub-item becomes a plain item of it (DocDo's reprio); null = no change */
+    function reprio(items, x, prio) {
+        if (x.prio === prio && !x.wv_date && x.parent_id === null) return null;
+        const next = { prio, pos: topPos(items, prio, x) };
+        if (x.wv_date) next.wv_date = null;
+        if (x.parent_id !== null) next.parent_id = null;
+        return next;
+    }
+    /* x comes back on `day`: Prio 1 with the WV pos, open again; a sub-item becomes a plain item for that (DocDo's setWv) */
+    function setWv(x, day) {
+        const next = { prio: 1, pos: wvPos(day), wv_date: day, done: false, done_at: null };
+        if (x.parent_id !== null) next.parent_id = null;
+        return next;
+    }
+    /* deleting x: it goes with its checked sub-items (any level), its open ones stay as plain items (DocDo's goneWith) */
+    function goneWith(items, x) {
+        const gone = [x], freed = [];
+        for (let i = 0; i < gone.length; i++)
+            for (const k of items) if (k.parent_id === gone[i].id && !gone.includes(k) && !freed.includes(k)) (k.done ? gone : freed).push(k);
+        return { gone, freed };
+    }
 
-    window.docdoData = { LEVELS, PRIOS, load, save, tree, toggleChanges, byPos, dayOf, due, waiting };
+    window.docdoData = { LEVELS, PRIOS, load, save, insert, remove, tree, toggleChanges, reprio, setWv, freshItem, freshWv, freshKid,
+        goneWith, level, byPos, topPos, wvPos, dayOf, due, waiting };
 })();
