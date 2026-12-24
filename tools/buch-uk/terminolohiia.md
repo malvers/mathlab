@@ -951,6 +951,12 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   Glücksrad = колесо фортуни, Tombola = благодійна лотерея, Klassenkasse = класна каса, Abfüllanlage = лінія фасування, Versicherungsprämie =
   страховий внесок; Streuung = розсіяння; coins Г / Ч (ГГЧ …); Petersburger Spiel = петербурзька гра, Nutzen = корисність; Chuck-a-luck stays a name;
   the games A and B keep their Latin letters.
+- **Binomial distribution (lb1-3):** as uk-20 / uk-22: Bernoulli-Experiment = випробування Бернуллі, Bernoulli-Kette der Länge $n$ = схема Бернуллі з $n$
+  випробувань (German named once with «довжина»), Treffer / Niete = успіх / невдача (path letters Н for «не шістка»: 66ННН), $C_n^k$ for $\binom{n}{k}$ (German
+  named once in the Merke), Formel von Bernoulli = формула Бернуллі, kumuliert = накопичена, «zwischen» = «від … до (включно)», rechts- / linksschief =
+  скошена вправо / вліво, Faustregel = практичне правило, Wurzel-n-Gesetz = закон кореня з n; Rate-Test = тест навгад, überbucht = перепродано,
+  Ausschuss = брак, Lieferung = партія (деталей), Skatblatt = колода для гри в скат, Ass = туз; calculator names nCr, binompdf, binomcdf stay;
+  Quincunx = «квінкункс».
 
 ## uk-15 mathe13-uk
 

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 12 · Розділ 1.3 · Біноміальний розподіл | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Схема Бернуллі, біноміальний коефіцієнт, накопичені ймовірності. Розділ 1.3 інтерактивного підручника Математика · Berufliches Gymnasium 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.3 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.3 · ТЕМАТИЧНИЙ БЛОК 1 · ЖОВТЕНЬ · ЛИСТОПАД</p>
+            <h1>Біноміальний розподіл</h1>
+            <p class="b-hero-lead">Успіх або невдача, знову й знову, незалежно одне від одного: тест із вибором відповіді, у якому вгадують. Авіакомпанія, що продає більше квитків, ніж має місць.
+                Партія товару, у якій кілька деталей браковані. За всім цим стоїть <b>той самий</b> розподіл. За допомогою однієї формули й гістограми
+                ти відповіси на запитання на зразок «Яка ймовірність щонайбільше двох помилок?».</p>
+            <div class="b-chips"><span class="b-chip">20 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.35" data-lo="5" data-hi="9"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>розпізнавати <b>випробування Бернуллі</b> і <b>схеми Бернуллі</b></li>
+                <li>рахувати шляхи за допомогою <b>факторіала</b> і <b>біноміального коефіцієнта</b></li>
+                <li>обчислювати за <b>формулою Бернуллі</b> ймовірності окремих значень і <b>накопичені</b> ймовірності, також за таблицею й на калькуляторі</li>
+                <li>користуватися <b>математичним сподіванням</b> $n \cdot p$ і <b>середнім квадратичним відхиленням</b> та тлумачити гістограми</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1/8" data-tol="0.0005" data-ph="P ="><p class="b-q-text">Монету підкидають тричі. Яка ймовірність, що всі три рази випаде герб?</p><div class="b-sol"><p>$\left(\tfrac12\right)^3 = \tfrac18$</p></div></div>
+            <div class="b-q" data-ans="0,5177" data-tol="0.002" data-ph="P ="><p class="b-q-text">Яка ймовірність випадіння хоча б однієї шістки за чотири кидки?</p><div class="b-sol"><p>$1 - \left(\tfrac56\right)^4 \approx 0{,}518$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="Число"><p class="b-q-text">Скількома способами можна поставити чотири книжки в ряд?</p><div class="b-sol"><p>$4 \cdot 3 \cdot 2 \cdot 1 = 24$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="μ ="><p class="b-q-text">Чому дорівнює математичне сподівання, якщо $X$ набуває значень 4 і 8, кожного з імовірністю 0,5?</p><div class="b-sol"><p>$2 + 4 = 6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ТЕСТ НАВГАД</div>
+            <div class="b-text"><p>Тест має 10 запитань, до кожного 4 відповіді, з яких рівно одна правильна. Ви позначаєте все навмання.</p>
+                <ul><li>Скільки правильних відповідей ви очікуєте? Яка ймовірність 5 або більше?</li><li>Змоделюйте: кожна й кожен кидає тетраедр або витягує картки.</li></ul></div>
+            <span class="b-pair">→ Пункти 1 і 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ПЕРЕПРОДАНО</div>
+            <div class="b-text"><p>Літак має 100 місць. З досвіду відомо, що на рейс приходять 95 % тих, хто купив квиток. Авіакомпанія продає 103 квитки.</p>
+                <ul><li>Що свідчить на користь цього, а що проти?</li><li>Як можна обчислити, як часто пасажирам доводиться відмовляти?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ДОШКА ГАЛЬТОНА</div>
+            <div class="b-text"><p>Кульки падають крізь ряди цвяхів і щоразу відскакують ліворуч або праворуч.</p>
+                <ul><li>У яких комірках опиняється найбільше кульок?</li><li>Скільки шляхів веде до кожної комірки?</li></ul></div>
+            <span class="b-pair">→ Пункти 1 і 3</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Схема Бернуллі" data-toc-k="1" data-toc-short="1 Бернуллі">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">6 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Схема Бернуллі і формула Бернуллі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Кубик підкидають п’ять разів. Яка ймовірність, що шістка випаде <b>рівно двічі</b>?</p></div></div>
+            <div class="b-text">
+                <p>Шлях рівно з двома шістками, наприклад 66ННН (Н — не шістка), має ймовірність $\left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^3$.
+                    Скільки таких шляхів? Треба вибрати 2 з 5 кидків для шісток: 66ННН, 6Н6НН, …, ННН66. Це 10 можливостей.
+                    Отже, $P(X = 2) = 10 \cdot \tfrac{1}{36} \cdot \tfrac{125}{216} \approx 0{,}161$.</p>
+            </div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · СХЕМА БЕРНУЛЛІ І БІНОМІАЛЬНИЙ РОЗПОДІЛ</div>
+                <div class="b-text">
+                    <p><b>Випробування Бернуллі</b> має рівно два наслідки: успіх (ймовірність $p$) і невдачу ($1 - p$).
+                        <b>Схема Бернуллі з $n$ випробувань</b> (нім. Bernoulli-Kette der Länge $n$ — «ланцюжок довжини $n$») складається з $n$ незалежних повторень з тим самим $p$.</p>
+                    <p><b>Біноміальний коефіцієнт</b> $C_n^k = \dfrac{n!}{k! \cdot (n - k)!}$ (у німецьких підручниках $\binom{n}{k}$, «n über k») рахує шляхи рівно з $k$ успіхами; тут $n! = 1 \cdot 2 \cdot \ldots \cdot n$ і $0! = 1$.</p>
+                    <p><b>Формула Бернуллі:</b> для кількості $X$ успіхів $$P(X = k) = C_n^k \cdot p^k \cdot (1 - p)^{n - k}.$$
+                        Тоді кажуть, що $X$ має <b>біноміальний розподіл</b> із параметрами $n$ і $p$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Калькулятор:</b> $C_n^k$ там зазвичай називається nCr, біноміальний розподіл — binompdf (окреме значення) і binomcdf (накопичена ймовірність).</p>
+            <p class="b-note"><b>Виймання без повернення</b> — не схема Бернуллі, бо $p$ змінюється від виймання до виймання. Але для великих сукупностей це майже схема Бернуллі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · УСІ ШЛЯХИ РІВНО З k УСПІХАМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери кількість випробувань, кількість успіхів $k$ і $p$. Підсвічені шляхи підраховуються: це і є $C_n^k$.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТЕСТ НАВГАД</div>
+            <div class="b-text"><p>10 запитань, до кожного 4 відповіді, одна правильна, усе вгадують. Яка ймовірність рівно 3 правильних відповідей? Яка ймовірність жодної?</p></div>
+            <div class="b-sol"><p>$n = 10$, $p = 0{,}25$: $P(X = 3) = C_{10}^3 \cdot 0{,}25^3 \cdot 0{,}75^7 = 120 \cdot 0{,}015625 \cdot 0{,}1335 \approx 0{,}250$</p>
+                <p>$P(X = 0) = 0{,}75^{10} \approx 0{,}056$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · БІНОМІАЛЬНІ КОЕФІЦІЄНТИ</div>
+            <div class="b-text"><p>Обчисли $C_5^2$, $C_7^3$ і $C_{49}^6$. Що рахує останнє число?</p></div>
+            <div class="b-sol"><p>$C_5^2 = \tfrac{5 \cdot 4}{2 \cdot 1} = 10$, $C_7^3 = \tfrac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$, $C_{49}^6 = 13\,983\,816$:
+                кількість можливих варіантів ставки в лото «6 із 49».</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Чи це схема Бернуллі? Якщо так, укажи $n$ і $p$. а) 20 разів підкинути кубик, успіх: шістка &nbsp; б) із 5 лотерейних квитків без повернення витягнути 3 &nbsp; в) перевірити 50 деталей, 2 % браку</p></div>
+            <div class="b-sol"><p>а) так, $n = 20$, $p = \tfrac16$ &nbsp; б) ні, $p$ змінюється &nbsp; в) так (наближено, за великого виробництва), $n = 50$, $p = 0{,}02$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли $C_6^2$, $C_8^4$ і $C_{10}^0$.</p></div>
+            <div class="b-sol"><p>15, 70, 1</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Монету підкидають 10 разів. Яка ймовірність, що герб випаде рівно п’ять разів? Чому це не так уже й імовірно?</p></div>
+            <div class="b-sol"><p>$C_{10}^5 \cdot 0{,}5^{10} = \tfrac{252}{1024} \approx 0{,}246$. «Рівно 5» — лише одне з 11 можливих значень, а сусідні 4 і 6 майже такі самі ймовірні.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Кубик підкидають 12 разів. Яка ймовірність рівно двох шісток?</p></div>
+            <div class="b-sol"><p>$C_{12}^2 \cdot \left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^{10} = 66 \cdot \tfrac{1}{36} \cdot 0{,}1615 \approx 0{,}296$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Обґрунтуй за допомогою шляхів, чому $C_n^k = C_n^{n - k}$. Що це означає для біноміального розподілу з $p = 0{,}5$?</p></div>
+            <div class="b-sol"><p>Хто вибирає $k$ місць для успіхів, тим самим визначає й $n - k$ місць для невдач. Тому за $p = 0{,}5$ маємо $P(X = k) = P(X = n - k)$: гістограма симетрична.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="35" data-ph="Число"><p class="b-q-text">Обчисли $C_7^3$.</p><div class="b-sol"><p>$\tfrac{7 \cdot 6 \cdot 5}{6} = 35$</p></div></div>
+        <div class="b-q" data-ans="0,441" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 3$, $p = 0{,}3$. Обчисли $P(X = 1)$.</p><div class="b-sol"><p>$3 \cdot 0{,}3 \cdot 0{,}7^2 = 0{,}441$</p></div></div>
+        <div class="b-q" data-ans="0,1536" data-tol="0.0005" data-ph="P ="><p class="b-q-text">$n = 4$, $p = 0{,}2$. Обчисли $P(X = 2)$.</p><div class="b-sol"><p>$6 \cdot 0{,}04 \cdot 0{,}64 = 0{,}1536$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Накопичені ймовірності" data-toc-k="2" data-toc-short="2 Накопичені">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">8 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Щонайбільше, щонайменше, від … до</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Партію з 50 деталей приймають, якщо браковані <b>щонайбільше 2</b>. Верстат дає 2 % браку. Як часто партію приймають?</p></div></div>
+            <div class="b-text"><p>Шукаємо $P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)$ з $n = 50$, $p = 0{,}02$. Такі суми називають <b>накопиченими</b> ймовірностями.
+                Їх обчислюють на калькуляторі (binomcdf) або знаходять у таблиці.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НАКОПИЧЕНІ ЙМОВІРНОСТІ</div>
+                <div class="b-text">
+                    <p>$P(X \le k) = \sum\limits_{i=0}^{k} C_n^i \cdot p^i \cdot (1 - p)^{n - i}$</p>
+                    <p>«щонайменше $k$»: $P(X \ge k) = 1 - P(X \le k - 1)$ · «більше ніж $k$»: $P(X > k) = 1 - P(X \le k)$ · «менше ніж $k$»: $P(X < k) = P(X \le k - 1)$</p>
+                    <p>«від $a$ до $b$» (включно): $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Обережно з «щонайменше»:</b> $P(X \ge 3) = 1 - P(X \le 2)$, а не $1 - P(X \le 3)$. Число 3 належить до «щонайменше 3».</p>
+            <p class="b-note"><b>Перевірка:</b> намалюй стовпчики, про які йдеться. Інтерактив нижче зафарбовує їх золотим.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · БІНОМІАЛЬНИЙ РОЗПОДІЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $n$ і $p$ та вибери, що треба обчислити. Золоті — стовпчики, які додаються. Червоне — математичне сподівання, пунктир — $\mu \pm \sigma$.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ПАРТІЯ ДЕТАЛЕЙ</div>
+            <div class="b-text"><p>$n = 50$, $p = 0{,}02$. Яка ймовірність, що партію приймуть? Яка ймовірність, що в ній узагалі немає браку?</p></div>
+            <div class="b-sol"><p>$P(X \le 2) \approx 0{,}922$. Приблизно 92 % партій приймають.</p>
+                <p>$P(X = 0) = 0{,}98^{50} \approx 0{,}364$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПЕРЕПРОДАНО</div>
+            <div class="b-text"><p>103 квитки, 100 місць, кожна людина приходить незалежно від інших з імовірністю 95 %. Яка ймовірність, що місць не вистачить?</p></div>
+            <div class="b-sol"><p>$X$ — кількість тих, хто прийшов, $n = 103$, $p = 0{,}95$. $P(X > 100) = 1 - P(X \le 100) \approx 0{,}106$.
+                <span class="b-res">Приблизно на кожному десятому рейсі</span> когось доводиться пересаджувати на інший рейс. Зі 102 квитками це було б лише трохи більше ніж 3 %.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>$X$ має біноміальний розподіл з $n = 20$ і $p = 0{,}3$. Обчисли за допомогою інтерактиву або калькулятора $P(X = 6)$, $P(X \le 6)$, $P(X \ge 8)$ і $P(4 \le X \le 8)$.</p></div>
+            <div class="b-sol"><p>$0{,}192$; $0{,}608$; $0{,}228$; $0{,}780$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Запиши як ймовірність із $X \le$: а) «щонайменше 4» &nbsp; б) «більше ніж 4» &nbsp; в) «менше ніж 4» &nbsp; г) «щонайбільше 4»</p></div>
+            <div class="b-sol"><p>а) $1 - P(X \le 3)$ &nbsp; б) $1 - P(X \le 4)$ &nbsp; в) $P(X \le 3)$ &nbsp; г) $P(X \le 4)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Щоб скласти тест навгад із прикладу 1, потрібно щонайменше 5 правильних відповідей. Яка ймовірність скласти його, вгадуючи?</p></div>
+            <div class="b-sol"><p>$P(X \ge 5) = 1 - P(X \le 4) \approx 0{,}078$. Склали б приблизно 8 %.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>10 % усіх смартфонів однієї моделі мають дефект акумулятора. У класі 20 осіб мають цю модель. Яка ймовірність, що жоден не має дефекту? Хоча б один? Щонайбільше два?</p></div>
+            <div class="b-sol"><p>$0{,}9^{20} \approx 0{,}122$; $1 - 0{,}122 = 0{,}878$; $P(X \le 2) \approx 0{,}677$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Скільки щонайменше разів треба підкинути кубик, щоб з імовірністю щонайменше 90 % випала хоча б одна шістка?</p></div>
+            <div class="b-hint"><p>Розв’яжи нерівність $1 - \left(\tfrac56\right)^n \ge 0{,}9$ за допомогою логарифма з 11 класу або добором.</p></div>
+            <div class="b-sol"><p>$\left(\tfrac56\right)^n \le 0{,}1 \Rightarrow n \ge \dfrac{\ln 0{,}1}{\ln \frac56} \approx 12{,}6$. <span class="b-res">Щонайменше 13 кидків.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,1719" data-tol="0.0005" data-ph="P ="><p class="b-q-text">$n = 10$, $p = 0{,}5$. Обчисли $P(X \le 3)$.</p><div class="b-sol"><p>$\tfrac{1 + 10 + 45 + 120}{1024} = \tfrac{176}{1024} \approx 0{,}1719$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">«Щонайменше 7 успіхів» дорівнює …</p>
+            <div class="b-mc"><button>$1 - P(X \le 7)$</button><button>$P(X \le 7)$</button><button>$1 - P(X \le 6)$</button></div>
+            <div class="b-sol"><p>Протилежна подія до «щонайменше 7» — «щонайбільше 6».</p></div></div>
+        <div class="b-q" data-ans="0,8784" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 20$, $p = 0{,}1$. Чому дорівнює $P(X \ge 1)$?</p><div class="b-sol"><p>$1 - 0{,}9^{20} \approx 0{,}878$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Математичне сподівання і гістограма" data-toc-k="3" data-toc-short="3 μ і σ">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">6 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Математичне сподівання, середнє квадратичне відхилення і форма гістограми</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Хто підкидає кубик 60 разів, очікує приблизно 10 шісток. Але наскільки можна від цього відхилитися, перш ніж з’являться підозри?</p></div></div>
+            <div class="b-text"><p>Для біноміального розподілу математичне сподівання й дисперсію не треба обчислювати через довгу суму: кожне окреме випробування додає $p$ до математичного сподівання
+                і $p(1 - p)$ до дисперсії. Для $n$ випробувань це дає прості формули.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ХАРАКТЕРИСТИКИ БІНОМІАЛЬНОГО РОЗПОДІЛУ</div>
+                <div class="b-text">
+                    <p>$\mu = M(X) = n \cdot p$ &nbsp; · &nbsp; $D(X) = n \cdot p \cdot (1 - p)$ &nbsp; · &nbsp; $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$</p>
+                    <p>Гістограма має найвищий стовпчик у $\mu$ або поруч із ним. Що більше $n$, то ширша й нижча вона стає, але відносно $n$ — дедалі вужча.
+                        За $p = 0{,}5$ вона симетрична, за малого $p$ — скошена вправо, за великого $p$ — скошена вліво.</p>
+                    <p>Практичне правило: якщо $\sigma > 3$, то приблизно 68 % значень лежать у проміжку $[\mu - \sigma;\, \mu + \sigma]$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Закон кореня з n:</b> учетверо більше випробувань подвоюють $\sigma$. <b>Відносне</b> розсіяння $\tfrac{\sigma}{n}$ при цьому зменшується вдвічі.</p>
+            <p class="b-note"><b>В інтерактиві вище</b> пунктирні лінії показують $\mu - \sigma$ і $\mu + \sigma$. Змінюй $n$ і спостерігай.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · 60 КИДКІВ КУБИКА</div>
+            <div class="b-text"><p>$X$ — кількість шісток за 60 кидків. Обчисли $\mu$ і $\sigma$.</p></div>
+            <div class="b-sol"><p>$\mu = 60 \cdot \tfrac16 = 10$, $\sigma = \sqrt{60 \cdot \tfrac16 \cdot \tfrac56} = \sqrt{8{,}33} \approx 2{,}89$. Значення приблизно від 7 до 13 цілком нормальні.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · 100 КИДКІВ МОНЕТИ</div>
+            <div class="b-text"><p>$X$ — кількість гербів за 100 кидків. Обчисли $\mu$, $\sigma$ і $P(45 \le X \le 55)$.</p></div>
+            <div class="b-sol"><p>$\mu = 50$, $\sigma = \sqrt{25} = 5$, $P(45 \le X \le 55) \approx 0{,}729$. Це добре узгоджується з практичним правилом.</p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Біноміальний розподіл падає з неба</span></span></a>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли $\mu$ і $\sigma$ для а) $n = 50$, $p = 0{,}1$ &nbsp; б) $n = 20$, $p = 0{,}3$ &nbsp; в) $n = 400$, $p = 0{,}5$.</p></div>
+            <div class="b-sol"><p>а) $5$; $\sqrt{4{,}5} \approx 2{,}12$ &nbsp; б) $6$; $\sqrt{4{,}2} \approx 2{,}05$ &nbsp; в) $200$; $10$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Задай в інтерактиві $n = 20$ і порівняй гістограми для $p = 0{,}1$, $p = 0{,}5$ і $p = 0{,}9$. Опиши їхнє розташування й форму.</p></div>
+            <div class="b-sol"><p>$p = 0{,}1$: найвищий стовпчик у 2, скошена вправо. $p = 0{,}5$: симетрична відносно 10. $p = 0{,}9$: дзеркальне відображення випадку $p = 0{,}1$, найвищий стовпчик у 18, скошена вліво.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Монета нібито чесна. За 100 кидків герб випав 62 рази. Чи лежить це число ще в межах $[\mu - 2\sigma;\, \mu + 2\sigma]$? Який висновок ти робиш?</p></div>
+            <div class="b-sol"><p>$[50 - 10;\, 50 + 10] = [40;\, 60]$. 62 лежить поза цими межами. Для чесної монети це незвично, її варто перевірити ретельніше. Але лише цим ще нічого не доведено.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>За якого $p$ дисперсія $n \cdot p \cdot (1 - p)$ за сталого $n$ найбільша? Обґрунтуй без похідної.</p></div>
+            <div class="b-sol"><p>$p(1 - p) = p - p^2$ — парабола з вітками вниз і нулями 0 та 1, її вершина лежить у $p = 0{,}5$. Там невизначеність найбільша.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="12" data-ph="μ ="><p class="b-q-text">$n = 40$, $p = 0{,}3$. Чому дорівнює $\mu$?</p><div class="b-sol"><p>$40 \cdot 0{,}3 = 12$</p></div></div>
+        <div class="b-q" data-ans="3" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">$n = 100$, $p = 0{,}1$. Чому дорівнює $\sigma$?</p><div class="b-sol"><p>$\sqrt{100 \cdot 0{,}1 \cdot 0{,}9} = \sqrt9 = 3$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Який вигляд має гістограма для $n = 30$, $p = 0{,}5$?</p>
+            <div class="b-mc"><button>симетрична відносно 15</button><button>скошена вправо</button><button>скошена вліво</button></div>
+            <div class="b-sol"><p>За $p = 0{,}5$ маємо $P(X = k) = P(X = 30 - k)$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Баскетболіст влучає 70 % штрафних кидків. Він кидає 10 разів. Скільки влучань слід очікувати? Яка ймовірність, що він влучить усі?</p></div>
+            <div class="b-sol"><p>$\mu = 7$; $0{,}7^{10} \approx 0{,}028$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Опитують 15 осіб; 40 % населення знають певний продукт. Обчисли $P(X = 6)$, $P(X \le 4)$ і $P(X \ge 9)$.</p></div>
+            <div class="b-sol"><p>$0{,}207$; $0{,}217$; $0{,}095$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок із розділом 1.2:</b> у тесті навгад за кожну правильну відповідь дають 1 бал, а за кожну неправильну знімають $\tfrac13$ бала. Скільки балів очікують, якщо вгадувати?</p></div>
+            <div class="b-sol"><p>На одне запитання: $1 \cdot 0{,}25 - \tfrac13 \cdot 0{,}75 = 0$. Вгадування в середньому нічого не дає — саме тому й знімають бали.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Авіакомпанія має 100 місць і розраховує, що прийдуть 95 % пасажирів. Вона хоче, щоб місць бракувало щонайбільше на 5 % рейсів. Скільки квитків вона може продати? Скористайся інтерактивом.</p></div>
+            <div class="b-sol"><p>Зі 102 квитками: $P(X > 100) \approx 0{,}034$, зі 103 — уже $\approx 0{,}106$. <span class="b-res">Щонайбільше 102 квитки.</span></p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Дошка Гальтона" data-toc-k="Е" data-toc-short="Гальтон">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">БІНОМІАЛЬНИЙ РОЗПОДІЛ, ЯКИЙ МОЖНА ПОТОРКАТИ</span></div>
+    <h2>Дошка Гальтона</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Англійський природознавець Френсіс Гальтон збудував дошку з багатьма рядами цвяхів. Кульки, що падають згори, на кожному цвяху випадково відскакують ліворуч
+                або праворуч. Унизу вони збираються в комірках, і щоразу виникає та сама дзвоноподібна форма.</p>
+            <p>Пояснення через біноміальний розподіл: для $n$ рядів цвяхів кожна кулька — це схема Бернуллі з $n$ випробувань з $p = 0{,}5$, «праворуч» — успіх.
+                До комірки $k$ ведуть $C_n^k$ шляхів. Для 10 рядів у середню комірку потрапляє приблизно $C_{10}^5 \cdot 0{,}5^{10} \approx 24{,}6\,\%$ кульок,
+                а в кожну з двох крайніх — ледь 0,1 %.</p>
+            <p>Гальтон назвав свою дошку «квінкунксом» (Quincunx) і пояснював нею, чому багато ознак у природі розподілені схоже.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Francis Galton: Natural Inheritance. Macmillan, London 1889.</p></aside>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Кидай кульки й підраховуй</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>СХЕМА БЕРНУЛЛІ</h4><p>$n$ незалежних повторень, щоразу успіх з імовірністю $p$.</p></div>
+        <div><p>20 кидків кубика, успіх: шістка</p></div></div>
+    <div class="b-rueck"><div><h4>БІНОМІАЛЬНИЙ КОЕФІЦІЄНТ</h4><p>$C_n^k = \dfrac{n!}{k!\,(n - k)!}$ шляхів рівно з $k$ успіхами.</p></div>
+        <div><p>$C_5^2 = 10$ · $C_{49}^6 = 13\,983\,816$</p></div></div>
+    <div class="b-rueck"><div><h4>ФОРМУЛА БЕРНУЛЛІ</h4><p>$P(X = k) = C_n^k\, p^k\, (1 - p)^{n - k}$</p></div>
+        <div><p>Тест навгад: $P(X = 3) \approx 0{,}250$</p></div></div>
+    <div class="b-rueck"><div><h4>НАКОПИЧЕНІ ЙМОВІРНОСТІ</h4><p>$P(X \ge k) = 1 - P(X \le k - 1)$ · $P(a \le X \le b) = P(X \le b) - P(X \le a - 1)$</p></div>
+        <div><p>Партія деталей: $P(X \le 2) \approx 0{,}922$</p></div></div>
+    <div class="b-rueck"><div><h4>ХАРАКТЕРИСТИКИ</h4><p>$\mu = np$, $\sigma = \sqrt{np(1 - p)}$</p></div>
+        <div><p>60 кидків кубика: $\mu = 10$, $\sigma \approx 2{,}89$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1</div>
+            <div class="b-q" data-ans="10" data-ph="Число"><p class="b-q-text">Обчисли $C_5^3$.</p><div class="b-sol"><p>$C_5^3 = C_5^2 = 10$</p></div></div>
+            <div class="b-q" data-ans="0,2734" data-tol="0.0005" data-ph="P ="><p class="b-q-text">Монету підкидають 8 разів. Яка ймовірність, що герб випаде рівно чотири рази?</p><div class="b-sol"><p>$70 \cdot 0{,}5^8 = \tfrac{70}{256} \approx 0{,}2734$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="μ ="><p class="b-q-text">$n = 60$, $p = 0{,}25$. Чому дорівнює математичне сподівання?</p><div class="b-sol"><p>$60 \cdot 0{,}25 = 15$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2</div>
+            <div class="b-q" data-ans="0,0781" data-tol="0.001" data-ph="P ="><p class="b-q-text">$n = 10$, $p = 0{,}25$. Чому дорівнює $P(X \ge 5)$?</p><div class="b-sol"><p>$1 - P(X \le 4) \approx 0{,}078$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Яка ситуація <b>не є</b> схемою Бернуллі?</p>
+                <div class="b-mc"><button>10 разів підкинути монету</button><button>витягнути без повернення 3 карти з колоди для гри в скат, успіх: туз</button><button>20 разів підкинути кубик, успіх: парне число</button></div>
+                <div class="b-sol"><p>Без повернення $p$ змінюється після кожного виймання.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="σ ="><p class="b-q-text">$n = 64$, $p = 0{,}5$. Чому дорівнює $\sigma$?</p><div class="b-sol"><p>$\sqrt{64 \cdot 0{,}25} = 4$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-bernoulli.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СХЕМА БЕРНУЛЛІ</span><span class="b-lab-what">Формула Бернуллі, накопичені ймовірності</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-kombination-variation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОМБІНАТОРИКА</span><span class="b-lab-what">Факторіал і біноміальний коефіцієнт</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 12 клас · тематичний блок 1 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+</body>
+</html>
