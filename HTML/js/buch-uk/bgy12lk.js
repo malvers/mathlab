@@ -20,6 +20,9 @@ window.BuchUK && BuchUK.add('bgy12lk', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book uk-16 mathe12lk-uk:
+        // titelbildbgy12lk: the cover of the start page (an SVG aria-label matches only as a phrase)
+        ['Titelbild: eine Verteilungsfunktion als Treppe über ihren Stäben, eine Kurve mit der Tangente, die sie im Berührpunkt ersetzt, und eine dreiseitige Pyramide mit ihrem Schwerpunkt',
+            'Обкладинка: функція розподілу у вигляді сходинок над стовпчиками, крива з дотичною, яка замінює її біля точки дотику, і трикутна піраміда з її центром мас'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
