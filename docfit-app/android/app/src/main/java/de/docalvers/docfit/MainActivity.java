@@ -1744,16 +1744,20 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(4), dp(24), dp(8));
-        TextView msg = text(ScaleTexts.factorText(ScaleTexts.meanMeasuredOhm(every, a)), 14, TEXT, false);
-        msg.setLineSpacing(0, 1.2f);
-        box.addView(msg);
+        // the field first, the explanation below it in a scroll view: with a big system font and the keyboard up the
+        // text alone is taller than the dialog (on the Pixel, 24.12.2026, it pushed the field out of sight)
         EditText e = numberField(box, ScaleTexts.FACTOR_LABEL, Scales.formatFactor(scales.factor(a)), 6);
         e.setKeyListener(DigitsKeyListener.getInstance("0123456789,."));
         e.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);   // number pad, with ","
         e.setHint("z. B. 0,80");
         e.setHintTextColor(MUTED);
         e.setSelectAllOnFocus(true);
-        AlertDialog d = dialog(ScaleTexts.factorTitle(scales.name(a), a)).setView(box)
+        TextView msg = text(ScaleTexts.factorText(ScaleTexts.meanMeasuredOhm(every, a)), 14, TEXT, false);
+        msg.setLineSpacing(0, 1.2f);
+        box.addView(msg, topParams(12));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        AlertDialog d = dialog(ScaleTexts.factorTitle(scales.name(a), a)).setView(scroll)
                 .setPositiveButton("Speichern", null)
                 .setNegativeButton("Abbrechen", null).create();
         e.requestFocus();
