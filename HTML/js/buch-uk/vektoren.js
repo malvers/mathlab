@@ -64,7 +64,7 @@ window.BuchUK && BuchUK.add('vektoren', {
         'Punkte und Verbindungsvektor': 'Точки й вектор між ними', 'Summe und Differenz': 'Сума й різниця', 'Vielfaches': 'Добуток на число',
         'Summe oder Differenz': 'Сума чи різниця', 'Faktor $r$': 'Множник $r$',
         'Punkt über E': 'Точка над E', 'Ursprung': 'Початок координат', 'Punkt unter E': 'Точка під E', 'Punkt in E': 'Точка в E',
-        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': 'Стала $d$ у $\\vec{n} \\circ \\vec{x} = d$',
+        'Konstante $d$ in $\\vec{n} \\circ \\vec{x} = d$': 'Стала $d$ у $\\vec{n} \\cdot \\vec{x} = d$',
         'Der Normalenvektor darf nicht der Nullvektor sein.': 'Вектор нормалі не може бути нульовим.',
         // book uk-22 mathegy11lk-uk:
         // book uk-23 mathegy12lk-uk:

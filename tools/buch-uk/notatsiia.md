@@ -62,6 +62,7 @@ Placeholders (`data-ph`) are translated: "z. B. 3/4" → "напр. 3/4", "Zahl"
 | similar | ∼ | ∼ (подібні) |
 | angle, triangle | ∠ABC, △ABC | the same |
 | vector | $\vec a$, $\overrightarrow{AB}$, columns | the same; coordinates in a row $\vec a(2; 3)$ where the German book writes a row |
+| scalar product | $\vec a \circ \vec b$ | $\vec a \cdot \vec b$ (·) in the text, as Ukrainian textbooks (Doc, 24.12.2026); the widgets show · through a rule in `buch-uk/vektoren.js` (German keys keep `\circ`); the German $\circ$ named once where the scalar product is introduced |
 | probability | $P(A)$, $P_A(B)$, $\overline{A}$ | the same: $P(A)$, $P_A(B)$ (умовна ймовірність), $\overline{A}$ (протилежна подія) |
 | expected value, variance | $E(X)$, $V(X)$, $\sigma$ | $M(X)$ математичне сподівання, $D(X)$ дисперсія, $\sigma(X)$ – widget labels by a module rule only if safe |
 | binomial coefficient | $\binom{n}{k}$ | $C_n^k$ in the text (`C_n^k`); `\binom` stays where the German book means a column vector |
