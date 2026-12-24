@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 11 · Розділ 3.5 · Регресія | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Опрацювання рядів вимірювань за допомогою цифрових засобів. Розділ 3.5 інтерактивного підручника Математика · Berufliches Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 3.5 · ТЕМАТИЧНИЙ БЛОК 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 3.5 · ТЕМАТИЧНИЙ БЛОК 3 · ГРУДЕНЬ</p>
+            <h1>Регресія: функції з результатів вимірювань</h1>
+            <p class="b-hero-lead">У лабораторії, в економіці, у спорті: вимірюють значення й шукають функцію, яка найкраще їм відповідає.
+                Це називають <b>регресією</b>. Комп’ютер знаходить криву за кілька секунд. Справжня робота залишається за тобою:
+                вибрати правильну модель і критично перевірити, що вона стверджує.</p>
+            <div class="b-chips"><span class="b-chip">5 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span><span class="b-chip">З ЦИФРОВИМИ ЗАСОБАМИ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.00989*x^2+0.0129*x-0.267"]' data-labels='["Регресія"]' data-lat="[120]" data-x="0,160" data-y="0,260" data-pts="[[30,9.5],[50,24],[70,50],[90,80],[110,122],[130,168]]" data-xl="км/год" data-yl="м" data-h="240" data-aria="Гальмівні шляхи й квадратична крива регресії"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>знаходити за допомогою цифрових засобів <b>лінійну</b>, <b>квадратичну</b> або <b>експоненціальну</b> функцію регресії для рядів вимірювань</li>
+                <li><b>обґрунтовано вибирати</b> відповідну модель</li>
+                <li>складати прогнози й розпізнавати їхні межі (<b>критика моделі</b>)</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Значення $2;\ 6;\ 18;\ 54$ зростають …</p><div class="b-mc"><button>лінійно</button><button>експоненціально</button><button>квадратично</button></div><div class="b-sol"><p>Той самий множник 3.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Число"><p class="b-q-text">Чому дорівнює середнє арифметичне чисел $3$, $5$ і $7$?</p><div class="b-sol"><p>$15 : 3 = 5$</p></div></div>
+            <div class="b-q" data-ans="-1,5" data-tol="0.001" data-ph="m ="><p class="b-q-text">Свічка спочатку має довжину 20 см, а через 2 год — 17 см. Який кутовий коефіцієнт (см за год)?</p><div class="b-sol"><p>$\tfrac{17 - 20}{2} = -1{,}5$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ПРЯМА ЗА ЛІНІЙКОЮ</div>
+            <div class="b-text"><p>Нанесіть результати вимірювань свічки з пункту 1 на систему координат і за допомогою лінійки проведіть пряму, яка найкраще їм відповідає.</p>
+                <ul><li>Порівняйте свої прямі. Хто «правий»? Як можна точно визначити, що означає «найкраще»?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛІНІЯ ТРЕНДУ</span><span class="b-lab-what">Пряма, яка найкраще відповідає точкам</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВИМІРЮЄМО ОХОЛОДЖЕННЯ</div>
+            <div class="b-text"><p>Протягом пів години кожні 5 хвилин вимірюйте термометром температуру чашки чаю. Запишіть також кімнатну температуру.</p>
+                <ul><li>Яка модель підходить: лінійна, квадратична, експоненціальна? Яка з них давала б розумний результат і через годину?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Обчислюємо регресію" data-toc-k="1" data-toc-short="1 Регресія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">З ЦИФРОВИМИ ЗАСОБАМИ · 3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Функція, яка підходить найкраще</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Свічку вимірюють щогодини: 20 · 18,4 · 16,9 · 15,2 · 13,8 · 12,1 · 10,6 см. Точки лежать майже, але не точно на прямій.
+                Яка пряма найкраща?</p></div></div>
+            <div class="b-text"><p>Комп’ютер вибирає функцію, для якої сума <b>квадратів відстаней</b> між точками вимірювань і кривою найменша
+                (метод найменших квадратів). Для свічки він дає $f(t) \approx -1{,}568\,t + 19{,}99$. Вона догорить приблизно через $12{,}7$ години.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · РЕГРЕСІЯ</div>
+                <div class="b-text">
+                    <p><b>Функція регресії</b> — це функція вибраного типу, яка найкраще відповідає результатам вимірювань.</p>
+                    <p><b>Лінійна</b> $f(x) = mx + n$ · <b>квадратична</b> $f(x) = ax^2 + bx + c$ · <b>експоненціальна</b> $f(x) = a \cdot q^x$</p>
+                    <p><b>Коефіцієнт детермінації</b> $R^2$ лежить між 0 і 1. Що ближче він до 1, то краще функція описує результати вимірювань.</p>
+                    <p><b>Порядок дій:</b> ввести результати вимірювань · подивитися на хмару точок · обґрунтовано вибрати тип функції · обчислити регресію · пояснити й перевірити результат.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>GeoGebra:</b> точки у вигляді списку <code>L = {(0,20), (1,18.4), …}</code>, потім <code>TrendLin(L)</code>, <code>TrendPoly(L, 2)</code> або <code>TrendExp(L)</code> (команди німецького інтерфейсу).</p>
+            <p class="b-note"><b>Графічний калькулятор:</b> занести значення до списків, у меню статистики вибрати LinReg, QuadReg або ExpReg.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЛАБОРАТОРІЯ РЕГРЕСІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери ряд вимірювань і модель. Точки вимірювань можна пересувати, крива одразу перераховується. Пунктирна лінія позначає місце прогнозу.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">ПРИКЛАД 1 · ГАЛЬМІВНИЙ ШЛЯХ</div>
+        <div class="b-text"><p>Виміряні гальмівні шляхи: 30 км/год: 9,5 м · 50: 24 м · 70: 50 м · 90: 80 м · 110: 122 м · 130: 168 м. Яка модель підходить? Який гальмівний шлях при 150 км/год?</p></div>
+        <div class="b-sol">
+            <p>Лінійна: $R^2 \approx 0{,}968$, але точки помітно лежать на кривій. Квадратична: $f(v) \approx 0{,}00989\,v^2 + 0{,}013\,v - 0{,}27$ з $R^2 \approx 0{,}9997$.
+                Це відповідає й фізиці: кінетична енергія зростає пропорційно квадрату швидкості.</p>
+            <p>Прогноз: $f(150) \approx 224$ м. Практичне правило з німецької автошколи $\left(\tfrac{v}{10}\right)^2 = 225$ м дає майже те саме.</p>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди в лабораторії регресії лінійну регресію для свічки. Поясни зміст кутового коефіцієнта й точки перетину з віссю $y$.</p></div>
+            <div class="b-sol"><p>$f(t) \approx -1{,}568t + 19{,}99$: початкова довжина приблизно 20 см, свічка згоряє приблизно на 1,57 см за годину.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Який тип регресії доцільний у кожному випадку? а) залишок рахунку з фіксованою відсотковою ставкою &nbsp; б) витрати з фіксованою платою й ціною за одиницю &nbsp; в) висота кинутого м’яча залежно від часу</p></div>
+            <div class="b-sol"><p>а) експоненціальна &nbsp; б) лінійна &nbsp; в) квадратична</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Пересунь у лабораторії для свічки одну-єдину точку далеко вгору («похибка вимірювання»). Як змінюються пряма й $R^2$?</p></div>
+            <div class="b-sol"><p>Пряма нахиляється до викиду, $R^2$ помітно зменшується. Викиди мають великий вплив, бо відстані підносять до квадрата. Тож похибки вимірювань завжди треба перевіряти.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Введи результати вимірювань свічки в GeoGebra або графічний калькулятор і порівняй результат із лабораторією. Обчисли за рівнянням, коли свічка матиме довжину 5 см.</p></div>
+            <div class="b-sol"><p>Результат той самий. $-1{,}568t + 19{,}99 = 5 \Rightarrow t \approx 9{,}6$ год.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Який коефіцієнт детермінації свідчить про найкращу відповідність?</p><div class="b-mc"><button>$R^2 = 0{,}62$</button><button>$R^2 = 0{,}93$</button><button>$R^2 = 0{,}998$</button></div><div class="b-sol"><p>Що ближче до 1, то краще.</p></div></div>
+        <div class="b-q" data-ans="224" data-tol="2" data-ph="метри"><p class="b-q-text">Який гальмівний шлях при 150 км/год за квадратичною моделлю з прикладу 1 (цілі метри)?</p><div class="b-sol"><p>$f(150) \approx 224$ м</p></div></div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="години"><p class="b-q-text">Через скільки годин догорить свічка за моделлю $f(t) = -1{,}568t + 19{,}99$ (один знак після коми)?</p><div class="b-sol"><p>$t = 19{,}99 : 1{,}568 \approx 12{,}7$ год</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Критично перевіряємо моделі" data-toc-k="2" data-toc-short="2 Критика моделі">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Критично перевіряємо моделі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для чаю, що холоне, квадратична й експоненціальна моделі підходять однаково добре: в обох $R^2 \approx 0{,}9995$.
+                Через 45 хвилин експоненціальна модель прогнозує різницю з кімнатною температурою 6,8 °C, а квадратична — 17,6 °C. Котра з них права?</p></div></div>
+            <div class="b-text"><p>Квадратична крива приблизно на 36-й хвилині має точку мінімуму, а потім знову зростає: чай сам собою ставав би теплішим. З погляду фізики це нісенітниця.
+                Отже, високого $R^2$ самого по собі замало. Модель має відповідати ще й <b>змісту задачі</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · КРИТИКА МОДЕЛІ</div>
+                <div class="b-text">
+                    <p><b>Інтерполяція</b> (прогноз у межах результатів вимірювань) зазвичай надійна. <b>Екстраполяція</b> (далеко за їхніми межами) ненадійна.</p>
+                    <p>Запитання до кожної моделі: чи підходить тип функції до змісту? Що відбувається при дуже великих або малих $x$? Чи є викиди? Чи не вимірювали лише протягом короткого часу?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Погляд уперед:</b> є й інші моделі, наприклад степеневі функції, логістичне зростання з межею насичення або синусоїдальна регресія для періодичних даних.</p></aside>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">ПРИКЛАД 2 · НАСЕЛЕННЯ ЗЕМЛІ</div>
+        <div class="b-text"><p>Населення Землі (у мільярдах): 1950: 2,50 · 1960: 3,02 · 1970: 3,70 · 1980: 4,44 · 1990: 5,32 · 2000: 6,15 · 2010: 6,99 · 2020: 7,84.
+            Порівняй моделі в лабораторії регресії (ряд вимірювань «Населення світу»). Що вони прогнозують на 2050 рік?</p></div>
+        <div class="b-sol">
+            <p>Експоненціальна: $R^2 \approx 0{,}986$, прогноз на 2050 рік — приблизно <b>13,7</b> млрд · лінійна: $R^2 \approx 0{,}995$, приблизно <b>10,1</b> млрд · квадратична: $R^2 \approx 0{,}999$, приблизно <b>11,0</b> млрд.</p>
+            <p>Несподівано: приблизно з 1970 року населення зростає радше лінійно, ніж експоненціально, темп зростання зменшується. ООН очікує на 2050 рік приблизно 9,7 мільярда.
+                Жодна проста модель не може передбачити народжуваність, освіту й добробут.</p>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Поясни на прикладі свічки різницю між інтерполяцією та екстраполяцією.</p></div>
+            <div class="b-sol"><p>Довжина через 2,5 год (між вимірюваннями): інтерполяція, надійна. Довжина через 20 год: екстраполяція — модель дає від’ємну довжину, тобто нісенітницю.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Випробуй у лабораторії для чаю всі три моделі. Яка з них найкраще підходить для прогнозу через годину? Обґрунтуй.</p></div>
+            <div class="b-sol"><p>Експоненціальна: різниця температур зменшується дедалі повільніше й наближається до 0. Лінійна опустилася б нижче від 0, квадратична знову зростала б.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Підприємство протягом останніх 4 років щороку збільшувало виторг на 30 % і продовжує експоненціальну модель на 20 років уперед. Оціни такий прогноз.</p></div>
+            <div class="b-sol"><p>$1{,}3^{20} \approx 190$: виторг зріс би майже в двісті разів. Ринки обмежені, з’являються конкуренти. Дані за чотири роки не дають підстав для прогнозу на 20 років.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Прогноз далеко за межами результатів вимірювань називають …</p><div class="b-mc"><button>екстраполяцією</button><button>інтерполяцією</button><button>регресією</button></div><div class="b-sol"><p>Екстраполяцією, і вона ненадійна.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Дві моделі мають майже однакове $R^2$. За чим ти вирішуєш?</p><div class="b-mc"><button>за більшою цифрою після коми</button><button>за тим, яка модель відповідає змісту задачі</button><button>за простішим способом обчислення</button></div><div class="b-sol"><p>Вирішує зміст задачі.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: квартет Енскомба" data-toc-k="Е" data-toc-short="Енскомб">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">СПОЧАТКУ ПОДИВИСЬ</span></div>
+    <h2>Чотири набори даних — одна пряма</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Статистик Френсіс Енскомб 1973 року представив чотири набори даних, які мають майже однакову пряму регресії $y \approx 3 + 0{,}5x$ і однакове $R^2 \approx 0{,}67$.
+                Але якщо на них подивитися, вони зовсім різні: то хмара точок, то крива, то пряма з викидом, то майже одне-єдине значення $x$.</p>
+            <p>Висновок: числа на кшталт $R^2$ ніколи не замінять погляду на самі дані.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> F. J. Anscombe, «Graphs in Statistical Analysis», The American Statistician 27 (1973), с. 17–21.</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КВАРТЕТ ЕНСКОМБА</div>
+        <div data-widget="anscombe"></div>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="kovarianz" href="../../kovarianz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОВАРІАЦІЯ</span><span class="b-lab-what">Як пов’язані хмари точок</span></span></a></div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>РЕГРЕСІЯ</h4><p>Функція вибраного типу, яка найкраще відповідає результатам вимірювань (найменші квадрати).</p></div><div><p>Свічка: $f(t) \approx -1{,}568t + 19{,}99$</p></div></div>
+    <div class="b-rueck"><div><h4>ВИБІР МОДЕЛІ</h4><p>Однаковий приріст: лінійна · однаковий множник: експоненціальна · рух, площа, енергія: часто квадратична</p></div><div><p>Гальмівний шлях — квадратична, охолодження — експоненціальна</p></div></div>
+    <div class="b-rueck"><div><h4>КОЕФІЦІЄНТ ДЕТЕРМІНАЦІЇ</h4><p>$0 \leq R^2 \leq 1$, близьке до 1 означає добру відповідність. Але це не доведення того, що модель правильна.</p></div><div><p>Енскомб: чотири рисунки, одне $R^2$</p></div></div>
+    <div class="b-rueck"><div><h4>КРИТИКА МОДЕЛІ</h4><p>Інтерполяція зазвичай надійна, екстраполяція ненадійна. Завжди питай: чи відповідає модель змісту?</p></div><div><p>Населення Землі у 2050 році: від 10 до 14 млрд залежно від моделі</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-box b-check" data-check="test1">
+        <div class="b-box-title">ТЕСТ · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Результати вимірювань $100;\ 80;\ 64;\ 51{,}2$ через однакові проміжки найкраще відповідають …</p><div class="b-mc"><button>лінійній моделі</button><button>експоненціальній моделі</button><button>квадратичній моделі</button></div><div class="b-sol"><p>Той самий множник 0,8.</p></div></div>
+        <div class="b-q" data-ans="6,8" data-tol="0.1" data-ph="°C"><p class="b-q-text">Експоненціальна модель для чаю: $f(t) \approx 70{,}7 \cdot 0{,}9494^t$. Яку різницю температур вона прогнозує через 45 хвилин?</p><div class="b-sol"><p>$70{,}7 \cdot 0{,}9494^{45} \approx 6{,}8$ °C</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Модель з $R^2 = 0{,}999$ прогнозує від’ємну довжину свічки. У чому річ?</p><div class="b-mc"><button>помилка в обчисленнях</button><button>Свічка зламалася.</button><button>екстраполяція за межі області застосовності</button></div><div class="b-sol"><p>Модель справджується лише доти, доки свічка існує.</p></div></div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs"><a class="b-lab" href="../../mathetest11-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">РЕГРЕСІЯ</span><span class="b-lab-what">20 вправ із перевіркою</span></span></a></div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 11 клас · тематичний блок 3 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Населення Землі: округлені значення за даними ООН (World Population Prospects 2022). Свічка, гальмівний шлях і чай — приклади даних. Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+</body>
+</html>
