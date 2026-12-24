@@ -27,6 +27,8 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         // ('1 Schritt', '10 Schritte' as lgs.js / gy11lk.js, which wp2-3 does not load)
         'Käferpopulation': 'Популяція жуків', 'Kundenwanderung': 'Перехід клієнтів', 'Eier je Käfer $f$': 'Яєць на одного жука $f$',
         '1 Schritt': '1 крок', '10 Schritte': '10 кроків', 'Zurück auf Start': 'Повернутися на початок',
+        // biquadratisch (lb7-1): Substitution = заміна змінної, Diskriminante p²/4 − q = D/4 of z² + pz + q
+        'Koeffizient $p$': 'Коефіцієнт $p$', 'Koeffizient $q$': 'Коефіцієнт $q$', 'Keine Lösung': 'Розв’язків немає', 'Eine Lösung': 'Один розв’язок',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -67,6 +69,14 @@ window.BuchUK && BuchUK.add('bgy13lk', {
             '$. Зі зростанням $n$ стовпці $P^n$ стають однаковими: вони наближаються до <b>граничної матриці</b>, усі стовпці якої дорівнюють <b>стаціонарному вектору</b>.'],
         ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', 'Стаціонарний вектор з $P \\cdot \\vec{v} = \\vec{v}$ і $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx '],
         ['$. Langfristig: ', '$. З часом: '], [' der Kundschaft, egal wie es anfing.', ' клієнтів — незалежно від того, як усе починалося.'],
+        // biquadratisch (lb7-1)
+        ['Die Parabel h(z) = z² + p·z + q mit ihren Nullstellen', 'Парабола h(z) = z² + p·z + q та її нулі'],
+        ['Der Graph von f(x) = x⁴ + p·x² + q mit seinen Nullstellen', 'Графік f(x) = x⁴ + p·x² + q та його нулі'],
+        [' liefert nichts, denn $x^2$ ist nie negativ', ' не дає нічого, бо $x^2$ ніколи не буває від’ємним'],
+        [' liefert $x = \\pm', ' дає $x = \\pm'], [' liefert $x = 0$', ' дає $x = 0$'],
+        ['keine Lösung $z$, die Diskriminante ist negativ', 'коренів $z$ немає, дискримінант від’ємний'],
+        [' = 0$ wird mit $z = x^2$ zu $z^2', ' = 0$ заміною $z = x^2$ перетворюється на $z^2'],
+        ['$, Diskriminante $\\tfrac{p^2}{4} - q = ', '$, дискримінант $\\tfrac{D}{4} = \\tfrac{p^2}{4} - q = '],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
@@ -86,6 +96,8 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         [/auf das ([\d.,]+)-Fache <b>geschrumpft<\/b>, die Population stirbt langfristig aus\./g, '<b>зменшується</b> до $1 від попередньої кількості, популяція з часом вимирає.'],
         [/\(Eier ([^,]+), Larven ([^,]+), Käfer ([^)]+)\)/g, '(яйця $1, личинки $2, жуки $3)'],
         [/Anbieter ([ABC]) /g, 'постачальник $1 '],
+        // biquadratisch: "2 Lösungen" … "4 Lösungen" with the Ukrainian plural
+        [/<b>(\d+) Lösungen<\/b>/g, (m, n) => '<b>' + n + ' ' + BuchUK.plural(+n, 'розв’язок', 'розв’язки', 'розв’язків') + '</b>'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
