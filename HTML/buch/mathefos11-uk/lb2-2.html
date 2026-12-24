@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 11 · Розділ 2.2 · Багатоетапні випадкові експерименти | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Незалежність, дерева ймовірностей і правила для гілок, застосування. Розділ 2.2 інтерактивного підручника Математика · Fachoberschule 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.2 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.2 · ТЕМАТИЧНИЙ БЛОК 2 · БЕРЕЗЕНЬ</p>
+            <h1>Багатоетапні випадкові експерименти</h1>
+            <p class="b-hero-lead">Деталь проходить три пункти контролю, з урни двічі виймають кульку, тест вирішує, чи відбракувати виріб.
+                Такі експерименти відбуваються <b>етапами</b>. За допомогою <b>дерева ймовірностей</b> і двох простих <b>правил для гілок</b> ти не загубишся.
+                А ще ти дізнаєшся, коли дві події <b>незалежні</b> і чому це не те саме, що несумісні.</p>
+            <div class="b-chips"><span class="b-chip">9 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">ДЕРЕВА ЙМОВІРНОСТЕЙ</span><span class="b-chip">КОНТРОЛЬ ЯКОСТІ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="baum-hero"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>застосовувати <b>правило множення</b> для незалежних подій і обчисленням доводити <b>незалежність</b> подій</li>
+                <li>зображати багатоетапні випадкові експерименти за допомогою <b>дерева ймовірностей</b></li>
+                <li>обчислювати за <b>правилом множення</b> і <b>правилом додавання</b> для шляхів — з поверненням і без повернення</li>
+                <li>розв’язувати задачі з контролю якості, тестування й відбору</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="3/10" data-ph="Дріб"><p class="b-q-text">Обчисли $\tfrac35 \cdot \tfrac24$.</p><div class="b-sol"><p>$\tfrac{6}{20} = \tfrac{3}{10}$</p></div></div>
+            <div class="b-q" data-ans="0,12" data-ph="Десятковий дріб"><p class="b-q-text">Обчисли $0{,}4 \cdot 0{,}3$.</p><div class="b-sol"><p>$0{,}12$</p></div></div>
+            <div class="b-q" data-ans="1/2" data-ph="Дріб"><p class="b-q-text">Яка ймовірність випадання парного числа на кубику?</p><div class="b-sol"><p>$\tfrac36$</p></div></div>
+            <div class="b-q" data-ans="0,7" data-ph="Десятковий дріб"><p class="b-q-text">$P(E) = 0{,}3$. Чому дорівнює $P(\overline{E})$?</p><div class="b-sol"><p>$1 - 0{,}3$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">МОНЕТА Й КУБИК</div>
+            <div class="b-text"><p>Монету й кубик підкидають одночасно.</p>
+                <ul><li>Запишіть усі результати. Скільки їх?</li><li>Яка ймовірність події «герб і шістка»? Знайдіть обчислення, для якого не треба перелічувати.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВИЙМАЄМО ДВІЧІ</div>
+            <div class="b-text"><p>У торбинці лежать 3 червоні й 2 сині кульки. Дві кульки виймають одну за одною, не повертаючи першу.</p>
+                <ul><li>Яка ймовірність вийняти дві червоні кульки? А по одній кожного кольору?</li><li>Що зміниться, якщо першу кульку повернути?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВІДБРАКОВАНО</div>
+            <div class="b-text"><p>Верстат виготовляє 5 % бракованих деталей. Контрольний прилад розпізнає 98 % бракованих, але відбраковує й 1 % добрих.</p>
+                <ul><li>Оцініть: яка частка відбракованих деталей справді бракована? Потім обчисліть для 10 000 деталей.</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Правило множення й незалежність" data-toc-k="1" data-toc-short="1 Незалежні">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Правило множення й незалежність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Монета й кубик разом мають $2 \cdot 6 = 12$ однаково ймовірних результатів. «Герб і шістка» — один із них, отже, $P = \tfrac{1}{12}$.
+                Це якраз $\tfrac12 \cdot \tfrac16$. Монета нічого не знає про кубик: імовірності просто перемножують.</p></div></div>
+            <div class="b-text"><p>Дві події, які не впливають одна на одну, називають <b>незалежними</b>. Чи це так, не завжди видно з першого погляду.
+                Обчисленням це перевіряють за правилом множення.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НЕЗАЛЕЖНІСТЬ ПОДІЙ</div>
+                <div class="b-text">
+                    <p>Дві події $A$ і $B$ називають <b>незалежними</b>, якщо $P(A \cap B) = P(A) \cdot P(B)$ (<b>правило множення</b>).</p>
+                    <p>Наочно: те, відбувається $A$ чи ні, не змінює ймовірності $B$. Якщо рівність не виконується, події $A$ і $B$ <b>залежні</b>.</p>
+                    <p><b>Незалежні — це не несумісні:</b> несумісні події з додатними ймовірностями завжди залежні, бо $P(A \cap B) = 0 \neq P(A) \cdot P(B)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Зазвичай незалежні:</b> підкидання різних предметів, повторні підкидання, виймання <b>з</b> поверненням.</p>
+            <p class="b-note"><b>Зазвичай залежні:</b> виймання <b>без</b> повернення, ознаки однієї людини, як-от вік і зріст.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НЕЗАЛЕЖНІ ЧИ НІ?</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $P(A)$, $P(B)$ і $P(A \cap B)$. У квадраті ліворуч: якщо частка $A$ усередині $B$ така сама, як і поза ним, то події незалежні.</p>
+        <div data-widget="unabhaengig"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · НЕСПОДІВАНО НЕЗАЛЕЖНІ</div>
+            <div class="b-text"><p>Кубик: $A$: «парне», $B$: «не більше 4». Чи незалежні $A$ і $B$?</p></div>
+            <div class="b-sol"><p>$P(A) = \tfrac12$, $P(B) = \tfrac46 = \tfrac23$, $A \cap B = \{2; 4\}$, отже, $P(A \cap B) = \tfrac26 = \tfrac13$.</p>
+                <p>$\tfrac12 \cdot \tfrac23 = \tfrac13$: <span class="b-res">незалежні</span>, хоча обидві події залежать від того самого підкидання.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЗАЛЕЖНІ</div>
+            <div class="b-text"><p>Кубик: $A$: «парне», $C$: «не більше 3». Чи незалежні $A$ і $C$?</p></div>
+            <div class="b-sol"><p>$P(A) = P(C) = \tfrac12$, але $A \cap C = \{2\}$, отже, $P(A \cap C) = \tfrac16$.</p>
+                <p>$\tfrac12 \cdot \tfrac12 = \tfrac14 \neq \tfrac16$: <span class="b-res">залежні</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>а) Дві монети: яка ймовірність події «обидва герби»? &nbsp; б) Монета й кубик: яка ймовірність події «число й непарна кількість очок»?</p></div>
+            <div class="b-sol"><p>а) $\tfrac12 \cdot \tfrac12 = \tfrac14$ &nbsp; б) $\tfrac12 \cdot \tfrac12 = \tfrac14$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Відомо, що $P(A) = 0{,}4$ і $P(B) = 0{,}5$. Чи незалежні $A$ і $B$, якщо а) $P(A \cap B) = 0{,}2$ &nbsp; б) $P(A \cap B) = 0{,}3$?</p></div>
+            <div class="b-sol"><p>$P(A) \cdot P(B) = 0{,}2$. а) незалежні &nbsp; б) залежні</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Прилад складається з двох вузлів, що працюють незалежно один від одного з імовірностями 98 % і 95 %. Яка ймовірність того, що працюють обидва? Яка ймовірність того, що відмовить хоча б один?</p></div>
+            <div class="b-sol"><p>$0{,}98 \cdot 0{,}95 = 0{,}931$. Відмовить хоча б один: $1 - 0{,}931 = 0{,}069$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Кубик: чи незалежні події $A$: «просте число» і $B$: «парне»?</p></div>
+            <div class="b-sol"><p>$A = \{2; 3; 5\}$, $B = \{2; 4; 6\}$, $A \cap B = \{2\}$. $\tfrac16 \neq \tfrac12 \cdot \tfrac12$: залежні.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Доведи: якщо $A$ і $B$ несумісні та $P(A) > 0$ і $P(B) > 0$, то $A$ і $B$ залежні. Поясни результат і словами.</p></div>
+            <div class="b-sol"><p>$P(A \cap B) = P(\emptyset) = 0$, але $P(A) \cdot P(B) > 0$. Словами: якщо $A$ відбулася, то напевно відомо, що $B$ не відбудеться. Це найсильніша форма залежності.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1/12" data-ph="Дріб"><p class="b-q-text">Яка ймовірність події «герб і шістка» під час підкидання монети й кубика?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac16$</p></div></div>
+        <div class="b-q" data-ans="0,931" data-ph="Десятковий дріб"><p class="b-q-text">Два незалежні вузли працюють з імовірностями 98 % і 95 %. Яка ймовірність того, що працюють обидва?</p><div class="b-sol"><p>$0{,}98 \cdot 0{,}95$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$A$ і $B$ несумісні, обидві з додатною ймовірністю. Тоді вони …</p><div class="b-mc"><button>незалежні</button><button>залежні</button><button>Цього сказати не можна.</button></div><div class="b-sol"><p>$0 \neq P(A) \cdot P(B)$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Дерева ймовірностей і правила для гілок" data-toc-k="2" data-toc-short="2 Дерево">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Дерева ймовірностей і правила для гілок</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У торбинці 3 червоні й 2 сині кульки. Перша кулька червона з імовірністю $\tfrac35$. Після цього в торбинці лишаються 2 червоні й 2 сині:
+                друга кулька тоді червона з імовірністю $\tfrac24$. Для події «обидві червоні» перемножують: $\tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$.</p></div></div>
+            <div class="b-text"><p><b>Дерево ймовірностей</b> зображає кожен етап як розгалуження. Кожен шлях від кореня до листка — це <b>шлях</b>, який відповідає одному результату.
+                Біля гілок записують імовірності, що діють у цій ситуації.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛА ДЛЯ ГІЛОК</div>
+                <div class="b-text">
+                    <p>У кожному вузлі ймовірності гілок, що з нього виходять, разом дають 1.</p>
+                    <p><b>1-ше правило (правило множення):</b> імовірність шляху дорівнює <b>добутку</b> ймовірностей уздовж цього шляху.</p>
+                    <p><b>2-ге правило (правило додавання):</b> імовірність події дорівнює <b>сумі</b> ймовірностей її шляхів.</p>
+                    <p><b>З поверненням</b> імовірності від етапу до етапу не змінюються, <b>без повернення</b> — змінюються.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Перевірка:</b> імовірності всіх шляхів разом дають 1.</p>
+            <p class="b-note"><b>Скорочуємо:</b> не завжди треба малювати все дерево. Часто досить шляхів, що належать до події, або протилежної події.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МАЙСТЕРНЯ ДЕРЕВ</div>
+        <p class="b-help" style="margin:0 0 12px">Налаштуй урну, вибери 2 або 3 виймання, з поверненням чи без. Торкнися кінців шляхів або вибери подію: правила для гілок рахують разом із тобою.</p>
+        <div data-widget="baum"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · БЕЗ ПОВЕРНЕННЯ</div>
+            <div class="b-text"><p>3 червоні, 2 сині кульки, виймаємо двічі без повернення. Яка ймовірність того, що кольори різні?</p></div>
+            <div class="b-sol"><p>Два шляхи: червона–синя $\tfrac35 \cdot \tfrac24 = \tfrac{6}{20}$ і синя–червона $\tfrac25 \cdot \tfrac34 = \tfrac{6}{20}$.</p>
+                <p>Правило додавання: <span class="b-res">$\tfrac{12}{20} = \tfrac35$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · З ПОВЕРНЕННЯМ</div>
+            <div class="b-text"><p>Та сама урна, виймаємо двічі з поверненням. Яка ймовірність двох червоних, а яка — принаймні однієї синьої кульки?</p></div>
+            <div class="b-sol"><p>$P(\text{червона, червона}) = \left(\tfrac35\right)^2 = \tfrac{9}{25} = 0{,}36$.</p>
+                <p>Принаймні одна синя — протилежна подія: <span class="b-res">$1 - \tfrac{9}{25} = \tfrac{16}{25} = 0{,}64$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Монету підкидають тричі. Накресли дерево. Яка ймовірність того, що герб випаде рівно двічі?</p></div>
+            <div class="b-sol"><p>Три шляхи $\text{ГГЧ}$, $\text{ГЧГ}$, $\text{ЧГГ}$, кожен з імовірністю $\tfrac18$: $\tfrac38$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>В урні 4 білі й 1 чорна кулька. Двічі виймають кульку без повернення. Яка ймовірність того, що серед них буде чорна?</p></div>
+            <div class="b-sol"><p>Чорна першою $\tfrac15$ або біла, потім чорна $\tfrac45 \cdot \tfrac14 = \tfrac15$: разом $\tfrac25$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Колесо фортуни показує червоний колір з імовірністю 0,3. Його крутять двічі. Яка ймовірність того, що червоний випаде рівно один раз?</p></div>
+            <div class="b-sol"><p>$0{,}3 \cdot 0{,}7 + 0{,}7 \cdot 0{,}3 = 0{,}42$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У класі 10 дівчат і 15 хлопців; жеребкуванням вибирають двох учнів. Яка ймовірність того, що це дві дівчини, а яка — що дівчина й хлопець?</p></div>
+            <div class="b-sol"><p>Дві дівчини: $\tfrac{10}{25} \cdot \tfrac{9}{24} = 0{,}15$. Дівчина й хлопець: $2 \cdot \tfrac{10}{25} \cdot \tfrac{15}{24} = 0{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Яку найменшу кількість разів треба підкинути кубик, щоб імовірність хоча б однієї шістки перевищила 90 %? Скористайся таблицею значень графічного калькулятора.</p></div>
+            <div class="b-sol"><p>$1 - \left(\tfrac56\right)^n > 0{,}9$. Таблиця: $n = 12$ дає приблизно $0{,}888$, $n = 13$ — приблизно $0{,}907$. Отже, <span class="b-res">щонайменше 13 разів</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3/10" data-ph="Дріб"><p class="b-q-text">3 червоні, 2 сині кульки, двічі без повернення: яка ймовірність того, що обидві червоні?</p><div class="b-sol"><p>$\tfrac35 \cdot \tfrac24$</p></div></div>
+        <div class="b-q" data-ans="3/8" data-ph="Дріб"><p class="b-q-text">Монету підкидають тричі: яка ймовірність рівно двох гербів?</p><div class="b-sol"><p>$3 \cdot \tfrac18$</p></div></div>
+        <div class="b-q" data-ans="0,42" data-ph="Десятковий дріб"><p class="b-q-text">$P(\text{червоний}) = 0{,}3$, крутять двічі: яка ймовірність рівно одного червоного?</p><div class="b-sol"><p>$2 \cdot 0{,}21$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Застосування" data-toc-k="3" data-toc-short="3 Застосування">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Контроль якості, тести й відбір</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Уяви 10 000 деталей. 500 із них браковані, прилад розпізнає $0{,}98 \cdot 500 = 490$. Із 9500 добрих він помилково відбраковує
+                $0{,}01 \cdot 9500 = 95$. Отже, відбраковано 585 деталей, і лише $\tfrac{490}{585} \approx 84\,\%$ із них справді браковані.</p></div></div>
+            <div class="b-text"><p>Обчислювати з такими <b>природними частотами</b> часто легше, ніж із відсотками. Вони точно відповідають правилам для гілок:
+                кожне число на дереві — це кількість випадків на цьому шляху.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · СТРАТЕГІЇ</div>
+                <div class="b-text">
+                    <p><b>Дерево ймовірностей</b> — якщо процес відбувається етапами. <b>Таблиця 2 × 2</b> (нім. Vierfeldertafel) — якщо одночасно розглядають дві ознаки.</p>
+                    <p><b>Природні частоти:</b> обчислювати для 1000 або 10 000 уявних випадків, а потім знаходити частки.</p>
+                    <p><b>«Принаймні один»</b> майже завжди обчислюють через протилежну подію «жодного».</p>
+                    <p>У запитанні «Яка частка відбракованих деталей бракована?» у знаменник іде <b>лише</b> група відбракованих.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Послідовно й паралельно:</b> два вузли, з’єднані послідовно, працюють, якщо працюють обидва. За паралельного з’єднання досить одного. Детальніше — в алгебрі логіки в розділі «Погляд уперед».</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НАСКІЛЬКИ НАДІЙНИЙ ПОЗИТИВНИЙ ТЕСТ?</div>
+        <p class="b-help" style="margin:0 0 12px">Задай, наскільки поширена ознака і наскільки добре працює тест. Таблиця 2 × 2 і дерево показують, яка частка людей із позитивним тестом справді має цю ознаку.</p>
+        <div data-widget="schnelltest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · КОНТРОЛЬНИЙ ПРИЛАД</div>
+            <div class="b-text"><p>Розв’яжи дослідження «Відбраковано» за допомогою ймовірностей.</p></div>
+            <div class="b-sol"><p>Відбраковано: $0{,}05 \cdot 0{,}98 + 0{,}95 \cdot 0{,}01 = 0{,}049 + 0{,}0095 = 0{,}0585$.</p>
+                <p>Частка бракованих серед відбракованих: <span class="b-res">$\tfrac{0{,}049}{0{,}0585} \approx 0{,}838$</span>, тобто близько 84 %.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ТРИ ЕТАПИ ВІДБОРУ</div>
+            <div class="b-text"><p>Конкурсний відбір має три етапи, які незалежно один від одного проходять 60 %, 50 % і 80 % учасників. Скільки з 200 учасників пройдуть увесь відбір?</p></div>
+            <div class="b-sol"><p>$0{,}6 \cdot 0{,}5 \cdot 0{,}8 = 0{,}24$.</p>
+                <p>$200 \cdot 0{,}24 = $ <span class="b-res">48 осіб</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>В автомобіля фарбування має дефект з імовірністю 2 %, а двигун — з імовірністю 1 %, незалежно одне від одного. Яка ймовірність того, що автомобіль без дефектів?</p></div>
+            <div class="b-sol"><p>$0{,}98 \cdot 0{,}99 = 0{,}9702$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Тест має 4 запитання, у кожному 3 варіанти відповіді, правильний рівно один. Хтось відповідає навмання: яка ймовірність того, що всі відповіді правильні, а яка — що правильна хоча б одна?</p></div>
+            <div class="b-sol"><p>Усі: $\left(\tfrac13\right)^4 = \tfrac{1}{81}$. Хоча б одна: $1 - \left(\tfrac23\right)^4 = \tfrac{65}{81} \approx 0{,}80$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>1 % населення має певну хворобу. Тест розпізнає 90 % хворих, але дає позитивний результат і в 5 % здорових. Яка ймовірність того, що людина з позитивним тестом справді хвора? Обчисли для 10 000 осіб.</p></div>
+            <div class="b-sol"><p>100 хворих, із них 90 позитивних. 9900 здорових, із них 495 позитивних. $\tfrac{90}{90 + 495} = \tfrac{90}{585} \approx$ <span class="b-res">15 %</span>. Перевір за допомогою віджета.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Баскетболістка влучає штрафним кидком з імовірністю 70 %. Яка ймовірність того, що за два кидки вона влучить хоча б раз?</p></div>
+            <div class="b-sol"><p>$1 - 0{,}3^2 = 0{,}91$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Два вузли незалежно один від одного працюють з імовірністю 90 % кожен. Наскільки надійне їхнє послідовне з’єднання, а наскільки — паралельне?</p></div>
+            <div class="b-sol"><p>Послідовне: мають працювати обидва, $0{,}9^2 = 0{,}81$. Паралельне: відмовляє лише тоді, коли відмовляють обидва, $1 - 0{,}1^2 = 0{,}99$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,838" data-tol="0.002" data-ph="Частка"><p class="b-q-text">Яка частка відбракованих деталей у прикладі 5 справді бракована (з точністю до тисячних)?</p><div class="b-sol"><p>$\tfrac{490}{585} \approx 0{,}838$</p></div></div>
+        <div class="b-q" data-ans="1/81" data-ph="Дріб"><p class="b-q-text">Яка ймовірність навмання правильно відповісти на всі 4 запитання з 3 варіантами відповіді?</p><div class="b-sol"><p>$\left(\tfrac13\right)^4$</p></div></div>
+        <div class="b-q" data-ans="0,99" data-ph="Десятковий дріб"><p class="b-q-text">Наскільки надійне паралельне з’єднання двох вузлів із надійністю 90 % кожен?</p><div class="b-sol"><p>$1 - 0{,}01$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Два кубики: яка ймовірність двох шісток? Обчисли за правилом множення й перевір за таблицею з розділу 2.1.</p></div>
+            <div class="b-sol"><p>$\tfrac16 \cdot \tfrac16 = \tfrac{1}{36}$, у таблиці — одна клітинка з 36.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 2.1:</b> в урні 2 червоні й 3 зелені кульки. Двічі виймають кульку з поверненням. Яка ймовірність того, що обидві кульки одного кольору?</p></div>
+            <div class="b-sol"><p>$0{,}4^2 + 0{,}6^2 = 0{,}16 + 0{,}36 = 0{,}52$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Кубик підкидають, доки не випаде шістка, але не більше трьох разів. Яка ймовірність того, що шістка випаде?</p></div>
+            <div class="b-sol"><p>Протилежна подія: тричі не шістка, $\left(\tfrac56\right)^3 = \tfrac{125}{216}$. Отже, $1 - \tfrac{125}{216} = \tfrac{91}{216} \approx 0{,}42$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>П’ять лотерейних квитків, один виграшний. Дві особи тягнуть квитки одна за одною без повернення. Чи вигідніше тягнути першою?</p></div>
+            <div class="b-sol"><p>Перша: $\tfrac15$. Друга: перша витягує порожній квиток ($\tfrac45$), потім друга — виграшний ($\tfrac14$): $\tfrac45 \cdot \tfrac14 = \tfrac15$. Переваги немає.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: задача Монті Голла" data-toc-k="Е" data-toc-short="Кози">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ЗНАМЕНИТА СУПЕРЕЧКА</span></div>
+    <h2>Задача Монті Голла (задача про кіз)</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>У телешоу є троє дверей. За одними — автомобіль, за двома іншими — по козі. Ти вибираєш одні двері. Ведучий, який знає, де автомобіль,
+                відчиняє інші двері, за якими коза, і питає: «Чи не хочете змінити вибір?»</p>
+            <p>Авторка колонки Мерилін вос Савант відповіла 1990 року: зміна вибору подвоює шанс на виграш — з $\tfrac13$ до $\tfrac23$. Тисячі читачів заперечували їй, серед них
+                люди з науковими ступенями. Але вона мала рацію. Дерево це показує: з імовірністю $\tfrac23$ спочатку стоїш перед козою, і тоді зміна вибору напевно веде до автомобіля. Спробуй сам.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Marilyn vos Savant, колонка «Ask Marilyn», Parade Magazine, 9 вересня 1990 року.</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТРОЄ ДВЕРЕЙ</div>
+        <div data-widget="ziegen"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>НЕЗАЛЕЖНІСТЬ</h4><p>$P(A \cap B) = P(A) \cdot P(B)$. Несумісні з додатними ймовірностями — значить залежні.</p></div>
+        <div><p>Кубик: «парне» й «не більше 4» незалежні</p></div></div>
+    <div class="b-rueck"><div><h4>ДЕРЕВО ЙМОВІРНОСТЕЙ</h4><p>Кожен етап — розгалуження, гілки з одного вузла разом дають 1.</p></div>
+        <div><p>Урна: $\tfrac35$ червона, потім $\tfrac24$ червона</p></div></div>
+    <div class="b-rueck"><div><h4>ПРАВИЛА ДЛЯ ГІЛОК</h4><p>Уздовж шляху перемножувати, шляхи однієї події додавати.</p></div>
+        <div><p>різні кольори: $\tfrac{6}{20} + \tfrac{6}{20} = \tfrac35$</p></div></div>
+    <div class="b-rueck"><div><h4>З ПОВЕРНЕННЯМ І БЕЗ</h4><p>З поверненням: на кожному етапі ті самі ймовірності. Без повернення: вони змінюються.</p></div>
+        <div><p>двічі червона: $0{,}36$ з поверненням, $0{,}3$ без повернення</p></div></div>
+    <div class="b-rueck"><div><h4>ЗАСТОСУВАННЯ</h4><p>Природні частоти, протилежна подія для «принаймні», правильна група в знаменнику.</p></div>
+        <div><p>Контрольний прилад: $\tfrac{490}{585} \approx 84\,\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="1/4" data-ph="Дріб"><p class="b-q-text">Дві монети: яка ймовірність двох гербів?</p><div class="b-sol"><p>$\tfrac12 \cdot \tfrac12$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$P(A) = 0{,}4$, $P(B) = 0{,}5$, $P(A \cap B) = 0{,}2$. Тоді $A$ і $B$ …</p><div class="b-mc"><button>незалежні</button><button>залежні</button><button>несумісні</button></div><div class="b-sol"><p>$0{,}4 \cdot 0{,}5 = 0{,}2$</p></div></div>
+            <div class="b-q" data-ans="3/5" data-ph="Дріб"><p class="b-q-text">3 червоні, 2 сині кульки, двічі без повернення: яка ймовірність того, що кольори різні?</p><div class="b-sol"><p>$\tfrac{12}{20}$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="13" data-ph="Кількість"><p class="b-q-text">Скільки разів щонайменше треба підкинути кубик, щоб хоча б одна шістка випала з імовірністю понад 90 %?</p><div class="b-sol"><p>13 разів</p></div></div>
+            <div class="b-q" data-ans="0,154" data-tol="0.002" data-ph="Частка"><p class="b-q-text">1 % хворих, тест розпізнає 90 %, 5 % хибнопозитивних. Яка частка людей із позитивним тестом хвора (з точністю до тисячних)?</p><div class="b-sol"><p>$\tfrac{90}{585} \approx 0{,}154$</p></div></div>
+            <div class="b-q" data-ans="48" data-ph="Особи"><p class="b-q-text">Три незалежні етапи з 60 %, 50 % і 80 %: скільки з 200 учасників пройдуть увесь відбір?</p><div class="b-sol"><p>$200 \cdot 0{,}24$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-unabhaengigkeit.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">НЕЗАЛЕЖНІСТЬ</span><span class="b-lab-what">Правило множення</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-baumdiagramme.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДЕРЕВА ЙМОВІРНОСТЕЙ</span><span class="b-lab-what">Правила для гілок, з поверненням і без</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-mehrstufig-anwendungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЗАСТОСУВАННЯ</span><span class="b-lab-what">Контроль якості, тести, відбір</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Дерево ймовірностей із цвяхів</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 11 клас · тематичний блок 2 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+</body>
+</html>
