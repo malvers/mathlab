@@ -16,13 +16,29 @@ window.BuchUK && BuchUK.add('bgy12lk', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book uk-16 mathe12lk-uk:
+        // verteilungsfunktion (lb1-2): Verteilungsfunktion = функція розподілу, Wahrscheinlichkeitsfunktion = функція ймовірностей,
+        // Treppenfunktion = східчаста функція; 'Würfel' on the seg button is a rule (gy7 has the word 'Куб' for the solid)
+        'Gesuchte Wahrscheinlichkeit': 'Шукана ймовірність',
+        'Wahrscheinlichkeitsfunktion als Stabdiagramm': 'Функція ймовірностей у вигляді стовпчастої діаграми',
+        'Verteilungsfunktion als Treppenfunktion': 'Функція розподілу у вигляді сходинок',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book uk-16 mathe12lk-uk:
+        // titelbildbgy12lk: the cover of the start page (an SVG aria-label matches only as a phrase)
+        ['Titelbild: eine Verteilungsfunktion als Treppe über ihren Stäben, eine Kurve mit der Tangente, die sie im Berührpunkt ersetzt, und eine dreiseitige Pyramide mit ihrem Schwerpunkt',
+            'Обкладинка: функція розподілу у вигляді сходинок над стовпчиками, крива з дотичною, яка замінює її біля точки дотику, і трикутна піраміда з її центром мас'],
+        // verteilungsfunktion: "$X$ = <x>. Oben die …, unten die …"
+        ['Anzahl Wappen bei drei Münzwürfen', 'кількість гербів при трьох підкиданнях монети'], ['Augenzahl eines Würfels', 'кількість очок на кубику'],
+        ['Gewinn in € (Auszahlung minus 2 € Einsatz)', 'виграш у € (виплата мінус ставка 2 €)'],
+        ['. Oben die Wahrscheinlichkeitsfunktion', '. Угорі — функція ймовірностей'], [', unten die Verteilungsfunktion', ', унизу — функція розподілу'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs bgy12lk/*)
         // book uk-16 mathe12lk-uk:
+        // verteilungsfunktion: the die on its seg button (as stochastik.js does for zufallsgroesse)
+        [/(data-v="wuerfel">)Würfel(?=<)/g, '$1Кубик'],
+        // verteilungsfunktion: "$X$ = кількість …" → "$X$ — кількість …" (the Ukrainian dash of a definition), before or after the phrases
+        [/^\$X\$ = (?=кількість гербів при|кількість очок на кубику|виграш у € \(|Anzahl Wappen bei drei|Augenzahl eines Würfels|Gewinn in € \()/, '$X$ — '],
     ]
 });

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 12 LK · Розділ 2.7 · Функції за умовами й регресія | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Функції за заданими умовами, регресійні моделі з цифровими засобами. Розділ 2.7 інтерактивного підручника Математика · Berufliches Gymnasium 12 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.7 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.7 · ТЕМАТИЧНИЙ БЛОК 2 · КВІТЕНЬ</p>
+            <h1>Функції за умовами й регресія</h1>
+            <p class="b-hero-lead">Одна дорога має без зламу переходити в іншу: яка функція описує сполучну ділянку? Результати вимірювань гальмівних шляхів мають розкид: яка крива пасує найкраще?
+                У першому випадку ти знаєш <b>точні умови</b> й будуєш за ними функцію, у другому маєш <b>дані</b> й доручаєш CAS знайти найкращу функцію вибраного типу.
+                В обох випадках математика описує світ за допомогою функцій.</p>
+            <div class="b-chips"><span class="b-chip">9 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">МОДЕЛЮВАННЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x&lt;0?0:(x&gt;4?2:-0.0625*x^3+0.375*x^2)"]' data-labels='["Lückenschluss"]' data-lat="[4.6]" data-pts="[[0,0],[4,2]]" data-x="-2,6.5" data-y="-1,3" data-h="240" data-aria="Сполучна ділянка без зламу між двома горизонтальними дорогами"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>перекладати властивості графіка мовою <b>рівнянь</b> і знаходити функції за умовами (нім. <b>Steckbriefaufgaben</b> — «задачі за паспортом функції»), також із функціями $\mathrm{e}^x$</li>
+                <li>розв’язувати отримані <b>системи рівнянь</b>, зокрема за допомогою цифрових засобів</li>
+                <li>знаходити за допомогою CAS <b>функцію регресії</b> для результатів вимірювань, обґрунтовано вибирати її тип і критично оцінювати прогнози</li>
+                <li>розуміти <b>метод найменших квадратів</b> як задачу на екстремум</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Розв’яжи систему $x + y = 5$, $x - y = -1$. Чому дорівнює $x$?</p><div class="b-sol"><p>Додаємо: $2x = 4$, $x = 2$ (і $y = 3$)</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Число"><p class="b-q-text">$f(x) = ax^2 + bx + c$, де $a = 1$, $b = 2$, $c = 2$. Чому дорівнює $f(1)$?</p><div class="b-sol"><p>$1 + 2 + 2 = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = -x^2 + 6x$ має максимум?</p><div class="b-sol"><p>$-2x + 6 = 0$</p></div></div>
+            <div class="b-q" data-ans="18" data-ph="см²"><p class="b-q-text">Прямокутник має довжину 6 см, а ширина вдвічі менша за довжину. Яка його площа?</p><div class="b-sol"><p>$6 \cdot 3 = 18$ см²</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ЗАПОВНЮЄМО ПРОГАЛИНУ</div>
+            <div class="b-text"><p>Дві прямі дороги закінчуються зі зсувом: одна в точці $(0; 0)$ у напрямку осі $x$, друга в точці $(4; 2)$, теж горизонтально.</p>
+                <ul><li>Накресліть ескіз сполучної ділянки без злому. Яким умовам вона має задовольняти?</li><li>Скільки таких умов? Який тип функції підходить?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk"><div class="b-box-title">ЯКИЙ ГАЛЬМІВНИЙ ШЛЯХ АВТОМОБІЛЯ?</div>
+            <div class="b-text"><p>Виміряні гальмівні шляхи: 30 км/год: 9,5 м, 50 км/год: 24 м, 70 км/год: 50 м, 90 км/год: 80 м, 110 км/год: 122 м, 130 км/год: 168 м.</p>
+                <ul><li>Нанесіть значення на координатну площину. Який тип функції пасує?</li><li>Що ви прогнозуєте для 150 км/год? Наскільки ви впевнені?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Функції за умовами" data-toc-k="1" data-toc-short="1 Умови">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">6 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Функції за заданими умовами</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Шукаємо параболу, що проходить через точки $(0; 1)$, $(1; 0)$ і $(3; 4)$. Шукаємо її у вигляді $f(x) = ax^2 + bx + c$ з трьома невідомими числами.</p></div></div>
+            <div class="b-text"><p>Кожна точка дає рівняння: $f(0) = 1 \Rightarrow c = 1$; $f(1) = 0 \Rightarrow a + b + c = 0$; $f(3) = 4 \Rightarrow 9a + 3b + c = 4$.
+                Система рівнянь (метод Гаусса з 11 класу) дає $a = 1$, $b = -2$, $c = 1$, тобто $f(x) = x^2 - 2x + 1 = (x - 1)^2$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · «ПАСПОРТ» ФУНКЦІЇ В РІВНЯННЯХ</div>
+                <div class="b-text">
+                    <p>Ціла раціональна функція $n$-го степеня має $n + 1$ коефіцієнтів. Для них потрібно $n + 1$ умов.</p>
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th>Властивість</th><th>Рівняння</th></tr>
+                        <tr><td>Точка $P(x_0; y_0)$ лежить на графіку</td><td>$f(x_0) = y_0$</td></tr>
+                        <tr><td>Точка екстремуму (горизонтальна дотична) в $x_0$</td><td>$f'(x_0) = 0$</td></tr>
+                        <tr><td>Точка перегину в $x_0$</td><td>$f''(x_0) = 0$</td></tr>
+                        <tr><td>Кутовий коефіцієнт $k$ (дотичної) в $x_0$</td><td>$f'(x_0) = k$</td></tr>
+                        <tr><td>симетрія відносно осі $y$ / початку координат</td><td>у вигляді лише парні / непарні показники</td></tr></table></div>
+                    <p>Порядок дій: записати $f$, $f'$, $f''$ у загальному вигляді · перекласти умови · розв’язати систему рівнянь · зробити <b>перевірку</b>, чи виконано всі умови.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Точка максимуму — це дві умови:</b> $H(2; 4)$ означає $f(2) = 4$ <b>і</b> $f'(2) = 0$.</p>
+            <p class="b-note"><b>Цифрові засоби:</b> починаючи з чотирьох невідомих, варто скористатися калькулятором (функцією для систем рівнянь або матриць).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ФУНКЦІЯ ЗА УМОВАМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери «паспорт» функції й перетягуй точки. Система рівнянь і розв’язок одразу змінюються. Кутовий коефіцієнт віджет позначає $m$, як у німецьких підручниках.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТОЧКИ МАКСИМУМУ Й МІНІМУМУ</div>
+            <div class="b-text"><p>Графік функції третього степеня проходить через початок координат, має точку максимуму $H(1; 2)$ і точку екстремуму в $x = 3$. Знайди $f$.</p></div>
+            <div class="b-sol"><p>$f(0) = 0 \Rightarrow d = 0$ · $f(1) = 2$: $a + b + c = 2$ · $f'(1) = 0$: $3a + 2b + c = 0$ · $f'(3) = 0$: $27a + 6b + c = 0$.</p>
+                <p>Розв’язок: $a = 0{,}5$, $b = -3$, $c = 4{,}5$. <span class="b-res">$f(x) = 0{,}5x^3 - 3x^2 + 4{,}5x$</span>. Перевірка: $f'(x) = 1{,}5(x - 1)(x - 3)$, $f''(1) = -3 < 0$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ІЗ СИМЕТРІЄЮ</div>
+            <div class="b-text"><p>Графік функції четвертого степеня симетричний відносно осі $y$, перетинає вісь $y$ у точці 2 і має точку мінімуму $(1; 0)$.</p></div>
+            <div class="b-sol"><p>Шукаємо у вигляді $f(x) = ax^4 + bx^2 + c$. $c = 2$, $f(1) = a + b + 2 = 0$, $f'(1) = 4a + 2b = 0$. Отже, $b = -2a$, $a = 2$, $b = -4$.
+                <span class="b-res">$f(x) = 2x^4 - 4x^2 + 2 = 2(x^2 - 1)^2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Запиши у вигляді рівнянь: графік функції третього степеня має точку перегину $W(1; 3)$ і перетинає вісь $y$ у точці $-1$.</p></div>
+            <div class="b-sol"><p>$f(1) = 3$, $f''(1) = 0$, $f(0) = -1$. Це три умови, для третього степеня бракує ще однієї.</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди параболу, що проходить через $(0; 3)$, $(1; 2)$ і $(2; 3)$.</p></div>
+            <div class="b-sol"><p>$c = 3$, $a + b = -1$, $4a + 2b = 0$: $a = 1$, $b = -2$. $f(x) = x^2 - 2x + 3$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Розв’яжи дослідження «Заповнюємо прогалину»: знайди функцію третього степеня, для якої $f(0) = 0$, $f'(0) = 0$, $f(4) = 2$, $f'(4) = 0$.</p></div>
+            <div class="b-sol"><p>$d = 0$, $c = 0$; $64a + 16b = 2$, $48a + 8b = 0$ ⇒ $b = -6a$, $64a - 96a = 2$, $a = -\tfrac{1}{16}$, $b = \tfrac38$.
+                <span class="b-res">$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</span>, точка перегину лежить рівно посередині, у $(2; 1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Графік функції третього степеня симетричний відносно початку координат і має точку мінімуму $(1; -2)$. Знайди цю функцію.</p></div>
+            <div class="b-sol"><p>Шукаємо у вигляді $f(x) = ax^3 + cx$. $a + c = -2$, $3a + c = 0$: $a = 1$, $c = -3$. $f(x) = x^3 - 3x$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Міст має перекинутися параболічною аркою через річку завширшки 40 м, висота посередині — 8 м. Склади рівняння, якщо початок координат лежить посередині на рівні води. Наскільки круто арка піднімається біля берега?</p></div>
+            <div class="b-sol"><p>Симетрія: $f(x) = ax^2 + 8$, $f(20) = 0 \Rightarrow a = -0{,}02$. $f'(x) = -0{,}04x$, $f'(-20) = 0{,}8$: ухил 80 %, кут $\arctan 0{,}8 \approx 38{,}7°$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Не кожна задача за умовами приводить до цілої раціональної функції. Величина зростає за законом $f(x) = a \cdot \mathrm{e}^{bx}$. На початку вона дорівнює 3, а через 2 роки — 12 (у тисячах).
+                Знайди $a$ і $b$. Через скільки років вона зростатиме на 10 000 за рік?</p></div>
+            <div class="b-hint"><p>Система рівнянь не лінійна. Поділи одне рівняння на інше.</p></div>
+            <div class="b-sol"><p>$f(0) = a = 3$. $f(2) = 3\,\mathrm{e}^{2b} = 12 \iff \mathrm{e}^{2b} = 4 \iff b = \ln 2 \approx 0{,}693$. Отже, $f(x) = 3\,\mathrm{e}^{x \ln 2} = 3 \cdot 2^x$.</p>
+                <p>$f'(x) = 3 \ln 2 \cdot 2^x = 10 \iff 2^x = \tfrac{10}{3\ln 2} \approx 4{,}81 \iff x \approx 2{,}27$. <span class="b-res">Трохи більше ніж через 2,2 року.</span></p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="Кількість"><p class="b-q-text">Скільки умов потрібно для функції третього степеня?</p><div class="b-sol"><p>Чотири коефіцієнти $a, b, c, d$.</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="Кількість"><p class="b-q-text">Скільки рівнянь дає умова «точка максимуму $H(2; 5)$»?</p><div class="b-sol"><p>$f(2) = 5$ і $f'(2) = 0$</p></div></div>
+        <div class="b-q" data-ans="-0,02" data-tol="0.0001" data-ph="a ="><p class="b-q-text">Графік $f(x) = ax^2 + 8$ має проходити через $(20; 0)$. Чому дорівнює $a$?</p><div class="b-sol"><p>$400a = -8$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Регресія" data-toc-k="2" data-toc-short="2 Регресія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Регресія</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Гальмівні шляхи не лежать точно на одній кривій: результати вимірювань завжди мають розкид. Шукаємо функцію вибраного типу, яка <b>загалом</b> пасує найкраще.
+                CAS бере для цього функцію, для якої сума квадратів вертикальних відхилень найменша: це <b>метод найменших квадратів</b>.
+                Чому саме квадрати? Бо тоді додатні й від’ємні відхилення не знищують одне одного, а мінімум можна знайти за допомогою похідної (приклад 4).</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · РЕГРЕСІЯ</div>
+                <div class="b-text">
+                    <p>Під час <b>регресії</b> CAS знаходить для точок вимірювань $(x_i; y_i)$ функцію заданого типу, для якої $\sum (y_i - f(x_i))^2$ мінімальна.</p>
+                    <p><b>Тип</b> вибирай обґрунтовано: з контексту задачі (наприклад, $s \sim v^2$ для гальмівного шляху) і з розташування точок, а не лише за числовим показником.</p>
+                    <p><b>Коефіцієнт детермінації</b> $r^2$ лежить між 0 і 1. Близький до 1 означає: точки лежать близько до кривої. Він не доводить, що модель правильна.</p>
+                    <p>Прогнози поза межами вимірювань (<b>екстраполяція</b>) ненадійні — і тим більше, чим далі від них відходиш.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У CAS:</b> <code>LinReg</code>, <code>QuadReg</code>, <code>CubicReg</code>, <code>ExpReg</code>, <code>PowerReg</code>. Значення записують у два списки.</p>
+            <p class="b-note"><b>Будь критичним:</b> многочлен високого степеня проходить майже через кожну точку, $r^2 \approx 1$, а все одно прогнозує нісенітниці.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НАЙКРАЩА КРИВА</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери ряд вимірювань і тип моделі. Порівняй $r^2$ і прогноз. Точки можна переміщувати.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЛІНІЙНА ЧИ КВАДРАТИЧНА?</div>
+            <div class="b-text"><p>Досліди гальмівні шляхи з дослідження за допомогою лінійної та квадратичної регресії. Який прогноз для 150 км/год кращий?</p></div>
+            <div class="b-sol"><p>Лінійна: $y \approx 1{,}595x - 52{,}0$ з $r^2 \approx 0{,}968$, прогноз 187 м. Квадратична: $y \approx 0{,}00989x^2 + 0{,}0129x - 0{,}27$ з $r^2 \approx 0{,}9997$, прогноз 224 м.</p>
+                <p>І 0,968 звучить непогано, але точки лежать спершу над прямою, потім під нею, потім знову над нею: вони вигинаються. З погляду фізики кінетична енергія зростає як $v^2$.
+                    <span class="b-res">Квадратична модель обґрунтована — близько 224 м.</span> Пряма для 30 км/год прогнозувала б навіть від’ємний гальмівний шлях.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЧОМУ САМЕ НАЙМЕНШІ КВАДРАТИ?</div>
+            <div class="b-text"><p>Шукаємо пряму через початок координат $y = kx$, яка найкраще пасує до точок $(1; 2)$, $(2; 3)$, $(3; 7)$. Виведи формулу для $k$.</p></div>
+            <div class="b-sol"><p>$S(k) = \sum (y_i - k x_i)^2$. За правилом для складеної функції: $S'(k) = -2 \sum x_i (y_i - k x_i) = 0 \iff k = \dfrac{\sum x_i y_i}{\sum x_i^2}$. Оскільки $S''(k) = 2 \sum x_i^2 > 0$, це мінімум.</p>
+                <p>Тут: <span class="b-res">$k = \dfrac{2 + 6 + 21}{1 + 4 + 9} = \dfrac{29}{14} \approx 2{,}07$</span>. Отже, регресія — це задача на екстремум.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="7">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Який тип функції пасує? Обґрунтуй із контексту. а) свічка згоряє &nbsp; б) гальмівний шлях &nbsp; в) гарячий чай охолоняє до кімнатної температури &nbsp; г) кредит із фіксованою процентною ставкою</p></div>
+            <div class="b-sol"><p>а) лінійна, щогодини згоряє однаково воску &nbsp; б) квадратична, $s \sim v^2$ &nbsp; в) показникова для різниці температур: щохвилини вона зменшується в ту саму кількість разів &nbsp; г) показникова, зростання з фіксованим множником</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди за допомогою CAS пряму регресії для $(1; 2{,}1)$, $(2; 3{,}9)$, $(3; 6{,}2)$, $(4; 7{,}8)$ і $r^2$. Що вона прогнозує для $x = 10$?</p></div>
+            <div class="b-sol"><p>$y = 1{,}94x + 0{,}15$, $r^2 \approx 0{,}996$. Для $x = 10$: 19,55 — обережно, бо 10 лежить далеко поза межами вимірювань.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Населення Землі (млрд): 1950: 2,5; 1970: 3,7; 1990: 5,32; 2010: 6,99; 2020: 7,84, а проміжні роки — у віджеті. З $x$ = роки після 1950 знайди показникову й лінійну регресію.
+                Порівняй їхні прогнози на 2050 рік із прогнозом ООН — близько 9,7 млрд.</p></div>
+            <div class="b-sol"><p>Показникова (з усіма вісьмома значеннями): $y \approx 2{,}61 \cdot 1{,}0167^x$, на 2050 рік близько 13,7 млрд. Лінійна: $y \approx 0{,}078x + 2{,}27$, на 2050 рік близько 10,1 млрд.
+                Темп зростання знижується вже десятиліттями, тож показникова функція сильно переоцінює. Жодна з кривих не знає причин такого розвитку.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>До гальмівних шляхів пасує й парабола з вершиною в початку координат $y = ax^2$. Знайди $a$ за формулою з прикладу 4, пристосованою до $y = a \cdot x^2$, і порівняй прогноз для 150 км/год.</p></div>
+            <div class="b-sol"><p>З $u_i = x_i^2$ це пряма через початок координат відносно $u$: $a = \tfrac{\sum x_i^2 y_i}{\sum x_i^4} \approx 0{,}00998$. Прогноз $0{,}00998 \cdot 150^2 \approx 225$ м, майже як повна квадратична регресія.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Яка стала $c$ у сенсі методу найменших квадратів найкраще пасує до результатів вимірювань $y_1, \ldots, y_n$? Доведи це за допомогою похідної $S(c) = \sum (y_i - c)^2$.</p></div>
+            <div class="b-sol"><p>$S'(c) = -2 \sum (y_i - c) = -2\left(\sum y_i - nc\right) = 0 \iff c = \tfrac1n \sum y_i = \bar{y}$, і $S''(c) = 2n > 0$. Середнє значення — найкраща стала.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2,214" data-tol="0.001" data-ph="k ="><p class="b-q-text">Знайди $k$ найкращої прямої через початок координат для $(1; 2)$, $(2; 4)$, $(3; 7)$ (з точністю до тисячних).</p><div class="b-sol"><p>$\tfrac{2 + 8 + 21}{14} = \tfrac{31}{14} \approx 2{,}214$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="c ="><p class="b-q-text">Яка стала в сенсі методу найменших квадратів найкраще пасує до значень 3, 5 і 10?</p><div class="b-sol"><p>Середнє значення: 6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Регресія дає $r^2 = 0{,}99$. Що з цього випливає?</p><div class="b-mc"><button>Модель напевно правильна.</button><button>Точки лежать близько до кривої.</button><button>Прогнози далеко поза межами вимірювань надійні.</button></div><div class="b-sol"><p>Лише близькість точок до кривої. Про модель і екстраполяцію $r^2$ нічого не каже.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="12">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди квадратичну функцію з вершиною параболи $(2; -1)$, графік якої проходить через $(0; 3)$.</p></div>
+            <div class="b-sol"><p>$f(x) = a(x - 2)^2 - 1$, $f(0) = 4a - 1 = 3 \Rightarrow a = 1$. $f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Функція третього степеня симетрична відносно початку координат, має в точці $x = 1$ екстремум і проходить через $(2; 4)$. Знайди її й укажи вид екстремуму в точці $x = 1$.</p></div>
+            <div class="b-sol"><p>$f(x) = ax^3 + cx$: $3a + c = 0$, $8a + 2c = 4$, отже, $2a = 4$, $a = 2$, $c = -6$: $f(x) = 2x^3 - 6x$. $f''(1) = 12 > 0$: точка мінімуму $T(1; -4)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок з 11 класом:</b> запиши в матричному вигляді систему рівнянь для функції третього степеня, графік якої проходить через $(0; 1)$, $(1; 0)$, $(-1; 4)$ і $(2; 7)$, і розв’яжи її методом Гаусса або за допомогою CAS.</p></div>
+            <div class="b-sol"><p>$\left(\begin{array}{cccc|c} 0 & 0 & 0 & 1 & 1 \\ 1 & 1 & 1 & 1 & 0 \\ -1 & 1 & -1 & 1 & 4 \\ 8 & 4 & 2 & 1 & 7 \end{array}\right)$ для $(a, b, c, d)$. Розв’язок: $f(x) = x^3 + x^2 - 3x + 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Для задачі за умовами з функцією четвертого степеня хтось задав лише чотири умови. Поясни, чому тоді розв’язків нескінченно багато, і як симетрія може зменшити кількість невідомих.</p></div>
+            <div class="b-sol"><p>П’ять коефіцієнтів, але лише чотири рівняння: один коефіцієнт можна вибрати довільно, система має сім’ю розв’язків. Якщо графік симетричний відносно осі $y$, коефіцієнти $b$ і $d$ зникають ($f(x) = ax^4 + cx^2 + e$), і тоді вистачає трьох умов.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Гаусс знаходить Цереру" data-toc-k="Е" data-toc-short="Церера">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Як Гаусс знову знайшов загублену планету</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1 січня 1801 року Джузеппе Піацці в Палермо помітив слабку світлу цятку, що рухалася між зорями: Цереру, яку сьогодні відносять до карликових планет.
+                Він зміг спостерігати її лише кілька тижнів, а потім вона зникла в сонячному сяйві. Обчислити її орбіту з такої малої кількості вимірювань здавалося неможливим.</p>
+            <p>24-річний Карл Фрідріх Гаусс із Брауншвейга взявся за це з новою ідеєю: він шукав орбіту, для якої сума квадратів відхилень від усіх вимірювань
+                <b>найменша</b>. За його прогнозом Франц Ксавер фон Цах і Генріх Ольберс знову знайшли Цереру на межі 1801 і 1802 років — майже точно в обчисленому місці.</p>
+            <p><b>Метод найменших квадратів</b> і досі працює в кожній регресії твоєї CAS.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Carl Friedrich Gauß: «Theoria motus corporum coelestium in sectionibus conicis solem ambientium», Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>«ПАСПОРТ» ФУНКЦІЇ</h4><p>Степінь $n$: $n + 1$ умов. Точка → $f(x_0) = y_0$, екстремум → $f'(x_0) = 0$, точка перегину → $f''(x_0) = 0$.</p></div>
+        <div><p>Прогалина: $f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</p></div></div>
+    <div class="b-rueck"><div><h4>ПЕРЕВІРКА</h4><p>Перевірити всі умови, зокрема вид екстремуму.</p></div>
+        <div><p>$f''(1) = -3 < 0$: справді точка максимуму</p></div></div>
+    <div class="b-rueck"><div><h4>РЕГРЕСІЯ</h4><p>Обґрунтовано вибери тип; CAS мінімізує $\sum (y_i - f(x_i))^2$. $r^2$ близько 1: точки лежать близько до кривої, але це не доводить правильності моделі.</p></div>
+        <div><p>Гальмівний шлях: квадратична модель, близько 224 м за 150 км/год</p></div></div>
+    <div class="b-rueck"><div><h4>НАЙМЕНШІ КВАДРАТИ</h4><p>Задача на екстремум: $S'(k) = 0$ дає найкращу пряму через початок координат, $k = \tfrac{\sum x_i y_i}{\sum x_i^2}$.</p></div>
+        <div><p>Найкраща стала — середнє значення</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="3" data-ph="Кількість"><p class="b-q-text">Скільки умов потрібно для параболи?</p><div class="b-sol"><p>$a$, $b$, $c$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Парабола $f(x) = ax^2 + bx + c$ проходить через $(0; 0)$, $(1; 1)$ і $(2; 4)$. Чому дорівнює $a$?</p><div class="b-sol"><p>Це парабола $y = x^2$: $a = 1$, $b = c = 0$.</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="c ="><p class="b-q-text">Яка стала в сенсі методу найменших квадратів найкраще пасує до результатів вимірювань 2, 4 і 9?</p><div class="b-sol"><p>Середнє значення $\tfrac{15}{3} = 5$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="1,571" data-tol="0.001" data-ph="k ="><p class="b-q-text">Знайди $k$ найкращої прямої через початок координат для $(1; 1)$, $(2; 3)$, $(3; 5)$ (з точністю до тисячних).</p><div class="b-sol"><p>$\tfrac{1 + 6 + 15}{1 + 4 + 9} = \tfrac{22}{14} \approx 1{,}571$</p></div></div>
+            <div class="b-q" data-ans="0,693" data-tol="0.001" data-ph="b ="><p class="b-q-text">Графік $f(x) = a \cdot \mathrm{e}^{bx}$ проходить через $(0; 5)$ і $(1; 10)$. Чому дорівнює $b$ (з точністю до тисячних)?</p><div class="b-sol"><p>$a = 5$, $\mathrm{e}^b = 2$, $b = \ln 2 \approx 0{,}693$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Регресія дає $r^2 = 0{,}99$. Що з цього випливає?</p><div class="b-mc"><button>Модель напевно правильна.</button><button>Точки лежать близько до кривої.</button><button>Прогнози далеко поза межами вимірювань надійні.</button></div><div class="b-sol"><p>Лише близькість точок до кривої.</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11lk-steckbrief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ФУНКЦІЇ ЗА УМОВАМИ</span><span class="b-lab-what">Функції за заданими умовами</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-regression.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">РЕГРЕСІЯ</span><span class="b-lab-what">Моделі для результатів вимірювань</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 12 клас, поглиблений курс · тематичний блок 2 за саксонською навчальною програмою Berufliches Gymnasium з математики (2026).</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>

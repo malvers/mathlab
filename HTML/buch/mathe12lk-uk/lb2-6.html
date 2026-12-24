@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 12 LK · Розділ 2.6 · Дослідження графіків | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Симетрія, асимптоти, дотичні й нормалі, прикладні задачі. Розділ 2.6 інтерактивного підручника Математика · Berufliches Gymnasium 12 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 12 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.6 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.6 · ТЕМАТИЧНИЙ БЛОК 2 · БЕРЕЗЕНЬ · КВІТЕНЬ</p>
+            <h1>Дослідження графіків</h1>
+            <p class="b-hero-lead">Дзеркально симетричні криві, графіки, що пригортаються до прямих, дотичні до гірської дороги: тут ти поєднуєш усе, що знаєш про функції.
+                Але не як застиглу схему. У центрі завжди <b>запитання</b>: де найкрутіше? Коли найвище? Що відбувається з часом?
+                Ти досліджуєш саме те, що відповідає на це запитання.</p>
+            <div class="b-chips"><span class="b-chip">14 ГОД.</span><span class="b-chip">4 ПУНКТИ</span><span class="b-chip">ЗАДАЧА ЗАМІСТЬ СХЕМИ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-4*x","-4*x"]' data-labels='["f","Wendetangente"]' data-lat="[2.35,0.35]" data-pts="[[0,0],[2,0],[-2,0]]" data-x="-3.2,3.2" data-y="-4,4" data-h="240" data-aria="Графік, симетричний відносно початку координат, з нулями"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>доводити <b>симетрію</b> відносно осі $y$ і відносно початку координат</li>
+                <li>використовувати <b>асимптоти</b> й поведінку функції на межах області визначення</li>
+                <li>складати рівняння <b>дотичних</b> і <b>нормалей</b>, зокрема дотичних у точках перегину</li>
+                <li>цілеспрямовано досліджувати функції <b>в прикладних задачах</b> і тлумачити результати</li>
+                <li>досліджувати функції з $\mathrm{e}^x$, $\ln x$ і $\sin x$, також із параметром, і <b>доводити</b> їхні властивості</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="-2" data-ph="b ="><p class="b-q-text">Пряма $y = kx + b$ має кутовий коефіцієнт 3 і проходить через точку $(1; 1)$. Чому дорівнює $b$?</p><div class="b-sol"><p>$1 = 3 + b \Rightarrow b = -2$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-tol="0.0001" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має пряма, перпендикулярна до прямої з кутовим коефіцієнтом 2?</p><div class="b-sol"><p>$-\tfrac12$, бо $k_1 \cdot k_2 = -1$</p></div></div>
+            <div class="b-q" data-ans="16" data-ph="Число"><p class="b-q-text">Чому дорівнює $(-2)^4$?</p><div class="b-sol"><p>16: парні степені «ковтають» мінус.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="f'(2) ="><p class="b-q-text">$f(x) = x^2$. Чому дорівнює $f'(2)$?</p><div class="b-sol"><p>$2 \cdot 2 = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ДЗЕРКАЛЬНІ ВІДОБРАЖЕННЯ</div>
+            <div class="b-text"><p>Побудуйте за допомогою цифрового інструмента графіки $x^2$, $x^3$, $x^4$, $x^5$ і $x^4 - 3x^2 + 1$, $x^3 - 4x$, $x^3 + x^2$.</p>
+                <ul><li>Які графіки симетричні відносно осі $y$, які — відносно початку координат, а які взагалі не симетричні?</li><li>Що спільного це має з показниками степенів?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ВЕЛОПОХІД</div>
+            <div class="b-text"><p>Профіль висоти маршруту — $h(x) = -0{,}2x^3 + 3x^2 + 200$ (висота в м, $x$ у км, $0 \le x \le 15$).</p>
+                <ul><li>Де найвища точка? Де підйом найкрутіший?</li><li>Яка це крутизна у відсотках?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ТРАМПЛІН</div>
+            <div class="b-text"><p>Лижний трамплін закінчується в точці $P$ профілю. Там стрибун спочатку летить далі по прямій.</p>
+                <ul><li>У якому напрямку він відлітає? Яка математична пряма це описує?</li><li>Яка пряма перпендикулярна до траси?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Симетрія і поведінка на межах" data-toc-k="1" data-toc-short="1 Симетрія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Симетрія і поведінка на межах</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^4 - 3x^2 + 1$ дає для $x = 2$ і $x = -2$ те саме значення 5. Для $g(x) = x^3 - 4x$ маємо $g(1) = -3$, але $g(-1) = 3$.</p></div></div>
+            <div class="b-text"><p>У $f$ є лише <b>парні</b> степені, тож знак $x$ не відіграє ролі: графік симетричний відносно осі $y$.
+                У $g$ є лише <b>непарні</b> степені, тож зміна знака $x$ змінює знак значення функції: графік симетричний відносно початку координат.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · СИМЕТРІЯ І ПОВЕДІНКА НА МЕЖАХ</div>
+                <div class="b-text">
+                    <p><b>Симетрія відносно осі $y$</b> (парна функція): $f(-x) = f(x)$ для всіх $x$. <b>Симетрія відносно початку координат</b> (непарна функція): $f(-x) = -f(x)$ для всіх $x$.</p>
+                    <p>Цілі раціональні функції лише з парними показниками (зокрема $x^0$) симетричні відносно осі $y$, лише з непарними — відносно початку координат.</p>
+                    <p><b>Поведінка на межах</b> (розділ 2.1): $x \to \pm\infty$ і наближення до точок, де функція не визначена. Горизонтальні й вертикальні асимптоти мають бути на кожному ескізі.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Економимо роботу:</b> для симетричних графіків досить дослідити одну половину. Точка максимуму в $x = 2$ за симетрії відносно осі $y$ означає другу в $x = -2$.</p>
+            <p class="b-note"><b>Змішані показники:</b> у $x^3 + x^2$ є парні й непарні показники — жодної з двох симетрій.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ДОВОДИМО СИМЕТРІЮ</div>
+            <div class="b-text"><p>Доведи: графік $g(x) = x^3 - 4x$ симетричний відносно початку координат.</p></div>
+            <div class="b-sol"><p>$g(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -(x^3 - 4x) = -g(x)$. ✓</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ДРОБОВО-РАЦІОНАЛЬНА ФУНКЦІЯ</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = \dfrac{2x^2}{x^2 - 4}$ на симетрію й асимптоти.</p></div>
+            <div class="b-sol"><p>$f(-x) = f(x)$: симетрія відносно осі $y$. Знаменник дорівнює 0 при $x = \pm 2$, чисельник там дорівнює 8: вертикальні асимптоти $x = \pm 2$. Степені рівні: горизонтальна асимптота $y = 2$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · ФУНКЦІЯ З ПРИКЛАДУ 2</div>
+        <div data-widget="graph" data-fns='["2*x^2/(x^2-4)"]' data-labels='["f"]' data-lat="[5]" data-hl="2" data-x="-7,7" data-y="-6,8" data-h="280" data-aria="Дробово-раціональна функція з двома вертикальними й однією горизонтальною асимптотою"></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Визнач без обчислень: а) $x^6 - 2x^2$ &nbsp; б) $3x^5 + x$ &nbsp; в) $x^3 + 1$ &nbsp; г) $\cos x$</p></div>
+            <div class="b-sol"><p>а) симетрія відносно осі $y$ &nbsp; б) симетрія відносно початку координат &nbsp; в) симетрії немає (1 — це $x^0$, парний показник) &nbsp; г) симетрія відносно осі $y$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Доведи обчисленням, що графік $f(x) = x^4 - 3x^2 + 1$ симетричний відносно осі $y$. Без подальших обчислень укажи другу точку мінімуму, якщо одна з них лежить у $x \approx 1{,}22$.</p></div>
+            <div class="b-sol"><p>$f(-x) = x^4 - 3x^2 + 1 = f(x)$. Друга точка мінімуму — у $x \approx -1{,}22$ з тим самим значенням $y$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Покажи: якщо графік $f$ симетричний відносно початку координат і $f$ визначена в точці 0, то $f(0) = 0$.</p></div>
+            <div class="b-sol"><p>$f(-0) = -f(0)$, тобто $f(0) = -f(0)$, а отже, $f(0) = 0$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Графік $f(x) = x^5 - 2x^3$ …</p>
+            <div class="b-mc"><button>симетричний відносно осі $y$</button><button>симетричний відносно початку координат</button><button>не симетричний</button></div>
+            <div class="b-sol"><p>Лише непарні показники.</p></div></div>
+        <div class="b-q" data-ans="-7" data-ph="f(-2) ="><p class="b-q-text">Графік $f$ симетричний відносно початку координат, $f(2) = 7$. Чому дорівнює $f(-2)$?</p><div class="b-sol"><p>$-7$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Дотичні й нормалі" data-toc-k="2" data-toc-short="2 Дотичні">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Дотичні й нормалі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Дотична до графіка $f(x) = x^2$ у точці $P(1; 1)$ має кутовий коефіцієнт $f'(1) = 2$. Яке її рівняння?</p></div></div>
+            <div class="b-text"><p>Шукаємо пряму $t(x) = kx + b$ з $k = 2$, що проходить через $(1; 1)$: $1 = 2 \cdot 1 + b$, отже, $b = -1$ і $t(x) = 2x - 1$.
+                <b>Нормаль</b> перпендикулярна до дотичної в точці $P$. Її кутовий коефіцієнт дорівнює $-\tfrac12$, рівняння — $n(x) = -\tfrac12 x + \tfrac32$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДОТИЧНА І НОРМАЛЬ</div>
+                <div class="b-text">
+                    <p><b>Дотична</b> в точці $P(x_0; f(x_0))$: $$t(x) = f'(x_0) \cdot (x - x_0) + f(x_0)$$</p>
+                    <p><b>Нормаль</b> (для $f'(x_0) \neq 0$): кутовий коефіцієнт $k_n = -\dfrac{1}{f'(x_0)}$, теж проходить через $P$. Якщо $f'(x_0) = 0$, нормаль — вертикальна пряма $x = x_0$.</p>
+                    <p>Особливо важлива <b>дотична в точці перегину</b> (нім. Wendetangente): у цій точці графік переходить з одного боку дотичної на інший.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Перпендикулярність:</b> дві прямі перпендикулярні, якщо $k_1 \cdot k_2 = -1$.</p>
+            <p class="b-note"><b>Фізика:</b> нормаль показує напрямок сили, з якою гладка траса тисне на тіло.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДОТИЧНА І НОРМАЛЬ</div>
+        <p class="b-help" style="margin:0 0 12px">Потягни точку дотику. Блакитна: дотична, фіолетовий пунктир: нормаль. Обидві осі мають однаковий масштаб, щоб «перпендикулярно» й виглядало перпендикулярно. Кутові коефіцієнти віджет позначає $m_t$ і $m_n$, як у німецьких підручниках.</p>
+        <div data-widget="tangente"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ДОТИЧНА І НОРМАЛЬ</div>
+            <div class="b-text"><p>Склади рівняння дотичної й нормалі до графіка $f(x) = x^3 - 2x$ у точці з $x_0 = 1$.</p></div>
+            <div class="b-sol"><p>$f(1) = -1$, $f'(x) = 3x^2 - 2$, $f'(1) = 1$. Дотична: $t(x) = 1 \cdot (x - 1) - 1 = x - 2$. Нормаль: кутовий коефіцієнт $-1$, $n(x) = -x$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ДОТИЧНА В ТОЧЦІ ПЕРЕГИНУ</div>
+            <div class="b-text"><p>Склади рівняння дотичної в точці перегину графіка $f(x) = x^3 - 3x^2 + 2$.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 6 = 0$ при $x = 1$, $W(1; 0)$. $f'(1) = 3 - 6 = -3$. <span class="b-res">$t(x) = -3x + 3$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="4">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Склади рівняння дотичної до графіка $f(x) = \tfrac12 x^2$ у точці з $x_0 = 2$.</p></div>
+            <div class="b-sol"><p>$f(2) = 2$, $f'(2) = 2$: $t(x) = 2(x - 2) + 2 = 2x - 2$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Склади рівняння дотичної й нормалі до графіка $f(x) = \sqrt{x}$ у точці $(4; 2)$.</p></div>
+            <div class="b-sol"><p>$f'(4) = \tfrac14$: $t(x) = \tfrac14 x + 1$. Нормаль: кутовий коефіцієнт $-4$, $n(x) = -4x + 18$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>У якій точці графік $f(x) = x^2 - 3x$ має дотичну, паралельну прямій $y = x + 5$?</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 3 = 1 \Rightarrow x = 2$, точка $(2; -2)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Склади рівняння дотичної до графіка $f(x) = \mathrm{e}^x$ у точці $(0; 1)$ і знайди її нуль.</p></div>
+            <div class="b-sol"><p>$t(x) = x + 1$, нуль $x = -1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>З точки $Q(0; -1)$ проводять дотичні до параболи $f(x) = x^2$. Знайди точки дотику й рівняння дотичних.</p></div>
+            <div class="b-hint"><p>Дотична в невідомій точці $(u; u^2)$: $t(x) = 2u(x - u) + u^2$. Вона має проходити через $Q$.</p></div>
+            <div class="b-sol"><p>$t(0) = -2u^2 + u^2 = -u^2 = -1 \Rightarrow u = \pm 1$. Точки дотику $(1; 1)$ і $(-1; 1)$, дотичні $t(x) = 2x - 1$ і $t(x) = -2x - 1$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-4" data-ph="b ="><p class="b-q-text">Дотична до графіка $f(x) = x^2$ у точці $x_0 = 2$ — це $t(x) = 4x + b$. Чому дорівнює $b$?</p><div class="b-sol"><p>$4 = 8 + b \Rightarrow b = -4$</p></div></div>
+        <div class="b-q" data-ans="-0,25" data-tol="0.0001" data-ph="k ="><p class="b-q-text">Дотична в точці $P$ має кутовий коефіцієнт 4. Який кутовий коефіцієнт має нормаль?</p><div class="b-sol"><p>$-\tfrac14$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Функції в прикладних задачах" data-toc-k="3" data-toc-short="3 Застосування">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Дослідження функцій у прикладних задачах</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Велопохід має профіль висоти $h(x) = -0{,}2x^3 + 3x^2 + 200$. Питають не про «всі властивості», а про таке: де найвища точка? Де підйом найкрутіший?</p></div></div>
+            <div class="b-text"><p>Найвища точка: $h'(x) = -0{,}6x^2 + 6x = -0{,}6x(x - 10) = 0$ при $x = 0$ і $x = 10$. Разом зі значеннями на кінцях $h(0) = 200$, $h(10) = 300$, $h(15) = 200$:
+                вершина — через 10 км, на висоті 300 м. Найкрутіший підйом: точка перегину, де $h''(x) = -1{,}2x + 6 = 0$, тобто через 5 км, з $h'(5) = 15$ м на км — це 1,5 % ухилу.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДОСЛІДЖУЄМО З МЕТОЮ</div>
+                <div class="b-text">
+                    <p><b>1. Перекласти:</b> яка властивість функції відповідає на запитання? Найбільше значення → екстремум (зокрема на кінці проміжку). Найшвидше зростання → точка перегину. З часом → границя.</p>
+                    <p><b>2. Обчислити:</b> лише те, що потрібно, з цифровими засобами чи без них.</p>
+                    <p><b>3. Витлумачити й перевірити:</b> відповідь у контексті задачі з одиницею вимірювання. Чи правдоподібний результат? Чи діє модель на всьому проміжку?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Одиниці:</b> похідна має одиницю «одиниця $y$ на одиницю $x$», тут метри на кілометр. 10 м на км — це 1 % ухилу.</p>
+            <p class="b-note"><b>Область визначення:</b> у прикладних задачах вона майже завжди обмежена, і розв’язком може бути кінець проміжку.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · ПРОФІЛЬ ВИСОТИ ВЕЛОПОХОДУ</div>
+        <div data-widget="graph" data-fns='["-0.2*x^3+3*x^2+200"]' data-labels='["h"]' data-lat="[12.5]" data-pts="[[10,300],[5,250]]" data-x="-0.5,16" data-y="150,330" data-xl="км" data-yl="м" data-h="260" data-aria="Профіль висоти з вершиною й найкрутішим підйомом"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ФОНТАН</div>
+            <div class="b-text"><p>Струмінь води має форму $y = -0{,}5x^2 + 2x + 1$ (м). На яку висоту він піднімається? Під яким кутом він падає на рівні $y = 0$?</p></div>
+            <div class="b-sol"><p>$y' = -x + 2 = 0$ при $x = 2$: висота $3$ м. Падіння: $-0{,}5x^2 + 2x + 1 = 0 \Rightarrow x = 2 + \sqrt6 \approx 4{,}45$, $y'(4{,}45) \approx -2{,}45$.
+                Кут до горизонталі $\arctan 2{,}45 \approx 67{,}8°$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ВОДА В БАСЕЙНІ</div>
+            <div class="b-text"><p>Швидкість притоку води в басейн $r(t) = -t^2 + 6t$ (м³/год, $0 \le t \le 6$). Коли приток найбільший? Що означає $r(t) > 0$?</p></div>
+            <div class="b-sol"><p>$r'(t) = -2t + 6 = 0$ при $t = 3$: найбільший приток 9 м³/год. Поки $r(t) > 0$, кількість води зростає. Скільки води притече загалом, з’ясує інтегральне числення в 13 класі.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="9">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>М’яч кидають, його висота $h(t) = -5t^2 + 10t + 1{,}5$ (м, с). Коли він найвище і на якій висоті? Яка його швидкість через 0,5 с?</p></div>
+            <div class="b-sol"><p>$h'(t) = -10t + 10 = 0$ при $t = 1$, $h(1) = 6{,}5$ м. $h'(0{,}5) = 5$ м/с угору.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Кількість відвідувачів парку розваг між 9:00 і 19:00 описує функція $B(t) = -2t^3 + 30t^2$ ($t$ — години після 9:00, $0 \le t \le 10$). Коли відвідувачів найбільше? Коли вони прибувають найшвидше?</p></div>
+            <div class="b-sol"><p>$B'(t) = -6t^2 + 60t = -6t(t - 10)$: найбільше значення на кінці $t = 10$ (19:00), $B = 1000$. $B''(t) = -12t + 60 = 0$ при $t = 5$: о 14:00 з $B'(5) = 150$ осіб за годину.
+                Критика: о 19:00 навряд чи в парку найбільше людей. Модель радше рахує загальну кількість входів.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Доведи до кінця дослідження «Велопохід»: яка крутизна на 2-му км? Де маршрут іде вниз і яка крутизна наприкінці, на 15-му км?</p></div>
+            <div class="b-sol"><p>$h'(2) = 9{,}6$ м/км (0,96 %). Униз — після 10-го км. $h'(15) = -0{,}6 \cdot 225 + 90 = -45$ м/км, тобто 4,5 % спуску.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Витрати підприємства $K(x) = x^3 - 6x^2 + 15x + 10$ (у тисячах €, $x$ у тисячах штук). Де витрати зростають найповільніше? Що це означає з економічного погляду?</p></div>
+            <div class="b-sol"><p>$K'(x) = 3x^2 - 12x + 15$, мінімум там, де $K''(x) = 6x - 12 = 0$, тобто $x = 2$: $K'(2) = 3$. За 2000 штук кожна наступна штука коштує найменше додатково (граничні витрати мінімальні). Далі виробництво дорожчає, наприклад через понаднормову роботу.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="6,5" data-tol="0.0001" data-ph="Метри"><p class="b-q-text">$h(t) = -5t^2 + 10t + 1{,}5$. Найбільша висота в метрах?</p><div class="b-sol"><p>$h(1) = 6{,}5$</p></div></div>
+        <div class="b-q" data-ans="5" data-ph="км"><p class="b-q-text">На якому кілометрі маршрут $h(x) = -0{,}2x^3 + 3x^2 + 200$ піднімається найкрутіше?</p><div class="b-sol"><p>$h''(x) = 0$ при $x = 5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Функції з e, ln і sin" data-toc-k="4" data-toc-short="4 e, ln, sin">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 4</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">4</span>Дослідження функцій з e, ln і sin</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>За правилами для добутку й складеної функції ти тепер можеш диференціювати й такі функції, як $(2 - x)\,\mathrm{e}^x$, $\ln(x^2 + 1)$ чи $x + 2\sin x$.
+                Порядок дій той самий, що й для цілих раціональних функцій. Нове — поведінка на межах: що зростає швидше, $x^n$ чи $\mathrm{e}^x$? І де взагалі визначений $\ln$?</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · НА ЩО ЗВАЖАТИ З e, ln І sin</div>
+                <div class="b-text">
+                    <p><b>Область визначення:</b> $\ln(v(x))$ — лише для $v(x) > 0$.</p>
+                    <p><b>Поведінка на межах:</b> $\mathrm{e}^x$ зростає швидше за будь-який степінь $x$. Тому $x^n \mathrm{e}^{-x} \to 0$ за $x \to \infty$, а $\mathrm{e}^x \to 0$ за $x \to -\infty$ дає горизонтальну асимптоту $y = 0$.</p>
+                    <p><b>Нулі $f$, $f'$, $f''$:</b> винеси множник $\mathrm{e}^{\ldots}$, він ніколи не дорівнює 0. Для синуса й косинуса розв’язків нескінченно багато: їх шукають на заданому проміжку.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>З цифровими засобами:</b> похідні вищих порядків довгих виразів отримуй за допомогою CAS. Рішення, що саме треба досліджувати і що означають результати, залишається за тобою.</p>
+            <p class="b-note"><b>Без схеми:</b> навчальна програма прямо вимагає не шаблонного повного дослідження функції, а тих властивостей, про які запитують, і їх обґрунтування.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · ФУНКЦІЯ З ПРИКЛАДУ 7</div>
+        <p class="b-help" style="margin:0 0 12px">Золотий: $f(x) = (2 - x)\,\mathrm{e}^x$ з точкою максимуму $(1; \mathrm{e})$ і точкою перегину $(0; 2)$. Блакитний: дотична в точці перегину $y = x + 2$. За $x \to -\infty$ графік притискається до осі $x$.</p>
+        <div data-widget="graph" data-fns='["(2-x)*exp(x)","x+2"]' data-labels='["f","Wendetangente"]' data-lat="[-3.5,0.6]" data-pts="[[1,2.718],[0,2],[2,0]]" data-x="-6,3" data-y="-3,4" data-h="280" data-aria="Графік функції (2 мінус x), помножене на e в степені x, з точкою максимуму, точкою перегину й дотичною в точці перегину"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 7 · ДОБУТОК З eˣ</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = (2 - x)\,\mathrm{e}^x$: нуль, поведінка на межах, точки екстремуму й перегину, дотична в точці перегину.</p></div>
+            <div class="b-sol"><p>Нуль у точці $x = 2$. За $x \to -\infty$ маємо $f(x) \to 0$ (асимптота $y = 0$), за $x \to \infty$ — $f(x) \to -\infty$.</p>
+                <p>$f'(x) = (1 - x)\,\mathrm{e}^x$: точка максимуму $(1; \mathrm{e})$. $f''(x) = -x\,\mathrm{e}^x$ змінює знак у точці 0: точка перегину $(0; 2)$, $f'(0) = 1$,
+                    <span class="b-res">дотична в точці перегину $y = x + 2$.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 8 · ЛОГАРИФМІЧНА ФУНКЦІЯ</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = \ln(x^2 + 1)$ на симетрію, екстремуми й точки перегину.</p></div>
+            <div class="b-sol"><p>$x^2 + 1 > 0$, отже, $D(f) = \mathbb{R}$. $f(-x) = f(x)$: графік симетричний відносно осі $y$. $f'(x) = \dfrac{2x}{x^2 + 1}$: точка мінімуму $(0; 0)$.</p>
+                <p>За правилами для добутку й складеної функції для $2x \cdot (x^2 + 1)^{-1}$: $f''(x) = \dfrac{2(1 - x^2)}{(x^2 + 1)^2}$. <span class="b-res">Точки перегину $(\pm 1;\ \ln 2) \approx (\pm 1;\ 0{,}693)$.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="13">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Досліди функцію $f(x) = x\,\mathrm{e}^{-x}$: нуль, поведінка за $x \to \pm\infty$, точка максимуму, точка перегину.</p></div>
+            <div class="b-sol"><p>Нуль 0. За $x \to \infty$: $f(x) \to 0$, за $x \to -\infty$: $f(x) \to -\infty$. $f'(x) = (1 - x)\,\mathrm{e}^{-x}$: точка максимуму $\left(1;\ \tfrac1{\mathrm{e}}\right)$.
+                $f''(x) = (x - 2)\,\mathrm{e}^{-x}$: точка перегину $\left(2;\ \tfrac{2}{\mathrm{e}^2}\right) \approx (2;\ 0{,}271)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Знайди точки екстремуму й перегину функції $f(x) = x + 2\sin x$ на проміжку $(0;\, 2\pi)$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 1 + 2\cos x = 0 \iff \cos x = -\tfrac12$: $x = \tfrac{2\pi}{3}$ і $x = \tfrac{4\pi}{3}$. $f''(x) = -2\sin x$:
+                точка максимуму $\left(\tfrac{2\pi}{3};\ \tfrac{2\pi}{3} + \sqrt3\right) \approx (2{,}09;\ 3{,}83)$, точка мінімуму $\left(\tfrac{4\pi}{3};\ \tfrac{4\pi}{3} - \sqrt3\right) \approx (4{,}19;\ 2{,}46)$, точка перегину $(\pi; \pi)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Покажи, що $f(x) = x^2 \mathrm{e}^{-x}$ має рівно дві точки перегину, і знайди їх. Скористайся тим, що $f''(x) = (x^2 - 4x + 2)\,\mathrm{e}^{-x}$ (CAS або двічі правило для добутку).</p></div>
+            <div class="b-sol"><p>$x^2 - 4x + 2 = 0 \iff x = 2 \pm \sqrt2$. Обидва нулі прості, $f''$ змінює в них знак: абсциси точок перегину $x \approx 0{,}586$ і $x \approx 3{,}414$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Збут нового продукту описує функція $A(t) = 50t \cdot \mathrm{e}^{-0{,}1t}$ (штук на тиждень, $t$ у тижнях). Коли продають найбільше? Коли збут найшвидше зменшується?</p></div>
+            <div class="b-sol"><p>$A'(t) = 50\,\mathrm{e}^{-0{,}1t}(1 - 0{,}1t) = 0$ за $t = 10$: найбільше $A(10) = 500\,\mathrm{e}^{-1} \approx 184$ штуки на тиждень.
+                $A''(t) = 0{,}5\,\mathrm{e}^{-0{,}1t}(t - 20)$: точка перегину $t = 20$, там $A'(20) = -50\,\mathrm{e}^{-2} \approx -6{,}8$. <span class="b-res">На 20-му тижні збут зменшується найшвидше — приблизно на 7 штук за тиждень.</span></p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Для кожного $k > 0$ задано $f_k(x) = x\,\mathrm{e}^{-kx}$. Знайди точку максимуму залежно від $k$ і покажи: усі точки максимуму лежать на прямій, що проходить через початок координат.</p></div>
+            <div class="b-sol"><p>$f_k'(x) = (1 - kx)\,\mathrm{e}^{-kx} = 0 \iff x = \tfrac1k$, знак змінюється з $+$ на $-$: точка максимуму $\left(\tfrac1k;\ \tfrac{1}{k\mathrm{e}}\right)$.</p>
+                <p>За $x = \tfrac1k$ маємо $y = \tfrac{x}{\mathrm{e}}$: <span class="b-res">усі точки максимуму лежать на прямій $y = \tfrac1{\mathrm{e}}\,x$.</span></p></div>
+        </div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Яка абсциса точки перегину графіка $f(x) = x\,\mathrm{e}^{-x}$?</p><div class="b-sol"><p>$f''(x) = (x - 2)\,\mathrm{e}^{-x}$</p></div></div>
+        <div class="b-q" data-ans="2,718" data-tol="0.001" data-ph="y ="><p class="b-q-text">Яка ордината точки максимуму графіка $f(x) = (2 - x)\,\mathrm{e}^x$ (з точністю до тисячних)?</p><div class="b-sol"><p>$f(1) = \mathrm{e} \approx 2{,}718$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f'(1) ="><p class="b-q-text">$f(x) = \ln(x^2 + 1)$. Чому дорівнює $f'(1)$?</p><div class="b-sol"><p>$\tfrac{2 \cdot 1}{1 + 1} = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="18">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Досліди функцію $f(x) = x^3 - 4x$ на симетрію, нулі, точки екстремуму й перегину та накресли ескіз графіка.</p></div>
+            <div class="b-sol"><p>Симетрія відносно початку координат. Нулі $0$, $\pm 2$. $f'(x) = 3x^2 - 4 = 0 \Rightarrow x = \pm\tfrac{2}{\sqrt3} \approx \pm 1{,}15$: $H(-1{,}15; 3{,}08)$, $T(1{,}15; -3{,}08)$. $W(0; 0)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Склади рівняння дотичної в точці перегину графіка $f(x) = x^3 - 4x$. Під яким кутом графік перетинає вісь $x$ у початку координат?</p></div>
+            <div class="b-sol"><p>$t(x) = -4x$. Кут: $\arctan 4 \approx 76°$ до осі $x$ (відкладений униз).</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок із розділом 2.1:</b> накресли ескіз графіка $f(x) = \dfrac{2x^2}{x^2 - 4}$ з усіма асимптотами. Де графік має точку екстремуму?</p></div>
+            <div class="b-sol"><p>Із симетрії й ходу графіка: точка максимуму $H(0; 0)$ між полюсами (значення там $\le 0$). Обчисленням це підтверджують у 13 класі за правилом для частки.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Покажи: дотичні до графіка $f(x) = x^2$ у точках $(a; a^2)$ і $\left(-\tfrac{1}{4a}; \tfrac{1}{16a^2}\right)$ перпендикулярні.</p></div>
+            <div class="b-sol"><p>Кутові коефіцієнти $2a$ і $2 \cdot \left(-\tfrac{1}{4a}\right) = -\tfrac{1}{2a}$. Добуток $-1$. ✓</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Звідки походить асимптота" data-toc-k="Е" data-toc-short="Асимптота">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">СЛОВО З АНТИЧНОСТІ</span></div>
+    <h2>Звідки походить асимптота</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Близько 200 року до н. е. Аполлоній Перзький написав вісім книг про конічні перерізи — криві, що утворюються, коли конус перетинають площиною:
+                коло, еліпс, парабола, гіпербола. Назви «еліпс», «парабола» й «гіпербола» походять від нього.</p>
+            <p>У другій книзі він досліджує дві прямі, до яких вітки гіперболи наближаються дедалі ближче, ніколи їх не досягаючи. Він назвав їх
+                <i>asymptotos</i> — «ті, що не збігаються». Графік $\tfrac1x$ — саме така гіпербола, її асимптоти — обидві осі координат.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Аполлоній Перзький: «Конічні перерізи» (Konika), книга II.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>СИМЕТРІЯ</h4><p>$f(-x) = f(x)$: відносно осі $y$ · $f(-x) = -f(x)$: відносно початку координат.</p></div>
+        <div><p>$x^4 - 3x^2 + 1$ · $x^3 - 4x$</p></div></div>
+    <div class="b-rueck"><div><h4>ДОТИЧНА</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>$x^2$ у точці 1: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>НОРМАЛЬ</h4><p>Кутовий коефіцієнт $-\dfrac{1}{f'(x_0)}$, через ту саму точку.</p></div>
+        <div><p>$x^2$ у точці 1: $n(x) = -\tfrac12 x + \tfrac32$</p></div></div>
+    <div class="b-rueck"><div><h4>e, ln І sin</h4><p>Перевір область визначення, винось $\mathrm{e}^{\ldots}$; $\mathrm{e}^x$ зростає швидше за будь-який степінь.</p></div>
+        <div><p>$(2 - x)\,\mathrm{e}^x$: точка максимуму $(1; \mathrm{e})$, дотична в точці перегину $y = x + 2$</p></div></div>
+    <div class="b-rueck"><div><h4>У ПРИКЛАДНИХ ЗАДАЧАХ</h4><p>Перекласти запитання, цілеспрямовано обчислити, витлумачити з одиницею, перевірити модель.</p></div>
+        <div><p>Велопохід: вершина на 10-му км, найкрутіший підйом на 5-му км</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1</div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Графік $f(x) = 2x^4 - x^2 + 5$ …</p>
+                <div class="b-mc"><button>симетричний відносно осі $y$</button><button>симетричний відносно початку координат</button><button>не симетричний</button></div>
+                <div class="b-sol"><p>Лише парні показники.</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="b ="><p class="b-q-text">Дотична до графіка $f(x) = x^2$ у точці $(1; 1)$: $t(x) = 2x + b$. Чому дорівнює $b$?</p><div class="b-sol"><p>$1 = 2 + b$</p></div></div>
+            <div class="b-q" data-ans="-0,5" data-tol="0.0001" data-ph="k ="><p class="b-q-text">Який кутовий коефіцієнт має нормаль до графіка $f(x) = x^2$ у точці $(1; 1)$?</p><div class="b-sol"><p>$-\tfrac12$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2</div>
+            <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">Дотична в точці перегину графіка $f(x) = x^3 - 3x^2 + 2$: $t(x) = -3x + b$. Чому дорівнює $b$?</p><div class="b-sol"><p>$W(1; 0)$: $0 = -3 + b$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Де графік $f(x) = x^2 - 3x$ має дотичну з кутовим коефіцієнтом 1?</p><div class="b-sol"><p>$2x - 3 = 1$</p></div></div>
+            <div class="b-q" data-ans="300" data-ph="Метри"><p class="b-q-text">На якій висоті лежить вершина маршруту $h(x) = -0{,}2x^3 + 3x^2 + 200$ на проміжку $0 \le x \le 15$?</p><div class="b-sol"><p>$h(10) = 300$ м</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОСЛІДЖЕННЯ ФУНКЦІЇ II</span><span class="b-lab-what">Симетрія, дотичні, застосування</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-uebung-differenzial.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВПРАВИ З ДИФЕРЕНЦІАЛЬНОГО ЧИСЛЕННЯ</span><span class="b-lab-what">Змішані вправи</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 12 клас, поглиблений курс · тематичний блок 2 за саксонською навчальною програмою Berufliches Gymnasium з математики (2026).</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>
