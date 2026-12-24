@@ -19,6 +19,8 @@ window.BuchUK && BuchUK.add('lgs', {
         // geraden (Lösung = розв’язок; 'Beispiel' is an engine word)
         'eine Lösung': 'один розв’язок', 'keine Lösung': 'розв’язків немає', 'unendlich viele': 'безліч розв’язків',
         // book uk-13 mathe11-uk:
+        // matrizen, pagerank ('10 Schritte' as in gy11lk.js, which this book does not load)
+        'mit $r =$': 'з $r =$', 'Neue Matrizen': 'Нові матриці', 'Wähle eine Rechnung.': 'Вибери дію.', '1 Schritt': '1 крок', '10 Schritte': '10 кроків',
         // book uk-15 mathe13-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
@@ -43,6 +45,11 @@ window.BuchUK && BuchUK.add('lgs', {
         ['<b>Unendlich viele Lösungen</b>: Beide Gleichungen beschreiben dieselbe Gerade.', '<b>Безліч розв’язків</b>: обидва рівняння задають ту саму пряму.'],
         ['<b>Keine Lösung</b>: Die Geraden sind parallel und verschieden.', '<b>Розв’язків немає</b>: прямі паралельні й різні.'],
         // book uk-13 mathe11-uk:
+        // matrizen, pagerank (the aria-label of an SVG only matches as a phrase; Format = розмір m × n)
+        ['Gleiche Stellen werden addiert.', 'Додаються елементи, що стоять на однакових місцях.'], ['Gleiche Stellen werden subtrahiert.', 'Віднімаються елементи, що стоять на однакових місцях.'],
+        ['Jeder Eintrag wird mit $r$ multipliziert.', 'Кожен елемент множиться на $r$.'],
+        ['Aus Zeilen werden Spalten: aus einer $2 \\times 3$- wird eine $3 \\times 2$-Matrix.', 'Рядки стають стовпцями: з матриці розміру $2 \\times 3$ виходить матриця розміру $3 \\times 2$.'],
+        ['Summe: $', 'Сума: $'], ['Vier Webseiten und ihre Links', 'Чотири вебсторінки та їхні посилання'],
         // book uk-15 mathe13-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
@@ -64,6 +71,8 @@ window.BuchUK && BuchUK.add('lgs', {
         // uk0: the helpers of the module (outside every widget; check.mjs lgs/*)
         // book uk-10 mathegy8-uk:
         // book uk-13 mathe11-uk:
+        // pagerank: "Schritt 3:" above the vector
+        [/Schritt (\d+):/g, 'Крок $1:'],
         // book uk-15 mathe13-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
