@@ -16,12 +16,18 @@ window.BuchUK && BuchUK.add('bgy13lk', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
         // book uk-17 mathe13lk-uk:
+        // module helpers LEO (leontief) and UEB (uebergang): the three sectors, the stages of the beetle, the three providers
+        'Landwirtschaft': 'Сільське господарство', 'Industrie': 'Промисловість', 'Dienstleistung': 'Послуги',
+        'Eier': 'Яйця', 'Larven': 'Личинки', 'Käfer': 'Жуки', 'Anbieter A': 'Оператор A', 'Anbieter B': 'Оператор B', 'Anbieter C': 'Оператор C',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
         // book uk-17 mathe13lk-uk:
+        // the cover of the start page (titelbildbgy13lk)
+        ['Titelbild: Trapeze unter einer Kurve, eine Glockenkurve mit rotem Ablehnungsbereich, ein Kreislauf Ei, Larve, Käfer',
+            'Обкладинка: трапеції під кривою, дзвоноподібна крива з червоною критичною областю, цикл яйце — личинка — жук'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
