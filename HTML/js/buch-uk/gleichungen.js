@@ -31,6 +31,8 @@ window.BuchUK && BuchUK.add('gleichungen', {
         // koerper (Kegel = конус; the areas S_біч, S_повн of the Ukrainian school instead of the German M, O, as the chapter text)
         'Zylinder': 'Циліндр', 'Kegel': 'Конус', 'Kugel': 'Куля', 'Radius $r$ in cm': 'Радіус $r$, см', 'Höhe $h$ in cm': 'Висота $h$, см',
         // book uk-13 mathe11-uk:
+        // binom, koerper ('Körper' as in os6/geometrie, which this book does not load)
+        'Länge $a$': 'Довжина $a$', 'Länge $b$': 'Довжина $b$', 'Körper': 'Тіло',
         // book uk-18 mathefos11-uk:
     },
     phrase: [
@@ -73,6 +75,9 @@ window.BuchUK && BuchUK.add('gleichungen', {
         ['Mantellinie $s = \\sqrt{r^2 + h^2} \\approx ', 'Твірна $s = \\sqrt{r^2 + h^2} \\approx '], ['O = \\pi r^2 + \\pi r s \\approx ', 'S_\\text{повн} = \\pi r^2 + \\pi r s \\approx '],
         ['O = 4 \\pi r^2 \\approx ', 'S = 4 \\pi r^2 \\approx '],
         // book uk-13 mathe11-uk:
+        // binom (the aria-label of an SVG only matches as a phrase; formulas = формули скороченого множення)
+        ['Quadrat mit Seitenlänge a + b', 'Квадрат зі стороною a + b'], ['Der häufigste Fehler: ', 'Найпоширеніша помилка: '],
+        ['. Im Bild fehlen dann die beiden blauen Rechtecke, hier ', '. Тоді на рисунку бракує двох синіх прямокутників, тут '],
         // book uk-18 mathefos11-uk:
     ],
     rule: [
@@ -93,6 +98,9 @@ window.BuchUK && BuchUK.add('gleichungen', {
         [/\$ ist <b class="ug-no">falsch<\/b>: Die Zahl gehört nicht dazu\./g, () => '$ — <b class="ug-no">неправильно</b>: це число до неї не належить.'],
         // book uk-11 mathegy9-uk:
         // book uk-13 mathe11-uk:
+        // koerper: the unit cm in its TeX formulas (\,\text{cm}, never a bare cm: SVG paths stay untouched); geometrie.js, which
+        // has the general unit rule of uk-5, is not loaded by this book
+        [/\\,\\text\{cm\}/g, () => '\\,\\text{см}'],
         // book uk-18 mathefos11-uk:
     ]
 });
