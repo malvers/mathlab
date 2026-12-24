@@ -16,6 +16,8 @@ window.BuchUK && BuchUK.add('analysis', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs analysis/*)
         // book uk-14 mathe12-uk:
+        // graph labels (data-labels of the hero graphs lb2-2, lb2-5; gy7 / gy11lk have 'Tangente' too, but those modules are not loaded here)
+        'Tangente': 'Дотична', 'Wendetangente': 'Дотична в точці перегину',
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:

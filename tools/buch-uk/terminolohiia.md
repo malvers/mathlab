@@ -977,6 +977,11 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   глобальний (найбільше й найменше значення на проміжку), Randwerte = значення на кінцях проміжку; links- / rechtsgekrümmt = опуклий униз / угору,
   Links- / Rechtskurve = поворот ліворуч / праворуч (Fahrrad-Regel = правило велосипеда), Stelle extremer Steigung = місце екстремального кутового
   коефіцієнта; Achterbahn = американські гірки, Verkaufsschlager = хіт продажів.
+- **Graphs (lb2-5):** achsensymmetrisch / punktsymmetrisch = симетричний відносно осі $y$ / відносно початку координат (парна / непарна функція named once),
+  Randverhalten = поведінка на межах; lines $y = kx + b$ with placeholders «k =», «b =» (German $m$, $n$), slope of the normal $k_n$, perpendicular
+  $k_1 \cdot k_2 = -1$; the tangente widget keeps $m_t$, $m_n$ (said once in its help line); Normale = нормаль, Berührpunkt = точка дотику, Wendetangente =
+  дотична в точці перегину (German named once; graph label by a word in analysis.js); Grenzkosten = граничні витрати; Höhenprofil = профіль висоти,
+  Steigung / Gefälle in % = ухил / спуск у відсотках; axis labels km / m of the graph widget written км / м in data-xl / data-yl (wrap.py accepts it).
 
 ## uk-15 mathe13-uk
 
