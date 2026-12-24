@@ -13,8 +13,8 @@ const WX = ['clear-day', 'clear-night', 'partly-cloudy-day', 'partly-cloudy-nigh
     'partly-cloudy-day-snow', 'partly-cloudy-night-snow', 'thunderstorms-day-rain', 'thunderstorms-night-rain'];
 const ICONS = '../img/meteocons/';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', '../svp/svp-tokens.css', '../js/wetter-daten.js',
-    'fonts/orbitron-500.ttf', 'fonts/orbitron-700.ttf', 'icons/tab-icon.svg', 'icons/tab-icon-32.png', 'icons/app-192.png']
+    'fonts/orbitron-500.ttf', 'fonts/orbitron-700.ttf', 'icons/tab-icon-v2.svg', 'icons/tab-icon-32-v2.png', 'icons/app-192-v2.png']
     .concat(['sunrise', 'sunset', 'raindrop', 'uv-index'].map(n => ICONS + n + '.svg'),
         WX.map(n => ICONS + n + '.svg'), WX.map(n => ICONS + 'anim/' + n + '.svg'));
 
-fastOfflineWorker({ cache: 'docwetter-v2', prefix: 'docwetter-', shell: SHELL, timeout: 3000 });
+fastOfflineWorker({ cache: 'docwetter-v3', prefix: 'docwetter-', shell: SHELL, timeout: 3000 });

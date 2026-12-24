@@ -36,12 +36,12 @@ FILES = {
     # the app's own icon (a cloud in front of the sun, gold on navy), see wetter/icons/icon.svg
     'wetter/icons/icon.svg': 'icons/icon.svg',
     'wetter/icons/icon-maskable.svg': 'icons/icon-maskable.svg',
-    'wetter/icons/tab-icon.svg': 'icons/tab-icon.svg',        # the tab icon: symbol only, transparent
-    'wetter/icons/tab-icon-32.png': 'icons/tab-icon-32.png',  # its bitmap twin for browsers without SVG favicons
-    'wetter/icons/apple-touch-icon.png': 'icons/apple-touch-icon.png',
-    'wetter/icons/app-192.png': 'icons/app-192.png',
-    'wetter/icons/app-512.png': 'icons/app-512.png',
-    'wetter/icons/app-512-maskable.png': 'icons/app-512-maskable.png',
+    'wetter/icons/tab-icon-v2.svg': 'icons/tab-icon-v2.svg',  # the tab icon: symbol only, transparent
+    'wetter/icons/tab-icon-32-v2.png': 'icons/tab-icon-32-v2.png',  # its bitmap twin for browsers without SVG favicons
+    'wetter/icons/apple-touch-icon-v2.png': 'icons/apple-touch-icon-v2.png',
+    'wetter/icons/app-192-v2.png': 'icons/app-192-v2.png',
+    'wetter/icons/app-512-v2.png': 'icons/app-512-v2.png',
+    'wetter/icons/app-512-maskable-v2.png': 'icons/app-512-maskable-v2.png',
 }
 
 # the weather icons (Meteocons, MIT) - js/wetter-daten.js takes them from ../img/meteocons/ beside its own folder
