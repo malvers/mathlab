@@ -17,6 +17,9 @@ window.BuchUK && BuchUK.add('numerik', {
         // uk0: the helpers of the module (outside every widget; check.mjs numerik/*)
         // book uk-13 mathe11-uk:
         // book uk-15 mathe13-uk:
+        // flaeche (lb3-4): the method buttons and the slider, word for word as uk-21 has them in gy12.js (BGY 13 does not load gy12.js)
+        'Rechtecke links': 'Ліві прямокутники', 'Rechtecke Mitte': 'Середні прямокутники', 'Trapeze': 'Трапеції', 'Verfahren': 'Спосіб',
+        'Anzahl der Streifen $n$': 'Кількість смуг $n$',
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-20 mathegy11-uk:

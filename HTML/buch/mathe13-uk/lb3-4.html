@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 · Розділ 3.4 · Чисельне інтегрування та застосування | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Метод прямокутників і метод трапецій, змішані задачі. Розділ 3.4 інтерактивного підручника Математика · Berufliches Gymnasium 13: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 3.4 · ТЕМАТИЧНИЙ БЛОК 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 3.4 · ТЕМАТИЧНИЙ БЛОК 3 · ЖОВТЕНЬ · ЛИСТОПАД</p>
+            <h1>Чисельне інтегрування та застосування</h1>
+            <p class="b-hero-lead">Не кожна функція має первісну, яку можна записати формулою. А часто функції немає взагалі, є лише <b>результати вимірювань</b>: запис спідометра,
+                крива температури, покази лічильника. Тоді інтеграл обчислюють <b>наближено</b> — за допомогою прямокутників або трапецій. На завершення інтегрального числення
+                ти застосуєш усе це у фізиці, економіці й техніці.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">ПРОДОВЖЕННЯ ЧИСЕЛЬНИХ МЕТОДІВ З 11 КЛАСУ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(-(x^2))"]' data-labels='["e^(−x²)"]' data-lat="[1.3]" data-x="-2.5,2.5" data-y="-0.2,1.3" data-h="240" data-aria="Дзвоноподібна крива, первісну якої не можна записати формулою"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>наближено обчислювати інтеграли <b>методом прямокутників</b> і <b>методом трапецій</b>, зокрема й за допомогою цифрових засобів</li>
+                <li>оцінювати <b>точність</b> і межі застосування чисельних методів</li>
+                <li>обчислювати інтеграли за <b>результатами вимірювань</b></li>
+                <li>розв’язувати змішані задачі з фізики, економіки й техніки за допомогою інтегралів</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="Значення"><p class="b-q-text">Обчисли точно $\int_0^2 x^2\,\mathrm{d}x$.</p><div class="b-sol"><p>$\tfrac83 \approx 2{,}667$</p></div></div>
+            <div class="b-q" data-ans="7,5" data-tol="0.0001" data-ph="Площа"><p class="b-q-text">Площа трапеції з основами 2 і 3 та шириною 3?</p><div class="b-sol"><p>$\tfrac{2 + 3}{2} \cdot 3 = 7{,}5$</p></div></div>
+            <div class="b-q" data-ans="0,25" data-tol="0.0001" data-ph="f(0,5) ="><p class="b-q-text">$f(x) = x^2$. Чому дорівнює $f(0{,}5)$?</p><div class="b-sol"><p>$0{,}25$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ЗАПИС СПІДОМЕТРА</div>
+            <div class="b-text"><p>Автомобіль розганяється. Кожні 10 секунд записують його швидкість: 0, 8, 14, 17, 18 м/с.</p>
+                <ul><li>Нанесіть точки й сполучіть їх відрізками. Яку відстань проїхав автомобіль?</li><li>Ваша оцінка завелика чи замала?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ДЗВОНОПОДІБНА КРИВА</div>
+            <div class="b-text"><p>Функція $f(x) = \mathrm{e}^{-x^2}$ дуже важлива в статистиці. Її первісну не можна записати через відомі функції.</p>
+                <ul><li>Оцініть $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ за допомогою чотирьох прямокутників.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">РАХУНОК ЗА ЕЛЕКТРИКУ</div>
+            <div class="b-text"><p>Протягом дня прилад споживає різну потужність.</p>
+                <ul><li>До чого тут інтеграл, якщо йдеться про витрату енергії в кВт·год?</li><li>У яких одиницях вимірюється площа під графіком потужності?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Метод прямокутників і метод трапецій" data-toc-k="1" data-toc-short="1 Чисельно">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Метод прямокутників і метод трапецій</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У записі спідометра точки вимірювань сполучають відрізками. Під кожним відрізком утворюється трапеція:
+                $10 \cdot \left(\tfrac{0 + 8}{2} + \tfrac{8 + 14}{2} + \tfrac{14 + 17}{2} + \tfrac{17 + 18}{2}\right) = 10 \cdot 48 = 480$ м.</p></div></div>
+            <div class="b-text"><p>Так можна наближено обчислити будь-який інтеграл: проміжок $[a;\, b]$ ділять на $n$ смуг однакової ширини $h = \tfrac{b - a}{n}$ і замінюють
+                площу кожної смуги площею прямокутника або трапеції. Що більше смуг, то точніше.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЧИСЕЛЬНЕ ІНТЕГРУВАННЯ</div>
+                <div class="b-text">
+                    <p>Вузли $x_k = a + k \cdot h$, де $h = \tfrac{b - a}{n}$.</p>
+                    <p><b>Метод прямокутників</b> (середніх): $\int_a^b f\,\mathrm{d}x \approx h \cdot \left(f(m_1) + f(m_2) + \ldots + f(m_n)\right)$, де $m_k$ — середини смуг.</p>
+                    <p><b>Метод трапецій:</b> $\int_a^b f\,\mathrm{d}x \approx h \cdot \left(\tfrac12 f(x_0) + f(x_1) + \ldots + f(x_{n-1}) + \tfrac12 f(x_n)\right)$</p>
+                    <p>Якщо смуг удвічі більше, похибка обох методів зменшується приблизно в <b>чотири</b> рази.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Опуклість униз:</b> якщо графік опуклий униз, трапеції лежать над ним і метод трапецій дає завелике значення. Якщо опуклий угору — замале.</p>
+            <p class="b-note"><b>11 клас:</b> у блоці за вибором «Чисельні методи» ми вже використовували прямокутники. Тепер ти знаєш і точне значення для порівняння.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СМУГИ, ПРЯМОКУТНИКИ, ТРАПЕЦІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й метод і збільшуй кількість смуг. Порівняй із точним значенням, яке дає основна теорема.</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТРИ СПОСОБИ ПОРУЧ</div>
+            <div class="b-text"><p>Наближено обчисли $\int_0^2 x^2\,\mathrm{d}x$ за допомогою $n = 4$ смуг ($h = 0{,}5$).</p></div>
+            <div class="b-sol"><p>Ліві прямокутники: $0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$ · середні прямокутники: $2{,}625$ · трапеції: $2{,}75$.
+                <span class="b-res">Точно $\tfrac83 \approx 2{,}667$</span>: середні прямокутники й трапеції значно ближчі.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ДЗВОНОПОДІБНА КРИВА</div>
+            <div class="b-text"><p>Наближено обчисли $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ методом трапецій для $n = 4$ і $n = 10$.</p></div>
+            <div class="b-sol"><p>$n = 4$: $\approx 0{,}7430$ · $n = 10$: $\approx 0{,}7462$ · CAS дає $0{,}7468$. Похибка зменшується з $0{,}004$ до $0{,}0006$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Наближено обчисли $\int_0^{\pi} \sin x\,\mathrm{d}x$ методом трапецій при $n = 4$. Порівняй із точним значенням.</p></div>
+            <div class="b-sol"><p>$h = \tfrac{\pi}{4}$: $\tfrac{\pi}{4} \cdot \left(0 + \tfrac{\sqrt2}{2} + 1 + \tfrac{\sqrt2}{2} + 0\right) \approx 1{,}896$. Точно 2: трапеції лежать під графіком, опуклим угору.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Потужність сонячної панелі вимірювали кожні дві години (у кВт): 6:00 — 0; 8:00 — 0,8; 10:00 — 1,9; 12:00 — 2,4; 14:00 — 2,0; 16:00 — 1,1; 18:00 — 0,2. Оціни методом трапецій вироблену енергію в кВт·год.</p></div>
+            <div class="b-sol"><p>$h = 2$: $2 \cdot (0 + 0{,}8 + 1{,}9 + 2{,}4 + 2{,}0 + 1{,}1 + 0{,}1) = 2 \cdot 8{,}3 = 16{,}6$ кВт·год. (Крайні значення беруть наполовину: 0 і 0,1.)</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Поясни за графіком, чому метод трапецій для $\int_0^2 x^2\,\mathrm{d}x$ завжди дає завелике значення, хоч яким було б $n$.</p></div>
+            <div class="b-sol"><p>Графік $x^2$ опуклий униз: кожна хорда між двома точками лежить над графіком. Тому площі трапецій завжди трохи більші за площу під графіком.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="480" data-ph="Метри"><p class="b-q-text">Запис спідометра: 0, 8, 14, 17, 18 м/с кожні 10 с. Шлях за методом трапецій?</p><div class="b-sol"><p>480 м</p></div></div>
+        <div class="b-q" data-ans="2,75" data-tol="0.0001" data-ph="Значення"><p class="b-q-text">Метод трапецій для $\int_0^2 x^2\,\mathrm{d}x$ при $n = 4$?</p><div class="b-sol"><p>$0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25 + 2) = 2{,}75$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Застосування" data-toc-k="2" data-toc-short="2 Застосування">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Застосування визначеного інтеграла</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Протягом дня температура коливається. Якою вона була <b>в середньому</b>? Шукаємо висоту прямокутника, площа якого дорівнює площі під кривою температури.</p></div></div>
+            <div class="b-text"><p>Інтеграли з’являються скрізь, де величина складається з багатьох малих внесків: шлях — зі швидкості, енергія — з потужності, робота — із сили, витрати — з граничних витрат.
+                А <b>середнє значення</b> функції — це інтеграл, поділений на довжину проміжку.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЗАСТОСУВАННЯ</div>
+                <div class="b-text">
+                    <p><b>Середнє значення</b> функції на $[a;\, b]$: $\bar{f} = \dfrac{1}{b - a} \displaystyle\int_a^b f(x)\,\mathrm{d}x$</p>
+                    <p><b>Фізика:</b> шлях $= \int v\,\mathrm{d}t$, енергія $= \int P\,\mathrm{d}t$, робота $= \int F\,\mathrm{d}s$ · <b>Економіка:</b> витрати $= $ постійні витрати $+ \int K'\,\mathrm{d}x$</p>
+                    <p>Порядок дій: визнач величину та швидкість її зміни, візьми межі з умови, перевір одиниці, поясни результат у контексті задачі.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Одиниця як перевірка:</b> кВт, помножені на год, дають кВт·год; Н, помножені на м, дають Дж (джоулі).</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · СЕРЕДНЄ ЗНАЧЕННЯ</div>
+            <div class="b-text"><p>Чому дорівнює середнє значення функції $f(x) = x^2$ на $[0;\, 3]$ і функції $\sin x$ на $[0;\, \pi]$?</p></div>
+            <div class="b-sol"><p>$\tfrac13 \int_0^3 x^2\,\mathrm{d}x = \tfrac13 \cdot 9 = 3$ · $\tfrac{1}{\pi} \int_0^{\pi} \sin x\,\mathrm{d}x = \tfrac{2}{\pi} \approx 0{,}637$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЕНЕРГІЯ</div>
+            <div class="b-text"><p>Електрочайник протягом 4 хвилин споживає потужність $P(t) = 2 - 0{,}1t$ кВт ($t$ у хв). Скільки енергії він витрачає?</p></div>
+            <div class="b-sol"><p>$\int_0^4 (2 - 0{,}1t)\,\mathrm{d}t = 8 - 0{,}8 = 7{,}2$ кВт·хв $= 0{,}12$ кВт·год.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="4">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли середнє значення функції $f(x) = 2x + 1$ на $[0;\, 4]$. Чому тут це просто значення в середині проміжку?</p></div>
+            <div class="b-sol"><p>$\tfrac14 \int_0^4 (2x + 1)\,\mathrm{d}x = \tfrac14 \cdot 20 = 5 = f(2)$. Для лінійної функції середнє дорівнює її значенню в середині проміжку.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Температура протягом дня дорівнює $T(t) = 12 + 6\sin\left(\tfrac{\pi}{12}(t - 8)\right)$ (°C, $t$ у годинах). Знайди за допомогою CAS середню температуру з 8:00 до 20:00.</p></div>
+            <div class="b-sol"><p>За допомогою CAS: $\tfrac{1}{12} \int_8^{20} T(t)\,\mathrm{d}t = 12 + \tfrac{12}{\pi} \approx 15{,}8$ °C.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Граничні витрати підприємства дорівнюють $K'(x) = 0{,}06x^2 - 2{,}4x + 30$ (€ за виріб). На скільки зростуть витрати, якщо збільшити виробництво з 20 до 40 виробів?</p></div>
+            <div class="b-sol"><p>$\int_{20}^{40} K'(x)\,\mathrm{d}x = \Big[0{,}02x^3 - 1{,}2x^2 + 30x\Big]_{20}^{40} = 560 - 280 = 280$ € (постійні витрати скорочуються).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>У басейн надходить вода зі швидкістю $r(t) = 6t - t^2$ (м³/год) при $0 \le t \le 6$. Коли надійде половина всього об’єму?</p></div>
+            <div class="b-sol"><p>Загалом $\int_0^6 r\,\mathrm{d}t = 36$ м³. Рівняння $3t^2 - \tfrac13 t^3 = 18$ з міркувань симетрії має розв’язок $t = 3$: графік $r$ симетричний відносно прямої $t = 3$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3" data-ph="Середнє значення"><p class="b-q-text">Середнє значення $x^2$ на $[0;\, 3]$?</p><div class="b-sol"><p>3</p></div></div>
+        <div class="b-q" data-ans="0,6366" data-tol="0.001" data-ph="Середнє значення"><p class="b-q-text">Середнє значення $\sin x$ на $[0;\, \pi]$?</p><div class="b-sol"><p>$\tfrac{2}{\pi} \approx 0{,}6366$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Велосипедист рушає з місця зі швидкістю $v(t) = 0{,}5t$ (м/с). Яку відстань він проїде за 20 с? Яка його середня швидкість?</p></div>
+            <div class="b-sol"><p>$\int_0^{20} 0{,}5t\,\mathrm{d}t = 100$ м, середня швидкість $\tfrac{100}{20} = 5$ м/с.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок із розділом 3.3:</b> наближено обчисли площу фігури між $f(x) = \sqrt{x}$ і віссю $x$ на $[0;\, 4]$ за допомогою чотирьох трапецій і порівняй із точним значенням.</p></div>
+            <div class="b-sol"><p>$1 \cdot (0 + 1 + 1{,}414 + 1{,}732 + 1) = 5{,}146$. Точно $\tfrac{16}{3} \approx 5{,}333$: замало, бо графік $\sqrt{x}$ опуклий угору.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Для методу трапецій з $n$ смугами похибка обчислення $\int_0^2 x^2\,\mathrm{d}x$ дорівнює $\tfrac{4}{3n^2}$. Скільки смуг потрібно, щоб похибка була меншою від 0,001?</p></div>
+            <div class="b-sol"><p>$\tfrac{4}{3n^2} < 0{,}001 \Rightarrow n^2 > 1333{,}3 \Rightarrow n \ge 37$. Перевір формулу при $n = 4$: $\tfrac{4}{48} \approx 0{,}083 = 2{,}75 - 2{,}667$ ✓</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: винні бочки Кеплера" data-toc-k="Е" data-toc-short="Кеплер">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ЧИСЕЛЬНІ МЕТОДИ З ВИННОГО ПОГРЕБА</span></div>
+    <h2>Формула Кеплера для бочок</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>1613 року астроном Йоганн Кеплер купував у Лінці вино на своє весілля. Торговець вимірював місткість бочок жердиною, яку навскіс просовував крізь наливний отвір.
+                Кеплер засумнівався, що для бочок різної форми це може бути правильно, і написав цілу книжку про обчислення об’ємів бочок.</p>
+            <p>У ній є наближена формула, яку сьогодні називають формулою Кеплера для бочок: $\int_a^b f(x)\,\mathrm{d}x \approx \tfrac{b - a}{6} \cdot \left(f(a) + 4f\left(\tfrac{a + b}{2}\right) + f(b)\right)$ (в українських підручниках це формула Сімпсона).
+                Для $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ вона дає $0{,}7472$ — лише за трьома значеннями функції навіть точніше, ніж метод трапецій із десятьма смугами.
+                Для многочленів до третього степеня вона навіть точна: для $\int_0^2 x^2\,\mathrm{d}x$ дає рівно $\tfrac83$.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Johannes Kepler: Nova stereometria doliorum vinariorum. Лінц, 1615.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МЕТОД ТРАПЕЦІЙ</h4><p>$h \cdot \left(\tfrac12 f(x_0) + f(x_1) + \ldots + \tfrac12 f(x_n)\right)$</p></div>
+        <div><p>Спідометр: 480 м · $\int_0^2 x^2$: 2,75</p></div></div>
+    <div class="b-rueck"><div><h4>МЕТОД ПРЯМОКУТНИКІВ</h4><p>$h \cdot (f(m_1) + \ldots + f(m_n))$, де $m_k$ — середини смуг.</p></div>
+        <div><p>$\int_0^2 x^2$: 2,625</p></div></div>
+    <div class="b-rueck"><div><h4>ТОЧНІСТЬ</h4><p>Удвічі більше смуг — приблизно вчетверо менша похибка.</p></div>
+        <div><p>Графік опуклий униз: трапеції завеликі</p></div></div>
+    <div class="b-rueck"><div><h4>СЕРЕДНЄ ЗНАЧЕННЯ</h4><p>$\bar{f} = \tfrac{1}{b - a} \int_a^b f\,\mathrm{d}x$</p></div>
+        <div><p>$\sin x$ на $[0;\, \pi]$: $\tfrac{2}{\pi}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1</div>
+            <div class="b-q" data-ans="2,625" data-tol="0.0001" data-ph="Значення"><p class="b-q-text">Метод прямокутників (середніх) для $\int_0^2 x^2\,\mathrm{d}x$ при $n = 4$?</p><div class="b-sol"><p>$0{,}5 \cdot (0{,}0625 + 0{,}5625 + 1{,}5625 + 3{,}0625) = 2{,}625$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Графік опуклий униз. Метод трапецій дає …</p>
+                <div class="b-mc"><button>завелике значення</button><button>замале значення</button><button>точне значення</button></div>
+                <div class="b-sol"><p>Хорди лежать над графіком.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2</div>
+            <div class="b-q" data-ans="5" data-ph="Середнє значення"><p class="b-q-text">Середнє значення $2x + 1$ на $[0;\, 4]$?</p><div class="b-sol"><p>5</p></div></div>
+            <div class="b-q" data-ans="16,6" data-tol="0.01" data-ph="кВт·год"><p class="b-q-text">Сонячна панель (вправа 2): вироблена енергія в кВт·год?</p><div class="b-sol"><p>16,6 кВт·год</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ІНТЕГРАЛЬНИЙ РЕАКТОР</span><span class="b-lab-what">Інтеграли та наближення</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас · тематичний блок 3 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-uk/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-uk/numerik.js"></script>
+</body>
+</html>
