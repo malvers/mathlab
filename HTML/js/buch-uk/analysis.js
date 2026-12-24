@@ -23,6 +23,8 @@ window.BuchUK && BuchUK.add('analysis', {
         'Verkaufspreis $p$ (€ pro Stück)': 'Ціна продажу $p$ (€ за виріб)', 'x in Stück': 'x, шт.', 'Kosten, Erlös und Gewinn': 'Витрати, виручка й прибуток',
         'Bei diesem Preis wird nie Gewinn gemacht.': 'За такої ціни прибутку немає за жодного обсягу.', 'Kein positives Gewinnmaximum.': 'Додатного максимального прибутку немає.',
         // book uk-16 mathe12lk-uk:
+        // graph label (data-labels of the hero graph of lb2-7: the knick-free connecting piece between two roads)
+        'Lückenschluss': 'Сполучна ділянка',
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
