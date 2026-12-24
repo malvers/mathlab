@@ -1589,8 +1589,8 @@ words of brief round 5 and every decision of uk-1 … uk-13 and uk-20 … uk-23 
 
 - **The exams, named once:** BLF (Besondere Leistungsfeststellung, «особлива перевірка досягнень») in blf-ueberblick — written test of
   all 10th-class pupils of the Saxon Gymnasium, its mark counts double a Klassenarbeit (= контрольна робота); Vergleichsarbeit
-  («порівняльна робота») in va-ueberblick — 11 клас of the Berufliches Gymnasium, marked like a Klassenarbeit. MMS (mobiles
-  Mathematiksystem) = дозволений графічний калькулятор / CAS, Formelsammlung = довідник формул (German word named once), BE = бали
+  («порівняльна робота») in va-ueberblick — 11 клас of the Berufliches Gymnasium, marked like a Klassenarbeit. MMS (modulares
+  Mathematiksystem, the name in the Saxon VwV Abiturprüfung) = дозволений графічний калькулятор / CAS, Formelsammlung = довідник формул (German word named once), BE = бали
   (Bewertungseinheiten named once in blf-ueberblick, chips «45 БАЛІВ»), AFB = рівень вимог (Anforderungsbereich, AFB I/II/III named
   once in blf-ueberblick and va-ueberblick; band subs «AFB I · ВІДТВОРЕННЯ», «AFB II · ЗВ’ЯЗКИ», «AFB III · ОЦІНЮВАННЯ»); the German
   marks 1–6 explained once (1 найкраща, 4 «ausreichend» = ще позитивна).
