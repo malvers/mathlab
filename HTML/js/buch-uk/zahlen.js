@@ -51,6 +51,9 @@ window.BuchUK && BuchUK.add('zahlen', {
         ['Wegen $\\mathrm{i}^2 = -1$ wird aus dem letzten Summanden eine reelle Zahl. Die Beträge multiplizieren sich, die Winkel addieren sich.',
             'Оскільки $\\mathrm{i}^2 = -1$, останній доданок стає дійсним числом. Модулі перемножуються, а кути додаються.'],
         // book uk-18 mathefos11-uk:
+        // titelbildfos11: the aria-label of the cover (a phrase, as uk-13)
+        ['Titelbild: zwei Geraden mit Schnittpunkt, eine Parabel, eine Funktion dritten Grades mit drei Nullstellen und ein Säulendiagramm',
+            'Обкладинка: дві прямі, що перетинаються, парабола, функція третього степеня з трьома нулями та стовпчаста діаграма'],
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs zahlen/*)
