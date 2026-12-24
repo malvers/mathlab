@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 LK · Розділ В2.2 · Виробничі зв’язки та модель Леонтьєва | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Графи Гозінто, багатоступеневе виробництво, розрахунок витрат, аналіз «витрати — випуск». Розділ В2.2 інтерактивного підручника Математика · Berufliches Gymnasium 13 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ В2.2 · ОБОВ’ЯЗКОВИЙ БЛОК ЗА ВИБОРОМ 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В2.2 · ОБОВ’ЯЗКОВИЙ БЛОК ЗА ВИБОРОМ 2 · СІЧЕНЬ · ЛЮТИЙ</p>
+            <h1>Виробничі зв’язки та модель Леонтьєва</h1>
+            <p class="b-hero-lead">Невелике виробництво мюслі змішує з вівсяних пластівців, горіхів і сухофруктів спочатку дві базові суміші, а з них — два види мюслі. Скільки сировини потрібно на замовлення,
+                скільки коштує один пакет, чи вигідне виробництво? За допомогою <b>графа Гозінто</b> і добутку матриць ти обчислиш це в кількох рядках.
+                А цілу економіку, у якій кожен сектор постачає продукцію й іншим, описує <b>модель Леонтьєва</b> одним-єдиним матричним рівнянням.</p>
+            <div class="b-chips"><span class="b-chip">9 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">БЛОК ЗА ВИБОРОМ 2</span></div>
+        </div>
+        <div class="b-hero-art"><svg viewBox="0 0 560 300" role="img" aria-label="Граф Гозінто виробництва мюслі: три види сировини, два проміжні продукти, два кінцеві продукти, біля стрілок — потрібні одиниці кількості"><defs><marker id="gz13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:#6d8199"/></marker></defs><line x1="120" y1="50" x2="226" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="151.8" cy="65.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="151.8" y="70.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">4</text><line x1="120" y1="50" x2="226" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="178.3" cy="132.5" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="178.3" y="137.5" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><line x1="120" y1="150" x2="226" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="151.8" cy="135.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="151.8" y="140.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="120" y1="150" x2="226" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="178.3" cy="177.5" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="178.3" y="182.5" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="120" y1="250" x2="226" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="178.3" cy="222.5" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="178.3" y="227.5" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><line x1="330" y1="100" x2="436" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="361.8" cy="100.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="361.8" y="105.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><line x1="330" y1="100" x2="436" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="356.5" cy="125.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="356.5" y="130.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="330" y1="200" x2="436" y2="100" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="393.6" cy="140.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="393.6" y="145.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">1</text><line x1="330" y1="200" x2="436" y2="200" style="stroke:#6d8199;stroke-width:1.6" marker-end="url(#gz13)"/><circle cx="361.8" cy="200.0" r="12" style="fill:rgba(245,194,66,0.18);stroke:rgb(245,194,66);stroke-width:1.2"/><text x="361.8" y="205.0" text-anchor="middle" style="fill:rgb(245,194,66);font:700 14px Raleway,sans-serif">2</text><rect x="20" y="26" width="100" height="48" rx="11" style="fill:rgb(245,194,66);fill-opacity:0.16;stroke:rgb(245,194,66);stroke-width:1.6"/><text x="70" y="47" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">R₁</text><text x="70" y="65" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">Пластівці</text><rect x="20" y="126" width="100" height="48" rx="11" style="fill:rgb(245,194,66);fill-opacity:0.16;stroke:rgb(245,194,66);stroke-width:1.6"/><text x="70" y="147" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">R₂</text><text x="70" y="165" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">Горіхи</text><rect x="20" y="226" width="100" height="48" rx="11" style="fill:rgb(245,194,66);fill-opacity:0.16;stroke:rgb(245,194,66);stroke-width:1.6"/><text x="70" y="247" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">R₃</text><text x="70" y="265" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">Сухофрукти</text><rect x="230" y="76" width="100" height="48" rx="11" style="fill:#7fd8ee;fill-opacity:0.16;stroke:#7fd8ee;stroke-width:1.6"/><text x="280" y="97" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Z₁</text><text x="280" y="115" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">База</text><rect x="230" y="176" width="100" height="48" rx="11" style="fill:#7fd8ee;fill-opacity:0.16;stroke:#7fd8ee;stroke-width:1.6"/><text x="280" y="197" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Z₂</text><text x="280" y="215" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">Фруктова</text><rect x="440" y="76" width="100" height="48" rx="11" style="fill:rgb(160,200,90);fill-opacity:0.16;stroke:rgb(160,200,90);stroke-width:1.6"/><text x="490" y="97" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">E₁</text><text x="490" y="115" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">Classic</text><rect x="440" y="176" width="100" height="48" rx="11" style="fill:rgb(160,200,90);fill-opacity:0.16;stroke:rgb(160,200,90);stroke-width:1.6"/><text x="490" y="197" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">E₂</text><text x="490" y="215" text-anchor="middle" style="fill:#9fb0c4;font:12px Raleway,sans-serif">Фруктові</text></svg></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>описувати двоступеневі виробничі процеси за допомогою <b>графів Гозінто</b> і <b>матриць потреб</b></li>
+                <li>обчислювати потребу в сировині й проміжних продуктах для <b>плану виробництва</b> і, навпаки, за запасами робити висновок про виробництво</li>
+                <li>обчислювати <b>витрати</b>, <b>виручку</b>, <b>маржинальний дохід</b> і <b>прибуток</b> за допомогою матриць і векторів</li>
+                <li>переводити <b>таблицю «витрати — випуск»</b> у технологічну матрицю й знаходити потрібний обсяг виробництва за допомогою <b>оберненої матриці Леонтьєва</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="7" data-ph="Елемент"><p class="b-q-text">$\begin{pmatrix} 1 & 2 \\ 3 & 0 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix}$: верхній елемент?</p><div class="b-sol"><p>$1 + 6$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="Елемент"><p class="b-q-text">$(1 \;\; 1) \cdot \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$: другий елемент?</p><div class="b-sol"><p>$1 \cdot 2 + 1 \cdot 1$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="Елемент"><p class="b-q-text">Обернена до $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$: елемент праворуч угорі?</p><div class="b-sol"><p>$ad - bc = 1$, отже, $-b = -1$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ЩО ПОТРАПЛЯЄ В ПАКЕТ?</div>
+            <div class="b-text"><p>Прочитайте граф Гозінто вгорі: пакет «Classic» складається з 2 од. «Бази» та 1 од. «Фруктової» суміші, одна од. «Бази» — з 4 од. вівсяних пластівців і 1 од. горіхів …</p>
+                <ul><li>Скільки од. вівсяних пластівців міститься в одному пакеті «Classic»? Простежте всі шляхи від $R_1$ до $E_1$.</li><li>Як ваш спосіб обчислення пов’язаний з добутком матриць?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЧИ ЦЕ ВИГІДНО?</div>
+            <div class="b-text"><p>Пакет «Classic» продають за 25 €. Вівсяні пластівці коштують 0,50 € за од., горіхи — 2 €, фрукти — 1,50 €. До цього додаються витрати на змішування й фасування.</p>
+                <ul><li>Які витрати припадають на один пакет? Чого вам ще бракує, щоб обчислити прибуток?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЕЛЕКТРИКА ДЛЯ ЕЛЕКТРОСТАНЦІЇ</div>
+            <div class="b-text"><p>Електростанції самій потрібна електроенергія, металургійному заводу — сталь для його машин, і обидва постачають продукцію одне одному.</p>
+                <ul><li>Якщо домогосподарства хочуть купити 100 одиниць електроенергії, чи досить виробити 100 одиниць?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Графи Гозінто та багатоступеневе виробництво" data-toc-k="1" data-toc-short="1 Гозінто">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Графи Гозінто та багатоступеневе виробництво</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У пакеті «Classic» є 2 од. «Бази», у кожній по 4 од. вівсяних пластівців, і 1 од. «Фруктової» суміші з 2 од. пластівців: $2 \cdot 4 + 1 \cdot 2 = 10$ од.
+                Це рядок $R_1$ матриці «сировина — проміжний продукт» на стовпець $E_1$ матриці «проміжний продукт — кінцевий продукт», тобто один елемент добутку матриць.</p></div></div>
+            <div class="b-text"><p>Числа біля стрілок <b>графа Гозінто</b> збирають у <b>матриці потреб</b>: рядки відповідають тому, що входить, стовпці — тому, що утворюється.
+                <b>План виробництва</b> $\vec{p}$ показує, скільки кінцевих продуктів виготовляють. Якщо помножити його зліва на матриці потреб, отримаємо потребу на кожному ступені.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДВОСТУПЕНЕВЕ ВИРОБНИЦТВО</div>
+                <div class="b-text">
+                    <p>$M_{RZ}$: сировина на одиницю проміжного продукту · $M_{ZE}$: проміжні продукти на одиницю кінцевого · <b>загальна матриця потреб</b> $M_{RE} = M_{RZ} \cdot M_{ZE}$: сировина на одиницю кінцевого продукту.</p>
+                    <p>Потреба для плану виробництва $\vec{p}$: проміжні продукти $\vec{z} = M_{ZE} \cdot \vec{p}$, сировина $\vec{r} = M_{RE} \cdot \vec{p} = M_{RZ} \cdot \vec{z}$.</p>
+                    <p><b>Навпаки:</b> із запасів $\vec{z}$ маємо $\vec{p} = M_{ZE}^{-1} \cdot \vec{z}$, якщо $M_{ZE}$ квадратна й оборотна. Інакше розв’язати систему рівнянь і перевірити, чи все використано без залишку.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Назва:</b> «Гозінто» — жарт дослідника операцій Ендрю Вазоні, який цитував вигаданого італійського математика «Zepartzat Gozinto»: <i>the part that goes into</i>, деталь, що входить.</p>
+            <p class="b-note"><b>Порядок:</b> $M_{RZ} \cdot M_{ZE}$ — узгоджені (проміжні продукти посередині), $M_{ZE} \cdot M_{RZ}$ — ні.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ГРАФ ГОЗІНТО З ПЛАНОМ ВИРОБНИЦТВА</div>
+        <p class="b-help" style="margin:0 0 12px">Другий приклад — шоколадна фабрика. Задай план виробництва: граф показує потребу на кожному ступені. В інтерактиві матриці коротко названо $A = M_{RZ}$, $B = M_{ZE}$ і $C = M_{RE}$.</p>
+        <div data-widget="verflechtung"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ЗАМОВЛЕННЯ</div>
+            <div class="b-text"><p>Виробництво має поставити 30 пакетів «Classic» і 20 пакетів «Фруктових» мюслі. Знайди $M_{RE}$ і потребу.</p></div>
+            <div class="b-sol"><p>$M_{RZ} = \begin{pmatrix} 4 & 2 \\ 1 & 1 \\ 0 & 2 \end{pmatrix}$, $M_{ZE} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, $M_{RE} = M_{RZ} \cdot M_{ZE} = \begin{pmatrix} 10 & 8 \\ 3 & 3 \\ 2 & 4 \end{pmatrix}$.</p>
+                <p>$\vec{z} = M_{ZE} \cdot \begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} 80 \\ 70 \end{pmatrix}$, <span class="b-res">$\vec{r} = M_{RE} \cdot \begin{pmatrix} 30 \\ 20 \end{pmatrix} = \begin{pmatrix} 460 \\ 150 \\ 140 \end{pmatrix}$</span> од. вівсяних пластівців, горіхів, фруктів.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЧИ ВИКОРИСТАЄМО ВЕСЬ СКЛАД?</div>
+            <div class="b-text"><p>На складі є 520 од. вівсяних пластівців, 165 од. горіхів і 170 од. фруктів. Чи можна все без залишку переробити на мюслі?</p></div>
+            <div class="b-sol"><p>$M_{RE} \cdot \vec{p} = \vec{r}$: з $10a + 8b = 520$ і $3a + 3b = 165$ випливає $a = 40$, $b = 15$.</p>
+                <p>Третій рядок: $2 \cdot 40 + 4 \cdot 15 = 140 \neq 170$. <span class="b-res">Не без залишку: лишається 30 од. фруктів.</span> Три рівняння, дві невідомі: система перевизначена.</p></div>
+        </div>
+    </div>
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Прочитай з $M_{RE}$: скільки од. горіхів потрібно на пакет «Фруктових» мюслі? Підтвердь це за шляхами в графі Гозінто.</p></div>
+            <div class="b-sol"><p>$m_{22} = 3$: через «Базу» $1 \cdot 1 = 1$, через «Фруктову» $1 \cdot 2 = 2$, разом 3.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли потребу в сировині для 50 пакетів «Classic» і 10 пакетів «Фруктових» мюслі.</p></div>
+            <div class="b-sol"><p>$M_{RE} \cdot \begin{pmatrix} 50 \\ 10 \end{pmatrix} = \begin{pmatrix} 580 \\ 180 \\ 140 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>На проміжному складі є 80 од. «Бази» і 70 од. «Фруктової» суміші. Який план виробництва повністю їх використовує? Обчисли за допомогою $M_{ZE}^{-1}$.</p></div>
+            <div class="b-sol"><p>$M_{ZE}^{-1} = \tfrac13 \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$, $\vec{p} = \tfrac13 \begin{pmatrix} 160 - 70 \\ -80 + 140 \end{pmatrix} = \begin{pmatrix} 30 \\ 20 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Накресли граф Гозінто до $M_{RZ} = \begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix}$ і $M_{ZE} = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 1 & 4 \end{pmatrix}$. Скільки тут видів сировини, проміжних і кінцевих продуктів? Обчисли $M_{RE}$.</p></div>
+            <div class="b-sol"><p>2 види сировини, 2 проміжні продукти, 3 кінцеві продукти. $M_{RE} = \begin{pmatrix} 2 & 1 & 0 \\ 4 & 5 & 12 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>За яких запасів $r_1$, $r_2$, $r_3$ вівсяних пластівців, горіхів і фруктів склад використовується без залишку? Виведи умову, вилучивши $a$ і $b$ з $\vec{r} = M_{RE} \cdot \begin{pmatrix} a \\ b \end{pmatrix}$.</p></div>
+            <div class="b-hint"><p>З першого й другого рядків вирази $a$ і $b$ через $r_1$ і $r_2$, потім підстав у третій.</p></div>
+            <div class="b-sol"><p>$10a + 8b = r_1$ і $3a + 3b = r_2$ дають $a = \tfrac{3r_1 - 8r_2}{6}$ і $b = \tfrac{10r_2 - 3r_1}{6}$.</p>
+                <p>Третій рядок: $r_3 = 2a + 4b = \tfrac{6r_1 - 16r_2 + 40r_2 - 12r_1}{6} = 4r_2 - r_1$. <span class="b-res">Без залишку тоді й лише тоді, коли $r_3 = 4r_2 - r_1$</span>, і при цьому $a, b \ge 0$. Перевірка на прикладі 2: $4 \cdot 165 - 520 = 140$, а на складі 170.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="10" data-ph="од."><p class="b-q-text">Скільки од. вівсяних пластівців міститься в одному пакеті «Classic»?</p><div class="b-sol"><p>$2 \cdot 4 + 1 \cdot 2$</p></div></div>
+        <div class="b-q" data-ans="140" data-ph="од."><p class="b-q-text">Скільки од. фруктів потрібно на замовлення 30 пакетів «Classic» і 20 пакетів «Фруктових» мюслі?</p><div class="b-sol"><p>$2 \cdot 30 + 4 \cdot 20$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Загальна матриця потреб — це …</p><div class="b-mc"><button>$M_{RZ} \cdot M_{ZE}$</button><button>$M_{ZE} \cdot M_{RZ}$</button><button>$M_{RZ} + M_{ZE}$</button></div><div class="b-sol"><p>Сировина ліворуч, кінцеві продукти праворуч</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Витрати, виручка й прибуток" data-toc-k="2" data-toc-short="2 Витрати">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Розрахунок витрат у лінійних виробничих зв’язках</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Витрати на сировину для одного пакета: вівсяні пластівці, горіхи й фрукти коштують 0,50 €, 2 € і 1,50 € за од. Для пакета «Classic» це
+                $0{,}5 \cdot 10 + 2 \cdot 3 + 1{,}5 \cdot 2 = 14$ € — <b>вектор-рядок</b> витрат на стовпець $E_1$ матриці $M_{RE}$.</p></div></div>
+            <div class="b-text"><p>Витрати виникають на кожному ступені: на сировину, на виготовлення проміжних продуктів і на доведення кінцевих продуктів до готовності. Вектори витрат записують рядками,
+                бо їх множать на матриці потреб <b>зліва</b>. Так отримують <b>змінні витрати на один виріб</b> для кожного кінцевого продукту. До них додаються <b>постійні витрати</b>, які не залежать від обсягу.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИТРАТИ, ВИРУЧКА, ПРИБУТОК</div>
+                <div class="b-text">
+                    <p><b>Змінні витрати на один виріб:</b> $\vec{k}_v = \vec{k}_R \cdot M_{RE} + \vec{k}_Z \cdot M_{ZE} + \vec{k}_E$ (усе — вектори-рядки)</p>
+                    <p><b>Загальні витрати</b> $K = \vec{k}_v \cdot \vec{p} + K_{\text{fix}}$ · <b>виручка</b> $E = \vec{e} \cdot \vec{p}$ з вектором цін $\vec{e}$ · <b>прибуток</b> $G = E - K$ (літери $K$, $E$, $G$ походять від німецьких назв цих величин)</p>
+                    <p><b>Маржинальний дохід на один виріб</b> (нім. «Deckungsbeitrag»): $\vec{d} = \vec{e} - \vec{k}_v$, він «покриває» постійні витрати. $G = \vec{d} \cdot \vec{p} - K_{\text{fix}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Рядок чи стовпець?</b> Кількості — це стовпці (їх приписують справа), ціни й витрати — рядки (вони стоять ліворуч). Тоді всі добутки узгоджені.</p>
+        </aside>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ВИТРАТИ НА ОДИН ВИРІБ</div>
+            <div class="b-text"><p>Витрати на виготовлення: «База» 1 €, «Фруктова» 1,50 € за од.; фасування: «Classic» 2 €, «Фруктові» мюслі 2,50 € за пакет. Знайди $\vec{k}_v$.</p></div>
+            <div class="b-sol"><p>$\vec{k}_R \cdot M_{RE} = (0{,}5 \;\; 2 \;\; 1{,}5) \cdot \begin{pmatrix} 10 & 8 \\ 3 & 3 \\ 2 & 4 \end{pmatrix} = (14 \;\; 16)$, $\vec{k}_Z \cdot M_{ZE} = (1 \;\; 1{,}5) \cdot \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} = (3{,}5 \;\; 4)$.</p>
+                <p><span class="b-res">$\vec{k}_v = (14 + 3{,}5 + 2 \;\;\; 16 + 4 + 2{,}5) = (19{,}5 \;\; 22{,}5)$</span> € за пакет.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПРИБУТОК</div>
+            <div class="b-text"><p>Ціни 25 € і 30 €, постійні витрати 250 €. Який прибуток дає замовлення на 30 і 20 пакетів?</p></div>
+            <div class="b-sol"><p>Маржинальні доходи $\vec{d} = (25 - 19{,}5 \;\;\; 30 - 22{,}5) = (5{,}5 \;\; 7{,}5)$.</p>
+                <p>$G = 5{,}5 \cdot 30 + 7{,}5 \cdot 20 - 250 = 165 + 150 - 250 = $ <span class="b-res">65 €</span>. Перевірка: виручка 1350 €, витрати $19{,}5 \cdot 30 + 22{,}5 \cdot 20 + 250 = 1285$ €.</p></div>
+        </div>
+    </div>
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли витрати на сировину для замовлення з прикладу 1 двома способами: як $\vec{k}_R \cdot \vec{r}$ і як $(\vec{k}_R \cdot M_{RE}) \cdot \vec{p}$.</p></div>
+            <div class="b-sol"><p>$(0{,}5 \;\; 2 \;\; 1{,}5) \cdot \begin{pmatrix} 460 \\ 150 \\ 140 \end{pmatrix} = 230 + 300 + 210 = 740$ € і $(14 \;\; 16) \cdot \begin{pmatrix} 30 \\ 20 \end{pmatrix} = 420 + 320 = 740$ € ✓ (сполучний закон)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Починаючи з якої кількості пакетів виробництво вигідне, якщо виготовляють лише «Classic»? А якщо лише «Фруктові» мюслі?</p></div>
+            <div class="b-sol"><p>«Classic»: $5{,}5 \cdot a &gt; 250 \Rightarrow a \ge 46$. «Фруктові»: $7{,}5 \cdot b &gt; 250 \Rightarrow b \ge 34$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Ціна горіхів зростає з 2 € до 3 € за од. На скільки зростуть змінні витрати на один пакет? Прочитай відповідь безпосередньо з $M_{RE}$.</p></div>
+            <div class="b-sol"><p>Рядок «горіхи» матриці $M_{RE}$ — це $(3 \;\; 3)$: кожен пакет дорожчає на $3 \cdot 1 = 3$ €, $\vec{k}_v = (22{,}5 \;\; 25{,}5)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Виробництво може отримувати щонайбільше 520 од. вівсяних пластівців на тиждень, усього іншого вдосталь. Продати можна скільки завгодно. Який план виробництва дає найбільший прибуток? Обґрунтуй через маржинальний дохід <b>на одну од. пластівців</b>.</p></div>
+            <div class="b-hint"><p>«Classic» потребує 10 од. пластівців і дає 5,50 € маржинального доходу, «Фруктові» мюслі — 8 од. і 7,50 €.</p></div>
+            <div class="b-sol"><p>На одну од. пластівців: «Classic» $\tfrac{5{,}5}{10} = 0{,}55$ €, «Фруктові» $\tfrac{7{,}5}{8} \approx 0{,}94$ €. Отже, лише «Фруктові» мюслі: $b = 520 : 8 = 65$ пакетів,
+                <span class="b-res">$G = 7{,}5 \cdot 65 - 250 = 237{,}50$ €</span>. Лише з «Classic» було б тільки $5{,}5 \cdot 52 - 250 = 36$ €.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="22,5" data-ph="€"><p class="b-q-text">Змінні витрати на один пакет «Фруктових» мюслі?</p><div class="b-sol"><p>$16 + 4 + 2{,}5$</p></div></div>
+        <div class="b-q" data-ans="65" data-ph="€"><p class="b-q-text">Прибуток від 30 пакетів «Classic» і 20 пакетів «Фруктових» мюслі, постійні витрати 250 €?</p><div class="b-sol"><p>$165 + 150 - 250$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Модель Леонтьєва" data-toc-k="3" data-toc-short="3 Леонтьєв">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Модель Леонтьєва</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Два сектори, енергетика $S_1$ і промисловість $S_2$, постачають продукцію один одному й на ринок. За рік маємо (в од.):</p>
+                <div class="b-table-wrap"><table class="b-table"><thead><tr><th>від ↓ до →</th><th>$S_1$</th><th>$S_2$</th><th>Споживання</th><th>Виробництво</th></tr></thead>
+                    <tbody><tr><th>$S_1$</th><td>20</td><td>60</td><td>120</td><td>200</td></tr><tr><th>$S_2$</th><td>40</td><td>30</td><td>80</td><td>150</td></tr></tbody></table></div>
+                <p>Кожен рядок сходиться: $20 + 60 + 120 = 200$. З 200 од. енергії на ринок іде лише 120, решту споживає сам процес виробництва.</p></div></div>
+            <div class="b-text"><p>Василь Леонтьєв припускав, що кожному сектору потрібні проміжні витрати <b>пропорційно</b> до власного виробництва. На 150 од. промислової продукції сектору $S_2$ потрібно 60 од. енергії, тобто на одну од. — $a_{12} = \tfrac{60}{150} = 0{,}4$.
+                Ці частки утворюють <b>технологічну матрицю</b> $A$ (матрицю прямих витрат). Тоді виробництво $\vec{x}$ складається з власного споживання $A \cdot \vec{x}$ і того, що йде на ринок, — <b>кінцевого попиту</b> $\vec{y}$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МОДЕЛЬ ЛЕОНТЬЄВА</div>
+                <div class="b-text">
+                    <p><b>Технологічна матриця:</b> $a_{ij} = \dfrac{x_{ij}}{x_j}$ — постачання від $S_i$ до $S_j$, поділене на виробництво <b>сектору-отримувача</b> $S_j$ (ділити за стовпцями).</p>
+                    <p>$\vec{x} = A \cdot \vec{x} + \vec{y} \iff (E - A) \cdot \vec{x} = \vec{y}$ · Якщо $E - A$ оборотна: $\vec{x} = (E - A)^{-1} \cdot \vec{y}$, де $(E - A)^{-1}$ — <b>обернена матриця Леонтьєва</b>.</p>
+                    <p>Її елемент $l_{ij}$ показує, скільки додатково має виробити $S_i$, якщо кінцевий попит на продукцію $S_j$ зростає на одну од.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Пастка:</b> хто ділить рядки на власне виробництво, отримує зовсім іншу матрицю. Ділять на виробництво того сектору, над яким стоїть стовпець.</p>
+            <p class="b-note"><b>Кінцевий попит, споживання, постачання на ринок</b> означають те саме: те, що виходить із виробничого кругообігу.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЕКОНОМІКА З ТРЬОХ СЕКТОРІВ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай кінцевий попит. Інтерактив обчислює потрібне виробництво за допомогою оберненої матриці Леонтьєва й заповнює таблицю «витрати — випуск». Зверни увагу, як вищий попит в одному секторі розганяє всі три.</p>
+        <div data-widget="leontief"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ТЕХНОЛОГІЧНА МАТРИЦЯ</div>
+            <div class="b-text"><p>Знайди $A$ за таблицею й перевір $(E - A) \cdot \vec{x} = \vec{y}$.</p></div>
+            <div class="b-sol"><p>Стовпець $S_1$ ділимо на 200, стовпець $S_2$ — на 150: $A = \begin{pmatrix} 0{,}1 & 0{,}4 \\ 0{,}2 & 0{,}2 \end{pmatrix}$.</p>
+                <p>$\begin{pmatrix} 0{,}9 & -0{,}4 \\ -0{,}2 & 0{,}8 \end{pmatrix} \cdot \begin{pmatrix} 200 \\ 150 \end{pmatrix} = \begin{pmatrix} 180 - 60 \\ -40 + 120 \end{pmatrix} = \begin{pmatrix} 120 \\ 80 \end{pmatrix}$ ✓ <span class="b-res">саме стовпець споживання</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · НОВИЙ ПОПИТ</div>
+            <div class="b-text"><p>Наступного року ринку потрібно 150 од. енергії і 100 од. промислової продукції. Скільки треба виробити?</p></div>
+            <div class="b-sol"><p>$\det(E - A) = 0{,}72 - 0{,}08 = 0{,}64$, $(E - A)^{-1} = \tfrac{1}{0{,}64} \begin{pmatrix} 0{,}8 & 0{,}4 \\ 0{,}2 & 0{,}9 \end{pmatrix} = \begin{pmatrix} 1{,}25 & 0{,}625 \\ 0{,}3125 & 1{,}40625 \end{pmatrix}$.</p>
+                <p><span class="b-res">$\vec{x} = (E - A)^{-1} \cdot \begin{pmatrix} 150 \\ 100 \end{pmatrix} = \begin{pmatrix} 250 \\ 187{,}5 \end{pmatrix}$</span>. Щоб на ринок надійшло на 30 од. енергії більше, $S_1$ має виробити на 50 од. більше.</p></div>
+        </div>
+    </div>
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розтлумач елементи $a_{21} = 0{,}2$ і $l_{12} = 0{,}625$ у контексті задачі.</p></div>
+            <div class="b-sol"><p>$a_{21}$: на одну од. енергії сектору $S_1$ потрібно 0,2 од. промислової продукції. $l_{12}$: якщо кінцевий попит на промислові товари зростає на одну од., виробництво енергії має зрости на 0,625 од., бо промисловості потрібна енергія, а трохи — й самій енергетиці.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Склади таблицю «витрати — випуск» на новий рік із прикладу 6: постачання $x_{ij} = a_{ij} \cdot x_j$, споживання, виробництво. Перевір, що кожен рядок сходиться.</p></div>
+            <div class="b-sol"><p>$S_1$: $0{,}1 \cdot 250 = 25$, $0{,}4 \cdot 187{,}5 = 75$, споживання 150, сума 250 ✓. $S_2$: $0{,}2 \cdot 250 = 50$, $0{,}2 \cdot 187{,}5 = 37{,}5$, споживання 100, сума 187,5 ✓.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Енергетика може виробити щонайбільше 300 од., у промисловості потужностей досить. Попит на промислові товари лишається 100 од. Скільки енергії щонайбільше може надійти на ринок?</p></div>
+            <div class="b-sol"><p>$x_1 = 1{,}25 y_1 + 0{,}625 \cdot 100 \le 300 \Rightarrow y_1 \le 190$. <span class="b-res">Щонайбільше 190 од. енергії.</span> Тоді $x_2 = 0{,}3125 \cdot 190 + 140{,}625 = 200$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Покажи в загальному вигляді для двох секторів: якщо кожна сума за стовпцем матриці $A$ менша за 1 і всі $a_{ij} \ge 0$, то $\det(E - A) &gt; 0$, і всі елементи оберненої матриці Леонтьєва невід’ємні. Що це означає економічно?</p></div>
+            <div class="b-hint"><p>$\det(E - A) = (1 - a_{11})(1 - a_{22}) - a_{12} a_{21}$, причому $a_{12} &lt; 1 - a_{22}$, $a_{21} &lt; 1 - a_{11}$.</p></div>
+            <div class="b-sol"><p>З $a_{12} &lt; 1 - a_{22}$ і $a_{21} &lt; 1 - a_{11}$ випливає $a_{12} a_{21} &lt; (1 - a_{11})(1 - a_{22})$, тобто $\det(E - A) &gt; 0$.
+                Обернена $\tfrac{1}{\det} \begin{pmatrix} 1 - a_{22} & a_{12} \\ a_{21} & 1 - a_{11} \end{pmatrix}$ має лише елементи $\ge 0$.</p>
+                <p>Економічно: кожному сектору на одну од. продукції загалом потрібно менше ніж одна од. проміжних витрат. Тоді <b>будь-який</b> невід’ємний попит можна задовольнити невід’ємним виробництвом — економіка «продуктивна».</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,4" data-ph="a₁₂ ="><p class="b-q-text">$S_1$ постачає 60 од. сектору $S_2$, $S_2$ виробляє 150 од. Чому дорівнює $a_{12}$?</p><div class="b-sol"><p>$\tfrac{60}{150}$</p></div></div>
+        <div class="b-q" data-ans="187,5" data-tol="0.01" data-ph="од."><p class="b-q-text">Виробництво промисловості за кінцевого попиту 150 од. енергії і 100 од. промислової продукції?</p><div class="b-sol"><p>$0{,}3125 \cdot 150 + 1{,}40625 \cdot 100$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Фірма безпосередньо виготовляє з 2 видів сировини 2 продукти: $M_{RE} = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$. Скільки кожного продукту можна виготовити без залишку зі 110 од. $R_1$ і 140 од. $R_2$?</p></div>
+            <div class="b-sol"><p>$M_{RE}^{-1} = \tfrac{1}{10} \begin{pmatrix} 4 & -1 \\ -2 & 3 \end{pmatrix}$, $\vec{p} = \tfrac{1}{10} \begin{pmatrix} 440 - 140 \\ -220 + 420 \end{pmatrix} = \begin{pmatrix} 30 \\ 20 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом В2.1:</b> обґрунтуй, чому $\vec{k}_R \cdot (M_{RZ} \cdot \vec{z}) = (\vec{k}_R \cdot M_{RZ}) \cdot \vec{z}$ і що означають обидві частини в контексті задачі.</p></div>
+            <div class="b-sol"><p>Це сполучний закон множення матриць. Ліворуч: спочатку потреба в сировині $\vec{r}$, потім її вартість. Праворуч: спочатку витрати на сировину для одного проміжного продукту, потім помножити на кількість. Обидві частини — це витрати на сировину.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із тематичним блоком 7:</b> ціну «Фруктових» мюслі знижують до $e_2 = 30 - 0{,}1\,b$ €, якщо треба продати $b$ пакетів (попит). За якого $b$ прибуток лише від «Фруктових» мюслі найбільший?</p></div>
+            <div class="b-sol"><p>$G(b) = (30 - 0{,}1 b - 22{,}5) \cdot b - 250 = 7{,}5 b - 0{,}1 b^2 - 250$, $G'(b) = 7{,}5 - 0{,}2 b = 0$: $b = 37{,}5$, тобто 37 або 38 пакетів. Тоді $G(37{,}5) = 281{,}25 - 140{,}625 - 250 \approx -109{,}4$ €: навіть у найкращому разі лишається збиток, самі лише «Фруктові» мюслі не покривають постійних витрат.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Відкрита задача:</b> вигадай маленьку економіку з двох секторів зі свого оточення (наприклад, пекарня й млин). Склади таблицю «витрати — випуск», обчисли $A$ і обернену матрицю Леонтьєва та знайди виробництво для самостійно вибраного нового попиту. Перевір, чи твоя економіка продуктивна.</p></div>
+            <div class="b-sol"><p>Наприклад: млин постачає 30 собі (посівне зерно), 50 пекарні, 20 на ринок (виробництво 100); пекарня постачає 10 млину, 0 собі, 90 на ринок (виробництво 100).
+                $A = \begin{pmatrix} 0{,}3 & 0{,}5 \\ 0{,}1 & 0 \end{pmatrix}$, суми за стовпцями 0,4 і 0,5: продуктивна. Перевір власне обчислення за допомогою $(E - A) \cdot \vec{x} = \vec{y}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Леонтьєв і таблиця «витрати — випуск»" data-toc-k="X" data-toc-short="Леонтьєв">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ОДНА МАТРИЦЯ ДЛЯ ЦІЛОЇ ЕКОНОМІКИ</span></div>
+    <h2>Василь Леонтьєв</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Василь Леонтьєв народився 1905 року в Мюнхені, виріс у Санкт-Петербурзі, захистив докторську дисертацію в Берліні, а 1931 року переїхав до США. 1936 року він опублікував таблицю, у якій економіку Сполучених Штатів
+                було розкладено на багато секторів з усіма постачаннями між ними. Щоб із нею обчислювати, треба було розв’язувати великі системи рівнянь — завдання для перших обчислювальних машин.</p>
+            <p>За аналіз «витрати — випуск» Леонтьєв 1973 року отримав Нобелівську премію з економіки. Сьогодні статистичні служби, у Німеччині — Федеральне статистичне відомство, регулярно публікують такі таблиці.
+                За ними оцінюють, наприклад, скільки робочих місць чи скільки CO₂ пов’язано з додатковим попитом.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Wassily Leontief: Quantitative Input and Output Relations in the Economic System of the United States. The Review of Economic Statistics 18 (3), 1936, с. 105–125 · архів Нобелівської премії, економіка, 1973.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ПОТРЕБА</h4><p>$M_{RE} = M_{RZ} \cdot M_{ZE}$, $\vec{z} = M_{ZE}\,\vec{p}$, $\vec{r} = M_{RE}\,\vec{p}$</p></div>
+        <div><p>30 і 20 пакетів: $\vec{r} = (460;\ 150;\ 140)$</p></div></div>
+    <div class="b-rueck"><div><h4>НАВПАКИ</h4><p>$\vec{p} = M_{ZE}^{-1}\,\vec{z}$ або система рівнянь; перевизначена: перевірити, чи сходиться</p></div>
+        <div><p>Склад: лишається 30 од. фруктів</p></div></div>
+    <div class="b-rueck"><div><h4>ВИТРАТИ</h4><p>$\vec{k}_v = \vec{k}_R M_{RE} + \vec{k}_Z M_{ZE} + \vec{k}_E$, $G = (\vec{e} - \vec{k}_v)\,\vec{p} - K_{\text{fix}}$</p></div>
+        <div><p>$\vec{k}_v = (19{,}5 \;\; 22{,}5)$, $G = 65$ €</p></div></div>
+    <div class="b-rueck"><div><h4>ЛЕОНТЬЄВ</h4><p>$a_{ij} = \tfrac{x_{ij}}{x_j}$, $(E - A)\,\vec{x} = \vec{y}$, $\vec{x} = (E - A)^{-1}\,\vec{y}$</p></div>
+        <div><p>150 од. енергії і 100 од. промислової продукції для ринку: $\vec{x} = \begin{pmatrix} 250 \\ 187{,}5 \end{pmatrix}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="4" data-ph="од."><p class="b-q-text">Скільки од. фруктів потрібно на пакет «Фруктових» мюслі ($m_{32}$ матриці $M_{RE}$)?</p><div class="b-sol"><p>$0 \cdot 1 + 2 \cdot 2$</p></div></div>
+            <div class="b-q" data-ans="7,5" data-ph="€"><p class="b-q-text">Маржинальний дохід з одного пакета «Фруктових» мюслі (ціна 30 €, змінні витрати 22,50 €)?</p><div class="b-sol"><p>$30 - 22{,}5$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">У технологічній матриці кожне постачання ділять на виробництво …</p><div class="b-mc"><button>сектору-постачальника.</button><button>сектору-отримувача.</button><button>усіх секторів разом.</button></div><div class="b-sol"><p>За стовпцями</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="250" data-ph="од."><p class="b-q-text">Виробництво енергії за кінцевого попиту 150 од. енергії і 100 од. промислової продукції?</p><div class="b-sol"><p>$1{,}25 \cdot 150 + 0{,}625 \cdot 100$</p></div></div>
+            <div class="b-q" data-ans="190" data-ph="од."><p class="b-q-text">Щонайбільше 300 од. енергії, попит промисловості 100 од.: скільки енергії може надійти на ринок?</p><div class="b-sol"><p>$1{,}25 y_1 + 62{,}5 \le 300$</p></div></div>
+            <div class="b-q" data-ans="30" data-ph="од."><p class="b-q-text">Склад 520 / 165 / 170 од.: скільки од. фруктів лишається?</p><div class="b-sol"><p>$170 - 140$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-matrizen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ТРЕНУВАННЯ ДО ABITUR</span><span class="b-lab-what">Виробничі зв’язки, витрати, маржинальний дохід</span></span></a>
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-leontief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ТРЕНУВАННЯ ДО ABITUR, ПОГЛИБЛЕНИЙ КУРС</span><span class="b-lab-what">Модель Леонтьєва</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11lk-drehung-verflechtung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВИРОБНИЧІ ЗВ’ЯЗКИ</span><span class="b-lab-what">Вправи з графами Гозінто</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас, поглиблений курс · обов’язковий блок за вибором 2 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-gy11lk.js"></script>
+<script src="../../js/buch-uk/gy11lk.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-uk/bgy13lk.js"></script>
+</body>
+</html>

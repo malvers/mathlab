@@ -16,8 +16,8 @@ window.BuchUK && BuchUK.add('bgy13lk', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs bgy13lk/*)
         // book uk-17 mathe13lk-uk:
-        // module helpers LEO (leontief) and UEB (uebergang): the three sectors, the stages of the beetle, the three providers
-        'Landwirtschaft': 'Сільське господарство', 'Industrie': 'Промисловість', 'Dienstleistung': 'Послуги',
+        // module helpers LEO (leontief) and UEB (uebergang): the three sectors (letters А, П, С in the table, rules below), the stages of the beetle, the three providers
+        'Landwirtschaft': 'Аграрний сектор', 'Industrie': 'Промисловість', 'Dienstleistung': 'Сфера послуг', 'Markt': 'Ринок',
         'Eier': 'Яйця', 'Larven': 'Личинки', 'Käfer': 'Жуки', 'Anbieter A': 'Оператор A', 'Anbieter B': 'Оператор B', 'Anbieter C': 'Оператор C',
         // matrixinverse (wp2-1): Gauss-Jordan scheme (A | E); invertierbar = оборотна, Pivotelement = ведучий елемент
         'nicht invertierbar': 'необоротна', 'Beispielmatrix': 'Приклад матриці',
@@ -44,6 +44,16 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         ['Links steht $E$, rechts steht $A^{-1}$.', 'Ліворуч стоїть $E$, праворуч — $A^{-1}$.'],
         ['$. Probe: $A \\cdot A^{-1} = E$, zum Beispiel erste Zeile mal erste Spalte: $', '$. Перевірка: $A \\cdot A^{-1} = E$, наприклад, перший рядок на перший стовпець: $'],
         ['Das Gleichungssystem $A \\cdot \\vec{x} = ', 'Система рівнянь $A \\cdot \\vec{x} = '], ['$ hat die Lösung $\\vec{x} = A^{-1} \\cdot \\vec{b} = ', '$ має розв’язок $\\vec{x} = A^{-1} \\cdot \\vec{b} = '],
+        // leontief (wp2-2): Endnachfrage = кінцевий попит, Technologiematrix = технологічна матриця, ME = од.
+        ['Endnachfrage Landwirtschaft ', 'Кінцевий попит: аграрний сектор '], ['Endnachfrage Industrie ', 'Кінцевий попит: промисловість '],
+        ['Endnachfrage Dienstleistung ', 'Кінцевий попит: сфера послуг '], ['Endnachfrage ', 'Кінцевий попит '],
+        ['Zeile: liefernder Sektor, Spalte: empfangender Sektor. ', 'Рядок: сектор-постачальник, стовпець: сектор-отримувач. '],
+        ['L = Landwirtschaft, I = Industrie, D = Dienstleistung', 'А — аграрний сектор, П — промисловість, С — сфера послуг'],
+        ['. Summe = Produktion, alle Angaben gerundet in ME.', '. Сума = виробництво, усі значення округлено, в од.'],
+        ['Technologiematrix $A = ', 'Технологічна матриця $A = '], ['$, Leontief-Inverse $', '$, обернена матриця Леонтьєва $'],
+        ['$. Jede Zeile der Tabelle geht auf: Lieferungen an die drei Sektoren plus Endnachfrage ergeben die Produktion. ',
+            '$. Кожен рядок таблиці сходиться: постачання трьом секторам плюс кінцевий попит дають виробництво. '],
+        ['Insgesamt werden ', 'Загалом виробляється '], [' ME erzeugt, damit ', ' од., щоб '], [' ME den Markt erreichen.', ' од. надійшли на ринок.'], [' ME', ' од.'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
@@ -55,6 +65,9 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         [/Zeile (I{1,3}) durch \$([^$]+)\$ teilen: Das Pivotelement wird 1\./g, 'Ділимо рядок $1 на $$$2$$: ведучий елемент стає рівним 1.'],
         [/In Spalte (\d) Nullen erzeugen: \$/g, 'Отримуємо нулі в стовпці $1: $$'],
         [/Schritt (\d+) von (\d+): /g, 'Крок $1 з $2: '],
+        // leontief: the sector letters of the table L, I, D → А, П, С (аграрний сектор, промисловість, сфера послуг)
+        [/<th><\/th><th>L<\/th><th>I<\/th><th>D<\/th>/g, '<th></th><th>А</th><th>П</th><th>С</th>'],
+        [/<tr><th>L<\/th><td>/g, '<tr><th>А</th><td>'], [/<tr><th>I<\/th><td>/g, '<tr><th>П</th><td>'], [/<tr><th>D<\/th><td>/g, '<tr><th>С</th><td>'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
