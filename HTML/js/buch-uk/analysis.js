@@ -86,6 +86,9 @@ window.BuchUK && BuchUK.add('analysis', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs analysis/*)
         // book uk-14 mathe12-uk:
+        // titelbild12 (start page; an SVG aria-label, so a phrase)
+        ['Titelbild: Kurve mit Wendetangente und Ableitung, Binomialverteilung und ein Vektor im Raum',
+            'Обкладинка: крива з дотичною в точці перегину та її похідна, біноміальний розподіл і вектор у просторі'],
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
