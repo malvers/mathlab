@@ -40,6 +40,8 @@
 <!-- Doc's own Supabase account (shared SVP login): table grateful is pinned to that uid (RLS) - nothing personal lives in this file -->
 <script src="../svp/svp-gate.js"></script>
 <script src="../svp/svp-auth.js"></script>
+<!-- DocDo's list on the day pages (the tab "To-Dos"): its requests and rules, shared with other pages -->
+<script src="../js/docdo-data.js"></script>
 <!-- dictation: the shared tap-to-talk engine (listens through pauses, "bin fertig" ends) -->
 <script src="../js/solita-listen.js"></script>
 <!-- StPageFlip 2.0.7 (MIT, no dependencies) - the real page curl of the mock-up; rough.js 4.6.6 (MIT) - pencil strokes -->
@@ -1010,10 +1012,11 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .stage.portrait .xl-geb select { font-size: max(16px, 4.2cqw); }
 
 /* page interior */
-.in { position: absolute; inset: 6.5cqh 8cqw 4.6cqh; display: flex; flex-direction: column; }
-.stf__item.--left .in, .sp-l .in { inset: 6.5cqh 9cqw 4.6cqh 7.5cqw; }
-.stf__item.--right .in, .sp-r .in { inset: 6.5cqh 7.5cqw 4.6cqh 9cqw; }
-.stage.portrait .stf__item .in, .portrait-page .in { inset: 5cqh 7cqw 3.6cqh 9cqw; }
+/* .td-side: the to-dos of the day (the tab "To-Dos") lie exactly where the front's interior does */
+.in, .td-side { position: absolute; inset: 6.5cqh 8cqw 4.6cqh; display: flex; flex-direction: column; }
+.stf__item.--left .in, .sp-l .in, .stf__item.--left .td-side, .sp-l .td-side { inset: 6.5cqh 9cqw 4.6cqh 7.5cqw; }
+.stf__item.--right .in, .sp-r .in, .stf__item.--right .td-side, .sp-r .td-side { inset: 6.5cqh 7.5cqw 4.6cqh 9cqw; }
+.stage.portrait .stf__item .in, .portrait-page .in, .stage.portrait .stf__item .td-side, .portrait-page .td-side { inset: 5cqh 7cqw 3.6cqh 9cqw; }
 .hd { display: flex; flex-direction: column; gap: .4cqh; }
 .hd.r { align-items: flex-end; text-align: right; }
 .stage.portrait .hd.r, .portrait-page .hd.r { align-items: flex-start; text-align: left; }
@@ -1171,7 +1174,7 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
   25%, 75% { opacity: .55; transform: translate(calc(var(--d) * 13%), -2%) scaleX(.72); }
   50% { opacity: .22; transform: translate(calc(var(--d) * 24%), -6%) scaleX(.08); }
 }
-.pg.lifted > .in, .pg.lifted > .back-note { visibility: hidden; }
+.pg.lifted > .in, .pg.lifted > .back-note, .pg.lifted > .td-side { visibility: hidden; }
 /* the back: the same paper, a touch darker, with a faint show-through; the front's content hidden while it shows */
 .back-note { display: none; position: absolute; inset: 6.5cqh 8cqw 4.6cqh; flex-direction: column; }
 .pg.show-back > .in { visibility: hidden; }
@@ -1189,6 +1192,82 @@ body.fest-veil .wo-art .wo-gold { filter: brightness(1.55) saturate(1.3); }
 .back-note textarea.hand { flex: 1; min-height: 0; height: auto; overflow-y: auto; }
 /* the back's note dictates too, its microphone as on the front (Doc, 25.11.2026: "hier auch Mic bitte") - the field box fills the page as the bare field did */
 .back-note .fld { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* ---------- the to-dos of the day (the tab "To-Dos", Doc 24.12.2026: "Dass man da irgendwie eine Taste macht, oben mit To-Dos und
+   dann kommen halt die To-Dos") ----------
+   The morning page turns over to them as the quill turns it to its note; its heading like the front's - TO-DOS with a gold cup,
+   the date, a count - and DocDo's list on the ruled lines of "Meine Vorhaben", ticked in the habit cups. A long list gets a
+   smaller hand first (--tdk, see todoFitAll), then it scrolls - its last line fading while there is more below. */
+.td-side { display: none; --tdk: 1; --jr-pitch: calc(var(--u) * 6.2 * var(--tdk)); }
+@supports (width: round(1.5px, 1px)) { .td-side { --jr-pitch: round(nearest, calc(var(--u) * 6.2 * var(--tdk)), 1px); } }
+.pg.show-todo > .in { visibility: hidden; }
+.pg.show-todo > .back-note { display: none; }
+.pg.show-todo > .td-side { display: flex; }
+.td-side .hd { margin-bottom: 1.4cqh; }
+.hd .nm .td-cup { width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); }
+.td-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  background: linear-gradient(180deg, transparent calc(100% - 1px), rgba(60, 95, 150, .18) 0) 0 0 / 100% var(--jr-pitch) repeat-y local; }
+.td-body.more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--jr-pitch) * 1.2), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--jr-pitch) * 1.2), transparent); }
+/* a section's label stands on its own line: the priorities with a dot in DocDo's colours */
+.td-lbl { display: flex; align-items: flex-end; gap: calc(var(--u) * 1.2); height: var(--jr-pitch); padding-bottom: calc(var(--jr-pitch) * .14);
+  font-family: var(--display); font-weight: 700; font-size: calc(var(--u) * 2 * var(--tdk)); letter-spacing: .2em; color: var(--ochre); text-transform: uppercase; }
+.td-lbl b { font-weight: 500; letter-spacing: .1em; color: var(--print-soft); }
+.td-lbl[data-p]::before { content: ''; align-self: center; translate: 0 18%; width: calc(var(--u) * 1.3); height: calc(var(--u) * 1.3); border-radius: 50%; flex: none;
+  background: rgb(var(--tdp)); box-shadow: 0 0 0 max(.5px, calc(var(--u) * .12)) rgba(60, 40, 10, .35); }
+.td-lbl[data-p="1"] { --tdp: 176, 36, 24; }
+.td-lbl[data-p="2"] { --tdp: 245, 194, 66; }
+.td-lbl[data-p="3"] { --tdp: 121, 158, 49; }
+.td-list { margin: 0; padding: 0; list-style: none; }
+.td-it { display: flex; align-items: flex-start; gap: calc(var(--u) * 1.2); min-height: var(--jr-pitch); margin: 0; }
+.td-it.lv2 { padding-left: calc(var(--u) * 4.6); }
+.td-it.lv3 { padding-left: calc(var(--u) * 9.2); }
+.td-box { flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 4.2); height: var(--jr-pitch);
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+.td-side .td-box i { width: calc(var(--u) * 3.1 * var(--tdk)); height: calc(var(--u) * 3.1 * var(--tdk)); }
+.td-it.lv2 .td-box i, .td-it.lv3 .td-box i { width: calc(var(--u) * 2.5 * var(--tdk)); height: calc(var(--u) * 2.5 * var(--tdk)); }
+button.td-box { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.td-box:hover i { border-color: #8f6a1e; }
+button.td-box:focus { outline: none; }
+button.td-box:focus-visible i { outline: max(1.5px, calc(var(--u) * .25)) solid var(--ochre); outline-offset: 2px; }
+.td-it.pop .td-box i::before { animation: jr-drop .45s cubic-bezier(.3, 1.5, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .td-it.pop .td-box i::before { animation: none; } }
+/* the text in the book's hand (or its print, Druckschrift), whole lines when it wraps; a ticked one quieter */
+.td-tx { flex: 1; min-width: 0; font: 500 calc(var(--u) * 5 * var(--tdk)) / var(--jr-pitch) var(--hand); color: var(--pen); text-shadow: 0 0 .5px rgba(28, 58, 140, .35); overflow-wrap: anywhere; }
+.td-it.lv2 .td-tx, .td-it.lv3 .td-tx { font-size: calc(var(--u) * 4.5 * var(--tdk)); }
+.stage.typed .td-tx { font: 400 calc(var(--u) * 3.2 * var(--tdk)) / var(--jr-pitch) var(--read); color: var(--ink); text-shadow: none; }
+.td-it.done .td-tx { color: var(--print-soft); text-shadow: none; }
+.td-up { color: var(--print-soft); }
+/* the small notes after the text: a WV date, "neu", a surprise never (they are left out) */
+.td-tag { margin-left: .5em; font: italic calc(var(--u) * 2.2 * var(--tdk)) / 1 var(--read); color: var(--print-soft); white-space: nowrap; }
+.td-tag.wv { color: var(--ypsi-ink); font-style: normal; font-family: var(--display); font-size: calc(var(--u) * 1.7 * var(--tdk)); letter-spacing: .12em; }
+.td-none { margin: 0; height: calc(var(--jr-pitch) * 2); display: flex; align-items: flex-end; padding-bottom: calc(var(--jr-pitch) * .1);
+  font-family: var(--script); font-size: calc(var(--u) * 3.6 * var(--sk)); line-height: 1; color: var(--print-soft); }
+/* the foot: DocDo itself (to add, edit, sort), the word as on the front */
+.td-side .ft { padding-top: 1cqh; }
+.td-open { font-family: var(--display); font-size: calc(var(--u) * 1.9); letter-spacing: .16em; text-transform: uppercase; color: var(--ochre); text-decoration: none; }
+.td-open:hover { color: var(--ypsi-ink); }
+/* the phone: Doc's large print (never below 18 px), the hand a little larger too */
+.stage.portrait .td-tx { font-size: max(18px, calc(var(--u) * 5.4 * var(--tdk))); }
+.stage.portrait .td-it.lv2 .td-tx, .stage.portrait .td-it.lv3 .td-tx { font-size: max(17px, calc(var(--u) * 4.9 * var(--tdk))); }
+.stage.portrait.typed .td-tx { font-size: max(18px, calc(var(--u) * 3.6 * var(--tdk))); }
+.stage.portrait .td-side { --jr-pitch: max(26px, calc(var(--u) * 6.8 * var(--tdk))); }
+.stage.portrait .td-lbl { font-size: max(11px, calc(var(--u) * 2.2 * var(--tdk))); }
+.stage.portrait .td-tag { font-size: max(12px, calc(var(--u) * 2.4 * var(--tdk))); }
+/* the tab: lit while the mode is on - the gold of a selected tab (.sel belongs to the pages that are open, see markTabs) */
+#todoBtn[hidden] { display: none; }
+/* the phone: the tab hangs from the foot of the book, in the middle (the ribbon ends on the left), the same leather and gold
+   turned upside down - the tabs on top have room for "Inhalt" beside the five days only */
+#regFoot { top: 100%; bottom: auto; left: 50%; right: auto; translate: -50% 0; align-items: flex-start; }
+#regFoot:empty { display: none; }
+.reg.foot button { border: 2px solid transparent; border-top: 0; border-radius: 0 0 10px 10px; padding-top: 0; padding-bottom: 5px;
+  justify-content: flex-end; flex-direction: column-reverse; box-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.reg.foot button::before { inset: 0 3px 3px; border: 1px solid rgba(226, 189, 92, .55); border-top: 0; border-radius: 0 0 7px 7px; }
+.reg.foot button::after { border-radius: 0 0 8px 8px; }
+#regFoot #todoBtn.on { box-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 3px 12px rgba(245, 194, 66, .4); }
+.reg.l #todoBtn.on { color: #233a63; text-shadow: 0 1px 0 rgba(255, 246, 220, .55); box-shadow: 0 -1px 3px rgba(0, 0, 0, .45), 0 -3px 12px rgba(245, 194, 66, .4); }
+.reg.l #todoBtn.on::after { opacity: 1; }
+.reg.l #todoBtn.on::before { border-color: rgba(110, 79, 16, .5); }
+.reg.l #todoBtn.on svg { filter: none; }
 /* the evening page's back: the day's photos as old prints glued in with album corners - the weekly thought's navy leather with
    its gold edge - each a little askew, on a wall of one to six (more: three across, the wall scrolls). Each print is a size
    container of its own cell, so it keeps its picture's proportions at any size: as wide as the cell allows, unless its height
@@ -1661,11 +1740,11 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
 .hb { display: inline-flex; align-items: center; gap: 1.1cqw; border: 0; background: none; padding: 0; cursor: pointer;
   font-family: var(--script); font-weight: 400; font-size: calc(var(--u) * 2.75 * var(--sk)); line-height: 1; color: #2a2620; }
 /* habit cups: a fine double gold rim with a slightly sunk paper inside, ticked with the same calligraphic tick as the clocks */
-.hb i, .jr-box i, .jr-cups i { position: relative; width: calc(var(--u) * 2.9); height: calc(var(--u) * 2.9); border-radius: 50%; display: inline-block; flex: none;
+.hb i, .jr-box i, .jr-cups i, .td-box i, .td-cup { position: relative; width: calc(var(--u) * 2.9); height: calc(var(--u) * 2.9); border-radius: 50%; display: inline-block; flex: none;
   border: max(1px, calc(var(--u) * .18)) solid #b8913a; background: radial-gradient(circle at 40% 35%, #fffaf0, #efe3c6);
   box-shadow: 0 0 0 max(.5px, calc(var(--u) * .1)) rgba(255, 250, 235, .9), 0 0 0 max(1px, calc(var(--u) * .22)) rgba(184, 145, 58, .45), inset 0 calc(var(--u) * .12) calc(var(--u) * .25) rgba(90, 65, 20, .28); }
 /* done: a gold ball lies in the cup instead of a green tick (Doc, 24.11.2026: "einen goldenen, als wäre da eine goldene Kugel drüber") */
-.hb.on i::before, .jr-it.done .jr-box i::before, .jr-cups i.on::before { content: ''; position: absolute; inset: 8%; border-radius: 50%;
+.hb.on i::before, .jr-it.done .jr-box i::before, .jr-cups i.on::before, .td-it.done .td-box i::before, .td-cup::before { content: ''; position: absolute; inset: 8%; border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #fffbe2 0, #f7dc8a 18%, #d9ad4c 48%, #a6762a 78%, #6e4812 100%);
   box-shadow: 0 calc(var(--u) * .12) calc(var(--u) * .3) rgba(70, 45, 10, .45), inset 0 calc(var(--u) * -.15) calc(var(--u) * .25) rgba(90, 55, 10, .35); }
 
@@ -2026,7 +2105,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
    lines - its text has the line's pitch as line height, so the next one still starts on a line */
 .jr-list { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; scrollbar-width: none;
   background: linear-gradient(180deg, transparent calc(100% - 1px), rgba(60, 95, 150, .18) 0) 0 0 / 100% var(--jr-pitch) repeat-y local; }
-.jr-list::-webkit-scrollbar { display: none; }
+.jr-list::-webkit-scrollbar, .td-body::-webkit-scrollbar { display: none; }
 .jr-it { display: flex; align-items: flex-start; gap: calc(var(--u) * 1.4); min-height: var(--jr-pitch); margin: 0; }
 .jr-box, .jr-plus { flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 4.6); height: var(--jr-pitch);
   margin: 0; padding: 0; border: 0; background: none; color: inherit; }
@@ -2463,8 +2542,12 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div class="reg" id="reg" aria-label="Die letzten fünf Tage"></div>
       <!-- the left register tab: contents - all 365 days and the parts of the book -->
       <!-- the tabs on the left: the contents, then the settings, the introduction and "Mein Jahr" (Doc, 02.12.2026: "mach da auch
-           Einstellungen und Einführung und 2027"); pressed on their own pages they turn back to the open day -->
-      <div class="reg l" id="regToc"><button class="has" id="tocBtn" data-back="toc1 toc2" aria-label="Inhalt öffnen"><span>Inhalt</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h11"/></svg></button><button class="has wide" data-go="set1" data-back="set1 set2" aria-label="Einstellungen öffnen"><span>Einstellungen</span><svg viewBox="0 0 20 14" aria-hidden="true"><circle cx="10" cy="7" r="3.7"/><circle cx="10" cy="7" r="1.1"/><path d="M13.4 8.4L15.2 9.1M11.4 10.4L12.1 12.2M8.6 10.4L7.9 12.2M6.6 8.4L4.8 9.1M6.6 5.6L4.8 4.9M8.6 3.6L7.9 1.8M11.4 3.6L12.1 1.8M13.4 5.6L15.2 4.9"/></svg></button><button class="has wide" data-go="intro1" data-back="intro1 intro2 intro3 intro4 intro5 intro6" aria-label="Einführung öffnen"><span>Einführung</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5 3.2C5 2.2 8 2.3 10 3.7C12 2.3 15 2.2 17.5 3.2V11.6C15 10.7 12 10.8 10 12.2C8 10.8 5 10.7 2.5 11.6Z M10 3.7V12.2"/></svg></button><button class="has" id="jahrBtn" data-go="jahrL" data-back="jahrL jahrR" aria-label="Mein Jahr öffnen"><span>2027</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M10.0 1.5L11.5 5.4L15.6 5.6L12.4 8.2L13.5 12.2L10.0 9.9L6.5 12.2L7.6 8.2L4.4 5.6L8.5 5.4Z"/></svg></button></div>
+           Einstellungen und Einführung und 2027"); pressed on their own pages they turn back to the open day
+           and DocDo's to-dos of the day, a mode of its own (Doc, 24.12.2026: "eine Taste ... oben mit To-Dos") - only in Doc's own
+           book with his login, never in a guest's -->
+      <div class="reg l" id="regToc"><button class="has" id="tocBtn" data-back="toc1 toc2" aria-label="Inhalt öffnen"><span>Inhalt</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h11"/></svg></button><button class="has wide" data-go="set1" data-back="set1 set2" aria-label="Einstellungen öffnen"><span>Einstellungen</span><svg viewBox="0 0 20 14" aria-hidden="true"><circle cx="10" cy="7" r="3.7"/><circle cx="10" cy="7" r="1.1"/><path d="M13.4 8.4L15.2 9.1M11.4 10.4L12.1 12.2M8.6 10.4L7.9 12.2M6.6 8.4L4.8 9.1M6.6 5.6L4.8 4.9M8.6 3.6L7.9 1.8M11.4 3.6L12.1 1.8M13.4 5.6L15.2 4.9"/></svg></button><button class="has wide" data-go="intro1" data-back="intro1 intro2 intro3 intro4 intro5 intro6" aria-label="Einführung öffnen"><span>Einführung</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5 3.2C5 2.2 8 2.3 10 3.7C12 2.3 15 2.2 17.5 3.2V11.6C15 10.7 12 10.8 10 12.2C8 10.8 5 10.7 2.5 11.6Z M10 3.7V12.2"/></svg></button><button class="has" id="jahrBtn" data-go="jahrL" data-back="jahrL jahrR" aria-label="Mein Jahr öffnen"><span>2027</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M10.0 1.5L11.5 5.4L15.6 5.6L12.4 8.2L13.5 12.2L10.0 9.9L6.5 12.2L7.6 8.2L4.4 5.6L8.5 5.4Z"/></svg></button><button class="has wide" id="todoBtn" data-back="" aria-pressed="false" aria-label="To-Dos des Tages zeigen" title="To-Dos aus DocDo" hidden><span>To-Dos</span><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1.6 3.4L3.3 5.1L6.4 1.8M9 3.5H18.5M1.6 10.2L3.3 11.9L6.4 8.6M9 10.3H18.5"/></svg></button></div>
+      <!-- the phone: the tabs on top have room for "Inhalt" only, so the to-dos' tab hangs from the book's foot (todoPlace) -->
+      <div class="reg l foot" id="regFoot"></div>
       <div id="flipHost"></div>
       <!-- the flap closure of the closed book: a click folds it open to the right, then the cover turns -->
       <div class="clasp" id="clasp"><button class="clasp-flip" id="claspBtn" aria-label="Buch öffnen"><span class="clasp-wob"><span class="f front"></span><span class="f back"></span></span></button></div>
@@ -2879,6 +2962,8 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       <div class="bn-t">Notiz zum Morgen</div><div class="bn-d"></div>
       <div class="fld"><textarea class="hand" data-k="n1" rows="12" style="--rows: 12" placeholder="was dir noch einfällt …" aria-label="Notiz zum Morgen"></textarea><button class="mic" aria-label="Diktat"></button></div>
     </div>
+    <!-- the to-dos of the day (the tab "To-Dos", filled by todoPaint): this page turns over to them while the mode is on -->
+    <div class="td-side" aria-hidden="true"></div>
   </div>
 </template>
 
@@ -4064,7 +4149,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
     const k = Math.min(1, ...txs.map(t => t.clientWidth / Math.max(1, t.scrollWidth)));
     stage.style.setProperty('--qk', String(Math.max(.55, Math.floor(k * 100) / 100)));
   }
-  const growAll = () => { fitQuestions(); $$('.pg').forEach(fitPage); };
+  const growAll = () => { fitQuestions(); $$('.pg').forEach(fitPage); todoFitAll(); };
   document.addEventListener('scroll', e => { const t = e.target; if (t.matches && t.matches('textarea.hand')) fades(t); }, true);
   function syncField(k, from) {
     $$('textarea[data-k="' + k + '"]').forEach(o => {
@@ -4133,7 +4218,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
   /* StPageFlip prevents mousedown on everything except a/button - let fields and controls keep their events */
   /* select too: without it the flip library ate the press on the birthday's "Tag" and "Monat" and the list opened only now
      and then (Doc, 02.12.2026: "Tag Monat lassen sich nicht doll clicken") */
-  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .gdw .photo, .mic, input, select, .jr-grip')) e.stopPropagation(); };
+  const keepEvent = e => { if (e.target.closest && e.target.closest('textarea, .ring, .hb, .wk-go, .gdw .photo, .mic, input, select, .jr-grip, .td-body')) e.stopPropagation(); };
   document.addEventListener('mousedown', keepEvent, true);
   document.addEventListener('touchstart', keepEvent, { capture: true, passive: true });
   /* A press anywhere outside the writing leaves the field, as Escape does (Doc, 30.11.2026: "Wenn ich irgendwo hinklicke,
@@ -4708,6 +4793,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       setText(d, '.ft .pn', String(dayNo(k)));
       rekey(d, k);
       if (spec.kind === 'morgen') {
+        todoPage(d);   /* the to-dos of the day, while that mode is on (todoMode) */
         const t = d.querySelector('textarea[data-k^="m1@"]');
         if (t && entries[k] && entries[k].length > 1) { t.readOnly = true; t.title = 'Mehrere Einträge an diesem Tag – bearbeiten in Grateful'; t.classList.add('multi'); }
       }
@@ -5177,7 +5263,7 @@ html.sf-3 .stage:not(.portrait) .habits .hb { font-size: calc(var(--u) * 2.75 * 
       : { width: 400, height: 640, size: 'stretch', minWidth: 5000, maxWidth: 2000, minHeight: 200, maxHeight: 3000, usePortrait: true,
           showCover: true, drawShadow: true, maxShadowOpacity: 0.55, flippingTime: 850, mobileScrollSupport: true, disableFlipByClick: true, startPage: start });
     /* a turned page lands front up again - except an evening page in photo mode, which stays on its photos (fotoMode) */
-    pf.on('flip', e => { $$('.tflip').forEach(x => x.remove()); $$('.pg.show-back, .pg.lifted').forEach(g => { g.classList.remove('turning', 'lifted'); if (!(fotoMode && g.querySelector('.bn-fotos'))) g.classList.remove('show-back'); }); stage.classList.toggle('note-open', !!$$('.pg.show-back').length); idx = e.data; fillNear(idx); updateStage(); setTimeout(growAll, 30); const k = (SEQ[mode][idx] || {}).kind; if (k === 'toc1' || k === 'toc2') renderTocPages(); keepPage(); });
+    pf.on('flip', e => { $$('.tflip').forEach(x => x.remove()); $$('.pg.show-back, .pg.lifted').forEach(g => { g.classList.remove('turning', 'lifted'); if (!(fotoMode && g.querySelector('.bn-fotos'))) g.classList.remove('show-back'); }); todoSync(); stage.classList.toggle('note-open', !!$$('.pg.show-back, .pg.show-todo').length); idx = e.data; fillNear(idx); updateStage(); setTimeout(growAll, 30); const k = (SEQ[mode][idx] || {}).kind; if (k === 'toc1' || k === 'toc2') renderTocPages(); keepPage(); });
     pf.on('changeState', e => {
       state = e.data;
       if (state === 'read') {
@@ -5832,15 +5918,18 @@ ${edge}
      the back is the note of that morning (n1, kept with the day like the answers); the evening page's back holds the day's
      photos (since 03.12.2026, see openFotos) and turns over the same way. */
   const TURN_MS = 1150;
-  function turnNote(pg, toBack) {
-    if (!pg || pg.classList.contains('turning') || pg.classList.contains('show-back') === toBack) return;
-    if (pg.querySelector('.bn-fotos')) fotoModeSet(toBack, pg);   /* the evening page's photos: a mode for every day */
+  /* cls: 'show-back' (the note, the photos) or 'show-todo' (the to-dos of the day, .td-side - see todoSet) */
+  function turnNote(pg, toBack, cls = 'show-back') {
+    if (!pg || pg.classList.contains('turning') || pg.classList.contains(cls) === toBack) return;
+    const todo = cls === 'show-todo', sideSel = todo ? '.td-side' : '.back-note';
+    if (!todo && pg.querySelector('.bn-fotos')) fotoModeSet(toBack, pg);   /* the evening page's photos: a mode for every day */
     const leaf = pg.closest('.leaf'), wrap = $('#bookwrap');
     const settle = () => {
-      pg.classList.toggle('show-back', toBack);
-      pg.querySelector('.back-note').setAttribute('aria-hidden', String(!toBack));
-      stage.classList.toggle('note-open', !!$$('.pg.show-back').length);
-      if (toBack) { const t = pg.querySelector('.back-note textarea'); if (t) t.focus({ preventScroll: true }); }
+      pg.classList.toggle(cls, toBack);
+      pg.querySelector(sideSel).setAttribute('aria-hidden', String(!toBack));
+      stage.classList.toggle('note-open', !!$$('.pg.show-back, .pg.show-todo').length);
+      if (toBack && !todo) { const t = pg.querySelector('.back-note textarea'); if (t) t.focus({ preventScroll: true }); }
+      if (todo) todoFitAll();
     };
     /* the drawing of a music day beside the date belongs to the front: it goes while the back is up (woPlaceArt) */
     const artAgain = () => { if (woK) woPlaceArt(); };
@@ -5850,7 +5939,7 @@ ${edge}
     const side = (back, cls) => {
       const l = leaf.cloneNode(false), c = pg.cloneNode(true);
       l.removeAttribute('style'); l.classList.add('tf-face', cls);
-      c.classList.remove('turning', 'lifted'); c.classList.toggle('show-back', back);
+      c.classList.remove('turning', 'lifted'); c.classList.toggle(cls, back);
       const from = pg.querySelectorAll('textarea, input'), to = c.querySelectorAll('textarea, input');
       from.forEach((x, i) => { if (to[i]) { to[i].value = x.value; to[i].checked = x.checked; } });
       c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
@@ -7087,6 +7176,204 @@ ${edge}
     if (b.dataset.back.split(' ').includes(here)) { goPage('morgen@' + (regDay || TODAY)); return; }
     goPage(b.dataset.go);
   }));
+  /* ---------- DocDo's to-dos on the day pages (Doc, 24.12.2026: "Wäre natürlich total cool, wenn man diese To-Dos gleich ins
+     Tagebuch übernehmen würde. Dass man da irgendwie eine Taste macht, oben mit To-Dos und dann kommen halt die To-Dos") ----------
+     The tab "To-Dos" (on the desk on top beside "Mein Jahr", on the phone at the book's foot) is a mode, like the photos': on, every morning page shows the to-dos of its day instead of the
+     morning questions - the page in view turns over to them as the quill turns it to its note, the others are turned already
+     when the book comes to them; pressed again (or Escape) they all turn back. Kept in this browser (TODO_KEY).
+     A day's page (one page per day, its date on top): today the open items by priority with their sub-items under them, the WV
+     items due, what was ticked today; a day gone by what was ticked and what was added that day; a day to come the WV items
+     due then; a day with nothing says so quietly. Today's can be ticked, and unticked under "Heute erledigt" - DocDo's own
+     request and rules (js/docdo-data.js), so DocDo shows it at once. Adding, editing, sorting stay in DocDo (the link at the foot).
+     Only Doc's own book with his login: never in a guest's book, a book given by name or the ?gast=1 view (no tab, no request),
+     never a surprise (private - the module leaves them out: the book may be shown to the one he shares it with). */
+  const TODO_KEY = 'tagebuch-todos', TODO_CACHE = 'tagebuch-todos-cache';
+  const DD = window.docdoData;
+  const todoAllowed = !GUEST && !!DD && !!auth && (!FUER_LINK || FUER_OWN);
+  const todoOk = () => todoAllowed && auth.hasSession();
+  let todoMode = false;
+  try { todoMode = todoAllowed && localStorage.getItem(TODO_KEY) === '1'; } catch (e) { }
+  let todos = null, todoAt = 0, todoLoading = null, todoBusy = 0, todoPop = 0;
+  const todoBtn = $('#todoBtn');
+  if (todoBtn) todoBtn.hidden = !todoAllowed;
+  /* DocDo beside the book (on docalvers.de and here: its folder), else its own app */
+  const TODO_URL = /\/tagebuch\//.test(location.pathname) ? '../todo/' : 'https://doc-todo.pages.dev/';
+  const nowDay = () => iso(new Date());
+  /* the last known list at once (also without network), then the database's */
+  if (todoAllowed) try { const c = JSON.parse(localStorage.getItem(TODO_CACHE)); if (Array.isArray(c)) todos = c; } catch (e) { }
+  function todoCacheSave() { try { localStorage.setItem(TODO_CACHE, JSON.stringify(todos || [])); } catch (e) { } }
+  /* every open item, and all ticked or added since the book's first day */
+  function todoLoad(force) {
+    if (!todoOk()) return Promise.resolve();
+    if (todoLoading) return todoLoading;
+    if (!force && todos && Date.now() - todoAt < 30e3) return Promise.resolve();
+    todoLoading = DD.load(auth, new Date(YEAR, 0, 1))
+      .then(rows => { if (todoBusy) return; todos = rows; todoAt = Date.now(); todoCacheSave(); todoRepaint(); })
+      .catch(e => { if (todoMode) toast('To-Dos nicht geladen: ' + e.message); })
+      .finally(() => { todoLoading = null; });
+    return todoLoading;
+  }
+
+  const todoDate = s => { const d = dateOf(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.'; };
+  /* one line: the cup (a button only where it can be ticked), the text, before it the items it stands under (o.path, in lists
+     without the tree), after it a WV date gone by (o.wv) or "neu" (o.neu); o.lv = its level under its item (1 = a plain one) */
+  function todoRow(x, o) {
+    const box = o.tick
+      ? '<button class="td-box" type="button" aria-label="' + (x.done ? 'Wieder offen: ' : 'Abhaken: ') + esc(x.text) + '"><i></i></button>'
+      : '<span class="td-box" aria-hidden="true"><i></i></span>';
+    const tags = (o.wv ? ' <span class="td-tag wv">WV ' + todoDate(x.wv_date) + '</span>' : '') + (o.neu ? ' <span class="td-tag">neu</span>' : '');
+    return '<li class="td-it' + (x.done ? ' done' : '') + (o.lv > 1 ? ' lv' + o.lv : '') + (todoPop === x.id ? ' pop' : '') + '" data-id="' + x.id + '">' + box +
+      '<span class="td-tx">' + (o.path ? '<span class="td-up">' + esc(o.path) + ' › </span>' : '') + esc(x.text) + tags + '</span></li>';
+  }
+  /* what a day shows: { meta, empty, parts: [{ label, p, n, rows }] } */
+  function todoDay(day) {
+    const list = todos || [], now = nowDay(), T = DD.tree(list), byId = new Map(list.map(x => [x.id, x]));
+    const path = x => { const up = []; for (let p = byId.get(x.parent_id), n = 0; p && n < DD.LEVELS; p = byId.get(p.parent_id), n++) up.unshift(p.text); return up.join(' › '); };
+    const doneOn = list.filter(x => x.done && DD.dayOf(x.done_at) === day).sort((a, b) => Date.parse(b.done_at) - Date.parse(a.done_at) || b.id - a.id);
+    const parts = [];
+    if (day === now) {
+      /* an open item with its open sub-items under it, as in DocDo (unfolded) */
+      const nest = (x, lv, wv) => [todoRow(x, { tick: true, lv, wv })].concat(...T.kidsOf(x).filter(k => !k.done).sort(DD.byPos).map(k => nest(k, lv + 1)));
+      const plain = list.filter(x => !x.done && !T.parentOf(x));
+      const due = plain.filter(x => DD.due(x, day)).sort((a, b) => a.wv_date.localeCompare(b.wv_date) || DD.byPos(a, b));
+      if (due.length) parts.push({ label: 'Wiedervorlage', rows: [].concat(...due.map(x => nest(x, 1, x.wv_date < day))) });
+      for (const p of DD.PRIOS) {
+        const g = plain.filter(x => x.prio === p && !x.wv_date).sort(DD.byPos);
+        if (g.length) parts.push({ label: 'Prio ' + p, p, rows: [].concat(...g.map(x => nest(x, 1))) });
+      }
+      const open = parts.reduce((n, s) => n + s.rows.length, 0);
+      if (doneOn.length) parts.push({ label: 'Heute erledigt', rows: doneOn.map(x => todoRow(x, { tick: true, lv: 1, path: path(x) })) });
+      return { meta: open + ' offen · ' + doneOn.length + ' erledigt', empty: 'Alles erledigt.', parts };
+    }
+    if (day < now) {
+      const made = list.filter(x => DD.dayOf(x.created_at) === day), madeIds = new Set(made.map(x => x.id)), doneIds = new Set(doneOn.map(x => x.id));
+      if (doneOn.length) parts.push({ label: 'Erledigt', rows: doneOn.map(x => todoRow(x, { lv: 1, path: path(x), neu: madeIds.has(x.id) })) });
+      const rest = made.filter(x => !doneIds.has(x.id)).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.id - b.id);
+      if (rest.length) parts.push({ label: 'Neu', rows: rest.map(x => todoRow(x, { lv: 1, path: path(x) })) });
+      return { meta: doneOn.length + ' erledigt · ' + made.length + ' neu', empty: 'An diesem Tag nichts.', parts };
+    }
+    const wv = list.filter(x => !x.done && x.wv_date === day).sort(DD.byPos);
+    if (wv.length) parts.push({ label: 'Wiedervorlage', rows: wv.map(x => todoRow(x, { lv: 1, path: path(x) })) });
+    return { meta: wv.length === 1 ? '1 Wiedervorlage' : wv.length + ' Wiedervorlagen', empty: 'Nichts vor.', parts };
+  }
+  /* the page: the heading as on the front (TO-DOS, the date, the count), the lists, the foot with the way to DocDo */
+  function todoPaint(side, day) {
+    const D = todos ? todoDay(day) : null;
+    const body = !D ? '<p class="td-none">' + (todoOk() ? 'Die To-Dos kommen …' : 'Für die To-Dos bitte anmelden.') + '</p>'
+      : !D.parts.length ? '<p class="td-none">' + D.empty + '</p>'
+      : D.parts.map(s => '<div class="td-lbl"' + (s.p ? ' data-p="' + s.p + '"' : '') + '>' + s.label + ' <b>(' + s.rows.length + ')</b></div><ul class="td-list">' + s.rows.join('') + '</ul>').join('');
+    const html = '<div class="hd"><div class="nm">TO-DOS<i class="td-cup" aria-hidden="true"></i></div><div class="dt">' + longDate(day).replace(/ \d{4}$/, '') +
+      '</div><div class="mt">' + (D ? D.meta : 'DocDo') + '</div></div><div class="td-body">' + body + '</div>' +
+      '<div class="ft"><a class="td-open" href="' + TODO_URL + '">DocDo öffnen</a><span>To-Dos</span></div>';
+    if (side._html === html) return;
+    const old = side.querySelector('.td-body'), top = old ? old.scrollTop : 0;
+    side.innerHTML = html; side._html = html;
+    if (top) side.querySelector('.td-body').scrollTop = top;
+  }
+  /* a morning page as the mode wants it: its to-dos painted and up, or its front - not while it is turning */
+  function todoPage(leaf) {
+    const pg = leaf && leaf.querySelector('.pg'), side = pg && pg.querySelector('.td-side'), day = leaf && leaf.dataset.day;
+    if (!side || !day) return;
+    const on = todoMode && todoOk();
+    if (on) todoPaint(side, day);
+    if (pg.classList.contains('turning')) return;
+    pg.classList.toggle('show-todo', on);
+    side.setAttribute('aria-hidden', String(!on));
+  }
+  function todoSync() {
+    $$('.leaf.p-morgen[data-filled]').forEach(todoPage);
+    stage.classList.toggle('note-open', !!$$('.pg.show-back, .pg.show-todo').length);
+    todoTab();
+  }
+  function todoRepaint() { todoSync(); todoFitAll(); }
+  /* a long list gets a smaller hand first, down to 72 %, then it scrolls (only a page in view can be measured; no state used
+     here, growAll calls it from the start) */
+  function todoFitAll() {
+    document.querySelectorAll('.pg.show-todo > .td-side').forEach(side => {
+      const body = side.querySelector('.td-body');
+      if (!body || !body.clientHeight) return;
+      let k = 1;
+      side.style.setProperty('--tdk', '1');
+      while (k > .72 && body.scrollHeight > body.clientHeight + 1) { k = Math.round((k - .04) * 100) / 100; side.style.setProperty('--tdk', String(k)); }
+      todoMore(body);
+    });
+  }
+  /* more below: the last line fades out until the list is scrolled to its end */
+  const todoMore = body => body.classList.toggle('more', body.scrollTop + body.clientHeight < body.scrollHeight - 2);
+  document.addEventListener('scroll', e => { const t = e.target; if (t.classList && t.classList.contains('td-body')) todoMore(t); }, true);
+  function todoTab() {
+    if (!todoBtn) return;
+    todoBtn.classList.toggle('on', todoMode);
+    todoBtn.setAttribute('aria-pressed', String(todoMode));
+    todoBtn.setAttribute('aria-label', todoMode ? 'To-Dos ausblenden' : 'To-Dos des Tages zeigen');
+  }
+  /* the tab: the morning page in view turns over (or back), every other one follows at once; away from the days the book
+     turns to the open day's morning page - on the phone also from its thought or its evening */
+  function todoSet(on) {
+    if (on && !todoOk()) { toast('Für die To-Dos bitte anmelden.'); return; }
+    todoMode = on;
+    try { localStorage.setItem(TODO_KEY, on ? '1' : '0'); } catch (e) { }
+    todoTab();
+    const here = SEQ[mode][idx] || {}, day = DAYPAGE.has(here.kind) ? here.key : '';
+    const inView = l => { const r = l.getBoundingClientRect(); return r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; };
+    const leaf = $$('.leaf.p-morgen[data-filled]').find(inView);
+    $$('.leaf.p-morgen[data-filled]').forEach(l => { if (l !== leaf) todoPage(l); });
+    if (leaf) {
+      if (on) todoPaint(leaf.querySelector('.td-side'), leaf.dataset.day);
+      turnNote(leaf.querySelector('.pg'), on, 'show-todo');
+    } else {
+      stage.classList.toggle('note-open', !!$$('.pg.show-back, .pg.show-todo').length);
+      if (on) goPage('morgen@' + (day || regDay || TODAY));
+    }
+    if (on) todoLoad(true);
+  }
+  /* a tick on today's page: at once on the page, then DocDo's request; on failure back as it was */
+  async function todoTick(id) {
+    const x = (todos || []).find(y => y.id === id);
+    if (!x || !todoOk()) return;
+    const changes = DD.toggleChanges(todos, x);
+    const before = changes.map(([y, n]) => Object.fromEntries(Object.keys(n).map(k => [k, y[k]])));
+    changes.forEach(([y, n]) => Object.assign(y, n));
+    todoPop = x.done ? x.id : 0;
+    todoBusy++;
+    todoRepaint();
+    todoPop = 0;
+    try {
+      await DD.save(auth, changes);
+      todoAt = Date.now(); todoCacheSave();
+      const n = changes.length - 1;
+      if (n) toast(n === 1 ? 'Der offene Unterpunkt steht jetzt eine Ebene höher.' : 'Die ' + n + ' offenen Unterpunkte stehen jetzt eine Ebene höher.');
+    } catch (e) {
+      changes.forEach(([y], i) => Object.assign(y, before[i]));
+      todoRepaint();
+      toast('Nicht gespeichert (' + e.message + ') – bitte nochmal.');
+    } finally { todoBusy--; }
+  }
+  if (todoBtn) todoBtn.addEventListener('click', () => todoSet(!todoMode));
+  /* on top beside "Mein Jahr" on the desk; on the phone, where the top has room for "Inhalt" only, at the book's foot */
+  function todoPlace() {
+    const home = PHONE.matches ? $('#regFoot') : $('#regToc');
+    if (todoBtn && home && todoBtn.parentElement !== home) home.appendChild(todoBtn);
+  }
+  todoPlace();
+  if (PHONE.addEventListener) PHONE.addEventListener('change', todoPlace); else PHONE.addListener(todoPlace);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.td-side button.td-box');
+    const li = b && b.closest('.td-it');
+    if (li) todoTick(+li.dataset.id);
+  });
+  /* after the book is built (start): the list when the mode is on; fresh again when the book comes back to the front, and a
+     new day moves "today" on */
+  function todoStart() {
+    if (!todoAllowed) return;
+    todoTab();
+    if (todoMode) { todoRepaint(); todoLoad(true); }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && todoMode) todoLoad(); });
+    window.addEventListener('focus', () => { if (todoMode) todoLoad(); });
+    let day = nowDay();
+    setInterval(() => { if (todoMode && nowDay() !== day) { day = nowDay(); todoRepaint(); } }, 60e3);
+  }
+
   /* the settings are pages now (tpl-set1 / tpl-set2): the gear in the contents turns to them, the turned gear there back */
   const openSettings = () => goPage('set1');
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-gear-back]')) { renderTocPages(); goPage('toc1'); } });
@@ -7188,6 +7475,7 @@ ${edge}
       const a = document.activeElement;
       const open = $$('.pg.show-back').filter(g => g.offsetParent);
       if (open.length) { open.forEach(g => turnNote(g, false)); return; }
+      if (todoMode && $$('.pg.show-todo').some(g => g.offsetParent)) { todoSet(false); return; }
       if (a && a.matches && a.matches('textarea[data-k]') && !a.closest('.sheet')) { a.blur(); return; }
       closeTop(); return;
     }
@@ -8829,7 +9117,7 @@ ${edge}
       const el = woArt[i], leaf = $$('.leaf.p-' + kind + '[data-day="' + woDay + '"]').find(l => { const r = l.getBoundingClientRect(); return r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; });
       const dt = leaf && leaf.querySelector('.hd .dt'), qu = leaf && leaf.querySelector('.hd .quill, .hd .foto-btn'), q1 = leaf && leaf.querySelector('.q');
       /* a page turned over (its back up, or on its way) has none: the drawing belongs to its front */
-      if (!dt || !qu || !q1 || leaf.querySelector('.pg.show-back, .pg.lifted')) { el.classList.remove('on'); return; }
+      if (!dt || !qu || !q1 || leaf.querySelector('.pg.show-back, .pg.show-todo, .pg.lifted')) { el.classList.remove('on'); return; }
       const L = leaf.getBoundingClientRect(), D = dt.getBoundingClientRect(), Q = qu.getBoundingClientRect(), F = q1.getBoundingClientRect();
       let top = D.bottom + 4, bottom = F.top - 4, left, right;
       /* both a little further from the quill, towards the fold (Doc, 25.11.2026: "die Trommeln ein Stück nach rechts und Bach
@@ -9186,6 +9474,7 @@ ${edge}
     renderReg();
     renderTocPages();
     loadFotoDays();   /* which days have photos (the photo on their evening page shines), then those near the open spread */
+    todoStart();      /* DocDo's to-dos of the day: the tab, and the list when the mode is on */
     /* a new calendar day while the book is open (dayTurn): every 30 s, and at once when it comes back to the front */
     setInterval(dayTurn, 30e3);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) dayTurn(); });

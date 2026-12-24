@@ -10,7 +10,7 @@ importScripts('../js/fast-offline-worker.js');
 
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'sprueche.json', 'sprueche-tag.json', 'persoenlichkeiten.json',
     '../svp/svp-tokens.css', '../svp/svp-gate.js', '../svp/svp-auth.js', '../svp/gdw.json', '../svp/gdw-weisheiten.json',
-    '../js/natur-bild.js', '../js/solita-listen.js',
+    '../js/natur-bild.js', '../js/solita-listen.js', '../js/docdo-data.js',
     'img/boecklin-vita-somnium-breve.webp', 'img/sonne-holzschnitt.svg', 'img/mond-holzschnitt.svg', 'img/kamera-holzschnitt.svg',
     'icons/tab-icon.svg', 'icons/tab-icon-32.png', 'icons/grateful-app-192.png', 'icons/grateful-apple-touch-icon.png',
     // the book's libraries and fonts from CDNs, exactly as index.html names them (without page-flip there is no book)

@@ -53,6 +53,7 @@ FILES = {
     'svp/gdw-weisheiten.json': 'svp/gdw-weisheiten.json',
     'js/natur-bild.js': 'js/natur-bild.js',              # svp-gate.js loads it from ../js/
     'js/solita-listen.js': 'js/solita-listen.js',        # dictation
+    'js/docdo-data.js': 'js/docdo-data.js',              # DocDo's to-dos on the day pages (the tab "To-Dos")
 }
 
 # whole folders (relative to HTML/) -> folder in the mirror; hidden files are skipped
