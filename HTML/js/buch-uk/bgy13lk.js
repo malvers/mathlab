@@ -30,6 +30,8 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         // biquadratisch (lb7-1): Substitution = заміна змінної, Diskriminante p²/4 − q = D/4 of z² + pz + q
         'Koeffizient $p$': 'Коефіцієнт $p$', 'Koeffizient $q$': 'Коефіцієнт $q$', 'Keine Lösung': 'Розв’язків немає', 'Eine Lösung': 'Один розв’язок',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
+        // matrixinverse (abi-leontief loads neither gy5/gy7 nor exponential.js): the button, the same word as there
+        'Nächster Schritt': 'Наступний крок',
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
     phrase: [
