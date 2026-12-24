@@ -1047,7 +1047,7 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   Gewichtskraft = сила тяжіння, über Grund = відносно землі, Quader = прямокутний паралелепіпед, Raumdiagonale = діагональ паралелепіпеда (куба),
   Dachstuhl = кроквяна конструкція даху; Graßmann = Германн Грассман, «Ausdehnungslehre» = «Учення про лінійну протяжність» (as uk-20).
 - **Scalar product (lb5-2):** written $\vec{a} \cdot \vec{b}$ as uk-20 (the German $\circ$ named once in the Merke), because the uk-20 rule in vektoren.js turns
-  the widgets' $\circ$ into $\cdot$ on every page that loads vektoren.js (uk-21 kept $\circ$ in its text: the orchestrator may want to align); orthogonal =
+  the widgets' $\circ$ into $\cdot$ on every page that loads vektoren.js (since 24.12.2026 every Ukrainian book writes $\cdot$, see notatsiia.md); orthogonal =
   перпендикулярні (ортогональні), spitz / stumpf = гострий / тупий, Schatten = «тінь» (проєкція), Raute = ромб, Viereck = чотирикутник; work $A = \vec{F}
   \cdot \vec{s}$ (Ukrainian physics letter for the German $W$), J = Дж; First / Sparren / Traufe = гребінь / кроква / звис; Satz des Thales = теорема
   Фалеса; Kosinus-Ähnlichkeit = косинусна подібність, Suchmaschine = пошукова система; calculator $\cos^{-1}$, DEG stay.
@@ -1090,8 +1090,8 @@ integration, statistics, solids) and section 4; mathe13lk (uk-17) should reuse t
   трикутник, який площина відтинає на осях. Koordinatengleichung = **загальне рівняння площини** (German word and «координатна форма» of the widget named once,
   Ukrainian $Ax + By + Cz + D = 0$ named once), Achsenabschnittsform = рівняння у відрізках, Lagebeziehungen = взаємне розміщення, identisch / parallel /
   schneidend / windschief = збігаються / паралельні / перетинаються / мимобіжні, Schnittwinkel = кут між прямими / прямою й площиною / площинами (chapter title
-  «Кути в просторі»). Points $A(1; 2; 3)$, row vectors $(1;\ 2;\ 1)$ (as uk-21), columns stay; the scalar product keeps the German $\circ$ (as uk-21, the
-  Ukrainian $\cdot$ named once in wp1-1). Solids: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$ for $G$, $M$, $O$ (as the pyramide widget; German letters named once).
+  «Кути в просторі»). Points $A(1; 2; 3)$, row vectors $(1;\ 2;\ 1)$ (as uk-21), columns stay; the scalar product is $\cdot$ (unified 24.12.2026, the
+  German $\circ$ named once in wp1-1). Solids: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$ for $G$, $M$, $O$ (as the pyramide widget; German letters named once).
 - **Further applications (lb6):** Funktionenschar = сім’я функцій, Ortskurve = геометричне місце точок (German named once), Scheitel = вершина параболи,
   Lösbarkeit = розв’язність, Stufenform = східчастий вигляд. Kosten / Erlös / Gewinn = витрати / виручка / прибуток, **the letters $K$, $E$, $G$ stay** (the gewinn
   widget draws them; the German words named once), Fixkosten / variable Kosten = постійні / змінні витрати, Grenzkosten / Grenzerlös = граничні витрати /
@@ -1124,7 +1124,7 @@ Leistungskurs added:
 - **Start page / kapitel.js:** title «Математика · Berufliches Gymnasium 12 · Leistungskurs», short «Математика 12 LK», cover sub «Berufliches Gymnasium /
   поглиблений курс / 12 клас»; chips «13 РОЗДІЛІВ», «155 ГОДИН · ПОГЛИБЛЕНИЙ КУРС»; chapter chip «ДОВЕДЕННЯ» (Beweisen). The LK topics are named once on the
   start page (функція розподілу, неперервність, лінійне наближення, похідна складеної функції, регресія).
-- **Bayes (lb1-1):** Satz von der totalen Wahrscheinlichkeit = формула повної ймовірності, Satz von Bayes = **формула Байєса** (as uk-22; uk-23 wrote Баєса),
+- **Bayes (lb1-1):** Satz von der totalen Wahrscheinlichkeit = формула повної ймовірності, Satz von Bayes = **формула Байєса** (as uk-22 and, since 24.12.2026, every book),
   Zerlegung der Ergebnismenge = розбиття простору елементарних подій, natürliche Häufigkeiten = природні частоти, Mammografie = мамографія. The German letters
   $Z_i$ (Zulieferer = постачальник), $D$ (defekt), $L_3$ (Lieferant) and the urns $U_1$, $U_2$ stay and are explained once; the commuting task gets
   $\text{З}$ (запізнився), $\text{В}$ (велосипед), $\text{Т}$ (автобус і потяг), the choir task $\text{Х}$ (хор) and $\text{У}$ (учениця).
@@ -1175,7 +1175,7 @@ What the BGY 13 Leistungskurs added or decided:
   Leistungskurs / 13 клас»; Berufliches Gymnasium, Grundkurs / Leistungskurs explained once (as uk-15); chips «16 РОЗДІЛІВ», «105 ГОДИН + ПІДГОТОВКА ДО ABITUR».
   Wahlpflicht 1 / 2 = «Обов’язковий блок за вибором 1 / 2», chapter k **«В1.1» … «В2.3»** (Cyrillic В, as uk-15's «В.1»), Abitur k «А».
 - **Integration, statistics, lines and planes:** as uk-15 / uk-23 (area $S$, the German $A$ named once; points $A(1; 2; 3)$ and row vectors $(1;\ 2;\ 1)$
-  also where the German book writes commas; scalar product $\circ$ as uk-15). The critical region is **$K$** in this book's text because the German LK
+  also where the German book writes commas; scalar product $\cdot$ as uk-15, the German $\circ$ named once in wp1-1). The critical region is **$K$** in this book's text because the German LK
   text writes $K$ (as uk-21); the signifikanztest widget keeps its $\overline{A}$. Solids $S_\text{осн}$ (German $G$ named once in wp1-3). Spreadsheet
   functions: the German names (NORM.VERT, MITTELWERT, STABW.S …) stay, the English ones named once. Kosten / Erlös / Gewinn letters $K$, $E$, $G$ stay with
   the German words named once (as uk-15); Deckungsbeitrag = маржинальний дохід (German named once).
@@ -1287,8 +1287,8 @@ No German page is shared with another Ukrainian edition (≈ 50 boilerplate line
   lab cards «КОНТРОЛЬНА РОБОТА n»; BNE chip = «СТАЛИЙ РОЗВИТОК»; Gebiet (fhr) = галузь, Prüfungsaufgabe = екзаменаційне завдання, Checkliste = чек-лист.
 - **Vectors (lb1-1):** as uk-14/uk-20 (радіус-вектор, вектор $\vec{AB}$ «кінець мінус початок», довжина (модуль), одиничний вектор, колінеарні, центр мас, правило
   паралелограма, нульовий вектор $\vec{0}$); points and row vectors with semicolons $A(1; 2; 3)$, $(2; 4; 4)$ (the German $\mid$ replaced by hand), columns stay.
-  **Scalar product as uk-15 (mathe13-uk): $\circ$ in the text**, the Ukrainian $\cdot$ named once in the aside of lb1-1 (the widgets show $\cdot$ through the uk-20 rule in
-  vektoren.js - said in the same aside). Work $A = \vec{F} \circ \vec{s}$ (Ukrainian physics letter, as uk-14), Дж / кДж, кН. Schrägbild = рисунок у косокутній проєкції.
+  **Scalar product $\cdot$ in the text** (unified 24.12.2026), the German $\circ$ named once in the aside of lb1-1 (the widgets show $\cdot$ through the uk-20 rule in
+  vektoren.js - said in the same aside). Work $A = \vec{F} \cdot \vec{s}$ (Ukrainian physics letter, as uk-14), Дж / кДж, кН. Schrägbild = рисунок у косокутній проєкції.
 - **Lines (lb1-2):** as uk-15/uk-20: опорна точка / опорний вектор, напрямний вектор, параметричне рівняння (the coordinate-wise Ukrainian form named once),
   Punkt-Richtungs-Form / Zwei-Punkte-Form = через точку й напрямний вектор / через дві точки, перевірка точки, Spurpunkte of a line = **сліди прямої** ($S_{xy}$ stays),
   identisch / echt parallel / schneidend / windschief = збігаються / паралельні (не збігаються) / перетинаються / мимобіжні, Schnittwinkel = кут між прямими;
@@ -1433,7 +1433,7 @@ Book uk-21 (GY 12, Grundkurs, 20.12.2026). Keeps the decisions of uk-1 … uk-12
   критерію, Ablehnungsbereich = критична область ($K$ in the text; the widget keeps its $\overline{A}$), Signifikanzniveau = рівень значущості, kritischer Wert = критичне
   значення, Fehler 1. / 2. Art = помилка першого / другого роду, signifikant = статистично значущий; $M(X)$ for $E(X)$ (named once in the check-in), $C_8^4$ for $\binom84$;
   sets of the region with semicolons in the widget too (rule). Galtonbrett = дошка Гальтона.
-- **Vectors (lb7-1 … lb8-1):** Skalarprodukt keeps the German $\circ$ (the Ukrainian $\cdot$ named once), Vektorprodukt = векторний добуток, Normalenvektor = вектор
+- **Vectors (lb7-1 … lb8-1):** Skalarprodukt = $\cdot$ (unified 24.12.2026, the German $\circ$ named once), Vektorprodukt = векторний добуток, Normalenvektor = вектор
   нормалі, Normalenform = нормальне рівняння, Koordinatenform = загальне рівняння площини, Stützvektor = радіус-вектор точки, Spannvektor = напрямний вектор, Spurpunkte =
   точки перетину з осями («сліди» named once), Spurdreieck = трикутник, який площина відтинає від координатних площин, Achsenabschnittsform = рівняння у відрізках;
   Schnittwinkel = кут між прямими / прямою й площиною / площинами, windschief = мимобіжні, Innenwinkel an einer Kante = двогранний кут; Lotgerade = перпендикуляр
@@ -1516,7 +1516,7 @@ the uk-21 wording, only the LK additions are new. Keeps all decisions of uk-21 a
   одиничний вектор нормалі, Aufpunkt = опорна точка, Hilfsebene = допоміжна площина, Lotfußpunkte windschiefer Geraden = основи спільного перпендикуляра, Trägergerade =
   вісь (пучка площин), Ebenenschar = сім’я площин; points with semicolons $P(4; 0; 4)$ in the text (the German $\mid$ replaced by hand). Sehwinkel = кут огляду, Additionstheorem
   = формула тангенса різниці.
-- **Abitur:** sub-items f), g) of the stochastics task = е), є) (uk-21 lettering а б в г д); events Б (бракована) and С (сигнал) in \text{…}; Satz von Bayes = формула Баєса.
+- **Abitur:** sub-items f), g) of the stochastics task = е), є) (uk-21 lettering а б в г д); events Б (бракована) and С (сигнал) in \text{…}; Satz von Bayes = формула Байєса.
 
 | German | Ukrainian |
 |---|---|
