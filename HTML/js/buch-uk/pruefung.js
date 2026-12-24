@@ -15,6 +15,13 @@
 window.BuchUK && BuchUK.add('pruefung', {
     word: {
         // uk0: the helpers of the module (outside every widget; check.mjs pruefung/*)
+        // beverteilung: the labels of data-teile in the overview chapters (kept German in the pages, the skeleton stays the
+        // same as in the German book); an exam task is «завдання», a part of the exam «частина» (Latin A / B as in Germany)
+        'Teil A': 'Частина A', 'Analysis': 'Аналіз', 'Geometrie oder Algebra': 'Геометрія або алгебра', 'Stochastik': 'Імовірності',
+        'Aufgabe 1': 'Завдання 1', 'Aufgabe 2': 'Завдання 2', 'Aufgabe 3': 'Завдання 3',
+        // pruefungsuhr: "Zurück" sets the clock back here (the shared word of js/buch-uk.js says «Назад»; only the overview
+        // and rehearsal pages load this module, none of them an undo widget); "Start" is a rule below (gy7 has «Початок»)
+        'Pause': 'Пауза', 'Zurück': 'Скинути',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -25,6 +32,8 @@ window.BuchUK && BuchUK.add('pruefung', {
     ],
     rule: [
         // uk0: the helpers of the module (outside every widget; check.mjs pruefung/*)
+        // pruefungsuhr: the start button, in its markup and when the clock stops (go.textContent = 'Start')
+        [/(^|>)Start(?=<|$)/g, '$1Старт'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ]
