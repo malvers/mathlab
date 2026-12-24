@@ -1120,7 +1120,43 @@ integration, statistics, solids) and section 4; mathe13lk (uk-17) should reuse t
 
 ## uk-17 mathe13lk-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-17 (BGY 13, Leistungskurs, round 4, 24.12.2026). Built on mathe13-uk (uk-15), mathegy12lk-uk (uk-23) and mathegy12-uk (uk-21): every
+German line that is the same as in those books took their Ukrainian unchanged (about 45 % of the chapter lines); keeps all their decisions and section 4.
+What the BGY 13 Leistungskurs added or decided:
+
+- **Start page / kapitel.js:** title «Математика · Berufliches Gymnasium 13 · Leistungskurs», short «Математика BGY 13 LK», sub «Berufliches Gymnasium /
+  Leistungskurs / 13 клас»; Berufliches Gymnasium, Grundkurs / Leistungskurs explained once (as uk-15); chips «16 РОЗДІЛІВ», «105 ГОДИН + ПІДГОТОВКА ДО ABITUR».
+  Wahlpflicht 1 / 2 = «Обов’язковий блок за вибором 1 / 2», chapter k **«В1.1» … «В2.3»** (Cyrillic В, as uk-15's «В.1»), Abitur k «А».
+- **Integration, statistics, lines and planes:** as uk-15 / uk-23 (area $S$, the German $A$ named once; points $A(1; 2; 3)$ and row vectors $(1;\ 2;\ 1)$
+  also where the German book writes commas; scalar product $\circ$ as uk-15). The critical region is **$K$** in this book's text because the German LK
+  text writes $K$ (as uk-21); the signifikanztest widget keeps its $\overline{A}$. Solids $S_\text{осн}$ (German $G$ named once in wp1-3). Spreadsheet
+  functions: the German names (NORM.VERT, MITTELWERT, STABW.S …) stay, the English ones named once. Kosten / Erlös / Gewinn letters $K$, $E$, $G$ stay with
+  the German words named once (as uk-15); Deckungsbeitrag = маржинальний дохід (German named once).
+- **Matrices (wp2-1 … wp2-3):** Typ $(m, n)$ = розмір $m \times n$ everywhere (as uk-22, German named once), verkettet = узгоджені, Falksches Schema = схема
+  Фалька, invertierbar (regulär) / singulär = оборотна (невироджена) / вироджена, inverse Matrix = обернена матриця, Gauß-Jordan = метод Гаусса — Жордана,
+  Zeilenumformungen = елементарні перетворення рядків, Pivotelement = ведучий елемент, Determinante = визначник, Nullmatrix = нульова матриця, Eintrag =
+  елемент (data-ph «Елемент»). Gozintograph = граф Гозінто, Bedarfsmatrix / Gesamtbedarfsmatrix = матриця потреб / загальна матриця потреб, Produktionsplan
+  = план виробництва, Rohstoff / Zwischen- / Endprodukt = сировина / проміжний / кінцевий продукт (uk-22), ME = од. (uk-22), Stückkosten = витрати на один
+  виріб, Fixkosten = постійні витрати. Leontief-Modell = модель Леонтьєва (Василь Леонтьєв), Technologiematrix = технологічна матриця (матриця прямих витрат),
+  Leontief-Inverse = обернена матриця Леонтьєва, Endnachfrage = кінцевий попит, Input-Output-Tabelle = таблиця «витрати — випуск», Vorleistungen = проміжні
+  витрати; the widget's sectors L, I, D = А (аграрний сектор), П (промисловість), С (сфера послуг) by rules. Übergangsmatrix / -graph = матриця / граф
+  переходу(ів), Grenzmatrix = гранична матриця, **Fixvektor = стаціонарний вектор** (German named once), stochastische Matrix = стохастична матриця,
+  Klasse (age class) = група, absorbierender Zustand = поглинальний стан, Leslie-Matrix = матриця Леслі, Markow-Kette = ланцюг Маркова; Stadtwerke =
+  міська енергокомпанія (German named once), Anbieter = постачальник; the products «Classic» (as uk-22) and «Фруктові» мюслі, intermediate «База» /
+  «Фруктова» (суміш).
+- **Further applications (lb7-1, lb7-2):** biquadratische Gleichung = біквадратне рівняння, Substitution / Rücksubstitution = заміна змінної / зворотна заміна,
+  Lösungsvielfalt = кількість розв’язків, Fallunterscheidung = розгляд випадків, kritische Werte = критичні значення, Leitkoeffizient = старший коефіцієнт; the
+  German p-q discriminant written $\tfrac{D}{4}$; Drehmatrix = матриця повороту, längentreu = зберігає довжини, Monopol = монополія, Cournotscher Punkt =
+  точка Курно, Preisuntergrenze = нижня межа ціни. Links to BGY 12 LK go to the German pages with «(НІМЕЦЬКОЮ)» (mathe12lk-uk is not live yet).
+
+| German | Ukrainian |
+|---|---|
+| Bäckerei, Brötchen, Brezel, Café | пекарня, булочка, крендель, кав’ярня |
+| Müsli-Manufaktur, Haferflocken, Trockenfrüchte | невелике виробництво мюслі, вівсяні пластівці, сухофрукти |
+| Kraftwerk, Stahlhütte | електростанція, металургійний завод |
+| Käfer, Larve, Ei, Jungtier, Jährling | жук, личинка, яйце, молодняк, однорічка |
+| Stromanbieter, Mietwagen, Carsharing | постачальник електроенергії, орендований автомобіль, каршеринг |
+| Funkantenne, Hang | антена радіозв’язку, схил (гори) |
 
 ## uk-18 mathefos11-uk
 
