@@ -962,6 +962,11 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   правостороння, stetige Ergänzung = доозначення за неперервністю, Definitionslücke = точка, у якій функція не визначена; ganzrational / gebrochenrational =
   ціла раціональна / дробово-раціональна, Zähler- / Nennergrad = степінь чисельника / знаменника ($Z(x)$, $N(x)$ kept); Paketporto = вартість пересилання
   посилки.
+- **Derivative (lb2-2):** as uk-20: mittlere / lokale Änderungsrate = середня / миттєва швидкість зміни, Differenzenquotient = різницеве відношення,
+  Differenzialquotient = похідна в точці (both German words named once), Steigung = кутовий коефіцієнт $k$ (German $m$ named once; placeholder «k =»),
+  Momentangeschwindigkeit = миттєва швидкість, Steigungsdreieck = трикутник нахилу, Knick = злам, grafisch ableiten = графічне диференціювання,
+  Ableitungsfunktion = похідна функція, Normalparabel = парабола $y = x^2$; «f Strich» = «еф штрих»; Fluxionsrechnung = метод флюксій. Units in the
+  placeholders too (км/год, м/с).
 
 ## uk-15 mathe13-uk
 
