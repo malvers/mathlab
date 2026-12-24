@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 12 · Розділ 2.4 · Сім’ї функцій, функції за умовами й задачі на екстремум | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Точки перетину й дотику, сім’ї функцій, функції за умовами, оптимізація. Розділ 2.4 інтерактивного підручника Математика · Fachoberschule 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.4 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.4 · ТЕМАТИЧНИЙ БЛОК 2 · СІЧЕНЬ</p>
+            <h1>Сім’ї функцій, функції за умовами й задачі на екстремум</h1>
+            <p class="b-hero-lead">Тепер ти обертаєш дослідження функції навпаки й застосовуєш його: досліджуєш цілі <b>сім’ї</b> функцій із параметром, будуєш функцію
+                за її <b>«паспортом»</b> — набором умов — і знаходиш найкращу коробку, найекономнішу банку й найбільший загін. <b>Задачі на екстремум</b> —
+                вершина диференціального числення, і вони трапляються майже на кожному іспиті.</p>
+            <div class="b-chips"><span class="b-chip">7 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">КОНТРОЛЬНА 2</span><span class="b-chip">СТАЛИЙ РОЗВИТОК</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-(x^2)+x","-(x^2)+2*x","-(x^2)+3*x","-(x^2)+4*x"]' data-x="-0.5,4.5" data-y="-1,4.6" data-pts="[[0.5,0.25],[1,1],[1.5,2.25],[2,4]]" data-h="240" data-aria="Чотири параболи однієї сім’ї з їхніми вершинами"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>знаходити <b>точки перетину й дотику</b> двох графіків</li>
+                <li>досліджувати <b>сім’ї функцій</b> з розглядом випадків і знаходити геометричне місце точок</li>
+                <li>складати рівняння функцій за <b>умовами</b> й розв’язувати систему рівнянь на графічному калькуляторі</li>
+                <li>розв’язувати <b>задачі на екстремум</b>: цільова функція, додаткова умова, область визначення, значення на кінцях</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">Розв’яжи систему $a + b = 3$ і $a - b = 1$. Чому дорівнює $a$?</p><div class="b-sol"><p>Додамо рівняння: $2a = 4$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="c ="><p class="b-q-text">$f(x) = ax^2 + bx + c$ і $f(0) = 5$. Чому дорівнює $c$?</p><div class="b-sol"><p>$f(0) = c$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="см³"><p class="b-q-text">Який об’єм прямокутного паралелепіпеда з ребрами 2 см, 3 см і 4 см?</p><div class="b-sol"><p>$2 \cdot 3 \cdot 4 = 24$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Умова $f'(x_0) = 0$ для точки екстремуму …</p><div class="b-mc"><button>необхідна.</button><button>достатня.</button><button>не має значення.</button></div><div class="b-sol"><p>Необхідна, але не достатня: згадай $x^3$.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ПЕРЕТИНАЄ ЧИ ДОТИКАЄТЬСЯ?</div>
+            <div class="b-text"><p>Побудуйте графіки $y = x^2$ і $y = 2x - 1$ в одній системі координат.</p>
+                <ul><li>Скільки спільних точок мають графіки? Прирівняйте й розв’яжіть.</li><li>Порівняйте кутові коефіцієнти дотичних у спільній точці. Що тут особливого?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КРИВА ЗА ПЛАНОМ</div>
+            <div class="b-text"><p>Арка має починатися в початку координат, а при $x = 2$ мати найвищу точку на висоті 4 м.</p>
+                <ul><li>Скільки чисел потрібно, щоб однозначно задати параболу?</li><li>Перекладіть кожну умову на рівняння й розв’яжіть систему.</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">НАЙКРАЩА КОРОБКА</div>
+            <div class="b-text"><p>З картону розміром 30 см × 20 см ви вирізаєте в кутах однакові квадрати й загинаєте краї вгору.</p>
+                <ul><li>Зробіть коробки з бортиками 2 см, 4 см і 6 см. Яка вміщує найбільше?</li><li>Складіть формулу для об’єму.</li></ul></div>
+            <a class="b-lab" data-lab="cmaes" href="../../cmaes.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ОПТИМІЗАЦІЯ ПЛОЩІ</span><span class="b-lab-what">Комп’ютер шукає оптимум</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Точки дотику й сім’ї функцій" data-toc-k="1" data-toc-short="1 Сім’ї">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">2,5 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Точки перетину й дотику, сім’ї функцій</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$x^2 = 2x - 1$ зводиться до $(x - 1)^2 = 0$: лише один, подвійний корінь $x = 1$. У точці $(1; 1)$ обидва графіки мають ще й однаковий кутовий коефіцієнт,
+                $f'(1) = 2$. Пряма <b>дотикається</b> до параболи, вона є її дотичною.</p></div></div>
+            <div class="b-text"><p>Спільні точки двох графіків знаходять, прирівнюючи функції. У <b>точці дотику</b> збігаються ще й кутові коефіцієнти.
+                <b>Сім’я функцій</b> $f_a$ містить параметр $a$. З $a$ виконують дії, як із фіксованим числом, а наприкінці часто треба розглянути, за яких $a$ настає який випадок.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДОТИК І СІМ’Ї ФУНКЦІЙ</div>
+                <div class="b-text">
+                    <p><b>Точки перетину:</b> розв’язати $f(x) = g(x)$ · <b>точка дотику</b> при $x_0$: $f(x_0) = g(x_0)$ <b>і</b> $f'(x_0) = g'(x_0)$</p>
+                    <p><b>Сім’я:</b> для кожного $a$ виникає функція $f_a$. Властивості визначають залежно від $a$, розглядаючи випадки на зразок $a > 0$, $a = 0$, $a < 0$.</p>
+                    <p><b>Геометричне місце</b> точок екстремуму (нім. Ortskurve): з $x_E$ виразити $a$ і підставити в $y_E$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Подвійний корінь:</b> якщо $f(x) - g(x) = 0$ має подвійний нуль, графіки в ньому дотикаються.</p>
+            <p class="b-note"><b>На графічному калькуляторі:</b> кілька кривих сім’ї будують за допомогою списку, наприклад $a = \{1, 2, 3\}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СІМ’Я ФУНКЦІЙ</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй параметр $a$. Точки екстремуму всіх кривих сім’ї лежать на одній спільній кривій — геометричному місці точок.</p>
+        <div data-widget="schar"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТОЧКИ ПЕРЕТИНУ</div>
+            <div class="b-text"><p>Знайди точки перетину графіків $f(x) = x^3 - x$ і $g(x) = 3x$.</p></div>
+            <div class="b-sol"><p>$x^3 - 4x = 0$, $x(x - 2)(x + 2) = 0$.</p>
+                <p><span class="b-res">$(0; 0)$, $(2; 6)$, $(-2; -6)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · СІМ’Я З РОЗГЛЯДОМ ВИПАДКІВ</div>
+            <div class="b-text"><p>Досліди функції $f_a(x) = x^3 - ax$ на екстремуми й знайди геометричне місце точок екстремуму.</p></div>
+            <div class="b-sol"><p>$f_a'(x) = 3x^2 - a$. Для $a > 0$: $x = \pm\sqrt{a/3}$, одна точка максимуму й одна точка мінімуму. Для $a = 0$: сідлова точка. Для $a < 0$: точок екстремуму немає.</p>
+                <p>З $a = 3x^2$ випливає $y = x^3 - 3x^2 \cdot x$: <span class="b-res">геометричне місце $y = -2x^3$</span>. Для $a = 3$: $H(-1; 2)$, $T(1; -2)$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди точки перетину графіків $f(x) = x^2 - 2$ і $g(x) = x$.</p></div>
+            <div class="b-sol"><p>$x^2 - x - 2 = 0$: $(2; 2)$ і $(-1; -1)$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Доведи, що графіки $f(x) = x^2 + 1$ і $g(x) = 2x$ дотикаються.</p></div>
+            <div class="b-sol"><p>$x^2 - 2x + 1 = (x - 1)^2 = 0$, і $f'(1) = 2 = g'(1)$: точка дотику $(1; 2)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди вершину параболи $f_a(x) = -x^2 + ax$ залежно від $a$. За якого $a$ вона лежить у точці $(2; 4)$? На якій кривій лежать усі вершини?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = -2x + a = 0$: $S\left(\tfrac{a}{2}; \tfrac{a^2}{4}\right)$. $a = 4$ дає $(2; 4)$. При $x = \tfrac{a}{2}$ маємо $y = x^2$: це парабола $y = x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За яких $a$ функція $f_a(x) = x^2 + ax + 4$ має два нулі, один нуль або жодного?</p></div>
+            <div class="b-sol"><p>Дискримінант $\tfrac{D}{4} = \tfrac{a^2}{4} - 4$: два при $|a| > 4$, один при $a = \pm 4$, жодного при $|a| < 4$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>За яких $a$ пряма $y = ax$, що проходить через початок координат, дотикається до параболи $f(x) = x^2 + 1$? Знайди точки дотику.</p></div>
+            <div class="b-hint"><p>Рівняння $x^2 - ax + 1 = 0$ має мати рівно один розв’язок.</p></div>
+            <div class="b-sol"><p>$\tfrac{a^2}{4} - 1 = 0$: <span class="b-res">$a = \pm 2$</span>, точки дотику $(1; 2)$ і $(-1; 2)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Яка додатна координата $x$ однієї з точок перетину графіків $x^3 - x$ і $3x$?</p><div class="b-sol"><p>$x^3 - 4x = 0$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">Яка координата $y$ точки максимуму функції $f_3(x) = x^3 - 3x$?</p><div class="b-sol"><p>$H(-1; 2)$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Два графіки дотикаються при $x_0$, якщо …</p><div class="b-mc"><button>рівні лише значення функцій.</button><button>рівні значення функцій і кутові коефіцієнти.</button><button>рівні лише кутові коефіцієнти.</button></div><div class="b-sol"><p>Має виконуватися і те, і те.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Функції за умовами" data-toc-k="2" data-toc-short="2 «Паспорт»">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Рівняння функції за умовами</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Арка — парабола $f(x) = ax^2 + bx + c$. У початку координат: $f(0) = 0$, отже, $c = 0$. Точка максимуму $(2; 4)$: $f(2) = 4a + 2b = 4$ і $f'(2) = 4a + b = 0$.
+                Віднімання дає $b = 4$, тоді $a = -1$. Арка: $f(x) = -x^2 + 4x$.</p></div></div>
+            <div class="b-text"><p>У <b>задачі на функцію за умовами</b> (нім. Steckbriefaufgabe, «паспорт» функції) описано графік, а шукають рівняння. Обирають вигляд, у якому шукають функцію, із загальними коефіцієнтами, перекладають кожну властивість
+                на рівняння й розв’язують систему лінійних рівнянь. Функція степеня $n$ має $n + 1$ коефіцієнт, тож потрібно $n + 1$ умова.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПЕРЕКЛАДАЄМО УМОВИ</div>
+                <div class="b-text">
+                    <p>Точка $P(u; v)$ на графіку: $f(u) = v$ · кутовий коефіцієнт $m$ при $x_0$: $f'(x_0) = m$</p>
+                    <p>Точка екстремуму при $x_E$: $f'(x_E) = 0$ · точка перегину при $x_W$: $f''(x_W) = 0$ · горизонтальна дотична в точці перегину: ще й $f'(x_W) = 0$</p>
+                    <p>Симетрія відносно осі $y$: у вигляді функції лише парні показники · відносно початку координат: лише непарні</p>
+                    <p>Наприкінці — <b>перевірка</b>: чи справді функція задовольняє всі умови, чи справді точка екстремуму є такою?</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>На графічному калькуляторі:</b> введи коефіцієнти як матрицю й розв’яжи командою rref (зведений східчастий вигляд) або скористайся розв’язувачем рівнянь.</p>
+            <p class="b-note"><b>Симетрія заощаджує роботу:</b> симетрична відносно осі $y$ функція четвертого степеня $ax^4 + bx^2 + c$ має лише три невідомі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · «ПАСПОРТ» ФУНКЦІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери вид умов і перетягуй точки. Інтерактив складає систему рівнянь і розв’язує її, а крива одразу змінюється.</p>
+        <div data-widget="steckbrief"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · КОРИСТУЄМОСЯ СИМЕТРІЄЮ</div>
+            <div class="b-text"><p>Графік функції третього степеня симетричний відносно початку координат і має точку мінімуму $T(1; -2)$. Знайди рівняння функції.</p></div>
+            <div class="b-sol"><p>Шукаємо у вигляді $f(x) = ax^3 + bx$. $f(1) = a + b = -2$ і $f'(1) = 3a + b = 0$: $a = 1$, $b = -3$.</p>
+                <p><span class="b-res">$f(x) = x^3 - 3x$</span>. Перевірка: $f''(1) = 6 > 0$, отже, це справді точка мінімуму.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · СІДЛОВА ТОЧКА</div>
+            <div class="b-text"><p>Графік функції третього степеня проходить через початок координат і має в точці $W(1; 1)$ перегин із горизонтальною дотичною.</p></div>
+            <div class="b-sol"><p>$d = 0$, $f(1) = a + b + c = 1$, $f'(1) = 3a + 2b + c = 0$, $f''(1) = 6a + 2b = 0$.</p>
+                <p>Розв’язок $a = 1$, $b = -3$, $c = 3$: <span class="b-res">$f(x) = x^3 - 3x^2 + 3x$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди параболу, що проходить через точки $(0; 1)$, $(1; 0)$ і $(2; 3)$.</p></div>
+            <div class="b-sol"><p>$c = 1$, $a + b = -1$, $4a + 2b = 2$: $a = 2$, $b = -3$, отже, $f(x) = 2x^2 - 3x + 1$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Перекладіть на рівняння: а) Графік у точці $P(2; 5)$ має кутовий коефіцієнт дотичної 3. &nbsp; б) При $x = 1$ розташована точка перегину. &nbsp; в) Графік перетинає вісь $y$ у точці 4.</p></div>
+            <div class="b-sol"><p>а) $f(2) = 5$ і $f'(2) = 3$ &nbsp; б) $f''(1) = 0$ &nbsp; в) $f(0) = 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Графік функції четвертого степеня симетричний відносно осі $y$, має точку максимуму $(0; 4)$ і точки мінімуму $(\pm 2; 0)$. Знайди цю функцію.</p></div>
+            <div class="b-sol"><p>$f(x) = ax^4 + bx^2 + c$: $c = 4$, $16a + 4b + 4 = 0$, $32a + 4b = 0$: $a = \tfrac14$, $b = -2$. $f(x) = 0{,}25x^4 - 2x^2 + 4 = 0{,}25(x^2 - 4)^2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Графік функції третього степеня проходить через початок координат, має точку мінімуму $T(2; -4)$ і точку перегину при $x = 1$. Порівняй із вправою 15 з розділу 2.3.</p></div>
+            <div class="b-sol"><p>$d = 0$, $8a + 4b + 2c = -4$, $12a + 4b + c = 0$, $6a + 2b = 0$: $f(x) = x^3 - 3x^2$ — саме функція з розділу 2.3.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Дорога має без зламу переходити від рівня $y = 0$ (при $x \le 0$) до рівня $y = 2$ (при $x \ge 4$). Знайди функцію третього степеня для перехідної ділянки. Наскільки вона крута в найкрутішому місці?</p></div>
+            <div class="b-hint"><p>Без зламу означає: у точках стику збігаються висота <b>й</b> кутовий коефіцієнт, $f'(0) = f'(4) = 0$.</p></div>
+            <div class="b-sol"><p>$f(0) = 0$, $f'(0) = 0$, $f(4) = 2$, $f'(4) = 0$: <span class="b-res">$f(x) = -\tfrac{1}{16}x^3 + \tfrac38 x^2$</span>. Найкрутіше місце — у точці перегину при $x = 2$: $f'(2) = 0{,}75$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1" data-ph="a ="><p class="b-q-text">Симетрія відносно початку координат, третій степінь, точка мінімуму $T(1; -2)$: чому дорівнює $a$ в $ax^3 + bx$?</p><div class="b-sol"><p>$a = 1$, $b = -3$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="a ="><p class="b-q-text">Парабола через точки $(0; 1)$, $(1; 0)$, $(2; 3)$: чому дорівнює $a$?</p><div class="b-sol"><p>$2x^2 - 3x + 1$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="Кількість"><p class="b-q-text">Скільки умов потрібно для функції третього степеня без симетрії?</p><div class="b-sol"><p>чотири коефіцієнти $a$, $b$, $c$, $d$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Задачі на екстремум" data-toc-k="3" data-toc-short="3 Оптимізація">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">2,5 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Задачі на екстремум: цільова функція й додаткова умова</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Коробка з картону 30 см × 20 см із бортиком $x$ має об’єм $V(x) = x(30 - 2x)(20 - 2x)$ для $0 < x < 10$.
+                $V'(x) = 12x^2 - 200x + 600 = 0$ дає $x \approx 3{,}92$ см, другий розв’язок лежить поза областю визначення. Найкраща коробка вміщує приблизно <b>1056,3 см³</b>, лише трохи більше, ніж коробка з $x = 4$ см (1056 см³).</p></div></div>
+            <div class="b-text"><p>У <b>задачі на екстремум</b> деяка величина має бути якомога більшою або якомога меншою. Найчастіше вона спочатку залежить від двох змінних, пов’язаних
+                <b>додатковою умовою</b>. За її допомогою виключають одну змінну й дістають <b>цільову функцію</b> однієї змінної, яку досліджують, як у розділі 2.3.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · КРОКИ РОЗВ’ЯЗУВАННЯ</div>
+                <div class="b-text">
+                    <p>1. Зробити рисунок, позначити величини · 2. <b>Основна умова</b>: формула для величини, яку оптимізують · 3. З <b>додаткової умови</b> виразити одну змінну й підставити: <b>цільова функція</b></p>
+                    <p>4. Визначити <b>область визначення</b> · 5. Екстремум: $f' = 0$ і достатня умова · 6. Перевірити <b>значення на кінцях</b> · 7. Записати відповідь з одиницями вимірювання</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Сталий розвиток:</b> на оптимальну банку того самого об’єму йде найменше жерсті. На мільйонах банок це заощаджує тонни матеріалу.</p>
+            <p class="b-note"><b>На графічному калькуляторі:</b> побудуй графік цільової функції й обчисли максимум в області визначення. Не забудь про кінці проміжку.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ОПТИМІЗАЦІЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери задачу й змінюй змінну. Графік цільової функції показує, де оптимум. Спочатку спробуй, потім обчисли через $f' = 0$. Площу загону інтерактив позначає $A$, як і приклад 5.</p>
+        <div data-widget="optimieren"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ЗАГІН БІЛЯ СТІНИ</div>
+            <div class="b-text"><p>Із 60 м сітки біля стіни треба обгородити прямокутний загін. Яку найбільшу площу він може мати?</p></div>
+            <div class="b-sol"><p>Дві сторони $x$ перпендикулярні до стіни, одна сторона $y$ паралельна їй: $2x + y = 60$. $A(x) = x(60 - 2x)$ для $0 < x < 30$.</p>
+                <p>$A'(x) = 60 - 4x = 0$: $x = 15$, $y = 30$, <span class="b-res">$A = 450$ м²</span>. $A'' = -4 < 0$: максимум.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ЕКОНОМНА БАНКА</div>
+            <div class="b-text"><p>Циліндрична банка має вміщувати один літр. За якого радіуса на неї піде найменше жерсті?</p></div>
+            <div class="b-sol"><p>Додаткова умова $\pi r^2 h = 1000$, отже, $h = \tfrac{1000}{\pi r^2}$. Цільова функція — площа поверхні $S(r) = 2\pi r^2 + \tfrac{2000}{r}$ (у німецькому виданні $O$).</p>
+                <p>$S'(r) = 4\pi r - \tfrac{2000}{r^2} = 0$: $r^3 = \tfrac{500}{\pi}$, <span class="b-res">$r \approx 5{,}42$ см, $h \approx 10{,}84$ см</span>. Висота точно дорівнює діаметру.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Сума двох чисел дорівнює 20. Коли їхній добуток найбільший?</p></div>
+            <div class="b-sol"><p>$P(x) = x(20 - x)$, $P'(x) = 20 - 2x = 0$: обидва дорівнюють 10, добуток 100.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Який прямокутник із периметром 40 см має найбільшу площу?</p></div>
+            <div class="b-sol"><p>$S(a) = a(20 - a)$, максимум при $a = 10$: квадрат площею 100 см².</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Під параболою $f(x) = 9 - x^2$ стоїть прямокутник, дві вершини якого лежать на осі $x$, а дві — на параболі. Яку найбільшу площу він може мати?</p></div>
+            <div class="b-sol"><p>Вершина $(u; 9 - u^2)$: $S(u) = 2u(9 - u^2)$, $S'(u) = 18 - 6u^2 = 0$, $u = \sqrt3$. $S = 12\sqrt3 \approx 20{,}78$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Відкрита згори коробка з квадратною основою має вміщувати 500 см³. За яких розмірів на неї піде найменше матеріалу?</p></div>
+            <div class="b-sol"><p>$x^2 h = 500$, $S(x) = x^2 + 4xh = x^2 + \tfrac{2000}{x}$, $S'(x) = 2x - \tfrac{2000}{x^2} = 0$: $x = 10$ см, $h = 5$ см, $S = 300$ см².</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Які точки параболи $y = x^2$ розташовані найближче до точки $P(0; 3)$?</p></div>
+            <div class="b-hint"><p>Оптимізуй квадрат відстані — він має мінімум у тій самій точці: $d^2(x) = x^2 + (x^2 - 3)^2$.</p></div>
+            <div class="b-sol"><p>$d^2 = x^4 - 5x^2 + 9$, похідна $4x^3 - 10x = 0$: $x = 0$ (локальний максимум, відстань 3) або $x^2 = 2{,}5$.
+                <span class="b-res">$(\pm 1{,}58; 2{,}5)$</span> із відстанню $\sqrt{2{,}75} \approx 1{,}66$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="450" data-ph="м²"><p class="b-q-text">60 м сітки біля стіни: яку найбільшу площу може мати загін?</p><div class="b-sol"><p>$15 \cdot 30$</p></div></div>
+        <div class="b-q" data-ans="5,42" data-tol="0.01" data-ph="см"><p class="b-q-text">Який радіус найекономнішої банки на літр з точністю до сотих?</p><div class="b-sol"><p>$r = \sqrt[3]{500/\pi}$</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="см"><p class="b-q-text">Відкрита коробка, квадратна основа, 500 см³: яка довжина ребра основи?</p><div class="b-sol"><p>$x^3 = 1000$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>За яких $a$ функція $f_a(x) = x^2 - 2ax + 1$ має подвійний нуль?</p></div>
+            <div class="b-sol"><p>Дискримінант $\tfrac{D}{4} = a^2 - 1 = 0$: $a = \pm 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок з 11 класом:</b> знайди параболу, що проходить через точки $(-1; 6)$, $(1; 2)$ і $(2; 3)$, способом додавання.</p></div>
+            <div class="b-sol"><p>Віднімемо перші два рівняння: $2b = -4$, $b = -2$. Тоді $a + c = 4$ і $4a + c = 7$: $a = 1$, $c = 3$, отже, $f(x) = x^2 - 2x + 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Діагональ прямокутника дорівнює 10 см. Коли його площа найбільша?</p></div>
+            <div class="b-sol"><p>$b = \sqrt{100 - a^2}$, максимум $S^2 = a^2(100 - a^2)$ при $a^2 = 50$: квадрат із $a \approx 7{,}07$ см і $S = 50$ см².</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Вікно складається з прямокутника, увінчаного півколом. Його периметр — 6 м. За якого радіуса крізь вікно проходить найбільше світла?</p></div>
+            <div class="b-sol"><p>$2h + 2r + \pi r = 6$, $S(r) = 2rh + \tfrac{\pi}{2} r^2 = 6r - \left(2 + \tfrac{\pi}{2}\right) r^2$. $S'(r) = 0$: $r = \tfrac{6}{4 + \pi} \approx 0{,}84$ м.
+                Тоді й $h \approx 0{,}84$ м, а площа — приблизно 2,52 м².</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: бджолині стільники" data-toc-k="Е" data-toc-short="Стільники">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ПРИРОДА</span></div>
+    <h2>Чому бджолині стільники шестикутні</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Бджоли будують стільники з воску, а віск дорогий: на один грам їм потрібно багато меду. Тож стінки мають бути якомога коротшими, а комірки — однаковими за розміром.
+                Лише три правильні многокутники заповнюють площину без проміжків: трикутники, квадрати й шестикутники. Для комірки площею 1 периметр трикутника становить приблизно 4,56,
+                квадрата — 4, а шестикутника — лише 3,72.</p>
+            <p>Шестикутною формою стільників захоплювалися ще в античності. <b>Гіпотеза про бджолині стільники</b> йде далі: шестикутна сітка серед <b>усіх</b> розбиттів площини на комірки однакової площі
+                має найкоротші стінки, навіть порівняно з криволінійними формами. Довів її лише Томас Гейлз 1999 року — це задача на екстремум, для якої самої похідної замало.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> T. C. Hales, «The Honeycomb Conjecture», Discrete &amp; Computational Geometry 25 (2001), с. 1–22; препринт arXiv:math/9906042 (1999).</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ТОЧКА ДОТИКУ</h4><p>Однакові значення функцій і однакові кутові коефіцієнти</p></div>
+        <div><p>$x^2$ і $2x - 1$ у точці $(1; 1)$</p></div></div>
+    <div class="b-rueck"><div><h4>СІМ’Я ФУНКЦІЙ</h4><p>Виконувати дії з параметром, розглядати випадки, геометричне місце — з $x_E$ виразити $a$.</p></div>
+        <div><p>$x^3 - ax$: геометричне місце $y = -2x^3$</p></div></div>
+    <div class="b-rueck"><div><h4>ФУНКЦІЯ ЗА УМОВАМИ</h4><p>Вигляд функції, переклад умов, розв’язування системи, перевірка</p></div>
+        <div><p>Точка мінімуму $(1; -2)$, симетрія відносно початку координат: $x^3 - 3x$</p></div></div>
+    <div class="b-rueck"><div><h4>ЗАДАЧА НА ЕКСТРЕМУМ</h4><p>Основна умова, додаткова умова, цільова функція, область визначення, похідна, кінці проміжку</p></div>
+        <div><p>Загін: $A(x) = x(60 - 2x)$, максимум 450 м²</p></div></div>
+    <div class="b-rueck"><div><h4>ВІДПОВІДЬ</h4><p>Сформулювати результат у контексті задачі з одиницею вимірювання.</p></div>
+        <div><p>Банка: $r \approx 5{,}42$ см, $h = 2r$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Яка додатна координата $x$ однієї з точок перетину графіків $x^2 - 2$ і $x$?</p><div class="b-sol"><p>$x^2 - x - 2 = 0$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="a ="><p class="b-q-text">За якого $a$ парабола $f_a(x) = -x^2 + ax$ має вершину $(2; 4)$?</p><div class="b-sol"><p>$\tfrac{a}{2} = 2$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">«При $x = 1$ розташована точка перегину» в системі рівнянь означає …</p><div class="b-mc"><button>$f'(1) = 0$</button><button>$f''(1) = 0$</button><button>$f(1) = 0$</button></div><div class="b-sol"><p>Необхідна умова точки перегину</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="3,92" data-tol="0.01" data-ph="см"><p class="b-q-text">Коробка з картону 30 см × 20 см: за якого бортика $x$ об’єм найбільший, з точністю до сотих?</p><div class="b-sol"><p>$12x^2 - 200x + 600 = 0$</p></div></div>
+            <div class="b-q" data-ans="20,78" data-tol="0.02" data-ph="Площа"><p class="b-q-text">Найбільший прямокутник під $9 - x^2$ з точністю до сотих?</p><div class="b-sol"><p>$12\sqrt3$</p></div></div>
+            <div class="b-q" data-ans="0,84" data-tol="0.01" data-ph="м"><p class="b-q-text">Вікно з периметром 6 м: оптимальний радіус з точністю до сотих?</p><div class="b-sol"><p>$\tfrac{6}{4 + \pi}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-funktionenscharen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СІМ’Ї ФУНКЦІЙ</span><span class="b-lab-what">Точки дотику, сім’ї, функції за умовами</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-extremalaufgaben.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЗАДАЧІ НА ЕКСТРЕМУМ</span><span class="b-lab-what">Цільова функція й додаткова умова</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-ka2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОНТРОЛЬНА РОБОТА 2</span><span class="b-lab-what">Повторення диференціального числення</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 12 клас · тематичний блок 2 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>

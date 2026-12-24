@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 12 · Розділ 1.1 · Вектори та скалярний добуток | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Стрілки в просторі, довжина вектора, дії з векторами, кут і перпендикулярність. Розділ 1.1 інтерактивного підручника Математика · Fachoberschule 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.1 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.1 · ТЕМАТИЧНИЙ БЛОК 1 · СЕРПЕНЬ · ВЕРЕСЕНЬ</p>
+            <h1>Вектори та скалярний добуток</h1>
+            <p class="b-hero-lead">Дрон летить через увесь клас, кран піднімає вантаж проти вітру, санчата тягнуть навскіс:
+                щоб описати рух і сили в просторі, потрібні <b>вектори</b>. Ти навчишся виконувати з ними дії, знаходити довжини,
+                а за допомогою <b>скалярного добутку</b> — вимірювати кути й розпізнавати прямі кути.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">СПРАВЖНЄ 3D</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="raum-hero" data-h="240"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>зображати точки й вектори в просторовій системі координат, знаходити <b>радіус-вектори та вектори між точками</b></li>
+                <li>обчислювати <b>довжину</b> вектора, відстані між точками й середини відрізків</li>
+                <li><b>додавати, віднімати вектори й множити їх на число</b>, зокрема геометрично</li>
+                <li>за допомогою <b>скалярного добутку</b> обчислювати кути й перевіряти <b>перпендикулярність</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="10" data-ph="см"><p class="b-q-text">Прямокутник має довжину 6 см і ширину 8 см. Яка довжина його діагоналі?</p><div class="b-sol"><p>За теоремою Піфагора: $\sqrt{36 + 64} = 10$</p></div></div>
+            <div class="b-q" data-mc="3"><p class="b-q-text">У якій координатній чверті лежить точка $(3; -2)$?</p><div class="b-mc"><button>I</button><button>II</button><button>III</button><button>IV</button></div><div class="b-sol"><p>Праворуч унизу: четверта чверть.</p></div></div>
+            <div class="b-q" data-ans="0,5" data-ph="Число"><p class="b-q-text">Чому дорівнює $\cos 60^\circ$?</p><div class="b-sol"><p>$\cos 60^\circ = 0{,}5$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Розв’яжи рівняння $2x - 4 = 0$.</p><div class="b-sol"><p>$x = 2$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ДРОН У КЛАСІ</div>
+            <div class="b-text"><p>Ваш клас має довжину 8 м, ширину 6 м і висоту 3 м. Дрон злітає з кута на підлозі й летить по прямій до протилежного кута під стелею.</p>
+                <ul><li>Як описати точку старту й точку прибуття трьома числами кожну? Де ви розмістите початок координат?</li><li>Яка довжина польоту? Підказка: двічі теорема Піфагора.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДВІ МОТУЗКИ, ОДИН ГАК</div>
+            <div class="b-text"><p>Двоє людей тягнуть за гак: один праворуч, другий уперед. Обидва тягнуть з однаковою силою.</p>
+                <ul><li>Зобразіть обидві сили стрілками. У якому напрямку рухатиметься гак?</li><li>Чи вдвічі більша загальна сила, ніж кожна окрема? Обґрунтуйте.</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КОЛИ ЩОСЬ ПЕРПЕНДИКУЛЯРНЕ?</div>
+            <div class="b-text"><p>На площині стрілки $(3; 4)$ і $(-4; 3)$ виходять із початку координат.</p>
+                <ul><li>Накресліть обидві. Чи перпендикулярні вони?</li><li>Обчисліть $3 \cdot (-4) + 4 \cdot 3$. Спробуйте те саме обчислення з двома стрілками, які не перпендикулярні. Що ви помічаєте?</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВЕКТОРИ</span><span class="b-lab-what">Додавати й вимірювати стрілки</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Точки й вектори в просторі" data-toc-k="1" data-toc-short="1 Вектори">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Точки й вектори в просторі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо помістити початок координат у кут, з якого злітає дрон, то точка прибуття — $C(8; 6; 3)$. Політ — це стрілка від початку координат до $C$,
+                вектор $\vec{OC} = \begin{pmatrix} 8 \\ 6 \\ 3 \end{pmatrix}$. Його довжина: $\sqrt{8^2 + 6^2 + 3^2} = \sqrt{109} \approx 10{,}44$ м.</p></div></div>
+            <div class="b-text"><p>У <b>просторовій системі координат</b> вісь $x$ напрямлена вперед, вісь $y$ — праворуч, а вісь $z$ — угору. Точка має три координати: $P(p_1; p_2; p_3)$.
+                <b>Вектор</b> описує паралельне перенесення: усі стрілки однакової довжини й однакового напрямку зображають той самий вектор.
+                Стрілку від початку координат до точки називають <b>радіус-вектором</b> (нім. Ortsvektor), стрілку від $A$ до $B$ — <b>вектором $\vec{AB}$</b> (нім. Verbindungsvektor).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВЕКТОРИ В ПРОСТОРІ</div>
+                <div class="b-text">
+                    <p><b>Вектор між точками:</b> «кінець мінус початок», $\vec{AB} = \vec{OB} - \vec{OA} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}$</p>
+                    <p><b>Довжина</b> (модуль): $|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$. Відстань між двома точками дорівнює $|\vec{AB}|$.</p>
+                    <p><b>Одиничний вектор</b> (довжина 1, той самий напрямок): $\vec{a}_0 = \dfrac{1}{|\vec{a}|} \cdot \vec{a}$</p>
+                    <p><b>Середина</b> відрізка $AB$: $\vec{OM} = \tfrac12\,(\vec{OA} + \vec{OB})$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Рисунок у косокутній проєкції:</b> на папері вісь $x$ малюють навскіс ліворуч униз і вкорочують, найчастіше в $\tfrac12\sqrt2$ раза, тобто приблизно до 0,7.</p>
+            <p class="b-note"><b>Запис:</b> вектори записують стовпчиками, а координати точки в німецькому виданні розділяють вертикальними рисками, у нас — крапкою з комою. Точка $P(2; 1; 3)$ має радіус-вектор $\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТОЧКИ Й ВЕКТОРИ В 3D</div>
+        <p class="b-help" style="margin:0 0 12px">Введи координати точок $A$ і $B$ та обертай систему координат мишею або пальцем. Штрихові лінії показують, як дістатися до точки від площини $xy$.</p>
+        <div data-widget="raum3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ВІДСТАНЬ І СЕРЕДИНА</div>
+            <div class="b-text"><p>Дано точки $A(1; 2; -1)$ і $B(4; -2; 11)$. Обчисли відстань між точками й середину відрізка $AB$.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = \begin{pmatrix} 3 \\ -4 \\ 12 \end{pmatrix}$, $|\vec{AB}| = \sqrt{9 + 16 + 144} = \sqrt{169}$: <span class="b-res">відстань 13</span>.</p>
+                <p>$\vec{OM} = \tfrac12 \begin{pmatrix} 5 \\ 0 \\ 10 \end{pmatrix}$: <span class="b-res">$M(2{,}5; 0; 5)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ОДИНИЧНИЙ ВЕКТОР</div>
+            <div class="b-text"><p>Знайди одиничний вектор, співнапрямлений з вектором $\vec{a} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$|\vec{a}| = \sqrt{4 + 1 + 4} = 3$, отже, <span class="b-res">$\vec{a}_0 = \tfrac13 \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$</span>.</p>
+                <p>Перевірка: $\sqrt{\tfrac49 + \tfrac19 + \tfrac49} = 1$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди $\vec{AB}$ і $|\vec{AB}|$ для $A(2; 0; 1)$ і $B(5; 4; 1)$.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$, $|\vec{AB}| = 5$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли довжину вектора: а) $\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ &nbsp; б) $\begin{pmatrix} -6 \\ 2 \\ 3 \end{pmatrix}$ &nbsp; в) $\begin{pmatrix} 0 \\ -5 \\ 12 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>а) $3$ &nbsp; б) $\sqrt{49} = 7$ &nbsp; в) $\sqrt{169} = 13$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли довжину відрізка $PQ$ і його середину для $P(-3; 5; 2)$ і $Q(1; -1; 6)$.</p></div>
+            <div class="b-sol"><p>$\vec{PQ} = \begin{pmatrix} 4 \\ -6 \\ 4 \end{pmatrix}$, $|\vec{PQ}| = \sqrt{68} \approx 8{,}25$; $M(-1; 2; 4)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За яких значень $t$ вектор $\begin{pmatrix} t \\ 2 \\ 4 \end{pmatrix}$ має довжину 6?</p></div>
+            <div class="b-hint"><p>Піднеси обидві частини рівняння $\sqrt{t^2 + 4 + 16} = 6$ до квадрата.</p></div>
+            <div class="b-sol"><p>$t^2 + 20 = 36 \Rightarrow t^2 = 16$: <span class="b-res">$t = 4$ або $t = -4$</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Одна вершина прямокутного паралелепіпеда лежить у початку координат, а його ребра завдовжки 4, 3 і 2 напрямлені вздовж осей. Обчисли довжину діагоналі паралелепіпеда й діагоналі основи.
+            Розв’яжи цим способом ще раз дослідження «Дрон у класі», без векторів.</p></div>
+            <div class="b-sol"><p>Протилежна вершина $G(4; 3; 2)$: діагональ паралелепіпеда $\sqrt{16 + 9 + 4} = \sqrt{29} \approx 5{,}39$, діагональ основи $\sqrt{16 + 9} = 5$.
+                Дрон: діагональ підлоги $\sqrt{64 + 36} = 10$, потім $\sqrt{10^2 + 3^2} = \sqrt{109} \approx 10{,}44$ м. Двічі теорема Піфагора дає ту саму формулу, що й довжина вектора.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="7" data-ph="Довжина"><p class="b-q-text">Яка довжина вектора $\begin{pmatrix} 2 \\ 3 \\ 6 \end{pmatrix}$?</p><div class="b-sol"><p>$\sqrt{4 + 9 + 36} = 7$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Довжина"><p class="b-q-text">Яка відстань між точками $A(1; 1; 1)$ і $B(3; 5; 5)$?</p><div class="b-sol"><p>$\vec{AB} = (2; 4; 4)$, довжина $\sqrt{36} = 6$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Який із векторів одиничний?</p><div class="b-mc"><button>$\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$</button><button>$\begin{pmatrix} 0{,}6 \\ 0 \\ 0{,}8 \end{pmatrix}$</button><button>$\begin{pmatrix} 0{,}5 \\ 0{,}5 \\ 0{,}5 \end{pmatrix}$</button></div><div class="b-sol"><p>$0{,}36 + 0{,}64 = 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Дії з векторами" data-toc-k="2" data-toc-short="2 Дії">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Дії з векторами</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Кран піднімає вантаж із силою $\vec{F}_1 = \begin{pmatrix} 0 \\ 0 \\ 5 \end{pmatrix}$ кН, вітер тисне на нього із силою $\vec{F}_2 = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}$ кН.
+                На вантаж діє сума $\vec{F}_1 + \vec{F}_2 = \begin{pmatrix} 2 \\ 1 \\ 5 \end{pmatrix}$ кН, модуль якої $\sqrt{30} \approx 5{,}48$ кН, — менше, ніж $5 + \sqrt5 \approx 7{,}24$ кН.</p></div></div>
+            <div class="b-text"><p>Щоб додати вектори, стрілки прикладають одну до одної: початок наступної — у кінець попередньої. У координатах це означає: додаємо рядок за рядком.
+                Добуток $r \cdot \vec{a}$ розтягує або стискає стрілку, а від’ємне $r$ ще й змінює напрямок на протилежний.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛА ДІЙ</div>
+                <div class="b-text">
+                    <p>$\vec{a} + \vec{b} = \begin{pmatrix} a_1 + b_1 \\ a_2 + b_2 \\ a_3 + b_3 \end{pmatrix}$, &nbsp; $r \cdot \vec{a} = \begin{pmatrix} r a_1 \\ r a_2 \\ r a_3 \end{pmatrix}$, &nbsp; $\vec{a} - \vec{b} = \vec{a} + (-\vec{b})$</p>
+                    <p>Виконуються переставний, сполучний і розподільний закони, як і для дій із числами.</p>
+                    <p>Два вектори називають <b>колінеарними</b> (паралельними), якщо один із них дорівнює добутку іншого на число: $\vec{b} = r \cdot \vec{a}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Правило паралелограма:</b> $\vec{a} + \vec{b}$ — це діагональ паралелограма, побудованого на $\vec{a}$ і $\vec{b}$, а $\vec{a} - \vec{b}$ — його друга діагональ.</p>
+            <p class="b-note"><b>Нульовий вектор:</b> $\vec{a} + (-\vec{a}) = \vec{0}$. Він має довжину 0 і не має напрямку.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СУМА, РІЗНИЦЯ, ДОБУТОК НА ЧИСЛО</div>
+        <p class="b-help" style="margin:0 0 12px">Угорі можна перемикатися між точками, сумою й різницею та добутком на число. Змінюй координати й дивись, як разом із ними переміщується паралелограм.</p>
+        <div data-widget="raum3d" data-mode="summe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЧЕТВЕРТА ВЕРШИНА</div>
+            <div class="b-text"><p>$A(1; 0; 2)$, $B(4; 1; 2)$ і $C(5; 5; 3)$ — вершини паралелограма $ABCD$. Знайди $D$.</p></div>
+            <div class="b-sol"><p>У паралелограмі $\vec{AD} = \vec{BC} = \begin{pmatrix} 1 \\ 4 \\ 1 \end{pmatrix}$.</p>
+                <p>$\vec{OD} = \vec{OA} + \vec{BC}$: <span class="b-res">$D(2; 4; 3)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · КОЛІНЕАРНІ?</div>
+            <div class="b-text"><p>Чи колінеарні вектори $\vec{a} = \begin{pmatrix} 2 \\ -4 \\ 6 \end{pmatrix}$ і $\vec{b} = \begin{pmatrix} -3 \\ 6 \\ -9 \end{pmatrix}$?</p></div>
+            <div class="b-sol"><p>З першого рядка $r = -1{,}5$. Перевірка: $-1{,}5 \cdot (-4) = 6$ і $-1{,}5 \cdot 6 = -9$.</p>
+                <p><span class="b-res">Так, $\vec{b} = -1{,}5 \cdot \vec{a}$</span>: вектори паралельні, але протилежно напрямлені.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} + \begin{pmatrix} 4 \\ 5 \\ -2 \end{pmatrix}$ &nbsp; б) $3 \cdot \begin{pmatrix} 1 \\ -2 \\ 0 \end{pmatrix} - \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>а) $\begin{pmatrix} 6 \\ 4 \\ 1 \end{pmatrix}$ &nbsp; б) $\begin{pmatrix} 1 \\ -7 \\ -4 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Перевір, чи колінеарні вектори: а) $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$, $\begin{pmatrix} 3 \\ 6 \\ 9 \end{pmatrix}$ &nbsp; б) $\begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$, $\begin{pmatrix} -4 \\ 0 \\ 3 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>а) так, множник 3 &nbsp; б) ні: перший рядок вимагає $r = -2$, третій — $r = -3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Центр мас трикутника (точка перетину медіан): $\vec{OS} = \tfrac13\,(\vec{OA} + \vec{OB} + \vec{OC})$. Обчисли його для $A(1; 2; 0)$, $B(5; 0; 3)$, $C(3; 7; 6)$.</p></div>
+            <div class="b-sol"><p>$\tfrac13 \begin{pmatrix} 9 \\ 9 \\ 9 \end{pmatrix}$: $S(3; 3; 3)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди $r$ і $s$ такі, щоб виконувалася рівність $r \cdot \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + s \cdot \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ -2 \\ 4 \end{pmatrix}$.</p></div>
+            <div class="b-hint"><p>Перші два рядки одразу дають $r$ і $s$. Третій рядок — це перевірка.</p></div>
+            <div class="b-sol"><p>$r = 3$, $s = -2$, перевірка: $2 \cdot 3 + (-2) = 4$ ✔</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Дрон злітає з початку координат і кожні 10 секунд переміщується на вектор $\vec{v} = \begin{pmatrix} 4 \\ 3 \\ 1{,}2 \end{pmatrix}$ (у метрах).
+            Де він буде через 25 секунд? З якою швидкістю він летить?</p></div>
+            <div class="b-sol"><p>Через 25 с: $2{,}5 \cdot \vec{v} = \begin{pmatrix} 10 \\ 7{,}5 \\ 3 \end{pmatrix}$, тобто в точці $(10; 7{,}5; 3)$.
+                Швидкість: $|\vec{v}| = \sqrt{26{,}44} \approx 5{,}14$ м за 10 с, <span class="b-res">приблизно 0,51 м/с</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1" data-ph="z ="><p class="b-q-text">Яка третя координата вектора $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + 2 \cdot \begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}$?</p><div class="b-sol"><p>$3 + 2 \cdot (-1) = 1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="y ="><p class="b-q-text">$ABCD$ — паралелограм, $A(0; 0; 0)$, $B(2; 0; 0)$, $C(3; 2; 1)$. Яка координата $y$ точки $D$?</p><div class="b-sol"><p>$\vec{OD} = \vec{OA} + \vec{BC} = (1; 2; 1)$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Який вектор колінеарний вектору $\begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}$?</p><div class="b-mc"><button>$\begin{pmatrix} 4 \\ 2 \\ 8 \end{pmatrix}$</button><button>$\begin{pmatrix} -6 \\ 3 \\ -12 \end{pmatrix}$</button><button>$\begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix}$</button></div><div class="b-sol"><p>Множник $-3$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Скалярний добуток і кут" data-toc-k="3" data-toc-short="3 Скалярний добуток">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Скалярний добуток, кут і перпендикулярність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Візок котиться 20 м прямо, $\vec{s} = \begin{pmatrix} 20 \\ 0 \\ 0 \end{pmatrix}$ м. Мотузка тягне його навскіс угору із силою $\vec{F} = \begin{pmatrix} 30 \\ 0 \\ 15 \end{pmatrix}$ Н.
+                Роботу виконує лише складова сили в напрямку руху: $A = 30 \cdot 20 + 0 \cdot 0 + 15 \cdot 0 = 600$ Дж. Саме це обчислення називають <b>скалярним добутком</b>.</p></div></div>
+            <div class="b-text"><p>Скалярний добуток двох векторів — це <b>число</b>. Його обчислюють через координати. Водночас для нього є геометрична формула з кутом між векторами.
+                Якщо виразити з неї косинус, можна обчислювати кути в просторі. А оскільки $\cos 90^\circ = 0$, прямий кут розпізнають за тим, що скалярний добуток дорівнює нулю.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · СКАЛЯРНИЙ ДОБУТОК</div>
+                <div class="b-text">
+                    <p>$\vec{a} \circ \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec{a}| \cdot |\vec{b}| \cdot \cos \varphi$</p>
+                    <p><b>Кут:</b> $\cos \varphi = \dfrac{\vec{a} \circ \vec{b}}{|\vec{a}| \cdot |\vec{b}|}$, де $0^\circ \le \varphi \le 180^\circ$</p>
+                    <p><b>Перпендикулярні:</b> $\vec{a} \perp \vec{b} \iff \vec{a} \circ \vec{b} = 0$ (для ненульових векторів)</p>
+                    <p>$\vec{a} \circ \vec{b} > 0$: кут гострий · $\vec{a} \circ \vec{b} < 0$: кут тупий · $\vec{a} \circ \vec{a} = |\vec{a}|^2$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Позначення:</b> в українських підручниках скалярний добуток позначають крапкою, $\vec{a} \cdot \vec{b}$ (так його показують і інтерактивні рисунки). У тексті ми, як і німецьке видання, пишемо $\vec{a} \circ \vec{b}$, щоб не сплутати його з добутком вектора на число $r \cdot \vec{a}$.</p>
+            <p class="b-note"><b>На графічному калькуляторі</b> (нім. GTR) кут знаходять клавішею $\cos^{-1}$ (тобто arccos). Перед цим перевір, що калькулятор працює в градусах (DEG).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · СКАЛЯРНИЙ ДОБУТОК І КУТ</div>
+        <p class="b-help" style="margin:0 0 12px">Спробуй приклади та власні вектори. Штрихова лінія — це перпендикуляр, опущений із кінця вектора $\vec{b}$ на $\vec{a}$: вона показує складову $\vec{b}$ у напрямку $\vec{a}$.</p>
+        <div data-widget="skalarprodukt"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · КУТ МІЖ ВЕКТОРАМИ</div>
+            <div class="b-text"><p>Обчисли кут між векторами $\vec{a} = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ і $\vec{b} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\vec{a} \circ \vec{b} = 2 - 2 + 4 = 4$, $|\vec{a}| = |\vec{b}| = 3$.</p>
+                <p>$\cos \varphi = \tfrac49$: <span class="b-res">$\varphi \approx 63{,}6^\circ$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ПРЯМОКУТНИЙ ТРИКУТНИК</div>
+            <div class="b-text"><p>Доведи, що трикутник $A(1; 0; 0)$, $B(3; 2; 1)$, $C(0; 2; -2)$ прямокутний із прямим кутом при вершині $A$, і обчисли кут при вершині $B$.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = \begin{pmatrix} 2 \\ 2 \\ 1 \end{pmatrix}$, $\vec{AC} = \begin{pmatrix} -1 \\ 2 \\ -2 \end{pmatrix}$, $\vec{AB} \circ \vec{AC} = -2 + 4 - 2 = 0$ ✔</p>
+                <p>При вершині $B$: $\vec{BA} \circ \vec{BC} = 9$, $|\vec{BA}| = 3$, $|\vec{BC}| = \sqrt{18}$, $\cos \beta = \tfrac{9}{3\sqrt{18}} \approx 0{,}707$: <span class="b-res">$\beta = 45^\circ$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли скалярний добуток: а) $\begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix} \circ \begin{pmatrix} 4 \\ -1 \\ 5 \end{pmatrix}$ &nbsp; б) $\begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix} \circ \begin{pmatrix} 3 \\ 3 \\ 1 \end{pmatrix}$. Що означає результат у пункті б)?</p></div>
+            <div class="b-sol"><p>а) $8 - 3 + 5 = 10$ &nbsp; б) $3 - 6 + 3 = 0$: вектори перпендикулярні.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>За якого значення $t$ вектори $\begin{pmatrix} 2 \\ t \\ 1 \end{pmatrix}$ і $\begin{pmatrix} 3 \\ -1 \\ 4 \end{pmatrix}$ перпендикулярні?</p></div>
+            <div class="b-sol"><p>$6 - t + 4 = 0$: $t = 10$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли кут між векторами $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ і $\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\cos \varphi = \dfrac{1}{\sqrt2 \cdot \sqrt2} = \tfrac12$: $\varphi = 60^\circ$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Наведи два різні вектори, перпендикулярні до вектора $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$, які не колінеарні між собою.</p></div>
+            <div class="b-hint"><p>Одну координату візьми рівною нулю, дві інші поміняй місцями й зміни знак однієї з них.</p></div>
+            <div class="b-sol"><p>Наприклад, $\begin{pmatrix} 2 \\ -1 \\ 0 \end{pmatrix}$ і $\begin{pmatrix} 3 \\ 0 \\ -1 \end{pmatrix}$: $2 - 2 = 0$ і $3 - 3 = 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Куб: який кут утворює діагональ куба з ребром? Який кут утворюють між собою дві діагоналі куба?</p></div>
+            <div class="b-hint"><p>Розмісти куб із ребром 1 у початку координат: діагоналі $\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ і $\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}$, ребро $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>З ребром: $\cos \varphi = \tfrac{1}{\sqrt3}$, $\varphi \approx 54{,}7^\circ$. Дві діагоналі куба: $\cos \varphi = \tfrac13$, <span class="b-res">$\varphi \approx 70{,}5^\circ$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0" data-ph="Число"><p class="b-q-text">Обчисли $\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \circ \begin{pmatrix} 3 \\ 0 \\ 3 \end{pmatrix}$.</p><div class="b-sol"><p>$3 + 0 - 3 = 0$: вектори перпендикулярні</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="t ="><p class="b-q-text">За якого значення $t$ виконується $\begin{pmatrix} t \\ 1 \\ 2 \end{pmatrix} \perp \begin{pmatrix} 2 \\ 4 \\ -3 \end{pmatrix}$?</p><div class="b-sol"><p>$2t + 4 - 6 = 0$: $t = 1$</p></div></div>
+        <div class="b-q" data-ans="45" data-tol="0.5" data-ph="Градуси"><p class="b-q-text">Який кут утворюють вектори $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ і $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$?</p><div class="b-sol"><p>$\cos \varphi = \tfrac{1}{\sqrt2}$: $45^\circ$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Яка відстань від точки $P(2; -3; 6)$ до початку координат?</p></div>
+            <div class="b-sol"><p>$\sqrt{4 + 9 + 36} = 7$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок з 11 класом:</b> дві прямі на площині з кутовими коефіцієнтами $m_1$ і $m_2$ (в українських підручниках часто $k_1$, $k_2$) перпендикулярні, якщо $m_1 \cdot m_2 = -1$.
+            Обґрунтуй це за допомогою скалярного добутку напрямних векторів $\begin{pmatrix} 1 \\ m_1 \end{pmatrix}$ і $\begin{pmatrix} 1 \\ m_2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>Перпендикулярність означає $1 \cdot 1 + m_1 m_2 = 0$, тобто $m_1 m_2 = -1$. Приклад: $m_1 = 2$ і $m_2 = -0{,}5$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Доведи, що точки $A(2; 0; 1)$, $B(4; 3; 1)$, $C(1; 5; 1)$, $D(-1; 2; 1)$ — вершини квадрата.</p></div>
+            <div class="b-hint"><p>Паралелограм ($\vec{AB} = \vec{DC}$), прямий кут ($\vec{AB} \circ \vec{AD} = 0$), рівні сторони.</p></div>
+            <div class="b-sol"><p>$\vec{AB} = \vec{DC} = \begin{pmatrix} 2 \\ 3 \\ 0 \end{pmatrix}$, $\vec{AD} = \begin{pmatrix} -3 \\ 2 \\ 0 \end{pmatrix}$, $\vec{AB} \circ \vec{AD} = -6 + 6 = 0$, $|\vec{AB}| = |\vec{AD}| = \sqrt{13}$: це квадрат.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Санчата тягнуть на відстань 50 м. Мотузка тягне із силою 120 Н під кутом 30° до траєкторії. Обчисли виконану роботу як скалярний добуток.</p></div>
+            <div class="b-sol"><p>$\vec{s} = \begin{pmatrix} 50 \\ 0 \\ 0 \end{pmatrix}$, $\vec{F} = \begin{pmatrix} 120 \cos 30^\circ \\ 0 \\ 120 \sin 30^\circ \end{pmatrix} \approx \begin{pmatrix} 103{,}9 \\ 0 \\ 60 \end{pmatrix}$, $A = \vec{F} \circ \vec{s} \approx 5196$ Дж, <span class="b-res">приблизно 5,2 кДж</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Грассман" data-toc-k="Е" data-toc-short="Грассман">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Учитель, який винайшов вектор</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Германн Грассман (1809–1877) викладав у гімназії в Штеттіні. 1844 року він опублікував книгу під назвою «Die lineale Ausdehnungslehre, ein neuer Zweig der Mathematik» («Учення про лінійну протяжність, нова галузь математики»).
+                У ній він виконував дії з напрямленими відрізками так, як ти це робиш у цьому розділі: додавав їх, множив на числа й перемножував між собою — і не лише у трьох, а в будь-якій кількості вимірів.</p>
+            <p>Книгу майже ніхто не зрозумів. Грассман так і не отримав посади професора й узявся за мовознавство. Лише через десятиліття математики збагнули,
+                що він заклав основи лінійної алгебри, на якій сьогодні ґрунтуються комп’ютерна графіка, робототехніка і штучний інтелект.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> H. Graßmann, «Die lineale Ausdehnungslehre, ein neuer Zweig der Mathematik», Лейпциг, 1844. Біографія та уривок із передмови: MacTutor History of Mathematics, University of St Andrews.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВЕКТОР МІЖ ТОЧКАМИ</h4><p>Кінець мінус початок: $\vec{AB} = \vec{OB} - \vec{OA}$</p></div>
+        <div><p>$A(1; 2; -1)$, $B(4; -2; 11)$: $\vec{AB} = (3; -4; 12)$</p></div></div>
+    <div class="b-rueck"><div><h4>ДОВЖИНА</h4><p>$|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$, відстань між двома точками $= |\vec{AB}|$</p></div>
+        <div><p>$|(3; -4; 12)| = 13$</p></div></div>
+    <div class="b-rueck"><div><h4>ДІЇ</h4><p>Додавати й множити на число порядково · колінеарні: $\vec{b} = r \cdot \vec{a}$</p></div>
+        <div><p>Середина $\vec{OM} = \tfrac12(\vec{OA} + \vec{OB})$</p></div></div>
+    <div class="b-rueck"><div><h4>СКАЛЯРНИЙ ДОБУТОК</h4><p>$\vec{a} \circ \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec{a}|\,|\vec{b}| \cos \varphi$</p></div>
+        <div><p>$(1; 2; 2) \circ (2; -1; 2) = 4$, $\varphi \approx 63{,}6^\circ$</p></div></div>
+    <div class="b-rueck"><div><h4>ПЕРПЕНДИКУЛЯРНІСТЬ</h4><p>Скалярний добуток дорівнює нулю — отже, кут прямий.</p></div>
+        <div><p>$(1; -2; 3) \circ (3; 3; 1) = 0$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="9" data-ph="Довжина"><p class="b-q-text">Яка довжина вектора $\begin{pmatrix} 4 \\ -4 \\ 7 \end{pmatrix}$?</p><div class="b-sol"><p>$\sqrt{16 + 16 + 49} = 9$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="z ="><p class="b-q-text">Яка координата $z$ середини відрізка з кінцями $A(2; 1; 3)$ і $B(0; 5; -5)$?</p><div class="b-sol"><p>$\tfrac12(3 - 5) = -1$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$\vec{a} \circ \vec{b} = -5$. Яке твердження правильне?</p><div class="b-mc"><button>Вектори перпендикулярні.</button><button>Кут гострий.</button><button>Кут тупий.</button></div><div class="b-sol"><p>Від’ємний скалярний добуток: $\cos \varphi < 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="63,6" data-tol="0.2" data-ph="Градуси"><p class="b-q-text">Кут між векторами $\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ і $\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ з точністю до десятих?</p><div class="b-sol"><p>$\cos^{-1}\tfrac49 \approx 63{,}6^\circ$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="t ="><p class="b-q-text">За якого значення $t$ вектори $\begin{pmatrix} 2 \\ t \\ 1 \end{pmatrix}$ і $\begin{pmatrix} 3 \\ -1 \\ 4 \end{pmatrix}$ перпендикулярні?</p><div class="b-sol"><p>$10 - t = 0$</p></div></div>
+            <div class="b-q" data-ans="5196" data-tol="5" data-ph="Дж"><p class="b-q-text">Сила 120 Н під кутом 30° до траєкторії, шлях 50 м: яку роботу виконано, у джоулях з точністю до цілих?</p><div class="b-sol"><p>$120 \cdot 50 \cdot \cos 30^\circ \approx 5196$ Дж</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-auftakt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВСТУП</span><span class="b-lab-what">Повторення 11 класу й перевірка графічного калькулятора</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВЕКТОРИ В ПРОСТОРІ</span><span class="b-lab-what">Зображення, довжина, дії</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-skalarprodukt.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СКАЛЯРНИЙ ДОБУТОК</span><span class="b-lab-what">Кут і перпендикулярність</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 12 клас · тематичний блок 1 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-uk/vektoren.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+</body>
+</html>

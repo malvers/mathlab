@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 12 · Розділ В · Диференціальне й інтегральне числення з CAS | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Сім’ї з двома параметрами, кусково задані функції, регресія, погляд уперед: центральне проєктування. Розділ В інтерактивного підручника Математика · Fachoberschule 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 3 · ЧЕРВЕНЬ</p>
+            <h1>Диференціальне й інтегральне числення з CAS</h1>
+            <p class="b-hero-lead">Після іспиту калькулятор може більше: <b>система комп’ютерної алгебри</b> (CAS) точно знаходить похідні, інтегрує з параметрами й розв’язує рівняння в буквах.
+                З її допомогою ти досліджуватимеш економічні сім’ї функцій із двома параметрами, функції, складені з кількох частин, і ряди вимірювань за допомогою <b>регресії</b>.
+                А оскільки обчислення тепер можна передати машині, лишається час подумати: що, власне, означає «оптимальний»?</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">GEOGEBRA CAS</span><span class="b-chip">ПОГЛЯД УПЕРЕД: ПЕРСПЕКТИВА</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x<=50 ? 12*x-300 : 12*x-0.2*(x-50)^2-300"]' data-labels='["G"]' data-lat="[105]" data-x="0,120" data-y="-350,560" data-pts="[[80,480],[50,300]]" data-xl="x, шт." data-yl="€" data-h="240" data-aria="Кусково задана функція прибутку зі зламом при 50 штуках і максимумом при 80 штуках"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>за допомогою <b>CAS</b> точно знаходити похідні, інтегрувати й розв’язувати рівняння з параметрами</li>
+                <li>досліджувати <b>сім’ї функцій</b> з одним або двома параметрами з економіки й техніки</li>
+                <li>розв’язувати задачі на екстремум із <b>кусково заданими функціями</b> й тлумачити результати залежно від мети</li>
+                <li>моделювати ряди вимірювань за допомогою <b>регресії</b> й критично оцінювати моделі</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="40" data-ph="x ="><p class="b-q-text">$G(x) = -0{,}02x^3 + 1{,}2x^2 - 200$: де $G'(x) = 0$ для $x > 0$?</p><div class="b-sol"><p>$-0{,}06x^2 + 2{,}4x = 0$</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">$f(x) = x^2$ для $x \le 1$ і $2x + a$ для $x > 1$. За якого $a$ функція $f$ неперервна?</p><div class="b-sol"><p>$1 = 2 + a$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 12x$: де розташована точка мінімуму?</p><div class="b-sol"><p>$3x^2 = 12$, $x = 2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Свічка рівномірно стає коротшою. Яка модель підходить?</p><div class="b-mc"><button>лінійна</button><button>квадратична</button><button>показникова</button></div><div class="b-sol"><p>Щогодини те саме зменшення</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ · З GEOGEBRA</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">КАЛЬКУЛЯТОР, ЯКИЙ ВМІЄ ЛІТЕРИ</div>
+            <div class="b-text"><p>Відкрийте GeoGebra й виберіть вигляд CAS. Введіть <code>f(x) := a*x^3 - b*x</code>, потім <code>Ableitung(f(x))</code> і <code>Löse(Ableitung(f(x)) = 0, x)</code> (команди німецького GeoGebra; англійською — Derivative і Solve).</p>
+                <ul><li>Що видає калькулятор? Що вам ще треба вирішити самим?</li><li>Спробуйте $a = 1$, $b = 12$ і порівняйте з обчисленням в умі.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЗНИЖКА ЗА КІЛЬКІСТЬ</div>
+            <div class="b-text"><p>Фірма продає деталь по 20 € за штуку. Починаючи з 51-ї штуки, вона дає знижку, яка зростає з кількістю.</p>
+                <ul><li>Зробіть ескіз виручки залежно від кількості штук. Що відбувається з графіком при 50 штуках?</li><li>Чи може бути вигідно продавати більше, хоча кожна штука дешевшає?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КРИВА ЧЕРЕЗ ВИМІРЯНІ ЗНАЧЕННЯ</div>
+            <div class="b-text"><p>Щоп’ять хвилин вимірюйте температуру чашки чаю й температуру в кімнаті.</p>
+                <ul><li>Відкладіть різницю залежно від часу. Чи лежать точки на прямій, параболі чи іншій кривій?</li><li>Нехай калькулятор знайде відповідну криву. Наскільки добре вона підходить?</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛІНІЯ ТРЕНДУ</span><span class="b-lab-what">Найкраща пряма через точки</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="CAS і сім’ї функцій" data-toc-k="1" data-toc-short="1 CAS">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Точні обчислення з CAS: економічні сім’ї функцій</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для $f(x) = ax^3 - bx$ на команду <code>Löse(Ableitung(f(x)) = 0, x)</code> CAS відповідає $x = \pm\sqrt{\tfrac{b}{3a}}$. Обчислення виконано, а міркування — ні:
+                для $a, b > 0$ є дві точки екстремуму, для $a > 0$ і $b < 0$ — жодної. При $a = 1$ і $b = 12$ вони лежать у точках $\pm 2$, точка мінімуму — $T(2; -16)$.</p></div></div>
+            <div class="b-text"><p><b>CAS</b> працює з виразами, а не з числами: знаходить похідні, інтегрує, розкладає на множники й розв’язує рівняння, навіть коли в них є параметри. Це відкриває доступ до сімей функцій
+                із двома параметрами. В економіці це, наприклад, ціна продажу й постійні витрати: як найкращий обсяг збуту залежить від ціни?</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАЦЮЄМО З CAS</div>
+                <div class="b-text">
+                    <p><b>Команди в GeoGebra CAS</b> (німецькою, англійською в дужках): <code>f(x) := …</code> задає функцію, <code>Ableitung(f(x))</code> (Derivative), <code>Integral(f(x), a, b)</code>, <code>Löse(Gleichung, x)</code> (Solve), <code>Faktorisiere(…)</code> (Factor)</p>
+                    <p><b>Витрати, виручка, прибуток</b> (нім. Kosten $K$, Erlös $E$, Gewinn $G$): $G(x) = E(x) - K(x)$, де $E(x) = p \cdot x$. <b>Поріг рентабельності</b> і <b>межа прибутковості</b>: нулі $G$. <b>Максимальний прибуток</b>: $G'(x) = 0$, тобто $K'(x) = p$.</p>
+                    <p>CAS дає розв’язки для <b>всіх</b> значень параметрів. Які з них мають сенс у контексті задачі, вирішуєш ти.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Точно чи наближено:</b> CAS пише $\sqrt2$, а не 1,414. За допомогою <code>Numerisch(…)</code> (Numeric) або ≈ дістанеш десятковий дріб.</p>
+            <p class="b-note"><b>Граничні витрати:</b> $K'(x)$ в економіці називають граничними витратами — це витрати на одну додаткову штуку.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВИТРАТИ, ВИРУЧКА Й ПРИБУТОК</div>
+        <p class="b-help" style="margin:0 0 12px">Ціна продажу $p$ — це параметр. Спостерігай, як із ціною зсуваються поріг рентабельності, межа прибутковості й максимальний прибуток і з якої ціни виробництво взагалі перестає окуповуватися.</p>
+        <div data-widget="gewinn"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · СІМ’Я З ДВОМА ПАРАМЕТРАМИ</div>
+            <div class="b-text"><p>Досліди функції $f_{a,b}(x) = ax^3 - bx$, де $a > 0$, на екстремуми.</p></div>
+            <div class="b-sol"><p>CAS: $f'(x) = 3ax^2 - b$, $x = \pm\sqrt{\tfrac{b}{3a}}$. Для $b > 0$ — одна точка максимуму й одна точка мінімуму, для $b \le 0$ точок екстремуму немає.</p>
+                <p>Для $a = 1$, $b = 12$: <span class="b-res">$H(-2; 16)$, $T(2; -16)$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · МАКСИМАЛЬНИЙ ПРИБУТОК</div>
+            <div class="b-text"><p>$K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$ (у €), ціна продажу 30 € за штуку. Знайди поріг рентабельності, межу прибутковості й максимальний прибуток.</p></div>
+            <div class="b-sol"><p>$G(x) = 30x - K(x) = -0{,}02x^3 + 1{,}2x^2 - 200$. Нулі за допомогою CAS: приблизно 14,9 і 56,9 штуки.</p>
+                <p>$G'(x) = -0{,}06x^2 + 2{,}4x = 0$: <span class="b-res">40 штук, $G(40) = 440$ €</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди за допомогою CAS похідну й одну з первісних функції $f(x) = ax^2 + bx + c$. Перевір вручну.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2ax + b$, $F(x) = \tfrac{a}{3} x^3 + \tfrac{b}{2} x^2 + cx$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>У прикладі 2 ціна зростає до 40 €. Скільки штук тепер дають найбільший прибуток? Скористайся інтерактивом і перевір за умовою $K'(x) = 40$.</p></div>
+            <div class="b-sol"><p>$0{,}06x^2 - 2{,}4x + 30 = 40$: $x \approx 43{,}8$ штуки, прибуток зростає приблизно до 860 €.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За яких цін $p$ у прикладі 2 прибуток узагалі можливий? Перевір в інтерактиві й обґрунтуй.</p></div>
+            <div class="b-sol"><p>Прибуток найбільший там, де $K'(x) = p$. Нижче приблизно 18 € максимум стає від’ємним: тоді виручка ніколи не покриває витрат, хоч скільки продавай.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f_{a}(x) = x^2 \mathrm{e}^{-ax}$, де $a > 0$. Знайди за допомогою CAS точки екстремуму залежно від $a$. На якій кривій лежать точки максимуму?</p></div>
+            <div class="b-sol"><p>$f_a'(x) = (2x - ax^2)\,\mathrm{e}^{-ax} = 0$: $x = 0$ (точка мінімуму) і $x = \tfrac2a$ (точка максимуму) з $y = \tfrac{4}{a^2}\,\mathrm{e}^{-2}$.
+                При $a = \tfrac2x$: $y = x^2\,\mathrm{e}^{-2}$ — це парабола.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Функція витрат має вигляд $K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + F$ з постійними витратами $F$. За яких постійних витрат максимальний прибуток за ціни 30 € дорівнює рівно 0 €?</p></div>
+            <div class="b-sol"><p>Постійні витрати лише зсувають $G$ униз, максимум лишається при 40 штуках. $G(40) = 640 - F = 0$: <span class="b-res">$F = 640$ €</span>. За більших постійних витрат фірма завжди має збиток.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-16" data-ph="y ="><p class="b-q-text">Яка координата $y$ точки мінімуму функції $x^3 - 12x$?</p><div class="b-sol"><p>$f(2) = 8 - 24$</p></div></div>
+        <div class="b-q" data-ans="440" data-ph="€"><p class="b-q-text">Який найбільший прибуток у прикладі 2?</p><div class="b-sol"><p>$G(40)$</p></div></div>
+        <div class="b-q" data-ans="640" data-ph="€"><p class="b-q-text">За яких постійних витрат цей найбільший прибуток дорівнює рівно 0?</p><div class="b-sol"><p>$440 + 200$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Кусково задані функції" data-toc-k="2" data-toc-short="2 Частини">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">2,5 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Кусково задані функції й відкрита оптимізація</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>До 50 штук кожна деталь приносить 20 €, понад це — знижка: $E(x) = 20x$ для $x \le 50$, $E(x) = 20x - 0{,}2(x - 50)^2$ для $x > 50$. Витрати $K(x) = 8x + 300$.
+                На першій ділянці прибуток $12x - 300$ зростає до 300 €. На другій $G'(x) = 12 - 0{,}4(x - 50) = 0$ при $x = 80$: там продаж приносить <b>480 €</b>, попри знижку більше.</p></div></div>
+            <div class="b-text"><p>Багато процесів на різних ділянках підкоряються різним законам: тарифи, знижки, дороги з прямих і дуг. Кожну ділянку досліджують окремо,
+                а <b>точки стику</b> перевіряють поодинці. І часто саме запитання відкрите: найбільший прибуток, найбільша виручка чи якомога менше матеріалу — це різні цілі з різними відповідями.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · КУСКОВО ЗАДАНІ ФУНКЦІЇ</div>
+                <div class="b-text">
+                    <p><b>Неперервна</b> в точці стику $x_0$: обидві частини мають там однакове значення. <b>Без зламу</b> (диференційовна): ще й однаковий кутовий коефіцієнт.</p>
+                    <p><b>Задачі на екстремум:</b> на кожній ділянці розв’язати $f'(x) = 0$, залишити лише розв’язки з цієї ділянки, потім порівняти значення в точках стику й на кінцях.</p>
+                    <p><b>Відкриті запитання:</b> спочатку визначити мету, потім оптимізувати, наприкінці оцінити результат у контексті задачі.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У GeoGebra:</b> <code>G(x) := Wenn(x &lt;= 50, 12x - 300, 12x - 0.2(x - 50)^2 - 300)</code> (англійською If) будує обидві частини на одному графіку.</p>
+            <p class="b-note"><b>Увага, злам:</b> у точці зламу похідної не існує. Проте там може бути екстремум, як у $|x|$ у початку координат.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · ПРИБУТОК ЗІ ЗНИЖКОЮ ЗА КІЛЬКІСТЬ</div>
+        <p class="b-help" style="margin:0 0 12px">Ліворуч від 50 штук — пряма, праворуч — парабола. Точка 50 — не максимум, він лише при 80 штуках.</p>
+        <div data-widget="graph" data-fns='["x<=50 ? 12*x-300 : 12*x-0.2*(x-50)^2-300"]' data-labels='["G"]' data-lat="[105]" data-x="0,120" data-y="-350,560" data-pts="[[80,480],[50,300]]" data-xl="x, шт." data-yl="€" data-h="280" data-aria="Функція прибутку, складена з прямої й параболи"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · СКЛЕЄНО БЕЗ ЗЛАМУ</div>
+            <div class="b-text"><p>Гірка має профіль $f(x) = 0{,}5x^2$ для $0 \le x \le 2$ і $f(x) = 2x - 2$ для $x > 2$. Чи неперервний і чи без зламу перехід?</p></div>
+            <div class="b-sol"><p>При $x = 2$: $0{,}5 \cdot 4 = 2$ і $2 \cdot 2 - 2 = 2$, неперервно. Кутові коефіцієнти: ліворуч $f'(2) = 2$, праворуч $2$.</p>
+                <p><span class="b-res">Неперервно й без зламу</span>: пряма — це дотична до параболи в точці 2.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ЩО ОПТИМАЛЬНЕ?</div>
+            <div class="b-text"><p>Зі знижкою за кількість: скільки штук дають найбільшу <b>виручку</b>, а скільки — найбільший <b>прибуток</b>?</p></div>
+            <div class="b-sol"><p>Виручка праворуч: $E'(x) = 20 - 0{,}4(x - 50) = 0$ при $x = 100$, $E(100) = 1500$ €. Прибуток: максимум при 80 штуках.</p>
+                <p><span class="b-res">Найбільша виручка й найбільший прибуток досягаються в різних точках.</span> Яка мета важливіша — це рішення, а не обчислення.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Мобільний тариф коштує 10 € до 5 ГБ, понад це — 2 € за кожен додатковий ГБ. Запиши вартість як кусково задану функцію. Чи вона неперервна? Чи без зламу?</p></div>
+            <div class="b-sol"><p>$T(x) = 10$ для $x \le 5$, $T(x) = 10 + 2(x - 5)$ для $x > 5$. Неперервна, але зі зламом: ліворуч кутовий коефіцієнт 0, праворуч 2.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>За якого $c$ функція $f(x) = x^2$ для $x \le 2$ і $f(x) = 4x + c$ для $x > 2$ неперервна? Чи буде $f$ тоді й без зламу?</p></div>
+            <div class="b-sol"><p>$4 = 8 + c$: $c = -4$. Кутові коефіцієнти $2 \cdot 2 = 4$ і $4$: також без зламу.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Зі знижкою за кількість постійні витрати зростають з 300 € до 500 €. Чи зміниться найкраща кількість штук? Чи зміниться прибуток?</p></div>
+            <div class="b-sol"><p>Кількість лишається 80, бо постійні витрати лише зсувають графік униз. Прибуток зменшується до 280 €.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Найекономніша банка на літр має $h = 2r \approx 10{,}8$ см (розділ 2.4). Справжні банки часто вужчі й вищі. Назви три цілі, які можуть це пояснити.</p></div>
+            <div class="b-sol"><p>Наприклад: зручно тримати в руці, місце на полиці й у холодильнику, місце для етикетки, стійкість під час складання. Для цих цілей оптимальним є інше $r$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Таксі коштує 4 € за посадку, перші 10 км — по 2 €, кожен наступний кілометр — 1,50 €. Орендований автомобіль коштує 25 € плюс 0,80 € за км.
+            Запиши обидві вартості й з’ясуй за допомогою CAS, з якої відстані орендований автомобіль дешевший.</p></div>
+            <div class="b-sol"><p>Таксі: $4 + 2x$ для $x \le 10$, $24 + 1{,}5(x - 10)$ для $x > 10$. Орендований автомобіль: $25 + 0{,}8x$. На першій ділянці рівні при $x = 17{,}5$ — поза ділянкою.
+                На другій: $9 + 1{,}5x = 25 + 0{,}8x$, <span class="b-res">$x \approx 22{,}9$ км</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="80" data-ph="шт."><p class="b-q-text">За якої кількості штук прибуток зі знижкою за кількість найбільший?</p><div class="b-sol"><p>$12 - 0{,}4(x - 50) = 0$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="c ="><p class="b-q-text">За якого $c$ функції $x^2$ ($x \le 2$) і $4x + c$ ($x > 2$) з’єднуються неперервно?</p><div class="b-sol"><p>$4 = 8 + c$</p></div></div>
+        <div class="b-q" data-ans="100" data-ph="шт."><p class="b-q-text">За якої кількості штук виручка зі знижкою за кількість найбільша?</p><div class="b-sol"><p>$20 - 0{,}4(x - 50) = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Регресія" data-toc-k="3" data-toc-short="3 Регресія">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">2,5 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Регресія: функції з виміряних значень</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Свічка спочатку має довжину 20 см, її вимірюють щогодини. Точки лежать майже на прямій. Лінійна регресія дає $y \approx -1{,}57x + 20{,}0$.
+                При $y = 0$ свічка згоріла: приблизно через 12,7 години. Коефіцієнт детермінації $R^2 \approx 0{,}9997$ показує: пряма підходить майже ідеально.</p></div></div>
+            <div class="b-text"><p>Під час <b>регресії</b> калькулятор шукає серед усіх функцій певного типу ту, що найближче підходить до виміряних точок. Тип вибираєш ти:
+                він має відповідати контексту задачі, а не лише точкам. І кожна модель справджується лише в тій області, де вимірювали. Обчислювати далеко за її межами ризиковано.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · РЕГРЕСІЯ</div>
+                <div class="b-text">
+                    <p><b>Вибір моделі:</b> однакова зміна за крок → лінійна · однаковий множник за крок → показникова · гальмівний шлях, кидок, площа → квадратична</p>
+                    <p><b>Якість:</b> коефіцієнт детермінації $R^2$ лежить між 0 і 1. Що ближче до 1, то краще модель описує точки.</p>
+                    <p><b>Межі:</b> інтерполювати в межах виміряних значень зазвичай безпечно, екстраполювати за їхніми межами — лише обережно.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У GeoGebra:</b> виміряні значення — у таблицю, виділити, інструмент «Zweidimensionale Analyse» (англ. Two Variable Regression Analysis), вибрати модель регресії. Команди: <code>TrendPoly</code>, <code>TrendExp</code> (англійською FitPoly, FitExp).</p>
+            <p class="b-note"><b>Самого лише доброго $R^2$ замало:</b> навіть хибна модель може добре підходити в області вимірювань і зовсім не підходити поза нею.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · РЕГРЕСІЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери ряд вимірювань і модель. Точки можна пересувати. Яка модель підходить до свічки, до гальмівного шляху, до охолодження?</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ГАЛЬМІВНИЙ ШЛЯХ</div>
+            <div class="b-text"><p>Виміряні значення гальмівного шляху за швидкостей від 30 до 130 км/год є в інтерактиві. Яка модель підходить? Оціни гальмівний шлях за 150 км/год.</p></div>
+            <div class="b-sol"><p>З фізики: гальмівний шлях зростає пропорційно квадрату швидкості — квадратична регресія, приблизно $y \approx 0{,}0099x^2 + 0{,}013x - 0{,}27$.</p>
+                <p>За 150 км/год: <span class="b-res">близько 224 м</span> — екстраполяція трохи за межі області вимірювань.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ЧАЙ ОХОЛОДЖУЄТЬСЯ</div>
+            <div class="b-text"><p>Різниця з температурою в кімнаті становила 70 °C, через 5 хв — 55 °C, через 10 хв — 42 °C і так далі до 15 °C через 30 хв. Змоделюй її.</p></div>
+            <div class="b-sol"><p>За кожні 5 хвилин приблизно той самий множник: показникова модель, $\Delta T(t) \approx 70{,}7 \cdot 0{,}949^t$.</p>
+                <p>Через 45 хвилин <span class="b-res">ще приблизно на 7 °C вище за температуру в кімнаті</span>. Чай охолоджується за тим самим законом, що й кава в розділі 4.2.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Яку модель ти вибрав би? а) Сума на рахунку з фіксованою відсотковою ставкою &nbsp; б) Рівень води в баку за сталого притоку &nbsp; в) Висота кинутого м’яча</p></div>
+            <div class="b-sol"><p>а) показникова &nbsp; б) лінійна &nbsp; в) квадратична</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Вибери в інтерактиві свічку. Скільки ще годин вона горітиме за моделлю, коли її довжина 10 см?</p></div>
+            <div class="b-sol"><p>$10 = -1{,}57x + 20$ при $x \approx 6{,}4$ год. До кінця на 12,7 год лишається приблизно 6,4 години.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Вибери в інтерактиві гальмівний шлях і <b>лінійну</b> модель. Наскільки добре вона підходить? Чому це все одно хибна модель?</p></div>
+            <div class="b-sol"><p>$R^2$ досить високий, але точки лежать спочатку над прямою, потім під нею, потім знову над нею — це закономірність. З фізики гальмівний шлях зростає квадратично.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Вибери населення Землі з показниковою моделлю. Що вона прогнозує на 2050 рік? Чому прогнози Організації Об’єднаних Націй значно нижчі?</p></div>
+            <div class="b-sol"><p>Показникова модель дає набагато більше ніж 10 мільярдів. Але темп зростання вже десятиліттями знижується, зростання більше не є показниковим. Прогнози використовують точніші моделі.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Виміряй секундоміром час падіння м’яча з висоти 0,5 м, 1 м, 1,5 м і 2 м. Знайди за допомогою CAS функцію $h(t)$ і порівняй із $h = 5t^2$ з розділу 2.1.</p></div>
+            <div class="b-sol"><p>Квадратична регресія через початок координат має дати приблизно $h \approx 5t^2$, точніше $h = \tfrac{g}{2}t^2$, де $g \approx 9{,}81$ м/с². Час реакції під час зупинки секундоміра спотворює вимірювання.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="год"><p class="b-q-text">Через скільки годин свічка згорить за лінійною моделлю, з точністю до десятих?</p><div class="b-sol"><p>$\tfrac{20{,}0}{1{,}57}$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Яка модель підходить до охолодження?</p><div class="b-mc"><button>лінійна</button><button>квадратична</button><button>показникова</button></div><div class="b-sol"><p>Однаковий множник за кожен крок часу</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$R^2 = 0{,}999$ означає …</p><div class="b-mc"><button>Модель справджується для всіх значень.</button><button>Модель дуже добре описує виміряні точки.</button><button>Вимірювання безпомилкові.</button></div><div class="b-sol"><p>Це твердження лише про виміряні точки</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Нехай CAS обчислить $\int_0^2 \left(ax^2 + 1\right)\mathrm{d}x$. За якого $a$ інтеграл дорівнює 10?</p></div>
+            <div class="b-sol"><p>$\tfrac{8a}{3} + 2 = 10$: $a = 3$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 2.4:</b> за якого $k$ пряма $y = kx$ дотикається до графіка $f(x) = \mathrm{e}^x$? Розв’яжи за допомогою CAS умови для точки дотику.</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^{x_0} = kx_0$ і $\mathrm{e}^{x_0} = k$: звідси $x_0 = 1$ і $k = \mathrm{e}$. Дотичну $y = \mathrm{e}\,x$ ти знаєш із розділу 4.2.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.3:</b> нехай CAS обчислить векторний добуток векторів $(a; 1; 0)$ і $(0; 1; a)$. За якого $a$ площа паралелограма дорівнює 3 кв. од.?</p></div>
+            <div class="b-sol"><p>$(a; -a^2; a)$ з довжиною $\sqrt{2a^2 + a^4}$. $a^4 + 2a^2 = 9$: $a^2 = -1 + \sqrt{10}$, отже, $a \approx \pm 1{,}47$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Представте в малих групах власний ряд вимірювань зі своєї фахової галузі, наприклад із техніки, економіки чи охорони здоров’я: дані, вибір моделі, регресія, прогноз і критична оцінка — за п’ять хвилин.</p></div>
+            <div class="b-sol"><p>Зверніть увагу на: обґрунтування моделі з контексту задачі, $R^2$, залишки з закономірністю чи без, область застосовності, чесну межу моделі.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: центральне проєктування" data-toc-k="Е" data-toc-short="Перспектива">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ПОГЛЯД УПЕРЕД: БЛОК ЗА ВИБОРОМ 1 · МИСТЕЦТВО Й ТЕХНІКА</span></div>
+    <h2>Центральне проєктування: як винайшли перспективу</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Близько 1420 року флорентійський архітектор Філіппо Брунеллескі намалював баптистерій у Флоренції так, що глядачі могли через отвір і дзеркало порівняти його картину зі справжньою будівлею.
+                Усі лінії, що йшли вглиб, сходилися в одній точці. 1435 року Леон Баттіста Альберті описав цей спосіб у книзі «De pictura» («Про живопис»): картина — це вікно, крізь яке дивляться на світ.</p>
+            <p>З погляду математики це <b>центральне проєктування</b>: кожну точку відображають на площину зображення вздовж прямої, що йде до ока. Предмет на глибині $z$ за площиною зображення здається зменшеним у $\tfrac{a}{a + z}$ раза,
+                якщо око стоїть на відстані $a$ перед нею. Ребра, що йдуть углиб, сходяться до <b>точки сходу</b> на рівні очей — на лінії горизонту.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> L. B. Alberti, «De pictura» («Про живопис»), 1435. Дослід Брунеллескі — за його біографом Антоніо Манетті; огляд: Smarthistory, «Linear Perspective: Brunelleschi’s Experiment».</p></aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТОЧКА СХОДУ Й ГОРИЗОНТ</div>
+        <div data-widget="zentralprojektion"></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>CAS</h4><p>Точно, з виразами й параметрами: <code>Ableitung</code>, <code>Integral</code>, <code>Löse</code></p></div>
+        <div><p>$ax^3 - bx$: $x = \pm\sqrt{\tfrac{b}{3a}}$</p></div></div>
+    <div class="b-rueck"><div><h4>ЕКОНОМІКА</h4><p>$G = E - K$, поріг рентабельності й межа прибутковості як нулі, максимум при $K'(x) = p$</p></div>
+        <div><p>Ціна 30 €: 40 штук, 440 €</p></div></div>
+    <div class="b-rueck"><div><h4>ДІЛЯНКИ</h4><p>Кожну ділянку досліджувати окремо, точки стику перевіряти на неперервність і злам.</p></div>
+        <div><p>$0{,}5x^2$ і $2x - 2$ у точці 2: без зламу</p></div></div>
+    <div class="b-rueck"><div><h4>ВІДКРИТІ ЗАПИТАННЯ</h4><p>Спочатку визначити мету. Найбільша виручка й найбільший прибуток можуть різнитися.</p></div>
+        <div><p>Знижка: виручка — при 100, прибуток — при 80 штуках</p></div></div>
+    <div class="b-rueck"><div><h4>РЕГРЕСІЯ</h4><p>Модель — з контексту задачі, якість — за $R^2$, обережно з екстраполяцією</p></div>
+        <div><p>Свічка — лінійна, гальмівний шлях — квадратична, охолодження — показникова</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Де розташована точка екстремуму функції $ax^3 - bx$ для $a = 1$ і $b = 12$, якщо $x > 0$?</p><div class="b-sol"><p>$\sqrt{12/3}$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="a ="><p class="b-q-text">За якого $a$ виконується $\int_0^2 (ax^2 + 1)\,\mathrm{d}x = 10$?</p><div class="b-sol"><p>$\tfrac{8a}{3} = 8$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$x^2$ для $x \le 2$ і $4x - 4$ для $x > 2$ у точці 2 …</p><div class="b-mc"><button>розривна.</button><button>неперервна й без зламу.</button><button>неперервна зі зламом.</button></div><div class="b-sol"><p>Однакове значення 4, однаковий кутовий коефіцієнт 4</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="480" data-ph="€"><p class="b-q-text">Який найбільший прибуток зі знижкою за кількість?</p><div class="b-sol"><p>$G(80) = 960 - 180 - 300$</p></div></div>
+            <div class="b-q" data-ans="22,9" data-tol="0.05" data-ph="км"><p class="b-q-text">Починаючи з якої відстані орендований автомобіль дешевший за таксі, з точністю до десятих?</p><div class="b-sol"><p>$9 + 1{,}5x = 25 + 0{,}8x$</p></div></div>
+            <div class="b-q" data-ans="0,5" data-tol="0.01" data-ph="Множник"><p class="b-q-text">Око на відстані 8 м перед площиною зображення: з яким множником виглядає стовп, що стоїть на 8 м за нею?</p><div class="b-sol"><p>$\tfrac{8}{8 + 8}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-cas1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CAS I</span><span class="b-lab-what">Сім’ї функцій і задачі на екстремум із CAS</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-cas2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">CAS II</span><span class="b-lab-what">Відкрита оптимізація й регресія</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-zentralprojektion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЦЕНТРАЛЬНЕ ПРОЄКТУВАННЯ</span><span class="b-lab-what">Точки сходу в мистецтві й техніці</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-jahresabschluss.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КІНЕЦЬ РОКУ</span><span class="b-lab-what">Математичні ігри й головоломки</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 12 клас · блок за вибором 3 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-uk/vektoren.js"></script>
+</body>
+</html>
