@@ -28,6 +28,13 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
+        // efunktion (lb2-1, lb4-2): modes, sliders, how often the interest is paid ('Was wird gezeigt?' and 'Verschiebung $c$' as vektoren.js
+        // and os9.js write them - those modules are not loaded on these pages)
+        'Welche Basis?': 'Яка основа?', 'a = e setzen': 'Покласти a = e', 'Zinseszins': 'Складні відсотки', 'Was wird gezeigt?': 'Що показати?',
+        'Exponentialfunktionen und die Eulersche Zahl e': 'Показникові функції та число Ейлера e',
+        'im Exponenten $b$': 'у показнику $b$', 'Verschiebung $c$': 'Зсув $c$', 'Verzinsung': 'Нарахування відсотків',
+        'jährlich': 'щороку', 'halbjährlich': 'щопівроку', 'vierteljährlich': 'щокварталу', 'monatlich': 'щомісяця', 'wöchentlich': 'щотижня',
+        'täglich': 'щодня', 'stündlich': 'щогодини', 'minütlich': 'щохвилини',
         // book uk-20 mathegy11-uk:
         // grenzwert (lb1-1): Grenzwert = границя, waagerechte / senkrechte Asymptote = горизонтальна / вертикальна асимптота,
         // Loch = виколота точка («дірка»), Annäherung = наближення
@@ -105,6 +112,23 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
+        // efunktion (lb2-1, lb4-2): the result lines (the phrases run after the rules; "(0 \mid 1)" is "(0; 1)" by then)
+        [' · Steigung in $(0; 1)$: $', ' · кутовий коефіцієнт дотичної в точці $(0; 1)$: $'],
+        ["<b>Treffer:</b> Bei $a = \\mathrm{e} \\approx 2{,}71828$ ist die Steigung genau $1$ und $f'(x) = f(x)$: Die Graphen von $f$ und $f'$ liegen aufeinander.",
+            "<b>Влучно!</b> При $a = \\mathrm{e} \\approx 2{,}71828$ кутовий коефіцієнт дорівнює рівно $1$ і $f'(x) = f(x)$: графіки $f$ і $f'$ збігаються."],
+        ["Die Ableitung ist $f'(x) = ", "Похідна $f'(x) = "],
+        [" \\cdot f(x)$, ein Vielfaches von $f$. Für welche Basis ist der Faktor genau $1$?", " \\cdot f(x)$ — це $f$, помножена на число. За якої основи цей множник дорівнює рівно $1$?"],
+        [' · Mit $a = 0$ oder $b = 0$ ist $f$ konstant.', ' · Якщо $a = 0$ або $b = 0$, функція $f$ стала.'],
+        ['Schnittpunkt mit der $y$-Achse: $', 'Точка перетину з віссю $y$: $'], [' · Nullstelle: ', ' · нуль: '],
+        ['keine, denn $\\mathrm{e}^{bx} > 0$ ', 'немає, бо $\\mathrm{e}^{bx} > 0$ '],
+        ['$: waagerechte Asymptote $y = ', '$: горизонтальна асимптота $y = '],
+        ['Ein Euro, 100 % Zinsen im Jahr, ', 'Один євро, 100 % річних, '],
+        // the frequency inside the sentence (a word only translates a whole label)
+        ['jährlich verzinst: ', 'нарахування щороку: '], ['halbjährlich verzinst: ', 'нарахування щопівроку: '], ['vierteljährlich verzinst: ', 'нарахування щокварталу: '],
+        ['monatlich verzinst: ', 'нарахування щомісяця: '], ['wöchentlich verzinst: ', 'нарахування щотижня: '], ['täglich verzinst: ', 'нарахування щодня: '],
+        ['stündlich verzinst: ', 'нарахування щогодини: '], ['minütlich verzinst: ', 'нарахування щохвилини: '],
+        ['Je öfter verzinst wird, desto näher kommt das Guthaben an $\\mathrm{e} = 2{,}718281\\ldots$ heran, aber nie darüber: $',
+            'Що частіше нараховують відсотки, то ближче сума на рахунку до $\\mathrm{e} = 2{,}718281\\ldots$, але вона ніколи його не перевищує: $'],
         // titelbildfos12 (start page; an SVG aria-label, so a phrase)
         ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
             'Обкладинка: показникова крива з точкою максимуму, дотичною в точці перегину й прямокутниками під нею, гіпербола з асимптотами та паралелограм у просторі з його векторним добутком'],
@@ -249,6 +273,16 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
+        // efunktion (lb2-1, lb4-2): "Für $x \to -\infty$ geht $f(x) \to 1$" → "При $x \to -\infty$ маємо $f(x) \to 1$" (both signs; the same
+        // output as the funktionen phrase for +∞)
+        [/Für (\$x \\to [-+]\\infty\$) geht (\$f\(x\) \\to )/g, 'При $1 маємо $2'],
+        // efunktion: "… kann nicht $-0,5$ sein" → "… не може дорівнювати $-0,5$" (the beginning is a phrase)
+        [/kann nicht (\$[^$]*\$) sein/g, 'не може дорівнювати $1'],
+        // efunktion: "$f$ ist überall streng monoton steigend, weil $f'(x)$ immer positiv ist." in one piece
+        [/\$f\$ ist überall streng monoton (steigend|fallend), weil \$f'\(x\)\$ immer (positiv|negativ) ist\./g,
+            (m, a, b) => '$f$ строго ' + (a === 'steigend' ? 'зростає' : 'спадає') + ' на всій числовій прямій, бо $f\'(x)$ завжди ' + (b === 'positiv' ? 'додатна' : 'від’ємна') + '.'],
+        // efunktion (zins): "525.600-mal $\tfrac{" → "525 600 разів по $\tfrac{" (Ukrainian plural, narrow no-break space for thousands)
+        [/(\d{1,3}(?:\.\d{3})*)-mal \$\\tfrac\{/g, (m, n) => n.replace(/\./g, '\u202F') + ' ' + BuchUK.plural(+n.replace(/\./g, ''), 'раз', 'рази', 'разів') + ' по $\\tfrac{'],
         // book uk-20 mathegy11-uk:
         // grenzwert (lb1-1): "$f(x) = …$ für $x \to 1$" → "$f(x) = …$ при $x \to 1$"
         [/(<p style="margin:0 0 8px">)(\$[^$]*\$) für (\$[^$]*\$)(<\/p>)/g, '$1$2 при $3$4'],

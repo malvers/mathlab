@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 12 · Розділ 2.1 · Границі та швидкість зміни | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Числові послідовності, поведінка на нескінченності, неперервність, середня й миттєва швидкість. Розділ 2.1 інтерактивного підручника Математика · Fachoberschule 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.1 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.1 · ТЕМАТИЧНИЙ БЛОК 2 · ЛИСТОПАД</p>
+            <h1>Границі та швидкість зміни</h1>
+            <p class="b-hero-lead">Чи наздожене Ахіллес черепаху? До чого прямує сума на рахунку, якщо відсотки нараховувати дедалі частіше? Яка швидкість каменя саме в ту мить, коли він ударяється об землю?
+                За всіма трьома запитаннями стоїть <b>границя</b> — інструмент, з якого починається диференціальне числення. Ти навчишся знаходити границі послідовностей і функцій
+                та переходити від <b>середньої</b> до <b>миттєвої швидкості зміни</b>.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span><span class="b-chip">ФІЗИКА</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x/(x+1)","1"]' data-labels='["n/(n+1)",""]' data-lat="[6.5]" data-x="-0.5,10.5" data-y="-0.1,1.2" data-pts="[[1,0.5],[2,0.6667],[3,0.75],[4,0.8],[5,0.8333],[6,0.8571],[7,0.875],[8,0.8889],[9,0.9],[10,0.9091]]" data-xl="n" data-yl="aₙ" data-h="240" data-aria="Послідовність n поділити на n плюс 1 наближається до числа 1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>досліджувати числові послідовності й знаходити їхню <b>границю</b></li>
+                <li>визначати <b>поведінку на нескінченності</b> многочленів за старшим доданком</li>
+                <li>обчислювати границі в точці й наочно оцінювати <b>неперервність</b></li>
+                <li>обчислювати й тлумачити <b>середню</b> і <b>миттєву швидкість зміни</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="0,001" data-ph="Число"><p class="b-q-text">Запиши $\tfrac{1}{1000}$ десятковим дробом.</p><div class="b-sol"><p>$0{,}001$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="f(−2) ="><p class="b-q-text">Обчисли $f(-2)$ для $f(x) = x^2 - 3$.</p><div class="b-sol"><p>$4 - 3 = 1$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">Який кутовий коефіцієнт прямої, що проходить через точки $(1; 2)$ і $(3; 8)$?</p><div class="b-sol"><p>$\tfrac{8 - 2}{3 - 1} = 3$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Який вираз має найбільше значення при $x = 1000$?</p><div class="b-mc"><button>$100x^2$</button><button>$x^3$</button><button>$1000x$</button></div><div class="b-sol"><p>$10^9$ проти $10^8$ і $10^6$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">АХІЛЛЕС І ЧЕРЕПАХА</div>
+            <div class="b-text"><p>Ахіллес біжить зі швидкістю 10 м/с, черепаха — 1 м/с, і вона має 100 м форри. Коли Ахіллес добігає до її точки старту, вона вже на 10 м далі. Коли він там, — ще на 1 м далі, і так далі.</p>
+                <ul><li>Скільки часу Ахіллес витрачає на кожен етап? Додайте перші п’ять значень часу.</li><li>Чи наздожене він її? Коли? Обчисліть це також безпосередньо через різницю швидкостей.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ДУЖЕ ДАЛЕКО</div>
+            <div class="b-text"><p>Дано функцію $f(x) = -2x^3 + 50x^2 + 100$.</p>
+                <ul><li>Обчисліть $f(10)$, $f(100)$ і $f(1000)$. Що відбувається, коли $x$ стає дедалі більшим?</li><li>Який із трьох доданків зрештою вирішує все? Винесіть $x^3$ за дужки.</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">СПІДОМЕТР ЧИ СЕКУНДОМІР?</div>
+            <div class="b-text"><p>Потяг проїжджає 120 км за півтори години. У кабіні машиніста спідометр у якусь мить показує 140 км/год.</p>
+                <ul><li>Як узгоджуються середні 80 км/год і 140 км/год?</li><li>Як би ви виміряли швидкість в одну-єдину мить, маючи лише секундомір і рулетку?</li></ul></div>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ НАХИЛУ</span><span class="b-lab-what">Зчитувати й вимірювати нахил</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Числові послідовності та границі" data-toc-k="1" data-toc-short="1 Послідовності">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Числові послідовності та їхні границі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Етапи Ахіллеса тривають 10 с, 1 с, 0,1 с, 0,01 с і так далі. Суми 10; 11; 11,1; 11,11; … зростають, але ніколи не перевищують $11{,}\overline{1}$.
+                Безпосередньо: щосекунди Ахіллес скорочує відставання на 9 м, тож на 100 м йому потрібно $\tfrac{100}{9} = 11{,}\overline{1}$ с. Нескінченно багато етапів разом тривають скінченний час.</p></div></div>
+            <div class="b-text"><p><b>Числова послідовність</b> ставить у відповідність кожному натуральному числу $n$ число $a_n$, наприклад $a_n = \tfrac{n}{n+1}$: $\tfrac12$, $\tfrac23$, $\tfrac34$, … Члени як завгодно близько підходять до числа 1.
+                Кажуть: послідовність <b>збігається</b> до <b>границі</b> 1. Послідовності без границі називають <b>розбіжними</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ГРАНИЦЯ ПОСЛІДОВНОСТІ</div>
+                <div class="b-text">
+                    <p>$\lim\limits_{n \to \infty} a_n = g$ означає: для будь-якого, хоч як завгодно малого, допуску починаючи з деякого $n$ <b>усі</b> наступні члени лежать до $g$ ближче, ніж цей допуск.</p>
+                    <p><b>Нескінченно малі послідовності:</b> $\tfrac{1}{n} \to 0$, $\tfrac{c}{n^k} \to 0$ для $k > 0$</p>
+                    <p><b>Дроби:</b> чисельник і знаменник ділять на найвищий степінь $n$: $\dfrac{n}{n + 1} = \dfrac{1}{1 + \frac1n} \to \dfrac{1}{1 + 0} = 1$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Цифрове дослідження:</b> в електронній таблиці введи в A1 число 1, в A2 формулу <code>=A1+1</code> і протягни вниз, а в B1 — <code>=A1/(A1+1)</code>.</p>
+            <p class="b-note"><b>Розбіжні</b>, наприклад, $(-1)^n$ (перестрибує між $-1$ і $1$) та $n^2$ (зростає необмежено).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДЕДАЛІ ЧАСТІШЕ НАРАХОВУВАТИ ВІДСОТКИ</div>
+        <p class="b-help" style="margin:0 0 12px">Один євро, 100 % річних, але відсотки нараховують дедалі меншими порціями. Фіолетові точки — це послідовність $\left(1 + \tfrac1n\right)^n$ для $n$ від 1 до 40.</p>
+        <div data-widget="efunktion" data-mode="zins"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ГРАНИЦЯ Й ДОПУСК</div>
+            <div class="b-text"><p>Знайди границю послідовності $a_n = \dfrac{3n + 2}{n}$. Починаючи з якого $n$ члени відрізняються від границі менше ніж на 0,01?</p></div>
+            <div class="b-sol"><p>$a_n = 3 + \tfrac{2}{n} \to 3$. Відстань $\tfrac{2}{n} < 0{,}01$ означає $n > 200$.</p>
+                <p><span class="b-res">Границя 3, починаючи з $n = 201$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · КОЛО ЯК ГРАНИЦЯ</div>
+            <div class="b-text"><p>Правильний $n$-кутник, вписаний у коло радіуса 1, має периметр $P_n = 2n \cdot \sin\left(\tfrac{180^\circ}{n}\right)$. Обчисли $P_6$, $P_{12}$ і $P_{96}$.</p></div>
+            <div class="b-sol"><p>$P_6 = 6$, $P_{12} \approx 6{,}2117$, $P_{96} \approx 6{,}2821$.</p>
+                <p>Послідовність прямує до довжини кола <span class="b-res">$2\pi \approx 6{,}2832$</span>. Архімед рахував саме так, із 96-кутником.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши перші п’ять членів послідовності $a_n = \tfrac{1}{n^2}$ і вкажи її границю.</p></div>
+            <div class="b-sol"><p>$1$, $\tfrac14$, $\tfrac19$, $\tfrac{1}{16}$, $\tfrac{1}{25}$. Границя 0.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди границю: а) $\dfrac{2n - 1}{n}$ &nbsp; б) $5 + \dfrac{3}{n}$ &nbsp; в) $\dfrac{n + 4}{2n}$</p></div>
+            <div class="b-sol"><p>а) $2$ &nbsp; б) $5$ &nbsp; в) $\tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Починаючи з якого $n$ виконується $\left|\tfrac{n}{n + 1} - 1\right| < 0{,}001$?</p></div>
+            <div class="b-hint"><p>$1 - \tfrac{n}{n+1} = \tfrac{1}{n+1}$</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{n + 1} < 0{,}001$ означає $n + 1 > 1000$: починаючи з $n = 1000$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Збіжна чи розбіжна? а) $(-1)^n$ &nbsp; б) $\dfrac{(-1)^n}{n}$ &nbsp; в) $\dfrac{n^2}{n + 1}$</p></div>
+            <div class="b-sol"><p>а) розбіжна, перестрибує &nbsp; б) збігається до 0 &nbsp; в) розбіжна, зростає необмежено</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>На 1000 € нараховують 3 % річних. Скільки буде на рахунку через рік, якщо частку відсотків нараховувати щороку, щомісяця або щодня? До якого значення прямує сума на рахунку?</p></div>
+            <div class="b-sol"><p>Щороку 1030 €, щомісяця $1000 \cdot \left(1 + \tfrac{0{,}03}{12}\right)^{12} \approx 1030{,}42$ €, щодня приблизно 1030,45 €.
+                Границя $1000 \cdot \mathrm{e}^{0{,}03} \approx 1030{,}45$ €: часте нарахування відсотків дає не більше ніж 45 центів.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="g ="><p class="b-q-text">До якого числа прямує $\dfrac{4n + 1}{n}$?</p><div class="b-sol"><p>$4 + \tfrac1n \to 4$</p></div></div>
+        <div class="b-q" data-ans="0" data-ph="g ="><p class="b-q-text">До якого числа прямує $\dfrac{7}{n}$?</p><div class="b-sol"><p>Нескінченно мала послідовність</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Яка послідовність розбіжна?</p><div class="b-mc"><button>$\tfrac1n$</button><button>$(-1)^n$</button><button>$\tfrac{n}{n+1}$</button></div><div class="b-sol"><p>Вона перестрибує між $-1$ і $1$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Границі функцій" data-toc-k="2" data-toc-short="2 Функції">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Границі функцій і неперервність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = -2x^3 + 50x^2 + 100$ при $x = 10$ ще дорівнює 3100, а при $x = 100$ — уже $-1\,499\,900$. Винесення за дужки показує чому:
+                $f(x) = x^3 \left(-2 + \tfrac{50}{x} + \tfrac{100}{x^3}\right)$. Вираз у дужках прямує до $-2$, отже, $f(x) \to -\infty$ при $x \to \infty$. Перемагає доданок із найвищим степенем.</p></div></div>
+            <div class="b-text"><p>Для функцій з’ясовують, що відбувається з $f(x)$, коли $x$ стає дедалі більшим або наближається до точки $x_0$. Для цього підставляють значення, дедалі ближчі до $x_0$,
+                зліва й справа. Якщо обидві сторони збігаються зі значенням функції, графік у цьому місці можна накреслити, не відриваючи олівця: функція <b>неперервна</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОВЕДІНКА НА НЕСКІНЧЕННОСТІ Й НЕПЕРЕРВНІСТЬ</div>
+                <div class="b-text">
+                    <p>Для $f(x) = a_n x^n + \ldots + a_0$ вирішує $a_n x^n$: <b>$n$ парне</b>: обидва кінці — як знак $a_n$ · <b>$n$ непарне</b>: при $a_n > 0$ від $-\infty$ до $+\infty$, при $a_n < 0$ навпаки.</p>
+                    <p>$\lim\limits_{x \to x_0} f(x) = g$, якщо $f(x)$ прямує до $g$ при наближенні і зліва, <b>і</b> справа.</p>
+                    <p>Функція $f$ <b>неперервна</b> в точці $x_0$, якщо $\lim\limits_{x \to x_0} f(x) = f(x_0)$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Пробна підстановка:</b> підстав $x_0 \pm 0{,}1$, $x_0 \pm 0{,}01$, $x_0 \pm 0{,}001$, найкраще за допомогою таблиці графічного калькулятора.</p>
+            <p class="b-note"><b>Скорочення допомагає:</b> у випадку «$\tfrac{0}{0}$» розклади чисельник на множники. Многочлени неперервні всюди.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КРОК ЗА КРОКОМ ДО ГРАНИЦІ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й напрямок. З кожним кроком значення в десять разів ближче до точки або в десять разів далі назовні.</p>
+        <div data-widget="grenzwert"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ПОВЕДІНКА НА НЕСКІНЧЕННОСТІ</div>
+            <div class="b-text"><p>Опиши поведінку функції $f(x) = -0{,}5x^4 + 3x^3 + x$ при $x \to \pm\infty$.</p></div>
+            <div class="b-sol"><p>Старший доданок $-0{,}5x^4$: парний показник, від’ємний коефіцієнт.</p>
+                <p><span class="b-res">$f(x) \to -\infty$ і при $x \to \infty$, і при $x \to -\infty$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · «ДІРКА» НА ГРАФІКУ</div>
+            <div class="b-text"><p>Обчисли $\lim\limits_{x \to 2} \dfrac{x^2 - 4}{x - 2}$. Чи неперервна функція в точці 2?</p></div>
+            <div class="b-sol"><p>$\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$ для $x \neq 2$: <span class="b-res">границя 4</span>.</p>
+                <p>При $x = 2$ функція не визначена, отже, там вона не неперервна. Якщо покласти $f(2) = 4$, вона стане неперервною.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Опиши поведінку при $x \to \pm\infty$: а) $2x^3 - x$ &nbsp; б) $-x^4 + 5x^2$ &nbsp; в) $3 - x$</p></div>
+            <div class="b-sol"><p>а) $-\infty$ ліворуч, $+\infty$ праворуч &nbsp; б) обидва кінці $-\infty$ &nbsp; в) $+\infty$ ліворуч, $-\infty$ праворуч</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$ пробною підстановкою значень 2,9; 2,99; 3,01 і 3,1.</p></div>
+            <div class="b-sol"><p>Значення 5,9; 5,99; 6,01; 6,1: границя 6.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли $\lim\limits_{x \to 1} \dfrac{x^2 + x - 2}{x - 1}$ за допомогою скорочення.</p></div>
+            <div class="b-sol"><p>$x^2 + x - 2 = (x - 1)(x + 2)$: границя $1 + 2 = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>$f(x) = x^2$ для $x \le 1$ і $f(x) = 2x + a$ для $x > 1$. За якого значення $a$ функція $f$ неперервна?</p></div>
+            <div class="b-hint"><p>Обидві частини мають при $x = 1$ давати однакове значення.</p></div>
+            <div class="b-sol"><p>$1 = 2 + a$: <span class="b-res">$a = -1$</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Знайди, поділивши на найвищий степінь $x$: а) $\lim\limits_{x \to \infty} \dfrac{3x^2 + 1}{x^2 + 2}$ &nbsp; б) $\lim\limits_{x \to \infty} \dfrac{2x + 1}{x^2 + 1}$. Що це означає для графіків?</p></div>
+            <div class="b-sol"><p>а) $\dfrac{3 + \frac{1}{x^2}}{1 + \frac{2}{x^2}} \to 3$: горизонтальна асимптота $y = 3$. &nbsp; б) $\dfrac{\frac2x + \frac{1}{x^2}}{1 + \frac{1}{x^2}} \to 0$: асимптота — вісь $x$. Докладніше — у розділі 4.1.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="g ="><p class="b-q-text">Чому дорівнює $\lim\limits_{x \to 2} \dfrac{x^2 - 4}{x - 2}$?</p><div class="b-sol"><p>$x + 2 \to 4$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="a ="><p class="b-q-text">$f(x) = x^2$ для $x \le 1$, $f(x) = 2x + a$ для $x > 1$. За якого значення $a$ функція $f$ неперервна?</p><div class="b-sol"><p>$1 = 2 + a$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f(x) = -3x^5 + x$ при $x \to \infty$:</p><div class="b-mc"><button>$f(x) \to +\infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 0$</button></div><div class="b-sol"><p>Непарний показник, від’ємний коефіцієнт.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Швидкість зміни" data-toc-k="3" data-toc-short="3 Швидкість зміни">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Середня й миттєва швидкість зміни</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Камінь падає; за $t$ секунд він пролітає приблизно $s(t) = 5t^2$ метрів. Від першої до третьої секунди він пролітає $45 - 5 = 40$ м, у середньому $\tfrac{40}{2} = 20$ м/с.
+                Яка його швидкість точно при $t = 2$? На проміжку $[2;\ 2 + h]$ середня швидкість дорівнює $\dfrac{5(2 + h)^2 - 20}{h} = 20 + 5h$. Що менше $h$, то ближче до <b>20 м/с</b>.</p></div></div>
+            <div class="b-text"><p><b>Середня швидкість зміни</b> порівнює два моменти часу: зміну ділять на тривалість. На графіку це кутовий коефіцієнт <b>січної</b>, що проходить через дві точки.
+                Якщо другий момент дедалі ближче підсувати до першого, з неї виходить <b>миттєва швидкість зміни</b> — кутовий коефіцієнт <b>дотичної</b>. У цьому й полягає ідея похідної.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ШВИДКІСТЬ ЗМІНИ</div>
+                <div class="b-text">
+                    <p><b>Середня швидкість зміни</b> (різницеве відношення, нім. Differenzenquotient) на $[a;\ b]$: $\dfrac{f(b) - f(a)}{b - a}$ — кутовий коефіцієнт січної</p>
+                    <p><b>Миттєва швидкість зміни</b> в точці $x_0$: $\lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$ — кутовий коефіцієнт дотичної</p>
+                    <p>Одиниця вимірювання: одиниця $f$ на одиницю $x$, наприклад м/с, °C/год або € за штуку.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>У повсякденні:</b> середня швидкість і спідометр, середній і миттєвий темп зростання, притік за хвилину, витрати на один додатковий виріб.</p>
+            <p class="b-note"><b>Метод h:</b> розкрий дужки в $f(x_0 + h)$, відніми $f(x_0)$, скороти на $h$ і лише тоді поклади $h = 0$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВІД СІЧНОЇ ДО ДОТИЧНОЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Перетягни точку $P$ і зменшуй відстань $h$. Зелена сходинка показує $h$ і $f(x_0 + h) - f(x_0)$, а січна повертається й стає дотичною.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ТЕМПЕРАТУРА ЗРАНКУ</div>
+            <div class="b-text"><p>$T(t) = 12 + 3t - 0{,}25t^2$ — температура в °C, $t$ — години після 8:00. Обчисли середню швидкість зміни з 8:00 до 12:00 і миттєву о 9:00.</p></div>
+            <div class="b-sol"><p>$\tfrac{T(4) - T(0)}{4} = \tfrac{20 - 12}{4} = 2$ °C/год.</p>
+                <p>$\dfrac{T(1 + h) - T(1)}{h} = \dfrac{2{,}5h - 0{,}25h^2}{h} = 2{,}5 - 0{,}25h \to$ <span class="b-res">2,5 °C/год о 9:00</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · КАМІНЬ ПАДАЄ</div>
+            <div class="b-text"><p>Яка швидкість каменя з $s(t) = 5t^2$ через 2 секунди?</p></div>
+            <div class="b-sol"><p>$\dfrac{5(4 + 4h + h^2) - 20}{h} = \dfrac{20h + 5h^2}{h} = 20 + 5h \to 20$</p>
+                <p><span class="b-res">20 м/с, тобто 72 км/год</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли середню швидкість зміни функції $f(x) = x^2$ на $[1;\ 3]$ і на $[1;\ 1{,}1]$.</p></div>
+            <div class="b-sol"><p>$\tfrac{9 - 1}{2} = 4$ і $\tfrac{1{,}21 - 1}{0{,}1} = 2{,}1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>О 6:00 рівень води в річці 1,20 м, о 10:00 — 0,80 м. Яка середня швидкість зміни? Що означає знак?</p></div>
+            <div class="b-sol"><p>$\tfrac{0{,}80 - 1{,}20}{4} = -0{,}1$ м/год: рівень знижується на 10 см за годину.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди методом h миттєву швидкість зміни функції $f(x) = x^2$ у точці $x_0 = 3$.</p></div>
+            <div class="b-sol"><p>$\dfrac{(3 + h)^2 - 9}{h} = 6 + h \to 6$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Місто має $N(t) = 1000 \cdot 1{,}02^t$ мешканців (у тисячах, $t$ у роках). Обчисли середню швидкість зміни за перші 10 років і оціни миттєву при $t = 0$, узявши $h = 0{,}001$.</p></div>
+            <div class="b-sol"><p>$\tfrac{N(10) - N(0)}{10} \approx 21{,}9$ тисячі за рік. При $t = 0$: $\tfrac{N(0{,}001) - 1000}{0{,}001} \approx 19{,}8$ тисячі за рік.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Камінь падає з висоти 45 м, $s(t) = 5t^2$. Коли й з якою швидкістю він ударяється об землю?</p></div>
+            <div class="b-sol"><p>$5t^2 = 45$, $t = 3$ с. $\dfrac{5(3 + h)^2 - 45}{h} = 30 + 5h \to 30$: <span class="b-res">30 м/с, тобто 108 км/год</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2" data-ph="Швидкість"><p class="b-q-text">Середня швидкість зміни функції $f(x) = x^2$ на $[0;\ 2]$?</p><div class="b-sol"><p>$\tfrac{4 - 0}{2}$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Швидкість"><p class="b-q-text">Миттєва швидкість зміни функції $f(x) = x^2$ при $x_0 = 3$?</p><div class="b-sol"><p>$6 + h \to 6$</p></div></div>
+        <div class="b-q" data-ans="2,5" data-ph="°C/год"><p class="b-q-text">$T(t) = 12 + 3t - 0{,}25t^2$: як швидко зростає температура при $t = 1$?</p><div class="b-sol"><p>$2{,}5 - 0{,}25h \to 2{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди $\lim\limits_{n \to \infty} \dfrac{5n - 3}{n}$.</p></div>
+            <div class="b-sol"><p>$5 - \tfrac3n \to 5$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок з 11 класом:</b> колонія бактерій щогодини подвоюється, $N(t) = 100 \cdot 2^t$. Яка середня швидкість зміни протягом третьої години? Чому вона більша, ніж протягом першої?</p></div>
+            <div class="b-sol"><p>$\tfrac{N(3) - N(2)}{1} = 800 - 400 = 400$ бактерій за годину, а протягом першої — лише 100. Показникове зростання стає дедалі швидшим.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Архімед за допомогою 96-кутника довів, що $3\tfrac{10}{71} < \pi < 3\tfrac17$. Перевір ці межі на калькуляторі й порівняй із $\tfrac{P_{96}}{2}$ з прикладу 2.</p></div>
+            <div class="b-sol"><p>$3\tfrac{10}{71} \approx 3{,}14085$, $3\tfrac17 \approx 3{,}14286$, $\pi \approx 3{,}14159$ лежить між ними. $\tfrac{P_{96}}{2} \approx 3{,}14103$: вписаний 96-кутник ще трохи замалий.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Велосипедистка рушає з місця: $s(t) = 0{,}5t^2$ для $0 \le t \le 4$, далі $s(t) = 8 + 4(t - 4)$ (у м і с). Доведи, що $s$ неперервна при $t = 4$.
+            Чи змінюється швидкість у цей момент стрибком, чи плавно?</p></div>
+            <div class="b-sol"><p>Обидві частини дають $s(4) = 8$: функція неперервна. Зліва: $\dfrac{8 - 0{,}5(4 - h)^2}{h} = 4 - 0{,}5h \to 4$, справа: 4 м/с. Стрибка немає, швидкість змінюється плавно.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Зенон" data-toc-k="Е" data-toc-short="Зенон">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ФІЛОСОФІЯ Й ІСТОРІЯ</span></div>
+    <h2>Парадокс Зенона</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Давньогрецький філософ Зенон Елейський у V столітті до н. е. стверджував, що найшвидший бігун ніколи не наздожене найповільнішого: щоразу, коли він опиняється там, де був повільний,
+                той уже трохи далі. Етапи ніколи не закінчуються, отже, й погоня ніколи не закінчується.</p>
+            <p>Понад дві тисячі років філософи сперечалися, де ж помилка. Відповідь математики: нескінченно багато проміжків часу разом можуть мати скінченну тривалість.
+                $10 + 1 + 0{,}1 + 0{,}01 + \ldots = 11{,}\overline{1}$ — це границя послідовності сум. Строго це сформулювали лише за допомогою поняття границі в XIX столітті.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> переказано в Аристотеля, «Фізика», книга VI, розділ 9 (239b). Огляд: Stanford Encyclopedia of Philosophy, «Zeno’s Paradoxes».</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ПОСЛІДОВНОСТІ</h4><p>Поділити на найвищий степінь $n$, нескінченно малі відкинути.</p></div>
+        <div><p>$\dfrac{3n + 2}{n} = 3 + \dfrac2n \to 3$</p></div></div>
+    <div class="b-rueck"><div><h4>НА НЕСКІНЧЕННОСТІ</h4><p>Вирішує старший доданок $a_n x^n$.</p></div>
+        <div><p>$-0{,}5x^4 + \ldots$: обидва кінці $-\infty$</p></div></div>
+    <div class="b-rueck"><div><h4>У ТОЧЦІ</h4><p>Наближатися зліва й справа, «$\tfrac00$» розкривати скороченням.</p></div>
+        <div><p>$\dfrac{x^2 - 4}{x - 2} \to 4$ при $x \to 2$</p></div></div>
+    <div class="b-rueck"><div><h4>НЕПЕРЕРВНІСТЬ</h4><p>Границя дорівнює значенню функції: креслити, не відриваючи олівця.</p></div>
+        <div><p>$x^2$ і $2x - 1$ зустрічаються в точці $(1; 1)$</p></div></div>
+    <div class="b-rueck"><div><h4>ШВИДКІСТЬ ЗМІНИ</h4><p>Середня: кутовий коефіцієнт січної · миттєва: границя при $h \to 0$, кутовий коефіцієнт дотичної</p></div>
+        <div><p>$s(t) = 5t^2$: $20 + 5h \to 20$ м/с</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="2" data-ph="g ="><p class="b-q-text">Знайди $\lim\limits_{n \to \infty} \dfrac{2n + 3}{n}$.</p><div class="b-sol"><p>$2 + \tfrac3n \to 2$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="g ="><p class="b-q-text">Знайди $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x - 3}$.</p><div class="b-sol"><p>$x + 3 \to 6$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f(x) = 2x^4 - x$ при $x \to -\infty$:</p><div class="b-mc"><button>$f(x) \to +\infty$</button><button>$f(x) \to -\infty$</button><button>$f(x) \to 2$</button></div><div class="b-sol"><p>Парний показник, додатний коефіцієнт.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="1030,42" data-tol="0.01" data-ph="€"><p class="b-q-text">1000 € під 3 % річних, відсотки нараховують щомісяця: яка сума буде через рік, з точністю до цента?</p><div class="b-sol"><p>$1000 \cdot \left(1 + \tfrac{0{,}03}{12}\right)^{12} \approx 1030{,}42$</p></div></div>
+            <div class="b-q" data-ans="30" data-ph="м/с"><p class="b-q-text">$s(t) = 5t^2$: яка швидкість каменя через 3 секунди?</p><div class="b-sol"><p>$30 + 5h \to 30$</p></div></div>
+            <div class="b-q" data-ans="21,9" data-tol="0.05" data-ph="Швидкість"><p class="b-q-text">$N(t) = 1000 \cdot 1{,}02^t$: середня швидкість зміни на $[0;\ 10]$ з точністю до десятих?</p><div class="b-sol"><p>$\tfrac{1218{,}99 - 1000}{10} \approx 21{,}9$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-grenzwerte.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГРАНИЦІ</span><span class="b-lab-what">Послідовності й поведінка на нескінченності</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ШВИДКІСТЬ ЗМІНИ</span><span class="b-lab-what">Неперервність, середня й миттєва швидкість зміни</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 12 клас · тематичний блок 2 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>
