@@ -988,6 +988,12 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   optimieren widget keeps $A$ for the pen and the steckbrief widget its $m$ (both said once in the help lines); Flächeneinheiten = кв. од.;
   Schachtel = коробка, Dose = банка, Blech = жерсть, Falz = загин (фальц), DIN A4 = формат A4; Particle swarm lab = «РІЙ ЧАСТИНОК»;
   isoperimetrisches Problem = ізопериметрична задача, Dido = Дідона.
+- **Vectors (lb5-1):** as uk-20: points and row vectors with semicolons $A(1; 2; 3)$, $(3; 3; 1)$, $\vec{a}(3; 1; 1)$ (also $S\left(\ldots;\; \ldots;\; \ldots\right)$
+  for the German $\middle|$); columns stay; the German $\vec{OP}$ (not \overrightarrow) kept; Ortsvektor = радіус-вектор, Verbindungsvektor = вектор між
+  точками («кінець мінус початок»), Betrag = довжина (модуль), Mittelpunkt = середина відрізка, Schwerpunkt = центр мас (точка перетину медіан; letter $S$
+  kept), Einheitsvektor = одиничний вектор, Nullvektor $\vec{0}$ = нульовий вектор, kollinear = колінеарні, resultierende Kraft = рівнодійна сила,
+  Gewichtskraft = сила тяжіння, über Grund = відносно землі, Quader = прямокутний паралелепіпед, Raumdiagonale = діагональ паралелепіпеда (куба),
+  Dachstuhl = кроквяна конструкція даху; Graßmann = Германн Грассман, «Ausdehnungslehre» = «Учення про лінійну протяжність» (as uk-20).
 
 ## uk-15 mathe13-uk
 
