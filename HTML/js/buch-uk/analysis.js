@@ -105,6 +105,9 @@ window.BuchUK && BuchUK.add('analysis', {
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
         // book uk-19 mathefos12-uk:
+        // titelbildfos12 (start page; an SVG aria-label, so a phrase)
+        ['Titelbild: Exponentialkurve mit Hochpunkt, Wendetangente und Rechtecken darunter, eine Hyperbel mit Asymptoten und ein Parallelogramm im Raum mit seinem Vektorprodukt',
+            'Обкладинка: показникова крива з точкою максимуму, дотичною в точці перегину й прямокутниками під нею, гіпербола з асимптотами та паралелограм у просторі з його векторним добутком'],
         // book uk-20 mathegy11-uk:
         // grenzwert (lb1-1)
         ['$x$ links', '$x$ зліва'], ['$x$ rechts', '$x$ справа'],
