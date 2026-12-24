@@ -62,6 +62,11 @@ window.BuchUK && BuchUK.add('stochastik', {
         'positiv $T^+$': 'позитивний $T^+$', 'negativ $T^-$': 'негативний $T^-$', 'krank $K$': 'хворі $K$', 'gesund $\\overline{K}$': 'здорові $\\overline{K}$',
         'krank': 'хворі', 'gesund': 'здорові',
         // book uk-14 mathe12-uk:
+        // schnelltest (lb1-1): Sensitivität / Spezifität = чутливість / специфічність; the letters K (krank) and G (gesund) of the tree stay
+        'Anteil der Erkrankten': 'Частка хворих', 'Test erkennt Kranke (Sensitivität)': 'Тест виявляє хворих (чутливість)',
+        'Test erkennt Gesunde (Spezifität)': 'Тест розпізнає здорових (специфічність)', 'Anzahlen (von 10 000)': 'Кількості (з 10 000)',
+        'positiv $T^+$': 'позитивний $T^+$', 'negativ $T^-$': 'негативний $T^-$', 'krank $K$': 'хворі $K$', 'gesund $\\overline{K}$': 'здорові $\\overline{K}$',
+        'krank': 'хворі', 'gesund': 'здорові',
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
@@ -147,6 +152,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['Baumdiagramm: krank oder gesund, dann Testergebnis', 'Дерево ймовірностей: хворий чи здоровий, потім результат тесту'],
         ['Anteil der Kranken unter den positiv Getesteten: ', 'Частка хворих серед тих, у кого тест позитивний: '],
         // book uk-14 mathe12-uk:
+        // schnelltest (lb1-1): the aria label of the tree (an SVG attribute: a phrase) and the result line
+        ['Baumdiagramm: krank oder gesund, dann Testergebnis', 'Дерево ймовірностей: хворий чи здоровий, потім результат тесту'],
+        ['Anteil der Kranken unter den positiv Getesteten: ', 'Частка хворих серед тих, у кого тест позитивний: '],
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
@@ -237,6 +245,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         [/Positiv getestet werden <b>([^<]*)<\/b> von 10[\s\u00a0\u202f.]?000 Personen – aber nur <b>([^<]*)<\/b> davon sind wirklich krank\./g,
             (m, a, b) => 'Позитивний тест мають <b>' + a + '</b> із 10\u202f000 осіб — але лише <b>' + b + '</b> з них справді хворі.'],
         // book uk-14 mathe12-uk:
+        // schnelltest (lb1-1): "Positiv getestet werden <b>680</b> von 10 000 Personen – aber nur <b>190</b> davon sind wirklich krank."
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10[\s\u00a0\u202f.]?000 Personen – aber nur <b>([^<]*)<\/b> davon sind wirklich krank\./g,
+            (m, n, k) => 'Позитивний тест мають <b>' + n + '</b> із 10\u202f000 осіб — але справді хворі з них лише <b>' + k + '</b>.'],
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:

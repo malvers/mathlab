@@ -986,7 +986,83 @@ the calmer upper-school tone of the brief («ти», no gendered past forms, no 
 
 ## uk-14 mathe12-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decisions of uk-1 … uk-12, uk-20 and uk-21 and the upper-school table
+(section 4); the BGY 12 Leistungskurs (uk-16) builds on these pages. What BGY 12 added:
+
+- **Start page / kapitel.js:** title «Математика · Berufliches Gymnasium 12» (school type kept German), Berufliches Gymnasium explained once
+  («професійна гімназія в Німеччині з економічним, технічним або іншим профілем … з 11 по 13 клас … Abitur»), Grundkurs / Leistungskurs named once;
+  chips «11 РОЗДІЛІВ», «132 ГОДИНИ · БАЗОВИЙ КУРС»; chapter chip «ПРОДОВЖЕННЯ 11 КЛАСУ» (Anschluss an Klasse 11).
+- **Conditional probability (lb1-1):** bedingte Wahrscheinlichkeit = умовна ймовірність, «unter der Bedingung» = за умови, Multiplikationssatz =
+  теорема множення, umgekehrter Baum = обернене дерево, Bäume umkehren = «перевертати» дерево, Grundmenge (verkleinert) = множина, яку розглядаємо;
+  stochastisch unabhängig / abhängig = незалежні / залежні, unvereinbar = несумісні; Schnelltest = експрес-тест, Sensitivität / Spezifität =
+  чутливість / специфічність, falsch positiv = хибнопозитивний. Event letters from Ukrainian words in \text{…}: Bus / verspätet = $\text{А}$ (автобус) /
+  $\text{З}$ (запізнення), Brille / liest = $\text{О}$ / $\text{Ч}$, fehlerhaft = $\text{Б}$; the widget letters $K$ (krank) and $G$ (gesund) stay and
+  are explained once; $I$, $T$ (інформатика, театральний гурток) and $M_1$, $M_2$ (верстат) look the same in both alphabets and stay.
+- **Random variables (lb1-2):** as uk-6 / uk-12: $M(X)$, $D(X)$, $\sigma = \sigma(X)$ (German $E(X)$, $V(X)$ named once in the Merke boxes), placeholders
+  «M(X) =», «D =»; Stabdiagramm = стовпчаста діаграма, Einsatz / Auszahlung / Gewinn = ставка / виплата / виграш, faires Spiel = справедлива гра,
+  Glücksrad = колесо фортуни, Tombola = благодійна лотерея, Klassenkasse = класна каса, Abfüllanlage = лінія фасування, Versicherungsprämie =
+  страховий внесок; Streuung = розсіяння; coins Г / Ч (ГГЧ …); Petersburger Spiel = петербурзька гра, Nutzen = корисність; Chuck-a-luck stays a name;
+  the games A and B keep their Latin letters.
+- **Binomial distribution (lb1-3):** as uk-20 / uk-22: Bernoulli-Experiment = випробування Бернуллі, Bernoulli-Kette der Länge $n$ = схема Бернуллі з $n$
+  випробувань (German named once with «довжина»), Treffer / Niete = успіх / невдача (path letters Н for «не шістка»: 66ННН), $C_n^k$ for $\binom{n}{k}$ (German
+  named once in the Merke), Formel von Bernoulli = формула Бернуллі, kumuliert = накопичена, «zwischen» = «від … до (включно)», rechts- / linksschief =
+  скошена вправо / вліво, Faustregel = практичне правило, Wurzel-n-Gesetz = закон кореня з n; Rate-Test = тест навгад, überbucht = перепродано,
+  Ausschuss = брак, Lieferung = партія (деталей), Skatblatt = колода для гри в скат, Ass = туз; calculator names nCr, binompdf, binomcdf stay;
+  Quincunx = «квінкункс».
+- **Limits (lb2-1):** as uk-20: границя, горизонтальна / вертикальна асимптота, **Polstelle = полюс** (зі зміною знака / без зміни знака), Lücke / Loch =
+  «дірка», виколота точка (German words named once in the Merke), stetig = неперервна («не відриваючи олівця»), links- / rechtsseitig = лівостороння /
+  правостороння, stetige Ergänzung = доозначення за неперервністю, Definitionslücke = точка, у якій функція не визначена; ganzrational / gebrochenrational =
+  ціла раціональна / дробово-раціональна, Zähler- / Nennergrad = степінь чисельника / знаменника ($Z(x)$, $N(x)$ kept); Paketporto = вартість пересилання
+  посилки.
+- **Derivative (lb2-2):** as uk-20: mittlere / lokale Änderungsrate = середня / миттєва швидкість зміни, Differenzenquotient = різницеве відношення,
+  Differenzialquotient = похідна в точці (both German words named once), Steigung = кутовий коефіцієнт $k$ (German $m$ named once; placeholder «k =»),
+  Momentangeschwindigkeit = миттєва швидкість, Steigungsdreieck = трикутник нахилу, Knick = злам, grafisch ableiten = графічне диференціювання,
+  Ableitungsfunktion = похідна функція, Normalparabel = парабола $y = x^2$; «f Strich» = «еф штрих»; Fluxionsrechnung = метод флюксій. Units in the
+  placeholders too (км/год, м/с).
+- **Rules (lb2-3):** Potenz- / Faktor- / Summen- / Produktregel = правило для степеня (похідна степеня) / сталого множника / суми / добутку (похідна добутку),
+  Quotientenregel = правило для частки; ableiten = знаходити похідну, диференціювати; Exponent = показник (степеня); Bogenmaß = радіанна міра (RAD stays);
+  e-Funktion = функція eˣ, Eulersche Zahl = число Ейлера; Ableitungstrainer = тренажер диференціювання; $(kx + b)' = k$ for the German $(mx + n)' = m$;
+  sub-items а) б) в) г) д) (no ґ, as uk-21).
+- **Curves (lb2-4):** as uk-20: точка максимуму / мінімуму / перегину, сідлова точка; **H, T, W stay** (widgets draw them; named once in lb2-4 as German
+  initials), the saddle point keeps $S$; Monotoniesatz = достатня умова монотонності, streng monoton steigend / fallend = зростає / спадає (строго
+  монотонно), Vorzeichentabelle = таблиця знаків, notwendige / hinreichende Bedingung = необхідна / достатня умова, lokal / global = локальний /
+  глобальний (найбільше й найменше значення на проміжку), Randwerte = значення на кінцях проміжку; links- / rechtsgekrümmt = опуклий униз / угору,
+  Links- / Rechtskurve = поворот ліворуч / праворуч (Fahrrad-Regel = правило велосипеда), Stelle extremer Steigung = місце екстремального кутового
+  коефіцієнта; Achterbahn = американські гірки, Verkaufsschlager = хіт продажів.
+- **Graphs (lb2-5):** achsensymmetrisch / punktsymmetrisch = симетричний відносно осі $y$ / відносно початку координат (парна / непарна функція named once),
+  Randverhalten = поведінка на межах; lines $y = kx + b$ with placeholders «k =», «b =» (German $m$, $n$), slope of the normal $k_n$, perpendicular
+  $k_1 \cdot k_2 = -1$; the tangente widget keeps $m_t$, $m_n$ (said once in its help line); Normale = нормаль, Berührpunkt = точка дотику, Wendetangente =
+  дотична в точці перегину (German named once; graph label by a word in analysis.js); Grenzkosten = граничні витрати; Höhenprofil = профіль висоти,
+  Steigung / Gefälle in % = ухил / спуск у відсотках; axis labels km / m of the graph widget written км / м in data-xl / data-yl (wrap.py accepts it).
+- **Conditions and optimisation (lb2-6):** as uk-20 / uk-12: Steckbrief = «паспорт» функції, Steckbriefaufgaben = функції за умовами (German named once),
+  Ansatz = «шукаємо у вигляді», Probe = перевірка, Zielfunktion = цільова функція, Nebenbedingung = додаткова умова, Randextremum = екстремум на кінці
+  проміжку, Extremwertproblem = задача на екстремум; areas $S$ in the text (rectangle, window, fence, the tin's surface for the German $A$, $O$), the
+  optimieren widget keeps $A$ for the pen and the steckbrief widget its $m$ (both said once in the help lines); Flächeneinheiten = кв. од.;
+  Schachtel = коробка, Dose = банка, Blech = жерсть, Falz = загин (фальц), DIN A4 = формат A4; Particle swarm lab = «РІЙ ЧАСТИНОК»;
+  isoperimetrisches Problem = ізопериметрична задача, Dido = Дідона.
+- **Vectors (lb5-1):** as uk-20: points and row vectors with semicolons $A(1; 2; 3)$, $(3; 3; 1)$, $\vec{a}(3; 1; 1)$ (also $S\left(\ldots;\; \ldots;\; \ldots\right)$
+  for the German $\middle|$); columns stay; the German $\vec{OP}$ (not \overrightarrow) kept; Ortsvektor = радіус-вектор, Verbindungsvektor = вектор між
+  точками («кінець мінус початок»), Betrag = довжина (модуль), Mittelpunkt = середина відрізка, Schwerpunkt = центр мас (точка перетину медіан; letter $S$
+  kept), Einheitsvektor = одиничний вектор, Nullvektor $\vec{0}$ = нульовий вектор, kollinear = колінеарні, resultierende Kraft = рівнодійна сила,
+  Gewichtskraft = сила тяжіння, über Grund = відносно землі, Quader = прямокутний паралелепіпед, Raumdiagonale = діагональ паралелепіпеда (куба),
+  Dachstuhl = кроквяна конструкція даху; Graßmann = Германн Грассман, «Ausdehnungslehre» = «Учення про лінійну протяжність» (as uk-20).
+- **Scalar product (lb5-2):** written $\vec{a} \cdot \vec{b}$ as uk-20 (the German $\circ$ named once in the Merke), because the uk-20 rule in vektoren.js turns
+  the widgets' $\circ$ into $\cdot$ on every page that loads vektoren.js (uk-21 kept $\circ$ in its text: the orchestrator may want to align); orthogonal =
+  перпендикулярні (ортогональні), spitz / stumpf = гострий / тупий, Schatten = «тінь» (проєкція), Raute = ромб, Viereck = чотирикутник; work $A = \vec{F}
+  \cdot \vec{s}$ (Ukrainian physics letter for the German $W$), J = Дж; First / Sparren / Traufe = гребінь / кроква / звис; Satz des Thales = теорема
+  Фалеса; Kosinus-Ähnlichkeit = косинусна подібність, Suchmaschine = пошукова система; calculator $\cos^{-1}$, DEG stay.
+
+| German | Ukrainian |
+|---|---|
+| Schnelltest, Sensitivität, Spezifität | експрес-тест, чутливість, специфічність |
+| Klassenkasse, Tombola, Versicherungsprämie | класна каса, благодійна лотерея, страховий внесок |
+| Rate-Test, überbucht, Lieferung | тест навгад, перепродано, партія (деталей) |
+| Paketporto, Paketdienst | вартість пересилання посилки, служба доставки |
+| Achterbahn, Verkaufsschlager | американські гірки, хіт продажів |
+| Radtour, Höhenprofil, Schanze | велопохід, профіль висоти, лижний трамплін |
+| Grenzkosten, Freizeitpark | граничні витрати, парк розваг |
+| Schachtel, Dose, Blech | коробка, банка, жерсть |
+| Schlitten, Seil, Dachstuhl | санчата, мотузка (трос), кроквяна конструкція даху |
 
 ## uk-15 mathe13-uk
 
