@@ -12,7 +12,7 @@ window.BUCH = {
     lang: 'uk',
     druck: false,
     widmung: 'Для Франциски та Франца',
-    description: 'Інтерактивна збірка вправ для іспитів у Саксонії: Abitur у Berufliches Gymnasium, Besondere Leistungsfeststellung (BLF) у 10 класі гімназії та Vergleichsarbeit в 11 класі Berufliches Gymnasium — 35 розділів із 96 завданнями у форматі іспиту, розв’язаннями, пастками, лабораторіями та самоперевірками.',
+    description: 'Інтерактивна збірка вправ для іспитів у Саксонії: Abitur у Berufliches Gymnasium, Besondere Leistungsfeststellung (BLF) у 10 класі гімназії та Vergleichsarbeit в 11 класі Berufliches Gymnasium — 35 розділів із 96 завданнями у форматі іспиту, розв’язаннями, пастками, інтерактивами та самоперевірками.',
     chapters: [
         { file: 'abi-ueberblick.html', lb: 'Abitur · Огляд', k: '1', title: 'Як побудовано Abitur',
           sub: 'Частина A і частина B, бали, типи завдань, оператори, порядок тренування', when: 'Базовий і поглиблений курс', ustd: 0 },
