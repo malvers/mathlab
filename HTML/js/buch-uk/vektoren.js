@@ -20,6 +20,9 @@ window.BuchUK && BuchUK.add('vektoren', {
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
+        // zentralprojektion (wb3): slider, help line, picture label (Fluchtpunkt = точка сходу, Horizont = горизонт)
+        'Abstand des Auges $a$': 'Відстань до ока $a$', 'Horizont': 'Горизонт',
+        'Zieh den Fluchtpunkt V. Er liegt auf dem Horizont in Augenhöhe.': 'Перетягни точку сходу V. Вона лежить на лінії горизонту, на рівні очей.',
         // book uk-20 mathegy11-uk:
         // the 3D stage and the coordinate inputs (module helpers, needed by every page with a 3D widget): points with semicolons, also the
         // bars between the inputs "( 2 | -1 | 1 )"
@@ -75,6 +78,15 @@ window.BuchUK && BuchUK.add('vektoren', {
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
+        // zentralprojektion (wb3): the switch, the picture's aria label (an SVG label, so a phrase) and the result lines
+        [' Fluchtlinien zeigen', ' Показати лінії сходу'],
+        ['Zentralprojektion eines Quaders und einer Pfostenreihe mit Fluchtpunkt', 'Центральна проєкція прямокутного паралелепіпеда й ряду стовпів із точкою сходу'],
+        ['Fluchtpunkt $V(', 'Точка сходу $V('], [')$ · Bildebene vor dem Quader, Auge im Abstand $a = ', ')$ · площина зображення перед паралелепіпедом, око на відстані $a = '], ['$ davor', '$ перед нею'],
+        ['Alle Kanten, die in die Tiefe laufen, treffen sich in $V$. Kanten parallel zur Bildebene bleiben parallel und behalten ihr Verhältnis.',
+            'Усі ребра, що йдуть углиб, сходяться в точці $V$. Ребра, паралельні площині зображення, залишаються паралельними й зберігають своє відношення.'],
+        ['Ein Pfosten in der Tiefe $z$ erscheint mit dem Faktor $\\dfrac{a}{a + z}$: bei $z = 8$ also $\\dfrac{',
+            'Стовп на глибині $z$ виглядає зменшеним із множником $\\dfrac{a}{a + z}$: при $z = 8$ його висота становить $\\dfrac{'],
+        ['$ so hoch wie vorn.', '$ від висоти переднього.'],
         // book uk-20 mathegy11-uk:
         // raum3d (lb3-1)
         ['Ortsvektoren $\\vec{OA} = ', 'Радіус-вектори $\\vec{OA} = '], ['$ · Verbindungsvektor $\\vec{AB}', '$ · вектор $\\vec{AB}'],
