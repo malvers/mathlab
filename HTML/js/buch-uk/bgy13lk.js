@@ -18,11 +18,15 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         // book uk-17 mathe13lk-uk:
         // module helpers LEO (leontief) and UEB (uebergang): the three sectors (letters А, П, С in the table, rules below), the stages of the beetle, the three providers
         'Landwirtschaft': 'Аграрний сектор', 'Industrie': 'Промисловість', 'Dienstleistung': 'Сфера послуг', 'Markt': 'Ринок',
-        'Eier': 'Яйця', 'Larven': 'Личинки', 'Käfer': 'Жуки', 'Anbieter A': 'Оператор A', 'Anbieter B': 'Оператор B', 'Anbieter C': 'Оператор C',
+        'Eier': 'Яйця', 'Larven': 'Личинки', 'Käfer': 'Жуки', 'Anbieter A': 'Постачальник A', 'Anbieter B': 'Постачальник B', 'Anbieter C': 'Постачальник C',
         // matrixinverse (wp2-1): Gauss-Jordan scheme (A | E); invertierbar = оборотна, Pivotelement = ведучий елемент
         'nicht invertierbar': 'необоротна', 'Beispielmatrix': 'Приклад матриці',
         // matrixinverse buttons: the same words as gy5 / gy7 (those modules are not loaded on wp2-1)
         'Alle Schritte': 'Усі кроки', 'Von vorn': 'Спочатку',
+        // uebergang (wp2-3): Übergangsmatrix = матриця переходу, Grenzmatrix = гранична матриця, Fixvektor = стаціонарний вектор, Klasse = група
+        // ('1 Schritt', '10 Schritte' as lgs.js / gy11lk.js, which wp2-3 does not load)
+        'Käferpopulation': 'Популяція жуків', 'Kundenwanderung': 'Перехід клієнтів', 'Eier je Käfer $f$': 'Яєць на одного жука $f$',
+        '1 Schritt': '1 крок', '10 Schritte': '10 кроків', 'Zurück auf Start': 'Повернутися на початок',
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     },
@@ -54,6 +58,15 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         ['$. Jede Zeile der Tabelle geht auf: Lieferungen an die drei Sektoren plus Endnachfrage ergeben die Produktion. ',
             '$. Кожен рядок таблиці сходиться: постачання трьом секторам плюс кінцевий попит дають виробництво. '],
         ['Insgesamt werden ', 'Загалом виробляється '], [' ME erzeugt, damit ', ' од., щоб '], [' ME den Markt erreichen.', ' од. надійшли на ринок.'], [' ME', ' од.'],
+        // uebergang (wp2-3): the graph, the plot and the result lines
+        ['Übergangsgraph mit drei Zuständen und den Übergangsanteilen an den Pfeilen', 'Граф переходів із трьома станами й частками переходів біля стрілок'],
+        ['Verlauf der drei Klassen über die Schritte n', 'Зміна трьох груп за кроками n'],
+        [' \\cdot E$: Nach jeweils drei Schritten ist jede Klasse ', ' \\cdot E$: кожні три кроки кожна група '],
+        ['<b>genau so groß wie vorher</b>, die Population schwankt zyklisch.', '<b>така сама, як і раніше</b>, популяція циклічно коливається.'],
+        ['$. Mit wachsendem $n$ werden die Spalten von $P^n$ gleich: Sie nähern sich der <b>Grenzmatrix</b>, deren Spalten alle der <b>Fixvektor</b> sind.',
+            '$. Зі зростанням $n$ стовпці $P^n$ стають однаковими: вони наближаються до <b>граничної матриці</b>, усі стовпці якої дорівнюють <b>стаціонарному вектору</b>.'],
+        ['Fixvektor aus $P \\cdot \\vec{v} = \\vec{v}$ und $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx ', 'Стаціонарний вектор з $P \\cdot \\vec{v} = \\vec{v}$ і $v_1 + v_2 + v_3 = 1$: $\\vec{v} \\approx '],
+        ['$. Langfristig: ', '$. З часом: '], [' der Kundschaft, egal wie es anfing.', ' клієнтів — незалежно від того, як усе починалося.'],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ],
@@ -68,6 +81,11 @@ window.BuchUK && BuchUK.add('bgy13lk', {
         // leontief: the sector letters of the table L, I, D → А, П, С (аграрний сектор, промисловість, сфера послуг)
         [/<th><\/th><th>L<\/th><th>I<\/th><th>D<\/th>/g, '<th></th><th>А</th><th>П</th><th>С</th>'],
         [/<tr><th>L<\/th><td>/g, '<tr><th>А</th><td>'], [/<tr><th>I<\/th><td>/g, '<tr><th>П</th><td>'], [/<tr><th>D<\/th><td>/g, '<tr><th>С</th><td>'],
+        // uebergang: growth and decay with the number inside the sentence, the class names inside the lists
+        [/um den Faktor ([\d.,]+) <b>gewachsen<\/b>\./g, '<b>зростає</b> в $1 раза.'],
+        [/auf das ([\d.,]+)-Fache <b>geschrumpft<\/b>, die Population stirbt langfristig aus\./g, '<b>зменшується</b> до $1 від попередньої кількості, популяція з часом вимирає.'],
+        [/\(Eier ([^,]+), Larven ([^,]+), Käfer ([^)]+)\)/g, '(яйця $1, личинки $2, жуки $3)'],
+        [/Anbieter ([ABC]) /g, 'постачальник $1 '],
         // book uk-24 pruefung-uk (Abitur: start page, abi-*):
         // book uk-24b pruefung-uk (BLF, Vergleichsarbeit: blf-*, va-*):
     ]

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 LK · Розділ В2.3 · Моделі популяцій | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Матриці переходу, степені матриць, гранична матриця й стаціонарний вектор, циклічний розвиток. Розділ В2.3 інтерактивного підручника Математика · Berufliches Gymnasium 13 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ В2.3 · ОБОВ’ЯЗКОВИЙ БЛОК ЗА ВИБОРОМ 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В2.3 · ОБОВ’ЯЗКОВИЙ БЛОК ЗА ВИБОРОМ 2 · ЛЮТИЙ</p>
+            <h1>Моделі популяцій</h1>
+            <p class="b-hero-lead">З яєць виходять личинки, з личинок — жуки, а жуки знову відкладають яйця. Скільки жуків буде через три, через десять, через сто поколінь?
+                Клієнти щороку переходять від одного постачальника електроенергії до іншого. Як вони розподіляться з часом? На обидва запитання відповідає <b>матриця переходу</b>:
+                її <b>степені</b> показують майбутнє, а <b>гранична матриця</b> і <b>стаціонарний вектор</b> — стан, до якого все прямує.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">БЛОК ЗА ВИБОРОМ 2</span></div>
+        </div>
+        <div class="b-hero-art"><svg viewBox="0 0 320 250" role="img" aria-label="Життєвий цикл жука: чверть яєць стає личинками, половина личинок — жуками, кожен жук відкладає вісім яєць"><defs><marker id="cy13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:#e682be"/></marker></defs><path d="M180.0 87.5 Q228.8 117.0 240.2 170.1" style="fill:none;stroke:#e682be;stroke-width:2.2" marker-end="url(#cy13)"/><text x="236.9" y="116.2" text-anchor="middle" style="fill:#e8edf5;font:700 15px Raleway,sans-serif">0,25</text><path d="M228.0 200.0 Q160.0 222.0 95.0 200.0" style="fill:none;stroke:#e682be;stroke-width:2.2" marker-end="url(#cy13)"/><text x="160.0" y="237.0" text-anchor="middle" style="fill:#e8edf5;font:700 15px Raleway,sans-serif">0,5</text><path d="M78.0 172.5 Q91.2 117.0 138.2 89.9" style="fill:none;stroke:#e682be;stroke-width:2.2" marker-end="url(#cy13)"/><text x="83.1" y="116.2" text-anchor="middle" style="fill:#e8edf5;font:700 15px Raleway,sans-serif">8</text><circle cx="160" cy="60" r="34" style="fill:rgb(245,194,66);fill-opacity:0.18;stroke:rgb(245,194,66);stroke-width:2.4"/><text x="160" y="65" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Яйця</text><circle cx="262" cy="200" r="34" style="fill:#7fd8ee;fill-opacity:0.18;stroke:#7fd8ee;stroke-width:2.4"/><text x="262" y="205" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Личинки</text><circle cx="58" cy="200" r="34" style="fill:#b8a4f2;fill-opacity:0.18;stroke:#b8a4f2;stroke-width:2.4"/><text x="58" y="205" text-anchor="middle" style="fill:#e8edf5;font:700 14px Raleway,sans-serif">Жуки</text></svg></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>описувати переходи між станами за допомогою <b>графа переходів</b> і <b>матриці переходу</b></li>
+                <li>обчислювати розвиток за допомогою <b>степенів матриць</b> — уперед і назад у часі</li>
+                <li>розпізнавати й обґрунтовувати <b>циклічну</b> поведінку, зростання та вимирання популяції</li>
+                <li>знаходити <b>граничну матрицю</b> і <b>стаціонарний вектор</b> та тлумачити їх як довготривалий розподіл</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="200" data-ph="Елемент"><p class="b-q-text">$\begin{pmatrix} 0 & 0 & 8 \\ 0{,}25 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{pmatrix} \cdot \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$: середній елемент?</p><div class="b-sol"><p>$0{,}25 \cdot 800$</p></div></div>
+            <div class="b-q" data-ans="0,81" data-tol="0.0001" data-ph="Значення"><p class="b-q-text">Чому дорівнює $0{,}9^2$?</p><div class="b-sol"><p>0,81</p></div></div>
+            <div class="b-q" data-ans="2/3" data-tol="0.005" data-ph="v₁ ="><p class="b-q-text">$v_1 = 2v_2$ і $v_1 + v_2 = 1$. Чому дорівнює $v_1$?</p><div class="b-sol"><p>$3v_2 = 1$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ЦИКЛ ЖУКІВ</div>
+            <div class="b-text"><p>На рисунку вгорі: чверть яєць перетворюється на личинки, половина личинок — на жуків, кожен жук відкладає 8 яєць і гине. На початку є 800 яєць, 200 личинок і 50 жуків.</p>
+                <ul><li>Обчисліть кількості для наступних трьох кроків у часі. Що ви помічаєте?</li><li>Що зміниться, якщо кожен жук відкладатиме 10 яєць?</li></ul></div>
+            <span class="b-pair">→ Пункти 1 і 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ХТО КУДИ ПЕРЕХОДИТЬ?</div>
+            <div class="b-text"><p>З клієнтів міської енергокомпанії (нім. «Stadtwerke») щороку 90 % залишаються, а 10 % переходять до конкурента. З клієнтів конкурента щороку 20 % повертаються.</p>
+                <ul><li>Сьогодні в міської енергокомпанії 600 клієнтів, а в конкурента — 400. Як буде через рік, через два роки?</li><li>Чи існує розподіл, який більше не змінюється?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Матриці переходу та степені" data-toc-k="1" data-toc-short="1 Переходи">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Матриці переходу та степені</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Через один крок у часі буде $8 \cdot 50 = 400$ яєць, $0{,}25 \cdot 800 = 200$ личинок і $0{,}5 \cdot 200 = 100$ жуків. Кожне нове число — сума часток старих:
+                саме рядок матриці на вектор-стовпець старих чисел.</p></div></div>
+            <div class="b-text"><p>Стан у момент $n$ — це вектор $\vec{x}_n$. <b>Матриця переходу</b> $U$ містить у стовпці $j$ те, що на наступному кроці виходить з <b>однієї</b> особини стану $j$:
+                стовпець означає «звідки», рядок — «куди». <b>Граф переходів</b> показує те саме стрілками. Оскільки кожен крок — це те саме множення, усе майбутнє міститься в степенях $U$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МАТРИЦЯ ПЕРЕХОДУ</div>
+                <div class="b-text">
+                    <p>$\vec{x}_{n+1} = U \cdot \vec{x}_n$ &nbsp; і отже &nbsp; $\vec{x}_n = U^n \cdot \vec{x}_0$. Елемент $u_{ij}$ — це частка (або кількість), з якою стан $j$ робить внесок у стан $i$.</p>
+                    <p><b>Назад у часі:</b> якщо $U$ оборотна, то $\vec{x}_{n-1} = U^{-1} \cdot \vec{x}_n$.</p>
+                    <p><b>Модель жуків:</b> $U = \begin{pmatrix} 0 & 0 & f \\ a & 0 & 0 \\ 0 & b & 0 \end{pmatrix}$ з частками виживання $a$ (яйце → личинка), $b$ (личинка → жук) і кількістю $f$ яєць на одного жука.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Матриця Леслі:</b> матриці популяцій такого вигляду досліджував британський еколог Патрік Леслі 1945 року. Джерело: P. H. Leslie, On the use of matrices in certain population mathematics, Biometrika 33 (1945).</p>
+            <p class="b-note"><b>У CAS</b> $U^{10}$ обчислюють безпосередньо як степінь, не множачи десять разів.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЖУКИ Й КЛІЄНТИ</div>
+        <p class="b-help" style="margin:0 0 12px">Іди крок за кроком і стеж за трьома кривими. Змінюй кількість $f$ яєць на одного жука: за якого $f$ усе повторюється, коли популяція зростає, а коли вимирає? Перехід клієнтів — у пункті 3.</p>
+        <div data-widget="uebergang" data-mode="kaefer"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ТРИ КРОКИ</div>
+            <div class="b-text"><p>Обчисли $\vec{x}_1$, $\vec{x}_2$, $\vec{x}_3$ для $U = \begin{pmatrix} 0 & 0 & 8 \\ 0{,}25 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{pmatrix}$ і $\vec{x}_0 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\vec{x}_1 = \begin{pmatrix} 400 \\ 200 \\ 100 \end{pmatrix}$, $\vec{x}_2 = \begin{pmatrix} 800 \\ 100 \\ 100 \end{pmatrix}$, $\vec{x}_3 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$.</p>
+                <p><span class="b-res">Через три кроки все так само, як на початку.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · СТЕПЕНІ</div>
+            <div class="b-text"><p>Обчисли $U^2$ і $U^3$. Поясни за їх допомогою приклад 1.</p></div>
+            <div class="b-sol"><p>$U^2 = \begin{pmatrix} 0 & 4 & 0 \\ 0 & 0 & 2 \\ 0{,}125 & 0 & 0 \end{pmatrix}$, $U^3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = E$.</p>
+                <p>$\vec{x}_3 = U^3 \cdot \vec{x}_0 = E \cdot \vec{x}_0 = \vec{x}_0$. <span class="b-res">Для будь-якого початкового вектора розвиток повторюється з періодом 3.</span></p></div>
+        </div>
+    </div>
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Накресли граф переходів до $U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$ і розтлумач три числа.</p></div>
+            <div class="b-sol"><p>Яйце → личинка 0,5 (виживає половина яєць), личинка → жук 0,4 (40 % личинок стають жуками), жук → яйце 6 (кожен жук відкладає 6 яєць).</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли для цієї матриці $\vec{x}_1$ і $\vec{x}_2$, якщо $\vec{x}_0 = \begin{pmatrix} 600 \\ 100 \\ 50 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$\vec{x}_1 = \begin{pmatrix} 300 \\ 300 \\ 40 \end{pmatrix}$, $\vec{x}_2 = \begin{pmatrix} 240 \\ 150 \\ 120 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У моделі жуків з $f = 8$ (приклад 1) сьогодні нараховують 400 яєць, 200 личинок і 100 жуків. Якою була популяція на крок раніше? Обґрунтуй, чому тут $U^{-1} = U^2$.</p></div>
+            <div class="b-sol"><p>З $U^3 = E$ випливає $U \cdot U^2 = E$, отже, $U^{-1} = U^2$. $\vec{x}_{-1} = U^2 \cdot \begin{pmatrix} 400 \\ 200 \\ 100 \end{pmatrix} = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$ — саме $\vec{x}_0$ із прикладу 1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Вид тварин має три вікові групи: молодняк, однорічки, дорослі. 50 % молодняку стають однорічками, 70 % однорічок — дорослими, з дорослих щороку виживають 80 % і лишаються дорослими. Однорічки мають у середньому 1, дорослі — 2 малят. Склади $U$.</p></div>
+            <div class="b-sol"><p>Стовпці «звідки»: молодняк, однорічки, дорослі; рядки «куди»: $U = \begin{pmatrix} 0 & 1 & 2 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}7 & 0{,}8 \end{pmatrix}$. 0,8 на діагоналі: дорослі лишаються дорослими.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Обчисли в CAS для моделі з попередньої вправи й $\vec{x}_0 = \begin{pmatrix} 100 \\ 50 \\ 50 \end{pmatrix}$ значення $\vec{x}_{10}$ і $\vec{x}_{11}$. У скільки разів популяція зрештою зростає щороку? Порівняй частки вікових груп.</p></div>
+            <div class="b-sol"><p>$\vec{x}_{10} \approx \begin{pmatrix} 2066 \\ 771 \\ 999 \end{pmatrix}$, $\vec{x}_{11} \approx \begin{pmatrix} 2769 \\ 1033 \\ 1339 \end{pmatrix}$ (округлено). Кожна група й загальна кількість щороку зростають в одну й ту саму кількість разів,
+                <span class="b-res">приблизно в 1,34 раза</span>. Частки лишаються майже незмінними: близько 54 % молодняку, 20 % однорічок, 26 % дорослих. На відміну від жуків, циклу немає, бо дорослі живуть кілька років.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="100" data-ph="Жуки"><p class="b-q-text">Модель жуків із прикладу 1: скільки жуків буде через один крок?</p><div class="b-sol"><p>$0{,}5 \cdot 200$</p></div></div>
+        <div class="b-q" data-ans="4" data-ph="Елемент"><p class="b-q-text">Який елемент стоїть в $U^2$ у рядку 1, стовпці 2?</p><div class="b-sol"><p>$8 \cdot 0{,}5$: з однієї личинки через два кроки виходить 4 яйця.</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Елемент $u_{21}$ матриці переходу описує перехід …</p><div class="b-mc"><button>зі стану 2 у стан 1</button><button>зі стану 1 у стан 2</button><button>зі стану 2 в нього самого</button></div><div class="b-sol"><p>Стовпець = звідки, рядок = куди</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Цикли, зростання, вимирання" data-toc-k="2" data-toc-short="2 Цикли">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Цикли, зростання й вимирання</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У моделі жуків одне яйце через три кроки знову дає $a \cdot b \cdot f$ яєць: спочатку личинку з часткою $a$, потім жука з часткою $b$, потім $f$ яєць. При $a = 0{,}25$, $b = 0{,}5$, $f = 8$ це рівно 1.</p></div></div>
+            <div class="b-text"><p>Те саме стосується кожної групи. Тому $U^3 = a\,b\,f \cdot E$: через три кроки кожну групу помножено на $q = a\,b\,f$. Чи виживе популяція, вирішує лише цей множник.
+                Між кратними 3 числа коливаються, бо групи по черзі змінюють одна одну.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДОВГОТРИВАЛА ПОВЕДІНКА В МОДЕЛІ ЖУКІВ</div>
+                <div class="b-text">
+                    <p>$U^3 = q \cdot E$, де $q = a \cdot b \cdot f$, отже, $\vec{x}_{3k} = q^k \cdot \vec{x}_0$.</p>
+                    <p>$q = 1$: <b>циклічна</b> з періодом 3 · $q &gt; 1$: <b>зростання</b> · $q &lt; 1$: з часом <b>вимирання</b>.</p>
+                    <p>У загальному випадку довготривалу поведінку визначають за степенями $U^n$, для великих $n$ — за допомогою CAS.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Утримати стабільною:</b> щоб за $q &gt; 1$ утримувати популяцію сталою, у кожному циклі треба вилучати певну частку, наприклад боротьбою зі шкідниками.</p>
+        </aside>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ДЕСЯТЬ ЯЄЦЬ НА ЖУКА</div>
+            <div class="b-text"><p>Як розвиватиметься популяція з прикладу 1, якщо кожен жук відкладатиме 10 яєць?</p></div>
+            <div class="b-sol"><p>$q = 0{,}25 \cdot 0{,}5 \cdot 10 = 1{,}25$, отже, $U^3 = 1{,}25 \cdot E$ і $\vec{x}_3 = 1{,}25 \cdot \vec{x}_0 = \begin{pmatrix} 1000 \\ 250 \\ 62{,}5 \end{pmatrix}$.</p>
+                <p><span class="b-res">Кожні три кроки кожна група зростає на 25 %.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · СКІЛЬКИ МАЄ БУТИ ЯЄЦЬ?</div>
+            <div class="b-text"><p>Через засіб захисту рослин виживає лише 20 % личинок. Скільки яєць має відкласти жук, щоб популяція не вимерла?</p></div>
+            <div class="b-sol"><p>$q = 0{,}25 \cdot 0{,}2 \cdot f \ge 1 \iff f \ge 20$. <span class="b-res">Щонайменше 20 яєць на одного жука.</span></p></div>
+        </div>
+    </div>
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>З’ясуй для $U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$, чи популяція зростає, чи вона циклічна, чи вимирає.</p></div>
+            <div class="b-sol"><p>$q = 0{,}5 \cdot 0{,}4 \cdot 6 = 1{,}2 &gt; 1$: зростання, кожні три кроки на 20 %.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли для $f = 8$ і $\vec{x}_0 = \begin{pmatrix} 800 \\ 200 \\ 50 \end{pmatrix}$ кількість жуків через 100 кроків.</p></div>
+            <div class="b-sol"><p>$100 = 3 \cdot 33 + 1$, отже, $\vec{x}_{100} = U \cdot \vec{x}_0 = \vec{x}_1$: 100 жуків.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За якого $b$ модель з $a = 0{,}2$ і $f = 25$ циклічна? Запиши тоді $U^2$ і $U^{-1}$.</p></div>
+            <div class="b-sol"><p>$0{,}2 \cdot b \cdot 25 = 1 \Rightarrow b = 0{,}2$. $U^2 = \begin{pmatrix} 0 & 5 & 0 \\ 0 & 0 & 5 \\ 0{,}04 & 0 & 0 \end{pmatrix} = U^{-1}$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Доведи</b>, що $U^3 = a\,b\,f \cdot E$ для $U = \begin{pmatrix} 0 & 0 & f \\ a & 0 & 0 \\ 0 & b & 0 \end{pmatrix}$, обчисливши спочатку $U^2$ у загальному вигляді. Що випливає для $U^{3k+1}$?</p></div>
+            <div class="b-sol"><p>$U^2 = \begin{pmatrix} 0 & bf & 0 \\ 0 & 0 & af \\ ab & 0 & 0 \end{pmatrix}$, $U^3 = U \cdot U^2 = \begin{pmatrix} abf & 0 & 0 \\ 0 & abf & 0 \\ 0 & 0 & abf \end{pmatrix}$. $\square$ Звідси $U^{3k+1} = (abf)^k \cdot U$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,25" data-tol="0.0001" data-ph="q ="><p class="b-q-text">$a = 0{,}25$, $b = 0{,}5$, $f = 10$: чому дорівнює $q$?</p><div class="b-sol"><p>$0{,}25 \cdot 0{,}5 \cdot 10$</p></div></div>
+        <div class="b-q" data-ans="20" data-ph="f ="><p class="b-q-text">$a = 0{,}25$, $b = 0{,}2$: найменша кількість яєць на одного жука, щоб популяція не вимерла?</p><div class="b-sol"><p>$0{,}05 f \ge 1$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Гранична матриця й стаціонарний вектор" data-toc-k="3" data-toc-short="3 Стаціонарний вектор">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Гранична матриця й стаціонарний вектор</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Міська енергокомпанія $S$ і конкурент $K$: $P = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$, початок $\begin{pmatrix} 600 \\ 400 \end{pmatrix}$.
+                Через рік $\begin{pmatrix} 620 \\ 380 \end{pmatrix}$, через два $\begin{pmatrix} 634 \\ 366 \end{pmatrix}$. Міська енергокомпанія виграє, але дедалі повільніше. До чого це веде?</p></div></div>
+            <div class="b-text"><p>Під час переходів ніхто не зникає й ніхто не додається: кожен стовпець $P$ має суму 1. Такі матриці називають <b>стохастичними</b>. Їхні степені $P^n$ часто наближаються до
+                <b>граничної матриці</b> $G$, усі стовпці якої однакові. Цей вектор-стовпець — <b>стаціонарний вектор</b> $\vec{v}$ (нім. «Fixvektor»): розподіл, який під дією $P$ більше не змінюється.
+                Його знаходять без степенів із системи рівнянь $P \cdot \vec{v} = \vec{v}$ з додатковою умовою, що частки разом дають 1.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ГРАНИЧНА МАТРИЦЯ Й СТАЦІОНАРНИЙ ВЕКТОР</div>
+                <div class="b-text">
+                    <p><b>Стаціонарний вектор:</b> $P \cdot \vec{v} = \vec{v} \iff (P - E) \cdot \vec{v} = \vec{0}$, а також $v_1 + v_2 + \ldots = 1$ для розподілу в частках.</p>
+                    <p><b>Гранична матриця:</b> $G = \lim\limits_{n \to \infty} P^n$, усі стовпці дорівнюють $\vec{v}$. Тоді для будь-якого початку $\vec{x}_0$: $\vec{x}_n \to G \cdot \vec{x}_0 = (\text{загальна кількість}) \cdot \vec{v}$.</p>
+                    <p>Отже, з часом розподіл не залежить від початку, зберігається лише загальна кількість.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Не завжди:</b> у циклічній моделі жуків граничної матриці немає, степені весь час перескакують між $U$, $U^2$ і $E$.</p>
+            <p class="b-note"><b>У CAS:</b> обчислити $P^{50}$ і округлити до трьох знаків. Стовпці тоді практично є стаціонарним вектором.</p>
+        </aside>
+    </div>
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТРИ ПОСТАЧАЛЬНИКИ</div>
+        <p class="b-help" style="margin:0 0 12px">Перехід клієнтів між трьома постачальниками електроенергії: зроби 10 кроків і більше. Стеж, як стовпці $P^n$ стають однаковими й як криві встановлюються на стаціонарному векторі.</p>
+        <div data-widget="uebergang" data-mode="kunden"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · СТАЦІОНАРНИЙ ВЕКТОР</div>
+            <div class="b-text"><p>Знайди стаціонарний вектор і граничну матрицю для $P = \begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$(P - E) \cdot \vec{v} = \vec{0}$: $-0{,}1 v_1 + 0{,}2 v_2 = 0$, отже, $v_1 = 2 v_2$. З $v_1 + v_2 = 1$: $v_2 = \tfrac13$, $v_1 = \tfrac23$.</p>
+                <p><span class="b-res">$\vec{v} = \begin{pmatrix} \tfrac23 \\ \tfrac13 \end{pmatrix}$, $G = \begin{pmatrix} \tfrac23 & \tfrac23 \\ \tfrac13 & \tfrac13 \end{pmatrix}$</span>. З часом: $G \cdot \begin{pmatrix} 600 \\ 400 \end{pmatrix} \approx \begin{pmatrix} 667 \\ 333 \end{pmatrix}$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · СТЕПЕНІ В CAS</div>
+            <div class="b-text"><p>Обчисли $P^5$ і $P^{20}$ та порівняй з $G$.</p></div>
+            <div class="b-sol"><p>$P^5 \approx \begin{pmatrix} 0{,}723 & 0{,}555 \\ 0{,}277 & 0{,}445 \end{pmatrix}$, $P^{20} \approx \begin{pmatrix} 0{,}667 & 0{,}666 \\ 0{,}333 & 0{,}334 \end{pmatrix}$.</p>
+                <p>Через 20 років стовпці практично однакові, <span class="b-res">$P^{20} \approx G$</span>.</p></div>
+        </div>
+    </div>
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Перевір, чи $P = \begin{pmatrix} 0{,}8 & 0{,}1 & 0{,}2 \\ 0{,}1 & 0{,}7 & 0{,}2 \\ 0{,}1 & 0{,}2 & 0{,}6 \end{pmatrix}$ стохастична, і розтлумач стовпець постачальника C.</p></div>
+            <div class="b-sol"><p>Суми за стовпцями: $0{,}8 + 0{,}1 + 0{,}1 = 1$, $0{,}1 + 0{,}7 + 0{,}2 = 1$, $0{,}2 + 0{,}2 + 0{,}6 = 1$ ✓ З клієнтів C щороку 20 % переходять до A, 20 % — до B, 60 % лишаються.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди стаціонарний вектор цієї матриці без CAS і порівняй з інтерактивом.</p></div>
+            <div class="b-hint"><p>Досить двох рядків $(P - E)\,\vec{v} = \vec{0}$ і умови для суми; третій рядок випливає з інших.</p></div>
+            <div class="b-sol"><p>$-0{,}2 v_1 + 0{,}1 v_2 + 0{,}2 v_3 = 0$, $0{,}1 v_1 - 0{,}3 v_2 + 0{,}2 v_3 = 0$, $v_1 + v_2 + v_3 = 1$. Розв’язок: <span class="b-res">$\vec{v} = \begin{pmatrix} \tfrac{8}{19} \\ \tfrac{6}{19} \\ \tfrac{5}{19} \end{pmatrix} \approx \begin{pmatrix} 0{,}421 \\ 0{,}316 \\ 0{,}263 \end{pmatrix}$</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Клієнтів 10 000: скільки з часом матиме постачальник A? Чи важливо, що на початку всі були в C?</p></div>
+            <div class="b-sol"><p>$10\,000 \cdot \tfrac{8}{19} \approx 4211$. Ні: гранична матриця має однакові стовпці, тож будь-який початок із 10 000 клієнтами веде до того самого розподілу.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Доведи:</b> якщо $P$ стохастична (усі суми за стовпцями дорівнюють 1), то $P \cdot \vec{x}$ має ту саму суму координат, що й $\vec{x}$. Чому це доречно для переходів клієнтів, а для моделі жуків — ні?</p></div>
+            <div class="b-sol"><p>$\sum_i (P\vec{x})_i = \sum_i \sum_j p_{ij} x_j = \sum_j x_j \sum_i p_{ij} = \sum_j x_j \cdot 1$. $\square$</p>
+                <p>Клієнти лише переходять, вони не зникають. Жуки гинуть і відкладають яйця: суми за стовпцями матриці жуків — це $a$, $b$ і $f$, а не 1, і загальна кількість змінюється.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="634" data-ph="Клієнти"><p class="b-q-text">Міська енергокомпанія: початок 600 і 400. Скільки клієнтів у неї буде через два роки?</p><div class="b-sol"><p>$0{,}9 \cdot 620 + 0{,}2 \cdot 380$</p></div></div>
+        <div class="b-q" data-ans="1/3" data-tol="0.005" data-ph="v₂ ="><p class="b-q-text">Друга координата стаціонарного вектора матриці $\begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$?</p><div class="b-sol"><p>$v_1 = 2v_2$, $v_1 + v_2 = 1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">Стовпці граничної матриці …</p><div class="b-mc"><button>є стовпцями $P$.</button><button>є одиничними векторами.</button><button>усі дорівнюють стаціонарному вектору.</button></div><div class="b-sol"><p>Будь-який початок веде до того самого розподілу.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="14">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Орендований автомобіль повертають у Дрездені або в Лейпцигу. З автомобілів, орендованих у Дрездені, 70 % повертаються до Дрездена, з орендованих у Лейпцигу 60 % — до Лейпцига. Склади $P$ і знайди довготривалий розподіл автомобілів.</p></div>
+            <div class="b-sol"><p>$P = \begin{pmatrix} 0{,}7 & 0{,}4 \\ 0{,}3 & 0{,}6 \end{pmatrix}$. $-0{,}3 v_1 + 0{,}4 v_2 = 0$, $v_1 + v_2 = 1$: $\vec{v} = \begin{pmatrix} \tfrac47 \\ \tfrac37 \end{pmatrix}$, тобто трохи більше за 57 % у Дрездені.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом В2.1:</b> чому рівняння $(P - E)\,\vec{v} = \vec{0}$ для стохастичної матриці завжди має нескінченно багато розв’язків, так що потрібна умова для суми?</p></div>
+            <div class="b-sol"><p>Суми за стовпцями матриці $P - E$ усі дорівнюють $1 - 1 = 0$: сума всіх рядків — нульовий рядок, один рядок залежить від інших. $P - E$ необоротна, і разом з $\vec{v}$ розв’язком є кожне кратне $r\vec{v}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із 12 класом:</b> азартна гра має два стани: «у грі» і «вибув». У грі гравець лишається в кожному раунді з ймовірністю 0,8, а той, хто вибув, у грі вже не з’являється. Склади $P$. З якою ймовірністю гравець ще в грі після 5 раундів? Яка гранична матриця?</p></div>
+            <div class="b-sol"><p>$P = \begin{pmatrix} 0{,}8 & 0 \\ 0{,}2 & 1 \end{pmatrix}$. Після 5 раундів: $0{,}8^5 \approx 0{,}328$. $P^n \to G = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix}$: з часом вибуває кожен, «вибув» — поглинальний стан.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>Відкрита задача:</b> вигадай матрицю переходу $2 \times 2$, степені якої <b>не мають</b> граничної матриці. Що тоді відбувається з розподілом?</p></div>
+            <div class="b-sol"><p>Наприклад, $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$: щороку всі переходять. $P^2 = E$, степені перескакують між $P$ і $E$. Розподіл $\begin{pmatrix} 600 \\ 400 \end{pmatrix}$ вічно перескакує між $\begin{pmatrix} 400 \\ 600 \end{pmatrix}$ і собою. Незмінним лишається тільки $\begin{pmatrix} 500 \\ 500 \end{pmatrix}$, тож стаціонарний вектор $\begin{pmatrix} 0{,}5 \\ 0{,}5 \end{pmatrix}$ однаково існує.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Марков і «Євгеній Онєгін»" data-toc-k="X" data-toc-short="Марков">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ЛАНЦЮГИ З ЛІТЕР</span></div>
+    <h2>Андрій Марков рахує голосні</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Математик Андрій Андрійович Марков 1913 року дослідив перші 20 000 літер роману у віршах Олександра Пушкіна «Євгеній Онєгін». Він підрахував, як часто після голосної знову йде голосна,
+                а як часто — приголосна. З цього він отримав матрицю переходу $2 \times 2$, за допомогою якої послідовність літер описувалася напрочуд добре.</p>
+            <p>Такі моделі, у яких наступний стан залежить лише від теперішнього, сьогодні називають <b>ланцюгами Маркова</b>. З ними працюють прогнози погоди, розпізнавання мовлення,
+                рейтинги пошукових систем та екологія, коли вона, як у цьому розділі, обчислює розвиток популяцій на майбутнє.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> А. А. Марков: приклад статистичного дослідження тексту «Євгенія Онєгіна», що ілюструє зв’язок випробувань у ланцюг. «Вісті Імператорської академії наук», Санкт-Петербург, 1913 · MacTutor: «Andrei Andreyevich Markov».</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МАТРИЦЯ ПЕРЕХОДУ</h4><p>Стовпець = звідки, рядок = куди; $\vec{x}_{n+1} = U\,\vec{x}_n$, $\vec{x}_n = U^n\,\vec{x}_0$</p></div>
+        <div><p>Жуки: 800, 200, 50 → 400, 200, 100</p></div></div>
+    <div class="b-rueck"><div><h4>ЦИКЛ</h4><p>Модель жуків: $U^3 = abf \cdot E$; вирішує $q = abf$</p></div>
+        <div><p>$q = 1$: період 3 · $q = 1{,}25$: зростання</p></div></div>
+    <div class="b-rueck"><div><h4>СТОХАСТИЧНА МАТРИЦЯ</h4><p>Суми за стовпцями 1, загальна кількість зберігається</p></div>
+        <div><p>Перехід клієнтів</p></div></div>
+    <div class="b-rueck"><div><h4>СТАЦІОНАРНИЙ ВЕКТОР, ГРАНИЧНА МАТРИЦЯ</h4><p>$(P - E)\,\vec{v} = \vec{0}$, сума 1; $P^n \to G$ зі стовпцями $\vec{v}$</p></div>
+        <div><p>$\begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$: $\vec{v} = \begin{pmatrix} \tfrac23 \\ \tfrac13 \end{pmatrix}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="300" data-ph="Личинки"><p class="b-q-text">$U = \begin{pmatrix} 0 & 0 & 6 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{pmatrix}$, $\vec{x}_0 = \begin{pmatrix} 600 \\ 100 \\ 50 \end{pmatrix}$: личинки через один крок?</p><div class="b-sol"><p>$0{,}5 \cdot 600$</p></div></div>
+            <div class="b-q" data-ans="1,2" data-tol="0.0001" data-ph="q ="><p class="b-q-text">Множник зростання $q$ цієї моделі за три кроки?</p><div class="b-sol"><p>$0{,}5 \cdot 0{,}4 \cdot 6$</p></div></div>
+            <div class="b-q" data-ans="4/7" data-tol="0.005" data-ph="v₁ ="><p class="b-q-text">Оренда автомобілів: $P = \begin{pmatrix} 0{,}7 & 0{,}4 \\ 0{,}3 & 0{,}6 \end{pmatrix}$. Частка в Дрездені з часом?</p><div class="b-sol"><p>$0{,}3 v_1 = 0{,}4 v_2$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="4211" data-tol="1" data-ph="Клієнти"><p class="b-q-text">Три постачальники, 10 000 клієнтів: скільки з часом матиме A (округлено)?</p><div class="b-sol"><p>$10\,000 \cdot \tfrac{8}{19}$</p></div></div>
+            <div class="b-q" data-ans="0,328" data-tol="0.001" data-ph="P ≈"><p class="b-q-text">Азартна гра: ймовірність після 5 раундів ще бути в грі?</p><div class="b-sol"><p>$0{,}8^5$</p></div></div>
+            <div class="b-q" data-ans="100" data-ph="Жуки"><p class="b-q-text">Модель жуків з $f = 8$, початок 800, 200, 50: жуки через 100 кроків?</p><div class="b-sol"><p>$\vec{x}_{100} = \vec{x}_1$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../aufgaben/abitur-bgy-leontief.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ТРЕНУВАННЯ ДО ABITUR, ПОГЛИБЛЕНИЙ КУРС</span><span class="b-lab-what">Матриці з параметром</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас, поглиблений курс · обов’язковий блок за вибором 2 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-bgy13lk.js"></script>
+<script src="../../js/buch-uk/bgy13lk.js"></script>
+</body>
+</html>
