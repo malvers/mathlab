@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 LK · Розділ 5.2 · Критерії значущості | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Однобічні й двобічні критерії, критична область, помилки першого й другого роду, статистична надійність. Розділ 5.2 інтерактивного підручника Математика · Berufliches Gymnasium 13 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 5.2 · ТЕМАТИЧНИЙ БЛОК 5</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 5.2 · ТЕМАТИЧНИЙ БЛОК 5 · ГРУДЕНЬ · СІЧЕНЬ</p>
+            <h1>Критерії значущості</h1>
+            <p class="b-hero-lead">Монету підкинули 50 разів, і 33 рази випав герб. Вона підроблена чи це випадковість? Нові ліки в дослідженні вилікували 72 зі 100 хворих, а старі — лише 60 %.
+                Чи справді вони діють краще? <b>Критерій значущості</b> ухвалює такі рішення за чітким правилом і точно каже, як часто при цьому помиляються.</p>
+            <div class="b-chips"><span class="b-chip">10 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">РІШЕННЯ В УМОВАХ НЕВИЗНАЧЕНОСТІ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="50" data-p="0.5" data-lo="32" data-hi="50" data-step="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>формулювати <b>нульову гіпотезу</b> й <b>альтернативну гіпотезу</b>, вибирати статистику критерію та <b>рівень значущості</b></li>
+                <li>знаходити <b>критичну область</b> і <b>критичне значення</b> та складати <b>правило рішення</b></li>
+                <li>застосовувати <b>однобічні</b> й <b>двобічні</b> критерії, зокрема за допомогою CAS</li>
+                <li>розрізняти <b>помилки першого й другого роду</b>, обчислювати помилку другого роду й тлумачити <b>статистичну надійність</b></li>
+                <li>самостійно <b>планувати</b> критерії, зокрема з наближенням нормальним розподілом</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="25" data-ph="μ ="><p class="b-q-text">Математичне сподівання кількості гербів у 50 підкиданнях чесної монети?</p><div class="b-sol"><p>25</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$P(X \ge 32)$ дорівнює …</p>
+                <div class="b-mc"><button>$1 - P(X \le 32)$</button><button>$P(X \le 31)$</button><button>$1 - P(X \le 31)$</button></div>
+                <div class="b-sol"><p>Протилежна подія до «щонайменше 32» — «щонайбільше 31».</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="Відсотки"><p class="b-q-text">Скільки відсотків становить 0,05?</p><div class="b-sol"><p>5 %</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">КОЛИ ВЖЕ ПІДРОБЛЕНА?</div>
+            <div class="b-text"><p>Монету підкидають 50 разів. Ви хочете вирішити, чи не випадає в неї частіше герб.</p>
+                <ul><li>Починаючи з якої кількості гербів ви сказали б «підроблена»? Домовтеся про одне число.</li><li>Як часто ви за такого правила несправедливо звинувачували б чесну монету?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ДВА СПОСОБИ ПОМИЛИТИСЯ</div>
+            <div class="b-text"><p>Тест на коронавірус, датчик диму, суд: усі вони можуть помилитися двома різними способами.</p>
+                <ul><li>Опишіть обидві помилки для кожного прикладу. Яка з них щоразу гірша?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ЧЕСНИЙ КУБИК</div>
+            <div class="b-text"><p>Гральний кубик підкидають 120 разів, шістка випадає 28 разів.</p>
+                <ul><li>Скільки шісток ви очікуєте? Чи підозріло 28?</li><li>А 8 теж було б підозріло?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Однобічні критерії значущості" data-toc-k="1" data-toc-short="1 Однобічні">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Однобічні критерії значущості</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Пекар каже: щонайбільше $10\,\%$ моїх булочок замалі. Покупниця підозрює, що їх більше, і зважує 50 булочок.
+                Навіть якщо пекар має рацію, серед них випадково може трапитися більше ніж 5 замалих. Починаючи з якої кількості вона може йому заперечити, не помиляючись надто часто?
+                Правило для цього вона має встановити, <b>перш ніж</b> зважувати.</p></div></div>
+            <div class="b-text"><p>Перевіряють <b>нульову гіпотезу</b> $H_0\colon p = 0{,}1$ проти припущення $H_1\colon p > 0{,}1$. <b>Статистика критерію</b> $X$ — кількість замалих булочок.
+                Якщо $H_0$ правильна, $X$ має біноміальний розподіл з $n = 50$ і $p = 0{,}1$. Великі значення $X$ свідчать проти $H_0$: <b>критична область</b> лежить праворуч.
+                Її вибирають так, щоб за правильної $H_0$ результат потрапляв у неї з імовірністю не більше $\alpha$ — <b>рівня значущості</b>.</p>
+                <p>Критерій може помилитися двома способами: $H_0$ відхиляють, хоча вона правильна (<b>помилка першого роду</b>, не більше $\alpha$), або $H_0$ приймають, хоча вона хибна (<b>помилка другого роду</b>).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОДНОБІЧНИЙ КРИТЕРІЙ ЗНАЧУЩОСТІ</div>
+                <div class="b-text">
+                    <p>1. Сформулюй $H_0\colon p = p_0$ і вибери напрямок. 2. Статистика критерію $X$ за $H_0$ має біноміальний розподіл з $n$ і $p_0$. 3. Вибери рівень значущості $\alpha$.</p>
+                    <p>4. <b>Правобічний:</b> $K = \{k;\ \ldots;\ n\}$ з найменшим $k$, для якого $P(X \ge k) \le \alpha$. <b>Лівобічний:</b> $K = \{0;\ \ldots;\ k\}$ з найбільшим $k$, для якого $P(X \le k) \le \alpha$. $k$ називають <b>критичним значенням</b>.</p>
+                    <p>5. <b>Правило рішення:</b> якщо результат вибірки належить $K$, то $H_0$ відхиляють, інакше — ні.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Не відхилено — не означає доведено:</b> якщо результат не належить $K$, даних просто недостатньо, щоб спростувати $H_0$.</p>
+            <p class="b-note"><b>На калькуляторі:</b> багато пристроїв знають лише $P(X \le k)$. Тоді $P(X \ge k) = 1 - P(X \le k - 1)$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КРИТЕРІЙ ЗНАЧУЩОСТІ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $n$, $p_0$, напрямок і $\alpha$. Червоним — критична область. Увімкни помилку другого роду й змінюй справжнє $p$: як часто критерій не помічає, що $H_0$ хибна?</p>
+        <div data-widget="signifikanztest"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ПРАВОБІЧНИЙ: ПЕКАР</div>
+            <div class="b-text"><p>$n = 50$, $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$, $\alpha = 5\,\%$. Відомо, що $P(X \ge 9) \approx 0{,}058$ і $P(X \ge 10) \approx 0{,}025$. Покупниця знаходить 9 замалих булочок.</p></div>
+            <div class="b-sol"><p>$k = 9$ замале ($0{,}058 > 0{,}05$), $k = 10$ підходить: <span class="b-res">$K = \{10;\ \ldots;\ 50\}$</span>.</p>
+                <p>9 не належить $K$: $H_0$ не відхиляють. Даних недостатньо, щоб заперечити пекареві.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЛІВОБІЧНИЙ: НАСІННЯ</div>
+            <div class="b-text"><p>Продавець обіцяє, що проросте щонайменше $90\,\%$ насіння. Садівник сіє 100 насінин. $H_0\colon p = 0{,}9$, $H_1\colon p < 0{,}9$, $\alpha = 5\,\%$, причому $P(X \le 84) \approx 0{,}040$ і $P(X \le 85) \approx 0{,}073$.</p></div>
+            <div class="b-sol"><p>Критична область лежить ліворуч: найбільше $k$, для якого $P(X \le k) \le 0{,}05$, дорівнює 84.</p>
+                <p><span class="b-res">$K = \{0;\ \ldots;\ 84\}$</span>: якщо проросте щонайбільше 84 насінини, садівник заперечує продавцеві.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши $H_0$, $H_1$ і вид критерію. а) Нові ліки мають діяти краще, ніж старі з часткою вилікуваних $70\,\%$. б) Постачальник гарантує не більше $3\,\%$ бракованих деталей, покупниця сумнівається. в) Партія стверджує, що її підтримують щонайменше $30\,\%$.</p></div>
+            <div class="b-sol"><p>а) $H_0\colon p = 0{,}7$, $H_1\colon p > 0{,}7$, правобічний &nbsp; б) $H_0\colon p = 0{,}03$, $H_1\colon p > 0{,}03$, правобічний &nbsp; в) $H_0\colon p = 0{,}3$, $H_1\colon p < 0{,}3$, лівобічний</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Монету підкидають 30 разів. Правобічним критерієм перевіряють, чи не випадає число надто часто: $H_0\colon p = 0{,}5$, $\alpha = 5\,\%$. Відомо, що $P(X \ge 19) \approx 0{,}100$ і $P(X \ge 20) \approx 0{,}049$. Знайди $K$.</p></div>
+            <div class="b-sol"><p>$K = \{20;\ \ldots;\ 30\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У перевірці пекаря ($K = \{10;\ \ldots;\ 50\}$) насправді замалі $20\,\%$ булочок. З якою ймовірністю покупниця цього не помітить? Відомо, що $P(X \le 9) \approx 0{,}444$ для $n = 50$, $p = 0{,}2$.</p></div>
+            <div class="b-sol"><p>Помилка другого роду: результат не належить $K$, тобто $P(X \le 9) \approx 44\,\%$. Майже кожна друга перевірка не помічає поганого пекаря.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Під час перевірки насіння проростає а) 86 насінин, б) 83 насінини. Сформулюй у кожному випадку рішення словами.</p></div>
+            <div class="b-sol"><p>а) $86 \notin K$: твердження продавця не відхиляють. б) $83 \in K$: на рівні $5\,\%$ результат статистично значуще свідчить проти схожості $90\,\%$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Тепер покупниця зважує 100 булочок. Для $n = 100$, $p = 0{,}1$ маємо $P(X \ge 15) \approx 0{,}073$ і $P(X \ge 16) \approx 0{,}040$; для $p = 0{,}2$ маємо $P(X \le 15) \approx 0{,}129$. Знайди $K$ і помилку другого роду при $p = 0{,}2$. Що дає більший обсяг вибірки?</p></div>
+            <div class="b-sol"><p>$K = \{16;\ \ldots;\ 100\}$, помилка другого роду $\approx 13\,\%$ замість $44\,\%$. <span class="b-res">Більше даних роблять критерій чутливішим</span> за того самого $\alpha$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="10" data-ph="k ="><p class="b-q-text">Критичне значення в перевірці пекаря ($n = 50$, $\alpha = 5\,\%$)?</p><div class="b-sol"><p>$P(X \ge 10) \approx 0{,}025$</p></div></div>
+        <div class="b-q" data-ans="84" data-ph="k ="><p class="b-q-text">Найбільше число в критичній області перевірки насіння?</p><div class="b-sol"><p>$P(X \le 84) \approx 0{,}040$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Помилка першого роду означає …</p><div class="b-mc"><button>$H_0$ приймають, хоча вона хибна.</button><button>$H_0$ відхиляють, хоча вона правильна.</button><button>обчислення зроблено неправильно.</button></div><div class="b-sol"><p>Її ймовірність не перевищує $\alpha$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Двобічні критерії" data-toc-k="2" data-toc-short="2 Двобічні">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Двобічні критерії та статистична надійність</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Чи правильна монета? Підозрілою є <b>занадто велика</b> кількість чисел, але так само й <b>занадто мала</b>. Тому критична область складається з двох частин —
+                ліворуч і праворуч. Щоб критерій загалом помилявся з імовірністю не більше $\alpha$, кожна сторона отримує не більше $\tfrac{\alpha}{2}$.</p></div></div>
+            <div class="b-text"><p>Якщо $H_0$ відхилено, кажуть: результат <b>статистично значущий</b> на рівні $\alpha$. Це означає лише: якби $H_0$ була правильною, такий крайній результат траплявся б рідко.
+                Це <b>не</b> означає, що $H_0$ хибна з імовірністю $1 - \alpha$, і не означає, що відмінність велика чи важлива.
+                Наскільки добре критерій розпізнає хибну гіпотезу, залежить від справжнього $p$ і від обсягу вибірки.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДВОБІЧНИЙ КРИТЕРІЙ</div>
+                <div class="b-text">
+                    <p>$H_0\colon p = p_0$, $H_1\colon p \neq p_0$. Критична область $K = \{0;\ \ldots;\ k_l\} \cup \{k_r;\ \ldots;\ n\}$, де</p>
+                    <p>$k_l$ — найбільше число, для якого $P(X \le k_l) \le \tfrac{\alpha}{2}$, а $k_r$ — найменше, для якого $P(X \ge k_r) \le \tfrac{\alpha}{2}$.</p>
+                    <p><b>Статистично значущий</b> означає: за правильної $H_0$ результат потрапив би в $K$ з імовірністю не більше $\alpha$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Напрямок має значення:</b> хто заздалегідь знає, у якому напрямку шукає, застосовує однобічний критерій і легше помічає відхилення в цьому напрямку.</p>
+            <p class="b-note"><b>У CAS:</b> виклич таблицю кумулятивної функції біноміального розподілу й зчитай межі $k_l$ і $k_r$; інтерактив нижче обчислює те саме.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · КУМУЛЯТИВНИЙ БІНОМІАЛЬНИЙ РОЗПОДІЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Установи $n = 100$ і $p = 0{,}5$ та вибери $P(X \le k)$. Знайди найбільше $k$, для якого ймовірність не перевищує 0,025.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЧИ ЧЕСНА МОНЕТА?</div>
+            <div class="b-text"><p>$n = 100$, $H_0\colon p = 0{,}5$, $H_1\colon p \neq 0{,}5$, $\alpha = 5\,\%$. Відомо, що $P(X \le 39) \approx 0{,}018$ і $P(X \le 40) \approx 0{,}028$.</p></div>
+            <div class="b-sol"><p>Ліворуч: $k_l = 39$. Через симетрію праворуч $k_r = 61$.</p>
+                <p><span class="b-res">$K = \{0;\ \ldots;\ 39\} \cup \{61;\ \ldots;\ 100\}$</span>. Імовірність помилки першого роду навіть лише $2 \cdot 0{,}0176 \approx 3{,}5\,\%$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · КОЛИ МОНЕТА ПІДРОБЛЕНА</div>
+            <div class="b-text"><p>Насправді монета показує число з імовірністю $p = 0{,}6$. Яка ймовірність, що критерій цього не розпізнає?</p></div>
+            <div class="b-sol"><p>Помилка другого роду: $P(40 \le X \le 60)$ при $p = 0{,}6$ $\approx 0{,}54$.</p>
+                <p><span class="b-res">Більш ніж у половині випадків підробку не виявляють.</span> При $p = 0{,}7$ — лише приблизно у $2\,\%$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обґрунтуй, чому правильність монети перевіряють двобічним критерієм, а дію нових ліків — однобічним.</p></div>
+            <div class="b-sol"><p>Для монети підозрілі відхилення в обидва боки. Для ліків цікаво лише, чи вони кращі.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>$n = 50$, $H_0\colon p = 0{,}5$, двобічний, $\alpha = 5\,\%$. Відомо, що $P(X \le 17) \approx 0{,}016$ і $P(X \le 18) \approx 0{,}033$. Знайди $K$.</p></div>
+            <div class="b-sol"><p>$k_l = 17$, симетрично $k_r = 33$: $K = \{0;\ \ldots;\ 17\} \cup \{33;\ \ldots;\ 50\}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Кубик підкидають 120 разів і двобічним критерієм перевіряють ймовірність випадання шістки, $\alpha = 5\,\%$. Відомо: $P(X \le 11) \approx 0{,}014$, $P(X \le 12) \approx 0{,}028$, $P(X \ge 28) \approx 0{,}037$, $P(X \ge 29) \approx 0{,}022$. Знайди $K$. Яке рішення при 27 шістках?</p></div>
+            <div class="b-sol"><p>$K = \{0;\ \ldots;\ 11\} \cup \{29;\ \ldots;\ 120\}$. $27 \notin K$: $H_0$ не відхиляють.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Правильно чи ні? а) Результат статистично значущий, отже, $H_0$ хибна з імовірністю $95\,\%$. б) Якщо $H_0$ не відхилено, її доведено. в) Менше $\alpha$ збільшує помилку другого роду.</p></div>
+            <div class="b-sol"><p>а) неправильно: $\alpha$ описує поведінку критерію за правильної $H_0$, а не ймовірність $H_0$. б) неправильно. в) правильно: критична область зменшується.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Насправді для монети $p = 0{,}55$. У двобічному критерії з $\alpha = 5\,\%$ помилка другого роду для $n = 100$ становить приблизно 0,86, а для $n = 400$ — приблизно 0,52. Розтлумач ці числа. Що з цього випливає для планування критерію?</p></div>
+            <div class="b-sol"><p>Невеликі відхилення при 100 підкиданнях майже завжди лишаються непоміченими, навіть при 400 — у кожному другому випадку. <span class="b-res">Хто хоче знайти малі відмінності, потребує дуже великих вибірок</span>; це треба спланувати до перевірки.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="61" data-ph="k_r ="><p class="b-q-text">Монета, $n = 100$, двобічний, $\alpha = 5\,\%$: починаючи з якого числа $H_0$ відхиляють праворуч?</p><div class="b-sol"><p>Симетрично до 39</p></div></div>
+        <div class="b-q" data-ans="0,025" data-ph="на кожну сторону"><p class="b-q-text">Яку найбільшу ймовірність при $\alpha = 5\,\%$ може мати кожна сторона двобічного критерію?</p><div class="b-sol"><p>$\tfrac{\alpha}{2}$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Більший обсяг вибірки …</p><div class="b-mc"><button>за того самого $\alpha$ зменшує помилку другого роду.</button><button>збільшує помилку першого роду.</button><button>нічого не змінює.</button></div><div class="b-sol"><p>Вправа 15</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Критерій для кубика з 60 підкиданнями має $K = \{16;\ \ldots;\ 60\}$. Скільки шісток очікують для чесного кубика? Яке рішення при 14 і при 18 шістках?</p></div>
+            <div class="b-sol"><p>Очікують 10. При 14 не відхиляти, при 18 відхилити: кубик статистично значуще надто часто показує шістку.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із 12 класом:</b> обчисли за формулою Бернуллі $P(X \ge 9)$ для $n = 10$ і $p = 0{,}5$. Чи вважав би ти монету підробленою, якщо в 9 з 10 випадків успіх ($\alpha = 5\,\%$, правобічний)?</p></div>
+            <div class="b-sol"><p>$P(X = 9) + P(X = 10) = \tfrac{10 + 1}{1024} \approx 0{,}011 \le 0{,}05$: так, на рівні $5\,\%$ це статистично значуще.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Поясни, чому критичну область треба встановити, <b>перш ніж</b> брати вибірку.</p></div>
+            <div class="b-sol"><p>Хто встановлює межу лише після результату, може поставити її так, щоб вийшло бажане рішення. Тоді твердження про помилку першого роду вже не діє.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Партія досі мала $40\,\%$. Після скандалу опитують 200 осіб. Сплануй критерій, яким партія на рівні $\alpha = 5\,\%$ може перевірити, чи зменшилася її частка. CAS дає для $n = 200$, $p = 0{,}4$: $P(X \le 68) \approx 0{,}048$ і $P(X \le 69) \approx 0{,}064$.</p></div>
+            <div class="b-sol"><p>Лівобічний, $H_0\colon p = 0{,}4$, $H_1\colon p < 0{,}4$, $K = \{0;\ \ldots;\ 68\}$. Якщо за партію хочуть голосувати щонайбільше 68 з 200 опитаних, спад статистично значущий.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 4:</b> монету підкидають 1000 разів і перевіряють двобічним критерієм на рівні $\alpha = 5\,\%$. Знайди за допомогою $\mu \pm 1{,}96\sigma$ область, у якій $H_0\colon p = 0{,}5$ не відхиляють. Перевір її за значеннями з CAS $P(X \le 468) \approx 0{,}0231$ і $P(X \le 469) \approx 0{,}0268$.</p></div>
+            <div class="b-sol"><p>$\mu = 500$, $\sigma \approx 15{,}81$, $1{,}96\sigma \approx 31$: не відхиляють від 469 до 531. Перевірка: $P(X \le 468) \le 0{,}025$, але $P(X \le 469) > 0{,}025$, отже, $K = \{0;\ \ldots;\ 468\} \cup \{532;\ \ldots;\ 1000\}$ ✔ Наближення влучає точно.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Пекарня стверджує, що щонайбільше $10\,\%$ її булочок залегкі. Інспекторка зважує 400 булочок ($\alpha = 5\,\%$, правобічний). Знайди найменшу кількість $k$ залегких булочок, починаючи з якої вона заперечує, — спочатку за наближенням $k \ge \mu + 1{,}645\,\sigma + 0{,}5$, потім за $P(X \ge 50) \approx 0{,}060$ і $P(X \ge 51) \approx 0{,}044$.</p></div>
+            <div class="b-sol"><p>$\mu = 40$, $\sigma = 6$: $k \ge 40 + 9{,}87 + 0{,}5 = 50{,}37$, тобто $k = 51$. Точно: $P(X \ge 51) \le 0{,}05 &lt; P(X \ge 50)$, <span class="b-res">$K = \{51;\ \ldots;\ 400\}$</span>.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: леді, яка дегустує чай" data-toc-k="Е" data-toc-short="Чай">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">НАЙВІДОМІШИЙ КРИТЕРІЙ У СТАТИСТИЦІ</span></div>
+    <h2>Леді, яка дегустує чай</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Англійський статистик Рональд Ейлмер Фішер у своїй книжці про планування експериментів розповідає про леді, яка стверджувала, що на смак розпізнає,
+                що налили в чашку першим — молоко чи чай.</p>
+            <p>Фішер спланував перевірку так: вісім чашок, по чотири кожного виду, у випадковому порядку. Леді має знайти чотири чашки «спочатку молоко». Якщо вона лише вгадує, існує
+                $C_8^4 = 70$ однаково ймовірних варіантів вибору, тож усі чотири правильні вона вибере лише з імовірністю $\tfrac{1}{70} \approx 1{,}4\,\%$.
+                Якщо їй це вдасться, нульову гіпотезу «вона лише вгадує» відхиляють. Фішер зробив із цього основну схему будь-якого критерію значущості.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Ronald A. Fisher: The Design of Experiments. Oliver and Boyd, Единбург, 1935, розділ 2.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ГІПОТЕЗИ</h4><p>$H_0\colon p = p_0$; $H_1$ задає напрямок.</p></div>
+        <div><p>Пекар: $H_0\colon p = 0{,}1$, $H_1\colon p > 0{,}1$</p></div></div>
+    <div class="b-rueck"><div><h4>ОДНОБІЧНИЙ</h4><p>$K$ праворуч або ліворуч, $P(X \in K) \le \alpha$</p></div>
+        <div><p>$n = 50$: $K = \{10;\ \ldots;\ 50\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ДВОБІЧНИЙ</h4><p>на кожній стороні не більше $\tfrac{\alpha}{2}$</p></div>
+        <div><p>Монета, $n = 100$: $K = \{0;\ \ldots;\ 39\} \cup \{61;\ \ldots;\ 100\}$</p></div></div>
+    <div class="b-rueck"><div><h4>ПОМИЛКИ</h4><p>Першого роду: $H_0$ відхилено даремно, не більше $\alpha$; другого роду: $H_0$ прийнято даремно</p></div>
+        <div><p>Монета з $p = 0{,}6$: помилка другого роду $\approx 54\,\%$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Кубик треба перевірити, чи не випадає шістка <b>надто часто</b>. Критична область лежить …</p><div class="b-mc"><button>ліворуч</button><button>праворуч</button><button>з обох боків</button></div><div class="b-sol"><p>Багато шісток свідчать проти $H_0$: правобічний.</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="k ="><p class="b-q-text">$n = 30$, $H_0\colon p = 0{,}5$, правобічний, $\alpha = 5\,\%$, $P(X \ge 20) \approx 0{,}049$, $P(X \ge 19) \approx 0{,}100$: критичне значення?</p><div class="b-sol"><p>Найменше $k$, для якого $P(X \ge k) \le 0{,}05$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">«$H_0$ не відхиляють» означає …</p><div class="b-mc"><button>$H_0$ доведено.</button><button>$H_0$ хибна.</button><button>Даних недостатньо проти $H_0$.</button></div><div class="b-sol"><p>Це не доведення</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="51" data-ph="k ="><p class="b-q-text">Пекарня: $n = 400$, $H_0\colon p = 0{,}1$, правобічний, $\alpha = 5\,\%$, $P(X \ge 50) \approx 0{,}060$, $P(X \ge 51) \approx 0{,}044$. Критичне значення?</p><div class="b-sol"><p>Найменше $k$, для якого $P(X \ge k) \le 0{,}05$</p></div></div>
+            <div class="b-q" data-ans="0,54" data-tol="0.01" data-ph="β ≈"><p class="b-q-text">Перевірка монети, $n = 100$, $K = \{0;\ \ldots;\ 39\} \cup \{61;\ \ldots;\ 100\}$: помилка другого роду при $p = 0{,}6$?</p><div class="b-sol"><p>$P(40 \le X \le 60)$</p></div></div>
+            <div class="b-q" data-ans="1/70" data-tol="0.001" data-ph="P ="><p class="b-q-text">Дослід із чаєм: імовірність, вгадуючи, правильно розподілити всі вісім чашок?</p><div class="b-sol"><p>$C_8^4 = 70$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-signifikanztest.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ОДНОБІЧНІ КРИТЕРІЇ</span><span class="b-lab-what">Гіпотези, критична область, помилки</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-zweiseitige-tests.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДВОБІЧНІ КРИТЕРІЇ</span><span class="b-lab-what">Статистична надійність</span></span></a>
+        <a class="b-lab" data-lab="galtonboard" href="../../galtonboard.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОШКА ГАЛЬТОНА</span><span class="b-lab-what">Біноміальний розподіл наживо</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас, поглиблений курс · тематичний блок 5 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-uk/gy12.js"></script>
+</body>
+</html>
