@@ -17,6 +17,9 @@ window.BuchUK && BuchUK.add('analysis', {
         // uk0: the helpers of the module (outside every widget; check.mjs analysis/*)
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
+        // gewinn (lb6): Kosten / Erlös / Gewinn = витрати / виручка / прибуток (the letters K, E, G stay), Stück = шт.
+        'Verkaufspreis $p$ (€ pro Stück)': 'Ціна продажу $p$ (€ за виріб)', 'x in Stück': 'x, шт.', 'Kosten, Erlös und Gewinn': 'Витрати, виручка й прибуток',
+        'Bei diesem Preis wird nie Gewinn gemacht.': 'За такої ціни прибутку немає за жодного обсягу.', 'Kein positives Gewinnmaximum.': 'Додатного максимального прибутку немає.',
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
@@ -87,6 +90,10 @@ window.BuchUK && BuchUK.add('analysis', {
         // uk0: the helpers of the module (outside every widget; check.mjs analysis/*)
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
+        // gewinn (lb6): Gewinnschwelle = поріг рентабельності, Gewinngrenze = межа прибутковості, Gewinnmaximum = максимальний прибуток
+        ['Gewinnschwelle bei $x \\approx ', 'Поріг рентабельності при $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$, межа прибутковості при $x \\approx '],
+        ['Gewinn ab $x \\approx ', 'Прибуток починається від $x \\approx '], ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Максимальний прибуток: $G\'(x) = 0$ при $x \\approx '],
+        ['$ Stück, $G \\approx ', '$ шт., $G \\approx '], ['$ Stück.', '$ шт.'],
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
