@@ -33,7 +33,7 @@ FILES = {
     'wetter/fonts/orbitron-500.ttf': 'fonts/orbitron-500.ttf',
     'wetter/fonts/orbitron-700.ttf': 'fonts/orbitron-700.ttf',
     'wetter/fonts/OFL.txt': 'fonts/OFL.txt',
-    # the app's own icon (sun, cloud, rain), see wetter/icons/icon.svg
+    # the app's own icon (a cloud in front of the sun, gold on navy), see wetter/icons/icon.svg
     'wetter/icons/icon.svg': 'icons/icon.svg',
     'wetter/icons/icon-maskable.svg': 'icons/icon-maskable.svg',
     'wetter/icons/tab-icon.svg': 'icons/tab-icon.svg',        # the tab icon: symbol only, transparent

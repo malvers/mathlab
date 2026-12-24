@@ -202,8 +202,14 @@
         /* --- how sure: three bars like a signal (3 sicher, 2 eher sicher, 1 unsicher) in the row, the models when open --- */
         .bars { display: inline-block; width: 13px; height: 10px; margin-left: 5px; vertical-align: 0; color: var(--muted); }
         .bars rect { fill: currentColor; opacity: .28; }
-        .bars.lv0 rect, .bars.lv1 rect:nth-child(-n+2), .bars.lv2 rect:first-child { opacity: 1; }
-        .bars.lv2 { color: var(--lambda); }
+        /* the filled bars carry the level's colour, the empty ones stay muted (Doc, 24.12.2026): 3 phi green, 2 lambda orange,
+           1 ypsilon red - the house palette; on white the orange takes the darker step of --temp-rgb to stay visible */
+        :root { --sure-3: var(--phi); --sure-2: rgb(var(--g-orange)); --sure-1: var(--ypsilon); }
+        html.svp-light { --sure-2: rgb(190, 130, 10); }
+        .bars.lv0 { --bars-on: var(--sure-3); }
+        .bars.lv1 { --bars-on: var(--sure-2); }
+        .bars.lv2 { --bars-on: var(--sure-1); }
+        .bars.lv0 rect, .bars.lv1 rect:nth-child(-n+2), .bars.lv2 rect:first-child { fill: var(--bars-on); opacity: 1; }
         .sure { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--row-line); }
         .sure:empty { display: none; }
         .sure h3 {
