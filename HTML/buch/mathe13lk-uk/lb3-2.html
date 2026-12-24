@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 LK · Розділ 3.2 · Визначений інтеграл і основна теорема | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Відновлена величина, властивості, інтеграл зі змінною верхньою межею, основна теорема з доведенням. Розділ 3.2 інтерактивного підручника Математика · Berufliches Gymnasium 13 · Leistungskurs: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13 · LEISTUNGSKURS</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 3.2 · ТЕМАТИЧНИЙ БЛОК 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 3.2 · ТЕМАТИЧНИЙ БЛОК 3 · ВЕРЕСЕНЬ</p>
+            <h1>Визначений інтеграл і основна теорема</h1>
+            <p class="b-hero-lead">Лічильник води знає лише швидкість потоку, спідометр — лише швидкість руху. Скільки води в баку і яку відстань проїхав автомобіль,
+                ховається в <b>площі під графіком</b> швидкості. Ти наближатимеш цю площу смугами, познайомишся з <b>визначеним інтегралом</b> як їхньою границею
+                й обчислюватимеш його за <b>основною теоремою диференціального й інтегрального числення</b> — зовсім без смуг.</p>
+            <div class="b-chips"><span class="b-chip">10 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">4 ІНТЕРАКТИВИ</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+3*x"]' data-labels='["r"]' data-lat="[7.2]" data-x="-0.5,9" data-y="-8,5.5" data-pts="[[0,0],[6,0]]" data-h="240" data-aria="Швидкість притоку води в бак: спочатку додатна, після шостої хвилини від’ємна"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>відновлювати величину за її <b>швидкістю зміни</b> й тлумачити результат як площу</li>
+                <li>наближати площі <b>верхніми й нижніми сумами</b> та розуміти визначений інтеграл як границю</li>
+                <li>обчислювати <b>орієнтовану площу</b> й користуватися властивостями інтеграла</li>
+                <li>застосовувати <b>основну теорему</b> і розпізнавати <b>інтеграл зі змінною верхньою межею</b> як первісну</li>
+                <li><b>доводити</b> основну теорему, тлумачити графік інтеграла зі змінною верхньою межею й читати інтеграли як <b>фізичні величини</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="9" data-ph="Площа"><p class="b-q-text">Основи трапеції дорівнюють 2 і 4, а висота — 3. Яка її площа?</p><div class="b-sol"><p>$\tfrac{2 + 4}{2} \cdot 3$</p></div></div>
+            <div class="b-q" data-ans="7" data-ph="Значення"><p class="b-q-text">$F(x) = x^3$: чому дорівнює $F(2) - F(1)$?</p><div class="b-sol"><p>$8 - 1$</p></div></div>
+            <div class="b-q" data-ans="24" data-ph="л"><p class="b-q-text">Протягом 8 хвилин надходить 3 літри води за хвилину. Скільки це літрів?</p><div class="b-sol"><p>$3 \cdot 8$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">Яка первісна функції $f(x) = 2x - 2$?</p><div class="b-mc"><button>2</button><button>$x^2$</button><button>$x^2 - 2x$</button></div><div class="b-sol"><p>Перевірка диференціюванням</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ВОДА В БАКУ</div>
+            <div class="b-text"><p>У бак протягом десяти хвилин надходить 2 літри води за хвилину. Після переобладнання приплив починається з 0 і рівномірно зростає до 5 літрів за хвилину через десять хвилин.</p>
+                <ul><li>Побудуйте графіки обох швидкостей притоку залежно від часу. Скільки води надходить у кожному випадку?</li><li>Яка площа на діаграмі відповідає кількості води? Чому?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">УПЕРЕД І НАЗАД</div>
+            <div class="b-text"><p>Автомобіль їде 20 с зі швидкістю 10 м/с, потім 30 с — 20 м/с. Після цього він 10 с їде заднім ходом зі швидкістю 2 м/с, тобто $v = -2$ м/с.</p>
+                <ul><li>Побудуйте графік $v$ від $t$. На якій відстані від старту автомобіль опиниться наприкінці?</li><li>Як розумно врахувати площі під віссю часу?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЗАМАЛО Й ЗАБАГАТО</div>
+            <div class="b-text"><p>Побудуйте графік $f(x) = x^2$ на $[0;\ 2]$ і поділіть проміжок на чотири смуги однакової ширини.</p>
+                <ul><li>У кожну смугу впишіть прямокутник із найменшим і прямокутник із найбільшим значенням функції. Обчисліть обидві суми.</li><li>Як змінюються суми, якщо смуг вісім? Де міститься площа?</li></ul></div>
+            <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ІНТЕГРАЛИ</span><span class="b-lab-what">Площі під кривими</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Величина за швидкістю зміни" data-toc-k="1" data-toc-short="1 Величина">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Величина за швидкістю зміни, верхні й нижні суми</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо протягом 8 хвилин надходить 3 літри за хвилину, додається $3 \cdot 8 = 24$ літри — саме площа прямокутника під графіком швидкості.
+                Якщо швидкість змінюється, час поділяють на короткі відрізки, на яких вона майже стала. Кожен відрізок дає вузький прямокутник, а всі разом
+                майже дорівнюють площі під графіком.</p></div></div>
+            <div class="b-text"><p>Це правильно для будь-якої швидкості зміни: зі швидкості руху отримують шлях, з потужності — енергію, зі швидкості притоку — кількість води.
+                Якщо швидкість від’ємна, величина зменшується. Тому частини площі <b>під</b> віссю враховують <b>зі знаком «мінус»</b>: говорять про <b>орієнтовану площу</b>.</p>
+                <p>Щоб оцінити площу з обох боків, у кожній смузі беруть найменше значення функції (<b>нижня сума</b> $U_n$) і найбільше (<b>верхня сума</b> $O_n$;
+                літери від німецьких Untersumme й Obersumme). Площа лежить між ними. Якщо смуги стають дедалі вужчими, обидві суми наближаються до однієї границі — <b>визначеного інтеграла</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИЗНАЧЕНИЙ ІНТЕГРАЛ</div>
+                <div class="b-text">
+                    <p>Якщо нижня й верхня суми функції $f$ на $[a;\ b]$ при $n \to \infty$ мають одну й ту саму границю, її називають <b>визначеним інтегралом</b>: $$\int_a^b f(x)\,\mathrm{d}x = \lim_{n \to \infty} U_n = \lim_{n \to \infty} O_n$$</p>
+                    <p>Це <b>орієнтована площа</b>: частини над віссю $x$ враховують зі знаком «плюс», під нею — зі знаком «мінус».</p>
+                    <p><b>Відновлена величина:</b> якщо $r$ — швидкість зміни величини $B$, то $\displaystyle B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Одиниці:</b> швидкість помножити на час. Літри за хвилину, помножені на хвилини, дають літри; метри за секунду, помножені на секунди, — метри.</p>
+            <p class="b-note"><b>Назви:</b> $a$ і $b$ — нижня й верхня <b>межі інтегрування</b>, $f$ — <b>підінтегральна функція</b>.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВЕЛИЧИНА ЗА ШВИДКІСТЮ ЗМІНИ</div>
+        <p class="b-help" style="margin:0 0 12px">Угорі швидкість зміни, унизу величина. Пересувай час далі: площа під графіком швидкості до цього моменту — це саме зміна величини. Там, де швидкість стає від’ємною, величина зменшується.</p>
+        <div data-widget="bestand"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · НИЖНЯ Й ВЕРХНЯ СУМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Зеленим — нижня сума, червоним над нею — надлишок верхньої суми. Збільшуй кількість смуг і спостерігай, як червоний залишок зникає.</p>
+        <div data-widget="summen" data-mode="ou"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ЗАМАЛО Й ЗАБАГАТО</div>
+            <div class="b-text"><p>Оціни $\int_0^2 x^2\,\mathrm{d}x$ знизу й зверху за допомогою чотирьох смуг завширшки 0,5.</p></div>
+            <div class="b-sol"><p>$x^2$ зростає на $[0;\ 2]$: у кожній смузі найменше значення ліворуч, найбільше праворуч.</p>
+                <p>$U_4 = 0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$, $O_4 = 0{,}5 \cdot (0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$: <span class="b-res">$1{,}75 \le \int_0^2 x^2\,\mathrm{d}x \le 3{,}75$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · РІВЕНЬ ВОДИ</div>
+            <div class="b-text"><p>У баку 20 л води. Чотири хвилини надходить 2 л/хв, потім швидкість рівномірно спадає за законом $r(t) = 6 - t$ до $t = 8$. Скільки води в баку через 4, 6 і 8 хвилин?</p></div>
+            <div class="b-sol"><p>До $t = 4$: прямокутник $2 \cdot 4 = 8$, отже, 28 л. Від 4 до 6: трикутник $\tfrac12 \cdot 2 \cdot 2 = 2$, отже, 30 л.</p>
+                <p>Від 6 до 8 маємо $r < 0$: трикутник під віссю, −2. <span class="b-res">28 л, 30 л, 28 л</span>; найбільше води в баку при $t = 6$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Автомобіль їде 10 с зі швидкістю 15 м/с, а потім 20 с — 25 м/с. Побудуй графік $v$ від $t$ і знайди пройдений шлях.</p></div>
+            <div class="b-sol"><p>Два прямокутники: $150 + 500 = 650$ м</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Приплив у басейн рівномірно зростає за законом $r(t) = 0{,}5t$ (у л/хв). Скільки води надійде за перші 10 хвилин?</p></div>
+            <div class="b-sol"><p>Трикутник: $\tfrac12 \cdot 10 \cdot 5 = 25$ л</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обчисли нижню й верхню суми функції $f(x) = x$ на $[0;\ 1]$ для чотирьох смуг. Де лежить інтеграл?</p></div>
+            <div class="b-sol"><p>$U_4 = 0{,}25 \cdot (0 + 0{,}25 + 0{,}5 + 0{,}75) = 0{,}375$, $O_4 = 0{,}625$. Інтеграл $\tfrac12$ (трикутник) лежить точно посередині.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Відкритий басейн відчиняється о 9:00. До 12:00 щогодини приходить на 200 відвідувачів більше, ніж іде. З 12:00 до 15:00 прихід і відхід урівноважуються, а з 15:00 до 19:00 щогодини йде на 150 відвідувачів більше, ніж приходить. Скільки відвідувачів у басейні о 12:00, 15:00 і 19:00?</p></div>
+            <div class="b-sol"><p>600, 600, $600 - 4 \cdot 150 = 0$: о 19:00 басейн порожній.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Для $f(x) = x^2$ на $[0;\ 1]$ з $n$ смугами $U_n = \dfrac{(n - 1)\,n\,(2n - 1)}{6n^3}$ і $O_n = \dfrac{n\,(n + 1)\,(2n + 1)}{6n^3}$. Обчисли $U_{10}$ і $O_{10}$ та знайди спільну границю.</p></div>
+            <div class="b-hint"><p>Щоб знайти границю, поділи чисельник і знаменник на $n^3$.</p></div>
+            <div class="b-sol"><p>$U_{10} = \tfrac{9 \cdot 10 \cdot 19}{6000} = 0{,}285$, $O_{10} = \tfrac{10 \cdot 11 \cdot 21}{6000} = 0{,}385$. При $n \to \infty$ обидві прямують до $\tfrac{2}{6} = \tfrac13$: <span class="b-res">$\int_0^1 x^2\,\mathrm{d}x = \tfrac13$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,375" data-ph="U₄ ="><p class="b-q-text">Нижня сума функції $f(x) = x$ на $[0;\ 1]$ для чотирьох смуг?</p><div class="b-sol"><p>$0{,}25 \cdot 1{,}5$</p></div></div>
+        <div class="b-q" data-ans="25" data-ph="л"><p class="b-q-text">Приплив $r(t) = 0{,}5t$ л/хв: скільки літрів надійде за 10 хвилин?</p><div class="b-sol"><p>Площа трикутника</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Швидкість зміни величини від’ємна. Тоді …</p><div class="b-mc"><button>величина від’ємна.</button><button>величина зменшується.</button><button>інтеграл дорівнює нулю.</button></div><div class="b-sol"><p>Орієнтована площа під віссю</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Властивості й основна теорема" data-toc-k="2" data-toc-short="2 Основна теорема">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Властивості інтеграла й основна теорема</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>За припливу $r(t) = 0{,}5t$ за десять хвилин додалося 25 літрів. $R(t) = 0{,}25t^2$ — первісна функції $r$, і $R(10) - R(0) = 25$.
+                Випадковість? Ні: площу під графіком завжди можна знайти за допомогою первісної.</p></div></div>
+            <div class="b-text"><p>Причина — в <b>інтегралі зі змінною верхньою межею</b> $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, тобто в площі від $a$ до змінної межі $x$.
+                Якщо пересунути $x$ на малу відстань $h$, додається вузька смуга — майже прямокутник площею $f(x) \cdot h$.
+                Отже, площа зростає зі швидкістю $f(x)$: $I_a'(x) = f(x)$. Інтеграл зі змінною верхньою межею є <b>первісною</b>, а будь-яка інша первісна відрізняється від нього лише на сталу.
+                У різниці $F(b) - F(a)$ ця стала зникає.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОСНОВНА ТЕОРЕМА (ФОРМУЛА НЬЮТОНА — ЛЕЙБНІЦА)</div>
+                <div class="b-text">
+                    <p>Якщо $F$ — будь-яка первісна неперервної функції $f$, то $$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a)$$</p>
+                    <p><b>Інтеграл зі змінною верхньою межею:</b> $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ — первісна функції $f$, для якої $I_a(a) = 0$.</p>
+                    <p><b>Властивості:</b> $\int_a^a f(x)\,\mathrm{d}x = 0$ · $\int_a^b f + \int_b^c f = \int_a^c f$ · $\int_b^a f = -\int_a^b f$ · $\int_a^b (k f + g) = k\int_a^b f + \int_a^b g$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Дві сторони однієї медалі:</b> диференціювання та інтегрування взаємно знищують одне одне. Саме тому основна теорема така потужна: замість того щоб додавати смуги, шукають первісну.</p>
+            <p class="b-note"><b>У CAS</b> вводять підінтегральну функцію, змінну й обидві межі. Змінну інтегрування можна позначати як завгодно: $\int_0^2 t^2\,\mathrm{d}t = \int_0^2 x^2\,\mathrm{d}x$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ОРІЄНТОВАНА ПЛОЩА МІЖ МЕЖАМИ</div>
+        <p class="b-help" style="margin:0 0 12px">Перетягуй межі $a$ і $b$. Жовті частини лежать над віссю й враховуються зі знаком «плюс», червоні — під нею й зі знаком «мінус». Порівняй інтеграл із сумою площ частин.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗА ОСНОВНОЮ ТЕОРЕМОЮ</div>
+            <div class="b-text"><p>Обчисли $\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>Первісна $F(x) = \tfrac13 x^3 - x^2 + 2x$: $F(3) = 9 - 9 + 6 = 6$, $F(1) = \tfrac13 - 1 + 2 = \tfrac43$.</p>
+                <p><span class="b-res">$6 - \tfrac43 = \tfrac{14}{3} \approx 4{,}67$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ІНТЕГРАЛ ЗІ ЗМІННОЮ МЕЖЕЮ</div>
+            <div class="b-text"><p>Знайди $I_0(x) = \int_0^x (2t - 2)\,\mathrm{d}t$. Де $I_0(x) = 0$ і що це означає?</p></div>
+            <div class="b-sol"><p>$I_0(x) = \left[t^2 - 2t\right]_0^x = x^2 - 2x$, перевірка: $I_0'(x) = 2x - 2$ ✔. Нулі: $x = 0$ і $x = 2$.</p>
+                <p><span class="b-res">При $x = 2$ частина під віссю ($[0;\ 1]$) і частина над нею ($[1;\ 2]$) взаємно знищуються.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $\int_1^3 2x\,\mathrm{d}x$ &nbsp; б) $\int_0^1 (3x^2 + 1)\,\mathrm{d}x$ &nbsp; в) $\int_0^\pi \sin x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>а) $9 - 1 = 8$ &nbsp; б) $[x^3 + x]_0^1 = 2$ &nbsp; в) $[-\cos x]_0^\pi = 1 + 1 = 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли $\int_0^4 (4 - x)\,\mathrm{d}x$ і перевір результат за площею трикутника.</p></div>
+            <div class="b-sol"><p>$\left[4x - \tfrac12 x^2\right]_0^4 = 16 - 8 = 8$, трикутник $\tfrac12 \cdot 4 \cdot 4 = 8$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Відомо, що $\int_0^2 f(x)\,\mathrm{d}x = 3$ і $\int_2^5 f(x)\,\mathrm{d}x = -1$. Знайди а) $\int_0^5 f(x)\,\mathrm{d}x$ &nbsp; б) $\int_5^0 f(x)\,\mathrm{d}x$ &nbsp; в) $\int_0^2 3f(x)\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>а) 2 (адитивність за проміжком) &nbsp; б) −2 (межі поміняно місцями) &nbsp; в) 9 (сталий множник)</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У бак, де є 20 л, вода надходить зі швидкістю $r(t) = -0{,}5t^2 + 3t$ (у л/хв). Скільки води в баку через 6 і через 9 хвилин? Коли бак найповніший?</p></div>
+            <div class="b-sol"><p>$R(t) = -\tfrac16 t^3 + 1{,}5t^2$: $R(6) = 18$, $R(9) = 0$. Отже, 38 л і знову 20 л. Найповніший при $t = 6$: там $r$ змінює знак.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Дано $I_0(x) = \int_0^x (t^2 - 4)\,\mathrm{d}t$ для $x \ge 0$. Знайди $I_0$, його точку екстремуму та його додатний нуль. Поясни нуль як баланс площ.</p></div>
+            <div class="b-sol"><p>$I_0(x) = \tfrac13 x^3 - 4x$. $I_0' = x^2 - 4 = 0$: точка мінімуму $x = 2$. $\tfrac13 x^3 = 4x$ дає <span class="b-res">$x = \sqrt{12} \approx 3{,}46$</span>: до цієї точки частина над віссю ($[2;\ \sqrt{12}]$) така сама за площею, як частина під нею ($[0;\ 2]$).</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.01" data-ph="Значення"><p class="b-q-text">Обчисли $\int_0^2 x^2\,\mathrm{d}x$.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="14/3" data-tol="0.01" data-ph="Значення"><p class="b-q-text">Обчисли $\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x$.</p><div class="b-sol"><p>$6 - \tfrac43$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Для інтеграла зі змінною верхньою межею $I_a(x) = \int_a^x f(t)\,\mathrm{d}t$ завжди …</p><div class="b-mc"><button>$I_a(a) = 0$</button><button>$I_a(0) = 0$</button><button>$I_a' = 0$</button></div><div class="b-sol"><p>Від $a$ до $a$ площі немає.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Інтеграл зі змінною межею і доведення" data-toc-k="3" data-toc-short="3 Доведення">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Інтеграл зі змінною верхньою межею, доведення і фізичні величини</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У пункті 2 додавалася вузька смуга — «майже прямокутник». У поглибленому курсі ми перетворимо це на <b>доведення</b>. Для нього потрібні лише дві речі:
+                смуга завжди лежить між найменшим і найбільшим прямокутником, які в неї вміщаються, а неперервна функція на крихітному проміжку майже не змінюється.</p></div></div>
+            <div class="b-text"><p>Крім того, інтеграл зі змінною верхньою межею $I_a$ має власний графік, який можна прочитати з графіка $f$: у точці $a$ він має нуль, зростає там, де $f$ додатна,
+                має точки екстремуму там, де $f$ змінює знак, і точки перегину в точках екстремуму функції $f$. Нарешті, інтеграли — це не лише площі: якщо інтегрувати швидкість зміни за часом
+                або силу вздовж шляху, виникають <b>фізичні величини</b>: шлях, заряд чи робота.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДОВЕДЕННЯ ОСНОВНОЇ ТЕОРЕМИ</div>
+                <div class="b-text">
+                    <p>Нехай $f$ неперервна, $h > 0$ мале, $m_h$ і $M_h$ — найменше й найбільше значення $f$ на $[x;\ x + h]$. Смуга лежить між прямокутниками:
+                        $$m_h \cdot h \le I_a(x + h) - I_a(x) = \int_x^{x+h} f(t)\,\mathrm{d}t \le M_h \cdot h$$</p>
+                    <p>Ділимо на $h$: $m_h \le \dfrac{I_a(x + h) - I_a(x)}{h} \le M_h$. При $h \to 0$ і $m_h$, і $M_h$ прямують до $f(x)$, бо $f$ неперервна. Отже, $I_a'(x) = f(x)$ (для $h &lt; 0$ так само).</p>
+                    <p>Якщо $F$ — будь-яка первісна, то $F = I_a + C$, і $\int_a^b f(x)\,\mathrm{d}x = I_a(b) = F(b) - F(a)$. <span class="b-res">∎</span></p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Навіщо неперервність?</b> У точці стрибка інтеграл зі змінною верхньою межею має злам. Там він не диференційовний, і рівність $I_a' = f$ у цій точці не виконується.</p>
+            <p class="b-note"><b>Фізика:</b> шлях $s = \int v\,\mathrm{d}t$ · заряд $Q = \int I\,\mathrm{d}t$ · робота $W = \int F\,\mathrm{d}s$. Одиниця інтеграла — це одиниця підінтегральної функції, помножена на одиницю змінної.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ІНТЕГРАЛ ЗІ ЗМІННОЮ ВЕРХНЬОЮ МЕЖЕЮ</div>
+        <p class="b-help" style="margin:0 0 12px">Тягни жовту точку на осі $x$. Угорі росте площа від $a$ до $x$, унизу точка за точкою з’являється графік $I_a$. Рожева дотична завжди має кутовий коефіцієнт $f(x)$.</p>
+        <div data-widget="integralfunktion" data-fn="parabel"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ГРАФІК ІНТЕГРАЛА ЗІ ЗМІННОЮ МЕЖЕЮ</div>
+            <div class="b-text"><p>$f(x) = x^2 - 2x$, $I_0(x) = \int_0^x f(t)\,\mathrm{d}t$. Знайди нулі, точки екстремуму й точки перегину функції $I_0$.</p></div>
+            <div class="b-sol"><p>$I_0(x) = \tfrac13 x^3 - x^2 = x^2\left(\tfrac13 x - 1\right)$: нулі 0 і 3. $I_0' = f = x(x - 2)$: точка максимуму при 0, точка мінімуму при 2, $I_0(2) = -\tfrac43$.</p>
+                <p>$I_0'' = f' = 2x - 2$: <span class="b-res">точка перегину при $x = 1$, у точці мінімуму функції $f$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · РОБОТА ПРИ РОЗТЯГУВАННІ ПРУЖИНИ</div>
+            <div class="b-text"><p>Пружину жорсткістю $D = 200$ Н/м розтягують зі стану спокою на 10 см. Сила при цьому зростає за законом Гука: $F(s) = D \cdot s$. Яку роботу треба виконати?</p></div>
+            <div class="b-sol"><p>$W = \int_0^{0{,}1} 200\,s\,\mathrm{d}s = \left[100\,s^2\right]_0^{0{,}1} = 1$ Н·м.</p>
+                <p><span class="b-res">$W = 1$ Дж</span>, загалом $W = \tfrac12 D s^2$. Добутку «сила на шлях» тут недостатньо, бо сила не стала.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши інтеграл зі змінною верхньою межею $I_1(x) = \int_1^x 3t^2\,\mathrm{d}t$ без знака інтеграла й перевір, що $I_1(1) = 0$ і $I_1' = 3x^2$.</p></div>
+            <div class="b-sol"><p>$I_1(x) = x^3 - 1$, $I_1(1) = 0$, $I_1'(x) = 3x^2$ ✔</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Акумулятор заряджають струмом $I(t) = 2 - 0{,}2t$ (в А, $t$ — у год), доки струм не стане нульовим. Який заряд пройде?</p></div>
+            <div class="b-sol"><p>$I(t) = 0$ при $t = 10$: $Q = \int_0^{10} (2 - 0{,}2t)\,\mathrm{d}t = 20 - 10 = 10$ А·год.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Чи кожна первісна є також інтегралом зі змінною верхньою межею? Дослідь $F(x) = x^2 + 1$ як первісну для $f(x) = 2x$.</p></div>
+            <div class="b-sol"><p>Ні. $I_a(x) = x^2 - a^2$ завжди має нуль у точці $a$. $x^2 + 1$ нулів не має, отже, це не інтеграл зі змінною верхньою межею від $2x$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Сила тяжіння, що діє на супутник масою $m$ на відстані $r$ від центра Землі, дорівнює $F(r) = \dfrac{G M m}{r^2}$. Яку роботу треба виконати, щоб підняти його з радіуса Землі $R$ на $2R$, і яку — щоб віднести його «нескінченно далеко»?</p></div>
+            <div class="b-hint"><p>Для другого запитання: підстав межу $b$ і розглянь $b \to \infty$.</p></div>
+            <div class="b-sol"><p>$W = \int_R^{2R} \tfrac{GMm}{r^2}\,\mathrm{d}r = GMm\left[-\tfrac1r\right]_R^{2R} = \tfrac{GMm}{2R}$. До $b$: $GMm\left(\tfrac1R - \tfrac1b\right) \to \tfrac{GMm}{R}$, тобто лише вдвічі більше. Звідси випливає друга космічна швидкість.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="-4/3" data-tol="0.01" data-ph="Значення"><p class="b-q-text">$I_0(x) = \int_0^x (t^2 - 2t)\,\mathrm{d}t$: яке значення в точці мінімуму $x = 2$?</p><div class="b-sol"><p>$\tfrac83 - 4$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="Дж"><p class="b-q-text">Робота з розтягування пружини жорсткістю $D = 200$ Н/м на 0,1 м у джоулях?</p><div class="b-sol"><p>$\tfrac12 \cdot 200 \cdot 0{,}01$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Де інтеграл зі змінною верхньою межею $I_a$ має точки перегину?</p><div class="b-mc"><button>у нулях функції $f$</button><button>у точках екстремуму функції $f$</button><button>при $x = a$</button></div><div class="b-sol"><p>$I_a'' = f'$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обґрунтуй без обчислень, що $\int_{-1}^{1} (x^3 + x)\,\mathrm{d}x = 0$.</p></div>
+            <div class="b-sol"><p>Графік симетричний відносно початку координат: частина під віссю ліворуч така сама за площею, як частина над віссю праворуч.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із фізикою:</b> автомобіль гальмує до зупинки зі швидкістю $v(t) = 20 - 4t$ (у м/с). Який гальмівний шлях?</p></div>
+            <div class="b-sol"><p>Зупинка при $t = 5$: $\int_0^5 (20 - 4t)\,\mathrm{d}t = \left[20t - 2t^2\right]_0^5 = 50$ м</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Обґрунтуй: для зростаючої функції нижня сума — це сума з лівими прямокутниками. Що можна сказати про спадну функцію?</p></div>
+            <div class="b-sol"><p>Зростаюча: на лівому краї кожної смуги найменше значення. Спадна: там найбільше значення, ліві прямокутники утворюють верхню суму.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок з економікою:</b> підприємство знає свої граничні витрати $K'(x) = 0{,}03x^2 - 1{,}2x + 20$ (у € за виріб) і постійні витрати 500 €. Знайди функцію витрат $K$ і витрати на 40 виробів. Що означає $\int_{20}^{40} K'(x)\,\mathrm{d}x$?</p></div>
+            <div class="b-hint"><p>$K$ — первісна функції $K'$, для якої $K(0) = 500$.</p></div>
+            <div class="b-sol"><p>$K(x) = 0{,}01x^3 - 0{,}6x^2 + 20x + 500$, $K(40) = 640 - 960 + 800 + 500 = 980$ €.</p>
+                <p>$\int_{20}^{40} K'(x)\,\mathrm{d}x = K(40) - K(20) = 980 - 740 = 240$: <span class="b-res">стільки додатково коштують вироби з 21-го по 40-й.</span></p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Для яких $b > 0$ виконується $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$? Поясни, чому розв’язків два.</p></div>
+            <div class="b-sol"><p>$6b - b^2 = 8$, отже, $b^2 - 6b + 8 = 0$: <span class="b-res">$b = 2$ або $b = 4$</span>. Починаючи з $x = 3$, підінтегральна функція від’ємна: між 3 і 4 додається шматок під віссю, який точно компенсує шматок між 2 і 3.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Бернгард Ріман" data-toc-k="Е" data-toc-short="Ріман">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Бернгард Ріман і смуги</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Ньютон і Лейбніц уміли обчислювати інтеграли, але що таке інтеграл насправді, довго залишалося незрозумілим. Для яких функцій суми смуг
+                справді наближаються до певного числа? На це запитання відповів Бернгард Ріман (17 вересня 1826 – 20 липня 1866) у своїй габілітаційній праці в Геттінгені.
+                Власне, вона була про те, коли функцію можна подати тригонометричним рядом. Мимохідь він дав означення того, що сьогодні
+                називають <b>інтегралом Рімана</b>, і вказав умови, за яких функція інтегровна.</p>
+            <p>Верхні й нижні суми, якими ти користуєшся в цьому розділі, на його честь називають також <b>сумами Рімана</b>. Ще більше прославила Рімана його
+                габілітаційна лекція 1854 року про основи геометрії. Його ідеї про геометрію викривлених просторів глибоко вплинули на сучасну теоретичну фізику.
+                Ріман прожив лише 39 років.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> MacTutor History of Mathematics, University of St Andrews: біографія „Georg Friedrich Bernhard Riemann“.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВЕЛИЧИНА</h4><p>$B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$</p></div>
+        <div><p>Бак: 20 л, $r(t) = 6 - t$ від $t = 4$: найвищий рівень 30 л при $t = 6$</p></div></div>
+    <div class="b-rueck"><div><h4>НИЖНЯ Й ВЕРХНЯ СУМИ</h4><p>$U_n \le \int_a^b f(x)\,\mathrm{d}x \le O_n$, спільна границя</p></div>
+        <div><p>$x^2$ на $[0;\ 2]$, $n = 4$: 1,75 і 3,75</p></div></div>
+    <div class="b-rueck"><div><h4>ОРІЄНТОВАНА ПЛОЩА</h4><p>Під віссю — зі знаком «мінус».</p></div>
+        <div><p>$\int_0^4 (6 - 2x)\,\mathrm{d}x = 8 = \int_0^2 (6 - 2x)\,\mathrm{d}x$</p></div></div>
+    <div class="b-rueck"><div><h4>ОСНОВНА ТЕОРЕМА</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$</p></div>
+        <div><p>$\int_1^3 (x^2 - 2x + 2)\,\mathrm{d}x = \tfrac{14}{3}$</p></div></div>
+    <div class="b-rueck"><div><h4>ІНТЕГРАЛ ЗІ ЗМІННОЮ МЕЖЕЮ</h4><p>$I_a(x) = \int_a^x f(t)\,\mathrm{d}t$, $I_a' = f$, $I_a(a) = 0$</p></div>
+        <div><p>$\int_0^x (2t - 2)\,\mathrm{d}t = x^2 - 2x$</p></div></div>
+    <div class="b-rueck"><div><h4>ФІЗИЧНІ ВЕЛИЧИНИ</h4><p>Швидкість зміни за часом, сила вздовж шляху</p></div>
+        <div><p>$W = \int_0^{0{,}1} 200\,s\,\mathrm{d}s = 1$ Дж</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="9" data-ph="Значення"><p class="b-q-text">Обчисли $\int_0^3 2x\,\mathrm{d}x$.</p><div class="b-sol"><p>$\left[x^2\right]_0^3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Значення"><p class="b-q-text">$\int_0^2 f = 3$, $\int_2^5 f = -1$: чому дорівнює $\int_0^5 f(x)\,\mathrm{d}x$?</p><div class="b-sol"><p>$3 + (-1)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Для зростаючої $f$ сума з лівими прямокутниками — це …</p><div class="b-mc"><button>верхня сума.</button><button>нижня сума.</button><button>точно інтеграл.</button></div><div class="b-sol"><p>Ліворуч найменше значення.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="38" data-ph="л"><p class="b-q-text">Бак із 20 л, швидкість $-0{,}5t^2 + 3t$: скільки літрів у ньому через 6 хвилин?</p><div class="b-sol"><p>$20 + 18$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="b ="><p class="b-q-text">Найменше $b > 0$, для якого $\int_0^b (6 - 2x)\,\mathrm{d}x = 8$?</p><div class="b-sol"><p>$b^2 - 6b + 8 = 0$</p></div></div>
+            <div class="b-q" data-ans="3,46" data-tol="0.01" data-ph="x ≈"><p class="b-q-text">Додатний нуль функції $\int_0^x (t^2 - 4)\,\mathrm{d}t$ з точністю до двох знаків після коми?</p><div class="b-sol"><p>$x = \sqrt{12}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy12lk-bestand.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВЕЛИЧИНА</span><span class="b-lab-what">Площа й фізична величина</span></span></a>
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ІНТЕГРАЛЬНИЙ РЕАКТОР</span><span class="b-lab-what">Випробуй інтеграли</span></span></a>
+        <a class="b-lab" href="../../mathetestgy12lk-hauptsatz.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ОСНОВНА ТЕОРЕМА</span><span class="b-lab-what">Властивості, інтеграл зі змінною межею, основна теорема</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас, поглиблений курс · тематичний блок 3 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-uk/integral.js"></script>
+<script src="../../js/buch-gy12.js"></script>
+<script src="../../js/buch-uk/gy12.js"></script>
+<script src="../../js/buch-gy12lk.js"></script>
+<script src="../../js/buch-uk/gy12lk.js"></script>
+</body>
+</html>
