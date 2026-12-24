@@ -982,6 +982,12 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   $k_1 \cdot k_2 = -1$; the tangente widget keeps $m_t$, $m_n$ (said once in its help line); Normale = нормаль, Berührpunkt = точка дотику, Wendetangente =
   дотична в точці перегину (German named once; graph label by a word in analysis.js); Grenzkosten = граничні витрати; Höhenprofil = профіль висоти,
   Steigung / Gefälle in % = ухил / спуск у відсотках; axis labels km / m of the graph widget written км / м in data-xl / data-yl (wrap.py accepts it).
+- **Conditions and optimisation (lb2-6):** as uk-20 / uk-12: Steckbrief = «паспорт» функції, Steckbriefaufgaben = функції за умовами (German named once),
+  Ansatz = «шукаємо у вигляді», Probe = перевірка, Zielfunktion = цільова функція, Nebenbedingung = додаткова умова, Randextremum = екстремум на кінці
+  проміжку, Extremwertproblem = задача на екстремум; areas $S$ in the text (rectangle, window, fence, the tin's surface for the German $A$, $O$), the
+  optimieren widget keeps $A$ for the pen and the steckbrief widget its $m$ (both said once in the help lines); Flächeneinheiten = кв. од.;
+  Schachtel = коробка, Dose = банка, Blech = жерсть, Falz = загин (фальц), DIN A4 = формат A4; Particle swarm lab = «РІЙ ЧАСТИНОК»;
+  isoperimetrisches Problem = ізопериметрична задача, Dido = Дідона.
 
 ## uk-15 mathe13-uk
 
