@@ -1277,7 +1277,74 @@ the same level); the calmer upper-school tone («ти», no gendered past forms)
 
 ## uk-19 mathefos12-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-19 (FOS 12, Fachoberschule, round 4, 24.12.2026, Berezanskyi). Keeps every decision of uk-18 (FOS 11, the same school: $f(x) = mx + n$ and the slope
+letter **$m$** kept, $y = kx + b$ named once; $D(f)$/$E(f)$; $C_n^k$; graphical calculator = графічний калькулятор), uk-14, uk-15, uk-20 … uk-23 and section 4.
+No German page is shared with another Ukrainian edition (≈ 50 boilerplate lines per chapter), so the book is translated fresh. What FOS 12 added or decided:
+
+- **Start page / kapitel.js:** title «Математика · Fachoberschule 12», short «Математика FOS 12»; Fachoberschule explained as in uk-18, plus «12 клас завершується
+  письмовим іспитом і атестатом Fachhochschulreife (скорочено FHR)»; CAS = система комп’ютерної алгебри (said once). Chips «13 РОЗДІЛІВ», «100 ГОДИН + БЛОК ЗА ВИБОРОМ».
+  FHR chapter: lb «Іспит», k **«І»** (Cyrillic), title «Готуємося до іспиту FHR»; Wahlbereich 3: lb «Блок за вибором 3», k «В». Chips «КОНТРОЛЬНА 1/2/3» (Klausur),
+  lab cards «КОНТРОЛЬНА РОБОТА n»; BNE chip = «СТАЛИЙ РОЗВИТОК»; Gebiet (fhr) = галузь, Prüfungsaufgabe = екзаменаційне завдання, Checkliste = чек-лист.
+- **Vectors (lb1-1):** as uk-14/uk-20 (радіус-вектор, вектор $\vec{AB}$ «кінець мінус початок», довжина (модуль), одиничний вектор, колінеарні, центр мас, правило
+  паралелограма, нульовий вектор $\vec{0}$); points and row vectors with semicolons $A(1; 2; 3)$, $(2; 4; 4)$ (the German $\mid$ replaced by hand), columns stay.
+  **Scalar product as uk-15 (mathe13-uk): $\circ$ in the text**, the Ukrainian $\cdot$ named once in the aside of lb1-1 (the widgets show $\cdot$ through the uk-20 rule in
+  vektoren.js - said in the same aside). Work $A = \vec{F} \circ \vec{s}$ (Ukrainian physics letter, as uk-14), Дж / кДж, кН. Schrägbild = рисунок у косокутній проєкції.
+- **Lines (lb1-2):** as uk-15/uk-20: опорна точка / опорний вектор, напрямний вектор, параметричне рівняння (the coordinate-wise Ukrainian form named once),
+  Punkt-Richtungs-Form / Zwei-Punkte-Form = через точку й напрямний вектор / через дві точки, перевірка точки, Spurpunkte of a line = **сліди прямої** ($S_{xy}$ stays),
+  identisch / echt parallel / schneidend / windschief = збігаються / паралельні (не збігаються) / перетинаються / мимобіжні, Schnittwinkel = кут між прямими;
+  Flugsicherung = служба управління повітряним рухом / диспетчери, Flugfläche = ешелон польоту (uk-20).
+- **Planes (lb1-3):** Spannvektoren = напрямні вектори площини (German named once), Koordinatengleichung = **загальне рівняння площини** (German word, the widget's
+  «координатна форма» and $Ax + By + Cz + D = 0$ named once, wording of mathe13-uk), Vektorprodukt = векторний добуток, Spurpunkte of a plane = точки перетину з осями,
+  Spurdreieck = трикутник, який площина відтинає на осях, Durchstoßpunkt = точка перетину прямої з площиною, erstes Achtel = перший октант; Miller-Indizes = індекси Міллера.
+- **Perpendicular, distance (lb1-4):** Lotgerade = перпендикуляр до площини, Lotfußpunkt = основа перпендикуляра (both German named once), Spiegelpunkt =
+  симетрична точка, spiegeln an E = будувати точку, симетричну відносно площини; areas **$S$** (German $A$ named once in the Merke of lb1-4), pyramid $V = \tfrac13 S_\text{осн} h$
+  (German $G$ named once), Mantelfläche = площа бічної поверхні; Flächeneinheiten = кв. од.
+- **Limits, rates (lb2-1):** Zahlenfolge = числова послідовність, konvergent / divergent = збіжна / розбіжна, Nullfolge = нескінченно мала послідовність, Toleranz = допуск,
+  Testeinsetzung = пробна підстановка, h-Methode = метод h, Differenzenquotient = різницеве відношення (German named once), mittlere / momentane Änderungsrate =
+  середня / миттєва швидкість зміни; the polygon's perimeter $P_n$ for the German $U_n$; Zenon = Зенон Елейський, Achill = Ахіллес.
+- **Derivative (lb2-2, lb2-3):** as uk-20 (похідна в точці, похідна функція, диференційовна, злам, правило для степеня / сталого множника / суми, похідна сталої,
+  правило для складеної функції with the German Kettenregel named once, дотична / нормаль; the slope stays **$m$** as in FOS 11, data-ph «m =», $y = kx + b$ named once in lb2-2).
+  Curves: H, T, W, S stay (named once in lb2-3 as German initials), links- / rechtsgekrümmt = опуклий униз / угору (German named once), Linkskurve / Rechtskurve =
+  поворот ліворуч / праворуч, Vielfachheit = кратність, achsen- / punktsymmetrisch = симетричний відносно осі $y$ / початку координат (парна / непарна функція),
+  Schema = схема, Wendetangente = дотична в точці перегину; Höhenprofil = профіль висоти, Radtour = велопохід.
+- **Families, conditions, optimisation (lb2-4):** Funktionenschar = сім’я функцій, Ortskurve = геометричне місце точок (German named once), Berührpunkt = точка дотику,
+  Steckbriefaufgabe = задача на функцію за умовами («паспорт» функції, German named once), Ansatz = «шукаємо у вигляді», Hauptbedingung / Nebenbedingung / Zielfunktion =
+  основна / додаткова умова / цільова функція, Randwerte = значення на кінцях; the German p-q discriminant written $\tfrac{D}{4}$ (as uk-17); the optimieren widget's pen keeps **$A$**
+  (said in the help line), all other areas $S$ (the tin's surface $S(r)$ for the German $O$, named once); Gehege = загін, Dose = банка, Blech = жерсть, Schachtel = коробка.
+- **Integral (lb3):** as uk-21: первісна, невизначений / визначений інтеграл, стала інтегрування, основний інтеграл, Unter- / Obersumme = нижня / верхня сума,
+  orientierter Flächeninhalt = орієнтована площа, Hauptsatz = основна теорема (формула Ньютона — Лейбніца said once), Differenzfunktion = функція-різниця,
+  Schnittstellen = абсциси точок перетину; area $S$ (German $A$ named once in the Merke of lb3); fnInt stays.
+- **Rational functions (lb4-1):** as uk-14/uk-20: дробово-раціональна функція, полюс, усувний розрив («дірка»), точки, у яких функція не визначена (Definitionslücken),
+  горизонтальна / вертикальна / похила асимптота, степінь чисельника / знаменника ($Z(x)$, $N(x)$ kept), старший коефіцієнт, правило для добутку / частки,
+  Wertebereich = множина значень **$E(f)$** (German $W$ named once); WG = спільна квартира (German named once); Enzym / Substrat = фермент / субстрат,
+  Michaelis–Menten = Міхаеліс і Ментен; the lens keeps the German letters $g$, $b$ (said once).
+- **Exponential (lb4-2):** e-Funktion = експонента (функції з eˣ), natürliche Exponentialfunktion = натуральна показникова функція, Eulersche Zahl = число Ейлера,
+  Exponentialgleichung = показникове рівняння, Exponentenvergleich = порівняння показників, Halbwertszeit / Verdopplungszeit = період напіврозпаду / час подвоєння,
+  begrenztes Wachstum = обмежене зростання (Schranke $G$ = межа), Radiokarbonmethode = радіовуглецевий метод; the efunktion widget (zins/basis/graph) in analysis.js uk-19.
+- **FHR (fhr):** Fachhochschulreife (FHR) kept; colours of the urn $\text{ч}$ (червона) in $P(\text{ч, ч})$; $C_n^k$ in the text (German $\binom{n}{k}$ «n über k» named once);
+  the FOS 11 links go to **mathefos11-uk** (live); mündliche Prüfung = усний іспит, Folgefehler = наслідкові помилки (uk-15), Nim = нім, Dualzahlen = двійкові числа.
+- **CAS (wb3):** GeoGebra commands stay **German** as in the German book (Ableitung, Löse, Integral, Faktorisiere, Numerisch, Wenn, TrendPoly, TrendExp; the English names
+  Derivative, Solve, Factor, Numeric, If, FitPoly, FitExp named once) - the children use German GeoGebra at school. Kosten / Erlös / Gewinn letters $K$, $E$, $G$ stay
+  (German named once, uk-15), Gewinnschwelle / Gewinngrenze / Gewinnmaximum = поріг рентабельності / межа прибутковості / максимальний прибуток, Grenzkosten =
+  граничні витрати, Mengenrabatt = знижка за кількість, abschnittsweise = кусково задана, Übergangsstelle = точка стику, knickfrei = без зламу, Regression = регресія,
+  Bestimmtheitsmaß = коефіцієнт детермінації, inter- / extrapolieren = інтерполювати / екстраполювати; Zentralprojektion = центральне проєктування, Fluchtpunkt = точка
+  сходу, Bildebene = площина зображення (zentralprojektion widget in vektoren.js uk-19).
+
+| German | Ukrainian |
+|---|---|
+| Drohne, Kran, Last | дрон, кран, вантаж |
+| Flugbahn, Mindestabstand, nautische Meile | траєкторія польоту, мінімальна відстань, морська миля |
+| Fabrikhalle, Rohr | цех, труба |
+| Melkschemel, Dachfenster, Antenne | стільчик на трьох ніжках, мансардне вікно, антена |
+| Pultdach, Fahnenmast, Sonnensegel | односхилий дах, флагшток, тент від сонця |
+| Dachdecker, Zollstock | покрівельник, складаний метр |
+| Skisprungschanze, Schanzentisch | лижний трамплін, стіл відриву |
+| Skaterrampe, Stütze | рампа для скейтбордингу, опора |
+| Pavillon, Zeltdach, Zeltstoff | павільйон, шатровий дах, наметова тканина |
+| Dichtungsring, Ausschuss | ущільнювальне кільце, брак |
+| Sammellinse, Brennweite, Gegenstands- / Bildweite | збиральна лінза, фокусна відстань, відстань від предмета / до зображення |
+| Mietwagen, Grundgebühr (Taxi) | орендований автомобіль, плата за посадку |
+| Sonnenblume, Bakterienkultur | соняшник, колонія бактерій |
 
 ## uk-20 mathegy11-uk
 
