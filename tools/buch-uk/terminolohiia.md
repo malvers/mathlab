@@ -967,6 +967,10 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   Momentangeschwindigkeit = миттєва швидкість, Steigungsdreieck = трикутник нахилу, Knick = злам, grafisch ableiten = графічне диференціювання,
   Ableitungsfunktion = похідна функція, Normalparabel = парабола $y = x^2$; «f Strich» = «еф штрих»; Fluxionsrechnung = метод флюксій. Units in the
   placeholders too (км/год, м/с).
+- **Rules (lb2-3):** Potenz- / Faktor- / Summen- / Produktregel = правило для степеня (похідна степеня) / сталого множника / суми / добутку (похідна добутку),
+  Quotientenregel = правило для частки; ableiten = знаходити похідну, диференціювати; Exponent = показник (степеня); Bogenmaß = радіанна міра (RAD stays);
+  e-Funktion = функція eˣ, Eulersche Zahl = число Ейлера; Ableitungstrainer = тренажер диференціювання; $(kx + b)' = k$ for the German $(mx + n)' = m$;
+  sub-items а) б) в) г) д) (no ґ, as uk-21).
 
 ## uk-15 mathe13-uk
 
