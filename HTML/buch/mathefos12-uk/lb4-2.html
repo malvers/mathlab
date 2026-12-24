@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 12 · Розділ 4.2 · Показникові функції з основою e | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Число e, показникові рівняння, похідна складеної функції й добутку, зростання. Розділ 4.2 інтерактивного підручника Математика · Fachoberschule 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 4.2 · ТЕМАТИЧНИЙ БЛОК 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 4.2 · ТЕМАТИЧНИЙ БЛОК 4 · КВІТЕНЬ</p>
+            <h1>Показникові функції з основою e</h1>
+            <p class="b-hero-lead">Існує рівно одна показникова функція, яка є власною похідною: $\mathrm{e}^x$. Нею описують зростання й розпад, охолодження кави,
+                ліки в крові та вік археологічної знахідки. Ти познайомишся з <b>числом Ейлера e</b>, розв’язуватимеш показникові рівняння, знаходитимеш похідні за <b>правилами для складеної функції й добутку</b>
+                і повністю досліджуватимеш функції на зразок $x \cdot \mathrm{e}^{-x}$. Наприкінці весь математичний аналіз зібрано разом.</p>
+            <div class="b-chips"><span class="b-chip">13 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">КОНТРОЛЬНА 3</span><span class="b-chip">1 ЛАБОРАТОРІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["exp(x)","x+1"]' data-labels='["eˣ","дотична"]' data-lat="[1.55,-2.2]" data-x="-3,2.5" data-y="-1.5,6" data-pts="[[0,1]]" data-h="240" data-aria="Графік функції eˣ із дотичною з кутовим коефіцієнтом 1 у точці (0; 1)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>описувати число $\mathrm{e}$ і поведінку функції $\mathrm{e}^{ax + b}$, записувати асимптоти</li>
+                <li>розв’язувати <b>показникові рівняння</b> порівнянням показників і за допомогою логарифма</li>
+                <li>знаходити похідні функцій з $\mathrm{e}^x$ за <b>правилами для складеної функції й добутку</b> та досліджувати функції $p(x) \cdot \mathrm{e}^{ax + b}$</li>
+                <li>моделювати <b>зростання</b>, <b>розпад</b> і <b>насичення</b>, знаходити первісні й обчислювати площі</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="1" data-ph="Число"><p class="b-q-text">Чому дорівнює $2^0$?</p><div class="b-sol"><p>Будь-яке число в нульовому степені дорівнює 1.</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Розв’яжи рівняння $2^x = 8$.</p><div class="b-sol"><p>$8 = 2^3$</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="f′(0) ="><p class="b-q-text">$f(x) = (3x + 1)^2$: чому дорівнює $f'(0)$?</p><div class="b-sol"><p>$2(3x + 1) \cdot 3$ у точці 0</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Що стає більшим за дуже великих $x$?</p><div class="b-mc"><button>$x^{10}$</button><button>$2^x$</button><button>обидва однаково</button></div><div class="b-sol"><p>Показникове зростання випереджає будь-який степінь.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ОСОБЛИВА ОСНОВА</div>
+            <div class="b-text"><p>Побудуйте на графічному калькуляторі графіки $y = 2^x$ і $y = 3^x$ та знайдіть для кожного кутовий коефіцієнт дотичної в точці $(0; 1)$.</p>
+                <ul><li>Один кутовий коефіцієнт менший за 1, другий — більший. Що з цього випливає?</li><li>Добором знайдіть основу, за якої кутовий коефіцієнт дорівнює рівно 1.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КАВА ОХОЛОДЖУЄТЬСЯ</div>
+            <div class="b-text"><p>Щоп’ять хвилин вимірюйте температуру чашки гарячої води в кімнаті.</p>
+                <ul><li>Обчисліть щоразу різницю з температурою в кімнаті. Що відбувається з цією різницею?</li><li>Чи стане вода колись холоднішою за кімнату?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЗРОСТАННЯ БЕЗ КІНЦЯ?</div>
+            <div class="b-text"><p>Колонія бактерій подвоюється кожні 20 хвилин.</p>
+                <ul><li>Скільки бактерій виникне з однієї-єдиної за 24 години?</li><li>Чому в природі так не може тривати довго? Що гальмує?</li></ul></div>
+            <a class="b-lab" data-lab="infektionssimulation" href="../../infektionssimulation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СИМУЛЯЦІЯ ІНФЕКЦІЇ</span><span class="b-lab-what">Показникове й обмежене зростання</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Число e і функції з eˣ" data-toc-k="1" data-toc-short="1 Число e">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Число e, функції з eˣ і показникові рівняння</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Кутовий коефіцієнт дотичної до графіка $a^x$ у точці $(0; 1)$ дорівнює $\lim\limits_{h \to 0} \tfrac{a^h - 1}{h}$: для $a = 2$ приблизно 0,693, для $a = 3$ приблизно 1,099.
+                Між ними лежить рівно одна основа з кутовим коефіцієнтом 1 — <b>число Ейлера</b> $\mathrm{e} = 2{,}71828\ldots$ Для нього всюди $(\mathrm{e}^x)' = \mathrm{e}^x$.</p></div></div>
+            <div class="b-text"><p><b>Експонента</b> $f(x) = \mathrm{e}^x$ (натуральна показникова функція) завжди додатна, завжди зростає й ліворуч притискається до осі $x$. Зсуви, розтяги й симетричні відображення
+                дають функції $a \cdot \mathrm{e}^{bx} + c$. Обернена до неї функція — <b>натуральний логарифм</b> $\ln$, за допомогою якого розв’язують показникові рівняння.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЕКСПОНЕНТА</div>
+                <div class="b-text">
+                    <p>$\mathrm{e} = \lim\limits_{n \to \infty} \left(1 + \tfrac1n\right)^n \approx 2{,}71828$ · $(\mathrm{e}^x)' = \mathrm{e}^x$ · $\mathrm{e}^x > 0$ для всіх $x$ · $\mathrm{e}^0 = 1$</p>
+                    <p>$f(x) = a \cdot \mathrm{e}^{bx} + c$: горизонтальна <b>асимптота</b> $y = c$ (для $b > 0$ ліворуч, для $b < 0$ праворуч), точка перетину з віссю $y$ — $a + c$</p>
+                    <p><b>Порівняння показників:</b> $\mathrm{e}^u = \mathrm{e}^v \iff u = v$ · <b>логарифм:</b> $\mathrm{e}^u = c \iff u = \ln c$ для $c > 0$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Розв’язків немає:</b> оскільки $\mathrm{e}^u$ завжди додатне, рівняння $\mathrm{e}^u = 0$ і $\mathrm{e}^u = -2$ не мають розв’язків.</p>
+            <p class="b-note"><b>На графічному калькуляторі:</b> $\mathrm{e}^x$ і $\ln$ зазвичай розташовані на одній клавіші. $\ln 1 = 0$, $\ln \mathrm{e} = 1$.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ЯКА ОСНОВА ДАЄ КУТОВИЙ КОЕФІЦІЄНТ 1?</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй основу $a$, доки дотична в точці $(0; 1)$ не матиме кутового коефіцієнта 1. Тоді штриховий графік $f'$ точно ляже на $f$. Угорі можна перемкнутися на функції $a \cdot \mathrm{e}^{bx} + c$.</p>
+        <div data-widget="efunktion"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ПОРІВНЯННЯ ПОКАЗНИКІВ</div>
+            <div class="b-text"><p>Розв’яжи рівняння $3\,\mathrm{e}^{2x - 1} - 3 = 0$.</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^{2x - 1} = 1 = \mathrm{e}^0$, отже, $2x - 1 = 0$.</p>
+                <p><span class="b-res">$x = 0{,}5$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ТОЧКИ ПЕРЕТИНУ З ОСЯМИ Й АСИМПТОТА</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = 2\,\mathrm{e}^{-x} - 4$: точки перетину з осями й асимптоти.</p></div>
+            <div class="b-sol"><p>$f(0) = 2 - 4 = -2$. Нуль: $\mathrm{e}^{-x} = 2$, $-x = \ln 2$, отже, $x = -\ln 2 \approx -0{,}69$.</p>
+                <p>При $x \to \infty$ маємо $\mathrm{e}^{-x} \to 0$: <span class="b-res">асимптота $y = -4$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи: а) $\mathrm{e}^{x - 2} = 1$ &nbsp; б) $\mathrm{e}^{3x} = \mathrm{e}^6$ &nbsp; в) $\mathrm{e}^{x^2} = \mathrm{e}^4$</p></div>
+            <div class="b-sol"><p>а) $x = 2$ &nbsp; б) $x = 2$ &nbsp; в) $x = \pm 2$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Опиши монотонність, асимптоту й множину значень: а) $\mathrm{e}^{2x}$ &nbsp; б) $\mathrm{e}^{-x} + 1$ &nbsp; в) $-\mathrm{e}^x$</p></div>
+            <div class="b-sol"><p>а) зростає, $y = 0$ ліворуч, $E(f) = (0;\ \infty)$ &nbsp; б) спадає, $y = 1$ праворуч, $E(f) = (1;\ \infty)$ &nbsp; в) спадає, $y = 0$ ліворуч, $E(f) = (-\infty;\ 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди точки перетину графіка $f(x) = \mathrm{e}^x - 2$ з осями координат.</p></div>
+            <div class="b-sol"><p>$(0; -1)$ і $(\ln 2; 0) \approx (0{,}69; 0)$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Розв’яжи рівняння $\mathrm{e}^{2x} - 3\,\mathrm{e}^x + 2 = 0$.</p></div>
+            <div class="b-hint"><p>Зроби заміну $z = \mathrm{e}^x$, тоді $\mathrm{e}^{2x} = z^2$.</p></div>
+            <div class="b-sol"><p>$z^2 - 3z + 2 = 0$: $z = 1$ або $z = 2$, отже, <span class="b-res">$x = 0$ або $x = \ln 2$</span>.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Де перетинаються графіки $f(x) = \mathrm{e}^{2x}$ і $g(x) = 2\,\mathrm{e}^x$?</p></div>
+            <div class="b-sol"><p>$\mathrm{e}^{2x} = 2\,\mathrm{e}^x$, ділимо на $\mathrm{e}^x$ (ніколи не дорівнює нулю): $\mathrm{e}^x = 2$, <span class="b-res">$S(\ln 2; 4)$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,5" data-ph="x ="><p class="b-q-text">Розв’яжи рівняння $3\,\mathrm{e}^{2x - 1} - 3 = 0$.</p><div class="b-sol"><p>$2x - 1 = 0$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="y ="><p class="b-q-text">Яка горизонтальна асимптота графіка $2\,\mathrm{e}^{-x} - 4$?</p><div class="b-sol"><p>$y = -4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Рівняння $\mathrm{e}^x = -2$ має …</p><div class="b-mc"><button>один розв’язок.</button><button>жодного розв’язку.</button><button>два розв’язки.</button></div><div class="b-sol"><p>$\mathrm{e}^x$ завжди додатне.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Похідні функцій з eˣ" data-toc-k="2" data-toc-short="2 Похідні">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Похідна за правилами для складеної функції й добутку</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Правило для складеної функції: $\left(\mathrm{e}^{3x}\right)' = \mathrm{e}^{3x} \cdot 3$ — зовнішня функція залишається, а похідна внутрішньої додається як множник.
+                Правило для добутку: $\left(x \cdot \mathrm{e}^{-x}\right)' = 1 \cdot \mathrm{e}^{-x} + x \cdot (-\mathrm{e}^{-x}) = (1 - x)\,\mathrm{e}^{-x}$. Після винесення за дужки одразу видно: похідна дорівнює нулю лише при $x = 1$.</p></div></div>
+            <div class="b-text"><p>Похідні функцій вигляду $p(x) \cdot \mathrm{e}^{ax + b}$, де $p$ — многочлен, знаходять за правилом для добутку й виносять множник з e за дужки.
+                Оскільки $\mathrm{e}^{ax + b}$ ніколи не дорівнює нулю, нулі, точки екстремуму й точки перегину визначає вираз у дужках перед ним.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПОХІДНІ ФУНКЦІЙ З Eˣ</div>
+                <div class="b-text">
+                    <p>$\left(\mathrm{e}^{ax + b}\right)' = a \cdot \mathrm{e}^{ax + b}$ (правило для складеної функції)</p>
+                    <p>$\left(p(x) \cdot \mathrm{e}^{ax + b}\right)' = \big(p'(x) + a \cdot p(x)\big) \cdot \mathrm{e}^{ax + b}$ (правило для добутку, після винесення за дужки)</p>
+                    <p>$p(x) \cdot \mathrm{e}^{ax + b} = 0 \iff p(x) = 0$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Завжди виноси за дужки:</b> $2x\,\mathrm{e}^x + x^2\,\mathrm{e}^x = (x^2 + 2x)\,\mathrm{e}^x$. Так залишається многочлен, помножений на множник, що ніколи не дорівнює нулю.</p>
+            <p class="b-note"><b>Перевірка:</b> нехай графічний калькулятор чисельно обчислить похідну в точці, а ти порівняй зі своїм виразом.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · A · E В СТЕПЕНІ BX ПЛЮС C</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй $a$, $b$ і $c$. Під графіком записано похідну, точки перетину з осями, асимптоту й монотонність. Коли функція зростає, а коли спадає?</p>
+        <div data-widget="efunktion" data-mode="graph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · СКЛАДЕНА ФУНКЦІЯ</div>
+            <div class="b-text"><p>Знайди похідну функції $f(x) = 5\,\mathrm{e}^{-0{,}2x}$ і обчисли $f'(0)$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 5 \cdot (-0{,}2)\,\mathrm{e}^{-0{,}2x} = -\mathrm{e}^{-0{,}2x}$</p>
+                <p><span class="b-res">$f'(0) = -1$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ДОБУТОК</div>
+            <div class="b-text"><p>Знайди похідну функції $f(x) = (x^2 - 1)\,\mathrm{e}^x$ і визнач, де дотична горизонтальна.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x\,\mathrm{e}^x + (x^2 - 1)\,\mathrm{e}^x = (x^2 + 2x - 1)\,\mathrm{e}^x$</p>
+                <p>$x^2 + 2x - 1 = 0$: <span class="b-res">$x = -1 \pm \sqrt2$</span>, тобто приблизно $0{,}41$ і $-2{,}41$.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди похідну: а) $\mathrm{e}^{4x}$ &nbsp; б) $3\,\mathrm{e}^{-x}$ &nbsp; в) $\mathrm{e}^{2x + 1} - x^2$</p></div>
+            <div class="b-sol"><p>а) $4\,\mathrm{e}^{4x}$ &nbsp; б) $-3\,\mathrm{e}^{-x}$ &nbsp; в) $2\,\mathrm{e}^{2x + 1} - 2x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Склади рівняння дотичних до графіка $f(x) = \mathrm{e}^x$ при $x_0 = 0$ і $x_0 = 1$. Що ти помічаєш щодо другої?</p></div>
+            <div class="b-sol"><p>$y = x + 1$ і $y = \mathrm{e}(x - 1) + \mathrm{e} = \mathrm{e}\,x$: друга проходить через початок координат.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди похідну й винеси спільний множник за дужки: а) $x\,\mathrm{e}^x$ &nbsp; б) $x^2\,\mathrm{e}^{-x}$</p></div>
+            <div class="b-sol"><p>а) $(x + 1)\,\mathrm{e}^x$ &nbsp; б) $(2x - x^2)\,\mathrm{e}^{-x}$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди $f'$ і $f''$ для $f(x) = x\,\mathrm{e}^{-x}$.</p></div>
+            <div class="b-sol"><p>$f'(x) = (1 - x)\,\mathrm{e}^{-x}$, $f''(x) = -\mathrm{e}^{-x} - (1 - x)\,\mathrm{e}^{-x} = (x - 2)\,\mathrm{e}^{-x}$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>а) За якого $a$ графік $\mathrm{e}^{ax}$ у точці 0 має кутовий коефіцієнт дотичної 3? &nbsp; б) У якій точці графік $\mathrm{e}^{2x}$ має кутовий коефіцієнт дотичної 4?</p></div>
+            <div class="b-sol"><p>а) $a \cdot \mathrm{e}^0 = a = 3$ &nbsp; б) $2\,\mathrm{e}^{2x} = 4$, $\mathrm{e}^{2x} = 2$, $x = \tfrac12 \ln 2 \approx 0{,}35$: <span class="b-res">$(0{,}35; 2)$</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="f′(0) ="><p class="b-q-text">$f(x) = \mathrm{e}^{4x}$: чому дорівнює $f'(0)$?</p><div class="b-sol"><p>$4\,\mathrm{e}^0$</p></div></div>
+        <div class="b-q" data-ans="-1" data-ph="f′(0) ="><p class="b-q-text">$f(x) = 5\,\mathrm{e}^{-0{,}2x}$: чому дорівнює $f'(0)$?</p><div class="b-sol"><p>$-\mathrm{e}^0$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="f′(0) ="><p class="b-q-text">$f(x) = x\,\mathrm{e}^{-x}$: чому дорівнює $f'(0)$?</p><div class="b-sol"><p>$(1 - 0)\,\mathrm{e}^0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Дослідження, зростання, площі" data-toc-k="3" data-toc-short="3 Застосування">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">5 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Досліджуємо графіки, моделюємо зростання, обчислюємо площі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Кава охолоджується за законом $T(t) = 20 + 70\,\mathrm{e}^{-0{,}1t}$ ($T$ у °C, $t$ у хвилинах). Вона починає з 90 °C і наближається до температури в кімнаті 20 °C — до асимптоти.
+                Пити її можна за 50 °C, тобто коли $70\,\mathrm{e}^{-0{,}1t} = 30$, отже, через $t = 10 \ln\tfrac73 \approx 8{,}5$ хвилини. На початку вона охолоджується на $T'(0) = -7$ °C за хвилину.</p></div></div>
+            <div class="b-text"><p>Показникові функції описують процеси, у яких величина за кожен крок часу змінюється в ту саму кількість разів: необмежене зростання, розпад і, якщо існує межа,
+                обмежене зростання. У функціях на зразок $x\,\mathrm{e}^{-x}$ зрештою завжди перемагає множник з e, а не многочлен.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЗАСТОСУВАННЯ Й ІНТЕГРАЛИ</div>
+                <div class="b-text">
+                    <p><b>Зростання й розпад:</b> $N(t) = N_0 \cdot \mathrm{e}^{kt}$, $k > 0$ — зростання, $k < 0$ — розпад · час подвоєння або період напіврозпаду $T = \dfrac{\ln 2}{|k|}$</p>
+                    <p><b>Обмежене зростання:</b> $S(t) = G - (G - S_0) \cdot \mathrm{e}^{-kt}$, де межа $G$ — асимптота</p>
+                    <p><b>Граничне поводження:</b> $x^n \cdot \mathrm{e}^{-x} \to 0$ при $x \to \infty$, експонента перемагає будь-який степінь.</p>
+                    <p><b>Первісна:</b> $\displaystyle\int \mathrm{e}^{ax + b}\,\mathrm{d}x = \frac1a\,\mathrm{e}^{ax + b} + C$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Без первісної:</b> для $x\,\mathrm{e}^{-x}$ ти не знаєш первісної безпосередньо. Дану первісну можна перевірити диференціюванням або обчислити інтеграл на графічному калькуляторі.</p>
+            <p class="b-note"><b>Контрольна робота 3</b> перевіряє тематичні блоки 3 і 4 у форматі іспиту. Сторінки повторення внизу допоможуть підготуватися.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">РИСУНОК · X, ПОМНОЖЕНЕ НА E В СТЕПЕНІ МІНУС X</div>
+        <p class="b-help" style="margin:0 0 12px">$f(x) = x\,\mathrm{e}^{-x}$ (жовтий) з точкою максимуму при $x = 1$ і точкою перегину при $x = 2$, а також $f'$ (блакитний). Праворуч $f$ притискається до осі $x$.</p>
+        <div data-widget="graph" data-fns='["x*exp(-x)","(1-x)*exp(-x)"]' data-labels='["f","f′"]' data-lat="[4.6,-0.6]" data-x="-1,7" data-y="-1.3,1.2" data-pts="[[1,0.3679],[2,0.2707],[0,0]]" data-h="260" data-aria="Графік функції x, помноженого на e в степені мінус x, з точкою максимуму, точкою перегину й похідною"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ПОВНЕ ДОСЛІДЖЕННЯ</div>
+            <div class="b-text"><p>Досліди функцію $f(x) = x\,\mathrm{e}^{-x}$.</p></div>
+            <div class="b-sol"><p>Нуль 0. При $x \to \infty$: $f(x) \to 0$, асимптота $y = 0$; при $x \to -\infty$: $f(x) \to -\infty$. $f'(x) = (1 - x)\,\mathrm{e}^{-x}$, $f''(x) = (x - 2)\,\mathrm{e}^{-x}$.</p>
+                <p><span class="b-res">$H\!\left(1; \tfrac{1}{\mathrm{e}}\right) \approx (1; 0{,}37)$, $W\!\left(2; \tfrac{2}{\mathrm{e}^2}\right) \approx (2; 0{,}27)$</span>, множина значень $\left(-\infty;\ \tfrac1{\mathrm{e}}\right]$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ПЛОЩА ПІД ГРАФІКОМ ЕКСПОНЕНТИ</div>
+            <div class="b-text"><p>Обчисли площу під графіком $f(x) = \mathrm{e}^{0{,}5x}$ на $[0;\ 2]$.</p></div>
+            <div class="b-sol"><p>Первісна $F(x) = 2\,\mathrm{e}^{0{,}5x}$.</p>
+                <p>$F(2) - F(0) = 2\mathrm{e} - 2$: <span class="b-res">$S \approx 3{,}44$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $\int \mathrm{e}^{3x}\,\mathrm{d}x$ &nbsp; б) $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>а) $\tfrac13\,\mathrm{e}^{3x} + C$ &nbsp; б) $\mathrm{e} - 1 \approx 1{,}72$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Колонія бактерій зростає за законом $N(t) = 500\,\mathrm{e}^{0{,}4t}$ ($t$ у годинах). Скільки бактерій буде через 5 годин? Який час подвоєння?</p></div>
+            <div class="b-sol"><p>$N(5) = 500\,\mathrm{e}^2 \approx 3695$. Час подвоєння $\tfrac{\ln 2}{0{,}4} \approx 1{,}73$ год, майже 1 год 44 хв.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Кава зі вступу: яка її температура через 10 хвилин? Як швидко вона тоді охолоджується?</p></div>
+            <div class="b-sol"><p>$T(10) = 20 + \tfrac{70}{\mathrm{e}} \approx 45{,}8$ °C, $T'(10) = -7\,\mathrm{e}^{-1} \approx -2{,}6$ °C за хвилину.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Доведи диференціюванням, що $F(x) = -(x + 1)\,\mathrm{e}^{-x}$ — первісна функції $x\,\mathrm{e}^{-x}$. Обчисли з її допомогою площу під графіком $f$ на $[0;\ 2]$.</p></div>
+            <div class="b-sol"><p>$F'(x) = -\mathrm{e}^{-x} + (x + 1)\,\mathrm{e}^{-x} = x\,\mathrm{e}^{-x}$ ✔. $F(2) - F(0) = -3\,\mathrm{e}^{-2} + 1 \approx 0{,}59$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Після прийому ліків їхня концентрація в крові становить $c(t) = 10t\,\mathrm{e}^{-0{,}5t}$ (у мг/л, $t$ у годинах). Коли вона найвища?
+            Коли вона найшвидше спадає і з якою швидкістю?</p></div>
+            <div class="b-sol"><p>$c'(t) = 10(1 - 0{,}5t)\,\mathrm{e}^{-0{,}5t}$: максимум при $t = 2$, $c(2) = \tfrac{20}{\mathrm{e}} \approx 7{,}36$ мг/л. $c''(t) = 10(0{,}25t - 1)\,\mathrm{e}^{-0{,}5t}$: точка перегину при $t = 4$,
+                <span class="b-res">$c'(4) \approx -1{,}35$ мг/л за годину</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,37" data-ph="y ="><p class="b-q-text">Яка координата $y$ точки максимуму функції $x\,\mathrm{e}^{-x}$ з точністю до сотих?</p><div class="b-sol"><p>$\tfrac1{\mathrm{e}} \approx 0{,}368$</p></div></div>
+        <div class="b-q" data-ans="1,72" data-tol="0.01" data-ph="Значення"><p class="b-q-text">Обчисли $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$ з точністю до сотих.</p><div class="b-sol"><p>$\mathrm{e} - 1$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="год"><p class="b-q-text">$c(t) = 10t\,\mathrm{e}^{-0{,}5t}$: через скільки годин концентрація найвища?</p><div class="b-sol"><p>$1 - 0{,}5t = 0$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span><span class="b-band-sub">ПІДСУМОК БЛОКУ 4 · ЗМІШАНІ ЗАДАЧІ З АНАЛІЗУ</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Розв’яжи рівняння $\mathrm{e}^{2x - 4} = 1$.</p></div>
+            <div class="b-sol"><p>$2x - 4 = 0$: $x = 2$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 2.4:</b> одна вершина прямокутника лежить у початку координат, дві сторони — на осях, а протилежна вершина — на графіку $y = \mathrm{e}^{-x}$, де $x > 0$. Коли його площа найбільша?</p></div>
+            <div class="b-sol"><p>$S(u) = u\,\mathrm{e}^{-u}$, $S'(u) = (1 - u)\,\mathrm{e}^{-u} = 0$: $u = 1$, $S = \tfrac1{\mathrm{e}} \approx 0{,}37$. Це саме приклад 5.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Порівняй $\mathrm{e}^x$ і $x^5$ для $x = 10$ і $x = 20$. Починаючи з якого $x$ значення $\mathrm{e}^x$ остаточно більше? Скористайся графічним калькулятором.</p></div>
+            <div class="b-sol"><p>При 10: $22\,026$ проти $100\,000$. При 20: приблизно $4{,}9 \cdot 10^8$ проти $3{,}2 \cdot 10^6$. Починаючи з $x \approx 12{,}7$, $\mathrm{e}^x$ назавжди попереду.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Соняшник росте за законом $h(t) = 300 - 290\,\mathrm{e}^{-0{,}05t}$ ($h$ у см, $t$ у днях). Яка його висота на початку і яка найбільша? Коли він досягне висоти 1,50 м і як швидко росте на початку?</p></div>
+            <div class="b-sol"><p>$h(0) = 10$ см, межа 300 см. $290\,\mathrm{e}^{-0{,}05t} = 150$: $t = 20 \ln\tfrac{290}{150} \approx 13{,}2$ дня. $h'(0) = 290 \cdot 0{,}05 = 14{,}5$ см за день.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: радіовуглець" data-toc-k="Е" data-toc-short="C-14">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">АРХЕОЛОГІЯ Й ХІМІЯ</span></div>
+    <h2>Який вік деревини? Радіовуглецевий метод</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>В атмосфері під дією космічного випромінювання постійно утворюється радіоактивний вуглець C-14. Рослини й тварини поглинають його, доки живуть. Після цього він розпадається, а новий уже не надходить:
+                $N(t) = N_0 \cdot \mathrm{e}^{-kt}$ з періодом напіврозпаду близько 5730 років, тобто $k = \tfrac{\ln 2}{5730} \approx 0{,}000121$ за рік.</p>
+            <p>Якщо шматок деревини містить лише чверть початкового C-14, минуло два періоди напіврозпаду: близько 11 460 років. Через 10 000 років залишається $\mathrm{e}^{-k \cdot 10\,000} \approx 29{,}8\,\%$.
+                За цей метод хімік Віллард Ф. Ліббі 1960 року отримав Нобелівську премію.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Нобелівська премія з хімії 1960 року — В. Ф. Ліббі «за метод використання вуглецю-14 для визначення віку …», nobelprize.org; період напіврозпаду 5730 ± 40 років: H. Godwin, Nature 195 (1962), с. 984.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ЧИСЛО E</h4><p>$\mathrm{e} \approx 2{,}718$ — основа, для якої $(\mathrm{e}^x)' = \mathrm{e}^x$</p></div>
+        <div><p>Дотична в точці $(0; 1)$: $y = x + 1$</p></div></div>
+    <div class="b-rueck"><div><h4>РІВНЯННЯ</h4><p>Порівняння показників або логарифм, пам’ятай, що $\mathrm{e}^u > 0$</p></div>
+        <div><p>$3\,\mathrm{e}^{2x - 1} = 3$: $x = 0{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>ПОХІДНІ</h4><p>$(\mathrm{e}^{ax + b})' = a\,\mathrm{e}^{ax + b}$, добутки — за правилом для добутку, потім винести за дужки</p></div>
+        <div><p>$(x\,\mathrm{e}^{-x})' = (1 - x)\,\mathrm{e}^{-x}$</p></div></div>
+    <div class="b-rueck"><div><h4>МОДЕЛІ</h4><p>$N_0\,\mathrm{e}^{kt}$ для зростання й розпаду, $G - (G - S_0)\,\mathrm{e}^{-kt}$ для обмеженого зростання</p></div>
+        <div><p>Кава: $20 + 70\,\mathrm{e}^{-0{,}1t}$</p></div></div>
+    <div class="b-rueck"><div><h4>ІНТЕГРАЛ</h4><p>$\int \mathrm{e}^{ax + b}\,\mathrm{d}x = \tfrac1a\,\mathrm{e}^{ax + b} + C$</p></div>
+        <div><p>$\int_0^2 \mathrm{e}^{0{,}5x}\,\mathrm{d}x = 2\mathrm{e} - 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Розв’яжи рівняння $\mathrm{e}^{x - 2} = 1$.</p><div class="b-sol"><p>$x - 2 = 0$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="f′(0) ="><p class="b-q-text">$f(x) = \mathrm{e}^{4x}$: чому дорівнює $f'(0)$?</p><div class="b-sol"><p>$4$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Яку асимптоту має графік $\mathrm{e}^{-x} + 1$?</p><div class="b-mc"><button>$y = 0$</button><button>$y = 1$</button><button>$x = 1$</button></div><div class="b-sol"><p>При $x \to \infty$ маємо $\mathrm{e}^{-x} \to 0$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="8,47" data-tol="0.01" data-ph="хв"><p class="b-q-text">Кава $T(t) = 20 + 70\,\mathrm{e}^{-0{,}1t}$: через скільки хвилин її температура буде 50 °C, з точністю до сотих?</p><div class="b-sol"><p>$10 \ln\tfrac73$</p></div></div>
+            <div class="b-q" data-ans="29,8" data-tol="0.1" data-ph="%"><p class="b-q-text">Скільки відсотків C-14 залишиться через 10 000 років (період напіврозпаду 5730 років), з точністю до десятих?</p><div class="b-sol"><p>$0{,}5^{10\,000/5730} \approx 0{,}298$</p></div></div>
+            <div class="b-q" data-ans="7,36" data-tol="0.01" data-ph="мг/л"><p class="b-q-text">Найвища концентрація $c(t) = 10t\,\mathrm{e}^{-0{,}5t}$ з точністю до сотих?</p><div class="b-sol"><p>$c(2) = \tfrac{20}{\mathrm{e}}$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-e-funktion1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЕКСПОНЕНТА I</span><span class="b-lab-what">Поведінка, асимптота, показникові рівняння</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-e-funktion2.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЕКСПОНЕНТА II</span><span class="b-lab-what">Похідна складеної функції й добутку, зростання</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-e-funktion3.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЕКСПОНЕНТА III</span><span class="b-lab-what">Екстремуми, точки перегину, площі</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-analysis-wiederholung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПОВТОРЕННЯ АНАЛІЗУ</span><span class="b-lab-what">Змішані завдання у форматі іспиту</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-ka3.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОНТРОЛЬНА РОБОТА 3</span><span class="b-lab-what">Пробний іспит із тематичних блоків 3 і 4</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 12 клас · тематичний блок 4 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-uk/integral.js"></script>
+</body>
+</html>
