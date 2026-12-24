@@ -1584,4 +1584,64 @@ section 4; the German text of this book occurs nowhere else, so everything is ne
 
 ## uk-24b pruefung-uk
 
-(terms of the BLF and Vergleichsarbeit half, round 5, 24.12.2026)
+Book uk-24b (Prüfungstraining, half B: BLF blf-* and Vergleichsarbeit va-*, kapitel 18–35, 24.12.2026, Marchenko). Keeps the exam
+words of brief round 5 and every decision of uk-1 … uk-13 and uk-20 … uk-23 (terms of GY 9/10 and BGY 11). What this half added:
+
+- **The exams, named once:** BLF (Besondere Leistungsfeststellung, «особлива перевірка досягнень») in blf-ueberblick — written test of
+  all 10th-class pupils of the Saxon Gymnasium, its mark counts double a Klassenarbeit (= контрольна робота); Vergleichsarbeit
+  («порівняльна робота») in va-ueberblick — 11 клас of the Berufliches Gymnasium, marked like a Klassenarbeit. MMS (mobiles
+  Mathematiksystem) = дозволений графічний калькулятор / CAS, Formelsammlung = довідник формул (German word named once), BE = бали
+  (Bewertungseinheiten named once in blf-ueberblick, chips «45 БАЛІВ»), AFB = рівень вимог (Anforderungsbereich, AFB I/II/III named
+  once in blf-ueberblick and va-ueberblick; band subs «AFB I · ВІДТВОРЕННЯ», «AFB II · ЗВ’ЯЗКИ», «AFB III · ОЦІНЮВАННЯ»); the German
+  marks 1–6 explained once (1 найкраща, 4 «ausreichend» = ще позитивна).
+- **Chapter skeleton:** Auftakt = Вступ (В), Werkzeugkasten = Інструменти (**І**, short «Інструменти»), Aufgabe 1–3 = Завдання 1–3,
+  Rückblick = Огляд (О), «Die Idee und die Falle» = «ІДЕЯ І ПАСТКА», Falle = пастка, Test = Тест (Т), Runde = раунд; «Das wird geprüft»
+  = «ЩО ПЕРЕВІРЯЮТЬ», «Check-in: Das brauchst du» = «ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТОБІ ЗНАДОБИТЬСЯ», «Zum Wiederholen» = «ДЛЯ ПОВТОРЕННЯ»
+  (links to the -uk editions of GY 9, GY 10, BGY 11), Satz 1/2 of Teil A = комплект 1/2, Generalprobe = генеральна репетиція.
+- **Register:** the exam task statements (German «Sie») in the ЗНО/НМТ form «Обчисліть, Укажіть, Обґрунтуйте» (ви); hero, Merke,
+  solutions and Rückblick address the pupil with «ти», as the rest of the edition.
+- **Operators:** at their first use in a chapter the German operator follows the Ukrainian verb in «…»: angeben = укажіть, berechnen =
+  обчисліть, bestimmen = визначте, ermitteln = знайдіть, begründen = обґрунтуйте, zeigen = покажіть, nachweisen = доведіть, prüfen =
+  перевірте, untersuchen = дослідіть, beurteilen = оцініть, deuten = поясніть (зміст), erläutern = поясніть, beschreiben = опишіть,
+  skizzieren = побудуйте ескіз, umstellen = виразіть (з формули), notieren = запишіть.
+- **Multiple choice:** options stay (A)–(E) in Latin letters as on the German exam sheet (said once in blf-teila and va-teila);
+  «Ankreuzaufgabe» = завдання з вибором відповіді; the labels A1–A6 of the Vergleichsarbeit kept.
+- **Sub-items:** referred to as а) б) в) г) in the text (the engine still numbers data-abc parts 1a, 1b … in Latin, see report).
+- **Notation:** lines keep $y = mx + n$ (the gerade widget writes m, n; $y = kx + b$ named once), Anstieg / Steigung (of a line) =
+  кутовий коефіцієнт, Steigung of a ramp = ухил (у відсотках), Neigungswinkel = кут нахилу; vertex form $a(x - d)^2 + e$ with $S(d; e)$
+  (parabel widget; $a(x - m)^2 + n$ named once); $W_f$ → $E(f)$ as intervals ($E(f) = [-4;\,+\infty)$, $D(h) = (-\infty;\,-3) \cup
+  (-3;\,+\infty)$), German $W_f$ named once; Polstelle = точка розриву; areas $S$, $S_\text{осн}$, $S_\text{біч}$ (German $A$, $G$, $M$
+  named once), sector $S$, arc $l$ (German $A$, $b$), circle length $C$, rhombus diagonals $d_1$, $d_2$ (German $e$, $f$); твірна $s$;
+  Grundwert / Prozentwert = ціле $G$ / частина $W$ (letters kept, German words named once); Lösungsmenge $L$ kept once with «Lösungsmenge».
+  $E(X)$, $V(X)$ → $M(X)$, $D(X)$, $\sigma(X)$ (German named once in blf-stochastik). Units Cyrillic in text and TeX (`\text{м}^3`,
+  `\text{л}`, гл); °C kept.
+- **Event letters:** Gewinn / Niete = В (виграшний квиток) / Н (квиток без виграшу), Frauenkirche / anderes Motiv = Ф / І, Engel /
+  Bergmann = А / Г (tree of va-simulation), Mensa / zufrieden = Х (регулярно харчується в їдальні) / В (вдоволений) — also in the SVG
+  figures; the unknowns $e$, $k$, $r$ (Erwachsene, Kinder, ermäßigt) kept with the German words named once. Names: Lena → Олена, Tom →
+  Тарас.
+- **Places:** Крібштайн (водосховище), Бастай, Лілієнштайн, фортеця Кенігштайн, Ельба, Герліц, Пільніц, Лейпцизький зоопарк, Моріцбург
+  (замковий ставок), Рудні гори (Erzgebirge), Штріцельмаркт, Фрауенкірхе.
+
+| German | Ukrainian |
+|---|---|
+| Besondere Leistungsfeststellung (BLF), Vergleichsarbeit | BLF («особлива перевірка досягнень»), Vergleichsarbeit («порівняльна робота») |
+| Klassenarbeit, Notenskala, ausreichend | контрольна робота, шкала оцінок, «достатньо» (4) |
+| Zeichengeräte, Wörterbuch, Aufgabenblatt | креслярське приладдя, словник, аркуш із завданнями |
+| Werkzeugkasten, Rückblick, Falle | інструменти, огляд, пастка |
+| Ankreuzaufgabe, Teilaufgabe | завдання з вибором відповіді, пункт |
+| Sachaufgabe, Sachzusammenhang | прикладна задача, умови задачі |
+| Näherungswert, exakter Wert | наближене значення, точне значення |
+| Steigung (Rampe), Neigungswinkel, Öffnungswinkel | ухил, кут нахилу, кут огляду / кут розхилу (конуса) |
+| Höhenwinkel, Peilung, Standlinie | кут піднесення, пеленгування, базис |
+| Brückenbogen, Fahrbahn, Stütze, Fußpunkt | арка мосту, проїжджа частина, опора, опорна точка |
+| Slipanlage, Rampe, Fahrmischer | сліп, пандус, автобетонозмішувач |
+| Gewächshaus, Stirnseite, Folie | теплиця, торцева стіна, плівка |
+| Eiswaffel, Eiskugel | вафельний ріжок, кулька морозива |
+| Losbude, Gewinnlos, Niete, Tombola | лотерейний кіоск, виграшний квиток, квиток без виграшу, благодійна лотерея |
+| Vierfeldertafel, Bezugsgruppe | таблиця 2 × 2, група відліку |
+| Raddampfer, Fahrgast, Einnahmen | колісний пароплав, пасажир, виручка |
+| Futtersorte, Eiweiß, Ballaststoffe | вид корму, білок, харчові волокна |
+| Fahrradverleih, Lastenrad, Stellplatz | прокат велосипедів, вантажний велосипед, паркомісце |
+| Weihnachtspyramide, Schwibbogen, Bergmann | різдвяна піраміда, швібоген (свічкова арка), гірник |
+| Halbwertszeit, Wirkstoff, Wirkgrenze | період напіврозпаду, діюча речовина, межа дії |
+| Sichtweite | дальність огляду |
