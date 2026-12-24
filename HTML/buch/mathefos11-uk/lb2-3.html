@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 11 · Розділ 2.3 · Комбінаторика, модель урни та схема Бернуллі | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Правило добутку, перестановки, розміщення, комбінації, формула Бернуллі. Розділ 2.3 інтерактивного підручника Математика · Fachoberschule 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.3 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.3 · ТЕМАТИЧНИЙ БЛОК 2 · КВІТЕНЬ</p>
+            <h1>Комбінаторика, модель урни та схема Бернуллі</h1>
+            <p class="b-hero-lead">Майже 14 мільйонів варіантів у лото, тисяча кодів на велосипедному замку, 336 можливих п’єдесталів для восьми учасників забігу:
+                в експериментах Лапласа треба лічити, і робити це вдало. Ти вивчиш <b>правило добутку</b>, навчишся розрізняти <b>перестановки</b>, <b>розміщення</b>
+                й <b>комбінації</b>, зводити задачі до <b>моделі урни</b> й обчислювати за <b>формулою Бернуллі</b>.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">4 ПУНКТИ</span><span class="b-chip">КАЛЬКУЛЯТОР: nPr, nCr, binompdf</span><span class="b-chip">ПІДСУМОК БЛОКУ 2</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="10" data-p="0.3" data-lo="3" data-hi="3" data-step="1"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>знаходити кількості за <b>правилом добутку</b>, лічити <b>перестановки</b> без повторень і з повтореннями</li>
+                <li>розрізняти <b>розміщення</b> й <b>комбінації</b> та користуватися <b>біноміальними коефіцієнтами</b></li>
+                <li>зводити реальні задачі до однієї з чотирьох <b>моделей урни</b></li>
+                <li>розпізнавати <b>схеми Бернуллі</b> й обчислювати ймовірності за формулою Бернуллі</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="24" data-ph="Число"><p class="b-q-text">Обчисли $4 \cdot 3 \cdot 2 \cdot 1$.</p><div class="b-sol"><p>$24$</p></div></div>
+            <div class="b-q" data-ans="3/8" data-ph="Дріб"><p class="b-q-text">Монету підкидають тричі: яка ймовірність рівно двох гербів?</p><div class="b-sol"><p>$\tfrac38$, із розділу 2.2</p></div></div>
+            <div class="b-q" data-ans="0,09" data-ph="Десятковий дріб"><p class="b-q-text">Обчисли $0{,}3^2$.</p><div class="b-sol"><p>$0{,}09$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">Виймання <b>з</b> поверненням означає …</p><div class="b-mc"><button>імовірності не змінюються</button><button>кульок стає менше</button><button>порядок не має значення</button></div><div class="b-sol"><p>Перед кожним вийманням урна знову повна.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ХТО ДЕ СИДИТЬ?</div>
+            <div class="b-text"><p>Четверо друзів ідуть у кіно й сідають в одному ряду.</p>
+                <ul><li>Скількома способами вони можуть сісти? Запишіть можливості систематично.</li><li>А скільки їх було б для п’яти, для десяти друзів?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">П’ЄДЕСТАЛ ЧИ ФІНАЛ?</div>
+            <div class="b-text"><p>Стартують вісім бігунок. а) Розігрують золото, срібло й бронзу. б) Три найшвидші виходять у фінал.</p>
+                <ul><li>Чи однакова кількість можливостей в а) і б)? У якому запитанні їх більше і в скільки разів?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ВГАДУВАННЯ В ТЕСТІ</div>
+            <div class="b-text"><p>Тест має 5 запитань, у кожному 4 варіанти відповіді, правильний один. Хтось ставить позначки зовсім навмання.</p>
+                <ul><li>Яка ймовірність рівно 2 правильних відповідей? Скільки шляхів відповідає цій події?</li></ul></div>
+            <span class="b-pair">→ Пункт 4</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Правило добутку й перестановки" data-toc-k="1" data-toc-short="1 Лічба">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Правило добутку й перестановки</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Їдальня пропонує 3 закуски, 4 основні страви й 2 десерти. До кожної закуски можна взяти 4 основні страви, до кожного такого поєднання — 2 десерти:
+                $3 \cdot 4 \cdot 2 = 24$ різні меню. Щоб їх порахувати, не треба їх виписувати.</p></div></div>
+            <div class="b-text"><p>Той самий принцип ховається в дереві: кількість шляхів дорівнює добутку кількостей розгалужень. У кінотеатрі з дослідження для першого місця є 4 можливості,
+                для другого — ще 3, для третього — 2, для останнього — 1: $4 \cdot 3 \cdot 2 \cdot 1 = 24$ способи сісти.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПРАВИЛО ДОБУТКУ Й ПЕРЕСТАНОВКИ</div>
+                <div class="b-text">
+                    <p><b>Правило добутку</b> (нім. Zählprinzip): якщо процес має $k$ етапів з $n_1, n_2, \ldots, n_k$ можливостями, то загалом є $n_1 \cdot n_2 \cdot \ldots \cdot n_k$ можливостей.</p>
+                    <p><b>Перестановки:</b> $n$ різних об’єктів можна впорядкувати $P_n = n! = n \cdot (n - 1) \cdot \ldots \cdot 2 \cdot 1$ способами ($n!$ — <b>факторіал</b> числа $n$, $0! = 1$).</p>
+                    <p><b>Перестановки з повтореннями:</b> якщо серед $n$ об’єктів є $k_1$, $k_2$, … однакових, то впорядкувань є $\dfrac{n!}{k_1! \cdot k_2! \cdot \ldots}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Факторіали ростуть швидко:</b> $10! = 3\,628\,800$, а $70!$ уже більше за $10^{100}$.</p>
+            <p class="b-note"><b>Графічний калькулятор:</b> знак $!$ здебільшого стоїть у меню ймовірностей (PRB або PROB).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · УСІ ВПОРЯДКУВАННЯ</div>
+        <p class="b-help" style="margin:0 0 12px">4 кульки, виймають усі, порядок важливий, без повернення: це якраз перестановки. Змінюй $n$ і $k$ і стеж, як росте список.</p>
+        <div data-widget="urne" data-n="4" data-k="4" data-ord="1" data-rep="0"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · КОДИ</div>
+            <div class="b-text"><p>Код доступу складається з 2 латинських літер (26 можливостей) і 3 цифр після них. Скільки є кодів?</p></div>
+            <div class="b-sol"><p>П’ять етапів: $26 \cdot 26 \cdot 10 \cdot 10 \cdot 10 = 26^2 \cdot 10^3$.</p>
+                <p><span class="b-res">$676\,000$ кодів</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · АНАГРАМИ</div>
+            <div class="b-text"><p>Скільки різних «слів» можна скласти з літер слова АННА і слова АНАНАС?</p></div>
+            <div class="b-sol"><p>АННА: $\dfrac{4!}{2! \cdot 2!} = \dfrac{24}{4} = 6$ (двічі А, двічі Н).</p>
+                <p>АНАНАС: $\dfrac{6!}{3! \cdot 2!} = \dfrac{720}{12} = $ <span class="b-res">$60$</span> (тричі А, двічі Н).</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Скільки є чотирицифрових PIN-кодів із цифр від 0 до 9? А скільки, якщо перша цифра не може бути 0?</p></div>
+            <div class="b-sol"><p>$10^4 = 10\,000$ · $9 \cdot 10^3 = 9000$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $5!$ &nbsp; б) $7!$ &nbsp; в) $\dfrac{10!}{8!}$</p></div>
+            <div class="b-sol"><p>а) $120$ &nbsp; б) $5040$ &nbsp; в) $10 \cdot 9 = 90$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Шестеро людей сідають на шість стільців в одному ряду. Скільки є способів сісти? А скільки, якщо двоє певних людей хочуть сидіти поруч?</p></div>
+            <div class="b-hint"><p>Об’єднай цих двох в один блок. Усередині блоку є два порядки.</p></div>
+            <div class="b-sol"><p>$6! = 720$ · блок і ще 4 особи: $5! \cdot 2 = 240$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Скільки є впорядкувань літер слова MISSISSIPPI (англійська назва річки Міссісіпі)?</p></div>
+            <div class="b-sol"><p>11 літер: чотири I, чотири S, дві P: $\dfrac{11!}{4! \cdot 4! \cdot 2!} = 34\,650$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Скільки є чотирицифрових чисел, усі цифри яких різні? Перша цифра не може бути 0.</p></div>
+            <div class="b-sol"><p>Для першої позиції 9 можливостей (від 1 до 9), потім 9, 8, 7: $9 \cdot 9 \cdot 8 \cdot 7 = 4536$</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="24" data-ph="Кількість"><p class="b-q-text">3 закуски, 4 основні страви, 2 десерти: скільки меню?</p><div class="b-sol"><p>$3 \cdot 4 \cdot 2$</p></div></div>
+        <div class="b-q" data-ans="720" data-ph="Кількість"><p class="b-q-text">Скількома способами можна посадити 6 осіб на 6 стільців?</p><div class="b-sol"><p>$6!$</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="Кількість"><p class="b-q-text">Скільки різних впорядкувань має слово АННА?</p><div class="b-sol"><p>$\tfrac{24}{4}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Розміщення й комбінації" data-toc-k="2" data-toc-short="2 Вибір">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Розміщення й комбінації</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Золото, срібло, бронза для восьми бігунок: $8 \cdot 7 \cdot 6 = 336$ можливостей. А для фіналу важить лише, <b>хто</b> туди потрапив, а не в якому порядку.
+                Кожну трійку на п’єдесталі пораховано $3! = 6$ разів. Отже, можливих фіналів $\tfrac{336}{6} = 56$.</p></div></div>
+            <div class="b-text"><p>Вирішальне запитання для кожного вибору: <b>чи важливий порядок?</b> Якщо так, ідеться про розміщення, якщо ні — про комбінацію.
+                Кількість комбінацій має окрему назву — біноміальний коефіцієнт.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИБІР $k$ ІЗ $n$</div>
+                <div class="b-text">
+                    <p><b>Розміщення</b> (порядок важливий) без повторень: $A_n^k = \dfrac{n!}{(n - k)!} = n \cdot (n - 1) \cdot \ldots \cdot (n - k + 1)$ · з повтореннями: $n^k$</p>
+                    <p><b>Комбінації</b> (порядок не важливий) без повторень: $C_n^k = \dfrac{n!}{k! \cdot (n - k)!}$ (у німецьких підручниках $\binom{n}{k}$, читають «$n$ über $k$»)</p>
+                    <p>$C_n^0 = C_n^n = 1$ · $C_n^k = C_n^{n - k}$ · $C_n^k = C_{n - 1}^{k - 1} + C_{n - 1}^k$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Графічний калькулятор:</b> розміщення без повторень — nPr, комбінації — nCr. $8$ nPr $3 = 336$, $8$ nCr $3 = 56$.</p>
+            <p class="b-note"><b>Практичне правило:</b> ролі, місця, коди → порядок важливий. Групи, команди, числа в лото → порядок не важливий.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ТРИКУТНИК ПАСКАЛЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Кожне число — сума двох чисел над ним. Торкнися числа або скористайся повзунками: це біноміальний коефіцієнт $C_n^k$.</p>
+        <div data-widget="pascal"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЛОТО «6 ІЗ 49»</div>
+            <div class="b-text"><p>Скільки є варіантів у лото «6 із 49»? Яка ймовірність угадати шість чисел одним варіантом?</p></div>
+            <div class="b-sol"><p>Порядок не важливий, жодне число не повторюється: $C_{49}^6 = 13\,983\,816$.</p>
+                <p>$P(\text{6 угаданих}) = $ <span class="b-res">$\tfrac{1}{13\,983\,816}$</span>, без «суперчисла».</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · КОМАНДА ЧИ ПРАВЛІННЯ?</div>
+            <div class="b-text"><p>Із 12 осіб вибирають а) команду з 3 осіб, б) голову, заступника й скарбника. Скільки можливостей у кожному випадку?</p></div>
+            <div class="b-sol"><p>а) Комбінації: $C_{12}^3 = 220$.</p>
+                <p>б) Розміщення: $12 \cdot 11 \cdot 10 = $ <span class="b-res">$1320$</span>, тобто в $3! = 6$ разів більше.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли: а) $C_5^2$ &nbsp; б) $C_6^3$ &nbsp; в) $C_{10}^1$ &nbsp; г) $C_{10}^{10}$</p></div>
+            <div class="b-sol"><p>а) $10$ &nbsp; б) $20$ &nbsp; в) $10$ &nbsp; г) $1$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи важливий порядок? а) тираж лото &nbsp; б) PIN-код &nbsp; в) місця з 1-го по 3-тє в турнірній таблиці &nbsp; г) 4 начинки для піци з 10</p></div>
+            <div class="b-sol"><p>а) ні &nbsp; б) так &nbsp; в) так &nbsp; г) ні</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Десятеро людей вітаються, потискаючи одне одному руки. Скільки буде рукостискань?</p></div>
+            <div class="b-sol"><p>Кожне рукостискання — пара, порядок не важливий: $C_{10}^2 = 45$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>У класі 7 дівчат і 5 хлопців. До комісії мають увійти 2 дівчини й 2 хлопці. Скільки є можливостей?</p></div>
+            <div class="b-sol"><p>Правило добутку: $C_7^2 \cdot C_5^2 = 21 \cdot 10 = 210$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Покажи на прикладі $n = 8$, $k = 3$, що $C_n^k = C_n^{n - k}$, і поясни це правило словами.</p></div>
+            <div class="b-sol"><p>$C_8^3 = C_8^5 = 56$. Хто вибирає 3 з 8, той водночас визначає, які 5 не вибрано.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="336" data-ph="Кількість"><p class="b-q-text">Скільки є варіантів п’єдесталу (золото, срібло, бронза) для 8 учасників?</p><div class="b-sol"><p>$8 \cdot 7 \cdot 6$</p></div></div>
+        <div class="b-q" data-ans="45" data-ph="Кількість"><p class="b-q-text">Скільки рукостискань буде між 10 людьми?</p><div class="b-sol"><p>$C_{10}^2$</p></div></div>
+        <div class="b-q" data-ans="13983816" data-ph="Кількість"><p class="b-q-text">Скільки є варіантів у лото «6 із 49»?</p><div class="b-sol"><p>$C_{49}^6$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Модель урни" data-toc-k="3" data-toc-short="3 Урна">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Модель урни</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Лото — це наче виймання 6 кульок із 49 без повернення, порядок не важливий. Кодовий замок із 4 коліщатками — наче 4 виймання з 10 кульок
+                з поверненням, порядок важливий. Так дуже багато задач на лічбу перетворюються на запитання про урну.</p></div></div>
+            <div class="b-text"><p>Випадок визначають два запитання: чи важливий <b>порядок</b>? Чи кульку <b>повертають</b>, тобто чи можуть бути повторення?
+                Звідси чотири основні випадки.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ЧОТИРИ ОСНОВНІ ВИПАДКИ ($k$ ВИЙМАНЬ ІЗ $n$ КУЛЬОК)</div>
+                <div class="b-text">
+                    <div class="b-table-wrap"><table class="b-table" style="min-width:0">
+                        <tr><th></th><th>з поверненням</th><th>без повернення</th></tr>
+                        <tr><th>порядок важливий</th><td>$n^k$</td><td>$\dfrac{n!}{(n - k)!}$</td></tr>
+                        <tr><th>порядок не важливий</th><td>$C_{n + k - 1}^k$</td><td>$C_n^k$</td></tr>
+                    </table></div>
+                    <p style="margin-top:10px"><b>Виймання без повернення з двома видами кульок:</b> якщо з $N$ кульок $M$ червоні, то ймовірність того, що серед $n$ вийнятих рівно $r$ червоних, дорівнює
+                        $\dfrac{C_M^r \cdot C_{N - M}^{n - r}}{C_N^n}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Лаплас і лічба:</b> $P = \tfrac{\text{сприятливі}}{\text{можливі}}$, обидві кількості лічать за тією самою моделлю урни.</p>
+            <p class="b-note"><b>Рідкісний випадок</b> «порядок не важливий, з поверненням» описує, наприклад, кульки морозива кількох сортів.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · УРНА</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $n$, $k$, порядок і повернення. Ти бачиш основний випадок, формулу, приклад і, поки їх не надто багато, усі результати. «Вийняти один раз» позначає випадковий результат.</p>
+        <div data-widget="urne"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ТРИ ВГАДАНІ ЧИСЛА</div>
+            <div class="b-text"><p>Яка ймовірність угадати в лото «6 із 49» рівно три числа?</p></div>
+            <div class="b-sol"><p>3 із 6 виграшних чисел і 3 із 43 інших: $C_6^3 \cdot C_{43}^3 = 20 \cdot 12\,341 = 246\,820$ сприятливих варіантів.</p>
+                <p>$P = \tfrac{246\,820}{13\,983\,816} \approx$ <span class="b-res">$0{,}0177$</span>, тобто приблизно 1,8 %.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · ВИБІРКА З ПАРТІЇ</div>
+            <div class="b-text"><p>Партія містить 20 деталей, 3 з них браковані. Без повернення перевіряють 4 деталі. Яка ймовірність того, що серед них немає жодної бракованої?</p></div>
+            <div class="b-sol"><p>$P = \dfrac{C_{17}^4}{C_{20}^4} = \dfrac{2380}{4845} \approx 0{,}491$.</p>
+                <p>Отже, з імовірністю <span class="b-res">$\approx 0{,}509$</span> буде виявлено принаймні одну браковану деталь.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Який це основний випадок? а) кодовий замок із 4 коліщатками &nbsp; б) витягують 3 з 20 лотерейних квитків, усі виграші однакові &nbsp; в) способи посадити 5 осіб &nbsp; г) 3 кульки морозива з 8 сортів, сорти можуть повторюватися</p></div>
+            <div class="b-sol"><p>а) порядок важливий, з поверненням &nbsp; б) порядок не важливий, без повернення &nbsp; в) порядок важливий, без повернення, $k = n$ &nbsp; г) порядок не важливий, з поверненням</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли кількості до вправи 11.</p></div>
+            <div class="b-sol"><p>а) $10^4 = 10\,000$ &nbsp; б) $C_{20}^3 = 1140$ &nbsp; в) $5! = 120$ &nbsp; г) $C_{10}^3 = 120$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>З урни, у якій 5 червоних і 3 сині кульки, без повернення виймають 3 кульки. Яка ймовірність того, що серед них рівно 2 червоні?</p></div>
+            <div class="b-sol"><p>$\dfrac{C_5^2 \cdot C_3^1}{C_8^3} = \dfrac{10 \cdot 3}{56} = \dfrac{15}{28} \approx 0{,}536$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Яка ймовірність угадати в лото «6 із 49» рівно чотири числа?</p></div>
+            <div class="b-sol"><p>$\dfrac{C_6^4 \cdot C_{43}^2}{C_{49}^6} = \dfrac{15 \cdot 903}{13\,983\,816} \approx 0{,}00097$, тобто трохи менше від 0,1 %.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Перевір приклад 6 за допомогою дерева (шлях «чотири рази добра») і порівняй.</p></div>
+            <div class="b-sol"><p>$\tfrac{17}{20} \cdot \tfrac{16}{19} \cdot \tfrac{15}{18} \cdot \tfrac{14}{17} \approx 0{,}491$. Обидва шляхи дають той самий результат.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1140" data-ph="Кількість"><p class="b-q-text">Скількома способами можна витягнути 3 з 20 лотерейних квитків (порядок не важливий)?</p><div class="b-sol"><p>$C_{20}^3$</p></div></div>
+        <div class="b-q" data-ans="15/28" data-ph="Дріб"><p class="b-q-text">5 червоних, 3 сині кульки, 3 без повернення: яка ймовірність рівно 2 червоних?</p><div class="b-sol"><p>$\tfrac{30}{56}$</p></div></div>
+        <div class="b-q" data-ans="0,491" data-tol="0.001" data-ph="Десятковий дріб"><p class="b-q-text">20 деталей, 3 браковані, перевіряють 4: яка ймовірність того, що бракованих немає (з точністю до тисячних)?</p><div class="b-sol"><p>$\tfrac{2380}{4845}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le4" data-kind="le" data-toc="Схема Бернуллі" data-toc-k="4" data-toc-short="4 Бернуллі">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 4</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">4</span>Схема Бернуллі</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Якщо в тесті вгадувати, кожна відповідь правильна з імовірністю $p = 0{,}25$. Шлях із рівно 2 правильними й 3 неправильними відповідями має ймовірність $0{,}25^2 \cdot 0{,}75^3$.
+                Скільки таких шляхів? Вибираємо, які 2 з 5 запитань правильні: $C_5^2 = 10$. Отже, $P = 10 \cdot 0{,}25^2 \cdot 0{,}75^3 \approx 0{,}264$.</p></div></div>
+            <div class="b-text"><p>Таке обчислення працює щоразу, коли спроба має лише два наслідки і її повторюють незалежно з тією самою ймовірністю.
+                Воно таке важливе, що має власну назву.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ФОРМУЛА БЕРНУЛЛІ</div>
+                <div class="b-text">
+                    <p><b>Випробування Бернуллі</b> має рівно два наслідки: <b>успіх</b> з імовірністю $p$ і <b>невдачу</b> з імовірністю $1 - p$.</p>
+                    <p>Якщо його повторити $n$ разів <b>незалежно</b> і з тим самим $p$, отримаємо <b>схему Бернуллі</b> з $n$ випробувань (нім. Bernoulli-Kette der Länge $n$).</p>
+                    <p>Для кількості успіхів $X$: $$P(X = k) = C_n^k \cdot p^k \cdot (1 - p)^{n - k}$$</p>
+                    <p>$C_n^k$ — кількість шляхів із рівно $k$ успіхами. Для «принаймні одного успіху»: $P(X \geq 1) = 1 - (1 - p)^n$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Графічний калькулятор:</b> $P(X = k)$ — binompdf$(n, p, k)$, $P(X \leq k)$ — binomcdf$(n, p, k)$. Залежно від моделі назви можуть трохи відрізнятися.</p>
+            <p class="b-note"><b>Не схема Бернуллі:</b> виймання без повернення з невеликої урни, бо тоді $p$ змінюється від виймання до виймання.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДЕРЕВО СХЕМИ БЕРНУЛЛІ</div>
+        <p class="b-help" style="margin:0 0 12px">Усі шляхи з рівно $k$ успіхами світяться. Порахуй їх і порівняй із $C_n^k$.</p>
+        <div data-widget="bernoulli-baum"></div>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ПОГЛЯД УПЕРЕД · УСІ КІЛЬКОСТІ УСПІХІВ ОДНИМ ПОГЛЯДОМ</div>
+        <p class="b-help" style="margin:0 0 12px">Стовпчаста діаграма показує $P(X = k)$ для всіх $k$. Це біноміальний розподіл, і він ще повернеться в 12 класі.</p>
+        <div data-widget="binomial"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 7 · ВГАДУВАННЯ В ТЕСТІ</div>
+            <div class="b-text"><p>5 запитань, у кожному 4 варіанти відповіді, відповіді навмання. Яка ймовірність рівно 2 правильних?</p></div>
+            <div class="b-sol"><p>$n = 5$, $p = 0{,}25$, $k = 2$: $C_5^2 \cdot 0{,}25^2 \cdot 0{,}75^3 = 10 \cdot 0{,}0625 \cdot 0{,}421875$.</p>
+                <p><span class="b-res">$\approx 0{,}264$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 8 · ДВІ ШІСТКИ</div>
+            <div class="b-text"><p>Кубик підкидають 10 разів. Яка ймовірність рівно двох шісток?</p></div>
+            <div class="b-sol"><p>$C_{10}^2 \cdot \left(\tfrac16\right)^2 \cdot \left(\tfrac56\right)^8 = 45 \cdot \tfrac{1}{36} \cdot 0{,}2326\ldots$</p>
+                <p><span class="b-res">$\approx 0{,}291$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи маємо схему Бернуллі? Якщо так, запиши $n$ і $p$. а) монету підкидають 10 разів, успіх — герб &nbsp; б) з урни з 4 червоними й 2 синіми кульками без повернення виймають 3, успіх — червона &nbsp; в) 20 деталей із великої партії з 3 % браку, успіх — бракована</p></div>
+            <div class="b-sol"><p>а) так, $n = 10$, $p = 0{,}5$ &nbsp; б) ні, $p$ змінюється &nbsp; в) приблизно так, $n = 20$, $p = 0{,}03$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Монету підкидають 4 рази. Яка ймовірність рівно двох гербів?</p></div>
+            <div class="b-sol"><p>$C_4^2 \cdot 0{,}5^4 = \tfrac{6}{16} = 0{,}375$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Верстат дає 5 % браку. Перевіряють 10 деталей. Яка ймовірність того, що бракованих немає, що бракована рівно одна, що бракованих щонайменше дві?</p></div>
+            <div class="b-sol"><p>$0{,}95^{10} \approx 0{,}599$ · $10 \cdot 0{,}05 \cdot 0{,}95^9 \approx 0{,}315$ · $1 - 0{,}599 - 0{,}315 \approx 0{,}086$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Баскетболістка влучає з імовірністю 70 %. Яка ймовірність того, що за 5 кидків вона влучить рівно чотири рази?</p></div>
+            <div class="b-sol"><p>$C_5^4 \cdot 0{,}7^4 \cdot 0{,}3 \approx 0{,}360$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Яку найменшу кількість деталей треба перевірити з виробництва з 5 % браку, щоб з імовірністю понад 95 % серед них була принаймні одна бракована?</p></div>
+            <div class="b-sol"><p>$1 - 0{,}95^n > 0{,}95$, тобто $0{,}95^n < 0{,}05$. Таблиця калькулятора: $n = 58$ дає $0{,}949$, $n = 59$ дає $0{,}952$. <span class="b-res">Щонайменше 59 деталей.</span></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le4">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,375" data-ph="Десятковий дріб"><p class="b-q-text">Чотири підкидання монети: яка ймовірність рівно двох гербів?</p><div class="b-sol"><p>$\tfrac{6}{16}$</p></div></div>
+        <div class="b-q" data-ans="0,599" data-tol="0.001" data-ph="Десятковий дріб"><p class="b-q-text">5 % браку, 10 деталей: яка ймовірність того, що бракованих немає (з точністю до тисячних)?</p><div class="b-sol"><p>$0{,}95^{10}$</p></div></div>
+        <div class="b-q" data-ans="0,264" data-tol="0.001" data-ph="Десятковий дріб"><p class="b-q-text">5 запитань, по 4 варіанти, навмання: яка ймовірність рівно 2 правильних (з точністю до тисячних)?</p><div class="b-sol"><p>$\approx 0{,}264$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="21">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Обчисли $C_8^3$ і $\dfrac{8!}{5!}$. У скільки разів вони відрізняються і чому?</p></div>
+            <div class="b-sol"><p>$56$ і $336$. У $3! = 6$ разів: стільки порядків має кожна трійка.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 2.2:</b> колесо фортуни показує червоний з імовірністю $p = 0{,}2$, його крутять тричі. Обчисли $P(\text{рівно один раз червоний})$ за деревом і за формулою Бернуллі.</p></div>
+            <div class="b-sol"><p>Три шляхи по $0{,}2 \cdot 0{,}8^2 = 0{,}128$, разом $0{,}384$. Формула: $C_3^1 \cdot 0{,}2 \cdot 0{,}8^2 = 0{,}384$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Колесо фортуни з $P(\text{червоний}) = \tfrac13$ крутять 6 разів. Яка ймовірність того, що червоний випаде не більше одного разу?</p></div>
+            <div class="b-sol"><p>$\left(\tfrac23\right)^6 + 6 \cdot \tfrac13 \cdot \left(\tfrac23\right)^5 = \tfrac{64}{729} + \tfrac{192}{729} = \tfrac{256}{729} \approx 0{,}351$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Пароль має 8 символів: 26 малих і 26 великих латинських літер та 10 цифр. Комп’ютер перебирає 10 мільярдів паролів за секунду. Скільки часу йому потрібно щонайбільше?</p></div>
+            <div class="b-sol"><p>$62^8 \approx 2{,}18 \cdot 10^{14}$ паролів. $\tfrac{2{,}18 \cdot 10^{14}}{10^{10}} \approx 21\,800$ с, тобто трохи більше ніж 6 годин. Довші паролі допомагають надзвичайно: для 12 символів це були б тисячоліття.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: трикутник із багатьма назвами" data-toc-k="Е" data-toc-short="Трикутник">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ІСТОРІЯ</span></div>
+    <h2>Трикутник із багатьма назвами</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>У Європі числовий трикутник із віджета називають на честь Блеза Паскаля, який 1654 року написав про нього цілий трактат і застосував його до ймовірностей.
+                Але відомий він був набагато раніше: у Китаї його називають на честь Ян Хуея, а 1303 року Чжу Шицзє зобразив його у своїй книжці «Дорогоцінне дзеркало чотирьох елементів» — для степенів аж до восьмого.
+                Знали його й перські та індійські математики.</p>
+            <p>Рядки дають числа $C_n^k$, тобто кількість шляхів із $k$ успіхами в схемі Бернуллі. І вони ж ховаються у формулах скороченого множення (біном Ньютона):
+                $(a + b)^3 = 1a^3 + 3a^2b + 3ab^2 + 1b^3$ — це якраз третій рядок $1; 3; 3; 1$.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерела:</b> Блез Паскаль, «Traité du triangle arithmétique» («Трактат про арифметичний трикутник», написаний 1654, надрукований 1665). · Чжу Шицзє, «Сиюань юйцзянь» («Дорогоцінне дзеркало чотирьох елементів»), 1303.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ПРАВИЛО ДОБУТКУ</h4><p>Кількості можливостей на етапах перемножують.</p></div>
+        <div><p>Меню: $3 \cdot 4 \cdot 2 = 24$</p></div></div>
+    <div class="b-rueck"><div><h4>ПЕРЕСТАНОВКИ</h4><p>$n!$ впорядкувань; якщо є однакові об’єкти — поділити на їхні факторіали.</p></div>
+        <div><p>АНАНАС: $\tfrac{6!}{3! \cdot 2!} = 60$</p></div></div>
+    <div class="b-rueck"><div><h4>РОЗМІЩЕННЯ Й КОМБІНАЦІЇ</h4><p>Порядок важливий: $\tfrac{n!}{(n - k)!}$ або $n^k$. Порядок не важливий: $C_n^k$.</p></div>
+        <div><p>П’єдестал: 336 · фінал: 56</p></div></div>
+    <div class="b-rueck"><div><h4>МОДЕЛЬ УРНИ</h4><p>Порядок? Повернення? Чотири основні випадки. Два види без повернення: добуток біноміальних коефіцієнтів, поділений на $C_N^n$.</p></div>
+        <div><p>3 вгадані: $\tfrac{20 \cdot 12\,341}{13\,983\,816} \approx 0{,}018$</p></div></div>
+    <div class="b-rueck"><div><h4>БЕРНУЛЛІ</h4><p>$P(X = k) = C_n^k p^k (1 - p)^{n - k}$ · $P(X \geq 1) = 1 - (1 - p)^n$</p></div>
+        <div><p>Вгадування: $10 \cdot 0{,}25^2 \cdot 0{,}75^3 \approx 0{,}264$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="120" data-ph="Число"><p class="b-q-text">Обчисли $5!$.</p><div class="b-sol"><p>$120$</p></div></div>
+            <div class="b-q" data-ans="10" data-ph="Число"><p class="b-q-text">Обчисли $C_5^2$.</p><div class="b-sol"><p>$\tfrac{5 \cdot 4}{2}$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Лото «6 із 49» відповідає вийманню …</p><div class="b-mc"><button>порядок важливий, з поверненням</button><button>порядок не важливий, без повернення</button><button>порядок важливий, без повернення</button></div><div class="b-sol"><p>Жодне число не повторюється, порядок не важливий.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="0,0177" data-tol="0.0002" data-ph="Десятковий дріб"><p class="b-q-text">Яка ймовірність угадати в лото рівно три числа (з точністю до десятитисячних)?</p><div class="b-sol"><p>$\approx 0{,}0177$</p></div></div>
+            <div class="b-q" data-ans="59" data-ph="Деталі"><p class="b-q-text">5 % браку: скільки деталей треба перевірити, щоб з імовірністю понад 95 % серед них була принаймні одна бракована?</p><div class="b-sol"><p>59</p></div></div>
+            <div class="b-q" data-ans="0,360" data-tol="0.001" data-ph="Десятковий дріб"><p class="b-q-text">Влучність 70 %, 5 кидків: яка ймовірність рівно 4 влучань?</p><div class="b-sol"><p>$5 \cdot 0{,}7^4 \cdot 0{,}3$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos11-zaehlprinzip.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПРАВИЛО ДОБУТКУ</span><span class="b-lab-what">Перестановки, факторіал</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-kombination-variation.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">КОМБІНАЦІЇ Й РОЗМІЩЕННЯ</span><span class="b-lab-what">Біноміальний коефіцієнт, лото</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-urnenmodell.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МОДЕЛЬ УРНИ</span><span class="b-lab-what">Чотири основні випадки</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-bernoulli.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">СХЕМА БЕРНУЛЛІ</span><span class="b-lab-what">Формула Бернуллі</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-ka3.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ГОТУЄМОСЯ ДО КОНТРОЛЬНОЇ 3</span><span class="b-lab-what">Увесь тематичний блок 2</span></span></a>
+        <a class="b-lab" href="../../mathetestfos11-uebung-stochastik.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ТРЕНУВАННЯ: ІМОВІРНОСТІ</span><span class="b-lab-what">Змішані вправи</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 11 клас · тематичний блок 2 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+</body>
+</html>
