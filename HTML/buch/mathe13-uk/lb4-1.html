@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 · Розділ 4.1 · Генеральна сукупність і вибірка | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Оцінювання й перевірка, вибіркове середнє та вибіркова дисперсія. Розділ 4.1 інтерактивного підручника Математика · Berufliches Gymnasium 13: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 4.1 · ТЕМАТИЧНИЙ БЛОК 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 4.1 · ТЕМАТИЧНИЙ БЛОК 4 · ЛИСТОПАД</p>
+            <h1>Генеральна сукупність і вибірка</h1>
+            <p class="b-hero-lead">Ніхто не опитує всіх виборців, перш ніж дати прогноз. Ніхто не відкриває кожну упаковку, щоб перевірити її вагу. Беруть <b>вибірку</b>
+                й за нею роблять висновок про ціле. Наскільки добре це вдається, залежить від того, як вибірку взято і який вона має обсяг.
+                Тут починається <b>математична статистика</b>: оцінювання й перевірка гіпотез за допомогою ймовірностей.</p>
+            <div class="b-chips"><span class="b-chip">4 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">ВІД ВИБІРКИ ДО ЦІЛОГО</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="histo-hero" data-n="20" data-p="0.4" data-lo="6" data-hi="10"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>розрізняти <b>генеральну сукупність</b> і <b>вибірку</b> та перевіряти вибірки на репрезентативність</li>
+                <li>розрізняти на прикладах <b>задачі оцінювання</b> і <b>задачі перевірки</b></li>
+                <li>обчислювати <b>вибіркове середнє</b> і <b>вибіркову дисперсію</b></li>
+                <li>розуміти, наскільки сильно <b>коливаються</b> результати вибірок і як на це впливає обсяг</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="20" data-ph="μ ="><p class="b-q-text">$X$ має біноміальний розподіл з $n = 50$ і $p = 0{,}4$. Чому дорівнює $\mu$?</p><div class="b-sol"><p>$50 \cdot 0{,}4 = 20$</p></div></div>
+            <div class="b-q" data-ans="0,42" data-tol="0.0001" data-ph="Частка"><p class="b-q-text">420 з 1 000 опитаних погоджуються. Яка їхня частка у вигляді десяткового дробу?</p><div class="b-sol"><p>0,42</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Середнє значення"><p class="b-q-text">Середнє значення чисел 2, 3, 5, 6?</p><div class="b-sol"><p>$\tfrac{16}{4} = 4$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">ШКІЛЬНЕ ОПИТУВАННЯ</div>
+            <div class="b-text"><p>Ви хочете дізнатися, скільки учениць і учнів вашої школи приїжджають велосипедом.</p>
+                <ul><li>Чи досить опитати власний клас? Або всіх, хто вранці стоїть біля велопарковки?</li><li>Як би ви взяли хорошу вибірку?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ДЕСЯТЬ УПАКОВОК</div>
+            <div class="b-text"><p>Десять упаковок по 500 г важать 498, 502, 500, 497, 503, 501, 499, 500, 504, 496 г.</p>
+                <ul><li>Яка середня маса? Наскільки сильно розкидані значення?</li><li>Чи довіряли б ви фасувальній машині?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ОЦІНИТИ ЧИ ВИРІШИТИ?</div>
+            <div class="b-text"><p>а) Скільки відсотків виборців голосують за партію X? б) Чи не фальшивий гральний кубик? в) Чи діють нові ліки краще?</p>
+                <ul><li>Яке запитання вимагає числа, а яке — рішення «так» чи «ні»?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Генеральна сукупність, вибірка, оцінювання" data-toc-k="1" data-toc-short="1 Вибірка">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Генеральна сукупність, вибірка, оцінювання й перевірка</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Під час опитування 1 000 випадково вибраних виборців 420 відповідають, що голосуватимуть за партію X. Скільки це відсотків серед усього населення?</p></div></div>
+            <div class="b-text"><p>Найкраща оцінка — частка у вибірці $h = 0{,}42$. Але інша вибірка дала б дещо інший результат.
+                Наскільки сильно коливаються такі результати, можна обчислити. При $n = 1000$ типове відхилення становить $\sqrt{\tfrac{0{,}42 \cdot 0{,}58}{1000}} \approx 0{,}016$, тобто близько 1,6 відсоткового пункту.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОСНОВНІ ПОНЯТТЯ</div>
+                <div class="b-text">
+                    <p><b>Генеральна сукупність</b> — це множина всіх об’єктів, про які хочуть щось дізнатися. <b>Вибірка</b> — це частина цих об’єктів, її обсяг дорівнює $n$.</p>
+                    <p>Вибірка <b>репрезентативна</b>, якщо вона добре відображає генеральну сукупність. Найнадійніший спосіб — <b>випадковий</b> вибір, за якого кожен елемент має однакові шанси.</p>
+                    <p><b>Задача оцінювання:</b> за вибіркою знайти невідоме значення (наприклад, частку $p$). <b>Задача перевірки:</b> за вибіркою перевірити припущення про $p$ і ухвалити рішення.</p>
+                    <p>Частки у вибірках розкидані навколо $p$ із середнім квадратичним відхиленням $\sqrt{\tfrac{p(1-p)}{n}}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Зміщення:</b> хто опитує лише добровольців або лише в один і той самий час, не охоплює певних груп. Великий обсяг вибірки тут не допомагає.</p>
+            <p class="b-note"><b>Корінь із n:</b> учетверо більше опитаних удвічі зменшують розкид — так само, як для біноміального розподілу в 12 класі.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · БАГАТО ВИБІРОК З ОДНІЄЇ ГЕНЕРАЛЬНОЇ СУКУПНОСТІ</div>
+        <p class="b-help" style="margin:0 0 12px">Задай $p$ і $n$ та візьми багато вибірок. Кожна дає частку $h$. Поспостерігай, наскільки широкий розподіл значень $h$, а потім збільш $n$.</p>
+        <div data-widget="stichprobe"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ЧИ РЕПРЕЗЕНТАТИВНА?</div>
+            <div class="b-text"><p>Газета хоче дізнатися думку міста про нову велодоріжку й пропонує читачам проголосувати онлайн. 2 400 голосів, 70 % — проти. Чи можна на це покластися?</p></div>
+            <div class="b-sol"><p>Ні. Відповідають лише ті, хто читає цю газету й кого тема зачіпає, — часто саме ті, хто особливо невдоволений. Вибірка <b>не випадкова</b>, попри її розмір.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЯКИМ МАЄ БУТИ n?</div>
+            <div class="b-text"><p>Яке типове коливання частки у вибірці при $p = 0{,}5$ для $n = 100$ і для $n = 400$?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{100}} = 0{,}05$ і $\sqrt{\tfrac{0{,}25}{400}} = 0{,}025$. <span class="b-res">Учетверо більший обсяг — удвічі менший розкид.</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Назви генеральну сукупність і вибірку: а) на заводі щогодини вимірюють 20 гвинтів; б) перед виборами телефонують 1 200 виборцям.</p></div>
+            <div class="b-sol"><p>а) усі гвинти, що їх виробляє завод / 20 виміряних гвинтів &nbsp; б) усі виборці / 1 200 опитаних</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Це задача оцінювання чи перевірки? а) Чи чесний гральний кубик? б) Яка частка бракованих деталей? в) Чи допомагає нове добриво?</p></div>
+            <div class="b-sol"><p>а) перевірка &nbsp; б) оцінювання &nbsp; в) перевірка</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Під час опитування 1 000 осіб 42 % назвали партію X. Укажи проміжок, у якому справжня частка лежить з великою впевненістю (подвоєне середнє квадратичне відхилення).</p></div>
+            <div class="b-sol"><p>$0{,}42 \pm 2 \cdot 0{,}016 = [0{,}389;\, 0{,}451]$, тобто приблизно від 39 % до 45 %.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Скільки осіб треба опитати, щоб при $p = 0{,}5$ середнє квадратичне відхилення частки становило не більше ніж 1 відсотковий пункт?</p></div>
+            <div class="b-sol"><p>$\sqrt{\tfrac{0{,}25}{n}} \le 0{,}01 \Rightarrow n \ge 2500$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="0,05" data-tol="0.0001" data-ph="σ ="><p class="b-q-text">Типове коливання частки при $p = 0{,}5$ і $n = 100$?</p><div class="b-sol"><p>$0{,}05$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Онлайн-голосування з 10 000 учасниками …</p>
+            <div class="b-mc"><button>напевно репрезентативне, бо воно велике</button><button>здебільшого не репрезентативне, бо учасники вибирають себе самі</button><button>завжди точніше за випадкову вибірку</button></div>
+            <div class="b-sol"><p>Самовідбір спотворює результат, хоч яким великим був би обсяг.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Вибіркове середнє й дисперсія" data-toc-k="2" data-toc-short="2 Середнє">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">2 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Вибіркове середнє та вибіркова дисперсія</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Десять упаковок у середньому важать рівно 500 г. Але машина, яка по черзі фасує 480 г і 520 г, мала б те саме середнє. Як виміряти розкид?</p></div></div>
+            <div class="b-text"><p>Як і для випадкових величин у 12 класі: через квадрати відхилень від середнього. Для вибірок при цьому ділять на $n - 1$, а не на $n$,
+                бо саме середнє теж оцінено за даними.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВИБІРКОВІ ХАРАКТЕРИСТИКИ</div>
+                <div class="b-text">
+                    <p><b>Вибіркове середнє:</b> $\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$</p>
+                    <p><b>Вибіркова дисперсія:</b> $s^2 = \dfrac{1}{n - 1} \left((x_1 - \bar{x})^2 + \ldots + (x_n - \bar{x})^2\right)$ &nbsp; · &nbsp; <b>середнє квадратичне відхилення</b> $s = \sqrt{s^2}$</p>
+                    <p>$\bar{x}$ і $s$ оцінюють середнє $\mu$ і середнє квадратичне відхилення $\sigma$ генеральної сукупності.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Калькулятор:</b> багато калькуляторів показують обидва значення: $s_{n-1}$ (вибірка) і $\sigma_n$ (ділення на $n$). Для вибірок беруть $s_{n-1}$.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ДЕСЯТЬ УПАКОВОК</div>
+            <div class="b-text"><p>Обчисли $\bar{x}$ і $s$ для значень 498, 502, 500, 497, 503, 501, 499, 500, 504, 496 г.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ г. Відхилення $-2, 2, 0, -3, 3, 1, -1, 0, 4, -4$, сума квадратів 60.
+                $s^2 = \tfrac{60}{9} \approx 6{,}67$, <span class="b-res">$s \approx 2{,}58$ г</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ДВІ МАШИНИ</div>
+            <div class="b-text"><p>Машина Б фасує 480, 520, 490, 510, 500 г. Порівняй із прикладом 3.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 500$ г, сума квадратів $400 + 400 + 100 + 100 + 0 = 1000$, $s^2 = 250$, $s \approx 15{,}8$ г. Середнє однакове, але розкид у машини Б ушестеро більший.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли $\bar{x}$ і $s$ для результатів вимірювань 12, 15, 11, 14, 13.</p></div>
+            <div class="b-sol"><p>$\bar{x} = 13$, сума квадратів $1 + 4 + 4 + 1 + 0 = 10$, $s^2 = 2{,}5$, $s \approx 1{,}58$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Після 40 кидків грального кубика середня кількість очок дорівнювала 3,9. Чи незвично це для чесного кубика? (Для одного кидка $\sigma \approx 1{,}71$, для середнього з 40 кидків — $\tfrac{1{,}71}{\sqrt{40}}$.)</p></div>
+            <div class="b-sol"><p>Середнє квадратичне відхилення середнього $\approx 0{,}27$. $3{,}9$ більше за $3{,}5$ на $0{,}4$, тобто приблизно на 1,5 середнього квадратичного відхилення: помітно, але недостатньо незвично для підозри.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Чому в $s^2$ ділять на $n - 1$? Поміркуй на прикладі вибірки лише з одного значення.</p></div>
+            <div class="b-sol"><p>При $n = 1$ маємо $\bar{x} = x_1$, і кожне відхилення дорівнює 0. Якби ділили на $n$, дисперсія дорівнювала б 0, ніби розкиду немає. При $n - 1 = 0$ величина $s^2$ взагалі не визначена:
+                за одним-єдиним значенням про розкид нічого сказати не можна. Загалом $n - 1$ компенсує те, що $\bar{x}$ лежить ближче до даних, ніж справжнє $\mu$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="13" data-ph="x̄ ="><p class="b-q-text">Середнє значення чисел 12, 15, 11, 14, 13?</p><div class="b-sol"><p>13</p></div></div>
+        <div class="b-q" data-ans="2,5" data-tol="0.0001" data-ph="s² ="><p class="b-q-text">Вибіркова дисперсія значень 12, 15, 11, 14, 13?</p><div class="b-sol"><p>$\tfrac{10}{4} = 2{,}5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="8">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Школа хоче дізнатися, наскільки учні задоволені їдальнею. Опиши хороший і поганий спосіб узяти вибірку.</p></div>
+            <div class="b-sol"><p>Добре: вибрати учнів випадково зі списку школи, з усіх паралелей. Погано: опитати лише тих, хто обідає в їдальні; незадоволені, можливо, їдять деінде.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок із 12 класом:</b> частка шульг становить приблизно 10 %. Скільки шульг ти очікуєш у вибірці з 50 осіб і чому дорівнює $\sigma$? Яка ймовірність, що їх буде 10 або більше?</p></div>
+            <div class="b-sol"><p>$\mu = 5$, $\sigma = \sqrt{4{,}5} \approx 2{,}12$. $P(X \ge 10) \approx 0{,}025$: рідко, але можливо.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: найбільше опитування, яке схибило" data-toc-k="Е" data-toc-short="1936">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">РОЗМІР НЕ ЗАМІНЮЄ ВИПАДКОВОГО ВИБОРУ</span></div>
+    <h2>Вибори 1936 року</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Перед президентськими виборами в США 1936 року журнал Literary Digest розіслав близько десяти мільйонів анкет, і понад два мільйони повернулися. Прогноз журналу:
+                претендент Алф Лендон упевнено перемагає президента Франкліна Д. Рузвельта. Насправді Рузвельт переміг з великою перевагою.</p>
+            <p>Адреси брали, зокрема, з телефонних довідників і реєстрів автомобілів, а тоді це були переважно заможні люди. До того ж відповідали насамперед ті, хто був невдоволений урядом.
+                Молодий соціолог Джордж Геллап мав рацію з набагато меншою, але ретельніше дібраною вибіркою — і завдяки цьому прославився.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Peverill Squire: Why the 1936 Literary Digest Poll Failed. Public Opinion Quarterly 52 (1), 1988.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ГЕНЕРАЛЬНА СУКУПНІСТЬ І ВИБІРКА</h4><p>Вибирати випадково, щоб вибірка була репрезентативною.</p></div>
+        <div><p>Literary Digest, 1936: велика, але зміщена</p></div></div>
+    <div class="b-rueck"><div><h4>ОЦІНЮВАННЯ Й ПЕРЕВІРКА</h4><p>Оцінювання: число. Перевірка: рішення щодо припущення.</p></div>
+        <div><p>Прогноз виборів · чесний кубик?</p></div></div>
+    <div class="b-rueck"><div><h4>РОЗКИД ЧАСТКИ</h4><p>$\sqrt{\tfrac{p(1-p)}{n}}$; учетверо більше $n$ — удвічі менший розкид.</p></div>
+        <div><p>$n = 1000$, $p = 0{,}42$: 1,6 відсоткового пункту</p></div></div>
+    <div class="b-rueck"><div><h4>ХАРАКТЕРИСТИКИ</h4><p>$\bar{x}$ і $s^2 = \tfrac{1}{n-1} \sum (x_i - \bar{x})^2$</p></div>
+        <div><p>Упаковки: $\bar{x} = 500$ г, $s \approx 2{,}58$ г</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1</div>
+            <div class="b-q" data-ans="2500" data-ph="n ="><p class="b-q-text">Яким щонайменше має бути $n$ при $p = 0{,}5$, щоб розкид частки не перевищував 0,01?</p><div class="b-sol"><p>2500</p></div></div>
+            <div class="b-q" data-ans="500" data-ph="x̄ ="><p class="b-q-text">Середнє значення чисел 480, 520, 490, 510, 500?</p><div class="b-sol"><p>500</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2</div>
+            <div class="b-q" data-ans="250" data-ph="s² ="><p class="b-q-text">Вибіркова дисперсія значень 480, 520, 490, 510, 500?</p><div class="b-sol"><p>$\tfrac{1000}{4} = 250$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">«Чи краща нова методика навчання?» — це …</p>
+                <div class="b-mc"><button>задача перевірки</button><button>задача оцінювання</button><button>зовсім не статистична задача</button></div>
+                <div class="b-sol"><p>Перевіряють припущення.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас · тематичний блок 4 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-stochastik.js"></script>
+<script src="../../js/buch-uk/stochastik.js"></script>
+</body>
+</html>
