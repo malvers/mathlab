@@ -43,6 +43,9 @@ window.BuchUK && BuchUK.add('integral', {
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs integral/*)
         // book uk-15 mathe13-uk:
+        // the cover of the start page (BGY 13); an aria-label of an SVG only matches as a phrase (uk-8)
+        ['Titelbild: Glockenkurve über dem Histogramm eines Tests mit Ablehnungsbereich, eine Ebene im Raum mit Normalenvektor und Gerade',
+            'Обкладинка: дзвоноподібна крива над гістограмою критерію з критичною областю, площина в просторі з вектором нормалі та пряма'],
         // book uk-17 mathe13lk-uk:
         // book uk-19 mathefos12-uk:
         // book uk-21 mathegy12-uk:
