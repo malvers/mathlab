@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика FOS 12 · Розділ 1.2 · Прямі в просторі | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Параметричне рівняння, перевірка точки, сліди прямої, взаємне розміщення, кут між прямими. Розділ 1.2 інтерактивного підручника Математика · Fachoberschule 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · FACHOBERSCHULE 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 1.2 · ТЕМАТИЧНИЙ БЛОК 1 · ВЕРЕСЕНЬ</p>
+            <h1>Прямі в просторі</h1>
+            <p class="b-hero-lead">На карті диспетчерів дві траєкторії польоту перетинаються. Чи зіткнуться літаки? Не обов’язково: у просторі прямі можуть
+                бути <b>мимобіжними</b> й проходити одна повз одну. Ти навчишся задавати прямі <b>параметричним рівнянням</b>, перевіряти, чи лежить на прямій точка,
+                і з’ясовувати, як розміщені одна відносно одної дві прямі.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">СПРАВЖНЄ 3D</span><span class="b-chip">АВІАЦІЯ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.75*x","12-0.75*x"]' data-labels='["Рейс A","Рейс B"]' data-lat="[11,11]" data-x="-1,14" data-y="-1,13" data-pts="[[8,6]]" data-xl="x, км" data-yl="y, км" data-h="240" data-aria="Дві траєкторії польоту, які на карті перетинаються в точці (8; 6)"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>задавати пряму <b>через точку й напрямний вектор</b> та <b>через дві точки</b></li>
+                <li>за допомогою <b>перевірки точки</b> з’ясовувати, чи лежить точка на прямій, і знаходити <b>сліди прямої</b></li>
+                <li>визначати <b>взаємне розміщення</b> двох прямих: збігаються, паралельні, перетинаються чи мимобіжні</li>
+                <li>знаходити <b>точку перетину</b> й <b>кут між прямими</b></li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="3" data-ph="Число"><p class="b-q-text">Яка перша координата вектора $\vec{AB}$ для $A(1; 2; 3)$ і $B(4; 2; 1)$?</p><div class="b-sol"><p>$4 - 1 = 3$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Розв’яжи систему $x + y = 5$ і $x - y = 1$. Чому дорівнює $x$?</p><div class="b-sol"><p>Додамо рівняння: $2x = 6$</p></div></div>
+            <div class="b-q" data-ans="0" data-ph="Число"><p class="b-q-text">Обчисли $\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} \circ \begin{pmatrix} 2 \\ -1 \\ 5 \end{pmatrix}$.</p><div class="b-sol"><p>$2 - 2 + 0 = 0$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">Дві прямі на площині мають однаковий кутовий коефіцієнт, але різні точки перетину з віссю $y$. Вони …</p><div class="b-mc"><button>збігаються</button><button>паралельні</button><button>перетинаються</button></div><div class="b-sol"><p>Однаковий кутовий коефіцієнт і жодної спільної точки.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ЛАЗЕРНИЙ ПРОМІНЬ</div>
+            <div class="b-text"><p>Лазер стоїть у кутку цеху на висоті 1 м над підлогою й напрямлений так, що на кожен метр у напрямку осі $x$ промінь зміщується на пів метра праворуч і на чверть метра вгору.</p>
+                <ul><li>Опишіть положення світлової точки одним-єдиним числом, наприклад відстанню в напрямку осі $x$.</li><li>Де промінь влучить у стіну, що стоїть на 8 м далі попереду?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ЧИ ПЕРЕТИНАЮТЬСЯ ТРАЄКТОРІЇ?</div>
+            <div class="b-text"><p>На карті вгорі траєкторії рейсу A і рейсу B перетинаються в точці $(8; 6)$. Рейс A весь час летить на висоті 10 км, рейс B набирає висоту.</p>
+                <ul><li>Чи досить карти, щоб вирішити, чи виникне небезпека?</li><li>Які додаткові дані вам потрібні? Що має виконуватися, щоб траєкторії справді перетнулися в просторі?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">ОЛІВЦІ В ПРОСТОРІ</div>
+            <div class="b-text"><p>Візьміть два олівці й потримайте їх у повітрі.</p>
+                <ul><li>Знайдіть усі можливості, як дві прямі лінії можуть бути розміщені одна відносно одної в просторі.</li><li>Яких із них не буває на площині, на папері?</li></ul></div>
+            <a class="b-lab" data-lab="vektoren" href="../../vektoren.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВЕКТОРИ</span><span class="b-lab-what">Додавати стрілки й множити на число</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Рівняння прямої й перевірка точки" data-toc-k="1" data-toc-short="1 Рівняння">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Рівняння прямої й перевірка точки</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Лазер стоїть у точці $P(0; 0; 1)$, промінь іде в напрямку $\vec{u} = \begin{pmatrix} 1 \\ 0{,}5 \\ 0{,}25 \end{pmatrix}$.
+                Після $t$ кроків світлова точка перебуває в $X(t; 0{,}5t; 1 + 0{,}25t)$. Стіни $x = 8$ вона досягає при $t = 8$, у точці $(8; 4; 3)$.
+                Одне-єдине число $t$ — <b>параметр</b> — описує кожну точку променя.</p></div></div>
+            <div class="b-text"><p>Кожна пряма в просторі однозначно задається точкою й напрямком. Виходять з <b>опорної точки</b> й додають до неї будь-які добутки <b>напрямного вектора</b> на число.
+                Якщо відомі дві точки $A$ і $B$, то за опорну точку беруть $A$, а за напрямок — $\vec{AB}$.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ПАРАМЕТРИЧНЕ РІВНЯННЯ ПРЯМОЇ</div>
+                <div class="b-text">
+                    <p><b>Через точку й напрямний вектор:</b> $g\colon \vec{x} = \vec{p} + t \cdot \vec{u}$, $t \in \mathbb{R}$; $\vec{p}$ — опорний вектор, $\vec{u} \neq \vec{0}$ — напрямний вектор</p>
+                    <p><b>Через дві точки:</b> $g\colon \vec{x} = \vec{OA} + t \cdot \vec{AB}$. Відрізку $AB$ відповідають значення $0 \le t \le 1$.</p>
+                    <p><b>Перевірка точки:</b> підстав $Q$ і з кожного рядка знайди $t$. Однакове $t$ у всіх трьох рядках: $Q \in g$, інакше $Q \notin g$.</p>
+                    <p><b>Сліди прямої</b> — це точки її перетину з координатними площинами: для $S_{xy}$ беруть $z = 0$, для $S_{xz}$ — $y = 0$, для $S_{yz}$ — $x = 0$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Багато рівнянь, одна пряма:</b> за опорну точку годиться будь-яка точка прямої, а за напрямок — будь-який добуток $r \cdot \vec{u}$, де $r \neq 0$. В українських підручниках цю пряму часто записують покоординатно: $x = p_1 + t u_1$, $y = p_2 + t u_2$, $z = p_3 + t u_3$.</p>
+            <p class="b-note"><b>Увага, нулі:</b> якщо якийсь рядок напрямного вектора дорівнює нулю, то відповідна координата $Q$ має точно збігатися з координатою опорної точки.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПРЯМА В ПРОСТОРІ</div>
+        <p class="b-help" style="margin:0 0 12px">Повзунок пересуває точку $X$ по прямій. Червоні точки — сліди прямої. Введи власні координати точки $Q$ і подивись на результат перевірки точки.</p>
+        <div data-widget="gerade3d"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ДВІ ТОЧКИ Й ПЕРЕВІРКА</div>
+            <div class="b-text"><p>Склади рівняння прямої, що проходить через точки $A(2; -1; 3)$ і $B(4; 3; -1)$. Чи лежать на ній точки $C(5; 5; -3)$ і $D(3; 1; 2)$?</p></div>
+            <div class="b-sol"><p>$g\colon \vec{x} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 4 \\ -4 \end{pmatrix}$</p>
+                <p>$C$: $t = \tfrac32$ в усіх рядках, отже, <span class="b-res">$C \in g$</span> (за точкою $B$). $D$: $t = \tfrac12,\ \tfrac12,\ \tfrac14$, отже, <span class="b-res">$D \notin g$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · СЛІДИ ПРЯМОЇ</div>
+            <div class="b-text"><p>Знайди сліди прямої $g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$ — прямої з інтерактиву.</p></div>
+            <div class="b-sol"><p>$z = 0$: $1 + 2t = 0$, $t = -\tfrac12$, отже, $S_{xy}(0{,}5; 2{,}5; 0)$.</p>
+                <p>$y = 0$: $t = 2$, $S_{xz}(3; 0; 5)$ · $x = 0$: $t = -1$, <span class="b-res">$S_{yz}(0; 3; -1)$</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Запиши рівняння прямої, що проходить через точки $A(1; 0; 2)$ і $B(3; 4; 1)$. Потім запиши ще одне рівняння цієї самої прямої.</p></div>
+            <div class="b-sol"><p>$\vec{x} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 4 \\ -1 \end{pmatrix}$, а також, наприклад, $\vec{x} = \begin{pmatrix} 3 \\ 4 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} -4 \\ -8 \\ 2 \end{pmatrix}$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Перевір, чи лежать точки $P(5; -1; 6)$ і $Q(3; 0; 4)$ на прямій $g\colon \vec{x} = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$P$: тричі $t = 2$, $P \in g$. $Q$: $t = 1,\ 1,\ \tfrac43$, $Q \notin g$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>За якого значення $a$ точка $R(7; a; 9)$ лежить на прямій $g$ із вправи 2?</p></div>
+            <div class="b-hint"><p>Перший і третій рядки визначають $t$.</p></div>
+            <div class="b-sol"><p>$1 + 2t = 7$ і $3t = 9$ обидва дають $t = 3$, тоді $a = 1 - 3 = -2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди сліди прямої $h\colon \vec{x} = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$S_{xy}(4; 3; 0)$ при $t = 2$, $S_{xz}(1; 0; 6)$ при $t = -1$, $S_{yz}(0; -1; 8)$ при $t = -2$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Літак злітає з початку координат (дані в км) і набирає висоту по прямій. Через хвилину він перебуває в точці $B(3; 4; 0{,}5)$.
+            На якій висоті він пролітає над місцем із координатами на карті $(12; 16)$? Коли він досягне висоти 10 км і з якою швидкістю летить?</p></div>
+            <div class="b-sol"><p>$\vec{x} = t \cdot \begin{pmatrix} 3 \\ 4 \\ 0{,}5 \end{pmatrix}$, $t$ у хвилинах. Над $(12; 16)$ маємо $t = 4$: висота 2 км. 10 км — через $t = 20$ хвилин.
+                За хвилину $\sqrt{25{,}25} \approx 5{,}02$ км, <span class="b-res">приблизно 301 км/год</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3" data-ph="t ="><p class="b-q-text">За якого значення $t$ рівняння $\vec{x} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$ дає точку $(7; 2; 0)$?</p><div class="b-sol"><p>$t = 3$</p></div></div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Яка координата $x$ сліду $S_{xy}$ прямої $\vec{x} = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$?</p><div class="b-sol"><p>$z = 0$ при $t = 2$: $S_{xy}(3; 5; 0)$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Який вектор є напрямним вектором прямої, що проходить через точки $A(1; 2; 3)$ і $B(3; 3; 1)$?</p><div class="b-mc"><button>$\begin{pmatrix} -4 \\ -2 \\ 4 \end{pmatrix}$</button><button>$\begin{pmatrix} 4 \\ 5 \\ 4 \end{pmatrix}$</button><button>$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$</button></div><div class="b-sol"><p>$\vec{AB} = (2; 1; -2)$, помножений на $-2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Взаємне розміщення двох прямих" data-toc-k="2" data-toc-short="2 Розміщення">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Взаємне розміщення, точка перетину й кут між прямими</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Рейс A: $\vec{x} = \begin{pmatrix} 0 \\ 0 \\ 10 \end{pmatrix} + t \cdot \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$, рейс B: $\vec{x} = \begin{pmatrix} 0 \\ 12 \\ 6 \end{pmatrix} + s \cdot \begin{pmatrix} 4 \\ -3 \\ 0{,}5 \end{pmatrix}$.
+                З рівнянь для $x$ і $y$ випливає $t = s = 2$: тоді обидва літаки над точкою $(8; 6)$. Але висоти — 10 км і 7 км: третє рівняння не виконується, траєкторії не перетинаються.</p></div></div>
+            <div class="b-text"><p>Спочатку порівнюють напрямні вектори. Якщо вони колінеарні, прямі паралельні або навіть збігаються. Якщо ні,
+                прирівнюють рівняння прямих. Виходять три рівняння з двома невідомими $t$ і $s$: розв’язують два з них, а третє вирішує все.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВЗАЄМНЕ РОЗМІЩЕННЯ ДВОХ ПРЯМИХ</div>
+                <div class="b-text">
+                    <p><b>Напрямні вектори колінеарні:</b> опорна точка $h$ лежить на $g$ → прямі <b>збігаються</b>, інакше вони <b>паралельні</b> (не збігаються).</p>
+                    <p><b>Не колінеарні:</b> розв’язати $\vec{p} + t\vec{u} = \vec{q} + s\vec{v}$. Один розв’язок → прямі <b>перетинаються</b> (підстав його, щоб дістати точку перетину), розв’язків немає → прямі <b>мимобіжні</b>.</p>
+                    <p><b>Кут між прямими:</b> $\cos \varphi = \dfrac{|\vec{u} \circ \vec{v}|}{|\vec{u}| \cdot |\vec{v}|}$, $0^\circ \le \varphi \le 90^\circ$ · перпендикулярні, якщо $\vec{u} \circ \vec{v} = 0$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Тільки в просторі:</b> мимобіжних прямих на площині не буває. Там дві прямі завжди перетинаються, якщо вони не паралельні.</p>
+            <p class="b-note"><b>З графічним калькулятором:</b> два рядки розв’яжи як систему лінійних рівнянь, а третій рядок перевір вручну.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДВІ ПРЯМІ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери приклад або введи власні опорні точки й напрямки. Для мимобіжних прямих червоний відрізок показує найменшу відстань між ними.</p>
+        <div data-widget="geradenlage"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ТОЧКА ПЕРЕТИНУ Й КУТ</div>
+            <div class="b-text"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$, $h\colon \vec{x} = \begin{pmatrix} 1 \\ 3 \\ -1 \end{pmatrix} + s \cdot \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>Не колінеарні. З $1 + t = 1 + s$ і $2t = 3 - s$ дістаємо $t = s = 1$. Третій рядок: $2 - 1 = -1 + 2$ ✔ <span class="b-res">$S(2; 2; 1)$</span></p>
+                <p>$\cos \varphi = \dfrac{|1 - 2 - 2|}{\sqrt6 \cdot \sqrt6} = \tfrac12$: <span class="b-res">$\varphi = 60^\circ$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ПАРАЛЕЛЬНІ ЧИ ЗБІГАЮТЬСЯ?</div>
+            <div class="b-text"><p>$g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$, $h\colon \vec{x} = \begin{pmatrix} 5 \\ 0 \\ 6 \end{pmatrix} + s \cdot \begin{pmatrix} -4 \\ 2 \\ -6 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>$\vec{v} = -2\vec{u}$: прямі паралельні. Перевірка точки $(5; 0; 6)$ для $g$: $t = 2$ в усіх рядках.</p>
+                <p><span class="b-res">Прямі збігаються</span>. З опорною точкою $(5; 0; 7)$ вони були б паралельними й не збігалися б.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Чи колінеарні напрямні вектори? а) $\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$, $\begin{pmatrix} -3 \\ -6 \\ 3 \end{pmatrix}$ &nbsp; б) $\begin{pmatrix} 2 \\ 0 \\ 4 \end{pmatrix}$, $\begin{pmatrix} 1 \\ 0 \\ 3 \end{pmatrix}$</p></div>
+            <div class="b-sol"><p>а) так, множник $-3$ &nbsp; б) ні</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Знайди точку перетину й кут між прямими $g\colon \vec{x} = t \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ і $h\colon \vec{x} = \begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix} + s \cdot \begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>$t = 2 - s$ і $t = s$: $s = t = 1$, $S(1; 1; 1)$. $\cos \varphi = \tfrac13$, $\varphi \approx 70{,}5^\circ$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Досліди взаємне розміщення прямих $g\colon \vec{x} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}$ і $h\colon \vec{x} = \begin{pmatrix} 3 \\ 2 \\ 0 \end{pmatrix} + s \cdot \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$.</p></div>
+            <div class="b-sol"><p>Не колінеарні. Перший рядок дає $t = 2$, другий — $s = -1$, третій: $1 + 4 = 5 \neq -1$: <span class="b-res">мимобіжні</span>.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди $a$ таке, щоб прямі $g\colon \vec{x} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ і $h\colon \vec{x} = \begin{pmatrix} 0 \\ 3 \\ a \end{pmatrix} + s \cdot \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ перетиналися.</p></div>
+            <div class="b-hint"><p>Другий рядок дає $t$, потім перший — $s$.</p></div>
+            <div class="b-sol"><p>$t = 3$, $s = 1 + t = 4$, третій рядок $0 = a + 4$: <span class="b-res">$a = -4$</span>, точка перетину $S(4; 3; 0)$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>У цеху дві труби проходять уздовж прямих $g\colon \vec{x} = \begin{pmatrix} 0 \\ 0 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}$ і $h\colon \vec{x} = \begin{pmatrix} 4 \\ 0 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} 0 \\ 1 \\ 0{,}2 \end{pmatrix}$ (у м).
+            Доведи, що вони не перетинаються. Наскільки одна труба вища за іншу в тому місці, де вони перетинаються на плані?</p></div>
+            <div class="b-sol"><p>З $x$ і $y$: $t = 4$, $s = 8$. Висоти: $g$ — 3 м, $h$ — $1 + 1{,}6 = 2{,}6$ м. Третій рядок не виконується: мимобіжні.
+                Над точкою $(4; 8)$ труба $g$ проходить <span class="b-res">на 40 см вище за $h$</span>.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$g\colon \vec{x} = \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$, $h\colon \vec{x} = \begin{pmatrix} 2 \\ 4 \\ 1 \end{pmatrix} + s \cdot \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}$. Яка координата $x$ точки перетину?</p><div class="b-sol"><p>$t = s = 2$: $S(4; 2; 1)$</p></div></div>
+        <div class="b-q" data-ans="90" data-tol="0.5" data-ph="Градуси"><p class="b-q-text">Який кут між прямими з напрямними векторами $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ і $\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}$?</p><div class="b-sol"><p>Скалярний добуток $0$: $90^\circ$</p></div></div>
+        <div class="b-q" data-mc="3"><p class="b-q-text">Напрямні вектори не колінеарні, система рівнянь не має розв’язків. Прямі …</p><div class="b-mc"><button>збігаються</button><button>паралельні (не збігаються)</button><button>перетинаються</button><button>мимобіжні</button></div><div class="b-sol"><p>Не паралельні й не мають спільної точки.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Назви дві точки прямої $\vec{x} = \begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 0 \\ 2 \\ 5 \end{pmatrix}$. Чому кожна її точка має координату $x = 3$?</p></div>
+            <div class="b-sol"><p>Наприклад, $(3; -1; 2)$ і $(3; 1; 7)$. Перший рядок напрямного вектора дорівнює нулю: пряма лежить у площині $x = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>Зв’язок із розділом 1.1:</b> одна вершина куба з ребром 2 лежить у початку координат. Доведи, що діагоналі куба від $(0; 0; 0)$ до $(2; 2; 2)$ і від $(2; 0; 0)$ до $(0; 2; 2)$ перетинаються в центрі куба.</p></div>
+            <div class="b-sol"><p>$t \cdot (2; 2; 2) = (2; 0; 0) + s \cdot (-2; 2; 2)$: $2t = 2s$ і $2t = 2 - 2s$, отже, $t = s = \tfrac12$, точка перетину $(1; 1; 1)$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Для прямої $g\colon \vec{x} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$ наведи паралельну (що не збігається з нею), перетинну й мимобіжну пряму.</p></div>
+            <div class="b-sol"><p>Паралельна: $\vec{x} = s \cdot (1; 0; -1)$. Перетинна: $\vec{x} = (1; 2; 3) + s \cdot (0; 1; 0)$. Мимобіжна: $\vec{x} = s \cdot (0; 1; 0)$, бо $1 + t = 0$ вимагає $t = -1$, а тоді $z = 4 \neq 0$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>За допомогою рівнянь зі вступу до пункту 2 доведи, що траєкторії рейсів A і B мимобіжні. Яка різниця висот над точкою перетину на карті?
+            Порівняй її з обов’язковою мінімальною відстанню з екскурсу.</p></div>
+            <div class="b-sol"><p>Напрямки $(4; 3; 0)$ і $(4; -3; 0{,}5)$ не колінеарні, $t = s = 2$ не задовольняє третій рядок: мимобіжні. Над $(8; 6)$ — 10 км проти 7 км, тобто 3 км, набагато більше за 300 м.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: тисяча футів" data-toc-k="Е" data-toc-short="1000 футів">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">АВІАЦІЯ</span></div>
+    <h2>Тисяча футів відстані</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Над Європою водночас летять тисячі літаків. Служба управління повітряним рухом стежить, щоб жодні два з них не наблизилися надто сильно. Між ешелонами польоту FL 290 і FL 410,
+                тобто приблизно між висотами 8,8 км і 12,5 км, літаки, що летять один над одним, мають триматися на відстані щонайменше 1000 футів, близько 300 м.
+                Поруч, у горизонтальному напрямку, радарний контроль зазвичай вимагає 5 морських миль, тобто понад 9 км.</p>
+            <p>Для кожної пари траєкторій системи диспетчерів наперед обчислюють, чи перетинаються траєкторії, чи вони мимобіжні, і наскільки близько вони підходять одна до одної.
+                Це саме те обчислення, що й у цьому розділі, лише з урахуванням часу й кривини Землі.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> ICAO Doc 9574, «Manual on Implementation of a 300 m (1 000 ft) Vertical Separation Minimum Between FL 290 and FL 410 Inclusive»; радарне ешелонування 5 NM за ICAO Doc 4444 (PANS-ATM). Огляд: SKYbrary, «Separation Standards».</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>РІВНЯННЯ ПРЯМОЇ</h4><p>$\vec{x} = \vec{p} + t \cdot \vec{u}$, через дві точки з $\vec{u} = \vec{AB}$</p></div>
+        <div><p>$A(2; -1; 3)$, $B(4; 3; -1)$: $\vec{u} = (2; 4; -4)$</p></div></div>
+    <div class="b-rueck"><div><h4>ПЕРЕВІРКА ТОЧКИ</h4><p>З кожного рядка знайти $t$; однакове $t$ означає: точка лежить на прямій.</p></div>
+        <div><p>$C(5; 5; -3)$: тричі $t = 1{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>СЛІДИ ПРЯМОЇ</h4><p>Одну координату прирівняти до нуля.</p></div>
+        <div><p>$z = 0$ дає $S_{xy}$</p></div></div>
+    <div class="b-rueck"><div><h4>ВЗАЄМНЕ РОЗМІЩЕННЯ</h4><p>Колінеарні: збігаються або паралельні. Інакше прирівняти: перетинаються або мимобіжні.</p></div>
+        <div><p>Три рівняння, дві невідомі: вирішує третє.</p></div></div>
+    <div class="b-rueck"><div><h4>КУТ МІЖ ПРЯМИМИ</h4><p>$\cos \varphi = \dfrac{|\vec{u} \circ \vec{v}|}{|\vec{u}|\,|\vec{v}|}$</p></div>
+        <div><p>$(1; 2; -1)$, $(1; -1; 2)$: $60^\circ$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1 · БЕЗ КАЛЬКУЛЯТОРА</div>
+            <div class="b-q" data-ans="2" data-ph="t ="><p class="b-q-text">За якого значення $t$ точка $(5; 2; 0)$ лежить на прямій $\vec{x} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t \cdot \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}$?</p><div class="b-sol"><p>$t = 2$ в усіх рядках</p></div></div>
+            <div class="b-q" data-ans="-1" data-ph="y ="><p class="b-q-text">Яка координата $y$ сліду $S_{yz}$ прямої $\vec{x} = \begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix} + t \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$?</p><div class="b-sol"><p>$x = 0$ при $t = -2$: $(0; -1; 1)$</p></div></div>
+            <div class="b-q" data-mc="1"><p class="b-q-text">$\vec{v} = 3\vec{u}$, і опорна точка $h$ не лежить на $g$. Прямі …</p><div class="b-mc"><button>збігаються</button><button>паралельні (не збігаються)</button><button>мимобіжні</button></div><div class="b-sol"><p>Колінеарні, але без спільної точки.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2 · З ЦИФРОВИМИ ЗАСОБАМИ</div>
+            <div class="b-q" data-ans="60" data-tol="0.5" data-ph="Градуси"><p class="b-q-text">Кут між прямими з напрямками $\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$ і $\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$?</p><div class="b-sol"><p>$\cos \varphi = \tfrac{3}{6}$</p></div></div>
+            <div class="b-q" data-ans="20" data-ph="хв"><p class="b-q-text">Літак $\vec{x} = t \cdot (3; 4; 0{,}5)$, $t$ у хвилинах: через скільки хвилин він буде на висоті 10 км?</p><div class="b-sol"><p>$0{,}5t = 10$</p></div></div>
+            <div class="b-q" data-ans="-4" data-ph="a ="><p class="b-q-text">За якого значення $a$ прямі $\vec{x} = (1; 0; 0) + t \cdot (1; 1; 0)$ і $\vec{x} = (0; 3; a) + s \cdot (1; 0; 1)$ перетинаються?</p><div class="b-sol"><p>$t = 3$, $s = 4$, $a = -4$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-geraden.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ПРЯМІ В ПРОСТОРІ</span><span class="b-lab-what">Параметричне рівняння, перевірка точки, сліди прямої</span></span></a>
+        <a class="b-lab" href="../../mathetestfos12-lagebeziehungen.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ВЗАЄМНЕ РОЗМІЩЕННЯ</span><span class="b-lab-what">Точка перетину, кут між прямими, мимобіжні прямі</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Fachoberschule, 12 клас · тематичний блок 1 за саксонською навчальною програмою Fachoberschule з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-vektoren.js"></script>
+<script src="../../js/buch-uk/vektoren.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+</body>
+</html>
