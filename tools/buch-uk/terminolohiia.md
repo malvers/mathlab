@@ -971,6 +971,12 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   Quotientenregel = правило для частки; ableiten = знаходити похідну, диференціювати; Exponent = показник (степеня); Bogenmaß = радіанна міра (RAD stays);
   e-Funktion = функція eˣ, Eulersche Zahl = число Ейлера; Ableitungstrainer = тренажер диференціювання; $(kx + b)' = k$ for the German $(mx + n)' = m$;
   sub-items а) б) в) г) д) (no ґ, as uk-21).
+- **Curves (lb2-4):** as uk-20: точка максимуму / мінімуму / перегину, сідлова точка; **H, T, W stay** (widgets draw them; named once in lb2-4 as German
+  initials), the saddle point keeps $S$; Monotoniesatz = достатня умова монотонності, streng monoton steigend / fallend = зростає / спадає (строго
+  монотонно), Vorzeichentabelle = таблиця знаків, notwendige / hinreichende Bedingung = необхідна / достатня умова, lokal / global = локальний /
+  глобальний (найбільше й найменше значення на проміжку), Randwerte = значення на кінцях проміжку; links- / rechtsgekrümmt = опуклий униз / угору,
+  Links- / Rechtskurve = поворот ліворуч / праворуч (Fahrrad-Regel = правило велосипеда), Stelle extremer Steigung = місце екстремального кутового
+  коефіцієнта; Achterbahn = американські гірки, Verkaufsschlager = хіт продажів.
 
 ## uk-15 mathe13-uk
 

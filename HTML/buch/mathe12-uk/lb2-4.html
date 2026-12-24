@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 12 · Розділ 2.4 · Монотонність, екстремуми, точки перегину | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Що f′ і f″ розповідають про графік. Розділ 2.4 інтерактивного підручника Математика · Berufliches Gymnasium 12: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 12</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 2.4 · ТЕМАТИЧНИЙ БЛОК 2</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 2.4 · ТЕМАТИЧНИЙ БЛОК 2 · СІЧЕНЬ · БЕРЕЗЕНЬ</p>
+            <h1>Монотонність, екстремуми, точки перегину</h1>
+            <p class="b-hero-lead">Коли виторг найбільший? З якого моменту він зростає повільніше? Де дорога найкрутіша? Похідна підказує, де графік
+                <b>зростає</b> і <b>спадає</b>, де в нього <b>точки максимуму й мінімуму</b> і де поворот ліворуч змінюється поворотом праворуч.
+                За допомогою $f'$ і $f''$ ти читаєш графік, не будуючи його.</p>
+            <div class="b-chips"><span class="b-chip">12 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">2 ЛАБОРАТОРІЇ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.25*x^3-3*x+1"]' data-labels='["f"]' data-lat="[4.1]" data-pts="[[-2,5],[2,-3],[0,1]]" data-x="-5,5" data-y="-6,8" data-h="240" data-aria="Крива з точкою максимуму, точкою мінімуму й точкою перегину"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>визначати <b>монотонність</b> за знаком $f'$</li>
+                <li>знаходити <b>точки екстремуму</b> за необхідною й достатньою умовами, розрізняти <b>локальні</b> й <b>глобальні</b> екстремуми</li>
+                <li>досліджувати <b>опуклість</b> за допомогою $f''$ і знаходити <b>точки перегину</b></li>
+                <li>зіставляти графіки $f$, $f'$ і $f''$</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="6" data-ph="f'(2) ="><p class="b-q-text">$f(x) = 3x^2 - 6x$. Чому дорівнює $f'(2)$?</p><div class="b-sol"><p>$f'(x) = 6x - 6$, $f'(2) = 6$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">Розв’яжи рівняння $4x - 8 = 0$.</p><div class="b-sol"><p>$x = 2$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">Рівняння $x^2 - 9 = 0$ має два корені. Запиши додатний.</p><div class="b-sol"><p>$x = \pm 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">$f'(x) > 0$ на проміжку означає, що графік $f$ …</p>
+                <div class="b-mc"><button>там зростає</button><button>там спадає</button><button>лежить над віссю $x$</button></div>
+                <div class="b-sol"><p>Додатний кутовий коефіцієнт дотичної.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">АМЕРИКАНСЬКІ ГІРКИ</div>
+            <div class="b-text"><p>Намалюйте профіль американських гірок у вигляді кривої.</p>
+                <ul><li>Позначте всі вершини й западини. Яким там є кутовий коефіцієнт?</li><li>Де траса змінює поворот ліворуч на поворот праворуч, якщо їхати нею зліва направо?</li></ul></div>
+            <span class="b-pair">→ Пункти 2 і 3</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ГОРИЗОНТАЛЬНО, АЛЕ НЕ ВЕРШИНА</div>
+            <div class="b-text"><p>Побудуйте графік $f(x) = x^3$ поблизу 0.</p>
+                <ul><li>Якою є дотична в точці $x = 0$?</li><li>Чи має $f$ там точку максимуму чи мінімуму? Що з цього випливає для умови $f'(x) = 0$?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ХІТ ПРОДАЖІВ</div>
+            <div class="b-text"><p>Нова гра за перші 12 місяців продається приблизно за законом $V(t) = -t^3 + 12t^2$ (загальна кількість, у сотнях штук).</p>
+                <ul><li>У якому місяці додалося найбільше нових покупців?</li><li>Коли загальна кількість найбільша?</li></ul></div>
+            <span class="b-pair">→ Пункт 3</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Монотонність" data-toc-k="1" data-toc-short="1 Монотонність">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Монотонність і перша похідна</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$f(x) = x^3 - 3x^2$ має похідну $f'(x) = 3x^2 - 6x = 3x(x - 2)$. Для $x < 0$ і $x > 2$ маємо $f'(x) > 0$, між ними $f'(x) < 0$.</p></div></div>
+            <div class="b-text"><p>Там, де всі дотичні напрямлені вгору, графік зростає. Отже, $f$ зростає для $x \le 0$, спадає для $0 \le x \le 2$ і знову зростає для $x \ge 2$.
+                Нулі $f'$ — це межі проміжків монотонності.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ДОСТАТНЯ УМОВА МОНОТОННОСТІ</div>
+                <div class="b-text">
+                    <p>Якщо $f'(x) > 0$ для всіх $x$ проміжку, то $f$ на ньому <b>зростає</b> (строго монотонно).</p>
+                    <p>Якщо $f'(x) < 0$ для всіх $x$ проміжку, то $f$ на ньому <b>спадає</b> (строго монотонно).</p>
+                    <p>Порядок дій: знайди нулі $f'$, потім на кожному проміжку перевір знак $f'$ в одній точці.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Обернене твердження правильне не зовсім:</b> $f(x) = x^3$ зростає всюди, хоча $f'(0) = 0$. Окремі нулі $f'$ не заважають.</p>
+            <p class="b-note"><b>Таблиця знаків</b> наочно впорядковує проміжки — як в інтерактиві наступного пункту.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · ПРОМІЖКИ МОНОТОННОСТІ</div>
+            <div class="b-text"><p>Досліди на монотонність функцію $f(x) = x^2 - 6x + 5$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 2x - 6$, нуль $x = 3$. Для $x < 3$: $f' < 0$, $f$ спадає. Для $x > 3$: $f' > 0$, $f$ зростає.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ЗАВЖДИ ЗРОСТАЄ</div>
+            <div class="b-text"><p>Покажи, що $f(x) = x^3 + x$ зростає на всій числовій прямій.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 + 1 \ge 1 > 0$ для всіх $x$. <span class="b-res">Функція зростає (строго монотонно).</span></p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди проміжки монотонності: а) $f(x) = x^2 + 4x$ &nbsp; б) $f(x) = -x^2 + 2x + 3$</p></div>
+            <div class="b-sol"><p>а) $f'(x) = 2x + 4$: спадає для $x \le -2$, зростає для $x \ge -2$ &nbsp; б) $f'(x) = -2x + 2$: зростає для $x \le 1$, спадає для $x \ge 1$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди проміжки монотонності функції $f(x) = x^3 - 12x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12 = 3(x - 2)(x + 2)$: зростає для $x \le -2$, спадає для $-2 \le x \le 2$, зростає для $x \ge 2$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Покажи, що $f(x) = \mathrm{e}^x - x$ зростає для $x > 0$ і спадає для $x < 0$.</p></div>
+            <div class="b-sol"><p>$f'(x) = \mathrm{e}^x - 1$. Для $x > 0$ маємо $\mathrm{e}^x > 1$, отже, $f' > 0$. Для $x < 0$ маємо $\mathrm{e}^x < 1$, отже, $f' < 0$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>За яких значень $a$ функція $f(x) = x^3 + ax$ зростає на всій числовій прямій?</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 + a$. Для $a \ge 0$ маємо $f' \ge 0$ щонайбільше з одним нулем у точці 0: зростає. Для $a < 0$ маємо $f'(0) = a < 0$: зростає не всюди. Отже, $a \ge 0$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="4" data-ph="x ="><p class="b-q-text">$f(x) = x^2 - 8x$. Починаючи з якого $x$ функція $f$ зростає?</p><div class="b-sol"><p>$2x - 8 \ge 0 \Rightarrow x \ge 4$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(x) = -(x - 1)^2 - 2$. Тоді $f$ …</p>
+            <div class="b-mc"><button>всюди зростає</button><button>всюди спадає</button><button>спочатку зростає, потім спадає</button></div>
+            <div class="b-sol"><p>$f'(x) \le -2 < 0$ для всіх $x$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Точки екстремуму" data-toc-k="2" data-toc-short="2 Екстремуми">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Знаходимо точки екстремуму</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для $f(x) = x^3 - 3x^2$ похідна $f'$ у точці $x = 0$ змінює знак з $+$ на $-$, а в точці $x = 2$ — з $-$ на $+$. Що це означає для графіка?</p></div></div>
+            <div class="b-text"><p>У точці $x = 0$ графік перестає зростати й починає спадати: це <b>точка максимуму</b> $H(0; 0)$. У точці $x = 2$ навпаки: <b>точка мінімуму</b> $T(2; -4)$.
+                Літери — як у німецьких підручниках: $H$ — Hochpunkt (точка максимуму), $T$ — Tiefpunkt (точка мінімуму), $W$ — Wendepunkt (точка перегину).
+                В обох точках дотична горизонтальна. Але не кожна горизонтальна дотична належить точці екстремуму: для $x^3$ у точці 0 графік зростає і до неї, і після неї.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ТОЧКИ ЕКСТРЕМУМУ</div>
+                <div class="b-text">
+                    <p><b>Необхідна умова:</b> якщо $f$ має в точці $x_0$ локальний екстремум, то $f'(x_0) = 0$.</p>
+                    <p><b>Достатня умова:</b> якщо $f'(x_0) = 0$ і $f''(x_0) < 0$, то це <b>точка максимуму</b>; якщо $f'(x_0) = 0$ і $f''(x_0) > 0$ — <b>точка мінімуму</b>.
+                        Рівносильно: $f'$ змінює знак у точці $x_0$ (з $+$ на $-$: точка максимуму).</p>
+                    <p><b>Локальний і глобальний:</b> локальний екстремум — найбільше чи найменше значення в певному околі. Найбільше чи найменше значення на всьому проміжку знаходять,
+                        порівнюючи локальні екстремуми зі <b>значеннями на кінцях проміжку</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Друга похідна:</b> $f''$ — це похідна від $f'$. Для $f(x) = x^3 - 3x^2$: $f'(x) = 3x^2 - 6x$, $f''(x) = 6x - 6$.</p>
+            <p class="b-note"><b>Якщо $f''(x_0) = 0$:</b> тоді допоможе лише зміна знака $f'$. Без зміни знака — сідлова точка.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ДОСЛІДЖУЄМО КРИВІ ТРЕТЬОГО СТЕПЕНЯ</div>
+        <p class="b-help" style="margin:0 0 12px">Змінюй коефіцієнти. Червоний: точка максимуму, зелений: точка мінімуму, білий: точка перегину. Увімкни $f'$ і $f''$ і порівняй їхні нулі з позначеними точками.</p>
+        <div data-widget="kurve"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ТОЧКИ МАКСИМУМУ Й МІНІМУМУ</div>
+            <div class="b-text"><p>Знайди точки екстремуму функції $f(x) = -x^3 + 3x + 2$.</p></div>
+            <div class="b-sol"><p>$f'(x) = -3x^2 + 3 = 0 \Rightarrow x = \pm 1$. $f''(x) = -6x$.</p>
+                <p>$f''(1) = -6 < 0$: точка максимуму $H(1; 4)$. $f''(-1) = 6 > 0$: точка мінімуму $T(-1; 0)$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · ГЛОБАЛЬНИЙ ЕКСТРЕМУМ І КІНЦІ ПРОМІЖКУ</div>
+            <div class="b-text"><p>Знайди найбільше й найменше значення функції $f(x) = x^3 - 3x$ на проміжку $[-2;\, 3]$.</p></div>
+            <div class="b-sol"><p>Локальні: $H(-1; 2)$, $T(1; -2)$. Кінці: $f(-2) = -2$, $f(3) = 18$.</p>
+                <p><span class="b-res">Найбільше значення 18 у точці $x = 3$</span> (на кінці), найменше значення $-2$ у точках $x = 1$ і $x = -2$.</p></div>
+        </div>
+    </div>
+
+    <div class="b-labs">
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ ПОХІДНИХ</span><span class="b-lab-what">Дослідження функції — спробуй сам</span></span></a>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди точки екстремуму: а) $f(x) = x^2 - 4x + 1$ &nbsp; б) $f(x) = x^3 - 3x^2$</p></div>
+            <div class="b-sol"><p>а) $f'(x) = 2x - 4 = 0$ при $x = 2$, $f'' = 2 > 0$: $T(2; -3)$ &nbsp; б) $H(0; 0)$, $T(2; -4)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди точки екстремуму функції $f(x) = \tfrac12 x^3 - \tfrac32 x$.</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac32 x^2 - \tfrac32 = 0 \Rightarrow x = \pm 1$, $f''(x) = 3x$: $T(1; -1)$, $H(-1; 1)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Покажи: $f(x) = x^4 - 2x^2$ має дві точки мінімуму й одну точку максимуму.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x^3 - 4x = 4x(x^2 - 1)$, нулі $-1$, $0$, $1$. $f''(x) = 12x^2 - 4$: $f''(\pm1) = 8 > 0$, $f''(0) = -4 < 0$.
+                $T(-1; -1)$, $H(0; 0)$, $T(1; -1)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Знайди точку мінімуму функції $f(x) = x \cdot \mathrm{e}^x$ (з розділу 2.3: $f'(x) = (1 + x)\,\mathrm{e}^x$).</p></div>
+            <div class="b-sol"><p>$f'(x) = 0$ лише при $x = -1$; $f'$ змінює там знак з $-$ на $+$. $T\left(-1; -\tfrac{1}{\mathrm{e}}\right) \approx T(-1; -0{,}368)$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Досліди $f(x) = x^4$ і $g(x) = x^3$ у точці 0. Для обох $f'(0) = f''(0) = 0$. Яка з них має там екстремум? Обґрунтуй через зміну знака похідної.</p></div>
+            <div class="b-sol"><p>$f'(x) = 4x^3$ у точці 0 змінює знак з $-$ на $+$: точка мінімуму. $g'(x) = 3x^2 \ge 0$ знака не змінює: екстремуму немає, це сідлова точка.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = x^2 - 6x + 2$ має мінімум?</p><div class="b-sol"><p>$2x - 6 = 0 \Rightarrow x = 3$</p></div></div>
+        <div class="b-q" data-ans="16" data-ph="y ="><p class="b-q-text">$f(x) = -x^2 + 8x$. Яке значення $y$ має точка максимуму?</p><div class="b-sol"><p>$x = 4$, $f(4) = -16 + 32 = 16$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">$f'(2) = 0$ і $f''(2) = -3$. Тоді $f$ у точці $x = 2$ має …</p>
+            <div class="b-mc"><button>точку мінімуму</button><button>точку максимуму</button><button>точку перегину</button></div>
+            <div class="b-sol"><p>$f'' < 0$: графік опуклий угору, отже, це точка максимуму.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Опуклість і точки перегину" data-toc-k="3" data-toc-short="3 Перегин">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Опуклість і точки перегину</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для хіта продажів $V(t) = -t^3 + 12t^2$ похідна $V'(t) = -3t^2 + 24t$ — це кількість нових покупців за місяць. Коли вона найбільша?</p></div></div>
+            <div class="b-text"><p>$V'$ найбільша там, де $V''(t) = -6t + 24 = 0$, тобто при $t = 4$. Тоді продажі зростають найшвидше: $V'(4) = 48$, тобто 4800 штук за місяць.
+                До $t = 4$ зростання стає крутішим (поворот ліворуч), після — пологішим (поворот праворуч). Точка $W(4; 128)$ — <b>точка перегину</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОПУКЛІСТЬ І ТОЧКА ПЕРЕГИНУ</div>
+                <div class="b-text">
+                    <p>$f''(x) > 0$: графік <b>опуклий униз</b> (поворот ліворуч, кутовий коефіцієнт зростає). $f''(x) < 0$: <b>опуклий угору</b> (кутовий коефіцієнт спадає).</p>
+                    <p>У <b>точці перегину</b> змінюється напрям опуклості. Умова: $f''(x_0) = 0$ і $f''$ змінює там знак (або $f'''(x_0) \neq 0$).</p>
+                    <p>Точка перегину — це місце <b>екстремального кутового коефіцієнта</b>: там миттєва швидкість зміни найбільша чи найменша.
+                        Точку перегину з горизонтальною дотичною називають <b>сідловою точкою</b>.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Як запам’ятати:</b> якщо їхати на велосипеді вздовж графіка зліва направо, то на ділянці, опуклій униз, кермо повертаєш ліворуч.</p>
+            <p class="b-note"><b>В інтерактиві вище</b> точка перегину кривої третього степеня завжди лежить рівно посередині між точками максимуму й мінімуму.</p>
+        </aside>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 5 · ТОЧКА ПЕРЕГИНУ</div>
+            <div class="b-text"><p>Знайди точки екстремуму й точки перегину функції $f(x) = x^3 - 6x^2 + 9x + 1$.</p></div>
+            <div class="b-sol"><p>$f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$, $f''(x) = 6x - 12$.</p>
+                <p>$H(1; 5)$, $T(3; 1)$. $f''(x) = 0$ при $x = 2$ зі зміною знака: <span class="b-res">$W(2; 3)$</span>, там графік спадає найкрутіше, $f'(2) = -3$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 6 · СІДЛОВА ТОЧКА</div>
+            <div class="b-text"><p>Досліди $f(x) = x^3$ у точці 0.</p></div>
+            <div class="b-sol"><p>$f'(0) = 0$, $f''(x) = 6x$ змінює в точці 0 знак. <span class="b-res">Сідлова точка $S(0; 0)$</span>: точка перегину з горизонтальною дотичною.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди точки перегину: а) $f(x) = x^3 - 3x^2 + 1$ &nbsp; б) $f(x) = -2x^3 + 6x$</p></div>
+            <div class="b-sol"><p>а) $f''(x) = 6x - 6 = 0$ при $x = 1$: $W(1; -1)$ &nbsp; б) $f''(x) = -12x = 0$ при $x = 0$: $W(0; 0)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Де графік $f(x) = x^3 - 3x^2 + 1$ опуклий униз, а де — угору?</p></div>
+            <div class="b-sol"><p>$f''(x) = 6x - 6$: опуклий угору для $x < 1$, опуклий униз для $x > 1$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Знайди точки перегину функції $f(x) = x^4 - 2x^2$.</p></div>
+            <div class="b-sol"><p>$f''(x) = 12x^2 - 4 = 0 \Rightarrow x = \pm\tfrac{1}{\sqrt3} \approx \pm 0{,}577$, зі зміною знака. $f\left(\pm\tfrac{1}{\sqrt3}\right) = \tfrac19 - \tfrac23 = -\tfrac59$.
+                $W_{1,2}\left(\pm 0{,}577; -0{,}556\right)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Розв’яжи дослідження «Хіт продажів» повністю: коли загальна кількість найбільша і яка вона? Чому модель після цього втрачає зміст?</p></div>
+            <div class="b-sol"><p>$V'(t) = 3t(8 - t) = 0$ при $t = 8$, $V''(8) = -24 < 0$: максимум $V(8) = 256$, тобто 25 600 штук. Далі $V$ спадала б, але продані ігри не зникають: модель діє лише до $t = 8$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Покажи: кожна функція $f(x) = ax^3 + bx^2 + cx + d$ з $a \neq 0$ має рівно одну точку перегину, і вона лежить у $x = -\tfrac{b}{3a}$.</p></div>
+            <div class="b-sol"><p>$f''(x) = 6ax + 2b = 0 \Rightarrow x = -\tfrac{b}{3a}$. $f''$ — пряма з кутовим коефіцієнтом $6a \neq 0$, тож там вона змінює знак.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = x^3 - 6x^2 + 5$ має перегин?</p><div class="b-sol"><p>$f''(x) = 6x - 12 = 0 \Rightarrow x = 2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f''(x) > 0$ на проміжку означає …</p>
+            <div class="b-mc"><button>опуклість униз, кутовий коефіцієнт зростає</button><button>опуклість угору, кутовий коефіцієнт спадає</button><button>графік зростає</button></div>
+            <div class="b-sol"><p>$f''$ — це швидкість зміни кутового коефіцієнта.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="15">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Знайди точки екстремуму й точки перегину функції $f(x) = \tfrac14 x^3 - 3x + 1$ і порівняй з інтерактивом (початкові значення).</p></div>
+            <div class="b-sol"><p>$f'(x) = \tfrac34 x^2 - 3 = 0 \Rightarrow x = \pm 2$; $H(-2; 5)$, $T(2; -3)$; $f''(x) = \tfrac32 x$: $W(0; 1)$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Температуру протягом доби для $0 \le t \le 24$ описує функція $T(t) = -0{,}01t^3 + 0{,}3t^2 - 1{,}5t + 10$ (°C, $t$ у годинах). Коли найхолодніше, а коли найтепліше? Коли температура зростає найшвидше?</p></div>
+            <div class="b-sol"><p>$T'(t) = -0{,}03t^2 + 0{,}6t - 1{,}5 = 0 \Rightarrow t^2 - 20t + 50 = 0 \Rightarrow t = 10 \pm \sqrt{50}$, тобто $t \approx 2{,}93$ або $t \approx 17{,}07$.
+                Мінімум близько 2:56 ($T \approx 7{,}9$ °C), максимум близько 17:04 ($T \approx 22{,}1$ °C). Значення на кінцях $T(0) = 10$ і $T(24) \approx 8{,}6$ °C лежать між ними, тож екстремуми й глобальні.
+                Найшвидше зростання там, де $T''(t) = -0{,}06t + 0{,}6 = 0$: о 10:00, з $T'(10) = 1{,}5$ °C за годину.</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок із розділом 2.2:</b> для $f(x) = x^3 - 3x$ накресли ескізи графіків $f'$ і $f''$ один під одним. Познач, які точки відповідають одна одній.</p></div>
+            <div class="b-sol"><p>Точки екстремуму $f$ ($x = \pm1$) ↔ нулі $f'$. Точка перегину $f$ ($x = 0$) ↔ точка мінімуму $f'$ ↔ нуль $f''$.</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Наведи приклад функції третього степеня, яка має сідлову точку в $x = 1$.</p></div>
+            <div class="b-sol"><p>Наприклад, $f(x) = (x - 1)^3$: $f'(x) = 3(x - 1)^2$ має в точці 1 нуль кратності 2 без зміни знака, $f''(1) = 0$ зі зміною знака.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: Метод Ферма" data-toc-k="Е" data-toc-short="Ферма">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ЕКСТРЕМУМИ ЩЕ ДО ПОХІДНОЇ</span></div>
+    <h2>Метод максимумів і мінімумів Ферма</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Приблизно за 50 років до Ньютона й Лейбніца французький юрист і математик П’єр Ферма вже шукав екстремуми. Його ідея: поблизу максимуму
+                значення функції майже не змінюється, якщо зсунути $x$ на крихітну величину $e$. Він вважав $f(x + e)$ і $f(x)$ «приблизно рівними», ділив на $e$, а потім відкидав $e$.</p>
+            <p>Його приклад: відрізок довжини $a$ треба поділити на дві частини $x$ і $a - x$ так, щоб їхній добуток був якомога більшим.
+                Із $(x + e)(a - x - e) \approx x(a - x)$ після розкриття дужок і ділення на $e$ випливає $a - 2x - e \approx 0$, а якщо відкинути $e$, то $x = \tfrac{a}{2}$.</p>
+            <p>По суті, це саме наша умова $f'(x) = 0$. Ферма описав метод близько 1636 року в листах, а надрукували його лише після смерті автора.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Pierre de Fermat: Methodus ad disquirendam maximam et minimam. In: Varia Opera Mathematica, Toulouse 1679.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МОНОТОННІСТЬ</h4><p>$f' > 0$: зростає · $f' < 0$: спадає.</p></div>
+        <div><p>$x^3 - 3x^2$: зростає, спадає на $[0;\, 2]$, зростає</p></div></div>
+    <div class="b-rueck"><div><h4>ТОЧКИ ЕКСТРЕМУМУ</h4><p>$f'(x_0) = 0$ і $f''(x_0) < 0$: точка максимуму, $f''(x_0) > 0$: точка мінімуму. Або зміна знака $f'$.</p></div>
+        <div><p>$-x^3 + 3x + 2$: $H(1; 4)$, $T(-1; 0)$</p></div></div>
+    <div class="b-rueck"><div><h4>ГЛОБАЛЬНІ ЕКСТРЕМУМИ</h4><p>Порівняти локальні екстремуми зі значеннями на кінцях проміжку.</p></div>
+        <div><p>$x^3 - 3x$ на $[-2;\, 3]$: найбільше значення 18 на кінці</p></div></div>
+    <div class="b-rueck"><div><h4>ОПУКЛІСТЬ</h4><p>$f'' > 0$: опуклий униз · $f'' < 0$: опуклий угору.</p></div>
+        <div><p>Правило велосипеда</p></div></div>
+    <div class="b-rueck"><div><h4>ТОЧКА ПЕРЕГИНУ</h4><p>$f''(x_0) = 0$ зі зміною знака: місце екстремального кутового коефіцієнта. Сідлова точка: до того ж $f'(x_0) = 0$.</p></div>
+        <div><p>$x^3 - 6x^2 + 9x + 1$: $W(2; 3)$ · $x^3$: сідлова точка</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1</div>
+            <div class="b-q" data-ans="-1" data-ph="x ="><p class="b-q-text">$f(x) = x^3 - 3x$. У якій точці лежить максимум?</p><div class="b-sol"><p>$3x^2 - 3 = 0 \Rightarrow x = \pm1$, $f''(-1) = -6 < 0$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="y ="><p class="b-q-text">Яке значення $y$ має точка мінімуму функції $f(x) = x^3 - 3x$?</p><div class="b-sol"><p>$f(1) = -2$</p></div></div>
+            <div class="b-q" data-ans="1" data-ph="x ="><p class="b-q-text">У якій точці функція $f(x) = 2x^3 - 6x^2 + 1$ має перегин?</p><div class="b-sol"><p>$f''(x) = 12x - 12 = 0$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2</div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$f'(x_0) = 0$ і $f''(x_0) = 0$. Що випливає напевно?</p>
+                <div class="b-mc"><button>точка максимуму</button><button>сідлова точка</button><button>нічого певного, треба перевіряти далі</button></div>
+                <div class="b-sol"><p>$x^4$ має в точці 0 мінімум, $x^3$ — сідлову точку.</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="Максимум"><p class="b-q-text">Найбільше значення функції $f(x) = x^2$ на проміжку $[-2;\, 2\sqrt3]$?</p><div class="b-sol"><p>Значення на кінці $f(2\sqrt3) = 12$</p></div></div>
+            <div class="b-q" data-ans="48" data-ph="f'(4) ="><p class="b-q-text">$V(t) = -t^3 + 12t^2$. Чому дорівнює кутовий коефіцієнт у точці перегину?</p><div class="b-sol"><p>$W$ при $t = 4$, $V'(4) = -48 + 96 = 48$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestfos12-kurvendiskussion1.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ДОСЛІДЖЕННЯ ФУНКЦІЇ I</span><span class="b-lab-what">Точки екстремуму й перегину</span></span></a>
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЛАБОРАТОРІЯ СТЕПЕНІВ</span><span class="b-lab-what">Дослідження степеневих функцій</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 12 клас · тематичний блок 2 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-uk/analysis.js"></script>
+</body>
+</html>
