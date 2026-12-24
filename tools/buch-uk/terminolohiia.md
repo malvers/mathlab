@@ -1526,3 +1526,11 @@ the uk-21 wording, only the LK additions are new. Keeps all decisions of uk-21 a
 | Anzeigetafel, Rugby-Pfosten | інформаційне табло, стійки воріт (регбі) |
 | Seil, Mast | трос, щогла |
 | Zehnmarkschein | банкнота в 10 німецьких марок |
+
+## uk-24 pruefung-uk
+
+(terms of the Abitur half and the start page, round 5, 24.12.2026)
+
+## uk-24b pruefung-uk
+
+(terms of the BLF and Vergleichsarbeit half, round 5, 24.12.2026)

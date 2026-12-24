@@ -86,3 +86,10 @@ Doc, 24.12.2026: "Ja, die ukrainischen Bücher, die können wir direkt anfangen.
 mathe12, mathe13, mathe12lk, mathe13lk, mathefos11, mathefos12) were already in every module; the prep only added their
 headings to `terminolohiia.md`. The LK books start from their Grundkurs book (mathe12lk ← mathe12-uk, ~65 % of the lines
 are the same German; mathe13lk ← mathe13-uk, mathegy12-uk, mathegy12lk-uk) - diff the German pages first.
+
+## Round 5 (24.12.2026): the Prüfungstraining
+
+Doc, 24.12.2026: "go now". The last Ukrainian book, `pruefung-uk`, in two halves as in tr/nl: uk-24 (start page and the
+17 Abitur chapters abi-*) and uk-24b (the 9 BLF chapters blf-* and the 9 Vergleichsarbeit chapters va-*). The prep wrote
+`HTML/buch/pruefung-uk/kapitel.js` (all 35 chapters, so both halves can run wrap.py from the start) and the two glossary
+headings. Scalar product: `\cdot` (·) in the text as in the widgets, never `\circ`; Bayes = Байєс (формула Байєса).
