@@ -1124,7 +1124,73 @@ integration, statistics, solids) and section 4; mathe13lk (uk-17) should reuse t
 
 ## uk-18 mathefos11-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-18 (FOS 11, Fachoberschule, 24.12.2026, Bunyakovskyi). Keeps every decision of uk-1 … uk-13 and uk-20 … uk-23 above (above all uk-13 mathe11-uk,
+the same level); the calmer upper-school tone («ти», no gendered past forms). No German page of this book is shared with another Ukrainian edition
+(line overlap ≤ 33 lines per chapter), so the whole book is translated fresh, with the wording of uk-13 where the content is the same. What FOS 11 added:
+
+- **Start page / kapitel.js:** title «Математика · Fachoberschule 11», short «Математика FOS 11»; Fachoberschule = фахова старша школа, 11 і 12 клас, practice in a
+  company in class 11, ends with the Fachhochschulreife (право вступати до університетів прикладних наук, Fachhochschule) — said once. Chips «12 РОЗДІЛІВ»,
+  «81 ГОДИНА + ПОГЛЯД УПЕРЕД»; Wahlbereich 2 = «Блок за вибором 2», k «В»; the chapter «Ausblicke» = lb «Погляд уперед», k «П», kicker «ПОГЛЯД УПЕРЕД · БЛОКИ ЗА
+  ВИБОРОМ 1 І 3». The chips «ABSCHLUSS LB 1/2» = «ПІДСУМОК БЛОКУ 1/2»; «Fit für Klausur n» = «ГОТУЄМОСЯ ДО КОНТРОЛЬНОЇ n»; Übung = «ТРЕНУВАННЯ»; GTR = графічний
+  калькулятор (German GTR named once in lb1-2), «GTR OHNE CAS» = «ГРАФІЧНИЙ КАЛЬКУЛЯТОР БЕЗ CAS».
+- **Numbers (lb1-1):** $\mathbb{N}$ with 0 as the German book (DIN 5473), the Ukrainian habit «натуральні числа зазвичай починають з 1» said once in the aside;
+  abbrechend / periodisch = скінченний / періодичний (десятковий дріб); Betrag = модуль; Struktur eines Terms = структура виразу (дія, яку виконують останньою);
+  binomische Formeln = формули скороченого множення (German named once), erste binomische Formel = квадрат суми; Formel umstellen = виразити величину з формули;
+  areas $S$, perimeter $P$ in the text (trapezium $S = \frac{a+c}{2}h$, triangle $S = \frac12 a h$ for the German $A = \frac12 g h$); Prozentwert / Grundwert =
+  частина $W$ / ціле $G$ (letters kept, uk-13); Mehrwertsteuer = ПДВ (German named once), netto / brutto = нетто / брутто; Prozentpunkt = відсотковий пункт;
+  Widerspruchsbeweis = доведення від супротивного.
+- **Functions, lines (lb1-2, lb1-4):** $f(x) = mx + n$ kept (gerade, lage widgets), $y = kx + b$ named once; Anstieg = кутовий коефіцієнт, Achsenabschnitt =
+  перетин з віссю $y$; $D(f)$, $E(f)$ with the German $D$, $W$ named once; sets $\{x \in \mathbb{R} \,|\, x \geq -4\}$ and the interval $[-4; +\infty)$ named once;
+  Senkrechter Test = тест вертикальної прямої; Steigungswinkel = кут нахилу, $\tan^{-1}$ in the text = $\arctan$ (renders arctg; the calculator key $\text{tan}^{-1}$
+  named once); Punkt-Steigungs-Form = рівняння прямої через точку з кутовим коефіцієнтом; Steigungsdreieck = трикутник підйому; 12 % Steigung (Straße) =
+  підйом 12 %; Fixkosten / variable Kosten = постійні / змінні витрати; Geradenschar = сім’я прямих; parallel / identisch / schneidend / orthogonal = паралельні /
+  збігаються / перетинаються / перпендикулярні; Gleichsetzungs- / Einsetzungs- / Additionsverfahren = спосіб порівняння / підстановки / додавання; Weg-Zeit-Diagramm =
+  графік залежності шляху від часу.
+- **Equations (lb1-3):** Lösungsmenge $L$ kept (named once «від нім. Lösungsmenge»), Grundmenge = основна множина $G$, $L = \{\,\}$ with «коренів немає»;
+  Bruchgleichung = дробове рівняння, Definitionsbereich of an equation = область допустимих значень $D$, Hauptnenner = спільний знаменник, Scheinlösung = сторонній
+  корінь; Halbgerade (number line) = промінь, Rand gefüllt / leer = зафарбована / порожня (виколота) точка; al-ǧabr / al-muqābala = аль-джабр («відновлення») /
+  аль-мукабала («зіставлення»).
+- **Quadratics (lb1-5, lb1-6):** as uk-13: Scheitelpunktform = запис через вершину $a(x - d)^2 + e$, vertex $S(d; e)$, allgemeine Form = загальний вигляд,
+  Normalform $x^2 + px + q$ = зведений вигляд, Normalparabel = парабола $y = x^2$; the German $D = (p/2)^2 - q$ with the Ukrainian $b^2 - 4ac$ named once;
+  Nullproduktsatz = умова рівності добутку нулю; Linearfaktorform = розклад на лінійні множники; Funktionenschar = сім’я функцій, Fallunterscheidung = розгляд
+  випадків, Grenzfall = граничний випадок, Ortskurve = геометричне місце (вершин); Brennspiegel = запалювальне дзеркало, Brennpunkt = фокус; Kettenlinie = ланцюгова
+  лінія, Hängebrücke = висячий міст.
+- **Polynomials (lb1-7):** ganzrationale Funktion = ціла раціональна функція (многочлен) — the chapter title «Многочлени»; Grad = степінь, Leitkoeffizient = старший
+  коефіцієнт, Absolutglied = вільний член, Vielfachheit = кратність, Verhalten im Unendlichen = поведінка на нескінченності, Substitution = заміна змінної.
+- **Probability (lb2-1 … lb2-3):** Ergebnis = результат (елементарна подія), Ergebnismenge = множина результатів, Ereignismenge = множина подій, sicher / unmöglich =
+  вірогідна / неможлива; Laplace-Experiment = експеримент Лапласа (класичне означення ймовірності); Gesetz der großen Zahlen = закон великих чисел; Additionssatz =
+  теорема додавання; Regeln von de Morgan = закони де Моргана; Pasch = дубль; coin Г / Ч, colours $\text{ч}$ / $\text{ж}$ / $\text{с}$ (lower case, uk-4),
+  good / defective parts $\text{п}$ / $\text{б}$, sports $\text{Ф}$ / $\text{В}$; stochastisch unabhängig = незалежні, Multiplikationsregel = правило множення;
+  Pfadregeln = правила для гілок (1-ше правило множення, 2-ге правило додавання), Baumdiagramm = дерево ймовірностей, mit / ohne Zurücklegen = з поверненням /
+  без повернення, Vierfeldertafel = таблиця 2 × 2 (German named once), natürliche Häufigkeiten = природні частоти; Ziegenproblem = задача Монті Голла (задача про кіз);
+  Zählprinzip = правило добутку (German named once), Permutation / Variation / Kombination = перестановка $P_n$ / розміщення $A_n^k$ / комбінація $C_n^k$
+  (з повтореннями / без повторень), $\binom{n}{k}$ = $C_n^k$ in the whole text (German «n über k» named once), Fakultät = факторіал; Urnenmodell = модель урни,
+  Grundfall = основний випадок; Bernoulli-Kette der Länge $n$ = схема Бернуллі з $n$ випробувань (German named once), Treffer / Niete = успіх / невдача;
+  Lotto „6 aus 49“ = лото «6 із 49», Superzahl = «суперчисло»; anagrams OTTO → АННА, ANANAS → АНАНАС (same letter counts), MISSISSIPPI kept.
+- **Finance (wb2):** Zinseszins = складні відсотки, einfache Zinsen = прості відсотки, Aufzinsungsfaktor = множник нарощення $q$, Barwert = теперішня вартість
+  (дисконтування), Laufzeit = строк, Sparplan = план заощаджень, Ratentilgung = диференційоване погашення, Annuitätentilgung = ануїтетне погашення, Annuität = ануїтет,
+  Tilgung = погашення, Restschuld = залишок боргу, Tilgungsplan = графік погашення, effektiver Jahreszins = ефективна річна ставка, Skonto = знижка (сконто),
+  Dispozins = відсоткова ставка за овердрафтом (German named once), Ratenkauf = купівля в розстрочку, Faustregel 72 = правило 72; Eulersche Zahl = число Ейлера.
+  The spreadsheet formulas stay as in the German book (`$B$2` in `<code>`: encheck reports raw$ «$B$» — the German and Turkish pages too).
+- **Outlooks (exkurse):** Schaltalgebra = алгебра логіки (булева алгебра; German named once), Konjunktion / Disjunktion / Negation = кон’юнкція / диз’юнкція /
+  заперечення, UND / ODER / NICHT = І / АБО / НЕ, Reihen- / Parallelschaltung = послідовне / паралельне з’єднання, Wechselschaltung = прохідні вимикачі (uk0),
+  Öffner = розмикальний контакт, Wahrheitstafel = таблиця істинності, Schaltterm = логічний вираз схеми, Distributivgesetz = розподільний закон, Halbaddierer /
+  Volladdierer = напівсуматор / повний суматор, Übertrag = перенесення; komplexe Zahlen as uk-12 (комплексна площина / площина Гаусса, дійсна / уявна частина,
+  модуль, спряжене число). The schaltung widget strings (Schaltung, Schalter … umlegen, Quelle, the aria-label, «Term … jetzt … Lampe an/aus») are in zahlen.js
+  under uk-18; «Lampe an/aus» by two rules (known.json via --accept).
+
+| German | Ukrainian |
+|---|---|
+| Handytarif, Grundgebühr | мобільний тариф, абонентська плата |
+| Parkhaus (je angefangene Stunde) | паркінг (за кожну розпочату годину) |
+| Lagerhalle, Hallentor | склад, ворота складу |
+| Rösterei | обсмажувальня (кави) |
+| Prüfgerät, aussortieren, Ausschuss | контрольний прилад, відбраковувати, брак |
+| Reißzwecke | канцелярська кнопка |
+| Rampe für Rollstühle | пандус для інвалідних візків |
+| Ausbildungsvergütung | винагорода за професійне навчання |
+| Girokonto | поточний рахунок |
+| Alarmanlage | сигналізація |
 
 ## uk-19 mathefos12-uk
 

@@ -28,6 +28,9 @@ window.BuchUK && BuchUK.add('zahlen', {
         // komplex (wb): Rechenart = дія, Betrag = модуль
         'Rechenart': 'Дія', 'Gaußsche Zahlenebene mit zwei komplexen Zahlen als Pfeile': 'Комплексна площина з двома комплексними числами у вигляді стрілок', 'Ergebnis': 'Результат',
         // book uk-18 mathefos11-uk:
+        // schaltung (Schaltung = схема, Schalter umlegen = перемкнути вимикач, Quelle = джерело струму)
+        'Schaltung': 'Схема', 'Schalter $a$ umlegen': 'Перемкнути вимикач $a$', 'Schalter $b$ umlegen': 'Перемкнути вимикач $b$',
+        'Schalter a': 'Вимикач a', 'Schalter b': 'Вимикач b', 'Quelle': 'Джерело',
     },
     phrase: [
         // uk0: the helpers of the module (outside every widget; check.mjs zahlen/*)
@@ -51,6 +54,9 @@ window.BuchUK && BuchUK.add('zahlen', {
         ['Wegen $\\mathrm{i}^2 = -1$ wird aus dem letzten Summanden eine reelle Zahl. Die Beträge multiplizieren sich, die Winkel addieren sich.',
             'Оскільки $\\mathrm{i}^2 = -1$, останній доданок стає дійсним числом. Модулі перемножуються, а кути додаються.'],
         // book uk-18 mathefos11-uk:
+        // schaltung: the aria-label of the svg (a phrase, uk-8) and the line under the circuit (L is the lamp)
+        ['Stromkreis mit zwei Schaltern und einer Lampe', 'Електричне коло з двома вимикачами й лампою'],
+        ['Term: $L = ', 'Вираз: $L = '], ['$ · jetzt: $a = ', '$ · зараз: $a = '],
         // titelbildfos11: the aria-label of the cover (a phrase, as uk-13)
         ['Titelbild: zwei Geraden mit Schnittpunkt, eine Parabel, eine Funktion dritten Grades mit drei Nullstellen und ein Säulendiagramm',
             'Обкладинка: дві прямі, що перетинаються, парабола, функція третього степеня з трьома нулями та стовпчаста діаграма'],
@@ -65,5 +71,7 @@ window.BuchUK && BuchUK.add('zahlen', {
         [/^Nein, \$(.+?)\$ gehört nicht zu den (natürliche|ganze|rationale|reelle) Zahlen\./, (m, x, k) => 'Ні, $' + x + '$ не є ' + { 'natürliche': 'натуральним', 'ganze': 'цілим', 'rationale': 'раціональним', 'reelle': 'дійсним' }[k] + ' числом.'],
         // book uk-12 mathegy10-uk:
         // book uk-18 mathefos11-uk:
+        // schaltung: "→ Lampe <b>an</b>" / "<b>aus</b>" (the rules run before the pieces)
+        [/→ Lampe <b>an<\/b>/g, '→ лампа <b>світить</b>'], [/→ Lampe <b>aus<\/b>/g, '→ лампа <b>не світить</b>'],
     ]
 });
