@@ -946,6 +946,11 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   чутливість / специфічність, falsch positiv = хибнопозитивний. Event letters from Ukrainian words in \text{…}: Bus / verspätet = $\text{А}$ (автобус) /
   $\text{З}$ (запізнення), Brille / liest = $\text{О}$ / $\text{Ч}$, fehlerhaft = $\text{Б}$; the widget letters $K$ (krank) and $G$ (gesund) stay and
   are explained once; $I$, $T$ (інформатика, театральний гурток) and $M_1$, $M_2$ (верстат) look the same in both alphabets and stay.
+- **Random variables (lb1-2):** as uk-6 / uk-12: $M(X)$, $D(X)$, $\sigma = \sigma(X)$ (German $E(X)$, $V(X)$ named once in the Merke boxes), placeholders
+  «M(X) =», «D =»; Stabdiagramm = стовпчаста діаграма, Einsatz / Auszahlung / Gewinn = ставка / виплата / виграш, faires Spiel = справедлива гра,
+  Glücksrad = колесо фортуни, Tombola = благодійна лотерея, Klassenkasse = класна каса, Abfüllanlage = лінія фасування, Versicherungsprämie =
+  страховий внесок; Streuung = розсіяння; coins Г / Ч (ГГЧ …); Petersburger Spiel = петербурзька гра, Nutzen = корисність; Chuck-a-luck stays a name;
+  the games A and B keep their Latin letters.
 
 ## uk-15 mathe13-uk
 
