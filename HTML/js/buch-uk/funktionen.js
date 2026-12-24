@@ -222,6 +222,8 @@ window.BuchUK && BuchUK.add('funktionen', {
         // cover (lb4-4): the aria-label of the hero picture
         ['Graphen der Grundfunktionen', 'Графіки основних функцій'],
         // book uk-13 mathe11-uk:
+        // the cover (titelbild, start page; an SVG aria-label only matches as a phrase)
+        ['Titelbild: Parabel, Sinuskurve, Exponentialfunktion und Gerade', 'Обкладинка: парабола, синусоїда, показникова функція і пряма'],
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
