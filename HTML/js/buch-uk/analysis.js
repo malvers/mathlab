@@ -19,6 +19,9 @@ window.BuchUK && BuchUK.add('analysis', {
         // graph labels (data-labels of the hero graphs lb2-2, lb2-5; gy7 / gy11lk have 'Tangente' too, but those modules are not loaded here)
         'Tangente': 'Дотична', 'Wendetangente': 'Дотична в точці перегину',
         // book uk-15 mathe13-uk:
+        // gewinn (lb6): Kosten / Erlös / Gewinn = витрати / виручка / прибуток (the letters K, E, G stay), Stück = шт.
+        'Verkaufspreis $p$ (€ pro Stück)': 'Ціна продажу $p$ (€ за виріб)', 'x in Stück': 'x, шт.', 'Kosten, Erlös und Gewinn': 'Витрати, виручка й прибуток',
+        'Bei diesem Preis wird nie Gewinn gemacht.': 'За такої ціни прибутку немає за жодного обсягу.', 'Kein positives Gewinnmaximum.': 'Додатного максимального прибутку немає.',
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:
@@ -92,6 +95,10 @@ window.BuchUK && BuchUK.add('analysis', {
         ['Titelbild: Kurve mit Wendetangente und Ableitung, Binomialverteilung und ein Vektor im Raum',
             'Обкладинка: крива з дотичною в точці перегину та її похідна, біноміальний розподіл і вектор у просторі'],
         // book uk-15 mathe13-uk:
+        // gewinn (lb6): Gewinnschwelle = поріг рентабельності, Gewinngrenze = межа прибутковості, Gewinnmaximum = максимальний прибуток
+        ['Gewinnschwelle bei $x \\approx ', 'Поріг рентабельності при $x \\approx '], ['$, Gewinngrenze bei $x \\approx ', '$, межа прибутковості при $x \\approx '],
+        ['Gewinn ab $x \\approx ', 'Прибуток починається від $x \\approx '], ['Gewinnmaximum: $G\'(x) = 0$ bei $x \\approx ', 'Максимальний прибуток: $G\'(x) = 0$ при $x \\approx '],
+        ['$ Stück, $G \\approx ', '$ шт., $G \\approx '], ['$ Stück.', '$ шт.'],
         // book uk-16 mathe12lk-uk:
         // book uk-17 mathe13lk-uk:
         // book uk-18 mathefos11-uk:

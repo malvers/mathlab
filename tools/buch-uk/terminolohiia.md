@@ -1066,7 +1066,53 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
 
 ## uk-15 mathe13-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-15 (BGY 13, Grundkurs, round 4, 24.12.2026). Keeps the decisions of uk-20 (GY 11: lines and planes are introduced the same way) and uk-21 (GY 12:
+integration, statistics, solids) and section 4; mathe13lk (uk-17) should reuse these pages. What Berufliches Gymnasium 13 added or decided:
+
+- **Start page / kapitel.js:** title «Математика · Berufliches Gymnasium 13», short «Математика BGY 13», Berufliches Gymnasium explained once («професійна
+  гімназія з економічним, технічним чи іншим профілем», 11–13 клас, ends with the Abitur ≈ НМТ + атестат); Grundkurs / Leistungskurs named once. Chips
+  «11 РОЗДІЛІВ», «76 ГОДИН + ПІДГОТОВКА ДО ABITUR». Wahlpflicht 1 = «Обов’язковий блок за вибором 1», chapter k **«В.1» … «В.3»** (Cyrillic В), Abitur k «А», lb «Abitur».
+- **Integration (lb3-1 … lb3-4):** as uk-21 (первісна, невизначений / визначений інтеграл, відновлена величина, основна теорема = формула Ньютона — Лейбніца said
+  once, адитивність за проміжком, лінійність). Potenz- / Faktor- / Summenregel = інтеграл степеня / сталий множник / інтеграл суми; ganzrational = многочлен;
+  e-Funktion = експонента; Area **$S$** in the text (German $A$ named once in the Merke of lb3-3), the data-ph «S =». Rechteck- (Mittelpunkte) / Trapezmethode =
+  метод прямокутників (середніх) / метод трапецій, Stützstellen = вузли, Linkskurve = графік опуклий униз, Sehne = хорда; Keplersche Fassregel = формула Кеплера для
+  бочок («формула Сімпсона» said once). Mittelwert einer Funktion = середнє значення функції $\bar f$. Units Cyrillic: л/хв, кВт·год, кВт·хв, Н/м, Дж, м³/год.
+- **Statistics (lb4-1, lb4-2):** as uk-21 (генеральна сукупність, вибірка, обсяг, вибіркове середнє / дисперсія, критерій значущості, рівень значущості,
+  критичне значення, помилка першого / другого роду, статистично значущий, однобічний / двобічний, лівобічний / правобічний). Schätzproblem / Testproblem =
+  задача оцінювання / задача перевірки, repräsentativ = репрезентативна, Verzerrung = зміщення, Selbstauswahl = самовідбір, Prozentpunkt = відсотковий пункт,
+  Gegenhypothese = альтернативна гіпотеза, Testgröße = статистика критерію, Entscheidungsregel = правило рішення, verwerfen = відхиляти.
+  **The rejection region keeps the widget's $\overline{A}$** in the text of this book (unlike uk-21's $K$), because the signifikanztest widget on the same page writes
+  «Критична область (червона): $\overline{A} = …$»; the German word Ablehnungsbereich named once. Sets with semicolons $\{69;\ \ldots;\ 100\}$. $C_8^4$ for $\binom84$,
+  $M(X)$ for $E(X)$ (data-ph «M(X) =» in abi). Wappen = герб, gezinkt = підроблена (монета), the lady tasting tea = «леді, яка дегустує чай».
+- **Lines and planes (wp1-1 … wp1-3):** as uk-20: Stützpunkt / Stützvektor = опорна точка / опорний вектор, Richtungsvektor = напрямний вектор, Spannvektoren =
+  напрямні вектори площини, Parametergleichung / Parameterform = параметричне рівняння (the Ukrainian coordinate-wise form named once in wp1-1), Punktprobe =
+  перевірка точки, Spurpunkte of a line = **сліди** ($S_{xy}$ stays), Spurpunkte of a plane = точки перетину з осями ($S_x$, $S_y$, $S_z$), Spurdreieck =
+  трикутник, який площина відтинає на осях. Koordinatengleichung = **загальне рівняння площини** (German word and «координатна форма» of the widget named once,
+  Ukrainian $Ax + By + Cz + D = 0$ named once), Achsenabschnittsform = рівняння у відрізках, Lagebeziehungen = взаємне розміщення, identisch / parallel /
+  schneidend / windschief = збігаються / паралельні / перетинаються / мимобіжні, Schnittwinkel = кут між прямими / прямою й площиною / площинами (chapter title
+  «Кути в просторі»). Points $A(1; 2; 3)$, row vectors $(1;\ 2;\ 1)$ (as uk-21), columns stay; the scalar product keeps the German $\circ$ (as uk-21, the
+  Ukrainian $\cdot$ named once in wp1-1). Solids: $S_\text{осн}$, $S_\text{біч}$, $S_\text{повн}$ for $G$, $M$, $O$ (as the pyramide widget; German letters named once).
+- **Further applications (lb6):** Funktionenschar = сім’я функцій, Ortskurve = геометричне місце точок (German named once), Scheitel = вершина параболи,
+  Lösbarkeit = розв’язність, Stufenform = східчастий вигляд. Kosten / Erlös / Gewinn = витрати / виручка / прибуток, **the letters $K$, $E$, $G$ stay** (the gewinn
+  widget draws them; the German words named once), Fixkosten / variable Kosten = постійні / змінні витрати, Grenzkosten / Grenzerlös = граничні витрати /
+  гранична виручка, Gewinnschwelle / Gewinngrenze = поріг рентабельності / межа прибутковості, Gewinnzone = зона прибутковості, Gewinnmaximum = максимальний
+  прибуток, Stückkosten = витрати на один виріб, Betriebsoptimum = оптимум виробництва, Preisuntergrenze = нижня межа ціни, ertragsgesetzlich = за законом спадної
+  віддачі, Stück = виріб / «шт.» in the widget; Cournotscher Punkt = точка Курно. H, T stay (uk-20).
+- **Abitur (abi):** Gebiet = галузь, Checkliste = чек-лист, Abituraufgabe = завдання формату Abitur, Operatoren = дієслова-вимоги, Folgefehler = наслідкові помилки,
+  sub-items а) … д). Links to BGY 11 / BGY 12 go to the German pages with «(німецькою)» / «(НІМЕЦЬКОЮ)» (mathe11-uk, mathe12-uk are not live yet).
+
+| German | Ukrainian |
+|---|---|
+| Stausee, Hochwasser, Zuflussrate | водосховище, повінь, швидкість притоку |
+| Tacho-Protokoll | запис спідометра |
+| Wasserkocher, Solarmodul | електрочайник, сонячна панель |
+| Glasscheibe, Laserpointer, Drohne | скляна шибка, лазерна указка, дрон |
+| Dachboden, First, Traufe | горище, гребінь, карниз |
+| Zelt, Zeltstoff | намет, наметова тканина |
+| Moskauer Papyrus, Elle, Pyramidenstumpf | Московський математичний папірус, лікоть, зрізана піраміда |
+| Rücksendung, Online-Shop, Verpackung | повернення, інтернет-магазин, пакування |
+| Abfüllmaschine, Packung | фасувальна машина, упаковка |
+| Rauchmelder, Corona-Test, Gericht | датчик диму, тест на коронавірус, суд |
 
 ## uk-16 mathe12lk-uk
 

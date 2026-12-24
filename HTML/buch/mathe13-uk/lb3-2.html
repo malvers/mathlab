@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика BGY 13 · Розділ 3.2 · Визначений інтеграл | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Відновлена величина, властивості, основна теорема. Розділ 3.2 інтерактивного підручника Математика · Berufliches Gymnasium 13: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 13</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">РОЗДІЛ 3.2 · ТЕМАТИЧНИЙ БЛОК 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ 3.2 · ТЕМАТИЧНИЙ БЛОК 3 · ВЕРЕСЕНЬ</p>
+            <h1>Визначений інтеграл</h1>
+            <p class="b-hero-lead">Скільки води в баку, якщо відомо лише, як швидко вона надходить і витікає? Яку відстань проїхав автомобіль, якщо відомі лише покази спідометра?
+                Відповідь — це <b>площа</b> під графіком, визначений інтеграл. А <b>основна теорема</b> показує, як обчислити цю площу за допомогою первісної
+                в один рядок. Вона об’єднує диференціювання й інтегрування в одну теорію.</p>
+            <div class="b-chips"><span class="b-chip">8 ГОД.</span><span class="b-chip">2 ПУНКТИ</span><span class="b-chip">ОСНОВНА ТЕОРЕМА</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["-0.5*x^2+3*x"]' data-labels='["r"]' data-lat="[7.6]" data-x="-0.5,9.5" data-y="-8,6" data-xl="t" data-yl="r" data-h="240" data-aria="Швидкість притоку й витікання води в баку"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>тлумачити визначений інтеграл як <b>відновлену величину</b></li>
+                <li>обчислювати величини за <b>швидкістю зміни</b> та початковим значенням</li>
+                <li>застосовувати <b>властивості</b> інтеграла: адитивність за проміжком, лінійність</li>
+                <li>обчислювати інтеграли за <b>основною теоремою</b> $\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="150" data-ph="км"><p class="b-q-text">Потяг їде 2,5 години зі швидкістю 60 км/год. Яку відстань він проїде?</p><div class="b-sol"><p>$60 \cdot 2{,}5 = 150$ км</p></div></div>
+            <div class="b-q" data-ans="1/3" data-tol="0.0005" data-ph="Множник"><p class="b-q-text">$\int x^2\,\mathrm{d}x = a \cdot x^3 + C$. Чому дорівнює $a$?</p><div class="b-sol"><p>$\tfrac13$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="Площа"><p class="b-q-text">Чому дорівнює площа трапеції з основами 2 і 4 та висотою 4?</p><div class="b-sol"><p>$\tfrac{2 + 4}{2} \cdot 4 = 12$</p></div></div>
+            <div class="b-q" data-ans="8" data-ph="F(2) ="><p class="b-q-text">$F(x) = x^3$. Чому дорівнює $F(2) - F(0)$?</p><div class="b-sol"><p>$8 - 0 = 8$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk">
+            <div class="b-box-title">БАК ІЗ ВОДОЮ</div>
+            <div class="b-text"><p>У баку 20 л води. Швидкість притоку дорівнює $r(t) = -0{,}5t^2 + 3t$ (л/хв). Від’ємні значення означають, що вода витікає.</p>
+                <ul><li>Коли вода надходить, а коли витікає? Коли в баку найбільше води?</li><li>Оцініть за клітинками під графіком, скільки води буде в баку через 6 хвилин.</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ЗАПИС СПІДОМЕТРА</div>
+            <div class="b-text"><p>Автомобіль їде 10 секунд зі сталою швидкістю 20 м/с, потім 5 секунд зі швидкістю 30 м/с.</p>
+                <ul><li>Побудуйте графік швидкості. Яку відстань проїхав автомобіль?</li><li>До чого тут площа під графіком?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span>
+        </div>
+        <div class="b-box b-erk">
+            <div class="b-box-title">ПЛОЩА Й ПЕРВІСНА</div>
+            <div class="b-text"><p>Фігура під прямою $f(x) = 2x$ від 0 до $b$ — трикутник.</p>
+                <ul><li>Обчисліть його площу для $b = 1, 2, 3$ і в загальному вигляді.</li><li>Яка функція від $b$ виходить? Знайдіть її похідну.</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Відновлена величина" data-toc-k="1" data-toc-short="1 Величина">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Інтеграл як відновлена величина</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>У записі спідометра автомобіль проїжджає $20 \cdot 10 + 30 \cdot 5 = 350$ м. Це якраз площа під графіком швидкості: два прямокутники.</p></div></div>
+            <div class="b-text"><p>Якщо швидкість зміни не є сталою на окремих відрізках, час розбивають на багато малих проміжків, на яких вона майже стала, і додають добутки «швидкість × час».
+                Якщо розбиття робити дедалі дрібнішим, у границі отримуємо площу під графіком — <b>визначений інтеграл</b>.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ВІДНОВЛЕНА ВЕЛИЧИНА</div>
+                <div class="b-text">
+                    <p>Якщо $r(t)$ — швидкість зміни величини $B(t)$, а $B(a)$ — її початкове значення, то $$B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t.$$</p>
+                    <p>Інтеграл вимірює <b>загальну зміну</b> за проміжок часу від $a$ до $b$. Площі над віссю $t$ враховуються зі знаком «плюс» (зростання), під віссю — зі знаком <b>«мінус»</b> (спадання).</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Одиниці:</b> швидкість у л/хв, помножена на час у хв, дає літри. Одиниця інтеграла завжди — «одиниця швидкості зміни, помножена на одиницю $t$».</p>
+            <p class="b-note"><b>Приклади:</b> швидкість → шлях, швидкість притоку → об’єм, потужність → енергія, граничні витрати → витрати.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВІД ШВИДКОСТІ ЗМІНИ ДО ВЕЛИЧИНИ</div>
+        <p class="b-help" style="margin:0 0 12px">Пересувай час $t$. Угорі зростає площа під графіком швидкості зміни (жовта — додатна, червона — від’ємна), унизу — сама величина.</p>
+        <div data-widget="bestand"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 1 · БАК ІЗ ВОДОЮ</div>
+            <div class="b-text"><p>Скільки води буде в баку через 6 і через 9 хвилин? (Первісна функції $r$: $R(t) = -\tfrac16 t^3 + \tfrac32 t^2$.)</p></div>
+            <div class="b-sol"><p>$B(6) = 20 + R(6) - R(0) = 20 + (-36 + 54) = 38$ л. $B(9) = 20 + (-121{,}5 + 121{,}5) = 20$ л.
+                <span class="b-res">Через 9 хвилин витекло стільки ж води, скільки перед тим надійшло.</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 2 · ПОЇЗДКА АВТОМОБІЛЕМ</div>
+            <div class="b-text"><p>Автомобіль їде зі швидкістю $v(t) = 1{,}2t^2 - 0{,}1t^3$ (м/с) від $t = 0$ до $t = 12$. Яку відстань він проїде?</p></div>
+            <div class="b-sol"><p>Первісна: $s(t) = 0{,}4t^3 - 0{,}025t^4$. Шлях: $s(12) - s(0) = 691{,}2 - 518{,}4 = 172{,}8$ м.</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Басейн 30 хвилин наповнюють зі сталою швидкістю 40 л/хв, потім 10 хвилин спорожнюють зі швидкістю 20 л/хв. Спочатку в ньому 500 л. Скільки води буде наприкінці?</p></div>
+            <div class="b-sol"><p>$500 + 40 \cdot 30 - 20 \cdot 10 = 1500$ л</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Підприємство виробляє $p(t) = 200 + 20t$ виробів на день. Скільки виробів буде виготовлено за перші 10 днів?</p></div>
+            <div class="b-sol"><p>Первісна $200t + 10t^2$, отже, $2000 + 1000 = 3000$ виробів. (Геометрично: трапеція з висотами 200 і 400.)</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Бак із водою: коли в ньому найбільше води і скільки саме? Поясни за допомогою швидкості зміни.</p></div>
+            <div class="b-sol"><p>Кількість води зростає, доки $r(t) > 0$, тобто до $t = 6$. Там максимум — 38 л (приклад 1).</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Покажи на прикладі бака: при якому $t > 0$ у баку знову рівно стільки води, скільки було на початку?</p></div>
+            <div class="b-sol"><p>$R(t) = -\tfrac16 t^3 + \tfrac32 t^2 = 0 \Rightarrow t^2(9 - t) = 0 \Rightarrow t = 9$ хв.</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="350" data-ph="м"><p class="b-q-text">10 с зі швидкістю 20 м/с, потім 5 с зі швидкістю 30 м/с. Яку відстань проїде автомобіль?</p><div class="b-sol"><p>$200 + 150 = 350$ м</p></div></div>
+        <div class="b-q" data-ans="38" data-ph="Літри"><p class="b-q-text">Скільки води буде через 6 хвилин у баку з прикладу 1?</p><div class="b-sol"><p>38 л</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Властивості й основна теорема" data-toc-k="2" data-toc-short="2 Основна теорема">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Властивості інтеграла й основна теорема</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Фігура під $f(x) = 2x$ від 0 до $b$ — трикутник із площею $\tfrac12 \cdot b \cdot 2b = b^2$. Функція $b \mapsto b^2$ — це <b>первісна</b> функції $2x$!</p></div></div>
+            <div class="b-text"><p>Це не випадково. «Функція площі» в кожній точці зростає якраз так швидко, як високо там лежить графік, тож її похідна — це сама $f$.
+                Звідси випливає: будь-яка первісна дає площу як різницю своїх значень на межах.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · ОСНОВНА ТЕОРЕМА ДИФЕРЕНЦІАЛЬНОГО Й ІНТЕГРАЛЬНОГО ЧИСЛЕННЯ</div>
+                <div class="b-text">
+                    <p>Якщо $F$ — первісна неперервної функції $f$, то $$\int_a^b f(x)\,\mathrm{d}x = \Big[F(x)\Big]_a^b = F(b) - F(a).$$ В українських підручниках це формула Ньютона — Лейбніца.</p>
+                    <p><b>Властивості:</b> $\int_a^b f\,\mathrm{d}x + \int_b^c f\,\mathrm{d}x = \int_a^c f\,\mathrm{d}x$ (адитивність за проміжком) · $\int_a^b (c \cdot f + g)\,\mathrm{d}x = c\int_a^b f\,\mathrm{d}x + \int_a^b g\,\mathrm{d}x$ (лінійність) ·
+                        $\int_a^a f\,\mathrm{d}x = 0$ · $\int_b^a f\,\mathrm{d}x = -\int_a^b f\,\mathrm{d}x$</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Стала $C$</b> у різниці $F(b) - F(a)$ скорочується. Тож завжди можна брати найпростішу первісну.</p>
+            <p class="b-note"><b>Означення:</b> строго кажучи, інтеграл — це границя сум площ прямокутників, див. розділ 3.4. Основна теорема показує, що найчастіше обчислювати цю границю не потрібно.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ВИЗНАЧЕНИЙ ІНТЕГРАЛ</div>
+        <p class="b-help" style="margin:0 0 12px">Перетягуй межі $a$ і $b$ уздовж осі $x$. Інтеграл — це сума жовтих площ мінус сума червоних.</p>
+        <div data-widget="integral"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 3 · ЗА ОСНОВНОЮ ТЕОРЕМОЮ</div>
+            <div class="b-text"><p>Обчисли $\int_0^2 x^2\,\mathrm{d}x$ і $\int_1^3 (2x + 1)\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\Big[\tfrac13 x^3\Big]_0^2 = \tfrac83 \approx 2{,}667$ · $\Big[x^2 + x\Big]_1^3 = 12 - 2 = 10$</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">ПРИКЛАД 4 · СИНУС І ЕКСПОНЕНТА</div>
+            <div class="b-text"><p>Обчисли $\int_0^{\pi} \sin x\,\mathrm{d}x$ і $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\Big[-\cos x\Big]_0^{\pi} = 1 - (-1) = 2$ · $\Big[\mathrm{e}^x\Big]_0^1 = \mathrm{e} - 1 \approx 1{,}718$</p></div>
+        </div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="5">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли: а) $\int_0^3 x\,\mathrm{d}x$ &nbsp; б) $\int_1^2 4x^3\,\mathrm{d}x$ &nbsp; в) $\int_0^2 (3x^2 - 2x + 1)\,\mathrm{d}x$ &nbsp; г) $\int_0^{\pi/2} \cos x\,\mathrm{d}x$</p></div>
+            <div class="b-sol"><p>а) $4{,}5$ &nbsp; б) $16 - 1 = 15$ &nbsp; в) $8 - 4 + 2 = 6$ &nbsp; г) $1$</p></div>
+        </div>
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли $\int_1^4 \sqrt{x}\,\mathrm{d}x$ і $\int_1^4 \dfrac{1}{x^2}\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\Big[\tfrac23 x^{\frac32}\Big]_1^4 = \tfrac{16}{3} - \tfrac23 = \tfrac{14}{3} \approx 4{,}667$ · $\Big[-\tfrac1x\Big]_1^4 = -\tfrac14 + 1 = \tfrac34$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Відомо, що $\int_0^2 f(x)\,\mathrm{d}x = 5$ і $\int_2^6 f(x)\,\mathrm{d}x = -3$. Знайди $\int_0^6 f\,\mathrm{d}x$, $\int_6^2 f\,\mathrm{d}x$ і $\int_0^2 3f(x)\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$2$; $3$; $15$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>При якому $b > 0$ справджується $\int_0^b x^2\,\mathrm{d}x = 9$?</p></div>
+            <div class="b-sol"><p>$\tfrac13 b^3 = 9 \Rightarrow b^3 = 27 \Rightarrow b = 3$</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Знайди $\int_{-2}^{2} (x^3 - 4x)\,\mathrm{d}x$ без обчислень і поясни це симетрією. Чи дорівнює він площі фігури?</p></div>
+            <div class="b-sol"><p>Графік симетричний відносно початку координат, площі ліворуч і праворуч взаємно знищуються: інтеграл дорівнює 0. А от площа фігури дорівнює $2 \cdot 4 = 8$ (розділ 3.3).</p></div>
+        </div>
+    </div>
+
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="8/3" data-tol="0.001" data-ph="Значення"><p class="b-q-text">Обчисли $\int_0^2 x^2\,\mathrm{d}x$.</p><div class="b-sol"><p>$\tfrac83$</p></div></div>
+        <div class="b-q" data-ans="2" data-ph="Значення"><p class="b-q-text">Обчисли $\int_0^{\pi} \sin x\,\mathrm{d}x$.</p><div class="b-sol"><p>2</p></div></div>
+        <div class="b-q" data-ans="-5" data-ph="Значення"><p class="b-q-text">$\int_1^4 f(x)\,\mathrm{d}x = 5$. Чому дорівнює $\int_4^1 f(x)\,\mathrm{d}x$?</p><div class="b-sol"><p>Межі переставлено: $-5$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="Повтори · Поглиб · Пов’яжи" data-toc-k="П" data-toc-short="Вправи">
+    <div class="b-band"><span class="b-band-tag">ПОВТОРИ · ПОГЛИБ · ПОВ’ЯЖИ</span></div>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1">
+            <div class="b-task-q"><p>Обчисли $\int_{-1}^{1} (x^2 + 1)\,\mathrm{d}x$ і $\int_0^1 (\mathrm{e}^x - x)\,\mathrm{d}x$.</p></div>
+            <div class="b-sol"><p>$\Big[\tfrac13 x^3 + x\Big]_{-1}^{1} = \tfrac43 + \tfrac43 = \tfrac83$ · $\Big[\mathrm{e}^x - \tfrac12 x^2\Big]_0^1 = \mathrm{e} - 0{,}5 - 1 \approx 1{,}218$</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p>Пружину жорсткістю $D = 200$ Н/м розтягують на 10 см. Сила дорівнює $F(s) = D \cdot s$. Обчисли роботу $W = \int_0^{0{,}1} F(s)\,\mathrm{d}s$.</p></div>
+            <div class="b-sol"><p>$\Big[100 s^2\Big]_0^{0{,}1} = 1$ Дж</p></div>
+        </div>
+        <div class="b-task" data-lvl="2">
+            <div class="b-task-q"><p><b>Зв’язок із 12 класом:</b> граничні витрати підприємства дорівнюють $K'(x) = 0{,}06x^2 - 2{,}4x + 30$ (€ за виріб), постійні витрати — 200 €. Знайди функцію витрат і витрати на 40 виробів.</p></div>
+            <div class="b-sol"><p>$K(x) = 0{,}02x^3 - 1{,}2x^2 + 30x + 200$, $K(40) = 1280 - 1920 + 1200 + 200 = 760$ €</p></div>
+        </div>
+        <div class="b-task" data-lvl="3">
+            <div class="b-task-q"><p>Поясни наочно, чому функція площі $A(b) = \int_0^b f(x)\,\mathrm{d}x$ має похідну $A'(b) = f(b)$.</p></div>
+            <div class="b-sol"><p>Якщо $b$ збільшити на мале $h$, додається вузька смужка — майже прямокутник шириною $h$ і висотою $f(b)$.
+                Отже, $\tfrac{A(b + h) - A(b)}{h} \approx f(b)$, а в границі при $h \to 0$ — рівно $f(b)$.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: учитель Ньютона" data-toc-k="Е" data-toc-short="Барроу">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">ХТО ПЕРШИМ ПОБАЧИВ ОСНОВНУ ТЕОРЕМУ</span></div>
+    <h2>Айзек Барроу, учитель Ньютона</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Площі обчислювали ще в античності, дотичні — з XVII століття. Що ці дві задачі <b>обернені</b> одна до одної, одним із перших зрозумів
+                Айзек Барроу, професор математики в Кембриджі. У своїх «Lectiones geometricae» 1670 року він описує цей зв’язок, щоправда, повністю мовою геометрії — через криві й відрізки.</p>
+            <p>Його учень Айзек Ньютон і незалежно від нього Готфрід Вільгельм Лейбніц перетворили це на спосіб обчислення. 1669 року Барроу залишив свою кафедру в Кембриджі,
+                і його наступником став Айзек Ньютон.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Isaac Barrow: Lectiones geometricae. Лондон, 1670.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>ВІДНОВЛЕНА ВЕЛИЧИНА</h4><p>$B(b) = B(a) + \int_a^b r(t)\,\mathrm{d}t$</p></div>
+        <div><p>Бак: $B(6) = 38$ л, $B(9) = 20$ л</p></div></div>
+    <div class="b-rueck"><div><h4>ОСНОВНА ТЕОРЕМА</h4><p>$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$</p></div>
+        <div><p>$\int_0^2 x^2\,\mathrm{d}x = \tfrac83$</p></div></div>
+    <div class="b-rueck"><div><h4>ЗНАК</h4><p>Площі під віссю $x$ враховуються зі знаком «мінус».</p></div>
+        <div><p>$\int_{-2}^2 (x^3 - 4x)\,\mathrm{d}x = 0$</p></div></div>
+    <div class="b-rueck"><div><h4>ВЛАСТИВОСТІ</h4><p>Адитивність за проміжком, лінійність, $\int_a^a = 0$; якщо переставити межі, знак зміниться.</p></div>
+        <div><p>$5 + (-3) = 2$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ДВА РАУНДИ · ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">РАУНД 1</div>
+            <div class="b-q" data-ans="10" data-ph="Значення"><p class="b-q-text">Обчисли $\int_1^3 (2x + 1)\,\mathrm{d}x$.</p><div class="b-sol"><p>$12 - 2 = 10$</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="Значення"><p class="b-q-text">Обчисли $\int_1^2 4x^3\,\mathrm{d}x$.</p><div class="b-sol"><p>$16 - 1 = 15$</p></div></div>
+            <div class="b-q" data-ans="1500" data-ph="Літри"><p class="b-q-text">500 л, 30 хв притоку зі швидкістю 40 л/хв, 10 хв витікання зі швидкістю 20 л/хв. Скільки літрів наприкінці?</p><div class="b-sol"><p>1500 л</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">РАУНД 2</div>
+            <div class="b-q" data-ans="1,7183" data-tol="0.001" data-ph="Значення"><p class="b-q-text">Обчисли $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$ з точністю до десятитисячних.</p><div class="b-sol"><p>$\mathrm{e} - 1 \approx 1{,}7183$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="b ="><p class="b-q-text">При якому $b > 0$ справджується $\int_0^b x^2\,\mathrm{d}x = 9$?</p><div class="b-sol"><p>$b = 3$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="Значення"><p class="b-q-text">$\int_0^2 f = 5$, $\int_2^6 f = -3$. Чому дорівнює $\int_0^6 f$?</p><div class="b-sol"><p>$5 - 3 = 2$</p></div></div>
+        </div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ІНТЕГРАЛЬНИЙ РЕАКТОР</span><span class="b-lab-what">Площа під кривою</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 13 клас · тематичний блок 3 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-integral.js"></script>
+<script src="../../js/buch-uk/integral.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-uk/numerik.js"></script>
+</body>
+</html>
