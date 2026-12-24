@@ -930,7 +930,59 @@ Book uk-12 (GY 10, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6 a
 
 ## uk-13 mathe11-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-13 (BGY 11, Berufliches Gymnasium, 24.12.2026, Viazovska). Keeps every decision of uk-1 … uk-12 and uk-20 … uk-23 above;
+the calmer upper-school tone of the brief («ти», no gendered past forms, no «сам/сама» for the pupil). What BGY 11 added:
+
+- **Start page:** Berufliches Gymnasium = професійна гімназія з економічним, технічним або іншим профілем, 11–13 клас, after the 10th class,
+  ends with the Abitur («приблизно як атестат і НМТ в Україні разом»); 11 клас = the first year. The German kino block (The Making of) is kept
+  with its aria-label «(німецькою)»; chips «11 РОЗДІЛІВ», «130 ГОДИН + БЛОК ЗА ВИБОРОМ»; the Wahlbereich 3 is «В» (wb3), kicker «БЛОК ЗА ВИБОРОМ 3».
+- **Equations (lb2):** Lösung = корінь (розв’язок), Lösungsmenge = множина розв’язків ($L$ named once, «від Lösungsmenge»), Äquivalenzumformung
+  = рівносильне перетворення, Formel umstellen = виразити величину з формули, inhaltliches Lösen = розв’язування міркуванням, binomische Formeln =
+  формули скороченого множення (квадрат суми / різниці), Prozentwert $W$ / Grundwert $G$ = частина / ціле (letters kept, as uk-3), GTR =
+  графічний калькулятор (GTR named once). Areas $S$, perimeter $P$, circle length $C$, $S_\text{повн}$, $S_\text{біч}$ (koerper by the uk-11 phrases;
+  its TeX unit cm → см by a rule in gleichungen.js, because geometrie.js is not loaded). Mehrwertsteuer = ПДВ (MwSt. named once), netto = нетто.
+- **Functions (lb3-1):** $D(f)$, $E(f)$ (German $D$, $W$ named once), Senkrechtentest = тест вертикальної прямої, Wortvorschrift / Wertetabelle /
+  Term = словесно / таблиця значень / формула, achsen- / punktsymmetrisch = симетричний відносно осі $y$ / початку координат (парна / непарна
+  функція named once), monoton steigend / fallend = монотонно зростає / спадає (≤ as the German definition), implizite Kurve = неявно задана крива.
+- **Lines, growth (lb3-2):** the German $f(x) = mx + n$ **stays** (the gerade and wachstum widgets write $m$, $n$; the Ukrainian $y = kx + b$ named once);
+  Steigung = кутовий коефіцієнт, Achsenabschnitt = перетин з віссю $y$ (as the widget), Exponentialfunktion = показникова функція (growth itself
+  «експоненціальне зростання»), Wachstumsfaktor = множник зростання, Zinseszins = складні відсотки, Abschreibung / Buchwert = амортизація /
+  балансова вартість, Halbwertszeit / Verdopplungszeit = період напіврозпаду / час подвоєння.
+- **Quadratics (lb3-3):** Scheitelpunktform $a(x - d)^2 + e$ = запис через вершину (d, e kept, the Ukrainian $a(x - m)^2 + n$ named once),
+  Normalform $ax^2 + bx + c$ = загальний вигляд (German named once), quadratische Ergänzung = виділення повного квадрата, Lösungsformel = формула
+  коренів зведеного квадратного рівняння, the German $D = (p/2)^2 - q$ stays (Ukrainian $b^2 - 4ac$, $p^2 - 4q = 4D$ named once, as uk-5/uk-11),
+  Anhalteweg = зупинний шлях, Gehege = загін.
+- **Sine (lb3-4):** Bogenmaß = радіанна міра, Einheitskreis = одиничне коло, Mittellinie = середня лінія, Riesenrad / Gondel = оглядове колесо / кабінка.
+- **Regression (lb3-5):** Regressionsfunktion = функція регресії, Bestimmtheitsmaß $R^2$ = коефіцієнт детермінації, Ausreißer = викид,
+  Inter- / Extrapolation = інтер- / екстраполяція, Anscombe-Quartett = квартет Енскомба (seg buttons «Набір даних I…IV»).
+- **Inverse, logarithm (lb3-6):** Umkehrfunktion = обернена функція, Wurzelfunktion = функція квадратного кореня, Zehner- / natürlicher Logarithmus =
+  десятковий / натуральний логарифм, Basiswechsel = формула переходу до нової основи, Exponentialgleichung = показникове рівняння.
+- **Parameters (lb3-7):** Grundfunktion = базова функція (as the parameter widget; uk-12 wrote «основна»), strecken / stauchen / spiegeln /
+  verschieben = розтяг / стиск / відображення / зсув, Steckbrief = «паспорт» функції, Modellierungskreislauf = цикл моделювання; the Projekt
+  section has toc-k «П» (no wvv section in this chapter).
+- **Linear systems (lb4):** LGS = система лінійних рівнянь, erweiterte Koeffizientenmatrix = розширена матриця, $m \times n$-Matrix = матриця
+  розміру $m \times n$, obere Dreiecks- / Diagonal- / Einheits- / Null- / Spalten- / Zeilenmatrix = верхня трикутна / діагональна / одинична / нульова
+  матриця / матриця-стовпець / матриця-рядок, Stufenform = східчастий вигляд, Pivot = ведучий елемент, Nullzeile = нульовий рядок, transponieren =
+  транспонувати, skalare Multiplikation = множення на число; rows I, II, III stay; GeoGebra keeps its German command Löse (named as such).
+- **Stochastics (lb1):** Pfadregeln = правила для гілок (1-ше / 2-ге, as uk-12/uk-20), Vierfeldertafel = таблиця 2 × 2 (German named once),
+  colours Ч / С (German R / B named once), coin Г / Ч, events $\text{С}$ (спорт у клубі) / $\text{В}$ (велосипед); the schnelltest widget's $K$, $G$,
+  $T^+$ stay (named once: krank, gesund); Sensitivität / Spezifität = чутливість / специфічність; empirisches Gesetz der großen Zahlen = статистична
+  стійкість відносних частот (емпіричний закон великих чисел), Simulation = моделювання (симуляція), Ziegenproblem = задача про кіз.
+  Spreadsheet functions in English (RANDBETWEEN, COUNTIF, IF) with the German names (ZUFALLSBEREICH, ZÄHLENWENN, WENN) named once, as uk-3/uk-10.
+- **Numerics (wb3):** Bisektion = метод поділу навпіл (метод бісекції), Streifenverfahren = методи смуг, linke / Mittelpunkt-Rechtecke = ліві /
+  середні прямокутники, Trapezverfahren = метод трапецій, Monte-Carlo-Methode = метод Монте-Карло (area $S$ also in the mc-flaeche rule),
+  Hilberts Hotel = готель Гільберта.
+
+| German | Ukrainian |
+|---|---|
+| Äquivalenzumformung, inhaltliches Lösen | рівносильне перетворення, розв’язування міркуванням |
+| Personentage, Grundpreis (Taxi) | людино-дні, плата за посадку |
+| Abschreibung, Buchwert, Anschaffungspreis | амортизація, балансова вартість, ціна придбання |
+| Fahrschul-Faustformel, Anhalteweg | практичне правило з автошколи, зупинний шлях |
+| Effektivwert, Netzspannung | діюче значення, напруга в електромережі |
+| Sensitivität, Spezifität, falsch positiv | чутливість, специфічність, хибнопозитивний |
+| Zufallssurfer (PageRank) | «випадковий користувач» |
+| Flatrate, Grundgebühr | безлімітний тариф, абонентська (фіксована) плата |
 
 ## uk-14 mathe12-uk
 
