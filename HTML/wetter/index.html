@@ -169,6 +169,10 @@
         .chart { position: relative; margin: 8px -4px 0; }
         .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
         .chart .c-grid { stroke: var(--line); stroke-width: 1; }
+        /* each of the two charts (temperature, rain) in its own frame, with a faint line every 3 hours */
+        .chart .c-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+        .chart .c-vgrid { stroke: var(--row-line); stroke-width: 1; }
+        .chart .c-title { fill: var(--muted); font: 700 10px Orbitron, Arial, sans-serif; letter-spacing: .08em; }
         .chart .c-lab { fill: var(--muted); font: 11px Arial, sans-serif; }
         .chart .c-val { fill: var(--text); font: 700 12px Arial, sans-serif; }
         .chart .c-night { fill: var(--sunken); }
@@ -499,7 +503,7 @@
                 }).join('');
                 return (sum ? '<p class="dsum">' + esc(sum) + '</p>' : '') +
                     '<div class="facts">' + facts.join('') + '</div>' +
-                    '<div class="chart" role="img" aria-label="Verlauf über den Tag: Temperatur, Regenwahrscheinlichkeit und Wind je Stunde. Die Werte stehen auch in der Liste darunter."></div>' +
+                    '<div class="chart" role="img" aria-label="Verlauf über den Tag in zwei Diagrammen: oben die Temperatur, darunter die Regenwahrscheinlichkeit je Stunde, unten der Wind. Die Werte stehen auch in der Liste darunter."></div>' +
                     '<section class="sure" aria-label="Wie sicher ist die Vorhersage?">' + sureHTML(day) + '</section>' +
                     '<details class="hours"><summary>Stunden als Liste</summary><table class="ht"><thead><tr><th>Uhr</th><th></th><th>Temp.</th><th>Regen</th><th>Menge</th><th>Wind (Böen) km/h</th></tr></thead><tbody>' +
                     rows + '</tbody></table></details>';
@@ -579,84 +583,107 @@
                 return d;
             }
 
-            // The hourly course as two panels on one time axis (never two y-scales in one panel): the temperature as a
-            // line, below it the rain probability as columns; weather icons every 3 hours above, wind below, night shaded.
-            // Today: what is past is drawn faint, a line marks now.
+            // The hourly course as two separate charts, each in its own frame with its own scale, on one shared time axis
+            // (Doc, 24.12.2026: the two graphs must not run into each other): on top the temperature as a line with a wash
+            // below it, then after a gap the rain probability as columns. Weather icons every 3 hours above, the hours and
+            // the wind below; night is shaded in each chart. Today: what is past is drawn faint, a line marks now.
             function drawChart(box, day) {
                 const Wd = Math.max(280, Math.round(box.clientWidth));
-                const L = 32, R = 6;
+                const L = 32, R = 6, RX = 4;
                 const pw = Wd - L - R, step = pw / 24;
                 const ICON = Math.min(40, Math.floor(step * 3) - 2);
-                const tTop = ICON + 20, tH = Wd >= 560 ? 120 : 96;
-                const rTop = tTop + tH + 26, rH = Wd >= 560 ? 64 : 52;
-                const axY = rTop + rH + 15, windY = axY + 22, H = windY + 14;
+                // temperature chart: its title, then the frame tTop..tBot
+                const tTitle = ICON + 16, tTop = ICON + 22, tH = Wd >= 560 ? 120 : 100, tBot = tTop + tH;
+                // rain chart after a gap: its title, then the frame rTop..base; the 100 % line sits HEAD below the
+                // frame top, so the amount label above a full column still stays inside the frame
+                const HEAD = 14, rTitle = tBot + 24, rTop = tBot + 30, rH = Wd >= 560 ? 64 : 52, base = rTop + HEAD + rH;
+                const axY = base + 15, windY = axY + 22, H = windY + 14;
                 const X = hr => L + hr * step;
                 const hs = day.hours;
                 const nowX = day.idx === 0 ? X(model.nowH + model.nowM / 60) : null;
                 const past = hr => nowX != null && X(hr + 1) <= nowX;   // the whole hour lies before now
                 const out = [];
+                const hline = y => '<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + y + '" y2="' + y + '"/>';
+                const lab = (y, s) => '<text class="c-lab" x="' + (L - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + s + '</text>';
+                const title = (y, s) => '<text class="c-title" x="' + L + '" y="' + y + '">' + s + '</text>';
 
-                // night: before sunrise and after sunset
+                // what both charts have: the frame (also their clip), night before sunrise and after sunset, a faint line
+                // every 3 hours (where the hour labels below sit), the now line
                 const frac = iso => iso ? +iso.slice(11, 13) + +iso.slice(14, 16) / 60 : null;
-                const sr = frac(day.sunrise), ss = frac(day.sunset), nTop = tTop - 6, nH = rTop + rH - nTop;
-                if (sr != null) out.push('<rect class="c-night" x="' + f1(X(0)) + '" y="' + nTop + '" width="' + f1(X(sr) - X(0)) + '" height="' + nH + '"/>');
-                if (ss != null) out.push('<rect class="c-night" x="' + f1(X(ss)) + '" y="' + nTop + '" width="' + f1(X(24) - X(ss)) + '" height="' + nH + '"/>');
+                const sr = frac(day.sunrise), ss = frac(day.sunset);
+                const clipDef = (id, top, h) => '<clipPath id="' + id + '"><rect x="' + L + '" y="' + top + '" width="' + pw + '" height="' + h + '" rx="' + RX + '"/></clipPath>';
+                const frame = (top, h) => '<rect class="c-frame" x="' + (L + .5) + '" y="' + (top + .5) + '" width="' + (pw - 1) + '" height="' + (h - 1) + '" rx="' + RX + '"/>';
+                function backdrop(top, h) {
+                    const s = [];
+                    if (sr != null) s.push('<rect class="c-night" x="' + f1(X(0)) + '" y="' + top + '" width="' + f1(X(sr) - X(0)) + '" height="' + h + '"/>');
+                    if (ss != null) s.push('<rect class="c-night" x="' + f1(X(ss)) + '" y="' + top + '" width="' + f1(X(24) - X(ss)) + '" height="' + h + '"/>');
+                    for (let hr = 3; hr < 24; hr += 3) s.push('<line class="c-vgrid" x1="' + f1(X(hr)) + '" x2="' + f1(X(hr)) + '" y1="' + top + '" y2="' + (top + h) + '"/>');
+                    return s.join('');
+                }
+                const nowLine = (top, bot) => nowX != null ? '<line class="c-now" x1="' + f1(nowX) + '" x2="' + f1(nowX) + '" y1="' + top + '" y2="' + bot + '"/>' : '';
 
-                // temperature panel
+                // temperature chart; the scale keeps PT px free above the warmest and PB px below the coldest hour,
+                // so their labels stay inside the frame (a day with little change still spans at least 4 degrees)
                 const ts = hs.map(h => h.t).filter(v => v != null);
-                let lo = Math.floor(Math.min(...ts)) - 1, hi = Math.ceil(Math.max(...ts)) + 1;
-                if (hi - lo < 6) { const mid = Math.round((hi + lo) / 2); lo = mid - 3; hi = mid + 3; }
+                const PT = 20, PB = 22;
+                const tMin = ts.length ? Math.min(...ts) : 0, tMax = ts.length ? Math.max(...ts) : 0, span = Math.max(tMax - tMin, 4);
+                const k = (tH - PT - PB) / span, lo = (tMin + tMax) / 2 - span / 2 - PB / k, hi = lo + tH / k;
+                const yT = v => tBot - (v - lo) * k;
                 const tick = [1, 2, 5, 10, 20].find(s => (hi - lo) / s <= 4) || 20;
-                const yT = v => tTop + tH - (v - lo) / (hi - lo) * tH;
+                const tg = [backdrop(tTop, tH)], labs = [];
                 for (let v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) {
                     const y = f1(yT(v)) + .5;
-                    out.push('<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + y + '" y2="' + y + '"/>');
-                    out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + deg(v) + '</text>');
+                    if (y > tTop + 3 && y < tBot - 3) tg.push(hline(y));
+                    labs.push(lab(y, deg(v)));
                 }
                 const pts = hs.filter(h => h.t != null).map(h => [X(h.hour + 0.5), yT(h.t)]);
                 const line = smoothPath(pts);
+                out.push('<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="c-wash0"/><stop offset="1" class="c-wash1"/></linearGradient>' +
+                    clipDef('cT', tTop, tH) + clipDef('cR', rTop, base - rTop) +
+                    (nowX != null ? '<clipPath id="cPast"><rect x="0" y="0" width="' + f1(nowX) + '" height="' + H + '"/></clipPath>' +
+                        '<clipPath id="cNext"><rect x="' + f1(nowX) + '" y="0" width="' + f1(Wd - nowX) + '" height="' + H + '"/></clipPath>' : '') + '</defs>');
                 if (line) {
-                    // a wash under the line that fades out downwards; the past part of the line faint (clipped twice)
-                    out.push('<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="c-wash0"/><stop offset="1" class="c-wash1"/></linearGradient>' +
-                        (nowX != null ? '<clipPath id="cPast"><rect x="0" y="0" width="' + f1(nowX) + '" height="' + H + '"/></clipPath>' +
-                            '<clipPath id="cNext"><rect x="' + f1(nowX) + '" y="0" width="' + f1(Wd - nowX) + '" height="' + H + '"/></clipPath>' : '') + '</defs>');
-                    const area = '<path fill="url(#wash)" d="' + line + 'L' + f1(pts[pts.length - 1][0]) + ',' + (tTop + tH) + 'L' + f1(pts[0][0]) + ',' + (tTop + tH) + 'Z"';
+                    // a wash under the line that fades out downwards to the frame's floor; the past part of the line faint
+                    const area = '<path fill="url(#wash)" d="' + line + 'L' + f1(pts[pts.length - 1][0]) + ',' + tBot + 'L' + f1(pts[0][0]) + ',' + tBot + 'Z"';
                     if (nowX != null) {
-                        out.push(area + ' clip-path="url(#cNext)"/>', '<path class="c-temp" clip-path="url(#cNext)" d="' + line + '"/>');
-                        out.push('<path class="c-temp past" clip-path="url(#cPast)" d="' + line + '"/>');
-                    } else out.push(area + '/>', '<path class="c-temp" d="' + line + '"/>');
+                        tg.push(area + ' clip-path="url(#cNext)"/>', '<path class="c-temp" clip-path="url(#cNext)" d="' + line + '"/>');
+                        tg.push('<path class="c-temp past" clip-path="url(#cPast)" d="' + line + '"/>');
+                    } else tg.push(area + '/>', '<path class="c-temp" d="' + line + '"/>');
                 }
+                tg.push(nowLine(tTop, tBot));
+                out.push(title(tTitle, 'TEMPERATUR °C'), '<g clip-path="url(#cT)">' + tg.join('') + '</g>', frame(tTop, tH), labs.join(''));
                 // label only the warmest and the coldest hour (today: of the hours still to come)
                 const withT = hs.filter(h => h.t != null && !past(h.hour));
                 if (withT.length) {
                     const hot = withT.reduce((a, b) => b.t > a.t ? b : a), cold = withT.reduce((a, b) => b.t < a.t ? b : a);
                     const lx = h => clamp(X(h.hour + 0.5), L + 14, Wd - R - 14);
                     out.push('<text class="c-val" x="' + f1(lx(hot)) + '" y="' + f1(yT(hot.t) - 8) + '" text-anchor="middle">' + deg(hot.t) + '</text>');
-                    if (cold !== hot && cold.t < hot.t) out.push('<text class="c-val" x="' + f1(lx(cold)) + '" y="' + f1(Math.min(yT(cold.t) + 17, tTop + tH + 14)) + '" text-anchor="middle">' + deg(cold.t) + '</text>');
+                    if (cold !== hot && cold.t < hot.t) out.push('<text class="c-val" x="' + f1(lx(cold)) + '" y="' + f1(Math.min(yT(cold.t) + 17, tBot - 5)) + '" text-anchor="middle">' + deg(cold.t) + '</text>');
                 }
 
-                // rain panel: probability 0-100 %
-                const base = rTop + rH;
+                // rain chart: probability 0-100 %
+                const rg = [backdrop(rTop, base - rTop)];
                 [50, 100].forEach(v => {
                     const y = f1(base - v / 100 * rH) + .5;
-                    out.push('<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + y + '" y2="' + y + '"/>');
-                    out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '%</text>');
+                    rg.push(hline(y));
+                    out.push(lab(y, v + '%'));
                 });
-                out.push('<line class="c-grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + (base + .5) + '" y2="' + (base + .5) + '"/>');
                 const bw = Math.min(24, step - 2);
                 hs.forEach(h => {
                     if (!h.pp) return;
                     const bh = h.pp / 100 * rH, x = X(h.hour) + (step - bw) / 2, top = base - bh, r = Math.min(3, bw / 2, bh);
-                    out.push('<path class="c-bar' + (past(h.hour) ? ' past' : '') + '" d="M' + f1(x) + ',' + base + 'V' + f1(top + r) + 'Q' + f1(x) + ',' + f1(top) + ' ' +
+                    rg.push('<path class="c-bar' + (past(h.hour) ? ' past' : '') + '" d="M' + f1(x) + ',' + base + 'V' + f1(top + r) + 'Q' + f1(x) + ',' + f1(top) + ' ' +
                         f1(x + r) + ',' + f1(top) + 'H' + f1(x + bw - r) + 'Q' + f1(x + bw) + ',' + f1(top) + ' ' + f1(x + bw) + ',' + f1(top + r) + 'V' + base + 'Z"/>');
                 });
+                rg.push(nowLine(rTop, base));
+                out.push(title(rTitle, 'REGEN %'), '<g clip-path="url(#cR)">' + rg.join('') + '</g>', frame(rTop, base - rTop));
                 // the wettest hour still to come gets its amount
                 const wettest = hs.filter(h => !past(h.hour)).reduce((a, b) => (b.mm || 0) > (a ? a.mm || 0 : 0) ? b : a, null);
                 if (wettest && wettest.mm >= 0.2) {
                     const x = clamp(X(wettest.hour + 0.5), L + 22, Wd - R - 22);
-                    // above the tallest column under the label (it is about three columns wide)
+                    // above the tallest column under the label (it is about three columns wide), inside the frame
                     const under = hs.filter(h => Math.abs(h.hour - wettest.hour) <= 1).reduce((a, h) => Math.max(a, h.pp || 0), 0);
-                    const y = Math.max(base - under / 100 * rH - 5, rTop - 8);
+                    const y = Math.max(base - under / 100 * rH - 5, rTop + 11);
                     out.push('<text class="c-val" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="middle">' + mm(wettest.mm) + '</text>');
                 }
 
@@ -679,15 +706,14 @@
                 for (let hr = 3; hr < 24; hr += 3) out.push('<text class="c-lab" x="' + f1(X(hr)) + '" y="' + axY + '" text-anchor="middle">' + hr + '</text>');
                 out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + axY + '" text-anchor="end">Uhr</text>');
                 out.push('<text class="c-lab" x="' + (L - 5) + '" y="' + windY + '" text-anchor="end">km/h</text>');
-                if (nowX != null) out.push('<line class="c-now" x1="' + f1(nowX) + '" x2="' + f1(nowX) + '" y1="' + nTop + '" y2="' + base + '"/>');
 
-                // hover / touch: a crosshair with the hour's values
-                out.push('<g class="hover" visibility="hidden"><line class="c-cross" y1="' + nTop + '" y2="' + base + '"/><circle class="c-dot" r="4.5"/></g>');
+                // hover / touch: a crosshair through both charts (not across the gap) with the hour's values
+                out.push('<g class="hover" visibility="hidden"><line class="c-cross" y1="' + tTop + '" y2="' + tBot + '"/><line class="c-cross" y1="' + rTop + '" y2="' + base + '"/><circle class="c-dot" r="4.5"/></g>');
                 out.push('<rect class="c-hit" x="' + L + '" y="0" width="' + pw + '" height="' + H + '"/>');
 
                 box.innerHTML = '<svg viewBox="0 0 ' + Wd + ' ' + H + '" width="' + Wd + '" height="' + H + '" aria-hidden="true">' + out.join('') + '</svg><div class="tip" hidden></div>';
                 const svg = box.firstChild, tip = box.lastChild, hov = svg.querySelector('.hover');
-                const cross = hov.firstChild, dot = hov.lastChild;
+                const cross = [...hov.querySelectorAll('line')], dot = hov.lastChild;
                 function show(e) {
                     const rect = svg.getBoundingClientRect();
                     const x = (e.clientX - rect.left) * (Wd / rect.width);
@@ -695,7 +721,7 @@
                     const h = hs.find(q => q.hour === hr);
                     if (!h) return;
                     const cx = X(hr + 0.5);
-                    cross.setAttribute('x1', f1(cx)); cross.setAttribute('x2', f1(cx));
+                    cross.forEach(c => { c.setAttribute('x1', f1(cx)); c.setAttribute('x2', f1(cx)); });
                     if (h.t != null) { dot.setAttribute('cx', f1(cx)); dot.setAttribute('cy', f1(yT(h.t))); dot.style.display = ''; } else dot.style.display = 'none';
                     hov.setAttribute('visibility', 'visible');
                     tip.innerHTML = '<b>' + hr + ' Uhr</b> · ' + esc(W.words(W.hourCode(h))) + '<br>' + deg(h.t) + ' · Regen ' + pct(h.pp) +
