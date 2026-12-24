@@ -79,3 +79,10 @@ Rules for every translator (as in `tools/buch-it/README.md`, round 2):
    alts TSV path.
 
 What round 1 taught us: see the reports in the memory note `project_sonntag_uebersetzen.md` (So 20.12. Runde uk).
+
+## Round 4 (24.12.2026): the vocational and FOS books
+
+Doc, 24.12.2026: "Ja, die ukrainischen Bücher, die können wir direkt anfangen." The blocks uk-13 … uk-19 (mathe11,
+mathe12, mathe13, mathe12lk, mathe13lk, mathefos11, mathefos12) were already in every module; the prep only added their
+headings to `terminolohiia.md`. The LK books start from their Grundkurs book (mathe12lk ← mathe12-uk, ~65 % of the lines
+are the same German; mathe13lk ← mathe13-uk, mathegy12-uk, mathegy12lk-uk) - diff the German pages first.

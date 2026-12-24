@@ -928,6 +928,34 @@ Book uk-12 (GY 10, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6 a
 | Inflation | інфляція |
 | Zahlbereichserweiterung | розширення числової множини |
 
+## uk-13 mathe11-uk
+
+(terms of this book, round 4, 24.12.2026)
+
+## uk-14 mathe12-uk
+
+(terms of this book, round 4, 24.12.2026)
+
+## uk-15 mathe13-uk
+
+(terms of this book, round 4, 24.12.2026)
+
+## uk-16 mathe12lk-uk
+
+(terms of this book, round 4, 24.12.2026)
+
+## uk-17 mathe13lk-uk
+
+(terms of this book, round 4, 24.12.2026)
+
+## uk-18 mathefos11-uk
+
+(terms of this book, round 4, 24.12.2026)
+
+## uk-19 mathefos12-uk
+
+(terms of this book, round 4, 24.12.2026)
+
 ## uk-20 mathegy11-uk
 
 Book uk-20 (GY 11, Grundkurs, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6, uk-11 and uk-12 above; the upper-school
