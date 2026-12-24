@@ -40,6 +40,10 @@ import java.util.concurrent.Executors;
  *   there. Then the phone reads the whole household, sends only her person's rows (user_id = the household), never
  *   Doc's times and steps, and after the login it first takes over everything the server has before it sends anything
  *   (SyncPlan: mine, serverWins). Doc's own phone answers "no member" and syncs exactly as before.
+ * - The weigh-in columns raw_ohm and scale (20261224_docfit_weighing_scale.sql, Doc runs it himself): until the server
+ *   has them, nothing names them (a batch with an unknown column is refused whole). A cycle asks the server now and
+ *   then (SCALE_PROBE_MS) and remembers the yes for good ("scaleCols"); the next cycle then sends every weigh-in that
+ *   has a raw resistance or a scale address once more, with both.
  */
 final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
     interface Listener {
@@ -50,6 +54,11 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
     private static final String TAG = "DocFitSync";
     /** member mode in "docfit_sync": the person (-1 = Doc's own account), the household, her first pull done */
     private static final String MEMBER = "memberPerson", HOUSEHOLD = "household", PULLED = "memberPulled";
+    /** in "docfit_sync": the server has docfit_weighing.raw_ohm and .scale (asked, never assumed) */
+    private static final String SCALE_COLS = "scaleCols";
+    /** how often a cycle asks for those columns while the server does not have them yet */
+    private static final long SCALE_PROBE_MS = 15 * 60_000;
+    private volatile long scaleProbedAt;
     private static final long QUIET_MS = 1500, EVERY_MS = 60_000, RETRY_MAX_MS = 60_000;
     /** the pull looks this far behind its cursor - a write that committed late is not missed (keys catch doubles) */
     private static final long OVERLAP_MS = 120_000;
@@ -247,7 +256,8 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         int mine = memberPerson();
         // a member's first cycle only fetches ("erst abholen, dann senden"): nothing of an empty phone goes up
         boolean first = mine >= 0 && !state.getBoolean(PULLED, false);
-        Map<String, Map<String, SyncRows.Row>> local = readLocal();
+        boolean cols = scaleCols();   // one answer for the whole cycle: the rows are made and sent with it
+        Map<String, Map<String, SyncRows.Row>> local = readLocal(cols);
         Map<String, SyncPlan.Push> pushes = new HashMap<>();
         int waiting = 0;
         for (String t : SyncRows.TABLES) {
@@ -259,7 +269,7 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         pending = waiting;
         String household = mine >= 0 ? household() : null;
         net.execute(() -> {
-            Result res = exchange(pushes, household);
+            Result res = exchange(pushes, household, cols);
             ui.post(() -> finish(pushes, res, mine, first));
         });
     }
@@ -274,13 +284,21 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
         /** the server named another mode than the stored one (a new member, a member taken back): member = the new one */
         boolean modeChanged;
         SyncClient.Member member;
+        /** the server has had raw_ohm and scale since this cycle: the next one sends them */
+        boolean scaleColsFound;
+    }
+
+    /** Whether the server has docfit_weighing.raw_ohm and .scale (as far as a cycle found out). */
+    private boolean scaleCols() {
+        return state.getBoolean(SCALE_COLS, false);
     }
 
     /**
      * Network thread: refresh the token if needed (and ask again whether the account is a member), push every table,
      * then pull every table. {@code household}: a member's phone writes its rows into Doc's household, else null.
+     * {@code scaleCols}: the pushes were made with raw_ohm and scale (the server has them) - they go out that way.
      */
-    private Result exchange(Map<String, SyncPlan.Push> pushes, String household) {
+    private Result exchange(Map<String, SyncPlan.Push> pushes, String household, boolean scaleCols) {
         Result res = new Result();
         SyncClient.Session s = session();
         boolean ask = !state.contains(MEMBER);   // a session from before the member mode: asked once
@@ -312,6 +330,18 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
             }
         }
         long now = System.currentTimeMillis();
+        if (!scaleCols && now - scaleProbedAt >= SCALE_PROBE_MS) {
+            try {
+                scaleProbedAt = now;
+                if (SyncClient.hasColumns(s, SyncRows.WEIGHING, "raw_ohm,scale")) {
+                    state.edit().putBoolean(SCALE_COLS, true).apply();
+                    res.scaleColsFound = true;
+                    Log.i(TAG, "docfit_weighing has raw_ohm and scale");
+                }
+            } catch (SyncClient.Failure f) {
+                scaleProbedAt = 0;   // not known this time (offline, server error): asked again next cycle
+            }
+        }
         for (String t : SyncRows.TABLES) {
             SyncPlan.Push p = pushes.get(t);
             if (p.size() == 0) {
@@ -320,8 +350,8 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
             }
             try {
                 JSONArray rows = new JSONArray();
-                for (SyncRows.Row r : p.upserts) rows.put(r.wire(null, household));
-                for (SyncRows.Row r : p.tombstones) rows.put(r.wire(now, household));
+                for (SyncRows.Row r : p.upserts) rows.put(r.wire(null, household, scaleCols));
+                for (SyncRows.Row r : p.tombstones) rows.put(r.wire(now, household, scaleCols));
                 SyncClient.upsert(s, t, rows);
                 res.pushed.put(t, true);
             } catch (SyncClient.Failure f) {
@@ -389,7 +419,9 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
             saveSynced(t, synced);
         }
         boolean phoneChanged = false;
-        Map<String, Map<String, SyncRows.Row>> local = readLocal();   // fresh: Doc may have changed something meanwhile
+        // fresh: Doc may have changed something meanwhile; with the columns the pushes were made with, so the server's
+        // echo of them reads the same
+        Map<String, Map<String, SyncRows.Row>> local = readLocal(scaleCols() && !res.scaleColsFound);
         applying = true;
         try {
             for (String t : SyncRows.TABLES) {
@@ -423,6 +455,7 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
             retryMs = Math.min(retryMs * 2, RETRY_MAX_MS);
         }
         pending = left;
+        if (res.scaleColsFound) again = true;   // the weigh-ins with a raw resistance or a scale go up once more
         if (!started) return;   // the activity is gone; what came is in the preferences for its next start
         listener.onSynced(phoneChanged);
         if (again) request(0);
@@ -430,13 +463,14 @@ final class Sync implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     // ---- the app's lists <-> rows ----------------------------------------------------------------------------------
 
-    private Map<String, Map<String, SyncRows.Row>> readLocal() {
+    /** The app's lists as rows; {@code scaleCols}: weigh-ins with raw_ohm and scale (the server has them). */
+    private Map<String, Map<String, SyncRows.Row>> readLocal(boolean scaleCols) {
         Map<String, Map<String, SyncRows.Row>> m = new HashMap<>();
         for (String t : SyncRows.TABLES) m.put(t, new TreeMap<>());
         SyncRows.runs(data.getString("entries", "[]"), m.get(SyncRows.RUN));
         for (int i = 0; i < SyncRows.SLOTS.length; i++) {
             String slot = SyncRows.SLOTS[i];
-            SyncRows.weighings(data.getString("weighings" + slot, null), i, m.get(SyncRows.WEIGHING));
+            SyncRows.weighings(data.getString("weighings" + slot, null), i, m.get(SyncRows.WEIGHING), scaleCols);
             SyncRows.pressures(data.getString("pressures" + slot, null), i, m.get(SyncRows.BP));
             SyncRows.glucoses(data.getString("glucoses" + slot, null), i, m.get(SyncRows.GLUCOSE));
             SyncRows.fasts(data.getString("fasts" + slot, null), i, m.get(SyncRows.FAST));

@@ -796,6 +796,23 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             words.addView(text(ScaleTexts.scaleTitle(scales.name(a), a), 15, TEXT, true));
             words.addView(text(ScaleTexts.scaleLine(Scales.count(every, a), Scales.newest(every, a)), 12, MUTED, false));
             r.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // the scale's factor (Doc, 24.12.2026): a chip of its own, the row itself still names the scale
+            double f = scales.factor(a);
+            TextView factor = text(ScaleTexts.factorChip(f), 13, f == Scales.NO_FACTOR ? MUTED : LAMBDA, true);
+            factor.setGravity(Gravity.CENTER);
+            factor.setMaxLines(1);
+            factor.setPadding(dp(10), 0, dp(10), 0);
+            GradientDrawable fgd = round(0x00000000, 10);
+            fgd.setStroke(Math.max(1, dp(1)), f == Scales.NO_FACTOR ? MUTED : LAMBDA);
+            factor.setBackground(fgd);
+            factor.setContentDescription("Faktor der Waage ändern");
+            factor.setOnClickListener(v -> {
+                if (settingsDialog[0] != null) settingsDialog[0].dismiss();
+                askScaleFactor(a, every);
+            });
+            LinearLayout.LayoutParams fcp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(40));
+            fcp.setMargins(dp(8), 0, dp(10), 0);
+            r.addView(factor, fcp);
             ImageView pen = new ImageView(this);
             pen.setImageResource(R.drawable.ic_edit);
             pen.setColorFilter(pal.iconIdle);
@@ -810,6 +827,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             r.setMinimumHeight(dp(48));
             box.addView(r, sl);
         }
+        if (!known.isEmpty()) box.addView(text(ScaleTexts.FACTOR_HINT, 12, MUTED, false), topParams(6));
 
         TextView methodLabel = smallLabel("MESSMETHODE");
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1426,10 +1444,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * A result from the scale goes to the person whose newest weight is near (Weighings.whose); near neither, DocFit
      * asks "Doc oder …?" first and stores nothing until then (Doc, 20.11.2026: another person's weigh-in had landed in
-     * his list).
+     * his list). The scale's factor (Scales, Doc 24.12.2026) is applied first, so everything after works with the
+     * corrected resistance and the measured one is kept in the weigh-in.
      */
     @Override
-    public void onScaleResult(Weighings.Weighing w) {
+    public void onScaleResult(Weighings.Weighing measured) {
+        Weighings.Weighing w = scales.corrected(measured);
         if (rejectedWeigh != null && Weighings.isRepeat(rejectedWeigh, w)) {   // the rest of a weigh-in dropped
             doneText = ScaleTexts.DISCARDED;
             refreshScale();
@@ -1711,6 +1731,53 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
                 .create();
         scaleNameDialog = d;
         show(d);
+    }
+
+    /**
+     * The factor of a scale (Doc, 24.12.2026: a second scale reads ~20 % higher than the Dresden one, the reference):
+     * typed with a decimal comma, 0,50 to 1,50; 1,00 = none. Saved, it is applied anew to every weigh-in from that
+     * scale in every person's list (from what the scale measured), and Sync sends the changed rows by itself.
+     */
+    private void askScaleFactor(String address, List<List<Weighings.Weighing>> every) {
+        String a = Scales.address(address);
+        if (a.isEmpty()) return;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(24), dp(4), dp(24), dp(8));
+        TextView msg = text(ScaleTexts.factorText(ScaleTexts.meanMeasuredOhm(every, a)), 14, TEXT, false);
+        msg.setLineSpacing(0, 1.2f);
+        box.addView(msg);
+        EditText e = numberField(box, ScaleTexts.FACTOR_LABEL, Scales.formatFactor(scales.factor(a)), 6);
+        e.setKeyListener(DigitsKeyListener.getInstance("0123456789,."));
+        e.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);   // number pad, with ","
+        e.setHint("z. B. 0,80");
+        e.setHintTextColor(MUTED);
+        e.setSelectAllOnFocus(true);
+        AlertDialog d = dialog(ScaleTexts.factorTitle(scales.name(a), a)).setView(box)
+                .setPositiveButton("Speichern", null)
+                .setNegativeButton("Abbrechen", null).create();
+        e.requestFocus();
+        Window win = d.getWindow();
+        if (win != null) win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        show(d);
+        Button ok = d.getButton(DialogInterface.BUTTON_POSITIVE);
+        e.setOnEditorActionListener((v, id, ev) -> ok.performClick());
+        ok.setOnClickListener(v -> {
+            double f = Scales.parseFactor(e.getText().toString());
+            if (Double.isNaN(f) || !scales.setFactor(a, f)) {
+                e.setError(ScaleTexts.FACTOR_ERROR);
+                return;
+            }
+            int changed = 0;
+            for (int i = 0; i < lists.length; i++) {   // a member's phone only touches her own list (Doc's is read-only)
+                if (!member() || i == sync.memberPerson()) changed += lists[i].applyFactor(a, f);
+            }
+            d.dismiss();
+            if (scaleAdapter != null) scaleAdapter.notifyDataSetChanged();
+            refreshScale();
+            if (tab == TAB_HIST) refreshHist();
+            Toast.makeText(this, ScaleTexts.factorDone(f, changed), Toast.LENGTH_LONG).show();
+        });
     }
 
     /** A scale got (or lost) its name: the labels in the list, on the card and in the course follow. */

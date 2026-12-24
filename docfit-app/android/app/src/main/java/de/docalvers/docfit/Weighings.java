@@ -27,6 +27,10 @@ import java.util.List;
  * ("scale", e.g. "A1:B2:C3:D4:E5:F6"; Doc has one in Dresden and one in Altea): every Bluetooth scale has its own
  * fixed address, the name Doc gives it lives in Scales, on the phone only. Rows from before, or synced in from the
  * web, have none and stay unlabelled; a row without it is written exactly as before. No location is used.
+ * Since 24.12.2026 a scale can carry a factor (Scales: a second scale reads the resistance ~20 % higher than the one
+ * in Dresden, which Doc checked against the gym's 4-electrode analyser): then "ohm" is the corrected
+ * resistance everything is computed from, and "rawOhm" keeps what the scale itself measured - only in such rows, so a
+ * row without a factor is written exactly as before.
  * A row that cannot be read is skipped, never the whole list; and before anything is written over a list that could
  * not be read completely, its text is kept once under its own key (KEY_KEPT), so no weigh-in on the phone gets lost.
  */
@@ -42,6 +46,11 @@ final class Weighings {
         final int waistMm, hipMm;
         /** the Bluetooth address of the scale it came from (Scales.address), "" = unknown (older rows, synced rows) */
         final String scale;
+        /**
+         * the resistance as the scale measured it, before its factor (Scales.applyFactor); 0 = no factor applied,
+         * {@link #ohm} is the measured value itself
+         */
+        final int rawOhm;
 
         Weighing(long time, int centiKg, int ohm) {
             this(time, centiKg, ohm, 0, 0, "");
@@ -52,22 +61,41 @@ final class Weighings {
         }
 
         Weighing(long time, int centiKg, int ohm, int waistMm, int hipMm, String scale) {
+            this(time, centiKg, ohm, waistMm, hipMm, scale, 0);
+        }
+
+        Weighing(long time, int centiKg, int ohm, int waistMm, int hipMm, String scale, int rawOhm) {
             this.time = time;
             this.centiKg = centiKg;
             this.ohm = ohm;
             this.waistMm = Math.max(0, waistMm);
             this.hipMm = Math.max(0, hipMm);
             this.scale = Scales.address(scale);
+            this.rawOhm = BodyComposition.isMeasured(rawOhm) ? rawOhm : 0;
         }
 
         /** The same weigh-in with other girths (mm, 0 = none). */
         Weighing withGirths(int waistMm, int hipMm) {
-            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale);
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm);
         }
 
         /** The same weigh-in from the scale with this Bluetooth address ("" = unknown). */
         Weighing withScale(String address) {
-            return new Weighing(time, centiKg, ohm, waistMm, hipMm, address);
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, address, rawOhm);
+        }
+
+        /** The same weigh-in with another resistance: {@code ohm} to compute from, {@code rawOhm} as measured (0 = same). */
+        Weighing withOhm(int ohm, int rawOhm) {
+            return new Weighing(time, centiKg, ohm, waistMm, hipMm, scale, rawOhm);
+        }
+
+        /** The resistance as the scale measured it: {@link #rawOhm} where a factor was applied, else {@link #ohm}. */
+        int measuredOhm() {
+            return rawOhm > 0 ? rawOhm : ohm;
+        }
+
+        boolean hasRawOhm() {
+            return rawOhm > 0;
         }
 
         boolean hasScale() {
@@ -140,8 +168,9 @@ final class Weighings {
     /**
      * Reads the stored list, newest first as stored; null or "" = no weigh-ins yet. Rows from before 20.11.2026 have no
      * "waistMm" / "hipMm" (and the very first ones maybe no "ohm") - these then count as 0; rows from before 17.12.2026
-     * have no "scale" (and one that is no address counts as none) - the weigh-in itself is kept all the same. A row
-     * without a time or a weight is skipped and counted, the others are kept.
+     * have no "scale" (and one that is no address counts as none) - the weigh-in itself is kept all the same; rows
+     * without a scale factor have no "rawOhm". A row without a time or a weight is skipped and counted, the others are
+     * kept.
      */
     static Parsed parse(String json) {
         List<Weighing> rows = new ArrayList<>();
@@ -159,7 +188,8 @@ final class Weighings {
                 if (o == null) throw new JSONException("no object");
                 Object scale = o.opt("scale");
                 rows.add(new Weighing(o.getLong("time"), o.getInt("centiKg"), o.optInt("ohm", 0),
-                        o.optInt("waistMm", 0), o.optInt("hipMm", 0), scale instanceof String ? (String) scale : ""));
+                        o.optInt("waistMm", 0), o.optInt("hipMm", 0), scale instanceof String ? (String) scale : "",
+                        o.optInt("rawOhm", 0)));
             } catch (JSONException e) {
                 skipped++;
             }
@@ -167,7 +197,7 @@ final class Weighings {
         return new Parsed(rows, skipped, false);
     }
 
-    /** The text {@link #parse} reads back; "waistMm" / "hipMm" / "scale" only in rows that have them. */
+    /** The text {@link #parse} reads back; "waistMm" / "hipMm" / "scale" / "rawOhm" only in rows that have them. */
     static String format(List<Weighing> rows) throws JSONException {
         JSONArray a = new JSONArray();
         for (Weighing w : rows) {
@@ -175,6 +205,7 @@ final class Weighings {
             if (w.hasWaist()) o.put("waistMm", w.waistMm);
             if (w.hasHip()) o.put("hipMm", w.hipMm);
             if (w.hasScale()) o.put("scale", w.scale);
+            if (w.hasRawOhm()) o.put("rawOhm", w.rawOhm);
             a.put(o);
         }
         return a.toString();
@@ -192,12 +223,12 @@ final class Weighings {
     /**
      * The newest weigh-in {@code last} completed by {@code next}, or null: a repeat that brings the resistance the
      * newest one was missing (also when an old row holds the scale's 65535 instead of 0). It keeps the scale of the
-     * newest one, or takes that of {@code next} where the newest one has none.
+     * newest one, or takes that of {@code next} where the newest one has none; the resistance comes with its raw value.
      */
     static Weighing completion(Weighing last, Weighing next) {
         return isRepeat(last, next) && !last.hasResistance() && next.hasResistance()
                 ? new Weighing(last.time, last.centiKg, next.ohm, last.waistMm, last.hipMm,
-                last.hasScale() ? last.scale : next.scale) : null;
+                last.hasScale() ? last.scale : next.scale, next.rawOhm) : null;
     }
 
     /**
@@ -379,6 +410,27 @@ final class Weighings {
     /** {@link #pickAfterTap(List, long, int)} for this list. */
     long pickAfterTap(long picked, int tapped) {
         return pickAfterTap(list, picked, tapped);
+    }
+
+    /**
+     * Applies a scale's factor anew to every weigh-in from it (Doc set or changed it in the settings): each one's
+     * resistance is computed again from what the scale measured (Scales.applyFactor). Returns how many rows changed;
+     * saved only then, so an unchanged factor sends nothing.
+     */
+    int applyFactor(String address, double factor) {
+        String a = Scales.address(address);
+        if (a.isEmpty()) return 0;
+        int changed = 0;
+        for (int i = 0; i < list.size(); i++) {
+            Weighing w = list.get(i);
+            if (!a.equals(w.scale)) continue;
+            Weighing c = Scales.applyFactor(w, factor);
+            if (c.ohm == w.ohm && c.rawOhm == w.rawOhm) continue;
+            list.set(i, c);
+            changed++;
+        }
+        if (changed > 0) save();
+        return changed;
     }
 
     /** The newest weigh-in with a measured resistance, or null - for "Messmethode" in the settings. */
