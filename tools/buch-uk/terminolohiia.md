@@ -1116,7 +1116,54 @@ integration, statistics, solids) and section 4; mathe13lk (uk-17) should reuse t
 
 ## uk-16 mathe12lk-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-16 (Berufliches Gymnasium 12, Leistungskurs, round 4, 24.12.2026). Built on the Ukrainian Grundkurs (uk-14): every German line that is the same
+in mathe12 was taken over from mathe12-uk word for word (only about 660 of the 5 000 lines of the 13 chapters were new); the LK-only lines that are the same as in GY 11 LK came from uk-22.
+Keeps all decisions of uk-14, uk-20, uk-22 and section 4 (scalar product $\cdot$, $M(X)$/$D(X)$/$\sigma$, $C_n^k$, $y = kx + b$, H/T/W in the widgets). What the
+Leistungskurs added:
+
+- **Start page / kapitel.js:** title «Математика · Berufliches Gymnasium 12 · Leistungskurs», short «Математика 12 LK», cover sub «Berufliches Gymnasium /
+  поглиблений курс / 12 клас»; chips «13 РОЗДІЛІВ», «155 ГОДИН · ПОГЛИБЛЕНИЙ КУРС»; chapter chip «ДОВЕДЕННЯ» (Beweisen). The LK topics are named once on the
+  start page (функція розподілу, неперервність, лінійне наближення, похідна складеної функції, регресія).
+- **Bayes (lb1-1):** Satz von der totalen Wahrscheinlichkeit = формула повної ймовірності, Satz von Bayes = **формула Байєса** (as uk-22; uk-23 wrote Баєса),
+  Zerlegung der Ergebnismenge = розбиття простору елементарних подій, natürliche Häufigkeiten = природні частоти, Mammografie = мамографія. The German letters
+  $Z_i$ (Zulieferer = постачальник), $D$ (defekt), $L_3$ (Lieferant) and the urns $U_1$, $U_2$ stay and are explained once; the commuting task gets
+  $\text{З}$ (запізнився), $\text{В}$ (велосипед), $\text{Т}$ (автобус і потяг), the choir task $\text{Х}$ (хор) and $\text{У}$ (учениця).
+- **Distribution function (lb1-2):** Verteilungsfunktion = функція розподілу $F(x) = P(X \le x)$, Wahrscheinlichkeitsfunktion = функція ймовірностей,
+  Treppenfunktion = східчаста функція («сходинки»), Sprung / Sprunghöhe = стрибок / висота стрибка, «Höchstens-Wahrscheinlichkeit» = ймовірність „щонайбільше“,
+  Verschiebungssatz = формула $D(X) = M(X^2) - \mu^2$ (German word named once), Rechenregeln = правила обчислення; data-ph «D =» for the German «V =».
+  Widget verteilungsfunktion (bgy12lk.js): «$X$ — …» by a rule, the seg button «Würfel» = «Кубик» by a rule on `data-v="wuerfel"` (gy7 has the word Куб).
+- **Binomial (lb1-3):** gesuchtes $n$ oder $p$ = «шукаємо n або p», binomischer Lehrsatz = формула бінома Ньютона; $C_{n-1}^{k-1}$ for $\binom{n-1}{k-1}$.
+- **Continuity (lb2-1):** Sprungstelle = стрибок, hebbare Unstetigkeit = усувний розрив (German words named once in the Merke), abschnittsweise definiert =
+  кусково задана, Nahtstelle = точка стику, Zwischenwertsatz = теорема про проміжне значення, einseitige Grenzwerte = однобічні границі; intervals `]0;\, 2\pi[` →
+  `(0;\, 2\pi)`.
+- **Linear approximation (lb2-2):** lineare Approximation / Näherung = лінійне наближення, «differenzierbar heißt stetig» = «диференційовна — отже, неперервна»,
+  glatt zusammensetzen = гладко склеювати, Ausschnitt = вікно (as uk-22); the square plot's area $S(x) = x^2$ for the German $A(x)$.
+- **ln x (lb2-3):** Umkehrfunktion = обернена функція, Spiegeln an $y = x$ = симетрія відносно прямої $y = x$, Kehrwert = обернене число, Logarithmengesetze =
+  властивості логарифмів.
+- **Product and chain rule (lb2-4):** Produktregel = правило для добутку (chapter title «Похідна добутку й складеної функції»), Kettenregel = правило для складеної
+  функції (German word named once in the Merke), Verkettung = складена функція, lineare Verkettung = функція від лінійного аргументу, Ausklammern = винесення
+  спільного множника, Satz vom Nullprodukt = «добуток дорівнює нулю, коли один із множників дорівнює нулю», Bateman-Funktion = функція Бейтмана,
+  trigonometrischer Pythagoras = основна тригонометрична тотожність; mg/l = мг/л, °C/min = °C/хв; $\mathrm{e}$ kept upright as in the German book.
+- **Global extrema (lb2-5, lb2-8):** globale Extrema = найбільше й найменше значення (глобальні екстремуми, German named once), Fallunterscheidung = розгляд
+  окремих випадків, Rand = кінець проміжку; perimeter $P$ and area $S$ for the German $U$ and $A$ (the optimieren widget keeps its $A$, said in its help line by uk-14).
+- **Regression (lb2-7):** Regressionsfunktion = функція регресії, Lückenschluss (graph label) = «Сполучна ділянка» (word in analysis.js); slope of the best
+  line through the origin $k$ for the German $m$ (as uk-22's example, data-ph «k =»); Ceres = Церера, Zwergplanet = карликова планета.
+- **Accuracy:** «(drei / vier Nachkommastellen)» = «з точністю до тисячних / десятитисячних» everywhere (uk-22).
+- **Vectors (lb6-1, lb6-2):** dreiseitige Pyramide = трикутна піраміда, Grundfläche = основа, Seitenhalbierende = медіана; row vectors $(t;\ 2;\ -1)$ with
+  semicolons.
+
+| German | Ukrainian |
+|---|---|
+| Zulieferer, Qualitätsprüfung | постачальник, контроль якості |
+| Mammografie, Befund | мамографія, результат (обстеження) |
+| Taxitarif, Grundgebühr | тариф таксі, плата за посадку |
+| Grundstück, Kantenlänge | ділянка, ребро |
+| Konzentration eines Wirkstoffs | концентрація діючої речовини |
+| Absatz (Verkauf), Stück pro Woche | збут, штук на тиждень |
+| App, Nutzer | застосунок, користувачі |
+| Rettungsschwimmerin, Ertrinkender | рятувальниця, потопельник |
+| Baumstamm, Balken, Tragfähigkeit | колода, брус, несна здатність |
+| Raute, Diagonale | ромб, діагональ |
 
 ## uk-17 mathe13lk-uk
 
