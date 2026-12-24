@@ -957,6 +957,11 @@ Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decision
   скошена вправо / вліво, Faustregel = практичне правило, Wurzel-n-Gesetz = закон кореня з n; Rate-Test = тест навгад, überbucht = перепродано,
   Ausschuss = брак, Lieferung = партія (деталей), Skatblatt = колода для гри в скат, Ass = туз; calculator names nCr, binompdf, binomcdf stay;
   Quincunx = «квінкункс».
+- **Limits (lb2-1):** as uk-20: границя, горизонтальна / вертикальна асимптота, **Polstelle = полюс** (зі зміною знака / без зміни знака), Lücke / Loch =
+  «дірка», виколота точка (German words named once in the Merke), stetig = неперервна («не відриваючи олівця»), links- / rechtsseitig = лівостороння /
+  правостороння, stetige Ergänzung = доозначення за неперервністю, Definitionslücke = точка, у якій функція не визначена; ganzrational / gebrochenrational =
+  ціла раціональна / дробово-раціональна, Zähler- / Nennergrad = степінь чисельника / знаменника ($Z(x)$, $N(x)$ kept); Paketporto = вартість пересилання
+  посилки.
 
 ## uk-15 mathe13-uk
 
