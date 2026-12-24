@@ -934,7 +934,18 @@ Book uk-12 (GY 10, 20.12.2026). Keeps every decision of uk-1, uk-2, uk-5, uk-6 a
 
 ## uk-14 mathe12-uk
 
-(terms of this book, round 4, 24.12.2026)
+Book uk-14 (Berufliches Gymnasium 12, Grundkurs, 24.12.2026). Keeps the decisions of uk-1 … uk-12, uk-20 and uk-21 and the upper-school table
+(section 4); the BGY 12 Leistungskurs (uk-16) builds on these pages. What BGY 12 added:
+
+- **Start page / kapitel.js:** title «Математика · Berufliches Gymnasium 12» (school type kept German), Berufliches Gymnasium explained once
+  («професійна гімназія в Німеччині з економічним, технічним або іншим профілем … з 11 по 13 клас … Abitur»), Grundkurs / Leistungskurs named once;
+  chips «11 РОЗДІЛІВ», «132 ГОДИНИ · БАЗОВИЙ КУРС»; chapter chip «ПРОДОВЖЕННЯ 11 КЛАСУ» (Anschluss an Klasse 11).
+- **Conditional probability (lb1-1):** bedingte Wahrscheinlichkeit = умовна ймовірність, «unter der Bedingung» = за умови, Multiplikationssatz =
+  теорема множення, umgekehrter Baum = обернене дерево, Bäume umkehren = «перевертати» дерево, Grundmenge (verkleinert) = множина, яку розглядаємо;
+  stochastisch unabhängig / abhängig = незалежні / залежні, unvereinbar = несумісні; Schnelltest = експрес-тест, Sensitivität / Spezifität =
+  чутливість / специфічність, falsch positiv = хибнопозитивний. Event letters from Ukrainian words in \text{…}: Bus / verspätet = $\text{А}$ (автобус) /
+  $\text{З}$ (запізнення), Brille / liest = $\text{О}$ / $\text{Ч}$, fehlerhaft = $\text{Б}$; the widget letters $K$ (krank) and $G$ (gesund) stay and
+  are explained once; $I$, $T$ (інформатика, театральний гурток) and $M_1$, $M_2$ (верстат) look the same in both alphabets and stay.
 
 ## uk-15 mathe13-uk
 
