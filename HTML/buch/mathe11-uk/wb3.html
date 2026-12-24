@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика 11 · Розділ В · Чисельні методи й моделювання | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="Метод поділу навпіл, наближене обчислення площ, метод Монте-Карло. Розділ В інтерактивного підручника Математика · Berufliches Gymnasium 11: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">МАТЕМАТИКА · BERUFLICHES GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="Розділ"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="Зміст розділу">
+        <p class="b-toc-title">БЛОК ЗА ВИБОРОМ 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="Вступ" data-toc-k="В" data-toc-short="Вступ" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">РОЗДІЛ В · БЛОК ЗА ВИБОРОМ 3 · ТРАВЕНЬ · ЧЕРВЕНЬ</p>
+            <h1>Чисельні методи й моделювання</h1>
+            <p class="b-hero-lead">Багато рівнянь не можна розв’язати точно, багато площ — точно обчислити. Тому комп’ютери обчислюють <b>чисельно</b>:
+                вони наближаються до розв’язку маленькими кроками, з потрібною точністю. Тут ти познайомишся з трьома методами, які працюють у кожному калькуляторі,
+                кожній симуляції й кожному інженерному бюро, а ще напишеш для них невеликі програми.</p>
+            <div class="b-chips"><span class="b-chip">10 ГОД.</span><span class="b-chip">3 ПУНКТИ</span><span class="b-chip">ПРОГРАМУВАННЯ</span><span class="b-chip">ІНФОРМАТИЧНА ОСВІТА</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["x^3-x-2"]' data-labels='["f"]' data-lat="[1.9]" data-x="-0.5,2.5" data-y="-3,5" data-pts="[[1.5214,0]]" data-h="240" data-aria="Функція з нулем приблизно в точці 1,52"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">ЧОГО ТИ НАВЧИШСЯ В ЦЬОМУ РОЗДІЛІ</div>
+            <div class="b-text"><ul>
+                <li>знаходити нулі функції з будь-якою точністю <b>методом поділу навпіл</b> (методом бісекції)</li>
+                <li>наближено обчислювати площі під графіками за допомогою <b>прямокутників і трапецій</b></li>
+                <li>оцінювати площі випадковим чином <b>методом Монте-Карло</b></li>
+                <li>реалізовувати ці методи у вигляді невеликих <b>програм</b> або таблиць</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">ПЕРЕВІР ГОТОВНІСТЬ: ЦЕ ТИ ВЖЕ ВМІЄШ?</div>
+            <div class="b-q" data-ans="-2" data-ph="Число"><p class="b-q-text">Обчисли $f(1)$ для $f(x) = x^3 - x - 2$.</p><div class="b-sol"><p>$1 - 1 - 2 = -2$</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="Число"><p class="b-q-text">Обчисли $f(2)$ для $f(x) = x^3 - x - 2$.</p><div class="b-sol"><p>$8 - 2 - 2 = 4$</p></div></div>
+            <div class="b-q" data-ans="1,5" data-tol="0.001" data-ph="Число"><p class="b-q-text">Яке число є серединою проміжку $[1;\,2]$?</p><div class="b-sol"><p>$\tfrac{1 + 2}{2} = 1{,}5$</p></div></div>
+            <div class="b-q" data-ans="12" data-ph="площа"><p class="b-q-text">Основи трапеції дорівнюють 4 і 8, а висота — 2. Яка її площа?</p><div class="b-sol"><p>$\tfrac{4 + 8}{2} \cdot 2 = 12$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="Дослідження" data-toc-k="Д" data-toc-short="Дослідження">
+    <div class="b-band"><span class="b-band-tag">ДОСЛІДЖЕННЯ</span><span class="b-band-sub">ДЛЯ ПОЧАТКУ · У ГРУПАХ</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">ВГАДАЙ ЧИСЛО</div>
+            <div class="b-text"><p>Хтось задумує ціле число від 1 до 1000. Інші вгадують, а відповідь лише «більше» або «менше».</p>
+                <ul><li>За якої стратегії вам потрібно найменше спроб? Скільки їх щонайбільше?</li></ul></div>
+            <span class="b-pair">→ Пункт 1</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">РАХУЄМО КЛІТИНКИ</div>
+            <div class="b-text"><p>Накресліть $y = x^2$ від $x = 0$ до $x = 2$ на папері в клітинку (1 см = 2 клітинки).</p>
+                <ul><li>Оцініть площу під кривою, рахуючи клітинки. Як можна отримати точніший результат?</li></ul></div>
+            <span class="b-pair">→ Пункт 2</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">КИДАЄМО РИС</div>
+            <div class="b-text"><p>Накресліть квадрат із чвертю круга всередині. Рівномірно розсипте на нього жменю рису й порахуйте зернятка всередині й зовні.</p>
+                <ul><li>Як це відношення пов’язане з $\pi$?</li></ul></div>
+            <a class="b-lab" data-lab="fallingpi" href="../../fallingpi.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЧИСЛО π НАВМАННЯ</span><span class="b-lab-what">Дротики сиплються в квадрат і оцінюють π</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="Нулі функції: метод поділу навпіл" data-toc-k="1" data-toc-short="1 Поділ навпіл">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 1</span><span class="b-band-sub">4 ГОД.</span></div>
+    <h2><span class="b-no">1</span>Нулі функції через поділ навпіл</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Для $f(x) = x^3 - x - 2$ немає простої формули коренів. Але $f(1) = -2 < 0$ і $f(2) = 4 > 0$.
+                Графік — неперервна лінія, тож між 1 і 2 він мусить перетнути вісь $x$.</p></div></div>
+            <div class="b-text"><p>Перевіряємо середину: $f(1{,}5) = 3{,}375 - 1{,}5 - 2 = -0{,}125 < 0$. Отже, зміна знака відбувається між 1,5 і 2. Знову ділимо навпіл, знову перевіряємо і так далі.
+                З кожним кроком проміжок стає вдвічі вужчим.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОД ПОДІЛУ НАВПІЛ</div>
+                <div class="b-text">
+                    <p>Якщо $f$ неперервна (без стрибків) і $f(a)$ та $f(b)$ мають різні знаки, то на проміжку $[a;\,b]$ є щонайменше один нуль функції.</p>
+                    <ol><li>Обчислити середину $m = \tfrac{a + b}{2}$.</li>
+                        <li>Якщо $f(m)$ має той самий знак, що й $f(a)$, то $a := m$, інакше $b := m$.</li>
+                        <li>Повторювати, доки $b - a$ не стане досить малим.</li></ol>
+                    <p>Після $n$ кроків ширина проміжку дорівнює лише $\tfrac{b - a}{2^n}$. Тож десять кроків зменшують його більш ніж у тисячу разів.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>Вгадай число:</b> діленням навпіл ти знайдеш будь-яке число від 1 до 1000 щонайбільше за 10 спроб, бо $2^{10} = 1024$.</p>
+            <p class="b-note"><b>Погляд уперед:</b> метод Ньютона набагато швидший, але потребує похідної — це тема 12 класу.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МЕТОД БІСЕКЦІЇ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію й крок за кроком ділі проміжок навпіл. Сині лінії обмежують проміжок, біла точка — середина.</p>
+        <div data-widget="bisektion"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">МЕТОД · ПРОГРАМА</div>
+        <div class="b-text"><p>Мовою JavaScript (працює в консолі будь-якого браузера, F12):</p></div>
+<pre class="b-pre"><code>const f = x => x ** 3 - x - 2;
+let a = 1, b = 2;
+while (b - a > 1e-6) {
+  const m = (a + b) / 2;
+  if (Math.sign(f(m)) === Math.sign(f(a))) a = m; else b = m;
+}
+console.log((a + b) / 2);   // 1.5213797…</code></pre>
+        <div class="b-text"><p>В електронній таблиці: стовпці для $a$, $b$, $m$ і $f(m)$. У наступному рядку за допомогою <code>=IF(…)</code> (у німецькому Excel — WENN) вирішуємо, яку межу замінити, і протягуємо вниз.</p></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Виконай вручну три кроки методу поділу навпіл для $f(x) = x^2 - 2$ на $[1;\,2]$. Яке число так наближається?</p></div>
+            <div class="b-sol"><p>$m = 1{,}5$: $f > 0$ → $[1;\,1{,}5]$ · $m = 1{,}25$: $f < 0$ → $[1{,}25;\,1{,}5]$ · $m = 1{,}375$: $f < 0$ → $[1{,}375;\,1{,}5]$. Наближається $\sqrt2 \approx 1{,}414$.</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Скільки кроків потрібно, щоб локалізувати нуль функції на $[0;\,1]$ з точністю $0{,}001$?</p></div>
+            <div class="b-sol"><p>$\tfrac{1}{2^n} \leq 0{,}001 \Rightarrow 2^n \geq 1000 \Rightarrow n = 10$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди за допомогою інтерактиву корінь рівняння $\cos x = x$ з трьома знаками після коми.</p></div>
+            <div class="b-sol"><p>Нуль функції $\cos x - x$: $x \approx 0{,}739$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Функція $2^x - 3x$ має два нулі. Знайди проміжки для обох і визнач другий чисельно.</p></div>
+            <div class="b-sol"><p>$f(0) = 1$, $f(1) = -1$: перший на $[0;\,1]$ ($\approx 0{,}458$). $f(3) = -1$, $f(4) = 4$: другий на $[3;\,4]$, приблизно $3{,}31$.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Чому метод поділу навпіл не спрацьовує для $f(x) = \tfrac1x$ на $[-1;\,1]$, хоча $f(-1) < 0 < f(1)$? А чому для $f(x) = x^2$ на $[-1;\,1]$?</p></div>
+            <div class="b-sol"><p>$\tfrac1x$ робить стрибок у точці $0$ і взагалі не має нуля: умова «неперервна» не виконується. У $x^2$ нуль є, але немає зміни знака: $f(-1) = f(1) = 1 > 0$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="1,521" data-tol="0.002" data-ph="x ≈"><p class="b-q-text">Нуль функції $x^3 - x - 2$ з трьома знаками після коми?</p><div class="b-sol"><p>$x \approx 1{,}521$</p></div></div>
+        <div class="b-q" data-ans="10" data-ph="кроки"><p class="b-q-text">Після скількох поділів навпіл проміжок ширини 1 стане вужчим за 0,001?</p><div class="b-sol"><p>$2^{10} = 1024 > 1000$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="Площі чисельно" data-toc-k="2" data-toc-short="2 Площі">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 2</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">2</span>Наближаємо площі смугами</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Яка площа під кривою $y = x^2$ між $x = 0$ і $x = 2$? Для такої кривої немає формули площі.
+                Тому фігуру розбивають на вузькі <b>смуги</b> й замінюють кожну смугу прямокутником або трапецією.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОДИ СМУГ</div>
+                <div class="b-text">
+                    <p>Поділи $[a;\,b]$ на $n$ однаково широких смуг ширини $h = \tfrac{b - a}{n}$.</p>
+                    <p><b>Прямокутники:</b> висота — значення функції на лівому краї (або посередині) кожної смуги. Сума площ усіх прямокутників.</p>
+                    <p><b>Трапеції:</b> кожна смуга стає трапецією зі значеннями функції на обох краях: $S \approx \tfrac{h}{2}\big(f(x_0) + 2f(x_1) + \ldots + 2f(x_{n-1}) + f(x_n)\big)$.</p>
+                    <p>Що більше смуг, то точніше. Середні прямокутники й трапеції набагато точніші, ніж прямокутники з висотою на краю.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Погляд уперед:</b> точне значення називають інтегралом, $\int_0^2 x^2\,dx = \tfrac83$. Інтегральне числення — велика тема 13 класу.</p></aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · МАЙСТЕРНЯ СМУГ</div>
+        <p class="b-help" style="margin:0 0 12px">Вибери функцію, метод і кількість смуг. Праворуч видно наближене значення, точне значення й похибку.</p>
+        <div data-widget="flaeche"></div>
+    </div>
+
+    <div class="b-box b-bsp">
+        <div class="b-box-title">ПРИКЛАД 1 · ЧОТИРИ СМУГИ</div>
+        <div class="b-text"><p>Обчисли площу під $y = x^2$ на $[0;\,2]$ з $n = 4$ смугами: лівими прямокутниками, середніми прямокутниками й трапеціями.</p></div>
+        <div class="b-sol"><p>$h = 0{,}5$. Ліві: $0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$.
+            Середні: $0{,}5 \cdot (0{,}0625 + 0{,}5625 + 1{,}5625 + 3{,}0625) = 2{,}625$.
+            Трапеції: $0{,}25 \cdot (0 + 2 \cdot 0{,}25 + 2 \cdot 1 + 2 \cdot 2{,}25 + 4) = 2{,}75$.</p>
+            <p>Точно: $\tfrac83 \approx 2{,}667$. Похибки: $-0{,}917$ · $-0{,}042$ · $+0{,}083$.</p></div>
+    </div>
+    <div class="b-labs"><a class="b-lab" data-lab="integralreaktor" href="../../integralreaktor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ІНТЕГРАЛИ</span><span class="b-lab-what">Суми Рімана й наближені методи</span></span></a></div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Поясни за рисунком, чому для $y = x^2$ ліві прямокутники завжди дають замалу площу.</p></div>
+            <div class="b-sol"><p>Функція зростає. На лівому краї вона найменша, тож кожен прямокутник повністю лежить під кривою.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Скільки смуг потрібно методу трапецій для $x^2$ на $[0;\,2]$, щоб похибка була меншою за 0,01? Спробуй за допомогою інтерактиву.</p></div>
+            <div class="b-sol"><p>При $n = 10$ похибка дорівнює $0{,}013$, від $n = 12$ вона менша за $0{,}01$. Похибка зменшується приблизно як $\tfrac{1}{n^2}$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Знайди за допомогою інтерактиву площу під аркою синусоїди (від $0$ до $\pi$). Яке точне значення виходить?</p></div>
+            <div class="b-sol"><p>Наближені значення наближаються до числа 2. Арка синусоїди має площу рівно 2.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Напиши невелику програму (в електронній таблиці або JavaScript) для методу трапецій і обчисли з її допомогою площу під $y = \sqrt{x}$ на $[0;\,4]$ при $n = 100$.</p></div>
+            <div class="b-sol"><p>Результат приблизно $5{,}33$, точне значення $\tfrac{16}{3} \approx 5{,}333$. Мовою JavaScript: <code>let s = 0; for (let i = 0; i &lt; n; i++) s += (f(a+i*h) + f(a+(i+1)*h)) / 2 * h;</code></p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="2,75" data-tol="0.001" data-ph="S ≈"><p class="b-q-text">Метод трапецій для $x^2$ на $[0;\,2]$ з 4 смугами?</p><div class="b-sol"><p>$2{,}75$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">Який метод за однакової кількості смуг зазвичай найменш точний?</p><div class="b-mc"><button>середні прямокутники</button><button>прямокутники з висотою на краю</button><button>трапеції</button></div><div class="b-sol"><p>Прямокутники з висотою на краю.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="Метод Монте-Карло" data-toc-k="3" data-toc-short="3 Монте-Карло">
+    <div class="b-band"><span class="b-band-tag">ПУНКТ 3</span><span class="b-band-sub">3 ГОД.</span></div>
+    <h2><span class="b-no">3</span>Площі навмання: метод Монте-Карло</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>Кидай випадкові точки в прямокутник, що містить шукану фігуру. Частка влучань у фігуру приблизно дорівнює частці, яку фігура займає в прямокутнику.
+                Звучить як азартна гра, але працює напрочуд добре.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">ЗАПАМ’ЯТАЙ · МЕТОД МОНТЕ-КАРЛО</div>
+                <div class="b-text">
+                    <p>$$S \approx \frac{\text{кількість влучань}}{\text{кількість усіх точок}} \cdot S_{\text{прямокутника}}$$</p>
+                    <p>Результат — це <b>оцінка</b>, як і в будь-якому моделюванні (див. розділ 1). Точність зростає лише повільно: щоб отримати ще один правильний знак, потрібно приблизно в сто разів більше точок.</p>
+                    <p>Метод сильний для складних фігур і в багатьох вимірах, де методи смуг майже не працюють.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Назва:</b> метод з’явився в 1940-х роках у Лос-Аламосі й був названий на честь казино в Монте-Карло.</p></aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">ІНТЕРАКТИВ · ПЛОЩА ПІД ПАРАБОЛОЮ</div>
+        <p class="b-help" style="margin:0 0 12px">Випадкові точки в прямокутнику $2 \times 4$: жовті — під $y = x^2$, сірі — над нею.</p>
+        <div data-widget="mc-flaeche"></div>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">МЕТОД · ОЦІНЮЄМО $\pi$ У СІМ РЯДКІВ</div>
+<pre class="b-pre"><code>const n = 1000000;
+let hits = 0;
+for (let i = 0; i &lt; n; i++) {
+  const x = Math.random(), y = Math.random();
+  if (x * x + y * y &lt; 1) hits++;          // у чверті круга
+}
+console.log(4 * hits / n);                 // приблизно 3.14…</code></pre>
+        <div class="b-text"><p>Чверть круга має площу $\tfrac{\pi}{4}$, одиничний квадрат — площу 1. Отже, частка влучань оцінює $\tfrac{\pi}{4}$.</p></div>
+    </div>
+
+    <h3>ВПРАВИ</h3>
+    <div class="b-tasks" data-start="10">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>Із 1000 випадкових точок у прямокутнику $2 \times 4$ під кривою $y = x^2$ лежать 338. Яку площу отримуємо як оцінку? Яка похибка?</p></div>
+            <div class="b-sol"><p>$\tfrac{338}{1000} \cdot 8 = 2{,}704$. Точно $\tfrac83 \approx 2{,}667$, похибка приблизно $0{,}04$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>Запусти програму для $\pi$ з $n = 100$, $10\,000$ і $1\,000\,000$. Скільки знаків у кожному випадку приблизно правильні?</p></div>
+            <div class="b-sol"><p>При 100 точках часто лише 3, при 10 000 зазвичай $3{,}1$, при мільйоні зазвичай $3{,}14$. У сто разів більше точок дають приблизно ще один знак.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>Порівняй метод Монте-Карло й метод трапецій для площі під $x^2$: який точніший за 100 кроків обчислення? Коли все ж варто вибрати метод Монте-Карло?</p></div>
+            <div class="b-sol"><p>Трапеції з $n = 100$: похибка приблизно $0{,}0001$. Монте-Карло зі 100 точками: похибка зазвичай від $0{,}2$ до $0{,}4$. Метод Монте-Карло вигідний для фігур, які важко розбити на смуги, або для об’ємів у багатьох вимірах.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">ПЕРЕВІР СЕБЕ!</div>
+        <div class="b-q" data-ans="3,2" data-tol="0.001" data-ph="π ≈"><p class="b-q-text">Із 1000 точок в одиничному квадраті 800 лежать у чверті круга. Яку оцінку для $\pi$ отримуємо?</p><div class="b-sol"><p>$4 \cdot 0{,}8 = 3{,}2$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">Скільки приблизно точок потрібно, щоб отримати ще один правильний знак?</p><div class="b-mc"><button>у сто разів більше</button><button>удвічі більше</button><button>удесятеро більше</button></div><div class="b-sol"><p>Похибка зменшується як $\tfrac{1}{\sqrt{n}}$.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="Екскурс: готель Гільберта" data-toc-k="Е" data-toc-short="Готель Гільберта">
+    <div class="b-band"><span class="b-band-tag">ЕКСКУРС</span><span class="b-band-sub">НЕСКІНЧЕННО ВЕЛИКЕ</span></div>
+    <h2>Готель Гільберта</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>Готель має нескінченно багато номерів, пронумерованих 1, 2, 3, … Усі зайняті. Приходить новий гість. Портьє просить кожного гостя переселитися з номера $n$ у номер $n + 1$.
+                Номер 1 звільняється, хоча перед тим усе було зайнято.</p>
+            <p>Потім приїжджає автобус із нескінченно багатьма гостями. Тепер кожен гість переселяється з номера $n$ у номер $2n$. Звільняються всі непарні номери — нескінченно багато.</p>
+            <p>Отже, з нескінченними множинами не можна рахувати так, як зі скінченними: парних чисел стільки ж, скільки натуральних, бо $n \mapsto 2n$ ставить їх у взаємно однозначну відповідність.
+                Але Георг Кантор показав і таке: дійсних чисел <b>більше</b>, ніж натуральних. Нескінченність нескінченності не рівня.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>Джерело:</b> Давид Гільберт представив цей мисленнєвий експеримент 1924 року на лекції. Відомим він став завдяки книжці Георгія Гамова, уродженця Одеси, «One Two Three … Infinity» (1947).</p></aside>
+    </div>
+    <div class="b-box b-check" data-check="hilbert">
+        <div class="b-box-title">ПОМІРКУЙ</div>
+        <div class="b-q" data-ans="7" data-ph="номер"><p class="b-q-text">Повний готель отримує 3 нових гостей. У який номер переселяється гість із номера 4?</p><div class="b-sol"><p>Кожен зсувається на 3: з $n$ у $n + 3$, отже, у номер 7.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="Огляд" data-toc-k="О" data-toc-short="Огляд">
+    <div class="b-band"><span class="b-band-tag">ОГЛЯД</span><span class="b-band-sub">НАЙГОЛОВНІШЕ КОРОТКО</span></div>
+    <div class="b-rueck"><div><h4>МЕТОД ПОДІЛУ НАВПІЛ</h4><p>Знайти зміну знака, поділити проміжок навпіл, залишити половину зі зміною знака. Ширина після $n$ кроків: $\tfrac{b - a}{2^n}$.</p></div><div><p>$x^3 - x - 2 = 0$: $x \approx 1{,}5214$</p></div></div>
+    <div class="b-rueck"><div><h4>МЕТОДИ СМУГ</h4><p>Прямокутники (на краю або посередині) чи трапеції, ширина $h = \tfrac{b - a}{n}$. Більше смуг — більша точність.</p></div><div><p>$x^2$ на $[0;\,2]$, $n = 4$: 1,75 · 2,625 · 2,75 (точно 2,667)</p></div></div>
+    <div class="b-rueck"><div><h4>МОНТЕ-КАРЛО</h4><p>Частка влучань · площа прямокутника. Оцінка, похибка приблизно $\tfrac{1}{\sqrt{n}}$.</p></div><div><p>$\pi \approx 4 \cdot \tfrac{\text{влучання}}{n}$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="Тест" data-toc-k="Т" data-toc-short="Тест">
+    <div class="b-band"><span class="b-band-tag">ТЕСТ</span><span class="b-band-sub">ВІДПОВІДЬ ОДРАЗУ</span></div>
+    <div class="b-box b-check" data-check="test1">
+        <div class="b-box-title">ТЕСТ</div>
+        <div class="b-q" data-ans="1,25" data-tol="0.001" data-ph="m ="><p class="b-q-text">Метод поділу навпіл для $x^2 - 2$: після першого кроку проміжок дорівнює $[1;\,1{,}5]$. Яку середину перевіряють наступною?</p><div class="b-sol"><p>$1{,}25$</p></div></div>
+        <div class="b-q" data-ans="1,75" data-tol="0.001" data-ph="S ≈"><p class="b-q-text">Ліві прямокутники для $x^2$ на $[0;\,2]$ з 4 смугами?</p><div class="b-sol"><p>$0{,}5 \cdot (0 + 0{,}25 + 1 + 2{,}25) = 1{,}75$</p></div></div>
+        <div class="b-q" data-ans="2,4" data-tol="0.001" data-ph="S ≈"><p class="b-q-text">300 з 1000 випадкових точок у прямокутнику площею 8 — влучання. Яку площу отримуємо як оцінку?</p><div class="b-sol"><p>$0{,}3 \cdot 8 = 2{,}4$</p></div></div>
+    </div>
+    <h3>БІЛЬШЕ ВПРАВ ОНЛАЙН (НІМЕЦЬКОЮ)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetest11-numerik.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">ЧИСЕЛЬНІ МЕТОДИ</span><span class="b-lab-what">Поділ навпіл і площі</span></span></a>
+        <a class="b-lab" href="../../mathetest11-montecarlo.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">МОНТЕ-КАРЛО</span><span class="b-lab-what">Площі й π навмання</span></span></a>
+        <a class="b-lab" href="../../mathetest11-unendlich.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">НЕСКІНЧЕННО ВЕЛИКЕ</span><span class="b-lab-what">Готель Гільберта, Кантор</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · Математика, Berufliches Gymnasium, 11 клас · блок за вибором 3 за саксонською навчальною програмою Berufliches Gymnasium з математики.</p>
+    <p>Усі тексти, вправи й рисунки — власні матеріали.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-uk.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-uk/funktionen.js"></script>
+<script src="../../js/buch-numerik.js"></script>
+<script src="../../js/buch-uk/numerik.js"></script>
+</body>
+</html>
