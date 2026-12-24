@@ -56,6 +56,11 @@ window.BuchUK && BuchUK.add('stochastik', {
         'Drei Münzen': 'Три монети', 'Einsatz': 'Ставка', 'Spielen:': 'Зіграти:', 'SPIELE n': 'ІГРИ n', 'MITTELWERT': 'СЕРЕДНЄ', 'ERWARTUNGSWERT': 'М. СПОДІВАННЯ',
         'LETZTE': 'ОСТАННІ',
         // book uk-13 mathe11-uk:
+        // schnelltest (Sensitivität = чутливість, Spezifität = специфічність)
+        'Anteil der Erkrankten': 'Частка хворих', 'Test erkennt Kranke (Sensitivität)': 'Тест розпізнає хворих (чутливість)',
+        'Test erkennt Gesunde (Spezifität)': 'Тест розпізнає здорових (специфічність)', 'Anzahlen (von 10 000)': 'Кількості (із 10\u202f000)',
+        'positiv $T^+$': 'позитивний $T^+$', 'negativ $T^-$': 'негативний $T^-$', 'krank $K$': 'хворі $K$', 'gesund $\\overline{K}$': 'здорові $\\overline{K}$',
+        'krank': 'хворі', 'gesund': 'здорові',
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
@@ -138,6 +143,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         ['Erwartungswert: $', 'Математичне сподівання: $'], ['Varianz: $V(X) = \\sum', 'Дисперсія: $D(X) = \\sum'],
         ['$ · Standardabweichung: $\\sigma = \\sqrt{V(X)} \\approx ', '$ · середнє квадратичне відхилення: $\\sigma = \\sqrt{D(X)} \\approx '],
         // book uk-13 mathe11-uk:
+        // schnelltest (K = хворі, from krank, and G stay the widget's letters; the aria-label of the tree only matches as a phrase)
+        ['Baumdiagramm: krank oder gesund, dann Testergebnis', 'Дерево ймовірностей: хворий чи здоровий, потім результат тесту'],
+        ['Anteil der Kranken unter den positiv Getesteten: ', 'Частка хворих серед тих, у кого тест позитивний: '],
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
@@ -225,6 +233,9 @@ window.BuchUK && BuchUK.add('stochastik', {
         [/ · Auf lange Sicht <b>(verlierst|gewinnst)<\/b> du im Mittel (\$[^$]*\$) € pro Spiel\./g, (m, w, x) => ' · На довгій дистанції ти в середньому <b>' +
             (w === 'verlierst' ? 'програєш' : 'виграєш') + '</b> ' + x + ' € за гру.'],
         // book uk-13 mathe11-uk:
+        // schnelltest: "Positiv getestet werden <b>680</b> von 10 000 Personen – aber nur <b>190</b> davon sind wirklich krank."
+        [/Positiv getestet werden <b>([^<]*)<\/b> von 10[\s\u00a0\u202f.]?000 Personen – aber nur <b>([^<]*)<\/b> davon sind wirklich krank\./g,
+            (m, a, b) => 'Позитивний тест мають <b>' + a + '</b> із 10\u202f000 осіб — але лише <b>' + b + '</b> з них справді хворі.'],
         // book uk-14 mathe12-uk:
         // book uk-15 mathe13-uk:
         // book uk-16 mathe12lk-uk:
