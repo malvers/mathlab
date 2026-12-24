@@ -1529,7 +1529,58 @@ the uk-21 wording, only the LK additions are new. Keeps all decisions of uk-21 a
 
 ## uk-24 pruefung-uk
 
-(terms of the Abitur half and the start page, round 5, 24.12.2026)
+Book uk-24 (Prüfungstraining, half A: start page and the 17 Abitur chapters abi-*, round 5, 24.12.2026). Keeps uk-14 … uk-17, uk-20 … uk-23 and
+section 4; the German text of this book occurs nowhere else, so everything is new wording with the terms of those books. What the Abitur half decided:
+
+- **Start page / kapitel.js:** title «Підготовка до іспитів з математики · Abitur, BLF і Vergleichsarbeit», short «Підготовка до іспитів», the book is a
+  «збірка» (ЗБІРКА in the toc title), parts of the book = «блоки» (the word «частина» is kept for Teil A / Teil B). Abitur, Berufliches Gymnasium (BGY),
+  BLF, Vergleichsarbeit, MMS explained once on the start page (Abitur ≈ НМТ + атестат, gives university entrance); Grundkurs (GK) / Leistungskurs (LK) =
+  базовий / поглиблений курс, the German abbreviations GK / LK kept in the points table of abi-ueberblick. One sentence for the children: they write these
+  exams in German, so the operators are given with the German word. kapitel.js: only the description polished («інтерактивами» for Widgets).
+- **Exam words (shared with uk-24b):** Teil A / B = частина A / B (Latin letters), Aufgabe = завдання, Teilaufgabe = підпункт, Pflichtaufgabe = обов’язкове
+  завдання, Wahlaufgabe = завдання за вибором, Kennziffer = шифр (курсу), BE = бали (German «Bewertungseinheiten» (BE) named once in abi-ueberblick; chips
+  «55 БАЛІВ», task ends «(7 балів)»), Hilfsmittel = допоміжні засоби, Formelsammlung = довідник формул, Geodreieck = транспортир-косинець (as the photo alt),
+  grafikfähiger Taschenrechner = графічний калькулятор, Reinschriftbogen = аркуш чистовика, Generalprobe = генеральна репетиція, AFB I / II / III kept in the
+  bands with the Ukrainian name (AFB I · ВІДТВОРЕННЯ, AFB II · ЗВ’ЯЗКИ, AFB III · ОЦІНЮВАННЯ; «Anforderungsbereiche» = рівні вимог named once on the start page).
+  Ankreuzen = вибір відповіді; options (A) … (E) Latin. Chapter structure: Auftakt = Вступ (В), Werkzeugkasten = Інструменти (І), Rückblick = Огляд (О),
+  Test = Тест (Т), «Falle» = пастка, «Das wird geprüft» = ЩО ПЕРЕВІРЯЮТЬ.
+- **Operators (abi-ueberblick Merke):** «Angeben», «nennen» — укажіть, назвіть; «Berechnen», «bestimmen», «ermitteln» — обчисліть, визначте, знайдіть;
+  «Zeigen», «nachweisen» — покажіть, доведіть; «Begründen» — обґрунтуйте; «Beurteilen» — оцініть; «Deuten» — поясніть зміст (інтерпретуйте). The tasks speak
+  «ви» (Обчисліть, Визначте, Доведіть, Оцініть твердження), everything else «ти» (said once on the start page: «Berechnen Sie» — «Обчисліть»).
+- **Sub-items stay Latin a) b) c) d)** in this book: buch.js numbers the parts of a task 1a, 1b … itself (data-abc), and the German exam sheets use them;
+  references «До c):», «у підпункті c)».
+- **Notation:** points and row vectors with semicolons (also $(3; 0; 4)$ where the German writes commas); conditional bars that are not points written
+  $\,|\,$ ($P(X \le 39 \,|\, p = 0{,}25)$, $(E - A \,|\, E)$); scalar product $\cdot$ everywhere (German $\circ$ named once in abi-geometrie); $M(X)$, $D(X)$,
+  $C_n^k$ (German $E(X)$, $V(X)$, $\binom{n}{k}$ named once in abi-teila / abi-stochastik / abi-erwartungswert); slope $k$ (German Anstieg $m$ named once in
+  abi-analysis; a slope parameter of a task becomes $k$ too); H, T, W kept and named once (abi-analysis). **Area:** $S$ in Merke boxes, solutions and placeholders;
+  areas that a German task names itself stay ($A_1$, $A_2$, $A(t)$, $A(u)$, the integral task's $A$), also $O(a)$ (Oberfläche) and $K(x)$ (Kosten) named once;
+  in abi-geometrie-lk 2d the surface keeps $A$ because $S$ is a point there. Event letters of the German tasks kept and explained once ($S$/$G$ Schüler/Grill,
+  $E$/$R$ App/Retoure, $M$, $D$, $F$, $Z_1$, $Z_2$, $S$ schadhaft); the urn of abi-erwartungswert uses Ч / С (svg labels changed). Matrix indices R, Z, E of
+  $M_{RZ}$, $M_{ZE}$, $M_{RE}$ kept and explained (Rohstoff, Zwischenprodukt, Endprodukt); ME = од. (одиниці кількості). Thousands in the text with U+202F.
+- **Terms:** Funktionenschar = сім’я функцій, Ortskurve = геометричне місце точок, Steckbrief = «паспорт» функції (Steckbriefaufgaben = функції за умовами),
+  knickfrei = без злому, ruckfrei = без ривка, Nahtstelle = точка стику, Übergangsbogen = перехідна дуга, Klothoide = клотоїда; Polynomdivision = ділення
+  многочленів, Hesse'sche Normalform = нормальне рівняння Гессе, Kreuzprodukt = векторний добуток, Walmdach = вальмовий (чотирисхилий) дах, Pultdach =
+  односхилий дах, Traufe = карниз, First = гребінь, Zeltdach = шатровий дах, Raumdiagonale = діагональ (паралелепіпеда), Ebenenschar = сім’я площин,
+  Öffnungswinkel = кут розкриття, Aufriss = вид спереду; Deckungsbeitrag = маржинальний дохід, Engpassrohstoff = дефіцитна сировина, Gozinto-Graph = граф
+  Гозінто, Leontief-Inverse = обернена матриця Леонтьєва, Technologiematrix = технологічна матриця (матриця прямих витрат), Input-Output-Tabelle = таблиця
+  «витрати — випуск», Vorleistung = проміжні витрати, Endnachfrage = кінцевий попит; Ablehnungsbereich = критична область $\overline{A}$ (as uk-15),
+  Annahmebereich = область прийняття, trennscharf = потужний (критерій), Satz von Bayes = формула Байєса, Gesetz der großen Zahlen = закон великих чисел.
+
+| German | Ukrainian |
+|---|---|
+| Energydrink, Koffein | енергетичний напій, кофеїн |
+| Bakterienkultur, Wirkstoff | культура бактерій, діюча речовина |
+| Photovoltaikanlage, Speicher | сонячна (фотоелектрична) установка, акумулятор |
+| Radon, Becquerel, Kellerraum abdichten | радон, бекерель (Бк), герметизувати підвал |
+| Akku am Ladegerät, Ladezustand | акумулятор на зарядці, рівень заряду |
+| Lern-App, Nutzer | навчальний застосунок, користувачі |
+| Verteilerkasten, Land- / Seekabel | розподільча шафа, наземний / підводний кабель |
+| Achterbahn, Bremsstrecke, Wartungsweg, lichte Höhe | американські гірки, гальмівна ділянка, службова доріжка, просвіт |
+| Gerätehaus, Musikpavillon | господарський будиночок, музичний павільйон |
+| Losbude, Glücksrad, Einsatz, Auszahlung | лотерейний кіоск, колесо фортуни, ставка, виплата |
+| Akku-Handleuchte, Endkontrolle, Beanstandung | акумуляторний ручний ліхтар, вихідний контроль, рекламація |
+| Versandhändler, Retoure | інтернет-магазин, повернення |
+| Regenwasserspeicher | резервуар для дощової води |
 
 ## uk-24b pruefung-uk
 
