@@ -12,16 +12,25 @@ window.BuchPRS && BuchPRS.add('lgs', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-8 mathegy8-prs:
+        // geraden (LGS = سیستم معادلات خطی, Lösung = حل, Gleichung = معادله)
+        'eine Lösung': 'یک حل', 'keine Lösung': 'حل ندارد', 'unendlich viele': 'بی‌نهایت زیاد', 'Zwei Geraden': 'دو خط مستقیم',
+        'Gleichung I ist fest: $x + y = 4$. Verändere Gleichung II: $a\\,x + b\\,y = c$.': 'معادلهٔ I ثابت است: $x + y = 4$. معادلهٔ II را تغییر دهید: $a\\,x + b\\,y = c$.',
         // (end prs-8)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-8 mathegy8-prs:
+        ['Gleichung II lautet $0 = 0$, sie schränkt nichts ein.', 'معادلهٔ II می‌شود $0 = 0$، هیچ محدودیتی نمی‌گذارد.'],
+        ['Gleichung II lautet $', 'معادلهٔ II می‌شود $'], ['$: ein Widerspruch, keine Lösung.', '$: یک تناقض، حل ندارد.'],
+        ['<b>Unendlich viele Lösungen</b>: Beide Gleichungen beschreiben dieselbe Gerade.', '<b>بی‌نهایت حل</b>: هر دو معادله همان یک خط مستقیم را نشان می‌دهند.'],
+        ['<b>Keine Lösung</b>: Die Geraden sind parallel und verschieden.', '<b>حل ندارد</b>: خط‌ها موازی و از هم جدا اند.'],
         // (end prs-8)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-8 mathegy8-prs:
+        // geraden: the verb goes behind the point
+        [/<b>Genau eine Lösung<\/b>: Die Geraden schneiden sich in (\$S\([^$]*\)\$)\./g, '<b>پوره یک حل</b>: خط‌ها یک‌دیگر را در نقطهٔ $1 قطع می‌کنند.'],
         // (end prs-8)
     ]
 });

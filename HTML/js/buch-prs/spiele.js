@@ -15,6 +15,12 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // (end prs-3)
 
         // book prs-8 mathegy8-prs:
+        // verteilung (Zufallsgröße = متحول تصادفی, Augenzahl = تعداد خال, Stabdiagramm = گراف میله‌ای)
+        'Zufallsgröße': 'متحول تصادفی', 'Augensumme': 'مجموع خال‌ها', 'Maximum': 'اعظمی', 'Anzahl Sechsen': 'تعداد شش‌ها',
+        'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'توزیع احتمال به شکل گراف میله‌ای',
+        'Die 36 Ergebnisse zweier Würfel mit dem Wert der Zufallsgröße': '36 نتیجهٔ دو دانهٔ تاس با قیمت متحول تصادفی',
+        // spielstreuung (helpers of the module)
+        'Münzwette': 'شرط سکه', 'Glücksrad': 'چرخ بخت', 'Los': 'تکت لاتری',
         // (end prs-8)
     },
     phrase: [
@@ -23,6 +29,15 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // (end prs-3)
 
         // book prs-8 mathegy8-prs:
+        ['die Summe der beiden Augenzahlen', 'مجموع تعداد خال‌های هر دو دانه'],
+        ['der Abstand der beiden Augenzahlen, die größere minus die kleinere', 'فاصلهٔ تعداد خال‌های دو دانه، بزرگتر منفی کوچکتر'],
+        ['die größere der beiden Augenzahlen', 'بزرگتر از تعداد خال‌های دو دانه'], ['wie viele der beiden Würfel eine Sechs zeigen', 'چند دانه از دو دانهٔ تاس شش نشان می‌دهد'],
+        ['. Tippe auf ein Feld oder einen Wert.', '. روی یک خانه یا یک قیمت بزنید.'], ['2. Würfel →', 'دانهٔ دوم →'],
+        [' der 36 gleich wahrscheinlichen Ergebnisse gehören dazu. Alle Wahrscheinlichkeiten zusammen ergeben $1$.',
+            ' نتیجه از 36 نتیجهٔ هم‌احتمال به آن تعلق دارند. مجموع همهٔ احتمال‌ها $1$ می‌شود.'],
+        ['Einsatz 1 €. Wappen: 2 € zurück, Zahl: nichts.', 'شرط 1 یورو. شیر: 2 یورو پس می‌گیرید، خط: هیچ.'],
+        ['Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{10}$ gibt es 10 € zurück, sonst nichts.', 'شرط 1 یورو. با احتمال $\\tfrac{1}{10}$ ده یورو پس می‌گیرید، ورنه هیچ.'],
+        ['Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{100}$ gibt es 100 € zurück, sonst nichts.', 'شرط 1 یورو. با احتمال $\\tfrac{1}{100}$ صد یورو پس می‌گیرید، ورنه هیچ.'],
         // (end prs-8)
     ],
     rule: [
