@@ -224,7 +224,7 @@ def html(bl):
 <head>
 <meta charset="utf-8">
 <title>Gedanke der Woche</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../HTML/fonts/outfit.css">
 <style>
 %s</style>
 </head>

@@ -73,7 +73,8 @@ def main(argv):
                     s = open(p, encoding='utf-8').read()
                 except (UnicodeDecodeError, OSError):
                     continue
-                if not GOOGLE.search(s) or os.path.abspath(p) == os.path.abspath(__file__):
+                # tools/fonts/ itself: fetch.py is the one place that asks Google - on Doc's Mac, once per family
+                if not GOOGLE.search(s) or os.path.dirname(os.path.abspath(p)) == os.path.dirname(os.path.abspath(__file__)):
                     continue
                 t = s
                 if f.endswith(('.html', '.htm', '.css')) and not check:

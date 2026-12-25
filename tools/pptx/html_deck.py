@@ -630,7 +630,8 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="__KATEX__/katex.min.css">
 <script defer src="__KATEX__/katex.min.js"></script>
 <script defer src="../js/solita-listen.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/orbitron.css">
+<link rel="stylesheet" href="../fonts/raleway.css">
 __SHELL_CSS__
 </head>
 <body>
