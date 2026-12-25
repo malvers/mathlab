@@ -12,8 +12,8 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-6 mathegy7-prs:
-        // waage (Umformung = تبدیل, Tipp = رهنمایی, Zurück = برگشت are words of js/buch-prs.js; the placeholder with ÷, which the widget reads too)
-        'z. B. −3 oder :4 oder −2x': 'مثلاً −3 یا ÷4 یا −2x', 'Anwenden': 'اجرا', 'Neue Gleichung': 'معادلهٔ جدید',
+        // waage (Umformung = تبدیل, Tipp = رهنمایی, Zurück = برگشت are words of js/buch-prs.js; the placeholder with ÷, which the widget reads too; each example in a left-to-right isolate)
+        'z. B. −3 oder :4 oder −2x': 'مثلاً \u2066−3\u2069 یا \u2066÷4\u2069 یا \u2066−2x\u2069', 'Anwenden': 'اجرا', 'Neue Gleichung': 'معادلهٔ جدید',
         // (end prs-6)
     },
     phrase: [
