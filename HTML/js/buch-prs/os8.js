@@ -193,8 +193,9 @@ window.BuchPRS && BuchPRS.add('os8', {
         [/^Länge \$a\$$/, 'طول $a$'], [/^Breite \$b\$$/, 'عرض $b$'],
         [/Wände abgewickelt: ([\d,]+) m lang, ([\d,]+) m hoch/g, (m, a, b) => 'دیوارها باز شده: طول ' + a + ' متر، ارتفاع ' + b + ' متر'],
         [/(<td>)mit (\d+)[  ]?% Verschnitt(<\/td>)/g, (m, a, n, b) => a + 'با ' + n + '٪ ضایعات' + b],
-        [/ → (\d+) Pakete zu \$/g, (m, n) => ' → ' + n + ' بسته، هر کدام $'],
-        [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ/g, (m, n) => '$ لیتر → ' + n + ' سطل، هر کدام 5 لیتر'],
+        // (the cells with packs and tins read right to left, so their arrows turn round: «←», as in every Dari line)
+        [/\$ → (\d+) Pakete zu \$([^$]*)\$ → \$/g, (m, n, a) => '$ ← ' + n + ' بسته، هر کدام $' + a + '$ ← $'],
+        [/\\,\\ell\$ → (\d+) Eimer zu 5 ℓ → \$/g, (m, n) => '\\,\\text{لیتر}$ ← ' + n + ' سطل، هر کدام 5 لیتر ← $'],
         [/Annahmen: Laminat im Paket zu ([\d,]+) m² für 21,90 €, Tür 1,8 m², Fenster 1,56 m², 1 ℓ Farbe reicht für 7 m², Eimer zu 5 ℓ für 24,95 €\. Pakete und Eimer gibt es nur ganz: Es wird aufgerundet\./g,
             (m, p) => 'فرض‌ها: لمینیت در بسته‌های ' + p + ' متر مربع به قیمت 21,90 یورو، دروازه 1,8 متر مربع، کلکین 1,56 متر مربع، 1 لیتر رنگ برای 7 متر مربع بس است، سطل 5 لیتری به قیمت 24,95 یورو. بسته‌ها و سطل‌ها فقط پوره فروخته می‌شوند: به بالا تقریب می‌شود.'],
         // fahrrados8: the chain drive and the labels in its picture
@@ -217,6 +218,10 @@ window.BuchPRS && BuchPRS.add('os8', {
             const pw = p => p === '²' || p === '^2' ? ' مربع' : p === '³' || p === '^3' ? ' مکعب' : '';
             return [
                 [/\\tfrac\{\\text\{(g|m|km)\}\}\{\\text\{(cm|min|h)\}(\^3)?\}/g, (m, a, b, p) => '\\tfrac{\\text{' + U[a] + '}}{\\text{' + U[b] + pw(p) + '}}'],
+                // in a table cell the units stay in the formula as \text{…}: the cell then has no Dari outside its formulas and runs left
+                // to right like a line of mathematics ("$A_G = \pi r^2$ $\approx 28{,}27\,\text{سانتی‌متر مربع}$")
+                [/<td>[^<]*<\/td>/g, c => c.replace(/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + '}')
+                    .replace(/\\,\\ell(?![A-Za-z])/g, '\\,\\text{لیتر}')],
                 [/\s*\\,\s*\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?\$/g, (m, u, p) => '$ ' + U[u] + pw(p)],
                 [/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + '}'],
                 [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + U[u]],
