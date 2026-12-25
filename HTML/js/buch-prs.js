@@ -1,0 +1,239 @@
+/* buch-prs.js — Dari for the widgets of the textbooks, in the Dari editions (HTML/buch/<book>-prs/, <html lang="fa-AF" dir="rtl">).
+ * Package PRS0 (25.12.2026, Doc: "Dari … für die Mädchen in Afghanistan … als Symbol würde ich das auf jeden Fall machen"):
+ * the Dari (Afghan Persian, ISO 639-3 prs) editions, first OS 5 (mathe5-prs, block prs-1) and GY 5 (mathegy5-prs, prs-2);
+ * tools/buch-prs/README.md, the notation in tools/buch-prs/notation.md, the terms in tools/buch-prs/estelahat.md.
+ *
+ * The sibling of js/buch-uk.js (and of js/buch-tr.js, …), with the same mechanics: the widget modules (js/buch-os5.js, …)
+ * and the add-ons in the header (Solita, "Fehler melden") write German, and this file translates what they write at the
+ * moment they write it: innerHTML, insertAdjacentHTML, textContent, title, aria-label, placeholder and canvas text.
+ * js/buch.js has its Dari words inline (Buch.t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs), Buch.lang === 'prs'). A copy
+ * and not a shared core: the other engines stay byte for byte as they are; the engine part below ("the module files" up to
+ * the end) is the code of js/buch-uk.js, plus one hook (input.value, for Dari digits typed into a widget).
+ *
+ * The words of each widget module are in their own file, js/buch-prs/<module>.js for js/buch-<module>.js, which the
+ * Dari page loads right after the module and which registers itself with BuchPRS.add(name, { word, phrase, rule }).
+ *   WORD    a whole label (button, heading, cell, attribute, canvas text) → its Dari
+ *   PHRASE  German words and sentence pieces inside longer strings, exactly as the widget source writes them
+ *   RULE    patterns that change the word order or the notation; order: the rules here, then the rules of the module
+ *           files in load order, then the header rules here
+ * Numbers are NOT converted: the widgets write 0-9 with a decimal comma (Buch.dot is false), and js/buch-prs.css shows
+ * every 0-9 as a Persian digit (۰–۹) through the font - the Afghan school books of grades 4-6 write Persian digits in the
+ * text and in the formulas, and a comma-shaped decimal mark (tools/buch-prs/notation.md). Thousands get a narrow no-break
+ * space (U+202F). Every rule needs "\mid" or German words around the numbers - an SVG path "88,4 66,2" can never match.
+ * Points as P(2; 5) (the \mid inside round brackets becomes a semicolon), × for a "·" between numbers (the KaTeX macro in
+ * js/buch.js does \cdot). Right to left: the page runs right to left, every widget stays left to right (js/buch-prs.css),
+ * its Dari sentences find their own direction there (unicode-bidi: plaintext).
+ * The pupils are addressed in the plural (حل کنید، بنویسید), as the Afghan school books do.
+ * node tools/buch-en/check.mjs --lang prs finds German widget sentences without Dari, and with ?debug every string
+ * that still looks German is listed in the debug window ("[prs] still German: …").
+ * Only pages with <html lang="fa-AF"> load this file, before js/buch.js. The other books never see it.
+ */
+(function () {
+    'use strict';
+    if (!/^(fa-AF|prs)\b/i.test(document.documentElement.lang || '')) return;
+
+    // ---------- whole labels, shared ----------
+    const WORD = {
+        // js/buch-plot.js, shared
+        'Funktionsgraph': 'گراف تابع', 'Funktion': 'تابع', 'Beispiel': 'مثال', 'Summe': 'مجموع',
+        'Zurücksetzen': 'از سر گرفتن', 'Zurück': 'برگشت', 'Tipp': 'رهنمایی', 'Prüfen': 'بررسی', 'Umformung': 'تبدیل',
+        // growth curves and regression models
+        'linear': 'خطی', 'exponentiell': 'نمایی', 'quadratisch': 'درجه دوم', 'Modell': 'مدل',
+        // the header: "Fehler melden" (js/buch-feedback.js) and Solita (js/buch-solita.js, js/solita-frage.js)
+        'Fehler melden': 'گزارش اشتباه', 'Fehler melden: einsprechen oder tippen': 'گزارش اشتباه: بگویید یا بنویسید',
+        'Schließen (Esc)': 'بستن (Esc)', 'Schließen': 'بستن', 'Einsprechen': 'گفتن', 'Zuhören beenden': 'پایان شنیدن',
+        'Was ist falsch oder unklar? Sprich einfach los oder tippe.': 'چه چیزی اشتباه یا نامفهوم است؟ فقط بگویید یا بنویسید.',
+        'Zum Beispiel: In Aufgabe 3 muss es 12 heißen, nicht 21.': 'مثلاً: در تمرین 3 باید 12 باشد، نه 21.',
+        'Die Spracherkennung macht dein Browser. Gespeichert wird nur der Text mit der Stelle im Buch, keine Aufnahme und kein Name.':
+            'تشخیص گفتار را براوزر شما انجام می‌دهد. فقط متن با جای آن در کتاب ذخیره می‌شود – نه صدا و نه نام.',
+        'Senden': 'فرستادن', 'Ich höre zu …': 'گوش می‌دهم …', 'Bitte erst etwas einsprechen oder tippen.': 'لطفاً اول چیزی بگویید یا بنویسید.',
+        'Wird gesendet …': 'در حال فرستادن …', 'Danke! Deine Meldung ist angekommen.': 'تشکر! گزارش شما رسید.',
+        'Gerade sind es zu viele Meldungen. Bitte später noch einmal.': 'فعلاً گزارش‌ها زیاد است. لطفاً بعداً دوباره کوشش کنید.',
+        'Das hat nicht geklappt. Bitte später noch einmal.': 'نشد. لطفاً بعداً دوباره کوشش کنید.',
+        'Keine Verbindung. Bitte später noch einmal.': 'اتصال نیست. لطفاً بعداً دوباره کوشش کنید.',
+        'Frage sprechen': 'سؤال را بگویید', 'Passwort zeigen': 'نشان دادن رمز', 'Passwort verbergen': 'پنهان کردن رمز',
+        'Stimme anhalten': 'توقف صدا', 'Frage senden': 'فرستادن سؤال', 'Passwort': 'رمز',
+        'Passwort – wird auf diesem Gerät gemerkt': 'رمز – روی همین دستگاه به یاد می‌ماند', 'Passwort bestätigen': 'تأیید رمز',
+        'Das Passwort gilt nicht mehr.': 'این رمز دیگر اعتبار ندارد.',
+        // Solita's right-click menu (js/solita-frage.js); "Brain" and "Model" stay as in every edition
+        'Vorlesen': 'بلند خواندن', 'Kopieren': 'کاپی', 'Leeren': 'پاک کردن', 'Solitas Stimme': 'صدای Solita',
+        'Docs Stimme': 'صدای Doc',
+        // the colour scheme button in the header (js/farbschema.js): its label names the next scheme
+        'Blau': 'آبی', 'Grau': 'خاکستری', 'Hell': 'روشن', 'Farbschema Blau einschalten': 'روشن کردن رنگ‌بندی آبی',
+        'Farbschema Grau einschalten': 'روشن کردن رنگ‌بندی خاکستری', 'Farbschema Hell einschalten': 'روشن کردن رنگ‌بندی روشن'
+    };
+
+    // ---------- pieces of sentences, shared ----------
+    const PHRASE = [
+        // used by more than one module: graphquiz (funktionen), vierfeld-trainer (stochastik)
+        ['richtig', 'درست'],
+        // header; Solita's invitations "Frag Solita zu dieser Stelle im Buch" (the rule below turns "Frag Solita" first)
+        ['Fehler<br>melden', 'گزارش<br>اشتباه'], ['Zur Markierung in ', 'دربارهٔ بخش نشانی‌شده در '],
+        [' zu dieser Stelle im Buch', ' دربارهٔ این جای کتاب'], [' zu dieser Stelle', ' دربارهٔ این جا'], [' zur Markierung', ' دربارهٔ بخش نشانی‌شده']
+    ];
+
+    // ---------- word order and notation ----------
+    const RULE = [
+        // points: every \mid inside round brackets becomes a semicolon, A(1; 2), Q(x; f(x)) - unambiguous next to the
+        // decimal comma (one level of brackets inside; \left( … \right) too); sets keep their bar {x ∈ ℝ | x ≥ 0}
+        [/\(((?:[^()$]|\([^()$]*\))*?\\mid(?![A-Za-z])(?:[^()$]|\([^()$]*\))*)\)/g, (m, inner) => '(' + inner.split(/ ?\\mid(?![A-Za-z]) ?/).join('; ') + ')'],
+        // the same for a point a widget writes as plain text: "A(1 | 2)" → "A(1; 2)" (numbers on both sides, nothing else)
+        [/\(([-−]?\d+(?:,\d+)?) \| ([-−]?\d+(?:,\d+)?)\)/g, '($1; $2)'],
+        // × for a product written with "·" between numbers outside TeX (SVG and canvas labels: "3 · 4 = 12"); the TeX
+        // \cdot is a KaTeX macro in js/buch.js
+        [/(\d|\)) · (?=[\d(])/g, '$1 × ']
+    ];
+    // after the rules of the module files
+    const RULE_LAST = [
+        // header
+        [/^Zu (?=\S)/, 'دربارهٔ: '], [/\bFrag (Solita|Doc)\b/g, 'از $1 بپرسید'],
+        [/Klick: zu (Solita|Doc) wechseln/g, 'کلیک: رفتن به $1'],
+        [/Deine Frage an (Solita|Doc)/g, 'سؤال شما از $1'],
+        [/Einmal das Passwort, dann kann (Solita|Doc) antworten\./g, 'یک بار رمز را بنویسید، بعد $1 می‌تواند جواب بدهد.'],
+        // the AI marks in Solita's field (js/solita-frage.js): "Es antwortet Claude Haiku und DeepSeek"
+        [/^Es antwortet (.+)$/, (m, w) => 'جواب می‌دهد: ' + w.replace(/ und /g, ' و ')],
+        [/^Vorlesen ist aus – Rechtsklick auf (.+) schaltet es ein\.$/, 'بلند خواندن خاموش است – با کلیک راست روی $1 روشن می‌شود.']
+    ];
+    // after the pieces: nothing for Dari (Turkish moves the percent sign here)
+    const POST = [];
+
+    // ---------- the module files ----------
+    const DICTS = [];
+    let WORDS = WORD, MAP = new Map(), RULES = [], PHRASE_RE = null, dirty = true;
+    function add(name, d) {
+        DICTS.push({ name, word: d.word || {}, phrase: d.phrase || [], rule: d.rule || [] });
+        dirty = true; memo.p.clear(); memo.h.clear();
+    }
+
+    // ---------- the engine ----------
+    const LETTER = 'A-Za-zÄÖÜäöüß';
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    function compile() {
+        WORDS = Object.assign({}, WORD); MAP = new Map(PHRASE); RULES = RULE.slice();
+        DICTS.forEach(d => {
+            // the same German translated differently by two files: the later one wins, ?debug says so
+            Object.keys(d.word).forEach(k => { if (DEBUG && k in WORDS && WORDS[k] !== d.word[k]) say('[prs] ' + d.name + ' changes "' + k + '": ' + WORDS[k] + ' → ' + d.word[k]); });
+            d.phrase.forEach(([de]) => { if (DEBUG && MAP.has(de) && MAP.get(de) !== new Map(d.phrase).get(de)) say('[prs] ' + d.name + ' changes "' + de + '"'); });
+            Object.assign(WORDS, d.word); d.phrase.forEach(([de, en]) => MAP.set(de, en)); RULES.push(...d.rule);
+        });
+        RULES.push(...RULE_LAST);
+        // one pass over the string: longest piece first, words never inside other words ("oben" not in "verschoben")
+        const KEYS = Array.from(MAP.keys()).sort((a, b) => b.length - a.length);
+        const ALT = KEYS.map(k => (new RegExp('^[' + LETTER + ']').test(k) ? '(?<![' + LETTER + '])' : '') + esc(k) +
+            (new RegExp('[' + LETTER + ']$').test(k) ? '(?![' + LETTER + '])' : ''));
+        PHRASE_RE = ALT.length ? new RegExp(ALT.join('|'), 'g') : null;
+        dirty = false;
+    }
+
+    function word(s) {
+        const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+        return Object.prototype.hasOwnProperty.call(WORDS, m[2]) ? m[1] + WORDS[m[2]] + m[3] : null;
+    }
+    const run = (s, list) => { list.forEach(([re, to]) => { s = s.replace(re, to); }); return s; };
+    const pieces = s => PHRASE_RE ? s.replace(PHRASE_RE, k => MAP.get(k)) : s;
+    function plain(s) {
+        const w = word(s); if (w != null) return w;
+        return run(pieces(run(s, RULES)), POST);
+    }
+
+    // the pieces never touch the inside of a tag (data-v="links" must stay "links"), except plain formatting tags,
+    // which sentences run across ("geht <b>gleich viel</b> weg"): every other tag is parked while the pieces are replaced
+    // a real tag starts with a letter or a slash: "$f(1) < 0$ und $f(2) > 0$" is maths, not a tag
+    const TAG = /<(?=[A-Za-z\/!])(?!\/?(?:b|i|br)>)[^>]*>/g;
+    const ATTR = /(\s(?:title|aria-label|placeholder|alt)=")([^"]*)(")/g;
+    const SPLIT = /(<[A-Za-z\/!][^>]*>)/;
+    const SPLIT_LABEL = /(<(?=[A-Za-z\/!])(?!\/?(?:b|i|br)>)[^>]*>)/;
+    function html(s) {
+        // whole labels between two tags first, before a piece ("und" → "and") can change a sentence that has its own English;
+        // <b>, <i> and <br> belong to the sentence ("ist ein <b>Quadrat</b>"), so they do not cut it into labels here
+        const done = [];
+        s = s.split(SPLIT_LABEL).map(part => {
+            if (part[0] === '<') return part;
+            const w = word(part); return w == null ? part : '\u0003' + (done.push(w) - 1) + '\u0004';
+        }).join('');
+        s = run(s, RULES);
+        const tags = [];
+        s = s.replace(TAG, t => '\u0001' + (tags.push(t) - 1) + '\u0002');
+        s = run(pieces(s), POST);
+        s = s.replace(/\u0001(\d+)\u0002/g, (m, i) => tags[+i]).replace(/\u0003(\d+)\u0004/g, (m, i) => done[+i]);
+        // whole labels: the text between two tags, and the words in title, aria-label, placeholder, alt
+        return s.split(SPLIT).map(part => {
+            if (part[0] === '<') return part.replace(ATTR, (all, a, v, b) => a + plain(v) + b);
+            const w = word(part); return w != null ? w : THOU.test(part) ? thou(part) : part;
+        }).join('');
+    }
+
+    // Dari as Ukrainian: one number with German thousands dots ("5.000", "10.000,00 €", "2.400 %") → narrow no-break spaces;
+    // for a whole string (tr) and for the text between two tags (html: the cells of a table)
+    const THOU = /^\s*[-−]?\d{1,3}(?:\.\d{3})+(?:,\d+)?\s*(?:€|%)?\s*$/;
+    const thou = s => s.length < 40 ? s.replace(/\.(?=\d{3}(?!\d))/g, '\u202f') : s;
+    // remembered: a widget draws the same labels again and again
+    const memo = { p: new Map(), h: new Map() };
+    function tr(s, kind) {
+        // a bare number with German thousands dots, as the money sliders write it with toLocaleString('de-DE')
+        // ("5.000", "10.000 €", "2.400,50 €"), gets a narrow no-break space (5 000; bidi class CS, so the groups keep their
+        // order in a right-to-left line - a plain space would swap them) - only a whole short string
+        // of one number with at most € or %, so an SVG path or a decimal point is never touched
+        if (typeof s === 'string' && THOU.test(s)) return thou(s);
+        // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
+        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\]/.test(s)) return s;
+        if (dirty) compile();
+        const m = memo[kind];
+        let r = m.get(s);
+        if (r === undefined) {
+            r = kind === 'h' ? html(s) : plain(s);
+            if (m.size > 5000) m.clear();
+            m.set(s, r);
+            if (DEBUG && /[äöüÄÖÜß]|\b(der|die|das|und|nicht|ist|mit|von|für|auf|eine?)\b/.test(r.replace(/<[^>]*>/g, ' ').replace(/\$[^$]*\$/g, ' '))) {
+                say('[prs] still German: ' + r.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 160));
+            }
+        }
+        return r;
+    }
+    const DEBUG = new URLSearchParams(location.search).has('debug');
+    function say(msg) {
+        try { if (window.Buch && Buch.dbg) Buch.dbg(msg); } catch (_) { }
+        console.debug('[buch-prs] ' + msg);
+    }
+    // tools/buch-en/check.mjs --lang prs reads the registered files through dicts
+    window.BuchPRS = { tr: s => tr(s, 'h'), plain: s => tr(s, 'p'), add, dicts: DICTS };
+
+    // ---------- where the widgets write ----------
+    function hookSetter(proto, prop, kind) {
+        const d = Object.getOwnPropertyDescriptor(proto, prop);
+        if (!d || !d.set) return;
+        Object.defineProperty(proto, prop, Object.assign({}, d, { set(v) { d.set.call(this, tr(v, kind)); } }));
+    }
+    hookSetter(Element.prototype, 'innerHTML', 'h');
+    hookSetter(Node.prototype, 'textContent', 'p');
+    hookSetter(HTMLElement.prototype, 'innerText', 'p');
+    hookSetter(HTMLElement.prototype, 'title', 'p');
+    hookSetter(HTMLInputElement.prototype, 'placeholder', 'p');
+    hookSetter(HTMLTextAreaElement.prototype, 'placeholder', 'p');
+    const insertHTML = Element.prototype.insertAdjacentHTML;
+    Element.prototype.insertAdjacentHTML = function (pos, s) { return insertHTML.call(this, pos, tr(s, 'h')); };
+    const setAttr = Element.prototype.setAttribute;
+    const TEXT_ATTR = { title: 1, 'aria-label': 1, placeholder: 1, alt: 1 };
+    Element.prototype.setAttribute = function (name, v) { return setAttr.call(this, name, TEXT_ATTR[name] ? tr(String(v), 'p') : v); };
+
+    // what a pupil types into a widget's own field: a Dari keyboard writes ۰–۹ (or the Arabic ٠–٩) and the decimal mark ٫;
+    // the widgets read input.value with parseFloat, so they get 0-9 and a comma (Buch.parseAnswer does the same for the
+    // self-checks). The field itself keeps what was typed; js/buch-prs.css shows 0-9 as Persian digits anyway.
+    const DIG = /[\u06F0-\u06F9\u0660-\u0669\u066B\u066C]/;
+    const latin = v => v.replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x06F0).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x0660)
+        .replace(/\u066B/g, ',').replace(/\u066C/g, '');
+    const val = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (val && val.get) {
+        Object.defineProperty(HTMLInputElement.prototype, 'value', Object.assign({}, val, {
+            get() { const v = val.get.call(this); return typeof v === 'string' && DIG.test(v) ? latin(v) : v; }
+        }));
+    }
+
+    // canvas: labels drawn by the widgets; numbers keep their decimal comma (unlike the English editions)
+    const canvas = s => typeof s === 'string' ? tr(s, 'p') : s;
+    const C2D = CanvasRenderingContext2D.prototype;
+    ['fillText', 'strokeText', 'measureText'].forEach(fn => {
+        const orig = C2D[fn];
+        C2D[fn] = function (s, ...rest) { return orig.call(this, canvas(s), ...rest); };
+    });
+})();

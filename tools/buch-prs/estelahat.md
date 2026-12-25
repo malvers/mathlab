@@ -1,0 +1,331 @@
+# اصطلاحات · the terms of the Dari editions
+
+Package PRS0 (25.12.2026). The research behind `notation.md`: how the Afghan Ministry of Education's math books of grades
+4–9 write numbers and formulas, and about 130 Afghan Dari terms for grades 5–6 with the Iranian variant, a confidence and
+the source (printed page). Translators: use the Afghan word; where the confidence is low, choose and say so in your block.
+At the end, one block per book (prs-1 mathe5, prs-2 mathegy5 …) with the terms you decided.
+
+## 0. Sources and how they were read
+
+The MoE website itself (moe.gov.af) **could not be reached** from here (TCP connection timeout, also via WebFetch). Darakht-e Danesh (darakhtdanesh.org) answered 403. The primary evidence therefore comes from a public **GitHub mirror of moe.gov.af files**. The PDFs are original MoE layouts (logo, imprint `curriculum@moe.gov.af`, minister's foreword).
+
+| ID | What it is | URL |
+|---|---|---|
+| MIRROR | Repo "Downloaded educational content from moe.gov.af" (last updated 2021-09) | https://github.com/LiaBooks/Afghan-CurriculumBooks |
+| TG4 | رهنمای معلم ریاضی صنف چهارم, MoE, print year ۱۳۹۵ hš (2016), UNICEF/Japan | https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2021-03/%D8%B1%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%85%D8%B9%D9%84%D9%85%20%D8%B1%DB%8C%D8%A7%D8%B6%DB%8C%20%D8%B5%D9%86%D9%81%20%DB%B4.pdf |
+| TG5 | رهنمای معلم ریاضی صنف پنجم, MoE, ۱۳۹۵ hš | https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2021-03/%D8%B1%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%85%D8%B9%D9%84%D9%85%20%D8%B1%DB%8C%D8%A7%D8%B6%DB%8C%D8%8C%20%D8%B5%D9%86%D9%81%20%DB%B5_0.pdf |
+| TG6 | رهنمای معلم ریاضی صنف ششم, MoE, ۱۳۹۵ hš. It **reproduces the student-book pages** as insets. | https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2021-03/%D8%B1%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%85%D8%B9%D9%84%D9%85%20%D8%B1%DB%8C%D8%A7%D8%B6%DB%8C%20%D8%B5%D9%86%D9%81%20%DB%B6_0.pdf |
+| TG7 | رهنمای معلم ریاضی صنف هفتم, MoE, 1396 hš | https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2021-03/%D8%B1%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%85%D8%B9%D9%84%D9%85%20%D8%B5%D9%86%D9%81%20%D8%B1%DB%8C%D8%A7%D8%B6%DB%8C%20%D8%B5%D9%86%D9%81%20%DB%B7.pdf |
+| PS5 / PS6 | Student books ریاضي پنځم / شپږم ټولګی, MoE, print year ۱۳۹۸ hš (2019). These are the **Pashto** editions of the same national series; the Dari student books for grades 5–6 are not in the mirror. | https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2020-03/G5-Ps-Math.pdf · https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2020-03/G6-Ps-Math.pdf |
+| IS7 / IS8 / IS9 | **Dari** student math books for grades 7–9 of the Islamic-education track (مدارس), MoE, 1398 hš. The text layer is extractable, so terms were counted. | https://raw.githubusercontent.com/LiaBooks/Afghan-CurriculumBooks/main/files/2020-02/G7-IS-Dr-Math.pdf (likewise G8-IS-Dr-Math.pdf, G9-IS-Dr-Math.pdf) |
+| MTEG | ACER, *Class 6 Student Questionnaire, prepared in 2013 for the Ministry of Education, Afghanistan, Dari version* (classroom and everyday vocabulary) | https://www.acer.org/files/MTEGAfg_Class6_StudentQ_Dari.pdf |
+| CLDR | Unicode CLDR `fa_AF.xml`. Number symbols are `↑↑↑`, i.e. inherited from `fa`. | https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/fa_AF.xml |
+| INTL | Local test: Node v26.9.0, ICU 78.3, CLDR 48.0 (`Intl.NumberFormat('fa-AF')` etc.) | (local run) |
+| WP-EAN | Wikipedia "Eastern Arabic numerals" | https://en.wikipedia.org/wiki/Eastern_Arabic_numerals |
+| WP-DS | Wikipedia "Decimal separator" | https://en.wikipedia.org/wiki/Decimal_separator |
+| FA-MOM | fa.wikipedia "ممیز فارسی" | https://fa.wikipedia.org/wiki/ممیز_فارسی |
+| FA-EDU | fa.wikipedia "آموزش و پرورش در افغانستان" | https://fa.wikipedia.org/wiki/آموزش_و_پرورش_در_افغانستان |
+| LAW | MoE, *Education Law* (2008, English translation, UNESCO) | https://media.unesco.org/sites/default/files/webform/r2e002/f6695278e9f53c05e88ea2fb1d54fa966566a4f3.pdf |
+| NUFFIC | Nuffic, Afghanistan, primary and secondary education | https://nuffic.nl/en/education-systems/afghanistan/primary-and-secondary-education |
+| FAWP | Persian Wikipedia article titles, checked via API, as evidence for the **Iranian** standard term (fa.wikipedia is Iran-dominated). Example: https://fa.wikipedia.org/wiki/عدد_اول | https://fa.wikipedia.org/w/api.php |
+
+Method: PDF pages were rendered (pdftoppm) and read visually. Persian text in TG4–TG7, PS5 and PS6 cannot be extracted (CorelDRAW/InDesign fonts without a ToUnicode map), so the **code points of the punctuation could not be read**, only its glyph shapes. IS7–IS9 have an extractable text layer.
+
+Page citations use the **printed page number** (Persian page footer), with the PDF page in brackets.
+
+---
+
+## 1. Digits and notation
+
+### 1.1 Key finding: two eras or levels in the same MoE system
+
+| | Grades 4–6 (TG4–TG6 1395, PS5/PS6 1398) | Grades 7–9 (TG7 1396, IS7–IS9 1398) |
+|---|---|---|
+| Digits in running text | **Persian/Eastern digits ۰–۹** (۴ ۵ ۶ in Persian forms), including page numbers, tables and vertical calculations | **Latin 0–9** in text and formulas. Only some page numbers are Persian, e.g. IS7 p.۳. |
+| Digits in formulas | **Persian**, also in MathType formulas (TG6 p.74–75 [PDF 84–85], TG5 p.72 [PDF 83]) | Latin (TG7 p.37 [PDF 46]: `(2³)⁴ = 2^(3×4) = 2¹²`) |
+| Decimal separator | **comma-shaped mark, "۰,۲۵"**, called «مميزه» / decimal sign «,» (PS6 p.66 [PDF 75]) | **full stop**: `0.63`, `1.25`, `3.5` (IS7 text lines near "جزء اعشاری"; IS9) |
+| Variables / labels | Points use **Arabic-script letters**: «نقطهٔ الف»، «قطعه خط (الف ب)» (TG5 p.73–74 [PDF 84–85]); «قطعه خط (اب)، نقطهٔ (د)، (هـ)، (و)، (ج)» in abjad order (TG6 p.244 [PDF 254]). Unknowns are `؟` or an empty box ☐ (PS5 p.12–13; TG6 p.157). A Latin letter appears only in a teacher note: `n(n−3)/2` with `(n=۶)` (TG5 p.72 [PDF 83]). | **Latin**: `A = {e, f, g}`, `A(5 , 5)`, `AD = 6cm`, `ABDC`, multiple-choice parts "جزء a / b" (IS7 p.3, IS8 ch.8, TG7 p.37) |
+| Units | **Spelled out in Dari**: «۲۸۲ سانتی متر»، «۹۳۲ کیلومتر»، «۱۵ افغانی، ۵ کیلوگرام، ۵۰ متر» (TG5 p.1 [PDF 12]); «۳۲۰۰ ملی متر … دیسی متر» (TG6 p.167–168); «۰,۱۶ کیلوگرام» (TG6 p.170) | **Latin abbreviations** in tasks: `4cm`, `125cm3`, `kg`, `25cm 2` (IS7, IS9), but «سانتی متر» in running prose (IS7) |
+
+**Conclusion for a grade 5–6 edition:** follow the grades 4–6 column (Persian digits everywhere). The Latin-digit style is the MoE's secondary-school style; it is not "wrong" Afghan, just not how primary books look.
+
+The Eastern-digit usage in Afghanistan in general is supported by WP-EAN: "Eastern Arabic numerals are predominantly used … notably Iran and Afghanistan". In the Persian variant, 4, 5 and 6 differ from the Arabic forms and use separate code points U+06F0–06F9.
+
+### 1.2 Equations: direction
+- In the **student books** (PS5 1398) all horizontal equations are typeset **left to right**: `۱۶ + ۴ = ۲۰`, `۲۰ − ۴ = ۱۶`, `۱۶۷۴۲۳ − ☐ = ۹۷۴۲۳`, `۳۲۷ + ۸۵ = ۴۱۲` (PS5 p.7, 9, 12 [PDF 14–19]). The MathType formulas in TG5 and TG6 are also LTR.
+- IS7 p.62–63 states the rule explicitly: «عملیه های ضرب و تقسیم را از طرف **چپ به راست** انجام می دهیم … جمع و تفریق را از چپ به راست».
+- The Word-produced **teacher guides** often show inline sums visually reversed, for example `۷۷۶۵ = ۱۲۳ + ۷۶۴۲` for 7642 + 123 = 7765 (TG5 p.1 [PDF 12]) and `۳۲ دیسی متر = ۱۰۰ ÷ ۳۲۰۰` (TG6 p.168). This is the Unicode bidi algorithm at work: Persian digits are class EN, and `=`, `×`, `÷` and the spaced minus are neutrals, which resolve to RTL inside an RTL paragraph. It is an artefact, not a convention. TG4 p.32 [PDF 41] even shows space-separated digit groups in swapped order (`۷۰۴ ۴۳` for 43 704).
+- **HTML consequence:** put every formula in an LTR isolate (`<bdi dir="ltr">`, or a `<span dir="ltr">` with `unicode-bidi: isolate`), with Persian digits inside. Otherwise browsers produce exactly the TG artefact.
+- Vertical (written) arithmetic uses Persian digits, with the operator sign on the **left** of the lower number (`+۱۰۵۰۲۰۸`, `−۱۸`; PS5 p.9–10).
+- **Written long division, Afghan layout** (differs from the German `47623 : 235 = 202 R 153`): the dividend is on the left, a vertical bar follows, and the divisor is on the right. The quotient goes **under the divisor**; the subtraction steps go under the dividend. Labels: مقسوم / مقسوم علیه / خارج قسمت, and the remainder is marked with an arrow (PS5 p.23–24 [PDF 30–31]).
+
+### 1.3 Decimal separator
+- Afghan primary print: a **comma-shaped** mark. Examples: `۱۴,۰۱ ، ۲,۰۰۰۲ ، ۵۰,۱ ، ۱۴۲,۱۸۹ ، ۰,۰۰۰۳۴`, answers `۰,۲۵ ، ۰,۸ ، ۰,۱۶۸ ، ۲۷,۰۳` (TG6 p.92 inset = student book p.36 [PDF 102]; PS6 p.68 [PDF 77]). PS6 p.66 names it: «… د اعشاري نښې يا مميزه «,» څخه کار اخلي».
+  - Items in a list are separated by the **Arabic comma «،»**, so the decimal comma and the list comma look different.
+  - The TG answer pages also contain a few `.` and a Latin `%` (TG6 p.157). Practice is not fully consistent.
+- The code point cannot be read from these PDFs (broken font maps). The glyph is consistent with U+066B ARABIC DECIMAL SEPARATOR, which in Arial and Times New Roman (the usual Word fonts) renders as a low comma (local render test). It is also consistent with a Latin comma.
+- Iranian contrast: per FA-MOM the Persian «ممیز» is U+066B, shaped like a slanted «ر» without a curve, and is often replaced by «/». Iranian print therefore looks like `۲/۵`. WP-DS: U+066B should look like "a shortened, lowered, and possibly more slanted slash". WP-EAN: "The Arabic decimal separator ٫ (U+066B) or the comma , is used as the decimal mark".
+- **Recommendation: U+066B `٫`**. It is semantic, it matches CLDR and `Intl`, and it renders comma-like in many fonts, which looks Afghan. Check the glyph in the web font you actually use. If that font draws a slash-like stroke (Iranian look), a Latin comma `,` (bidi class CS, so it stays inside the number) reproduces the Afghan print more faithfully. **Never use `/`.**
+
+### 1.4 Thousands grouping
+- Grades 4–6 books usually write numbers **without grouping**: `۹۹۹۹۹`, `۲۶۰۰۰ افغانی`, `۸۵۰۰۰`, `۷۶۵۴۳۲۱۳` (TG4 p.2, TG6 p.157). For large numbers TG4 groups into «طبقه» (classes of three) with spaces, and once with commas `(۲,۵۰۱,۳۴۹,۲۷۸)` (TG4 p.30–31 [PDF 39–40]).
+- CLDR / Intl for fa-AF uses U+066C `٬` (`۱٬۲۳۴٬۵۶۷٫۸۹`). In Arial and Times that glyph looks almost like «،», so it is easy to misread.
+- **Recommendation:** no separator up to 4–5 digits. For millions and above, use U+202F NARROW NO-BREAK SPACE. Its bidi class is **CS**, so the digit groups stay in order, whereas a normal space U+0020 is WS and gets reordered (Unicode data, Python unicodedata 16.0). `Intl.NumberFormat('fa-AF', {useGrouping: 'min2'})` gives `۱۲۳۴` but `۱۲٬۳۴۵`.
+
+### 1.5 Fractions, percent, mixed numbers, signs
+- Fractions are stacked: صورت over مخرج with «خط کسری (خط بر)» (TG4 TOC). Mixed numbers are written with the whole part **visually on the left** of the fraction, e.g. `۵ ۲/۳` (TG6 p.75). In running text the same holds: «۴ ۷۵/۱۰۰ کیلو گرام» (TG6 p.157 inset).
+- Percent: the word is **فیصد** and the sign `٪` sits **after** the digits, i.e. to their visual right: `۹۶٪ ، ۸۵٪ ، ۶۰٪` (TG6 p.157 inset, zoomed). This is identical to `Intl` fa-AF output `۲۵٪` (U+06F2 U+06F5 U+066A).
+- Operators: `×` and `÷` (IS7 counts: × 729, ÷ 85; TG6 p.168), `=`, minus `−`. CLDR minus is U+200E + U+2212 (`Intl` fa-AF `formatToParts(-5)`).
+- Degrees: `(۱۸۰°)` with Persian digits (TG5 p.72).
+- List and part markers: «الف) ب) ج) د)» in abjad order (TG5 p.1, TG6 p.92 inset). Iranian school books mostly use «الف، ب، پ، ت». The ACER/MTEG Dari questionnaire also uses «الف) ب) پ) ت)», so Afghan usage varies. Confidence medium.
+- Coordinates: **no Afghan primary source** (coordinates start in grade 8). IS8 ch.8 writes `A(5 , 5)` with Latin digits and «جورهٔ مرتب». For Persian digits I suggest an LTR isolate `(۲ ، ۳)` with the Arabic comma and spaces. Avoid the Latin comma here because it is confusable with the comma-like decimal mark. Confidence low.
+
+### 1.6 What CLDR and Intl say for fa-AF (local run: Node 26.9, ICU 78.3, CLDR 48)
+- `fa_AF.xml` inherits all number symbols from `fa` (`↑↑↑`). The numbering system is `arabext`, i.e. U+06F0–06F9.
+- `new Intl.NumberFormat('fa-AF').format(1234567.89)` → `۱٬۲۳۴٬۵۶۷٫۸۹` (group U+066C, decimal U+066B).
+- Percent → `۲۵٪` (U+066A after the digits). `fa-AF-u-nu-latn` → `1,234,567.89`, `25%`.
+- `ps-AF` uses the same symbols.
+- **Unit names in CLDR are Iranian:** `میلی‌متر`, `گرم`, `درصد` (long form of percent). Narrow forms are Latin `۵cm`, `۵kg`. The Afghan books say «ملی متر», «گرام», «فیصد». **Hard-code unit words; do not take them from Intl.**
+- `Intl.DisplayNames('fa-AF').of('fa-AF')` → «دری».
+- Dates: `fa-AF` defaults to the Persian calendar → `۴ جدی ۱۴۰۵` for 25.12.2026. Gregorian → `۲۵ دسمبر ۲۰۲۶`.
+
+---
+
+## 2. Glossary (Afghan Dari math terms)
+
+Confidence: **high** = seen in an Afghan MoE source listed above · **medium** = common Persian or seen only in an adjacent grade or context, likely fine · **low** = not found in Afghan sources, my suggestion.
+Iranian column: (W) = confirmed as an article title on fa.wikipedia (FAWP). Unmarked = common Iranian school usage, not verified here. "=" = same word.
+
+### 2a. Numbers and place value
+| German | English | Dari (Afghan) | Iranian variant | conf. | source |
+|---|---|---|---|---|---|
+| Zahl / Zahlen | number | عدد / اعداد | = | high | TG4 p.1 |
+| Ziffer | digit | رقم / ارقام | = | high | TG4 p.2 |
+| natürliche Zahl | natural number | عدد طبیعی | = (W) | high | TG7 TOC, IS7 |
+| Stellenwert | place value | قیمت مقامی | ارزش مکانی (W) | high | TG4 p.1–2 |
+| Einer, Zehner, Hunderter, Tausender | ones, tens, … | مرتبهٔ یکها، مرتبهٔ دهها، مرتبهٔ صدها، مرتبهٔ هزارها | یکان، دهگان، صدگان، یکان هزار | high | TG4 p.1–2 |
+| Dreierklasse (Tausender-, Millionen-) | period | طبقه: طبقهٔ یکها / هزارها / ملیونها / ملیاردها; «طبقه بندی» | دسته | high | TG4 p.1, 30–31 |
+| Million, Milliarde | million, billion | **ملیون، ملیارد** | میلیون، میلیارد | high | TG4 p.30–33 |
+| Stellenwertschreibweise / Zerlegung | expanded form | شکل توسعوی | شکل گسترده | high | TG4 TOC |
+| schätzen, Überschlag | estimate | تخمین، تخمین نمودن | = | high | TG4 p.6–7 |
+| runden | round | تقریب / قیمت تقریبی (only in a root context; there is no Afghan wording for "round to tens") | گرد کردن (W) | low | IS9 |
+| gerade / ungerade Zahl | even / odd | عدد جفت / عدد طاق (اعداد جفتی / طاقی) | عدد زوج / عدد فرد | high | IS7 p.4 |
+| ganze Zahl | integer | عدد تام (اعداد تام) | عدد صحیح (W) | high | IS7 TOC, TG7 |
+| positiv / negativ | positive / negative | مثبت / منفی | = | high | TG7 TOC |
+| Zahlenstrahl | number line | محور اعداد | = | high | IS7 TOC |
+| römische Zahlzeichen | Roman numerals | ارقام رومی | اعداد رومی | high | TG6 p.1–2 |
+| babylonische / ägyptische Zahlzeichen | Babylonian / Egyptian numerals | ارقام بابلی / ارقام مصری | اعداد بابلی / مصری | low | (not in Afghan books) |
+| Menge | set | ست (grade 7) | مجموعه (W) | high | IS7 ch.1, TG7 |
+
+### 2b. Arithmetic
+| German | English | Dari (Afghan) | Iranian variant | conf. | source |
+|---|---|---|---|---|---|
+| Addition, addieren | addition | جمع، عملیهٔ جمع، جمع کردن | جمع | high | TG5 TOC |
+| Summand | addend | جزء جمع (جزء اول جمع / جزء دوم جمع) | (جمع‌شونده) | high | TG5 p.2 |
+| Summe | sum | حاصل جمع | = | high | TG5, IS7 |
+| Subtraktion | subtraction | تفریق، عملیهٔ تفریق | = | high | TG5 |
+| Minuend / Subtrahend / Differenz | minuend / subtrahend / difference | مفروق منه / مفروق / حاصل تفریق | (عدد اول / دوم) / حاصل تفریق، تفاضل | high | TG5 p.19, PS5 p.9 |
+| Multiplikation | multiplication | ضرب، عملیهٔ ضرب | = | high | TG5 |
+| Faktor | factor | جزء ضربی (اجزای ضربی) | عامل، عدد | high | TG6 TOC, IS7 |
+| Produkt | product | حاصل ضرب | = | high | IS7–IS9 (55×) |
+| Division | division | تقسیم | = | high | TG4/TG5 |
+| Dividend / Divisor / Quotient | dividend / divisor / quotient | مقسوم / مقسوم علیه / خارج قسمت (also حاصل تقسیم) | مقسوم / مقسوم‌علیه / خارج قسمت | high | PS5 p.23–24, IS7 |
+| Rest | remainder | باقیمانده | باقی‌مانده | high | TG4 TOC |
+| Probe (Rechenprobe) | check | امتحان عملیهٔ جمع / تفریق / ضرب / تقسیم | امتحان کردن، وارسی | high | TG5 TOC |
+| schriftlich untereinander | column method | به صورت عمودی (… عمودی و افقی) | ستونی، عمودی | high | TG4 TOC |
+| Kommutativgesetz | commutative property | خاصیت تبدیلی | خاصیت جابه‌جایی | high | TG5 TOC |
+| Assoziativgesetz | associative property | خاصیت اتحادی | خاصیت شرکت‌پذیری | high | TG5 TOC |
+| Distributivgesetz | distributive property | خاصیت توزیعی عملیهٔ ضرب **بالای** عملیهٔ جمع | خاصیت توزیع‌پذیری ضرب **نسبت به** جمع | high | TG5 TOC |
+| Term, Rechenausdruck | expression | افادهٔ حسابی | عبارت | high | IS7 p.62–63 |
+| Wert eines Terms bestimmen | evaluate | قیمت افادهٔ حسابی را دریافت کنید | مقدار عبارت را حساب کنید | high | IS7 p.62–63 |
+| Klammern ( ) { } [ ] | brackets | قوس کوچک ( )، قوس متوسط { }، قوس کلان/بزرگ [ ]; «رفع قوس» | پرانتز، آکولاد، کروشه | high | IS7 p.62–63 |
+| Rechenregeln (Punkt vor Strich) | order of operations | no single noun. IS7 rule: ۱) طاقت و جذر، ۲) قوس، ۳) ضرب و تقسیم از چپ به راست، ۴) جمع و تفریق از چپ به راست | ترتیب انجام عملیات | medium | IS7 p.62–63 |
+| vier Grundrechenarten | four operations | عملیه‌های چهارگانه (حسابی) | چهار عمل اصلی | high | TG4 p.1, IS7 |
+| Potenz | power | **طاقت** | توان | high | TG6 TOC, IS7, TG7 |
+| Exponent / Basis | exponent / base | طاقت نما (توان نما) / قاعده | توان (نما) / پایه | high | TG6 TOC, TG7 p.37 |
+| Zehnerpotenz | power of ten | طاقت‌های عدد ۱۰ | توان‌های ۱۰ | medium | constructed from طاقت |
+| wissenschaftliche Schreibweise | scientific notation | روش علمی عدد نویسی | نماد علمی | high | TG7 TOC |
+| Quadratzahl | square number | مربع یک عدد، مربع تام | مربع کامل | medium | IS7 TOC |
+| Quadratwurzel | square root | جذر مربع | جذر، ریشهٔ دوم | high | IS7 (grade 7) |
+| Teiler | divisor | قاسم | شمارنده، مقسوم‌علیه (W) | high | TG5 TOC «مفهوم قاسم» |
+| Vielfaches | multiple | مضرب | = | high | TG5 TOC |
+| teilbar / Teilbarkeit | divisible / divisibility | قابلیت تقسیم بر ۲، ۳ و ۶ …; «بر ۸ **پوره** تقسیم می‌شود» | بخش‌پذیری، بخش‌پذیر | high | TG5/TG6 TOC, IS7 |
+| Primzahl | prime | **عدد اولیه** (اعداد اولیه، also «ساده») | عدد اول (W) | high | TG5 TOC, TG6 TOC |
+| zusammengesetzte Zahl | composite | عدد غیر اولیه (مرکب) | عدد مرکب (W) | high | TG5/TG6 TOC |
+| Primfaktorzerlegung | prime factorization | تجزیه به اعداد اولیه | تجزیه به عامل‌های اول | high | TG6 TOC |
+| gemeinsamer Teiler | common divisor | قاسم مشترک | شمارندهٔ مشترک | high | TG5 TOC |
+| ggT | GCD | بزرگترین قاسم مشترک (TG7 also «بزرگترین فکتور مشترک»); the old form «عاد اعظم مشترک» was not seen in current books | ب.م.م = بزرگ‌ترین شمارندهٔ مشترک (W) | high (old form: low) | TG5 TOC, TG7 TOC |
+| kgV | LCM | کوچکترین مضرب مشترک; also «ذواضعاف اقل» | ک.م.م = کوچک‌ترین مضرب مشترک (W) | high | TG5 TOC (both) |
+
+### 2c. Fractions, decimals, percent
+| German | English | Dari (Afghan) | Iranian variant | conf. | source |
+|---|---|---|---|---|---|
+| Bruch | fraction | کسر; **کسر عام** (vs. کسر اعشاری) | کسر (W) | high | TG5/TG6 TOC |
+| Zähler / Nenner / Bruchstrich | numerator / denominator / bar | صورت / مخرج / خط کسری (خط بر) | = | high | TG4 TOC |
+| echter / unechter Bruch | proper / improper | کسر واقعی / کسر غیر واقعی («کسر بزرگتر از واحد») | کسر کوچک‌تر / بزرگ‌تر از واحد | high | TG5 TOC, p.251 |
+| gemischte Zahl | mixed number | شکل تام-کسری («مرکب از عدد صحیح و کسر»); «کسرهایی که دارای عدد صحیح اند» | عدد مخلوط | high | TG5 p.251, 254 |
+| unechter Bruch → gemischte Zahl | improper → mixed | تصحیح کسر عام | تبدیل به عدد مخلوط | high | TG5 p.251 |
+| gemischte Zahl → unechter Bruch | mixed → improper | غیر واجب کردن کسر عام | تبدیل به کسر | high | TG5 p.254 |
+| gleichwertige Brüche | equivalent fractions | کسرهای معادل | کسرهای مساوی | high | TG5 TOC |
+| kürzen | simplify | اختصار (ساده کردن) کسر | ساده کردن | high | TG5/TG6 TOC |
+| gleichnamig machen | common denominator | تجنیس (هم مخرج کردن) | هم‌مخرج کردن | high | TG6 TOC |
+| Doppelbruch | complex fraction | کسرالکسر | کسر مرکب | high | TG6 p.74 |
+| Dezimalbruch / Dezimalzahl | decimal | کسر اعشاری / عدد اعشاری | عدد اعشاری | high | TG6 TOC, IS7 |
+| Komma (Dezimal-) | decimal mark | علامهٔ اعشاری, ممیز («مميزه» in Pashto) | ممیز (W) | high | PS6 p.66 |
+| Zehntel, Hundertstel, Tausendstel | tenth, … | دهم، صدم، هزارم | = | high | TG6 p.91 |
+| ganzer Teil / Dezimalteil | whole / decimal part | جزء صحیح / جزء اعشاری | قسمت صحیح / قسمت اعشاری | high | IS7 |
+| periodischer Dezimalbruch | repeating decimal | کسر اعشاری متوالی | عدد اعشاری متناوب | high | TG6 TOC |
+| Prozent | percent | **فیصد** (٪); «فیصدی» = percentage | درصد (W) | high | TG6 p.154, IS8 |
+| Verhältnis | ratio | نسبت | = | high | TG6 TOC |
+| Proportionalität | proportion | تناسب; تناسب مستقیم و معکوس | = | high | TG6 TOC |
+| Gewinn / Verlust / Kapital | profit / loss / capital | نفع، فایده / ضرر / سرمایه | سود / زیان / سرمایه | high | TG6 p.154–157 |
+| Rabatt | discount | تخفیف | = | high | IS8 TOC |
+
+### 2d. Units and quantities
+| German | English | Dari (Afghan) | Iranian variant | conf. | source |
+|---|---|---|---|---|---|
+| Einheit(en) | unit(s) | واحد / **واحدات** | واحد / واحدها | high | TG6 TOC |
+| Länge | length | طول; واحد طول | = | high | TG6 p.167 |
+| mm, cm, dm, m, km | — | **ملی متر**، سانتی متر، دیسی متر، متر، کیلومتر (spelled out in grades 4–6) | میلی‌متر، سانتی‌متر، دسی‌متر، متر، کیلومتر | high | TG5 p.1, TG6 p.167–168 |
+| umrechnen | convert | ترقی و تنزل واحدات; «… را به … تبدیل کنید» | تبدیل واحد | high | TG6 p.168 |
+| Masse / Gewicht | mass | **کتله** (واحد کتله); وزن everyday | جرم (W) | high | TG4 TOC, TG6 p.169 |
+| g, kg, mg | — | **گرام**، کیلوگرام (کیلو گرام)، ملی گرام; also دیکاگرام، هکتوگرام | گرم، کیلوگرم، میلی‌گرم | high | TG6 p.169 |
+| Tonne | tonne | تُن | تن | low | — |
+| Zeit | time | وقت، زمان; «واحد مقیاس وقت»، «واحد زمان» | زمان | high | TG4 TOC, TG6 p.170 |
+| s, min, h, Tag, Woche, Monat, Jahr, Jahrhundert | — | ثانیه، دقیقه، ساعت، شبانه روز (روز)، هفته، ماه، سال، قرن | = | high | TG6 p.170 |
+| Geld / Afghani | money | پول; **افغانی** | (ریال / تومان) | high | TG5 p.1, TG6 p.157 |
+| Hohlmaß, Liter | capacity, litre | ظرفیت; واحد پیمایش مایعات; لیتر | گنجایش; لیتر | high | TG4 TOC, TG6 TOC |
+| Flächeneinheit, m², cm² | unit of area | واحد سطح; متر مربع، سانتی متر مربع | مترمربع | high | TG4 TOC, IS7 |
+| Volumen, cm³ | volume | حجم; سانتی متر مکعب | = | high | TG6 TOC, IS7 |
+| Grad Celsius | degree Celsius | درجهٔ سانتی گرید | درجهٔ سلسیوس | high | IS7 |
+| Jerib (Afghan land unit) | jerib | جریب («جریب کشی اراضی») | — | high | TG6 p.194 |
+
+### 2e. Geometry
+| German | English | Dari (Afghan) | Iranian variant | conf. | source |
+|---|---|---|---|---|---|
+| Geometrie | geometry | هندسه | = | high | TG5 p.71 |
+| Punkt | point | نقطه (labelled الف، ب …) | = (labelled A, B) | high | TG5 p.73 |
+| Strecke | segment | **قطعه خط** | پاره‌خط | high | TG5 p.73 |
+| Strahl | ray | نیم خط (شعاع) | نیم‌خط | high | TG5 TOC |
+| Gerade | line | خط مستقیم; «خط غیر محدود» | خط راست | high | TG5 p.71 |
+| gekrümmte Linie / gebrochene Linie | curve / polyline | خط منحنی / خط منکسر | خط خمیده / شکسته | high | TG5 p.71 |
+| waagerecht / senkrecht / schräg | horizontal / vertical / oblique | خط افقی / خط قایم / خط مایل | افقی / عمودی / مایل | high | TG5 p.71 |
+| parallel | parallel | موازی (خطوط موازی) | = | high | TG5, TG6 |
+| senkrecht (zueinander) | perpendicular | عمود; «ترسیم عمود بالای یک قطعه خط» | عمود | high | TG6 p.244 |
+| schneidend / deckungsgleich (Geraden) | intersecting / coincident | خطوط متقاطع / خطوط منطبق | = | high | TG5 TOC |
+| Mittelsenkrechte | perpendicular bisector | ناصف عمودی | عمودمنصف | high | TG6 TOC |
+| Winkelhalbierende | angle bisector | ناصف الزاویه | نیمساز | high | IS7 TOC |
+| Winkel | angle | زاویه (زوایا) | = | high | TG5 TOC |
+| Scheitel / Schenkel | vertex / arm | رأس / ضلع | = | medium | TG5 p.72 |
+| Grad | degree | درجه (°); «واحد اندازه گیری زاویه» | = | high | TG5 TOC, p.72 |
+| spitzer / rechter / stumpfer / gestreckter Winkel | acute / right / obtuse / straight | زاویهٔ **حاده** / **قایمه** / **منفرجه** / **مستقیمه** | زاویهٔ تند / راست (قائمه, W) / باز / نیم‌صفحه | high | TG5 p.71 |
+| überstumpfer Winkel / Vollwinkel | reflex / full angle | — | — | low | not found |
+| Nebenwinkel / Scheitelwinkel | adjacent / vertical | زاویه‌های مجاوره (مکمله) / زاویه‌های متقابل به رأس | مجاور / متقابل به رأس | high | TG5 TOC |
+| Ergänzungswinkel 90° / 180° | complementary / supplementary | زاویه‌های متممه / مکمله | متمم / مکمل | high | TG5 TOC |
+| Lineal, Zirkel, Geodreieck, Winkelmesser | ruler, compass, set square, protractor | خط کش، **پرکار**، گونیا، نقاله | خط‌کش، پرگار (W)، گونیا، نقاله | high | TG6 TOC, MTEG |
+| Dreieck | triangle | مثلث | = | high | TG5 |
+| spitz- / recht- / stumpfwinkliges Dreieck | acute / right / obtuse triangle | مثلث حاده الزاویه / **قایم الزاویه** / منفرجه الزاویه | قائم‌الزاویه | high | TG5 p.71, IS7 |
+| gleichseitig / gleichschenklig / unregelmäßig | equilateral / isosceles / scalene | متساوی الاضلاع / متساوی الساقین / مختلف الاضلاع | = | high | TG5 p.71 |
+| Hypotenuse / Kathete | hypotenuse / leg | وتر / ضلع قایم | وتر / ضلع قائم | high | TG6 TOC, IS7 |
+| Viereck / Vieleck | quadrilateral / polygon | چهار ضلعی / مضلع (چند ضلعی، کثیر الاضلاع) | چهارضلعی / چندضلعی | high | TG5 p.71, IS7 |
+| Rechteck / Quadrat | rectangle / square | مستطیل / مربع | = | high | TG5 TOC |
+| Parallelogramm | parallelogram | متوازی الاضلاع | = (W) | high | TG5 p.72, IS7 |
+| Raute | rhombus | **معین** (also لوزی) | لوزی (W) | high | TG6 TOC «معین یا لوزی» |
+| Trapez | trapezoid | ذوزنقه | = | high | TG6 TOC |
+| Drachenviereck (?) | kite (?) | «شبه معین» (TG6 TOC); meaning not verified | — | low | TG6 TOC |
+| Diagonale | diagonal | قطر | = | high | TG5 p.72 |
+| Kreis, Mittelpunkt, Radius, Durchmesser | circle, centre, radius, diameter | دایره، مرکز، شعاع، قطر | = | high | TG5 p.71 |
+| Umfang | perimeter | محیط | = | high | TG4 TOC |
+| Flächeninhalt | area | مساحت; also «سطح» | مساحت | high | TG4, TG6 |
+| Formel | formula | **فورمول** | فرمول | high | TG6 p.194, TG5 p.72 |
+| A = Länge × Breite | — | مساحت = طول × عرض (formula in words) | = | high | TG5 p.72 |
+| Körper | solid | جسم / اجسام | = | high | TG5 p.71 |
+| Würfel / Quader | cube / cuboid | مکعب / مکعب مستطیل | = (W) | high | TG5 TOC |
+| Fläche / Kante / Ecke (Körper) | face / edge / vertex | **سطح / ضلع / رأس** («دارای ۶ سطح، ۸ رأس، ۱۲ ضلع») | وجه / یال / رأس | high | TG5 p.72 |
+| Netz | net | (suggestion: «شکل باز شدهٔ مکعب») | گسترده | low | not found |
+| Oberfläche(ninhalt) | surface area | (suggestion: «مساحت تمام سطوح») | مساحت کل | low | not found |
+| Zylinder, Prisma, Pyramide, Kegel, Kugel | — | استوانه، منشور، هرم، مخروط، کره | = | high | TG6 TOC |
+| kongruent | congruent | انطباق پذیر | همنهشت | high | TG5 p.72, IS7 |
+| Achsensymmetrie / symmetrisch | line symmetry | **تناظر محوری** / متناظر | تقارن محوری (بازتابی, W) / متقارن | high | IS8 ch.4 |
+| Symmetrieachse | axis of symmetry | محور تناظر | محور تقارن | high | IS8 p.81–83 |
+| Punktsymmetrie | point symmetry | تناظر مرکزی | تقارن مرکزی | high | IS8 TOC |
+| Spiegelung, Spiegelbild | reflection, image | «متناظر نقطهٔ A نسبت به خط d»; falten = «قات کردن» | بازتاب، قرینه | medium | IS8 p.83 |
+| Verschiebung | translation | انتقال | انتقال (W) | low | not found in Afghan books |
+| Koordinatensystem | coordinate system | سیستم کمیات وضعیهٔ قایم / سیستم مختصات قایم | دستگاه مختصات (W) | high | IS8 ch.8 |
+| Achse, Ursprung, Quadrant | axis, origin, quadrant | محور، مبدأ (کمیات وضعیه)، ناحیه (ناحیهٔ اول) | محور، مبدأ، ربع یا ناحیه | high | IS8 ch.8 |
+| geordnetes Paar / Koordinaten | ordered pair | **جورهٔ مرتب**; مختصات / کمیات وضعیه | زوج مرتب; مختصات | high | IS8 ch.8 |
+
+### 2f. Classroom words and task headings
+| German | English | Dari (Afghan) | Iranian variant | conf. | source |
+|---|---|---|---|---|---|
+| Schüler(in) | pupil | شاگرد / شاگردان (formal: متعلم) | دانش‌آموز | high | TG5, MTEG |
+| Lehrer(in) | teacher | معلم | معلم، آموزگار | high | TG |
+| Schule | school | مکتب | مدرسه | high | MTEG, FA-EDU |
+| Klasse (Jahrgang) | grade | صنف | پایه، کلاس | high | TG covers |
+| Heft | notebook | کتابچه | دفتر | high | TG5/TG6 |
+| Tafel | board | تخته | تخته، تابلو | high | TG5 |
+| Bleistift / Radiergummi / Spitzer / Kuli / Schultasche | pencil … | پنسل (MTEG spelling: پنسیل) / پنسل پاک (پنسیل پاک) / قلم تراش / خودکار / بیک مکتب | مداد / پاک‌کن / مدادتراش / خودکار / کیف | high | MTEG p.2, TG5 p.73 |
+| Hausaufgabe | homework | **کارخانه گی** | تکلیف، کار در خانه | high | TG5, TG6 |
+| Übung / Aufgaben | exercise / questions | تمرین / سؤالها | تمرین / مسئله‌ها | high | TG6 TOC |
+| Textaufgabe | word problem | سؤال عبارتی | مسئلهٔ کلامی | high | TG5 TOC |
+| Aktivität | activity | فعالیت | = | high | TG, IS7 |
+| Beispiel / Lösung / Antwort | example / solution / answer | مثال / حل / جواب | مثال / حل / پاسخ | high | IS7, TG6 |
+| Merke! / Definition / Zusammenfassung | — | به یاد داشته باشید / تعریف / خلاصهٔ درس (خلاصه و تمرین فصل) | به خاطر بسپارید / تعریف / خلاصه | high | IS7, TG |
+| Kapitel / Lektion / Seite | chapter / lesson / page | فصل / درس / صفحه | = | high | TG |
+| Liebe Schülerinnen und Schüler! | — | شاگردان عزیز! | دانش‌آموزان عزیز | high | TG5 p.19, TG6 p.2 |
+
+### 2g. Task verbs (imperatives): always 2nd person **plural**
+Counts in the Dari student books IS7–IS9 (MoE 1398): «دریابید» 110, «بنویسید» 87, «نشان دهید» 85, «رسم کنید» 73 (+ «رسم نمایید» 20), «دریافت کنید» 41 (+ «دریافت نمایید» 7), «بگویید» 36, «پر کنید» 26, «مقایسه کنید» 26, «تکمیل کنید» 22, «معلوم کنید» 22, «حل کنید» 18 (+ «حل نمایید» 13), «محاسبه کنید» 16, «تعیین کنید» 13, «انتخاب کنید» 12, «حساب کنید» 7, «ساده سازید» 7. «بیابید» occurs **0** times.
+
+The grades 4–6 student pages use the same plural forms: «کسرهای اعشاری زیر را بخوانید»، «… بنویسید»، «خالیگاه … را … پر کنید»، «… حل و امتحان نمایید»، «… معلوم کنید»، «… پیدا کنید» (TG6 p.92 and p.157 insets, TG5 p.19). There is **no singular address** («بنویس») in any Afghan source seen.
+
+Typical Afghan flavour, compared with Iranian books: «دریابید / دریافت کنید» (Iranian «پیدا کنید، به دست آورید»), «معلوم کنید», «نمایید» as the formal variant of «کنید», «ساده سازید», and colloquially «نوشته کنید» (IS7).
+Iranian books also address pupils in the plural, so the difference lies in verb choice, not in person.
+
+Another Afghan marker: «پوره» = "exactly / completely" («بر ۲ پوره قابل تقسیم», IS7).
+
+---
+
+## 3. School and grade naming
+- **Grade = صنف** (plural صنوف). Book titles read «ریاضی صنف پنجم» and «ریاضی صنف ششم» (TG5 and TG6 covers, MoE 1395). In running text: «شاگردان صنف هفتم» (IS7 p.4), «فارغ التحصیل صنوف ۱۲» (TG6 p.157). Iranian: «پایهٔ پنجم» or «ریاضی پنجم دبستان».
+- **School = مکتب**. FA-EDU: «به مکتب رفتند», «صنف (کلاس) اول تا نهم», «مکاتب ابتدایی», «لیسه حبیبیه در کابل».
+- **Levels:**
+  - Primary, grades 1–6: دورهٔ **ابتدائیه / ابتدایی**, «مکتب ابتدائیه». NUFFIC: primary = grades 1–6, ages 6–12.
+  - Lower secondary, grades 7–9: **متوسطه**, «مکتب متوسطه». NUFFIC: grades 7–9.
+  - Upper secondary, grades 10–12: **ثانوی**. A full school up to grade 12 is a **لیسه** (lycée), e.g. «لیسهٔ عالی حبیبیه»; IS8 also uses «لیسه».
+  - Legally (LAW Art. 17 and 19), "intermediate (basic) education" covers grades 1–9 and is compulsory; "secondary general education" covers grades 10–12. Teaching is in Pashto or Dari (Art. 32).
+  - Confidence: «صنف» high. The exact label spellings «ابتدائیه» vs «ابتدایی» and «مکتب متوسطه» are **medium**. Both spellings occur: FA-EDU has «ابتدایی», and the Vaud chart has «مکتب ابتدایی / مکتب متوسطه / لیسه». I found no MoE document in Dari that states the official form; I could not open moe.gov.af.
+- **School year:** FA-EDU: «سال تعلیمی شامل ۲ سمستر است». Cold regions start on ۲ حمل and close on ۱۵ قوس; warm regions start in سنبله and close at the end of ثور.
+
+## 4. Calendar and months (note only)
+- Afghan solar Hijri months (CLDR fa_AF, Persian calendar): **حمل، ثور، جوزا، سرطان، اسد، سنبله، میزان، عقرب، قوس، جدی، دلو، حوت**. Iranian names: فروردین … اسفند. Note: CLDR stores «سنبلهٔ» with a hamza (ezafe form); in running text write «سنبله».
+- Gregorian months in fa-AF (CLDR): **جنوری، فبروری، مارچ، اپریل، می، جون، جولای، اگست، سپتمبر، اکتوبر، نومبر، دسمبر**. Iranian: ژانویه، فوریه، مارس …
+- MoE books date with the solar Hijri year: «سال چاپ: ۱۳۹۵ هـ. ش» (TG5 cover).
+
+## 5. Not verified / open
+1. Current **post-2021** MoE books (1400+ hš) were not accessible; the digit and notation conventions may have changed. All findings are from 1395–1398 hš editions.
+2. The **Dari** student books for grades 5 and 6 themselves were not found. Evidence comes from the Dari teacher guides, whose insets reproduce student pages, plus the Pashto student books of the same series.
+3. **Code points** of the decimal mark and percent sign could not be extracted, only glyph shapes.
+4. No Afghan source for: rounding wording, net of a cube, surface area, translation, reflex and full angles, Babylonian and Egyptian numerals, coordinates with Persian digits, tonne, or the meaning of «شبه معین».
+5. Iranian variants marked without (W) are general knowledge, not checked against an Iranian textbook in this run (the download of the Iranian grade 5 book was truncated).
+
+## 6. Recommended conventions for the Dari edition (summary)
+1. **Digits:** Persian U+06F0–06F9 everywhere: text, tables, formulas, page numbers.
+2. **Formulas:** LTR-isolated (`<bdi dir="ltr">`) with Persian digits. Operators `+ − × ÷ =`; use U+2212 for minus.
+3. **Decimal mark:** U+066B `٫` (check that it looks comma-like in the web font; fallback is Latin `,`). Never `/`.
+4. **Grouping:** none for small numbers; U+202F for millions and above. Do not use plain spaces, and do not use `٬`.
+5. **Percent:** «فیصد», `۲۵٪`.
+6. **Units:** spelled out in Afghan spelling (ملی متر، سانتی متر، کیلوگرام، گرام، لیتر، افغانی). No Latin abbreviations in grades 5–6, and do not take unit words from Intl.
+7. **Letters:** points labelled الف، ب، ج، د (or ا ب ج د هـ و); unknowns `؟` or ☐; formulas in words («مساحت = طول × عرض»). Use Latin letters only where unavoidable, and then LTR.
+8. **Address:** 2nd person plural imperatives (بنویسید، حل کنید، دریابید، معلوم کنید، پر کنید); greeting «شاگردان عزیز».
+9. **Long division:** consider the Afghan layout (dividend | divisor, quotient under the divisor).
+10. **Grade naming:** «صنف پنجم / صنف ششم»; homework «کارخانه گی»; exercise sections «فعالیت / تمرین / سؤالها».
+
+
+---
+
+## Blocks per book
+
+### prs-1 mathe5-prs (Oberschule 5)
+
+### prs-2 mathegy5-prs (Gymnasium 5)

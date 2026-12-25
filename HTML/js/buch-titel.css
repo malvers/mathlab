@@ -12,14 +12,14 @@
 .b-titel-art { position: absolute; inset: 0; }
 .b-titel-art svg { width: 100%; height: 100%; display: block; }
 .b-titel-top {
-    position: absolute; left: 9%; right: 8%; top: 5.5%; display: flex; align-items: center; gap: 10px;
+    position: absolute; inset-inline: 9% 8%; top: 5.5%; display: flex; align-items: center; gap: 10px;
     font-family: 'Orbitron', sans-serif; font-size: clamp(0.5rem, 1.6vw, 0.72rem); letter-spacing: 2px; color: rgba(255, 255, 255, 0.82);
 }
 .b-titel-top .b-logo { width: 26px; height: 26px; }
 /* the flag of an edition in another language, top right in the cover's head (Doc, 10.10.2026: "mach auf das cover oben
  * rechts die british flag") - <span class="b-titel-flag b-titel-flag-gb" role="img" aria-label="English edition"> */
 .b-titel-flag {
-    margin-left: auto; flex: none; width: 13%; min-width: 30px; aspect-ratio: 2 / 1; border-radius: 2px;
+    margin-inline-start: auto; flex: none; width: 13%; min-width: 30px; aspect-ratio: 2 / 1; border-radius: 2px;
     background: center / 100% 100% no-repeat; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.45);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -49,7 +49,14 @@
 /* Ukraine (package UK0, 20.12.2026): blue over yellow in two horizontal bands (#0057B7, #FFD700), stretched to the 2 : 1 box;
  * <span class="b-titel-flag b-titel-flag-uk" role="img" aria-label="Українське видання"> */
 .b-titel-flag-uk { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2060%2030%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0,0h60v15H0z%22%20fill=%22%230057B7%22/%3E%3Cpath%20d=%22M0,15h60v15H0z%22%20fill=%22%23FFD700%22/%3E%3C/svg%3E"); }
-.b-titel-main { position: absolute; left: 9%; right: 8%; top: 15%; }
+/* Dari (package PRS0, 25.12.2026): no flag - a flag of Afghanistan is a political statement today, so the edition is named
+ * in words in the place of the flag, a small gold-rimmed label: <span class="b-titel-ed">نسخهٔ دری</span> */
+.b-titel-ed {
+    margin-inline-start: auto; flex: none; padding: 0.15em 0.7em 0.2em; border-radius: 3px; white-space: nowrap;
+    font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.25em; letter-spacing: 0; color: rgb(245, 194, 66);
+    box-shadow: 0 0 0 1px rgba(245, 194, 66, 0.6), 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.b-titel-main { position: absolute; inset-inline: 9% 8%; top: 15%; }
 .b-titel-kicker { margin: 0 0 6px; font-family: 'Orbitron', sans-serif; font-size: clamp(0.5rem, 1.5vw, 0.7rem); letter-spacing: 3px; color: rgb(245, 194, 66); }
 .b-titel h1 {
     margin: 0; font-family: 'Orbitron', sans-serif; font-weight: 700; line-height: 1.02; letter-spacing: 1px;
@@ -65,7 +72,7 @@
  * KDP wants the name exactly as in the title data: "Dr. Michael R. Alvers". */
 .b-titel-sub::after { content: "Dr. Michael R. Alvers"; display: block; margin-top: 1.6em; font-size: 0.82em; letter-spacing: 2px; color: #fff; }
 .b-titel-foot {
-    position: absolute; left: 9%; right: 8%; bottom: 4.5%; display: flex; justify-content: space-between; gap: 10px;
+    position: absolute; inset-inline: 9% 8%; bottom: 4.5%; display: flex; justify-content: space-between; gap: 10px;
     padding-top: 10px; border-top: 1px solid rgba(245, 194, 66, 0.45);
     font-family: 'Orbitron', sans-serif; font-size: clamp(0.45rem, 1.3vw, 0.6rem); letter-spacing: 1.4px; color: rgba(255, 255, 255, 0.72);
 }

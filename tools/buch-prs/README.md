@@ -1,0 +1,82 @@
+# Dari editions of the textbooks (نسخهٔ دری)
+
+Doc, 25.12.2026: "du hattest ja … selber vorgeschlagen, Dari zu nehmen für die Mädchen in Afghanistan. … Aber als Symbol
+würde ich das auf jeden Fall machen. … die schreiben irgendwie von rechts nach links … Also ich denke, ich würde da sehr
+gerne beitragen." The Dari editions start with grade 5 (OS 5, GY 5) – grades 5 and 6 are the last grades girls in
+Afghanistan may still attend. The first right-to-left language of the books.
+
+Package PRS0 (25.12.2026) built the architecture as a sibling of the Ukrainian one (`tools/buch-uk/README.md`); the recipe
+of all rounds is in `tools/buch-it/README.md` ("Round 2") and `tools/buch-es/auftrag.md` sections 1, 4, 5. The German book
+is the single source.
+
+- **Code:** Dari has no two-letter code. The folder suffix and `Buch.lang` are the ISO 639-3 code **prs**
+  (`HTML/buch/mathe5-prs/`), the pages say `<html lang="fa-AF" dir="rtl">` (Persian as written in Afghanistan – what
+  browsers, fonts, speech and screen readers understand).
+- **Notation:** `notation.md` (digits, decimal comma, units spelled out, ×/÷, points, direction).
+- **Terms:** `estelahat.md` (the research of 25.12.2026 with its sources: Afghan MoE books of grades 4–9, about 130 terms
+  with the Iranian variant and a confidence; a block per book at the end).
+- **No flag** anywhere: the cover names the edition in words, `<span class="b-titel-ed">نسخهٔ دری</span>` in the place of
+  the flag (`js/buch-titel.css`); the buttons on the other editions read «نسخهٔ دری» too.
+
+## What is where
+
+- **Pages:** `HTML/buch/<book>-prs/` with `<html lang="fa-AF" dir="rtl">`, `<link rel="stylesheet" href="../../js/buch-prs.css">`
+  right after js/buch.css, `kapitel.js` (`lang: 'prs'`, `druck: false`), the start page with the edition label (above) and
+  buttons to the other editions: «نسخهٔ آلمانی», "English edition", "Edición española", "Edizione italiana",
+  "Édition française", "Edição portuguesa", "Nederlandse editie", "Türkçe baskı", "Українське видання" (those that exist:
+  `ls HTML/buch | grep <book>-`; no Swahili). The «نسخهٔ دری» buttons on the other editions are added by the orchestrator.
+- **Start page text:** as in the Ukrainian edition (what the book does, the school form explained, the German edition
+  has the same chapters and numbers, labs are German), plus the grade in Afghan words: Oberschule 5 / Gymnasium 5 ≈ صنف پنجم.
+- **Right to left (`js/buch-prs.css`, `js/buch.css`):** the book CSS uses logical properties (margin-inline-start …), so
+  the page mirrors by itself: chapter list on the right, accent bars on the right, prev card on the right. What stays left
+  to right: KaTeX (`.katex`, an isolate), every widget (`[data-widget]`, its Dari sentences with `unicode-bidi: plaintext`),
+  the digit tables (`.os5-sw`, `.os5-calc`, `.os5-magic`, `.g5-div` – add a new one there), code. The cover's spine is on
+  the right. No letter-spacing (it tears Arabic letters apart).
+- **Letters and digits:** Vazirmatn (OFL, `HTML/fonts/vazirmatn/`, self-hosted) in its "Farsi digits, non-Latin" cut,
+  mixed into the families Raleway, Orbitron, 'Lab Ziffern' and KaTeX_Main with a unicode-range: Arabic-script letters and
+  0-9 – which it draws as ۰–۹. So the source keeps 0-9 everywhere (text, TeX, data-ans, widgets) and every heading,
+  sentence, formula, SVG label and canvas shows Persian digits, as the Afghan books of grades 4–6 do.
+- **Engine:** `js/buch-prs.js` (`window.BuchPRS`), the engine part of `js/buch-uk.js` plus a hook on `input.value`
+  (۰–۹ typed on a Dari keyboard reach the widgets as 0-9). Shared words and the header («گزارش اشتباه», Solita) are there,
+  the points rule `P(2; 5)` and × for "·" between numbers. Not yours: write what you need into your report.
+- **`js/buch.js`:** `Buch.lang` = … `| 'prs'`, `Buch.t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs)`, the **eleventh** word
+  (the `zh-pilot` branch also uses slot 10 or 11: when it is merged, zh takes the next free slot); KaTeX macro `\cdot` → `\times`
+  on Dari pages only; `parseAnswer` reads ۰–۹ ٫ ٪ and Dari units; the prev/next arrows turn round (`RTL`).
+- **Dictionaries:** `js/buch-prs/<module>.js`, `BuchPRS.add(name, { word, phrase, rule })`, with the lines `// prs0: …`
+  and `// book prs-<n> <book>-prs:` in word, phrase and rule. Write only between your book's line and its `// (end prs-<n>)`,
+  every entry ending with a comma. The Ukrainian file `js/buch-uk/<module>.js` of the same module shows which German
+  strings the widgets write.
+- **Speech:** «گزارش اشتباه» dictates in `fa-AF`, the finish word is «تمام شد». **Foreword:** `js/buch-gruss.js`, block
+  `prs`. **Photos:** the alt texts of `js/buch-fotos.js` get a `prs:` entry; translators write a TSV (name TAB Dari alt)
+  that the orchestrator applies.
+
+## Tools
+
+    python3 tools/buch-en/wrap.py <book> <chapter> <file> --lang prs     # → HTML/buch/<book>-prs/<chapter>.html, "0 differences"
+    node tools/buch-en/check.mjs --lang prs [book-prs …]                 # known strings: tools/buch-prs/known.json
+    PORT=<port> node tools/buch-en/encheck.mjs <book>-prs --poke [page.html]   # "Latin:" lines, "Latin digits:", overflow left
+
+There is no Dari word list on macOS: `check.mjs --lang prs` counts every Latin word of a widget string that is not in a
+Dari dictionary value as suspect (as for Ukrainian). `encheck` lists every visible line with a Latin word of five letters
+or more ("Latin:") and every digit that a system font would show as 0-9 ("Latin digits:").
+
+## Round 1 (25.12.2026): the pilot, OS 5 and GY 5
+
+Blocks: prs-1 mathe5, prs-2 mathegy5 (later: prs-3 mathe6, prs-4 mathegy6 …). Module owners in round 1: prs-1 writes
+`os5.js` and `os6.js`, prs-2 writes `gy5.js` and `geometrie.js` – OS 5 uses many GY 5 widgets, so the mathe5 translator
+leaves their German to the other one (it is merged afterwards) and does not put those strings into known.json.
+
+Rules for every translator (as in `tools/buch-uk/README.md`):
+
+1. **Only your own worktree**, never the main checkout. No `git switch`, `stash`, `rebase`, `checkout --`, no push, no
+   make-og, no own subagents. Commit on your branch after every chapter (`prs-<n>: <book>-prs <chapter> (<title>)`).
+2. **Own server** from your worktree: `python3 -m http.server <port> -d HTML --bind localhost`; every browser tool with
+   `PORT=<port>`. Stop it when you are done.
+3. **Shared files:** your block in every `js/buch-prs/<module>.js` you own and your block at the end of `estelahat.md`.
+   `js/buch-prs.js`, `js/buch-prs.css`, `js/buch.js`, `js/buch.css`, `js/buch-fotos.js`, the hub, the other editions:
+   not yours. A German error found on the way: smallest fix in the German book, named in the report.
+4. Per chapter: translate the content of `<main class="b-main">`, `wrap.py` → "0 differences", then `check.mjs --lang
+   prs <book>-prs`, `encheck --poke` page by page, look at "Latin:", "Latin digits:" and "DE canvas:", fix your block.
+   Look at every page yourself at least once at 1280 and 390 px – right to left is new, a wrong line is easy to see.
+5. **Report** at the end: branch, commits, check results, German errors fixed, open notation questions, the photo alts
+   TSV path, and every place where the right-to-left layout looked wrong (page, element, what).

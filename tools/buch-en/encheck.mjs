@@ -9,6 +9,8 @@
 // The button "Türkçe baskı" on every BGY 11 start page is not German.
 // A Ukrainian one (<book>-uk, package UK0, 20.12.2026: decimal comma) also lists every line with a Latin word of five letters
 // or more that is no allowed name ("Latin:") - German left over shows up there even without an umlaut.
+// A Dari one (<book>-prs, package PRS0, 25.12.2026, right to left) the same, plus "Latin digits:" - text with a digit in a
+// font that js/buch-prs.css does not give Persian digits (a system font) - and overflow to the left counts as well.
 // needs the local server (python3 serve.py, http://localhost:8765; PORT=… to change)
 import pw from '../../videopipeline/node_modules/playwright/index.js';
 import fs from 'fs';
@@ -20,7 +22,7 @@ const given = args.filter(a => !a.startsWith('--'));
 const files = given.length ? given : fs.readdirSync(new URL('../../HTML/buch/' + book + '/', import.meta.url)).filter(f => f.endsWith('.html') && f !== 'druck.html').sort();
 const browser = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const LANG = book.endsWith('-es') ? 'es' : book.endsWith('-it') ? 'it' : book.endsWith('-fr') ? 'fr' : book.endsWith('-sw') ? 'sw' :
-  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-uk') ? 'uk' : 'en';
+  book.endsWith('-pt') ? 'pt' : book.endsWith('-nl') ? 'nl' : book.endsWith('-tr') ? 'tr' : book.endsWith('-uk') ? 'uk' : book.endsWith('-prs') ? 'prs' : 'en';
 // Every language: the Saxon places of the training book (Prüfungstraining, 28.11.2026) - Görlitz, Königstein, Kriebstein,
 // Bastei, Lilienstein - are names, not German words (in capitals too: the review headings are set in upper case)
 // Spanish: the names of the other editions, names and titles quoted on purpose (Graßmann, mathe12-es 5.1), and Spanish words
@@ -36,7 +38,9 @@ const ALLOW_SW = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(
 const ALLOW_PT = /Doc Alvers Mathe-Labor|Graßmann|Die lineale Ausdehnungslehre(?:, ein neuer Zweig der Mathematik)?|Süßen|Mücke|Müngsten|Franz Xaver von Zach|English edition|Edición española|Edizione italiana|Édition française|Toleo la Kiswahili|Edição portuguesa|Nederlandse editie|Türkçe baskı|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Möbius|Schütz|Müller/g;
 // Ukrainian (package UK0): the same names, the buttons of the other editions
 const ALLOW_UK = new RegExp(ALLOW_PT.source.replace('|Türkçe baskı|', '|Türkçe baskı|Deutsche Ausgabe|Українське видання|'), 'g');
-const ALLOW = LANG === 'uk' ? ALLOW_UK : ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
+// Dari (package PRS0): the same names, the buttons of the other editions
+const ALLOW_PRS = new RegExp(ALLOW_UK.source.replace('|Українське видання|', '|Українське видання|Ukrainian edition|'), 'g');
+const ALLOW = LANG === 'prs' ? ALLOW_PRS : LANG === 'uk' ? ALLOW_UK : ['pt', 'nl', 'tr'].includes(LANG) ? ALLOW_PT : LANG === 'sw' ? ALLOW_SW : LANG === 'es' ? ALLOW_ES : LANG === 'it' ? ALLOW_IT : LANG === 'fr' ? ALLOW_FR : /Doc Alvers Mathe-Labor|Deutsche Ausgabe|Berufliches Gymnasium|Görlitz|GÖRLITZ|Königstein|KÖNIGSTEIN|Kriebstein|Bastei|Lilienstein|Gauß|Mathe-Labor|Doc Alvers|Würfel(?=\b)|Türkçe baskı|Möbius|Schütz|Müller/g;
 const GERMAN_DE = /[äöüÄÖÜß]|\b(der|die|das|und|nicht|ist|mit|von|für|auf|eine?|einer|wird|sind|oder|zum|zur|bei|wie|auch|noch|nach|aus|Lösung|Aufgabe|Ergebnis|Zeile|Schritt|Funktion|Gerade|Seite|Zurück|Neue|keine|Anzahl|Summe|Wahrscheinlichkeit)\b/;
 // French: word boundaries that know accented letters (\b alone finds "mit" in "extrémités" and "der" in "procéder")
 // Swahili: "bei" is a Swahili word (bei ya tiketi, the price of the ticket)
@@ -49,7 +53,7 @@ const GERMAN_NEW = () => {
   if (LANG === 'nl' || LANG === 'tr') src = src.replace('[äöüÄÖÜß]', '[äÄß]');
   return new RegExp(src.replace('\\b(', '(?<![\\p{L}\\p{N}_])(').replace(/\)\\b$/, ')(?![\\p{L}\\p{N}_])'), 'u');
 };
-const GERMAN = ['pt', 'nl', 'tr', 'uk'].includes(LANG) ? GERMAN_NEW() : LANG === 'sw' ? new RegExp(GERMAN_DE.source.replace('|bei|', '|')) : LANG === 'fr' ? new RegExp(GERMAN_DE.source.replace('\\b(', '(?<![\\p{L}\\p{N}_])(').replace(/\)\\b$/, ')(?![\\p{L}\\p{N}_])'), 'u') : GERMAN_DE;
+const GERMAN = ['pt', 'nl', 'tr', 'uk', 'prs'].includes(LANG) ? GERMAN_NEW() : LANG === 'sw' ? new RegExp(GERMAN_DE.source.replace('|bei|', '|')) : LANG === 'fr' ? new RegExp(GERMAN_DE.source.replace('\\b(', '(?<![\\p{L}\\p{N}_])(').replace(/\)\\b$/, ')(?![\\p{L}\\p{N}_])'), 'u') : GERMAN_DE;
 for (const f of files) {
   for (const w of [1280, 390]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 500, hasTouch: w < 500 });
@@ -78,7 +82,7 @@ for (const f of files) {
     const r = await page.evaluate((src) => {
       const GERMAN = new RegExp(src.g, src.gf), ALLOW = new RegExp(src.a, 'g');
       const empty = [...document.querySelectorAll('[data-widget]')].filter(el => !el.children.length && !el.closest('.b-titel')).map(el => el.dataset.widget);
-      const wide = [...document.querySelectorAll('.b-main *')].filter(el => { const b = el.getBoundingClientRect(); return b.right > innerWidth + 1 && b.width > 0 && !el.closest('.katex-display, .b-table-wrap, .b-svgbox, .katex, .b-scroll'); }).slice(0, 3).map(el => el.tagName + '.' + el.className);
+      const wide = [...document.querySelectorAll('.b-main *')].filter(el => { const b = el.getBoundingClientRect(); return (b.right > innerWidth + 1 || (src.rtl && b.left < -1)) && b.width > 0 && !el.closest('.katex-display, .b-table-wrap, .b-svgbox, .katex, .b-scroll'); }).slice(0, 3).map(el => el.tagName + '.' + el.className);
       // visible text without the MathML copies of KaTeX
       const clone = document.body.cloneNode(true);
       clone.querySelectorAll('.katex-mathml, script, style, .b-meld, .b-solita-panel').forEach(e => e.remove());
@@ -89,8 +93,20 @@ for (const f of files) {
       const cv = [...window.__cv].filter(v => GERMAN.test(v) || (src.en && /\d,\d/.test(v)));
       // Ukrainian: a line with a Latin word of five letters or more outside the maths and the allowed names
       const lat = src.uk ? [...new Set(lines.filter(l => /(?<![\p{L}])[A-Za-zÄÖÜäöüß]{5,}(?![\p{L}])/u.test(l.replace(ALLOW, '').replace(/Solita|Claude|Anthropic|Wikimedia|Commons|YouTube|docalvers|Orbitron|Raleway|English|edition|Edición|española|Edizione|italiana|Édition|française|Edição|portuguesa|Nederlandse|editie|Türkçe|baskı|Oberschule|Gymnasium|Berufliches|Fachoberschule|Abitur|Hauptschulabschluss|Realschulabschluss|Lernbereich|Wahlbereich/g, ''))))] : [];
-      return { lat, kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
-    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw', uk: LANG === 'uk' });
+      // Dari: digits in a font without the Persian digits of js/buch-prs.css stay 0-9 on the page
+      const FD = /^["']?(Lab Ziffern|Raleway|Orbitron|KaTeX_\w+)["']?$/;
+      const ld = [];
+      if (src.rtl) {
+        const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = tw.nextNode());) {
+          const el = n.parentElement;
+          if (!/\d/.test(n.data) || !el || el.closest('script, style, .katex-mathml, .b-meld, .b-solita-panel, pre, code')) continue;
+          const first = getComputedStyle(el).fontFamily.split(',')[0].trim();
+          if (!FD.test(first) && el.getClientRects().length) ld.push(first + ': ' + n.data.trim().slice(0, 60));
+        }
+      }
+      return { ld: [...new Set(ld)], lat, kerr: document.querySelectorAll('.katex-error').length, raw$: (document.querySelector('.b-main')?.innerText.match(/\$[^$\n]{1,40}\$/g) || []).slice(0, 2), empty, sw: document.documentElement.scrollWidth, wide, de, attrs: [...new Set(attrs)], cv };
+    }, { g: GERMAN.source, gf: GERMAN.flags, a: ALLOW.source, en: LANG === 'en' || LANG === 'sw', uk: LANG === 'uk' || LANG === 'prs', rtl: LANG === 'prs' });
     const bad = r.kerr || r.raw$.length || r.empty.length || r.sw > w + 1 || errs.length;
     console.log((bad ? 'XX ' : 'ok ') + f + ' @' + w, JSON.stringify({ kerr: r.kerr, raw$: r.raw$, empty: r.empty, sw: r.sw, wide: r.wide }), errs.slice(0, 3).join(' | ').slice(0, 300));
     if (w === 1280) {
@@ -98,6 +114,7 @@ for (const f of files) {
       if (r.attrs.length) console.log('   DE attr: ' + r.attrs.slice(0, 30).join(' | '));
       if (r.cv.length) console.log('   DE canvas: ' + r.cv.slice(0, 30).join(' | '));
       if (r.lat && r.lat.length) console.log('   Latin:\n     ' + r.lat.slice(0, 40).map(s => s.slice(0, 170)).join('\n     '));
+      if (r.ld && r.ld.length) console.log('   Latin digits:\n     ' + r.ld.slice(0, 30).join('\n     '));
     }
     await ctx.close();
   }
