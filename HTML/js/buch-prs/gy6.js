@@ -17,13 +17,14 @@ window.BuchPRS && BuchPRS.add('gy6', {
         'Nächster Schritt': 'قدم بعدی', 'Von vorn': 'از سر', 'Schrägbild': 'تصویر مایل', 'Netz': 'شکل باز شده', 'Figur': 'شکل',
         // bruchbild6: کسر، عدد اعشاری، فیصد؛ اعشاری محدود / متوالی (periodisch = متوالی as TG6)
         'Der Bruch ist eine natürliche Zahl.': 'این کسر یک عدد طبیعی است.',
-        // mengen6: ℕ (with 0, as in German schools – said once) and ℚ⁺ «اعداد کسری»
+        // mengen6: ℕ (with 0, as in German schools – said once) and ℚ⁺ «اعداد کسری»; the two buttons write ℕ and ℚ⁺ as letters, not TeX:
+        // a button is a flex box, its KaTeX would stand left to right of the Dari words
         'Mengendiagramm: die natürlichen Zahlen liegen innerhalb der gebrochenen Zahlen': 'دیاگرام ست‌ها: اعداد طبیعی داخل اعداد کسری قرار دارند',
         'Richtig.': 'درست است.', 'Noch nicht.': 'هنوز نه.', 'Noch einmal': 'یک بار دیگر',
         'Rechne den Wert aus: Ist das eine ganze Zahl ohne Rest?': 'قیمت آن را حساب کنید: آیا یک عدد تام بدون باقیمانده است؟',
         'Liegt die Zahl vielleicht zwischen zwei natürlichen Zahlen?': 'شاید این عدد بین دو عدد طبیعی قرار دارد؟',
-        'in $\\mathbb{N}$ (und damit auch in $\\mathbb{Q}^+$)': 'در $\\mathbb{N}$ (و به همین دلیل در $\\mathbb{Q}^+$ هم)',
-        'nur in $\\mathbb{Q}^+$': 'فقط در $\\mathbb{Q}^+$',
+        'in $\\mathbb{N}$ (und damit auch in $\\mathbb{Q}^+$)': 'در ℕ (و به همین دلیل در \u2066ℚ⁺\u2069 هم)',
+        'nur in $\\mathbb{Q}^+$': 'فقط در \u2066ℚ⁺\u2069',
         '5 ist eine natürliche Zahl, und jede natürliche Zahl ist auch eine gebrochene Zahl: $5 = \\tfrac51$.':
             '5 یک عدد طبیعی است، و هر عدد طبیعی یک عدد کسری هم است: $5 = \\tfrac51$.',
         '$\\tfrac34$ liegt zwischen 0 und 1. Das ist keine natürliche Zahl.': '$\\tfrac34$ بین 0 و 1 قرار دارد. این عدد طبیعی نیست.',
@@ -43,7 +44,7 @@ window.BuchPRS && BuchPRS.add('gy6', {
         'Für das Bild sind die Zahlen zu groß.': 'عددها برای شکل زیاد بزرگ اند.',
         'Das Bild zeigt nur Brüche bis 1.': 'شکل فقط کسرهای تا 1 را نشان می‌دهد.',
         'Mal null ist null.': 'ضرب در صفر، صفر است.', 'Durch null kann man nicht teilen.': 'بر صفر تقسیم نمی‌شود.',
-        '1. Bruch': 'کسر اول', '2. Bruch': 'کسر دوم', 'Ergebnis': 'نتیجه',
+        '1. Bruch': 'کسر اول', '2. Bruch': 'کسر دوم', 'Ergebnis': 'جواب',
         'Streifenbild der Rechnung': 'شکل نواری محاسبه', 'Rechteckbild: ein Teil von einem Teil': 'شکل مستطیلی: حصه‌ای از یک حصه',
         'Wie oft passt der zweite Bruch in den ersten?': 'کسر دوم چند بار در کسر اول جا می‌شود؟',
         'Zähler mal Zähler, Nenner mal Nenner. Vorher kürzen spart Arbeit.': 'صورت ضرب در صورت، مخرج ضرب در مخرج. اگر پیش از آن اختصار کنید، کار کمتر می‌شود.',
@@ -56,10 +57,10 @@ window.BuchPRS && BuchPRS.add('gy6', {
         'Jetzt die Strichrechnung.': 'جمع.',
         'Distributivgesetz: $\\tfrac25$ ausklammern.': 'خاصیت توزیعی: $\\tfrac25$ را بیرون از قوس بنویسید.',
         // probieren6: امتحان کردن (einsetzen), صدق کردن (passen, erfüllen)
-        'Einsetzen': 'وضع کردن', 'Alle Werte prüfen': 'امتحان همهٔ قیمت‌ها',
+        'Einsetzen': 'قرار دادن', 'Alle Werte prüfen': 'امتحان همهٔ قیمت‌ها',
         'Zahlenstrahl: grün erfüllt, rot nicht': 'محور اعداد: سبز صدق می‌کند، سرخ نه',
         'Passt.': 'صدق می‌کند.', 'Passt nicht.': 'صدق نمی‌کند.',
-        'Probe: Einsetzen ergibt eine wahre Aussage.': 'امتحان: با وضع کردن یک جملهٔ درست به دست می‌آید.',
+        'Probe: Einsetzen ergibt eine wahre Aussage.': 'امتحان: با قرار دادن، یک جملهٔ درست به دست می‌آید.',
         'Die linke Seite ist zu klein.': 'طرف چپ زیاد کوچک است.', 'Die linke Seite ist zu groß.': 'طرف چپ زیاد بزرگ است.',
         // pfeile6: Afghan names (Lena → مریم twice, Tom → علی, Max → فرید); چندقیمتی / یک‌قیمتی / یک به یک; the arrow of a Dari
         // label points to the left (← : from the right word to the left word)
