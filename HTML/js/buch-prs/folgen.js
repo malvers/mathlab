@@ -16,7 +16,7 @@ window.BuchPRS && BuchPRS.add('folgen', {
         // streng monoton steigend / fallend = اکیداً صعودی / نزولی (estelahat.md prs-12)
         // folge (lb4-5): the seg buttons and the plot
         'Folge': 'ترادف', 'Anzahl der Glieder': 'تعداد حدها', 'Glieder einer Zahlenfolge als Punkte': 'حدهای یک ترادف عددی به شکل نقطه',
-        'arithmetisch': 'حسابی', 'geometrisch': 'هندسی', 'alternierend': 'متناوب‌العلامه', 'Fibonacci': 'فیبوناچی', 'Heron (√2)': 'هرون (√2)',
+        'arithmetisch': 'حسابی', 'geometrisch': 'هندسی', 'alternierend': 'متناوب‌العلامه', 'Fibonacci': 'فیبوناچی', 'Heron (√2)': 'هرون (\u2066√2\u2069)',
         // epsilonschlauch (lb4-5)
         'Breite $\\varepsilon$ des Schlauchs': 'عرض $\\varepsilon$ نوار', 'Folgenglieder und ein Streifen um den Grenzwert': 'حدهای ترادف و یک نوار در اطراف لمیت',
         // kreisparameter (lb4-5)
