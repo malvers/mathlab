@@ -51,6 +51,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         'Karton mit ausgeschnittenen Ecken': 'کارتن با گوشه‌های بریده‌شده', 'Zylindrische Dose': 'قوطی استوانه‌ای', 'Gehege an einer Mauer': 'محوطه کنار یک دیوار',
         'Mauer': 'دیوار', '30 cm': '30 سانتی‌متر', '20 cm': '20 سانتی‌متر',
         // (end prs-13)
+
+        // book prs-14 mathegy12-prs:
+        // (end prs-14)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -123,6 +126,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         [' Dann ist $h = ', ' در این صورت $h = '], ['\\,\\text{cm} = 2r$: Die beste Dose ist so hoch wie breit.', '$ سانتی‌متر $= 2r$: بلندی بهترین قوطی مساوی پهنای آن است.'],
         [' Die Seite parallel zur Mauer ist dann $60 - 2 \\cdot 15 = 30\\,\\text{m}$ lang.', ' در این صورت طول ضلع موازی با دیوار $60 - 2 \\cdot 15 = 30$ متر است.'],
         // (end prs-13)
+
+        // book prs-14 mathegy12-prs:
+        // (end prs-14)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -147,5 +153,8 @@ window.BuchPRS && BuchPRS.add('analysis', {
         [/(<svg viewBox="0 0 )(\d+)( \d+" role="img" aria-label="(?:Karton mit ausgeschnittenen Ecken|Gehege an einer Mauer)">)/, (m, a, w, b) => a + (+w + 60) + b],
         [/<svg viewBox="0 0 260 (\d+(?:\.\d+)?)" role="img" aria-label="Zylindrische Dose">/, '<svg viewBox="-50 0 360 $1" role="img" aria-label="Zylindrische Dose">'],
         // (end prs-13)
+
+        // book prs-14 mathegy12-prs:
+        // (end prs-14)
     ]
 });

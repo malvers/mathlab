@@ -24,6 +24,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         'Zeile + k · Zeile': 'سطر + k · سطر', 'Zeile · k': 'سطر · k', 'tauschen': 'تبادله', 'Zielzeile': 'سطر هدف', 'zweite Zeile': 'سطر دوم', 'Faktor k': 'ضریب k',
         'Ziel I': 'هدف I', 'Ziel II': 'هدف II', 'Ziel III': 'هدف III', 'mit I': 'با I', 'mit II': 'با II', 'mit III': 'با III',
         // (end prs-13)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -44,6 +47,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         ['Mit $0$ multiplizieren ist keine Äquivalenzumformung.', 'ضرب در $0$ تبدیل معادل نیست.'],
         ['Eine Zeile zu sich selbst zu addieren ändert die Lösungsmenge. Wähle eine andere Zeile.', 'جمع کردن یک سطر با خودش ست حل را تغییر می‌دهد. سطر دیگری را انتخاب کنید.'],
         // (end prs-13)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -57,5 +63,8 @@ window.BuchPRS && BuchPRS.add('lgs', {
         [/In Spalte (\d) gibt es keinen Pivot mehr: Das LGS hat keine oder unendlich viele Lösungen\./g,
             'در ستون $1 دیگر عنصر محوری نیست: سیستم یا حل ندارد یا بی‌نهایت حل دارد.'],
         // (end prs-13)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     ]
 });

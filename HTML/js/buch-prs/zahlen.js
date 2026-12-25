@@ -26,6 +26,9 @@ window.BuchPRS && BuchPRS.add('zahlen', {
         // komplex (mathegy10 wb): komplexe Zahl = عدد مختلط, Gaußsche Zahlenebene = مستوی اعداد گاوس, Betrag = قیمت مطلقه (low)
         'Rechenart': 'عملیه', 'Gaußsche Zahlenebene mit zwei komplexen Zahlen als Pfeile': 'مستوی اعداد گاوس با دو عدد مختلط به شکل تیر', 'Ergebnis': 'جواب',
         // (end prs-10)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -48,6 +51,9 @@ window.BuchPRS && BuchPRS.add('zahlen', {
         ['Wegen $\\mathrm{i}^2 = -1$ wird aus dem letzten Summanden eine reelle Zahl. Die Beträge multiplizieren sich, die Winkel addieren sich.',
             'چون $\\mathrm{i}^2 = -1$ است، آخرین جزء جمع یک عدد حقیقی می‌شود. قیمت‌های مطلقه ضرب می‌شوند و زاویه‌ها جمع می‌شوند.'],
         // (end prs-10)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -59,5 +65,8 @@ window.BuchPRS && BuchPRS.add('zahlen', {
         [/^Nein, \$(.+?)\$ gehört nicht zu den (natürliche|ganze|rationale|reelle) Zahlen\./, (m, x, k) => 'نخیر، $' + x + '$ عدد ' +
             { 'natürliche': 'طبیعی', 'ganze': 'تام', 'rationale': 'ناطق', 'reelle': 'حقیقی' }[k] + ' نیست.'],
         // (end prs-10)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     ]
 });

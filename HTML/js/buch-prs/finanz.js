@@ -31,6 +31,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
         'Kapital am Anfang': 'سرمایه در آغاز سال', 'Zinsen': 'ربح', 'Einzahlung': 'پرداخت', 'Kapital am Ende': 'سرمایه در آخر سال',
         'Restschuld am Anfang': 'قرض باقی‌مانده در آغاز سال', 'Tilgung': 'بازپرداخت', 'Rate': 'قسط', 'Restschuld am Ende': 'قرض باقی‌مانده در آخر سال',
         // (end prs-11)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -53,6 +56,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
         ['$ € · erste Rate ', '$ یورو · قسط اول '],
         ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'قسط کم می‌شود، زیرا قرض باقی‌مانده و همراه آن ربح کم می‌شود. مجموع ربح: <b>'],
         // (end prs-11)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -73,5 +79,8 @@ window.BuchPRS && BuchPRS.add('finanz', {
         // euro sentence of another module's phrases is changed before it is looked up)
         [/(\d{1,3}(?:\.\d{3})*)(,\d+)? €(?=<| ·|,)/g, (m, n, d) => n.replace(/\./g, '\u00a0') + (d || '') + ' یورو'],
         // (end prs-11)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     ]
 });

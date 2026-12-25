@@ -29,6 +29,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // ebene3d (lb3-3): Ebene = مستوی, Spannvektoren = وکتورهای سازنده, Koordinatenform = شکل مختصاتی, Normalenvektor = وکتور نورمال
         'Ebene und Normalenvektor': 'مستوی و وکتور نورمال', 'Liegt der Punkt in E?': 'آیا نقطه در E قرار دارد؟', 'Gerade schneidet Ebene': 'خط مستقیم مستوی را قطع می‌کند',
         // (end prs-13)
+
+        // book prs-14 mathegy12-prs:
+        // (end prs-14)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -74,6 +77,9 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         [': Die Gerade ist parallel zur Ebene ', ': خط مستقیم با مستوی موازی است '], ['und liegt in ihr.', 'و در آن قرار دارد.'], ['und schneidet sie nicht.', 'و آن را قطع نمی‌کند.'],
         ['Einsetzen von $g$ in $E$: $t = ', 'قرار دادن $g$ در $E$: $t = '], ['$, Schnittpunkt $S(', '$، نقطهٔ تقاطع $S('], [' · Schnittwinkel: $', ' · زاویهٔ تقاطع: $'],
         // (end prs-13)
+
+        // book prs-14 mathegy12-prs:
+        // (end prs-14)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -84,5 +90,8 @@ window.BuchPRS && BuchPRS.add('vektoren', {
         // gerade3d (lb3-2): "Spurpunkte: keine" (the rules run before the phrases)
         [/Spurpunkte: keine(?![a-zäöüß])/g, 'نقطه‌های اثر: ندارد'],
         // (end prs-13)
+
+        // book prs-14 mathegy12-prs:
+        // (end prs-14)
     ]
 });

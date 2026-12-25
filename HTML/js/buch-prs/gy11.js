@@ -24,6 +24,9 @@ window.BuchPRS && BuchPRS.add('gy11', {
         // newton (wb2): Newton-Verfahren = روش نیوتن, Startwert = قیمت آغازین, Folge = رشته (prs-9)
         'Nächster Schritt': 'قدم بعدی', '5 Schritte': '5 قدم', 'Die Folge läuft weg: anderer Startwert.': 'رشته دور می‌رود: قیمت آغازین دیگری انتخاب کنید.',
         // (end prs-13)
+
+        // book prs-15 mathegy11lk-prs:
+        // (end prs-15)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -50,6 +53,9 @@ window.BuchPRS && BuchPRS.add('gy11', {
         ["$. Iteration: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Den Startwert verschiebst du mit dem weißen Punkt auf der $x$-Achse.",
             "$. تکرار: $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. قیمت آغازین را با نقطهٔ سفید روی محور $x$ حرکت دهید."],
         // (end prs-13)
+
+        // book prs-15 mathegy11lk-prs:
+        // (end prs-15)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -67,5 +73,8 @@ window.BuchPRS && BuchPRS.add('gy11', {
         [/Bei \$x_\{(\d+)\}\$ ist \$f'\(x\) = 0\$: Die Tangente ist waagerecht, das Verfahren bricht ab\./g,
             (m, n) => "در $x_{" + n + "}$ داریم $f'(x) = 0$: مماس افقی است و روش متوقف می‌شود."],
         // (end prs-13)
+
+        // book prs-15 mathegy11lk-prs:
+        // (end prs-15)
     ]
 });

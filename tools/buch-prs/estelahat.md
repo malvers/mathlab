@@ -768,3 +768,11 @@ The words of `js/buch-prs/analysis.js`, `vektoren.js`, `gy11.js`, `numerik.js` a
   ترافیک هوایی, Kondensstreifen = خط سفید دود.
 - **Notation helpers of this book:** formula-only task lists and number-only solutions in `<bdi dir="ltr">`; a plain-text arrow in a box title
   («x → ±∞») in `<bdi dir="ltr">`; units leave the chapter TeX («$45{,}8$ درجه»); `P(\text{دست کم یک بار})` with Dari inside the chapter TeX.
+
+### prs-14 mathegy12-prs (Gymnasium 12)
+
+### prs-15 mathegy11lk-prs (Gymnasium 11 LK)
+
+### prs-16 mathe11-prs (Berufliches Gymnasium 11)
+
+### prs-17 mathefos11-prs (Fachoberschule 11)

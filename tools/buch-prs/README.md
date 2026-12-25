@@ -109,3 +109,7 @@ exponential, gy8), prs-12 mathegy10 (funktionen, folgen, komplex), prs-13 matheg
 lgs, stochastik) - each owner writes, in a new block, the Dari of every widget of its modules that any book of this
 round shows and that has no Dari yet (check.mjs says which). One Dari per German across all files: before a new word,
 grep js/buch-prs/ for it (check.mjs reports two different Dari for one German as a problem).
+
+## Round 5 (26.12.2026): GY 12, GY 11 LK, BGY 11, FOS 11
+
+prs-14 mathegy12 (analysis, gy12, integral, vektoren); prs-15 mathegy11lk (gy11, gy11lk, gy11lk-stoch, gy11lk-vek, numerik); prs-16 mathe11 (funktionen, gleichungen, lgs); prs-17 mathefos11 (finanz, stochastik, zahlen). Each owner writes, in a new block, the Dari of every widget of its modules that any book of this round shows and that has no Dari yet. One Dari per German across all files.

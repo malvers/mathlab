@@ -69,6 +69,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'توزیع احتمال به شکل گراف میله‌ای', 'Spielen:': 'بازی کنید:',
         'SPIELE n': 'بازی‌ها n', 'MITTELWERT': 'اوسط', 'ERWARTUNGSWERT': 'قیمت متوقعه', 'LETZTE': 'آخرین‌ها',
         // (end prs-13)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -132,6 +135,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         ['$ · Standardabweichung: $\\sigma = \\sqrt{V(X)} \\approx ', '$ · انحراف معیاری: $\\sigma = \\sqrt{V(X)} \\approx '],
         ['Das Spiel ist <b>fair</b>.', 'بازی <b>عادلانه</b> است.'],
         // (end prs-13)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     ],
     rule: [
         // prs0: "Würfel" is a die here and a cube in gy7 (no page loads both): a rule, not a second word
@@ -166,5 +172,8 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         [/ · Auf lange Sicht <b>(verlierst|gewinnst)<\/b> du im Mittel (\$[^$]*\$) € pro Spiel\./g, (m, w, x) => ' · در درازمدت به طور اوسط در هر بازی ' + x + ' یورو <b>' +
             (w === 'verlierst' ? 'می‌بازید' : 'می‌برید') + '</b>.'],
         // (end prs-13)
+
+        // book prs-17 mathefos11-prs:
+        // (end prs-17)
     ]
 });

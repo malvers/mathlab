@@ -24,6 +24,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         'Zylinder': 'استوانه', 'Kegel': 'مخروط', 'Kugel': 'کره', 'Körper': 'جسم',
         'Radius $r$ in cm': 'شعاع $r$ به سانتی‌متر', 'Höhe $h$ in cm': 'ارتفاع $h$ به سانتی‌متر', 'Skizze des Körpers': 'خاکهٔ جسم',
         // (end prs-10)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -48,6 +51,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // koerper: the slant height of the cone (Mantellinie = مولد, as prs-9)
         ['Mantellinie $s = \\sqrt{r^2 + h^2}', 'مولد $s = \\sqrt{r^2 + h^2}'],
         // (end prs-10)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -75,5 +81,8 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
             return [[/^<p style="margin:0;line-height:2">\$V = \\(?:pi r\^2 h|tfrac13 \\pi r\^2 h|tfrac43 \\pi r\^3)[\s\S]*$/, units]];
         })(),
         // (end prs-10)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     ]
 });

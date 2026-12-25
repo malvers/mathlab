@@ -103,6 +103,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         'Zeitraum': 'مدت زمان', 'linear:': 'خطی:', 'exponentiell:': 'نمایی:', 'Jahre': 'سال‌ها', 'Tage': 'روز', 'Schritte': 'گام‌ها',
         'Verdopplungszeit': 'زمان دو برابر شدن', 'Halbwertszeit': 'نیمه‌عمر',
         // (end prs-12)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -185,6 +188,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         ['kommt <b>gleich viel</b> hinzu.', '<b>به همان اندازه</b> اضافه می‌شود.'],
         [', das sind ', '، یعنی '], [' % pro Schritt. ', ' % در هر گام. '], ['Verdopplungszeit: $', 'زمان دو برابر شدن: $'], ['Halbwertszeit: $', 'نیمه‌عمر: $'],
         // (end prs-12)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -238,5 +244,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
             (m, x, u) => '. بعد از ' + x + ' ' + { Jahre: 'سال', Tage: 'روز', Schritte: 'گام' }[u] + ' همه چیز تمام می‌شد.'],
         [/(: \$[^$]*\$ )(Jahre|Tage|Schritte)\./g, (m, a, u) => a + { Jahre: 'سال', Tage: 'روز', Schritte: 'گام' }[u] + '.'],
         // (end prs-12)
+
+        // book prs-16 mathe11-prs:
+        // (end prs-16)
     ]
 });
