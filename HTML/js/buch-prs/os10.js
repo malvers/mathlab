@@ -38,6 +38,7 @@ window.BuchPRS && BuchPRS.add('os10', {
         ['Oben und unten gleich groß: das ist ein Quader mit quadratischer Grundfläche', 'بالا و پایین یک اندازه اند: این یک مکعب مستطیل با قاعدهٔ مربعی است'],
         ['Oben und unten gleich groß: das ist ein ', 'بالا و پایین یک اندازه اند: این یک '], ['Zylinder', 'استوانه'],
         ['Quader mit quadratischer Grundfläche', 'مکعب مستطیل با قاعدهٔ مربعی'], ['): Masse $', '): کتله $'],
+        ['Holz (', 'چوب ('], ['Beton (', 'کانکریت ('], ['Stahl (', 'فولاد ('],
         // lohnos10: the bar (svg label), the legend under it and the summary (the euro amounts by the rule below)
         ['Bruttolohn aufgeteilt in Netto, Lohnsteuer und Sozialabgaben, rechts der gestrichelten Linie der Anteil des Arbeitgebers',
             'معاش ناخالص تقسیم‌شده به معاش خالص، مالیات معاش و سهم بیمه‌های اجتماعی؛ بعد از خط نقطه‌چین سهم کارفرما'],
@@ -56,10 +57,11 @@ window.BuchPRS && BuchPRS.add('os10', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-11 mathe10-prs:
         // stumpfos10: the units leave the formula ("\ \text{cm}^3$" → "$ سانتی‌متر مکعب") and follow it spelled out; the slider
-        // values "5,0 cm" with a no-break space; the half edges "a₁ : 2" of the picture are a division (÷)
+        // values "5,0 cm" with a no-break space; the half edges "a₁ : 2" of the picture are a division (÷),
+        // the 2 in Raleway (its digits are Persian on the Dari pages; the label's own Times New Roman would show a Latin 2)
         [/\\ \\text\{cm\}\^([23])\$/g, (m, p) => '$ سانتی‌متر ' + (p === '3' ? 'مکعب' : 'مربع')],
         [/\$ g\/cm³/g, '$$ گرام فی سانتی‌متر مکعب'], [/\$ cm³/g, '$$ سانتی‌متر مکعب'], [/\$ cm(?![A-Za-z²³])/g, '$$ سانتی‌متر'], [/\$ g(?=<|$)/g, '$$ گرام'],
-        [/^(\d+(?:,\d+)?) cm$/, '$1\u00a0سانتی‌متر'], [/>(a[₁₂]) : 2</g, '>$1 ÷ 2<'],
+        [/^(\d+(?:,\d+)?) cm$/, '$1\u00a0سانتی‌متر'], [/>(a[₁₂]) : 2</g, '>$1 ÷ <tspan style="font-family:Raleway;font-style:normal">2</tspan><'],
         // lohnos10: the euro amounts ("1712\u00a0€" in the legend and the table, " €, das sind", " € im Monat.", the slider "2400 €")
         [/(\d)\u00a0€/g, '$1\u00a0یورو'], [/(\d) €(?=, das sind | im Monat\.| \d|<\/span>)/g, '$1 یورو'], [/^(\d+) €$/, '$1\u00a0یورو'],
         // (end prs-11)
