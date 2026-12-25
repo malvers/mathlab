@@ -364,3 +364,11 @@ Book prs-2 (GY 5, 25.12.2026). The structure terms of the commission are used as
 - **History of numbers:** سیستم جمعی / سیستم قیمت مقامی, سیستم دوتایی / پنج‌تایی / بیست‌تایی / ده‌دهی, صدف (Maya zero), سکه‌های حساب، تختهٔ خط‌دار، دسته کردن (bündeln). lb W names al-Khwarizmi (Baghdad, about 825) and al-Biruni (Ghazni) where the German book tells where our digits come from.
 - **Names:** مریم، زهرا، فاطمه، نرگس، سمیرا، پروانه، احمد، علی، فرید، یوسف; classes «صنف 5 الف / ب / ج».
 - **Notation helpers of this book:** plain-text calculations of the German book (solutions, MC buttons, Rückblick) are wrapped in `<bdi dir="ltr">` so they stay left to right; units after a formula stand outside the TeX ($A = 4{,}5 \cdot 3 = 13{,}5$ متر مربع); thousands U+202F, four digits without; ÷ in the text and `\div` in TeX, ratios keep «:».
+
+### prs-3 mathe6-prs (Oberschule 6)
+
+### prs-4 mathegy6-prs (Gymnasium 6)
+
+### prs-5 mathe7-prs (Oberschule 7)
+
+### prs-6 mathegy7-prs (Gymnasium 7)

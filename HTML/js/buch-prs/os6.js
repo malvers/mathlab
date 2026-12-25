@@ -25,6 +25,9 @@ window.BuchPRS && BuchPRS.add('os6', {
 
         // book prs-2 mathegy5-prs:
         // (end prs-2)
+
+        // book prs-3 mathe6-prs (also the os6 widgets of mathe7):
+        // (end prs-3)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -35,6 +38,9 @@ window.BuchPRS && BuchPRS.add('os6', {
 
         // book prs-2 mathegy5-prs:
         // (end prs-2)
+
+        // book prs-3 mathe6-prs (also the os6 widgets of mathe7):
+        // (end prs-3)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -50,5 +56,8 @@ window.BuchPRS && BuchPRS.add('os6', {
 
         // book prs-2 mathegy5-prs:
         // (end prs-2)
+
+        // book prs-3 mathe6-prs (also the os6 widgets of mathe7):
+        // (end prs-3)
     ]
 });

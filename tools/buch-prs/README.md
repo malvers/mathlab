@@ -82,3 +82,15 @@ Rules for every translator (as in `tools/buch-uk/README.md`):
    Look at every page yourself at least once at 1280 and 390 px – right to left is new, a wrong line is easy to see.
 5. **Report** at the end: branch, commits, check results, German errors fixed, open notation questions, the photo alts
    TSV path, and every place where the right-to-left layout looked wrong (page, element, what).
+
+## Round 2 (25.12.2026, Doc: "bei Dari müssen wir ein bisschen mehr Gas geben"): grades 6 and 7
+
+Four translators at once: prs-3 mathe6, prs-4 mathegy6, prs-5 mathe7, prs-6 mathegy7 (grades 5-6 first - what girls in
+Afghanistan may still attend). **One owner per module file**, who writes the Dari for every widget of that module that
+any of the four books shows: prs-3 os6 (block prs-3) and spiele · prs-4 gy6 · prs-5 os7, gy8, finanz · prs-6 gy7,
+gleichungen, daten. gy5, os5 and the os6 widgets of OS 5 are done (round 1). A widget of a module you do not own stays
+German on your pages until the merge - leave it, and keep its strings out of known.json.
+What round 1 taught (now in the engine, nothing to do by hand): plain-text calculations in a Dari line are isolated
+by js/buch-prs.js; thousands are U+00A0 (also what the widgets write); `os5-sw` tables that are no place-value table get
+`dir="rtl"`. Rules that take a formula apart (units out of TeX) run before the rules of later modules: when you write a
+rule, test it on a page that also loads the other modules (geometrie, gy5 …), and give a phrase as a fallback.
