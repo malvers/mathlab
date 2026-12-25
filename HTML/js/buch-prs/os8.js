@@ -13,11 +13,11 @@ window.BuchPRS && BuchPRS.add('os8', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-7 mathe8-prs:
         // the helpers of the module (outside every widget; check.mjs os8/*): the materials of zylinderos8 (RHO; Stahl = فولاد),
-        // the three examples of tarifos8 (TARIFE: Handy = موبایل, Strom = برق, Carsharing = موتر کرایی; kWh = کیلووات ساعت)
+        // the three examples of tarifos8 (TARIFE: Handy = موبایل, Strom = برق, Carsharing = موتر اشتراکی; kWh = کیلووات ساعت)
         // and of zaehlenos8 (ZAEHL: Zahlenschloss = قفل رمزدار, Ring = حلقه, Menü = مینوی غذا, Outfit = دست لباس, Hose = پتلون, Schuhe = بوت)
         'Holz': 'چوب', 'Aluminium': 'المونیم', 'Stahl': 'فولاد',
         'Handy': 'موبایل', 'Minuten': 'دقیقه', '€ pro Minute': 'یورو فی دقیقه', 'Strom': 'برق', 'kWh im Jahr': 'کیلووات ساعت در سال',
-        '€ pro kWh': 'یورو فی کیلووات ساعت', 'Carsharing': 'موتر کرایی', 'Kilometer': 'کیلومتر', '€ pro km': 'یورو فی کیلومتر',
+        '€ pro kWh': 'یورو فی کیلووات ساعت', 'Carsharing': 'موتر اشتراکی', 'Kilometer': 'کیلومتر', '€ pro km': 'یورو فی کیلومتر',
         'Zahlenschloss': 'قفل رمزدار', '1. Ring': 'حلقهٔ 1', '2. Ring': 'حلقهٔ 2', '3. Ring': 'حلقهٔ 3', 'Kombinationen': 'ترکیب',
         'Menü': 'مینوی غذا', 'Vorspeise': 'پیش‌غذا', 'Hauptgericht': 'غذای اصلی', 'Nachtisch': 'دسر', 'Menüs': 'مینو',
         'Outfit': 'دست لباس', 'T-Shirt': 'تی‌شرت', 'Hose': 'پتلون', 'Schuhe': 'بوت', 'Outfits': 'دست لباس',
