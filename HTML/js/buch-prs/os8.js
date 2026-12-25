@@ -190,7 +190,7 @@ window.BuchPRS && BuchPRS.add('os8', {
         // stromos8: the new instalment
         [/ Ein passender neuer Abschlag wäre etwa \$([^$]*?)\\,\\text\{€\}\$ im Monat\./g, (m, v) => ' یک پیش‌پرداخت ماهانهٔ مناسب تقریباً $' + v + '$ یورو می‌بود.'],
         // raumos8: the sliders in metres, the unrolled walls, the waste, the packs and tins, the note with the prices
-        [/^Länge \$a\$$/, 'طول $a$'], [/^Breite \$b\$$/, 'عرض $b$'],
+        [/(^|>)Länge \$a\$(?=<|$)/g, '$1طول $$a$$'], [/(^|>)Breite \$b\$(?=<|$)/g, '$1عرض $$b$$'],
         [/Wände abgewickelt: ([\d,]+) m lang, ([\d,]+) m hoch/g, (m, a, b) => 'دیوارها باز شده: طول ' + a + ' متر، ارتفاع ' + b + ' متر'],
         [/(<td>)mit (\d+)[  ]?% Verschnitt(<\/td>)/g, (m, a, n, b) => a + 'با ' + n + '٪ ضایعات' + b],
         // (the cells with packs and tins read right to left, so their arrows turn round: «←», as in every Dari line)
@@ -216,14 +216,17 @@ window.BuchPRS && BuchPRS.add('os8', {
         ...(() => {
             const U = { 'mm': 'ملی‌متر', 'cm': 'سانتی‌متر', 'dm': 'دسی‌متر', 'km': 'کیلومتر', 'm': 'متر', 'kg': 'کیلوگرام', 'g': 'گرام', 'h': 'ساعت', 'min': 'دقیقه', '€': 'یورو', 'kWh': 'کیلووات ساعت' };
             const pw = p => p === '²' || p === '^2' ? ' مربع' : p === '³' || p === '^3' ? ' مکعب' : '';
+            // a left-to-right mark after a Dari word inside a formula: KaTeX's spans are no isolates, so without it the numbers after
+            // the word turn Arabic-numeric and the rest of the formula runs right to left ("لیتر 9,6 ≈ 7 ÷")
+            const LRM = '\u200e';
             return [
-                [/\\tfrac\{\\text\{(g|m|km)\}\}\{\\text\{(cm|min|h)\}(\^3)?\}/g, (m, a, b, p) => '\\tfrac{\\text{' + U[a] + '}}{\\text{' + U[b] + pw(p) + '}}'],
+                [/\\tfrac\{\\text\{(g|m|km)\}\}\{\\text\{(cm|min|h)\}(\^3)?\}/g, (m, a, b, p) => '\\tfrac{\\text{' + U[a] + LRM + '}}{\\text{' + U[b] + pw(p) + LRM + '}}'],
                 // in a table cell the units stay in the formula as \text{…}: the cell then has no Dari outside its formulas and runs left
                 // to right like a line of mathematics ("$A_G = \pi r^2$ $\approx 28{,}27\,\text{سانتی‌متر مربع}$")
-                [/<td>[^<]*<\/td>/g, c => c.replace(/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + '}')
-                    .replace(/\\,\\ell(?![A-Za-z])/g, '\\,\\text{لیتر}')],
+                [/<td>[^<]*<\/td>/g, c => c.replace(/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + LRM + '}')
+                    .replace(/\\,\\ell(?![A-Za-z])/g, '\\,\\text{لیتر' + LRM + '}')],
                 [/\s*\\,\s*\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?\$/g, (m, u, p) => '$ ' + U[u] + pw(p)],
-                [/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + '}'],
+                [/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + LRM + '}'],
                 [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + U[u]],
                 [/(\d) (mm|cm|dm|km|m|kWh|€)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + U[u] + pw(p)],
             ];
