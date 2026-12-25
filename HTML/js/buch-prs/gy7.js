@@ -110,7 +110,7 @@ window.BuchPRS && BuchPRS.add('gy7', {
         'Die drei Ecken liegen fast auf einer Geraden. Zieh eine Ecke weiter weg.': 'سه رأس تقریباً روی یک خط مستقیم قرار دارند. یک رأس را دورتر بکشید.',
         // konstruktion7 (خاکه = Planfigur, as prs-5; the case WSW = ز ض ز as prs-4; the steps are whole list items with the units spelled out)
         'Tangenten von P': 'مماس‌ها از P', 'Dreieck aus c, α, β': 'مثلث از c، α و β', 'Tangenten an zwei Kreise': 'مماس‌های دو دایره',
-        'Konstruktion': 'ترسیم', '◀ Zurück': '◀ برگشت', 'Weiter ▶': 'بعدی ▶', 'Winkel $\\alpha$': 'زاویهٔ $\\alpha$', 'Winkel $\\beta$': 'زاویهٔ $\\beta$',
+        'Konstruktion': 'ترسیم', '◀ Zurück': '◀ برگشت', 'Weiter ▶': 'بعدی ▶', 'c = 6 cm': 'c = 6 سانتی‌متر', 'Winkel $\\alpha$': 'زاویهٔ $\\alpha$', 'Winkel $\\beta$': 'زاویهٔ $\\beta$',
         'Konstruktion der Tangenten von einem Punkt an einen Kreis': 'ترسیم مماس‌ها از یک نقطه بر یک دایره',
         'Konstruktion eines Dreiecks aus einer Seite und zwei Winkeln': 'ترسیم یک مثلث از یک ضلع و دو زاویه',
         'Konstruktion der gemeinsamen Tangenten an zwei Kreise': 'ترسیم مماس‌های مشترک دو دایره',
