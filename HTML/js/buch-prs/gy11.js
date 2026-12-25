@@ -54,12 +54,12 @@ window.BuchPRS && BuchPRS.add('gy11', {
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-13 mathegy11-prs:
-        // matrixprodukt (lb2): the type (2,3) becomes 2 × 3; columns and rows
+        // matrixprodukt (lb2): the type (2,3) becomes 2 × 3 (between two types a plain dot \mathbin{\cdotp}: \cdot is drawn as × on Dari pages); columns and rows
         [/<p style="margin:0">\$([AB])\$ hat den Typ \$\((\d),(\d)\)\$, \$([AB])\$ den Typ \$\((\d),(\d)\)\$\. [AB] hat (\d) Spalten, [AB] aber (\d) Zeilen: Die Matrizen sind in dieser Reihenfolge nicht verkettet, das Produkt gibt es nicht\.<\/p>/g,
             (m, p, a, b, q, c, d, sp, ze) => '<p style="margin:0">$' + p + '$ از نوع $' + a + ' \\times ' + b + '$ و $' + q + '$ از نوع $' + c + ' \\times ' + d + '$ است. $' + p + '$ ' +
                 sp + ' ستون دارد، اما $' + q + '$ ' + ze + ' سطر: ماتریس‌ها به این ترتیب ضرب شده نمی‌توانند و حاصل ضرب وجود ندارد.</p>'],
         [/<p style="margin:0 0 6px">Typen: \$\((\d),(\d)\) \\cdot \((\d),(\d)\) = \((\d),(\d)\)\$ · Klick auf ein Feld des Ergebnisses\.<\/p>/g,
-            (m, a, b, c, d, e, f) => '<p style="margin:0 0 6px">نوع‌ها: $(' + a + ' \\times ' + b + ') \\cdot (' + c + ' \\times ' + d + ') = ' + e + ' \\times ' + f + '$ · روی یک خانهٔ نتیجه کلیک کنید.</p>'],
+            (m, a, b, c, d, e, f) => '<p style="margin:0 0 6px">نوع‌ها: $(' + a + ' \\times ' + b + ') \\mathbin{\\cdotp} (' + c + ' \\times ' + d + ') = ' + e + ' \\times ' + f + '$ · روی یک خانهٔ نتیجه کلیک کنید.</p>'],
         [/<p style="margin:0">Zeile (\d) von \$([AB])\$ mal Spalte (\d) von \$([AB])\$: /g,
             (m, i, p, j, q) => '<p style="margin:0">سطر ' + i + ' ماتریس $' + p + '$ ضرب ستون ' + j + ' ماتریس $' + q + '$: '],
         [/\$ hat den Typ \$\((\d),(\d)\)\$, ist also etwas ganz anderes\./g, (m, a, b) => '$ از نوع $' + a + ' \\times ' + b + '$ است، پس چیز کاملاً دیگری است.'],
