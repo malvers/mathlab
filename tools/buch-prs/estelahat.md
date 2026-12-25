@@ -367,6 +367,21 @@ Book prs-2 (GY 5, 25.12.2026). The structure terms of the commission are used as
 
 ### prs-3 mathe6-prs (Oberschule 6)
 
+Decided 25.12.2026 (prs-3). Structure terms, numbers and the OS 5 terms as in prs-1; (low) = my choice, no Afghan source.
+
+- **Fractional numbers, sets:** اعداد کسری (gebrochene Zahlen) · **ست**، عنصر، **ست فرعی** (Teilmenge, IS7 grade 7 «ست»; Iranian زیرمجموعه avoided), قوس‌های متوسط { } · دیاگرام ست‌ها (Mengendiagramm, low) · توسیع / اختصار, **کاملاً اختصار شده** (vollständig gekürzt), عدد مخلوط (as prs-2), بزرگترین قاسم مشترک · decimals: **محدود / متوالی** (endlich / periodisch, TG6 «کسر اعشاری متوالی»), **دوره** and **خط دوره** (Periode, Periodenstrich, low) · هم‌مخرج کردن، مخرج مشترک، کوچکترین مخرج مشترک، **مخرج مشترک اصلی** (Hauptnenner, low) · رقم‌های بعد از علامهٔ اعشاری (Nachkommastellen) · **معکوس** (Kehrwert).
+- **Laws, mean, equations:** خاصیت تبدیلی / اتحادی / توزیعی ضرب بالای جمع; order «قوس ← طاقت ← ضرب و تقسیم ← جمع و تفریق» (arrows ← in Dari text) · آسان‌سازی محاسبه (Rechenvorteil, low) · **اوسط حسابی / اوسط** · عملیهٔ معکوس · **معادلهٔ تناسب** (Verhältnisgleichung, low) · نامساوات · سؤال عبارتی.
+- **Relations (Zuordnungen):** **رابطه** (Zuordnung; تناظر is taken by symmetry), «نسبت دادن» (zuordnen), **یک‌قیمته / یک به یک / چندقیمته** (eindeutig / eineindeutig / mehrdeutig, low), ست مبدأ / ست مقصد, نمایش با تیرها, جدول قیمت‌ها (Wertetabelle), گراف; "A → B" in Dari text written «A ← B» (right to left), in TeX `\to` stays.
+- **Proportionality:** **متناسب مستقیم / متناسب معکوس**, خارج قسمت برابر / حاصل ضرب برابر (quotienten- / produktgleich), مبدأ · **قاعدهٔ سه‌گانه** for Dreisatz (low; the German word explained once: «به آلمانی Dreisatz، یعنی سه جمله») · نسبت 2 : 3 and مقیاس 1 : 25 000 keep «:»; every division ÷ / `\div`.
+- **Angles, triangles:** زاویه‌های **مجاوره / متقابل به رأس / متناظر / متبادله** (as prs-2), قضیهٔ مجموع زاویه‌های داخلی, حاده‌الزاویه / قایم‌الزاویه / منفرجه‌الزاویه, مختلف الاضلاع / متساوی الساقین / متساوی الاضلاع, زاویهٔ قاعده, ساق, **قضیه‌های انطباق** with the Dari letters **ض ض ض، ض ز ض، ز ض ز، ض ض ز، ز ز ز** (spaced: with ZWNJ Vazirmatn still joins them; German sss … named once), **نامساوات مثلث**, شکل طرح (Planfigur, low), ثبوت (proof), اقلیدس / «اصول».
+- **Area:** قاعده / ارتفاع (g, h), **شبه معین** (Drachenviereck, TG6 TOC, low as the glossary says), معین, ذوزنقه, محیط, **تجزیه / تکمیل** (Zerlegen / Ergänzen, low), آر، هکتار (jerib = 2000 m² named once).
+- **Solids:** رأس / ضلع / سطح (as TG5), کثیرالسطوح (low), منشور قایم، منشور مثلثی، هرم، استوانه، مخروط، کره, قاعده / سطح جانبی (Mantel) / سطح بالایی, **تصویر مایل** (Schrägbild – the word of the gy5 widget quader5; «شکل فضایی» named once), نمای بالا / پیش‌رو / پهلو, شکل باز شده, مساحت تمام سطوح, مکعب واحد, پولیومینو / هگزومینو.
+- **Everyday maths, chance:** راه‌های حل مسئله, منظم امتحان کردن, از آخر به اول کار کردن, به چیزهای معلوم برگرداندن · **تجربهٔ تصادفی**، نتیجه، جدول خط‌شماری، **فریکونسی مطلق / نسبی** (Afghan statistics loan word; Iranian فراوانی avoided; medium), گراف ستونی, احتمال / چانس, عادلانه (fair), سکه: **شیر / خط** (Kopf / Zahl), چرخ بخت, پونز, تقلبی (gezinkt) · **اگر – پس**, **هر قدر – به همان اندازه** (je – desto), عکس (Umkehrung), مثال مخالف, شرط / نتیجه.
+- **Games (os6 widgets):** تنگرام، توته (piece), مکعب سوما, برج هانوی، **حلقه** (disc), میله (peg), حرکت (move), پازل لغزنده، مهره (tile), خانهٔ خالی, بازی نیم، **چوب گوگرد** (match, Afghan; Iranian کبریت), کمپیوتر, دانهٔ تاس، **خال** (pip), مجموع خال‌ها, پرتاب.
+- **Everyday words:** کتابچه، تکسی، کرایهٔ اساسی، کچالو، مسکه، تخم، آرد، ماست، آب میوه، شیریخ، کلچه، نل آب، مستری، پرزه، لاری، گز تکه (Elle), گروشن, کرد سبزی، برنده (terrace), کتاره، کلکین، دروازه، ورق جست، بند خاکی، چمن، قوطی کنسرو، قطی بوت، خیمه، بادبان، نمبر پلیت، نمبر بوت، الماری، طویله، موتر آب‌پاش. School subjects «ریاضی، ورزش، رسامی، دری». Names: زهرا، مریم، سمیرا، نرگس، پروانه، احمد، علی، فرید، یوسف.
+- **Notation helper of this book:** a task-part list that is only formulas («a) $…$ &nbsp; b) $…$») is wrapped in `<bdi dir="ltr">` – otherwise the last KaTeX isolate after «e)» jumps to the far left of the right-to-left line (seen in lb1-1). Lists with Dari words stay as they are.
+
+
 ### prs-4 mathegy6-prs (Gymnasium 6)
 
 ### prs-5 mathe7-prs (Oberschule 7)
