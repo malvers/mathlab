@@ -34,7 +34,8 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // trigo (Sinus, Kosinus, Tangens = ساین، کوساین، تانجانت; Gegenkathete / Ankathete = ضلع مقابل / ضلع مجاور - the Afghan grade 9 book)
         'Sinus': 'ساین', 'Kosinus': 'کوساین', 'Tangens': 'تانجانت', 'Verhältnis': 'نسبت',
         'Winkel $\\alpha$': 'زاویهٔ $\\alpha$', 'Hypotenuse $c$': 'وتر $c$',
-        'Gegenkathete a': 'ضلع مقابل a', 'Ankathete b': 'ضلع مجاور b', 'Hypotenuse c': 'وتر c',
+        // SVG text runs left to right: the letter first, so that a Dari reader meets the word first («ضلع مقابل a» from the right)
+        'Gegenkathete a': 'a ضلع مقابل', 'Ankathete b': 'b ضلع مجاور', 'Hypotenuse c': 'c وتر',
         'Rechtwinkliges Dreieck mit Winkel alpha': 'مثلث قایم‌الزاویه با زاویهٔ آلفا',
         'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
             '$c$ را تغییر دهید: مثلث بزرگ‌تر یا کوچک‌تر می‌شود، اما سه نسبت همان می‌مانند. آن‌ها فقط به زاویه وابسته اند.',
