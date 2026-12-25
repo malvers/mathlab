@@ -116,7 +116,7 @@ window.BuchPRS && BuchPRS.add('os9', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-9 mathe9-prs:
         // steigungos9: the sentence under the picture and the label of the triangle (before the units below)
-        [/\$(\d+)\\,\\%\$ Steigung: auf 100 m waagerecht (\d+) m höher, also /, (m, p, h) => '$' + p + '\\,\\%$ میلان: در 100 متر فاصلهٔ افقی ' + h + ' متر بالاتر، پس '],
+        [/\$(\d+)\\,\\%\$ Steigung: auf 100 m waagerecht (\d+) m höher, also /, (m, p, h) => 'میلان $' + p + '\\,\\%$: در 100 متر فاصلهٔ افقی ' + h + ' متر بالاتر، پس '],
         [/^Steigungsdreieck einer Straße mit (\d+) Prozent Steigung$/, (m, p) => 'مثلث میلان یک سرک با میلان ' + p + '٪'],
         // dachos9
         [/^Querschnitt eines Satteldachs mit Neigung (\d+) Grad$/, (m, n) => 'مقطع یک بام دوطرفه با میلان ' + n + ' درجه'],
