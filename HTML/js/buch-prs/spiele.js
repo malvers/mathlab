@@ -13,15 +13,24 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-3 mathe6-prs:
         // (end prs-3)
+
+        // book prs-8 mathegy8-prs:
+        // (end prs-8)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-3 mathe6-prs:
         // (end prs-3)
+
+        // book prs-8 mathegy8-prs:
+        // (end prs-8)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-3 mathe6-prs:
         // (end prs-3)
+
+        // book prs-8 mathegy8-prs:
+        // (end prs-8)
     ]
 });

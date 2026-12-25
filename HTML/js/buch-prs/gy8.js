@@ -24,6 +24,9 @@ window.BuchPRS && BuchPRS.add('gy8', {
         // termbaum8 (Term = افاده, Teilterm = جزء افاده, Knoten = گره, Rechenbaum = درخت محاسبه; the sentences with the term in them are rules below)
         'Term': 'افاده', 'Wert für $x$': 'قیمت $x$',
         // (end prs-5)
+
+        // book prs-8 mathegy8-prs:
+        // (end prs-8)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -42,6 +45,9 @@ window.BuchPRS && BuchPRS.add('gy8', {
         ['Gerechnet wird von unten nach oben.', 'محاسبه از پایین به بالا انجام می‌شود.'],
         ['Tipp auf einen Knoten: Dann leuchtet sein Teilterm auf.', 'روی یک گره بزنید: آن وقت جزء افادهٔ آن روشن می‌شود.'],
         // (end prs-5)
+
+        // book prs-8 mathegy8-prs:
+        // (end prs-8)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -78,5 +84,8 @@ window.BuchPRS && BuchPRS.add('gy8', {
             ];
         })(),
         // (end prs-5)
+
+        // book prs-8 mathegy8-prs:
+        // (end prs-8)
     ]
 });

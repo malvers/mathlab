@@ -18,6 +18,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
         'mit Zinseszins &nbsp;': 'با ربح مرکب &nbsp;', 'einfache Verzinsung (die Zinsen werden nicht mitverzinst)': 'ربح ساده (بالای ربح، ربح داده نمی‌شود)',
         'doppeltes Startkapital': 'دو برابر سرمایهٔ اولیه',
         // (end prs-5)
+
+        // book prs-7 mathe8-prs:
+        // (end prs-7)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -25,6 +28,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
         // zins
         ['Zinseszins: $', 'ربح مرکب: $'], ['Einfache Verzinsung: $', 'ربح ساده: $'],
         // (end prs-5)
+
+        // book prs-7 mathe8-prs:
+        // (end prs-7)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -36,5 +42,8 @@ window.BuchPRS && BuchPRS.add('finanz', {
             (m, a, b) => 'دو برابر شدن بعد از $n = \\dfrac{\\ln 2}{\\ln q} \\approx ' + a + '$ سال (قاعدهٔ سرانگشتی $72 : p \\approx ' + b + '$)'],
         [/\$ €(?=<\/p>| ·)/g, '$$ یورو'],
         // (end prs-5)
+
+        // book prs-7 mathe8-prs:
+        // (end prs-7)
     ]
 });

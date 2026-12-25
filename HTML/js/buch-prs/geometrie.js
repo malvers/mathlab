@@ -17,6 +17,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // book prs-2 mathegy5-prs:
         // (no widget of js/buch-geometrie.js on the pages of grade 5 - GY 5 and OS 5 load the module, but its widgets start in grade 8)
         // (end prs-2)
+
+        // book prs-9 mathe9-prs:
+        // (end prs-9)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -25,6 +28,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
 
         // book prs-2 mathegy5-prs:
         // (end prs-2)
+
+        // book prs-9 mathe9-prs:
+        // (end prs-9)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -33,5 +39,8 @@ window.BuchPRS && BuchPRS.add('geometrie', {
 
         // book prs-2 mathegy5-prs:
         // (end prs-2)
+
+        // book prs-9 mathe9-prs:
+        // (end prs-9)
     ]
 });

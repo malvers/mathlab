@@ -150,6 +150,9 @@ window.BuchPRS && BuchPRS.add('gy6', {
         // linien6: ناصف عمودی، ناصف الزاویه، ارتفاع، میانه (the points keep U, I, H, S as the widget draws them)
         'Mittelsenkrechten': 'ناصف‌های عمودی', 'Winkelhalbierende': 'ناصف‌الزاویه‌ها', 'Höhen': 'ارتفاع‌ها', 'Seitenhalbierende': 'میانه‌ها', 'Linien': 'خطوط',
         // (end prs-4)
+
+        // book prs-7 mathe8-prs:
+        // (end prs-7)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -296,6 +299,9 @@ window.BuchPRS && BuchPRS.add('gy6', {
         ['Eine Seitenhalbierende verbindet eine Ecke mit der Mitte der gegenüberliegenden Seite. Ihr Schnittpunkt $S$ ist der Schwerpunkt: Ein Dreieck aus Pappe kann man dort auf einer Nadelspitze balancieren.',
             'میانه یک رأس را به وسط ضلع مقابل آن وصل می‌کند. نقطهٔ تقاطع میانه‌ها، $S$، مرکز ثقل است: یک مثلث از مقوا را می‌توان در آن نقطه روی نوک یک سوزن نگه داشت.'],
         // (end prs-4)
+
+        // book prs-7 mathe8-prs:
+        // (end prs-7)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -405,5 +411,8 @@ window.BuchPRS && BuchPRS.add('gy6', {
             ({ 'Umkreismittelpunkt': 'مرکز دایرهٔ محیطی', 'Inkreismittelpunkt': 'مرکز دایرهٔ محاطی', 'Höhenschnittpunkt': 'نقطهٔ تقاطع ارتفاع‌ها',
                 'Schwerpunkt': 'مرکز ثقل' })[w]],
         // (end prs-4)
+
+        // book prs-7 mathe8-prs:
+        // (end prs-7)
     ]
 });

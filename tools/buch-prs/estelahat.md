@@ -405,3 +405,9 @@ OS 6 and OS 7 show too – the translators of mathe6/mathe7 should use the same 
 ### prs-5 mathe7-prs (Oberschule 7)
 
 ### prs-6 mathegy7-prs (Gymnasium 7)
+
+### prs-7 mathe8-prs (Oberschule 8)
+
+### prs-8 mathegy8-prs (Gymnasium 8)
+
+### prs-9 mathe9-prs (Oberschule 9)

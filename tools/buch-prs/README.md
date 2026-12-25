@@ -94,3 +94,10 @@ What round 1 taught (now in the engine, nothing to do by hand): plain-text calcu
 by js/buch-prs.js; thousands are U+00A0 (also what the widgets write); `os5-sw` tables that are no place-value table get
 `dir="rtl"`. Rules that take a formula apart (units out of TeX) run before the rules of later modules: when you write a
 rule, test it on a page that also loads the other modules (geometrie, gy5 …), and give a phrase as a fallback.
+
+## Round 3 (25.12.2026): GY 7, grade 8, OS 9
+
+prs-6 mathegy7 (from round 2: gy7, gleichungen, daten - for every book of this round), prs-7 mathe8 (os8; its gy6 and
+finanz widgets in new blocks), prs-8 mathegy8 (funktionen, stochastik, lgs, and new blocks in gy8 and spiele), prs-9
+mathe9 (os9, trigonometrie, and a new block in geometrie). One owner per module file and round; earlier blocks are done.
+mathe7-prs (round 2) waits for the gy7/daten/gleichungen words of prs-6.
