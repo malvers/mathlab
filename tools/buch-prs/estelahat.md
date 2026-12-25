@@ -330,3 +330,22 @@ Another Afghan marker: «پوره» = "exactly / completely" («بر ۲ پوره
 ### prs-1 mathe5-prs (Oberschule 5)
 
 ### prs-2 mathegy5-prs (Gymnasium 5)
+
+Book prs-2 (GY 5, 25.12.2026). The structure terms of the commission are used as given (فصل، بخش آموزشی، درس، شروع، کاوش‌ها، تکرار · تعمیق · پیوند، فراتر از درس، مرور، آزمون …). Decisions of this book, where the glossary above left a choice or had no Afghan source:
+
+- **Rounding (low in 2a):** تقریب کردن; «به بالا تقریب» / «به پایین تقریب»; «تقریب به دهها، صدها …»; the rounding place = مرتبه. Iranian گرد کردن avoided.
+- **Place values:** مرتبه (Stelle), طبقه (Dreiergruppe), مرتبهٔ یکها / دهها / صدها, ده‌هزارها, صدهزارها; جدول قیمت مقامی. Column letters of the widget table ی د ص (یکها، دهها، صدها) in every class; decimal table هزار صد ده یک | دهم صدم هزارم with the heads جزء صحیح | جزء اعشاری.
+- **Numbers in words** (stellenwert5 rule): Afghan hundreds «یک صد، دو صد، سه صد، پنج صد» (not دویست، سیصد، پانصد), هژده, ملیون / ملیارد, 10^12 = تریلیون; parts joined with «و». A decimal is read «سه عدد صحیح و چهل و هفت هزارم» (medium; the German digit-by-digit reading is named once in lb2-2).
+- **Fractions:** کسر واقعی / غیر واقعی, **عدد مخلوط** for gemischte Zahl (no clear Afghan noun found; «(عدد صحیح با کسر)» added once), توسیع (erweitern), اختصار (kürzen), مخرج مشترک, کسر واحد (Stammbruch), **کسر ده‌دهی** for Zehnerbruch (German word named once), حصه for Anteil.
+- **Decimals:** علامهٔ اعشاری for the decimal comma; «علامهٔ اعشاری زیر علامهٔ اعشاری» (Komma unter Komma); جابه‌جایی علامهٔ اعشاری.
+- **Average:** اوسط / اوسط حسابی (Mittelwert, Durchschnitt).
+- **Arithmetic:** جزء جمع، مفروق منه، مفروق، جزء ضربی، مقسوم، مقسوم علیه، خارج قسمت، باقیمانده، امتحان (Probe), تخمین (Überschlag), خاصیت تبدیلی / اتحادی / توزیعی, طاقت / قاعده / **طاقت‌نما** (Exponent), «دو به طاقت پنج», ترتیب عملیه‌ها, «ضرب و تقسیم پیش از جمع و تفریق». The Afghan long-division layout is named once in lb1-2 (the widgets and the table keep the German layout).
+- **Divisibility:** قاسم، مضرب، ست قاسم‌ها $T_{12}$ (T from German Teiler, named once), **مجموع ارقام** (Quersumme), قابل تقسیم, عدد اولیه, تجزیه به اعداد اولیه, جزء ضربی اولیه, اعداد اولیهٔ دوگانه (twin primes), غربال اراتوستن. Sets and lists of numbers inside TeX with semicolons $\{1;\ 2;\ 3\}$.
+- **Coordinates:** سیستم مختصات, محور x / y, مبدأ, مختص (one coordinate), points in TeX $P(3;\ 5)$ (the German $P(3 \mid 5)$ named once in lb3-1); plain-text points of the German book turned into TeX.
+- **Angles:** حاده، قایمه، منفرجه، مستقیمه، **منعکسه** (überstumpf, low), **زاویهٔ کامل** (Vollwinkel, low), زاویهٔ صفر; مجاوره، متقابل به رأس، **متناظر** (Stufenwinkel), **متبادله** (Wechselwinkel); ضلع / رأس of an angle; Geodreieck = «گونیای نقاله‌دار (Geodreieck)».
+- **Symmetry:** تناظر محوری / مرکزی, محور تناظر, مرکز تناظر, انعکاس (Spiegelung), انتقال, دوران, تصویر شکل (Bildfigur), «A پرایم», جهت دور (Umlaufsinn), برگشته (umgeklappt). Example 2 of lb3-2 adapted to the Persian digits (۰ and ۱ are point-symmetric, ۷ and ۸ swap), because the font draws every digit Persian.
+- **Area, solids:** مساحت، محیط (letters A, u, V, O of the German book kept), واحدات مساحت, آر، هکتار (jerib = 2000 m² named once), مکعب مستطیل، مکعب; for solids ضلع (Kante), سطح (Fläche), رأس (Ecke) as TG5; نما، نمای بالا / پیش‌رو / پهلو, تصویر مایل, **شکل باز شده** (Netz, low), **مساحت سطوح** (Oberfläche, low), واحدات ظرفیت, هکتولیتر.
+- **Everyday:** زینهٔ واحدات (Einheitentreppe), عدد اندازه (Maßzahl), کمیت, جدول حرکت, سؤال فرمی, بس، موتر، لاری، بایسکل، تشله (marbles)، قیماق (Sahne)، شیریخ (Eis)، کلچه (instead of Waffeln), قالین (Teppich), کتاره (Zaun), چوکات (Rahmen). Money stays یورو.
+- **History of numbers:** سیستم جمعی / سیستم قیمت مقامی, سیستم دوتایی / پنج‌تایی / بیست‌تایی / ده‌دهی, صدف (Maya zero), سکه‌های حساب، تختهٔ خط‌دار، دسته کردن (bündeln). lb W names al-Khwarizmi (Baghdad, about 825) and al-Biruni (Ghazni) where the German book tells where our digits come from.
+- **Names:** مریم، زهرا، فاطمه، نرگس، سمیرا، پروانه، احمد، علی، فرید، یوسف; classes «صنف 5 الف / ب / ج».
+- **Notation helpers of this book:** plain-text calculations of the German book (solutions, MC buttons, Rückblick) are wrapped in `<bdi dir="ltr">` so they stay left to right; units after a formula stand outside the TeX ($A = 4{,}5 \cdot 3 = 13{,}5$ متر مربع); thousands U+202F, four digits without; ÷ in the text and `\div` in TeX, ratios keep «:».
