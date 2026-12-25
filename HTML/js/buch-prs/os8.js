@@ -210,25 +210,26 @@ window.BuchPRS && BuchPRS.add('os8', {
         [/(\d+) Zoll\b/g, '$1 انچ'],
         // reifenos8, raumos8: a division inside the formula of a table cell is ÷ (notation.md): "$700 : 25{,}4$", "\text{m}^2 : 7"
         [/<td>\$[^$]*\$/g, c => c.replace(/ : /g, ' \\div ')],
-        // the units of the os8 widgets, spelled out in Afghan Dari (notation.md): in a fraction they stay in the formula, at its end they
-        // leave it ("$28{,}27$ سانتی‌متر مربع", as the chapter texts), in the middle of a formula they are \text{…}; "3 cm" on the sliders
-        // with a no-break space; never before a digit (an SVG path "1 m5 5" must stay)
+        // the units of the os8 widgets, spelled out in Afghan Dari (notation.md). Scoped to what the os8 widgets write (their table cells,
+        // the electricity result, their sliders and picture labels), so that the units of other modules on the same page (gy7, gy8 …)
+        // reach their own dictionaries unchanged. In a table cell the units stay in the formula as \text{…} with a left-to-right mark:
+        // the cell then runs left to right like a line of mathematics ("$A_G = \pi r^2$ $\approx 28{,}27\,\text{سانتی‌متر مربع}$"); the mark
+        // is a precaution for the numbers after a Dari word (a test showed KaTeX keeping the order without it)
         ...(() => {
             const U = { 'mm': 'ملی‌متر', 'cm': 'سانتی‌متر', 'dm': 'دسی‌متر', 'km': 'کیلومتر', 'm': 'متر', 'kg': 'کیلوگرام', 'g': 'گرام', 'h': 'ساعت', 'min': 'دقیقه', '€': 'یورو', 'kWh': 'کیلووات ساعت' };
             const pw = p => p === '²' || p === '^2' ? ' مربع' : p === '³' || p === '^3' ? ' مکعب' : '';
-            // a left-to-right mark after a Dari word inside a formula: KaTeX's spans are no isolates, so without it the numbers after
-            // the word turn Arabic-numeric and the rest of the formula runs right to left ("لیتر 9,6 ≈ 7 ÷")
             const LRM = '\u200e';
             return [
-                [/\\tfrac\{\\text\{(g|m|km)\}\}\{\\text\{(cm|min|h)\}(\^3)?\}/g, (m, a, b, p) => '\\tfrac{\\text{' + U[a] + LRM + '}}{\\text{' + U[b] + pw(p) + LRM + '}}'],
-                // in a table cell the units stay in the formula as \text{…}: the cell then has no Dari outside its formulas and runs left
-                // to right like a line of mathematics ("$A_G = \pi r^2$ $\approx 28{,}27\,\text{سانتی‌متر مربع}$")
-                [/<td>[^<]*<\/td>/g, c => c.replace(/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + LRM + '}')
+                [/<td>[^<]*<\/td>/g, c => c
+                    .replace(/\\tfrac\{\\text\{(g|m|km)\}\}\{\\text\{(cm|min|h)\}(\^3)?\}/g, (m, a, b, p) => '\\tfrac{\\text{' + U[a] + LRM + '}}{\\text{' + U[b] + pw(p) + LRM + '}}')
+                    .replace(/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + LRM + '}')
                     .replace(/\\,\\ell(?![A-Za-z])/g, '\\,\\text{لیتر' + LRM + '}')],
-                [/\s*\\,\s*\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?\$/g, (m, u, p) => '$ ' + U[u] + pw(p)],
-                [/\\text\{ ?(mm|cm|dm|km|m|kg|g|€)\}(\^[23])?/g, (m, u, p) => '\\text{' + U[u] + pw(p) + LRM + '}'],
-                [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + U[u]],
-                [/(\d) (mm|cm|dm|km|m|kWh|€)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + U[u] + pw(p)],
+                // stromos8: the money of the result leaves the formula ("<b>پرداخت باقی‌مانده</b>: $126{,}00$ یورو")
+                [/(<b>(?:Nachzahlung|Guthaben)<\/b>: \$[^$]*?)\\,\\text\{€\}\$/g, (m, a) => a + '$ یورو'],
+                // the value of a slider ("3 cm", "4,2 m", "2500 kWh", "37 mm") stays on one line: no-break space before the unit
+                [/^([\d,]+) (mm|cm|m|kWh)$/, (m, n, u) => n + '\u00a0' + U[u].replace(/ /g, '\u00a0')],
+                // the labels in the pictures of raumos8 and reifenos8: "a = 4,2 m", "d = 696 mm", "37 mm"
+                [/(<text[^>]*>)([^<]*?\d) (mm|cm|m)(<\/text>)/g, (m, a, t, u, b) => a + t + ' ' + U[u] + b],
             ];
         })(),
         // (end prs-7)
