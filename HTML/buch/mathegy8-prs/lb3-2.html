@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی GY 8 · فصل 3.2 · تابع‌های خطی | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="میل و خارج قسمت تفاضل‌ها، صفرهای تابع، معادله‌های خط مستقیم، رگرسیون خطی. فصل 3.2 کتاب درسی تعاملی ریاضی · Gymnasium 8: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · GYMNASIUM 8</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 3.2 · بخش آموزشی 3</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 3.2 · بخش آموزشی 3 · جنوری · فبروری</p>
+            <h1>تابع‌های خطی</h1>
+            <p class="b-hero-lead">یک تکسی 4 یورو کرایهٔ اساسی و برای هر کیلومتر 2 یورو می‌گیرد. یک شمع در هر ساعت تقریباً 1,6 سانتی‌متر کوتاه‌تر می‌شود. اگر یک کمیت به طور یکنواخت زیاد یا کم شود،
+                گراف آن یک <b>خط مستقیم</b> است. یاد می‌گیرید که <b>میل</b> و <b>عرض از مبدأ</b> خط مستقیم را چطور تعیین می‌کنند، <b>صفرهای تابع</b> و
+                <b>معادله‌های خط مستقیم</b> را چطور پیدا می‌کنند و ماشین حساب چطور یک <b>خط رگرسیون</b> را از میان نقاط اندازه‌گیری می‌گذراند.</p>
+            <div class="b-chips"><span class="b-chip">12 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">CAS</span><span class="b-chip">رگرسیون</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["0.5*x+1","2*x-3","-x+4"]' data-labels='["f","g","h"]' data-lat="[4.5,3.2,-1.5]" data-x="-3,6" data-y="-3,6" data-pts="[[0,1],[0,-3],[0,4]]" data-h="240" data-aria="سه خط مستقیم با میل و عرض از مبدأ مختلف"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li>معادلهٔ $y = mx + n$ و گراف یک <b>تابع خطی</b> را با هم پیوند دهید</li>
+                <li><b>میل</b> را با خارج قسمت تفاضل‌ها حساب کنید و تأثیر $m$ و $n$ را شرح دهید</li>
+                <li><b>صفرهای تابع</b> را به طور گرافیکی و محاسبوی معلوم کنید و <b>معادله‌های خط مستقیم</b> را پیدا کنید، با یک الگوریتم CAS هم</li>
+                <li>یک <b>خط رگرسیون</b> برای قیمت‌های اندازه‌گیری معلوم کنید و آن را با دقت ارزیابی کنید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="7" data-ph="f(3) ="><p class="b-q-text">$f(x) = 2x + 1$. $f(3)$ را حساب کنید.</p><div class="b-sol"><p>$6 + 1$</p></div></div>
+            <div class="b-q" data-ans="2" data-ph="x ="><p class="b-q-text">$3x - 6 = 0$ را حل کنید.</p><div class="b-sol"><p>$3x = 6$</p></div></div>
+            <div class="b-q" data-ans="-1,5" data-ph="x ="><p class="b-q-text">$2x + 3 = 0$ را حل کنید.</p><div class="b-sol"><p>$2x = -3$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="عدد"><p class="b-q-text">$\tfrac{9 - 3}{4 - 2}$ را حساب کنید.</p><div class="b-sol"><p>$\tfrac62$</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">دو تکسی</div>
+            <div class="b-text"><p>تکسی A: 4 یورو کرایهٔ اساسی و 2 یورو برای هر کیلومتر. تکسی B: بدون کرایهٔ اساسی، 2,50 یورو برای هر کیلومتر.</p>
+                <ul><li>مصرف هر دو تکسی را در یک سیستم مختصات رسم کنید. عددها در تصویر چه معنا دارند؟ چه وقت کدام تکسی را می‌گیرید؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">لوحهٔ سربالایی</div>
+            <div class="b-text"><p>روی یک لوحهٔ ترافیکی «12٪» نوشته شده است.</p>
+                <ul><li>این چه معنا دارد؟ در 1 کیلومتر که به طور افقی اندازه شده، چند متر بالا می‌روید؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">شمع</div>
+            <div class="b-text"><p>یک شمع را روشن کنید و هر 10 دقیقه طول آن را اندازه کنید.</p>
+                <ul><li>آیا نقطه‌ها روی یک خط مستقیم قرار دارند؟ شمع چه وقت پوره می‌سوزد؟</li></ul></div>
+            <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار احصائیه</span><span class="b-lab-what">یک خط مستقیم از میان نقاط اندازه‌گیری</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="معادله، گراف و میل" data-toc-k="1" data-toc-short="1 میل">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>معادله، گراف و میل</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>تکسی A برای $x$ کیلومتر $k(x) = 2x + 4$ یورو می‌گیرد. هر کیلومتر 2 یورو بیشتر می‌شود: اگر در گراف 1 واحد به راست بروید، 2 واحد بالا می‌روید.
+                این <b>میل</b> $m = 2$ است. با 0 کیلومتر هم 4 یورو می‌پردازید: در آن جا خط مستقیم محور y را قطع می‌کند، $n = 4$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تابع‌های خطی</div>
+                <div class="b-text">
+                    <p>$f(x) = mx + n$ را <b>تابع خطی</b> می‌گویند، گراف آن یک <b>خط مستقیم</b> است.</p>
+                    <p>$m$ <b>میل</b> است: اگر $1$ واحد به راست بروید، $m$ واحد بالا می‌روید، با $m &lt; 0$ پایین.</p>
+                    <p>بین دو نقطهٔ $P_1(x_1;\ y_1)$ و $P_2(x_2;\ y_2)$ داریم $m = \dfrac{y_2 - y_1}{x_2 - x_1} = \dfrac{\Delta y}{\Delta x}$ (<b>خارج قسمت تفاضل‌ها</b>، مثلث میل).</p>
+                    <p>$n$ <b>عرض از مبدأ</b> است: خط مستقیم از $(0;\ n)$ می‌گذرد.</p>
+                    <p>$m &gt; 0$: صعودی · $m &lt; 0$: نزولی · $m = 0$: افقی. هر قدر قیمت مطلقهٔ $m$ بزرگتر، به همان اندازه خط تندتر.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>فیصد روی لوحه‌ها:</b> سربالایی 12٪ یعنی $m = 0{,}12$: 12 متر ارتفاع در 100 متر افقی، پس 120 متر در 1 کیلومتر.</p>
+            <p class="b-note"><b>متناسب:</b> اگر $n = 0$ باشد، خط مستقیم از مبدأ می‌گذرد. دو برابر کیلومتر، دو برابر قیمت، مانند تکسی B.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · میل از دو نقطه</div>
+        <p class="b-help" style="margin:0 0 12px">دو نقطه را بکشید. مثلث سبز میل، $\Delta x$ و $\Delta y$ را نشان می‌دهد و پایین آن میل، معادله و صفر تابع نوشته شده است.</p>
+        <div data-widget="gerade"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · رسم کردن</div>
+            <div class="b-text"><p>گراف $f(x) = -\tfrac12 x + 3$ را رسم کنید.</p></div>
+            <div class="b-sol"><p>از $(0;\ 3)$ روی محور y شروع کنید. $m = -\tfrac12$: 2 واحد به راست، 1 واحد پایین. این $(2;\ 2)$، $(4;\ 1)$ و $(6;\ 0)$ را می‌دهد.</p>
+                <p><span class="b-res">خط مستقیم از $(0;\ 3)$ و $(6;\ 0)$</span>، نزولی، صفر تابع در 6.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · حساب کردن میل</div>
+            <div class="b-text"><p>یک خط مستقیم از $A(1;\ 2)$ و $B(5;\ 8)$ می‌گذرد. میل آن را حساب کنید.</p></div>
+            <div class="b-sol"><p>$m = \dfrac{8 - 2}{5 - 1} = \dfrac{6}{4} =$ <span class="b-res">$1{,}5$</span></p>
+                <p>در برابر 4 قدم به راست، 6 قدم به بالا است، پس در برابر یک قدم 1,5.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>میل و عرض از مبدأ را بگویید و رسم کنید: <bdi dir="ltr">a) $y = 3x - 2$ &nbsp; b) $y = -2x + 1$ &nbsp; c) $y = \tfrac14 x$ &nbsp; d) $y = 4$</bdi></p></div>
+            <div class="b-sol"><p><bdi dir="ltr">a) $m = 3$, $n = -2$ &nbsp; b) $m = -2$, $n = 1$ &nbsp; c) $m = \tfrac14$, $n = 0$ &nbsp; d) $m = 0$, $n = 4$</bdi></p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>میل خط مستقیمی را حساب کنید که می‌گذرد از <bdi dir="ltr">a) $P(0;\ 1)$, $Q(2;\ 7)$ &nbsp; b) $P(-1;\ 4)$, $Q(3;\ -4)$ &nbsp; c) $P(2;\ 5)$, $Q(6;\ 5)$</bdi></p></div>
+            <div class="b-sol"><p>a) $\tfrac{6}{2} = 3$ &nbsp; b) $\tfrac{-8}{4} = -2$ &nbsp; c) $0$، خط مستقیم افقی است</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای دو تکسی کاوش‌ها معادله‌ها را بنویسید. با چند کیلومتر هر دو یک قیمت دارند؟ برای 5 کیلومتر کدام تکسی را می‌گیرید و برای 12 کیلومتر کدام را؟</p></div>
+            <div class="b-sol"><p>$a(x) = 2x + 4$ و $b(x) = 2{,}5x$. قیمت برابر: $0{,}5x = 4$، یعنی با 8 کیلومتر (20 یورو). برای 5 کیلومتر B ارزان‌تر است (12,50 یورو به جای 14 یورو)، برای 12 کیلومتر A (28 یورو به جای 30 یورو).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>گراف $y = 2x + 1$ چطور تغییر می‌کند، اگر a) $n$ را تا 4 بلند ببرید، b) $m$ را به $-2$ تغییر دهید، c) $m$ را تا $0{,}5$ کوچک کنید؟</p></div>
+            <div class="b-sol"><p>a) به طور موازی 3 واحد به بالا انتقال می‌یابد &nbsp; b) نسبت به محور y منعکس می‌شود و حالا نزولی است &nbsp; c) هموارتر می‌شود، نقطهٔ تقاطع $(0;\ 1)$ می‌ماند</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>یک لوحه سرازیری 8٪ را نشان می‌دهد. یک راه بایسکل 2,5 کیلومتر (به طور افقی اندازه‌شده) سرازیر می‌رود. چند متر ارتفاع از دست می‌رود؟ اگر راه در ارتفاع 420 متر شروع شود، یک تابع برای ارتفاع بنویسید.</p></div>
+            <div class="b-sol"><p>$0{,}08 \cdot 2500\,\text{متر} = 200$ متر. ارتفاع بعد از $x$ متر: $h(x) = 420 - 0{,}08x$. در آخر راه در ارتفاع 220 متر هستید.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="1,5" data-ph="m ="><p class="b-q-text">میل خط مستقیم از $A(1;\ 2)$ و $B(5;\ 8)$؟</p><div class="b-sol"><p>$\tfrac64$</p></div></div>
+        <div class="b-q" data-ans="8" data-ph="کیلومتر"><p class="b-q-text">با چند کیلومتر تکسی A و B یک قیمت دارند؟</p><div class="b-sol"><p>$2x + 4 = 2{,}5x$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="m ="><p class="b-q-text">میل خط مستقیم از $P(-1;\ 4)$ و $Q(3;\ -4)$؟</p><div class="b-sol"><p>$\tfrac{-8}{4}$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="صفرهای تابع و معادله‌های خط مستقیم" data-toc-k="2" data-toc-short="2 معادله‌ها">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">CAS · 4 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>صفرهای تابع و معادله‌های خط مستقیم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>یک شمع 20 سانتی‌متر طول دارد و در هر ساعت 1,6 سانتی‌متر می‌سوزد: $\ell(t) = 20 - 1{,}6t$. چه وقت پوره می‌سوزد؟
+                <b>صفر تابع</b> را جستجو می‌کنیم: $20 - 1{,}6t = 0$، پس $t = 12{,}5$ ساعت. در تصویر این همان نقطه‌ای است که خط مستقیم محور افقی را قطع می‌کند.</p></div></div>
+            <div data-widget="graph" data-fns='["20-1.6*x"]' data-labels='["ℓ"]' data-lat="[3]" data-x="0,14" data-y="0,22" data-pts="[[0,20],[12.5,0]]" data-xl="t به ساعت" data-yl="ℓ به سانتی‌متر" data-h="220" data-aria="طول شمع به طور یکنواخت از 20 سانتی‌متر تا 0 بعد از 12,5 ساعت کم می‌شود"></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · صفر تابع و معادلهٔ خط مستقیم</div>
+                <div class="b-text">
+                    <p><b>صفر تابع:</b> $mx + n = 0$ نتیجه می‌دهد $x_0 = -\dfrac{n}{m}$ (برای $m \neq 0$).</p>
+                    <p><b>نقطه و میل:</b> اگر $P(x_1;\ y_1)$ و $m$ معلوم باشند، $n = y_1 - m \cdot x_1$ است.</p>
+                    <p><b>دو نقطه:</b> اول $m = \dfrac{y_2 - y_1}{x_2 - x_1}$ را حساب کنید، بعد $n$ را مانند بالا.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>امتحان:</b> هر دو نقطه را در معادلهٔ پیداشده قرار دهید. هر دو باید در آن صدق کنند.</p>
+            <p class="b-note"><b>گرافیکی:</b> صفر تابع را می‌توان از روی گراف خواند، اما فقط به طور تقریبی. حساب کردن دقیق‌تر است.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-methode">
+        <div class="b-box-title">روش · یک الگوریتم برای خط مستقیم از دو نقطه</div>
+        <div class="b-text"><p>الگوریتم یک سلسله قدم‌ها است که یک ماشین حساب می‌تواند آن‌ها را اجرا کند. این‌جا با کلمه‌های انگلیسی، مانند خود برنامه‌های CAS:</p></div>
+        <pre class="b-pre"><code>Input: x1, y1, x2, y2
+If x1 = x2:
+    Output "vertical line, no function"
+Else:
+    m := (y2 - y1) / (x2 - x1)
+    n := y1 - m * x1
+    Output "y = m*x + n"</code></pre>
+        <div class="b-text"><p>در CAS این را به شکل یک برنامهٔ کوچک با یک شرط «اگر» (If) می‌نویسید. آن را با نقطه‌هایی امتحان کنید که خط مستقیم آن‌ها را از پیش می‌دانید.</p></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · صفر تابع</div>
+            <div class="b-text"><p>صفر تابع $f(x) = 3x - 4{,}5$ را محاسبه کنید و امتحان کنید.</p></div>
+            <div class="b-sol"><p>$3x - 4{,}5 = 0$، $\;3x = 4{,}5$، <span class="b-res">$x_0 = 1{,}5$</span>. امتحان: $f(1{,}5) = 4{,}5 - 4{,}5 = 0$.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · خط مستقیم از دو نقطه</div>
+            <div class="b-text"><p>یک خط مستقیم از $A(2;\ 1)$ و $B(6;\ 7)$ می‌گذرد. معادلهٔ آن را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$m = \tfrac{7 - 1}{6 - 2} = 1{,}5$ و $n = 1 - 1{,}5 \cdot 2 = -2$، پس <span class="b-res">$y = 1{,}5x - 2$</span>.</p>
+                <p>امتحان با $B$: $1{,}5 \cdot 6 - 2 = 7$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>صفرهای تابع را حساب کنید: <bdi dir="ltr">a) $f(x) = 4x - 8$ &nbsp; b) $g(x) = -3x + 6$ &nbsp; c) $h(x) = \tfrac12 x + 2$ &nbsp; d) $k(x) = 5$</bdi></p></div>
+            <div class="b-sol"><p>a) $2$ &nbsp; b) $2$ &nbsp; c) $-4$ &nbsp; d) ندارد، خط مستقیم افقی است و بالای محور x قرار دارد</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>معادلهٔ خط مستقیم را معلوم کنید: a) با $m = 2$ از $P(1;\ 5)$ &nbsp; b) با $m = -3$ از $P(2;\ -1)$ &nbsp; c) از $A(0;\ 4)$ و $B(2;\ 0)$</p></div>
+            <div class="b-sol"><p>a) $n = 5 - 2 = 3$: $y = 2x + 3$ &nbsp; b) $n = -1 + 6 = 5$: $y = -3x + 5$ &nbsp; c) $m = -2$، $n = 4$: $y = -2x + 4$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بتری یک موبایل ساعت 8 صبح 100٪ و ساعت 11 64٪ را نشان می‌دهد. فرض کنید که به طور یکنواخت خالی می‌شود. یک تابع بنویسید. چه وقت خالی می‌شود؟</p></div>
+            <div class="b-sol"><p>$t$ به ساعت از ساعت 8: $m = \tfrac{64 - 100}{3} = -12$، پس $a(t) = 100 - 12t$. خالی در $t = \tfrac{100}{12} \approx 8{,}3$، یعنی نزدیک ساعت 16:20.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> الگوریتم کادر روش را به شکل یک برنامه برای CAS خود بنویسید. آن را با $A(2;\ 1)$، $B(6;\ 7)$ و با $A(3;\ 1)$، $B(3;\ 5)$ امتحان کنید.</p></div>
+            <div class="b-sol"><p>امتحان اول: $y = 1{,}5x - 2$. امتحان دوم: هر دو نقطه به شکل قایم بالای یک‌دیگر قرار دارند، برنامه «vertical line, no function» (خط قایم، تابع نیست) را نشان می‌دهد.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>آیا نقطه‌های $A(-2;\ -7)$، $B(1;\ -1)$ و $C(4;\ 5)$ روی یک خط مستقیم قرار دارند؟ از دو راه مختلف دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>راه 1: میل از $A$ تا $B$ مساوی $\tfrac63 = 2$ است و از $B$ تا $C$ هم $\tfrac63 = 2$. راه 2: خط مستقیم از $A$ و $B$ مساوی $y = 2x - 3$ است و $C$ در آن صدق می‌کند: $2 \cdot 4 - 3 = 5$. بلی.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="12,5" data-ph="ساعت"><p class="b-q-text">شمع شروع درس بعد از چند ساعت پوره می‌سوزد؟</p><div class="b-sol"><p>$20 \div 1{,}6$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="n ="><p class="b-q-text">عرض از مبدأ خط مستقیم از $A(2;\ 1)$ و $B(6;\ 7)$؟</p><div class="b-sol"><p>$1 - 1{,}5 \cdot 2$</p></div></div>
+        <div class="b-q" data-ans="-4" data-ph="x ="><p class="b-q-text">صفر تابع $h(x) = \tfrac12 x + 2$؟</p><div class="b-sol"><p>$\tfrac12 x = -2$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="رگرسیون خطی" data-toc-k="3" data-toc-short="3 رگرسیون">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">CAS · جدول محاسباتی · 4 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>رگرسیون خطی</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>قیمت‌های اندازه‌گیری واقعی تقریباً هیچ وقت پوره روی یک خط مستقیم قرار ندارند: هیچ وقت کاملاً دقیق اندازه نمی‌کنیم و واقعیت هم کاملاً یکنواخت نیست.
+                با وجود این، اکثراً می‌بینیم که نقطه‌ها <b>تقریباً</b> روی یک خط مستقیم قرار دارند. خطی را که بهتر از همه جور می‌آید، <b>خط رگرسیون</b> می‌نامند.</p></div></div>
+            <div class="b-text"><p>ماشین حساب آن را طوری معلوم می‌کند که فاصله‌های قایم نقطه‌ها از خط مستقیم روی هم رفته تا حد ممکن کوچک شوند. دقیق‌تر: حاصل جمع
+                <b>مربع‌های</b> این فاصله‌ها تا جایی که ممکن است کوچک می‌شود. این روش را روش کمترین مربع‌ها می‌نامند.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · رگرسیون خطی</div>
+                <div class="b-text">
+                    <p>اگر نقاط اندازه‌گیری تقریباً روی یک خط مستقیم قرار داشته باشند، ماشین حساب <b>خط رگرسیون</b> $y = mx + n$ را معلوم می‌کند.</p>
+                    <p>پیش‌بینی‌ها <b>در بین</b> قیمت‌های اندازه‌گیری اکثراً خوب اند و دور <b>بیرون</b> از آن‌ها اکثراً غلط.</p>
+                    <p>یک رابطهٔ «هر قدر بیشتر …، به همان اندازه بیشتر …» هنوز یک <b>علت</b> را ثابت نمی‌کند.</p>
+                </div>
+            </div>
+            <div class="b-box b-methode">
+                <div class="b-box-title">روش · رگرسیون در ماشین حساب</div>
+                <div class="b-text"><p><b>جدول محاسباتی:</b> قیمت‌های اندازه‌گیری در دو ستون، یک گراف نقطه‌ای بسازید، «Add Trendline» و «Display Equation» را انتخاب کنید.
+                    یا با فورمول‌ها: <code>=SLOPE(B2:B8;A2:A8)</code> و <code>=INTERCEPT(B2:B8;A2:A8)</code> (در نسخهٔ آلمانی STEIGUNG و ACHSENABSCHNITT).</p>
+                    <p><b>CAS:</b> قیمت‌ها را در دو لست بنویسید و رگرسیون خطی را انتخاب کنید، نام آن اکثراً <code>LinRegMx</code> است. ماشین حساب $m$ و $n$ را می‌دهد.</p></div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>چرا مربع‌ها؟</b> فاصله‌های بالا و پایین در جمع کردن یک‌دیگر را خنثی می‌کردند. مربع‌ها هیچ وقت منفی نیستند و انحراف‌های بزرگ به‌ویژه زیاد حساب می‌شوند.</p>
+            <p class="b-note"><b>چقدر خوب جور می‌آید؟</b> همیشه به تصویر نگاه کنید. اگر نقطه‌ها روی یک قوس قرار داشته باشند نه روی یک خط مستقیم، مدل خطی جور نمی‌آید.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · یک خط مستقیم از میان نقاط اندازه‌گیری</div>
+        <p class="b-help" style="margin:0 0 12px">سلسلهٔ اندازه‌گیری «شمع» و مدل «خطی» را انتخاب کنید. نقطه‌ها را یکی یکی بکشید و ببینید که خط مستقیم چطور تغییر می‌کند. مدل‌های دیگر را در صنف 9 و 10 یاد می‌گیرید.</p>
+        <div data-widget="regression"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · شمع</div>
+            <div class="b-text"><p>طول‌های اندازه‌شدهٔ یک شمع به سانتی‌متر بعد از 0 تا 6 ساعت: 20؛ 18,4؛ 16,9؛ 15,2؛ 13,8؛ 12,1؛ 10,6. خط رگرسیون را معلوم کنید. نظر به این مدل شمع چه وقت پوره می‌سوزد؟</p></div>
+            <div class="b-sol"><p>ماشین حساب <span class="b-res">$\ell(t) \approx -1{,}57t + 20{,}0$</span> را می‌دهد.</p>
+                <p>صفر تابع: $t \approx \tfrac{20{,}0}{1{,}57} \approx 12{,}7$ ساعت. این پیش‌بینی نسبتاً مطمئن است، زیرا نقطه‌ها بسیار خوب روی خط مستقیم قرار دارند.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · هر قدر بیشتر، به همان اندازه …؟</div>
+            <div class="b-text"><p>در یک شهر در تابستان فروش شیریخ و تعداد حادثه‌های آب‌بازی بالا می‌رود. یک خط رگرسیون خوب جور می‌آید. آیا این یعنی: خوردن شیریخ خطرناک است؟</p></div>
+            <div class="b-sol"><p><span class="b-res">نخیر.</span> هر دو به درجهٔ حرارت وابسته اند: در روزهای گرم شیریخ بیشتر خورده می‌شود و بیشتر آب‌بازی می‌کنند.</p>
+                <p>یک خط مستقیم که خوب جور می‌آید، یک رابطه را نشان می‌دهد، اما علت را نه.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>به یک نیروسنج فنری وزنه‌ها آویزان می‌شود. کتله به گرام: 0؛ 50؛ 100؛ 150؛ 200. طول به سانتی‌متر: 10,0؛ 12,1؛ 13,9؛ 16,0؛ 18,1.
+            نقطه‌ها را رسم کنید، با چشم یک خط مستقیم از میان آن‌ها بکشید و معادلهٔ آن را بنویسید.</p></div>
+            <div class="b-sol"><p>تقریباً $\ell = 0{,}04m + 10$ با $m$ به گرام: فنر برای هر 100 گرام تقریباً 4 سانتی‌متر درازتر می‌شود.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><span class="g-cas">CAS</span> با CAS یا جدول محاسباتی خط رگرسیون تمرین 11 را معلوم کنید. در 120 گرام کدام طول و در 2 کیلوگرام کدام طول را توقع دارید؟ هر دو پیش‌بینی چقدر قابل اعتماد اند؟</p></div>
+            <div class="b-sol"><p>$\ell \approx 0{,}0402m + 10{,}0$. در 120 گرام تقریباً 14,8 سانتی‌متر: در بین قیمت‌های اندازه‌گیری، خوب. در 2 کیلوگرام 90,4 سانتی‌متر به دست می‌آید: دور بیرون، فنر خیلی پیش‌تر کش شده و خراب می‌شد.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>برای قد $h$ (به سانتی‌متر) و نمبر بوت $s$ ده نوجوان خط رگرسیون $s = 0{,}3h - 13$ به دست می‌آید. با قد 170 سانتی‌متر کدام نمبر بوت را توقع دارید؟ این خط دربارهٔ یک نوزاد با قد 50 سانتی‌متر چه می‌گوید؟</p></div>
+            <div class="b-sol"><p>$0{,}3 \cdot 170 - 13 = 38$. برای 50 سانتی‌متر نمبر بوت 2 به دست می‌آید. این بی‌معنا است: 50 سانتی‌متر دور بیرون از قیمت‌های اندازه‌شده است.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>«هر قدر اطفائیه‌چی‌های بیشتری در یک آتش‌سوزی کار کنند، به همان اندازه خسارت بزرگتر است.» نتیجهٔ «اطفائیه‌چی‌ها خسارت می‌زنند» چه اشتباهی دارد؟</p></div>
+            <div class="b-sol"><p>آتش‌سوزی‌های بزرگ باعث نیروهای بیشتر و خسارت بیشتر می‌شوند. بزرگی آتش‌سوزی علت مشترک است.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><span class="g-cas">CAS</span> چند رکورد جهانی دوش 100 متر مردان: 1968 9,95 ثانیه؛ 1983 9,93 ثانیه؛ 1991 9,86 ثانیه؛ 1999 9,79 ثانیه؛ 2008 9,69 ثانیه؛ 2009 9,58 ثانیه.
+            خط رگرسیون را با $x$ = سال معلوم کنید. نظر به این مدل رکورد در کدام سال 0 ثانیه می‌شد؟ از این چه یاد می‌گیرید؟</p></div>
+            <div class="b-sol"><p>تقریباً $y \approx -0{,}00835x + 26{,}43$: در هر ده سال حدود 0,08 ثانیه تیزتر. 0 ثانیه در حدود سال 3167 می‌بود. این بی‌معنا است: یک مدل فقط نزدیک داده‌ها اعتبار دارد.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="12,7" data-tol="0.1" data-ph="ساعت"><p class="b-q-text">نظر به خط رگرسیون، شمع مثال 5 بعد از چند ساعت پوره می‌سوزد؟ با یک رقم بعد از علامهٔ اعشاری.</p><div class="b-sol"><p>$\tfrac{20{,}0}{1{,}57}$</p></div></div>
+        <div class="b-q" data-ans="38" data-ph="نمبر بوت"><p class="b-q-text">نمبر بوت با قد 170 سانتی‌متر در تمرین 13؟</p><div class="b-sol"><p>$51 - 13$</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">آیا می‌توان خط فنر تمرین 12 را برای 2 کیلوگرام به کار برد؟</p><div class="b-mc"><button>بلی</button><button>نخیر</button></div><div class="b-sol"><p>دور بیرون از قیمت‌های اندازه‌گیری.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>با هم جوره کنید: $y = 2x - 1$، $\;y = -x + 2$، $\;y = 0{,}5x$، $\;y = 3$ و شرح‌های «افقی»، «از مبدأ می‌گذرد»، «نزولی»، «با هر قدم به راست 2 واحد بالا می‌رود».</p></div>
+            <div class="b-sol"><p>$2x - 1$: 2 واحد بالا می‌رود · $-x + 2$: نزولی · $0{,}5x$: از مبدأ می‌گذرد · $3$: افقی</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>یک وان به طور یکنواخت خالی می‌شود. بعد از 2 دقیقه هنوز 140 لیتر و بعد از 5 دقیقه هنوز 80 لیتر در آن است. در شروع چقدر در آن بود و چه وقت خالی می‌شود؟</p></div>
+            <div class="b-sol"><p>$m = \tfrac{80 - 140}{3} = -20$ لیتر در دقیقه، $V(t) = 180 - 20t$. در شروع 180 لیتر، خالی بعد از 9 دقیقه.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بررسی کنید که آیا $P(4;\ 9)$ روی خط مستقیم از $A(-1;\ -1)$ و $B(2;\ 5)$ قرار دارد.</p></div>
+            <div class="b-sol"><p>$m = \tfrac63 = 2$، $n = -1 + 2 = 1$، پس $y = 2x + 1$. برای $x = 4$: $y = 9$. بلی، $P$ روی خط مستقیم قرار دارد.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p><b>پیوند با فصل 1.2:</b> برای کدام $x$ها خط $y = 3x - 4$ بالای خط $y = x + 2$ قرار دارد؟ به شکل نامساوات حل کنید و نتیجه را در تصویر تعبیر کنید.</p></div>
+            <div class="b-sol"><p>$3x - 4 &gt; x + 2$ نتیجه می‌دهد $x &gt; 3$. خط‌ها یک‌دیگر را در $S(3;\ 5)$ قطع می‌کنند، در طرف راست آن خط تندتر بالا قرار دارد.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: گاوس و سیارهٔ گمشده" data-toc-k="ف" data-toc-short="گاوس">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">تاریخ</span></div>
+    <h2>گاوس و سیارهٔ گمشده</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>در اول جنوری 1801 ستاره‌شناس <b>جوزپه پیاتزی</b> در پالرمو یک جرم آسمانی نو را کشف کرد: <b>سرس</b>. او فقط چند هفته توانست آن را ببیند،
+                بعد در روشنی آفتاب ناپدید شد. دوباره در کجا پیدا می‌شد؟ از روی آن چند اندازه‌گیری کم و نادقیق هیچ کس نمی‌توانست این را بگوید.</p>
+            <p><b>کارل فریدریش گاوس</b> 24 ساله از براونشوایگ مدار آن را حساب کرد. در 31 دسمبر 1801 ستاره‌شناس فرانتس کساور فون زاخ در گوتا سرس را
+                تقریباً پوره در همان جایی دوباره پیدا کرد که گاوس پیش‌بینی کرده بود، و یک روز بعد هاینریش اولبرس در برمن هم. گاوس یک شبه مشهور شد.</p>
+            <p>یک وسیله از آن زمان امروز در هر ماشین حساب هست: <b>روش کمترین مربع‌ها</b>. آدرین-ماری لژاندر آن را در سال 1805 نشر کرد
+                و گاوس آن را در سال 1809 در کتاب خود دربارهٔ حرکت اجرام آسمانی به تفصیل شرح داد. ماشین حساب شما پوره به همین شکل خط رگرسیون را معلوم می‌کند.
+                ضمناً سرس را امروز در شمار سیاره‌های کوتوله حساب می‌کنند.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منبع:</b> C. F. Gauß: Theoria motus corporum coelestium in sectionibus conicis solem ambientium. Hamburg 1809.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>خط مستقیم</h4><p>$f(x) = mx + n$: $m$ میل، $n$ عرض از مبدأ</p></div>
+        <div><p>تکسی: $k(x) = 2x + 4$</p></div></div>
+    <div class="b-rueck"><div><h4>خارج قسمت تفاضل‌ها</h4><p>$m = \tfrac{\Delta y}{\Delta x} = \tfrac{y_2 - y_1}{x_2 - x_1}$</p></div>
+        <div><p>$A(1;\ 2)$، $B(5;\ 8)$: $m = 1{,}5$</p></div></div>
+    <div class="b-rueck"><div><h4>صفر تابع</h4><p>$mx + n = 0$، $\;x_0 = -\tfrac{n}{m}$</p></div>
+        <div><p>شمع $20 - 1{,}6t$: 12,5 ساعت</p></div></div>
+    <div class="b-rueck"><div><h4>پیدا کردن معادله</h4><p>$m$ از دو نقطه، بعد $n = y_1 - m x_1$</p></div>
+        <div><p>$y = 1{,}5x - 2$</p></div></div>
+    <div class="b-rueck"><div><h4>رگرسیون</h4><p>بهترین خط مستقیم از میان نقاط اندازه‌گیری، نه دور بیرون از داده‌ها</p></div>
+        <div><p>فنر با 2 کیلوگرام: بی‌معنا</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="-0,5" data-ph="m ="><p class="b-q-text">میل $y = -\tfrac12 x + 3$؟</p><div class="b-sol"><p>عدد پیش از $x$.</p></div></div>
+            <div class="b-q" data-ans="6" data-ph="x ="><p class="b-q-text">صفر تابع $y = -\tfrac12 x + 3$؟</p><div class="b-sol"><p>$\tfrac12 x = 3$</p></div></div>
+            <div class="b-q" data-ans="5" data-ph="n ="><p class="b-q-text">عرض از مبدأ خط مستقیم با $m = -3$ از $P(2;\ -1)$؟</p><div class="b-sol"><p>$-1 + 6$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · به کار بردن</div>
+            <div class="b-q" data-ans="9" data-ph="دقیقه"><p class="b-q-text">وان تمرین 17 بعد از چند دقیقه خالی می‌شود؟</p><div class="b-sol"><p>$180 \div 20$</p></div></div>
+            <div class="b-q" data-ans="200" data-ph="متر"><p class="b-q-text">در تمرین 5 چند متر ارتفاع از دست می‌رود؟</p><div class="b-sol"><p>$0{,}08 \cdot 2500$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">از کدام $x$ به بعد $y = 3x - 4$ بالای $y = x + 2$ قرار دارد (تمرین 19)؟</p><div class="b-sol"><p>$2x &gt; 6$</p></div></div>
+        </div>
+    </div>
+    <h3>آزمایش بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="ausgleichsgerade" href="../../ausgleichsgerade.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار احصائیه</span><span class="b-lab-what">خط‌های رگرسیون را خودتان بکشید</span></span></a>
+        <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار میل</span><span class="b-lab-what">نگاه به آینده: میل یک منحنی</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Gymnasium صنف 8 · بخش آموزشی 3 مطابق نصاب تعلیمی ریاضی Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-geometrie.js"></script>
+<script src="../../js/buch-prs/geometrie.js"></script>
+<script src="../../js/buch-gy8.js"></script>
+<script src="../../js/buch-prs/gy8.js"></script>
+</body>
+</html>
