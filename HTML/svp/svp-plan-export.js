@@ -1,5 +1,7 @@
 // Stoffverteilungsplan renderer, part "export": the export view of the plan.
 // Loaded by svp-plan.js, run by svp-plan-run.js - how the parts talk to each other: see svp-plan.js.
+// the export's Raleway comes from the site's own fonts/ folder beside svp/: the address of this file, read while it runs
+const svpPlanFontBase = document.currentScript ? document.currentScript.src : location.href;
 window.svpPlanParts.push(function (P) {
     // functions the other parts call
     Object.assign(P, {
@@ -14,7 +16,7 @@ window.svpPlanParts.push(function (P) {
     (function loadRaleway() {
         const l = document.createElement('link');
         l.rel = 'stylesheet';
-        l.href = 'https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap';
+        l.href = new URL('../fonts/raleway.css', svpPlanFontBase).href;   // from the site itself, not from Google
         document.head.appendChild(l);
     })();
 

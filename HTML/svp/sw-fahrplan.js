@@ -15,7 +15,7 @@
 const CACHE = 'fahrplan-2026-09-24';
 /* Fonts and KaTeX come from outside; they never change under a version, so the store answers them
    first and the network is only asked once. */
-const CDN = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net'];
+const CDN = ['https://cdn.jsdelivr.net'];   // the fonts come from the site itself (fonts/), not from Google
 
 self.addEventListener('install', () => self.skipWaiting());
 

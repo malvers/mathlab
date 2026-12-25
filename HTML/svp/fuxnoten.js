@@ -36,7 +36,7 @@
         var f = document.createElement('link');
         f.id = ID + '-font';
         f.rel = 'stylesheet';
-        f.href = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap';
+        f.href = ORIGIN + '/fonts/orbitron.css';   /* Orbitron from Mission Control's own site, not from Google */
         document.head.appendChild(f);
     }
     var css = document.getElementById(ID + '-css') || document.createElement('style');

@@ -59,9 +59,15 @@ for _sub in ('', 'anim/'):
         if _f.endswith('.svg') or (not _sub and _f in ('LICENSE', 'README.md')):
             FILES['img/meteocons/' + _sub + _f] = 'img/meteocons/' + _sub + _f
 
+# the page's fonts from the site itself (HTML/fonts/, no request to Google since 25.12.2026): each family's CSS,
+# its woff2 files and licence, in fonts/ beside the page - the page's "../fonts/" becomes "fonts/" (REWRITE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts'))
+from fontfiles import font_files  # noqa: E402
+FILES.update(font_files(ROOT, ['orbitron', 'raleway']))
+
 # the page sits one level deeper in forloop (HTML/kalender/) than in the mirror (its root)
 REWRITE = {
-    'index.html': [('../svp/', 'svp/'), ('../js/', 'js/')],
+    'index.html': [('../svp/', 'svp/'), ('../js/', 'js/'), ('../fonts/', 'fonts/')],
 }
 
 README = """# Kalender

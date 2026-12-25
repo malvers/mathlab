@@ -198,7 +198,10 @@ function stop() {
 function dress(w) {
   const d = w.document;
   d.title = 'Tafel';
-  document.querySelectorAll('link[href*="fonts.googleapis"]').forEach(l => d.head.appendChild(l.cloneNode()));
+  // the deck's fonts (fonts/*.css of the site), by their full address - the window has none of its own
+  document.querySelectorAll('link[rel="stylesheet"][href*="fonts/"]').forEach(l => {
+    const n = d.createElement('link'); n.rel = 'stylesheet'; n.href = l.href; d.head.appendChild(n);
+  });
   const st = d.createElement('style');
   st.textContent = 'html,body{margin:0;height:100%;background:#000;overflow:hidden}'
     + 'video{display:block;width:100%;height:100%;object-fit:contain}'

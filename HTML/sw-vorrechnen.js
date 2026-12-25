@@ -11,7 +11,7 @@
 // only answers when there is no network.
 const CACHE = 'vorrechnen-2026-09-25';
 /* Fonts and KaTeX from outside never change under a version: the store answers them first. */
-const CDN = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net'];
+const CDN = ['https://cdn.jsdelivr.net'];   // the fonts come from the site itself (fonts/), not from Google
 
 self.addEventListener('install', () => self.skipWaiting());
 

@@ -43,10 +43,16 @@ FILES = {
     'grateful/icons/app-512-maskable.png': 'icons/app-512-maskable.png',
 }
 
+# the page's fonts from the site itself (HTML/fonts/, no request to Google since 25.12.2026): each family's CSS,
+# its woff2 files and licence, in fonts/ beside the page - the page's "../fonts/" becomes "fonts/" (REWRITE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts'))
+from fontfiles import font_files  # noqa: E402
+FILES.update(font_files(ROOT, ['orbitron', 'raleway']))
+
 # the page sits one level deeper in forloop (HTML/grateful/) than in the mirror (its root)
 REWRITE = {
-    'index.html': [('../svp/', 'svp/'), ('../js/', 'js/')],
-    'wolke.html': [('../svp/', 'svp/')],
+    'index.html': [('../svp/', 'svp/'), ('../js/', 'js/'), ('../fonts/', 'fonts/')],
+    'wolke.html': [('../svp/', 'svp/'), ('../fonts/', 'fonts/')],
 }
 
 README = """# I'm grateful for
