@@ -143,6 +143,9 @@ window.BuchPRS && BuchPRS.add('analysis', {
         // the value of the slider ("2,5 cm") and the labels of the sketch ("r = 3 cm, h = 35,37 cm", "44 m", "x = 8 m")
         [/^(\d+(?:,\d+)?) (cm|m)$/, (m, n, u) => n + ' ' + (u === 'cm' ? 'سانتی‌متر' : 'متر')],
         [/>r = (\d+(?:,\d+)?) cm, h = (\d+(?:,\d+)?) cm</g, '>r = $1 سانتی‌متر، h = $2 سانتی‌متر<'], [/>(x = )?(\d+(?:,\d+)?) m</g, '>$1$2 متر<'],
+        // the spelled-out units are longer than "cm" / "m": the three sketches get more room on the right (and the tin on both sides)
+        [/(<svg viewBox="0 0 )(\d+)( \d+" role="img" aria-label="(?:Karton mit ausgeschnittenen Ecken|Gehege an einer Mauer)">)/, (m, a, w, b) => a + (+w + 60) + b],
+        [/<svg viewBox="0 0 260 (\d+(?:\.\d+)?)" role="img" aria-label="Zylindrische Dose">/, '<svg viewBox="-50 0 360 $1" role="img" aria-label="Zylindrische Dose">'],
         // (end prs-13)
     ]
 });
