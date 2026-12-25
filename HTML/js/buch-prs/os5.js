@@ -214,7 +214,9 @@ window.BuchPRS && BuchPRS.add('os5', {
                 [/, denn (\d+) [·×] (\d) = (\d+)\. /g, '، زیرا $1 × $2 = $3. '],
                 [/Es bleibt (\d+)\./g, 'باقیمانده $1 است.'], [/Es bleibt nichts übrig\./g, 'باقیمانده‌ای نمی‌ماند.'],
                 [/ Hier kommt das Komma: Setze es auch im Ergebnis\./g, ' این‌جا علامهٔ اعشاری می‌آید: آن را در جواب هم بگذارید.'],
-                [/ Rest (\d+)/g, ' (باقیمانده $1)'],
+                // an isolate (RLI … PDI): the Dari word must not turn the left-to-right row of the written division around
+                [/(<td class="os5-r">)([^<]*?) Rest (\d+)/g, '$1\u200e$2 \u2067(باقیمانده $3)\u2069'],
+                [/ Rest (\d+)/g, ' \u2067(باقیمانده $1)\u2069'],
                 [/Die Division geht nicht auf\. Nach (\d+) Stellen hinter dem Komma wird abgebrochen\./g, (m, n) =>
                     'تقسیم پوره نمی‌شود. بعد از ' + n + ' رقم بعد از علامهٔ اعشاری، محاسبه را متوقف می‌کنیم.'],
                 // vorrangSteps: the errors
