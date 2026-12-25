@@ -228,6 +228,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     // the "Schritte" tab (Doc, 30.11.2026: "eine extra Rubrik oben ... für Schrittzähler"): today big (LiveSteps),
     // the request for a missing permission, and the list of days (StepDays, kept on the phone)
     private View stepsPage, stepsAsk;
+    private View stepsMeanRow;
+    private DigitsView stepsMean;
     private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsKcal, stepsDaysEmpty;
     private Button stepsAskBtn;
     private DigitsView stepsBig;
@@ -5014,16 +5016,31 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(6);
         page.addView(stepsBig, lp);
-        // the distance under it, from the step length of the profile ("≈ 5,3 km"); gone without a height
+        // right under it the mean per day, clearly readable (Doc, 25.12.2026: "den Durchschnitt deutlich besser
+        // sichtbar"): the word and the number in the ink its steps have in the list
+        LinearLayout meanRow = new LinearLayout(this);
+        meanRow.setGravity(Gravity.CENTER);
+        meanRow.addView(text("Tagesdurchschnitt", 17, TEXT, false));
+        stepsMean = new DigitsView(this, orbitron, 28, TEXT);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = dp(10);
+        meanRow.addView(stepsMean, lp);
+        meanRow.setVisibility(View.GONE);
+        stepsMeanRow = meanRow;
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(2);
+        page.addView(meanRow, lp);
+        // the distance, from the step length of the profile, and the walking's kcal (Steps.kcal) in one line:
+        // "≈ 5,3 km · ≈ 261 kcal (Gehen)"; gone without a height
         stepsKm = text("", 16, TEXT, false);
         stepsKm.setGravity(Gravity.CENTER);
-        stepsKm.setMaxLines(1);
+        stepsKm.setMaxLines(2);   // one line, unless the phone's font is set very large
         stepsKm.setVisibility(View.GONE);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(2);
         page.addView(stepsKm, lp);
-        // the walking's kcal under the distance ("≈ 261 kcal (Gehen)", Steps.kcal), or what is missing for them
-        stepsKcal = text("", 16, TEXT, false);
+        // only when the kcal cannot be worked out: what is missing for them
+        stepsKcal = text("", 14, MUTED, false);
         stepsKcal.setGravity(Gravity.CENTER);
         stepsKcal.setMaxLines(2);
         stepsKcal.setVisibility(View.GONE);
@@ -5061,6 +5078,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         String goal = "Ziel " + Steps.number(Steps.GOAL);
         stepsKm.setVisibility(View.GONE);
         stepsKcal.setVisibility(View.GONE);
+        stepsMeanRow.setVisibility(View.GONE);
         boolean look = member();   // Doc's steps from the sync: no Health Connect needed on her phone
         if (!look && !Steps.supported()) {
             stepsBig.setText("–");
@@ -5078,27 +5096,31 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         }
         long n = stepsShown >= 0 && !look ? stepsShown : stepDays.get(LocalDate.now());
         String km = n >= 0 ? Steps.kmText(n, stepLength()) : "";
-        stepsKm.setText(km);
-        stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
-        if (n >= 0) {   // the kcal, or - without a weight or a height - a muted word on what is missing
+        if (n >= 0) {   // the kcal beside the km, or - without a weight or a height - a muted word on what is missing
             double kg = stepKg(LocalDate.now());
             String kcal = Steps.kcalLabelled(n, stepLength(), kg);
-            boolean hint = kcal.isEmpty();
-            stepsKcal.setText(hint ? Steps.kcalHint(stepLength(), kg) : kcal);
-            stepsKcal.setTextColor(hint ? MUTED : TEXT);
-            stepsKcal.setTextSize(TypedValue.COMPLEX_UNIT_SP, hint ? 14 : 16);
-            stepsKcal.setVisibility(stepsKcal.getText().length() == 0 ? View.GONE : View.VISIBLE);
+            if (kcal.isEmpty()) {
+                stepsKcal.setText(Steps.kcalHint(stepLength(), kg));
+                stepsKcal.setVisibility(stepsKcal.getText().length() == 0 ? View.GONE : View.VISIBLE);
+            } else {
+                km = km.isEmpty() ? kcal : km + " · " + kcal;
+            }
         }
+        stepsKm.setText(km);
+        stepsKm.setVisibility(km.isEmpty() ? View.GONE : View.VISIBLE);
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
         // the mean per day of the last seven days, today with them (Doc, 02.12.2026: "Ne, macht er
         // Tagesdurchschnitt"), from the days of the list and only those with steps (Steps.weekMean); none yet: only
-        // the goal. Two lines at most, never cut (stepsLine)
+        // the goal
         long mean = stepDays.weekMean(LocalDate.now());
-        stepsLine.setText(look ? "Docs Schritte · " + (mean < 0 ? goal : "Tagesdurchschnitt " + Steps.number(mean))
-                : stepsProblem != null ? stepsProblem
-                : mean < 0 ? goal : goal + " · Tagesdurchschnitt " + Steps.number(mean));
+        if (mean >= 0) {
+            stepsMean.setText(Steps.number(mean));
+            stepsMean.setTextColor(pal.stepInk(mean));
+            stepsMeanRow.setVisibility(View.VISIBLE);
+        }
+        stepsLine.setText(look ? "Docs Schritte · " + goal : stepsProblem != null ? stepsProblem : goal);
     }
 
     /**
