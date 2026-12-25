@@ -134,6 +134,32 @@ public class YouTubeTest {
         assertEquals("", YouTube.unescape(null));
     }
 
+    // ---------- "Im Hintergrund hören" ----------
+
+    @Test
+    public void handoverGoesToYouTubeMusicFirst() {
+        List<String[]> t = YouTube.handover("AbCdEfGhIjK", "Rea Garvey", "Rivers");
+        assertEquals(3, t.size());
+        assertEquals(YouTube.PKG_MUSIC, t.get(0)[0]);
+        assertEquals("https://music.youtube.com/watch?v=AbCdEfGhIjK", t.get(0)[1]);
+        assertEquals(YouTube.PKG_YOUTUBE, t.get(1)[0]);
+        assertEquals("https://www.youtube.com/watch?v=AbCdEfGhIjK", t.get(1)[1]);
+        assertNull(t.get(2)[0]);                       // last: whatever opens the link
+        assertEquals("https://www.youtube.com/watch?v=AbCdEfGhIjK", t.get(2)[1]);
+    }
+
+    @Test
+    public void handoverWithoutVideoSearchesOnYouTube() {
+        List<String[]> t = YouTube.handover(null, "Nordlicht Kollektiv", "Durch die Nacht & mehr");
+        assertEquals("https://music.youtube.com/search?q=Nordlicht%20Kollektiv%20Durch%20die%20Nacht%20%26%20mehr",
+                t.get(0)[1]);
+        assertEquals("https://www.youtube.com/results?search_query=Nordlicht%20Kollektiv%20Durch%20die%20Nacht%20%26%20mehr",
+                t.get(1)[1]);
+        // a broken id is no video: the search again, never a made-up watch link
+        assertTrue(YouTube.handover("x'); alert(1", "A", "B").get(0)[1].startsWith("https://music.youtube.com/search?q="));
+        for (String[] x : t) assertTrue(Song.safeUrl(x[1]));
+    }
+
     @Test
     public void aListBecomesOneTemporaryPlaylist() {
         assertEquals("https://www.youtube.com/watch_videos?video_ids=AbCdEfGhIjK,aaaaa-aa_aa",

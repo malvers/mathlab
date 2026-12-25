@@ -29,7 +29,8 @@ import java.util.regex.Pattern;
  * internet. The phone keeps its own copy in the app's private files (no backup, survives app updates) and gets it from
  * the Mac's liste-server.py in the same WLAN ({@link Client}: GET /liste.json). A ✕ in the app hides the song at once
  * and waits in {@link Pending} until the Mac has it (POST /api/remove, "Rückgängig" = /api/restore) - the same effect
- * as the ✕ on the Mac page.
+ * as the ✕ on the Mac page. Every song DocMusic recognises comes into the list as well ({@link Hits}: at once on the
+ * phone, POST /api/erkannt to the Mac).
  *
  * The search is the Mac page's forgiving search (Doc is dyslexic), ported 1:1 from build.py's LIST_JS: case and
  * accents do not count, similar sounds are equal (d/t, b/p, g/k, v/w/f, c/k/z, ph/f, ie/i, y/i, double letters), and
@@ -61,8 +62,6 @@ final class Liste {
         // the only state the app changes (main thread)
         boolean removed;
         String removedAt;
-        /** recognised on this phone and not (yet) in the Mac's list: a ✕ stays on the phone, the Mac would not know it */
-        boolean local;
 
         Item(String key, String title, String artist, String note, String firstSeen, String lastSeen, int count,
              List<String> sources, boolean removed, String removedAt, String ytId, String ytTitle, String ytChannel,
@@ -101,23 +100,11 @@ final class Liste {
             Set<String> bad = new LinkedHashSet<>();
             JSONArray b = o.optJSONArray("youtube_bad");
             for (int i = 0; b != null && i < b.length(); i++) bad.add(b.optString(i));
-            Item it = new Item(Song.str(o, "key"), Song.str(o, "title"), Song.str(o, "artist"), Song.str(o, "note"),
+            return new Item(Song.str(o, "key"), Song.str(o, "title"), Song.str(o, "artist"), Song.str(o, "note"),
                     Song.str(o, "first_seen"), Song.str(o, "last_seen"), o.optInt("count", 1), src,
                     o.optBoolean("removed"), Song.str(o, "removed_at"), Song.str(o, "youtube_id"),
                     Song.str(o, "youtube_title"), Song.str(o, "youtube_channel"), o.optBoolean("youtube_manual"),
                     alts, bad);
-            it.local = o.optBoolean("local");
-            return it;
-        }
-
-        /** The same song, recognised {@code more} times again on this phone, last at {@code at}. */
-        Item heardAgain(String at, int more) {
-            List<String> src = new ArrayList<>(sources);
-            if (!src.contains("docmusik")) src.add("docmusik");
-            Item it = new Item(key, title, artist, note, firstSeen, at, count + more, src, removed, removedAt, ytId,
-                    ytTitle, ytChannel, ytManual, ytAlts, ytBad);
-            it.local = local;
-            return it;
         }
 
         JSONObject toJson() throws JSONException {
@@ -134,7 +121,6 @@ final class Liste {
                 o.put("removed", true);
                 o.put("removed_at", removedAt);
             }
-            if (local) o.put("local", true);
             o.put("youtube_id", ytId);
             if (!ytTitle.isEmpty()) o.put("youtube_title", ytTitle);
             if (!ytChannel.isEmpty()) o.put("youtube_channel", ytChannel);
@@ -342,81 +328,134 @@ final class Liste {
         }
     }
 
-    // ---------- the songs recognised on this phone ----------
+    // ---------- recognised songs: every DocMusic hit goes into the list ----------
 
     /**
-     * A list fresh from the Mac takes over the phone's own songs the Mac does not have. When the Mac has got such a
-     * song meanwhile, its entry wins - but a ✕ made on the phone stays and now goes to the Mac as well.
+     * The hits the Mac has not taken yet (POST /api/erkannt), one per recognition, keyed by its time. Doc,
+     * 25.12.2026: "die Titel, die ich erkannt habe, die sollen natürlich auch in meiner Liste auftauchen". The Mac
+     * logs every hit it took and ignores one it already has, so a hit may go out again after a lost answer, and the
+     * whole history can be sent once after the update. Thread-safe like {@link Pending}.
      */
-    static void keepLocal(Data fresh, Data old, Pending p) {
-        Map<String, Item> have = byVideoKey(fresh.songs);
-        for (Item s : old.songs) {
-            if (!s.local) continue;
-            Item mac = have.get(VideoCache.key(s.artist, s.title));
-            if (mac == null) {
-                insert(fresh.songs, s);
-            } else if (s.removed && !mac.removed) {
-                mac.removed = true;
-                mac.removedAt = s.removedAt;
-                p.want(mac.key, true, s.removedAt);
+    static final class Hits {
+        static final class Hit {
+            final long t;
+            final String title, artist, album;
+
+            Hit(long t, String title, String artist, String album) {
+                this.t = t;
+                this.title = title == null ? "" : title.trim();
+                this.artist = artist == null ? "" : artist.trim();
+                this.album = album == null ? "" : album.trim();
+            }
+
+            JSONObject toJson() throws JSONException {
+                return new JSONObject().put("t", t).put("title", title).put("artist", artist).put("album", album);
             }
         }
+
+        private final LinkedHashMap<Long, Hit> hits = new LinkedHashMap<>();
+
+        /** One recognition; a song without title or artist is nothing the list could show. */
+        synchronized void want(Song s) {
+            Hit h = new Hit(s.t, s.title, s.artist, s.album);
+            if (h.t > 0 && !h.title.isEmpty() && !h.artist.isEmpty()) hits.put(h.t, h);
+        }
+
+        /** The Mac took these (by their times). */
+        synchronized void done(Iterable<Long> taken) {
+            for (Long t : taken) hits.remove(t);
+        }
+
+        synchronized List<Hit> all() {
+            return new ArrayList<>(hits.values());
+        }
+
+        synchronized int size() {
+            return hits.size();
+        }
+
+        synchronized String toJson() {
+            JSONArray a = new JSONArray();
+            try {
+                for (Hit h : hits.values()) a.put(h.toJson());
+            } catch (JSONException e) {
+                // strings and numbers only
+            }
+            return a.toString();
+        }
+
+        static Hits parse(String json) {
+            Hits h = new Hits();
+            if (json == null || json.isEmpty()) return h;
+            try {
+                JSONArray a = new JSONArray(json);
+                for (int i = 0; i < a.length(); i++) {
+                    JSONObject o = a.optJSONObject(i);
+                    if (o == null) continue;
+                    h.want(new Song(o.optLong("t"), Song.str(o, "title"), Song.str(o, "artist"), Song.str(o, "album"),
+                            "", "", "", new ArrayList<>()));
+                }
+            } catch (JSONException e) {
+                // a broken queue starts empty rather than crashing the app (the Mac has the history's hits anyway)
+            }
+            return h;
+        }
+    }
+
+    /** "erkannt Fr 25.12.2026" - the note the Mac gives a song DocMusic found first (erkannt.py note_for) */
+    static String hitNote(long ms) {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(ms);
+        String wd = new String[]{"So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"}[c.get(Calendar.DAY_OF_WEEK) - 1];
+        return String.format(Locale.GERMANY, "erkannt %s %02d.%02d.%d", wd, c.get(Calendar.DAY_OF_MONTH),
+                c.get(Calendar.MONTH) + 1, c.get(Calendar.YEAR));
     }
 
     /**
-     * The history's songs go into the list: a new one as the phone's own, a known one moves up when it was recognised
-     * after its last_seen (compared by the minute, as the Mac writes it). A hidden song stays hidden. Running it again
-     * changes nothing. Returns true when the list changed.
+     * The hits the Mac has not taken yet, in the list at once (also without the Mac): a song the list does not have
+     * comes in by its time - newest on top - as the Mac will add it (DocMusic chip, "erkannt …"). A song the list
+     * already has (same key, or loosely the same title and first artist, as erkannt.py) stays as it is; the Mac
+     * counts it. Returns how many came in.
      */
-    static boolean addHistory(Data d, List<Song> history) {
-        Map<String, Item> have = byVideoKey(d.songs);
-        Map<String, List<Song>> byKey = new LinkedHashMap<>();
-        for (Song h : history) {
-            if (h.title.isEmpty() && h.artist.isEmpty()) continue;
-            byKey.computeIfAbsent(VideoCache.key(h.artist, h.title), k -> new ArrayList<>()).add(h);
+    static int addHits(Data d, Hits h) {
+        int n = 0;
+        for (Hits.Hit x : h.all()) {
+            String key = macKey(x.title, x.artist);
+            if (d.byKey(key) != null || byLoose(d.songs, x.title, x.artist) != null) continue;
+            String when = localIso(x.t).substring(0, 16);
+            List<String> src = new ArrayList<>();
+            src.add("docmusik");
+            Item it = new Item(key, x.title, x.artist, hitNote(x.t), when, when, 1, src, false, "", "", "", "", false,
+                    null, null);
+            int at = 0;
+            while (at < d.songs.size() && d.songs.get(at).lastSeen.compareTo(when) > 0) at++;
+            d.songs.add(at, it);
+            n++;
         }
-        boolean changed = false;
-        for (Map.Entry<String, List<Song>> e : byKey.entrySet()) {
-            Item old = have.get(e.getKey());
-            long seen = old == null ? Long.MIN_VALUE : millis(old.lastSeen) / 60000;
-            long first = Long.MAX_VALUE, last = Long.MIN_VALUE;
-            int more = 0;
-            for (Song h : e.getValue()) {
-                if (h.t / 60000 <= seen) continue;
-                more++;
-                first = Math.min(first, h.t);
-                last = Math.max(last, h.t);
-            }
-            if (more == 0) continue;
-            Item now;
-            if (old == null) {
-                Song h = e.getValue().get(0);
-                List<String> src = new ArrayList<>();
-                src.add("docmusik");
-                now = new Item("", h.title, h.artist, "", isoMinute(first), isoMinute(last), more, src, false, "", "", "",
-                        "", false, null, null);
-                now.local = true;
-            } else {
-                d.songs.remove(old);
-                now = old.heardAgain(isoMinute(last), more);
-            }
-            insert(d.songs, now);
-            changed = true;
-        }
-        return changed;
+        return n;
     }
 
-    /** into its place by last_seen; the order of the others (the Mac's, newest first) stays */
-    private static void insert(List<Item> songs, Item s) {
-        long t = millis(s.lastSeen);
-        int i = 0;
-        while (i < songs.size() && millis(songs.get(i).lastSeen) > t) i++;
-        songs.add(i, s);
+    private static Item byLoose(List<Item> songs, String title, String artist) {
+        String t = YouTube.looseTitle(title), a = YouTube.looseArtist(artist);
+        for (Item s : songs) {
+            if (YouTube.looseTitle(s.title).equals(t) && YouTube.looseArtist(s.artist).equals(a)) return s;
+        }
+        return null;
     }
 
-    /** "2026-12-16T18:25", the shape of first_seen / last_seen */
-    private static String isoMinute(long ms) {
-        return localIso(ms).substring(0, 16);
+    /** at most this many hits per POST /api/erkannt (the whole history once after the update: up to 1000) */
+    static final int HITS_PER_POST = 50;
+
+    /** Sends every waiting hit, 50 at a time; the first failure stops the round (the rest waits). */
+    static int flushHits(Client c, Hits h) throws IOException, MacFail {
+        List<Hits.Hit> all = h.all();
+        int n = 0;
+        for (int i = 0; i < all.size(); i += HITS_PER_POST) {
+            List<Long> taken = c.sendHits(all.subList(i, Math.min(all.size(), i + HITS_PER_POST)));
+            h.done(taken);
+            n += taken.size();
+        }
+        return n;
     }
 
     // ---------- the videos the Mac already knows ----------
@@ -644,8 +683,9 @@ final class Liste {
     }
 
     /**
-     * GET /liste.json and POST /api/remove|restore {"key"} on the Mac, plain HTTP inside the WLAN (no Origin header:
-     * the server lets other devices do exactly these three things). Blocking - never on the main thread.
+     * GET /liste.json, POST /api/remove|restore {"key"} and POST /api/erkannt {"hits"} on the Mac, plain HTTP inside
+     * the WLAN (no Origin header: the server lets other devices do exactly these four things). Blocking - never on
+     * the main thread.
      */
     static final class Client {
         static final int CONNECT_MS = 4000, TIMEOUT_MS = 15000;
@@ -669,14 +709,62 @@ final class Liste {
 
         /** One ✕ (remove = true) or undo; returns normally when the Mac has it (or does not know the song). */
         void send(Pending.Op op) throws IOException, MacFail {
-            HttpURLConnection c = open(op.remove ? "/api/remove" : "/api/restore");
+            String body;
             try {
-                byte[] body;
-                try {
-                    body = new JSONObject().put("key", op.key).toString().getBytes(StandardCharsets.UTF_8);
-                } catch (JSONException e) {
-                    throw new MacFail("intern", false);
-                }
+                body = new JSONObject().put("key", op.key).toString();
+            } catch (JSONException e) {
+                throw new MacFail("intern", false);
+            }
+            int st = post(op.remove ? "/api/remove" : "/api/restore", body).status;
+            if (st == 404) throw new MacFail("Den Song kennt der Mac nicht (mehr).", true);
+            if (st != 200) throw new MacFail("Der Mac antwortet mit Fehler " + st + ".", false);
+        }
+
+        /**
+         * Recognised songs for the list (POST /api/erkannt {"hits": [...]}); returns the times the Mac took. A Mac
+         * whose liste-server.py is older than 25.12.2026 does not know the address (403/404): the hits wait.
+         */
+        List<Long> sendHits(List<Hits.Hit> batch) throws IOException, MacFail {
+            String body;
+            try {
+                JSONArray a = new JSONArray();
+                for (Hits.Hit h : batch) a.put(h.toJson());
+                body = new JSONObject().put("hits", a).toString();
+            } catch (JSONException e) {
+                throw new MacFail("intern", false);
+            }
+            Answer got = post("/api/erkannt", body);
+            int st = got.status;
+            if (st == 403 || st == 404) {
+                throw new MacFail("Der Mac nimmt erkannte Songs noch nicht an – dort liste-server.py neu starten.", false);
+            }
+            if (st != 200) throw new MacFail("Der Mac antwortet mit Fehler " + st + ".", false);
+            List<Long> taken = new ArrayList<>();
+            try {
+                JSONArray a = new JSONObject(got.body).getJSONArray("taken");
+                for (int i = 0; i < a.length(); i++) taken.add(a.getLong(i));
+            } catch (JSONException e) {
+                throw new MacFail("Die Antwort vom Mac passt nicht (erkannte Songs).", false);
+            }
+            return taken;
+        }
+
+        /** what the Mac answered to a POST */
+        private static final class Answer {
+            final int status;
+            final String body;
+
+            Answer(int status, String body) {
+                this.status = status;
+                this.body = body;
+            }
+        }
+
+        /** POST a JSON body (no Origin header: the server lets other devices in only without one). */
+        private Answer post(String path, String json) throws IOException {
+            HttpURLConnection c = open(path);
+            try {
+                byte[] body = json.getBytes(StandardCharsets.UTF_8);
                 c.setRequestMethod("POST");
                 c.setDoOutput(true);
                 c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
@@ -685,9 +773,8 @@ final class Liste {
                     out.write(body);
                 }
                 int st = c.getResponseCode();
-                read(st >= 400 ? c.getErrorStream() : c.getInputStream());
-                if (st == 404) throw new MacFail("Den Song kennt der Mac nicht (mehr).", true);
-                if (st != 200) throw new MacFail("Der Mac antwortet mit Fehler " + st + ".", false);
+                String answer = read(st >= 400 ? c.getErrorStream() : c.getInputStream());
+                return new Answer(st, answer);
             } finally {
                 c.disconnect();
             }
@@ -717,11 +804,16 @@ final class Liste {
 
     /**
      * Sends every waiting change, one after another (an undo never overtakes its ✕). A song the Mac does not know is
-     * dropped too; the first failure stops the round (the rest waits). Returns how many the Mac took.
+     * dropped too; the first failure stops the round (the rest waits). Returns how many the Mac took. A change to a
+     * recognised song the Mac has not taken yet ({@code waiting}) waits with it: the Mac would not know the song and
+     * the ✕ would be lost - so {@link #flushHits} goes first.
      */
-    static int flush(Client c, Pending p) throws IOException, MacFail {
+    static int flush(Client c, Pending p, Hits waiting) throws IOException, MacFail {
+        Set<String> unknown = new LinkedHashSet<>();
+        for (Hits.Hit h : waiting.all()) unknown.add(macKey(h.title, h.artist));
         int n = 0;
         for (Pending.Op op : p.all()) {
+            if (unknown.contains(op.key)) continue;
             try {
                 c.send(op);
                 n++;

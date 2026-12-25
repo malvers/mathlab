@@ -337,6 +337,25 @@ public class ListeTest {
                     String ctype = h.get("content-type");
                     if (h.containsKey("origin")) st = 403;
                     else if (req[0].equals("GET") && req[1].equals("/liste.json")) out = ANSWER;
+                    else if (req[0].equals("POST") && req[1].equals("/api/erkannt") && ctype != null
+                            && ctype.startsWith("application/json")) {
+                        try {
+                            org.json.JSONArray in2 = new JSONObject(new String(body, StandardCharsets.UTF_8)).getJSONArray("hits");
+                            org.json.JSONArray taken = new org.json.JSONArray();
+                            for (int i = 0; i < in2.length(); i++) {
+                                JSONObject o = in2.getJSONObject(i);
+                                if (o.getString("title").equals("alt")) st = 403;   // a server older than 25.12.
+                                taken.put(o.getLong("t"));
+                                synchronized (calls) {
+                                    calls.add("/api/erkannt " + o.getLong("t") + " " + o.getString("title") + " – "
+                                            + o.getString("artist"));
+                                }
+                            }
+                            out = new JSONObject().put("ok", true).put("taken", taken).toString();
+                        } catch (org.json.JSONException e) {
+                            st = 400;
+                        }
+                    }
                     else if (req[0].equals("POST") && ctype != null && ctype.startsWith("application/json")) {
                         String key;
                         try {
@@ -372,7 +391,7 @@ public class ListeTest {
             p.want("gone", true, "t");             // the Mac does not know it (any more): dropped, not retried
             p.want("lumo\trenée arlo", false, "");   // undo goes after the ✕ was replaced: only the undo is sent
             p.want("copper sky\ttalvina", true, "t");
-            assertEquals(2, Liste.flush(c, p));
+            assertEquals(2, Liste.flush(c, p, new Liste.Hits()));
             assertEquals(List.of("/api/remove gone", "/api/restore lumo\trenée arlo",
                     "/api/remove copper sky\ttalvina"), calls);
             assertEquals(0, p.size());
@@ -381,13 +400,43 @@ public class ListeTest {
             p.want("boom", true, "t");
             p.want("later", true, "t");
             try {
-                Liste.flush(c, p);
+                Liste.flush(c, p, new Liste.Hits());
                 fail("a server error stops the round");
             } catch (Liste.MacFail expected) {
                 assertFalse(expected.gone);
             }
             assertEquals(List.of("/api/remove boom"), calls);
             assertEquals(2, p.size());             // both wait for the next try
+
+            // recognised songs: 50 per POST, the Mac's "taken" drops them from the queue
+            calls.clear();
+            Liste.Hits hs = new Liste.Hits();
+            for (int i = 1; i <= 120; i++) hs.want(song(1_798_000_000_000L + i, "Song " + i, "Band"));
+            assertEquals(120, Liste.flushHits(c, hs));
+            assertEquals(120, calls.size());
+            assertEquals("/api/erkannt 1798000000001 Song 1 – Band", calls.get(0));
+            assertEquals(0, hs.size());
+            // a ✕ on a recognised song the Mac has not taken yet waits with it; the others go out
+            calls.clear();
+            hs.want(song(1_798_000_000_400L, "New One", "Band"));
+            Liste.Pending waits = new Liste.Pending();
+            waits.want("new one\tband", true, "");
+            waits.want("copper sky\ttalvina", true, "");
+            assertEquals(1, Liste.flush(c, waits, hs));
+            assertEquals(1, waits.size());
+            Liste.flushHits(c, hs);
+            assertEquals(1, Liste.flush(c, waits, hs));
+            assertEquals(0, waits.size());
+            // an old liste-server.py (no /api/erkannt): a German hint, the hits wait
+            hs.want(song(1_798_000_000_500L, "alt", "Band"));
+            try {
+                Liste.flushHits(c, hs);
+                fail("403 from an old server");
+            } catch (Liste.MacFail expected) {
+                assertTrue(expected.getMessage().contains("liste-server.py neu starten"));
+                assertFalse(expected.gone);
+            }
+            assertEquals(1, hs.size());
         } finally {
             srv.close();
         }
@@ -395,68 +444,81 @@ public class ListeTest {
         Liste.Pending p = new Liste.Pending();
         p.want("x", true, "t");
         try {
-            Liste.flush(new Liste.Client("http://127.0.0.1:9"), p);
+            Liste.flush(new Liste.Client("http://127.0.0.1:9"), p, new Liste.Hits());
             fail("nobody listens on port 9");
         } catch (IOException expected) {
             assertEquals(1, p.size());
         }
     }
 
-    // ---------- the songs recognised on this phone ----------
+    // ---------- recognised songs ----------
 
-    private static Song heard(String title, String artist, String iso) {
-        return new Song(Liste.millis(iso), title, artist, "", "", "", "", new ArrayList<>());
+    private static Song song(long t, String title, String artist) {
+        return new Song(t, title, artist, "Album", "", "", "", new ArrayList<>());
+    }
+
+    private static long at(int y, int mo, int d, int h, int mi) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.clear();
+        c.set(y, mo - 1, d, h, mi, 30);
+        return c.getTimeInMillis();
     }
 
     @Test
-    public void recognisedSongsAppearInTheList() throws Exception {
+    public void hitsQueueOnePerRecognitionAndSurvivesARestart() {
+        Liste.Hits h = new Liste.Hits();
+        h.want(song(1000, "A", "X"));
+        h.want(song(1000, "A", "X"));               // the same hit twice: once
+        h.want(song(2000, "B", "Y"));
+        h.want(song(3000, "", "Y"));                // nothing the list could show
+        h.want(song(4000, "C", ""));
+        h.want(song(0, "D", "Z"));
+        assertEquals(2, h.size());
+        Liste.Hits back = Liste.Hits.parse(h.toJson());
+        assertEquals(2, back.size());
+        assertEquals("B", back.all().get(1).title);
+        assertEquals("Album", back.all().get(1).album);
+        back.done(List.of(1000L, 99L));
+        assertEquals(1, back.size());
+        assertEquals(0, Liste.Hits.parse("kaputt").size());
+        assertEquals(0, Liste.Hits.parse("").size());
+    }
+
+    @Test
+    public void aNewHitIsInTheListAtOnceNewestOnTop() throws Exception {
         Liste.Data d = data();
-        List<Song> h = List.of(heard("New One", "Somebody", "2026-12-24T20:15:30"),
-                heard("lumo", "RENÉE ARLO", "2026-12-20T09:00:10"),        // known: moves up, no double
-                heard("Copper Sky", "Talvina", "2026-12-16T18:19:40"),     // the Mac counted this one already
-                heard("Grey Rays", "byteweaver", "2026-12-15T10:00:00"));  // hidden: stays hidden
-        assertTrue(Liste.addHistory(d, h));
-        assertEquals(List.of("New One", "Lumo", "Copper Sky", "Grey Rays", "Straße", "Under Glass"), titles(d.songs));
-        assertTrue(d.songs.get(0).local);
-        assertEquals(List.of("docmusik"), d.songs.get(0).sources);
-        assertEquals(2, d.songs.get(1).count);
-        assertFalse(d.songs.get(1).local);
-        assertEquals(3, d.songs.get(2).count);
-        assertTrue(d.songs.get(3).removed);
-        assertFalse(Liste.addHistory(d, h));                               // again: nothing changes
-        Liste.Data back = Liste.parse(d.toJson(), 0);
-        assertTrue(back.songs.get(0).local);
-        assertFalse(Liste.addHistory(back, h));
+        Liste.Hits h = new Liste.Hits();
+        h.want(song(at(2026, 12, 25, 8, 50), "Paper Lanterns", "Kesto Vale"));
+        h.want(song(at(2026, 12, 5, 9, 0), "Middle", "Somebody"));
+        h.want(song(at(2026, 12, 25, 9, 0), "Copper Sky", "Talvina"));            // known: the Mac counts it
+        h.want(song(at(2026, 12, 25, 9, 5), "Copper Sky (Live)", "Talvina & Friends"));   // loosely the same
+        h.want(song(at(2026, 12, 25, 9, 10), "Grey Rays", "byteweaver"));        // hidden with ✕: stays hidden
+        assertEquals(2, Liste.addHits(d, h));
+        assertEquals(List.of("Paper Lanterns", "Copper Sky", "Middle", "Lumo", "Grey Rays", "Straße", "Under Glass"),
+                titles(d.songs));
+        Liste.Item s = d.songs.get(0);
+        assertEquals("erkannt Fr 25.12.2026", s.note);
+        assertEquals(List.of("docmusik"), s.sources);
+        assertEquals("2026-12-25T08:50", s.lastSeen);
+        assertEquals("Paper Lanterns\tKesto Vale".toLowerCase(Locale.ROOT), s.key);
+        assertTrue(d.byKey("grey rays\tbyteweaver").removed);
+        assertEquals(0, Liste.addHits(d, h));        // again: nothing twice
+        assertEquals(1, Liste.filter(d.songs, "Lanterns").songs.size());
+        // the app's own copy keeps them
+        assertEquals(7, Liste.parse(d.toJson(), 0).songs.size());
     }
 
     @Test
-    public void recognisedSongsWorkWithoutAnyListFromTheMac() throws Exception {
+    public void recognisedSongsWorkWithoutAnyListFromTheMac() {
         Liste.Data d = new Liste.Data(new ArrayList<>(), "", 0);
-        assertTrue(Liste.addHistory(d, List.of(heard("A", "B", "2026-12-24T20:15"), heard("A", "B", "2026-12-23T20:15"))));
-        assertEquals(1, d.songs.size());
-        assertEquals(2, d.songs.get(0).count);
-        assertEquals("2026-12-23T20:15", d.songs.get(0).firstSeen);
-        assertEquals("2026-12-24T20:15", d.songs.get(0).lastSeen);
-    }
-
-    @Test
-    public void aFreshListKeepsThePhonesOwnSongs() throws Exception {
-        Liste.Data old = data();
-        Liste.addHistory(old, List.of(heard("New One", "Somebody", "2026-12-24T20:15")));
-        old.songs.get(0).removed = true;
-        old.songs.get(0).removedAt = "2026-12-24T21:00:00";
+        Liste.Hits h = new Liste.Hits();
+        h.want(song(at(2026, 12, 25, 8, 50), "A", "X"));
+        h.want(song(at(2026, 12, 25, 9, 50), "A", "X"));   // recognised twice: one entry
+        assertEquals(1, Liste.addHits(d, h));
         Liste.Pending p = new Liste.Pending();
-        Liste.Data fresh = data();
-        Liste.keepLocal(fresh, old, p);
-        assertEquals("New One", fresh.songs.get(0).title);
-        assertTrue(fresh.songs.get(0).removed);
-        assertEquals(0, p.size());                  // the Mac does not know it: nothing to tell
-        // the Mac has it by now: one entry, the phone's ✕ stays and goes to the Mac
-        Liste.Data mac = Liste.parse("[{\"title\":\"New One\",\"artist\":\"Somebody\"}]", 1);
-        Liste.keepLocal(mac, old, p);
-        assertEquals(1, mac.songs.size());
-        assertTrue(mac.songs.get(0).removed);
-        assertFalse(mac.songs.get(0).local);
-        assertEquals(1, p.size());
+        p.want("a\tx", true, "2026-12-25T10:00:00");       // hidden before the Mac knows it: stays hidden
+        Liste.overlay(d, p);
+        assertEquals(0, d.visible());
+        assertEquals(1, d.hidden().size());
     }
 }

@@ -41,6 +41,17 @@ video for good), "auf YouTube suchen ↗" (last resort, opens outside), "Video a
 - **Terms**: the player is visible while it plays and the screen stays on meanwhile; when the app leaves the screen
   it pauses (a song found late is only cued). YouTube's controls and logo stay; a tap on them opens YouTube outside.
   Nothing is downloaded, no audio is split off, youtube.com pages are never read by the app.
+- **Im Hintergrund hören** (Doc, 25.12.2026: "wenn ich mit DocMusic YouTube abspiele, wird das unterbrochen, wenn
+  ich das Programm wechsle"). The pause is on purpose: YouTube API Services Developer Policies III.I.9 - API clients
+  must not "create, include, or promote features that play content, including audio or video components, from a
+  background player" ("a player that is not displayed in the page, tab, or screen that the user is viewing",
+  https://developers.google.com/youtube/terms/developer-policies). So the ⋯ panel's first button
+  "Im Hintergrund hören ↗" hands the song to YouTube's own app (`YouTube.handover`): YouTube Music with the video
+  that plays here (`music.youtube.com/watch?v=ID`, without one its search for "Artist Title"), else the YouTube app,
+  else the browser; DocMusic's player pauses. YouTube Music plays on with the screen off or another app in front
+  only with YouTube Premium (or Music Premium) on the account signed in there, and after the song it goes on with
+  its own radio, not with DocMusic's queue. Coming back to DocMusic after it was paused this way, the bar says why
+  and opens the ⋯ panel.
 - **Which video** (`YouTube.java`): YouTube Data API v3 `search.list` (`type=video`, `videoEmbeddable`,
   `videoSyndicated`, `regionCode=DE`, 8 hits), ranked like `~/Documents/musik/skripte/liste-server.py` (title in the
   video title, the artist's own or "- Topic" channel, no live/lyrics/cover/... unless the song says so). A video that
@@ -74,10 +85,6 @@ Liste ist … Wie kann ich die jetzt abspielen? Ich sehe immer nur Verlauf." - s
   top; it is the Mac page's forgiving search, ported 1:1 (`Liste.filter`): case and accents do not count, ß = ss,
   similar sounds are equal (d/t, b/p, g/k, v/w/f, c/k/z, ph/f, ie/i, y/i, double letters) and small typos are fine;
   exact hits first, the similar ones after them under "Ähnlich geschrieben".
-- **Recognised on the phone**: every song of the history is in the list too, at once and without the Mac (Doc,
-  25.12.2026). A known song moves up instead of appearing twice, a hidden one stays hidden. A song the Mac does not
-  have is marked `local` in the phone's copy: it survives every "Liste vom Mac holen", its ✕ stays on the phone, and it
-  is not sent to the Mac (liste-server.py has no endpoint for that yet).
 - **Playing**: ▶ in a row plays that song in the same player bar, then the list as shown on from it; "▶ Liste
   abspielen" from the top, "Zufall" every shown song once in random order ("Meine Liste 3 / 455", "Zufall 3 / 455").
   The videos the Mac already found (`youtube_id`, alternatives, bad ids) go into the app's video memory
@@ -98,10 +105,19 @@ Liste ist … Wie kann ich die jetzt abspielen? Ich sehe immer nur Verlauf." - s
   `GET /liste.json` from the Mac - quietly; "Liste vom Mac holen" does the same and says what happened. The Mac's
   address is in the settings ("Mac-Adresse", default `http://192.168.43.136:8770`, private IPv4 addresses only; plain
   HTTP inside the WLAN, hence `usesCleartextTraffic` - AudD and YouTube stay https).
+- **Recognised songs** (Doc, 25.12.2026: "die Titel, die ich erkannt habe, die sollen natürlich auch in meiner Liste
+  auftauchen"): every hit goes into "Meine Liste" at once (newest on top, DocMusic chip, "erkannt Fr 25.12.2026";
+  a song the list already has stays where it is, a song hidden with ✕ stays hidden) and waits in `Liste.Hits` until
+  the Mac took it (`POST /api/erkannt`, 50 per request, sent with the next talk to the Mac). After the update the
+  whole history goes once (`erkannt-nachgeholt`); the Mac ignores the hits it already has. On the Mac
+  `~/Documents/musik/skripte/erkannt.py` does the merge (also by hand: `erkannt.py <verlauf.json>`): a log of every
+  hit taken (`~/Documents/musik/docmusik-erkannt.json`), new songs on top, a known one counted once more and moved up.
+  "2 erkannte Songs warten auf den Mac" under the list says what has not arrived yet. All this also works before the
+  phone ever got a list from the Mac; a ✕ on such a song waits together with it (hits go out first).
 - **The Mac side** (`~/Documents/musik/skripte/liste-server.py`, not in git): since 19.12.2026 it listens on all
   interfaces, but only the Mac itself gets the page and the YouTube endpoints. Another device (private address only,
-  Host = bare IP with the server's port, no Origin header) gets exactly `GET /liste.json`, `POST /api/remove` and
-  `POST /api/restore`; everything else is 403. No token: whoever is in the same WLAN could read the list and hide songs
+  Host = bare IP with the server's port, no Origin header) gets exactly `GET /liste.json`, `POST /api/remove`,
+  `POST /api/restore` and (since 25.12.2026) `POST /api/erkannt`; everything else is 403. No token: whoever is in the same WLAN could read the list and hide songs
   (undo on the Mac page). The list itself is never in git and never on the internet.
 
 ## The token
@@ -145,7 +161,9 @@ app's own copy, the forgiving search with typos / accents / ß / similar sounds 
 every shown song once, the ✕ / undo queue - last wish wins, a late confirmation never drops a newer undo, the waiting
 changes stay on a fresh list - the Mac's videos in the app's memory, private Mac addresses only, and the client
 against a tiny local stand-in of liste-server.py: no Origin header, JSON body, order kept, an unknown song dropped, a
-server error or no server keeps the queue).
+server error or no server keeps the queue; recognised songs: one per hit, at once in the list by date, a known or
+loosely known song not twice, a hidden one stays hidden, 50 per POST, an old server keeps them waiting), and the
+"Im Hintergrund hören" links (YouTube Music first, the search without a video, never a made-up watch link).
 `LiveAuddTest` is the only one that talks to AudD and costs one request; it runs only when asked for:
 
     ./gradlew testDebugUnitTest --tests '*LiveAuddTest' -PdocmusikLivePcm=<s16le mono 44.1 kHz file>
