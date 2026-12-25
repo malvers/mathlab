@@ -25,7 +25,7 @@ window.BuchPRS && BuchPRS.add('analysis', {
         'Graph von f mit Tangente': 'گراف f با مماس', 'Graph der Ableitung f Strich': 'گراف مشتق f پریم',
         // ableiten (lb1-3): ableiten = مشتق گرفتن («مشتق بگیرید»), Potenz = طاقت, Wurzel = جذر, Produkt = حاصل ضرب
         'Potenzen': 'طاقت‌ها', 'Summen': 'مجموع‌ها', 'Wurzeln und Brüche': 'جذرها و کسرها', 'eˣ und sin x': 'eˣ و sin x', 'Produkte': 'حاصل ضرب‌ها',
-        'Gemischt': 'مختلط', 'Aufgabenart': 'نوع سؤال', 'z. B. 6x^2 - 2 oder cos x': 'مثلاً 6x^2 - 2 یا cos x', 'Lösung': 'حل',
+        'Gemischt': 'مختلط', 'Aufgabenart': 'نوع سؤال', 'z. B. 6x^2 - 2 oder cos x': 'مثلاً: 6x^2 - 2', 'Lösung': 'حل',
         'Neue Aufgabe': 'سؤال نو',
         // tangente (lb1-3): Normale = خط نورمال, Berührpunkt = نقطهٔ تماس (prs-7)
         'Tangente und Normale an einen Graphen': 'مماس و خط نورمال یک گراف',
