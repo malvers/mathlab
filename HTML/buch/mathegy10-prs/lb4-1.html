@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی GY 10 · فصل 4.1 · تابع معکوس و لوگاریتم | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="معکوس‌پذیری، انعکاس نسبت به y = x، لوگاریتم، قوانین لوگاریتم. فصل 4.1 کتاب درسی تعاملی ریاضی · Gymnasium 10: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · GYMNASIUM 10</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 4.1 · بخش آموزشی 4</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 4.1 · بخش آموزشی 4 · جنوری · فبروری</p>
+            <h1>تابع معکوس و لوگاریتم</h1>
+            <p class="b-hero-lead">چند سال طول می‌کشد تا یک پس‌انداز دو برابر شود؟ چند بار باید 1 را دو برابر کرد تا از یک ملیارد بگذرد؟ چنین سؤال‌هایی یک تابع را
+                برعکس می‌کنند: قیمت تابع معلوم است و متحول مستقل را می‌جوییم. یاد می‌گیرید که تابع‌ها را <b>معکوس</b> کنید، و با <b>لوگاریتم</b>
+                معکوس تابع نمایی را، که ضرب کردن را به جمع کردن تبدیل می‌کند.</p>
+            <div class="b-chips"><span class="b-chip">12 ساعت درسی</span><span class="b-chip">3 درس</span><span class="b-chip">2 لابراتوار</span><span class="b-chip">تاریخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["2^x","log2(x)","x"]' data-labels='["2ˣ","log₂ x","y = x"]' data-lat="[1.6,3.1,-2.6]" data-x="-3.5,4.5" data-y="-3,4.5" data-equal data-h="240" data-aria="تابع نمایی 2 به طاقت x و تابع معکوس آن، لوگاریتم به قاعدهٔ 2، منعکس‌شده نسبت به y = x"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li>بررسی کنید که آیا یک تابع <b>معکوس‌پذیر</b> است، و ساحهٔ تعریف و ساحهٔ قیمت‌ها را با هم عوض کنید</li>
+                <li>گراف <b>تابع معکوس</b> را به شکل انعکاس نسبت به ناصف‌الزاویه رسم کنید و افادهٔ آن را با حل کردن به دست آورید</li>
+                <li><b>لوگاریتم</b> را به حیث معکوس طاقت دادن بفهمید، بخوانید و بنویسید، همچنین $\lg$ و $\ln$</li>
+                <li><b>قوانین لوگاریتم</b> را از قوانین طاقت به دست آورید و با آن‌ها افاده‌ها را تبدیل کنید، تبدیل قاعده</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="5" data-ph="x ="><p class="b-q-text">برای کدام $x$ داریم $2^x = 32$؟</p><div class="b-sol"><p>$2^5 = 32$، پس $x = 5$</p></div></div>
+            <div class="b-q" data-ans="0,01" data-ph="عدد"><p class="b-q-text">$10^{-2}$ را محاسبه کنید.</p><div class="b-sol"><p>$\tfrac{1}{100} = 0{,}01$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="x ="><p class="b-q-text">برای کدام $x$ داریم $2x + 1 = 7$؟</p><div class="b-sol"><p>$x = \tfrac{7 - 1}{2} = 3$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">کدام قانون طاقت درست است؟</p><div class="b-mc"><button>$a^m \cdot a^n = a^{m + n}$</button><button>$a^m \cdot a^n = a^{m \cdot n}$</button><button>$a^m \cdot a^n = a^{m - n}$</button></div><div class="b-sol"><p>قاعدهٔ یکسان: طاقت‌نماها جمع می‌شوند.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">رفت و برگشت</div>
+            <div class="b-text"><p>در ایالات متحدهٔ امریکا درجهٔ حرارت را به فارنهایت اندازه می‌کنند: $F = 1{,}8 \cdot C + 32$، که $C$ درجهٔ حرارت به سانتی‌گراد است.</p>
+                <ul><li>98,6 درجهٔ فارنهایت را چطور به سانتی‌گراد تبدیل می‌کنند؟ یک فورمول برای راه برگشت بنویسید.</li><li>آیا همیشه می‌توان از مساحت یک مربع ضلع آن را محاسبه کرد؟ و از $y = x^2$ همیشه $x$ را؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">چند بار دو برابر کنیم؟</div>
+            <div class="b-text"><p>از 1 شروع کنید و آن را بار بار دو برابر کنید.</p>
+                <ul><li>بعد از چند گام از 1000، از یک ملیون و از یک ملیارد می‌گذرید؟ متوجه چه می‌شوید؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span>
+            <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار طاقت</span><span class="b-lab-what">فهمیدن طاقت‌نماها</span></span></a></div>
+        <div class="b-box b-erk"><div class="b-box-title">ضرب کردن با جمع کردن</div>
+            <div class="b-text"><p>یک جدول از طاقت‌های عدد 2 از $2^1$ تا $2^{20}$ بنویسید.</p>
+                <ul><li>$32 \cdot 1024$ و $65\,536 \div 256$ را بدون ضرب یا تقسیم کردن محاسبه کنید. فقط با جدول!</li></ul></div>
+            <span class="b-pair">درس 3 ←</span></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="معکوس کردن تابع‌ها" data-toc-k="1" data-toc-short="1 معکوس کردن">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>معکوس کردن تابع‌ها</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>از $F = 1{,}8\,C + 32$ با حل کردن $C = \tfrac{F - 32}{1{,}8}$ به دست می‌آید و 98,6 درجهٔ فارنهایت دقیقاً 37 درجهٔ سانتی‌گراد است، یعنی حرارت بدن.
+                اما در مربع راه برگشت فقط به این دلیل ممکن است که طول ضلع‌ها مثبت اند: $y = x^2 = 9$ دو حل $3$ و $-3$ دارد.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تابع معکوس</div>
+                <div class="b-text">
+                    <p>یک تابع $f$ را <b>معکوس‌پذیر</b> می‌نامند، اگر هر قیمت تابع فقط در <b>یک</b> جا گرفته شود. مثلاً وقتی $f$ اکیداً صعودی یا اکیداً نزولی باشد، چنین است.</p>
+                    <p><b>تابع معکوس</b> $f^{-1}$ به هر $y$ آن $x$ را نسبت می‌دهد که $f(x) = y$ باشد. ساحهٔ تعریف و ساحهٔ قیمت‌ها جای خود را عوض می‌کنند.</p>
+                    <p><b>افاده:</b> $y = f(x)$ را نسبت به $x$ حل کنید، بعد $x$ و $y$ را با هم عوض کنید. <b>گراف:</b> انعکاس نسبت به ناصف‌الزاویهٔ $y = x$.</p>
+                    <p>تابع‌های معکوس‌ناپذیر با یک ساحهٔ تعریف کوچکتر معکوس‌پذیر می‌شوند: $y = x^2$ با $x \geq 0$ تابع معکوس $y = \sqrt{x}$ را دارد.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>امتحان خط افقی:</b> اگر هر خط افقی گراف را حد اکثر یک بار قطع کند، تابع معکوس‌پذیر است.</p>
+            <p class="b-note"><b>با CAS:</b> <code>solve(y=2x-4, x)</code> نسبت به $x$ حل می‌کند، بعد $x$ و $y$ را با هم عوض کنید.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · تابع و تابع معکوس</div>
+        <p class="b-help" style="margin:0 0 12px">یک تابع را انتخاب کنید و نقطه را روی $f$ بکشید. انعکاس آن نسبت به $y = x$ روی $f^{-1}$ قرار دارد.</p>
+        <div data-widget="umkehr"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · یک تابع خطی</div>
+            <div class="b-text"><p>تابع معکوس $f(x) = 2x - 4$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$y = 2x - 4 \;\Rightarrow\; x = \tfrac{y + 4}{2} = 0{,}5y + 2$. عوض کردن: $f^{-1}(x) = 0{,}5x + 2$.</p>
+                <p>امتحان: $f(5) = 6$ و <span class="b-res">$f^{-1}(6) = 5$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · ساحهٔ محدود‌شده</div>
+            <div class="b-text"><p>تابع معکوس $f(x) = (x - 1)^2 + 2$ را برای $x \geq 1$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>برای $x \geq 1$ تابع $f$ اکیداً صعودی است و قیمت‌ها $y \geq 2$ اند. $(x - 1)^2 = y - 2 \Rightarrow x = 1 + \sqrt{y - 2}$ (فقط علامهٔ جمع، چون $x \geq 1$).</p>
+                <p><span class="b-res">$f^{-1}(x) = 1 + \sqrt{x - 2}$ برای $x \geq 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تابع معکوس را معلوم کنید: <bdi dir="ltr">a) $f(x) = 3x + 6$ &nbsp; b) $f(x) = -x + 5$ &nbsp; c) $f(x) = \tfrac{x}{4}$</bdi></p></div>
+            <div class="b-sol"><p>a) $f^{-1}(x) = \tfrac{x - 6}{3}$ &nbsp; b) $f^{-1}(x) = -x + 5$، تابع معکوس خودش است &nbsp; c) $f^{-1}(x) = 4x$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>روی همهٔ $\mathbb{R}$ (یا برای $x \neq 0$) معکوس‌پذیر است؟ <bdi dir="ltr">a) $x^3$ &nbsp; b) $x^2$ &nbsp; c) $2^x$ &nbsp; d) $\sin x$ &nbsp; e) $\tfrac1x$</bdi></p></div>
+            <div class="b-sol"><p>a) بلی &nbsp; b) نخیر &nbsp; c) بلی &nbsp; d) نخیر، متناوب است &nbsp; e) بلی، تابع معکوس خودش است</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>ساحهٔ تعریف و ساحهٔ قیمت‌های $f(x) = \sqrt{x + 3}$ را بنویسید و تابع معکوس را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$D: x \geq -3$، $W: y \geq 0$. $x = y^2 - 3$، پس $f^{-1}(x) = x^2 - 3$ برای $x \geq 0$ (ساحه‌ها عوض شده اند).</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>98,6 درجهٔ فارنهایت را به سانتی‌گراد تبدیل کنید. در کدام درجهٔ حرارت هر دو مقیاس همان عدد را نشان می‌دهند؟</p></div>
+            <div class="b-sol"><p>$C = \tfrac{98{,}6 - 32}{1{,}8} = 37$ درجهٔ سانتی‌گراد. برابر: $C = 1{,}8\,C + 32 \Rightarrow C = -40$. در $-40$ درجه سانتی‌گراد و فارنهایت برابر اند.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>دلیل بیاورید: اگر گراف‌های یک تابع اکیداً صعودی و تابع معکوس آن یک‌دیگر را قطع کنند، نقطهٔ تقاطع روی $y = x$ قرار دارد. آن را برای $f(x) = 2x - 4$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>انعکاس یک نقطهٔ تقاطع دوباره یک نقطهٔ تقاطع است. برای تابع‌های صعودی فقط نقطه‌ای می‌ماند که در انعکاس سر جای خود بماند، یعنی نقطه‌ای روی $y = x$. $2x - 4 = x \Rightarrow x = 4$: نقطهٔ تقاطع $(4;\ 4)$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">$f(x) = 2x - 4$. قیمت $f^{-1}(6)$ را محاسبه کنید.</p><div class="b-sol"><p>$0{,}5 \cdot 6 + 2 = 5$</p></div></div>
+        <div class="b-q" data-ans="1" data-ph="عدد"><p class="b-q-text">$f(x) = \sqrt{x + 3}$. قیمت $f^{-1}(2)$ را محاسبه کنید.</p><div class="b-sol"><p>$2^2 - 3 = 1$</p></div></div>
+        <div class="b-q" data-mc="2"><p class="b-q-text">گراف تابع معکوس چطور به دست می‌آید؟</p><div class="b-mc"><button>انعکاس نسبت به محور $x$</button><button>انعکاس نسبت به محور $y$</button><button>انعکاس نسبت به خط مستقیم $y = x$</button></div><div class="b-sol"><p>$x$ و $y$ جای خود را عوض می‌کنند.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="لوگاریتم" data-toc-k="2" data-toc-short="2 لوگاریتم">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>لوگاریتم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>بعد از 10 بار دو برابر کردن به 1024 می‌رسیم، یعنی کمی بیشتر از 1000. دقیقاً 1000 برای یک طاقت‌نما بین 9 و 10 به دست می‌آید: حل $2^x = 1000$.
+                این عدد نامی دارد: <b>لوگاریتم</b> 1000 به قاعدهٔ 2، $\log_2 1000 \approx 9{,}97$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · لوگاریتم</div>
+                <div class="b-text">
+                    <p>برای $a > 0$، $a \neq 1$ و $b > 0$، $\log_a b$ آن عدد $x$ است که $a^x = b$: $$\log_a b = x \iff a^x = b$$ خوانده می‌شود: «لوگاریتم $b$ به قاعدهٔ $a$». این همان طاقت‌نمایی است که باید $a$ را به آن طاقت رساند تا $b$ به دست آید.</p>
+                    <p>همیشه $\log_a 1 = 0$، $\log_a a = 1$، $\log_a a^x = x$ و $a^{\log_a b} = b$.</p>
+                    <p>قاعده‌های خاص: $\lg b = \log_{10} b$ (لوگاریتم اعشاری) و $\ln b = \log_e b$، <b>لوگاریتم طبیعی</b> به قاعدهٔ عدد اویلر $e \approx 2{,}718$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>فقط اعداد مثبت:</b> $a^x$ همیشه مثبت است، به همین دلیل $\log_a 0$ و $\log_a(-5)$ وجود ندارند.</p>
+            <p class="b-note"><b>ماشین حساب:</b> دکمه‌های LOG و LN قیمت‌های $\lg$ و $\ln$ را حساب می‌کنند. قاعده‌های دیگر: $\log_a b = \tfrac{\lg b}{\lg a}$ (درس 3).</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · a به طاقت x مساوی b</div>
+        <p class="b-help" style="margin:0 0 12px">قاعده و طرف راست را بنویسید. ماشین حساب با لوگاریتم حل می‌کند و امتحان را انجام می‌دهد.</p>
+        <div data-widget="expgleichung"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · بدون ماشین حساب</div>
+            <div class="b-text"><p>$\log_2 32$، $\log_3 81$، $\lg 0{,}001$، $\log_5 \sqrt5$ و $\log_2 1$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>$2^5 = 32$، $3^4 = 81$، $10^{-3} = 0{,}001$، $5^{1/2} = \sqrt5$، $2^0 = 1$.</p>
+                <p><span class="b-res">$5$، $4$، $-3$، $\tfrac12$، $0$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · یک معادلهٔ نمایی</div>
+            <div class="b-text"><p>$2^x = 1000$ را حل کنید.</p></div>
+            <div class="b-sol"><p>$x = \log_2 1000 = \tfrac{\lg 1000}{\lg 2} = \tfrac{3}{0{,}30103} \approx 9{,}966$.</p>
+                <p>امتحان: $2^{9{,}966} \approx 1000$. کاوش با «تقریباً 10» درست بود: <span class="b-res">$x \approx 9{,}97$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>بدون ماشین حساب محاسبه کنید: $\log_2 64$، $\log_2 \tfrac18$، $\lg 100\,000$، $\log_3 1$، $\log_7 7$، $\log_4 2$.</p></div>
+            <div class="b-sol"><p>$6$، $-3$، $5$، $0$، $1$، $\tfrac12$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>به شکل لوگاریتم بنویسید: $3^4 = 81$، $10^{-2} = 0{,}01$. به شکل طاقت بنویسید: $\log_2 16 = 4$، $\log_{10} 1000 = 3$.</p></div>
+            <div class="b-sol"><p>$\log_3 81 = 4$، $\lg 0{,}01 = -2$؛ $2^4 = 16$، $10^3 = 1000$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>با ماشین حساب حل کنید: <bdi dir="ltr">a) $3^x = 50$ &nbsp; b) $1{,}05^x = 2$ &nbsp; c) $0{,}8^x = 0{,}1$</bdi></p></div>
+            <div class="b-sol"><p><bdi dir="ltr">a) $x = \tfrac{\lg 50}{\lg 3} \approx 3{,}561$ &nbsp; b) $x \approx 14{,}21$ &nbsp; c) $x \approx 10{,}32$</bdi></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>بین کدام اعداد تام قرار دارد: <bdi dir="ltr">a) $\log_2 100$ &nbsp; b) $\lg 3500$ &nbsp; c) $\log_3 0{,}5$</bdi>؟ بدون ماشین حساب دلیل بیاورید.</p></div>
+            <div class="b-sol"><p>a) بین 6 و 7، زیرا $64 < 100 < 128$ &nbsp; b) بین 3 و 4 &nbsp; c) بین $-1$ و $0$، زیرا $\tfrac13 < 0{,}5 < 1$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>نتیجهٔ کاوش را توضیح دهید: برای گذشتن از 1000، از یک ملیون و از یک ملیارد به 10، 20 و 30 بار دو برابر کردن نیاز است.</p></div>
+            <div class="b-sol"><p>$2^{10} = 1024 \approx 10^3$، پس $\log_2 10 \approx \tfrac{10}{3} \approx 3{,}32$. هر پلهٔ هزار تقریباً 10 بار دو برابر کردن لازم دارد: $\log_2 10^6 \approx 19{,}9$، $\log_2 10^9 \approx 29{,}9$.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="6" data-ph="عدد"><p class="b-q-text">$\log_2 64$ را محاسبه کنید.</p><div class="b-sol"><p>$2^6 = 64$</p></div></div>
+        <div class="b-q" data-ans="-2" data-ph="عدد"><p class="b-q-text">$\lg 0{,}01$ را محاسبه کنید.</p><div class="b-sol"><p>$10^{-2} = 0{,}01$</p></div></div>
+        <div class="b-q" data-ans="14,21" data-tol="0.01" data-ph="x ="><p class="b-q-text">$1{,}05^x = 2$ را حل کنید (دو رقم بعد از اعشار).</p><div class="b-sol"><p>$\tfrac{\lg 2}{\lg 1{,}05} \approx 14{,}21$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le3" data-kind="le" data-toc="قوانین لوگاریتم" data-toc-k="3" data-toc-short="3 قوانین">
+    <div class="b-band"><span class="b-band-tag">درس 3</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">3</span>قوانین لوگاریتم</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>$32 \cdot 1024 = 2^5 \cdot 2^{10} = 2^{15} = 32\,768$: به جای ضرب کردن طاقت‌نماها را جمع می‌کنیم، و طاقت‌نماها همان لوگاریتم‌ها به قاعدهٔ 2 اند.
+                به همین ترتیب تقسیم به تفریق تبدیل می‌شود: $65\,536 \div 256 = 2^{16 - 8} = 256$.</p></div></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · قوانین لوگاریتم</div>
+                <div class="b-text">
+                    <p>برای $u, v > 0$ و هر عدد حقیقی $r$ داریم:</p>
+                    <p>$\log_a(u \cdot v) = \log_a u + \log_a v$; $\log_a \tfrac{u}{v} = \log_a u - \log_a v$; $\log_a\left(u^r\right) = r \cdot \log_a u$</p>
+                    <p><b>تبدیل قاعده:</b> $\log_a b = \dfrac{\log_c b}{\log_c a}$، مثلاً $\log_a b = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a}$.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>اشتباه رایج:</b> $\lg(u + v)$ را <b>نمی‌توان</b> تجزیه کرد. قوانین برای حاصل ضرب، خارج قسمت و طاقت درست اند.</p>
+            <p class="b-note"><b>کمک حافظه:</b> این‌ها همان قوانین طاقت اند که از طرف دیگر خوانده می‌شوند: $a^m \cdot a^n = a^{m + n}$ به $\log(u v) = \log u + \log v$ تبدیل می‌شود.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · خط‌کش محاسبه</div>
+        <p class="b-help" style="margin:0 0 12px">تا دههٔ 1970 انجنیران این طور حساب می‌کردند. فاصله‌ها روی مقیاس‌ها لوگاریتم اند: پشت هم گذاشتن دو قطعه خط یعنی ضرب کردن.</p>
+        <div data-widget="rechenschieber"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 5 · به دست آوردن قانون حاصل ضرب</div>
+            <div class="b-text"><p>نشان دهید $\log_a(u \cdot v) = \log_a u + \log_a v$.</p></div>
+            <div class="b-sol"><p>فرض کنید $m = \log_a u$ و $n = \log_a v$، یعنی $u = a^m$ و $v = a^n$. آن وقت $u \cdot v = a^m \cdot a^n = a^{m + n}$.</p>
+                <p>لوگاریتم گرفتن: <span class="b-res">$\log_a(u \cdot v) = m + n = \log_a u + \log_a v$</span></p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 6 · تبدیل افاده‌ها</div>
+            <div class="b-text"><p>$\lg(1000x^2)$ و $\log_2 \tfrac{8}{x}$ را تجزیه کنید. $2\lg 5 + \lg 4$ را یکجا کنید.</p></div>
+            <div class="b-sol"><p>$\lg(1000x^2) = \lg 1000 + 2\lg x = 3 + 2\lg x$; $\log_2 \tfrac8x = 3 - \log_2 x$ (برای $x > 0$)</p>
+                <p><span class="b-res">$2\lg 5 + \lg 4 = \lg(25 \cdot 4) = \lg 100 = 2$</span></p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>با قوانین محاسبه کنید: <bdi dir="ltr">a) $\log_6 4 + \log_6 9$ &nbsp; b) $\log_2 40 - \log_2 5$ &nbsp; c) $\lg 5 + \lg 20$ &nbsp; d) $\log_3 9^5$</bdi></p></div>
+            <div class="b-sol"><p><bdi dir="ltr">a) $\log_6 36 = 2$ &nbsp; b) $\log_2 8 = 3$ &nbsp; c) $\lg 100 = 2$ &nbsp; d) $5 \cdot 2 = 10$</bdi></p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تجزیه کنید (همهٔ متحول‌ها مثبت): <bdi dir="ltr">a) $\lg(x^3 y)$ &nbsp; b) $\log_2 \tfrac{4x}{y}$ &nbsp; c) $\ln\sqrt{x}$</bdi></p></div>
+            <div class="b-sol"><p><bdi dir="ltr">a) $3\lg x + \lg y$ &nbsp; b) $2 + \log_2 x - \log_2 y$ &nbsp; c) $\tfrac12 \ln x$</bdi></p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>با تبدیل قاعده محاسبه کنید: <bdi dir="ltr">a) $\log_2 10$ &nbsp; b) $\log_5 200$ &nbsp; c) $\log_{0{,}5} 8$</bdi></p></div>
+            <div class="b-sol"><p>a) $\tfrac{1}{\lg 2} \approx 3{,}322$ &nbsp; b) $\tfrac{\lg 200}{\lg 5} \approx 3{,}292$ &nbsp; c) $-3$، زیرا $0{,}5^{-3} = 8$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>درست یا نادرست (برای $a$، $b$ و $u$ مثبت)؟ <bdi dir="ltr">a) $\lg(a + b) = \lg a + \lg b$ &nbsp; b) $\lg(a^2) = 2\lg a$ &nbsp; c) $(\lg a)^2 = 2\lg a$ &nbsp; d) $\log_a \tfrac1u = -\log_a u$</bdi></p></div>
+            <div class="b-sol"><p>a) نادرست، مثلاً $\lg 2 \neq \lg 1 + \lg 1 = 0$ &nbsp; b) درست &nbsp; c) نادرست، برای $a = 10$ داریم $(\lg 10)^2 = 1$، اما $2\lg 10 = 2$ &nbsp; d) درست</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>عدد $2^{100}$ چند رقم دارد؟ و $3^{200}$؟</p></div>
+            <div class="b-hint"><p>عددی که $\lg z$ آن بین 30 و 31 باشد، بین $10^{30}$ و $10^{31}$ قرار دارد.</p></div>
+            <div class="b-sol"><p>$\lg 2^{100} = 100 \cdot \lg 2 \approx 30{,}1$: <span class="b-res">31 رقم</span>. $\lg 3^{200} = 200 \cdot \lg 3 \approx 95{,}4$: 96 رقم.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le3">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="2" data-ph="عدد"><p class="b-q-text">$\log_6 4 + \log_6 9$ را محاسبه کنید.</p><div class="b-sol"><p>$\log_6 36 = 2$</p></div></div>
+        <div class="b-q" data-ans="31" data-ph="رقم"><p class="b-q-text">$2^{100}$ چند رقم دارد؟</p><div class="b-sol"><p>$100 \cdot \lg 2 \approx 30{,}1$: 31 رقم</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">کدام تبدیل درست است؟</p><div class="b-mc"><button>$\lg(u + v) = \lg u + \lg v$</button><button>$\lg(u \cdot v) = \lg u + \lg v$</button><button>$\lg(u \cdot v) = \lg u \cdot \lg v$</button></div><div class="b-sol"><p>قانون حاصل ضرب.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="16">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>تابع‌های معکوس $f(x) = 10^x$ و $g(x) = 2^x$ را بنویسید. برای هر کدام هر دو گراف را در یک سیستم مختصات خاکه کنید.</p></div>
+            <div class="b-sol"><p>$f^{-1}(x) = \lg x$، $g^{-1}(x) = \log_2 x$. هر کدام منعکس‌شده نسبت به $y = x$؛ منحنی‌های لوگاریتم از $(1;\ 0)$ می‌گذرند.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 1.1:</b> نیمه‌عمر ید-131، 8 روز است. بعد از چند روز فقط 10٪ باقی می‌ماند؟</p></div>
+            <div class="b-sol"><p>$0{,}5^{t/8} = 0{,}1 \Rightarrow \tfrac{t}{8} = \tfrac{\lg 0{,}1}{\lg 0{,}5} \approx 3{,}32 \Rightarrow t \approx 26{,}6$ روز</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>داریم $\lg 2 \approx 0{,}301$ و $\lg 3 \approx 0{,}477$. بدون ماشین حساب $\lg 6$، $\lg 12$، $\lg 1{,}5$ و $\lg 0{,}5$ را محاسبه کنید.</p></div>
+            <div class="b-sol"><p>$\lg 6 = 0{,}778$، $\lg 12 = \lg 4 + \lg 3 = 1{,}079$، $\lg 1{,}5 = \lg 3 - \lg 2 = 0{,}176$، $\lg 0{,}5 = -0{,}301$</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>$2^{x + 1} = 5^x$ را حل کنید.</p></div>
+            <div class="b-sol"><p>لوگاریتم گرفتن: $(x + 1)\lg 2 = x \lg 5 \Rightarrow x(\lg 5 - \lg 2) = \lg 2 \Rightarrow x = \tfrac{\lg 2}{\lg 2{,}5} \approx 0{,}756$</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: جدول‌های شگفت‌انگیز نپیر" data-toc-k="ف" data-toc-short="نپیر">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">تاریخ</span></div>
+    <h2>جدول‌های شگفت‌انگیز نپیر</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>در حدود سال 1600 ستاره‌شناسان و دریانوردان با عددهایی پر از رقم حساب می‌کردند و هر ضرب وقت می‌گرفت و اشتباه به بار می‌آورد. زمین‌دار اسکاتلندی جان نپیر
+                بیست سال روی یک چاره کار کرد. در سال 1614 او «توصیف جدول شگفت‌انگیز لوگاریتم‌ها» را نشر کرد: جدول‌هایی که با آن‌ها می‌شد ضرب کردن را
+                با جمع کردن عوض کرد. ساعت‌ساز سویسی یوست بورگی مستقل از او به فکر مشابهی رسیده بود.</p>
+            <p>هنری بریگز به ادینبرا سفر کرد تا نپیر را ببیند و قاعدهٔ 10 را پیشنهاد کرد. در سال 1624 جدول‌های لوگاریتم اعشاری او نشر شد. یوهانس کپلر
+                با لوگاریتم‌ها جدول‌های رودولفی مدارهای سیاره‌ها را محاسبه کرد (1627). و تا آمدن ماشین حساب، لوگاریتم‌ها در هر خط‌کش محاسبه وجود داشتند.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منابع:</b> John Napier: „Mirifici Logarithmorum Canonis Descriptio“, Edinburgh 1614 · Henry Briggs: „Arithmetica Logarithmica“, London 1624.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>تابع معکوس</h4><p>معکوس‌پذیر، اگر هر قیمت فقط یک بار بیاید. حل کنید، $x$ و $y$ را عوض کنید، گراف را نسبت به $y = x$ منعکس کنید.</p></div>
+        <div><p>$f(x) = 2x - 4$: $f^{-1}(x) = 0{,}5x + 2$</p></div></div>
+    <div class="b-rueck"><div><h4>لوگاریتم</h4><p>$\log_a b = x \iff a^x = b$، فقط برای $b > 0$.</p></div>
+        <div><p>$\log_2 32 = 5$، $\lg 0{,}001 = -3$</p></div></div>
+    <div class="b-rueck"><div><h4>lg و ln</h4><p>$\lg = \log_{10}$، $\ln = \log_e$ با $e \approx 2{,}718$.</p></div>
+        <div><p>$\lg 1000 = 3$، $\ln e = 1$</p></div></div>
+    <div class="b-rueck"><div><h4>قوانین</h4><p>$\log(uv) = \log u + \log v$، $\log\tfrac{u}{v} = \log u - \log v$، $\log u^r = r\log u$</p></div>
+        <div><p>$2\lg 5 + \lg 4 = \lg 100 = 2$</p></div></div>
+    <div class="b-rueck"><div><h4>تبدیل قاعده</h4><p>$\log_a b = \tfrac{\lg b}{\lg a}$؛ با این $a^x = b$ را با ماشین حساب حل می‌کنند.</p></div>
+        <div><p>$2^x = 1000$: $x \approx 9{,}97$</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="5" data-ph="عدد"><p class="b-q-text">$\log_2 32$ را محاسبه کنید.</p><div class="b-sol"><p>$2^5 = 32$</p></div></div>
+            <div class="b-q" data-ans="-2" data-ph="عدد"><p class="b-q-text">$f(x) = 3x + 6$. قیمت $f^{-1}(0)$ را محاسبه کنید.</p><div class="b-sol"><p>$\tfrac{0 - 6}{3} = -2$</p></div></div>
+            <div class="b-q" data-mc="0"><p class="b-q-text">برای هر قاعدهٔ مجاز $a$، $\log_a 1$ چند است؟</p><div class="b-mc"><button>$0$</button><button>$1$</button><button>$a$</button></div><div class="b-sol"><p>$a^0 = 1$</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="3,561" data-tol="0.001" data-ph="x ="><p class="b-q-text">$3^x = 50$ را حل کنید (سه رقم بعد از اعشار).</p><div class="b-sol"><p>$\tfrac{\lg 50}{\lg 3} \approx 3{,}561$</p></div></div>
+            <div class="b-q" data-ans="3,292" data-tol="0.001" data-ph="عدد"><p class="b-q-text">$\log_5 200$ را محاسبه کنید (سه رقم بعد از اعشار).</p><div class="b-sol"><p>$\tfrac{\lg 200}{\lg 5} \approx 3{,}292$</p></div></div>
+            <div class="b-q" data-ans="96" data-ph="رقم"><p class="b-q-text">$3^{200}$ چند رقم دارد؟</p><div class="b-sol"><p>$200 \cdot \lg 3 \approx 95{,}4$: 96 رقم</p></div></div>
+        </div>
+    </div>
+    <h3>آزمایش بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" data-lab="potenzlabor" href="../../potenzlabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار طاقت</span><span class="b-lab-what">طاقت‌نماها و رشد</span></span></a>
+        <a class="b-lab" href="../mathe11/lb3-6.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">کتاب BGY 11 · لوگاریتم</span><span class="b-lab-what">تابع‌های معکوس و لوگاریتم</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Gymnasium صنف 10 · بخش آموزشی 4 مطابق نصاب تعلیمی ریاضی Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-exponential.js"></script>
+<script src="../../js/buch-prs/exponential.js"></script>
+</body>
+</html>

@@ -670,4 +670,47 @@ prs-11 blocks in `trigonometrie.js`, `spiele.js`, `finanz.js`, `exponential.js` 
 
 ### prs-12 mathegy10-prs (Gymnasium 10)
 
+Decided 25.12.2026 (prs-12). Grade 10 = صنف دهم, the first grade of the لیسه (دورهٔ ثانوی): Latin letters for variables and points,
+sin, cos, tan, lg, ln, log as the German book (said once on the start page). Also the words of the prs-12 blocks of
+`js/buch-prs/funktionen.js`, `folgen.js` and `komplex.js` (GY 9, OS 10, GY 10, GY 11 show them). (low) = my choice, no Afghan source seen.
+
+- **Growth (1.1):** Wachstum / Zerfall = رشد / زوال · linear / exponentiell / beschränkt / logistisch = خطی / نمایی / محدود / لوجستیک ·
+  Bestand = موجودی · Schranke = سرحد (the bound of growth; for sequences کران) · Wachstumsfaktor = ضریب رشد · Halbwertszeit = **نیمه‌عمر** ·
+  Verdopplungszeit = زمان دو برابر شدن · rekursiv / explizit = **بازگشتی / صریح** (low) · Exponentialfunktion = تابع نمایی · Anfangswert =
+  قیمت آغازین · Extrapolation = اکستراپولیشن · GTR = ماشین حساب گرافیکی · Prozentpunkt = واحد فیصدی (prs-6).
+- **Periodic (1.2):** periodisch = متناوب · Periode = **دوره** (prs-8) · Frequenz = فریکونسی, Hertz = هرتز · Amplitude = **دامنه** ·
+  Mittellage = **سطح وسط**, Mittellinie (widget) = خط وسط · Bogenmaß / Gradmaß = **رادیان** (اندازهٔ رادیانی) / درجه · Einheitskreis =
+  دایرهٔ واحد · gedämpfte Schwingung = نوسان میرا · Ebbe / Flut, Hoch- / Niedrigwasser = جزر / مد · Riesenrad = چرخ فلک بزرگ.
+- **Random variables (2.1, 2.2; stochastik is prs-13's):** Zufallsgröße = **متحول تصادفی** (Afghan متحول, low) · Wahrscheinlichkeits-
+  verteilung = توزیع احتمال · Stabdiagramm = دیاگرام میله‌ای · Histogramm = هیستوگرام · Pfadmultiplikations- / Pfadadditionsregel =
+  قاعدهٔ ضرب / جمع مسیر · Treffer / Niete = موفقیت / ناکامی · genau / mindestens / höchstens = **پوره / حد اقل / حد اکثر** · mit / ohne
+  Zurücklegen = با پس گذاشتن / بدون پس گذاشتن (prs-7) · Wappen / Zahl = شیر / خط with W, Z kept · Erwartungswert = **قیمت متوقع** (low) ·
+  Varianz = واریانس · Standardabweichung = **انحراف معیاری** · fair = عادلانه · Einsatz / Auszahlung / Gewinn = پول بازی / پرداخت / برد ·
+  Tombola = لاتری خیریه · Pasch = دو خال یکسان (جفت is "even" in the Afghan books).
+- **Trigonometry (3.1, 3.2):** Sinussatz / Kosinussatz = **قضیهٔ ساین / قضیهٔ کوساین** · mehrdeutiger Fall = حالت مبهم · Umkreis = دایرهٔ محیطی ·
+  the cases SSS, SWS, WSW, SWW, SSW, WWW = **ض ض ض، ض ز ض، ز ض ز، ض ز ز، ض ض ز، ز ز ز** (ض = ضلع، ز = زاویه, as prs-4) · Lösungsplan = پلان حل ·
+  Höhenwinkel = زاویهٔ ارتفاع (prs-9) · Neigungswinkel = زاویهٔ میلان · Seitenhöhe / Seitenkante / Grundkante = ارتفاع سطح جانبی / ضلع جانبی /
+  ضلع قاعده (prs-9) · Mantellinie = مولد, Öffnungswinkel = زاویهٔ رأس (prs-9) · Triangulation = مثلث‌بندی · Fluss = دریا, See = جهیل.
+- **Functions (4.1–4.4):** Umkehrfunktion = **تابع معکوس**, umkehrbar = معکوس‌پذیر · Logarithmus = **لوگاریتم**, Zehnerlogarithmus = لوگاریتم
+  اعشاری, natürlicher Logarithmus = لوگاریتم طبیعی · Logarithmengesetze = قوانین لوگاریتم · Basiswechsel = تبدیل قاعده · Exponentialgleichung =
+  معادلهٔ نمایی · Verknüpfen / Verketten = **یکجا کردن / ترکیب** (low), innere / äußere Funktion = تابع داخلی / خارجی · Polstelle = **قطب** (low) ·
+  Asymptote = مجانب · Funktionsklasse = دستهٔ تابع‌ها · ganzrational = **کثیرالحدود** · gebrochenrational = ناطق کسری (low) · Wurzelfunktion =
+  تابع جذری · Steckbrief = **شناسنامهٔ تابع** (low) · Grundfunktion = تابع اساسی · Vielfachheit = مرتبهٔ تکرار · Vorzeichenwechsel = تغییر علامه ·
+  Sattelpunkt = نقطهٔ زینی · Rechenschieber = خط‌کش محاسبه · Dezibel = دیسی‌بل, Richterskala = مقیاس ریشتر.
+- **Sequences (4.5, folgen.js):** Zahlenfolge = **ترادف عددی** (Afghan, medium; prs-9 wrote «رشتهٔ فیبوناچی» – ترادف is the word of the
+  Afghan upper grades) · Glied = **حد** · Grenzwert = **لمیت** (Afghan, medium; Iranian حد avoided because حد is the term) · arithmetisch /
+  geometrisch = حسابی / هندسی · alternierend = متناوب‌العلامه · monoton steigend / fallend = صعودی / نزولی, streng = اکیداً · beschränkt = محدود,
+  Schranke = **کران** · konvergent / divergent = متقارب / متباعد · Nullfolge = ترادف صفری · ε-Schlauch = نوار · Parameterdarstellung = شکل
+  پارامتری · Halbachse = نیم‌محور · Ellipse = بیضوی (prs-7).
+- **Interest (5):** Zins = **ربح** (finanz.js) · Zinseszins = ربح مرکب · Zinsfaktor = ضریب ربح · Kredit = قرضه · Tilgung = بازپرداخت ·
+  Tilgungsplan = پلان بازپرداخت · Restschuld = قرض باقی‌مانده · Rate = قسط · Ratentilgung = بازپرداخت با اصل یکسان (low) · Annuitätentilgung =
+  بازپرداخت با قسط یکسان, Annuität = قسط ثابت سالانه (low) · Dispositionskredit = اضافه‌برداشت · Barwert = ارزش فعلی · Inflation = تورم.
+- **Complex numbers (W, komplex.js):** komplexe Zahl = **عدد مختلط** · imaginäre Einheit = واحد موهومی · Real- / Imaginärteil = قسمت حقیقی /
+  قسمت موهومی · konjugiert = مزدوج · Betrag = قیمت مطلقه (prs-8) · Argument = **آرگومنت** (prs-7 spelling) · Gaußsche Zahlenebene =
+  **صفحهٔ گاوس** (low) · Diskriminante = ممیز (prs-8) · Vieta = ویت.
+- **Notation helpers of this book:** points and pairs `(2;\ 5)` also in dice pairs; lists of decimals with «؛»; formula-only task lists in
+  `<bdi dir="ltr">`; ÷ for divisions (`65\,536 \div 256`); Dari inside chapter TeX only as `\text{…}` (Mittellage formula). Widgets: a seg
+  label with a root («هرون (√2)») gets √2 in a left-to-right isolate (U+2066 … U+2069), and a slider label with brackets around a formula
+  lost its bracket order in the right-to-left line («ضریب $b$، دوره …» without brackets).
+
 ### prs-13 mathegy11-prs (Gymnasium 11)
