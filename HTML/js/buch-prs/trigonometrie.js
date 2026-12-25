@@ -87,6 +87,10 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         [' Zieh $C$, bis der Winkel genau $90^\\circ$ hat.', ' $C$ را آن‌قدر بکشید تا زاویه پوره $90^\\circ$ شود.'],
         // dreieckloeser
         ['Gegeben: ', 'معلوم: '],
+        // the four cases after "Gegeben: " (whole labels as words of prs-9 above; inside the sentence they are pieces)
+        ['drei Seiten', 'سه ضلع'], ['zwei Seiten und der eingeschlossene Winkel', 'دو ضلع و زاویهٔ بین آن‌ها'],
+        ['eine Seite und die beiden anliegenden Winkel', 'یک ضلع و دو زاویهٔ مجاور آن'],
+        ['zwei Seiten und ein Winkel, der einer der Seiten gegenüberliegt', 'دو ضلع و زاویه‌ای که مقابل یکی از این دو ضلع است'],
         // the message that starts with <b> (a word cannot start with a tag)
         ['<b>Zwei Dreiecke</b> passen zu den Angaben: Die Seite $a$ schneidet die Schenkellinie zweimal. Das ist der mehrdeutige Fall von SSW (der gegebene Winkel liegt der <b>kürzeren</b> Seite gegenüber).',
             '<b>دو مثلث</b> با معلومات مطابقت دارند: ضلع $a$ ضلع دیگر زاویه را دو بار قطع می‌کند. این حالت دوجوابی ض ض ز است (زاویهٔ معلوم مقابل ضلع <b>کوتاه‌تر</b> قرار دارد).'],
