@@ -12,16 +12,31 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-6 mathegy7-prs:
+        // waage (Umformung = تبدیل, Tipp = رهنمایی, Zurück = برگشت are words of js/buch-prs.js; the placeholder with ÷, which the widget reads too)
+        'z. B. −3 oder :4 oder −2x': 'مثلاً −3 یا ÷4 یا −2x', 'Anwenden': 'اجرا', 'Neue Gleichung': 'معادلهٔ جدید',
         // (end prs-6)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-6 mathegy7-prs:
+        // waage (Lösung = حل; L = ℝ and L = { } said in words, as the chapter texts of prs-5 and prs-6)
+        ['Gelöst: $x = ', 'حل شد: $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. امتحان کنید: این قیمت را در سطر اول قرار دهید.'],
+        ['Beide Seiten sind gleich: Jede Zahl ist Lösung, $L = \\mathbb{R}$.', 'هر دو طرف یکسان اند: هر عدد حل است، $L = \\mathbb{R}$.'],
+        ['Widerspruch: Es gibt keine Lösung, $L = \\{\\,\\}$.', 'تناقض: هیچ حلی وجود ندارد، $L = \\{\\,\\}$.'],
+        ['Schreib die Umformung, die du auf <b>beide</b> Seiten anwenden willst.', 'تبدیلی را بنویسید که می‌خواهید بالای <b>هر دو</b> طرف اجرا کنید.'],
+        ['Das verstehe ich nicht. Beispiele: ', 'این را نمی‌فهمم. مثال‌ها: '], ['Hinter dem Rechenzeichen fehlt eine Zahl.', 'بعد از علامهٔ عملیه یک عدد کم است.'],
+        ['Mit $x$ multiplizieren oder durch $x$ teilen ist keine sichere Umformung, $x$ könnte $0$ sein.', 'ضرب در $x$ یا تقسیم بر $x$ تبدیل مطمئن نیست، ممکن است $x$ برابر $0$ باشد.'],
+        ['Durch $0$ darf man nicht teilen.', 'بر $0$ تقسیم کرده نمی‌شود.'],
+        ['Mit $0$ multiplizieren macht aus jeder Gleichung $0 = 0$, dabei geht die Information verloren.', 'ضرب در $0$ هر معادله را به $0 = 0$ تبدیل می‌کند و معلومات از بین می‌رود.'],
+        ['Bring alle $x$ auf eine Seite: ', 'همهٔ $x$ها را به یک طرف ببرید: '], ['Bring die Zahl auf die andere Seite: ', 'عدد را به طرف دیگر ببرید: '],
+        ['Teile durch die Zahl vor dem $x$: ', 'بر عدد پیش از $x$ تقسیم کنید: '],
         // (end prs-6)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-6 mathegy7-prs:
+        // waage: a division in the column of the steps and in the hint is ÷ (notation.md): "$\big|\; :\,4$" → "$\big|\; \div 4$"
+        [/\\big\|\\; :(?:\\,)?/g, '\\big|\\; \\div '],
         // (end prs-6)
     ]
 });
