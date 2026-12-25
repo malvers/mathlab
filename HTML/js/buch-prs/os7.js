@@ -23,7 +23,7 @@ window.BuchPRS && BuchPRS.add('os7', {
         // tageszinsos7: K سرمایه، Z ربح، p نرخ ربح (Zinsen = ربح); the days are rules below
         'Kapital $K$': 'سرمایه $K$', 'Zinssatz $p\\,\\%$': 'نرخ ربح $p\\,\\%$', 'Tage $t$': 'روزها $t$', 'Jahr': 'سال',
         // dichteos7
-        'Stoff': 'ماده', 'Länge $a$': 'طول $a$', 'Breite $b$': 'عرض $b$', 'Höhe $c$': 'ارتفاع $c$',
+        'Stoff': 'ماده', 'Länge $a$': 'طول $a$ (سانتی‌متر)', 'Breite $b$': 'عرض $b$ (سانتی‌متر)', 'Höhe $c$': 'ارتفاع $c$ (سانتی‌متر)',
         // quadrantos7 (Quadrant = ناحیه, as IS8 ch.8)
         'nur P': 'فقط P', 'an der x-Achse': 'نسبت به محور x', 'an der y-Achse': 'نسبت به محور y', 'am Ursprung': 'نسبت به مبدأ',
         'Spiegeln': 'انعکاس',
@@ -93,10 +93,13 @@ window.BuchPRS && BuchPRS.add('os7', {
         [/für \$(\d+)\$ Tage?: \$Z/g, (m, n) => 'برای $' + n + '$ روز: $Z'],
         // money after a formula: یورو (notation.md); a bare "72,00 €" without letters is never seen by the engine and keeps €
         [/\$ €(?=<\/p>| ·)/g, '$$ یورو'],
-        // dichteos7: the aria label of the cuboid; the lengths of the sliders and the picture; the units of volume and mass after the formula
+        // dichteos7: the edge lengths in the picture and on the sliders without the unit (the slider labels say «(سانتی‌متر)»; a long
+        // Dari unit word at the left edge of the picture is cut off), the aria label of the cuboid, the units after the formula
+        [/<svg[^>]*aria-label="Quader aus [\s\S]*?<\/svg>/g, s => s.replace(/(<text[^>]*>)(\d+) cm(<\/text>)/g, '$1$2$3')],
         [/(\d+) cm mal (\d+) cm mal (\d+) cm/g, '$1 سانتی‌متر در $2 سانتی‌متر در $3 سانتی‌متر'],
-        [/^(\d+) cm$/, '$1 سانتی‌متر'], [/>(\d+) cm</g, '>$1 سانتی‌متر<'],
+        [/^(\d+) cm$/, '$1'],
         [/\\tfrac\{\\text\{g\}\}\{\\text\{cm\}\^3\}/g, '\\tfrac{\\text{گرام}}{\\text{سانتی‌متر مکعب}}'],
+        [/\\text\{g\}(?=\}\{)/g, '\\text{گرام}'],
         [/\\text\{ ?cm\}\^3\$/g, '$ سانتی‌متر مکعب'], [/\\text\{ ?kg\}\$/g, '$ کیلوگرام'], [/\\text\{ ?g\}\$/g, '$ گرام'],
         [/\\text\{ ?g\}(?= =)/g, '\\,\\text{گرام}'],
         // (end prs-5)
