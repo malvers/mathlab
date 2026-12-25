@@ -655,23 +655,33 @@ public class MainActivity extends Activity implements Player.Listener {
         hideKeyboard();
         if (list) {
             renderListState();
-            if (liste.songs.isEmpty()) fetchListe(false);   // nothing on the phone yet: ask the Mac right away
+            if (liste.fetched == 0) fetchListe(false);   // nothing from the Mac yet: ask it right away
         }
     }
 
     /** The phone's copy from the app's files, with the ✕ the Mac has not confirmed yet on top. */
     private void loadListe() {
         File f = new File(getFilesDir(), LIST_FILE);
+        boolean broken = false;
         if (f.exists()) {
             try {
                 Liste.Data d = Liste.parse(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8), 0);
                 Liste.overlay(d, pending);
                 useListe(d);
             } catch (IOException | org.json.JSONException e) {
+                broken = true;
                 listSay("Die gespeicherte Liste ist kaputt – bitte „Liste vom Mac holen“.", ALARM);
             }
         }
+        if (historyIntoListe() && !broken) saveListe();
         applyFilter(false);
+    }
+
+    /** Every song recognised on this phone is in "Meine Liste" too; true when that changed the list. */
+    private boolean historyIntoListe() {
+        boolean changed = Liste.addHistory(liste, Song.parseHistory(prefs.getString(K_HIST, "")));
+        if (changed) listByKey = Liste.byVideoKey(liste.songs);
+        return changed;
     }
 
     /** written next to the old copy and then renamed, so a crash never leaves half a list */
@@ -735,22 +745,24 @@ public class MainActivity extends Activity implements Player.Listener {
             main.post(() -> {
                 fetching = false;
                 if (isDestroyed()) return;
-                savePending();
                 if (got != null) {
                     Liste.overlay(got, pending);   // here, on the main thread: a ✕ of the last seconds stays too
+                    Liste.keepLocal(got, liste, pending);
                     int before = liste.visible();
-                    boolean first = liste.songs.isEmpty();
+                    boolean first = liste.fetched == 0;
                     useListe(got);
+                    historyIntoListe();
                     saveListe();
                     applyFilter(false);
                     int now = got.visible();
                     if (manual || first || now != before) {
-                        listSay(now + " Songs vom Mac geholt" + (now != before && !first
+                        listSay("Liste vom Mac geholt: " + now + " Songs" + (now != before && !first
                                 ? " (" + (now > before ? "+" : "−") + Math.abs(now - before) + ")." : "."), PHI);
                     }
                 } else if (manual) {
                     listSay(why, ALARM);
                 }
+                savePending();
                 renderListState();
             });
         });
@@ -847,7 +859,7 @@ public class MainActivity extends Activity implements Player.Listener {
         if (it.removed) return;
         it.removed = true;
         it.removedAt = Liste.localIso(System.currentTimeMillis());
-        pending.want(it.key, true, it.removedAt);
+        if (!it.local) pending.want(it.key, true, it.removedAt);
         savePending();
         saveListe();
         applyFilter(false);
@@ -866,11 +878,14 @@ public class MainActivity extends Activity implements Player.Listener {
     }
 
     /** "Rückgängig" / "wiederherstellen": back in the list, on the phone at once and on the Mac. */
-    private void restoreSong(Liste.Item it) {
+    private void restoreSong(Liste.Item hidden) {
         main.removeCallbacks(undoHide);
+        // the list may have been replaced since the ✕: change the entry that is in it now
+        Liste.Item cur = liste.byKey(hidden.key);
+        Liste.Item it = cur == null ? hidden : cur;
         it.removed = false;
         it.removedAt = "";
-        pending.want(it.key, false, "");
+        if (!it.local) pending.want(it.key, false, "");
         savePending();
         saveListe();
         applyFilter(false);
@@ -1600,6 +1615,8 @@ public class MainActivity extends Activity implements Player.Listener {
             ui(id, () -> {
                 showResult(song);
                 renderHistory();
+                if (historyIntoListe()) saveListe();
+                applyFilter(false);
                 say("", 0, null);
             });
         } catch (Audd.Fail f) {

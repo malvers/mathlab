@@ -61,6 +61,8 @@ final class Liste {
         // the only state the app changes (main thread)
         boolean removed;
         String removedAt;
+        /** recognised on this phone and not (yet) in the Mac's list: a ✕ stays on the phone, the Mac would not know it */
+        boolean local;
 
         Item(String key, String title, String artist, String note, String firstSeen, String lastSeen, int count,
              List<String> sources, boolean removed, String removedAt, String ytId, String ytTitle, String ytChannel,
@@ -99,11 +101,23 @@ final class Liste {
             Set<String> bad = new LinkedHashSet<>();
             JSONArray b = o.optJSONArray("youtube_bad");
             for (int i = 0; b != null && i < b.length(); i++) bad.add(b.optString(i));
-            return new Item(Song.str(o, "key"), Song.str(o, "title"), Song.str(o, "artist"), Song.str(o, "note"),
+            Item it = new Item(Song.str(o, "key"), Song.str(o, "title"), Song.str(o, "artist"), Song.str(o, "note"),
                     Song.str(o, "first_seen"), Song.str(o, "last_seen"), o.optInt("count", 1), src,
                     o.optBoolean("removed"), Song.str(o, "removed_at"), Song.str(o, "youtube_id"),
                     Song.str(o, "youtube_title"), Song.str(o, "youtube_channel"), o.optBoolean("youtube_manual"),
                     alts, bad);
+            it.local = o.optBoolean("local");
+            return it;
+        }
+
+        /** The same song, recognised {@code more} times again on this phone, last at {@code at}. */
+        Item heardAgain(String at, int more) {
+            List<String> src = new ArrayList<>(sources);
+            if (!src.contains("docmusik")) src.add("docmusik");
+            Item it = new Item(key, title, artist, note, firstSeen, at, count + more, src, removed, removedAt, ytId,
+                    ytTitle, ytChannel, ytManual, ytAlts, ytBad);
+            it.local = local;
+            return it;
         }
 
         JSONObject toJson() throws JSONException {
@@ -120,6 +134,7 @@ final class Liste {
                 o.put("removed", true);
                 o.put("removed_at", removedAt);
             }
+            if (local) o.put("local", true);
             o.put("youtube_id", ytId);
             if (!ytTitle.isEmpty()) o.put("youtube_title", ytTitle);
             if (!ytChannel.isEmpty()) o.put("youtube_channel", ytChannel);
@@ -325,6 +340,83 @@ final class Liste {
             it.removed = op.remove;
             it.removedAt = op.remove ? (it.removedAt.isEmpty() ? op.at : it.removedAt) : "";
         }
+    }
+
+    // ---------- the songs recognised on this phone ----------
+
+    /**
+     * A list fresh from the Mac takes over the phone's own songs the Mac does not have. When the Mac has got such a
+     * song meanwhile, its entry wins - but a ✕ made on the phone stays and now goes to the Mac as well.
+     */
+    static void keepLocal(Data fresh, Data old, Pending p) {
+        Map<String, Item> have = byVideoKey(fresh.songs);
+        for (Item s : old.songs) {
+            if (!s.local) continue;
+            Item mac = have.get(VideoCache.key(s.artist, s.title));
+            if (mac == null) {
+                insert(fresh.songs, s);
+            } else if (s.removed && !mac.removed) {
+                mac.removed = true;
+                mac.removedAt = s.removedAt;
+                p.want(mac.key, true, s.removedAt);
+            }
+        }
+    }
+
+    /**
+     * The history's songs go into the list: a new one as the phone's own, a known one moves up when it was recognised
+     * after its last_seen (compared by the minute, as the Mac writes it). A hidden song stays hidden. Running it again
+     * changes nothing. Returns true when the list changed.
+     */
+    static boolean addHistory(Data d, List<Song> history) {
+        Map<String, Item> have = byVideoKey(d.songs);
+        Map<String, List<Song>> byKey = new LinkedHashMap<>();
+        for (Song h : history) {
+            if (h.title.isEmpty() && h.artist.isEmpty()) continue;
+            byKey.computeIfAbsent(VideoCache.key(h.artist, h.title), k -> new ArrayList<>()).add(h);
+        }
+        boolean changed = false;
+        for (Map.Entry<String, List<Song>> e : byKey.entrySet()) {
+            Item old = have.get(e.getKey());
+            long seen = old == null ? Long.MIN_VALUE : millis(old.lastSeen) / 60000;
+            long first = Long.MAX_VALUE, last = Long.MIN_VALUE;
+            int more = 0;
+            for (Song h : e.getValue()) {
+                if (h.t / 60000 <= seen) continue;
+                more++;
+                first = Math.min(first, h.t);
+                last = Math.max(last, h.t);
+            }
+            if (more == 0) continue;
+            Item now;
+            if (old == null) {
+                Song h = e.getValue().get(0);
+                List<String> src = new ArrayList<>();
+                src.add("docmusik");
+                now = new Item("", h.title, h.artist, "", isoMinute(first), isoMinute(last), more, src, false, "", "", "",
+                        "", false, null, null);
+                now.local = true;
+            } else {
+                d.songs.remove(old);
+                now = old.heardAgain(isoMinute(last), more);
+            }
+            insert(d.songs, now);
+            changed = true;
+        }
+        return changed;
+    }
+
+    /** into its place by last_seen; the order of the others (the Mac's, newest first) stays */
+    private static void insert(List<Item> songs, Item s) {
+        long t = millis(s.lastSeen);
+        int i = 0;
+        while (i < songs.size() && millis(songs.get(i).lastSeen) > t) i++;
+        songs.add(i, s);
+    }
+
+    /** "2026-12-16T18:25", the shape of first_seen / last_seen */
+    private static String isoMinute(long ms) {
+        return localIso(ms).substring(0, 16);
     }
 
     // ---------- the videos the Mac already knows ----------

@@ -74,6 +74,10 @@ Liste ist … Wie kann ich die jetzt abspielen? Ich sehe immer nur Verlauf." - s
   top; it is the Mac page's forgiving search, ported 1:1 (`Liste.filter`): case and accents do not count, ß = ss,
   similar sounds are equal (d/t, b/p, g/k, v/w/f, c/k/z, ph/f, ie/i, y/i, double letters) and small typos are fine;
   exact hits first, the similar ones after them under "Ähnlich geschrieben".
+- **Recognised on the phone**: every song of the history is in the list too, at once and without the Mac (Doc,
+  25.12.2026). A known song moves up instead of appearing twice, a hidden one stays hidden. A song the Mac does not
+  have is marked `local` in the phone's copy: it survives every "Liste vom Mac holen", its ✕ stays on the phone, and it
+  is not sent to the Mac (liste-server.py has no endpoint for that yet).
 - **Playing**: ▶ in a row plays that song in the same player bar, then the list as shown on from it; "▶ Liste
   abspielen" from the top, "Zufall" every shown song once in random order ("Meine Liste 3 / 455", "Zufall 3 / 455").
   The videos the Mac already found (`youtube_id`, alternatives, bad ids) go into the app's video memory

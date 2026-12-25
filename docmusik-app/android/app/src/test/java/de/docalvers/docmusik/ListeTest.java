@@ -401,4 +401,62 @@ public class ListeTest {
             assertEquals(1, p.size());
         }
     }
+
+    // ---------- the songs recognised on this phone ----------
+
+    private static Song heard(String title, String artist, String iso) {
+        return new Song(Liste.millis(iso), title, artist, "", "", "", "", new ArrayList<>());
+    }
+
+    @Test
+    public void recognisedSongsAppearInTheList() throws Exception {
+        Liste.Data d = data();
+        List<Song> h = List.of(heard("New One", "Somebody", "2026-12-24T20:15:30"),
+                heard("lumo", "RENÉE ARLO", "2026-12-20T09:00:10"),        // known: moves up, no double
+                heard("Copper Sky", "Talvina", "2026-12-16T18:19:40"),     // the Mac counted this one already
+                heard("Grey Rays", "byteweaver", "2026-12-15T10:00:00"));  // hidden: stays hidden
+        assertTrue(Liste.addHistory(d, h));
+        assertEquals(List.of("New One", "Lumo", "Copper Sky", "Grey Rays", "Straße", "Under Glass"), titles(d.songs));
+        assertTrue(d.songs.get(0).local);
+        assertEquals(List.of("docmusik"), d.songs.get(0).sources);
+        assertEquals(2, d.songs.get(1).count);
+        assertFalse(d.songs.get(1).local);
+        assertEquals(3, d.songs.get(2).count);
+        assertTrue(d.songs.get(3).removed);
+        assertFalse(Liste.addHistory(d, h));                               // again: nothing changes
+        Liste.Data back = Liste.parse(d.toJson(), 0);
+        assertTrue(back.songs.get(0).local);
+        assertFalse(Liste.addHistory(back, h));
+    }
+
+    @Test
+    public void recognisedSongsWorkWithoutAnyListFromTheMac() throws Exception {
+        Liste.Data d = new Liste.Data(new ArrayList<>(), "", 0);
+        assertTrue(Liste.addHistory(d, List.of(heard("A", "B", "2026-12-24T20:15"), heard("A", "B", "2026-12-23T20:15"))));
+        assertEquals(1, d.songs.size());
+        assertEquals(2, d.songs.get(0).count);
+        assertEquals("2026-12-23T20:15", d.songs.get(0).firstSeen);
+        assertEquals("2026-12-24T20:15", d.songs.get(0).lastSeen);
+    }
+
+    @Test
+    public void aFreshListKeepsThePhonesOwnSongs() throws Exception {
+        Liste.Data old = data();
+        Liste.addHistory(old, List.of(heard("New One", "Somebody", "2026-12-24T20:15")));
+        old.songs.get(0).removed = true;
+        old.songs.get(0).removedAt = "2026-12-24T21:00:00";
+        Liste.Pending p = new Liste.Pending();
+        Liste.Data fresh = data();
+        Liste.keepLocal(fresh, old, p);
+        assertEquals("New One", fresh.songs.get(0).title);
+        assertTrue(fresh.songs.get(0).removed);
+        assertEquals(0, p.size());                  // the Mac does not know it: nothing to tell
+        // the Mac has it by now: one entry, the phone's ✕ stays and goes to the Mac
+        Liste.Data mac = Liste.parse("[{\"title\":\"New One\",\"artist\":\"Somebody\"}]", 1);
+        Liste.keepLocal(mac, old, p);
+        assertEquals(1, mac.songs.size());
+        assertTrue(mac.songs.get(0).removed);
+        assertFalse(mac.songs.get(0).local);
+        assertEquals(1, p.size());
+    }
 }
