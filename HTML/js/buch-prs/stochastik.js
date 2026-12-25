@@ -45,6 +45,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         'Kugeln $n$': 'مهره‌ها $n$', 'Ziehungen $k$': 'کشیدن‌ها $k$', 'mit Reihenfolge': 'با ترتیب', 'ohne Reihenfolge': 'بدون ترتیب', 'Reihenfolge': 'ترتیب',
         'Zurücklegen': 'برگرداندن', 'Einmal ziehen': 'یک بار بکشید', 'URNE': 'ظرف',
         // (end prs-8)
+
+        // book prs-13 mathegy11-prs:
+        // (end prs-13)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -76,6 +79,9 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         ['Ergebnisse als Tupel $(\\ldots)$: Die Reihenfolge zählt.', 'نتیجه‌ها به شکل چندتایی‌های مرتب $(\\ldots)$: ترتیب مهم است.'],
         ['Ergebnisse als Mengen $\\{\\ldots\\}$: Die Reihenfolge zählt nicht.', 'نتیجه‌ها به شکل ست‌ها $\\{\\ldots\\}$: ترتیب مهم نیست.'],
         // (end prs-8)
+
+        // book prs-13 mathegy11-prs:
+        // (end prs-13)
     ],
     rule: [
         // prs0: "Würfel" is a die here and a cube in gy7 (no page loads both): a rule, not a second word
@@ -97,5 +103,8 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         [/(\d{1,3}(?:\.\d{3})*) Möglichkeiten sind zu viele zum Auflisten\. Genau dafür gibt es die Formel\./g,
             (m, n) => n.replace(/\./g, '\u00a0') + ' امکان برای لست کردن زیاد است. فورمول درست برای همین است.'],
         // (end prs-8)
+
+        // book prs-13 mathegy11-prs:
+        // (end prs-13)
     ]
 });

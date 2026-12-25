@@ -36,6 +36,9 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         'Radius $r$': 'شعاع $r$', 'Höhe – Seitenhöhe': 'ارتفاع – ارتفاع سطح جانبی', 'Höhe – Seitenkante': 'ارتفاع – ضلع جانبی', 'Höhe – Mantellinie': 'ارتفاع – مولد',
         'Rechtwinkliges Dreieck': 'مثلث قایم‌الزاویه',
         // (end prs-9)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -49,10 +52,16 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         ['$ · Oberfläche $O = ', '$ · مساحت تمام سطوح $O = '], ['Mantellinie $s = \\sqrt{h^2 + r^2}', 'مولد $s = \\sqrt{h^2 + r^2}'],
         ['halber Öffnungswinkel: $', 'نصف زاویهٔ رأس: $'], ['$ · Öffnungswinkel $2\\delta', '$ · زاویهٔ رأس $2\\delta'], ['$ · Mantel $M = ', '$ · سطح جانبی $M = '],
         // (end prs-9)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-9 mathe9-prs:
         // (end prs-9)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ]
 });

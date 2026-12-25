@@ -18,6 +18,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // waage (Umformung = تبدیل, Tipp = رهنمایی, Zurück = برگشت are words of js/buch-prs.js; the placeholder with ÷, which the widget reads too; each example in a left-to-right isolate)
         'z. B. −3 oder :4 oder −2x': 'مثلاً \u2066−3\u2069 یا \u2066÷4\u2069 یا \u2066−2x\u2069', 'Anwenden': 'اجرا', 'Neue Gleichung': 'معادلهٔ جدید',
         // (end prs-6)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -37,6 +40,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         ['Bring alle $x$ auf eine Seite: ', 'همهٔ $x$ها را به یک طرف ببرید: '], ['Bring die Zahl auf die andere Seite: ', 'عدد را به طرف دیگر ببرید: '],
         ['Teile durch die Zahl vor dem $x$: ', 'بر عدد پیش از $x$ تقسیم کنید: '],
         // (end prs-6)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -50,5 +56,8 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // waage: a division in the column of the steps and in the hint is ÷ (notation.md): "$\big|\; :\,4$" → "$\big|\; \div 4$"
         [/\\big\|\\; :(?:\\,)?/g, '\\big|\\; \\div '],
         // (end prs-6)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     ]
 });

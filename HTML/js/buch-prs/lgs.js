@@ -16,6 +16,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         'eine Lösung': 'یک حل', 'keine Lösung': 'حل ندارد', 'unendlich viele': 'بی‌نهایت زیاد', 'Zwei Geraden': 'دو خط مستقیم',
         'Gleichung I ist fest: $x + y = 4$. Verändere Gleichung II: $a\\,x + b\\,y = c$.': 'معادلهٔ I ثابت است: $x + y = 4$. معادلهٔ II را تغییر دهید: $a\\,x + b\\,y = c$.',
         // (end prs-8)
+
+        // book prs-13 mathegy11-prs:
+        // (end prs-13)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -25,6 +28,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         ['<b>Unendlich viele Lösungen</b>: Beide Gleichungen beschreiben dieselbe Gerade.', '<b>بی‌نهایت حل</b>: هر دو معادله همان یک خط مستقیم را نشان می‌دهند.'],
         ['<b>Keine Lösung</b>: Die Geraden sind parallel und verschieden.', '<b>حل ندارد</b>: خط‌ها موازی و از هم جدا اند.'],
         // (end prs-8)
+
+        // book prs-13 mathegy11-prs:
+        // (end prs-13)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -32,5 +38,8 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // geraden: the verb goes behind the point
         [/<b>Genau eine Lösung<\/b>: Die Geraden schneiden sich in (\$S\([^$]*\)\$)\./g, '<b>پوره یک حل</b>: خط‌ها یک‌دیگر را در نقطهٔ $1 قطع می‌کنند.'],
         // (end prs-8)
+
+        // book prs-13 mathegy11-prs:
+        // (end prs-13)
     ]
 });

@@ -58,6 +58,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         'Ecken verdoppeln': 'دو برابر کردن رأس‌ها', 'Zurück auf 6': 'برگشت به 6', 'Anzahl der Ecken $n$': 'تعداد رأس‌ها $n$',
         'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'دایره با مضلع محاطی و مضلع محیطی', 'innen': 'داخل', 'außen': 'بیرون',
         // (end prs-9)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -84,6 +87,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // vieleck
         ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', 'دایره با $r = 1$، پس $u = 2\\pi$. محیط تقسیم بر $2$:'],
         // (end prs-9)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -104,5 +110,8 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // vieleck: "Also $3{,}10583 < \pi < 3{,}21539$, Abstand $0{,}10956$."
         [/Also \$([^$]*)\$, Abstand \$([^$]*)\$\./g, (m, a, b) => 'پس $' + a + '$، تفاوت $' + b + '$.'],
         // (end prs-9)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     ]
 });

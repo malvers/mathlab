@@ -64,6 +64,9 @@ window.BuchPRS && BuchPRS.add('gy8', {
         'als Münze': 'به حیث سکه', 'als Würfel': 'به حیث دانهٔ تاس', 'Lesart': 'طرز خواندن', 'Neue Tabelle': 'جدول نو', 'Augenzahl': 'تعداد خال',
         'absolut': 'مطلق', 'relativ': 'نسبی',
         // (end prs-8)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -152,6 +155,9 @@ window.BuchPRS && BuchPRS.add('gy8', {
         ['Gerade Ziffer (0, 2, 4, 6, 8) = Wappen, ungerade = Zahl. Jede Ziffer ist ein Münzwurf.', 'رقم جفت (0، 2، 4، 6، 8) یعنی شیر، رقم طاق یعنی خط. هر رقم یک پرتاب سکه است.'],
         ['Wappen: $', 'شیر: $'], ['$ · Zahl: $', '$ · خط: $'], ['$ · relative Häufigkeit von Wappen: $', '$ · فریکونسی نسبی شیر: $'],
         // (end prs-8)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -223,5 +229,8 @@ window.BuchPRS && BuchPRS.add('gy8', {
         [/Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen \(grau\)\. So entstehen (\d+) Würfe\./g,
             'رقم‌های 1 تا 6 تعداد خال اند؛ 0، 7، 8 و 9 جا انداخته می‌شوند (خاکستری). به این ترتیب $1 پرتاب به دست می‌آید.'],
         // (end prs-8)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ]
 });

@@ -101,3 +101,11 @@ prs-6 mathegy7 (from round 2: gy7, gleichungen, daten - for every book of this r
 finanz widgets in new blocks), prs-8 mathegy8 (funktionen, stochastik, lgs, and new blocks in gy8 and spiele), prs-9
 mathe9 (os9, trigonometrie, and a new block in geometrie). One owner per module file and round; earlier blocks are done.
 mathe7-prs (round 2) waits for the gy7/daten/gleichungen words of prs-6.
+
+## Round 4 (25./26.12.2026): GY 9, OS 10, GY 10, GY 11
+
+prs-10 mathegy9 (geometrie, daten, gleichungen, zahlen), prs-11 mathe10 (os10, trigonometrie, spiele, finanz,
+exponential, gy8), prs-12 mathegy10 (funktionen, folgen, komplex), prs-13 mathegy11 (analysis, vektoren, gy11, numerik,
+lgs, stochastik) - each owner writes, in a new block, the Dari of every widget of its modules that any book of this
+round shows and that has no Dari yet (check.mjs says which). One Dari per German across all files: before a new word,
+grep js/buch-prs/ for it (check.mjs reports two different Dari for one German as a problem).

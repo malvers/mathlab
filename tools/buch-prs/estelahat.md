@@ -571,3 +571,11 @@ after NFKC normalisation) – it settles the trigonometry and the quadratic equa
   by one rule that runs last on the OS 9 pages (slider values with U+00A0, units out of the formula); **SVG text runs left to
   right**, so an SVG label with a number or a Latin letter next to a Dari word sits in a right-to-left isolate U+2067 … U+2069
   («12 متر», «گروه A»), and the trigo side labels put the letter first («a ضلع مقابل» reads «ضلع مقابل a» from the right).
+
+### prs-10 mathegy9-prs (Gymnasium 9)
+
+### prs-11 mathe10-prs (Oberschule 10)
+
+### prs-12 mathegy10-prs (Gymnasium 10)
+
+### prs-13 mathegy11-prs (Gymnasium 11)

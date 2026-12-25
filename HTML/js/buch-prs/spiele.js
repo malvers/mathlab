@@ -22,6 +22,9 @@ window.BuchPRS && BuchPRS.add('spiele', {
         // spielstreuung (helpers of the module)
         'Münzwette': 'شرط سکه', 'Glücksrad': 'چرخ بخت', 'Los': 'تکت لاتری',
         // (end prs-8)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -39,6 +42,9 @@ window.BuchPRS && BuchPRS.add('spiele', {
         ['Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{10}$ gibt es 10 € zurück, sonst nichts.', 'شرط 1 یورو. با احتمال $\\tfrac{1}{10}$ ده یورو پس می‌گیرید، ورنه هیچ.'],
         ['Einsatz 1 €. Mit Wahrscheinlichkeit $\\tfrac{1}{100}$ gibt es 100 € zurück, sonst nichts.', 'شرط 1 یورو. با احتمال $\\tfrac{1}{100}$ صد یورو پس می‌گیرید، ورنه هیچ.'],
         // (end prs-8)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -47,5 +53,8 @@ window.BuchPRS && BuchPRS.add('spiele', {
 
         // book prs-8 mathegy8-prs:
         // (end prs-8)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ]
 });

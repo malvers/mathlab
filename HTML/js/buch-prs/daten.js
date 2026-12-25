@@ -26,6 +26,9 @@ window.BuchPRS && BuchPRS.add('daten', {
         'Zieh die Punkte. Ein einzelner weiter Weg verschiebt den Mittelwert deutlich, den Median kaum.':
             'نقطه‌ها را بکشید. یک راه دور به تنهایی اوسط را به طور واضح جابه‌جا می‌کند، اما میانه را تقریباً نه.',
         // (end prs-6)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -40,6 +43,9 @@ window.BuchPRS && BuchPRS.add('daten', {
         // mittelwerte
         ['Geordnet ($n = ', 'مرتب‌شده ($n = '], ['keiner (jeder Wert kommt nur einmal vor)', 'ندارد (هر قیمت فقط یک بار آمده است)'],
         // (end prs-6)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -54,5 +60,8 @@ window.BuchPRS && BuchPRS.add('daten', {
         [/\$ min(?= ·|<)/g, () => '$ دقیقه'],
         [/(<\/span> )(\d+(?: und \d+)*) min(?= ·)/g, (m, a, v) => a + v.replace(/ und /g, ' و ') + ' دقیقه'],
         // (end prs-6)
+
+        // book prs-10 mathegy9-prs:
+        // (end prs-10)
     ]
 });

@@ -40,6 +40,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         // helpers of the module (extremwert, GY 9)
         'Zaun an der Mauer': 'کتاره کنار دیوار', 'Rechteck mit Umfang 24 cm': 'مستطیل با محیط 24 سانتی‌متر', 'A in m²': 'A به متر مربع', 'A in cm²': 'A به سانتی‌متر مربع',
         // (end prs-8)
+
+        // book prs-12 mathegy10-prs:
+        // (end prs-12)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -88,6 +91,9 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         ['$ hat nur für $k > 0$ Lösungen. Der Fall $k = 0$ muss extra betrachtet werden, weil dann das $x^2$ verschwindet.',
             '$ فقط برای $k > 0$ حل دارد. حالت $k = 0$ را باید جداگانه بررسی کرد، زیرا آن وقت $x^2$ از بین می‌رود.'],
         // (end prs-8)
+
+        // book prs-12 mathegy10-prs:
+        // (end prs-12)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -103,5 +109,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         [/Höchster Punkt nach \$t_S = \\tfrac\{v_0\}\{g\} \\approx ([^$]*?)\\,\\text\{s\}\$ in \$([^$]*?)\\,\\text\{m\}\$ Höhe\. Aufprall nach \$([^$]*?)\\,\\text\{s\}\$\./g,
             (m, a, b, c) => 'بلندترین نقطه بعد از $t_S = \\tfrac{v_0}{g} \\approx ' + a + '$ ثانیه در ارتفاع $' + b + '$ متر. برخورد به زمین بعد از $' + c + '$ ثانیه.'],
         // (end prs-8)
+
+        // book prs-12 mathegy10-prs:
+        // (end prs-12)
     ]
 });

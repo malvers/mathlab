@@ -21,6 +21,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
 
         // book prs-7 mathe8-prs:
         // (end prs-7)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -31,6 +34,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
 
         // book prs-7 mathe8-prs:
         // (end prs-7)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
@@ -45,5 +51,8 @@ window.BuchPRS && BuchPRS.add('finanz', {
 
         // book prs-7 mathe8-prs:
         // (end prs-7)
+
+        // book prs-11 mathe10-prs:
+        // (end prs-11)
     ]
 });
