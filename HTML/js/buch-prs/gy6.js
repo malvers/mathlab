@@ -395,6 +395,8 @@ window.BuchPRS && BuchPRS.add('gy6', {
         [/Schon \$([^$]*)\$ ist größer als 100\. Alles, was noch übrig ist, ist eine Primzahl\. <b>Fertig: 25 Primzahlen bis 100\.<\/b>/g,
             (m, x) => 'همین $' + x + '$ از 100 بزرگتر است. هر عددی که باقی مانده، عدد اولیه است. <b>تمام شد: 25 عدد اولیه تا 100.</b>'],
         [/Gefunden: (\d+) Primzahlen\. Gestrichen: /g, 'یافته شده: $1 عدد اولیه. خط زده شده: '],
+        // sieb6: the Persian comma between the coloured labels ("مضرب‌های 2، مضرب‌های 3، …"; the labels are already words here)
+        [/(\u0003\d+\u0004<\/span>), (?=<span)/g, '$1، '],
         // primfaktor6: the name of the tree, the pair of numbers with a semicolon (ب.ق.م(12; 18) = 6, notation.md)
         [/Faktorbaum von (\d+)/g, 'درخت اجزای ضربی $1'],
         [/(<span class="g-(?:lam|cy)">[^<]*<\/span>\$\()(\d+), (\d+)\)/g, '$1$2;\\ $3)'],
