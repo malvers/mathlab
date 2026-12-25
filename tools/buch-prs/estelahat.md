@@ -421,6 +421,38 @@ said once on the start page; the German book's letters G, W, p, K, Z, A, u, V, O
 
 ### prs-6 mathegy7-prs (Gymnasium 7)
 
+Decided 25.12.2026 (prs-6). Grade 7: Latin letters for variables and points (said once on the start page, as prs-5); the German
+letters G, W, p, M, O, u, e, k, f are kept and explained once where they appear. Also the words of `js/buch-prs/gy7.js`,
+`gleichungen.js`, `daten.js` (prs-6 writes them for every Dari book: OS 7, OS 8, OS 9 show them too). (low) = my choice.
+
+- **Circle:** خط خارجی (Passante, low) · مماس (Tangente) · خط قاطع (Sekante) · وتر (Sehne; also hypotenuse – context decides) · نقطهٔ تماس ·
+  فاصلهٔ خط از مرکز · دایرهٔ محیطی / محاطی (as prs-4) · ناصف عمودی، ناصف‌الزاویه · قضیهٔ تالس، دایرهٔ تالس · زاویهٔ محاطی (Peripheriewinkel) ·
+  زاویهٔ مرکزی · چهارضلعی محاطی (Sehnenviereck) · قوس.
+- **Proof:** قضیه، تعریف، فرض / حکم (as prs-4), عکس قضیه (Umkehrung), «اگر – آن وقت», «فقط و فقط وقتی که» (genau dann, wenn),
+  ثبوت مستقیم, مفکورهٔ ثبوت (Beweisidee, Afghan «مفکوره»), بیان کلی / بیان وجودی (All- / Existenzaussage, low), مثال مخالف (as prs-3),
+  جدا کردن حالت‌ها (Fallunterscheidung).
+- **Construction, problem solving:** خاکه (Planfigur, as prs-5), پلان ترسیم, شرح ترسیم, حل‌پذیری, دایرهٔ کمکی, مماس مشترک بیرونی ·
+  کار از اول به آخر / از آخر به اول (vorwärts / rückwärts) · سؤال تعیینی / ثبوتی · تحلیل، پلان، حل و نوشتن، نگاه به گذشته (Pólya).
+  WSW = ز ض ز (prs-4).
+- **Rational numbers:** اعداد ناطق، عدد مقابل، قیمت مطلقه، علامه (Vorzeichen), علامهٔ عملیه (Rechenzeichen), قاعده‌های علامه (as prs-5) ·
+  sets: ست، عنصر، **ست فرعی** (Teilmenge, as prs-4 – mathe7-prs writes «زیرست»), **تقاطع** (Schnittmenge), **اتحاد** (Vereinigung;
+  Afghan, Iranian اشتراک / اجتماع avoided), ست خالی, دیاگرام ست‌ها, ساحه‌های اعداد · طاقت، طاقت‌نمای جفت / طاق، جذر مربع، غیر ناطق.
+- **Equations:** معادله، متحول، ست حل L، تبدیل معادل، امتحان، رفع قوس، سؤال عبارتی، «فرض کنیم x …», ترازو / جعبه / وزنه ·
+  تبدیل فورمول «نسبت به» (as prs-5) · step arrows between formulas in the Dari text are ← (right to left), `\big|\; \div 2` for ":2".
+- **Percent:** مقدار اصلی / مقدار فیصدی / نرخ فیصدی, ضریب, «به اندازهٔ» / «تا», تخفیف, مالیات بر ارزش افزوده, خالص / ناخالص,
+  تخفیف پرداخت نقد (Skonto), جدول محاسباتی (as prs-5) · **واحد فیصدی** (Prozentpunkt, low).
+- **Diagrams:** گراف ستونی / خطی / دایروی (as prs-3/prs-5), گراف میله‌ای (Balkendiagramm), قطاع دایره, سروی, نشانهٔ تصویری, محور بریده‌شده.
+- **Solids:** منشور، هرم، هرم ناقص (Pyramidenstumpf), رأس / ضلع / سطح (TG5), قاعده، سطح بالایی، سطح جانبی، مساحت تمام سطوح,
+  شکل باز شده, **تصویر مایل** (Schrägbild – the word of the gy5/gy6 widgets; mathe7-prs lb4-2 writes «شکل فضایی»), **نقشهٔ دونمایی**,
+  نمای پیش‌رو / نمای بالا (Aufriss / Grundriss), محور نماها x₁₂, خط ربط, صفحهٔ نما, طول حقیقی / اندازهٔ حقیقی (as prs-5) ·
+  کثیرالسطوح، منتظم، اجسام افلاطونی, the five named by their faces with سطح: **چهارسطحی، مکعب (شش‌سطحی)، هشت‌سطحی، دوازده‌سطحی، بیست‌سطحی**
+  (low; Iranian چهاروجهی … avoided) · قضیهٔ اویلر برای کثیرالسطوح‌ها · کتله، کثافت، چوب ناجو، شیشه، فولاد.
+- **Widgets (gy7/gleichungen/daten):** units leave the TeX and follow spelled out («$v = 80$ کیلومتر فی ساعت», «گرام فی سانتی‌متر مکعب»);
+  a «،» instead of "·" between two numbers in SVG labels (the middle dot looks like the Persian zero ۰); SVG labels that start with a digit
+  in a right-to-left isolate (U+2067); مُد / میانه / اوسط, قیمت پرت (Ausreißer) for mittelwerte (OS 9); the diagramm7 voters مریم، احمد، فرید، زهرا.
+- **Names, everyday:** مریم، احمد، زهرا، فرید، نرگس، سمیرا · بایسکل، بس، قطار، موتر، تکت، کتابچه، سفر صنفی، پول جیب، بیک پشتی، جاکت،
+  پطلون، بوت، خیمه، گُوه (Keil), چهارراهی, اسکوتر برقی. Money stays یورو.
+
 ### prs-7 mathe8-prs (Oberschule 8)
 
 ### prs-8 mathegy8-prs (Gymnasium 8)
