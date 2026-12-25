@@ -264,6 +264,7 @@ window.BuchPRS && BuchPRS.add('gy5', {
         [/(in Prozent: <b>[\d,]+) %<\/b>/, '$1٪</b>'],
         // bruchstrahl5: the comparison of the numerators stays left to right (U+2066 … U+2069)
         [/^Zahl ([AB])$/, 'عدد $1'],
+        [/(A ≈ [\d,]+), (B ≈ )/, '$1، $2'],
         [/Auf denselben Nenner (\d+) gebracht: /, 'هم‌مخرج کردن با مخرج $1: '],
         [/Jetzt vergleicht man nur die Zähler: (\d+) ([<>=]) (\d+)\./, 'حالا فقط صورت‌ها را مقایسه می‌کنیم: \u2066$1 $2 $3\u2069.'],
         // einheiten5 and komma5: × and ÷ for the steps (the engine does "3 · 4" only between numbers), the units spelled out in Afghan
