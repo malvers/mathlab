@@ -230,6 +230,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     private View stepsPage, stepsAsk;
     private View stepsMeanRow;
     private DigitsView stepsMean;
+    private TextView stepsMeanDays;   // "· 41 Tage": how many days the mean is over
     private TextView stepsAskTitle, stepsAskText, stepsLine, stepsKm, stepsKcal, stepsDaysEmpty;
     private Button stepsAskBtn;
     private DigitsView stepsBig;
@@ -3497,8 +3498,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         histCard("Blutzucker nüchtern", fasting, null, null, new ArrayList<>(), 0, Trends.latest(fasting, 0, "mg/dL"),
                 null, "mg/dL");
 
-        // the steps per day with the mean of the seven days before and the goal line (Doc, 30.11.2026: "mit in die
-        // Statistik natürlich aufnehmen") - the phone's steps are Doc's, like the stopwatch
+        // the steps per day with their 7-day moving average as a smooth line (Trends.stepMeans - Doc, 25.12.2026:
+        // "In der Grafik 7 Tage gleitend") and the goal line (Doc, 30.11.2026: "mit in die Statistik natürlich
+        // aufnehmen") - the phone's steps are Doc's, like the stopwatch
         if (person == 0 && Steps.supported() && (Steps.allowed(this) || stepDays.size() > 0)) {
             ZoneId zone = ZoneId.systemDefault();
             LocalDate today = LocalDate.now(zone);
@@ -3522,7 +3524,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             }
             histCard("Schritte", pts, means.isEmpty() ? null : means, null, Trends.stepGoal(), 0,
                     pts.isEmpty() ? "–" : stepsHead(Math.round(pts.get(pts.size() - 1).value)),
-                    kcal, new String[]{"Tage", "Ø 7 Tage"}, v -> Steps.number(Math.round(v)), "", false);
+                    kcal, new String[]{"Tage", Trends.STEP_MEAN_LEGEND, Trends.STEP_MEAN_WORD},
+                    v -> Steps.number(Math.round(v)), "", false);
         }
 
         if (person == 0) {   // the stopwatch is Doc's
@@ -3558,7 +3561,8 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
     /**
      * ... with a small muted line right under the head's value ({@code nowUnder}, e.g. the steps' "≈ 261 kcal (Gehen)"
      * where the head is full; none when null or empty), the words of the legend under a chart of two series
-     * ({@code words}: first line, second line) and whether the two are one reading ({@code pair}: systolic and
+     * ({@code words}: first line, second line[, the second's name in the readout of a picked point - else the
+     * legend's]) and whether the two are one reading ({@code pair}: systolic and
      * diastolic, "128/82") or two things (the steps and their mean: the readout names the second by its word).
      */
     private void histCard(String title, List<History.Point> pts, List<History.Point> second, Ranges.Scale scale,
@@ -3606,7 +3610,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             HistoryChart chart = new HistoryChart(this, orbitron, LAMBDA, TEXT, MUTED, CARD,
                     pal.scoreHigh, pal.scoreMid, pal.scoreLow);
             chart.setData(pts, scale, goals, decimals);
-            if (second != null) chart.setSecond(second, PHI, pair ? null : words[1]);
+            if (second != null) chart.setSecond(second, PHI, pair ? null : words[words.length > 2 ? 2 : 1]);
             chart.setFormat(fmt, unit);
             chart.setTipColor(BG);
             if (setup != null) setup.accept(chart);
@@ -5022,15 +5026,20 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(6);
         page.addView(stepsBig, lp);
-        // right under it the mean per day, clearly readable (Doc, 25.12.2026: "den Durchschnitt deutlich besser
-        // sichtbar"): the word and the number in the ink its steps have in the list
+        // right under it the mean per day over all days, clearly readable (Doc, 25.12.2026: "den Durchschnitt deutlich
+        // besser sichtbar", "nur ein Durchschnittszeichen ... und dann die Zahl dahinter", "wie viele Tage das sind"):
+        // "Ø 7.420 · 41 Tage" - the number in the ink its steps have in the list
         LinearLayout meanRow = new LinearLayout(this);
         meanRow.setGravity(Gravity.CENTER);
-        meanRow.addView(text("Tagesdurchschnitt", 17, TEXT, false));
+        meanRow.addView(text("Ø", 24, TEXT, false));
         stepsMean = new DigitsView(this, orbitron, 28, TEXT);
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = dp(10);
+        lp.leftMargin = dp(8);
         meanRow.addView(stepsMean, lp);
+        stepsMeanDays = text("", 17, MUTED, false);
+        lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = dp(10);
+        meanRow.addView(stepsMeanDays, lp);
         meanRow.setVisibility(View.GONE);
         stepsMeanRow = meanRow;
         lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -5118,11 +5127,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
         // the mean per day of all days of the list, today with them (Doc, 25.12.2026: "den Tagesdurchschnitt über
-        // alle"), only those with steps (Steps.allMean); none yet: only the goal
+        // alle"), only those with steps (Steps.allMean), and how many they are (Steps.allDays); none yet: only the goal
         long mean = stepDays.allMean();
         if (mean >= 0) {
             stepsMean.setText(Steps.number(mean));
             stepsMean.setTextColor(pal.stepInk(mean));
+            stepsMeanDays.setText("· " + Steps.daysText(stepDays.allDays()));
             stepsMeanRow.setVisibility(View.VISIBLE);
         }
         stepsLine.setText(look ? "Docs Schritte · " + goal : stepsProblem != null ? stepsProblem : goal);

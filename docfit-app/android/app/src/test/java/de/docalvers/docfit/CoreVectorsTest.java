@@ -189,8 +189,8 @@ public class CoreVectorsTest {
     }
 
     /**
-     * The steps card of Verlauf (Doc, 04.12.2026: the steps on the web too): the points per day, the mean of the seven
-     * days ("Tagesdurchschnitt", Steps.weekMean), the goal line, distance and walking kcal from a profile and the
+     * The steps card of Verlauf (Doc, 04.12.2026: the steps on the web too): the points per day, the 7-day moving
+     * average (Trends.stepMeans, Steps.weekMean), the goal line, distance and walking kcal from a profile and the
      * weight of the day - made-up counts around WHEN's day, in the device's time zone like the charts above.
      */
     private static JSONObject steps(java.time.ZoneId zone) throws Exception {
@@ -258,8 +258,17 @@ public class CoreVectorsTest {
             java.time.LocalDate day = today.plusDays(i);
             weights.put(new JSONObject().put("day", day.toString()).put("kg", Steps.weightOn(ws, day, zone)));
         }
+        // the smooth line of the moving average (History.tangents): rising, a top, a flat stretch, uneven spacing
+        JSONArray tangents = new JSONArray();
+        double[][][] curves = {{{0, 1, 2, 3, 4}, {0, 1, 3, 4, 8}}, {{0, 1, 2, 3, 4}, {0, 4, 1, 1, 3}},
+                {{0, 2, 3, 7}, {0, 4, 4.5, 2}}, {{12.5, 40, 96.25}, {120, 80.5, 81}}, {{0, 2}, {1, 5}}, {{3}, {3}}};
+        for (double[][] cv : curves) {
+            tangents.put(new JSONObject().put("x", new JSONArray(cv[0])).put("y", new JSONArray(cv[1]))
+                    .put("m", new JSONArray(History.tangents(cv[0], cv[1]))));
+        }
         return new JSONObject().put("series", series).put("goal", goal).put("texts", texts).put("numbers", numbers)
                 .put("weighIns", win).put("weightOn", weights).put("goalSteps", Steps.GOAL)
+                .put("tangents", tangents)
                 .put("reached", new JSONArray().put(Steps.reached(7999)).put(Steps.reached(8000)))
                 .put("ofGoal", new JSONArray().put(Steps.ofGoal(0)).put(Steps.ofGoal(7990)).put(Steps.ofGoal(8000))
                         .put(Steps.ofGoal(20000)));

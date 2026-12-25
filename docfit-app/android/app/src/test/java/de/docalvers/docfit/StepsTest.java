@@ -237,6 +237,24 @@ public class StepsTest {
         kept.set(today.minusDays(40), 9001);  // long before the last seven days: counts too
         assertEquals(6000, kept.allMean());   // 18001 / 3 = 6000.33
         assertEquals(4500, kept.weekMean(today));
+        // and how many days that is: the three with steps, not the one with 0 (Doc, 25.12.2026: "wie viele Tage")
+        assertEquals(3, kept.allDays());
+        assertEquals(0, Steps.allDays(new HashMap<>()));
+        Map<LocalDate, Long> stored = new HashMap<>();
+        stored.put(today, 0L);           // today before the first step
+        stored.put(today.minusDays(1), null);
+        assertEquals(0, Steps.allDays(stored));
+        stored.put(today, 12L);
+        assertEquals(1, Steps.allDays(stored));
+    }
+
+    @Test
+    public void theDaysOfTheMeanInWords() {
+        // "Ø 7.420 · 41 Tage" on the tab
+        assertEquals("1 Tag", Steps.daysText(1));
+        assertEquals("2 Tage", Steps.daysText(2));
+        assertEquals("41 Tage", Steps.daysText(41));
+        assertEquals("1.000 Tage", Steps.daysText(1000));
     }
 
     @Test

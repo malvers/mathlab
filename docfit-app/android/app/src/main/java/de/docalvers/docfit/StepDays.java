@@ -129,6 +129,11 @@ final class StepDays {
         return Steps.allMean(days);
     }
 
+    /** How many days have steps - the days of {@link #allMean} (Steps.allDays). */
+    int allDays() {
+        return Steps.allDays(days);
+    }
+
     /** All days, newest first - the list of the "Schritte" tab. */
     List<Day> newestFirst() {
         List<Day> out = new ArrayList<>();

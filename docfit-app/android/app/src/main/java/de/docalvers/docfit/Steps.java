@@ -120,9 +120,9 @@ final class Steps {
     }
 
     /**
-     * The steps per day of all stored days, today with them as it stands so far - "Tagesdurchschnitt" on the
-     * "Schritte" tab (Doc, 25.12.2026: "den Tagesdurchschnitt über alle"). Days without steps are left out as in
-     * {@link #weekMean}; -1 without any.
+     * The steps per day of all stored days, today with them as it stands so far - "Ø 7.420 · 41 Tage" on the
+     * "Schritte" tab (Doc, 25.12.2026: "den Tagesdurchschnitt über alle", "in der Anzeige von Schritte heute ... den
+     * Gesamtdurchschnitt"). Days without steps are left out as in {@link #weekMean}; -1 without any.
      */
     static long allMean(Map<LocalDate, Long> stored) {
         long total = 0;
@@ -133,6 +133,24 @@ final class Steps {
             n++;
         }
         return n == 0 ? -1 : mean(total, n);
+    }
+
+    /**
+     * How many days {@link #allMean} is taken from: the stored days with steps, today with them once it has some
+     * (Doc, 25.12.2026: "wie viele Tage das sind"); a day without steps (not stored, or 0) does not count.
+     */
+    static int allDays(Map<LocalDate, Long> stored) {
+        int n = 0;
+        for (Long s : stored.values()) if (s != null && s > 0) n++;
+        return n;
+    }
+
+    /**
+     * "1 Tag", "41 Tage" - how many days a mean is over; on the "Schritte" tab after the mean: "Ø 7.420 · 41 Tage"
+     * (Doc, 25.12.2026: "nur ein Durchschnittszeichen ... und dann die Zahl dahinter", "wie viele Tage das sind").
+     */
+    static String daysText(int days) {
+        return number(days) + (days == 1 ? " Tag" : " Tage");
     }
 
     /** Whether {@code n} steps reach the day's goal (8.000 counts) - the one place for "Ziel erreicht". */

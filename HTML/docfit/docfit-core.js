@@ -650,6 +650,26 @@
             const day = t => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
             return Math.abs(day(b) - day(a)) <= 86400000;
         },
+        /**
+         * the slopes of a smooth line through the points (xs rising) - the moving average as a curve, not a zigzag
+         * (History.tangents): Steffen's monotone cubic (1990, as d3's curveMonotoneX), never above or below its
+         * points - slope 0 at a top, a bottom and a flat stretch, at the ends the slope of the stretch there; each
+         * piece the cubic Bézier with its control points a third of the way along the slopes
+         */
+        tangents(xs, ys) {
+            const n = xs.length, m = new Array(n).fill(0);
+            if (n < 2) return m;
+            const s = [];
+            for (let i = 0; i < n - 1; i++) { const h = xs[i + 1] - xs[i]; s.push(h === 0 ? 0 : (ys[i + 1] - ys[i]) / h); }
+            m[0] = s[0];
+            m[n - 1] = s[n - 2];
+            for (let i = 1; i < n - 1; i++) {
+                const h0 = xs[i] - xs[i - 1], h1 = xs[i + 1] - xs[i];
+                const p = h0 + h1 === 0 ? 0 : (s[i - 1] * h1 + s[i] * h0) / (h0 + h1);
+                m[i] = (Math.sign(s[i - 1]) + Math.sign(s[i])) * Math.min(Math.abs(s[i - 1]), Math.abs(s[i]), 0.5 * Math.abs(p));
+            }
+            return m;
+        },
         sameDay(a, b) {
             const x = new Date(a), y = new Date(b);
             return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate();
@@ -675,8 +695,8 @@
     /**
      * The phone counts the steps (Health Connect's sum per local calendar day) and syncs one docfit_steps row per day;
      * the web only reads them. A day is 'YYYY-MM-DD' in the local time zone, as the phone keeps it. The same numbers as
-     * the app: the goal 8.000, "Tagesdurchschnitt" = the mean of all days, "Ø 7 Tage" = of the seven days up to and with a day, only days with
-     * steps (Steps.weekMean), the step length from the profile's height and sex, the walking's net kcal (ACSM's
+     * the app: the goal 8.000, "Ø 7.420 · 41 Tage" = the mean of all days with steps and how many, "Ø 7 Tage (gleitend)" = the
+     * moving average of the seven days up to and with a day, only days with steps (Steps.weekMean), the step length from the profile's height and sex, the walking's net kcal (ACSM's
      * horizontal term, 0.5 kcal per kg and km - see Steps.java for the sources).
      */
     /**
@@ -760,6 +780,10 @@
             const v = [...(stored instanceof Map ? stored.values() : Object.values(stored))].filter(n => n > 0);
             return v.length ? Steps.mean(v.reduce((a, b) => a + b, 0), v.length) : -1;
         },
+        /** how many days allMean is over: the stored days with steps (a 0 or nothing does not count) - "· 41 Tage" */
+        allDays: stored => [...(stored instanceof Map ? stored.values() : Object.values(stored))].filter(n => n > 0).length,
+        /** "1 Tag", "41 Tage" - after the mean on the tab: "Ø 7.420 · 41 Tage" (Doc, 25.12.2026: "wie viele Tage") */
+        daysText: days => Steps.number(days) + (days === 1 ? ' Tag' : ' Tage'),
         reached: n => n >= Steps.GOAL,
         ofGoal: n => (n <= 0 ? 0 : Math.min(100, Math.floor(n * 100 / Steps.GOAL))),
         /** the ink of a step count between the scheme's readable low, mid and high inks [r, g, b] (Palette.stepInk) */
@@ -899,16 +923,27 @@
             if (!hadToday && today >= 0) out.push({ time: Steps.midnight(todayDay), value: today });
             return out;
         },
+        /** the moving average's name in the legend under the steps chart and in the readout of a picked day */
+        STEP_MEAN_LEGEND: 'Ø 7 Tage (gleitend)',
+        STEP_MEAN_WORD: 'Ø 7 Tage',
         /**
-         * the mean of the seven days up to and with each day ("Ø 7 Tage", the moving average, Steps.weekMean), oldest first; today
-         * not stored yet gets its mean from the days before; a day whose seven days have no steps gets no point
+         * the 7-day moving average of the steps (Trends.stepMeans - Doc, 25.12.2026: "In der Grafik 7 Tage gleitend"),
+         * oldest first: at each day with steps the mean of the seven days up to and with it (Steps.weekMean, days
+         * without steps left out, not counted as 0); from the seventh day after the first day with steps on, so each
+         * point is a whole week; a day without steps gets no point (the line stops there); today gets one as it
+         * stands (not stored yet: from the days before)
          */
         stepMeans(oldestFirst, todayDay) {
             const by = new Map(oldestFirst.map(d => [d.day, d.steps]));
+            const withSteps = oldestFirst.filter(d => d.steps > 0).map(d => d.day).sort();
+            if (!withSteps.length) return [];
+            const start = Steps.plusDays(withSteps[0], Steps.WEEK_DAYS - 1);
             const days = oldestFirst.map(d => d.day);
             if (!by.has(todayDay)) days.push(todayDay);
             const out = [];
             for (const day of days) {
+                const s = by.get(day);
+                if (day < start || (!(s > 0) && day !== todayDay)) continue;
                 const m = Steps.weekMean(by, day);
                 if (m >= 0) out.push({ time: Steps.midnight(day), value: m });
             }

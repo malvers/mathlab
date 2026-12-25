@@ -350,6 +350,34 @@ final class History {
                 Instant.ofEpochMilli(b).atZone(zone).toLocalDate())) <= 1;
     }
 
+    /**
+     * The slopes of a smooth line through the points ({@code x} rising) - the moving average drawn as a curve instead
+     * of a zigzag: the monotone cubic of Steffen (1990, Astron. Astrophys. 239:443-450; the same as d3's
+     * curveMonotoneX). It never swings above or below its points: a slope of 0 at a highest or lowest point and where
+     * the line is flat, inside at most twice the gentler of the two neighbouring stretches; at both ends the slope of
+     * the stretch there. Each piece from point i to i + 1 is then the cubic Bézier with the control points a third of
+     * the way along each slope. Scaling an axis does not change the curve, so it works on drawn coordinates as well.
+     */
+    static double[] tangents(double[] x, double[] y) {
+        int n = x.length;
+        double[] m = new double[n];
+        if (n < 2) return m;
+        double[] s = new double[n - 1];   // the slope of each stretch
+        for (int i = 0; i < n - 1; i++) {
+            double h = x[i + 1] - x[i];
+            s[i] = h == 0 ? 0 : (y[i + 1] - y[i]) / h;
+        }
+        m[0] = s[0];
+        m[n - 1] = s[n - 2];
+        for (int i = 1; i < n - 1; i++) {
+            double h0 = x[i] - x[i - 1], h1 = x[i + 1] - x[i];
+            double p = h0 + h1 == 0 ? 0 : (s[i - 1] * h1 + s[i] * h0) / (h0 + h1);
+            m[i] = (Math.signum(s[i - 1]) + Math.signum(s[i]))
+                    * Math.min(Math.min(Math.abs(s[i - 1]), Math.abs(s[i])), 0.5 * Math.abs(p));
+        }
+        return m;
+    }
+
     /** Lowest, highest, mean and change (last minus first) of the points; null without any. */
     static Summary summary(List<Point> oldestFirst) {
         if (oldestFirst == null || oldestFirst.isEmpty()) return null;

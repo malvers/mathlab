@@ -130,40 +130,66 @@ public class TrendsTest {
     }
 
     @Test
-    public void meanOfTheSevenDaysUpToEachDayFromTheDaysWithSteps() {
+    public void movingAverageOfTheSevenDaysUpToEachDay() {
         List<StepDays.Day> stored = days(D, 9);   // 22.11. 1000 ... 30.11. 9000
         List<History.Point> m = Trends.stepMeans(stored, D, BERLIN);
-        // every day with steps has a point, itself in its mean (22.11.: 1000; 23.11.: 1500; ...)
-        assertEquals(9, m.size());
-        assertEquals(midnight(D.minusDays(8)), m.get(0).time);
-        assertEquals(1000, m.get(0).value, 0);
-        assertEquals(1500, m.get(1).value, 0);
-        // 28.11.: 22.-28.11. = 1000..7000 -> 4000; 29.11.: 23.-29.11. -> 5000; 30.11. (today): 24.-30.11. = 3000..9000 -> 6000
-        assertEquals(midnight(D.minusDays(2)), m.get(6).time);
-        assertEquals(4000, m.get(6).value, 0);
-        assertEquals(5000, m.get(7).value, 0);
-        assertEquals(midnight(D), m.get(8).time);
-        assertEquals(6000, m.get(8).value, 0);
+        // it starts on the seventh day from the first one with steps (22.11. -> 28.11.), so each point is a whole week:
+        // 28.11.: 22.-28.11. = 1000..7000 -> 4000; 29.11.: 23.-29.11. -> 5000; 30.11. (today): 24.-30.11. -> 6000
+        assertEquals(3, m.size());
+        assertEquals(midnight(D.minusDays(2)), m.get(0).time);
+        assertEquals(4000, m.get(0).value, 0);
+        assertEquals(5000, m.get(1).value, 0);
+        assertEquals(midnight(D), m.get(2).time);
+        assertEquals(6000, m.get(2).value, 0);
+        // a week is not there yet: no line at all rather than one that jumps like the days
+        assertEquals(0, Trends.stepMeans(days(D, 6), D, BERLIN).size());
+        assertEquals(0, Trends.stepMeans(new ArrayList<>(), D, BERLIN).size());
         // today not stored yet: its mean from the six days before in the window, 24.-29.11. = 2000..7000 -> 4500
         List<History.Point> before = Trends.stepMeans(days(D.minusDays(1), 7), D, BERLIN);
-        assertEquals(8, before.size());
-        assertEquals(midnight(D), before.get(7).time);
-        assertEquals(4500, before.get(7).value, 0);
-        // a gap in the week: the mean of the other six days, not a 0 pulling it down
+        assertEquals(2, before.size());
+        assertEquals(midnight(D), before.get(1).time);
+        assertEquals(4500, before.get(1).value, 0);
+        // a gap in the week: the mean of the other six days, not a 0 pulling it down - and the missing day itself
+        // gets no point, so the line stops there as the daily one does
         List<StepDays.Day> gap = days(D, 9);
-        gap.remove(4);   // 26.11. (5000) missing: 24.-30.11. without it = 3000+4000+6000+7000+8000+9000 = 37000 / 6
+        gap.remove(7);   // 29.11. (8000) missing: 24.-30.11. without it = 3000+4000+5000+6000+7000+9000 = 34000 / 6
         List<History.Point> withGap = Trends.stepMeans(gap, D, BERLIN);
-        assertEquals(midnight(D), withGap.get(withGap.size() - 1).time);
-        assertEquals(6167, withGap.get(withGap.size() - 1).value, 0);
+        assertEquals(2, withGap.size());
+        assertEquals(midnight(D.minusDays(2)), withGap.get(0).time);
+        assertEquals(midnight(D), withGap.get(1).time);
+        assertEquals(5667, withGap.get(1).value, 0);
+        // a stored 0 (Health Connect gave nothing) is a day without a measurement too: no point, not counted
+        List<StepDays.Day> zero = days(D, 9);
+        zero.set(7, new StepDays.Day(zero.get(7).date, 0));
+        List<History.Point> withZero = Trends.stepMeans(zero, D, BERLIN);
+        assertEquals(2, withZero.size());
+        assertEquals(5667, withZero.get(1).value, 0);
+        // the first day with steps sets the start, not a stored 0 before it: 21.11. with 0, so still 28.11.
+        List<StepDays.Day> early = new ArrayList<>();
+        early.add(new StepDays.Day(D.minusDays(9), 0));
+        early.addAll(days(D, 9));
+        assertEquals(midnight(D.minusDays(2)), Trends.stepMeans(early, D, BERLIN).get(0).time);
         // the same number as StepDays gives (one place: Steps.weekMean)
         StepDays kept = new StepDays();
         for (StepDays.Day d : gap) kept.put(d.date, d.steps, D);
-        assertEquals(kept.weekMean(D), withGap.get(withGap.size() - 1).value, 0);
+        assertEquals(kept.weekMean(D), withGap.get(1).value, 0);
         // rounded: 1001 + 2000 + ... + 7000 = 28001, / 7 = 4000.14 -> 4000
         List<StepDays.Day> odd = days(D, 7);
         odd.set(0, new StepDays.Day(odd.get(0).date, 1001));
         List<History.Point> oddMeans = Trends.stepMeans(odd, D, BERLIN);
-        assertEquals(4000, oddMeans.get(oddMeans.size() - 1).value, 0);
+        assertEquals(1, oddMeans.size());
+        assertEquals(4000, oddMeans.get(0).value, 0);
+        // moving: from day to day one day drops out of the window and one comes in - 30 days of 1000..30000 give
+        // the mean of the last seven, (d-6 .. d) * 1000 / 7 = (d - 3) * 1000, 24 points from the 7th day on
+        List<History.Point> month = Trends.stepMeans(days(D, 30), D, BERLIN);
+        assertEquals(24, month.size());
+        for (int i = 0; i < month.size(); i++) assertEquals((i + 7 - 3) * 1000, month.get(i).value, 0);
+    }
+
+    @Test
+    public void movingAverageNames() {
+        assertEquals("Ø 7 Tage (gleitend)", Trends.STEP_MEAN_LEGEND);
+        assertEquals("Ø 7 Tage", Trends.STEP_MEAN_WORD);
     }
 
     @Test

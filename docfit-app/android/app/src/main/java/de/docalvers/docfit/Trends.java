@@ -131,20 +131,35 @@ final class Trends {
         return out;
     }
 
+    /** The moving average's name in the legend under the steps chart, and in the readout of a picked day. */
+    static final String STEP_MEAN_LEGEND = "Ø 7 Tage (gleitend)", STEP_MEAN_WORD = "Ø 7 Tage";
+
     /**
-     * The mean of the seven days up to and with each day ("Ø 7 Tage", the moving average:
-     * Steps.weekMean - days without steps are left out instead of counting as 0), oldest first; a day
-     * whose seven days have no steps at all gets no point.
+     * The 7-day moving average of the steps (Doc, 25.12.2026: "in der Grafik einen 7 Tage Moving Average", "7 Tage
+     * gleitend"), oldest first: at each day with steps the mean of the seven days up to and with it (Steps.weekMean -
+     * a day without steps in the window is left out instead of counting as 0, so it does not pull the mean down).
+     * It starts on the seventh day from the first day with steps, so every point stands for a whole week - before
+     * that a mean of one, two, three days would jump like the daily values. A day without steps gets no point, so
+     * the line stops there as the daily line does; today gets one as it stands so far (not stored yet: from the days
+     * before).
      */
     static List<History.Point> stepMeans(List<StepDays.Day> oldestFirst, java.time.LocalDate todayDate,
                                          java.time.ZoneId zone) {
         java.util.Map<java.time.LocalDate, Long> by = new java.util.HashMap<>();
-        for (StepDays.Day d : oldestFirst) by.put(d.date, d.steps);
+        java.time.LocalDate first = null;
+        for (StepDays.Day d : oldestFirst) {
+            by.put(d.date, d.steps);
+            if (d.steps > 0 && (first == null || d.date.isBefore(first))) first = d.date;
+        }
+        List<History.Point> out = new ArrayList<>();
+        if (first == null) return out;
+        java.time.LocalDate start = first.plusDays(Steps.WEEK_DAYS - 1);
         List<java.time.LocalDate> dates = new ArrayList<>();
         for (StepDays.Day d : oldestFirst) dates.add(d.date);
-        if (!by.containsKey(todayDate)) dates.add(todayDate);   // today not stored yet: its mean from the days before
-        List<History.Point> out = new ArrayList<>();
+        if (!by.containsKey(todayDate)) dates.add(todayDate);
         for (java.time.LocalDate day : dates) {
+            Long s = by.get(day);
+            if (day.isBefore(start) || ((s == null || s <= 0) && !day.equals(todayDate))) continue;
             long mean = Steps.weekMean(by, day);
             if (mean >= 0) out.add(new History.Point(day.atStartOfDay(zone).toInstant().toEpochMilli(), mean));
         }

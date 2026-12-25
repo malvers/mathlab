@@ -113,7 +113,7 @@ for (const [i, c] of V.summaries.entries()) {
     });
 }
 
-// the steps card of Verlauf: points per day, Tagesdurchschnitt, goal line, distance, walking kcal, weight of the day
+// the steps card of Verlauf: points per day, the 7-day moving average, goal line, distance, walking kcal, weight of the day
 const S = C.Steps, ST = V.steps;
 for (const [i, c] of ST.series.entries()) {
     const days = c.days.map(d => ({ day: d.day, steps: d.steps }));
@@ -130,6 +130,15 @@ for (const [i, c] of ST.series.entries()) {
 // the mean over all days and the gaps in the charts' lines (the same cases as StepsTest / HistoryTest)
 same('steps.allMean', 6000, S.allMean({ '2026-12-25': 3000, '2026-12-24': 6000, '2026-12-23': 0, '2026-11-15': 9001 }));
 same('steps.allMean none', -1, S.allMean(new Map()));
+// how many days that mean is over ("Ø 7.420 · 41 Tage", the same cases as StepsTest)
+same('steps.allDays', 3, S.allDays({ '2026-12-25': 3000, '2026-12-24': 6000, '2026-12-23': 0, '2026-11-15': 9001 }));
+same('steps.allDays none', [0, 0, 1], [S.allDays(new Map()), S.allDays({ '2026-12-25': 0, '2026-12-24': null }),
+    S.allDays(new Map([['2026-12-25', 12]]))]);
+same('steps.daysText', ['1 Tag', '2 Tage', '41 Tage', '1.000 Tage'], [1, 2, 41, 1000].map(S.daysText));
+same('steps.meanNames', ['Ø 7 Tage (gleitend)', 'Ø 7 Tage'], [C.Trends.STEP_MEAN_LEGEND, C.Trends.STEP_MEAN_WORD]);
+// the moving average's smooth line: the same slopes as the app's History.tangents
+for (const [i, c] of ST.tangents.entries()) same('tangents[' + i + ']', c.m, H.tangents(c.x, c.y));
+same('tangents count', 6, ST.tangents.length);
 const at = (m, d, h) => new Date(2026, m - 1, d, h).getTime();
 same('joined', [true, true, false, true], [H.joined(at(12, 24, 7), at(12, 24, 21)), H.joined(at(12, 23, 1), at(12, 24, 23)),
     H.joined(at(12, 22, 23), at(12, 24, 1)), H.joined(at(10, 25, 0), at(10, 26, 0))]);

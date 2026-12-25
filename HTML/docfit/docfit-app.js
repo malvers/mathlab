@@ -219,8 +219,8 @@
 
     /**
      * Today's steps big - red over orange to green at the goal (Palette.stepInk), gold and glittering from the goal on -
-     * with the distance and the walking's kcal (or what is missing for them), the goal and the Tagesdurchschnitt
-     * (Steps.allMean: over all days with steps); below one row per day, newest first: the date ("· heute"), "Ziel erreicht" with a gold star or
+     * with the distance and the walking's kcal (or what is missing for them), the goal and "Ø 7.420 · 41 Tage"
+     * (Steps.allMean / allDays: over all days with steps); below one row per day, newest first: the date ("· heute"), "Ziel erreicht" with a gold star or
      * how much of the goal, the steps in their ink and small under them km and kcal at the weight of that day. The
      * phone counts (Health Connect) and syncs one docfit_steps row per day; the page only reads, so today is the
      * phone's last sum - the line at the bottom says when it came. The steps are Doc's (person 0), like the stopwatch.
@@ -254,9 +254,13 @@
         $('stepsKcal').textContent = hint ? kcal : '';
         $('stepsKcal').hidden = !hint || !kcal;
         $('stepsKcal').classList.toggle('hint', hint);
+        // "Ø 7.420 · 41 Tage": the mean over all days with steps and how many they are (Doc, 25.12.2026)
         const mean = S.allMean(stored);
         $('stepsMeanRow').hidden = mean < 0;
-        if (mean >= 0) CyberClock.digits($('stepsMean'), S.number(mean), { style: { color: rgb(S.color(mean, ...inks)) } });
+        if (mean >= 0) {
+            CyberClock.digits($('stepsMean'), S.number(mean), { style: { color: rgb(S.color(mean, ...inks)) } });
+            $('stepsMeanDays').textContent = '· ' + S.daysText(S.allDays(stored));
+        }
         $('stepsLine').textContent = 'Ziel ' + S.number(S.GOAL);
         // where the number comes from: the web cannot count, it shows the phone's last sum of today
         $('stepsFrom').textContent = todayRow
@@ -563,7 +567,7 @@
      * opt: goals [{ value, label }], second (a second series in phi green under the first, e.g. the diastolic - the
      * readout and the row write both as "128/82"), secondWord (the second series is a thing of its own, named by this
      * word in the readout - the steps' "Ø 7 Tage" -, so no "a/b" and the row only for the first; an average, so a
-     * stronger line over the first series, without dots), decimals (of
+     * stronger, smooth line over the first series, without dots), decimals (of
      * the axis values, as History.decimals), fmt (how a value
      * is written without its unit; decimals without), unit ("kg", "mmHg"; none without), width / height (the drawn size
      * in px, so text and dots are not stretched; 480 x 170 without), axis ([lo, hi]: a fixed y axis instead of one fitted
@@ -622,9 +626,27 @@
         }
         // a line leads from the point before to point i - never across a day without a measurement
         const linked = (ps, i) => i > 0 && i < ps.length && C.History.joined(ps[i - 1].time, ps[i].time);
-        // mean: a stronger line, dots only where no line touches the point
+        // the line through a series' points, a run of joined points at a time: straight from point to point, or for
+        // a mean a smooth curve (History.tangents: never above or below its points)
+        const trace = (ps, smooth) => {
+            const px = ps.map(q => x(q.time)), py = ps.map(q => y(q.value));
+            let d = '';
+            for (let a = 0, b; a < ps.length; a = b) {
+                for (b = a + 1; b < ps.length && linked(ps, b);) b++;
+                d += 'M' + f(px[a]) + ',' + f(py[a]);
+                const m = smooth ? C.History.tangents(px.slice(a, b), py.slice(a, b)) : null;
+                for (let i = a + 1; i < b; i++) {
+                    if (!m) { d += 'L' + f(px[i]) + ',' + f(py[i]); continue; }
+                    const k = (px[i] - px[i - 1]) / 3;
+                    d += 'C' + f(px[i - 1] + k) + ',' + f(py[i - 1] + m[i - 1 - a] * k) + ' ' + f(px[i] - k) + ','
+                        + f(py[i] - m[i - a] * k) + ' ' + f(px[i]) + ',' + f(py[i]);
+                }
+            }
+            return d;
+        };
+        // mean: a stronger, smooth line, dots only where no line touches the point
         const series = (ps, color, mean) =>
-            `<path d="${ps.map((q, i) => (linked(ps, i) ? 'L' : 'M') + f(x(q.time)) + ',' + f(y(q.value))).join(' ')}" fill="none" stroke="${color}" stroke-width="${mean ? 3 : 2}" stroke-linejoin="round"/>`
+            `<path d="${trace(ps, mean)}" fill="none" stroke="${color}" stroke-width="${mean ? 3 : 2}" stroke-linejoin="round" stroke-linecap="round"/>`
             + ps.filter((q, i) => !mean || !(linked(ps, i) || linked(ps, i + 1))).map(q => `<circle cx="${f(x(q.time))}" cy="${f(y(q.value))}" r="${r}" fill="${color}"/>`).join('');
         // in the colours of its values: each piece of line a gradient from its start's colour to its end's
         const tinted = ps => {
@@ -1326,8 +1348,8 @@
     /**
      * The steps card of Verlauf, as the app's (MainActivity.refreshHist; Doc, 04.12.2026: the step counter online too):
      * the phone's steps per day (docfit_steps - the phone counts and syncs them, the web only reads), the
-     * moving average "Ø 7 Tage" as a second line (Steps.weekMean: the seven days up to and with each day, only days with
-     * steps), the goal 8.000 as a solid line; on top the newest day with its distance, under it its walking kcal at
+     * 7-day moving average "Ø 7 Tage (gleitend)" as a smooth second line (Trends.stepMeans: the seven days up to and
+     * with each day, only days with steps, from the seventh day on), the goal 8.000 as a solid line; on top the newest day with its distance, under it its walking kcal at
      * the weight of that day - both from Doc's profile and weigh-ins, as on the phone (or what is missing for them).
      * The legend names the average's newest value. A finished day with 0 counts as not measured: a gap. Null without any step row.
      * Today's row is the phone's last Health Connect sum - it follows whenever DocFit is open on the phone.
@@ -1350,9 +1372,9 @@
         }
         const mean = means.length ? means[means.length - 1].value : -1;
         return {
-            ever, pts, second: means.length ? means : null, secondWord: 'Ø 7 Tage', now, under,
+            ever, pts, second: means.length ? means : null, secondWord: T.STEP_MEAN_WORD, now, under,
             goals: T.stepGoal(), decimals: 0, fmt: v => S.number(Math.round(v)),
-            legend: [['var(--accent)', 'Tage'], ['var(--phi)', 'Ø 7 Tage' + (mean >= 0 ? ' ' + S.number(mean) : '')]]
+            legend: [['var(--accent)', 'Tage'], ['var(--phi)', T.STEP_MEAN_LEGEND + (mean >= 0 ? ' ' + S.number(mean) : '')]]
         };
     }
 

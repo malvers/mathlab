@@ -276,6 +276,9 @@
         /* the mean per day right under today's number, clearly readable (Doc, 25.12.2026) */
         .steps-mean { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 12px; font-size: 18px; margin: 2px 0 6px; }
         .steps-mean[hidden] { display: none; }
+        /* "Ø 7.420 · 41 Tage": the sign a little bigger than the words, the days quieter (Doc, 25.12.2026) */
+        .steps-mean .avg { font-size: 24px; margin-right: -4px; }
+        .steps-mean .days { color: var(--muted); }
         .steps-mean .digits { display: inline-flex !important; align-items: center; margin: 0; line-height: 1; --cc-size: 30px; --cc-dw: .82em; --cc-sw: .35em; --cc-weight: 700; }
         .steps-km, .steps-kcal { font-size: 17px; margin-top: 2px; }
         .steps-kcal.hint { font-size: 14px; color: var(--muted); }
@@ -455,7 +458,7 @@
                 <div class="card steps-today">
                     <div class="label">SCHRITTE HEUTE</div>
                     <div class="digits steps-n" id="stepsN"></div>
-                    <div class="steps-mean" id="stepsMeanRow" hidden><span>Tagesdurchschnitt</span><span class="digits" id="stepsMean"></span></div>
+                    <div class="steps-mean" id="stepsMeanRow" hidden><span class="avg">Ø</span><span class="digits" id="stepsMean"></span><span class="days" id="stepsMeanDays"></span></div>
                     <div class="steps-km" id="stepsKm" hidden></div>
                     <div class="steps-kcal" id="stepsKcal" hidden></div>
                     <div class="steps-line" id="stepsLine"></div>
