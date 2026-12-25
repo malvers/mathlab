@@ -143,7 +143,7 @@ window.BuchPRS && BuchPRS.add('gy5', {
         'Scheitelwinkel': 'زاویه‌های متقابل به رأس', 'Nebenwinkel': 'زاویه‌های مجاوره', 'Stufenwinkel': 'زاویه‌های متناظر', 'Wechselwinkel': 'زاویه‌های متبادله',
         'Winkelpaar': 'جورهٔ زاویه‌ها', 'Anderes Paar': 'جورهٔ دیگر', 'h kippen': 'کج کردن h',
         'Zieh am Punkt auf der Geraden s, um sie zu drehen. Mit „h kippen“ sind g und h nicht mehr parallel.':
-            'نقطهٔ روی خط s را بکشید تا خط بچرخد. با «کج کردن h»، خطوط g و h دیگر موازی نیستند.',
+            'نقطهٔ روی خط s را بکشید تا خط بچرخد. با «کج کردن h\u200f»، خطوط g و h دیگر موازی نیستند.',
         'Zwei Geraden g und h, geschnitten von s': 'دو خط g و h که خط s آن‌ها را قطع می‌کند',
         // titelbildgy5 (start page)
         'Titelbild: ein Quader aus Einheitswürfeln, ein Kreis mit drei Achteln, ein Winkel mit Skala, ein gespiegelter Drachen, ein Zahlenstrahl und Maya-Ziffern':
