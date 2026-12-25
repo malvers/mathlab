@@ -43,7 +43,7 @@ window.BuchPRS && BuchPRS.add('gy8', {
         // streckung8 (zentrische Streckung = تجانس مرکزی, Streckfaktor = ضریب تجانس, Bild = تصویر)
         'Streckfaktor $k$': 'ضریب تجانس $k$', 'Original': 'اصل', 'Verhältnis': 'نسبت', 'Winkel bei $A$': 'زاویه در $A$', 'gleich': 'برابر', 'Fläche': 'مساحت',
         // aehnlich8
-        'Ein Beispiel zeigen': 'نشان دادن یک مثال', 'dein Dreieck': 'مثلث شما', 'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': 'یک مثلث داده‌شده و یک مثلث دوم برای مقایسه',
+        'Ein Beispiel zeigen': 'نشان دادن یک مثال', 'dein Dreieck': 'مثلث شما', 'gegeben': 'داده‌شده', 'Ein gegebenes Dreieck und ein zweites Dreieck zum Vergleichen': 'یک مثلث داده‌شده و یک مثلث دوم برای مقایسه',
         'klein': 'کوچک', 'mittel': 'متوسط', 'groß': 'بزرگ', 'Winkel, gegeben': 'زاویه‌ها، داده‌شده', 'Winkel bei dir': 'زاویه‌های شما', 'Seiten\u00adverhältnis': 'نسبت ضلع‌ها',
         'Ähnlich!': 'متشابه!', 'Die drei Punkte liegen auf einer Geraden: Das ist kein Dreieck.': 'سه نقطه روی یک خط مستقیم قرار دارند: این مثلث نیست.',
         // gulliver8
@@ -84,8 +84,10 @@ window.BuchPRS && BuchPRS.add('gy8', {
         // (end prs-5)
 
         // book prs-8 mathegy8-prs:
-        // shared by the widgets of this block: units out of TeX
-        ['\\,\\text{cm}^2$', '$ سانتی‌متر مربع'], ['\\,\\text{m}', '\\,\\text{متر}'], ['$ m', '$ متر'],
+        // shared by the widgets of this block: units out of TeX (Dari words inside a widget formula turn it right to left)
+        ['\\,\\text{cm}^2$', '$ سانتی‌متر مربع'], ['\\,\\text{cm}$', '$ سانتی‌متر'], ['$ m', '$ متر'],
+        // schatten8: the lengths of these formulas are in metres, said in the sentence around them
+        ['\\dfrac{H}{2\\,\\text{m}}', '\\dfrac{H}{2}'], ['H = 2\\,\\text{m} \\cdot', 'H = 2 \\cdot'], ['H = d + 1{,}6\\,\\text{m}', 'H = d + 1{,}6'],
         // binomformeln8
         ['Das große Quadrat besteht aus vier Teilen: $a^2$, zweimal $ab$ und $b^2$. Wer nur $a^2 + b^2$ rechnet, vergisst die beiden blauen Rechtecke.',
             'مربع بزرگ از چهار حصه ساخته شده است: $a^2$، دو بار $ab$ و $b^2$. کسی که فقط $a^2 + b^2$ را حساب کند، دو مستطیل آبی را فراموش می‌کند.'],
