@@ -369,6 +369,24 @@ Book prs-2 (GY 5, 25.12.2026). The structure terms of the commission are used as
 
 ### prs-4 mathegy6-prs (Gymnasium 6)
 
+Book prs-4 (GY 6, 25.12.2026). Structure terms as prs-2. Decisions of this book (and of `js/buch-prs/gy6.js`, whose widgets
+OS 6 and OS 7 show too – the translators of mathe6/mathe7 should use the same words in their text):
+
+- **Numbers:** اعداد کسری (gebrochene Zahlen, $\mathbb{Q}^+$), عدد تام only for "ganze Zahl"; ست، عنصر، ست فرعی (Menge, Element, Teilmenge, grade 7 «ست»), ساحهٔ اعداد (Zahlbereich, low), دیاگرام ست‌ها; lists and sets in TeX with semicolons $\{1;\ 2;\ 3\}$. The German "0 is natural" is said once («در مکتب‌های آلمان …»).
+- **Decimals:** اعشاری **محدود** (endlich, low) / **متوالی** (periodisch, TG6 «کسر اعشاری متوالی»), دوره (Periode), خط دوره (Periodenstrich), مخرج اختصارشده.
+- **Fractions:** مخرج مشترک (Hauptnenner), هم‌مخرج کردن (gleichnamig), **معکوس** (Kehrwert), اختصار ضربدری (über Kreuz kürzen), عدد مخلوط as prs-2.
+- **Laws, equations:** خاصیت تبدیلی / اتحادی / توزیعی (Vertauschen, Verbinden, Verteilen = تبدیل، اتحاد، توزیع), ترتیب خودکار عملیه‌ها (Vorrangautomatik), معادله، **نامساوات** (Ungleichung), **متحول** (Variable, as prs-1), حل، امتحان (Probe), عملیهٔ معکوس (Umkehraufgabe), قرار دادن (einsetzen, as os5.js), صدق کردن (erfüllen/passen), پلان حل، شکل/نوار/جدول.
+- **Zuordnungen (low – no Afghan source for grade 6):** **رابطه** (Zuordnung; تناظر avoided, it is symmetry here), **چندقیمتی / یک‌قیمتی / یک به یک** (mehrdeutig / eindeutig / eineindeutig), نمایش با تیرها (Pfeildarstellung), عنصر; with ← in Dari labels («شاگرد ← نام»: the arrow points from the right word to the left word; a Latin pair "t 2 → h 15" keeps →).
+- **Frequencies:** **فریکونسی مطلق / نسبی** (absolute/relative Häufigkeit, low – Afghan statistics books use the loanword), آزمایش تصادفی، احتمال (Chance), سروی (Umfrage), سکه **شیر / خط** (Kopf / Zahl), دانهٔ تاس، چرخ بخت، جدول خط‌شماری.
+- **Proportionality:** متناسب مستقیم / معکوس (direkt / indirekt proportional), خارج قسمت ثابت / حاصل ضرب ثابت (Quotienten-/Produktgleichheit), ضریب تناسب, **قاعدهٔ سه‌گانه** (Dreisatz, German word named once), گراف، منحنی، مبدأ؛ ÷ for every quotient ($y \div x$), ratios and scales keep «:».
+- **Triangles:** **ثبوت** (Beweis), قضیه، تعریف، فرض / حکم (Voraussetzung / Behauptung), «اگر … آن وقت …», قضیهٔ زوایای داخلی، زاویهٔ خارجی، **انطباق‌پذیر** (kongruent), قضیه‌های انطباق **ض ض ض، ض ز ض، ز ض ز، ض ض ز، ز ز ز** (ض ضلع، ز زاویه; German sss, sws, wsw, SsW, www), شکل طرح (Planfigur), شرح ترسیم, نرم‌افزار هندسهٔ پویا; قضیهٔ زوایای قاعده، ساق / قاعده / رأس, رابطهٔ ضلع و زاویه, نامساوات مثلث; ناصف عمودی، ناصف‌الزاویه، ارتفاع، میانه؛ دایرهٔ محیطی / محاطی، نقطهٔ تقاطع ارتفاع‌ها، مرکز ثقل؛ خط اویلر. Points keep U, I, H, S.
+- **Quadrilaterals, area:** متوازی الاضلاع (spelt as os6.js), معین (Raute), **شبه معین** (Drachenviereck, TG6 TOC, low), ذوزنقهٔ متساوی‌الساقین, خانهٔ چهارضلعی‌ها, منظم‌سازی, اصل برگشت (Rückführprinzip), اشکال مرکب، قاعده g، ارتفاع h (letters A, u of the German book kept). The kite toy is «گُدی‌پران».
+- **Prisms:** منشور قایم، قاعده / سطح بالایی (Grund-/Deckfläche), **سطح جانبی / مساحت جانبی** (Mantel, M), مساحت سطوح (O, as prs-2), شکل باز شدهٔ جسم (Körpernetz), تصویر مایل, پرسپکتیو کاوالیر, منشور مثلثی / ذوزنقه‌ای / شش‌ضلعی؛ letters G, M, O, u, V kept. 1 لیتر = 1 دسی‌متر مکعب.
+- **Pie charts:** دیاگرام دایره‌ای، حصه، قطاع دایره، حصهٔ مساحت / حجم.
+- **Primes:** اعداد اولیه / غیر اولیه (مرکب), درخت اجزای ضربی (Faktorbaum), **ب.ق.م / ک.م.م** for ggT / kgV (abbreviations low; the full words are named once), مجموع ارقام, اعداد اولیهٔ دوگانه (as prs-2), **اعداد کامل** (vollkommen; not «تام», which is an integer here), **اعداد دوست (متحابه)** (befreundet; ثابت بن قره named in the aside), الگوریتم اقلیدس، اعداد مرسن.
+- **Names, everyday:** فاطمه، مریم، زهرا، نرگس، سمیرا، پروانه، احمد، علی، فرید، یوسف; صنف 6 الف / 6 ب; تکسی، بایسکل، موتر، بس، تکت، کتابچه، پمپ، خرگوش، توته (Stück), تشله، شیریخ، قیف شیریخ، پونز، بند خاکی (Deich), سهٔ بام (Giebel), کلکین، کاشی، پرنتر، رنگمال، سفر صنفی. Money stays یورو.
+- **Widgets (gy6.js):** slider values get a no-break space before the unit (no line break); a widget button is a flex box, so mengen6 writes ℕ / ℚ⁺ as letters (KaTeX in a button stands left to right of its Dari words); the units of the widgets are spelled out by gy6.js itself on the GY 6 pages (no gy5 there) – on the OS pages the gy5 rule has done it first, the result is the same.
+
 ### prs-5 mathe7-prs (Oberschule 7)
 
 ### prs-6 mathegy7-prs (Gymnasium 7)
