@@ -642,6 +642,14 @@
             if (clock) s += ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
             return s;
         },
+        /**
+         * whether a chart joins two neighbouring points: on the same day or on two days in a row - across a day without
+         * a measurement there is no line, the days stay empty (Doc, 25.12.2026: "keinen Verbindungsstrich")
+         */
+        joined(a, b) {
+            const day = t => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+            return Math.abs(day(b) - day(a)) <= 86400000;
+        },
         sameDay(a, b) {
             const x = new Date(a), y = new Date(b);
             return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate();
@@ -667,7 +675,7 @@
     /**
      * The phone counts the steps (Health Connect's sum per local calendar day) and syncs one docfit_steps row per day;
      * the web only reads them. A day is 'YYYY-MM-DD' in the local time zone, as the phone keeps it. The same numbers as
-     * the app: the goal 8.000, "Tagesdurchschnitt" = the mean of the seven days up to and with a day, only days with
+     * the app: the goal 8.000, "Tagesdurchschnitt" = the mean of all days, "Ø 7 Tage" = of the seven days up to and with a day, only days with
      * steps (Steps.weekMean), the step length from the profile's height and sex, the walking's net kcal (ACSM's
      * horizontal term, 0.5 kcal per kg and km - see Steps.java for the sources).
      */
@@ -743,6 +751,14 @@
                 n++;
             }
             return n === 0 ? -1 : Steps.mean(total, n);
+        },
+        /**
+         * the steps per day of all stored days ({ 'YYYY-MM-DD': steps } or a Map), today with them - "Tagesdurchschnitt"
+         * (Doc, 25.12.2026: "über alle"); days without steps are left out as in weekMean; -1 without any
+         */
+        allMean(stored) {
+            const v = [...(stored instanceof Map ? stored.values() : Object.values(stored))].filter(n => n > 0);
+            return v.length ? Steps.mean(v.reduce((a, b) => a + b, 0), v.length) : -1;
         },
         reached: n => n >= Steps.GOAL,
         ofGoal: n => (n <= 0 ? 0 : Math.min(100, Math.floor(n * 100 / Steps.GOAL))),
@@ -884,7 +900,7 @@
             return out;
         },
         /**
-         * the mean of the seven days up to and with each day ("Tagesdurchschnitt", Steps.weekMean), oldest first; today
+         * the mean of the seven days up to and with each day ("Ø 7 Tage", the moving average, Steps.weekMean), oldest first; today
          * not stored yet gets its mean from the days before; a day whose seven days have no steps gets no point
          */
         stepMeans(oldestFirst, todayDay) {

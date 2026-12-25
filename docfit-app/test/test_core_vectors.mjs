@@ -127,6 +127,12 @@ for (const [i, c] of ST.series.entries()) {
     same('steps.series[' + i + '].means', c.means, means);
     same('steps.series[' + i + '].lengths', [c.points.length, c.means.length], [pts.length, means.length]);
 }
+// the mean over all days and the gaps in the charts' lines (the same cases as StepsTest / HistoryTest)
+same('steps.allMean', 6000, S.allMean({ '2026-12-25': 3000, '2026-12-24': 6000, '2026-12-23': 0, '2026-11-15': 9001 }));
+same('steps.allMean none', -1, S.allMean(new Map()));
+const at = (m, d, h) => new Date(2026, m - 1, d, h).getTime();
+same('joined', [true, true, false, true], [H.joined(at(12, 24, 7), at(12, 24, 21)), H.joined(at(12, 23, 1), at(12, 24, 23)),
+    H.joined(at(12, 22, 23), at(12, 24, 1)), H.joined(at(10, 25, 0), at(10, 26, 0))]);
 same('steps.goal', ST.goal, C.Trends.stepGoal());
 same('steps.goalSteps', ST.goalSteps, S.GOAL);
 same('steps.reached', ST.reached, [S.reached(7999), S.reached(8000)]);
