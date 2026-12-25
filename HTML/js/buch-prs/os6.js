@@ -37,9 +37,12 @@ window.BuchPRS && BuchPRS.add('os6', {
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-1 mathe5-prs:
-        // wuerfelbauos6: "<b>7</b> مکعب · حجم $7\,\text{سانتی‌متر مکعب}$ · مساحت تمام سطوح $30\,\text{سانتی‌متر مربع}$"
+        // wuerfelbauos6: "<b>7</b> مکعب · حجم $7$ سانتی‌متر مکعب · مساحت تمام سطوح $30$ سانتی‌متر مربع"
         [/<b>(\d+)<\/b> Würfel · Volumen \$/g, '<b>$1</b> مکعب · حجم $$'],
         [/\$ · Oberfläche \$/g, '$$ · مساحت تمام سطوح $$'],
+        // a unit at the end of a formula goes behind it, outside TeX ("$7$ سانتی‌متر مکعب"), so a right-to-left sentence reads
+        // number, then unit; inside a formula it stays in \text{…}
+        [/\\text\{ ?cm\}\^3\$/g, '$ سانتی‌متر مکعب'], [/\\text\{ ?cm\}\^2\$/g, '$ سانتی‌متر مربع'],
         [/\\text\{ ?cm\}\^3/g, '\\,\\text{سانتی‌متر مکعب}'], [/\\text\{ ?cm\}\^2/g, '\\,\\text{سانتی‌متر مربع}'],
         // (end prs-1)
 
