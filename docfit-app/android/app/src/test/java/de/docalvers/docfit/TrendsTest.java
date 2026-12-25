@@ -155,7 +155,7 @@ public class TrendsTest {
         List<History.Point> withGap = Trends.stepMeans(gap, D, BERLIN);
         assertEquals(midnight(D), withGap.get(withGap.size() - 1).time);
         assertEquals(6167, withGap.get(withGap.size() - 1).value, 0);
-        // the same number as the tab's "Tagesdurchschnitt" (one place: Steps.weekMean)
+        // the same number as StepDays gives (one place: Steps.weekMean)
         StepDays kept = new StepDays();
         for (StepDays.Day d : gap) kept.put(d.date, d.steps, D);
         assertEquals(kept.weekMean(D), withGap.get(withGap.size() - 1).value, 0);

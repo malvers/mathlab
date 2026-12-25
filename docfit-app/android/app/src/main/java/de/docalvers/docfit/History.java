@@ -341,6 +341,15 @@ final class History {
         return Instant.ofEpochMilli(a).atZone(zone).toLocalDate().equals(Instant.ofEpochMilli(b).atZone(zone).toLocalDate());
     }
 
+    /**
+     * Whether a chart joins two neighbouring points: on the same day or on two days in a row. With a day without a
+     * measurement between them there is no line, the days stay empty (Doc, 25.12.2026: "keinen Verbindungsstrich").
+     */
+    static boolean joined(long a, long b, ZoneId zone) {
+        return Math.abs(java.time.temporal.ChronoUnit.DAYS.between(Instant.ofEpochMilli(a).atZone(zone).toLocalDate(),
+                Instant.ofEpochMilli(b).atZone(zone).toLocalDate())) <= 1;
+    }
+
     /** Lowest, highest, mean and change (last minus first) of the points; null without any. */
     static Summary summary(List<Point> oldestFirst) {
         if (oldestFirst == null || oldestFirst.isEmpty()) return null;

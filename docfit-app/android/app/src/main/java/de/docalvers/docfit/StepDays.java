@@ -124,6 +124,11 @@ final class StepDays {
         return Steps.weekMean(days, day);
     }
 
+    /** The mean per day of all days that have steps (Steps.allMean); -1 without any. */
+    long allMean() {
+        return Steps.allMean(days);
+    }
+
     /** All days, newest first - the list of the "Schritte" tab. */
     List<Day> newestFirst() {
         List<Day> out = new ArrayList<>();

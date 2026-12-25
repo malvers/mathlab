@@ -1,6 +1,7 @@
 package de.docalvers.docfit;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -205,5 +206,17 @@ public class HistoryTest {
         String day = History.tipDay(pts.get(1).time, T, false, z);
         assertEquals(day + " · Altea", History.tipHead(pts.get(1), T, false, z));
         assertEquals(History.tipDay(pts.get(0).time, T, false, z), History.tipHead(pts.get(0), T, false, z));
+    }
+
+    private static long at(int month, int day, int hour) {
+        return java.time.ZonedDateTime.of(2026, month, day, hour, 0, 0, 0, BERLIN).toInstant().toEpochMilli();
+    }
+
+    @Test
+    public void noLineAcrossADayWithoutAMeasurement() {
+        assertTrue(History.joined(at(12, 24, 7), at(12, 24, 21), BERLIN));    // twice on one day
+        assertTrue(History.joined(at(12, 23, 1), at(12, 24, 23), BERLIN));    // two days in a row, 46 hours
+        assertFalse(History.joined(at(12, 22, 23), at(12, 24, 1), BERLIN));   // the 23rd is missing, only 26 hours
+        assertTrue(History.joined(at(10, 25, 0), at(10, 26, 0), BERLIN));     // the change to winter time
     }
 }

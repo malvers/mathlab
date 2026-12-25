@@ -227,6 +227,19 @@ public class StepsTest {
     }
 
     @Test
+    public void theDailyMeanIsOverAllDaysWithSteps() {
+        LocalDate today = LocalDate.of(2026, 12, 25);
+        assertEquals(-1, Steps.allMean(new HashMap<>()));
+        StepDays kept = new StepDays();
+        kept.set(today, 3000);
+        kept.set(today.minusDays(1), 6000);
+        kept.set(today.minusDays(2), 0);      // nothing measured: left out
+        kept.set(today.minusDays(40), 9001);  // long before the last seven days: counts too
+        assertEquals(6000, kept.allMean());   // 18001 / 3 = 6000.33
+        assertEquals(4500, kept.weekMean(today));
+    }
+
+    @Test
     public void numbersAreGroupedTheGermanWay() {
         assertEquals("0", Steps.number(0));
         assertEquals("812", Steps.number(812));

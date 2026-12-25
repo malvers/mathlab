@@ -3505,6 +3505,12 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
             List<StepDays.Day> days = stepDays.oldestFirst();
             List<History.Point> pts = Trends.since(Trends.steps(days, today, stepsToday(), zone), from);
             List<History.Point> means = Trends.since(Trends.stepMeans(days, today, zone), from);
+            // a finished day with 0 (Health Connect gave nothing for it) is a day without a measurement: a gap
+            long midnight = today.atStartOfDay(zone).toInstant().toEpochMilli();
+            pts.removeIf(p -> p.value <= 0 && p.time < midnight);
+            java.util.Set<Long> measured = new java.util.HashSet<>();
+            for (History.Point p : pts) measured.add(p.time);
+            means.removeIf(p -> !measured.contains(p.time));
             // under the head the newest day's walking kcal, at the weight of that day (or what is missing for them)
             String kcal = "";
             if (!pts.isEmpty()) {
@@ -4684,7 +4690,7 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
 
     /**
      * Today's steps anew for the "Schritte" tab: without Health Connect's permission the tab asks for it, with it
-     * today's steps and the days before (the mean per day comes from them, Steps.weekMean). Only the sums per day leave
+     * today's steps and the days before (the mean per day comes from them, Steps.allMean). Only the sums per day leave
      * the phone - Sync sends them to the private storage (StepDays).
      */
     private void refreshSteps() {
@@ -5111,10 +5117,9 @@ public class MainActivity extends Activity implements KeywordListener.Callback, 
         stepsBig.setText(n >= 0 ? Steps.number(n) : "–");
         stepsBig.setTextColor(n >= 0 ? pal.stepInk(n) : MUTED);
         stepsBig.setGlitter(n >= 0 && Steps.reached(n) ? pal.glitter : null);   // gold glitter from the goal on
-        // the mean per day of the last seven days, today with them (Doc, 02.12.2026: "Ne, macht er
-        // Tagesdurchschnitt"), from the days of the list and only those with steps (Steps.weekMean); none yet: only
-        // the goal
-        long mean = stepDays.weekMean(LocalDate.now());
+        // the mean per day of all days of the list, today with them (Doc, 25.12.2026: "den Tagesdurchschnitt über
+        // alle"), only those with steps (Steps.allMean); none yet: only the goal
+        long mean = stepDays.allMean();
         if (mean >= 0) {
             stepsMean.setText(Steps.number(mean));
             stepsMean.setTextColor(pal.stepInk(mean));

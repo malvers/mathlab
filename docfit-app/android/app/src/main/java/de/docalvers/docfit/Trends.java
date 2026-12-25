@@ -132,8 +132,8 @@ final class Trends {
     }
 
     /**
-     * The mean of the seven days up to and with each day ("Ø 7 Tage", the same number as "Tagesdurchschnitt" on the
-     * "Schritte" tab: Steps.weekMean - days without steps are left out instead of counting as 0), oldest first; a day
+     * The mean of the seven days up to and with each day ("Ø 7 Tage", the moving average:
+     * Steps.weekMean - days without steps are left out instead of counting as 0), oldest first; a day
      * whose seven days have no steps at all gets no point.
      */
     static List<History.Point> stepMeans(List<StepDays.Day> oldestFirst, java.time.LocalDate todayDate,
