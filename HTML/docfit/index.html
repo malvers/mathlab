@@ -10,8 +10,6 @@
     <link rel="icon" href="icons/tab-icon-32.png" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="icons/tab-icon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-    <!-- only the diameter sign "⌀" of the steps' mean, the glyph Android draws in the app (Noto Sans Symbols) -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&text=%E2%8C%80&display=swap" rel="stylesheet">
     <!-- Doc's own Supabase account (shared SVP login): only that uid may read or write the docfit_* tables (RLS) -->
     <script src="../svp/svp-gate.js"></script>
     <script src="../svp/svp-auth.js"></script>
@@ -278,6 +276,10 @@
         /* the mean per day right under today's number, clearly readable (Doc, 25.12.2026) */
         .steps-mean { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 12px; font-size: 18px; margin: 2px 0 6px; }
         .steps-mean[hidden] { display: none; }
+        /* only the diameter sign "⌀" of the steps' mean, the glyph Android draws in the app: Noto Sans Symbols (SIL OFL 1.1,
+           fonts/OFL.txt), subset to that one character and served from here - no request to Google for it */
+        @font-face { font-family: 'Noto Sans Symbols'; src: url(fonts/noto-sans-symbols-diameter.woff2) format('woff2');
+            unicode-range: U+2300; font-display: swap; }
         /* "⌀ 7.420 · 41 Tage" (Doc, 25.12.2026): the round diameter sign instead of the oval letter "Ø" ("sieht irgendwie
            doof aus" beside Orbitron's square digits), muted like the days - the app's glyph (Noto Sans Symbols, 0.116 to
            0.586 em over the baseline). 37px: about 4/5 of the digits' height (0.47 · 37 ≈ 17px beside 0.72 · 30 ≈ 22px);
