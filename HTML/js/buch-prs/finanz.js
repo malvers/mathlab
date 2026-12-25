@@ -23,6 +23,13 @@ window.BuchPRS && BuchPRS.add('finanz', {
         // (end prs-7)
 
         // book prs-11 mathe10-prs:
+        // tilgung (Kredit = قرضه, Rate = قسط, Tilgung = بازپرداخت, Restschuld = قرض باقی‌مانده, Annuität = قسط ثابت سالانه, low;
+        // Zinsen = ربح, Kapital = سرمایه as prs-5)
+        'Annuitätendarlehen': 'قرضه با قسط ثابت', 'Ratentilgung': 'بازپرداخت مساوی اصل قرض', 'Sparplan': 'پلان پس‌انداز',
+        'Kredit $S_0$ in €': 'قرضه $S_0$ به یورو', 'Sparrate je Jahr $R$ in €': 'پس‌انداز سالانه $R$ به یورو', '€': 'یورو',
+        'Zahlungen Jahr für Jahr als gestapelte Säulen': 'پرداخت‌ها سال به سال به شکل ستون‌های روی هم',
+        'Kapital am Anfang': 'سرمایه در آغاز سال', 'Zinsen': 'ربح', 'Einzahlung': 'پرداخت', 'Kapital am Ende': 'سرمایه در آخر سال',
+        'Restschuld am Anfang': 'قرض باقی‌مانده در آغاز سال', 'Tilgung': 'بازپرداخت', 'Rate': 'قسط', 'Restschuld am Ende': 'قرض باقی‌مانده در آخر سال',
         // (end prs-11)
     },
     phrase: [
@@ -36,6 +43,15 @@ window.BuchPRS && BuchPRS.add('finanz', {
         // (end prs-7)
 
         // book prs-11 mathe10-prs:
+        // tilgung: the colour keys, the two result lines of each model (the euro amounts by the rules)
+        ['Zinsen (Kapital am Jahresende)', 'ربح (سرمایه در آخر سال)'], ['Tilgung (zusammen: die Rate)', 'بازپرداخت (با هم: قسط)'], ['eingezahlt', 'پرداخت‌شده'], ['Zinsen', 'ربح'],
+        ['Endkapital: $K_n = ', 'سرمایهٔ نهایی: $K_n = '], ['Eingezahlt: ', 'پرداخت‌شده: '], [' · Zinsen: <b>', ' · ربح: <b>'],
+        ['</b> (Einzahlung jeweils am Jahresende)', '</b> (هر پرداخت در آخر سال)'],
+        ['Annuität (jedes Jahr gleich): $A = ', 'قسط ثابت سالانه (هر سال یکسان): $A = '],
+        ['Die Zinsen werden jedes Jahr kleiner, die Tilgung wächst. Zinsen insgesamt: <b>', 'ربح هر سال کمتر می‌شود و بازپرداخت زیاد می‌شود. مجموع ربح: <b>'],
+        ['Tilgung (jedes Jahr gleich): $T = ', 'بازپرداخت (هر سال یکسان): $T = '], [' · erste Rate ', ' · قسط اول '], [', letzte Rate ', '، قسط آخر '],
+        ['$ € · erste Rate ', '$ یورو · قسط اول '],
+        ['Die Rate sinkt, weil die Restschuld und damit die Zinsen sinken. Zinsen insgesamt: <b>', 'قسط کم می‌شود، زیرا قرض باقی‌مانده و همراه آن ربح کم می‌شود. مجموع ربح: <b>'],
         // (end prs-11)
     ],
     rule: [
@@ -53,6 +69,9 @@ window.BuchPRS && BuchPRS.add('finanz', {
         // (end prs-7)
 
         // book prs-11 mathe10-prs:
+        // money of tilgung: "1.234,56 €" in a cell, before " ·" or "," → "1 234,56 یورو" (thousands with U+00A0; only there, so no
+        // euro sentence of another module's phrases is changed before it is looked up)
+        [/(\d{1,3}(?:\.\d{3})*)(,\d+)? €(?=<| ·|,)/g, (m, n, d) => n.replace(/\./g, '\u00a0') + (d || '') + ' یورو'],
         // (end prs-11)
     ]
 });

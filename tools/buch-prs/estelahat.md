@@ -627,6 +627,47 @@ prs-10 blocks of `js/buch-prs/geometrie.js`, `daten.js`, `gleichungen.js`, `zahl
 
 ### prs-11 mathe10-prs (Oberschule 10)
 
+Decided 25.12.2026 (prs-11). Grade 10 = صنف دهم (first grade of ثانوی / لیسه, said on the start page with the Realschulabschluss
+after it); Latin letters for variables and points and sin, cos, tan as prs-9. Also the words of `js/buch-prs/os10.js` and of the
+prs-11 blocks in `trigonometrie.js`, `spiele.js`, `finanz.js`, `exponential.js` (they serve mathegy10-prs too). (low) = my choice.
+
+- **Triangles:** Sinussatz / Kosinussatz = **قضیهٔ ساین / قضیهٔ کوساین** (low; IS9 names the ratios only) · Gegenwinkel = زاویهٔ مقابل ·
+  eingeschlossener Winkel = زاویهٔ بین دو ضلع · Korrekturterm = حد اصلاحی (low) · Winkelsumme = مجموع زاویه‌ها · Haus der Vierecke =
+  خانهٔ چهارضلعی‌ها (prs-5) · Vieleck = **مضلع**, n-Eck = n‌ضلعی, regelmäßig = منتظم · Mittelpunktswinkel = زاویهٔ مرکزی · Umkreis =
+  دایرهٔ محیطی · Höhe $h_c$ = ارتفاع $h_c$ · dreieckloeser: SSS … = ض ض ض … (prs-4/prs-9), "zwei Dreiecke" = حالت دوجوابی ض ض ز ·
+  Satteldach / Giebel / First / Sparren = بام دوطرفه / سهٔ بام / نوک بام / تیر بام (prs-9) · Heron = هرون اسکندرانی, Aryabhata = آریابهاتا.
+- **Functions:** Potenzfunktion = **تابع طاقتی** · Parabel / Hyperbel = پارابول / هایپربول (prs-8/9) · Asymptote = مجانب ·
+  Polstelle = **قطب** (low) · umgekehrt proportional = متناسب معکوس · Monotonie = صعودی و نزولی بودن (یکنوایی named once) ·
+  Exponentialfunktion = **تابع نمایی** · Wachstum / Zerfall = **رشد / زوال** (low) · Wachstumsfaktor = ضریب رشد · Anfangswert =
+  قیمت آغازین · Halbwertszeit = **نیم‌عمر** · Bestand = مقدار, Schranke = حد, beschränkt / logistisch = محدود / لوجستیک (low) ·
+  rekursiv / explizit = بازگشتی / صریح · Sinusfunktion = تابع ساین · Bogenmaß = **رادیان** · Einheitskreis = **دایرهٔ واحد** ·
+  Amplitude = **امپلیتود** · Periode = **دوره**, periodisch = متناوب (prs-8) · Mittellinie / Mittellage = خط وسط · Funktionsklasse =
+  نوع تابع · ganzrational / gebrochenrational = کثیرالحدودی / ناطق کسری (low) · logarithmisch = لوگاریتمی · Verknüpfung = عملیه,
+  innere / äußere Funktion = تابع داخلی / خارجی · Rechenschieber = خط‌کش محاسبه (low) · Skizze = خاکه (prs-5).
+- **Chance:** Zufallsgröße = متحول تصادفی (prs-8) · Erwartungswert = **قیمت متوقع** (low; Iranian امید ریاضی avoided) ·
+  Wahrscheinlichkeitsverteilung = توزیع احتمال · fair = عادلانه · Gewinn (game) = **برد**, Einsatz = شرط (prs-8), Auszahlung = جایزه ·
+  Standardabweichung = انحراف معیاری · Risiko = خطر · Simulation = شبیه‌سازی · Schätzwert = قیمت تخمینی · Gesetz der großen Zahlen =
+  قانون اعداد بزرگ · Reihe / parallel (components) = پی‌درپی / موازی · Urne, Kugel, Zurücklegen = ظرف، مهره، برگرداندن (prs-8) ·
+  Ergebnis (outcome) = نتیجه, but the word Ergebnis of gy6/os5 (a computed result) stays جواب.
+- **Money:** Bruttolohn / Nettolohn = **معاش ناخالص / معاش خالص** · Lohnsteuer = مالیات معاش · Sozialabgaben = سهم بیمه‌های اجتماعی ·
+  Arbeitgeberanteil = سهم کارفرما · Renten- / Kranken- / Pflege- / Arbeitslosenversicherung = بیمهٔ تقاعد / صحی / مراقبت / بیکاری ·
+  Haushaltsplan = بودجهٔ خانه · Kaufkraft = قدرت خرید · Kredit = قرضه · Rate = قسط · Tilgung = بازپرداخت · Restschuld = قرض باقی‌مانده ·
+  Annuitätendarlehen = قرضه با قسط ثابت, Annuität = قسط ثابت سالانه, Ratentilgung = بازپرداخت مساوی اصل قرض (low) · Sparplan = پلان
+  پس‌انداز · effektiver Jahreszins = نرخ ربح مؤثر سالانه · Schuldenfalle = دام قرض · Dispokredit = قرضهٔ اضافه‌برداشت, Girokonto =
+  حساب جاری, Zinseszins = ربح مرکب (prs-5) · Sparkasse = صندوق پس‌انداز.
+- **Solids:** Kegelstumpf / Pyramidenstumpf = **مخروط ناقص / هرم ناقص** (prs-6/9), Stumpf = جسم ناقص · Mantellinie = مولد ·
+  Spitzkörper = اجسام نوک‌دار · Achsenschnitt = مقطع محوری · Werkstück = پرزه · Dichte = کثافت, Beton = کانکریت (prs-5).
+- **Surveying (elective):** Vermessung = **مساحی** (Afghan; سروی is Umfrage) · Försterdreieck = مثلث جنگلبان (prs-8) · Messrad = چرخ
+  اندازه‌گیری · Peilstab = چوب نشانه‌گیری · Daumensprung = پریدن شست · Standlinie = خط قاعده · Höhenwinkel = زاویهٔ ارتفاع (prs-9) ·
+  Nivellieren = ترازیابی · Triangulation = مثلث‌بندی · Strahlensatz = قضیهٔ نیم‌خط‌ها (prs-8).
+- **Names, everyday:** مریم، احمد (Anna, Ben)، لیلا (Lea) · بازار جشن (Weihnachtsmarkt), جشن مکتب, قلک, موبایل / سمارت‌فون,
+  تکت لاتری, سطل, گلدان, سرپوش چراغ, گادر, اکواریوم, چراغ ترافیک, کتاره, حوض, حویلی مکتب. Money stays یورو.
+- **Notation helpers of this book:** formula-only and signed-number lists in `<bdi dir="ltr">` (as prs-3/prs-9); units out of the
+  chapter TeX; points $P(2;\ 4)$; Dari never inside chapter TeX (P of "Summe 7" written in words). **Inline SVGs of a chapter** (lb4-2,
+  lb4-3) get `dir="ltr"` on their `.b-svgbox` (a `dir` on the `<svg>` itself does nothing in Chrome) and Dari labels inside U+2067 …
+  U+2069. Widget euro rules only where the strings of their own widget need them (a general "N € → N یورو" rule would change the
+  euro sentences of other modules' phrases before they are looked up). Axis labels keep the "t به ساعت" pattern of gy8/funktionen.
+
 ### prs-12 mathegy10-prs (Gymnasium 10)
 
 ### prs-13 mathegy11-prs (Gymnasium 11)
