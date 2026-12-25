@@ -48,7 +48,7 @@ window.BuchPRS && BuchPRS.add('gy8', {
         'Ähnlich!': 'متشابه!', 'Die drei Punkte liegen auf einer Geraden: Das ist kein Dreieck.': 'سه نقطه روی یک خط مستقیم قرار دارند: این مثلث نیست.',
         // gulliver8
         'k = 12 (Gulliver)': 'k = 12 (گالیور)', 'Streckfaktor': 'ضریب تجانس', 'großer Würfel': 'مکعب بزرگ', 'Faktor': 'ضریب',
-        'Kantenlänge': 'طول ضلع', 'Oberfläche': 'مساحت سطوح', 'Volumen': 'حجم',
+        'Kantenlänge': 'طول ضلع', 'Oberfläche': 'مساحت تمام سطوح', 'Volumen': 'حجم',
         // schatten8 (Försterdreieck = مثلث جنگلبان)
         'Schattenmethode': 'روش سایه', 'Försterdreieck': 'مثلث جنگلبان', 'Methode': 'روش', 'Sonnenhöhe': 'ارتفاع آفتاب', 'Abstand $d$ zum Baum': 'فاصلهٔ $d$ تا درخت',
         'Höhe ausrechnen': 'ارتفاع را حساب کنید', 'Neuer Baum': 'درخت نو', 'Stab 2 m': 'چوب 2 متر', 'Treffer!': 'درست زدید!',

@@ -29,6 +29,7 @@ window.BuchPRS && BuchPRS.add('daten', {
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
+        [' und ', ' و '],
         // book prs-6 mathegy7-prs:
         // achsentrick
         ['Tatsächlich: $', 'در حقیقت: $'], ['Mitglieder eines Sportvereins. Die letzte Säule <b>wirkt</b> ', 'اعضای یک باشگاه ورزشی. ستون آخر '],

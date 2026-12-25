@@ -128,7 +128,7 @@ window.BuchPRS && BuchPRS.add('os8', {
         ['($x$ in Kilometer, $y$ in €)', '($x$ به کیلومتر، $y$ به یورو)'],
         ['Beide Tarife kosten gleich viel pro Einheit, die Geraden sind parallel. ', 'قیمت هر دو تعرفه برای هر واحد یکسان است، خط‌ها موازی اند. '],
         ['Die Tarife sind gleich teuer.', 'قیمت هر دو تعرفه برابر است.'],
-        ['Gleichsetzen: $', 'برابر قرار دادن: $'], ['$ ergibt $x \\approx ', '$ نتیجه می‌دهد $x \\approx '],
+        ['Gleichsetzen: $', 'مساوی قرار دادن: $'], ['$ ergibt $x \\approx ', '$ نتیجه می‌دهد $x \\approx '],
         // rosetteos8
         ['Jedes Blatt besteht aus zwei Kreisbögen mit dem Radius $r$ vom Mittelpunkt zu einem Punkt auf der Kreislinie. ',
             'هر گلبرگ از دو قوس دایره با شعاع $r$ از مرکز تا یک نقطه روی محیط دایره ساخته شده است. '],

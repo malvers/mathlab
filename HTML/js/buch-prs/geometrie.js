@@ -87,6 +87,8 @@ window.BuchPRS && BuchPRS.add('geometrie', {
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
+        // vieleck: "Also $3{,}10583 < \pi < 3{,}21539$, Abstand $0{,}10956$."
+        [/Also \$([^$]*)\$, Abstand \$([^$]*)\$\./g, (m, a, b) => 'پس $' + a + '$، فاصله $' + b + '$.'],
         // book prs-1 mathe5-prs:
         // (end prs-1)
 

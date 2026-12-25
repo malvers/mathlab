@@ -81,7 +81,8 @@
         [/\(([-−]?\d+(?:,\d+)?) \| ([-−]?\d+(?:,\d+)?)\)/g, '($1; $2)'],
         // × for a product written with "·" between numbers outside TeX (SVG and canvas labels: "3 · 4 = 12"); the TeX
         // \cdot is a KaTeX macro in js/buch.js
-        [/(\d|\)) · (?=[\d(])/g, '$1 × ']
+        // (only in a calculation, with "=": "Geordnet: 8 · 12 · 15" is a list and keeps its dots)
+        [/^[\s\S]*$/, s => /=/.test(s) ? s.replace(/(\d|\)) · (?=[\d(])/g, '$1 × ') : s]
     ];
     // after the rules of the module files
     const RULE_LAST = [

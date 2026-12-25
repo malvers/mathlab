@@ -44,6 +44,11 @@
 @font-face { font-family: 'Lab Ziffern'; font-style: normal; font-weight: 700; src: url('../fonts/vazirmatn-fd-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039; }
 @font-face { font-family: 'Lab Ziffern'; font-style: italic; font-weight: 400; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039; }
 @font-face { font-family: 'Lab Ziffern'; font-style: italic; font-weight: 700; src: url('../fonts/vazirmatn-fd-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039; }
+/* 'Dari Ziffern': only the Persian digits, for labels in a system font (Times New Roman) that keep their own letters */
+@font-face { font-family: 'Dari Ziffern'; font-style: normal; font-weight: 400; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039; }
+@font-face { font-family: 'Dari Ziffern'; font-style: normal; font-weight: 700; src: url('../fonts/vazirmatn-fd-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039; }
+@font-face { font-family: 'Dari Ziffern'; font-style: italic; font-weight: 400; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039; }
+@font-face { font-family: 'Dari Ziffern'; font-style: italic; font-weight: 700; src: url('../fonts/vazirmatn-fd-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039; }
 /* KaTeX: Persian digits in the formulas too (the MathType formulas of the Afghan books do it), Dari words in \text{…};
  * a little smaller, KaTeX draws its formulas at 1.21 em and Vazirmatn's digits are tall */
 @font-face { font-family: 'KaTeX_Main'; font-style: normal; font-weight: 400; size-adjust: 88%; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2');
@@ -83,6 +88,11 @@
 [dir="rtl"] [data-widget] :is(p, li, dd, dt, h3, h4, h5, label, button, figcaption, caption, td, th, output, legend, summary, small, b, i, span, div, a):not(.katex, .katex *) {
     unicode-bidi: plaintext;
 }
+/* SVG labels as well ("12 متر", "a ضلع مقابل"): the first letter decides; text-anchor keeps its left-to-right meaning */
+[dir="rtl"] [data-widget] text, [dir="rtl"] .b-main svg text { unicode-bidi: plaintext; }
+/* labels the book CSS sets in Times New Roman (side lengths, angles, areas in geometry pictures): their digits Persian too */
+[dir="rtl"] :is(.g-area, .g-side, .g-ang, .bf8-in, .bf8-side, .sc8-it, .vn-name, .zb-name) { font-family: 'Dari Ziffern', 'Times New Roman', serif; }
+
 /* tables whose columns are digit places (place-value table, written calculation, magic square): the highest place on the
  * left, as the digits of the number stand - add the class of such a table here, never mirror it. A table of that class
  * that is no digit table (os5-sw is also the look of other tables) says so with dir="rtl" in the chapter. Its scroll box

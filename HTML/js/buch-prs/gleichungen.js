@@ -11,6 +11,9 @@
 window.BuchPRS && BuchPRS.add('gleichungen', {
     word: {
         // prs0: (shared words of this module, by the orchestrator)
+        // ungleichung (GY 8): Relationszeichen = علامهٔ نامساوات, Zahlenstrahl = محور اعداد, Probe = امتحان
+        'Relationszeichen': 'علامهٔ نامساوات', '$a$ (Zahl vor dem $x$)': '$a$ (عدد پیش از $x$)', '$c$ (rechte Seite)': '$c$ (طرف راست)',
+        'Probe': 'امتحان',
         // book prs-6 mathegy7-prs:
         // waage (Umformung = تبدیل, Tipp = رهنمایی, Zurück = برگشت are words of js/buch-prs.js; the placeholder with ÷, which the widget reads too; each example in a left-to-right isolate)
         'z. B. −3 oder :4 oder −2x': 'مثلاً \u2066−3\u2069 یا \u2066÷4\u2069 یا \u2066−2x\u2069', 'Anwenden': 'اجرا', 'Neue Gleichung': 'معادلهٔ جدید',
@@ -18,6 +21,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
+        ['Zahlenstrahl mit der Lösungsmenge', 'محور اعداد با ست حل'],
+        ['durch eine negative Zahl: Das Zeichen dreht sich um!', 'تقسیم بر یک عدد منفی: علامه برعکس می‌شود!'],
+        ['Zieh die <b>Probe</b> über den Zahlenstrahl. $x = ', '<b>امتحان</b> را روی محور اعداد جابه‌جا کنید. $x = '],
         // book prs-6 mathegy7-prs:
         // waage (Lösung = حل; L = ℝ and L = { } said in words, as the chapter texts of prs-5 and prs-6)
         ['Gelöst: $x = ', 'حل شد: $x = '], ['$. Mach die Probe: Setz den Wert in die erste Zeile ein.', '$. امتحان کنید: این قیمت را در سطر اول قرار دهید.'],
@@ -34,6 +40,12 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
     ],
     rule: [
         // prs0: (shared words of this module, by the orchestrator)
+        // ungleichung: the sentences around the parked spans are rules; the solution set stays L = {…} as the German book writes it
+        [/<span class="ug-op">heißt \$/g, () => '<span class="ug-op">یعنی $'],
+        [/Das stimmt für jede Zahl: <span class="b-res">/g, () => 'این برای هر عدد درست است: <span class="b-res">'],
+        [/Das stimmt für keine Zahl: <span class="b-res">/g, () => 'این برای هیچ عددی درست نیست: <span class="b-res">'],
+        [/\$ ist <b class="ug-yes">wahr<\/b>: Die Zahl gehört zur Lösungsmenge\./g, () => '$ <b class="ug-yes">درست</b> است: این عدد به ست حل تعلق دارد.'],
+        [/\$ ist <b class="ug-no">falsch<\/b>: Die Zahl gehört nicht dazu\./g, () => '$ <b class="ug-no">نادرست</b> است: این عدد به آن تعلق ندارد.'],
         // book prs-6 mathegy7-prs:
         // waage: a division in the column of the steps and in the hint is ÷ (notation.md): "$\big|\; :\,4$" → "$\big|\; \div 4$"
         [/\\big\|\\; :(?:\\,)?/g, '\\big|\\; \\div '],

@@ -16,7 +16,7 @@ window.BuchPRS && BuchPRS.add('gy7', {
         'Von vorn': 'از سر', 'Nächster Schritt': 'قدم بعدی', 'Alle Schritte': 'همهٔ قدم‌ها', 'Schrägbild': 'تصویر مایل', 'Netz': 'شکل باز شده',
         // the solids of BODY and the 3D stage Stage7 (helpers of the module): مکعب، مکعب مستطیل، منشور، هرم؛ the regular solids with سطح (TG5: face)
         'Würfel': 'مکعب', 'Quader': 'مکعب مستطیل', 'Dreiecksprisma': 'منشور مثلثی', 'Sechseckprisma': 'منشور شش‌ضلعی',
-        'Quadratische Pyramide': 'هرم مربعی', 'Quadr. Pyramide': 'هرم مربعی', 'Dreieckspyramide': 'هرم مثلثی', 'Pyramidenstumpf': 'هرم ناقص',
+        'Quadratische Pyramide': 'هرم مربع‌القاعده', 'Quadr. Pyramide': 'هرم مربعی', 'Dreieckspyramide': 'هرم مثلثی', 'Pyramidenstumpf': 'هرم ناقص',
         'Tetraeder': 'چهارسطحی', 'Oktaeder': 'هشت‌سطحی', 'Dodekaeder': 'دوازده‌سطحی', 'Ikosaeder': 'بیست‌سطحی',
         'Körper in 3D': 'جسم سه‌بعدی', 'Ziehen zum Drehen': 'برای چرخاندن بکشید',
         // prozent7 (Grundwert = مقدار اصلی G, Prozentwert = مقدار فیصدی W, Prozentsatz = نرخ فیصدی p, as prs-5)
@@ -293,7 +293,7 @@ window.BuchPRS && BuchPRS.add('gy7', {
             (m, a, b) => 'خط ربط به $B_0\'\'$ می‌رسد. قطعه خط ' + a + '$\\overline{S\'\'B_0\'\'}$' + b + ' <b>طول حقیقی</b> را نشان می‌دهد.'],
         ...(() => {
             const B = { 'Würfel': 'مکعب', 'Quader': 'مکعب مستطیل', 'Dreiecksprisma': 'منشور مثلثی', 'Sechseckprisma': 'منشور شش‌ضلعی',
-                'Quadratische Pyramide': 'هرم مربعی', 'Dreieckspyramide': 'هرم مثلثی', 'Pyramidenstumpf': 'هرم ناقص',
+                'Quadratische Pyramide': 'هرم مربع‌القاعده', 'Dreieckspyramide': 'هرم مثلثی', 'Pyramidenstumpf': 'هرم ناقص',
                 'Tetraeder': 'چهارسطحی', 'Oktaeder': 'هشت‌سطحی', 'Dodekaeder': 'دوازده‌سطحی', 'Ikosaeder': 'بیست‌سطحی' };
             const N = { 'Dreieck': 'مثلث', 'Viereck': 'چهارضلعی', 'Fünfeck': 'پنج‌ضلعی', 'Sechseck': 'شش‌ضلعی' };
             const NP = { 'Dreieck': 'مثلث‌های', 'Viereck': 'مربع‌های', 'Fünfeck': 'پنج‌ضلعی‌های', 'Sechseck': 'شش‌ضلعی‌های' };

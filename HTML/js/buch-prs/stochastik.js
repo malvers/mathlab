@@ -24,7 +24,7 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         'beide gleich': 'هر دو یکسان', 'alle gleich': 'همه یکسان', 'leeren': 'پاک کردن', 'Baumdiagramm der Urne': 'دیاگرام درختی ظرف',
         'unmöglich': 'ناممکن',
         // simulation
-        'Münze': 'سکه', 'Würfel': 'دانهٔ تاس', 'Zwei Würfel': 'دو دانهٔ تاس', 'Urne': 'ظرف', 'De Méré': 'دو مِره', 'Wappen': 'شیر', 'Sechs': 'شش',
+        'Münze': 'سکه', 'Zwei Würfel': 'دو دانهٔ تاس', 'Urne': 'ظرف', 'De Méré': 'دو مِره', 'Wappen': 'شیر', 'Sechs': 'شش',
         'Augensumme 7': 'مجموع خال‌ها 7', 'beide rot (3 rot, 2 blau, ohne Zurücklegen)': 'هر دو سرخ (3 سرخ، 2 آبی، بدون برگرداندن)',
         'mindestens eine Sechs in vier Würfen': 'دست کم یک شش در چهار پرتاب', 'Zufallsversuch': 'تجربهٔ تصادفی', 'Durchführen:': 'اجرا کنید:',
         'Relative Häufigkeit in Abhängigkeit von der Anzahl der Versuche': 'فریکونسی نسبی نظر به تعداد آزمایش‌ها',
@@ -78,6 +78,8 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-8)
     ],
     rule: [
+        // prs0: "Würfel" is a die here and a cube in gy7 (no page loads both): a rule, not a second word
+        [/^Würfel$/, 'دانهٔ تاس'],
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-8 mathegy8-prs:
         // ziegen: the doors with their numbers (the sentences first, then the bare "Tür 1")

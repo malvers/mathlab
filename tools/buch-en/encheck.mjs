@@ -94,7 +94,7 @@ for (const f of files) {
       // Ukrainian: a line with a Latin word of five letters or more outside the maths and the allowed names
       const lat = src.uk ? [...new Set(lines.filter(l => /(?<![\p{L}])[A-Za-zÄÖÜäöüß]{5,}(?![\p{L}])/u.test(l.replace(ALLOW, '').replace(/Solita|Claude|Anthropic|Wikimedia|Commons|YouTube|docalvers|Orbitron|Raleway|English|edition|Edición|española|Edizione|italiana|Édition|française|Edição|portuguesa|Nederlandse|editie|Türkçe|baskı|Oberschule|Gymnasium|Berufliches|Fachoberschule|Abitur|Hauptschulabschluss|Realschulabschluss|Lernbereich|Wahlbereich/g, ''))))] : [];
       // Dari: digits in a font without the Persian digits of js/buch-prs.css stay 0-9 on the page
-      const FD = /^["']?(Lab Ziffern|Raleway|Orbitron|KaTeX_\w+)["']?$/;
+      const FD = /^["']?(Lab Ziffern|Dari Ziffern|Raleway|Orbitron|KaTeX_\w+)["']?$/;
       const ld = [];
       if (src.rtl) {
         const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

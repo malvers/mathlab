@@ -51,7 +51,7 @@ window.BuchPRS && BuchPRS.add('os9', {
             'ارتفاع، سهٔ بام را به دو مثلث قایم‌الزاویهٔ مساوی تقسیم می‌کند. لبه‌های بیرون‌آمدهٔ بام این‌جا حساب نشده‌اند.',
         // kugelos9 (Kugel = کره, Zylinder = استوانه; the letters O, V, V_Z of the German book stay)
         'Radius gegeben': 'شعاع معلوم است', 'Volumen gegeben': 'حجم معلوم است', 'Volumen $V$': 'حجم $V$', 'Radius $r$': 'شعاع $r$',
-        'Radius': 'شعاع', 'Oberfläche': 'مساحت سطح', 'Volumen': 'حجم', 'Zylinder darum': 'استوانهٔ دور کره',
+        'Radius': 'شعاع', 'Oberfläche': 'مساحت تمام سطوح', 'Volumen': 'حجم', 'Zylinder darum': 'استوانهٔ دور کره',
         'Eine Kugel in einem Zylinder, der genau um sie passt': 'یک کره در استوانه‌ای که پوره دور آن جا می‌شود',
         'Die Kugel füllt immer genau $\\tfrac{2}{3}$ des Zylinders, der um sie passt. Das hat Archimedes entdeckt.':
             'کره همیشه پوره $\\tfrac{2}{3}$ استوانه‌ای را پر می‌کند که دور آن جا می‌شود. این را ارشمیدس کشف کرد.',
@@ -76,7 +76,7 @@ window.BuchPRS && BuchPRS.add('os9', {
         'Jede Zahl ist die Summe der beiden davor. Die Quotienten springen abwechselnd über und unter die grüne Linie $\\Phi \\approx 1{,}618$ und kommen ihr immer näher.':
             'هر عدد مجموع دو عدد پیش از خود است. خارج قسمت‌ها به نوبت بالا و پایین خط سبز $\\Phi \\approx 1{,}618$ می‌جهند و همیشه به آن نزدیک‌تر می‌شوند.',
         // spannweiteos9 (Mittelwert = اوسط, Zentralwert = میانه, Spannweite = ساحهٔ تغییرات (low), Ausreißer = قیمت دورافتاده (low))
-        'Ausreißer zu A (5,8 m)': 'قیمت دورافتاده به A (5,8 متر)', 'Ausreißer weg': 'حذف قیمت دورافتاده', 'Streuung von B': 'پراکندگی B',
+        'Ausreißer zu A (5,8 m)': 'قیمت دورافتاده به A (5,8 متر)', 'Ausreißer weg': 'برداشتن قیمت پرت', 'Streuung von B': 'پراکندگی B',
         'GRUPPE A': '\u2067گروه A\u2069', 'GRUPPE B': '\u2067گروه B\u2069', 'kleinster Wert': 'کوچک‌ترین قیمت', 'größter Wert': 'بزرگ‌ترین قیمت',
         'Mittelwert': 'اوسط', 'Zentralwert': 'میانه', 'Spannweite': 'ساحهٔ تغییرات',
         'Weitsprungweiten zweier Gruppen mit Mittelwert und Spannweite': 'فاصله‌های پرش طول دو گروه با اوسط و ساحهٔ تغییرات',
