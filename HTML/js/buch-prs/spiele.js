@@ -88,9 +88,10 @@ window.BuchPRS && BuchPRS.add('spiele', {
         [/<th>Ergebnis<\/th>/g, '<th>نتیجه</th>'],
         // fairesspiel: "Gespielt: 1.000 Spiele …" (thousands with U+00A0)
         [/Gespielt: ([\d.]+) Spiele, mittlerer Gewinn <b>/g, (m, n) => 'بازی‌شده: ' + n.replace(/\./g, '\u00a0') + ' بازی، برد اوسط <b>'],
-        // spielstreuung: the gains with their probabilities; the balances keep the "·" between them (js/buch-prs.js makes × of it)
+        // spielstreuung: the gains with their probabilities; the balances "+12 · −5 · 0" keep the "·" between them (js/buch-prs.js
+        // makes × of it before a 0) and run left to right in an isolate (a signed number in a Dari line shows its sign on the wrong side)
         [/\$ € mit \$/g, '$$ یورو با احتمال $$'],
-        [/(Kontostände nach 100 Runden: )([^€]*)€/g, (m, a, v) => a + v.replace(/ × /g, ' · ') + '€'],
+        [/(Kontostände nach 100 Runden: )([^€]*?) €/g, (m, a, v) => a + '\u2066' + v.replace(/ × /g, ' · ') + '\u2069 €'],
         // money: the slider values "2,00 €" and "$ €" after a formula → یورو (the other euro amounts are in the phrases: a general
         // rule would also change the euro sentences of the prs-8 phrases above before they are looked up)
         [/^(\d+(?:,\d+)?) €$/, '$1\u00a0یورو'],
