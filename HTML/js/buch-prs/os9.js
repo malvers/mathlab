@@ -101,7 +101,7 @@ window.BuchPRS && BuchPRS.add('os9', {
         ['Nullstellen (türkis): ', 'صفرهای تابع (فیروزه‌ای): '], ['genau eine, $x_0 = ', 'پوره یکی، $x_0 = '],
         ['keine, die Parabel trifft die x-Achse nicht', 'هیچ، پارابول محور x را قطع نمی‌کند'],
         // quadglos9
-        ['$ &nbsp; mit $p = ', '$ &nbsp; با $p = '],
+        ['$ &nbsp; mit $p = ', '$ &nbsp; با $p = '], ['$, $q = ', '$، $q = '],
         ['<b>Zwei Lösungen</b>, weil die Diskriminante $D = ', '<b>دو حل</b>، زیرا دیسکریمینانت $D = '], [' &gt; 0$ ist: $x_1 ', ' &gt; 0$ است: $x_1 '],
         ['<b>Genau eine Lösung</b>, weil $D = 0$ ist: $x = ', '<b>پوره یک حل</b>، زیرا $D = 0$ است: $x = '],
         ['$. Der Scheitelpunkt liegt auf der x-Achse.', '$. رأس پارابول روی محور x قرار دارد.'],
