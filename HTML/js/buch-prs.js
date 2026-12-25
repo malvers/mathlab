@@ -208,9 +208,9 @@
         // ("5.000", "10.000 €", "2.400,50 €"), gets a no-break space U+00A0 (5 000; bidi class CS, so the groups keep their
         // order in a right-to-left line - a plain space would swap them; U+202F is too thin in Vazirmatn) - only a whole short string
         // of one number with at most € or %, so an SVG path or a decimal point is never touched
-        if (typeof s === 'string' && THOU.test(s)) return thou(s);
+        if (typeof s === 'string' && THOU.test(s)) { s = thou(s); if (!/€/.test(s)) return s; }   // Dari: € goes on to the rules
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·%\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
+        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·%€\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
         if (dirty) compile();
         const m = memo[kind];
         let r = m.get(s);

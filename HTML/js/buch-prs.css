@@ -39,6 +39,19 @@
     unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
 /* Orbitron's digits: one weight for all (a second weight range would split the family) */
 @font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-semibold.woff2') format('woff2'); unicode-range: U+0030-0039; }
+/* Outfit (fonts/outfit.css: 200-700), the face of some figures (tree diagrams): Persian letters and digits as well */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 200; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-medium.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-semibold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/vazirmatn-fd-nl-bold.woff2') format('woff2');
+    unicode-range: U+0030-0039, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
 /* 'Lab Ziffern' (js/lab-schrift.css) is KaTeX's Computer Modern for the digits of a sentence: here the Persian digits */
 @font-face { font-family: 'Lab Ziffern'; font-style: normal; font-weight: 400; src: url('../fonts/vazirmatn-fd-nl-regular.woff2') format('woff2'); unicode-range: U+0030-0039; }
 @font-face { font-family: 'Lab Ziffern'; font-style: normal; font-weight: 700; src: url('../fonts/vazirmatn-fd-nl-bold.woff2') format('woff2'); unicode-range: U+0030-0039; }
@@ -88,6 +101,9 @@
 [dir="rtl"] [data-widget] :is(p, li, dd, dt, h3, h4, h5, label, button, figcaption, caption, td, th, output, legend, summary, small, b, i, span, div, a):not(.katex, .katex *) {
     unicode-bidi: plaintext;
 }
+/* a figure in the chapter text (an inline SVG, a .b-svgbox outside a widget) is drawn left to right as well - in a
+ * right-to-left block text-anchor start/end would swap the sides of its labels */
+[dir="rtl"] .b-main :is(.b-svgbox, svg) { direction: ltr; }
 /* SVG labels as well ("12 متر", "a ضلع مقابل"): the first letter decides; text-anchor keeps its left-to-right meaning */
 [dir="rtl"] [data-widget] text, [dir="rtl"] .b-main svg text { unicode-bidi: plaintext; }
 /* labels the book CSS sets in Times New Roman (side lengths, angles, areas in geometry pictures): their digits Persian too */

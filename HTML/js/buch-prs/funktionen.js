@@ -212,7 +212,8 @@ window.BuchPRS && BuchPRS.add('funktionen', {
         [/Keine Lösung: \$([^$]*)\^x\$ ist immer positiv, kann also nie \$([^$]*)\$ werden\./g,
             (m, a, b) => 'حل ندارد: $' + a + '^x$ همیشه مثبت است، پس هرگز $' + b + '$ نمی‌شود.'],
         // parameter (GY 9/10): "Der Graph ist A, B." → «گراف A، B است.»; the pieces of the list
-        [/Der Graph ist ([^<]*)\.(?=<\/p>)/g, (m, t) => 'گراف ' + t.replace(/, (?=gespiegelt|in \$|um \$|mit \$c)/g, '، ') + ' است.'],
+        // (not the os8 sentence "Der Graph ist eine Gerade durch den Ursprung …" - os8.js has it whole, OS 8 loads both)
+        [/Der Graph ist (?!eine Gerade durch den Ursprung)([^<]*)\.(?=<\/p>)/g, (m, t) => 'گراف ' + t.replace(/, (?=gespiegelt|in \$|um \$|mit \$c)/g, '، ') + ' است.'],
         [/gespiegelt an der \$([xy])\$-Achse und mit \$([^$]+)\$ (gestreckt|gestaucht)/g,
             (m, ax, f, w) => 'نسبت به محور $' + ax + '$ منعکس و با ضریب $' + f + '$ ' + (w === 'gestreckt' ? 'کشیده' : 'فشرده') + ' شده'],
         [/gespiegelt an der \$([xy])\$-Achse, in \$x\$-Richtung mit Faktor (\$[^$]+\$)/g,
