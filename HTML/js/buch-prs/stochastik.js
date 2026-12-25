@@ -47,6 +47,27 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-8)
 
         // book prs-13 mathegy11-prs:
+        // unabhaengig, vierfeld-trainer (lb4-1): stochastisch unabhängig = مستقل (استقلال احتمالی), unvereinbar = ناسازگار (prs-8),
+        // Vierfeldertafel = جدول چهارخانه‌ای
+        'Unabhängig machen': 'مستقل ساختن', 'Unvereinbar machen': 'ناسازگار ساختن',
+        'Anzahlen': 'تعدادها', 'Wahrscheinlichkeiten': 'احتمال‌ها', 'Neue Tafel': 'جدول نو', 'Darstellung': 'نمایش',
+        'A und B': 'A و B', 'A und nicht B': 'A و نه B', 'nicht A und B': 'نه A و B', 'nicht A und nicht B': 'نه A و نه B',
+        'A gesamt': 'مجموع A', 'nicht A gesamt': 'مجموع نه A', 'B gesamt': 'مجموع B', 'nicht B gesamt': 'مجموع نه B', 'gesamt': 'مجموع',
+        // histo-hero (start pages): Histogramm = هستوگرام (prs-8), Binomialverteilung = توزیع دوحده‌ای
+        'Histogramm einer Wahrscheinlichkeitsverteilung': 'هستوگرام یک توزیع احتمال', 'Histogramm einer Binomialverteilung': 'هستوگرام یک توزیع دوحده‌ای',
+        // bernoulli-baum, binomial, pascal (lb4-2): Bernoulli-Kette = زنجیرهٔ برنولی, Treffer = موفقیت (the tree letters T / N stay, named in
+        // the chapter text), Trefferwahrscheinlichkeit = احتمال موفقیت, Pascalsches Dreieck = مثلث پاسکال, \binom stays
+        'Stufen $n$:': 'مرحله‌ها $n$:', 'Anzahl der Stufen': 'تعداد مرحله‌ها', 'Trefferwahrscheinlichkeit $p$': 'احتمال موفقیت $p$',
+        'Genau $k$ Treffer:': 'پوره $k$ موفقیت:', 'Anzahl der Treffer': 'تعداد موفقیت‌ها', 'Baumdiagramm einer Bernoulli-Kette': 'دیاگرام درختی یک زنجیرهٔ برنولی',
+        'Anzahl der Versuche $n$': 'تعداد آزمایش‌ها $n$', 'Was wird berechnet?': 'چه چیزی محاسبه شود؟',
+        'Histogramm der Binomialverteilung': 'هستوگرام توزیع دوحده‌ای', '$n$ (Zeile)': '$n$ (سطر)', '$k$ (Stelle)': '$k$ (جای)',
+        // zufallsgroesse (lb4-2, GY 10 lb2-2): Zufallsgröße = متحول تصادفی (prs-8), Erwartungswert = قیمت متوقعه, Varianz = واریانس,
+        // Standardabweichung = انحراف معیاری; Einsatz = فیس بازی, Auszahlung = پول دریافتی, Gewinn = برد; the words of spiele.js (not loaded here)
+        'Augenzahl': 'تعداد خال', 'Drei Münzen': 'سه سکه', 'Anzahl Wappen': 'تعداد شیرها', 'Augensumme': 'مجموع خال‌ها',
+        'Augensumme zweier Würfel': 'مجموع خال‌های دو دانهٔ تاس', 'Glücksrad': 'چرخ بخت', 'Gewinn = Auszahlung − Einsatz': 'برد = پول دریافتی − فیس بازی',
+        'Gewinn bei 1 € Einsatz': 'برد با 1 یورو فیس بازی', 'Zufallsgröße': 'متحول تصادفی', 'Einsatz': 'فیس بازی',
+        'Wahrscheinlichkeitsverteilung als Stabdiagramm': 'توزیع احتمال به شکل گراف میله‌ای', 'Spielen:': 'بازی کنید:',
+        'SPIELE n': 'بازی‌ها n', 'MITTELWERT': 'اوسط', 'ERWARTUNGSWERT': 'قیمت متوقعه', 'LETZTE': 'آخرین‌ها',
         // (end prs-13)
     },
     phrase: [
@@ -81,6 +102,35 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-8)
 
         // book prs-13 mathegy11-prs:
+        // unabhaengig (lb4-1): the aria label of the square (an SVG attribute: a phrase)
+        ['Einheitsquadrat: Anteil von A in B und in nicht B', 'مربع واحد: سهم A در B و در نه B'], ['$ und $P(A \\cap B) = ', '$ و $P(A \\cap B) = '],
+        ['<b>Unabhängig:</b> Ob $B$ eintritt oder nicht, der Anteil von $A$ bleibt gleich. Im Quadrat liegt die Grenze in beiden Spalten auf gleicher Höhe.',
+            '<b>مستقل:</b> چه $B$ واقع شود چه نشود، سهم $A$ یکسان می‌ماند. در مربع، مرز در هر دو ستون در یک ارتفاع است.'],
+        ['<b>Unvereinbar</b> ($A \\cap B = \\emptyset$) und damit <b>abhängig</b>: Wenn $B$ eintritt, kann $A$ nicht mehr eintreten.',
+            '<b>ناسازگار</b> ($A \\cap B = \\emptyset$) و بنابراین <b>وابسته</b>: اگر $B$ واقع شود، $A$ دیگر واقع شده نمی‌تواند.'],
+        ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach oben.', '<b>وابسته:</b> $B$ احتمال $A$ را بیشتر می‌سازد.'],
+        ['<b>Abhängig:</b> $B$ verändert die Wahrscheinlichkeit von $A$ nach unten.', '<b>وابسته:</b> $B$ احتمال $A$ را کمتر می‌سازد.'],
+        // vierfeld-trainer (lb4-1)
+        [' alles richtig', ' همه درست'],
+        // bernoulli-baum (lb4-2, GY 10 lb2-1)
+        ['Formel von Bernoulli: $P(X = ', 'فورمول برنولی: $P(X = '],
+        // binomial (lb4-2)
+        ['$X$ ist binomialverteilt mit $n = ', '$X$ توزیع دوحده‌ای دارد با $n = '], ['$ und $p = ', '$ و $p = '],
+        ['Erwartungswert $\\mu = n \\cdot p = ', 'قیمت متوقعه $\\mu = n \\cdot p = '],
+        ['$ · Standardabweichung $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx ', '$ · انحراف معیاری $\\sigma = \\sqrt{n \\cdot p \\cdot (1 - p)} \\approx '],
+        // pascal (lb4-2): the aria label of the SVG (a phrase)
+        ['Pascalsches Dreieck bis zur Zeile ', 'مثلث پاسکال تا سطر '], ['Summenregel (grün umrandet): $', 'قاعدهٔ جمع (با چوکات سبز): $'],
+        ['Symmetrie (gestrichelt): $', 'تناظر (خط‌چین): $'], ['Die Mitte der Zeile: $', 'وسط سطر: $'], ['$ ist hier sein eigenes Spiegelbild.', '$ این‌جا تصویر آیینه‌ای خودش است.'],
+        // zufallsgroesse (lb4-2, GY 10 lb2-2): the help line "$X$ = …" with the games' rules, the result lines
+        ['$X$ = Augenzahl.', '$X$ = تعداد خال.'], ['$X$ = Anzahl Wappen.', '$X$ = تعداد شیرها.'], ['$X$ = Augensumme zweier Würfel.', '$X$ = مجموع خال‌های دو دانهٔ تاس.'],
+        ['$X$ = Gewinn = Auszahlung − Einsatz.', '$X$ = برد = پول دریافتی − فیس بازی.'], ['$X$ = Gewinn bei 1 € Einsatz.', '$X$ = برد با 1 یورو فیس بازی.'],
+        [' Auszahlungen 0 €, 1 €, 2 €, 10 € mit den Wahrscheinlichkeiten $\\tfrac12$, $\\tfrac14$, $\\tfrac18$, $\\tfrac18$.',
+            ' پول دریافتی 0، 1، 2 یا 10 یورو با احتمال‌های $\\tfrac12$، $\\tfrac14$، $\\tfrac18$ و $\\tfrac18$.'],
+        [' Du setzt 1 € auf eine Zahl, dann werden drei Würfel geworfen. Für jeden Würfel mit deiner Zahl bekommst du 1 € Gewinn, sonst ist der Einsatz weg.',
+            ' شما 1 یورو روی یک عدد می‌گذارید، بعد سه دانهٔ تاس انداخته می‌شود. برای هر دانهٔ تاس که عدد شما را نشان دهد 1 یورو برد می‌گیرید، ورنه فیس بازی از دست می‌رود.'],
+        ['Erwartungswert: $', 'قیمت متوقعه: $'], ['Varianz: $V(X) = \\sum', 'واریانس: $V(X) = \\sum'],
+        ['$ · Standardabweichung: $\\sigma = \\sqrt{V(X)} \\approx ', '$ · انحراف معیاری: $\\sigma = \\sqrt{V(X)} \\approx '],
+        ['Das Spiel ist <b>fair</b>.', 'بازی <b>عادلانه</b> است.'],
         // (end prs-13)
     ],
     rule: [
@@ -105,6 +155,16 @@ window.BuchPRS && BuchPRS.add('stochastik', {
         // (end prs-8)
 
         // book prs-13 mathegy11-prs:
+        // vierfeld-trainer (lb4-1): "3 von 5 richtig" → "3 از 5 درست"
+        [/ (\d+) von (\d+) richtig$/, ' $1 از $2 درست'],
+        // bernoulli-baum (lb4-2, GY 10 lb2-1): "Pfade mit genau 2 Treffern: $\binom{4}{2} = 6$ · jeder hat die Wahrscheinlichkeit $…"
+        [/Pfade mit genau (\d+) Treffern: (\$[^$]*\$) · jeder hat die Wahrscheinlichkeit \$/g, 'مسیرهای با پوره $1 موفقیت: $2 · احتمال هر یک $'],
+        // pascal (lb4-2): "So viele Möglichkeiten gibt es, $2$ aus $5$ auszuwählen." and the symmetry sentence
+        [/: So viele Möglichkeiten gibt es, \$(\d+)\$ aus \$(\d+)\$ auszuwählen\./g, (m, k, n) => ': این تعداد امکان برای انتخاب $' + k + '$ از $' + n + '$ وجود دارد.'],
+        [/\$, denn \$(\d+)\$ auswählen heißt \$(\d+)\$ weglassen\./g, (m, k, r) => '$، زیرا انتخاب $' + k + '$ یعنی کنار گذاشتن $' + r + '$.'],
+        // zufallsgroesse (lb4-2): "Auf lange Sicht verlierst du im Mittel 0,25 € pro Spiel."
+        [/ · Auf lange Sicht <b>(verlierst|gewinnst)<\/b> du im Mittel (\$[^$]*\$) € pro Spiel\./g, (m, w, x) => ' · در درازمدت به طور اوسط در هر بازی ' + x + ' یورو <b>' +
+            (w === 'verlierst' ? 'می‌بازید' : 'می‌برید') + '</b>.'],
         // (end prs-13)
     ]
 });

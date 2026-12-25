@@ -18,6 +18,11 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // (end prs-8)
 
         // book prs-13 mathegy11-prs:
+        // gauss (lb2): LGS = سیستم معادلات خطی (prs-8), Zeilenumformung = عملیهٔ سطری, Zeile / Spalte = سطر / ستون,
+        // Stufenform = شکل زینه‌ای, Pivot = عنصر محوری (پیوت); the rows I, II, III stay
+        'Ausführen': 'اجرا', 'Nächster Schritt': 'قدم بعدی', 'Neues LGS': 'سیستم نو',
+        'Zeile + k · Zeile': 'سطر + k · سطر', 'Zeile · k': 'سطر · k', 'tauschen': 'تبادله', 'Zielzeile': 'سطر هدف', 'zweite Zeile': 'سطر دوم', 'Faktor k': 'ضریب k',
+        'Ziel I': 'هدف I', 'Ziel II': 'هدف II', 'Ziel III': 'هدف III', 'mit I': 'با I', 'mit II': 'با II', 'mit III': 'با III',
         // (end prs-13)
     },
     phrase: [
@@ -30,6 +35,14 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // (end prs-8)
 
         // book prs-13 mathegy11-prs:
+        // gauss (lb2)
+        ['Fertig: $x = ', 'تمام شد: $x = '], ['$, $y = ', '$، $y = '], ['$, $z = ', '$، $z = '],
+        ['Stufenform erreicht. Jetzt kannst du von unten nach oben einsetzen oder mit „Nächster Schritt“ weiter umformen (Gauß-Jordan).',
+            'شکل زینه‌ای به دست آمد. حالا می‌توانید از پایین به بالا قیمت‌ها را قرار دهید یا با «قدم بعدی» تبدیل را ادامه دهید (گاوس–جوردن).'],
+        ['Wähle eine Umformung und führe sie aus, oder lass dir mit „Nächster Schritt“ helfen.', 'یک تبدیل را انتخاب و اجرا کنید، یا از «قدم بعدی» کمک بگیرید.'],
+        ['Wähle zwei verschiedene Zeilen.', 'دو سطر مختلف را انتخاب کنید.'], ['Gib für $k$ eine Zahl ein, z. B. -2 oder 1/3.', 'برای $k$ یک عدد بنویسید، مثلاً \u2066-2\u2069 یا 1/3.'],
+        ['Mit $0$ multiplizieren ist keine Äquivalenzumformung.', 'ضرب در $0$ تبدیل معادل نیست.'],
+        ['Eine Zeile zu sich selbst zu addieren ändert die Lösungsmenge. Wähle eine andere Zeile.', 'جمع کردن یک سطر با خودش ست حل را تغییر می‌دهد. سطر دیگری را انتخاب کنید.'],
         // (end prs-13)
     ],
     rule: [
@@ -40,6 +53,9 @@ window.BuchPRS && BuchPRS.add('lgs', {
         // (end prs-8)
 
         // book prs-13 mathegy11-prs:
+        // gauss (lb2): "In Spalte 2 gibt es keinen Pivot mehr: …"
+        [/In Spalte (\d) gibt es keinen Pivot mehr: Das LGS hat keine oder unendlich viele Lösungen\./g,
+            'در ستون $1 دیگر عنصر محوری نیست: سیستم یا حل ندارد یا بی‌نهایت حل دارد.'],
         // (end prs-13)
     ]
 });

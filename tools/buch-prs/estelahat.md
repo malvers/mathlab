@@ -714,3 +714,57 @@ sin, cos, tan, lg, ln, log as the German book (said once on the start page). Als
   lost its bracket order in the right-to-left line («ضریب $b$، دوره …» without brackets).
 
 ### prs-13 mathegy11-prs (Gymnasium 11)
+
+Decided 25.12.2026 (prs-13). Grade 11 = لیسه (صنف یازدهم), Grundkurs = **کورس اساسی** (Leistungskurs = کورس پیشرفته, named once on the
+start page). Latin letters for variables, points and vectors as the German book; the German initials H, T, W (Hoch-/Tief-/Wendepunkt),
+R, B (Rot/Blau) and T, N (Treffer/Niete) in the widgets stay and are named once in the chapter text. (low) = my choice, no Afghan source seen.
+The words of `js/buch-prs/analysis.js`, `vektoren.js`, `gy11.js`, `numerik.js` and the prs-13 blocks of `lgs.js` and `stochastik.js` follow this list.
+
+- **Limits, continuity:** Grenzwert = **لیمت** (links-/rechtsseitig = لیمت چپ / راست, Grenzwertsätze = قضیه‌های لیمت) · stetig / Stetigkeit =
+  **متمادی / متمادیت** (Iranian پیوسته avoided), unstetig = غیرمتمادی, Unstetigkeitsstelle = نقطهٔ عدم متمادیت, Sprungstelle = نقطهٔ جهش ·
+  Polstelle = **قطب** (low), Lücke / Loch = **سوراخ**, hebbar = قابل رفع · waagerechte / senkrechte / schiefe Asymptote = مجانب افقی / عمودی / مایل ·
+  ganzrationale Funktion = تابع کثیرالحد, gebrochenrational = **تابع ناطق کسری** (low), Leitkoeffizient = ضریب پیشرو, Zählergrad = درجهٔ صورت ·
+  Sättigungsgrenze = حد اشباع, beschränktes Wachstum = رشد محدود, Folge = رشته (prs-9), Knick = شکستگی, Treppenfunktion = تابع زینه‌ای.
+- **Derivative:** Ableitung = **مشتق**, ableiten = مشتق گرفتن («مشتق بگیرید»), differenzierbar = مشتق‌پذیر, Ableitungsfunktion = تابع مشتق,
+  f′ = «f پریم» · Änderungsrate = **میزان تغییر** (mittlere / momentane = اوسط / لحظه‌ای) · Differenzen- / Differentialquotient = خارج قسمت
+  تفاضل‌ها / **خارج قسمت دیفرنسیالی** · Sekante = خط قاطع (prs-7), Tangente = مماس, Normale = خط نورمال, Berührpunkt = نقطهٔ تماس,
+  Anstieg / Steigung = میل (prs-8) · h-Methode = روش h · Potenz- / Faktor- / Summen- / Produkt- / Kettenregel = قاعدهٔ طاقت / قاعدهٔ ضریب ثابت /
+  قاعدهٔ جمع / قاعدهٔ ضرب / **قاعدهٔ زنجیری**, Quotientenregel = قاعدهٔ تقسیم · innere / äußere Funktion = تابع درونی / بیرونی, verkettet = مرکب ·
+  Eulersche Zahl = عدد اویلر, Bogenmaß = رادیان, Umkehrfunktion = تابع معکوس, Stammfunktion = تابع اولیه.
+- **Curve sketching:** Monotonie = صعودی و نزولی بودن, streng monoton = اکیداً صعودی / نزولی · Hoch- / Tiefpunkt = نقطهٔ اعظمی / اصغری (prs-8),
+  Extrema = اکستریمم‌ها (lokal / global = نسبی / مطلق) · Wendepunkt = **نقطهٔ انعطاف** (low; Iranian عطف), Sattelpunkt = نقطهٔ زینی,
+  Wendetangente = مماس در نقطهٔ انعطاف · Krümmung = انحنا, links- / rechtsgekrümmt = انحنای چپ / راست (خم رو به بالا / پایین) ·
+  notwendige / hinreichende Bedingung = شرط لازم / کافی, Randwerte = قیمت‌های سرحدی · Intervall = **انتروال** (low) · Nullproduktsatz =
+  قاعدهٔ حاصل ضرب صفر, Substitution = تعویض, doppelte Nullstelle = صفر مضاعف, Vielfachheit = تکرار · achsen- / punktsymmetrisch = متناظر
+  محوری / مرکزی (prs-8).
+- **Functions from conditions, optimisation, regression:** Funktionen nach Maß = **تابع‌های سفارشی** · Bedingung = شرط, Ansatz = شکل فرضی,
+  Probe = امتحان · Extremwertproblem = مسئلهٔ قیمت اعظمی و اصغری, Zielfunktion = تابع هدف, Nebenbedingung = شرط جانبی · Residuum =
+  باقیمانده, Bestimmtheitsmaß = ضریب تعیین (prs-8), Methode der kleinsten Quadrate = روش کمترین مربع‌ها, Überanpassung = انطباق بیش از حد,
+  Extrapolation = اکستراپولیشن, Halbwertszeit = نیمه‌عمر · Rutsche = سرسره, Schachtel = جعبه, Dose = قوطی, Blech = ورق فلزی, Zaun = کتاره.
+- **Matrices:** Matrix = **ماتریس** (low), Typ (m,n) = نوع $m \times n$ (a comma between the two numbers would read as a decimal comma; between
+  two types the widget writes `\mathbin{\cdotp}`), Zeile / Spalte = سطر / ستون, Koeffizientenmatrix (erweitert) = ماتریس (توسعه‌یافتهٔ) ضریب‌ها,
+  verkettet = هم‌خوان, Einheitsmatrix / Nullmatrix = ماتریس واحد / صفر · Zeilenumformung = عملیهٔ سطری, Stufenform = **شکل زینه‌ای** (low),
+  Pivot = عنصر محوری, Gauß-Jordan-Verfahren = روش گاوس–جوردن · Drehmatrix = ماتریس دوران, Verflechtung = زنجیرهٔ تولید.
+- **Numerical methods (elective, k 'انتخابی', lb «بخش انتخابی 2»):** Bisektion = **روش تنصیف** (low), Newton-Verfahren = روش نیوتن,
+  Startwert / Startintervall = قیمت آغازین / انتروال آغازین, Iteration = تکرار, Zyklus = دور, Heron = هرون.
+- **Vectors, lines, planes:** Vektor = **وکتور** (Afghan, not بردار) · räumliches Koordinatensystem = سیستم کمیات وضعیهٔ فضایی, Koordinatenebene
+  = مستوی مختصاتی, Koordinate = مختصه · Ortsvektor = وکتور موقعیت, Verbindungsvektor = وکتور وصل‌کننده («نوک منفی پایه»), Betrag = طول,
+  Gegenvektor = وکتور مخالف, Nullvektor = وکتور صفر, Einheitsvektor = وکتور واحد, Schwerpunkt = مرکز ثقل · linear (un)abhängig = وابسته /
+  مستقل خطی, Linearkombination = ترکیب خطی, kollinear / komplanar = هم‌خط / هم‌مستوی · Gerade = خط مستقیم, Parameterform = شکل پارامتری,
+  Stütz- / Richtungsvektor = وکتور تکیه / وکتور جهت, Punktprobe = امتحان نقطه, Spurpunkt = **نقطهٔ اثر** (low) · identisch / parallel /
+  schneidend / windschief = منطبق / موازی / متقاطع / **متنافر** · Ebene = **مستوی**, Spannvektoren = وکتورهای سازنده (low), Koordinatenform
+  (parameterfrei) = شکل مختصاتی (بدون پارامتر), Achsenabschnitt(sform) = (شکل) قطعه‌های محوری, Spurdreieck = مثلث اثر, Durchstoßpunkt =
+  نقطهٔ عبور, Normalenvektor = وکتور نورمال. Points with three coordinates $P(1;\ 2;\ 3)$, vector rows $(3;\,-2;\,2)$ as the German book.
+  **Scalar product:** the German $\circ$ (`\circ`) stays; `\cdot` would be drawn as × on the Dari pages and read as a cross product.
+- **Probability:** as prs-8 (ظرف، مهره، برگرداندن، دیاگرام درختی، قاعدهٔ مسیر، حادثهٔ متمم، ناسازگار، متحول تصادفی) · Vierfeldertafel =
+  **جدول چهارخانه‌ای**, stochastisch unabhängig = مستقل احتمالی (استقلال احتمالی) · Bernoulli-Experiment / -Kette = آزمایش / زنجیرهٔ برنولی,
+  Treffer / Niete = **موفقیت / ناکامی** (low) · Binomialverteilung = **توزیع دوحده‌ای**, Binomialkoeffizient = ضریب دوحده‌ای (\binom stays),
+  Fakultät = فکتوریل (prs-8) · Einzel- / kumulierte Wahrscheinlichkeit = احتمال تکی / تجمعی · Erwartungswert = **قیمت متوقعه** (low; Iranian
+  امید ریاضی), Varianz = واریانس, Standardabweichung = **انحراف معیاری**, σ-Umgebung = همسایگی σ · Histogramm = هستوگرام (prs-8),
+  Stabdiagramm = گراف میله‌ای (spiele) · Galtonbrett = تختهٔ گالتن · Einsatz (game) = فیس بازی, Auszahlung = پول دریافتی, Gewinn = برد.
+- **Everyday, names:** Klausur = امتحان کتبی, Gymnasiallehrer = معلم Gymnasium · Glühlampe = گروپ, Samen keimen = تخم سبز می‌شود,
+  Linkshänder = چپ‌دست, Ausschuss = کمیته (Anna → زهرا), Müsli = موسلی (مخلوط جو دلیده و مغزیجات), Haferflocken = جو دلیده, Nüsse = مغزیجات,
+  Fahnenstange = میلهٔ بیرق, Hocker = چوکی سه‌پایه, Zelt = خیمه, Drohne = درون, Flugfläche = سطح پرواز, Fuß = فت, Flugsicherung = کنترول
+  ترافیک هوایی, Kondensstreifen = خط سفید دود.
+- **Notation helpers of this book:** formula-only task lists and number-only solutions in `<bdi dir="ltr">`; a plain-text arrow in a box title
+  («x → ±∞») in `<bdi dir="ltr">`; units leave the chapter TeX («$45{,}8$ درجه»); `P(\text{دست کم یک بار})` with Dari inside the chapter TeX.

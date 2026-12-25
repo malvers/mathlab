@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ریاضی GY 11 · فصل 1.2 · میزان تغییر و مشتق | Doc Alvers Mathe-Labor</title>
+    <meta name="description" content="قاطع و مماس، خارج قسمت تفاضل‌ها و خارج قسمت دیفرنسیالی، تابع مشتق. فصل 1.2 کتاب درسی تعاملی ریاضی · Gymnasium 11: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.">
+    <link rel="stylesheet" href="../../fonts/orbitron.css">
+    <link rel="icon" type="image/svg+xml" href="../../resources/favicon.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../../resources/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="../../js/buch.css">
+    <link rel="stylesheet" href="../../js/buch-prs.css">
+    <script src="../../js/farbschema.js"></script>
+</head>
+<body class="b-book">
+
+<header class="b-top">
+    <a class="b-brand" href="../../index.html"><span class="b-logo" aria-hidden="true"></span><span>Doc Alvers Mathe-Labor</span></a>
+    <span class="b-top-book">ریاضی · GYMNASIUM 11</span>
+    <div class="b-progress"></div>
+</header>
+<nav class="b-strip" aria-label="فصل"></nav>
+
+<div class="b-wrap">
+    <nav class="b-toc b-scroll" aria-label="محتوای فصل">
+        <p class="b-toc-title">فصل 1.2 · بخش آموزشی 1</p>
+        <div class="b-toc-list"></div>
+    </nav>
+
+    <main class="b-main">
+
+<section class="b-sec" id="auftakt" data-toc="شروع" data-toc-k="ش" data-toc-short="شروع" style="margin-top:0">
+    <div class="b-hero">
+        <div>
+            <p class="b-kicker">فصل 1.2 · بخش آموزشی 1 · سپتمبر</p>
+            <h1>میزان تغییر و مشتق</h1>
+            <p class="b-hero-lead">یک سنگ در حال سقوط پوره دو ثانیه بعد از رها شدن چقدر سرعت دارد؟ حرارت ساعت 14 چقدر تیز بالا می‌رود؟ با یک ساعت توقف‌دار همیشه فقط
+                اوسط‌ها را در یک مدت اندازه می‌کنند. اگر این مدت به طرف صفر برود، از میزان اوسط تغییر، <b>میزان لحظه‌ای تغییر</b> به دست می‌آید و از خط قاطع، <b>مماس</b>.
+                این فکر نیوتن و لایب‌نیتس را <b>مشتق</b> می‌نامند.</p>
+            <div class="b-chips"><span class="b-chip">8 ساعت درسی</span><span class="b-chip">2 درس</span><span class="b-chip">2 لابراتوار</span><span class="b-chip">تاریخ</span></div>
+        </div>
+        <div class="b-hero-art" data-widget="graph" data-fns='["5*x^2","20*x-15","20*x-20"]' data-labels='["s(t)","خط قاطع","مماس"]' data-lat="[3.6,0.9,3.3]" data-x="0,4" data-y="0,80" data-pts="[[1,5],[3,45],[2,20]]" data-xl="t به ثانیه" data-yl="s به متر" data-h="240" data-aria="منحنی مسافه–زمان یک سنگ در حال سقوط با یک خط قاطع و یک مماس"></div>
+    </div>
+    <div class="b-grid2">
+        <div class="b-box">
+            <div class="b-box-title">آنچه در این فصل یاد می‌گیرید</div>
+            <div class="b-text"><ul>
+                <li><b>خارج قسمت تفاضل‌ها</b> را به عنوان میل خط قاطع و میزان اوسط تغییر تفسیر کنید</li>
+                <li><b>خارج قسمت دیفرنسیالی</b> را به عنوان میل مماس و میزان لحظه‌ای تغییر بفهمید</li>
+                <li>مشتق‌ها را با گذر لیمت $h \to 0$ محاسبه کنید</li>
+                <li><b>تابع مشتق</b> $f(x) = x^2$ را از روی تعریف دریافت کنید</li>
+                <li>برای یک گراف، گراف مشتق آن را خاکه کنید</li>
+            </ul></div>
+        </div>
+        <div class="b-box b-check" data-check="checkin">
+            <div class="b-box-title">آمادگی: این‌ها را از پیش می‌دانید؟</div>
+            <div class="b-q" data-ans="3" data-ph="m ="><p class="b-q-text">میل خط مستقیمی که از $(1;\ 2)$ و $(4;\ 11)$ می‌گذرد چقدر است؟</p><div class="b-sol"><p>$m = \dfrac{11 - 2}{4 - 1} = 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">$(x + h)^2$ چه می‌شود؟</p><div class="b-mc"><button>$x^2 + h^2$</button><button>$x^2 + xh + h^2$</button><button>$x^2 + 2xh + h^2$</button></div><div class="b-sol"><p>فورمول اول دوحده‌ای.</p></div></div>
+            <div class="b-q" data-ans="4" data-ph="لیمت"><p class="b-q-text">$\lim\limits_{h \to 0} (4 + h)$ را معلوم کنید.</p><div class="b-sol"><p>4</p></div></div>
+            <div class="b-q" data-ans="60" data-ph="کیلومتر فی ساعت"><p class="b-q-text">یک ریل 90 کیلومتر را در 1,5 ساعت می‌پیماید. سرعت اوسط آن چقدر است؟</p><div class="b-sol"><p>60 کیلومتر فی ساعت</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="b-sec" id="erkundungen" data-kind="erkundung" data-toc="کاوش‌ها" data-toc-k="ک" data-toc-short="کاوش‌ها">
+    <div class="b-band"><span class="b-band-tag">کاوش‌ها</span><span class="b-band-sub">برای شروع · گروهی</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-erk"><div class="b-box-title">سنگ در حال سقوط</div>
+            <div class="b-text"><p>یک سنگ مطابق $s(t) = 5t^2$ سقوط می‌کند ($s$ به متر، $t$ به ثانیه).</p>
+                <ul><li>سرعت اوسط را میان $t = 2$ و $t = 3$، بعد $2{,}1$ و بعد $2{,}01$ حساب کنید.</li><li>سنگ پوره در $t = 2$ چه سرعتی دارد؟</li></ul></div>
+            <span class="b-pair">درس 1 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">میل پارابول</div>
+            <div class="b-text"><p>با خط‌کش بر پارابول نورمال $y = x^2$ در $x = -2$، $-1$، $0$، $1$ و $2$ مماس بکشید و میل آن‌ها را اندازه کنید.</p>
+                <ul><li>میل‌ها را بالای $x$ رسم کنید. چه نقشی می‌بینید؟</li></ul></div>
+            <span class="b-pair">درس 2 ←</span></div>
+        <div class="b-box b-erk"><div class="b-box-title">میلان در طبیعت</div>
+            <div class="b-text"><p>یک لوحه «میلان 12٪» را نشان می‌دهد.</p>
+                <ul><li>این به عنوان میل چه معنا دارد؟ آیا سرک در همه جا به یک اندازه سربالا است؟</li></ul></div>
+            <a class="b-lab" data-lab="steigung" href="../../steigung.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار میل</span><span class="b-lab-what">مثلث میل و میل</span></span></a></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le1" data-kind="le" data-toc="از خط قاطع تا مماس" data-toc-k="1" data-toc-short="1 مماس">
+    <div class="b-band"><span class="b-band-tag">درس 1</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">1</span>از خط قاطع تا مماس</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>میان $t = 2$ و $t = 3$ مسافهٔ سقوط سنگ از 20 متر به 45 متر می‌رسد، پس به طور اوسط $\dfrac{45 - 20}{1} = 25$ متر فی ثانیه.
+                میان 2 و 2,1 این $\dfrac{22{,}05 - 20}{0{,}1} = 20{,}5$ متر فی ثانیه است، میان 2 و 2,01 دیگر $20{,}05$ متر فی ثانیه. به طور عموم، با مدت زمان $h$:
+                $\dfrac{5(2 + h)^2 - 20}{h} = \dfrac{20h + 5h^2}{h} = 20 + 5h$. برای $h \to 0$، <b>سرعت لحظه‌ای</b> 20 متر فی ثانیه می‌ماند.</p></div></div>
+            <div class="b-text"><p>از نظر هندسی هر اوسط، میل یک <b>خط قاطع</b> است که از دو نقطهٔ گراف می‌گذرد. اگر نقطهٔ دوم پیوسته نزدیک‌تر شود، خط قاطع می‌چرخد و به <b>مماس</b> تبدیل می‌شود.
+                میل مماس، میزان لحظه‌ای تغییر است.</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · خارج قسمت تفاضل‌ها و خارج قسمت دیفرنسیالی</div>
+                <div class="b-text">
+                    <p><b>خارج قسمت تفاضل‌ها</b> (میزان اوسط تغییر، میل خط قاطع): $\dfrac{f(x_0 + h) - f(x_0)}{h}$، روی $[a;\,b]$ همچنین $\dfrac{f(b) - f(a)}{b - a}$.</p>
+                    <p><b>خارج قسمت دیفرنسیالی</b> (میزان لحظه‌ای تغییر، میل مماس): $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$$</p>
+                    <p>اگر این لیمت وجود داشته باشد، $f$ را در نقطهٔ $x_0$ <b>مشتق‌پذیر</b> می‌گویند، و $f'(x_0)$ <b>مشتق</b> $f$ در نقطهٔ $x_0$ است.</p>
+                    <p><b>مماس</b> در نقطهٔ $P(x_0;\ f(x_0))$ معادلهٔ $t(x) = f'(x_0)\,(x - x_0) + f(x_0)$ را دارد.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>واحدها:</b> واحد میزان تغییر «واحد $y$ فی واحد $x$» است: متر فی ثانیه، درجهٔ سانتی‌گراد فی ساعت، یورو فی دانه.</p>
+            <p class="b-note"><b>طرز نوشتن:</b> $f'(x_0)$ از لاگرانژ، $\dfrac{dy}{dx}$ از لایب‌نیتس، $\dot{s}$ از نیوتن، به‌ویژه در فزیک برای مشتق نسبت به زمان.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · خط قاطع به مماس تبدیل می‌شود</div>
+        <p class="b-help" style="margin:0 0 12px">نقطهٔ $Q$ را به طرف $P$ ببرید. خارج قسمت تفاضل‌ها به میل مماس نزدیک می‌شود.</p>
+        <div data-widget="sekante"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 1 · با روش h</div>
+            <div class="b-text"><p>مشتق $f(x) = x^3$ را در نقطهٔ $x_0 = 1$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>$(1 + h)^3 = 1 + 3h + 3h^2 + h^3$، پس $\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.</p>
+                <p>برای $h \to 0$: <span class="b-res">$f'(1) = 3$</span>.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 2 · معادلهٔ مماس</div>
+            <div class="b-text"><p>مماس بر $f(x) = x^2$ را در نقطهٔ $P(1;\ 1)$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>$\dfrac{(1 + h)^2 - 1}{h} = 2 + h \to 2$، پس $f'(1) = 2$.</p>
+                <p>$t(x) = 2(x - 1) + 1$: <span class="b-res">$t(x) = 2x - 1$</span>.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>میزان اوسط تغییر را معلوم کنید: a) $f(x) = x^2$ روی $[1;\,3]$ &nbsp; b) $f(x) = x^3$ روی $[0;\,2]$ &nbsp; c) $f(x) = \sqrt{x}$ روی $[1;\,4]$ &nbsp; d) $f(x) = \dfrac{1}{x}$ روی $[1;\,2]$</p></div>
+            <div class="b-sol"><p><bdi dir="ltr">a) 4 &nbsp; b) 4 &nbsp; c) $\dfrac{1}{3}$ &nbsp; d) $-\dfrac{1}{2}$</bdi></p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>ساعت 6 حرارت‌سنج 12 درجهٔ سانتی‌گراد نشان می‌دهد و ساعت 10، 20 درجه. میزان اوسط تغییر را با واحد آن معلوم کنید. این دربارهٔ حرارت ساعت 8 چه می‌گوید؟</p></div>
+            <div class="b-sol"><p>2 درجهٔ سانتی‌گراد فی ساعت. دربارهٔ ساعت 8 چیز یقینی نمی‌گوید؛ فقط اگر حرارت به طور یکنواخت بالا برود، 16 درجه می‌شد.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>با روش h میزان لحظه‌ای تغییر $f(x) = x^2$ را در $x_0 = -2$ و $g(x) = 3x + 1$ را در $x_0 = 5$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>$\dfrac{(-2 + h)^2 - 4}{h} = -4 + h \to -4$. در $g$ خارج قسمت تفاضل‌ها همیشه 3 است، پس $g'(5) = 3$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>یک توپ مطابق $h(t) = 20t - 5t^2$ پرواز می‌کند ($h$ به متر، $t$ به ثانیه). در $t = 1$ با چه سرعتی بالا می‌رود؟ چه وقت در بلندترین نقطه است؟</p></div>
+            <div class="b-hint"><p>در بلندترین نقطه سرعت لحظه‌ای صفر است.</p></div>
+            <div class="b-sol"><p>$\dfrac{h(1 + k) - h(1)}{k} = 10 - 5k \to 10$ متر فی ثانیه. به طور عموم مشتق $20 - 10t$ است که در $t = 2$ صفر می‌شود.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>نشان دهید: در پارابول $f(x) = x^2$ خط قاطعی که از نقطه‌های $a$ و $b$ می‌گذرد با مماس در نقطهٔ $\dfrac{a + b}{2}$ موازی است.</p></div>
+            <div class="b-sol"><p>میل خط قاطع $\dfrac{b^2 - a^2}{b - a} = a + b$. میل مماس در وسط: $2 \cdot \dfrac{a + b}{2} = a + b$. مساوی اند، پس موازی.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le1">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="20" data-ph="متر فی ثانیه"><p class="b-q-text">سرعت اوسط سنگ $s(t) = 5t^2$ میان $t = 1$ و $t = 3$ چقدر است؟</p><div class="b-sol"><p>$\dfrac{45 - 5}{2} = 20$ متر فی ثانیه</p></div></div>
+        <div class="b-q" data-ans="6" data-ph="میل"><p class="b-q-text">خارج قسمت تفاضل‌های $f(x) = x^2$ در $x_0 = 3$ برابر $6 + h$ است. $f'(3)$ چقدر است؟</p><div class="b-sol"><p>6</p></div></div>
+        <div class="b-q" data-mc="1"><p class="b-q-text">خارج قسمت دیفرنسیالی از نظر هندسی چه چیزی را نشان می‌دهد؟</p><div class="b-mc"><button>میل یک خط قاطع</button><button>میل مماس</button><button>قیمت تابع</button></div><div class="b-sol"><p>لیمت میل‌های خط‌های قاطع.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="le2" data-kind="le" data-toc="تابع مشتق" data-toc-k="2" data-toc-short="2 f′">
+    <div class="b-band"><span class="b-band-tag">درس 2</span><span class="b-band-sub">4 ساعت درسی</span></div>
+    <h2><span class="b-no">2</span>تابع مشتق</h2>
+    <div class="b-row">
+        <div>
+            <div class="b-box b-einstieg"><div class="b-text"><p>مماس‌ها بر پارابول نورمال در $x = -2$، $-1$، $0$، $1$ و $2$ میل‌های $-4$، $-2$، $0$، $2$ و $4$ را دارند. نقش آن: میل $= 2x$.
+                می‌توان آن را برای هر نقطهٔ $x$ یک‌جا ثابت کرد:
+                $\dfrac{(x + h)^2 - x^2}{h} = \dfrac{2xh + h^2}{h} = 2x + h \to 2x$.</p></div></div>
+            <div class="b-text"><p>اگر به هر نقطهٔ $x$ میل $f'(x)$ را نسبت دهیم، یک تابع نو به دست می‌آید: <b>تابع مشتق</b> $f'$. گراف آن در یک نگاه نشان می‌دهد
+                که $f$ کجا صعودی است ($f' > 0$)، کجا نزولی است ($f' < 0$) و مماس کجا افقی است ($f' = 0$).</p></div>
+            <div class="b-box b-merk">
+                <div class="b-box-title">به یاد داشته باشید · تابع مشتق</div>
+                <div class="b-text">
+                    <p>تابع $f': x \mapsto f'(x)$ را <b>تابع مشتق</b> (به طور کوتاه: مشتق) $f$ می‌نامند. ساختن مشتق را <b>مشتق‌گیری</b> می‌گویند.</p>
+                    <p>از روی تعریف: $(x^2)' = 2x$ · $(x^3)' = 3x^2$ · $(mx + n)' = m$ · $(c)' = 0$ · $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p>
+                    <p><b>خاکهٔ گراف $f'$:</b> نقطه‌های اعظمی و اصغری $f$ ← صفرهای $f'$. اگر $f$ صعودی باشد، $f'$ بالای محور $x$ است؛ اگر $f$ نزولی باشد، پایین آن.</p>
+                    <p>در یک <b>شکستگی</b> (مثلاً $|x|$ در 0) تابع $f$ مشتق‌پذیر نیست.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="b-aside">
+            <p class="b-note"><b>انتقال چیزی را تغییر نمی‌دهد:</b> $x^2$ و $x^2 + 5$ مشتق یکسان $2x$ دارند، زیرا انتقال به بالا هیچ میلی را تغییر نمی‌دهد.</p>
+            <p class="b-note"><b>فکر برعکس:</b> کدام تابع مشتق $4x^3$ دارد؟ مثلاً $x^4$. این عکس مشتق‌گیری در فصل 1.3 و در صنف 12 دوباره می‌آید.</p>
+        </aside>
+    </div>
+
+    <div class="b-box b-widget">
+        <div class="b-box-title">تعاملی · گراف مشتق ساخته می‌شود</div>
+        <p class="b-help" style="margin:0 0 12px">نقطه را روی گراف $f$ بکشید. میل آن نقطه به نقطه به عنوان گراف $f'$ رسم می‌شود.</p>
+        <div data-widget="ableitungsgraph"></div>
+    </div>
+
+    <div class="b-grid2">
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 3 · از روی تعریف</div>
+            <div class="b-text"><p>تابع مشتق $f(x) = \dfrac{1}{x}$ را معلوم کنید.</p></div>
+            <div class="b-sol"><p>$\dfrac{\frac{1}{x + h} - \frac{1}{x}}{h} = \dfrac{x - (x + h)}{h \cdot x(x + h)} = -\dfrac{1}{x(x + h)}$.</p>
+                <p>برای $h \to 0$: <span class="b-res">$f'(x) = -\dfrac{1}{x^2}$</span>، روی هر دو شاخه منفی.</p></div>
+        </div>
+        <div class="b-box b-bsp">
+            <div class="b-box-title">مثال 4 · خاکهٔ گراف f′</div>
+            <div class="b-text"><p>$f$ یک تابع درجهٔ سوم است با نقطهٔ اعظمی در $x = -1$ و نقطهٔ اصغری در $x = 1$. $f'$ را خاکه کنید.</p></div>
+            <div class="b-sol"><p>صفرهای $f'$ در $-1$ و $1$ اند. در میان آن‌ها $f$ نزولی است: $f' < 0$. در بیرون $f$ صعودی است: $f' > 0$.</p>
+                <p><span class="b-res">$f'$ یک پارابول با دهانهٔ رو به بالا است</span> با صفرهای $-1$ و $1$، مثلاً $f'(x) = 3x^2 - 3$ برای $f(x) = x^3 - 3x$.</p></div>
+        </div>
+    </div>
+
+    <h3>تمرین‌ها</h3>
+    <div class="b-tasks" data-start="6">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>با $f'(x) = 2x$ معلوم کنید: a) میل پارابول نورمال را در $x = 3$ &nbsp; b) نقطه‌ای را که میل آن 4 است &nbsp; c) نقطه‌ای را که مماس در آن با $y = -6x + 1$ موازی است.</p></div>
+            <div class="b-sol"><p>a) 6 &nbsp; b) $x = 2$، نقطهٔ $(2;\ 4)$ &nbsp; c) $2x = -6$، پس $x = -3$</p></div></div>
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>مماس بر $f(x) = x^2$ را در $x_0 = -1$ معلوم کنید.</p></div>
+            <div class="b-sol"><p>$f(-1) = 1$، $f'(-1) = -2$: $t(x) = -2(x + 1) + 1 = -2x - 1$</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>از $f(x) = x^3$ از روی تعریف مشتق بگیرید. خارج قسمت تفاضل‌ها $3x^2 + 3xh + h^2$ است.</p></div>
+            <div class="b-sol"><p>برای $h \to 0$، $3xh$ و $h^2$ حذف می‌شوند: $f'(x) = 3x^2$.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>گراف $f'$ خط مستقیم افقی $y = 3$ است. دربارهٔ $f$ چه می‌دانید؟ و اگر $f'$ یک خط مستقیم صعودی باشد که از $(2;\ 0)$ می‌گذرد چه؟</p></div>
+            <div class="b-sol"><p>$f$ یک خط مستقیم با میل 3 است. در حالت دوم $f$ یک پارابول با دهانهٔ رو به بالا است که رأس آن در $x = 2$ است.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>با لیمت‌های یک‌طرفهٔ خارج قسمت تفاضل‌ها دلیل بیاورید که $f(x) = |x|$ در نقطهٔ 0 مشتق‌پذیر نیست.</p></div>
+            <div class="b-sol"><p>$\dfrac{|h|}{h} = 1$ برای $h > 0$ و $-1$ برای $h < 0$. لیمت‌های یک‌طرفه مختلف اند، پس مماسی وجود ندارد.</p></div></div>
+    </div>
+    <div class="b-box b-check" data-check="le2">
+        <div class="b-box-title">خود را بیازمایید!</div>
+        <div class="b-q" data-ans="6" data-ph="میل"><p class="b-q-text">میل $f(x) = x^2$ در $x = 3$ چقدر است؟</p><div class="b-sol"><p>$f'(3) = 6$</p></div></div>
+        <div class="b-q" data-ans="-3" data-ph="x ="><p class="b-q-text">$f(x) = x^2$ در کدام نقطه میل $-6$ دارد؟</p><div class="b-sol"><p>$2x = -6$</p></div></div>
+        <div class="b-q" data-mc="0"><p class="b-q-text">$f$ در $x_0$ یک نقطهٔ اعظمی دارد. برای $f'$ چه صدق می‌کند؟</p><div class="b-mc"><button>صفر با تغییر علامه از مثبت به منفی</button><button>صفر با تغییر علامه از منفی به مثبت</button><button>نقطهٔ اعظمی</button></div><div class="b-sol"><p>اول $f$ صعودی است، بعد نزولی.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="wvv" data-kind="wvv" data-toc="تکرار · تعمیق · پیوند" data-toc-k="ت" data-toc-short="تمرین">
+    <div class="b-band"><span class="b-band-tag">تکرار · تعمیق · پیوند</span></div>
+    <div class="b-tasks" data-start="11">
+        <div class="b-task" data-lvl="1"><div class="b-task-q"><p>مصارف یک تولید $K(x) = 0{,}5x^2 + 10$ است (به یورو). مصارف میان 10 و 20 دانه به طور اوسط چقدر بالا می‌روند؟ پوره در 10 دانه چقدر؟</p></div>
+            <div class="b-sol"><p>$\dfrac{210 - 60}{10} = 15$ یورو فی دانه. لحظه‌ای: $K'(x) = x$، پس 10 یورو فی دانه.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p><b>پیوند با فصل 1.1:</b> توضیح دهید که چرا خارج قسمت دیفرنسیالی را نمی‌توان به سادگی با قرار دادن $h = 0$ حساب کرد.</p></div>
+            <div class="b-sol"><p>برای $h = 0$، $\dfrac{0}{0}$ به دست می‌آید. اول باید ساده کرد (اختصار) و بعد لیمت گرفت، پوره مانند سوراخ‌ها در فصل 1.1.</p></div></div>
+        <div class="b-task" data-lvl="2"><div class="b-task-q"><p>یک موتر یک ساعت با سرعت اوسط 80 کیلومتر فی ساعت حرکت می‌کند. چه چیزی یقینی است و چه چیزی نیست؟</p></div>
+            <div class="b-sol"><p>یقینی: 80 کیلومتر در یک ساعت. یقینی نیست: سرعت در یک لحظهٔ معین. اما در یک لحظه سرعت‌سنج پوره 80 کیلومتر فی ساعت نشان می‌دهد، چون موتر جهش نمی‌کند.</p></div></div>
+        <div class="b-task" data-lvl="3"><div class="b-task-q"><p>میزان اوسط تغییر $f$ روی $[a;\,b]$ صفر است. آیا از این نتیجه می‌شود که $f$ آن‌جا ثابت است؟ یک مثال مخالف بدهید.</p></div>
+            <div class="b-sol"><p>نه. $f(x) = x^2$ روی $[-1;\,1]$: $f(-1) = f(1)$، اما $f$ در این میان نزولی و بعد صعودی است.</p></div></div>
+    </div>
+</section>
+
+<section class="b-sec" id="exkursion" data-kind="exkursion" data-toc="فراتر از درس: نیوتن در برابر لایب‌نیتس" data-toc-k="ف" data-toc-short="نیوتن–لایب‌نیتس">
+    <div class="b-band"><span class="b-band-tag">فراتر از درس</span><span class="b-band-sub">تاریخ</span></div>
+    <h2>نیوتن در برابر لایب‌نیتس</h2>
+    <div class="b-row">
+        <div class="b-text">
+            <p>آیزاک نیوتن «حساب فلوکسیون» خود را در سال‌های 1665 و 1666 در کیمبریج ساخت و حدود سال 1671 آن را به تفصیل نوشت، اما نشر نکرد.
+                گوتفرید ویلهلم لایب‌نیتس راه خود را جداگانه پیدا کرد و آن را در اکتوبر 1684 در مجلهٔ لایپزیگی «Acta Eruditorum» با عنوان «Nova Methodus pro Maximis et Minimis»،
+                یعنی یک روش نو برای قیمت‌های اعظمی و اصغری، نشر کرد.</p>
+            <p>از این، یکی از تلخ‌ترین دعواها بر سر حق تقدم در تاریخ علم به وجود آمد. امروز همه هم‌نظر اند: نیوتن اول بود، لایب‌نیتس روش خود را مستقلانه پیدا کرد و اول نشر کرد.
+                بیشتر طرز نوشتن لایب‌نیتس رواج یافت: $\dfrac{dy}{dx}$ برای مشتق و علامهٔ $\int$ برای انتگرال.</p>
+        </div>
+        <aside class="b-aside"><p class="b-note"><b>منابع:</b> گ. و. لایب‌نیتس، «Nova Methodus pro Maximis et Minimis»، Acta Eruditorum، اکتوبر 1684، صفحه‌های 467–473. نوشتهٔ نیوتن دربارهٔ فلوکسیون‌ها از سال 1671 فقط بعد از مرگ او نشر شد، به انگلیسی در سال 1736 با ترجمهٔ جان کولسون.</p></aside>
+    </div>
+</section>
+
+<section class="b-sec" id="rueckblick" data-kind="rueckblick" data-toc="مرور" data-toc-k="م" data-toc-short="مرور">
+    <div class="b-band"><span class="b-band-tag">مرور</span><span class="b-band-sub">مهم‌ترین‌ها در یک نگاه</span></div>
+    <div class="b-rueck"><div><h4>میزان اوسط تغییر</h4><p>خارج قسمت تفاضل‌ها، میل خط قاطع.</p></div>
+        <div><p>$x^2$ روی $[1;\,3]$: $\dfrac{9 - 1}{2} = 4$</p></div></div>
+    <div class="b-rueck"><div><h4>میزان لحظه‌ای تغییر</h4><p>خارج قسمت دیفرنسیالی $f'(x_0) = \lim\limits_{h \to 0} \dfrac{f(x_0 + h) - f(x_0)}{h}$، میل مماس.</p></div>
+        <div><p>$5t^2$ در $t = 2$: $20 + 5h \to 20$</p></div></div>
+    <div class="b-rueck"><div><h4>مماس</h4><p>$t(x) = f'(x_0)(x - x_0) + f(x_0)$</p></div>
+        <div><p>$x^2$ در 1: $t(x) = 2x - 1$</p></div></div>
+    <div class="b-rueck"><div><h4>تابع مشتق</h4><p>به هر نقطه میل آن را نسبت دهید.</p></div>
+        <div><p>$(x^2)' = 2x$، $(x^3)' = 3x^2$، $\left(\tfrac{1}{x}\right)' = -\tfrac{1}{x^2}$</p></div></div>
+    <div class="b-rueck"><div><h4>گراف f′</h4><p>اکستریمم‌های $f$ ← صفرهای $f'$؛ $f$ صعودی ↔ $f' > 0$.</p></div>
+        <div><p>درجهٔ سوم با H و T ← پارابول</p></div></div>
+</section>
+
+<section class="b-sec" id="test" data-kind="test" data-toc="آزمون" data-toc-k="آ" data-toc-short="آزمون">
+    <div class="b-band"><span class="b-band-tag">آزمون</span><span class="b-band-sub">دو دور · جواب فوری</span></div>
+    <div class="b-grid2">
+        <div class="b-box b-check" data-check="test1">
+            <div class="b-box-title">دور 1 · بدون وسایل کمکی</div>
+            <div class="b-q" data-ans="5" data-ph="میزان"><p class="b-q-text">میزان اوسط تغییر $f(x) = x^2 + 1$ روی $[1;\,4]$ چقدر است؟</p><div class="b-sol"><p>$\dfrac{17 - 2}{3} = 5$</p></div></div>
+            <div class="b-q" data-ans="3" data-ph="f′(1) ="><p class="b-q-text">$f'(1)$ را برای $f(x) = x^3$ معلوم کنید.</p><div class="b-sol"><p>$3 + 3h + h^2 \to 3$</p></div></div>
+            <div class="b-q" data-mc="2"><p class="b-q-text">کدام مماس با $y = x^2$ در $(1;\ 1)$ تماس دارد؟</p><div class="b-mc"><button>$y = x$</button><button>$y = 2x + 1$</button><button>$y = 2x - 1$</button></div><div class="b-sol"><p>میل 2 و گذرنده از $(1;\ 1)$.</p></div></div>
+        </div>
+        <div class="b-box b-check" data-check="test2">
+            <div class="b-box-title">دور 2 · با وسایل کمکی</div>
+            <div class="b-q" data-ans="10" data-ph="متر فی ثانیه"><p class="b-q-text">توپ $h(t) = 20t - 5t^2$ در $t = 1$ با چه سرعتی بالا می‌رود؟</p><div class="b-sol"><p>10 متر فی ثانیه</p></div></div>
+            <div class="b-q" data-ans="15" data-ph="یورو فی دانه"><p class="b-q-text">تغییر اوسط مصارف $K(x) = 0{,}5x^2 + 10$ میان 10 و 20 دانه چقدر است؟</p><div class="b-sol"><p>15</p></div></div>
+            <div class="b-q" data-ans="-0,25" data-ph="f′(2) ="><p class="b-q-text">$f'(2)$ را برای $f(x) = \dfrac{1}{x}$ معلوم کنید.</p><div class="b-sol"><p>$-\dfrac{1}{4}$</p></div></div>
+        </div>
+    </div>
+    <h3>تمرین بیشتر آنلاین (به زبان آلمانی)</h3>
+    <div class="b-labs">
+        <a class="b-lab" href="../../mathetestgy11-aenderungsraten.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">میزان‌های تغییر</span><span class="b-lab-what">خط قاطع، مماس، روش h، 20 سؤال</span></span></a>
+        <a class="b-lab" href="../../mathetestgy11-ableitungsfunktion.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">تابع مشتق</span><span class="b-lab-what">مشتق از روی تعریف، گراف f′، 20 سؤال</span></span></a>
+        <a class="b-lab" data-lab="differentiallabor" href="../../differentiallabor.html"><span class="b-lab-icon"></span><span><span class="b-lab-name">لابراتوار دیفرنسیال</span><span class="b-lab-what">کاوش مشتق‌ها</span></span></a>
+    </div>
+</section>
+
+<footer class="b-foot">
+    <p>Doc Alvers Mathe-Labor · ریاضی، Gymnasium صنف 11، کورس اساسی · بخش آموزشی 1 مطابق نصاب تعلیمی ریاضی Gymnasium زاکسن.</p>
+    <p>همهٔ متن‌ها، تمرین‌ها و تصویرها محتوای خود ما هستند.</p>
+</footer>
+
+
+    </main>
+</div>
+
+<script src="../../js/labs-icons.js"></script>
+<script src="../../js/apple-emoji.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="kapitel.js"></script>
+<script src="../../js/buch-prs.js"></script>
+<script src="../../js/buch.js"></script>
+<script src="../../js/buch-plot.js"></script>
+<script src="../../js/buch-funktionen.js"></script>
+<script src="../../js/buch-prs/funktionen.js"></script>
+<script src="../../js/buch-analysis.js"></script>
+<script src="../../js/buch-prs/analysis.js"></script>
+</body>
+</html>
