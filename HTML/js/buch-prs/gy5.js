@@ -279,7 +279,11 @@ window.BuchPRS && BuchPRS.add('gy5', {
             return [
                 [new RegExp('(<option value="\\d+">)' + K + '(</option>)', 'g'), (m, a, u, b) => a + U[u] + b],
                 [/<svg[^>]*aria-label="Einheitentreppe [^"]*"[\s\S]*?<\/svg>/g, s => s
-                    .replace(new RegExp('(<text class="g-pt"[^>]*>)' + K + '(</text>)', 'g'), (m, a, u, b) => a + U[u] + b)
+                    .replace(new RegExp('(<text class="g-pt"[^>]*>)' + K + '(</text>)', 'g'), (m, a, u, b) => {
+                        // two words (کیلومتر مربع) on two lines, so the label stays inside its step
+                        const w = U[u].split(' '), x = (/ x="([^"]*)"/.exec(a) || [])[1];
+                        return a + (w.length > 1 && x ? w[0] + '<tspan x="' + x + '" dy="16">' + w[1] + '</tspan>' : U[u]) + b;
+                    })
                     .replace(/(<text class="g-small"[^>]*>)([·:]) (\d+)/g, (m, a, o, k) => a + (o === '·' ? '× ' : '÷ ') + k)],
                 [/^Einheitentreppe (Länge|Masse|Zeit|Fläche|Volumen)$/, (m, k) => 'زینهٔ واحدات ' +
                     ({ 'Länge': 'طول', 'Masse': 'کتله', 'Zeit': 'وقت', 'Fläche': 'مساحت', 'Volumen': 'حجم' })[k]],
@@ -320,6 +324,9 @@ window.BuchPRS && BuchPRS.add('gy5', {
             const unit = s => s.replace(/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß²³])/g, (m, d, u, p) => d + ' ' + U[u] + (p === '²' ? ' مربع' : p === '³' ? ' مکعب' : ''));
             return [
                 [/^Rechteck aus (\d+) Einheitsquadraten$/, 'مستطیل از $1 مربع واحد'],
+                // the side lengths in the picture of rechteck5 without the unit (the grid says 1 خانه = 1 سانتی‌متر): a Dari unit word next
+                // to the left side ran out of the picture
+                [/<svg[^>]*aria-label="(?:Zusammengesetzte Figur|Rechteck aus \d+ Einheitsquadraten)"[\s\S]*?<\/svg>/g, s => s.replace(/(<text[^>]*>)(\d+) cm(<\/text>)/g, '$1$2$3')],
                 [/<p>Das ist 1 Reihe mit (\d+) Kästchen\.<\/p>/, '<p>این 1 قطار با $1 خانه است.</p>'],
                 [/<p>Das sind (\d+) Reihen mit je (\d+) Kästchen\.<\/p>/, '<p>این $1 قطار است و در هر قطار $2 خانه.</p>'],
                 [/<p>Zusammen (\d+) cm²<\/p>/, '<p>روی هم $1 سانتی‌متر مربع</p>'],
