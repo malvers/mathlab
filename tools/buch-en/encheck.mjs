@@ -64,7 +64,8 @@ for (const f of files) {
     });
     const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/favicon|404|ERR_/.test(m.text())) errs.push(m.text()); });
-    await page.goto('http://localhost:' + PORT + '/buch/' + book + '/' + f, { waitUntil: 'networkidle' });
+    // a busy machine (several checks at once): WAIT=load TIMEOUT=240000 node tools/buch-en/encheck.mjs …
+    await page.goto('http://localhost:' + PORT + '/buch/' + book + '/' + f, { waitUntil: process.env.WAIT || 'networkidle', timeout: +process.env.TIMEOUT || 30000 });
     await page.waitForTimeout(1200);
     if (poke && w === 1280) {
       await page.evaluate(async () => {
