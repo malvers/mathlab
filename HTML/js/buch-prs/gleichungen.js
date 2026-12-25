@@ -20,6 +20,9 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // (end prs-6)
 
         // book prs-10 mathegy9-prs:
+        // koerper (lb2): Zylinder, Kegel, Kugel = استوانه، مخروط، کره (as os9), Körper = جسم, Skizze = خاکه (prs-5)
+        'Zylinder': 'استوانه', 'Kegel': 'مخروط', 'Kugel': 'کره', 'Körper': 'جسم',
+        'Radius $r$ in cm': 'شعاع $r$ به سانتی‌متر', 'Höhe $h$ in cm': 'ارتفاع $h$ به سانتی‌متر', 'Skizze des Körpers': 'خاکهٔ جسم',
         // (end prs-10)
     },
     phrase: [
@@ -42,6 +45,8 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // (end prs-6)
 
         // book prs-10 mathegy9-prs:
+        // koerper: the slant height of the cone (Mantellinie = مولد, as prs-9)
+        ['Mantellinie $s = \\sqrt{r^2 + h^2}', 'مولد $s = \\sqrt{r^2 + h^2}'],
         // (end prs-10)
     ],
     rule: [
@@ -58,6 +63,17 @@ window.BuchPRS && BuchPRS.add('gleichungen', {
         // (end prs-6)
 
         // book prs-10 mathegy9-prs:
+        // koerper: the units after the formulas, only in its own output ("$V = \pi r^2 h \approx 226{,}19\,\text{cm}^3$" →
+        // "$V = \pi r^2 h \approx 226{,}19$ سانتی‌متر مکعب")
+        ...(() => {
+            const pw = p => p === '^2' ? ' مربع' : p === '^3' ? ' مکعب' : '';
+            const units = s => s.replace(/\$([^$]*?\\text\{cm\}[^$]*)\$/g, (m, body) => {
+                let last = null;
+                body = body.replace(/\s*(?:\\,)?\s*\\text\{cm\}(\^[23])?/g, (x, p) => { last = 'سانتی‌متر' + pw(p); return ''; });
+                return '$' + body + '$ ' + last;
+            });
+            return [[/^<p style="margin:0;line-height:2">\$V = \\(?:pi r\^2 h|tfrac13 \\pi r\^2 h|tfrac43 \\pi r\^3)[\s\S]*$/, units]];
+        })(),
         // (end prs-10)
     ]
 });

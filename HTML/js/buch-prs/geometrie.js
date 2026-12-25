@@ -60,6 +60,9 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-9)
 
         // book prs-10 mathegy9-prs:
+        // kreisteil (lb2): Kreisbogen = قوس دایره, Kreisausschnitt = قطاع دایره, Mittelpunktswinkel = زاویهٔ مرکزی (prs-9)
+        'Mittelpunktswinkel $\\alpha$': 'زاویهٔ مرکزی $\\alpha$', 'Kreisbogen': 'قوس دایره', 'Kreisausschnitt': 'قطاع دایره',
+        'Kreis mit Kreisausschnitt und Kreisbogen': 'دایره با قطاع دایره و قوس دایره',
         // (end prs-10)
     },
     phrase: [
@@ -89,6 +92,11 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-9)
 
         // book prs-10 mathegy9-prs:
+        // titelbildgy9: the aria-label of the cover
+        ['Titelbild: rechtwinkliges Dreieck mit den Quadraten über seinen Seiten, ein goldenes Rechteck mit Spirale, ein Kreis zwischen zwei Sechsecken und eine Parabel',
+            'تصویر جلد: مثلث قایم‌الزاویه با مربع‌ها روی ضلع‌های آن، یک مستطیل طلایی با مارپیچ، یک دایره بین دو شش‌ضلعی و یک پارابول'],
+        // kreisteil
+        ['Anteil am Vollkreis: ', 'حصه از دایرهٔ کامل: '],
         // (end prs-10)
     ],
     rule: [
@@ -112,6 +120,28 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-9)
 
         // book prs-10 mathegy9-prs:
+        // kreisteil: the note under the formulas, with its units out of the formulas
+        [/Zieh am Ende des Bogens\. Zum Vergleich der ganze Kreis: \$u \\approx ([^$]*)\\,\\text\{cm\}\$, \$A \\approx ([^$]*)\\,\\text\{cm\}\^2\$\./g,
+            (m, u, a) => 'انتهای قوس را بکشید. برای مقایسه، تمام دایره: $u \\approx ' + u + '$ سانتی‌متر، $A \\approx ' + a + '$ سانتی‌متر مربع.'],
+        // the units of pythagoras, kreisteil and spitzkoerper on the pages of GY 9 (no os9.js there; on OS 9 its last rule does the same):
+        // spelled out after the formula ("$a \approx 3{,}5\,\text{cm}$" → "$a \approx 3{,}5$ سانتی‌متر"), only in the output of these
+        // three widgets (each anchored on its own opening, so that no rule of a later module loses its "\text{cm}"), and the
+        // slider values "4,5 cm" (a whole string)
+        ...(() => {
+            const U = { 'mm': 'ملی‌متر', 'cm': 'سانتی‌متر', 'dm': 'دسی‌متر', 'km': 'کیلومتر', 'm': 'متر' };
+            const pw = p => p === '^2' ? ' مربع' : p === '^3' ? ' مکعب' : '';
+            const units = s => s.replace(/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+                let last = null;
+                body = body.replace(/\s*(?:\\,)?\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + pw(p); return ''; });
+                return '$' + body + '$ ' + last;
+            });
+            return [
+                [/^<p style="margin:0">\$c = 5\\,\\text\{cm\}\$ · [\s\S]*$/, units],
+                [/^<p style="margin:0">Anteil am Vollkreis: [\s\S]*$/, units],
+                [/^<p style="margin:0;line-height:2">\$(?:h_s|s) = \\sqrt[\s\S]*$/, units],
+                [/^(\d+(?:,\d+)?) cm$/, '$1\u00a0سانتی‌متر'],
+            ];
+        })(),
         // (end prs-10)
     ]
 });

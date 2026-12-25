@@ -28,6 +28,15 @@ window.BuchPRS && BuchPRS.add('daten', {
         // (end prs-6)
 
         // book prs-10 mathegy9-prs:
+        // streuung (lb4): Streuung = پراکندگی (as os9), Varianz = واریانس, Spannweite = ساحهٔ تغییرات (prs-9), Monatsmittel = اوسط ماهانه;
+        // the two towns: شهر ساحلی / شهر دور از بحر (Afghanistan has no sea)
+        'Streuung von B': 'پراکندگی B', 'Stadt am Meer': 'شهر ساحلی', 'Stadt im Binnenland': 'شهر دور از بحر',
+        'Monatsmittel in °C': 'اوسط ماهانه به درجهٔ سانتی‌گراد', 'Spannweite': 'ساحهٔ تغییرات', 'Varianz $s^2$': 'واریانس $s^2$',
+        'Zwei Datenreihen mit gleichem Mittelwert und unterschiedlicher Streuung': 'دو سلسلهٔ معلومات با اوسط مساوی و پراکندگی متفاوت',
+        // histogramm (lb4): Histogramm = هستوگرام (as gy8), Klasse = دسته, Klassenbreite = عرض دسته (low), Häufigkeit = فریکونسی
+        'absolute Häufigkeit': 'فریکونسی مطلق', 'relative Häufigkeit': 'فریکونسی نسبی', 'Häufigkeit': 'فریکونسی',
+        'Klassenbreite': 'عرض دسته', 'Erste Klasse ab': 'دستهٔ اول از', 'Körpergröße in cm': 'قد به سانتی‌متر',
+        'Histogramm der Körpergrößen': 'هستوگرام قدها',
         // (end prs-10)
     },
     phrase: [
@@ -45,6 +54,13 @@ window.BuchPRS && BuchPRS.add('daten', {
         // (end prs-6)
 
         // book prs-10 mathegy9-prs:
+        // streuung: the names in the picture (written in capitals there), the note under the table
+        ['STADT AM MEER', 'شهر ساحلی'], ['STADT IM BINNENLAND', 'شهر دور از بحر'],
+        ['Gleiches Jahresmittel, ganz anderes Klima. Der helle Streifen reicht von $\\bar{x} - s$ bis $\\bar{x} + s$. Modellwerte, keine Messdaten.',
+            'اوسط سالانهٔ مساوی، اقلیم کاملاً متفاوت. نوار روشن از $\\bar{x} - s$ تا $\\bar{x} + s$ می‌رسد. قیمت‌های نمونه، نه اندازه‌گیری‌های واقعی.'],
+        // histogramm: the note under the line
+        ['Sehr schmale Klassen zeigen fast nur Einzelwerte, sehr breite verwischen alles. Dazwischen erkennt man die Form der Verteilung.',
+            'دسته‌های بسیار باریک تقریباً فقط قیمت‌های جداگانه را نشان می‌دهند و دسته‌های بسیار پهن همه چیز را محو می‌کنند. در بین این دو، شکل توزیع دیده می‌شود.'],
         // (end prs-10)
     ],
     rule: [
@@ -62,6 +78,13 @@ window.BuchPRS && BuchPRS.add('daten', {
         // (end prs-6)
 
         // book prs-10 mathegy9-prs:
+        // streuung: the units of the table (K = کلوین for a difference of temperatures)
+        [/<td>([−\d,-]+) °C<\/td>/g, '<td>$1 درجهٔ سانتی‌گراد</td>'], [/<td>([\d,]+) K<\/td>/g, '<td>$1 کلوین</td>'],
+        [/<td>([\d,]+) K²<\/td>/g, '<td>$1 کلوین مربع</td>'],
+        // histogramm: the line under the picture and the slider values
+        [/^<p style="margin:0">(\d+) Klassen der Breite (\d+) cm · häufigste Klasse (\$[^$]*\$) mit (\d+) von (\d+) Werten \(([\d,]+) %\)<\/p>/,
+            (m, k, w, c, a, n, p) => '<p style="margin:0">' + k + ' دسته به عرض ' + w + ' سانتی‌متر · پرتکرارترین دسته ' + c + ' با ' + a + ' قیمت از ' + n + ' قیمت (' + p + '٪)</p>'],
+        [/^(\d+) cm$/, '$1\u00a0سانتی‌متر'],
         // (end prs-10)
     ]
 });
