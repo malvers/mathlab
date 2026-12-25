@@ -332,6 +332,8 @@ window.BuchPRS && BuchPRS.add('gy6', {
             '<span class="g-phi">سبز</span>: $' + k + '$ خانه از $' + n + '$ خانه. این $' + a + '$ از $' + b + '$ است.'],
         [/\$([^$]*)\$ passt \$([^$]*)\$-mal in \$([^$]*)\$\./g, (m, a, k, b) => '$' + a + '$، $' + k + '$ بار در $' + b + '$ جا می‌شود.'],
         [/(\\tfrac\{\d+\}\{\d+\}) : (\\tfrac\{\d+\}\{\d+\})/g, '$1 \\div $2'],
+        // proportional6: the head of the quotient column, ÷ as in the text (y ÷ x)
+        [/<th>\$y : x\$<\/th>/g, '<th>$y \\div x$</th>'],
         // vorrang6, probieren6: ÷ in the sums of the widgets
         [/3\{,\}6 : 0\{,\}4/g, '3{,}6 \\div 0{,}4'], [/36 : 4 = 9/g, '36 \\div 4 = 9'], [/\$12 : /g, '$12 \\div '],
         // probieren6: the inequalities and the count of the values tried
