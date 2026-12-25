@@ -306,6 +306,8 @@ window.BuchPRS && BuchPRS.add('gy6', {
             const U = { 'mm': 'ملی‌متر', 'cm': 'سانتی‌متر', 'dm': 'دسی‌متر', 'km': 'کیلومتر', 'm': 'متر' };
             const pw = p => p === '²' || p === '^2' ? ' مربع' : p === '³' || p === '^3' ? ' مکعب' : '';
             return [
+                // the value of a slider ("4,5 cm", konstruktion6, flaeche6, prisma6) stays on one line: no-break space before the unit
+                [/^([\d,]+) (?:(mm|cm|dm|km|m)|(ملی‌متر|سانتی‌متر|دسی‌متر|کیلومتر|متر))$/, (m, n, u, d) => n + '\u00a0' + (u ? U[u] : d)],
                 [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
                     let last = null;
                     body = body.replace(/\s*(?:\\,)?\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + pw(p); return ''; });
