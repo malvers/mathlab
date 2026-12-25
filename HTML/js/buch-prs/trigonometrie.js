@@ -57,7 +57,7 @@ window.BuchPRS && BuchPRS.add('trigonometrie', {
         'eingeschlossener Winkel $\\gamma$': 'زاویهٔ بین دو ضلع $\\gamma$', 'Dreieck aus zwei Seiten und dem eingeschlossenen Winkel': 'مثلث از دو ضلع و زاویهٔ بین آن‌ها',
         // messkurve (Marker = نشانگر, low; Hochpunkt = نقطهٔ اعظمی as prs-8/prs-9; Mittellage = خط وسط; EKG = نوار قلب)
         'Messreihe': 'سلسلهٔ اندازه‌گیری', 'Marker auf zwei Hochpunkte': 'نشانگرها روی دو نقطهٔ اعظمی', 'Messkurve mit zwei verschiebbaren Markern': 'منحنی اندازه‌گیری با دو نشانگر قابل حرکت',
-        'Mittellage': 'خط وسط', 'EKG': 'نوار قلب', 't in h': 't به ساعت', 't in min': 't به دقیقه', 't in s': 't به ثانیه',
+        'Mittellage': 'خط وسط', 'EKG': 'نوار قلب', 't in h': 't (ساعت)', 't in min': 't (دقیقه)', 't in s': 't (ثانیه)',
         // book prs-11 for mathegy10-prs (prs-12): tangensfunktion (Polstelle = قطب, low), titelbildgy10
         'Einheitskreis mit Tangente an der Stelle 1': 'دایرهٔ واحد با مماس در نقطهٔ 1', 'Graph der Tangensfunktion mit Polstellen': 'گراف تابع تانجانت با قطب‌ها',
         // (end prs-11)

@@ -57,7 +57,7 @@ window.BuchPRS && BuchPRS.add('exponential', {
         'Kohlenstoff-14 zerfällt mit einer Halbwertszeit von 5730 Jahren.': 'کاربن-14 با نیم‌عمر 5730 سال زوال می‌یابد.',
         '400 mg eines Wirkstoffs, der Körper baut pro Stunde 20 % ab.': '400 ملی‌گرام مادهٔ دوا؛ بدن در هر ساعت 20٪ آن را از بین می‌برد.',
         '500 Bakterien, die Anzahl verdoppelt sich alle 3 Stunden.': '500 باکتریا؛ تعداد آن‌ها هر 3 ساعت دو برابر می‌شود.',
-        't in Jahre': 't به سال', 't in Stunden': 't به ساعت', 'in €': 'به یورو', 'in %': 'به ٪', 'in mg': 'به ملی‌گرام',
+        't in Jahre': 't (سال)', 't in Stunden': 't (ساعت)', 'in €': 'به یورو', 'in %': 'به ٪', 'in mg': 'به ملی‌گرام',
         // SK of skizze: the steps of the six sketches (whole labels after the step number; the points written with a semicolon)
         'Grundfunktion $2^x$, um 4 nach <b>unten</b> verschoben: waagerechte Asymptote $y = -4$.': 'تابع اساسی $2^x$، 4 واحد به <b>پایین</b> انتقال یافته: مجانب افقی $y = -4$.',
         'Schnittpunkt mit der $y$-Achse: $f(0) = 1 - 4 = -3$.': 'نقطهٔ تقاطع با محور $y$: $f(0) = 1 - 4 = -3$.',
