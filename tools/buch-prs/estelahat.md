@@ -513,3 +513,61 @@ mathe8 and mathe9) follow this list. (low) = my choice, no Afghan source seen.
 - **Notation helpers of this book:** points and ordered pairs in TeX `(2;\ 5)`; `\div` for every division (ratios and scales keep «:»); task-part lists of formulas in `<bdi dir="ltr">`; units outside TeX («$54$ سانتی‌متر مربع»); no Dari word inside a widget formula (gy8.js takes the units out); `P(\text{…})` with a Dari word inside the chapter TeX is fine (one right-to-left run).
 
 ### prs-9 mathe9-prs (Oberschule 9)
+
+Decided 25.12.2026 (prs-9). Grade 9 = the last grade of متوسطه: Latin letters for variables and points as prs-5, and
+sin, cos, tan as the German book. New source for this block: **IS9** (Dari student book grade 9, MoE 1398, text layer read
+after NFKC normalisation) – it settles the trigonometry and the quadratic equation. (low) = my choice, no Afghan source seen.
+
+- **Pythagoras (IS9):** قضیهٔ فیثاغورث · Hypotenuse = **وتر** · Kathete = **ضلع قایم** (glossary) · Gegenkathete / Ankathete =
+  **ضلع مقابل / ضلع مجاور** (IS9: «ضلع مقابل زاویهٔ حاده»، «ضلع مجاور») · Umkehrung = **عکس قضیه** · pythagoreisches
+  Zahlentripel = سه‌تایی فیثاغورثی (low) · Kathetensatz / Höhensatz = قضیهٔ ضلع قایم / قضیهٔ ارتفاع (low) · Thaleskreis =
+  دایرهٔ تالس · Stützdreieck / Hilfsdreieck = **مثلث کمکی** · Hilfslinie = خط کمکی · Zwölfknotenschnur = ریسمان دوازده‌گره ·
+  Zoll = انچ · Leiter = **زینه** (IS9) · Schulhof = حویلی مکتب.
+- **Trigonometry (IS9):** Sinus, Kosinus, Tangens = **ساین، کوساین، تانجانت** (IS9 also «کوتانجانت»; Iranian سینوس،
+  کسینوس، تانژانت avoided) · Seitenverhältnisse = **نسبت‌های مثلثاتی** (named once) · Umkehrtaste = دکمهٔ معکوس ·
+  Steigung = **میلان**, Steigungswinkel = زاویهٔ میلان, Steigung in Prozent = میلان به فیصد · Höhenwinkel / Tiefenwinkel =
+  زاویهٔ ارتفاع / **زاویهٔ انحطاط** (low) · waagerecht = افقی · Antwortsatz = جملهٔ جواب · Teilprobleme = سؤال‌های کوچک‌تر ·
+  Rampe = سرازیری · Spannseil = سیم کششی · Satteldach = بام دوطرفه, First(höhe) = ارتفاع بام, Sparren = تیر بام, Giebel =
+  سهٔ بام (prs-4) · Drachen = گُدی‌پران · the history of the word: «جیب» (Arabic / old Persian books) named in lb1-2.
+- **Solids:** Pyramide = **هرم**, quadratische Pyramide = هرم مربع‌القاعده, gerade = قایم · Spitze = رأس · Grundkante =
+  ضلع قاعده · Seitenkante = **ضلع جانبی** (Kante = ضلع, TG5) · Seitenhöhe $h_s$ = **ارتفاع سطح جانبی** (low) · Körperhöhe =
+  ارتفاع جسم · Seitenfläche = سطح جانبی, Mantel = سطح جانبی $M$, Oberfläche = مساحت تمام سطوح $O$ (prs-1/5; for the sphere
+  «مساحت سطح») · Netz / Schrägbild / Zweitafelbild / Grundriss / Aufriss = شکل باز شده / شکل فضایی / نقشهٔ دونمایی / نمای
+  بالا / نمای پیش‌رو (prs-5) · Kreiskegel = **مخروط دایروی**, Mantellinie = **مولد**, Kreisausschnitt = قطاع دایره,
+  Mittelpunktswinkel = زاویهٔ مرکزی, Öffnungswinkel = زاویهٔ رأس (low) · Kugel = کره, Halbkugel = نیم‌کره, Zylinder =
+  استوانه, Kegelstumpf = مخروط ناقص · Kubikwurzel = **جذر مکعب** · Dichte = کثافت, Masse = کتله, Beton = کانکریت (prs-5) ·
+  zerlegen / ergänzen = تقسیم کردن / تکمیل کردن, Bohrung = سوراخ, Werkstück = پرزه · the letters G, M, O, V, $V_Z$, $V_K$,
+  $V_H$, $A_G$ of the German book stay.
+- **Quadratic functions:** quadratische Funktion = **تابع درجهٔ دوم** · Parabel = **پارابول** (Iranian سهمی avoided; no
+  Afghan source for grade 9, medium) · Normalparabel = پارابول نورمال (low) · Scheitelpunkt = **رأس** · Scheitelpunktform /
+  Normalform = شکل رأس / شکل نورمال (low) · quadratische Ergänzung = **تکمیل مربع** (IS9 «طریقهٔ تکمیل مربع») · Streckfaktor =
+  ضریب کشش, gestreckt / gestaucht = کشیده / فشرده, Verschiebung = انتقال (low) · nach oben geöffnet = دهانه به طرف بالا باز ·
+  Definitionsbereich / Wertebereich = ساحهٔ تعریف / **ساحهٔ قیمت‌ها** · fallend / steigend = نزولی / صعودی · Hoch- /
+  Tiefpunkt, Maximum / Minimum = نقطهٔ **اعظمی / اصغری** (Afghan; «(ماکزیمم / مینیمم)» added once) · Nullstelle = **صفر
+  تابع** · Symmetrieachse = محور تناظر · binomische Formel = فورمول مربع دوجمله‌ای (low) · Wertetabelle = جدول قیمت‌ها.
+- **Quadratic equations (IS9):** quadratische Gleichung = **معادلهٔ درجهٔ دوم** (IS9 «معادلات یک مجهولهٔ درجه دوم») · Lösung =
+  **حل** (IS9 «حل (جذر)») · Lösungsmenge = ست حل, $L = \{\,\}$ · Lösungsformel = **فورمول حل**; IS9 calls the general formula
+  for $ax^2 + bx + c = 0$ **«فورمول محمد بن موسی»** with $\Delta = b^2 - 4ac$ – said in lb3-2 (le2 aside and excursion),
+  the German $D = (\tfrac{p}{2})^2 - q$ stays ($\Delta = 4D$ for $a = 1$) · Diskriminante = دیسکریمینانت (low; IS9 writes only Δ) ·
+  Fallunterscheidung = بررسی حالت‌ها · ausklammern = بیرون کشیدن جزء ضربی مشترک · Vieta = ویت · Schnittpunkt = نقطهٔ تقاطع,
+  berühren = تماس داشتن · Sachproblem = سؤال عبارتی · al-Chwarizmi = محمد بن موسی خوارزمی, الجبر.
+- **Golden ratio (elective, k 'انتخابی', lb 'بخش انتخابی' as prs-5; the German "Wahlpflichtbereich" not translated
+  separately):** goldener Schnitt = **نسبت طلایی**, golden teilen = تقسیم طلایی, goldene Zahl = عدد طلایی Φ, goldenes Rechteck =
+  مستطیل طلایی, Pentagramm = **ستارهٔ پنج‌پر**, Spirale = مارپیچ, Teilungspunkt = نقطهٔ تقسیم, Ganzes / größerer / kleinerer
+  Teil = کل / قسمت بزرگ‌تر / قسمت کوچک‌تر, Fibonacci-Folge = رشتهٔ فیبوناچی, Quotient = خارج قسمت, Kiefernzapfen = قوزهٔ ناجو,
+  Sonnenblume = گل آفتاب‌پرست. Ratios keep «:», a division is ÷ ($10 \div 1{,}618$).
+- **Statistics:** Mittelwert (arithmetisches Mittel) = **اوسط (اوسط حسابی)** (prs-1/2) · Zentralwert (Median) = **میانه** ·
+  Modalwert = **مود** · Spannweite = **ساحهٔ تغییرات** (low) · "die drei Mittelwerte" = سه شاخص مرکزی (low) · Ausreißer =
+  قیمت دورافتاده (low) · streuen = پراکنده بودن · absolute / relative Häufigkeit = فریکونسی مطلق / نسبی (prs-3/4/5) ·
+  Säulen- / Linien- / Kreisdiagramm = گراف ستونی / خطی / دایروی · Häufigkeitstabelle = جدول فریکونسی, Urliste = لست اولیه,
+  Strichliste = جدول خط‌شماری · Umfrage = سروی (prs-4), Fragebogen = پرسش‌نامه, Suggestivfrage = سؤال تلقینی, Datenschutz =
+  حفاظت معلومات · German school grades named once (1 best, 6 weakest). The daten / gy7 widgets are prs-6's: their words
+  (Mittelwert, Zentralwert, Modalwert; the names of the election in diagramm7) should match these – see the report.
+- **Names, everyday:** مریم، زهرا، لیلا، احمد، علی، فرید; classes «9 الف / 9 ب» · تلویزیون، موبایل، طیاره، سرک، برج آب، سیلو،
+  ستون اعلانات، نل کانکریتی، کوشک باغ، گلدان، قیف شیریخ، کلاه جشن، تودهٔ ریگ، توپ فوتبال، تشله، پینگ‌پانگ، فولاد، برنج زرد
+  (Messing)، سنگ کاغذ، پاکت چای، خیمه، میخ خیمه، برج دریایی، بند خاکی، سرسره، چوکات، الماری، کارت بانکی. Money stays یورو.
+- **Notation helpers of this book:** formula-only task lists in `<bdi dir="ltr">` (as prs-3); points $P(2;\ 4)$ also in
+  every set of the chapter text; lists of numbers with «،» and of decimals with «؛». Widgets (os9.js): every unit spelled out
+  by one rule that runs last on the OS 9 pages (slider values with U+00A0, units out of the formula); **SVG text runs left to
+  right**, so an SVG label with a number or a Latin letter next to a Dari word sits in a right-to-left isolate U+2067 … U+2069
+  («12 متر», «گروه A»), and the trigo side labels put the letter first («a ضلع مقابل» reads «ضلع مقابل a» from the right).

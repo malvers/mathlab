@@ -19,6 +19,44 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-2)
 
         // book prs-9 mathe9-prs:
+        // pythagoras (Hypotenuse = وتر, Kathete = ضلع قایم as the Afghan grade 9 book; Kathetensatz / Höhensatz = قضیهٔ ضلع قایم /
+        // قضیهٔ ارتفاع, low; Thaleskreis = دایرهٔ تالس)
+        'Pythagoras': 'فیثاغورث', 'Kathetensatz': 'قضیهٔ ضلع قایم', 'Höhensatz': 'قضیهٔ ارتفاع', 'Satz': 'قضیه',
+        'gleichschenklig': 'متساوی‌الساقین', '3 · 4 · 5': '3، 4، 5',
+        'Rechtwinkliges Dreieck mit Quadraten über den Seiten': 'مثلث قایم‌الزاویه با مربع‌ها روی ضلع‌ها',
+        'Zieh am Punkt $C$. Er bleibt auf dem Thaleskreis über $\\overline{AB}$, deshalb ist der Winkel bei $C$ immer ein rechter.':
+            'نقطهٔ $C$ را بکشید. این نقطه روی دایرهٔ تالس بالای $\\overline{AB}$ می‌ماند، به همین دلیل زاویه در رأس $C$ همیشه قایمه است.',
+        'Die beiden Kathetenquadrate haben zusammen genau den Flächeninhalt des Hypotenusenquadrats.':
+            'دو مربع روی ضلع‌های قایم روی هم پوره همان مساحت مربع روی وتر را دارند.',
+        'Jedes Kathetenquadrat ist so groß wie das Rechteck darunter.': 'هر مربع روی ضلع قایم همان مساحت مستطیل زیر خود را دارد.',
+        'Das Höhenquadrat ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.':
+            'مربع روی ارتفاع همان مساحت مستطیلی را دارد که ضلع‌های آن دو قطعهٔ وتر هستند.',
+        // trigo (Sinus, Kosinus, Tangens = ساین، کوساین، تانجانت; Gegenkathete / Ankathete = ضلع مقابل / ضلع مجاور - the Afghan grade 9 book)
+        'Sinus': 'ساین', 'Kosinus': 'کوساین', 'Tangens': 'تانجانت', 'Verhältnis': 'نسبت',
+        'Winkel $\\alpha$': 'زاویهٔ $\\alpha$', 'Hypotenuse $c$': 'وتر $c$',
+        // SVG text runs left to right: the letter first, so that a Dari reader meets the word first («ضلع مقابل a» from the right)
+        'Gegenkathete a': 'a ضلع مقابل', 'Ankathete b': 'b ضلع مجاور', 'Hypotenuse c': 'c وتر',
+        'Rechtwinkliges Dreieck mit Winkel alpha': 'مثلث قایم‌الزاویه با زاویهٔ آلفا',
+        'Ändere $c$: Das Dreieck wird größer oder kleiner, die drei Verhältnisse bleiben gleich. Sie hängen nur vom Winkel ab.':
+            '$c$ را تغییر دهید: مثلث بزرگ‌تر یا کوچک‌تر می‌شود، اما سه نسبت همان می‌مانند. آن‌ها فقط به زاویه وابسته اند.',
+        // spitzkoerper (Pyramide = هرم, Kreiskegel = مخروط دایروی, Seitenhöhe = ارتفاع سطح جانبی (low), Seitenkante = ضلع جانبی,
+        // Hilfsdreieck = مثلث کمکی; the letters G, M, O, V of the German book stay)
+        'Quadratische Pyramide': 'هرم مربع‌القاعده', 'Kreiskegel': 'مخروط دایروی', 'Körper': 'جسم',
+        'Seitenhöhe': 'ارتفاع سطح جانبی', 'Seitenkante': 'ضلع جانبی', 'Hilfsdreieck': 'مثلث کمکی',
+        'Grundkante $a$': 'ضلع قاعده $a$', 'Höhe $h$': 'ارتفاع $h$', 'Radius $r$': 'شعاع $r$',
+        'Quadratische Pyramide im Schrägbild mit Hilfsdreieck': 'شکل فضایی هرم مربع‌القاعده با مثلث کمکی',
+        'Kreiskegel im Schrägbild mit Hilfsdreieck': 'شکل فضایی مخروط دایروی با مثلث کمکی',
+        // goldenerschnitt (Goldener Schnitt = نسبت طلایی, Pentagramm = ستارهٔ پنج‌پر, Spirale = مارپیچ)
+        'Strecke teilen': 'تقسیم قطعه خط', 'Goldenes Rechteck': 'مستطیل طلایی', 'Pentagramm': 'ستارهٔ پنج‌پر', 'Ansicht': 'نما',
+        'Golden teilen': 'تقسیم طلایی', 'Quadrate abschneiden': 'بریدن مربع‌ها', 'Seite': 'ضلع',
+        'Strecke AB mit Teilungspunkt T': 'قطعه خط AB با نقطهٔ تقسیم T', 'Goldenes Rechteck, in Quadrate zerlegt, mit Spirale': 'مستطیل طلایی، تقسیم‌شده به مربع‌ها، با مارپیچ',
+        'Regelmäßiges Fünfeck mit Pentagramm': 'پنج‌ضلعی منتظم با ستارهٔ پنج‌پر',
+        'Ganzes : größerer Teil': 'کل : قسمت بزرگ‌تر', 'größerer : kleinerer Teil': 'قسمت بزرگ‌تر : قسمت کوچک‌تر',
+        'größerer Teil': 'قسمت بزرگ‌تر', 'kleinerer Teil': 'قسمت کوچک‌تر',
+        'Zieh den Punkt $T$, bis beide Verhältnisse gleich sind.': 'نقطهٔ $T$ را بکشید تا هر دو نسبت مساوی شوند.',
+        // vieleck (mathe8: Archimedes' polygons inside and outside the circle; محاطی / محیطی)
+        'Ecken verdoppeln': 'دو برابر کردن رأس‌ها', 'Zurück auf 6': 'برگشت به 6', 'Anzahl der Ecken $n$': 'تعداد رأس‌ها $n$',
+        'Kreis mit einbeschriebenem und umbeschriebenem Vieleck': 'دایره با مضلع محاطی و مضلع محیطی', 'innen': 'داخل', 'außen': 'بیرون',
         // (end prs-9)
     },
     phrase: [
@@ -30,6 +68,21 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-2)
 
         // book prs-9 mathe9-prs:
+        // pythagoras
+        ['$ und $c \\cdot p', '$ و $c \\cdot p'], ['$ und $c \\cdot q', '$ و $c \\cdot q'], ['$ und $p \\cdot q', '$ و $p \\cdot q'],
+        // trigo (a Dari word in \text of a widget formula: one word per \text, so its letters stay in order)
+        ['\\text{Gegenkathete}', '\\text{ضلع مقابل}'], ['\\text{Ankathete}', '\\text{ضلع مجاور}'], ['\\text{Hypotenuse}', '\\text{وتر}'],
+        // goldenerschnitt
+        ['$\\overline{AB} = 10$ · größerer Teil $', '$\\overline{AB} = 10$ · قسمت بزرگ‌تر $'], ['$ · kleinerer Teil $', '$ · قسمت کوچک‌تر $'],
+        // the two ratios with «و» between them: a Dari letter outside the formulas makes the line right to left, so the first ratio stands on the right
+        ['$ &nbsp; $\\tfrac{\\text{größerer Teil}}{\\text{kleinerer Teil}} \\approx ', '$ &nbsp;و&nbsp; $\\tfrac{\\text{قسمت بزرگ‌تر}}{\\text{قسمت کوچک‌تر}} \\approx '],
+        ['\\text{Ganzes}', '\\text{کل}'], ['\\text{größerer Teil}', '\\text{قسمت بزرگ‌تر}'], ['\\text{kleinerer Teil}', '\\text{قسمت کوچک‌تر}'],
+        ['Beide Verhältnisse sind gleich: goldener Schnitt, $', 'هر دو نسبت مساوی اند: نسبت طلایی، $'],
+        [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ و قطر $d$ پنج‌ضلعی منتظم: $'],
+        ['Jede Diagonale wird von einer anderen im goldenen Schnitt geteilt: ', 'هر قطر را قطر دیگر به نسبت طلایی تقسیم می‌کند: '],
+        [' $= \\Phi$, und der größere Teil ist genau so lang wie die Seite.', ' $= \\Phi$، و قسمت بزرگ‌تر پوره به اندازهٔ ضلع است.'],
+        // vieleck
+        ['Kreis mit $r = 1$, also $u = 2\\pi$. Umfang durch $2$:', 'دایره با $r = 1$، پس $u = 2\\pi$. محیط تقسیم بر $2$:'],
         // (end prs-9)
     ],
     rule: [
@@ -41,6 +94,13 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-2)
 
         // book prs-9 mathe9-prs:
+        // goldenerschnitt: the golden rectangle and the number of cuts
+        [/Seiten \$([^$]*) : 1\$\. Schneidet man das Quadrat über der kurzen Seite ab, bleibt wieder ein goldenes Rechteck übrig, um den Faktor \$\\Phi\$ verkleinert\./,
+            (m, x) => 'ضلع‌ها $' + x + ' : 1$. اگر مربع روی ضلع کوتاه را ببرید، باز یک مستطیل طلایی باقی می‌ماند که $\\Phi$ بار کوچک‌تر است.'],
+        [/Nach (\d+) Schnitt(?:en)? ist die lange Seite nur noch (\$[^$]*\$) so lang\. Die Viertelkreise bilden die <b>goldene Spirale<\/b>\./,
+            (m, n, v) => 'بعد از ' + n + ' بار بریدن، ضلع دراز فقط ' + v + ' طول اول را دارد. ربع دایره‌ها <b>مارپیچ طلایی</b> را می‌سازند.'],
+        // vieleck: "Also $3{,}10583 < \pi < 3{,}21539$, Abstand $0{,}10956$."
+        [/Also \$([^$]*)\$, Abstand \$([^$]*)\$\./g, (m, a, b) => 'پس $' + a + '$، تفاوت $' + b + '$.'],
         // (end prs-9)
     ]
 });
