@@ -375,6 +375,8 @@ window.BuchPRS && BuchPRS.add('gy6', {
         [/(data-v="wuerfel">)(?:Würfel|\u0003\d+\u0004)(<\/button>)/g, '$1دانهٔ تاس$2'],
         [/>(\d+) Versuche</g, '>$1 آزمایش<'],
         // kreisdiagramm6: the two table heads that are not plain words
+        // kreisdiagramm6: the percent in the picture and in the table as 24٪ (U+066A, no space, notation.md)
+        [/(<text class="g-val"[^>]*>)(\d+(?:,\d+)?) %(?=<\/text>)/g, '$1$2٪'], [/(<td>)(\d+(?:,\d+)?) %(?=<\/td>)/g, '$1$2٪'],
         [/<th>Anzahl<\/th>/g, '<th>تعداد</th>'], [/<th>Prozent<\/th>/g, '<th>فیصد</th>'],
         // vierecke6: the node "ذوزنقهٔ / متساوی‌الساقین" in two lines, and "Jedes <b>Quadrat</b> ist auch ein Rechteck, eine Raute, …"
         // → "هر <b>مربع</b> در عین حال مستطیل، معین، … و چهارضلعی هم است."
