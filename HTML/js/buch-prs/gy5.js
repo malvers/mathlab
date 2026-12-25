@@ -324,12 +324,19 @@ window.BuchPRS && BuchPRS.add('gy5', {
                 [/<p>Zusammen (\d+) cm²<\/p>/, '<p>روی هم $1 سانتی‌متر مربع</p>'],
                 [/<p>([①②] )?(\d+ cm · [^<]*)<\/p>/g, (m, n, c) => '<p>' + (n || '') + '\u2066' + unit(c.replace(/ · /g, ' × ')) + '\u2069</p>'],
                 [/^Quader (\d+) mal (\d+) mal (\d+)$/, 'مکعب مستطیل $1 × $2 × $3'],
-                [/<p>(\d+) Schicht(?:en)? mit je (\d+) · (\d+) = (\d+) Würfeln\.<\/p>/, '<p>$1 طبقه، در هر طبقه \u2066$2 × $3 = $4\u2069 مکعب.</p>'],
-                [/Alle 12 Kanten zusammen: 4 · \(a \+ b \+ c\) = (\d+) cm/, 'همهٔ 12 ضلع با هم: \u20664 × (a + b + c) = $1\u2069 سانتی‌متر'],
+                [/<p>(\d+) Schicht(?:en)? mit je (\d+) [·×] (\d+) = (\d+) Würfeln\.<\/p>/, '<p>$1 طبقه، در هر طبقه \u2066$2 × $3 = $4\u2069 مکعب.</p>'],
+                [/Alle 12 Kanten zusammen: 4 [·×] \(a \+ b \+ c\) = (\d+) cm/, 'همهٔ 12 ضلع با هم: \u20664 × (a + b + c) = $1\u2069 سانتی‌متر'],
                 // every other length, area, volume of the widgets: "24 cm²" → "24 سانتی‌متر مربع" (never before a number: an SVG path
                 // "M62 222 l16 -6" stays), and in TeX "\text{ cm}^2" → "\text{ سانتی‌متر مربع}"
                 [/(\d) (mm|cm|dm|km|m)([²³]?)(?![A-Za-zÄÖÜäöüß0-9²³/])(?! ?-?\d)/g, (m, d, u, p) => d + ' ' + U[u] + (p === '²' ? ' مربع' : p === '³' ? ' مکعب' : '')],
-                [/\\text\{( ?)(mm|cm|dm|km|m)\}(\^[23])?/g, (m, s, u, p) => '\\text{' + s + U[u] + (p === '^2' ? ' مربع' : p === '^3' ? ' مکعب' : '') + '}'],
+                // a formula with units (rechteck5, quader5): the units leave the formula and the last one follows it in Dari -
+                // "$A = a \\cdot b = 4 \\text{ cm} \\cdot 3 \\text{ cm} = 12 \\text{ cm}^2$" → "$A = a \\cdot b = 4 \\cdot 3 = 12$ سانتی‌متر مربع"
+                // (Dari words inside a formula of a widget come out right to left there, js/buch-prs.css makes every span plaintext)
+                [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
+                    let last = null;
+                    body = body.replace(/\s*\\text\{ ?(mm|cm|dm|km|m)\}(\^[23])?/g, (x, u, p) => { last = U[u] + (p === '^2' ? ' مربع' : p === '^3' ? ' مکعب' : ''); return ''; });
+                    return '$' + body + '$ ' + last;
+                }],
             ];
         })(),
         // spiegel5: the shift (2 خانه به طرف راست و 1 خانه به طرف بالا), the slanted axis and the turn about Z (points left to right),
