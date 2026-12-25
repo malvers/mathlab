@@ -143,6 +143,10 @@ const BOOK_WORDS = {
     uk: { tagline: (n) => `Інтерактивний підручник / розділів: ${n}`, coverAlt: 'обкладинка інтерактивного підручника', chapter: 'Розділ',
         chapterAlt: 'фрагмент інтерактивного підручника', locale: 'uk_UA',
         desc: (c, B) => `${c.sub}. Розділ ${c.k} інтерактивного підручника ${B.title}: пояснення, приклади, вправи трьох рівнів, самоперевірки та лабораторії для експериментів.` },
+    // the Dari editions (package PRS0, 25.12.2026, Afghan Persian, right to left); desc as tools/buch-en/wrap.py --lang prs
+    prs: { tagline: (n) => `کتاب درسی تعاملی / ${n} فصل`, coverAlt: 'جلد کتاب درسی تعاملی', chapter: 'فصل',
+        chapterAlt: 'نمایی از کتاب درسی تعاملی', locale: 'fa_AF',
+        desc: (c, B) => `${c.sub}. فصل ${c.k} کتاب درسی تعاملی ${B.title}: توضیحات، مثال‌ها، تمرین‌ها در سه سطح، آزمون‌های خود و لابراتوارها برای امتحان کردن.` },
 };
 
 // The textbooks (HTML/buch/<book>/): a card for the cover page and one per chapter. The texts come from the
@@ -407,6 +411,7 @@ async function renderCard(browser, lab, shotFile) {
             shot: shotFile ? dataUri(shotFile, 'image/png') : null,
             full: !!(lab.deck || lab.hero),       // the title slide carries its own title: no text panel
             bare: !!lab.hero,                     // a page that is no lab: not even the wordmark
+            rtl: lab.lang === 'prs',              // Dari editions (package PRS0): the card text right to left
             // favicon-live.png: in the repo favicon.png is the red local icon (27.10.2026)
             logo: dataUri(path.join(HTML, 'resources', 'favicon-live.png'), 'image/png'),
         });

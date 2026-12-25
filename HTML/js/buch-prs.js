@@ -99,7 +99,9 @@
     // (the artefact of the Afghan teacher guides, tools/buch-prs/estelahat.md 1.2); TeX ($…$), parked tags and labels stay
     // and the thin U+202F the German widgets group thousands with becomes U+00A0 (U+202F is almost invisible in Vazirmatn;
     // both are bidi class CS) - only here, at the end: the module rules still see the German string as it was written
-    const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0']];
+    // and a percent sign the German way ("30 %") becomes the Dari one right after the number (۳۰٪, U+066A) - with a space a
+    // sign in a right-to-left line jumps to the other side of the number
+    const POST = [[/^[\s\S]*$/, s => isolate(s)], [/\u202f/g, '\u00a0'], [/(\d)[ \u00a0\u202f]?%/g, '$1\u066a']];
 
     // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □) joined by operators
     const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□])';
@@ -207,7 +209,7 @@
         // of one number with at most € or %, so an SVG path or a decimal point is never touched
         if (typeof s === 'string' && THOU.test(s)) return thou(s);
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
+        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·%\u202f\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
         if (dirty) compile();
         const m = memo[kind];
         let r = m.get(s);
