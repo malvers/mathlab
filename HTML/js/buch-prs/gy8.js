@@ -214,11 +214,11 @@ window.BuchPRS && BuchPRS.add('gy8', {
         // schatten8: the forester's triangle
         [/Auf \$d = ([^$]*)\$ m steigt sie um \$([^$]*)\$ m\./g, (m, a, b) => 'در فاصلهٔ $d = ' + a + '$ متر این خط $' + b + '$ متر بالا می‌رود.'],
         // sammel8: album sizes, the slots, the question
-        [/^(\d+) Bilder$/, '$1 کارت'], [/^Bild (\d+)$/, 'کارت $1'],
+        [/^(\d+) Bilder$/, '$1 کارت'], [/>(\d+) Bilder</g, '>$1 کارت<'], [/^Bild (\d+)$/, 'کارت $1'],
         [/Jede Tüte enthält ein Bild\. Alle (\d+) Bilder sind gleich häufig\. Wie viele Tüten brauchst du, bis das Album voll ist\?/g,
             'هر پاکت یک کارت دارد. هر $1 کارت به یک اندازه زیاد پیدا می‌شوند. تا پر شدن البوم چند پاکت لازم دارید؟'],
         // mcpi8: the buttons "+1.000 Punkte"
-        [/^\+(\d[\d\u202f]*) Punkte$/, '\u2066+$1\u2069 نقطه'],
+        [/^\+(\d[\d\u202f]*) Punkte$/, '\u2066+$1\u2069 نقطه'], [/>\+(\d[\d\u202f]*) Punkte</g, '>\u2066+$1\u2069 نقطه<'],
         // ziffern8
         [/Ziffern 1 bis 6 sind Augenzahlen, 0, 7, 8 und 9 werden übersprungen \(grau\)\. So entstehen (\d+) Würfe\./g,
             'رقم‌های 1 تا 6 تعداد خال اند؛ 0، 7، 8 و 9 جا انداخته می‌شوند (خاکستری). به این ترتیب $1 پرتاب به دست می‌آید.'],
