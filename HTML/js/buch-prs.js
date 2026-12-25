@@ -19,7 +19,7 @@
  * Numbers are NOT converted: the widgets write 0-9 with a decimal comma (Buch.dot is false), and js/buch-prs.css shows
  * every 0-9 as a Persian digit (۰–۹) through the font - the Afghan school books of grades 4-6 write Persian digits in the
  * text and in the formulas, and a comma-shaped decimal mark (tools/buch-prs/notation.md). Thousands get a narrow no-break
- * space (U+202F). Every rule needs "\mid" or German words around the numbers - an SVG path "88,4 66,2" can never match.
+ * space (U+00A0, bidi class CS; U+202F is too thin in Vazirmatn). Every rule needs "\mid" or German words around the numbers - an SVG path "88,4 66,2" can never match.
  * Points as P(2; 5) (the \mid inside round brackets becomes a semicolon), × for a "·" between numbers (the KaTeX macro in
  * js/buch.js does \cdot). Right to left: the page runs right to left, every widget stays left to right (js/buch-prs.css),
  * its Dari sentences find their own direction there (unicode-bidi: plaintext).
@@ -94,8 +94,36 @@
         [/^Es antwortet (.+)$/, (m, w) => 'جواب می‌دهد: ' + w.replace(/ und /g, ' و ')],
         [/^Vorlesen ist aus – Rechtsklick auf (.+) schaltet es ein\.$/, 'بلند خواندن خاموش است – با کلیک راست روی $1 روشن می‌شود.']
     ];
-    // after the pieces: nothing for Dari (Turkish moves the percent sign here)
-    const POST = [];
+    // after the pieces: a calculation written as plain text inside a Dari sentence ("4700 + 1300 = 6000") runs left to
+    // right in its own isolate (U+2066 … U+2069) - in a right-to-left line the bidi algorithm would show "6000 = 1300 + 4700"
+    // (the artefact of the Afghan teacher guides, tools/buch-prs/estelahat.md 1.2); TeX ($…$), parked tags and labels stay
+    const POST = [[/^[\s\S]*$/, s => isolate(s)]];
+
+    // a calculation as plain text: operands (numbers with decimal comma and groups, brackets, ?, □) joined by operators
+    const OPND = '(?:\\(?[-−]?\\d[\\d\\u00a0\\u202f,.]*\\)?|[?□])';
+    const CALC = new RegExp('(?<![\\d\\u2066])' + OPND + '(?:[ \\u00a0]?[-+−×÷=<>≈≤≥·:][ \\u00a0]?' + OPND + ')+', 'g');
+    const ARABIC = /[\u0600-\u06FF]/;
+    function isolate(s) {
+        if (!ARABIC.test(s)) return s;
+        return s.split(/(\$[^$]*\$|[\u0001\u0003]\d+[\u0002\u0004]|<[^>]*>|\u2066[^\u2069]*\u2069)/).map((part, i) =>
+            i % 2 ? part : part.replace(CALC, m => {
+                if (!/[-+−×÷=<>≈≤≥·:]/.test(m.replace(/^[-−]/, ''))) return m;
+                const end = (/[,.\u00a0\u202f]+$/.exec(m) || [''])[0];          // a full stop or comma after it belongs to the sentence
+                return '\u2066' + m.slice(0, m.length - end.length) + '\u2069' + end;
+            })).join('');
+    }
+    // the chapter text itself (not written by a widget): the same isolates, once, when the page is read; never inside
+    // a widget, a formula, a <bdi> or an element that already says dir="ltr"
+    function isolateText(root) {
+        const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+            n.parentElement && !n.parentElement.closest('[data-widget], .katex, script, style, bdi, [dir="ltr"], pre, code, textarea')
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+        const todo = [];
+        for (let n; (n = tw.nextNode());) if (ARABIC.test(n.data) && /\d/.test(n.data)) todo.push(n);
+        todo.forEach(n => { const v = isolate(n.data); if (v !== n.data) n.data = v; });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => isolateText(document.body));
+    else isolateText(document.body);
 
     // ---------- the module files ----------
     const DICTS = [];
@@ -163,20 +191,20 @@
         }).join('');
     }
 
-    // Dari as Ukrainian: one number with German thousands dots ("5.000", "10.000,00 €", "2.400 %") → narrow no-break spaces;
+    // Dari as Ukrainian: one number with German thousands dots ("5.000", "10.000,00 €", "2.400 %") → no-break spaces;
     // for a whole string (tr) and for the text between two tags (html: the cells of a table)
     const THOU = /^\s*[-−]?\d{1,3}(?:\.\d{3})+(?:,\d+)?\s*(?:€|%)?\s*$/;
-    const thou = s => s.length < 40 ? s.replace(/\.(?=\d{3}(?!\d))/g, '\u202f') : s;
+    const thou = s => s.length < 40 ? s.replace(/\.(?=\d{3}(?!\d))/g, '\u00a0') : s;
     // remembered: a widget draws the same labels again and again
     const memo = { p: new Map(), h: new Map() };
     function tr(s, kind) {
         // a bare number with German thousands dots, as the money sliders write it with toLocaleString('de-DE')
-        // ("5.000", "10.000 €", "2.400,50 €"), gets a narrow no-break space (5 000; bidi class CS, so the groups keep their
-        // order in a right-to-left line - a plain space would swap them) - only a whole short string
+        // ("5.000", "10.000 €", "2.400,50 €"), gets a no-break space U+00A0 (5 000; bidi class CS, so the groups keep their
+        // order in a right-to-left line - a plain space would swap them; U+202F is too thin in Vazirmatn) - only a whole short string
         // of one number with at most € or %, so an SVG path or a decimal point is never touched
         if (typeof s === 'string' && THOU.test(s)) return thou(s);
         // one difference to js/buch-en.js: a backslash counts too, so a bare interval "$[1;\,2]$" gets its semicolon
-        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\]/.test(s)) return s;
+        if (typeof s !== 'string' || !s || s.length > 20000 || !/[A-Za-zÄÖÜäöüß{\\·\u0600-\u06FF]/.test(s)) return s;   // Dari: its own sentences too (isolates)
         if (dirty) compile();
         const m = memo[kind];
         let r = m.get(s);

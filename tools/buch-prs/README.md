@@ -32,13 +32,15 @@ is the single source.
   to right: KaTeX (`.katex`, an isolate), every widget (`[data-widget]`, its Dari sentences with `unicode-bidi: plaintext`),
   the digit tables (`.os5-sw`, `.os5-calc`, `.os5-magic`, `.g5-div` – add a new one there), code. The cover's spine is on
   the right. No letter-spacing (it tears Arabic letters apart).
-- **Letters and digits:** Vazirmatn (OFL, `HTML/fonts/vazirmatn/`, self-hosted) in its "Farsi digits, non-Latin" cut,
+- **Letters and digits:** Vazirmatn (OFL, `HTML/fonts/vazirmatn-*.woff2`, served from docalvers.de like every font of the site) in its "Farsi digits, non-Latin" cut,
   mixed into the families Raleway, Orbitron, 'Lab Ziffern' and KaTeX_Main with a unicode-range: Arabic-script letters and
   0-9 – which it draws as ۰–۹. So the source keeps 0-9 everywhere (text, TeX, data-ans, widgets) and every heading,
   sentence, formula, SVG label and canvas shows Persian digits, as the Afghan books of grades 4–6 do.
 - **Engine:** `js/buch-prs.js` (`window.BuchPRS`), the engine part of `js/buch-uk.js` plus a hook on `input.value`
   (۰–۹ typed on a Dari keyboard reach the widgets as 0-9). Shared words and the header («گزارش اشتباه», Solita) are there,
-  the points rule `P(2; 5)` and × for "·" between numbers. Not yours: write what you need into your report.
+  the points rule `P(2; 5)`, × for "·" between numbers, and the left-to-right isolates (U+2066 … U+2069) around every
+  plain-text calculation in a Dari line – in widget strings and, once at load, in the chapter text. Not yours: write what
+  you need into your report.
 - **`js/buch.js`:** `Buch.lang` = … `| 'prs'`, `Buch.t(de, en, es, it, fr, sw, pt, nl, tr, uk, prs)`, the **eleventh** word
   (the `zh-pilot` branch also uses slot 10 or 11: when it is merged, zh takes the next free slot); KaTeX macro `\cdot` → `\times`
   on Dari pages only; `parseAnswer` reads ۰–۹ ٫ ٪ and Dari units; the prev/next arrows turn round (`RTL`).

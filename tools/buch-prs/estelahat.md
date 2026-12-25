@@ -314,6 +314,7 @@ Another Afghan marker: «پوره» = "exactly / completely" («بر ۲ پوره
 2. **Formulas:** LTR-isolated (`<bdi dir="ltr">`) with Persian digits. Operators `+ − × ÷ =`; use U+2212 for minus.
 3. **Decimal mark:** U+066B `٫` (check that it looks comma-like in the web font; fallback is Latin `,`). Never `/`.
 4. **Grouping:** none for small numbers; U+202F for millions and above. Do not use plain spaces, and do not use `٬`.
+   *Decision PRS0 (after the pilot):* U+00A0 instead – it is CS too, but U+202F is almost invisible in Vazirmatn (notation.md).
 5. **Percent:** «فیصد», `۲۵٪`.
 6. **Units:** spelled out in Afghan spelling (ملی متر، سانتی متر، کیلوگرام، گرام، لیتر، افغانی). No Latin abbreviations in grades 5–6, and do not take unit words from Intl.
 7. **Letters:** points labelled الف، ب، ج، د (or ا ب ج د هـ و); unknowns `؟` or ☐; formulas in words («مساحت = طول × عرض»). Use Latin letters only where unavoidable, and then LTR.

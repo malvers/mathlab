@@ -19,7 +19,10 @@ The rules marked **engine** are done by `js/buch-prs.js`, `js/buch-prs.css` or `
 - Punctuation: the Persian comma «،», semicolon «؛» and question mark «؟»; quotes «…». A full stop is a normal «.».
 - **Direction (engine):** the page is `dir="rtl"`; formulas, widgets and the digit tables run left to right by themselves.
   In the text you write nothing for the direction. Latin words inside a Dari line (Oberschule, Solita, PDF) are fine.
-  Only if a mixed line comes out wrong in the browser: `<bdi>…</bdi>` or `dir="ltr"` on that one element (wrap.py ignores both).
+  A calculation written as plain text in a Dari sentence (4700 + 1300 = 6000, 7 × 8 = ?) is put into a left-to-right isolate
+  by `js/buch-prs.js` (chapter text and widget text alike) – write it plainly. Only if a mixed line still comes out wrong:
+  `<bdi>…</bdi>` or `dir="ltr"` on that one element (wrap.py ignores both). A table with the class `os5-sw` that is **no**
+  place-value table (angle types, percent) gets `dir="rtl"` – the digit tables run left to right by themselves.
 - Arrows: "back" is **→** and "next/forward" is **←** in a right-to-left book (Start: «از فصل 1.1 شروع کنید ←»).
 - "Doc Alvers Mathe-Labor" is never translated. Solita stays Solita. School names stay German and are explained once on
   the start page (Oberschule, Gymnasium, Abitur …). Labs and weekly quizzes stay German: say so once on the start page
@@ -31,7 +34,7 @@ The rules marked **engine** are done by `js/buch-prs.js`, `js/buch-prs.css` or `
 |---|---|---|
 | digits | 0–9 | **write 0–9** – the font draws them as Persian digits ۰–۹ (**engine**, `js/buch-prs.css`); never type ۰–۹ or ٠–٩ (check.mjs refuses them) |
 | decimal | `0{,}5`, 1,5 | the same: `0{,}5`, 1,5 – the Afghan books print a comma-shaped decimal mark («۰,۲۵»), the comma is exactly that |
-| thousands | 10.000 / `10\,000` | 10 000 with **U+202F** (narrow no-break space; a normal space swaps the groups in a right-to-left line!), `10\,000` in TeX; four digits without one: 2500 |
+| thousands | 10.000 / `10\,000` | 10 000 with **U+00A0** (no-break space, `&nbsp;`; bidi class CS – a normal space swaps the groups in a right-to-left line, and U+202F is almost invisible in Vazirmatn), `10\,000` in TeX; four digits without one: 2500 |
 | percent | 30 %, `30\,\%` | **30٪** in the text (U+066A, no space – with a space the sign jumps to the wrong side), `30\,\%` in TeX; the word is فیصد |
 | list of numbers | 2; 3 | «2، 3 و 4» in the text (Persian comma); in TeX `2;\ 3` |
 | money | 2 €, 1,50 € | 2 یورو, 1,50 یورو (never convert to افغانی; the Afghan books' own currency examples are افغانی) |
