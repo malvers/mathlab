@@ -455,6 +455,46 @@ letters G, W, p, M, O, u, e, k, f are kept and explained once where they appear.
 
 ### prs-7 mathe8-prs (Oberschule 8)
 
+Decided 25.12.2026 (prs-7). Grade 8 = متوسطه: Latin letters for variables and points as prs-5; the German book's letters (u, A, A_G,
+A_M, O, V, D, W, L, k, i) are kept and named once where they appear. (low) = my choice, no Afghan source seen.
+
+- **Terms:** Term = افاده, Termwert = قیمت افاده, gleichartige Glieder = **حدهای مشابه**, zusammenfassen = یکجا کردن, Klammern auflösen =
+  رفع قوس, Plus-/Minusklammer = قوس با علامهٔ جمع / تفریق, gleichwertig = **معادل**, ausmultiplizieren = ضرب کردن در قوس, ausklammern =
+  بیرون کشیدن جزء ضربی مشترک (low), Gegenbeispiel = مثال مخالف, Malpunkt = علامهٔ ضرب.
+- **Equations:** Äquivalenzumformung = تبدیل معادل, keine / unendlich viele Lösungen = هیچ حل / بی‌نهایت حل, Lösungsmenge $L$ = ست حل,
+  Aussage wahr / falsch = حکم درست / نادرست, Formel umstellen nach … = فورمول را نسبت به … تبدیل کردن, Sachaufgabe = سؤال عبارتی.
+- **Functions (low – no Afghan grade 8 source):** Funktion = **تابع**, eindeutig = یک‌قیمتی (as gy6.js), Argument = **متحول مستقل**
+  (آرگومنت named once), Funktionswert = قیمت تابع, Definitionsbereich $D$ = **ساحهٔ تعریف**, Wertebereich $W$ = **ساحهٔ قیمت‌ها**,
+  Pfeildiagramm = دیاگرام تیری, Wortvorschrift = قاعدهٔ لفظی, proportionale / lineare Funktion = تابع متناسب / خطی, Ursprungsgerade =
+  خط مستقیم گذرنده از مبدأ, Steigung = **میل** (Iranian شیب avoided), Steigungsdreieck = مثلث میل, y-Achsenabschnitt = **عرض از مبدأ**,
+  Nullstelle = **صفر تابع**, Punktprobe = امتحان نقطه, Achsenschnittpunkt = نقطهٔ تقاطع با محور.
+- **Linear systems:** lineares Gleichungssystem = سیستم معادله‌های خطی, Gleichsetzungs- / Einsetzungs- / Additionsverfahren =
+  **روش برابر قرار دادن / روش تعویض / روش جمع** (low), Lösbarkeit = قابلیت حل, Tarif = **تعرفه**, Grundgebühr / Grundpreis = فیس اساسی,
+  Carsharing = موتر اشتراکی, Mietwagen = موتر کرایی.
+- **Circle, cylinder:** Sehne = **وتر دایره** (Hypotenuse stays وتر), Sekante = قاطع, Tangente = مماس, Passante = **خط بیرونی** (low),
+  Berührpunkt = نقطهٔ تماس, Satz des Thales = قضیهٔ تالس, Thaleskreis = دایرهٔ تالس, Umkehrung = عکس قضیه, Kreiszahl = عدد دایره,
+  Kreisring = **حلقهٔ دایروی**, Rosette = گل‌نقش, Blatt = گلبرگ, Kreiszylinder = **استوانهٔ دایروی** (the photo alt of konservendose
+  says «استوانهٔ دایره‌ای» – one of the two should go), Hohlzylinder = استوانهٔ میان‌خالی, Mantel = سطح جانبی, Schrägbild = **تصویر مایل**
+  (the word of gy5/gy6.js; «شکل فضایی» named once), Ellipse = بیضوی, Dichte = کثافت, Masse = کتله, Stahl = فولاد.
+- **Similarity:** ähnlich = متشابه, Ähnlichkeit = تشابه, zentrische Streckung = **تجانس** («کش کردن از یک مرکز» added), Streckfaktor =
+  ضریب تجانس, Zentrum = مرکز, Bildpunkt = نقطهٔ تصویر, Maßstab = مقیاس, Hauptähnlichkeitssatz = قضیهٔ اصلی تشابه, kongruent =
+  انطباق‌پذیر, Kongruenzsätze ض ض ض، ض ز ض، ز ض ز، ض ض ز (as prs-4), Riese = دیو.
+- **Chance:** Zufallsversuch = تجربهٔ تصادفی, Ereignis = حادثه, Gegenereignis = حادثهٔ متمم, Gesetz der großen Zahlen = قانون اعداد بزرگ,
+  Baumdiagramm = **دیاگرام درختی**, Pfadregeln = قاعده‌های مسیر (Produkt- / Summenregel = قاعدهٔ ضرب / جمع), mit / ohne Zurücklegen =
+  **با پس گذاشتن / بدون پس گذاشتن** (low), (un)abhängig = مستقل / وابسته, Zählprinzip = اصل شمارش, Fakultät = فاکتوریل, Urne = ظرف,
+  Galtonbrett = تختهٔ گالتن, Münze Wappen / Zahl = شیر / خط, Los / Niete = تکت لاتری / پوچ.
+- **Everyday:** Kaltmiete = کرایهٔ خالص, Warmmiete = کرایه با مصارف جانبی, Nebenkosten = مصارف جانبی, Abschlag = پیش‌پرداخت (ماهانه),
+  Nachzahlung = پرداخت باقی‌مانده, Guthaben = اضافه‌پرداخت, Arbeitspreis = قیمت مصرف, Zählerstand = عدد میتر, kWh = **کیلووات ساعت**,
+  Mehrwertsteuer = مالیات بر ارزش افزوده, Skonto = تخفیف پرداخت نقد, Ratenkauf = خرید قسطی, Rate = قسط, Anzahlung = پیش‌پرداخت,
+  Verschnitt = ضایعات, Laminat = لمینیت, Eimer = سطل, Estrich = سمنت کف (low), Sack = بوجی, Bad = تشناب.
+- **Bicycle:** Reifen = تایر, Felge = رینگ, Zoll = انچ, Kettenblatt = **چرخ‌دندهٔ پیشرو**, Ritzel = **چرخ‌دندهٔ عقب**, Kette = زنجیر,
+  Übersetzung = نسبت انتقال, Trittfrequenz = دور پایدل در دقیقه, Kurbelumdrehung = دور پایدل, Gang = گیر, Rahmenhöhe = ارتفاع چوکات,
+  Hochrad = بایسکل چرخ‌بلند, Laufmaschine = ماشین دویدن.
+- **Names:** مریم، زهرا، فاطمه، نرگس، سمیرا، لیلا، احمد، علی، فرید; Mia of wegzeit8 = **مینا** in the chapter text (gy8 should say the same).
+- **Notation helpers of this book:** task-part lists of formulas in `<bdi dir="ltr">`; units leave the chapter formulas («$A = 30$ سانتی‌متر
+  مربع»); a Dari word **inside** a formula (`\text{دو شش}`, the units in the os8 table cells) gets a left-to-right mark (`&lrm;` /
+  U+200E) after it, as a precaution only: in a test KaTeX kept the order of "67,2 متر مربع ÷ 7 ≈ 9,6" also without it; plain-text arrows in right-to-left cells and lines are «←».
+
 ### prs-8 mathegy8-prs (Gymnasium 8)
 
 ### prs-9 mathe9-prs (Oberschule 9)
