@@ -79,7 +79,7 @@ window.BuchPRS && BuchPRS.add('stochastik', {
     ],
     rule: [
         // prs0: "Würfel" is a die here and a cube in gy7 (no page loads both): a rule, not a second word
-        [/^Würfel$/, 'دانهٔ تاس'],
+        [/^Würfel$/, 'دانهٔ تاس'], [/>Würfel</g, '>دانهٔ تاس<'],
         // prs0: (shared words of this module, by the orchestrator)
         // book prs-8 mathegy8-prs:
         // ziegen: the doors with their numbers (the sentences first, then the bare "Tür 1")
