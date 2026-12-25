@@ -574,6 +574,57 @@ after NFKC normalisation) – it settles the trigonometry and the quadratic equa
 
 ### prs-10 mathegy9-prs (Gymnasium 9)
 
+Decided 25./26.12.2026 (prs-10). Grade 9 = last grade of متوسطه: Latin letters as prs-5, sin/cos/tan as prs-9. Also the words of the
+prs-10 blocks of `js/buch-prs/geometrie.js`, `daten.js`, `gleichungen.js`, `zahlen.js` (mathegy9, mathegy10 komplex). (low) = my choice.
+
+- **Powers and roots:** Potenz = طاقت, Exponent = طاقت‌نما, Basis = قاعده, potenzieren / radizieren = به طاقت رساندن / جذر گرفتن,
+  n-te Wurzel = جذر n-ام, dritte Wurzel = جذر سوم (جذر مکعب) · Potenzgesetze = **قاعده‌های طاقت** · Permanenzprinzip = اصل دوام (low) ·
+  Wurzelgleichung = معادلهٔ جذری · Scheinlösung = **حل کاذب** (low) · Definitionsmenge = ست تعریف · irrational = غیر ناطق ·
+  reelle Zahlen = **اعداد حقیقی** · Zahlenbereich = ساحهٔ اعداد (prs-6) · nicht abbrechend / periodisch = نامختوم / متوالی ·
+  Faltung = قات کردن · Mond = مهتاب · Fadenpendel = **رقاصک** (Afghan physics) · Lichtjahr = سال نوری · Sechzigersystem = سیستم شصتی.
+- **Power functions:** تابع طاقتی · achsensymmetrisch zur y-Achse / punktsymmetrisch zum Ursprung = **نسبت به محور y متناظر محوری /
+  نسبت به مبدأ متناظر مرکزی** · Polstelle = **قطب** (low), mit / ohne Vorzeichenwechsel = با / بدون تغییر علامه · Asymptote = مجانب
+  (prs-8), senkrecht / waagerecht = عمودی / افقی · Polynom = **کثیرالحده**, Grad = درجه, ganzrationale Funktion = تابع ناطق تام (low) ·
+  lokales Extremum = اکستریمم موضعی · Normalparabel = پارابول نورمال, Parabel n-ter Ordnung = پارابول درجهٔ n · Quadrat-Würfel-Gesetz =
+  قانون مربع–مکعب · Lux = لوکس.
+- **Parameters, quadratics:** strecken / stauchen / verschieben / spiegeln = کشیدن / فشرده کردن / انتقال دادن / منعکس کردن (Streckung =
+  کشش) · Grundfunktion = تابع اساسی · Normalform / Scheitelpunktform / allgemeine Form = شکل نورمال / شکل رأس / شکل عمومی (prs-9) ·
+  quadratische Ergänzung = تکمیل مربع · nach oben geöffnet = دهانه به طرف بالا باز · Schablone = قالب · Kettenlinie = **منحنی زنجیر** (low).
+- **Quadratic equations, extrema:** Lösungsformel = فورمول حل (the IS9 name «فورمول محمد بن موسی» said in the lb1-4 excursion) ·
+  Diskriminante = دیسکریمینانت · Fallunterscheidung = بررسی حالت‌ها · «genau eine» = **پوره یک** · Satz von Vieta = قضیهٔ ویت ·
+  Nullproduktsatz = قضیهٔ حاصل ضرب صفر (low) · Zahlglied = حد ثابت · Extremwertaufgabe = **سؤال قیمت اکستریمم** · Zielgröße / Nebenbedingung
+  = کمیت هدف / شرط جانبی (low) · Pferch = **آغل**, Zaun = کتاره (as the extremwert widget) · Einnahmen = عاید.
+- **Circle, cylinder, sphere:** Kreisbogen = قوس دایره, Kreisausschnitt = قطاع دایره, Kreisring = حلقهٔ دایروی (prs-7), Mittelpunktswinkel =
+  زاویهٔ مرکزی · Kreiszylinder = استوانهٔ دایروی, Kugel = **کره**, Kugeloberfläche = مساحت سطح · Dichte = کثافت, Masse = کتله · Blech = ورق
+  فلزی · Unterlegscheibe = واشر · Satz von Cavalieri = قضیهٔ کاوالیری.
+- **Pythagoras group:** گروه قضیه‌های فیثاغورث · Hypotenusenabschnitte = **قطعه‌های وتر** · Raumdiagonale = **قطر فضایی** · Quader =
+  مکعب مستطیل · Beweis / Voraussetzung / Behauptung = ثبوت / فرض / حکم · indirekter Beweis = **ثبوت غیر مستقیم** · Widerspruch = تناقض ·
+  genau dann, wenn = فقط و فقط وقتی که (prs-6) · pythagoreisches Tripel = سه‌تایی فیثاغورثی (prs-9) · Handwerker = استاکار.
+- **Trigonometry (prs-9 kept):** مثلثات · ضلع مقابل / ضلع مجاور / وتر (in chapter TeX `\text{ضلع مقابل}`) · Steigung = میلان ·
+  Höhen- / Tiefenwinkel = زاویهٔ ارتفاع / انحطاط · Gradmaß = اندازهٔ درجه · Grenzwert = **لیمیت** (low; prs-13 may decide otherwise) ·
+  regelmäßiges n-Eck = n‌ضلعی منتظم, Vieleck = کثیرالاضلاع · eingeschlossener Winkel = زاویهٔ بین دو ضلع · the German mnemonic GAG-HHA
+  replaced by «ساین = مقابل بر وتر …».
+- **Pyramid, cone, surveying:** as prs-9 (هرم مربع‌القاعده، ضلع جانبی، ارتفاع سطح جانبی، مولد، مخروط دایروی) · Landvermessung =
+  **نقشه‌برداری زمین** · Grundstück = **نمرهٔ زمین** · Maßband = فیتهٔ متر · Sandhaufen = تودهٔ ریگ · Kirchturmdach = بام نوک‌تیز یک برج.
+- **Statistics:** Modalwert = **مُد** (the word of the daten widget mittelwerte; prs-9 text writes «مود») · Median = میانه · arithmetisches
+  Mittel = اوسط حسابی · die drei Mittelwerte = سه شاخص مرکزی (prs-9) · Ausreißer = **قیمت پرت** (as the daten widget; prs-9 os9 writes
+  «قیمت دورافتاده» – one of the two should go) · Spannweite = ساحهٔ تغییرات · Varianz = **واریانس** · Standardabweichung = **انحراف معیاری**
+  (low) · Streuung / Streuungsmaß = پراکندگی / معیار پراکندگی · Klasse (statistics) = **دسته**, Klassenbreite = عرض دسته (low; صنف is the
+  school class) · Histogramm = هستوگرام (gy8) · Nominal- / Ordinal- / metrische Skala = مقیاس اسمی / ترتیبی / متریک (low) ·
+  Prozentpunkt = واحد فیصدی (prs-6) · Kelvin = کلوین · Bogenschützin = کماندار · the spreadsheet functions in English (AVERAGE, VAR.P,
+  STDEV.P) with the German names in brackets (as prs-8) · Krimkrieg = جنگ کریمه, Lazarett = شفاخانهٔ نظامی, Typhus = محرقه.
+- **Computing, money:** Tabellenkalkulation = جدول محاسباتی, Zelle = خانه · Miete / Kaltmiete / Nebenkosten = کرایه / کرایهٔ خالص / مصارف
+  جانبی (prs-7) · Stromtarif = تعرفهٔ برق, Grundpreis = فیس اساسی · Glühlampe = گروپ رشته‌ای, LED-Lampe = گروپ LED · WG-Zimmer = اتاق در
+  خانهٔ مشترک · Mietspiegel = جدول کرایه‌های شهر · Statistisches Landesamt = ادارهٔ احصائیه · Rechenuhr = ساعت حساب.
+- **Golden ratio (elective, k «انتخابی»):** as prs-9 (نسبت طلایی، عدد طلایی Φ، مستطیل طلایی، ستارهٔ پنج‌پر، مارپیچ طلایی، رشتهٔ فیبوناچی)
+  · goldenes Dreieck = مثلث طلایی · äußere Teilung = تقسیم بیرونی · Zirkel und Lineal = پرگار و خط‌کش · Drittel-Regel = قاعدهٔ یک سوم ·
+  Rathaus = شاروالی · Euclid's «äußeres und mittleres Verhältnis» = «نسبت ذات وسط و طرفین».
+- **Widgets (prs-10 blocks):** Zahlenbereiche / komplexe Zahl = ساحه‌های اعداد / **عدد مختلط**, Gaußsche Zahlenebene = مستوی اعداد گاوس,
+  Betrag = قیمت مطلقه, Rechenart = عملیه, Ergebnis = جواب (one Dari per German: os5/gy6) · Schalter = سویچ, Lampe = گروپ, Treppenhaus =
+  راه‌زینه (zahlen helpers) · the two towns of streuung = شهر ساحلی / شهر دور از بحر (Afghanistan has no sea) · units out of the widget
+  formulas by rules anchored on each widget's own output (pythagoras, kreisteil, spitzkoerper, koerper), slider values «4,5 سانتی‌متر».
+- **Names:** مریم، زهرا، سمیرا (Lisa) · classes «9 الف / 9 ب».
+
 ### prs-11 mathe10-prs (Oberschule 10)
 
 ### prs-12 mathegy10-prs (Gymnasium 10)
