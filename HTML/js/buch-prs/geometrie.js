@@ -74,6 +74,8 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         ['\\text{Gegenkathete}', '\\text{ضلع مقابل}'], ['\\text{Ankathete}', '\\text{ضلع مجاور}'], ['\\text{Hypotenuse}', '\\text{وتر}'],
         // goldenerschnitt
         ['$\\overline{AB} = 10$ · größerer Teil $', '$\\overline{AB} = 10$ · قسمت بزرگ‌تر $'], ['$ · kleinerer Teil $', '$ · قسمت کوچک‌تر $'],
+        // the two ratios with «و» between them: a Dari letter outside the formulas makes the line right to left, so the first ratio stands on the right
+        ['$ &nbsp; $\\tfrac{\\text{größerer Teil}}{\\text{kleinerer Teil}} \\approx ', '$ &nbsp;و&nbsp; $\\tfrac{\\text{قسمت بزرگ‌تر}}{\\text{قسمت کوچک‌تر}} \\approx '],
         ['\\text{Ganzes}', '\\text{کل}'], ['\\text{größerer Teil}', '\\text{قسمت بزرگ‌تر}'], ['\\text{kleinerer Teil}', '\\text{قسمت کوچک‌تر}'],
         ['Beide Verhältnisse sind gleich: goldener Schnitt, $', 'هر دو نسبت مساوی اند: نسبت طلایی، $'],
         [' $s$ und Diagonale $d$ des regelmäßigen Fünfecks: $', ' $s$ و قطر $d$ پنج‌ضلعی منتظم: $'],

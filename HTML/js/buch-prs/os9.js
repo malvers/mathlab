@@ -25,7 +25,7 @@ window.BuchPRS && BuchPRS.add('os9', {
         // umkehros9 (Umkehrung = عکس قضیه, pythagoreische Zahlentripel = سه‌تایی‌های فیثاغورثی; a triple is no product: «3، 4، 5»)
         'Seite $a$': 'ضلع $a$', 'Seite $b$': 'ضلع $b$', 'Seite $c$': 'ضلع $c$',
         '3 · 4 · 5': '3، 4، 5', '5 · 12 · 13': '5، 12، 13', '6 · 8 · 10': '6، 8، 10', '8 · 15 · 17': '8، 15، 17', '4 · 5 · 6': '4، 5، 6',
-        'Kein Dreieck möglich': 'مثلث ممکن نیست', 'Aus diesen Seiten entsteht kein Dreieck.': 'از این ضلع‌ها مثلث ساخته نمی‌شود.',
+        'Kein Dreieck möglich': 'مثلث ممکن نیست', 'Aus diesen Seiten entsteht kein Dreieck.': '\u2067از این ضلع‌ها مثلث ساخته نمی‌شود.\u2069',
         'Zwei Seiten zusammen müssen länger sein als die dritte.': 'هر دو ضلع روی هم باید از ضلع سوم درازتر باشند.',
         'Gleich: Nach der Umkehrung des Satzes von Pythagoras hat das Dreieck bei $C$ einen rechten Winkel.':
             'مساوی: مطابق عکس قضیهٔ فیثاغورث، مثلث در رأس $C$ زاویهٔ قایمه دارد.',
@@ -37,7 +37,8 @@ window.BuchPRS && BuchPRS.add('os9', {
         'Gegenkathete von $\\alpha$ ist $a$, Ankathete ist $b$, Hypotenuse ist $c$. Der Taschenrechner steht auf DEG.':
             'ضلع مقابل $\\alpha$ ضلع $a$ است، ضلع مجاور $b$ و وتر $c$. ماشین حساب روی DEG (درجه) است.',
         // steigungos9 (Steigung = میلان, Steigungswinkel = زاویهٔ میلان, Straße = سرک)
-        'Steigung in Prozent': 'میلان به فیصد', '100 m waagerecht': '100 متر افقی',
+        // SVG text runs left to right: a label with a number and a Dari word sits in a right-to-left isolate (U+2067 … U+2069)
+        'Steigung in Prozent': 'میلان به فیصد', '100 m waagerecht': '\u2067100 متر افقی\u2069',
         '100 % sind genau $45^\\circ$: Es geht so weit hoch wie nach vorn.': '100٪ پوره $45^\\circ$ است: سرک همان‌قدر بالا می‌رود که به پیش.',
         'Mehr als 100 % ist steiler als $45^\\circ$, das gibt es nur bei Treppen und Bergbahnen.':
             'بیشتر از 100٪ از $45^\\circ$ تیزتر است؛ این تنها در زینه‌ها و ریل‌های کوهستانی دیده می‌شود.',
@@ -76,7 +77,7 @@ window.BuchPRS && BuchPRS.add('os9', {
             'هر عدد مجموع دو عدد پیش از خود است. خارج قسمت‌ها به نوبت بالا و پایین خط سبز $\\Phi \\approx 1{,}618$ می‌جهند و همیشه به آن نزدیک‌تر می‌شوند.',
         // spannweiteos9 (Mittelwert = اوسط, Zentralwert = میانه, Spannweite = ساحهٔ تغییرات (low), Ausreißer = قیمت دورافتاده (low))
         'Ausreißer zu A (5,8 m)': 'قیمت دورافتاده به A (5,8 متر)', 'Ausreißer weg': 'حذف قیمت دورافتاده', 'Streuung von B': 'پراکندگی B',
-        'GRUPPE A': 'گروه A', 'GRUPPE B': 'گروه B', 'kleinster Wert': 'کوچک‌ترین قیمت', 'größter Wert': 'بزرگ‌ترین قیمت',
+        'GRUPPE A': '\u2067گروه A\u2069', 'GRUPPE B': '\u2067گروه B\u2069', 'kleinster Wert': 'کوچک‌ترین قیمت', 'größter Wert': 'بزرگ‌ترین قیمت',
         'Mittelwert': 'اوسط', 'Zentralwert': 'میانه', 'Spannweite': 'ساحهٔ تغییرات',
         'Weitsprungweiten zweier Gruppen mit Mittelwert und Spannweite': 'فاصله‌های پرش طول دو گروه با اوسط و ساحهٔ تغییرات',
         'Weiße Linie: Mittelwert. Die Klammer unter den Punkten reicht vom kleinsten bis zum größten Wert, ihre Länge ist die Spannweite. Ausgedachte Werte.':
@@ -142,6 +143,9 @@ window.BuchPRS && BuchPRS.add('os9', {
             const U = { 'mm': 'ملی‌متر', 'cm': 'سانتی‌متر', 'dm': 'دسی‌متر', 'km': 'کیلومتر', 'm': 'متر' };
             const pw = p => p === '²' || p === '^2' ? ' مربع' : p === '³' || p === '^3' ? ' مکعب' : '';
             return [
+                // a length in an SVG label (steigungos9, dachos9 "b = 9,0 m", the axis of spannweiteos9): SVG text runs left to right,
+                // so the label sits in a right-to-left isolate and reads «12 متر» from the right
+                [/(<text\b[^>]*>)([^<]*?\d) (mm|cm|dm|km|m)([²³]?)(<\/text>)/g, (m, t, a, u, p, e) => t + '\u2067' + a + ' ' + U[u] + pw(p) + '\u2069' + e],
                 [/^([\d.,]+) (mm|cm|dm|km|m)([²³]?)$/, (m, n, u, p) => n.replace(/\.(?=\d{3}(?!\d))/g, '\u00a0') + '\u00a0' + U[u] + pw(p)],
                 [/\$([^$]*?\\text\{ ?(?:mm|cm|dm|km|m)\}[^$]*)\$/g, (m, body) => {
                     let last = null;
