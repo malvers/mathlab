@@ -28,6 +28,8 @@ window.BuchPRS && BuchPRS.add('os6', {
     },
     phrase: [
         // prs0: (shared words of this module, by the orchestrator)
+        // wuerfelbauos6 on a page that also loads gy5: its unit rule takes the formula apart first, so the rule below misses
+        [' · Oberfläche ', ' · مساحت تمام سطوح '],
         // book prs-1 mathe5-prs:
         // (end prs-1)
 
