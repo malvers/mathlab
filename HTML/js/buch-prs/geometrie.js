@@ -15,6 +15,7 @@ window.BuchPRS && BuchPRS.add('geometrie', {
         // (end prs-1)
 
         // book prs-2 mathegy5-prs:
+        // (no widget of js/buch-geometrie.js on the pages of grade 5 - GY 5 and OS 5 load the module, but its widgets start in grade 8)
         // (end prs-2)
     },
     phrase: [
