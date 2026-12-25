@@ -82,7 +82,9 @@ import java.util.concurrent.Executors;
  * the playing row is marked. "Verlauf abspielen" plays the history from the newest song on, "Shuffle" all of it in
  * random order. The exact video for "Artist Title" comes from the YouTube Data API ({@link YouTube}, with the key Doc
  * pastes once into the settings) and is remembered per song ({@link VideoCache}); a link pasted in the ⋯ menu works
- * without a key. Nothing is downloaded, and the player pauses when the app leaves the screen (YouTube's terms).
+ * without a key. Nothing is downloaded, and the player pauses when the app leaves the screen (YouTube's terms:
+ * no background player, see {@link YouTube#handover}); "Im Hintergrund hören" in the ⋯ panel hands the song over to
+ * YouTube Music (else the YouTube app), which may play on in the background with YouTube Premium.
  *
  * The AudD token and the YouTube key are pasted once into the settings and live only in this app's private
  * SharedPreferences (no backup, see res/xml/keine_sicherung.xml). They are never in the code, never logged, never
@@ -92,8 +94,10 @@ import java.util.concurrent.Executors;
  * the Mac page http://localhost:8770/): search (forgiving, as on the Mac), ▶ per song (then the list on from it),
  * "▶ Liste abspielen", "Zufall" for what is shown, and ✕ to hide a song with "Rückgängig". The phone keeps its own
  * copy in the app's private files and fetches it from liste-server.py in the same WLAN (automatically when the app
- * comes to the front, or with "Liste vom Mac holen"); a ✕ waits on the phone until the Mac has it. Private: the list
- * never goes to the internet.
+ * comes to the front, or with "Liste vom Mac holen"); a ✕ waits on the phone until the Mac has it. Every song DocMusic
+ * recognises goes into "Meine Liste" too (at once on the phone, and to the Mac's list via POST /api/erkannt, waiting
+ * like a ✕ when the Mac is away; the whole history once after the update). Private: the list never goes to the
+ * internet.
  */
 public class MainActivity extends Activity implements Player.Listener {
     // Doc's palette, the values of HTML/svp/svp-tokens.css (navy scheme)
@@ -118,6 +122,8 @@ public class MainActivity extends Activity implements Player.Listener {
     /** "Meine Liste": the Mac's address, the open tab, the ✕ / undo the Mac has not heard yet; the copy is a file */
     private static final String K_MAC = "mac-adresse", K_TAB = "reiter-liste", K_PENDING = "liste-warteschlange";
     private static final String LIST_FILE = "meine-liste.json";
+    /** recognised songs the Mac has not taken yet, and whether the history went to the Mac once (25.12.2026) */
+    private static final String K_HITS = "erkannt-warteschlange", K_HITS_INIT = "erkannt-nachgeholt";
     /** coming to the front asks the Mac at most this often */
     private static final long AUTO_FETCH_MS = 60_000;
 
@@ -160,6 +166,9 @@ public class MainActivity extends Activity implements Player.Listener {
     /** the list's songs by the app's video key (main thread): hidden songs are skipped in a running list queue */
     private Map<String, Liste.Item> listByKey = new HashMap<>();
     private Liste.Pending pending = new Liste.Pending();
+    private Liste.Hits hits = new Liste.Hits();
+    /** a hit came in while the Mac was being asked: ask once more afterwards */
+    private boolean fetchAgain;
     private Liste.Item undoItem;
     private long lastFetchTry;
     /** every talk with the Mac on one thread, one after another (an undo never overtakes its ✕) */
@@ -185,6 +194,8 @@ public class MainActivity extends Activity implements Player.Listener {
     private volatile int ytGen;
     private int ytState = -1, skips;
     private boolean auto, visible;
+    /** the player was playing when DocMusic left the screen (and was paused for it); "Im Hintergrund hören" was used */
+    private boolean pausedByStop, handedOver;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService lookups = Executors.newSingleThreadExecutor();
     private volatile YouTube.Request ytRequest;
@@ -218,6 +229,12 @@ public class MainActivity extends Activity implements Player.Listener {
         });
         display = getResources().getFont(R.font.orbitron);
         pending = Liste.Pending.parse(prefs.getString(K_PENDING, ""));
+        hits = Liste.Hits.parse(prefs.getString(K_HITS, ""));
+        if (!prefs.getBoolean(K_HITS_INIT, false)) {
+            // once after the update: the whole history to the Mac's list (erkannt.py ignores what it already has)
+            for (Song s : Song.parseHistory(prefs.getString(K_HIST, ""))) hits.want(s);
+            prefs.edit().putString(K_HITS, hits.toJson()).putBoolean(K_HITS_INIT, true).apply();
+        }
         setContentView(build());
         renderHistory();
         renderSettings();
@@ -235,6 +252,13 @@ public class MainActivity extends Activity implements Player.Listener {
         super.onStart();
         visible = true;
         if (yt != null) yt.onResume();
+        if (pausedByStop && playing != null) {
+            pSay("Pausiert, weil DocMusic nicht mehr zu sehen war – eingebettetes YouTube darf nur sichtbar spielen. "
+                    + "Für den Hintergrund: „Im Hintergrund hören“ (YouTube Music).", 0);
+            barMenu(true);
+        }
+        pausedByStop = false;
+        handedOver = false;
         // coming to the front: the waiting ✕ go to the Mac and the list comes fresh from it (quietly)
         if (System.currentTimeMillis() - lastFetchTry > AUTO_FETCH_MS) fetchListe(false);
     }
@@ -246,7 +270,10 @@ public class MainActivity extends Activity implements Player.Listener {
         // Android hands a background app nothing but silence from the microphone: stop rather than send that
         if (phase.equals("rec") && recorder != null) recorder.cancel();
         stopPlayback();
-        // YouTube plays only while it can be seen: off the screen it pauses (and does not move on by itself)
+        // YouTube plays only while it can be seen: off the screen it pauses (and does not move on by itself).
+        // YouTube API Services Developer Policies III.I.9: no "background player" (YouTube.handover) - for the
+        // background, "Im Hintergrund hören" hands the song to YouTube Music
+        pausedByStop = !handedOver && (ytState == ST_PLAYING || ytState == ST_BUFFERING);
         if (yt != null) {
             yt.pause();
             yt.onPause();
@@ -666,6 +693,7 @@ public class MainActivity extends Activity implements Player.Listener {
             try {
                 Liste.Data d = Liste.parse(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8), 0);
                 Liste.overlay(d, pending);
+                Liste.addHits(d, hits);   // recognised songs the Mac has not taken yet are in it, too
                 useListe(d);
             } catch (IOException | org.json.JSONException e) {
                 listSay("Die gespeicherte Liste ist kaputt – bitte „Liste vom Mac holen“.", ALARM);
@@ -689,6 +717,26 @@ public class MainActivity extends Activity implements Player.Listener {
         prefs.edit().putString(K_PENDING, pending.toJson()).apply();
     }
 
+    private void saveHits() {
+        prefs.edit().putString(K_HITS, hits.toJson()).apply();
+    }
+
+    /**
+     * A new hit goes into "Meine Liste" right away (newest on top, "erkannt …") and to the Mac's list - Doc,
+     * 25.12.2026: "die Titel, die ich erkannt habe, die sollen natürlich auch in meiner Liste auftauchen".
+     */
+    private void takeHit(Song s) {
+        hits.want(s);
+        saveHits();
+        if (Liste.addHits(liste, hits) > 0) {
+            useListe(liste);
+            saveListe();
+            applyFilter(false);
+        }
+        renderListState();
+        fetchListe(false);
+    }
+
     private void useListe(Liste.Data d) {
         liste = d;
         listByKey = Liste.byVideoKey(d.songs);
@@ -705,16 +753,24 @@ public class MainActivity extends Activity implements Player.Listener {
      * happens; the automatic try (app comes to the front) only speaks up when it brought something.
      */
     private void fetchListe(boolean manual) {
-        if (fetching) return;
+        if (fetching) {
+            fetchAgain = true;
+            return;
+        }
         fetching = true;
         lastFetchTry = System.currentTimeMillis();
         final String base = macBase();
         if (manual) listSay("Hole die Liste vom Mac …", 0);
         macIo.execute(() -> {
-            String json = null, err = null;
+            String json = null, err = null, hitsErr = null;
             Liste.Client c = new Liste.Client(base);
             try {
                 Liste.flush(c, pending);
+                try {
+                    Liste.flushHits(c, hits);
+                } catch (Liste.MacFail f) {
+                    hitsErr = f.getMessage();   // the list still comes; the recognised songs wait
+                }
                 json = c.fetchList();
             } catch (Liste.MacFail f) {
                 err = f.getMessage();
@@ -731,13 +787,15 @@ public class MainActivity extends Activity implements Player.Listener {
                 }
             }
             final Liste.Data got = d;
-            final String why = err;
+            final String why = err, hitsWhy = hitsErr;
             main.post(() -> {
                 fetching = false;
                 if (isDestroyed()) return;
                 savePending();
+                saveHits();
                 if (got != null) {
                     Liste.overlay(got, pending);   // here, on the main thread: a ✕ of the last seconds stays too
+                    Liste.addHits(got, hits);      // and a recognised song the Mac has not taken yet
                     int before = liste.visible();
                     boolean first = liste.songs.isEmpty();
                     useListe(got);
@@ -748,10 +806,15 @@ public class MainActivity extends Activity implements Player.Listener {
                         listSay(now + " Songs vom Mac geholt" + (now != before && !first
                                 ? " (" + (now > before ? "+" : "−") + Math.abs(now - before) + ")." : "."), PHI);
                     }
+                    if (manual && hitsWhy != null) listSay(hitsWhy, ALARM);
                 } else if (manual) {
                     listSay(why, ALARM);
                 }
                 renderListState();
+                if (fetchAgain) {
+                    fetchAgain = false;
+                    fetchListe(false);
+                }
             });
         });
     }
@@ -786,6 +849,11 @@ public class MainActivity extends Activity implements Player.Listener {
         int n = pending.size();
         if (n > 0) {
             b.append(b.length() > 0 ? " · " : "").append(n).append(n == 1 ? " Änderung wartet" : " Änderungen warten")
+                    .append(" auf den Mac");
+        }
+        int h = hits.size();
+        if (h > 0) {
+            b.append(b.length() > 0 ? " · " : "").append(h).append(h == 1 ? " erkannter Song wartet" : " erkannte Songs warten")
                     .append(" auf den Mac");
         }
         listState.setText(b);
@@ -1115,6 +1183,10 @@ public class MainActivity extends Activity implements Player.Listener {
         pInfo = text("", 15, MUTED);
         barMenu.addView(pInfo);
         Views.Flow acts = new Views.Flow(this, px(8), px(8));
+        // the background goes through YouTube's own app (YouTube.handover: no background player in DocMusic)
+        TextView outside = button("Im Hintergrund hören ↗", true);
+        outside.setOnClickListener(v -> listenOutside());
+        acts.addView(outside);
         pOther = button("nächster Treffer", false);
         pOther.setOnClickListener(v -> ytOtherHit());
         acts.addView(pOther);
@@ -1594,6 +1666,8 @@ public class MainActivity extends Activity implements Player.Listener {
             }
             try {
                 prefs.edit().putString(K_HIST, Song.prepend(prefs.getString(K_HIST, ""), song)).apply();
+                hits.want(song);   // for the Mac's list, even if the screen goes before the result is shown
+                saveHits();
             } catch (JSONException e) {
                 ui(id, () -> say("Verlauf konnte nicht gespeichert werden.", ALARM, null));
             }
@@ -1601,6 +1675,7 @@ public class MainActivity extends Activity implements Player.Listener {
                 showResult(song);
                 renderHistory();
                 say("", 0, null);
+                takeHit(song);
             });
         } catch (Audd.Fail f) {
             ui(id, () -> say(f.getMessage(), ALARM, f.detail));
@@ -2100,6 +2175,35 @@ public class MainActivity extends Activity implements Player.Listener {
         ytGen++;   // a search still running for this song must not replace it
         stopPlayback();
         startVideo(e);
+    }
+
+    /**
+     * "Im Hintergrund hören": the song goes to YouTube Music (else the YouTube app, else whatever opens the link) -
+     * the video playing here, or YouTube's own search when there is none yet. YouTube's apps may play on with the
+     * screen off or another app in front (YouTube Premium); DocMusic's own player must not (YouTube.handover), so
+     * it pauses here and the other app takes over.
+     */
+    private void listenOutside() {
+        if (playing == null) return;
+        String id = playingVideo != null && playingVideo.playable() ? playingVideo.id : null;
+        if (yt != null) yt.pause();
+        for (String[] t : YouTube.handover(id, playing.artist, playing.title)) {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(t[1]));
+            if (t[0] != null) i.setPackage(t[0]);
+            try {
+                handedOver = true;
+                startActivity(i);
+            } catch (ActivityNotFoundException e) {
+                handedOver = false;
+                continue;
+            }
+            String where = YouTube.PKG_MUSIC.equals(t[0]) ? "YouTube Music" : YouTube.PKG_YOUTUBE.equals(t[0])
+                    ? "der YouTube-App" : "YouTube";
+            barMenu(false);
+            pSay("An " + where + " übergeben – dort läuft es auch im Hintergrund weiter (mit YouTube Premium).", PHI);
+            return;
+        }
+        pSay("Weder YouTube Music noch YouTube gefunden.", ALARM);
     }
 
     private void barMenu(boolean open) {

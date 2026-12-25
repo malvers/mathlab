@@ -341,6 +341,33 @@ final class YouTube {
         return "https://www.youtube.com/watch?v=" + id;
     }
 
+    // ---------- "Im Hintergrund hören": hand the song over to YouTube's own app ----------
+
+    static final String PKG_MUSIC = "com.google.android.apps.youtube.music", PKG_YOUTUBE = "com.google.android.youtube";
+
+    /**
+     * Where "Im Hintergrund hören" sends the song, best first: {package, url} - YouTube Music, then the YouTube app,
+     * then whatever opens the link (package null). With the video the app plays ({@code id}) exactly that video,
+     * without one YouTube's own search for "Artist Title".
+     *
+     * Why hand over instead of playing on: YouTube API Services Developer Policies III.I.9 - API clients must not
+     * "create, include, or promote features that play content, including audio or video components, from a
+     * background player", i.e. "a player that is not displayed in the page, tab, or screen that the user is viewing"
+     * (https://developers.google.com/youtube/terms/developer-policies). So the embedded player pauses when DocMusic
+     * leaves the screen (MainActivity.onStop); YouTube's own apps may play on in the background (with Premium).
+     */
+    static List<String[]> handover(String id, String artist, String title) {
+        boolean video = id != null && ID.matcher(id).matches();
+        String q = enc(Song.playQuery(artist, title));
+        String music = video ? "https://music.youtube.com/watch?v=" + id : "https://music.youtube.com/search?q=" + q;
+        String yt = video ? watchUrl(id) : "https://www.youtube.com/results?search_query=" + q;
+        List<String[]> out = new ArrayList<>();
+        out.add(new String[]{PKG_MUSIC, music});
+        out.add(new String[]{PKG_YOUTUBE, yt});
+        out.add(new String[]{null, yt});
+        return out;
+    }
+
     private static String enc(String s) {
         try {
             return URLEncoder.encode(s, StandardCharsets.UTF_8.name()).replace("+", "%20");

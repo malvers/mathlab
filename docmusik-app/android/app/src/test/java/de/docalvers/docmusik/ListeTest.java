@@ -337,6 +337,25 @@ public class ListeTest {
                     String ctype = h.get("content-type");
                     if (h.containsKey("origin")) st = 403;
                     else if (req[0].equals("GET") && req[1].equals("/liste.json")) out = ANSWER;
+                    else if (req[0].equals("POST") && req[1].equals("/api/erkannt") && ctype != null
+                            && ctype.startsWith("application/json")) {
+                        try {
+                            org.json.JSONArray in2 = new JSONObject(new String(body, StandardCharsets.UTF_8)).getJSONArray("hits");
+                            org.json.JSONArray taken = new org.json.JSONArray();
+                            for (int i = 0; i < in2.length(); i++) {
+                                JSONObject o = in2.getJSONObject(i);
+                                if (o.getString("title").equals("alt")) st = 403;   // a server older than 25.12.
+                                taken.put(o.getLong("t"));
+                                synchronized (calls) {
+                                    calls.add("/api/erkannt " + o.getLong("t") + " " + o.getString("title") + " – "
+                                            + o.getString("artist"));
+                                }
+                            }
+                            out = new JSONObject().put("ok", true).put("taken", taken).toString();
+                        } catch (org.json.JSONException e) {
+                            st = 400;
+                        }
+                    }
                     else if (req[0].equals("POST") && ctype != null && ctype.startsWith("application/json")) {
                         String key;
                         try {
@@ -388,6 +407,25 @@ public class ListeTest {
             }
             assertEquals(List.of("/api/remove boom"), calls);
             assertEquals(2, p.size());             // both wait for the next try
+
+            // recognised songs: 50 per POST, the Mac's "taken" drops them from the queue
+            calls.clear();
+            Liste.Hits hs = new Liste.Hits();
+            for (int i = 1; i <= 120; i++) hs.want(song(1_798_000_000_000L + i, "Song " + i, "Band"));
+            assertEquals(120, Liste.flushHits(c, hs));
+            assertEquals(120, calls.size());
+            assertEquals("/api/erkannt 1798000000001 Song 1 – Band", calls.get(0));
+            assertEquals(0, hs.size());
+            // an old liste-server.py (no /api/erkannt): a German hint, the hits wait
+            hs.want(song(1_798_000_000_500L, "alt", "Band"));
+            try {
+                Liste.flushHits(c, hs);
+                fail("403 from an old server");
+            } catch (Liste.MacFail expected) {
+                assertTrue(expected.getMessage().contains("liste-server.py neu starten"));
+                assertFalse(expected.gone);
+            }
+            assertEquals(1, hs.size());
         } finally {
             srv.close();
         }
@@ -400,5 +438,62 @@ public class ListeTest {
         } catch (IOException expected) {
             assertEquals(1, p.size());
         }
+    }
+
+    // ---------- recognised songs ----------
+
+    private static Song song(long t, String title, String artist) {
+        return new Song(t, title, artist, "Album", "", "", "", new ArrayList<>());
+    }
+
+    private static long at(int y, int mo, int d, int h, int mi) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.clear();
+        c.set(y, mo - 1, d, h, mi, 30);
+        return c.getTimeInMillis();
+    }
+
+    @Test
+    public void hitsQueueOnePerRecognitionAndSurvivesARestart() {
+        Liste.Hits h = new Liste.Hits();
+        h.want(song(1000, "A", "X"));
+        h.want(song(1000, "A", "X"));               // the same hit twice: once
+        h.want(song(2000, "B", "Y"));
+        h.want(song(3000, "", "Y"));                // nothing the list could show
+        h.want(song(4000, "C", ""));
+        h.want(song(0, "D", "Z"));
+        assertEquals(2, h.size());
+        Liste.Hits back = Liste.Hits.parse(h.toJson());
+        assertEquals(2, back.size());
+        assertEquals("B", back.all().get(1).title);
+        assertEquals("Album", back.all().get(1).album);
+        back.done(List.of(1000L, 99L));
+        assertEquals(1, back.size());
+        assertEquals(0, Liste.Hits.parse("kaputt").size());
+        assertEquals(0, Liste.Hits.parse("").size());
+    }
+
+    @Test
+    public void aNewHitIsInTheListAtOnceNewestOnTop() throws Exception {
+        Liste.Data d = data();
+        Liste.Hits h = new Liste.Hits();
+        h.want(song(at(2026, 12, 25, 8, 50), "Paper Lanterns", "Kesto Vale"));
+        h.want(song(at(2026, 12, 5, 9, 0), "Middle", "Somebody"));
+        h.want(song(at(2026, 12, 25, 9, 0), "Copper Sky", "Talvina"));            // known: the Mac counts it
+        h.want(song(at(2026, 12, 25, 9, 5), "Copper Sky (Live)", "Talvina & Friends"));   // loosely the same
+        h.want(song(at(2026, 12, 25, 9, 10), "Grey Rays", "byteweaver"));        // hidden with ✕: stays hidden
+        assertEquals(2, Liste.addHits(d, h));
+        assertEquals(List.of("Paper Lanterns", "Copper Sky", "Middle", "Lumo", "Grey Rays", "Straße", "Under Glass"),
+                titles(d.songs));
+        Liste.Item s = d.songs.get(0);
+        assertEquals("erkannt Fr 25.12.2026", s.note);
+        assertEquals(List.of("docmusik"), s.sources);
+        assertEquals("2026-12-25T08:50", s.lastSeen);
+        assertEquals("Paper Lanterns\tKesto Vale".toLowerCase(Locale.ROOT), s.key);
+        assertTrue(d.byKey("grey rays\tbyteweaver").removed);
+        assertEquals(0, Liste.addHits(d, h));        // again: nothing twice
+        assertEquals(1, Liste.filter(d.songs, "Lanterns").songs.size());
+        // the app's own copy keeps them
+        assertEquals(7, Liste.parse(d.toJson(), 0).songs.size());
     }
 }
